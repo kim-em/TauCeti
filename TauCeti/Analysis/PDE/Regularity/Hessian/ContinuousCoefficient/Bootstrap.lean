@@ -13,6 +13,8 @@ public import TauCeti.Analysis.Sobolev.Wkp.Gluing
 public import TauCeti.MeasureTheory.Function.MemLpLoc
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 
+set_option doc.verso true
+
 /-!
 # Interior Sobolev regularity for strong solutions
 
@@ -23,7 +25,7 @@ gluing gives native Sobolev representatives on relatively compact open subdomain
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16.
 -/
 
@@ -140,7 +142,7 @@ private theorem exists_wkp_ball_of_inv_sub_inv_le_mul
       hwH.trans (ae_restrict_of_ae_restrict_of_subset hWV hvH)⟩
 
 /-- A strong solution of a pointwise elliptic equation with continuous principal coefficients
-and locally `L^q` data belongs to `W^{2,q}` on every relatively compact open subdomain. The weak
+and locally $`L^q` data belongs to $`W^{2,q}` on every relatively compact open subdomain. The weak
 Hessian on the subdomain agrees almost everywhere with the original weak Hessian. -/
 theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn_of_memLpLoc
     (hp : 1 < p)
@@ -194,9 +196,9 @@ theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn
       (Wkp.iteratedGradient_ofExponentLEL_ae hqp 1 w).trans
         (Wkp.iteratedGradient_restrictL_ae hsub 1 u)⟩
 
-/-- A local `W^{2,p}` strong solution, for `1 < p`, of a continuous elliptic equation has a
-`W^{2,q}` representative on every relatively compact open subdomain when the forcing is
-locally in `L^q`. -/
+/-- A local $`W^{2,p}` strong solution, for $`1 < p`, of a continuous elliptic equation has a
+$`W^{2,q}` representative on every relatively compact open subdomain when the forcing is
+locally in $`L^q`. -/
 theorem strongSolution_interiorW2pUpgrade
     (hp : 1 < p)
     (ha : ContinuousOn a Ω) (hell : ∀ x ∈ Ω, ∃ lam > 0, ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪a x ξ, ξ⟫_ℝ)

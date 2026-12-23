@@ -9,87 +9,103 @@ public import TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData
 public import TauCeti.Analysis.PDE.Regularity.Boundary.ScalarDivergence
 import TauCeti.Analysis.PDE.Regularity.Boundary.Divergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# De Giorgi's boundary estimates, normalized by `λ`
+# De Giorgi's boundary estimates, normalized by $`\lambda`
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ` with constants `λ ≤ Λ`, and
-let `u ∈ H¹(Ω)` be a weak solution of the Dirichlet problem
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` with
+constants $`\lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak solution of the Dirichlet
+problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in `Ω`, `u = G` on `∂Ω`.
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in $`\Omega`, $`u = G` on
+$`\partial\Omega`.
 
-De Giorgi's global Hölder estimates (Gilbarg–Trudinger, Theorem 8.29) make `u` Hölder continuous
-up to the boundary when the complement of `Ω` has uniform positive density at its points, in
+De Giorgi's global Hölder estimates (Gilbarg–Trudinger, Theorem 8.29) make $`u` Hölder continuous up
+to the boundary when the complement of $`\Omega` has uniform positive density at its points, in
 particular on a bounded Lipschitz domain. In the forms
-`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`,
-`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`,
-`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`,
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence` and
-`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, the exponent `α₀` and the
-constant `C` are produced after the ellipticity constants `λ` and `Λ` are fixed, so they may depend
-on both of them separately.
+{name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`,
+{name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`,
+{name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`,
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence` and
+{name}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, the exponent
+$`\alpha_0` and the constant $`C` are produced after the ellipticity constants $`\lambda` and
+$`\Lambda` are fixed, so they may depend on both of them separately.
 
-Dividing `a`, `f` and `F` by `λ > 0` does not change the weak solutions, and turns the ellipticity
-constants into `1` and `Λ / λ`. So the estimates hold with `α₀` and `C` depending on `λ` and `Λ`
-only through a bound `ratio` for `Λ / λ`, uniformly over all `λ > 0`, with the data `f` and `F`
-entering divided by `λ`. The boundary values `G` are not divided by `λ`: they are part of the
-solution, not of the equation, and their terms scale like `u`. This file proves these normalized
-forms. In the `TauCeti.PDE` namespace:
+Dividing $`a`, $`f` and $`F` by $`\lambda > 0` does not change the weak solutions, and turns the
+ellipticity constants into $`1` and $`\Lambda / \lambda`. So the estimates hold with $`\alpha_0` and
+$`C` depending on $`\lambda` and $`\Lambda` only through a bound $`\mathrm{ratio}` for
+$`\Lambda / \lambda`, uniformly over all $`\lambda > 0`, with the data $`f` and $`F` entering
+divided by $`\lambda`. The boundary values $`G` are not divided by $`\lambda`: they are part of the
+solution, not of the equation, and their terms scale like $`u`. This file proves these normalized
+forms. In the TauCeti.PDE namespace:
 
-* `exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff_of_le_mul`: zero
-  boundary values and a scalar datum, on an open set of finite measure with uniform exterior
+* {forward (full := TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff_of_le_mul)}`exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff_of_le_mul`:
+  zero boundary values and a scalar datum, on an open set of finite measure with uniform exterior
   density;
-* `exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence_of_le_mul`: Lipschitz
-  boundary values and a divergence datum, under the same condition;
-* `exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence_of_le_mul`: all three
-  kinds of data at once, on an open subset of a ball of `ℝⁿ⁺¹` with uniform exterior density.
+* {forward (full := TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence_of_le_mul)}`exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence_of_le_mul`:
+  Lipschitz boundary values and a divergence datum, under the same condition;
+* {forward (full := TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence_of_le_mul)}`exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence_of_le_mul`:
+  all three kinds of data at once, on an open subset of a ball of $`\mathbb{R}^{n+1}` with uniform
+  exterior density.
 
 On a bounded Lipschitz domain:
 
-* `Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`: all three kinds
-  of data;
-* `Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_le_mul`: the same in the
-  norm of the Hölder space `C^{0,α}(Ω)`.
+* {forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`: all three
+  kinds of data;
+* {forward}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_le_mul`: the
+  same in the norm of the Hölder space $`C^{0,\alpha}(\Omega)`.
 
-The same division normalizes the local estimates at a single boundary point `x₀` that the global
-ones are built from (Gilbarg–Trudinger, Theorems 8.25 and 8.27). Suppose the complement of `Ω`
-fills the proportion `θ` of the balls about `x₀`, and `u` is a subsolution with `u⁺ ∈ H¹₀(Ω)` and
-`u ≤ M` on `Ω ∩ B(x₀, 2R)`. Then `u` is at most `(1 - δ) M` plus a term in the datum divided by `λ`
-on `Ω ∩ B(x₀, R/2)`, so for the homogeneous equation the supremum is reduced by the factor `1 - δ`.
-Iterating, if `u ≤ M` on `Ω ∩ B(x₀, R)` with `M ≥ 0`, then on `Ω ∩ B(x₀, ρ)`, `0 < ρ ≤ R`, `u` is
-at most a multiple of `(ρ / R)^α` times the sum of `M` and such a datum term; for the homogeneous
-equation this is decay like `(ρ / R)^α`. Here `δ`, `α₀` and the constants depend on the ellipticity
-only through `ratio`. In the `TauCeti.PDE` namespace, with a scalar datum `f ∈ Lʳ`:
+The same division normalizes the local estimates at a single boundary point $`x_0` that the global
+ones are built from (Gilbarg–Trudinger, Theorems 8.25 and 8.27). Suppose the complement of $`\Omega`
+fills the proportion $`\theta` of the balls about $`x_0`, and $`u` is a subsolution with
+$`u^+ \in H^1_0(\Omega)` and $`u \le M` on $`\Omega \cap B(x_0, 2R)`. Then $`u` is at most
+$`(1 - \delta) M` plus a term in the datum divided by $`\lambda` on $`\Omega \cap B(x_0, R/2)`, so
+for the homogeneous equation the supremum is reduced by the factor $`1 - \delta`. Iterating, if
+$`u \le M` on $`\Omega \cap B(x_0, R)` with $`M \ge 0`, then on $`\Omega \cap B(x_0, \rho)`,
+$`0 < \rho \le R`, $`u` is at most a multiple of $`(\rho / R)^{\alpha}` times the sum of $`M` and
+such a datum term; for the homogeneous equation this is decay like $`(\rho / R)^{\alpha}`. Here
+$`\delta`, $`\alpha_0` and the constants depend on the ellipticity only through $`\mathrm{ratio}`.
+In the TauCeti.PDE namespace, with a scalar datum $`f \in L^r`:
 
-* `exists_ae_value_le_mul_add_of_measureReal_ball_diff_of_le_mul` and, for `f = 0`,
-  `exists_ae_value_le_mul_of_measureReal_ball_diff_of_le_mul`: the reduction of the supremum;
-* `exists_ae_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul` and
-  `exists_ae_abs_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul`: geometric decay along the
-  balls `B(x₀, R / 4ʲ)` for `f = 0`, for subsolutions and for solutions in `H¹₀(Ω)`;
-* `exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul` and
-  `exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul`: power decay, for
-  subsolutions and for solutions in `H¹₀(Ω)`.
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_add_of_measureReal_ball_diff_of_le_mul)}`exists_ae_value_le_mul_add_of_measureReal_ball_diff_of_le_mul`
+  and, for $`f = 0`,
+  {forward (full := TauCeti.PDE.exists_ae_value_le_mul_of_measureReal_ball_diff_of_le_mul)}`exists_ae_value_le_mul_of_measureReal_ball_diff_of_le_mul`:
+  the reduction of the supremum;
+* {forward (full := TauCeti.PDE.exists_ae_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul)}`exists_ae_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul)}`exists_ae_abs_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul`:
+  geometric decay along the balls $`B(x_0, R / 4^j)` for $`f = 0`, for subsolutions and for
+  solutions in $`H^1_0(\Omega)`;
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul)}`exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul)}`exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul`:
+  power decay, for subsolutions and for solutions in $`H^1_0(\Omega)`.
 
-With a divergence datum `F ∈ L^q`, tested only near `x₀`:
+With a divergence datum $`F \in L^q`, tested only near $`x_0`:
 
-* `exists_ae_value_le_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`: the reduction of the
-  supremum;
-* `exists_ae_value_le_pow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`: geometric decay;
-* `exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul` and
-  `exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`: power
-  decay, for subsolutions and for solutions in `H¹₀(Ω)`.
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_add_of_measureReal_ball_diff_divergence_of_le_mul)}`exists_ae_value_le_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`:
+  the reduction of the supremum;
+* {forward (full := TauCeti.PDE.exists_ae_value_le_pow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul)}`exists_ae_value_le_pow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`:
+  geometric decay;
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul)}`exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul)}`exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul`:
+  power decay, for subsolutions and for solutions in $`H^1_0(\Omega)`.
 
-Each of these is the theorem of `TauCeti.Analysis.PDE.Regularity.Boundary.Oscillation` or
-`TauCeti.Analysis.PDE.Regularity.Boundary.Divergence` whose name has `mul_measureReal_le_` before
-`measureReal_ball_diff` and no suffix `_of_le_mul`; the shorter hypothesis name keeps the longest
-of the normalized names within the line length.
+Each of these is the theorem of {module}`TauCeti.Analysis.PDE.Regularity.Boundary.Oscillation` or
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.Divergence` whose name has
+{lit}`mul_measureReal_le_` before {lit}`measureReal_ball_diff` and no suffix {lit}`_of_le_mul`; the
+shorter hypothesis name keeps the longest of the normalized names within the line length.
 
-The interior De Giorgi estimate has the same normalized form; in the `TauCeti.PDE` namespace it is
-`exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`.
+The interior De Giorgi estimate has the same normalized form; in the TauCeti.PDE namespace it is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.25, 8.27 and 8.29.
 -/
 
@@ -107,9 +123,9 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- Dividing the coefficient field by `λ` turns the hypotheses on `a` with ellipticity constants
-`λ ≤ Λ ≤ ratio · λ` into those on `λ⁻¹ a` with constants `1` and `ratio`, and divides the energy
-form by `λ`. -/
+/-- Dividing the coefficient field by $`\lambda` turns the hypotheses on {lean}`a` with ellipticity
+constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda` into those on $`\lambda^{-1} a`
+with constants $`1` and {lean}`ratio`, and divides the energy form by $`\lambda`. -/
 private theorem normalized_coefficients {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam ratio : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -122,25 +138,28 @@ private theorem normalized_coefficients {Omega : Opens (EuclideanSpace ℝ ι)}
 
 /-! ### De Giorgi's decay at a boundary point
 
-The local estimates of `TauCeti.Analysis.PDE.Regularity.Boundary.Oscillation` and
-`TauCeti.Analysis.PDE.Regularity.Boundary.Divergence` at a point `x₀` near which the complement of
-`Ω` has positive density, with their constants depending on the ellipticity only through `ratio`.
+The local estimates of {module}`TauCeti.Analysis.PDE.Regularity.Boundary.Oscillation` and
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.Divergence` at a point $`x_0` near which the
+complement of $`\Omega` has positive density, with their constants depending on the ellipticity only
+through $`\mathrm{ratio}`.
 -/
 
-/-- **Reduction of the supremum at the boundary, normalized by the ellipticity constant (De
-Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a
-proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`, the dimension and the
-normalization of the additive Haar measure `mu`, and for every exponent `r > 1` with `r > n/2`
-there is `K > 0`, depending only on these quantities and `r`, such that the following holds. Let
-`a` be measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u⁺ ∈ H¹₀(Ω)` and
-`f ∈ Lʳ(Ω ∩ B(x₀, 2R))`. If `u ≤ M` almost everywhere on `Ω ∩ B(x₀, 2R)` and the complement of
-`Ω` fills the proportion `θ` of `B(x₀, R)`, then almost everywhere on `Ω ∩ B(x₀, R/2)`
+/-- *Reduction of the supremum at the boundary, normalized by the ellipticity constant (De Giorgi).*
+Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio and a
+proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on {lean}`ratio`, {lean}`θ`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, and for every exponent
+$`r > 1` with $`r > n/2` there is $`K > 0`, depending only on these quantities and $`r`, such that
+the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le f` with $`u^+ \in H^1_0(\Omega)` and
+$`f \in L^r(\Omega \cap B(x_0, 2R))`. If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, 2R)`
+and the complement of $`\Omega` fills the proportion {lean}`θ` of $`B(x_0, R)`, then almost
+everywhere on $`\Omega \cap B(x_0, R/2)`
 
-`u ≤ (1 - δ) M + K R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, 2R))} / λ`.
+$`u \le (1 - \delta) M + K R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, 2R))} / \lambda`.
 
-Compare `TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
-whose `δ` and `K` depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\delta` and $`K` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_mul_add_of_measureReal_ball_diff_of_le_mul [Nonempty ι] (ratio : ℝ)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -178,17 +197,19 @@ theorem exists_ae_value_le_mul_add_of_measureReal_ball_diff_of_le_mul [Nonempty 
   -- The normalized datum `λ⁻¹ f` has norm `‖f‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Reduction of the supremum at the boundary for the homogeneous equation, normalized by the
-ellipticity constant (De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`,
-the dimension and the normalization of the additive Haar measure `mu`, such that the following
-holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and
-let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` with `u⁺ ∈ H¹₀(Ω)`. If `u ≤ M`
-almost everywhere on `Ω ∩ B(x₀, 2R)` and the complement of `Ω` fills the proportion `θ` of
-`B(x₀, R)`, then `u ≤ (1 - δ) M` almost everywhere on `Ω ∩ B(x₀, R/2)`.
+/-- *Reduction of the supremum at the boundary for the homogeneous equation, normalized by the
+ellipticity constant (De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for
+the ellipticity ratio and a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only
+on {lean}`ratio`, {lean}`θ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0` with
+$`u^+ \in H^1_0(\Omega)`. If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, 2R)` and the
+complement of $`\Omega` fills the proportion {lean}`θ` of $`B(x_0, R)`, then $`u \le (1 - \delta) M`
+almost everywhere on $`\Omega \cap B(x_0, R/2)`.
 
-Compare `TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`, whose
-`δ` depends on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\delta` depends on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_mul_of_measureReal_ball_diff_of_le_mul [Nonempty ι] (ratio : ℝ)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -216,19 +237,20 @@ theorem exists_ae_value_le_mul_of_measureReal_ball_diff_of_le_mul [Nonempty ι] 
     rw [heq]
     exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 h.pos.le) (hu v hv)) hR hle hθR
 
-/-- **Geometric decay of the supremum at the boundary, normalized by the ellipticity constant (De
-Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a
-proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`, the dimension and the
-normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹(Ω)`
-be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` with `u⁺ ∈ H¹₀(Ω)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball `B(x₀, r)`,
-`0 < r ≤ R`, then for every `j`
+/-- *Geometric decay of the supremum at the boundary, normalized by the ellipticity constant (De
+Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio and a
+proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on {lean}`ratio`, {lean}`θ`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0` with $`u^+ \in H^1_0(\Omega)`. If
+$`u \le M` almost everywhere on $`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the
+proportion {lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`
 
-`u ≤ (1 - δ)ʲ M` almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`.
+$`u \le (1 - \delta)^j M` almost everywhere on $`\Omega \cap B(x_0, R / 4^j)`.
 
-Compare `TauCeti.PDE.exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`,
-whose `δ` depends on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\delta` depends on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul [Nonempty ι] (ratio : ℝ)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -256,19 +278,21 @@ theorem exists_ae_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul [Nonempty 
     rw [heq]
     exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 h.pos.le) (hu v hv)) hR hle hext
 
-/-- **Geometric decay of weak solutions at the boundary, normalized by the ellipticity constant (De
-Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a
-proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`, the dimension and the
-normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let
-`u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `|u| ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball `B(x₀, r)`,
-`0 < r ≤ R`, then for every `j`
+/-- *Geometric decay of weak solutions at the boundary, normalized by the ellipticity constant (De
+Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio and a
+proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on {lean}`ratio`, {lean}`θ`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1_0(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If $`|u| \le M` almost everywhere on
+$`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the proportion {lean}`θ` of every
+ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`
 
-`|u| ≤ (1 - δ)ʲ M` almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`.
+$`|u| \le (1 - \delta)^j M` almost everywhere on $`\Omega \cap B(x_0, R / 4^j)`.
 
-Compare `TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`,
-whose `δ` depends on `λ` and `Λ` separately. -/
+Compare
+{name}`TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\delta` depends on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_abs_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul [Nonempty ι] (ratio : ℝ)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -293,23 +317,25 @@ theorem exists_ae_abs_value_le_pow_mul_of_measureReal_ball_diff_of_le_mul [Nonem
   obtain ⟨h', ha', heq⟩ := normalized_coefficients h hratio ha
   exact H h' ha' hu0 (fun v => by rw [heq, hu v, mul_zero]) hR hle hext
 
-/-- **Hölder decay at the boundary, with a right-hand side, normalized by the ellipticity constant
-(De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a
-proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on `ratio`, `θ`, the dimension
-and the normalization of the additive Haar measure `mu`, with the following property. Let `r > 1`
-with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is `C > 0`, depending only on these
-quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u⁺ ∈ H¹₀(Ω)` and `f ∈ Lʳ(Ω ∩ B(x₀, R))`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, with `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, s)`, `0 < s ≤ R`, then for `0 < ρ ≤ R`
+/-- *Hölder decay at the boundary, with a right-hand side, normalized by the ellipticity constant
+(De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio
+and a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`, depending only on
+{lean}`ratio`, {lean}`θ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le f` with
+$`u^+ \in H^1_0(\Omega)` and $`f \in L^r(\Omega \cap B(x_0, R))`. If $`u \le M` almost everywhere on
+$`\Omega \cap B(x_0, R)`, with $`M \ge 0`, and the complement of $`\Omega` fills the proportion
+{lean}`θ` of every ball $`B(x_0, s)`, $`0 < s \le R`, then for $`0 < \rho \le R`
 
-`u ≤ C (ρ / R)^α (M + R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, R))} / λ)` almost everywhere on
-`Ω ∩ B(x₀, ρ)`.
+$`u \le C (\rho / R)^{\alpha} (M + R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, R))} / \lambda)` almost
+everywhere on $`\Omega \cap B(x_0, \rho)`.
 
 Compare
-`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+{name}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul [Nonempty ι]
     (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r → ∀ {α : ℝ}, 0 < α →
@@ -349,23 +375,25 @@ theorem exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul [
   -- The normalized datum `λ⁻¹ f` has norm `‖f‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Hölder decay of weak solutions at the boundary, with a right-hand side, normalized by the
-ellipticity constant (De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on
-`ratio`, `θ`, the dimension and the normalization of the additive Haar measure `mu`, with the
-following property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is
-`C > 0`, depending only on these quantities, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹₀(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ Lʳ(Ω ∩ B(x₀, R))`. If `|u| ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball `B(x₀, s)`,
-`0 < s ≤ R`, then for `0 < ρ ≤ R`
+/-- *Hölder decay of weak solutions at the boundary, with a right-hand side, normalized by the
+ellipticity constant (De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for
+the ellipticity ratio and a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`,
+depending only on {lean}`ratio`, {lean}`θ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^r(\Omega \cap B(x_0, R))`. If $`|u| \le M` almost everywhere on $`\Omega \cap B(x_0, R)`
+and the complement of $`\Omega` fills the proportion {lean}`θ` of every ball $`B(x_0, s)`,
+$`0 < s \le R`, then for $`0 < \rho \le R`
 
-`|u| ≤ C (ρ / R)^α (M + R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, R))} / λ)` almost everywhere on
-`Ω ∩ B(x₀, ρ)`.
+$`|u| \le C (\rho / R)^{\alpha} (M + R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, R))} / \lambda)`
+almost everywhere on $`\Omega \cap B(x_0, \rho)`.
 
 Compare
-`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_mul [Nonempty ι]
     (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r → ∀ {α : ℝ}, 0 < α →
@@ -402,23 +430,24 @@ theorem exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_of_le_m
   -- The normalized datum `λ⁻¹ f` has norm `‖f‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Reduction of the supremum at the boundary with a divergence datum, normalized by the
-ellipticity constant (De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`,
-the dimension and the normalization of the additive Haar measure `mu`, and for every exponent
-`q > 2` with `q > n` there is `K > 0`, depending only on these quantities and `q`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in
-`Ω ∩ B(x₀, 2R)`, tested against the nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, 2R)`, with
-`u⁺ ∈ H¹₀(Ω)` and `F ∈ L^q(Ω ∩ B(x₀, 2R); ℝⁿ)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, 2R)` and the complement of `Ω` fills the proportion `θ` of `B(x₀, R)`, then almost
-everywhere on `Ω ∩ B(x₀, R/2)`
+/-- *Reduction of the supremum at the boundary with a divergence datum, normalized by the
+ellipticity constant (De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for
+the ellipticity ratio and a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only
+on {lean}`ratio`, {lean}`θ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, and for every exponent $`q > 2` with $`q > n` there is $`K > 0`, depending only on these
+quantities and $`q`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i`
+in $`\Omega \cap B(x_0, 2R)`, tested against the nonnegative $`v \in H^1_0(\Omega)` vanishing off
+$`B(x_0, 2R)`, with $`u^+ \in H^1_0(\Omega)` and $`F \in L^q(\Omega \cap B(x_0, 2R); \mathbb{R}^n)`.
+If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, 2R)` and the complement of $`\Omega` fills
+the proportion {lean}`θ` of $`B(x_0, R)`, then almost everywhere on $`\Omega \cap B(x_0, R/2)`
 
-`u ≤ (1 - δ) M + K R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, 2R))} / λ`.
+$`u \le (1 - \delta) M + K R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, 2R))} / \lambda`.
 
 Compare
-`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
-whose `δ` and `K` depend on `λ` and `Λ` separately. -/
+{name}`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
+whose $`\delta` and $`K` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_mul_add_of_measureReal_ball_diff_divergence_of_le_mul [Nonempty ι]
     (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q →
@@ -458,23 +487,26 @@ theorem exists_ae_value_le_mul_add_of_measureReal_ball_diff_divergence_of_le_mul
   -- The normalized datum `λ⁻¹ F` has norm `‖F‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Geometric decay of the supremum at the boundary with a divergence datum, normalized by the
-ellipticity constant (De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `ratio`, `θ`,
-the dimension and the normalization of `mu`, with the following property. Let `q > 2` with `q > n`,
-and let `τ > max (1 - δ) 4^(-(1 - n/q))`. There is `C > 0`, depending only on these quantities,
-such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in
-`Ω ∩ B(x₀, R)`, tested against the nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with
-`u⁺ ∈ H¹₀(Ω)` and `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for every `j`, almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`,
+/-- *Geometric decay of the supremum at the boundary with a divergence datum, normalized by the
+ellipticity constant (De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for
+the ellipticity ratio and a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only
+on {lean}`ratio`, {lean}`θ`, the dimension and the normalization of {lean}`mu`, with the following
+property. Let $`q > 2` with $`q > n`, and let $`\tau > \max (1 - \delta) 4^{-(1 - n/q)}`. There is
+$`C > 0`, depending only on these quantities, such that the following holds. Let $`a` be measurable
+and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in $`\Omega \cap B(x_0, R)`,
+tested against the nonnegative $`v \in H^1_0(\Omega)` vanishing off $`B(x_0, R)`, with
+$`u^+ \in H^1_0(\Omega)` and $`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`u \le M` almost
+everywhere on $`\Omega \cap B(x_0, R)`, $`M \ge 0`, and the complement of $`\Omega` fills the
+proportion {lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`, almost
+everywhere on $`\Omega \cap B(x_0, R / 4^j)`,
 
-`u ≤ τʲ (M + C R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`.
+$`u \le \tau^j (M + C R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`.
 
 Compare
-`TauCeti.PDE.exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
-whose `δ` and `C` depend on `λ` and `Λ` separately. -/
+{name}`TauCeti.PDE.exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
+whose $`\delta` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_pow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul [Nonempty ι]
     (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {τ : ℝ},
@@ -515,23 +547,26 @@ theorem exists_ae_value_le_pow_mul_add_of_measureReal_ball_diff_divergence_of_le
   -- The normalized datum `λ⁻¹ F` has norm `‖F‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Power decay at the boundary with a divergence datum, normalized by the ellipticity constant
-(De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a
-proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on `ratio`, `θ`, the dimension
-and the normalization of `mu`, with the following property. Let `q > 2` with `q > n`, and let
-`0 < α < α₀` with `α < 1 - n/q`. There is `C > 0`, depending only on these quantities, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in
-`Ω ∩ B(x₀, R)`, tested against the nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with
-`u⁺ ∈ H¹₀(Ω)` and `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for `0 < ρ ≤ R`, almost everywhere on `Ω ∩ B(x₀, ρ)`,
+/-- *Power decay at the boundary with a divergence datum, normalized by the ellipticity constant (De
+Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio and a
+proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`, depending only on {lean}`ratio`,
+{lean}`θ`, the dimension and the normalization of {lean}`mu`, with the following property. Let
+$`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha < 1 - n/q`. There is
+$`C > 0`, depending only on these quantities, such that the following holds. Let $`a` be measurable
+and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in $`\Omega \cap B(x_0, R)`,
+tested against the nonnegative $`v \in H^1_0(\Omega)` vanishing off $`B(x_0, R)`, with
+$`u^+ \in H^1_0(\Omega)` and $`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`u \le M` almost
+everywhere on $`\Omega \cap B(x_0, R)`, $`M \ge 0`, and the complement of $`\Omega` fills the
+proportion {lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for $`0 < \rho \le R`, almost
+everywhere on $`\Omega \cap B(x_0, \rho)`,
 
-`u ≤ C (ρ / R)^α (M + R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`.
+$`u \le C (\rho / R)^{\alpha} (M + R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`.
 
 Compare
-`exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+{name}`exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul
     [Nonempty ι] (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ}, 0 < α →
@@ -574,23 +609,26 @@ theorem exists_ae_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_
   -- The normalized datum `λ⁻¹ F` has norm `‖F‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **Power decay of weak solutions at the boundary with a divergence datum, normalized by the
-ellipticity constant (De Giorgi).** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on
-`ratio`, `θ`, the dimension and the normalization of `mu`, with the following property. Let
-`q > 2` with `q > n`, and let `0 < α < α₀` with `α < 1 - n/q`. There is `C > 0`, depending only on
-these quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω ∩ B(x₀, R)`, that is `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `|u| ≤ M` almost
-everywhere on `Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for `0 < ρ ≤ R`, almost everywhere on `Ω ∩ B(x₀, ρ)`,
+/-- *Power decay of weak solutions at the boundary with a divergence datum, normalized by the
+ellipticity constant (De Giorgi).* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio` for
+the ellipticity ratio and a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`,
+depending only on {lean}`ratio`, {lean}`θ`, the dimension and the normalization of {lean}`mu`, with
+the following property. Let $`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha < 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`u \in H^1_0(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega \cap B(x_0, R)`, that
+is $`a(u, v) = -\int_{\Omega} \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`
+vanishing off $`B(x_0, R)`, with $`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`|u| \le M`
+almost everywhere on $`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the proportion
+{lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for $`0 < \rho \le R`, almost everywhere
+on $`\Omega \cap B(x_0, \rho)`,
 
-`|u| ≤ C (ρ / R)^α (M + R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`.
+$`|u| \le C (\rho / R)^{\alpha} (M + R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`.
 
 Compare
-`exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+{name}`exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_divergence_of_le_mul
     [Nonempty ι] (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ}, 0 < α →
@@ -634,22 +672,26 @@ theorem exists_ae_abs_value_le_mul_rpow_mul_add_of_measureReal_ball_diff_diverge
 
 /-! ### The global Hölder estimates -/
 
-/-- **The global Hölder estimate for the Dirichlet problem under an exterior density condition,
-normalized by the ellipticity constant.** Let `n ≥ 1` be the dimension, fix a bound `ratio` for the
-ellipticity ratio and a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on
-`ratio`, `θ`, `n` and the normalization of the additive Haar measure `mu`, with the following
-property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is `C > 0`,
-depending only on these quantities, such that the following holds. Let `Ω` be open with finite
-measure, let `a` be measurable and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`,
-let `f ∈ Lʳ(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is
-`a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. Suppose that the complement of `Ω` fills the proportion
-`θ` of every ball `B(z, s)` with `z ∉ Ω` and `0 < s ≤ R`. Then the precise representative of the
-extension of `u` by zero is Hölder continuous on the whole space with exponent `α` and constant
+/-- *The global Hölder estimate for the Dirichlet problem under an exterior density condition,
+normalized by the ellipticity constant.* Let $`n \ge 1` be the dimension, fix a bound {lean}`ratio`
+for the ellipticity ratio and a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`,
+depending only on {lean}`ratio`, {lean}`θ`, $`n` and the normalization of the additive Haar measure
+{lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`\Omega` be open with finite measure, let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`f \in L^r(\Omega)`, and let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`, that is
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. Suppose that the complement of
+$`\Omega` fills the proportion {lean}`θ` of every ball $`B(z, s)` with $`z \notin \Omega` and
+$`0 < s \le R`. Then the precise representative of the extension of $`u` by zero is Hölder
+continuous on the whole space with exponent $`\alpha` and constant
 
-`C R^(-α) (|Ω|^(2/n - 1/r) + R^(2 - n/r)) ‖f‖_{Lʳ(Ω)} / λ`.
+$`C R^{-\alpha} (|\Omega|^{2/n - 1/r} + R^{2 - n/r}) \|f\|_{L^r(\Omega)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+Compare
+{name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff_of_le_mul
     [Nonempty ι] (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r → ∀ {α : ℝ≥0}, 0 < α →
@@ -687,24 +729,27 @@ theorem exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_di
   -- The normalized datum `λ⁻¹ f` has norm `‖f‖ / λ`.
   rwa [toReal_eLpNorm_inv_smul h.pos, div_one, ← mul_div_assoc] at key
 
-/-- **The global Hölder estimate for the Dirichlet problem with Lipschitz boundary values and a
-divergence datum, under an exterior density condition, normalized by the ellipticity constant.**
-Let `n ≥ 1` be the dimension, fix a bound `ratio` for the ellipticity ratio and a proportion
-`θ > 0`. There is an exponent `α₀ > 0`, depending only on `ratio`, `θ`, `n` and the normalization
-of the additive Haar measure `mu`, with the following property. Let `q > 2` with `q > n`, and let
-`0 < α < α₀` with `α < 1 - n/q`. There is `C > 0`, depending only on these quantities, such that
-the following holds. Let `Ω` be open with finite measure, let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, let `F ∈ L^q(Ω; ℝⁿ)`, and let `G` be bounded by
-`K₀` and `K₁`-Lipschitz on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` with
-boundary values `G`: `a(u, v) = -∫_Ω F · ∇v` for every `v ∈ H¹₀(Ω)`, and `u - g ∈ H¹₀(Ω)` for some
-`g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Suppose that the complement of `Ω` fills
-the proportion `θ` of every ball `B(z, s)` with `z ∉ Ω` and `0 < s ≤ R`. Then `u` agrees almost
-everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with constant
+/-- *The global Hölder estimate for the Dirichlet problem with Lipschitz boundary values and a
+divergence datum, under an exterior density condition, normalized by the ellipticity constant.* Let
+$`n \ge 1` be the dimension, fix a bound {lean}`ratio` for the ellipticity ratio and a proportion
+$`\theta > 0`. There is an exponent $`\alpha_0 > 0`, depending only on {lean}`ratio`, {lean}`θ`,
+$`n` and the normalization of the additive Haar measure {lean}`mu`, with the following property. Let
+$`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha < 1 - n/q`. There is
+$`C > 0`, depending only on these quantities, such that the following holds. Let $`\Omega` be open
+with finite measure, let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`F \in L^q(\Omega; \mathbb{R}^n)`, and
+let $`G` be bounded by $`K_0` and $`K_1`-Lipschitz on $`\Omega`. Let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` with boundary values $`G`:
+$`a(u, v) = -\int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`, and
+$`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere on
+$`\Omega`. Suppose that the complement of $`\Omega` fills the proportion {lean}`θ` of every ball
+$`B(z, s)` with $`z \notin \Omega` and $`0 < s \le R`. Then $`u` agrees almost everywhere on
+$`\Omega` with a function that is $`\alpha`-Hölder on $`\Omega` with constant
 
-`C R^(-α) ((|Ω|^(1/n - 1/q) + R^(1 - n/q)) (‖F‖_{L^q(Ω)} / λ + ratio K₁ |Ω|^(1/q)) + R K₁ + K₀)`.
+$`C R^{-\alpha} \left((|\Omega|^{1/n - 1/q} + R^{1 - n/q}) (\|F\|_{L^q(\Omega)} / \lambda + \mathrm{ratio}\, K_1 |\Omega|^{1/q}) + R K_1 + K_0\right)`.
 
-Compare `TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`, whose
-`α₀` and `C` depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`, whose
+$`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence_of_le_mul
     [Nonempty ι] (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ≥0}, 0 < α →
@@ -750,25 +795,29 @@ theorem exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence_of_le_
   simp only [toReal_eLpNorm_inv_smul h.pos, div_one] at key
   exact key.mono_const (Real.toNNReal_le_toNNReal (le_of_eq (by ring)))
 
-/-- **The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence
-datum and Lipschitz boundary values, under an exterior density condition, normalized by the
-ellipticity constant.** Fix a bound `ratio` for the ellipticity ratio and a proportion `θ > 0`.
-There is an exponent `α₀ > 0`, depending only on `ratio`, `θ` and `n`, with the following property.
-Let `R > 0` and `ρ` be radii, let `r > 1` with `2 r > n + 1`, let `q > 2` with `q > n + 1`, and let
-`0 < α < α₀` with `α < 2 - (n + 1)/r` and `α < 1 - (n + 1)/q`. There is `C > 0`, depending only on
-these quantities, such that the following holds on `ℝⁿ⁺¹`. Let `Ω ⊆ B(z, ρ)` be open, and suppose
-that the complement of `Ω` fills the proportion `θ` of every ball `B(y, s)` with `y ∉ Ω` and
-`0 < s ≤ R`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, let `f ∈ L² ∩ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ⁺¹)`, and let `G` be bounded by `K₀`
-and `K₁`-Lipschitz on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with
-boundary values `G`: `a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every `v ∈ H¹₀(Ω)`, and
-`u - g ∈ H¹₀(Ω)` for some `g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Then `u` agrees
-almost everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with constant
+/-- *The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence datum
+and Lipschitz boundary values, under an exterior density condition, normalized by the ellipticity
+constant.* Fix a bound {lean}`ratio` for the ellipticity ratio and a proportion $`\theta > 0`. There
+is an exponent $`\alpha_0 > 0`, depending only on {lean}`ratio`, {lean}`θ` and {lean}`n`, with the
+following property. Let $`R > 0` and $`\rho` be radii, let $`r > 1` with $`2 r > n + 1`, let
+$`q > 2` with $`q > n + 1`, and let $`0 < \alpha < \alpha_0` with $`\alpha < 2 - (n + 1)/r` and
+$`\alpha < 1 - (n + 1)/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds on $`\mathbb{R}^{n+1}`. Let $`\Omega \subseteq B(z, \rho)` be open, and suppose that
+the complement of $`\Omega` fills the proportion {lean}`θ` of every ball $`B(y, s)` with
+$`y \notin \Omega` and $`0 < s \le R`. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let
+$`f \in L^2 \cap L^r(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^{n+1})`, and let $`G` be bounded by
+$`K_0` and $`K_1`-Lipschitz on $`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with boundary values $`G`:
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`,
+and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere
+on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with a function that is
+$`\alpha`-Hölder on $`\Omega` with constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-Compare `TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`, whose
-`α₀` and `C` depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence_of_le_mul {n : ℕ}
     (ratio : ℝ) {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {R ρ : ℝ}, 0 < R → ∀ {r q : ℝ≥0}, 1 < r → (n : ℝ) + 1 < 2 * r →
@@ -832,24 +881,28 @@ open TauCeti TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain,
-and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, a boundary De
-Giorgi exponent depending only on `Ω`, `ratio` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let
-`α` be any exponent with `0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on
-these quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ ≤ Λ ≤ ratio · λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `G` be
-bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with boundary values `G`: `a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every
-`v ∈ H¹₀(Ω)`, and `u - g ∈ H¹₀(Ω)` for some `g ∈ H¹(Ω)` whose value is `G` almost everywhere on
-`Ω`. Then `u` agrees almost everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with
-constant `C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+/-- *The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain, normalized
+by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded
+Lipschitz domain, and fix a bound {lean}`ratio` for the ellipticity ratio. There is an exponent
+$`\alpha_0 > 0`, a boundary De Giorgi exponent depending only on $`\Omega`, {lean}`ratio` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, let $`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let
+$`f \in L^r(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`G` be bounded by $`K_0` and
+$`K_1`-Lipschitz on $`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with boundary values $`G`:
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`,
+and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere
+on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with a function that is
+$`\alpha`-Hölder on $`\Omega` with constant
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-So the exponent and the constant are uniform over all coefficient fields whose ellipticity ratio
-is at most `ratio`, whatever their ellipticity constant `λ`. Compare
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, whose `α₀` and `C` depend on
-`λ` and `Λ` separately. -/
+So the exponent and the constant are uniform over all coefficient fields whose ellipticity ratio is
+at most {lean}`ratio`, whatever their ellipticity constant $`\lambda`. Compare
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, whose $`\alpha_0` and
+$`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -891,23 +944,26 @@ theorem exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul [Nonempty ι]
   simp only [toReal_eLpNorm_inv_smul h.pos, div_one] at key
   exact key.mono_const (Real.toNNReal_le_toNNReal (le_of_eq (by ring)))
 
-/-- **The global `C^{0,α}` estimate for the Dirichlet problem on a bounded Lipschitz domain,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain,
-and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `ratio` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`, so that
-`u ∈ H¹(Ω)` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `u - g ∈ H¹₀(Ω)`, and the value
-`G` of `g` is bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Then `u` agrees almost everywhere on `Ω`
-with an element `v` of the Hölder space `C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for the Dirichlet problem on a bounded Lipschitz domain,
+normalized by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a
+bounded Lipschitz domain, and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega`, {lean}`ratio` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`f`,
+$`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`, so that
+$`u \in H^1(\Omega)` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`u - g \in H^1_0(\Omega)`, and the value $`G` of $`g` is bounded by $`K_0` and
+$`K_1`-Lipschitz on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with an element $`v`
+of the Hölder space $`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-Compare `Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, whose `α₀` and `C`
-depend on `λ` and `Λ` separately. -/
+Compare {name}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, whose
+$`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_extend_and_norm_le_add_divergence_of_le_mul [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)

@@ -13,101 +13,110 @@ import TauCeti.Analysis.Sobolev.DifferenceQuotient
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` regularity of whole-space weak solutions, and tangential regularity
+# $`H^2` regularity of whole-space weak solutions, and tangential regularity
 
-Let `a` be a uniformly elliptic coefficient field on `ℝⁿ`, with lower ellipticity constant `λ`,
-which is Lipschitz: `‖a(x) - a(y)‖ ≤ K ‖x - y‖` in the operator norm of the attached bilinear
-forms. Let `u ∈ H¹(ℝⁿ)` be a weak solution of the divergence-form equation
+Let $`a` be a uniformly elliptic coefficient field on $`\mathbb{R}^n`, with lower ellipticity
+constant $`\lambda`, which is Lipschitz: $`\|a(x) - a(y)\| \le K \|x - y\|` in the operator norm of
+the attached bilinear forms. Let $`u \in H^1(\mathbb{R}^n)` be a weak solution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` on `ℝⁿ`, with `f ∈ L²(ℝⁿ)`,
+$`-\partial_i(a^{ij} \partial_j u) = f` on $`\mathbb{R}^n`, with $`f \in L^2(\mathbb{R}^n)`,
 
-meaning `∫ ⟨a ∇u, ∇v⟩ = ∫ f v` for every `v ∈ H¹(ℝⁿ)`. This file proves that `u` then has
-second-order weak derivatives in `L²(ℝⁿ)`, that is `u ∈ H²(ℝⁿ)`, with the estimate
+meaning $`\int \langle a \nabla u, \nabla v \rangle = \int f v` for every
+$`v \in H^1(\mathbb{R}^n)`. This file proves that $`u` then has second-order weak derivatives in
+$`L^2(\mathbb{R}^n)`, that is $`u \in H^2(\mathbb{R}^n)`, with the estimate
 
-`‖∂_w ∂_y u‖_{L²} ≤ ‖y‖ ‖w‖ (‖f‖_{L²} + K ‖∇u‖_{L²}) / λ`
+$`\|\partial_w \partial_y u\|_{L^2} \le \|y\| \|w\| (\|f\|_{L^2} + K \|\nabla u\|_{L^2}) / \lambda`
 
-in every pair of directions. No smoothness of `f` and no regularity of `u` beyond `H¹` is
+in every pair of directions. No smoothness of $`f` and no regularity of $`u` beyond $`H^1` is
 assumed: one derivative of the coefficients, together with ellipticity, upgrades one weak
-derivative of the solution to two. For a constant coefficient matrix `K = 0`, and the estimate
-reads `‖∂_w ∂_y u‖_{L²} ≤ ‖y‖ ‖w‖ ‖f‖_{L²} / λ`.
+derivative of the solution to two. For a constant coefficient matrix $`K = 0`, and the estimate
+reads $`\|\partial_w \partial_y u\|_{L^2} \le \|y\| \|w\| \|f\|_{L^2} / \lambda`.
 
 ## The difference-quotient method
 
-The proof is the classical difference-quotient argument. For a direction `w` and a step `t`, the
-difference quotient `Dᵗ u = t⁻¹ (u(· + t w) - u)` again lies in `H¹(ℝⁿ)`. Substituting
-`x ↦ x - t w` moves a translation from one argument of the energy form to the other, at the cost
-of translating the coefficient field (`TauCeti.PDE.energyFormH1_translate`). The energy form is
-therefore anti-adjoint for the difference quotient up to an error carrying the difference
-quotient of `a`, which the Lipschitz bound controls uniformly in `t`:
+The proof is the classical difference-quotient argument. For a direction $`w` and a step $`t`, the
+difference quotient $`D^t u = t^{-1} (u(\cdot + t w) - u)` again lies in $`H^1(\mathbb{R}^n)`.
+Substituting $`x \mapsto x - t w` moves a translation from one argument of the energy form to the
+other, at the cost of translating the coefficient field
+({name}`TauCeti.PDE.energyFormH1_translate`). The energy form is therefore anti-adjoint for the
+difference quotient up to an error carrying the difference quotient of $`a`, which the Lipschitz
+bound controls uniformly in $`t`:
 
-`|a(Dᵗ u, v) + a(u, D⁻ᵗ v)| ≤ K ‖w‖ ‖∇u‖_{L²} ‖∇v‖_{L²}`
+$`|a(D^t u, v) + a(u, D^{-t} v)| \le K \|w\| \|\nabla u\|_{L^2} \|\nabla v\|_{L^2}`
 
-(`TauCeti.PDE.abs_energyFormH1_differenceQuotient_add_le`). For a constant coefficient the error
-vanishes and this is the integrated form of the discrete integration-by-parts identity
-`∫ (Dᵗ g) h = -∫ g (D⁻ᵗ h)`. Testing the equation against `D⁻ᵗ(Dᵗ u)`, this discrete integration
-by parts turns `a(u, D⁻ᵗ(Dᵗ u))` into minus the energy `a(Dᵗ u, Dᵗ u)` of `Dᵗ u`, up to the
-Lipschitz error. Using ellipticity on the left and the difference-quotient bound
-`‖D⁻ᵗ g‖_{L²} ≤ ‖w‖ ‖∇g‖_{L²}` (with `g = Dᵗ u`) on the right gives
+({forward}`TauCeti.PDE.abs_energyFormH1_differenceQuotient_add_le`). For a constant coefficient the
+error vanishes and this is the integrated form of the discrete integration-by-parts identity
+$`\int (D^t g) h = -\int g (D^{-t} h)`. Testing the equation against $`D^{-t}(D^t u)`, this discrete
+integration by parts turns $`a(u, D^{-t}(D^t u))` into minus the energy $`a(D^t u, D^t u)` of
+$`D^t u`, up to the Lipschitz error. Using ellipticity on the left and the difference-quotient bound
+$`\|D^{-t} g\|_{L^2} \le \|w\| \|\nabla g\|_{L^2}` (with $`g = D^t u`) on the right gives
 
-`λ ‖∇Dᵗ u‖²_{L²} ≤ a(Dᵗ u, Dᵗ u) ≤ (‖f‖_{L²} + K ‖∇u‖_{L²}) ‖w‖ ‖∇Dᵗ u‖_{L²}`,
+$`\lambda \|\nabla D^t u\|^2_{L^2} \le a(D^t u, D^t u) \le (\|f\|_{L^2} + K \|\nabla u\|_{L^2}) \|w\| \|\nabla D^t u\|_{L^2}`,
 
-so `‖Dᵗ ∇u‖_{L²} ≤ ‖w‖ (‖f‖_{L²} + K ‖∇u‖_{L²}) / λ` **uniformly in `t`**
-(`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`). The
-difference-quotient criterion
-`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` converts that
-uniform bound into a weak derivative of `∇u` in `L²`, and assembling the directions of an
-orthonormal basis produces a weak Fréchet derivative of `∇u`, that is, the Hessian.
+so $`\|D^t \nabla u\|_{L^2} \le \|w\| (\|f\|_{L^2} + K \|\nabla u\|_{L^2}) / \lambda` *uniformly in
+$`t`*
+({forward}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`).
+The difference-quotient criterion
+{name}`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` converts that
+uniform bound into a weak derivative of $`\nabla u` in $`L^2`, and assembling the directions of an
+orthonormal basis produces a weak Fréchet derivative of $`\nabla u`, that is, the Hessian.
 
-The same argument runs on any open `Ω` that every translation along `w` maps onto itself, such as
-a half-space and a direction `w` parallel to its boundary, for a solution `u ∈ H¹₀(Ω)` of the
-Dirichlet problem. The difference quotients of `u` along `w` stay in `H¹₀(Ω)`, and translation
-preserves the restricted measure on `Ω`, so discrete integration by parts applies directly on
-that domain. This bounds `∂_w ∇u` in `L²(Ω)` up to the boundary, the tangential half of
-boundary `H²` regularity; the whole-space statements are the case `Ω = ℝⁿ`.
+The same argument runs on any open $`\Omega` that every translation along $`w` maps onto itself,
+such as a half-space and a direction $`w` parallel to its boundary, for a solution
+$`u \in H^1_0(\Omega)` of the Dirichlet problem. The difference quotients of $`u` along $`w` stay in
+$`H^1_0(\Omega)`, and translation preserves the restricted measure on $`\Omega`, so discrete
+integration by parts applies directly on that domain. This bounds $`\partial_w \nabla u` in
+$`L^2(\Omega)` up to the boundary, the tangential half of boundary $`H^2` regularity; the
+whole-space statements are the case $`\Omega = \mathbb{R}^n`.
 
-In the whole-space case `Ω = ℝⁿ` the argument needs neither cut-offs nor the extension by zero:
-no boundary regularity is involved, `H¹₀(ℝⁿ) = H¹(ℝⁿ)` (`TauCeti.w1p0Submodule_top_eq_top`), so
-the solution concept `TauCeti.PDE.IsWeakSolutionDirichlet` imposes no boundary condition there,
-and every difference quotient is a legitimate test function. For a locally Lipschitz principal
-coefficient and bounded measurable lower-order coefficients, interior `H²` regularity on a general
-domain follows by absorbing the lower-order terms into the forcing and localizing with a cutoff
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`).
+In the whole-space case $`\Omega = \mathbb{R}^n` the argument needs neither cut-offs nor the
+extension by zero: no boundary regularity is involved, $`H^1_0(\mathbb{R}^n) = H^1(\mathbb{R}^n)`
+({name}`TauCeti.w1p0Submodule_top_eq_top`), so the solution concept
+{name}`TauCeti.PDE.IsWeakSolutionDirichlet` imposes no boundary condition there, and every
+difference quotient is a legitimate test function. For a locally Lipschitz principal coefficient and
+bounded measurable lower-order coefficients, interior $`H^2` regularity on a general domain follows
+by absorbing the lower-order terms into the forcing and localizing with a cutoff
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Interior.Basic")}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`).
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_translate`: a translation moves from one argument of the energy form
-  to the other and onto the coefficient field.
-* `TauCeti.PDE.abs_energyFormH1_differenceQuotient_add_le`: discrete integration by parts for a
-  Lipschitz coefficient field, up to an error bounded by the Lipschitz constant.
-* `TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg`: the exact discrete integration-by-parts
-  identity for a constant coefficient matrix.
-* `TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg_sub`: the exact identity separating the
+* {name}`TauCeti.PDE.energyFormH1_translate`: a translation moves from one argument of the energy
+  form to the other and onto the coefficient field.
+* {forward}`TauCeti.PDE.abs_energyFormH1_differenceQuotient_add_le`: discrete integration by parts
+  for a Lipschitz coefficient field, up to an error bounded by the Lipschitz constant.
+* {forward}`TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg`: the exact discrete
+  integration-by-parts identity for a constant coefficient matrix.
+* {name}`TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg_sub`: the exact identity separating the
   translated energy form from its coefficient commutator.
-* `TauCeti.PDE.norm_inv_mul_energyFormH1_comp_add_sub_le`: a uniform bound on that commutator.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWith_of_mapsTo`
+* {name}`TauCeti.PDE.norm_inv_mul_energyFormH1_comp_add_sub_le`: a uniform bound on that commutator.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWith_of_mapsTo`
   and
-  `UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`:
-  the uniform difference-quotient bound and the second-order weak derivatives along `w`, for the
-  Dirichlet problem on a domain mapped onto itself by the translations along `w`.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`: the
-  uniform bound on the difference quotients of the gradient of a weak solution.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`:
-  the second-order weak directional derivatives of a weak solution, with the `H²` estimate.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith`: a weak solution lies
-  in `H²(ℝⁿ)`.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le`,
-  `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient`,
-  `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq`: the same three statements for a constant
-  coefficient matrix, which need only the lower ellipticity bound.
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo)}`UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`:
+  the uniform difference-quotient bound and the second-order weak derivatives along $`w`, for the
+  Dirichlet problem on a domain mapped onto itself by the translations along $`w`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`:
+  the uniform bound on the difference quotients of the gradient of a weak solution.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`:
+  the second-order weak directional derivatives of a weak solution, with the $`H^2` estimate.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith`: a weak solution
+  lies in $`H^2(\mathbb{R}^n)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq`: the same three statements for a
+  constant coefficient matrix, which need only the lower ellipticity bound.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 1 (interior `H²` regularity,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 1 (interior $`H^2` regularity,
   whose proof handles the difference quotient of the coefficients in the same way), and §6.3.2,
-  Theorem 4 (boundary `H²` regularity, whose first step is the tangential estimate).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+  Theorem 4 (boundary $`H^2` regularity, whose first step is the tangential estimate).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.8 and Lemma 7.23.
 -/
 public section
@@ -125,18 +134,18 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {A : Matrix ι ι ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {lam Lam : ℝ} {K : ℝ≥0}
 
-/-- **Discrete integration by parts for a Lipschitz coefficient field.** Testing the difference
-quotient of `u` against `v` is the same, up to sign, as testing `u` against the difference
-quotient of `v` with the opposite step, with an error controlled by the Lipschitz constant `K` of
-`x ↦ a(x)`:
+/-- *Discrete integration by parts for a Lipschitz coefficient field.* Testing the difference
+quotient of {lean}`u` against {lean}`v` is the same, up to sign, as testing {lean}`u` against the
+difference quotient of {lean}`v` with the opposite step, with an error controlled by the Lipschitz
+constant {lean}`K` of $`x \mapsto a(x)`:
 
-`|a(Dᵗ u, v) + a(u, D⁻ᵗ v)| ≤ K ‖w‖ ‖∇u‖_{L²} ‖∇v‖_{L²}`.
+$`|a(D^t u, v) + a(u, D^{-t} v)| \le K \|w\| \|\nabla u\|_{L^2} \|\nabla v\|_{L^2}`.
 
-The error is the energy form of the difference quotient of the coefficient field, which is
-bounded by `K ‖w‖` uniformly in the step `t`. For a constant coefficient it vanishes
-(`TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg`). The coefficient field needs essentially
-bounded energy densities on the invariant domain and
-Lipschitz bilinear forms there; its values outside the domain are unrestricted. -/
+The error is the energy form of the difference quotient of the coefficient field, which is bounded
+by $`K \|w\|` uniformly in the step {lean}`t`. For a constant coefficient it vanishes
+({forward}`TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg`). The coefficient field needs
+essentially bounded energy densities on the invariant domain and Lipschitz bilinear forms there; its
+values outside the domain are unrestricted. -/
 theorem abs_energyFormH1_differenceQuotient_add_le
     {Omega : Opens (EuclideanSpace ℝ ι)} {w : EuclideanSpace ℝ ι}
     (hw : ∀ t : ℝ, MapsTo (· + t • w) Omega Omega)
@@ -183,13 +192,13 @@ theorem abs_energyFormH1_differenceQuotient_add_le
         rw [hτ, norm_smul, norm_neg, Real.norm_eq_abs]
         field_simp
 
-/-- **Discrete integration by parts for the constant-coefficient energy form.** Testing the
-difference quotient of `u` against `v` is the same, up to sign, as testing `u` against the
-difference quotient of `v` with the opposite step:
+/-- *Discrete integration by parts for the constant-coefficient energy form.* Testing the difference
+quotient of {lean}`u` against {lean}`v` is the same, up to sign, as testing {lean}`u` against the
+difference quotient of {lean}`v` with the opposite step:
 
-`a(Dᵗ u, v) = -a(u, D⁻ᵗ v)`.
+$`a(D^t u, v) = -a(u, D^{-t} v)`.
 
-This is the integrated form of `∫ (Dᵗ g) h = -∫ g (D⁻ᵗ h)`, and it is what lets a
+This is the integrated form of $`\int (D^t g) h = -\int g (D^{-t} h)`, and it is what lets a
 difference-quotient argument move the extra derivative onto the test function. -/
 theorem energyFormH1_differenceQuotient_eq_neg (A : Matrix ι ι ℝ) (w : EuclideanSpace ℝ ι)
     (t : ℝ) (u v : W1p mu ⊤ 2) :
@@ -201,16 +210,18 @@ theorem energyFormH1_differenceQuotient_eq_neg (A : Matrix ι ι ℝ) (w : Eucli
     (memLp_top_const (energyIntegrand A 0 0)) w t u v
   rwa [sub_self, mul_zero, sub_zero] at h
 
-/-- **The tangential difference quotients of the gradient of a weak solution are uniformly
-bounded.** Let `Ω` be mapped onto itself by every translation along `w`, as a half-space is by
-every translation parallel to its boundary. Let `a` be uniformly elliptic on `Ω` with lower
-constant `λ`, and let its bilinear forms be `K`-Lipschitz on `Ω` in the operator norm. For a weak
-solution `u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `u = 0` on `∂Ω`,
+/-- *The tangential difference quotients of the gradient of a weak solution are uniformly bounded.*
+Let $`\Omega` be mapped onto itself by every translation along {lean}`w`, as a half-space is by
+every translation parallel to its boundary. Let {lean}`a` be uniformly elliptic on $`\Omega` with
+lower constant $`\lambda`, and let its bilinear forms be {lean}`K`-Lipschitz on $`\Omega` in the
+operator norm. For a weak solution $`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f`
+with $`u = 0` on $`\partial\Omega`,
 
-`‖∇Dᵗ u‖_{L²(Ω)} ≤ ‖w‖ (‖f‖_{L²(Ω)} + K ‖∇u‖_{L²(Ω)}) / λ`
+$`\|\nabla D^t u\|_{L^2(\Omega)} \le \|w\| (\|f\|_{L^2(\Omega)} + K \|\nabla u\|_{L^2(\Omega)}) / \lambda`
 
-for every step `t`, the bound being independent of `t`. No regularity of `∂Ω` is assumed. Only
-the values of `a` on `Ω` enter the hypotheses; no conditions are imposed outside the domain. -/
+for every step {lean}`t`, the bound being independent of {lean}`t`. No regularity of
+$`\partial\Omega` is assumed. Only the values of {lean}`a` on $`\Omega` enter the hypotheses; no
+conditions are imposed outside the domain. -/
 theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWith_of_mapsTo
     [DecidableEq ι] {Omega : Opens (EuclideanSpace ℝ ι)} {w : EuclideanSpace ℝ ι}
     (hw : ∀ t : ℝ, MapsTo (· + t • w) Omega Omega)
@@ -272,20 +283,21 @@ theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWi
   · rw [le_div_iff₀ hlam]
     exact le_of_mul_le_mul_right (by linarith) hpos
 
-/-- **The difference quotients of the gradient of a weak solution are uniformly bounded.** Let
-`a` be uniformly elliptic on the whole space with lower constant `λ`, and let `x ↦ a(x)` be
-`K`-Lipschitz in the operator norm of its bilinear forms. For a weak solution `u ∈ H¹(ℝⁿ)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`,
+/-- *The difference quotients of the gradient of a weak solution are uniformly bounded.* Let
+{lean}`a` be uniformly elliptic on the whole space with lower constant $`\lambda`, and let
+$`x \mapsto a(x)` be {lean}`K`-Lipschitz in the operator norm of its bilinear forms. For a weak
+solution $`u \in H^1(\mathbb{R}^n)` of $`-\partial_i(a^{ij} \partial_j u) = f`,
 
-`‖∇Dᵗ u‖_{L²} ≤ ‖w‖ (‖f‖_{L²} + K ‖∇u‖_{L²}) / λ`
+$`\|\nabla D^t u\|_{L^2} \le \|w\| (\|f\|_{L^2} + K \|\nabla u\|_{L^2}) / \lambda`
 
-for every direction `w` and every step `t`, the bound being independent of `t`. Since
-`∇Dᵗ u = Dᵗ ∇u`, this is the uniform difference-quotient bound on the gradient that the
-difference-quotient criterion turns into a second weak derivative.
+for every direction {lean}`w` and every step {lean}`t`, the bound being independent of {lean}`t`.
+Since $`\nabla D^t u = D^t \nabla u`, this is the uniform difference-quotient bound on the gradient
+that the difference-quotient criterion turns into a second weak derivative.
 
-On the whole space `H¹₀(ℝⁿ) = H¹(ℝⁿ)`, so the hypothesis imposes no boundary condition; it is
-exactly the weak equation tested against every `H¹(ℝⁿ)` function. This is the case `Ω = ℝⁿ` of
-`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWith_of_mapsTo`.
+On the whole space $`H^1_0(\mathbb{R}^n) = H^1(\mathbb{R}^n)`, so the hypothesis imposes no boundary
+condition; it is exactly the weak equation tested against every $`H^1(\mathbb{R}^n)` function. This
+is the case $`\Omega = \mathbb{R}^n` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzOnWith_of_mapsTo`.
 -/
 theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith
     [DecidableEq ι] (ha : UniformlyEllipticOn Set.univ a lam Lam)
@@ -299,13 +311,14 @@ theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith
     (fun s => Set.mapsTo_univ (· + s • w) _)
     hK.lipschitzOnWith hu t
 
-/-- **The difference quotients of the gradient of a weak solution are uniformly bounded.** For a
-constant, uniformly elliptic `A` and a weak solution `u ∈ H¹(ℝⁿ)` of `-∂ᵢ(Aⁱʲ ∂ⱼu) = f`,
+/-- *The difference quotients of the gradient of a weak solution are uniformly bounded.* For a
+constant, uniformly elliptic {lean}`A` and a weak solution $`u \in H^1(\mathbb{R}^n)` of
+$`-\partial_i(A^{ij} \partial_j u) = f`,
 
-`‖∇Dᵗ u‖_{L²} ≤ ‖w‖ ‖f‖_{L²} / λ`
+$`\|\nabla D^t u\|_{L^2} \le \|w\| \|f\|_{L^2} / \lambda`
 
-for every direction `w` and every step `t`. This is the case `K = 0` of
-`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`. -/
+for every direction {lean}`w` and every step {lean}`t`. This is the case $`K = 0` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_differenceQuotient_le_of_lipschitzWith`. -/
 theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
@@ -319,17 +332,18 @@ theorem UniformlyEllipticOn.norm_gradient_differenceQuotient_le
     (uniformlyEllipticOn_const univ hlam hA).norm_gradient_differenceQuotient_le_of_lipschitzWith
       (K := 0) (LipschitzWith.const _) hu w t
 
-/-- **The tangential second derivatives of a weak solution.** Let `Ω` be mapped onto itself by
-every translation along `w`, as a half-space is by every translation parallel to its boundary.
-Let `a` be uniformly elliptic on `Ω` with lower constant `λ`, and let its bilinear forms be
-`K`-Lipschitz on `Ω` in the operator norm. For a weak solution `u ∈ H¹₀(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with
-`u = 0` on `∂Ω`, every first derivative `∂_y u = ⟪∇u, y⟫` has a weak derivative in the direction
-`w` in `L²(Ω)`, with
+/-- *The tangential second derivatives of a weak solution.* Let $`\Omega` be mapped onto itself by
+every translation along {lean}`w`, as a half-space is by every translation parallel to its boundary.
+Let {lean}`a` be uniformly elliptic on $`\Omega` with lower constant $`\lambda`, and let its
+bilinear forms be {lean}`K`-Lipschitz on $`\Omega` in the operator norm. For a weak solution
+$`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f` with $`u = 0` on
+$`\partial\Omega`, every first derivative $`\partial_y u = \langle \nabla u, y \rangle` has a weak
+derivative in the direction {lean}`w` in $`L^2(\Omega)`, with
 
-`‖∂_w ∂_y u‖_{L²(Ω)} ≤ ‖y‖ ‖w‖ (‖f‖_{L²(Ω)} + K ‖∇u‖_{L²(Ω)}) / λ`.
+$`\|\partial_w \partial_y u\|_{L^2(\Omega)} \le \|y\| \|w\| (\|f\|_{L^2(\Omega)} + K \|\nabla u\|_{L^2(\Omega)}) / \lambda`.
 
-The estimate is global on `Ω`, up to the boundary, and no regularity of `∂Ω` is assumed. -/
+The estimate is global on $`\Omega`, up to the boundary, and no regularity of $`\partial\Omega` is
+assumed. -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo
     [DecidableEq ι] {Omega : Opens (EuclideanSpace ℝ ι)} {w : EuclideanSpace ℝ ι}
     (hw : ∀ t : ℝ, MapsTo (· + t • w) Omega Omega)
@@ -380,16 +394,18 @@ theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipsch
   filter_upwards with t
   exact le_trans (eLpNorm_mono_measure _ (Measure.restrict_mono hS le_rfl)) (hglobal t)
 
-/-- **The second-order weak directional derivatives of a whole-space weak solution.** Let `a` be
-uniformly elliptic on the whole space with lower constant `λ`, and let `x ↦ a(x)` be
-`K`-Lipschitz in the operator norm of its bilinear forms. For a weak solution `u ∈ H¹(ℝⁿ)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`, the derivative `∂_y u = ⟪∇u, y⟫` is again weakly differentiable in every
-direction `w`, with
+/-- *The second-order weak directional derivatives of a whole-space weak solution.* Let {lean}`a` be
+uniformly elliptic on the whole space with lower constant $`\lambda`, and let $`x \mapsto a(x)` be
+{lean}`K`-Lipschitz in the operator norm of its bilinear forms. For a weak solution
+$`u \in H^1(\mathbb{R}^n)` of $`-\partial_i(a^{ij} \partial_j u) = f`, the derivative
+$`\partial_y u = \langle \nabla u, y \rangle` is again weakly differentiable in every direction
+{lean}`w`, with
 
-`‖∂_w ∂_y u‖_{L²} ≤ ‖y‖ ‖w‖ (‖f‖_{L²} + K ‖∇u‖_{L²}) / λ`.
+$`\|\partial_w \partial_y u\|_{L^2} \le \|y\| \|w\| (\|f\|_{L^2} + K \|\nabla u\|_{L^2}) / \lambda`.
 
-This is the `H²` estimate in quantitative, direction-by-direction form, and the case `Ω = ℝⁿ` of
-`UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`.
+This is the $`H^2` estimate in quantitative, direction-by-direction form, and the case
+$`\Omega = \mathbb{R}^n` of
+{name}`UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`.
 -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith
     [DecidableEq ι] (ha : UniformlyEllipticOn Set.univ a lam Lam)
@@ -405,15 +421,18 @@ theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipsch
     (fun s => Set.mapsTo_univ (· + s • w) _)
     hK.lipschitzOnWith hu y
 
-/-- **The second-order weak directional derivatives of a whole-space weak solution.** For a
-constant, uniformly elliptic `A` and a weak solution `u ∈ H¹(ℝⁿ)` of `-∂ᵢ(Aⁱʲ ∂ⱼu) = f`, the
-derivative `∂_y u = ⟪∇u, y⟫` is again weakly differentiable in every direction `w`, with
+/-- *The second-order weak directional derivatives of a whole-space weak solution.* For a constant,
+uniformly elliptic {lean}`A` and a weak solution $`u \in H^1(\mathbb{R}^n)` of
+$`-\partial_i(A^{ij} \partial_j u) = f`, the derivative
+$`\partial_y u = \langle \nabla u, y \rangle` is again weakly differentiable in every direction
+{lean}`w`, with
 
-`‖∂_w ∂_y u‖_{L²} ≤ ‖y‖ ‖w‖ ‖f‖_{L²} / λ`.
+$`\|\partial_w \partial_y u\|_{L^2} \le \|y\| \|w\| \|f\|_{L^2} / \lambda`.
 
-Here `λ` is the ellipticity constant and no other feature of `A` enters the bound. This is the
-case `K = 0` of
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`. -/
+Here $`\lambda` is the ellipticity constant and no other feature of {lean}`A` enters the bound. This
+is the case $`K = 0` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`.
+-/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
@@ -429,12 +448,14 @@ theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient
     |>.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith (K := 0) (LipschitzWith.const _)
       hu y w
 
-/-- **A whole-space weak solution with Lipschitz coefficients lies in `H²(ℝⁿ)`.** Let `a` be
-uniformly elliptic on the whole space, with `x ↦ a(x)` Lipschitz in the operator norm of its
-bilinear forms. A weak solution `u ∈ H¹(ℝⁿ)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(ℝⁿ)` is the
-first-order part of an element of `W^{2,2}(ℝⁿ)`: its weak gradient is again weakly
-differentiable, with `L²` derivative. The quantitative form of the statement is
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`. -/
+/-- *A whole-space weak solution with Lipschitz coefficients lies in $`H^2(\mathbb{R}^n)`.* Let
+{lean}`a` be uniformly elliptic on the whole space, with $`x \mapsto a(x)` Lipschitz in the operator
+norm of its bilinear forms. A weak solution $`u \in H^1(\mathbb{R}^n)` of
+$`-\partial_i(a^{ij} \partial_j u) = f` with $`f \in L^2(\mathbb{R}^n)` is the first-order part of
+an element of $`W^{2,2}(\mathbb{R}^n)`: its weak gradient is again weakly differentiable, with
+$`L^2` derivative. The quantitative form of the statement is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`.
+-/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith
     [DecidableEq ι] (ha : UniformlyEllipticOn Set.univ a lam Lam)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x))
@@ -447,12 +468,13 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith
         (EuclideanSpace.basisFun ι ℝ j) (EuclideanSpace.basisFun ι ℝ i)
       exact ⟨G, hG⟩
 
-/-- **A whole-space weak solution lies in `H²(ℝⁿ)`.** For a constant, uniformly elliptic `A`, a
-weak solution `u ∈ H¹(ℝⁿ)` of `-∂ᵢ(Aⁱʲ ∂ⱼu) = f` with `f ∈ L²(ℝⁿ)` is the first-order part of an
-element of `W^{2,2}(ℝⁿ)`. This is the constant-coefficient case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith`; the quantitative form,
-with the ellipticity constant made explicit, is
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient`. -/
+/-- *A whole-space weak solution lies in $`H^2(\mathbb{R}^n)`.* For a constant, uniformly elliptic
+{lean}`A`, a weak solution $`u \in H^1(\mathbb{R}^n)` of $`-\partial_i(A^{ij} \partial_j u) = f`
+with $`f \in L^2(\mathbb{R}^n)` is the first-order part of an element of $`W^{2,2}(\mathbb{R}^n)`.
+This is the constant-coefficient case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_lipschitzWith`; the quantitative
+form, with the ellipticity constant made explicit, is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))

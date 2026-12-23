@@ -9,89 +9,100 @@ public import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Basic
 public import TauCeti.Analysis.Holder.Interpolation
 public import TauCeti.Analysis.Holder.Normed
 public import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic Hölder seminorms on time slabs
 
-For a function `v` on a set of parabolic space-time, typically the closed time slab `E × [a, b]`,
-the parabolic `α`-Hölder seminorm `[v]_{α,par}` is Mathlib's `eHolderNorm α v`, taken with respect
-to the parabolic distance `dist x y + √|t - s|`. This file identifies it with the supremum of the
+For a function $`v` on a set of parabolic space-time, typically the closed time slab
+$`E \times [a, b]`, the parabolic $`\alpha`-Hölder seminorm $`[v]_{\alpha,\mathrm{par}}` is
+Mathlib's $`\operatorname{eHolderNorm}(\alpha, v)`, taken with respect to the parabolic distance
+$`\operatorname{dist} x y + \sqrt{|}t - s|`. This file identifies it with the supremum of the
 parabolic difference quotients and, on slabs, compares it with two separate seminorms:
 
-* the *spatial* seminorm `spaceEHolderNorm α v`, the supremum over times `t` of the `α`-Hölder
-  seminorms of the slices `x ↦ v (x, t)`;
-* the *temporal* seminorm `timeEHolderNorm γ v`, the supremum over positions `x` of the
-  `γ`-Hölder seminorms of the slices `t ↦ v (x, t)`, with respect to the ordinary time distance
-  `|t - s|`.
+* the _spatial_ seminorm $`\operatorname{spaceEHolderNorm}(\alpha, v)`, the supremum over times $`t`
+  of the $`\alpha`-Hölder seminorms of the slices $`x \mapsto v (x, t)`;
+* the _temporal_ seminorm $`\operatorname{timeEHolderNorm}(\gamma, v)`, the supremum over positions
+  $`x` of the $`\gamma`-Hölder seminorms of the slices $`t \mapsto v (x, t)`, with respect to the
+  ordinary time distance $`|t - s|`.
 
-A function is parabolically `α`-Hölder exactly when it is `α`-Hölder in space and `α / 2`-Hölder
-in time, uniformly, with
-`max (spaceEHolderNorm α v) (timeEHolderNorm (α / 2) v) ≤ eHolderNorm α v`
-and `eHolderNorm α v ≤ spaceEHolderNorm α v + timeEHolderNorm (α / 2) v`.
+A function is parabolically $`\alpha`-Hölder exactly when it is $`\alpha`-Hölder in space and
+$`\alpha / 2`-Hölder in time, uniformly, with
+$`\max(\operatorname{spaceEHolderNorm}(\alpha, v), \operatorname{timeEHolderNorm}(\alpha / 2, v)) \le \operatorname{eHolderNorm}(\alpha, v)`
+and
+$`\operatorname{eHolderNorm}(\alpha, v) \le \operatorname{spaceEHolderNorm}(\alpha, v) + \operatorname{timeEHolderNorm}(\alpha / 2, v)`.
 
-For a function `u` of the coordinates, twice differentiable in space and differentiable in time,
-the temporal `(1 + α) / 2` seminorm of the spatial gradient `D_x u` on a slab is at most the sum of
-the parabolic `α` seminorms of the Hessian `D_x² u` and of the time derivative `∂ₜ u`. Thus this
-seminorm, which enters the norm of `C^{2+α, 1+α/2}`, is controlled by the other top-order terms.
+For a function $`u` of the coordinates, twice differentiable in space and differentiable in time,
+the temporal $`(1 + \alpha) / 2` seminorm of the spatial gradient $`D_x u` on a slab is at most the
+sum of the parabolic $`\alpha` seminorms of the Hessian $`D_x^2 u` and of the time derivative
+$`\partial_t u`. Thus this seminorm, which enters the norm of $`C^{2+\alpha, 1+\alpha/2}`, is
+controlled by the other top-order terms.
 
 Bounded Lipschitz maps on ordinary space-time also give uniformly parabolic Hölder maps
 under translations of space and time.
 
-Finally, a bounded `α`-Hölder field on space is a time-independent bounded parabolically
-`α`-Hölder field on any slab, since the spatial position is `1`-Lipschitz for the parabolic
-distance; symmetrically, a bounded `α / 2`-Hölder function on `[a, b]` lifts to a spatially
-constant bounded parabolically `α`-Hölder field, and separate uniform spatial `α`-Hölder and
-temporal `α / 2`-Hölder bounds assemble into an element of `HolderSpace α`. Precomposing with a
-spatial isometric equivalence or with time reversal gives linear isometric equivalences between
-slab Hölder spaces.
+Finally, a bounded $`\alpha`-Hölder field on space is a time-independent bounded parabolically
+$`\alpha`-Hölder field on any slab, since the spatial position is $`1`-Lipschitz for the parabolic
+distance; symmetrically, a bounded $`\alpha / 2`-Hölder function on $`[a, b]` lifts to a spatially
+constant bounded parabolically $`\alpha`-Hölder field, and separate uniform spatial $`\alpha`-Hölder
+and temporal $`\alpha / 2`-Hölder bounds assemble into an element of
+{forward_lean (ns := TauCeti.ParabolicSpaceTime)}`HolderSpace α`. Precomposing with a spatial
+isometric equivalence or with time reversal gives linear isometric equivalences between slab Hölder
+spaces.
 
 ## Main declarations
 
-* `TauCeti.ParabolicSpaceTime.exists_holderWith_comp_coords`: the bounded Lipschitz bridge
+* {forward}`TauCeti.ParabolicSpaceTime.exists_holderWith_comp_coords`: the bounded Lipschitz bridge
   from ordinary space-time to parabolic Hölder maps, uniformly under translation.
-* `TauCeti.ParabolicSpaceTime.eHolderNorm_eq_iSup_dist_add_sqrt`: the parabolic seminorm is the
-  supremum of `dist (v p) (v q) / (dist x y + √|t - s|) ^ α`.
-* `TauCeti.ParabolicSpaceTime.spaceEHolderNorm`, `TauCeti.ParabolicSpaceTime.timeEHolderNorm`:
-  the separate spatial and temporal seminorms.
-* `TauCeti.ParabolicSpaceTime.holderWith_of_holderOnWith_slab`: the time slices of a
+* {forward}`TauCeti.ParabolicSpaceTime.eHolderNorm_eq_iSup_dist_add_sqrt`: the parabolic seminorm is
+  the supremum of
+  $`\operatorname{dist} (v p) (v q) / (\operatorname{dist} x y + \sqrt{|}t - s|)^{\alpha}`.
+* {forward}`TauCeti.ParabolicSpaceTime.spaceEHolderNorm`,
+  {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm`: the separate spatial and temporal
+  seminorms.
+* {forward}`TauCeti.ParabolicSpaceTime.holderWith_of_holderOnWith_slab`: the time slices of a
   parabolically Hölder function on a slab are Hölder in space with the same constant.
-* `TauCeti.ParabolicSpaceTime.eHolderNorm_le_timeEHolderNorm`,
-  `TauCeti.ParabolicSpaceTime.memHolder_timeSlice_of_timeEHolderNorm_lt_top`: each time slice is
-  controlled by the temporal seminorm.
-* `TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_lipschitzWith`: reparametrizing time by a
-  `1`-Lipschitz map, such as a restriction or a time reversal, does not increase the temporal
+* {forward}`TauCeti.ParabolicSpaceTime.eHolderNorm_le_timeEHolderNorm`,
+  {forward}`TauCeti.ParabolicSpaceTime.memHolder_timeSlice_of_timeEHolderNorm_lt_top`: each time
+  slice is controlled by the temporal seminorm.
+* {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_lipschitzWith`: reparametrizing time by
+  a $`1`-Lipschitz map, such as a restriction or a time reversal, does not increase the temporal
   seminorm.
-* `TauCeti.ParabolicSpaceTime.timeEHolderNorm_comp_isometry`: postcomposition with an isometry
-  preserves the temporal seminorm.
-* `TauCeti.ParabolicSpaceTime.spaceEHolderNorm_le_eHolderNorm`,
-  `TauCeti.ParabolicSpaceTime.timeEHolderNorm_div_two_le_eHolderNorm`,
-  `TauCeti.ParabolicSpaceTime.eHolderNorm_le_spaceEHolderNorm_add_timeEHolderNorm`: the
+* {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_comp_isometry`: postcomposition with an
+  isometry preserves the temporal seminorm.
+* {forward}`TauCeti.ParabolicSpaceTime.spaceEHolderNorm_le_eHolderNorm`,
+  {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_div_two_le_eHolderNorm`,
+  {forward}`TauCeti.ParabolicSpaceTime.eHolderNorm_le_spaceEHolderNorm_add_timeEHolderNorm`: the
   comparison of the parabolic seminorm with the separate ones.
-* `TauCeti.ParabolicSpaceTime.memHolder_slab_iff`: the corresponding characterisation of
+* {forward}`TauCeti.ParabolicSpaceTime.memHolder_slab_iff`: the corresponding characterisation of
   parabolic Hölder functions.
-* `TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_timeEHolderNorm_add_spaceEHolderNorm`,
-  `TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_eHolderNorm_add_eHolderNorm`: control of the
-  temporal seminorm of the spatial gradient.
-* `TauCeti.HolderSpace.holderWith_slabMk`: the time slices of a parabolic Hölder field on a slab
-  are Hölder in space, with its norm as constant.
-* `TauCeti.HolderSpace.compSlabSpaceL`, `TauCeti.HolderSpace.compSlabTimeL`,
-  `TauCeti.HolderSpace.timeSliceL`, `TauCeti.HolderSpace.mem_range_compSlabTimeL_iff`,
-  `TauCeti.HolderSpace.ofHolderTime`: spatial `α`-Hölder fields and temporal `α / 2`-Hölder fields
-  viewed as parabolic `α`-Hölder fields on a slab, with time-slice left inverse, range
-  characterization, norm bounds, and norm preservation.
-* `TauCeti.HolderSpace.ofHolderSpaceTime`: parabolic `α`-Hölder fields assembled from separate
-  spatial and temporal bounds.
-* `TauCeti.HolderSpace.slabSpaceIsometryEquivLIE`, `TauCeti.HolderSpace.slabTimeReverseLIE`:
-  linear isometric equivalences between slab Hölder spaces induced by spatial isometries and time
-  reversal.
-* `TauCeti.HolderSpace.compLipschitzL_inclusion_compLipschitzL_slabProjIcc`,
-  `TauCeti.HolderSpace.norm_compLipschitzL_slabProjIcc`: holding a parabolic Hölder field on
-  `E × [a', b']` constant in time outside `[a', b']` extends it to a larger slab, keeping its norm.
+* {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_timeEHolderNorm_add_spaceEHolderNorm`,
+  {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_eHolderNorm_add_eHolderNorm`: control of
+  the temporal seminorm of the spatial gradient.
+* {forward}`TauCeti.HolderSpace.holderWith_slabMk`: the time slices of a parabolic Hölder field on a
+  slab are Hölder in space, with its norm as constant.
+* {forward}`TauCeti.HolderSpace.compSlabSpaceL`, {forward}`TauCeti.HolderSpace.compSlabTimeL`,
+  {forward}`TauCeti.HolderSpace.timeSliceL`,
+  {forward}`TauCeti.HolderSpace.mem_range_compSlabTimeL_iff`,
+  {forward}`TauCeti.HolderSpace.ofHolderTime`: spatial $`\alpha`-Hölder fields and temporal
+  $`\alpha / 2`-Hölder fields viewed as parabolic $`\alpha`-Hölder fields on a slab, with time-slice
+  left inverse, range characterization, norm bounds, and norm preservation.
+* {forward}`TauCeti.HolderSpace.ofHolderSpaceTime`: parabolic $`\alpha`-Hölder fields assembled from
+  separate spatial and temporal bounds.
+* {forward}`TauCeti.HolderSpace.slabSpaceIsometryEquivLIE`,
+  {forward}`TauCeti.HolderSpace.slabTimeReverseLIE`: linear isometric equivalences between slab
+  Hölder spaces induced by spatial isometries and time reversal.
+* {forward}`TauCeti.HolderSpace.compLipschitzL_inclusion_compLipschitzL_slabProjIcc`,
+  {forward}`TauCeti.HolderSpace.norm_compLipschitzL_slabProjIcc`: holding a parabolic Hölder field
+  on $`E \times [a', b']` constant in time outside $`[a', b']` extends it to a larger slab, keeping
+  its norm.
 
 ## References
 
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004.
 -/
 
 public section
@@ -105,7 +116,7 @@ namespace HolderOnWith
 variable {E F : Type*} [PseudoEMetricSpace E] [PseudoEMetricSpace F]
   {C α : ℝ≥0} {g : ℝ → F}
 
-/-- An `α / 2`-Hölder function on a set of times pulls back to an `α`-Hölder function
+/-- An $`\alpha / 2`-Hölder function on a set of times pulls back to an {lean}`α`-Hölder function
 on any parabolic set whose time coordinates lie in that set, with the same constant. -/
 theorem comp_parabolicTime {s : Set (TauCeti.ParabolicSpaceTime E)} {t : Set ℝ}
     (hg : HolderOnWith C (α / 2) g t)
@@ -124,8 +135,8 @@ theorem comp_parabolicTime {s : Set (TauCeti.ParabolicSpaceTime E)} {t : Set ℝ
       gcongr
       exact TauCeti.ParabolicSpaceTime.edist_time_rpow_le p q
 
-/-- A function that is `α / 2`-Hölder on `[a, b]` is `α`-Hölder on the parabolic
-slab over `[a, b]`, with the same constant. -/
+/-- A function that is $`\alpha / 2`-Hölder on $`[a, b]` is {lean}`α`-Hölder on the parabolic
+slab over $`[a, b]`, with the same constant. -/
 theorem comp_parabolicTime_slab {a b : ℝ} (hg : HolderOnWith C (α / 2) g (Icc a b)) :
     HolderWith C α (fun p : TauCeti.ParabolicSpaceTime.slab (E := E) a b ↦
       g (p : TauCeti.ParabolicSpaceTime E).time) :=
@@ -135,7 +146,7 @@ end HolderOnWith
 
 namespace HolderWith
 
-/-- An `α / 2`-Hölder function of time is `α`-Hölder on parabolic space-time, with the
+/-- An $`\alpha / 2`-Hölder function of time is {lean}`α`-Hölder on parabolic space-time, with the
 same constant. -/
 theorem comp_parabolicTime {E F : Type*} [PseudoEMetricSpace E] [PseudoEMetricSpace F]
     {C α : ℝ≥0} {g : ℝ → F} (hg : HolderWith C (α / 2) g) :
@@ -192,9 +203,10 @@ theorem exists_holderWith_comp_coords [NormedAddCommGroup E] [NormedAddCommGroup
     exact (hbig _ _).trans (le_max_right _ _)
   simpa using hzero.of_le_of_le hlip.holderWith (by positivity : 0 ≤ α) hα
 
-/-- The parabolic Hölder seminorm of a function on a set of parabolic space-time is the supremum
-of the parabolic difference quotients `dist (v p) (v q) / (dist x y + √|t - s|) ^ α` over distinct
-points `p = (x, t)` and `q = (y, s)`. -/
+/-- The parabolic Hölder seminorm of a function on a set of parabolic space-time is the supremum of
+the parabolic difference quotients
+$`\operatorname{dist} (v p) (v q) / (\operatorname{dist} x y + \sqrt{|}t - s|)^{\alpha}` over
+distinct points $`p = (x, t)` and $`q = (y, s)`. -/
 theorem eHolderNorm_eq_iSup_dist_add_sqrt [MetricSpace E] [PseudoMetricSpace F] (α : ℝ≥0)
     {S : Set (ParabolicSpaceTime E)} (v : S → F) :
     eHolderNorm α v = ⨆ (p) (q) (_ : p ≠ q), ENNReal.ofReal (dist (v p) (v q) /
@@ -204,26 +216,27 @@ theorem eHolderNorm_eq_iSup_dist_add_sqrt [MetricSpace E] [PseudoMetricSpace F] 
 
 variable [PseudoEMetricSpace F]
 
-/-- The spatial `α`-Hölder seminorm of a function on the slab `E × [a, b]`: the supremum over
-times `t ∈ [a, b]` of the `α`-Hölder seminorms of the slices `x ↦ v (x, t)`. -/
+/-- The spatial {lean}`α`-Hölder seminorm of a function on the slab $`E \times [a, b]`: the supremum
+over times $`t \in [a, b]` of the {lean}`α`-Hölder seminorms of the slices $`x \mapsto v (x, t)`. -/
 def spaceEHolderNorm [PseudoEMetricSpace E] (α : ℝ≥0) (v : slab (E := E) a b → F) : ℝ≥0∞ :=
   ⨆ t : Icc a b, eHolderNorm α fun x => v (slabMk x t)
 
-/-- The temporal `γ`-Hölder seminorm of a function on the slab `E × [a, b]`: the supremum over
-positions `x` of the `γ`-Hölder seminorms of the slices `t ↦ v (x, t)`, with respect to the
-ordinary distance `|t - s|` on `[a, b]`. -/
+/-- The temporal {lean}`γ`-Hölder seminorm of a function on the slab $`E \times [a, b]`: the
+supremum over positions $`x` of the {lean}`γ`-Hölder seminorms of the slices $`t \mapsto v (x, t)`,
+with respect to the ordinary distance $`|t - s|` on $`[a, b]`. -/
 def timeEHolderNorm (γ : ℝ≥0) (v : slab (E := E) a b → F) : ℝ≥0∞ :=
   ⨆ x : E, eHolderNorm γ fun t : Icc a b => v (slabMk x t)
 
-/-- The spatial seminorm is bounded by `C` exactly when every time slice satisfies the
-`α`-Hölder inequality with constant `C`. -/
+/-- The spatial seminorm is bounded by {lean}`C` exactly when every time slice satisfies the
+{lean}`α`-Hölder inequality with constant {lean}`C`. -/
 theorem spaceEHolderNorm_le_iff [MetricSpace E] {α : ℝ≥0} {v : slab (E := E) a b → F} {C : ℝ≥0∞} :
     spaceEHolderNorm α v ≤ C ↔ ∀ (t : Icc a b) (x y : E),
       edist (v (slabMk x t)) (v (slabMk y t)) ≤ C * edist x y ^ (α : ℝ) := by
   simp only [spaceEHolderNorm, iSup_le_iff, eHolderNorm_le_iff]
 
-/-- A function of the coordinates that is parabolically `α`-Hölder on the slab `E × [a, b]` is
-`α`-Hölder in space, with the same constant, on every time slice of the slab. -/
+/-- A function of the coordinates that is parabolically {lean}`α`-Hölder on the slab
+$`E \times [a, b]` is {lean}`α`-Hölder in space, with the same constant, on every time slice of the
+slab. -/
 theorem holderWith_of_holderOnWith_slab [PseudoEMetricSpace E] {f : ℝ → E → F} {H α : ℝ≥0}
     {s : ℝ} (hpar : HolderOnWith H α (fun p : ParabolicSpaceTime E => f p.time p.space)
       (slab a b)) (hs : s ∈ Icc a b) : HolderWith H α (f s) := by
@@ -231,8 +244,8 @@ theorem holderWith_of_holderOnWith_slab [PseudoEMetricSpace E] {f : ℝ → E �
   simpa [edist_ofCoords] using hpar (ofCoords y s) (by simpa using hs) (ofCoords z s)
     (by simpa using hs)
 
-/-- The temporal seminorm is bounded by `C` exactly when every spatial position satisfies the
-`γ`-Hölder inequality in time with constant `C`. -/
+/-- The temporal seminorm is bounded by {lean}`C` exactly when every spatial position satisfies the
+{lean}`γ`-Hölder inequality in time with constant {lean}`C`. -/
 theorem timeEHolderNorm_le_iff {γ : ℝ≥0} {v : slab (E := E) a b → F} {C : ℝ≥0∞} :
     timeEHolderNorm γ v ≤ C ↔ ∀ (x : E) (t s : Icc a b),
       edist (v (slabMk x t)) (v (slabMk x s)) ≤ C * edist t s ^ (γ : ℝ) := by
@@ -243,15 +256,15 @@ theorem eHolderNorm_le_timeEHolderNorm (γ : ℝ≥0) (v : slab (E := E) a b →
     eHolderNorm γ (fun t : Icc a b => v (slabMk x t)) ≤ timeEHolderNorm γ v :=
   le_iSup (fun x => eHolderNorm γ fun t : Icc a b => v (slabMk x t)) x
 
-/-- If the temporal `γ`-seminorm is finite, then every time slice is `γ`-Hölder. -/
+/-- If the temporal {lean}`γ`-seminorm is finite, then every time slice is {lean}`γ`-Hölder. -/
 theorem memHolder_timeSlice_of_timeEHolderNorm_lt_top {γ : ℝ≥0} {v : slab (E := E) a b → F}
     (h : timeEHolderNorm γ v < ∞) (x : E) : MemHolder γ fun t : Icc a b => v (slabMk x t) :=
   eHolderNorm_lt_top.1 ((eHolderNorm_le_timeEHolderNorm γ v x).trans_lt h)
 
-/-- Reparametrizing time by a `1`-Lipschitz map does not increase the temporal seminorm: if
-`w (x, t) = v (x, φ t)` on the slab `E × [a', b']` for a `1`-Lipschitz `φ : [a', b'] → [a, b]`,
-such as the inclusion of a subinterval or the reversal `t ↦ T - t`, then
-`[w]_{t,γ} ≤ [v]_{t,γ}`. -/
+/-- Reparametrizing time by a $`1`-Lipschitz map does not increase the temporal seminorm: if
+$`w(x, t) = v(x, \varphi(t))` on the slab $`E \times [a', b']` for a $`1`-Lipschitz
+$`\varphi : [a', b'] \to [a, b]`, such as the inclusion of a subinterval or the reversal
+$`t \mapsto T - t`, then $`[w]_{t,\gamma} \le [v]_{t,\gamma}`. -/
 theorem timeEHolderNorm_le_of_lipschitzWith {a' b' : ℝ} {γ : ℝ≥0} {v : slab (E := E) a b → F}
     {w : slab (E := E) a' b' → F} {φ : Icc a' b' → Icc a b} (hφ : LipschitzWith 1 φ)
     (hw : ∀ x t, w (slabMk x t) = v (slabMk x (φ t))) :
@@ -285,16 +298,16 @@ theorem spaceEHolderNorm_le_eHolderNorm (α : ℝ≥0) (v : slab (E := E) a b �
   refine spaceEHolderNorm_le_iff.2 fun t x y => ?_
   simpa [edist_slabMk] using edist_le_eHolderNorm_mul α v (slabMk x t) (slabMk y t)
 
-/-- The temporal `α / 2`-seminorm is bounded by the parabolic `α`-seminorm: at a common position,
-the parabolic distance is the square root of the time distance. -/
+/-- The temporal $`\alpha / 2`-seminorm is bounded by the parabolic {lean}`α`-seminorm: at a common
+position, the parabolic distance is the square root of the time distance. -/
 theorem timeEHolderNorm_div_two_le_eHolderNorm (α : ℝ≥0) (v : slab (E := E) a b → F) :
     timeEHolderNorm (α / 2) v ≤ eHolderNorm α v := by
   refine timeEHolderNorm_le_iff.2 fun x t s => ?_
   rw [← edist_slabMk_same_space_rpow x t s]
   exact edist_le_eHolderNorm_mul α v (slabMk x t) (slabMk x s)
 
-/-- The parabolic `α`-seminorm is bounded by the sum of the spatial `α`-seminorm and the temporal
-`α / 2`-seminorm. -/
+/-- The parabolic {lean}`α`-seminorm is bounded by the sum of the spatial {lean}`α`-seminorm and the
+temporal $`\alpha / 2`-seminorm. -/
 theorem eHolderNorm_le_spaceEHolderNorm_add_timeEHolderNorm (α : ℝ≥0)
     (v : slab (E := E) a b → F) :
     eHolderNorm α v ≤ spaceEHolderNorm α v + timeEHolderNorm (α / 2) v := by
@@ -323,9 +336,9 @@ theorem eHolderNorm_le_spaceEHolderNorm_add_timeEHolderNorm (α : ℝ≥0)
         rw [add_mul]
         gcongr
 
-/-- A function on a slab that is `α`-Hölder in space with constant `C₁` on every time slice and
-`α / 2`-Hölder in time with constant `C₂` at every position is parabolically `α`-Hölder with
-constant `C₁ + C₂`. -/
+/-- A function on a slab that is {lean}`α`-Hölder in space with constant {lean}`C₁` on every time
+slice and $`\alpha / 2`-Hölder in time with constant {lean}`C₂` at every position is parabolically
+{lean}`α`-Hölder with constant $`C_1 + C_2`. -/
 theorem holderWith_of_holderWith_slices {α C₁ C₂ : ℝ≥0} {v : slab (E := E) a b → F}
     (hspace : ∀ t : Icc a b, HolderWith C₁ α fun x ↦ v (slabMk x t))
     (htime : ∀ x : E, HolderWith C₂ (α / 2) fun t : Icc a b ↦ v (slabMk x t)) :
@@ -336,8 +349,8 @@ theorem holderWith_of_holderWith_slices {α C₁ C₂ : ℝ≥0} {v : slab (E :=
   intro p q
   simpa only [ENNReal.coe_add] using eHolderNorm_le_iff.1 h p q
 
-/-- A function on a slab is parabolically `α`-Hölder exactly when it is `α`-Hölder in space and
-`α / 2`-Hölder in time, uniformly in the other variable. -/
+/-- A function on a slab is parabolically {lean}`α`-Hölder exactly when it is {lean}`α`-Hölder in
+space and $`\alpha / 2`-Hölder in time, uniformly in the other variable. -/
 theorem memHolder_slab_iff {α : ℝ≥0} {v : slab (E := E) a b → F} :
     MemHolder α v ↔ spaceEHolderNorm α v < ∞ ∧ timeEHolderNorm (α / 2) v < ∞ := by
   rw [← eHolderNorm_lt_top]
@@ -356,11 +369,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {a b : ℝ} {u : E → ℝ → F}
   {u' : E → ℝ → E →L[ℝ] F} {u'' : E → ℝ → E →L[ℝ] E →L[ℝ] F} {uₜ : E → ℝ → F}
 
-/-- **The temporal seminorm of the spatial gradient is controlled.** Let `u (x, t)` be twice
-differentiable in `x ∈ E` and differentiable in `t` within `[a, b]`, with spatial derivatives
-`u'`, `u''` and time derivative `uₜ`. On the slab `E × [a, b]`, the temporal `(1 + α) / 2`
-seminorm of the gradient `u'` is at most the sum of the temporal `α / 2` seminorm of the Hessian
-`u''` and the spatial `α` seminorm of `uₜ`. -/
+/-- *The temporal seminorm of the spatial gradient is controlled.* Let $`u(x, t)` be twice
+differentiable in $`x \in E` and differentiable in $`t` within $`[a, b]`, with spatial derivatives
+{lean}`u'`, {lean}`u''` and time derivative {lean}`uₜ`. On the slab $`E \times [a, b]`, the temporal
+$`(1 + \alpha) / 2` seminorm of the gradient {lean}`u'` is at most the sum of the temporal
+$`\alpha / 2` seminorm of the Hessian {lean}`u''` and the spatial {lean}`α` seminorm of {lean}`uₜ`.
+-/
 theorem timeEHolderNorm_le_timeEHolderNorm_add_spaceEHolderNorm (α : ℝ≥0)
     (hu' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u · t) (u' y t) y)
     (hu'' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u' · t) (u'' y t) y)
@@ -388,10 +402,10 @@ theorem timeEHolderNorm_le_timeEHolderNorm_add_spaceEHolderNorm (α : ℝ≥0)
       s.property
   simpa [ENNReal.coe_toNNReal h₂, ENNReal.coe_toNNReal hₜ, Subtype.edist_eq] using this
 
-/-- **The temporal seminorm of the spatial gradient is controlled by parabolic seminorms.** On
-the slab `E × [a, b]`, the temporal `(1 + α) / 2` seminorm of the spatial gradient of `u` is at
-most the sum of the parabolic `α` seminorms of its Hessian and of its time derivative. In
-particular it is finite whenever these are. -/
+/-- *The temporal seminorm of the spatial gradient is controlled by parabolic seminorms.* On the
+slab $`E \times [a, b]`, the temporal $`(1 + \alpha) / 2` seminorm of the spatial gradient of
+{lean}`u` is at most the sum of the parabolic {lean}`α` seminorms of its Hessian and of its time
+derivative. In particular it is finite whenever these are. -/
 theorem timeEHolderNorm_le_eHolderNorm_add_eHolderNorm (α : ℝ≥0)
     (hu' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u · t) (u' y t) y)
     (hu'' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u' · t) (u'' y t) y)
@@ -434,9 +448,9 @@ theorem holderWith_slabMk (F : HolderSpace α (slab (E := E) a b) Y) (t : Icc a 
 
 /-! ### Spatial, temporal, and separate space-time Hölder fields on a slab -/
 
-/-- A bounded `α`-Hölder field on space, viewed as a time-independent bounded parabolically
-`α`-Hölder field on the slab `E × [a, b]`: precomposition with the spatial position, which is
-`1`-Lipschitz for the parabolic distance. -/
+/-- A bounded {lean}`α`-Hölder field on space, viewed as a time-independent bounded parabolically
+{lean}`α`-Hölder field on the slab $`E \times [a, b]`: precomposition with the spatial position,
+which is $`1`-Lipschitz for the parabolic distance. -/
 def compSlabSpaceL : HolderSpace α E Y →L[ℝ] HolderSpace α (slab (E := E) a b) Y :=
   compLipschitzL _ lipschitzWith_slabSpace
 
@@ -456,7 +470,8 @@ theorem norm_compSlabSpaceL_apply_le (f : HolderSpace α E Y) :
     ‖(compSlabSpaceL f : HolderSpace α (slab (E := E) a b) Y)‖ ≤ ‖f‖ :=
   (compSlabSpaceL.le_of_opNorm_le norm_compSlabSpaceL_le_one f).trans_eq (one_mul _)
 
-/-- On a nonempty time interval, lifting a spatial `α`-Hölder field to a slab preserves its norm. -/
+/-- On a nonempty time interval, lifting a spatial {lean}`α`-Hölder field to a slab preserves its
+norm. -/
 @[simp] theorem norm_compSlabSpaceL_apply [Nonempty (Icc a b)] (f : HolderSpace α E Y) :
     ‖compSlabSpaceL (a := a) (b := b) f‖ = ‖f‖ := by
   obtain ⟨t₀⟩ := ‹Nonempty (Icc a b)›
@@ -464,8 +479,8 @@ theorem norm_compSlabSpaceL_apply_le (f : HolderSpace α E Y) :
     (norm_le_norm_of_apply_comp (ι := (slabMk · t₀)) (fun _ ↦ by simp)
       fun _ _ ↦ by simp [edist_slabMk])
 
-/-- A bounded `α / 2`-Hölder function of time on `[a, b]`, viewed as a spatially constant bounded
-parabolically `α`-Hölder field on the slab `E × [a, b]`. -/
+/-- A bounded $`\alpha / 2`-Hölder function of time on $`[a, b]`, viewed as a spatially constant
+bounded parabolically {lean}`α`-Hölder field on the slab $`E \times [a, b]`. -/
 def compSlabTimeL : HolderSpace (α / 2) (Icc a b) Y →L[ℝ] HolderSpace α (slab (E := E) a b) Y :=
   (castLIE (div_mul_cancel₀ α two_ne_zero)).toLinearIsometry.toContinuousLinearMap.comp
     (compHolderL slabTime continuous_slabTime holderWith_slabTime)
@@ -473,8 +488,8 @@ def compSlabTimeL : HolderSpace (α / 2) (Icc a b) Y →L[ℝ] HolderSpace α (s
 @[simp] theorem compSlabTimeL_apply (f : HolderSpace (α / 2) (Icc a b) Y) (p : slab (E := E) a b) :
     compSlabTimeL f p = f (slabTime p) := by simp [compSlabTimeL]
 
-/-- Viewing a temporal `α / 2`-Hölder function on a slab does not increase its norm, even when the
-spatial fibre is empty. -/
+/-- Viewing a temporal $`\alpha / 2`-Hölder function on a slab does not increase its norm, even when
+the spatial fibre is empty. -/
 theorem norm_compSlabTimeL_le_one :
     ‖compSlabTimeL (α := α) (E := E) (Y := Y) (a := a) (b := b)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
@@ -482,13 +497,13 @@ theorem norm_compSlabTimeL_le_one :
       norm_compHolderL_apply_le continuous_slabTime (holderWith_slabTime (E := E)) f
 
 /-- The Hölder-space norm of a spatially constant field on a slab is at most that of the temporal
-field on `[a, b]`. -/
+field on $`[a, b]`. -/
 theorem norm_compSlabTimeL_apply_le (f : HolderSpace (α / 2) (Icc a b) Y) :
     ‖compSlabTimeL (E := E) f‖ ≤ ‖f‖ :=
   (compSlabTimeL.le_of_opNorm_le norm_compSlabTimeL_le_one f).trans_eq (one_mul _)
 
-/-- On a nonempty spatial domain, lifting a temporal `α / 2`-Hölder function to a slab preserves
-its norm. -/
+/-- On a nonempty spatial domain, lifting a temporal $`\alpha / 2`-Hölder function to a slab
+preserves its norm. -/
 @[simp] theorem norm_compSlabTimeL_apply [Nonempty E] (f : HolderSpace (α / 2) (Icc a b) Y) :
     ‖compSlabTimeL (E := E) f‖ = ‖f‖ := by
   obtain ⟨x⟩ := ‹Nonempty E›
@@ -496,14 +511,15 @@ its norm. -/
     (norm_le_norm_of_apply_comp (ι := slabMk x) (fun _ ↦ by simp)
       fun t s ↦ (edist_slabMk_same_space_rpow x t s α).le)
 
-/-- Evaluating a parabolic `α`-Hölder field on `slab a b` along the time slice at a fixed spatial
-point `x`, as a bounded linear map into `HolderSpace (α / 2) (Icc a b) Y`. -/
+/-- Evaluating a parabolic {lean}`α`-Hölder field on {lean}`slab a b` along the time slice at a
+fixed spatial point {lean}`x`, as a bounded linear map into {lean}`HolderSpace (α / 2) (Icc a b) Y`.
+-/
 def timeSliceL (x : E) :
     HolderSpace α (slab (E := E) a b) Y →L[ℝ] HolderSpace (α / 2) (Icc a b) Y :=
   (castLIE (mul_one_div α 2)).toLinearIsometry.toContinuousLinearMap.comp
     (compHolderL (timeSlice x) (timeSlice x).continuous (holderWith_timeSlice x))
 
-/-- Evaluation of `timeSliceL` at a time point in `[a, b]`. -/
+/-- Evaluation of {name}`timeSliceL` at a time point in $`[a, b]`. -/
 @[simp]
 theorem timeSliceL_apply (x : E) (F : HolderSpace α (slab (E := E) a b) Y) (t : Icc a b) :
     timeSliceL x F t = F (slabMk x t) := by
@@ -518,7 +534,7 @@ theorem norm_timeSliceL_apply_le (x : E) (F : HolderSpace α (slab (E := E) a b)
       (holderWith_timeSlice x) F
 
 /-- Evaluating a parabolic Hölder field along a fixed spatial time slice has operator norm at
-most `1`. -/
+most $`1`. -/
 theorem norm_timeSliceL_le_one (x : E) :
     ‖(timeSliceL x :
       HolderSpace α (slab (E := E) a b) Y →L[ℝ] HolderSpace (α / 2) (Icc a b) Y)‖ ≤ 1 :=
@@ -533,8 +549,8 @@ theorem timeSliceL_compSlabTimeL (x : E) (f : HolderSpace (α / 2) (Icc a b) Y) 
   ext t
   simp
 
-/-- A parabolic `α`-Hölder field on `slab a b` lies in the range of `compSlabTimeL` if and only
-if it is independent of the spatial coordinate. -/
+/-- A parabolic {lean}`α`-Hölder field on {lean}`slab a b` lies in the range of
+{name}`compSlabTimeL` if and only if it is independent of the spatial coordinate. -/
 theorem mem_range_compSlabTimeL_iff (F : HolderSpace α (slab (E := E) a b) Y) :
     F ∈ Set.range (compSlabTimeL (α := α) (E := E) (Y := Y) (a := a) (b := b)) ↔
       ∀ x y : E, ∀ t : Icc a b, F (slabMk x t) = F (slabMk y t) := by
@@ -550,8 +566,8 @@ theorem mem_range_compSlabTimeL_iff (F : HolderSpace α (slab (E := E) a b) Y) :
       exact h x (p : ParabolicSpaceTime E).space (slabTime p)
     · refine ⟨0, ext fun p ↦ False.elim (hE ⟨(p : ParabolicSpaceTime E).space⟩)⟩
 
-/-- Lift an `(α / 2)`-Hölder map `f : ℝ → Y` on `[a, b]` (`0 < α`) to a spatially constant bounded
-parabolically `α`-Hölder field on `E × [a, b]`. -/
+/-- Lift an $`(\alpha / 2)`-Hölder map $`f : \mathbb{R} \to Y` on $`[a, b]` ($`0 < \alpha`) to a
+spatially constant bounded parabolically {lean}`α`-Hölder field on $`E \times [a, b]`. -/
 def ofHolderTime (hα : 0 < α) {H : ℝ≥0} {f : ℝ → Y}
     (hH : HolderOnWith H (α / 2) f (Icc a b)) : HolderSpace α (slab (E := E) a b) Y :=
   compSlabTimeL (ofHolderOnWith (half_pos hα) (Metric.isBounded_Icc a b) hH)
@@ -560,17 +576,19 @@ def ofHolderTime (hα : 0 < α) {H : ℝ≥0} {f : ℝ → Y}
     (hH : HolderOnWith H (α / 2) f (Icc a b)) (p : slab (E := E) a b) :
     ofHolderTime hα hH p = f (slabTime p) := by simp [ofHolderTime]
 
-/-- If `f` is bounded in norm by `M` and `(α / 2)`-Hölder with constant `H` on `[a, b]`, its
-spatially constant lift `ofHolderTime` has parabolic `α`-Hölder norm at most `M + H`. -/
+/-- If {lean}`f` is bounded in norm by {lean}`M` and $`(\alpha / 2)`-Hölder with constant {lean}`H`
+on $`[a, b]`, its spatially constant lift {name}`ofHolderTime` has parabolic {lean}`α`-Hölder norm
+at most $`M + H`. -/
 theorem norm_ofHolderTime_le (hα : 0 < α) {M H : ℝ≥0} {f : ℝ → Y}
     (hM : ∀ t ∈ Icc a b, ‖f t‖ ≤ M) (hH : HolderOnWith H (α / 2) f (Icc a b)) :
     ‖ofHolderTime (E := E) hα hH‖ ≤ (M : ℝ) + H :=
   (norm_compSlabTimeL_apply_le _).trans
     (norm_ofHolderOnWith_le (half_pos hα) (Metric.isBounded_Icc a b) M.coe_nonneg hM hH)
 
-/-- Assemble a bounded parabolically `α`-Hölder field on `E × [a, b]` (with `0 < α`) from a map
-`f : E → ℝ → Y` bounded by `M` on `E × [a, b]`, uniformly `α`-Hölder in space on each time slice,
-and uniformly `α / 2`-Hölder in time on `[a, b]` at each spatial position. -/
+/-- Assemble a bounded parabolically {lean}`α`-Hölder field on $`E \times [a, b]` (with
+$`0 < \alpha`) from a map $`f : E \to \mathbb{R} \to Y` bounded by {lean}`M` on $`E \times [a, b]`,
+uniformly {lean}`α`-Hölder in space on each time slice, and uniformly $`\alpha / 2`-Hölder in time
+on $`[a, b]` at each spatial position. -/
 def ofHolderSpaceTime (hα : 0 < α) {M K H : ℝ≥0} {f : E → ℝ → Y}
     (hM : ∀ x, ∀ t ∈ Icc a b, ‖f x t‖ ≤ M) (hK : ∀ t ∈ Icc a b, HolderWith K α (f · t))
     (hH : ∀ x, HolderOnWith H (α / 2) (f x) (Icc a b)) : HolderSpace α (slab (E := E) a b) Y :=
@@ -586,7 +604,7 @@ def ofHolderSpaceTime (hα : 0 < α) {M K H : ℝ≥0} {f : E → ℝ → Y}
     ofHolderSpaceTime hα hM hK hH p = f (p : ParabolicSpaceTime E).space (slabTime p) := by
   simp [ofHolderSpaceTime, ofBoundedContinuousFunction_apply]
 
-/-- The parabolic `α`-Hölder norm of `ofHolderSpaceTime` is at most `M + K + H`. -/
+/-- The parabolic {lean}`α`-Hölder norm of {name}`ofHolderSpaceTime` is at most $`M + K + H`. -/
 theorem norm_ofHolderSpaceTime_le (hα : 0 < α) {M K H : ℝ≥0} {f : E → ℝ → Y}
     (hM : ∀ x, ∀ t ∈ Icc a b, ‖f x t‖ ≤ M) (hK : ∀ t ∈ Icc a b, HolderWith K α (f · t))
     (hH : ∀ x, HolderOnWith H (α / 2) (f x) (Icc a b)) :
@@ -597,8 +615,9 @@ theorem norm_ofHolderSpaceTime_le (hα : 0 < α) {M K H : ℝ≥0} {f : E → �
   · convert holderWith_of_space_time hK hH using 1; ext p; simp
 
 /-- Pulling back a bounded parabolic Hölder field along a spatial isometric equivalence
-`e : E ≃ᵢ E'`, as a linear isometric equivalence
-`C_b^{α,α/2}(E' × [a, b]) ≃ₗᵢ C_b^{α,α/2}(E × [a, b])`. -/
+{lean}`e : E ≃ᵢ E'`, as a linear isometric equivalence
+$`C_b^{\alpha,\alpha/2}(E' \times [a, b]) \simeq_{\ell i} C_b^{\alpha,\alpha/2}(E \times [a, b])`.
+-/
 def slabSpaceIsometryEquivLIE {E' : Type*} [MetricSpace E'] (e : E ≃ᵢ E') :
     HolderSpace α (slab (E := E') a b) Y ≃ₗᵢ[ℝ] HolderSpace α (slab (E := E) a b) Y :=
   compIsometryEquivLIE α Y (slabSpaceIsometryEquiv e)
@@ -615,9 +634,10 @@ theorem slabSpaceIsometryEquivLIE_symm {E' : Type*} [MetricSpace E'] (e : E ≃�
       slabSpaceIsometryEquivLIE e.symm := by
   simp [slabSpaceIsometryEquivLIE]
 
-/-- Time reversal `t ↦ T - t` on bounded parabolic Hölder fields, as a linear isometric
-equivalence `C_b^{α,α/2}(E × [a, b]) ≃ₗᵢ C_b^{α,α/2}(E × [a', b'])` where `a' = T - b` and
-`b' = T - a`. -/
+/-- Time reversal $`t \mapsto T - t` on bounded parabolic Hölder fields, as a linear isometric
+equivalence
+$`C_b^{\alpha,\alpha/2}(E \times [a, b]) \simeq_{\ell i} C_b^{\alpha,\alpha/2}(E \times [a', b'])`
+where $`a' = T - b` and $`b' = T - a`. -/
 def slabTimeReverseLIE {a' b' : ℝ} (T : ℝ) (ha : a' = T - b) (hb : b' = T - a) :
     HolderSpace α (slab (E := E) a b) Y ≃ₗᵢ[ℝ] HolderSpace α (slab (E := E) a' b') Y :=
   compIsometryEquivLIE α Y (slabTimeReverse T ha hb)
@@ -640,8 +660,8 @@ theorem slabTimeReverseLIE_eq_compLipschitzL {a' b' : ℝ} (T : ℝ) (ha : a' = 
       compLipschitzL _ (slabTimeReverse T ha hb).isometry.lipschitzWith f :=
   compIsometryEquivLIE_eq_compLipschitzL _ f
 
-/-- Holding a bounded Hölder map on `E × [a', b']` constant in time outside `[a', b']`, and then
-restricting it back to `E × [a', b']`, gives the original map. -/
+/-- Holding a bounded Hölder map on $`E \times [a', b']` constant in time outside $`[a', b']`, and
+then restricting it back to $`E \times [a', b']`, gives the original map. -/
 @[simp]
 theorem compLipschitzL_inclusion_compLipschitzL_slabProjIcc {a' b' : ℝ} (h : a' ≤ b')
     (hs : slab (E := E) a' b' ⊆ slab a b) (f : HolderSpace α (slab (E := E) a' b') Y) :
@@ -649,8 +669,8 @@ theorem compLipschitzL_inclusion_compLipschitzL_slabProjIcc {a' b' : ℝ} (h : a
         (compLipschitzL _ (lipschitzWith_slabProjIcc (a := a) (b := b) h) f) = f :=
   ext fun p ↦ by simp
 
-/-- Holding a bounded Hölder map on `E × [a', b']` constant in time outside `[a', b']`, as a map
-on the larger slab `E × [a, b]`, keeps its norm. -/
+/-- Holding a bounded Hölder map on $`E \times [a', b']` constant in time outside $`[a', b']`, as a
+map on the larger slab $`E \times [a, b]`, keeps its norm. -/
 theorem norm_compLipschitzL_slabProjIcc {a' b' : ℝ} (h : a' ≤ b')
     (hs : slab (E := E) a' b' ⊆ slab a b) (f : HolderSpace α (slab (E := E) a' b') Y) :
     ‖compLipschitzL _ (lipschitzWith_slabProjIcc (a := a) (b := b) h) f‖ = ‖f‖ := by

@@ -6,38 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder continuity of the gradient for `-Δu = -div G`
+# Hölder continuity of the gradient for $`-\Delta u = -\operatorname{div} G`
 
-Let `u ∈ H¹(Ω)` be a weak solution of `-Δu = -div G` in an open set `Ω ⊆ ℝ^{n+1}`, that is
+Let $`u \in H^1(\Omega)` be a weak solution of $`-\Delta u = -\operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, that is
 
-`∫_Ω ⟨∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ` on `Ω`,
+$`\int_{\Omega} \langle\nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi` on $`\Omega`,
 
-and let `0 < α < 1`. This file proves that `∇u` is as regular as `G` in the interior: if the open
-`R`-thickening `S_R` of a set `S` lies in `Ω` and `G` is `α`-Hölder on `S_R` with constant `K`,
-then the precise representative of `∇u` is `α`-Hölder on `S` with constant
-`C (K + R^{-(n+1)/2-α} ‖∇u‖_{L²(Ω)})`, where `C` depends only on `n` and `α`. This is the
-interior Schauder estimate for the Laplacian in divergence form,
-`[∇u]_{α, S} ≤ C ([G]_{α, S_R} + R^{-(n+1)/2-α} ‖∇u‖_{L²(Ω)})`.
+and let $`0 < \alpha < 1`. This file proves that $`\nabla u` is as regular as $`G` in the interior:
+if the open $`R`-thickening $`S_R` of a set $`S` lies in $`\Omega` and $`G` is $`\alpha`-Hölder on
+$`S_R` with constant $`K`, then the precise representative of $`\nabla u` is $`\alpha`-Hölder on
+$`S` with constant $`C (K + R^{-(n+1)/2-\alpha} \|\nabla u\|_{L^2(\Omega)})`, where $`C` depends
+only on $`n` and $`\alpha`. This is the interior Schauder estimate for the Laplacian in divergence
+form,
+$`[\nabla u]_{\alpha, S} \le C ([G]_{\alpha, S_R} + R^{-(n+1)/2-\alpha} \|\nabla u\|_{L^2(\Omega)})`.
 
-It is the case `a = 1` of the estimate for divergence-form equations with Hölder coefficients,
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`:
-the identity matrix is uniformly elliptic with `λ = Λ = 1` and, being constant, is `α`-Hölder with
-constant `0`, so the constant there depends only on `n` and `α`.
+It is the case $`a = 1` of the estimate for divergence-form equations with Hölder coefficients,
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`:
+the identity matrix is uniformly elliptic with $`\lambda = \Lambda = 1` and, being constant, is
+$`\alpha`-Hölder with constant $`0`, so the constant there depends only on $`n` and $`\alpha`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`: the interior Hölder estimate
-  for `∇u`, with explicit dependence on `K`, `R` and `‖∇u‖_{L²(Ω)}`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`: the interior Hölder
+  estimate for $`\nabla u`, with explicit dependence on $`K`, $`R` and
+  $`\|\nabla u\|_{L^2(\Omega)}`.
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 3.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 3.
 -/
 
 public section
@@ -53,17 +60,19 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **Interior Hölder continuity of the gradient for `-Δu = -div G`.** Let `0 < α < 1`. There is
-a constant `C`, depending only on `n` and `α`, such that the following holds. Let `Ω ⊆ ℝ^{n+1}` be
-open and let `u ∈ H¹(Ω)` be a weak solution of `-Δu = -div G` in `Ω`, that is
-`∫_Ω ⟨∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, where `G` is `α`-Hölder with constant
-`K` on the open `R`-thickening of `S` (the points at distance less than `R` from `S`), which lies
-in `Ω`. Then the precise representative of `∇u` is `α`-Hölder on `S`, with constant
-`C (K + R^{-(n+1)/2-α} ‖∇u‖_{L²(Ω)})`.
+/-- *Interior Hölder continuity of the gradient for $`-\Delta u = -\operatorname{div} G`.* Let
+$`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that
+the following holds. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`u \in H^1(\Omega)`
+be a weak solution of $`-\Delta u = -\operatorname{div} G` in $`\Omega`, that is
+$`\int_{\Omega} \langle\nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, where $`G` is {lean}`α`-Hölder with constant $`K` on the open
+$`R`-thickening of $`S` (the points at distance less than $`R` from $`S`), which lies in $`\Omega`.
+Then the precise representative of $`\nabla u` is {lean}`α`-Hölder on $`S`, with constant
+$`C (K + R^{-(n+1)/2-\alpha} \|\nabla u\|_{L^2(\Omega)})`.
 
-The precise representative agrees with `∇u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). The exponent of `G` passes to
-`∇u` without loss; this is false for `α = 1`, which is why `α < 1` is assumed. -/
+The precise representative agrees with $`\nabla u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). The exponent of $`G` passes to
+$`\nabla u` without loss; this is false for $`\alpha = 1`, which is why $`\alpha < 1` is assumed. -/
 theorem exists_holderOnWith_preciseRepresentative_gradient {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

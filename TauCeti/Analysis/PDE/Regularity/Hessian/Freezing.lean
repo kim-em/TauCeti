@@ -9,38 +9,46 @@ public import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 public import TauCeti.Topology.Algebra.Module.Trace
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freezing the coefficients of a localized trace-form equation
 
-Let `E` be a finite-dimensional real inner product space and `Ω ⊆ E` open. Let `u ∈ W^{2,p}(Ω)`
-solve `tr (A D²u) = f` almost everywhere on `Ω`, and let `ζ` be a smooth cutoff supported in a
-compact set `K`. This file collects the pointwise and integrability facts behind the standard
-localization of such an equation by `ζ`, with the coefficient frozen at an operator `A₀` off
-`Ω ∩ K` (Gilbarg–Trudinger, proofs of Theorem 9.11 and Lemma 9.16). They are shared by the
-interior and the flat-boundary forms of Lemma 9.16
-(`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn` and
-`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`),
-and by its interior form for coefficients of vanishing mean oscillation, which keeps the
-coefficient unfrozen
-(`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset`).
+Let $`E` be a finite-dimensional real inner product space and $`\Omega \subseteq E` open. Let
+$`u \in W^{2,p}(\Omega)` solve $`\operatorname{tr}(A D^2 u) = f` almost everywhere on $`\Omega`, and
+let $`\zeta` be a smooth cutoff supported in a compact set $`K`. This file collects the pointwise
+and integrability facts behind the standard localization of such an equation by $`\zeta`, with the
+coefficient frozen at an operator $`A_0` off $`\Omega \cap K` (Gilbarg–Trudinger, proofs of Theorem
+9.11 and Lemma 9.16). They are shared by the interior and the flat-boundary forms of Lemma 9.16
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`
+and
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.Regularity")}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`),
+and by its interior form for coefficients of vanishing mean oscillation, which keeps the coefficient
+unfrozen
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Regularity")}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset`).
 
-* `TauCeti.exists_ball_subset_forall_norm_sub_le`: a coefficient continuous within `Ω` at `x`, and
-  elliptic at `x` when `x` lies in the closure of `Ω`, stays within `δ λ` of an elliptic operator
-  `A₀` with constant `λ` on `Ω ∩ B(x, ρ)` for some small ball `B(x, ρ)`. Only the flat-boundary
-  results use this form, which also covers points `x` on or outside the boundary of `Ω`.
-* `TauCeti.aestronglyMeasurable_add_indicator_sub_and_norm_sub_le`: the frozen coefficient
-  `Ã = A₀ + 1_s (A - A₀)` is measurable, and within `ε` of `A₀` everywhere when `A` is on `s`.
-* `TauCeti.memLp_indicator_mul_add_traceCLM_comp_leibnizRemainder`: the forcing term
-  `1_{Ω ∩ K} (ζ f + tr (A T))` of the localized equation lies in `L^q`, where
-  `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz remainder of the cutoff `ζ u`.
-* `TauCeti.ae_traceCLM_comp_eq_indicator_of_eqOn`: if `D = 1_Ω (ζ D²u + T)`, then
-  `tr (B D) = 1_{Ω ∩ K} (ζ f + tr (A T))` for every coefficient `B` equal to `A` on `Ω ∩ K`, such as
-  `A` itself or the frozen coefficient `Ã = A₀ + 1_{Ω ∩ K} (A - A₀)`.
+* {forward}`TauCeti.exists_ball_subset_forall_norm_sub_le`: a coefficient continuous within
+  $`\Omega` at $`x`, and elliptic at $`x` when $`x` lies in the closure of $`\Omega`, stays within
+  $`\delta \lambda` of an elliptic operator $`A_0` with constant $`\lambda` on
+  $`\Omega \cap B(x, \rho)` for some small ball $`B(x, \rho)`. Only the flat-boundary results use
+  this form, which also covers points $`x` on or outside the boundary of $`\Omega`.
+* {forward}`TauCeti.aestronglyMeasurable_add_indicator_sub_and_norm_sub_le`: the frozen coefficient
+  $`\tilde{A} = A_0 + 1_s (A - A_0)` is measurable, and within $`\varepsilon` of $`A_0` everywhere
+  when $`A` is on $`s`.
+* {forward}`TauCeti.memLp_indicator_mul_add_traceCLM_comp_leibnizRemainder`: the forcing term
+  $`1_{\Omega \cap K} (\zeta f + \operatorname{tr}(A T))` of the localized equation lies in $`L^q`,
+  where $`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is the
+  Leibniz remainder of the cutoff $`\zeta u`.
+* {forward}`TauCeti.ae_traceCLM_comp_eq_indicator_of_eqOn`: if $`D = 1_\Omega (\zeta D^2 u + T)`,
+  then $`\operatorname{tr}(B D) = 1_{\Omega \cap K} (\zeta f + \operatorname{tr}(A T))` for every
+  coefficient $`B` equal to $`A` on $`\Omega \cap K`, such as $`A` itself or the frozen coefficient
+  $`\tilde{A} = A_0 + 1_{\Omega \cap K} (A - A_0)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16, and the proof of Theorem 9.11 (freezing the coefficients and localizing by a
   cutoff).
 -/
@@ -60,11 +68,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
 open Metric InnerProductSpace in
-/-- **Frozen coefficients near a point.** Let `A` be continuous within `Ω` at `x ∈ U`, and elliptic
-at `x` if `x` lies in the closure of `Ω`. Then for every `δ > 0` there are an operator `A₀` with
-`λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫`, `0 < λ`, and a ball `B(x, ρ) ⊆ U` with `‖A y - A₀‖ ≤ δ λ` for every
-`y ∈ Ω ∩ B(x, ρ)`: `A₀ = A x` if `x` lies in the closure of `Ω`, and the identity otherwise, when
-a small ball about `x` misses `Ω`. -/
+/-- *Frozen coefficients near a point.* Let {lean}`A` be continuous within $`\Omega` at $`x \in U`,
+and elliptic at {lean}`x` if {lean}`x` lies in the closure of $`\Omega`. Then for every
+$`\delta > 0` there are an operator $`A_0` with
+$`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi \rangle`, $`0 < \lambda`, and a ball
+$`B(x, \rho) \subseteq U` with $`\|A(y) - A_0\| \le \delta \lambda` for every
+$`y \in \Omega \cap B(x, \rho)`: $`A_0 = A x` if {lean}`x` lies in the closure of $`\Omega`, and the
+identity otherwise, when a small ball about {lean}`x` misses $`\Omega`. -/
 theorem exists_ball_subset_forall_norm_sub_le {Omega U : Set E} (hU : IsOpen U)
     {A : E → E →L[ℝ] E} {x : E} (hxU : x ∈ U) (hcont : ContinuousWithinAt A Omega x)
     (hell : x ∈ closure Omega → ∃ lam : ℝ, 0 < lam ∧ ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A x ξ, ξ⟫_ℝ)
@@ -93,9 +103,10 @@ theorem exists_ball_subset_forall_norm_sub_le {Omega U : Set E} (hU : IsOpen U)
     exact absurd (subset_closure hyΩ) (hρ₁Ω (ball_subset_ball (min_le_right _ _) hy))
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- **Freezing a coefficient field off a set.** If `A` is measurable on a measurable set `s` and
-within `ε` of an operator `A₀` there, then `A₀ + 1_s (A - A₀)`, which is `A` on `s` and `A₀`
-elsewhere, is measurable and within `ε` of `A₀` everywhere. -/
+/-- *Freezing a coefficient field off a set.* If {lean}`A` is measurable on a measurable set
+{lean}`s` and within {lean}`ε` of an operator {lean}`A₀` there, then $`A_0 + 1_s (A - A_0)`, which
+is {lean}`A` on {lean}`s` and {lean}`A₀` elsewhere, is measurable and within {lean}`ε` of {lean}`A₀`
+everywhere. -/
 theorem aestronglyMeasurable_add_indicator_sub_and_norm_sub_le {μ : Measure E} {s : Set E}
     (hs : MeasurableSet s) {A₀ : E →L[ℝ] E} {A : E → E →L[ℝ] E}
     (hA : AEStronglyMeasurable A (μ.restrict s)) {ε : ℝ} (hε : 0 ≤ ε)
@@ -110,11 +121,14 @@ theorem aestronglyMeasurable_add_indicator_sub_and_norm_sub_le {μ : Measure E} 
     · rw [indicator_of_notMem hx, ContinuousLinearMap.opNorm_zero]; exact hε⟩
 
 omit [Fact (1 ≤ q)] in
-/-- **The forcing term of a localized equation lies in `L^q`.** Let `K` be compact, let `a` be a
-field of endomorphisms of `E`, measurable on `Ω` and bounded by `Λ` on `Ω ∩ K`, let `ζ` be smooth
-and essentially bounded, and let `f`, `u` and `∇u` lie in `L^q(Ω)`. Then
-`1_{Ω ∩ K} (ζ f + tr (a T))` lies in `L^q(E)`, where `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz
-remainder of the cutoff `ζ u` (`TauCeti.leibnizRemainder`), assumed measurable on `Ω`. -/
+/-- *The forcing term of a localized equation lies in $`L^q`.* Let {lean}`K` be compact, let
+{lean}`a` be a field of endomorphisms of {lean}`E`, measurable on $`\Omega` and bounded by {lean}`Λ`
+on $`\Omega \cap K`, let $`\zeta` be smooth and essentially bounded, and let {lean}`f`, {lean}`u`
+and $`\nabla u` lie in $`L^q(\Omega)`. Then $`1_{\Omega \cap K} (\zeta f + \operatorname{tr}(a T))`
+lies in $`L^q(E)`, where
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is the Leibniz
+remainder of the cutoff $`\zeta u` ({name}`TauCeti.leibnizRemainder`), assumed measurable on
+$`\Omega`. -/
 theorem memLp_indicator_mul_add_traceCLM_comp_leibnizRemainder {K : Set E} (hK : IsCompact K)
     {zeta : E → ℝ} (hzeta : ContDiff ℝ ∞ zeta) (hzetaTop : MemLp zeta ∞ volume)
     {a : E → E →L[ℝ] E} (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set E))) {Λ : ℝ}
@@ -166,12 +180,15 @@ theorem memLp_indicator_mul_add_traceCLM_comp_leibnizRemainder {K : Set E} (hK :
         · exact haΛ x hx
     _ = _ := by simp only [Pi.add_apply, Real.norm_eq_abs]; ring
 
-/-- **The localized equation.** Let `ζ` vanish off `K`, let `u ∈ W^{2,p}(Ω)` solve
-`tr (A D²u) = f` at almost every point of `Ω`, and let `D = 1_Ω (ζ D²u + T)` almost everywhere,
-where `T` is the Leibniz remainder of the cutoff `ζ u`. Then almost everywhere
-`tr (B D) = 1_{Ω ∩ K} (ζ f + tr (A T))` for every coefficient `B` equal to `A` on `Ω ∩ K`, such as
-`A` itself or the frozen coefficient `A₀ + 1_{Ω ∩ K} (A - A₀)`, which is `A` on `Ω ∩ K` and `A₀`
-elsewhere. -/
+/-- *The localized equation.* Let $`\zeta` vanish off {lean}`K`, let $`u \in W^{2,p}(\Omega)` solve
+$`\operatorname{tr}(A D^2 u) = f` at almost every point of $`\Omega`, and let
+$`D = 1_\Omega (\zeta D^2 u + T)` almost everywhere, where $`T` is the Leibniz remainder of the
+cutoff $`\zeta u`. Then almost everywhere
+$`\operatorname{tr}(B D) = 1_{\Omega \cap K} (\zeta f + \operatorname{tr}(A T))` for every
+coefficient {lean}`B` equal to {lean}`A` on $`\Omega \cap K`, such as {lean}`A` itself or the frozen
+coefficient $`A_0 + 1_{\Omega \cap K} (A - A_0)`, which is {lean}`A` on $`\Omega \cap K` and $`A_0`
+elsewhere.
+-/
 theorem ae_traceCLM_comp_eq_indicator_of_eqOn {μ : Measure E} {K : Set E}
     {zeta : E → ℝ} (htsK : tsupport zeta ⊆ K) {A B : E → E →L[ℝ] E}
     (hBA : EqOn B A ((Omega : Set E) ∩ K))

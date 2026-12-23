@@ -12,92 +12,102 @@ public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.Basic
 import TauCeti.Analysis.Sobolev.Trace.Kernel
 import TauCeti.Analysis.Sobolev.Wkp.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,p}` solutions of `μ u - Δu = f` on a half-space with zero boundary values
+# $`W^{2,p}` solutions of $`\mu u - \Delta u = f` on a half-space with zero boundary values
 
-Let `E` be a finite-dimensional real inner product space, `1 < p < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of the Euclidean product `ℝ × E`, with boundary hyperplane
-`{a} × E`. This file solves the Dirichlet problem
+Let $`E` be a finite-dimensional real inner product space, $`1 < p < \infty`, and let
+$`H = \{x \mid a < x_1\}` be a half-space of the Euclidean product $`\mathbb{R} \times E`, with
+boundary hyperplane $`\{a\} \times E`. This file solves the Dirichlet problem
 
-`u - Δu = f` in `H`, `u = 0` on `∂H`,
+$`u - \Delta u = f` in $`H`, $`u = 0` on $`\partial H`,
 
-in `W^{2,p}(H) ∩ W^{1,p}_0(H)` for every `f ∈ Lᵖ(H)`, where `Δu` is the trace of the weak Hessian
-`D²u`. The solution operator is the bounded linear map
+in $`W^{2,p}(H) \cap W^{1,p}_0(H)` for every $`f \in L^p(H)`, where $`\Delta u` is the trace of the
+weak Hessian $`D^2u`. The solution operator is the bounded linear map
 
-`TauCeti.Wkp.halfSpaceDirichletResolventL : Lᵖ(H) →L[ℝ] W^{2,p}(H)`.
+{forward}`TauCeti.Wkp.halfSpaceDirichletResolventL`, of type $`L^p(H) \to W^{2,p}(H)` (a continuous
+$`\mathbb{R}`-linear map).
 
 Its values have zero boundary values
-(`TauCeti.Wkp.firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule`) and solve the equation
-(`TauCeti.Wkp.value_sub_trace_halfSpaceDirichletResolventL_ae_eq`), and they are the only such
-solutions (`TauCeti.Wkp.eq_halfSpaceDirichletResolventL`).
+({forward}`TauCeti.Wkp.firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule`) and solve the
+equation ({forward}`TauCeti.Wkp.value_sub_trace_halfSpaceDirichletResolventL_ae_eq`), and they are
+the only such solutions ({forward}`TauCeti.Wkp.eq_halfSpaceDirichletResolventL`).
 
 The solution is given by an explicit formula
-(`TauCeti.Wkp.value_halfSpaceDirichletResolventL_ae`): on `H` it is `G₁ ⋆ F`, where `G₁` is the
-heat resolvent kernel `TauCeti.heatResolventKernel 1` and `F` is the odd extension of `f`,
-`F x = f x` on `H` and `F x = -f (ρ x)` on the other side, `ρ` being the reflection in the
-boundary hyperplane. The formula does not depend on `p`, so solutions for different exponents
-agree whenever the data do. This is what a fixed-point argument needs in order to improve the
-integrability of a strong solution up to a flat boundary portion, as for the whole-space operator
-`TauCeti.Wkp.oneSubLaplacianEquiv`.
+({forward}`TauCeti.Wkp.value_halfSpaceDirichletResolventL_ae`): on $`H` it is $`G_1 \star F`, where
+$`G_1` is the heat resolvent kernel {name}`TauCeti.heatResolventKernel` at $`1` and $`F` is the odd
+extension of $`f`, $`F(x) = f(x)` on $`H` and $`F(x) = -f(\rho(x))` on the other side, $`\rho` being
+the reflection in the boundary hyperplane. The formula does not depend on $`p`, so solutions for
+different exponents agree whenever the data do. This is what a fixed-point argument needs in order
+to improve the integrability of a strong solution up to a flat boundary portion, as for the
+whole-space operator {name}`TauCeti.Wkp.oneSubLaplacianEquiv`.
 
-The same holds for `μ u - Δu = f` with any `μ > 0`, with the heat resolvent kernel `G_μ` in place
-of `G₁`: a solution exists (in the `TauCeti.Wkp` namespace,
-`exists_firstOrder_mem_w1p0Submodule_and_smul_value_sub_trace_ae_eq_of_normalHalfSpace`), for
-every `1 ≤ p ≤ ∞` a function in `W^{2,p}(H) ∩ W^{1,p}_0(H)` with `μ u - Δu = 0` vanishes
-(`TauCeti.Wkp.eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace`), so two solutions
-with the same right-hand side coincide
-(`TauCeti.Wkp.eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace`), and solutions for
-two finite exponents with the same right-hand side agree
-(`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace`).
+The same holds for $`\mu u - \Delta u = f` with any $`\mu > 0`, with the heat resolvent kernel
+$`G_{\mu}` in place of $`G_1`: a solution exists (in the {name}`TauCeti.Wkp` namespace,
+{forward (full := TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_smul_value_sub_trace_ae_eq_of_normalHalfSpace)}`exists_firstOrder_mem_w1p0Submodule_and_smul_value_sub_trace_ae_eq_of_normalHalfSpace`),
+for every $`1 \le p \le \infty` a function in $`W^{2,p}(H) \cap W^{1,p}_0(H)` with
+$`\mu u - \Delta u = 0` vanishes
+({forward}`TauCeti.Wkp.eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace`), so two
+solutions with the same right-hand side coincide
+({forward}`TauCeti.Wkp.eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace`), and solutions for two
+finite exponents with the same right-hand side agree
+({forward}`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace`).
 
-Along the linear isometry `TauCeti.lineOrthogonalIsometry`
-(`TauCeti.coe_eq_preimage_lineOrthogonalIsometry_symm_normalHalfSpace`) these
-statements carry over to every half-space `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, of a
-finite-dimensional real inner product space `F`, in the form `Δu - μ u = f` of the shifted
-equations `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f`: for `μ > 0` and `1 < p < ∞` the problem is uniquely solvable
-in `W^{2,p}(H) ∩ W^{1,p}_0(H)`
-(`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_inner_lt`),
-uniqueness holds for every `1 ≤ p ≤ ∞`
-(`TauCeti.Wkp.eq_zero_of_trace_sub_mul_ae_eq_zero_of_inner_lt` and
-`TauCeti.Wkp.eq_of_trace_sub_mul_ae_eq_of_inner_lt`), and the solutions for different exponents
-agree on common data
-(`TauCeti.Wkp.value_ae_eq_of_trace_sub_mul_ae_eq_of_inner_lt`). These are the half-space
-counterparts of `TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`,
-`TauCeti.Wkp.smul_valueL_sub_laplacianL_injective` and
-`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq`, the starting point of the method of
+Along the linear isometry {name}`TauCeti.lineOrthogonalIsometry`
+({name}`TauCeti.coe_eq_preimage_lineOrthogonalIsometry_symm_normalHalfSpace`) these statements carry
+over to every half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, of a
+finite-dimensional real inner product space $`F`, in the form $`\Delta u - \mu u = f` of the shifted
+equations $`\sum_{i,j} a_{ij} \partial_i \partial_j u - \mu u = f`: for $`\mu > 0` and
+$`1 < p < \infty` the problem is uniquely solvable in $`W^{2,p}(H) \cap W^{1,p}_0(H)`
+({forward}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_inner_lt`),
+uniqueness holds for every $`1 \le p \le \infty`
+({forward}`TauCeti.Wkp.eq_zero_of_trace_sub_mul_ae_eq_zero_of_inner_lt` and
+{forward}`TauCeti.Wkp.eq_of_trace_sub_mul_ae_eq_of_inner_lt`), and the solutions for different
+exponents agree on common data
+({forward}`TauCeti.Wkp.value_ae_eq_of_trace_sub_mul_ae_eq_of_inner_lt`). These are the half-space
+counterparts of {name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`,
+{name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_injective` and
+{name}`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq`, the starting point of the method of
 continuity for shifted equations with variable coefficients on a half-space.
 
 ## The argument
 
-* **Existence.** Let `w ∈ W^{2,p}(ℝ × E)` be the whole-space solution of `μ w - Δw = F`
-  (`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`), whose value is `G_μ ⋆ F`
-  (`TauCeti.Wkp.heatResolventKernel_convolution_smul_valueL_sub_laplacianL_ae_eq`). Since `G_μ` is
-  radial (`TauCeti.heatResolventKernel_eq_of_norm_eq`) and `ρ` is an affine isometry, `G_μ ⋆ F` is
-  odd with respect to `ρ`, like `F`. An odd function in `W^{1,p}(ℝ × E)` restricts to a function in
-  `W^{1,p}_0(H)` (`TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd`), so the
-  restriction of `w` to `H` is the solution.
-* **Uniqueness.** The odd reflection `v` of a solution `u ∈ W^{2,p}(H) ∩ W^{1,p}_0(H)` of
-  `μ u - Δu = 0` lies in `W^{2,p}(ℝ × E)`
-  (`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`), and since the trace is invariant
-  under conjugation by the linear part of `ρ`
-  (`TauCeti.traceCLM_ae_eq_sub_comp_normalReflection`), `μ v - Δv` is the odd reflection of
-  `μ u - Δu = 0`. As `μ - Δ` is injective on `W^{2,p}(ℝ × E)`
-  (`TauCeti.Wkp.smul_valueL_sub_laplacianL_injective`), `v = 0`, so `u = 0`.
-* **Agreement across exponents.** As in the uniqueness argument, the odd reflection `v` of a
-  solution with right-hand side `f` solves `μ v - Δv = F` on `ℝ × E`, so for every `p < ∞` its
-  value is `G_μ ⋆ F`
-  (`TauCeti.Wkp.heatResolventKernel_convolution_smul_valueL_sub_laplacianL_ae_eq`).
-* **Other half-spaces.** For `ν₁ = ν / ‖ν‖`, the linear isometry `x ↦ (⟪x, ν₁⟫, x - ⟪x, ν₁⟫ ν₁)`
-  of `F` onto `ℝ × (ℝ ∙ ν₁)ᗮ` maps `{x | c₀ < ⟪x, ν⟫}` onto `{y | c₀ / ‖ν‖ < y.fst}`, and the
+* *Existence.* Let $`w \in W^{2,p}(\mathbb{R} \times E)` be the whole-space solution of
+  $`\mu w - \Delta w = F` ({name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`), whose value
+  is $`G_{\mu} \star F`
+  ({name}`TauCeti.Wkp.heatResolventKernel_convolution_smul_valueL_sub_laplacianL_ae_eq`). Since
+  $`G_{\mu}` is radial ({name}`TauCeti.heatResolventKernel_eq_of_norm_eq`) and $`\rho` is an affine
+  isometry, $`G_{\mu} \star F` is odd with respect to $`\rho`, like $`F`. An odd function in
+  $`W^{1,p}(\mathbb{R} \times E)` restricts to a function in $`W^{1,p}_0(H)`
+  ({name}`TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd`), so the restriction of
+  $`w` to $`H` is the solution.
+* *Uniqueness.* The odd reflection $`v` of a solution $`u \in W^{2,p}(H) \cap W^{1,p}_0(H)` of
+  $`\mu u - \Delta u = 0` lies in $`W^{2,p}(\mathbb{R} \times E)`
+  ({name}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`), and since the trace is
+  invariant under conjugation by the linear part of $`\rho`
+  ({name}`TauCeti.traceCLM_ae_eq_sub_comp_normalReflection`), $`\mu v - \Delta v` is the odd
+  reflection of $`\mu u - \Delta u = 0`. As $`\mu - \Delta` is injective on
+  $`W^{2,p}(\mathbb{R} \times E)` ({name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_injective`),
+  $`v = 0`, so $`u = 0`.
+* *Agreement across exponents.* As in the uniqueness argument, the odd reflection $`v` of a solution
+  with right-hand side $`f` solves $`\mu v - \Delta v = F` on $`\mathbb{R} \times E`, so for every
+  $`p < \infty` its value is $`G_{\mu} \star F`
+  ({name}`TauCeti.Wkp.heatResolventKernel_convolution_smul_valueL_sub_laplacianL_ae_eq`).
+* *Other half-spaces.* For $`\nu_1 = \nu / \|\nu\|`, the linear isometry
+  $`x \mapsto (\langle x, \nu_1 \rangle, x - \langle x, \nu_1 \rangle \nu_1)` of $`F` onto
+  $`\mathbb{R} \times (\mathbb{R} \cdot \nu_1)^{\perp}` maps
+  $`\{x \mid c_0 < \langle x, \nu \rangle\}` onto $`\{y \mid c_0 / \|\nu\| < y_1\}`, and the
   transport along it keeps the trace of the Hessian
-  (`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`).
+  ({name}`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §9.5 and Lemma 9.16 (regularity up to a flat boundary portion, by reflection).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Lemma 9.2 (extension by reflection across a hyperplane).
 -/
 
@@ -118,8 +128,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 section OddExtension
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The indicator difference `x ↦ g x - g (ρ x)` is odd with respect to the reflection `ρ` in
-the hyperplane `{a} × E`. -/
+/-- The indicator difference $`x \mapsto g(x) - g(\rho(x))` is odd with respect to the reflection
+$`\rho` in the hyperplane $`\{a\} \times E`. -/
 private theorem sub_comp_normalReflection_odd (a : ℝ) (g : WithLp 2 (ℝ × E) → ℝ)
     (x : WithLp 2 (ℝ × E)) :
     g (normalReflection E a x) - g (normalReflection E a (normalReflection E a x)) =
@@ -127,8 +137,8 @@ private theorem sub_comp_normalReflection_odd (a : ℝ) (g : WithLp 2 (ℝ × E)
   rw [normalReflection_normalReflection]
   ring
 
-/-- **Convolution with the heat resolvent kernel preserves oddness across a hyperplane.** If `g`
-is odd with respect to the reflection `ρ` in `{a} × E`, so is `G_λ ⋆ g`. -/
+/-- *Convolution with the heat resolvent kernel preserves oddness across a hyperplane.* If {lean}`g`
+is odd with respect to the reflection $`\rho` in $`\{a\} \times E`, so is $`G_{\lambda} \star g`. -/
 private theorem heatResolventKernel_convolution_normalReflection (lam a : ℝ)
     {g : WithLp 2 (ℝ × E) → ℝ} (hg : ∀ x, g (normalReflection E a x) = -g x)
     (x : WithLp 2 (ℝ × E)) :
@@ -151,8 +161,8 @@ private theorem heatResolventKernel_convolution_normalReflection (lam a : ℝ)
         rw [integral_neg, R.measurePreserving.integral_comp R.toHomeomorph.measurableEmbedding
           fun s => heatResolventKernel lam s * g (x - s)]
 
-/-- The odd extension `f ↦ F` from `Lᵖ(H)` to `Lᵖ(ℝ × E)`, `F = f` on `H` and `F = -f ∘ ρ` on
-the other side. -/
+/-- The odd extension $`f \mapsto F` from $`L^p(H)` to $`L^p(\mathbb{R} \times E)`, $`F = f` on $`H`
+and $`F = -f \circ \rho` on the other side. -/
 private def oddExtensionL (a : ℝ) :
     Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a)) →L[ℝ]
       Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (⊤ : Opens (WithLp 2 (ℝ × E)))) :=
@@ -192,13 +202,16 @@ end OddExtension
 
 namespace Wkp
 
-/-- **The solution operator of the Dirichlet problem for `u - Δu = f` on a half-space.** For
-`1 < p < ∞` and `f ∈ Lᵖ(H)` on `H = {x | a < x.fst}`, `halfSpaceDirichletResolventL hp hp_top a f`
-is the unique `u ∈ W^{2,p}(H)` with zero boundary values solving `u - tr D²u = f` almost
-everywhere on `H` (`TauCeti.Wkp.firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule`,
-`TauCeti.Wkp.value_sub_trace_halfSpaceDirichletResolventL_ae_eq` and
-`TauCeti.Wkp.eq_halfSpaceDirichletResolventL`). Its value is the convolution of the heat resolvent
-kernel with the odd extension of `f` (`TauCeti.Wkp.value_halfSpaceDirichletResolventL_ae`). -/
+/-- *The solution operator of the Dirichlet problem for $`u - \Delta u = f` on a half-space.* For
+$`1 < p < \infty` and $`f \in L^p(H)` on $`H = \{x \mid a < x_1\}`,
+{forward}`TauCeti.Wkp.halfSpaceDirichletResolventL` applied to {lean}`hp`, {lean}`hp_top`, {lean}`a`
+and $`f` is the unique $`u \in W^{2,p}(H)` with zero boundary values solving $`u - tr D^2u = f`
+almost everywhere on $`H`
+({forward}`TauCeti.Wkp.firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule`,
+{forward}`TauCeti.Wkp.value_sub_trace_halfSpaceDirichletResolventL_ae_eq` and
+{forward}`TauCeti.Wkp.eq_halfSpaceDirichletResolventL`). Its value is the convolution of the heat
+resolvent kernel with the odd extension of $`f`
+({forward}`TauCeti.Wkp.value_halfSpaceDirichletResolventL_ae`). -/
 def halfSpaceDirichletResolventL (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ) :
     Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a)) →L[ℝ]
       Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2 :=
@@ -206,14 +219,15 @@ def halfSpaceDirichletResolventL (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ) :
     ((oneSubLaplacianEquiv (E := WithLp 2 (ℝ × E)) hp hp_top).symm.toContinuousLinearMap.comp
       (oddExtensionL a))
 
-/-- The whole-space solution of `w - Δw = F` restricts to `halfSpaceDirichletResolventL`. -/
+/-- The whole-space solution of $`w - \Delta w = F` restricts to
+{name}`halfSpaceDirichletResolventL`. -/
 private theorem halfSpaceDirichletResolventL_apply (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
     halfSpaceDirichletResolventL hp hp_top a f =
       restrictL le_top 2 ((oneSubLaplacianEquiv hp hp_top).symm (oddExtensionL a f)) :=
   (rfl)
 
-/-- The value of the whole-space solution of `w - Δw = F` is `G₁ ⋆ F`. -/
+/-- The value of the whole-space solution of $`w - \Delta w = F` is $`G_1 \star F`. -/
 private theorem value_oneSubLaplacianEquiv_symm_oddExtensionL_ae (hp : 1 < p) (hp_top : p ≠ ⊤)
     (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
@@ -227,10 +241,11 @@ private theorem value_oneSubLaplacianEquiv_symm_oddExtensionL_ae (hp : 1 < p) (h
     (oddExtensionL_ae a f)]
   exact value_oneSubLaplacianEquiv_symm_ae hp hp_top _
 
-/-- **The value of the half-space solution.** On `H`, the value of
-`halfSpaceDirichletResolventL hp hp_top a f` is `G₁ ⋆ F`, where `G₁` is the heat resolvent kernel
-at `1` and `F` is the odd extension of `f` across the boundary hyperplane: `F = f` on `H` and
-`F = -f ∘ ρ` on the other side, `ρ` being the reflection in `{a} × E`. -/
+/-- *The value of the half-space solution.* On $`H`, the value of
+{lean}`halfSpaceDirichletResolventL hp hp_top a f` is $`G_1 \star F`, where $`G_1` is the heat
+resolvent kernel at $`1` and $`F` is the odd extension of {lean}`f` across the boundary hyperplane:
+$`F = f` on $`H` and $`F = -f \circ \rho` on the other side, $`\rho` being the reflection in
+$`\{a\} \times E`. -/
 theorem value_halfSpaceDirichletResolventL_ae (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
     (value 2 (halfSpaceDirichletResolventL hp hp_top a f) : WithLp 2 (ℝ × E) → ℝ)
@@ -243,8 +258,8 @@ theorem value_halfSpaceDirichletResolventL_ae (hp : 1 < p) (hp_top : p ≠ ⊤) 
   exact (value_restrictL_ae le_top 2 _).trans
     (ae_restrict_of_ae (value_oneSubLaplacianEquiv_symm_oddExtensionL_ae hp hp_top a f))
 
-/-- The restriction to `H` of a whole-space function whose value is `G_λ ⋆ F`, for the odd
-extension `F` of `f`, has zero boundary values. -/
+/-- The restriction to $`H` of a whole-space function whose value is $`G_{\lambda} \star F`, for the
+odd extension $`F` of {lean}`f`, has zero boundary values. -/
 private theorem firstOrder_restrictL_mem_w1p0Submodule_of_value_ae_eq (hp_top : p ≠ ⊤)
     (lam a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a)))
@@ -269,8 +284,8 @@ private theorem firstOrder_restrictL_mem_w1p0Submodule_of_value_ae_eq (hp_top : 
   rw [firstOrder_one, lowerOrder_restrictL, restrictL_one]
   exact W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd hp_top a _ hodd
 
-/-- The restriction to `H` of a whole-space solution of `μ w - Δw = F`, for the odd extension `F`
-of `f`, solves `μ u - tr D²u = f` almost everywhere on `H`. -/
+/-- The restriction to $`H` of a whole-space solution of $`\mu w - \Delta w = F`, for the odd
+extension $`F` of {lean}`f`, solves $`\mu u - tr D^2u = f` almost everywhere on $`H`. -/
 private theorem smul_value_sub_trace_restrictL_ae_eq (μ a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a)))
     {w : Wkp (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p 2}
@@ -289,8 +304,8 @@ private theorem smul_value_sub_trace_restrictL_ae_eq (μ a : ℝ)
   rw [h₁, h₂, h₃, h₄, indicator_of_mem hx,
     indicator_of_notMem (normalReflection_notMem_normalHalfSpace hx), sub_zero]
 
-/-- **The half-space solution has zero boundary values**: the first-order part of
-`halfSpaceDirichletResolventL hp hp_top a f` lies in `W^{1,p}_0(H)`. -/
+/-- *The half-space solution has zero boundary values*: the first-order part of
+{lean}`halfSpaceDirichletResolventL hp hp_top a f` lies in $`W^{1,p}_0(H)`. -/
 theorem firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule (hp : 1 < p) (hp_top : p ≠ ⊤)
     (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
@@ -300,8 +315,8 @@ theorem firstOrder_halfSpaceDirichletResolventL_mem_w1p0Submodule (hp : 1 < p) (
   exact firstOrder_restrictL_mem_w1p0Submodule_of_value_ae_eq hp_top 1 a f
     (value_oneSubLaplacianEquiv_symm_oddExtensionL_ae hp hp_top a f)
 
-/-- **The half-space solution solves `u - Δu = f`**: for
-`u = halfSpaceDirichletResolventL hp hp_top a f`, `u - tr D²u = f` almost everywhere on `H`. -/
+/-- *The half-space solution solves $`u - \Delta u = f`*: for $`u` equal to
+{lean}`halfSpaceDirichletResolventL hp hp_top a f`, $`u - tr D^2u = f` almost everywhere on $`H`. -/
 theorem value_sub_trace_halfSpaceDirichletResolventL_ae_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
@@ -316,13 +331,14 @@ theorem value_sub_trace_halfSpaceDirichletResolventL_ae_eq (hp : 1 < p) (hp_top 
     filter_upwards [h] with x hx
     rw [one_mul, ← hx])
 
-/-- **The Dirichlet problem for `μ u - Δu = f` on a half-space.** For `1 < p < ∞`, `μ > 0` and
-`f ∈ Lᵖ(H)` on `H = {x | a < x.fst}`, some `u ∈ W^{2,p}(H)` whose first-order part lies in
-`W^{1,p}_0(H)` solves `μ u - tr D²u = f` almost everywhere on `H`. Its value on `H` is `G_μ ⋆ F`,
-where `G_μ` is the heat resolvent kernel at `μ` and `F` is the odd extension of `f` across the
-boundary hyperplane, `F = f` on `H` and `F = -f ∘ ρ` on the other side; the formula does not
-depend on `p`. By `TauCeti.Wkp.eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace`
-the solution is unique. -/
+/-- *The Dirichlet problem for $`\mu u - \Delta u = f` on a half-space.* For $`1 < p < \infty`,
+$`\mu > 0` and $`f \in L^p(H)` on $`H = \{x \mid a < x_1\}`, some $`u \in W^{2,p}(H)` whose
+first-order part lies in $`W^{1,p}_0(H)` solves $`\mu u - tr D^2u = f` almost everywhere on $`H`.
+Its value on $`H` is $`G_{\mu} \star F`, where $`G_{\mu}` is the heat resolvent kernel at {lean}`μ`
+and $`F` is the odd extension of {lean}`f` across the boundary hyperplane, $`F = f` on $`H` and
+$`F = -f \circ \rho` on the other side; the formula does not depend on {lean}`p`. By
+{forward}`TauCeti.Wkp.eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace` the solution is
+unique. -/
 theorem exists_firstOrder_mem_w1p0Submodule_and_smul_value_sub_trace_ae_eq_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) {μ : ℝ} (hμ : 0 < μ) (a : ℝ)
     (f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))) :
@@ -350,9 +366,9 @@ theorem exists_firstOrder_mem_w1p0Submodule_and_smul_value_sub_trace_ae_eq_of_no
 
 /-! ### Uniqueness -/
 
-/-- The odd reflection `v` of a function `u ∈ W^{2,p}(H)` with zero boundary values, on
-`H = {x | a < x.fst}`, satisfies `μ v - Δv = G` on the whole space, where `G` is the odd extension
-of `μ u - tr D²u = g`. -/
+/-- The odd reflection $`v` of a function $`u \in W^{2,p}(H)` with zero boundary values, on
+$`H = \{x \mid a < x_1\}`, satisfies $`\mu v - \Delta v = G` on the whole space, where $`G` is the
+odd extension of $`\mu u - tr D^2u = g`. -/
 private theorem exists_value_ae_eq_and_smul_valueL_sub_laplacianL_ae_eq {a μ : ℝ}
     {u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
     (hu : firstOrder 1 u ∈ w1p0Submodule volume (normalHalfSpace (E := E) a) p)
@@ -395,9 +411,10 @@ private theorem exists_value_ae_eq_and_smul_valueL_sub_laplacianL_ae_eq {a μ : 
   rw [h₁, h₂, ← traceCLM_apply, h₃]
   linear_combination hkI x - hkI (normalReflection E a x) + h₄ - h₅
 
-/-- **Uniqueness for the Dirichlet problem for `μ u - Δu` on a half-space.** For every `μ > 0`
-and every `1 ≤ p ≤ ∞`, a function `u ∈ W^{2,p}(H)` on `H = {x | a < x.fst}` whose first-order part
-lies in `W^{1,p}_0(H)` and which solves `μ u - tr D²u = 0` almost everywhere on `H` vanishes. -/
+/-- *Uniqueness for the Dirichlet problem for $`\mu u - \Delta u` on a half-space.* For every
+$`\mu > 0` and every $`1 \le p \le \infty`, a function $`u \in W^{2,p}(H)` on
+$`H = \{x \mid a < x_1\}` whose first-order part lies in $`W^{1,p}_0(H)` and which solves
+$`\mu u - tr D^2u = 0` almost everywhere on $`H` vanishes. -/
 theorem eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace {a μ : ℝ} (hμ : 0 < μ)
     {u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
     (hu : firstOrder 1 u ∈ w1p0Submodule volume (normalHalfSpace (E := E) a) p)
@@ -430,9 +447,10 @@ theorem eq_zero_of_smul_value_sub_trace_ae_eq_zero_of_normalHalfSpace {a μ : �
     sub_zero] at h₁
   rw [h₃, ← h₁]
 
-/-- **Two solutions of `μ u - Δu = f` on a half-space coincide.** For `μ > 0` and every
-`1 ≤ p ≤ ∞`, two functions `u, v ∈ W^{2,p}(H)` on `H = {x | a < x.fst}` whose first-order parts lie
-in `W^{1,p}_0(H)` and with `μ u - tr D²u = μ v - tr D²v` almost everywhere on `H` are equal. -/
+/-- *Two solutions of $`\mu u - \Delta u = f` on a half-space coincide.* For $`\mu > 0` and every
+$`1 \le p \le \infty`, two functions $`u, v \in W^{2,p}(H)` on $`H = \{x \mid a < x_1\}` whose
+first-order parts lie in $`W^{1,p}_0(H)` and with $`\mu u - tr D^2u = \mu v - tr D^2v` almost
+everywhere on $`H` are equal. -/
 theorem eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace {a μ : ℝ} (hμ : 0 < μ)
     {u v : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
     (hu : firstOrder 1 u ∈ w1p0Submodule volume (normalHalfSpace (E := E) a) p)
@@ -450,9 +468,10 @@ theorem eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace {a μ : ℝ} (hμ : 
       Pi.zero_apply]
     linear_combination h₃
 
-/-- **The half-space solution is the only one.** For `1 < p < ∞`, every `u ∈ W^{2,p}(H)` on
-`H = {x | a < x.fst}` whose first-order part lies in `W^{1,p}_0(H)` and which solves
-`u - tr D²u = f` almost everywhere on `H` is `halfSpaceDirichletResolventL hp hp_top a f`. -/
+/-- *The half-space solution is the only one.* For $`1 < p < \infty`, every $`u \in W^{2,p}(H)` on
+$`H = \{x \mid a < x_1\}` whose first-order part lies in $`W^{1,p}_0(H)` and which solves
+$`u - tr D^2u = f` almost everywhere on $`H` is {lean}`halfSpaceDirichletResolventL hp hp_top a f`.
+-/
 theorem eq_halfSpaceDirichletResolventL (hp : 1 < p) (hp_top : p ≠ ⊤) {a : ℝ}
     {u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
     {f : Lp ℝ p ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a))}
@@ -467,8 +486,8 @@ theorem eq_halfSpaceDirichletResolventL (hp : 1 < p) (hp_top : p ≠ ⊤) {a : �
   rw [one_mul, one_mul]
   exact h₁.trans h₂.symm
 
-/-- A solution of `μ u - Δu = f` with zero boundary values has the value `G_μ ⋆ F` on `H`, for
-the odd extension `F` of `f`. -/
+/-- A solution of $`\mu u - \Delta u = f` with zero boundary values has the value $`G_{\mu} \star F`
+on $`H`, for the odd extension $`F` of {lean}`f`. -/
 private theorem value_ae_eq_heatResolventKernel_convolution (hp_top : p ≠ ⊤)
     {μ : ℝ} (hμ : 0 < μ) {a : ℝ}
     {u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
@@ -496,11 +515,12 @@ private theorem value_ae_eq_heatResolventKernel_convolution (hp_top : p ≠ ⊤)
     sub_zero] at h₁
   rw [h₂, h₁]
 
-/-- **Solutions of `μ u - Δu = f` on a half-space agree across exponents.** Let `1 ≤ p, r < ∞`
-and `μ > 0`. If `u ∈ W^{2,p}(H)` and `v ∈ W^{2,r}(H)` on `H = {x | a < x.fst}` have first-order
-parts in `W^{1,p}_0(H)` and `W^{1,r}_0(H)`, and `μ u - tr D²u = μ v - tr D²v` almost everywhere on
-`H`, then `u = v` almost everywhere on `H`: both are `G_μ ⋆ F` there, for the odd extension `F` of
-the common right-hand side. -/
+/-- *Solutions of $`\mu u - \Delta u = f` on a half-space agree across exponents.* Let
+$`1 \le p, r < \infty` and $`\mu > 0`. If $`u \in W^{2,p}(H)` and $`v \in W^{2,r}(H)` on
+$`H = \{x \mid a < x_1\}` have first-order parts in $`W^{1,p}_0(H)` and $`W^{1,r}_0(H)`, and
+$`\mu u - tr D^2u = \mu v - tr D^2v` almost everywhere on $`H`, then $`u = v` almost everywhere on
+$`H`: both are $`G_{\mu} \star F` there, for the odd extension $`F` of the common right-hand side.
+-/
 theorem value_ae_eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hp_top : p ≠ ⊤) (hr_top : r ≠ ⊤) {μ : ℝ} (hμ : 0 < μ) {a : ℝ}
     {u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2}
@@ -539,16 +559,17 @@ theorem value_ae_eq_of_smul_value_sub_trace_ae_eq_of_normalHalfSpace {r : ℝ≥
 
 end Wkp
 
-/-! ### Half-spaces `{x | c₀ < ⟪x, ν⟫}` -/
+/-! ### Half-spaces $`\{x \mid c_0 < \langle x, \nu \rangle\}` -/
 
 section InnerHalfSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- The linear isometry `TauCeti.lineOrthogonalIsometry` maps the normal half-space of
-`ℝ × (ℝ ∙ ν₁)ᗮ`, `ν₁ = ν / ‖ν‖`, onto a half-space `H = {x | c₀ < ⟪x, ν⟫}`, and it and its
-inverse preserve the restricted volumes. -/
+/-- The linear isometry {name}`TauCeti.lineOrthogonalIsometry` maps the normal half-space of
+$`\mathbb{R} \times (\mathbb{R} \cdot \nu_1)^{\perp}`, $`\nu_1 = \nu / \|\nu\|`, onto a half-space
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, and it and its inverse preserve the restricted
+volumes. -/
 private theorem exists_linearIsometryEquiv_measurePreserving_restrict_normalHalfSpace
     {H : Opens F} {ν : F} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) :
     ∃ L : WithLp 2 (ℝ × (ℝ ∙ (‖ν‖⁻¹ • ν))ᗮ) ≃ₗᵢ[ℝ] F,
@@ -570,10 +591,11 @@ private theorem exists_linearIsometryEquiv_measurePreserving_restrict_normalHalf
   rw [← hHL] at hr₁
   exact ⟨L, hWH, hr, hr₁⟩
 
-/-- **Uniqueness for `Δu - μu = f` on a half-space of `F`.** For `μ > 0`, `1 ≤ p ≤ ∞` and a
-half-space `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, of a finite-dimensional real inner product space, two
-functions `u, v ∈ W^{2,p}(H)` whose first-order parts lie in `W^{1,p}_0(H)` and with
-`tr D²u - μ u = tr D²v - μ v` almost everywhere on `H` are equal. -/
+/-- *Uniqueness for $`\Delta u - \mu u = f` on a half-space of {lean}`F`.* For $`\mu > 0`,
+$`1 \le p \le \infty` and a half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`,
+of a finite-dimensional real inner product space, two functions $`u, v \in W^{2,p}(H)` whose
+first-order parts lie in $`W^{1,p}_0(H)` and with $`tr D^2u - \mu u = tr D^2v - \mu v` almost
+everywhere on {lean}`H` are equal. -/
 theorem Wkp.eq_of_trace_sub_mul_ae_eq_of_inner_lt {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : ℝ}
     (hμ : 0 < μ) {H : Opens F} {ν : F} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {u v : Wkp (volume : Measure F) H p 2}
@@ -596,10 +618,11 @@ theorem Wkp.eq_of_trace_sub_mul_ae_eq_of_inner_lt {p : ℝ≥0∞} [Fact (1 ≤ 
       L.measurePreserving hWH μ v, hr'.quasiMeasurePreserving.ae h] with y h₁ h₂ h₃
   linear_combination h₂ - h₁ - h₃
 
-/-- **Uniqueness for `Δu - μu = 0` on a half-space of `F`.** For `μ > 0`, `1 ≤ p ≤ ∞` and a
-half-space `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, of a finite-dimensional real inner product space, a
-function `u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` and which solves
-`tr D²u - μ u = 0` almost everywhere on `H` vanishes. -/
+/-- *Uniqueness for $`\Delta u - \mu u = 0` on a half-space of {lean}`F`.* For $`\mu > 0`,
+$`1 \le p \le \infty` and a half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`,
+of a finite-dimensional real inner product space, a function $`u \in W^{2,p}(H)` whose first-order
+part lies in $`W^{1,p}_0(H)` and which solves $`tr D^2u - \mu u = 0` almost everywhere on {lean}`H`
+vanishes. -/
 theorem Wkp.eq_zero_of_trace_sub_mul_ae_eq_zero_of_inner_lt {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {μ : ℝ} (hμ : 0 < μ) {H : Opens F} {ν : F} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {u : Wkp (volume : Measure F) H p 2}
@@ -616,13 +639,14 @@ theorem Wkp.eq_zero_of_trace_sub_mul_ae_eq_zero_of_inner_lt {p : ℝ≥0∞} [Fa
     rw [h₁, h₂, h₃, Pi.zero_apply]
     simp)
 
-/-- **The Dirichlet problem for `Δu - μu = f` on a half-space.** Let `1 < p < ∞`, `μ > 0`, and let
-`H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, be a half-space of a finite-dimensional real inner product space
-`F`. For every `f ∈ Lᵖ(H)` there is exactly one `u ∈ W^{2,p}(H)` whose first-order part lies in
-`W^{1,p}_0(H)` and which solves `tr D²u - μ u = f` almost everywhere on `H`, where `D²u` is the
-weak Hessian. This is the starting point of the method of continuity for shifted equations
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` on a half-space, as `Δ - μ` is for the whole space
-(`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`). -/
+/-- *The Dirichlet problem for $`\Delta u - \mu u = f` on a half-space.* Let $`1 < p < \infty`,
+$`\mu > 0`, and let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, be a half-space of
+a finite-dimensional real inner product space {lean}`F`. For every $`f \in L^p(H)` there is exactly
+one $`u \in W^{2,p}(H)` whose first-order part lies in $`W^{1,p}_0(H)` and which solves
+$`tr D^2u - \mu u = f` almost everywhere on {lean}`H`, where $`D^2u` is the weak Hessian. This is
+the starting point of the method of continuity for shifted equations
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u - \mu u = f` on a half-space, as $`\Delta - \mu` is for
+the whole space ({name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`). -/
 theorem Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_inner_lt
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {μ : ℝ} (hμ : 0 < μ) {H : Opens F}
     {ν : F} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
@@ -646,13 +670,14 @@ theorem Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of
   rw [Pi.neg_apply] at h₂
   linear_combination -h₁ - h₂
 
-/-- **Solutions of `Δu - μu = f` on a half-space agree across exponents.** Let `1 ≤ p, r < ∞`,
-`μ > 0`, and let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, be a half-space of a finite-dimensional real
-inner product space `F`. If `u ∈ W^{2,p}(H)` and `v ∈ W^{2,r}(H)` have first-order parts in
-`W^{1,p}_0(H)` and `W^{1,r}_0(H)` and `tr D²u - μ u = tr D²v - μ v` almost everywhere on `H`, then
-`u = v` almost everywhere on `H`. So the solution operators of
-`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_inner_lt` for
-different exponents agree on common data. -/
+/-- *Solutions of $`\Delta u - \mu u = f` on a half-space agree across exponents.* Let
+$`1 \le p, r < \infty`, $`\mu > 0`, and let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`,
+$`\nu \ne 0`, be a half-space of a finite-dimensional real inner product space {lean}`F`. If
+$`u \in W^{2,p}(H)` and $`v \in W^{2,r}(H)` have first-order parts in $`W^{1,p}_0(H)` and
+$`W^{1,r}_0(H)` and $`tr D^2u - \mu u = tr D^2v - \mu v` almost everywhere on {lean}`H`, then
+$`u = v` almost everywhere on {lean}`H`. So the solution operators of
+{name}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_inner_lt`
+for different exponents agree on common data. -/
 theorem Wkp.value_ae_eq_of_trace_sub_mul_ae_eq_of_inner_lt {p r : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ r)] (hp_top : p ≠ ⊤) (hr_top : r ≠ ⊤) {μ : ℝ}
     (hμ : 0 < μ) {H : Opens F} {ν : F} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)

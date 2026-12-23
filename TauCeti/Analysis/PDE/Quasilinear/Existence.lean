@@ -14,68 +14,80 @@ import TauCeti.Analysis.Sobolev.RellichKondrachov
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import TauCeti.Topology.Algebra.Module.ClosedSubmodule
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence for quasilinear divergence-form equations
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set, contained in a ball `B(z, R)`, and let
-`A : Ω × ℝ → Mat(n + 1, ℝ)` be a Carathéodory coefficient: `x ↦ A(x, s)` is measurable for every
-`s`, and `s ↦ A(x, s)` is continuous for almost every `x`. Suppose that every `A(·, s)` is
-uniformly elliptic and bounded with the same constants `0 < λ ≤ Λ`
-(`TauCeti.PDE.UniformlyEllipticOn`). For boundary values `g ∈ H¹(Ω)` and a forcing
-`ℓ ∈ H⁻¹(Ω) = (H¹₀(Ω))*` consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set, contained in a ball $`B(z, R)`, and
+let $`A : \Omega \times \mathbb{R} \to \operatorname{Mat}(n + 1, \mathbb{R})` be a Carathéodory
+coefficient: $`x \mapsto A(x, s)` is measurable for every $`s`, and $`s \mapsto A(x, s)` is
+continuous for almost every $`x`. Suppose that every $`A(\cdot, s)` is uniformly elliptic and
+bounded with the same constants $`0 < \lambda \le \Lambda`
+({name}`TauCeti.PDE.UniformlyEllipticOn`). For boundary values $`g \in H^1(\Omega)` and a forcing
+$`\mathcal{l} \in H^{-1}(\Omega) = (H^1_0(\Omega))^*` consider the quasilinear Dirichlet problem
 
-`-div (A(x, u) ∇u) = ℓ` in `Ω`, `u - g ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` in $`\Omega`, $`u - g \in H^1_0(\Omega)`,
 
-whose weak form is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ℓ φ` for every `φ ∈ H¹₀(Ω)`, that is
-`energyFormH1 (fun x ↦ A x (W1p.value u x)) 0 0 u φ = ℓ φ`. For `ℓ φ = ∫ f φ - ∫ ⟪F, ∇φ⟫` with
-`f ∈ L²(Ω)` and `F ∈ L²(Ω; ℝⁿ⁺¹)` (`TauCeti.PDE.dirichletForcing`,
-`TauCeti.PDE.divergenceForcing`) this is `-div (A(x, u) ∇u) = f + div F`.
+whose weak form is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \mathcal{l} \varphi` for every
+$`\varphi \in H^1_0(\Omega)`, that is
+$`\operatorname{energyFormH1}(x \mapsto A(x, \operatorname{value}(u)(x)), 0, 0, u, \varphi) = \mathcal{l}(\varphi)`.
+For $`\mathcal{l}(\varphi) = \int f \varphi - \int \langle F, \nabla\varphi\rangle` with
+$`f \in L^2(\Omega)` and $`F \in L^2(\Omega; \mathbb{R}^{n+1})`
+({name}`TauCeti.PDE.dirichletForcing`, {name}`TauCeti.PDE.divergenceForcing`) this is
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)`.
 
 This file proves that the problem has a weak solution on every bounded open set
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), in every
-dimension and with no regularity of `∂Ω`, and that every weak solution satisfies the energy bound
-`‖u - g‖_{H¹} ≤ 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ`
-(`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`),
-which depends on `A` only through `λ` and `Λ`. No uniqueness is claimed. Since a weak solution
-`u` solves the linear equation with the measurable coefficient `a = A(·, u)`, `λ ≤ a ≤ Λ`, every
-regularity theorem for linear equations with bounded measurable coefficients applies to it.
+({forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), in every
+dimension and with no regularity of $`\partial\Omega`, and that every weak solution satisfies the
+energy bound $`\|u - g\|_{H^1} \le 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda`
+({forward (full := TauCeti.PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball)}`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`),
+which depends on $`A` only through $`\lambda` and $`\Lambda`. No uniqueness is claimed. Since a weak
+solution $`u` solves the linear equation with the measurable coefficient $`a = A(\cdot, u)`,
+$`\lambda \le a \le \Lambda`, every regularity theorem for linear equations with bounded measurable
+coefficients applies to it.
 
 ## The argument
 
-The proof is Schauder's compact-map argument, run in `L²(Ω)`. For `v ∈ L²(Ω)`, freezing the
-coefficient at `v` gives the linear problem `-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, whose
-coefficient `x ↦ A(x, v(x))` is measurable
-(`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`) and uniformly elliptic
-with the constants `λ, Λ`. By Lax–Milgram it has exactly one weak solution `S v`, and the energy
-estimate bounds `‖S v - g‖` by a constant `K` that does not depend on `v`.
-Let `T v ∈ L²(Ω)` be the value of `S v`. The map `S` is `TauCeti.PDE.frozenSolution`, and its
-bound, the continuity of `T` and the compactness of its range are public
-(`TauCeti.PDE.norm_frozenSolution_sub_le`, `TauCeti.PDE.continuous_value_frozenSolution`,
-`TauCeti.PDE.isCompact_closure_range_value_frozenSolution`).
+The proof is Schauder's compact-map argument, run in $`L^2(\Omega)`. For $`v \in L^2(\Omega)`,
+freezing the coefficient at $`v` gives the linear problem
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, whose
+coefficient $`x \mapsto A(x, v(x))` is measurable
+({name}`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`) and uniformly elliptic
+with the constants $`\lambda, \Lambda`. By Lax–Milgram it has exactly one weak solution $`S v`, and
+the energy estimate bounds $`\|S v - g\|` by a constant $`K` that does not depend on $`v`. Let
+$`T v \in L^2(\Omega)` be the value of $`S v`. The map $`S` is
+{forward}`TauCeti.PDE.frozenSolution`, and its bound, the continuity of $`T` and the compactness of
+its range are public ({forward}`TauCeti.PDE.norm_frozenSolution_sub_le`,
+{forward}`TauCeti.PDE.continuous_value_frozenSolution`,
+{forward}`TauCeti.PDE.isCompact_closure_range_value_frozenSolution`).
 
-* `T` is continuous. If `vₖ → v` in `L²(Ω)`, every subsequence has a further subsequence along
-  which `vₖ → v` almost everywhere, so `A(x, vₖ(x)) → A(x, v(x))` almost everywhere. The frozen
-  coefficients are bounded by `Λ` uniformly, so the solutions converge in `H¹(Ω)` by dominated
-  convergence (`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`). More generally,
-  the frozen solution depends continuously on the coefficient, the boundary values and the
-  forcing together (`TauCeti.PDE.tendsto_frozenSolution`).
-* `T` has relatively compact range. Its values lie in the translate by the value of `g` of the
-  image of the ball of radius `K + 1` of `H¹₀(Ω)` under the value map, which is relatively compact
-  by the Rellich–Kondrachov theorem (`TauCeti.W1p0.isCompactOperator_valueL`); no boundary
-  regularity is needed, because `S v - g` lies in `H¹₀(Ω)`.
+* $`T` is continuous. If $`v_k \to v` in $`L^2(\Omega)`, every subsequence has a further subsequence
+  along which $`v_k \to v` almost everywhere, so $`A(x, v_k(x)) \to A(x, v(x))` almost everywhere.
+  The frozen coefficients are bounded by $`\Lambda` uniformly, so the solutions converge in
+  $`H^1(\Omega)` by dominated convergence
+  ({name}`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`). More generally, the frozen
+  solution depends continuously on the coefficient, the boundary values and the forcing together
+  ({forward}`TauCeti.PDE.tendsto_frozenSolution`).
+* $`T` has relatively compact range. Its values lie in the translate by the value of $`g` of the
+  image of the ball of radius $`K + 1` of $`H^1_0(\Omega)` under the value map, which is relatively
+  compact by the Rellich–Kondrachov theorem ({name}`TauCeti.W1p0.isCompactOperator_valueL`); no
+  boundary regularity is needed, because $`S v - g` lies in $`H^1_0(\Omega)`.
 
-Schauder's theorem (`TauCeti.schauderFixedPoint_closedConvex_continuousOn`), applied to `T` on
-all of `L²(Ω)`, gives a fixed point `v = T v`, and `u = S v` is a weak solution, since the value of
-`u` is `v`.
+Schauder's theorem ({name}`TauCeti.schauderFixedPoint_closedConvex_continuousOn`), applied to $`T`
+on all of $`L^2(\Omega)`, gives a fixed point $`v = T v`, and $`u = S v` is a weak solution, since
+the value of $`u` is $`v`.
 
 ## References
 
-* M. Chipot, *Elliptic Equations: An Introductory Course*, Birkhäuser, 2009, Section 11.2
-  (quasilinear equations). This is the `L²` argument followed here: freeze the coefficient,
-  solve the linear problem, prove continuity of `T` through almost everywhere convergent
+* M. Chipot, _Elliptic Equations: An Introductory Course_, Birkhäuser, 2009, Section 11.2
+  (quasilinear equations). This is the $`L^2` argument followed here: freeze the coefficient,
+  solve the linear problem, prove continuity of $`T` through almost everywhere convergent
   subsequences and dominated convergence, compactness by Rellich, and conclude by Schauder.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 11.1 (Schauder's fixed-point theorem), Theorem 8.3 (the linear Dirichlet problem) and
   Theorem 7.22 (the Rellich–Kondrachov theorem). Their quasilinear application, Section 11.3,
   takes a different route, through Hölder spaces.
@@ -117,8 +129,8 @@ private theorem memLp_energyIntegrand_comp
     (fun _ hx η ξ => (UniformlyEllipticOn.apply_of_forall hA v).upper_bound hx η ξ) (beta := 0)
     (fun _ _ => by simp) (gamma := 0) (fun _ _ => by simp)
 
-/-- The energy form of a frozen coefficient is coercive on `H¹₀(Ω)` with the constant
-`λ / (2 ((2R)² + 1))`, which does not depend on the function the coefficient is frozen at. -/
+/-- The energy form of a frozen coefficient is coercive on $`H^1_0(\Omega)` with the constant
+$`\lambda / (2((2R)^2 + 1))`, which does not depend on the function the coefficient is frozen at. -/
 private theorem mul_norm_sq_le_energyFormH1_comp
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -138,16 +150,17 @@ private theorem mul_norm_sq_le_energyFormH1_comp
   rwa [show (lam ^ 2 - 0 ^ 2 * (2 * R) ^ 2) / (2 * lam * ((2 * R) ^ 2 + 1)) =
     lam / (2 * ((2 * R) ^ 2 + 1)) by field_simp; ring] at h
 
-/-- The frozen-coefficient solution map `S` of the quasilinear Dirichlet problem: for
-`v : ℝⁿ⁺¹ → ℝ`, the weak solution `u = S v` of the linear Dirichlet problem
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, whose coefficient is `A` frozen at `v`.
+/-- The frozen-coefficient solution map $`S` of the quasilinear Dirichlet problem: for
+$`v : \mathbb{R}^{n+1} \to \mathbb{R}`, the weak solution $`u = S v` of the linear Dirichlet problem
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, whose
+coefficient is {lean}`A` frozen at {lean}`v`.
 
 Under the hypotheses of
-`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq` and for
-measurable `v`, this problem has exactly one solution, and `frozenSolution A g ℓ v` is it
-(`TauCeti.PDE.frozenSolution_sub_mem_w1p0Submodule`,
-`TauCeti.PDE.forall_energyFormH1_frozenSolution_eq`,
-`TauCeti.PDE.eq_frozenSolution_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`). -/
+{forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq` and for
+measurable {lean}`v`, this problem has exactly one solution, and {lean}`frozenSolution A g ℓ v` is
+it ({forward}`TauCeti.PDE.frozenSolution_sub_mem_w1p0Submodule`,
+{forward}`TauCeti.PDE.forall_energyFormH1_frozenSolution_eq`,
+{forward}`TauCeti.PDE.eq_frozenSolution_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`). -/
 noncomputable def frozenSolution
     (A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (g : W1p volume Omega 2) (ℓ : StrongDual ℝ (W1p0 volume Omega 2))
@@ -187,7 +200,7 @@ private theorem frozenSolution_spec
         energyFormH1 (fun x => A x (v x)) 0 0 (frozenSolution A g ℓ v) φ = ℓ φ :=
   Classical.epsilon_spec (existsUnique_frozen hA hAm hAc hΩ g ℓ hv).exists
 
-/-- The frozen solution has the boundary values `g`: `S v - g ∈ H¹₀(Ω)`. -/
+/-- The frozen solution has the boundary values {lean}`g`: $`S v - g \in H^1_0(\Omega)`. -/
 theorem frozenSolution_sub_mem_w1p0Submodule
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -199,7 +212,7 @@ theorem frozenSolution_sub_mem_w1p0Submodule
     frozenSolution A g ℓ v - g ∈ w1p0Submodule volume Omega 2 :=
   (frozenSolution_spec hA hAm hAc hΩ g ℓ hv).1
 
-/-- The frozen solution solves `-div (A(x, v) ∇u) = ℓ` weakly. -/
+/-- The frozen solution solves $`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}` weakly. -/
 theorem forall_energyFormH1_frozenSolution_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -212,8 +225,8 @@ theorem forall_energyFormH1_frozenSolution_eq
     energyFormH1 (fun x => A x (v x)) 0 0 (frozenSolution A g ℓ v) φ = ℓ φ :=
   (frozenSolution_spec hA hAm hAc hΩ g ℓ hv).2 φ
 
-/-- Uniqueness for the frozen problem: every `u` with `u - g ∈ H¹₀(Ω)` solving
-`-div (A(x, v) ∇u) = ℓ` weakly is the frozen solution `S v`. -/
+/-- Uniqueness for the frozen problem: every {lean}`u` with $`u - g \in H^1_0(\Omega)` solving
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}` weakly is the frozen solution $`S v`. -/
 theorem eq_frozenSolution_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -228,7 +241,8 @@ theorem eq_frozenSolution_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq
   (existsUnique_frozen hA hAm hAc hΩ g ℓ hv).unique ⟨hug, hu⟩
     (frozenSolution_spec hA hAm hAc hΩ g ℓ hv)
 
-/-- The frozen solution `S v` depends on `v` only through its values almost everywhere on `Ω`. -/
+/-- The frozen solution $`S v` depends on {lean}`v` only through its values almost everywhere on
+$`\Omega`. -/
 theorem frozenSolution_congr_ae
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -244,8 +258,9 @@ theorem frozenSolution_congr_ae
       rw [← forall_energyFormH1_frozenSolution_eq hA hAm hAc hΩ g ℓ hv φ]
       exact energyFormH1_congr_ae (hvv'.mono fun x hx => by simp only [hx]) .rfl .rfl _ _
 
-/-- The frozen solution is homogeneous in the data: scaling the boundary values `g` and the
-forcing `ℓ` by `θ` scales the solution of `-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, by `θ`. -/
+/-- The frozen solution is homogeneous in the data: scaling the boundary values {lean}`g` and the
+forcing {lean}`ℓ` by {lean}`θ` scales the solution of
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, by {lean}`θ`. -/
 theorem smul_frozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -263,7 +278,8 @@ theorem smul_frozenSolution
   · rw [smul_apply, smul_eq_mul, ← hspec.2 φ]
     exact energyFormH1_smul_left _ 0 0 θ _ _
 
-/-- The energy form of a frozen coefficient has norm at most `Λ` as a bilinear form on `H¹(Ω)`. -/
+/-- The energy form of a frozen coefficient has norm at most $`\Lambda` as a bilinear form on
+$`H^1(\Omega)`. -/
 private theorem norm_energyFormH1L_comp_le
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -276,8 +292,9 @@ private theorem norm_energyFormH1L_comp_le
       (UniformlyEllipticOn.apply_of_forall hA v).upper_bound hx η ξ)
     le_rfl le_rfl (beta := 0) (gamma := 0) (by simp) (by simp)
 
-/-- The energy bound for the linear problem with a frozen coefficient: if `u - g ∈ H¹₀(Ω)` and
-`-div (A(x, v) ∇u) = ℓ` weakly, then `‖u - g‖ ≤ 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ`, whatever `v`. -/
+/-- The energy bound for the linear problem with a frozen coefficient: if $`u - g \in H^1_0(\Omega)`
+and $`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}` weakly, then
+$`\|u - g\| \le 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda`, whatever {lean}`v`. -/
 private theorem norm_sub_le_of_forall_energyFormH1_comp_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -299,8 +316,8 @@ private theorem norm_sub_le_of_forall_energyFormH1_comp_eq
       exact norm_energyFormH1L_comp_le hA hAm hAc hv
     _ = 2 * ((2 * R) ^ 2 + 1) * (‖ℓ‖ + Lam * ‖g‖) / lam := by field_simp
 
-/-- The bound `‖S v - g‖ ≤ 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ` on the frozen solutions, uniform in
-the function `v` the coefficient is frozen at. -/
+/-- The bound $`\|S v - g\| \le 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda` on the
+frozen solutions, uniform in the function {lean}`v` the coefficient is frozen at. -/
 theorem norm_frozenSolution_sub_le
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -314,8 +331,9 @@ theorem norm_frozenSolution_sub_le
   norm_sub_le_of_forall_energyFormH1_comp_eq hA hAm hAc hball hv hspec.1 hspec.2
 
 /-- For one frozen coefficient the solution depends Lipschitz continuously on the data: with
-`C = λ / (2 ((2R)² + 1))`, `‖S' - S‖ ≤ ‖g' - g‖ + (‖ℓ' - ℓ‖ + Λ ‖g' - g‖) / C` for the frozen
-solutions `S'` and `S` with data `(g', ℓ')` and `(g, ℓ)`. -/
+$`C = \lambda / (2((2R)^2 + 1))`,
+$`\|S' - S\| \le \|g' - g\| + (\|\mathcal{l}' - \mathcal{l}\| + \Lambda \|g' - g\|) / C` for the
+frozen solutions $`S'` and $`S` with data $`(g', \mathcal{l}')` and $`(g, \mathcal{l})`. -/
 private theorem norm_frozenSolution_sub_frozenSolution_le
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -349,17 +367,19 @@ private theorem norm_frozenSolution_sub_frozenSolution_le
     (mul_nonneg (hA 0).upper_nonneg (norm_nonneg _)) hN le_rfl
     (fun w => by rw [sub_self, abs_zero, zero_mul]) hmem hspec'.2 hspec.2
 
-/-- **Continuity of the frozen solution in the coefficient, the data and the frozen function.**
-Let `Ω ⊆ ℝⁿ⁺¹` be bounded and let `Aᵢ` and `A` be Carathéodory coefficients satisfying the
-hypotheses of `TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq` with
-common constants `λ, Λ`. Let `vᵢ` and `v` be measurable on `Ω`, and suppose that the frozen
-coefficients converge almost everywhere on `Ω`, `Aᵢ(x, vᵢ(x)) → A(x, v(x))`, along a countably
-generated filter. If the boundary values `gᵢ → g` in `H¹(Ω)` and the forcings `ℓᵢ → ℓ` in
-`H⁻¹(Ω)`, then the frozen solutions converge in `H¹(Ω)`:
-`frozenSolution Aᵢ gᵢ ℓᵢ vᵢ → frozenSolution A g ℓ v`.
+/-- *Continuity of the frozen solution in the coefficient, the data and the frozen function.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be bounded and let $`A_i` and {lean}`A` be Carathéodory
+coefficients satisfying the hypotheses of
+{forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq` with common
+constants $`\lambda, \Lambda`. Let $`v_i` and {lean}`v` be measurable on $`\Omega`, and suppose that
+the frozen coefficients converge almost everywhere on $`\Omega`, $`A_i(x, v_i(x)) \to A(x, v(x))`,
+along a countably generated filter. If the boundary values $`g_i \to g` in $`H^1(\Omega)` and the
+forcings $`\mathcal{l}_i \to \mathcal{l}` in $`H^{-1}(\Omega)`, then the frozen solutions converge
+in $`H^1(\Omega)`:
+$`\operatorname{frozenSolution}(A_i, g_i, \mathcal{l}_i, v_i) \to \operatorname{frozenSolution}(A, g, \mathcal{l}, v)`.
 
-For instance, the almost everywhere convergence holds when `vᵢ → v` almost everywhere and, for
-almost every `x`, `Aᵢ(x, ·) → A(x, ·)` locally uniformly. -/
+For instance, the almost everywhere convergence holds when $`v_i \to v` almost everywhere and, for
+almost every $`x`, $`A_i(x, \cdot) \to A(x, \cdot)` locally uniformly. -/
 theorem tendsto_frozenSolution {α : Type*} {l : Filter α} [l.IsCountablyGenerated]
     {A' : α → EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -412,7 +432,8 @@ theorem tendsto_frozenSolution {α : Type*} {l : Filter α} [l.IsCountablyGenera
     simpa using hg0.add ((hℓ0.add (hg0.const_mul Lam)).div_const _)
   simpa using h₂.add h₁
 
-/-- The map `T : v ↦ S v`, the value of the frozen solution, is continuous on `L²(Ω)`. -/
+/-- The map $`T : v \mapsto S v`, the value of the frozen solution, is continuous on $`L^2(\Omega)`.
+-/
 theorem continuous_value_frozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -436,8 +457,8 @@ theorem continuous_value_frozenSolution
   filter_upwards [hms, hAc] with x hx hcx
   exact (hcx.tendsto _).comp hx
 
-/-- The map `T : v ↦ S v`, the value of the frozen solution, has relatively compact range in
-`L²(Ω)`. -/
+/-- The map $`T : v \mapsto S v`, the value of the frozen solution, has relatively compact range in
+$`L^2(\Omega)`. -/
 theorem isCompact_closure_range_value_frozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -474,17 +495,23 @@ theorem isCompact_closure_range_value_frozenSolution
   rw [W1p0.valueL_apply, Submodule.coe_mk, map_sub]
   exact add_sub_cancel _ _
 
-/-- **Existence for the quasilinear Dirichlet problem.** Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set and
-let `A : ℝⁿ⁺¹ × ℝ → Mat(n + 1, ℝ)` be a Carathéodory coefficient on `Ω`: `x ↦ A x s` is almost
-everywhere strongly measurable on `Ω` for every `s`, and `A x` is continuous for almost every
-`x ∈ Ω`. Suppose every `A(·, s)` is uniformly elliptic and bounded on `Ω` with the constants
-`λ, Λ`. Then for every `g ∈ H¹(Ω)` and every `ℓ ∈ H⁻¹(Ω)` there is `u ∈ H¹(Ω)` with
-`u - g ∈ H¹₀(Ω)` solving `-div (A(x, u) ∇u) = ℓ` weakly:
+/-- *Existence for the quasilinear Dirichlet problem.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded open set and let
+$`A : \mathbb{R}^{n+1} \times \mathbb{R} \to \operatorname{Mat}(n + 1, \mathbb{R})` be a
+Carathéodory coefficient on $`\Omega`: $`x \mapsto A x s` is almost everywhere strongly measurable
+on $`\Omega` for every $`s`, and $`A(x)` is continuous for almost every $`x \in \Omega`. Suppose
+every $`A(\cdot, s)` is uniformly elliptic and bounded on $`\Omega` with the constants
+$`\lambda, \Lambda`. Then for every $`g \in H^1(\Omega)` and every $`\mathcal{l} \in H^{-1}(\Omega)`
+there is $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` solving
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` weakly:
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ℓ φ` for every `φ ∈ H¹₀(Ω)`.
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \mathcal{l} \varphi` for every
+$`\varphi \in H^1_0(\Omega)`.
 
-No regularity of `∂Ω` is assumed, and no uniqueness is claimed. Every solution obeys the bound of
-`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`. -/
+No regularity of $`\partial\Omega` is assumed, and no uniqueness is claimed. Every solution obeys
+the bound of
+{forward}`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`.
+-/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -509,15 +536,15 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq
   rw [hv']
   exact hspec.2 φ
 
-/-- **The energy bound for the quasilinear Dirichlet problem.** Under the hypotheses of
-`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`, with
-`Ω ⊆ B(z, R)`, every `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` solving `-div (A(x, u) ∇u) = ℓ` weakly
-satisfies
+/-- *The energy bound for the quasilinear Dirichlet problem.* Under the hypotheses of
+{name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`, with
+$`\Omega \subseteq B(z, R)`, every $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` solving
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` weakly satisfies
 
-`‖u - g‖_{H¹} ≤ 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ`.
+$`\|u - g\|_{H^1} \le 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda`.
 
-The bound depends on `A` only through `λ` and `Λ`, and on `Ω` only through the radius `R` of a
-ball containing it. -/
+The bound depends on {lean}`A` only through $`\lambda` and $`\Lambda`, and on $`\Omega` only through
+the radius {lean}`R` of a ball containing it. -/
 theorem norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)

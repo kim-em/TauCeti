@@ -18,54 +18,61 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability gain for strong solutions with coefficients close to the identity
 
-Let `E` be a finite-dimensional real inner product space and `1 < p, r < ∞`. This file proves the
-core step of Gilbarg–Trudinger, Lemma 9.16: there is `δ > 0`, depending only on `E`, `p` and `r`,
-such that whenever the principal coefficient `a` is uniformly within `δ` of the identity, every
-strong solution `u ∈ W^{2,p}(E)` of
+Let $`E` be a finite-dimensional real inner product space and $`1 < p, r < \infty`. This file proves
+the core step of Gilbarg–Trudinger, Lemma 9.16: there is $`\delta > 0`, depending only on $`E`, $`p`
+and $`r`, such that whenever the principal coefficient $`a` is uniformly within $`\delta` of the
+identity, every strong solution $`u \in W^{2,p}(E)` of
 
-`tr (a D²u) = f`
+$`\operatorname{tr}(a D^2 u) = f`
 
-with `u, f ∈ Lʳ(E)` lies in `W^{2,r}(E)`: it is the value of an element `v` of `W^{2,r}(E)`, with
-the same weak Hessian
-(`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_id_le`). No
-smoothness of `a` is needed, only measurability.
+with $`u, f \in L^r(E)` lies in $`W^{2,r}(E)`: it is the value of an element $`v` of $`W^{2,r}(E)`,
+with the same weak Hessian
+({forward}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_id_le`). No
+smoothness of $`a` is needed, only measurability.
 
-More generally the identity may be replaced by any operator `A` with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`, `λ > 0`,
-when `‖a - A‖ ≤ δ λ`, with the same `δ`
-(`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`). This is the
-form used to localize: freezing a continuous coefficient at a point gives the interior regularity
-theorem of
-`TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity`.
+More generally the identity may be replaced by any operator $`A` with
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`, $`\lambda > 0`, when
+$`\|a - A\| \le \delta \lambda`, with the same $`\delta`
+({forward}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`). This
+is the form used to localize: freezing a continuous coefficient at a point gives the interior
+regularity theorem of
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity`.
 
 ## The argument
 
-Write `b = a - 1`. The equation says `u - Δu = (u - f) + tr (b D²u)`. So `u` is a fixed point of
+Write $`b = a - 1`. The equation says $`u - \Delta u = (u - f) + \operatorname{tr}(b D^2 u)`. So
+$`u` is a fixed point of
 
-`Φ(z) = (1 - Δ)⁻¹ (u - f + tr (b D²z))`,
+$`\Phi(z) = (1 - \Delta)^{-1} (u - f + tr (b D^2z))`,
 
-where `(1 - Δ)⁻¹ : Lˢ(E) → W^{2,s}(E)` is the inverse of `1 - Δ` for `s = p, r`
-(`TauCeti.Wkp.oneSubLaplacianEquiv`). Since `|tr (b T)| ≤ ‖tr‖ δ ‖T‖`, `Φ` is a contraction of
-`W^{2,s}(E)` with constant `1 / 2` for both `s = p` and `s = r` once `δ` is small compared with the
-norms of the two inverses. The iterates `Φⁿ(0)` in the two spaces have the same values: the data
-agree almost everywhere, because almost everywhere equal values have almost everywhere equal weak
-Hessians, and on every `Lˢ` the operator `(1 - Δ)⁻¹` is convolution with the same kernel `G₁`
-(`TauCeti.Wkp.value_oneSubLaplacianEquiv_symm_ae`). The iterates converge to `u` in `W^{2,p}` and
-to the fixed point `v` of `Φ` in `W^{2,r}`, so in measure to both values, which therefore agree
-(`TauCeti.Wkp.value_ae_eq_of_contractingWith`).
+where $`(1 - \Delta)^{-1} : L^s(E) \to W^{2,s}(E)` is the inverse of $`1 - \Delta` for $`s = p, r`
+({name}`TauCeti.Wkp.oneSubLaplacianEquiv`). Since $`|tr (b T)| \le \|tr\| \delta \|T\|`, $`\Phi` is
+a contraction of $`W^{2,s}(E)` with constant $`1 / 2` for both $`s = p` and $`s = r` once $`\delta`
+is small compared with the norms of the two inverses. The iterates $`\Phi^n(0)` in the two spaces
+have the same values: the data agree almost everywhere, because almost everywhere equal values have
+almost everywhere equal weak Hessians, and on every $`L^s` the operator $`(1 - \Delta)^{-1}` is
+convolution with the same kernel $`G_1` ({name}`TauCeti.Wkp.value_oneSubLaplacianEquiv_symm_ae`).
+The iterates converge to $`u` in $`W^{2,p}` and to the fixed point $`v` of $`\Phi` in $`W^{2,r}`, so
+in measure to both values, which therefore agree
+({name}`TauCeti.Wkp.value_ae_eq_of_contractingWith`).
 
-For a general `A`, write `(A + A†) / 2 = e e†` with `‖e⁻¹‖ ≤ λ^{-1/2}`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_two_inv_smul_add`). Since the
-weak Hessian is self-adjoint, only the symmetric part of `a` enters the equation, and `u ∘ e` solves
-`tr (b D²(u ∘ e)) = f ∘ e` with `b = e⁻¹ ((a + a†) / 2)(e ·) e⁻†`, which lies within `δ` of the
-identity. Composition with `e` and `e⁻¹` preserves `W^{2,s}(E)` and `Lˢ(E)`.
+For a general $`A`, write $`(A + A^\dagger) / 2 = e e^\dagger` with $`\|e^{-1}\| \le \lambda^{-1/2}`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_two_inv_smul_add`). Since
+the weak Hessian is self-adjoint, only the symmetric part of $`a` enters the equation, and
+$`u \circ e` solves $`tr (b D^2(u \circ e)) = f \circ e` with
+$`b = e^{-1} ((a + a^\dagger) / 2)(e\,\cdot)\, e^{-\dagger}`, which lies within $`\delta` of the
+identity. Composition with $`e` and $`e^{-1}` preserves $`W^{2,s}(E)` and $`L^s(E)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16 and §9.5, and Section 6.1 (reduction of a constant-coefficient operator to the
   Laplacian by a linear change of variables).
 -/
@@ -82,7 +89,7 @@ open scoped ENNReal NNReal InnerProductSpace
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- The whole-space form of `TauCeti.Wkp.iteratedGradient_ae_eq_of_value_ae_eq` for the weak
+/-- The whole-space form of {name}`TauCeti.Wkp.iteratedGradient_ae_eq_of_value_ae_eq` for the weak
 Hessian, with almost everywhere taken for the volume. -/
 private theorem iteratedGradient_ae_eq_of_value_ae_eq {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
     {z₁ : Wkp (volume : Measure E) ⊤ p 2} {z₂ : Wkp (volume : Measure E) ⊤ r 2}
@@ -93,7 +100,8 @@ private theorem iteratedGradient_ae_eq_of_value_ae_eq {p r : ℝ≥0∞} [Fact (
   exact Wkp.iteratedGradient_ae_eq_of_value_ae_eq 1 h
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The trace of `B ∘ T - B ∘ T'` is bounded by `‖tr‖ c ‖T - T'‖` when `‖B‖ ≤ c`. -/
+/-- The trace of $`B \circ T - B \circ T'` is bounded by $`\|tr\| c \|T - T'\|` when $`\|B\| \le c`.
+-/
 private theorem norm_traceCLM_comp_sub_le {B : E →L[ℝ] E} {c : ℝ} (hB : ‖B‖ ≤ c)
     (T T' : E →L[ℝ] E) :
     ‖traceCLM ℝ E (B.comp T) - traceCLM ℝ E (B.comp T')‖ ≤ ‖traceCLM ℝ E‖ * c * ‖T - T'‖ := by
@@ -106,8 +114,8 @@ section Perturbation
 variable {s : ℝ≥0∞} [Fact (1 ≤ s)] {b : E → E →L[ℝ] E} {c : ℝ}
 
 omit [Fact (1 ≤ s)] in
-/-- For a bounded measurable field `b` of endomorphisms and `H ∈ Lˢ`, `x ↦ tr (b(x) ∘ H(x))` lies
-in `Lˢ`. -/
+/-- For a bounded measurable field {lean}`b` of endomorphisms and $`H \in L^s`,
+$`x \mapsto tr (b(x) \circ H(x))` lies in $`L^s`. -/
 private theorem memLp_traceCLM_comp (hb : AEStronglyMeasurable b volume)
     (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c)
     (H : Lp (IteratedGradient E 1) s ((volume : Measure E).restrict (⊤ : Opens E))) :
@@ -122,19 +130,20 @@ private theorem memLp_traceCLM_comp (hb : AEStronglyMeasurable b volume)
   simp only [ContinuousLinearMap.comp_zero, map_zero, sub_zero] at h
   exact h.trans ((le_abs_self _).trans_eq (Real.norm_eq_abs _).symm)
 
-/-- The perturbation `x ↦ tr (b(x) ∘ D²z(x))` of `1 - Δ`, as an element of `Lˢ`. -/
+/-- The perturbation $`x \mapsto tr (b(x) \circ D^2z(x))` of $`1 - \Delta`, as an element of $`L^s`.
+-/
 private def perturbation (hb : AEStronglyMeasurable b volume) (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c)
     (z : Wkp (volume : Measure E) ⊤ s 2) : Lp ℝ s ((volume : Measure E).restrict (⊤ : Opens E)) :=
   (memLp_traceCLM_comp hb hbc (Wkp.iteratedGradient 1 z)).toLp _
 
-/-- `TauCeti.perturbation` is represented by `x ↦ tr (b(x) ∘ D²z(x))`. -/
+/-- {name}`TauCeti.perturbation` is represented by $`x \mapsto tr (b(x) \circ D^2z(x))`. -/
 private theorem perturbation_ae (hb : AEStronglyMeasurable b volume)
     (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c) (z : Wkp (volume : Measure E) ⊤ s 2) :
     (perturbation hb hbc z : E → ℝ) =ᵐ[(volume : Measure E).restrict (⊤ : Opens E)]
       fun x ↦ traceCLM ℝ E ((b x).comp (Wkp.iteratedGradient 1 z x)) :=
   MemLp.coeFn_toLp _
 
-/-- The perturbation is Lipschitz with constant `‖tr‖ c`. -/
+/-- The perturbation is Lipschitz with constant $`\|tr\| c`. -/
 private theorem norm_perturbation_sub_le (hb : AEStronglyMeasurable b volume)
     (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c) (z z' : Wkp (volume : Measure E) ⊤ s 2) :
     ‖perturbation hb hbc z - perturbation hb hbc z'‖ ≤ ‖traceCLM ℝ E‖ * c * ‖z - z'‖ := by
@@ -151,14 +160,14 @@ private theorem norm_perturbation_sub_le (hb : AEStronglyMeasurable b volume)
   rw [h₁, Pi.sub_apply, h₂, h₃, h₄, Pi.sub_apply]
   exact norm_traceCLM_comp_sub_le hx _ _
 
-/-- The fixed-point map `z ↦ (1 - Δ)⁻¹ (g + tr (b ∘ D²z))` on `W^{2,s}(E)`. -/
+/-- The fixed-point map $`z \mapsto (1 - \Delta)^{-1} (g + tr (b \circ D^2z))` on $`W^{2,s}(E)`. -/
 private def iterationMap (hs : 1 < s) (hs_top : s ≠ ⊤) (hb : AEStronglyMeasurable b volume)
     (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c) (g : Lp ℝ s ((volume : Measure E).restrict (⊤ : Opens E)))
     (z : Wkp (volume : Measure E) ⊤ s 2) : Wkp (volume : Measure E) ⊤ s 2 :=
   (Wkp.oneSubLaplacianEquiv (E := E) hs hs_top).symm (g + perturbation hb hbc z)
 
-/-- The fixed-point map is a contraction with constant `1 / 2` once `K ‖tr‖ c ≤ 1 / 2`, where `K`
-bounds the inverse of `1 - Δ`. -/
+/-- The fixed-point map is a contraction with constant $`1 / 2` once $`K \|tr\| c \le 1 / 2`, where
+{lean}`K` bounds the inverse of $`1 - \Delta`. -/
 private theorem contractingWith_iterationMap (hs : 1 < s) (hs_top : s ≠ ⊤)
     (hb : AEStronglyMeasurable b volume) (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c)
     (g : Lp ℝ s ((volume : Measure E).restrict (⊤ : Opens E))) {K : ℝ} (hK0 : 0 ≤ K)
@@ -177,8 +186,8 @@ private theorem contractingWith_iterationMap (hs : 1 < s) (hs_top : s ≠ ⊤)
 
 end Perturbation
 
-/-- The fixed-point maps in `W^{2,p}(E)` and `W^{2,r}(E)` preserve almost everywhere equality of
-values, when their data agree almost everywhere: both are convolution with `G₁`. -/
+/-- The fixed-point maps in $`W^{2,p}(E)` and $`W^{2,r}(E)` preserve almost everywhere equality of
+values, when their data agree almost everywhere: both are convolution with $`G_1`. -/
 private theorem value_iterationMap_ae_eq {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hr : 1 < r) (hr_top : r ≠ ⊤) {b : E → E →L[ℝ] E} {c : ℝ}
     (hb : AEStronglyMeasurable b volume) (hbc : ∀ᵐ x ∂volume, ‖b x‖ ≤ c)
@@ -201,8 +210,8 @@ private theorem value_iterationMap_ae_eq {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fa
   rw [convolution_congr (ContinuousLinearMap.lsmul ℝ ℝ) (EventuallyEq.refl _ _) hdata]
   exact (Wkp.value_oneSubLaplacianEquiv_symm_ae hr hr_top _).symm
 
-/-- The smallness condition on `δ`: `K n δ ≤ 1 / 2` for `δ = 1 / (2 (Kp + Kr + 1) (n + 1))`
-and `K ≤ Kp + Kr`. -/
+/-- The smallness condition on $`\delta`: $`K n \delta \le 1 / 2` for
+$`\delta = 1 / (2 (Kp + Kr + 1) (n + 1))` and {lean}`K ≤ Kp + Kr`. -/
 private theorem mul_mul_inv_le_inv_two {Kp Kr n K : ℝ} (hKp : 0 ≤ Kp) (hKr : 0 ≤ Kr) (hn : 0 ≤ n)
     (hK : K ≤ Kp + Kr) : K * n * (2 * ((Kp + Kr + 1) * (n + 1)))⁻¹ ≤ 2⁻¹ := by
   have hM : 0 < (Kp + Kr + 1) * (n + 1) := by positivity
@@ -212,12 +221,13 @@ private theorem mul_mul_inv_le_inv_two {Kp Kr n K : ℝ} (hKp : 0 ≤ Kp) (hKr :
       ≤ (Kp + Kr + 1) * (n + 1) * (2 * ((Kp + Kr + 1) * (n + 1)))⁻¹ := by gcongr
     _ = 2⁻¹ := by rw [mul_inv, mul_left_comm, mul_inv_cancel₀ hM.ne', mul_one]
 
-/-- **Integrability gain for strong solutions with coefficients close to the identity**
-(Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, r < ∞`. There is `δ > 0`, depending only on `E`, `p`
-and `r`, with the following property. Let `a` be a measurable field of endomorphisms of `E` with
-`‖a(x) - 1‖ ≤ δ` almost everywhere, and let `u ∈ W^{2,p}(E)` solve `tr (a D²u) = f` almost
-everywhere, where `u, f ∈ Lʳ(E)`. Then `u ∈ W^{2,r}(E)`: its value is the value of an element `v`
-of `W^{2,r}(E)`, and the weak Hessians of `u` and `v` agree almost everywhere. -/
+/-- *Integrability gain for strong solutions with coefficients close to the identity*
+(Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, r < \infty`. There is $`\delta > 0`, depending only on
+{lean}`E`, {lean}`p` and {lean}`r`, with the following property. Let $`a` be a measurable field of
+endomorphisms of {lean}`E` with $`\|a(x) - 1\| \le \delta` almost everywhere, and let
+$`u \in W^{2,p}(E)` solve $`\operatorname{tr}(a D^2 u) = f` almost everywhere, where
+$`u, f \in L^r(E)`. Then $`u \in W^{2,r}(E)`: its value is the value of an element $`v` of
+$`W^{2,r}(E)`, and the weak Hessians of $`u` and $`v` agree almost everywhere. -/
 theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_id_le
     {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)] (hp : 1 < p) (hp_top : p ≠ ⊤) (hr : 1 < r)
     (hr_top : r ≠ ⊤) :
@@ -268,15 +278,16 @@ theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_id_
 
 /-! ### A general frozen coefficient -/
 
-/-- **Integrability gain for strong solutions with coefficients close to a frozen elliptic
-operator** (Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, r < ∞`. There is `δ > 0`, depending only
-on `E`, `p` and `r`, with the following property. Let `A` be an operator on `E` with
-`λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `0 < λ`, and let `a` be a measurable field of endomorphisms of `E` with
-`‖a(x) - A‖ ≤ δ λ` almost everywhere. Let `u ∈ W^{2,p}(E)` solve `tr (a D²u) = f` almost
-everywhere, where `u, f ∈ Lʳ(E)`. Then `u ∈ W^{2,r}(E)`: its value is the value of an element `v`
-of `W^{2,r}(E)`, and the weak Hessians of `u` and `v` agree almost everywhere.
+/-- *Integrability gain for strong solutions with coefficients close to a frozen elliptic operator*
+(Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, r < \infty`. There is $`\delta > 0`, depending only on
+{lean}`E`, {lean}`p` and {lean}`r`, with the following property. Let $`A` be an operator on
+{lean}`E` with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`0 < \lambda`, and let $`a`
+be a measurable field of endomorphisms of {lean}`E` with $`\|a(x) - A\| \le \delta \lambda` almost
+everywhere. Let $`u \in W^{2,p}(E)` solve $`\operatorname{tr}(a D^2 u) = f` almost everywhere, where
+$`u, f \in L^r(E)`. Then $`u \in W^{2,r}(E)`: its value is the value of an element $`v` of
+$`W^{2,r}(E)`, and the weak Hessians of $`u` and $`v` agree almost everywhere.
 
-Neither `A` nor `a` need be symmetric. -/
+Neither $`A` nor $`a` need be symmetric. -/
 theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le
     {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)] (hp : 1 < p) (hp_top : p ≠ ⊤) (hr : 1 < r)
     (hr_top : r ≠ ⊤) :

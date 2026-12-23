@@ -10,31 +10,35 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 import TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity
 import TauCeti.Analysis.Sobolev.W1p.Hardy
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,q}` regularity of strong solutions of the Dirichlet problem
+# $`W^{2,q}` regularity of strong solutions of the Dirichlet problem
 
-Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, as in Gilbarg–Trudinger: near each
-boundary point, in rigid coordinates, `Ω` lies above the graph of a differentiable function with
-locally Lipschitz derivative. Let
+Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, as in
+Gilbarg–Trudinger: near each boundary point, in rigid coordinates, $`\Omega` lies above the graph of
+a differentiable function with locally Lipschitz derivative. Let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u`
 
-with `A` continuous up to the boundary and elliptic there, and `b`, `c` bounded and measurable.
-This file proves Gilbarg–Trudinger's Lemma 9.16 in the form stated there: for `1 < p ≤ q < ∞`, a
-solution `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` of `L u = f` with `f ∈ L^q(Ω)` lies in
-`W^{2,q}(Ω) ∩ W^{1,q}_0(Ω)` (in the `TauCeti` namespace,
-`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
+with $`A` continuous up to the boundary and elliptic there, and $`b`, $`c` bounded and measurable.
+This file proves Gilbarg–Trudinger's Lemma 9.16 in the form stated there: for
+$`1 < p \le q < \infty`, a solution $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` of $`L u = f`
+with $`f \in L^q(\Omega)` lies in $`W^{2,q}(\Omega) \cap W^{1,q}_0(\Omega)` (in the TauCeti
+namespace,
+{forward (full := TauCeti.exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
 It adds the boundary condition at the larger exponent to
-`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
-(in the `TauCeti` namespace), which places `u` in `W^{2,q}(Ω)`: zero boundary values pass from
-`W^{1,p}_0(Ω)` to `W^{1,q}_0(Ω)` since the complement of the Lipschitz domain `Ω` has measure
-density at least `θ > 0` at its points up to a scale `r₀ > 0`
-(`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff`).
+{name (full := TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph)}`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
+(in the TauCeti namespace), which places $`u` in $`W^{2,q}(\Omega)`: zero boundary values pass from
+$`W^{1,p}_0(\Omega)` to $`W^{1,q}_0(\Omega)` since the complement of the Lipschitz domain $`\Omega`
+has measure density at least $`\theta > 0` at its points up to a scale $`r_0 > 0`
+({name}`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16.
 -/
 
@@ -56,15 +60,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {β : ℝ} {c : WithLp 2 (ℝ × E) → ℝ} {γ : ℝ}
   {f : WithLp 2 (ℝ × E) → ℝ}
 
-/-- **`W^{2,q}` regularity of strong solutions of the Dirichlet problem** (Gilbarg–Trudinger,
-Lemma 9.16). Let `1 < p ≤ q < ∞` and let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary:
-near each boundary point, in rigid coordinates, `Ω` lies above the graph of a differentiable
-function with locally Lipschitz derivative. A `C²` height function is one.
-Let `A` be continuous within `Ω` and elliptic at every point of `closure Ω`, and let `b`, `c` be
-measurable and bounded. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω` with `f ∈ L^q(Ω)`, then
-`u ∈ W^{2,q}(Ω) ∩ W^{1,q}_0(Ω)`: some `v ∈ W^{2,q}(Ω)` with zero boundary values has the value and
-the weak Hessian of `u`. -/
+/-- *$`W^{2,q}` regularity of strong solutions of the Dirichlet problem* (Gilbarg–Trudinger, Lemma
+9.16). Let $`1 < p \le q < \infty` and let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open
+set with $`C^{1,1}` boundary: near each boundary point, in rigid coordinates, $`\Omega` lies above
+the graph of a differentiable function with locally Lipschitz derivative. A $`C^2` height function
+is one. Let {lean}`A` be continuous within $`\Omega` and elliptic at every point of
+$`\operatorname{closure}(\Omega)`, and let {lean}`b`, {lean}`c` be measurable and bounded. If
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere on
+$`\Omega` with $`f \in L^q(\Omega)`, then $`u \in W^{2,q}(\Omega) \cap W^{1,q}_0(\Omega)`: some
+$`v \in W^{2,q}(\Omega)` with zero boundary values has the value and the weak Hessian of {lean}`u`.
+-/
 theorem exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))

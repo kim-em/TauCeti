@@ -14,58 +14,66 @@ import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Calderón–Zygmund estimate on balls
 
-Let `1 < p < ∞`. This file proves the interior `W^{2,p}` estimate on a ball for strong
-solutions of a non-divergence-form equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` whose principal
+Let $`1 < p < \infty`. This file proves the interior $`W^{2,p}` estimate on a ball for strong
+solutions of a non-divergence-form equation
+$`\sum_{ij} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` whose principal
 coefficients have small oscillation and whose lower-order coefficients are bounded
-(`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`).
-There are `C` and `δ > 0`, depending only on `n` and `p`, with the following property. Let `A` be a
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, write `B_ρ` for the ball `B(x₀, ρ)`, and let
-`B_R ⊆ Ω`. If `|aᵢⱼ - Aᵢⱼ| ≤ δ λ`, `|aᵢⱼ| ≤ Λ`, `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on
-`B_R`, then every `u ∈ W^{2,p}(Ω)` solving the equation almost everywhere on `B_R` satisfies, for
-`r < R`,
+({forward}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`).
+There are $`C` and $`\delta > 0`, depending only on $`n` and $`p`, with the following property. Let
+$`A` be a matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`0 < \lambda`, write $`B_{\rho}` for
+the ball $`B(x_0, \rho)`, and let $`B_R \subseteq \Omega`. If
+$`|a_{ij} - A_{ij}| \le \delta \lambda`, $`|a_{ij}| \le \Lambda`, $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`B_R`, then every $`u \in W^{2,p}(\Omega)` solving the
+equation almost everywhere on $`B_R` satisfies, for $`r < R`,
 
-`(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C ((R² / λ) ‖f‖_{Lᵖ(B_R)} + (1 + (Λ + β R + γ R²) / λ)² ‖u‖_{Lᵖ(B_R)})`.
+$`(R - r)^2 \|D^2u\|_{L^p(B_r)} \le C \left((R^2 / \lambda) \|f\|_{L^p(B_R)} + (1 + (\Lambda + \beta R + \gamma R^2) / \lambda)^2 \|u\|_{L^p(B_R)}\right)`.
 
 In contrast to the localized estimate
-`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`, the right
-side involves only `f` and `u`, not the gradient of `u`, even when `b ≠ 0`. The lower-order
-coefficients enter only through the scale-invariant ratios `β R / λ` and `γ R² / λ`. When the
-principal coefficients are continuous, every point of `Ω` is the centre of a ball on which their
-oscillation is below `δ λ`, so this is the local estimate behind the interior `W^{2,p}` estimate
-for continuous coefficients.
+{name}`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`, the
+right side involves only $`f` and $`u`, not the gradient of $`u`, even when $`b \ne 0`. The
+lower-order coefficients enter only through the scale-invariant ratios $`\beta R / \lambda` and
+$`\gamma R^2 / \lambda`. When the principal coefficients are continuous, every point of $`\Omega` is
+the centre of a ball on which their oscillation is below $`\delta \lambda`, so this is the local
+estimate behind the interior $`W^{2,p}` estimate for continuous coefficients.
 
 ## The argument
 
-For `0 < s < t ≤ R`, a cutoff between `B_s` and `B_t` whose first and second derivatives are
-bounded by `c / (t - s)` and `c / (t - s)²` (`TauCeti.exists_forall_contDiff_cutoff_closedBall`)
-gives two inequalities:
+For $`0 < s < t \le R`, a cutoff between $`B_s` and $`B_t` whose first and second derivatives are
+bounded by $`c / (t - s)` and $`c / (t - s)^2`
+({name}`TauCeti.exists_forall_contDiff_cutoff_closedBall`) gives two inequalities:
 
-* the localized estimate on `B_t`, applied to the equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = g` with
-  `g = f - ⟪b, ∇u⟫ - c u`, bounds `‖D²u‖_{B_s}` by `‖g‖_{B_t}`, `(t - s)⁻¹ ‖∇u‖_{B_t}` and
-  `(t - s)⁻² ‖u‖_{B_R}`. Moving the lower-order terms to the right side
-  (`ae_sum_mul_inner_eq_sub_and_memLp_and_lpNorm_le_of_sum_mul_inner_add_inner_add_mul_eq`)
-  gives `‖g‖_{B_t} ≤ ‖f‖_{B_R} + β ‖∇u‖_{B_t} + γ ‖u‖_{B_R}`, and since `t - s ≤ R`, the
-  lower-order terms are absorbed into the last two terms: their coefficient grows by a constant
-  multiple of `(β R + γ R²) / λ`, and the constant from the cutoff bounds grows by `1`
-  (`TauCeti.le_add_mul_of_le_add_of_le_add_mul_add_mul`);
+* the localized estimate on $`B_t`, applied to the equation
+  $`\sum_{ij} a_{ij} \partial_i \partial_j u = g` with $`g = f - \langle b, \nabla u \rangle - c u`,
+  bounds $`\|D^2u\|_{B_s}` by $`\|g\|_{B_t}`, $`(t - s)^{-1} \|\nabla u\|_{B_t}` and
+  $`(t - s)^{-2} \|u\|_{B_R}`. Moving the lower-order terms to the right side
+  ({forward (full := TauCeti.PDE.ae_sum_mul_inner_eq_sub_and_memLp_and_lpNorm_le_of_sum_mul_inner_add_inner_add_mul_eq)}`ae_sum_mul_inner_eq_sub_and_memLp_and_lpNorm_le_of_sum_mul_inner_add_inner_add_mul_eq`)
+  gives $`\|g\|_{B_t} \le \|f\|_{B_R} + \beta \|\nabla u\|_{B_t} + \gamma \|u\|_{B_R}`, and since
+  $`t - s \le R`, the lower-order terms are absorbed into the last two terms: their coefficient
+  grows by a constant multiple of $`(\beta R + \gamma R^2) / \lambda`, and the constant from the
+  cutoff bounds grows by $`1` ({name}`TauCeti.le_add_mul_of_le_add_of_le_add_mul_add_mul`);
 * the interpolation inequality between concentric balls
-  (`TauCeti.Wkp.exists_lpNorm_gradient_ball_le`) bounds `‖∇u‖_{B_s}` by `ε ‖D²u‖_{B_t}` plus
-  lower-order terms, for every `ε > 0`.
+  ({name}`TauCeti.Wkp.exists_lpNorm_gradient_ball_le`) bounds $`\|\nabla u\|_{B_s}` by
+  $`\varepsilon \|D^2u\|_{B_t}` plus lower-order terms, for every $`\varepsilon > 0`.
 
-In terms of the weighted quantities `Φ₁ = sup (R - σ) ‖∇u‖_{B_σ}` and
-`Φ₂ = sup (R - σ)² ‖D²u‖_{B_σ}` over `0 < σ < R`, which are finite because `u ∈ W^{2,p}(Ω)`,
-applying both inequalities at `σ` and at `(σ + R) / 2`, with `ε` a small multiple of `R - σ`, gives
-`Φ₂ ≤ C (R² ‖f‖ / λ + K (Φ₁ + ‖u‖))` and `Φ₁ ≤ θ (Φ₂ + Φ₁) + C_θ ‖u‖` with `θ` as small as needed.
-Absorbing `Φ₁` bounds `Φ₂`, and `(R - r)² ‖D²u‖_{B_r} ≤ Φ₂`; this real-variable step is
-`TauCeti.sq_mul_le_of_forall_le`.
+In terms of the weighted quantities $`\Phi_1 = \sup (R - \sigma) \|\nabla u\|_{B_{\sigma}}` and
+$`\Phi_2 = \sup (R - \sigma)^2 \|D^2u\|_{B_{\sigma}}` over $`0 < \sigma < R`, which are finite
+because $`u \in W^{2,p}(\Omega)`, applying both inequalities at $`\sigma` and at
+$`(\sigma + R) / 2`, with $`\varepsilon` a small multiple of $`R - \sigma`, gives
+$`\Phi_2 \le C (R^2 \|f\| / \lambda + K (\Phi_1 + \|u\|))` and
+$`\Phi_1 \le \theta (\Phi_2 + \Phi_1) + C_{\theta} \|u\|` with $`\theta` as small as needed.
+Absorbing $`\Phi_1` bounds $`\Phi_2`, and $`(R - r)^2 \|D^2u\|_{B_r} \le \Phi_2`; this real-variable
+step is {name}`TauCeti.sq_mul_le_of_forall_le`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.11 and its proof (the weighted interior seminorms), and Theorem 7.28 (interpolation).
 -/
 
@@ -82,10 +90,10 @@ open scoped ENNReal NNReal InnerProductSpace Gradient ContDiff
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The localized estimate between concentric balls.** For `0 < s < t ≤ R`, applying the
-localized Calderón–Zygmund estimate on `B_t` to a cutoff between `B_s` and `B_t` bounds `D²u` on
-`B_s` by `f` and `∇u` on `B_t` and by `u` on `B_R`, with the explicit dependence on `t - s` coming
-from the derivatives of the cutoff. -/
+/-- *The localized estimate between concentric balls.* For $`0 < s < t \le R`, applying the
+localized Calderón–Zygmund estimate on $`B_t` to a cutoff between $`B_s` and $`B_t` bounds $`D^2u`
+on $`B_s` by $`f` and $`\nabla u` on $`B_t` and by $`u` on $`B_R`, with the explicit dependence on
+$`t - s` coming from the derivatives of the cutoff. -/
 private theorem exists_lpNorm_iteratedGradient_ball_le_of_lt (hp : 1 < p)
     (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 ≤ c ∧ ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ},
@@ -181,7 +189,8 @@ private theorem exists_lpNorm_iteratedGradient_ball_le_of_lt (hp : 1 < p)
     _ ≤ _ := key
     _ ≤ _ := by gcongr
 
-/-- Where the coefficients are bounded, the right side of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` lies in `Lᵖ`. -/
+/-- Where the coefficients are bounded, the right side of
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` lies in $`L^p`. -/
 theorem memLp_of_ae_sum_mul_inner_eq {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     {S : Set (EuclideanSpace ℝ (Fin n))} (hSm : MeasurableSet S) (hS : S ⊆ Omega)
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin n))) Omega p 2)
@@ -198,11 +207,14 @@ theorem memLp_of_ae_sum_mul_inner_eq {Omega : Opens (EuclideanSpace ℝ (Fin n))
   filter_upwards [heq] with x hx
   rw [Matrix.contraction_apply, hx]
 
-/-- **Moving the lower-order terms to the right side.** Let `B_R ⊆ Ω`, let `a` be measurable with
-`|aᵢⱼ| ≤ Λ`, and let `b`, `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ`, almost everywhere on
-`B_R`. If `u ∈ W^{2,p}(Ω)` solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` almost everywhere on `B_R`,
-then it solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = g` there with `g = f - (⟪b, ∇u⟫ + c u)`, this `g` lies in
-`Lᵖ(B_R)`, and `‖g‖_{Lᵖ(B_t)} ≤ ‖f‖_{Lᵖ(B_R)} + β ‖∇u‖_{Lᵖ(B_t)} + γ ‖u‖_{Lᵖ(B_R)}` for `t ≤ R`. -/
+/-- *Moving the lower-order terms to the right side.* Let $`B_R \subseteq \Omega`, let {lean}`a` be
+measurable with $`|a_{ij}| \le \Lambda`, and let {lean}`b`, {lean}`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma`, almost everywhere on $`B_R`. If $`u \in W^{2,p}(\Omega)`
+solves $`\sum_{ij} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` almost
+everywhere on $`B_R`, then it solves $`\sum_{ij} a_{ij} \partial_i \partial_j u = g` there with
+$`g = f - (\langle b, \nabla u \rangle + c u)`, this $`g` lies in $`L^p(B_R)`, and
+$`\|g\|_{L^p(B_t)} \le \|f\|_{L^p(B_R)} + \beta \|\nabla u\|_{L^p(B_t)} + \gamma \|u\|_{L^p(B_R)}`
+for $`t \le R`. -/
 theorem ae_sum_mul_inner_eq_sub_and_memLp_and_lpNorm_le_of_sum_mul_inner_add_inner_add_mul_eq
     {Omega : Opens (EuclideanSpace ℝ (Fin n))} {x₀ : EuclideanSpace ℝ (Fin n)} {R : ℝ}
     (hR : ball x₀ R ⊆ Omega) (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin n))) Omega p 2)
@@ -266,23 +278,27 @@ theorem ae_sum_mul_inner_eq_sub_and_memLp_and_lpNorm_le_of_sum_mul_inner_add_inn
     (lpNorm_mono_measure ((Lp.memLp V).mono_measure hRΩ) hres) hγ
   exact h1.trans (by linarith)
 
-/-- **The interior Calderón–Zygmund estimate on balls for coefficients of small oscillation.**
-Let `1 < p < ∞`. There are constants `C` and `δ > 0`, depending only on `n` and `p`,
-with the following property. Let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, let `Ω` be
-open, and let `B_ρ` denote the ball `B(x₀, ρ)`. Let `r < R` with `B_R ⊆ Ω`, let `a` be a
-measurable matrix-valued coefficient with `|aᵢⱼ(x) - Aᵢⱼ| ≤ ε` and `|aᵢⱼ(x)| ≤ Λ` for almost
-every `x ∈ B_R`, where `ε ≤ δ λ`, and let `b` and `c` be measurable lower-order coefficients
-with `‖b(x)‖ ≤ β` and `|c(x)| ≤ γ` for almost every `x ∈ B_R`. Then every `u ∈ W^{2,p}(Ω)` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` almost everywhere on `B_R` satisfies
+/-- *The interior Calderón–Zygmund estimate on balls for coefficients of small oscillation.* Let
+$`1 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n` and
+{lean}`p`, with the following property. Let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`0 < \lambda`, let $`\Omega` be open, and let $`B_{\rho}`
+denote the ball $`B(x_0, \rho)`. Let $`r < R` with $`B_R \subseteq \Omega`, let $`a` be a measurable
+matrix-valued coefficient with $`|a_{ij}(x) - A_{ij}| \le \varepsilon` and
+$`|a_{ij}(x)| \le \Lambda` for almost every $`x \in B_R`, where $`\varepsilon \le \delta \lambda`,
+and let $`b` and $`c` be measurable lower-order coefficients with $`\|b(x)\| \le \beta` and
+$`|c(x)| \le \gamma` for almost every $`x \in B_R`. Then every $`u \in W^{2,p}(\Omega)` with
+$`\sum_{ij} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` almost
+everywhere on $`B_R` satisfies
 
-`(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C ((R² / λ) ‖f‖_{Lᵖ(B_R)} + (1 + (Λ + β R + γ R²) / λ)² ‖u‖_{Lᵖ(B_R)})`,
+$`(R - r)^2 \|D^2u\|_{L^p(B_r)} \le C \left((R^2 / \lambda) \|f\|_{L^p(B_R)} + (1 + (\Lambda + \beta R + \gamma R^2) / \lambda)^2 \|u\|_{L^p(B_R)}\right)`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` and `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. No boundary condition on `u`
-and no regularity of the coefficients beyond the oscillation bound and the bounds on `b` and `c`
-are assumed, and `f` is not assumed to be in `Lᵖ`: the equation and the coefficient bounds force
-it. Unlike `TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`,
-the right side does not involve the gradient of `u`, even when `b ≠ 0`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` at order $`1` applied to $`u`
+and $`\nabla u` the weak gradient {name}`TauCeti.Wkp.iteratedGradient` at order $`0` applied to
+{name}`TauCeti.Wkp.lowerOrder` at order $`1` of $`u`. No boundary condition on $`u` and no
+regularity of the coefficients beyond the oscillation bound and the bounds on $`b` and $`c` are
+assumed, and $`f` is not assumed to be in $`L^p`: the equation and the coefficient bounds force it.
+Unlike {name}`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`,
+the right side does not involve the gradient of $`u`, even when $`b \ne 0`. -/
 theorem exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ}, 0 < lam →

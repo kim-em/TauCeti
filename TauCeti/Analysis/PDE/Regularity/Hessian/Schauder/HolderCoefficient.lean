@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Interior
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Schauder estimate for Hölder coefficients
 
-Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be open and `K ⊆ Ω` compact, and let
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` be a non-divergence-form operator whose coefficients are `α`-Hölder near
-each point of `K`, with `a(x)` elliptic at each `x ∈ K`: `λₓ ‖ξ‖² ≤ ξᵀ a(x) ξ` for some `λₓ > 0`.
-This file proves the interior Schauder estimate
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`):
-there is a constant `C` such that every `u` which is `C²` on `Ω`, with `D²u` `α`-Hölder on each
-compact subset of `Ω`, satisfies
+Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and $`K \subseteq \Omega`
+compact, and let $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u` be a non-divergence-form
+operator whose coefficients are $`\alpha`-Hölder near each point of $`K`, with $`a(x)` elliptic at
+each $`x \in K`: $`\lambda_x \|\xi\|^2 \le \xi^T a(x) \xi` for some $`\lambda_x > 0`. This file
+proves the interior Schauder estimate
+({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`):
+there is a constant $`C` such that every $`u` which is $`C^2` on $`\Omega`, with $`D^2u`
+$`\alpha`-Hölder on each compact subset of $`\Omega`, satisfies
 
-`[D²u]_{α; K} ≤ C ([L u]_{α; Ω} + N)`,
+$`[D^2u]_{\alpha; K} \le C([L u]_{\alpha; \Omega} + N)`,
 
-where `[·]_{α; S}` is the `α`-Hölder constant on `S` and `N` bounds `|u|`, `‖Du‖` and `‖D²u‖` on
-`Ω`. The constant depends on `n`, `α`, `K`, `Ω` and the coefficient field `a`, but not on `u`. The
-Hölder continuity of `D²u` on compact subsets of `Ω` enters only qualitatively: the estimate does
-not depend on its Hölder constants. No boundary condition on `u` and no regularity of `Ω` are
-used, and uniform ellipticity on `K` with explicit constants is not needed as a hypothesis.
+where $`[\cdot]_{\alpha; S}` is the $`\alpha`-Hölder constant on $`S` and $`N` bounds $`|u|`,
+$`\|Du\|` and $`\|D^2u\|` on $`\Omega`. The constant depends on $`n`, $`\alpha`, $`K`, $`\Omega` and
+the coefficient field $`a`, but not on $`u`. The Hölder continuity of $`D^2u` on compact subsets of
+$`\Omega` enters only qualitatively: the estimate does not depend on its Hölder constants. No
+boundary condition on $`u` and no regularity of $`\Omega` are used, and uniform ellipticity on $`K`
+with explicit constants is not needed as a hypothesis.
 
 ## The argument
 
-Around each `x ∈ K` choose a radius `Rₓ` with `closedBall x Rₓ ⊆ Ω`, so small that the Hölder
-constant of the coefficients near `x` satisfies the scale condition of the interior estimate on
-small balls
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`), with
-the coefficients frozen at `x`. That estimate bounds the Hölder constant of `D²u` on
-`closedBall x (Rₓ / 2)`. Finitely many of the balls `B(x, Rₓ / 2)` cover `K`. If `δ` is a Lebesgue
-number of this cover (`lebesgue_number_lemma_of_metric`), two points of `K` at distance less than
-`δ` lie in one of these balls, while at larger distances
-`‖D²u(x) - D²u(y)‖ ≤ 2N ≤ 2N δ^(-α) ‖x - y‖^α`. This covering argument is
-`IsCompact.exists_holderOnWith_of_forall_holderOnWith_ball_inter`.
+Around each $`x \in K` choose a radius $`R_x` with
+$`\operatorname{closedBall}(x, R_x) \subseteq \Omega`, so small that the Hölder constant of the
+coefficients near $`x` satisfies the scale condition of the interior estimate on small balls
+({name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`),
+with the coefficients frozen at $`x`. That estimate bounds the Hölder constant of $`D^2u` on
+$`\operatorname{closedBall}(x, R_x / 2)`. Finitely many of the balls $`B(x, R_x / 2)` cover $`K`. If
+$`\delta` is a Lebesgue number of this cover ({name}`lebesgue_number_lemma_of_metric`), two points
+of $`K` at distance less than $`\delta` lie in one of these balls, while at larger distances
+$`\|D^2u(x) - D^2u(y)\| \le 2N \le 2N \delta^{-\alpha} \|x - y\|^{\alpha}`. This covering argument
+is {name}`IsCompact.exists_holderOnWith_of_forall_holderOnWith_ball_inter`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, Theorem 6.2 and Corollary 6.3 (interior Schauder estimates on compact subsets).
 -/
 
@@ -59,11 +64,11 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The interior Schauder estimate around one point.** If the coefficients are `α`-Hölder near a
-point `x` of an open set `Ω` and `a x` is elliptic, there is a radius `R > 0` with
-`closedBall x R ⊆ Ω` and a constant `C` such that the Hölder constant of `D²u` on
-`closedBall x (R / 2)` is at most `C ([L u]_{α; B_R} + N)` for every `u` as in the interior
-estimate on small balls. -/
+/-- *The interior Schauder estimate around one point.* If the coefficients are {lean}`α`-Hölder near
+a point {lean}`x` of an open set {lean}`Ω` and {lean}`a x` is elliptic, there is a radius $`R > 0`
+with $`\operatorname{closedBall}(x, R) \subseteq \Omega` and a constant $`C` such that the Hölder
+constant of $`D^2u` on $`\operatorname{closedBall}(x, R / 2)` is at most
+$`C([L u]_{\alpha; B_R} + N)` for every $`u` as in the interior estimate on small balls. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {Ω : Set E} (hΩ : IsOpen Ω) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {x : E} (hx : x ∈ Ω)
@@ -118,14 +123,16 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half {α : ℝ
     fun hu hN₀ hN₁ hN₂ hV hK => hC hlow (toQuadraticForm'_le_norm_matrixBilinearForm_mul_sq (a x))
       hLR hM hu hN₀ hN₁ hN₂ hV hK⟩
 
-/-- **The interior Schauder estimate for Hölder coefficients.** Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be open and `K ⊆ Ω` compact, and let `a` be a matrix-valued coefficient which is
-`α`-Hölder on a ball around each `x ∈ K`, with `a x` elliptic at each `x ∈ K`, that is,
-`λₓ ‖ξ‖² ≤ ξᵀ a(x) ξ` for some `λₓ > 0`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Then there is a constant `C`,
-depending on `a`, `K` and `Ω` but not on `u`, with the following property. Let `u` be `C²` on `Ω`,
-with `|u|`, `‖Du‖` and `‖D²u‖` bounded by `N` on `Ω` and with `D²u` `α`-Hölder on every compact
-subset of `Ω` (with any constants). If `L u` is `α`-Hölder on `Ω` with constant `M`, then `D²u` is
-`α`-Hölder on `K` with constant `C (M + N)`. -/
+/-- *The interior Schauder estimate for Hölder coefficients.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open and $`K \subseteq \Omega` compact, and let {lean}`a` be
+a matrix-valued coefficient which is {lean}`α`-Hölder on a ball around each $`x \in K`, with $`a(x)`
+elliptic at each $`x \in K`, that is, $`\lambda_x \|\xi\|^2 \le \xi^T a(x) \xi` for some
+$`\lambda_x > 0`. Put $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Then there is a constant
+$`C`, depending on {lean}`a`, {lean}`K` and {lean}`Ω` but not on $`u`, with the following property.
+Let $`u` be $`C^2` on {lean}`Ω`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|` bounded by $`N` on {lean}`Ω`
+and with $`D^2u` {lean}`α`-Hölder on every compact subset of {lean}`Ω` (with any constants). If
+$`L u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`M`, then $`D^2u` is {lean}`α`-Hölder on
+{lean}`K` with constant $`C(M + N)`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

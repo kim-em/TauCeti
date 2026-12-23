@@ -7,46 +7,52 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.GradientHolder
 public import TauCeti.Analysis.PDE.Regularity.HigherOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder continuity of the second derivatives for `-Δu = f`
+# Hölder continuity of the second derivatives for $`-\Delta u = f`
 
-Let `u ∈ H¹(Ω)` be a weak solution of Poisson's equation `-Δu = f` in an open set
-`Ω ⊆ ℝ^{n+1}`, with `f ∈ L²(Ω)`, and let `0 < α < 1`. This file proves that the second derivatives
-of `u` are as regular as `f` in the interior: if `f` is `α`-Hölder with constant `K` on the open
-`R`-thickening `S_R` of a set `S`, and `S_R` lies in an open `V` whose closure is compact and
-contained in `Ω`, then for every direction `e` the weak derivative `∂ₑu ∈ H¹(V)` has a gradient
-whose precise representative is `α`-Hölder on `S`, with constant
+Let $`u \in H^1(\Omega)` be a weak solution of Poisson's equation $`-\Delta u = f` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, with $`f \in L^2(\Omega)`, and let $`0 < \alpha < 1`. This
+file proves that the second derivatives of $`u` are as regular as $`f` in the interior: if $`f` is
+$`\alpha`-Hölder with constant $`K` on the open $`R`-thickening $`S_R` of a set $`S`, and $`S_R`
+lies in an open $`V` whose closure is compact and contained in $`\Omega`, then for every direction
+$`e` the weak derivative $`\partial_e u \in H^1(V)` has a gradient whose precise representative is
+$`\alpha`-Hölder on $`S`, with constant
 
-`C (‖e‖ K + R^{-(n+1)/2-α} ‖∇∂ₑu‖_{L²(V)})`,
+$`C (\|e\| K + R^{-(n+1)/2-\alpha} \|\nabla\partial_e u\|_{L^2(V)})`,
 
-where `C` depends only on `n` and `α`, and `‖∇∂ₑu‖_{L²(V)}` is finite by interior `H²`
-regularity. Applied along an orthonormal basis, this says that the second derivatives of `u` are
-`α`-Hölder on `S`: the interior `C^{2,α}` regularity of Poisson's equation with Hölder data.
+where $`C` depends only on $`n` and $`\alpha`, and $`\|\nabla\partial_e u\|_{L^2(V)}` is finite by
+interior $`H^2` regularity. Applied along an orthonormal basis, this says that the second
+derivatives of $`u` are $`\alpha`-Hölder on $`S`: the interior $`C^{2,\alpha}` regularity of
+Poisson's equation with Hölder data.
 
 ## Differentiating the equation
 
-Interior `H²` regularity (`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL`) puts
-`u` in `H²(V)`, so `w = ∂ₑu` lies in `H¹(V)`. The data `f` need not be weakly differentiable, so
-`w` is not a weak solution of `-Δw = ∂ₑf`; instead the derivative is kept on the test function.
-For a test function `φ` on `V`, moving `∂ₑ` across the energy form
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn`) and using the equation
-for `u` against `∂ₑφ` gives
+Interior $`H^2` regularity ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL`)
+puts $`u` in $`H^2(V)`, so $`w = \partial_e u` lies in $`H^1(V)`. The data $`f` need not be weakly
+differentiable, so $`w` is not a weak solution of $`-\Delta w = \partial_e f`; instead the
+derivative is kept on the test function. For a test function $`\varphi` on $`V`, moving
+$`\partial_e` across the energy form
+({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn`) and using the
+equation for $`u` against $`\partial_e \varphi` gives
 
-`∫_V ⟨∇w, ∇φ⟩ = -∫_V ⟨∇u, ∇∂ₑφ⟩ = -∫_V f ∂ₑφ = ∫_V ⟨-f e, ∇φ⟩`,
+$`\int_V \langle\nabla w, \nabla\varphi\rangle = -\int_V \langle\nabla u, \nabla\partial_e\varphi\rangle = -\int_V f \partial_e\varphi = \int_V \langle -f e, \nabla\varphi\rangle`,
 
-so `w` solves `-Δw = -div G` in `V` with the field `G = -f e`, which is `α`-Hölder on `S_R` with
-constant `‖e‖ K`. The interior Hölder estimate for the gradient
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`) then applies to `w`.
+so $`w` solves $`-\Delta w = -\operatorname{div} G` in $`V` with the field $`G = -f e`, which is
+$`\alpha`-Hölder on $`S_R` with constant $`\|e\| K`. The interior Hölder estimate for the gradient
+({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`) then applies to $`w`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`: the
-  interior Hölder estimate for the second derivatives of a weak solution of `-Δu = f`.
+* {forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`:
+  the interior Hölder estimate for the second derivatives of a weak solution of $`-\Delta u = f`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 4.6.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
@@ -63,18 +69,20 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **Interior Hölder continuity of the second derivatives for `-Δu = f`.** Let `0 < α < 1`.
-There is a constant `C`, depending only on `n` and `α`, such that the following holds. Let
-`Ω ⊆ ℝ^{n+1}` be open, `f ∈ L²(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of `-Δu = f` in `Ω`,
-that is `∫_Ω ⟨∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. Let `V` be open with compact closure
-contained in `Ω`, and suppose that the open `R`-thickening of `S` lies in `V` and that `f` is
-`α`-Hölder there with constant `K`. Then for every direction `e`, the weak derivative `∂ₑu` lies
-in `H¹(V)`, and the precise representative of its gradient is `α`-Hölder on `S`, with constant
-`C (‖e‖ K + R^{-(n+1)/2-α} ‖∇∂ₑu‖_{L²(V)})`.
+/-- *Interior Hölder continuity of the second derivatives for $`-\Delta u = f`.* Let
+$`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that
+the following holds. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, $`f \in L^2(\Omega)`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\Delta u = f` in $`\Omega`, that is
+$`\int_{\Omega} \langle\nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`. Let $`V` be open with compact closure contained in $`\Omega`, and suppose
+that the open $`R`-thickening of $`S` lies in $`V` and that $`f` is {lean}`α`-Hölder there with
+constant $`K`. Then for every direction $`e`, the weak derivative $`\partial_e u` lies in $`H^1(V)`,
+and the precise representative of its gradient is {lean}`α`-Hölder on $`S`, with constant
+$`C (\|e\| K + R^{-(n+1)/2-\alpha} \|\nabla\partial_e u\|_{L^2(V)})`.
 
-No boundary condition is imposed on `u` and nothing is assumed about `∂Ω`. The precise
-representative agrees with `∇∂ₑu` almost everywhere on `V`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+No boundary condition is imposed on $`u` and nothing is assumed about $`\partial\Omega`. The precise
+representative agrees with $`\nabla\partial_e u` almost everywhere on $`V`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega V : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

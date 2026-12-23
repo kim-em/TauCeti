@@ -10,55 +10,62 @@ import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Representative
 import TauCeti.Analysis.Sobolev.WeakDeriv.ContinuousRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classical `C^{2,α}` regularity up to a flat portion of the boundary
+# Classical $`C^{2,\alpha}` regularity up to a flat portion of the boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `y₀` lie on the boundary hyperplane, and let `Ω` be
-an open set with `Ω ∩ B(y₀, r) = H ∩ B(y₀, r)`. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` that vanishes on `∂Ω ∩ B(y₀, r)`, with `a` uniformly elliptic and of
-class `C^{1,α}` on `B(y₀, r)` and `f` locally `α`-Hölder up to the boundary there, `0 < α < 1`.
-By `TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`, every weak
-derivative `∂_w u` lies in `H¹` of the half-ball `Ω ∩ B(y₀, r / 16)`, with a gradient that agrees
-almost everywhere with a field `α`-Hölder up to the flat boundary.
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`y_0` lie on the boundary
+hyperplane, and let $`\Omega` be an open set with $`\Omega \cap B(y_0, r) = H \cap B(y_0, r)`. Let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega` that
+vanishes on $`\partial\Omega \cap B(y_0, r)`, with $`a` uniformly elliptic and of class
+$`C^{1,\alpha}` on $`B(y_0, r)` and $`f` locally $`\alpha`-Hölder up to the boundary there,
+$`0 < \alpha < 1`. By
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`, every weak
+derivative $`\partial_w u` lies in $`H^1` of the half-ball $`\Omega \cap B(y_0, r / 16)`, with a
+gradient that agrees almost everywhere with a field $`\alpha`-Hölder up to the flat boundary.
 
-This file turns that statement into classical regularity. On the half-ball `Ω ∩ B(y₀, r / 16)`
-the solution `u` agrees almost everywhere with a function `g` of class `C²` there, whose value,
-first derivative and second derivative are bounded there and whose first and second derivatives
-are `α`-Hölder there
-(`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_of_inter_ball_eq`). A function
-Hölder on a set extends Hölder continuously to its closure, so `g` is of class `C^{2,α}` up to the
-flat boundary portion `∂Ω ∩ B(y₀, r / 16)`, and `g` tends to `0` there: the boundary condition
-holds pointwise. The last statement holds for any Sobolev function vanishing on the flat portion
-with a `C¹` representative of bounded derivative
-(`TauCeti.PDE.tendsto_nhdsWithin_zero_of_inter_ball_eq`).
+This file turns that statement into classical regularity. On the half-ball
+$`\Omega \cap B(y_0, r / 16)` the solution $`u` agrees almost everywhere with a function $`g` of
+class $`C^2` there, whose value, first derivative and second derivative are bounded there and whose
+first and second derivatives are $`\alpha`-Hölder there
+({forward}`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_of_inter_ball_eq`). A function
+Hölder on a set extends Hölder continuously to its closure, so $`g` is of class $`C^{2,\alpha}` up
+to the flat boundary portion $`\partial\Omega \cap B(y_0, r / 16)`, and $`g` tends to $`0` there:
+the boundary condition holds pointwise. The last statement holds for any Sobolev function vanishing
+on the flat portion with a $`C^1` representative of bounded derivative
+({forward}`TauCeti.PDE.tendsto_nhdsWithin_zero_of_inter_ball_eq`).
 
 This is the boundary counterpart of the interior statement
-`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith`, and the
-form in which flat-boundary regularity is transported to a curved boundary: classical first and
-second derivatives compose with a flattening map by the chain rule, as in
-`TauCeti.holderOnWith_fderiv_fderiv_comp_shearAlong`.
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Classical")}`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith`,
+and the form in which flat-boundary regularity is transported to a curved boundary: classical first
+and second derivatives compose with a flattening map by the chain rule, as in
+{name (scope := "TauCeti.Analysis.Calculus.GraphFlattening.Direction")}`TauCeti.holderOnWith_fderiv_fderiv_comp_shearAlong`.
 
 ## The argument
 
-The directional derivatives `∂ᵢu` along an orthonormal basis have weak gradients agreeing almost
-everywhere with Hölder, hence continuous, fields `Gᵢ` on the half-ball. Then `u` has a `C²`
-representative `g` with `D²g(x) h k = ∑ᵢ ⟪Gᵢ x, h⟫ ⟪eᵢ, k⟫`
-(`TauCeti.exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq`), which is Hölder with the sum of the
-Hölder constants of the `Gᵢ`. The half-ball is bounded and convex, so `D²g` is bounded there, and
-the mean value inequality (`Convex.holderOnWith_of_norm_fderiv_le`) makes `Dg`, and then `g`,
-Hölder, hence bounded, there.
+The directional derivatives $`\partial_i u` along an orthonormal basis have weak gradients agreeing
+almost everywhere with Hölder, hence continuous, fields $`G_i` on the half-ball. Then $`u` has a
+$`C^2` representative $`g` with
+$`D^2g(x)(h, k) = \sum_i \langle G_i(x), h \rangle \langle e_i, k \rangle`
+({name}`TauCeti.exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq`), which is Hölder with the sum of
+the Hölder constants of the $`G_i`. The half-ball is bounded and convex, so $`D^2g` is bounded
+there, and the mean value inequality ({name}`Convex.holderOnWith_of_norm_fderiv_le`) makes $`Dg`,
+and then $`g`, Hölder, hence bounded, there.
 
-For the boundary values, a cutoff equal to one near `y₀` turns `u` into an element `v` of
-`H¹₀(Ω)` equal to `g` near `y₀`, whose gradient is bounded there. Points just below the hyperplane
-lie outside `closure Ω`, so the zero extension of `v` has a Lipschitz representative vanishing on
-the flat portion (`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`). It agrees
-with `g` on the open half-ball, both being continuous there, so `g` tends to `0` at the flat
-portion (`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`).
+For the boundary values, a cutoff equal to one near $`y_0` turns $`u` into an element $`v` of
+$`H^1_0(\Omega)` equal to $`g` near $`y_0`, whose gradient is bounded there. Points just below the
+hyperplane lie outside $`\operatorname{closure}(\Omega)`, so the zero extension of $`v` has a
+Lipschitz representative vanishing on the flat portion
+({name}`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`). It agrees with $`g` on
+the open half-ball, both being continuous there, so $`g` tends to $`0` at the flat portion
+({name}`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 6.18 (the corresponding statement for classical solutions).
 -/
 
@@ -77,12 +84,14 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Zero boundary values on a flat portion of the boundary are attained.** Let
-`H = {x | c₀ < ⟪x, ν⟫}`, let `Ω` be open with `Ω ∩ B(y₀, r) = H ∩ B(y₀, r)`, and let
-`u ∈ H¹(Ω)` vanish on `∂Ω ∩ B(y₀, r)`, in the sense that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ`
-compactly supported in `B(y₀, r)`. If, for some `ρ < r`, `u` agrees almost everywhere on
-`Ω ∩ B(y₀, ρ)` with a function `g` that is `C¹` there with bounded derivative, then `g` tends to
-`0` at every point `z ∈ B(y₀, ρ)` of the hyperplane `⟪z, ν⟫ = c₀`, within `Ω ∩ B(y₀, ρ)`. -/
+/-- *Zero boundary values on a flat portion of the boundary are attained.* Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, let {lean}`Ω` be open with
+$`\Omega \cap B(y_0, r) = H \cap B(y_0, r)`, and let $`u \in H^1(\Omega)` vanish on
+$`\partial\Omega \cap B(y_0, r)`, in the sense that $`\psi u \in H^1_0(\Omega)` for every smooth
+$`\psi` compactly supported in $`B(y_0, r)`. If, for some $`\rho < r`, {lean}`u` agrees almost
+everywhere on $`\Omega \cap B(y_0, \rho)` with a function {lean}`g` that is $`C^1` there with
+bounded derivative, then {lean}`g` tends to $`0` at every point $`z \in B(y_0, \rho)` of the
+hyperplane {lean}`⟪z, ν⟫_ℝ = c₀`, within $`\Omega \cap B(y_0, \rho)`. -/
 theorem tendsto_nhdsWithin_zero_of_inter_ball_eq {H Ω : Opens E} {ν : E} {c₀ : ℝ}
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {y₀ : E} {r ρ : ℝ} (hρr : ρ < r)
     (hΩ : (Ω : Set E) ∩ ball y₀ r = (H : Set E) ∩ ball y₀ r) {u : W1p volume Ω 2}
@@ -122,7 +131,8 @@ theorem tendsto_nhdsWithin_zero_of_inter_ball_eq {H Ω : Opens E} {ν : E} {c₀
     (hg.mono hsub) (ae_restrict_of_ae_restrict_of_subset hsub hvg) (M := M)
     fun x hx => hM x (hsub hx)).2.2.mono_left (nhdsWithin_mono z inter_subset_left)
 
-/-- The `C²` representative near a flat boundary portion, with `α`-Hölder second derivative. -/
+/-- The $`C^2` representative near a flat boundary portion, with {lean}`α`-Hölder second derivative.
+-/
 private theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_fderiv_fderiv_of_inter_ball_eq
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {H Ω : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {y₀ : E} (hy₀ : ⟪y₀, ν⟫_ℝ = c₀) {r : ℝ} (hr : 0 < r)
@@ -173,18 +183,20 @@ private theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_fderiv_fderiv_of_in
     ← inner_sub_left, norm_smul, innerSL_apply_norm, b.orthonormal.1 i, mul_one, Real.norm_eq_abs]
   exact abs_real_inner_le_norm _ _
 
-/-- **`C^{2,α}` regularity up to a flat portion of the boundary, in classical form.** Let
-`0 < α < 1`, let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `y₀` lie on the boundary hyperplane, and
-let `Ω` be open with `Ω ∩ B(y₀, r) = H ∩ B(y₀, r)`. Suppose that `a` is uniformly elliptic on
-`B(y₀, r)`, that its entries are `C¹` there with first derivatives `α`-Hölder near each point of
-the ball, and that `f ∈ L²(Ω)` is `α`-Hölder up to the boundary near each point of
-`B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}`. Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` such
-that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `B(y₀, r)`.
+/-- *$`C^{2,\alpha}` regularity up to a flat portion of the boundary, in classical form.* Let
+$`0 < \alpha < 1`, let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let
+{lean}`y₀` lie on the boundary hyperplane, and let {lean}`Ω` be open with
+$`\Omega \cap B(y_0, r) = H \cap B(y_0, r)`. Suppose that {lean}`a` is uniformly elliptic on
+$`B(y_0, r)`, that its entries are $`C^1` there with first derivatives {lean}`α`-Hölder near each
+point of the ball, and that $`f \in L^2(\Omega)` is {lean}`α`-Hölder up to the boundary near each
+point of $`B(y_0, r) \cap \{c_0 \le \langle y, \nu \rangle\}`. Let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`Ω` such that
+$`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in $`B(y_0, r)`.
 
-Then on the half-ball `Ω ∩ B(y₀, r / 16)` the solution `u` agrees almost everywhere with a function
-`g` of class `C²` there, such that `g`, `Dg` and `D²g` are bounded there and `Dg` and `D²g` are
-`α`-Hölder there, all with one constant `C`, and `g` tends to `0` at each point of the flat
-boundary portion `B(y₀, r / 16) ∩ {⟪z, ν⟫ = c₀}`. -/
+Then on the half-ball $`\Omega \cap B(y_0, r / 16)` the solution {lean}`u` agrees almost everywhere
+with a function $`g` of class $`C^2` there, such that $`g`, $`Dg` and $`D^2g` are bounded there and
+$`Dg` and $`D^2g` are {lean}`α`-Hölder there, all with one constant $`C`, and $`g` tends to $`0` at
+each point of the flat boundary portion $`B(y_0, r / 16) \cap \{\langle z, \nu \rangle = c_0\}`. -/
 theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_of_inter_ball_eq
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {H Ω : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {y₀ : E} (hy₀ : ⟪y₀, ν⟫_ℝ = c₀) {r : ℝ} (hr : 0 < r)

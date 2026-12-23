@@ -15,91 +15,100 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates for divergence-form equations with Hölder coefficients
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in an open set `Ω ⊆ ℝ^{n+1}`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, with a variable
-coefficient matrix `a`, a vector field `G` and a scalar datum `f`. This file proves the interior
-Schauder estimate: if the open `R`-thickening `S_R` of a set `S` lies in `Ω`, `a` is uniformly
-elliptic with constants `λ`, `Λ` at the points of `S`, `a` and `G` are `α`-Hölder on `S_R` with
-constants `K_a` and `K_G`, and `f ∈ L^q(S_R)` with `2 ≤ q ≤ ∞`, then for every `0 < β < 1` with
-`β ≤ α` and `β ≤ 1 - (n + 1) / q` the precise representative of `∇u` is `β`-Hölder on `S` with
-constant
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, with a variable coefficient matrix $`a`, a vector field $`G` and
+a scalar datum $`f`. This file proves the interior Schauder estimate: if the open $`R`-thickening
+$`S_R` of a set $`S` lies in $`\Omega`, $`a` is uniformly elliptic with constants $`\lambda`,
+$`\Lambda` at the points of $`S`, $`a` and $`G` are $`\alpha`-Hölder on $`S_R` with constants $`K_a`
+and $`K_G`, and $`f \in L^q(S_R)` with $`2 \le q \le \infty`, then for every $`0 < \beta < 1` with
+$`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q` the precise representative of $`\nabla u` is
+$`\beta`-Hölder on $`S` with constant
 
-`C (K_G R^{α-β} + R^{1-(n+1)/q-β} ‖f‖_{L^q(S_R)} + R^{-(n+1)/2-β} ‖∇u‖_{L²(Ω)})`,
+$`C (K_G R^{\alpha-\beta} + R^{1-(n+1)/q-\beta} \|f\|_{L^q(S_R)} + R^{-(n+1)/2-\beta} \|\nabla u\|_{L^2(\Omega)})`,
 
-where `C` depends only on `n`, `α`, `β`, `q`, `λ`, `Λ` and a bound `M ≥ R^α K_a`. The best
-exponent below `1` is `β = min α (1 - (n + 1) / q)`: the field `G` costs nothing, while the scalar
-datum costs `(n + 1) / q` of a derivative, and needs `q > n + 1`. Hölder continuity of the
-coefficients is measured in the operator norm of the attached bilinear forms
-`TauCeti.PDE.matrixBilinearForm`. The constant is invariant under dilations, since `R^α K_a` is.
-For `f = 0` the exponent is `β = α` for every `α < 1`. For the Laplacian, `a = 1`, `f = 0`, the
-estimate is `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`.
+where $`C` depends only on $`n`, $`\alpha`, $`\beta`, $`q`, $`\lambda`, $`\Lambda` and a bound
+$`M \ge R^{\alpha} K_a`. The best exponent below $`1` is $`\beta = \min \alpha (1 - (n + 1) / q)`:
+the field $`G` costs nothing, while the scalar datum costs $`(n + 1) / q` of a derivative, and needs
+$`q > n + 1`. Hölder continuity of the coefficients is measured in the operator norm of the attached
+bilinear forms {name}`TauCeti.PDE.matrixBilinearForm`. The constant is invariant under dilations,
+since $`R^{\alpha} K_a` is. For $`f = 0` the exponent is $`\beta = \alpha` for every $`\alpha < 1`.
+For the Laplacian, $`a = 1`, $`f = 0`, the estimate is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.GradientHolder")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`.
 
 ## The argument
 
 The proof is Campanato's, by comparison with the problem frozen at the centre of each ball. Fix a
-centre `z ∈ S` and write `Φ(t) = ∫_{B_t} ‖∇u‖²` and `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` for
-the balls `B_t = ball z t`. On `B_r` let `w` solve `-∂ᵢ(a(z)ⁱʲ ∂ⱼw) = 0` with the boundary values
-of `u`. Its energy distance from `u` is `O(r^{2α} K_a² Φ(r) + D(r))` with the data term
-`D(r) = r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r} f²`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_frozen_setIntegral_norm_gradient_sub_sq_le`), while
-`Φ` and `ψ` decay for `w` with exponents `n + 1` and `n + 3`
-(`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero` and
-`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`).
-By Hölder's inequality `∫_{B_r} f² ≤ |B_r|^{1-2/q} ‖f‖²_{L^q}`, so the data term decays like
-`D(r) ≲ (r / R)^{n+1+2β}`. Transferring the decay of `w` to `u`
-(`TauCeti.PDE.setIntegral_norm_gradient_sq_le_add_of_frozen` and
-`TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`) gives, for
-`0 < ρ ≤ r`,
+centre $`z \in S` and write $`\Phi(t) = \int_{B_t} \|\nabla u\|^2` and
+$`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` for the balls
+$`B_t = \operatorname{ball}(z, t)`. On $`B_r` let $`w` solve
+$`-\partial_i(a(z)^{ij} \partial_j w) = 0` with the boundary values of $`u`. Its energy distance
+from $`u` is $`O(r^{2\alpha} K_a^2 \Phi(r) + D(r))` with the data term
+$`D(r) = r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r} f^2`
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_frozen_setIntegral_norm_gradient_sub_sq_le`), while
+$`\Phi` and $`\psi` decay for $`w` with exponents $`n + 1` and $`n + 3`
+({name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero` and
+{name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`).
+By Hölder's inequality $`\int_{B_r} f^2 \le |B_r|^{1-2/q} \|f\|_{L^q}^2`, so the data term decays
+like $`D(r) \lesssim (r / R)^{n+1+2\beta}`. Transferring the decay of $`w` to $`u`
+({name}`TauCeti.PDE.setIntegral_norm_gradient_sq_le_add_of_frozen` and
+{name}`TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`) gives, for
+$`0 < \rho \le r`,
 
-`Φ(ρ) ≤ A (ρ / r)^{n+1} Φ(r) + A (r^{2α} (K_a / λ)² Φ(r) + D(r))`,
-`ψ(ρ) ≤ A (ρ / r)^{n+3} ψ(r) + A (r^{2α} (K_a / λ)² Φ(r) + D(r))`.
+$`\Phi(\rho) \le A (\rho / r)^{n+1} \Phi(r) + A (r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + D(r))`,
+$`\psi(\rho) \le A (\rho / r)^{n+3} \psi(r) + A (r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + D(r))`.
 
-The coefficient oscillation `r^{2α} K_a²` is not small on `B_R` itself, only on `B_{θR}` for a
-small `θ`, depending on `M`. There the two steps of Campanato's perturbation argument
-(`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add` and
-`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`) turn the
-two inequalities into decay estimates in four steps:
+The coefficient oscillation $`r^{2\alpha} K_a^2` is not small on $`B_R` itself, only on
+$`B_{\theta R}` for a small $`\theta`, depending on $`M`. There the two steps of Campanato's
+perturbation argument ({name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add` and
+{name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`) turn
+the two inequalities into decay estimates in four steps:
 
-1. Morrey decay `Φ(t) ≲ (t / R)^{n+1-β}`, from the first inequality, where the coefficient term
-   is a small perturbation.
-2. Campanato decay `ψ(t) ≲ (t / R)^{n+1+β}`, from the second inequality and step 1, using
-   `β ≤ α`.
-3. Morrey decay `Φ(t) ≲ (t / R)^{n+1}`: by step 2 and Campanato's theorem the averages of `∇u`
-   over the balls `B_t` stay bounded
-   (`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`).
-4. Campanato decay `ψ(t) ≲ (t / R)^{n+1+2β}`, from the second inequality and step 3. This needs
-   `β < 1`.
+1. Morrey decay $`\Phi(t) \lesssim (t / R)^{n+1-\beta}`, from the first inequality, where the
+   coefficient term is a small perturbation.
+2. Campanato decay $`\psi(t) \lesssim (t / R)^{n+1+\beta}`, from the second inequality and step 1,
+   using $`\beta \le \alpha`.
+3. Morrey decay $`\Phi(t) \lesssim (t / R)^{n+1}`: by step 2 and Campanato's theorem the averages of
+   $`\nabla u` over the balls $`B_t` stay bounded
+   ({name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`).
+4. Campanato decay $`\psi(t) \lesssim (t / R)^{n+1+2\beta}`, from the second inequality and step 3.
+   This needs $`\beta < 1`.
 
-By Jensen's inequality, step 4 bounds the mean oscillation of `∇u` on balls of radius `t` by a
-multiple of `t^β`, and the local form of Campanato's theorem
-(`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`) gives the
-Hölder estimate.
+By Jensen's inequality, step 4 bounds the mean oscillation of $`\nabla u` on balls of radius $`t` by
+a multiple of $`t^{\beta}`, and the local form of Campanato's theorem
+({name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`) gives
+the Hölder estimate.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
-* `exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`:
-  the interior Schauder estimate for `∇u` with a scalar datum `f ∈ L^q`.
-* `exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`: its
-  case `f = 0`, with exponent `α`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`:
+  the interior Schauder estimate for $`\nabla u` with a scalar datum $`f \in L^q`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`:
+  its case $`f = 0`, with exponent $`\alpha`.
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates for equations with
   variable coefficients, by freezing the coefficients).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 3.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.32 (the estimate with a bounded scalar datum).
 -/
 
@@ -118,13 +127,17 @@ variable {n : ℕ}
 
 section Comparison
 
-/-- **Comparison with the frozen problem on a ball.** There is `A`, depending only on `n`, `λ`
-and `Λ`, such that the following holds. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly
-on `Ω ⊆ ℝ^{n+1}`, let `ball x₀ r ⊆ Ω`, let `a(x₀)` be uniformly elliptic with constants `λ`, `Λ`,
-let `a` and `G` be `α`-Hölder on `ball x₀ r` with constants `K_a` and `K_G`, and let
-`f ∈ L²(B_r)`. Write `Φ(t) = ∫_{B_t} ‖∇u‖²` and `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²`, and
-`e = r^{2α} (K_a / λ)² Φ(r) + r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r} f²`. Then for `0 < ρ ≤ r`,
-`Φ(ρ) ≤ A (ρ / r)^{n+1} Φ(r) + A e` and `ψ(ρ) ≤ A (ρ / r)^{n+3} ψ(r) + A e`. -/
+/-- *Comparison with the frozen problem on a ball.* There is $`A`, depending only on {lean}`n`,
+$`\lambda` and $`\Lambda`, such that the following holds. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(x_0, r) \subseteq \Omega`, let
+$`a(x_0)` be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be
+$`\alpha`-Hölder on $`\operatorname{ball}(x_0, r)` with constants $`K_a` and $`K_G`, and let
+$`f \in L^2(B_r)`. Write $`\Phi(t) = \int_{B_t} \|\nabla u\|^2` and
+$`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2`, and
+$`e = r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r} f^2`.
+Then for $`0 < \rho \le r`, $`\Phi(\rho) \le A (\rho / r)^{n+1} \Phi(r) + A e` and
+$`\psi(\rho) \le A (\rho / r)^{n+3} \psi(r) + A e`. -/
 private theorem exists_comparison (n : ℕ) (lam Lam : ℝ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
       {u : W1p volume Omega 2}
@@ -202,13 +215,17 @@ end Comparison
 
 section Iteration
 
-/-- **Morrey decay of the gradient.** For `α > 0` and `γ > 0` there are `θ ∈ (0, 1]` and `C`,
-depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that the following holds. Let `u ∈ H¹(Ω)`
-solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω ⊆ ℝ^{n+1}`, let `ball z R ⊆ Ω`, let `a(z)` be
-uniformly elliptic with constants `λ`, `Λ`, let `a` and `G` be `α`-Hölder on `ball z R` with
-constants `K_a`, `K_G`, where `K_a R^α ≤ M`, and let `f ∈ L²(B_R)`. If the data decay like
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r} f² ≤ V (r / R)^{n+1+2γ}` for `0 < r ≤ R` and
-`∫_{B_R} ‖∇u‖² ≤ V`, then `∫_{B_ρ} ‖∇u‖² ≤ C V (ρ / R)^{n+1-γ}` for `0 < ρ ≤ θ R`. -/
+/-- *Morrey decay of the gradient.* For $`\alpha > 0` and $`\gamma > 0` there are
+$`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that the following holds. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(z, R) \subseteq \Omega`, let $`a(z)`
+be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be {lean}`α`-Hölder
+on $`\operatorname{ball}(z, R)` with constants $`K_a`, $`K_G`, where $`K_a R^{\alpha} \le M`, and
+let $`f \in L^2(B_R)`. If the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r} f^2 \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R`
+and $`\int_{B_R} \|\nabla u\|^2 \le V`, then
+$`\int_{B_\rho} \|\nabla u\|^2 \le C V (\rho / R)^{n+1-\gamma}` for $`0 < \rho \le \theta R`. -/
 private theorem exists_setIntegral_norm_gradient_sq_le_rpow {α : ℝ≥0} (hα : 0 < α) {γ : ℝ}
     (hγ : 0 < γ) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -255,15 +272,20 @@ private theorem exists_setIntegral_norm_gradient_sq_le_rpow {α : ℝ≥0} (hα 
       (hf.mono_measure (Measure.restrict_mono (ball_subset_ball hrR) le_rfl))
       ((ball_subset_ball hrR).trans hball) hρ hρr).1
 
-/-- **Campanato decay of the gradient from a Morrey bound.** Let `α > 0`, `θ ∈ (0, 1]` and
-`L ≥ 0`, and let `τ < n + 3` with `τ ≤ 2α + β` and `τ ≤ n + 1 + 2γ`. There is `C`, depending only
-on `n`, `α`, `τ`, `λ`, `Λ`, `M`, `θ` and `L`, such that the following holds. Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω ⊆ ℝ^{n+1}`, let `ball z R ⊆ Ω`, let `a(z)` be uniformly
-elliptic with constants `λ`, `Λ`, let `a` and `G` be `α`-Hölder on `ball z R` with constants
-`K_a`, `K_G`, where `K_a R^α ≤ M`, and let `f ∈ L²(B_R)`. Suppose that the data decay like
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r} f² ≤ V (r / R)^{n+1+2γ}` for `0 < r ≤ R`, that
-`∫_{B_R} ‖∇u‖² ≤ V`, and that `∫_{B_t} ‖∇u‖² ≤ L V (t / R)^β` for `0 < t ≤ θ R`. Then
-`∫_{B_ρ} ‖∇u - (∇u)_{B_ρ}‖² ≤ C V (ρ / R)^τ` for `0 < ρ ≤ θ R`. -/
+/-- *Campanato decay of the gradient from a Morrey bound.* Let $`\alpha > 0`, $`\theta \in (0, 1]`
+and $`L \ge 0`, and let $`\tau < n + 3` with $`\tau \le 2\alpha + \beta` and
+$`\tau \le n + 1 + 2\gamma`. There is $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`τ`,
+$`\lambda`, $`\Lambda`, {lean}`M`, {lean}`θ` and {lean}`L`, such that the following holds. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(z, R) \subseteq \Omega`, let $`a(z)`
+be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be {lean}`α`-Hölder
+on $`\operatorname{ball}(z, R)` with constants $`K_a`, $`K_G`, where $`K_a R^{\alpha} \le M`, and
+let $`f \in L^2(B_R)`. Suppose that the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r} f^2 \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R`,
+that $`\int_{B_R} \|\nabla u\|^2 \le V`, and that
+$`\int_{B_t} \|\nabla u\|^2 \le L V (t / R)^{\beta}` for $`0 < t \le \theta R`. Then
+$`\int_{B_\rho} \|\nabla u - (\nabla u)_{B_\rho}\|^2 \le C V (\rho / R)^{\tau}` for
+$`0 < \rho \le \theta R`. -/
 private theorem exists_setIntegral_norm_gradient_sub_setAverage_sq_le_rpow {α : ℝ≥0} (hα : 0 < α)
     {β γ τ : ℝ} (hτβ : τ ≤ 2 * (α : ℝ) + β) (hτγ : τ ≤ (n : ℝ) + 1 + 2 * γ)
     (hτ : τ < (n : ℝ) + 3) {lam Lam M θ L : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1)
@@ -321,12 +343,15 @@ private theorem exists_setIntegral_norm_gradient_sub_setAverage_sq_le_rpow {α :
       (hf.mono_measure (Measure.restrict_mono (ball_subset_ball (hrθ.trans hθR)) le_rfl))
       ((ball_subset_ball (hrθ.trans hθR)).trans hball) hρ hρr).2
 
-/-- **Morrey decay with the full exponent from Campanato decay.** Let `κ > 0` and `θ ∈ (0, 1]`.
-There is `C₃`, depending only on `n`, `κ`, `θ` and `C₂`, such that the following holds. If
-`ball z R ⊆ Ω`, `∫_{B_R} ‖∇u‖² ≤ V` and `∫_{B_t} ‖∇u - (∇u)_{B_t}‖² ≤ C₂ V (t / R)^{n+1+2κ}` for
-`0 < t ≤ θ R`, then `∫_{B_t} ‖∇u‖² ≤ C₃ V (t / R)^{n+1}` for `0 < t ≤ θ R`. This is the case
-`Ω = univ` of `TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`: by
-Campanato's estimate the averages of `∇u` over the balls stay bounded. -/
+/-- *Morrey decay with the full exponent from Campanato decay.* Let $`\kappa > 0` and
+$`\theta \in (0, 1]`. There is $`C_3`, depending only on {lean}`n`, {lean}`κ`, {lean}`θ` and
+{lean}`C₂`, such that the following holds. If $`\operatorname{ball}(z, R) \subseteq \Omega`,
+$`\int_{B_R} \|\nabla u\|^2 \le V` and
+$`\int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2 \le C_2 V (t / R)^{n+1+2\kappa}` for
+$`0 < t \le \theta R`, then $`\int_{B_t} \|\nabla u\|^2 \le C_3 V (t / R)^{n+1}` for
+$`0 < t \le \theta R`. This is the case {forward_lean}`Ω = univ` of
+{name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`: by Campanato's
+estimate the averages of $`\nabla u` over the balls stay bounded. -/
 private theorem exists_setIntegral_norm_gradient_sq_le_pow {κ θ C₂ : ℝ} (hκ : 0 < κ) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) (hC₂ : 0 ≤ C₂) :
     ∃ C₃ : ℝ, 0 ≤ C₃ ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -350,14 +375,18 @@ private theorem exists_setIntegral_norm_gradient_sq_le_pow {κ θ C₂ : ℝ} (h
 
 end Iteration
 
-/-- **Decay of the gradient at a centre.** Let `0 < γ < 1` with `γ ≤ α`. There are
-`θ ∈ (0, 1]` and `C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that the following
-holds. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω ⊆ ℝ^{n+1}`, let
-`ball z R ⊆ Ω`, let `a(z)` be uniformly elliptic with constants `λ`, `Λ`, let `a` and `G` be
-`α`-Hölder on `ball z R` with constants `K_a`, `K_G`, where `K_a R^α ≤ M`, and let `f ∈ L²(B_R)`.
-If the data decay like `r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r} f² ≤ V (r / R)^{n+1+2γ}` for
-`0 < r ≤ R` and `∫_{B_R} ‖∇u‖² ≤ V`, then
-`∫_{B_ρ} ‖∇u - (∇u)_{B_ρ}‖² ≤ C V (ρ / R)^{n+1+2γ}` for `0 < ρ ≤ θ R`. -/
+/-- *Decay of the gradient at a centre.* Let $`0 < \gamma < 1` with $`\gamma \le \alpha`. There are
+$`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that the following holds. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(z, R) \subseteq \Omega`, let $`a(z)`
+be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be {lean}`α`-Hölder
+on $`\operatorname{ball}(z, R)` with constants $`K_a`, $`K_G`, where $`K_a R^{\alpha} \le M`, and
+let $`f \in L^2(B_R)`. If the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r} f^2 \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R`
+and $`\int_{B_R} \|\nabla u\|^2 \le V`, then
+$`\int_{B_\rho} \|\nabla u - (\nabla u)_{B_\rho}\|^2 \le C V (\rho / R)^{n+1+2\gamma}` for
+$`0 < \rho \le \theta R`. -/
 theorem exists_setIntegral_norm_gradient_sub_setAverage_sq_le_of_holderOnWith
     {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -410,14 +439,15 @@ theorem exists_setIntegral_norm_gradient_sub_setAverage_sq_le_of_holderOnWith
     push_cast
     ring_nf)
 
-/-- **The data on a small ball.** Let `f ∈ L^q(T)` with `q ≥ 2`, let `β ≤ α` and
-`β ≤ 1 - (n + 1) / q`, and let `Q` bound both `R^{α-β} K_G` and
-`R^{1-(n+1)/q-β} ‖f‖_{L^q(T)}`. If `B(z, r) ⊆ T` with `0 < r ≤ R`, then by Hölder's inequality the
-data term of the comparison estimate on `B(z, r)` decays with the exponent `n + 1 + 2β`:
+/-- *The data on a small ball.* Let $`f \in L^q(T)` with $`q \ge 2`, let $`\beta \le \alpha` and
+$`\beta \le 1 - (n + 1) / q`, and let {lean}`Q` bound both $`R^{\alpha-\beta} K_G` and
+$`R^{1-(n+1)/q-\beta} \|f\|_{L^q(T)}`. If $`B(z, r) \subseteq T` with $`0 < r \le R`, then by
+Hölder's inequality the data term of the comparison estimate on $`B(z, r)` decays with the exponent
+$`n + 1 + 2\beta`:
 
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B(z, r)} f² ≤ (1 + 4 ω^{1-2/q}) (R^{(n+1)/2+β} Q)² (r / R)^{n+1+2β}`,
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B(z, r)} f^2 \le (1 + 4 \omega^{1-2/q}) (R^{(n+1)/2+\beta} Q)^2 (r / R)^{n+1+2\beta}`,
 
-where `ω` is the volume of the unit ball. -/
+where $`\omega` is the volume of the unit ball. -/
 theorem rpow_mul_add_mul_setIntegral_sq_le {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {T : Set (EuclideanSpace ℝ (Fin (n + 1)))} {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hf : MemLp f q (volume.restrict T)) {α β KG Q R r : ℝ} (hβα : β ≤ α)
@@ -457,26 +487,31 @@ theorem rpow_mul_add_mul_setIntegral_sq_le {f : EuclideanSpace ℝ (Fin (n + 1))
         add_le_add hG (hF.trans (mul_le_mul_of_nonneg_left hF' (by positivity)))
     _ = _ := by ring
 
-/-- **Interior Schauder estimate for divergence-form equations with a scalar datum.** Let
-`0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and `β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`.
-There is a constant `C`, depending only on `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`, such that the
-following holds. Let `Ω ⊆ ℝ^{n+1}` be open and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every
-test function `φ`. Let `S` be a set whose open `R`-thickening `S_R` lies in `Ω`, let `a` be
-uniformly elliptic with constants `λ`, `Λ` at the points of `S`, let `a` and `G` be `α`-Hölder on
-`S_R` with constants `K_a` and `K_G`, the oscillation of `a` measured in the operator norm of the
-attached bilinear forms, where `K_a R^α ≤ M`, and let `f ∈ L^q(S_R)`. Then the precise
-representative of `∇u` is `β`-Hölder on `S`, with constant
+/-- *Interior Schauder estimate for divergence-form equations with a scalar datum.* Let
+$`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and
+$`\beta \le 1 - (n + 1) / q`, where $`(n + 1) / \infty = 0`. There is a constant $`C`, depending
+only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`, such that
+the following holds. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`u \in H^1(\Omega)`
+be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`,
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Let $`S` be a set whose open $`R`-thickening $`S_R` lies in
+$`\Omega`, let $`a` be uniformly elliptic with constants $`\lambda`, $`\Lambda` at the points of
+$`S`, let $`a` and $`G` be {lean}`α`-Hölder on $`S_R` with constants $`K_a` and $`K_G`, the
+oscillation of $`a` measured in the operator norm of the attached bilinear forms, where
+$`K_a R^{\alpha} \le M`, and let $`f \in L^q(S_R)`. Then the precise representative of $`\nabla u`
+is {lean}`β`-Hölder on $`S`, with constant
 
-`C (K_G R^{α-β} + R^{1-(n+1)/q-β} ‖f‖_{L^q(S_R)} + R^{-(n+1)/2-β} ‖∇u‖_{L²(Ω)})`.
+$`C (K_G R^{\alpha-\beta} + R^{1-(n+1)/q-\beta} \|f\|_{L^q(S_R)} + R^{-(n+1)/2-\beta} \|\nabla u\|_{L^2(\Omega)})`.
 
-The largest admissible exponent is `β = min α (1 - (n + 1) / q)` when this is less than `1`, which
-needs `q > n + 1`: the datum `f` costs `(n + 1) / q` of a derivative. For finite `q` the
-hypothesis `β < 1` follows from `β ≤ 1 - (n + 1) / q`, and `q ≥ 2` follows from `q > n + 1`
-except in dimension one. A bounded datum, `q = ∞`, allows every `β < 1` with `β ≤ α`. Every term
-of the constant scales like `[∇u]_β`, so the estimate is invariant under dilations. The precise
-representative agrees with `∇u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+The largest admissible exponent is $`\beta = \min \alpha (1 - (n + 1) / q)` when this is less than
+$`1`, which needs $`q > n + 1`: the datum $`f` costs $`(n + 1) / q` of a derivative. For finite
+{lean}`q` the hypothesis $`\beta < 1` follows from $`\beta \le 1 - (n + 1) / q`, and $`q \ge 2`
+follows from $`q > n + 1` except in dimension one. A bounded datum, $`q = \infty`, allows every
+$`\beta < 1` with $`\beta \le \alpha`. Every term of the constant scales like $`[\nabla u]_{\beta}`,
+so the estimate is invariant under dilations. The precise representative agrees with $`\nabla u`
+almost everywhere on $`\Omega` ({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`).
+-/
 theorem
     exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
@@ -589,22 +624,28 @@ theorem
     field_simp [(Real.rpow_pos_of_pos hR (β : ℝ)).ne']
   rwa [← hcdef, hconst, ← mul_assoc] at hH
 
-/-- **Interior Schauder estimate for divergence-form equations with Hölder coefficients.** Let
-`0 < α < 1`. There is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `M`, such that the
-following holds. Let `Ω ⊆ ℝ^{n+1}` be open and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function
-`φ`. Let `S` be a set whose open `R`-thickening lies in `Ω`, let `a` be uniformly elliptic with
-constants `λ`, `Λ` at the points of `S`, and let `a` and `G` be `α`-Hölder on the `R`-thickening
-of `S` with constants `K_a` and `K_G`, the oscillation of `a` measured in the operator norm of the
-attached bilinear forms, where `K_a R^α ≤ M`. Then the precise representative of `∇u` is
-`α`-Hölder on `S`, with constant `C (K_G + R^{-(n+1)/2-α} ‖∇u‖_{L²(Ω)})`.
+/-- *Interior Schauder estimate for divergence-form equations with Hölder coefficients.* Let
+$`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n`, {lean}`α`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that the following holds. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+open and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. Let $`S` be a set whose open $`R`-thickening lies in $`\Omega`,
+let $`a` be uniformly elliptic with constants $`\lambda`, $`\Lambda` at the points of $`S`, and let
+$`a` and $`G` be {lean}`α`-Hölder on the $`R`-thickening of $`S` with constants $`K_a` and $`K_G`,
+the oscillation of $`a` measured in the operator norm of the attached bilinear forms, where
+$`K_a R^{\alpha} \le M`. Then the precise representative of $`\nabla u` is {lean}`α`-Hölder on $`S`,
+with constant $`C (K_G + R^{-(n+1)/2-\alpha} \|\nabla u\|_{L^2(\Omega)})`.
 
-The constant depends on the coefficients only through `λ`, `Λ` and the dimensionless bound `M`
-on `R^α [a]_α`, so the estimate is invariant under dilations. The precise representative agrees
-with `∇u` almost everywhere on `Ω` (`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`).
-This is the case `f = 0`, `q = ∞`, `β = α` of
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`;
-for `a = 1` it is `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`. -/
+The constant depends on the coefficients only through $`\lambda`, $`\Lambda` and the dimensionless
+bound {lean}`M` on $`R^{\alpha} [a]_{\alpha}`, so the estimate is invariant under dilations. The
+precise representative agrees with $`\nabla u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). This is the case $`f = 0`,
+$`q = \infty`, $`\beta = \alpha` of
+{name}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`;
+for $`a = 1` it is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.GradientHolder")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`.
+-/
 theorem exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {lam Lam M : ℝ} :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

@@ -16,80 +16,90 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Embedding
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Analysis.Sobolev.Wkp.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,q}` regularity up to a `C^{1,1}` boundary for continuous principal coefficients
+# $`W^{2,q}` regularity up to a $`C^{1,1}` boundary for continuous principal coefficients
 
-Let `E` be a finite-dimensional real inner product space, `1 < p, q < ∞`, and let `Ω ⊆ ℝ × E` be
-open. This file proves Gilbarg–Trudinger's Lemma 9.16 up to a curved boundary: a strong solution
-`u ∈ W^{2,p}(Ω)` of
+Let $`E` be a finite-dimensional real inner product space, $`1 < p, q < \infty`, and let
+$`\Omega \subseteq \mathbb{R} \times E` be open. This file proves Gilbarg–Trudinger's Lemma 9.16 up
+to a curved boundary: a strong solution $`u \in W^{2,p}(\Omega)` of
 
-`tr (A D²u) = f` in `Ω`, `u = 0` on `∂Ω`,
+$`\operatorname{tr}(A D^2u) = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-whose principal coefficient `A` is continuous up to the boundary and elliptic there, and with
-`f ∈ L^q(Ω)`, lies in `W^{2,q}`. The boundary is of class `C^{1,1}`, as in Gilbarg–Trudinger:
+whose principal coefficient $`A` is continuous up to the boundary and elliptic there, and with
+$`f \in L^q(\Omega)`, lies in $`W^{2,q}`. The boundary is of class $`C^{1,1}`, as in
+Gilbarg–Trudinger:
 
-* `exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv`
-  (in the `TauCeti` namespace): near every point `x₀` of an open set `U` on which a change of
-  variables of class `C^{1,1}`, of order one with Lipschitz derivative, straightens `Ω` to a
-  half-space, for solutions vanishing on `∂Ω ∩ U`; it is the curved counterpart of the statement
-  near a flat boundary portion
-  (`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`);
-* `TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_isChangeOfVariables`:
-  the same for a change of variables of order two, whose derivative is Lipschitz on compact
-  subsets of its domain;
-* `TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_locallyLipschitz_fderiv_graph`: near a
-  boundary point at which, in rigid coordinates, `∂Ω` is the graph of a differentiable function
-  with locally Lipschitz derivative;
-* `exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
-  (in the `TauCeti` namespace): on a bounded open set with `C^{1,1}` boundary, `u ∈ W^{2,q}(Ω)` for
-  every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving `tr (A D²u) + ⟪b, ∇u⟫ + c u = f` with bounded
-  measurable `b` and `c`.
+* {forward (full := TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv)}`exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv`
+  (in the TauCeti namespace): near every point $`x_0` of an open set $`U` on which a change of
+  variables of class $`C^{1,1}`, of order one with Lipschitz derivative, straightens $`\Omega` to a
+  half-space, for solutions vanishing on $`\partial\Omega \cap U`; it is the curved counterpart of
+  the statement near a flat boundary portion
+  ({name}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`);
+* {forward}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_isChangeOfVariables`:
+  the same for a change of variables of order two, whose derivative is Lipschitz on compact subsets
+  of its domain;
+* {forward}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_locallyLipschitz_fderiv_graph`:
+  near a boundary point at which, in rigid coordinates, $`\partial\Omega` is the graph of a
+  differentiable function with locally Lipschitz derivative;
+* {forward (full := TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph)}`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
+  (in the TauCeti namespace): on a bounded open set with $`C^{1,1}` boundary,
+  $`u \in W^{2,q}(\Omega)` for every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+  $`\operatorname{tr}(A D^2u) + \langle b, \nabla u\rangle + c u = f` with bounded measurable $`b`
+  and $`c`.
 
-A height function of class `C²` has a locally Lipschitz derivative, so domains with `C²` boundary
-are covered.
+A height function of class $`C^2` has a locally Lipschitz derivative, so domains with $`C^2`
+boundary are covered.
 
-The exponents `p` and `q` are unrelated: the statements improve integrability when `q > p`. The
-local statements also assume that `u` and `∇u` lie in `L^q(Ω)`, as do the interior and flat
-statements. The global statement does not: on a bounded domain the integrability of `u` and `∇u`
-is recovered from the equation by the Sobolev embedding. It is the regularity input of the
-solvability of the Dirichlet problem in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` (Gilbarg–Trudinger,
-Theorem 9.15), whose a priori estimate is
-`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`.
+The exponents $`p` and $`q` are unrelated: the statements improve integrability when $`q > p`. The
+local statements also assume that $`u` and $`\nabla u` lie in $`L^q(\Omega)`, as do the interior and
+flat statements. The global statement does not: on a bounded domain the integrability of $`u` and
+$`\nabla u` is recovered from the equation by the Sobolev embedding. It is the regularity input of
+the solvability of the Dirichlet problem in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+(Gilbarg–Trudinger, Theorem 9.15), whose a priori estimate is
+{name}`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`.
 
 ## The argument
 
-* **Flattening.** Let `Φ` map the part of `U'` in the half-space `H = {a < x.fst}` onto `Ω ∩ U`,
-  with inverse `Ψ`, both of class `C^{1,1}`. Then `v = u ∘ Φ ∈ W^{2,p}(H ∩ U')`
-  (`TauCeti.Wkp.compOfLipschitzFDerivL`) solves `tr (A' D²v) + ⟪b', ∇v⟫ = f ∘ Φ`
-  (`TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq`) with
-  `A' = DΨ ∘ A ∘ DΨ†` evaluated at `Φ`, which is continuous and elliptic at `Ψ x₀`, and a drift
-  `b'` involving `A`, `DΨ` and the almost everywhere defined `D²Φ`, which is bounded once the chart
-  is restricted to where `A` is bounded. Zero boundary values carry over
-  (`TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_of_ae_eq`).
-* **The flat statement.** Since `v` and `∇v` lie in `L^q`, so does `f ∘ Φ - ⟪b', ∇v⟫`, and the
-  statement near a flat boundary portion places `v` in `W^{2,q}` on a ball about `Ψ x₀`.
-* **Back to `Ω`.** Precomposition with `Ψ` takes that element back to `W^{2,q}` of `Ω` near `x₀`,
-  with value `v ∘ Ψ = u`.
-* **Charts of order two and graphs.** The derivatives of a change of variables of order two are
-  `C¹`, hence Lipschitz on compact sets, so restricting the chart to a neighbourhood of `x₀` with
-  compact closure in `U` gives a chart of class `C^{1,1}`. A boundary graph of class `C^{1,1}` is
-  flattened by such charts
-  (`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`).
-* **Gluing.** Interior points are covered by the interior statement
-  (`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`), and the
-  local pieces near the points of the compact closure of `Ω` glue
-  (`TauCeti.Wkp.exists_value_ae_eq_of_isCompact`). This gives the global statement when `u` and
-  `∇u` lie in `L^q(Ω)`.
-* **Bootstrap.** A bounded domain with `C¹` boundary is a Lipschitz domain, on which
-  `W^{2,r₀}(Ω)` embeds into `W^{1,r}(Ω)` for `1/r₀ - 1/n ≤ 1/r ≤ 1/r₀`, `n = dim (ℝ × E)`
-  (`TauCeti.Wkp.exists_w1pEmbeddingL_of_isLipschitzDomain`). So `u ∈ W^{2,r₀}(Ω)` puts `u` and
-  `∇u` in `L^r(Ω)`, and then `u ∈ W^{2,r}(Ω)` whenever `r ≤ q`. Starting from `r₀ = p`, at most
-  `n` steps, each lowering the reciprocal exponent by at most `1/n`, reach `r = q`.
+* *Flattening.* Let $`\Phi` map the part of $`U'` in the half-space
+  $`H = \{a < \operatorname{fst}(x)\}` onto $`\Omega \cap U`, with inverse $`\Psi`, both of class
+  $`C^{1,1}`. Then $`v = u \circ \Phi \in W^{2,p}(H \cap U')`
+  ({name}`TauCeti.Wkp.compOfLipschitzFDerivL`) solves
+  $`\operatorname{tr}(A' D^2v) + \langle b', \nabla v\rangle = f \circ \Phi`
+  ({name}`TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq`) with
+  $`A' = D\Psi \circ A \circ D\Psi^\dagger` evaluated at $`\Phi`, which is continuous and elliptic
+  at $`\Psi x_0`, and a drift $`b'` involving $`A`, $`D\Psi` and the almost everywhere defined
+  $`D^2\Phi`, which is bounded once the chart is restricted to where $`A` is bounded. Zero boundary
+  values carry over
+  ({name}`TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_of_ae_eq`).
+* *The flat statement.* Since $`v` and $`\nabla v` lie in $`L^q`, so does
+  $`f \circ \Phi - \langle b', \nabla v\rangle`, and the statement near a flat boundary portion
+  places $`v` in $`W^{2,q}` on a ball about $`\Psi x_0`.
+* *Back to $`\Omega`.* Precomposition with $`\Psi` takes that element back to $`W^{2,q}` of
+  $`\Omega` near $`x_0`, with value $`v \circ \Psi = u`.
+* *Charts of order two and graphs.* The derivatives of a change of variables of order two are
+  $`C^1`, hence Lipschitz on compact sets, so restricting the chart to a neighbourhood of $`x_0`
+  with compact closure in $`U` gives a chart of class $`C^{1,1}`. A boundary graph of class
+  $`C^{1,1}` is flattened by such charts
+  ({name}`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`).
+* *Gluing.* Interior points are covered by the interior statement
+  ({name}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`), and
+  the local pieces near the points of the compact closure of $`\Omega` glue
+  ({name}`TauCeti.Wkp.exists_value_ae_eq_of_isCompact`). This gives the global statement when $`u`
+  and $`\nabla u` lie in $`L^q(\Omega)`.
+* *Bootstrap.* A bounded domain with $`C^1` boundary is a Lipschitz domain, on which
+  $`W^{2,r_0}(\Omega)` embeds into $`W^{1,r}(\Omega)` for $`1/r_0 - 1/n \le 1/r \le 1/r_0`,
+  $`n = \dim (\mathbb{R} \times E)` ({name}`TauCeti.Wkp.exists_w1pEmbeddingL_of_isLipschitzDomain`).
+  So $`u \in W^{2,r_0}(\Omega)` puts $`u` and $`\nabla u` in $`L^r(\Omega)`, and then
+  $`u \in W^{2,r}(\Omega)` whenever $`r \le q`. Starting from $`r_0 = p`, at most $`n` steps, each
+  lowering the reciprocal exponent by at most $`1/n`, reach $`r = q`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (straightening the boundary) and Lemma 9.16.
 -/
 
@@ -112,11 +122,12 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   {M M' : ℝ≥0}
 
 omit [Fact (1 ≤ q)] in
-/-- The restriction to `Ω ∩ U` of
-`TauCeti.Wkp.IsChangeOfVariables.memLp_value_compOfLipschitzFDerivL` and
-`TauCeti.Wkp.IsChangeOfVariables.memLp_gradient_firstOrder_compOfLipschitzFDerivL`: if the value
-and the weak gradient of `u ∈ W^{2,p}(Ω)` lie in `L^q(Ω)`, so do those of `u ∘ Φ` on `Ω'`, for a
-change of variables `Φ` of class `C^{1,1}` from `Ω'` into `Ω ∩ U`. -/
+/-- The restriction to $`\Omega \cap U` of
+{name}`TauCeti.Wkp.IsChangeOfVariables.memLp_value_compOfLipschitzFDerivL` and
+{name}`TauCeti.Wkp.IsChangeOfVariables.memLp_gradient_firstOrder_compOfLipschitzFDerivL`: if the
+value and the weak gradient of $`u \in W^{2,p}(\Omega)` lie in $`L^q(\Omega)`, so do those of
+$`u \circ \Phi` on {lean}`Ω'`, for a change of variables {lean}`Φ` of class $`C^{1,1}` from
+{lean}`Ω'` into $`\Omega \cap U`. -/
 private theorem memLp_value_compOfLipschitzFDerivL_restrictL_and_memLp_gradient
     (hΦ : IsChangeOfVariables 1 Ω' (Omega ⊓ U) Φ L c) (hM : LipschitzOnWith M (fderiv ℝ Φ) Ω')
     (hp : p ≠ ⊤) (u : Wkp mu Omega p 2)
@@ -136,10 +147,12 @@ private theorem memLp_value_compOfLipschitzFDerivL_restrictL_and_memLp_gradient
   rw [gradient_firstOrder_one, lowerOrder_restrictL]
   exact (hgq.mono_measure hD).ae_eq (iteratedGradient_restrictL_ae inf_le_left 0 _).symm
 
-/-- **Regularity back along a straightening chart.** Let `Ψ` be a change of variables of class
-`C^{1,1}` from `Ω ∩ U` into `Ω'`, continuous on `U` and a right inverse of `Φ` on `Ω ∩ U`, and let
-`x₀ ∈ U`. If some `w ∈ W^{2,q}(Ω' ∩ B(Ψ x₀, ρ))` has value `u ∘ Φ` there, then `u` lies in
-`W^{2,q}(Ω ∩ B(x₀, ρ₁))` for a ball `B(x₀, ρ₁) ⊆ U`, with its value and weak Hessian. -/
+/-- *Regularity back along a straightening chart.* Let {lean}`Ψ` be a change of variables of class
+$`C^{1,1}` from $`\Omega \cap U` into {lean}`Ω'`, continuous on {lean}`U` and a right inverse of
+{lean}`Φ` on $`\Omega \cap U`, and let $`x_0 \in U`. If some
+$`w \in W^{2,q}(\Omega' \cap B(\Psi x_0, \rho))` has value $`u \circ \Phi` there, then {lean}`u`
+lies in $`W^{2,q}(\Omega \cap B(x_0, \rho_1))` for a ball $`B(x_0, \rho_1) \subseteq U`, with its
+value and weak Hessian. -/
 private theorem exists_wkp_value_ae_eq_of_value_ae_eq_comp
     (hΨ : IsChangeOfVariables 1 (Omega ⊓ U) Ω' Ψ L' c')
     (hΨM : LipschitzOnWith M' (fderiv ℝ Ψ) (Omega ⊓ U : Opens F)) (hΨc : ContinuousOn Ψ U)
@@ -173,11 +186,12 @@ private theorem exists_wkp_value_ae_eq_of_value_ae_eq_comp
       (iteratedGradient_restrictL_ae hBΩ 1 u)⟩
 
 omit [MeasurableSpace F] [BorelSpace F] in
-/-- **The pulled-back principal coefficient at `Ψ x₀`.** Let `Φ` and `Ψ` be mutually inverse
-changes of variables of order one between `U'` and `U`, with `Φ` mapping `s` into `Ω`, and let
-`x₀ ∈ U`. If `A` is continuous within `Ω` at `x₀`, and elliptic there when `x₀` lies in the closure
-of `Ω`, then `TauCeti.PDE.nondivPullbackPrincipal Φ Ψ A` is continuous within `s` at `Ψ x₀`, and
-elliptic there when `Ψ x₀` lies in the closure of `s`. -/
+/-- *The pulled-back principal coefficient at {lean}`Ψ x₀`.* Let {lean}`Φ` and {lean}`Ψ` be mutually
+inverse changes of variables of order one between {lean}`U'` and {lean}`U`, with {lean}`Φ` mapping
+{lean}`s` into $`\Omega`, and let $`x_0 \in U`. If {lean}`A` is continuous within $`\Omega` at
+{lean}`x₀`, and elliptic there when {lean}`x₀` lies in the closure of $`\Omega`, then
+{lean}`TauCeti.PDE.nondivPullbackPrincipal Φ Ψ A` is continuous within {lean}`s` at {lean}`Ψ x₀`,
+and elliptic there when {lean}`Ψ x₀` lies in the closure of {lean}`s`. -/
 private theorem continuousWithinAt_nondivPullbackPrincipal_and_elliptic {U' : Opens F}
     (hΦ : IsChangeOfVariables 1 U' U Φ L c) (hΨ : IsChangeOfVariables 1 U U' Ψ L' c')
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U) {s : Set F} (hs : MapsTo Φ s Omega)
@@ -202,9 +216,10 @@ private theorem continuousWithinAt_nondivPullbackPrincipal_and_elliptic {U' : Op
   exact ⟨_, hpos, hbound⟩
 
 omit [Fact (1 ≤ q)] in
-/-- **Moving bounded lower-order terms to the right side.** If `f`, the value of `u ∈ W^{2,p}(Ω)`
-and its weak gradient lie in `L^q(Ω)`, and `b` and `c` are measurable with `‖b‖ ≤ β` and
-`|c| ≤ γ` almost everywhere, then `f - ⟪b, ∇u⟫ - c u` lies in `L^q(Ω)`. -/
+/-- *Moving bounded lower-order terms to the right side.* If {lean}`f`, the value of
+$`u \in W^{2,p}(\Omega)` and its weak gradient lie in $`L^q(\Omega)`, and {lean}`b` and $`c` are
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere, then
+$`f - \langle b, \nabla u\rangle - c u` lies in $`L^q(\Omega)`. -/
 private theorem memLp_sub_inner_sub_mul {b : F → F} {β : ℝ}
     (hb : AEStronglyMeasurable b (mu.restrict (Omega : Set F)))
     (hbβ : ∀ᵐ x ∂mu.restrict (Omega : Set F), ‖b x‖ ≤ β) {c₀ : F → ℝ} {γ : ℝ}
@@ -230,10 +245,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 omit [Fact (1 ≤ q)] in
-/-- **The pulled-back equation.** Under the hypotheses of
-`exists_wkp_value_ae_eq_of_norm_le`, with `A` bounded by `Λ` on `Ω ∩ U`, the function
-`v = u ∘ Φ` on the flat side `Ω' = H ∩ U'` solves `tr (A' D²v) = g` almost everywhere on `Ω'`,
-for `A' = TauCeti.PDE.nondivPullbackPrincipal Φ Ψ A` and some `g ∈ L^q(Ω')`. -/
+/-- *The pulled-back equation.* Under the hypotheses of
+{forward}`TauCeti.exists_wkp_value_ae_eq_of_norm_le`, with {lean}`A` bounded by {lean}`Λ` on
+$`\Omega \cap U`, the function $`v = u \circ \Phi` on the flat side $`\Omega' = H \cap U'` solves
+$`tr (A' D^2v) = g` almost everywhere on $`\Omega'`, for $`A'` =
+{lean}`TauCeti.PDE.nondivPullbackPrincipal Φ Ψ A` and some $`g \in L^q(\Omega')`. -/
 private theorem exists_memLp_and_ae_traceCLM_comp_eq (hp_top : p ≠ ⊤) (a : ℝ)
     {Omega U U' : Opens (WithLp 2 (ℝ × E))} {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {L L' c c' : ℝ} {M : ℝ≥0} (hΦ : IsChangeOfVariables 1 U' U Φ L c)
@@ -293,9 +309,9 @@ private theorem exists_memLp_and_ae_traceCLM_comp_eq (hp_top : p ≠ ⊤) (a : �
     sub_zero] at hx ⊢
   linarith
 
-/-- **Regularity for bounded principal coefficients.** The statement of
-`exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv`,
-under the additional hypothesis that `A` is bounded on `Ω ∩ U`. -/
+/-- *Regularity for bounded principal coefficients.* The statement of
+{forward}`exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv`,
+under the additional hypothesis that {lean}`A` is bounded on $`\Omega \cap U`. -/
 private theorem exists_wkp_value_ae_eq_of_norm_le (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q)
     (hq_top : q ≠ ⊤) (a : ℝ) {Omega U U' : Opens (WithLp 2 (ℝ × E))}
     {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {L L' c c' : ℝ} {M M' : ℝ≥0}
@@ -373,22 +389,25 @@ private theorem exists_wkp_value_ae_eq_of_norm_le (hp : 1 < p) (hp_top : p ≠ �
     (hΦΨ.mono fun y hy => hy.2) hq_top hx₀ hρ u w
     (hwv.trans (ae_restrict_of_ae_restrict_of_subset (fun y hy => hy.1) hv))
 
-/-- **`W^{2,q}` regularity near a boundary portion straightened by a `C^{1,1}` chart, for continuous
-principal coefficients** (Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, q < ∞`, let
-`Ω, U, U' ⊆ ℝ × E` be open, and let `Φ` and `Ψ` be mutually inverse changes of variables of order
-one between `U'` and `U`, with Lipschitz derivatives, such that `Φ` maps the part of `U'` in the
-half-space `H = {a < x.fst}` onto `Ω ∩ U`. Let `A` be a field of endomorphisms of `ℝ × E`,
-measurable on `Ω`, and let `x₀ ∈ U` be a point at which `A` is continuous within `Ω` and, if `x₀`
-lies in the closure of `Ω`, elliptic: `λ ‖ξ‖² ≤ ⟪A x₀ ξ, ξ⟫` for some `λ > 0`. Let `u ∈ W^{2,p}(Ω)`
-vanish on `∂Ω ∩ U`, in the sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported
-in `U`, and solve `tr (A D²u) = f` almost everywhere on `Ω`, where `f`, the value of `u` and its
-weak gradient lie in `L^q(Ω)`. Then there is a ball `B(x₀, ρ) ⊆ U` such that `u` lies in
-`W^{2,q}(Ω ∩ B(x₀, ρ))`: some element `v` of that space has the value and the weak Hessian of `u`
-there.
+/-- *$`W^{2,q}` regularity near a boundary portion straightened by a $`C^{1,1}` chart, for
+continuous principal coefficients* (Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, q < \infty`, let
+$`\Omega, U, U' \subseteq \mathbb{R} \times E` be open, and let {lean}`Φ` and {lean}`Ψ` be mutually
+inverse changes of variables of order one between {lean}`U'` and {lean}`U`, with Lipschitz
+derivatives, such that {lean}`Φ` maps the part of {lean}`U'` in the half-space
+$`H = \{a < \operatorname{fst}(x)\}` onto $`\Omega \cap U`. Let {lean}`A` be a field of
+endomorphisms of $`\mathbb{R} \times E`, measurable on $`\Omega`, and let $`x_0 \in U` be a point at
+which {lean}`A` is continuous within $`\Omega` and, if {lean}`x₀` lies in the closure of $`\Omega`,
+elliptic: $`\lambda \|\xi\|^2 \le \langle A(x_0)\xi, \xi\rangle` for some $`\lambda > 0`. Let
+$`u \in W^{2,p}(\Omega)` vanish on $`\partial\Omega \cap U`, in the sense that
+$`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`, and solve
+$`\operatorname{tr}(A D^2u) = f` almost everywhere on $`\Omega`, where {lean}`f`, the value of
+{lean}`u` and its weak gradient lie in $`L^q(\Omega)`. Then there is a ball
+$`B(x_0, \rho) \subseteq U` such that {lean}`u` lies in $`W^{2,q}(\Omega \cap B(x_0, \rho))`: some
+element $`v` of that space has the value and the weak Hessian of {lean}`u` there.
 
-The point `x₀` may lie on `∂Ω`, no relation between `p` and `q` is assumed, `A` need not be
-symmetric, and nothing is assumed about `∂Ω` outside `U`. Such charts flatten the boundary of a
-domain of class `C^{1,1}`. -/
+The point {lean}`x₀` may lie on $`\partial\Omega`, no relation between {lean}`p` and {lean}`q` is
+assumed, {lean}`A` need not be symmetric, and nothing is assumed about $`\partial\Omega` outside
+{lean}`U`. Such charts flatten the boundary of a domain of class $`C^{1,1}`. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) (a : ℝ)
     {Omega U U' : Opens (WithLp 2 (ℝ × E))} {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
@@ -440,11 +459,12 @@ theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lips
     (fun ψ hψ hψc hψs => hu0 ψ hψ hψc fun x hx => (hψs hx).1) hf huq hgq htr
   exact ⟨ρ, hρ, fun y hy => (hρU hy).1, hv⟩
 
-/-- **`W^{2,q}` regularity near a straightened boundary portion for continuous principal
-coefficients** (Gilbarg–Trudinger, Lemma 9.16). The statement of
-`exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv` for
-mutually inverse changes of variables `Φ` and `Ψ` of order two between `U'` and `U`, with no
-Lipschitz hypothesis: their derivatives are `C¹`, hence Lipschitz on compact subsets. -/
+/-- *$`W^{2,q}` regularity near a straightened boundary portion for continuous principal
+coefficients* (Gilbarg–Trudinger, Lemma 9.16). The statement of
+{name}`exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_lipschitzOnWith_fderiv`
+for mutually inverse changes of variables {lean}`Φ` and {lean}`Ψ` of order two between {lean}`U'`
+and {lean}`U`, with no Lipschitz hypothesis: their derivatives are $`C^1`, hence Lipschitz on
+compact subsets. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_isChangeOfVariables
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) (a : ℝ)
     {Omega U U' : Opens (WithLp 2 (ℝ × E))} {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
@@ -502,16 +522,20 @@ theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_isCh
       huq hgq htr
   exact ⟨ρ, hρ, fun y hy => (hρU hy).1, hv⟩
 
-/-- **`W^{2,q}` regularity near a `C^{1,1}` boundary graph for continuous principal coefficients**
-(Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, q < ∞` and let `Ω ⊆ ℝ × E` be open. Suppose that
-inside the normal cylinder of half-height `h₀` and radius `r₀`, in rigid coordinates `e`, `Ω` is the
-region `{φ(y) < t}` above the graph of a differentiable function `φ : E → ℝ` with locally Lipschitz
-derivative and `φ 0 = 0`, so that `e⁻¹ 0` is a boundary point. Let `W` be an open neighbourhood of
-`e⁻¹ 0`, and let `A` be a measurable field of endomorphisms of `ℝ × E`, continuous within `Ω` and
-elliptic at `e⁻¹ 0`. Let `u ∈ W^{2,p}(Ω)` vanish on `∂Ω ∩ W`, in the sense that
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `W`, and solve `tr (A D²u) = f`
-almost everywhere on `Ω`, where `f`, the value of `u` and its weak gradient lie in `L^q(Ω)`. Then
-there is a ball `B(e⁻¹ 0, ρ) ⊆ W` such that `u` lies in `W^{2,q}(Ω ∩ B(e⁻¹ 0, ρ))`. -/
+/-- *$`W^{2,q}` regularity near a $`C^{1,1}` boundary graph for continuous principal coefficients*
+(Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, q < \infty` and let
+$`\Omega \subseteq \mathbb{R} \times E` be open. Suppose that inside the normal cylinder of
+half-height {lean}`h₀` and radius {lean}`r₀`, in rigid coordinates {lean}`e`, $`\Omega` is the
+region $`\{\varphi(y) < t\}` above the graph of a differentiable function
+$`\varphi : E \to \mathbb{R}` with locally Lipschitz derivative and {lean}`φ 0 = 0`, so that
+{lean}`e⁻¹ 0` is a boundary point. Let {lean}`W` be an open neighbourhood of {lean}`e⁻¹ 0`, and let
+{lean}`A` be a measurable field of endomorphisms of $`\mathbb{R} \times E`, continuous within
+$`\Omega` and elliptic at {lean}`e⁻¹ 0`. Let $`u \in W^{2,p}(\Omega)` vanish on
+$`\partial\Omega \cap W`, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi`
+compactly supported in {lean}`W`, and solve $`\operatorname{tr}(A D^2u) = f` almost everywhere on
+$`\Omega`, where {lean}`f`, the value of {lean}`u` and its weak gradient lie in $`L^q(\Omega)`. Then
+there is a ball $`B(e^{-1} 0, \rho) \subseteq W` such that {lean}`u` lies in
+$`W^{2,q}(\Omega \cap B(e^{-1} 0, \rho))`. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_locallyLipschitz_fderiv_graph
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤)
     {Omega W : Opens (WithLp 2 (ℝ × E))} {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)}
@@ -565,9 +589,9 @@ theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_locallyLipschitz_fderiv_gr
       (fun ψ hψ hψc hψs => hu0 ψ hψ hψc fun x hx => (hψs hx).2) hf huq hgq htr
   exact ⟨ρ, hρ, fun y hy => (hρU hy).2, hv⟩
 
-/-- Global `W^{2,q}` regularity on a bounded `C^{1,1}` domain, under the additional hypothesis that
-the value and the weak gradient of `u` lie in `L^q(Ω)`: the local statements at interior and
-boundary points, glued along a finite subcover of the compact closure of `Ω`. -/
+/-- Global $`W^{2,q}` regularity on a bounded $`C^{1,1}` domain, under the additional hypothesis
+that the value and the weak gradient of {lean}`u` lie in $`L^q(\Omega)`: the local statements at
+interior and boundary points, glued along a finite subcover of the compact closure of $`\Omega`. -/
 private theorem exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_memLp
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤)
     {Omega : Opens (WithLp 2 (ℝ × E))}
@@ -654,12 +678,12 @@ private theorem exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_
 
 omit [Fact (1 ≤ q)] in
 /-- One step of the bootstrap behind
-`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
-(in the `TauCeti` namespace). If the
-value of `u` is that of some `v₀ ∈ W^{2,r₀}(Ω)`, then `u ∈ W^{2,r}(Ω)` for every `1 < r ≤ q` with
-`1/r₀ ≤ 1/r + 1/n`, `n = dim (ℝ × E)`. The Sobolev embedding `W^{2,r₀}(Ω) → W^{1,r}(Ω)` when
-`r₀ ≤ r`, and the inclusion `L^{r₀}(Ω) ⊆ L^r(Ω)` when `r ≤ r₀`, place the value and the weak
-gradient of `u` in `L^r(Ω)`. -/
+{forward}`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
+(in the TauCeti namespace). If the value of {lean}`u` is that of some $`v_0 \in W^{2,r_0}(\Omega)`,
+then $`u \in W^{2,r}(\Omega)` for every $`1 < r \le q` with $`1/r_0 \le 1/r + 1/n`,
+$`n = \dim (\mathbb{R} \times E)`. The Sobolev embedding $`W^{2,r_0}(\Omega) \to W^{1,r}(\Omega)`
+when $`r_0 \le r`, and the inclusion $`L^{r_0}(\Omega) \subseteq L^r(\Omega)` when $`r \le r_0`,
+place the value and the weak gradient of {lean}`u` in $`L^r(\Omega)`. -/
 private theorem exists_wkp_value_ae_eq_of_value_ae_eq_of_inv_le (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hq_top : q ≠ ⊤)
     {Omega : Opens (WithLp 2 (ℝ × E))}
@@ -725,11 +749,11 @@ private theorem exists_wkp_value_ae_eq_of_value_ae_eq_of_inv_le (hp : 1 < p) (hp
 
 omit [Fact (1 ≤ q)] in
 /-- The bootstrap ladder behind
-`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
-(in the `TauCeti` namespace):
-`u ∈ W^{2,r}(Ω)` for every `1 < r ≤ q` with `1/p ≤ 1/r + k/n`, `n = dim (ℝ × E)`, by induction on
-`k`. Each step lowers the reciprocal exponent by at most `1/n`, through
-`exists_wkp_value_ae_eq_of_value_ae_eq_of_inv_le`. -/
+{forward}`exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph`
+(in the TauCeti namespace): $`u \in W^{2,r}(\Omega)` for every $`1 < r \le q` with
+$`1/p \le 1/r + k/n`, $`n = \dim (\mathbb{R} \times E)`, by induction on {lean}`k`. Each step lowers
+the reciprocal exponent by at most $`1/n`, through
+{name}`exists_wkp_value_ae_eq_of_value_ae_eq_of_inv_le`. -/
 private theorem exists_wkp_value_ae_eq_of_inv_le_add_mul (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hq_top : q ≠ ⊤)
     {Omega : Opens (WithLp 2 (ℝ × E))}
@@ -799,19 +823,22 @@ private theorem exists_wkp_value_ae_eq_of_inv_le_add_mul (hp : 1 < p) (hp_top : 
       exact exists_wkp_value_ae_eq_of_value_ae_eq_of_inv_le hp hp_top hq_top hΩ hbdry hcont hell
         hb hbβ hc hcγ u hu hf heq hr hrq (hr₀ ▸ min_le_right _ _) v₀ hv₀
 
-/-- **Global `W^{2,q}` regularity on a bounded `C^{1,1}` domain for continuous principal
-coefficients** (Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, q < ∞` and let `Ω ⊆ ℝ × E` be a bounded
-open set with `C^{1,1}` boundary: at every boundary point `x`, in rigid coordinates `e` with
-`e x = 0`, inside a normal cylinder, `Ω` is the region above the graph of a differentiable function
-`φ` with locally Lipschitz derivative and `φ 0 = 0`. A `C²` height function is one. Let `A` be a
-field of endomorphisms of `ℝ × E`, continuous within `Ω` and elliptic at every
-point of the closure of `Ω`, and let `b` and `c` be measurable with `‖b x‖ ≤ β` and `|c x| ≤ γ`
-for almost every `x ∈ Ω`. Let `u ∈ W^{2,p}(Ω)` with `u ∈ W^{1,p}_0(Ω)` solve
+/-- *Global $`W^{2,q}` regularity on a bounded $`C^{1,1}` domain for continuous principal
+coefficients* (Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, q < \infty` and let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary: at every
+boundary point $`x`, in rigid coordinates $`e` with $`e(x) = 0`, inside a normal cylinder, $`\Omega`
+is the region above the graph of a differentiable function $`\varphi` with locally Lipschitz
+derivative and $`\varphi 0 = 0`. A $`C^2` height function is one. Let {lean}`A` be a field of
+endomorphisms of $`\mathbb{R} \times E`, continuous within $`\Omega` and elliptic at every point of
+the closure of $`\Omega`, and let {lean}`b` and {lean}`c` be measurable with $`\|b x\| \le \beta`
+and $`|c x| \le \gamma` for almost every $`x \in \Omega`. Let $`u \in W^{2,p}(\Omega)` with
+$`u \in W^{1,p}_0(\Omega)` solve
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω`,
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f` almost everywhere on
+$`\Omega`,
 
-where `f ∈ L^q(Ω)`. Then `u ∈ W^{2,q}(Ω)`: some `v ∈ W^{2,q}(Ω)` has the value and the weak
-Hessian of `u`. -/
+where $`f \in L^q(\Omega)`. Then $`u \in W^{2,q}(\Omega)`: some $`v \in W^{2,q}(\Omega)` has the
+value and the weak Hessian of {lean}`u`. -/
 theorem
     exists_wkp_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq_of_locallyLipschitz_fderiv_graph
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤)

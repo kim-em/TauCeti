@@ -11,49 +11,57 @@ public import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 public import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Analysis.Matrix.Contraction.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localized Calderón–Zygmund estimate on a domain
 
-Let `1 < p < ∞`, and let `Ω ⊆ ℝⁿ` be open. This file localizes the whole-space
-`W^{2,p}` estimate for coefficients of small oscillation
-(`TauCeti.PDE.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq_of_abs_sub_le`) to a
-strong solution on `Ω`, by a smooth cutoff
-(`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`).
+Let $`1 < p < \infty`, and let $`\Omega \subseteq \mathbb{R}^n` be open. This file localizes the
+whole-space $`W^{2,p}` estimate for coefficients of small oscillation
+({name}`TauCeti.PDE.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq_of_abs_sub_le`) to
+a strong solution on $`\Omega`, by a smooth cutoff
+({forward}`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`).
 
-There are `C` and `δ > 0`, depending only on `n` and `p`, with the following property. Let `A` be
-a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, let `ζ` be smooth with compact support in `Ω`, with
-`‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`, and let `a` be a measurable matrix-valued coefficient with
-`|aᵢⱼ - Aᵢⱼ| ≤ ε ≤ δ λ` and `|aᵢⱼ| ≤ Λ` almost everywhere on the support of `ζ`. Then every
-`u ∈ W^{2,p}(Ω)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+There are $`C` and $`\delta > 0`, depending only on $`n` and $`p`, with the following property. Let
+$`A` be a matrix with $`\lambda \|\xi\|^2 \le \xi^{T} A \xi` and $`0 < \lambda`, let $`\zeta` be
+smooth with compact support in $`\Omega`, with $`\|\nabla\zeta\| \le M_1` and
+$`\|D^2\zeta\| \le M_2`, and let $`a` be a measurable matrix-valued coefficient with
+$`|a_{ij} - A_{ij}| \le \varepsilon \le \delta \lambda` and $`|a_{ij}| \le \Lambda` almost
+everywhere on the support of $`\zeta`. Then every $`u \in W^{2,p}(\Omega)` with
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f \in L^p(\Omega)` almost everywhere on $`\Omega`
+satisfies
 
-`‖ζ D²u‖_{Lᵖ(Ω)} ≤ (C / λ) ‖ζ f‖_{Lᵖ(Ω)} + (C n² Λ / λ + 1) (2 M₁ ‖∇u‖_{Lᵖ(Ω)} + M₂ ‖u‖_{Lᵖ(Ω)})`.
+$`\|\zeta D^2u\|_{L^p(\Omega)} \le (C / \lambda) \|\zeta f\|_{L^p(\Omega)} + (C n^2 \Lambda / \lambda + 1) (2 M_1 \|\nabla u\|_{L^p(\Omega)} + M_2 \|u\|_{L^p(\Omega)})`.
 
-No boundary condition is imposed on `u` and no regularity of `Ω` is used: the estimate is
+No boundary condition is imposed on $`u` and no regularity of $`\Omega` is used: the estimate is
 interior. The lower-order terms on the right are the price of localization. In the interior
-`W^{2,p}` estimate for continuous coefficients, where `ζ` runs over cutoffs of balls small enough
-that the oscillation of `a` is below `δ λ`, the gradient term is absorbed by an interpolation
-inequality for `‖∇u‖`.
+$`W^{2,p}` estimate for continuous coefficients, where $`\zeta` runs over cutoffs of balls small
+enough that the oscillation of $`a` is below $`\delta \lambda`, the gradient term is absorbed by an
+interpolation inequality for $`\|\nabla u\|`.
 
 ## The argument
 
-The cutoff `ζ u` lies in `W^{2,p}_0(Ω)` (`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`),
-and its extension by zero lies in `W^{2,p}(ℝⁿ)` and vanishes off the support of `ζ`. An equation
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = g` on `Ω` for `w ∈ W^{2,p}_0(Ω)` becomes, after extension by zero, the equation
-with right side `1_Ω g` on `ℝⁿ`
-(`TauCeti.PDE.ae_contraction_iteratedGradient_extendByZeroₗᵢ_eq_indicator`). By the
-Leibniz rule for the weak Hessian (`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`),
-`D²(ζ u) = ζ D²u + T` with `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`, so
+The cutoff $`\zeta u` lies in $`W^{2,p}_0(\Omega)`
+({name}`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`), and its extension by zero lies in
+$`W^{2,p}(\mathbb{R}^n)` and vanishes off the support of $`\zeta`. An equation
+$`\sum_{ij} a_{ij} \partial_i \partial_j w = g` on $`\Omega` for $`w \in W^{2,p}_0(\Omega)` becomes,
+after extension by zero, the equation with right side $`1_{\Omega} g` on $`\mathbb{R}^n`
+({forward}`TauCeti.PDE.ae_contraction_iteratedGradient_extendByZeroₗᵢ_eq_indicator`). By the Leibniz
+rule for the weak Hessian ({name}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`),
+$`D^2(\zeta u) = \zeta D^2u + T` with
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`, so
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ(ζ u) = ζ f + ∑ᵢⱼ aᵢⱼ Tᵢⱼ`.
+$`\sum_{ij} a_{ij} \partial_i \partial_j (\zeta u) = \zeta f + \sum_{ij} a_{ij} T_{ij}`.
 
-The whole-space estimate bounds `‖D²(ζ u)‖` by `(C / λ)` times the `Lᵖ` norm of the right side,
-the coefficient bound gives `|∑ᵢⱼ aᵢⱼ Tᵢⱼ| ≤ n² Λ ‖T‖`, and `‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ |u|`
-pointwise. Finally `ζ D²u = D²(ζ u) - T`.
+The whole-space estimate bounds $`\|D^2(\zeta u)\|` by $`(C / \lambda)` times the $`L^p` norm of the
+right side, the coefficient bound gives $`|\sum_{ij} a_{ij} T_{ij}| \le n^2 \Lambda \|T\|`, and
+$`\|T\| \le 2 M_1 \|\nabla u\| + M_2 |u|` pointwise. Finally $`\zeta D^2u = D^2(\zeta u) - T`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   proof of Theorem 9.11.
 -/
 
@@ -70,8 +78,9 @@ open scoped ENNReal NNReal InnerProductSpace Gradient ContDiff
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Extending `w ∈ W^{2,p}_0(Ω)` by zero to all of `ℝⁿ` turns an equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = g`
-almost everywhere on `Ω` into the equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = 1_Ω g` almost everywhere on `ℝⁿ`. -/
+/-- Extending $`w \in W^{2,p}_0(\Omega)` by zero to all of $`\mathbb{R}^n` turns an equation
+$`\sum_{ij} a_{ij} \partial_i \partial_j w = g` almost everywhere on $`\Omega` into the equation
+$`\sum_{ij} a_{ij} \partial_i \partial_j w = 1_{\Omega} g` almost everywhere on $`\mathbb{R}^n`. -/
 theorem ae_contraction_iteratedGradient_extendByZeroₗᵢ_eq_indicator
     {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     {a : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ}
@@ -91,9 +100,10 @@ theorem ae_contraction_iteratedGradient_extendByZeroₗᵢ_eq_indicator
   · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx, hg hx]
   · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx, map_zero]
 
-/-- Extending `w ∈ W^{2,p}_0(Ω)` by zero to all of `ℝⁿ` preserves the vanishing of `w` off a set
-`K`, and turns an equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = g` on `Ω` into the same equation on `ℝⁿ` with right
-side `g` extended by zero. -/
+/-- Extending $`w \in W^{2,p}_0(\Omega)` by zero to all of $`\mathbb{R}^n` preserves the vanishing
+of {lean}`w` off a set {lean}`K`, and turns an equation
+$`\sum_{ij} a_{ij} \partial_i \partial_j w = g` on $`\Omega` into the same equation on
+$`\mathbb{R}^n` with right side {lean}`g` extended by zero. -/
 private theorem ae_extendByZeroₗᵢ_of_ae {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     {K : Set (EuclideanSpace ℝ (Fin n))} {a : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ}
     {w : Wkp0 (volume : Measure (EuclideanSpace ℝ (Fin n))) Omega p 2}
@@ -129,19 +139,23 @@ private theorem ae_extendByZeroₗᵢ_of_ae {Omega : Opens (EuclideanSpace ℝ (
       with x h1 h2
     rw [h1, h2]
 
-/-- **The localized Calderón–Zygmund estimate for coefficients of small oscillation.**
-Let `1 < p < ∞`. There are constants `C` and `δ > 0`, depending only on `n` and `p`,
-with the following property. Let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, let `Ω` be
-open, and let `ζ` be smooth with compact support in `Ω`, `‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`. Let `a` be
-a measurable matrix-valued coefficient on `Ω` with `|aᵢⱼ(x) - Aᵢⱼ| ≤ ε` and `|aᵢⱼ(x)| ≤ Λ` for
-almost every `x` in the support of `ζ`, where `ε ≤ δ λ` and `0 ≤ Λ`. Then every
-`u ∈ W^{2,p}(Ω)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω`, with `f ∈ Lᵖ(Ω)`, satisfies
+/-- *The localized Calderón–Zygmund estimate for coefficients of small oscillation.* Let
+$`1 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n` and
+{lean}`p`, with the following property. Let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^{T} A \xi` and $`0 < \lambda`, let $`\Omega` be open, and let $`\zeta`
+be smooth with compact support in $`\Omega`, $`\|\nabla\zeta\| \le M_1` and $`\|D^2\zeta\| \le M_2`.
+Let $`a` be a measurable matrix-valued coefficient on $`\Omega` with
+$`|a_{ij}(x) - A_{ij}| \le \varepsilon` and $`|a_{ij}(x)| \le \Lambda` for almost every $`x` in the
+support of $`\zeta`, where $`\varepsilon \le \delta \lambda` and $`0 \le \Lambda`. Then every
+$`u \in W^{2,p}(\Omega)` with $`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere on
+$`\Omega`, with $`f \in L^p(\Omega)`, satisfies
 
-`‖ζ D²u‖_{Lᵖ(Ω)} ≤ (C / λ) ‖ζ f‖_{Lᵖ(Ω)} + (C n² Λ / λ + 1) (2 M₁ ‖∇u‖_{Lᵖ(Ω)} + M₂ ‖u‖_{Lᵖ(Ω)})`,
+$`\|\zeta D^2u\|_{L^p(\Omega)} \le (C / \lambda) \|\zeta f\|_{L^p(\Omega)} + (C n^2 \Lambda / \lambda + 1) (2 M_1 \|\nabla u\|_{L^p(\Omega)} + M_2 \|u\|_{L^p(\Omega)})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` and `∇u` is the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. No boundary condition on `u` and
-no regularity of `Ω` is assumed. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` at index $`1` applied to $`u`
+and $`\nabla u` is the weak gradient {name}`TauCeti.Wkp.iteratedGradient` at index $`0` applied to
+{name}`TauCeti.Wkp.lowerOrder` at index $`1` of $`u`. No boundary condition on $`u` and no
+regularity of $`\Omega` is assumed. -/
 theorem exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ}, 0 < lam →

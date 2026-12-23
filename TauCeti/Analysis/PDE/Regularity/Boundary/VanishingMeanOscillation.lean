@@ -17,90 +17,106 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Absorption
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` estimate near a flat boundary portion for coefficients of vanishing mean oscillation
+# The $`W^{1,p}` estimate near a flat boundary portion for coefficients of vanishing mean
+oscillation
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, bounded by `Λ`, neither symmetric nor
-continuous in general, and of small mean oscillation below a radius `r₀`: on every ball `B` of
-radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, has
-mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Uniformly elliptic coefficients of vanishing mean
-oscillation satisfy this for every `δ > 0` once `r₀` is small. Let `H = {x | c₀ < ⟪x, ν⟫}`, let
-`y₀` lie on its boundary hyperplane, and let `Ω` be open with `Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`, so
-that `∂Ω` is flat inside `B(y₀, 2R)`. Let `u ∈ H¹(Ω)` solve
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`, neither
+symmetric nor continuous in general, and of small mean oscillation below a radius $`r_0`: on every
+ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, has mean deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta` from
+$`a`. Uniformly elliptic coefficients of vanishing mean oscillation satisfy this for every
+$`\delta > 0` once $`r_0` is small. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}`, let $`y_0`
+lie on its boundary hyperplane, and let $`\Omega` be open with
+$`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`, so that $`\partial\Omega` is flat inside
+$`B(y_0, 2R)`. Let $`u \in H^1(\Omega)` solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`
 
-and vanish on the flat boundary portion, in the sense that `χ u ∈ H¹₀(Ω)` for every smooth `χ`
-compactly supported in `B(y₀, 2R)`. This file proves the `W^{1,p}` estimate up to the flat
-boundary portion, `2 < p < ∞`: if `4 R ≤ r₀` and `u`, `∇u`, `G ∈ Lᵖ(Ω ∩ B_R)`, then
+and vanish on the flat boundary portion, in the sense that $`\chi u \in H^1_0(\Omega)` for every
+smooth $`\chi` compactly supported in $`B(y_0, 2R)`. This file proves the $`W^{1,p}` estimate up to
+the flat boundary portion, $`2 < p < \infty`: if $`4 R \le r_0` and $`u`, $`\nabla u`,
+$`G \in L^p(\Omega \cap B_R)`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤ C (‖G‖_{Lᵖ(Ω ∩ B_R)} + |B_R|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B_R)})`
+$`\|\nabla u\|_{L^p(\Omega \cap B_{R/2})} \le C (\|G\|_{L^p(\Omega \cap B_R)} + |B_R|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B_R)})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`), with `C` and the threshold
-`δ` depending only on `n`, `p`, `λ` and `Λ`. It is the boundary counterpart of the interior estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, of the same form: the
-right-hand side involves no norm of `u` itself, only the `L²` norm of `∇u`, which is what an
-approximation argument for `W^{1,p}` regularity can control. After flattening the
-boundary of a `C¹` domain in charts, it is the local estimate at the boundary from which a global
-`W^{1,p}` estimate for coefficients of vanishing mean oscillation is assembled, in the same way as
-the interior estimate gives the interior one. The memberships `u`, `∇u ∈ Lᵖ(Ω ∩ B_R)` are a priori
-assumptions.
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`), with $`C` and the
+threshold $`\delta` depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`. It is the boundary
+counterpart of the interior estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`, of the same form:
+the right-hand side involves no norm of $`u` itself, only the $`L^2` norm of $`\nabla u`, which is
+what an approximation argument for $`W^{1,p}` regularity can control. After flattening the boundary
+of a $`C^1` domain in charts, it is the local estimate at the boundary from which a global
+$`W^{1,p}` estimate for coefficients of vanishing mean oscillation is assembled, in the same way as
+the interior estimate gives the interior one. The memberships $`u`,
+$`\nabla u \in L^p(\Omega \cap B_R)` are a priori assumptions.
 
-Dividing `a` and `G` by `λ` does not change the solutions, turns the ellipticity constants of the
-frozen matrices into `1, Λ / λ` and a mean deviation `δ λ` into `δ`. So this estimate, and the
-half-space estimate below a radius from which it is proved, also hold with `C` and `δ` depending on
-`λ` and `Λ` only through a bound `ratio` for `Λ / λ`, once the mean deviation is measured as
-`⨍_B ‖a - A‖ ≤ δ λ` and the datum enters as `‖G‖_{Lᵖ} / λ` (in the `TauCeti.PDE` namespace,
-`exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_le_mul` and
-`exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace_of_le_mul`).
+Dividing $`a` and $`G` by $`\lambda` does not change the solutions, turns the ellipticity constants
+of the frozen matrices into $`1, \Lambda / \lambda` and a mean deviation $`\delta \lambda` into
+$`\delta`. So this estimate, and the half-space estimate below a radius from which it is proved,
+also hold with $`C` and $`\delta` depending on $`\lambda` and $`\Lambda` only through a bound
+$`\operatorname{ratio}` for $`\Lambda / \lambda`, once the mean deviation is measured as
+$`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` and the datum enters as $`\|G\|_{L^p} / \lambda`
+(in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_le_mul)}`exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_le_mul`
+and
+{forward (full := TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace_of_le_mul)}`exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace_of_le_mul`).
 
 Coefficients of vanishing mean oscillation are in general not close to any matrix invariant under
-the reflection in the boundary hyperplane, so the reflection argument used for coefficients close
-to a constant matrix (`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`)
+the reflection in the boundary hyperplane, so the reflection argument used for coefficients close to
+a constant matrix
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GradientLp")}`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`)
 does not apply; the cutoff argument below needs only the half-space estimate of
-`TauCeti.Analysis.PDE.Regularity.Boundary.SmallMeanOscillation`, in which the frozen matrices are
-arbitrary.
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.SmallMeanOscillation`, in which the frozen
+matrices are arbitrary.
 
 ## The argument
 
-* **The half-space estimate below a radius.** If `∇u` vanishes outside a ball of radius `r₀ / 4`,
-  the coefficients may be changed outside that ball into a field of small mean oscillation at every
-  scale (`TauCeti.PDE.exists_eqOn_ball_and_forall_setAverage_le`). A half-ball centred in the closed
-  half-space carries at least half the volume of the ball, so the mean oscillation over half-balls
-  is at most twice that over balls, and the half-space estimate
-  `TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le` applies
-  (`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace`).
-* **Cutoff** (as in Giaquinta, Lemma V.3.1). For `R/2 ≤ s < t ≤ R` and a cutoff `ζ` between `B_s`
-  and `B_t`, the function `ζ u`, extended by zero, lies in `H¹(ℝ^{n+1})`, vanishes off `H`, and
-  solves in `H` `-div(a ∇(ζ u)) = -div (ζ G + u a ∇ζ) + h`, `h = ⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫`. No
-  constant is subtracted from `u`, which keeps the boundary values zero, so `h` need not have mean
-  zero.
-* **The scalar term.** Against the test functions of `H` every function on the half-ball is a
-  divergence (`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_halfSpace`):
-  `h = -div F` with `‖F‖_{Lᵖ} ≲ t |B_t|^(-ε) ‖h‖_{L^q}` for an exponent `q < p`,
-  `ε = 1/q - 1/p`. So the half-space estimate bounds `‖∇u‖_{Lᵖ(Ω ∩ B_s)}` by `‖G‖_{Lᵖ}`, the
-  term `(t - s)⁻¹ ‖u‖_{Lᵖ(Ω ∩ B_t)}` and `t/(t - s) |B_t|^(-ε) ‖∇u‖_{L^q(Ω ∩ B_t)}`.
-* **Sobolev–Poincaré without a mean.** The extension of `u` by zero vanishes on the lower half of
-  `B_t`, which carries half its volume, so the Sobolev–Poincaré inequality on the ball bounds `u`
+* *The half-space estimate below a radius.* If $`\nabla u` vanishes outside a ball of radius
+  $`r_0 / 4`, the coefficients may be changed outside that ball into a field of small mean
+  oscillation at every scale ({name}`TauCeti.PDE.exists_eqOn_ball_and_forall_setAverage_le`). A
+  half-ball centred in the closed half-space carries at least half the volume of the ball, so the
+  mean oscillation over half-balls is at most twice that over balls, and the half-space estimate
+  {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le` applies
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace`).
+* *Cutoff* (as in Giaquinta, Lemma V.3.1). For $`R/2 \le s < t \le R` and a cutoff $`\zeta` between
+  $`B_s` and $`B_t`, the function $`\zeta u`, extended by zero, lies in $`H^1(\mathbb{R}^{n+1})`,
+  vanishes off $`H`, and solves in $`H`
+  $`-\operatorname{div}(a \nabla(\zeta(u))) = -\operatorname{div}(\zeta(G) + u(a) \nabla\zeta) + h`,
+  $`h = \langle G, \nabla\zeta\rangle - \langle \nabla\zeta, a \nabla u\rangle`. No constant is
+  subtracted from $`u`, which keeps the boundary values zero, so $`h` need not have mean zero.
+* *The scalar term.* Against the test functions of $`H` every function on the half-ball is a
+  divergence
+  ({name}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_halfSpace`):
+  $`h = -\operatorname{div}(F)` with $`\|F\|_{L^p} \lesssim t |B_t|^{-\varepsilon} \|h\|_{L^q}` for
+  an exponent $`q < p`, $`\varepsilon = 1/q - 1/p`. So the half-space estimate bounds
+  $`\|\nabla u\|_{L^p(\Omega \cap B_s)}` by $`\|G\|_{L^p}`, the term
+  $`(t - s)^{-1} \|u\|_{L^p(\Omega \cap B_t)}` and
+  $`t/(t - s) |B_t|^{-\varepsilon} \|\nabla u\|_{L^q(\Omega \cap B_t)}`.
+* *Sobolev–Poincaré without a mean.* The extension of $`u` by zero vanishes on the lower half of
+  $`B_t`, which carries half its volume, so the Sobolev–Poincaré inequality on the ball bounds $`u`
   itself, not only its deviation from its mean:
-  `‖u‖_{Lᵖ(Ω ∩ B_t)} ≲ t |B_t|^(-ε) ‖∇u‖_{L^q(Ω ∩ B_t)}`
-  (`TauCeti.PDE.eLpNorm_value_inter_ball_le_of_inter_ball_subset`). The term `(t - s)⁻¹ ‖u‖_{Lᵖ}` is
-  therefore of the same kind as the last one.
-* **Absorption** (Giaquinta, Lemma V.3.1). Interpolating the `L^q` norm of `∇u` between its `L²`
-  and `Lᵖ` norms, the absorption between concentric balls
-  (`TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`), applied to `1_Ω ∇u`,
-  gives the estimate on `Ω ∩ B_{R/2}`.
+  $`\|u\|_{L^p(\Omega \cap B_t)} \lesssim t |B_t|^{-\varepsilon} \|\nabla u\|_{L^q(\Omega \cap B_t)}`
+  ({forward}`TauCeti.PDE.eLpNorm_value_inter_ball_le_of_inter_ball_subset`). The term
+  $`(t - s)^{-1} \|u\|_{L^p}` is therefore of the same kind as the last one.
+* *Absorption* (Giaquinta, Lemma V.3.1). Interpolating the $`L^q` norm of $`\nabla u` between its
+  $`L^2` and $`L^p` norms, the absorption between concentric balls
+  ({name}`TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`), applied to
+  $`1_{\Omega} \nabla u`, gives the estimate on $`\Omega \cap B_{R/2}`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310.
-* P. Auscher, M. Qafsaoui, *Observations on `W^{1,p}` estimates for divergence elliptic equations
-  with VMO coefficients*, Boll. Unione Mat. Ital. Sez. B (8) **5** (2002), 487–509.
-* M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310.
+* P. Auscher, M. Qafsaoui, *Observations on $`W^{1,p}` estimates for divergence elliptic equations
+  with VMO coefficients*, Boll. Unione Mat. Ital. Sez. B (8) *5* (2002), 487–509.
+* M. Giaquinta, _Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems_,
   Princeton University Press, 1983, Chapter V, Lemma 3.1 (the absorption lemma).
 -/
 
@@ -123,21 +139,24 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 section HalfSpace
 
-/-- **The `W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation below
-a radius.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only
-on `n`, `p`, `λ` and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`,
-and let `a` be a measurable coefficient matrix on `ℝ^{n+1}` bounded by `Λ`, such that on every ball
-`B` of radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has
-mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Let `u ∈ H¹(ℝ^{n+1})` vanish off `H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, with `G ∈ Lᵖ(H)`, and let `∇u` lie in `Lᵖ` and vanish
-almost everywhere outside a ball of radius `r₀ / 4`. Then
+/-- *The $`W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation below
+a radius.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let $`a` be a
+measurable coefficient matrix on $`\mathbb{R}^{n+1}` bounded by $`\Lambda`, such that on every ball
+$`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with constants
+$`\lambda, \Lambda`, has mean deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta` from $`a`. Let
+$`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`H`, with $`G \in L^p(H)`,
+and let $`\nabla u` lie in $`L^p` and vanish almost everywhere outside a ball of radius $`r_0 / 4`.
+Then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)}`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)}`.
 
 This is the boundary counterpart of
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero`: smallness of the mean
-oscillation is only asked for on balls of radius at most `r₀`, as for coefficients of vanishing mean
-oscillation, and the constants do not depend on `r₀`. -/
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero`: smallness of
+the mean oscillation is only asked for on balls of radius at most $`r_0`, as for coefficients of
+vanishing mean oscillation, and the constants do not depend on $`r_0`. -/
 theorem exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace
     {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -192,20 +211,24 @@ theorem exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfS
       with x h1 h2 hx
     rw [h1, h2 hx]
 
-/-- **The `W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation below
-a radius, normalized by the ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `a` be a measurable coefficient matrix on `ℝ^{n+1}`
-bounded by `Λ ≤ ratio · λ`, such that on every ball `B` of radius at most `r₀` some constant matrix
-`A`, uniformly elliptic with constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let
-`u ∈ H¹(ℝ^{n+1})` vanish off `H` and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, with
-`G ∈ Lᵖ(H)`, and let `∇u` lie in `Lᵖ` and vanish almost everywhere outside a ball of radius
-`r₀ / 4`. Then
+/-- *The $`W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation below
+a radius, normalized by the ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`.
+There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with
+$`\nu \ne 0`, and let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}` bounded by
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, such that on every ball $`B` of radius at most
+$`r_0` some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean
+deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Let
+$`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`H`, with $`G \in L^p(H)`,
+and let $`\nabla u` lie in $`L^p` and vanish almost everywhere outside a ball of radius $`r_0 / 4`.
+Then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)} / λ`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace`,
-whose constant and threshold depend on `λ` and `Λ` separately. -/
+Compare
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace`,
+whose constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_setAverage_le_of_gradient_eq_zero_of_halfSpace_of_le_mul
     {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -258,12 +281,13 @@ end HalfSpace
 
 section Cutoff
 
-/-- **The extension by zero of a cutoff at a flat boundary portion.** Let `Ω ∩ B(y₀, t)` lie in
-`H`, and let `u ∈ H¹(Ω)` vanish on the flat boundary portion, in the sense that `χ u` lies
-in `H¹₀(Ω)` for every smooth `χ` compactly supported in `B(y₀, 2R)`. For a cutoff `ζ` supported in
-`B(y₀, t)`, `t ≤ 2R`, the function `ζ u`, extended by zero, lies in `H¹(ℝ^{n+1})`, vanishes off
-`H`, has value `ζ u` on `Ω` and zero outside, and has weak gradient `ζ ∇u + u ∇ζ` on
-`Ω ∩ B(y₀, t)` and zero outside. -/
+/-- *The extension by zero of a cutoff at a flat boundary portion.* Let $`\Omega \cap B(y_0, t)` lie
+in {lean}`H`, and let $`u \in H^1(\Omega)` vanish on the flat boundary portion, in the sense that
+$`\chi u` lies in $`H^1_0(\Omega)` for every smooth $`\chi` compactly supported in $`B(y_0, 2R)`.
+For a cutoff {lean}`ζ` supported in $`B(y_0, t)`, $`t \le 2R`, the function $`\zeta u`, extended by
+zero, lies in $`H^1(\mathbb{R}^{n+1})`, vanishes off {lean}`H`, has value $`\zeta u` on {lean}`Ω`
+and zero outside, and has weak gradient $`\zeta \nabla u + u \nabla\zeta` on
+$`\Omega \cap B(y_0, t)` and zero outside. -/
 theorem exists_extendByZero_cutoff_of_inter_ball_subset {Ω H : Opens E} {y₀ : E} {R t : ℝ}
     (hΩH : (Ω : Set E) ∩ ball y₀ t ⊆ H) (ht : t ≤ 2 * R)
     (u : W1p volume Ω 2)
@@ -315,11 +339,12 @@ theorem exists_extendByZero_cutoff_of_inter_ball_subset {Ω H : Opens E} {y₀ :
       simp
     · rw [indicator_of_notMem hxV, indicator_of_notMem hxΩ]
 
-/-- **The extension by zero across a flat boundary portion.** Let `Ω ∩ B(y₀, 2R)` lie in `H`, and
-let `u ∈ H¹(Ω)` vanish on the flat boundary portion, in the sense that `χ u` lies in `H¹₀(Ω)` for
-every smooth `χ` compactly supported in `B(y₀, 2R)`. For `0 ≤ t < 2R` some `w ∈ H¹(ℝ^{n+1})`
-vanishes off `H` and agrees on `B(y₀, t)` with `u` extended by zero: its value is `1_Ω u` and its
-weak gradient is `1_Ω ∇u` there. -/
+/-- *The extension by zero across a flat boundary portion.* Let $`\Omega \cap B(y_0, 2R)` lie in
+{lean}`H`, and let $`u \in H^1(\Omega)` vanish on the flat boundary portion, in the sense that
+$`\chi u` lies in $`H^1_0(\Omega)` for every smooth $`\chi` compactly supported in $`B(y_0, 2R)`.
+For $`0 \le t < 2R` some $`w \in H^1(\mathbb{R}^{n+1})` vanishes off {lean}`H` and agrees on
+$`B(y_0, t)` with {lean}`u` extended by zero: its value is $`1_{\Omega} u` and its weak gradient is
+$`1_{\Omega} \nabla u` there. -/
 theorem exists_extendByZero_of_inter_ball_subset {Ω H : Opens E} {y₀ : E} {R t : ℝ}
     (hΩH : (Ω : Set E) ∩ ball y₀ (2 * R) ⊆ H) (ht : 0 ≤ t) (htR : t < 2 * R)
     (u : W1p volume Ω 2)
@@ -350,16 +375,17 @@ theorem exists_extendByZero_of_inter_ball_subset {Ω H : Opens E} {y₀ : E} {R 
       simp
     · rw [indicator_of_notMem fun h => hxΩ (mem_of_mem_inter_left h), indicator_of_notMem hxΩ]
 
-/-- **The Sobolev–Poincaré inequality at a flat boundary portion.** Let `Ω ∩ B(y₀, 2R)` lie in `H`,
-contained in the open half-space `{x | c₀ < ⟪x, ν⟫}` with `y₀` on its boundary hyperplane, and let
-`u ∈ H¹(Ω)` vanish on the flat boundary portion. If `u`, `∇u ∈ Lᵖ(Ω ∩ B(y₀, t))`, `0 < t < 2R`,
-`p < ∞`, then for `q ≤ p` with `δ = 1/q - 1/p < 1/(n + 1)`,
+/-- *The Sobolev–Poincaré inequality at a flat boundary portion.* Let $`\Omega \cap B(y_0, 2R)` lie
+in {lean}`H`, contained in the open half-space $`\{x \mid c_0 < \langle x, \nu\rangle\}` with
+{lean}`y₀` on its boundary hyperplane, and let $`u \in H^1(\Omega)` vanish on the flat boundary
+portion. If {lean}`u`, $`\nabla u \in L^p(\Omega \cap B(y_0, t))`, $`0 < t < 2R`, $`p < \infty`,
+then for $`q \le p` with $`\delta = 1/q - 1/p < 1/(n + 1)`,
 
-`‖u‖_{Lᵖ(Ω ∩ B(y₀, t))} ≤ 3 K t |B(y₀, t)|^(-δ) ‖∇u‖_{L^q(Ω ∩ B(y₀, t))}`,
+$`\|u\|_{L^p(\Omega \cap B(y_0, t))} \le 3 K t |B(y_0, t)|^{-\delta} \|\nabla u\|_{L^q(\Omega \cap B(y_0, t))}`,
 
-with `K = TauCeti.sobolevPoincareConst (n + 1) δ`. No mean is subtracted: the extension of `u` by
-zero vanishes on the lower half of `B(y₀, t)`, which carries half its volume, so the
-Sobolev–Poincaré inequality on the ball controls `u` itself. -/
+with {forward_lean}`K = TauCeti.sobolevPoincareConst (n + 1) δ`. No mean is subtracted: the
+extension of {lean}`u` by zero vanishes on the lower half of $`B(y_0, t)`, which carries half its
+volume, so the Sobolev–Poincaré inequality on the ball controls {lean}`u` itself. -/
 theorem eLpNorm_value_inter_ball_le_of_inter_ball_subset {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] (hp : p ≠ ⊤) (hqp : q ≤ p) {δ : ℝ} (hδ : q.toReal⁻¹ - p.toReal⁻¹ = δ)
     (hδn : δ < (finrank ℝ E : ℝ)⁻¹) {Ω H : Opens E} {ν y₀ : E} {c₀ R t : ℝ} (hν : ν ≠ 0)
@@ -405,14 +431,16 @@ theorem eLpNorm_value_inter_ball_le_of_inter_ball_subset {p q : ℝ≥0∞} [Fac
   gcongr
   exact hSP.trans_eq (mul_assoc _ _ _)
 
-/-- **The weak equation of a cutoff at a flat boundary portion.** Let `Ω` agree with `H` inside
-`B(y₀, t)`, let `u ∈ H¹(Ω)` solve `-div(a ∇u) = -div G` weakly in `Ω` with `a` measurable and
-bounded, and let `w` be the extension by zero of `ζ u` for a cutoff `ζ` supported in `B(y₀, t)`.
-Tested against the test functions of `H`, `w` solves
+/-- *The weak equation of a cutoff at a flat boundary portion.* Let {lean}`Ω` agree with {lean}`H`
+inside $`B(y_0, t)`, let $`u \in H^1(\Omega)` solve
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in {lean}`Ω` with {lean}`a`
+measurable and bounded, and let {lean}`w` be the extension by zero of $`\zeta u` for a cutoff
+{lean}`ζ` supported in $`B(y_0, t)`. Tested against the test functions of {lean}`H`, {lean}`w`
+solves
 
-`-div(a ∇w) = -div (ζ G + u a ∇ζ) + ⟪G, ∇ζ⟫ - ⟪∇ζ, a ∇u⟫`,
+$`-\operatorname{div}(a \nabla w) = -\operatorname{div}(\zeta G + u a \nabla\zeta) + \langle G, \nabla\zeta\rangle - \langle \nabla\zeta, a \nabla u\rangle`,
 
-both data being supported in `Ω ∩ B(y₀, t)`. -/
+both data being supported in $`\Omega \cap B(y_0, t)`. -/
 theorem energyFormH1_cutoff_eq_of_inter_ball_eq {Ω H : Opens E} {y₀ : E} {t : ℝ}
     (hΩ : (Ω : Set E) ∩ ball y₀ t = (H : Set E) ∩ ball y₀ t)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (ha : AEStronglyMeasurable a volume) {Lam : ℝ}
@@ -459,16 +487,18 @@ theorem energyFormH1_cutoff_eq_of_inter_ball_eq {Ω H : Opens E} {y₀ : E} {t :
   · rw [indicator_of_mem hxU, indicator_of_mem hxU]
   · rw [indicator_of_notMem hxU, indicator_of_notMem hxU, map_zero]
 
-/-- **A cutoff of a local solution at a flat boundary portion solves a half-space problem.** Let
-`Ω` agree with `H` inside `B(y₀, 2R)`, let `u ∈ H¹(Ω)` solve `-div(a ∇u) = -div G` weakly in `Ω`
-and vanish on the flat boundary portion, with `u`, `∇u`, `G ∈ Lᵖ(V)` for `V = Ω ∩ B(y₀, t)`,
-`t ≤ 2R`, and let `ζ` be a cutoff supported in `B(y₀, t)` with `|ζ| ≤ 1` and `‖∇ζ‖ ≤ L`. Given a
-representation `hD` of the functions on the half-ball `B(y₀, t) ∩ H` as divergences against the
-test functions of `H`, with norm bound `K`, the extension by zero `w` of `ζ u` vanishes off `H`,
-has gradient `ζ ∇u + u ∇ζ` on `V` and zero outside, and solves `-div(a ∇w) = -div F` in `H` for an
-explicit field `F ∈ Lᵖ`: the divergence datum of the cutoff plus a field whose divergence is the
-scalar forcing of the cutoff. This is the boundary counterpart of
-`TauCeti.PDE.exists_wholeSpace_cutoff`. -/
+/-- *A cutoff of a local solution at a flat boundary portion solves a half-space problem.* Let
+{lean}`Ω` agree with {lean}`H` inside $`B(y_0, 2R)`, let $`u \in H^1(\Omega)` solve
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in {lean}`Ω` and vanish on the
+flat boundary portion, with {lean}`u`, $`\nabla u`, $`G \in L^p(V)` for
+$`V = \Omega \cap B(y_0, t)`, $`t \le 2R`, and let {lean}`ζ` be a cutoff supported in $`B(y_0, t)`
+with $`|\zeta| \le 1` and $`\|\nabla\zeta\| \le L`. Given a representation {lean}`hD` of the
+functions on the half-ball $`B(y_0, t) \cap H` as divergences against the test functions of
+{lean}`H`, with norm bound {lean}`K`, the extension by zero $`w` of $`\zeta u` vanishes off
+{lean}`H`, has gradient $`\zeta \nabla u + u \nabla\zeta` on $`V` and zero outside, and solves
+$`-\operatorname{div}(a \nabla w) = -\operatorname{div}(F)` in {lean}`H` for an explicit field
+$`F \in L^p`: the divergence datum of the cutoff plus a field whose divergence is the scalar forcing
+of the cutoff. This is the boundary counterpart of {name}`TauCeti.PDE.exists_wholeSpace_cutoff`. -/
 theorem exists_halfSpace_cutoff {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hp2 : 2 ≤ p)
     (hqp : q ≤ p) {Ω H : Opens E} {y₀ : E} {R t : ℝ}
     (hΩ : (Ω : Set E) ∩ ball y₀ (2 * R) = (H : Set E) ∩ ball y₀ (2 * R)) (ht : t ≤ 2 * R)
@@ -548,18 +578,20 @@ end Cutoff
 
 section Step
 
-/-- **The step between concentric half-balls.** Let `2 < p < ∞` and `1 < q ≤ p` with
-`δ = 1/q - 1/p < 1/(n + 1)`. There are `C` and `δ₀ > 0` such that, for coefficients of mean
-oscillation at most `δ₀` below the radius `r₀`, every local weak solution `u` of
-`-div(a ∇u) = -div G` in `Ω` vanishing on the flat boundary portion `∂Ω ∩ B(y₀, 2R)`, with
-`Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`, `y₀` on the boundary hyperplane of `H`, `4 R ≤ r₀` and
-`u`, `∇u`, `G ∈ Lᵖ(Ω ∩ B_R)`, satisfies for `R/2 ≤ s < t ≤ R`, with `g = 1_Ω ∇u`,
+/-- *The step between concentric half-balls.* Let $`2 < p < \infty` and $`1 < q \le p` with
+$`\delta = 1/q - 1/p < 1/(n + 1)`. There are $`C` and $`\delta_0 > 0` such that, for coefficients of
+mean oscillation at most $`\delta_0` below the radius $`r_0`, every local weak solution $`u` of
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` in $`\Omega` vanishing on the flat
+boundary portion $`\partial\Omega \cap B(y_0, 2R)`, with
+$`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`, $`y_0` on the boundary hyperplane of $`H`,
+$`4 R \le r_0` and $`u`, $`\nabla u`, $`G \in L^p(\Omega \cap B_R)`, satisfies for
+$`R/2 \le s < t \le R`, with $`g = 1_{\Omega} \nabla u`,
 
-`‖g‖_{Lᵖ(B_s)} ≤ C ((1 + t/(t - s)) ‖G‖_{Lᵖ(Ω ∩ B_R)} + t/(t - s) |B_t|^(-δ) ‖g‖_{L^q(B_t)})`.
+$`\|g\|_{L^p(B_s)} \le C ((1 + t/(t - s)) \|G\|_{L^p(\Omega \cap B_R)} + t/(t - s) |B_t|^{-\delta} \|g\|_{L^q(B_t)})`.
 
-The lower-order term `(t - s)⁻¹ ‖u‖_{Lᵖ(Ω ∩ B_t)}` of the cutoff is absorbed into the last term by
-the Sobolev–Poincaré inequality at the flat boundary portion,
-`TauCeti.PDE.eLpNorm_value_inter_ball_le_of_inter_ball_subset`. -/
+The lower-order term $`(t - s)^{-1} \|u\|_{L^p(\Omega \cap B_t)}` of the cutoff is absorbed into the
+last term by the Sobolev–Poincaré inequality at the flat boundary portion,
+{name}`TauCeti.PDE.eLpNorm_value_inter_ball_le_of_inter_ball_subset`. -/
 private theorem exists_eLpNorm_indicator_gradient_ball_le_step {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] (hp : 2 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hqp : q ≤ p) {δ : ℝ}
     (hδ : q.toReal⁻¹ - p.toReal⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹) (lam Lam : ℝ) :
@@ -646,25 +678,28 @@ end Step
 
 /-! ### The estimate near a flat boundary portion -/
 
-/-- **The `W^{1,p}` estimate near a flat boundary portion for coefficients of small mean oscillation
-below a radius.** Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending
-only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a measurable coefficient
-matrix on `ℝ^{n+1}`, bounded by `Λ`, such that on every ball `B` of radius at most `r₀` some
-constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean deviation
-`⨍_B ‖a - A‖ ≤ δ` from `a`. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `y₀` lie on its
-boundary hyperplane, and let `Ω` be open with `Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`, `4 R ≤ r₀`. Let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested against test functions, and vanish
-on the flat boundary portion: `χ u ∈ H¹₀(Ω)` for every smooth `χ` compactly supported in
-`B(y₀, 2R)`. If `u`, `∇u` and `G` lie in `Lᵖ(Ω ∩ B(y₀, R))`, then
+/-- *The $`W^{1,p}` estimate near a flat boundary portion for coefficients of small mean oscillation
+below a radius.* Let $`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`,
+such that on every ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic
+with constants $`\lambda, \Lambda`, has mean deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta`
+from $`a`. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`y_0` lie on
+its boundary hyperplane, and let $`\Omega` be open with
+$`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`, $`4 R \le r_0`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, tested against test
+functions, and vanish on the flat boundary portion: $`\chi u \in H^1_0(\Omega)` for every smooth
+$`\chi` compactly supported in $`B(y_0, 2R)`. If $`u`, $`\nabla u` and $`G` lie in
+$`L^p(\Omega \cap B(y_0, R))`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(y₀, R/2))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(y₀, R))} + |B(y₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(y₀, R))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(y_0, R/2))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(y_0, R))} + |B(y_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(y_0, R))})`.
 
-No norm of `u` itself enters the right-hand side, only that of its gradient in `L²`. The
-coefficients need be neither symmetric nor continuous, and no invariance under the reflection
-in the boundary hyperplane is assumed. Nothing is assumed about the rest of `∂Ω`. This is the
+No norm of $`u` itself enters the right-hand side, only that of its gradient in $`L^2`. The
+coefficients need be neither symmetric nor continuous, and no invariance under the reflection in the
+boundary hyperplane is assumed. Nothing is assumed about the rest of $`\partial\Omega`. This is the
 boundary counterpart of the interior estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`. -/
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_eLpNorm_two_of_setAverage_le`. -/
 theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -719,23 +754,27 @@ theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le {p : ℝ≥0∞} 
   rwa [eLpNorm_indicator_restrict_eq_eLpNorm_restrict_inter hΩm,
     eLpNorm_indicator_restrict_eq_eLpNorm_restrict_inter hΩm] at h
 
-/-- **The `W^{1,p}` estimate near a flat boundary portion for coefficients of small mean oscillation
-below a radius, normalized by the ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There
-are constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, bounded by `Λ ≤ ratio · λ`, such that on
-every ball `B` of radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants
-`λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`,
-let `y₀` lie on its boundary hyperplane, and let `Ω` be open with
-`Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`, `4 R ≤ r₀`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-weakly in `Ω`, tested against test functions, and vanish on the flat boundary portion:
-`χ u ∈ H¹₀(Ω)` for every smooth `χ` compactly supported in `B(y₀, 2R)`. If `u`, `∇u` and `G` lie
-in `Lᵖ(Ω ∩ B(y₀, R))`, then
+/-- *The $`W^{1,p}` estimate near a flat boundary portion for coefficients of small mean oscillation
+below a radius, normalized by the ellipticity constant.* Let $`2 < p < \infty` and fix
+{lean}`ratio`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`
+and {lean}`ratio`, with the following property. Let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{n+1}`, bounded by $`\Lambda \le \operatorname{ratio} \cdot \lambda`, such that on
+every ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with
+constants $`\lambda, \Lambda`, has mean deviation
+$`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`y_0` lie on its boundary
+hyperplane, and let $`\Omega` be open with $`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`,
+$`4 R \le r_0`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, tested against test
+functions, and vanish on the flat boundary portion: $`\chi u \in H^1_0(\Omega)` for every smooth
+$`\chi` compactly supported in $`B(y_0, 2R)`. If $`u`, $`\nabla u` and $`G` lie in
+$`L^p(\Omega \cap B(y_0, R))`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(y₀, R/2))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(y₀, R))} / λ + |B(y₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(y₀, R))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(y_0, R/2))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(y_0, R))} / \lambda + |B(y_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(y_0, R))})`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`, whose constant and
-threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`, whose constant
+and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_le_mul {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

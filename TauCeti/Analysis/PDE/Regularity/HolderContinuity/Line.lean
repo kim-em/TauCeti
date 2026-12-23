@@ -14,74 +14,83 @@ import TauCeti.Analysis.PDE.Regularity.Interval
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's theorem on the line
 
 De Giorgi's theorem
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`) gives, in
-every dimension `n`, an exponent `α ∈ (0, 1]` depending only on `n` and the ellipticity ratio
-`Λ / λ` such that every weak solution `u ∈ H¹(B(x₀, 2r))` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, with `a`
-measurable and uniformly elliptic, has a precise representative which is `α`-Hölder on
-`B(x₀, r)` with constant `C r^{-α} r^{-n/2} ‖u‖_{L²(B(x₀, 2r))}`. In dimension one the exponent is
-`α = 1`, whatever the ratio: a weak solution of `-(a u')' = 0` has constant flux `a u' = k`, so
-`u' = k / a` is bounded and `u` is Lipschitz. This file proves the scale-invariant form of that
-statement, with an explicit constant and on the whole ball on which the equation holds, and a
-Hölder estimate for the equation with a right-hand side (see the section below).
+({name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`)
+gives, in every dimension $`n`, an exponent $`\alpha \in (0, 1]` depending only on $`n` and the
+ellipticity ratio $`\Lambda / \lambda` such that every weak solution $`u \in H^1(B(x_0, 2r))` of
+$`-\partial_i(a^{ij} \partial_j u) = 0`, with $`a` measurable and uniformly elliptic, has a precise
+representative which is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} r^{-n/2} \|u\|_{L^2(B(x_0, 2r))}`. In dimension one the exponent is $`\alpha = 1`,
+whatever the ratio: a weak solution of $`-(a u')' = 0` has constant flux $`a u' = k`, so
+$`u' = k / a` is bounded and $`u` is Lipschitz. This file proves the scale-invariant form of that
+statement, with an explicit constant and on the whole ball on which the equation holds, and a Hölder
+estimate for the equation with a right-hand side (see the section below).
 
 For the homogeneous equation, the main theorem is
-`TauCeti.PDE.lipschitzOnWith_preciseRepresentative_of_isUniformlyEllipticAE`: on the Euclidean
-line, if `u ∈ H¹(Ω)` is a weak solution of `-(a u')' = 0` on `Ω ⊇ B(x₀, R)` and `a` is
-inverse-coercive with constants `λ, Λ` on `B(x₀, R)`, then the precise representative of `u` is
-Lipschitz on `B(x₀, R)` with constant `(Λ / λ) √(3 ‖u‖²_{L²(B(x₀, R))} / (2 R³))`. The proof
-transfers `u` to the real interval `(x₀ 0 - R, x₀ 0 + R)`, where its continuous representative
-`ū`, which is the precise representative on the ball
-(`TauCeti.PDE.eqOn_preciseRepresentative_value_intervalDomain`), has the slope bounds
-`|k| / Λ (z - y) ≤ |ū z - ū y| ≤ |k| / λ (z - y)` for `y ≤ z`, with `k` the flux
-(`TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`).
+{forward}`TauCeti.PDE.lipschitzOnWith_preciseRepresentative_of_isUniformlyEllipticAE`: on the
+Euclidean line, if $`u \in H^1(\Omega)` is a weak solution of $`-(a u')' = 0` on
+$`\Omega \supseteq B(x_0, R)` and $`a` is inverse-coercive with constants $`\lambda, \Lambda` on
+$`B(x_0, R)`, then the precise representative of $`u` is Lipschitz on $`B(x_0, R)` with constant
+$`(\Lambda / \lambda) \sqrt{3 \|u\|^2_{L^2(B(x_0, R))} / (2 R^3)}`. The proof transfers $`u` to the
+real interval $`(x_0 0 - R, x_0 0 + R)`, where its continuous representative {forward_lean}`ū`,
+which is the precise representative on the ball
+({forward}`TauCeti.PDE.eqOn_preciseRepresentative_value_intervalDomain`), has the slope bounds
+$`|k| / \Lambda \, (z - y) \le |\bar{u}(z) - \bar{u}(y)| \le |k| / \lambda \, (z - y)` for
+$`y \le z`, with $`k` the flux ({name}`TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`).
 
-The constant is `C R^{-1} R^{-1/2} ‖u‖_{L²(B(x₀, R))}` with `C = √(3/2) Λ / λ`, the form of De
-Giorgi's estimate with `α = 1` and `n = 1`. Applied with `R = 2r` and restricted to `B(x₀, r)`, it
-is De Giorgi's estimate on `B(x₀, r)` with exponent `1` and constant
-`(√3 / 4) (Λ / λ) r^{-1} r^{-1/2} ‖u‖_{L²(B(x₀, 2r))}`.
+The constant is $`C R^{-1} R^{-1/2} \|u\|_{L^2(B(x_0, R))}` with
+$`C = \sqrt{3/2} \, \Lambda / \lambda`, the form of De Giorgi's estimate with $`\alpha = 1` and
+$`n = 1`. Applied with $`R = 2r` and restricted to $`B(x_0, r)`, it is De Giorgi's estimate on
+$`B(x_0, r)` with exponent $`1` and constant
+$`(\sqrt{3} / 4) (\Lambda / \lambda) r^{-1} r^{-1/2} \|u\|_{L^2(B(x_0, 2r))}`.
 
-The bound on the flux comes from the lower slope bound: the increments of `ū` across the centre
-`c` of the ball satisfy `|ū (c + s) - ū (c - s)| ≥ 2 |k| s / Λ`, so
-`ū (c + s)² + ū (c - s)² ≥ 2 k² s² / Λ²`, and integrating over `0 ≤ s ≤ R` gives
-`‖u‖²_{L²(B(x₀, R))} ≥ 2 k² R³ / (3 Λ²)`. For `a = 1` and `u(x) = x 0 - x₀ 0` the Lipschitz
-constant of `u` and the bound are both `1`, so the factor `√(3/2)` cannot be lowered when `Λ = λ`.
+The bound on the flux comes from the lower slope bound: the increments of {forward_lean}`ū` across
+the centre $`c` of the ball satisfy $`|\bar{u}(c + s) - \bar{u}(c - s)| \ge 2 |k| s / \Lambda`, so
+$`\bar{u}(c + s)^2 + \bar{u}(c - s)^2 \ge 2 k^2 s^2 / \Lambda^2`, and integrating over
+$`0 \le s \le R` gives $`\|u\|^2_{L^2(B(x_0, R))} \ge 2 k^2 R^3 / (3 \Lambda^2)`. For $`a = 1` and
+$`u(x) = x 0 - x_0 0` the Lipschitz constant of $`u` and the bound are both $`1`, so the factor
+$`\sqrt{3/2}` cannot be lowered when $`\Lambda = \lambda`.
 
 ## The equation with a right-hand side
 
-De Giorgi's estimate for `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in dimension `n` asks for `f ∈ Lʳ`, `r > n/2`,
-and `F ∈ L^q`, `q > n`, with the Hölder exponent limited by the Morrey gains `2 - n/r` and
-`1 - n/q`. On the line the admissible data are `f ∈ L¹` and `F ∈ Lˢ`, `s ≥ 1`. The theorem
-`TauCeti.PDE.holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`
-covers every `1 ≤ s ≤ ∞`: if `u ∈ H¹(Ω)` solves `-(a u')' = f + F'` on `Ω ⊇ B(x₀, R)`, tested
-against the test functions of `Ω`, with `a` inverse-coercive with constants `λ, Λ` on the ball,
-`f ∈ L¹` and `F ∈ Lˢ`, `1 ≤ s ≤ ∞`, there, then the precise representative of `u` is `β`-Hölder on
-`B(x₀, R/2)`, `β = 1 - 1/s`, with constant
+De Giorgi's estimate for $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in dimension $`n`
+asks for $`f \in L^r`, $`r > n/2`, and $`F \in L^q`, $`q > n`, with the Hölder exponent limited by
+the Morrey gains $`2 - n/r` and $`1 - n/q`. On the line the admissible data are $`f \in L^1` and
+$`F \in L^s`, $`s \ge 1`. The theorem
+{forward}`TauCeti.PDE.holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`
+covers every $`1 \le s \le \infty`: if $`u \in H^1(\Omega)` solves $`-(a u')' = f + F'` on
+$`\Omega \supseteq B(x_0, R)`, tested against the test functions of $`\Omega`, with $`a`
+inverse-coercive with constants $`\lambda, \Lambda` on the ball, $`f \in L^1` and $`F \in L^s`,
+$`1 \le s \le \infty`, there, then the precise representative of $`u` is $`\beta`-Hölder on
+$`B(x_0, R/2)`, $`\beta = 1 - 1/s`, with constant
 
-`(3 Λ / λ + 2) R^{-β} (‖u‖_{L²(B(x₀, R))} / √R + (R ‖f‖_{L¹} + R^β ‖F‖_{Lˢ}) / λ)`,
+$`(3 \Lambda / \lambda + 2) R^{-\beta} (\|u\|_{L^2(B(x_0, R))} / \sqrt{R} + (R \|f\|_{L^1} + R^\beta \|F\|_{L^s}) / \lambda)`,
 
-the norms of `f` and `F` being taken on `B(x₀, R)`. The exponent is the Morrey gain `1 - 1/s` of
-`F` itself, the best possible: for `a = 1` and `f = 0` a solution is a primitive of `-F` plus an
-affine function. The gain `2 - 1/r ≥ 1` of `f` imposes no restriction.
+the norms of $`f` and $`F` being taken on $`B(x_0, R)`. The exponent is the Morrey gain $`1 - 1/s`
+of $`F` itself, the best possible: for $`a = 1` and $`f = 0` a solution is a primitive of $`-F` plus
+an affine function. The gain $`2 - 1/r \ge 1` of $`f` imposes no restriction.
 
-The proof works on a subinterval `(y, z)` of the ball containing `B(x₀, R/2)`, whose endpoints are
-chosen where `u²` is at most its mean square over an end interval of length `R/2`, hence at most
-`2 ‖u‖²_{L²(B(x₀, R))} / R`, so that
-`|u(z) - u(y)| ≤ 3 ‖u‖_{L²(B(x₀, R))} / √R`. On `(y, z)` the first integral
-`a u' + F = k - ∫ f` bounds the increments of `u` by its endpoint values and the data
-(`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq`), and `z - y ≥ R`.
+The proof works on a subinterval $`(y, z)` of the ball containing $`B(x_0, R/2)`, whose endpoints
+are chosen where $`u^2` is at most its mean square over an end interval of length $`R/2`, hence at
+most $`2 \|u\|^2_{L^2(B(x_0, R))} / R`, so that
+$`|u(z) - u(y)| \le 3 \|u\|_{L^2(B(x_0, R))} / \sqrt{R}`. On $`(y, z)` the first integral
+$`a u' + F = k - \int f` bounds the increments of $`u` by its endpoint values and the data
+({name}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq`), and $`z - y \ge R`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.22 (De Giorgi's theorem).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.24 (De Giorgi's theorem with a right-hand side).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Section 8.4
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Section 8.4
   (one-dimensional boundary value problems).
 -/
 
@@ -96,10 +105,10 @@ namespace TauCeti
 
 namespace PDE
 
-/-- **The precise representative on an interval domain.** For `u ∈ W^{1,p}(Ω)` on an open set `Ω`
-of the Euclidean line containing the interval domain `(c₀, c₁)`, the precise representative of `u`
-on `(c₀, c₁)` is the continuous representative of the transfer of `u` to the real interval
-`(c₀, c₁)`, read at the coordinate `x 0`. -/
+/-- *The precise representative on an interval domain.* For $`u \in W^{1,p}(\Omega)` on an open set
+$`\Omega` of the Euclidean line containing the interval domain $`(c_0, c_1)`, the precise
+representative of {lean}`u` on $`(c_0, c_1)` is the continuous representative of the transfer of
+{lean}`u` to the real interval $`(c_0, c_1)`, read at the coordinate {lean}`x 0`. -/
 theorem eqOn_preciseRepresentative_value_intervalDomain {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {c₀ c₁ : ℝ} (hc : c₀ < c₁)
     (hB : intervalDomain c₀ c₁ ≤ Omega) (u : W1p volume Omega p) :
@@ -120,9 +129,9 @@ theorem eqOn_preciseRepresentative_value_intervalDomain {p : ℝ≥0∞} [Fact (
     (W1p.value_ae_eq_intervalRepresentativeL hc v)] with x h1 h2
   rw [← h1, ← (intervalDomainEquivL c₀ c₁ p).symm_apply_apply (W1p.restrictL hB u), h2]
 
-/-- On an interval domain `(y, z)` inside a ball `B(x₀, R)` of the line on which `a` is
-inverse-coercive with constants `λ, Λ`, the entry `a₀₀` read along `(y, z)` lies between `λ` and
-`Λ` almost everywhere. -/
+/-- On an interval domain $`(y, z)` inside a ball $`B(x_0, R)` of the line on which {lean}`a` is
+inverse-coercive with constants $`\lambda, \Lambda`, the entry $`a_{00}` read along $`(y, z)` lies
+between $`\lambda` and $`\Lambda` almost everywhere. -/
 private theorem ae_le_apply_lineEquiv_zero_zero_and_le
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {lam Lam : ℝ}
     {x₀ : EuclideanSpace ℝ (Fin 1)} {R y z : ℝ}
@@ -138,9 +147,10 @@ private theorem ae_le_apply_lineEquiv_zero_zero_and_le
   · simpa [Matrix.mulVec_single] using
       hx₂ (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1)
 
-/-- The transfer of a weak solution of `-(a u')' = 0` on the line, with `a` inverse-coercive with
-constants `λ, Λ` on `B(x₀, R)`, to the real interval `(x₀ 0 - R, x₀ 0 + R)` has the slope bounds of
-`TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`. -/
+/-- The transfer of a weak solution of $`-(a u')' = 0` on the line, with {lean}`a` inverse-coercive
+with constants $`\lambda, \Lambda` on $`B(x_0, R)`, to the real interval
+{lean}`(x₀ 0 - R, x₀ 0 + R)` has the slope bounds of
+{name}`TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`. -/
 private theorem exists_abs_intervalRepresentativeL_restrictL_sub_mem_Icc
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {lam Lam : ℝ}
@@ -171,9 +181,9 @@ private theorem exists_abs_intervalRepresentativeL_restrictL_sub_mem_Icc
   refine ⟨k, fun y hy z hz hyz => ?_⟩
   simpa only [projIcc_of_mem hx.le hy, projIcc_of_mem hx.le hz] using hk ⟨y, hy⟩ ⟨z, hz⟩ hyz
 
-/-- The `L²` norm of `u ∈ H¹(Ω)` on a ball `B(x₀, R) ⊆ Ω` of the Euclidean line is the `L²` norm on
-`[x₀ 0 - R, x₀ 0 + R]` of the continuous representative of the transfer of `u` to the real
-interval. -/
+/-- The $`L^2` norm of $`u \in H^1(\Omega)` on a ball $`B(x_0, R) \subseteq \Omega` of the Euclidean
+line is the $`L^2` norm on {lean}`[x₀ 0 - R, x₀ 0 + R]` of the continuous representative of the
+transfer of {lean}`u` to the real interval. -/
 private theorem setIntegral_ball_value_sq_eq_intervalIntegral
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} (u : W1p volume Omega 2)
     {x₀ : EuclideanSpace ℝ (Fin 1)} {R : ℝ} (hx : x₀ 0 - R < x₀ 0 + R)
@@ -191,17 +201,19 @@ private theorem setIntegral_ball_value_sq_eq_intervalIntegral
       (W1p.value_restrictL_ae hB u)] with t h1 h2 h3
   rw [← h3, ← h2, h1]
 
-/-- **De Giorgi's theorem on the line, with exponent `1`.** Let `u ∈ H¹(Ω)` be a weak solution of
-`-(a u')' = 0` on an open set `Ω` of the Euclidean line, tested against the test functions of `Ω`,
-let `B(x₀, R) ⊆ Ω`, and let the `1 × 1` coefficient `a` be measurable and inverse-coercive with
-constants `λ, Λ` on `B(x₀, R)`, that is `λ ≤ a ≤ Λ` almost everywhere there. Then the precise
-representative of `u` is Lipschitz on `B(x₀, R)` with constant
+/-- *De Giorgi's theorem on the line, with exponent $`1`.* Let $`u \in H^1(\Omega)` be a weak
+solution of $`-(a u')' = 0` on an open set $`\Omega` of the Euclidean line, tested against the test
+functions of $`\Omega`, let $`B(x_0, R) \subseteq \Omega`, and let the $`1 \times 1` coefficient
+{lean}`a` be measurable and inverse-coercive with constants $`\lambda, \Lambda` on $`B(x_0, R)`,
+that is $`\lambda \le a \le \Lambda` almost everywhere there. Then the precise representative of
+{lean}`u` is Lipschitz on $`B(x_0, R)` with constant
 
-`(Λ / λ) √(3 ‖u‖²_{L²(B(x₀, R))} / (2 R³))`,
+$`(\Lambda / \lambda) \sqrt{3 \|u\|^2_{L^2(B(x_0, R))} / (2 R^3)}`,
 
-that is `C R^{-1} R^{-1/2} ‖u‖_{L²(B(x₀, R))}` with `C = √(3/2) Λ / λ`. This is De Giorgi's
-estimate (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`) in
-dimension one with the exponent `α = 1`, on the whole ball. -/
+that is $`C R^{-1} R^{-1/2} \|u\|_{L^2(B(x_0, R))}` with $`C = \sqrt{3/2} \, \Lambda / \lambda`.
+This is De Giorgi's estimate
+({name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`)
+in dimension one with the exponent $`\alpha = 1`, on the whole ball. -/
 theorem lipschitzOnWith_preciseRepresentative_of_isUniformlyEllipticAE
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {lam Lam : ℝ}
@@ -249,8 +261,8 @@ theorem lipschitzOnWith_preciseRepresentative_of_isUniformlyEllipticAE
 
 /-! ### The equation with a right-hand side -/
 
-/-- The transfer of a weak solution of `-(a u')' = f + F'` on the line to a real interval `(y, z)`
-whose interval domain lies in `Ω` solves `-(a₀₀ v')' = f + F₀'` there. -/
+/-- The transfer of a weak solution of $`-(a u')' = f + F'` on the line to a real interval $`(y, z)`
+whose interval domain lies in $`\Omega` solves $`-(a_{00} v')' = f + F_0'` there. -/
 private theorem setIntegral_mul_gradient_mul_deriv_eq_sub_of_divergence
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {f : EuclideanSpace ℝ (Fin 1) → ℝ}
@@ -269,8 +281,8 @@ private theorem setIntegral_mul_gradient_mul_deriv_eq_sub_of_divergence
     ring) φ
   simpa using this
 
-/-- For `c₀ ≤ y < z ≤ c₁`, the continuous representatives of the transfers of `u` to the real
-intervals `(c₀, c₁)` and `(y, z)` agree on `[y, z]`. -/
+/-- For $`c_0 \le y < z \le c_1`, the continuous representatives of the transfers of {lean}`u` to
+the real intervals $`(c_0, c_1)` and $`(y, z)` agree on $`[y, z]`. -/
 theorem intervalRepresentativeL_eq_intervalRepresentativeL_projIcc {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} (u : W1p volume Omega p) {c₀ c₁ y z : ℝ}
     (hc : c₀ < c₁) (hyz : y < z) (hB : intervalDomain c₀ c₁ ≤ Omega)
@@ -297,10 +309,11 @@ theorem intervalRepresentativeL_eq_intervalRepresentativeL_projIcc {p : ℝ≥0�
     (closure_Ioo hyz.ne).ge t.property
   simpa [projIcc_of_mem hyz.le t.property] using this
 
-/-- Inside `(c - R, c + R)`, the continuous representative `ū` of the transfer of `u` to that
-interval takes, on each of the two end intervals of length `R / 2`, a value `ū y` with
-`ū y² ≤ 2 ‖u‖²_{L²(B(x₀, R))} / R`. So `|ū z - ū y| ≤ 3 √(‖u‖²_{L²(B(x₀, R))} / R)` for such
-`y < c - R / 2` and `z > c + R / 2`. -/
+/-- Inside $`(c - R, c + R)`, the continuous representative {forward_lean}`ū` of the transfer of
+{lean}`u` to that interval takes, on each of the two end intervals of length $`R / 2`, a value
+$`\bar{u}(y)` with $`\bar{u}(y)^2 \le 2 \|u\|^2_{L^2(B(x_0, R))} / R`. So
+$`|\bar{u}(z) - \bar{u}(y)| \le 3 \sqrt{\|u\|^2_{L^2(B(x_0, R))} / R}` for such $`y < c - R / 2` and
+$`z > c + R / 2`. -/
 private theorem exists_mem_Ioo_mem_Ioo_abs_sub_le
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} (u : W1p volume Omega 2)
     {x₀ : EuclideanSpace ℝ (Fin 1)} {R : ℝ} (hR : 0 < R) (hx : x₀ 0 - R < x₀ 0 + R)
@@ -346,11 +359,11 @@ private theorem exists_mem_Ioo_mem_Ioo_abs_sub_le
     _ ≤ √2 * √(N / R) + √2 * √(N / R) := add_le_add hgz hgy
     _ ≤ 3 * √(N / R) := by nlinarith
 
-/-- The increment estimate on a subinterval `(y, z)` of a ball `B(x₀, R)` of the line, for a weak
-solution of `-(a u')' = f + F'` with `f ∈ L¹` and `F ∈ Lˢ` on the ball, in terms of the endpoint
-values on `[y, z]` and the norms of the data on the ball: with `β = 1 - 1/s`,
-`|ū t - ū t'| ≤ (Λ / (z - y) (|ū z - ū y| + ((z - y) ‖f‖₁ + (z - y)^β ‖F‖ₛ) / λ) + ‖f‖₁) / λ
-|t - t'| + ‖F‖ₛ / λ |t - t'|^β`. -/
+/-- The increment estimate on a subinterval $`(y, z)` of a ball $`B(x_0, R)` of the line, for a weak
+solution of $`-(a u')' = f + F'` with $`f \in L^1` and $`F \in L^s` on the ball, in terms of the
+endpoint values on $`[y, z]` and the norms of the data on the ball: with $`\beta = 1 - 1/s`,
+$`|\bar{u}(t) - \bar{u}(t')| \le (\Lambda / (z - y) \, (|\bar{u}(z) - \bar{u}(y)| + ((z - y) \|f\|_1 + (z - y)^\beta \|F\|_s) / \lambda) + \|f\|_1) / \lambda \, |t - t'| + \|F\|_s / \lambda \, |t - t'|^\beta`.
+-/
 private theorem abs_intervalRepresentativeL_sub_le_of_divergence
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {f : EuclideanSpace ℝ (Fin 1) → ℝ}
@@ -413,9 +426,9 @@ private theorem abs_intervalRepresentativeL_sub_le_of_divergence
   gcongr
   exact hF1.trans (by gcongr)
 
-/-- The arithmetic of the Hölder constant: the increment bound on `[y, z]`, with `R ≤ z - y`,
-`|ū z - ū y| ≤ 3 n₀` and `|t - t'| = ρ ≤ R`, is at most
-`(3 Λ / λ + 2) R^{-β} (n₀ + (R A + R^β S) / λ) ρ^β`. -/
+/-- The arithmetic of the Hölder constant: the increment bound on $`[y, z]`, with $`R \le z - y`,
+$`|\bar{u}(z) - \bar{u}(y)| \le 3 n_0` and $`|t - t'| = \rho \le R`, is at most
+$`(3 \Lambda / \lambda + 2) R^{-\beta} (n_0 + (R A + R^\beta S) / \lambda) \rho^\beta`. -/
 private theorem div_mul_add_div_mul_rpow_le {lam Lam R d δ n₀ A S β ρ : ℝ}
     (hlam : 0 < lam) (hLam : 0 ≤ Lam) (hR : 0 < R) (hRd : R ≤ d) (hβ1 : β ≤ 1)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 3 * n₀) (hA : 0 ≤ A) (hS : 0 ≤ S) (hρ0 : 0 ≤ ρ) (hρ : ρ ≤ R) :
@@ -468,21 +481,23 @@ private theorem div_mul_add_div_mul_rpow_le {lam Lam R d δ n₀ A S β ρ : ℝ
         gcongr
     _ = _ := by field_simp; ring
 
-/-- **De Giorgi's theorem on the line with a right-hand side `f + F'`, `f ∈ L¹`, `F ∈ Lˢ`.** Let
-`u ∈ H¹(Ω)` be a weak solution of `-(a u')' = f + F'` on an open set `Ω` of the Euclidean line,
-tested against the test functions of `Ω`: `a(u, φ) = ∫_Ω f φ - ∫_Ω ⟪F, ∇φ⟫`. Let
-`B(x₀, R) ⊆ Ω`, let the `1 × 1` coefficient `a` be measurable and inverse-coercive with constants
-`λ, Λ` on `B(x₀, R)`, that is `λ ≤ a ≤ Λ` almost everywhere there, and let `f ∈ L¹(B(x₀, R))` and
-`F ∈ Lˢ(B(x₀, R))` with `1 ≤ s ≤ ∞`. Then, with `β = 1 - 1/s`, the precise representative of `u`
-is `β`-Hölder on `B(x₀, R/2)` with constant
+/-- *De Giorgi's theorem on the line with a right-hand side $`f + F'`, $`f \in L^1`, $`F \in L^s`.*
+Let $`u \in H^1(\Omega)` be a weak solution of $`-(a u')' = f + F'` on an open set $`\Omega` of the
+Euclidean line, tested against the test functions of $`\Omega`:
+$`a(u, \varphi) = \int_\Omega f \varphi - \int_\Omega \langle F, \nabla\varphi \rangle`. Let
+$`B(x_0, R) \subseteq \Omega`, let the $`1 \times 1` coefficient {lean}`a` be measurable and
+inverse-coercive with constants $`\lambda, \Lambda` on $`B(x_0, R)`, that is
+$`\lambda \le a \le \Lambda` almost everywhere there, and let $`f \in L^1(B(x_0, R))` and
+$`F \in L^s(B(x_0, R))` with $`1 \le s \le \infty`. Then, with $`\beta = 1 - 1/s`, the precise
+representative of {lean}`u` is $`\beta`-Hölder on $`B(x_0, R/2)` with constant
 
-`(3 Λ / λ + 2) R^{-β} (√(‖u‖²_{L²(B(x₀, R))} / R) + (R ‖f‖_{L¹} + R^β ‖F‖_{Lˢ}) / λ)`,
+$`(3 \Lambda / \lambda + 2) R^{-\beta} (\sqrt{\|u\|^2_{L^2(B(x_0, R))} / R} + (R \|f\|_{L^1} + R^\beta \|F\|_{L^s}) / \lambda)`,
 
-the norms of `f` and `F` being taken on `B(x₀, R)`. This is De Giorgi's estimate with a right-hand
-side (Gilbarg–Trudinger, Theorem 8.24) in dimension one, for every datum `f ∈ Lʳ`, `r ≥ 1`, which
-lies in `L¹` on the ball, and `F ∈ Lˢ`, `s > 1`, with the exponent `1 - 1/s`, the Morrey gain of
-`F`. At `s = ∞` the representative is Lipschitz, and at `s = 1` the estimate bounds its
-oscillation. -/
+the norms of {lean}`f` and {lean}`F` being taken on $`B(x_0, R)`. This is De Giorgi's estimate with
+a right-hand side (Gilbarg–Trudinger, Theorem 8.24) in dimension one, for every datum $`f \in L^r`,
+$`r \ge 1`, which lies in $`L^1` on the ball, and $`F \in L^s`, $`s > 1`, with the exponent
+$`1 - 1/s`, the Morrey gain of {lean}`F`. At $`s = \infty` the representative is Lipschitz, and at
+$`s = 1` the estimate bounds its oscillation. -/
 theorem holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {f : EuclideanSpace ℝ (Fin 1) → ℝ}

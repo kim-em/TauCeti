@@ -12,59 +12,68 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Basic.ENNReal.Real
 import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Euclidean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power decay of the superlevel sets of a supersolution
 
-Let `u ≥ 0` be a `C²` supersolution of a non-divergence-form equation
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` with a uniformly elliptic coefficient matrix, `λ ≤ Λ ≤ κ λ`, on a ball
-`B(c, R) ⊆ ℝⁿ`, `n ≥ 1`, centred at the centre `c` of a dyadic cube `Q₀` of side `ℓ` and with
-`R ≥ 4 ℓ √n`. If `u ≤ 1` somewhere in `B(c, 2 ℓ √n)` and the right-hand side is small,
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`, then the superlevel sets of `u` in `Q₀` decay geometrically,
+Let $`u \ge 0` be a $`C^2` supersolution of a non-divergence-form equation
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` with a uniformly elliptic coefficient matrix,
+$`\lambda \le \Lambda \le \kappa \lambda`, on a ball $`B(c, R) \subseteq \mathbb{R}^n`, $`n \ge 1`,
+centred at the centre $`c` of a dyadic cube $`Q_0` of side $`\mathcal{l}` and with
+$`R \ge 4 \mathcal{l} \sqrt{n}`. If $`u \le 1` somewhere in $`B(c, 2 \mathcal{l} \sqrt{n})` and the
+right-hand side is small, $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`, then the superlevel
+sets of $`u` in $`Q_0` decay geometrically,
 
-`|{u ≥ Mʲ⁺¹} ∩ Q₀| ≤ δʲ⁺¹ |Q₀|`
+$`|\{u \ge M^{j+1}\} \cap Q_0| \le \delta^{j+1} |Q_0|`
 
-(`TauCeti.PDE.exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul`), and so as a power of the
-level,
+({forward}`TauCeti.PDE.exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul`), and so as a power
+of the level,
 
-`|{u ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|` for every `t > 0`
+$`|\{u \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|` for every $`t > 0`
 
-(`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`). The constants `M > 1`,
-`0 < δ < 1`, `C`, `ε > 0` and `ε₀ > 0` depend only on the dimension and on `κ`. This is the `L^ε`
-estimate of Krylov and Safonov: it says that a nonnegative supersolution which is at most `1`
-somewhere is in weak `L^ε` on `Q₀`, with a bound independent of the solution, and it is the step
-from the measure estimate to the weak Harnack inequality.
+({forward}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`). The constants
+$`M > 1`, $`0 < \delta < 1`, $`C`, $`\varepsilon > 0` and $`\varepsilon_0 > 0` depend only on the
+dimension and on $`\kappa`. This is the $`L^{\varepsilon}` estimate of Krylov and Safonov: it says
+that a nonnegative supersolution which is at most $`1` somewhere is in weak $`L^{\varepsilon}` on
+$`Q_0`, with a bound independent of the solution, and it is the step from the measure estimate to
+the weak Harnack inequality.
 
 ## The argument
 
-The basic measure estimate (`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`),
-applied on the ball of radius `4 ℓ √n` about the centre of a dyadic cube `Q` of side `ℓ` to the
-rescaled function `u / s`, says: if `u ≤ s` somewhere within distance `2 ℓ √n` of the centre of
-`Q`, then `u < M s` on a fixed fraction of the ball of radius `ℓ / 2` inside `Q`, so that
-`|{u ≥ M s} ∩ Q| ≤ δ |Q|`. Every point of the parent of `Q` lies within distance `2 ℓ √n` of the
-centre of `Q`. So if a dyadic subcube `Q` of `Q₀` meets `{u ≥ Mʲ⁺²}` in more than a `δ` fraction
-of its volume, then `u > Mʲ⁺¹` on all of its parent. This is the hypothesis of the Krylov–Safonov
-covering lemma for the sets `Aⱼ = {u ≥ Mʲ⁺¹} ∩ Q₀`, and its iteration
-(`TauCeti.volume_le_pow_mul_volume_dyadicCube`) gives the geometric decay. The rescaling by `s ≥ 1`
-only makes the right-hand side smaller, so the smallness of `f` is needed at the scale of `Q₀` only.
+The basic measure estimate
+({name}`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`), applied on the ball of
+radius $`4 \mathcal{l} \sqrt{n}` about the centre of a dyadic cube $`Q` of side $`\mathcal{l}` to
+the rescaled function $`u / s`, says: if $`u \le s` somewhere within distance
+$`2 \mathcal{l} \sqrt{n}` of the centre of $`Q`, then $`u < M s` on a fixed fraction of the ball of
+radius $`\mathcal{l} / 2` inside $`Q`, so that $`|\{u \ge M s\} \cap Q| \le \delta |Q|`. Every point
+of the parent of $`Q` lies within distance $`2 \mathcal{l} \sqrt{n}` of the centre of $`Q`. So if a
+dyadic subcube $`Q` of $`Q_0` meets $`\{u \ge M^{j+2}\}` in more than a $`\delta` fraction of its
+volume, then $`u > M^{j+1}` on all of its parent. This is the hypothesis of the Krylov–Safonov
+covering lemma for the sets $`A_j = \{u \ge M^{j+1}\} \cap Q_0`, and its iteration
+({name}`TauCeti.volume_le_pow_mul_volume_dyadicCube`) gives the geometric decay. The rescaling by
+$`s \ge 1` only makes the right-hand side smaller, so the smallness of $`f` is needed at the scale
+of $`Q_0` only.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul`: geometric decay of the
-  superlevel sets `{u ≥ Mʲ⁺¹}` in a dyadic cube.
-* `TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`: the power decay
-  `|{u ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|`.
-* `TauCeti.PDE.exists_volume_setOf_le_comp_add_inter_dyadicCube_le_rpow_mul`: the same power
-  decay for a cube translated to be centred at an arbitrary point.
+* {forward}`TauCeti.PDE.exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul`: geometric decay of
+  the superlevel sets $`\{u \ge M^{j+1}\}` in a dyadic cube.
+* {forward}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`: the power decay
+  $`|\{u \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|`.
+* {forward}`TauCeti.PDE.exists_volume_setOf_le_comp_add_inter_dyadicCube_le_rpow_mul`: the same
+  power decay for a cube translated to be centred at an arbitrary point.
 
 ## References
 
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Lemma 4.6.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Lemma 4.6.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7.
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -80,11 +89,12 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
-/-- **The measure estimate on a dyadic cube.** There are constants `M > 1`, `0 < δ < 1` and
-`ε₀ > 0`, depending only on the dimension and on `κ`, with the following property. Let `Q` be a
-dyadic cube of side `ℓ` with centre `c`, let `u ≥ 0` be a `C²` supersolution on a ball
-`B(c₀, R₀) ⊇ B(c, 4 ℓ √n)` with `R₀ ‖f⁺‖_{Lⁿ} ≤ ε₀ λ`, and let `s ≥ 1`. If `u ≤ s` somewhere in
-`B(c, 2 ℓ √n)`, then `|{u ≥ M s} ∩ Q| ≤ δ |Q|`. -/
+/-- *The measure estimate on a dyadic cube.* There are constants $`M > 1`, $`0 < \delta < 1` and
+$`\varepsilon_0 > 0`, depending only on the dimension and on {lean}`κ`, with the following property.
+Let $`Q` be a dyadic cube of side $`\mathcal{l}` with centre $`c`, let $`u \ge 0` be a $`C^2`
+supersolution on a ball $`B(c_0, R_0) \supseteq B(c, 4 \mathcal{l} \sqrt{n})` with
+$`R_0 \|f^+\|_{L^n} \le \varepsilon_0 \lambda`, and let $`s \ge 1`. If $`u \le s` somewhere in
+$`B(c, 2 \mathcal{l} \sqrt{n})`, then $`|\{u \ge M s\} \cap Q| \le \delta |Q|`. -/
 private theorem exists_volume_setOf_mul_le_inter_dyadicCube_le {κ : ℝ} (hκ : 0 < κ) :
     ∃ M δ ε₀ : ℝ, 1 < M ∧ 0 < δ ∧ δ < 1 ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam s R₀ : ℝ⦄ ⦃k : ℤ⦄ ⦃m : ι → ℤ⦄ ⦃c₀ : EuclideanSpace ℝ ι⦄
@@ -184,14 +194,17 @@ private theorem exists_volume_setOf_mul_le_inter_dyadicCube_le {κ : ℝ} (hκ :
   rw [volume_dyadicCube] at hXY ⊢
   exact le_ofReal_inv_add_mul_of_add_le (by positivity) hω.le hY hXY
 
-/-- **Geometric decay of the superlevel sets of a supersolution** (Caffarelli–Cabré, Lemma 4.6,
-for classical supersolutions of linear equations). Let `κ > 0`. There are constants `M > 1`,
-`0 < δ < 1` and `ε₀ > 0`, depending only on the dimension and on `κ`, with the following
-property. Let `Q₀` be a dyadic cube of level `k`, so of side `2ᵏ`, with centre `c`, and let
-`R ≥ 4 · 2ᵏ √n`. Let the coefficient matrix `a` be uniformly elliptic on `B(c, R)` with constants
-`λ ≤ Λ ≤ κ λ`, and let `u` be continuous and nonnegative on `closedBall c R` and `C²` in
-`B(c, R)`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` in `B(c, R)` and `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `u ≤ 1`
-somewhere in `B(c, 2 · 2ᵏ √n)`, then `|{u ≥ Mʲ⁺¹} ∩ Q₀| ≤ δʲ⁺¹ |Q₀|` for every `j`. -/
+/-- *Geometric decay of the superlevel sets of a supersolution* (Caffarelli–Cabré, Lemma 4.6, for
+classical supersolutions of linear equations). Let $`\kappa > 0`. There are constants $`M > 1`,
+$`0 < \delta < 1` and $`\varepsilon_0 > 0`, depending only on the dimension and on {lean}`κ`, with
+the following property. Let $`Q_0` be a dyadic cube of level $`k`, so of side $`2^k`, with centre
+$`c`, and let $`R \ge 4 \cdot 2^k \sqrt{n}`. Let the coefficient matrix $`a` be uniformly elliptic
+on $`B(c, R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be continuous
+and nonnegative on $`\operatorname{closedBall}(c, R)` and $`C^2` in $`B(c, R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` in $`B(c, R)` and
+$`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`. If $`u \le 1` somewhere in
+$`B(c, 2 \cdot 2^k \sqrt{n})`, then $`|\{u \ge M^{j+1}\} \cap Q_0| \le \delta^{j+1} |Q_0|` for every
+$`j`. -/
 theorem exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul {κ : ℝ} (hκ : 0 < κ) :
     ∃ M δ ε₀ : ℝ, 1 < M ∧ 0 < δ ∧ δ < 1 ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃k : ℤ⦄ ⦃m : ι → ℤ⦄ ⦃c : EuclideanSpace ℝ ι⦄
@@ -275,14 +288,18 @@ theorem exists_volume_setOf_pow_le_inter_dyadicCube_le_pow_mul {κ : ℝ} (hκ :
       (measurableSet_dyadicCube k₀ m₀).nullMeasurableSet, ENNReal.ofReal_pow hδ0.le]
   exact hdecay
 
-/-- **Power decay of the superlevel sets of a supersolution**, the `L^ε` estimate of Krylov and
-Safonov (Caffarelli–Cabré, Lemma 4.6, for classical supersolutions of linear equations). Let
-`κ > 0`. There are constants `C > 0`, `ε > 0` and `ε₀ > 0`, depending only on the dimension and on
-`κ`, with the following property. Let `Q₀` be a dyadic cube of level `k` with centre `c`, and let
-`R ≥ 4 · 2ᵏ √n`. Let the coefficient matrix `a` be uniformly elliptic on `B(c, R)` with constants
-`λ ≤ Λ ≤ κ λ`, and let `u` be continuous and nonnegative on `closedBall c R` and `C²` in
-`B(c, R)`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` in `B(c, R)` and `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `u ≤ 1`
-somewhere in `B(c, 2 · 2ᵏ √n)`, then `|{u ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|` for every `t > 0`. -/
+/-- *Power decay of the superlevel sets of a supersolution*, the $`L^{\varepsilon}` estimate of
+Krylov and Safonov (Caffarelli–Cabré, Lemma 4.6, for classical supersolutions of linear equations).
+Let $`\kappa > 0`. There are constants $`C > 0`, $`\varepsilon > 0` and $`\varepsilon_0 > 0`,
+depending only on the dimension and on {lean}`κ`, with the following property. Let $`Q_0` be a
+dyadic cube of level $`k` with centre $`c`, and let $`R \ge 4 \cdot 2^k \sqrt{n}`. Let the
+coefficient matrix $`a` be uniformly elliptic on $`B(c, R)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be continuous and nonnegative on
+$`\operatorname{closedBall}(c, R)` and $`C^2` in $`B(c, R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` in $`B(c, R)` and
+$`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`. If $`u \le 1` somewhere in
+$`B(c, 2 \cdot 2^k \sqrt{n})`, then $`|\{u \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|` for every
+$`t > 0`. -/
 theorem exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul {κ : ℝ} (hκ : 0 < κ) :
     ∃ C ε ε₀ : ℝ, 0 < C ∧ 0 < ε ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃k : ℤ⦄ ⦃m : ι → ℤ⦄ ⦃c : EuclideanSpace ℝ ι⦄
@@ -341,10 +358,10 @@ theorem exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul {κ : ℝ} (hκ : 0 
         hMt.trans hx))).trans (H hc hR ha hLam hcont hu hnonneg hsuper hf hx j)
   exact hvol.trans (by gcongr)
 
-/-- **The power decay about an arbitrary centre.** The power decay
-`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`, stated for dyadic cubes about
-their own centres, transported by the translation `x ↦ x + d` that takes the centre
-`c₀ = (2ᵏ / 2, …, 2ᵏ / 2)` of `dyadicCube k 0` to an arbitrary point `c`. -/
+/-- *The power decay about an arbitrary centre.* The power decay
+{name}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`, stated for dyadic cubes
+about their own centres, transported by the translation $`x \mapsto x + d` that takes the centre
+$`c_0 = (2^k / 2, \ldots, 2^k / 2)` of {forward_lean}`dyadicCube k 0` to an arbitrary point $`c`. -/
 theorem exists_volume_setOf_le_comp_add_inter_dyadicCube_le_rpow_mul {κ : ℝ}
     (hκ : 0 < κ) :
     ∃ C ε ε₀ : ℝ, 0 < C ∧ 0 < ε ∧ 0 < ε₀ ∧

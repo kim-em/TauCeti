@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Backward
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating the backward parabolic operator by a spatial weight
 
-Let `w = exp ∘ ℓ` be a positive time-independent weight on `ℝⁿ = EuclideanSpace ℝ ι`. The
-backward operator `P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u`
-(`TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL`) conjugates by `w` in the
-same way as the forward operator
-(`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`):
-`P_back (w v) = w P_back,w v`, with the same conjugated coefficients `b_w`, `c_w`, because `w`
-does not depend on time.
+Let $`w = \exp \circ \mathcal{l}` be a positive time-independent weight on
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`. The backward operator
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL`) conjugates by $`w` in
+the same way as the forward operator
+({name}`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`):
+$`P_{\mathrm{back}}(w v) = w \, P_{\mathrm{back},w} v`, with the same conjugated coefficients
+$`b_w`, $`c_w`, because $`w` does not depend on time.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanBackwardParabolicOperatorL_eq`: the
+* {forward}`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanBackwardParabolicOperatorL_eq`: the
   conjugation identity for the backward operator.
-* `TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL_weightedCoeff_eq_iff`:
-  `P_back,w v = g` exactly when `w v` is a classical solution of `P_back u = w g`.
-* `euclideanBackwardParabolicOperatorL_prod_spatialTraceL_weightedCoeff_eq_iff` (in the same
-  namespace): the same with the terminal datum, so that the terminal-data map of the conjugated
-  operator solves the weighted terminal-value problem.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL_weightedCoeff_eq_iff`:
+  $`P_{\mathrm{back},w} v = g` exactly when $`w v` is a classical solution of
+  $`P_{\mathrm{back}} u = w g`.
+* {forward (full := TauCeti.ParabolicC2HolderSpace.euclideanBackwardParabolicOperatorL_prod_spatialTraceL_weightedCoeff_eq_iff)}`euclideanBackwardParabolicOperatorL_prod_spatialTraceL_weightedCoeff_eq_iff`
+  (in the same namespace): the same with the terminal datum, so that the terminal-data map of the
+  conjugated operator solves the weighted terminal-value problem.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2 (the substitution
-  `u = w v` by a positive weight).
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2 (the substitution
+  $`u = w v` by a positive weight).
 -/
 
 public section
@@ -52,10 +57,11 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 include hα
 
-/-- **Conjugation of the backward operator by a spatial weight.** Under the hypotheses of the
-forward conjugation identity `exp_mul_euclideanParabolicOperatorL_eq`, the backward operator
-`P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u` applied to `u = exp ℓ * v` is `exp ℓ` times the
-backward operator with the conjugated coefficients `aⁱʲ`, `b_wⁱ`, `c_w` applied to `v`. -/
+/-- *Conjugation of the backward operator by a spatial weight.* Under the hypotheses of the forward
+conjugation identity {name}`exp_mul_euclideanParabolicOperatorL_eq`, the backward operator
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
+applied to $`u = \exp \mathcal{l} \cdot v` is $`\exp \mathcal{l}` times the backward operator with
+the conjugated coefficients $`a^{ij}`, $`b_w^i`, $`c_w` applied to {lean}`v`. -/
 theorem exp_mul_euclideanBackwardParabolicOperatorL_eq (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -81,10 +87,11 @@ theorem exp_mul_euclideanBackwardParabolicOperatorL_eq (hℓ : ContDiff ℝ 2 �
   rw [euclideanBackwardParabolicOperatorL_apply]
   linear_combination (-2) * htime - hfwd
 
-/-- **Weighted solutions of the backward equation.** For `u = exp ℓ * v` with
-`v ∈ C_b^{2+α,1+α/2}`, `v` solves the conjugated backward equation `P_back,w v = g` if and only if
-`u` is a classical solution of `P_back u = exp ℓ * g`, with the time derivative of `u` taken
-within the closed time interval: forcing terms transform by division by the weight. -/
+/-- *Weighted solutions of the backward equation.* For $`u = \exp \mathcal{l} \cdot v` with
+$`v \in C_b^{2+\alpha,1+\alpha/2}`, {lean}`v` solves the conjugated backward equation
+$`P_{\mathrm{back},w} v = g` if and only if {lean}`u` is a classical solution of
+$`P_{\mathrm{back}} u = \exp \ell \cdot g`, with the time derivative of {lean}`u` taken within the
+closed time interval: forcing terms transform by division by the weight. -/
 theorem euclideanBackwardParabolicOperatorL_weightedCoeff_eq_iff (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -109,11 +116,13 @@ theorem euclideanBackwardParabolicOperatorL_weightedCoeff_eq_iff (hℓ : ContDif
     rw [← exp_mul_euclideanBackwardParabolicOperatorL_eq hα hℓ hdℓ hd2ℓ v hu] at hp
     exact mul_left_cancel₀ (exp_pos _).ne' hp
 
-/-- **The weighted terminal-value problem.** For `u = exp ℓ * v` with `v ∈ C_b^{2+α,1+α/2}` on
-`ℝⁿ × [t₀, t₁]`, `f ∈ C_b^{α,α/2}` and `g ∈ C_b^{2,α}`, the terminal-data map
-`v ↦ (P_back,w v, v(·, t₁))` of the conjugated backward operator sends `v` to `(f, g)` if and only
-if `u` is a classical solution of the terminal-value problem `P_back u = exp ℓ * f`,
-`u(·, t₁) = exp ℓ * g`: forcing terms and terminal data transform by division by the weight. -/
+/-- *The weighted terminal-value problem.* For $`u = \exp \mathcal{l} \cdot v` with
+$`v \in C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]`,
+$`f \in C_b^{\alpha,\alpha/2}` and $`g \in C_b^{2,\alpha}`, the terminal-data map
+$`v \mapsto (P_{\mathrm{back},w} v, v(\cdot, t_1))` of the conjugated backward operator sends
+{lean}`v` to $`(f, g)` if and only if {lean}`u` is a classical solution of the terminal-value
+problem $`P_{\mathrm{back}} u = \exp \ell \cdot f`, $`u(\cdot, t_1) = \exp \mathcal{l} \cdot g`:
+forcing terms and terminal data transform by division by the weight. -/
 theorem euclideanBackwardParabolicOperatorL_prod_spatialTraceL_weightedCoeff_eq_iff
     (hℓ : ContDiff ℝ 2 ℓ) (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)

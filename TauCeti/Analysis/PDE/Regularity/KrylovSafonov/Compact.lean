@@ -8,52 +8,61 @@ module
 public import TauCeti.Analysis.PDE.Regularity.KrylovSafonov.Sobolev
 import TauCeti.Analysis.Sobolev.Wkp.InteriorMorrey
 import TauCeti.Topology.Compactness.LocalComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krylov–Safonov Harnack inequality on compact sets
 
 The Harnack inequality of Krylov and Safonov for strong solutions
-(`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`)
-is stated on concentric balls: a nonnegative strong solution `u` of `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` on
-`B(x₀, 2 r)`, with uniformly elliptic coefficients of ellipticity ratio at most `κ`, satisfies
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for `x, y ∈ B(x₀, r)`, where `ū` is the precise
-representative of `u` and `C` depends only on the dimension `n` and on `κ`. This file proves the
-form on compact subsets of a connected domain.
+({name}`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`)
+is stated on concentric balls: a nonnegative strong solution $`u` of
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` on $`B(x_0, 2 r)`, with uniformly
+elliptic coefficients of ellipticity ratio at most $`\kappa`, satisfies
+$`\bar{u}(x) \le C \left(\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda\right)` for
+$`x, y \in B(x_0, r)`, where {forward_lean}`ū` is the precise representative of $`u` and $`C`
+depends only on the dimension $`n` and on $`\kappa`. This file proves the form on compact subsets of
+a connected domain.
 
-Let `Ω ⊆ ℝⁿ` be open and preconnected and `K ⊆ Ω` compact. There is `C > 0`, depending only on
-`K`, `Ω`, `n` and `κ`, with the following property. Let `a` be uniformly elliptic on `Ω` with
-constants `λ ≤ Λ ≤ κ λ`, let `f ∈ Lⁿ(Ω)`, and let `u ∈ W^{2,n}_loc(Ω)` be nonnegative almost
-everywhere in `Ω` with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `Ω`. Then
+Let $`\Omega \subseteq \mathbb{R}^n` be open and preconnected and $`K \subseteq \Omega` compact.
+There is $`C > 0`, depending only on $`K`, $`\Omega`, $`n` and $`\kappa`, with the following
+property. Let $`a` be uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, let $`f \in L^n(\Omega)`, and let
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega)` be nonnegative almost everywhere in $`\Omega` with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`\Omega`. Then
 
-`ū(x) ≤ C (ū(y) + ‖f‖_{Lⁿ(Ω)} / λ)` for all `x, y ∈ K`
+$`\bar{u}(x) \le C \left(\bar{u}(y) + \|f\|_{L^n(\Omega)} / \lambda\right)` for all $`x, y \in K`
 
-(`IsCompact.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`).
-In particular `sup_K ū ≤ C (inf_K ū + ‖f‖_{Lⁿ(Ω)} / λ)`. The same holds for strong solutions of
-the equation `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`, and for `u ∈ W^{2,n}(Ω)`. The coefficients need no regularity,
-not even measurability, and need not be symmetric.
+({forward}`IsCompact.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`).
+In particular $`\sup_K \bar{u} \le C \left(\inf_K \bar{u} + \|f\|_{L^n(\Omega)} / \lambda\right)`.
+The same holds for strong solutions of the equation
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f`, and for $`u \in W^{2,n}(\Omega)`. The coefficients
+need no regularity, not even measurability, and need not be symmetric.
 
-Connectedness is needed: on the union of two disjoint balls, the function equal to `1` on one
-and to `0` on the other solves `Δu = 0`, but no inequality `1 ≤ C · 0` holds. Since `C` depends on
-`K` and `Ω`, the inequality is not scale invariant: the radius of the balls used to cover `K`
-enters `C`.
+Connectedness is needed: on the union of two disjoint balls, the function equal to $`1` on one and
+to $`0` on the other solves $`\Delta u = 0`, but no inequality $`1 \le C \cdot 0` holds. Since $`C`
+depends on $`K` and $`\Omega`, the inequality is not scale invariant: the radius of the balls used
+to cover $`K` enters $`C`.
 
 ## The argument
 
-Every `z ∈ Ω` is the centre of a ball `B(z, 2 r) ⊆ Ω` with `r ≤ 1`. On `B(z, r)` the ball form
-bounds `ū(x) ≤ C₀ (ū(y) + F)` with `F = ‖f‖_{Lⁿ(Ω)} / λ`, since `r ≤ 1` and the `Lⁿ` norm on the
-ball is at most the one on `Ω`. As `ū ≥ 0` on `Ω`, the shifted function `w = ū + F` then satisfies
-the multiplicative comparisons `w(x) ≤ (C₀ + 1) w(y)` on `B(z, r)`, with a constant uniform over
-all admissible data. The covering argument of the harmonic Harnack inequality on compact sets
-(`IsPreconnected.exists_eventually_forall_le_mul_of_locally`) propagates them across the
-preconnected `Ω` to a comparison with a base point that is uniform over `K`.
+Every $`z \in \Omega` is the centre of a ball $`B(z, 2 r) \subseteq \Omega` with $`r \le 1`. On
+$`B(z, r)` the ball form bounds $`\bar{u}(x) \le C_0 \left(\bar{u}(y) + F\right)` with
+$`F = \|f\|_{L^n(\Omega)} / \lambda`, since $`r \le 1` and the $`L^n` norm on the ball is at most
+the one on $`\Omega`. As {forward_lean}`ū ≥ 0` on $`\Omega`, the shifted function $`w = \bar{u} + F`
+then satisfies the multiplicative comparisons $`w(x) \le (C_0 + 1) w(y)` on $`B(z, r)`, with a
+constant uniform over all admissible data. The covering argument of the harmonic Harnack inequality
+on compact sets ({name}`IsPreconnected.exists_eventually_forall_le_mul_of_locally`) propagates them
+across the preconnected $`\Omega` to a comparison with a base point that is uniform over $`K`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Corollary 9.25 (the Harnack inequality of Krylov and Safonov on balls) and the proof of
   Theorem 2.5 (the covering argument on compact sets).
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -67,8 +76,10 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))]
 
-/-- The data of the Harnack inequality for a local strong solution `u ∈ W^{2,n}_loc(Ω)` of
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` in `Ω`, with ellipticity constants `λ ≤ Λ ≤ κ λ`, and its hypotheses. -/
+/-- The data of the Harnack inequality for a local strong solution
+$`u \in W^{2,n}_{\mathrm{loc}}(\Omega)` of
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` in {lean}`Ω`, with ellipticity
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and its hypotheses. -/
 private structure HarnackDatum (Ω : Set (EuclideanSpace ℝ ι)) (κ : ℝ) where
   lam : ℝ
   Lam : ℝ
@@ -85,22 +96,23 @@ private structure HarnackDatum (Ω : Set (EuclideanSpace ℝ ι)) (κ : ℝ) whe
   nonneg : ∀ᵐ x ∂volume.restrict Ω, 0 ≤ u x
   memLp : MemLp f (Fintype.card ι) (volume.restrict Ω)
 
-/-- The precise representative of the solution of a Harnack datum is nonnegative on `Ω`. -/
+/-- The precise representative of the solution of a Harnack datum is nonnegative on {lean}`Ω`. -/
 private theorem HarnackDatum.preciseRepresentative_nonneg {Ω : Opens (EuclideanSpace ℝ ι)}
     {κ : ℝ} (d : HarnackDatum (Ω : Set (EuclideanSpace ℝ ι)) κ) {z : EuclideanSpace ℝ ι}
     (hz : z ∈ Ω) : 0 ≤ preciseRepresentative volume d.u z :=
   Wkp.le_preciseRepresentative_of_wkpLoc (finrank_euclideanSpace_lt_two_mul_card (ι := ι)) Ω.isOpen
     (fun K hK hKc ↦ (d.wkpLoc K hK hKc).imp fun _ ⟨v, hKV, hvu, _⟩ ↦ ⟨v, hKV, hvu⟩) d.nonneg hz
 
-/-- The arithmetic of the shift by `F`: from `a ≤ C (b + G)` with `G ≤ F` and `b ≥ 0` follows
-`a + F ≤ (C + 1) (b + F)`. -/
+/-- The arithmetic of the shift by {lean}`F`: from $`a \le C (b + G)` with $`G \le F` and $`b \ge 0`
+follows $`a + F \le (C + 1) (b + F)`. -/
 private theorem add_le_add_one_mul_add_of_le_mul_add {a b C F G : ℝ} (hC : 0 < C) (hb : 0 ≤ b)
     (hGF : G ≤ F) (h : a ≤ C * (b + G)) : a + F ≤ (C + 1) * (b + F) := by
   nlinarith [mul_le_mul_of_nonneg_left hGF hC.le]
 
-/-- The local step of the Harnack inequality on compact sets: on a ball `B(z, r)` with
-`B(z, 2 r) ⊆ Ω` and `r ≤ 1`, the ball form of the Krylov–Safonov Harnack inequality with constant
-`C₀` gives `ū(y) + F ≤ (C₀ + 1) (ū(x) + F)` for `F = ‖f‖_{Lⁿ(Ω)} / λ`. -/
+/-- The local step of the Harnack inequality on compact sets: on a ball $`B(z, r)` with
+$`B(z, 2 r) \subseteq \Omega` and $`r \le 1`, the ball form of the Krylov–Safonov Harnack inequality
+with constant {lean}`C₀` gives $`\bar{u}(y) + F \le (C_0 + 1) \left(\bar{u}(x) + F\right)` for
+$`F = \|f\|_{L^n(\Omega)} / \lambda`. -/
 private theorem HarnackDatum.add_le_add_one_mul_add {Ω : Opens (EuclideanSpace ℝ ι)}
     {κ C₀ r : ℝ} {z : EuclideanSpace ℝ ι} (hC₀ : 0 < C₀)
     (H : ∀ ⦃lam Lam r : ℝ⦄ ⦃x₀ : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -161,17 +173,21 @@ open TauCeti TauCeti.PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))]
 
-/-- **The Harnack inequality of Krylov and Safonov on compact sets, for local strong solutions**
+/-- *The Harnack inequality of Krylov and Safonov on compact sets, for local strong solutions*
 (Gilbarg–Trudinger, Corollary 9.25, with the covering argument of the proof of Theorem 2.5). Let
-`K` be a compact subset of a preconnected open set `Ω ⊆ ℝⁿ`, `n ≥ 1`. For every `κ` there is
-`C > 0`, depending only on `K`, `Ω`, `n` and `κ`, with the following property. Let `a` be
-uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ κ λ`, let `f ∈ Lⁿ(Ω)`, and let
-`u ∈ W^{2,n}_loc(Ω)` be nonnegative almost everywhere in `Ω`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost
-everywhere in `Ω` for the weak Hessian: every compact `L ⊆ Ω` lies in an open set `V` carrying
-some `v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V` and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv| ≤ f` almost
-everywhere on `V ∩ Ω`. Then the precise representative `ū` of `u` satisfies, for all `x, y ∈ K`,
+{lean}`K` be a compact subset of a preconnected open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`. For every {lean}`κ` there is $`C > 0`, depending only on {lean}`K`, {lean}`Ω`, $`n` and
+{lean}`κ`, with the following property. Let {name (full := TauCeti.PDE.HarnackDatum.a)}`a` be
+uniformly elliptic on {lean}`Ω` with constants $`\lambda \le \Lambda \le \kappa \lambda`, let
+$`f \in L^n(\Omega)`, and let $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)` be nonnegative almost
+everywhere in {lean}`Ω`, with $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost
+everywhere in {lean}`Ω` for the weak Hessian: every compact $`L \subseteq \Omega` lies in an open
+set $`V` carrying some $`v \in W^{2,n}(V)` with value {name (full := TauCeti.PDE.HarnackDatum.u)}`u`
+almost everywhere on $`V` and $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j v\right| \le f` almost
+everywhere on $`V \cap \Omega`. Then the precise representative {forward_lean}`ū` of
+{name (full := TauCeti.PDE.HarnackDatum.u)}`u` satisfies, for all $`x, y \in K`,
 
-`ū(x) ≤ C (ū(y) + ‖f‖_{Lⁿ(Ω)} / λ)`.
+$`\bar{u}(x) \le C \left(\bar{u}(y) + \|f\|_{L^n(\Omega)} / \lambda\right)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc
@@ -237,17 +253,21 @@ theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_
           (eLpNorm f (Fintype.card ι) (volume.restrict Ω)).toReal / lam) := by
       rw [← mul_assoc]
 
-/-- **The Harnack inequality of Krylov and Safonov on compact sets, for local strong solutions of
-the equation** (Gilbarg–Trudinger, Corollary 9.25, with the covering argument of the proof of
-Theorem 2.5). Let `K` be a compact subset of a preconnected open set `Ω ⊆ ℝⁿ`, `n ≥ 1`. For every
-`κ` there is `C > 0`, depending only on `K`, `Ω`, `n` and `κ`, with the following property. Let
-`a` be uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ κ λ`, let `f ∈ Lⁿ(Ω)`, and let
-`u ∈ W^{2,n}_loc(Ω)` be a strong solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `Ω`, nonnegative almost
-everywhere there: every compact `L ⊆ Ω` lies in an open set `V` carrying some `v ∈ W^{2,n}(V)`
-with value `u` almost everywhere on `V` and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv = f` almost everywhere on `V ∩ Ω`.
-Then the precise representative `ū` of `u` satisfies, for all `x, y ∈ K`,
+/-- *The Harnack inequality of Krylov and Safonov on compact sets, for local strong solutions of the
+equation* (Gilbarg–Trudinger, Corollary 9.25, with the covering argument of the proof of Theorem
+2.5). Let {lean}`K` be a compact subset of a preconnected open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`. For every {lean}`κ` there is $`C > 0`, depending only on {lean}`K`, {lean}`Ω`, $`n` and
+{lean}`κ`, with the following property. Let {name (full := TauCeti.PDE.HarnackDatum.a)}`a` be
+uniformly elliptic on {lean}`Ω` with constants $`\lambda \le \Lambda \le \kappa \lambda`, let
+$`f \in L^n(\Omega)`, and let $`u \in W^{2,n}_{\mathrm{loc}}(\Omega)` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in {lean}`Ω`, nonnegative almost everywhere there:
+every compact $`L \subseteq \Omega` lies in an open set $`V` carrying some $`v \in W^{2,n}(V)` with
+value {name (full := TauCeti.PDE.HarnackDatum.u)}`u` almost everywhere on $`V` and
+$`\sum_{i,j} a^{ij} \partial_i \partial_j v = f` almost everywhere on $`V \cap \Omega`. Then the
+precise representative {forward_lean}`ū` of {name (full := TauCeti.PDE.HarnackDatum.u)}`u`
+satisfies, for all $`x, y \in K`,
 
-`ū(x) ≤ C (ū(y) + ‖f‖_{Lⁿ(Ω)} / λ)`.
+$`\bar{u}(x) \le C \left(\bar{u}(y) + \|f\|_{L^n(\Omega)} / \lambda\right)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc
@@ -276,16 +296,19 @@ theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_o
   obtain ⟨V, v, hLV, hvu, hv⟩ := hloc L hL hLc
   exact ⟨V, v, hLV, hvu, hv.mono fun x hx ↦ hx ▸ (Real.norm_eq_abs _).ge⟩
 
-/-- **The Harnack inequality of Krylov and Safonov on compact sets** (Gilbarg–Trudinger,
-Corollary 9.25, with the covering argument of the proof of Theorem 2.5). Let `K` be a compact
-subset of a preconnected open set `Ω ⊆ ℝⁿ`, `n ≥ 1`. For every `κ` there is `C > 0`, depending
-only on `K`, `Ω`, `n` and `κ`, with the following property. Let `a` be uniformly elliptic on `Ω`
-with constants `λ ≤ Λ ≤ κ λ`, let `f ∈ Lⁿ(Ω)`, and let `u ∈ W^{2,n}(Ω)` be nonnegative almost
-everywhere in `Ω`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `Ω` for the weak Hessian.
-Then the precise representative `ū` of `u`, which is continuous on `Ω` and agrees with `u` almost
-everywhere, satisfies, for all `x, y ∈ K`,
+/-- *The Harnack inequality of Krylov and Safonov on compact sets* (Gilbarg–Trudinger, Corollary
+9.25, with the covering argument of the proof of Theorem 2.5). Let {lean}`K` be a compact subset of
+a preconnected open set $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`. For every {lean}`κ` there is
+$`C > 0`, depending only on {lean}`K`, {lean}`Ω`, $`n` and {lean}`κ`, with the following property.
+Let {name (full := TauCeti.PDE.HarnackDatum.a)}`a` be uniformly elliptic on {lean}`Ω` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, let $`f \in L^n(\Omega)`, and let
+$`u \in W^{2,n}(\Omega)` be nonnegative almost everywhere in {lean}`Ω`, with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in {lean}`Ω` for
+the weak Hessian. Then the precise representative {forward_lean}`ū` of
+{name (full := TauCeti.PDE.HarnackDatum.u)}`u`, which is continuous on {lean}`Ω` and agrees with
+{name (full := TauCeti.PDE.HarnackDatum.u)}`u` almost everywhere, satisfies, for all $`x, y \in K`,
 
-`ū(x) ≤ C (ū(y) + ‖f‖_{Lⁿ(Ω)} / λ)`.
+$`\bar{u}(x) \le C \left(\bar{u}(y) + \|f\|_{L^n(\Omega)} / \lambda\right)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le
@@ -309,15 +332,18 @@ theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_
     H ha hLam (fun L hL _ ↦ ⟨Ω, u, hL, EventuallyEq.rfl, ?_⟩) hnonneg hf⟩
   rwa [inter_self]
 
-/-- **The Harnack inequality of Krylov and Safonov on compact sets, for strong solutions of the
-equation** (Gilbarg–Trudinger, Corollary 9.25, with the covering argument of the proof of
-Theorem 2.5). Let `K` be a compact subset of a preconnected open set `Ω ⊆ ℝⁿ`, `n ≥ 1`. For every
-`κ` there is `C > 0`, depending only on `K`, `Ω`, `n` and `κ`, with the following property. Let
-`a` be uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ κ λ`, let `f ∈ Lⁿ(Ω)`, and let
-`u ∈ W^{2,n}(Ω)` be a strong solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `Ω`, nonnegative almost
-everywhere there. Then the precise representative `ū` of `u` satisfies, for all `x, y ∈ K`,
+/-- *The Harnack inequality of Krylov and Safonov on compact sets, for strong solutions of the
+equation* (Gilbarg–Trudinger, Corollary 9.25, with the covering argument of the proof of Theorem
+2.5). Let {lean}`K` be a compact subset of a preconnected open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`. For every {lean}`κ` there is $`C > 0`, depending only on {lean}`K`, {lean}`Ω`, $`n` and
+{lean}`κ`, with the following property. Let {name (full := TauCeti.PDE.HarnackDatum.a)}`a` be
+uniformly elliptic on {lean}`Ω` with constants $`\lambda \le \Lambda \le \kappa \lambda`, let
+$`f \in L^n(\Omega)`, and let $`u \in W^{2,n}(\Omega)` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in {lean}`Ω`, nonnegative almost everywhere there.
+Then the precise representative {forward_lean}`ū` of {name (full := TauCeti.PDE.HarnackDatum.u)}`u`
+satisfies, for all $`x, y \in K`,
 
-`ū(x) ≤ C (ū(y) + ‖f‖_{Lⁿ(Ω)} / λ)`.
+$`\bar{u}(x) \le C \left(\bar{u}(y) + \|f\|_{L^n(\Omega)} / \lambda\right)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq

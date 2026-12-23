@@ -13,93 +13,102 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
 import TauCeti.Analysis.Sobolev.Wkp.NormRpow
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,p}` regularity fails for a discontinuous coefficient
+# $`W^{2,p}` regularity fails for a discontinuous coefficient
 
-For `b ≥ 0` let `a = TauCeti.PDE.radialCoefficient 1 b` be the coefficient field on `ℝⁿ`
+For $`b \ge 0` let {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b` be the coefficient field on
+$`\mathbb{R}^n`
 
-`a(x) = I + b x̂ x̂ᵀ`, where `x̂ = x / ‖x‖`,
+$`a(x) = I + b \hat{x} \hat{x}^T`, where $`\hat{x} = x / \|x\|`,
 
-whose eigenvalue in the radial direction `x̂` is `1 + b` and in the directions orthogonal to `x`
-is `1`. It is measurable, symmetric and uniformly elliptic with constants `1` and `1 + b`
-(`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`), and for `n ≥ 2` and `b ≠ 0` it has no
-limit at the origin (`TauCeti.PDE.not_exists_tendsto_radialCoefficient`). Its diagonal entries do
-not even have vanishing mean oscillation (`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`):
-every ball `B(0, r)` contains a ball of radius `r / 8` on which the entry stays `|b| / 10` away
-from its average over `B(0, r)`, so the mean oscillation over `B(0, r)` is at least
-`|b| / (10 · 8ⁿ)`, however small `r` is. In the plane it is
-`1 + b` times Meyers' coefficient field `TauCeti.PDE.meyersCoefficient μ` with
-`μ² = 1 / (1 + b)`, the corresponding counterexample for divergence-form equations. Away from the
-origin the power `u(x) = ‖x‖ ^ γ` satisfies
+whose eigenvalue in the radial direction $`\hat{x}` is $`1 + b` and in the directions orthogonal to
+$`x` is $`1`. It is measurable, symmetric and uniformly elliptic with constants $`1` and $`1 + b`
+({name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`), and for $`n \ge 2` and $`b \ne 0` it
+has no limit at the origin ({name}`TauCeti.PDE.not_exists_tendsto_radialCoefficient`). Its diagonal
+entries do not even have vanishing mean oscillation
+({forward}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`): every ball $`B(0, r)` contains a
+ball of radius $`r / 8` on which the entry stays $`|b| / 10` away from its average over $`B(0, r)`,
+so the mean oscillation over $`B(0, r)` is at least $`|b| / (10 \cdot 8^n)`, however small $`r` is.
+In the plane it is $`1 + b` times Meyers' coefficient field $`\operatorname{meyersCoefficient}(\mu)`
+with $`\mu^2 = 1 / (1 + b)`, the corresponding counterexample for divergence-form equations. Away
+from the origin the power $`u(x) = \|x\|^{\gamma}` satisfies
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = γ (n + γ - 2 + b (γ - 1)) ‖x‖ ^ (γ - 2)`,
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = \gamma (n + \gamma - 2 + b (\gamma - 1)) \|x\|^{\gamma - 2}`,
 
-because the Hessian of `u` is `γ ‖x‖ ^ (γ - 2)` on the directions orthogonal to `x` and
-`γ (γ - 1) ‖x‖ ^ (γ - 2)` on `x`. For `n ≥ 2`, `0 < γ < 1` and `b = (n + γ - 2) / (1 - γ) > 0`
-the right side vanishes, so `u` solves the homogeneous non-divergence equation almost everywhere,
-with its weak Hessian. On a bounded open set containing the origin, `u` lies in `W^{2,p}` exactly
-for `p < n / (2 - γ)`, an exponent strictly between `n / 2` and `n`
-(`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow_iff`), so `u` is a `W^{2,p}` strong solution
-exactly for these `p`
-(`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`).
+because the Hessian of $`u` is $`\gamma \|x\|^{\gamma - 2}` on the directions orthogonal to $`x` and
+$`\gamma (\gamma - 1) \|x\|^{\gamma - 2}` on $`x`. For $`n \ge 2`, $`0 < \gamma < 1` and
+$`b = (n + \gamma - 2) / (1 - \gamma) > 0` the right side vanishes, so $`u` solves the homogeneous
+non-divergence equation almost everywhere, with its weak Hessian. On a bounded open set containing
+the origin, $`u` lies in $`W^{2,p}` exactly for $`p < n / (2 - \gamma)`, an exponent strictly
+between $`n / 2` and $`n` ({name}`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow_iff`), so $`u` is a
+$`W^{2,p}` strong solution exactly for these $`p`
+({forward}`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`).
 
 So for coefficients that are bounded, measurable and uniformly elliptic but discontinuous, a
-`W^{2,p₀}` strong solution of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` with `p₀ < n` need not lie in `W^{2,p}` for
-any `p > p₀` with `p > n / 2`, not even for `p = n`: the interior `W^{2,p}` regularity of
-strong solutions needs a regularity hypothesis on the coefficients, such as continuity, under
-which the interior estimate of
-`TauCeti/Analysis/PDE/Regularity/Hessian/ContinuousCoefficient/Basic.lean` holds, or vanishing mean
-oscillation. The ellipticity ratio `1 + b` of the counterexample tends to infinity as
-`n / (2 - γ)` approaches `n`.
+$`W^{2,p_0}` strong solution of $`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` with $`p_0 < n`
+need not lie in $`W^{2,p}` for any $`p > p_0` with $`p > n / 2`, not even for $`p = n`: the interior
+$`W^{2,p}` regularity of strong solutions needs a regularity hypothesis on the coefficients, such as
+continuity, under which the interior estimate of
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Basic` holds, or
+vanishing mean oscillation. The ellipticity ratio $`1 + b` of the counterexample tends to infinity
+as $`n / (2 - \gamma)` approaches $`n`.
 
 The counterexample refutes regularity, not the a priori estimate
-`‖D²u‖_{Lᵖ} ≤ C₀ (‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu‖_{Lᵖ} + ⋯)` for functions already in `W^{2,p}`. Its smooth
-approximants `u_ε(x) = (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2)`, `ε > 0`, satisfy
+$`\|D^2u\|_{L^p} \le C_0 \left(\left\|\sum_{i,j} a_{ij} \partial_i \partial_j u\right\|_{L^p} + \cdots\right)`
+for functions already in $`W^{2,p}`. Its smooth approximants
+$`u_{\varepsilon}(x) = (\|x\|^2 + \varepsilon^2)^{\gamma / 2}`, $`\varepsilon > 0`, satisfy
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu_ε = γ (n + b) ε ^ 2 (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2 - 2)`
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u_{\varepsilon} = \gamma (n + b) \varepsilon^2 (\|x\|^2 + \varepsilon^2)^{\gamma / 2 - 2}`
 
 away from the origin
-(`TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`), which tends to
-`0` pointwise as `ε → 0`. Yet for `p > n / (2 - γ)` the `Lᵖ` norms on `B(0, r)` of this function
-and of `D²u_ε` are both comparable to `ε ^ (γ - 2 + n / p)` for `0 < ε ≤ r`, with constants
-independent of `ε` and `r`
-(`TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_and_eLpNorm_sum_radialCoefficient_mem_Icc`): the
-two sides of the estimate blow up together. The reason is scaling: `u_ε(x) = ε ^ γ u_1(ε⁻¹ x)`, and
-the coefficient field is invariant under dilations, so both functions are `ε ^ (γ - 2)` times a
-dilate by `ε` of a fixed profile, which lies in `Lᵖ(ℝⁿ)` since `(2 - γ) p > n`.
+({forward}`TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`), which
+tends to $`0` pointwise as $`\varepsilon \to 0`. Yet for $`p > n / (2 - \gamma)` the $`L^p` norms on
+$`B(0, r)` of this function and of $`D^2u_{\varepsilon}` are both comparable to
+$`\varepsilon^{\gamma - 2 + n / p}` for $`0 < \varepsilon \le r`, with constants independent of
+$`\varepsilon` and $`r`
+({forward}`TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_and_eLpNorm_sum_radialCoefficient_mem_Icc`):
+the two sides of the estimate blow up together. The reason is scaling:
+$`u_{\varepsilon}(x) = \varepsilon^{\gamma} u_1(\varepsilon^{-1} x)`, and the coefficient field is
+invariant under dilations, so both functions are $`\varepsilon^{\gamma - 2}` times a dilate by
+$`\varepsilon` of a fixed profile, which lies in $`L^p(\mathbb{R}^n)` since $`(2 - \gamma) p > n`.
 
 ## Main declarations
 
-* `TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`: for `n ≥ 2` and `b ≠ 0`, the diagonal
-  entries of the radial coefficient are not in VMO.
-* `TauCeti.PDE.ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq`: the non-divergence
-  operator applied to an element of `W^{2,p}` equal to `‖x‖ ^ γ`, with its weak Hessian.
-* `TauCeti.PDE.ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq_zero`: for
-  `b = (n + γ - 2) / (1 - γ)` it vanishes.
-* `TauCeti.PDE.exists_exponent_neg_lt_sub_two_mul_of_lt`: for `p < n` there is `0 < γ < 1` with
-  `p < n / (2 - γ)`, so that `‖x‖ ^ γ` lies in `W^{2,p}` on bounded sets.
-* `TauCeti.PDE.exists_radialCoefficient_not_exists_wkp`: for `1 ≤ p₀ < p < ∞` with `p₀ < n` and
-  `n / 2 < p`, some such coefficient field has a `W^{2,p₀}` strong solution of the homogeneous
-  equation on every bounded open set containing the origin that is not in `W^{2,p}` there.
-* `TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`: for
-  `γ ≠ 0` with `2 - n < γ < 1` and `b = (n + γ - 2) / (1 - γ)`, the function `‖x‖ ^ γ` is a
-  `W^{2,p}` strong solution exactly for `p < n / (2 - γ)`.
-* `TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`: the
+* {forward}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`: for $`n \ge 2` and $`b \ne 0`, the
+  diagonal entries of the radial coefficient are not in VMO.
+* {forward}`TauCeti.PDE.ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq`: the non-divergence
+  operator applied to an element of $`W^{2,p}` equal to $`\|x\|^{\gamma}`, with its weak Hessian.
+* {forward}`TauCeti.PDE.ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq_zero`: for
+  $`b = (n + \gamma - 2) / (1 - \gamma)` it vanishes.
+* {forward}`TauCeti.PDE.exists_exponent_neg_lt_sub_two_mul_of_lt`: for $`p < n` there is
+  $`0 < \gamma < 1` with $`p < n / (2 - \gamma)`, so that $`\|x\|^{\gamma}` lies in $`W^{2,p}` on
+  bounded sets.
+* {forward}`TauCeti.PDE.exists_radialCoefficient_not_exists_wkp`: for $`1 \le p_0 < p < \infty` with
+  $`p_0 < n` and $`n / 2 < p`, some such coefficient field has a $`W^{2,p_0}` strong solution of the
+  homogeneous equation on every bounded open set containing the origin that is not in $`W^{2,p}`
+  there.
+* {forward}`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`:
+  for $`\gamma \ne 0` with $`2 - n < \gamma < 1` and $`b = (n + \gamma - 2) / (1 - \gamma)`, the
+  function $`\|x\|^{\gamma}` is a $`W^{2,p}` strong solution exactly for $`p < n / (2 - \gamma)`.
+* {forward}`TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`: the
   non-divergence operator of the radial coefficient on the smooth approximants
-  `(‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2)`.
-* `TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_and_eLpNorm_sum_radialCoefficient_mem_Icc`: on
-  the smooth approximants, the `Lᵖ` norms of the Hessian and of the operator are both comparable
-  to `ε ^ (γ - 2 + n / p)` for `p > n / (2 - γ)`.
+  $`(\|x\|^2 + \varepsilon^2)^{\gamma / 2}`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_and_eLpNorm_sum_radialCoefficient_mem_Icc`:
+  on the smooth approximants, the $`L^p` norms of the Hessian and of the operator are both
+  comparable to $`\varepsilon^{\gamma - 2 + n / p}` for $`p > n / (2 - \gamma)`.
 
 ## References
 
 * D. Gilbarg and J. Serrin, *On isolated singularities of solutions of second order elliptic
   differential equations*, J. Analyse Math. 4 (1955/56), 309–340, for the coefficient field
-  `δᵢⱼ + b xᵢ xⱼ / ‖x‖²` and its power solutions.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9, for the `W^{2,p}` theory of strong solutions.
-* F. Chiarenza, M. Frasca, P. Longo, *Interior `W^{2,p}` estimates for non divergence elliptic
+  $`\delta_{ij} + b x_i x_j / \|x\|^2` and its power solutions.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9, for the $`W^{2,p}` theory of strong solutions.
+* F. Chiarenza, M. Frasca, P. Longo, *Interior $`W^{2,p}` estimates for non divergence elliptic
   equations with discontinuous coefficients*, Ricerche Mat. 40 (1991), 149–168, for the theory
   with coefficients of vanishing mean oscillation.
 -/
@@ -119,9 +128,10 @@ variable {n : ℕ} {b γ : ℝ}
 
 /-! ### The coefficient does not have vanishing mean oscillation -/
 
-/-- For every constant `m` and `r > 0`, the ball `B(0, r)` in dimension `n ≥ 2` contains a ball of
-radius `r / 8` on which `xᵢ² / ‖x‖²` stays at distance at least `1 / 10` from `m`: around
-`(r / 2) eᵢ` it is at least `9 / 25`, and around `(r / 2) eⱼ`, `j ≠ i`, at most `1 / 9`. -/
+/-- For every constant {lean}`m` and $`r > 0`, the ball $`B(0, r)` in dimension $`n \ge 2` contains
+a ball of radius $`r / 8` on which $`x_i^2 / \|x\|^2` stays at distance at least $`1 / 10` from
+{lean}`m`: around $`(r / 2) e_i` it is at least $`9 / 25`, and around $`(r / 2) e_j`, $`j \ne i`, at
+most $`1 / 9`. -/
 private theorem exists_ball_le_abs_sq_div_norm_sq_sub (hn : 2 ≤ n) (i : Fin n) (m : ℝ) {r : ℝ}
     (hr : 0 < r) : ∃ z : EuclideanSpace ℝ (Fin n), ball z (r / 8) ⊆ ball 0 r ∧
       ∀ y ∈ ball z (r / 8), 1 / 10 ≤ |y i ^ 2 / ‖y‖ ^ 2 - m| := by
@@ -164,9 +174,10 @@ private theorem exists_ball_le_abs_sq_div_norm_sq_sub (hn : 2 ≤ n) (i : Fin n)
     rw [abs_of_nonpos (by linarith)]
     linarith
 
-/-- **The radial coefficient is not in VMO.** For `n ≥ 2` and `b ≠ 0`, each diagonal entry
-`α + b xᵢ² / ‖x‖²` of `TauCeti.PDE.radialCoefficient α b` does not have vanishing mean
-oscillation: its mean oscillation over every ball `B(0, r)` is at least `|b| / (10 · 8ⁿ)`. -/
+/-- *The radial coefficient is not in VMO.* For $`n \ge 2` and $`b \ne 0`, each diagonal entry
+$`\alpha + b x_i^2 / \|x\|^2` of {lean}`TauCeti.PDE.radialCoefficient α b` does not have vanishing
+mean oscillation: its mean oscillation over every ball $`B(0, r)` is at least
+$`|b| / (10 \cdot 8^n)`. -/
 theorem not_memVMO_radialCoefficient_apply_self {α : ℝ} (hn : 2 ≤ n) (hb : b ≠ 0) (i : Fin n) :
     ¬ MemVMO (fun x : EuclideanSpace ℝ (Fin n) => radialCoefficient α b x i i) volume := by
   intro h
@@ -196,7 +207,7 @@ theorem not_memVMO_radialCoefficient_apply_self {α : ℝ} (hn : 2 ≤ n) (hb : 
 /-! ### The norm power as a strong solution -/
 
 /-- The double sum of the radial coefficient against a matrix of the form
-`A δᵢⱼ + B xᵢ xⱼ`. -/
+$`A \delta_{ij} + B x_i x_j`. -/
 private theorem sum_radialCoefficient_mul (x : EuclideanSpace ℝ (Fin n)) (A B : ℝ) :
     ∑ i, ∑ j, radialCoefficient 1 b x i j * (A * (if i = j then 1 else 0) + B * (x i * x j)) =
       n * A + (B + b / ‖x‖ ^ 2 * A) * ‖x‖ ^ 2 + b / ‖x‖ ^ 2 * B * (‖x‖ ^ 2) ^ 2 := by
@@ -219,12 +230,13 @@ private theorem sum_radialCoefficient_mul (x : EuclideanSpace ℝ (Fin n)) (A B 
   rw [h1, h2, h3]
   ring
 
-/-- **The non-divergence operator of the radial coefficient on a norm power.** Let `γ > 2 - n`
-and let `W ∈ W^{2,p}(Ω)` be equal to `‖x‖ ^ γ`. Then, with its weak Hessian `D²W`,
+/-- *The non-divergence operator of the radial coefficient on a norm power.* Let $`\gamma > 2 - n`
+and let $`W \in W^{2,p}(\Omega)` be equal to $`\|x\|^{\gamma}`. Then, with its weak Hessian $`D^2W`,
 
-`∑ᵢⱼ aᵢⱼ(x) ⟪D²W eᵢ, eⱼ⟫ = γ (n + γ - 2 + b (γ - 1)) ‖x‖ ^ (γ - 2)`
+$`\sum_{i,j} a_{ij}(x) \langle D^2W e_i, e_j \rangle = \gamma (n + \gamma - 2 + b (\gamma - 1)) \|x\|^{\gamma - 2}`
 
-almost everywhere on `Ω`, for the radial coefficient `a = TauCeti.PDE.radialCoefficient 1 b`. -/
+almost everywhere on {lean}`Ω`, for the radial coefficient
+{forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`. -/
 theorem ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq (hγ : 2 - (n : ℝ) < γ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (W : Wkp volume Ω p 2)
@@ -272,8 +284,8 @@ theorem ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq (hγ : 2 - (n : �
         field_simp
         ring
 
-/-- For `1 ≤ p₀ < p < ∞` with `p₀ < n` and `n / 2 < p` there is `0 < γ < 1` with
-`p₀ < n / (2 - γ) ≤ p`, stated as `(γ - 2) p₀ > -n ≥ (γ - 2) p`. -/
+/-- For $`1 \le p_0 < p < \infty` with $`p_0 < n` and $`n / 2 < p` there is $`0 < \gamma < 1` with
+$`p_0 < n / (2 - \gamma) \le p`, stated as $`(\gamma - 2) p_0 > -n \ge (\gamma - 2) p`. -/
 private theorem exists_exponent_lt_of_lt {p₀ p : ℝ≥0∞} (hp : p ≠ ∞) (hp₀n : p₀ < n)
     (hpn : (n : ℝ≥0∞) / 2 < p) (hp₀p : p₀ < p) :
     ∃ γ : ℝ, 0 < γ ∧ γ < 1 ∧ -(n : ℝ) < (γ - 2) * p₀.toReal ∧ (γ - 2) * p.toReal ≤ -n := by
@@ -313,9 +325,9 @@ private theorem exists_exponent_lt_of_lt {p₀ p : ℝ≥0∞} (hp : p ≠ ∞) 
     have : 1 ≤ p.toReal / t := (one_le_div ht0).2 htp.le
     nlinarith
 
-/-- For `p < n` there is `0 < γ < 1` with `p < n / (2 - γ)`, stated as `-n < (γ - 2) p`: the
-condition under which `‖x‖ ^ γ` lies in `W^{2,p}` on bounded sets
-(`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow`). -/
+/-- For $`p < n` there is $`0 < \gamma < 1` with $`p < n / (2 - \gamma)`, stated as
+$`-n < (\gamma - 2) p`: the condition under which $`\|x\|^{\gamma}` lies in $`W^{2,p}` on bounded
+sets ({name}`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow`). -/
 theorem exists_exponent_neg_lt_sub_two_mul_of_lt {p : ℝ≥0∞} (hpn : p < n) :
     ∃ γ : ℝ, 0 < γ ∧ γ < 1 ∧ -(n : ℝ) < (γ - 2) * p.toReal :=
   -- Take the upper exponent of `exists_exponent_lt_of_lt` to be `n` itself.
@@ -323,9 +335,9 @@ theorem exists_exponent_neg_lt_sub_two_mul_of_lt {p : ℝ≥0∞} (hpn : p < n) 
     (ENNReal.half_lt_self (pos_of_gt hpn).ne' (ENNReal.natCast_ne_top n)) hpn).imp
     fun _ h => ⟨h.1, h.2.1, h.2.2.1⟩
 
-/-- For `2 - n < γ < 1` and `b = (n + γ - 2) / (1 - γ)`, an element of `W^{2,p}` equal to
-`‖x‖ ^ γ` solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere with its weak Hessian, for
-`a = TauCeti.PDE.radialCoefficient 1 b`. -/
+/-- For $`2 - n < \gamma < 1` and $`b = (n + \gamma - 2) / (1 - \gamma)`, an element of $`W^{2,p}`
+equal to $`\|x\|^{\gamma}` solves $`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` almost everywhere
+with its weak Hessian, for {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`. -/
 theorem ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq_zero (hγ1 : γ < 1)
     (hγ : 2 - (n : ℝ) < γ) {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (W : Wkp volume Ω p 2)
@@ -341,14 +353,15 @@ theorem ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq_zero (hγ1 : γ <
   field_simp
   ring
 
-/-- **`W^{2,p}` regularity fails for discontinuous coefficients.** Let `n ≥ 2` and
-`1 ≤ p₀ < p < ∞` with `p₀ < n` and `n / 2 < p`. Then there are `b > 0` and `0 < γ < 1` such that,
-for the coefficient field `a = TauCeti.PDE.radialCoefficient 1 b`, uniformly elliptic with constants
-`1` and `1 + b` (`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) but discontinuous at the
-origin (`TauCeti.PDE.not_exists_tendsto_radialCoefficient`), and for every bounded open
-`Ω ⊆ ℝⁿ` containing the origin, the function `‖x‖ ^ γ` lies in `W^{2,p₀}(Ω)` and solves
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on `Ω` with its weak Hessian, but does not lie in
-`W^{2,p}(Ω)`. -/
+/-- *$`W^{2,p}` regularity fails for discontinuous coefficients.* Let $`n \ge 2` and
+$`1 \le p_0 < p < \infty` with $`p_0 < n` and $`n / 2 < p`. Then there are $`b > 0` and
+$`0 < \gamma < 1` such that, for the coefficient field
+{forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`, uniformly elliptic with constants $`1` and
+$`1 + b` ({name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) but discontinuous at the origin
+({name}`TauCeti.PDE.not_exists_tendsto_radialCoefficient`), and for every bounded open
+$`\Omega \subseteq \mathbb{R}^n` containing the origin, the function $`\|x\|^{\gamma}` lies in
+$`W^{2,p_0}(\Omega)` and solves $`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` almost everywhere
+on $`\Omega` with its weak Hessian, but does not lie in $`W^{2,p}(\Omega)`. -/
 theorem exists_radialCoefficient_not_exists_wkp (hn : 2 ≤ n) {p₀ p : ℝ≥0∞} [Fact (1 ≤ p₀)]
     [Fact (1 ≤ p)] (hp : p ≠ ∞) (hp₀n : p₀ < n) (hpn : (n : ℝ≥0∞) / 2 < p) (hp₀p : p₀ < p) :
     ∃ b γ : ℝ, 0 < b ∧ 0 < γ ∧ γ < 1 ∧ ∀ {Ω : Opens (EuclideanSpace ℝ (Fin n))},
@@ -377,14 +390,16 @@ theorem exists_radialCoefficient_not_exists_wkp (hn : 2 ≤ n) {p₀ p : ℝ≥0
       linarith), finrank_euclideanSpace_fin, not_lt]
     exact hγp
 
-/-- **The VMO hypothesis is load-bearing for `W^{2,p}` regularity.** Let `γ ≠ 0` with
-`2 - n < γ < 1` (so `n ≥ 2`), and let `a = TauCeti.PDE.radialCoefficient 1 b` with
-`b = (n + γ - 2) / (1 - γ) > 0`: a symmetric, measurable coefficient field, uniformly elliptic
-with constants `1` and `1 + b` (`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) and not in VMO
-(`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`). On a bounded open set `Ω` containing the
-origin and for `1 ≤ p < ∞`, the function `‖x‖ ^ γ` is a `W^{2,p}(Ω)` strong solution of
-`aⁱʲ ∂ᵢ∂ⱼu = 0` exactly when `p < n / (2 - γ)`. For `0 < γ`, since `n / 2 < n / (2 - γ) < n`,
-it is a continuous `W^{2,p}` solution for some `p > n / 2`, but not a `W^{2,n}` solution. -/
+/-- *The VMO hypothesis is load-bearing for $`W^{2,p}` regularity.* Let $`\gamma \ne 0` with
+$`2 - n < \gamma < 1` (so $`n \ge 2`), and let {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`
+with $`b = (n + \gamma - 2) / (1 - \gamma) > 0`: a symmetric, measurable coefficient field,
+uniformly elliptic with constants $`1` and $`1 + b`
+({name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) and not in VMO
+({name}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`). On a bounded open set {lean}`Ω`
+containing the origin and for $`1 \le p < \infty`, the function $`\|x\|^{\gamma}` is a
+$`W^{2,p}(\Omega)` strong solution of $`a^{ij} \partial_i \partial_j u = 0` exactly when
+$`p < n / (2 - \gamma)`. For $`0 < \gamma`, since $`n / 2 < n / (2 - \gamma) < n`, it is a
+continuous $`W^{2,p}` solution for some $`p > n / 2`, but not a $`W^{2,n}` solution. -/
 theorem exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff
     (hγ0 : γ ≠ 0) (hγn : 2 - (n : ℝ) < γ) (hγ1 : γ < 1) {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin n))))
@@ -408,20 +423,23 @@ theorem exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_i
 
 /-! ### Smooth approximants -/
 
-/-- An exponent with `n < (2 - γ) p` is nonzero. -/
+/-- An exponent with $`n < (2 - \gamma) p` is nonzero. -/
 private theorem ne_zero_of_natCast_lt_mul_toReal {p : ℝ≥0∞} (hpγ : (n : ℝ) < (2 - γ) * p.toReal) :
     p ≠ 0 := by
   rintro rfl
   simp only [ENNReal.toReal_zero, mul_zero] at hpγ
   exact (Nat.cast_nonneg n).not_gt hpγ
 
-/-- The function `y ↦ γ (K ‖y‖ ^ 2 + n + b) (1 + ‖y‖ ^ 2) ^ (γ / 2 - 2)`, with
-`K = n + γ - 2 + b (γ - 1)`, of which `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu_ε` is a dilate away from the origin. -/
+/-- The function $`y \mapsto \gamma (K \|y\|^2 + n + b) (1 + \|y\|^2)^{\gamma / 2 - 2}`, with
+$`K = n + \gamma - 2 + b (\gamma - 1)`, of which
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u_{\varepsilon}` is a dilate away from the origin.
+-/
 private def radialOperatorProfile (n : ℕ) (b γ : ℝ) (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
   γ * ((n + γ - 2 + b * (γ - 1)) * ‖y‖ ^ 2 + (n + b)) * (1 + ‖y‖ ^ 2) ^ (γ / 2 - 2)
 
-/-- Away from the origin, `∑ᵢⱼ aᵢⱼ(x) ∂ᵢ∂ⱼu_ε(x) = ε ^ (γ - 2) F(ε⁻¹ x)` for the radial
-coefficient `a` and `F = radialOperatorProfile n b γ`. -/
+/-- Away from the origin,
+$`\sum_{i,j} a_{ij}(x) \partial_i \partial_j u_{\varepsilon}(x) = \varepsilon^{\gamma - 2} F(\varepsilon^{-1} x)`
+for the radial coefficient $`a` and $`F = \operatorname{radialOperatorProfile}(n, b, \gamma)`. -/
 private theorem sum_radialCoefficient_mul_iteratedFDeriv_two_eq_smul {ε : ℝ} (hε : 0 < ε)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
     ∑ i, ∑ j, radialCoefficient 1 b x i j *
@@ -456,17 +474,17 @@ private theorem sum_radialCoefficient_mul_iteratedFDeriv_two_eq_smul {ε : ℝ} 
   field_simp
   ring
 
-/-- **The radial operator on the smooth approximants.** Let `ε > 0` and
-`u_ε(x) = (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2)`. Away from the origin, for the radial coefficient
-`a = TauCeti.PDE.radialCoefficient 1 b`,
+/-- *The radial operator on the smooth approximants.* Let $`\varepsilon > 0` and
+$`u_{\varepsilon}(x) = (\|x\|^2 + \varepsilon^2)^{\gamma / 2}`. Away from the origin, for the radial
+coefficient {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`,
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu_ε = γ (K ‖x‖ ^ 2 + (n + b) ε ^ 2) (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2 - 2)`,
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u_{\varepsilon} = \gamma (K \|x\|^2 + (n + b) \varepsilon^2) (\|x\|^2 + \varepsilon^2)^{\gamma / 2 - 2}`,
 
-where `K = n + γ - 2 + b (γ - 1)`.
+where $`K = n + \gamma - 2 + b (\gamma - 1)`.
 
-For `b = (n + γ - 2) / (1 - γ)` the coefficient of `‖x‖ ^ 2` vanishes, and the right side is
-`γ (n + b) ε ^ 2 (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2 - 2)`, which tends to `0` as `ε → 0` at every
-`x ≠ 0`. -/
+For $`b = (n + \gamma - 2) / (1 - \gamma)` the coefficient of $`\|x\|^2` vanishes, and the right
+side is $`\gamma (n + b) \varepsilon^2 (\|x\|^2 + \varepsilon^2)^{\gamma / 2 - 2}`, which tends to
+$`0` as $`\varepsilon \to 0` at every $`x \ne 0`. -/
 theorem sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow {ε : ℝ} (hε : 0 < ε)
     {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
     ∑ i, ∑ j, radialCoefficient 1 b x i j *
@@ -484,8 +502,8 @@ theorem sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow {ε : �
     Real.norm_of_nonneg (inv_nonneg.2 hε.le), hεpow]
   field_simp
 
-/-- `radialOperatorProfile n b γ` is continuous, does not vanish at the origin for `γ ≠ 0` and
-`n + b ≠ 0`, and lies in `Lᵖ(ℝⁿ)` when `n < (2 - γ) p`. -/
+/-- {lean}`radialOperatorProfile n b γ` is continuous, does not vanish at the origin for
+$`\gamma \ne 0` and $`n + b \ne 0`, and lies in $`L^p(\mathbb{R}^n)` when $`n < (2 - \gamma) p`. -/
 private theorem continuous_radialOperatorProfile_and_memLp
     [Nontrivial (EuclideanSpace ℝ (Fin n))] (hγ : γ ≠ 0) (hb : (n : ℝ) + b ≠ 0) {p : ℝ≥0∞}
     (hpγ : (n : ℝ) < (2 - γ) * p.toReal) :
@@ -511,23 +529,29 @@ private theorem continuous_radialOperatorProfile_and_memLp
   calc _ ≤ |γ| * ((|K| + |n + b|) * (1 + ‖y‖ ^ 2)) * (1 + ‖y‖ ^ 2) ^ (γ / 2 - 2) := by gcongr
     _ = _ := by ring
 
-/-- **The `W^{2,p}` estimate is not refuted by smooth approximants.** Let `n ≥ 1`, `γ ≠ 0`,
-`n + b ≠ 0` and `n < (2 - γ) p` (which forces `0 < p < ∞`), and let
-`u_ε(x) = (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2)` for `ε > 0`. For the radial coefficient
-`a = TauCeti.PDE.radialCoefficient 1 b`, both `‖D²u_ε‖_{Lᵖ(B(0, r))}` and
-`‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu_ε‖_{Lᵖ(B(0, r))}` lie between `c ε ^ (γ - 2 + n / p)` and
-`C ε ^ (γ - 2 + n / p)` for all `0 < ε ≤ r`, with constants `c ≠ 0` and `C ≠ ∞` independent of
-`ε` and `r`.
+/-- *The $`W^{2,p}` estimate is not refuted by smooth approximants.* Let $`n \ge 1`,
+$`\gamma \ne 0`, $`n + b \ne 0` and $`n < (2 - \gamma) p` (which forces $`0 < p < \infty`), and let
+$`u_{\varepsilon}(x) = (\|x\|^2 + \varepsilon^2)^{\gamma / 2}` for $`\varepsilon > 0`. For the
+radial coefficient {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`, both
+$`\|D^2u_{\varepsilon}\|_{L^p(B(0, r))}` and
+$`\left\|\sum_{i,j} a_{ij} \partial_i \partial_j u_{\varepsilon}\right\|_{L^p(B(0, r))}` lie between
+$`c \varepsilon^{\gamma - 2 + n / p}` and $`C \varepsilon^{\gamma - 2 + n / p}` for all
+$`0 < \varepsilon \le r`, with constants $`c \ne 0` and $`C \ne \infty` independent of
+$`\varepsilon` and $`r`.
 
-For `n ≥ 2`, `0 < γ < 1` and `b = (n + γ - 2) / (1 - γ)`, so that
-`n + b = (n - 1) (2 - γ) / (1 - γ)` is positive, `‖x‖ ^ γ` solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` and is a
-`W^{2,p}` strong solution only for `p < n / (2 - γ)`
-(`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`). Its
-smooth approximants `u_ε` do not refute an a priori estimate
-`‖D²u‖_{Lᵖ(B(0, r))} ≤ C₀ (‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu‖_{Lᵖ(B(0, r))} + ⋯)` for `p > n / (2 - γ)`: although
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu_ε = γ (n + b) ε ^ 2 (‖x‖ ^ 2 + ε ^ 2) ^ (γ / 2 - 2)` tends to `0` at every `x ≠ 0`
-(`TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`), its `Lᵖ` norm
-and that of `D²u_ε` both grow like `ε ^ (γ - 2 + n / p)` as `ε → 0`. -/
+For $`n \ge 2`, $`0 < \gamma < 1` and $`b = (n + \gamma - 2) / (1 - \gamma)`, so that
+$`n + b = (n - 1) (2 - \gamma) / (1 - \gamma)` is positive, $`\|x\|^{\gamma}` solves
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` and is a $`W^{2,p}` strong solution only for
+$`p < n / (2 - \gamma)`
+({name}`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`).
+Its smooth approximants $`u_{\varepsilon}` do not refute an a priori estimate
+$`\|D^2u\|_{L^p(B(0, r))} \le C_0 \left(\left\|\sum_{i,j} a_{ij} \partial_i \partial_j u\right\|_{L^p(B(0, r))} + \cdots\right)`
+for $`p > n / (2 - \gamma)`: although
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u_{\varepsilon} = \gamma (n + b) \varepsilon^2 (\|x\|^2 + \varepsilon^2)^{\gamma / 2 - 2}`
+tends to $`0` at every $`x \ne 0`
+({name}`TauCeti.PDE.sum_radialCoefficient_mul_iteratedFDeriv_two_norm_sq_add_sq_rpow`), its $`L^p`
+norm and that of $`D^2u_{\varepsilon}` both grow like $`\varepsilon^{\gamma - 2 + n / p}` as
+$`\varepsilon \to 0`. -/
 theorem exists_eLpNorm_iteratedFDeriv_two_and_eLpNorm_sum_radialCoefficient_mem_Icc
     (hn : 1 ≤ n) (hγ : γ ≠ 0) (hb : (n : ℝ) + b ≠ 0) {p : ℝ≥0∞}
     (hpγ : (n : ℝ) < (2 - γ) * p.toReal) :

@@ -12,59 +12,72 @@ import TauCeti.Analysis.Sobolev.TestFunctionLp.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.Topology.MetricSpace.Bounded
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Schauder estimate for divergence-form equations with boundary values
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary: near every frontier point, in
-rigid coordinates, `Ω` is the region above the graph of a `C¹` function with `α`-Hölder
-derivative. Let `u ∈ H¹(Ω)` be a weak solution of
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: near
+every frontier point, in rigid coordinates, $`\Omega` is the region above the graph of a $`C^1`
+function with $`\alpha`-Hölder derivative. Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`, `u = g` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`, $`u = g` on
+$`\partial\Omega`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, with the boundary
-values attained in the sense that `u - g ∈ H¹₀(Ω)`. Suppose that on `closure Ω` the coefficient
-`a` is uniformly elliptic with constants `λ, Λ` and `α`-Hölder with constant `K_a ≤ M`, the field
-`G` is `α`-Hölder with constant `K_G`, and the boundary datum `g ∈ H¹(Ω)` has a gradient that
-agrees almost everywhere with a field `Dg`, `α`-Hölder on `closure Ω` with constant `K_g` and
-bounded by `M_g`; let `f ∈ L^q(Ω)`. This file proves the global `C^{1,β}` estimate: for
-`0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, the gradient `∇u` agrees almost everywhere on
-`Ω` with a function that is `β`-Hölder on `closure Ω`, with Hölder constant and supremum at most
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, with the boundary values attained in the sense that
+$`u - g \in H^1_0(\Omega)`. Suppose that on $`\operatorname{closure}(\Omega)` the coefficient $`a`
+is uniformly elliptic with constants $`\lambda, \Lambda` and $`\alpha`-Hölder with constant
+$`K_a \le M`, the field $`G` is $`\alpha`-Hölder with constant $`K_G`, and the boundary datum
+$`g \in H^1(\Omega)` has a gradient that agrees almost everywhere with a field $`Dg`,
+$`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with constant $`K_g` and bounded by $`M_g`;
+let $`f \in L^q(\Omega)`. This file proves the global $`C^{1,\beta}` estimate: for $`0 < \beta < 1`
+with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, the gradient $`\nabla u` agrees almost
+everywhere on $`\Omega` with a function that is $`\beta`-Hölder on
+$`\operatorname{closure}(\Omega)`, with Hölder constant and supremum at most
 
-`C (K_G + ‖f‖_{L^q(Ω)} + ‖u - g‖_{H¹(Ω)} + K_g + M_g)`,
+$`C (K_G + \|f\|_{L^q(\Omega)} + \|u - g\|_{H^1(\Omega)} + K_g + M_g)`,
 
-where `C` depends only on `Ω`, its boundary charts, `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`
-(`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`). This is
-Gilbarg–Trudinger, Theorem 8.33, with boundary values whose gradient is `α`-Hölder up to the
-boundary; for `g = 0` it is `TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded`.
+where $`C` depends only on $`\Omega`, its boundary charts, $`n`, $`\alpha`, $`\beta`, $`q`,
+$`\lambda`, $`\Lambda` and $`M`
+({forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`). This is
+Gilbarg–Trudinger, Theorem 8.33, with boundary values whose gradient is $`\alpha`-Hölder up to the
+boundary; for $`g = 0` it is {name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_isBounded`.
 
 The Dirichlet problem with these data is moreover uniquely solvable: there is exactly one
-`u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω ⟨G, ∇v⟩ + ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`, and its gradient is `β`-Hölder up to the boundary with the estimate above (in the
-`TauCeti.PDE` namespace,
-`existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure`).
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} \langle G, \nabla v\rangle + \int_{\Omega} f v`
+for every $`v \in H^1_0(\Omega)`, and its gradient is $`\beta`-Hölder up to the boundary with the
+estimate above (in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure)}`existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure`).
 This is Gilbarg–Trudinger, Theorem 8.34, for the operator without lower-order terms.
 
-A `C^{1,α}` boundary is also a `C^{1,α'}` boundary for every `α' ≤ min α 1`: near the chart
-centres the boundary graphs agree with graphs whose derivative is `α'`-Hölder
-(`TauCeti.PDE.forall_frontier_chart_of_le`). So the estimate applies at
-every smaller exponent.
+A $`C^{1,\alpha}` boundary is also a $`C^{1,\alpha'}` boundary for every
+$`\alpha' \le \min \alpha 1`: near the chart centres the boundary graphs agree with graphs whose
+derivative is $`\alpha'`-Hölder
+({name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Global")}`TauCeti.PDE.forall_frontier_chart_of_le`).
+So the estimate applies at every smaller exponent.
 
 ## The argument
 
-The difference `w = u - g` lies in `H¹₀(Ω)` and solves the equation with zero boundary values
-`-∂ᵢ(aⁱʲ ∂ⱼw) = f - div (G - H)`, where `H(x)` is the vector `a(x) Dg(x)`, written as the Riesz
-representative of `η ↦ ⟨a(x) Dg(x), η⟩`. The field `H` is `α`-Hölder on `closure Ω` with constant
-`K_a M_g + Λ K_g`, so the estimate with zero boundary values applies to `w`, and `∇u = ∇w + Dg`.
-Existence and uniqueness of the weak solution is Lax–Milgram on `H¹₀(Ω)`, which is coercive since
-`Ω` lies in a ball (in the `TauCeti.PDE` namespace,
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`).
+The difference $`w = u - g` lies in $`H^1_0(\Omega)` and solves the equation with zero boundary
+values $`-\partial_i(a^{ij} \partial_j w) = f - \operatorname{div}(G - H)`, where $`H(x)` is the
+vector $`a(x) Dg(x)`, written as the Riesz representative of
+$`\eta \mapsto \langle a(x) Dg(x), \eta\rangle`. The field $`H` is $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)` with constant $`K_a M_g + \Lambda K_g`, so the estimate with zero
+boundary values applies to $`w`, and $`\nabla u = \nabla w + Dg`. Existence and uniqueness of the
+weak solution is Lax–Milgram on $`H^1_0(\Omega)`, which is coercive since $`\Omega` lies in a ball
+(in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the global `C^{1,α}` estimate) and Theorem 8.34 (solvability of the Dirichlet
-  problem in `C^{1,α}(closure Ω)`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.33 (the global $`C^{1,\alpha}` estimate) and Theorem 8.34 (solvability of the Dirichlet
+  problem in $`C^{1,\alpha}(\operatorname{closure}(\Omega))`).
 -/
 
 public section
@@ -80,10 +93,11 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The field `H(x) = a(x) Dg(x)`, written as the Riesz representative of
-`η ↦ ⟨a(x) Dg(x), η⟩`, is `α`-Hölder on `s` with constant `K_a M_g + Λ K_g` and bounded by
-`Λ M_g`, when on `s` the coefficient `a` is uniformly elliptic and `α`-Hölder with constant `K_a`
-and `Dg` is `α`-Hölder with constant `K_g` and bounded by `M_g`. -/
+/-- The field $`H(x) = a(x) Dg(x)`, written as the Riesz representative of
+$`\eta \mapsto \langle a(x) Dg(x), \eta\rangle`, is {lean}`α`-Hölder on {lean}`s` with constant
+$`K_a M_g + \Lambda K_g` and bounded by $`\Lambda M_g`, when on {lean}`s` the coefficient {lean}`a`
+is uniformly elliptic and {lean}`α`-Hölder with constant $`K_a` and {lean}`Dg` is {lean}`α`-Hölder
+with constant $`K_g` and bounded by $`M_g`. -/
 private theorem holderOnWith_and_norm_le_continuousLinearMapOfBilin_flip_matrixBilinearForm
     {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -105,10 +119,11 @@ private theorem holderOnWith_and_norm_le_continuousLinearMapOfBilin_flip_matrixB
   rw [ContinuousLinearMap.opNorm_flip]
   exact mul_le_mul (hBM x hx) (hDgM x hx) (norm_nonneg _) (by positivity)
 
-/-- **Lifting the boundary values.** Let `u` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly in `Ω` and let
-`∇g` agree almost everywhere on `Ω` with a field `Dg`. Then `u - g` solves the same equation with
-`G` replaced by `G - H`, where `H(x)` is the vector `a(x) Dg(x)`, written as the Riesz
-representative of `η ↦ ⟨a(x) Dg(x), η⟩`. -/
+/-- *Lifting the boundary values.* Let {lean}`u` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in {lean}`Ω` and let
+$`\nabla g` agree almost everywhere on {lean}`Ω` with a field {lean}`Dg`. Then $`u - g` solves the
+same equation with {lean}`G` replaced by $`G - H`, where $`H(x)` is the vector $`a(x) Dg(x)`,
+written as the Riesz representative of $`\eta \mapsto \langle a(x) Dg(x), \eta\rangle`. -/
 private theorem energyFormH1_sub_ofTestFunctionₗ_eq {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {G Dg : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -149,21 +164,25 @@ private theorem mul_add_add_le_mul {C₀ M Λ Dβ KG Ka Kg Mg F W : ℝ} (hC₀ 
     mul_nonneg (mul_nonneg hC₀ hΛ) (by positivity : 0 ≤ KG + F + W + Mg),
     mul_nonneg hDβ (by positivity : 0 ≤ KG + F + W + Mg), mul_nonneg hC₀ (add_nonneg hKg hMg)]
 
-/-- **The global `C^{1,β}` estimate with boundary values.** Let `Ω ⊆ ℝ^{n+1}` be a bounded open
-set with `C^{1,α}` boundary: for every frontier point `x` there are rigid coordinates `e` with
-`e x = 0` and a `C¹` function `γ` with `γ 0 = 0` and `α`-Hölder derivative such that, inside a
-normal cylinder, `Ω` is the region above the graph of `γ`. Let `0 < β < 1` with `β ≤ α`, let
-`2 ≤ q` with `β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`, and let `λ, Λ, M` be given. Then
-there is a constant `C`, depending only on these data, with the following property.
+/-- *The global $`C^{1,\beta}` estimate with boundary values.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: for every
+frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` and a $`C^1` function
+$`\gamma` with $`\gamma 0 = 0` and {lean}`α`-Hölder derivative such that, inside a normal cylinder,
+{lean}`Ω` is the region above the graph of $`\gamma`. Let $`0 < \beta < 1` with $`\beta \le \alpha`,
+let $`2 \le q` with $`\beta \le 1 - (n + 1) / q`, where $`(n + 1) / \infty = 0`, and let
+$`\lambda, \Lambda, M` be given. Then there is a constant $`C`, depending only on these data, with
+the following property.
 
-Let `u, g ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and let `u` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly in
-`Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`. Suppose that on
-`closure Ω` the coefficient `a` is uniformly elliptic with constants `λ, Λ` and `α`-Hölder with
-constant `K_a ≤ M`, `G` is `α`-Hölder with constant `K_G`, and `∇g` agrees almost everywhere on `Ω`
-with a field `Dg` that is `α`-Hölder with constant `K_g` and bounded by `M_g`; let `f ∈ L^q(Ω)`.
-Then `∇u` agrees almost everywhere on `Ω` with a function `h` that is `β`-Hölder on `closure Ω`,
-with Hölder constant and supremum at most
-`C (K_G + ‖f‖_{L^q(Ω)} + ‖u - g‖_{H¹(Ω)} + K_g + M_g)`. -/
+Let $`u, g \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and let $`u` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly in {lean}`Ω`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Suppose that on $`\operatorname{closure}(\Omega)` the
+coefficient $`a` is uniformly elliptic with constants $`\lambda, \Lambda` and {lean}`α`-Hölder with
+constant $`K_a \le M`, $`G` is {lean}`α`-Hölder with constant $`K_G`, and $`\nabla g` agrees almost
+everywhere on {lean}`Ω` with a field $`Dg` that is {lean}`α`-Hölder with constant $`K_g` and bounded
+by $`M_g`; let $`f \in L^q(\Omega)`. Then $`\nabla u` agrees almost everywhere on {lean}`Ω` with a
+function $`h` that is {lean}`β`-Hölder on $`\operatorname{closure}(\Omega)`, with Hölder constant
+and supremum at most $`C (K_G + \|f\|_{L^q(\Omega)} + \|u - g\|_{H^1(\Omega)} + K_g + M_g)`. -/
 theorem exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1)
     (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
@@ -248,24 +267,29 @@ theorem exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule {E : Type*
 
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace in
-/-- **The Dirichlet problem with `C^{1,α}` boundary values on a `C^{1,α}` domain is uniquely
-solvable, with a gradient Hölder up to the boundary.** Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with
-`C^{1,α}` boundary, given by rigid graph charts at its frontier points as in
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`, and let `0 < β < 1`
-with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, `q ≥ 2`. Let `λ`, `Λ` and `M` be given. Then there is a
-constant `C ≥ 0` with the following property.
+/-- *The Dirichlet problem with $`C^{1,\alpha}` boundary values on a $`C^{1,\alpha}` domain is
+uniquely solvable, with a gradient Hölder up to the boundary.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary, given by
+rigid graph charts at its frontier points as in
+{name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`, and let
+$`0 < \beta < 1` with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, $`q \ge 2`. Let
+$`\lambda`, $`\Lambda` and {lean}`M` be given. Then there is a constant $`C \ge 0` with the
+following property.
 
-Let `a` be uniformly elliptic with constants `λ, Λ` and `α`-Hölder with constant `K_a ≤ M` on
-`closure Ω`, let `G` be `α`-Hölder with constant `K_G` on `closure Ω`, and let `f ∈ L^q(Ω)`. Let
-`g ∈ H¹(Ω)` have a gradient that agrees almost everywhere on `Ω` with a function `Dg` that is
-`α`-Hölder with constant `K_g` and bounded by `M_g` on `closure Ω`. Then there is exactly one
-`u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and
+Let $`a` be uniformly elliptic with constants $`\lambda, \Lambda` and {lean}`α`-Hölder with constant
+$`K_a \le M` on $`\operatorname{closure}(\Omega)`, let $`G` be {lean}`α`-Hölder with constant $`K_G`
+on $`\operatorname{closure}(\Omega)`, and let $`f \in L^q(\Omega)`. Let $`g \in H^1(\Omega)` have a
+gradient that agrees almost everywhere on {lean}`Ω` with a function $`Dg` that is {lean}`α`-Hölder
+with constant $`K_g` and bounded by $`M_g` on $`\operatorname{closure}(\Omega)`. Then there is
+exactly one $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω ⟨G, ∇v⟩ + ∫_Ω f v` for every `v ∈ H¹₀(Ω)`,
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} \langle G, \nabla v\rangle + \int_{\Omega} f v`
+for every $`v \in H^1_0(\Omega)`,
 
-the weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`, `u = g` on `∂Ω`, and its gradient agrees
-almost everywhere on `Ω` with a function that is `β`-Hölder on `closure Ω`, with Hölder constant and
-supremum at most `C (K_G + ‖f‖_{L^q(Ω)} + ‖u - g‖_{H¹(Ω)} + K_g + M_g)`.
+the weak solution of $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`,
+$`u = g` on $`\partial\Omega`, and its gradient agrees almost everywhere on {lean}`Ω` with a
+function that is {lean}`β`-Hölder on $`\operatorname{closure}(\Omega)`, with Hölder constant and
+supremum at most $`C (K_G + \|f\|_{L^q(\Omega)} + \|u - g\|_{H^1(\Omega)} + K_g + M_g)`.
 
 This is Gilbarg–Trudinger's Theorem 8.34 for the operator without lower-order terms. -/
 theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure

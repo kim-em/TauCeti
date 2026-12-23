@@ -9,44 +9,54 @@ public import TauCeti.Analysis.PDE.EnergyForm.System
 public import TauCeti.Analysis.PDE.Regularity.CurvedBoundary
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` regularity up to the boundary for weakly coupled elliptic systems
+# $`H^2` regularity up to the boundary for weakly coupled elliptic systems
 
-Let `a` be uniformly elliptic and Lipschitz, let `b_{αβ}` and `c_{αβ}` be essentially bounded on
-an open set `Ω` of Euclidean space, for indices `α, β` in a finite type, and let `f_β ∈ L²(Ω)`.
-A family `u_β ∈ H¹(Ω)` is a weak solution of the weakly coupled system
+Let $`a` be uniformly elliptic and Lipschitz, let $`b_{\alpha\beta}` and $`c_{\alpha\beta}` be
+essentially bounded on an open set $`\Omega` of Euclidean space, for indices $`\alpha, \beta` in a
+finite type, and let $`f_{\beta} \in L^2(\Omega)`. A family $`u_{\beta} \in H^1(\Omega)` is a weak
+solution of the weakly coupled system
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`
 
-if `∫_Ω ⟨∇v, a ∇u_β⟩ = ∫_Ω (f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)) v` for every `β` and every
-`v ∈ H¹₀(Ω)`. This is the form taken by `∇*∇ + K` on the sections of a vector bundle, read in a
-chart and a local orthonormal frame: the principal part is the same scalar operator for every
-component, and the components are coupled only through lower-order terms.
+if
+$`\int_{\Omega} \langle \nabla v, a \nabla u_{\beta} \rangle = \int_{\Omega} (f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})) v`
+for every $`\beta` and every $`v \in H^1_0(\Omega)`. This is the form taken by
+$`\nabla\cdot\nabla + K` on the sections of a vector bundle, read in a chart and a local orthonormal
+frame: the principal part is the same scalar operator for every component, and the components are
+coupled only through lower-order terms.
 
-Since `u_α ∈ H¹(Ω)` and the coefficients are bounded, the coupling terms lie in `L²(Ω)`
-(`TauCeti.PDE.exists_forcing_energyFormH1_principal_eq_of_system`), so each component solves a
-scalar equation with an `L²` right-hand side, and the scalar boundary regularity theory applies
-to it. The imported `TauCeti.Analysis.PDE.EnergyForm.System` also supplies the first-order
-energy estimate. In namespace `UniformlyEllipticOn`, this file proves:
+Since $`u_{\alpha} \in H^1(\Omega)` and the coefficients are bounded, the coupling terms lie in
+$`L^2(\Omega)` ({name}`TauCeti.PDE.exists_forcing_energyFormH1_principal_eq_of_system`), so each
+component solves a scalar equation with an $`L^2` right-hand side, and the scalar boundary
+regularity theory applies to it. The imported {module}`TauCeti.Analysis.PDE.EnergyForm.System` also
+supplies the first-order energy estimate. In namespace
+{name (full := TauCeti.PDE.UniformlyEllipticOn)}`UniformlyEllipticOn`, this file proves:
 
-* `exists_lowerOrder_eq_restrictL_of_halfSpace_of_system`: every
-  component is `H²` up to a flat boundary portion on which it vanishes;
-* `exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph_of_system`:
-  every component is `H²` near a `C¹,¹` boundary portion on which all components vanish, on a
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace_of_system)}`exists_lowerOrder_eq_restrictL_of_halfSpace_of_system`:
+  every component is $`H^2` up to a flat boundary portion on which it vanishes;
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph_of_system)}`exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph_of_system`:
+  every component is $`H^2` near a $`C^{1,1}` boundary portion on which all components vanish, on a
   common neighbourhood;
-* `exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system`: on a
-  bounded domain with `C¹,¹` boundary, every component of a solution with `u_β ∈ H¹₀(Ω)` lies in
-  `H²(Ω)`;
-* `exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_of_system`:
-  the estimate `‖u_β‖_{H²(Ω)} ≤ C (∑_α ‖u_α‖_{H¹(Ω)} + ‖f_β‖_{L²(Ω)})`, with `C` depending only
-  on `Ω` and the coefficients;
-* `exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph_of_system`:
-  the two combined, `‖u_β‖_{H²(Ω)} ≤ C (∑_α ‖u_α‖_{L²(Ω)} + ∑_α ‖f_α‖_{L²(Ω)})`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system)}`exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system`:
+  on a bounded domain with $`C^{1,1}` boundary, every component of a solution with
+  $`u_{\beta} \in H^1_0(\Omega)` lies in $`H^2(\Omega)`;
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_of_system)}`exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_of_system`:
+  the estimate
+  $`\|u_{\beta}\|_{H^2(\Omega)} \le C (\sum_{\alpha} \|u_{\alpha}\|_{H^1(\Omega)} + \|f_{\beta}\|_{L^2(\Omega)})`,
+  with $`C` depending only on $`\Omega` and the coefficients;
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph_of_system)}`exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph_of_system`:
+  the two combined,
+  $`\|u_{\beta}\|_{H^2(\Omega)} \le C (\sum_{\alpha} \|u_{\alpha}\|_{L^2(\Omega)} + \sum_{\alpha} \|f_{\alpha}\|_{L^2(\Omega)})`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorem 4.
 -/
 
 public section
@@ -66,13 +76,16 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 variable [DecidableEq ι]
 
-/-- **Local `H²` regularity of a weakly coupled system near a flat part of the boundary.** Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`. Let `a`
-be uniformly elliptic and Lipschitz on `Ω ∩ U`, let `b_{αβ}, c_{αβ} ∈ L∞(Ω)` and `f_β ∈ L²(Ω)`,
-and let `u_β ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` weakly in
-`Ω`. If the component `u_β` vanishes on `∂Ω ∩ U`, in the sense that `ψ u_β ∈ H¹₀(Ω)` for every
-smooth `ψ` compactly supported in `U`, then on every open `V` whose closure is compact and
-contained in `U`, the restriction of `u_β` to `Ω ∩ V` lies in `W^{2,2}(Ω ∩ V)`. No boundary
+/-- *Local $`H^2` regularity of a weakly coupled system near a flat part of the boundary.* Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`\Omega` and {lean}`U` be
+open with $`\Omega \cap U = H \cap U`. Let {lean}`a` be uniformly elliptic and Lipschitz on
+$`\Omega \cap U`, let $`b_{\alpha\beta}, c_{\alpha\beta} \in L^{\infty}(\Omega)` and
+$`f_{\beta} \in L^2(\Omega)`, and let $`u_{\beta} \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+weakly in $`\Omega`. If the component $`u_{\beta}` vanishes on $`\partial\Omega \cap U`, in the
+sense that $`\psi u_{\beta} \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in
+{lean}`U`, then on every open {lean}`V` whose closure is compact and contained in {lean}`U`, the
+restriction of $`u_{\beta}` to $`\Omega \cap V` lies in $`W^{2,2}(\Omega \cap V)`. No boundary
 condition on the other components is needed. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace_of_system
     {H U V : Opens (EuclideanSpace ℝ ι)} {ν : EuclideanSpace ℝ ι} {c₀ : ℝ} (hν : ν ≠ 0)
@@ -99,14 +112,17 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace_of_syste
 
 namespace UniformlyEllipticOn
 
-/-- **Local `H²` regularity of a weakly coupled system near a `C¹,¹` boundary portion.** Suppose
-that in rigid coordinates `e` centred at `x₀ = e⁻¹ 0`, inside the normal cylinder of half-height
-`h₀` and radius `r₀`, the open set `Ω` is the region above the graph of a `C¹,¹` function `γ` with
-`γ 0 = 0`. Let `W` be an open neighbourhood of `x₀`, let `a` be uniformly elliptic and Lipschitz
-on `Ω ∩ W`, let `b_{αβ}, c_{αβ} ∈ L∞(Ω)` and `f_β ∈ L²(Ω)`, and let `u_β ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` weakly in `Ω`, every component
-vanishing on `∂Ω ∩ W`. Then there is one open neighbourhood `V` of `x₀` such that the
-restriction of every `u_β` to `Ω ∩ V` lies in `W^{2,2}(Ω ∩ V)`. -/
+/-- *Local $`H^2` regularity of a weakly coupled system near a $`C^{1,1}` boundary portion.* Suppose
+that in rigid coordinates {lean}`e` centred at $`x_0 = e^{-1} 0`, inside the normal cylinder of
+half-height {lean}`h₀` and radius {lean}`r₀`, the open set $`\Omega` is the region above the graph
+of a $`C^{1,1}` function {lean}`γ` with {lean}`γ 0 = 0`. Let {lean}`W` be an open neighbourhood of
+$`x_0`, let {lean}`a` be uniformly elliptic and Lipschitz on $`\Omega \cap W`, let
+$`b_{\alpha\beta}, c_{\alpha\beta} \in L^{\infty}(\Omega)` and $`f_{\beta} \in L^2(\Omega)`, and let
+$`u_{\beta} \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+weakly in $`\Omega`, every component vanishing on $`\partial\Omega \cap W`. Then there is one open
+neighbourhood $`V` of $`x_0` such that the restriction of every $`u_{\beta}` to $`\Omega \cap V`
+lies in $`W^{2,2}(\Omega \cap V)`. -/
 theorem exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph_of_system
     {W : Opens (EuclideanSpace ℝ ι)} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {e : EuclideanSpace ℝ ι ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {h₀ r₀ : ℝ} (hh₀ : 0 < h₀)
@@ -141,16 +157,17 @@ theorem exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph_of_syste
     rw [Wkp.lowerOrder_restrictL, hw, Wkp.restrictL_one]
     exact W1p.restrictL_restrictL _ _ _
 
-/-- **`H²` regularity up to a `C¹,¹` boundary for weakly coupled systems.** Let `Ω` be a bounded
-open set such that at every `x ∈ ∂Ω`, rigid coordinates `e` with `e x = 0` identify `Ω` inside a
-normal cylinder with the region above the graph of a `C¹,¹` function `γ` with `γ 0 = 0`.
-Let `a` be uniformly elliptic and Lipschitz on `Ω`, let `b_{αβ}, c_{αβ} ∈ L∞(Ω)` and
-`f_β ∈ L²(Ω)`, and let
-`u_β ∈ H¹₀(Ω)` solve the Dirichlet problem
+/-- *$`H^2` regularity up to a $`C^{1,1}` boundary for weakly coupled systems.* Let $`\Omega` be a
+bounded open set such that at every $`x \in \partial\Omega`, rigid coordinates $`e` with $`e(x) = 0`
+identify $`\Omega` inside a normal cylinder with the region above the graph of a $`C^{1,1}` function
+$`\gamma` with $`\gamma 0 = 0`. Let {lean}`a` be uniformly elliptic and Lipschitz on $`\Omega`, let
+$`b_{\alpha\beta}, c_{\alpha\beta} \in L^{\infty}(\Omega)` and $`f_{\beta} \in L^2(\Omega)`, and let
+$`u_{\beta} \in H^1_0(\Omega)` solve the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`, `u_β = 0` on `∂Ω`.
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`, $`u_{\beta} = 0` on $`\partial\Omega`.
 
-Then every `u_β` lies in `H²(Ω)`. -/
+Then every $`u_{\beta}` lies in $`H^2(\Omega)`. -/
 theorem exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
@@ -195,17 +212,20 @@ example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (f := fun _ ↦ g) (u := fun _ ↦ w) hΩ hbdry hK (fun _ _ ↦ MemLp.zero)
     (fun _ _ ↦ MemLp.zero) (fun _ ↦ hw0) (fun _ v ↦ by simpa using hw v) ()
 
-/-- **The `H²` estimate up to a `C¹,¹` boundary for weakly coupled systems.** Under the hypotheses
-of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system`,
-there is a constant `C`, depending only on `Ω` and the coefficients, such that for every family
-`f_β ∈ L²(Ω)` and every weak solution `u_β ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The $`H^2` estimate up to a $`C^{1,1}` boundary for weakly coupled systems.* Under the
+hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph_of_system`,
+there is a constant $`C`, depending only on $`\Omega` and the coefficients, such that for every
+family $`f_{\beta} \in L^2(\Omega)` and every weak solution $`u_{\beta} \in H^1_0(\Omega)` of the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`, `u_β = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`, $`u_{\beta} = 0` on $`\partial\Omega`,
 
-every `u_β` is the first-order part of some `w_β ∈ W^{2,2}(Ω)` with
+every $`u_{\beta}` is the first-order part of some $`w_{\beta} \in W^{2,2}(\Omega)` with
 
-`‖w_β‖_{W^{2,2}(Ω)} ≤ C (∑_α ‖u_α‖_{H¹(Ω)} + ‖f_β‖_{L²(Ω)})`. -/
+$`\|w_{\beta}\|_{W^{2,2}(\Omega)} \le C (\sum_{\alpha} \|u_{\alpha}\|_{H^1(\Omega)} + \|f_{\beta}\|_{L^2(\Omega)})`.
+-/
 theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_of_system
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
@@ -247,19 +267,22 @@ theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_of_sys
       gcongr
       nlinarith [norm_nonneg (f β)]
 
-/-- **The global `H²` estimate up to a `C¹,¹` boundary for weakly coupled systems** (Evans, §6.3.2,
-Theorem 4, for systems coupled in lower order). Let `Ω` be a bounded open set such that at every
-`x ∈ ∂Ω`, rigid coordinates `e` with `e x = 0` identify `Ω` inside a normal cylinder with the
-region above the graph of a `C¹,¹` function `γ` with `γ 0 = 0`.
-Let `a` be uniformly elliptic and Lipschitz on `Ω`, and let `b_{αβ}, c_{αβ} ∈ L∞(Ω)`. There is a
-constant `C`, depending only on `Ω` and the coefficients, such that for every family
-`f_β ∈ L²(Ω)` and every weak solution `u_β ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The global $`H^2` estimate up to a $`C^{1,1}` boundary for weakly coupled systems* (Evans,
+§6.3.2, Theorem 4, for systems coupled in lower order). Let $`\Omega` be a bounded open set such
+that at every $`x \in \partial\Omega`, rigid coordinates $`e` with $`e(x) = 0` identify $`\Omega`
+inside a normal cylinder with the region above the graph of a $`C^{1,1}` function $`\gamma` with
+$`\gamma 0 = 0`. Let {lean}`a` be uniformly elliptic and Lipschitz on $`\Omega`, and let
+$`b_{\alpha\beta}, c_{\alpha\beta} \in L^{\infty}(\Omega)`. There is a constant $`C`, depending only
+on $`\Omega` and the coefficients, such that for every family $`f_{\beta} \in L^2(\Omega)` and every
+weak solution $`u_{\beta} \in H^1_0(\Omega)` of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`, `u_β = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha} \rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`, $`u_{\beta} = 0` on $`\partial\Omega`,
 
-every `u_β` is the first-order part of some `w_β ∈ W^{2,2}(Ω)` with
+every $`u_{\beta}` is the first-order part of some $`w_{\beta} \in W^{2,2}(\Omega)` with
 
-`‖w_β‖_{W^{2,2}(Ω)} ≤ C (∑_α ‖u_α‖_{L²(Ω)} + ∑_α ‖f_α‖_{L²(Ω)})`. -/
+$`\|w_{\beta}\|_{W^{2,2}(\Omega)} \le C (\sum_{\alpha} \|u_{\alpha}\|_{L^2(\Omega)} + \sum_{\alpha} \|f_{\alpha}\|_{L^2(\Omega)})`.
+-/
 theorem exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph_of_system
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))

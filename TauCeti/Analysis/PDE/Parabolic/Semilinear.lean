@@ -12,68 +12,74 @@ import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear parabolic equations
 
-Let `ι : V →L[ℝ] H` be a continuous linear map with dense range from a separable real Banach space
-`V` into a real Hilbert space `H`, inducing `H → V*` (`ContinuousLinearMap.gelfandDual`). This file
-solves the abstract semilinear parabolic problem
+Let $`\iota : V \to H` be a continuous linear map with dense range from a separable real Banach
+space $`V` into a real Hilbert space $`H`, inducing $`H \to V^*`
+({name}`ContinuousLinearMap.gelfandDual`). This file solves the abstract semilinear parabolic
+problem
 
-`u' + A(t) u = f + N(ι u)`, `u(a) = u₀`
+$`u' + A(t) u = f + N(\iota u)`, $`u(a) = u_0`
 
-on a bounded time interval `(a, b)`, for every `u₀ ∈ H` and `f ∈ L²(a, b; V*)`. The operators
-`A(t) : V →L[ℝ] V*` are bounded and satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0`, as in the linear theory. The nonlinearity `N : H → V*`
-is of lower order, in the sense that it is defined on `H`. Its values may be as singular as those of
-`A(t)`, so it may contain derivatives of `u`.
+on a bounded time interval $`(a, b)`, for every $`u_0 \in H` and $`f \in L^2(a, b; V^*)`. The
+operators $`A(t)`, continuous $`\mathbb{R}`-linear maps from $`V` to $`V^*`, are bounded and satisfy
+Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v)(v)` with $`\alpha > 0`, as
+in the linear theory. The nonlinearity $`N : H \to V^*` is of lower order, in the sense that it is
+defined on $`H`. Its values may be as singular as those of $`A(t)`, so it may contain derivatives of
+$`u`.
 
-* If `N` is Lipschitz, then there is a weak solution on the whole interval
-  (`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith`). Neither the interval nor the
-  Lipschitz constant has to be small.
-* If `N` is only locally Lipschitz, then weak solutions are still unique
-  (`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`). In general they
-  may blow up in finite time. If `N` is Lipschitz on bounded sets and **dissipative**, which means
-  that `N(ι v) v ≤ 0` for every `v ∈ V`, then they exist on the whole interval
-  (`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_apply_nonpos`).
+* If $`N` is Lipschitz, then there is a weak solution on the whole interval
+  ({forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith`). Neither the interval
+  nor the Lipschitz constant has to be small.
+* If $`N` is only locally Lipschitz, then weak solutions are still unique
+  ({forward}`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`). In
+  general they may blow up in finite time. If $`N` is Lipschitz on bounded sets and *dissipative*,
+  which means that $`N(\iota v) v \le 0` for every $`v \in V`, then they exist on the whole interval
+  ({forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_apply_nonpos`).
 
 The main example of a dissipative nonlinearity is the advection term of an incompressible fluid
-whose advecting velocity has been smoothed. There `N(h)` is the divergence of `-(h ⊗ R h)` for a
-smoothing operator `R` that maps into divergence-free fields. It is quadratic in `h`, so it is
-Lipschitz on bounded sets but not Lipschitz. Integration by parts gives `N(ι v) v = 0`.
-With Leray's mollification as `R`, this is his regularization of the Navier–Stokes equations.
+whose advecting velocity has been smoothed. There $`N(h)` is the divergence of $`-(h \otimes R h)`
+for a smoothing operator $`R` that maps into divergence-free fields. It is quadratic in $`h`, so it
+is Lipschitz on bounded sets but not Lipschitz. Integration by parts gives $`N(\iota v) v = 0`. With
+Leray's mollification as $`R`, this is his regularization of the Navier–Stokes equations.
 
 ## Main declarations
 
-* `TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith`: **existence** for a Lipschitz
-  nonlinearity.
-* `TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`: **uniqueness**
-  for a locally Lipschitz nonlinearity.
-* `TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_apply_nonpos`: **existence** for a dissipative
-  nonlinearity that is Lipschitz on bounded sets.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith`: *existence* for a
+  Lipschitz nonlinearity.
+* {forward}`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`:
+  *uniqueness* for a locally Lipschitz nonlinearity.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_of_apply_nonpos`: *existence* for a
+  dissipative nonlinearity that is Lipschitz on bounded sets.
 
 ## The argument
 
-For a path `y ∈ C([a, b]; H)`, let `Φ y ∈ C([a, b]; H)` be the solution of the linear equation with
-the right-hand side `f + N(y)`. The energy estimate for the difference of two solutions
-(`TauCeti.HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual`) bounds
-`‖Φ y t - Φ z t‖²` by a multiple of `∫ₐᵗ ‖y - z‖²`, so `Φ` has a fixed point
-(`ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`), which is a solution. The same
-estimate and Grönwall's inequality give uniqueness.
+For a path $`y \in C([a, b]; H)`, let $`\Phi(y) \in C([a, b]; H)` be the solution of the linear
+equation with the right-hand side $`f + N(y)`. The energy estimate for the difference of two
+solutions ({name}`TauCeti.HasWeakLineDerivOn.norm_sub_sq_le_of_gelfandDual`) bounds
+$`\|\Phi(y)(t) - \Phi(z)(t)\|^2` by a multiple of $`\int_a^t \|y - z\|^2`, so $`\Phi` has a fixed
+point ({name}`ContinuousMap.existsUnique_isFixedPt_of_dist_pow_le_integral`), which is a solution.
+The same estimate and Grönwall's inequality give uniqueness.
 
-For a dissipative `N`, let `M > 0` be larger than the energy bound, and compose `N` with the radial
-retraction onto the ball of radius `M`. This makes `N` Lipschitz, so there is a solution. The
-retraction multiplies `ι v` by a scalar `c > 0`, and `N(ι (c v)) v = c⁻¹ N(ι (c v)) (c v) ≤ 0`, so
-the truncated nonlinearity is still dissipative. Hence the solution obeys the energy bound, which
-needs the equation only tested with the solution and so ignores a dissipative term
-(`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`), and never leaves the
-ball, where the truncation has no effect.
+For a dissipative $`N`, let $`M > 0` be larger than the energy bound, and compose $`N` with the
+radial retraction onto the ball of radius $`M`. This makes $`N` Lipschitz, so there is a solution.
+The retraction multiplies $`\iota v` by a scalar $`c > 0`, and
+$`N(\iota(c v))(v) = c^{-1} N(\iota(c v))(c v) \le 0`, so the truncated nonlinearity is still
+dissipative. Hence the solution obeys the energy bound, which needs the equation only tested with
+the solution and so ignores a dissipative term
+({name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`), and never leaves
+the ball, where the truncation has no effect.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §9.2.1 (reaction–diffusion systems with a
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §9.2.1 (reaction–diffusion systems with a
   Lipschitz nonlinearity, by Banach's fixed point theorem).
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001, Chapter III
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001, Chapter III
   (evolution equations in a Gelfand triple, and the Navier–Stokes nonlinearity).
 -/
 
@@ -90,10 +96,10 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {A : ℝ → V →L[ℝ] StrongDual ℝ V}
   {a b α β : ℝ}
 
-/-- **Uniqueness for semilinear parabolic equations.** Let `A(t)` satisfy Gårding's inequality, and
-let `N : H → V*` be locally Lipschitz. If `u₁` and `u₂` are weak solutions of
-`u' + A(t) u = f + N(ι u)` on `(a, b)` whose continuous representatives agree at `a`, then these
-agree on `[a, b]`, and `u₁ = u₂` almost everywhere on `(a, b)`. -/
+/-- *Uniqueness for semilinear parabolic equations.* Let $`A(t)` satisfy Gårding's inequality, and
+let $`N : H \to V^*` be locally Lipschitz. If {lean}`u₁` and {lean}`u₂` are weak solutions of
+$`u' + A(t) u = f + N(\iota u)` on $`(a, b)` whose continuous representatives agree at {lean}`a`,
+then these agree on $`[a, b]`, and $`u_1 = u_2` almost everywhere on $`(a, b)`. -/
 theorem HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz
     {N : H → StrongDual ℝ V} (hN : LocallyLipschitz N)
     {u₁ u₂ : ℝ → V} {u₁' u₂' f : ℝ → StrongDual ℝ V} {w₁ w₂ : ℝ → H}
@@ -155,11 +161,11 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
   [CompleteSpace H] {ι : V →L[ℝ] H} {A : ℝ → V →L[ℝ] StrongDual ℝ V} {f : ℝ → StrongDual ℝ V}
   {N : H → StrongDual ℝ V} {a b α β Λ : ℝ}
 
-/-- **Existence for semilinear parabolic equations with a Lipschitz nonlinearity.** Let `A(t)` be
-bounded and satisfy Gårding's inequality, let `f ∈ L²(a, b; V*)`, and let `N : H → V*` be Lipschitz.
-For every `u₀ ∈ H` there is `u ∈ L²(a, b; V)` with weak derivative
-`f + N(w) - A(t) u ∈ L²(a, b; V*)`, where `w` is the continuous representative of `ι u` and
-`w a = u₀`. Neither the interval nor the Lipschitz constant has to be small. -/
+/-- *Existence for semilinear parabolic equations with a Lipschitz nonlinearity.* Let $`A(t)` be
+bounded and satisfy Gårding's inequality, let $`f \in L^2(a, b; V^*)`, and let $`N : H \to V^*` be
+Lipschitz. For every $`u_0 \in H` there is $`u \in L^2(a, b; V)` with weak derivative
+$`f + N(w) - A(t)(u) \in L^2(a, b; V^*)`, where $`w` is the continuous representative of $`\iota u`
+and $`w a = u_0`. Neither the interval nor the Lipschitz constant has to be small. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α)
@@ -206,14 +212,15 @@ theorem exists_hasWeakLineDerivOn_gelfandDual_of_lipschitzWith (hι : DenseRange
     rw [ht, hyW (Ioo_subset_Icc_self htI)]
   · rw [← hyW (left_mem_Icc.2 hab), hW₀]
 
-/-- **Existence for semilinear parabolic equations with a dissipative nonlinearity.** Let `A(t)` be
-bounded and satisfy Gårding's inequality, and let `f ∈ L²(a, b; V*)`. Let `N : H → V*` be Lipschitz
-on every ball about the origin, with `N(ι v) v ≤ 0` for every `v ∈ V`. For every `u₀ ∈ H` there is
-`u ∈ L²(a, b; V)` with weak derivative `f + N(w) - A(t) u ∈ L²(a, b; V*)`, where `w` is the
-continuous representative of `ι u` and `w a = u₀`. Neither the data nor the interval has to be
-small, although `N` may grow arbitrarily fast. The solution is unique by
-`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`, since `N` is
-locally Lipschitz. -/
+/-- *Existence for semilinear parabolic equations with a dissipative nonlinearity.* Let $`A(t)` be
+bounded and satisfy Gårding's inequality, and let $`f \in L^2(a, b; V^*)`. Let $`N : H \to V^*` be
+Lipschitz on every ball about the origin, with $`N(\iota v) v \le 0` for every $`v \in V`. For every
+$`u_0 \in H` there is $`u \in L^2(a, b; V)` with weak derivative
+$`f + N(w) - A(t)(u) \in L^2(a, b; V^*)`, where $`w` is the continuous representative of $`\iota u`
+and $`w a = u_0`. Neither the data nor the interval has to be small, although {lean}`N` may grow
+arbitrarily fast. The solution is unique by
+{name}`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_of_locallyLipschitz`, since
+{lean}`N` is locally Lipschitz. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_of_apply_nonpos (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α)

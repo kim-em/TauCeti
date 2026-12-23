@@ -16,97 +16,115 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Representative
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global `C^{2,α}` regularity for quasilinear divergence-form equations
+# Global $`C^{2,\alpha}` regularity for quasilinear divergence-form equations
 
-Let `0 < α < 1`, let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`), let `φ ∈ C^{2,α}(Ω)`, and consider the quasilinear Dirichlet problem
+Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`), let $`\varphi \in C^{2,\alpha}(\Omega)`,
+and consider the quasilinear Dirichlet problem
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div}(G)` in $`\Omega`, $`u = \varphi`
+on $`\partial\Omega`,
 
-whose coefficient matrix depends on the solution. The boundary condition means `u - g ∈ H¹₀(Ω)`
-for some `g ∈ H¹(Ω)` representing `φ`. Suppose that every `A(·, s)` is uniformly elliptic on `Ω`
-with constants `λ, Λ`; that the entries of `A` are `C¹` in `(x, s)` on `Ω × ℝ`, with derivatives
-that are `α`-Hölder on `Ω × [-M, M]` for every `M`, so that `A` is of class `C^{1,α}` on each
-bounded range of `s`; that `f` is `α`-Hölder on `Ω`; and that the vector field `G` has a weak
-divergence which is `α`-Hölder on `Ω`, as every `G` of class `C^{1,α}` on `Ω` does. Nothing is
-assumed of `A` outside `Ω × ℝ`. This file proves that every weak solution `u ∈ H¹(Ω)` agrees almost
-everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` with `v - φ` vanishing on `∂Ω`
-(`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`):
-a function which is `C²` on `Ω`, with derivatives through order two bounded on `Ω`, second
-derivative `α`-Hölder on `Ω`, and `v - φ` tending to `0` at `∂Ω`. For `φ = 0`, every weak solution
-`u ∈ H¹₀(Ω)` agrees almost everywhere with an element of `C^{2,α}(Ω)` vanishing on `∂Ω`
-(`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`).
+whose coefficient matrix depends on the solution. The boundary condition means
+$`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` representing $`\varphi`. Suppose that every
+$`A(\cdot, s)` is uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`; that the
+entries of $`A` are $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives that are
+$`\alpha`-Hölder on $`\Omega \times [-M, M]` for every $`M`, so that $`A` is of class
+$`C^{1,\alpha}` on each bounded range of $`s`; that $`f` is $`\alpha`-Hölder on $`\Omega`; and that
+the vector field $`G` has a weak divergence which is $`\alpha`-Hölder on $`\Omega`, as every $`G` of
+class $`C^{1,\alpha}` on $`\Omega` does. Nothing is assumed of $`A` outside
+$`\Omega \times \mathbb{R}`. This file proves that every weak solution $`u \in H^1(\Omega)` agrees
+almost everywhere on $`\Omega` with an element $`v` of $`C^{2,\alpha}(\Omega)` with $`v - \varphi`
+vanishing on $`\partial\Omega`
+({forward}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`):
+a function which is $`C^2` on $`\Omega`, with derivatives through order two bounded on $`\Omega`,
+second derivative $`\alpha`-Hölder on $`\Omega`, and $`v - \varphi` tending to $`0` at
+$`\partial\Omega`. For $`\varphi = 0`, every weak solution $`u \in H^1_0(\Omega)` agrees almost
+everywhere with an element of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega`
+({forward}`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`).
 
 Together with the existence of weak solutions by Schauder's fixed-point theorem
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), this solves the
-problem in `C^{2,α}`: under the same hypotheses it has a weak solution `u ∈ H¹(Ω)` with
-`u - g ∈ H¹₀(Ω)` which agrees almost everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` with
-`v - φ` vanishing on `∂Ω`
-(`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend`, in the
-`TauCeti.PDE` namespace; for `φ = 0`,
-`TauCeti.PDE.exists_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend`). The
-divergence datum enters the existence theorem through `f - d`, which is bounded on `Ω`, so `G`
-itself need not lie in `L²(Ω)`. No uniqueness is claimed.
+({name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), this solves
+the problem in $`C^{2,\alpha}`: under the same hypotheses it has a weak solution
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` which agrees almost everywhere on $`\Omega`
+with an element $`v` of $`C^{2,\alpha}(\Omega)` with $`v - \varphi` vanishing on $`\partial\Omega`
+({forward (full := TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend)}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend`,
+in the TauCeti.PDE namespace; for $`\varphi = 0`,
+{forward}`TauCeti.PDE.exists_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend`). The
+divergence datum enters the existence theorem through $`f - d`, which is bounded on $`\Omega`, so
+$`G` itself need not lie in $`L^2(\Omega)`. No uniqueness is claimed.
 
-When the coefficient does not depend on the solution, `A(x, s) = a(x)`, the problem is the linear
-one for `a`, and its solution set is a single point: by
-`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_value_ae_eq_extend`,
-applied with `A := fun x _ => a x`, there is exactly one weak solution, and it agrees almost
-everywhere with the solution in `C^{2,α}(Ω)` of the equation in non-divergence form,
-`∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼv + aⁱʲ ∂ᵢ∂ⱼv) = d - f`, with `d` the weak divergence of `G`. This is the linear
-`C^{2,α}` theory that the bootstrap below reduces to.
+When the coefficient does not depend on the solution, $`A(x, s) = a(x)`, the problem is the linear
+one for $`a`, and its solution set is a single point: by
+{name}`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_value_ae_eq_extend`,
+applied with $`A := (x, s) \mapsto a(x)`, there is exactly one weak solution, and it agrees almost
+everywhere with the solution in $`C^{2,\alpha}(\Omega)` of the equation in non-divergence form,
+$`\sum_{i,j} (\partial_i a^{ij}\, \partial_j v + a^{ij}\, \partial_i \partial_j v) = d - f`, with
+$`d` the weak divergence of $`G`. This is the linear $`C^{2,\alpha}` theory that the bootstrap below
+reduces to.
 
 ## The bootstrap
 
-* **The coefficients up to the boundary.** The global Hölder and Schauder theorems used below take
-  their coefficients on `closure Ω`. On the bounded Lipschitz domain `Ω` the entries of `A(·, s)`
-  are bounded by `Λ` and have derivatives bounded on `Ω × [-M, M]`, so they are Lipschitz on `Ω`
-  uniformly in `s ∈ [-M, M]` (`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), and by
-  the mean value inequality they are Lipschitz in `s ∈ [-M, M]` uniformly in `x ∈ Ω`. Extending each
-  entry to `closure Ω` by its limit along `Ω` (`HolderOnWith.extendFrom_closure`) gives a field `A'`
-  that agrees with `A` on `Ω`, is uniformly elliptic on `closure Ω`, since ellipticity is a closed
+* *The coefficients up to the boundary.* The global Hölder and Schauder theorems used below take
+  their coefficients on $`\operatorname{closure}(\Omega)`. On the bounded Lipschitz domain $`\Omega`
+  the entries of $`A(\cdot, s)` are bounded by $`\Lambda` and have derivatives bounded on
+  $`\Omega \times [-M, M]`, so they are Lipschitz on $`\Omega` uniformly in $`s \in [-M, M]`
+  ({name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), and by the mean value
+  inequality they are Lipschitz in $`s \in [-M, M]` uniformly in $`x \in \Omega`. Extending each
+  entry to $`\operatorname{closure}(\Omega)` by its limit along $`\Omega`
+  ({name}`HolderOnWith.extendFrom_closure`) gives a field $`A'` that agrees with $`A` on $`\Omega`,
+  is uniformly elliptic on $`\operatorname{closure}(\Omega)`, since ellipticity is a closed
   condition, and keeps both Lipschitz bounds there
-  (`TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`).
-  The weak formulation only sees `A` on `Ω`, so `u` solves the problem with `A'` in place of `A`.
-* **The divergence datum.** If `G` has weak divergence `d`, then
-  `∫_Ω ⟨G, ∇ψ⟩ + ∫_Ω f ψ = ∫_Ω (f - d) ψ` for every test function `ψ`
-  (`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`), so `u` is a
-  weak solution with the single `α`-Hölder datum `f - d` in place of `f - div G`.
-* **The boundary values.** On the Lipschitz domain `Ω`, the bounded derivatives of `φ` make it
-  Lipschitz on `Ω`, with gradient `α`-Hölder on `Ω`
-  (`TauCeti.CkHolderSpaceOn.exists_lipschitzOnWith_of_isLipschitzDomain`,
-  `TauCeti.CkHolderSpaceOn.exists_holderOnWith_fderiv_of_isLipschitzDomain`).
-* **`C^{1,α}` up to the boundary.** De Giorgi's estimate up to the boundary for quasilinear
+  ({name}`TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`).
+  The weak formulation only sees $`A` on $`\Omega`, so $`u` solves the problem with $`A'` in place
+  of $`A`.
+* *The divergence datum.* If $`G` has weak divergence $`d`, then
+  $`\int_{\Omega} \langle G, \nabla\psi\rangle + \int_{\Omega} f \psi = \int_{\Omega} (f - d) \psi`
+  for every test function $`\psi`
+  ({name}`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`), so $`u`
+  is a weak solution with the single $`\alpha`-Hölder datum $`f - d` in place of
+  $`f - \operatorname{div}(G)`.
+* *The boundary values.* On the Lipschitz domain $`\Omega`, the bounded derivatives of $`\varphi`
+  make it Lipschitz on $`\Omega`, with gradient $`\alpha`-Hölder on $`\Omega`
+  ({name}`TauCeti.CkHolderSpaceOn.exists_lipschitzOnWith_of_isLipschitzDomain`,
+  {name}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_fderiv_of_isLipschitzDomain`).
+* *$`C^{1,\alpha}` up to the boundary.* De Giorgi's estimate up to the boundary for quasilinear
   equations with Lipschitz boundary values
-  (`TauCeti.PDE.exists_value_ae_eq_and_holderOnWith_closure_of_forall_energyFormH1_quasilinear_eq`)
-  makes `u` agree almost everywhere with a function `ū` that is `γ₀`-Hölder on `Ω`. A `C^{2,α}`
-  boundary has graph charts of class `C^{1,α}`
-  (`Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`), so the global `C^{1,β}` theorem for
-  quasilinear equations with boundary values
-  (`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_quasilinear_eq`),
-  at `β = α`, makes `∇u` agree almost everywhere with a field `h` that is `α`-Hölder on
-  `closure Ω`. The continuous function `ū` has this continuous weak derivative, so it is `C¹` on
-  `Ω` with `∇ū = h`, and Lipschitz on the Lipschitz domain `Ω`
-  (`TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`).
-* **The frozen coefficient is `C^{1,α}` on `Ω`.** By the chain rule the derivative of
-  `x ↦ A(x, ū(x))` is `DA(x, ū(x)) ∘ (id, Dū(x))`. The first factor is `α`-Hölder on `Ω`, since
-  `x ↦ (x, ū(x))` is Lipschitz and takes values in `Ω × [-M, M]` with `M` a bound on `ū`; the second
-  is `α`-Hölder since `h` is; and products of bounded Hölder functions on a bounded set are Hölder
-  (`TauCeti.PDE.exists_holderOnWith_fderiv_comp`).
-* **Linear `C^{2,α}` regularity.** `u` is a weak solution of the linear equation with the frozen
-  coefficient and the boundary values `φ`, and the global linear theorem
-  (`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_contDiffOn`)
+  ({name}`TauCeti.PDE.exists_value_ae_eq_and_holderOnWith_closure_of_forall_energyFormH1_quasilinear_eq`)
+  makes $`u` agree almost everywhere with a function {forward_lean}`ū` that is $`\gamma_0`-Hölder on
+  $`\Omega`. A $`C^{2,\alpha}` boundary has graph charts of class $`C^{1,\alpha}`
+  ({name}`Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`), so the global $`C^{1,\beta}`
+  theorem for quasilinear equations with boundary values
+  ({name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_quasilinear_eq`),
+  at $`\beta = \alpha`, makes $`\nabla u` agree almost everywhere with a field $`h` that is
+  $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)`. The continuous function {forward_lean}`ū`
+  has this continuous weak derivative, so it is $`C^1` on $`\Omega` with $`\nabla \bar{u} = h`, and
+  Lipschitz on the Lipschitz domain $`\Omega`
+  ({name}`TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`).
+* *The frozen coefficient is $`C^{1,\alpha}` on $`\Omega`.* By the chain rule the derivative of
+  $`x \mapsto A(x, \bar{u}(x))` is $`DA(x, \bar{u}(x)) \circ (\operatorname{id}, D\bar{u}(x))`. The
+  first factor is $`\alpha`-Hölder on $`\Omega`, since $`x \mapsto (x, \bar{u}(x))` is Lipschitz and
+  takes values in $`\Omega \times [-M, M]` with $`M` a bound on {forward_lean}`ū`; the second is
+  $`\alpha`-Hölder since $`h` is; and products of bounded Hölder functions on a bounded set are
+  Hölder ({name}`TauCeti.PDE.exists_holderOnWith_fderiv_comp`).
+* *Linear $`C^{2,\alpha}` regularity.* $`u` is a weak solution of the linear equation with the
+  frozen coefficient and the boundary values $`\varphi`, and the global linear theorem
+  ({name}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_contDiffOn`)
   applies.
 
-Since `ū` is already `C^{1,α}`, one pass reaches the exponent `α` of the data.
+Since {forward_lean}`ū` is already $`C^{1,\alpha}`, one pass reaches the exponent $`\alpha` of the
+data.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 6.14 and 8.33, and the regularity of quasilinear equations in Chapter 13.
-* O. A. Ladyzhenskaya, N. N. Ural'tseva, *Linear and Quasilinear Elliptic Equations*, Academic
+* O. A. Ladyzhenskaya, N. N. Ural'tseva, _Linear and Quasilinear Elliptic Equations_, Academic
   Press, 1968, Chapter 4.
 -/
 
@@ -124,11 +142,12 @@ namespace PDE
 variable {n : ℕ} {α : ℝ≥0} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
-/-- **`C^{1,α}` up to the boundary.** Under the hypotheses of
-`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
-for `G = 0`, other than the differentiability of `A`, the weak solution `u` agrees almost
-everywhere on `Ω` with a function `ū` which is bounded, Lipschitz and `C¹` on `Ω`, with `∇ū = h` for
-a field `h` that is `α`-Hölder on `Ω`. -/
+/-- *$`C^{1,\alpha}` up to the boundary.* Under the hypotheses of
+{forward}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
+for $`G = 0`, other than the differentiability of {lean}`A`, the weak solution {lean}`u` agrees
+almost everywhere on {lean}`Ω` with a function {forward_lean}`ū` which is bounded, Lipschitz and
+$`C^1` on {lean}`Ω`, with $`\nabla \bar{u} = h` for a field $`h` that is {lean}`α`-Hölder on
+{lean}`Ω`. -/
 private theorem exists_value_ae_eq_and_lipschitzOnWith_and_hasFDerivAt
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -189,11 +208,12 @@ private theorem exists_value_ae_eq_and_lipschitzOnWith_and_hasFDerivAt
   exact ⟨v, h, M₀, Kv, C, huv, hvC, hder,
     fun x hx => by simpa using hM₀ _ (mem_image_of_mem _ (hΩΩ hx)), hvL, hhH.mono hΩΩ⟩
 
-/-- **`C^{2,α}` regularity with the coefficient hypotheses on `closure Ω`.** The theorem
-`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
-when `A` is moreover uniformly elliptic on `closure Ω` and, for every `M`, `α`-Hölder in `x` on
-`closure Ω` uniformly in `s ∈ [-M, M]` and Lipschitz in `s ∈ [-M, M]` uniformly in
-`x ∈ closure Ω`. -/
+/-- *$`C^{2,\alpha}` regularity with the coefficient hypotheses on
+$`\operatorname{closure}(\Omega)`.* The theorem
+{forward}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
+when {lean}`A` is moreover uniformly elliptic on $`\operatorname{closure}(\Omega)` and, for every
+$`M`, {lean}`α`-Hölder in $`x` on $`\operatorname{closure}(\Omega)` uniformly in $`s \in [-M, M]`
+and Lipschitz in $`s \in [-M, M]` uniformly in $`x \in \operatorname{closure}(\Omega)`. -/
 private theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_closure
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -246,20 +266,26 @@ private theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_o
   rw [← hu ψ]
   exact energyFormH1_congr_ae (huub.mono fun x hx => by simp only [hx]) .rfl .rfl _ _
 
-/-- **Global `C^{2,α}` regularity for quasilinear divergence-form equations with `C^{2,α}` boundary
-values.** Let `0 < α < 1`, let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and let
-`A(x, s)` be a field of matrices which, for every `s`, is uniformly elliptic on `Ω` with constants
-`λ, Λ`, whose entries are `C¹` in `(x, s)` on `Ω × ℝ`, with derivatives `α`-Hölder on `Ω × [-M, M]`
-for every `M`. Let `f` be `α`-Hölder on `Ω`, let the vector field `G` have a weak divergence `d` on
-`Ω` which is `α`-Hölder on `Ω`, and let `φ ∈ C^{2,α}(Ω)` be represented by `g ∈ H¹(Ω)`. If
-`u ∈ H¹(Ω)` is a weak solution of
+/-- *Global $`C^{2,\alpha}` regularity for quasilinear divergence-form equations with
+$`C^{2,\alpha}` boundary values.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+a bounded open set with $`C^{2,\alpha}` boundary, and let $`A(x, s)` be a field of matrices which,
+for every $`s`, is uniformly elliptic on {lean}`Ω` with constants $`\lambda, \Lambda`, whose entries
+are $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives {lean}`α`-Hölder on
+$`\Omega \times [-M, M]` for every $`M`. Let {lean}`f` be {lean}`α`-Hölder on {lean}`Ω`, let the
+vector field {lean}`G` have a weak divergence {lean}`d` on {lean}`Ω` which is {lean}`α`-Hölder on
+{lean}`Ω`, and let $`\varphi \in C^{2,\alpha}(\Omega)` be represented by $`g \in H^1(\Omega)`. If
+$`u \in H^1(\Omega)` is a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div}(G)` in {lean}`Ω`, $`u = \varphi`
+on $`\partial\Omega`,
 
-that is `u - g ∈ H¹₀(Ω)` and `∫_Ω ⟨A(x, u) ∇u, ∇ψ⟩ = ∫_Ω ⟨G, ∇ψ⟩ + ∫_Ω f ψ` for every test
-function `ψ`, then `u` agrees almost everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` such that
-`v - φ` vanishes on `∂Ω`. Every `G` of class `C^{1,α}` on `Ω` qualifies
-(`ContDiffOn.hasWeakDivergenceOn`). Nothing is assumed of `A` outside `Ω × ℝ`. -/
+that is $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\psi\rangle = \int_{\Omega} \langle G, \nabla\psi\rangle + \int_{\Omega} f \psi`
+for every test function $`\psi`, then {lean}`u` agrees almost everywhere on {lean}`Ω` with an
+element $`v` of $`C^{2,\alpha}(\Omega)` such that $`v - \varphi` vanishes on $`\partial\Omega`.
+Every {lean}`G` of class $`C^{1,\alpha}` on {lean}`Ω` qualifies
+({name}`ContDiffOn.hasWeakDivergenceOn`). Nothing is assumed of {lean}`A` outside
+$`\Omega \times \mathbb{R}`. -/
 theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -316,20 +342,26 @@ theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasil
     exact energyFormH1_congr_ae (ae_restrict_of_forall_mem Ω.isOpen.measurableSet fun x hx => by
       simp only [hAA' x hx]) .rfl .rfl _ _
 
-/-- **Global `C^{2,α}` regularity for quasilinear divergence-form equations.** Let `0 < α < 1`, let
-`Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and let `A(x, s)` be a field of matrices
-which, for every `s`, is uniformly elliptic on `Ω` with constants `λ, Λ`, whose entries are `C¹` in
-`(x, s)` on `Ω × ℝ`, with derivatives `α`-Hölder on `Ω × [-M, M]` for every `M`. Let `f` be
-`α`-Hölder on `Ω`, and let the vector field `G` have a weak divergence `g` on `Ω` which is
-`α`-Hölder on `Ω`. If `u ∈ H¹₀(Ω)` is a weak solution of
+/-- *Global $`C^{2,\alpha}` regularity for quasilinear divergence-form equations.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and let $`A(x, s)` be a field of matrices which, for every $`s`, is
+uniformly elliptic on {lean}`Ω` with constants $`\lambda, \Lambda`, whose entries are $`C^1` in
+$`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives {lean}`α`-Hölder on
+$`\Omega \times [-M, M]` for every $`M`. Let {lean}`f` be {lean}`α`-Hölder on {lean}`Ω`, and let the
+vector field {lean}`G` have a weak divergence {lean}`g` on {lean}`Ω` which is {lean}`α`-Hölder on
+{lean}`Ω`. If $`u \in H^1_0(\Omega)` is a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div}(G)` in {lean}`Ω`, $`u = 0` on
+$`\partial\Omega`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, then `u`
-agrees almost everywhere on `Ω` with an element of `C^{2,α}(Ω)` vanishing on `∂Ω`. Every `G` of
-class `C^{1,α}` on `Ω` qualifies: its weak divergence is its classical divergence `tr DG`
-(`ContDiffOn.hasWeakDivergenceOn`), which is `α`-Hölder on `Ω` when `DG` is. For `G = 0` the
-equation is `-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f`. -/
+that is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, then {lean}`u` agrees almost everywhere on {lean}`Ω` with an
+element of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega`. Every {lean}`G` of class
+$`C^{1,\alpha}` on {lean}`Ω` qualifies: its weak divergence is its classical divergence
+$`\operatorname{tr} DG` ({name}`ContDiffOn.hasWeakDivergenceOn`), which is {lean}`α`-Hölder on
+{lean}`Ω` when $`DG` is. For $`G = 0` the equation is
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f`. -/
 theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -357,25 +389,32 @@ theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinea
       (by rw [map_zero, CkHolderSpaceOn.extend_zero]; exact Lp.coeFn_zero ..) hu
   exact ⟨v, by simpa using hv, huv⟩
 
-/-- **The quasilinear Dirichlet problem has a solution in `C^{2,α}`.** Let `0 < α < 1`, let
-`Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and let `A(x, s)` be a field of matrices
-which, on `closure Ω`, is uniformly elliptic with constants `λ, Λ` in `x` for every `s` and, for
-every `M`, `α`-Hölder in `x` with a constant independent of `s ∈ [-M, M]` and Lipschitz in
-`s ∈ [-M, M]` with a constant independent of `x`. Suppose that the entries of `A` are `C¹` in
-`(x, s)` on `Ω × ℝ`, with derivatives `α`-Hölder on `Ω × [-M, M]` for every `M`, let `f` be
-`α`-Hölder on `Ω`, let the vector field `G` have a weak divergence `d` on `Ω` which is `α`-Hölder on
-`Ω`, and let `φ ∈ C^{2,α}(Ω)` be represented by `g ∈ H¹(Ω)`. Then the problem
+/-- *The quasilinear Dirichlet problem has a solution in $`C^{2,\alpha}`.* Let $`0 < \alpha < 1`,
+let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and
+let $`A(x, s)` be a field of matrices which, on $`\operatorname{closure}(\Omega)`, is uniformly
+elliptic with constants $`\lambda, \Lambda` in $`x` for every $`s` and, for every $`M`,
+{lean}`α`-Hölder in $`x` with a constant independent of $`s \in [-M, M]` and Lipschitz in
+$`s \in [-M, M]` with a constant independent of $`x`. Suppose that the entries of {lean}`A` are
+$`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives {lean}`α`-Hölder on
+$`\Omega \times [-M, M]` for every $`M`, let {lean}`f` be {lean}`α`-Hölder on {lean}`Ω`, let the
+vector field {lean}`G` have a weak divergence {lean}`d` on {lean}`Ω` which is {lean}`α`-Hölder on
+{lean}`Ω`, and let $`\varphi \in C^{2,\alpha}(\Omega)` be represented by $`g \in H^1(\Omega)`. Then
+the problem
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div}(G)` in {lean}`Ω`, $`u = \varphi`
+on $`\partial\Omega`
 
-has a weak solution `u ∈ H¹(Ω)`, that is `u - g ∈ H¹₀(Ω)` and
-`∫_Ω ⟨A(x, u) ∇u, ∇ψ⟩ = ∫_Ω ⟨G, ∇ψ⟩ + ∫_Ω f ψ` for every test function `ψ`, which agrees almost
-everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` such that `v - φ` vanishes on `∂Ω`. No
-uniqueness is claimed; that every weak solution has this regularity is
-`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`.
-Every `φ ∈ C^{2,α}(Ω)` has such a representative `g`: it is the restriction of a `C²` function on
-the whole space (`TauCeti.CkHolderSpaceOn.exists_contDiff_eq`), which lies in `H¹(Ω)` on the bounded
-set `Ω` (`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact`). -/
+has a weak solution $`u \in H^1(\Omega)`, that is $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\psi\rangle = \int_{\Omega} \langle G, \nabla\psi\rangle + \int_{\Omega} f \psi`
+for every test function $`\psi`, which agrees almost everywhere on {lean}`Ω` with an element $`v` of
+$`C^{2,\alpha}(\Omega)` such that $`v - \varphi` vanishes on $`\partial\Omega`. No uniqueness is
+claimed; that every weak solution has this regularity is
+{name}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`.
+Every $`\varphi \in C^{2,\alpha}(\Omega)` has such a representative {lean}`g`: it is the restriction
+of a $`C^2` function on the whole space
+({name (scope := "TauCeti.Analysis.Holder.C2HolderBoundary.Extension")}`TauCeti.CkHolderSpaceOn.exists_contDiff_eq`),
+which lies in $`H^1(\Omega)` on the bounded set {lean}`Ω`
+({name}`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact`). -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -431,15 +470,17 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_valu
     exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq hb hbdry hα
       hα1 (fun s => (hA s).mono_set subset_closure) hAC hdA hf hG hdH φ hug hg hu'⟩
 
-/-- **The quasilinear Dirichlet problem with zero boundary values has a solution in `C^{2,α}`.**
+/-- *The quasilinear Dirichlet problem with zero boundary values has a solution in $`C^{2,\alpha}`.*
 Under the hypotheses of
-`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`, the
-problem
+{name}`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`,
+the problem
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = 0` on `∂Ω`
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div}(G)` in {lean}`Ω`, $`u = 0` on
+$`\partial\Omega`
 
-has a weak solution `u ∈ H¹₀(Ω)`, tested against every test function, which agrees almost
-everywhere on `Ω` with an element of `C^{2,α}(Ω)` vanishing on `∂Ω`. No uniqueness is claimed. -/
+has a weak solution $`u \in H^1_0(\Omega)`, tested against every test function, which agrees almost
+everywhere on {lean}`Ω` with an element of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega`.
+No uniqueness is claimed. -/
 theorem exists_forall_energyFormH1_quasilinear_eq_and_value_ae_eq_extend
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)

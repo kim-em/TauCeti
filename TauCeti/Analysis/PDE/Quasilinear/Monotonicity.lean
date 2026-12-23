@@ -9,74 +9,86 @@ public import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Sobolev.Poincare.W1p0
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong monotonicity and Lipschitz dependence for quasilinear equations
 
-On an open set `Ω ⊆ ℝⁿ` consider the quasilinear divergence-form operator
-`Q u = -∂ᵢ(Aⁱʲ(x, u) ∂ⱼu)`, with weak form
+On an open set $`\Omega \subseteq \mathbb{R}^n` consider the quasilinear divergence-form operator
+$`Q u = -\partial_i(A^{ij}(x, u) \partial_j u)`, with weak form
 
-`Q(u, φ) = ∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = TauCeti.PDE.energyFormH1 (fun x ↦ A x (u x)) 0 0 u φ`,
+$`Q(u, \varphi) = \int_\Omega \langle A(x, u) \nabla u, \nabla \varphi \rangle`, which is
+{name}`TauCeti.PDE.energyFormH1` applied to $`x \mapsto A(x, u(x))`, $`0`, $`0`, $`u` and
+$`\varphi`,
 
-where `A(·, s)` is uniformly elliptic with constants `λ, Λ` for every `s` and Lipschitz in `s`,
-`|ηᵀ (A(x, s) - A(x, t)) ξ| ≤ L |s - t| ‖η‖ ‖ξ‖`. The operator `Q` is not monotone in general:
-the dependence of the coefficient on `u` adds the term `(A(x, u) - A(x, v)) ∇v` to the difference
-`A(x, u) ∇u - A(x, v) ∇v`, and nothing controls it when `∇v` is large. Existence of weak
-solutions holds without monotonicity
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), and so does
-uniqueness (`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`), but neither gives a
-quantitative dependence of the solution on the data.
+where $`A(\cdot, s)` is uniformly elliptic with constants $`\lambda, \Lambda` for every $`s` and
+Lipschitz in $`s`, $`|\eta^T (A(x, s) - A(x, t)) \xi| \le L |s - t| \|\eta\| \|\xi\|`. The operator
+$`Q` is not monotone in general: the dependence of the coefficient on $`u` adds the term
+$`(A(x, u) - A(x, v)) \nabla v` to the difference $`A(x, u) \nabla u - A(x, v) \nabla v`, and
+nothing controls it when $`\nabla v` is large. Existence of weak solutions holds without
+monotonicity
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Existence")}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`),
+and so does uniqueness
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Comparison")}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`),
+but neither gives a quantitative dependence of the solution on the data.
 
-This file proves that `Q` is **strongly monotone near a function with bounded gradient**. Suppose
-`Ω` carries the Poincaré inequality `‖w‖₂ ≤ P ‖∇w‖₂` on `W^{1,2}_0(Ω)` and `‖∇v‖ ≤ K` almost
-everywhere. Then for every `u` with `u - v ∈ W^{1,2}_0(Ω)`
+This file proves that $`Q` is *strongly monotone near a function with bounded gradient*. Suppose
+$`\Omega` carries the Poincaré inequality $`\|w\|_2 \le P \|\nabla w\|_2` on $`W^{1,2}_0(\Omega)`
+and $`\|\nabla v\| \le K` almost everywhere. Then for every $`u` with $`u - v \in W^{1,2}_0(\Omega)`
 
-`(λ - L K P) ‖∇(u - v)‖₂² ≤ Q(u, u - v) - Q(v, u - v)`
+$`(\lambda - L K P) \|\nabla(u - v)\|_2^2 \le Q(u, u - v) - Q(v, u - v)`
 
-(`TauCeti.PDE.mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub`). When `L K P < λ` this
-is a strong monotonicity estimate, and it gives **Lipschitz dependence of the solution on the
-forcing** in `H¹`: if `u` and `v` are weak solutions of `Q u = ℓ` and `Q v = ℓ'` with the same
-boundary values and `‖∇v‖ ≤ K`, then
+({forward}`TauCeti.PDE.mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub`). When
+$`L K P < \lambda` this is a strong monotonicity estimate, and it gives *Lipschitz dependence of the
+solution on the forcing* in $`H^1`: if $`u` and $`v` are weak solutions of $`Q u = \mathcal{l}` and
+$`Q v = \mathcal{l}'` with the same boundary values and $`\|\nabla v\| \le K`, then
 
-`‖u - v‖_{H¹} ≤ (P² + 1) ‖ℓ - ℓ'‖ / (λ - L K P)`
+$`\|u - v\|_{H^1} \le (P^2 + 1) \|\ell - \ell'\| / (\lambda - L K P)`
 
-(`TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_quasilinear_eq`), with the bounded-domain form
-`TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`.
-Only `v` needs a bounded gradient. For a coefficient independent of `u` (`L = 0`) the smallness
-condition `L K P < λ` holds for every `K`, but `∇v` must still be essentially bounded; the general
-linear estimate is in `TauCeti/Analysis/PDE/DirichletProblem/ContinuousDependence.lean`.
+({forward}`TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_quasilinear_eq`), with the bounded-domain
+form {forward}`TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`. Only
+$`v` needs a bounded gradient. For a coefficient independent of $`u` ($`L = 0`) the smallness
+condition $`L K P < \lambda` holds for every $`K`, but $`\nabla v` must still be essentially
+bounded; the general linear estimate is in
+{module -checked}`TauCeti.Analysis.PDE.DirichletProblem.ContinuousDependence`.
 
-The dependence on the **boundary values** is Lipschitz as well. If `u - g` and `v - g'` lie in
-`W^{1,2}_0(Ω)`, then
+The dependence on the *boundary values* is Lipschitz as well. If $`u - g` and $`v - g'` lie in
+$`W^{1,2}_0(\Omega)`, then
 
-`‖u - v‖_{H¹} ≤ (P² + 1) (‖ℓ - ℓ'‖ + (Λ + L K) ‖g - g'‖_{H¹}) / (λ - L K P) + ‖g - g'‖_{H¹}`
+$`\|u - v\|_{H^1} \le (P^2 + 1) (\|\ell - \ell'\| + (\Lambda + L K) \|g - g'\|_{H^1}) / (\lambda - L K P) + \|g - g'\|_{H^1}`
 
-(`TauCeti.PDE.norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq`, with the
+({forward}`TauCeti.PDE.norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq`, with the
 bounded-domain form
-`TauCeti.PDE.norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`), so
-under the smallness condition the solution depends Lipschitz continuously on all of its data
-`(ℓ, g)` in `H⁻¹(Ω) × H¹(Ω)`. For `g = g'` this is the estimate above.
+{forward}`TauCeti.PDE.norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`),
+so under the smallness condition the solution depends Lipschitz continuously on all of its data
+$`(\mathcal{l}, g)` in $`H^{-1}(\Omega) \times H^1(\Omega)`. For $`g = g'` this is the estimate
+above.
 
 ## The argument
 
-Write `d = g - g'` and `w = u - v - d ∈ W^{1,2}_0(Ω)`, so `∇u = ∇w + ∇d + ∇v`. Pointwise,
+Write $`d = g - g'` and $`w = u - v - d \in W^{1,2}_0(\Omega)`, so
+$`\nabla u = \nabla w + \nabla d + \nabla v`. Pointwise,
 
-`⟨A(u) ∇u, ∇w⟩ - ⟨A(v) ∇v, ∇w⟩ = ⟨A(u) ∇w, ∇w⟩ + ⟨A(u) ∇d, ∇w⟩ + ⟨(A(u) - A(v)) ∇v, ∇w⟩
-  ≥ λ |∇w|² - Λ |∇d| |∇w| - L K (|w| + |d|) |∇w|`,
+$`\langle A(u) \nabla u, \nabla w \rangle - \langle A(v) \nabla v, \nabla w \rangle = \langle A(u) \nabla w, \nabla w \rangle + \langle A(u) \nabla d, \nabla w \rangle + \langle (A(u) - A(v)) \nabla v, \nabla w \rangle \ge \lambda |\nabla w|^2 - \Lambda |\nabla d| |\nabla w| - L K (|w| + |d|) |\nabla w|`,
 
-by ellipticity, the upper bound `Λ` and the Lipschitz bound with `|u - v| = |w + d|`. Integrating,
-the Cauchy–Schwarz and Poincaré inequalities bound `∫ |w| |∇w| ≤ ‖w‖₂ ‖∇w‖₂ ≤ P ‖∇w‖₂²`, which gives
+by ellipticity, the upper bound $`\Lambda` and the Lipschitz bound with $`|u - v| = |w + d|`.
+Integrating, the Cauchy–Schwarz and Poincaré inequalities bound
+$`\int |w| |\nabla w| \le \|w\|_2 \|\nabla w\|_2 \le P \|\nabla w\|_2^2`, which gives
 
-`(λ - L K P) ‖∇w‖₂² ≤ Q(u, w) - Q(v, w) + (Λ ‖∇d‖₂ + L K ‖d‖₂) ‖∇w‖₂`
+$`(\lambda - L K P) \|\nabla w\|_2^2 \le Q(u, w) - Q(v, w) + (\Lambda \|\nabla d\|_2 + L K \|d\|_2) \|\nabla w\|_2`
 
-(`TauCeti.PDE.mul_norm_gradient_sub_sub_sq_le_energyFormH1_quasilinear_sub_add`); for `d = 0` it is
-the strong monotonicity estimate. For the Lipschitz estimate, test both equations with `w`: the
-difference of the two left-hand sides is `(ℓ - ℓ') w ≤ ‖ℓ - ℓ'‖ ‖w‖_{H¹}`, and
-`‖w‖_{H¹}² = ‖w‖₂² + ‖∇w‖₂² ≤ (P² + 1) ‖∇w‖₂²`. Finally `‖u - v‖_{H¹} ≤ ‖w‖_{H¹} + ‖d‖_{H¹}`.
+({forward}`TauCeti.PDE.mul_norm_gradient_sub_sub_sq_le_energyFormH1_quasilinear_sub_add`); for
+$`d = 0` it is the strong monotonicity estimate. For the Lipschitz estimate, test both equations
+with $`w`: the difference of the two left-hand sides is
+$`(\mathcal{l} - \mathcal{l}') w \le \|\mathcal{l} - \mathcal{l}'\| \|w\|_{H^1}`, and
+$`\|w\|_{H^1}^2 = \|w\|_2^2 + \|\nabla w\|_2^2 \le (P^2 + 1) \|\nabla w\|_2^2`. Finally
+$`\|u - v\|_{H^1} \le \|w\|_{H^1} + \|d\|_{H^1}`.
 
 ## References
 
-* M. Chipot, *Elliptic Equations: An Introductory Course*, Birkhäuser, 2009, Chapter 11
+* M. Chipot, _Elliptic Equations: An Introductory Course_, Birkhäuser, 2009, Chapter 11
   (quasilinear equations).
 -/
 
@@ -93,9 +105,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
   {A : EuclideanSpace ℝ ι → ℝ → Matrix ι ι ℝ} {lam Lam L : ℝ}
 
-/-- The pointwise inequality behind strong monotonicity: if `M` is elliptic with constant `λ` and
-bounded by `Λ`, `|gᵀ (M - N) h| ≤ L |a + c| ‖g‖ ‖h‖` with `0 ≤ L` and `‖h‖ ≤ K`, then
-`gᵀ M (g + k + h) - gᵀ N h ≥ λ ‖g‖² - L K |a| ‖g‖ - (Λ ‖k‖ + L K |c|) ‖g‖`. -/
+/-- The pointwise inequality behind strong monotonicity: if {lean}`M` is elliptic with constant
+$`\lambda` and bounded by $`\Lambda`, $`|g^T (M - N) h| \le L |a + c| \|g\| \|h\|` with $`0 \le L`
+and $`\|h\| \le K`, then
+$`g^T M (g + k + h) - g^T N h \ge \lambda \|g\|^2 - L K |a| \|g\| - (\Lambda \|k\| + L K |c|) \|g\|`.
+-/
 private theorem le_matrixBilinearForm_add_add_sub_of_norm_le {M N : Matrix ι ι ℝ}
     {g k h : EuclideanSpace ℝ ι} {a c K : ℝ} (hL : 0 ≤ L)
     (hM : lam * ‖g‖ ^ 2 ≤ M.toQuadraticForm' g) (hMk : |g ⬝ᵥ (M *ᵥ k)| ≤ Lam * ‖g‖ * ‖k‖)
@@ -114,9 +128,11 @@ private theorem le_matrixBilinearForm_add_add_sub_of_norm_le {M N : Matrix ι ι
   rw [hsplit, matrixBilinearForm_add_sub_matrixBilinearForm]
   linarith [neg_abs_le (g ⬝ᵥ ((M - N) *ᵥ h)), neg_abs_le (g ⬝ᵥ (M *ᵥ k))]
 
-/-- The pointwise form of the monotonicity estimate: almost everywhere on `Ω`, with
-`w = u - v - d` and `‖∇v‖ ≤ K`, the difference of the two energy densities tested against `∇w`
-is at least `λ ‖∇w‖² - L K |w| ‖∇w‖ - Λ ‖∇d‖ ‖∇w‖ - L K |d| ‖∇w‖`. -/
+/-- The pointwise form of the monotonicity estimate: almost everywhere on $`\Omega`, with
+$`w = u - v - d` and $`\|\nabla v\| \le K`, the difference of the two energy densities tested
+against $`\nabla w` is at least
+$`\lambda \|\nabla w\|^2 - L K |w| \|\nabla w\| - \Lambda \|\nabla d\| \|\nabla w\| - L K |d| \|\nabla w\|`.
+-/
 private theorem ae_le_matrixBilinearForm_sub {K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -152,9 +168,10 @@ private theorem ae_le_matrixBilinearForm_sub {K : ℝ}
     ((hA (W1p.value u x)).upper_bound hxΩ (W1p.gradient w x) (W1p.gradient d x)) hMN hxK
   linarith
 
-/-- The integrated form of `ae_le_matrixBilinearForm_sub`: with `w = u - v - d`,
+/-- The integrated form of {name}`ae_le_matrixBilinearForm_sub`: with $`w = u - v - d`,
 
-`λ ‖∇w‖₂² - L K ∫ |w| ‖∇w‖ - Λ ∫ ‖∇d‖ ‖∇w‖ - L K ∫ |d| ‖∇w‖ ≤ Q(u, w) - Q(v, w)`. -/
+$`\lambda \|\nabla w\|_2^2 - L K \int |w| \|\nabla w\| - \Lambda \int \|\nabla d\| \|\nabla w\| - L K \int |d| \|\nabla w\| \le Q(u, w) - Q(v, w)`.
+-/
 private theorem integral_le_energyFormH1_quasilinear_sub {K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -203,17 +220,18 @@ private theorem integral_le_energyFormH1_quasilinear_sub {K : ℝ}
   rw [energyFormH1_zero_zero_eq_setIntegral, energyFormH1_zero_zero_eq_setIntegral]
   linarith
 
-/-- **Strong monotonicity of the quasilinear operator near a function with bounded gradient, for
-different boundary values.** Let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for
-every `s` and Lipschitz in `s` with constant `L ≥ 0`, uniformly in `x ∈ Ω`, and let `Ω` carry the
-Poincaré inequality `‖w‖₂ ≤ P ‖∇w‖₂` on `W^{1,2}_0(Ω)`. Let `u, v, d ∈ W^{1,2}(Ω)`, with
-`x ↦ A(x, u(x))` and `x ↦ A(x, v(x))` measurable, satisfy `w = u - v - d ∈ W^{1,2}_0(Ω)` and
-`‖∇v‖ ≤ K` almost everywhere, with `K ≥ 0`. Then
+/-- *Strong monotonicity of the quasilinear operator near a function with bounded gradient, for
+different boundary values.* Let $`A(x, s)` be uniformly elliptic with constants $`\lambda, \Lambda`
+on $`\Omega` for every $`s` and Lipschitz in $`s` with constant $`L \ge 0`, uniformly in
+$`x \in \Omega`, and let $`\Omega` carry the Poincaré inequality $`\|w\|_2 \le P \|\nabla w\|_2` on
+$`W^{1,2}_0(\Omega)`. Let $`u, v, d \in W^{1,2}(\Omega)`, with $`x \mapsto A(x, u(x))` and
+$`x \mapsto A(x, v(x))` measurable, satisfy $`w = u - v - d \in W^{1,2}_0(\Omega)` and
+$`\|\nabla v\| \le K` almost everywhere, with $`K \ge 0`. Then
 
-`(λ - L K P) ‖∇w‖₂² ≤ ∫_Ω ⟨A(x, u) ∇u - A(x, v) ∇v, ∇w⟩ + (Λ ‖∇d‖₂ + L K ‖d‖₂) ‖∇w‖₂`.
+$`(\lambda - L K P) \|\nabla w\|_2^2 \le \int_\Omega \langle A(x, u) \nabla u - A(x, v) \nabla v, \nabla w \rangle + (\Lambda \|\nabla d\|_2 + L K \|d\|_2) \|\nabla w\|_2`.
 
-For two solutions with boundary values `g` and `g'`, the difference `d = g - g'` of the boundary
-values makes `w` an admissible test function. -/
+For two solutions with boundary values $`g` and $`g'`, the difference $`d = g - g'` of the boundary
+values makes $`w` an admissible test function. -/
 theorem mul_norm_gradient_sub_sub_sq_le_energyFormH1_quasilinear_sub_add {P K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -250,14 +268,16 @@ theorem mul_norm_gradient_sub_sub_sq_le_energyFormH1_quasilinear_sub_add {P K : 
     mul_le_mul_of_nonneg_left (Lp.integral_norm_mul_norm_le _ _) (mul_nonneg hL hK)
   linarith [hmono, hLK, hLam, hLKd]
 
-/-- **Strong monotonicity of the quasilinear operator near a function with bounded gradient.**
-Let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for every `s` and Lipschitz in
-`s` with constant `L ≥ 0`, uniformly in `x ∈ Ω`, and let `Ω` carry the Poincaré inequality
-`‖w‖₂ ≤ P ‖∇w‖₂` on `W^{1,2}_0(Ω)`. Let `u, v ∈ W^{1,2}(Ω)`, with `x ↦ A(x, u(x))` and
-`x ↦ A(x, v(x))` measurable, satisfy `u - v ∈ W^{1,2}_0(Ω)` and `‖∇v‖ ≤ K` almost everywhere,
-with `K ≥ 0`. Then
+/-- *Strong monotonicity of the quasilinear operator near a function with bounded gradient.* Let
+$`A(x, s)` be uniformly elliptic with constants $`\lambda, \Lambda` on $`\Omega` for every $`s` and
+Lipschitz in $`s` with constant $`L \ge 0`, uniformly in $`x \in \Omega`, and let $`\Omega` carry
+the Poincaré inequality $`\|w\|_2 \le P \|\nabla w\|_2` on $`W^{1,2}_0(\Omega)`. Let
+$`u, v \in W^{1,2}(\Omega)`, with $`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))` measurable,
+satisfy $`u - v \in W^{1,2}_0(\Omega)` and $`\|\nabla v\| \le K` almost everywhere, with $`K \ge 0`.
+Then
 
-`(λ - L K P) ‖∇(u - v)‖₂² ≤ ∫_Ω ⟨A(x, u) ∇u - A(x, v) ∇v, ∇(u - v)⟩`. -/
+$`(\lambda - L K P) \|\nabla(u - v)\|_2^2 \le \int_\Omega \langle A(x, u) \nabla u - A(x, v) \nabla v, \nabla(u - v) \rangle`.
+-/
 theorem mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub {P K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -278,8 +298,9 @@ theorem mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub {P K : ℝ}
       hpoincare hAu hAv hvK (by simpa using huv)
 
 omit [DecidableEq ι] in
-/-- Testing two weak equations `Q u = ℓ` and `Q v = ℓ'` with `w ∈ W^{1,2}_0(Ω)` bounds the
-difference of the two energy forms by `‖ℓ - ℓ'‖ ‖w‖`. -/
+/-- Testing two weak equations $`Q u = \mathcal{l}` and $`Q v = \mathcal{l}'` with
+$`w \in W^{1,2}_0(\Omega)` bounds the difference of the two energy forms by
+$`\|\mathcal{l} - \mathcal{l}'\| \|w\|`. -/
 private theorem energyFormH1_sub_le_opNorm_mul_norm {u v w : W1p mu Omega 2}
     {ℓ ℓ' : StrongDual ℝ (W1p0 mu Omega 2)} (hw : w ∈ w1p0Submodule mu Omega 2)
     (hu : ∀ φ : W1p0 mu Omega 2,
@@ -298,17 +319,21 @@ private theorem energyFormH1_sub_le_opNorm_mul_norm {u v w : W1p mu Omega 2}
     _ ≤ ‖ℓ - ℓ'‖ * ‖W‖ := (ℓ - ℓ').le_opNorm W
     _ = ‖ℓ - ℓ'‖ * ‖w‖ := by rw [hW]
 
-/-- **Lipschitz dependence on the forcing and the boundary values for quasilinear equations.**
-Let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for every `s` and Lipschitz in
-`s` with constant `L ≥ 0`, uniformly in `x ∈ Ω`, and let `Ω` carry the Poincaré inequality
-`‖w‖₂ ≤ P ‖∇w‖₂` on `W^{1,2}_0(Ω)`. Let `u, v ∈ W^{1,2}(Ω)` be weak solutions of
+/-- *Lipschitz dependence on the forcing and the boundary values for quasilinear equations.* Let
+$`A(x, s)` be uniformly elliptic with constants $`\lambda, \Lambda` on $`\Omega` for every $`s` and
+Lipschitz in $`s` with constant $`L \ge 0`, uniformly in $`x \in \Omega`, and let $`\Omega` carry
+the Poincaré inequality $`\|w\|_2 \le P \|\nabla w\|_2` on $`W^{1,2}_0(\Omega)`. Let
+$`u, v \in W^{1,2}(\Omega)` be weak solutions of
 
-`-div(A(x, u) ∇u) = ℓ`, `-div(A(x, v) ∇v) = ℓ'`
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}`,
+$`-\operatorname{div}(A(x, v) \nabla v) = \mathcal{l}'`
 
-with boundary values `g` and `g'`, `u - g, v - g' ∈ W^{1,2}_0(Ω)`, and with `x ↦ A(x, u(x))` and
-`x ↦ A(x, v(x))` measurable. If `‖∇v‖ ≤ K` almost everywhere, with `K ≥ 0` and `L K P < λ`, then
+with boundary values {lean}`g` and {lean}`g'`, $`u - g, v - g' \in W^{1,2}_0(\Omega)`, and with
+$`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))` measurable. If $`\|\nabla v\| \le K` almost
+everywhere, with $`K \ge 0` and $`L K P < \lambda`, then
 
-`‖u - v‖_{H¹} ≤ (P² + 1) (‖ℓ - ℓ'‖ + (Λ + L K) ‖g - g'‖_{H¹}) / (λ - L K P) + ‖g - g'‖_{H¹}`. -/
+$`\|u - v\|_{H^1} \le (P^2 + 1) (\|\ell - \ell'\| + (\Lambda + L K) \|g - g'\|_{H^1}) / (\lambda - L K P) + \|g - g'\|_{H^1}`.
+-/
 theorem norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq {P K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -354,17 +379,20 @@ theorem norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq {P K : �
     _ ≤ ‖w‖ + ‖d‖ := norm_add_le w d
     _ ≤ _ := by gcongr
 
-/-- **Lipschitz dependence on the forcing for quasilinear equations.** Let `A(x, s)` be uniformly
-elliptic with constants `λ, Λ` on `Ω` for every `s` and Lipschitz in `s` with constant `L ≥ 0`,
-uniformly in `x ∈ Ω`, and let `Ω` carry the Poincaré inequality `‖w‖₂ ≤ P ‖∇w‖₂` on
-`W^{1,2}_0(Ω)`. Let `u, v ∈ W^{1,2}(Ω)` be weak solutions of
+/-- *Lipschitz dependence on the forcing for quasilinear equations.* Let $`A(x, s)` be uniformly
+elliptic with constants $`\lambda, \Lambda` on $`\Omega` for every $`s` and Lipschitz in $`s` with
+constant $`L \ge 0`, uniformly in $`x \in \Omega`, and let $`\Omega` carry the Poincaré inequality
+$`\|w\|_2 \le P \|\nabla w\|_2` on $`W^{1,2}_0(\Omega)`. Let $`u, v \in W^{1,2}(\Omega)` be weak
+solutions of
 
-`-div(A(x, u) ∇u) = ℓ`, `-div(A(x, v) ∇v) = ℓ'`
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}`,
+$`-\operatorname{div}(A(x, v) \nabla v) = \mathcal{l}'`
 
-with the same boundary values `g`, `u - g, v - g ∈ W^{1,2}_0(Ω)`, and with `x ↦ A(x, u(x))` and
-`x ↦ A(x, v(x))` measurable. If `‖∇v‖ ≤ K` almost everywhere, with `K ≥ 0` and `L K P < λ`, then
+with the same boundary values {lean}`g`, $`u - g, v - g \in W^{1,2}_0(\Omega)`, and with
+$`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))` measurable. If $`\|\nabla v\| \le K` almost
+everywhere, with $`K \ge 0` and $`L K P < \lambda`, then
 
-`‖u - v‖_{H¹} ≤ (P² + 1) ‖ℓ - ℓ'‖ / (λ - L K P)`. -/
+$`\|u - v\|_{H^1} \le (P^2 + 1) \|\ell - \ell'\| / (\lambda - L K P)`. -/
 theorem norm_sub_le_of_forall_energyFormH1_quasilinear_eq {P K : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -386,15 +414,17 @@ theorem norm_sub_le_of_forall_energyFormH1_quasilinear_eq {P K : ℝ}
   simpa using norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq hA hlip hL hK
     hpoincare hLKP hAu hAv hvK hug hvg hu hv
 
-/-- **Lipschitz dependence on the forcing and the boundary values on a bounded domain.** Let
-`Ω ⊆ B(z, R) ⊆ ℝⁿ⁺¹`, let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for every
-`s` and Lipschitz in `s` with constant `L ≥ 0`, uniformly in `x ∈ Ω`. Let `u, v ∈ W^{1,2}(Ω)` be
-weak solutions of `-div(A(x, u) ∇u) = ℓ` and `-div(A(x, v) ∇v) = ℓ'` with boundary values `g` and
-`g'`, and with `x ↦ A(x, u(x))` and `x ↦ A(x, v(x))` measurable. If `‖∇v‖ ≤ K` almost
-everywhere, with `K ≥ 0` and `2 L K R < λ`, then
+/-- *Lipschitz dependence on the forcing and the boundary values on a bounded domain.* Let
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}`, let $`A(x, s)` be uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\Omega` for every $`s` and Lipschitz in $`s` with constant
+$`L \ge 0`, uniformly in $`x \in \Omega`. Let $`u, v \in W^{1,2}(\Omega)` be weak solutions of
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` and
+$`-\operatorname{div}(A(x, v) \nabla v) = \mathcal{l}'` with boundary values {lean}`g` and
+{lean}`g'`, and with $`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))` measurable. If
+$`\|\nabla v\| \le K` almost everywhere, with $`K \ge 0` and $`2 L K R < \lambda`, then
 
-`‖u - v‖_{H¹} ≤ ((2R)² + 1) (‖ℓ - ℓ'‖ + (Λ + L K) ‖g - g'‖_{H¹}) / (λ - 2 L K R) +
-  ‖g - g'‖_{H¹}`. -/
+$`\|u - v\|_{H^1} \le ((2R)^2 + 1) (\|\ell - \ell'\| + (\Lambda + L K) \|g - g'\|_{H^1}) / (\lambda - 2 L K R) + \|g - g'\|_{H^1}`.
+-/
 theorem norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq_of_subset_ball
     {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -421,12 +451,15 @@ theorem norm_sub_le_add_norm_sub_of_forall_energyFormH1_quasilinear_eq_of_subset
     (fun w ↦ W1p.norm_value_le_mul_norm_gradient_of_subset_ball hOmega w.property) hLKR hAu hAv
     hvK hug hvg hu hv
 
-/-- **Lipschitz dependence on the forcing on a bounded domain.** Let `Ω ⊆ B(z, R) ⊆ ℝⁿ⁺¹`, let
-`A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for every `s` and Lipschitz in `s`
-with constant `L ≥ 0`, uniformly in `x ∈ Ω`. Let `u, v ∈ W^{1,2}(Ω)` be weak solutions of
-`-div(A(x, u) ∇u) = ℓ` and `-div(A(x, v) ∇v) = ℓ'` with the same boundary values `g`, and with
-`x ↦ A(x, u(x))` and `x ↦ A(x, v(x))` measurable. If `‖∇v‖ ≤ K` almost everywhere, with `K ≥ 0`
-and `2 L K R < λ`, then `‖u - v‖_{H¹} ≤ ((2R)² + 1) ‖ℓ - ℓ'‖ / (λ - 2 L K R)`. -/
+/-- *Lipschitz dependence on the forcing on a bounded domain.* Let
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}`, let $`A(x, s)` be uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\Omega` for every $`s` and Lipschitz in $`s` with constant
+$`L \ge 0`, uniformly in $`x \in \Omega`. Let $`u, v \in W^{1,2}(\Omega)` be weak solutions of
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` and
+$`-\operatorname{div}(A(x, v) \nabla v) = \mathcal{l}'` with the same boundary values {lean}`g`, and
+with $`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))` measurable. If $`\|\nabla v\| \le K` almost
+everywhere, with $`K \ge 0` and $`2 L K R < \lambda`, then
+$`\|u - v\|_{H^1} \le ((2R)^2 + 1) \|\ell - \ell'\| / (\lambda - 2 L K R)`. -/
 theorem norm_sub_le_of_forall_energyFormH1_quasilinear_eq_of_subset_ball
     {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

@@ -12,60 +12,69 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Freezing
 import TauCeti.Analysis.Sobolev.Wkp.Extension
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,q}` regularity near a flat boundary portion for continuous principal coefficients
+# $`W^{2,q}` regularity near a flat boundary portion for continuous principal coefficients
 
-Let `E` be a finite-dimensional real inner product space, `1 < p, q < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of `ℝ × E`. Let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, so
-that inside `U` the domain is the half-space and its boundary is the hyperplane `∂H`. This file
-proves the boundary part of Gilbarg–Trudinger, Lemma 9.16, near a flat boundary portion: a strong
-solution `u ∈ W^{2,p}(Ω)` of
+Let $`E` be a finite-dimensional real inner product space, $`1 < p, q < \infty`, and let
+$`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of $`\mathbb{R} \times E`. Let $`\Omega`
+and $`U` be open with $`\Omega \cap U = H \cap U`, so that inside $`U` the domain is the half-space
+and its boundary is the hyperplane $`\partial H`. This file proves the boundary part of
+Gilbarg–Trudinger, Lemma 9.16, near a flat boundary portion: a strong solution
+$`u \in W^{2,p}(\Omega)` of
 
-`tr (A D²u) = f` in `Ω`, `u = 0` on `∂Ω ∩ U`,
+$`\operatorname{tr}(A D^2u) = f` in $`\Omega`, $`u = 0` on $`\partial\Omega \cap U`,
 
-with `f`, `u` and the weak gradient `∇u` in `L^q(Ω)`, lies in `W^{2,q}` near every point `x₀` of
-`U` at which the coefficient field `A` is continuous within `Ω`, and elliptic if `x₀` lies in the
-closure of `Ω`
-(`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`).
-The point `x₀` may lie on the boundary hyperplane, where `A x₀` is the boundary value of `A`. The
-boundary condition is that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U`, as
-in the boundary estimate
-`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`. Together
-with the interior statement
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`, this is
-Lemma 9.16 near a flat boundary portion. After flattening the boundary of a `C^{1,1}` domain in
-charts, Lemma 9.16 is the regularity input of Gilbarg–Trudinger's Lemma 9.17, the a priori estimate
-behind the solvability of the Dirichlet problem in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` (Theorem 9.15).
+with $`f`, $`u` and the weak gradient $`\nabla u` in $`L^q(\Omega)`, lies in $`W^{2,q}` near every
+point $`x_0` of $`U` at which the coefficient field $`A` is continuous within $`\Omega`, and
+elliptic if $`x_0` lies in the closure of $`\Omega`
+({forward}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace`).
+The point $`x_0` may lie on the boundary hyperplane, where $`A x_0` is the boundary value of $`A`.
+The boundary condition is that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`U`, as in the boundary estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.ContinuousCoefficient")}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`.
+Together with the interior statement
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`,
+this is Lemma 9.16 near a flat boundary portion. After flattening the boundary of a $`C^{1,1}`
+domain in charts, Lemma 9.16 is the regularity input of Gilbarg–Trudinger's Lemma 9.17, the a priori
+estimate behind the solvability of the Dirichlet problem in
+$`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` (Theorem 9.15).
 
-Lower-order terms `⟪b, ∇u⟫ + c u` with bounded measurable `b` and `c` are covered by moving them
-into `f`, which keeps `f` in `L^q(Ω)` because `u` and `∇u` lie there.
+Lower-order terms $`\langle b, \nabla u\rangle + c u` with bounded measurable $`b` and $`c` are
+covered by moving them into $`f`, which keeps $`f` in $`L^q(\Omega)` because $`u` and $`\nabla u`
+lie there.
 
 ## The argument
 
 This follows the interior statement, with the half-space integrability gain in place of the
-whole-space one. Let `δ` be the constant of the half-space integrability gain
-(`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
-Freeze the coefficient at an operator `A₀` with ellipticity constant `λ`, namely `A₀ = A x₀`
-when `x₀` lies in the closure of `Ω` and the identity otherwise: by continuity within `Ω` there
-is `ρ > 0` with `K = closedBall x₀ (2ρ) ⊆ U` and `‖A x - A₀‖ ≤ δ λ` on `Ω ∩ K`
-(`TauCeti.exists_ball_subset_forall_norm_sub_le`). Let `ζ` be a smooth cutoff equal to `1` on
-`closedBall x₀ ρ` and supported in `B(x₀, 2ρ)`. The product `w = ζ u` has zero boundary values
-and vanishes off `K`, so its extension by zero `W` to `H` lies in `W^{2,p}(H)` with first-order
-part in `W^{1,p}_0(H)`, and its weak Hessian is `ζ D²u + T` on `Ω`, where
-`T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz remainder
-(`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`). So `W` solves
+whole-space one. Let $`\delta` be the constant of the half-space integrability gain
+({name}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
+Freeze the coefficient at an operator $`A_0` with ellipticity constant $`\lambda`, namely
+$`A_0 = A x_0` when $`x_0` lies in the closure of $`\Omega` and the identity otherwise: by
+continuity within $`\Omega` there is $`\rho > 0` with
+$`K = \operatorname{closedBall}(x_0, 2\rho) \subseteq U` and $`\|A(x) - A_0\| \le \delta \lambda` on
+$`\Omega \cap K` ({name}`TauCeti.exists_ball_subset_forall_norm_sub_le`). Let $`\zeta` be a smooth
+cutoff equal to $`1` on $`\operatorname{closedBall}(x_0, \rho)` and supported in $`B(x_0, 2\rho)`.
+The product $`w = \zeta u` has zero boundary values and vanishes off $`K`, so its extension by zero
+$`W` to $`H` lies in $`W^{2,p}(H)` with first-order part in $`W^{1,p}_0(H)`, and its weak Hessian is
+$`\zeta D^2u + T` on $`\Omega`, where
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is the Leibniz
+remainder ({name}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`). So $`W` solves
 
-`tr (Ã D²W) = 1_{Ω ∩ K} (ζ f + tr (A T))` on `H`,
+$`\operatorname{tr}(\tilde{A} D^2W) = 1_{\Omega \cap K} (\zeta f + \operatorname{tr}(A T))` on $`H`,
 
-where `Ã = A` on `Ω ∩ K` and `Ã = A₀` elsewhere, so that `‖Ã - A₀‖ ≤ δ λ` everywhere. The right
-side lies in `L^q(H)` since `A` is bounded on `Ω ∩ K` and `u, ∇u ∈ L^q(Ω)`, and so does the value
-`ζ u` of `W`. The half-space integrability gain places `W` in `W^{2,q}(H)`, and on
-`Ω ∩ B(x₀, ρ)`, where `ζ = 1`, `W` is `u`.
+where {forward_lean}`Ã = A` on $`\Omega \cap K` and {forward_lean}`Ã = A₀` elsewhere, so that
+$`\|\tilde{A} - A_0\| \le \delta \lambda` everywhere. The right side lies in $`L^q(H)` since $`A` is
+bounded on $`\Omega \cap K` and $`u, \nabla u \in L^q(\Omega)`, and so does the value $`\zeta u` of
+$`W`. The half-space integrability gain places $`W` in $`W^{2,q}(H)`, and on
+$`\Omega \cap B(x_0, \rho)`, where $`\zeta = 1`, $`W` is $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16 and the proof of Theorem 9.13 (the estimate near a flat boundary portion).
 -/
 
@@ -81,11 +90,12 @@ open scoped ENNReal NNReal InnerProductSpace Gradient ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **The cutoff of `u`, extended by zero to the half-space.** Let `Ω ∩ U = H ∩ U`, let `K ⊆ U` be
-compact, and let `ζ` be smooth with compact support in `K`. If `ψ u ∈ W^{1,p}_0(Ω)` for every
-smooth `ψ` compactly supported in `U`, some `W ∈ W^{2,p}(H)`, with first-order part in
-`W^{1,p}_0(H)`, has value `1_Ω ζ u` and weak Hessian `1_Ω (ζ D²u + T)` on `H`, where `T` is the
-Leibniz remainder; the remainder is measurable on `Ω`. -/
+/-- *The cutoff of {lean}`u`, extended by zero to the half-space.* Let $`\Omega \cap U = H \cap U`,
+let $`K \subseteq U` be compact, and let $`\zeta` be smooth with compact support in {lean}`K`. If
+$`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`, some
+$`W \in W^{2,p}(H)`, with first-order part in $`W^{1,p}_0(H)`, has value $`1_{\Omega} \zeta u` and
+weak Hessian $`1_{\Omega} (\zeta D^2u + T)` on $`H`, where $`T` is the Leibniz remainder; the
+remainder is measurable on $`\Omega`. -/
 private theorem exists_wkp_normalHalfSpace_value_ae_eq_indicator_mul {a : ℝ}
     {Omega U : Opens (WithLp 2 (ℝ × E))}
     (hΩU : (Omega : Set (WithLp 2 (ℝ × E))) ∩ U =
@@ -132,21 +142,25 @@ private theorem exists_wkp_normalHalfSpace_value_ae_eq_indicator_mul {a : ℝ}
     · rw [h₁, indicator_of_mem hx, indicator_of_mem hx, h₂ hx]
     · rw [h₁, indicator_of_notMem hx, indicator_of_notMem hx]
 
-/-- **`W^{2,q}` regularity near a flat boundary portion for continuous principal coefficients**
-(Gilbarg–Trudinger, Lemma 9.16). Let `1 < p, q < ∞`, let `H = {x | a < x.fst}` be a half-space of
-`ℝ × E`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`. Let `A` be a field of endomorphisms of
-`ℝ × E`, measurable on `Ω`, and let `x₀ ∈ U` be a point at which `A` is continuous within `Ω` and,
-if `x₀` lies in the closure of `Ω`, elliptic: `λ ‖ξ‖² ≤ ⟪A x₀ ξ, ξ⟫` for some `λ > 0`. Let
-`u ∈ W^{2,p}(Ω)` vanish on the flat boundary
-portion, in the sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U`,
-and solve `tr (A D²u) = f` almost everywhere on `Ω`, where `f`, the value of `u` and its weak
-gradient `∇u = TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` lie in `L^q(Ω)`.
-Then there is a ball `B(x₀, ρ) ⊆ U` such that `u` lies in `W^{2,q}(Ω ∩ B(x₀, ρ))`: some element `v`
-of that space has the value and the weak Hessian of `u` there.
+/-- *$`W^{2,q}` regularity near a flat boundary portion for continuous principal coefficients*
+(Gilbarg–Trudinger, Lemma 9.16). Let $`1 < p, q < \infty`, let
+$`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of $`\mathbb{R} \times E`, and let
+$`\Omega` and {lean}`U` be open with $`\Omega \cap U = H \cap U`. Let {lean}`A` be a field of
+endomorphisms of $`\mathbb{R} \times E`, measurable on $`\Omega`, and let $`x_0 \in U` be a point at
+which {lean}`A` is continuous within $`\Omega` and, if {lean}`x₀` lies in the closure of $`\Omega`,
+elliptic: $`\lambda \|\xi\|^2 \le \langle A(x_0) \xi, \xi\rangle` for some $`\lambda > 0`. Let
+$`u \in W^{2,p}(\Omega)` vanish on the flat boundary portion, in the sense that
+$`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`, and solve
+$`\operatorname{tr}(A D^2u) = f` almost everywhere on $`\Omega`, where {lean}`f`, the value of
+{lean}`u` and its weak gradient $`\nabla u`, namely
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, lie in $`L^q(\Omega)`. Then
+there is a ball $`B(x_0, \rho) \subseteq U` such that {lean}`u` lies in
+$`W^{2,q}(\Omega \cap B(x_0, \rho))`: some element $`v` of that space has the value and the weak
+Hessian of {lean}`u` there.
 
-The point `x₀` may lie on the boundary hyperplane, and `A x₀` is then the boundary value of `A`.
-No relation between `p` and `q` is assumed, `A` need not be symmetric, and nothing is assumed
-about `∂Ω` outside `U`. -/
+The point {lean}`x₀` may lie on the boundary hyperplane, and {lean}`A x₀` is then the boundary value
+of {lean}`A`. No relation between {lean}`p` and {lean}`q` is assumed, {lean}`A` need not be
+symmetric, and nothing is assumed about $`\partial\Omega` outside {lean}`U`. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_continuousWithinAt_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) (a : ℝ)
     {Omega U : Opens (WithLp 2 (ℝ × E))}

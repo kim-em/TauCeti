@@ -13,115 +13,147 @@ public import TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Basic
 import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Sigmoid
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted parabolic problems at every Hölder order
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab, let
 
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`
 
-have scalar coefficients in the parabolic Hölder space `C_{par,b}^{k+α}`, and let `w = exp ℓ` be a
-positive time-independent weight whose logarithm `ℓ` is `C²` with partial derivatives `∂ᵢℓ` and
-`∂ᵢ∂ⱼℓ` in `C_b^{k,α}`, so that the derivatives of `ℓ` of orders `1` through `k + 2` are bounded
-and those of order `k + 1` and `k + 2` are `α`-Hölder. The logarithm itself may be unbounded, so
-`w` may grow or decay exponentially at infinity. The **weighted class of order `k`** consists of
-the maps `u` with `u / w ∈ C_{par,b}^{k+2+α}`.
+have scalar coefficients in the parabolic Hölder space $`C_{par,b}^{k+\alpha}`, and let
+$`w = \exp \mathcal{l}` be a positive time-independent weight whose logarithm $`\mathcal{l}` is
+$`C^2` with partial derivatives $`\partial_i \mathcal{l}` and $`\partial_i \partial_j \mathcal{l}`
+in $`C_b^{k,\alpha}`, so that the derivatives of $`\mathcal{l}` of orders $`1` through $`k + 2` are
+bounded and those of order $`k + 1` and $`k + 2` are $`\alpha`-Hölder. The logarithm itself may be
+unbounded, so $`w` may grow or decay exponentially at infinity. The *weighted class of order $`k`*
+consists of the maps $`u` with $`u / w \in C_{par,b}^{k+2+\alpha}`.
 
-For `u = w v`, the conjugation identity `P u = w P_w v` holds, where `P_w` has the same
-second-order coefficients `aⁱʲ` and the coefficients
+For $`u = w v`, the conjugation identity $`P u = w P_w v` holds, where $`P_w` has the same
+second-order coefficients $`a^{ij}` and the coefficients
 
-* `b_wⁱ = bⁱ + ∑ⱼ (aⁱʲ + aʲⁱ) ∂ⱼℓ`;
-* `c_w = c + ∑ᵢⱼ aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∑ᵢ bⁱ ∂ᵢℓ`.
+* $`b_w^i = b^i + \sum_j (a^{ij} + a^{ji}) \partial_j \mathcal{l}`;
+* $`c_w = c + \sum_{ij} a^{ij} (\partial_i \partial_j \mathcal{l} + \partial_i \mathcal{l} \, \partial_j \mathcal{l}) + \sum_i b^i \partial_i \mathcal{l}`.
 
-The derivatives of `ℓ` enter as time-independent maps (`TauCeti.CkHolderSpace.compSlabSpaceL`)
-multiplied by the coefficients in the algebra `C_{par,b}^{k+α}`
-(`ContinuousLinearMap.compParabolicCkHolder₂`), so `b_w` and `c_w` again lie in `C_{par,b}^{k+α}`
-and the conjugated problem is a problem of the same type. The order-`k` initial-data and
-terminal-data isomorphisms of `P_w`
-(`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE`,
-`TauCeti.ParabolicCkHolderSpace.euclideanTerminalDataCLE`) are therefore the solution operators of
-the weighted Cauchy and terminal-value problems: for data with `F / w ∈ C_{par,b}^{k+α}` and
-`G / w ∈ C_b^{k+2,α}`, each problem has exactly one solution in the weighted class of order `k`.
-At `k = 0` this is the weighted theory of `C_b^{2+α,1+α/2}`
-(`TauCeti.ParabolicC2HolderSpace.existsUnique_exp_mul`), now with data and solutions of every
-higher order.
+The derivatives of $`\mathcal{l}` enter as time-independent maps
+({name}`TauCeti.CkHolderSpace.compSlabSpaceL`) multiplied by the coefficients in the algebra
+$`C_{par,b}^{k+\alpha}` ({name}`ContinuousLinearMap.compParabolicCkHolder₂`), so $`b_w` and $`c_w`
+again lie in $`C_{par,b}^{k+\alpha}` and the conjugated problem is a problem of the same type. The
+order-$`k` initial-data and terminal-data isomorphisms of $`P_w`
+({name}`TauCeti.ParabolicCkHolderSpace.euclideanInitialDataCLE`,
+{name}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalDataCLE`) are therefore the solution
+operators of the weighted Cauchy and terminal-value problems: for data with
+$`F / w \in C_{par,b}^{k+\alpha}` and $`G / w \in C_b^{k+2,\alpha}`, each problem has exactly one
+solution in the weighted class of order $`k`. At $`k = 0` this is the weighted theory of
+$`C_b^{2+\alpha,1+\alpha/2}`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.existsUnique_exp_mul`),
+now with data and solutions of every higher order.
 
-The estimates transport in the same way. With `M = 21 (k + 1)² 2ᵏ` the constant of the product
-estimate, `‖b_wⁱ‖ ≤ ‖bⁱ‖ + 2 M ∑ⱼ (‖aⁱʲ‖ + ‖aʲⁱ‖) ‖∂ⱼℓ‖` and similarly for `c_w`, so bounds on the
-coefficients and on the derivatives of `ℓ` bound the conjugated coefficients, and the Schauder
-estimate of order `k` (`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`) applies
-to `P_w`. If `u = w v` is a classical solution of `P u = w g`, then
-`‖v‖_{k+2+α} ≤ C (‖g‖_{k+α} + ‖v(·, 0)‖_{C^{k+2,α}})`, with `C` depending only on the dimension,
-`α`, `k`, the ellipticity constant, bounds on the norms of the coefficients and of the derivatives
-of `ℓ`, and a bound on the horizon. The weighted solution operators of both problems are bounded
-uniformly in the same quantities, and for a fixed weight they depend Lipschitz continuously on the
-coefficients in operator norm, since `b_w` and `c_w` are linear in `a`, `b`, `c`.
+The estimates transport in the same way. With $`M = 21 (k + 1)^2 2^k` the constant of the product
+estimate, $`\|b_w^i\| \le \|b^i\| + 2 M \sum_j (\|a^{ij}\| + \|a^{ji}\|) \|\partial_j \mathcal{l}\|`
+and similarly for $`c_w`, so bounds on the coefficients and on the derivatives of $`\mathcal{l}`
+bound the conjugated coefficients, and the Schauder estimate of order $`k`
+({name}`TauCeti.ParabolicCkHolderSpace.exists_norm_le_parabolicOperatorL`) applies to $`P_w`. If
+$`u = w v` is a classical solution of $`P u = w g`, then
+$`\|v\|_{k+2+\alpha} \le C (\|g\|_{k+\alpha} + \|v(\cdot, 0)\|_{C^{k+2,\alpha}})`, with $`C`
+depending only on the dimension, $`\alpha`, $`k`, the ellipticity constant, bounds on the norms of
+the coefficients and of the derivatives of $`\mathcal{l}`, and a bound on the horizon. The weighted
+solution operators of both problems are bounded uniformly in the same quantities, and for a fixed
+weight they depend Lipschitz continuously on the coefficients in operator norm, since $`b_w` and
+$`c_w` are linear in $`a`, $`b`, $`c`.
 
-For data `F / w = f ∈ C_{par,b}^{k+α}` and `G / w = g` only bounded and uniformly continuous, the
-conjugated problems are solved away from the data time by the solution operators for uniformly
-continuous data (`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL` and
-`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`) with the coefficients
-`a`, `b_w`, `c_w`. So the weighted solutions with uniformly continuous data of order two, `w` times
-`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` or
-`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` with the conjugated coefficients, lie
-in the weighted class of order `k` on `ℝⁿ × [δ, T]`, respectively `ℝⁿ × [0, T - δ]`, are classical
-solutions of `P u = w f`, respectively `P_back u = w f`, there, and satisfy
-`‖u / w‖_{k+2+α} ≤ C max (‖f‖_{k+α}, sup |g|)` there, with `C` uniform as above.
+For data $`F / w = f \in C_{par,b}^{k+\alpha}` and $`G / w = g` only bounded and uniformly
+continuous, the conjugated problems are solved away from the data time by the solution operators for
+uniformly continuous data
+({name}`TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL` and
+{name}`TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL`) with the coefficients
+$`a`, $`b_w`, $`c_w`. So the weighted solutions with uniformly continuous data of order two, $`w`
+times {name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` or
+{name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` with the conjugated
+coefficients, lie in the weighted class of order $`k` on $`\mathbb{R}^n \times [\delta, T]`,
+respectively $`\mathbb{R}^n \times [0, T - \delta]`, are classical solutions of $`P u = w f`,
+respectively $`P_{\mathrm{back}} u = w f`, there, and satisfy
+$`\|u / w\|_{k+2+\alpha} \le C \max (\|f\|_{k+\alpha}, \sup |g|)` there, with $`C` uniform as above.
 
 The conjugation identity is the pointwise computation
-`TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq` applied to the time slices of
-`v`, together with `∂ₜ(w v) = w ∂ₜv`, since `w` does not depend on time; the values of the
-operators of order `k` are read classically through
-`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_slabMk` and
-`TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_slabMk`.
+{name}`TauCeti.PDE.exp_mul_sum_mul_fderiv_fderiv_add_fderiv_add_mul_eq` applied to the time slices
+of $`v`, together with $`\partial_t(w v) = w \partial_t v`, since $`w` does not depend on time; the
+values of the operators of order $`k` are read classically through
+{name}`TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_slabMk` and
+{name}`TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_slabMk`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.ParabolicCkHolderSpace` namespace.
+All declarations are in the {name}`TauCeti.ParabolicCkHolderSpace` namespace.
 
-* `euclideanWeightedFirstOrderCoeff` and `euclideanWeightedZerothOrderCoeff`: the coefficients
-  `b_w` and `c_w` of the conjugated operator, in `C_{par,b}^{k+α}`.
-* `exp_mul_parabolicOperatorL_euclideanWeightedCoeff` and
-  `exp_mul_backwardParabolicOperatorL_euclideanWeightedCoeff`: the conjugation identities
-  `w P_w v = P (w v)` and `w P_back,w v = P_back (w v)`.
-* `parabolicOperatorL_euclideanWeightedCoeff_eq_iff` and
-  `backwardParabolicOperatorL_euclideanWeightedCoeff_eq_iff`: `P_w v = g` exactly when `w v` is a
-  classical solution of `P u = w g`, and likewise backward.
-* `eq_euclideanInitialDataCLE_symm_iff_exp_mul` and `existsUnique_exp_mul`: the weighted Cauchy
-  problem of order `k` and its unique solvability.
-* `eq_euclideanTerminalDataCLE_symm_iff_exp_mul` and `existsUnique_exp_mul_backward`: the same for
-  the weighted terminal-value problem.
-* `norm_euclideanWeightedFirstOrderCoeff_le` and `norm_euclideanWeightedZerothOrderCoeff_le`: the
-  bounds on the conjugated coefficients.
-* `exists_norm_le_of_eq_exp_mul`: the Schauder estimate in the weighted class of order `k`.
-* `exists_norm_euclideanInitialDataCLE_weighted_symm_le` and
-  `exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le`: the uniform bound on the weighted
-  solution operators of the Cauchy problem and their Lipschitz dependence on the coefficients.
-* `exists_norm_euclideanTerminalDataCLE_weighted_symm_le` and
-  `exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le`: the same for the weighted
-  terminal-value problem.
-* `restrictL_euclideanWeightedFirstOrderCoeff` and `restrictL_euclideanWeightedZerothOrderCoeff`:
+* {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanWeightedFirstOrderCoeff)}`euclideanWeightedFirstOrderCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanWeightedZerothOrderCoeff)}`euclideanWeightedZerothOrderCoeff`:
+  the coefficients $`b_w` and $`c_w` of the conjugated operator, in $`C_{par,b}^{k+\alpha}`.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.exp_mul_parabolicOperatorL_euclideanWeightedCoeff)}`exp_mul_parabolicOperatorL_euclideanWeightedCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.exp_mul_backwardParabolicOperatorL_euclideanWeightedCoeff)}`exp_mul_backwardParabolicOperatorL_euclideanWeightedCoeff`:
+  the conjugation identities $`w P_w v = P(w v)` and
+  $`w P_{\mathrm{back},w} v = P_{\mathrm{back}}(w v)`.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.parabolicOperatorL_euclideanWeightedCoeff_eq_iff)}`parabolicOperatorL_euclideanWeightedCoeff_eq_iff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.backwardParabolicOperatorL_euclideanWeightedCoeff_eq_iff)}`backwardParabolicOperatorL_euclideanWeightedCoeff_eq_iff`:
+  $`P_w v = g` exactly when $`w v` is a classical solution of $`P u = w g`, and likewise backward.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.eq_euclideanInitialDataCLE_symm_iff_exp_mul)}`eq_euclideanInitialDataCLE_symm_iff_exp_mul`
+  and {forward (full := TauCeti.ParabolicCkHolderSpace.existsUnique_exp_mul)}`existsUnique_exp_mul`:
+  the weighted Cauchy problem of order $`k` and its unique solvability.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.eq_euclideanTerminalDataCLE_symm_iff_exp_mul)}`eq_euclideanTerminalDataCLE_symm_iff_exp_mul`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.existsUnique_exp_mul_backward)}`existsUnique_exp_mul_backward`:
+  the same for the weighted terminal-value problem.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.norm_euclideanWeightedFirstOrderCoeff_le)}`norm_euclideanWeightedFirstOrderCoeff_le`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.norm_euclideanWeightedZerothOrderCoeff_le)}`norm_euclideanWeightedZerothOrderCoeff_le`:
+  the bounds on the conjugated coefficients.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_le_of_eq_exp_mul)}`exists_norm_le_of_eq_exp_mul`:
+  the Schauder estimate in the weighted class of order $`k`.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_le)}`exists_norm_euclideanInitialDataCLE_weighted_symm_le`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le)}`exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le`:
+  the uniform bound on the weighted solution operators of the Cauchy problem and their Lipschitz
+  dependence on the coefficients.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_le)}`exists_norm_euclideanTerminalDataCLE_weighted_symm_le`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le)}`exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le`:
+  the same for the weighted terminal-value problem.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.restrictL_euclideanWeightedFirstOrderCoeff)}`restrictL_euclideanWeightedFirstOrderCoeff`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.restrictL_euclideanWeightedZerothOrderCoeff)}`restrictL_euclideanWeightedZerothOrderCoeff`:
   restriction to a smaller slab commutes with the conjugation of the coefficients.
-* `derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL` and
-  `derivWithin_add_eq_exp_mul_of_eq_exp_mul_euclideanTerminalSolutionBUCRestrictL`: with uniformly
-  continuous data, the weighted solutions are classical solutions away from the data time.
-* `euclideanCauchySolutionBUCRestrictL_weightedCoeff_apply` and
-  `euclideanTerminalSolutionBUCRestrictL_weightedCoeff_apply`: they are the weighted solutions of
-  order two with uniformly continuous data.
-* `exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le` and
-  `exists_norm_euclideanTerminalSolutionBUCRestrictL_weighted_le`: their Schauder estimates of
-  order `k` away from the data time.
-* `existsUnique_one_add_exp_mul` and `existsUnique_one_add_exp_mul_backward`: on the line, both
-  problems are uniquely solvable at every order in the class `u / (1 + exp x) ∈ C_{par,b}^{k+2+α}`,
-  since the derivatives of `log (1 + exp x)` of every positive order, the derivatives of the
-  sigmoid, lie in `C_b^{k,α}` (`TauCeti.CkHolderSpace.exists_coe_eq_iteratedDeriv_sigmoid`).
+* {forward (full := TauCeti.ParabolicCkHolderSpace.derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL)}`derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.derivWithin_add_eq_exp_mul_of_eq_exp_mul_euclideanTerminalSolutionBUCRestrictL)}`derivWithin_add_eq_exp_mul_of_eq_exp_mul_euclideanTerminalSolutionBUCRestrictL`:
+  with uniformly continuous data, the weighted solutions are classical solutions away from the data
+  time.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanCauchySolutionBUCRestrictL_weightedCoeff_apply)}`euclideanCauchySolutionBUCRestrictL_weightedCoeff_apply`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.euclideanTerminalSolutionBUCRestrictL_weightedCoeff_apply)}`euclideanTerminalSolutionBUCRestrictL_weightedCoeff_apply`:
+  they are the weighted solutions of order two with uniformly continuous data.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le)}`exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.exists_norm_euclideanTerminalSolutionBUCRestrictL_weighted_le)}`exists_norm_euclideanTerminalSolutionBUCRestrictL_weighted_le`:
+  their Schauder estimates of order $`k` away from the data time.
+* {forward (full := TauCeti.ParabolicCkHolderSpace.existsUnique_one_add_exp_mul)}`existsUnique_one_add_exp_mul`
+  and
+  {forward (full := TauCeti.ParabolicCkHolderSpace.existsUnique_one_add_exp_mul_backward)}`existsUnique_one_add_exp_mul_backward`:
+  on the line, both problems are uniquely solvable at every order in the class
+  $`u / (1 + \exp x) \in C_{par,b}^{k+2+\alpha}`, since the derivatives of $`\log(1 + \exp x)` of
+  every positive order, the derivatives of the sigmoid, lie in $`C_b^{k,\alpha}`
+  ({name}`TauCeti.CkHolderSpace.exists_coe_eq_iteratedDeriv_sigmoid`).
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2 (the substitution
-  `u = w v` by a positive weight).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2 (the substitution
+  $`u = w v` by a positive weight).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (solutions with continuous data as limits of solutions with smooth data).
 -/
 
@@ -147,9 +179,10 @@ section Coefficients
 
 variable [Fintype ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- The first-order coefficients `b_wⁱ = bⁱ + ∑ⱼ (aⁱʲ + aʲⁱ) ∂ⱼℓ` of the parabolic operator with
-coefficients `aⁱʲ`, `bⁱ` in `C_{par,b}^{k+α}` conjugated by the weight `exp ℓ`, where `dℓ j` is the
-partial derivative `∂ⱼℓ`, an element of `C_b^{k,α}` on space. -/
+/-- The first-order coefficients $`b_w^i = b^i + \sum_j (a^{ij} + a^{ji}) \partial_j \mathcal{l}` of
+the parabolic operator with coefficients $`a^{ij}`, $`b^i` in $`C_{par,b}^{k+\alpha}` conjugated by
+the weight $`\exp \mathcal{l}`, where {lean}`dℓ` applied to $`j` is the partial derivative
+$`\partial_j \mathcal{l}`, an element of $`C_b^{k,\alpha}` on space. -/
 def euclideanWeightedFirstOrderCoeff (hα : α ≤ 1)
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht)
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht)
@@ -158,10 +191,12 @@ def euclideanWeightedFirstOrderCoeff (hα : α ≤ 1)
   b i + ∑ j, (ContinuousLinearMap.mul ℝ ℝ).compParabolicCkHolder₂ hα (a i j + a j i)
     (CkHolderSpace.compSlabSpaceL ht (dℓ j))
 
-/-- The zeroth-order coefficient `c_w = c + ∑ᵢⱼ aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∑ᵢ bⁱ ∂ᵢℓ` of the
-parabolic operator with coefficients `aⁱʲ`, `bⁱ`, `c` in `C_{par,b}^{k+α}` conjugated by the
-weight `exp ℓ`, where `dℓ i` is the partial derivative `∂ᵢℓ` and `d2ℓ i j` is `∂ᵢ∂ⱼℓ`, elements of
-`C_b^{k,α}` on space. -/
+/-- The zeroth-order coefficient
+$`c_w = c + \sum_{ij} a^{ij} (\partial_i \partial_j \mathcal{l} + \partial_i \mathcal{l} \, \partial_j \mathcal{l}) + \sum_i b^i \partial_i \mathcal{l}`
+of the parabolic operator with coefficients $`a^{ij}`, $`b^i`, {lean}`c` in $`C_{par,b}^{k+\alpha}`
+conjugated by the weight $`\exp \mathcal{l}`, where {lean}`dℓ` applied to $`i` is the partial
+derivative $`\partial_i \mathcal{l}` and $`d2\mathcal{l}(i, j)` is
+$`\partial_i \partial_j \mathcal{l}`, elements of $`C_b^{k,\alpha}` on space. -/
 def euclideanWeightedZerothOrderCoeff (hα : α ≤ 1)
     (a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht)
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht)
@@ -198,7 +233,7 @@ theorem euclideanWeightedZerothOrderCoeff_apply (hα : α ≤ 1)
         ∑ i, b i p * dℓ i (p : ParabolicSpaceTime _).space := by
   simp [euclideanWeightedZerothOrderCoeff, mul_add]
 
-/-- Linearity of the conjugated first-order coefficient in the coefficients `aⁱʲ`, `bⁱ`, for a
+/-- Linearity of the conjugated first-order coefficient in the coefficients $`a^{ij}`, $`b^i`, for a
 fixed weight. -/
 @[simp]
 theorem euclideanWeightedFirstOrderCoeff_sub (hα : α ≤ 1)
@@ -212,8 +247,8 @@ theorem euclideanWeightedFirstOrderCoeff_sub (hα : α ≤ 1)
       Finset.sum_sub_distrib, Finset.sum_add_distrib]
     ring
 
-/-- Linearity of the conjugated zeroth-order coefficient in the coefficients `aⁱʲ`, `bⁱ`, `c`,
-for a fixed weight. -/
+/-- Linearity of the conjugated zeroth-order coefficient in the coefficients $`a^{ij}`, $`b^i`,
+{lean}`c`, for a fixed weight. -/
 @[simp]
 theorem euclideanWeightedZerothOrderCoeff_sub (hα : α ≤ 1)
     (a' : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht)
@@ -248,12 +283,13 @@ theorem restrictL_euclideanWeightedZerothOrderCoeff (hα : α ≤ 1) {t₀' t₁
   ext fun p ↦ by simp
 
 variable (a b c dℓ d2ℓ) in
-/-- **Bound on the conjugated first-order coefficient.**
-`‖b_wⁱ‖ ≤ ‖bⁱ‖ + 2 M ∑ⱼ (‖aⁱʲ‖ + ‖aʲⁱ‖) ‖∂ⱼℓ‖` in `C_{par,b}^{k+α}`, where `M = 21 (k + 1)² 2ᵏ` is
-the constant of the product estimate `ContinuousLinearMap.norm_compParabolicCkHolder₂_le` and the
-factor `2` bounds the time-independent lift of `∂ⱼℓ` to the slab
-(`TauCeti.CkHolderSpace.norm_compSlabSpaceL_apply_le`). This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le`. -/
+/-- *Bound on the conjugated first-order coefficient.*
+$`\|b_w^i\| \le \|b^i\| + 2 M \sum_j (\|a^{ij}\| + \|a^{ji}\|) \|\partial_j \mathcal{l}\|` in
+$`C_{par,b}^{k+\alpha}`, where $`M = 21 (k + 1)^2 2^k` is the constant of the product estimate
+{name}`ContinuousLinearMap.norm_compParabolicCkHolder₂_le` and the factor $`2` bounds the
+time-independent lift of $`\partial_j \mathcal{l}` to the slab
+({name}`TauCeti.CkHolderSpace.norm_compSlabSpaceL_apply_le`). This is the order-{lean}`k` form of
+{name}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le`. -/
 theorem norm_euclideanWeightedFirstOrderCoeff_le (hα : α ≤ 1) (i : ι) :
     ‖euclideanWeightedFirstOrderCoeff hα a b dℓ i‖ ≤
       ‖b i‖ + 2 * (21 * (k + 1) ^ 2 * 2 ^ k) * ∑ j, (‖a i j‖ + ‖a j i‖) * ‖dℓ j‖ := by
@@ -267,11 +303,11 @@ theorem norm_euclideanWeightedFirstOrderCoeff_le (hα : α ≤ 1) (i : ι) :
     _ = _ := by ring
 
 variable (a b c dℓ d2ℓ) in
-/-- **Bound on the conjugated zeroth-order coefficient.**
-`‖c_w‖ ≤ ‖c‖ + 2 M ∑ᵢⱼ ‖aⁱʲ‖ (‖∂ᵢ∂ⱼℓ‖ + 2 M ‖∂ᵢℓ‖ ‖∂ⱼℓ‖) + 2 M ∑ᵢ ‖bⁱ‖ ‖∂ᵢℓ‖` in
-`C_{par,b}^{k+α}`, with `M = 21 (k + 1)² 2ᵏ` as in `norm_euclideanWeightedFirstOrderCoeff_le`.
-This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le`. -/
+/-- *Bound on the conjugated zeroth-order coefficient.*
+$`\|c_w\| \le \|c\| + 2 M \sum_{ij} \|a^{ij}\| (\|\partial_i \partial_j \mathcal{l}\| + 2 M \|\partial_i \mathcal{l}\| \|\partial_j \mathcal{l}\|) + 2 M \sum_i \|b^i\| \|\partial_i \mathcal{l}\|`
+in $`C_{par,b}^{k+\alpha}`, with $`M = 21 (k + 1)^2 2^k` as in
+{name}`norm_euclideanWeightedFirstOrderCoeff_le`. This is the order-{lean}`k` form of
+{name}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le`. -/
 theorem norm_euclideanWeightedZerothOrderCoeff_le (hα : α ≤ 1) :
     ‖euclideanWeightedZerothOrderCoeff hα a b c dℓ d2ℓ‖ ≤
       ‖c‖ + 2 * (21 * (k + 1) ^ 2 * 2 ^ k) * ∑ i, ∑ j, ‖a i j‖ *
@@ -319,8 +355,10 @@ variable [Fintype ι] [DecidableEq ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁} (hα
   {d2ℓ : ι → ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ} {ℓ : EuclideanSpace ℝ ι → ℝ}
 
 omit [DecidableEq ι] in
-/-- The time derivative of a weighted map within the slab: if `u (y, s) = exp (ℓ y) * v (y, s)`,
-then `∂ₜu (x, t) = exp (ℓ x) * ∂ₜv (x, t)`, also at the initial and terminal times. -/
+/-- The time derivative of a weighted map within the slab: if
+$`u(y, s) = \exp(\mathcal{l}(y)) \cdot v(y, s)`, then
+$`\partial_t u(x, t) = \exp(\mathcal{l}(x)) \cdot \partial_t v(x, t)`, also at the initial and
+terminal times. -/
 private theorem derivWithin_eq_exp_mul
     (v : ParabolicCkHolderSpace (k + 2) α (EuclideanSpace ℝ ι) ℝ ht)
     {u : EuclideanSpace ℝ ι → ℝ → ℝ}
@@ -339,13 +377,16 @@ private theorem derivWithin_eq_exp_mul
 
 include hα
 
-/-- **Conjugation by a spatial weight at every order.** Let `ℓ` be `C²` on `ℝⁿ`, with partial
-derivatives `∂ᵢℓ = dℓ i` and `∂ᵢ∂ⱼℓ = d2ℓ i j` in `C_b^{k,α}`, and let `u = exp ℓ * v` on the slab
-for some `v ∈ C_{par,b}^{k+2+α}`. Then the classical parabolic operator
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` is `exp ℓ` times the operator `P_w v` with coefficients
-`aⁱʲ`, `b_wⁱ` (`euclideanWeightedFirstOrderCoeff`) and `c_w` (`euclideanWeightedZerothOrderCoeff`)
-applied to `v`. The time derivative of `u` is taken within the closed time interval, so the
-identity also holds at the initial and terminal times. -/
+/-- *Conjugation by a spatial weight at every order.* Let {lean}`ℓ` be $`C^2` on $`\mathbb{R}^n`,
+with partial derivatives $`\partial_i \mathcal{l}`, given by {lean}`dℓ` at $`i` and
+$`\partial_i \partial_j \mathcal{l} = d2\mathcal{l}(i, j)` in $`C_b^{k,\alpha}`, and let
+$`u = \exp \mathcal{l} \cdot v` on the slab for some $`v \in C_{par,b}^{k+2+\alpha}`. Then the
+classical parabolic operator
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` is
+$`\exp \mathcal{l}` times the operator $`P_w v` with coefficients $`a^{ij}`, $`b_w^i`
+({name}`euclideanWeightedFirstOrderCoeff`) and $`c_w` ({name}`euclideanWeightedZerothOrderCoeff`)
+applied to {lean}`v`. The time derivative of {lean}`u` is taken within the closed time interval, so
+the identity also holds at the initial and terminal times. -/
 theorem exp_mul_parabolicOperatorL_euclideanWeightedCoeff (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -376,10 +417,11 @@ theorem exp_mul_parabolicOperatorL_euclideanWeightedCoeff (hℓ : ContDiff ℝ 2
     map_sum, map_smul, smul_eq_mul, add_mul, Finset.sum_add_distrib] at hspace ⊢
   linear_combination -hspace
 
-/-- **Conjugation of the backward operator by a spatial weight at every order.** Under the
-hypotheses of `exp_mul_parabolicOperatorL_euclideanWeightedCoeff`, the backward operator
-`P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u` applied to `u = exp ℓ * v` is `exp ℓ` times the
-backward operator with the conjugated coefficients `aⁱʲ`, `b_wⁱ`, `c_w` applied to `v`. -/
+/-- *Conjugation of the backward operator by a spatial weight at every order.* Under the hypotheses
+of {name}`exp_mul_parabolicOperatorL_euclideanWeightedCoeff`, the backward operator
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
+applied to $`u = \exp \mathcal{l} \cdot v` is $`\exp \mathcal{l}` times the backward operator with
+the conjugated coefficients $`a^{ij}`, $`b_w^i`, $`c_w` applied to {lean}`v`. -/
 theorem exp_mul_backwardParabolicOperatorL_euclideanWeightedCoeff (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -405,10 +447,12 @@ theorem exp_mul_backwardParabolicOperatorL_euclideanWeightedCoeff (hℓ : ContDi
   rw [backwardParabolicOperatorL_slabMk]
   linear_combination (-2) * htime - hfwd
 
-/-- **Weighted solutions at every order.** For `u = exp ℓ * v` with `v ∈ C_{par,b}^{k+2+α}`, `v`
-solves the conjugated equation `P_w v = g` if and only if `u` is a classical solution of
-`P u = exp ℓ * g`, with the time derivative of `u` taken within the closed time interval: forcing
-terms transform by division by the weight. -/
+/-- *Weighted solutions at every order.* For $`u = \exp \mathcal{l} \cdot v` with
+$`v \in C_{par,b}^{k+2+\alpha}`, {lean}`v` solves the conjugated equation $`P_w v = g` if and only
+if {lean}`u` is a classical solution of $`P(u) = \exp \mathcal{l} \cdot g`, with the time derivative
+of {lean}`u` taken within the closed time interval: forcing terms transform by division by the
+weight.
+-/
 theorem parabolicOperatorL_euclideanWeightedCoeff_eq_iff (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -435,9 +479,10 @@ theorem parabolicOperatorL_euclideanWeightedCoeff_eq_iff (hℓ : ContDiff ℝ 2 
     rw [← exp_mul_parabolicOperatorL_euclideanWeightedCoeff hα hℓ hdℓ hd2ℓ v hu] at hp
     exact mul_left_cancel₀ (exp_pos _).ne' hp
 
-/-- **Weighted solutions of the backward equation at every order.** For `u = exp ℓ * v` with
-`v ∈ C_{par,b}^{k+2+α}`, `v` solves the conjugated backward equation `P_back,w v = g` if and only
-if `u` is a classical solution of `P_back u = exp ℓ * g`. -/
+/-- *Weighted solutions of the backward equation at every order.* For
+$`u = \exp \mathcal{l} \cdot v` with $`v \in C_{par,b}^{k+2+\alpha}`, {lean}`v` solves the
+conjugated backward equation $`P_{\mathrm{back},w} v = g` if and only if {lean}`u` is a classical
+solution of $`P_{\mathrm{back}} u = \exp \mathcal{l} \cdot g`. -/
 theorem backwardParabolicOperatorL_euclideanWeightedCoeff_eq_iff (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -473,12 +518,14 @@ section Solution
 variable [Fintype ι] [DecidableEq ι] {T : ℝ≥0} {dℓ : ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ}
   {d2ℓ : ι → ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ} {ℓ : EuclideanSpace ℝ ι → ℝ}
 
-/-- **The weighted Cauchy problem at every order.** Let `w = exp ℓ` be a spatial weight whose
-logarithm `ℓ` is `C²` with partial derivatives `∂ᵢℓ = dℓ i` and `∂ᵢ∂ⱼℓ = d2ℓ i j` in `C_b^{k,α}`;
-`ℓ` itself may be unbounded. Let `v ∈ C_{par,b}^{k+2+α}` and `u = w v`, and let
-`f ∈ C_{par,b}^{k+α}` and `g ∈ C_b^{k+2,α}`. Then `u` is a classical solution of the Cauchy
-problem `P u = w f`, `u(·, 0) = w g` if and only if `v` is the image of `(f, g)` under the inverse
-of the order-`k` initial-data isomorphism of the conjugated operator `P_w`. -/
+/-- *The weighted Cauchy problem at every order.* Let $`w = \exp \mathcal{l}` be a spatial weight
+whose logarithm {lean}`ℓ` is $`C^2` with partial derivatives $`\partial_i \mathcal{l}`, given by
+{lean}`dℓ` at $`i` and $`\partial_i \partial_j \mathcal{l} = d2\mathcal{l}(i, j)` in
+$`C_b^{k,\alpha}`; {lean}`ℓ` itself may be unbounded. Let $`v \in C_{par,b}^{k+2+\alpha}` and
+$`u = w v`, and let $`f \in C_{par,b}^{k+\alpha}` and $`g \in C_b^{k+2,\alpha}`. Then {lean}`u` is a
+classical solution of the Cauchy problem $`P u = w f`, $`u(\cdot, 0) = w g` if and only if {lean}`v`
+is the image of $`(f, g)` under the inverse of the order-{lean}`k` initial-data isomorphism of the
+conjugated operator $`P_w`. -/
 theorem eq_euclideanInitialDataCLE_symm_iff_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1)
     {hT : (0 : ℝ) < T} {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -510,11 +557,11 @@ theorem eq_euclideanInitialDataCLE_symm_iff_exp_mul (hα₀ : 0 < α) (hα₁ : 
   refine and_congr_right' ⟨fun h x ↦ by rw [hu₀, h], fun h ↦ CkHolderSpace.ext fun x ↦ ?_⟩
   exact mul_left_cancel₀ (exp_pos (ℓ x)).ne' ((hu₀ x).symm.trans (h x))
 
-/-- **Unique solvability of the weighted Cauchy problem at every order.** Let `w = exp ℓ` be a
-spatial weight as in `eq_euclideanInitialDataCLE_symm_iff_exp_mul`. For coefficients in
-`C_{par,b}^{k+α}` with `a` uniformly elliptic and data `f ∈ C_{par,b}^{k+α}`, `g ∈ C_b^{k+2,α}`,
-there is exactly one `v ∈ C_{par,b}^{k+2+α}` such that `u = w v` is a classical solution of
-`P u = w f`, `u(·, 0) = w g`. -/
+/-- *Unique solvability of the weighted Cauchy problem at every order.* Let $`w = \exp \mathcal{l}`
+be a spatial weight as in {name}`eq_euclideanInitialDataCLE_symm_iff_exp_mul`. For coefficients in
+$`C_{par,b}^{k+\alpha}` with {lean}`a` uniformly elliptic and data $`f \in C_{par,b}^{k+\alpha}`,
+$`g \in C_b^{k+2,\alpha}`, there is exactly one $`v \in C_{par,b}^{k+2+\alpha}` such that $`u = w v`
+is a classical solution of $`P u = w f`, $`u(\cdot, 0) = w g`. -/
 theorem existsUnique_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -547,12 +594,13 @@ theorem existsUnique_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ)
   exact (key v (fun y s ↦ exp (ℓ y) * ParabolicC2HolderSpace.timeExtension hT.le v y s) hext).2
     (hv _ hext)
 
-/-- **The weighted terminal-value problem at every order.** Let `w = exp ℓ` be a spatial weight as
-in `eq_euclideanInitialDataCLE_symm_iff_exp_mul`. Let `v ∈ C_{par,b}^{k+2+α}` and `u = w v`, and
-let `f ∈ C_{par,b}^{k+α}` and `g ∈ C_b^{k+2,α}`. Then `u` is a classical solution of the
-terminal-value problem `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = w f`, `u(·, T) = w g` if and only if `v`
-is the image of `(f, g)` under the inverse of the order-`k` terminal-data isomorphism of the
-conjugated backward operator. -/
+/-- *The weighted terminal-value problem at every order.* Let $`w = \exp \mathcal{l}` be a spatial
+weight as in {name}`eq_euclideanInitialDataCLE_symm_iff_exp_mul`. Let
+$`v \in C_{par,b}^{k+2+\alpha}` and $`u = w v`, and let $`f \in C_{par,b}^{k+\alpha}` and
+$`g \in C_b^{k+2,\alpha}`. Then {lean}`u` is a classical solution of the terminal-value problem
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = w f`,
+$`u(\cdot, T) = w g` if and only if {lean}`v` is the image of $`(f, g)` under the inverse of the
+order-{lean}`k` terminal-data isomorphism of the conjugated backward operator. -/
 theorem eq_euclideanTerminalDataCLE_symm_iff_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1)
     {hT : (0 : ℝ) < T} {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -585,11 +633,13 @@ theorem eq_euclideanTerminalDataCLE_symm_iff_exp_mul (hα₀ : 0 < α) (hα₁ :
   refine and_congr_right' ⟨fun h x ↦ by rw [hu₁, h], fun h ↦ CkHolderSpace.ext fun x ↦ ?_⟩
   exact mul_left_cancel₀ (exp_pos (ℓ x)).ne' ((hu₁ x).symm.trans (h x))
 
-/-- **Unique solvability of the weighted terminal-value problem at every order.** Let `w = exp ℓ`
-be a spatial weight as in `eq_euclideanInitialDataCLE_symm_iff_exp_mul`. For coefficients in
-`C_{par,b}^{k+α}` with `a` uniformly elliptic and data `f ∈ C_{par,b}^{k+α}`, `g ∈ C_b^{k+2,α}`,
-there is exactly one `v ∈ C_{par,b}^{k+2+α}` such that `u = w v` is a classical solution of
-`∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = w f`, `u(·, T) = w g`. -/
+/-- *Unique solvability of the weighted terminal-value problem at every order.* Let
+$`w = \exp \mathcal{l}` be a spatial weight as in
+{name}`eq_euclideanInitialDataCLE_symm_iff_exp_mul`. For coefficients in $`C_{par,b}^{k+\alpha}`
+with {lean}`a` uniformly elliptic and data $`f \in C_{par,b}^{k+\alpha}`, $`g \in C_b^{k+2,\alpha}`,
+there is exactly one $`v \in C_{par,b}^{k+2+\alpha}` such that $`u = w v` is a classical solution of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = w f`,
+$`u(\cdot, T) = w g`. -/
 theorem existsUnique_exp_mul_backward (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -631,18 +681,18 @@ section Estimates
 variable [Fintype ι]
 
 variable (ι) in
-/-- The bound `K (1 + 6 n M L + 2 n² M (L + 2 M L²))` on the coefficients of the conjugated
-operator of order `k`, where `K` bounds the coefficients, `L` bounds the derivatives of the
-logarithm of the weight, `n` is the dimension and `M = 21 (k + 1)² 2ᵏ` is the constant of the
-product estimate. -/
+/-- The bound $`K(1 + 6 n M L + 2 n^2 M (L + 2 M L^2))` on the coefficients of the conjugated
+operator of order {lean}`k`, where {lean}`K` bounds the coefficients, {lean}`L` bounds the
+derivatives of the logarithm of the weight, $`n` is the dimension and $`M = 21 (k + 1)^2 2^k` is the
+constant of the product estimate. -/
 private def weightedCoeffBound (k : ℕ) (K L : ℝ≥0) : ℝ≥0 :=
   K * (1 + 6 * Fintype.card ι * (21 * (k + 1) ^ 2 * 2 ^ k) * L +
     2 * Fintype.card ι ^ 2 * (21 * (k + 1) ^ 2 * 2 ^ k) *
       (L + 2 * (21 * (k + 1) ^ 2 * 2 ^ k) * L * L))
 
-/-- The coefficients `aⁱʲ` and the weighted coefficients of order `k` are bounded by
-`weightedCoeffBound ι k K L` when the coefficients are bounded by `K` and the derivatives of the
-logarithm of the weight by `L`. -/
+/-- The coefficients $`a^{ij}` and the weighted coefficients of order {lean}`k` are bounded by
+{lean}`weightedCoeffBound ι k K L` when the coefficients are bounded by {lean}`K` and the
+derivatives of the logarithm of the weight by {lean}`L`. -/
 private theorem norm_weightedCoeff_le (hα : α ≤ 1) {t₀ t₁ : ℝ} {ht : t₀ < t₁} {K L : ℝ≥0}
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht}
     {b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht}
@@ -704,10 +754,10 @@ private theorem norm_weightedCoeff_le (hα : α ≤ 1) {t₀ t₁ : ℝ} {ht : t
         K * (4 * n * M * L) by ring]
     exact le_add_of_nonneg_right (by positivity)
 
-/-- For a fixed weight whose logarithm has derivatives bounded by `L`, the total distance between
-the coefficient triples `(a, b_w, c_w)` and `(a', b'_w, c'_w)` of two conjugated operators of order
-`k` is at most `1 + 6 M L + 4 M² L²` times the total distance between `(a, b, c)` and
-`(a', b', c')`, where `M = 21 (k + 1)² 2ᵏ`. -/
+/-- For a fixed weight whose logarithm has derivatives bounded by {lean}`L`, the total distance
+between the coefficient triples $`(a, b_w, c_w)` and $`(a', b'_w, c'_w)` of two conjugated operators
+of order {lean}`k` is at most $`1 + 6 M L + 4 M^2 L^2` times the total distance between $`(a, b, c)`
+and $`(a', b', c')`, where $`M = 21 (k + 1)^2 2^k`. -/
 private theorem weightedCoeff_sub_le_mul (hα : α ≤ 1) {t₀ t₁ : ℝ} {ht : t₀ < t₁} {L : ℝ≥0}
     {a a' : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht}
     {b b' : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ ht}
@@ -772,17 +822,20 @@ private theorem weightedCoeff_sub_le_mul (hα : α ≤ 1) {t₀ t₁ : ℝ} {ht 
 
 variable [DecidableEq ι]
 
-/-- **The Schauder estimate in a weighted class at every order.** For `0 < α < 1`, `k : ℕ`, an
-ellipticity constant `λ > 0`, a bound `K` on the norms of the coefficients in `C_{par,b}^{k+α}`, a
-bound `L` on the norms of the partial derivatives `∂ᵢℓ` and `∂ᵢ∂ⱼℓ` of the logarithm of the weight
-in `C_b^{k,α}`, and a bound `T₀` on the horizon, there is a constant `C` with the following
-property. On `ℝⁿ × [0, T]`, `T ≤ T₀`, let `u = exp ℓ * v` with `v ∈ C_{par,b}^{k+2+α}`, and let `u`
-be a classical solution of `P u = exp ℓ * g` with `g ∈ C_{par,b}^{k+α}`, where
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. Then
-`‖v‖_{k+2+α} ≤ C (‖g‖_{k+α} + ‖v(·, 0)‖_{C^{k+2,α}})`, that is
-`‖u / w‖_{k+2+α} ≤ C (‖P u / w‖_{k+α} + ‖u(·, 0) / w‖_{C^{k+2,α}})`. The weight itself enters only
-through `L`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_eq_exp_mul`. -/
+/-- *The Schauder estimate in a weighted class at every order.* For $`0 < \alpha < 1`,
+$`k : \mathbb{N}`, an ellipticity constant $`\lambda > 0`, a bound {lean}`K` on the norms of the
+coefficients in $`C_{par,b}^{k+\alpha}`, a bound {lean}`L` on the norms of the partial derivatives
+$`\partial_i \mathcal{l}` and $`\partial_i \partial_j \mathcal{l}` of the logarithm of the weight in
+$`C_b^{k,\alpha}`, and a bound {lean}`T₀` on the horizon, there is a constant $`C` with the
+following property. On $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, let
+$`u = \exp \mathcal{l} \cdot v` with $`v \in C_{par,b}^{k+2+\alpha}`, and let $`u` be a classical
+solution of $`P(u) = \exp \mathcal{l} \cdot g` with $`g \in C_{par,b}^{k+\alpha}`, where
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. Then
+$`\|v\|_{k+2+\alpha} \le C (\|g\|_{k+\alpha} + \|v(\cdot, 0)\|_{C^{k+2,\alpha}})`, that is
+$`\|u / w\|_{k+2+\alpha} \le C (\|P u / w\|_{k+\alpha} + \|u(\cdot, 0) / w\|_{C^{k+2,\alpha}})`. The
+weight itself enters only through {lean}`L`. This is the order-{lean}`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Estimate")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_eq_exp_mul`.
+-/
 theorem exists_norm_le_of_eq_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) {lam : ℝ} (hlam : 0 < lam)
     (k : ℕ) (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -818,14 +871,18 @@ theorem exists_norm_le_of_eq_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) {lam : 
   have h := hest T hT hTT₀ a _ _ ha ha' hb hc v
   rwa [hPv] at h
 
-/-- **The weighted Cauchy problem at every order: uniform bound on the solution operators.** For
-`0 < α < 1`, `k : ℕ`, an ellipticity constant `λ > 0`, a bound `K` on the norms of the coefficients
-in `C_{par,b}^{k+α}`, a bound `L` on the norms of the derivatives `∂ᵢℓ`, `∂ᵢ∂ⱼℓ` of the logarithm
-of the weight in `C_b^{k,α}` and a bound `T₀` on the horizon, the weighted solution operators on
-`ℝⁿ × [0, T]`, `T ≤ T₀`, are bounded uniformly: the solution `u = exp ℓ * v` of
-`P u = exp ℓ * f`, `u(·, 0) = exp ℓ * g` (`eq_euclideanInitialDataCLE_symm_iff_exp_mul`) satisfies
-`‖v‖_{k+2+α} ≤ C max (‖f‖_{k+α}) (‖g‖_{C^{k+2,α}})`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_le`. -/
+/-- *The weighted Cauchy problem at every order: uniform bound on the solution operators.* For
+$`0 < \alpha < 1`, $`k : \mathbb{N}`, an ellipticity constant $`\lambda > 0`, a bound {lean}`K` on
+the norms of the coefficients in $`C_{par,b}^{k+\alpha}`, a bound {lean}`L` on the norms of the
+derivatives $`\partial_i \mathcal{l}`, $`\partial_i \partial_j \mathcal{l}` of the logarithm of the
+weight in $`C_b^{k,\alpha}` and a bound {lean}`T₀` on the horizon, the weighted solution operators
+on $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`, are bounded uniformly: the solution
+$`u = \exp \mathcal{l} \cdot v` of $`P(u) = \exp \mathcal{l} \cdot f`,
+$`u(\cdot, 0) = \exp \mathcal{l} \cdot g` ({name}`eq_euclideanInitialDataCLE_symm_iff_exp_mul`)
+satisfies $`\|v\|_{k+2+\alpha} \le C \max(\|f\|_{k+\alpha}, \|g\|_{C^{k+2,\alpha}})`. This is the
+order-{lean}`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_le`.
+-/
 theorem exists_norm_euclideanInitialDataCLE_weighted_symm_le (hα₀ : 0 < α) (hα₁ : α < 1)
     {lam : ℝ} (hlam : 0 < lam) (k : ℕ) (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -847,12 +904,13 @@ theorem exists_norm_euclideanInitialDataCLE_weighted_symm_le (hα₀ : 0 < α) (
   obtain ⟨ha', hb, hc⟩ := norm_weightedCoeff_le hα₁.le hak hbk hck hdℓ hd2ℓ
   exact hest T hT hTT₀ a _ _ ha ha' hb hc
 
-/-- **The weighted Cauchy problem at every order: Lipschitz dependence on the coefficients.**
-Under the bounds of `exists_norm_euclideanInitialDataCLE_weighted_symm_le`, for a fixed weight the
+/-- *The weighted Cauchy problem at every order: Lipschitz dependence on the coefficients.* Under
+the bounds of {name}`exists_norm_euclideanInitialDataCLE_weighted_symm_le`, for a fixed weight the
 weighted solution operators of two Cauchy problems differ in operator norm by at most
-`C (∑ᵢⱼ ‖aⁱʲ - a'ⁱʲ‖ + ∑ᵢ ‖bⁱ - b'ⁱ‖ + ‖c - c'‖)`, with the norms of `C_{par,b}^{k+α}`. This is the
-order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le`. -/
+$`C (\sum_{ij} \|a^{ij} - a'^{ij}\| + \sum_i \|b^i - b'^i\| + \|c - c'\|)`, with the norms of
+$`C_{par,b}^{k+\alpha}`. This is the order-{lean}`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le`.
+-/
 theorem exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le (hα₀ : 0 < α) (hα₁ : α < 1)
     {lam : ℝ} (hlam : 0 < lam) (k : ℕ) (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -886,13 +944,16 @@ theorem exists_norm_euclideanInitialDataCLE_weighted_symm_sub_le (hα₀ : 0 < �
   exact mul_le_mul_of_nonneg_left (weightedCoeff_sub_le_mul hα₁.le hdℓ hd2ℓ) hC |>.trans_eq
     (by ring)
 
-/-- **The weighted terminal-value problem at every order: uniform bound on the solution
-operators.** Under the bounds of `exists_norm_euclideanInitialDataCLE_weighted_symm_le`, the
-weighted solution operators of the terminal-value problems on `ℝⁿ × [0, T]`, `T ≤ T₀`, are bounded
-uniformly: the solution `u = exp ℓ * v` of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = exp ℓ * f`,
-`u(·, T) = exp ℓ * g` (`eq_euclideanTerminalDataCLE_symm_iff_exp_mul`) satisfies
-`‖v‖_{k+2+α} ≤ C max (‖f‖_{k+α}) (‖g‖_{C^{k+2,α}})`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_le`. -/
+/-- *The weighted terminal-value problem at every order: uniform bound on the solution operators.*
+Under the bounds of {name}`exists_norm_euclideanInitialDataCLE_weighted_symm_le`, the weighted
+solution operators of the terminal-value problems on $`\mathbb{R}^n \times [0, T]`, $`T \le T_0`,
+are bounded uniformly: the solution $`u = \exp \mathcal{l} \cdot v` of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = \exp \mathcal{l} \cdot f`,
+$`u(\cdot, T) = \exp \mathcal{l} \cdot g` ({name}`eq_euclideanTerminalDataCLE_symm_iff_exp_mul`)
+satisfies $`\|v\|_{k+2+\alpha} \le C \max(\|f\|_{k+\alpha}, \|g\|_{C^{k+2,\alpha}})`. This is the
+order-{lean}`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_le`.
+-/
 theorem exists_norm_euclideanTerminalDataCLE_weighted_symm_le (hα₀ : 0 < α) (hα₁ : α < 1)
     {lam : ℝ} (hlam : 0 < lam) (k : ℕ) (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -914,12 +975,13 @@ theorem exists_norm_euclideanTerminalDataCLE_weighted_symm_le (hα₀ : 0 < α) 
   obtain ⟨ha', hb, hc⟩ := norm_weightedCoeff_le hα₁.le hak hbk hck hdℓ hd2ℓ
   exact hest T hT hTT₀ a _ _ ha ha' hb hc
 
-/-- **The weighted terminal-value problem at every order: Lipschitz dependence on the
-coefficients.** Under the bounds of `exists_norm_euclideanTerminalDataCLE_weighted_symm_le`, for
-a fixed weight the weighted solution operators of two terminal-value problems differ in operator
-norm by at most `C (∑ᵢⱼ ‖aⁱʲ - a'ⁱʲ‖ + ∑ᵢ ‖bⁱ - b'ⁱ‖ + ‖c - c'‖)`, with the norms of
-`C_{par,b}^{k+α}`. This is the order-`k` form of
-`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le`. -/
+/-- *The weighted terminal-value problem at every order: Lipschitz dependence on the coefficients.*
+Under the bounds of {name}`exists_norm_euclideanTerminalDataCLE_weighted_symm_le`, for a fixed
+weight the weighted solution operators of two terminal-value problems differ in operator norm by at
+most $`C (\sum_{ij} \|a^{ij} - a'^{ij}\| + \sum_i \|b^i - b'^i\| + \|c - c'\|)`, with the norms of
+$`C_{par,b}^{k+\alpha}`. This is the order-{lean}`k` form of
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Solvability")}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le`.
+-/
 theorem exists_norm_euclideanTerminalDataCLE_weighted_symm_sub_le (hα₀ : 0 < α) (hα₁ : α < 1)
     {lam : ℝ} (hlam : 0 < lam) (k : ℕ) (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -957,9 +1019,10 @@ end Estimates
 
 /-! ### Uniformly continuous data away from the data time
 
-For bounded uniformly continuous data, the conjugated problems are solved on `ℝⁿ × [δ, T]` by
-`euclideanCauchySolutionBUCRestrictL` and on `ℝⁿ × [0, T - δ]` by
-`euclideanTerminalSolutionBUCRestrictL`, with the coefficients `aⁱʲ`, `b_w`, `c_w`. -/
+For bounded uniformly continuous data, the conjugated problems are solved on
+$`\mathbb{R}^n \times [\delta, T]` by {name}`euclideanCauchySolutionBUCRestrictL` and on
+$`\mathbb{R}^n \times [0, T - \delta]` by {name}`euclideanTerminalSolutionBUCRestrictL`, with the
+coefficients $`a^{ij}`, $`b_w`, $`c_w`. -/
 
 section UniformlyContinuousData
 
@@ -975,12 +1038,15 @@ variable [Fintype ι] [DecidableEq ι] (hα₀ : 0 < α) (hα₁ : α < 1) {T : 
   {d2ℓ : ι → ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ} {ℓ : EuclideanSpace ℝ ι → ℝ}
   {δ : ℝ} (hδ : 0 < δ) (hδT : δ < T)
 
-/-- **The weighted Cauchy problem with uniformly continuous initial data at positive times, at
-every order.** Let `w = exp ℓ` be a weight with `∂ᵢℓ`, `∂ᵢ∂ⱼℓ ∈ C_b^{k,α}`, let
-`f ∈ C_{par,b}^{k+α}(ℝⁿ × [0, T])`, let `g` be bounded and uniformly continuous, and let
-`v ∈ C_{par,b}^{k+2+α}(ℝⁿ × [δ, T])` be the solution at positive times of the conjugated Cauchy
-problem `P_w v = f`, `v(·, 0) = g`. Then `u = exp ℓ * v` is a classical solution of
-`P u = exp ℓ * f` on `ℝⁿ × [δ, T]`, with the time derivative of `u` taken within `[δ, T]`. -/
+/-- *The weighted Cauchy problem with uniformly continuous initial data at positive times, at every
+order.* Let $`w = \exp \mathcal{l}` be a weight with $`\partial_i \mathcal{l}`,
+$`\partial_i \partial_j \mathcal{l} \in C_b^{k,\alpha}`, let
+$`f \in C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T])`, let $`g` be bounded and uniformly
+continuous, and let $`v \in C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [\delta, T])` be the solution
+at positive times of the conjugated Cauchy problem $`P_w v = f`, $`v(\cdot, 0) = g`. Then
+$`u = \exp \mathcal{l} \cdot v` is a classical solution of $`P(u) = \exp \mathcal{l} \cdot f` on
+$`\mathbb{R}^n \times [\delta, T]`, with the time derivative of {lean}`u` taken within
+$`[\delta, T]`. -/
 theorem derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL
     (hℓ : ContDiff ℝ 2 ℓ) (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -1008,11 +1074,11 @@ theorem derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestr
   simpa only [restrictL_apply] using
     (parabolicOperatorL_euclideanWeightedCoeff_eq_iff hα₁.le hℓ hdℓ hd2ℓ _ hu _).1 h x t
 
-/-- **The weighted solution with uniformly continuous initial data is of order `k + 2` at positive
-times.** The values of the solution at positive times of the conjugated Cauchy problem of order
-`k` are those of the conjugated solution of order two with uniformly continuous initial data, for
-coefficients `a'`, `b'`, `c'`, derivatives `dℓ'`, `d2ℓ'` and a forcing `f'` of order zero with the
-same values. -/
+/-- *The weighted solution with uniformly continuous initial data is of order $`k + 2` at positive
+times.* The values of the solution at positive times of the conjugated Cauchy problem of order
+{lean}`k` are those of the conjugated solution of order two with uniformly continuous initial data,
+for coefficients {lean}`a'`, {lean}`b'`, {lean}`c'`, derivatives {lean}`dℓ'`, {lean}`d2ℓ'` and a
+forcing {lean}`f'` of order zero with the same values. -/
 theorem euclideanCauchySolutionBUCRestrictL_weightedCoeff_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -1037,13 +1103,17 @@ theorem euclideanCauchySolutionBUCRestrictL_weightedCoeff_apply
     (fun i ↦ by ext q; simp [haa', hbb', hdℓ'])
     (by ext q; simp [haa', hbb', hcc', hdℓ', hd2ℓ']) hff' w p
 
-/-- **The weighted terminal-value problem with uniformly continuous terminal data before the
-terminal time, at every order.** Let `w = exp ℓ` be a weight with `∂ᵢℓ`, `∂ᵢ∂ⱼℓ ∈ C_b^{k,α}`, let
-`f ∈ C_{par,b}^{k+α}(ℝⁿ × [0, T])`, let `g` be bounded and uniformly continuous, and let
-`v ∈ C_{par,b}^{k+2+α}(ℝⁿ × [0, T - δ])` be the solution before the terminal time of the conjugated
-terminal-value problem `P_back,w v = f`, `v(·, T) = g`. Then `u = exp ℓ * v` is a classical solution
-of `∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u = exp ℓ * f` on `ℝⁿ × [0, T - δ]`, with the time derivative of
-`u` taken within `[0, T - δ]`. -/
+/-- *The weighted terminal-value problem with uniformly continuous terminal data before the terminal
+time, at every order.* Let $`w = \exp \mathcal{l}` be a weight with $`\partial_i \mathcal{l}`,
+$`\partial_i \partial_j \mathcal{l} \in C_b^{k,\alpha}`, let
+$`f \in C_{par,b}^{k+\alpha}(\mathbb{R}^n \times [0, T])`, let $`g` be bounded and uniformly
+continuous, and let $`v \in C_{par,b}^{k+2+\alpha}(\mathbb{R}^n \times [0, T - \delta])` be the
+solution before the terminal time of the conjugated terminal-value problem
+$`P_{\mathrm{back},w} v = f`, $`v(\cdot, T) = g`. Then $`u = \exp \mathcal{l} \cdot v` is a
+classical solution of
+$`\partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u = \exp \mathcal{l} \cdot f`
+on $`\mathbb{R}^n \times [0, T - \delta]`, with the time derivative of {lean}`u` taken within
+$`[0, T - \delta]`. -/
 theorem derivWithin_add_eq_exp_mul_of_eq_exp_mul_euclideanTerminalSolutionBUCRestrictL
     (hℓ : ContDiff ℝ 2 ℓ) (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
     (hd2ℓ : ∀ i j x, fderiv ℝ (fderiv ℝ ℓ) x (EuclideanSpace.single i 1)
@@ -1074,11 +1144,11 @@ theorem derivWithin_add_eq_exp_mul_of_eq_exp_mul_euclideanTerminalSolutionBUCRes
   simpa only [restrictL_apply] using
     (backwardParabolicOperatorL_euclideanWeightedCoeff_eq_iff hα₁.le hℓ hdℓ hd2ℓ _ hu _).1 h x t
 
-/-- **The weighted solution with uniformly continuous terminal data is of order `k + 2` before the
-terminal time.** The values of the solution before the terminal time of the conjugated
-terminal-value problem of order `k` are those of the conjugated solution of order two with
-uniformly continuous terminal data, for coefficients `a'`, `b'`, `c'`, derivatives `dℓ'`, `d2ℓ'` and
-a forcing `f'` of order zero with the same values. -/
+/-- *The weighted solution with uniformly continuous terminal data is of order $`k + 2` before the
+terminal time.* The values of the solution before the terminal time of the conjugated terminal-value
+problem of order {lean}`k` are those of the conjugated solution of order two with uniformly
+continuous terminal data, for coefficients {lean}`a'`, {lean}`b'`, {lean}`c'`, derivatives
+{lean}`dℓ'`, {lean}`d2ℓ'` and a forcing {lean}`f'` of order zero with the same values. -/
 theorem euclideanTerminalSolutionBUCRestrictL_weightedCoeff_apply
     {a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b' : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -1104,15 +1174,19 @@ theorem euclideanTerminalSolutionBUCRestrictL_weightedCoeff_apply
     (fun i ↦ by ext q; simp [haa', hbb', hdℓ'])
     (by ext q; simp [haa', hbb', hcc', hdℓ', hd2ℓ']) hff' w p
 
-/-- **Schauder estimate at positive times for the weighted Cauchy problem with uniformly
-continuous initial data, at every order.** For `0 < α < 1`, `k : ℕ`, an ellipticity constant
-`λ > 0`, a bound `K` on the norms of the coefficients in `C_{par,b}^{k+α}`, a bound `L` on the norms
-of the derivatives `∂ᵢℓ`, `∂ᵢ∂ⱼℓ` of the logarithm of the weight in `C_b^{k,α}`, a bound `T₀` on the
-horizon and a time `δ > 0`, there is a constant `C` such that the solution `v` at positive times of
-the conjugated Cauchy problem with data `(f, g) ∈ C_{par,b}^{k+α} × BUC(ℝⁿ)` satisfies
-`‖v‖_{k+2+α;[δ,T]} ≤ C max (‖f‖_{k+α}, sup |g|)` whenever `δ < T ≤ T₀`. Since `v = u / exp ℓ`
-(`derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL`), this bounds the
-weighted solution `u` in the weighted class of order `k` on `ℝⁿ × [δ, T]`. -/
+/-- *Schauder estimate at positive times for the weighted Cauchy problem with uniformly continuous
+initial data, at every order.* For $`0 < \alpha < 1`, $`k : \mathbb{N}`, an ellipticity constant
+$`\lambda > 0`, a bound {lean}`K` on the norms of the coefficients in $`C_{par,b}^{k+\alpha}`, a
+bound {lean}`L` on the norms of the derivatives $`\partial_i \mathcal{l}`,
+$`\partial_i \partial_j \mathcal{l}` of the logarithm of the weight in $`C_b^{k,\alpha}`, a bound
+{lean}`T₀` on the horizon and a time $`\delta > 0`, there is a constant {name}`C` such that the
+solution $`v` at positive times of the conjugated Cauchy problem with data
+$`(f, g) \in C_{par,b}^{k+\alpha} \times \operatorname{BUC}(\mathbb{R}^n)` satisfies
+$`\|v\|_{k+2+\alpha;[\delta,T]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)` whenever
+$`\delta < T \le T_0`. Since $`v = u / \exp \mathcal{l}`
+({name}`derivWithin_sub_eq_exp_mul_of_eq_exp_mul_euclideanCauchySolutionBUCRestrictL`), this bounds
+the weighted solution $`u` in the weighted class of order {lean}`k` on
+$`\mathbb{R}^n \times [\delta, T]`. -/
 theorem exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le {lam : ℝ} (hlam : 0 < lam)
     (k : ℕ) (K L T₀ : ℝ≥0) (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → ∀ hδT : δ < T,
@@ -1137,11 +1211,13 @@ theorem exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le {lam : ℝ} 
   obtain ⟨ha', hb, hc⟩ := norm_weightedCoeff_le hα₁.le hak hbk hck hdℓ hd2ℓ
   exact hest T hT hTT₀ hδT a _ _ ha ha' hb hc
 
-/-- **Schauder estimate before the terminal time for the weighted terminal-value problem with
-uniformly continuous terminal data, at every order.** Under the bounds of
-`exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le`, the solution `v` before the terminal
-time of the conjugated terminal-value problem with data `(f, g) ∈ C_{par,b}^{k+α} × BUC(ℝⁿ)`
-satisfies `‖v‖_{k+2+α;[0,T-δ]} ≤ C max (‖f‖_{k+α}, sup |g|)` whenever `δ < T ≤ T₀`. -/
+/-- *Schauder estimate before the terminal time for the weighted terminal-value problem with
+uniformly continuous terminal data, at every order.* Under the bounds of
+{name}`exists_norm_euclideanCauchySolutionBUCRestrictL_weighted_le`, the solution $`v` before the
+terminal time of the conjugated terminal-value problem with data
+$`(f, g) \in C_{par,b}^{k+\alpha} \times \operatorname{BUC}(\mathbb{R}^n)` satisfies
+$`\|v\|_{k+2+\alpha;[0,T-\delta]} \le C \max(\|f\|_{k+\alpha}, \sup |g|)` whenever
+$`\delta < T \le T_0`. -/
 theorem exists_norm_euclideanTerminalSolutionBUCRestrictL_weighted_le {lam : ℝ} (hlam : 0 < lam)
     (k : ℕ) (K L T₀ : ℝ≥0) (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ → ∀ hδT : δ < T,
@@ -1168,15 +1244,15 @@ theorem exists_norm_euclideanTerminalSolutionBUCRestrictL_weighted_le {lam : ℝ
 
 end UniformlyContinuousData
 
-/-! ### The weight `1 + exp x` on the line -/
+/-! ### The weight $`1 + \exp x` on the line -/
 
 section Line
 
 variable [Unique ι] {T : ℝ≥0}
 
-/-- On the line `ℝ¹ = EuclideanSpace ℝ ι`, the first and second derivatives of the logarithm
-`log (1 + exp x)` of the weight `1 + exp x`, the sigmoid and its derivative, lie in `C_b^{k,α}` for
-every `k`. -/
+/-- On the line $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ ι`, the first and second derivatives of
+the logarithm $`\log(1 + \exp x)` of the weight $`1 + \exp x`, the sigmoid and its derivative, lie
+in $`C_b^{k,\alpha}` for every {lean}`k`. -/
 private theorem exists_fderiv_log_one_add_exp_eq (hα : α ≤ 1) :
     ∃ (dℓ : ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ)
       (d2ℓ : ι → ι → CkHolderSpace k α (EuclideanSpace ℝ ι) ℝ),
@@ -1195,11 +1271,12 @@ private theorem exists_fderiv_log_one_add_exp_eq (hα : α ≤ 1) :
       iteratedDeriv_one]
     simp [P]
 
-/-- **The Cauchy problem on the line with the weight `1 + exp x`, at every order.** On the line
-`ℝ¹ = EuclideanSpace ℝ ι`, for coefficients in `C_{par,b}^{k+α}` with `a` uniformly elliptic and
-data `f ∈ C_{par,b}^{k+α}`, `g ∈ C_b^{k+2,α}`, there is exactly one `v ∈ C_{par,b}^{k+2+α}` such
-that `u = (1 + exp x) v` is a classical solution of `P u = (1 + exp x) f`,
-`u(·, 0) = (1 + exp x) g`. The solution and the data may grow like `exp x` as `x → ∞`. -/
+/-- *The Cauchy problem on the line with the weight $`1 + \exp x`, at every order.* On the line
+$`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ ι`, for coefficients in $`C_{par,b}^{k+\alpha}` with
+{lean}`a` uniformly elliptic and data $`f \in C_{par,b}^{k+\alpha}`, $`g \in C_b^{k+2,\alpha}`,
+there is exactly one $`v \in C_{par,b}^{k+2+\alpha}` such that $`u = (1 + \exp x) v` is a classical
+solution of $`P u = (1 + \exp x) f`, $`u(\cdot, 0) = (1 + \exp x) g`. The solution and the data may
+grow like $`\exp x` as $`x \to \infty`. -/
 theorem existsUnique_one_add_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)
@@ -1224,11 +1301,12 @@ theorem existsUnique_one_add_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (
     exp_log (by positivity)
   simpa only [hw] using existsUnique_exp_mul hα₀ hα₁ hT b c ha hℓ hdℓ hd2ℓ f g
 
-/-- **The terminal-value problem on the line with the weight `1 + exp x`, at every order.** On
-the line `ℝ¹ = EuclideanSpace ℝ ι`, for coefficients in `C_{par,b}^{k+α}` with `a` uniformly
-elliptic and data `f ∈ C_{par,b}^{k+α}`, `g ∈ C_b^{k+2,α}`, there is exactly one
-`v ∈ C_{par,b}^{k+2+α}` such that `u = (1 + exp x) v` is a classical solution of
-`∂ₜu + a ∂ₓ²u + b ∂ₓu + c u = (1 + exp x) f`, `u(·, T) = (1 + exp x) g`. -/
+/-- *The terminal-value problem on the line with the weight $`1 + \exp x`, at every order.* On the
+line $`\mathbb{R}^1` = {lean}`EuclideanSpace ℝ ι`, for coefficients in $`C_{par,b}^{k+\alpha}` with
+{lean}`a` uniformly elliptic and data $`f \in C_{par,b}^{k+\alpha}`, $`g \in C_b^{k+2,\alpha}`,
+there is exactly one $`v \in C_{par,b}^{k+2+\alpha}` such that $`u = (1 + \exp x) v` is a classical
+solution of $`\partial_t u + a \partial_x^2 u + b \partial_x u + c u = (1 + \exp x) f`,
+$`u(\cdot, T) = (1 + \exp x) g`. -/
 theorem existsUnique_one_add_exp_mul_backward (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     {a : ι → ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT}
     (b : ι → ParabolicCkHolderSpace k α (EuclideanSpace ℝ ι) ℝ hT)

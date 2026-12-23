@@ -15,76 +15,89 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic replacement
 
-Let `u ∈ H¹(Ω)`. Its **harmonic replacement** on `Ω` is the weak solution `w` of the Dirichlet
-problem `Δw = 0` in `Ω`, `w = u` on `∂Ω`: the function `w ∈ H¹(Ω)` with `u - w ∈ H¹₀(Ω)` and
-`∫_Ω ⟨∇w, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`. Replacing a function by the solution of the frozen
-problem with the same boundary values on each ball is the comparison step of Campanato's approach
-to Schauder estimates. Two facts make it work:
+Let $`u \in H^1(\Omega)`. Its *harmonic replacement* on $`\Omega` is the weak solution $`w` of the
+Dirichlet problem $`\Delta w = 0` in $`\Omega`, $`w = u` on $`\partial\Omega`: the function
+$`w \in H^1(\Omega)` with $`u - w \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle\nabla w, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`. Replacing a
+function by the solution of the frozen problem with the same boundary values on each ball is the
+comparison step of Campanato's approach to Schauder estimates. Two facts make it work:
 
 * the replacement is harmonic (after modification on a null set), so the decay estimates of
   harmonic functions apply to it;
-* the error `u - w` is controlled in energy by the equation `u` satisfies. If
-  `∫_Ω ⟨∇u, ∇v⟩ = ⟪G, ∇v⟫_{L²}` for every `v ∈ H¹₀(Ω)`, for instance when `u` solves
-  `-Δu = -div G` weakly, then `‖∇(u - w)‖_{L²(Ω)} ≤ ‖G‖_{L²(Ω)}`.
+* the error $`u - w` is controlled in energy by the equation $`u` satisfies. If
+  $`\int_{\Omega} \langle\nabla u, \nabla v\rangle = \langle G, \nabla v\rangle_{L^2}` for every
+  $`v \in H^1_0(\Omega)`, for instance when $`u` solves $`-\Delta u = -\operatorname{div} G` weakly,
+  then $`\|\nabla(u - w)\|_{L^2(\Omega)} \le \|G\|_{L^2(\Omega)}`.
 
-The energy estimate holds for every measurable, uniformly elliptic `a` with constants
-`0 < λ ≤ Λ`, in the form `λ ‖∇(u - w)‖ ≤ ‖G‖` for any `w` with `u - w ∈ H¹₀(Ω)` and
-`a(w, v) = 0` for every `v ∈ H¹₀(Ω)`, as is needed when the frozen problem has a constant
-coefficient matrix other than the identity. Its proof is one line: test the equation for
-`u - w ∈ H¹₀(Ω)` against itself and use ellipticity.
+The energy estimate holds for every measurable, uniformly elliptic $`a` with constants
+$`0 < \lambda \le \Lambda`, in the form $`\lambda \|\nabla(u - w)\| \le \|G\|` for any $`w` with
+$`u - w \in H^1_0(\Omega)` and $`a(w, v) = 0` for every $`v \in H^1_0(\Omega)`, as is needed when
+the frozen problem has a constant coefficient matrix other than the identity. Its proof is one line:
+test the equation for $`u - w \in H^1_0(\Omega)` against itself and use ellipticity.
 
-Harmonicity comes from Weyl's lemma. A function `w ∈ H¹(Ω)` with `∫_Ω ⟨∇w, ∇φ⟩ = 0` for every
-test function `φ` on `Ω` is weakly harmonic, `∫ Δφ • w = -∫ ⟪∇φ, ∇w⟫ = 0`, so it agrees almost
-everywhere on `Ω` with a harmonic function. Existence and uniqueness of the replacement on a
-bounded domain are the Dirichlet problem with boundary values in `H¹(Ω)`,
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
+Harmonicity comes from Weyl's lemma. A function $`w \in H^1(\Omega)` with
+$`\int_{\Omega} \langle\nabla w, \nabla\varphi\rangle = 0` for every test function $`\varphi` on
+$`\Omega` is weakly harmonic,
+$`\int \Delta\varphi \cdot w = -\int \langle\nabla\varphi, \nabla w\rangle = 0`, so it agrees almost
+everywhere on $`\Omega` with a harmonic function. Existence and uniqueness of the replacement on a
+bounded domain are the Dirichlet problem with boundary values in $`H^1(\Omega)`,
+{name (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le`: the energy estimate
-  `λ ‖∇(u - w)‖ ≤ ‖G‖` for the replacement relative to a general elliptic `a`.
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le_add`: the energy estimate
-  `λ ‖∇(u - w)‖ ≤ ‖G‖ + L` when `a(u, v) = ⟪G, ∇v⟫ + ℓ v` with `|ℓ v| ≤ L ‖∇v‖`, as for an
-  equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` with a scalar datum `f`.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule`: stability of
-  the replacement, `‖∇(w₁ - w)‖ ≤ (Λ/λ + 1) ‖∇(f - f₁)‖` for the replacements `w₁, w` of `f₁, f`.
-* `UniformlyEllipticOn.lintegral_enorm_gradient_sq_le_of_forall_energyFormH1_eq_divergence`:
-  the energy estimate `∫_Ω ‖∇u‖² ≤ ∫_Ω (‖F‖/λ)²` for the `H¹₀(Ω)` solution of
-  `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`.
-* `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_of_mem_w1p0Submodule`: the same
-  estimate `‖∇u‖_{L²(Ω)} ≤ ‖G‖_{L²(Ω)} / λ` for `u ∈ H¹₀(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-  against test functions.
-* `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule`: the
-  same estimate with `G ∈ Lᵖ(Ω)`, `p ≥ 2`, on `Ω` of finite measure:
-  `‖∇u‖_{L²(Ω)} ≤ |Ω|^(1/2 - 1/p) λ⁻¹ ‖G‖_{Lᵖ(Ω)}`;
-  `UniformlyEllipticOn.eLpNorm_gradient_two_le_toNNReal_mul_eLpNorm_of_mem_w1p0Submodule`
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le`: the energy estimate
+  $`\lambda \|\nabla(u - w)\| \le \|G\|` for the replacement relative to a general elliptic $`a`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le_add`: the energy estimate
+  $`\lambda \|\nabla(u - w)\| \le \|G\| + L` when $`a(u, v) = \langle G, \nabla v\rangle + \ell(v)`
+  with $`|\mathcal{l} v| \le L \|\nabla v\|`, as for an equation
+  $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` with a scalar datum $`f`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule`:
+  stability of the replacement, $`\|\nabla(w_1 - w)\| \le (\Lambda/\lambda + 1) \|\nabla(f - f_1)\|`
+  for the replacements $`w_1, w` of $`f_1, f`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.lintegral_enorm_gradient_sq_le_of_forall_energyFormH1_eq_divergence)}`UniformlyEllipticOn.lintegral_enorm_gradient_sq_le_of_forall_energyFormH1_eq_divergence`:
+  the energy estimate $`\int_{\Omega} \|\nabla u\|^2 \le \int_{\Omega} (\|F\|/\lambda)^2` for the
+  $`H^1_0(\Omega)` solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_of_mem_w1p0Submodule`: the same
+  estimate $`\|\nabla u\|_{L^2(\Omega)} \le \|G\|_{L^2(\Omega)} / \lambda` for
+  $`u \in H^1_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` against
+  test functions.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule`:
+  the same estimate with $`G \in L^p(\Omega)`, $`p \ge 2`, on $`\Omega` of finite measure:
+  $`\|\nabla u\|_{L^2(\Omega)} \le |\Omega|^{1/2 - 1/p} \lambda^{-1} \|G\|_{L^p(\Omega)}`;
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_toNNReal_mul_eLpNorm_of_mem_w1p0Submodule)}`UniformlyEllipticOn.eLpNorm_gradient_two_le_toNNReal_mul_eLpNorm_of_mem_w1p0Submodule`
   states it with the finite factor as a nonnegative real.
-* `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_of_forall_energyFormH1_transpose_eq`:
-  the energy estimate `‖∇v‖_{L²(Ω)} ≤ λ⁻¹ ‖g‖_{L²(Ω)}` for the `H¹₀(Ω)` solution of the adjoint
-  problem `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ`.
-* `TauCeti.PDE.exists_harmonicOnNhd_ae_eq_of_forall_energyFormH1_eq_zero`: a function of `H¹(Ω)`
-  that solves `Δw = 0` weakly agrees almost everywhere with a harmonic function.
-* `TauCeti.PDE.W1p.exists_harmonicOnNhd_ae_eq_gradient`: so does its weak gradient, since the
-  weak derivatives of a weakly harmonic function are weakly harmonic.
-* `TauCeti.PDE.exists_sub_mem_w1p0Submodule_harmonicOnNhd_ae_eq_of_subset_ball`: **harmonic
-  replacement** on a bounded domain, with its harmonic representative and the energy estimate.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_zero`: the
-  replacement relative to a general elliptic `a` on an open set contained in a ball.
-* `UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le`,
-  in the `TauCeti.PDE` namespace: the replacement relative to a general elliptic `a` on a ball
-  inside `Ω`, for a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` on `Ω`, with its energy distance
-  `∫_{B_r} ‖∇u - ∇w‖² ≤ λ⁻² ∫_{B_r} ‖G - c‖²`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_of_forall_energyFormH1_transpose_eq`:
+  the energy estimate $`\|\nabla v\|_{L^2(\Omega)} \le \lambda^{-1} \|g\|_{L^2(\Omega)}` for the
+  $`H^1_0(\Omega)` solution of the adjoint problem
+  $`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i`.
+* {forward}`TauCeti.PDE.exists_harmonicOnNhd_ae_eq_of_forall_energyFormH1_eq_zero`: a function of
+  $`H^1(\Omega)` that solves $`\Delta w = 0` weakly agrees almost everywhere with a harmonic
+  function.
+* {forward}`TauCeti.PDE.W1p.exists_harmonicOnNhd_ae_eq_gradient`: so does its weak gradient, since
+  the weak derivatives of a weakly harmonic function are weakly harmonic.
+* {forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_harmonicOnNhd_ae_eq_of_subset_ball`: *harmonic
+  replacement* on a bounded domain, with its harmonic representative and the energy estimate.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_zero`:
+  the replacement relative to a general elliptic $`a` on an open set contained in a ball.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le)}`UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le`,
+  in the TauCeti.PDE namespace: the replacement relative to a general elliptic $`a` on a ball inside
+  $`\Omega`, for a weak solution of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` on
+  $`\Omega`, with its energy distance
+  $`\int_{B_r} \|\nabla u - \nabla w\|^2 \le \lambda^{-2} \int_{B_r} \|G - c\|^2`.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.3 (Schauder estimates by comparison with
   the frozen problem).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.2.
 -/
 
 public section
@@ -101,14 +114,18 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- **The energy estimate for the replacement, with a further datum.** Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let `u, w ∈ H¹(Ω)` have the same boundary
-values, `u - w ∈ H¹₀(Ω)`, with `w` a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼw) = 0`, that is `a(w, v) = 0`
-for every `v ∈ H¹₀(Ω)`. If `a(u, v) = ⟪G, ∇v⟫_{L²} + ℓ v` for every `v ∈ H¹₀(Ω)`, where
-`G ∈ L²(Ω; ℝⁿ)` and `|ℓ v| ≤ L ‖∇v‖_{L²}` on `H¹₀(Ω)`, then `λ ‖∇(u - w)‖_{L²} ≤ ‖G‖_{L²} + L`.
+/-- *The energy estimate for the replacement, with a further datum.* Let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u, w \in H^1(\Omega)` have the same boundary values, $`u - w \in H^1_0(\Omega)`, with {lean}`w` a
+weak solution of $`-\partial_i(a^{ij} \partial_j w) = 0`, that is $`a(w, v) = 0` for every
+$`v \in H^1_0(\Omega)`. If $`a(u, v) = \langle G, \nabla v\rangle_{L^2} + \ell(v)` for every
+$`v \in H^1_0(\Omega)`, where $`G \in L^2(\Omega; \mathbb{R}^n)` and
+$`|\mathcal{l} v| \le L \|\nabla v\|_{L^2}` on $`H^1_0(\Omega)`, then
+$`\lambda \|\nabla(u - w)\|_{L^2} \le \|G\|_{L^2} + L`.
 
-For `u` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G`, the functional is `ℓ v = ⟪f, v⟫_{L²}`, and a Poincaré
-inequality `‖v‖_{L²} ≤ P ‖∇v‖_{L²}` on `H¹₀(Ω)` gives `L = P ‖f‖_{L²}`. -/
+For {lean}`u` solving $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G`, the functional
+is $`\ell(v) = \langle f, v\rangle_{L^2}`, and a Poincaré inequality
+$`\|v\|_{L^2} \le P \|\nabla v\|_{L^2}` on $`H^1_0(\Omega)` gives $`L = P \|f\|_{L^2}`. -/
 theorem UniformlyEllipticOn.mul_norm_gradient_sub_le_add [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -148,11 +165,13 @@ theorem UniformlyEllipticOn.mul_norm_gradient_sub_le_add [DecidableEq ι]
     positivity
   · exact le_of_mul_le_mul_right (by nlinarith) hpos
 
-/-- **The energy estimate for the replacement.** Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `0 < λ ≤ Λ`, and let `u, w ∈ H¹(Ω)` have the same boundary values,
-`u - w ∈ H¹₀(Ω)`, with `w` a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼw) = 0`, that is `a(w, v) = 0` for
-every `v ∈ H¹₀(Ω)`. If the functional `v ↦ a(u, v)` on `H¹₀(Ω)` is represented by a field
-`G ∈ L²(Ω; ℝⁿ)` as `a(u, v) = ⟪G, ∇v⟫_{L²}`, then `λ ‖∇(u - w)‖_{L²} ≤ ‖G‖_{L²}`. -/
+/-- *The energy estimate for the replacement.* Let {lean}`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, and let $`u, w \in H^1(\Omega)` have the same
+boundary values, $`u - w \in H^1_0(\Omega)`, with {lean}`w` a weak solution of
+$`-\partial_i(a^{ij} \partial_j w) = 0`, that is $`a(w, v) = 0` for every $`v \in H^1_0(\Omega)`. If
+the functional $`v \mapsto a(u, v)` on $`H^1_0(\Omega)` is represented by a field
+$`G \in L^2(\Omega; \mathbb{R}^n)` as $`a(u, v) = \langle G, \nabla v\rangle_{L^2}`, then
+$`\lambda \|\nabla(u - w)\|_{L^2} \le \|G\|_{L^2}`. -/
 theorem UniformlyEllipticOn.mul_norm_gradient_sub_le [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -166,11 +185,13 @@ theorem UniformlyEllipticOn.mul_norm_gradient_sub_le [DecidableEq ι]
   simpa using h.mul_norm_gradient_sub_le_add ha huw hw le_rfl (ℓ := 0)
     (fun _ => by simp) fun v => by simpa using hG v
 
-/-- **Stability of the replacement.** Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ`, and let `w₁, w ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼ·) = 0` weakly, with the
-boundary values of `f₁` and `f`: `f₁ - w₁, f - w ∈ H¹₀(Ω)`. Then
-`‖∇(w₁ - w)‖ ≤ (Λ/λ + 1) ‖∇(f - f₁)‖` in `L²(Ω)`: `w₁ + (f - f₁)` has the boundary values of `w`
-and solves the equation with the bounded functional `a(f - f₁, ·)`. -/
+/-- *Stability of the replacement.* Let {lean}`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda`, and let $`w_1, w \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j \cdot) = 0` weakly, with the boundary values of {lean}`f₁` and
+{lean}`f`: $`f_1 - w_1, f - w \in H^1_0(\Omega)`. Then
+$`\|\nabla(w_1 - w)\| \le (\Lambda/\lambda + 1) \|\nabla(f - f_1)\|` in $`L^2(\Omega)`:
+$`w_1 + (f - f_1)` has the boundary values of {lean}`w` and solves the equation with the bounded
+functional $`a(f - f_1, \cdot)`. -/
 theorem UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -206,11 +227,14 @@ theorem UniformlyEllipticOn.norm_gradient_sub_le_of_sub_mem_w1p0Submodule [Decid
     exact hest
   linarith
 
-/-- **The energy estimate for a divergence datum.** Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `0 < λ ≤ Λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`, that is `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. Then
-`∫_Ω ‖∇u‖² ≤ ∫_Ω (‖F‖/λ)²`. This is the case `w = 0`, `G = -F` of
-`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le`, written with lower integrals. -/
+/-- *The energy estimate for a divergence datum.* Let {lean}`a` be measurable and uniformly elliptic
+on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and
+let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`, that is
+$`a(u, v) = -\int_{\Omega} \langle F, \nabla v\rangle` for every $`v \in H^1_0(\Omega)`. Then
+$`\int_{\Omega} \|\nabla u\|^2 \le \int_{\Omega} (\|F\|/\lambda)^2`. This is the case $`w = 0`,
+$`G = -F` of {name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le`, written with lower
+integrals. -/
 theorem UniformlyEllipticOn.lintegral_enorm_gradient_sq_le_of_forall_energyFormH1_eq_divergence
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -242,11 +266,13 @@ theorem UniformlyEllipticOn.lintegral_enorm_gradient_sq_le_of_forall_energyFormH
         rw [ENNReal.ofReal_div_of_pos hlam, Lp.norm_toLp, ENNReal.ofReal_toReal hF.eLpNorm_ne_top,
           eLpNorm_enorm_div_const two_ne_zero hF.aestronglyMeasurable]
 
-/-- **The energy estimate for a divergence datum, tested against test functions.** Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `G ∈ L²(Ω; ℝⁿ)`. Every
-`u ∈ H¹₀(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, that is
-`∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, satisfies
-`‖∇u‖_{L²(Ω)} ≤ ‖G‖_{L²(Ω)} / λ`. -/
+/-- *The energy estimate for a divergence datum, tested against test functions.* Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`G \in L^2(\Omega; \mathbb{R}^n)`. Every $`u \in H^1_0(\Omega)` solving
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, satisfies
+$`\|\nabla u\|_{L^2(\Omega)} \le \|G\|_{L^2(\Omega)} / \lambda`. -/
 theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_of_mem_w1p0Submodule [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -276,10 +302,13 @@ theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_of_mem_w1p0Submodule [Decida
     ENNReal.rpow_le_rpow_iff two_pos, eLpNorm_eNorm _ (Lp.aestronglyMeasurable _),
     eLpNorm_enorm_div_const two_ne_zero hG.neg.aestronglyMeasurable, eLpNorm_neg] at hE
 
-/-- **The energy estimate with an `Lᵖ` datum.** On `Ω` of finite measure, with `a` uniformly
-elliptic with lower constant `λ` on `Ω` and `2 ≤ p`, every `u ∈ H¹₀(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test
-function `φ`, with `G ∈ Lᵖ(Ω)`, satisfies `‖∇u‖_{L²(Ω)} ≤ |Ω|^(1/2 - 1/p) λ⁻¹ ‖G‖_{Lᵖ(Ω)}`. -/
+/-- *The energy estimate with an $`L^p` datum.* On $`\Omega` of finite measure, with {lean}`a`
+uniformly elliptic with lower constant $`\lambda` on $`\Omega` and $`2 \le p`, every
+$`u \in H^1_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, with $`G \in L^p(\Omega)`, satisfies
+$`\|\nabla u\|_{L^2(\Omega)} \le |\Omega|^{1/2 - 1/p} \lambda^{-1} \|G\|_{L^p(\Omega)}`. -/
 theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -303,11 +332,12 @@ theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submo
             hG.aestronglyMeasurable
     _ = _ := by rw [div_eq_mul_inv]; ring
 
-/-- **The energy estimate with an `Lᵖ` datum and a finite factor.** The factor
-`|Ω|^(1/2 - 1/p) λ⁻¹` of
-`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule` is
-finite, so the estimate holds with the nonnegative real `(|Ω|^(1/2 - 1/p) λ⁻¹).toNNReal`, which
-depends only on `|Ω|`, `p` and `λ`, not on `a`, `u` or `G`. -/
+/-- *The energy estimate with an $`L^p` datum and a finite factor.* The factor
+$`|\Omega|^{1/2 - 1/p} \lambda^{-1}` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule` is
+finite, so the estimate holds with the nonnegative real $`|\Omega|^{1/2 - 1/p} \lambda^{-1}` taken
+through {name}`Real.toNNReal`, which depends only on $`|\Omega|`, {lean}`p` and $`\lambda`, not on
+{lean}`a`, {lean}`u` or {lean}`G`. -/
 theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_toNNReal_mul_eLpNorm_of_mem_w1p0Submodule
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -326,12 +356,13 @@ theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_toNNReal_mul_eLpNorm_of_mem_
   exact h.eLpNorm_gradient_two_le_mul_eLpNorm_of_mem_w1p0Submodule ha hOmega hu0 hu hp hG
 
 open scoped Matrix in
-/-- **The energy estimate for the adjoint problem.** Let `a` be measurable and uniformly elliptic
-on `Ω` with lower constant `λ`. Every `v ∈ H¹₀(Ω)` solving the adjoint problem
-`-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` with `g ∈ L²(Ω)` satisfies `‖∇v‖_{L²(Ω)} ≤ λ⁻¹ ‖g‖_{L²(Ω)}`. This is the
-hypothesis of the duality argument
-(`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`) for `q = 2`, with the
-constant `D = λ⁻¹`. -/
+/-- *The energy estimate for the adjoint problem.* Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with lower constant $`\lambda`. Every $`v \in H^1_0(\Omega)` solving the
+adjoint problem $`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i` with $`g \in L^2(\Omega)`
+satisfies $`\|\nabla v\|_{L^2(\Omega)} \le \lambda^{-1} \|g\|_{L^2(\Omega)}`. This is the hypothesis
+of the duality argument
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.Meyers")}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`)
+for $`q = 2`, with the constant $`D = \lambda^{-1}`. -/
 theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_of_forall_energyFormH1_transpose_eq
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -347,10 +378,11 @@ theorem UniformlyEllipticOn.eLpNorm_gradient_two_le_of_forall_energyFormH1_trans
     (energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0_eq_neg_integral hv) hg.neg
   rwa [eLpNorm_neg, div_eq_mul_inv, mul_comm] at hE
 
-/-- **Weakly harmonic Sobolev functions are harmonic.** If `w ∈ H¹(Ω)` solves `Δw = 0` weakly,
-in the sense that `∫_Ω ⟨∇w, ∇φ⟩ = 0` for every test function `φ` on `Ω`, then `w` agrees almost
-everywhere on `Ω` with a function harmonic on `Ω`. No boundary condition on `w` and no regularity
-of `Ω` is assumed. -/
+/-- *Weakly harmonic Sobolev functions are harmonic.* If $`w \in H^1(\Omega)` solves $`\Delta w = 0`
+weakly, in the sense that $`\int_{\Omega} \langle\nabla w, \nabla\varphi\rangle = 0` for every test
+function $`\varphi` on $`\Omega`, then {lean}`w` agrees almost everywhere on $`\Omega` with a
+function harmonic on $`\Omega`. No boundary condition on {lean}`w` and no regularity of $`\Omega` is
+assumed. -/
 theorem exists_harmonicOnNhd_ae_eq_of_forall_energyFormH1_eq_zero [DecidableEq ι]
     {w : W1p mu Omega 2} (hw : ∀ φ : 𝓓(Omega, ℝ),
       energyFormH1 (fun _ => 1) 0 0 w (W1p.ofTestFunctionₗ mu Omega 2 φ) = 0) :
@@ -361,9 +393,9 @@ theorem exists_harmonicOnNhd_ae_eq_of_forall_energyFormH1_eq_zero [DecidableEq �
       neg_eq_zero.1 ((energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_smul
         .rfl φ).symm.trans (hw φ))⟩)
 
-/-- **The weak gradient of a weakly harmonic Sobolev function is harmonic.** If the value of
-`w ∈ W^{1,p}(Ω)` is weakly harmonic on `Ω`, then the weak gradient of `w` agrees almost
-everywhere on `Ω` with a function `Ω → ℝⁿ` harmonic on `Ω`. -/
+/-- *The weak gradient of a weakly harmonic Sobolev function is harmonic.* If the value of
+$`w \in W^{1,p}(\Omega)` is weakly harmonic on $`\Omega`, then the weak gradient of {lean}`w` agrees
+almost everywhere on $`\Omega` with a function $`\Omega \to \mathbb{R}^n` harmonic on $`\Omega`. -/
 theorem W1p.exists_harmonicOnNhd_ae_eq_gradient {p : ENNReal} [Fact (1 ≤ p)]
     {w : W1p mu Omega p} (hw : WeaklyHarmonicOn mu Omega (W1p.value w)) :
     ∃ H : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι, HarmonicOnNhd H Omega ∧
@@ -381,11 +413,14 @@ theorem W1p.exists_harmonicOnNhd_ae_eq_gradient {p : ENNReal} [Fact (1 ≤ p)]
   rw [hRiesz]
   exact hx
 
-/-- **The replacement on a bounded open set.** Let `a` be measurable and uniformly elliptic on an
-open set `Ω ⊆ ℝ^{n+1}` contained in a ball. Every `u ∈ H¹(Ω)` has a replacement: a `w ∈ H¹(Ω)` with
-the boundary values of `u`, `u - w ∈ H¹₀(Ω)`, solving `-∂ᵢ(aⁱʲ ∂ⱼw) = 0` weakly on `Ω`, that is
-`a(w, v) = 0` for every `v ∈ H¹₀(Ω)`. This lemma asserts only existence; uniqueness is part of
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`. -/
+/-- *The replacement on a bounded open set.* Let {lean}`a` be measurable and uniformly elliptic on
+an open set $`\Omega \subseteq \mathbb{R}^{n+1}` contained in a ball. Every $`u \in H^1(\Omega)` has
+a replacement: a $`w \in H^1(\Omega)` with the boundary values of {lean}`u`,
+$`u - w \in H^1_0(\Omega)`, solving $`-\partial_i(a^{ij} \partial_j w) = 0` weakly on $`\Omega`,
+that is $`a(w, v) = 0` for every $`v \in H^1_0(\Omega)`. This lemma asserts only existence;
+uniqueness is part of
+{name}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
+-/
 theorem UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_zero {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -404,16 +439,18 @@ theorem UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_
   have h := (ClosedSubmodule.mem_toSubmodule_iff (w - u) (w1p0Submodule volume Omega 2)).2 hwu
   exact (ClosedSubmodule.mem_toSubmodule_iff _ _).1 (sub_mem_comm_iff.1 h)
 
-/-- **Harmonic replacement.** Let `Ω ⊆ ℝ^{n+1}` be an open set contained in a ball, and let
-`u ∈ H¹(Ω)`. There is `w ∈ H¹(Ω)` with the same boundary values, `u - w ∈ H¹₀(Ω)`, solving
-`Δw = 0` weakly, `∫_Ω ⟨∇w, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`, such that:
+/-- *Harmonic replacement.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be an open set contained in a
+ball, and let $`u \in H^1(\Omega)`. There is $`w \in H^1(\Omega)` with the same boundary values,
+$`u - w \in H^1_0(\Omega)`, solving $`\Delta w = 0` weakly,
+$`\int_{\Omega} \langle\nabla w, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`, such that:
 
-* `w` agrees almost everywhere on `Ω` with a function harmonic on `Ω`;
-* if `∫_Ω ⟨∇u, ∇v⟩ = ⟪G, ∇v⟫_{L²}` for every `v ∈ H¹₀(Ω)`, then
-  `‖∇(u - w)‖_{L²(Ω)} ≤ ‖G‖_{L²(Ω)}`.
+* $`w` agrees almost everywhere on $`\Omega` with a function harmonic on $`\Omega`;
+* if $`\int_{\Omega} \langle\nabla u, \nabla v\rangle = \langle G, \nabla v\rangle_{L^2}` for every
+  $`v \in H^1_0(\Omega)`, then $`\|\nabla(u - w)\|_{L^2(\Omega)} \le \|G\|_{L^2(\Omega)}`.
 
 The replacement is unique, by
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`. -/
+{name}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
+-/
 theorem exists_sub_mem_w1p0Submodule_harmonicOnNhd_ae_eq_of_subset_ball {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hball : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z R)
@@ -438,18 +475,20 @@ theorem exists_sub_mem_w1p0Submodule_harmonicOnNhd_ae_eq_of_subset_ball {n : ℕ
       hw0 ⟨_, W1p.ofTestFunctionₗ_mem_w1p0Submodule φ⟩, fun G hG => ?_⟩
   simpa using h1.mul_norm_gradient_sub_le aestronglyMeasurable_const hsub hw0 hG
 
-/-- **The replacement on a ball, with its energy distance.** Let `a` be measurable and uniformly
-elliptic with constants `0 < λ ≤ Λ` on a ball `B_r = ball x₀ r` contained in an open set
-`Ω ⊆ ℝ^{n+1}`, and let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `Ω`, that is
-`∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`. For every constant vector `c` with
-`G - c` square integrable on `B_r`, there is `w ∈ H¹(B_r)` solving `-∂ᵢ(aⁱʲ ∂ⱼw) = 0` weakly on
-`B_r`, that is `a(w, v) = 0` for every `v ∈ H¹₀(B_r)`, with
+/-- *The replacement on a ball, with its energy distance.* Let {lean}`a` be measurable and uniformly
+elliptic with constants $`0 < \lambda \le \Lambda` on a ball $`B_r = \operatorname{ball}(x_0, r)`
+contained in an open set $`\Omega \subseteq \mathbb{R}^{n+1}`, and let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. For every constant vector {lean}`c` with $`G - c` square
+integrable on $`B_r`, there is $`w \in H^1(B_r)` solving $`-\partial_i(a^{ij} \partial_j w) = 0`
+weakly on $`B_r`, that is $`a(w, v) = 0` for every $`v \in H^1_0(B_r)`, with
 
-`∫_{B_r} ‖∇u - ∇w‖² ≤ λ⁻² ∫_{B_r} ‖G - c‖²`.
+$`\int_{B_r} \|\nabla u - \nabla w\|^2 \le \lambda^{-2} \int_{B_r} \|G - c\|^2`.
 
-The proof constructs `w` as the solution of the Dirichlet problem on `B_r` with the boundary
-values of `u`, but the statement records only the equation and the energy bound; for a constant
-matrix `a` this is the frozen problem of Campanato's method. -/
+The proof constructs $`w` as the solution of the Dirichlet problem on $`B_r` with the boundary
+values of {lean}`u`, but the statement records only the equation and the energy bound; for a
+constant matrix {lean}`a` this is the frozen problem of Campanato's method. -/
 theorem UniformlyEllipticOn.exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le
     {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

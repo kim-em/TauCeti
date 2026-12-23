@@ -16,109 +16,122 @@ import TauCeti.Analysis.Sobolev.Wkp.Compactness
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate up to a `C^{1,1}` boundary for VMO coefficients
+# The Calderón–Zygmund estimate up to a $`C^{1,1}` boundary for VMO coefficients
 
-Let `1 < p < ∞` and let `Ω ⊆ ℝ^{n+1}` be open. This file proves the `W^{2,p}` estimate up to the
-boundary for strong solutions of the non-divergence-form equation
+Let $`1 < p < \infty` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be open. This file proves the
+$`W^{2,p}` estimate up to the boundary for strong solutions of the non-divergence-form equation
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` in `Ω`, `u = 0` on `∂Ω`,
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-whose principal coefficients `A` are bounded, uniformly elliptic and of vanishing mean oscillation,
+whose principal coefficients $`A` are bounded, uniformly elliptic and of vanishing mean oscillation,
 neither symmetric nor continuous in general, and whose lower-order coefficients are bounded
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzOnWith_fderiv`). The
-estimate is `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)` for a compact `K` inside an open set `U` on
-which a change of variables `Φ` of class `C^{1,1}`, of order one with Lipschitz derivative,
-straightens `Ω` to a half-space `H`, for solutions vanishing on `∂Ω ∩ U`; norms without a subscript
-are those of `Lᵖ(Ω)`. It is the curved counterpart of the estimate near a flat boundary portion
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`), and the VMO counterpart of
-the estimate for continuous coefficients
-(`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`).
-Together with the interior estimate it is the local ingredient of the global `W^{2,p}` estimate for
-the Dirichlet problem with VMO coefficients on a domain of class `C^{1,1}`, which this file also
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzOnWith_fderiv`). The
+estimate is $`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\| + \|\nabla u\| + \|u\|)` for a compact $`K`
+inside an open set $`U` on which a change of variables $`\Phi` of class $`C^{1,1}`, of order one
+with Lipschitz derivative, straightens $`\Omega` to a half-space $`H`, for solutions vanishing on
+$`\partial\Omega \cap U`; norms without a subscript are those of $`L^p(\Omega)`. It is the curved
+counterpart of the estimate near a flat boundary portion
+({name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`), and the VMO
+counterpart of the estimate for continuous coefficients
+({name}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`).
+Together with the interior estimate it is the local ingredient of the global $`W^{2,p}` estimate for
+the Dirichlet problem with VMO coefficients on a domain of class $`C^{1,1}`, which this file also
 proves.
 
 Vanishing mean oscillation is a property of the coefficient field on the whole space, not only near
-`K`, and it is carried along the chart only by a chart defined on the whole space. So, besides the
-local properties of the chart on `U` and on the flat side `U'`, `Φ` is asked to be Lipschitz on
-`ℝ^{n+1}` with `Φ_* vol ≤ K₀ vol`, and its inverse `Ψ` to have a derivative `DΨ ∘ Φ` that is
-bounded and uniformly continuous on `ℝ^{n+1}`. The shear `z ↦ z + γ z ν` flattening the graph of a
-function `γ` over the hyperplane `ν^⊥`, invariant along `ν` and with bounded Lipschitz derivative,
-satisfies these global conditions: it is Lipschitz, it preserves Lebesgue measure, and the
-derivative of its inverse is bounded and Lipschitz along it. So the estimate holds near every
-boundary point at which `Ω` is the region above the graph of such a function
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`).
+$`K`, and it is carried along the chart only by a chart defined on the whole space. So, besides the
+local properties of the chart on $`U` and on the flat side $`U'`, $`\Phi` is asked to be Lipschitz
+on $`\mathbb{R}^{n+1}` with $`\Phi_* \operatorname{vol} \le K_0 \operatorname{vol}`, and its inverse
+$`\Psi` to have a derivative $`D\Psi \circ \Phi` that is bounded and uniformly continuous on
+$`\mathbb{R}^{n+1}`. The shear $`z \mapsto z + \gamma z \nu` flattening the graph of a function
+$`\gamma` over the hyperplane $`\nu^\perp`, invariant along $`\nu` and with bounded Lipschitz
+derivative, satisfies these global conditions: it is Lipschitz, it preserves Lebesgue measure, and
+the derivative of its inverse is bounded and Lipschitz along it. So the estimate holds near every
+boundary point at which $`\Omega` is the region above the graph of such a function
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`).
 
-On a bounded open set `Ω` with `C^{1,1}` graph boundary (`Set.HasC11GraphBoundary`), near each
-boundary point the region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ` over a hyperplane
-`ν^⊥`, with `Dγ` bounded and Lipschitz, the local estimates give the global ones:
+On a bounded open set $`\Omega` with $`C^{1,1}` graph boundary ({name}`Set.HasC11GraphBoundary`),
+near each boundary point the region $`\{z \mid \gamma(z) < \langle z, \nu\rangle\}` above the graph
+of a function $`\gamma` over a hyperplane $`\nu^\perp`, with $`D\gamma` bounded and Lipschitz, the
+local estimates give the global ones:
 
-* `TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`: the
-  estimate near a point of such a boundary graph, in the chart `z ↦ z + γ z ν`;
-* `TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`: the
-  global estimate `‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)` for `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`,
-  for `A` elliptic on a neighbourhood of `closure Ω`;
-* `TauCeti.PDE.exists_norm_le_of_memVMO_of_lipschitzWith_fderiv_graph`: the a priori estimate
-  `‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖ + ‖u‖)` of Gilbarg–Trudinger's Theorem 9.14, by Ehrling's inequality
-  on the Lipschitz domain `Ω`.
+* {forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`:
+  the estimate near a point of such a boundary graph, in the chart $`z \mapsto z + \gamma z \nu`;
+* {forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`:
+  the global estimate $`\|D^2u\|_{L^p(\Omega)} \le C (\|f\| + \|\nabla u\| + \|u\|)` for
+  $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, for $`A` elliptic on a neighbourhood of
+  $`\operatorname{closure}(\Omega)`;
+* {forward}`TauCeti.PDE.exists_norm_le_of_memVMO_of_lipschitzWith_fderiv_graph`: the a priori
+  estimate $`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\| + \|u\|)` of Gilbarg–Trudinger's Theorem 9.14, by
+  Ehrling's inequality on the Lipschitz domain $`\Omega`.
 
-Each of these estimates holds with a constant depending on the coefficient field `A` only through
-its ellipticity constant `λ`, its bound `Λ` and its VMO modulus: there is a threshold `δ > 0`,
-depending on `A` only through `λ` and `Λ`, such that for every radius `r₀ > 0` one constant serves
-for all `A` with `η_A(r₀) ≤ δ` and all lower-order coefficients with given bounds. These are the
-`_of_vmoModulus_le_` forms, among them
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph` and
-`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`; the forms for a single
-field of vanishing mean oscillation follow by choosing `r₀` with `η_A(r₀) ≤ δ`. This is how the
-constants of Chiarenza–Frasca–Longo depend on the coefficients.
+Each of these estimates holds with a constant depending on the coefficient field $`A` only through
+its ellipticity constant $`\lambda`, its bound $`\Lambda` and its VMO modulus: there is a threshold
+$`\delta > 0`, depending on $`A` only through $`\lambda` and $`\Lambda`, such that for every radius
+$`r_0 > 0` one constant serves for all $`A` with $`\eta_A(r_0) \le \delta` and all lower-order
+coefficients with given bounds. These are the forms whose names contain {lit}`_of_vmoModulus_le_`,
+among them
+{forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`
+and {forward}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`; the forms
+for a single field of vanishing mean oscillation follow by choosing $`r_0` with
+$`\eta_A(r_0) \le \delta`. This is how the constants of Chiarenza–Frasca–Longo depend on the
+coefficients.
 
-The `_of_le_mul` forms state these with `δ` and `C` depending on `λ` and `Λ` only through a bound
-`ratio` for `Λ / λ`, uniformly over `λ > 0`: `A` is elliptic with constant `λ` and bounded by
-`ratio * λ`, `η_A(r₀) ≤ λ δ`, the lower-order bounds are multiples of `λ`, and `‖f‖` is replaced by
-`‖f‖ / λ`; among them
-`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul`, giving
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖ / λ + ‖u‖)`. They follow by dividing the equation by `λ`
-(`TauCeti.PDE.inv_smul_coefficients_of_le_mul`). The factor `1 / λ` cannot be dropped: for
-`A = λ I`, `b = 0` and `c = 0` the solutions of `λ Δu = f` are those of `Δu = f / λ`.
+The forms whose names end in {lit}`_of_le_mul` state these with $`\delta` and $`C` depending on
+$`\lambda` and $`\Lambda` only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`,
+uniformly over $`\lambda > 0`: $`A` is elliptic with constant $`\lambda` and bounded by
+$`\operatorname{ratio} \cdot \lambda`, $`\eta_A(r_0) \le \lambda \delta`, the lower-order bounds are
+multiples of $`\lambda`, and $`\|f\|` is replaced by $`\|f\| / \lambda`; among them
+{forward}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul`,
+giving $`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\| / \lambda + \|u\|)`. They follow by dividing the
+equation by $`\lambda` ({name}`TauCeti.PDE.inv_smul_coefficients_of_le_mul`). The factor
+$`1 / \lambda` cannot be dropped: for $`A = \lambda I`, $`b = 0` and $`c = 0` the solutions of
+$`\lambda \Delta u = f` are those of $`\Delta u = f / \lambda`.
 
 ## The argument
 
 This is the proof of Gilbarg–Trudinger, Theorem 9.13, by flattening the boundary, with the
-`W^{2,p}` estimate near a flat boundary portion for VMO coefficients in place of the one for
+$`W^{2,p}` estimate near a flat boundary portion for VMO coefficients in place of the one for
 continuous coefficients.
 
-* **Flattening.** `v = u ∘ Φ` solves on `H ∩ U'` an equation of the same form, with principal part
-  `A' = DΨ ∘ A ∘ DΨ†` composed with `Φ` (`TauCeti.PDE.nondivPullbackPrincipal`) and a bounded
-  first-order coefficient involving the almost everywhere defined `D²Φ`.
-* **The new coefficients.** The VMO modulus of `A'` at a radius `r` is at most
-  `C (η_A(L₁ r) + ε)`, where `ε` bounds the variation of `DΨ ∘ Φ` at scale `2 r`
-  (`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`), so a threshold on `η_A(r₀)` gives one on
-  `η_{A'}` at a radius depending only on `r₀` and the chart; and at the points of `U'` it is
-  elliptic with
-  constant `λ / max L 1 ²` and bounded by `L'² Λ`
-  (`TauCeti.PDE.nondivPullbackPrincipal_mem_ellipticCLMSet`), where `L` and `L'` bound the
-  derivatives of `Φ` and `Ψ`.
-* **The flat estimate and back.** The flat estimate on the compact set `Ψ(K)` bounds `D²v`, and the
-  chain rule along `Ψ` bounds `D²u`
-  (`TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`).
-* **Covering.** At interior points `Ω` agrees with a half-space on a small ball, where the flat
+* *Flattening.* $`v = u \circ \Phi` solves on $`H \cap U'` an equation of the same form, with
+  principal part $`A' = D\Psi \circ A \circ D\Psi^\dagger` composed with $`\Phi`
+  ({name}`TauCeti.PDE.nondivPullbackPrincipal`) and a bounded first-order coefficient involving the
+  almost everywhere defined $`D^2\Phi`.
+* *The new coefficients.* The VMO modulus of $`A'` at a radius $`r` is at most
+  $`C (\eta_A(L_1 r) + \varepsilon)`, where $`\varepsilon` bounds the variation of
+  $`D\Psi \circ \Phi` at scale $`2 r` ({name}`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`),
+  so a threshold on $`\eta_A(r_0)` gives one on $`\eta_{A'}` at a radius depending only on $`r_0`
+  and the chart; and at the points of $`U'` it is elliptic with constant $`\lambda / \max(L, 1)^2`
+  and bounded by $`L'^2 \Lambda`
+  ({forward}`TauCeti.PDE.nondivPullbackPrincipal_mem_ellipticCLMSet`), where $`L` and $`L'` bound
+  the derivatives of $`\Phi` and $`\Psi`.
+* *The flat estimate and back.* The flat estimate on the compact set $`\Psi(K)` bounds $`D^2v`, and
+  the chain rule along $`\Psi` bounds $`D^2u`
+  ({name}`TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`).
+* *Covering.* At interior points $`\Omega` agrees with a half-space on a small ball, where the flat
   estimate needs no boundary condition
-  (`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`). Finitely
-  many of the balls about points of the compact set `closure Ω` cover it, the least of their
-  thresholds serves for all of them, and the `Lᵖ` norm on `Ω` is at most the sum of those on the
-  pieces (`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`). Ehrling's inequality then
-  absorbs the lower-order terms
-  (`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator`).
+  ({name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`). Finitely
+  many of the balls about points of the compact set $`\operatorname{closure}(\Omega)` cover it, the
+  least of their thresholds serves for all of them, and the $`L^p` norm on $`\Omega` is at most the
+  sum of those on the pieces ({name}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
+  Ehrling's inequality then absorbs the lower-order terms
+  ({name}`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator`).
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. **336** (1993),
+* F. Chiarenza, M. Frasca, P. Longo, *$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
   841–853.
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (straightening the boundary) and Theorem 9.13 with its proof.
 -/
 
@@ -139,11 +152,12 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The pulled-back principal coefficient is elliptic and bounded.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one between `U'` and `U`, with `‖DΦ‖ ≤ L` on `U'` and
-`‖DΨ‖ ≤ L'` on `U`. If `A` is bounded by `Λ` and elliptic with constant `λ > 0` at `Φ x`, for some
-`x ∈ U'`, then `A'(x) = DΨ(Φ x) ∘ A(Φ x) ∘ DΨ(Φ x)†` is elliptic with constant `λ / max L 1 ²` and
-bounded by `L'² Λ`. -/
+/-- *The pulled-back principal coefficient is elliptic and bounded.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one between {lean}`U'` and {lean}`U`, with
+$`\|D\Phi\| \le L` on {lean}`U'` and $`\|D\Psi\| \le L'` on {lean}`U`. If {lean}`A` is bounded by
+{lean}`Λ` and elliptic with constant $`\lambda > 0` at {lean}`Φ x`, for some $`x \in U'`, then
+$`A'(x) = D\Psi(\Phi(x)) \circ A(\Phi(x)) \circ D\Psi(\Phi(x))^\dagger` is elliptic with constant
+$`\lambda / \max(L, 1)^2` and bounded by $`L'^2 \Lambda`. -/
 theorem nondivPullbackPrincipal_mem_ellipticCLMSet {U U' : Opens E} {Φ Ψ : E → E}
     {L L' c c' : ℝ} (hΦ : IsChangeOfVariables 1 U' U Φ L c)
     (hΨ : IsChangeOfVariables 1 U U' Ψ L' c') (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U)
@@ -156,8 +170,8 @@ theorem nondivPullbackPrincipal_mem_ellipticCLMSet {U U' : Opens E} {Φ Ψ : E �
   exact mem_ellipticCLMSet_of_le_inner_of_norm_le
     (nondivPullbackPrincipal_elliptic (k := 0) hΦ hΨ hΨΦ hΦΨ hx hlam hell).2 hnorm
 
-/-- The arithmetic of the modulus threshold: if `a ≤ δ' / (2 (B + 1))` and
-`ε ≤ δ' / (2 (C + 1))`, then `B a + C ε ≤ δ'`. -/
+/-- The arithmetic of the modulus threshold: if $`a \le \delta' / (2 (B + 1))` and
+$`\varepsilon \le \delta' / (2 (C + 1))`, then $`B a + C \varepsilon \le \delta'`. -/
 private theorem coe_mul_add_coe_mul_le_ofReal (B C : ℝ≥0) {δ' : ℝ} (hδ' : 0 < δ') {a ε : ℝ≥0∞}
     (ha : a ≤ ENNReal.ofReal (δ' / (2 * (B + 1))))
     (hε : ε ≤ ENNReal.ofReal (δ' / (2 * (C + 1)))) :
@@ -177,16 +191,17 @@ private theorem coe_mul_add_coe_mul_le_ofReal (B C : ℝ≥0) {δ' : ℝ} (hδ' 
     _ = ENNReal.ofReal δ' := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity), add_halves]
 
-/-- **The flat estimate for the pulled-back equation, uniformly in the VMO modulus.** In the
-setting of
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`, the
-coefficients of the equation for `u ∘ Φ` on `H ∩ U'`, written with the right inverses
-`DΨ(Φ x)` of `DΦ(x)`, satisfy the hypotheses of the uniform flat estimate on the compact set
-`Ψ(K)`. The pulled-back principal coefficient is elliptic and bounded with constants depending only
-on `λ`, `Λ` and the chart (`TauCeti.PDE.nondivPullbackPrincipal_mem_ellipticCLMSet`), and its VMO
-modulus at a radius `r₁` depending only on `r₀` and the chart is below the flat threshold as soon as
-`η_A(r₀)` is below a threshold depending only on the chart and on `λ`, `Λ`
-(`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`). -/
+/-- *The flat estimate for the pulled-back equation, uniformly in the VMO modulus.* In the setting
+of
+{forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`,
+the coefficients of the equation for $`u \circ \Phi` on $`H \cap U'`, written with the right
+inverses $`D\Psi(\Phi(x))` of $`D\Phi(x)`, satisfy the hypotheses of the uniform flat estimate on
+the compact set $`\Psi(K)`. The pulled-back principal coefficient is elliptic and bounded with
+constants depending only on $`\lambda`, {lean}`Λ` and the chart
+({name}`TauCeti.PDE.nondivPullbackPrincipal_mem_ellipticCLMSet`), and its VMO modulus at a radius
+$`r_1` depending only on $`r_0` and the chart is below the flat threshold as soon as $`\eta_A(r_0)`
+is below a threshold depending only on the chart and on $`\lambda`, {lean}`Λ`
+({name}`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`). -/
 private theorem exists_lpNorm_iteratedGradient_le_of_pullback {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {H Omega U U' : Opens E} {ν : E} {t₀ : ℝ}
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ t₀ < ⟪x, ν⟫_ℝ) {Φ Ψ : E → E} {L L' c c' : ℝ} {M : ℝ≥0}
@@ -260,24 +275,31 @@ private theorem exists_lpNorm_iteratedGradient_le_of_pullback {p : ℝ≥0∞} [
   exact hC₀ hA'li (fun x hx => nondivPullbackPrincipal_mem_ellipticCLMSet hΦ hΨ hΨΦ hΦΨ hx hlam
     (hAΛ _) (hell _ (hΦ.mapsTo hx))) hη' hb' hbβ' hc' hcγ'
 
-/-- **The Calderón–Zygmund estimate near a boundary portion straightened by a `C^{1,1}` chart,
-uniformly in the VMO modulus.** Let `1 < p < ∞`, let `H = {x | t₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a
-half-space of `ℝ^{n+1}`, let `Ω, U, U' ⊆ ℝ^{n+1}` be open, and let `Φ` and `Ψ` be mutually inverse
-changes of variables of order one between `U'` and `U`, with Lipschitz derivatives, such that `Φ`
-maps the part of `U'` in `H` onto `Ω ∩ U`. Suppose moreover that `Φ` is Lipschitz on `ℝ^{n+1}`
-with `Φ_* vol ≤ K₀ vol` and that `x ↦ DΨ(Φ x)` is bounded and uniformly continuous on `ℝ^{n+1}`.
-Let `K ⊆ U` be compact, and fix `λ > 0` and bounds `Λ`, `β`, `γ`. There is a threshold `δ > 0` such
-that for every radius `r₀ > 0` there is a constant `C` with the following property. Let `A` be a
-measurable field of endomorphisms of `ℝ^{n+1}`, bounded by `Λ` on `ℝ^{n+1}` and elliptic with
-constant `λ` at every point of `U`, with VMO modulus `η_A(r₀) ≤ δ`, and let `b` and `c` be
-measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)` with
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` and solving
+/-- *The Calderón–Zygmund estimate near a boundary portion straightened by a $`C^{1,1}` chart,
+uniformly in the VMO modulus.* Let $`1 < p < \infty`, let
+$`H = \{x \mid t_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0` be a half-space of
+$`\mathbb{R}^{n+1}`, let $`\Omega, U, U' \subseteq \mathbb{R}^{n+1}` be open, and let {lean}`Φ` and
+{lean}`Ψ` be mutually inverse changes of variables of order one between {lean}`U'` and {lean}`U`,
+with Lipschitz derivatives, such that {lean}`Φ` maps the part of {lean}`U'` in {lean}`H` onto
+$`\Omega \cap U`. Suppose moreover that {lean}`Φ` is Lipschitz on $`\mathbb{R}^{n+1}` with
+$`\Phi_* \operatorname{vol} \le K_0 \operatorname{vol}` and that $`x \mapsto D\Psi(\Phi(x))` is
+bounded and uniformly continuous on $`\mathbb{R}^{n+1}`. Let $`K \subseteq U` be compact, and fix
+$`\lambda > 0` and bounds {lean}`Λ`, {lean}`β`, {lean}`γ`. There is a threshold $`\delta > 0` such
+that for every radius $`r_0 > 0` there is a constant $`C` with the following property. Let $`A` be a
+measurable field of endomorphisms of $`\mathbb{R}^{n+1}`, bounded by {lean}`Λ` on
+$`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda` at every point of {lean}`U`, with VMO
+modulus $`\eta_A(r_0) \le \delta`, and let $`b` and {lean}`c` be measurable with $`\|b\| \le \beta`
+and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then every $`u \in W^{2,p}(\Omega)` with
+$`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U` and
+solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The threshold
-depends only on the chart, `K`, `p`, `λ`, `Λ`, `β` and `γ`, and the constant only on these and `r₀`;
-neither depends on `A`, `b` or `c`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The threshold depends only on the chart, {lean}`K`, {lean}`p`, $`\lambda`, {lean}`Λ`, {lean}`β` and
+{lean}`γ`, and the constant only on these and $`r_0`; neither depends on $`A`, $`b` or {lean}`c`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {H Omega U U' : Opens E} {ν : E}
     {t₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ t₀ < ⟪x, ν⟫_ℝ) {Φ Ψ : E → E} {L L' c c' : ℝ}
@@ -320,24 +342,30 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fd
   simpa only [nondivPullbackPrincipal_apply] using hC₀ hAm hAΛ hell hη hb hbβ hc hcγ v g hv0 (by
     simpa only [nondivPullbackPrincipal_apply, Function.comp_apply] using heq)
 
-/-- **The Calderón–Zygmund estimate near a boundary portion straightened by a `C^{1,1}` chart, for
-VMO coefficients.** Let `1 < p < ∞`, let `H = {x | t₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a half-space of
-`ℝ^{n+1}`, let `Ω, U, U' ⊆ ℝ^{n+1}` be open, and let `Φ` and `Ψ` be mutually inverse changes of
-variables of order one between `U'` and `U`, with Lipschitz derivatives, such that `Φ` maps the part
-of `U'` in `H` onto `Ω ∩ U`. Suppose moreover that `Φ` is Lipschitz on `ℝ^{n+1}` with
-`Φ_* vol ≤ K₀ vol` and that `x ↦ DΨ(Φ x)` is bounded and uniformly continuous on `ℝ^{n+1}`. Let
-`K ⊆ U` be compact, let `A` be a field of endomorphisms of `ℝ^{n+1}` of vanishing mean oscillation,
-bounded by `Λ` on `ℝ^{n+1}` and elliptic with constant `λ > 0` at every point of `U`, and let `b`
-and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then there is a
-constant `C` such that every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ`
-compactly supported in `U` (zero boundary values on `∂Ω ∩ U`) and solving
+/-- *The Calderón–Zygmund estimate near a boundary portion straightened by a $`C^{1,1}` chart, for
+VMO coefficients.* Let $`1 < p < \infty`, let $`H = \{x \mid t_0 < \langle x, \nu\rangle\}` with
+$`\nu \ne 0` be a half-space of $`\mathbb{R}^{n+1}`, let $`\Omega, U, U' \subseteq \mathbb{R}^{n+1}`
+be open, and let {lean}`Φ` and {lean}`Ψ` be mutually inverse changes of variables of order one
+between {lean}`U'` and {lean}`U`, with Lipschitz derivatives, such that {lean}`Φ` maps the part of
+{lean}`U'` in {lean}`H` onto $`\Omega \cap U`. Suppose moreover that {lean}`Φ` is Lipschitz on
+$`\mathbb{R}^{n+1}` with $`\Phi_* \operatorname{vol} \le K_0 \operatorname{vol}` and that
+$`x \mapsto D\Psi(\Phi(x))` is bounded and uniformly continuous on $`\mathbb{R}^{n+1}`. Let
+$`K \subseteq U` be compact, let {lean}`A` be a field of endomorphisms of $`\mathbb{R}^{n+1}` of
+vanishing mean oscillation, bounded by {lean}`Λ` on $`\mathbb{R}^{n+1}` and elliptic with constant
+$`\lambda > 0` at every point of {lean}`U`, and let {lean}`b` and {lean}`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then there is a constant
+$`C` such that every $`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth
+$`\psi` compactly supported in {lean}`U` (zero boundary values on $`\partial\Omega \cap U`) and
+solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The set `K` may meet
-`∂Ω`, and nothing is assumed about `∂Ω` outside `U`. For the dependence of `C` on `A` through its
-VMO modulus, see
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The set {lean}`K` may meet $`\partial\Omega`, and nothing is assumed about $`\partial\Omega` outside
+{lean}`U`. For the dependence of $`C` on {lean}`A` through its VMO modulus, see
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzOnWith_fderiv {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {H Omega U U' : Opens E} {ν : E} {t₀ : ℝ}
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ t₀ < ⟪x, ν⟫_ℝ) {Φ Ψ : E → E} {L L' c c' : ℝ} {M M' : ℝ≥0}
@@ -370,22 +398,26 @@ theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzOnWith_fderiv {p
   obtain ⟨C, hC⟩ := hunif hr₀
   exact ⟨C, hC hA.memBMO.locallyIntegrable.aestronglyMeasurable hAΛ hell hη hb hbβ hc hcγ⟩
 
-/-! ### The global estimate on a bounded `C^{1,1}` domain -/
+/-! ### The global estimate on a bounded $`C^{1,1}` domain -/
 
-/-- **The Calderón–Zygmund estimate near a `C^{1,1}` boundary graph, uniformly in the VMO
-modulus.** Let `1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open, and suppose that in the ball `B(x, r)` the
-set `Ω` is the region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ` over the hyperplane
-`ν^⊥`: `ν` is a unit vector and `γ` is differentiable, invariant along `ν`, with `‖Dγ‖ ≤ G` and
-`Dγ` Lipschitz on `ℝ^{n+1}`. Let `K ⊆ B(x, r)` be compact, and fix `λ > 0` and bounds `Λ`, `β`,
-`κ`. There is a threshold `δ > 0` such that for every radius `r₀ > 0` there is a constant `C` with
-the following property. Let `A` be a measurable field of endomorphisms of `ℝ^{n+1}`, bounded by
-`Λ` on `ℝ^{n+1}` and elliptic with constant `λ` at every point of `B(x, r)`, with VMO modulus
-`η_A(r₀) ≤ δ`, and let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on
-`Ω`. Then every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported
-in `B(x, r)` and solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The chart is the
-shear `z ↦ z + γ z ν`, which preserves Lebesgue measure and carries the half-space
-`{0 < ⟪z, ν⟫}` onto the region above the graph. -/
+/-- *The Calderón–Zygmund estimate near a $`C^{1,1}` boundary graph, uniformly in the VMO modulus.*
+Let $`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and suppose that in the
+ball $`B(x, r)` the set $`\Omega` is the region $`\{z \mid \gamma(z) < \langle z, \nu\rangle\}`
+above the graph of a function {lean}`γ` over the hyperplane $`\nu^\perp`: {lean}`ν` is a unit vector
+and {lean}`γ` is differentiable, invariant along {lean}`ν`, with $`\|D\gamma\| \le G` and $`D\gamma`
+Lipschitz on $`\mathbb{R}^{n+1}`. Let $`K \subseteq B(x, r)` be compact, and fix $`\lambda > 0` and
+bounds {lean}`Λ`, {lean}`β`, {lean}`κ`. There is a threshold $`\delta > 0` such that for every
+radius $`r_0 > 0` there is a constant $`C` with the following property. Let $`A` be a measurable
+field of endomorphisms of $`\mathbb{R}^{n+1}`, bounded by {lean}`Λ` on $`\mathbb{R}^{n+1}` and
+elliptic with constant $`\lambda` at every point of $`B(x, r)`, with VMO modulus
+$`\eta_A(r_0) \le \delta`, and let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \kappa` almost everywhere on $`\Omega`. Then every $`u \in W^{2,p}(\Omega)` with
+$`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly supported in $`B(x, r)` and
+solving $`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)`
+almost everywhere on $`\Omega` satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The chart is the shear $`z \mapsto z + \gamma z \nu`, which preserves Lebesgue measure and carries
+the half-space $`\{0 < \langle z, \nu\rangle\}` onto the region above the graph. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} {x ν : E}
     {γ : E → ℝ} {G M : ℝ≥0} {r : ℝ} (hν : ‖ν‖ = 1) (hγ : Differentiable ℝ γ)
@@ -458,22 +490,27 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fder
     (fun y _ => shearAlong_neg_shearAlong hγν y) (fun y _ => shearAlong_shearAlong_neg hγν y)
     himage hΦL hmap (hΨM.comp hΦL).uniformContinuous hDΨN hK hKr Λ hlam β κ
 
-/-- **The Calderón–Zygmund estimate near a `C^{1,1}` boundary graph, for VMO coefficients.** Let
-`1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open, and suppose that in the ball `B(x, r)` the set `Ω` is the
-region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ` over the hyperplane `ν^⊥`: `ν` is a
-unit vector and `γ` is differentiable, invariant along `ν`, with `‖Dγ‖ ≤ G` and `Dγ` Lipschitz on
-`ℝ^{n+1}`. Let `A` be a field of endomorphisms of `ℝ^{n+1}` of vanishing mean oscillation, bounded
-by `Λ` on `ℝ^{n+1}` and elliptic with constant `λ > 0` at every point of `B(x, r)`, and let `b` and
-`c` be measurable with `‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on `Ω`. Then there is a constant
-`C` such that every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly
-supported in `B(x, r)` (zero boundary values on `∂Ω ∩ B(x, r)`) and solving
+/-- *The Calderón–Zygmund estimate near a $`C^{1,1}` boundary graph, for VMO coefficients.* Let
+$`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and suppose that in the ball
+$`B(x, r)` the set $`\Omega` is the region $`\{z \mid \gamma(z) < \langle z, \nu\rangle\}` above the
+graph of a function {lean}`γ` over the hyperplane $`\nu^\perp`: {lean}`ν` is a unit vector and
+{lean}`γ` is differentiable, invariant along {lean}`ν`, with $`\|D\gamma\| \le G` and $`D\gamma`
+Lipschitz on $`\mathbb{R}^{n+1}`. Let {lean}`A` be a field of endomorphisms of $`\mathbb{R}^{n+1}`
+of vanishing mean oscillation, bounded by {lean}`Λ` on $`\mathbb{R}^{n+1}` and elliptic with
+constant $`\lambda > 0` at every point of $`B(x, r)`, and let {lean}`b` and $`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \kappa` almost everywhere on $`\Omega`. Then there is a constant
+$`C` such that every $`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth
+$`\psi` compactly supported in $`B(x, r)` (zero boundary values on $`\partial\Omega \cap B(x, r)`)
+and solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`, for a given
-compact set `K ⊆ B(x, r)`. The chart is the shear `z ↦ z + γ z ν`, which
-preserves Lebesgue measure and carries the half-space `{0 < ⟪z, ν⟫}` onto the region above the
-graph. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`,
+for a given compact set $`K \subseteq B(x, r)`. The chart is the shear
+$`z \mapsto z + \gamma z \nu`, which preserves Lebesgue measure and carries the half-space
+$`\{0 < \langle z, \nu\rangle\}` onto the region above the graph. -/
 theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} {x ν : E} {γ : E → ℝ}
     {G M : ℝ≥0} {r : ℝ} (hν : ‖ν‖ = 1) (hγ : Differentiable ℝ γ)
@@ -503,13 +540,14 @@ theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_grap
   obtain ⟨C, hC⟩ := hunif hr₀
   exact ⟨C, hC hA.memBMO.locallyIntegrable.aestronglyMeasurable hAΛ hell hη hb hbβ hc hcκ⟩
 
-/-- **The estimate near a point of the closure, uniformly in the VMO modulus.** Under the
-hypotheses of
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`,
-every point `x` of the closure of `Ω` has a neighbourhood `V` with a threshold `δ > 0` and, for
-every radius `r₀ > 0`, a constant `C` such that the `W^{2,p}` estimate holds on `Ω ∩ V` for
-solutions in `W^{1,p}_0(Ω)`, for all coefficients `A` with `η_A(r₀) ≤ δ`: by the interior estimate
-at points of `Ω`, by flattening the boundary at points of `∂Ω`. -/
+/-- *The estimate near a point of the closure, uniformly in the VMO modulus.* Under the hypotheses
+of
+{forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`,
+every point {lean}`x` of the closure of $`\Omega` has a neighbourhood $`V` with a threshold
+$`\delta > 0` and, for every radius $`r_0 > 0`, a constant $`C` such that the $`W^{2,p}` estimate
+holds on $`\Omega \cap V` for solutions in $`W^{1,p}_0(\Omega)`, for all coefficients $`A` with
+$`\eta_A(r_0) \le \delta`: by the interior estimate at points of $`\Omega`, by flattening the
+boundary at points of $`\partial\Omega`. -/
 private theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_mem_closure {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E}
     (hbdry : (Omega : Set E).HasC11GraphBoundary) {W : Set E} (hW : IsOpen W) (Λ : ℝ≥0)
@@ -570,23 +608,26 @@ private theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_mem_closur
       hC hAm hAΛ (fun y hy => hell y (hρW (ball_subset_ball (min_le_right _ _) hy))) hη hb hbβ hc
         hcκ u f (fun ψ hψ hψc _ => hu0 u hu ψ hψ hψc) heq⟩
 
-/-- **The global Calderón–Zygmund estimate on a bounded `C^{1,1}` domain, uniformly in the VMO
-modulus.** Let `1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`), let `W` be an open set containing the closure of `Ω`, and fix `λ > 0`
-and bounds `Λ`, `β`, `κ`. There is a threshold `δ > 0` such that for every radius `r₀ > 0` there is
-a constant `C` with the following property. Let `A` be a measurable field of endomorphisms of
-`ℝ^{n+1}`, neither symmetric nor continuous in general, bounded by `Λ` on `ℝ^{n+1}` and elliptic
-with constant `λ` on `W`, whose VMO modulus satisfies `η_A(r₀) ≤ δ`, and let `b` and `c` be
-measurable with `‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)` with
-`u ∈ W^{1,p}_0(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
-satisfies
+/-- *The global Calderón–Zygmund estimate on a bounded $`C^{1,1}` domain, uniformly in the VMO
+modulus.* Let $`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{1,1}` graph boundary ({name}`Set.HasC11GraphBoundary`), let {lean}`W` be an open set containing
+the closure of $`\Omega`, and fix $`\lambda > 0` and bounds {lean}`Λ`, {lean}`β`, {lean}`κ`. There
+is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` there is a constant $`C` with the
+following property. Let $`A` be a measurable field of endomorphisms of $`\mathbb{R}^{n+1}`, neither
+symmetric nor continuous in general, bounded by {lean}`Λ` on $`\mathbb{R}^{n+1}` and elliptic with
+constant $`\lambda` on {lean}`W`, whose VMO modulus satisfies $`\eta_A(r_0) \le \delta`, and let
+$`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \kappa` almost everywhere on
+$`\Omega`. Then every $`u \in W^{2,p}(\Omega)` with $`u \in W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-The threshold depends only on `Ω`, `W`, `p`, `λ`, `Λ`, `β` and `κ`, and the constant only on these
-and `r₀`: the estimate holds with one constant for all coefficients sharing a VMO modulus, as in
-Chiarenza–Frasca–Longo's Theorem 4.4 (Trans. Amer. Math. Soc. 336 (1993)), whose constant depends on
-the coefficients only through their ellipticity, bound and VMO modulus. -/
+The threshold depends only on $`\Omega`, {lean}`W`, {lean}`p`, $`\lambda`, {lean}`Λ`, {lean}`β` and
+{lean}`κ`, and the constant only on these and $`r_0`: the estimate holds with one constant for all
+coefficients sharing a VMO modulus, as in Chiarenza–Frasca–Longo's Theorem 4.4 (Trans. Amer. Math.
+Soc. 336 (1993)), whose constant depends on the coefficients only through their ellipticity, bound
+and VMO modulus. -/
 theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E}
     (hΩ : Bornology.IsBounded (Omega : Set E)) (hbdry : (Omega : Set E).HasC11GraphBoundary)
@@ -642,26 +683,31 @@ theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv
     _ = (∑ x ∈ t, C x) * (‖f‖ + ‖Wkp.iteratedGradient 0 (Wkp.lowerOrder 1 u)‖ +
           ‖Wkp.value 2 u‖) := (Finset.sum_mul _ _ _).symm
 
-/-- **The global Calderón–Zygmund estimate on a bounded `C^{1,1}` domain for VMO coefficients.**
-Let `1 < p < ∞` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`): near every boundary point `x`, in a ball `B(x, r)`, `Ω` is the
-region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ` over the hyperplane `ν^⊥`, where
-`ν` is a unit vector and `γ` is differentiable, invariant along `ν`, with `Dγ` bounded and Lipschitz
-on `ℝ^{n+1}`. Let `A` be a field of endomorphisms of `ℝ^{n+1}` of vanishing mean oscillation,
-neither symmetric nor continuous in general, bounded by `Λ` on `ℝ^{n+1}` and elliptic with constant
-`λ > 0` on an open set `W` containing the closure of `Ω`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on `Ω`. Then there is a constant `C`, independent of `u`
-and `f`, such that every `u ∈ W^{2,p}(Ω)` with `u ∈ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The global Calderón–Zygmund estimate on a bounded $`C^{1,1}` domain for VMO coefficients.* Let
+$`1 < p < \infty` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,1}`
+graph boundary ({name}`Set.HasC11GraphBoundary`): near every boundary point $`x`, in a ball
+$`B(x, r)`, $`\Omega` is the region $`\{z \mid \gamma(z) < \langle z, \nu\rangle\}` above the graph
+of a function $`\gamma` over the hyperplane $`\nu^\perp`, where $`\nu` is a unit vector and
+$`\gamma` is differentiable, invariant along $`\nu`, with $`D\gamma` bounded and Lipschitz on
+$`\mathbb{R}^{n+1}`. Let {lean}`A` be a field of endomorphisms of $`\mathbb{R}^{n+1}` of vanishing
+mean oscillation, neither symmetric nor continuous in general, bounded by {lean}`Λ` on
+$`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda > 0` on an open set {lean}`W` containing
+the closure of $`\Omega`, and let {lean}`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \kappa` almost everywhere on $`\Omega`. Then there is a constant $`C`, independent of $`u`
+and $`f`, such that every $`u \in W^{2,p}(\Omega)` with $`u \in W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-This is the a priori estimate of Chiarenza–Frasca–Longo's Theorem 4.4 (Trans. Amer. Math. Soc.
-336 (1993)) for every `1 < p < ∞`, with the lower-order terms still on the right; the VMO
+This is the a priori estimate of Chiarenza–Frasca–Longo's Theorem 4.4 (Trans. Amer. Math. Soc. 336
+(1993)) for every $`1 < p < \infty`, with the lower-order terms still on the right; the VMO
 counterpart of
-`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`
-(Gilbarg–Trudinger, Theorem 9.13). For the dependence of `C` on `A` through its VMO modulus, see
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
+{name}`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`
+(Gilbarg–Trudinger, Theorem 9.13). For the dependence of $`C` on {lean}`A` through its VMO modulus,
+see
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`.
+-/
 theorem exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E}
     (hΩ : Bornology.IsBounded (Omega : Set E))
@@ -687,20 +733,22 @@ theorem exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph 
   obtain ⟨C, hC⟩ := hunif hr₀
   exact ⟨C, hC hA.memBMO.locallyIntegrable.aestronglyMeasurable hAΛ hell hη hb hbβ hc hcκ⟩
 
-/-- **The `W^{2,p}` a priori estimate on a bounded `C^{1,1}` domain, uniformly in the VMO
-modulus.** Under the hypotheses of
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`, there
-is a threshold `δ > 0` such that for every radius `r₀ > 0` there is a constant `C` such that every
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost
-everywhere on `Ω`, for coefficients as there with `η_A(r₀) ≤ δ`, satisfies
+/-- *The $`W^{2,p}` a priori estimate on a bounded $`C^{1,1}` domain, uniformly in the VMO modulus.*
+Under the hypotheses of
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`,
+there is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` there is a constant $`C`
+such that every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`, for coefficients as there with $`\eta_A(r_0) \le \delta`, satisfies
 
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-The threshold depends only on `Ω`, `W`, `p`, `λ`, `Λ`, `β` and `κ`, and the constant only on these
-and `r₀`. The lower-order terms are absorbed by Ehrling's inequality on the bounded Lipschitz domain
-`Ω`, whose constant depends only on `Ω` and the constant it absorbs. This is Gilbarg–Trudinger's
-Theorem 9.14 for VMO coefficients, with the constant depending on the coefficients only through
-`λ`, `Λ`, `β`, `κ` and the VMO modulus. -/
+The threshold depends only on $`\Omega`, {lean}`W`, {lean}`p`, $`\lambda`, {lean}`Λ`, {lean}`β` and
+{lean}`κ`, and the constant only on these and $`r_0`. The lower-order terms are absorbed by
+Ehrling's inequality on the bounded Lipschitz domain $`\Omega`, whose constant depends only on
+$`\Omega` and the constant it absorbs. This is Gilbarg–Trudinger's Theorem 9.14 for VMO
+coefficients, with the constant depending on the coefficients only through $`\lambda`, {lean}`Λ`,
+{lean}`β`, {lean}`κ` and the VMO modulus. -/
 theorem exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} (hΩ : Bornology.IsBounded (Omega : Set E))
     (hbdry : (Omega : Set E).HasC11GraphBoundary) {W : Set E} (hW : IsOpen W)
@@ -733,20 +781,21 @@ theorem exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph {p : ℝ�
   exact ⟨D, fun {A} hAm hAΛ hell hη {b c₀} hb hbβ hc hcκ u f hu0 heq =>
     hD u ‖f‖ (norm_nonneg f) (hC₀ hAm hAΛ hell hη hb hbβ hc hcκ u f hu0 heq)⟩
 
-/-- **The `W^{2,p}` a priori estimate on a bounded `C^{1,1}` domain for VMO coefficients.** Under
+/-- *The $`W^{2,p}` a priori estimate on a bounded $`C^{1,1}` domain for VMO coefficients.* Under
 the hypotheses of
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`, there is a
-constant `C` such that every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_lipschitzWith_fderiv_graph`, there
+is a constant $`C` such that every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-The lower-order terms are absorbed by Ehrling's inequality, which holds since `Ω` is a bounded
-Lipschitz domain, so that `W^{2,p}(Ω) → W^{1,p}(Ω)` is compact. This is the form of the a priori
-estimate in Gilbarg–Trudinger's Theorem 9.14, the VMO counterpart of
-`TauCeti.exists_norm_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`; for the
-dependence of `C` on `A` through its VMO modulus, see
-`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
+The lower-order terms are absorbed by Ehrling's inequality, which holds since $`\Omega` is a bounded
+Lipschitz domain, so that $`W^{2,p}(\Omega) \to W^{1,p}(\Omega)` is compact. This is the form of the
+a priori estimate in Gilbarg–Trudinger's Theorem 9.14, the VMO counterpart of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Basic")}`TauCeti.exists_norm_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`;
+for the dependence of $`C` on {lean}`A` through its VMO modulus, see
+{name}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
 theorem exists_norm_le_of_memVMO_of_lipschitzWith_fderiv_graph {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} (hΩ : Bornology.IsBounded (Omega : Set E))
     (hbdry : (Omega : Set E).HasC11GraphBoundary)
@@ -773,26 +822,31 @@ section Normalized
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Calderón–Zygmund estimate near a boundary portion straightened by a `C^{1,1}` chart,
+/-- *The Calderón–Zygmund estimate near a boundary portion straightened by a $`C^{1,1}` chart,
 uniformly in the VMO modulus, with constants depending on the coefficients only through the
-ellipticity ratio.** Let `1 < p < ∞`, let `H = {x | t₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a half-space of
-`ℝ^{n+1}`, let `Ω, U, U' ⊆ ℝ^{n+1}` be open, and let `Φ` and `Ψ` be mutually inverse changes of
-variables of order one between `U'` and `U`, with Lipschitz derivatives, such that `Φ` maps the
-part of `U'` in `H` onto `Ω ∩ U`. Suppose moreover that `Φ` is Lipschitz on `ℝ^{n+1}` with
-`Φ_* vol ≤ K₀ vol` and that `x ↦ DΨ(Φ x)` is bounded and uniformly continuous on `ℝ^{n+1}`. Let
-`K ⊆ U` be compact, and fix a bound `ratio` on the ellipticity ratio and bounds `β`, `γ`. There is
-a threshold `δ > 0` such that for every radius `r₀ > 0` there is a constant `C` with the following
-property. Let `λ > 0`, let `A` be a measurable field of endomorphisms of `ℝ^{n+1}`, bounded by
-`ratio * λ` on `ℝ^{n+1}` and elliptic with constant `λ` at every point of `U`, with VMO modulus
-`η_A(r₀) ≤ λ δ`, and let `b` and `c` be measurable with `‖b‖ ≤ β λ` and `|c| ≤ γ λ` almost
-everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ`
-compactly supported in `U` and solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost
-everywhere on `Ω` satisfies
+ellipticity ratio.* Let $`1 < p < \infty`, let $`H = \{x \mid t_0 < \langle x, \nu\rangle\}` with
+$`\nu \ne 0` be a half-space of $`\mathbb{R}^{n+1}`, let $`\Omega, U, U' \subseteq \mathbb{R}^{n+1}`
+be open, and let {lean}`Φ` and {lean}`Ψ` be mutually inverse changes of variables of order one
+between {lean}`U'` and {lean}`U`, with Lipschitz derivatives, such that {lean}`Φ` maps the part of
+{lean}`U'` in {lean}`H` onto $`\Omega \cap U`. Suppose moreover that {lean}`Φ` is Lipschitz on
+$`\mathbb{R}^{n+1}` with $`\Phi_* \operatorname{vol} \le K_0 \operatorname{vol}` and that
+$`x \mapsto D\Psi(\Phi(x))` is bounded and uniformly continuous on $`\mathbb{R}^{n+1}`. Let
+$`K \subseteq U` be compact, and fix a bound {lean}`ratio` on the ellipticity ratio and bounds
+{lean}`β`, {lean}`γ`. There is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` there
+is a constant $`C` with the following property. Let $`\lambda > 0`, let $`A` be a measurable field
+of endomorphisms of $`\mathbb{R}^{n+1}`, bounded by $`\operatorname{ratio} \cdot \lambda` on
+$`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda` at every point of {lean}`U`, with VMO
+modulus $`\eta_A(r_0) \le \lambda \delta`, and let $`b` and {lean}`c` be measurable with
+$`\|b\| \le \beta \lambda` and $`|c| \le \gamma \lambda` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in {lean}`U` and solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is the normalized form of
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`. -/
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fderiv_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) {H Omega U U' : Opens E} {ν : E} {t₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ t₀ < ⟪x, ν⟫_ℝ) {Φ Ψ : E → E} {L L' c c' : ℝ} {M M' : ℝ≥0}
@@ -834,24 +888,30 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzOnWith_fd
     (hc.const_mul _) hcγ' u _ hu0 heq'
   rwa [norm_inv_smul_of_nonneg hlam.le] at key
 
-/-- **The Calderón–Zygmund estimate near a `C^{1,1}` boundary graph, uniformly in the VMO
-modulus, with constants depending on the coefficients only through the ellipticity ratio.** Let
-`1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open, and suppose that in the ball `B(x, r)` the set `Ω` is the
-region `{z | γ z < ⟪z, ν⟫}` above the graph of a function `γ` over the hyperplane `ν^⊥`: `ν` is a
-unit vector and `γ` is differentiable, invariant along `ν`, with `‖Dγ‖ ≤ G` and `Dγ` Lipschitz on
-`ℝ^{n+1}`. Let `K ⊆ B(x, r)` be compact, and fix a bound `ratio` on the ellipticity ratio and
-bounds `β`, `κ`. There is a threshold `δ > 0` such that for every radius `r₀ > 0` there is a
-constant `C` with the following property. Let `λ > 0`, let `A` be a measurable field of
-endomorphisms of `ℝ^{n+1}`, bounded by `ratio * λ` on `ℝ^{n+1}` and elliptic with constant `λ` at
-every point of `B(x, r)`, with VMO modulus `η_A(r₀) ≤ λ δ`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β λ` and `|c| ≤ κ λ` almost everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)` with
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `B(x, r)` and solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The Calderón–Zygmund estimate near a $`C^{1,1}` boundary graph, uniformly in the VMO modulus,
+with constants depending on the coefficients only through the ellipticity ratio.* Let
+$`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and suppose that in the ball
+$`B(x, r)` the set $`\Omega` is the region $`\{z \mid \gamma(z) < \langle z, \nu\rangle\}` above the
+graph of a function {lean}`γ` over the hyperplane $`\nu^\perp`: {lean}`ν` is a unit vector and
+{lean}`γ` is differentiable, invariant along {lean}`ν`, with $`\|D\gamma\| \le G` and $`D\gamma`
+Lipschitz on $`\mathbb{R}^{n+1}`. Let $`K \subseteq B(x, r)` be compact, and fix a bound
+{lean}`ratio` on the ellipticity ratio and bounds {lean}`β`, {lean}`κ`. There is a threshold
+$`\delta > 0` such that for every radius $`r_0 > 0` there is a constant $`C` with the following
+property. Let $`\lambda > 0`, let $`A` be a measurable field of endomorphisms of
+$`\mathbb{R}^{n+1}`, bounded by $`\operatorname{ratio} \cdot \lambda` on $`\mathbb{R}^{n+1}` and
+elliptic with constant $`\lambda` at every point of $`B(x, r)`, with VMO modulus
+$`\eta_A(r_0) \le \lambda \delta`, and let $`b` and $`c` be measurable with
+$`\|b\| \le \beta \lambda` and $`|c| \le \kappa \lambda` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`B(x, r)` and solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is the normalized form of
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`.
+-/
 theorem
 exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} {x ν : E} {γ : E → ℝ} {G M : ℝ≥0} {r : ℝ}
@@ -890,22 +950,26 @@ exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph
     (hc.const_mul _) hcκ' u _ hu0 heq'
   rwa [norm_inv_smul_of_nonneg hlam.le] at key
 
-/-- **The global Calderón–Zygmund estimate on a bounded `C^{1,1}` domain, uniformly in the VMO
-modulus, with constants depending on the coefficients only through the ellipticity ratio.** Let
-`1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`), let `W` be an open set containing the closure of `Ω`, and fix a bound
-`ratio` on the ellipticity ratio and bounds `β`, `κ`. There is a threshold `δ > 0` such that for
-every radius `r₀ > 0` there is a constant `C` with the following property. Let `λ > 0`, let `A` be
-a measurable field of endomorphisms of `ℝ^{n+1}`, bounded by `ratio * λ` on `ℝ^{n+1}` and elliptic
-with constant `λ` on `W`, whose VMO modulus satisfies `η_A(r₀) ≤ λ δ`, and let `b` and `c` be
-measurable with `‖b‖ ≤ β λ` and `|c| ≤ κ λ` almost everywhere on `Ω`. Then every
-`u ∈ W^{2,p}(Ω)` with `u ∈ W^{1,p}_0(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)`
-almost everywhere on `Ω` satisfies
+/-- *The global Calderón–Zygmund estimate on a bounded $`C^{1,1}` domain, uniformly in the VMO
+modulus, with constants depending on the coefficients only through the ellipticity ratio.* Let
+$`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,1}`
+graph boundary ({name}`Set.HasC11GraphBoundary`), let {lean}`W` be an open set containing the
+closure of $`\Omega`, and fix a bound {lean}`ratio` on the ellipticity ratio and bounds {lean}`β`,
+{lean}`κ`. There is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` there is a
+constant $`C` with the following property. Let $`\lambda > 0`, let $`A` be a measurable field of
+endomorphisms of $`\mathbb{R}^{n+1}`, bounded by $`\operatorname{ratio} \cdot \lambda` on
+$`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda` on {lean}`W`, whose VMO modulus satisfies
+$`\eta_A(r_0) \le \lambda \delta`, and let $`b` and $`c` be measurable with
+$`\|b\| \le \beta \lambda` and $`|c| \le \kappa \lambda` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega)` with $`u \in W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is the normalized form of
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`.
+-/
 theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} (hΩ : Bornology.IsBounded (Omega : Set E))
     (hbdry : (Omega : Set E).HasC11GraphBoundary) {W : Set E} (hW : IsOpen W)
@@ -939,19 +1003,21 @@ theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv
     (hc.const_mul _) hcκ' u _ hu0 heq'
   rwa [norm_inv_smul_of_nonneg hlam.le] at key
 
-/-- **The `W^{2,p}` a priori estimate on a bounded `C^{1,1}` domain, uniformly in the VMO
-modulus, with constants depending on the coefficients only through the ellipticity ratio.** Under
-the hypotheses of
-`exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul`,
-there is a threshold `δ > 0` such that for every radius `r₀ > 0` there is a constant `C` such that,
-for every `λ > 0` and coefficients as there, every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The $`W^{2,p}` a priori estimate on a bounded $`C^{1,1}` domain, uniformly in the VMO modulus,
+with constants depending on the coefficients only through the ellipticity ratio.* Under the
+hypotheses of
+{name}`exists_norm_iteratedGradient_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul`,
+there is a threshold $`\delta > 0` such that for every radius $`r_0 > 0` there is a constant $`C`
+such that, for every $`\lambda > 0` and coefficients as there, every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖u‖_{Lᵖ(Ω)})`.
+$`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|u\|_{L^p(\Omega)})`.
 
-The threshold depends only on `Ω`, `W`, `p`, `ratio`, `β` and `κ`, and the constant only on these
-and `r₀`, not on `λ`. This is the normalized form of
-`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
+The threshold depends only on $`\Omega`, {lean}`W`, {lean}`p`, {lean}`ratio`, {lean}`β` and
+{lean}`κ`, and the constant only on these and $`r_0`, not on $`\lambda`. This is the normalized form
+of {name}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`. -/
 theorem exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens E} (hΩ : Bornology.IsBounded (Omega : Set E))
     (hbdry : (Omega : Set E).HasC11GraphBoundary) {W : Set E} (hW : IsOpen W)

@@ -19,74 +19,85 @@ import TauCeti.Analysis.Sobolev.Wkp.Laplacian
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the mean oscillation of the Hessian for constant coefficients
 
-Let `A` be a constant coefficient matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ`, `0 < λ`, and let
-`u ∈ W^{2,p}(Ω)`, `1 ≤ p ≤ ∞`, be a strong solution of the homogeneous equation
+Let $`A` be a constant coefficient matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi`, $`0 < \lambda`,
+and let $`u \in W^{2,p}(\Omega)`, $`1 \le p \le \infty`, be a strong solution of the homogeneous
+equation
 
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on an open set `Ω ⊆ ℝⁿ`.
+$`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on an open set
+$`\Omega \subseteq \mathbb{R}^n`.
 
-This file shows that `u` agrees almost everywhere with a smooth function `g` solving the equation
-classically on `Ω` (`TauCeti.PDE.exists_contDiffOn_ae_eq_and_sum_smul_fderiv_fderiv_eq_zero`), and
-that the `L¹` mean oscillation of its weak Hessian `D²u` decays on concentric balls
-`B_ρ ⊆ B_R ⊆ Ω` one order faster than the volume:
+This file shows that $`u` agrees almost everywhere with a smooth function $`g` solving the equation
+classically on $`\Omega`
+({forward}`TauCeti.PDE.exists_contDiffOn_ae_eq_and_sum_smul_fderiv_fderiv_eq_zero`), and that the
+$`L^1` mean oscillation of its weak Hessian $`D^2u` decays on concentric balls
+$`B_{\rho} \subseteq B_R \subseteq \Omega` one order faster than the volume:
 
-`∫_{B_ρ} ‖D²u - (D²u)_ρ‖ ≤ C (Λ / λ)^((n + 1) / 2) (ρ / R)^(n + 1) ∫_{B_R} ‖D²u - c‖`
+$`\int_{B_\rho} \|D^2u - (D^2u)_\rho\| \le C (\Lambda / \lambda)^{(n + 1) / 2} (\rho / R)^{n + 1} \int_{B_R} \|D^2u - c\|`
 
-for every constant `c`, with `C = 2^(3n + 4) (n + 1)` and `ξᵀ A ξ ≤ Λ ‖ξ‖²`
-(`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero`).
-In averaged form, `⨍_{B_ρ} ‖D²u - (D²u)_ρ‖ ≤ C (Λ / λ)^((n + 1) / 2) (ρ / R) ⨍_{B_R} ‖D²u - c‖`
-(`TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero`).
+for every constant $`c`, with $`C = 2^{3n + 4} (n + 1)` and $`\xi^T A \xi \le \Lambda \|\xi\|^2`
+({forward}`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero`).
+In averaged form,
+$`\unicode{x2A0D}_{B_\rho} \|D^2u - (D^2u)_\rho\| \le C (\Lambda / \lambda)^{(n + 1) / 2} (\rho / R) \unicode{x2A0D}_{B_R} \|D^2u - c\|`
+({forward}`TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero`).
 
-No integrability of `D²u` beyond `L^p` with `p ≥ 1` is assumed, and the right-hand side involves
-only the `L¹` norm. Both are the case `γ = 1` of the `L^γ` decay below.
+No integrability of $`D^2u` beyond $`L^p` with $`p \ge 1` is assumed, and the right-hand side
+involves only the $`L^1` norm. Both are the case $`\gamma = 1` of the $`L^{\gamma}` decay below.
 
-The `L^γ` mean oscillation decays in the same way for every `γ ≥ 1`, in averaged form:
+The $`L^{\gamma}` mean oscillation decays in the same way for every $`\gamma \ge 1`, in averaged
+form:
 
-`⨍_{B_ρ} ‖D²u - (D²u)_ρ‖^γ ≤ (C (Λ / λ)^((n + 1) / 2) ρ / R)^γ ⨍_{B_R} ‖D²u - c‖^γ`
+$`\unicode{x2A0D}_{B_\rho} \|D^2u - (D^2u)_\rho\|^\gamma \le (C (\Lambda / \lambda)^{(n + 1) / 2} \rho / R)^\gamma \unicode{x2A0D}_{B_R} \|D^2u - c\|^\gamma`
 
-with `C = 2^(3n + 4) (n + 1)`, whenever `‖D²u - c‖^γ` is integrable on `B_R` (in the
-`TauCeti.PDE` namespace,
-`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
-This is the decay of the frozen problem in Krylov's mean oscillation estimates in `L^γ`, which give
-the `W^{2,q}` theory with coefficients of vanishing mean oscillation for every `q > γ`; with
-`1 < γ < q ≤ 2` it reaches the range where the solutions need not have square integrable second
-derivatives and the `L²` decay
-(`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_mul_inner_eq`)
+with $`C = 2^{3n + 4} (n + 1)`, whenever $`\|D^2u - c\|^{\gamma}` is integrable on $`B_R` (in the
+TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero)}`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
+This is the decay of the frozen problem in Krylov's mean oscillation estimates in $`L^{\gamma}`,
+which give the $`W^{2,q}` theory with coefficients of vanishing mean oscillation for every
+$`q > \gamma`; with $`1 < \gamma < q \le 2` it reaches the range where the solutions need not have
+square integrable second derivatives and the $`L^2` decay
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.MeanOscillation")}`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_mul_inner_eq`)
 does not apply.
 
 ## The argument
 
-Only the symmetric part of `A` enters, and a linear change of variables `e` with
-`Δ (φ ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼφ) ∘ e` for smooth `φ`
-(`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`) turns the operator into the
-Laplacian.
+Only the symmetric part of $`A` enters, and a linear change of variables $`e` with
+$`\Delta(\varphi \circ e) = (\sum_{ij} A_{ij} \partial_i\partial_j\varphi) \circ e` for smooth
+$`\varphi` ({name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`) turns the operator
+into the Laplacian.
 
-* **Weyl's lemma.** For a test function `φ` on `e⁻¹(Ω)`, the test function `ψ = φ ∘ e⁻¹` on `Ω`
-  has `Δφ ∘ e⁻¹ = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼψ`, and integrating by parts twice
-  (`TauCeti.Wkp.integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGradient`)
+* *Weyl's lemma.* For a test function $`\varphi` on $`e^{-1}(\Omega)`, the test function
+  $`\psi = \varphi \circ e^{-1}` on $`\Omega` has
+  $`\Delta\varphi \circ e^{-1} = \sum_{ij} A_{ij} \partial_i\partial_j\psi`, and integrating by
+  parts twice
+  ({name}`TauCeti.Wkp.integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGradient`)
   gives
-  `∫ Δφ (u ∘ e) d(μ.map e⁻¹) = ∫ ψ ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu dμ = 0`; the Haar measure `μ.map e⁻¹`, which `e`
-  carries to `μ`, avoids the Jacobian of `e`. So `u ∘ e` is weakly harmonic, hence harmonic up to
-  a null set (`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`).
-* **Decay.** The weak Hessian of `u` is then the classical Hessian `D²g` almost everywhere
-  (`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`). Its composite with `e` is the derivative
-  of the harmonic field `∇g ∘ e` followed by `e⁻¹`, so it is harmonic
-  (`InnerProductSpace.HarmonicOnNhd.fderiv`), and the `L^γ` decay of harmonic functions after a
-  linear change of variables
-  (`TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`) applies, with
-  `‖e⁻¹‖ ≤ λ^(-1/2)` and `‖e‖ ≤ Λ^(1/2)`.
+  $`\int \Delta\varphi \, (u \circ e) \, d(\operatorname{map}_{e^{-1}} \mu) = \int \psi \sum_{ij} A_{ij} \partial_i\partial_j u \, d\mu = 0`;
+  the Haar measure the pushforward {name}`MeasureTheory.Measure.map` of $`\mu` under $`e^{-1}`,
+  which $`e` carries to $`\mu`, avoids the Jacobian of $`e`. So $`u \circ e` is weakly harmonic,
+  hence harmonic up to a null set ({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`).
+* *Decay.* The weak Hessian of $`u` is then the classical Hessian $`D^2g` almost everywhere
+  ({name}`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`). Its composite with $`e` is the
+  derivative of the harmonic field $`\nabla g \circ e` followed by $`e^{-1}`, so it is harmonic
+  ({name}`InnerProductSpace.HarmonicOnNhd.fderiv`), and the $`L^{\gamma}` decay of harmonic
+  functions after a linear change of variables
+  ({name}`TauCeti.setAverage_ball_norm_sub_setAverage_rpow_le_of_harmonicOnNhd_comp`) applies, with
+  $`\|e^{-1}\| \le \lambda^{-1/2}` and $`\|e\| \le \Lambda^{1/2}`.
 
 ## References
 
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
   BMO coefficients*, Arch. Ration. Mech. Anal. 199 (2011), 889–941 (mean oscillation estimates of
-  the frozen problem in `L^q`, `q > 1`).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
+  the frozen problem in $`L^q`, $`q > 1`).
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
   in Mathematics 96, American Mathematical Society, 2008, Chapter 6.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (reduction of a constant-coefficient operator to the Laplacian).
 -/
 
@@ -103,10 +114,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ}
   {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {p : ENNReal} [Fact (1 ≤ p)] {lam Lam : ℝ}
 
-/-- The weak half of Weyl's lemma for `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ`: if the linear automorphism `e` turns the
-operator into the Laplacian, then for a strong solution `u ∈ W^{2,p}(Ω)` of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0`
-the composite `u ∘ e` is weakly harmonic on `e⁻¹(Ω)` for the Haar measure `μ.map e⁻¹`, which `e`
-carries to `μ`. -/
+/-- The weak half of Weyl's lemma for $`\sum_{ij} A_{ij} \partial_i\partial_j`: if the linear
+automorphism {lean}`e` turns the operator into the Laplacian, then for a strong solution
+$`u \in W^{2,p}(\Omega)` of $`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` the composite
+$`u \circ e` is weakly harmonic on $`e^{-1}(\Omega)` for the Haar measure the pushforward
+{name}`MeasureTheory.Measure.map` of $`\mu` under $`e^{-1}`, which {lean}`e` carries to $`\mu`. -/
 private theorem weaklyHarmonicOn_value_comp {e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι}
     (he : ∀ (v : EuclideanSpace ℝ ι → ℝ) (y : EuclideanSpace ℝ ι), ContDiffAt ℝ 2 v (e y) →
       Δ (v ∘ e) y = ∑ i, ∑ j, A i j •
@@ -151,12 +163,14 @@ private theorem weaklyHarmonicOn_value_comp {e : EuclideanSpace ℝ ι ≃L[ℝ]
         exact (integral_congr_ae (g := fun _ => (0 : ℝ))
           (heq.mono fun x hx => by simp [hx])).trans (by simp)
 
-/-- **Strong solutions of constant-coefficient equations are smooth.** Let `A` be a square
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ`, `0 < λ`, and let `u ∈ W^{2,p}(Ω)` solve
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on the open set `Ω`, with `∂ᵢ∂ⱼu = ⟪D²u eᵢ, eⱼ⟫` the entries
-of the weak Hessian. Then `u` agrees almost everywhere on `Ω` with a function `g` that is smooth
-on `Ω` and solves `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg = 0` classically there. This is Weyl's lemma for the operator
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ`, for strong solutions in `W^{2,p}` with any `p ≥ 1`. -/
+/-- *Strong solutions of constant-coefficient equations are smooth.* Let {lean}`A` be a square
+matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi`, $`0 < \lambda`, and let $`u \in W^{2,p}(\Omega)`
+solve $`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on the open set $`\Omega`,
+with $`\partial_i\partial_j u = \langle D^2u \, e_i, e_j \rangle` the entries of the weak Hessian.
+Then {lean}`u` agrees almost everywhere on $`\Omega` with a function $`g` that is smooth on
+$`\Omega` and solves $`\sum_{ij} A_{ij} \partial_i\partial_j g = 0` classically there. This is
+Weyl's lemma for the operator $`\sum_{ij} A_{ij} \partial_i\partial_j`, for strong solutions in
+$`W^{2,p}` with any $`p \ge 1`. -/
 theorem exists_contDiffOn_ae_eq_and_sum_smul_fderiv_fderiv_eq_zero (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ) (u : Wkp mu Omega p 2)
     (heq : ∀ᵐ x ∂mu.restrict Omega, ∑ i, ∑ j, A i j *
@@ -192,11 +206,13 @@ theorem exists_contDiffOn_ae_eq_and_sum_smul_fderiv_fderiv_eq_zero (hlam : 0 < l
     rw [hcomp, ContinuousLinearEquiv.apply_symm_apply, (hh _ (hmem x hx)).2.eq_of_nhds] at hΔ
     exact hΔ.symm
 
-/-- **The Hessian of a constant-coefficient solution is harmonic after a change of variables.**
-If `u ∈ W^{2,p}(Ω)` solves `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on `B_R = ball x₀ R ⊆ Ω`, then its
-weak Hessian agrees almost everywhere on `B_R` with a field `H` such that `H ∘ e` is harmonic on
-`e⁻¹(B_R)`, for a linear automorphism `e` with `‖e⁻¹ x‖ ≤ λ^(-1/2) ‖x‖` and `‖e y‖ ≤ Λ^(1/2) ‖y‖`:
-`H` is the Hessian of the smooth representative of `u`. -/
+/-- *The Hessian of a constant-coefficient solution is harmonic after a change of variables.* If
+$`u \in W^{2,p}(\Omega)` solves $`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on
+$`B_R = \operatorname{ball}(x_0, R) \subseteq \Omega`, then its weak Hessian agrees almost
+everywhere on $`B_R` with a field $`H` such that $`H \circ e` is harmonic on $`e^{-1}(B_R)`, for a
+linear automorphism $`e` with $`\|e^{-1} x\| \le \lambda^{-1/2} \|x\|` and
+$`\|e y\| \le \Lambda^{1/2} \|y\|`: $`H` is the Hessian of the smooth representative of {lean}`u`.
+-/
 private theorem exists_harmonicOnNhd_comp_and_iteratedGradient_ae_eq (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2) (u : Wkp mu Omega p 2)
@@ -243,18 +259,21 @@ private theorem exists_harmonicOnNhd_comp_and_iteratedGradient_ae_eq (hlam : 0 <
     simp [M, e.comp_right_fderiv]
   exact ⟨_, e, hae, hbe, hUe, hU⟩
 
-/-- **Decay of the `L^γ` mean oscillation of the Hessian for constant coefficients.** Let `A` be
-a square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ W^{2,p}(Ω)`, `p ≥ 1`,
-solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on a ball `B_R = ball x₀ R ⊆ Ω ⊆ ℝⁿ`. Let `1 ≤ γ` and
-let `c` be a constant with `‖D²u - c‖^γ` integrable on `B_R`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^{\gamma}` mean oscillation of the Hessian for constant coefficients.* Let
+{lean}`A` be a square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and let $`u \in W^{2,p}(\Omega)`, $`p \ge 1`, solve
+$`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on a ball
+$`B_R = \operatorname{ball}(x_0, R) \subseteq \Omega \subseteq \mathbb{R}^n`. Let $`1 \le \gamma`
+and let {lean}`c` be a constant with $`\|D^2u - c\|^{\gamma}` integrable on $`B_R`. Then for every
+$`0 \le \rho \le R`,
 
-`⨍_{B_ρ} ‖D²u - (D²u)_ρ‖^γ ≤ (C (Λ / λ)^((n + 1) / 2) ρ / R)^γ ⨍_{B_R} ‖D²u - c‖^γ`
-with `C = 2^(3n + 4) (n + 1)`,
+$`\unicode{x2A0D}_{B_\rho} \|D^2u - (D^2u)_\rho\|^\gamma \le (C (\Lambda / \lambda)^{(n + 1) / 2} \rho / R)^\gamma \unicode{x2A0D}_{B_R} \|D^2u - c\|^\gamma`
+with $`C = 2^{3n + 4} (n + 1)`,
 
-where `(D²u)_ρ` is the average of `D²u` over `B_ρ`. The constant depends only on `n` and the
-ellipticity ratio `Λ / λ`. For `1 < γ < 2` this is the decay of the frozen problem in the
-mean oscillation estimates in `L^γ` behind the `W^{2,q}` theory for coefficients of small mean
-oscillation in the range `1 < q ≤ 2`. -/
+where $`(D^2u)_{\rho}` is the average of $`D^2u` over $`B_{\rho}`. The constant depends only on $`n`
+and the ellipticity ratio $`\Lambda / \lambda`. For $`1 < \gamma < 2` this is the decay of the
+frozen problem in the mean oscillation estimates in $`L^{\gamma}` behind the $`W^{2,q}` theory for
+coefficients of small mean oscillation in the range $`1 < q \le 2`. -/
 theorem setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero
     (hlam : 0 < lam) (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2) (u : Wkp mu Omega p 2)
@@ -286,17 +305,19 @@ theorem setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_
     average_congr (hU.mono fun x hx ↦ by simp only [hx])
   rwa [average_congr hUρ, hL, hR]
 
-/-- **Decay of the mean oscillation of the Hessian for constant coefficients, averaged form.**
-Let `A` be a square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ W^{2,p}(Ω)`,
-`p ≥ 1`, solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on a ball `B_R = ball x₀ R ⊆ Ω ⊆ ℝⁿ`. Then for
-every constant `c` and every `0 ≤ ρ ≤ R`,
+/-- *Decay of the mean oscillation of the Hessian for constant coefficients, averaged form.* Let
+{lean}`A` be a square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and let $`u \in W^{2,p}(\Omega)`, $`p \ge 1`, solve
+$`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on a ball
+$`B_R = \operatorname{ball}(x_0, R) \subseteq \Omega \subseteq \mathbb{R}^n`. Then for every
+constant {lean}`c` and every $`0 \le \rho \le R`,
 
-`⨍_{B_ρ} ‖D²u - (D²u)_ρ‖ ≤ C (Λ / λ)^((n + 1) / 2) (ρ / R) ⨍_{B_R} ‖D²u - c‖`
-with `C = 2^(3n + 4) (n + 1)`.
+$`\unicode{x2A0D}_{B_\rho} \|D^2u - (D^2u)_\rho\| \le C (\Lambda / \lambda)^{(n + 1) / 2} (\rho / R) \unicode{x2A0D}_{B_R} \|D^2u - c\|`
+with $`C = 2^{3n + 4} (n + 1)`.
 
-This is the case `γ = 1` of
-`TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`,
-where the integrability of `‖D²u - c‖` on `B_R` follows from `u ∈ W^{2,p}`. It is the
+This is the case $`\gamma = 1` of
+{name}`TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`,
+where the integrability of $`\|D^2u - c\|` on $`B_R` follows from $`u \in W^{2,p}`. It is the
 scale-invariant form in which the mean oscillation of the frozen problem enters the sharp function
 method. -/
 theorem setAverage_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero
@@ -321,16 +342,18 @@ theorem setAverage_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner
     setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero
       hlam hA hA' u hball heq le_rfl hint hρ hρR
 
-/-- **Decay of the `L¹` mean oscillation of the Hessian for constant coefficients.** Let `A` be a
-square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ W^{2,p}(Ω)`, `p ≥ 1`,
-solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on a ball `B_R = ball x₀ R ⊆ Ω ⊆ ℝⁿ`. Then for every
-constant `c` and every `0 ≤ ρ ≤ R`, the weak Hessian `D²u` satisfies
+/-- *Decay of the $`L^1` mean oscillation of the Hessian for constant coefficients.* Let {lean}`A`
+be a square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and let $`u \in W^{2,p}(\Omega)`, $`p \ge 1`, solve
+$`\sum_{ij} A_{ij} \partial_i\partial_j u = 0` almost everywhere on a ball
+$`B_R = \operatorname{ball}(x_0, R) \subseteq \Omega \subseteq \mathbb{R}^n`. Then for every
+constant {lean}`c` and every $`0 \le \rho \le R`, the weak Hessian $`D^2u` satisfies
 
-`∫_{B_ρ} ‖D²u - (D²u)_ρ‖ ≤ C (Λ / λ)^((n + 1) / 2) (ρ / R)^(n + 1) ∫_{B_R} ‖D²u - c‖`
-with `C = 2^(3n + 4) (n + 1)`,
+$`\int_{B_\rho} \|D^2u - (D^2u)_\rho\| \le C (\Lambda / \lambda)^{(n + 1) / 2} (\rho / R)^{n + 1} \int_{B_R} \|D^2u - c\|`
+with $`C = 2^{3n + 4} (n + 1)`,
 
-where `(D²u)_ρ` is the average of `D²u` over `B_ρ`. The constant depends only on `n` and the
-ellipticity ratio `Λ / λ`. -/
+where $`(D^2u)_{\rho}` is the average of $`D^2u` over $`B_{\rho}`. The constant depends only on $`n`
+and the ellipticity ratio $`\Lambda / \lambda`. -/
 theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_le_of_sum_mul_inner_eq_zero
     (hlam : 0 < lam) (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2) (u : Wkp mu Omega p 2)

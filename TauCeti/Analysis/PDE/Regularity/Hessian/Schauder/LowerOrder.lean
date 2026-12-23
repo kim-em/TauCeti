@@ -18,81 +18,90 @@ import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates with lower-order terms
 
-Let `0 < α < 1`. This file extends the interior and the whole-space Schauder estimates for
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` to the general second-order operator in non-divergence form
+Let $`0 < \alpha < 1`. This file extends the interior and the whole-space Schauder estimates for
+$`\sum_{ij} a_{ij} \partial_i \partial_j u` to the general second-order operator in non-divergence
+form
 
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`,
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`,
 
-with a drift `b : ℝ^{n+1} → ℝ^{n+1}` and a potential `c`, both `α`-Hölder. The drift term is
-written `fderiv ℝ u x (b x)`, as in the maximum principles for operators with lower-order terms.
-No sign condition on `c` is needed for the estimates.
+with a drift $`b : \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}` and a potential $`c`, both
+$`\alpha`-Hölder. The drift term is written $`\operatorname{fderiv}(\mathbb{R}, u, x, b(x))`, as in
+the maximum principles for operators with lower-order terms. No sign condition on $`c` is needed for
+the estimates.
 
 * The interior estimate,
-  `exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
-  on a compact set `K` inside an open set `Ω`. If `a`, `b` and `c` are `α`-Hölder on a ball
-  around each point of `K` and `a` is elliptic at each point of `K`, there is a constant `C` such
-  that every `u` that is `C²` on `Ω` satisfies `[D²u]_{α; K} ≤ C ([L u]_{α; Ω} + N)`, where `N`
-  bounds `|u|`, `‖Du‖` and `‖D²u‖` on `Ω`.
+  {forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
+  on a compact set $`K` inside an open set $`\Omega`. If $`a`, $`b` and $`c` are $`\alpha`-Hölder on
+  a ball around each point of $`K` and $`a` is elliptic at each point of $`K`, there is a constant
+  $`C` such that every $`u` that is $`C^2` on $`\Omega` satisfies
+  $`[D^2u]_{\alpha; K} \le C ([L u]_{\alpha; \Omega} + N)`, where $`N` bounds $`|u|`, $`\|Du\|` and
+  $`\|D^2u\|` on $`\Omega`.
 * The global estimate,
-  `exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
-  on the whole space. For uniformly elliptic `a` and globally Hölder and bounded `a`, `b` and `c`,
-  the Hölder constant of `D²u` and the bounds of `Du` and `D²u` are at most
-  `C ([L u]_α + ‖u‖_∞)`, with `C` depending only on `n`, `α`, the ellipticity constants and the
-  bounds on the coefficients.
+  {forward (full := TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
+  on the whole space. For uniformly elliptic $`a` and globally Hölder and bounded $`a`, $`b` and
+  $`c`, the Hölder constant of $`D^2u` and the bounds of $`Du` and $`D^2u` are at most
+  $`C ([L u]_{\alpha} + \|u\|_{\infty})`, with $`C` depending only on $`n`, $`\alpha`, the
+  ellipticity constants and the bounds on the coefficients.
 * The same global estimate normalized by the ellipticity constant,
-  `exists_holderWith_iteratedFDeriv_two_and_norm_le_of_add_fderiv_add_mul_of_le_mul`: with the
-  Hölder constants and bounds of the coefficients at most `M λ`, the right side is
-  `C ([L u]_α / λ + ‖u‖_∞)` with `C` depending only on `n`, `α`, `M` and a bound for `Λ / λ`.
+  {forward (full := TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_add_fderiv_add_mul_of_le_mul)}`exists_holderWith_iteratedFDeriv_two_and_norm_le_of_add_fderiv_add_mul_of_le_mul`:
+  with the Hölder constants and bounds of the coefficients at most $`M \lambda`, the right side is
+  $`C ([L u]_{\alpha} / \lambda + \|u\|_{\infty})` with $`C` depending only on $`n`, $`\alpha`, $`M`
+  and a bound for $`\Lambda / \lambda`.
 
 The file also records bounds for the operator itself on a set: the pointwise bound
-(`TauCeti.PDE.abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le`) and the Hölder constant
-(`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`) of `L φ`, in terms of those
-of the coefficients and of `φ`, `Dφ` and `D²φ`, the subtraction rule `L (u - φ) = L u - L φ`
-(`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub`), and the homogeneity of `L` in its
-coefficients (`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_smul_coefficients`), which
-lets the estimates be normalized by the ellipticity constant, and its behaviour under a dilation
-`y ↦ δ y`, which turns `a`, `b`, `c` into `a`, `δ b`, `δ² c` and multiplies `L u` by `δ²`
-(`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`,
-`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`); the latter
-reduces scaled estimates to estimates at a fixed radius. The docstrings of these lemmas
-write the operator as `𝓛`, since `L` there names the Hölder constant of `a`.
+({forward}`TauCeti.PDE.abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le`) and the Hölder constant
+({forward}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`) of $`L \varphi`, in
+terms of those of the coefficients and of $`\varphi`, $`D\varphi` and $`D^2\varphi`, the subtraction
+rule $`L (u - \varphi) = L u - L \varphi`
+({forward}`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub`), and the homogeneity of $`L`
+in its coefficients
+({forward}`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_smul_coefficients`), which lets the
+estimates be normalized by the ellipticity constant, and its behaviour under a dilation
+$`y \mapsto \delta y`, which turns $`a`, $`b`, $`c` into $`a`, $`\delta b`, $`\delta^2 c` and
+multiplies $`L u` by $`\delta^2`
+({forward}`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`,
+{forward}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`); the
+latter reduces scaled estimates to estimates at a fixed radius. The docstrings of these lemmas write
+the operator as $`\mathcal{L}`, since $`L` there names the Hölder constant of $`a`.
 
 ## The argument
 
-The lower-order part `b · ∇u + c u` is moved to the right side: `u` solves
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = L u - b · ∇u - c u`, and the Hölder constant of `b · ∇u + c u` is bounded by
-products of the sup norms and the Hölder constants of the factors
-(`ContinuousLinearMap.holderOnWith_comp₂`). The functions `u` and `Du` are bounded, with
-derivatives bounded by the bounds on `Du` and `D²u`, so they are `α`-Hölder
-(`TauCeti.holderOnWith_thickening_of_norm_fderiv_le`,
-`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`).
+The lower-order part $`b \cdot \nabla u + c u` is moved to the right side: $`u` solves
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = L u - b \cdot \nabla u - c u`, and the Hölder constant
+of $`b \cdot \nabla u + c u` is bounded by products of the sup norms and the Hölder constants of the
+factors ({name}`ContinuousLinearMap.holderOnWith_comp₂`). The functions $`u` and $`Du` are bounded,
+with derivatives bounded by the bounds on $`Du` and $`D^2u`, so they are $`\alpha`-Hölder
+({name}`TauCeti.holderOnWith_thickening_of_norm_fderiv_le`,
+{name}`TauCeti.holderWith_of_norm_le_of_norm_fderiv_le`).
 
 In the interior estimate the principal-part estimate
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`)
-is applied on a thickening `U` of `K`. It is chosen so thin that the ball of the same radius about
-each point of `U` stays in `Ω`, which makes `u` and `Du` Lipschitz between nearby points of `U`,
-and so that the local Hölder bounds on `b` and `c` become uniform on `U`
-(`IsCompact.exists_holderOnWith_thickening_and_norm_le`). All lower-order quantities are then
-bounded by multiples of `N`.
+({name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`)
+is applied on a thickening $`U` of $`K`. It is chosen so thin that the ball of the same radius about
+each point of $`U` stays in $`\Omega`, which makes $`u` and $`Du` Lipschitz between nearby points of
+$`U`, and so that the local Hölder bounds on $`b` and $`c` become uniform on $`U`
+({name}`IsCompact.exists_holderOnWith_thickening_and_norm_le`). All lower-order quantities are then
+bounded by multiples of $`N`.
 
-On the whole space only `‖u‖_∞` is allowed on the right, so the bounds of `Du` and `D²u` entering
-through the lower-order terms are removed by the interpolation inequalities
-`‖Du‖_∞, ‖D²u‖_∞ ≤ C_ε ‖u‖_∞ + 2 ε^α [D²u]_α`
-(`HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`), and the resulting
-multiple of
-`[D²u]_α` is absorbed into the global principal-part estimate
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`) for
-small `ε`.
+On the whole space only $`\|u\|_{\infty}` is allowed on the right, so the bounds of $`Du` and
+$`D^2u` entering through the lower-order terms are removed by the interpolation inequalities
+$`\|Du\|_{\infty}, \|D^2u\|_{\infty} \le C_{\varepsilon} \|u\|_{\infty} + 2 \varepsilon^{\alpha} [D^2u]_{\alpha}`
+({name}`HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`), and the resulting multiple of
+$`[D^2u]_{\alpha}` is absorbed into the global principal-part estimate
+({name}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`) for
+small $`\varepsilon`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, Theorem 6.2 and the proof of Theorem 6.6 (lower-order terms by interpolation).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Hölder Spaces*, Graduate Studies
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Hölder Spaces_, Graduate Studies
   in Mathematics 12, AMS, 1996, Chapter 4 (a priori estimates in the whole space).
 -/
 
@@ -109,8 +118,9 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The Hölder constant of the lower-order part `b · ∇u + c u` on a set `s`, in terms of the
-Hölder constants and bounds of `u`, `Du`, `b` and `c` on `s`. -/
+/-- The Hölder constant of the lower-order part $`b \cdot \nabla u + c u` on a set {lean}`s`, in
+terms of the Hölder constants and bounds of {lean}`u`, $`Du`, {lean}`b` and {lean}`c` on {lean}`s`.
+-/
 theorem holderOnWith_fderiv_apply_add_mul {s : Set E} {u : E → ℝ} {b : E → E}
     {c : E → ℝ} {α H₀ H₁ N₀ N₁ Lb Mb Lc Mc : ℝ≥0} (hu : HolderOnWith H₀ α u s)
     (hDu : HolderOnWith H₁ α (fderiv ℝ u) s) (hu0 : ∀ x ∈ s, |u x| ≤ N₀)
@@ -128,9 +138,11 @@ theorem holderOnWith_fderiv_apply_add_mul {s : Set E} {u : E → ℝ} {b : E →
       rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]; exact ContinuousLinearMap.norm_id_le)
   · exact mul_le_of_le_one_left zero_le ContinuousLinearMap.opNNNorm_lsmul_le
 
-/-- **The pointwise bound for `𝓛 φ`.** If at a point `z` the entries of `a` are bounded by `M`,
-`‖b z‖` and `|c z|` by `B`, and `|φ z|`, `‖Dφ z‖` and `‖D²φ z‖` by `N`, then
-`|∑ᵢⱼ aᵢⱼ ∂ᵢⱼφ + b · ∇φ + c φ| ≤ N ((n + 1)² M + 2 B)` at `z`. -/
+/-- *The pointwise bound for $`\mathcal{L} \varphi`.* If at a point {lean}`z` the entries of
+{lean}`a` are bounded by {lean}`M`, {lean}`‖b z‖` and {lean}`|c z|` by {lean}`B`, and {lean}`|φ z|`,
+$`\|D\varphi z\|` and $`\|D^2\varphi z\|` by {lean}`N`, then
+$`|\sum_{ij} a_{ij} \partial_{ij}\varphi + b \cdot \nabla \varphi + c \varphi| \le N ((n + 1)^2 M + 2 B)`
+at {lean}`z`. -/
 theorem abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c φ : E → ℝ} {z : E}
     {M B N : ℝ} (hM : ∀ i j, |a z i j| ≤ M) (hb : ‖b z‖ ≤ B) (hc : |c z| ≤ B)
@@ -161,11 +173,14 @@ theorem abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le
     _ ≤ _ := by linarith [abs_add_le (∑ i, ∑ j, a z i j • fderiv ℝ (fderiv ℝ φ) z
         (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) (fderiv ℝ φ z (b z))]
 
-/-- **The Hölder bound for `𝓛 φ` on a set.** If on a set `s` the entries of `a` are `α`-Hölder
-with constant `L` and bounded by `M`, `b` and `c` are `α`-Hölder with constant `B` and bounded by
-`B`, `φ` and `Dφ` are `α`-Hölder with constant `H`, `D²φ` is `α`-Hölder with constant `Q`, and
-`|φ|`, `‖Dφ‖` and `‖D²φ‖` are bounded by `N`, then `𝓛 φ = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼφ + b · ∇φ + c φ` is
-`α`-Hölder on `s` with constant `(n + 1)² (M Q + N L) + 2 B (N + H)`. -/
+/-- *The Hölder bound for $`\mathcal{L} \varphi` on a set.* If on a set {lean}`s` the entries of
+{lean}`a` are {lean}`α`-Hölder with constant {lean}`L` and bounded by {lean}`M`, {lean}`b` and
+{lean}`c` are {lean}`α`-Hölder with constant {lean}`B` and bounded by {lean}`B`, {lean}`φ` and
+$`D\varphi` are {lean}`α`-Hölder with constant {lean}`H`, $`D^2\varphi` is {lean}`α`-Hölder with
+constant {lean}`Q`, and $`|\varphi|`, $`\|D\varphi\|` and $`\|D^2\varphi\|` are bounded by
+{lean}`N`, then
+$`\mathcal{L} \varphi = \sum_{ij} a_{ij} \partial_{ij}\varphi + b \cdot \nabla \varphi + c \varphi`
+is {lean}`α`-Hölder on {lean}`s` with constant $`(n + 1)^2 (M Q + N L) + 2 B (N + H)`. -/
 theorem holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul {α L M B H Q N : ℝ≥0} {s : Set E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c φ : E → ℝ}
     (hL : ∀ i j, HolderOnWith L α (fun z => a z i j) s) (hM : ∀ z ∈ s, ∀ i j, |a z i j| ≤ M)
@@ -185,10 +200,12 @@ theorem holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul {α L M B H Q N :
     fun z _ => by simp only [Pi.add_apply, add_assoc]).mono_const (le_of_eq ?_)
   ring
 
-/-- **Linearity of the operator under subtraction.** For `u` and `φ` that are `C²` near a point `z`,
-the operator `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u` applied to `u - φ` at `z` is `𝓛 u - 𝓛 φ`. This
-reduces the Dirichlet problem with boundary values `φ` to the one for `w = u - φ`, which vanishes on
-the boundary. -/
+/-- *Linearity of the operator under subtraction.* For {lean}`u` and {lean}`φ` that are $`C^2` near
+a point {lean}`z`, the operator
+$`\mathcal{L} u = \sum_{ij} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u` applied to
+$`u - \varphi` at {lean}`z` is $`\mathcal{L} u - \mathcal{L} \varphi`. This reduces the Dirichlet
+problem with boundary values {lean}`φ` to the one for $`w = u - \varphi`, which vanishes on the
+boundary. -/
 theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c : E → ℝ} {u φ : E → ℝ} {z : E}
     (hu : ContDiffAt ℝ 2 u z) (hφ : ContDiffAt ℝ 2 φ z) :
@@ -205,9 +222,10 @@ theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub
     Finset.sum_sub_distrib]
   ring
 
-/-- **Homogeneity of the operator in its coefficients.** Multiplying all coefficients `a`, `b`,
-`c` of `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u` by a scalar `t` multiplies `𝓛 u` by `t`. Dividing the
-coefficients by the ellipticity constant `λ` in this way normalizes it to `1`. -/
+/-- *Homogeneity of the operator in its coefficients.* Multiplying all coefficients {lean}`a`,
+{lean}`b`, {lean}`c` of $`\mathcal{L} u = \sum_{ij} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`
+by a scalar {lean}`t` multiplies $`\mathcal{L} u` by {lean}`t`. Dividing the coefficients by the
+ellipticity constant $`\lambda` in this way normalizes it to $`1`. -/
 theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_smul_coefficients (t : ℝ)
     (a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (b : E → E) (c u : E → ℝ) :
     (fun z => ∑ i, ∑ j, (t • a) z i j • fderiv ℝ (fderiv ℝ u) z (EuclideanSpace.single i 1)
@@ -218,9 +236,10 @@ theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_smul_coefficients (t : ℝ)
   simp only [Pi.smul_apply, Matrix.smul_apply, map_smul, smul_eq_mul, mul_add, Finset.mul_sum,
     mul_assoc]
 
-/-- **The operator under a dilation.** Under a dilation `e y = δ y`, the operator
-`𝓛 = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ + b · ∇ + c` with constant coefficients, applied to `u ∘ e` at `y` with the
-coefficients `a`, `δ b`, `δ² c`, is `δ²` times `𝓛 u` at `e y`. -/
+/-- *The operator under a dilation.* Under a dilation $`e y = \delta y`, the operator
+$`\mathcal{L} = \sum_{ij} a_{ij} \partial_i \partial_j + b \cdot \nabla + c` with constant
+coefficients, applied to $`u \circ e` at {lean}`y` with the coefficients {lean}`a`, $`\delta b`,
+$`\delta^2 c`, is $`\delta^2` times $`\mathcal{L} u` at {lean}`e y`. -/
 theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation (e : E ≃L[ℝ] E) {δ : ℝ}
     (he : ∀ y, e y = δ • y) (a : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (b : E) (c : ℝ)
     (u : E → ℝ) (y : E) :
@@ -240,10 +259,12 @@ theorem sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation (e : E ≃L[ℝ]
     · ring
   · ring
 
-/-- **Hölder continuity of the operator under a dilation.** Let `e y = δ y` with `δ ≥ 0` map `s`
-into `t`. If `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u` is `α`-Hölder on `t` with constant `K`, then the
-operator with the dilated coefficients `a ∘ e`, `δ (b ∘ e)` and `δ² (c ∘ e)`, applied to `u ∘ e`,
-is `α`-Hölder on `s` with constant `δ² K δ^α`. -/
+/-- *Hölder continuity of the operator under a dilation.* Let $`e y = \delta y` with $`\delta \ge 0`
+map {lean}`s` into {lean}`t`. If
+$`\mathcal{L} u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u` is
+{lean}`α`-Hölder on {lean}`t` with constant {lean}`K`, then the operator with the dilated
+coefficients $`a \circ e`, $`\delta (b \circ e)` and $`\delta^2 (c \circ e)`, applied to
+$`u \circ e`, is {lean}`α`-Hölder on {lean}`s` with constant $`\delta^2 K \delta^{\alpha}`. -/
 theorem holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation {e : E ≃L[ℝ] E}
     {δ : ℝ≥0} (he : ∀ y, e y = (δ : ℝ) • y) {s t : Set E} (hst : MapsTo e s t)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c u : E → ℝ} {K α : ℝ≥0}
@@ -263,15 +284,17 @@ theorem holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation {e 
   calc (δ : ℝ) ^ 2 * dist _ _ ≤ δ ^ 2 * (K * (δ ^ (α : ℝ) * dist y z ^ (α : ℝ))) := by gcongr
     _ = _ := by ring
 
-/-- **The interior Schauder estimate with lower-order terms.** Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be open and `K ⊆ Ω` compact. Let `a` be a matrix-valued coefficient, `b` a
-vector field and `c` a function, each `α`-Hölder on a ball around each `x ∈ K`, with `a x`
-elliptic at each `x ∈ K`, that is, `λₓ ‖ξ‖² ≤ ξᵀ a(x) ξ` for some `λₓ > 0`. Put
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Then there is a constant `C`, depending on `a`, `b`, `c`,
-`K` and `Ω` but not on `u`, with the following property. Let `u` be `C²` on `Ω`, with `|u|`, `‖Du‖`
-and `‖D²u‖` bounded by `N` on `Ω` and with `D²u` `α`-Hölder on every compact subset of `Ω` (with
-any constants). If `L u` is `α`-Hölder on `Ω` with constant `M`, then `D²u` is `α`-Hölder on `K`
-with constant `C (M + N)`. -/
+/-- *The interior Schauder estimate with lower-order terms.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open and $`K \subseteq \Omega` compact. Let {lean}`a` be a
+matrix-valued coefficient, {lean}`b` a vector field and {lean}`c` a function, each {lean}`α`-Hölder
+on a ball around each $`x \in K`, with $`a(x)` elliptic at each $`x \in K`, that is,
+$`\lambda_x \|\xi\|^2 \le \xi^T a(x) \xi` for some $`\lambda_x > 0`. Put
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Then there is a constant
+$`C`, depending on {lean}`a`, {lean}`b`, {lean}`c`, {lean}`K` and {lean}`Ω` but not on $`u`, with
+the following property. Let $`u` be $`C^2` on {lean}`Ω`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|`
+bounded by $`N` on {lean}`Ω` and with $`D^2u` {lean}`α`-Hölder on every compact subset of {lean}`Ω`
+(with any constants). If $`L u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`M`, then $`D^2u` is
+{lean}`α`-Hölder on {lean}`K` with constant $`C(M + N)`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c : E → ℝ}
@@ -334,16 +357,18 @@ theorem exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fde
     (fun x hx => hN₂ x (hUΩ hx)) (fun S hS hSc => hV S (hS.trans hUΩ) hSc) hprin
   exact key.mono_const (mul_add_mul_add_le_mul_one_add_mul_add zero_le zero_le zero_le)
 
-/-- **The global Schauder estimate with lower-order terms on the whole space.** Let `0 < α < 1`,
-and let `λ`, `Λ`, `L` and `B` be given. Then there is a constant `C`, depending only on `n`, `α`,
-`λ`, `Λ`, `L` and `B`, with the following property. Let `a` be a matrix-valued coefficient on
-`ℝ^{n+1}` which is uniformly elliptic and bounded with constants `0 < λ ≤ Λ`
-(`UniformlyEllipticOn univ a λ Λ`) and globally `α`-Hölder entrywise with constant `L`, and let `b`
-be a vector field and `c` a function, both globally `α`-Hölder with constant `L` and bounded by
-`B`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `u` be `C²` with `|u| ≤ N`, and with `D²u`
-globally `α`-Hölder (with any constant). If `L u` is globally `α`-Hölder with constant `K`, then
-`D²u` is globally `α`-Hölder with constant `C (K + N)`, and `‖Du‖` and `‖D²u‖` are bounded by
-`C (K + N)`. -/
+/-- *The global Schauder estimate with lower-order terms on the whole space.* Let $`0 < \alpha < 1`,
+and let $`\lambda`, $`\Lambda`, {lean}`L` and {lean}`B` be given. Then there is a constant $`C`,
+depending only on {lean}`n`, {lean}`α`, $`\lambda`, $`\Lambda`, {lean}`L` and {lean}`B`, with the
+following property. Let $`a` be a matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is
+uniformly elliptic and bounded with constants $`0 < \lambda \le \Lambda`
+($`\operatorname{UniformlyEllipticOn}(\operatorname{univ}, a, \lambda, \Lambda)`) and globally
+{lean}`α`-Hölder entrywise with constant {lean}`L`, and let $`b` be a vector field and $`c` a
+function, both globally {lean}`α`-Hölder with constant {lean}`L` and bounded by {lean}`B`. Put
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`u` be $`C^2` with
+$`|u| \le N`, and with $`D^2u` globally {lean}`α`-Hölder (with any constant). If $`L u` is globally
+{lean}`α`-Hölder with constant $`K`, then $`D^2u` is globally {lean}`α`-Hölder with constant
+$`C(K + N)`, and $`\|Du\|` and $`\|D^2u\|` are bounded by $`C(K + N)`. -/
 theorem
     exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (lam Lam : ℝ) (L B : ℝ≥0) :
@@ -420,22 +445,26 @@ theorem
   · linarith
   · linarith
 
-/-- **The global Schauder estimate with lower-order terms on the whole space, normalized by the
-ellipticity constant.** Let `0 < α < 1`. For every bound `ratio` of the ellipticity ratio `Λ / λ`
-and every bound `M` there is a constant `C`, depending only on `n`, `α`, `ratio` and `M`, with the
-following property. Let `a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly
-elliptic and bounded with constants `λ ≤ Λ ≤ ratio · λ` (`UniformlyEllipticOn univ a λ Λ`) and
-globally `α`-Hölder entrywise with constant `L`, and let `b` be a vector field and `c` a function,
-both globally `α`-Hölder with constant `L` and bounded by `B`, where `L ≤ M λ` and `B ≤ M λ`. Put
-`𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `u` be `C²` with `|u| ≤ N`, and with `D²u` globally
-`α`-Hölder (with any constant). If `𝓛 u` is globally `α`-Hölder with constant `K`, then `D²u` is
-globally `α`-Hölder with constant `C (K / λ + N)`, and `‖Du‖` and `‖D²u‖` are bounded by
-`C (K / λ + N)`.
+/-- *The global Schauder estimate with lower-order terms on the whole space, normalized by the
+ellipticity constant.* Let $`0 < \alpha < 1`. For every bound {lean}`ratio` of the ellipticity ratio
+$`\Lambda / \lambda` and every bound {lean}`M` there is a constant $`C`, depending only on
+{lean}`n`, {lean}`α`, {lean}`ratio` and {lean}`M`, with the following property. Let $`a` be a
+matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with
+constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`
+($`\operatorname{UniformlyEllipticOn}(\operatorname{univ}, a, \lambda, \Lambda)`) and globally
+{lean}`α`-Hölder entrywise with constant $`L`, and let $`b` be a vector field and $`c` a function,
+both globally {lean}`α`-Hölder with constant $`L` and bounded by $`B`, where $`L \le M \lambda` and
+$`B \le M \lambda`. Put
+$`\mathcal{L} u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`u` be
+$`C^2` with $`|u| \le N`, and with $`D^2u` globally {lean}`α`-Hölder (with any constant). If
+$`\mathcal{L} u` is globally {lean}`α`-Hölder with constant $`K`, then $`D^2u` is globally
+{lean}`α`-Hölder with constant $`C (K / \lambda + N)`, and $`\|Du\|` and $`\|D^2u\|` are bounded by
+$`C (K / \lambda + N)`.
 
-Replacing `(a, b, c)` by `(a / λ, b / λ, c / λ)` divides `𝓛 u` by `λ`, so the estimate is invariant
-under this normalization. Compare
-`exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
-whose constant depends on `λ`, `Λ`, `L` and `B` separately. -/
+Replacing $`(a, b, c)` by $`(a / \lambda, b / \lambda, c / \lambda)` divides $`\mathcal{L} u` by
+$`\lambda`, so the estimate is invariant under this normalization. Compare
+{name}`exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
+whose constant depends on $`\lambda`, $`\Lambda`, $`L` and $`B` separately. -/
 theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_add_fderiv_add_mul_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (ratio : ℝ) (M : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c : E → ℝ}

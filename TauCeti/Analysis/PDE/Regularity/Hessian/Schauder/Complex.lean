@@ -11,13 +11,15 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Laplacian
 
+set_option doc.verso true
+
 /-!
 # A global Schauder estimate on the complex plane
 
 For smooth compactly supported real functions on the complex plane, the Hölder constant and
 supremum of the Hessian are controlled by the Hölder constant of the Laplacian and the supremum
 of the function. This transports the whole-space estimate through the orthonormal coordinates
-`1, I`; the resulting constant is independent of higher derivatives of the function.
+$`1, I`; the resulting constant is independent of higher derivatives of the function.
 -/
 
 public noncomputable section
@@ -27,7 +29,7 @@ open scoped NNReal ContDiff
 
 namespace TauCeti.PDE
 
-/-- A global Schauder estimate on `ℂ` for smooth compactly supported real functions. -/
+/-- A global Schauder estimate on $`\mathbb{C}` for smooth compactly supported real functions. -/
 theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_laplacian_complex
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ≥0, ∀ {u : ℂ → ℝ} {N K : ℝ≥0}, ContDiff ℝ ∞ u →

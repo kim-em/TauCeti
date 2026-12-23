@@ -18,58 +18,66 @@ import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{2,p}` regularity for Poisson's equation
+# $`W^{2,p}` regularity for Poisson's equation
 
-For `1 < p < ∞`, this file proves that a solution of Poisson's equation `Δu = f` with `f ∈ Lᵖ`
-has its second weak derivatives in `Lᵖ`, first on a whole finite-dimensional real inner product
-space `E` and then in the interior of an open set.
+For $`1 < p < \infty`, this file proves that a solution of Poisson's equation $`\Delta u = f` with
+$`f \in L^p` has its second weak derivatives in $`L^p`, first on a whole finite-dimensional real
+inner product space $`E` and then in the interior of an open set.
 
-* **The whole space** (`TauCeti.exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq`). If
-  `u, f ∈ Lᵖ(E)` and `∫ Δφ u = ∫ φ f` for every smooth compactly supported `φ`, then `u` is the
-  value of an element `w` of `W^{2,p}(E)`, and `tr D²w = f` almost everywhere.
-* **Interior regularity**
-  (`TauCeti.W1p.exists_wkp_two_value_ae_eq_of_integral_laplacian_smul_eq`). If
-  `u ∈ W^{1,p}(Ω)`, `f ∈ Lᵖ(Ω)` and `Δu = f` against the test functions on `Ω`, then on every open
-  `U` whose closure is a compact subset of `Ω`, `u` is the value of an element `w` of `W^{2,p}(U)`,
-  and `tr D²w = f` almost everywhere in `U`.
+* *The whole space* ({forward}`TauCeti.exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq`). If
+  $`u, f \in L^p(E)` and $`\int \Delta\varphi \, u = \int \varphi \, f` for every smooth compactly
+  supported $`\varphi`, then $`u` is the value of an element $`w` of $`W^{2,p}(E)`, and
+  $`tr D^2w = f` almost everywhere.
+* *Interior regularity*
+  ({forward}`TauCeti.W1p.exists_wkp_two_value_ae_eq_of_integral_laplacian_smul_eq`). If
+  $`u \in W^{1,p}(\Omega)`, $`f \in L^p(\Omega)` and $`\Delta u = f` against the test functions on
+  $`\Omega`, then on every open $`U` whose closure is a compact subset of $`\Omega`, $`u` is the
+  value of an element $`w` of $`W^{2,p}(U)`, and $`tr D^2w = f` almost everywhere in $`U`.
 
-Together with the a priori estimate `‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}` on `W^{2,p}(E)`
-(`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq`), this is the
-constant-coefficient Calderón–Zygmund theory of the Laplacian: estimate and regularity.
+Together with the a priori estimate $`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}` on $`W^{2,p}(E)`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Sobolev")}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq`),
+this is the constant-coefficient Calderón–Zygmund theory of the Laplacian: estimate and regularity.
 
 ## The argument
 
 On the whole space the statement is a computation with tempered distributions. The distributional
-Laplacian of `u` is `f`, tested against the real compactly supported Schwartz functions, which
-determine a tempered distribution (`TemperedDistribution.ext_real`). The Bessel potential of order
-two is `1 - (2π)⁻² Δ` (`TemperedDistribution.besselPotential_two_eq_sub_laplacian`), so it maps
-`u` to the `Lᵖ` function `u - (2π)⁻² f`, and `u` lies in the Bessel-potential space `H^{2,p}(E)`.
-By Calderón's theorem `H^{2,p}(E) = W^{2,p}(E)`
-(`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), whose proof is where the
+Laplacian of $`u` is $`f`, tested against the real compactly supported Schwartz functions, which
+determine a tempered distribution ({name}`TemperedDistribution.ext_real`). The Bessel potential of
+order two is $`1 - (2\pi)^{-2} \Delta`
+({name}`TemperedDistribution.besselPotential_two_eq_sub_laplacian`), so it maps $`u` to the $`L^p`
+function $`u - (2\pi)^{-2} f`, and $`u` lies in the Bessel-potential space $`H^{2,p}(E)`. By
+Calderón's theorem $`H^{2,p}(E) = W^{2,p}(E)`
+({name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`), whose proof is where the
 singular integral estimates enter, through the Mihlin–Hörmander multiplier theorem.
 
-For interior regularity choose a smooth cutoff `χ`, equal to one near the closure of `U` and
-supported in `Ω`, and let `∇u` be the weak gradient of `u`. By the Leibniz rule for the Laplacian,
-`χ Δφ = Δ(χ φ) - 2 ⟪∇χ, ∇φ⟫ - φ Δχ` for every smooth compactly supported `φ`, and the middle term
-is `div (φ ∇χ) - φ Δχ`. Testing `Δu = f` against `χ φ` and the weak gradient of `u` against the
-vector field `φ ∇χ`, both supported in `Ω`, gives
+For interior regularity choose a smooth cutoff $`\chi`, equal to one near the closure of $`U` and
+supported in $`\Omega`, and let $`\nabla u` be the weak gradient of $`u`. By the Leibniz rule for
+the Laplacian,
+$`\chi \Delta\varphi = \Delta(\chi \varphi) - 2 \langle \nabla\chi, \nabla\varphi \rangle - \varphi \Delta\chi`
+for every smooth compactly supported $`\varphi`, and the middle term is
+$`\operatorname{div}(\varphi \nabla\chi) - \varphi \Delta\chi`. Testing $`\Delta u = f` against
+$`\chi \varphi` and the weak gradient of $`u` against the vector field $`\varphi \nabla\chi`, both
+supported in $`\Omega`, gives
 
-`Δ(χ u) = χ f + 2 ⟪∇χ, ∇u⟫ + u Δχ`
+$`\Delta(\chi u) = \chi f + 2 \langle \nabla\chi, \nabla u \rangle + u \Delta\chi`
 
-against every smooth compactly supported `φ` on `E`
-(`TauCeti.HasWeakFDerivOn.integral_laplacian_mul_cutoff_mul_eq`). The right-hand side lies in
-`Lᵖ(E)`, since `χ` vanishes off a compact subset of `Ω`, so the whole-space theorem applies to
-`χ u`; restricting to `U`, where `χ u = u`, finishes the proof.
+against every smooth compactly supported $`\varphi` on $`E`
+({name}`TauCeti.HasWeakFDerivOn.integral_laplacian_mul_cutoff_mul_eq`). The right-hand side lies in
+$`L^p(E)`, since $`\chi` vanishes off a compact subset of $`\Omega`, so the whole-space theorem
+applies to $`\chi u`; restricting to $`U`, where $`\chi u = u`, finishes the proof.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9 and §9.4.
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3 and Chapter V, §3.
 -/
 
@@ -85,10 +93,11 @@ open scoped ENNReal Real Laplacian SchwartzMap Distributions Gradient ContDiff T
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`W^{2,p}` regularity for Poisson's equation on the whole space.** Let `1 < p < ∞` and let
-`u, f ∈ Lᵖ(E)` satisfy `Δu = f` in the sense of distributions: `∫ Δφ u = ∫ φ f` for every smooth
-compactly supported `φ`. Then `u` is the value of an element `w` of `W^{2,p}(E)`, and `w` solves
-`Δw = f` strongly: the trace of its weak Hessian is `f` almost everywhere. -/
+/-- *$`W^{2,p}` regularity for Poisson's equation on the whole space.* Let $`1 < p < \infty` and let
+$`u, f \in L^p(E)` satisfy $`\Delta u = f` in the sense of distributions:
+$`\int \Delta\varphi \, u = \int \varphi \, f` for every smooth compactly supported $`\varphi`. Then
+{lean}`u` is the value of an element $`w` of $`W^{2,p}(E)`, and $`w` solves $`\Delta w = f`
+strongly: the trace of its weak Hessian is {lean}`f` almost everywhere. -/
 theorem exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     {u f : E → ℝ} (hu : MemLp u p volume) (hf : MemLp f p volume)
     (h : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -135,11 +144,13 @@ theorem exists_wkp_two_value_ae_eq_of_integral_laplacian_mul_eq (hp : 1 < p) (hp
 
 section Interior
 
-/-- **Interior `W^{2,p}` regularity for Poisson's equation.** Let `1 < p < ∞`, let `Ω` be an open
-set, and let `u ∈ W^{1,p}(Ω)` solve `Δu = f` weakly, with `f ∈ Lᵖ(Ω)`: `∫ Δφ u = ∫ φ f` for every
-test function `φ` on `Ω`. Then on every open set `U` whose closure is a compact subset of `Ω`, `u`
-is the value of an element `w` of `W^{2,p}(U)`, and `w` solves `Δw = f` strongly: the trace of its
-weak Hessian is `f` almost everywhere in `U`. -/
+/-- *Interior $`W^{2,p}` regularity for Poisson's equation.* Let $`1 < p < \infty`, let {lean}`Ω` be
+an open set, and let $`u \in W^{1,p}(\Omega)` solve $`\Delta u = f` weakly, with
+$`f \in L^p(\Omega)`: $`\int \Delta\varphi \, u = \int \varphi \, f` for every test function
+$`\varphi` on {lean}`Ω`. Then on every open set {lean}`U` whose closure is a compact subset of
+{lean}`Ω`, {lean}`u` is the value of an element $`w` of $`W^{2,p}(U)`, and $`w` solves
+$`\Delta w = f` strongly: the trace of its weak Hessian is {lean}`f` almost everywhere in {lean}`U`.
+-/
 theorem W1p.exists_wkp_two_value_ae_eq_of_integral_laplacian_smul_eq (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Ω U : Opens E} (hU : IsCompact (closure (U : Set E)))
     (hUΩ : closure (U : Set E) ⊆ Ω) (u : W1p (volume : Measure E) Ω p) {f : E → ℝ}

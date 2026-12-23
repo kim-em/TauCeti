@@ -12,40 +12,47 @@ import TauCeti.Analysis.Calculus.GraphFlattening.Volume
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of elliptic coefficients and mean oscillation under a flattening shear
 
-Let `ν` be a vector of `ℝ^{n+1}` with `‖ν‖ ≤ 1` (usually a unit vector) and let `γ : ℝ^{n+1} → ℝ`
-be differentiable, invariant under translation along `ν`, with `‖Dγ‖ ≤ K`. The flattening shear
-`Φ = TauCeti.shearAlong γ ν`, `Φ y = y + γ y ν`, has inverse the shear `Ψ` by `-γ`, Jacobian
-determinant one (`TauCeti.abs_det_fderiv_shearAlong`), and derivatives `DΦ`, `DΨ` bounded in
-operator norm by `1 + K`. Under `Φ`, a divergence-form principal coefficient `a` pulls back to
-`a'(y) = DΨ(Φ y) a(Φ y) DΨ(Φ y)ᵀ` (`TauCeti.PDE.pullbackPrincipal`).
+Let $`\nu` be a vector of $`\mathbb{R}^{n+1}` with $`\|\nu\| \le 1` (usually a unit vector) and let
+$`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be differentiable, invariant under translation along
+$`\nu`, with $`\|D\gamma\| \le K`. The flattening shear $`\Phi = ` {name}`TauCeti.shearAlong`
+$`\gamma\ \nu`, $`\Phi y = y + \gamma y \nu`, has inverse the shear $`\Psi` by $`-\gamma`, Jacobian
+determinant one ({name}`TauCeti.abs_det_fderiv_shearAlong`), and derivatives $`D\Phi`, $`D\Psi`
+bounded in operator norm by $`1 + K`. Under $`\Phi`, a divergence-form principal coefficient $`a`
+pulls back to $`a'(y) = D\Psi(\Phi y)\, a(\Phi y)\, D\Psi(\Phi y)^T`
+({name}`TauCeti.PDE.pullbackPrincipal`).
 
-This file collects the coefficient-level properties of `pullbackPrincipal (shearAlong γ ν) a`
-used to transfer `W^{1,p}` estimates from a flat boundary to a differentiable graph:
+This file collects the coefficient-level properties of
+$`\operatorname{pullbackPrincipal}(\operatorname{shearAlong}(\gamma, \nu), a)` used to transfer
+$`W^{1,p}` estimates from a flat boundary to a differentiable graph:
 
-* `TauCeti.PDE.aestronglyMeasurable_pullbackPrincipal_shearAlong`: measurability of `a'` on a set
-  mapped measure-preservingly to `Ω` by `Φ`.
-* `TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_shearAlong_const`: uniform ellipticity of a
-  constant coefficient matrix transformed at a point `z`, with constants `λ / (1 + K)²` and
-  `(1 + K)^(n + 1) (1 + K)² Λ`.
-* `TauCeti.PDE.norm_matrixBilinearForm_pullbackPrincipal_sub_le`: pointwise operator-norm
-  comparison between `a'(y)` and the transform of a constant matrix `A` at `Ψ x₀`, controlled by
-  `‖a(Φ y) - A‖` and `‖Dγ(Φ y) - Dγ(x₀)‖`.
-* `TauCeti.PDE.exists_eqOn_pullbackPrincipal_and_norm_sub_le`: modifying `a'` off `Φ⁻¹(s)` by
-  freezing `DΨ` at `x₀` produces a measurable, bounded coefficient `b` agreeing with `a'` on
-  `Φ⁻¹(s)` whose distance from every frozen constant matrix is controlled globally.
-* `TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_and_setAverage_le_of_shearAlong`: transfer
-  of small mean oscillation on balls or half-balls through `Φ`, using that `Φ` preserves volume
-  and carries `B(c, r) ∩ H` into `B(Φ c, (1 + K) r) ∩ Ω`.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_pullbackPrincipal_shearAlong`: measurability of $`a'`
+  on a set mapped measure-preservingly to $`\Omega` by $`\Phi`.
+* {forward}`TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_shearAlong_const`: uniform ellipticity
+  of a constant coefficient matrix transformed at a point $`z`, with constants
+  $`\lambda / (1 + K)^2` and $`(1 + K)^{n + 1} (1 + K)^2 \Lambda`.
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_pullbackPrincipal_sub_le`: pointwise operator-norm
+  comparison between $`a'(y)` and the transform of a constant matrix $`A` at $`\Psi x_0`, controlled
+  by $`\|a(\Phi y) - A\|` and $`\|D\gamma(\Phi y) - D\gamma(x_0)\|`.
+* {forward}`TauCeti.PDE.exists_eqOn_pullbackPrincipal_and_norm_sub_le`: modifying $`a'` off
+  $`\Phi^{-1}(s)` by freezing $`D\Psi` at $`x_0` produces a measurable, bounded coefficient $`b`
+  agreeing with $`a'` on $`\Phi^{-1}(s)` whose distance from every frozen constant matrix is
+  controlled globally.
+* {forward}`TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_and_setAverage_le_of_shearAlong`:
+  transfer of small mean oscillation on balls or half-balls through $`\Phi`, using that $`\Phi`
+  preserves volume and carries $`B(c, r) \cap H` into $`B(\Phi c, (1 + K) r) \cap \Omega`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (flattening the boundary).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
   in Mathematics 96, American Mathematical Society, 2008.
 -/
 
@@ -66,8 +73,9 @@ section ShearCoefficients
 
 variable {γ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {ν : EuclideanSpace ℝ (Fin (n + 1))} {K : ℝ≥0}
 
-/-- The principal coefficient transformed by the shear `Φ = shearAlong γ ν` is measurable on a set
-`H` mapped measure-preservingly to `Ω` by `Φ` when the coefficient is measurable on `Ω`. -/
+/-- The principal coefficient transformed by the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` is measurable on a set {lean}`H` mapped
+measure-preservingly to {lean}`Ω` by $`\Phi` when the coefficient is measurable on {lean}`Ω`. -/
 theorem aestronglyMeasurable_pullbackPrincipal_shearAlong (hγ : Differentiable ℝ γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {Ω H : Set E}
     (hmp : MeasurePreserving (shearAlong γ ν) (volume.restrict H) (volume.restrict Ω))
@@ -94,10 +102,11 @@ theorem aestronglyMeasurable_pullbackPrincipal_shearAlong (hγ : Differentiable 
   simp only [pullbackPrincipal_apply, abs_det_fderiv_shearAlong hγ hγν y, one_smul, hinv,
     Function.comp_apply, Pi.mul_apply, id_eq]
 
-/-- **The flattened constant coefficient is elliptic.** For a constant matrix `A`, uniformly
-elliptic with constants `λ, Λ`, and a shear `Φ = shearAlong γ ν` with `‖ν‖ ≤ 1` by a function with
-derivative bounded by `K`, the constant matrix `A' = DΦ(z)⁻¹ A DΦ(z)⁻ᵀ` is uniformly elliptic with
-constants `λ / (1 + K)²` and `(1 + K)^(n + 1) (1 + K)² Λ`. -/
+/-- *The flattened constant coefficient is elliptic.* For a constant matrix {lean}`A`, uniformly
+elliptic with constants $`\lambda, \Lambda`, and a shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` with $`\|\nu\| \le 1` by a function with derivative
+bounded by {lean}`K`, the constant matrix $`A' = D\Phi(z)^{-1} A\, D\Phi(z)^{-T}` is uniformly
+elliptic with constants $`\lambda / (1 + K)^2` and $`(1 + K)^{n + 1} (1 + K)^2 \Lambda`. -/
 theorem uniformlyEllipticOn_pullbackPrincipal_shearAlong_const (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -118,11 +127,13 @@ theorem uniformlyEllipticOn_pullbackPrincipal_shearAlong_const (hν : ‖ν‖ �
           ContinuousLinearMap.le_of_opNorm_le _
             (norm_fderiv_shearAlong_neg_le hν (hγ _) (hK _)) _
 
-/-- **Flattened constant coefficients.** Let `Φ = shearAlong γ ν` and `Ψ = shearAlong (-γ) ν`,
-with `‖ν‖ ≤ 1` and `‖Dγ‖ ≤ K`. The constant coefficients `B` and `A`, transformed by `Φ` at the
-points `y` and `z`, have bilinear forms `B (DΨ(Φ y)ᵀ ·, DΨ(Φ y)ᵀ ·)` and
-`A (DΨ(Φ z)ᵀ ·, DΨ(Φ z)ᵀ ·)`, which differ in operator norm by at most
-`(1 + K)² ‖B - A‖ + 2 M (1 + K) ‖Dγ(Φ y) - Dγ(Φ z)‖`, where `M` bounds the form of `A`. -/
+/-- *Flattened constant coefficients.* Let $`\Phi = \operatorname{shearAlong}(\gamma, \nu)` and
+$`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`, with $`\|\nu\| \le 1` and $`\|D\gamma\| \le K`.
+The constant coefficients {lean}`B` and {lean}`A`, transformed by $`\Phi` at the points {lean}`y`
+and {lean}`z`, have bilinear forms $`B(D\Psi(\Phi y)^T \cdot, D\Psi(\Phi y)^T \cdot)` and
+$`A(D\Psi(\Phi z)^T \cdot, D\Psi(\Phi z)^T \cdot)`, which differ in operator norm by at most
+$`(1 + K)^2 \|B - A\| + 2 M (1 + K) \|D\gamma(\Phi y) - D\gamma(\Phi z)\|`, where {lean}`M` bounds
+the form of {lean}`A`. -/
 private theorem norm_matrixBilinearForm_pullbackPrincipal_const_sub_le (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {A B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {M : ℝ}
@@ -173,9 +184,10 @@ private theorem norm_matrixBilinearForm_pullbackPrincipal_const_sub_le (hν : �
         gcongr <;> exact hT _
     _ = (1 + K) ^ 2 * ‖B₁ - B₀‖ + 2 * M * (1 + K) * d := by ring
 
-/-- **Flattened constant coefficients are bounded.** For the shear `Φ = shearAlong γ ν` with
-`‖ν‖ ≤ 1` and `‖Dγ‖ ≤ K`, the constant coefficient `B` transformed by `Φ` at any point has a
-bilinear form of norm at most `(1 + K)² ‖B‖`. -/
+/-- *Flattened constant coefficients are bounded.* For the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` with $`\|\nu\| \le 1` and $`\|D\gamma\| \le K`, the
+constant coefficient {lean}`B` transformed by $`\Phi` at any point has a bilinear form of norm at
+most $`(1 + K)^2 \|B\|`. -/
 private theorem norm_matrixBilinearForm_pullbackPrincipal_const_le (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) (B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (y : E) :
@@ -190,11 +202,13 @@ private theorem norm_matrixBilinearForm_pullbackPrincipal_const_le (hν : ‖ν�
   calc _ ≤ ‖matrixBilinearForm B‖ * (1 + K) * (1 + K) := by gcongr
     _ = (1 + K) ^ 2 * ‖matrixBilinearForm B‖ := by ring
 
-/-- **The flattened coefficient is close to the flattened constant.** Let `Φ = shearAlong γ ν`
-and `Ψ = shearAlong (-γ) ν`, with `‖ν‖ ≤ 1` and `‖Dγ‖ ≤ K`. If at the point `Φ y` the coefficient
-`a` is within `δ` of the constant `A`, whose bilinear form has norm at most `M`, and `Dγ` is
-within `δ` of `Dγ(x₀)`, then the transformed coefficient `a'(y)` is within
-`δ ((1 + K)² + 2 M (1 + K))` of the constant `A' = DΨ(x₀) A DΨ(x₀)ᵀ`. -/
+/-- *The flattened coefficient is close to the flattened constant.* Let
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` and
+$`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`, with $`\|\nu\| \le 1` and $`\|D\gamma\| \le K`.
+If at the point $`\Phi y` the coefficient {lean}`a` is within {lean}`δ` of the constant {lean}`A`,
+whose bilinear form has norm at most {lean}`M`, and $`D\gamma` is within {lean}`δ` of
+$`D\gamma(x_0)`, then the transformed coefficient $`a'(y)` is within
+$`\delta ((1 + K)^2 + 2 M (1 + K))` of the constant $`A' = D\Psi(x_0)\, A\, D\Psi(x_0)^T`. -/
 theorem norm_matrixBilinearForm_pullbackPrincipal_sub_le (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -217,12 +231,15 @@ theorem norm_matrixBilinearForm_pullbackPrincipal_sub_le (hν : ‖ν‖ ≤ 1)
   calc _ ≤ (1 + K) ^ 2 * δ + 2 * M * (1 + K) * δ := by gcongr
     _ = δ * ((1 + K) ^ 2 + 2 * M * (1 + K)) := by ring
 
-/-- **The frozen flattened coefficient.** Let `Φ = shearAlong γ ν` (with `‖ν‖ ≤ 1`) carry
-`H ⊆ Φ⁻¹(Ω)` into `Ω`, with inverse `Ψ = shearAlong (-γ) ν`, and `a' = pullbackPrincipal Φ a` for
-`a` measurable on `Ω` with `‖a‖ ≤ Lam`. If `‖Dγ‖ ≤ K` and `Dγ` is within `ε` of `Dγ(x₀)` on a
-measurable `s`, some `b` equal to `a'` on `Φ⁻¹(s)` is measurable and bounded by
-`(1 + K)ⁿ⁺¹ (1 + K)² Lam` on `H`, within `(1 + K)² ‖a ∘ Φ - A‖ + 2 M (1 + K) ε` of the transform
-at `Ψ x₀` of each `A` with `‖A‖ ≤ M`. -/
+/-- *The frozen flattened coefficient.* Let $`\Phi = \operatorname{shearAlong}(\gamma, \nu)` (with
+$`\|\nu\| \le 1`) carry $`H \subseteq \Phi^{-1}(\Omega)` into {lean}`Ω`, with inverse
+$`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`, and
+$`a' = \operatorname{pullbackPrincipal}(\Phi, a)` for {lean}`a` measurable on {lean}`Ω` with
+$`\|a\| \le \mathrm{Lam}`. If $`\|D\gamma\| \le K` and $`D\gamma` is within {lean}`ε` of
+$`D\gamma(x_0)` on a measurable {lean}`s`, some $`b` equal to $`a'` on $`\Phi^{-1}(s)` is measurable
+and bounded by $`(1 + K)^{n+1} (1 + K)^2 \mathrm{Lam}` on {lean}`H`, within
+$`(1 + K)^2 \|a \circ \Phi - A\| + 2 M (1 + K) \varepsilon` of the transform at $`\Psi x_0` of each
+$`A` with $`\|A\| \le M`. -/
 theorem exists_eqOn_pullbackPrincipal_and_norm_sub_le (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω H : Set E} (hpre : H ⊆ shearAlong γ ν ⁻¹' Ω)
@@ -288,14 +305,17 @@ theorem exists_eqOn_pullbackPrincipal_and_norm_sub_le (hν : ‖ν‖ ≤ 1)
     gcongr
 
 open Metric in
-/-- **Small mean oscillation after flattening.** Let the shear `Φ = shearAlong γ ν`, with
-`‖ν‖ ≤ 1` and `‖Dγ‖ ≤ K`, carry `H ⊆ Φ⁻¹(Ω)` into `Ω`, and let `B(c, r) ∩ H` have at least half
-the measure of `B(c, r)`. If `A` is uniformly elliptic with constants `λ, Λ` and `a` has mean
-deviation at most `δ` from `A` on `B(Φ c, (1 + K) r) ∩ Ω`, and `b` is within
-`(1 + K)² ‖a ∘ Φ - A‖ + 2 M (1 + K) ε` of every constant `A` with `‖A‖ ≤ M` transformed at `z₀`,
-then `b` has mean deviation at most `2 (1 + K)^(n+3) δ + 2 |Λ| (1 + K) ε` on `B(c, r) ∩ H` from
-the transform of `A` at `z₀`, which is uniformly elliptic with constants `λ / (1 + K)²` and
-`(1 + K)^(n+3) Λ`. -/
+/-- *Small mean oscillation after flattening.* Let the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, with $`\|\nu\| \le 1` and $`\|D\gamma\| \le K`,
+carry $`H \subseteq \Phi^{-1}(\Omega)` into {lean}`Ω`, and let $`B(c, r) \cap H` have at least half
+the measure of $`B(c, r)`. If {lean}`A` is uniformly elliptic with constants $`\lambda, \Lambda` and
+{lean}`a` has mean deviation at most {lean}`δ` from {lean}`A` on
+$`B(\Phi c, (1 + K) r) \cap \Omega`, and {lean}`b` is within
+$`(1 + K)^2 \|a \circ \Phi - A\| + 2 M (1 + K) \varepsilon` of every constant {lean}`A` with
+$`\|A\| \le M` transformed at {lean}`z₀`, then {lean}`b` has mean deviation at most
+$`2 (1 + K)^{n+3} \delta + 2 |\Lambda| (1 + K) \varepsilon` on $`B(c, r) \cap H` from the transform
+of {lean}`A` at {lean}`z₀`, which is uniformly elliptic with constants $`\lambda / (1 + K)^2` and
+$`(1 + K)^{n+3} \Lambda`. -/
 theorem uniformlyEllipticOn_pullbackPrincipal_and_setAverage_le_of_shearAlong (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω H : Set E} (hpre : H ⊆ shearAlong γ ν ⁻¹' Ω)

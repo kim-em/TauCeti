@@ -12,76 +12,89 @@ import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Analysis.PDE.EnergyForm.Antisymmetric
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improved regularity for parabolic equations with nonsymmetric principal coefficients
 
-Let `Ω ⊆ ℝⁿ` be open and let `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` have coefficients independent of
-time, with `a` uniformly elliptic on `Ω` but not necessarily symmetric, and `b`, `c` bounded and
-measurable. Let `u` be a weak solution of
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` have coefficients independent of
+time, with $`a` uniformly elliptic on $`\Omega` but not necessarily symmetric, and $`b`, $`c`
+bounded and measurable. Let $`u` be a weak solution of
 
-`∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, `u(t₀) = u₀`,
+$`\partial_t u + L u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, $`u(t_0) = u_0`,
 
-with `F ∈ L²(t₀, t₁; L²(Ω))` and `u₀ ∈ H¹₀(Ω)`. Write `aₛ = (a + aᵀ) / 2` for the symmetric part of
-`a` (`TauCeti.PDE.coefficientSymmetricPart`), so that `a - aₛ = (a - aᵀ) / 2` is its antisymmetric
-part. This file proves the improved regularity of Evans, §7.1.3, Theorem 5, without assuming `a`
-symmetric, when `a - aₛ` is Lipschitz on `Ω`:
+with $`F \in L^2(t_0, t_1; L^2(\Omega))` and $`u_0 \in H^1_0(\Omega)`. Write $`a_s = (a + a^T) / 2`
+for the symmetric part of $`a` ({name}`TauCeti.PDE.coefficientSymmetricPart`), so that
+$`a - a_s = (a - a^T) / 2` is its antisymmetric part. This file proves the improved regularity of
+Evans, §7.1.3, Theorem 5, without assuming $`a` symmetric, when $`a - a_s` is Lipschitz on
+$`\Omega`:
 
-* `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`, and `u` has a representative continuous on `[t₀, t₁]` with values in
-  `H¹₀(Ω)` starting at `u₀`, so `u ∈ L^∞(t₀, t₁; H¹₀(Ω))`
-  (`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith`);
-* if moreover `aₛ` is locally Lipschitz on `Ω`, then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open
-  `V` whose closure is compact and contained in `Ω`, `u ∈ L²(t₀, t₁; H²(V))`
-  (`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith`).
+* $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`, and $`u` has a representative continuous on
+  $`[t_0, t_1]` with values in $`H^1_0(\Omega)` starting at $`u_0`, so
+  $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`
+  ({forward}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith`);
+* if moreover $`a_s` is locally Lipschitz on $`\Omega`, then
+  $`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open $`V` whose closure is compact
+  and contained in $`\Omega`, $`u \in L^2(t_0, t_1; H^2(V))`
+  ({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith`).
 
-Both hypotheses hold for `a` Lipschitz on `Ω`. For `a` symmetric on `Ω` the first is trivial
-(`a - aₛ = 0`), and the statements reduce to
-`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm` and
-`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm`, the `H²` one still requiring `a`
-locally Lipschitz. As there, no regularity of `∂Ω`, no boundedness of `Ω` and no sign condition
-on `c` is needed.
+Both hypotheses hold for $`a` Lipschitz on $`\Omega`. For $`a` symmetric on $`\Omega` the first is
+trivial ($`a - a_s = 0`), and the statements reduce to
+{name}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm` and
+{name}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm`, the $`H^2` one still requiring
+$`a` locally Lipschitz. As there, no regularity of $`\partial\Omega`, no boundedness of $`\Omega`
+and no sign condition on $`c` is needed.
 
-The same holds for coefficients depending on time, `L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu +
-c(t, ·) u`, when `a` is Lipschitz in time, `|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` (as
-when `∂ₜa` is bounded), every `a(t, ·) - aₛ(t, ·)` is Lipschitz on `Ω` with one constant, and `b`,
-`c` are bounded and jointly measurable:
+The same holds for coefficients depending on time,
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`,
+when $`a` is Lipschitz in time, $`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|`
+(as when $`\partial_t a` is bounded), every $`a(t, \cdot) - a_s(t, \cdot)` is Lipschitz on $`\Omega`
+with one constant, and $`b`, $`c` are bounded and jointly measurable:
 
-* `∂ₜu ∈ L²(t₀, t₁; L²(Ω))` and `u ∈ L^∞(t₀, t₁; H¹₀(Ω))`
-  (`exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith_of_lipschitz`);
-* if moreover every `aₛ(t, ·)` is locally Lipschitz on `Ω`, uniformly in time, then
-  `u ∈ L²(t₀, t₁; H²_loc(Ω))`
-  (`exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith_of_lipschitz`).
+* $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))` and $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`
+  ({forward (full := TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith_of_lipschitz)}`exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith_of_lipschitz`);
+* if moreover every $`a_s(t, \cdot)` is locally Lipschitz on $`\Omega`, uniformly in time, then
+  $`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`
+  ({forward (full := TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith_of_lipschitz)}`exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith_of_lipschitz`).
 
 These are the time-dependent theorems
-`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz` and
-`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz` without the symmetry of
-`a`.
+{name}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz` and
+{name}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz` without the symmetry
+of $`a`.
 
 ## The argument
 
-The second energy estimate, which gives `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`, tests the equation against
-`∂ₜu`, and it needs the symmetry of the principal part: `∫ a ∇u · ∇∂ₜu` is
-`(1/2) d/dt ∫ a ∇u · ∇u` only for symmetric `a`. The antisymmetric part `K = a - aₛ` is a drift:
-for `K` with Lipschitz entries and bounded row divergence `gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ`,
-`∫ K ∇u · ∇v = ∫ ⟪g, ∇u⟫ v` on `H¹(Ω) × H¹₀(Ω)` (`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg`).
-Rademacher's theorem gives `g` almost everywhere, and the Lipschitz constant `L` of `K` bounds it
-by `n² L`. So `u` is a weak solution of the equation with the symmetric principal coefficient
-`aₛ`, which is uniformly elliptic with the same constants, the bounded drift `b + g` and the same
-`c` (`TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart`), and the theorems for
+The second energy estimate, which gives $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`, tests the
+equation against $`\partial_t u`, and it needs the symmetry of the principal part:
+$`\int a \nabla u \cdot \nabla \partial_t u` is
+$`\frac{1}{2} \frac{d}{dt} \int a \nabla u \cdot \nabla u` only for symmetric $`a`. The
+antisymmetric part $`K = a - a_s` is a drift: for $`K` with Lipschitz entries and bounded row
+divergence $`g_i = \sum_j \partial_j K_{ij}`,
+$`\int K \nabla u \cdot \nabla v = \int \langle g, \nabla u \rangle v` on
+$`H^1(\Omega) \times H^1_0(\Omega)` ({name}`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg`).
+Rademacher's theorem gives $`g` almost everywhere, and the Lipschitz constant $`L` of $`K` bounds it
+by $`n^2 L`. So $`u` is a weak solution of the equation with the symmetric principal coefficient
+$`a_s`, which is uniformly elliptic with the same constants, the bounded drift $`b + g` and the same
+$`c` ({name}`TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart`), and the theorems for
 symmetric coefficients apply to it.
 
-For coefficients depending on time the drift `g(t, x)` must moreover be jointly measurable in
-`(t, x)`, which the theorems for symmetric coefficients require of the drift. The antisymmetric
-part `a - aₛ` is Lipschitz in time almost everywhere in space, hence everywhere in `Ω` by its
-continuity in space, so it is continuous on `[t₀, t₁] × Ω`, and extended by `0` it is jointly
-measurable. Its row divergence is then represented by a jointly measurable field, the limit of
-difference quotients in the coordinate directions
-(`TauCeti.exists_stronglyMeasurable_uncurry_eq_sum_fderiv`), which is the row divergence of
-`a(t, ·) - aₛ(t, ·)` wherever that is differentiable, so almost everywhere in `Ω` for every `t`.
+For coefficients depending on time the drift $`g(t, x)` must moreover be jointly measurable in
+$`(t, x)`, which the theorems for symmetric coefficients require of the drift. The antisymmetric
+part $`a - a_s` is Lipschitz in time almost everywhere in space, hence everywhere in $`\Omega` by
+its continuity in space, so it is continuous on $`[t_0, t_1] \times \Omega`, and extended by $`0` it
+is jointly measurable. Its row divergence is then represented by a jointly measurable field, the
+limit of difference quotients in the coordinate directions
+({name}`TauCeti.exists_stronglyMeasurable_uncurry_eq_sum_fderiv`), which is the row divergence of
+$`a(t, \cdot) - a_s(t, \cdot)` wherever that is differentiable, so almost everywhere in $`\Omega`
+for every $`t`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5, stated there for
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5, stated there for
   smooth, time-independent, symmetric coefficients and a smooth boundary; this file removes the
   symmetry assumption.
 -/
@@ -107,18 +120,22 @@ section TimeIndependent
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- **Time regularity for the parabolic Dirichlet problem with a nonsymmetric principal
-coefficient** (Evans, §7.1.3, Theorem 5). Let the coefficients of
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be independent of time, with `a` measurable and uniformly
-elliptic on `Ω`, its antisymmetric part `a - aₛ = (a - aᵀ) / 2` Lipschitz on `Ω` in the operator
-norm of the bilinear forms, and `b`, `c` bounded and measurable. Let `u` be a weak solution of
-`∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`.
-Then `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`: the `L²(Ω)`-valued map `t ↦ u(t)` has a weak time derivative
-`d ∈ L²(t₀, t₁; L²(Ω))`, which represents `u'` through the `L²(Ω)` pairing, and `u` has a
-representative continuous on `[t₀, t₁]` with values in `H¹₀(Ω)` that starts at `u₀`; in particular
-`u ∈ L^∞(t₀, t₁; H¹₀(Ω))`. No regularity of `∂Ω`, no continuity of the symmetric part of `a`, no
-boundedness of `Ω` and no sign condition on `c` is needed. -/
+/-- *Time regularity for the parabolic Dirichlet problem with a nonsymmetric principal coefficient*
+(Evans, §7.1.3, Theorem 5). Let the coefficients of
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be independent of time, with
+{lean}`a` measurable and uniformly elliptic on $`\Omega`, its antisymmetric part
+$`a - a_s = (a - a^T) / 2` Lipschitz on $`\Omega` in the operator norm of the bilinear forms, and
+{lean}`b`, {lean}`c` bounded and measurable. Let {lean}`u` be a weak solution of
+$`\partial_t u + L u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`, whose
+continuous $`L^2(\Omega)`-valued representative starts at $`u_0 \in H^1_0(\Omega)`. Then
+$`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`: the $`L^2(\Omega)`-valued map $`t \mapsto u(t)` has
+a weak time derivative $`d \in L^2(t_0, t_1; L^2(\Omega))`, which represents {lean}`u'` through the
+$`L^2(\Omega)` pairing, and {lean}`u` has a representative continuous on $`[t_0, t_1]` with values
+in $`H^1_0(\Omega)` that starts at {lean}`u₀`; in particular
+$`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`. No regularity of $`\partial\Omega`, no continuity of the
+symmetric part of {lean}`a`, no boundedness of $`\Omega` and no sign condition on {lean}`c` is
+needed. -/
 theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hb : AEStronglyMeasurable b (mu.restrict Omega))
@@ -157,18 +174,20 @@ theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith
     (fun x hx => (norm_add_le (b x) (g x)).trans (add_le_add (hb_bound x hx) (hgb x hx)))
     hc_bound hF h hu hu' (heq.mono fun t ht v => hform (u t) v ▸ ht v) hw hae h₀
 
-/-- **Interior `H²` regularity in space for the parabolic Dirichlet problem with a nonsymmetric
-principal coefficient** (Evans, §7.1.3, Theorem 5, in its interior form). Let the coefficients of
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be independent of time, with `a` uniformly elliptic on `Ω`, its
-symmetric part `aₛ = (a + aᵀ) / 2` locally Lipschitz on `Ω` and its antisymmetric part `a - aₛ`
-Lipschitz on `Ω`, both in the operator norm of the bilinear forms, as when `a` is Lipschitz on `Ω`,
-and `b`, `c` bounded and measurable. Let `u` be a weak solution of
-`∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`.
-Then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open `V` whose closure is compact and contained in `Ω`
-there is a family `t ↦ U(t) ∈ W^{2,2}(V)` in `L²(t₀, t₁)` whose first-order part is the
-restriction of `u(t)` to `V` for almost every `t`. No regularity of `∂Ω`, no boundedness of `Ω`
-and no sign condition on `c` is needed. -/
+/-- *Interior $`H^2` regularity in space for the parabolic Dirichlet problem with a nonsymmetric
+principal coefficient* (Evans, §7.1.3, Theorem 5, in its interior form). Let the coefficients of
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be independent of time, with
+{lean}`a` uniformly elliptic on $`\Omega`, its symmetric part $`a_s = (a + a^T) / 2` locally
+Lipschitz on $`\Omega` and its antisymmetric part $`a - a_s` Lipschitz on $`\Omega`, both in the
+operator norm of the bilinear forms, as when {lean}`a` is Lipschitz on $`\Omega`, and {lean}`b`,
+{lean}`c` bounded and measurable. Let {lean}`u` be a weak solution of $`\partial_t u + L u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then $`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open
+{lean}`V` whose closure is compact and contained in $`\Omega` there is a family
+$`t \mapsto U(t) \in W^{2,2}(V)` in $`L^2(t_0, t_1)` whose first-order part is the restriction of
+$`u(t)` to {lean}`V` for almost every $`t`. No regularity of $`\partial\Omega`, no boundedness of
+$`\Omega` and no sign condition on {lean}`c` is needed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith
     (hell : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hK : LocallyLipschitzOn (Omega : Set (EuclideanSpace ℝ ι))
@@ -216,8 +235,8 @@ variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
 
 omit [DecidableEq ι] [mu.IsAddHaarMeasure] in
-/-- A bound `|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` for the time increments of `a` holds
-for those of its symmetric part. -/
+/-- A bound $`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|` for the time
+increments of {lean}`a` holds for those of its symmetric part. -/
 private theorem coefficientSymmetricPart_lipschitz {L : ℝ}
     (hLip : ∀ s ∈ Icc t₀ t₁, ∀ t ∈ Icc t₀ t₁, ∀ᵐ x ∂mu.restrict Omega,
       ∀ η ξ : EuclideanSpace ℝ ι, |η ⬝ᵥ ((a t x - a s x) *ᵥ ξ)| ≤ L * |t - s| * ‖η‖ * ‖ξ‖) :
@@ -228,9 +247,9 @@ private theorem coefficientSymmetricPart_lipschitz {L : ℝ}
   exact abs_dotProduct_coefficientSymmetricPart_mulVec_le hx η ξ
 
 omit [DecidableEq ι] in
-/-- If `a` is Lipschitz in time almost everywhere in space and every `a(t, ·) - aₛ(t, ·)` is
-`N`-Lipschitz on `Ω`, then each entry of the antisymmetric part `a - aₛ` is continuous on
-`[t₀, t₁] × Ω`. -/
+/-- If {lean}`a` is Lipschitz in time almost everywhere in space and every
+$`a(t, \cdot) - a_s(t, \cdot)` is {lean}`N`-Lipschitz on $`\Omega`, then each entry of the
+antisymmetric part $`a - a_s` is continuous on $`[t_0, t_1] \times \Omega`. -/
 private theorem continuousOn_sub_coefficientSymmetricPart_apply {L : ℝ} {N : ℝ≥0}
     (hN : ∀ t ∈ Icc t₀ t₁, LipschitzOnWith N
       (fun x => matrixBilinearForm (a t x - coefficientSymmetricPart (a t x))) Omega)
@@ -267,10 +286,11 @@ private theorem continuousOn_sub_coefficientSymmetricPart_apply {L : ℝ} {N : �
         rw [Real.dist_eq, Real.dist_eq]
         exact htime s hs t ht x hx
 
-/-- Under the hypotheses of `continuousOn_sub_coefficientSymmetricPart_apply`, the row divergence
-`gᵢ = ∑ⱼ ∂ⱼ(a - aₛ)ᵢⱼ` of the antisymmetric part of `a(t, ·)` has a representative jointly
-measurable in `(t, x)`, bounded on `[t₀, t₁] × Ω` by `n² N`, and equal to the row divergence almost
-everywhere in `Ω` at every time of `[t₀, t₁]`. -/
+/-- Under the hypotheses of {name}`continuousOn_sub_coefficientSymmetricPart_apply`, the row
+divergence $`g_i = \sum_j \partial_j (a - a_s)_{ij}` of the antisymmetric part of $`a(t, \cdot)` has
+a representative jointly measurable in $`(t, x)`, bounded on $`[t_0, t_1] \times \Omega` by
+$`n^2 N`, and equal to the row divergence almost everywhere in $`\Omega` at every time of
+$`[t_0, t_1]`. -/
 private theorem exists_stronglyMeasurable_uncurry_eq_sum_fderiv_sub_coefficientSymmetricPart
     {L : ℝ} {N : ℝ≥0}
     (hN : ∀ t ∈ Icc t₀ t₁, LipschitzOnWith N
@@ -320,14 +340,15 @@ private theorem exists_stronglyMeasurable_uncurry_eq_sum_fderiv_sub_coefficientS
     (Omega.isOpen.mem_nhds hxΩ)).congr_of_eventuallyEq (hloc t ht x hxΩ i j)]
   exact Finset.sum_congr rfl fun j _ => by rw [(hloc t ht x hxΩ i j).fderiv_eq]
 
-/-- **The antisymmetric part of a time-dependent principal coefficient is a jointly measurable
-drift.** Let `a` be uniformly elliptic on `Ω` at every time of `[t₀, t₁]`, with measurable symmetric
-part, Lipschitz in time almost everywhere in space, and with antisymmetric part `a - aₛ`
-`N`-Lipschitz on `Ω` at every time; let `b`, `c` be bounded by `β`, `γ` and jointly measurable.
-There is a jointly measurable field `g` such that `b + g` is bounded by `β + n² N` and every weak
-solution `u` of `∂ₜu + L(t) u = F` is one of the equation with coefficients `(aₛ, b + g, c)`: at
-almost every time the energy form of `(a, b, c)` on `H¹(Ω) × H¹₀(Ω)` is that of
-`(aₛ, b + g, c)`. -/
+/-- *The antisymmetric part of a time-dependent principal coefficient is a jointly measurable
+drift.* Let {lean}`a` be uniformly elliptic on $`\Omega` at every time of $`[t_0, t_1]`, with
+measurable symmetric part, Lipschitz in time almost everywhere in space, and with antisymmetric part
+$`a - a_s` {lean}`N`-Lipschitz on $`\Omega` at every time; let {lean}`b`, {lean}`c` be bounded by
+$`\beta`, $`\gamma` and jointly measurable. There is a jointly measurable field $`g` such that
+$`b + g` is bounded by $`\beta + n^2 N` and every weak solution {lean}`u` of
+$`\partial_t u + L(t) u = F` is one of the equation with coefficients $`(a_s, b + g, c)`: at almost
+every time the energy form of $`(a, b, c)` on $`H^1(\Omega) \times H^1_0(\Omega)` is that of
+$`(a_s, b + g, c)`. -/
 private theorem exists_energyFormH1_eq_coefficientSymmetricPart_of_lipschitz {L : ℝ} {N : ℝ≥0}
     (hS : ∀ t ∈ Icc t₀ t₁,
       AEStronglyMeasurable (fun x => coefficientSymmetricPart (a t x)) (mu.restrict Omega))
@@ -372,21 +393,26 @@ private theorem exists_energyFormH1_eq_coefficientSymmetricPart_of_lipschitz {L 
   congr 1
   exact ((hform₀ (u t) v).trans (energyFormH1_congr_ae .rfl hbg .rfl _ _)).symm
 
-/-- **Time regularity for the parabolic Dirichlet problem with a time-dependent nonsymmetric
-principal coefficient** (Evans, §7.1.3, Theorem 5). Let
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`, where for every `t ∈ [t₀, t₁]` the
-principal coefficient `a(t, ·)` is measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-not necessarily symmetric, its antisymmetric part `a(t, ·) - aₛ(t, ·) = (a(t, ·) - a(t, ·)ᵀ) / 2` is
-`N`-Lipschitz on `Ω` in the operator norm of the bilinear forms, and `a` is Lipschitz in time with
-constant `L`: `|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖` for almost every `x ∈ Ω`, as when
-`∂ₜa` is bounded by `L`. Let `b` and `c` be jointly measurable on `(t₀, t₁) × Ω`, with
-`‖b(t, ·)‖ ≤ β` and `|c(t, ·)| ≤ γ` on `Ω` for almost every `t`. Let `u` be a weak solution of
-`∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`.
-Then `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`: the `L²(Ω)`-valued map `t ↦ u(t)` has a weak time derivative
-`d ∈ L²(t₀, t₁; L²(Ω))`, which represents `u'` through the `L²(Ω)` pairing; and
-`u ∈ L^∞(t₀, t₁; H¹₀(Ω))`. No regularity of `∂Ω`, no continuity of the symmetric part of `a` in
-space, no boundedness of `Ω` and no sign condition on `c` is needed. -/
+/-- *Time regularity for the parabolic Dirichlet problem with a time-dependent nonsymmetric
+principal coefficient* (Evans, §7.1.3, Theorem 5). Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`,
+where for every $`t \in [t_0, t_1]` the principal coefficient $`a(t, \cdot)` is measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, not necessarily symmetric, its
+antisymmetric part $`a(t, \cdot) - a_s(t, \cdot) = (a(t, \cdot) - a(t, \cdot)^T) / 2` is
+{lean}`N`-Lipschitz on $`\Omega` in the operator norm of the bilinear forms, and {lean}`a` is
+Lipschitz in time with constant {lean}`L`:
+$`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|` for almost every $`x \in \Omega`,
+as when $`\partial_t a` is bounded by {lean}`L`. Let {lean}`b` and {lean}`c` be jointly measurable
+on $`(t_0, t_1) \times \Omega`, with $`\|b(t, \cdot)\| \le \beta` and $`|c(t, \cdot)| \le \gamma` on
+$`\Omega` for almost every $`t`. Let {lean}`u` be a weak solution of $`\partial_t u + L(t) u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`: the
+$`L^2(\Omega)`-valued map $`t \mapsto u(t)` has a weak time derivative
+$`d \in L^2(t_0, t_1; L^2(\Omega))`, which represents {lean}`u'` through the $`L^2(\Omega)` pairing;
+and $`u \in L^\infty(t_0, t_1; H^1_0(\Omega))`. No regularity of $`\partial\Omega`, no continuity of
+the symmetric part of {lean}`a` in space, no boundedness of $`\Omega` and no sign condition on
+{lean}`c` is needed. -/
 theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith_of_lipschitz
     {L : ℝ} {N : ℝ≥0}
     (ha : ∀ t ∈ Icc t₀ t₁, AEStronglyMeasurable (a t) (mu.restrict Omega))
@@ -434,21 +460,25 @@ theorem exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_lipschitzOnWith_o
     (coefficientSymmetricPart_lipschitz hLip) (b := b + g) (hb.add hgm.aestronglyMeasurable) hc
     hgb hc_bound hF h hu hu' hform hw hae h₀
 
-/-- **Interior `H²` regularity in space for the parabolic Dirichlet problem with a time-dependent
-nonsymmetric principal coefficient** (Evans, §7.1.3, Theorem 5, in its interior form). Let
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`, where for every `t ∈ [t₀, t₁]` the
-principal coefficient `a(t, ·)` is uniformly elliptic on `Ω`, not necessarily symmetric, its
-antisymmetric part `a(t, ·) - aₛ(t, ·)` is `N`-Lipschitz on `Ω`, its symmetric part
-`aₛ(t, ·) = (a(t, ·) + a(t, ·)ᵀ) / 2` is locally Lipschitz on `Ω` uniformly in time (every point
-of `Ω` has a neighbourhood on which every `aₛ(t, ·)` is `K`-Lipschitz, for one `K`), both in the
-operator norm of the bilinear forms, as when `a` is Lipschitz in space uniformly in time, and `a` is
-`L`-Lipschitz in time. Let `b`, `c` be bounded and jointly measurable. Let `u` be a weak solution of
-`∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at
-`u₀ ∈ H¹₀(Ω)`. Then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open `V` whose closure is compact and
-contained in `Ω` there is a family `t ↦ U(t) ∈ W^{2,2}(V)` in `L²(t₀, t₁)` whose first-order part
-is the restriction of `u(t)` to `V` for almost every `t`. No regularity of `∂Ω`, no boundedness
-of `Ω` and no sign condition on `c` is needed. -/
+/-- *Interior $`H^2` regularity in space for the parabolic Dirichlet problem with a time-dependent
+nonsymmetric principal coefficient* (Evans, §7.1.3, Theorem 5, in its interior form). Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`,
+where for every $`t \in [t_0, t_1]` the principal coefficient $`a(t, \cdot)` is uniformly elliptic
+on $`\Omega`, not necessarily symmetric, its antisymmetric part $`a(t, \cdot) - a_s(t, \cdot)` is
+{lean}`N`-Lipschitz on $`\Omega`, its symmetric part
+$`a_s(t, \cdot) = (a(t, \cdot) + a(t, \cdot)^T) / 2` is locally Lipschitz on $`\Omega` uniformly in
+time (every point of $`\Omega` has a neighbourhood on which every $`a_s(t, \cdot)` is
+$`K`-Lipschitz, for one $`K`), both in the operator norm of the bilinear forms, as when {lean}`a` is
+Lipschitz in space uniformly in time, and {lean}`a` is {lean}`L`-Lipschitz in time. Let {lean}`b`,
+{lean}`c` be bounded and jointly measurable. Let {lean}`u` be a weak solution of
+$`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`, whose
+continuous $`L^2(\Omega)`-valued representative starts at $`u_0 \in H^1_0(\Omega)`. Then
+$`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open {lean}`V` whose closure is compact
+and contained in $`\Omega` there is a family $`t \mapsto U(t) \in W^{2,2}(V)` in $`L^2(t_0, t_1)`
+whose first-order part is the restriction of $`u(t)` to {lean}`V` for almost every $`t`. No
+regularity of $`\partial\Omega`, no boundedness of $`\Omega` and no sign condition on {lean}`c` is
+needed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_of_lipschitzOnWith_of_lipschitz {L : ℝ} {N : ℝ≥0}
     (hell : ∀ t ∈ Icc t₀ t₁, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (a t) lam Lam)
     (hK : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∃ K : ℝ≥0, ∃ s ∈ 𝓝 x, ∀ t ∈ Icc t₀ t₁,

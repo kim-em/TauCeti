@@ -20,74 +20,86 @@ import TauCeti.Analysis.PDE.Regularity.DifferentiatedEquation
 import TauCeti.Analysis.Sobolev.W1p.HyperplaneReflection
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates up to a flat boundary for Poisson's equation and constant-coefficient operators
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, and let `0 < α < 1`. This
-file proves the `C^{2,α}` estimate up to the flat part of the boundary for classical solutions of
-Poisson's equation with zero boundary values: if `u` is `C²` on an open set containing
-`cthickening R S ∩ closure H`, for a bounded set `S` of the closed half-space, `u` vanishes on the
-hyperplane `∂H`, and `Δu` is `α`-Hölder with constant `K` on `S_R ∩ H`, where `S_R` is the open
-`R`-thickening of `S`, then `D²u` is `α`-Hölder on `S`, with constant
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, and let $`0 < \alpha < 1`. This file proves the $`C^{2,\alpha}` estimate up to the
+flat part of the boundary for classical solutions of Poisson's equation with zero boundary values:
+if $`u` is $`C^2` on an open set containing
+$`\operatorname{cthickening}(R, S) \cap \operatorname{closure}(H)`, for a bounded set $`S` of the
+closed half-space, $`u` vanishes on the hyperplane $`\partial H`, and $`\Delta u` is
+$`\alpha`-Hölder with constant $`K` on $`S_R \cap H`, where $`S_R` is the open $`R`-thickening of
+$`S`, then $`D^2u` is $`\alpha`-Hölder on $`S`, with constant
 
-`C (K + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R ∩ H)})`,
+$`C (K + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R \cap H)})`,
 
-where `C` depends only on `n` and `α`
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`). The set `S` may
-meet the hyperplane, and only the part of `S_R` in `H`, where the equation holds, enters the
-constant. This is the boundary counterpart of the interior estimate
-`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian`.
+where $`C` depends only on $`n` and $`\alpha`
+({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`). The set
+$`S` may meet the hyperplane, and only the part of $`S_R` in $`H`, where the equation holds, enters
+the constant. This is the boundary counterpart of the interior estimate
+{name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian`.
 
 A linear change of variables then gives the same estimate for every constant-coefficient operator
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²`, with constant
-`C (Λ / λ)^(1 + (n + 1) / 4 + α / 2) (K / λ + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R ∩ H)})`
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`).
-This is the estimate for the frozen operator in the perturbation argument for the `C^{2,α}`
+$`\sum_{ij} A_{ij} \partial_i\partial_j u` with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2`, with constant
+$`C (\Lambda / \lambda)^{1 + (n + 1) / 4 + \alpha / 2} (K / \lambda + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R \cap H)})`
+({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`).
+This is the estimate for the frozen operator in the perturbation argument for the $`C^{2,\alpha}`
 estimate near a flat boundary portion.
 
 ## The argument
 
-For a direction `e ⊥ ν`, the tangential derivative `∂ₑu` vanishes on the hyperplane, since `u`
-does, and it solves `-Δ(∂ₑu) = -div ((Δu) e)` in `H`: moving `∂ₑ` onto the test function
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`) and Green's identity
-give `∫ ⟨∇∂ₑu, ∇φ⟩ = ∫ Δu ∂ₑφ`
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_laplacian_smul`). The datum
-`(Δu) e` is `α`-Hölder in `H`, but its tangential direction means that it has no Hölder continuous
-odd reflection, which is why the flat-boundary estimate for divergence data with no condition on
-the tangential part is the right input. A cutoff makes the extension of `∂ₑu` by zero across the
-hyperplane an element of `H¹` with zero boundary values
-(`TauCeti.W1p.exists_value_eq_zero_and_value_ae_eq`), and Campanato's estimate at a flat boundary
-for divergence data, from `TauCeti.Analysis.PDE.Regularity.Boundary.Campanato`, makes `∇∂ₑu`
-`α`-Hölder up to the hyperplane. Its `L²` term is controlled by `D²u` on `S_R ∩ H`.
+For a direction $`e \bot \nu`, the tangential derivative $`\partial_e u` vanishes on the hyperplane,
+since $`u` does, and it solves $`-\Delta(\partial_e u) = -\operatorname{div}((\Delta u) e)` in $`H`:
+moving $`\partial_e` onto the test function
+({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`) and Green's
+identity give
+$`\int \langle \nabla\partial_e u, \nabla\varphi \rangle = \int \Delta u \, \partial_e\varphi`
+({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_laplacian_smul`). The datum
+$`(\Delta u) e` is $`\alpha`-Hölder in $`H`, but its tangential direction means that it has no
+Hölder continuous odd reflection, which is why the flat-boundary estimate for divergence data with
+no condition on the tangential part is the right input. A cutoff makes the extension of
+$`\partial_e u` by zero across the hyperplane an element of $`H^1` with zero boundary values
+({name}`TauCeti.W1p.exists_value_eq_zero_and_value_ae_eq`), and Campanato's estimate at a flat
+boundary for divergence data, from {module}`TauCeti.Analysis.PDE.Regularity.Boundary.Campanato`,
+makes $`\nabla\partial_e u` $`\alpha`-Hölder up to the hyperplane. Its $`L^2` term is controlled by
+$`D^2u` on $`S_R \cap H`.
 
 This bounds every second derivative with at least one tangential direction. The normal one comes
-from the equation: for an orthonormal basis `(bᵢ)` with `b₀ = ν / ‖ν‖`,
-`D²u(b₀, b₀) = Δu - ∑_{i ≠ 0} D²u(bᵢ, bᵢ)`
-(`OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian`). The estimate is first proved on
-the points of `S_R/4` in `H`, and passes to `S` by continuity of `D²u`.
+from the equation: for an orthonormal basis $`(b_i)` with $`b_0 = \nu / \|\nu\|`,
+$`D^2u(b_0, b_0) = \Delta u - \sum_{i \ne 0} D^2u(b_i, b_i)`
+({name}`OrthonormalBasis.norm_gradient_fderiv_sub_le_of_laplacian`). The estimate is first proved on
+the points of $`S_R/4` in $`H`, and passes to $`S` by continuity of $`D^2u`.
 
-For a general `A`, the automorphism `e` of
-`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq` with `Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e`
-maps the half-space `{y | c₀ < ⟪y, e† ν⟫}` onto `H`, `e†` the adjoint, so the estimate for the
-Laplacian applies to `u ∘ e` on that half-space, and the bound is transferred back as in the
-interior case (`TauCeti.PDE.holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp`).
+For a general $`A`, the automorphism $`e` of
+{name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq` with
+$`\Delta (u \circ e) = (\sum_{ij} A_{ij} \partial_i\partial_j u) \circ e` maps the half-space
+$`\{y \mid c_0 < \langle y, e^\dagger \nu \rangle\}` onto $`H`, $`e^\dagger` the adjoint, so the
+estimate for the Laplacian applies to $`u \circ e` on that half-space, and the bound is transferred
+back as in the interior case
+({name}`TauCeti.PDE.holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`: the Schauder
-  estimate up to a flat boundary for `C²` solutions of Poisson's equation vanishing on the boundary
-  hyperplane.
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`: the
-  same for constant-coefficient operators, with explicit dependence on `λ` and `Λ`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`: the
+  Schauder estimate up to a flat boundary for $`C^2` solutions of Poisson's equation vanishing on
+  the boundary hyperplane.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`:
+  the same for constant-coefficient operators, with explicit dependence on $`\lambda` and
+  $`\Lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 4.4, Theorem 4.11 (the `C^{2,α}` estimate for Poisson's equation near a flat boundary
-  portion on which the solution vanishes), Lemma 6.1 (reduction of a constant-coefficient
-  operator to the Laplacian by a linear change of variables), and Section 6.2, Lemma 6.4 (the
-  estimate for constant-coefficient operators near a flat boundary portion).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  4.4, Theorem 4.11 (the $`C^{2,\alpha}` estimate for Poisson's equation near a flat boundary
+  portion on which the solution vanishes), Lemma 6.1 (reduction of a constant-coefficient operator
+  to the Laplacian by a linear change of variables), and Section 6.2, Lemma 6.4 (the estimate for
+  constant-coefficient operators near a flat boundary portion).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates up to a flat boundary
   by Campanato's method, applied to the tangential derivatives).
@@ -109,11 +121,13 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The odd reflection of a tangential derivative.** Let `u` be `C²` on an open set `U`, let `U₁`
-be a bounded open set invariant under the reflection `ρ` in `∂H` with `closure (U₁ ∩ H) ⊆ U`, and
-let `w₀ ∈ H¹(U₁)` vanish on `U₁ ∖ H` and represent `∂ₑu` on `U₁ ∩ H`, for a unit vector `e`. Then on
-`U₁ ∩ H` the precise representative of the gradient of the odd reflection `w = w₀ - w₀ ∘ ρ` is the
-classical gradient of `∂ₑu`, and `‖∇w‖_{L²(U₁)} ≤ 2 ‖D²u‖_{L²(U₁ ∩ H)}`. -/
+/-- *The odd reflection of a tangential derivative.* Let {lean}`u` be $`C^2` on an open set
+{lean}`U`, let {lean}`U₁` be a bounded open set invariant under the reflection $`\rho` in
+$`\partial H` with {lean}`closure (U₁ ∩ H) ⊆ U`, and let $`w_0 \in H^1(U_1)` vanish on
+$`U_1 \setminus H` and represent $`\partial_e u` on $`U_1 \cap H`, for a unit vector {lean}`e`. Then
+on $`U_1 \cap H` the precise representative of the gradient of the odd reflection
+$`w = w_0 - w_0 \circ \rho` is the classical gradient of $`\partial_e u`, and
+$`\|\nabla w\|_{L^2(U_1)} \le 2 \|D^2u\|_{L^2(U_1 \cap H)}`. -/
 private theorem eqOn_preciseRepresentative_gradient_and_norm_le {H U₁ : Opens E} {ν : E} {c₀ : ℝ}
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU₁ : MapsTo (hyperplaneReflection ν c₀) U₁ U₁) (hU₁b : Bornology.IsBounded (U₁ : Set E))
@@ -152,8 +166,9 @@ private theorem eqOn_preciseRepresentative_gradient_and_norm_le {H U₁ : Opens 
   refine le_of_pow_le_pow_left₀ two_ne_zero (by positivity) (hsq.trans ?_)
   nlinarith [pow_le_pow_left₀ (norm_nonneg _) hnr 2]
 
-/-- The bookkeeping of the constants in `exists_holderOnWith_gradient_fderiv_of_inner_eq_zero`:
-the estimate is applied at the radius `R / 4`, with `L²` term `g ≤ 2 M`. -/
+/-- The bookkeeping of the constants in
+{forward}`TauCeti.PDE.exists_holderOnWith_gradient_fderiv_of_inner_eq_zero`: the estimate is applied
+at the radius $`R / 4`, with $`L^2` term $`g \le 2 M`. -/
 private theorem mul_add_div_four_rpow_neg_mul_le {C₀ K R M g β : ℝ} (hC₀ : 0 ≤ C₀) (hK : 0 ≤ K)
     (hR : 0 < R) (hβ : 0 ≤ β) (hg : g ≤ 2 * M) :
     C₀ * (K + (R / 4) ^ (-β) * g) ≤ C₀ * 4 ^ β * 2 * (K + R ^ (-β) * M) := by
@@ -172,10 +187,11 @@ private theorem mul_add_div_four_rpow_neg_mul_le {C₀ K R M g β : ℝ} (hC₀ 
         mul_le_mul_of_nonneg_left h1 hC₀
     _ = C₀ * 4 ^ β * 2 * (K + R ^ (-β) * M) := by ring
 
-/-- **The tangential derivative extended by zero.** Let `u` be `C²` on an open set `U` containing
-`cthickening R S ∩ closure H`, vanishing on the part of `∂H` in `U`, and let `e ⊥ ν`. On every open
-`U₁` whose points in `H` lie in `S_{R/2}` there is `w₀ ∈ H¹(U₁)` vanishing on `U₁ ∖ H` and equal to
-`∂ₑu` on `U₁ ∩ H`. -/
+/-- *The tangential derivative extended by zero.* Let {lean}`u` be $`C^2` on an open set {lean}`U`
+containing {lean}`cthickening R S ∩ closure H`, vanishing on the part of $`\partial H` in {lean}`U`,
+and let $`e \bot \nu`. On every open {lean}`U₁` whose points in {lean}`H` lie in $`S_{R/2}` there is
+$`w_0 \in H^1(U_1)` vanishing on $`U_1 \setminus H` and equal to $`\partial_e u` on $`U_1 \cap H`.
+-/
 private theorem exists_w1p_fderiv_value_eq_zero_and_value_ae_eq {H : Opens E} {ν e : E} {c₀ R : ℝ}
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {U S : Set E} {u : E → ℝ} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u U) (hS : Bornology.IsBounded S) (hR : 0 < R)
@@ -204,10 +220,10 @@ private theorem exists_w1p_fderiv_value_eq_zero_and_value_ae_eq {H : Opens E} {�
     U₁ (hU₁.trans subset_closure)
   exact ⟨w₀, hw₀0, (W1p.value_restrictL_ae inf_le_left w₀).trans hw₀⟩
 
-/-- **Tangential second derivatives up to a flat boundary.** Under the hypotheses of
-`exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`, for every unit vector `e`
-orthogonal to `ν`, the gradient of `∂ₑu` is `α`-Hölder on the points of `S_{R/4}` in `H`, with
-constant `C (K + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R ∩ H)})`. -/
+/-- *Tangential second derivatives up to a flat boundary.* Under the hypotheses of
+{forward}`exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`, for every unit vector
+$`e` orthogonal to $`\nu`, the gradient of $`\partial_e u` is {lean}`α`-Hölder on the points of
+$`S_{R/4}` in $`H`, with constant $`C (K + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R \cap H)})`. -/
 private theorem exists_holderOnWith_gradient_fderiv_of_inner_eq_zero {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {U S : Set E} {u : E → ℝ} {ν : E} {c₀ : ℝ} {K : ℝ≥0} {R : ℝ},
@@ -279,9 +295,9 @@ private theorem exists_holderOnWith_gradient_fderiv_of_inner_eq_zero {α : ℝ�
   exact mul_add_div_four_rpow_neg_mul_le hC₀ K.coe_nonneg hR (by positivity)
     (hnorm.trans (by linarith [hMV]))
 
-/-- **The Schauder estimate near a flat boundary, at interior points.** Under the hypotheses of
-`exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`, `D²u` is `α`-Hölder on the
-points of `S_{R/4}` in `H`. -/
+/-- *The Schauder estimate near a flat boundary, at interior points.* Under the hypotheses of
+{forward}`exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace`, $`D^2u` is
+{lean}`α`-Hölder on the points of $`S_{R/4}` in $`H`. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_thickening_inter_of_halfSpace {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {U S : Set E} {u : E → ℝ} {ν : E} {c₀ : ℝ} {K : ℝ≥0} {R : ℝ},
@@ -345,19 +361,24 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_thickening_inter_of_halfS
         mul_le_mul_of_nonneg_left this (by positivity)
     _ = _ := by ring
 
-/-- **Schauder estimate up to a flat boundary for Poisson's equation, classical form.** Let
-`0 < α < 1`. There is a constant `C`, depending only on `n` and `α`, such that the following holds.
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `S` be a bounded set
-in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and `R > 0`. Let `u` be of class `C²` on an open set
-`U` containing `cthickening R S ∩ {x | c₀ ≤ ⟪x, ν⟫}`, vanishing on the part of the hyperplane
-`{x | ⟪x, ν⟫ = c₀}` in `U`, and suppose that `Δu` is `α`-Hölder with constant `K` on `S_R ∩ H`,
-where `S_R` is the open `R`-thickening of `S`. Then the second derivative `D²u` is `α`-Hölder on
-`S`, with constant
+/-- *Schauder estimate up to a flat boundary for Poisson's equation, classical form.* Let
+$`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that
+the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of
+$`\mathbb{R}^{n+1}`, $`\nu \ne 0`, let $`S` be a bounded set in the closed half-space
+$`\{x \mid c_0 \le \langle x, \nu \rangle\}` and $`R > 0`. Let $`u` be of class $`C^2` on an open
+set $`U` containing
+$`\operatorname{cthickening}(R, S) \cap \{x \mid c_0 \le \langle x, \nu \rangle\}`, vanishing on the
+part of the hyperplane $`\{x \mid \langle x, \nu \rangle = c_0\}` in $`U`, and suppose that
+$`\Delta u` is {lean}`α`-Hölder with constant $`K` on $`S_R \cap H`, where $`S_R` is the open
+$`R`-thickening of $`S`. Then the second derivative $`D^2u` is {lean}`α`-Hölder on $`S`, with
+constant
 
-`C (K + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R ∩ H)})`.
+$`C (K + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R \cap H)})`.
 
-The set `S` may meet the hyperplane, so this is the `C^{2,α}` estimate up to the flat part of the
-boundary of `U ∩ H`. The constant sees `Δu` and `D²u` only on the part of `S_R` in `H`. -/
+The set $`S` may meet the hyperplane, so this is the $`C^{2,\alpha}` estimate up to the flat part of
+the boundary of $`U \cap H`. The constant sees $`\Delta u` and $`D^2u` only on the part of $`S_R` in
+$`H`.
+-/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {U S : Set E} {u : E → ℝ} {ν : E} {c₀ : ℝ} {K : ℝ≥0} {R : ℝ},
@@ -402,9 +423,10 @@ theorem exists_holderOnWith_iteratedFDeriv_two_of_laplacian_of_halfSpace {α : �
     simpa using tendsto_const_nhds.add (htend.smul_const ν)
   · simpa [edist_add_right] using hT _ (hmem k y hy) _ (hmem k z hz)
 
-/-- Under a linear automorphism `e` that is `√Λ`-Lipschitz, the part in the pulled back half-space
-`{y | c₀ < ⟪y, e† ν⟫}` of the open thickening of `e ⁻¹' S` of radius `R / √Λ` maps into the part
-in `{x | c₀ < ⟪x, ν⟫}` of the open `R`-thickening of `S`. -/
+/-- Under a linear automorphism {lean}`e` that is $`\sqrt{\Lambda}`-Lipschitz, the part in the
+pulled back half-space $`\{y \mid c_0 < \langle y, e^\dagger \nu \rangle\}` of the open thickening
+of {lean}`e ⁻¹' S` of radius $`R / \sqrt{\Lambda}` maps into the part in
+$`\{x \mid c_0 < \langle x, \nu \rangle\}` of the open {lean}`R`-thickening of {lean}`S`. -/
 private theorem thickening_inter_setOf_lt_inner_adjoint_subset {e : E ≃L[ℝ] E} {Lam R c₀ : ℝ}
     {ν : E} (S : Set E) (hlip : LipschitzWith (√Lam).toNNReal e) :
     thickening (R / √Lam) (e ⁻¹' S) ∩ {y | c₀ < ⟪y, (e : E →L[ℝ] E).adjoint ν⟫_ℝ} ⊆
@@ -414,9 +436,10 @@ private theorem thickening_inter_setOf_lt_inner_adjoint_subset {e : E ≃L[ℝ] 
     by simpa only [mem_preimage, mem_ofPred_eq, ContinuousLinearMap.adjoint_inner_right,
       ContinuousLinearEquiv.coe_coe] using hy.2⟩
 
-/-- Under a linear automorphism `e` that is `√Λ`-Lipschitz, the part in the pulled back closed
-half-space `{y | c₀ ≤ ⟪y, e† ν⟫}` of the closed thickening of `e ⁻¹' S` of radius `R / √Λ` maps
-into the part in `{x | c₀ ≤ ⟪x, ν⟫}` of the closed `R`-thickening of `S`. -/
+/-- Under a linear automorphism {lean}`e` that is $`\sqrt{\Lambda}`-Lipschitz, the part in the
+pulled back closed half-space $`\{y \mid c_0 \le \langle y, e^\dagger \nu \rangle\}` of the closed
+thickening of {lean}`e ⁻¹' S` of radius $`R / \sqrt{\Lambda}` maps into the part in
+$`\{x \mid c_0 \le \langle x, \nu \rangle\}` of the closed {lean}`R`-thickening of {lean}`S`. -/
 private theorem cthickening_inter_setOf_le_inner_adjoint_subset {e : E ≃L[ℝ] E} {Lam R c₀ : ℝ}
     {ν : E} (S : Set E) (hlip : LipschitzWith (√Lam).toNNReal e) :
     cthickening (R / √Lam) (e ⁻¹' S) ∩ {y | c₀ ≤ ⟪y, (e : E →L[ℝ] E).adjoint ν⟫_ℝ} ⊆
@@ -426,20 +449,24 @@ private theorem cthickening_inter_setOf_le_inner_adjoint_subset {e : E ≃L[ℝ]
     by simpa only [mem_preimage, mem_ofPred_eq, ContinuousLinearMap.adjoint_inner_right,
       ContinuousLinearEquiv.coe_coe] using hy.2⟩
 
-/-- **Schauder estimate up to a flat boundary for constant-coefficient operators, classical form.**
-Let `0 < α < 1`. There is a constant `C`, depending only on `n` and `α`, such that the following
-holds. Let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, let
-`H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `S` be a bounded set in
-the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and `R > 0`. Let `u` be of class `C²` on an open set `U`
-containing `cthickening R S ∩ {x | c₀ ≤ ⟪x, ν⟫}`, vanishing on the part of the hyperplane
-`{x | ⟪x, ν⟫ = c₀}` in `U`, and suppose that `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` is `α`-Hölder with constant `K` on
-`S_R ∩ H`, where `S_R` is the open `R`-thickening of `S`. Then `D²u` is `α`-Hölder on `S`, with
+/-- *Schauder estimate up to a flat boundary for constant-coefficient operators, classical form.*
+Let $`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such
+that the following holds. Let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, let $`S` be a bounded set in the closed half-space
+$`\{x \mid c_0 \le \langle x, \nu \rangle\}` and $`R > 0`. Let $`u` be of class $`C^2` on an open
+set $`U` containing
+$`\operatorname{cthickening}(R, S) \cap \{x \mid c_0 \le \langle x, \nu \rangle\}`, vanishing on the
+part of the hyperplane $`\{x \mid \langle x, \nu \rangle = c_0\}` in $`U`, and suppose that
+$`\sum_{ij} A_{ij} \partial_i\partial_j u` is {lean}`α`-Hölder with constant $`K` on $`S_R \cap H`,
+where $`S_R` is the open $`R`-thickening of $`S`. Then $`D^2u` is {lean}`α`-Hölder on $`S`, with
 constant
 
-`C (Λ / λ)^(1 + (n + 1) / 4 + α / 2) (K / λ + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R ∩ H)})`.
+$`C (\Lambda / \lambda)^{1 + (n + 1) / 4 + \alpha / 2} (K / \lambda + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R \cap H)})`.
 
-The matrix enters only through `λ` and `Λ`, uniformly over all matrices with these ellipticity
-constants, and the half-space is arbitrary. -/
+The matrix enters only through $`\lambda` and $`\Lambda`, uniformly over all matrices with these
+ellipticity constants, and the half-space is arbitrary. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}, 0 < lam →

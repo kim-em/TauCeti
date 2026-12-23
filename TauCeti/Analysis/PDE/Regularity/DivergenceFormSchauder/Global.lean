@@ -10,66 +10,79 @@ public import TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled
 import TauCeti.Analysis.Holder.Localization
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Schauder estimate for divergence-form equations
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary: near each of its boundary points,
-in rigid coordinates, `Ω` is the region above the graph of a `C¹` function whose derivative is
-`α`-Hölder. Let `u ∈ H¹₀(Ω)` be a weak solution of the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: near
+each of its boundary points, in rigid coordinates, $`\Omega` is the region above the graph of a
+$`C^1` function whose derivative is $`\alpha`-Hölder. Let $`u \in H^1_0(\Omega)` be a weak solution
+of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, where `a` is
-uniformly elliptic with constants `λ`, `Λ` and `α`-Hölder on `closure Ω` with constant `K_a ≤ M`,
-`G` is `α`-Hölder on `closure Ω` with constant `K_G`, and `f ∈ L^q(Ω)` with `q ≥ 2`. Let
-`0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`. This file proves that `∇u` agrees almost
-everywhere on `Ω` with a function `g` that is `β`-Hölder on `closure Ω`, with
+that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, where $`a` is uniformly elliptic with constants $`\lambda`,
+$`\Lambda` and $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with constant $`K_a \le M`,
+$`G` is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with constant $`K_G`, and
+$`f \in L^q(\Omega)` with $`q \ge 2`. Let $`0 < \beta < 1` with $`\beta \le \alpha` and
+$`\beta \le 1 - (n + 1) / q`. This file proves that $`\nabla u` agrees almost everywhere on
+$`\Omega` with a function $`g` that is $`\beta`-Hölder on $`\operatorname{closure}(\Omega)`, with
 
-`[g]_{β; closure Ω} + sup_{closure Ω} ‖g‖ ≤ C (K_G + ‖f‖_{L^q(Ω)} + ‖u‖_{H¹(Ω)})`,
+$`[g]_{\beta; \operatorname{closure}(\Omega)} + \sup_{\operatorname{closure}(\Omega)} \|g\| \le C (K_G + \|f\|_{L^q(\Omega)} + \|u\|_{H^1(\Omega)})`,
 
-where `C` depends on `Ω`, its boundary charts, `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`, but not on `u`,
-`a`, `G` or `f` otherwise
-(`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`). This is the global
-`C^{1,β}` estimate up to the boundary for divergence-form equations with Hölder coefficients and
-zero boundary values. The `H¹` norm of `u` on the right-hand side can be bounded by the data
+where $`C` depends on $`\Omega`, its boundary charts, $`n`, $`\alpha`, $`\beta`, $`q`, $`\lambda`,
+$`\Lambda` and $`M`, but not on $`u`, $`a`, $`G` or $`f` otherwise
+({forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`). This is the global
+$`C^{1,\beta}` estimate up to the boundary for divergence-form equations with Hölder coefficients
+and zero boundary values. The $`H^1` norm of $`u` on the right-hand side can be bounded by the data
 through the energy estimate of the Dirichlet problem.
 
 ## The argument
 
-The estimate is local, and is assembled from two local estimates by compactness of `closure Ω`.
+The estimate is local, and is assembled from two local estimates by compactness of
+$`\operatorname{closure}(\Omega)`.
 
-* **Interior points.** Around a point of `Ω` the scaled interior estimate
-  (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`) bounds
-  the Hölder seminorm and the supremum of the precise representative of `∇u` on a ball.
-* **Boundary points.** Around a point of `frontier Ω`, the extension of `u` by zero to the whole
-  space vanishes off `Ω` and solves the equation in `Ω`, so the estimate near a `C^{1,α}`
-  boundary (`TauCeti.PDE.exists_holderOnWith_gradient_of_graph`) gives a representative of `∇u`
-  that is `β`-Hölder and bounded on `closure Ω` near the point.
-* **Gluing.** Two of these local representatives are continuous on `closure Ω` where their balls
-  overlap and agree almost everywhere on `Ω` there, so they agree on `closure Ω` there
-  (`IsOpen.eqOn_diag_of_forall_ae_eq`). They glue to one function on `closure Ω`, bounded by the
-  local bounds on a finite subcover, and Hölder on `closure Ω` by a Lebesgue number argument
-  (`IsCompact.exists_holderOnWith_of_forall_holderOnWith_ball_inter`).
+* *Interior points.* Around a point of $`\Omega` the scaled interior estimate
+  ({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`)
+  bounds the Hölder seminorm and the supremum of the precise representative of $`\nabla u` on a
+  ball.
+* *Boundary points.* Around a point of $`\operatorname{frontier}(\Omega)`, the extension of $`u` by
+  zero to the whole space vanishes off $`\Omega` and solves the equation in $`\Omega`, so the
+  estimate near a $`C^{1,\alpha}` boundary
+  ({name}`TauCeti.PDE.exists_holderOnWith_gradient_of_graph`) gives a representative of $`\nabla u`
+  that is $`\beta`-Hölder and bounded on $`\operatorname{closure}(\Omega)` near the point.
+* *Gluing.* Two of these local representatives are continuous on $`\operatorname{closure}(\Omega)`
+  where their balls overlap and agree almost everywhere on $`\Omega` there, so they agree on
+  $`\operatorname{closure}(\Omega)` there ({name}`IsOpen.eqOn_diag_of_forall_ae_eq`). They glue to
+  one function on $`\operatorname{closure}(\Omega)`, bounded by the local bounds on a finite
+  subcover, and Hölder on $`\operatorname{closure}(\Omega)` by a Lebesgue number argument
+  ({name}`IsCompact.exists_holderOnWith_of_forall_holderOnWith_ball_inter`).
 
 The radii and constants of the local estimates depend only on the point, the boundary chart
-there and the structural constants, so the global constant does not depend on `u`.
+there and the structural constants, so the global constant does not depend on $`u`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`: the global `C^{1,β}`
-  estimate for the Dirichlet problem with zero boundary values on a bounded `C^{1,α}` domain.
-* `TauCeti.PDE.forall_frontier_chart_of_le`: the boundary charts of a `C^{1,α}` domain are also
-  charts of a `C^{1,β}` domain for every `β ≤ min α 1`, so the estimate also applies with a
-  coefficient exponent below the exponent of the boundary graphs.
-* `TauCeti.PDE.exists_frontier_chart_of_linearIsometryEquiv`: a boundary chart over one model space
-  gives one over any linearly isometric space, so the estimate applies to domains whose natural
-  charts live over varying spaces, such as the tangent spaces of a sphere.
+* {forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`: the global
+  $`C^{1,\beta}` estimate for the Dirichlet problem with zero boundary values on a bounded
+  $`C^{1,\alpha}` domain.
+* {forward}`TauCeti.PDE.forall_frontier_chart_of_le`: the boundary charts of a $`C^{1,\alpha}`
+  domain are also charts of a $`C^{1,\beta}` domain for every $`\beta \le \min \alpha 1`, so the
+  estimate also applies with a coefficient exponent below the exponent of the boundary graphs.
+* {forward}`TauCeti.PDE.exists_frontier_chart_of_linearIsometryEquiv`: a boundary chart over one
+  model space gives one over any linearly isometric space, so the estimate applies to domains whose
+  natural charts live over varying spaces, such as the tangent spaces of a sphere.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the global `C^{1,α}` estimate for divergence-form equations).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.33 (the global $`C^{1,\alpha}` estimate for divergence-form equations).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.4.
 -/
@@ -87,11 +100,12 @@ namespace PDE
 
 variable {n : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- The local form of the global estimate at a point `x`, with radius `ρ` and constant `C`: for
-every weak solution `u ∈ H¹₀(Ω)` with data as in
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`, the gradient `∇u` agrees almost
-everywhere on `Ω ∩ B(x, ρ)` with a function that is `β`-Hölder on `closure Ω ∩ B(x, ρ)` and bounded
-there, both with constant `C (K_G + ‖f‖_{L^q(Ω)} + ‖u‖)`. -/
+/-- The local form of the global estimate at a point {lean}`x`, with radius {lean}`ρ` and constant
+{lean}`C`: for every weak solution $`u \in H^1_0(\Omega)` with data as in
+{forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`, the gradient
+$`\nabla u` agrees almost everywhere on $`\Omega \cap B(x, \rho)` with a function that is
+{lean}`β`-Hölder on $`\operatorname{closure}(\Omega) \cap B(x, \rho)` and bounded there, both with
+constant $`C (K_G + \|f\|_{L^q(\Omega)} + \|u\|)`. -/
 private def HasLocalGradientEstimate (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))) (α β : ℝ≥0)
     (q : ℝ≥0∞) (lam Lam M : ℝ) (x : EuclideanSpace ℝ (Fin (n + 1))) (ρ C : ℝ) : Prop :=
   ∀ {u : W1p0 volume Ω 2}
@@ -115,8 +129,8 @@ private def HasLocalGradientEstimate (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1
       ∀ y ∈ closure (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))) ∩ ball x ρ,
         ‖g y‖ ≤ C * (KG + (eLpNorm f q (volume.restrict Ω)).toReal + ‖u‖)
 
-/-- **The local estimate at an interior point**, from the scaled interior Schauder estimate on a
-ball `B(x, 2r) ⊆ Ω`. -/
+/-- *The local estimate at an interior point*, from the scaled interior Schauder estimate on a
+ball $`B(x, 2r) \subseteq \Omega`. -/
 private theorem exists_hasLocalGradientEstimate_of_mem {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1)
     (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
     (lam Lam M : ℝ) {x : EuclideanSpace ℝ (Fin (n + 1))} (hx : x ∈ Ω) :
@@ -172,9 +186,10 @@ private theorem exists_hasLocalGradientEstimate_of_mem {α β : ℝ≥0} (hβ : 
     exact hle.trans ((le_of_eq (by ring)).trans
       (hkey r⁻¹ (by positivity) (le_add_of_nonneg_left (by positivity))))
 
-/-- The restriction to `Ω` of the extension by zero to the whole space of a weak solution
-`u ∈ H¹₀(Ω)` solves the same equation as `u`. It is stated for an open set `W` equal to `Ω`, such as
-`⊤ ⊓ Ω`, which is the domain on which the estimate near the boundary tests the equation. -/
+/-- The restriction to {lean}`Ω` of the extension by zero to the whole space of a weak solution
+$`u \in H^1_0(\Omega)` solves the same equation as {lean}`u`. It is stated for an open set {lean}`W`
+equal to {lean}`Ω`, such as $`\top \sqcap \Omega`, which is the domain on which the estimate near
+the boundary tests the equation. -/
 private theorem forall_energyFormH1_restrictL_extendByZeroL_eq {W : Opens _} (hW : W = Ω)
     (hle : W ≤ ⊤) {u : W1p0 volume Ω 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -193,8 +208,8 @@ private theorem forall_energyFormH1_restrictL_extendByZeroL_eq {W : Opens _} (hW
   rw [W1p0.restrictL_extendByZeroL]
   exact hu
 
-/-- **The local estimate at a boundary point**, from the estimate near a `C^{1,α}` boundary
-applied to the extension of `u` by zero. -/
+/-- *The local estimate at a boundary point*, from the estimate near a $`C^{1,\alpha}` boundary
+applied to the extension of $`u` by zero. -/
 private theorem exists_hasLocalGradientEstimate_of_graph {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞}
     (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) (lam Lam M : ℝ)
@@ -237,9 +252,9 @@ private theorem exists_hasLocalGradientEstimate_of_graph {E : Type*} [NormedAddC
   exact ⟨g, hvu.trans hg, hgh.mono_const (Real.toNNReal_le_toNNReal hQ),
     fun y hy => (hgb y hy).trans hQ⟩
 
-/-- **The local estimate at every point of the closure**: at interior points by
-`exists_hasLocalGradientEstimate_of_mem`, and at boundary points, through their `C^{1,α}` charts,
-by `exists_hasLocalGradientEstimate_of_graph`. -/
+/-- *The local estimate at every point of the closure*: at interior points by
+{name}`exists_hasLocalGradientEstimate_of_mem`, and at boundary points, through their
+$`C^{1,\alpha}` charts, by {name}`exists_hasLocalGradientEstimate_of_graph`. -/
 private theorem exists_hasLocalGradientEstimate_of_mem_closure {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞}
     (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
@@ -259,12 +274,13 @@ private theorem exists_hasLocalGradientEstimate_of_mem_closure {E : Type*} [Norm
     exact exists_hasLocalGradientEstimate_of_graph hβ hβ1 hβα hq hβq lam Lam M hex hh₀ hr₀
       hγ0 hγ hγK hgraph
 
-/-- **Lowering the exponent of boundary charts.** The boundary charts of a set `s` with
-`C^{1,α}` boundary can be replaced by charts, with the same coordinates and cylinders, whose graphs
-have `β`-Hölder derivatives on the whole space, for every `β ≤ min α 1`. So the global estimate
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph` applies with a coefficient
-exponent below the exponent of the boundary graphs. The charts make `E` finite-dimensional, so
-that the graphs can be cut off outside a ball (`ContDiff.exists_eqOn_ball_holderWith_fderiv`). -/
+/-- *Lowering the exponent of boundary charts.* The boundary charts of a set {lean}`s` with
+$`C^{1,\alpha}` boundary can be replaced by charts, with the same coordinates and cylinders, whose
+graphs have {lean}`β`-Hölder derivatives on the whole space, for every {lean}`β ≤ min α 1`. So the
+global estimate {forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph` applies
+with a coefficient exponent below the exponent of the boundary graphs. The charts make {lean}`E`
+finite-dimensional, so that the graphs can be cut off outside a ball
+({name}`ContDiff.exists_eqOn_ball_holderWith_fderiv`). -/
 theorem forall_frontier_chart_of_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {s : Set (EuclideanSpace ℝ (Fin (n + 1)))} {α β : ℝ≥0} (hβα : β ≤ α) (hβ1 : β ≤ 1)
     (hbdry : ∀ x ∈ frontier s,
@@ -289,13 +305,13 @@ theorem forall_frontier_chart_of_le {E : Type*} [NormedAddCommGroup E] [InnerPro
     fun z hz => ?_⟩
   rw [hgraph z hz, heq (mem_ball_zero_iff.2 (mem_normalCylinder.1 hz).2.2)]
 
-/-- **Changing the model space of a boundary chart.** A boundary chart at `x` whose graph lives
-over `E` gives one over `E'`, with the same cylinder and Hölder constant, for every linear isometry
-`φ : E ≃ E'`: the coordinates are followed by `φ` in the tangential variable and the graph is
-composed with `φ⁻¹`. So the global estimate
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`, whose charts share one model
-space, applies to domains whose natural charts live over varying spaces, such as the tangent spaces
-of a sphere. -/
+/-- *Changing the model space of a boundary chart.* A boundary chart at {lean}`x` whose graph lives
+over {lean}`E` gives one over {lean}`E'`, with the same cylinder and Hölder constant, for every
+linear isometry $`\varphi : E \simeq E'`: the coordinates are followed by {lean}`φ` in the
+tangential variable and the graph is composed with $`\varphi^{-1}`. So the global estimate
+{forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_forall_graph`, whose charts share one
+model space, applies to domains whose natural charts live over varying spaces, such as the tangent
+spaces of a sphere. -/
 theorem exists_frontier_chart_of_linearIsometryEquiv {E E' : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] (φ : E ≃ₗᵢ[ℝ] E')
     {s : Set (EuclideanSpace ℝ (Fin (n + 1)))} {x : EuclideanSpace ℝ (Fin (n + 1))} {α : ℝ≥0}
@@ -335,23 +351,26 @@ theorem exists_frontier_chart_of_linearIsometryEquiv {E E' : Type*} [NormedAddCo
       rfl
     simpa [hψ] using hgraph _ hz'
 
-/-- **The global Schauder estimate for divergence-form equations with zero boundary values.** Let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary: at each point `x` of its frontier
-there are rigid coordinates `e` with `e x = 0` in which, inside a normal cylinder, `Ω` is the
-region above the graph of a `C¹` function `γ` with `γ 0 = 0` and `α`-Hölder derivative. Let
-`0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and `β ≤ 1 - (n + 1) / q`, and fix `λ`, `Λ` and `M`.
-There is a constant `C` such that the following holds. Let `a` be uniformly elliptic with
-constants `λ`, `Λ` and `α`-Hölder on `closure Ω` with constant `K_a ≤ M`, the oscillation of `a`
-measured in the operator norm of the attached bilinear forms, let `G` be `α`-Hölder on
-`closure Ω` with constant `K_G`, let `f ∈ L^q(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test
-function `φ`. Then `∇u` agrees almost everywhere on `Ω` with a function `g` that is `β`-Hölder on
-`closure Ω` with constant `C Q` and bounded there by `C Q`, where
-`Q = K_G + ‖f‖_{L^q(Ω)} + ‖u‖_{H¹(Ω)}`.
+/-- *The global Schauder estimate for divergence-form equations with zero boundary values.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: at each
+point $`x` of its frontier there are rigid coordinates $`e` with $`e(x) = 0` in which, inside a
+normal cylinder, {lean}`Ω` is the region above the graph of a $`C^1` function $`\gamma` with
+$`\gamma 0 = 0` and {lean}`α`-Hölder derivative. Let $`0 < \beta < 1` with $`\beta \le \alpha`, let
+$`2 \le q \le \infty` and $`\beta \le 1 - (n + 1) / q`, and fix $`\lambda`, $`\Lambda` and
+{lean}`M`. There is a constant $`C` such that the following holds. Let $`a` be uniformly elliptic
+with constants $`\lambda`, $`\Lambda` and {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` with
+constant $`K_a \le M`, the oscillation of $`a` measured in the operator norm of the attached
+bilinear forms, let $`G` be {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` with constant
+$`K_G`, let $`f \in L^q(\Omega)`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Then $`\nabla u` agrees almost everywhere on {lean}`Ω` with a
+function $`g` that is {lean}`β`-Hölder on $`\operatorname{closure}(\Omega)` with constant $`C Q` and
+bounded there by $`C Q`, where $`Q = K_G + \|f\|_{L^q(\Omega)} + \|u\|_{H^1(\Omega)}`.
 
-The constant depends on `Ω`, its boundary charts, `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`, and not on
-`u`, `a`, `G` or `f` otherwise. This is Gilbarg–Trudinger's Theorem 8.33 for zero boundary
-values, with an `L^q` datum `f`. -/
+The constant depends on {lean}`Ω`, its boundary charts, {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`,
+$`\lambda`, $`\Lambda` and {lean}`M`, and not on $`u`, $`a`, $`G` or $`f` otherwise. This is
+Gilbarg–Trudinger's Theorem 8.33 for zero boundary values, with an $`L^q` datum $`f`. -/
 theorem exists_holderOnWith_gradient_closure_of_forall_graph {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞}
     (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)

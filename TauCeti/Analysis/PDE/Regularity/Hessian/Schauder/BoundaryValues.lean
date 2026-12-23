@@ -9,73 +9,90 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain
 import TauCeti.Analysis.Holder.BoundaryInterpolation
 import TauCeti.Analysis.Holder.LipschitzDomain
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The global Schauder estimate with `C^{2,α}` boundary values
+# The global Schauder estimate with $`C^{2,\alpha}` boundary values
 
-Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary Ω α`), and let
+Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded set with
+$`C^{2,\alpha}` boundary ($`\operatorname{HasC2HolderBoundary}(\Omega, \alpha)`), and let
 
-`𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u`
+$`\mathcal{L} u = \sum_{i,j} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`
 
-have coefficients `α`-Hölder and bounded on `Ω`, with `a` uniformly elliptic on `closure Ω`. The
-global estimates of `TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain` are stated for
-`u` vanishing on `∂Ω`. This file proves them for arbitrary boundary values `u = φ` on `∂Ω`, given by
-a function `φ` that is `C²` near `closure Ω` with `|φ| ≤ P` and `D²φ` `α`-Hölder with constant `Q`
-on `closure Ω`. This is Gilbarg–Trudinger's Theorem 6.6 in full:
+have coefficients $`\alpha`-Hölder and bounded on $`\Omega`, with $`a` uniformly elliptic on
+$`\operatorname{closure}(\Omega)`. The global estimates of
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain` are stated for $`u`
+vanishing on $`\partial\Omega`. This file proves them for arbitrary boundary values $`u = \varphi`
+on $`\partial\Omega`, given by a function $`\varphi` that is $`C^2` near
+$`\operatorname{closure}(\Omega)` with $`|\varphi| \le P` and $`D^2\varphi` $`\alpha`-Hölder with
+constant $`Q` on $`\operatorname{closure}(\Omega)`. This is Gilbarg–Trudinger's Theorem 6.6 in full:
 
-`[D²u]_{α; closure Ω} + sup ‖Du‖ + sup ‖D²u‖ ≤ C ([𝓛 u]_{α; Ω} + sup |u| + P + Q)`
+$`[D^2u]_{\alpha; \operatorname{closure}(\Omega)} + \sup \|Du\| + \sup \|D^2u\| \le C([\mathcal{L} u]_{\alpha; \Omega} + \sup |u| + P + Q)`
 
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`), with
-`C` depending only on `Ω`, `α` and the bounds on the coefficients. With `c ≤ 0` the maximum
-principle removes `sup |u|`, and the `C^{2,α}(closure Ω)` norm of `u` is bounded by the
-`C^{0,α}(Ω)` norm of `𝓛 u` and the norm `P + Q` of the boundary values
-(`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`). This is
-the a priori estimate of the method of continuity for the Dirichlet problem with `C^{2,α}`
-boundary values (Gilbarg–Trudinger, proof of Theorem 6.8).
+({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`),
+with $`C` depending only on $`\Omega`, $`\alpha` and the bounds on the coefficients. With $`c \le 0`
+the maximum principle removes $`\sup |u|`, and the $`C^{2,\alpha}(\operatorname{closure}(\Omega))`
+norm of $`u` is bounded by the $`C^{0,\alpha}(\Omega)` norm of $`\mathcal{L} u` and the norm
+$`P + Q` of the boundary values
+({forward (full := TauCeti.PDE.exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos)}`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`).
+This is the a priori estimate of the method of continuity for the Dirichlet problem with
+$`C^{2,\alpha}` boundary values (Gilbarg–Trudinger, proof of Theorem 6.8).
 
-Dividing `a`, `b` and `c` by the lower ellipticity constant `λ` divides `𝓛 u` by `λ` and leaves
-`u` and `φ` unchanged. So both estimates also hold with `[𝓛 u]_α / λ` and `sup |𝓛 u| / λ` in place
-of `[𝓛 u]_α` and `sup |𝓛 u|`, and with `C` depending on the ellipticity constants only through a
-bound `ratio` for `Λ / λ`, when the coefficient bounds are given as multiples of `λ` (the
-`_of_le_mul` forms).
+Dividing $`a`, $`b` and $`c` by the lower ellipticity constant $`\lambda` divides $`\mathcal{L} u`
+by $`\lambda` and leaves $`u` and $`\varphi` unchanged. So both estimates also hold with
+$`[\mathcal{L} u]_{\alpha} / \lambda` and $`\sup |\mathcal{L} u| / \lambda` in place of
+$`[\mathcal{L} u]_{\alpha}` and $`\sup |\mathcal{L} u|`, and with $`C` depending on the ellipticity
+constants only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`, when the
+coefficient bounds are given as multiples of $`\lambda`
+({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier_of_le_mul`
+and
+{forward}`TauCeti.PDE.exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos_of_le_mul`).
 
-The estimates come from the zero-boundary ones applied to `w = u - φ`, which vanishes on `∂Ω` and
-solves `𝓛 w = 𝓛 u - 𝓛 φ` (`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub`). What this
-needs is that `𝓛` is bounded from `C^{2,α}(closure Ω)` to `C^{0,α}(Ω)`
-(`TauCeti.PDE.exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`): the
-interpolation inequalities on `closure Ω` at a fixed scale
-(`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_mul_add_of_isBounded`) bound
-`‖Dφ‖` and `‖D²φ‖` by a multiple of `P + Q`; on the Lipschitz domain `Ω` bounded functions with
-bounded derivatives are `α`-Hölder
-(`Set.HasLipschitzGraphBoundary.exists_holderOnWith_and_holderOnWith_fderiv_of_norm_le`);
-and products of bounded Hölder functions are Hölder
-(`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`, in
-`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.LowerOrder`). So `𝓛 φ` is `α`-Hölder on
-`Ω` and bounded there (`TauCeti.PDE.abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le`), both with
-constant a multiple of `P + Q`.
+The estimates come from the zero-boundary ones applied to $`w = u - \varphi`, which vanishes on
+$`\partial\Omega` and solves $`\mathcal{L} w = \mathcal{L} u - \mathcal{L} \varphi`
+({name}`TauCeti.PDE.sum_smul_fderiv_fderiv_add_fderiv_add_mul_sub`). What this needs is that
+$`\mathcal{L}` is bounded from $`C^{2,\alpha}(\operatorname{closure}(\Omega))` to
+$`C^{0,\alpha}(\Omega)`
+({forward}`TauCeti.PDE.exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`):
+the interpolation inequalities on $`\operatorname{closure}(\Omega)` at a fixed scale
+({name}`TauCeti.exists_norm_fderiv_le_and_norm_iteratedFDeriv_two_le_mul_add_of_isBounded`) bound
+$`\|D\varphi\|` and $`\|D^2\varphi\|` by a multiple of $`P + Q`; on the Lipschitz domain $`\Omega`
+bounded functions with bounded derivatives are $`\alpha`-Hölder
+({name}`Set.HasLipschitzGraphBoundary.exists_holderOnWith_and_holderOnWith_fderiv_of_norm_le`); and
+products of bounded Hölder functions are Hölder
+({name}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`, in
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.LowerOrder`). So $`\mathcal{L} \varphi` is
+$`\alpha`-Hölder on $`\Omega` and bounded there
+({name}`TauCeti.PDE.abs_sum_smul_fderiv_fderiv_add_fderiv_add_mul_le`), both with constant a
+multiple of $`P + Q`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`:
-  `‖Dφ‖`, `‖D²φ‖`, the Hölder constant of `𝓛 φ` and `sup |𝓛 φ|` are bounded by a multiple of
-  `P + Q`.
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`: the
-  global Schauder estimate for `u = φ` on `∂Ω`, in terms of `[𝓛 u]_α`, `sup |u|`, `P` and `Q`.
-* `exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`, in the
-  `TauCeti.PDE` namespace: for `c ≤ 0`, the bound of `u` in `C^{2,α}(closure Ω)` by `𝓛 u` in
-  `C^{0,α}(Ω)` and the boundary values.
-* `exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier_of_le_mul` and
-  `exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos_of_le_mul`:
-  the two estimates normalized by the ellipticity constant `λ`, with a constant depending on the
-  ellipticity constants only through their ratio and on the coefficient bounds and the data
-  measured relative to `λ`.
+* {forward}`TauCeti.PDE.exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul`:
+  $`\|D\varphi\|`, $`\|D^2\varphi\|`, the Hölder constant of $`\mathcal{L} \varphi` and
+  $`\sup |\mathcal{L} \varphi|` are bounded by a multiple of $`P + Q`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`:
+  the global Schauder estimate for $`u = \varphi` on $`\partial\Omega`, in terms of
+  $`[\mathcal{L} u]_{\alpha}`, $`\sup |u|`, $`P` and $`Q`.
+* {forward (full := TauCeti.PDE.exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos)}`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`,
+  in the TauCeti.PDE namespace: for $`c \le 0`, the bound of $`u` in
+  $`C^{2,\alpha}(\operatorname{closure}(\Omega))` by $`\mathcal{L} u` in $`C^{0,\alpha}(\Omega)` and
+  the boundary values.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier_of_le_mul)}`exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos_of_le_mul)}`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos_of_le_mul`:
+  the two estimates normalized by the ellipticity constant $`\lambda`, with a constant depending on
+  the ellipticity constants only through their ratio and on the coefficient bounds and the data
+  measured relative to $`\lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 6.2, Theorem 6.6 (the global estimate with boundary values `φ ∈ C^{2,α}(closure Ω)`)
-  and the proof of Theorem 6.8 (the a priori estimate for `c ≤ 0`); Section 3.3, Theorem 3.7.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  6.2, Theorem 6.6 (the global estimate with boundary values
+  $`\varphi \in C^{2,\alpha}(\operatorname{closure}(\Omega))`) and the proof of Theorem 6.8 (the a
+  priori estimate for $`c \le 0`); Section 3.3, Theorem 3.7.
 -/
 
 public section
@@ -89,16 +106,19 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The operator is bounded from `C^{2,α}` to `C^{0,α}`.** Let `α ≤ 1` and let `Ω ⊆ ℝ^{n+1}` be
-a bounded set with Lipschitz graph boundary (`Set.HasLipschitzGraphBoundary`), for instance a
-bounded set with `C^{2,α}` boundary (`Set.HasC2HolderBoundary`). Let `L`, `M`
-and `B` be given. Then there is a constant `C` with the following property. Let `a` have entries
-`α`-Hölder with constant `L` and bounded by `M` on `Ω`, and let `b` and `c` be `α`-Hölder
-with constant `B` and bounded by `B` on `Ω`. Let `φ` be `C²` on an open set containing
-`closure Ω`, with `|φ| ≤ P` on `closure Ω` and `D²φ` `α`-Hölder with constant `Q` there. Then
-`‖Dφ‖` and `‖D²φ‖` are bounded by `C (P + Q)` on `closure Ω`, and
-`𝓛 φ = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼφ + b · ∇φ + c φ` is `α`-Hölder on `Ω` with constant `C (P + Q)` and bounded
-there by `C (P + Q)`. No ellipticity is needed. -/
+/-- *The operator is bounded from $`C^{2,\alpha}` to $`C^{0,\alpha}`.* Let $`\alpha \le 1` and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded set with Lipschitz graph boundary
+({name}`Set.HasLipschitzGraphBoundary`), for instance a bounded set with $`C^{2,\alpha}` boundary
+({name}`Set.HasC2HolderBoundary`). Let {lean}`L`, {lean}`M` and {lean}`B` be given. Then there is a
+constant $`C` with the following property. Let $`a` have entries {lean}`α`-Hölder with constant
+{lean}`L` and bounded by {lean}`M` on {lean}`Ω`, and let $`b` and $`c` be {lean}`α`-Hölder with
+constant {lean}`B` and bounded by {lean}`B` on {lean}`Ω`. Let $`\varphi` be $`C^2` on an open set
+containing {lean}`closure Ω`, with $`|\varphi| \le P` on {lean}`closure Ω` and $`D^2\varphi`
+{lean}`α`-Hölder with constant $`Q` there. Then $`\|D\varphi\|` and $`\|D^2\varphi\|` are bounded by
+$`C(P + Q)` on {lean}`closure Ω`, and
+$`\mathcal{L} \varphi = \sum_{i,j} a_{ij} \partial_{ij}\varphi + b \cdot \nabla\varphi + c \varphi`
+is {lean}`α`-Hölder on {lean}`Ω` with constant $`C(P + Q)` and bounded there by $`C(P + Q)`. No
+ellipticity is needed. -/
 theorem exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul {α : ℝ≥0}
     (hα1 : α ≤ 1) {Ω : Set E} (hΩ : Bornology.IsBounded Ω) (hbdry : Ω.HasLipschitzGraphBoundary)
     (L M B : ℝ≥0) :
@@ -164,9 +184,9 @@ theorem exists_norm_le_and_holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mu
     gcongr
     exact_mod_cast (le_add_self : G ≤ A + D + G)
 
-/-- Adding back the boundary values: on a set `S` inside the open set `U` on which `u` and `φ`
-are `C²`, bounds for `D²(u - φ)` and `D(u - φ)` and for `D²φ` and `Dφ` give bounds for `D²u` and
-`Du`. -/
+/-- Adding back the boundary values: on a set {lean}`S` inside the open set {lean}`U` on which
+{lean}`u` and {lean}`φ` are $`C^2`, bounds for $`D^2(u - \varphi)` and $`D(u - \varphi)` and for
+$`D^2\varphi` and $`D\varphi` give bounds for $`D^2u` and $`Du`. -/
 private theorem holderOnWith_iteratedFDeriv_two_and_norm_le_of_sub {α X' Q : ℝ≥0} {X Y : ℝ}
     {S U : Set E} (hU : IsOpen U) (hSU : S ⊆ U) {u φ : E → ℝ} (hu : ContDiffOn ℝ 2 u U)
     (hφ : ContDiffOn ℝ 2 φ U) (hw2 : HolderOnWith X' α (iteratedFDeriv ℝ 2 (u - φ)) S)
@@ -190,21 +210,27 @@ private theorem holderOnWith_iteratedFDeriv_two_and_norm_le_of_sub {α X' Q : �
   · rw [h2 z hz]
     exact (norm_add_le _ _).trans (add_le_add (hw2' z hz) (hφ2 z hz))
 
-/-- **The global Schauder estimate with `C^{2,α}` boundary values.** Let `0 < α < 1` and let
-`Ω ⊆ ℝ^{n+1}` be a bounded set with `C^{2,α}` boundary (`Set.HasC2HolderBoundary`). Let `0 < λ`,
-`Λ`, `L`, `M` and `B` be given. Then there is a constant `C` with the following property. Let `a`
-have ellipticity bounds `λ, Λ` at every point of `closure Ω`, and entries `α`-Hölder with constant
-`L` and bounded by `M` on `closure Ω`; let the drift `b` and the potential `c` be `α`-Hölder with
-constant `B` and bounded by `B` on `Ω`. Put `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u`. Let `u` and `φ` be
-`C²` on an open set containing `closure Ω`, with `u = φ` on the frontier of `Ω`, `|u| ≤ N` and
-`|φ| ≤ P` on `closure Ω`, `D²φ` `α`-Hölder with constant `Q` on `closure Ω`, and `D²u` `α`-Hölder
-there (with any constant). If `𝓛 u` is `α`-Hölder on `Ω` with constant `K`, then `D²u` is
-`α`-Hölder on `closure Ω` with constant `C (K + N + P + Q)`, and `‖Du‖` and `‖D²u‖` are bounded by
-`C (K + N + P + Q)` on `closure Ω`.
+/-- *The global Schauder estimate with $`C^{2,\alpha}` boundary values.* Let $`0 < \alpha < 1` and
+let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded set with $`C^{2,\alpha}` boundary
+({name}`Set.HasC2HolderBoundary`). Let $`0 < \lambda`, $`\Lambda`, {lean}`L`, {lean}`M` and
+{lean}`B` be given. Then there is a constant $`C` with the following property. Let $`a` have
+ellipticity bounds $`\lambda, \Lambda` at every point of {lean}`closure Ω`, and entries
+{lean}`α`-Hölder with constant {lean}`L` and bounded by {lean}`M` on {lean}`closure Ω`; let the
+drift $`b` and the potential $`c` be {lean}`α`-Hölder with constant {lean}`B` and bounded by
+{lean}`B` on {lean}`Ω`. Put
+$`\mathcal{L} u = \sum_{i,j} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`. Let $`u` and
+$`\varphi` be $`C^2` on an open set containing {lean}`closure Ω`, with $`u = \varphi` on the
+frontier of {lean}`Ω`, $`|u| \le N` and $`|\varphi| \le P` on {lean}`closure Ω`, $`D^2\varphi`
+{lean}`α`-Hölder with constant $`Q` on {lean}`closure Ω`, and $`D^2u` {lean}`α`-Hölder there (with
+any constant). If $`\mathcal{L} u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`K`, then $`D^2u`
+is {lean}`α`-Hölder on {lean}`closure Ω` with constant $`C(K + N + P + Q)`, and $`\|Du\|` and
+$`\|D^2u\|` are bounded by $`C(K + N + P + Q)` on {lean}`closure Ω`.
 
-The constant depends only on `Ω`, `α`, `λ`, `Λ`, `L`, `M` and `B`, not on the coefficients beyond
-these bounds, nor on `u` or `φ`; no sign condition on `c` is needed. Since `P + Q` is equivalent to
-the `C^{2,α}(closure Ω)` norm of `φ`, this is Gilbarg–Trudinger, Theorem 6.6. -/
+The constant depends only on {lean}`Ω`, {lean}`α`, $`\lambda`, $`\Lambda`, {lean}`L`, {lean}`M` and
+{lean}`B`, not on the coefficients beyond these bounds, nor on $`u` or $`\varphi`; no sign condition
+on $`c` is needed. Since $`P + Q` is equivalent to the
+$`C^{2,\alpha}(\operatorname{closure}(\Omega))` norm of $`\varphi`, this is Gilbarg–Trudinger,
+Theorem 6.6. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hΩ : Bornology.IsBounded Ω)
     (hbdry : Ω.HasC2HolderBoundary α) {lam : ℝ} (Lam : ℝ) (L M B : ℝ≥0) (hlam : 0 < lam) :
@@ -261,26 +287,32 @@ theorem exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_front
   exact ⟨h2.mono_const (by exact_mod_cast hle), fun z hz => (h1 z hz).trans hle',
     fun z hz => (h2' z hz).trans hle'⟩
 
-/-- **The global Schauder a priori estimate with `C^{2,α}` boundary values for a nonpositive
-potential.** Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). Let `0 < λ`, `Λ`, `L`, `M` and `B` be given. Then there is a constant
-`C` with the following property. Let `a` have ellipticity bounds `λ, Λ` at every point of
-`closure Ω`, and entries `α`-Hölder with constant `L` and bounded by `M` on `closure Ω`; let the
-drift `b` and the potential `c` be `α`-Hölder with constant `B` and bounded by `B` on `Ω`, and let
-`c ≤ 0` on `Ω`. Put `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u`. Let `u` and `φ` be `C²` on an open set
-containing `closure Ω`, with `u = φ` on the frontier of `Ω`, `|φ| ≤ P` on `closure Ω`, `D²φ`
-`α`-Hölder with constant `Q` on `closure Ω`, and `D²u` `α`-Hölder there (with any constant). If
-`𝓛 u` is `α`-Hölder on `Ω` with constant `K` and bounded there by `F`, then on `closure Ω`
+/-- *The global Schauder a priori estimate with $`C^{2,\alpha}` boundary values for a nonpositive
+potential.* Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). Let $`0 < \lambda`, $`\Lambda`,
+{lean}`L`, {lean}`M` and {lean}`B` be given. Then there is a constant $`C` with the following
+property. Let $`a` have ellipticity bounds $`\lambda, \Lambda` at every point of {lean}`closure Ω`,
+and entries {lean}`α`-Hölder with constant {lean}`L` and bounded by {lean}`M` on {lean}`closure Ω`;
+let the drift $`b` and the potential $`c` be {lean}`α`-Hölder with constant {lean}`B` and bounded by
+{lean}`B` on {lean}`Ω`, and let $`c \le 0` on {lean}`Ω`. Put
+$`\mathcal{L} u = \sum_{i,j} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`. Let $`u` and
+$`\varphi` be $`C^2` on an open set containing {lean}`closure Ω`, with $`u = \varphi` on the
+frontier of {lean}`Ω`, $`|\varphi| \le P` on {lean}`closure Ω`, $`D^2\varphi` {lean}`α`-Hölder with
+constant $`Q` on {lean}`closure Ω`, and $`D^2u` {lean}`α`-Hölder there (with any constant). If
+$`\mathcal{L} u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`K` and bounded there by $`F`, then
+on {lean}`closure Ω`
 
-* `|u| ≤ C (F + P + Q)`,
-* `D²u` is `α`-Hölder with constant `C (K + F + P + Q)`,
-* `‖Du‖` and `‖D²u‖` are bounded by `C (K + F + P + Q)`.
+* $`|u| \le C (F + P + Q)`,
+* $`D^2u` is {lean}`α`-Hölder with constant $`C(K + F + P + Q)`,
+* $`\|Du\|` and $`\|D^2u\|` are bounded by $`C(K + F + P + Q)`.
 
-So the `C^{2,α}(closure Ω)` norm of `u` is bounded by `C` times the sum of the `C^{0,α}(Ω)` norm of
-`𝓛 u` and the `C^{2,α}(closure Ω)` norm of the boundary values, with `C` depending only on `Ω`, `α`,
-`λ`, `Λ`, `L`, `M` and `B`. This is the a priori estimate of the method of continuity for the
-Dirichlet problem with boundary values `φ` (Gilbarg–Trudinger, Theorem 6.6 with `sup |u|` bounded
-by Theorem 3.7, as in the proof of Theorem 6.8). -/
+So the $`C^{2,\alpha}(\operatorname{closure}(\Omega))` norm of $`u` is bounded by $`C` times the sum
+of the $`C^{0,\alpha}(\Omega)` norm of $`\mathcal{L} u` and the
+$`C^{2,\alpha}(\operatorname{closure}(\Omega))` norm of the boundary values, with $`C` depending
+only on {lean}`Ω`, {lean}`α`, $`\lambda`, $`\Lambda`, {lean}`L`, {lean}`M` and {lean}`B`. This is
+the a priori estimate of the method of continuity for the Dirichlet problem with boundary values
+$`\varphi` (Gilbarg–Trudinger, Theorem 6.6 with $`\sup |u|` bounded by Theorem 3.7, as in the proof
+of Theorem 6.8). -/
 theorem exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hΩ : Bornology.IsBounded Ω)
     (hbdry : Ω.HasC2HolderBoundary α) {lam : ℝ} (Lam : ℝ) (L M B : ℝ≥0) (hlam : 0 < lam) :
@@ -351,25 +383,30 @@ theorem exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_fronti
 
 /-! ### Normalization by the ellipticity constant -/
 
-/-- **The global Schauder estimate with `C^{2,α}` boundary values, normalized by the ellipticity
-constant.** Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). Let `ratio`, `L`, `M` and `B` be given. Then there is a constant `C`,
-depending only on `Ω`, `α`, `ratio`, `L`, `M` and `B`, with the following property. Let `λ > 0`,
-let `a` have ellipticity bounds `λ, ratio · λ` at every point of `closure Ω`, and entries `α`-Hölder
-with constant `L λ` and bounded by `M λ` on `closure Ω`; let the drift `b` and the potential `c` be
-`α`-Hölder with constant `B λ` and bounded by `B λ` on `Ω`. Put
-`𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u`. Let `u` and `φ` be `C²` on an open set containing
-`closure Ω`, with `u = φ` on the frontier of `Ω`, `|u| ≤ N` and `|φ| ≤ P` on `closure Ω`, `D²φ`
-`α`-Hölder with constant `Q` on `closure Ω`, and `D²u` `α`-Hölder there (with any constant). If
-`𝓛 u` is `α`-Hölder on `Ω` with constant `K`, then `D²u` is `α`-Hölder on `closure Ω` with constant
-`C (K / λ + N + P + Q)`, and `‖Du‖` and `‖D²u‖` are bounded by `C (K / λ + N + P + Q)` on
-`closure Ω`.
+/-- *The global Schauder estimate with $`C^{2,\alpha}` boundary values, normalized by the
+ellipticity constant.* Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded set with $`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). Let {lean}`ratio`,
+{lean}`L`, {lean}`M` and {lean}`B` be given. Then there is a constant $`C`, depending only on
+{lean}`Ω`, {lean}`α`, {lean}`ratio`, {lean}`L`, {lean}`M` and {lean}`B`, with the following
+property. Let $`\lambda > 0`, let $`a` have ellipticity bounds
+$`\lambda, \operatorname{ratio} \cdot \lambda` at every point of {lean}`closure Ω`, and entries
+{lean}`α`-Hölder with constant $`L \lambda` and bounded by $`M \lambda` on {lean}`closure Ω`; let
+the drift $`b` and the potential $`c` be {lean}`α`-Hölder with constant $`B \lambda` and bounded by
+$`B \lambda` on {lean}`Ω`. Put
+$`\mathcal{L} u = \sum_{i,j} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`. Let $`u` and
+$`\varphi` be $`C^2` on an open set containing {lean}`closure Ω`, with $`u = \varphi` on the
+frontier of {lean}`Ω`, $`|u| \le N` and $`|\varphi| \le P` on {lean}`closure Ω`, $`D^2\varphi`
+{lean}`α`-Hölder with constant $`Q` on {lean}`closure Ω`, and $`D^2u` {lean}`α`-Hölder there (with
+any constant). If $`\mathcal{L} u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`K`, then $`D^2u`
+is {lean}`α`-Hölder on {lean}`closure Ω` with constant $`C(K / \lambda + N + P + Q)`, and $`\|Du\|`
+and $`\|D^2u\|` are bounded by $`C(K / \lambda + N + P + Q)` on {lean}`closure Ω`.
 
-Replacing `(a, b, c)` by `(a / λ, b / λ, c / λ)` divides `𝓛 u` by `λ` and leaves `u` and `φ`
-unchanged, so the ellipticity constants enter only through their ratio, while the coefficient
-bounds and `K` are measured relative to `λ`. No sign condition on `c` is needed. Compare
-`exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`, whose constant
-depends on `λ`, `Λ`, `L`, `M` and `B` separately. -/
+Replacing $`(a, b, c)` by $`(a / \lambda, b / \lambda, c / \lambda)` divides $`\mathcal{L} u` by
+$`\lambda` and leaves $`u` and $`\varphi` unchanged, so the ellipticity constants enter only through
+their ratio, while the coefficient bounds and $`K` are measured relative to $`\lambda`. No sign
+condition on $`c` is needed. Compare
+{name}`exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier`, whose constant
+depends on $`\lambda`, $`\Lambda`, {lean}`L`, {lean}`M` and {lean}`B` separately. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_frontier_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hΩ : Bornology.IsBounded Ω)
     (hbdry : Ω.HasC2HolderBoundary α) (ratio : ℝ) (L M B : ℝ≥0) :
@@ -408,27 +445,33 @@ theorem exists_holderOnWith_iteratedFDeriv_two_closure_and_norm_le_of_eqOn_front
   exact ⟨h2, fun z hz => (h1 z hz).trans_eq (by norm_cast),
     fun z hz => (h2' z hz).trans_eq (by norm_cast)⟩
 
-/-- **The global Schauder a priori estimate with `C^{2,α}` boundary values for a nonpositive
-potential, normalized by the ellipticity constant.** Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a
-bounded set with `C^{2,α}` boundary (`Set.HasC2HolderBoundary`). Let `ratio`, `L`, `M` and `B` be
-given. Then there is a constant `C`, depending only on `Ω`, `α`, `ratio`, `L`, `M` and `B`, with
-the following property. Let `λ > 0`, let `a` have ellipticity bounds `λ, ratio · λ` at every point
-of `closure Ω`, and entries `α`-Hölder with constant `L λ` and bounded by `M λ` on `closure Ω`; let
-the drift `b` and the potential `c` be `α`-Hölder with constant `B λ` and bounded by `B λ` on `Ω`,
-and let `c ≤ 0` on `Ω`. Put `𝓛 u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu + b · ∇u + c u`. Let `u` and `φ` be `C²` on an
-open set containing `closure Ω`, with `u = φ` on the frontier of `Ω`, `|φ| ≤ P` on `closure Ω`,
-`D²φ` `α`-Hölder with constant `Q` on `closure Ω`, and `D²u` `α`-Hölder there (with any constant).
-If `𝓛 u` is `α`-Hölder on `Ω` with constant `K` and bounded there by `F`, then on `closure Ω`
+/-- *The global Schauder a priori estimate with $`C^{2,\alpha}` boundary values for a nonpositive
+potential, normalized by the ellipticity constant.* Let $`0 < \alpha < 1` and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded set with $`C^{2,\alpha}` boundary
+({name}`Set.HasC2HolderBoundary`). Let {lean}`ratio`, {lean}`L`, {lean}`M` and {lean}`B` be given.
+Then there is a constant $`C`, depending only on {lean}`Ω`, {lean}`α`, {lean}`ratio`, {lean}`L`,
+{lean}`M` and {lean}`B`, with the following property. Let $`\lambda > 0`, let $`a` have ellipticity
+bounds $`\lambda, \operatorname{ratio} \cdot \lambda` at every point of {lean}`closure Ω`, and
+entries {lean}`α`-Hölder with constant $`L \lambda` and bounded by $`M \lambda` on
+{lean}`closure Ω`; let the drift $`b` and the potential $`c` be {lean}`α`-Hölder with constant
+$`B \lambda` and bounded by $`B \lambda` on {lean}`Ω`, and let $`c \le 0` on {lean}`Ω`. Put
+$`\mathcal{L} u = \sum_{i,j} a_{ij} \partial_{ij} u + b \cdot \nabla u + c u`. Let $`u` and
+$`\varphi` be $`C^2` on an open set containing {lean}`closure Ω`, with $`u = \varphi` on the
+frontier of {lean}`Ω`, $`|\varphi| \le P` on {lean}`closure Ω`, $`D^2\varphi` {lean}`α`-Hölder with
+constant $`Q` on {lean}`closure Ω`, and $`D^2u` {lean}`α`-Hölder there (with any constant). If
+$`\mathcal{L} u` is {lean}`α`-Hölder on {lean}`Ω` with constant $`K` and bounded there by $`F`, then
+on {lean}`closure Ω`
 
-* `|u| ≤ C (F / λ + P + Q)`,
-* `D²u` is `α`-Hölder with constant `C ((K + F) / λ + P + Q)`,
-* `‖Du‖` and `‖D²u‖` are bounded by `C ((K + F) / λ + P + Q)`.
+* $`|u| \le C(F / \lambda + P + Q)`,
+* $`D^2u` is {lean}`α`-Hölder with constant $`C((K + F) / \lambda + P + Q)`,
+* $`\|Du\|` and $`\|D^2u\|` are bounded by $`C((K + F) / \lambda + P + Q)`.
 
-Replacing `(a, b, c)` by `(a / λ, b / λ, c / λ)` divides `𝓛 u` by `λ` and leaves `u` and `φ`
-unchanged, so the ellipticity constants enter only through their ratio, while the coefficient
-bounds and the data `K`, `F` are measured relative to `λ`. Compare
-`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`, whose
-constant depends on `λ`, `Λ`, `L`, `M` and `B` separately. -/
+Replacing $`(a, b, c)` by $`(a / \lambda, b / \lambda, c / \lambda)` divides $`\mathcal{L} u` by
+$`\lambda` and leaves $`u` and $`\varphi` unchanged, so the ellipticity constants enter only through
+their ratio, while the coefficient bounds and the data $`K`, $`F` are measured relative to
+$`\lambda`. Compare
+{name}`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos`, whose
+constant depends on $`\lambda`, $`\Lambda`, {lean}`L`, {lean}`M` and {lean}`B` separately. -/
 theorem
 exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_eqOn_frontier_of_nonpos_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hΩ : Bornology.IsBounded Ω)

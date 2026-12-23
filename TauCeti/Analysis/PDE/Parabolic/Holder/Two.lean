@@ -16,7 +16,7 @@ set_option doc.verso true
 /-!
 # Bounded order-two parabolic Hölder maps
 
-`ParabolicC2HolderSpace α E F hab` consists of bounded maps on the closed slab
+{forward}`TauCeti.ParabolicC2HolderSpace` α E F hab consists of bounded maps on the closed slab
 $`E \times [a,b]` with bounded continuous spatial gradient, parabolically Hölder spatial Hessian
 and time derivative. The time derivative is the native derivative within $`[a,b]`, so its
 endpoint values are the continuous one-sided derivatives. All derivative fields are uniquely
@@ -349,7 +349,7 @@ theorem deriv_eq (f : ParabolicC2HolderSpace α E F hab) (x : E) (t : Icc a b)
 
 /-- For each fixed {lean}`x`, the map $`t \mapsto u(x, t)` is Lipschitz, with the
 $`C^{\alpha,\alpha/2}` norm of the time derivative as constant:
-`‖u(x, t) - u(x, s)‖ ≤ ‖∂ₜu‖_{C^{α,α/2}} |t - s|`. -/
+$`\|u(x, t) - u(x, s)\| \le \|\partial_t u\|_{C^{\alpha,\alpha/2}} |t - s|`. -/
 theorem norm_apply_slabMk_sub_le (f : ParabolicC2HolderSpace α E F hab) (x : E)
     (t s : Icc a b) :
     ‖f (slabMk x t) - f (slabMk x s)‖ ≤ ‖timeDerivL f‖ * |(t : ℝ) - s| := by
@@ -361,8 +361,9 @@ theorem norm_apply_slabMk_sub_le (f : ParabolicC2HolderSpace α E F hab) (x : E)
     (fun τ _ ↦ HolderSpace.norm_apply_le _ _) s.property t.property
   rwa [timeExtension_of_mem, timeExtension_of_mem, Real.norm_eq_abs] at h
 
-/-- For each fixed {lean}`t`, the spatial gradient `x ↦ D_xu(x, t)` is Lipschitz, with the supremum
-of the Hessian as constant: `‖D_xu(y, t) - D_xu(z, t)‖ ≤ ‖D_x²u‖_∞ ‖y - z‖`. -/
+/-- For each fixed {lean}`t`, the spatial gradient $`x \mapsto D_x u(x, t)` is Lipschitz, with the
+supremum of the Hessian as constant:
+$`\|D_x u(y, t) - D_x u(z, t)\| \le \|D_x^2 u\|_\infty \|y - z\|`. -/
 theorem lipschitzWith_spatialFDerivL_slabMk (f : ParabolicC2HolderSpace α E F hab) (t : Icc a b) :
     LipschitzWith ‖(spatialSecondFDerivL f).toBoundedContinuousFunction‖₊
       fun y ↦ spatialFDerivL f (slabMk y t) :=
@@ -372,7 +373,7 @@ theorem lipschitzWith_spatialFDerivL_slabMk (f : ParabolicC2HolderSpace α E F h
       exact BoundedContinuousFunction.nnNorm_coe_le_nnNorm _ _
 
 /-- For each fixed {lean}`t`, the map $`x \mapsto u(x, t)` is Lipschitz, with the supremum of the
-spatial gradient as constant: `‖u(y, t) - u(z, t)‖ ≤ ‖D_xu‖_∞ ‖y - z‖`. -/
+spatial gradient as constant: $`\|u(y, t) - u(z, t)\| \le \|D_x u\|_\infty \|y - z\|`. -/
 theorem lipschitzWith_apply_slabMk (f : ParabolicC2HolderSpace α E F hab) (t : Icc a b) :
     LipschitzWith ‖spatialFDerivL f‖₊ fun y ↦ f (slabMk y t) :=
   lipschitzWith_of_nnNorm_fderiv_le (fun y ↦ (f.hasSpatialFDerivAt t y).differentiableAt)
@@ -429,7 +430,9 @@ theorem eqOn_timeDerivL_of_eqOn (hU : IsOpen U) (h : EqOn f g U) :
 
 /-- A map vanishing at parabolic distance greater than {lean}`r` from {lean}`z` has spatial Hessian
 vanishing there. This is the support condition under which a principal coefficient can be frozen at
-{lean}`z` (`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le`). -/
+{lean}`z`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Freezing")}`TauCeti.ParabolicC2HolderSpace.norm_spatialOperatorL_sub_const_apply_le`).
+-/
 theorem spatialSecondFDerivL_eq_zero_of_forall_lt_dist {z : slab (E := E) a b} {r : ℝ}
     (h : ∀ q, r < dist q z → f q = 0) (p : slab (E := E) a b) (hp : r < dist p z) :
     spatialSecondFDerivL f p = 0 := by
@@ -617,8 +620,8 @@ theorem hasFDerivAt_timeExtension_spatialFDerivL (f : ParabolicC2HolderSpace α 
       (timeExtension hab.le (spatialSecondFDerivL f) y t) y := by
   simpa [timeExtension_def, projIcc_of_mem hab.le ht] using f.hasSpatialSecondFDerivAt ⟨t, ht⟩ y
 
-/-- The time slices of the extension of $`u` constant in time have the time derivative `∂ₜ u` on
-$`[a, b]`. -/
+/-- The time slices of the extension of $`u` constant in time have the time derivative
+$`\partial_t u` on $`[a, b]`. -/
 theorem hasDerivWithinAt_timeExtension (f : ParabolicC2HolderSpace α E F hab) (x : E)
     {s : ℝ} (hs : s ∈ Icc a b) :
     HasDerivWithinAt (timeExtension hab.le f x) (timeExtension hab.le (timeDerivL f) x s)

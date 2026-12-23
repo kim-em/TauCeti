@@ -15,69 +15,79 @@ import TauCeti.Analysis.PDE.Ellipticity.Basic
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
 import TauCeti.Analysis.Sobolev.Wkp.LinearIsometry
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Ball.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem for constant coefficients on balls
+# The $`W^{2,p}` Dirichlet problem for constant coefficients on balls
 
-Let `1 < p < ∞`, `0 < λ`, and let `A` be a constant coefficient matrix on `ℝ × E`, elliptic with
-`λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and bounded by `‖A‖ ≤ Λ`; `A` need not be symmetric. This file proves that on
-every ball `B = B(x₀, R)` the Dirichlet problem
+Let $`1 < p < \infty`, $`0 < \lambda`, and let $`A` be a constant coefficient matrix on
+$`\mathbb{R} \times E`, elliptic with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and
+bounded by $`\|A\| \le \Lambda`; $`A` need not be symmetric. This file proves that on every ball
+$`B = B(x_0, R)` the Dirichlet problem
 
-`tr (A ∘ D²u) = f` in `B`, `u ∈ W^{2,p}(B) ∩ W^{1,p}_0(B)`,
+$`tr (A \circ D^2u) = f` in $`B`, $`u \in W^{2,p}(B) \cap W^{1,p}_0(B)`,
 
-is uniquely solvable for every `f ∈ Lᵖ(B)`
-(`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_iteratedGradient_eq_of_ball`),
+is uniquely solvable for every $`f \in L^p(B)`
+({forward}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_iteratedGradient_eq_of_ball`),
 and that its solutions satisfy
 
-`‖D²u‖_{Lᵖ(B)} ≤ C ‖f‖_{Lᵖ(B)}`
+$`\|D^2u\|_{L^p(B)} \le C \|f\|_{L^p(B)}`
 
-with a constant `C` depending only on `E`, `p`, `λ` and `Λ`: not on the centre, the radius or the
-matrix `A` within the class
-(`TauCeti.exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`). In the
-form `λ ‖D²u‖_{Lᵖ(B)} ≤ C ‖f‖_{Lᵖ(B)}`, the constant depends on `λ` and `Λ` only through a bound
-`K ≥ Λ / λ`, uniformly over all `λ > 0`
-(`TauCeti.exists_mul_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`).
+with a constant $`C` depending only on $`E`, $`p`, $`\lambda` and $`\Lambda`: not on the centre, the
+radius or the matrix $`A` within the class
+({forward}`TauCeti.exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`).
+In the form $`\lambda \|D^2u\|_{L^p(B)} \le C \|f\|_{L^p(B)}`, the constant depends on $`\lambda`
+and $`\Lambda` only through a bound $`K \ge \Lambda / \lambda`, uniformly over all $`\lambda > 0`
+({forward}`TauCeti.exists_mul_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`).
 
 This uniformity is what estimates obtained by freezing measurable coefficients on balls need: on
 each ball the frozen matrix is an average of the coefficients, so it varies with the ball, and the
-balls range over all centres and radii. Splitting a strong solution of `tr (a ∘ D²u) = f` on a
-ball into the solution `w` of the frozen problem with zero boundary values and datum
-`f + tr ((A - a) ∘ D²u)` and the remainder `u - w`, which solves the homogeneous
-constant-coefficient equation, controls `D²w` in `Lᵖ` with this constant, for every
-`1 < p < ∞`.
+balls range over all centres and radii. Splitting a strong solution of $`tr (a \circ D^2u) = f` on a
+ball into the solution $`w` of the frozen problem with zero boundary values and datum
+$`f + tr ((A - a) \circ D^2u)` and the remainder $`u - w`, which solves the homogeneous
+constant-coefficient equation, controls $`D^2w` in $`L^p` with this constant, for every
+$`1 < p < \infty`.
 
-In the coordinates of `ℝ^{n+1} = EuclideanSpace ℝ (Fin (n + 1))`, where the operator is written
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` with a matrix `A`, the same holds: for `λ ‖ξ‖² ≤ ξᵀ A ξ` and `A` bounded by `Λ`,
-every `f ∈ Lᵖ(B)` on a ball `B` is `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` for some `u ∈ W^{2,p}(B) ∩ W^{1,p}_0(B)` with
-`‖D²u‖_{Lᵖ(B)} ≤ C ‖f‖_{Lᵖ(B)}`, where `C` depends only on `n`, `p`, `λ` and `Λ`
-(`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`), and with
-`λ ‖D²u‖_{Lᵖ(B)} ≤ C ‖f‖_{Lᵖ(B)}`, where `C` depends only on `n`, `p` and a bound `K ≥ Λ / λ`
-(`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_mul_norm_le_of_ball`). This is
-transported from `ℝ × ℝⁿ` along a linear isometry, which conjugates the Hessian and the
-coefficient operator and so preserves the trace `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = tr (A ∘ D²u)`
-(`Matrix.contraction_apply_eq_traceCLM`).
+In the coordinates of
+$`\mathbb{R}^{n+1} = \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(n + 1))`, where
+the operator is written $`\sum_{i,j} A_{ij} \partial_i \partial_j u` with a matrix $`A`, the same
+holds: for $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`A` bounded by $`\Lambda`, every
+$`f \in L^p(B)` on a ball $`B` is $`\sum_{i,j} A_{ij} \partial_i \partial_j u` for some
+$`u \in W^{2,p}(B) \cap W^{1,p}_0(B)` with $`\|D^2u\|_{L^p(B)} \le C \|f\|_{L^p(B)}`, where $`C`
+depends only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`), and
+with $`\lambda \|D^2u\|_{L^p(B)} \le C \|f\|_{L^p(B)}`, where $`C` depends only on $`n`, $`p` and a
+bound $`K \ge \Lambda / \lambda`
+({forward}`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_mul_norm_le_of_ball`).
+This is transported from $`\mathbb{R} \times \mathbb{R}^n` along a linear isometry, which conjugates
+the Hessian and the coefficient operator and so preserves the trace
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = \operatorname{tr}(A \circ D^2u)`
+({name}`Matrix.contraction_apply_eq_traceCLM`).
 
 ## The argument
 
-* **Balls have smooth boundary.** Every ball has global `C²` boundary charts
-  (`TauCeti.exists_contDiff_graph_of_mem_frontier_ball`), hence the `C^{1,1}` charts of the
-  Dirichlet theory (`TauCeti.locallyLipschitz_fderiv_graph_of_contDiff_graph`), so the solvability
-  theorem of Gilbarg–Trudinger, Theorem 9.15 (in the `TauCeti` namespace,
-  `existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`)
+* *Balls have smooth boundary.* Every ball has global $`C^2` boundary charts
+  ({name}`TauCeti.exists_contDiff_graph_of_mem_frontier_ball`), hence the $`C^{1,1}` charts of the
+  Dirichlet theory ({name}`TauCeti.locallyLipschitz_fderiv_graph_of_contDiff_graph`), so the
+  solvability theorem of Gilbarg–Trudinger, Theorem 9.15 (in the TauCeti namespace,
+  {name (full := TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq)}`existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`)
   applies.
-* **Uniformity in `A`.** On the unit ball, Gilbarg–Trudinger's Lemma 9.17 for constant
+* *Uniformity in $`A`.* On the unit ball, Gilbarg–Trudinger's Lemma 9.17 for constant
   coefficients holds with one constant for the whole class of matrices
-  (`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`).
-* **Uniformity in the ball.** The homothety `Φ y = R y + x₀` maps the unit ball onto `B(x₀, R)`.
-  For `v = u ∘ Φ`, `D²v = R² D²u ∘ Φ` and `tr (A ∘ D²v) = R² f ∘ Φ`, and composition with `Φ` and
-  with its inverse scales `Lᵖ` norms by reciprocal powers `R^(∓n/p)` of the Jacobian. These factors
-  cancel, so the unit-ball constant serves for every ball.
+  ({name}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`).
+* *Uniformity in the ball.* The homothety $`\Phi y = R y + x_0` maps the unit ball onto
+  $`B(x_0, R)`. For $`v = u \circ \Phi`, $`D^2v = R^2 D^2u \circ \Phi` and
+  $`tr (A \circ D^2v) = R^2 f \circ \Phi`, and composition with $`\Phi` and with its inverse scales
+  $`L^p` norms by reciprocal powers $`R^{\mp n/p}` of the Jacobian. These factors cancel, so the
+  unit-ball constant serves for every ball.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.15 and Lemma 9.17.
-* H. Dong, D. Kim, *On the `Lᵖ`-solvability of higher order parabolic and elliptic systems with
+* H. Dong, D. Kim, *On the $`L^p`-solvability of higher order parabolic and elliptic systems with
   BMO coefficients*, Arch. Ration. Mech. Anal. 199 (2011) (the splitting on balls).
 -/
 
@@ -96,7 +106,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The `C²` boundary charts of a ball, in the normal-cylinder form of the Dirichlet theory. -/
+/-- The $`C^2` boundary charts of a ball, in the normal-cylinder form of the Dirichlet theory. -/
 private theorem forall_frontier_exists_contDiff_graph_of_eq_ball (x₀ : WithLp 2 (ℝ × E)) {R : ℝ}
     (hR : 0 < R) {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : (Omega : Set (WithLp 2 (ℝ × E))) = ball x₀ R) :
@@ -111,7 +121,7 @@ private theorem forall_frontier_exists_contDiff_graph_of_eq_ball (x₀ : WithLp 
   rw [← SetLike.mem_coe, hΩ]
   exact h6 z hz
 
-/-- The Jacobian factors of a homothety of ratio `R > 0` and of its inverse cancel. -/
+/-- The Jacobian factors of a homothety of ratio $`R > 0` and of its inverse cancel. -/
 private theorem homothety_factors_mul_eq (n : ℕ) {R : ℝ} (hR : 0 < R) (s C t : ℝ) :
     |R⁻¹ ^ 2| * ((R⁻¹ ^ n)⁻¹ ^ s * (C * (|R ^ 2| * ((R ^ n)⁻¹ ^ s * t)))) = C * t := by
   have hm : 0 < R ^ n := pow_pos hR n
@@ -122,10 +132,10 @@ private theorem homothety_factors_mul_eq (n : ℕ) {R : ℝ} (hR : 0 < R) (s C t
   calc _ = (|R⁻¹ ^ 2| * |R ^ 2|) * ((R⁻¹ ^ n)⁻¹ ^ s * (R ^ n)⁻¹ ^ s) * (C * t) := by ring
     _ = C * t := by rw [hR2, hcancel, one_mul, one_mul]
 
-/-- **Rescaling from the unit ball.** A Hessian estimate `‖D²v‖ ≤ C ‖tr (A ∘ D²v)‖`, `C ≥ 0`, on
-`W^{2,p} ∩ W^{1,p}_0` of the unit ball gives the same estimate on every ball of positive radius:
-for `v = u ∘ Φ`, `Φ y = R y + x₀`, both sides acquire the factor `R²` and reciprocal powers of the
-Jacobian of `Φ`. -/
+/-- *Rescaling from the unit ball.* A Hessian estimate $`\|D^2v\| \le C \|tr (A \circ D^2v)\|`,
+$`C \ge 0`, on $`W^{2,p} \cap W^{1,p}_0` of the unit ball gives the same estimate on every ball of
+positive radius: for $`v = u \circ \Phi`, $`\Phi y = R y + x_0`, both sides acquire the factor
+$`R^2` and reciprocal powers of the Jacobian of $`\Phi`. -/
 private theorem norm_iteratedGradient_le_of_eq_ball (hp_top : p ≠ ⊤)
     {A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {C : ℝ} (hC0 : 0 ≤ C)
     {B : Opens (WithLp 2 (ℝ × E))} (hB : (B : Set (WithLp 2 (ℝ × E))) = ball 0 1)
@@ -193,11 +203,13 @@ private theorem norm_iteratedGradient_le_of_eq_ball (hp_top : p ≠ ⊤)
   exact (hC v _ hv0 ((coeFn_hessianTraceL B A v).mono fun _ h => h.symm)).trans
     (mul_le_mul_of_nonneg_left hTv hC0)
 
-/-- **The a priori estimate for constant coefficients on balls, with a universal constant.** Let
-`1 < p < ∞` and `0 < λ`. There is a constant `C`, depending only on `E`, `p`, `λ` and `Λ`, such
-that for every constant matrix `A` with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `‖A‖ ≤ Λ`, every ball
-`Ω = B(x₀, R)` and every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr (A ∘ D²u) = f` almost everywhere
-on `Ω`, the weak Hessian satisfies `‖D²u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`. -/
+/-- *The a priori estimate for constant coefficients on balls, with a universal constant.* Let
+$`1 < p < \infty` and $`0 < \lambda`. There is a constant $`C`, depending only on {lean}`E`,
+{lean}`p`, $`\lambda` and {lean}`Λ`, such that for every constant matrix $`A` with
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`\|A\| \le \Lambda`, every ball
+$`\Omega = B(x_0, R)` and every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`tr (A \circ D^2u) = f` almost everywhere on $`\Omega`, the weak Hessian satisfies
+$`\|D^2u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`. -/
 theorem exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball
     (hp : 1 < p) (hp_top : p ≠ ⊤) {lam : ℝ} (hlam : 0 < lam) (Λ : ℝ) :
     ∃ C : ℝ, ∀ A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E),
@@ -229,16 +241,18 @@ theorem exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_
     (fun v g hv hg => (norm_iteratedGradient_le 1 v).trans ((hC₀ A hA hAΛ v g hv hg).trans
       (mul_le_mul_of_nonneg_right (le_max_left C₀ 0) (norm_nonneg _)))) hR hΩ hu hf
 
-/-- **The a priori estimate for constant coefficients on balls, with a constant depending on the
-coefficients only through the ellipticity ratio.** Let `1 < p < ∞` and fix a bound `K` on the
-ellipticity ratio. There is a constant `C`, depending only on `E`, `p` and `K`, such that for every
-`λ > 0`, every constant matrix `A` with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `‖A‖ ≤ K λ`, every ball
-`Ω = B(x₀, R)` and every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr (A ∘ D²u) = f` almost everywhere
-on `Ω`, the weak Hessian satisfies `λ ‖D²u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+/-- *The a priori estimate for constant coefficients on balls, with a constant depending on the
+coefficients only through the ellipticity ratio.* Let $`1 < p < \infty` and fix a bound {lean}`K` on
+the ellipticity ratio. There is a constant $`C`, depending only on {lean}`E`, {lean}`p` and
+{lean}`K`, such that for every $`\lambda > 0`, every constant matrix $`A` with
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`\|A\| \le K \lambda`, every ball
+$`\Omega = B(x_0, R)` and every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`tr (A \circ D^2u) = f` almost everywhere on $`\Omega`, the weak Hessian satisfies
+$`\lambda \|D^2u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 
-This is `TauCeti.exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`
-applied to `A` and `f` divided by `λ`, which have ellipticity constant `1` and bound `K` and the
-same solution `u`. -/
+This is {name}`TauCeti.exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`
+applied to $`A` and $`f` divided by $`\lambda`, which have ellipticity constant $`1` and bound
+{lean}`K` and the same solution $`u`. -/
 theorem exists_mul_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball
     (hp : 1 < p) (hp_top : p ≠ ⊤) (K : ℝ) :
     ∃ C : ℝ, ∀ {lam : ℝ}, 0 < lam → ∀ A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E),
@@ -260,12 +274,13 @@ theorem exists_mul_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq
     (hC (lam⁻¹ • A) hA' hAK' x₀ R Omega hΩ u (lam⁻¹ • f) hu
       (ae_traceCLM_smul_comp_eq_smul lam⁻¹ hf))
 
-/-- **The Dirichlet problem for constant coefficients on a ball.** Let `1 < p < ∞` and let `A` be a
-constant matrix with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` for some `λ > 0`. On every ball `Ω = B(x₀, R)`, `R > 0`,
-for every `f ∈ Lᵖ(Ω)` there is exactly one `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with
-`tr (A ∘ D²u) = f` almost everywhere on `Ω`. Its weak Hessian is bounded by a universal multiple
-of `‖f‖` (in the `TauCeti` namespace,
-`exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`). -/
+/-- *The Dirichlet problem for constant coefficients on a ball.* Let $`1 < p < \infty` and let
+{lean}`A` be a constant matrix with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` for some
+$`\lambda > 0`. On every ball $`\Omega = B(x_0, R)`, $`R > 0`, for every $`f \in L^p(\Omega)` there
+is exactly one $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with $`tr (A \circ D^2u) = f` almost
+everywhere on $`\Omega`. Its weak Hessian is bounded by a universal multiple of $`\|f\|` (in the
+TauCeti namespace,
+{name}`exists_norm_iteratedGradient_le_of_traceCLM_comp_iteratedGradient_eq_of_ball`). -/
 theorem existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_iteratedGradient_eq_of_ball
     (hp : 1 < p) (hp_top : p ≠ ⊤) {A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {lam : ℝ}
     (hlam : 0 < lam) (hA : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A ξ, ξ⟫_ℝ) {x₀ : WithLp 2 (ℝ × E)} {R : ℝ}
@@ -295,8 +310,8 @@ open PDE
 
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Conjugating the operator `A` of `ℝ^{n+1}` by a linear isometry `g : V ≃ ℝ^{n+1}` keeps its
-ellipticity constant and its norm. -/
+/-- Conjugating the operator {lean}`A` of $`\mathbb{R}^{n+1}` by a linear isometry
+$`g : V \simeq \mathbb{R}^{n+1}` keeps its ellipticity constant and its norm. -/
 private theorem conj_toEuclideanCLM_bounds
     (g : V ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {lam Λ : ℝ} (hA : ∀ ξ : EuclideanSpace ℝ (Fin (n + 1)), lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -321,12 +336,15 @@ private theorem conj_toEuclideanCLM_bounds
       ← norm_matrixBilinearForm_eq_norm_toEuclideanCLM]
     exact hAΛ
 
-/-- **The constant-coefficient Dirichlet problem on a ball of `ℝ^{n+1}`, with a uniform estimate.**
-Let `1 < p < ∞` and `0 < λ`. There is a constant `C ≥ 0`, depending only on `n`, `p`, `λ` and
-`Λ`, with the following property. Let `A` be a constant `(n + 1) × (n + 1)` matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ` whose attached bilinear form has norm at most `Λ`; `A` need not be symmetric.
-On every ball `Ω = B(x₀, R)` of `ℝ^{n+1}`, `R > 0`, every `f ∈ Lᵖ(Ω)` is `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` almost
-everywhere on `Ω` for some `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `‖D²u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+/-- *The constant-coefficient Dirichlet problem on a ball of $`\mathbb{R}^{n+1}`, with a uniform
+estimate.* Let $`1 < p < \infty` and $`0 < \lambda`. There is a constant $`C \ge 0`, depending only
+on {lean}`n`, {lean}`p`, $`\lambda` and {lean}`Λ`, with the following property. Let $`A` be a
+constant $`(n + 1) \times (n + 1)` matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` whose attached
+bilinear form has norm at most {lean}`Λ`; $`A` need not be symmetric. On every ball
+$`\Omega = B(x_0, R)` of $`\mathbb{R}^{n+1}`, $`R > 0`, every $`f \in L^p(\Omega)` is
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u` almost everywhere on $`\Omega` for some
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`\|D^2u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 -/
 theorem exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball
     (hp : 1 < p) (hp_top : p ≠ ⊤) {lam : ℝ} (hlam : 0 < lam) (Λ : ℝ) :
@@ -385,17 +403,19 @@ theorem exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ba
     exact (hC _ hA' hAΛ' (g.symm x₀) R Ω' hΩ' u' f' hu'0 hu').trans
       (mul_le_mul_of_nonneg_right (le_max_left C 0) (norm_nonneg _))
 
-/-- **The constant-coefficient Dirichlet problem on a ball of `ℝ^{n+1}`, with a uniform estimate
-depending on the coefficients only through the ellipticity ratio.** Let `1 < p < ∞` and fix a bound
-`K` on the ellipticity ratio. There is a constant `C ≥ 0`, depending only on `n`, `p` and `K`, with
-the following property. Let `λ > 0` and let `A` be a constant `(n + 1) × (n + 1)` matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ` whose attached bilinear form has norm at most `K λ`; `A` need not be symmetric.
-On every ball `Ω = B(x₀, R)` of `ℝ^{n+1}`, `R > 0`, every `f ∈ Lᵖ(Ω)` is `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` almost
-everywhere on `Ω` for some `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with
-`λ ‖D²u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+/-- *The constant-coefficient Dirichlet problem on a ball of $`\mathbb{R}^{n+1}`, with a uniform
+estimate depending on the coefficients only through the ellipticity ratio.* Let $`1 < p < \infty`
+and fix a bound {lean}`K` on the ellipticity ratio. There is a constant $`C \ge 0`, depending only
+on {lean}`n`, {lean}`p` and {lean}`K`, with the following property. Let $`\lambda > 0` and let $`A`
+be a constant $`(n + 1) \times (n + 1)` matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` whose
+attached bilinear form has norm at most $`K \lambda`; $`A` need not be symmetric. On every ball
+$`\Omega = B(x_0, R)` of $`\mathbb{R}^{n+1}`, $`R > 0`, every $`f \in L^p(\Omega)` is
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u` almost everywhere on $`\Omega` for some
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`\lambda \|D^2u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 
-This is `TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`
-applied to `A` and `f` divided by `λ`. -/
+This is {name}`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`
+applied to $`A` and $`f` divided by $`\lambda`. -/
 theorem exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_mul_norm_le_of_ball
     (hp : 1 < p) (hp_top : p ≠ ⊤) (K : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {lam : ℝ}, 0 < lam → ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,

@@ -13,91 +13,100 @@ import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Analysis.Sobolev.Wkp.FirstOrderZero
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solvability and regularity of Krylov's shifted whole-space equation in `W^{2,p}`
+# Solvability and regularity of Krylov's shifted whole-space equation in $`W^{2,p}`
 
-Let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `0 < λ ≤ Λ`,
-neither symmetric nor continuous in general, whose operators `a(x)` have vanishing mean
-oscillation, and let `1 < p < ∞`. This file proves that there is `λ₀ > 0` such that for every
-`μ ≥ λ₀` and every `f ∈ Lᵖ(ℝ^{n+1})` the equation
+Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose operators $`a(x)`
+have vanishing mean oscillation, and let $`1 < p < \infty`. This file proves that there is
+$`\lambda_0 > 0` such that for every $`\mu \ge \lambda_0` and every $`f \in L^p(\mathbb{R}^{n+1})`
+the equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` almost everywhere in `ℝ^{n+1}`
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = f` almost everywhere in $`\mathbb{R}^{n+1}`
 
-has exactly one strong solution `u ∈ W^{2,p}(ℝ^{n+1})`
-(`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_memVMO`). Together with the
-a priori estimate
-`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`,
+has exactly one strong solution $`u \in W^{2,p}(\mathbb{R}^{n+1})`
+({forward}`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_memVMO`). Together
+with the a priori estimate
+{name}`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`,
 
-`μ ‖u‖_{Lᵖ} + √μ ‖∇u‖_{Lᵖ} + ‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`,
+$`\mu \|u\|_{L^p} + \sqrt{\mu} \|\nabla u\|_{L^p} + \|D^2u\|_{L^p} \le C \|f\|_{L^p}`,
 
-this is Krylov's whole-space theorem for `1 < p < ∞`: for `μ` above both thresholds,
-`u ↦ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` is a bijection from `W^{2,p}(ℝ^{n+1})` onto `Lᵖ(ℝ^{n+1})` whose inverse
-obeys the estimate.
+this is Krylov's whole-space theorem for $`1 < p < \infty`: for $`\mu` above both thresholds,
+$`u \mapsto \sum_{ij} a_{ij} \partial_i \partial_j u - \mu u` is a bijection from
+$`W^{2,p}(\mathbb{R}^{n+1})` onto $`L^p(\mathbb{R}^{n+1})` whose inverse obeys the estimate.
 
-The threshold depends on `a` only through `λ`, `Λ` and its VMO modulus: there are `K` and
-`δ > 0`, depending only on `n`, `p`, `λ` and `Λ`, such that `λ₀ = K r₀⁻²` serves for every
-locally integrable, uniformly elliptic field `a` and every radius `r₀ > 0` with `η_a(16 r₀) ≤ δ`
-(`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`). This is the
-form of the threshold in the a priori estimate
-(`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`, in
-the `TauCeti.PDE` namespace), and the statement for coefficients of vanishing mean oscillation
+The threshold depends on $`a` only through $`\lambda`, $`\Lambda` and its VMO modulus: there are
+$`K` and $`\delta > 0`, depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`, such that
+$`\lambda_0 = K r_0^{-2}` serves for every locally integrable, uniformly elliptic field $`a` and
+every radius $`r_0 > 0` with $`\eta_a(16 r_0) \le \delta`
+({forward}`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`). This
+is the form of the threshold in the a priori estimate
+({name (full := TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le)}`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`,
+in the TauCeti.PDE namespace), and the statement for coefficients of vanishing mean oscillation
 follows by choosing such a radius.
 
-These inverses agree across exponents. For `1 < p, r < ∞` there is `λ₀ > 0` such that for
-`μ ≥ λ₀`, solutions `u ∈ W^{2,p}(ℝ^{n+1})` and `w ∈ W^{2,r}(ℝ^{n+1})` of the same equation are
-equal almost everywhere
-(`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_memVMO`). So the
-equation improves integrability: if `u ∈ W^{2,p}(ℝ^{n+1})` and `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u ∈ L^r`, then
-`u ∈ W^{2,r}(ℝ^{n+1})`
-(`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_memVMO`). The a
-priori estimate alone gives no such conclusion, since it assumes `u ∈ W^{2,r}`. Both thresholds
-have the form `λ₀ = K r₀⁻²` as well, with `K` and `δ` depending only on `n`, `p`, `r`, `λ` and
-`Λ`, for every radius `r₀ > 0` with `η_a(16 r₀) ≤ δ`
-(`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_le` and
-`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`). A
-local strong solution multiplied by a cutoff solves the shifted equation on the whole space, with
-the lower-order terms of the cutoff on the right, which is the form in which this regularity
-applies to local solutions.
+These inverses agree across exponents. For $`1 < p, r < \infty` there is $`\lambda_0 > 0` such that
+for $`\mu \ge \lambda_0`, solutions $`u \in W^{2,p}(\mathbb{R}^{n+1})` and
+$`w \in W^{2,r}(\mathbb{R}^{n+1})` of the same equation are equal almost everywhere
+({forward}`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_memVMO`). So the
+equation improves integrability: if $`u \in W^{2,p}(\mathbb{R}^{n+1})` and
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u \in L^r`, then $`u \in W^{2,r}(\mathbb{R}^{n+1})`
+({forward}`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_memVMO`). The
+a priori estimate alone gives no such conclusion, since it assumes $`u \in W^{2,r}`. Both thresholds
+have the form $`\lambda_0 = K r_0^{-2}` as well, with $`K` and $`\delta` depending only on $`n`,
+$`p`, $`r`, $`\lambda` and $`\Lambda`, for every radius $`r_0 > 0` with $`\eta_a(16 r_0) \le \delta`
+({forward}`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_le`
+and
+{forward}`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`).
+A local strong solution multiplied by a cutoff solves the shifted equation on the whole space, with
+the lower-order terms of the cutoff on the right, which is the form in which this regularity applies
+to local solutions.
 
 Without the shift this is the counterpart of Gilbarg–Trudinger's Lemma 9.16 for coefficients of
-vanishing mean oscillation: a strong solution `u ∈ W^{2,p}(ℝ^{n+1})` of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` with
-`u, f ∈ Lʳ(ℝ^{n+1})` lies in `W^{2,r}(ℝ^{n+1})`, with the same weak Hessian
-(`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`). For coefficients uniformly
-close to a constant elliptic operator this is
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`; coefficients of
-vanishing mean oscillation are close to constants only in mean, so the solution operator of `Δ - μ`
-alone does not give a contraction. The mean oscillation need only be small at one radius:
-`η_a(16 r₀) ≤ δ` for some `r₀ > 0`, with `δ` depending only on `n`, `p`, `r`, `λ` and `Λ`,
-suffices (`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le`).
+vanishing mean oscillation: a strong solution $`u \in W^{2,p}(\mathbb{R}^{n+1})` of
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` with $`u, f \in L^r(\mathbb{R}^{n+1})` lies in
+$`W^{2,r}(\mathbb{R}^{n+1})`, with the same weak Hessian
+({forward}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`). For coefficients
+uniformly close to a constant elliptic operator this is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.IntegrabilityGain")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`;
+coefficients of vanishing mean oscillation are close to constants only in mean, so the solution
+operator of $`\Delta - \mu` alone does not give a contraction. The mean oscillation need only be
+small at one radius: $`\eta_a(16 r_0) \le \delta` for some $`r_0 > 0`, with $`\delta` depending only
+on $`n`, $`p`, $`r`, $`\lambda` and $`\Lambda`, suffices
+({forward}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le`).
 
 ## The argument
 
-* **The segment.** The coefficients `aₜ = t a + (1 - t) I`, `t ∈ [0, 1]`, are uniformly elliptic
-  with the constants `min λ 1` and `max Λ 1`. Each `aₜ` differs from `t a` by a constant, so its
-  VMO modulus is `t η_a ≤ η_a`, and the a priori estimate stated in terms of the VMO modulus holds
-  for every `aₜ` with one constant above the one threshold `K r₀⁻²`
-  (`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`). No compactness argument along
-  the segment is needed.
-* **The method of continuity.** For `μ > 0` this bounds the `W^{2,p}` norm of `u` by
-  `(1 + μ⁻¹) C ‖Lₜ u‖` uniformly in `t`. At `t = 0` the operator is `Δ - μ`, which is onto
-  (`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`), so the method of continuity
-  (`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`, on
-  the whole space where every function vanishes on the empty boundary) makes `L₁` onto, and the
+* *The segment.* The coefficients $`a_t = t a + (1 - t) I`, $`t \in [0, 1]`, are uniformly elliptic
+  with the constants $`\min(\lambda, 1)` and $`\max \Lambda 1`. Each $`a_t` differs from $`t a` by a
+  constant, so its VMO modulus is $`t \eta_a \le \eta_a`, and the a priori estimate stated in terms
+  of the VMO modulus holds for every $`a_t` with one constant above the one threshold $`K r_0^{-2}`
+  ({name}`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`). No compactness argument
+  along the segment is needed.
+* *The method of continuity.* For $`\mu > 0` this bounds the $`W^{2,p}` norm of $`u` by
+  $`(1 + \mu^{-1}) C \|L_t u\|` uniformly in $`t`. At $`t = 0` the operator is $`\Delta - \mu`,
+  which is onto ({name}`TauCeti.Wkp.smul_valueL_sub_laplacianL_surjective`), so the method of
+  continuity
+  ({name}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`,
+  on the whole space where every function vanishes on the empty boundary) makes $`L_1` onto, and the
   bound makes it injective.
-* **Agreement across exponents.** At `t = 0` the solutions in `W^{2,p}` and in `W^{2,r}` agree,
+* *Agreement across exponents.* At $`t = 0` the solutions in $`W^{2,p}` and in $`W^{2,r}` agree,
   since both are convolutions with the heat resolvent kernel
-  (`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq`). Along the segment, agreement passes
-  from one parameter to the next by a contraction whose iterates agree in both spaces, since equal
-  values have equal weak Hessians
-  (`TauCeti.Wkp.value_ae_eq_of_coeFn_ae_eq_of_forall_norm_le_lineMap`, through
-  `TauCeti.PDE.value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_forall_norm_le_lineMap`).
+  ({name}`TauCeti.Wkp.value_ae_eq_of_smul_value_sub_trace_ae_eq`). Along the segment, agreement
+  passes from one parameter to the next by a contraction whose iterates agree in both spaces, since
+  equal values have equal weak Hessians
+  ({name}`TauCeti.Wkp.value_ae_eq_of_coeFn_ae_eq_of_forall_norm_le_lineMap`, through
+  {name}`TauCeti.PDE.value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_forall_norm_le_lineMap`).
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.6.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.6.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity) and Lemma 9.16 (agreement of solutions across exponents
   by the same iterates, for continuous coefficients).
 -/
@@ -117,14 +126,16 @@ open Matrix
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-! ### The segment from `Δ - μ` -/
+/-! ### The segment from $`\Delta - \mu` -/
 
-/-- **The segment with one bound, explicit in the VMO modulus.** For `1 < p < ∞` and constants
-`λ, Λ` there are `K, δ > 0` with the following property. Let `a` be locally integrable and uniformly
-elliptic with constants `λ, Λ`, let `r₀ > 0` satisfy `η_a(16 r₀) ≤ δ`, and let `μ ≥ K r₀⁻²`. Then
-there are constants `K', C ≥ 0` such that the operators `L₀ u = tr D²u - μ u` and
-`L₁ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` from `W^{2,p}(ℝ^{n+1})` to `Lᵖ(ℝ^{n+1})` satisfy
-`‖(L₁ - L₀) u‖ ≤ K' ‖u‖` and `‖u‖ ≤ C ‖(1 - t) L₀ u + t L₁ u‖` for every `t ∈ [0, 1]`. -/
+/-- *The segment with one bound, explicit in the VMO modulus.* For $`1 < p < \infty` and constants
+$`\lambda, \Lambda` there are $`K, \delta > 0` with the following property. Let $`a` be locally
+integrable and uniformly elliptic with constants $`\lambda, \Lambda`, let $`r_0 > 0` satisfy
+$`\eta_a(16 r_0) \le \delta`, and let $`\mu \ge K r_0^{-2}`. Then there are constants $`K', C \ge 0`
+such that the operators $`L_0 u = tr D^2u - \mu u` and
+$`L_1 u = \sum_{ij} a_{ij} \partial_i \partial_j u - \mu u` from $`W^{2,p}(\mathbb{R}^{n+1})` to
+$`L^p(\mathbb{R}^{n+1})` satisfy $`\|(L_1 - L_0) u\| \le K' \|u\|` and
+$`\|u\| \le C \|(1 - t) L_0 u + t L_1 u\|` for every $`t \in [0, 1]`. -/
 private theorem exists_segment_of_vmoModulus_le (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
       ∀ {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {r₀ : ℝ},
@@ -160,8 +171,9 @@ private theorem exists_segment_of_vmoModulus_le (hp : 1 < p) (hp_top : p ≠ ⊤
       exact hC hb hbell hr₀ hbη μ hμ u f (by rwa [Measure.ae_restrict_coe_opens_top] at heq)
   exact ⟨K', (1 + μ⁻¹) * C, hK', by positivity, hseg μ hμ hμ0 ⊤ rfl⟩
 
-/-- **`Δ - μ` is onto.** If `L₀ u = tr D²u - μ u` on `W^{2,p}(ℝ^{n+1})`, `μ > 0`, then every
-`g ∈ Lᵖ(ℝ^{n+1})` is `L₀ u` for some `u ∈ W^{2,p}(ℝ^{n+1})`. -/
+/-- *$`\Delta - \mu` is onto.* If $`L_0 u = tr D^2u - \mu u` on $`W^{2,p}(\mathbb{R}^{n+1})`,
+$`\mu > 0`, then every $`g \in L^p(\mathbb{R}^{n+1})` is $`L_0 u` for some
+$`u \in W^{2,p}(\mathbb{R}^{n+1})`. -/
 private theorem surjective_trace_sub_mul (hp : 1 < p) (hp_top : p ≠ ⊤) {μ : ℝ} (hμ : 0 < μ)
     {L₀ : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) ⊤ p 2 →L[ℝ]
       Lp ℝ p ((volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).restrict
@@ -183,22 +195,23 @@ private theorem surjective_trace_sub_mul (hp : 1 < p) (hp_top : p ≠ ⊤) {μ :
 
 /-! ### Solvability -/
 
-/-- **Krylov's shifted whole-space equation is uniquely solvable in `W^{2,p}`, above a threshold
-explicit in the VMO modulus.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There are `K > 0` and `δ > 0`,
-depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient
-matrix on `ℝ^{n+1}`, neither symmetric nor continuous in general, whose operators `a(x)` are
-locally integrable and uniformly elliptic with constants `λ, Λ`, and let `r₀ > 0` be a radius at
-which the VMO modulus satisfies `η_a(16 r₀) ≤ δ`. Then for every `μ ≥ K r₀⁻²` and every
-`f ∈ Lᵖ(ℝ^{n+1})` there is exactly one `u ∈ W^{2,p}(ℝ^{n+1})` with
+/-- *Krylov's shifted whole-space equation is uniquely solvable in $`W^{2,p}`, above a threshold
+explicit in the VMO modulus.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are
+$`K > 0` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with
+the following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric
+nor continuous in general, whose operators $`a(x)` are locally integrable and uniformly elliptic
+with constants $`\lambda, \Lambda`, and let $`r_0 > 0` be a radius at which the VMO modulus
+satisfies $`\eta_a(16 r_0) \le \delta`. Then for every $`\mu \ge K r_0^{-2}` and every
+$`f \in L^p(\mathbb{R}^{n+1})` there is exactly one $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` almost everywhere.
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = f` almost everywhere.
 
-So the threshold `λ₀ = K r₀⁻²` depends on `a` only through `λ`, `Λ` and its VMO modulus. The a
-priori estimate (in the `TauCeti.PDE` namespace)
-`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le` has a
-threshold of the same form, so above the larger of the two thresholds, and for `r₀` below
-both radii, `u ↦ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` is a bijection from `W^{2,p}(ℝ^{n+1})` onto `Lᵖ(ℝ^{n+1})`
-whose inverse obeys that estimate. -/
+So the threshold $`\lambda_0 = K r_0^{-2}` depends on $`a` only through $`\lambda`, $`\Lambda` and
+its VMO modulus. The a priori estimate (in the TauCeti.PDE namespace)
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`
+has a threshold of the same form, so above the larger of the two thresholds, and for $`r_0` below
+both radii, $`u \mapsto \sum_{ij} a_{ij} \partial_i \partial_j u - \mu u` is a bijection from
+$`W^{2,p}(\mathbb{R}^{n+1})` onto $`L^p(\mathbb{R}^{n+1})` whose inverse obeys that estimate. -/
 theorem exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le (hp : 1 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
@@ -228,18 +241,19 @@ theorem exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le (hp
       (fun t ht => ⟨_, hnorm t ht⟩) (surjective_trace_sub_mul hp hp_top hμ0 hL₀) f
   exact ⟨u, (hiff u).2 hu, fun v hv => huniq v ⟨W1p.mem_w1p0Submodule_top hp_top _, (hiff v).1 hv⟩⟩
 
-/-- **Krylov's shifted whole-space equation is uniquely solvable in `W^{2,p}`.** Let `1 < p < ∞`,
-and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, whose
-operators `a(x)` have vanishing mean oscillation. Then there is `λ₀ > 0` such that for every
-`μ ≥ λ₀` and every `f ∈ Lᵖ(ℝ^{n+1})` there is exactly one `u ∈ W^{2,p}(ℝ^{n+1})` with
+/-- *Krylov's shifted whole-space equation is uniquely solvable in $`W^{2,p}`.* Let
+$`1 < p < \infty`, and let {lean}`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly
+elliptic with constants $`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean
+oscillation. Then there is $`\lambda_0 > 0` such that for every $`\mu \ge \lambda_0` and every
+$`f \in L^p(\mathbb{R}^{n+1})` there is exactly one $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` almost everywhere.
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = f` almost everywhere.
 
-The threshold depends on `a` through the radius below which its mean oscillation is small, as
-`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le` states. The
+The threshold depends on {lean}`a` through the radius below which its mean oscillation is small, as
+{name}`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le` states. The
 solution satisfies the a priori estimate
-`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`
-once `μ` is also above the threshold of that estimate. -/
+{name}`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`
+once $`\mu` is also above the threshold of that estimate. -/
 theorem exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_memVMO (hp : 1 < p)
     (hp_top : p ≠ ⊤) {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -259,16 +273,19 @@ theorem exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_memVMO (hp : 1 < 
 
 /-! ### Agreement of solutions across exponents -/
 
-/-- **Solutions of Krylov's shifted equation agree across exponents, above a threshold explicit in
-the VMO modulus.** Let `1 < p, r < ∞` and `0 < λ ≤ Λ`. There are `K > 0` and `δ > 0`, depending
-only on `n`, `p`, `r`, `λ` and `Λ`, with the following property. Let `a` be a coefficient matrix on
-`ℝ^{n+1}` whose operators `a(x)` are locally integrable and uniformly elliptic with constants
-`λ, Λ`, and let `r₀ > 0` be a radius at which the VMO modulus satisfies `η_a(16 r₀) ≤ δ`. Then for
-`μ ≥ K r₀⁻²`, if `u ∈ W^{2,p}(ℝ^{n+1})` and `w ∈ W^{2,r}(ℝ^{n+1})` satisfy
+/-- *Solutions of Krylov's shifted equation agree across exponents, above a threshold explicit in
+the VMO modulus.* Let $`1 < p, r < \infty` and $`0 < \lambda \le \Lambda`. There are $`K > 0` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, {lean}`r`, $`\lambda` and $`\Lambda`, with
+the following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}` whose operators
+$`a(x)` are locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, and let
+$`r_0 > 0` be a radius at which the VMO modulus satisfies $`\eta_a(16 r_0) \le \delta`. Then for
+$`\mu \ge K r_0^{-2}`, if $`u \in W^{2,p}(\mathbb{R}^{n+1})` and $`w \in W^{2,r}(\mathbb{R}^{n+1})`
+satisfy
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` almost everywhere,
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = \sum_{ij} a_{ij} \partial_i \partial_j w - \mu w`
+almost everywhere,
 
-then `u = w` almost everywhere. -/
+then $`u = w` almost everywhere. -/
 theorem exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_le (hp : 1 < p)
     (hp_top : p ≠ ⊤) {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) (lam Lam : ℝ) :
     ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
@@ -317,16 +334,19 @@ theorem exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_l
     (surjective_trace_sub_mul hr hr_top hμ0 hL₀') h₀ (W1p.mem_w1p0Submodule_top hp_top _)
     (W1p.mem_w1p0Submodule_top hr_top _) (ae_restrict_of_ae h)
 
-/-- **Solutions of Krylov's shifted equation agree across exponents.** Let `1 < p, r < ∞`, and let
-`a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, whose
-operators `a(x)` have vanishing mean oscillation. Then there is `λ₀ > 0` such that for `μ ≥ λ₀`,
-if `u ∈ W^{2,p}(ℝ^{n+1})` and `w ∈ W^{2,r}(ℝ^{n+1})` satisfy
+/-- *Solutions of Krylov's shifted equation agree across exponents.* Let $`1 < p, r < \infty`, and
+let {lean}`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean oscillation. Then there is
+$`\lambda_0 > 0` such that for $`\mu \ge \lambda_0`, if $`u \in W^{2,p}(\mathbb{R}^{n+1})` and
+$`w \in W^{2,r}(\mathbb{R}^{n+1})` satisfy
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` almost everywhere,
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = \sum_{ij} a_{ij} \partial_i \partial_j w - \mu w`
+almost everywhere,
 
-then `u = w` almost everywhere. The threshold depends on `a` through the radius below which its
-mean oscillation is small, as
-`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_le` states. -/
+then $`u = w` almost everywhere. The threshold depends on {lean}`a` through the radius below which
+its mean oscillation is small, as
+{name}`TauCeti.PDE.exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_vmoModulus_le`
+states. -/
 theorem exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_memVMO (hp : 1 < p)
     (hp_top : p ≠ ⊤) {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -347,14 +367,16 @@ theorem exists_forall_value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_memVMO (hp :
     (by norm_num : (0 : ℝ) < 16)
   exact ⟨K * (r₀ ^ 2)⁻¹, by positivity, h hvmo.memBMO.locallyIntegrable hell hr₀ hη⟩
 
-/-- **`W^{2,r}` regularity for Krylov's shifted equation, above a threshold explicit in the VMO
-modulus.** Let `1 < p, r < ∞` and `0 < λ ≤ Λ`. There are `K > 0` and `δ > 0`, depending only on
-`n`, `p`, `r`, `λ` and `Λ`, with the following property. Let `a` be a coefficient matrix on
-`ℝ^{n+1}` whose operators `a(x)` are locally integrable and uniformly elliptic with constants
-`λ, Λ`, and let `r₀ > 0` be a radius at which the VMO modulus satisfies `η_a(16 r₀) ≤ δ`. Then for
-`μ ≥ K r₀⁻²`, if `u ∈ W^{2,p}(ℝ^{n+1})` satisfies `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` almost everywhere with
-`f ∈ L^r(ℝ^{n+1})`, then `u ∈ W^{2,r}(ℝ^{n+1})`: some `w ∈ W^{2,r}(ℝ^{n+1})` equals `u` almost
-everywhere. -/
+/-- *$`W^{2,r}` regularity for Krylov's shifted equation, above a threshold explicit in the VMO
+modulus.* Let $`1 < p, r < \infty` and $`0 < \lambda \le \Lambda`. There are $`K > 0` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, {lean}`r`, $`\lambda` and $`\Lambda`, with
+the following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}` whose operators
+$`a(x)` are locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, and let
+$`r_0 > 0` be a radius at which the VMO modulus satisfies $`\eta_a(16 r_0) \le \delta`. Then for
+$`\mu \ge K r_0^{-2}`, if $`u \in W^{2,p}(\mathbb{R}^{n+1})` satisfies
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = f` almost everywhere with
+$`f \in L^r(\mathbb{R}^{n+1})`, then $`u \in W^{2,r}(\mathbb{R}^{n+1})`: some
+$`w \in W^{2,r}(\mathbb{R}^{n+1})` equals $`u` almost everywhere. -/
 theorem exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le (hp : 1 < p)
     (hp_top : p ≠ ⊤) {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) (lam Lam : ℝ) :
     ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
@@ -386,14 +408,16 @@ theorem exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModul
   filter_upwards [hu, hw] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- **`W^{2,r}` regularity for Krylov's shifted equation.** Let `1 < p, r < ∞`, and let `a` be a
-coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, whose operators `a(x)`
-have vanishing mean oscillation. Then there is `λ₀ > 0` such that for `μ ≥ λ₀`, if
-`u ∈ W^{2,p}(ℝ^{n+1})` satisfies `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` almost everywhere with
-`f ∈ L^r(ℝ^{n+1})`, then `u ∈ W^{2,r}(ℝ^{n+1})`: some `w ∈ W^{2,r}(ℝ^{n+1})` equals `u` almost
-everywhere. The threshold depends on `a` through the radius below which its mean oscillation is
-small, as stated by
-`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`. -/
+/-- *$`W^{2,r}` regularity for Krylov's shifted equation.* Let $`1 < p, r < \infty`, and let
+{lean}`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean oscillation. Then there is
+$`\lambda_0 > 0` such that for $`\mu \ge \lambda_0`, if $`u \in W^{2,p}(\mathbb{R}^{n+1})` satisfies
+$`\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u = f` almost everywhere with
+$`f \in L^r(\mathbb{R}^{n+1})`, then $`u \in W^{2,r}(\mathbb{R}^{n+1})`: some
+$`w \in W^{2,r}(\mathbb{R}^{n+1})` equals $`u` almost everywhere. The threshold depends on {lean}`a`
+through the radius below which its mean oscillation is small, as stated by
+{name}`TauCeti.PDE.exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`.
+-/
 theorem exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_memVMO (hp : 1 < p)
     (hp_top : p ≠ ⊤) {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -414,19 +438,22 @@ theorem exists_forall_exists_value_ae_eq_of_sum_mul_inner_sub_mul_eq_of_memVMO (
     (by norm_num : (0 : ℝ) < 16)
   exact ⟨K * (r₀ ^ 2)⁻¹, by positivity, h hvmo.memBMO.locallyIntegrable hell hr₀ hη⟩
 
-/-- **Integrability gain for coefficients of small mean oscillation** (the counterpart of
-Gilbarg–Trudinger, Lemma 9.16, on the whole space). Let `1 < p, r < ∞` and `0 < λ ≤ Λ`. There is
-`δ > 0`, depending only on `n`, `p`, `r`, `λ` and `Λ`, with the following property. Let `a` be a
-coefficient matrix on `ℝ^{n+1}`, neither symmetric nor continuous in general, whose operators
-`a(x)` are locally integrable and uniformly elliptic with constants `λ, Λ`, and whose VMO modulus
-satisfies `η_a(16 r₀) ≤ δ` at some radius `r₀ > 0`. Let `u ∈ W^{2,p}(ℝ^{n+1})` solve
+/-- *Integrability gain for coefficients of small mean oscillation* (the counterpart of
+Gilbarg–Trudinger, Lemma 9.16, on the whole space). Let $`1 < p, r < \infty` and
+$`0 < \lambda \le \Lambda`. There is $`\delta > 0`, depending only on {lean}`n`, {lean}`p`,
+{lean}`r`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a coefficient matrix
+on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, and whose VMO modulus
+satisfies $`\eta_a(16 r_0) \le \delta` at some radius $`r_0 > 0`. Let
+$`u \in W^{2,p}(\mathbb{R}^{n+1})` solve
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere, where `u, f ∈ Lʳ(ℝ^{n+1})`.
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere, where
+$`u, f \in L^r(\mathbb{R}^{n+1})`.
 
-Then `u ∈ W^{2,r}(ℝ^{n+1})`: its value is the value of an element `v` of `W^{2,r}(ℝ^{n+1})`, and
-the weak Hessians of `u` and `v` agree almost everywhere. Coefficients of vanishing mean
-oscillation satisfy the hypothesis at a small enough radius
-(`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`). -/
+Then $`u \in W^{2,r}(\mathbb{R}^{n+1})`: its value is the value of an element $`v` of
+$`W^{2,r}(\mathbb{R}^{n+1})`, and the weak Hessians of $`u` and $`v` agree almost everywhere.
+Coefficients of vanishing mean oscillation satisfy the hypothesis at a small enough radius
+({forward}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`). -/
 theorem exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le (hp : 1 < p) (hp_top : p ≠ ⊤)
     {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) (lam Lam : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧
@@ -466,20 +493,21 @@ theorem exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le (hp : 1 < p)
   rw [← Measure.ae_restrict_coe_opens_top] at hv ⊢
   exact Wkp.iteratedGradient_ae_eq_of_value_ae_eq 1 hv
 
-/-- **Integrability gain for coefficients of vanishing mean oscillation** (the counterpart of
-Gilbarg–Trudinger, Lemma 9.16, on the whole space). Let `1 < p, r < ∞` and let `a` be a
-coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`, neither symmetric nor
-continuous in general, whose operators `a(x)` have vanishing mean oscillation. Let
-`u ∈ W^{2,p}(ℝ^{n+1})` solve
+/-- *Integrability gain for coefficients of vanishing mean oscillation* (the counterpart of
+Gilbarg–Trudinger, Lemma 9.16, on the whole space). Let $`1 < p, r < \infty` and let {lean}`a` be a
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`,
+neither symmetric nor continuous in general, whose operators $`a(x)` have vanishing mean
+oscillation. Let $`u \in W^{2,p}(\mathbb{R}^{n+1})` solve
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere, where `u, f ∈ Lʳ(ℝ^{n+1})`.
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere, where
+$`u, f \in L^r(\mathbb{R}^{n+1})`.
 
-Then `u ∈ W^{2,r}(ℝ^{n+1})`: its value is the value of an element `v` of `W^{2,r}(ℝ^{n+1})`, and
-the weak Hessians of `u` and `v` agree almost everywhere. For coefficients uniformly close to a
-constant elliptic operator this is
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`; for
-coefficients whose mean oscillation is small at one radius it is
-`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le`. -/
+Then $`u \in W^{2,r}(\mathbb{R}^{n+1})`: its value is the value of an element $`v` of
+$`W^{2,r}(\mathbb{R}^{n+1})`, and the weak Hessians of {lean}`u` and $`v` agree almost everywhere.
+For coefficients uniformly close to a constant elliptic operator this is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.IntegrabilityGain")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`;
+for coefficients whose mean oscillation is small at one radius it is
+{name}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_vmoModulus_le`. -/
 theorem exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO (hp : 1 < p) (hp_top : p ≠ ⊤)
     {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 1 < r) (hr_top : r ≠ ⊤) {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

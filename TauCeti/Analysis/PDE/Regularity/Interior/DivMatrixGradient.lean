@@ -14,44 +14,55 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of a matrix field applied to a gradient
 
-For a matrix field `a` and a scalar function `ψ`, `TauCeti.PDE.divMatrixGradient a ψ` is the
-divergence `div(a ∇ψ) = ∑ᵢ ∂ᵢ ⟨eᵢ, a ∇ψ⟩` of the conormal gradient field in the standard
-orthonormal basis. It is both the classical divergence-form elliptic operator and the zeroth-order
-coefficient produced when commuting `-div(a ∇ ·)` past a cutoff `ψ`.
+For a matrix field $`a` and a scalar function $`\psi`, $`\operatorname{divMatrixGradient}(a, \psi)`
+is the divergence
+$`\operatorname{div}(a \nabla\psi) = \sum_i \partial_i \langle e_i, a \nabla\psi \rangle` of the
+conormal gradient field in the standard orthonormal basis. It is both the classical divergence-form
+elliptic operator and the zeroth-order coefficient produced when commuting
+$`-\operatorname{div}(a \nabla \cdot)` past a cutoff $`\psi`.
 
-When the entries of `a` and the derivative of `g` are differentiable at `x`, the product rule gives
+When the entries of $`a` and the derivative of $`g` are differentiable at $`x`, the product rule
+gives
 
-`div(a ∇g)(x) = ∑ᵢⱼ aⁱʲ(x) ∂ᵢ∂ⱼg(x) + ∑ᵢⱼ ∂ᵢaⁱʲ(x) ∂ⱼg(x)`.
+$`\operatorname{div}(a \nabla g)(x) = \sum_{i,j} a^{ij}(x) \partial_i\partial_j g(x) + \sum_{i,j} \partial_i a^{ij}(x) \partial_j g(x)`.
 
-So a nondivergence operator `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼ` with `C¹` coefficients is the divergence-form
-operator `div(a ∇ ·)` minus the first-order term with drift `(∑ᵢ ∂ᵢaⁱʲ)ⱼ`.
+So a nondivergence operator $`\sum_{i,j} a^{ij} \partial_i\partial_j` with $`C^1` coefficients is
+the divergence-form operator $`\operatorname{div}(a \nabla \cdot)` minus the first-order term with
+drift $`(\sum_i \partial_i a^{ij})_j`.
 
-This file also records the basic properties of `divMatrixGradient`: support and local constancy
-vanishing, Lipschitz conormal components for Lipschitz `a`, `Cᵏ` regularity from `Cᵏ⁺¹`
+This file also records the basic properties of
+{forward (full := TauCeti.PDE.divMatrixGradient)}`divMatrixGradient`: support and local constancy
+vanishing, Lipschitz conormal components for Lipschitz $`a`, $`C^k` regularity from $`C^{k+1}`
 coefficients or conormal components, the constant-matrix Hessian contraction, integration by parts
-against smooth compactly supported test functions for `C¹` conormal components, quantitative
+against smooth compactly supported test functions for $`C^1` conormal components, quantitative
 pointwise bounds, and measurability.
 
 ## Main declarations
 
-* `TauCeti.PDE.divMatrixGradient`: the divergence of the conormal gradient.
-* `TauCeti.PDE.divMatrixGradient_eq_sum_fderiv_fderiv_apply_add_sum_fderiv_mul`:
-  the product rule for `div(a ∇g)`.
-* `TauCeti.PDE.exists_lipschitzWith_matrixBilinearForm_gradient`: for a Lipschitz field `a` and
-  smooth compactly supported `ψ`, each conormal component `⟨η, a ∇ψ⟩` is Lipschitz.
-* `TauCeti.PDE.contDiff_divMatrixGradient`: `div(a ∇ψ)` is `Cᵏ` when `a` is `Cᵏ⁺¹` and `ψ` is
-  `Cᵏ⁺²`, with the version `TauCeti.PDE.contDiffOn_divMatrixGradient` on an open set, and
-  `TauCeti.PDE.contDiffOn_divMatrixGradient_of_conormal` when only the conormal components are
-  known to be `Cᵏ⁺¹`.
-* `TauCeti.PDE.divMatrixGradient_eq_sum_fderiv_fderiv_apply`: the classical Hessian contraction
-  for a constant matrix.
-* `TauCeti.PDE.integral_matrixBilinearForm_gradient_eq_neg_integral_divMatrixGradient`:
+* {forward}`TauCeti.PDE.divMatrixGradient`: the divergence of the conormal gradient.
+* {forward}`TauCeti.PDE.divMatrixGradient_eq_sum_fderiv_fderiv_apply_add_sum_fderiv_mul`:
+  the product rule for $`\operatorname{div}(a \nabla g)`.
+* {forward}`TauCeti.PDE.exists_lipschitzWith_matrixBilinearForm_gradient`: for a Lipschitz field
+  $`a` and smooth compactly supported $`\psi`, each conormal component
+  $`\langle\eta, a \nabla\psi\rangle` is Lipschitz.
+* {forward}`TauCeti.PDE.contDiff_divMatrixGradient`: $`\operatorname{div}(a \nabla\psi)` is $`C^k`
+  when $`a` is $`C^{k+1}` and $`\psi` is $`C^{k+2}`, with the version
+  {forward}`TauCeti.PDE.contDiffOn_divMatrixGradient` on an open set, and
+  {forward}`TauCeti.PDE.contDiffOn_divMatrixGradient_of_conormal` when only the conormal components
+  are known to be $`C^{k+1}`.
+* {forward}`TauCeti.PDE.divMatrixGradient_eq_sum_fderiv_fderiv_apply`: the classical Hessian
+  contraction for a constant matrix.
+* {forward}`TauCeti.PDE.integral_matrixBilinearForm_gradient_eq_neg_integral_divMatrixGradient`:
   integration by parts for continuously differentiable conormal components.
-* `TauCeti.PDE.norm_divMatrixGradient_le`: quantitative pointwise bound for `div(a ∇ψ)`.
+* {forward}`TauCeti.PDE.norm_divMatrixGradient_le`: quantitative pointwise bound for
+  $`\operatorname{div}(a \nabla\psi)`.
 -/
 
 public section
@@ -65,17 +76,19 @@ namespace TauCeti.PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The divergence `div(a ∇ψ) = ∑ᵢ ∂ᵢ ⟨eᵢ, a ∇ψ⟩` of the conormal field of `ψ`, computed in the
-standard basis. It is the zeroth-order coefficient that commuting the operator `-div(a ∇ ·)` past
-a cutoff `ψ` produces. For a Lipschitz field `a` and a smooth compactly supported `ψ`, the
-directional derivatives exist almost everywhere and are bounded. -/
+/-- The divergence
+$`\operatorname{div}(a \nabla\psi) = \sum_i \partial_i \langle e_i, a \nabla\psi \rangle` of the
+conormal field of {lean}`ψ`, computed in the standard basis. It is the zeroth-order coefficient that
+commuting the operator $`-\operatorname{div}(a \nabla \cdot)` past a cutoff {lean}`ψ` produces. For
+a Lipschitz field {lean}`a` and a smooth compactly supported {lean}`ψ`, the directional derivatives
+exist almost everywhere and are bounded. -/
 def divMatrixGradient (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (ψ : EuclideanSpace ℝ ι → ℝ)
     (x : EuclideanSpace ℝ ι) : ℝ :=
   ∑ i, lineDeriv ℝ (fun y => matrixBilinearForm (a y) (EuclideanSpace.basisFun ι ℝ i) (∇ ψ y)) x
     (EuclideanSpace.basisFun ι ℝ i)
 
-/-- The defining formula for `divMatrixGradient`: the sum of the directional derivatives of the
-conormal components in the standard basis. -/
+/-- The defining formula for {name}`divMatrixGradient`: the sum of the directional derivatives of
+the conormal components in the standard basis. -/
 theorem divMatrixGradient_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (ψ : EuclideanSpace ℝ ι → ℝ) (x : EuclideanSpace ℝ ι) :
     divMatrixGradient a ψ x =
@@ -83,9 +96,10 @@ theorem divMatrixGradient_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
         (∇ ψ y)) x (EuclideanSpace.basisFun ι ℝ i) := by
   rw [divMatrixGradient]
 
-/-- **The divergence form of a nondivergence operator.** If the entries of `a` are
-differentiable at `x` and the derivative of `g` is differentiable at `x`, then
-`div(a ∇g)(x) = ∑ᵢⱼ aⁱʲ(x) ∂ᵢ∂ⱼg(x) + ∑ᵢⱼ ∂ᵢaⁱʲ(x) ∂ⱼg(x)`. -/
+/-- *The divergence form of a nondivergence operator.* If the entries of {lean}`a` are
+differentiable at {lean}`x` and the derivative of {lean}`g` is differentiable at {lean}`x`, then
+$`\operatorname{div}(a \nabla g)(x) = \sum_{i,j} a^{ij}(x) \partial_i\partial_j g(x) + \sum_{i,j} \partial_i a^{ij}(x) \partial_j g(x)`.
+-/
 theorem divMatrixGradient_eq_sum_fderiv_fderiv_apply_add_sum_fderiv_mul
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {g : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι}
@@ -125,7 +139,7 @@ section Properties
 variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {K : ℝ≥0}
 
-/-- `div(a ∇ψ)` vanishes off the support of `ψ`. -/
+/-- $`\operatorname{div}(a \nabla\psi)` vanishes off the support of {lean}`ψ`. -/
 @[simp] theorem divMatrixGradient_eq_zero_of_notMem_tsupport {ψ : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hx : x ∉ tsupport ψ) :
     divMatrixGradient a ψ x = 0 := by
@@ -134,7 +148,7 @@ variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     lineDeriv_of_notMem_tsupport (fun h => hx (tsupport_matrixBilinearForm_gradient_subset ψ _ h))
       _
 
-/-- `div(a ∇ψ)` vanishes wherever `ψ` is locally constant. -/
+/-- $`\operatorname{div}(a \nabla\psi)` vanishes wherever {lean}`ψ` is locally constant. -/
 theorem divMatrixGradient_eq_zero_of_eventuallyEq_const {ψ : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} {c : ℝ} (hψ : ψ =ᶠ[𝓝 x] fun _ => c) :
     divMatrixGradient a ψ x = 0 := by
@@ -145,8 +159,8 @@ theorem divMatrixGradient_eq_zero_of_eventuallyEq_const {ψ : EuclideanSpace ℝ
   rw [EventuallyEq.lineDeriv_eq (f := fun _ => (0 : ℝ)) (hgrad.mono fun y hy => by simp [hy])]
   simp [lineDeriv]
 
-/-- For a Lipschitz field `a` and a smooth compactly supported `ψ`, every conormal
-component `y ↦ ⟨η, a(y) ∇ψ(y)⟩` is Lipschitz. -/
+/-- For a Lipschitz field {lean}`a` and a smooth compactly supported {lean}`ψ`, every conormal
+component $`y \mapsto \langle\eta, a(y) \nabla\psi(y)\rangle` is Lipschitz. -/
 theorem exists_lipschitzWith_matrixBilinearForm_gradient
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (η : EuclideanSpace ℝ ι) :
@@ -166,8 +180,9 @@ theorem exists_lipschitzWith_matrixBilinearForm_gradient
     (fun _ hx => image_eq_zero_of_notMem_tsupport hx)
   exact ⟨_, holderWith_one.1 hmain⟩
 
-/-- On an open set where the conormal components `⟨eᵢ, a ∇ψ⟩` are differentiable,
-`div(a ∇ψ)` is the sum of their Fréchet derivatives in the coordinate directions. -/
+/-- On an open set where the conormal components $`\langle e_i, a \nabla\psi\rangle` are
+differentiable, $`\operatorname{div}(a \nabla\psi)` is the sum of their Fréchet derivatives in the
+coordinate directions. -/
 theorem divMatrixGradient_eqOn_sum_fderiv {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s)
     {ψ : EuclideanSpace ℝ ι → ℝ}
     (hq : ∀ i, DifferentiableOn ℝ
@@ -179,8 +194,9 @@ theorem divMatrixGradient_eqOn_sum_fderiv {s : Set (EuclideanSpace ℝ ι)} (hs 
     exact Finset.sum_congr rfl fun i _ =>
       ((hq i).differentiableAt (hs.mem_nhds hx)).lineDeriv_eq_fderiv
 
-/-- **`div(a ∇ψ)` is `Cᵏ` where the conormal components are `Cᵏ⁺¹`.** On an open set `s`, if
-each conormal component `⟨eᵢ, a ∇ψ⟩` is `Cᵏ⁺¹` on `s`, then `div(a ∇ψ)` is `Cᵏ` on `s`. -/
+/-- *$`\operatorname{div}(a \nabla\psi)` is $`C^k` where the conormal components are $`C^{k+1}`.* On
+an open set {lean}`s`, if each conormal component $`\langle e_i, a \nabla\psi\rangle` is $`C^{k+1}`
+on {lean}`s`, then $`\operatorname{div}(a \nabla\psi)` is $`C^k` on {lean}`s`. -/
 theorem contDiffOn_divMatrixGradient_of_conormal {k : WithTop ℕ∞}
     {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hq : ∀ i, ContDiffOn ℝ (k + 1)
@@ -189,8 +205,9 @@ theorem contDiffOn_divMatrixGradient_of_conormal {k : WithTop ℕ∞}
   (ContDiffOn.sum fun i _ => ((hq i).fderiv_of_isOpen hs le_rfl).clm_apply contDiffOn_const).congr
     (divMatrixGradient_eqOn_sum_fderiv hs fun i => (hq i).differentiableOn (by simp))
 
-/-- **`div(a ∇ψ)` is `Cᵏ` on an open set for `Cᵏ⁺¹` coefficients.** If the entries of `a` are
-`Cᵏ⁺¹` on an open set `s` and `ψ` is `Cᵏ⁺²` on `s`, then `div(a ∇ψ)` is `Cᵏ` on `s`. -/
+/-- *$`\operatorname{div}(a \nabla\psi)` is $`C^k` on an open set for $`C^{k+1}` coefficients.* If
+the entries of {lean}`a` are $`C^{k+1}` on an open set {lean}`s` and {lean}`ψ` is $`C^{k+2}` on
+{lean}`s`, then $`\operatorname{div}(a \nabla\psi)` is $`C^k` on {lean}`s`. -/
 theorem contDiffOn_divMatrixGradient {k : WithTop ℕ∞} {s : Set (EuclideanSpace ℝ ι)}
     (hs : IsOpen s) (ha : ∀ i j, ContDiffOn ℝ (k + 1) (fun x => a x i j) s)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiffOn ℝ (k + 2) ψ s) :
@@ -199,8 +216,9 @@ theorem contDiffOn_divMatrixGradient {k : WithTop ℕ∞} {s : Set (EuclideanSpa
     contDiffOn_matrixBilinearForm_apply ha contDiffOn_const
       (hψ.gradient_of_isOpen hs (by rw [add_assoc, one_add_one_eq_two]))
 
-/-- **`div(a ∇ψ)` is `Cᵏ` for `Cᵏ⁺¹` coefficients.** If the entries of `a` are `Cᵏ⁺¹` and `ψ` is
-`Cᵏ⁺²`, then `div(a ∇ψ)` is `Cᵏ`. -/
+/-- *$`\operatorname{div}(a \nabla\psi)` is $`C^k` for $`C^{k+1}` coefficients.* If the entries of
+{lean}`a` are $`C^{k+1}` and {lean}`ψ` is $`C^{k+2}`, then $`\operatorname{div}(a \nabla\psi)` is
+$`C^k`. -/
 theorem contDiff_divMatrixGradient {k : WithTop ℕ∞}
     (ha : ∀ i j, ContDiff ℝ (k + 1) fun x => a x i j) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ (k + 2) ψ) :
@@ -212,7 +230,7 @@ section ClassicalOperator
 
 variable {A : Matrix ι ι ℝ} {g : EuclideanSpace ℝ ι → ℝ}
 
-/-- For a `C²` function, the divergence of its constant-matrix conormal gradient is the
+/-- For a $`C^2` function, the divergence of its constant-matrix conormal gradient is the
 contraction of the matrix against the classical Hessian. -/
 theorem divMatrixGradient_eq_sum_fderiv_fderiv_apply
     (hg : ContDiffOn ℝ 2 g Omega) {x : EuclideanSpace ℝ ι} (hx : x ∈ Omega) :
@@ -226,14 +244,14 @@ theorem divMatrixGradient_eq_sum_fderiv_fderiv_apply
     (a := fun _ ↦ A) (fun _ _ ↦ differentiableAt_const _) hd]
   simp [fderiv_clm_apply hd (differentiableAt_const _)]
 
-/-- The constant-coefficient operator applied to a `C²` function is continuous inside the
+/-- The constant-coefficient operator applied to a $`C^2` function is continuous inside the
 domain. -/
 theorem continuousOn_divMatrixGradient (hg : ContDiffOn ℝ 2 g Omega) :
     ContinuousOn (divMatrixGradient (fun _ => A) g) Omega :=
   (contDiffOn_divMatrixGradient (a := fun _ => A) (k := 0) Omega.isOpen
     (fun _ _ => contDiffOn_const) (by simpa using hg)).continuousOn
 
-/-- `div(A ∇ψ)` is continuous for smooth `ψ`. -/
+/-- $`\operatorname{div}(A \nabla\psi)` is continuous for smooth {lean}`ψ`. -/
 theorem continuous_divMatrixGradient {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) : Continuous (divMatrixGradient (fun _ => A) ψ) :=
   (contDiff_divMatrixGradient (a := fun _ => A) (k := 0) (fun _ _ => contDiff_const)
@@ -282,7 +300,8 @@ theorem integral_matrixBilinearForm_gradient_eq_neg_integral_divMatrixGradient
 
 end ClassicalOperator
 
-/-- `div(a ∇ψ)` is bounded, for a Lipschitz field `a` and a smooth compactly supported `ψ`. -/
+/-- $`\operatorname{div}(a \nabla\psi)` is bounded, for a Lipschitz field {lean}`a` and a smooth
+compactly supported {lean}`ψ`. -/
 theorem exists_norm_divMatrixGradient_le
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
@@ -294,9 +313,10 @@ theorem exists_norm_divMatrixGradient_le
   exact (norm_sum_le _ _).trans
     (Finset.sum_le_sum fun i _ => norm_lineDeriv_le_of_lipschitz ℝ (hL i))
 
-/-- **A bound for `div(a ∇ψ)`.** If `‖a(x)‖ ≤ M` and `x ↦ a(x)` is `K`-Lipschitz, both in the
-operator norm of the bilinear forms, and the gradient of `ψ` is bounded by `N` and `L`-Lipschitz,
-then `|div(a ∇ψ)| ≤ n (K N + M L)` everywhere, where `n` is the dimension. -/
+/-- *A bound for $`\operatorname{div}(a \nabla\psi)`.* If $`\|a(x)\| \le M` and $`x \mapsto a(x)` is
+{lean}`K`-Lipschitz, both in the operator norm of the bilinear forms, and the gradient of {lean}`ψ`
+is bounded by {lean}`N` and {lean}`L`-Lipschitz, then
+$`|\operatorname{div}(a \nabla\psi)| \le n (K N + M L)` everywhere, where $`n` is the dimension. -/
 theorem norm_divMatrixGradient_le {M N L : ℝ} (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hN : ∀ x, ‖∇ ψ x‖ ≤ N) (hL : ∀ x y, ‖∇ ψ x - ∇ ψ y‖ ≤ L * ‖x - y‖)
@@ -340,7 +360,8 @@ theorem norm_divMatrixGradient_le {M N L : ℝ} (hM : ∀ x, ‖matrixBilinearFo
   calc _ ≤ K * ‖y - x‖ * N + M * (L * ‖y - x‖) := (norm_add_le _ _).trans (add_le_add h1 h2)
     _ = (K * N + M * L) * ‖y - x‖ := by ring
 
-/-- `div(a ∇ψ)` is measurable, for a continuous field `a` and a smooth `ψ`. -/
+/-- $`\operatorname{div}(a \nabla\psi)` is measurable, for a continuous field {lean}`a` and a smooth
+{lean}`ψ`. -/
 theorem measurable_divMatrixGradient (ha : Continuous fun x => matrixBilinearForm (a x))
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) :
     Measurable (divMatrixGradient a ψ) := by

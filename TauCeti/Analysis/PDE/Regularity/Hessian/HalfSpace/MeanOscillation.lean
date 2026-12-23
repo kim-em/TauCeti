@@ -21,103 +21,114 @@ import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the Hessian at a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `z` lie on its boundary
-hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `u ∈ W^{2,2}(H)` have zero boundary values, in the
-sense that its first-order part lies in `H¹₀(H)`, and solve the non-divergence-form equation
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, let $`z` lie on its boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let
+$`u \in W^{2,2}(H)` have zero boundary values, in the sense that its first-order part lies in
+$`H^1_0(H)`, and solve the non-divergence-form equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`,
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`B_r^+`,
 
-with a measurable coefficient matrix `a`, neither continuous nor symmetric in general. Fix a
-constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, write `θ(x) = ‖a(x) - A‖`
-in the operator norm of the attached bilinear forms `TauCeti.PDE.matrixBilinearForm`, and assume
-`θ ≤ K` on `B_r⁺` for a constant `K`. This file proves the boundary counterparts of the mean
-oscillation estimates for the Hessian on balls (in the `TauCeti.PDE` namespace,
-`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`
-in the interior) for the columns `D²u τ` of the weak Hessian in the tangential directions,
-`⟪τ, ν⟫ = 0`. There is `C`, depending only on `n`, `λ` and `Λ`, such that for `0 < ρ ≤ r` and every
-real `t`
+with a measurable coefficient matrix $`a`, neither continuous nor symmetric in general. Fix a
+constant matrix $`A`, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, write
+$`\theta(x) = \|a(x) - A\|` in the operator norm of the attached bilinear forms
+{name}`TauCeti.PDE.matrixBilinearForm`, and assume $`\theta \le K` on $`B_r^+` for a constant $`K`.
+This file proves the boundary counterparts of the mean oscillation estimates for the Hessian on
+balls (in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le)}`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`
+in the interior) for the columns $`D^2u \tau` of the weak Hessian in the tangential directions,
+$`\langle \tau, \nu\rangle = 0`. There is $`C`, depending only on $`n`, $`\lambda` and $`\Lambda`,
+such that for $`0 < \rho \le r` and every real $`t`
 
-`∫_{B_ρ⁺} ‖D²u τ - p_ρ‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖D²u τ - t ν‖²`
-`  + C ‖τ‖² (∫_{B_r⁺} f² + ∫_{B_r⁺} θ² ‖D²u‖²)`,
+$`\int_{B_\rho^+} \|D^2u\,\tau - p_\rho\|^2 \le C (\rho / r)^{n+3} \int_{B_r^+} \|D^2u\,\tau - t\nu\|^2`
+$`{} + C \|\tau\|^2 \left(\int_{B_r^+} f^2 + \int_{B_r^+} \theta^2 \|D^2u\|^2\right)`,
 
-where `p_ρ` is the multiple of `ν` closest to `D²u τ` in `L²(B_ρ⁺)`. This is
-`exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le_add`,
-whose case `a = A`, `K = 0` covers constant coefficients.
-If moreover `D²u ∈ L^{2q}(B_r⁺)` for Hölder conjugate exponents `q, q'`, the
-coefficient term becomes a mean deviation of `a`, and the estimate takes the scale-invariant form
+where $`p_{\rho}` is the multiple of $`\nu` closest to $`D^2u \tau` in $`L^2(B_{\rho}^+)`. This is
+{forward (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le_add)}`exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le_add`,
+whose case $`a = A`, $`K = 0` covers constant coefficients. If moreover $`D^2u \in L^{2q}(B_r^+)`
+for Hölder conjugate exponents $`q, q'`, the coefficient term becomes a mean deviation of $`a`, and
+the estimate takes the scale-invariant form
 
-`⨍_{B_ρ⁺} ‖D²u τ - p_ρ‖² ≤ C (ρ / r)² ⨍_{B_r⁺} ‖D²u τ - t ν‖²`
-`  + C ‖τ‖² (r / ρ)^(n + 1) (⨍_{B_r⁺} f² + E)`
+$`\frac{1}{|B_\rho^+|}\int_{B_\rho^+} \|D^2u\,\tau - p_\rho\|^2 \le C (\rho / r)^2 \frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\,\tau - t\nu\|^2`
+$`{} + C \|\tau\|^2 (r / \rho)^{n+1} \left(\frac{1}{|B_r^+|}\int_{B_r^+} f^2 + E\right)`
 
-with `E = (K^(2q' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖D²u‖^(2q))^(1/q)`
-(`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le`).
-The frozen matrix `A` is arbitrary: nothing requires the coefficients near the boundary to be
-close to a matrix invariant under the reflection in the hyperplane, which coefficients of vanishing
-mean oscillation need not be.
+with
+$`E = \left(K^{2q' - 1} \frac{1}{|B_r^+|}\int_{B_r^+} \theta\right)^{1/q'} \left(\frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^{2q}\right)^{1/q}`
+({forward (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le`).
+The frozen matrix $`A` is arbitrary: nothing requires the coefficients near the boundary to be close
+to a matrix invariant under the reflection in the hyperplane, which coefficients of vanishing mean
+oscillation need not be.
 
-A variant holds in `L^γ` for `1 < γ ≤ p`, with no square integrability of `D²u`: for
-`u ∈ W^{2,p}(H)`, `p ≤ ∞`, with first-order part in `W^{1,p}_0(H)`, and `D²u ∈ L^{γq}(B_r⁺)`,
-some real `t` has
+A variant holds in $`L^{\gamma}` for $`1 < \gamma \le p`, with no square integrability of $`D^2u`:
+for $`u \in W^{2,p}(H)`, $`p \le \infty`, with first-order part in $`W^{1,p}_0(H)`, and
+$`D^2u \in L^{\gamma q}(B_r^+)`, some real $`t` has
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤ C (ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ`
-`  + C ‖τ‖^γ (r / ρ)^(n + 1) (⨍_{B_r⁺} |f|^γ + E)`
+$`\frac{1}{|B_\rho^+|}\int_{B_\rho^+} \|D^2u\,\tau - t\nu\|^\gamma \le C (\rho / r)^\gamma \|\tau\|^\gamma \frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^\gamma`
+$`{} + C \|\tau\|^\gamma (r / \rho)^{n+1} \left(\frac{1}{|B_r^+|}\int_{B_r^+} |f|^\gamma + E\right)`
 
-with `E = (K^(γq' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖D²u‖^(γq))^(1/q)` and `C` depending only on
-`n`, `γ`, `λ` and `Λ`
-(`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_holderConjugate`).
+with
+$`E = \left(K^{\gamma q' - 1} \frac{1}{|B_r^+|}\int_{B_r^+} \theta\right)^{1/q'} \left(\frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^{\gamma q}\right)^{1/q}`
+and $`C` depending only on $`n`, $`\gamma`, $`\lambda` and $`\Lambda`
+({forward (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_holderConjugate)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_holderConjugate`).
 It freezes the coefficients in the constant-coefficient estimate with a right-hand side (in the
-`TauCeti.PDE` namespace,
-`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`)
+TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`)
 and bounds the frozen right-hand side by Hölder's inequality
-(`TauCeti.PDE.setAverage_norm_contraction_rpow_le`).
+({name}`TauCeti.PDE.setAverage_norm_contraction_rpow_le`).
 
-These are the estimates on half-balls that Krylov's sharp function method needs for the `W^{2,p}`
+These are the estimates on half-balls that Krylov's sharp function method needs for the $`W^{2,p}`
 estimate up to a flat boundary; their right-hand sides have the form of its boundary hypothesis
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`), which bounds
-the whole field. Only the tangential columns are compared with constants: their
-entries are all the second derivatives but `∂_ν∂_ν u`, which the equation expresses pointwise
-through them and `f` when `a` is uniformly elliptic.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.SharpFunctionMethod")}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`),
+which bounds the whole field. Only the tangential columns are compared with constants: their entries
+are all the second derivatives but $`\partial_\nu \partial_\nu u`, which the equation expresses
+pointwise through them and $`f` when $`a` is uniformly elliptic.
 
 Recovering that entry gives the estimate for the whole Hessian,
-`exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add`: there is
-`C = C(n, λ, Λ)` such that for `0 < ρ ≤ r`
+{forward (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add)}`exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add`:
+there is $`C = C(n, \lambda, \Lambda)` such that for $`0 < \rho \le r`
 
-`∫_{B_ρ⁺} ‖D²u - (D²u)_{B_ρ⁺}‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖D²u‖²`
-`  + C (∫_{B_r⁺} f² + ∫_{B_r⁺} θ² ‖D²u‖²)`.
+$`\int_{B_\rho^+} \|D^2u - (D^2u)_{B_\rho^+}\|^2 \le C (\rho / r)^{n+3} \int_{B_r^+} \|D^2u\|^2`
+$`{} + C \left(\int_{B_r^+} f^2 + \int_{B_r^+} \theta^2 \|D^2u\|^2\right)`.
 
 ## The argument
 
-The tangential derivative `d = ∂_τ u` lies in `H¹₀(H)`, because the translations along `τ` preserve
-`H` (`TauCeti.Wkp.exists_hasWeakLineDerivOn_value_of_firstOrder_mem_w1p0Submodule`), and its
-gradient is the column `D²u τ`. Differentiating the frozen equation shows that `d` solves the
-divergence-form equation `-div(A ∇d) = -div(g τ)` weakly in `H`, with `g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`
-(`TauCeti.PDE.gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn`).
-Extended by zero, `d` vanishes off `H`, so Krylov's mean oscillation estimate for the gradient at a
-flat boundary
-(`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add`)
-applies to it with the constant coefficient `A` and the datum `g τ`. Finally
-`g = f + ∑ᵢⱼ (A - a)ᵢⱼ ∂ᵢ∂ⱼu` on `B_r⁺`, which gives
-`∫_{B_r⁺} g² ≤ 2 (∫_{B_r⁺} f² + (n + 1)² ∫_{B_r⁺} θ² ‖D²u‖²)`
-(`TauCeti.PDE.setIntegral_contraction_sq_le`).
+The tangential derivative $`d = \partial_\tau u` lies in $`H^1_0(H)`, because the translations along
+$`\tau` preserve $`H`
+({name}`TauCeti.Wkp.exists_hasWeakLineDerivOn_value_of_firstOrder_mem_w1p0Submodule`), and its
+gradient is the column $`D^2u \tau`. Differentiating the frozen equation shows that $`d` solves the
+divergence-form equation $`-\operatorname{div}(A \nabla d) = -\operatorname{div}(g(\tau))` weakly in
+$`H`, with $`g = \sum_{ij} A_{ij} \partial_i \partial_j u`
+({name}`TauCeti.PDE.gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn`).
+Extended by zero, $`d` vanishes off $`H`, so Krylov's mean oscillation estimate for the gradient at
+a flat boundary
+({name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add`)
+applies to it with the constant coefficient $`A` and the datum $`g \tau`. Finally
+$`g = f + \sum_{ij} (A - a)_{ij} \partial_i \partial_j u` on $`B_r^+`, which gives
+$`\int_{B_r^+} g^2 \le 2 \left(\int_{B_r^+} f^2 + (n + 1)^2 \int_{B_r^+} \theta^2 \|D^2u\|^2\right)`
+({name}`TauCeti.PDE.setIntegral_contraction_sq_le`).
 
-For the whole Hessian, let `w = ν / ‖ν‖` and `τⱼ = eⱼ - ⟪eⱼ, w⟫ w`. A symmetric endomorphism `S`
-is controlled by the `S τⱼ` up to its component `⟪S w, w⟫`, and since `⟪A w, w⟫ ≥ λ` that
-component is recovered from the contraction `∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫`
-(`TauCeti.PDE.norm_sq_le_sum_norm_apply_sq_add_contraction_sq`). Applied to
-`S = D²u - (D²u)_{B_ρ⁺}`, the contraction is `g - g_{B_ρ⁺}`, whose `L²` norm is bounded by that of
-`g` (`TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset`).
+For the whole Hessian, let $`w = \nu / \|\nu\|` and $`\tau_j = e_j - \langle e_j, w\rangle w`. A
+symmetric endomorphism $`S` is controlled by the $`S \tau_j` up to its component
+$`\langle S w, w\rangle`, and since $`\langle A w, w\rangle \ge \lambda` that component is recovered
+from the contraction $`\sum_{ij} A_{ij} \langle S e_i, e_j\rangle`
+({name}`TauCeti.PDE.norm_sq_le_sum_norm_apply_sq_add_contraction_sq`). Applied to
+$`S = D^2u - (D^2u)_{B_{\rho}^+}`, the contraction is $`g - g_{B_{\rho}^+}`, whose $`L^2` norm is
+bounded by that of $`g`
+({name}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_setIntegral_norm_sq_of_subset`).
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475 (mean oscillation estimates for equations with
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475 (mean oscillation estimates for equations with
   coefficients of vanishing mean oscillation).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (mean oscillation estimates for the second derivatives, and
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (mean oscillation estimates for the second derivatives, and
   estimates near a flat boundary through the tangential derivatives).
 -/
 
@@ -136,9 +147,11 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The tangential derivative `∂_τ u` of `u ∈ W^{2,2}(H)` with zero boundary values, extended by
-zero to the whole space: it vanishes off `H`, its gradient is `D²u τ` on `H`, and it solves
-`-div(A ∇(∂_τ u)) = -div(g τ)` weakly in `H` for every constant `A`, with `g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`. -/
+/-- The tangential derivative $`\partial_\tau u` of $`u \in W^{2,2}(H)` with zero boundary values,
+extended by zero to the whole space: it vanishes off {lean}`H`, its gradient is $`D^2u \tau` on
+{lean}`H`, and it solves
+$`-\operatorname{div}(A \nabla(\partial_\tau u)) = -\operatorname{div}(g \tau)` weakly in {lean}`H`
+for every constant $`A`, with $`g = \sum_{ij} A_{ij} \partial_i \partial_j u`. -/
 private theorem exists_extension_tangential_derivative {H : Opens E} {ν τ : E} {c₀ : ℝ}
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hτ : ⟪τ, ν⟫_ℝ = 0) {u : Wkp volume H 2 2}
     (hu0 : Wkp.firstOrder 1 u ∈ w1p0Submodule volume H 2) :
@@ -176,19 +189,22 @@ private theorem exists_extension_tangential_derivative {H : Opens E} {ν τ : E}
       exact heqn A φ
     exact key _ (top_inf_eq H) inf_le_left
 
-/-- **Mean oscillation of the tangential columns of the Hessian at a flat boundary, constant
-coefficients.** Let `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the
-following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary
-hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with
-constants `λ`, `Λ`, and let `u ∈ W^{2,2}(H)`, with first-order part in `H¹₀(H)`, solve
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`. Then for every tangential direction `τ`,
-`⟪τ, ν⟫ = 0`, every `0 < ρ ≤ r` and every real `t`,
+/-- *Mean oscillation of the tangential columns of the Hessian at a flat boundary, constant
+coefficients.* Let $`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and
+$`\Lambda`, with the following property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with
+$`\nu \ne 0`, let $`z` lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A`
+be a constant matrix, uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let
+$`u \in W^{2,2}(H)`, with first-order part in $`H^1_0(H)`, solve
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = f` almost everywhere on $`B_r^+`. Then for every
+tangential direction $`\tau`, $`\langle \tau, \nu\rangle = 0`, every $`0 < \rho \le r` and every
+real $`t`,
 
-`∫_{B_ρ⁺} ‖D²u τ - p_ρ‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖D²u τ - t ν‖² + C ‖τ‖² ∫_{B_r⁺} f²`,
+$`\int_{B_\rho^+} \|D^2u\,\tau - p_\rho\|^2 \le C (\rho / r)^{n+3} \int_{B_r^+} \|D^2u\,\tau - t\nu\|^2 + C \|\tau\|^2 \int_{B_r^+} f^2`,
 
-where `p_ρ = (⟪(D²u τ)_{B_ρ⁺}, ν⟫ / ‖ν‖²) ν` is the multiple of `ν` closest to `D²u τ` in
-`L²(B_ρ⁺)`. Here `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, and
-`∂ᵢ∂ⱼu = ⟪D²u eᵢ, eⱼ⟫`. -/
+where $`p_\rho = \left(\langle (D^2u\,\tau)_{B_\rho^+}, \nu\rangle / \|\nu\|^2\right) \nu` is the
+multiple of $`\nu` closest to $`D^2u \tau` in $`L^2(B_{\rho}^+)`. Here $`D^2u` is the weak Hessian
+{name}`TauCeti.Wkp.iteratedGradient` of order $`1` of $`u`, and
+$`\partial_i \partial_j u = \langle D^2u\, e_i, e_j\rangle`. -/
 private theorem
     exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_sq_le_add_of_sum_mul_inner_eq
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -241,20 +257,22 @@ private theorem
     integral_congr_ae ((hWt r).mono fun x hx => by rw [hx]), hgf] at key
   simpa [hθ0, mul_assoc] using key
 
-/-- **Mean oscillation of the tangential columns of the Hessian at a flat boundary.** Let
-`0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the following property. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary hyperplane, and write
-`B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with constants `λ`, `Λ`, and
-let `a` be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm of the
-attached bilinear forms. Let `u ∈ W^{2,2}(H)`, with first-order part in `H¹₀(H)`, solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`. Then for every tangential direction `τ`,
-`⟪τ, ν⟫ = 0`, every `0 < ρ ≤ r` and every real `t`,
+/-- *Mean oscillation of the tangential columns of the Hessian at a flat boundary.* Let
+$`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`z`
+lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A` be a constant matrix,
+uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a` be measurable on $`B_r^+`
+with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached bilinear forms.
+Let $`u \in W^{2,2}(H)`, with first-order part in $`H^1_0(H)`, solve
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`B_r^+`. Then for every
+tangential direction $`\tau`, $`\langle \tau, \nu\rangle = 0`, every $`0 < \rho \le r` and every
+real $`t`,
 
-`∫_{B_ρ⁺} ‖D²u τ - p_ρ‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖D²u τ - t ν‖²`
-`  + C ‖τ‖² (∫_{B_r⁺} f² + ∫_{B_r⁺} θ² ‖D²u‖²)`,
+$`\int_{B_\rho^+} \|D^2u\,\tau - p_\rho\|^2 \le C (\rho / r)^{n+3} \int_{B_r^+} \|D^2u\,\tau - t\nu\|^2`
+$`{} + C \|\tau\|^2 \left(\int_{B_r^+} f^2 + \int_{B_r^+} \theta^2 \|D^2u\|^2\right)`,
 
-where `p_ρ` is the multiple of `ν` closest to `D²u τ` in `L²(B_ρ⁺)`. Neither continuity nor
-symmetry of `a` is assumed. -/
+where $`p_{\rho}` is the multiple of $`\nu` closest to $`D^2u \tau` in $`L^2(B_{\rho}^+)`. Neither
+continuity nor symmetry of $`a` is assumed. -/
 theorem
   exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le_add
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -305,22 +323,26 @@ theorem
     _ ≤ _ := by
         nlinarith [mul_nonneg hP (sub_nonneg.2 hm), mul_nonneg (mul_nonneg hQ hF) (sub_nonneg.2 hm)]
 
-/-- **Mean oscillation of the tangential columns of the Hessian at a flat boundary, averaged
-form.** Let `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the following
-property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary hyperplane, and
-write `B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with constants `λ`,
-`Λ`, and let `a` be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm
-of the attached bilinear forms. Let `u ∈ W^{2,2}(H)`, with first-order part in `H¹₀(H)`, solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`, and let `D²u ∈ L^{2q}(B_r⁺)` for a pair of Hölder
-conjugate exponents `q, q'`. Then for every tangential direction `τ`, `⟪τ, ν⟫ = 0`, every
-`0 < ρ ≤ r` and every real `t`,
+/-- *Mean oscillation of the tangential columns of the Hessian at a flat boundary, averaged form.*
+Let $`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and $`\Lambda`, with
+the following property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let
+$`z` lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A` be a constant
+matrix, uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a` be measurable on
+$`B_r^+` with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached bilinear
+forms. Let $`u \in W^{2,2}(H)`, with first-order part in $`H^1_0(H)`, solve
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`B_r^+`, and let
+$`D^2u \in L^{2q}(B_r^+)` for a pair of Hölder conjugate exponents $`q, q'`. Then for every
+tangential direction $`\tau`, $`\langle \tau, \nu\rangle = 0`, every $`0 < \rho \le r` and every
+real $`t`,
 
-`⨍_{B_ρ⁺} ‖D²u τ - p_ρ‖² ≤ C (ρ / r)² ⨍_{B_r⁺} ‖D²u τ - t ν‖²`
-`  + C ‖τ‖² (r / ρ)^(n + 1) (⨍_{B_r⁺} f² + E)`
+$`\frac{1}{|B_\rho^+|}\int_{B_\rho^+} \|D^2u\,\tau - p_\rho\|^2 \le C (\rho / r)^2 \frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\,\tau - t\nu\|^2`
+$`{} + C \|\tau\|^2 (r / \rho)^{n+1} \left(\frac{1}{|B_r^+|}\int_{B_r^+} f^2 + E\right)`
 
-with `E = (K^(2q' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖D²u‖^(2q))^(1/q)`, where `p_ρ` is the
-multiple of `ν` closest to `D²u τ` in `L²(B_ρ⁺)`. Every average is invariant under dilations about
-`z`, and the coefficients enter only through the mean deviation `⨍_{B_r⁺} θ`. -/
+with
+$`E = \left(K^{2q' - 1} \frac{1}{|B_r^+|}\int_{B_r^+} \theta\right)^{1/q'} \left(\frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^{2q}\right)^{1/q}`,
+where $`p_{\rho}` is the multiple of $`\nu` closest to $`D^2u \tau` in $`L^2(B_{\rho}^+)`. Every
+average is invariant under dilations about $`z`, and the coefficients enter only through the mean
+deviation $`\frac{1}{|B_r^+|}\int_{B_r^+} \theta`. -/
 theorem exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le
     {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {H : Opens E} {u : Wkp volume H 2 2}
@@ -375,12 +397,11 @@ theorem exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAv
   rw [inv_div]
   ring
 
-/-- **Mean oscillation of a tangential column of the Hessian about its average.** With the
-notation of
-`exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_sq_le_add_of_sum_mul_inner_eq`, the
-square mean oscillation of the column `D²u τ` on `B_ρ⁺ = B(z, ρ) ∩ H` about its average decays
-like that of a solution of the homogeneous equation, up to the `L²` norm of `g τ`,
-`g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`. No equation for `u` is assumed. -/
+/-- *Mean oscillation of a tangential column of the Hessian about its average.* With the notation of
+{name}`exists_setIntegral_ball_inter_norm_iteratedGradient_apply_sub_sq_le_add_of_sum_mul_inner_eq`,
+the square mean oscillation of the column $`D^2u \tau` on $`B_{\rho}^+ = B(z, \rho) \cap H` about
+its average decays like that of a solution of the homogeneous equation, up to the $`L^2` norm of
+$`g \tau`, $`g = \sum_{ij} A_{ij} \partial_i \partial_j u`. No equation for $`u` is assumed. -/
 private theorem exists_setIntegral_ball_inter_norm_apply_sub_setAverage_sq_le {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ D : ℝ, 0 < D ∧ ∀ {H : Opens E} {u : Wkp volume H 2 2}
@@ -415,11 +436,12 @@ private theorem exists_setIntegral_ball_inter_norm_apply_sub_setAverage_sq_le {l
     ((hTτ.mono_measure (Measure.restrict_mono htH le_rfl)).integrable one_le_two)
     (hTτ.integrableOn_norm_sub_sq_of_subset htH hht _)).trans key
 
-/-- **The Hessian is controlled by its tangential columns and the equation.** Let `w` be a unit
-vector, `τⱼ = eⱼ - ⟪eⱼ, w⟫ w`, and let `A` be a matrix with `λ ≤ ⟪A w, w⟫` and `‖A‖ ≤ Λ`. Almost
-everywhere on a set `t ⊆ Ω` of finite measure, the deviation of the Hessian of `u ∈ W^{2,2}(Ω)` from
-its average over `t` is controlled by the deviations of its columns `D²u τⱼ` and of
-`g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` from their averages. -/
+/-- *The Hessian is controlled by its tangential columns and the equation.* Let {lean}`w` be a unit
+vector, $`\tau_j = e_j - \langle e_j, w\rangle w`, and let {lean}`A` be a matrix with
+$`\lambda \le \langle A w, w\rangle` and $`\|A\| \le \Lambda`. Almost everywhere on a set
+$`t \subseteq \Omega` of finite measure, the deviation of the Hessian of $`u \in W^{2,2}(\Omega)`
+from its average over {lean}`t` is controlled by the deviations of its columns $`D^2u \tau_j` and of
+$`g = \sum_{ij} A_{ij} \partial_i \partial_j u` from their averages. -/
 private theorem ae_norm_iteratedGradient_sub_setAverage_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -450,9 +472,10 @@ private theorem ae_norm_iteratedGradient_sub_setAverage_sq_le
   simpa only [sub_apply, ContinuousLinearMap.average_apply hT, Nat.cast_add, Nat.cast_one]
     using key
 
-/-- **The integrated pointwise bound.** With `w`, `A` and `t` as in
-`ae_norm_iteratedGradient_sub_setAverage_sq_le`, the square mean oscillation of the Hessian over
-`t` is controlled by those of its columns `D²u τⱼ` and of `g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`. -/
+/-- *The integrated pointwise bound.* With {lean}`w`, {lean}`A` and {lean}`t` as in
+{name}`ae_norm_iteratedGradient_sub_setAverage_sq_le`, the square mean oscillation of the Hessian
+over {lean}`t` is controlled by those of its columns $`D^2u \tau_j` and of
+$`g = \sum_{ij} A_{ij} \partial_i \partial_j u`. -/
 private theorem setIntegral_norm_iteratedGradient_sub_setAverage_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -490,8 +513,8 @@ private theorem setIntegral_norm_iteratedGradient_sub_setAverage_sq_le
       ((hgsq _).const_mul _), integral_const_mul, integral_const_mul,
     integral_finsetSum _ fun j _ => (hTτ _).integrableOn_norm_sub_sq_of_subset htΩ htf _]
 
-/-- A column `D²u τ` with `‖τ‖ ≤ 2` has at most four times the `L²` mass of `D²u` on a set
-`s ⊆ Ω` of finite measure. -/
+/-- A column $`D^2u \tau` with $`\|\tau\| \le 2` has at most four times the $`L^2` mass of $`D^2u`
+on a set $`s \subseteq \Omega` of finite measure. -/
 private theorem setIntegral_norm_iteratedGradient_apply_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -512,7 +535,7 @@ private theorem setIntegral_norm_iteratedGradient_apply_sq_le
   nlinarith [norm_nonneg (Wkp.iteratedGradient 1 u x τ)]
 
 /-- The arithmetic that collects the constants in
-`exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add`. -/
+{forward}`exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add`. -/
 private theorem final_bound {C₁ D lam q I F Θ G Gt X Ψ : ℝ} (hC₁0 : 0 ≤ C₁) (hD : 0 ≤ D)
     (hq : 0 ≤ q) (hI : 0 ≤ I) (hF : 0 ≤ F) (hΘ : 0 ≤ Θ)
     (hX : X ≤ C₁ * Ψ + 2 / lam ^ 2 * Gt) (hsum : Ψ ≤ (n + 1) * (D * q * (4 * I) + D * (4 * G)))
@@ -543,20 +566,22 @@ private theorem final_bound {C₁ D lam q I F Θ G Gt X Ψ : ℝ} (hC₁0 : 0 �
         rw [← mul_assoc _ q I]
         exact add_le_add le_rfl (mul_le_mul_of_nonneg_right (by linarith) (add_nonneg hF hΘ))
 
-/-- **Mean oscillation of the Hessian at a flat boundary.** Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `z` lie on its boundary hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let
-`u ∈ W^{2,2}(H)` have zero boundary values, with first-order part in `H¹₀(H)`, and solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`. Let `A` be a constant matrix, uniformly elliptic
-with constants `0 < λ ≤ Λ`, and suppose that `a` is measurable on `B_r⁺` and that
-`θ(x) = ‖a(x) - A‖`, in the operator norm of the attached bilinear forms, is bounded there. Then
-there is `C`, depending only on `n`, `λ` and `Λ`, such that for `0 < ρ ≤ r`
+/-- *Mean oscillation of the Hessian at a flat boundary.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in W^{2,2}(H)` have zero boundary values,
+with first-order part in $`H^1_0(H)`, and solve $`\sum_{ij} a_{ij} \partial_i \partial_j u = f`
+almost everywhere on $`B_r^+`. Let $`A` be a constant matrix, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, and suppose that $`a` is measurable on $`B_r^+` and that
+$`\theta(x) = \|a(x) - A\|`, in the operator norm of the attached bilinear forms, is bounded there.
+Then there is $`C`, depending only on {lean}`n`, $`\lambda` and $`\Lambda`, such that for
+$`0 < \rho \le r`
 
-`∫_{B_ρ⁺} ‖D²u - (D²u)_{B_ρ⁺}‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖D²u‖²`
-`  + C (∫_{B_r⁺} f² + ∫_{B_r⁺} θ² ‖D²u‖²)`.
+$`\int_{B_\rho^+} \|D^2u - (D^2u)_{B_\rho^+}\|^2 \le C (\rho / r)^{n+3} \int_{B_r^+} \|D^2u\|^2`
+$`{} + C \left(\int_{B_r^+} f^2 + \int_{B_r^+} \theta^2 \|D^2u\|^2\right)`.
 
-Neither continuity nor symmetry of `a` is assumed. This is the boundary counterpart of the
-interior estimate
-`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`.
+Neither continuity nor symmetry of $`a` is assumed. This is the boundary counterpart of the interior
+estimate
+{name}`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`.
 -/
 theorem exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le_add
     {lam Lam : ℝ} (hlam : 0 < lam) :
@@ -634,31 +659,37 @@ theorem exists_setIntegral_ball_inter_norm_iteratedGradient_sub_setAverage_sq_le
   refine final_bound hC₁0 hD.le hq ?_ ?_ ?_ hint' hsum hGt hG <;>
     exact setIntegral_nonneg hsm fun _ _ => by positivity
 
-/-! ### The estimate in `L^γ` -/
+/-! ### The estimate in $`L^{\gamma}` -/
 
-/-- **The mean oscillation estimate in `L^γ` of the Hessian at a flat boundary, for variable
-coefficients.** Let `1 < γ`. There is `C > 0`, depending only on the dimension
-`n + 1`, `γ`, `λ` and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`,
-let `z` lie on its boundary hyperplane, write `B_t⁺ = B(z, t) ∩ H`, and let `τ` be tangential,
-`⟪τ, ν⟫ = 0`. Let `A` be a constant matrix, uniformly elliptic with constants `λ, Λ`, and let `a`
-be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm of the attached
-bilinear forms; neither `a` nor `A` need be symmetric. Let `u ∈ W^{2,p}(H)`, `γ ≤ p ≤ ∞`, with
-first-order part in `W^{1,p}_0(H)`, solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_r⁺`, with
-`f ∈ L^γ(B_r⁺)` and `D²u ∈ L^{γq}(B_r⁺)` for Hölder conjugate exponents `q, q'`. Then for
-`0 < ρ ≤ r` there is a real `t` with
+/-- *The mean oscillation estimate in $`L^{\gamma}` of the Hessian at a flat boundary, for variable
+coefficients.* Let $`1 < \gamma`. There is $`C > 0`, depending only on the dimension $`n + 1`,
+{lean}`γ`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, write $`B_t^+ = B(z, t) \cap H`, and let $`\tau` be tangential,
+$`\langle \tau, \nu\rangle = 0`. Let $`A` be a constant matrix, uniformly elliptic with constants
+$`\lambda, \Lambda`, and let $`a` be measurable on $`B_r^+` with $`\theta(x) = \|a(x) - A\| \le K`
+there, in the operator norm of the attached bilinear forms; neither $`a` nor $`A` need be symmetric.
+Let $`u \in W^{2,p}(H)`, $`\gamma \le p \le \infty`, with first-order part in $`W^{1,p}_0(H)`, solve
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`B_r^+`, with
+$`f \in L^{\gamma}(B_r^+)` and $`D^2u \in L^{\gamma q}(B_r^+)` for Hölder conjugate exponents
+$`q, q'`. Then for $`0 < \rho \le r` there is a real $`t` with
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤ C (ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ`
-`  + C ‖τ‖^γ (r / ρ)^(n + 1) (⨍_{B_r⁺} |f|^γ + E)`
+$`\frac{1}{|B_\rho^+|}\int_{B_\rho^+} \|D^2u\,\tau - t\nu\|^\gamma \le C (\rho / r)^\gamma \|\tau\|^\gamma \frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^\gamma`
+$`{} + C \|\tau\|^\gamma (r / \rho)^{n+1} \left(\frac{1}{|B_r^+|}\int_{B_r^+} |f|^\gamma + E\right)`
 
-with `E = (K^(γq' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖D²u‖^(γq))^(1/q)`. Every average is
-invariant under dilations about `z`, and the coefficients enter only through the mean deviation
-`⨍_{B_r⁺} θ`. This is the `L^γ` counterpart, `γ` close to `1`, of
-`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le`.
+with
+$`E = \left(K^{\gamma q' - 1} \frac{1}{|B_r^+|}\int_{B_r^+} \theta\right)^{1/q'} \left(\frac{1}{|B_r^+|}\int_{B_r^+} \|D^2u\|^{\gamma q}\right)^{1/q}`.
+Every average is invariant under dilations about $`z`, and the coefficients enter only through the
+mean deviation $`\frac{1}{|B_r^+|}\int_{B_r^+} \theta`. This is the $`L^{\gamma}` counterpart,
+{lean}`γ` close to $`1`, of
+{name}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_inner_setAverage_div_smul_sq_le`.
 Its right-hand side has the form of the boundary hypothesis of Krylov's sharp function method at a
-flat boundary (`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`),
-but its left-hand side only covers the tangential columns `D²u τ`: that hypothesis bounds
-`⨍_{B_s⁺} ‖g - P‖^γ` for the whole field `g`, with `T P = -P`, so the normal-normal entry
-`∂_ν∂_ν u` still has to be recovered from the equation before the method applies. -/
+flat boundary
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.SharpFunctionMethod")}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`),
+but its left-hand side only covers the tangential columns $`D^2u \tau`: that hypothesis bounds
+$`\frac{1}{|B_s^+|}\int_{B_s^+} \|g - P\|^\gamma` for the whole field $`g`, with $`T P = -P`, so the
+normal-normal entry $`\partial_\nu \partial_\nu u` still has to be recovered from the equation
+before the method applies. -/
 theorem
   exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_holderConjugate
     {lam Lam γ : ℝ} (hγ : 1 < γ) :

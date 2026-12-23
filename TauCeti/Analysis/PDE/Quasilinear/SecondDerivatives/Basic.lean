@@ -19,56 +19,64 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `C^{2,α}` regularity for quasilinear divergence-form equations
+# Interior $`C^{2,\alpha}` regularity for quasilinear divergence-form equations
 
-Let `Ω ⊆ ℝⁿ⁺¹` be open, let `0 < α < 1`, and consider the quasilinear divergence-form equation
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, let $`0 < \alpha < 1`, and consider the
+quasilinear divergence-form equation
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f` in `Ω`,
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f` in $`\Omega`,
 
-whose coefficient matrix depends on the solution. Suppose that `A(·, s)` is uniformly elliptic
-with constants `λ, Λ` for every `s`, that the entries of `A` are `C¹` jointly in `(x, s)` on
-`Ω × ℝ` with locally `α`-Hölder derivatives, and that `f` is locally `α`-Hölder on `Ω`. This file
-proves that the second derivatives of every weak solution `u ∈ H¹(Ω)` are locally `α`-Hölder
-(`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_quasilinear_eq`,
-in the `TauCeti.PDE` namespace): on every open `V` whose closure is compact and contained in `Ω`,
-each weak derivative `∂ₑu` lies in `H¹(V)`, and the precise representative of its gradient is
-`α`-Hölder on every compact subset of `V`. This is interior `C^{2,α}` regularity, the same
-conclusion as for the linear equation with `C^{1,α}` coefficients
-(`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`).
+whose coefficient matrix depends on the solution. Suppose that $`A(\cdot, s)` is uniformly elliptic
+with constants $`\lambda, \Lambda` for every $`s`, that the entries of $`A` are $`C^1` jointly in
+$`(x, s)` on $`\Omega \times \mathbb{R}` with locally $`\alpha`-Hölder derivatives, and that $`f` is
+locally $`\alpha`-Hölder on $`\Omega`. This file proves that the second derivatives of every weak
+solution $`u \in H^1(\Omega)` are locally $`\alpha`-Hölder
+({forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_quasilinear_eq`):
+on every open $`V` whose closure is compact and contained in
+$`\Omega`, each weak derivative $`\partial_e u` lies in $`H^1(V)`, and the precise representative of
+its gradient is $`\alpha`-Hölder on every compact subset of $`V`. This is interior $`C^{2,\alpha}`
+regularity, the same conclusion as for the linear equation with $`C^{1,\alpha}` coefficients
+({name (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`).
 
-Apart from the ellipticity constants `λ, Λ`, which bound `A(x, s)` for every `s`, no bound
-on the derivatives or on the Hölder constants of `A` that is uniform in `s` is assumed, and no
-integrability of `f` on `Ω`: only the values of `A` on compact subsets of `Ω × ℝ` and of `f`
-on compact subsets of `Ω` enter. The weak formulation only needs `f` to be locally integrable;
-the theorem assumes `f` locally `α`-Hölder.
+Apart from the ellipticity constants $`\lambda, \Lambda`, which bound $`A(x, s)` for every $`s`, no
+bound on the derivatives or on the Hölder constants of $`A` that is uniform in $`s` is assumed, and
+no integrability of $`f` on $`\Omega`: only the values of $`A` on compact subsets of
+$`\Omega \times \mathbb{R}` and of $`f` on compact subsets of $`\Omega` enter. The weak formulation
+only needs $`f` to be locally integrable; the theorem assumes $`f` locally $`\alpha`-Hölder.
 
 ## The bootstrap
 
-* **Continuity.** A weak solution `u` solves the linear equation with the frozen coefficient
-  `a(x) = A(x, u(x))`, which is measurable and uniformly elliptic, so De Giorgi's theorem makes the
-  precise representative `ū` of `u` continuous on `Ω`
-  (`TauCeti.PDE.continuousOn_preciseRepresentative_of_forall_memLp`).
-* **The gradient is `α`-Hölder.** On a ball `B` with closure in `Ω`, `ū` is bounded by some `M`.
-  Replacing `A(x, s)` by `A(x, max (-M) (min M s))` does not change the equation on `B`, and the
-  truncated coefficient is Lipschitz in `(x, s)` on `B × ℝ`, since `A` is `C¹` on the compact
-  convex set `closure B × [-M, M]`. The interior `C^{1,β}` theorem for quasilinear equations
-  (`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`)
-  then makes the precise representative of `∇u` `α`-Hölder near the centre of `B`.
-* **`ū` is `C¹`.** A continuous function with a continuous weak derivative is `C¹`
-  (`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`), so `ū` is `C¹` on `Ω` and its
-  derivative is the precise representative of `∇u`.
-* **The frozen coefficient is `C^{1,α}`.** By the chain rule, the derivative of
-  `x ↦ A(x, ū(x))` is `DA(x, ū(x)) ∘ (id, Dū(x))`, a product of two locally `α`-Hölder fields
-  (`TauCeti.PDE.exists_holderOnWith_fderiv_comp`, on any bounded set).
-* **Linear `C^{2,α}` regularity.** On an open neighbourhood of the closure of `V` with compact
-  closure in `Ω`, `u` solves the linear equation with the `C^{1,α}` coefficient
-  `x ↦ A(x, ū(x))` and the bounded datum `f`, and the linear theorem applies.
+* *Continuity.* A weak solution $`u` solves the linear equation with the frozen coefficient
+  $`a(x) = A(x, u(x))`, which is measurable and uniformly elliptic, so De Giorgi's theorem makes the
+  precise representative {forward_lean}`ū` of $`u` continuous on $`\Omega`
+  ({name}`TauCeti.PDE.continuousOn_preciseRepresentative_of_forall_memLp`).
+* *The gradient is $`\alpha`-Hölder.* On a ball $`B` with closure in $`\Omega`, {forward_lean}`ū` is
+  bounded by some $`M`. Replacing $`A(x, s)` by $`A(x, \max(-M, \min(M, s)))` does not change the
+  equation on $`B`, and the truncated coefficient is Lipschitz in $`(x, s)` on
+  $`B \times \mathbb{R}`, since $`A` is $`C^1` on the compact convex set
+  $`\operatorname{closure}(B) \times [-M, M]`. The interior $`C^{1,\beta}` theorem for quasilinear
+  equations
+  ({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq)}`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`)
+  then makes the precise representative of $`\nabla u` $`\alpha`-Hölder near the centre of $`B`.
+* *{forward_lean}`ū` is $`C^1`.* A continuous function with a continuous weak derivative is $`C^1`
+  ({name}`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`), so {forward_lean}`ū` is $`C^1` on
+  $`\Omega` and its derivative is the precise representative of $`\nabla u`.
+* *The frozen coefficient is $`C^{1,\alpha}`.* By the chain rule, the derivative of
+  $`x \mapsto A(x, \bar{u}(x))` is $`DA(x, \bar{u}(x)) \circ (\operatorname{id}, D\bar{u}(x))`, a
+  product of two locally $`\alpha`-Hölder fields
+  ({forward}`TauCeti.PDE.exists_holderOnWith_fderiv_comp`, on any bounded set).
+* *Linear $`C^{2,\alpha}` regularity.* On an open neighbourhood of the closure of $`V` with compact
+  closure in $`\Omega`, $`u` solves the linear equation with the $`C^{1,\alpha}` coefficient
+  $`x \mapsto A(x, \bar{u}(x))` and the bounded datum $`f`, and the linear theorem applies.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.32 and 8.10, and the regularity of quasilinear equations in Chapter 13.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
@@ -93,8 +101,8 @@ variable {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
   {α : ℝ≥0} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {u : W1p volume Omega 2}
 
-/-- The entries of `A(x, s)` for fixed `x ∈ Ω`, as functions of `s`, and for fixed `s`, as
-functions of `x ∈ Ω`, are continuous. -/
+/-- The entries of $`A(x, s)` for fixed $`x \in \Omega`, as functions of $`s`, and for fixed $`s`,
+as functions of $`x \in \Omega`, are continuous. -/
 private theorem continuous_apply_and_continuousOn_apply
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ)) :
     (∀ x ∈ Omega, Continuous (A x)) ∧ ∀ s, ContinuousOn (fun x => A x s) Omega := by
@@ -108,8 +116,8 @@ private theorem continuous_apply_and_continuousOn_apply
     exact (hAC i j).continuousOn.comp (continuous_id.prodMk continuous_const).continuousOn
       fun _ hx => ⟨hx, trivial⟩
 
-/-- A coefficient that is continuous in `(x, s)` on `Ω × ℝ`, frozen at a measurable function, is
-measurable on `Ω`. -/
+/-- A coefficient that is continuous in $`(x, s)` on $`\Omega \times \mathbb{R}`, frozen at a
+measurable function, is measurable on $`\Omega`. -/
 private theorem aestronglyMeasurable_comp_of_contDiffOn
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
     {v : E → ℝ} (hv : AEStronglyMeasurable v (volume.restrict Omega)) :
@@ -120,8 +128,8 @@ private theorem aestronglyMeasurable_comp_of_contDiffOn
     (ae_restrict_of_forall_mem Omega.isOpen.measurableSet fun x hx =>
       ((continuous_apply_and_continuousOn_apply hAC).1 x hx).continuousAt)
 
-/-- The coefficient field `A(·, u(·))` frozen at a weak solution is bounded, so its energy
-integrand is essentially bounded on every open subset of `Ω`. -/
+/-- The coefficient field $`A(\cdot, u(\cdot))` frozen at a weak solution is bounded, so its energy
+integrand is essentially bounded on every open subset of $`\Omega`. -/
 private theorem memLp_energyIntegrand_comp
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
@@ -135,7 +143,7 @@ private theorem memLp_energyIntegrand_comp
       (Measure.restrict_mono hB le_rfl)) aestronglyMeasurable_const aestronglyMeasurable_const
     (fun _ hy eta xi => hell.upper_bound hy eta xi) (fun _ _ => by simp) (fun _ _ => by simp)
 
-/-- **Continuity.** The precise representative of a weak solution is continuous on `Ω`. -/
+/-- *Continuity.* The precise representative of a weak solution is continuous on $`\Omega`. -/
 private theorem continuousOn_preciseRepresentative_value
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
@@ -152,10 +160,11 @@ private theorem continuousOn_preciseRepresentative_value
     (fun K hK hKΩ => (hf.mono hKΩ).memLp_restrict_of_subset_isCompact hK hK.measurableSet
       subset_rfl _) hu
 
-/-- **Truncation.** Let `M ≥ 0` and let the closed ball `K = closedBall x₀ ε` lie in `Ω`. The
-coefficient `A(x, max (-M) (min M s))` is `α`-Hölder in `x ∈ K` uniformly in `s` and Lipschitz in
-`s` uniformly in `x ∈ K`, since `A` is `C¹`, hence Lipschitz, on the compact convex set
-`K × [-M, M]`. -/
+/-- *Truncation.* Let $`M \ge 0` and let the closed ball
+$`K = \operatorname{closedBall}(x_0, \varepsilon)` lie in $`\Omega`. The coefficient
+$`A(x, \max(-M, \min(M, s)))` is {lean}`α`-Hölder in $`x \in K` uniformly in $`s` and Lipschitz in
+$`s` uniformly in $`x \in K`, since {lean}`A` is $`C^1`, hence Lipschitz, on the compact convex set
+$`K \times [-M, M]`. -/
 private theorem exists_holderOnWith_and_lipschitzWith_truncation (hα1 : α ≤ 1)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
     {x₀ : E} {ε M : ℝ} (hεΩ : closedBall x₀ ε ⊆ Omega) (hM0 : 0 ≤ M) :
@@ -180,11 +189,11 @@ private theorem exists_holderOnWith_and_lipschitzWith_truncation (hα1 : α ≤ 
       ((hL i j).comp ((LipschitzWith.prodMk_left x).comp hcLip).lipschitzOnWith
         fun s _ => ⟨hx, hcK s⟩)⟩
 
-/-- **The gradient is `α`-Hölder near each point.** Near every point of `Ω`, the precise
-representative of the gradient of a weak solution is `α`-Hölder. On a ball whose closure lies in
-`Ω` the continuous representative `ū` is bounded by some `M`, and the coefficient
-`A(x, max (-M) (min M s))` gives the same equation there and is Lipschitz in `(x, s)`, so the
-interior `C^{1,β}` theorem for quasilinear equations applies to it. -/
+/-- *The gradient is {lean}`α`-Hölder near each point.* Near every point of $`\Omega`, the precise
+representative of the gradient of a weak solution is {lean}`α`-Hölder. On a ball whose closure lies
+in $`\Omega` the continuous representative {forward_lean}`ū` is bounded by some $`M`, and the
+coefficient $`A(x, \max(-M, \min(M, s)))` gives the same equation there and is Lipschitz in
+$`(x, s)`, so the interior $`C^{1,\beta}` theorem for quasilinear equations applies to it. -/
 private theorem exists_holderOnWith_preciseRepresentative_gradient_ball (hα : 0 < α)
     (hα1 : α < 1) (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
@@ -240,9 +249,10 @@ private theorem exists_holderOnWith_preciseRepresentative_gradient_ball (hα : 0
   exact preciseRepresentative_congr_ae_nhds
     (B.isOpen.mem_nhds (ball_subset_ball (by linarith) hy)) (W1p.gradient_restrictL_ae hBΩ u)
 
-/-- **`ū` is `C¹`.** The precise representative `ū` of a weak solution is `C¹` on `Ω`, and at every
-point `x` of `Ω` its derivative is `v ↦ ⟪P∇u(x), v⟫`, where `P∇u` is the precise representative of
-the gradient. -/
+/-- *{forward_lean}`ū` is $`C^1`.* The precise representative {forward_lean}`ū` of a weak solution
+is $`C^1` on $`\Omega`, and at every point $`x` of $`\Omega` its derivative is
+$`v \mapsto \langle P\nabla u(x), v\rangle`, where $`P\nabla u` is the precise representative of the
+gradient. -/
 private theorem contDiffOn_and_hasFDerivAt_preciseRepresentative (hα : 0 < α) (hα1 : α < 1)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
@@ -265,8 +275,9 @@ private theorem contDiffOn_and_hasFDerivAt_preciseRepresentative (hα : 0 < α) 
   exact ⟨by simpa using hW.contDiffOn_succ hub (n := 0) (contDiffOn_zero.2 hPc),
     fun x hx => hW.hasFDerivAt_of_continuousOn hub hPc hx⟩
 
-/-- **The chain rule** for the frozen coefficient: if `v` has derivative `D` at `y ∈ Ω`, then
-`D[A(·, v(·))](y) = DA(y, v(y)) ∘ (id, D)`, entrywise. -/
+/-- *The chain rule* for the frozen coefficient: if {lean}`v` has derivative {lean}`D` at
+$`y \in \Omega`, then $`D[A(\cdot, v(\cdot))](y) = DA(y, v(y)) \circ (\operatorname{id}, D)`,
+entrywise. -/
 private theorem fderiv_comp_eq
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
     {v : E → ℝ} {D : E →L[ℝ] ℝ} {y : E} (hy : y ∈ Omega) (hv : HasFDerivAt v D y) (i j) :
@@ -279,9 +290,9 @@ private theorem fderiv_comp_eq
       ((Omega.isOpen.prod isOpen_univ).mem_nhds ⟨hy, trivial⟩)).hasFDerivAt
   exact (hA.comp y ((hasFDerivAt_id y).prodMk hv)).fderiv
 
-/-- Along the graph of a Lipschitz `v`, the derivatives of the entries of `A` are Hölder:
-`y ↦ DA(y, v(y))` is `α`-Hölder on `S` when `DA` is `α`-Hölder on a set `T` containing
-`(y, v(y))` for every `y ∈ S`. -/
+/-- Along the graph of a Lipschitz {lean}`v`, the derivatives of the entries of {lean}`A` are
+Hölder: $`y \mapsto DA(y, v(y))` is {lean}`α`-Hölder on {lean}`S` when $`DA` is {lean}`α`-Hölder on
+a set {lean}`T` containing $`(y, v(y))` for every $`y \in S`. -/
 private theorem holderOnWith_fderiv_apply_graph {S : Set E} {T : Set (E × ℝ)} {K Kv : ℝ≥0}
     {v : E → ℝ} (hST : MapsTo (fun y => (y, v y)) S T) (hvL : LipschitzOnWith Kv v S) (i j)
     (hdA : HolderOnWith K α (fderiv ℝ fun p : E × ℝ => A p.1 p.2 i j) T) :
@@ -291,13 +302,14 @@ private theorem holderOnWith_fderiv_apply_graph {S : Set E} {T : Set (E × ℝ)}
   rw [mul_one] at h
   exact h
 
-/-- **The frozen coefficient is `C^{1,α}`, with constants.** Let `S ⊆ Ω` and let `v` be
-`K_v`-Lipschitz on `S`, with derivative `⟪g(y), ·⟫` at each `y ∈ S` for a field `g` that is
-`α`-Hölder on `S` with constant `K_g` and bounded there by `M_g`. If the derivatives of the
-entries of `A` are `α`-Hölder with constant `K` on a set `T` containing `(y, v(y))` for every
-`y ∈ S`, and bounded by `M_a` at these points, then the derivative of each entry of
-`x ↦ A(x, v(x))` is `α`-Hölder on `S` with constant `M_a K_g + max(1, M_g) K max(1, K_v)^α` and
-bounded there by `M_a max(1, M_g)`. -/
+/-- *The frozen coefficient is $`C^{1,\alpha}`, with constants.* Let $`S \subseteq \Omega` and let
+{lean}`v` be $`K_v`-Lipschitz on {lean}`S`, with derivative $`\langle g(y), \cdot\rangle` at each
+$`y \in S` for a field {lean}`g` that is {lean}`α`-Hölder on {lean}`S` with constant $`K_g` and
+bounded there by $`M_g`. If the derivatives of the entries of {lean}`A` are {lean}`α`-Hölder with
+constant {lean}`K` on a set {lean}`T` containing $`(y, v(y))` for every $`y \in S`, and bounded by
+$`M_a` at these points, then the derivative of each entry of $`x \mapsto A(x, v(x))` is
+{lean}`α`-Hölder on {lean}`S` with constant $`M_a K_g + \max(1, M_g) K \max(1, K_v)^{\alpha}` and
+bounded there by $`M_a \max(1, M_g)`. -/
 theorem holderOnWith_fderiv_comp_and_norm_fderiv_comp_le
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
     {S : Set E} (hSΩ : S ⊆ Omega) {T : Set (E × ℝ)} {K Kv Kg Ma Mg : ℝ≥0}
@@ -338,11 +350,12 @@ theorem holderOnWith_fderiv_comp_and_norm_fderiv_comp_le
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_mul (hdAM i j y hy) (hDvM y hy) (norm_nonneg _) Ma.coe_nonneg)
 
-/-- **The frozen coefficient is `C^{1,α}` on a bounded set.** Let `S ⊆ Ω` be bounded and let `v` be
-Lipschitz on `S`, with derivative `⟪g(y), ·⟫` at each `y ∈ S` for a field `g` that is `α`-Hölder on
-`S`. If the derivatives of the entries of `A` are `α`-Hölder on a set `T` containing `(y, v(y))` for
-every `y ∈ S`, then the derivatives of the entries of `x ↦ A(x, v(x))` are `α`-Hölder on `S`, with
-one constant for all entries. -/
+/-- *The frozen coefficient is $`C^{1,\alpha}` on a bounded set.* Let $`S \subseteq \Omega` be
+bounded and let {lean}`v` be Lipschitz on {lean}`S`, with derivative $`\langle g(y), \cdot\rangle`
+at each $`y \in S` for a field {lean}`g` that is {lean}`α`-Hölder on {lean}`S`. If the derivatives
+of the entries of {lean}`A` are {lean}`α`-Hölder on a set {lean}`T` containing $`(y, v(y))` for
+every $`y \in S`, then the derivatives of the entries of $`x \mapsto A(x, v(x))` are
+{lean}`α`-Hölder on {lean}`S`, with one constant for all entries. -/
 theorem exists_holderOnWith_fderiv_comp
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
     {S : Set E} (hSb : Bornology.IsBounded S) (hSΩ : S ⊆ Omega) {T : Set (E × ℝ)}
@@ -364,8 +377,8 @@ theorem exists_holderOnWith_fderiv_comp
   exact ⟨_, fun i j => (holderOnWith_fderiv_comp_and_norm_fderiv_comp_le hAC hSΩ hdA hST hMa hvL
     hder hg hMg i j).1⟩
 
-/-- **The frozen coefficient is `C^{1,α}`.** The entries of `x ↦ A(x, ū(x))` are `C¹` on `Ω`, and
-their derivatives are `α`-Hölder near each point of `Ω`. -/
+/-- *The frozen coefficient is $`C^{1,\alpha}`.* The entries of $`x \mapsto A(x, \bar{u}(x))` are
+$`C^1` on $`\Omega`, and their derivatives are {lean}`α`-Hölder near each point of $`\Omega`. -/
 private theorem contDiffOn_comp_and_exists_holderOnWith_fderiv (hα : 0 < α) (hα1 : α < 1)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)
     (hAC : ∀ i j, ContDiffOn ℝ 1 (fun p : E × ℝ => A p.1 p.2 i j) ((Omega : Set E) ×ˢ univ))
@@ -400,24 +413,28 @@ private theorem contDiffOn_comp_and_exists_holderOnWith_fderiv (hα : 0 < α) (h
     (fun y hy => hder y (hSΩ hy)) (hC₁.mono fun y hy => (hrS hy).2.2)
   exact ⟨r, hr, C, fun i j => (hC i j).mono ball_subset_closedBall⟩
 
-/-- **Interior `C^{2,α}` regularity for quasilinear divergence-form equations.** Let `0 < α < 1`,
-let `Ω ⊆ ℝⁿ⁺¹` be open, and let `A(x, s)` be a field of matrices, uniformly elliptic with constants
-`λ, Λ` in `x` for every `s`, whose entries are `C¹` in `(x, s)` on `Ω × ℝ` with derivatives that are
-`α`-Hölder near each point of `Ω × ℝ`. Let `f` be `α`-Hölder near each point of `Ω`. Let `u ∈ H¹(Ω)`
-be a weak solution of the quasilinear equation
+/-- *Interior $`C^{2,\alpha}` regularity for quasilinear divergence-form equations.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and let $`A(x, s)` be a field
+of matrices, uniformly elliptic with constants $`\lambda, \Lambda` in $`x` for every $`s`, whose
+entries are $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}` with derivatives that are
+{lean}`α`-Hölder near each point of $`\Omega \times \mathbb{R}`. Let {lean}`f` be {lean}`α`-Hölder
+near each point of $`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of the quasilinear
+equation
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f` in `Ω`,
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f` in $`\Omega`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ` for every test function `φ`, and let `V` be open with
-compact closure contained in `Ω`. Then for every direction `e`, the weak derivative `∂ₑu` lies in
-`H¹(V)`, and the precise representative of its gradient is `α`-Hölder on every compact subset of
-`V`.
+that is $`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi`
+for every test function $`\varphi`, and let {lean}`V` be open with compact closure contained in
+$`\Omega`. Then for every direction {lean}`e`, the weak derivative $`\partial_e u` lies in
+$`H^1(V)`, and the precise representative of its gradient is {lean}`α`-Hölder on every compact
+subset of {lean}`V`.
 
-So the second weak derivatives of `u` have locally `α`-Hölder representatives. Beyond the
-ellipticity constants `λ, Λ`, no regularity bound on `A` uniform in `s` is assumed, and
-neither is any integrability of `f` on `Ω`, any boundary condition on `u` or anything about
-`∂Ω`. The precise representative agrees with `∇∂ₑu` almost everywhere on `V`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+So the second weak derivatives of {lean}`u` have locally {lean}`α`-Hölder representatives. Beyond
+the ellipticity constants $`\lambda, \Lambda`, no regularity bound on {lean}`A` uniform in $`s` is
+assumed, and neither is any integrability of {lean}`f` on $`\Omega`, any boundary condition on
+{lean}`u` or anything about $`\partial\Omega`. The precise representative agrees with
+$`\nabla\partial_e u` almost everywhere on {lean}`V`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_quasilinear_eq
     (hα : 0 < α) (hα1 : α < 1)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set E) (fun x => A x s) lam Lam)

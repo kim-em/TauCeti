@@ -10,51 +10,59 @@ import TauCeti.Analysis.PDE.Parabolic.EnergyEstimate.Basic
 import TauCeti.Analysis.PDE.Parabolic.Existence
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solution operator of a linear parabolic equation
 
-Let `ι : V →L[ℝ] H` be a continuous linear map with dense range from a separable real Hilbert space
-`V` into a real Hilbert space `H`, so that `V ↪ H ↪ V*` is a Gelfand triple, and let
-`A(t) : V →L[ℝ] V*`, `t ∈ (a, b)`, be weakly measurable, essentially bounded by `Λ` and satisfy
-Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0`. The abstract linear
-parabolic problem
+Let $`\iota \colon V \to H` be a continuous linear map with dense range from a separable real
+Hilbert space $`V` into a real Hilbert space $`H`, so that
+$`V \hookrightarrow H \hookrightarrow V^*` is a Gelfand triple, and let $`A(t)`, a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V^*`,, $`t \in (a, b)`, be weakly measurable, essentially
+bounded by $`\Lambda` and satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0`. The
+abstract linear parabolic problem
 
-`u' + A(t) u = f` on `(a, b)`, `u(a) = u₀`,
+$`u' + A(t) u = f` on $`(a, b)`, $`u(a) = u_0`,
 
-with `u₀ ∈ H` and `f ∈ L²(a, b; V*)` is well posed in the energy space
-`TauCeti.EvolutionSpace ι a b = L²(a, b; V) ∩ H¹(a, b; V*)`: it has exactly one solution there
-(`TauCeti.EvolutionSpace.existsUnique_ae_timeDeriv_add_eq`), where the initial value is that of
-the canonical continuous representative `TauCeti.EvolutionSpace.toContinuousMap` in
-`C([a, b]; H)`. The solution depends linearly and boundedly on the data: this file constructs the
-**solution operator**
+with $`u_0 \in H` and $`f \in L^2(a, b; V^*)` is well posed in the energy space
+{name}`TauCeti.EvolutionSpace` $`= L^2(a, b; V) \cap H^1(a, b; V^*)`:
+it has exactly one solution there
+({forward}`TauCeti.EvolutionSpace.existsUnique_ae_timeDeriv_add_eq`), where the initial value is
+that of the canonical continuous representative {name}`TauCeti.EvolutionSpace.toContinuousMap` in
+$`C([a, b]; H)`. The solution depends linearly and boundedly on the data: this file constructs the
+*solution operator*
 
-`TauCeti.EvolutionSpace.parabolicSolutionL : H × L²(a, b; V*) →L[ℝ] EvolutionSpace ι a b`,
-`(u₀, f) ↦ u`,
+{forward}`TauCeti.EvolutionSpace.parabolicSolutionL`, a continuous $`\mathbb{R}`-linear map
+$`H \times L^2(a, b; V^*) \to_{L[\mathbb{R}]} \operatorname{EvolutionSpace}(\iota, a, b)`,
+$`(u_0, f) \mapsto u`,
 
-characterized by `TauCeti.EvolutionSpace.eq_parabolicSolutionL_iff`, with the explicit operator
-norm bound `1 + (1 + Λ) √(e^{2β(b - a)} (1 + α⁻¹) / α)`
-(`TauCeti.EvolutionSpace.norm_parabolicSolutionL_le`). For the parabolic Dirichlet problem of a
-divergence-form operator, `V = H¹₀(Ω)`, `H = L²(Ω)` and `A(t)` is the energy form of `L(t)`.
+characterized by {forward}`TauCeti.EvolutionSpace.eq_parabolicSolutionL_iff`, with the explicit
+operator norm bound $`1 + (1 + \Lambda) \sqrt{e^{2\beta(b - a)} (1 + \alpha^{-1}) / \alpha}`
+({forward}`TauCeti.EvolutionSpace.norm_parabolicSolutionL_le`). For the parabolic Dirichlet problem
+of a divergence-form operator, $`V = H^1_0(\Omega)`, $`H = L^2(\Omega)` and $`A(t)` is the energy
+form of $`L(t)`.
 
 The bound comes from the energy estimate
-`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`, which for every solution
-in the energy space gives
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual`, which for every
+solution in the energy space gives
 
-* `‖u‖²_{L²(a, b; V)} ≤ e^{2β(b - a)} (‖u(a)‖² + α⁻¹ ‖f‖²) / α`
-  (`TauCeti.EvolutionSpace.norm_value_sq_le_of_ae_timeDeriv_add_eq`), and
-* `‖u‖²_{C([a, b]; H)} ≤ e^{2β(b - a)} (‖u(a)‖² + α⁻¹ ‖f‖²)`
-  (`TauCeti.EvolutionSpace.norm_toContinuousMap_sq_le_of_ae_timeDeriv_add_eq`),
+* $`\|u\|^2_{L^2(a, b; V)} \le e^{2\beta(b - a)} (\|u(a)\|^2 + \alpha^{-1} \|f\|^2) / \alpha`
+  ({forward}`TauCeti.EvolutionSpace.norm_value_sq_le_of_ae_timeDeriv_add_eq`), and
+* $`\|u\|^2_{C([a, b]; H)} \le e^{2\beta(b - a)} (\|u(a)\|^2 + \alpha^{-1} \|f\|^2)`
+  ({forward}`TauCeti.EvolutionSpace.norm_toContinuousMap_sq_le_of_ae_timeDeriv_add_eq`),
 
-together with the equation itself, `‖u'‖_{L²(a, b; V*)} ≤ ‖f‖ + Λ ‖u‖_{L²(a, b; V)}`
-(`TauCeti.EvolutionSpace.norm_timeDeriv_le_of_ae_timeDeriv_add_eq`). Existence is
-`TauCeti.exists_hasWeakLineDerivOn_gelfandDual` and uniqueness is
-`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`; by uniqueness, the solution map is
-linear.
+together with the equation itself,
+$`\|u'\|_{L^2(a, b; V^*)} \le \|f\| + \Lambda \|u\|_{L^2(a, b; V)}`
+({forward}`TauCeti.EvolutionSpace.norm_timeDeriv_le_of_ae_timeDeriv_add_eq`). Existence is
+{name}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual` and uniqueness is
+{name}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`; by uniqueness, the solution map is linear.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2, Theorems 2, 3 and 4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2, Theorems 2, 3 and 4.
 -/
 
 public section
@@ -73,9 +81,9 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H}
   {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α β Λ : ℝ} {u v : EvolutionSpace ι a b}
 
-/-- **The time derivative of a solution.** If `‖A(t)‖ ≤ Λ` for almost every `t ∈ (a, b)`, every
-element of the energy space solving `u' + A(t) u = f` on `(a, b)` satisfies
-`‖u'‖_{L²(a, b; V*)} ≤ ‖f‖ + Λ ‖u‖_{L²(a, b; V)}`. -/
+/-- *The time derivative of a solution.* If $`\|A(t)\| \le \Lambda` for almost every
+$`t \in (a, b)`, every element of the energy space solving $`u' + A(t) u = f` on $`(a, b)` satisfies
+$`\|u'\|_{L^2(a, b; V^*)} \le \|f\| + \Lambda \|u\|_{L^2(a, b; V)}`. -/
 theorem norm_timeDeriv_le_of_ae_timeDeriv_add_eq
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ)
     {f : Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))}
@@ -100,10 +108,10 @@ theorem norm_timeDeriv_le_of_ae_timeDeriv_add_eq
 
 variable [CompleteSpace V] [CompleteSpace H]
 
-/-- **Uniqueness in the energy space.** Let `A(t)` satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0` for almost every `t ∈ (a, b)`. Two
-elements of the energy space solving `u' + A(t) u = f` on `(a, b)` with the same initial value
-`u(a)` coincide. -/
+/-- *Uniqueness in the energy space.* Let $`A(t)` satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0` for
+almost every $`t \in (a, b)`. Two elements of the energy space solving $`u' + A(t) u = f` on
+$`(a, b)` with the same initial value $`u(a)` coincide. -/
 theorem eq_of_ae_timeDeriv_add_eq (hab : a < b) (hα : 0 < α) (hβ : 0 ≤ β)
     (hA_garding : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v)
     {f : ℝ → StrongDual ℝ V}
@@ -120,8 +128,8 @@ theorem eq_of_ae_timeDeriv_add_eq (hab : a < b) (hα : 0 < α) (hβ : 0 ≤ β)
     (value_ae_eq_toContinuousMap hab v)
     (by simpa only [Function.comp_apply, projIcc_left] using h₀)
 
-/-- The energy estimate at time `t` for an element of the energy space solving
-`u' + A(t) u = f`. -/
+/-- The energy estimate at time {lean}`t` for an element of the energy space solving
+$`u' + A(t) u = f`. -/
 private theorem norm_sq_add_mul_integral_le (hab : a < b) (hα : 0 < α) (hβ : 0 ≤ β)
     (hA_garding : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v)
     {f : Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))}
@@ -138,10 +146,10 @@ private theorem norm_sq_add_mul_integral_le (hab : a < b) (hα : 0 < α) (hβ : 
       ((toContinuousMap hab u).continuous.comp continuous_projIcc).continuousOn
       (value_ae_eq_toContinuousMap hab u) t.property
 
-/-- **The energy estimate in `L²(a, b; V)`.** Under Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0`, every element of the energy space solving
-`u' + A(t) u = f` on `(a, b)` satisfies
-`‖u‖²_{L²(a, b; V)} ≤ e^{2β(b - a)} (‖u(a)‖² + α⁻¹ ‖f‖²) / α`. -/
+/-- *The energy estimate in $`L^2(a, b; V)`.* Under Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0`, every
+element of the energy space solving $`u' + A(t) u = f` on $`(a, b)` satisfies
+$`\|u\|^2_{L^2(a, b; V)} \le e^{2\beta(b - a)} (\|u(a)\|^2 + \alpha^{-1} \|f\|^2) / \alpha`. -/
 theorem norm_value_sq_le_of_ae_timeDeriv_add_eq (hab : a < b) (hα : 0 < α) (hβ : 0 ≤ β)
     (hA_garding : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v)
     {f : Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))}
@@ -162,10 +170,11 @@ theorem norm_value_sq_le_of_ae_timeDeriv_add_eq (hab : a < b) (hα : 0 < α) (h�
         nlinarith [sq_nonneg ‖toContinuousMap hab u ⟨b, right_mem_Icc.2 hab.le⟩‖]
     _ ≤ _ := by gcongr
 
-/-- **The energy estimate in `C([a, b]; H)`.** Under Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0`, every element of the energy space solving
-`u' + A(t) u = f` on `(a, b)` has its continuous representative bounded by
-`sup_{t ∈ [a, b]} ‖u(t)‖² ≤ e^{2β(b - a)} (‖u(a)‖² + α⁻¹ ‖f‖²)`. -/
+/-- *The energy estimate in $`C([a, b]; H)`.* Under Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0`, every
+element of the energy space solving $`u' + A(t) u = f` on $`(a, b)` has its continuous
+representative bounded by
+$`\sup_{t \in [a, b]} \|u(t)\|^2 \le e^{2\beta(b - a)} (\|u(a)\|^2 + \alpha^{-1} \|f\|^2)`. -/
 theorem norm_toContinuousMap_sq_le_of_ae_timeDeriv_add_eq (hab : a < b) (hα : 0 < α)
     (hβ : 0 ≤ β)
     (hA_garding : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v)
@@ -208,12 +217,14 @@ variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Complet
   [SeparableSpace V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {ι : V →L[ℝ] H} {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α β Λ : ℝ}
 
-/-- **Well-posedness in the energy space.** Let `V ↪ H ↪ V*` be a Gelfand triple, given by
-`ι : V →L[ℝ] H` with dense range, `V` separable. Let `A(t) : V →L[ℝ] V*` be weakly measurable,
-essentially bounded by `Λ` and satisfy Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with
-`α > 0` and `β ≥ 0`, for almost every `t ∈ (a, b)`. Then for every `u₀ ∈ H` and
-`f ∈ L²(a, b; V*)` exactly one element of the energy space `L²(a, b; V) ∩ H¹(a, b; V*)` solves
-`u' + A(t) u = f` on `(a, b)`, `u(a) = u₀`. -/
+/-- *Well-posedness in the energy space.* Let $`V \hookrightarrow H \hookrightarrow V^*` be a
+Gelfand triple, given by {lean}`ι : V →L[ℝ] H` with dense range, {lean}`V` separable. Let $`A(t)`, a
+continuous $`\mathbb{R}`-linear map from $`V` to $`V^*`, be weakly measurable, essentially bounded
+by {lean}`Λ` and satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0`, for
+almost every $`t \in (a, b)`. Then for every $`u_0 \in H` and $`f \in L^2(a, b; V^*)` exactly one
+element of the energy space $`L^2(a, b; V) \cap H^1(a, b; V^*)` solves $`u' + A(t) u = f` on
+$`(a, b)`, $`u(a) = u_0`. -/
 theorem existsUnique_ae_timeDeriv_add_eq (hι : DenseRange ι) (hab : a < b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α) (hβ : 0 ≤ β)
@@ -250,7 +261,7 @@ variable (hι : DenseRange ι) (hab : a < b)
   (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α) (hβ : 0 ≤ β)
   (hA_garding : ∀ᵐ t ∂volume.restrict (Ioo a b), ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A t v v)
 
-/-- The solution of `u' + A(t) u = f`, `u(a) = u₀`, for the data `p = (u₀, f)`. -/
+/-- The solution of $`u' + A(t) u = f`, $`u(a) = u_0`, for the data $`p = (u_0, f)`. -/
 private def parabolicSolution (p : H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))) :
     EvolutionSpace ι a b :=
   (existsUnique_ae_timeDeriv_add_eq hι hab hA hA_bound hα hβ hA_garding p.1 p.2).exists.choose
@@ -273,7 +284,7 @@ private theorem eq_parabolicSolution
     (parabolicSolution_spec hι hab hA hA_bound hα hβ hA_garding p).1
     (hu₀.trans (parabolicSolution_spec hι hab hA hA_bound hα hβ hA_garding p).2.symm)
 
-/-- The solution map `(u₀, f) ↦ u` as a linear map, before its continuity is proved. -/
+/-- The solution map $`(u_0, f) \mapsto u` as a linear map, before its continuity is proved. -/
 private def parabolicSolutionₗ :
     (H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))) →ₗ[ℝ] EvolutionSpace ι a b where
   toFun := parabolicSolution hι hab hA hA_bound hα hβ hA_garding
@@ -336,13 +347,15 @@ private theorem norm_parabolicSolutionₗ_apply_le
   have hsum := norm_le_norm_value_add_norm_timeDeriv u
   nlinarith [norm_nonneg p]
 
-/-- **The solution operator of a linear parabolic equation.** Let `V ↪ H ↪ V*` be a Gelfand
-triple, given by `ι : V →L[ℝ] H` with dense range, `V` separable, and let `A(t) : V →L[ℝ] V*` be
-weakly measurable, essentially bounded by `Λ` and satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0`, for almost every `t ∈ (a, b)`. This is the
-bounded linear map sending `(u₀, f) ∈ H × L²(a, b; V*)` to the unique element `u` of the energy
-space solving `u' + A(t) u = f` on `(a, b)` with `u(a) = u₀`
-(`TauCeti.EvolutionSpace.eq_parabolicSolutionL_iff`). -/
+/-- *The solution operator of a linear parabolic equation.* Let
+$`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by {lean}`ι : V →L[ℝ] H` with
+dense range, {lean}`V` separable, and let $`A(t)`, a continuous $`\mathbb{R}`-linear map from $`V`
+to $`V^*`, be weakly measurable, essentially bounded by {lean}`Λ` and satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and $`\beta \ge 0`, for
+almost every $`t \in (a, b)`. This is the bounded linear map sending
+$`(u_0, f) \in H \times L^2(a, b; V^*)` to the unique element $`u` of the energy space solving
+$`u' + A(t) u = f` on $`(a, b)` with $`u(a) = u_0`
+({forward}`TauCeti.EvolutionSpace.eq_parabolicSolutionL_iff`). -/
 def parabolicSolutionL :
     (H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))) →L[ℝ] EvolutionSpace ι a b :=
   (parabolicSolutionₗ hι hab hA hA_bound hα hβ hA_garding).mkContinuous _
@@ -354,7 +367,7 @@ private theorem parabolicSolutionL_apply
       parabolicSolution hι hab hA hA_bound hα hβ hA_garding p :=
   (LinearMap.mkContinuous_apply ..).trans (parabolicSolutionₗ_apply ..)
 
-/-- The image of `(u₀, f)` under the solution operator solves `u' + A(t) u = f` on `(a, b)`. -/
+/-- The image of $`(u_0, f)` under the solution operator solves $`u' + A(t) u = f` on $`(a, b)`. -/
 theorem ae_timeDeriv_parabolicSolutionL_add_eq
     (p : H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))) :
     ∀ᵐ t ∂volume.restrict (Ioo a b),
@@ -363,7 +376,7 @@ theorem ae_timeDeriv_parabolicSolutionL_add_eq
   simpa only [parabolicSolutionL_apply] using
     (parabolicSolution_spec hι hab hA hA_bound hα hβ hA_garding p).1
 
-/-- The image of `(u₀, f)` under the solution operator starts at `u₀`. -/
+/-- The image of $`(u_0, f)` under the solution operator starts at $`u_0`. -/
 @[simp]
 theorem toContinuousMap_parabolicSolutionL_left
     (p : H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b))) :
@@ -372,9 +385,9 @@ theorem toContinuousMap_parabolicSolutionL_left
   simpa only [parabolicSolutionL_apply] using
     (parabolicSolution_spec hι hab hA hA_bound hα hβ hA_garding p).2
 
-/-- **Characterization of the solution operator.** An element of the energy space is the image of
-`(u₀, f)` under the solution operator exactly when it solves `u' + A(t) u = f` on `(a, b)` with
-`u(a) = u₀`. -/
+/-- *Characterization of the solution operator.* An element of the energy space is the image of
+$`(u_0, f)` under the solution operator exactly when it solves $`u' + A(t) u = f` on $`(a, b)` with
+$`u(a) = u_0`. -/
 theorem eq_parabolicSolutionL_iff (p : H × Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b)))
     (u : EvolutionSpace ι a b) :
     u = parabolicSolutionL hι hab hA hA_bound hα hβ hA_garding p ↔
@@ -388,9 +401,10 @@ theorem eq_parabolicSolutionL_iff (p : H × Lp (StrongDual ℝ V) 2 (volume.rest
   exact ⟨ae_timeDeriv_parabolicSolutionL_add_eq hι hab hA hA_bound hα hβ hA_garding p,
     toContinuousMap_parabolicSolutionL_left hι hab hA hA_bound hα hβ hA_garding p⟩
 
-/-- **The solution operator is bounded**, with operator norm at most
-`1 + (1 + Λ) √(e^{2β(b - a)} (1 + α⁻¹) / α)`, where `H × L²(a, b; V*)` carries the maximum of the
-two norms and the energy space its graph norm. -/
+/-- *The solution operator is bounded*, with operator norm at most
+$`1 + (1 + \Lambda) \sqrt{e^{2\beta(b - a)} (1 + \alpha^{-1}) / \alpha}`, where
+$`H \times L^2(a, b; V^*)` carries the maximum of the two norms and the energy space its graph norm.
+-/
 theorem norm_parabolicSolutionL_le :
     ‖parabolicSolutionL hι hab hA hA_bound hα hβ hA_garding‖ ≤
       1 + (1 + Λ) * √(exp (2 * β * (b - a)) * (1 + α⁻¹) / α) := by

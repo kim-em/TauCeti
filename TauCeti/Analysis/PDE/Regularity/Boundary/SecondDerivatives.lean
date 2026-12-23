@@ -23,117 +23,133 @@ import TauCeti.Analysis.Sobolev.W1p.Symmetry
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormalTangential
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.PreciseRepresentative.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of the second derivatives up to the boundary of a half-space
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `0 < α < 1`, and let
-`u ∈ H¹₀(H)` be the weak solution of the Dirichlet problem
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, let $`0 < \alpha < 1`, and let $`u \in H^1_0(H)` be the weak solution of the Dirichlet
+problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `H`, `u = 0` on `∂H`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`H`, $`u = 0` on $`\partial H`,
 
-that is `∫_H ⟨a ∇u, ∇v⟩ = ∫_H f v` for every `v ∈ H¹₀(H)`, where `a` is uniformly elliptic and
-Lipschitz, as a bilinear form, on all of `H`, `a` is uniformly elliptic on a ball `B(y₀, r)` about
-a point `y₀` of the boundary hyperplane and its entries are `C¹` with first derivatives `α`-Hölder
-there, and `f ∈ L²(H)` is `α`-Hölder up to the boundary there. This file proves that the weak second
-derivatives of `u` have `α`-Hölder precise representatives up to the boundary near `y₀`.
+that is $`\int_H \langle a \nabla u, \nabla v\rangle = \int_H f v` for every $`v \in H^1_0(H)`,
+where $`a` is uniformly elliptic and Lipschitz, as a bilinear form, on all of $`H`, $`a` is
+uniformly elliptic on a ball $`B(y_0, r)` about a point $`y_0` of the boundary hyperplane and its
+entries are $`C^1` with first derivatives $`\alpha`-Hölder there, and $`f \in L^2(H)` is
+$`\alpha`-Hölder up to the boundary there. This file proves that the weak second derivatives of $`u`
+have $`\alpha`-Hölder precise representatives up to the boundary near $`y_0`.
 
-* **Tangential directions.** For every `e` with `⟪e, ν⟫ = 0`, the weak derivative `∂ₑu` lies in
-  `H¹₀(H)`, and the precise representative of its gradient for the Lebesgue measure on `H` is
-  `α`-Hölder on the closed half-ball `closedBall y₀ (r / 4) ∩ {c₀ ≤ ⟪y, ν⟫}`
-  (`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`; this and
-  the other declarations named below are in the `TauCeti.PDE` namespace). Since `∇(∂ₑu)` holds
-  the derivatives `∂_w ∂ₑu` in every direction `w`, this covers every second derivative with a
-  tangential direction, that is all of them but `∂_ν ∂_ν u`.
-* **Every direction.** For every `w`, normal ones included, the weak derivative `∂_w u` lies in
-  `H¹(H)` and the precise representative of its gradient is `α`-Hölder on the closed half-ball
-  `closedBall y₀ (r / 8) ∩ {c₀ ≤ ⟪y, ν⟫}`
-  (`exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`).
-* **Near a flat portion of the boundary.** The same holds locally for an open set `Ω` with
-  `Ω ∩ B(y₀, r) = H ∩ B(y₀, r)` and a weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` that
-  vanishes on `∂Ω ∩ B(y₀, r)`, with regularity and ellipticity hypotheses on `a` and `f` only on
-  `B(y₀, r)` and `f ∈ L²(Ω)`: every `∂_w u` lies in `H¹(Ω ∩ B(y₀, r / 16))`, with gradient equal
-  almost everywhere there to a field that is `α`-Hölder on `closedBall y₀ (r / 16) ∩ {c₀ ≤ ⟪y, ν⟫}`
-  (`exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`). In Sobolev form, `u`
-  restricted to `Ω ∩ B(y₀, r / 16)` is the first-order part of an element of `W^{2,2}` there whose
-  weak Hessian and weak gradient agree almost everywhere with fields that are `α`-Hölder on the
-  closed half-ball
-  (`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`).
+* *Tangential directions.* For every $`e` with $`\langle e, \nu\rangle = 0`, the weak derivative
+  $`\partial_e u` lies in $`H^1_0(H)`, and the precise representative of its gradient for the
+  Lebesgue measure on $`H` is $`\alpha`-Hölder on the closed half-ball
+  $`\operatorname{closedBall}(y_0, r / 4) \cap \{c_0 \le \langle y, \nu\rangle\}`
+  ({forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`;
+  this and the other declarations named below are in the TauCeti.PDE namespace). Since
+  $`\nabla(\partial_e u)` holds the derivatives $`\partial_w \partial_e u` in every direction $`w`,
+  this covers every second derivative with a tangential direction, that is all of them but
+  $`\partial_\nu \partial_\nu u`.
+* *Every direction.* For every $`w`, normal ones included, the weak derivative $`\partial_w u` lies
+  in $`H^1(H)` and the precise representative of its gradient is $`\alpha`-Hölder on the closed
+  half-ball $`\operatorname{closedBall}(y_0, r / 8) \cap \{c_0 \le \langle y, \nu\rangle\}`
+  ({forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient)}`exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`).
+* *Near a flat portion of the boundary.* The same holds locally for an open set $`\Omega` with
+  $`\Omega \cap B(y_0, r) = H \cap B(y_0, r)` and a weak solution $`u \in H^1(\Omega)` of
+  $`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega` that vanishes on
+  $`\partial\Omega \cap B(y_0, r)`, with regularity and ellipticity hypotheses on $`a` and $`f` only
+  on $`B(y_0, r)` and $`f \in L^2(\Omega)`: every $`\partial_w u` lies in
+  $`H^1(\Omega \cap B(y_0, r / 16))`, with gradient equal almost everywhere there to a field that is
+  $`\alpha`-Hölder on
+  $`\operatorname{closedBall}(y_0, r / 16) \cap \{c_0 \le \langle y, \nu\rangle\}`
+  ({forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq)}`exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`).
+  In Sobolev form, $`u` restricted to $`\Omega \cap B(y_0, r / 16)` is the first-order part of an
+  element of $`W^{2,2}` there whose weak Hessian and weak gradient agree almost everywhere with
+  fields that are $`\alpha`-Hölder on the closed half-ball
+  ({forward (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`).
 
-This is the boundary counterpart of interior `C^{2,α}` regularity for divergence-form equations
-with `C^{1,α}` coefficients
-(`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`), and
-the flat model of Schauder regularity up to a curved boundary: flattening a `C^{2,α}` boundary by
-a shear with Jacobian determinant one turns `Δ` into a divergence-form operator with `C^{1,α}`
-coefficients on a half-space.
+This is the boundary counterpart of interior $`C^{2,\alpha}` regularity for divergence-form
+equations with $`C^{1,\alpha}` coefficients
+({name (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`),
+and the flat model of Schauder regularity up to a curved boundary: flattening a $`C^{2,\alpha}`
+boundary by a shear with Jacobian determinant one turns $`\Delta` into a divergence-form operator
+with $`C^{1,\alpha}` coefficients on a half-space.
 
 ## The argument
 
-* **Tangential derivatives.** Since `a` is Lipschitz on `H`, `u ∈ H²(H)`. Translations along a
-  tangential `e` map `H` onto itself, so the difference quotients of `u` along `e` lie in
-  `H¹₀(H)` and converge in `H¹(H)` to `∂ₑu`, which therefore lies in `H¹₀(H)`
-  (`UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace`).
-* **`∇u` is Hölder up to the boundary.** Extended by zero to the ball `B = B(y₀, 3r / 4)`, `u`
-  vanishes on `B ∖ H` and solves the equation on `B ∩ H` with the bounded datum `f`, so the Schauder
-  estimate up to a flat boundary
-  (`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`) makes
-  the precise representative `P` of `∇u` for the Lebesgue measure on `H` `α`-Hölder on
-  `closedBall y₀ (r / 2) ∩ {c₀ ≤ ⟪y, ν⟫}`.
-* **The equation for `∂ₑu`.** Moving `∂ₑ` across the energy form
-  (`energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral`) shows that
-  `d = ∂ₑu` solves `-∂ᵢ(aⁱʲ ∂ⱼd) = -div G` on `B ∩ H`, with `G = -f e - (∂ₑa) P`
-  (`energyFormH1_eq_setIntegral_inner_of_eq_neg_sub`). Products of bounded Hölder
-  functions are Hölder, so `G` is `α`-Hölder on the closed half-ball
-  (`exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm`, applied to `f` composed with
-  the fold across the hyperplane, which is `1`-Lipschitz and fixes the closed half-space,
-  `TauCeti.lipschitzWith_one_ite_hyperplaneReflection`). Composed with the fold, `G` becomes
-  `α`-Hölder on the whole ball `B(y₀, r / 2)` without changing the equation, which only sees
-  `B ∩ H`.
-* **Schauder for `∂ₑu`.** Since `d ∈ H¹₀(H)`, its zero extension vanishes on `B ∖ H`, and the
-  Schauder estimate up to a flat boundary for a divergence datum,
-  `exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm`,
+* *Tangential derivatives.* Since $`a` is Lipschitz on $`H`, $`u \in H^2(H)`. Translations along a
+  tangential $`e` map $`H` onto itself, so the difference quotients of $`u` along $`e` lie in
+  $`H^1_0(H)` and converge in $`H^1(H)` to $`\partial_e u`, which therefore lies in $`H^1_0(H)`
+  ({name (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace`).
+* *$`\nabla u` is Hölder up to the boundary.* Extended by zero to the ball $`B = B(y_0, 3r / 4)`,
+  $`u` vanishes on $`B \setminus H` and solves the equation on $`B \cap H` with the bounded datum
+  $`f`, so the Schauder estimate up to a flat boundary
+  ({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp)}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`)
+  makes the precise representative $`P` of $`\nabla u` for the Lebesgue measure on $`H`
+  $`\alpha`-Hölder on
+  $`\operatorname{closedBall}(y_0, r / 2) \cap \{c_0 \le \langle y, \nu\rangle\}`.
+* *The equation for $`\partial_e u`.* Moving $`\partial_e` across the energy form
+  ({name (full := TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral)}`energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral`)
+  shows that $`d = \partial_e u` solves $`-\partial_i(a^{ij} \partial_j d) = -\operatorname{div} G`
+  on $`B \cap H`, with $`G = -f e - (\partial_e a) P`
+  ({name (full := TauCeti.PDE.energyFormH1_eq_setIntegral_inner_of_eq_neg_sub)}`energyFormH1_eq_setIntegral_inner_of_eq_neg_sub`).
+  Products of bounded Hölder functions are Hölder, so $`G` is $`\alpha`-Hölder on the closed
+  half-ball
+  ({name (full := TauCeti.PDE.exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm)}`exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm`,
+  applied to $`f` composed with the fold across the hyperplane, which is $`1`-Lipschitz and fixes
+  the closed half-space, {name}`TauCeti.lipschitzWith_one_ite_hyperplaneReflection`). Composed with
+  the fold, $`G` becomes $`\alpha`-Hölder on the whole ball $`B(y_0, r / 2)` without changing the
+  equation, which only sees $`B \cap H`.
+* *Schauder for $`\partial_e u`.* Since $`d \in H^1_0(H)`, its zero extension vanishes on
+  $`B \setminus H`, and the Schauder estimate up to a flat boundary for a divergence datum,
+  {name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm)}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm`,
   applies to it.
-* **The normal direction.** Let `e = ν / ‖ν‖`. Since `u ∈ H²(H)`, the weak derivatives of `u`
-  lie in `H¹(H)`, and the equation holds almost everywhere on `B(y₀, r / 4) ∩ H`, where the
-  coefficients are `C¹` (`TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`):
-  `∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼu + aⁱʲ ∂ᵢ∂ⱼu) = -f`. In it every second derivative but `∂ₑ∂ₑu` has a tangential
-  direction, by the symmetry of second derivatives
-  (`TauCeti.W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn`), and the coefficient of `∂ₑ∂ₑu` is
-  `⟪e, a e⟫ ≥ λ`. Solving for it expresses `∇(∂ₑu)` almost everywhere through `f`, `a`, `∂a`, `∇u`
-  and the tangential second derivatives, a field that is `α`-Hölder on the closed half-ball.
-* **The precise representative.** A function equal almost everywhere on `B(y₀, ρ) ∩ H` to a field
-  continuous on the closed half-ball has that field as its precise representative there
-  (`TauCeti.MeasureTheory.preciseRepresentative_restrict_setOf_lt_inner_eq_of_continuousOn`).
-  A general direction `w` is `⟪e, w⟫ e` plus a tangential direction.
-* **Localization.** Near `closedBall y₀ (3r/4)` the field `a` agrees with a Lipschitz field `a'`
-  uniformly elliptic on the whole space (`UniformlyEllipticOn.exists_lipschitzWith_eqOn`). For a
-  cutoff `ψ` equal to one near `closedBall y₀ (r / 2)`, the product `ψ u`, extended by zero, lies
-  in `H¹₀(H)` and solves `-∂ᵢ(a'ⁱʲ ∂ⱼw) = g` in `H`, where `g = f` and `ψ u = u` on
-  `B(y₀, r / 2) ∩ H` since `ψ = 1` near there
-  (`exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`). The half-space theorem applies to it on
-  `B(y₀, r / 2)`.
+* *The normal direction.* Let $`e = \nu / \|\nu\|`. Since $`u \in H^2(H)`, the weak derivatives of
+  $`u` lie in $`H^1(H)`, and the equation holds almost everywhere on $`B(y_0, r / 4) \cap H`, where
+  the coefficients are $`C^1` ({name}`TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`):
+  $`\sum_{ij} (\partial_i a^{ij} \partial_j u + a^{ij} \partial_i \partial_j u) = -f`. In it every
+  second derivative but $`\partial_e \partial_e u` has a tangential direction, by the symmetry of
+  second derivatives ({name}`TauCeti.W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn`), and the
+  coefficient of $`\partial_e \partial_e u` is $`\langle e, a e\rangle \ge \lambda`. Solving for it
+  expresses $`\nabla(\partial_e u)` almost everywhere through $`f`, $`a`, $`\partial a`, $`\nabla u`
+  and the tangential second derivatives, a field that is $`\alpha`-Hölder on the closed half-ball.
+* *The precise representative.* A function equal almost everywhere on $`B(y_0, \rho) \cap H` to a
+  field continuous on the closed half-ball has that field as its precise representative there
+  ({name}`TauCeti.MeasureTheory.preciseRepresentative_restrict_setOf_lt_inner_eq_of_continuousOn`).
+  A general direction $`w` is $`\langle e, w\rangle e` plus a tangential direction.
+* *Localization.* Near $`\operatorname{closedBall}(y_0, 3r/4)` the field $`a` agrees with a
+  Lipschitz field $`a'` uniformly elliptic on the whole space
+  ({name (full := TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn)}`UniformlyEllipticOn.exists_lipschitzWith_eqOn`).
+  For a cutoff $`\psi` equal to one near $`\operatorname{closedBall}(y_0, r / 2)`, the product
+  $`\psi u`, extended by zero, lies in $`H^1_0(H)` and solves
+  $`-\partial_i(a'^{ij} \partial_j w) = g` in $`H`, where $`g = f` and $`\psi u = u` on
+  $`B(y_0, r / 2) \cap H` since $`\psi = 1` near there
+  ({name (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq)}`exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`).
+  The half-space theorem applies to it on $`B(y_0, r / 2)`.
 
 ## Main declarations
 
-* `exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`: the
-  tangential second derivatives of the solution are `α`-Hölder up to the flat boundary.
-* `exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`: all
-  second derivatives of the solution are `α`-Hölder up to the flat boundary.
-* `exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`: all second derivatives
-  of a solution vanishing on a flat portion of the boundary of a general domain are `α`-Hölder up
-  to that portion.
-* `exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`: the same
-  in Sobolev form, with a `W^{2,2}` element whose weak gradient and weak Hessian have `α`-Hölder
-  representatives up to that portion.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`:
+  the tangential second derivatives of the solution are $`\alpha`-Hölder up to the flat boundary.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient)}`exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`:
+  all second derivatives of the solution are $`\alpha`-Hölder up to the flat boundary.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq)}`exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`:
+  all second derivatives of a solution vanishing on a flat portion of the boundary of a general
+  domain are $`\alpha`-Hölder up to that portion.
+* {forward (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`:
+  the same in Sobolev form, with a $`W^{2,2}` element whose weak gradient and weak Hessian have
+  $`\alpha`-Hölder representatives up to that portion.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the `C^{1,α}` estimate up to the boundary) and Lemma 6.18 (`C^{2,α}` regularity
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Theorem
+  8.33 (the $`C^{1,\alpha}` estimate up to the boundary) and Lemma 6.18 ($`C^{2,\alpha}` regularity
   at the boundary).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.4.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, proof of Theorem 4 (the normal
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, proof of Theorem 4 (the normal
   second derivative recovered from the equation).
 -/
 
@@ -150,26 +166,29 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The zero extension of `w ∈ H¹₀(H)` to the whole space, restricted to an open set `U`. -/
+/-- The zero extension of $`w \in H^1_0(H)` to the whole space, restricted to an open set {lean}`U`.
+-/
 private noncomputable def extendRestrict {H : Opens E} (w : W1p0 volume H 2) (U : Opens E) :
     W1p volume U 2 :=
   W1p.restrictL (le_top : U ≤ ⊤) ((W1p0.extendByZeroL (le_top : H ≤ ⊤) w :
     W1p0 volume (⊤ : Opens E) 2) : W1p volume (⊤ : Opens E) 2)
 
-/-- Restricting `extendRestrict w U` to `U ∩ H` gives the restriction of `w` to `U ∩ H`. -/
+/-- Restricting {lean}`extendRestrict w U` to $`U \cap H` gives the restriction of {lean}`w` to
+$`U \cap H`. -/
 private theorem restrictL_extendRestrict {U H : Opens E} (w : W1p0 volume H 2) :
     W1p.restrictL (inf_le_left : U ⊓ H ≤ U) (extendRestrict w U) =
       W1p.restrictL (inf_le_right : U ⊓ H ≤ H) (w : W1p volume H 2) := by
   rw [extendRestrict, W1p.restrictL_restrictL, W1p0.restrictL_extendByZeroL_of_le]
 
-/-- The zero extension of `w ∈ H¹₀(H)`, restricted to an open set `U`, vanishes on `U ∖ H`. -/
+/-- The zero extension of $`w \in H^1_0(H)`, restricted to an open set {lean}`U`, vanishes on
+$`U \setminus H`. -/
 private theorem ae_value_extendRestrict_eq_zero {U H : Opens E} (w : W1p0 volume H 2) :
     ∀ᵐ x ∂volume.restrict U, x ∉ H → W1p.value (extendRestrict w U) x = 0 := by
   filter_upwards [W1p0.value_restrictL_extendByZeroL_ae (le_top : H ≤ ⊤) (le_top : U ≤ ⊤) w]
     with x hx hxH
   rw [extendRestrict, hx, indicator_of_notMem hxH]
 
-/-- On `U ∩ H`, the gradient of `extendRestrict w U` is the gradient of `w`. -/
+/-- On $`U \cap H`, the gradient of {lean}`extendRestrict w U` is the gradient of {lean}`w`. -/
 private theorem gradient_extendRestrict_ae_eq {U H : Opens E} (w : W1p0 volume H 2) :
     (W1p.gradient (extendRestrict w U) : E → E) =ᵐ[volume.restrict ((U : Set E) ∩ H)]
       W1p.gradient (w : W1p volume H 2) := by
@@ -178,8 +197,8 @@ private theorem gradient_extendRestrict_ae_eq {U H : Opens E} (w : W1p0 volume H
     ae_restrict_mem (U.isOpen.measurableSet.inter H.isOpen.measurableSet)] with y hy hyUH
   rw [extendRestrict, hy, indicator_of_mem hyUH.2]
 
-/-- At the points of `U`, the precise representative for the Lebesgue measure on `H` of the
-gradient of `extendRestrict w U` is that of the gradient of `w`. -/
+/-- At the points of {lean}`U`, the precise representative for the Lebesgue measure on {lean}`H` of
+the gradient of {lean}`extendRestrict w U` is that of the gradient of {lean}`w`. -/
 private theorem preciseRepresentative_gradient_extendRestrict {U H : Opens E}
     (w : W1p0 volume H 2) {x : E} (hx : x ∈ U) :
     preciseRepresentative (volume.restrict (H : Set E))
@@ -190,11 +209,12 @@ private theorem preciseRepresentative_gradient_extendRestrict {U H : Opens E}
   rw [Measure.restrict_restrict U.isOpen.measurableSet]
   exact gradient_extendRestrict_ae_eq w
 
-/-- **Step 1: `∇u` is Hölder up to the boundary.** For the solution `u ∈ H¹₀(H)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`, with `a` uniformly elliptic on `B(y₀, r)` and `α`-Hölder on
-`closedBall y₀ (3r / 4)`, and `f` bounded on the points of `H` in that ball, the precise
-representative for the Lebesgue measure on `H` of the gradient of the zero extension of `u` to
-`B = B(y₀, 3r / 4)` is `α`-Hölder on `closedBall y₀ (r / 2) ∩ {c₀ ≤ ⟪y, ν⟫}`. -/
+/-- *Step 1: $`\nabla u` is Hölder up to the boundary.* For the solution $`u \in H^1_0(H)` of
+$`-\partial_i(a^{ij} \partial_j u) = f`, with {lean}`a` uniformly elliptic on $`B(y_0, r)` and
+{lean}`α`-Hölder on $`\operatorname{closedBall}(y_0, 3r / 4)`, and {lean}`f` bounded on the points
+of {lean}`H` in that ball, the precise representative for the Lebesgue measure on {lean}`H` of the
+gradient of the zero extension of {lean}`u` to $`B = B(y_0, 3r / 4)` is {lean}`α`-Hölder on
+$`\operatorname{closedBall}(y_0, r / 2) \cap \{c_0 \le \langle y, \nu\rangle\}`. -/
 private theorem exists_holderOnWith_preciseRepresentative_gradient_extendRestrict {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {H B : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -236,9 +256,9 @@ private theorem exists_holderOnWith_preciseRepresentative_gradient_extendRestric
       filter_upwards [W1p.value_ofTestFunctionₗ_ae (mu := volume) (p := 2) φ] with x hx
       rw [hx]) (by positivity) (hB ▸ hth)⟩
 
-/-- If `f` is `α`-Hölder up to the boundary near each point of the closed half-ball
-`B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}`, then `f` composed with the fold across the boundary hyperplane is
-`α`-Hölder near each point of the whole ball `B(y₀, r)`. -/
+/-- If {lean}`f` is {lean}`α`-Hölder up to the boundary near each point of the closed half-ball
+$`B(y_0, r) \cap \{c_0 \le \langle y, \nu\rangle\}`, then {lean}`f` composed with the fold across
+the boundary hyperplane is {lean}`α`-Hölder near each point of the whole ball $`B(y_0, r)`. -/
 private theorem holderOnWith_comp_fold_ball {α : ℝ≥0} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0) {y₀ : E}
     (hy₀ : ⟪y₀, ν⟫_ℝ = c₀) {r : ℝ} {f : E → ℝ}
     (hfH : ∀ x ∈ ball y₀ r ∩ {y | c₀ ≤ ⟪y, ν⟫_ℝ}, ∃ ρ > 0, ∃ L : ℝ≥0,
@@ -255,11 +275,12 @@ private theorem holderOnWith_comp_fold_ball {α : ℝ≥0} {ν : E} {c₀ : ℝ}
     ⟨(hF.dist_le_mul y x).trans_lt (by rwa [NNReal.coe_one, one_mul]),
       le_inner_ite_hyperplaneReflection hν c₀ y⟩
 
-/-- **Step 1, assembled: `∇u` has a Hölder representative up to the boundary.** Under the
-hypotheses of the main theorem on `a` and `f` near `y₀`, the gradient of the solution `u` agrees
-almost everywhere on `B(y₀, 3r / 4) ∩ H` with a function that is `α`-Hölder on the closed half-ball
-`closedBall y₀ (r / 2) ∩ {c₀ ≤ ⟪y, ν⟫}`, the precise representative of the gradient of the zero
-extension of `u` to `B(y₀, 3r / 4)`. -/
+/-- *Step 1, assembled: $`\nabla u` has a Hölder representative up to the boundary.* Under the
+hypotheses of the main theorem on {lean}`a` and {lean}`f` near {lean}`y₀`, the gradient of the
+solution {lean}`u` agrees almost everywhere on $`B(y_0, 3r / 4) \cap H` with a function that is
+{lean}`α`-Hölder on the closed half-ball
+$`\operatorname{closedBall}(y_0, r / 2) \cap \{c_0 \le \langle y, \nu\rangle\}`, the precise
+representative of the gradient of the zero extension of {lean}`u` to $`B(y_0, 3r / 4)`. -/
 private theorem exists_holderOnWith_and_ae_eq_gradient {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {H : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ} {y₀ : E}
@@ -292,11 +313,13 @@ private theorem exists_holderOnWith_and_ae_eq_gradient {α : ℝ≥0} (hα : 0 <
     B.isOpen inter_subset_left).symm.trans
     (gradient_extendRestrict_ae_eq u)⟩
 
-/-- **Step 2: the folded datum is Hölder.** If the derivatives of the entries of `a` are
-`α`-Hölder near each point of `B(y₀, r)`, `f` is `α`-Hölder up to the boundary near each point of
-`B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}` and `P` is `α`-Hölder on the closed half-ball
-`S = closedBall y₀ (r / 2) ∩ {c₀ ≤ ⟪y, ν⟫}`, then the datum `G = -f e - (∂ₑa) P`, composed with the
-fold across the boundary hyperplane, is `α`-Hölder on the whole ball `B(y₀, r / 2)`. -/
+/-- *Step 2: the folded datum is Hölder.* If the derivatives of the entries of {lean}`a` are
+{lean}`α`-Hölder near each point of $`B(y_0, r)`, {lean}`f` is {lean}`α`-Hölder up to the boundary
+near each point of $`B(y_0, r) \cap \{c_0 \le \langle y, \nu\rangle\}` and {lean}`P` is
+{lean}`α`-Hölder on the closed half-ball
+$`S = \operatorname{closedBall}(y_0, r / 2) \cap \{c_0 \le \langle y, \nu\rangle\}`, then the datum
+$`G = -f e - (\partial_e a) P`, composed with the fold across the boundary hyperplane, is
+{lean}`α`-Hölder on the whole ball $`B(y_0, r / 2)`. -/
 private theorem exists_holderOnWith_datum_comp_fold {α : ℝ≥0} (hα : 0 < α) {ν : E} {c₀ : ℝ}
     (hν : ν ≠ 0) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {y₀ : E} (hy₀ : ⟪y₀, ν⟫_ℝ = c₀)
     {r : ℝ} (hr : 0 < r)
@@ -328,12 +351,13 @@ private theorem exists_holderOnWith_datum_comp_fold {α : ℝ≥0} (hα : 0 < α
   refine ⟨K, h.congr fun y _ => ?_⟩
   simp only [Function.comp_apply, le_inner_ite_hyperplaneReflection hν c₀ y, ↓reduceIte]
 
-/-- **Step 3: the equation for `∂ₑu`.** Let `u ∈ H¹(H)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `H`, with the
-entries of `a` `C¹` on an open set `W` containing the closure of `B ∩ H` and `B ∩ H` relatively
-compact, and let `d ∈ H¹₀(H)` be the weak derivative of `u` along `e`. If `P = ∇u` almost
-everywhere on `B ∩ H`, then the zero extension of `d` to `B` solves `-∂ᵢ(aⁱʲ ∂ⱼd) = -div G` on
-`B ∩ H`, for `G` the datum `-f e - (∂ₑa) P` composed with the fold, which is the identity on
-`H`. -/
+/-- *Step 3: the equation for $`\partial_e u`.* Let $`u \in H^1(H)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`H`, with the entries of {lean}`a` $`C^1` on an
+open set {lean}`W` containing the closure of $`B \cap H` and $`B \cap H` relatively compact, and let
+$`d \in H^1_0(H)` be the weak derivative of {lean}`u` along {lean}`e`. If $`P = \nabla u` almost
+everywhere on $`B \cap H`, then the zero extension of {lean}`d` to {lean}`B` solves
+$`-\partial_i(a^{ij} \partial_j d) = -\operatorname{div} G` on $`B \cap H`, for $`G` the datum
+$`-f e - (\partial_e a) P` composed with the fold, which is the identity on {lean}`H`. -/
 private theorem energyFormH1_extendRestrict_eq_setIntegral_inner {H B : Opens E} {W : Set E}
     {ν : E} {c₀ : ℝ} (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hBc : IsCompact (closure (((B ⊓ H : Opens E)) : Set E))) (hW : IsOpen W)
@@ -374,21 +398,26 @@ private theorem energyFormH1_extendRestrict_eq_setIntegral_inner {H B : Opens E}
   have hxν : c₀ ≤ ⟪x, ν⟫_ℝ := ((hH x).1 hx.2).le
   simp only [Function.comp_apply, hxν, ↓reduceIte]
 
-/-- **Tangential second derivatives are Hölder up to a flat boundary.** Let `0 < α < 1`, let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `u ∈ H¹₀(H)` be a weak solution of the Dirichlet
-problem `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `H`, that is `∫_H ⟨a ∇u, ∇v⟩ = ∫_H f v` for every `v ∈ H¹₀(H)`.
-Suppose that `a` is uniformly elliptic with constants `λ, Λ` on `H` and Lipschitz there, and that
-`f ∈ L²(H)`. Let `y₀` lie on the boundary hyperplane and `r > 0`, and suppose that the entries of
-`a` are `C¹` on `B(y₀, r)`, that `a` is uniformly elliptic on `B(y₀, r)`, that the derivatives
-of its entries are `α`-Hölder near each point of `B(y₀, r)`, and that `f` is `α`-Hölder up to the
-boundary near each point of `B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}`: on `B(x, ρ) ∩ {c₀ ≤ ⟪y, ν⟫}` for some
-`ρ > 0`. The values of `f` outside the closed half-space play no role.
+/-- *Tangential second derivatives are Hölder up to a flat boundary.* Let $`0 < \alpha < 1`, let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let $`u \in H^1_0(H)` be a weak
+solution of the Dirichlet problem $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`H`, that is
+$`\int_H \langle a \nabla u, \nabla v\rangle = \int_H f v` for every $`v \in H^1_0(H)`. Suppose that
+{lean}`a` is uniformly elliptic with constants $`\lambda, \Lambda` on {lean}`H` and Lipschitz there,
+and that $`f \in L^2(H)`. Let {lean}`y₀` lie on the boundary hyperplane and $`r > 0`, and suppose
+that the entries of {lean}`a` are $`C^1` on $`B(y_0, r)`, that {lean}`a` is uniformly elliptic on
+$`B(y_0, r)`, that the derivatives of its entries are {lean}`α`-Hölder near each point of
+$`B(y_0, r)`, and that {lean}`f` is {lean}`α`-Hölder up to the boundary near each point of
+$`B(y_0, r) \cap \{c_0 \le \langle y, \nu\rangle\}`: on
+$`B(x, \rho) \cap \{c_0 \le \langle y, \nu\rangle\}` for some $`\rho > 0`. The values of {lean}`f`
+outside the closed half-space play no role.
 
-Then for every tangential direction `e`, `⟪e, ν⟫ = 0`, the weak derivative `∂ₑu` lies in `H¹₀(H)`,
-and the precise representative of its gradient for the Lebesgue measure on `H` is `α`-Hölder on
-the closed half-ball `closedBall y₀ (r / 4) ∩ {c₀ ≤ ⟪y, ν⟫}`. At the points of `H` the precise
-representative is `∇∂ₑu` almost everywhere, so the second derivatives `∂_w ∂ₑu` extend
-`α`-Hölder continuously up to the flat boundary near `y₀`. -/
+Then for every tangential direction {lean}`e`, $`\langle e, \nu\rangle = 0`, the weak derivative
+$`\partial_e u` lies in $`H^1_0(H)`, and the precise representative of its gradient for the Lebesgue
+measure on {lean}`H` is {lean}`α`-Hölder on the closed half-ball
+$`\operatorname{closedBall}(y_0, r / 4) \cap \{c_0 \le \langle y, \nu\rangle\}`. At the points of
+{lean}`H` the precise representative is $`\nabla \partial_e u` almost everywhere, so the second
+derivatives $`\partial_w \partial_e u` extend {lean}`α`-Hölder continuously up to the flat boundary
+near {lean}`y₀`. -/
 theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {H : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -455,14 +484,17 @@ theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restric
 
 /-! ### Every second derivative -/
 
-/-- **Solving the equation for the normal second derivative, pointwise.** Let `e` be a unit vector,
-`P` the orthogonal projection onto `(ℝ ∙ e)ᗮ` and `(bᵢ)` the standard basis. Suppose that the
-vector `v`, the gradient of `∂ₑu`, and the vectors `t i`, the gradients of `∂_{P bᵢ} u`, satisfy the
-symmetry `⟪v, P bᵢ⟫ = ⟪t i, e⟫` of second derivatives, and that the equation
-`∑ᵢⱼ (Xᵢⱼ + Aᵢⱼ ∂ᵢ∂ⱼu) = -s` holds with `∂ᵢ∂ⱼu = ⟪⟪e, bⱼ⟫ v + t j, bᵢ⟫`. If `⟪e, A e⟫ ≠ 0`, then
-`v` is determined by `s`, `X`, `A` and the `t i`: its component along `e` is
-`⟪e, A e⟫⁻¹ (-s - ∑ᵢⱼ (Xᵢⱼ + Aᵢⱼ (⟪e, bⱼ⟫ ⟪t i, e⟫ + ⟪t j, bᵢ⟫)))`, and its components along `bₖ`
-orthogonal to `e` are `⟪t k, e⟫`. -/
+/-- *Solving the equation for the normal second derivative, pointwise.* Let {lean}`e` be a unit
+vector, $`P` the orthogonal projection onto {lean}`(ℝ ∙ e)ᗮ` and $`(b_i)` the standard basis.
+Suppose that the vector {lean}`v`, the gradient of $`\partial_e u`, and the vectors $`t(i)`, the
+gradients of $`\partial_{P b_i} u`, satisfy the symmetry
+$`\langle v, P b_i\rangle = \langle t(i), e\rangle` of second derivatives, and that the equation
+$`\sum_{ij} (X_{ij} + A_{ij} \partial_i \partial_j u) = -s` holds with
+$`\partial_i \partial_j u = \langle \langle e, b_j\rangle v + t(j), b_i\rangle`. If
+$`\langle e, A e\rangle \ne 0`, then {lean}`v` is determined by {lean}`s`, {lean}`X`, {lean}`A` and
+the $`t(i)`: its component along {lean}`e` is
+$`\langle e, A e\rangle^{-1} \left(-s - \sum_{ij} \left(X_{ij} + A_{ij} (\langle e, b_j\rangle \langle t(i), e\rangle + \langle t(j), b_i\rangle)\right)\right)`,
+and its components along $`b_k` orthogonal to {lean}`e` are $`\langle t(k), e\rangle`. -/
 private theorem eq_smul_add_sum_of_sum_sum_eq_neg {e : E} (he : ‖e‖ = 1)
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hA : matrixBilinearForm A e e ≠ 0)
     {X : Fin (n + 1) → Fin (n + 1) → ℝ} {s : ℝ} {v : E} {t : Fin (n + 1) → E}
@@ -498,11 +530,12 @@ private theorem eq_smul_add_sum_of_sum_sum_eq_neg {e : E} (he : ‖e‖ = 1)
   calc v = ⟪e, v⟫_ℝ • e + P v := (hdec v).symm
     _ = _ := by rw [hPv, real_inner_comm, (eq_inv_mul_iff_mul_eq₀ hA).2 key]
 
-/-- The candidate for the gradient of the normal derivative `∂ₑu`, for a unit normal `e`: its
-component along `e` is `∂ₑ∂ₑu` solved for from the equation
-`∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼu + aⁱʲ ∂ᵢ∂ⱼu) = -f`, with `P` in place of `∇u` and `g i` in place of the gradient of
-the tangential derivative `∂_{P bᵢ}u`, and its components along the `bₖ` orthogonal to `e` are the
-tangential derivatives `⟪g k, e⟫` of `∂ₑu`. -/
+/-- The candidate for the gradient of the normal derivative $`\partial_e u`, for a unit normal
+{lean}`e`: its component along {lean}`e` is $`\partial_e \partial_e u` solved for from the equation
+$`\sum_{ij} (\partial_i a^{ij} \partial_j u + a^{ij} \partial_i \partial_j u) = -f`, with {lean}`P`
+in place of $`\nabla u` and $`g(i)` in place of the gradient of the tangential derivative
+$`\partial_{P b_i} u`, and its components along the $`b_k` orthogonal to {lean}`e` are the
+tangential derivatives $`\langle g(k), e\rangle` of $`\partial_e u`. -/
 private noncomputable def normalField (a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (f : E → ℝ)
     (P : E → E) (g : Fin (n + 1) → E → E) (e x : E) : E :=
   ((matrixBilinearForm (a x) e e)⁻¹ * (-f x - ∑ i, ∑ j,
@@ -512,9 +545,9 @@ private noncomputable def normalField (a : E → Matrix (Fin (n + 1)) (Fin (n + 
         ⟪g j x, EuclideanSpace.basisFun (Fin (n + 1)) ℝ i⟫_ℝ)))) • e +
     ∑ k, ⟪g k x, e⟫_ℝ • EuclideanSpace.basisFun (Fin (n + 1)) ℝ k
 
-/-- **The candidate field is Hölder** on a compact set `S` on which `f`, the entries of `a` and
-their derivatives, `⟪e, a e⟫⁻¹`, `P` and the `g k` are `α`-Hölder: it is built from them by sums and
-products. -/
+/-- *The candidate field is Hölder* on a compact set {lean}`S` on which {lean}`f`, the entries of
+{lean}`a` and their derivatives, $`\langle e, a e\rangle^{-1}`, {lean}`P` and the $`g(k)` are
+{lean}`α`-Hölder: it is built from them by sums and products. -/
 private theorem exists_holderOnWith_normalField {α : ℝ≥0} (hα : 0 < α) {S : Set E}
     (hSc : IsCompact S) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {f : E → ℝ} {P : E → E}
     {g : Fin (n + 1) → E → E} {e : E} (hf : ∃ C, HolderOnWith C α (fun x => -f x) S)
@@ -554,11 +587,12 @@ private theorem exists_holderOnWith_normalField {α : ℝ≥0} (hα : 0 < α) {S
   exact ⟨_, (h₁.add (HolderOnWith.sum (s := Finset.univ) fun k _ => h₂ k)).congr fun x _ => by
     simp only [normalField, Pi.add_apply, Pi.neg_apply, sub_eq_add_neg, b]⟩
 
-/-- **The ingredients of the candidate field are Hölder.** Under the hypotheses of the main
-theorem on `a` and `f` near `y₀`, on the compact closed half-ball
-`S = closedBall y₀ (r / 4) ∩ {c₀ ≤ ⟪y, ν⟫}` the functions `-f`, the entries of `a` and their
-derivatives and `⟪e, a e⟫⁻¹`, for a unit vector `e`, are `α`-Hölder; so, if `P` and the `g k` are
-`α`-Hölder on `S`, then so is the candidate field `normalField a f P g e`. -/
+/-- *The ingredients of the candidate field are Hölder.* Under the hypotheses of the main theorem on
+{lean}`a` and {lean}`f` near {lean}`y₀`, on the compact closed half-ball
+$`S = \operatorname{closedBall}(y_0, r / 4) \cap \{c_0 \le \langle y, \nu\rangle\}` the functions
+$`-f`, the entries of {lean}`a` and their derivatives and $`\langle e, a e\rangle^{-1}`, for a unit
+vector {lean}`e`, are {lean}`α`-Hölder; so, if {lean}`P` and the $`g(k)` are {lean}`α`-Hölder on
+$`S`, then so is the candidate field {lean}`normalField a f P g e`. -/
 private theorem exists_holderOnWith_normalField_closedBall {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {ν : E} {c₀ : ℝ} (hν : ν ≠ 0) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
     {y₀ : E} (hy₀ : ⟪y₀, ν⟫_ℝ = c₀) {r : ℝ} (hr : 0 < r)
@@ -600,13 +634,14 @@ private theorem exists_holderOnWith_normalField_closedBall {α : ℝ≥0} (hα :
         (norm_inv_matrixBilinearForm_self_le (hellB.mono_set hSr) hx e).trans
           (Real.le_coe_toNNReal _)) hα1.le⟩
 
-/-- **The gradient of the normal derivative agrees with the candidate field.** Let `e` be a unit
-normal of `H`, let `u` solve the equation on `H` with `a` `C¹` and elliptic on `B(y₀, r)`, let `d`
-be the weak derivative of `u` along `e` and `dt k ∈ H¹₀(H)` that along the tangential direction
-`P bₖ`, with `P` the orthogonal projection onto `(ℝ ∙ e)ᗮ`. If `∇u = P'` and `∇(dt k) = g k`
-almost everywhere on `B(y₀, r / 4) ∩ H`, then `∇d = normalField a f P' g e` there: the equation
-holds almost everywhere on `B(y₀, r / 4) ∩ H`, and is solved for `∂ₑ∂ₑu` by
-`eq_smul_add_sum_of_sum_sum_eq_neg`. -/
+/-- *The gradient of the normal derivative agrees with the candidate field.* Let {lean}`e` be a unit
+normal of {lean}`H`, let {lean}`u` solve the equation on {lean}`H` with {lean}`a` $`C^1` and
+elliptic on $`B(y_0, r)`, let {lean}`d` be the weak derivative of {lean}`u` along {lean}`e` and
+$`dt k \in H^1_0(H)` that along the tangential direction $`P b_k`, with $`P` the orthogonal
+projection onto {lean}`(ℝ ∙ e)ᗮ`. If $`\nabla u = P'` and $`\nabla(dt k) = g k` almost everywhere on
+$`B(y_0, r / 4) \cap H`, then $`\nabla d = \operatorname{normalField}(a, f, P', g, e)` there: the
+equation holds almost everywhere on $`B(y_0, r / 4) \cap H`, and is solved for
+$`\partial_e \partial_e u` by {name}`eq_smul_add_sum_of_sum_sum_eq_neg`. -/
 private theorem gradient_ae_eq_normalField {H : Opens E} {e : E} (he : ‖e‖ = 1)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ} {y₀ : E} {r : ℝ} (hr : 0 < r)
     (ha : ∀ i j, ContDiffOn ℝ 1 (fun x => a x i j) (ball y₀ r))
@@ -665,14 +700,16 @@ private theorem gradient_ae_eq_normalField {H : Opens E} {e : E} (he : ‖e‖ =
   simp only [hgx] at hsym
   exact eq_smul_add_sum_of_sum_sum_eq_neg he hA hsym hS
 
-/-- **The normal derivative and a Hölder field its gradient agrees with.** Under the hypotheses of
-`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`, the weak
-derivative `d` of `u` along the unit normal `e = ν / ‖ν‖` exists in `H¹(H)`, and its gradient
-agrees almost everywhere on `B(y₀, r / 4) ∩ H` with a field `G` that is `α`-Hölder on the closed
-half-ball `closedBall y₀ (r / 4) ∩ {c₀ ≤ ⟪y, ν⟫}`. The tangential components of `∇d` are tangential
-derivatives of `∂ₑu`, Hölder by the tangential theorem, and the normal component `∂ₑ∂ₑu` is solved
-for from the equation `∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼu + aⁱʲ ∂ᵢ∂ⱼu) = -f`, in which its coefficient `⟪e, a e⟫` is at
-least `λ`. -/
+/-- *The normal derivative and a Hölder field its gradient agrees with.* Under the hypotheses of
+{name}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`, the weak
+derivative $`d` of {lean}`u` along the unit normal $`e = \nu / \|\nu\|` exists in $`H^1(H)`, and its
+gradient agrees almost everywhere on $`B(y_0, r / 4) \cap H` with a field $`G` that is
+{lean}`α`-Hölder on the closed half-ball
+$`\operatorname{closedBall}(y_0, r / 4) \cap \{c_0 \le \langle y, \nu\rangle\}`. The tangential
+components of $`\nabla d` are tangential derivatives of $`\partial_e u`, Hölder by the tangential
+theorem, and the normal component $`\partial_e \partial_e u` is solved for from the equation
+$`\sum_{ij} (\partial_i a^{ij} \partial_j u + a^{ij} \partial_i \partial_j u) = -f`, in which its
+coefficient $`\langle e, a e\rangle` is at least $`\lambda`. -/
 private theorem exists_hasWeakLineDerivOn_normal_and_ae_eq_holderOnWith {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {H : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -718,22 +755,26 @@ private theorem exists_hasWeakLineDerivOn_normal_and_ae_eq_holderOnWith {α : �
     fun k => W1p.gradient_ae_eq_preciseRepresentative_restrict (dt k : W1p volume H 2)
       isOpen_ball inter_subset_right⟩
 
-/-- **Every second derivative is Hölder up to a flat boundary.** Let `0 < α < 1`, let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `u ∈ H¹₀(H)` be a weak solution of the Dirichlet
-problem `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `H`, that is `∫_H ⟨a ∇u, ∇v⟩ = ∫_H f v` for every `v ∈ H¹₀(H)`.
-Suppose that `a` is uniformly elliptic with constants `λ, Λ` on `H` and Lipschitz there, and that
-`f ∈ L²(H)`. Let `y₀` lie on the boundary hyperplane and `r > 0`, and suppose that the entries of
-`a` are `C¹` on `B(y₀, r)`, that `a` is uniformly elliptic on `B(y₀, r)`, that the derivatives
-of its entries are `α`-Hölder near each point of `B(y₀, r)`, and that `f` is `α`-Hölder up to the
-boundary near each point of `B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}`.
+/-- *Every second derivative is Hölder up to a flat boundary.* Let $`0 < \alpha < 1`, let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let $`u \in H^1_0(H)` be a weak
+solution of the Dirichlet problem $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`H`, that is
+$`\int_H \langle a \nabla u, \nabla v\rangle = \int_H f v` for every $`v \in H^1_0(H)`. Suppose that
+{lean}`a` is uniformly elliptic with constants $`\lambda, \Lambda` on {lean}`H` and Lipschitz there,
+and that $`f \in L^2(H)`. Let {lean}`y₀` lie on the boundary hyperplane and $`r > 0`, and suppose
+that the entries of {lean}`a` are $`C^1` on $`B(y_0, r)`, that {lean}`a` is uniformly elliptic on
+$`B(y_0, r)`, that the derivatives of its entries are {lean}`α`-Hölder near each point of
+$`B(y_0, r)`, and that {lean}`f` is {lean}`α`-Hölder up to the boundary near each point of
+$`B(y_0, r) \cap \{c_0 \le \langle y, \nu\rangle\}`.
 
-Then for every direction `w`, normal ones included, the weak derivative `∂_w u` exists in `H¹(H)`,
-and the precise representative of its gradient for the Lebesgue measure on `H` is `α`-Hölder on
-the closed half-ball `closedBall y₀ (r / 8) ∩ {c₀ ≤ ⟪y, ν⟫}`. So the weak second derivatives of `u`
-have `α`-Hölder representatives up to the flat boundary near `y₀`. For a
-tangential `w` the derivative `∂_w u` even lies in `H¹₀(H)`, with the Hölder bound on the larger
-half-ball `closedBall y₀ (r / 4) ∩ {c₀ ≤ ⟪y, ν⟫}`
-(`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`). -/
+Then for every direction {lean}`w`, normal ones included, the weak derivative $`\partial_w u` exists
+in $`H^1(H)`, and the precise representative of its gradient for the Lebesgue measure on {lean}`H`
+is {lean}`α`-Hölder on the closed half-ball
+$`\operatorname{closedBall}(y_0, r / 8) \cap \{c_0 \le \langle y, \nu\rangle\}`. So the weak second
+derivatives of {lean}`u` have {lean}`α`-Hölder representatives up to the flat boundary near
+{lean}`y₀`. For a tangential {lean}`w` the derivative $`\partial_w u` even lies in $`H^1_0(H)`, with
+the Hölder bound on the larger half-ball
+$`\operatorname{closedBall}(y_0, r / 4) \cap \{c_0 \le \langle y, \nu\rangle\}`
+({name}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_restrict_gradient`). -/
 theorem exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {H : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -795,13 +836,14 @@ theorem exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_res
 
 /-! ### Near a flat portion of the boundary -/
 
-/-- **Localizing a solution near a flat portion of the boundary.** Let `Ω` and `H` be open with
-`Ω ∩ B(y₀, r) = H ∩ B(y₀, r)`, let `a` be uniformly elliptic with `C¹` entries on `B(y₀, r)`, and
-let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` with `f ∈ L²(Ω)` and vanish on `∂Ω ∩ B(y₀, r)`.
-Then there are a Lipschitz field `a'`, uniformly elliptic on the whole space with the constants of
-`a` and equal to `a` on `B(y₀, r / 2)`, a forcing `g ∈ L²(H)` equal to `f` on `B(y₀, r / 2)`, and
-a weak solution `w ∈ H¹₀(H)` of `-∂ᵢ(a'ⁱʲ ∂ⱼw) = g` in `H` that agrees with `u` on
-`Ω ∩ B(y₀, r / 2)`. -/
+/-- *Localizing a solution near a flat portion of the boundary.* Let {lean}`Ω` and {lean}`H` be open
+with $`\Omega \cap B(y_0, r) = H \cap B(y_0, r)`, let {lean}`a` be uniformly elliptic with $`C^1`
+entries on $`B(y_0, r)`, and let $`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f`
+in {lean}`Ω` with $`f \in L^2(\Omega)` and vanish on $`\partial\Omega \cap B(y_0, r)`. Then there
+are a Lipschitz field $`a'`, uniformly elliptic on the whole space with the constants of {lean}`a`
+and equal to {lean}`a` on $`B(y_0, r / 2)`, a forcing $`g \in L^2(H)` equal to {lean}`f` on
+$`B(y_0, r / 2)`, and a weak solution $`w \in H^1_0(H)` of $`-\partial_i(a'^{ij} \partial_j w) = g`
+in {lean}`H` that agrees with {lean}`u` on $`\Omega \cap B(y_0, r / 2)`. -/
 private theorem exists_localized_problem {H Ω : Opens E} {y₀ : E} {r : ℝ} (hr : 0 < r)
     (hΩ : (Ω : Set E) ∩ ball y₀ r = (H : Set E) ∩ ball y₀ r)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -869,26 +911,30 @@ private theorem exists_localized_problem {H Ω : Opens E} {y₀ : E} {r : ℝ} (
   rw [(isWeakSolutionDirichlet_iff g w).1 hw v']
   exact integral_congr_ae (hg₀.mono fun x hx => by simp only [hx])
 
-/-- **Every second derivative is Hölder up to a flat portion of the boundary.** Let `0 < α < 1`,
-let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `y₀` lie on the boundary hyperplane, and let `Ω` be
-open with `Ω ∩ B(y₀, r) = H ∩ B(y₀, r)`, so that `∂Ω ∩ B(y₀, r)` is a piece of the hyperplane.
-Suppose that `a` is uniformly elliptic on `B(y₀, r)`, that its entries are `C¹` there with first
-derivatives `α`-Hölder near each point of the ball, and that `f ∈ L²(Ω)` is `α`-Hölder up to the
-boundary near each point of `B(y₀, r) ∩ {c₀ ≤ ⟪y, ν⟫}`. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, such that
-`ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `B(y₀, r)`: `u` vanishes on
-`∂Ω ∩ B(y₀, r)`.
+/-- *Every second derivative is Hölder up to a flat portion of the boundary.* Let $`0 < \alpha < 1`,
+let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let {lean}`y₀` lie on the
+boundary hyperplane, and let {lean}`Ω` be open with $`\Omega \cap B(y_0, r) = H \cap B(y_0, r)`, so
+that $`\partial\Omega \cap B(y_0, r)` is a piece of the hyperplane. Suppose that {lean}`a` is
+uniformly elliptic on $`B(y_0, r)`, that its entries are $`C^1` there with first derivatives
+{lean}`α`-Hölder near each point of the ball, and that $`f \in L^2(\Omega)` is {lean}`α`-Hölder up
+to the boundary near each point of $`B(y_0, r) \cap \{c_0 \le \langle y, \nu\rangle\}`. Let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`Ω`,
+that is $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`B(y_0, r)`: {lean}`u` vanishes on $`\partial\Omega \cap B(y_0, r)`.
 
-Then for every direction `w`, normal ones included, the weak derivative `∂_w u` exists in `H¹` of
-the half-ball `Ω ∩ B(y₀, r / 16)`, and its gradient agrees almost everywhere there with a field
-that is `α`-Hölder on the closed half-ball `closedBall y₀ (r / 16) ∩ {c₀ ≤ ⟪y, ν⟫}`. So the weak
-second derivatives of `u` have `α`-Hölder representatives up to the flat boundary portion near
-`y₀`.
+Then for every direction {lean}`w`, normal ones included, the weak derivative $`\partial_w u` exists
+in $`H^1` of the half-ball $`\Omega \cap B(y_0, r / 16)`, and its gradient agrees almost everywhere
+there with a field that is {lean}`α`-Hölder on the closed half-ball
+$`\operatorname{closedBall}(y_0, r / 16) \cap \{c_0 \le \langle y, \nu\rangle\}`. So the weak second
+derivatives of {lean}`u` have {lean}`α`-Hölder representatives up to the flat boundary portion near
+{lean}`y₀`.
 
-No regularity of `a` or `f` and no shape of `∂Ω` is assumed away from `B(y₀, r)`: this is the
-local form, near a flat piece of the boundary of an arbitrary open set, of
-`exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`, which
-treats the Dirichlet problem on the whole half-space with coefficients Lipschitz on all of `H`. -/
+No regularity of {lean}`a` or {lean}`f` and no shape of $`\partial\Omega` is assumed away from
+$`B(y_0, r)`: this is the local form, near a flat piece of the boundary of an arbitrary open set, of
+{name}`exists_hasWeakLineDerivOn_w1p_and_holderOnWith_preciseRepresentative_restrict_gradient`,
+which treats the Dirichlet problem on the whole half-space with coefficients Lipschitz on all of
+{lean}`H`. -/
 theorem exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {H Ω : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {y₀ : E} (hy₀ : ⟪y₀, ν⟫_ℝ = c₀) {r : ℝ} (hr : 0 < r)
@@ -958,11 +1004,11 @@ theorem exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq
     with x h1 h2
   rw [h1, h2]
 
-/-- **Hölder second derivatives up to a flat boundary portion, in Sobolev form.** Under the
-hypotheses of `exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`, the
-restriction of `v` to the half-ball `Ω' ∩ B(y₀, r / 16)` is the first-order part of an element of
-`W^{2,2}` there whose weak Hessian and weak gradient agree almost everywhere with fields that are
-`α`-Hölder on the closed half-ball `closure (H ∩ B(y₀, r / 16))`. -/
+/-- *Hölder second derivatives up to a flat boundary portion, in Sobolev form.* Under the hypotheses
+of {name}`exists_hasWeakLineDerivOn_and_holderOnWith_gradient_of_inter_ball_eq`, the restriction of
+{lean}`v` to the half-ball $`\Omega' \cap B(y_0, r / 16)` is the first-order part of an element of
+$`W^{2,2}` there whose weak Hessian and weak gradient agree almost everywhere with fields that are
+{lean}`α`-Hölder on the closed half-ball $`\operatorname{closure}(H \cap B(y_0, r / 16))`. -/
 theorem exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {H Ω' : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {y₀ : E}

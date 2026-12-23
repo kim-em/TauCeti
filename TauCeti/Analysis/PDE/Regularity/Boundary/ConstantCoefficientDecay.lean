@@ -19,75 +19,87 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay estimates at a flat boundary for constant coefficients
 
-Let `H = {x | c₀ < ⟪x, ν⟫}`, let `z` lie on its boundary hyperplane, and let `A` be a constant
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`, `λ > 0`. Let `u ∈ H¹(U)`,
-`B(z, r) ⊆ U`, vanish on `U ∖ H` and solve `-div(A ∇u) = 0` weakly on `U ∩ H`: zero boundary values
-on the flat part of the boundary. With `B_s⁺ = B(z, s) ∩ H` and `0 ≤ ρ ≤ r`, this file proves the
-half-ball versions of the decay estimates for constant coefficients on balls
-(`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero` and
-`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`),
-with `C` depending only on `n`, `λ` and `Λ`:
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}`, let $`z` lie on its boundary hyperplane, and let
+$`A` be a constant matrix with $`\lambda \|\xi\|^2 \le \xi^\top A \xi` and
+$`|\eta^\top A \xi| \le \Lambda \|\eta\| \|\xi\|`, $`\lambda > 0`. Let $`u \in H^1(U)`,
+$`B(z, r) \subseteq U`, vanish on $`U \setminus H` and solve $`-\operatorname{div}(A \nabla u) = 0`
+weakly on $`U \cap H`: zero boundary values on the flat part of the boundary. With
+$`B_s^+ = B(z, s) \cap H` and $`0 \le \rho \le r`, this file proves the half-ball versions of the
+decay estimates for constant coefficients on balls
+({name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero` and
+{name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`),
+with $`C` depending only on $`n`, $`\lambda` and $`\Lambda`:
 
-* `∫_{B_ρ⁺} ‖∇u‖² ≤ C (ρ / r)ⁿ ∫_{B_r⁺} ‖∇u‖²`
-  (`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le`);
-* `∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)^(n + 2) ∫_{B_r⁺} ‖∇u - t ν‖²` for every real `t`, where `p_ρ`
-  is the multiple of `ν` closest to `∇u` in `L²(B_ρ⁺)`
-  (`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`).
+* $`\int_{B_\rho^+} \|\nabla u\|^2 \le C (\rho / r)^n \int_{B_r^+} \|\nabla u\|^2`
+  ({forward}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le`);
+* $`\int_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^{n + 2} \int_{B_r^+} \|\nabla u - t \nu\|^2`
+  for every real $`t`, where $`p_\rho` is the multiple of $`\nu` closest to $`\nabla u` in
+  $`L^2(B_\rho^+)`
+  ({forward}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`).
 
 The first estimate also holds on balls whose centres need not lie on the hyperplane: for
-`B(x₀, R) ⊆ U` with `x₀` anywhere, every `z ∈ B(x₀, R / 4)` and `0 ≤ ρ ≤ R / 4`,
+$`B(x_0, R) \subseteq U` with $`x_0` anywhere, every $`z \in B(x_0, R / 4)` and
+$`0 \le \rho \le R / 4`,
 
-* `∫_{B(z, ρ)} ‖∇u‖² ≤ C (ρ / R)ⁿ ∫_{B(x₀, R)} ‖∇u‖²`
-  (`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`),
+* $`\int_{B(z, \rho)} \|\nabla u\|^2 \le C (\rho / R)^n \int_{B(x_0, R)} \|\nabla u\|^2`
+  ({forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`),
   and in averaged form
-  `⨍_{B(z, ρ)} ‖∇u‖² ≤ C ⨍_{B(x₀, R)} ‖∇u‖²`
-  (`TauCeti.PDE.exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`).
+  $`⨍_{B(z, \rho)} \|\nabla u\|^2 \le C ⨍_{B(x_0, R)} \|\nabla u\|^2`
+  ({forward}`TauCeti.PDE.exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero`).
 
 This is the bound on the frozen problem that the Caffarelli–Peral and Byun–Wang approach to
-`W^{1,p}` estimates needs at balls near the boundary: it bounds the averages of `‖∇u‖²` over all
-balls `B(z, ρ)` with `z ∈ B(x₀, R / 4)` and `0 < ρ ≤ R / 4` by a fixed multiple of its average over
-`B(x₀, R)`, wherever the hyperplane lies.
+$`W^{1,p}` estimates needs at balls near the boundary: it bounds the averages of $`\|\nabla u\|^2`
+over all balls $`B(z, \rho)` with $`z \in B(x_0, R / 4)` and $`0 < \rho \le R / 4` by a fixed
+multiple of its average over $`B(x_0, R)`, wherever the hyperplane lies.
 
-Only multiples of the normal are compared with `∇u`: `t ν` is the gradient of `t (⟪x, ν⟫ - c₀)`,
-which vanishes on the hyperplane. These are the decay estimates of the frozen problem at boundary
-points in Campanato's approach to `C^{1,α}` estimates up to a flat boundary; for the Laplacian on
-`ℝ × E` they are `TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le` and
-`TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`.
+Only multiples of the normal are compared with $`\nabla u`: $`t \nu` is the gradient of
+$`t (\langle x, \nu\rangle - c_0)`, which vanishes on the hyperplane. These are the decay estimates
+of the frozen problem at boundary points in Campanato's approach to $`C^{1,\alpha}` estimates up to
+a flat boundary; for the Laplacian on $`\mathbb{R} \times E` they are
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.BoundaryDecay")}`TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sq_le`
+and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.BoundaryDecay")}`TauCeti.WeaklyHarmonicOn.setIntegral_ball_inter_normalHalfSpace_norm_sub_sq_le`.
 
 ## The argument
 
-Tested against `H¹₀`, the constant-coefficient equation only sees the symmetric part of `A`
-(`TauCeti.PDE.energyFormH1_const_coefficientSymmetricPart`), which has the same constants, so `A`
-may be taken symmetric. The odd reflection of `u` solves the equation with coefficient `A` above
-the hyperplane and `R A R` below it, `R` the linear part of the reflection; this is constant
-exactly when `A ν ∥ ν`.
-The shear `P y = y + (⟪ν, y⟫ - c₀) s`, `s = A ν / ⟪ν, A ν⟫ - ν / ‖ν‖²`, fixes the hyperplane,
-preserves `H` and the Lebesgue measure, and turns `A` into a constant `B` with `B ν ∥ ν`. So the
-odd reflection of `u ∘ P` solves `-div(B ∇w) = 0` on a whole ball centred at `z`
-(`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`), where the estimates
-on balls apply. As `P`, `P⁻¹` and their transposes have norm at most `κ = 1 + Λ / λ`, these
-transfer back to `u`; radii with `κ² ρ > r` are handled by the trivial estimate.
+Tested against $`H^1_0`, the constant-coefficient equation only sees the symmetric part of $`A`
+({name}`TauCeti.PDE.energyFormH1_const_coefficientSymmetricPart`), which has the same constants,
+so $`A` may be taken symmetric. The odd reflection of $`u` solves the equation with coefficient
+$`A` above the hyperplane and $`R A R` below it, $`R` the linear part of the reflection; this is
+constant exactly when $`A \nu \parallel \nu`.
+The shear $`P y = y + (\langle \nu, y\rangle - c_0) s`,
+$`s = A \nu / \langle \nu, A \nu\rangle - \nu / \|\nu\|^2`, fixes the hyperplane, preserves $`H`
+and the Lebesgue measure, and turns $`A` into a constant $`B` with $`B \nu \parallel \nu`. So the
+odd reflection of $`u \circ P` solves $`-\operatorname{div}(B \nabla w) = 0` on a whole ball
+centred at $`z` ({name}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`),
+where the estimates on balls apply. As $`P`, $`P^{-1}` and their transposes have norm at most
+$`\kappa = 1 + \Lambda / \lambda`, these transfer back to $`u`; radii with $`\kappa^2 \rho > r` are
+handled by the trivial estimate.
 
-For a ball `B(z, ρ)` near the boundary, with `t` the signed distance of `z` from the hyperplane,
-there are three cases. If `|t| ≤ ρ`, then `B(z, ρ) ⊆ B(z', 2ρ)` for the foot `z'` of the
-perpendicular from `z`, and the half-ball estimate at `z'` applies; `∇u` vanishes outside `H`. If
-`t < -ρ`, then `B(z, ρ)` lies outside `H` and carries no mass. If `t > ρ`, then `B(z, s) ⊆ H` for
-`s = min t (R / 4)`: the interior estimate on balls bounds the mass on `B(z, ρ)` by that on
-`B(z, s)`, which the first case at radius `t` bounds when `t ≤ R / 4`.
+For a ball $`B(z, \rho)` near the boundary, with $`t` the signed distance of $`z` from the
+hyperplane, there are three cases. If $`|t| \le \rho`, then $`B(z, \rho) \subseteq B(z', 2\rho)`
+for the foot $`z'` of the perpendicular from $`z`, and the half-ball estimate at $`z'` applies;
+$`\nabla u` vanishes outside $`H`. If $`t < -\rho`, then $`B(z, \rho)` lies outside $`H` and
+carries no mass. If $`t > \rho`, then $`B(z, s) \subseteq H` for $`s = \min(t, R / 4)`: the
+interior estimate on balls bounds the mass on $`B(z, \rho)` by that on $`B(z, s)`, which the first
+case at radius $`t` bounds when $`t \le R / 4`.
 
 ## References
 
-* M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
-  Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
-* D. Gilbarg, N. S. Trudinger, *Elliptic PDE of Second Order*, Theorem 8.33 and its proof.
-* L. A. Caffarelli, I. Peral, *On W^{1,p} estimates for elliptic equations in divergence form*,
-  Comm. Pure Appl. Math. **51** (1998), 1–21.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310.
+* M. Giaquinta, L. Martinazzi, _An Introduction to the Regularity Theory for Elliptic Systems,
+  Harmonic Maps and Minimal Graphs_, 2nd ed., Chapter 5.
+* D. Gilbarg, N. S. Trudinger, _Elliptic PDE of Second Order_, Theorem 8.33 and its proof.
+* L. A. Caffarelli, I. Peral, _On_ $`W^{1,p}` _estimates for elliptic equations in divergence form_,
+  Comm. Pure Appl. Math. *51* (1998), 1–21.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310.
 -/
 
 public section
@@ -102,14 +114,15 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-! ### The shear as a change of variables -/
+/-! # The shear as a change of variables -/
 
 section ShearMap
 
 variable {A : Matrix ι ι ℝ} {ν : EuclideanSpace ℝ ι} {c₀ : ℝ}
 
-/-- The affine shear `y ↦ y + (⟪ν, y⟫ - c₀) s` along the conormal shear vector `s` of `A`. When
-`⟪ν, s⟫ = 0`, it fixes the hyperplane `⟪ν, y⟫ = c₀` pointwise and preserves `⟪ν, ·⟫`. -/
+/-- The affine shear $`y \mapsto y + (\langle \nu, y \rangle - c_0) s` along the conormal shear
+vector $`s` of {lean}`A`. When $`\langle \nu, s \rangle = 0`, it fixes the hyperplane
+$`\langle \nu, y \rangle = c_0` pointwise and preserves $`\langle \nu, \cdot \rangle`. -/
 private def boundaryShear (A : Matrix ι ι ℝ) (ν : EuclideanSpace ℝ ι) (c₀ : ℝ)
     (h : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) : EuclideanSpace ℝ ι ≃ₜ EuclideanSpace ℝ ι :=
   (transvectionEquivL h).toHomeomorph.trans (Homeomorph.subRight (c₀ • conormalShearVector A ν))
@@ -145,7 +158,7 @@ private theorem inner_boundaryShear (h : ⟪ν, conormalShearVector A ν⟫_ℝ 
   rw [boundaryShear_apply, real_inner_comm, inner_sub_right, inner_transvectionL h,
     inner_smul_right, h, mul_zero, sub_zero, real_inner_comm]
 
-/-- The shear fixes the points of the hyperplane `⟪x, ν⟫ = c₀`. -/
+/-- The shear fixes the points of the hyperplane $`\langle x, \nu \rangle = c_0`. -/
 private theorem boundaryShear_eq_self (h : ⟪ν, conormalShearVector A ν⟫_ℝ = 0)
     {z : EuclideanSpace ℝ ι} (hz : ⟪z, ν⟫_ℝ = c₀) :
     boundaryShear A ν c₀ h z = z := by
@@ -221,8 +234,8 @@ private theorem differentiable_boundaryShear_symm (h : ⟪ν, conormalShearVecto
   rw [coe_boundaryShear_symm]
   exact fun _ => ((transvectionL ν _).hasFDerivAt.add_const _).differentiableAt
 
-/-- The preimage of `B(z, R) ∩ H` under the inverse shear lies in `U ∩ H` whenever
-`B(z, κ R) ⊆ U` and the shear has norm at most `κ`. -/
+/-- The preimage of $`B(z, R) \cap H` under the inverse shear lies in $`U \cap H` whenever
+$`B(z, \kappa R) \subseteq U` and the shear has norm at most {lean}`κ`. -/
 private theorem preimage_boundaryShear_symm_subset (h : ⟪ν, conormalShearVector A ν⟫_ℝ = 0)
     {z : EuclideanSpace ℝ ι} (hz : ⟪z, ν⟫_ℝ = c₀) {r κ : ℝ} (hκ : 0 < κ)
     (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ) {H U : Set (EuclideanSpace ℝ ι)}
@@ -253,8 +266,8 @@ private theorem energyFormH1_pullback_boundaryShear (h : ⟪ν, conormalShearVec
     funext y; simp only [pullbackPrincipal_apply, fderiv_boundaryShear]
   rw [hA, pullbackDrift_zero, pullbackDensity_zero]
 
-/-- Precomposition with the shear, `W^{1,2}(V) → W^{1,2}(U)`, for open `U` mapped into `V` and a
-bound `κ` on the norm of its linear part. -/
+/-- Precomposition with the shear, $`W^{1,2}(V) \to W^{1,2}(U)`, for open {lean}`U` mapped into
+{lean}`V` and a bound {lean}`κ` on the norm of its linear part. -/
 private def boundaryShearCompL (h : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) {κ : ℝ}
     (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ) {U V : Opens (EuclideanSpace ℝ ι)}
     (hUV : MapsTo (boundaryShear A ν c₀ h) U V) : W1p volume V 2 →L[ℝ] W1p volume U 2 :=
@@ -270,7 +283,8 @@ private theorem value_boundaryShearCompL_ae (h : ⟪ν, conormalShearVector A ν
       fun y => W1p.value u (boundaryShear A ν c₀ h y) :=
   W1p.value_compL_ae _ _ _ _ _ _ _ _ u
 
-/-- The weak gradient of `u ∘ P` is `K (∇u ∘ P)`, for the transposed shear `K x = x + ⟪s, x⟫ ν`. -/
+/-- The weak gradient of $`u \circ P` is $`K (\nabla u \circ P)`, for the transposed shear
+$`K(x) = x + \langle s, x \rangle \nu`. -/
 private theorem gradient_boundaryShearCompL_ae (h : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) {κ : ℝ}
     (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ) {U V : Opens (EuclideanSpace ℝ ι)}
     (hUV : MapsTo (boundaryShear A ν c₀ h) U V) (u : W1p volume V 2) :
@@ -283,17 +297,18 @@ private theorem gradient_boundaryShearCompL_ae (h : ⟪ν, conormalShearVector A
 
 end ShearMap
 
-/-! ### The weak equation in sheared coordinates -/
+/-! # The weak equation in sheared coordinates -/
 
 section Transfer
 
 variable {A : Matrix ι ι ℝ} {ν z : EuclideanSpace ℝ ι} {c₀ r κ : ℝ}
   {U H : Opens (EuclideanSpace ℝ ι)}
 
-/-- **The weak equation in sheared coordinates.** Let `u ∈ H¹(U)` solve `-div(A ∇u) = 0` weakly
-on `U ∩ H`, with `ball z r ⊆ U` and `z` on the hyperplane, and let `h ∈ H¹(ball z (r / κ))` agree
-almost everywhere with `u ∘ P` for the shear `P`. Then `h` solves weakly on `ball z (r / κ) ∩ H`
-the equation with the constant pulled-back matrix. -/
+/-- *The weak equation in sheared coordinates.* Let $`u \in H^1(U)` solve
+$`-\operatorname{div}(A \nabla u) = 0` weakly on $`U \cap H`, with {lean}`ball z r ⊆ U` and
+{lean}`z` on the hyperplane, and let $`h \in H^1(\operatorname{ball}(z, r / \kappa))` agree almost
+everywhere with $`u \circ P` for the shear $`P`. Then {lean}`h` solves weakly on
+{lean}`ball z (r / κ) ∩ H` the equation with the constant pulled-back matrix. -/
 private theorem forall_energyFormH1_restrictL_eq_zero_of_comp_boundaryShear
     (hs : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hz : ⟪z, ν⟫_ℝ = c₀) (hκ : 0 < κ) (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ)
@@ -355,11 +370,12 @@ private theorem forall_energyFormH1_restrictL_eq_zero_of_comp_boundaryShear
   -- `boundaryShearCompL hs hL hPV` is by definition the `W1p.compL` appearing in `hcomp`.
   exact (congrFun key _).symm.trans ((hcomp v).trans (by simp))
 
-/-- **Pulling a weak solution back along the shear.** Let `u ∈ H¹(U)` vanish on `U ∖ H` and
-solve `-div(A ∇u) = 0` weakly on `U ∩ H`, and let `ball z r ⊆ U` with `z` on the hyperplane. If
-the shear `P` and its inverse have linear parts of norm at most `κ`, then `h = u ∘ P` lies in
-`H¹(ball z (r / κ))`, vanishes off `H`, has gradient `K (∇u ∘ P)` with `K` the transposed shear,
-and solves weakly on `ball z (r / κ) ∩ H` the equation with the constant pulled-back matrix. -/
+/-- *Pulling a weak solution back along the shear.* Let $`u \in H^1(U)` vanish on $`U \setminus H`
+and solve $`-\operatorname{div}(A \nabla u) = 0` weakly on $`U \cap H`, and let {lean}`ball z r ⊆ U`
+with {lean}`z` on the hyperplane. If the shear $`P` and its inverse have linear parts of norm at
+most {lean}`κ`, then $`h = u \circ P` lies in $`H^1(\operatorname{ball}(z, r / \kappa))`, vanishes
+off {lean}`H`, has gradient $`K (\nabla u \circ P)` with $`K` the transposed shear, and solves
+weakly on {lean}`ball z (r / κ) ∩ H` the equation with the constant pulled-back matrix. -/
 private theorem exists_comp_boundaryShear (hs : ⟪ν, conormalShearVector A ν⟫_ℝ = 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hz : ⟪z, ν⟫_ℝ = c₀) (hκ : 0 < κ)
     (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ)
@@ -401,7 +417,7 @@ private theorem exists_comp_boundaryShear (hs : ⟪ν, conormalShearVector A ν�
         (W1p.gradient_restrictL_ae hBr u)] with y h1 h2
     rw [h1, h2]
 
-/-- The energy integrand of the reflected constant coefficient `B` is that of `B` itself. -/
+/-- The energy integrand of the reflected constant coefficient $`B` is that of $`B` itself. -/
 private theorem energyIntegrand_reflectPrincipal_pullbackPrincipal
     (hν : ν ≠ 0) (hq : matrixBilinearForm A ν ν ≠ 0)
     (hAs : ∀ η ξ : EuclideanSpace ℝ ι, matrixBilinearForm A η ξ = matrixBilinearForm A ξ η)
@@ -424,8 +440,8 @@ private theorem energyIntegrand_reflectPrincipal_pullbackPrincipal
         (fderiv_boundaryShear hs z)]
   · rw [reflectPrincipal_of_le hx]
 
-/-- The pulled-back matrix is uniformly elliptic, with constants `λ / κ²` and `Λ κ²` when the
-transposed shear and its inverse have norm at most `κ`. -/
+/-- The pulled-back matrix is uniformly elliptic, with constants $`\lambda / \kappa^2` and
+$`\Lambda \kappa^2` when the transposed shear and its inverse have norm at most {lean}`κ`. -/
 private theorem toQuadraticForm'_pullbackPrincipal_boundaryShear_bounds {lam Lam : ℝ}
     (hlam : 0 < lam) (hs : ⟪ν, conormalShearVector A ν⟫_ℝ = 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -468,9 +484,9 @@ private theorem toQuadraticForm'_pullbackPrincipal_boundaryShear_bounds {lam Lam
           mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) h2 2) hLam
       _ = Lam * κ ^ 2 * ‖ξ‖ ^ 2 := by ring
 
-/-- **The odd reflection solves the constant-coefficient equation.** If `h ∈ H¹(B(z, R))`
-vanishes off `H` and solves weakly on `B(z, R) ∩ H` the equation with the pulled-back matrix
-`B`, then its odd reflection `h - h ∘ ρ` solves the same equation weakly on all of `B(z, R)`. -/
+/-- *The odd reflection solves the constant-coefficient equation.* If $`h \in H^1(B(z, R))` vanishes
+off {lean}`H` and solves weakly on $`B(z, R) \cap H` the equation with the pulled-back matrix $`B`,
+then its odd reflection $`h - h \circ \rho` solves the same equation weakly on all of $`B(z, R)`. -/
 private theorem energyFormH1_sub_compHyperplaneReflectionL_eq_zero (hν : ν ≠ 0)
     (hq : matrixBilinearForm A ν ν ≠ 0)
     (hAs : ∀ η ξ : EuclideanSpace ℝ ι, matrixBilinearForm A η ξ = matrixBilinearForm A ξ η)
@@ -513,9 +529,10 @@ private theorem energyFormH1_sub_compHyperplaneReflectionL_eq_zero (hν : ν ≠
     hvan (ℓ := 0) heq v
   exact (congrFun (congrFun he _) _).symm.trans hr
 
-/-- **Back to `u`.** If `∇h = K (∇u ∘ P)` on `B(z, r / κ)` for the shear `P` and its transpose
-`K`, both of norm at most `κ`, then for every real `t`,
-`∫_{B(z, r / κ) ∩ H} ‖∇h - t ν‖² ≤ κ² ∫_{B(z, r) ∩ H} ‖∇u - t ν‖²`. -/
+/-- *Back to {lean}`u`.* If $`\nabla h = K (\nabla u \circ P)` on $`B(z, r / \kappa)` for the shear
+$`P` and its transpose $`K`, both of norm at most {lean}`κ`, then for every real {lean}`t`,
+$`\int_{B(z, r / \kappa) \cap H} \|\nabla h - t \nu\|^2 \le \kappa^2 \int_{B(z, r) \cap H} \|\nabla u - t \nu\|^2`.
+-/
 private theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_of_comp_boundaryShear
     (hs : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hz : ⟪z, ν⟫_ℝ = c₀) (hκ : 0 < κ) (hL : ‖transvectionL ν (conormalShearVector A ν)‖ ≤ κ)
@@ -562,8 +579,9 @@ private theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_of_comp_boundaryS
         exact setIntegral_mono_set hgPint (Filter.Eventually.of_forall fun _ => by positivity)
           (Filter.Eventually.of_forall hYP)
 
-/-- If `∇w = K (∇u ∘ P)` above the hyperplane, then for every vector `c`,
-`∫_{B(z, ρ) ∩ H} ‖∇u - K⁻¹ c‖² ≤ κ² ∫_{B(z, κ ρ)} ‖∇w - c‖²`. -/
+/-- If $`\nabla w = K (\nabla u \circ P)` above the hyperplane, then for every vector {lean}`c`,
+$`\int_{B(z, \rho) \cap H} \|\nabla u - K^{-1} c\|^2 \le \kappa^2 \int_{B(z, \kappa \rho)} \|\nabla w - c\|^2`.
+-/
 private theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_of_boundaryShear
     (hs : ⟪ν, conormalShearVector A ν⟫_ℝ = 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hz : ⟪z, ν⟫_ℝ = c₀) (hκ : 0 < κ) (hL' : ‖transvectionL ν (-conormalShearVector A ν)‖ ≤ κ)
@@ -616,10 +634,11 @@ private theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_of_boundaryShear
           (Filter.Eventually.of_forall fun _ => by positivity)
           (Filter.Eventually.of_forall (hpre.trans inter_subset_left))) (by positivity)
 
-/-- **The reflected sheared solution.** With `κ = 1 + Λ / λ`, there are a constant matrix `B` with
-ellipticity constants `λ / κ²` and `Λ κ²`, a linear map `M` fixing `ν` and a weak solution `w` of
-`-div(B ∇w) = 0` on `B(z, r / κ)`, odd under the reflection, whose ball integrals control the
-half-ball integrals of `u`, and conversely. -/
+/-- *The reflected sheared solution.* With $`\kappa = 1 + \Lambda / \lambda`, there are a constant
+matrix $`B` with ellipticity constants $`\lambda / \kappa^2` and $`\Lambda \kappa^2`, a linear map
+$`M` fixing {lean}`ν` and a weak solution $`w` of $`-\operatorname{div}(B \nabla w) = 0` on
+$`B(z, r / \kappa)`, odd under the reflection, whose ball integrals control the half-ball integrals
+of {lean}`u`, and conversely. -/
 private theorem exists_boundaryReflection {lam Lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ η ξ : EuclideanSpace ℝ ι, |η ⬝ᵥ (A *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖)
@@ -704,12 +723,12 @@ private theorem exists_boundaryReflection {lam Lam : ℝ} (hlam : 0 < lam)
 
 end Transfer
 
-/-! ### Decay estimates -/
+/-! # Decay estimates -/
 
 section Decay
 
-/-- The bookkeeping of the decay estimates: a bound at radii `κ ρ ≤ r / κ` and the trivial bound
-at the other radii combine into one decay estimate with exponent `m`. -/
+/-- The bookkeeping of the decay estimates: a bound at radii $`\kappa \rho \le r / \kappa` and the
+trivial bound at the other radii combine into one decay estimate with exponent {lean}`m`. -/
 private theorem le_mul_div_pow_mul_of_le {X Z D κ ρ r : ℝ} (m : ℕ) (hκ : 1 ≤ κ) (hρ : 0 < ρ)
     (hρr : ρ ≤ r) (hZ : 0 ≤ Z) (hD : 0 ≤ D)
     (hsmall : κ * ρ ≤ r / κ → X ≤ κ ^ 2 * (D * (κ * ρ / (r / κ)) ^ m * (2 * κ ^ 2 * Z)))
@@ -736,14 +755,16 @@ private theorem le_mul_div_pow_mul_of_le {X Z D κ ρ r : ℝ} (m : ℕ) (hκ : 
           gcongr
           nlinarith [(by positivity : (0 : ℝ) ≤ 2 * (κ ^ 2) ^ (m + 2) * D)]
 
-/-- **Decay of the `L²` mass of the gradient at a flat boundary, for constant coefficients.** Let
-`n` be the dimension and `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the
-following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary
-hyperplane, and let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`.
-Let `u ∈ H¹(U)` vanish on `U ∖ H`, where `ball z r ⊆ U`, and solve `-div(A ∇u) = 0` weakly on
-`U ∩ H`. Then for `0 ≤ ρ ≤ r`,
+/-- *Decay of the $`L^2` mass of the gradient at a flat boundary, for constant coefficients.* Let
+$`n` be the dimension and $`0 < \lambda`. There is $`C > 0`, depending only on $`n`, $`\lambda` and
+$`\Lambda`, with the following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, let $`z` lie on the boundary hyperplane, and let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H`, where $`\operatorname{ball}(z, r) \subseteq U`, and
+solve $`-\operatorname{div}(A \nabla u) = 0` weakly on $`U \cap H`. Then for $`0 \le \rho \le r`,
 
-`∫_{B(z, ρ) ∩ H} ‖∇u‖² ≤ C (ρ / r)ⁿ ∫_{B(z, r) ∩ H} ‖∇u‖²`. -/
+$`\int_{B(z, \rho) \cap H} \|\nabla u\|^2 \le C (\rho / r)^n \int_{B(z, r) \cap H} \|\nabla u\|^2`.
+-/
 theorem exists_setIntegral_ball_inter_norm_gradient_sq_le {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
       {ν z : EuclideanSpace ℝ ι} {c₀ r ρ : ℝ} {u : W1p volume U 2},
@@ -791,19 +812,22 @@ theorem exists_setIntegral_ball_inter_norm_gradient_sq_le {lam Lam : ℝ} (hlam 
     _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 (by positivity))
         (by positivity)
 
-/-- **Decay of the gradient's distance to the normal constants at a flat boundary, for constant
-coefficients.** Let `n` be the dimension and `0 < λ`. There is `C > 0`, depending only on `n`, `λ`
-and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the
-boundary hyperplane, and let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and
-`|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`. Let `u ∈ H¹(U)` vanish on `U ∖ H`, where `ball z r ⊆ U`, and solve
-`-div(A ∇u) = 0` weakly on `U ∩ H`. Write `B_s⁺ = B(z, s) ∩ H`. Then for `0 ≤ ρ ≤ r` and real `t`,
+/-- *Decay of the gradient's distance to the normal constants at a flat boundary, for constant
+coefficients.* Let $`n` be the dimension and $`0 < \lambda`. There is $`C > 0`, depending only on
+$`n`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on the boundary
+hyperplane, and let $`A` be a matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and
+$`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|`. Let $`u \in H^1(U)` vanish on $`U \setminus H`,
+where $`\operatorname{ball}(z, r) \subseteq U`, and solve $`-\operatorname{div}(A \nabla u) = 0`
+weakly on $`U \cap H`. Write $`B_s^+ = B(z, s) \cap H`. Then for $`0 \le \rho \le r` and real $`t`,
 
-`∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)^(n + 2) ∫_{B_r⁺} ‖∇u - t ν‖²`,
+$`\int_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^{n + 2} \int_{B_r^+} \|\nabla u - t \nu\|^2`,
 
-where `p_ρ = (⟪(∇u)_{B_ρ⁺}, ν⟫ / ‖ν‖²) ν` is the multiple of `ν` closest to `∇u` in `L²(B_ρ⁺)`
-(`TauCeti.setIntegral_norm_sub_inner_setAverage_div_smul_sq_le_of_subset`), so that the
-estimate can be iterated. The multiples of `ν` are the gradients of the linear functions
-`t (⟪x, ν⟫ - c₀)`, which vanish on the hyperplane and solve the equation. -/
+where $`p_\rho = (\langle (\nabla u)_{B_\rho^+}, \nu \rangle / \|\nu\|^2) \nu` is the multiple of
+$`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`
+({name}`TauCeti.setIntegral_norm_sub_inner_setAverage_div_smul_sq_le_of_subset`), so that the
+estimate can be iterated. The multiples of $`\nu` are the gradients of the linear functions
+$`t (\langle x, \nu \rangle - c_0)`, which vanish on the hyperplane and solve the equation. -/
 theorem exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le
     {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
@@ -867,13 +891,14 @@ theorem exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smu
 
 end Decay
 
-/-! ### Balls near the boundary -/
+/-! # Balls near the boundary -/
 
 section NearBoundary
 
 omit [DecidableEq ι] in
-/-- A function in `H¹(U)` that vanishes on `U ∖ H`, for the half-space `H = {x | c₀ < ⟪x, ν⟫}`,
-carries no gradient mass outside `H`: `∫_S ‖∇u‖² = ∫_{S ∩ H} ‖∇u‖²` for measurable `S ⊆ U`. -/
+/-- A function in $`H^1(U)` that vanishes on $`U \setminus H`, for the half-space
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, carries no gradient mass outside {lean}`H`:
+$`\int_S \|\nabla u\|^2 = \int_{S \cap H} \|\nabla u\|^2` for measurable $`S \subseteq U`. -/
 private theorem setIntegral_inter_norm_gradient_sq_eq {U H : Opens (EuclideanSpace ℝ ι)}
     {ν : EuclideanSpace ℝ ι} {c₀ : ℝ} {u : W1p volume U 2} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
@@ -890,8 +915,8 @@ private theorem setIntegral_inter_norm_gradient_sq_eq {U H : Opens (EuclideanSpa
   rw [hx (hSU hxS.1) (hle.lt_of_ne hxeq), norm_zero, zero_pow two_ne_zero]
 
 omit [DecidableEq ι] in
-/-- The `L²` mass of the weak gradient over a subset of `B(x₀, R) ⊆ U` is at most its mass over
-`B(x₀, R)`. -/
+/-- The $`L^2` mass of the weak gradient over a subset of $`B(x_0, R) \subseteq U` is at most its
+mass over $`B(x_0, R)`. -/
 private theorem setIntegral_norm_gradient_sq_le_of_subset_ball {U : Opens (EuclideanSpace ℝ ι)}
     {x₀ : EuclideanSpace ℝ ι} {R : ℝ} {u : W1p volume U 2} (hball : ball x₀ R ⊆ U)
     {S : Set (EuclideanSpace ℝ ι)} (hS : S ⊆ ball x₀ R) :
@@ -902,9 +927,9 @@ private theorem setIntegral_norm_gradient_sq_le_of_subset_ball {U : Opens (Eucli
   exact setIntegral_mono_set hint (Filter.Eventually.of_forall fun _ => by positivity)
     (Filter.Eventually.of_forall hS)
 
-/-- The boundary step: on a ball `B(z, σ)` whose centre lies within `σ` of the hyperplane
-`⟪x, ν⟫ = c₀`, the `L²` mass of `∇u` in `H` decays like `σⁿ`, by the decay estimate at the foot of
-the perpendicular from `z`. -/
+/-- The boundary step: on a ball $`B(z, \sigma)` whose centre lies within $`\sigma` of the
+hyperplane $`\langle x, \nu \rangle = c_0`, the $`L^2` mass of $`\nabla u` in $`H` decays like
+$`\sigma^n`, by the decay estimate at the foot of the perpendicular from $`z`. -/
 private theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_of_abs_le {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
@@ -949,9 +974,10 @@ private theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_of_abs_le {lam
         rw [show 2 * σ / (R / 2) = 4 * (σ / R) by field_simp; ring, mul_pow]
         ring
 
-/-- The interior step: on a ball `B(z, ρ)` whose centre lies in `H` at distance `t > ρ` from the
-hyperplane, the interior decay estimate on `B(z, s) ⊆ H`, `s = min t (R / 4)`, combines with the
-boundary step at radius `t`, or with the trivial bound when `s = R / 4`. -/
+/-- The interior step: on a ball $`B(z, \rho)` whose centre lies in $`H` at distance $`t > \rho`
+from the hyperplane, the interior decay estimate on $`B(z, s) \subseteq H`,
+{forward_lean}`s = min t (R / 4)`, combines with the boundary step at radius $`t`, or with the
+trivial bound when $`s = R / 4`. -/
 private theorem exists_setIntegral_ball_norm_gradient_sq_le_of_mul_lt {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
@@ -1016,16 +1042,18 @@ private theorem exists_setIntegral_ball_norm_gradient_sq_le_of_mul_lt {lam Lam :
         ring
     _ ≤ _ := by gcongr; linarith
 
-/-- **Decay of the `L²` mass of the gradient on balls near a flat boundary, for constant
-coefficients.** Let `n` be the dimension and `0 < λ`. There is `C > 0`, depending only on `n`, `λ`
-and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `A` be a
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`. Let `u ∈ H¹(U)` vanish on `U ∖ H`, where
-`ball x₀ R ⊆ U`, and solve `-div(A ∇u) = 0` weakly on `U ∩ H`. Then for every `z ∈ B(x₀, R / 4)`
-and `0 ≤ ρ ≤ R / 4`,
+/-- *Decay of the $`L^2` mass of the gradient on balls near a flat boundary, for constant
+coefficients.* Let $`n` be the dimension and $`0 < \lambda`. There is $`C > 0`, depending only on
+$`n`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H`, where $`\operatorname{ball}(x_0, R) \subseteq U`, and
+solve $`-\operatorname{div}(A \nabla u) = 0` weakly on $`U \cap H`. Then for every
+$`z \in B(x_0, R / 4)` and $`0 \le \rho \le R / 4`,
 
-`∫_{B(z, ρ)} ‖∇u‖² ≤ C (ρ / R)ⁿ ∫_{B(x₀, R)} ‖∇u‖²`.
+$`\int_{B(z, \rho)} \|\nabla u\|^2 \le C (\rho / R)^n \int_{B(x_0, R)} \|\nabla u\|^2`.
 
-Neither `x₀` nor `z` need lie on the hyperplane, and `B(z, ρ)` may meet it or not. -/
+Neither $`x_0` nor $`z` need lie on the hyperplane, and $`B(z, \rho)` may meet it or not. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}
@@ -1066,19 +1094,21 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_e
           hint hA hA' hν hH hball hu0 hu hz hρ hρR hgt
       _ ≤ _ := by gcongr; linarith
 
-/-- **The gradient's `L²` averages on balls near a flat boundary, for constant coefficients.** Let
-`n` be the dimension and `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the
-following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `A` be a matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`. Let `u ∈ H¹(U)` vanish on `U ∖ H`, where
-`ball x₀ R ⊆ U`, and solve `-div(A ∇u) = 0` weakly on `U ∩ H`. Then for every `z ∈ B(x₀, R / 4)`
-and `0 < ρ ≤ R / 4`,
+/-- *The gradient's $`L^2` averages on balls near a flat boundary, for constant coefficients.* Let
+$`n` be the dimension and $`0 < \lambda`. There is $`C > 0`, depending only on $`n`, $`\lambda` and
+$`\Lambda`, with the following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, and let $`A` be a matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and
+$`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|`. Let $`u \in H^1(U)` vanish on $`U \setminus H`,
+where $`\operatorname{ball}(x_0, R) \subseteq U`, and solve $`-\operatorname{div}(A \nabla u) = 0`
+weakly on $`U \cap H`. Then for every $`z \in B(x_0, R / 4)` and $`0 < \rho \le R / 4`,
 
-`⨍_{B(z, ρ)} ‖∇u‖² ≤ C ⨍_{B(x₀, R)} ‖∇u‖²`.
+$`⨍_{B(z, \rho)} \|\nabla u\|^2 \le C ⨍_{B(x_0, R)} \|\nabla u\|^2`.
 
 This is the counterpart near a flat boundary of the interior bound
-`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: it bounds the
-averages of `‖∇u‖²` over all balls `B(z, ρ)` with `z ∈ B(x₀, R / 4)` and `0 < ρ ≤ R / 4` by a fixed
-multiple of its average over `B(x₀, R)`, uniformly in the position of the hyperplane. -/
+{name}`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: it bounds
+the averages of $`\|\nabla u\|^2` over all balls $`B(z, \rho)` with $`z \in B(x_0, R / 4)` and
+$`0 < \rho \le R / 4` by a fixed multiple of its average over $`B(x_0, R)`, uniformly in the
+position of the hyperplane. -/
 theorem exists_setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_inf_eq_zero {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ}

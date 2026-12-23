@@ -11,39 +11,45 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A coefficient with a Hölder cusp
 
-Fix `0 < α ≤ 1` and a coordinate `i` of `ℝᵈ`. This file studies the divergence-form equation
+Fix $`0 < \alpha \le 1` and a coordinate $`i` of $`\mathbb{R}^d`. This file studies the
+divergence-form equation
 
-`-div(a ∇u) = 0`, `a(x) = (1 + |xᵢ| ^ α) I`,
+$`-\operatorname{div}(a \nabla u) = 0`, $`a(x) = (1 + |x_i|^{\alpha}) I`,
 
-whose coefficient `TauCeti.PDE.cuspCoefficient α i` is `α`-Hölder with constant `1`
-(`TauCeti.PDE.holderWith_matrixBilinearForm_cuspCoefficient`) and uniformly elliptic on every
-slab `|xᵢ| ≤ R` (`TauCeti.PDE.uniformlyEllipticOn_cuspCoefficient`), but no better than
-`α`-Hölder across the hyperplane `xᵢ = 0`. The equation depends on `xᵢ` only, and the function
+whose coefficient {forward_lean}`TauCeti.PDE.cuspCoefficient α i` is $`\alpha`-Hölder with
+constant $`1` ({forward}`TauCeti.PDE.holderWith_matrixBilinearForm_cuspCoefficient`) and
+uniformly elliptic on every slab $`|x_i| \le R`
+({forward}`TauCeti.PDE.uniformlyEllipticOn_cuspCoefficient`), but no better than
+$`\alpha`-Hölder across the hyperplane $`x_i = 0`. The equation depends on $`x_i` only,
+and the function
 
-`u(x) = ∫₀^{xᵢ} (1 + |t| ^ α)⁻¹ dt`
+$`u(x) = \int_0^{x_i} (1 + |t|^{\alpha})^{-1} \, dt`
 
-solves it: its flux `a ∇u` is the constant unit vector `eᵢ`, which is divergence free. Its
-gradient `∇u(x) = (1 + |xᵢ| ^ α)⁻¹ eᵢ` is `α`-Hölder, and no better: it moves by
-`t ^ α / (1 + t ^ α)` between `0` and `t eᵢ`. So `u ∈ C^{1,α}` exactly
-(`exists_energyFormH1_cuspCoefficient_eq_zero_and_holderWith_and_not_holderOnWith_gradient`
-in `TauCeti.PDE`).
+solves it: its flux $`a \nabla u` is the constant unit vector $`e_i`, which is divergence free. Its
+gradient $`\nabla u(x) = (1 + |x_i|^{\alpha})^{-1} e_i` is $`\alpha`-Hölder, and no better: it moves
+by $`t^{\alpha} / (1 + t^{\alpha})` between $`0` and $`t e_i`. So $`u \in C^{1,\alpha}` exactly
+({forward (full := TauCeti.PDE.exists_energyFormH1_cuspCoefficient_eq_zero_and_holderWith_and_not_holderOnWith_gradient)}`exists_energyFormH1_cuspCoefficient_eq_zero_and_holderWith_and_not_holderOnWith_gradient`
+in the namespace TauCeti.PDE).
 
 This shows that the interior Schauder estimate for divergence-form equations
-(`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`
-in `TauCeti.PDE`) is sharp in the Hölder exponent of the coefficients: for `α`-Hölder
-coefficients with `0 < α < 1` it makes `∇u` `α`-Hölder, and the example shows that no exponent
-`β > α` can replace `α` in its conclusion. The example itself holds for every `0 < α ≤ 1`, and
-works in every dimension, including `d = 1`, where it is the equation
-`-((1 + |x| ^ α) u')' = 0` on an interval.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`
+in the namespace TauCeti.PDE) is sharp in the Hölder exponent of the coefficients: for
+$`\alpha`-Hölder coefficients with $`0 < \alpha < 1` it makes $`\nabla u` $`\alpha`-Hölder, and the
+example shows that no exponent $`\beta > \alpha` can replace $`\alpha` in its conclusion. The
+example itself holds for every $`0 < \alpha \le 1`, and works in every dimension, including
+$`d = 1`, where it is the equation $`-((1 + |x|^{\alpha}) u')' = 0` on an interval.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.32 (the interior `C^{1,α}` estimate in divergence form).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.32 (the interior $`C^{1,\alpha}` estimate in divergence form).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates for equations in
   divergence form with Hölder continuous coefficients).
@@ -64,19 +70,21 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ℝ≥0}
 
 /-! ### The coefficient -/
 
-/-- The coefficient field `(1 + |xᵢ| ^ α) I` on `ℝᵈ`: uniformly elliptic on bounded sets and,
-for `α ≤ 1`, `α`-Hölder, with a cusp along the hyperplane `xᵢ = 0`. -/
+/-- The coefficient field $`(1 + |x_i|^{\alpha}) I` on $`\mathbb{R}^d`: uniformly elliptic on
+bounded sets and, for $`\alpha \le 1`, {lean}`α`-Hölder, with a cusp along the hyperplane
+$`x_i = 0`. -/
 def cuspCoefficient (α : ℝ≥0) (i : ι) (x : EuclideanSpace ℝ ι) : Matrix ι ι ℝ :=
   (1 + |x i| ^ (α : ℝ)) • 1
 
 omit [Fintype ι] in
-/-- Unfolding `TauCeti.PDE.cuspCoefficient`. -/
+/-- Unfolding {name}`TauCeti.PDE.cuspCoefficient`. -/
 theorem cuspCoefficient_apply (α : ℝ≥0) (i : ι) (x : EuclideanSpace ℝ ι) :
     cuspCoefficient α i x = (1 + |x i| ^ (α : ℝ)) • 1 :=
   (rfl)
 
 omit [DecidableEq ι] in
-/-- For `α ≤ 1` the cusp `x ↦ |xᵢ| ^ α` is `α`-Hölder with constant `1`. -/
+/-- For $`\alpha \le 1` the cusp $`x \mapsto |x_i|^{\alpha}` is {lean}`α`-Hölder with constant $`1`.
+-/
 private theorem abs_sub_le_dist_rpow (hα : α ≤ 1) (i : ι) (x y : EuclideanSpace ℝ ι) :
     |(|x i| ^ (α : ℝ)) - |y i| ^ (α : ℝ)| ≤ dist x y ^ (α : ℝ) := by
   have h := ((holderWith_norm_rpow (E := ℝ) hα).comp_lipschitzWith_one
@@ -85,8 +93,8 @@ private theorem abs_sub_le_dist_rpow (hα : α ≤ 1) (i : ι) (x y : EuclideanS
   simpa only [Function.comp_apply, Real.norm_eq_abs, Real.dist_eq, NNReal.coe_one,
     one_mul] using h
 
-/-- The cusp coefficient is uniformly elliptic with constants `1` and `1 + R ^ α` on the slab
-`|xᵢ| ≤ R`, in particular on the ball of radius `R` about the origin. -/
+/-- The cusp coefficient is uniformly elliptic with constants $`1` and $`1 + R^{\alpha}` on the slab
+$`|x_i| \le R`, in particular on the ball of radius {lean}`R` about the origin. -/
 theorem uniformlyEllipticOn_cuspCoefficient (α : ℝ≥0) (i : ι) {R : ℝ} (hR : 0 ≤ R) :
     UniformlyEllipticOn {x : EuclideanSpace ℝ ι | |x i| ≤ R} (cuspCoefficient α i) 1
       (1 + R ^ (α : ℝ)) :=
@@ -96,8 +104,8 @@ theorem uniformlyEllipticOn_cuspCoefficient (α : ℝ≥0) (i : ι) {R : ℝ} (h
         have hx : |x i| ≤ R := hx
         gcongr⟩
 
-/-- For `α ≤ 1` the cusp coefficient is `α`-Hölder with constant `1`, measured in the operator
-norm of the attached bilinear forms, as in the divergence-form Schauder estimate. -/
+/-- For $`\alpha \le 1` the cusp coefficient is {lean}`α`-Hölder with constant $`1`, measured in the
+operator norm of the attached bilinear forms, as in the divergence-form Schauder estimate. -/
 theorem holderWith_matrixBilinearForm_cuspCoefficient (hα : α ≤ 1) (i : ι) :
     HolderWith 1 α fun x : EuclideanSpace ℝ ι ↦ matrixBilinearForm (cuspCoefficient α i x) := by
   rw [← holderOnWith_univ]
@@ -114,7 +122,7 @@ theorem holderWith_matrixBilinearForm_cuspCoefficient (hα : α ≤ 1) (i : ι) 
 
 /-! ### The solution -/
 
-/-- The slope `(1 + |t| ^ α)⁻¹` of the solution along `eᵢ`. -/
+/-- The slope $`(1 + |t|^{\alpha})^{-1}` of the solution along $`e_i`. -/
 private def cuspSlope (α : ℝ≥0) (t : ℝ) : ℝ :=
   (1 + |t| ^ (α : ℝ))⁻¹
 
@@ -125,11 +133,11 @@ private theorem continuous_cuspSlope (α : ℝ≥0) : Continuous (cuspSlope α) 
   (continuous_const.add ((Real.continuous_rpow_const α.coe_nonneg).comp continuous_abs)).inv₀
     fun t ↦ (one_add_abs_rpow_pos t).ne'
 
-/-- The solution `u(x) = ∫₀^{xᵢ} (1 + |t| ^ α)⁻¹ dt`. -/
+/-- The solution $`u(x) = \int_0^{x_i} (1 + |t|^{\alpha})^{-1} \, dt`. -/
 private def cuspSolution (α : ℝ≥0) (i : ι) (x : EuclideanSpace ℝ ι) : ℝ :=
   ∫ t in 0..x i, cuspSlope α t
 
-/-- The gradient `(1 + |xᵢ| ^ α)⁻¹ eᵢ` of the solution. -/
+/-- The gradient $`(1 + |x_i|^{\alpha})^{-1} e_i` of the solution. -/
 private def cuspGradient (α : ℝ≥0) (i : ι) (x : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   cuspSlope α (x i) • EuclideanSpace.single i 1
 
@@ -151,7 +159,8 @@ private theorem hasGradientAt_cuspSolution (i : ι) (x : EuclideanSpace ℝ ι) 
   · ext v
     simp [cuspGradient, EuclideanSpace.inner_single_left]
 
-/-- On a bounded open set the solution lies in `H¹(Ω)`, with gradient `(1 + |xᵢ| ^ α)⁻¹ eᵢ`. -/
+/-- On a bounded open set the solution lies in $`H^1(\Omega)`, with gradient
+$`(1 + |x_i|^{\alpha})^{-1} e_i`. -/
 private theorem exists_w1p_cuspSolution (i : ι) {Ω : Opens (EuclideanSpace ℝ ι)}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) :
     ∃ u : W1p volume Ω 2, W1p.value u =ᵐ[volume.restrict Ω] cuspSolution α i ∧
@@ -163,8 +172,9 @@ private theorem exists_w1p_cuspSolution (i : ι) {Ω : Opens (EuclideanSpace ℝ
   exact W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact isOpen_univ hC1.contDiffOn
     hb.isCompact_closure subset_closure (subset_univ _)
 
-/-- **The weak equation.** The flux `a ∇u` of the solution is the constant vector `eᵢ`, so every
-element of `H¹(Ω)` with the gradient of the solution is a weak solution of `-div(a ∇u) = 0`. -/
+/-- *The weak equation.* The flux $`a \nabla u` of the solution is the constant vector $`e_i`, so
+every element of $`H^1(\Omega)` with the gradient of the solution is a weak solution of
+$`-\operatorname{div}(a \nabla u) = 0`. -/
 private theorem energyFormH1_cuspCoefficient_eq_zero (i : ι) {Ω : Opens (EuclideanSpace ℝ ι)}
     {u : W1p volume Ω 2} (hu : W1p.gradient u =ᵐ[volume.restrict Ω] cuspGradient α i)
     (φ : 𝓓(Ω, ℝ)) :
@@ -189,15 +199,15 @@ private theorem energyFormH1_cuspCoefficient_eq_zero (i : ι) {Ω : Opens (Eucli
     φ.setIntegral_inner_gradient_eq_integral_inner_gradient _ φ.tsupport_subset]
   simpa only [hpt] using TestFunction.integral_lineDeriv_eq_zero (μ := volume) φ le_top e
 
-/-! ### The gradient is `α`-Hölder and no better -/
+/-! ### The gradient is $`\alpha`-Hölder and no better -/
 
-/-- The gradient moves only along the unit vector `eᵢ`, by the change of the slope. -/
+/-- The gradient moves only along the unit vector $`e_i`, by the change of the slope. -/
 private theorem dist_cuspGradient (i : ι) (x y : EuclideanSpace ℝ ι) :
     dist (cuspGradient α i x) (cuspGradient α i y) = |cuspSlope α (x i) - cuspSlope α (y i)| := by
   rw [dist_eq_norm, cuspGradient, cuspGradient, ← sub_smul, norm_smul, PiLp.norm_single, norm_one,
     mul_one, Real.norm_eq_abs]
 
-/-- For `α ≤ 1` the gradient of the solution is `α`-Hölder with constant `1`. -/
+/-- For $`\alpha \le 1` the gradient of the solution is {lean}`α`-Hölder with constant $`1`. -/
 private theorem holderWith_cuspGradient (hα : α ≤ 1) (i : ι) :
     HolderWith 1 α (cuspGradient α i) := by
   rw [← holderOnWith_univ]
@@ -215,8 +225,9 @@ private theorem holderWith_cuspGradient (hα : α ≤ 1) (i : ι) :
   exact one_le_mul_of_one_le_of_one_le (le_add_of_nonneg_right (by positivity))
     (le_add_of_nonneg_right (by positivity))
 
-/-- For `α < β` the gradient of the solution is not `β`-Hölder on any ball about the origin: it
-moves by `t ^ α / (1 + t ^ α) ≥ t ^ α / 2` between `0` and `t eᵢ`, `0 < t < 1`. -/
+/-- For $`\alpha < \beta` the gradient of the solution is not {lean}`β`-Hölder on any ball about the
+origin: it moves by $`t^{\alpha} / (1 + t^{\alpha}) \ge t^{\alpha} / 2` between $`0` and $`t e_i`,
+$`0 < t < 1`. -/
 private theorem not_holderOnWith_cuspGradient (hα : 0 < α) {β : ℝ≥0} (hαβ : α < β) (i : ι)
     {r : ℝ} (hr : 0 < r) (C : ℝ≥0) :
     ¬ HolderOnWith C β (cuspGradient α i) (ball 0 r) := by
@@ -262,20 +273,22 @@ private theorem not_holderOnWith_cuspGradient (hα : 0 < α) {β : ℝ≥0} (hα
     nlinarith
   linarith [le_of_mul_le_mul_left hkey hpow]
 
-/-- **The coefficient exponent of the divergence-form Schauder estimate is sharp.** Let
-`0 < α ≤ 1`, let `α < β`, let `i` be a coordinate of `ℝᵈ`, and let `Ω ⊆ ℝᵈ` be a bounded open set.
-For the coefficient `a(x) = (1 + |xᵢ| ^ α) I` (`TauCeti.PDE.cuspCoefficient α i`), which is
-`α`-Hölder (`TauCeti.PDE.holderWith_matrixBilinearForm_cuspCoefficient`) and uniformly elliptic on
-bounded sets (`TauCeti.PDE.uniformlyEllipticOn_cuspCoefficient`), the function
-`u(x) = ∫₀^{xᵢ} (1 + |t| ^ α)⁻¹ dt` lies in `H¹(Ω)` and is a weak solution of `-div(a ∇u) = 0`,
-that is `∫_Ω ⟨a ∇u, ∇φ⟩ = 0` for every test function `φ`. Its gradient has an `α`-Hölder
-representative with constant `1`, but no representative of it is `β`-Hölder on any ball about the
-origin contained in `Ω`.
+/-- *The coefficient exponent of the divergence-form Schauder estimate is sharp.* Let
+$`0 < \alpha \le 1`, let $`\alpha < \beta`, let {lean}`i` be a coordinate of $`\mathbb{R}^d`, and
+let $`\Omega \subseteq \mathbb{R}^d` be a bounded open set. For the coefficient
+$`a(x) = (1 + |x_i|^{\alpha}) I` ({lean}`TauCeti.PDE.cuspCoefficient α i`), which is
+{lean}`α`-Hölder ({name}`TauCeti.PDE.holderWith_matrixBilinearForm_cuspCoefficient`) and uniformly
+elliptic on bounded sets ({name}`TauCeti.PDE.uniformlyEllipticOn_cuspCoefficient`), the function
+$`u(x) = \int_0^{x_i} (1 + |t|^{\alpha})^{-1} \, dt` lies in $`H^1(\Omega)` and is a weak solution
+of $`-\operatorname{div}(a \nabla u) = 0`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = 0` for every test function $`\varphi`.
+Its gradient has an {lean}`α`-Hölder representative with constant $`1`, but no representative of it
+is {lean}`β`-Hölder on any ball about the origin contained in {lean}`Ω`.
 
 So the interior Schauder estimate
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`,
-which makes `∇u` `α`-Hölder for `α`-Hölder coefficients when `0 < α < 1`, cannot conclude any
-exponent larger than the Hölder exponent of the coefficients. -/
+{name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`,
+which makes $`\nabla u` {lean}`α`-Hölder for {lean}`α`-Hölder coefficients when $`0 < \alpha < 1`,
+cannot conclude any exponent larger than the Hölder exponent of the coefficients. -/
 theorem exists_energyFormH1_cuspCoefficient_eq_zero_and_holderWith_and_not_holderOnWith_gradient
     (hα : 0 < α) (hα1 : α ≤ 1) {β : ℝ≥0} (hαβ : α < β) (i : ι)
     {Ω : Opens (EuclideanSpace ℝ ι)} (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) :

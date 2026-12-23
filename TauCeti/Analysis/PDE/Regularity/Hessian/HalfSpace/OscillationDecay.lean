@@ -19,103 +19,113 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the mean oscillation of the Hessian at a flat boundary for constant coefficients
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝⁿ`, `ν ≠ 0`, let `z` lie on its boundary
-hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with
-constants `0 < λ ≤ Λ` and not necessarily symmetric, and let `u ∈ W^{2,p}(H)`, `1 ≤ p ≤ ∞`, have
-zero boundary values, in the sense that its first-order part lies in `W^{1,p}_0(H)`, and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^n`,
+$`\nu \ne 0`, let $`z` lie on its boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A`
+be a constant matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda` and not
+necessarily symmetric, and let $`u \in W^{2,p}(H)`, $`1 \le p \le \infty`, have zero boundary
+values, in the sense that its first-order part lies in $`W^{1,p}_0(H)`, and solve
 
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on `B_r⁺`.
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = 0` almost everywhere on $`B_r^+`.
 
-This file proves that for every `γ ≥ 1` the `L^γ` distance of a tangential column `D²u τ`,
-`⟪τ, ν⟫ = 0`, from the multiples of `ν` decays linearly on the half-balls: there is `C`, depending
-only on `n`, `λ` and `Λ`, such that for `0 < ρ ≤ r` some real `t` has
+This file proves that for every $`\gamma \ge 1` the $`L^{\gamma}` distance of a tangential column
+$`D^2u \tau`, $`\langle \tau, \nu \rangle = 0`, from the multiples of $`\nu` decays linearly on the
+half-balls: there is $`C`, depending only on $`n`, $`\lambda` and $`\Lambda`, such that for
+$`0 < \rho \le r` some real $`t` has
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤ (C ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ`
+$`\frac{1}{|B_\rho^+|} \int_{B_\rho^+} \|D^2u \tau - t \nu\|^{\gamma} \le (C \rho / r)^{\gamma} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} \|D^2u\|^{\gamma}`
 
-whenever `‖D²u‖^γ` is integrable on `B_r⁺`
-(`TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`).
+whenever $`\|D^2u\|^{\gamma}` is integrable on $`B_r^+`
+({forward}`TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`).
 
-It is the boundary counterpart of the interior decay on balls (in the `TauCeti.PDE` namespace,
-`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`), and
-the `L^γ` counterpart, for constant coefficients, of the square mean estimates on half-balls in
-`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.MeanOscillation`. No square integrability of
-`D²u` is assumed. With `1 < γ < 2` this is the decay of the frozen problem that the boundary
-hypothesis of Krylov's sharp function method in `L^γ`
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`) asks for in the
-`W^{2,q}` theory up to a flat boundary with `1 < q ≤ 2`, where solutions need not have square
-integrable second derivatives.
+It is the boundary counterpart of the interior decay on balls (in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero)}`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`),
+and the $`L^{\gamma}` counterpart, for constant coefficients, of the square mean estimates on
+half-balls in {module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.MeanOscillation`.
+No square integrability of $`D^2u` is assumed. With $`1 < \gamma < 2` this is the decay of the
+frozen problem that the boundary hypothesis of Krylov's sharp function method in $`L^{\gamma}`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.SharpFunctionMethod")}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`)
+asks for in the $`W^{2,q}` theory up to a flat boundary with $`1 < q \le 2`, where solutions need
+not have square integrable second derivatives.
 
-For `1 < γ ≤ p` the same holds with a right-hand side: if `u` solves `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = F` on `B_r⁺`,
-then, in dimension `n + 1`, for some real `t`
+For $`1 < \gamma \le p` the same holds with a right-hand side: if $`u` solves
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = F` on $`B_r^+`, then, in dimension $`n + 1`, for some
+real $`t`
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤`
-`  C (ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ + C (r / ρ)^(n+1) ‖τ‖^γ ⨍_{B_r⁺} |F|^γ`,
+$`\frac{1}{|B_\rho^+|} \int_{B_\rho^+} \|D^2u \tau - t \nu\|^{\gamma} \le`
+$`C (\rho / r)^{\gamma} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} \|D^2u\|^{\gamma} + C (r / \rho)^{n+1} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} |F|^{\gamma}`,
 
-with `C` depending only on `n`, `λ`, `Λ` and `γ`
-(in the `TauCeti.PDE` namespace,
-`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`).
+with $`C` depending only on $`n`, $`\lambda`, $`\Lambda` and $`\gamma` (in the TauCeti.PDE
+namespace,
+{forward (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`).
 This is the form in which the frozen problem enters the half-ball hypothesis of Krylov's sharp
-function method. Applied with `F = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`, it compares an arbitrary `u` with the solution of
-the frozen problem; freezing variable coefficients at `A` then gives the estimate for strong
-solutions with variable coefficients in
-`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.MeanOscillation`.
+function method. Applied with $`F = \sum_{i,j} A_{ij} \partial_i \partial_j u`, it compares an
+arbitrary $`u` with the solution of the frozen problem; freezing variable coefficients at $`A` then
+gives the estimate for strong solutions with variable coefficients in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.MeanOscillation`.
 
-Only multiples of `ν` are compared with `D²u τ`: they are the columns `D²v τ = t ‖τ‖² ν` of the
-functions `v(x) = t (⟪x, ν⟫ - c₀) ⟪x, τ⟫`, which vanish on the hyperplane, and the tangential
-columns of the Hessian of a function vanishing on the hyperplane are normal there.
+Only multiples of $`\nu` are compared with $`D^2u \tau`: they are the columns
+$`D^2v \tau = t \|\tau\|^2 \nu` of the functions
+$`v(x) = t (\langle x, \nu \rangle - c_0) \langle x, \tau \rangle`, which vanish on the hyperplane,
+and the tangential columns of the Hessian of a function vanishing on the hyperplane are normal
+there.
 
 ## The argument
 
-* **The symmetric part.** The weak Hessian is symmetric, so only the symmetric part `S` of `A`
-  enters the equation (`TauCeti.PDE.sum_coefficientSymmetricPart_mul_inner_apply_single`).
-* **A shear.** Let `s` be the conormal shear vector of `S` (`TauCeti.PDE.conormalShearVector`) and
-  `L x = x + ⟪ν, x⟫ s`. The shear `L` preserves `⟪·, ν⟫`, hence `H`, and Lebesgue measure, and it
-  fixes the tangential directions. The function `w = u ∘ L` lies in `W^{2,p}(H)` with zero boundary
-  values, has Hessian `L† ∘ D²u (L ·) ∘ L`, and solves the equation with the matrix `B` pulled back
-  by `L` (`TauCeti.PDE.pullbackPrincipal`,
-  `TauCeti.PDE.sum_mul_inner_adjoint_comp_comp_apply_single`), whose form is invariant under the
-  reflection `R` in `ν⊥`
-  (`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`).
-* **The odd reflection.** The odd reflection of `w` across the hyperplane lies in `W^{2,p}` of the
-  whole space, with Hessian `D²w` on `H` and `-R ∘ D²w (ρ x) ∘ R` below the hyperplane
-  (`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`). Since `B` is invariant under
-  `R`, it solves the equation with the constant matrix `B` on the whole ball, and the interior decay
-  applies on the balls centred at points of the hyperplane. Its tangential columns are odd, so
-  their average over such a ball is a multiple of `ν`
-  (`TauCeti.setAverage_eq_inner_div_smul_of_ae_comp_hyperplaneReflection`), and the half-ball
+* *The symmetric part.* The weak Hessian is symmetric, so only the symmetric part $`S` of $`A`
+  enters the equation ({name}`TauCeti.PDE.sum_coefficientSymmetricPart_mul_inner_apply_single`).
+* *A shear.* Let $`s` be the conormal shear vector of $`S` ({name}`TauCeti.PDE.conormalShearVector`)
+  and $`L(x) = x + \langle \nu, x \rangle s`. The shear $`L` preserves
+  $`\langle \cdot, \nu \rangle`, hence $`H`, and Lebesgue measure, and it fixes the tangential
+  directions. The function $`w = u \circ L` lies in $`W^{2,p}(H)` with zero boundary values, has
+  Hessian $`L^\dagger \circ D^2u(L \cdot) \circ L`, and solves the equation with the matrix $`B`
+  pulled back by $`L` ({name}`TauCeti.PDE.pullbackPrincipal`,
+  {name}`TauCeti.PDE.sum_mul_inner_adjoint_comp_comp_apply_single`), whose form is invariant under
+  the reflection $`R` in $`\nu\bot`
+  ({name}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`).
+* *The odd reflection.* The odd reflection of $`w` across the hyperplane lies in $`W^{2,p}` of the
+  whole space, with Hessian $`D^2w` on $`H` and $`-R \circ D^2w(\rho(x)) \circ R` below the
+  hyperplane ({name}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`). Since $`B` is
+  invariant under $`R`, it solves the equation with the constant matrix $`B` on the whole ball, and
+  the interior decay applies on the balls centred at points of the hyperplane. Its tangential
+  columns are odd, so their average over such a ball is a multiple of $`\nu`
+  ({name}`TauCeti.setAverage_eq_inner_div_smul_of_ae_comp_hyperplaneReflection`), and the half-ball
   averages of reflection-invariant quantities are ball averages
-  (`TauCeti.setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball`).
-* **Back to `u`.** The shear and its inverse distort balls centred on the hyperplane by at most
-  `κ = 1 + Λ / λ`, which gives the estimate for `ρ ≤ r / κ²`; larger radii are handled by the
-  trivial estimate.
-* **A right-hand side.** The odd reflection of `F` is the right-hand side of the reflected
-  equation, and the one-ball estimate for constant coefficients
-  (`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`) applies
-  to the reflection on the balls centred at points of the hyperplane: it compares the reflection
-  with the solution of the homogeneous equation, whose Hessian has decaying mean oscillation.
+  ({name}`TauCeti.setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball`).
+* *Back to $`u`.* The shear and its inverse distort balls centred on the hyperplane by at most
+  $`\kappa = 1 + \Lambda / \lambda`, which gives the estimate for $`\rho \le r / \kappa^2`; larger
+  radii are handled by the trivial estimate.
+* *A right-hand side.* The odd reflection of $`F` is the right-hand side of the reflected equation,
+  and the one-ball estimate for constant coefficients
+  ({name}`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`)
+  applies to the reflection on the balls centred at points of the hyperplane: it compares the
+  reflection with the solution of the homogeneous equation, whose Hessian has decaying mean
+  oscillation.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`: the
-  decay of the `L^γ` distance of the tangential columns of the Hessian from the multiples of the
-  normal, at a flat boundary, for constant coefficients.
-* In the `TauCeti.PDE` namespace,
-  `exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`:
-  the same with a right-hand side, for `γ > 1`.
+* {forward}`TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`:
+  the decay of the $`L^{\gamma}` distance of the tangential columns of the Hessian from the
+  multiples of the normal, at a flat boundary, for constant coefficients.
+* In the TauCeti.PDE namespace,
+  {forward (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`:
+  the same with a right-hand side, for $`\gamma > 1`.
 
 ## References
 
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (estimates near a flat boundary through the tangential
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (estimates near a flat boundary through the tangential
   derivatives).
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
-  BMO coefficients*, Arch. Ration. Mech. Anal. **199** (2011), 889–941 (mean oscillation estimates
-  of the frozen problem in `L^q`, `q > 1`).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
+  BMO coefficients*, Arch. Ration. Mech. Anal. *199* (2011), 889–941 (mean oscillation estimates
+  of the frozen problem in $`L^q`, $`q > 1`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (reduction of a constant-coefficient operator by a linear change of variables) and
   Lemma 9.12 (reflection across a flat boundary portion).
 -/
@@ -137,7 +147,8 @@ variable {ι : Type*} [Fintype ι]
 
 section HalfBall
 
-/-- A ball meets the half-space `H = {x | c₀ < ⟪x, ν⟫}` in `{y | c₀ < ⟪y, ν⟫} ∩ B(x, ρ)`. -/
+/-- A ball meets the half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` in
+$`\{y \mid c_0 < \langle y, \nu \rangle\} \cap B(x, \rho)`. -/
 private theorem ball_inter_eq_setOf_lt_inner_inter_ball {ν : EuclideanSpace ℝ ι} {c₀ : ℝ}
     {H : Opens (EuclideanSpace ℝ ι)} (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (x : EuclideanSpace ℝ ι)
     (ρ : ℝ) : ball x ρ ∩ (H : Set (EuclideanSpace ℝ ι)) = {y | c₀ < ⟪y, ν⟫_ℝ} ∩ ball x ρ := by
@@ -151,9 +162,11 @@ section Field
 
 variable {ν : EuclideanSpace ℝ ι} {c₀ : ℝ} {H : Set (EuclideanSpace ℝ ι)}
 
-/-- The odd reflection of an endomorphism field `D` given on `H`: `D` on `H` and
-`-R ∘ D (ρ x) ∘ R` off it, where `ρ` is the reflection in `{x | ⟪x, ν⟫ = c₀}` and `R` its linear
-part. It is the weak Hessian of the odd reflection of a function whose Hessian is `D`. -/
+/-- The odd reflection of an endomorphism field {lean}`D` given on {lean}`H`: {lean}`D` on {lean}`H`
+and $`-R \circ D(\rho(x)) \circ R` off it, where $`\rho` is the reflection in
+$`\{x \mid \langle x, \nu \rangle = c_0\}` and $`R` its linear part. It is the weak Hessian of the
+odd reflection of a function whose Hessian is {lean}`D`.
+-/
 @[irreducible] private def reflField (ν : EuclideanSpace ℝ ι) (c₀ : ℝ)
     (H : Set (EuclideanSpace ℝ ι))
     (D : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι)
@@ -216,10 +229,11 @@ section Reflected
 
 variable [DecidableEq ι] {ν z : EuclideanSpace ℝ ι} {c₀ R : ℝ} {H : Opens (EuclideanSpace ℝ ι)}
 
-/-- **The reflected field solves the equation.** If the form of `B` is invariant under the
-reflection `R` in `ν⊥` and `D` solves `∑ᵢⱼ Bᵢⱼ ⟪D eᵢ, eⱼ⟫ = G` on the half-ball `B(z, r) ∩ H`
-centred on the hyperplane, then the odd reflection of `D` solves it on the whole ball, with the odd
-reflection of `G` as right-hand side. -/
+/-- *The reflected field solves the equation.* If the form of {lean}`B` is invariant under the
+reflection {lean}`R` in $`\nu\bot` and {lean}`D` solves
+$`\sum_{i,j} B_{ij} \langle D e_i, e_j \rangle = G` on the half-ball $`B(z, r) \cap H` centred on
+the hyperplane, then the odd reflection of {lean}`D` solves it on the whole ball, with the odd
+reflection of {lean}`G` as right-hand side. -/
 private theorem ae_sum_mul_inner_reflField_eq {B : Matrix ι ι ℝ}
     (hBR : ∀ ξ η : EuclideanSpace ℝ ι, matrixBilinearForm B ((ℝ ∙ ν)ᗮ.reflection ξ)
       ((ℝ ∙ ν)ᗮ.reflection η) = matrixBilinearForm B ξ η)
@@ -261,8 +275,9 @@ private theorem ae_sum_mul_inner_reflField_eq {B : Matrix ι ι ℝ}
     simp
 
 omit [DecidableEq ι] in
-/-- **The reflected field is in `L^q`.** If `D` lies in `L^q` on the half-ball `B(z, r) ∩ H`
-centred on the hyperplane, then the odd reflection of `D` lies in `L^q` on the whole ball. -/
+/-- *The reflected field is in $`L^q`.* If {lean}`D` lies in $`L^q` on the half-ball
+$`B(z, r) \cap H` centred on the hyperplane, then the odd reflection of {lean}`D` lies in $`L^q` on
+the whole ball. -/
 private theorem memLp_reflField (hz : ⟪z, ν⟫_ℝ = c₀)
     {D : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι} {q : ℝ≥0∞}
     (hD : MemLp D q (volume.restrict (ball z R ∩ H))) :
@@ -289,10 +304,11 @@ variable [DecidableEq ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] {ν z τ : Euclidean
   {H : Opens (EuclideanSpace ℝ ι)}
 
 omit [DecidableEq ι] [Fact (1 ≤ p)] in
-/-- **The tangential column of an odd field.** Let `G` be odd under the reflection `ρ` in the
-hyperplane, `G (ρ x) = -R ∘ G x ∘ R`, and equal to `D` on `H`. Then for a tangential `τ` the
-`L^γ` distance of `D τ` from a suitable multiple of `ν` on the half-ball `B(z, s) ∩ H` is at most
-`‖τ‖` times the `L^γ` mean oscillation of `G` on the ball `B(z, s)`. -/
+/-- *The tangential column of an odd field.* Let {lean}`G` be odd under the reflection $`\rho` in
+the hyperplane, $`G(\rho(x)) = -R \circ G(x) \circ R`, and equal to {lean}`D` on {lean}`H`. Then for
+a tangential {lean}`τ` the $`L^{\gamma}` distance of {lean}`D τ` from a suitable multiple of
+{lean}`ν` on the half-ball $`B(z, s) \cap H` is at most $`\|\tau\|` times the $`L^{\gamma}` mean
+oscillation of {lean}`G` on the ball $`B(z, s)`. -/
 private theorem exists_setAverage_ball_inter_norm_apply_sub_smul_rpow_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hz : ⟪z, ν⟫_ℝ = c₀) (hτ : ⟪τ, ν⟫_ℝ = 0) (hγ : 1 ≤ γ)
     {G D : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -341,8 +357,9 @@ private theorem exists_setAverage_ball_inter_norm_apply_sub_smul_rpow_le (hν : 
       rw [map_sub, hRP]; abel, norm_neg, LinearIsometryEquiv.norm_map]
 
 omit [DecidableEq ι] [Fact (1 ≤ p)] in
-/-- The ball average of `‖G‖^γ` for a field `G` whose norm is invariant under the reflection, and
-which agrees with `D` on `H`, is the half-ball average of `‖D‖^γ`. -/
+/-- The ball average of $`\|G\|^{\gamma}` for a field {lean}`G` whose norm is invariant under the
+reflection, and which agrees with {lean}`D` on {lean}`H`, is the half-ball average of
+$`\|D\|^{\gamma}`. -/
 private theorem setAverage_ball_norm_rpow_eq (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hz : ⟪z, ν⟫_ℝ = c₀) {G D : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
     (hnorm : ∀ x, ‖G (hyperplaneReflection ν c₀ x)‖ = ‖G x‖)
@@ -354,14 +371,16 @@ private theorem setAverage_ball_norm_rpow_eq (hν : ν ≠ 0) (hH : ∀ x, x ∈
   exact setAverage_congr_fun (measurableSet_ball.inter H.isOpen.measurableSet)
     (ae_of_all _ fun x hx => by rw [hmemH x hx.2])
 
-/-- **The odd reflection on a ball centred on the hyperplane.** Let `w ∈ W^{2,p}(H)` have
-first-order part in `W^{1,p}_0(H)` and `D²w ∈ L^γ(B(z, R) ∩ H)`, `γ ≥ 1`, and let it solve
-`∑ᵢⱼ Bᵢⱼ ∂ᵢ∂ⱼw = G` on `B(z, R) ∩ H` for a matrix `B` whose form is invariant under the reflection
-in `ν⊥`. Then the odd reflection `V` of `w` has `D²V ∈ L^γ(B(z, R))` and solves the equation on
-`B(z, R)` with the odd reflection of `G` as right-hand side. For `s ≤ R` the `L^γ` distance of the
-tangential column `D²w τ` from some multiple of `ν` on `B(z, s) ∩ H` is at most `‖τ‖^γ` times the
-`L^γ` mean oscillation of `D²V` on `B(z, s)`, and
-`⨍_{B(z, R)} ‖D²V‖^γ = ⨍_{B(z, R) ∩ H} ‖D²w‖^γ`. -/
+/-- *The odd reflection on a ball centred on the hyperplane.* Let $`w \in W^{2,p}(H)` have
+first-order part in $`W^{1,p}_0(H)` and $`D^2w \in L^{\gamma}(B(z, R) \cap H)`, $`\gamma \ge 1`, and
+let it solve $`\sum_{i,j} B_{ij} \partial_i \partial_j w = G` on $`B(z, R) \cap H` for a matrix
+{lean}`B` whose form is invariant under the reflection in $`\nu\bot`. Then the odd reflection $`V`
+of {lean}`w` has $`D^2V \in L^{\gamma}(B(z, R))` and solves the equation on $`B(z, R)` with the odd
+reflection of {lean}`G` as right-hand side. For $`s \le R` the $`L^{\gamma}` distance of the
+tangential column $`D^2w \tau` from some multiple of {lean}`ν` on $`B(z, s) \cap H` is at most
+$`\|\tau\|^{\gamma}` times the $`L^{\gamma}` mean oscillation of $`D^2V` on $`B(z, s)`, and
+$`\frac{1}{|B(z, R)|} \int_{B(z, R)} \|D^2V\|^{\gamma} = \frac{1}{|B(z, R) \cap H|} \int_{B(z, R) \cap H} \|D^2w\|^{\gamma}`.
+-/
 private theorem exists_wkp_reflection {B : Matrix ι ι ℝ}
     (hBR : ∀ ξ η : EuclideanSpace ℝ ι, matrixBilinearForm B ((ℝ ∙ ν)ᗮ.reflection ξ)
       ((ℝ ∙ ν)ᗮ.reflection η) = matrixBilinearForm B ξ η)
@@ -421,10 +440,10 @@ private theorem exists_wkp_reflection {B : Matrix ι ι ℝ}
     exact average_congr ((ae_restrict_of_ae (s := ball z R) hVG).mono fun x hx => by
       dsimp only; rw [hx])
 
-/-- **Decay at a flat boundary for coefficients compatible with the reflection.** If the form of
-`B` is invariant under the reflection in `ν⊥`, the decay of the `L^γ` mean oscillation of the
-Hessian for constant coefficients on balls passes, through the odd reflection, to the tangential
-columns on half-balls centred on the hyperplane. -/
+/-- *Decay at a flat boundary for coefficients compatible with the reflection.* If the form of
+{lean}`B` is invariant under the reflection in $`\nu\bot`, the decay of the $`L^{\gamma}` mean
+oscillation of the Hessian for constant coefficients on balls passes, through the odd reflection, to
+the tangential columns on half-balls centred on the hyperplane. -/
 private theorem exists_setAverage_ball_inter_le_of_reflection {B : Matrix ι ι ℝ} {lB LB : ℝ}
     (hlB : 0 < lB) (hB : ∀ ξ : EuclideanSpace ℝ ι, lB * ‖ξ‖ ^ 2 ≤ B.toQuadraticForm' ξ)
     (hB' : ∀ ξ : EuclideanSpace ℝ ι, B.toQuadraticForm' ξ ≤ LB * ‖ξ‖ ^ 2)
@@ -465,7 +484,8 @@ variable [DecidableEq ι] {ν s z z' τ : EuclideanSpace ℝ ι} {c₀ κ : ℝ}
   {Du Dw : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
 
 omit [DecidableEq ι] in
-/-- The shear `L x = x + ⟪ν, x⟫ s` maps `B(z', r / κ) ∩ H` into `B(L z', r) ∩ H` when `‖L‖ ≤ κ`. -/
+/-- The shear $`L(x) = x + \langle \nu, x \rangle s` maps $`B(z', r / \kappa) \cap H` into
+$`B(L z', r) \cap H` when $`\|L\| \le \kappa`. -/
 private theorem mapsTo_transvectionL_ball_inter (hs : ⟪ν, s⟫_ℝ = 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hκ : 0 < κ) (hL : ‖transvectionL ν s‖ ≤ κ) (r : ℝ) :
     MapsTo (transvectionL ν s) (ball z' (r / κ) ∩ H) (ball (transvectionL ν s z') r ∩ H) :=
@@ -480,10 +500,11 @@ private theorem mapsTo_transvectionL_ball_inter (hs : ⟪ν, s⟫_ℝ = 0)
       _ < κ * (r / κ) := mul_lt_mul_of_pos_left (by rw [← dist_eq_norm]; exact hy.1) hκ
       _ = r := mul_div_cancel₀ r hκ.ne'
 
-/-- **The equation in sheared coordinates.** If `Dw y = L† ∘ Du (L y) ∘ L` for the shear
-`L x = x + ⟪ν, x⟫ s`, and `Du` solves `∑ᵢⱼ Sᵢⱼ ⟪Du eᵢ, eⱼ⟫ = F` on `B(L z', r) ∩ H`, then `Dw`
-solves the equation with the pulled-back matrix and the right-hand side `F ∘ L` on
-`B(z', r / κ) ∩ H`. -/
+/-- *The equation in sheared coordinates.* If $`Dw(y) = L^\dagger \circ Du(L(y)) \circ L` for the
+shear $`L(x) = x + \langle \nu, x \rangle s`, and {lean}`Du` solves
+$`\sum_{i,j} S_{ij} \langle Du\, e_i, e_j \rangle = F` on $`B(L z', r) \cap H`, then {lean}`Dw`
+solves the equation with the pulled-back matrix and the right-hand side $`F \circ L` on
+$`B(z', r / \kappa) \cap H`. -/
 private theorem ae_sum_pullbackPrincipal_mul_inner_eq {S : Matrix ι ι ℝ}
     (hs : ⟪ν, s⟫_ℝ = 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hκ : 0 < κ)
     (hL : ‖transvectionL ν s‖ ≤ κ) {r : ℝ} {F : EuclideanSpace ℝ ι → ℝ}
@@ -523,10 +544,10 @@ private theorem ae_sum_pullbackPrincipal_mul_inner_eq {S : Matrix ι ι ℝ}
   exact h1
 
 omit [DecidableEq ι] in
-/-- **Back to the original coordinates.** If `Dw y = L† ∘ Du (L y) ∘ L` on `H` for the shear
-`L x = x + ⟪ν, x⟫ s`, whose inverse and the transpose of its inverse have norm at most `κ`, then
-the tangential column of `Du` on a half-ball is controlled by that of `Dw` on a half-ball `κ`
-times as large. -/
+/-- *Back to the original coordinates.* If $`Dw(y) = L^\dagger \circ Du(L(y)) \circ L` on {lean}`H`
+for the shear $`L(x) = x + \langle \nu, x \rangle s`, whose inverse and the transpose of its inverse
+have norm at most {lean}`κ`, then the tangential column of {lean}`Du` on a half-ball is controlled
+by that of {lean}`Dw` on a half-ball {lean}`κ` times as large. -/
 private theorem setIntegral_ball_inter_norm_apply_sub_rpow_le (hs : ⟪ν, s⟫_ℝ = 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hκ : 0 < κ) (hLi : ‖transvectionL ν (-s)‖ ≤ κ)
     (hM : ‖transvectionL (-s) ν‖ ≤ κ) (hτ : ⟪ν, τ⟫_ℝ = 0)
@@ -579,10 +600,11 @@ private theorem setIntegral_ball_inter_norm_apply_sub_rpow_le (hs : ⟪ν, s⟫_
         (ae_of_all _ fun _ => by positivity) (ae_of_all _ hpre)) (by positivity)
 
 omit [DecidableEq ι] in
-/-- **The Hessian in sheared coordinates is controlled.** If `Dw y = L† ∘ Du (L y) ∘ L` on `H` for
-the shear `L x = x + ⟪ν, x⟫ s`, with `L` and its transpose of norm at most `κ`, then `‖Dw‖^γ` is
-integrable on `B(z', r / κ) ∩ H` with integral at most `(κ²)^γ` times that of `‖Du‖^γ` on
-`B(L z', r) ∩ H`. -/
+/-- *The Hessian in sheared coordinates is controlled.* If
+$`Dw(y) = L^\dagger \circ Du(L(y)) \circ L` on {lean}`H` for the shear
+$`L(x) = x + \langle \nu, x \rangle s`, with $`L` and its transpose of norm at most {lean}`κ`, then
+$`\|Dw\|^{\gamma}` is integrable on $`B(z', r / \kappa) \cap H` with integral at most
+$`(\kappa^2)^{\gamma}` times that of $`\|Du\|^{\gamma}` on $`B(L z', r) \cap H`. -/
 private theorem integrableOn_and_setIntegral_ball_inter_norm_rpow_le (hs : ⟪ν, s⟫_ℝ = 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hκ : 0 < κ) (hL : ‖transvectionL ν s‖ ≤ κ)
     (hLt : ‖transvectionL s ν‖ ≤ κ)
@@ -635,8 +657,9 @@ section Main
 
 variable [DecidableEq ι] {ν z τ : EuclideanSpace ℝ ι} {c₀ : ℝ} {H : Opens (EuclideanSpace ℝ ι)}
 
-/-- Only the symmetric part of `A` enters the equation `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = F` on `B(z, r) ∩ H`,
-since the weak Hessian is symmetric. -/
+/-- Only the symmetric part of {lean}`A` enters the equation
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = F` on $`B(z, r) \cap H`, since the weak Hessian is
+symmetric. -/
 private theorem ae_sum_coefficientSymmetricPart_mul_inner_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {A : Matrix ι ι ℝ} {u : Wkp volume H p 2} {r : ℝ} {F : EuclideanSpace ℝ ι → ℝ}
     (heq : ∀ᵐ x ∂volume.restrict (ball z r ∩ H), ∑ i, ∑ j, A i j *
@@ -661,8 +684,8 @@ private theorem measureReal_ball_inter_eq (hν : ν ≠ 0) (hH : ∀ x, x ∈ H 
     ENNReal.toReal_div, ← measureReal_def, Measure.addHaar_real_ball_center, ENNReal.toReal_ofNat]
 
 omit [DecidableEq ι] in
-/-- Half-balls centred on the boundary hyperplane scale like balls: the measure of `B(x, a) ∩ H`
-is `(a / b)ⁿ` times that of `B(x, b) ∩ H`. -/
+/-- Half-balls centred on the boundary hyperplane scale like balls: the measure of $`B(x, a) \cap H`
+is $`(a / b)^n` times that of $`B(x, b) \cap H`. -/
 private theorem measureReal_ball_inter_eq_div_pow_mul (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {x : EuclideanSpace ℝ ι} (hx : ⟪x, ν⟫_ℝ = c₀) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 < b) :
@@ -680,8 +703,9 @@ private theorem measureReal_ball_inter_pos (hν : ν ≠ 0) (hH : ∀ x, x ∈ H
   exact Measure.addHaar_real_setOf_lt_inner_inter_ball_pos volume hν hx hρ
 
 omit [DecidableEq ι] in
-/-- **The trivial estimate on smaller half-balls.** For `0 < ρ ≤ r`, the mean of `‖Du τ‖^γ` over
-`B(z, ρ) ∩ H` is at most `‖τ‖^γ (r / ρ)ⁿ` times the mean of `‖Du‖^γ` over `B(z, r) ∩ H`. -/
+/-- *The trivial estimate on smaller half-balls.* For $`0 < \rho \le r`, the mean of
+{lean}`‖Du τ‖^γ` over $`B(z, \rho) \cap H` is at most $`\|\tau\|^{\gamma} (r / \rho)^n` times the
+mean of $`\|Du\|^{\gamma}` over $`B(z, r) \cap H`. -/
 private theorem setAverage_ball_inter_norm_apply_rpow_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hz : ⟪z, ν⟫_ℝ = c₀) {γ ρ r : ℝ} (hγ : 0 ≤ γ) (hρ : 0 < ρ)
     (hρr : ρ ≤ r) {Du : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -716,9 +740,10 @@ private theorem setAverage_ball_inter_norm_apply_rpow_le (hν : ν ≠ 0)
           (ae_of_all _ fun _ => by positivity)
 
 omit [DecidableEq ι] in
-/-- **The decay estimate at large radii.** For `r / κ² < ρ ≤ r`, the tangential column of `Du`
-on `B(z, ρ) ∩ H` is bounded by `(κ^(2n + 2) ρ / r)^γ ‖τ‖^γ` times the mean of `‖Du‖^γ` on
-`B(z, r) ∩ H`. -/
+/-- *The decay estimate at large radii.* For $`r / \kappa^2 < \rho \le r`, the tangential column of
+{lean}`Du` on $`B(z, \rho) \cap H` is bounded by
+$`(\kappa^{2n + 2} \rho / r)^{\gamma} \|\tau\|^{\gamma}` times the mean of $`\|Du\|^{\gamma}` on
+$`B(z, r) \cap H`. -/
 private theorem setAverage_ball_inter_norm_apply_rpow_le_of_lt (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hz : ⟪z, ν⟫_ℝ = c₀) {κ γ ρ r : ℝ} (hκ : 1 ≤ κ)
     (hγ : 1 ≤ γ) (hρ : 0 < ρ) (hρr : ρ ≤ r) (hlarge : r / κ ^ 2 < ρ)
@@ -772,10 +797,11 @@ private theorem rpow_mul_le_rpow {κ γ C₀ a T X : ℝ} (n : ℕ) (hκ : 1 ≤
         congr 3
         ring
 
-/-- **The pulled-back matrix.** For `S` symmetric and uniformly elliptic with constants `λ, Λ`
-and the shear `L x = x + ⟪ν, x⟫ s` along its conormal shear vector `s`, with `L` and its inverse of
-norm at most `κ`, the matrix `B` pulled back by `L` has a form invariant under the reflection in
-`ν⊥`, and it is uniformly elliptic with constants `λ / κ²` and `κⁿ κ² Λ`. -/
+/-- *The pulled-back matrix.* For {lean}`S` symmetric and uniformly elliptic with constants
+$`\lambda, \Lambda` and the shear $`L(x) = x + \langle \nu, x \rangle s` along its conormal shear
+vector $`s`, with $`L` and its inverse of norm at most {lean}`κ`, the matrix $`B` pulled back by
+$`L` has a form invariant under the reflection in $`\nu\bot`, and it is uniformly elliptic with
+constants $`\lambda / \kappa^2` and $`\kappa^n \kappa^2 \Lambda`. -/
 private theorem pullbackPrincipal_transvectionL_spec {S : Matrix ι ι ℝ} {lam Lam κ : ℝ}
     (hS : UniformlyEllipticOn univ (fun _ : EuclideanSpace ℝ ι => S) lam Lam) (hSs : S.IsSymm)
     (hν : ν ≠ 0) (hq : matrixBilinearForm S ν ν ≠ 0) (hs : ⟪ν, conormalShearVector S ν⟫_ℝ = 0)
@@ -815,11 +841,13 @@ private theorem pullbackPrincipal_transvectionL_spec {S : Matrix ι ι ℝ} {lam
     (ContinuousLinearMap.fderiv _), hconst ▸ hBe⟩
 
 omit [DecidableEq ι] in
-/-- **The small radii, back from the sheared coordinates.** Let `Dw y = L† ∘ Du (L y) ∘ L` on `H`
-for the shear `L x = x + ⟪ν, x⟫ s`, with `L`, `L⁻¹` and their transposes of norm at most
-`κ ≥ 1`, and let `z = L z'`. A decay estimate for the tangential column of `Dw` between the
-half-balls of radii `κ ρ` and `r / κ` around `z'` gives one for `Du` between those of radii `ρ`
-and `r` around `z`; an additional term `X` on the right is multiplied by `κ^γ κⁿ`. -/
+/-- *The small radii, back from the sheared coordinates.* Let
+$`Dw(y) = L^\dagger \circ Du(L(y)) \circ L` on {lean}`H` for the shear
+$`L(x) = x + \langle \nu, x \rangle s`, with $`L`, $`L^{-1}` and their transposes of norm at most
+$`\kappa \ge 1`, and let $`z = L(z')`. A decay estimate for the tangential column of {lean}`Dw`
+between the half-balls of radii $`\kappa \rho` and $`r / \kappa` around {lean}`z'` gives one for
+{lean}`Du` between those of radii {lean}`ρ` and {lean}`r` around {lean}`z`; an additional term
+{lean}`X` on the right is multiplied by $`\kappa^{\gamma} \kappa^n`. -/
 private theorem setAverage_ball_inter_le_of_transvectionL {s z' : EuclideanSpace ℝ ι} {κ C₀ : ℝ}
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hz : ⟪z, ν⟫_ℝ = c₀) (hz' : ⟪z', ν⟫_ℝ = c₀)
     (hτ : ⟪τ, ν⟫_ℝ = 0) (hs : ⟪ν, s⟫_ℝ = 0) (hκ1 : 1 ≤ κ) (hC₀ : 0 ≤ C₀)
@@ -879,12 +907,13 @@ private theorem setAverage_ball_inter_le_of_transvectionL {s z' : EuclideanSpace
       (average_nonneg fun _ => by positivity))) le_rfl
   gcongr
 
-/-- **The shear along the conormal shear vector.** Let `S` be uniformly elliptic with constants
-`λ, Λ`, let `s` be its conormal shear vector, `L x = x + ⟪ν, x⟫ s` and `κ = 1 + Λ / λ`. Then
-`S ν ν ≠ 0`, `⟪ν, s⟫ = 0`, the maps `L`, `L⁻¹` and their transposes have norm at most `κ`, the
-point `z' = L⁻¹ z` lies on the hyperplane with `L z' = z`, and every `u ∈ W^{2,p}(H)` has a sheared
-counterpart `w = u ∘ L ∈ W^{2,p}(H)`, with zero boundary values when `u` has them and with Hessian
-`D²w = L† ∘ D²u (L ·) ∘ L`. -/
+/-- *The shear along the conormal shear vector.* Let {lean}`S` be uniformly elliptic with constants
+$`\lambda, \Lambda`, let $`s` be its conormal shear vector, $`L(x) = x + \langle \nu, x \rangle s`
+and $`\kappa = 1 + \Lambda / \lambda`. Then $`S \nu \nu \ne 0`, $`\langle \nu, s \rangle = 0`, the
+maps $`L`, $`L^{-1}` and their transposes have norm at most $`\kappa`, the point $`z' = L^{-1} z`
+lies on the hyperplane with $`L(z') = z`, and every $`u \in W^{2,p}(H)` has a sheared counterpart
+$`w = u \circ L \in W^{2,p}(H)`, with zero boundary values when {lean}`u` has them and with Hessian
+$`D^2w = L^\dagger \circ D^2u(L \cdot) \circ L`. -/
 private theorem exists_comp_transvectionL_conormalShearVector {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {S : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hS : UniformlyEllipticOn univ (fun _ : EuclideanSpace ℝ ι => S) lam Lam) (hν : ν ≠ 0)
@@ -929,16 +958,18 @@ private theorem exists_comp_transvectionL_conormalShearVector {p : ℝ≥0∞} [
     filter_upwards [hwD] with y hy
     rw [hy, hLe, adjoint_transvectionL, transvectionEquivL_apply]
 
-/-- For `κ > 0` and `ρ ≤ r / κ²`, the radii `κ ρ ≤ r / κ` are ordered. -/
+/-- For $`\kappa > 0` and $`\rho \le r / \kappa^2`, the radii $`\kappa \rho \le r / \kappa` are
+ordered. -/
 private theorem mul_le_div_of_le_div_sq {κ ρ r : ℝ} (hκ : 0 < κ) (h : ρ ≤ r / κ ^ 2) :
     κ * ρ ≤ r / κ := by
   rw [le_div_iff₀ hκ]
   rw [le_div_iff₀ (by positivity)] at h
   linarith
 
-/-- **The decay estimate at small radii, for a symmetric matrix.** In the coordinates of the
-shear along the conormal shear vector `s` of `S`, the pulled-back matrix is compatible with the
-reflection, and the decay estimate there transfers back, for `ρ ≤ r / κ²` with `κ = 1 + Λ / λ`. -/
+/-- *The decay estimate at small radii, for a symmetric matrix.* In the coordinates of the shear
+along the conormal shear vector $`s` of {lean}`S`, the pulled-back matrix is compatible with the
+reflection, and the decay estimate there transfers back, for $`\rho \le r / \kappa^2` with
+$`\kappa = 1 + \Lambda / \lambda`. -/
 private theorem exists_setAverage_ball_inter_le_of_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {S : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hS : UniformlyEllipticOn univ (fun _ : EuclideanSpace ℝ ι => S) lam Lam) (hSs : S.IsSymm)
@@ -975,19 +1006,21 @@ private theorem exists_setAverage_ball_inter_le_of_le {p : ℝ≥0∞} [Fact (1 
     (ht.trans_eq (add_zero _).symm)).trans_eq ?_⟩
   rw [mul_zero, add_zero]
 
-/-- **Decay of the `L^γ` mean oscillation of the Hessian at a flat boundary, for constant
-coefficients.** Let `0 < λ`. There is `C > 0`, depending only on the dimension `n`, `λ` and `Λ`,
-with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on its boundary
-hyperplane, let `τ` be tangential, `⟪τ, ν⟫ = 0`, and let `A` be a constant matrix, uniformly
-elliptic with constants `λ, Λ` and not necessarily symmetric. Let `u ∈ W^{2,p}(H)`, `1 ≤ p ≤ ∞`,
-have first-order part in `W^{1,p}_0(H)` and solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on
-`B_r⁺ = B(z, r) ∩ H`, and let `γ ≥ 1` with `‖D²u‖^γ` integrable on `B_r⁺`. Then for `0 < ρ ≤ r`
-there is a real `t` with
+/-- *Decay of the $`L^{\gamma}` mean oscillation of the Hessian at a flat boundary, for constant
+coefficients.* Let $`0 < \lambda`. There is $`C > 0`, depending only on the dimension $`n`,
+$`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, let $`\tau` be tangential, $`\langle \tau, \nu \rangle = 0`, and let $`A` be a constant
+matrix, uniformly elliptic with constants $`\lambda, \Lambda` and not necessarily symmetric. Let
+$`u \in W^{2,p}(H)`, $`1 \le p \le \infty`, have first-order part in $`W^{1,p}_0(H)` and solve
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = 0` almost everywhere on $`B_r^+ = B(z, r) \cap H`, and
+let $`\gamma \ge 1` with $`\|D^2u\|^{\gamma}` integrable on $`B_r^+`. Then for $`0 < \rho \le r`
+there is a real $`t` with
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤ (C ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ`.
+$`\frac{1}{|B_\rho^+|} \int_{B_\rho^+} \|D^2u \tau - t \nu\|^{\gamma} \le (C \rho / r)^{\gamma} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} \|D^2u\|^{\gamma}`.
 
-Only multiples of `ν` are compared with the tangential column `D²u τ`: on the hyperplane, where
-`u` vanishes, the tangential columns of a smooth Hessian are normal. -/
+Only multiples of $`\nu` are compared with the tangential column $`D^2u \tau`: on the hyperplane,
+where $`u` vanishes, the tangential columns of a smooth Hessian are normal. -/
 theorem exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le {lam Lam : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {H : Opens (EuclideanSpace ℝ ι)}
@@ -1045,13 +1078,15 @@ section Forcing
 variable {n : ℕ} {ν z τ : EuclideanSpace ℝ (Fin (n + 1))} {c₀ : ℝ}
   {H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **Decay at a flat boundary with a right-hand side, for coefficients compatible with the
-reflection.** Let the form of `B` be invariant under the reflection in `ν⊥`, and let `C₁, C₂` be
-constants of the one-ball estimate for `B` in the whole space (in the `TauCeti.PDE` namespace,
-`exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`). If `D²w` solves
-`∑ᵢⱼ Bᵢⱼ ∂ᵢ∂ⱼw = G` on `B(z, R) ∩ H`, then the odd reflection of `w` solves the equation on
-`B(z, R)` with the odd reflection of `G` as right-hand side, and the one-ball estimate for it gives
-the decay of the tangential columns up to a term in `G`. -/
+/-- *Decay at a flat boundary with a right-hand side, for coefficients compatible with the
+reflection.* Let the form of {lean}`B` be invariant under the reflection in $`\nu\bot`, and let
+$`C_1, C_2` be constants of the one-ball estimate for {lean}`B` in the whole space (in the
+TauCeti.PDE namespace,
+{name}`exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`). If $`D^2w` solves
+$`\sum_{i,j} B_{ij} \partial_i \partial_j w = G` on $`B(z, R) \cap H`, then the odd reflection of
+{lean}`w` solves the equation on $`B(z, R)` with the odd reflection of {lean}`G` as right-hand side,
+and the one-ball estimate for it gives the decay of the tangential columns up to a term in
+{lean}`G`. -/
 private theorem exists_setAverage_ball_inter_le_of_reflection_of_forcing {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {C₁ C₂ γ R s : ℝ} (hC₁ : 0 ≤ C₁)
     (hone : ∀ (V : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) ⊤ p 2)
@@ -1095,10 +1130,11 @@ private theorem exists_setAverage_ball_inter_le_of_reflection_of_forcing {p : �
   rw [Real.mul_rpow (Real.rpow_nonneg hC₁ _) hsR0, Real.rpow_inv_rpow hC₁ hγ0.ne']
   ring
 
-/-- **The datum in sheared coordinates.** For the shear `L x = x + ⟪ν, x⟫ s` with `‖L‖ ≤ κ` and
-`z = L z'` on the hyperplane, if `F` lies in `L^γ` on `B(z, r) ∩ H`, then `F ∘ L` lies in `L^γ` on
-`B(z', r / κ) ∩ H`, and the mean of `|F ∘ L|^γ` there is at most `κⁿ` times that of `|F|^γ` on
-`B(z, r) ∩ H`. -/
+/-- *The datum in sheared coordinates.* For the shear $`L(x) = x + \langle \nu, x \rangle s` with
+$`\|L\| \le \kappa` and $`z = L(z')` on the hyperplane, if {lean}`F` lies in $`L^{\gamma}` on
+$`B(z, r) \cap H`, then $`F \circ L` lies in $`L^{\gamma}` on $`B(z', r / \kappa) \cap H`, and the
+mean of $`|F \circ L|^{\gamma}` there is at most $`\kappa^n` times that of $`|F|^{\gamma}` on
+$`B(z, r) \cap H`. -/
 private theorem memLp_comp_transvectionL_and_setAverage_le
     {s z' : EuclideanSpace ℝ (Fin (n + 1))} {κ γ r : ℝ} (hν : ν ≠ 0) (hs : ⟪ν, s⟫_ℝ = 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
@@ -1136,11 +1172,11 @@ private theorem memLp_comp_transvectionL_and_setAverage_le
         measureReal_ball_inter_eq hν hH hz, measureReal_ball_inter_eq hν hH hz',
         div_div_cancel₀ hr.ne']) hI
 
-/-- **The decay estimate with a right-hand side at small radii, for a symmetric matrix.** In the
-coordinates of the shear along the conormal shear vector of `S`, the pulled-back matrix is
-compatible with the reflection, and the estimate there transfers back, for `ρ ≤ r / κ²` with
-`κ = 1 + Λ / λ`; `hone` is the one-ball estimate for the elliptic constants of the pulled-back
-matrix. -/
+/-- *The decay estimate with a right-hand side at small radii, for a symmetric matrix.* In the
+coordinates of the shear along the conormal shear vector of {lean}`S`, the pulled-back matrix is
+compatible with the reflection, and the estimate there transfers back, for $`\rho \le r / \kappa^2`
+with $`\kappa = 1 + \Lambda / \lambda`; {name}`hone` is the one-ball estimate for the elliptic
+constants of the pulled-back matrix. -/
 private theorem exists_setAverage_ball_inter_le_of_le_of_forcing {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {S : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam C₁ C₂ γ : ℝ}
     (hS : UniformlyEllipticOn univ (fun _ : EuclideanSpace ℝ (Fin (n + 1)) => S) lam Lam)
@@ -1203,8 +1239,9 @@ private theorem exists_setAverage_ball_inter_le_of_le_of_forcing {p : ℝ≥0∞
   gcongr
   exact average_nonneg fun _ => by positivity
 
-/-- For `u ∈ W^{2,p}(H)`, `0 < γ` and `γ ≤ p`, the function `‖D²u‖^γ` is integrable on
-`B(z, r) ∩ H`, and a right-hand side `F = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` there lies in `L^γ`. -/
+/-- For $`u \in W^{2,p}(H)`, $`0 < \gamma` and $`\gamma \le p`, the function $`\|D^2u\|^{\gamma}` is
+integrable on $`B(z, r) \cap H`, and a right-hand side
+$`F = \sum_{i,j} A_{ij} \partial_i \partial_j u` there lies in $`L^{\gamma}`. -/
 private theorem integrableOn_and_memLp_of_sum_mul_inner_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : Wkp volume H p 2} {r γ : ℝ}
     {F : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hγ : 0 < γ) (hγp : ENNReal.ofReal γ ≤ p)
@@ -1220,8 +1257,9 @@ private theorem integrableOn_and_memLp_of_sum_mul_inner_eq {p : ℝ≥0∞} [Fac
     simp only [Function.comp_apply, Matrix.contraction_apply]
     exact hx) ((Matrix.contraction A).comp_memLp' huγ)
 
-/-- The bookkeeping of the constants of the estimate with a right-hand side: with `a ≤ b`, the bound
-`(a x)^γ T Y + Z`, where `Z ≤ D y T Φ`, is at most `(b^γ + D) x^γ T Y + (b^γ + D) y T Φ`. -/
+/-- The bookkeeping of the constants of the estimate with a right-hand side: with $`a \le b`, the
+bound $`(a x)^{\gamma} T Y + Z`, where $`Z \le D y T \Phi`, is at most
+$`(b^{\gamma} + D) x^{\gamma} T Y + (b^{\gamma} + D) y T \Phi`. -/
 private theorem rpow_mul_mul_mul_add_le {γ a b D x y T Y Φ Z : ℝ} (hγ : 0 ≤ γ) (ha : 0 ≤ a)
     (hab : a ≤ b) (hD : 0 ≤ D) (hx : 0 ≤ x) (hy : 0 ≤ y) (hT : 0 ≤ T) (hY : 0 ≤ Y) (hΦ : 0 ≤ Φ)
     (hZ : Z ≤ D * y * T * Φ) :
@@ -1233,24 +1271,26 @@ private theorem rpow_mul_mul_mul_add_le {γ a b D x y T Y Φ Z : ℝ} (hγ : 0 �
   calc a ^ γ * x ^ γ * T * Y + Z ≤ (b ^ γ + D) * x ^ γ * T * Y + D * y * T * Φ := by gcongr
     _ ≤ _ := by gcongr
 
-/-- **Decay of the `L^γ` mean oscillation of the Hessian at a flat boundary, with a right-hand
-side.** Let `1 < γ`. There is `C > 0`, depending only on the dimension `n + 1`, `λ`,
-`Λ` and `γ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on
-its boundary hyperplane, let `τ` be tangential, `⟪τ, ν⟫ = 0`, and let `A` be a constant matrix,
-uniformly elliptic with constants `λ, Λ` and not necessarily symmetric. Let `u ∈ W^{2,p}(H)`,
-`γ ≤ p ≤ ∞`, have first-order part in `W^{1,p}_0(H)` and solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = F` almost everywhere
-on `B_r⁺ = B(z, r) ∩ H`. Then for `0 < ρ ≤ r` there is a real `t` with
+/-- *Decay of the $`L^{\gamma}` mean oscillation of the Hessian at a flat boundary, with a
+right-hand side.* Let $`1 < \gamma`. There is $`C > 0`, depending only on the dimension $`n + 1`,
+$`\lambda`, $`\Lambda` and {lean}`γ`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, let $`\tau` be tangential, $`\langle \tau, \nu \rangle = 0`, and let $`A` be a constant
+matrix, uniformly elliptic with constants $`\lambda, \Lambda` and not necessarily symmetric. Let
+$`u \in W^{2,p}(H)`, $`\gamma \le p \le \infty`, have first-order part in $`W^{1,p}_0(H)` and solve
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = F` almost everywhere on $`B_r^+ = B(z, r) \cap H`.
+Then for $`0 < \rho \le r` there is a real $`t` with
 
-`⨍_{B_ρ⁺} ‖D²u τ - t ν‖^γ ≤`
-`  C (ρ / r)^γ ‖τ‖^γ ⨍_{B_r⁺} ‖D²u‖^γ + C (r / ρ)^(n+1) ‖τ‖^γ ⨍_{B_r⁺} |F|^γ`.
+$`\frac{1}{|B_\rho^+|} \int_{B_\rho^+} \|D^2u \tau - t \nu\|^{\gamma} \le`
+$`C (\rho / r)^{\gamma} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} \|D^2u\|^{\gamma} + C (r / \rho)^{n+1} \|\tau\|^{\gamma} \frac{1}{|B_r^+|} \int_{B_r^+} |F|^{\gamma}`.
 
-For `F = 0` this is a weaker form of
-`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`, which holds for every
-`γ ≥ 1` with a constant independent of `γ`.
-The estimate is the half-ball hypothesis of Krylov's sharp function method at a flat boundary
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`) for the frozen
-problem, with mean oscillation in `L^γ`; exponents `γ` close to `1` are what the `W^{2,q}` theory
-up to a flat boundary with `1 < q ≤ 2` needs. -/
+For $`F = 0` this is a weaker form of
+{name}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le`, which holds for
+every $`\gamma \ge 1` with a constant independent of {lean}`γ`. The estimate is the half-ball
+hypothesis of Krylov's sharp function method at a flat boundary
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.SharpFunctionMethod")}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`)
+for the frozen problem, with mean oscillation in $`L^{\gamma}`; exponents {lean}`γ` close to $`1`
+are what the $`W^{2,q}` theory up to a flat boundary with $`1 < q \le 2` needs. -/
 theorem
     exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq
     {lam Lam γ : ℝ} (hγ : 1 < γ) :

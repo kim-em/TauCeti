@@ -21,80 +21,90 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Euclidean
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Measure.Restrict.Chain
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Harnack inequality of Krylov and Safonov
 
-Let `a` be uniformly elliptic on a ball `B(c, R) ⊆ ℝⁿ`, `n ≥ 1`, with constants `λ ≤ Λ ≤ κ λ`, and
-let `u ≥ 0` be a supersolution of the non-divergence-form equation, `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` in
-`B(c, R)`. The **weak Harnack inequality** bounds a small power mean of `u` near the centre by the
-values of `u` and the size of `f⁺`: there are `p > 0` and `C`, depending only on `n` and `κ`, with
+Let $`a` be uniformly elliptic on a ball $`B(c, R) \subseteq \mathbb{R}^n`, $`n \ge 1`, with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \ge 0` be a supersolution of the
+non-divergence-form equation, $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` in $`B(c, R)`. The
+*weak Harnack inequality* bounds a small power mean of $`u` near the centre by the values of $`u`
+and the size of $`f^+`: there are $`p > 0` and $`C`, depending only on $`n` and $`\kappa`, with
 
-`‖u‖_{Lᵖ(B(c, R / (16 √n)))} ≤ C R^(n / p) (u(y) + R ‖f⁺‖_{Lⁿ(B(c, R))} / λ)`
+$`\|u\|_{L^p(B(c, R / (16 \sqrt{n})))} \le C R^{n / p} (u(y) + R \|f^+\|_{L^n(B(c, R))} / \lambda)`
 
-for every `y ∈ B(c, R / 4)`. Dividing by `|B(c, R / (16 √n))|^(1 / p) ≈ R^(n / p)`, this says that
-the `Lᵖ` mean of `u` over the small ball is at most a multiple of `inf_{B(c, R / 4)} u` plus the
-right-hand-side term. The coefficients need no regularity, not even measurability, and need not
-be symmetric. The estimate is stated for classical supersolutions, `u ∈ C²`
-(`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart`), and for strong supersolutions,
-`u ∈ W^{2,n}` with a continuous representative, satisfying the inequality almost everywhere for
-the weak Hessian (`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`).
+for every $`y \in B(c, R / 4)`. Dividing by $`|B(c, R / (16 \sqrt{n}))|^{1 / p} \approx R^{n / p}`,
+this says that the $`L^p` mean of $`u` over the small ball is at most a multiple of
+$`\inf_{B(c, R / 4)} u` plus the right-hand-side term. The coefficients need no regularity, not even
+measurability, and need not be symmetric. The estimate is stated for classical supersolutions,
+$`u \in C^2` ({forward}`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart`), and for
+strong supersolutions, $`u \in W^{2,n}` with a continuous representative, satisfying the inequality
+almost everywhere for the weak Hessian
+({forward}`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`).
 
 Together with the local maximum principle
-(`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`), which bounds the supremum of a
-subsolution by its `Lᵖ` norms for every `p > 0`, it gives the Harnack inequality of Krylov and
-Safonov for nonnegative solutions.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.KrylovSafonov.LocalMaximumPrinciple")}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`),
+which bounds the supremum of a subsolution by its $`L^p` norms for every $`p > 0`, it gives the
+Harnack inequality of Krylov and Safonov for nonnegative solutions.
 
-For strong supersolutions in `B(c, 2 R)` the estimate also holds in the form of Gilbarg–Trudinger,
-Theorem 9.22, on the concentric ball `B(c, R)`:
+For strong supersolutions in $`B(c, 2 R)` the estimate also holds in the form of Gilbarg–Trudinger,
+Theorem 9.22, on the concentric ball $`B(c, R)`:
 
-`‖ū‖_{Lᵖ(B(c, R))} ≤ C R^(n / p) (ū(y) + R ‖f⁺‖_{Lⁿ(B(c, 2 R))} / λ)`
+$`\|\bar{u}\|_{L^p(B(c, R))} \le C R^{n / p} (\bar{u}(y) + R \|f^+\|_{L^n(B(c, 2 R))} / \lambda)`
 
-for every `y ∈ closedBall c R`, so that the `Lᵖ` mean of `ū` over `B(c, R)` is at most a multiple
-of `inf_{B(c, R)} ū` plus the right-hand-side term
-(`TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`).
+for every $`y \in \operatorname{closedBall}(c, R)`, so that the $`L^p` mean of {forward_lean}`ū`
+over $`B(c, R)` is at most a multiple of $`\inf_{B(c, R)} \bar{u}` plus the right-hand-side term
+({forward}`TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`).
 
 ## The argument
 
-Normalise by a level `m > 0` with `u(y) ≤ m` and `R ‖f⁺‖ ≤ ε₀ λ m`. Choose the dyadic scale `2ᵏ`
-with `4 · 2ᵏ √n ≤ R < 8 · 2ᵏ √n`, and translate the dyadic cube of level `k` to be centred at `c`
-(`TauCeti.PDE.exists_volume_setOf_le_comp_add_inter_dyadicCube_le_rpow_mul`). Its power decay,
-applied to `u / m`, gives `|{u ≥ t} ∩ B(c, R / (16 √n))| ≤ C (t / m)^(-ε) (R / (4 √n))ⁿ` for all
-`t > 0`: the point `y` lies within `2 · 2ᵏ √n` of the centre, and the small ball lies in the cube.
-The layer-cake bound `TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul` at the exponent
-`p = ε / 2` turns this into `∫ uᵖ ≤ (1 + C) mᵖ (R / (4 √n))ⁿ` over the small ball. Letting `m`
-decrease to `u(y) + R ‖f⁺‖ / (ε₀ λ)` gives the classical estimate.
+Normalise by a level $`m > 0` with $`u(y) \le m` and $`R \|f^+\| \le \varepsilon_0 \lambda m`.
+Choose the dyadic scale $`2^k` with $`4 \cdot 2^k \sqrt{n} \le R < 8 \cdot 2^k \sqrt{n}`, and
+translate the dyadic cube of level $`k` to be centred at $`c`
+({name}`TauCeti.PDE.exists_volume_setOf_le_comp_add_inter_dyadicCube_le_rpow_mul`). Its power decay,
+applied to $`u / m`, gives
+$`|\{u \ge t\} \cap B(c, R / (16 \sqrt{n}))| \le C (t / m)^{-\varepsilon} (R / (4 \sqrt{n}))^n` for
+all $`t > 0`: the point $`y` lies within $`2 \cdot 2^k \sqrt{n}` of the centre, and the small ball
+lies in the cube. The layer-cake bound {name}`TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul`
+at the exponent $`p = \varepsilon / 2` turns this into
+$`\int u^p \le (1 + C) m^p (R / (4 \sqrt{n}))^n` over the small ball. Letting $`m` decrease to
+$`u(y) + R \|f^+\| / (\varepsilon_0 \lambda)` gives the classical estimate.
 
 A strong supersolution is approximated, as in
-`TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`, by smooth classical
-supersolutions `w` with `ū / (1 + 3 ζ) ≤ w ≤ (ū + 2 ζ) / (1 + 3 ζ)` whose right-hand sides are
-bounded in `Lⁿ` by `‖f⁺‖ + ζ`. The classical estimate for `w` and `ζ → 0` give the strong one.
+{name}`TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`, by smooth classical
+supersolutions $`w` with $`\bar{u} / (1 + 3 \zeta) \le w \le (\bar{u} + 2 \zeta) / (1 + 3 \zeta)`
+whose right-hand sides are bounded in $`L^n` by $`\|f^+\| + \zeta`. The classical estimate for $`w`
+and $`\zeta \to 0` give the strong one.
 
-For the concentric form, apply the strong estimate on the balls `B(w, R / 2) ⊆ B(c, 2 R)` with
-`w ∈ closedBall c R`: for `N ≥ 64 √n` it bounds the `Lᵖ` mean of `ū` over `B(w, 2 R / N)` by a
-multiple of `ū(x) + R ‖f⁺‖ / λ` at every `x ∈ B(w, 2 R / N)`. Harnack chains and a finite cover
-pass this to `B(c, R)` at almost every point
-(`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), and the
-continuity of `ū` gives it at every point of `closedBall c R`.
+For the concentric form, apply the strong estimate on the balls $`B(w, R / 2) \subseteq B(c, 2 R)`
+with $`w \in \operatorname{closedBall}(c, R)`: for $`N \ge 64 \sqrt{n}` it bounds the $`L^p` mean of
+{forward_lean}`ū` over $`B(w, 2 R / N)` by a multiple of $`\bar{u}(x) + R \|f^+\| / \lambda` at
+every $`x \in B(w, 2 R / N)`. Harnack chains and a finite cover pass this to $`B(c, R)` at almost
+every point
+({name}`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), and the
+continuity of {forward_lean}`ū` gives it at every point of $`\operatorname{closedBall}(c, R)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart`: **the weak Harnack
-  inequality** for classical supersolutions.
-* `TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`: the weak Harnack
-  inequality for strong supersolutions in `W^{2,n}`.
-* `TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`: the same on the
-  concentric ball `B(c, R)` for strong supersolutions in `B(c, 2 R)` (Gilbarg–Trudinger,
+* {forward}`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart`: *the weak Harnack
+  inequality* for classical supersolutions.
+* {forward}`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`: the weak Harnack
+  inequality for strong supersolutions in $`W^{2,n}`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`: the same on
+  the concentric ball $`B(c, R)` for strong supersolutions in $`B(c, 2 R)` (Gilbarg–Trudinger,
   Theorem 9.22).
 
 ## References
 
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Theorem 4.8.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Theorem 4.8.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7, Theorem 9.22.
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -111,16 +121,16 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- The ball `B(c, R / (16 √n))` on which the weak Harnack inequality bounds `u` lies in
-`closedBall c R`. -/
+/-- The ball $`B(c, R / (16 \sqrt{n}))` on which the weak Harnack inequality bounds $`u` lies in
+{lean}`closedBall c R`. -/
 private theorem ball_div_sixteen_mul_sqrt_subset_closedBall [Nonempty ι] (c : EuclideanSpace ℝ ι)
     {R : ℝ} (hR : 0 ≤ R) : ball c (R / (16 * √(Fintype.card ι))) ⊆ closedBall c R :=
   ball_subset_closedBall.trans (closedBall_subset_closedBall (div_le_self hR (by
     nlinarith [Real.one_le_sqrt.2 (Nat.one_le_cast.2 (Fintype.card_pos (α := ι)))])))
 
 omit [DecidableEq ι] in
-/-- The ball `B(c, R / (16 √n))` has volume at most `(R / (4 √n))ⁿ`: it lies in a cube of side
-`R / (8 √n)`. -/
+/-- The ball $`B(c, R / (16 \sqrt{n}))` has volume at most $`(R / (4 \sqrt{n}))^n`: it lies in a
+cube of side $`R / (8 \sqrt{n})`. -/
 private theorem volume_ball_div_sixteen_mul_sqrt_le [Nonempty ι] (c : EuclideanSpace ℝ ι)
     {R : ℝ} (hR : 0 < R) :
     volume (ball c (R / (16 * √(Fintype.card ι)))) ≤
@@ -137,11 +147,13 @@ private theorem volume_ball_div_sixteen_mul_sqrt_le [Nonempty ι] (c : Euclidean
         rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
         nlinarith
 
-/-- **The power decay on a ball, at an arbitrary level.** There are `C > 0`, `ε > 0` and `ε₀ > 0`,
-depending only on the dimension and on `κ`, with the following property. Let `u ≥ 0` be a `C²`
-supersolution in `B(c, R)` with right-hand side `f`, and let `m > 0` be a level with
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ m` and `u(y) ≤ m` at some `y ∈ B(c, R / 4)`. Then
-`|{u ≥ t} ∩ B(c, R / (16 √n))| ≤ C (t / m)^(-ε) (R / (4 √n))ⁿ` for every `t > 0`. -/
+/-- *The power decay on a ball, at an arbitrary level.* There are $`C > 0`, $`\varepsilon > 0` and
+$`\varepsilon_0 > 0`, depending only on the dimension and on {lean}`κ`, with the following property.
+Let $`u \ge 0` be a $`C^2` supersolution in $`B(c, R)` with right-hand side $`f`, and let $`m > 0`
+be a level with $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda m` and $`u(y) \le m` at some
+$`y \in B(c, R / 4)`. Then
+$`|\{u \ge t\} \cap B(c, R / (16 \sqrt{n}))| \le C (t / m)^{-\varepsilon} (R / (4 \sqrt{n}))^n` for
+every $`t > 0`. -/
 private theorem exists_volume_setOf_le_inter_ball_le [Nonempty ι] {κ : ℝ} (hκ : 0 < κ) :
     ∃ C ε ε₀ : ℝ, 0 < C ∧ 0 < ε ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R m : ℝ⦄ ⦃c y : EuclideanSpace ℝ ι⦄
@@ -207,11 +219,12 @@ private theorem exists_volume_setOf_le_inter_ball_le [Nonempty ι] {κ : ℝ} (h
         linarith
     _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
 
-/-- **The integral form of the weak Harnack inequality at a fixed level.** There are `p > 0`,
-`K > 0` and `ε₀ > 0`, depending only on the dimension and on `κ`, with the following property.
-Let `u ≥ 0` be a `C²` supersolution in `B(c, R)` with right-hand side `f`, and let `m > 0` be a
-level with `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ m` and `u(y) ≤ m` at some `y ∈ B(c, R / 4)`. Then
-`∫_{B(c, R / (16 √n))} uᵖ ≤ mᵖ K (R / (4 √n))ⁿ`. -/
+/-- *The integral form of the weak Harnack inequality at a fixed level.* There are $`p > 0`,
+$`K > 0` and $`\varepsilon_0 > 0`, depending only on the dimension and on {lean}`κ`, with the
+following property. Let $`u \ge 0` be a $`C^2` supersolution in $`B(c, R)` with right-hand side
+$`f`, and let $`m > 0` be a level with $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda m` and
+$`u(y) \le m` at some $`y \in B(c, R / 4)`. Then
+$`\int_{B(c, R / (16 \sqrt{n}))} u^p \le m^p K (R / (4 \sqrt{n}))^n`. -/
 private theorem exists_lintegral_rpow_le_of_le [Nonempty ι] {κ : ℝ} (hκ : 0 < κ) :
     ∃ p K ε₀ : ℝ, 0 < p ∧ 0 < K ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R m : ℝ⦄ ⦃c y : EuclideanSpace ℝ ι⦄
@@ -269,11 +282,11 @@ private theorem exists_lintegral_rpow_le_of_le [Nonempty ι] {κ : ℝ} (hκ : 0
         congr 1
         ring
 
-/-- **The weak Harnack inequality at a fixed level.** There are `p > 0`, `K > 0` and `ε₀ > 0`,
-depending only on the dimension and on `κ`, with the following property. Let `u ≥ 0` be a `C²`
-supersolution in `B(c, R)` with right-hand side `f`, and let `m > 0` be a level with
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ m` and `u(y) ≤ m` at some `y ∈ B(c, R / 4)`. Then
-`‖u‖_{Lᵖ(B(c, R / (16 √n)))} ≤ K R^(n / p) m`. -/
+/-- *The weak Harnack inequality at a fixed level.* There are $`p > 0`, $`K > 0` and
+$`\varepsilon_0 > 0`, depending only on the dimension and on {lean}`κ`, with the following property.
+Let $`u \ge 0` be a $`C^2` supersolution in $`B(c, R)` with right-hand side $`f`, and let $`m > 0`
+be a level with $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda m` and $`u(y) \le m` at some
+$`y \in B(c, R / 4)`. Then $`\|u\|_{L^p(B(c, R / (16 \sqrt{n})))} \le K R^{n / p} m`. -/
 private theorem exists_eLpNorm_le_mul_rpow_mul_of_le [Nonempty ι] {κ : ℝ} (hκ : 0 < κ) :
     ∃ p K ε₀ : ℝ, 0 < p ∧ 0 < K ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R m : ℝ⦄ ⦃c y : EuclideanSpace ℝ ι⦄
@@ -313,13 +326,14 @@ private theorem exists_eLpNorm_le_mul_rpow_mul_of_le [Nonempty ι] {κ : ℝ} (h
   · gcongr
     exact div_le_self hR.le (by linarith)
 
-/-- **The weak Harnack inequality of Krylov and Safonov** (Gilbarg–Trudinger, Theorem 9.22;
-Caffarelli–Cabré, Theorem 4.8). Let `κ > 0`. There are `p > 0` and `C > 0`, depending only on the
-dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u` be continuous on `closedBall c R`, nonnegative
-there and `C²` in `B(c, R)` with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` there. Then for every `y ∈ B(c, R / 4)`,
+/-- *The weak Harnack inequality of Krylov and Safonov* (Gilbarg–Trudinger, Theorem 9.22;
+Caffarelli–Cabré, Theorem 4.8). Let $`\kappa > 0`. There are $`p > 0` and $`C > 0`, depending only
+on the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let $`a` be uniformly
+elliptic on $`B(c, R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be
+continuous on $`\operatorname{closedBall}(c, R)`, nonnegative there and $`C^2` in $`B(c, R)` with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` there. Then for every $`y \in B(c, R / 4)`,
 
-`‖u‖_{Lᵖ(B(c, R / (16 √n)))} ≤ C R^(n / p) (u(y) + R ‖f⁺‖_{Lⁿ(B(c, R))} / λ)`.
+$`\|u\|_{L^p(B(c, R / (16 \sqrt{n})))} \le C R^{n / p} (u(y) + R \|f^+\|_{L^n(B(c, R))} / \lambda)`.
 
 The coefficients need be neither measurable nor symmetric. -/
 theorem exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart {κ : ℝ} (hκ : 0 < κ) :
@@ -380,12 +394,14 @@ theorem exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart {κ : ℝ} (hκ : 0 <
   calc D * m₀ ≤ D * (max 1 ε₀⁻¹ * (u y + R / lam * F)) := by gcongr; linarith
     _ = _ := by ring
 
-/-- **The weak Harnack inequality for strong supersolutions, with a margin `ζ > 0`.** With `p` and
-`C` the constants of the classical weak Harnack inequality: let `u ∈ W^{2,n}(Ω)` have a
-representative `ū` continuous on `Ω ⊇ closedBall c R` and nonnegative on `closedBall c R`, with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere in `B(c, R)` and `‖f⁺‖_{Lⁿ(B(c, R))} ≤ F`. Then for every
-`y ∈ B(c, R / 4)` and `ζ > 0`,
-`‖ū‖_{Lᵖ(B(c, R / (16 √n)))} ≤ C R^(n / p) (ū(y) + 2 ζ + (1 + 3 ζ) R (F + ζ) / λ)`. -/
+/-- *The weak Harnack inequality for strong supersolutions, with a margin $`\zeta > 0`.* With $`p`
+and $`C` the constants of the classical weak Harnack inequality: let $`u \in W^{2,n}(\Omega)` have a
+representative {forward_lean}`ū` continuous on $`\Omega \supseteq \operatorname{closedBall}(c, R)`
+and nonnegative on $`\operatorname{closedBall}(c, R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in $`B(c, R)` and
+$`\|f^+\|_{L^n(B(c, R))} \le F`. Then for every $`y \in B(c, R / 4)` and $`\zeta > 0`,
+$`\|\bar{u}\|_{L^p(B(c, R / (16 \sqrt{n})))} \le C R^{n / p} (\bar{u}(y) + 2 \zeta + (1 + 3 \zeta) R (F + \zeta) / \lambda)`.
+-/
 private theorem exists_eLpNorm_le_of_wkp_of_pos [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ}
     (hκ : 0 < κ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧
@@ -450,15 +466,16 @@ private theorem exists_eLpNorm_le_of_wkp_of_pos [Fact (1 ≤ (Fintype.card ι : 
         congr 1
         field_simp
 
-/-- **The weak Harnack inequality for strong supersolutions** (Gilbarg–Trudinger, Theorem 9.22).
-Let `κ > 0`. There are `p > 0` and `C > 0`, depending only on the dimension `n ≥ 1` and on `κ`,
-with the following property. Let `Ω` be an open set containing `closedBall c R`, let `a` be
-uniformly elliptic on `B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` have a
-representative `ū` continuous on `Ω` and nonnegative on `closedBall c R`, with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere in `B(c, R)` for the weak Hessian. Then for every
-`y ∈ B(c, R / 4)`,
+/-- *The weak Harnack inequality for strong supersolutions* (Gilbarg–Trudinger, Theorem 9.22). Let
+$`\kappa > 0`. There are $`p > 0` and $`C > 0`, depending only on the dimension $`n \ge 1` and on
+{lean}`κ`, with the following property. Let $`\Omega` be an open set containing
+$`\operatorname{closedBall}(c, R)`, let $`a` be uniformly elliptic on $`B(c, R)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(\Omega)` have a representative
+{forward_lean}`ū` continuous on $`\Omega` and nonnegative on $`\operatorname{closedBall}(c, R)`,
+with $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in $`B(c, R)` for the weak
+Hessian. Then for every $`y \in B(c, R / 4)`,
 
-`‖ū‖_{Lᵖ(B(c, R / (16 √n)))} ≤ C R^(n / p) (ū(y) + R ‖f⁺‖_{Lⁿ(B(c, R))} / λ)`.
+$`\|\bar{u}\|_{L^p(B(c, R / (16 \sqrt{n})))} \le C R^{n / p} (\bar{u}(y) + R \|f^+\|_{L^n(B(c, R))} / \lambda)`.
 
 The coefficients need be neither measurable nor symmetric. -/
 theorem exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp
@@ -504,9 +521,10 @@ theorem exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp
 /-! ### The weak Harnack inequality on concentric balls -/
 
 omit [DecidableEq ι] in
-/-- **The bound on the small balls, as a mean.** If `ū ≥ 0` on `B(w, 2 R / N)` and
-`‖ū‖_{Lᵖ(B(w, 2 R / N))} ≤ K (R / 2)^(n/p) (ū(x) + T)`, then
-`(⨍_{B(w, 2 R / N)} ū^p)^(1/p) ≤ |B(0, 1)|^(-1/p) (N / 4)^(n/p) K (ū(x) + T)`. -/
+/-- *The bound on the small balls, as a mean.* If {lean}`ū ≥ 0` on $`B(w, 2 R / N)` and
+$`\|\bar{u}\|_{L^p(B(w, 2 R / N))} \le K (R / 2)^{n/p} (\bar{u}(x) + T)`, then
+$`\left(\frac{1}{|B(w, 2 R / N)|} \int_{B(w, 2 R / N)} \bar{u}^p\right)^{1/p} \le |B(0, 1)|^{-1/p} (N / 4)^{n/p} K (\bar{u}(x) + T)`.
+-/
 private theorem setAverage_rpow_rpow_inv_le_of_eLpNorm_le {p K R N T : ℝ} (hp : 0 < p)
     (hK : 0 ≤ K) (hR : 0 < R) (hN : 0 < N) {w x : EuclideanSpace ℝ ι} {ū : EuclideanSpace ℝ ι → ℝ}
     (hmeas : AEStronglyMeasurable ū (volume.restrict (ball w (2 * (R / N)))))
@@ -541,15 +559,17 @@ private theorem setAverage_rpow_rpow_inv_le_of_eLpNorm_le {p K R N T : ℝ} (hp 
     _ = _ := by rw [← hscale]; ring
 
 omit [DecidableEq ι] in
-/-- **From small balls to the concentric ball.** For `p > 0` and `K > 0` there is `C > 0`,
-depending only on `n`, `p` and `K`, with the following property. Let `ū ≥ 0` be continuous on
-`B(c, 2 R)`, and suppose that `‖ū‖_{Lᵖ(B(w, R / (32 √n)))} ≤ K (R / 2)^(n/p) (ū(x) + T)` for every
-`w ∈ closedBall c R` and every `x ∈ B(w, R / 8)`. Then `‖ū‖_{Lᵖ(B(c, R))} ≤ C R^(n/p) (ū(y) + T)`
-for every `y ∈ closedBall c R`. For `N ≥ 64 √n` the hypothesis bounds the `Lᵖ` means over the balls
-`B(w, 2 R / N)` (`setAverage_rpow_rpow_inv_le_of_eLpNorm_le`), Harnack chains and a finite cover
-pass this to `B(c, R)` at almost every point
-(`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), and continuity
-gives it at every point of `closedBall c R`. -/
+/-- *From small balls to the concentric ball.* For $`p > 0` and $`K > 0` there is $`C > 0`,
+depending only on $`n`, {lean}`p` and {lean}`K`, with the following property. Let
+{forward_lean}`ū ≥ 0` be continuous on $`B(c, 2 R)`, and suppose that
+$`\|\bar{u}\|_{L^p(B(w, R / (32 \sqrt{n})))} \le K (R / 2)^{n/p} (\bar{u}(x) + T)` for every
+$`w \in \operatorname{closedBall}(c, R)` and every $`x \in B(w, R / 8)`. Then
+$`\|\bar{u}\|_{L^p(B(c, R))} \le C R^{n/p} (\bar{u}(y) + T)` for every
+$`y \in \operatorname{closedBall}(c, R)`. For $`N \ge 64 \sqrt{n}` the hypothesis bounds the $`L^p`
+means over the balls $`B(w, 2 R / N)` ({name}`setAverage_rpow_rpow_inv_le_of_eLpNorm_le`), Harnack
+chains and a finite cover pass this to $`B(c, R)` at almost every point
+({name}`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), and
+continuity gives it at every point of $`\operatorname{closedBall}(c, R)`. -/
 private theorem exists_eLpNorm_ball_le_of_forall_eLpNorm_ball_le [Nonempty ι] {p K : ℝ}
     (hp : 0 < p) (hK : 0 < K) :
     ∃ C : ℝ, 0 < C ∧ ∀ ⦃R T : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄ ⦃ū : EuclideanSpace ℝ ι → ℝ⦄,
@@ -611,19 +631,20 @@ private theorem exists_eLpNorm_ball_le_of_forall_eLpNorm_ball_le [Nonempty ι] {
       ≤ R ^ (n / p) * V ^ p⁻¹ * (C * (ū y + T)) := by gcongr
     _ = _ := by ring
 
-/-- **The weak Harnack inequality on concentric balls, for strong supersolutions**
-(Gilbarg–Trudinger, Theorem 9.22). Let `κ > 0`. There are `p > 0` and `C > 0`, depending only on
-the dimension `n ≥ 1` and on `κ`, with the following property. Let `Ω` be an open set containing
-`B(c, 2 R)`, let `a` be uniformly elliptic on `B(c, 2 R)` with constants `λ ≤ Λ ≤ κ λ`, and let
-`u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on `Ω` and nonnegative on `B(c, 2 R)`, with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere in `B(c, 2 R)` for the weak Hessian. Then for every
-`y ∈ closedBall c R`,
+/-- *The weak Harnack inequality on concentric balls, for strong supersolutions* (Gilbarg–Trudinger,
+Theorem 9.22). Let $`\kappa > 0`. There are $`p > 0` and $`C > 0`, depending only on the dimension
+$`n \ge 1` and on {lean}`κ`, with the following property. Let $`\Omega` be an open set containing
+$`B(c, 2 R)`, let $`a` be uniformly elliptic on $`B(c, 2 R)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(\Omega)` have a representative
+{forward_lean}`ū` continuous on $`\Omega` and nonnegative on $`B(c, 2 R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in $`B(c, 2 R)` for the weak
+Hessian. Then for every $`y \in \operatorname{closedBall}(c, R)`,
 
-`‖ū‖_{Lᵖ(B(c, R))} ≤ C R^(n / p) (ū(y) + R ‖f⁺‖_{Lⁿ(B(c, 2 R))} / λ)`.
+$`\|\bar{u}\|_{L^p(B(c, R))} \le C R^{n / p} (\bar{u}(y) + R \|f^+\|_{L^n(B(c, 2 R))} / \lambda)`.
 
-Dividing by `|B(c, R)|^(1 / p) ≈ R^(n / p)`, this says that the `Lᵖ` mean of `ū` over `B(c, R)` is
-at most a multiple of `inf_{B(c, R)} ū` plus the right-hand-side term. The coefficients need be
-neither measurable nor symmetric. -/
+Dividing by $`|B(c, R)|^{1 / p} \approx R^{n / p}`, this says that the $`L^p` mean of
+{forward_lean}`ū` over $`B(c, R)` is at most a multiple of $`\inf_{B(c, R)} \bar{u}` plus the
+right-hand-side term. The coefficients need be neither measurable nor symmetric. -/
 theorem exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ} (hκ : 0 < κ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧

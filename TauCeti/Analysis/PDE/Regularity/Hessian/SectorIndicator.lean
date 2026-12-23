@@ -22,65 +22,73 @@ import TauCeti.Analysis.InnerProductSpace.ReInner
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indicator of a sector does not give `C^{1,1}` solutions of Poisson's equation
+# The indicator of a sector does not give $`C^{1,1}` solutions of Poisson's equation
 
-A bounded Laplacian gives `W^{2,p}` regularity for every finite `p`, but not `C^{1,1}`:
-`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm`.
-Whether an indicator datum `f = 1_D` already fails depends on the shape of `D`. For a disc the
-Newtonian potential of `1_D` is `C^{1,1}`, its second derivatives merely jumping across the circle
-(`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`). A corner is enough to
-break the endpoint: this file shows that for the right-angled sector
+A bounded Laplacian gives $`W^{2,p}` regularity for every finite $`p`, but not $`C^{1,1}`:
+{name}`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm`.
+Whether an indicator datum $`f = 1_D` already fails depends on the shape of $`D`. For a disc the
+Newtonian potential of $`1_D` is $`C^{1,1}`, its second derivatives merely jumping across the circle
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.BallPotential")}`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`).
+A corner is enough to break the endpoint: this file shows that for the right-angled sector
 
-`S = {z : ℂ | |im z| < re z}`
+$`S = \{z \in \mathbb{C} \mid |\operatorname{im} z| < \operatorname{re} z\}`
 
-and any open set `Ω` containing its vertex, no distributional solution of `Δv = 1_S` on `Ω` is
-differentiable with Lipschitz derivative near the origin
-(`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator`). Solutions
-exist: `TauCeti.PDE.sectorPotential`, equal to `‖z‖² / 4 + Re (z² log z) / (4π)` on the closed
-sector and to `Re (z² log (-z)) / (4π)` off it, is continuous and solves `Δu = 1_S` on the whole
-plane (`TauCeti.PDE.integral_laplacian_smul_sectorPotential`).
+and any open set $`\Omega` containing its vertex, no distributional solution of $`\Delta v = 1_S` on
+$`\Omega` is differentiable with Lipschitz derivative near the origin
+({forward}`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator`).
+Solutions exist: {forward}`TauCeti.PDE.sectorPotential`, equal to
+$`\|z\|^2 / 4 + \operatorname{Re} (z^2 \log z) / (4\pi)` on the closed sector and to
+$`\operatorname{Re} (z^2 \log (-z)) / (4\pi)` off it, is continuous and solves $`\Delta u = 1_S` on
+the whole plane ({forward}`TauCeti.PDE.integral_laplacian_smul_sectorPotential`).
 
 ## The argument
 
-In polar coordinates `z = r e^{iθ}` the datum `1_S` depends only on `θ`, and a solution homogeneous
-of degree two, `r² G(θ)`, needs `G'' + 4G = 1_S` on the circle. That is solvable except for the
-resonant modes `cos 2θ` and `sin 2θ`, and `1_S` has the resonant component `cos 2θ / π`. Take it
-out: the corrector
+In polar coordinates $`z = r e^{i\theta}` the datum $`1_S` depends only on $`\theta`, and a solution
+homogeneous of degree two, $`r^2 G(\theta)`, needs $`G'' + 4G = 1_S` on the circle. That is solvable
+except for the resonant modes $`\cos 2\theta` and $`\sin 2\theta`, and $`1_S` has the resonant
+component $`\cos 2\theta / \pi`. Take it out: the corrector
 
-* `w(z) = ‖z‖² / 4 - arg z · Im (z²) / (4π)` on the closed sector `|im z| ≤ re z`,
-* `w(z) = -arg (-z) · Im (z²) / (4π)` off it,
+* $`w(z) = \|z\|^2 / 4 - \arg z \cdot \operatorname{Im} (z^2) / (4\pi)` on the closed sector
+  $`|im z| \le re z`,
+* $`w(z) = -\arg (-z) \cdot \operatorname{Im} (z^2) / (4\pi)` off it,
 
-has `Δw = 1_S - cos 2θ / π` away from the edges, with `cos 2θ = (x² - y²) / (x² + y²)`. Each piece
-is smooth near its closed region minus the origin, where the branch of the argument it uses is
-smooth. On the upper half-plane the two pieces differ by `(re z - im z)² / 4`, and on the lower
-one by `(re z + im z)² / 4`, so they agree to first order on the edges `|im z| = re z`, and `w` is
-`C¹` on the whole plane. Its second derivatives are bounded by `2` on the three convex open pieces
-`S`, `{re z < im z}` and `{re z < -im z}`, so its derivative is `2`-Lipschitz on their closures,
-and gluing across the lines bounding them, on the whole plane. A function with Lipschitz
+has $`\Delta w = 1_S - \cos 2\theta / \pi` away from the edges, with
+$`\cos 2\theta = (x^2 - y^2) / (x^2 + y^2)`. Each piece is smooth near its closed region minus the
+origin, where the branch of the argument it uses is smooth. On the upper half-plane the two pieces
+differ by $`(re z - im z)^2 / 4`, and on the lower one by $`(re z + im z)^2 / 4`, so they agree to
+first order on the edges $`|\operatorname{im} z| = \operatorname{re} z`, and $`w` is $`C^1` on the
+whole plane. Its second derivatives are bounded by $`2` on the three convex open pieces $`S`,
+$`\{\operatorname{re} z < \operatorname{im} z\}` and
+$`\{\operatorname{re} z < -\operatorname{im} z\}`, so its derivative is $`2`-Lipschitz on their
+closures, and gluing across the lines bounding them, on the whole plane. A function with Lipschitz
 derivative has the almost everywhere second derivative as weak second derivative, so the
-distributional Laplacian of `w` is `1_S - cos 2θ / π`.
+distributional Laplacian of $`w` is $`1_S - \cos 2\theta / \pi`.
 
-The resonant part is the Laplacian `TauCeti.PDE.laplacianProductLogNorm e / (2π)` of
-`TauCeti.PDE.productLogNorm e / (2π)` for the orthonormal pair `e = ((1 + i) / √2, (1 - i) / √2)`,
-whose product of coordinates is `(x² - y²) / 2`. So if `v` solved `Δv = 1_S` with Lipschitz
-derivative near the origin, then `2π (v - w)` would solve `Δu = laplacianProductLogNorm e` with
-Lipschitz derivative near the origin, which is impossible. The explicit solution is
-`w + productLogNorm e / (2π)`.
+The resonant part is the Laplacian $`\operatorname{laplacianProductLogNorm}(e) / (2\pi)` of
+$`\operatorname{productLogNorm}(e) / (2\pi)` for the orthonormal pair
+$`e = ((1 + i) / \sqrt{2}, (1 - i) / \sqrt{2})`, whose product of coordinates is $`(x^2 - y^2) / 2`.
+So if $`v` solved $`\Delta v = 1_S` with Lipschitz derivative near the origin, then $`2\pi (v - w)`
+would solve $`\Delta u = \operatorname{laplacianProductLogNorm}(e)` with Lipschitz derivative near
+the origin, which is impossible. The explicit solution is
+$`w + \operatorname{productLogNorm}(e) / (2\pi)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator`: no solution
-  of `Δv = 1_S` near the vertex of the sector has a Lipschitz derivative.
-* `TauCeti.PDE.sectorPotential`: an explicit continuous solution of `Δu = 1_S`, with
-  `TauCeti.PDE.continuous_sectorPotential` and
-  `TauCeti.PDE.integral_laplacian_smul_sectorPotential`.
+* {forward}`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator`: no
+  solution of $`\Delta v = 1_S` near the vertex of the sector has a Lipschitz derivative.
+* {forward}`TauCeti.PDE.sectorPotential`: an explicit continuous solution of $`\Delta u = 1_S`, with
+  {forward}`TauCeti.PDE.continuous_sectorPotential` and
+  {forward}`TauCeti.PDE.integral_laplacian_smul_sectorPotential`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9 (the `Lᵖ` theory of strong solutions and its endpoints).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9 (the $`L^p` theory of strong solutions and its endpoints).
 -/
 
 public section
@@ -94,17 +102,17 @@ open scoped Laplacian Distributions Gradient NNReal Real
 
 /-! ### The two pieces and their derivatives -/
 
-/-- The piece of the corrector on the closed sector `|im z| ≤ re z`. -/
+/-- The piece of the corrector on the closed sector {lean}`|im z| ≤ re z`. -/
 private def pieceIn (z : ℂ) : ℝ := ‖z‖ ^ 2 / 4 - arg z * (z ^ 2).im / (4 * π)
 
 /-- The piece of the corrector off the open sector. -/
 private def pieceOut (z : ℂ) : ℝ := -(arg (-z) * (z ^ 2).im) / (4 * π)
 
-/-- The derivative of `pieceIn`. -/
+/-- The derivative of {name}`pieceIn`. -/
 private def dPieceIn (z : ℂ) : ℂ →L[ℝ] ℝ :=
   (1 / 2 : ℝ) • reInnerCLM z - (4 * π)⁻¹ • ((z ^ 2).im • imMulCLM z⁻¹ + arg z • imMulCLM (2 * z))
 
-/-- The derivative of `pieceOut`. -/
+/-- The derivative of {name}`pieceOut`. -/
 private def dPieceOut (z : ℂ) : ℂ →L[ℝ] ℝ :=
   -((4 * π)⁻¹ • ((z ^ 2).im • imMulCLM z⁻¹ + arg (-z) • imMulCLM (2 * z)))
 
@@ -159,18 +167,19 @@ private theorem hasFDerivAt_pieceOut {z : ℂ} (hz : -z ∈ slitPlane) :
 
 /-! ### Second derivatives -/
 
-/-- The second derivative of `w ↦ θ(w) Im (w²)` at `z`, where the angle `θ` has derivative
-`imMulCLM z⁻¹` and value `θ` at `z`. Both pieces use it, with `θ = arg z` and `θ = arg (-z)`. -/
+/-- The second derivative of $`w \mapsto \theta(w) \operatorname{Im} (w^2)` at {lean}`z`, where the
+angle {lean}`θ` has derivative {lean}`imMulCLM z⁻¹` and value {lean}`θ` at {lean}`z`. Both pieces
+use it, with {lean}`θ = arg z` and {lean}`θ = arg (-z)`. -/
 private def d2Terms (θ : ℝ) (z : ℂ) : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
   (z ^ 2).im • (imMulCLM ∘L (ContinuousLinearMap.toSpanSingleton ℂ (-(z ^ 2)⁻¹)).restrictScalars ℝ)
     + (imMulCLM (2 * z)).smulRight (imMulCLM z⁻¹)
     + (θ • (2 : ℝ) • imMulCLM + (imMulCLM z⁻¹).smulRight (imMulCLM (2 * z)))
 
-/-- The second derivative of `pieceIn`. -/
+/-- The second derivative of {name}`pieceIn`. -/
 private def d2PieceIn (z : ℂ) : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
   (1 / 2 : ℝ) • reInnerCLM - (4 * π)⁻¹ • d2Terms (arg z) z
 
-/-- The second derivative of `pieceOut`. -/
+/-- The second derivative of {name}`pieceOut`. -/
 private def d2PieceOut (z : ℂ) : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
   -((4 * π)⁻¹ • d2Terms (arg (-z)) z)
 
@@ -230,8 +239,9 @@ private theorem hasFDerivAt_dPieceOut {z : ℂ} (hz : -z ∈ slitPlane) :
 private theorem abs_im_mul_le (a b : ℂ) : |(a * b).im| ≤ ‖a‖ * ‖b‖ :=
   (abs_im_le_norm _).trans (norm_mul a b).le
 
-/-- The four terms `d2Terms θ z k h` shared by the second derivatives of the two pieces are
-bounded by `(5 + 2π) ‖k‖ ‖h‖` when the angle `θ` is at most `π` in absolute value. -/
+/-- The four terms {lean}`d2Terms θ z k h` shared by the second derivatives of the two pieces are
+bounded by $`(5 + 2\pi) \|k\| \|h\|` when the angle {lean}`θ` is at most $`\pi` in absolute value.
+-/
 private theorem abs_d2Terms_le {z : ℂ} (hz : z ≠ 0) {θ : ℝ} (hθ : |θ| ≤ π) (k h : ℂ) :
     |d2Terms θ z k h| ≤ (5 + 2 * π) * (‖k‖ * ‖h‖) := by
   rw [d2Terms_apply]
@@ -297,7 +307,7 @@ private theorem norm_d2PieceOut_le {z : ℂ} (hz : z ≠ 0) : ‖d2PieceOut z‖
 
 /-! ### The traces of the second derivatives -/
 
-/-- The trace of `d2Terms θ z` does not depend on the angle `θ`. -/
+/-- The trace of {lean}`d2Terms θ z` does not depend on the angle {lean}`θ`. -/
 private theorem d2Terms_trace (θ : ℝ) {z : ℂ} (hz : z ≠ 0) :
     d2Terms θ z 1 1 + d2Terms θ z I I = 4 * (z.re ^ 2 - z.im ^ 2) / normSq z := by
   have hn : normSq z ≠ 0 := normSq_eq_zero.not.2 hz
@@ -346,7 +356,7 @@ private theorem neg_mem_slitPlane_of_re_le_abs_im {z : ℂ} (hz : z.re ≤ |z.im
     exact Complex.ext h him
   · exact Or.inr him
 
-/-- On the edges `|im z| = re z` of the sector the two pieces of the corrector agree. -/
+/-- On the edges {lean}`|im z| = re z` of the sector the two pieces of the corrector agree. -/
 private theorem pieceIn_eq_pieceOut {z : ℂ} (hz : |z.im| = z.re) : pieceIn z = pieceOut z := by
   have hπ : π ≠ 0 := Real.pi_ne_zero
   have h := arg_sub_arg_neg_mul_im z
@@ -370,8 +380,8 @@ private theorem dPieceIn_eq_dPieceOut {z : ℂ} (hz : |z.im| = z.re) : dPieceIn 
 
 /-! ### The corrector -/
 
-/-- The corrector `w`, equal to `pieceIn` on the closed sector `|im z| ≤ re z` and to `pieceOut`
-off it. -/
+/-- The corrector $`w`, equal to {name}`pieceIn` on the closed sector {lean}`|im z| ≤ re z` and to
+{name}`pieceOut` off it. -/
 private def corrector (z : ℂ) : ℝ := if |z.im| ≤ z.re then pieceIn z else pieceOut z
 
 /-- The derivative of the corrector. -/
@@ -431,7 +441,8 @@ private theorem dCorrector_eventuallyEq_dPieceOut {z : ℂ} (hz : z.re < |z.im|)
   Filter.mem_of_superset (isOpen_setOf_re_lt_abs_im.mem_nhds hz) fun _ hx ↦
     dCorrector_of_re_lt_abs_im hx
 
-/-- The bound `|θ Im (z²)| ≤ π ‖z‖²` for an angle `|θ| ≤ π`, shared by both pieces. -/
+/-- The bound $`|\theta \operatorname{Im} (z^2)| \le \pi \|z\|^2` for an angle $`|\theta| \le \pi`,
+shared by both pieces. -/
 private theorem abs_mul_im_sq_le {θ : ℝ} (hθ : |θ| ≤ π) (z : ℂ) :
     |θ * (z ^ 2).im| ≤ π * ‖z‖ ^ 2 := by
   rw [abs_mul, ← norm_pow]
@@ -465,7 +476,7 @@ private theorem abs_corrector_le (z : ℂ) : |corrector z| ≤ ‖z‖ ^ 2 / 2 :
 private theorem corrector_zero : corrector 0 = 0 := by
   simpa using abs_corrector_le 0
 
-/-- The corrector is differentiable everywhere, with derivative `dCorrector`. -/
+/-- The corrector is differentiable everywhere, with derivative {name}`dCorrector`. -/
 private theorem hasFDerivAt_corrector (z : ℂ) : HasFDerivAt corrector (dCorrector z) z := by
   rcases eq_or_ne z 0 with rfl | h0
   · rw [dCorrector_zero, hasFDerivAt_iff_isLittleO_nhds_zero]
@@ -497,8 +508,8 @@ private theorem hasFDerivAt_corrector (z : ℂ) : HasFDerivAt corrector (dCorrec
 
 /-! ### The derivative of the corrector is Lipschitz -/
 
-/-- The two terms shared by the derivatives of the two pieces, weighted by `(4π)⁻¹`, are bounded
-by `(5 / 8) ‖z‖ ‖h‖` when the angle `θ` is at most `π` in absolute value. -/
+/-- The two terms shared by the derivatives of the two pieces, weighted by $`(4\pi)^{-1}`, are
+bounded by $`(5 / 8) \|z\| \|h\|` when the angle {lean}`θ` is at most $`\pi` in absolute value. -/
 private theorem abs_d_terms_le {θ : ℝ} (hθ : |θ| ≤ π) (z h : ℂ) :
     |(4 * π)⁻¹ * ((z ^ 2).im * (h * z⁻¹).im + θ * (h * (2 * z)).im)| ≤ 5 / 8 * (‖z‖ * ‖h‖) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -532,8 +543,8 @@ private theorem norm_dPieceOut_apply_le (z h : ℂ) : |dPieceOut z h| ≤ 2 * �
   simp only [dPieceOut, neg_apply, smul_apply, add_apply, imMulCLM_apply, smul_eq_mul, abs_neg]
   nlinarith [mul_nonneg (norm_nonneg z) (norm_nonneg h)]
 
-/-- Away from the edges of the sector, `dCorrector` is differentiable with derivative
-`d2Corrector`. -/
+/-- Away from the edges of the sector, {name}`dCorrector` is differentiable with derivative
+{name}`d2Corrector`. -/
 private theorem hasFDerivAt_dCorrector {z : ℂ} (hz : |z.im| ≠ z.re) :
     HasFDerivAt dCorrector (d2Corrector z) z := by
   have h0 : z ≠ 0 := by rintro rfl; simp at hz
@@ -560,7 +571,7 @@ private theorem norm_dPieceOut_le (z : ℂ) : ‖dPieceOut z‖ ≤ 2 * ‖z‖ 
     rw [Real.norm_eq_abs]
     exact norm_dPieceOut_apply_le z h
 
-/-- A map vanishing at the origin and bounded by `C ‖z‖` is continuous at the origin. -/
+/-- A map vanishing at the origin and bounded by $`C \|z\|` is continuous at the origin. -/
 private theorem continuousAt_zero_of_norm_le {f : ℂ → ℂ →L[ℝ] ℝ} {C : ℝ} (h0 : f 0 = 0)
     (h : ∀ z, ‖f z‖ ≤ C * ‖z‖) : ContinuousAt f 0 := by
   rw [ContinuousAt, h0]
@@ -590,7 +601,7 @@ private theorem contDiff_one_corrector : ContDiff ℝ 1 corrector :=
 private theorem continuous_corrector : Continuous corrector :=
   contDiff_one_corrector.continuous
 
-/-- `dCorrector` is `2`-Lipschitz on a convex set avoiding the origin and the edges. -/
+/-- {name}`dCorrector` is $`2`-Lipschitz on a convex set avoiding the origin and the edges. -/
 private theorem lipschitzOnWith_dCorrector_of_convex {s : Set ℂ} (hs : Convex ℝ s)
     (h : ∀ z ∈ s, |z.im| ≠ z.re) : LipschitzOnWith 2 dCorrector s := by
   refine Convex.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le (f' := d2Corrector)
@@ -599,8 +610,8 @@ private theorem lipschitzOnWith_dCorrector_of_convex {s : Set ℂ} (hs : Convex 
       rw [← NNReal.coe_le_coe, coe_nnNorm]
       exact norm_d2Corrector_le h0) hs
 
-/-- `dCorrector` is `2`-Lipschitz on a set `t` whose points `z` have all their translates `z + r c`,
-`r > 0`, in a convex set avoiding the origin and the edges. -/
+/-- {name}`dCorrector` is $`2`-Lipschitz on a set {lean}`t` whose points $`z` have all their
+translates $`z + r c`, $`r > 0`, in a convex set avoiding the origin and the edges. -/
 private theorem lipschitzOnWith_dCorrector_of_add_smul_mem {s t : Set ℂ} (hs : Convex ℝ s)
     (h : ∀ z ∈ s, |z.im| ≠ z.re) {c : ℂ} (hst : ∀ z ∈ t, ∀ r : ℝ, 0 < r → z + r • c ∈ s) :
     LipschitzOnWith 2 dCorrector t := by
@@ -622,7 +633,8 @@ private theorem convex_setOf_abs_im_lt_re : Convex ℝ {z : ℂ | |z.im| < z.re}
   exact (convex_halfSpace_lt (imCLM - reCLM).toLinearMap.isLinear 0).inter
     (convex_halfSpace_lt (-imCLM - reCLM).toLinearMap.isLinear 0)
 
-/-- `dCorrector` is `2`-Lipschitz on the closed half-plane `re z ≤ σ im z`, for `σ = ±1`. -/
+/-- {name}`dCorrector` is $`2`-Lipschitz on the closed half-plane $`re z \le \sigma im z`, for
+$`\sigma = \pm1`. -/
 private theorem lipschitzOnWith_dCorrector_halfPlane {σ : ℝ} (hσ : |σ| = 1) :
     LipschitzOnWith 2 dCorrector {z : ℂ | z.re ≤ σ * z.im} := by
   refine lipschitzOnWith_dCorrector_of_add_smul_mem (s := {z | (reCLM - σ • imCLM) z < 0})
@@ -637,7 +649,7 @@ private theorem lipschitzOnWith_dCorrector_halfPlane {σ : ℝ} (hσ : |σ| = 1)
       real_smul, mul_neg, mul_one, neg_re, neg_im, ofReal_re, ofReal_im, neg_zero, add_zero]
     linarith
 
-/-- **The derivative of the corrector is `2`-Lipschitz.** -/
+/-- *The derivative of the corrector is $`2`-Lipschitz.* -/
 private theorem lipschitzWith_dCorrector : LipschitzWith 2 dCorrector := by
   -- Lipschitz bounds on the three closed pieces: the closed sector and two closed half-planes.
   have hP₀ : LipschitzOnWith 2 dCorrector {z | |z.im| ≤ z.re} :=
@@ -668,8 +680,8 @@ private theorem lipschitzWith_dCorrector : LipschitzWith 2 dCorrector := by
 
 /-! ### The diagonal frame -/
 
-/-- The orthonormal pair `((1 + i) / √2, (1 - i) / √2)` along the edges of the sector, written in
-coordinates as `(√2 / 2) (1 ± i)`. -/
+/-- The orthonormal pair $`((1 + i) / \sqrt{2}, (1 - i) / \sqrt{2})` along the edges of the sector,
+written in coordinates as $`(\sqrt{2} / 2) (1 \pm i)`. -/
 private def diag : Fin 2 → ℂ := ![⟨√2 / 2, √2 / 2⟩, ⟨√2 / 2, -(√2 / 2)⟩]
 
 private theorem inner_diag_zero (x : ℂ) : inner ℝ (diag 0) x = √2 / 2 * (x.re + x.im) := by
@@ -685,7 +697,7 @@ private theorem sqrt_two_div_two_mul_self : √2 / 2 * (√2 / 2) = 1 / 2 := by
   rw [div_mul_div_comm, Real.mul_self_sqrt zero_le_two]
   norm_num
 
-/-- The product of the coordinates in the diagonal frame is `(x² - y²) / 2`. -/
+/-- The product of the coordinates in the diagonal frame is $`(x^2 - y^2) / 2`. -/
 private theorem inner_diag_zero_mul_inner_diag_one (x : ℂ) :
     inner ℝ (diag 0) x * inner ℝ (diag 1) x = (x.re ^ 2 - x.im ^ 2) / 2 := by
   rw [inner_diag_zero, inner_diag_one, show √2 / 2 * (x.re + x.im) * (√2 / 2 * (x.re - x.im)) =
@@ -711,7 +723,8 @@ private theorem productLogNorm_diag (x : ℂ) :
 
 /-! ### The resonant term -/
 
-/-- The resonant part `cos 2θ / π = (x² - y²) / (π (x² + y²))` of the Laplacian of the corrector. -/
+/-- The resonant part $`\cos 2\theta / \pi = (x^2 - y^2) / (\pi (x^2 + y^2))` of the Laplacian of
+the corrector. -/
 private def resonantTerm (x : ℂ) : ℝ := (x.re ^ 2 - x.im ^ 2) / (π * normSq x)
 
 private theorem measurable_resonantTerm : Measurable resonantTerm := by
@@ -748,7 +761,7 @@ section Distribution
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure] {Ω : Opens ℂ}
 
-/-- A test function times `1_S - resonantTerm` is integrable. -/
+/-- A test function times $`1_S - \operatorname{resonantTerm}` is integrable. -/
 private theorem integrable_smul_indicator_sub_resonantTerm (φ : 𝓓(Ω, ℝ)) :
     Integrable (fun x ↦ (φ : ℂ → ℝ) x •
       ({z : ℂ | |z.im| < z.re}.indicator 1 x - resonantTerm x)) μ :=
@@ -770,8 +783,8 @@ private theorem ae_abs_im_ne_re : ∀ᵐ z ∂μ, |z.im| ≠ z.re := by
   · rw [abs_of_nonpos h] at hz
     exact Or.inr (by linarith)
 
-/-- In each direction `b`, the component `x ↦ dCorrector x b` has the weak derivative
-`x ↦ d2Corrector x b b` in the direction `b`. -/
+/-- In each direction {lean}`b`, the component {lean}`fun x ↦ dCorrector x b` has the weak
+derivative {lean}`fun x ↦ d2Corrector x b b` in the direction {lean}`b`. -/
 private theorem hasWeakLineDerivOn_dCorrector_apply (b : ℂ) :
     HasWeakLineDerivOn μ Ω (fun x ↦ dCorrector x b) (fun x ↦ d2Corrector x b b) b := by
   have hL : LipschitzWith (‖ContinuousLinearMap.apply ℝ ℝ b‖₊ * 2) fun x ↦ dCorrector x b :=
@@ -782,7 +795,7 @@ private theorem hasWeakLineDerivOn_dCorrector_apply (b : ℂ) :
     (hasFDerivAt_dCorrector hx)).hasLineDerivAt b
   simpa [Function.comp_def] using this
 
-/-- The distributional Laplacian of the corrector is `1_S - (x² - y²) / (π (x² + y²))`. -/
+/-- The distributional Laplacian of the corrector is $`1_S - (x^2 - y^2) / (\pi (x^2 + y^2))`. -/
 private theorem integral_laplacian_smul_corrector (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : ℂ → ℝ) x • corrector x ∂μ = ∫ x, (φ : ℂ → ℝ) x •
       ({z : ℂ | |z.im| < z.re}.indicator 1 x - resonantTerm x) ∂μ := by
@@ -836,38 +849,42 @@ end Distribution
 
 /-! ### An explicit solution -/
 
-/-- **An explicit solution of `Δu = 1_S`** for the right-angled sector `S = {z | |im z| < re z}`:
+/-- *An explicit solution of $`\Delta u = 1_S`* for the right-angled sector
+{forward_lean}`S = {z | |im z| < re z}`:
 
-* `u(z) = ‖z‖² / 4 + Re (z² log z) / (4π)` on the closed sector `|im z| ≤ re z`;
-* `u(z) = Re (z² log (-z)) / (4π)` off it.
+* $`u(z) = \|z\|^2 / 4 + \operatorname{Re} (z^2 \log z) / (4\pi)` on the closed sector
+  {lean}`|im z| ≤ re z`;
+* $`u(z) = \operatorname{Re} (z^2 \log (-z)) / (4\pi)` off it.
 
-It is continuous (`TauCeti.PDE.continuous_sectorPotential`) and solves `Δu = 1_S` in the sense of
-distributions on the whole plane (`TauCeti.PDE.integral_laplacian_smul_sectorPotential`). By
-`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator` its gradient,
-like that of every other solution, is not Lipschitz near the vertex. -/
+It is continuous ({forward}`TauCeti.PDE.continuous_sectorPotential`) and solves $`\Delta u = 1_S` in
+the sense of distributions on the whole plane
+({forward}`TauCeti.PDE.integral_laplacian_smul_sectorPotential`). By
+{forward}`TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator` its
+gradient, like that of every other solution, is not Lipschitz near the vertex. -/
 def sectorPotential (z : ℂ) : ℝ :=
   if |z.im| ≤ z.re then ‖z‖ ^ 2 / 4 + (z ^ 2 * log z).re / (4 * π)
   else (z ^ 2 * log (-z)).re / (4 * π)
 
-/-- Unfolds `TauCeti.PDE.sectorPotential`. -/
+/-- Unfolds {name}`TauCeti.PDE.sectorPotential`. -/
 theorem sectorPotential_apply (z : ℂ) :
     sectorPotential z = if |z.im| ≤ z.re then ‖z‖ ^ 2 / 4 + (z ^ 2 * log z).re / (4 * π)
       else (z ^ 2 * log (-z)).re / (4 * π) :=
   (rfl)
 
-/-- On the closed sector `|im z| ≤ re z`, `TauCeti.PDE.sectorPotential` is
-`‖z‖² / 4 + Re (z² log z) / (4π)`. -/
+/-- On the closed sector {lean}`|im z| ≤ re z`, {name}`TauCeti.PDE.sectorPotential` is
+$`\|z\|^2 / 4 + \operatorname{Re} (z^2 \log z) / (4\pi)`. -/
 theorem sectorPotential_of_abs_im_le_re {z : ℂ} (hz : |z.im| ≤ z.re) :
     sectorPotential z = ‖z‖ ^ 2 / 4 + (z ^ 2 * log z).re / (4 * π) := by
   rw [sectorPotential, ite_eq_left hz]
 
-/-- Off the closed sector, `TauCeti.PDE.sectorPotential` is `Re (z² log (-z)) / (4π)`. -/
+/-- Off the closed sector, {name}`TauCeti.PDE.sectorPotential` is
+$`\operatorname{Re} (z^2 \log (-z)) / (4\pi)`. -/
 theorem sectorPotential_of_re_lt_abs_im {z : ℂ} (hz : z.re < |z.im|) :
     sectorPotential z = (z ^ 2 * log (-z)).re / (4 * π) := by
   rw [sectorPotential, ite_eq_right (not_le.2 hz)]
 
-/-- The explicit solution is the corrector plus `(2π)⁻¹` times the function
-`TauCeti.PDE.productLogNorm diag`, whose Laplacian is the resonant part of `1_S`. -/
+/-- The explicit solution is the corrector plus $`(2\pi)^{-1}` times the function
+{lean}`TauCeti.PDE.productLogNorm diag`, whose Laplacian is the resonant part of $`1_S`. -/
 private theorem sectorPotential_eq (x : ℂ) :
     sectorPotential x = corrector x + (2 * π)⁻¹ * productLogNorm diag x := by
   have hπ : π ≠ 0 := Real.pi_ne_zero
@@ -880,13 +897,13 @@ private theorem sectorPotential_eq (x : ℂ) :
     field_simp
     ring
 
-/-- The explicit solution `TauCeti.PDE.sectorPotential` is continuous. -/
+/-- The explicit solution {name}`TauCeti.PDE.sectorPotential` is continuous. -/
 theorem continuous_sectorPotential : Continuous sectorPotential := by
   rw [funext sectorPotential_eq]
   exact continuous_corrector.add (continuous_const.mul (continuous_productLogNorm diag))
 
-/-- **The explicit solution solves `Δu = 1_S`** in the sense of distributions, on every open set
-and for every Haar measure. -/
+/-- *The explicit solution solves $`\Delta u = 1_S`* in the sense of distributions, on every open
+set and for every Haar measure. -/
 theorem integral_laplacian_smul_sectorPotential (μ : Measure ℂ) [μ.IsAddHaarMeasure]
     {Ω : Opens ℂ} (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : ℂ → ℝ) x • sectorPotential x ∂μ =
@@ -924,8 +941,8 @@ theorem integral_laplacian_smul_sectorPotential (μ : Measure ℂ) [μ.IsAddHaar
 
 /-! ### No solution with Lipschitz gradient -/
 
-/-- If `v` solves `Δv = 1_S` on `B`, then `2π (v - w)` solves `Δu = laplacianProductLogNorm diag`
-there. -/
+/-- If {lean}`v` solves $`\Delta v = 1_S` on {lean}`B`, then $`2\pi (v - w)` solves
+$`\Delta u = \operatorname{laplacianProductLogNorm}(\operatorname{diag})` there. -/
 private theorem integral_laplacian_smul_mul_sub_corrector {μ : Measure ℂ} [μ.IsAddHaarMeasure]
     {B : Opens ℂ} {v : ℂ → ℝ} (hvB : LocallyIntegrableOn v B μ) (φ : 𝓓(B, ℝ))
     (h₁ : ∫ x, Δ (φ : ℂ → ℝ) x • v x ∂μ =
@@ -956,14 +973,14 @@ private theorem integral_laplacian_smul_mul_sub_corrector {μ : Measure ℂ} [μ
         rw [laplacianProductLogNorm_diag_eq, smul_eq_mul, smul_eq_mul]
         ring
 
-/-- The derivative of `2π (v - w)` at a point where `v` has derivative `v'`. -/
+/-- The derivative of $`2\pi (v - w)` at a point where {lean}`v` has derivative {lean}`v'`. -/
 private theorem hasFDerivAt_mul_sub_corrector {v : ℂ → ℝ} {v' : ℂ →L[ℝ] ℝ} {x : ℂ}
     (hv : HasFDerivAt v v' x) :
     HasFDerivAt (fun x ↦ 2 * π * (v x - corrector x)) ((2 * π) • (v' - dCorrector x)) x :=
   (hv.sub (hasFDerivAt_corrector x)).const_mul (2 * π)
 
-/-- If `v` is differentiable on the open set `U` with `K`-Lipschitz derivative, then the derivative
-of `2π (v - w)` is `2π (K + 2)`-Lipschitz on `U`. -/
+/-- If {lean}`v` is differentiable on the open set {lean}`U` with {lean}`K`-Lipschitz derivative,
+then the derivative of $`2\pi (v - w)` is $`2\pi (K + 2)`-Lipschitz on {lean}`U`. -/
 private theorem lipschitzOnWith_fderiv_mul_sub_corrector {U : Set ℂ} (hU : IsOpen U)
     {v : ℂ → ℝ} {K : ℝ≥0} (hvd : DifferentiableOn ℝ v U) (hvL : LipschitzOnWith K (fderiv ℝ v) U) :
     LipschitzOnWith (⟨2 * π, by positivity⟩ * (K + 2))
@@ -980,11 +997,11 @@ private theorem lipschitzOnWith_fderiv_mul_sub_corrector {U : Set ℂ} (hU : IsO
 
 variable (μ : Measure ℂ) [μ.IsAddHaarMeasure]
 
-/-- **The indicator of a sector does not give `C^{1,1}` solutions of Poisson's equation.** Let
-`S = {z | |im z| < re z}` be the open right-angled sector bisected by the positive real axis. If
-`Ω` is an open set containing its vertex `0`, no distributional solution `v` of `Δv = 1_S` on `Ω` is
-differentiable with Lipschitz derivative on a neighbourhood of the origin. Solutions exist, for
-instance `TauCeti.PDE.sectorPotential`. -/
+/-- *The indicator of a sector does not give $`C^{1,1}` solutions of Poisson's equation.* Let
+{forward_lean}`S = {z | |im z| < re z}` be the open right-angled sector bisected by the positive
+real axis. If {lean}`Ω` is an open set containing its vertex $`0`, no distributional solution $`v`
+of $`\Delta v = 1_S` on {lean}`Ω` is differentiable with Lipschitz derivative on a neighbourhood of
+the origin. Solutions exist, for instance {name}`TauCeti.PDE.sectorPotential`. -/
 theorem not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_indicator
     {Ω : Opens ℂ} (h0 : (0 : ℂ) ∈ Ω) :
     ¬ ∃ v : ℂ → ℝ, (∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : ℂ → ℝ) x • v x ∂μ =

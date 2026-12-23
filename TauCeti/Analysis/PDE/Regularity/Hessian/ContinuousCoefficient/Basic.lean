@@ -9,46 +9,51 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Interior
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Calderón–Zygmund estimate for continuous coefficients
 
-Let `1 < p < ∞`, and let `Ω ⊆ ℝⁿ` be open. This file proves the interior `W^{2,p}`
-estimate for strong solutions of a non-divergence-form equation
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` whose principal coefficients are continuous on `Ω` and whose
-lower-order coefficients are bounded, in
-`PDE.exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt`.
-Let `K ⊆ Ω` be compact, and let `a` be measurable on `Ω`, continuous at every point `x ∈ K`, with
-`a x` elliptic there: `λₓ ‖ξ‖² ≤ ξᵀ a(x) ξ` for some `λₓ > 0`. Coefficients continuous on `Ω`
-are the main case. Let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere
-on `Ω`. Then there is a constant `C` such that every `u ∈ W^{2,p}(Ω)` solving the equation with
-`f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+Let $`1 < p < \infty`, and let $`\Omega \subseteq \mathbb{R}^n` be open. This file proves the
+interior $`W^{2,p}` estimate for strong solutions of a non-divergence-form equation
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` whose principal
+coefficients are continuous on $`\Omega` and whose lower-order coefficients are bounded, in
+{forward (full := TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt)}`PDE.exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt`.
+Let $`K \subseteq \Omega` be compact, and let $`a` be measurable on $`\Omega`, continuous at every
+point $`x \in K`, with $`a(x)` elliptic there: $`\lambda_x \|\xi\|^2 \le \xi^T a(x) \xi` for some
+$`\lambda_x > 0`. Coefficients continuous on $`\Omega` are the main case. Let $`b` and $`c` be
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then there
+is a constant $`C` such that every $`u \in W^{2,p}(\Omega)` solving the equation with
+$`f \in L^p(\Omega)` almost everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-The constant depends on `n`, `p`, `K`, `Ω`, the coefficient field `a` and the bounds `β` and `γ`,
-but not on `u` or `f`. No boundary condition is imposed on `u` and no regularity of `Ω` is used.
-Uniform ellipticity on `K` with explicit constants is not needed as a hypothesis: ellipticity at
-each point of `K` suffices, and the continuity of `a` at the points of `K` supplies the rest. Away
-from `K` the principal coefficients need not be bounded, which is why `f` is assumed to lie in
-`Lᵖ(Ω)`. The case `b = 0`, `c = 0` is the estimate for the principal part alone.
+The constant depends on $`n`, $`p`, $`K`, $`\Omega`, the coefficient field $`a` and the bounds
+$`\beta` and $`\gamma`, but not on $`u` or $`f`. No boundary condition is imposed on $`u` and no
+regularity of $`\Omega` is used. Uniform ellipticity on $`K` with explicit constants is not needed
+as a hypothesis: ellipticity at each point of $`K` suffices, and the continuity of $`a` at the
+points of $`K` supplies the rest. Away from $`K` the principal coefficients need not be bounded,
+which is why $`f` is assumed to lie in $`L^p(\Omega)`. The case $`b = 0`, $`c = 0` is the estimate
+for the principal part alone.
 
 ## The argument
 
 The interior estimate on balls
-(`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`)
-gives constants `C₀` and `δ > 0`, depending only on `n` and `p`. By continuity of `a`, every
-`x ∈ K` is the centre of a ball `B(x, 2rₓ) ⊆ Ω` on which `|aᵢⱼ - aᵢⱼ(x)| ≤ δ λₓ`
-(`ContinuousAt.exists_ball_subset_forall_dist_lt`), so the ball
-estimate with the coefficients frozen at `A = a(x)` bounds `‖D²u‖_{Lᵖ(B(x, rₓ))}` by `f` and `u`,
-the bounds `β` and `γ` on `b` and `c` entering its constant.
-By compactness finitely many of the balls `B(x, rₓ)` cover `K`, and the `Lᵖ` norm on `K` is at
-most the sum of the `Lᵖ` norms on these balls
-(`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
+({name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`)
+gives constants $`C_0` and $`\delta > 0`, depending only on $`n` and $`p`. By continuity of $`a`,
+every $`x \in K` is the centre of a ball $`B(x, 2r_x) \subseteq \Omega` on which
+$`|a_{ij} - a_{ij}(x)| \le \delta \lambda_x`
+({name}`ContinuousAt.exists_ball_subset_forall_dist_lt`), so the ball estimate with the coefficients
+frozen at $`A = a(x)` bounds $`\|D^2u\|_{L^p(B(x, r_x))}` by $`f` and $`u`, the bounds $`\beta` and
+$`\gamma` on $`b` and $`c` entering its constant. By compactness finitely many of the balls
+$`B(x, r_x)` cover $`K`, and the $`L^p` norm on $`K` is at most the sum of the $`L^p` norms on these
+balls ({name}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.11 and its proof (covering by balls on which the coefficients have small
   oscillation).
 -/
@@ -66,8 +71,8 @@ open scoped ENNReal NNReal InnerProductSpace Topology
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- If a real number `x` is within `ε` of the entry `A i j`, then `|x|` is at most the sum of the
-absolute values of the entries of `A` plus `ε`. -/
+/-- If a real number {lean}`x` is within {lean}`ε` of the entry {lean}`A i j`, then $`|x|` is at
+most the sum of the absolute values of the entries of {lean}`A` plus {lean}`ε`. -/
 private theorem abs_le_sum_abs_add {m k : Type*} [Fintype m] [Fintype k] {A : Matrix m k ℝ}
     {i : m} {j : k} {x ε : ℝ} (h : |x - A i j| ≤ ε) : |x| ≤ ∑ i', ∑ j', |A i' j'| + ε := by
   have h1 : |A i j| ≤ ∑ i', ∑ j', |A i' j'| :=
@@ -78,8 +83,10 @@ private theorem abs_le_sum_abs_add {m k : Type*} [Fintype m] [Fintype k] {A : Ma
   have h2 := abs_sub_abs_le_abs_sub x (A i j)
   linarith
 
-/-- The arithmetic of the ball estimate: dividing `r² G ≤ C₀ ((2r)²/λ · Lf + T · Lu)` by `r²` and
-enlarging the norms `Lf ≤ F`, `Lu ≤ U` gives `G ≤ C₀ (4/λ + T/r²)(F + U)`. -/
+/-- The arithmetic of the ball estimate: dividing
+$`r^2 G \le C_0 \left(\frac{(2r)^2}{\lambda} \cdot L_f + T \cdot L_u\right)` by $`r^2` and enlarging
+the norms {lean}`Lf ≤ F`, {lean}`Lu ≤ U` gives
+$`G \le C_0 \left(\frac{4}{\lambda} + \frac{T}{r^2}\right)(F + U)`. -/
 private theorem le_mul_mul_add_of_sq_mul_le {C₀ : ℝ≥0} {lam r T F U G Lf Lu : ℝ} (hl0 : 0 < lam)
     (hr0 : 0 < r) (hT0 : 0 ≤ T) (hF0 : 0 ≤ F) (hU0 : 0 ≤ U) (hLf : Lf ≤ F) (hLu : Lu ≤ U)
     (key : r ^ 2 * G ≤ C₀ * ((2 * r) ^ 2 / lam * Lf + T * Lu)) :
@@ -99,11 +106,11 @@ private theorem le_mul_mul_add_of_sq_mul_le {C₀ : ℝ≥0} {lam r T F U G Lf L
     linarith
   exact le_of_mul_le_mul_left hbound (by positivity)
 
-/-- **The ball estimate with norms on `Ω`.** On a ball `B(x₀, 2r) ⊆ Ω` on which `a` oscillates
-around an elliptic matrix `A` by at most `δ λ`, the interior estimate on balls bounds `D²u` on
-`B(x₀, r)` by the `Lᵖ(Ω)` norms of `f` and `u`, with the coefficient bound
-`Λ = ∑ᵢⱼ |Aᵢⱼ| + δ λ` on `B(x₀, 2r)` and the bounds `β` and `γ` on the lower-order
-coefficients. -/
+/-- *The ball estimate with norms on $`\Omega`.* On a ball $`B(x_0, 2r) \subseteq \Omega` on which
+$`a` oscillates around an elliptic matrix $`A` by at most $`\delta \lambda`, the interior estimate
+on balls bounds $`D^2u` on $`B(x_0, r)` by the $`L^p(\Omega)` norms of $`f` and $`u`, with the
+coefficient bound $`\Lambda = \sum_{i,j} |A_{ij}| + \delta \lambda` on $`B(x_0, 2r)` and the bounds
+$`\beta` and $`\gamma` on the lower-order coefficients. -/
 private theorem exists_lpNorm_iteratedGradient_ball_le_mul_norm_add_norm
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C₀ : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ}, 0 < lam →
@@ -158,20 +165,23 @@ private theorem exists_lpNorm_iteratedGradient_ball_le_mul_norm_add_norm
     (lpNorm_mono_measure (Lp.memLp f) (Measure.restrict_mono hR le_rfl))
     (lpNorm_mono_measure (Lp.memLp _) (Measure.restrict_mono hR le_rfl)) key
 
-/-- **The interior Calderón–Zygmund estimate for continuous coefficients.** Let `1 < p < ∞`,
-let `Ω ⊆ ℝⁿ` be open and `K ⊆ Ω` compact, and let `a` be a matrix-valued coefficient,
-measurable on `Ω` and continuous at each `x ∈ K`, such that `a x` is elliptic at each `x ∈ K`,
-that is, `λₓ ‖ξ‖² ≤ ξᵀ a(x) ξ` for some `λₓ > 0`. Let `b` and `c` be measurable lower-order
-coefficients with `‖b(x)‖ ≤ β` and `|c(x)| ≤ γ` for almost every `x ∈ Ω`. Then there is a
-constant `C`, depending on `a`, `β`, `γ`, `K` and `Ω` but not on `u` or `f`, such that every
-`u ∈ W^{2,p}(Ω)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
-satisfies
+/-- *The interior Calderón–Zygmund estimate for continuous coefficients.* Let $`1 < p < \infty`, let
+$`\Omega \subseteq \mathbb{R}^n` be open and $`K \subseteq \Omega` compact, and let {lean}`a` be a
+matrix-valued coefficient, measurable on $`\Omega` and continuous at each $`x \in K`, such that
+$`a(x)` is elliptic at each $`x \in K`, that is, $`\lambda_x \|\xi\|^2 \le \xi^T a(x) \xi` for some
+$`\lambda_x > 0`. Let {lean}`b` and {lean}`c` be measurable lower-order coefficients with
+$`\|b(x)\| \le \beta` and $`|c(x)| \le \gamma` for almost every $`x \in \Omega`. Then there is a
+constant $`C`, depending on {lean}`a`, {lean}`β`, {lean}`γ`, {lean}`K` and $`\Omega` but not on $`u`
+or $`f`, such that every $`u \in W^{2,p}(\Omega)` with
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)`
+almost everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`,
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` and `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. No boundary condition on `u`
-and no regularity of `Ω` are assumed, and the gradient of `u` does not appear on the right. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` at order $`1` of $`u` and
+$`\nabla u` the weak gradient {name}`TauCeti.Wkp.iteratedGradient` at order $`0` of
+{name}`TauCeti.Wkp.lowerOrder` at order $`1` of $`u`. No boundary condition on $`u` and no
+regularity of $`\Omega` are assumed, and the gradient of $`u` does not appear on the right. -/
 theorem exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens (EuclideanSpace ℝ (Fin n))}
     {K : Set (EuclideanSpace ℝ (Fin n))} (hK : IsCompact K) (hKΩ : K ⊆ Omega)

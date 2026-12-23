@@ -25,115 +25,128 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasilinear divergence-form equations on an interval
 
-On a bounded interval `(x₀, x₁)` consider the quasilinear Dirichlet problem
+On a bounded interval $`(x_0, x_1)` consider the quasilinear Dirichlet problem
 
-`-(A(x, u) u')' = f + F'` in `(x₀, x₁)`, `u(x₀) = g₀`, `u(x₁) = g₁`,
+$`-(A(x, u) u')' = f + F'` in $`(x_0, x_1)`, $`u(x_0) = g_0`, $`u(x_1) = g_1`,
 
-where the coefficient `A(x, y)` is a Carathéodory function on `(x₀, x₁)`, measurable in `x` and,
-for almost every `x`, continuous in `y`, and is uniformly elliptic and bounded, `λ ≤ A ≤ M` with
-`λ > 0`, and the data are `f ∈ L¹` and `F ∈ Lᵖ`, `1 ≤ p ≤ ∞`. A solution is `u ∈ W^{1,p}(x₀, x₁)`
-whose continuous representative `ū` takes the boundary values and satisfies
+where the coefficient $`A(x, y)` is a Carathéodory function on $`(x_0, x_1)`, measurable in $`x`
+and, for almost every $`x`, continuous in $`y`, and is uniformly elliptic and bounded,
+$`\lambda \le A \le M` with $`\lambda > 0`, and the data are $`f \in L^1` and $`F \in L^p`,
+$`1 \le p \le \infty`. A solution is $`u \in W^{1,p}(x_0, x_1)` whose continuous representative
+{forward_lean}`ū` takes the boundary values and satisfies
 
-`∫ A(t, ū t) u' φ' = ∫ f φ - ∫ F φ'` for every test function `φ ∈ C_c^∞(x₀, x₁)`.
+$`\int A(t, \bar u(t))\, u' \varphi' = \int f \varphi - \int F \varphi'` for every test function
+$`\varphi \in C_c^{\infty}(x_0, x_1)`.
 
 This file proves that a solution exists
-(`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`). No uniqueness is claimed, and
-none holds for general `A(x, u)`. Since the solution solves the linear equation with the measurable
-coefficient `a = A(·, ū)`, with `λ ≤ a ≤ M`, the global Hölder estimate
-`TauCeti.PDE.exists_norm_intervalRepresentativeL_le_and_holderWith` applies to it, with a constant
-that does not depend on `A` beyond `λ` and `M`.
+({forward}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`). No uniqueness is
+claimed, and none holds for general $`A(x, u)`. Since the solution solves the linear equation with
+the measurable coefficient $`a = A(\cdot, \bar u)`, with $`\lambda \le a \le M`, the global Hölder
+estimate {name}`TauCeti.PDE.exists_norm_intervalRepresentativeL_le_and_holderWith` applies to it,
+with a constant that does not depend on $`A` beyond $`\lambda` and $`M`.
 
-When both boundary values equal `g`, every solution stays close to `g`: if `∫_{x₀}^t f + F t`
-lies in an interval of length `N` for almost every `t`, then
-`|ū y - g| ≤ min (y - x₀) (x₁ - y) * N / λ`
-(`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq`).
+When both boundary values equal $`g`, every solution stays close to $`g`: if $`\int_{x_0}^t f + F t`
+lies in an interval of length $`N` for almost every $`t`, then
+$`|\bar u(y) - g| \le \min(y - x_0, x_1 - y) \cdot N / \lambda`
+({forward}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq`).
 
 Without uniqueness, the solutions are described as a set, and that set behaves well under
-perturbation of the data. Let `Aₙ → A` locally uniformly in `y` for almost every `x`, with common
-bounds `λ ≤ Aₙ ≤ M`, let `fₙ → f` and `Fₙ → F` in `L¹`, and let the boundary values converge. Then
-every sequence of solutions `uₙ` of the problems with data `(Aₙ, fₙ, Fₙ, gₙ)` has a subsequence
-whose continuous representatives converge uniformly to that of a solution of the limit problem
-(`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq`). Hence the
-continuous representatives of the solutions of one problem form a compact subset of
-`C([x₀, x₁])`
-(`TauCeti.PDE.isCompact_image_intervalRepresentativeL_setOf_forall_setIntegral_eq`), and the
-solution set depends upper semicontinuously on the data: every open set containing the solutions of
-the limit problem contains those of the `n`-th problem for all large `n`
-(`TauCeti.PDE.eventually_image_intervalRepresentativeL_setOf_forall_setIntegral_eq_subset`).
+perturbation of the data. Let $`A_n \to A` locally uniformly in $`y` for almost every $`x`, with
+common bounds $`\lambda \le A_n \le M`, let $`f_n \to f` and $`F_n \to F` in $`L^1`, and let the
+boundary values converge. Then every sequence of solutions $`u_n` of the problems with data
+$`(A_n, f_n, F_n, g_n)` has a subsequence whose continuous representatives converge uniformly to
+that of a solution of the limit problem
+({forward}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq`).
+Hence the continuous representatives of the solutions of one problem form a compact subset of
+$`C([x_0, x_1])`
+({forward}`TauCeti.PDE.isCompact_image_intervalRepresentativeL_setOf_forall_setIntegral_eq`), and
+the solution set depends upper semicontinuously on the data: every open set containing the solutions
+of the limit problem contains those of the $`n`-th problem for all large $`n`
+({forward}`TauCeti.PDE.eventually_image_intervalRepresentativeL_setOf_forall_setIntegral_eq_subset`).
 
-Every solution is as regular as the data allow. If on each bounded range of `y` the coefficient
-`A(x, y)` is `α`-Hölder in `x` and Lipschitz in `y`, `F` is `α`-Hölder on `[x₀, x₁]` and
-`f ∈ L^q(x₀, x₁)`, and `A(t, ū t) ≠ 0` on `[x₀, x₁]`, then `ū ∈ C^{1,β}([x₀, x₁])` for every
-`β ≤ min α (1 - 1 / q)`
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_quasilinear`), the
-exponent of the linear equation with an `α`-Hölder coefficient. One more derivative of the data
-buys one more derivative of the solution
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderWith_deriv_deriv`): if `A` is
-`C^{1,α}` jointly on `[x₀, x₁] × [-R, R]` for every `R`, `f` is `C^α` and `F` is `C^{1,α}` on
-`[x₀, x₁]`, then `ū ∈ C^{2,α}([x₀, x₁])`, and `ū` solves the equation classically.
+Every solution is as regular as the data allow. If on each bounded range of $`y` the coefficient
+$`A(x, y)` is $`\alpha`-Hölder in $`x` and Lipschitz in $`y`, $`F` is $`\alpha`-Hölder on
+$`[x_0, x_1]` and $`f \in L^q(x_0, x_1)`, and $`A(t, \bar u(t)) \ne 0` on $`[x_0, x_1]`, then
+$`\bar u \in C^{1,\beta}([x_0, x_1])` for every $`\beta \le \min \alpha (1 - 1 / q)`
+({forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_quasilinear`),
+the exponent of the linear equation with an $`\alpha`-Hölder coefficient. One more derivative of the
+data buys one more derivative of the solution
+({forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderWith_deriv_deriv`): if
+$`A` is $`C^{1,\alpha}` jointly on $`[x_0, x_1] \times [-R, R]` for every $`R`, $`f` is
+$`C^{\alpha}` and $`F` is $`C^{1,\alpha}` on $`[x_0, x_1]`, then
+$`\bar u \in C^{2,\alpha}([x_0, x_1])`, and {forward_lean}`ū` solves the equation classically.
 
 ## The argument
 
-The proof is Schauder's compact-map argument. For a fixed measurable coefficient `a` with
-`λ ≤ a ≤ M`, the linear problem `-(a u')' = f + F'` with the same boundary values is solved
-explicitly in `TauCeti/Analysis/PDE/DirichletProblem/Interval.lean`: the flux `a u' + F` has
-derivative `-f`, so `a u' = k - Φ - F` with `Φ t = ∫_{x₀}^t f`, and the constant `k` is fixed by
-`∫ u' = g₁ - g₀` (`TauCeti.PDE.intervalDirichletSolution`). Freezing `a = A(·, v)` for
-`v ∈ C([x₀, x₁])` defines a map `T` of `C([x₀, x₁])` into itself.
+The proof is Schauder's compact-map argument. For a fixed measurable coefficient $`a` with
+$`\lambda \le a \le M`, the linear problem $`-(a u')' = f + F'` with the same boundary values is
+solved explicitly in {module}`TauCeti.Analysis.PDE.DirichletProblem.Interval`: the flux $`a u' + F`
+has derivative $`-f`, so $`a u' = k - \Phi - F` with $`\Phi t = \int_{x_0}^t f`, and the constant
+$`k` is fixed by $`\int u' = g_1 - g_0` ({name}`TauCeti.PDE.intervalDirichletSolution`). Freezing
+$`a = A(\cdot, v)` for $`v \in C([x_0, x_1])` defines a map $`T` of $`C([x_0, x_1])` into itself.
 
-* `T` is continuous (`TauCeti.PDE.continuous_intervalDirichletSolution`): by dominated
-  convergence, uniform convergence of `v` gives `L¹` convergence of the derivatives
-  `a⁻¹ (k - Φ - F)`, hence uniform convergence of their primitives.
-* `T` has relatively compact range
-  (`TauCeti.PDE.isCompact_closure_range_intervalDirichletSolution`): since `∫ a⁻¹ ≥ (x₁ - x₀) / M`,
-  every derivative is dominated by `λ⁻¹ (K + |Φ + F|)` with `K` independent of `v`, so the range of
-  `T` is bounded and equicontinuous, and the Arzelà–Ascoli theorem applies.
+* $`T` is continuous ({name}`TauCeti.PDE.continuous_intervalDirichletSolution`): by dominated
+  convergence, uniform convergence of $`v` gives $`L^1` convergence of the derivatives
+  $`a^{-1} (k - \Phi - F)`, hence uniform convergence of their primitives.
+* $`T` has relatively compact range
+  ({name}`TauCeti.PDE.isCompact_closure_range_intervalDirichletSolution`): since
+  $`\int a^{-1} \ge (x_1 - x_0) / M`, every derivative is dominated by
+  $`\lambda^{-1} (K + |\Phi + F|)` with $`K` independent of $`v`, so the range of $`T` is bounded
+  and equicontinuous, and the Arzelà–Ascoli theorem applies.
 
-Schauder's fixed-point theorem (`TauCeti.schauderFixedPoint_closedConvex_continuousOn`) on a large
-closed ball of `C([x₀, x₁])` then gives `u = T u`. By
-`TauCeti.PDE.exists_w1p_intervalRepresentativeL_eq`, the fixed point is the continuous
-representative of a Sobolev class solving the linear problem with coefficient `A(·, u)`.
+Schauder's fixed-point theorem ({name}`TauCeti.schauderFixedPoint_closedConvex_continuousOn`) on a
+large closed ball of $`C([x_0, x_1])` then gives $`u = T(u)`. By
+{name}`TauCeti.PDE.exists_w1p_intervalRepresentativeL_eq`, the fixed point is the continuous
+representative of a Sobolev class solving the linear problem with coefficient $`A(\cdot, u)`.
 
-For the stability theorem, every solution `uₙ` is the explicit solution of the linear problem with
-the frozen coefficient `aₙ = Aₙ(·, ūₙ)` and its own data
-(`TauCeti.PDE.intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope`). The
+For the stability theorem, every solution $`u_n` is the explicit solution of the linear problem with
+the frozen coefficient $`a_n = A_n(\cdot, \bar u_n)` and its own data
+({name}`TauCeti.PDE.intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope`). The
 explicit solution depends Lipschitz continuously on the data
-(`TauCeti.PDE.integral_abs_intervalDirichletSlope_sub_le`), so `ūₙ` is uniformly close to the
-explicit solution `wₙ` with the coefficient `aₙ` and the limit data. The `wₙ` lie in a compact set,
-so a subsequence converges to some `w`; along it `aₙ → A(·, w)` almost everywhere, by locally
-uniform convergence, and continuity in the coefficient identifies `w` as the explicit solution with
-coefficient `A(·, w)`, that is, as a solution of the limit problem.
+({name}`TauCeti.PDE.integral_abs_intervalDirichletSlope_sub_le`), so {forward_lean}`ūₙ` is uniformly
+close to the explicit solution $`w_n` with the coefficient $`a_n` and the limit data. The $`w_n` lie
+in a compact set, so a subsequence converges to some $`w`; along it $`a_n \to A(\cdot, w)` almost
+everywhere, by locally uniform convergence, and continuity in the coefficient identifies $`w` as the
+explicit solution with coefficient $`A(\cdot, w)`, that is, as a solution of the limit problem.
 
 For the regularity, the solution solves the linear equation with the frozen coefficient
-`a = A(·, ū)`, and the bootstrap of the higher-dimensional theory
-(`TauCeti/Analysis/PDE/Quasilinear/Regularity.lean`) closes after a single pass, because its first
-step already gives the best exponent. A Hölder dependence on `x` and a Lipschitz dependence on `y`
-make `A` jointly continuous, so `a` is continuous and `ū` is `C¹` with the first integral below.
-Hence `ū` is Lipschitz on `[x₀, x₁]`: where De Giorgi's theorem gives some exponent `γ₀ > 0` in
-higher dimensions, here the exponent is `1`. Then `a` is `min α 1`-Hölder
-(`HolderOnWith.superposition`), and the linear Schauder theory on the interval
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_ne_zero`) gives
-`ū ∈ C^{1,β}` with `β = min α (1 - 1 / q)`; no second Schauder step is needed.
+$`a = A(\cdot, \bar u)`, and the bootstrap of the higher-dimensional theory
+({module -checked}`TauCeti.Analysis.PDE.Quasilinear.Regularity`) closes after a single pass, because
+its first step already gives the best exponent. A Hölder dependence on $`x` and a Lipschitz
+dependence on $`y` make $`A` jointly continuous, so $`a` is continuous and {forward_lean}`ū` is
+$`C^1` with the first integral below. Hence {forward_lean}`ū` is Lipschitz on $`[x_0, x_1]`: where
+De Giorgi's theorem gives some exponent $`\gamma_0 > 0` in higher dimensions, here the exponent is
+$`1`. Then $`a` is $`\min \alpha 1`-Hölder ({name}`HolderOnWith.superposition`), and the linear
+Schauder theory on the interval
+({name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_ne_zero`)
+gives $`\bar u \in C^{1,\beta}` with $`\beta = \min \alpha (1 - 1 / q)`; no second Schauder step is
+needed.
 
-For the second derivative, the flux `A(·, ū) ū' + F` equals `k - Φ` for a constant `k`, so
-`ū' = G / A(·, ū)` with `G = k - Φ - F`. With continuous data this makes `ū` a `C¹` function
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`). Then `A(·, ū)` is `C¹`
-by the chain rule, with derivative `∂ₜA + ∂ᵤA ū'`, so `ū'` is `C¹` with
-`ū'' = (G' A(·, ū) - G (∂ₜA + ∂ᵤA ū')) / A(·, ū)²` and `G' = -(f + F')`. Each factor is `α`-Hölder
-on `[x₀, x₁]`: `f`, `F'` and `DA` along the Lipschitz curve `t ↦ (t, ū t)` by hypothesis, and the
-`C¹` functions `A(·, ū)`, `G` and their quotient `ū'` because they are Lipschitz. Integrating
-`ū''`, extended by projection onto `[x₀, x₁]`, twice gives the `C²` extension of `ū`
-(`TauCeti.exists_contDiff_two_eqOn_and_deriv_deriv_eq`).
+For the second derivative, the flux $`A(\cdot, \bar u) \bar u' + F` equals $`k - \Phi` for a
+constant $`k`, so $`\bar u' = G / A(\cdot, \bar u)` with $`G = k - \Phi - F`. With continuous data
+this makes {forward_lean}`ū` a $`C^1` function
+({name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`). Then
+$`A(\cdot, \bar u)` is $`C^1` by the chain rule, with derivative
+$`\partial_t A + \partial_u A\, \bar u'`, so {forward_lean}`ū'` is $`C^1` with
+$`\bar u'' = (G' A(\cdot, \bar u) - G (\partial_t A + \partial_u A\, \bar u')) / A(\cdot, \bar u)^2`
+and $`G' = -(f + F')`. Each factor is $`\alpha`-Hölder on $`[x_0, x_1]`: $`f`, $`F'` and $`DA` along
+the Lipschitz curve $`t \mapsto (t, \bar u(t))` by hypothesis, and the $`C^1` functions
+$`A(\cdot, \bar u)`, $`G` and their quotient {forward_lean}`ū'` because they are Lipschitz.
+Integrating {forward_lean}`ū''`, extended by projection onto $`[x_0, x_1]`, twice gives the $`C^2`
+extension of {forward_lean}`ū` ({name}`TauCeti.exists_contDiff_two_eqOn_and_deriv_deriv_eq`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 11.1 (Schauder's theorem) and Section 11.3 (the quasilinear Dirichlet problem).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Section 8.4
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Section 8.4
   (one-dimensional boundary value problems).
 -/
 
@@ -148,10 +161,10 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ lam M : ℝ} {G : ℝ → ℝ} {g₀ g₁ : ℝ}
 
-/-- **The fixed point of the solution map.** Let `a v` be a coefficient depending on
-`v ∈ C([x₀, x₁])`, with uniform bounds `λ ≤ a v ≤ M`, such that `a vₙ → a v` almost everywhere
-whenever `vₙ → v`. Then for some `u ∈ C([x₀, x₁])`, `u` is the solution of the linear problem with
-coefficient `a u`. -/
+/-- *The fixed point of the solution map.* Let $`a(v)` be a coefficient depending on
+$`v \in C([x_0, x_1])`, with uniform bounds $`\lambda \le a(v) \le M`, such that $`a v_n \to a v`
+almost everywhere whenever $`v_n \to v`. Then for some $`u \in C([x_0, x_1])`, $`u` is the solution
+of the linear problem with coefficient $`a(u)`. -/
 private theorem exists_intervalDirichletSolution_eq_self (hx : x₀ < x₁) (hlam : 0 < lam)
     {a : C(Icc x₀ x₁, ℝ) → ℝ → ℝ}
     (ha : ∀ v, AEStronglyMeasurable (a v) (volume.restrict (Ioo x₀ x₁)))
@@ -177,8 +190,8 @@ private theorem exists_intervalDirichletSolution_eq_self (hx : x₀ < x₁) (hla
 
 variable {p : ENNReal} [Fact (1 ≤ p)] {f F : ℝ → ℝ} {A : ℝ → ℝ → ℝ}
 
-/-- The coefficient `A(·, v)` frozen at `v ∈ C([x₀, x₁])` is almost everywhere strongly measurable
-on `(x₀, x₁)` when `A` is a Carathéodory function there. -/
+/-- The coefficient $`A(\cdot, v)` frozen at $`v \in C([x_0, x_1])` is almost everywhere strongly
+measurable on $`(x_0, x_1)` when {lean}`A` is a Carathéodory function there. -/
 private theorem aestronglyMeasurable_apply_projIcc (hx : x₀ ≤ x₁)
     (hAm : ∀ y, AEStronglyMeasurable (fun t => A t y) (volume.restrict (Ioo x₀ x₁)))
     (hAc : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), Continuous (A t)) (v : C(Icc x₀ x₁, ℝ)) :
@@ -186,15 +199,18 @@ private theorem aestronglyMeasurable_apply_projIcc (hx : x₀ ≤ x₁)
   (v.continuous.comp continuous_projIcc).aestronglyMeasurable.apply_of_forall_of_continuousAt
     hAm (hAc.mono fun _ ht => ht.continuousAt)
 
-/-- **Existence for the quasilinear Dirichlet problem on an interval.** Let `x₀ < x₁` and let
-`A : ℝ → ℝ → ℝ` be a Carathéodory function on `(x₀, x₁)`: `t ↦ A t y` is almost everywhere strongly
-measurable on `(x₀, x₁)` for every `y`, and `A t` is continuous for almost every `t ∈ (x₀, x₁)`.
-Assume `λ ≤ A t y ≤ M` for almost every `t ∈ (x₀, x₁)` and every `y`, where `λ > 0`. Let
-`f ∈ L¹(x₀, x₁)`, `F ∈ Lᵖ(x₀, x₁)` with `1 ≤ p ≤ ∞`, and `g₀, g₁ ∈ ℝ`. Then there is
-`u ∈ W^{1,p}(x₀, x₁)` whose continuous representative `ū` takes the boundary values `ū x₀ = g₀`,
-`ū x₁ = g₁`, and which solves `-(A(x, u) u')' = f + F'` weakly:
+/-- *Existence for the quasilinear Dirichlet problem on an interval.* Let $`x_0 < x_1` and let
+$`A : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` be a Carathéodory function on $`(x_0, x_1)`:
+$`t \mapsto A t y` is almost everywhere strongly measurable on $`(x_0, x_1)` for every $`y`, and
+$`A(t)` is continuous for almost every $`t \in (x_0, x_1)`. Assume $`\lambda \le A(t, y) \le M` for
+almost every $`t \in (x_0, x_1)` and every $`y`, where $`\lambda > 0`. Let $`f \in L^1(x_0, x_1)`,
+$`F \in L^p(x_0, x_1)` with $`1 \le p \le \infty`, and $`g_0, g_1 \in \mathbb{R}`. Then there is
+$`u \in W^{1,p}(x_0, x_1)` whose continuous representative {forward_lean}`ū` takes the boundary
+values $`\bar u(x_0) = g_0`, $`\bar u(x_1) = g_1`, and which solves $`-(A(x, u) u')' = f + F'`
+weakly:
 
-`∫ A(t, ū t) u' φ' = ∫ f φ - ∫ F φ'` for every `φ ∈ C_c^∞(x₀, x₁)`. -/
+$`\int A(t, \bar u(t))\, u' \varphi' = \int f \varphi - \int F \varphi'` for every
+$`\varphi \in C_c^{\infty}(x_0, x_1)`. -/
 theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq (hx : x₀ < x₁) (hlam : 0 < lam)
     (hAm : ∀ y, AEStronglyMeasurable (fun t => A t y) (volume.restrict (Ioo x₀ x₁)))
     (hAc : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), Continuous (A t))
@@ -230,13 +246,15 @@ theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq (hx : x₀ < x₁) (h
     rw [hrep, ← DFunLike.congr_fun hū y, intervalDirichletSolution_apply]
   exact ⟨u, htr, by rwa [hū']⟩
 
-/-- **Decay towards equal boundary values for the quasilinear problem.** Let `A` be a Carathéodory
-function with `λ ≤ A t y ≤ M`, as in `exists_intervalTraceL_eq_and_forall_setIntegral_eq`, let `f`
-and `F` be integrable on `(x₀, x₁)`, and let `G t = ∫_{x₀}^t f + F t` lie in `[m, m + N]` for
-almost every `t ∈ (x₀, x₁)`. Then every solution `u ∈ W^{1,p}(x₀, x₁)` of `-(A(x, u) u')' = f + F'`
-with the value `g` at both endpoints satisfies `|ū y - g| ≤ min (y - x₀) (x₁ - y) * N / λ`. The
-bound holds for every solution, not only for the one constructed by Schauder's theorem, and
-depends on `A` only through `λ`. -/
+/-- *Decay towards equal boundary values for the quasilinear problem.* Let {lean}`A` be a
+Carathéodory function with $`\lambda \le A(t, y) \le M`, as in
+{name}`exists_intervalTraceL_eq_and_forall_setIntegral_eq`, let {lean}`f` and {lean}`F` be
+integrable on $`(x_0, x_1)`, and let $`G t = \int_{x_0}^t f + F t` lie in $`[m, m + N]` for almost
+every $`t \in (x_0, x_1)`. Then every solution $`u \in W^{1,p}(x_0, x_1)` of
+$`-(A(x, u) u')' = f + F'` with the value {lean}`g` at both endpoints satisfies
+$`|\bar u(y) - g| \le \min(y - x_0, x_1 - y) \cdot N / \lambda`. The bound holds for every solution,
+not only for the one constructed by Schauder's theorem, and depends on {lean}`A` only through
+$`\lambda`. -/
 theorem abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq (hx : x₀ < x₁)
     (hlam : 0 < lam)
     (hAm : ∀ y, AEStronglyMeasurable (fun t => A t y) (volume.restrict (Ioo x₀ x₁)))
@@ -260,9 +278,9 @@ theorem abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq 
 
 /-! ### Families of problems -/
 
-/-- If `Aₖ t → A t` locally uniformly for almost every `t`, with `Aₖ t` continuous, and `vₖ → v` in
-`C([x₀, x₁])`, then the frozen coefficients `Aₖ(·, vₖ)` converge almost everywhere on `(x₀, x₁)`
-to `A(·, v)`. -/
+/-- If $`A_k t \to A t` locally uniformly for almost every $`t`, with $`A_k t` continuous, and
+$`v_k \to v` in $`C([x_0, x_1])`, then the frozen coefficients $`A_k(\cdot, v_k)` converge almost
+everywhere on $`(x_0, x_1)` to $`A(\cdot, v)`. -/
 private theorem ae_tendsto_apply_projIcc (hx : x₀ ≤ x₁) {An : ℕ → ℝ → ℝ → ℝ}
     (hAc : ∀ n, ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), Continuous (An n t))
     (hAlim : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁),
@@ -274,18 +292,20 @@ private theorem ae_tendsto_apply_projIcc (hx : x₀ ≤ x₁) {An : ℕ → ℝ 
   exact h1.tendsto_comp (h1.continuous (Frequently.of_forall h2)).continuousAt
     (((continuous_eval_const _).tendsto v).comp hv)
 
-/-- **Stability of the quasilinear problem under perturbation of the data.** Let `x₀ < x₁` and
-`λ > 0`, and let `Aₙ` be Carathéodory functions on `(x₀, x₁)` with `λ ≤ Aₙ ≤ M` that converge, for
-almost every `t`, locally uniformly in `y` to `A t`. Let `fₙ → f` and `Fₙ → F` in `L¹(x₀, x₁)`,
-with `F ∈ Lᵖ`, and let the boundary values converge, `gₙ → g`. If each `uₙ ∈ W^{1,p}(x₀, x₁)` solves
-the problem with data `(Aₙ, fₙ, Fₙ, gₙ)`,
+/-- *Stability of the quasilinear problem under perturbation of the data.* Let $`x_0 < x_1` and
+$`\lambda > 0`, and let $`A_n` be Carathéodory functions on $`(x_0, x_1)` with
+$`\lambda \le A_n \le M` that converge, for almost every $`t`, locally uniformly in $`y` to $`A(t)`.
+Let $`f_n \to f` and $`F_n \to F` in $`L^1(x_0, x_1)`, with $`F \in L^p`, and let the boundary
+values converge, $`g_n \to g`. If each $`u_n \in W^{1,p}(x_0, x_1)` solves the problem with data
+$`(A_n, f_n, F_n, g_n)`,
 
-`-(Aₙ(x, uₙ) uₙ')' = fₙ + Fₙ'`, `uₙ(x₀) = gₙ.1`, `uₙ(x₁) = gₙ.2`,
+$`-(A_n(x, u_n) u_n')' = f_n + F_n'`, $`u_n(x_0)` equal to the first component of $`g_n`,
+$`u_n(x_1)` equal to the second component of $`g_n`,
 
-then a subsequence of the continuous representatives `ūₙ` converges uniformly on `[x₀, x₁]` to the
-continuous representative of a solution `u ∈ W^{1,p}(x₀, x₁)` of the limit problem with data
-`(A, f, F, g)`. No regularity of the limit coefficient `A` is assumed: it is a Carathéodory
-function with the same bounds, being a locally uniform limit. -/
+then a subsequence of the continuous representatives {forward_lean}`ūₙ` converges uniformly on
+$`[x_0, x_1]` to the continuous representative of a solution $`u \in W^{1,p}(x_0, x_1)` of the limit
+problem with data $`(A, f, F, g)`. No regularity of the limit coefficient {lean}`A` is assumed: it
+is a Carathéodory function with the same bounds, being a locally uniform limit. -/
 theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq (hx : x₀ < x₁)
     (hlam : 0 < lam) {An : ℕ → ℝ → ℝ → ℝ} {fn Fn : ℕ → ℝ → ℝ} {gn : ℕ → ℝ × ℝ} {g : ℝ × ℝ}
     (hAm : ∀ n y, AEStronglyMeasurable (fun t => An n t y) (volume.restrict (Ioo x₀ x₁)))
@@ -362,10 +382,10 @@ theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq (h
     rw [hrep, hw', intervalDirichletSolution_apply]
   exact ⟨u, ⟨htr, by rw [hu]; exact hweak⟩, ψ, hψ, by rw [hu]; exact hūψ⟩
 
-/-- **The solution set is compact.** Under the hypotheses of the existence theorem
-`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`, the continuous representatives
-of all solutions `u ∈ W^{1,p}(x₀, x₁)` of the quasilinear problem with data `(A, f, F, g)` form a
-compact subset of `C([x₀, x₁])`. It is nonempty by that theorem. -/
+/-- *The solution set is compact.* Under the hypotheses of the existence theorem
+{name}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`, the continuous
+representatives of all solutions $`u \in W^{1,p}(x_0, x_1)` of the quasilinear problem with data
+$`(A, f, F, g)` form a compact subset of $`C([x_0, x_1])`. It is nonempty by that theorem. -/
 theorem isCompact_image_intervalRepresentativeL_setOf_forall_setIntegral_eq (hx : x₀ < x₁)
     (hlam : 0 < lam)
     (hAm : ∀ y, AEStronglyMeasurable (fun t => A t y) (volume.restrict (Ioo x₀ x₁)))
@@ -392,11 +412,12 @@ theorem isCompact_image_intervalRepresentativeL_setOf_forall_setIntegral_eq (hx 
   refine ⟨_, ⟨u, hu, rfl⟩, ψ, hψ, ?_⟩
   simpa only [Function.comp_def, ← hunv] using hlim
 
-/-- **Upper semicontinuity of the solution set.** Under the hypotheses of
-`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq`, let `U` be an
-open subset of `C([x₀, x₁])` containing the continuous representatives of all solutions of the
-limit problem with data `(A, f, F, g)`. Then for all large `n`, `U` also contains the continuous
-representatives of all solutions of the problem with data `(Aₙ, fₙ, Fₙ, gₙ)`. -/
+/-- *Upper semicontinuity of the solution set.* Under the hypotheses of
+{name}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq_and_tendsto_subseq`, let
+{lean}`U` be an open subset of $`C([x_0, x_1])` containing the continuous representatives of all
+solutions of the limit problem with data $`(A, f, F, g)`. Then for all large $`n`, {lean}`U` also
+contains the continuous representatives of all solutions of the problem with data
+$`(A_n, f_n, F_n, g_n)`. -/
 theorem eventually_image_intervalRepresentativeL_setOf_forall_setIntegral_eq_subset
     (hx : x₀ < x₁) (hlam : 0 < lam) {An : ℕ → ℝ → ℝ → ℝ} {fn Fn : ℕ → ℝ → ℝ} {gn : ℕ → ℝ × ℝ}
     {g : ℝ × ℝ}
@@ -446,20 +467,24 @@ open scoped NNReal
 
 variable {α : ℝ≥0}
 
-/-- **Solutions of the quasilinear problem on an interval are `C^{1,β}` up to the boundary.** Let
-`x₀ < x₁`, `0 < α`, `1 ≤ q ≤ ∞` and `β ≤ α` with `β ≤ 1 - 1 / q`, where `1 / ∞ = 0`. Suppose that
-on each bounded range `y ∈ [-R, R]` the coefficient `A(x, y)` is `α`-Hölder in `x ∈ [x₀, x₁]`
-uniformly in `y` and Lipschitz in `y` uniformly in `x`, with constants depending on `R`. Let `F`
-be `α`-Hölder on `[x₀, x₁]`, let `f ∈ L^q(x₀, x₁)`, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(A(x, u) u')' = f + F'` weakly,
+/-- *Solutions of the quasilinear problem on an interval are $`C^{1,\beta}` up to the boundary.* Let
+$`x_0 < x_1`, $`0 < \alpha`, $`1 \le q \le \infty` and $`\beta \le \alpha` with
+$`\beta \le 1 - 1 / q`, where $`1 / \infty = 0`. Suppose that on each bounded range $`y \in [-R, R]`
+the coefficient $`A(x, y)` is {lean}`α`-Hölder in $`x \in [x_0, x_1]` uniformly in $`y` and
+Lipschitz in $`y` uniformly in $`x`, with constants depending on $`R`. Let {lean}`F` be
+{lean}`α`-Hölder on $`[x_0, x_1]`, let $`f \in L^q(x_0, x_1)`, and let $`u \in W^{1,p}(x_0, x_1)`
+solve $`-(A(x, u) u')' = f + F'` weakly,
 
-`∫ A(t, ū t) u' φ' = ∫ f φ - ∫ F φ'` for every `φ ∈ C_c^∞(x₀, x₁)`,
+$`\int A(t, \bar u(t))\, u' \varphi' = \int f \varphi - \int F \varphi'` for every
+$`\varphi \in C_c^{\infty}(x_0, x_1)`,
 
-where `ū` is its continuous representative, and let the equation be nondegenerate along the
-solution, `A(t, ū t) ≠ 0` on `[x₀, x₁]`. Then `ū` agrees on `[x₀, x₁]` with a `C¹` function whose
-derivative is `β`-Hölder on `[x₀, x₁]`. The largest admissible exponent is
-`β = min α (1 - 1 / q)`, that of the linear equation with an `α`-Hölder coefficient
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`). -/
+where {forward_lean}`ū` is its continuous representative, and let the equation be nondegenerate
+along the solution, $`A(t, \bar u(t)) \ne 0` on $`[x_0, x_1]`. Then {forward_lean}`ū` agrees on
+$`[x_0, x_1]` with a $`C^1` function whose derivative is {lean}`β`-Hölder on $`[x_0, x_1]`. The
+largest admissible exponent is $`\beta = \min \alpha (1 - 1 / q)`, that of the linear equation with
+an {lean}`α`-Hölder coefficient
+({name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`).
+-/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_quasilinear
     (hx : x₀ < x₁) {α β KF : ℝ≥0} (hα : 0 < α) (hβα : β ≤ α)
     (hAx : ∀ R : ℝ, ∃ Kx : ℝ≥0, ∀ y ∈ Icc (-R) R,
@@ -514,11 +539,13 @@ theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_quasil
       exact congrArg (A t) (hwū ⟨t, ht⟩).symm) ha0
     (hF.of_le_Icc (min_le_left α 1)) hf hu
 
-/-- **The second derivative is Hölder.** If `w` is `C¹` with `w' = G / A(·, w)` on `[x₀, x₁]`,
-where `A` and `G` are `C¹` and `A(·, w)` does not vanish there, then the expression
-`(-(f + F') A(·, w) - G (∂ₜA + ∂ᵤA w')(·, w)) / A(·, w)²`, which is the derivative of
-`G / A(·, w)` when `G' = -(f + F')`, is `α`-Hölder on `[x₀, x₁]`, provided `f`, `F'` and the
-derivative of `A` near the graph of `w` are. -/
+/-- *The second derivative is Hölder.* If {lean}`w` is $`C^1` with $`w' = G / A(\cdot, w)` on
+$`[x_0, x_1]`, where {lean}`A` and {lean}`G` are $`C^1` and $`A(\cdot, w)` does not vanish there,
+then the expression
+$`(-(f + F') A(\cdot, w) - G (\partial_t A + \partial_u A\, w')(\cdot, w)) / A(\cdot, w)^2`, which
+is the derivative of $`G / A(\cdot, w)` when $`G' = -(f + F')`, is {lean}`α`-Hölder on
+$`[x_0, x_1]`, provided {lean}`f`, $`F'` and the derivative of {lean}`A` near the graph of {lean}`w`
+are. -/
 private theorem exists_holderOnWith_div_sq (hx : x₀ ≤ x₁) (hα₀ : 0 < α) (hα₁ : α ≤ 1)
     (hA : ContDiff ℝ 1 (Function.uncurry A))
     (hDA : ∀ R, ∃ C, HolderOnWith C α (fderiv ℝ (Function.uncurry A)) (Icc x₀ x₁ ×ˢ Icc (-R) R))
@@ -571,11 +598,11 @@ private theorem exists_holderOnWith_div_sq (hx : x₀ ≤ x₁) (hα₀ : 0 < α
   rw [div_eq_mul_inv, sq, mul_inv]
   ring
 
-/-- **The flux form of the derivative.** Under the hypotheses of
-`exists_contDiff_eq_intervalRepresentativeL_and_holderWith_deriv_deriv`, with `f` only continuous
-on `[x₀, x₁]`, the continuous representative `ū` agrees on `[x₀, x₁]` with a `C¹` function `w`
-satisfying `w' = G / A(·, w)` there, where the flux `G = k - ∫_{x₀}^t f - F` is `C¹` with
-`G' = -(f + F')` on `[x₀, x₁]`. -/
+/-- *The flux form of the derivative.* Under the hypotheses of
+{forward}`exists_contDiff_eq_intervalRepresentativeL_and_holderWith_deriv_deriv`, with {lean}`f`
+only continuous on $`[x_0, x_1]`, the continuous representative {forward_lean}`ū` agrees on
+$`[x_0, x_1]` with a $`C^1` function $`w` satisfying $`w' = G / A(\cdot, w)` there, where the flux
+$`G = k - \int_{x_0}^t f - F` is $`C^1` with $`G' = -(f + F')` on $`[x_0, x_1]`. -/
 private theorem exists_contDiff_deriv_eq_div (hx : x₀ < x₁)
     (hA : ContDiff ℝ 1 (Function.uncurry A)) (hf : ContinuousOn f (Icc x₀ x₁))
     (hF : ContDiff ℝ 1 F) {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ p}
@@ -615,21 +642,23 @@ private theorem exists_contDiff_deriv_eq_div (hx : x₀ < x₁)
     rw [hdw t ht, hΦ, hwt]
     simp only [G, Function.comp_apply, Function.uncurry_apply_pair, id_eq]
 
-/-- **Solutions of the quasilinear problem on an interval are `C^{2,α}` up to the boundary.** Let
-`x₀ < x₁` and `0 < α ≤ 1`. Let the coefficient `A(x, y)` be `C¹` jointly, with derivative
-`α`-Hölder on `[x₀, x₁] × [-R, R]` for every `R`, let `f` be `α`-Hölder on `[x₀, x₁]`, and let
-`F` be `C¹` with `F'` `α`-Hölder on `[x₀, x₁]`. Let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(A(x, u) u')' = f + F'` weakly,
+/-- *Solutions of the quasilinear problem on an interval are $`C^{2,\alpha}` up to the boundary.*
+Let $`x_0 < x_1` and $`0 < \alpha \le 1`. Let the coefficient $`A(x, y)` be $`C^1` jointly, with
+derivative {lean}`α`-Hölder on $`[x_0, x_1] \times [-R, R]` for every $`R`, let {lean}`f` be
+{lean}`α`-Hölder on $`[x_0, x_1]`, and let {lean}`F` be $`C^1` with $`F'` {lean}`α`-Hölder on
+$`[x_0, x_1]`. Let $`u \in W^{1,p}(x_0, x_1)` solve $`-(A(x, u) u')' = f + F'` weakly,
 
-`∫ A(t, ū t) u' φ' = ∫ f φ - ∫ F φ'` for every `φ ∈ C_c^∞(x₀, x₁)`,
+$`\int A(t, \bar u(t))\, u' \varphi' = \int f \varphi - \int F \varphi'` for every
+$`\varphi \in C_c^{\infty}(x_0, x_1)`,
 
-where `ū` is its continuous representative, and let the equation be nondegenerate along the
-solution, `A(t, ū t) ≠ 0` on `[x₀, x₁]`. Then `ū` is `C^{2,α}` up to the boundary: it agrees on
-`[x₀, x₁]` with a `C²` function `w` on `ℝ` whose second derivative is globally `α`-Hölder, and
-`w` solves the equation classically, `(A(t, w t) w' t)' = -(f t + F' t)` on `(x₀, x₁)`.
+where {forward_lean}`ū` is its continuous representative, and let the equation be nondegenerate
+along the solution, $`A(t, \bar u(t)) \ne 0` on $`[x_0, x_1]`. Then {forward_lean}`ū` is
+$`C^{2,\alpha}` up to the boundary: it agrees on $`[x_0, x_1]` with a $`C^2` function $`w` on
+$`\mathbb{R}` whose second derivative is globally {lean}`α`-Hölder, and $`w` solves the equation
+classically, $`(A(t, w(t)) w'(t))' = -(f(t) + F'(t))` on $`(x_0, x_1)`.
 
-When `A` satisfies these hypotheses and `A ≥ λ > 0`, this applies to the solutions constructed by
-`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`. -/
+When {lean}`A` satisfies these hypotheses and $`A \ge \lambda > 0`, this applies to the solutions
+constructed by {name}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderWith_deriv_deriv (hx : x₀ < x₁)
     (hα₀ : 0 < α) (hα₁ : α ≤ 1) (hA : ContDiff ℝ 1 (Function.uncurry A))
     (hDA : ∀ R, ∃ C, HolderOnWith C α (fderiv ℝ (Function.uncurry A)) (Icc x₀ x₁ ×ˢ Icc (-R) R))

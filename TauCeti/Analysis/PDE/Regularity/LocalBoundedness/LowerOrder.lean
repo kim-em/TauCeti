@@ -9,81 +9,86 @@ public import TauCeti.Analysis.PDE.Caccioppoli.LowerOrder
 public import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.DeGiorgiClass
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Iteration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local boundedness of weak subsolutions with lower-order terms (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, let `b` and
-`c` be measurable and bounded on `Ω`, with `‖b‖ ≤ β` and, to begin with, `c ≥ 0`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of the full divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable and bounded on $`\Omega`, with $`\|b\| \le \beta` and,
+to begin with, $`c \ge 0`, and let $`u \in H^1(\Omega)` be a weak subsolution of the full
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` in $`\Omega`,
 
-meaning `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with
-drift `b` and mass coefficient `c`. This file proves De Giorgi's local boundedness theorem for
-such `u`: on every ball `B(x₀, R) ⊆ Ω` and above every level `k ≥ 0`,
+meaning $`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is
+the energy form with drift $`b` and mass coefficient $`c`. This file proves De Giorgi's local
+boundedness theorem for such $`u`: on every ball $`B(x_0, R) \subseteq \Omega` and above every level
+$`k \ge 0`,
 
-`u ≤ k + D (1 + (βR/λ)²)ⁿ R^{-n/2} ‖(u - k)⁺‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`,
+$`u \le k + D (1 + (\beta R/\lambda)^2)^n R^{-n/2} \|(u - k)^+\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`,
 
-with `D` depending only on `λ`, `Λ`, the dimension `n ≥ 1` and the normalization of the additive
-Haar measure. For weak solutions, `u` and `-u` are both subsolutions, which gives the two-sided
-bound `|u| ≤ D (1 + (βR/λ)²)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}` on `B(x₀, R/2)`.
+with $`D` depending only on $`\lambda`, $`\Lambda`, the dimension $`n \ge 1` and the normalization of the
+additive Haar measure. For weak solutions, $`u` and $`-u` are both subsolutions, which gives the
+two-sided bound $`|u| \le D (1 + (\beta R/\lambda)^2)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}` on $`B(x_0, R/2)`.
 
-Under the sign condition `c ≥ 0` and at levels `k ≥ 0`, the truncations `(u - k)⁺` satisfy the
-Caccioppoli inequality
+Under the sign condition $`c \ge 0` and at levels $`k \ge 0`, the truncations $`(u - k)^+` satisfy
+the Caccioppoli inequality
 
-`∫_Ω ψ² ‖∇w‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2β/λ)² ∫_Ω ψ² w²`
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2\beta/\lambda)^2 \int_\Omega \psi^2 w^2`
 
-(`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos`
-in `TauCeti.PDE`), and De Giorgi's iteration
-(`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`) turns
-it into the bound above. Unlike the principal part, the drift term is not invariant under
-dilations: it is comparable to the cutoff term only on balls with `βR/λ` bounded, which is why
-the constant depends on `βR/λ`. The mass coefficient `c` enters only through its sign; its bound
-serves to make the energy form integrable. The condition `k ≥ 0` is what makes the mass term
-`c u (u - k)⁺` nonnegative, so it can be dropped from the Caccioppoli inequality.
+({name (full := TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos)}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos`
+in the namespace TauCeti.PDE), and De Giorgi's iteration
+({name}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`)
+turns it into the bound above. Unlike the principal part, the drift term is not invariant under
+dilations: it is comparable to the cutoff term only on balls with $`\beta R/\lambda` bounded, which is why the
+constant depends on $`\beta R/\lambda`. The mass coefficient $`c` enters only through its sign; its bound serves
+to make the energy form integrable. The condition $`k \ge 0` is what makes the mass term
+$`c u (u - k)^+` nonnegative, so it can be dropped from the Caccioppoli inequality.
 
-Without a sign on `c`, with `|c| ≤ γ`, the mass term is no longer nonnegative, but where
-`w = (u - l)⁺` is positive at a level `l ≥ 0` it is at most `γ (w² + l w)`. So the truncations
-belong to De Giorgi's class with a linear term above the level `0`
-(`TauCeti.PDE.CaccioppoliAboveLinear`), and the iteration gives
+Without a sign on $`c`, with $`|c| \le \gamma`, the mass term is no longer nonnegative, but where
+$`w = (u - l)^+` is positive at a level $`l \ge 0` it is at most $`\gamma (w^2 + l w)`. So the truncations
+belong to De Giorgi's class with a linear term above the level $`0`
+({name}`TauCeti.PDE.CaccioppoliAboveLinear`), and the iteration gives
 
-`u ≤ D (1 + (βR/λ)² + γR²/λ)ⁿ R^{-n/2} ‖u⁺‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`,
+$`u \le D (1 + (\beta R/\lambda)^2 + \gamma R^2/\lambda)^n R^{-n/2} \|u^+\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`,
 
-now with `γ` in the constant, and for weak solutions the two-sided bound
-`|u| ≤ D (1 + (βR/λ)² + γR²/λ)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}`. For weak subsolutions, on balls
-where `βR/λ` and `γR²/λ` are bounded, the one-sided bound also holds with the scaled `L²` norm
-of `u⁺` replaced by the scaled `Lᵖ` norm `R^{-n/p} ‖u⁺‖_{Lᵖ(B(x₀, R))}` for any `0 < p ≤ 2`
-(`TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball`). For a positive weak
-supersolution `u` of the same equation, `u⁻¹` is formally a subsolution of the equation with mass
-coefficient `-c`, so Moser's weak Harnack and Harnack inequalities with lower-order terms need
-local boundedness for mass coefficients of either sign.
+now with $`\gamma` in the constant, and for weak solutions the two-sided bound
+$`|u| \le D (1 + (\beta R/\lambda)^2 + \gamma R^2/\lambda)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}`. For weak subsolutions, on balls where
+$`\beta R/\lambda` and $`\gamma R^2/\lambda` are bounded, the one-sided bound also holds with the scaled $`L^2` norm of $`u^+`
+replaced by the scaled $`L^p` norm $`R^{-n/p} \|u^+\|_{L^p(B(x_0, R))}` for any $`0 < p \le 2`
+({name (scope := "TauCeti.MeasureTheory.Function.LocalBoundsOnBalls")}`TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball`).
+For a positive weak supersolution $`u` of the same equation, $`u^{-1}` is formally a subsolution of
+the equation with mass coefficient $`-c`, so Moser's weak Harnack and Harnack inequalities with
+lower-order terms need local boundedness for mass coefficients of either sign.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove_lowerOrder`: under `c ≥ 0`, weak
-  subsolutions belong to De Giorgi's class above every level `k ≥ 0`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`: local
-  boundedness of weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` with `c ≥ 0`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`:
-  the two-sided bound `|u| ≤ D (1 + (βR/λ)²)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}` for weak solutions
-  with `c ≥ 0`.
-* `TauCeti.PDE.UniformlyEllipticOn.caccioppoliAboveLinear_lowerOrder`: without a sign on `c`, weak
-  subsolutions belong to De Giorgi's class with a linear term above the level `0`.
-* `TauCeti.PDE.exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`: local
-  boundedness of weak subsolutions with `c` of either sign.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`: the
-  two-sided bound `|u| ≤ D (1 + (βR/λ)² + γR²/λ)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}` for weak
-  solutions with `c` of either sign.
-* `TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`: the one-sided
-  bound `u ≤ D R^{-n/p} ‖u⁺‖_{Lᵖ(B(x₀, R))}`, `0 < p ≤ 2`, for weak subsolutions with `c` of
-  either sign, on balls with `βR ≤ σλ` and `γR² ≤ σλ` for a fixed `σ`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove_lowerOrder`: under $`c \ge 0`, weak
+  subsolutions belong to De Giorgi's class above every level $`k \ge 0`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`:
+  local boundedness of weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` with $`c \ge 0`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`:
+  the two-sided bound $`|u| \le D (1 + (\beta R/\lambda)^2)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}` for weak solutions with
+  $`c \ge 0`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.caccioppoliAboveLinear_lowerOrder`: without a sign on
+  $`c`, weak subsolutions belong to De Giorgi's class with a linear term above the level $`0`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`: local
+  boundedness of weak subsolutions with $`c` of either sign.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`:
+  the two-sided bound $`|u| \le D (1 + (\beta R/\lambda)^2 + \gamma R^2/\lambda)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}` for weak
+  solutions with $`c` of either sign.
+* {forward}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`: the one-sided
+  bound $`u \le D R^{-n/p} \|u^+\|_{L^p(B(x_0, R))}`, $`0 < p \le 2`, for weak subsolutions with
+  $`c` of either sign, on balls with $`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda` for a fixed $`\sigma`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.17.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -100,8 +105,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- Under `c ≥ 0`, weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` belong to De Giorgi's
-class above every level `k ≥ 0`, with `A = 2 (2Λ/λ)²` and `B = (2β/λ)²`. -/
+/-- Under $`c \ge 0`, weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` belong to De Giorgi's
+class above every level $`k \ge 0`, with $`A = 2 (2\Lambda/\lambda)^2` and $`B = (2\beta/\lambda)^2`. -/
 theorem UniformlyEllipticOn.caccioppoliAbove_lowerOrder
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} {beta gamma : ℝ}
@@ -122,20 +127,20 @@ theorem UniformlyEllipticOn.caccioppoliAbove_lowerOrder
   exact h.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos ha hb hc
     hb_bound hc_bound hc_nonneg hu (hk.trans hkl) hψ hcpt hts
 
-/-- **Local boundedness of weak subsolutions with lower-order terms (De Giorgi).** In every
-dimension `n ≥ 1` there is `D > 0`, depending on `λ`, `Λ`, the dimension and the normalization of
-the additive Haar measure `mu`, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `λ, Λ`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β`, `‖c‖ ≤ γ` and `c ≥ 0` on `Ω`. Let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`,
-where `a(·, ·)` is the energy form with drift `b` and mass coefficient `c`. Then for every level
-`k ≥ 0` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions with lower-order terms (De Giorgi).* In every dimension
+$`n \ge 1` there is $`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the normalization of
+the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`b` and $`c` be measurable with
+$`\|b\| \le \beta`, $`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`. Let $`u \in H^1(\Omega)` be a
+weak subsolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that is $`a(u, v) \le 0` for every
+nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift $`b` and
+mass coefficient $`c`. Then for every level $`k \ge 0` and every ball $`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D (1 + (βR/λ)²)ⁿ R^{-n/2} (∫_{B(x₀, R)} ((u - k)⁺)²)^{1/2}` almost everywhere on
-`B(x₀, R/2)`.
+$`u \le k + D (1 + (\beta R/\lambda)^2)^n R^{-n/2} \left(\int_{B(x_0, R)} ((u - k)^+)^2\right)^{1/2}` almost everywhere on
+$`B(x_0, R/2)`.
 
-The bound `γ` does not enter the constant. For `b = 0` and `c = 0` this recovers
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral` at nonnegative levels. -/
+The bound $`\gamma` does not enter the constant. For $`b = 0` and $`c = 0` this recovers
+{name (scope := "TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic")}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral` at nonnegative levels. -/
 theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -188,21 +193,21 @@ theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder 
   refine hx.trans ?_
   gcongr k + ?_ * _ * _
 
-/-- **Local boundedness of weak solutions with lower-order terms (De Giorgi).** In every dimension
-`n ≥ 1` there is `D > 0`, depending on `λ`, `Λ`, the dimension and the normalization of the
-additive Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, and let `b` and `c` be measurable with `‖b‖ ≤ β`,
-`‖c‖ ≤ γ` and `c ≥ 0` on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`. Then for every
-ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak solutions with lower-order terms (De Giorgi).* In every dimension
+$`n \ge 1` there is $`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the normalization of
+the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`b` and $`c` be measurable with
+$`\|b\| \le \beta`, $`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`. Let $`u \in H^1(\Omega)` be a
+weak solution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`. Then for every ball $`B(x_0, R) \subseteq \Omega`,
 
-`|u| ≤ D (1 + (βR/λ)²)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`|u| \le D (1 + (\beta R/\lambda)^2)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
 This is the two-sided form of
-`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`, applied at
-the level `0` to the weak subsolutions `u` and `-u`. Without `c ≥ 0`,
-`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder` gives the
-bound with the additional term `γR²/λ`. -/
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`, applied
+at the level $`0` to the weak subsolutions $`u` and $`-u`. Without $`c \ge 0`,
+{forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder` gives
+the bound with the additional term $`\gamma R^2/\lambda`. -/
 theorem exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg
     [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -240,10 +245,11 @@ theorem exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_
 /-! ### A mass coefficient of either sign -/
 
 omit [DecidableEq ι] in
-/-- The mass term of the Caccioppoli inequality without a sign on `c`: for `|c| ≤ γ` on `Ω` and the
-truncation `w = (u - l)⁺` at a level `l ≥ 0`, `∫_Ω ψ² (-c u) w ≤ γ ∫_Ω ψ² w² + γ l ∫_Ω ψ² w`,
-because `w > 0` forces `u = w + l ≥ 0`. The forcing `0` is written as an element of `L²`, as the
-Caccioppoli inequality with lower-order terms takes it. -/
+/-- The mass term of the Caccioppoli inequality without a sign on {lean}`c`: for $`|c| \le \gamma`
+on $`\Omega` and the truncation $`w = (u - l)^+` at a level $`l \ge 0`,
+$`\int_\Omega \psi^2 (-c u) w \le \gamma \int_\Omega \psi^2 w^2 + \gamma l \int_\Omega \psi^2 w`, because $`w > 0` forces $`u = w + l \ge 0`. The
+forcing $`0` is written as an element of $`L^2`, as the Caccioppoli inequality with lower-order
+terms takes it. -/
 private theorem setIntegral_sq_mul_sub_mul_mul_posPartAbove_le {Omega : Opens (EuclideanSpace ℝ ι)}
     {c : EuclideanSpace ℝ ι → ℝ} {gamma : ℝ} (hc : AEStronglyMeasurable c (mu.restrict Omega))
     (hc_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ‖c x‖ ≤ gamma) {u : W1p mu Omega 2}
@@ -296,10 +302,10 @@ private theorem setIntegral_sq_mul_sub_mul_mul_posPartAbove_le {Omega : Opens (E
     have := mul_le_mul_of_nonneg_right hcu (mul_nonneg (sq_nonneg (ψ x)) hw0)
     linear_combination this
 
-/-- Under no sign condition on `c`, weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` belong
-to De Giorgi's class with a linear term above the level `0`, with `A = 2 (2Λ/λ)²`,
-`B = (2β/λ)² + 4γ/λ` and `E = 4γ/λ`: at a level `l ≥ 0` the mass term `-c u w` of the truncation
-`w = (u - l)⁺` is at most `γ (w² + l w)`, because `w > 0` forces `u = w + l ≥ 0`. -/
+/-- Under no sign condition on {lean}`c`, weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`
+belong to De Giorgi's class with a linear term above the level $`0`, with $`A = 2 (2\Lambda/\lambda)^2`,
+$`B = (2\beta/\lambda)^2 + 4\gamma/\lambda` and $`E = 4\gamma/\lambda`: at a level $`l \ge 0` the mass term $`-c u w` of the truncation
+$`w = (u - l)^+` is at most $`\gamma (w^2 + l w)`, because $`w > 0` forces $`u = w + l \ge 0`. -/
 theorem UniformlyEllipticOn.caccioppoliAboveLinear_lowerOrder
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} {beta gamma : ℝ}
@@ -327,22 +333,24 @@ theorem UniformlyEllipticOn.caccioppoliAboveLinear_lowerOrder
   dsimp only at hcacc hmass
   linear_combination hcacc + hmass
 
-/-- **Local boundedness of weak subsolutions with a mass coefficient of either sign
-(De Giorgi).** In every dimension `n ≥ 1` there is `D > 0`, depending on `λ`, `Λ`, the dimension
-and the normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `b` and `c` be measurable
-with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, with no condition on the sign of `c`. Let `u ∈ H¹(Ω)` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift `b` and mass coefficient `c`. Then for
-every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions with a mass coefficient of either sign (De Giorgi).* In
+every dimension $`n \ge 1` there is $`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`b` and $`c` be
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, with no condition on the sign
+of $`c`. Let $`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that
+is $`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the
+energy form with drift $`b` and mass coefficient $`c`. Then for every ball
+$`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ D (1 + (βR/λ)² + γR²/λ)ⁿ R^{-n/2} (∫_{B(x₀, R)} (u⁺)²)^{1/2}` almost everywhere on
-`B(x₀, R/2)`.
+$`u \le D (1 + (\beta R/\lambda)^2 + \gamma R^2/\lambda)^n R^{-n/2} \left(\int_{B(x_0, R)} (u^+)^2\right)^{1/2}` almost everywhere on
+$`B(x_0, R/2)`.
 
-Unlike `TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`, which
-assumes `c ≥ 0`, the bound `γ` enters the constant, through the dimensionless quantity `γR²/λ`,
-and the bound is at the level `0`: above a level `k > 0`, `u - k` is a subsolution of the equation
-with the right-hand side `-c k`, which the truncations of `u - k` alone do not control. -/
+Unlike {name}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`,
+which assumes $`c \ge 0`, the bound $`\gamma` enters the constant, through the dimensionless
+quantity $`\gamma R^2/\lambda`, and the bound is at the level $`0`: above a level $`k > 0`, $`u - k` is a
+subsolution of the equation with the right-hand side $`-c k`, which the truncations of $`u - k` alone
+do not control. -/
 theorem exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -400,21 +408,21 @@ theorem exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder [Non
   refine hx.trans ?_
   gcongr ?_ * _ * _
 
-/-- **Local boundedness of weak solutions with a mass coefficient of either sign (De Giorgi).** In
-every dimension `n ≥ 1` there is `D > 0`, depending on `λ`, `Λ`, the dimension and the
-normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `b` and `c` be measurable
-with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, with no condition on the sign of `c`. Let `u ∈ H¹(Ω)` be a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for every
-`v ∈ H¹₀(Ω)`. Then for every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak solutions with a mass coefficient of either sign (De Giorgi).* In
+every dimension $`n \ge 1` there is $`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`b` and $`c` be
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, with no condition on the sign
+of $`c`. Let $`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`, that is
+$`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`. Then for every ball $`B(x_0, R) \subseteq \Omega`,
 
-`|u| ≤ D (1 + (βR/λ)² + γR²/λ)ⁿ R^{-n/2} ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`|u| \le D (1 + (\beta R/\lambda)^2 + \gamma R^2/\lambda)^n R^{-n/2} \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
 This is the two-sided form of
-`TauCeti.PDE.exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`, applied to the
-weak subsolutions `u` and `-u`. Under `c ≥ 0`,
-`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`
-gives the bound without the term `γR²/λ`. -/
+{name}`TauCeti.PDE.exists_ae_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder`, applied to
+the weak subsolutions $`u` and $`-u`. Under $`c \ge 0`,
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder_of_nonneg`
+gives the bound without the term $`\gamma R^2/\lambda`. -/
 theorem exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -448,19 +456,20 @@ theorem exists_ae_abs_value_le_mul_pow_mul_rpow_mul_sqrt_setIntegral_lowerOrder 
     (hbound h ha hb hc hb_bound hc_bound (fun v _ => (hu v).le) hball)
     (hbound h ha hb hc hb_bound hc_bound (fun v _ => (hu' v).le) hball)
 
-/-- **Local boundedness in `Lᵖ` of weak subsolutions with a mass coefficient of either sign
-(De Giorgi).** Fix `σ` and `0 < p ≤ 2`. In every dimension `n ≥ 1` there is `D > 0`, depending
-on `λ`, `Λ`, `σ`, `p`, the dimension and the normalization of the additive Haar measure `mu`,
-such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, with no condition on the
-sign of `c`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`. Then
-on every ball `B(x₀, R) ⊆ Ω` with `βR ≤ σλ` and `γR² ≤ σλ`,
+/-- *Local boundedness in $`L^p` of weak subsolutions with a mass coefficient of either sign (De
+Giorgi).* Fix {lean}`σ` and $`0 < p \le 2`. In every dimension $`n \ge 1` there is $`D > 0`,
+depending on $`\lambda`, $`\Lambda`, {lean}`σ`, {lean}`p`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, with no condition on the sign of $`c`, and
+let $`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`. Then on every
+ball $`B(x_0, R) \subseteq \Omega` with $`\beta R \le \sigma \lambda` and $`\gamma R^2 \le \sigma \lambda`,
 
-`u ≤ D R^{-n/p} (∫_{B(x₀, R)} (u⁺)ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`.
+$`u \le D R^{-n/p} (\int_{B(x_0, R)} (u^+)^p)^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-The lower-order terms enter only through the dimensionless quantities `βR/λ` and `γR²/λ`, which
-`σ` bounds. Small `p` is the form in which local boundedness enters Moser's weak Harnack and
-Harnack inequalities. -/
+The lower-order terms enter only through the dimensionless quantities $`\beta R/\lambda` and $`\gamma R^2/\lambda`, which
+{lean}`σ` bounds. Small {lean}`p` is the form in which local boundedness enters Moser's weak Harnack
+and Harnack inequalities. -/
 theorem exists_ae_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder [Nonempty ι] (σ : ℝ)
     {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}

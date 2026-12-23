@@ -12,103 +12,121 @@ import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.Sobolev
 import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meyers' higher integrability for divergence-form equations
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants
-`0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak solution of
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, with `F ∈ L²(Ω; ℝⁿ)`,
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, with
+$`F \in L^2(\Omega; \mathbb{R}^n)`,
 
-that is, `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. No regularity of `a` beyond
-measurability is assumed, and no boundary condition is imposed on `u`.
+that is, $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. No
+regularity of $`a` beyond measurability is assumed, and no boundary condition is imposed on $`u`.
 
-**Meyers' theorem** says that `∇u` is better than square integrable: there is `ε₀ > 0`,
-depending on an upper bound `K` for the ellipticity ratio `Λ/λ` but not on the domain, the
-coefficients, the solution or the datum, such that for `0 < ε ≤ ε₀` and every ball
-`B = B(x₀, R) ⊆ Ω`, with `½B = B(x₀, R/2)`,
+*Meyers' theorem* says that $`\nabla u` is better than square integrable: there is
+$`\varepsilon_0 > 0`, depending on an upper bound $`K` for the ellipticity ratio $`\Lambda/\lambda`
+but not on the domain, the coefficients, the solution or the datum, such that for
+$`0 < \varepsilon \le \varepsilon_0` and every ball $`B = B(x_0, R) \subseteq \Omega`, with
+$`\tfrac{1}{2} B = B(x_0, R/2)`,
 
-`⨍_{½B} ‖∇u‖ ^ (2 + ε) ≤ C ((⨍_B ‖∇u‖²) ^ ((2 + ε)/2) + ⨍_B (‖F‖/λ) ^ (2 + ε))`,
+$`⨍_{\frac{1}{2} B} \|\nabla u\|^{2 + \varepsilon} \le C \left(\left(⨍_B \|\nabla u\|^2\right)^{(2 + \varepsilon)/2} + ⨍_B (\|F\|/\lambda)^{2 + \varepsilon}\right)`,
 
-with `C` likewise independent of `Ω`, `a`, `u`, `F` and the ball. In particular
-`∇u ∈ L^{2 + ε}_loc` whenever `F ∈ L^{2 + ε}_loc`. The gain `ε₀` cannot be uniform in `K`: in
-Meyers' planar example (`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution_iff`), with
-ellipticity ratio `1 / μ²`, a weak solution of the homogeneous equation lies in `W^{1,p}` near the
-origin exactly for `p < 2 / (1 - μ)`.
+with $`C` likewise independent of $`\Omega`, $`a`, $`u`, $`F` and the ball. In particular
+$`\nabla u \in L^{2 + \varepsilon}_{\mathrm{loc}}` whenever
+$`F \in L^{2 + \varepsilon}_{\mathrm{loc}}`. The gain $`\varepsilon_0` cannot be uniform in $`K`: in
+Meyers' planar example
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Meyers.Example")}`TauCeti.PDE.exists_w1p_value_ae_eq_meyersSolution_iff`),
+with ellipticity ratio $`1 / \mu^2`, a weak solution of the homogeneous equation lies in $`W^{1,p}`
+near the origin exactly for $`p < 2 / (1 - \mu)`.
 
-The proof is the classical one. Fix an exponent `s < 2` with `1/s - 1/2 < 1/n`. On a ball
-`B(y, 2ρ) ⊆ Ω`, Caccioppoli's inequality for `u` minus its mean over the ball
-(`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence`) and the
-Sobolev–Poincaré inequality `(⨍ |u - u_B|²)^{1/2} ≤ C ρ (⨍ ‖∇u‖^s)^{1/s}`
-(`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset`) combine to the
-**reverse Hölder inequality**
+The proof is the classical one. Fix an exponent $`s < 2` with $`1/s - 1/2 < 1/n`. On a ball
+$`B(y, 2\rho) \subseteq \Omega`, Caccioppoli's inequality for $`u` minus its mean over the ball
+({name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence`) and the
+Sobolev–Poincaré inequality
+$`\left(⨍ |u - u_B|^2\right)^{1/2} \le C \rho \left(⨍ \|\nabla u\|^s\right)^{1/s}`
+({name}`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset`) combine to the
+*reverse Hölder inequality*
 
-`⨍_{B(y, ρ)} ‖∇u‖² ≤ b (⨍_{B(y, 2ρ)} ‖∇u‖ ^ s) ^ (2/s) + b ⨍_{B(y, 2ρ)} (‖F‖/λ)²`,
+$`⨍_{B(y, \rho)} \|\nabla u\|^2 \le b \left(⨍_{B(y, 2\rho)} \|\nabla u\|^s\right)^{2/s} + b ⨍_{B(y, 2\rho)} (\|F\|/\lambda)^2`,
 
-whose constant `b` is invariant under dilations and is `A (1 + K²)` for a constant `A` depending
-only on `n`, `s` and the normalization of the measure. Gehring's lemma, applied to `‖∇u‖ ^ s` with
-the exponent `2/s > 1` (`TauCeti.exists_setLAverage_rpow_add_le_of_rpow`), improves it to the
-higher integrability. With `s = 2n/(n + 1)` this makes the gain explicit through Gehring's gain
-`TauCeti.gehringGain`: Meyers' estimate holds for every `0 < ε ≤ ε₀`, where
+whose constant $`b` is invariant under dilations and is $`A (1 + K^2)` for a constant $`A` depending
+only on $`n`, $`s` and the normalization of the measure. Gehring's lemma, applied to
+$`\|\nabla u\|^s` with the exponent $`2/s > 1`
+({name}`TauCeti.exists_setLAverage_rpow_add_le_of_rpow`), improves it to the higher integrability.
+With $`s = 2n/(n + 1)` this makes the gain explicit through Gehring's gain
+{name}`TauCeti.gehringGain`: Meyers' estimate holds for every $`0 < \varepsilon \le \varepsilon_0`,
+where
 
-`ε₀ = meyersGain n (A (1 + K²)) = (2n / (n + 1)) · gehringGain n ((n + 1) / n) (A (1 + K²))`
+$`\varepsilon_0 = \operatorname{meyersGain}(n, A(1 + K^2)) = (2n / (n + 1)) \cdot \operatorname{gehringGain}(n, (n + 1) / n, A(1 + K^2))`
 
-(`TauCeti.PDE.meyersGain`) is positive and decreases as `K ≥ 0` grows.
+({forward}`TauCeti.PDE.meyersGain`) is positive and decreases as $`K \ge 0` grows.
 
 ## Up to the boundary
 
-For a solution of the Dirichlet problem, `u ∈ H¹₀(Ω)`, the same estimate holds on every ball, not
-only on balls inside `Ω`, provided the complement of `Ω` is not too thin: suppose that
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for every `z ∉ Ω` and `0 < r ≤ r₀`, an exterior measure density
-condition satisfied for instance by Lipschitz domains. Write `u₀` for the zero extension of `u`,
-whose gradient is `1_Ω ∇u`. On a ball `B(y, 2ρ)` with `ρ ≤ 2 r₀` either `B(y, 3ρ/2) ⊆ Ω`, and the
-interior argument applies there, or some `z ∉ Ω` lies in `B(y, 3ρ/2)`. In the second case the
-cutoff `ψ² u` is still a test function, since `u ∈ H¹₀(Ω)`, so Caccioppoli's inequality bounds
-`∇u₀` on `B(y, ρ)` by `u₀` on `B(y, 2ρ)` with no mean subtracted
-(`TauCeti.PDE.exists_setIntegral_ball_norm_indicator_gradient_sq_le_divergence`); and `u₀`
-vanishes on `B(z, ρ/2) \ Ω`, a proportion `θ / 4ⁿ` of `B(y, 2ρ)`, so the mean of `u₀` is
-controlled by its oscillation (`TauCeti.setLAverage_enorm_sq_le_of_ae_eq_zero`) and the
-Sobolev–Poincaré inequality for `u₀` applies again. The density enters the constant through
-`θ / 4ⁿ`, and the reverse Hölder constant up to the boundary is `A (1 + K²) (1 + θ⁻¹)`. Gehring's
-lemma then gives Meyers' estimate for `1_Ω ∇u` on all balls of radius at most `r₀`, for every
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`, and for bounded `Ω` the qualitative global
-higher integrability `∇u ∈ L^{2 + ε}(Ω)` of `H¹₀` solutions whenever `F ∈ L^{2 + ε}(Ω)`. This is
-the integrability part of the upper range of Meyers' Theorem 1. Its norm bound
-`‖∇u‖_{2 + ε} ≤ C ‖F‖_{2 + ε}`, and the bound for the conjugate exponent below `2`, are in
-`TauCeti.Analysis.PDE.Regularity.Boundary.Meyers`, together with the existence of solutions in
-`W^{1,p}_0(Ω)` of the Dirichlet problem for data `F ∈ Lᵖ(Ω)` below `2`, by extension from `L²`
-data, and their uniqueness within a class of solutions. On bounded sets satisfying the density
-condition that class consists of all weak solutions in `W^{1,p}_0(Ω)`, by
-`TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange`.
+For a solution of the Dirichlet problem, $`u \in H^1_0(\Omega)`, the same estimate holds on every
+ball, not only on balls inside $`\Omega`, provided the complement of $`\Omega` is not too thin:
+suppose that $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for every $`z \notin \Omega` and
+$`0 < r \le r_0`, an exterior measure density condition satisfied for instance by Lipschitz domains.
+Write $`u_0` for the zero extension of $`u`, whose gradient is $`1_{\Omega} \nabla u`. On a ball
+$`B(y, 2\rho)` with $`\rho \le 2 r_0` either $`B(y, 3\rho/2) \subseteq \Omega`, and the interior
+argument applies there, or some $`z \notin \Omega` lies in $`B(y, 3\rho/2)`. In the second case the
+cutoff $`\psi^2 u` is still a test function, since $`u \in H^1_0(\Omega)`, so Caccioppoli's
+inequality bounds $`\nabla u_0` on $`B(y, \rho)` by $`u_0` on $`B(y, 2\rho)` with no mean subtracted
+({name}`TauCeti.PDE.exists_setIntegral_ball_norm_indicator_gradient_sq_le_divergence`); and $`u_0`
+vanishes on $`B(z, \rho/2) \setminus \Omega`, a proportion $`\theta / 4^n` of $`B(y, 2\rho)`, so the
+mean of $`u_0` is controlled by its oscillation
+({name}`TauCeti.setLAverage_enorm_sq_le_of_ae_eq_zero`) and the Sobolev–Poincaré inequality for
+$`u_0` applies again. The density enters the constant through $`\theta / 4^n`, and the reverse
+Hölder constant up to the boundary is $`A (1 + K^2) (1 + \theta^{-1})`. Gehring's lemma then gives
+Meyers' estimate for $`1_{\Omega} \nabla u` on all balls of radius at most $`r_0`, for every
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`, and for bounded
+$`\Omega` the qualitative global higher integrability $`\nabla u \in L^{2 + \varepsilon}(\Omega)` of
+$`H^1_0` solutions whenever $`F \in L^{2 + \varepsilon}(\Omega)`. This is the integrability part of
+the upper range of Meyers' Theorem 1. Its norm bound
+$`\|\nabla u\|_{2 + \varepsilon} \le C \|F\|_{2 + \varepsilon}`, and the bound for the conjugate
+exponent below $`2`, are in {module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.Meyers`,
+together with the existence of solutions in $`W^{1,p}_0(\Omega)` of the Dirichlet problem for data
+$`F \in L^p(\Omega)` below $`2`, by extension from $`L^2` data, and their uniqueness within a class
+of solutions. On bounded sets satisfying the density condition that class consists of all weak
+solutions in $`W^{1,p}_0(\Omega)`, by
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_setLAverage_enorm_gradient_sq_le_divergence`: the reverse Hölder
-  inequality for the gradient, with constant `A (1 + K²)`.
-* `TauCeti.PDE.meyersGain`: the explicit gain in Meyers' estimate, through Gehring's gain.
-* `TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`: **Meyers' higher
-  integrability estimate**.
-* `TauCeti.PDE.exists_memLp_gradient_ball_divergence`: its qualitative form, `∇u ∈ L^{2 + ε}` on
-  `B(x₀, R/2)` whenever `F ∈ L^{2 + ε}` on `B(x₀, R) ⊆ Ω`.
-* `TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_sq_le_divergence`: the reverse
-  Hölder inequality up to the boundary, for the gradient `1_Ω ∇u` of the zero extension, with
-  constant `A (1 + K²) (1 + θ⁻¹)`.
-* `TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`: **Meyers' higher
-  integrability estimate up to the boundary**, with the gain `meyersGain n (A (1 + K²) (1 + θ⁻¹))`.
-* `TauCeti.PDE.exists_memLp_gradient_divergence`: its global qualitative form on bounded `Ω`,
-  `∇u ∈ L^{2 + ε}(Ω)` whenever `F ∈ L^{2 + ε}(Ω)`.
+* {forward}`TauCeti.PDE.exists_setLAverage_enorm_gradient_sq_le_divergence`: the reverse Hölder
+  inequality for the gradient, with constant $`A (1 + K^2)`.
+* {forward}`TauCeti.PDE.meyersGain`: the explicit gain in Meyers' estimate, through Gehring's gain.
+* {forward}`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`: *Meyers' higher
+  integrability estimate*.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`: its qualitative form,
+  $`\nabla u \in L^{2 + \varepsilon}` on $`B(x_0, R/2)` whenever $`F \in L^{2 + \varepsilon}` on
+  $`B(x_0, R) \subseteq \Omega`.
+* {forward}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_sq_le_divergence`: the reverse
+  Hölder inequality up to the boundary, for the gradient $`1_{\Omega} \nabla u` of the zero
+  extension, with constant $`A (1 + K^2) (1 + \theta^{-1})`.
+* {forward}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`: *Meyers'
+  higher integrability estimate up to the boundary*, with the gain
+  $`\operatorname{meyersGain}(n, A (1 + K^2) (1 + \theta^{-1}))`.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_divergence`: its global qualitative form on bounded
+  $`\Omega`, $`\nabla u \in L^{2 + \varepsilon}(\Omega)` whenever
+  $`F \in L^{2 + \varepsilon}(\Omega)`.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorems 1 and 2.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorems 1 and 2.
 * M. Giaquinta, G. Modica, *Regularity results for some classes of higher order nonlinear
-  elliptic systems*, J. Reine Angew. Math. **311/312** (1979), 145–169.
+  elliptic systems*, J. Reine Angew. Math. *311/312* (1979), 145–169.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 6.4.
 * T. Kilpeläinen, P. Koskela, *Global integrability of the gradients of solutions to partial
-  differential equations*, Nonlinear Anal. **23** (1994), 899–909 (higher integrability up to the
+  differential equations*, Nonlinear Anal. *23* (1994), 899–909 (higher integrability up to the
   boundary under a density condition on the complement).
 -/
 
@@ -126,8 +144,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- The constant `2 ((2Λ/λ)² + 1)` of the Caccioppoli inequality is at most `2 ((2K)² + 1)` when
-`Λ ≤ K λ`. -/
+/-- The constant $`2 ((2\Lambda/\lambda)^2 + 1)` of the Caccioppoli inequality is at most
+$`2 ((2K)^2 + 1)` when $`\Lambda \le K \lambda`. -/
 private theorem two_mul_sq_add_one_le_of_le_mul
     {S : Set (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam K : ℝ}
     (h : UniformlyEllipticOn S a lam Lam) (hK : Lam ≤ K * lam) :
@@ -141,9 +159,9 @@ private theorem two_mul_sq_add_one_le_of_le_mul
   gcongr
 
 omit [DecidableEq ι] in
-/-- The Sobolev–Poincaré inequality from `Lˢ` to `L²` for `u ∈ H¹(Ω)` on a ball `B(y, r) ⊆ Ω`,
-squared, with a constant `c` depending only on `n` and `s`:
-`⨍_B |u - u_B|² ≤ c² r² (⨍_B ‖∇u‖ ^ s) ^ (2/s)`. -/
+/-- The Sobolev–Poincaré inequality from $`L^s` to $`L^2` for $`u \in H^1(\Omega)` on a ball
+$`B(y, r) \subseteq \Omega`, squared, with a constant $`c` depending only on $`n` and {lean}`s`:
+$`⨍_B |u - u_B|^2 \le c^2 r^2 \left(⨍_B \|\nabla u\|^s\right)^{2/s}`. -/
 private theorem exists_setLAverage_enorm_value_sub_setAverage_sq_le [Nonempty ι] {s : ℝ≥0}
     [Fact (1 ≤ (s : ℝ≥0∞))] (hs2 : s ≤ 2)
     (hsn : (s : ℝ)⁻¹ - 2⁻¹ < (finrank ℝ (EuclideanSpace ℝ ι) : ℝ)⁻¹) :
@@ -171,11 +189,12 @@ private theorem exists_setLAverage_enorm_value_sub_setAverage_sq_le [Nonempty ι
     Real.rpow_two, mul_pow] at this
 
 omit [DecidableEq ι] in
-/-- **Assembling a reverse Hölder inequality.** On balls `B(y, ρ) ⊆ B(y, κρ) ⊆ B(y, 2ρ)`, a
-Caccioppoli inequality from `B(y, ρ)` to `B(y, κρ)` with the constant `A (C / (κρ - ρ))²`, and a
-Poincaré inequality on `B(y, κρ)` with the constant `M (κρ)²`, give a reverse Hölder inequality
-from `B(y, ρ)` to `B(y, 2ρ)` with constants independent of `ρ`, with any upper bound `K'` for the
-assembled gradient coefficient. -/
+/-- *Assembling a reverse Hölder inequality.* On balls
+$`B(y, \rho) \subseteq B(y, \kappa\rho) \subseteq B(y, 2\rho)`, a Caccioppoli inequality from
+$`B(y, \rho)` to $`B(y, \kappa\rho)` with the constant $`A (C / (\kappa\rho - \rho))^2`, and a
+Poincaré inequality on $`B(y, \kappa\rho)` with the constant $`M (\kappa\rho)^2`, give a reverse
+Hölder inequality from $`B(y, \rho)` to $`B(y, 2\rho)` with constants independent of {lean}`ρ`, with
+any upper bound {lean}`K'` for the assembled gradient coefficient. -/
 private theorem setLAverage_enorm_sq_le_of_setIntegral_le_of_le_mul_sq
     {G Fv : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {W : EuclideanSpace ℝ ι → ℝ}
     {y : EuclideanSpace ℝ ι} {ρ κ A C M β s K' : ℝ} (hρ : 0 < ρ) (hκ1 : 1 < κ) (hκ2 : κ ≤ 2)
@@ -242,8 +261,8 @@ private theorem setLAverage_enorm_sq_le_of_setIntegral_le_of_le_mul_sq
         ring
 
 /-- The two coefficients of the reverse Hölder inequality for the gradient, assembled from the
-Caccioppoli constant `C`, the Sobolev–Poincaré constant `c` and the bound `K` on the ellipticity
-ratio, are at most `2ⁿ (32 C² c² + 12) (1 + K²)`. -/
+Caccioppoli constant {lean}`C`, the Sobolev–Poincaré constant {lean}`c` and the bound {lean}`K` on
+the ellipticity ratio, are at most $`2^n (32 C^2 c^2 + 12) (1 + K^2)`. -/
 private theorem coeff_le_two_pow_mul_mul_one_add_sq (n : ℕ) (C c K s : ℝ) :
     2 ^ n * (2 * ((2 * K) ^ 2 + 1) * C ^ 2 * c ^ 2 * (2 / (2 - 1)) ^ 2) * ((2 / 2) ^ n) ^ (2 / s) ≤
         2 ^ n * (32 * C ^ 2 * c ^ 2 + 12) * (1 + K ^ 2) ∧
@@ -255,16 +274,18 @@ private theorem coeff_le_two_pow_mul_mul_one_add_sq (n : ℕ) (C c K s : ℝ) :
   have hP : (0 : ℝ) ≤ 2 ^ n := by positivity
   constructor <;> nlinarith [mul_nonneg hX (sq_nonneg K), mul_nonneg hP (sq_nonneg K)]
 
-/-- **The reverse Hölder inequality for the gradient of a weak solution.** Let `n ≥ 1` be the
-dimension and let `1 ≤ s ≤ 2` with `1/s - 1/2 < 1/n`. There is a constant `A`, depending only on
-`n`, `s` and the normalization of `mu`, with the following property. Let `K` bound the
-ellipticity ratio, let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ ≤ K λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for
-every `v ∈ H¹₀(Ω)`. For every ball with `B(y, 2ρ) ⊆ Ω`, with `b = A (1 + K²)`,
+/-- *The reverse Hölder inequality for the gradient of a weak solution.* Let $`n \ge 1` be the
+dimension and let $`1 \le s \le 2` with $`1/s - 1/2 < 1/n`. There is a constant $`A`, depending only
+on $`n`, {lean}`s` and the normalization of {lean}`mu`, with the following property. Let $`K` bound
+the ellipticity ratio, let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let
+$`u \in H^1(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. For every ball with $`B(y, 2\rho) \subseteq \Omega`, with
+$`b = A (1 + K^2)`,
 
-`⨍_{B(y, ρ)} ‖∇u‖² ≤ b (⨍_{B(y, 2ρ)} ‖∇u‖ ^ s) ^ (2/s) + b ⨍_{B(y, 2ρ)} (‖F‖/λ)²`.
+$`⨍_{B(y, \rho)} \|\nabla u\|^2 \le b \left(⨍_{B(y, 2\rho)} \|\nabla u\|^s\right)^{2/s} + b ⨍_{B(y, 2\rho)} (\|F\|/\lambda)^2`.
 
-The constant `b` is independent of the domain, the coefficients, the solution, the datum and the
+The constant $`b` is independent of the domain, the coefficients, the solution, the datum and the
 ball, and grows quadratically in the ellipticity ratio. The averages are extended-valued. -/
 theorem exists_setLAverage_enorm_gradient_sq_le_divergence [Nonempty ι] {s : ℝ≥0}
     (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
@@ -323,8 +344,8 @@ theorem exists_setLAverage_enorm_gradient_sq_le_divergence [Nonempty ι] {s : �
   gcongr ?_ * _
   exact ENNReal.ofReal_le_ofReal h12
 
-/-- An exponent `s < 2` close enough to `2` for the Sobolev–Poincaré inequality from `Lˢ` to
-`L²` in dimension `n ≥ 1`: `s = 2n/(n + 1)`, for which `1/s - 1/2 = 1/(2n) < 1/n`. -/
+/-- An exponent $`s < 2` close enough to $`2` for the Sobolev–Poincaré inequality from $`L^s` to
+$`L^2` in dimension $`n \ge 1`: $`s = 2n/(n + 1)`, for which $`1/s - 1/2 = 1/(2n) < 1/n`. -/
 private theorem exists_one_le_lt_two_inv_sub_inv_lt {n : ℕ} (hn : 0 < n) :
     ∃ s : ℝ≥0, (s : ℝ) = 2 * n / (n + 1) ∧ (1 : ℝ) ≤ s ∧ (s : ℝ) < 2 ∧
       (s : ℝ)⁻¹ - 2⁻¹ < (n : ℝ)⁻¹ := by
@@ -339,27 +360,30 @@ private theorem exists_one_le_lt_two_inv_sub_inv_lt {n : ℕ} (hn : 0 < n) :
   rw [this]
   exact inv_strictAnti₀ (by positivity) (by linarith)
 
-/-- **The gain in Meyers' theorem** in dimension `n` for the reverse Hölder constant `b`:
+/-- *The gain in Meyers' theorem* in dimension {lean}`n` for the reverse Hölder constant {lean}`b`:
 
-`meyersGain n b = s · gehringGain n (2 / s) b`, where `s = 2n / (n + 1)` and `2 / s = (n + 1) / n`.
+$`\operatorname{meyersGain}(n, b) = s \cdot \operatorname{gehringGain}(n, 2 / s, b)`, where
+$`s = 2n / (n + 1)` and $`2 / s = (n + 1) / n`.
 
-This is the gain of Gehring's lemma (`TauCeti.gehringGain`) for the reverse Hölder inequality
-between the exponents `s < 2` satisfied by the gradient of a weak solution, converted to a gain
-in the exponent of `‖∇u‖`. With `b = A (1 + K²)` for a bound `K` on the ellipticity ratio and a
-constant `A` depending only on `n` and the normalization of the measure, Meyers' higher
-integrability holds for every exponent `2 + ε` with `0 < ε ≤ meyersGain n b`
-(`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`). Up to the boundary of a
-domain whose complement has density at least `θ`, the same holds with `b = A (1 + K²) (1 + θ⁻¹)`
-(`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`). -/
+This is the gain of Gehring's lemma ({name}`TauCeti.gehringGain`) for the reverse Hölder inequality
+between the exponents $`s < 2` satisfied by the gradient of a weak solution, converted to a gain in
+the exponent of $`\|\nabla u\|`. With $`b = A (1 + K^2)` for a bound $`K` on the ellipticity ratio
+and a constant $`A` depending only on {lean}`n` and the normalization of the measure, Meyers' higher
+integrability holds for every exponent $`2 + \varepsilon` with
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, b)`
+({forward}`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`). Up to the boundary of
+a domain whose complement has density at least $`\theta`, the same holds with
+$`b = A (1 + K^2) (1 + \theta^{-1})`
+({forward}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`). -/
 noncomputable def meyersGain (n : ℕ) (b : ℝ) : ℝ :=
   2 * n / (n + 1) * gehringGain n ((n + 1) / n) b
 
-/-- The defining formula of `TauCeti.PDE.meyersGain`. -/
+/-- The defining formula of {name}`TauCeti.PDE.meyersGain`. -/
 theorem meyersGain_def (n : ℕ) (b : ℝ) :
     meyersGain n b = 2 * n / (n + 1) * gehringGain n ((n + 1) / n) b :=
   (rfl)
 
-/-- The gain in Meyers' theorem is positive in every dimension `n ≥ 1` for `b > -1`. -/
+/-- The gain in Meyers' theorem is positive in every dimension $`n \ge 1` for $`b > -1`. -/
 theorem meyersGain_pos {n : ℕ} (hn : 0 < n) {b : ℝ} (hb : -1 < b) : 0 < meyersGain n b := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   exact mul_pos (by positivity)
@@ -372,8 +396,8 @@ theorem meyersGain_antitoneOn {n : ℕ} (hn : 0 < n) : AntitoneOn (meyersGain n)
   exact mul_le_mul_of_nonneg_left
     (gehringGain_antitoneOn n ((one_lt_div hn').2 (by linarith)) hb hb' hbb') (by positivity)
 
-/-- At `s = 2n / (n + 1)`, the gain `s · gehringGain n (2 / s) b` of Gehring's lemma between the
-exponents `s < 2` is `meyersGain n b`. -/
+/-- At $`s = 2n / (n + 1)`, the gain $`s \cdot \operatorname{gehringGain}(n, 2 / s, b)` of Gehring's
+lemma between the exponents $`s < 2` is {lean}`meyersGain n b`. -/
 private theorem mul_gehringGain_eq_meyersGain {n : ℕ} (hn : 0 < n) {s : ℝ}
     (hs : s = 2 * n / (n + 1)) (b : ℝ) : s * gehringGain n (2 / s) b = meyersGain n b := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
@@ -381,22 +405,24 @@ private theorem mul_gehringGain_eq_meyersGain {n : ℕ} (hn : 0 < n) {s : ℝ}
   congr 2
   field_simp
 
-/-- **Meyers' higher integrability estimate.** Let `n ≥ 1` be the dimension. There is a constant
-`A`, depending only on `n` and the normalization of `mu`, with the following property. Let `K`
-bound the ellipticity ratio and let `0 < ε ≤ meyersGain n (A (1 + K²))`, explicitly
+/-- *Meyers' higher integrability estimate.* Let $`n \ge 1` be the dimension. There is a constant
+$`A`, depending only on $`n` and the normalization of {lean}`mu`, with the following property. Let
+$`K` bound the ellipticity ratio and let
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2))`, explicitly
 
-`ε ≤ (2n / (n + 1)) · gehringGain n ((n + 1) / n) (A (1 + K²))`.
+$`\varepsilon \le (2n / (n + 1)) \cdot \operatorname{gehringGain}(n, (n + 1) / n, A(1 + K^2))`.
 
-There is a constant `C`, independent of the domain, the coefficients, the solution, the datum and
-the ball, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ ≤ K λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. For every ball `B = B(x₀, R) ⊆ Ω`, with
-`½B = B(x₀, R/2)`,
+There is a constant $`C`, independent of the domain, the coefficients, the solution, the datum and
+the ball, such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and
+let $`u \in H^1(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. For every ball $`B = B(x_0, R) \subseteq \Omega`, with
+$`\tfrac{1}{2} B = B(x_0, R/2)`,
 
-`⨍_{½B} ‖∇u‖ ^ (2 + ε) ≤ C ((⨍_B ‖∇u‖²) ^ ((2 + ε)/2) + ⨍_B (‖F‖/λ) ^ (2 + ε))`.
+$`⨍_{\frac{1}{2} B} \|\nabla u\|^{2 + \varepsilon} \le C \left(\left(⨍_B \|\nabla u\|^2\right)^{(2 + \varepsilon)/2} + ⨍_B (\|F\|/\lambda)^{2 + \varepsilon}\right)`.
 
-The averages are extended-valued. When `F` is `(2 + ε)`-integrable on `B(x₀, R)` the right-hand
-side is finite, so `∇u` is `(2 + ε)`-integrable on `B(x₀, R/2)`. -/
+The averages are extended-valued. When $`F` is $`(2 + \varepsilon)`-integrable on $`B(x_0, R)` the
+right-hand side is finite, so $`\nabla u` is $`(2 + \varepsilon)`-integrable on $`B(x_0, R/2)`. -/
 theorem exists_setLAverage_enorm_gradient_rpow_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ K ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2)) → ∃ C : ℝ≥0,
@@ -433,13 +459,15 @@ theorem exists_setLAverage_enorm_gradient_rpow_le_divergence [Nonempty ι] :
       rw [← ENNReal.ofReal_coe_nnreal, hb]
       exact hA h hK ha hF hu hρ (hsub.trans hball)
 
-/-- **Meyers' theorem: higher integrability of the gradient.** Let `n ≥ 1` be the dimension. There
-is a constant `A`, depending only on `n` and the normalization of `mu`, with the following
-property. Let `K` bound the ellipticity ratio, let `a` be measurable and uniformly elliptic on `Ω`
-with constants `0 < λ ≤ Λ ≤ K λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. If `B(x₀, R) ⊆ Ω`,
-`0 < ε ≤ meyersGain n (A (1 + K²))` and `F` lies in `L^{2 + ε}(B(x₀, R))`, then `∇u` lies in
-`L^{2 + ε}(B(x₀, R/2))`. -/
+/-- *Meyers' theorem: higher integrability of the gradient.* Let $`n \ge 1` be the dimension. There
+is a constant $`A`, depending only on $`n` and the normalization of {lean}`mu`, with the following
+property. Let $`K` bound the ellipticity ratio, let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda \le K \lambda`, let
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. If
+$`B(x_0, R) \subseteq \Omega`, $`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2))` and
+$`F` lies in $`L^{2 + \varepsilon}(B(x_0, R))`, then $`\nabla u` lies in
+$`L^{2 + \varepsilon}(B(x_0, R/2))`. -/
 theorem exists_memLp_gradient_ball_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ K ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2)) →
@@ -489,8 +517,9 @@ theorem exists_memLp_gradient_ball_divergence [Nonempty ι] :
 /-! ### Up to the boundary -/
 
 omit [DecidableEq ι] in
-/-- The zero extension `u₀ ∈ W^{1,2}(ℝⁿ)` of `u ∈ H¹₀(Ω)`: its value and gradient are almost
-everywhere `1_Ω u` and `1_Ω ∇u`, so the averages of `‖1_Ω ∇u‖ₑ ^ p` are those of `‖∇u₀‖ₑ ^ p`. -/
+/-- The zero extension $`u_0 \in W^{1,2}(\mathbb{R}^n)` of $`u \in H^1_0(\Omega)`: its value and
+gradient are almost everywhere $`1_{\Omega} u` and $`1_{\Omega} \nabla u`, so the averages of
+$`\|1_{\Omega} \nabla u\|_e^p` are those of $`\|\nabla u_0\|_e^p`. -/
 private theorem exists_value_gradient_ae_eq_indicator {Omega : Opens (EuclideanSpace ℝ ι)}
     (u : W1p0 mu Omega 2) :
     ∃ u₀ : W1p mu ⊤ 2, (W1p.value u₀ : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu]
@@ -506,8 +535,9 @@ private theorem exists_value_gradient_ae_eq_indicator {Omega : Opens (EuclideanS
     laverage_congr (ae_restrict_of_ae (hgrad.mono fun x hx => by simp only [hx]))⟩
 
 /-- The coefficient of the reverse Hölder inequality for the zero extension on balls well inside
-`Ω`, assembled from the Caccioppoli constant `C`, the Sobolev–Poincaré constant `c` and the bound
-`K` on the ellipticity ratio, is at most `3ⁿ (72 C² c²) (1 + K²)`. -/
+$`\Omega`, assembled from the Caccioppoli constant {lean}`C`, the Sobolev–Poincaré constant
+{lean}`c` and the bound {lean}`K` on the ellipticity ratio, is at most
+$`3^n (72 C^2 c^2) (1 + K^2)`. -/
 private theorem coeff_three_halves_le (n : ℕ) (C c K : ℝ) {s : ℝ} (hs : 1 ≤ s) :
     (3 / 2) ^ n * (2 * ((2 * K) ^ 2 + 1) * C ^ 2 * c ^ 2 * (3 / 2 / (3 / 2 - 1)) ^ 2) *
         ((2 / (3 / 2)) ^ n) ^ (2 / s) ≤ 3 ^ n * (72 * C ^ 2 * c ^ 2) * (1 + K ^ 2) := by
@@ -528,9 +558,9 @@ private theorem coeff_three_halves_le (n : ℕ) (C c K : ℝ) {s : ℝ} (hs : 1 
     _ ≤ _ := by nlinarith [mul_nonneg hQ (sq_nonneg K)]
 
 /-- The coefficient of the reverse Hölder inequality for the zero extension at the boundary,
-assembled from the Caccioppoli constant `C`, the Sobolev–Poincaré constant `c`, the bound `K` on
-the ellipticity ratio and the exterior density `θ`, is at most
-`8ⁿ (64 C² c²) (1 + K²) (1 + θ⁻¹)`. -/
+assembled from the Caccioppoli constant {lean}`C`, the Sobolev–Poincaré constant {lean}`c`, the
+bound {lean}`K` on the ellipticity ratio and the exterior density {lean}`θ`, is at most
+$`8^n (64 C^2 c^2) (1 + K^2) (1 + \theta^{-1})`. -/
 private theorem coeff_two_le (n : ℕ) (C c K : ℝ) {θ : ℝ} (hθ : 0 < θ) (s : ℝ) :
     2 ^ n * (2 * ((2 * K) ^ 2 + 1) * C ^ 2 * (2 * (1 + (θ / 4 ^ n)⁻¹) * c ^ 2) *
         (2 / (2 - 1)) ^ 2) * ((2 / 2) ^ n) ^ (2 / s) ≤
@@ -554,12 +584,12 @@ private theorem coeff_two_le (n : ℕ) (C c K : ℝ) {θ : ℝ} (hθ : 0 < θ) (
     _ = _ := by ring
 
 open Filter in
-/-- **The reverse Hölder inequality for the zero extension, on balls well inside `Ω`.** If
-`B(y, 3ρ/2) ⊆ Ω`, the gradient `1_Ω ∇u` of the zero extension `u₀` of a weak solution
-`u ∈ H¹₀(Ω)` satisfies a reverse Hölder inequality from `B(y, ρ)` to `B(y, 2ρ)`, by the
-Caccioppoli inequality for `u` minus its mean on `B(y, 3ρ/2)` and the Sobolev–Poincaré inequality
-there. Its constant is `A₁ (1 + K²)`, with `A₁` depending only on `n`, `s` and the normalization
-of `mu`. -/
+/-- *The reverse Hölder inequality for the zero extension, on balls well inside $`\Omega`.* If
+$`B(y, 3\rho/2) \subseteq \Omega`, the gradient $`1_{\Omega} \nabla u` of the zero extension $`u_0`
+of a weak solution $`u \in H^1_0(\Omega)` satisfies a reverse Hölder inequality from $`B(y, \rho)`
+to $`B(y, 2\rho)`, by the Caccioppoli inequality for $`u` minus its mean on $`B(y, 3\rho/2)` and the
+Sobolev–Poincaré inequality there. Its constant is $`A_1 (1 + K^2)`, with $`A_1` depending only on
+$`n`, {lean}`s` and the normalization of {lean}`mu`. -/
 private theorem exists_setLAverage_enorm_indicator_gradient_sq_le_of_ball_subset [Nonempty ι]
     {s : ℝ≥0} (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
     (hsn : (s : ℝ)⁻¹ - 2⁻¹ < (finrank ℝ (EuclideanSpace ℝ ι) : ℝ)⁻¹) :
@@ -635,8 +665,9 @@ private theorem exists_setLAverage_enorm_indicator_gradient_sq_le_of_ball_subset
     (((memLp_indicator_iff_restrict hOm.nullMeasurableSet).2 hF).restrict _) hcacc hPB
 
 omit [DecidableEq ι] in
-/-- If the complement of `T` fills a proportion `θ` of `B(z, ρ/2)`, then `B(z, ρ/2) \ T` has
-measure at least `θ / 4ⁿ` times that of any ball of radius `2ρ`. -/
+/-- If the complement of {lean}`T` fills a proportion {lean}`θ` of $`B(z, \rho/2)`, then
+$`B(z, \rho/2) \setminus T` has measure at least $`\theta / 4^n` times that of any ball of radius
+$`2\rho`. -/
 private theorem toNNReal_div_pow_mul_measure_ball_le {T : Set (EuclideanSpace ℝ ι)}
     {y z : EuclideanSpace ℝ ι} {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 < θ)
     (hdens : θ * mu.real (ball z (ρ / 2)) ≤ mu.real (ball z (ρ / 2) \ T)) :
@@ -659,13 +690,14 @@ private theorem toNNReal_div_pow_mul_measure_ball_le {T : Set (EuclideanSpace �
   field_simp
 
 open Filter in
-/-- **The reverse Hölder inequality for the zero extension, at the boundary.** If the complement
-of `Ω` fills a proportion `θ > 0` of a ball `B(z, ρ/2)` with `z ∈ B(y, 3ρ/2)`, the gradient
-`1_Ω ∇u` of the zero extension `u₀` of a weak solution `u ∈ H¹₀(Ω)` satisfies a reverse Hölder
-inequality from `B(y, ρ)` to `B(y, 2ρ)`: the Caccioppoli inequality up to the boundary bounds it
-by `u₀` itself, and `u₀` vanishes on a proportion `θ / 4ⁿ` of `B(y, 2ρ)`, which turns the
-Sobolev–Poincaré inequality for `u₀` minus its mean into one for `u₀`. Its constant is
-`A₂ (1 + K²) (1 + θ⁻¹)`, with `A₂` depending only on `n`, `s` and the normalization of `mu`. -/
+/-- *The reverse Hölder inequality for the zero extension, at the boundary.* If the complement of
+$`\Omega` fills a proportion $`\theta > 0` of a ball $`B(z, \rho/2)` with $`z \in B(y, 3\rho/2)`,
+the gradient $`1_{\Omega} \nabla u` of the zero extension $`u_0` of a weak solution
+$`u \in H^1_0(\Omega)` satisfies a reverse Hölder inequality from $`B(y, \rho)` to $`B(y, 2\rho)`:
+the Caccioppoli inequality up to the boundary bounds it by $`u_0` itself, and $`u_0` vanishes on a
+proportion $`\theta / 4^n` of $`B(y, 2\rho)`, which turns the Sobolev–Poincaré inequality for $`u_0`
+minus its mean into one for $`u_0`. Its constant is $`A_2 (1 + K^2) (1 + \theta^{-1})`, with $`A_2`
+depending only on $`n`, {lean}`s` and the normalization of {lean}`mu`. -/
 private theorem exists_setLAverage_enorm_indicator_gradient_sq_le_of_mul_le [Nonempty ι]
     {s : ℝ≥0} (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
     (hsn : (s : ℝ)⁻¹ - 2⁻¹ < (finrank ℝ (EuclideanSpace ℝ ι) : ℝ)⁻¹) :
@@ -742,21 +774,23 @@ private theorem exists_setLAverage_enorm_indicator_gradient_sq_le_of_mul_le [Non
     (((memLp_indicator_iff_restrict hOm.nullMeasurableSet).2 hF).restrict _) hcacc hPB
 
 open Filter in
-/-- **The reverse Hölder inequality up to the boundary.** Let `n ≥ 1` be the dimension and let
-`1 ≤ s ≤ 2` with `1/s - 1/2 < 1/n`. There is a constant `A`, depending only on `n`, `s` and the
-normalization of `mu`, with the following property. Let `K` bound the ellipticity ratio and let
-`θ > 0`. Let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let
-`F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`.
-Suppose that the complement of `Ω` has density at least `θ` at its points up to the scale `r₀`:
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Then, writing `1_Ω ∇u` for the
-gradient of the zero extension of `u`, for every ball with `ρ ≤ 2 r₀`, with
-`b = A (1 + K²) (1 + θ⁻¹)`,
+/-- *The reverse Hölder inequality up to the boundary.* Let $`n \ge 1` be the dimension and let
+$`1 \le s \le 2` with $`1/s - 1/2 < 1/n`. There is a constant $`A`, depending only on $`n`,
+{lean}`s` and the normalization of {lean}`mu`, with the following property. Let $`K` bound the
+ellipticity ratio and let $`\theta > 0`. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and
+let $`u \in H^1_0(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. Suppose that the complement of $`\Omega` has density at least $`\theta` at
+its points up to the scale $`r_0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0`. Then, writing $`1_{\Omega} \nabla u` for the gradient of
+the zero extension of $`u`, for every ball with $`\rho \le 2 r_0`, with
+$`b = A (1 + K^2) (1 + \theta^{-1})`,
 
-`⨍_{B(y, ρ)} ‖1_Ω ∇u‖² ≤ b (⨍_{B(y, 2ρ)} ‖1_Ω ∇u‖ ^ s) ^ (2/s) + b ⨍_{B(y, 2ρ)} (‖1_Ω F‖/λ)²`.
+$`⨍_{B(y, \rho)} \|1_{\Omega} \nabla u\|^2 \le b \left(⨍_{B(y, 2\rho)} \|1_{\Omega} \nabla u\|^s\right)^{2/s} + b ⨍_{B(y, 2\rho)} (\|1_{\Omega} F\|/\lambda)^2`.
 
-The constant `b` is independent of the domain, the coefficients, the solution, the datum and the
-ball, grows quadratically in the ellipticity ratio and like `θ⁻¹` as the exterior density
-degenerates. The ball need not lie in `Ω`. The averages are extended-valued. -/
+The constant $`b` is independent of the domain, the coefficients, the solution, the datum and the
+ball, grows quadratically in the ellipticity ratio and like $`\theta^{-1}` as the exterior density
+degenerates. The ball need not lie in $`\Omega`. The averages are extended-valued. -/
 theorem exists_setLAverage_enorm_indicator_gradient_sq_le_divergence [Nonempty ι] {s : ℝ≥0}
     (hs1 : 1 ≤ s) (hs2 : s ≤ 2)
     (hsn : (s : ℝ)⁻¹ - 2⁻¹ < (finrank ℝ (EuclideanSpace ℝ ι) : ℝ)⁻¹) :
@@ -821,25 +855,28 @@ theorem exists_setLAverage_enorm_indicator_gradient_sq_le_divergence [Nonempty �
     gcongr ?_ * _
     refine ENNReal.ofReal_le_ofReal ((le_of_eq (by ring)).trans (hle _ (by linarith)))
 
-/-- **Meyers' higher integrability estimate up to the boundary.** Let `n ≥ 1` be the dimension.
-There is a constant `A`, depending only on `n` and the normalization of `mu`, with the following
-property. Let `K` bound the ellipticity ratio, let `θ > 0` and let
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`, explicitly
+/-- *Meyers' higher integrability estimate up to the boundary.* Let $`n \ge 1` be the dimension.
+There is a constant $`A`, depending only on $`n` and the normalization of {lean}`mu`, with the
+following property. Let $`K` bound the ellipticity ratio, let $`\theta > 0` and let
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`, explicitly
 
-`ε ≤ (2n / (n + 1)) · gehringGain n ((n + 1) / n) (A (1 + K²) (1 + θ⁻¹))`.
+$`\varepsilon \le (2n / (n + 1)) \cdot \operatorname{gehringGain}(n, (n + 1) / n, A(1 + K^2, 1 + \theta^{-1}))`.
 
-There is a constant `C`, independent of the domain, the coefficients, the solution, the datum and
-the ball, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ ≤ K λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹₀(Ω)` satisfy
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. Suppose that the complement of `Ω` has density at
-least `θ` at its points up to the scale `r₀`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and
-`0 < r ≤ r₀`. Then for every ball `B = B(x₀, R)` with `R ≤ r₀`, centred anywhere,
+There is a constant $`C`, independent of the domain, the coefficients, the solution, the datum and
+the ball, such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and
+let $`u \in H^1_0(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. Suppose that the complement of $`\Omega` has density at least $`\theta` at
+its points up to the scale $`r_0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0`. Then for every ball $`B = B(x_0, R)` with $`R \le r_0`,
+centred anywhere,
 
-`⨍_{½B} ‖1_Ω ∇u‖ ^ (2 + ε) ≤ C ((⨍_B ‖1_Ω ∇u‖²) ^ ((2 + ε)/2) + ⨍_B (‖1_Ω F‖/λ) ^ (2 + ε))`,
+$`⨍_{\frac{1}{2} B} \|1_{\Omega} \nabla u\|^{2 + \varepsilon} \le C \left(\left(⨍_B \|1_{\Omega} \nabla u\|^2\right)^{(2 + \varepsilon)/2} + ⨍_B (\|1_{\Omega} F\|/\lambda)^{2 + \varepsilon}\right)`,
 
-where `1_Ω ∇u` is the gradient of the zero extension of `u`. The averages are extended-valued.
-When `F` is `(2 + ε)`-integrable on `Ω ∩ B` the right-hand side is finite, so `∇u` is
-`(2 + ε)`-integrable on `Ω ∩ ½B`. -/
+where $`1_{\Omega} \nabla u` is the gradient of the zero extension of $`u`. The averages are
+extended-valued. When $`F` is $`(2 + \varepsilon)`-integrable on $`\Omega \cap B` the right-hand
+side is finite, so $`\nabla u` is $`(2 + \varepsilon)`-integrable on $`\Omega \cap \tfrac{1}{2} B`.
+-/
 theorem exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →
@@ -887,18 +924,20 @@ theorem exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence [Nonempty
       exact hA hθ h hK ha hF hu hdens hρ (by
         linarith [(ball_subset_ball_iff (by positivity)).1 hsub, dist_nonneg (x := y) (y := x₀)])
 
-/-- **Meyers' theorem up to the boundary: higher integrability of the gradient.** Let `n ≥ 1` be
-the dimension. There is a constant `A`, depending only on `n` and the normalization of `mu`, with
-the following property. Let `K` bound the ellipticity ratio, let `θ > 0` and let
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`. Let `Ω` be bounded, and suppose that the
-complement of `Ω` has density at least `θ` at its points up to a scale `r₀ > 0`:
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, and let `u ∈ H¹₀(Ω)` satisfy
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. If `F ∈ L^{2 + ε}(Ω; ℝⁿ)`, then
-`∇u ∈ L^{2 + ε}(Ω)`.
+/-- *Meyers' theorem up to the boundary: higher integrability of the gradient.* Let $`n \ge 1` be
+the dimension. There is a constant $`A`, depending only on $`n` and the normalization of {lean}`mu`,
+with the following property. Let $`K` bound the ellipticity ratio, let $`\theta > 0` and let
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`. Let $`\Omega` be
+bounded, and suppose that the complement of $`\Omega` has density at least $`\theta` at its points
+up to a scale $`r_0 > 0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega`
+and $`0 < r \le r_0`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, and let $`u \in H^1_0(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. If
+$`F \in L^{2 + \varepsilon}(\Omega; \mathbb{R}^n)`, then
+$`\nabla u \in L^{2 + \varepsilon}(\Omega)`.
 
 Bounded Lipschitz domains satisfy the density condition. Without a condition on the boundary
-the conclusion is only local (`TauCeti.PDE.exists_memLp_gradient_ball_divergence`). -/
+the conclusion is only local ({name}`TauCeti.PDE.exists_memLp_gradient_ball_divergence`). -/
 theorem exists_memLp_gradient_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →

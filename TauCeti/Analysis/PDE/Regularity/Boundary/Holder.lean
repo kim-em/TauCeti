@@ -8,97 +8,104 @@ module
 public import TauCeti.Analysis.PDE.EnergyForm.HyperplaneReflection
 public import TauCeti.Analysis.PDE.Regularity.HolderContinuity
 import TauCeti.Analysis.PDE.Regularity.InverseCoercive.LowerOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's Hölder estimate up to a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝⁿ`, `n ≥ 1`, let `ρ` be the reflection in
-its boundary hyperplane, and let `U` be an open set with `ρ U ⊆ U`, such as a ball centred on the
-hyperplane. Let `a` be measurable and uniformly elliptic with constants `λ, Λ` on the part of `U`
-in the closed half-space, and let `u ∈ H¹(U)` vanish on `U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^n`,
+$`n \ge 1`, let $`\rho` be the reflection in its boundary hyperplane, and let $`U` be an open set
+with $`\rho U \subseteq U`, such as a ball centred on the hyperplane. Let $`a` be measurable and
+uniformly elliptic with constants $`\lambda, \Lambda` on the part of $`U` in the closed half-space,
+and let $`u \in H^1(U)` vanish on $`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0` in `U ∩ H`
+$`-\partial_i(a^{ij} \partial_j u) = 0` in $`U \cap H`
 
-weakly. So `u` is a weak solution on `U ∩ H` with zero boundary values on the flat part
-`U ∩ ∂H` of the boundary. This file proves that `u` is Hölder continuous up to that flat part,
-with De Giorgi's exponent `α` and constants depending only on a bound `ratio` for the ellipticity
-ratio `Λ / λ`, the dimension and the normalization of the Haar measure
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL`). The same
-holds for `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0` with a bounded measurable drift `‖b‖ ≤ β`, on scales `R`
-with `βR/λ` bounded
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_drift`).
-Every estimate in this file is uniform over all `λ > 0` with `Λ ≤ ratio · λ`: the equations are
-invariant under dividing the coefficients and the data by `λ`, and the lower-order coefficients
-and the data enter only through `βR/λ`, `γR²/λ` and the data norms divided by `λ`.
+weakly. So $`u` is a weak solution on $`U \cap H` with zero boundary values on the flat part
+$`U \cap \partial H` of the boundary. This file proves that $`u` is Hölder continuous up to that
+flat part, with De Giorgi's exponent $`\alpha` and constants depending only on a bound
+$`\operatorname{ratio}` for the ellipticity ratio $`\Lambda / \lambda`, the dimension and the
+normalization of the Haar measure
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL`).
+The same holds for $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0` with a bounded
+measurable drift $`\|b\| \le \beta`, on scales $`R` with $`\beta R/\lambda` bounded
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_drift`).
+Every estimate in this file is uniform over all $`\lambda > 0` with
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`: the equations are invariant under dividing the
+coefficients and the data by $`\lambda`, and the lower-order coefficients and the data enter only
+through $`\beta R/\lambda`, $`\gamma R^2/\lambda` and the data norms divided by $`\lambda`.
 
-With data, the Hölder exponent is limited only by De Giorgi's exponent `α₀` of the homogeneous
-equation and by the Morrey gains of the data, as in the interior. For
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with bounded measurable `‖b‖ ≤ β`, `|c| ≤ γ`, `c ≥ 0`,
-`f ∈ L² ∩ Lʳ(U ∩ H)`, `r > 1`, `r > n/2`, and `F ∈ L² ∩ L^q(U ∩ H; ℝⁿ)`, `q > 2`, `q > n`, every
-`0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q` is a Hölder exponent of `u` up to the flat
-part, on scales `R` with `βR/λ` bounded, by
-`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence`.
-The cases without lower-order terms are the theorems for the datum `f + ∂ᵢFⁱ`
-(`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`),
-for `f` alone
-(`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp`, where only
-`2 - n/r` limits `α`) and for `F` alone
-(`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_divergence`,
-where only `1 - n/q` does).
-The divergence datum is what subtracting boundary values produces: if `u = g` on the flat part
-of the boundary, then `u - g` vanishes there and solves the equation with the extra datum
-`∂ᵢ(aⁱʲ ∂ⱼg)`.
+With data, the Hölder exponent is limited only by De Giorgi's exponent $`\alpha_0` of the
+homogeneous equation and by the Morrey gains of the data, as in the interior. For
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i` with bounded
+measurable $`\|b\| \le \beta`, $`|c| \le \gamma`, $`c \ge 0`, $`f \in L^2 \cap L^r(U \cap H)`,
+$`r > 1`, $`r > n/2`, and $`F \in L^2 \cap L^q(U \cap H; \mathbb{R}^n)`, $`q > 2`, $`q > n`, every
+$`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q` is a Hölder exponent
+of $`u` up to the flat part, on scales $`R` with $`\beta R/\lambda` bounded, by
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence)}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence`.
+The cases without lower-order terms are the theorems for the datum $`f + \partial_i F^i`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence)}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`),
+for $`f` alone
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp)}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp`,
+where only $`2 - n/r` limits $`\alpha`) and for $`F` alone
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_divergence)}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_divergence`,
+where only $`1 - n/q` does). The divergence datum is what subtracting boundary values produces: if
+$`u = g` on the flat part of the boundary, then $`u - g` vanishes there and solves the equation with
+the extra datum $`\partial_i(a^{ij} \partial_j g)`.
 
 More precisely, for the homogeneous equation the precise representative of the odd reflection
-`w = u - u ∘ ρ` is `α`-Hölder on every set `K` whose closed `R`-thickening lies in `U`, with
-constant `C R^(-α - n/2) ‖w‖_{L²(U)}`, and `w` agrees with `u` on `U ∩ H`
-(`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`). With lower-order terms and both data the
-constant is
-`C R^(-α) (1 + γR²/λ) (R^(-n/2) ‖w‖_{L²(U)} + (R^(2 - n/r) ‖f‖_{Lʳ} + R^(1 - n/q) ‖F‖_{L^q}) / λ)`,
-with the norms of `f` and `F` taken on `U ∩ H`.
-The set `K` may meet the hyperplane: this is a boundary estimate, not an interior one.
+$`w = u - u \circ \rho` is $`\alpha`-Hölder on every set $`K` whose closed $`R`-thickening lies in
+$`U`, with constant $`C R^{-\alpha - n/2} \|w\|_{L^2(U)}`, and $`w` agrees with $`u` on $`U \cap H`
+({name}`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`). With lower-order terms and both data
+the constant is
+$`C R^{-\alpha} (1 + \gamma R^2/\lambda) (R^{-n/2} \|w\|_{L^2(U)} + (R^{2 - n/r} \|f\|_{L^r} + R^{1 - n/q} \|F\|_{L^q}) / \lambda)`,
+with the norms of $`f` and $`F` taken on $`U \cap H`. The set $`K` may meet the hyperplane: this is
+a boundary estimate, not an interior one.
 
 ## The argument
 
 By the reflection principle for divergence-form equations
-(`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`), `w` is a weak
-solution on all of `U` of `-∂ᵢ(a'ⁱʲ ∂ⱼw) = 0` with the reflected coefficient `a'`, which is
-measurable and uniformly elliptic with the same constants `λ, Λ`
-(`TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`). A drift `b` is reflected to `R b(ρ x)`
-below the hyperplane, which keeps the bound `‖b‖ ≤ β` (`TauCeti.PDE.norm_reflectDrift_le`). The
-reflected coefficient is also uniformly elliptic in the inverse-coercive sense, with constants
-`λ, Λ²/λ` (`TauCeti.PDE.UniformlyEllipticOn.isUniformlyEllipticAE`), whose ratio is at most
-`ratio²`. So De Giorgi's interior theorem under inverse-coercive ellipticity
-(`TauCeti.PDE.IsUniformlyEllipticAE.exists_holderOnWith_preciseRepresentative_lowerOrder`), whose
-constants depend only on a bound for that ratio, applies to `w` on `U`. The reflected coefficients
-are merely measurable and bounded, which is all that theorem needs.
+({name}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`), $`w` is a weak
+solution on all of $`U` of $`-\partial_i({a'}^{ij} \partial_j w) = 0` with the reflected coefficient
+$`a'`, which is measurable and uniformly elliptic with the same constants $`\lambda, \Lambda`
+({name}`TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`). A drift $`b` is reflected to
+$`R b(\rho x)` below the hyperplane, which keeps the bound $`\|b\| \le \beta`
+({name}`TauCeti.PDE.norm_reflectDrift_le`). The reflected coefficient is also uniformly elliptic in
+the inverse-coercive sense, with constants $`\lambda, \Lambda^2/\lambda`
+({name}`TauCeti.PDE.UniformlyEllipticOn.isUniformlyEllipticAE`), whose ratio is at most
+$`\operatorname{ratio}^2`. So De Giorgi's interior theorem under inverse-coercive ellipticity
+({name}`TauCeti.PDE.IsUniformlyEllipticAE.exists_holderOnWith_preciseRepresentative_lowerOrder`),
+whose constants depend only on a bound for that ratio, applies to $`w` on $`U`. The reflected
+coefficients are merely measurable and bounded, which is all that theorem needs.
 
-The data are reflected too. A zeroth-order coefficient `c` is reflected to `c(ρ x)` below the
-hyperplane, which keeps the bound `|c| ≤ γ` and the sign `c ≥ 0`
-(`TauCeti.PDE.norm_reflectDensity_le`, `TauCeti.PDE.reflectDensity_nonneg`). A right-hand side
-`f` is reflected oddly: `w` solves the reflected equation on `U` with right-hand side
-`x ↦ 1_H f x - 1_H f (ρ x)`
-(`energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral`),
-whose `Lʳ(U)` norm is at most `2 ‖f‖_{Lʳ(U ∩ H)}`. A divergence
-datum `F` is reflected to the field equal to `F` on `H` and to `-R F(ρ x)` on the other side,
-where `R` is the linear part of `ρ`: testing `F` against the gradient of `φ - φ ∘ ρ` on `U ∩ H`
-is testing this field against the gradient of `φ` on `U`
-(`TauCeti.W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL`). Its `L^q(U)`
-norm is at most `2 ‖F‖_{L^q(U ∩ H)}`, since `R` is an isometry
-(`TauCeti.memLp_indicator_sub_indicator_linearIsometry_comp_hyperplaneReflection`).
-De Giorgi's interior theorem with lower-order terms and the datum `f + ∂ᵢFⁱ` under
-inverse-coercive ellipticity (in the `TauCeti.PDE.IsUniformlyEllipticAE` namespace,
-`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`) then applies to `w`
-on `U`, with the same exponents.
+The data are reflected too. A zeroth-order coefficient $`c` is reflected to $`c(\rho x)` below the
+hyperplane, which keeps the bound $`|c| \le \gamma` and the sign $`c \ge 0`
+({name}`TauCeti.PDE.norm_reflectDensity_le`, {name}`TauCeti.PDE.reflectDensity_nonneg`). A
+right-hand side $`f` is reflected oddly: $`w` solves the reflected equation on $`U` with right-hand
+side $`x \mapsto 1_H f(x) - 1_H f(\rho(x))`
+({name (full := TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral)}`energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral`),
+whose $`L^r(U)` norm is at most $`2 \|f\|_{L^r(U \cap H)}`. A divergence datum $`F` is reflected to
+the field equal to $`F` on $`H` and to $`-R F(\rho x)` on the other side, where $`R` is the linear
+part of $`\rho`: testing $`F` against the gradient of $`\varphi - \varphi \circ \rho` on $`U \cap H`
+is testing this field against the gradient of $`\varphi` on $`U`
+({name}`TauCeti.W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL`). Its
+$`L^q(U)` norm is at most $`2 \|F\|_{L^q(U \cap H)}`, since $`R` is an isometry
+({name}`TauCeti.memLp_indicator_sub_indicator_linearIsometry_comp_hyperplaneReflection`). De
+Giorgi's interior theorem with lower-order terms and the datum $`f + \partial_i F^i` under
+inverse-coercive ellipticity (in the {name}`TauCeti.PDE.IsUniformlyEllipticAE` namespace,
+{name (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence)}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`)
+then applies to $`w` on $`U`, with the same exponents.
 
-The theorems without lower-order terms are its cases `b = 0`, `c = 0`. Among them, the theorem
-with a right-hand side `f` alone is the case `F = 0` for a divergence exponent `q` large enough
-that `1 - n/q ≥ α`, and the theorem with a divergence datum alone is the case `f = 0` with `r = q`,
-so that no separate exponent `r` enters the constants.
+The theorems without lower-order terms are its cases $`b = 0`, $`c = 0`. Among them, the theorem
+with a right-hand side $`f` alone is the case $`F = 0` for a divergence exponent $`q` large enough
+that $`1 - n/q \ge \alpha`, and the theorem with a divergence datum alone is the case $`f = 0` with
+$`r = q`, so that no separate exponent $`r` enters the constants.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.24 and 8.29 (interior and global Hölder estimates for weak solutions).
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali multipli
   regolari*, Mem. Accad. Sci. Torino 3 (1957), 25–43.
@@ -118,17 +125,20 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **De Giorgi's theorem with a drift up to a flat boundary.** Let `n ≥ 1` be the dimension, fix
-a bound `ratio` for the ellipticity ratio and a bound `σ` for `βR/λ`. There are `α ∈ (0, 1]` and
-`C > 0`, depending only on `ratio`, `σ`, the dimension and the normalization of the additive Haar
-measure `mu`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be
-the reflection in the hyperplane `∂H` and let `U` be open with `ρ U ⊆ U`. Let `a` and `b` be
-measurable on `U ∩ H`, with `a` uniformly elliptic with constants `λ, Λ`, `Λ ≤ ratio · λ`, and
-`‖b‖ ≤ β` on the part of `U` in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`. Let `u ∈ H¹(U)` vanish
-on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`.
-If the closed `R`-thickening of a set `K` lies in `U` and `βR ≤ σλ`, then the precise
-representative of the odd reflection `w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H`, is
-Hölder continuous on `K` with exponent `α` and constant `C R^(-α - n/2) ‖w‖_{L²(U)}`. -/
+/-- *De Giorgi's theorem with a drift up to a flat boundary.* Let $`n \ge 1` be the dimension, fix a
+bound {lean}`ratio` for the ellipticity ratio and a bound {lean}`σ` for $`\beta R/\lambda`. There
+are $`\alpha \in (0, 1]` and $`C > 0`, depending only on {lean}`ratio`, {lean}`σ`, the dimension and
+the normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H` and let $`U` be open with $`\rho U \subseteq U`. Let $`a` and $`b` be
+measurable on $`U \cap H`, with $`a` uniformly elliptic with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, and $`\|b\| \le \beta` on the part of $`U` in the
+closed half-space $`\{x \mid c_0 \le \langle x, \nu \rangle\}`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. If the closed $`R`-thickening of a set
+$`K` lies in $`U` and $`\beta R \le \sigma \lambda`, then the precise representative of the odd
+reflection $`w = u - u \circ \rho`, which agrees with $`u` on $`U \cap H`, is Hölder continuous on
+$`K` with exponent $`\alpha` and constant $`C R^{-\alpha - n/2} \|w\|_{L^2(U)}`. -/
 theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_drift
     [Nonempty ι] (ratio σ : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {lam Lam : ℝ}
@@ -176,18 +186,21 @@ theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_
     hhol (gamma := 0) hae (ha'.sq_div_le_sq_mul_of_le_mul hratio) ham' hbm'
       aestronglyMeasurable_const hb' (fun _ _ => by simp) (fun _ _ => le_rfl) hw hR hRK hβR
 
-/-- **De Giorgi's theorem up to a flat boundary.** Let `n ≥ 1` be the dimension and fix a bound
-`ratio` for the ellipticity ratio. There are `α ∈ (0, 1]` and `C > 0`, depending only on `ratio`,
-the dimension and the normalization of the additive Haar measure `mu`, such that the following
-holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`
-and let `U` be open with `ρ U ⊆ U`. Let `a` be measurable on `U ∩ H` and uniformly elliptic with
-constants `λ, Λ`, `Λ ≤ ratio · λ`, on the part of `U` in the closed half-space
-`{x | c₀ ≤ ⟪x, ν⟫}`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If the closed `R`-thickening of a set `K` lies in `U`, then
-the precise representative of the odd reflection `w = u - u ∘ ρ`, which agrees with `u` on
-`U ∩ H`, is Hölder continuous on `K` with exponent `α` and constant `C R^(-α - n/2) ‖w‖_{L²(U)}`.
-This is the case `b = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_drift`. -/
+/-- *De Giorgi's theorem up to a flat boundary.* Let $`n \ge 1` be the dimension and fix a bound
+{lean}`ratio` for the ellipticity ratio. There are $`\alpha \in (0, 1]` and $`C > 0`, depending only
+on {lean}`ratio`, the dimension and the normalization of the additive Haar measure {lean}`mu`, such
+that the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let
+$`\rho` be the reflection in the hyperplane $`\partial H` and let $`U` be open with
+$`\rho U \subseteq U`. Let $`a` be measurable on $`U \cap H` and uniformly elliptic with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, on the part of $`U` in the
+closed half-space $`\{x \mid c_0 \le \langle x, \nu \rangle\}`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`. If the closed $`R`-thickening of a set $`K` lies in $`U`,
+then the precise representative of the odd reflection $`w = u - u \circ \rho`, which agrees with
+$`u` on $`U \cap H`, is Hölder continuous on $`K` with exponent $`\alpha` and constant
+$`C R^{-\alpha - n/2} \|w\|_{L^2(U)}`. This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_drift`.
+-/
 theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL [Nonempty ι]
     (ratio : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {lam Lam : ℝ}
@@ -215,8 +228,9 @@ theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL 
       hR hRK (by simp)⟩
 
 omit [DecidableEq ι] in
-/-- The data of the reflected equation, as real numbers: if `‖g‖_{Lᵖ(U ∩ H)} = ‖f‖_{Lᵖ(U ∩ H)}`
-is finite, then `x ↦ 1_H f x - 1_H g (ρ x)` has `Lᵖ(U)` norm at most `2 ‖f‖_{Lᵖ(U ∩ H)}`. -/
+/-- The data of the reflected equation, as real numbers: if
+$`\|g\|_{L^p(U \cap H)} = \|f\|_{L^p(U \cap H)}` is finite, then
+$`x \mapsto 1_H f(x) - 1_H g(\rho(x))` has $`L^p(U)` norm at most $`2 \|f\|_{L^p(U \cap H)}`. -/
 private theorem toReal_eLpNorm_indicator_sub_indicator_comp_le {E : Type*}
     [NormedAddCommGroup E] {U H : Opens (EuclideanSpace ℝ ι)} {ν : EuclideanSpace ℝ ι} {c₀ : ℝ}
     (hU : MapsTo (hyperplaneReflection ν c₀) U U) {p : ENNReal} (hp : 1 ≤ p)
@@ -231,8 +245,9 @@ private theorem toReal_eLpNorm_indicator_sub_indicator_comp_le {E : Type*}
   rw [← ENNReal.toReal_ofNat, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofNat_ne_top hf.eLpNorm_ne_top) h
 
-/-- Absorbing the reflected data into the constant of a Hölder estimate: if `s ≤ 2 s'`, then
-`K L M (A + s / λ) ≤ 2 K L M (A + s' / λ)` for `K L M ≥ 0`, `A ≥ 0` and `λ > 0`. -/
+/-- Absorbing the reflected data into the constant of a Hölder estimate: if $`s \le 2 s'`, then
+$`K L M (A + s / \lambda) \le 2 K L M (A + s' / \lambda)` for $`K L M \ge 0`, $`A \ge 0` and
+$`\lambda > 0`. -/
 private theorem mul_mul_mul_add_div_le_two_mul_mul_mul_mul_add_div {K L M A s s' lam : ℝ}
     (hKLM : 0 ≤ K * L * M) (hA : 0 ≤ A) (hlam : 0 < lam) (hs : s ≤ 2 * s') :
     K * L * M * (A + s / lam) ≤ 2 * K * L * M * (A + s' / lam) := by
@@ -243,34 +258,40 @@ private theorem mul_mul_mul_add_div_le_two_mul_mul_mul_mul_add_div {K L M A s s'
         mul_le_mul_of_nonneg_left (by linarith) hKLM
     _ = 2 * K * L * M * (A + s' / lam) := by ring
 
-/-- **De Giorgi's theorem with lower-order terms and a right-hand side `f + ∂ᵢFⁱ` up to a flat
-boundary.** Let `n ≥ 1` be the dimension and fix a bound `ratio` for the ellipticity ratio. There is
-an exponent `α₀ ∈ (0, 1]`, depending only on `ratio`, `n` and the normalization of the additive Haar
-measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, fix
-a bound `σ` for `βR/λ`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`,
-depending only on these quantities, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H` and let `U` be open with `ρ U ⊆ U`. Let
-`a`, `b` and `c` be measurable on `U ∩ H`, with `a` uniformly elliptic with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, `‖b‖ ≤ β`, `|c| ≤ γ` and `0 ≤ c` on the part of `U` in the closed half-space
-`{x | c₀ ≤ ⟪x, ν⟫}`, and let `f ∈ L²(U ∩ H) ∩ Lʳ(U ∩ H)` and `F ∈ L²(U ∩ H; ℝⁿ) ∩ L^q(U ∩ H; ℝⁿ)`.
-Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`, that is `a(u, v) = ∫_{U ∩ H} f v - ∫_{U ∩ H} ⟪F, ∇v⟫` for
-every `v ∈ H¹₀(U ∩ H)`, where `a(·, ·)` is the energy form of `a`, `b` and `c`. If the closed
-`R`-thickening of a set `K` lies in `U` and `βR ≤ σλ`, then the precise representative of the odd
-reflection `w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H`, is Hölder continuous on `K` with
-exponent `α` and constant
+/-- *De Giorgi's theorem with lower-order terms and a right-hand side $`f + \partial_i F^i` up to a
+flat boundary.* Let $`n \ge 1` be the dimension and fix a bound {lean}`ratio` for the ellipticity
+ratio. There is an exponent $`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, let $`q > 2` with $`q > n`, fix a bound $`\sigma` for $`\beta R/\lambda`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`,
+depending only on these quantities, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H` and let $`U` be open with $`\rho U \subseteq U`. Let $`a`, $`b` and
+$`c` be measurable on $`U \cap H`, with $`a` uniformly elliptic with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, $`\|b\| \le \beta`, $`|c| \le \gamma` and
+$`0 \le c` on the part of $`U` in the closed half-space
+$`\{x \mid c_0 \le \langle x, \nu \rangle\}`, and let $`f \in L^2(U \cap H) \cap L^r(U \cap H)` and
+$`F \in L^2(U \cap H; \mathbb{R}^n) \cap L^q(U \cap H; \mathbb{R}^n)`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i`, that is
+$`a(u, v) = \int_{U \cap H} f v - \int_{U \cap H} \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(U \cap H)`, where $`a(\cdot, \cdot)` is the energy form of $`a`, $`b` and $`c`. If the
+closed $`R`-thickening of a set $`K` lies in $`U` and $`\beta R \le \sigma \lambda`, then the
+precise representative of the odd reflection $`w = u - u \circ \rho`, which agrees with $`u` on
+$`U \cap H`, is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (1 + γR²/λ) (R^(-n/2) ‖w‖_{L²(U)} + (R^(2 - n/r) ‖f‖_{Lʳ} + R^(1 - n/q) ‖F‖_{L^q}) / λ)`,
+$`C R^{-\alpha} (1 + \gamma R^2/\lambda) (R^{-n/2} \|w\|_{L^2(U)} + (R^{2 - n/r} \|f\|_{L^r} + R^{1 - n/q} \|F\|_{L^q}) / \lambda)`,
 
-where the norms of `f` and `F` are taken on `U ∩ H`.
+where the norms of $`f` and $`F` are taken on $`U \cap H`.
 
-The set `K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary
-of `U ∩ H`, on which `u` vanishes. The lower-order coefficients enter only through the
-dimensionless `βR/λ` and `γR²/λ`, each datum enters with its own Morrey gain, and these gains and
-De Giorgi's exponent `α₀`, which depends neither on `r`, `q` nor `σ`, are the only limits on the
-Hölder exponent, exactly as in the interior theorem
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. The
-constants are uniform over all `λ > 0` with `Λ ≤ ratio · λ`. -/
+The set $`K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary of
+$`U \cap H`, on which $`u` vanishes. The lower-order coefficients enter only through the
+dimensionless $`\beta R/\lambda` and $`\gamma R^2/\lambda`, each datum enters with its own Morrey
+gain, and these gains and De Giorgi's exponent $`\alpha_0`, which depends neither on $`r`, $`q` nor
+$`\sigma`, are the only limits on the Hölder exponent, exactly as in the interior theorem
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`.
+The constants are uniform over all $`\lambda > 0` with
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`. -/
 theorem
   exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence
     [Nonempty ι] (ratio : ℝ) :
@@ -362,30 +383,34 @@ theorem
   have hq0 : 0 ≤ R ^ (1 - (Fintype.card ι : ℝ) / q) := by positivity
   linarith [mul_le_mul_of_nonneg_left hgf hr0, mul_le_mul_of_nonneg_left hGF hq0]
 
-/-- **De Giorgi's theorem with a right-hand side `f + ∂ᵢFⁱ` up to a flat boundary.** Let `n ≥ 1` be
-the dimension and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ ∈ (0, 1]`,
-depending only on `ratio`, `n` and the normalization of the additive Haar measure `mu`, with the
-following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `0 < α < α₀` with
-`α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`, depending only on these quantities, such that the
-following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the
-hyperplane `∂H` and let `U` be open with `ρ U ⊆ U`. Let `a` be measurable on `U ∩ H` and uniformly
-elliptic with constants `λ, Λ`, `Λ ≤ ratio · λ`, on the part of `U` in the closed half-space
-`{x | c₀ ≤ ⟪x, ν⟫}`, and let `f ∈ L²(U ∩ H) ∩ Lʳ(U ∩ H)` and `F ∈ L²(U ∩ H; ℝⁿ) ∩ L^q(U ∩ H; ℝⁿ)`.
-Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, that is `a(u, v) = ∫_{U ∩ H} f v - ∫_{U ∩ H} ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(U ∩ H)`. If the closed `R`-thickening of a set `K` lies in `U`, then the precise
-representative of the odd reflection `w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H`, is Hölder
-continuous on `K` with exponent `α` and constant
+/-- *De Giorgi's theorem with a right-hand side $`f + \partial_i F^i` up to a flat boundary.* Let
+$`n \ge 1` be the dimension and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\rho`
+be the reflection in the hyperplane $`\partial H` and let $`U` be open with $`\rho U \subseteq U`.
+Let $`a` be measurable on $`U \cap H` and uniformly elliptic with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, on the part of $`U` in the closed half-space
+$`\{x \mid c_0 \le \langle x, \nu \rangle\}`, and let $`f \in L^2(U \cap H) \cap L^r(U \cap H)` and
+$`F \in L^2(U \cap H; \mathbb{R}^n) \cap L^q(U \cap H; \mathbb{R}^n)`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`, that is
+$`a(u, v) = \int_{U \cap H} f v - \int_{U \cap H} \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(U \cap H)`. If the closed $`R`-thickening of a set $`K` lies in $`U`, then the precise
+representative of the odd reflection $`w = u - u \circ \rho`, which agrees with $`u` on $`U \cap H`,
+is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖w‖_{L²(U)} + (R^(2 - n/r) ‖f‖_{Lʳ(U ∩ H)} + R^(1 - n/q) ‖F‖_{L^q}) / λ)`,
+$`C R^{-\alpha} (R^{-n/2} \|w\|_{L^2(U)} + (R^{2 - n/r} \|f\|_{L^r(U \cap H)} + R^{1 - n/q} \|F\|_{L^q}) / \lambda)`,
 
-where `‖F‖_{L^q}` is the norm of `F` in `L^q(U ∩ H)`.
+where $`\|F\|_{L^q}` is the norm of $`F` in $`L^q(U \cap H)`.
 
-The set `K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary
-of `U ∩ H`, on which `u` vanishes. Each datum enters with its own Morrey gain, `2 - n/r` and
-`1 - n/q`, and these gains and De Giorgi's exponent `α₀` are the only limits on the Hölder
-exponent. This is the case `b = 0`, `c = 0` of
-`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence`.
+The set $`K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary of
+$`U \cap H`, on which $`u` vanishes. Each datum enters with its own Morrey gain, $`2 - n/r` and
+$`1 - n/q`, and these gains and De Giorgi's exponent $`\alpha_0` are the only limits on the Hölder
+exponent. This is the case $`b = 0`, $`c = 0` of
+{name}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_lowerOrder_add_divergence`.
 -/
 theorem
     exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence
@@ -427,26 +452,29 @@ theorem
       simp only [zero_mul, zero_div, add_zero, mul_one] at h
       exact h
 
-/-- **De Giorgi's theorem with a right-hand side up to a flat boundary.** Let `n ≥ 1` be the
-dimension and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ ∈ (0, 1]`,
-depending only on `ratio`, `n` and the normalization of the additive Haar measure `mu`, with the
-following property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α ≤ 2 - n/r`. There is
-`C > 0`, depending only on these quantities, such that the following holds. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H` and let `U`
-be open with `ρ U ⊆ U`. Let `a` be measurable on `U ∩ H` and uniformly elliptic with constants
-`λ, Λ`, `Λ ≤ ratio · λ`, on the part of `U` in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and let
-`f ∈ L²(U ∩ H) ∩ Lʳ(U ∩ H)`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be
-a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is `a(u, v) = ∫_{U ∩ H} f v` for every `v ∈ H¹₀(U ∩ H)`.
-If the closed `R`-thickening of a set `K` lies in `U`, then the precise representative of the odd
-reflection `w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H`, is Hölder continuous on `K` with
-exponent `α` and constant
+/-- *De Giorgi's theorem with a right-hand side up to a flat boundary.* Let $`n \ge 1` be the
+dimension and fix a bound {lean}`ratio` for the ellipticity ratio. There is an exponent
+$`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the normalization of the additive
+Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, let $`\rho` be the reflection in the hyperplane $`\partial H` and let $`U` be open
+with $`\rho U \subseteq U`. Let $`a` be measurable on $`U \cap H` and uniformly elliptic with
+constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, on the part of
+$`U` in the closed half-space $`\{x \mid c_0 \le \langle x, \nu \rangle\}`, and let
+$`f \in L^2(U \cap H) \cap L^r(U \cap H)`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and let
+its restriction to $`U \cap H` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`, that
+is $`a(u, v) = \int_{U \cap H} f v` for every $`v \in H^1_0(U \cap H)`. If the closed
+$`R`-thickening of a set $`K` lies in $`U`, then the precise representative of the odd reflection
+$`w = u - u \circ \rho`, which agrees with $`u` on $`U \cap H`, is Hölder continuous on $`K` with
+exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖w‖_{L²(U)} + R^(2 - n/r) ‖f‖_{Lʳ(U ∩ H)} / λ)`.
+$`C R^{-\alpha} (R^{-n/2} \|w\|_{L^2(U)} + R^{2 - n/r} \|f\|_{L^r(U \cap H)} / \lambda)`.
 
-The set `K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary
-of `U ∩ H`, on which `u` vanishes. The Hölder exponent is limited only by De Giorgi's exponent
-`α₀` and the Morrey gain `2 - n/r`. This is the case `F = 0` of
-`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`.
+The set $`K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary of
+$`U \cap H`, on which $`u` vanishes. The Hölder exponent is limited only by De Giorgi's exponent
+$`\alpha_0` and the Morrey gain $`2 - n/r`. This is the case $`F = 0` of
+{name}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`.
 -/
 theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp
     [Nonempty ι] (ratio : ℝ) :
@@ -486,26 +514,30 @@ theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_
       (fun v => by rw [hu v]; simp only [Pi.zero_apply, inner_zero_left, integral_zero, sub_zero])
       hR hRK
 
-/-- **De Giorgi's theorem with a right-hand side in divergence form up to a flat boundary.** Let
-`n ≥ 1` be the dimension and fix a bound `ratio` for the ellipticity ratio. There is an exponent
-`α₀ ∈ (0, 1]`, depending only on `ratio`, `n` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `q > 2` with `q > n`, and let `0 < α < α₀` with
-`α ≤ 1 - n/q`. There is `C > 0`, depending only on these quantities, such that the following holds.
-Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H` and let
-`U` be open with `ρ U ⊆ U`. Let `a` be measurable on `U ∩ H` and uniformly elliptic with constants
-`λ, Λ`, `Λ ≤ ratio · λ`, on the part of `U` in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and let
-`F ∈ L²(U ∩ H; ℝⁿ) ∩ L^q(U ∩ H; ℝⁿ)`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to
-`U ∩ H` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`, that is `a(u, v) = -∫_{U ∩ H} ⟪F, ∇v⟫` for
-every `v ∈ H¹₀(U ∩ H)`. If the closed `R`-thickening of a set `K` lies in `U`, then the precise
-representative of the odd reflection `w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H`, is Hölder
-continuous on `K` with exponent `α` and constant
+/-- *De Giorgi's theorem with a right-hand side in divergence form up to a flat boundary.* Let
+$`n \ge 1` be the dimension and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`q > 2` with $`q > n`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, let $`\rho` be the reflection in the hyperplane $`\partial H` and let $`U` be open
+with $`\rho U \subseteq U`. Let $`a` be measurable on $`U \cap H` and uniformly elliptic with
+constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, on the part of
+$`U` in the closed half-space $`\{x \mid c_0 \le \langle x, \nu \rangle\}`, and let
+$`F \in L^2(U \cap H; \mathbb{R}^n) \cap L^q(U \cap H; \mathbb{R}^n)`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`, that is
+$`a(u, v) = -\int_{U \cap H} \langle F, \nabla v \rangle` for every $`v \in H^1_0(U \cap H)`. If the
+closed $`R`-thickening of a set $`K` lies in $`U`, then the precise representative of the odd
+reflection $`w = u - u \circ \rho`, which agrees with $`u` on $`U \cap H`, is Hölder continuous on
+$`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖w‖_{L²(U)} + R^(1 - n/q) ‖F‖_{L^q(U ∩ H)} / λ)`.
+$`C R^{-\alpha} (R^{-n/2} \|w\|_{L^2(U)} + R^{1 - n/q} \|F\|_{L^q(U \cap H)} / \lambda)`.
 
-The set `K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary
-of `U ∩ H`, on which `u` vanishes. The Hölder exponent is limited only by De Giorgi's exponent
-`α₀` and the Morrey gain `1 - n/q`. This is the case `f = 0`, `r = q` of
-`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`.
+The set $`K` may meet the hyperplane, so this is an estimate up to the flat part of the boundary of
+$`U \cap H`, on which $`u` vanishes. The Hölder exponent is limited only by De Giorgi's exponent
+$`\alpha_0` and the Morrey gain $`1 - n/q`. This is the case $`f = 0`, $`r = q` of
+{name}`exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_add_divergence`.
 -/
 theorem exists_holderOnWith_preciseRepresentative_sub_compHyperplaneReflectionL_of_memLp_divergence
     [Nonempty ι] (ratio : ℝ) :

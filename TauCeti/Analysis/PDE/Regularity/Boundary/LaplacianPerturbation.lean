@@ -22,77 +22,90 @@ import TauCeti.Analysis.Sobolev.FiniteMeasure
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Meyers' `W^{1,p}` theory on domains where the Laplacian is `W^{1,q}`-regular
+# Meyers' $`W^{1,p}` theory on domains where the Laplacian is $`W^{1,q}`-regular
 
-Let `Ω ⊆ ℝⁿ` be open of finite measure and let `2 ≤ q`. Suppose that the Laplacian is
-`W^{1,q}`-regular on `Ω` with constant `K` (`TauCeti.PDE.LaplacianW1qRegular`): every `w ∈ H¹₀(Ω)`
-solving `-Δw = -div H` against test functions, with `H ∈ L^q(Ω; ℝⁿ)`, has `‖∇w‖_q ≤ K ‖H‖_q`. On a
-bounded `C¹` domain this holds for every finite `q > 2`
-(`TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`). Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `λ ≤ Λ`, not necessarily symmetric or continuous. This
-file proves Meyers' Theorem 1 in this setting, for exponents near `2` with an explicit range and
-constant: above `2`, an `Lᵖ` estimate for the gradients of the `H¹₀(Ω)`
-solutions of `-div (a ∇v) = -div G`; below `2`, well-posedness of the Dirichlet problem for
-`-div (a ∇u) = div F` in `W^{1,p'}_0(Ω)`.
+Let $`\Omega \subseteq \mathbb{R}^n` be open of finite measure and let $`2 \le q`. Suppose that the
+Laplacian is $`W^{1,q}`-regular on $`\Omega` with constant $`K`
+({forward}`TauCeti.PDE.LaplacianW1qRegular`): every $`w \in H^1_0(\Omega)` solving
+$`-\Delta w = -\operatorname{div}(H)` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^n)`, has $`\|\nabla w\|_q \le K \|H\|_q`. On a bounded $`C^1` domain
+this holds for every finite $`q > 2`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.LaplacianPerturbation.C1GraphBoundary")}`TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`).
+Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants $`\lambda \le \Lambda`,
+not necessarily symmetric or continuous. This file proves Meyers' Theorem 1 in this setting, for
+exponents near $`2` with an explicit range and constant: above $`2`, an $`L^p` estimate for the
+gradients of the $`H^1_0(\Omega)` solutions of
+$`-\operatorname{div}(a \nabla v) = -\operatorname{div}(G)`; below $`2`, well-posedness of the
+Dirichlet problem for $`-\operatorname{div}(a \nabla u) = \operatorname{div}(F)` in
+$`W^{1,p'}_0(\Omega)`.
 
-For `0 < θ < 1` put `1 / p = (1 - θ) / 2 + θ / q`, `κ = (2 K) ^ θ` and `ρ = √(1 - (λ / Λ)²)`, and
-suppose `κ ρ < 1`. Then:
+For $`0 < \theta < 1` put $`1 / p = (1 - \theta) / 2 + \theta / q`, $`\kappa = (2 K)^{\theta}` and
+$`\rho = \sqrt{1 - (\lambda / \Lambda)^2}`, and suppose $`\kappa \rho < 1`. Then:
 
-* **Above `2`.** Every `v ∈ H¹₀(Ω)` with `-div (a ∇v) = -div G` and `G ∈ Lᵖ(Ω)` has
-  `‖∇v‖_p ≤ κ (λ / Λ²) ‖G‖_p / (1 - κ ρ)`
-  (`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`).
-* **Below `2`.** For the Hölder conjugate `p'` of `p`, every weak solution `u ∈ W^{1,p'}_0(Ω)`
-  satisfies the same bound in `L^{p'}`
-  (`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`), and for every
-  `F ∈ L^{p'}(Ω)` there is exactly one such solution
-  (`existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_laplacianW1qRegular`).
-  Here a weak solution is tested against every `v ∈ H¹₀(Ω)` with `∇v ∈ Lᵖ(Ω)`, as in
-  `existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le`.
-* **The usual weak solutions.** If the Laplacian is moreover `W^{1,q}_0`-regular
-  (`TauCeti.PDE.LaplacianW1q0Regular`), so that the `H¹₀(Ω)` solutions above lie in
-  `W^{1,q}_0(Ω)`, then the `v ∈ H¹₀(Ω)` with `∇v ∈ Lᵖ(Ω)` are, up to their gradients, the elements
-  of `W^{1,p}_0(Ω)` (`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular`). So
-  the estimate and well-posedness below `2` hold for the solutions `u ∈ W^{1,p'}_0(Ω)` of
-  `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,p}_0(Ω)`
-  (`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate` and
-  `existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular`). For this,
-  the projection `P` below sends indicator functions to gradients of `W^{1,q}_0(Ω) ⊆ W^{1,p}_0(Ω)`
-  functions, is bounded in `Lᵖ`, and the gradients of `W^{1,p}_0(Ω)` are closed in `Lᵖ(Ω)`
-  (`TauCeti.W1p.isClosed_gradient_w1p0Submodule`), so `P ∇v = ∇v` is such a gradient.
+* *Above $`2`.* Every $`v \in H^1_0(\Omega)` with
+  $`-\operatorname{div}(a \nabla v) = -\operatorname{div}(G)` and $`G \in L^p(\Omega)` has
+  $`\|\nabla v\|_p \le \kappa (\lambda / \Lambda^2) \|G\|_p / (1 - \kappa \rho)`
+  ({forward}`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`).
+* *Below $`2`.* For the Hölder conjugate $`p'` of $`p`, every weak solution
+  $`u \in W^{1,p'}_0(\Omega)` satisfies the same bound in $`L^{p'}`
+  ({forward}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`), and for
+  every $`F \in L^{p'}(\Omega)` there is exactly one such solution
+  ({forward (full := TauCeti.PDE.existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_laplacianW1qRegular)}`existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_laplacianW1qRegular`).
+  Here a weak solution is tested against every $`v \in H^1_0(\Omega)` with
+  $`\nabla v \in L^p(\Omega)`, as in
+  {name (full := TauCeti.PDE.existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le)}`existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le`.
+* *The usual weak solutions.* If the Laplacian is moreover $`W^{1,q}_0`-regular
+  ({forward}`TauCeti.PDE.LaplacianW1q0Regular`), so that the $`H^1_0(\Omega)` solutions above lie in
+  $`W^{1,q}_0(\Omega)`, then the $`v \in H^1_0(\Omega)` with $`\nabla v \in L^p(\Omega)` are, up to
+  their gradients, the elements of $`W^{1,p}_0(\Omega)`
+  ({forward}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular`). So the estimate
+  and well-posedness below $`2` hold for the solutions $`u \in W^{1,p'}_0(\Omega)` of
+  $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,p}_0(\Omega)`
+  ({forward}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate` and
+  {forward (full := TauCeti.PDE.existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular)}`existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular`).
+  For this, the projection $`P` below sends indicator functions to gradients of
+  $`W^{1,q}_0(\Omega) \subseteq W^{1,p}_0(\Omega)` functions, is bounded in $`L^p`, and the
+  gradients of $`W^{1,p}_0(\Omega)` are closed in $`L^p(\Omega)`
+  ({name}`TauCeti.W1p.isClosed_gradient_w1p0Submodule`), so $`P \nabla v = \nabla v` is such a
+  gradient.
 
-As the ellipticity ratio `Λ / λ` grows, `ρ → 1` and the admissible `θ`, hence `p` and `p'`, shrink
-to `2`. Some such degeneration is unavoidable: by Meyers' planar example, the range of exponents in
-Meyers' local estimate shrinks to `2` as the ratio grows
-(`TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_memLp_gradient_ball`).
+As the ellipticity ratio $`\Lambda / \lambda` grows, $`\rho \to 1` and the admissible $`\theta`,
+hence $`p` and $`p'`, shrink to $`2`. Some such degeneration is unavoidable: by Meyers' planar
+example, the range of exponents in Meyers' local estimate shrinks to $`2` as the ratio grows
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Meyers.Exponent")}`TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_memLp_gradient_ball`).
 
 ## The argument
 
-This is Meyers' perturbation argument. Uniform ellipticity makes `ξ ↦ ξ - (λ / Λ²) a ξ` a
-contraction with constant `ρ`
-(`TauCeti.PDE.UniformlyEllipticOn.norm_sub_smul_toEuclideanCLM_apply_le`), so
-`-div (a ∇v) = -div G` is the fixed-point equation
+This is Meyers' perturbation argument. Uniform ellipticity makes
+$`\xi \mapsto \xi - (\lambda / \Lambda^2) a \xi` a contraction with constant $`\rho`
+({name}`TauCeti.PDE.UniformlyEllipticOn.norm_sub_smul_toEuclideanCLM_apply_le`), so
+$`-\operatorname{div}(a \nabla v) = -\operatorname{div}(G)` is the fixed-point equation
 
-`∇v = P (∇v - (λ / Λ²) a ∇v + (λ / Λ²) G)`,
+$`\nabla v = P(\nabla v - (\lambda / \Lambda^2) a \nabla v + (\lambda / \Lambda^2) G)`,
 
-where `P` is the orthogonal projection of `L²(Ω; ℝⁿ)` onto `D^{1,2}_0(Ω)`
-(`TauCeti.d1p0Submodule`), the closure of the gradients of test functions: `P H = ∇w` for the
-solution `w ∈ H¹₀(Ω)` of `-Δw = -div H`
-(`TauCeti.PDE.starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq`). The map on the right
-is a contraction of `L²`, since `‖P‖ ≤ 1`. The projection has norm at most `1` on `L²` and at
-most `K` on `L^q` by hypothesis, so by the Riesz–Thorin theorem for real operators
-(`TauCeti.eLpNorm_apply_le_rpow_mul_two_mul_rpow_mul_eLpNorm`) it has norm at most `κ = (2 K) ^ θ`
-on `Lᵖ`. When `κ ρ < 1`, the ball `‖f‖_p ≤ κ (λ / Λ²) ‖G‖_p / (1 - κ ρ)` is mapped into itself,
-and it is closed in `L²`, since the `Lᵖ` norm is lower semicontinuous on `L²`
-(`TauCeti.lowerSemicontinuous_eLpNorm_Lp`), so it contains the fixed point
-`∇v`. The range below `2` follows by duality from the range above `2` for the adjoint coefficient
-`aᵀ` (`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`).
+where $`P` is the orthogonal projection of $`L^2(\Omega; \mathbb{R}^n)` onto $`D^{1,2}_0(\Omega)`
+({name}`TauCeti.d1p0Submodule`), the closure of the gradients of test functions: $`P H = \nabla w`
+for the solution $`w \in H^1_0(\Omega)` of $`-\Delta w = -\operatorname{div}(H)`
+({name}`TauCeti.PDE.starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq`). The map on the
+right is a contraction of $`L^2`, since $`\|P\| \le 1`. The projection has norm at most $`1` on
+$`L^2` and at most $`K` on $`L^q` by hypothesis, so by the Riesz–Thorin theorem for real operators
+({name}`TauCeti.eLpNorm_apply_le_rpow_mul_two_mul_rpow_mul_eLpNorm`) it has norm at most
+$`\kappa = (2 K)^{\theta}` on $`L^p`. When $`\kappa \rho < 1`, the ball
+$`\|f\|_p \le \kappa (\lambda / \Lambda^2) \|G\|_p / (1 - \kappa \rho)` is mapped into itself, and
+it is closed in $`L^2`, since the $`L^p` norm is lower semicontinuous on $`L^2`
+({name}`TauCeti.lowerSemicontinuous_eLpNorm_Lp`), so it contains the fixed point $`\nabla v`. The
+range below $`2` follows by duality from the range above $`2` for the adjoint coefficient $`a^T`
+({name}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`).
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 1.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 1.
 -/
 
 public section
@@ -111,13 +124,16 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 variable [DecidableEq ι]
 
-/-! ### `W^{1,q}`-regularity of the Laplacian -/
+/-! ### $`W^{1,q}`-regularity of the Laplacian -/
 
 variable (mu Omega) in
-/-- **`W^{1,q}`-regularity of the Laplacian.** The Laplacian is `W^{1,q}`-regular on `Ω` with
-constant `K` if every `w ∈ H¹₀(Ω)` solving `-Δw = -div H` against test functions, with
-`H ∈ L^q(Ω; ℝⁿ)`, has `‖∇w‖_q ≤ K ‖H‖_q`. On a bounded `C¹` domain this holds for every finite
-`q > 2`, with some constant `K` (`TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`). -/
+/-- *$`W^{1,q}`-regularity of the Laplacian.* The Laplacian is $`W^{1,q}`-regular on $`\Omega` with
+constant {lean}`K` if every $`w \in H^1_0(\Omega)` solving $`-\Delta w = -\operatorname{div}(H)`
+against test functions, with $`H \in L^q(\Omega; \mathbb{R}^n)`, has
+$`\|\nabla w\|_q \le K \|H\|_q`. On a bounded $`C^1` domain this holds for every finite $`q > 2`,
+with some constant {lean}`K`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.LaplacianPerturbation.C1GraphBoundary")}`TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`).
+-/
 def LaplacianW1qRegular (q : ℝ≥0∞) (K : ℝ≥0) : Prop :=
   ∀ w : W1p mu Omega 2, w ∈ w1p0Submodule mu Omega 2 →
     ∀ H : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι,
@@ -129,7 +145,7 @@ def LaplacianW1qRegular (q : ℝ≥0∞) (K : ℝ≥0) : Prop :=
 
 variable {q : ℝ≥0∞} {K : ℝ≥0}
 
-/-- The defining property of `TauCeti.PDE.LaplacianW1qRegular`. -/
+/-- The defining property of {name}`TauCeti.PDE.LaplacianW1qRegular`. -/
 theorem laplacianW1qRegular_iff : LaplacianW1qRegular mu Omega q K ↔
     ∀ w : W1p mu Omega 2, w ∈ w1p0Submodule mu Omega 2 →
       ∀ H : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι,
@@ -140,8 +156,9 @@ theorem laplacianW1qRegular_iff : LaplacianW1qRegular mu Omega q K ↔
         eLpNorm (W1p.gradient w) q (mu.restrict Omega) ≤ K * eLpNorm H q (mu.restrict Omega) :=
   Iff.rfl
 
-/-- If the Laplacian is `W^{1,q}`-regular with constant `K`, every `w ∈ H¹₀(Ω)` solving
-`-Δw = -div H` against test functions, with `H ∈ L^q(Ω; ℝⁿ)`, has `‖∇w‖_q ≤ K ‖H‖_q`. -/
+/-- If the Laplacian is $`W^{1,q}`-regular with constant {lean}`K`, every $`w \in H^1_0(\Omega)`
+solving $`-\Delta w = -\operatorname{div}(H)` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^n)`, has $`\|\nabla w\|_q \le K \|H\|_q`. -/
 theorem LaplacianW1qRegular.eLpNorm_gradient_le (hlap : LaplacianW1qRegular mu Omega q K)
     {w : W1p mu Omega 2} (hw : w ∈ w1p0Submodule mu Omega 2)
     {H : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -153,12 +170,14 @@ theorem LaplacianW1qRegular.eLpNorm_gradient_le (hlap : LaplacianW1qRegular mu O
   hlap w hw H hwH hH
 
 variable (mu Omega) in
-/-- **`W^{1,q}_0`-regularity of the Laplacian.** The Laplacian is `W^{1,q}_0`-regular on `Ω` with
-constant `K` if it is `W^{1,q}`-regular with constant `K` (`TauCeti.PDE.LaplacianW1qRegular`) and
-moreover every `w ∈ H¹₀(Ω)` solving `-Δw = -div H` against test functions, with
-`H ∈ L^q(Ω; ℝⁿ)`, has the gradient of an element of `W^{1,q}_0(Ω)`. On a bounded `C¹` domain this
-holds for every finite `q > 2`, with some constant `K`
-(`TauCeti.PDE.exists_laplacianW1q0Regular_of_hasC1GraphBoundary`). -/
+/-- *$`W^{1,q}_0`-regularity of the Laplacian.* The Laplacian is $`W^{1,q}_0`-regular on $`\Omega`
+with constant {lean}`K` if it is $`W^{1,q}`-regular with constant {lean}`K`
+({name}`TauCeti.PDE.LaplacianW1qRegular`) and moreover every $`w \in H^1_0(\Omega)` solving
+$`-\Delta w = -\operatorname{div}(H)` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^n)`, has the gradient of an element of $`W^{1,q}_0(\Omega)`. On a
+bounded $`C^1` domain this holds for every finite $`q > 2`, with some constant {lean}`K`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.LaplacianPerturbation.C1GraphBoundary")}`TauCeti.PDE.exists_laplacianW1q0Regular_of_hasC1GraphBoundary`).
+-/
 def LaplacianW1q0Regular (q : ℝ≥0∞) [Fact (1 ≤ q)] (K : ℝ≥0) : Prop :=
   LaplacianW1qRegular mu Omega q K ∧
     ∀ w : W1p mu Omega 2, w ∈ w1p0Submodule mu Omega 2 →
@@ -170,7 +189,7 @@ def LaplacianW1q0Regular (q : ℝ≥0∞) [Fact (1 ≤ q)] (K : ℝ≥0) : Prop 
         ∃ w' : W1p0 mu Omega q,
           W1p.gradient (w' : W1p mu Omega q) =ᵐ[mu.restrict Omega] W1p.gradient w
 
-/-- The defining property of `TauCeti.PDE.LaplacianW1q0Regular`. -/
+/-- The defining property of {name}`TauCeti.PDE.LaplacianW1q0Regular`. -/
 theorem laplacianW1q0Regular_iff [Fact (1 ≤ q)] : LaplacianW1q0Regular mu Omega q K ↔
     LaplacianW1qRegular mu Omega q K ∧
       ∀ w : W1p mu Omega 2, w ∈ w1p0Submodule mu Omega 2 →
@@ -183,13 +202,14 @@ theorem laplacianW1q0Regular_iff [Fact (1 ≤ q)] : LaplacianW1q0Regular mu Omeg
             W1p.gradient (w' : W1p mu Omega q) =ᵐ[mu.restrict Omega] W1p.gradient w :=
   Iff.rfl
 
-/-- A `W^{1,q}_0`-regular Laplacian is `W^{1,q}`-regular. -/
+/-- A $`W^{1,q}_0`-regular Laplacian is $`W^{1,q}`-regular. -/
 theorem LaplacianW1q0Regular.laplacianW1qRegular [Fact (1 ≤ q)]
     (hlap : LaplacianW1q0Regular mu Omega q K) : LaplacianW1qRegular mu Omega q K :=
   hlap.1
 
-/-- If the Laplacian is `W^{1,q}_0`-regular, every `w ∈ H¹₀(Ω)` solving `-Δw = -div H` against
-test functions, with `H ∈ L^q(Ω; ℝⁿ)`, has the gradient of an element of `W^{1,q}_0(Ω)`. -/
+/-- If the Laplacian is $`W^{1,q}_0`-regular, every $`w \in H^1_0(\Omega)` solving
+$`-\Delta w = -\operatorname{div}(H)` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^n)`, has the gradient of an element of $`W^{1,q}_0(\Omega)`. -/
 theorem LaplacianW1q0Regular.exists_gradient_ae_eq [Fact (1 ≤ q)]
     (hlap : LaplacianW1q0Regular mu Omega q K)
     {w : W1p mu Omega 2} (hw : w ∈ w1p0Submodule mu Omega 2)
@@ -202,12 +222,12 @@ theorem LaplacianW1q0Regular.exists_gradient_ae_eq [Fact (1 ≤ q)]
       W1p.gradient (w' : W1p mu Omega q) =ᵐ[mu.restrict Omega] W1p.gradient w :=
   hlap.2 w hw H hwH hH
 
-/-! ### The gradient projection on `L^q` -/
+/-! ### The gradient projection on $`L^q` -/
 
 section Laplacian
 
-/-- The projection onto gradients sends `f ∈ L²(Ω; ℝⁿ)` to the gradient of the solution
-`v ∈ H¹₀(Ω)` of `-Δv = -div f`. -/
+/-- The projection onto gradients sends $`f \in L^2(\Omega; \mathbb{R}^n)` to the gradient of the
+solution $`v \in H^1_0(\Omega)` of $`-\Delta v = -\operatorname{div}(f)`. -/
 private theorem exists_forall_energyFormH1_eq_and_starProjection_eq [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (f : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega)) :
     ∃ v : W1p0 mu Omega 2, (∀ φ : 𝓓(Omega, ℝ), energyFormH1 (fun _ => (1 : Matrix ι ι ℝ)) 0 0
@@ -226,9 +246,9 @@ private theorem exists_forall_energyFormH1_eq_and_starProjection_eq [Nonempty ι
     exact W1p.setIntegral_inner_gradient_ofTestFunctionₗ _ φ
   exact ⟨v, htest, starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq v.property htest⟩
 
-/-- If the Laplacian is `W^{1,q}`-regular on `Ω` with constant `K`, the projection onto gradients
-is bounded by `K` on `L² ∩ L^q`: it sends `f` to the gradient of the solution `v ∈ H¹₀(Ω)` of
-`-Δv = -div f`. -/
+/-- If the Laplacian is $`W^{1,q}`-regular on $`\Omega` with constant {lean}`K`, the projection onto
+gradients is bounded by {lean}`K` on $`L^2 \cap L^q`: it sends {lean}`f` to the gradient of the
+solution $`v \in H^1_0(\Omega)` of $`-\Delta v = -\operatorname{div}(f)`. -/
 private theorem memLp_starProjection_and_eLpNorm_le_of_laplacianW1qRegular (hfin : mu Omega ≠ ∞)
     (hlap : LaplacianW1qRegular mu Omega q K)
     (f : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega)) (hf : MemLp f q (mu.restrict Omega)) :
@@ -252,9 +272,9 @@ private theorem memLp_starProjection_and_eLpNorm_le_of_laplacianW1qRegular (hfin
   exact (memLp_iff_eLpNorm_of_ne_zero hq0).2
     (hle.trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hf.eLpNorm_lt_top))
 
-/-- **Interpolation.** If the Laplacian is `W^{1,q}`-regular on `Ω` with constant `K`, then for
-`1 / p = (1 - θ) / 2 + θ / q`, `0 < θ < 1`, the projection onto gradients is bounded by
-`(2 K) ^ θ` on `L² ∩ Lᵖ`. -/
+/-- *Interpolation.* If the Laplacian is $`W^{1,q}`-regular on $`\Omega` with constant {lean}`K`,
+then for $`1 / p = (1 - \theta) / 2 + \theta / q`, $`0 < \theta < 1`, the projection onto gradients
+is bounded by $`(2 K)^{\theta}` on $`L^2 \cap L^p`. -/
 private theorem eLpNorm_starProjection_le_of_laplacianW1qRegular (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q)
     (hlap : LaplacianW1qRegular mu Omega q K)
     {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) 1) {p : ℝ≥0∞}
@@ -289,8 +309,9 @@ section Perturbation
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
 omit [mu.IsAddHaarMeasure] in
-/-- The field `ξ ↦ ξ - (λ / Λ²) a ξ` applied to an `Lʳ` field `g` is a.e. strongly measurable and
-has `Lʳ` norm at most `√(1 - (λ / Λ)²) ‖g‖_r`. -/
+/-- The field $`\xi \mapsto \xi - (\lambda / \Lambda^2) a \xi` applied to an $`L^r` field {lean}`g`
+is a.e. strongly measurable and has $`L^r` norm at most $`\sqrt{1 - (\lambda / \Lambda)^2} \|g\|_r`.
+-/
 private theorem aestronglyMeasurable_and_eLpNorm_sub_smul_toEuclideanCLM_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (r : ℝ≥0∞)
@@ -312,7 +333,8 @@ private theorem aestronglyMeasurable_and_eLpNorm_sub_smul_toEuclideanCLM_le
   exact h.norm_sub_smul_toEuclideanCLM_apply_le hx (g x)
 
 omit [mu.IsAddHaarMeasure] in
-/-- The datum `f - (λ / Λ²) a f + (λ / Λ²) G` of the fixed-point equation is an `L²` field. -/
+/-- The datum $`f - (\lambda / \Lambda^2) a f + (\lambda / \Lambda^2) G` of the fixed-point equation
+is an $`L^2` field. -/
 private theorem memLp_sub_smul_add_smul
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -327,8 +349,8 @@ private theorem memLp_sub_smul_add_smul
     hG.const_smul (lam / Lam ^ 2)
   exact ((Lp.memLp f).sub h₁).add h₂
 
-/-- The datum `f - (λ / Λ²) a f + (λ / Λ²) G` of the fixed-point equation, as an element of
-`L²`. -/
+/-- The datum $`f - (\lambda / \Lambda^2) a f + (\lambda / \Lambda^2) G` of the fixed-point
+equation, as an element of $`L^2`. -/
 private def perturbedDatum (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (hG : MemLp G 2 (mu.restrict Omega)) (f : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega)) :
@@ -345,7 +367,8 @@ private theorem coeFn_perturbedDatum
   (memLp_sub_smul_add_smul h ha hG f).coeFn_toLp
 
 omit [mu.IsAddHaarMeasure] in
-/-- The perturbed datum is a contraction of `L²` with constant `√(1 - (λ / Λ)²)`. -/
+/-- The perturbed datum is a contraction of $`L^2` with constant
+$`\sqrt{1 - (\lambda / \Lambda)^2}`. -/
 private theorem norm_perturbedDatum_sub_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -367,8 +390,9 @@ private theorem norm_perturbedDatum_sub_le
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.eLpNorm_ne_top _)) hle
 
 omit [mu.IsAddHaarMeasure] in
-/-- The `Lᵖ` norm of the perturbed datum: `‖f - (λ / Λ²) a f + (λ / Λ²) G‖_p` is at most
-`√(1 - (λ / Λ)²) ‖f‖_p + (λ / Λ²) ‖G‖_p`. -/
+/-- The $`L^p` norm of the perturbed datum:
+$`\|f - (\lambda / \Lambda^2) a f + (\lambda / \Lambda^2) G\|_p` is at most
+$`\sqrt{1 - (\lambda / \Lambda)^2} \|f\|_p + (\lambda / \Lambda^2) \|G\|_p`. -/
 private theorem eLpNorm_perturbedDatum_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -384,9 +408,12 @@ private theorem eLpNorm_perturbedDatum_le
   rw [← Pi.smul_def, eLpNorm_const_smul, Real.eNorm_eq_ofReal_abs,
     abs_of_nonneg (by have := h.pos; positivity)]
 
-/-- **The fixed-point equation.** A solution `v ∈ H¹₀(Ω)` of `-div (a ∇v) = -div G` satisfies
-`∇v = P (∇v - (λ / Λ²) a ∇v + (λ / Λ²) G)`, where `P` is the projection onto gradients: it solves
-`-Δv = -div (∇v - (λ / Λ²) a ∇v + (λ / Λ²) G)`. -/
+/-- *The fixed-point equation.* A solution $`v \in H^1_0(\Omega)` of
+$`-\operatorname{div}(a \nabla v) = -\operatorname{div}(G)` satisfies
+$`\nabla v = P(\nabla v - (\lambda / \Lambda^2) a \nabla v + (\lambda / \Lambda^2) G)`, where $`P`
+is the projection onto gradients: it solves
+$`-\Delta v = -\operatorname{div}(\nabla v - (\lambda / \Lambda^2) a \nabla v + (\lambda / \Lambda^2) G)`.
+-/
 private theorem starProjection_perturbedDatum_gradient
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -426,9 +453,11 @@ private theorem starProjection_perturbedDatum_gradient
 
 variable {q : ℝ≥0∞} {K : ℝ≥0}
 
-/-- **The invariant `Lᵖ` ball.** With `κ = (2 K) ^ θ` the bound of the projection onto gradients on
-`Lᵖ` and `ρ = √(1 - (λ / Λ)²)`, if `κ ρ < 1` then `f ↦ P (f - (λ / Λ²) a f + (λ / Λ²) G)` maps the
-ball `‖f‖_p ≤ R`, `R = κ (λ / Λ²) ‖G‖_p / (1 - κ ρ)`, of `L²` into itself. -/
+/-- *The invariant $`L^p` ball.* With $`\kappa = (2 K)^{\theta}` the bound of the projection onto
+gradients on $`L^p` and $`\rho = \sqrt{1 - (\lambda / \Lambda)^2}`, if $`\kappa \rho < 1` then
+$`f \mapsto P(f - (\lambda / \Lambda^2) a f + (\lambda / \Lambda^2) G)` maps the ball
+$`\|f\|_p \le R`, $`R = \kappa (\lambda / \Lambda^2) \|G\|_p / (1 - \kappa \rho)`, of $`L^2` into
+itself. -/
 private theorem eLpNorm_starProjection_perturbedDatum_le (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q)
     (hlap : LaplacianW1qRegular mu Omega q K)
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -480,22 +509,23 @@ section Meyers
 
 variable {q : ℝ≥0∞} {K : ℝ≥0} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- **Meyers' estimate above `2` on a domain where the Laplacian is `W^{1,q}`-regular.** Let `Ω`
-have finite measure and let `2 ≤ q`. Suppose the Laplacian is `W^{1,q}`-regular on `Ω` with
-constant `K` (`TauCeti.PDE.LaplacianW1qRegular`): every `w ∈ H¹₀(Ω)` with `-Δw = -div H` against
-test functions, `H ∈ L^q(Ω)`, has `‖∇w‖_q ≤ K ‖H‖_q`. Let `a` be measurable and uniformly elliptic
-on `Ω` with constants `λ ≤ Λ`, not necessarily symmetric, and let `1 / p = (1 - θ) / 2 + θ / q`
-with `0 < θ < 1` small enough that
+/-- *Meyers' estimate above $`2` on a domain where the Laplacian is $`W^{1,q}`-regular.* Let
+$`\Omega` have finite measure and let $`2 \le q`. Suppose the Laplacian is $`W^{1,q}`-regular on
+$`\Omega` with constant {lean}`K` ({name}`TauCeti.PDE.LaplacianW1qRegular`): every
+$`w \in H^1_0(\Omega)` with $`-\Delta w = -\operatorname{div}(H)` against test functions,
+$`H \in L^q(\Omega)`, has $`\|\nabla w\|_q \le K \|H\|_q`. Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda \le \Lambda`, not necessarily symmetric, and let
+$`1 / p = (1 - \theta) / 2 + \theta / q` with $`0 < \theta < 1` small enough that
 
-`κ ρ < 1`, where `κ = (2 K) ^ θ` and `ρ = √(1 - (λ / Λ)²)`.
+$`\kappa \rho < 1`, where $`\kappa = (2 K)^{\theta}` and $`\rho = \sqrt{1 - (\lambda / \Lambda)^2}`.
 
-Then every `v ∈ H¹₀(Ω)` with `-div (a ∇v) = -div G` against test functions and `G ∈ Lᵖ(Ω)` has
-`∇v ∈ Lᵖ(Ω)` and
+Then every $`v \in H^1_0(\Omega)` with $`-\operatorname{div}(a \nabla v) = -\operatorname{div}(G)`
+against test functions and $`G \in L^p(\Omega)` has $`\nabla v \in L^p(\Omega)` and
 
-`‖∇v‖_p ≤ κ (λ / Λ²) ‖G‖_p / (1 - κ ρ)`.
+$`\|\nabla v\|_p \le \kappa (\lambda / \Lambda^2) \|G\|_p / (1 - \kappa \rho)`.
 
-The admissible exponents `p > 2` shrink to `2` as the ellipticity ratio `Λ / λ` grows, since then
-`ρ → 1`. This is the range above `2` of Meyers' Theorem 1. -/
+The admissible exponents $`p > 2` shrink to $`2` as the ellipticity ratio $`\Lambda / \lambda`
+grows, since then $`\rho \to 1`. This is the range above $`2` of Meyers' Theorem 1. -/
 theorem memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular (hfin : mu Omega ≠ ∞)
     (hq : 2 ≤ q) (hlap : LaplacianW1qRegular mu Omega q K)
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -545,17 +575,20 @@ theorem memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular (hfin : mu
   exact ⟨(memLp_iff_eLpNorm_of_ne_zero (zero_lt_two.trans_le hp2).ne').2
     (hle.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hG.eLpNorm_lt_top)), hle⟩
 
-/-- **Meyers' estimate below `2` on a domain where the Laplacian is `W^{1,q}`-regular.** In the
-setting of `TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`, let `p'`
-be the Hölder conjugate of `p`, so `q' ≤ p' ≤ 2`. Every `u ∈ W^{1,p'}_0(Ω)` with
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ Lᵖ(Ω)` satisfies
+/-- *Meyers' estimate below $`2` on a domain where the Laplacian is $`W^{1,q}`-regular.* In the
+setting of {name}`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`, let
+{lean}`p'` be the Hölder conjugate of {lean}`p`, so $`q' \le p' \le 2`. Every
+$`u \in W^{1,p'}_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^p(\Omega)` satisfies
 
-`‖∇u‖_{p'} ≤ κ (λ / Λ²) ‖F‖_{p'} / (1 - κ ρ)`,
+$`\|\nabla u\|_{p'} \le \kappa (\lambda / \Lambda^2) \|F\|_{p'} / (1 - \kappa \rho)`,
 
-with `κ = (2 K) ^ θ` and `ρ = √(1 - (λ / Λ)²)`. The test functions include `C_c^∞(Ω)`, and every
-`u ∈ H¹₀(Ω)` solving the equation against all of `H¹₀(Ω)` is such a solution
-(`TauCeti.W1p0.ofExponentLEL`). This is the range below `2` of Meyers' Theorem 1: by duality, it is
-the estimate above `2` for the adjoint coefficient `aᵀ`. -/
+with $`\kappa = (2 K)^{\theta}` and $`\rho = \sqrt{1 - (\lambda / \Lambda)^2}`. The test functions
+include $`C_c^{\infty}(\Omega)`, and every $`u \in H^1_0(\Omega)` solving the equation against all
+of $`H^1_0(\Omega)` is such a solution ({name}`TauCeti.W1p0.ofExponentLEL`). This is the range below
+$`2` of Meyers' Theorem 1: by duality, it is the estimate above $`2` for the adjoint coefficient
+$`a^T`. -/
 theorem eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q)
     (hlap : LaplacianW1qRegular mu Omega q K)
@@ -592,13 +625,15 @@ theorem eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate [Nonempty 
     v.property htest hgp.neg
   rwa [eLpNorm_neg] at hadj
 
-/-- **Meyers' well-posedness below `2` on a domain where the Laplacian is `W^{1,q}`-regular.** In
-the setting of `TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`, let
-`p'` be the Hölder conjugate of `p`. For every `F ∈ L^{p'}(Ω; ℝⁿ)`, which need not be square
-integrable, the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly one
-solution `u ∈ W^{1,p'}_0(Ω)` in the sense that `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)` with `∇v ∈ Lᵖ(Ω)`; it obeys the estimate of
-`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`. -/
+/-- *Meyers' well-posedness below $`2` on a domain where the Laplacian is $`W^{1,q}`-regular.* In
+the setting of {name}`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`,
+let {lean}`p'` be the Hölder conjugate of {lean}`p`. For every
+$`F \in L^{p'}(\Omega; \mathbb{R}^n)`, which need not be square integrable, the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p'}_0(\Omega)` in the sense that
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^p(\Omega)`; it obeys the estimate of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`. -/
 theorem existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_laplacianW1qRegular
     [Nonempty ι] (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q)
     (hlap : LaplacianW1qRegular mu Omega q K)
@@ -623,14 +658,14 @@ theorem existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_lapl
 
 end Meyers
 
-/-! ### The `W^{1,p}_0(Ω)` test class -/
+/-! ### The $`W^{1,p}_0(\Omega)` test class -/
 
 section TestClass
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)] {K : ℝ≥0}
 
-/-- If the Laplacian is `W^{1,q}_0`-regular on `Ω`, the projection onto gradients sends every
-`f ∈ L² ∩ L^q` to the gradient of an element of `W^{1,q}_0(Ω)`. -/
+/-- If the Laplacian is $`W^{1,q}_0`-regular on $`\Omega`, the projection onto gradients sends every
+$`f \in L^2 \cap L^q` to the gradient of an element of $`W^{1,q}_0(\Omega)`. -/
 private theorem exists_gradient_ae_eq_starProjection_of_memLp [Nonempty ι] (hfin : mu Omega ≠ ∞)
     (hlap : LaplacianW1q0Regular mu Omega q K)
     (f : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega)) (hf : MemLp f q (mu.restrict Omega)) :
@@ -640,11 +675,12 @@ private theorem exists_gradient_ae_eq_starProjection_of_memLp [Nonempty ι] (hfi
   rw [hPv]
   exact hlap.exists_gradient_ae_eq v.property htest hf
 
-/-- If the Laplacian is `W^{1,q}_0`-regular on `Ω` and `1 / p = (1 - θ) / 2 + θ / q`, the
-projection onto gradients sends every `f ∈ L² ∩ Lᵖ` to the gradient of an element of
-`W^{1,p}_0(Ω)`. This holds for indicator functions, which lie in `L^q`, and passes to `Lᵖ` limits:
-the projection is bounded in `Lᵖ` by interpolation, and the gradients of `W^{1,p}_0(Ω)` are closed
-in `Lᵖ(Ω)` by the Poincaré inequality (`TauCeti.W1p.isClosed_gradient_w1p0Submodule`). -/
+/-- If the Laplacian is $`W^{1,q}_0`-regular on $`\Omega` and
+$`1 / p = (1 - \theta) / 2 + \theta / q`, the projection onto gradients sends every
+$`f \in L^2 \cap L^p` to the gradient of an element of $`W^{1,p}_0(\Omega)`. This holds for
+indicator functions, which lie in $`L^q`, and passes to $`L^p` limits: the projection is bounded in
+$`L^p` by interpolation, and the gradients of $`W^{1,p}_0(\Omega)` are closed in $`L^p(\Omega)` by
+the Poincaré inequality ({name}`TauCeti.W1p.isClosed_gradient_w1p0Submodule`). -/
 private theorem exists_gradient_ae_eq_starProjection_of_laplacianW1q0Regular [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q) (hlap : LaplacianW1q0Regular mu Omega q K)
     {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) 1) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -687,18 +723,21 @@ private theorem exists_gradient_ae_eq_starProjection_of_laplacianW1q0Regular [No
   rw [h₀, ← hwS] at hSf
   exact hSf
 
-/-- **The `W^{1,p}_0(Ω)` test class on a domain where the Laplacian is `W^{1,q}_0`-regular.** Let
-`Ω` have finite measure, let `2 ≤ q`, and suppose the Laplacian is `W^{1,q}_0`-regular on `Ω`
-(`TauCeti.PDE.LaplacianW1q0Regular`). Let `0 < θ < 1` and `1 / p = (1 - θ) / 2 + θ / q`. A
-function `u ∈ W^{1,r}(Ω)` satisfies `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,p}_0(Ω)` exactly
-when it satisfies `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ Lᵖ(Ω)`, the
-test class of `TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`.
+/-- *The $`W^{1,p}_0(\Omega)` test class on a domain where the Laplacian is $`W^{1,q}_0`-regular.*
+Let $`\Omega` have finite measure, let $`2 \le q`, and suppose the Laplacian is $`W^{1,q}_0`-regular
+on $`\Omega` ({name}`TauCeti.PDE.LaplacianW1q0Regular`). Let $`0 < \theta < 1` and
+$`1 / p = (1 - \theta) / 2 + \theta / q`. A function $`u \in W^{1,r}(\Omega)` satisfies
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,p}_0(\Omega)` exactly
+when it satisfies
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^p(\Omega)`, the test class of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`.
 
-The `W^{1,q}_0` membership, not only the bound of `TauCeti.PDE.LaplacianW1qRegular`, is needed
-here. On the punctured disc `B(0, 1) \ {0}` of `ℝ²`, `H¹₀(Ω)` is `H¹₀` of the disc, so the bound
-holds; but a smooth function compactly supported in `B(0, 1)` with value `1` at `0` lies in
-`H¹₀(Ω)` with `∇v ∈ Lᵖ` for every `p`, and not in `W^{1,p}_0(Ω)` for `p > 2`, so the two test
-classes differ. -/
+The $`W^{1,q}_0` membership, not only the bound of {name}`TauCeti.PDE.LaplacianW1qRegular`, is
+needed here. On the punctured disc $`B(0, 1) \setminus \{0\}` of $`\mathbb{R}^2`, $`H^1_0(\Omega)`
+is $`H^1_0` of the disc, so the bound holds; but a smooth function compactly supported in $`B(0, 1)`
+with value $`1` at $`0` lies in $`H^1_0(\Omega)` with $`\nabla v \in L^p` for every {lean}`p`, and
+not in $`W^{1,p}_0(\Omega)` for $`p > 2`, so the two test classes differ. -/
 theorem forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q) (hlap : LaplacianW1q0Regular mu Omega q K)
     {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) 1) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -722,14 +761,15 @@ theorem forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular [Nonempty ι]
 
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- **Meyers' estimate below `2` for the usual weak solutions.** In the setting of
-`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`, suppose moreover that
-the Laplacian is `W^{1,q}_0`-regular on `Ω` (`TauCeti.PDE.LaplacianW1q0Regular`). Then every
-`u ∈ W^{1,p'}_0(Ω)` with `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,p}_0(Ω)` satisfies
+/-- *Meyers' estimate below $`2` for the usual weak solutions.* In the setting of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1qRegular_of_holderConjugate`, suppose moreover
+that the Laplacian is $`W^{1,q}_0`-regular on $`\Omega` ({name}`TauCeti.PDE.LaplacianW1q0Regular`).
+Then every $`u \in W^{1,p'}_0(\Omega)` with $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle`
+for every $`v \in W^{1,p}_0(\Omega)` satisfies
 
-`‖∇u‖_{p'} ≤ κ (λ / Λ²) ‖F‖_{p'} / (1 - κ ρ)`,
+$`\|\nabla u\|_{p'} \le \kappa (\lambda / \Lambda^2) \|F\|_{p'} / (1 - \kappa \rho)`,
 
-with `κ = (2 K) ^ θ` and `ρ = √(1 - (λ / Λ)²)`. -/
+with $`\kappa = (2 K)^{\theta}` and $`\rho = \sqrt{1 - (\lambda / \Lambda)^2}`. -/
 theorem eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q) (hlap : LaplacianW1q0Regular mu Omega q K)
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -747,12 +787,14 @@ theorem eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate [Nonempty
     ha hθ hp hsmall ((forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular hfin hq hlap hθ hp
       a F _).1 hu)
 
-/-- **Meyers' Theorem 1 below `2` for the usual weak solutions.** In the setting of
-`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate`, for every
-`F ∈ L^{p'}(Ω; ℝⁿ)`, which need not be square integrable, the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly one solution `u ∈ W^{1,p'}_0(Ω)` in the
-usual weak sense: `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,p}_0(Ω)`. Its gradient obeys the
-estimate of `TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate`. -/
+/-- *Meyers' Theorem 1 below $`2` for the usual weak solutions.* In the setting of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate`, for every
+$`F \in L^{p'}(\Omega; \mathbb{R}^n)`, which need not be square integrable, the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p'}_0(\Omega)` in the usual weak sense:
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,p}_0(\Omega)`. Its
+gradient obeys the estimate of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_laplacianW1q0Regular_of_holderConjugate`. -/
 theorem existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular [Nonempty ι]
     (hfin : mu Omega ≠ ∞) (hq : 2 ≤ q) (hlap : LaplacianW1q0Regular mu Omega q K)
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

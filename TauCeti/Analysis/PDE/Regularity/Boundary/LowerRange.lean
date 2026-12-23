@@ -16,100 +16,109 @@ import TauCeti.Analysis.Sobolev.TestFunctionLp.Basic
 import TauCeti.Analysis.Sobolev.W1p.Hardy
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Well-posedness of the `W^{1,p}` Dirichlet problem below the exponent `2`
+# Well-posedness of the $`W^{1,p}` Dirichlet problem below the exponent $`2`
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`): near
-each frontier point, `Ω` is the region above the graph of a `C¹` function with bounded derivative.
-Let `a` be measurable on `Ω`, uniformly elliptic with constants `λ, Λ` on `closure Ω`, not
-necessarily symmetric, and continuous within `Ω` at every point of `closure Ω`. Let `1 < p ≤ 2`, and
-let `q ≥ 2` be the conjugate exponent. This file proves the `W^{1,p}` estimate, existence and
-uniqueness for the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`): near each frontier point, $`\Omega` is the region above the graph
+of a $`C^1` function with bounded derivative. Let $`a` be measurable on $`\Omega`, uniformly
+elliptic with constants $`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)`, not necessarily
+symmetric, and continuous within $`\Omega` at every point of $`\operatorname{closure}(\Omega)`. Let
+$`1 < p \le 2`, and let $`q \ge 2` be the conjugate exponent. This file proves the $`W^{1,p}`
+estimate, existence and uniqueness for the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-with `F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need not be square integrable.
+with $`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable.
 
-* **The estimate.** There is a constant `C` such that every `u ∈ W^{1,p}_0(Ω)` with
-  `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
-  `‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`
-  (`TauCeti.PDE.exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le_two`).
-  These test functions include `C_c^∞(Ω)`, and every solution `u ∈ H¹₀(Ω)` of the problem with
-  `F ∈ L²(Ω)`, tested against all of `H¹₀(Ω)`, is such a solution (`TauCeti.W1p0.ofExponentLEL`).
-  The right-hand side involves only `‖F‖_{Lᵖ}`, a weaker norm than `‖F‖_{L²}`.
-* **Existence.** For every `F ∈ Lᵖ(Ω; ℝ^{n+1})` there is `u ∈ W^{1,p}_0(Ω)` with
-  `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` and `‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`
-  (`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le_of_contDiff_graph`, in
-  the `TauCeti.PDE` namespace).
-* **The two solution classes agree.** On a bounded open set whose complement has density at
-  least `θ > 0` at its points up to a scale `r₀ > 0`, such as a bounded Lipschitz domain, every
-  `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` is an element of `W^{1,q}_0(Ω)`, and conversely, so the two
-  weak formulations above are the same
-  (`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`,
-  `TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_isLipschitzDomain`). Hence
-  every solution in the second class obeys the estimate
-  (`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph`, in the
-  `TauCeti.PDE` namespace).
-* **Well-posedness.** Two solutions in the second class with the same datum `F` are equal
-  (`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_contDiff_graph`): their
-  difference solves the problem with datum `0`, so its gradient vanishes by the estimate, and an
-  element of `W^{1,p}_0(Ω)` with vanishing gradient is zero. So for every `F ∈ Lᵖ(Ω; ℝ^{n+1})` the
-  problem has exactly one solution in the second class
-  (`existsUnique_forall_energyFormIntegral_eq_divergence_of_contDiff_graph`, in the
-  `TauCeti.PDE` namespace).
+* *The estimate.* There is a constant $`C` such that every $`u \in W^{1,p}_0(\Omega)` with
+  $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+  every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
+  $`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le_two`).
+  These test functions include $`C_c^{\infty}(\Omega)`, and every solution $`u \in H^1_0(\Omega)` of
+  the problem with $`F \in L^2(\Omega)`, tested against all of $`H^1_0(\Omega)`, is such a solution
+  ({name}`TauCeti.W1p0.ofExponentLEL`). The right-hand side involves only $`\|F\|_{L^p}`, a weaker
+  norm than $`\|F\|_{L^2}`.
+* *Existence.* For every $`F \in L^p(\Omega; \mathbb{R}^{n+1})` there is $`u \in W^{1,p}_0(\Omega)`
+  with $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`
+  and $`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`
+  ({forward (full := TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le_of_contDiff_graph)}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le_of_contDiff_graph`,
+  in the TauCeti.PDE namespace).
+* *The two solution classes agree.* On a bounded open set whose complement has density at least
+  $`\theta > 0` at its points up to a scale $`r_0 > 0`, such as a bounded Lipschitz domain, every
+  $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` is an element of $`W^{1,q}_0(\Omega)`, and
+  conversely, so the two weak formulations above are the same
+  ({forward}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`,
+  {forward}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_isLipschitzDomain`). Hence every
+  solution in the second class obeys the estimate
+  ({forward (full := TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph)}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph`,
+  in the TauCeti.PDE namespace).
+* *Well-posedness.* Two solutions in the second class with the same datum $`F` are equal
+  ({forward}`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_contDiff_graph`): their
+  difference solves the problem with datum $`0`, so its gradient vanishes by the estimate, and an
+  element of $`W^{1,p}_0(\Omega)` with vanishing gradient is zero. So for every
+  $`F \in L^p(\Omega; \mathbb{R}^{n+1})` the problem has exactly one solution in the second class
+  ({forward (full := TauCeti.PDE.existsUnique_forall_energyFormIntegral_eq_divergence_of_contDiff_graph)}`existsUnique_forall_energyFormIntegral_eq_divergence_of_contDiff_graph`,
+  in the TauCeti.PDE namespace).
 
-Together with global `W^{1,p}` regularity for `2 < p < ∞`
-(`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_continuousWithinAt_of_contDiff_graph`), this
-gives the gradient estimate for the Dirichlet problem on a bounded `C¹` domain at every exponent
-`1 < p < ∞`. Unlike Meyers' estimate below `2` on general domains
-(`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`), which holds only for exponents
-close to `2`, the range here is the whole interval `1 < p ≤ 2`, at the price of a `C¹` boundary and
-coefficients continuous up to the boundary.
+Together with global $`W^{1,p}` regularity for $`2 < p < \infty`
+({name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_continuousWithinAt_of_contDiff_graph`),
+this gives the gradient estimate for the Dirichlet problem on a bounded $`C^1` domain at every
+exponent $`1 < p < \infty`. Unlike Meyers' estimate below $`2` on general domains
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`), which holds only for
+exponents close to $`2`, the range here is the whole interval $`1 < p \le 2`, at the price of a
+$`C^1` boundary and coefficients continuous up to the boundary.
 
 For coefficients that are only measurable, the same conclusions hold in Meyers' range
-`(2+ε)/(1+ε) ≤ p < 2`, for the exponent `ε > 0` of Meyers' estimate, and for the usual weak
-solutions, on every bounded open set whose complement has density at least `θ > 0` at its points up
-to a scale `r₀ > 0`, the setting of Meyers' estimates: no further regularity of the boundary is
-needed. A solution `u ∈ W^{1,p}(Ω)` tested against `C_c^∞(Ω)` is tested against all of
-`W^{1,q}_0(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction`), so on such
-a set the usual weak solutions are the solutions of both classes above. Meyers' estimate below `2`
-therefore holds for every weak solution
-(`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`), and for
-every `F ∈ Lᵖ(Ω; ℝⁿ)` the problem has exactly one weak solution in `W^{1,p}_0(Ω)`
-(`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`, in the
-`TauCeti.PDE` namespace).
+$`(2+\varepsilon)/(1+\varepsilon) \le p < 2`, for the exponent $`\varepsilon > 0` of Meyers'
+estimate, and for the usual weak solutions, on every bounded open set whose complement has density
+at least $`\theta > 0` at its points up to a scale $`r_0 > 0`, the setting of Meyers' estimates: no
+further regularity of the boundary is needed. A solution $`u \in W^{1,p}(\Omega)` tested against
+$`C_c^{\infty}(\Omega)` is tested against all of $`W^{1,q}_0(\Omega)`
+({name}`TauCeti.PDE.UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction`), so
+on such a set the usual weak solutions are the solutions of both classes above. Meyers' estimate
+below $`2` therefore holds for every weak solution
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`),
+and for every $`F \in L^p(\Omega; \mathbb{R}^n)` the problem has exactly one weak solution in
+$`W^{1,p}_0(\Omega)`
+({forward (full := TauCeti.PDE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence)}`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`,
+in the TauCeti.PDE namespace).
 
 ## The argument
 
-The estimate is the dual of the regularity statement above `2`, applied to the adjoint problem.
-For a bounded field `g` vanishing off a set of finite measure, let `v ∈ H¹₀(Ω)` solve
-`-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ`. Its coefficient `aᵀ` satisfies the same hypotheses as `a`, so for `q > 2` the
-regularity statement gives `∇v ∈ L^q(Ω)` with `‖∇v‖_{L^q} ≤ C ‖g‖_{L^q}`; for `q = 2` this is the
-energy estimate. So `v` is an admissible test function for `u`, and the equation of `v` holds
-against `u`, which gives `∫_Ω ⟪∇u, g⟫ = ∫_Ω ⟪F, ∇v⟫`. Hölder's inequality bounds this by
-`C ‖F‖_{Lᵖ} ‖g‖_{L^q}`, and such fields `g` norm `Lᵖ`. This duality argument is
-`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`, shared with Meyers'
-estimate below `2` on general domains. On any domain of finite measure, it turns regularity of the
-adjoint problem above `2` into the estimate below `2`
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose`), and the
-estimate gives uniqueness
-(`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`); these serve
-every class of coefficients whose adjoint problem is regular, such as those of vanishing mean
+The estimate is the dual of the regularity statement above $`2`, applied to the adjoint problem. For
+a bounded field $`g` vanishing off a set of finite measure, let $`v \in H^1_0(\Omega)` solve
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i`. Its coefficient $`a^T` satisfies the same
+hypotheses as $`a`, so for $`q > 2` the regularity statement gives $`\nabla v \in L^q(\Omega)` with
+$`\|\nabla v\|_{L^q} \le C \|g\|_{L^q}`; for $`q = 2` this is the energy estimate. So $`v` is an
+admissible test function for $`u`, and the equation of $`v` holds against $`u`, which gives
+$`\int_\Omega \langle \nabla u, g \rangle = \int_\Omega \langle F, \nabla v \rangle`. Hölder's
+inequality bounds this by $`C \|F\|_{L^p} \|g\|_{L^q}`, and such fields $`g` norm $`L^p`. This
+duality argument is {name}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`,
+shared with Meyers' estimate below $`2` on general domains. On any domain of finite measure, it
+turns regularity of the adjoint problem above $`2` into the estimate below $`2`
+({name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose`), and
+the estimate gives uniqueness
+({name}`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`); these
+serve every class of coefficients whose adjoint problem is regular, such as those of vanishing mean
 oscillation
-(`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.LowerRange`).
+({module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.LowerRange`).
 
 Existence follows by density
-(`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le`): the estimate
-applies to the `H¹₀(Ω)` solutions for square integrable data, and these converge in `W^{1,p}_0(Ω)`
-when the data converge in `Lᵖ(Ω)`.
+({name}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le`): the
+estimate applies to the $`H^1_0(\Omega)` solutions for square integrable data, and these converge in
+$`W^{1,p}_0(\Omega)` when the data converge in $`L^p(\Omega)`.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 1 (the
-  duality argument below `2`).
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 1 (the
+  duality argument below $`2`).
 -/
 
 public section
@@ -125,19 +134,22 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The global `W^{1,p}` estimate on a bounded `C¹` domain for `1 < p ≤ 2`.** Let `1 < p ≤ 2`
-with conjugate exponent `q`, and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph boundary
-(`Set.HasC1GraphBoundary`). Let `a` be measurable on `Ω`, uniformly elliptic with constants `λ, Λ`
-on `closure Ω`, not necessarily symmetric, and continuous within `Ω` at every point of
-`closure Ω`. There is a constant `C` such that every `u ∈ W^{1,p}_0(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`
-with `∇v ∈ L^q(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on a bounded $`C^1` domain for $`1 < p \le 2`.* Let
+$`1 < p \le 2` with conjugate exponent {lean}`q`, and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded open set with $`C^1` graph boundary ({name}`Set.HasC1GraphBoundary`). Let {lean}`a` be
+measurable on {lean}`Ω`, uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)`, not necessarily symmetric, and continuous within {lean}`Ω` at
+every point of $`\operatorname{closure}(\Omega)`. There is a constant $`C` such that every
+$`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense
+that $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle`
+for every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`.
 
-The constant depends on `Ω`, its boundary charts, `p`, `λ`, `Λ` and `a`, but not on `u` or `F`.
-The test functions include `C_c^∞(Ω)`, and every `u ∈ H¹₀(Ω)` solving the equation against all of
-`H¹₀(Ω)` is such a solution (`TauCeti.W1p0.ofExponentLEL`). -/
+The constant depends on {lean}`Ω`, its boundary charts, {lean}`p`, $`\lambda`, $`\Lambda` and
+{lean}`a`, but not on $`u` or $`F`. The test functions include $`C_c^{\infty}(\Omega)`, and every
+$`u \in H^1_0(\Omega)` solving the equation against all of $`H^1_0(\Omega)` is such a solution
+({name}`TauCeti.W1p0.ofExponentLEL`). -/
 theorem exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le_two
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2) {Ω : Opens E}
     (hΩ : Bornology.IsBounded (Ω : Set E)) (hbdry : (Ω : Set E).HasC1GraphBoundary)
@@ -160,16 +172,18 @@ theorem exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le
         (fun x hx => continuous_id.matrix_transpose.continuousAt.comp_continuousWithinAt
           (hcont x hx)) hell.transpose
 
-/-- **The Dirichlet problem on a bounded `C¹` domain with `Lᵖ` divergence data, `1 < p ≤ 2`.** Let
-`1 < p ≤ 2` with conjugate exponent `q`, and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹`
-graph boundary (`Set.HasC1GraphBoundary`). Let `a` be measurable on `Ω`, uniformly elliptic with
-constants `λ, Λ` on `closure Ω`, not necessarily symmetric, and continuous within `Ω` at every
-point of `closure Ω`. There is a constant `C` such that for every `F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need
-not be square integrable, the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has a
-solution `u ∈ W^{1,p}_0(Ω)` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ W^{1,q}_0(Ω)`, with
+/-- *The Dirichlet problem on a bounded $`C^1` domain with $`L^p` divergence data, $`1 < p \le 2`.*
+Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let $`\Omega \subseteq \mathbb{R}^{n+1}`
+be a bounded open set with $`C^1` graph boundary ({name}`Set.HasC1GraphBoundary`). Let {lean}`a` be
+measurable on {lean}`Ω`, uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)`, not necessarily symmetric, and continuous within {lean}`Ω` at
+every point of $`\operatorname{closure}(\Omega)`. There is a constant $`C` such that for every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in {lean}`Ω`, $`u = 0` on $`\partial\Omega`,
+has a solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`. -/
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`. -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le_of_contDiff_graph
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E)) (hbdry : (Ω : Set E).HasC1GraphBoundary)
@@ -188,21 +202,24 @@ theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le_o
   exact ⟨C, fun F hF => exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le hp2
     hΩ.measure_lt_top.ne (hell.mono_set subset_closure) ha ENNReal.coe_ne_top hC hF⟩
 
-/-! ### The `W^{1,q}_0` test class -/
+/-! ### The $`W^{1,q}_0` test class -/
 
 section TestClass
 
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
 
-/-- **The `W^{1,q}_0(Ω)` test class under an exterior measure density condition.** Let `Ω` be a
-bounded open subset of `ℝⁿ`, `n ≥ 1`, with an additive Haar measure, whose complement has density at
-least `θ > 0` at its points up to a scale `r₀ > 0`, and let `2 ≤ q < ∞`. A function
-`u ∈ W^{1,p}(Ω)` satisfies `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` exactly when it
-satisfies `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)`: the two
-classes of test functions are the same
-(`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). Below the
-exponent `2`, the first is the weak formulation in which solutions are constructed by density, the
-second the one in which the duality argument estimates them. -/
+/-- *The $`W^{1,q}_0(\Omega)` test class under an exterior measure density condition.* Let {lean}`Ω`
+be a bounded open subset of $`\mathbb{R}^n`, $`n \ge 1`, with an additive Haar measure, whose
+complement has density at least $`\theta > 0` at its points up to a scale $`r_0 > 0`, and let
+$`2 \le q < \infty`. A function $`u \in W^{1,p}(\Omega)` satisfies
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)` exactly
+when it satisfies
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)`: the two classes of test functions are
+the same
+({name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). Below
+the exponent $`2`, the first is the weak formulation in which solutions are constructed by density,
+the second the one in which the duality argument estimates them. -/
 theorem forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff [Nonempty ι]
     {Ω : Opens (EuclideanSpace ℝ ι)} (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
     {θ r₀ : ℝ} (hθ : 0 < θ) (hr₀ : 0 < r₀)
@@ -224,13 +241,17 @@ theorem forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff [Nonempty ι]
           hdens v.property hvq
       exact ⟨⟨w, hw0⟩, hwg⟩) a F u
 
-/-- **The `W^{1,q}_0(Ω)` test class on a bounded Lipschitz domain.** Let `Ω` be a bounded
-Lipschitz domain of `ℝⁿ`, `n ≥ 1`, with an additive Haar measure, and let `2 ≤ q < ∞`. A function
-`u ∈ W^{1,p}(Ω)` satisfies `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` exactly when it
-satisfies `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)`. This is
-`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`, since the complement of a
-bounded Lipschitz domain has density at least `θ > 0` at its points up to a scale `r₀ > 0`
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). -/
+/-- *The $`W^{1,q}_0(\Omega)` test class on a bounded Lipschitz domain.* Let {lean}`Ω` be a bounded
+Lipschitz domain of $`\mathbb{R}^n`, $`n \ge 1`, with an additive Haar measure, and let
+$`2 \le q < \infty`. A function $`u \in W^{1,p}(\Omega)` satisfies
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)` exactly
+when it satisfies
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)`. This is
+{name}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_measureReal_ball_diff`, since the complement
+of a bounded Lipschitz domain has density at least $`\theta > 0` at its points up to a scale
+$`r_0 > 0` ({name}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`).
+-/
 theorem forall_energyFormIntegral_eq_iff_of_isLipschitzDomain [Nonempty ι] {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] {Ω : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E')
@@ -248,16 +269,19 @@ theorem forall_energyFormIntegral_eq_iff_of_isLipschitzDomain [Nonempty ι] {E' 
 
 end TestClass
 
-/-- **The global `W^{1,p}` estimate on a bounded `C¹` domain for `1 < p ≤ 2`, against `W^{1,q}_0`
-test functions.** Let `1 < p ≤ 2` with conjugate exponent `q`, and let `Ω ⊆ ℝ^{n+1}` be a bounded
-open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`). Let `a` be measurable on `Ω`,
-uniformly elliptic with constants `λ, Λ` on `closure Ω`, not necessarily symmetric, and
-continuous within `Ω` at every point of `closure Ω`. There is a constant `C` such that every
-`u ∈ W^{1,p}_0(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for
-every `v ∈ W^{1,q}_0(Ω)` satisfies `‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`. This is the solution class in
-which the solutions are constructed, and its test functions are those of the estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le_two`
-(`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_isLipschitzDomain`). -/
+/-- *The global $`W^{1,p}` estimate on a bounded $`C^1` domain for $`1 < p \le 2`, against
+$`W^{1,q}_0` test functions.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`). Let {lean}`a` be measurable on {lean}`Ω`, uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)`, not necessarily symmetric, and
+continuous within {lean}`Ω` at every point of $`\operatorname{closure}(\Omega)`. There is a constant
+$`C` such that every $`u \in W^{1,p}_0(\Omega)` solving
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)` satisfies
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`. This is the solution class in which the
+solutions are constructed, and its test functions are those of the estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_continuousWithinAt_of_contDiff_graph_of_le_two`
+({name}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_isLipschitzDomain`). -/
 theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E)) (hbdry : (Ω : Set E).HasC1GraphBoundary)
@@ -278,12 +302,15 @@ theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_g
     (hbdry.hasLipschitzGraphBoundary.isLipschitzDomain (n := n) (by simp)) hΩ hq hq_top a F _).1
       hu)⟩
 
-/-- **Uniqueness for the Dirichlet problem on a bounded `C¹` domain with divergence data,
-`1 < p ≤ 2`.** Let `1 < p ≤ 2` with conjugate exponent `q`, and let `Ω ⊆ ℝ^{n+1}` be a bounded open
-set with `C¹` graph boundary (`Set.HasC1GraphBoundary`). Let `a` be measurable on `Ω`, uniformly
-elliptic on `closure Ω`, not necessarily symmetric, and continuous within `Ω` at every point of
-`closure Ω`. If `u₁, u₂ ∈ W^{1,p}_0(Ω)` both solve `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, then `u₁ = u₂`. -/
+/-- *Uniqueness for the Dirichlet problem on a bounded $`C^1` domain with divergence data,
+$`1 < p \le 2`.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`). Let {lean}`a` be measurable on {lean}`Ω`, uniformly elliptic on
+$`\operatorname{closure}(\Omega)`, not necessarily symmetric, and continuous within {lean}`Ω` at
+every point of $`\operatorname{closure}(\Omega)`. If $`u_1, u_2 \in W^{1,p}_0(\Omega)` both solve
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, then
+$`u_1 = u_2`. -/
 theorem eq_of_forall_energyFormIntegral_eq_divergence_of_contDiff_graph
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E)) (hbdry : (Ω : Set E).HasC1GraphBoundary)
@@ -304,15 +331,18 @@ theorem eq_of_forall_energyFormIntegral_eq_divergence_of_contDiff_graph
   exact eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le
     (ne_top_of_le_ne_top ENNReal.ofNat_ne_top hp2) (hell.mono_set subset_closure) ha hC hu₁ hu₂
 
-/-- **Well-posedness of the Dirichlet problem on a bounded `C¹` domain with `Lᵖ` divergence data,
-`1 < p ≤ 2`.** Let `1 < p ≤ 2` with conjugate exponent `q`, and let `Ω ⊆ ℝ^{n+1}` be a bounded
-open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`). Let `a` be measurable on `Ω`,
-uniformly elliptic with constants `λ, Λ` on `closure Ω`, not necessarily symmetric, and
-continuous within `Ω` at every point of `closure Ω`. For every `F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need
-not be square integrable, the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly
-one solution `u ∈ W^{1,p}_0(Ω)` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ W^{1,q}_0(Ω)`. It obeys the estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph`. -/
+/-- *Well-posedness of the Dirichlet problem on a bounded $`C^1` domain with $`L^p` divergence data,
+$`1 < p \le 2`.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`, and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`). Let {lean}`a` be measurable on {lean}`Ω`, uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)`, not necessarily symmetric, and
+continuous within {lean}`Ω` at every point of $`\operatorname{closure}(\Omega)`. For every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in {lean}`Ω`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`. It obeys
+the estimate
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_contDiff_graph`. -/
 theorem existsUnique_forall_energyFormIntegral_eq_divergence_of_contDiff_graph
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E)) (hbdry : (Ω : Set E).HasC1GraphBoundary)
@@ -340,10 +370,11 @@ open Metric Module
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- On a bounded open set whose complement has density at least `θ > 0` at its points up to a
-scale `r₀ > 0`, for `ε > 0` and the conjugate exponent `p` of `2 + ε`, a weak solution
-`u ∈ W^{1,p}(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` tested against `C_c^∞(Ω)` is one tested against
-every `v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`, the solution class of Meyers' estimates below `2`, and
+/-- On a bounded open set whose complement has density at least $`\theta > 0` at its points up to a
+scale $`r_0 > 0`, for $`\varepsilon > 0` and the conjugate exponent {lean}`p` of $`2 + \varepsilon`,
+a weak solution $`u \in W^{1,p}(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`
+tested against $`C_c^{\infty}(\Omega)` is one tested against every $`v \in H^1_0(\Omega)` with
+$`\nabla v \in L^{2+\varepsilon}(\Omega)`, the solution class of Meyers' estimates below $`2`, and
 conversely. -/
 private theorem forall_setIntegral_matrixBilinearForm_eq_iff_forall_testFunction [Nonempty ι]
     {ε : ℝ} (hε : 0 < ε) {p : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate (ENNReal.ofReal (2 + ε))]
@@ -370,25 +401,30 @@ private theorem forall_setIntegral_matrixBilinearForm_eq_iff_forall_testFunction
     ENNReal.ofReal_ne_top a F u).symm.trans
       (h.forall_energyFormIntegral_eq_iff_forall_testFunction ha hF u)
 
-/-- **Meyers' global estimate below `2` on a bounded open set, for weak solutions.** Let `K` bound
-the ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the dimension and
-the normalization of `mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant
-`C`, depending only on the dimension, `K`, `θ` and `ε`, with the following property for the
-exponent `p = (2+ε)/(1+ε)`, the conjugate of `2 + ε`. Let `Ω ⊆ ℝⁿ` be a bounded open set whose
-complement has density at least `θ` at its points up to a scale `r₀ > 0`, as every bounded
-Lipschitz domain does for some `θ` and `r₀`
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `F ∈ Lᵖ(Ω; ℝⁿ)`, and
-let `u ∈ W^{1,p}_0(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the usual sense:
-`∫_Ω ⟪∇φ, a ∇u⟫ = -∫_Ω ⟪F, ∇φ⟫` for every `φ ∈ C_c^∞(Ω)`. Then
+/-- *Meyers' global estimate below $`2` on a bounded open set, for weak solutions.* Let $`K` bound
+the ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on the
+dimension and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property for
+the exponent $`p = (2+\varepsilon)/(1+\varepsilon)`, the conjugate of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be a bounded open set whose complement has density at least
+$`\theta` at its points up to a scale $`r_0 > 0`, as every bounded Lipschitz domain does for some
+$`\theta` and $`r_0`
+({name}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). Let $`a`
+be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^p(\Omega; \mathbb{R}^n)`, and let
+$`u \in W^{1,p}_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the usual sense:
+$`\int_\Omega \langle \nabla \varphi, a \nabla u \rangle = -\int_\Omega \langle F, \nabla \varphi \rangle`
+for every $`\varphi \in C_c^{\infty}(\Omega)`. Then
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C\left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. This is
-`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence` for every weak solution: under the
-density condition the solutions tested against `C_c^∞(Ω)` are those tested against every
-`v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`
-(`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). -/
+where $`B_{r_0}` is a ball of radius $`r_0`. This is
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence` for every weak solution:
+under the density condition the solutions tested against $`C_c^{\infty}(\Omega)` are those tested
+against every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`
+({name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). -/
 theorem exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -415,24 +451,28 @@ theorem exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunctio
     ((forall_setIntegral_matrixBilinearForm_eq_iff_forall_testFunction hε hb hθ hr₀ hdens h ha hF
       _).2 hu) hdens hr₀ hb.measure_lt_top.ne⟩
 
-/-- **Well-posedness of the Dirichlet problem in `W^{1,p}_0` below `2` on a bounded open set.** Let
-`K` bound the ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the
-dimension and the normalization of `mu`, with the following property for every
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` and the conjugate exponent `p = (2+ε)/(1+ε)` of
-`2 + ε`. Let `Ω ⊆ ℝⁿ` be a bounded open set whose complement has density at least `θ` at its
-points up to a scale `r₀ > 0`, as every bounded Lipschitz domain does for some `θ` and `r₀`
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`. Then for every
-`F ∈ Lᵖ(Ω; ℝⁿ)` the Dirichlet problem
+/-- *Well-posedness of the Dirichlet problem in $`W^{1,p}_0` below $`2` on a bounded open set.* Let
+$`K` bound the ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on
+the dimension and the normalization of {lean}`mu`, with the following property for every
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` and the conjugate
+exponent $`p = (2+\varepsilon)/(1+\varepsilon)` of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be a bounded open set whose complement has density at least
+$`\theta` at its points up to a scale $`r_0 > 0`, as every bounded Lipschitz domain does for some
+$`\theta` and $`r_0`
+({name}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). Let $`a`
+be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`. Then for every $`F \in L^p(\Omega; \mathbb{R}^n)` the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`
 
-has exactly one weak solution `u ∈ W^{1,p}_0(Ω)` in the usual sense:
-`∫_Ω ⟪∇φ, a ∇u⟫ = -∫_Ω ⟪F, ∇φ⟫` for every `φ ∈ C_c^∞(Ω)`. Its gradient obeys
-`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`. For
-`F ∈ L²(Ω)` it is the `H¹₀(Ω)` solution, read in `W^{1,p}_0(Ω)` by `TauCeti.W1p0.ofExponentLEL`.
-Uniqueness is a property of exponents near `2`: far below
-`2` it fails in general, by Serrin's pathological solutions. -/
+has exactly one weak solution $`u \in W^{1,p}_0(\Omega)` in the usual sense:
+$`\int_\Omega \langle \nabla \varphi, a \nabla u \rangle = -\int_\Omega \langle F, \nabla \varphi \rangle`
+for every $`\varphi \in C_c^{\infty}(\Omega)`. Its gradient obeys
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`. For
+$`F \in L^2(\Omega)` it is the $`H^1_0(\Omega)` solution, read in $`W^{1,p}_0(\Omega)` by
+{name}`TauCeti.W1p0.ofExponentLEL`. Uniqueness is a property of exponents near $`2`: far below $`2`
+it fails in general, by Serrin's pathological solutions. -/
 theorem exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence
     [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →

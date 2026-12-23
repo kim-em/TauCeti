@@ -13,81 +13,91 @@ import TauCeti.Analysis.SpecificLimits.DecayIteration
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's oscillation decay at the boundary with a divergence datum
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ` with constants
-`0 < λ ≤ Λ`, let `F ∈ L^q(Ω; ℝⁿ)` with `q > 2` and `q > n`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` with
+constants $`0 < \lambda \le \Lambda`, let $`F \in L^q(\Omega; \mathbb{R}^n)` with $`q > 2` and
+$`q > n`, and let $`u \in H^1(\Omega)` be a weak subsolution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in `Ω` near a point `x₀`,
+$`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in $`\Omega` near a point $`x_0`,
 
-meaning `a(u, v) ≤ -∫_Ω ⟪F, ∇v⟫` for every nonnegative `v ∈ H¹₀(Ω)` vanishing off a ball about
-`x₀`, with `u ≤ 0` on `∂Ω` in the sense that `u⁺ ∈ H¹₀(Ω)`. Nothing is assumed about the
-regularity of `∂Ω`, nor about the equation away from `x₀`. This file proves
-De Giorgi's estimate at boundary points with this divergence datum: if the complement of `Ω` fills
-a fixed proportion `θ > 0` of `B(x₀, R)`, then
+meaning $`a(u, v) \le -\int_\Omega \langle F, \nabla v \rangle` for every nonnegative
+$`v \in H^1_0(\Omega)` vanishing off a ball about $`x_0`, with $`u \le 0` on $`\partial\Omega` in
+the sense that $`u^+ \in H^1_0(\Omega)`. Nothing is assumed about the regularity of
+$`\partial\Omega`, nor about the equation away from $`x_0`. This file proves De Giorgi's estimate at
+boundary points with this divergence datum: if the complement of $`\Omega` fills a fixed proportion
+$`\theta > 0` of $`B(x_0, R)`, then
 
-`u ≤ (1 - δ) M + K R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, 2R))} / λ` on `Ω ∩ B(x₀, R/2)`
+$`u \le (1 - \delta) M + K R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, 2R))} / \lambda` on
+$`\Omega \cap B(x_0, R/2)`
 
-whenever `u ≤ M` on `Ω ∩ B(x₀, 2R)`, and if the complement fills that proportion of every ball
-`B(x₀, r)`, `r ≤ R`, the supremum decays like a power of the radius,
+whenever $`u \le M` on $`\Omega \cap B(x_0, 2R)`, and if the complement fills that proportion of
+every ball $`B(x_0, r)`, $`r \le R`, the supremum decays like a power of the radius,
 
-`u ≤ C (ρ/R)^α (M + R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)` on `Ω ∩ B(x₀, ρ)`.
+$`u \le C (\rho/R)^\alpha (M + R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)` on
+$`\Omega \cap B(x_0, \rho)`.
 
-For weak solutions `u ∈ H¹₀(Ω)` the same bound holds for `|u|`. This boundary decay, together
-with the interior oscillation estimate, is the input of the global Hölder estimate for the
+For weak solutions $`u \in H^1_0(\Omega)` the same bound holds for $`|u|`. This boundary decay,
+together with the interior oscillation estimate, is the input of the global Hölder estimate for the
 Dirichlet problem with a divergence datum.
 
 ## The argument
 
 The estimate without datum,
-`TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`, extends `u⁺`
-by zero to a subsolution on the whole space. That extension does not carry a divergence datum
-along: the zero extension of `u⁺` is in general not a subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼ·) ≤ ∂ᵢ(1_{u > 0} F)ⁱ`, since Kato's inequality needs an integrable right-hand side.
-The datum is therefore split off on the ball first.
+{name}`TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`, extends
+$`u^+` by zero to a subsolution on the whole space. That extension does not carry a divergence datum
+along: the zero extension of $`u^+` is in general not a subsolution of
+$`-\partial_i(a^{ij} \partial_j \cdot) \le \partial_i(1_{u > 0} F)^i`, since Kato's inequality needs
+an integrable right-hand side. The datum is therefore split off on the ball first.
 
-* **Splitting.** On `D = B(x₀, 2R)`, extend `a` by `λ I` off `Ω` to a field `a'` uniformly elliptic
-  on `D`, and let `w ∈ H¹₀(D)` solve `-∂ᵢ(a'ⁱʲ ∂ⱼw) = ∂ᵢ(1_Ω F)ⁱ`
-  (`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence`). Stampacchia's estimate
-  `TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_divergence` bounds
-  `|w| ≤ K₀ = O(R^(1 - n/q) ‖F‖_{L^q(Ω ∩ D)} / λ)`.
-* **A subsolution on the ball.** With `ū` the zero extension of `u⁺` to `D`, the function
-  `H = (ū - w - K₀)⁺` vanishes off `Ω` and lies below `u⁺` on `Ω`. It is a weak subsolution of
-  `-∂ᵢ(a'ⁱʲ ∂ⱼH) ≤ 0` on `D`: by `TauCeti.PDE.energyFormH1_posPart_left_nonpos_of_forall_pos` it
-  suffices to test `ū - w - K₀` against the truncations `m = min(H, ε v)`, `v ≥ 0` in `H¹₀(D)`.
-  Such an `m` lies in `H¹₀(D)` below `ε v`, and its zero extension to `Ω` lies in `H¹₀(Ω)` below
-  `u⁺` (`TauCeti.W1p.mem_w1p0Submodule_of_nonneg_of_le`) and vanishes off `D`, so the weak
-  formulations of `u` near `x₀` and of `w` on `D` may both be tested against it. Their data terms
-  are the same integral `∫_{Ω ∩ D} ⟪F, ∇m⟫` and cancel.
-* **Reduction.** De Giorgi's interior reduction of the supremum
-  (`TauCeti.PDE.exists_ae_value_le_sub_mul_sub`) applies to `H` on `D` at the level `0`, which `H`
-  does not exceed on the proportion `θ` of `B(x₀, R)` outside `Ω`. Then `u ≤ H + 2 K₀`.
-* **Iteration.** Along the radii `R / 4ʲ` the datum term shrinks by `4^(-(1 - n/q))` per step,
-  which gives geometric decay with every ratio `τ > max (1 - δ) 4^(-(1 - n/q))`, and hence the
-  power law with every exponent `α < min (log₄ (1 / (1 - δ))) (1 - n/q)`; the exponent
-  `log₄ (1 / (1 - δ))` does not depend on `q`.
+* *Splitting.* On $`D = B(x_0, 2R)`, extend $`a` by $`\lambda I` off $`\Omega` to a field $`a'`
+  uniformly elliptic on $`D`, and let $`w \in H^1_0(D)` solve
+  $`-\partial_i(a'^{ij} \partial_j w) = \partial_i(1_\Omega F)^i`
+  ({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence`). Stampacchia's estimate
+  {name}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_divergence` bounds
+  $`|w| \le K_0 = O(R^{1 - n/q} \|F\|_{L^q(\Omega \cap D)} / \lambda)`.
+* *A subsolution on the ball.* With {forward_lean}`ū` the zero extension of $`u^+` to $`D`, the
+  function $`H = (\bar{u} - w - K_0)^+` vanishes off $`\Omega` and lies below $`u^+` on $`\Omega`.
+  It is a weak subsolution of $`-\partial_i(a'^{ij} \partial_j H) \le 0` on $`D`: by
+  {name}`TauCeti.PDE.energyFormH1_posPart_left_nonpos_of_forall_pos` it suffices to test
+  $`\bar{u} - w - K_0` against the truncations $`m = \min(H, \varepsilon v)`, $`v \ge 0` in
+  $`H^1_0(D)`. Such an $`m` lies in $`H^1_0(D)` below $`\varepsilon v`, and its zero extension to
+  $`\Omega` lies in $`H^1_0(\Omega)` below $`u^+`
+  ({name}`TauCeti.W1p.mem_w1p0Submodule_of_nonneg_of_le`) and vanishes off $`D`, so the weak
+  formulations of $`u` near $`x_0` and of $`w` on $`D` may both be tested against it. Their data
+  terms are the same integral $`\int_{\Omega \cap D} \langle F, \nabla m \rangle` and cancel.
+* *Reduction.* De Giorgi's interior reduction of the supremum
+  ({name}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub`) applies to $`H` on $`D` at the level $`0`,
+  which $`H` does not exceed on the proportion $`\theta` of $`B(x_0, R)` outside $`\Omega`. Then
+  $`u \le H + 2 K_0`.
+* *Iteration.* Along the radii $`R / 4^j` the datum term shrinks by $`4^{-(1 - n/q)}` per step,
+  which gives geometric decay with every ratio $`\tau > \max (1 - \delta) 4^{-(1 - n/q)}`, and hence
+  the power law with every exponent $`\alpha < \min (\log_4 (1 / (1 - \delta))) (1 - n/q)`; the
+  exponent $`\log_4 (1 / (1 - \delta))` does not depend on $`q`.
 
 ## Main declarations
 
-All in the namespace `TauCeti.PDE`.
+All in the namespace TauCeti.PDE.
 
-* `exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`: the
-  reduction of the supremum at the boundary.
-* `exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`: its
-  iteration along the radii `R / 4ʲ`.
-* `exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence)}`exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
+  the reduction of the supremum at the boundary.
+* {forward (full := TauCeti.PDE.exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence)}`exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
+  its iteration along the radii $`R / 4^j`.
+* {forward (full := TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence)}`exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
   the power decay for subsolutions.
-* `exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
-  the power decay of `|u|` for weak solutions in `H¹₀(Ω)`.
+* {forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence)}`exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence`:
+  the power decay of $`|u|` for weak solutions in $`H^1_0(\Omega)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.25, 8.27 and 8.29.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 * G. Stampacchia, *Le problème de Dirichlet pour les équations elliptiques du second ordre à
   coefficients discontinus*, Ann. Inst. Fourier 15 (1965), 189–258.
 -/
@@ -107,10 +117,12 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
 
-/-- Moving a truncation from the ball `D` to `Ω`: let `ū` be the zero extension of `u⁺` to `D`,
-let `a'` agree with `a` on `Ω`, and let `m ∈ H¹₀(D)` have vanishing gradient where `u ≤ 0` in
-`Ω`. Then the energy of `ū` against `m` on `D` is the energy of `u` against the zero extension of
-`m` on `Ω`: both are the integral of `⟨a ∇u, ∇m⟩` over `Ω ∩ D`. -/
+/-- Moving a truncation from the ball {lean}`D` to $`\Omega`: let {forward_lean}`ū` be the zero
+extension of $`u^+` to {lean}`D`, let {lean}`a'` agree with {lean}`a` on $`\Omega`, and let
+$`m \in H^1_0(D)` have vanishing gradient where $`u \le 0` in $`\Omega`. Then the energy of
+{forward_lean}`ū` against {lean}`m` on {lean}`D` is the energy of {lean}`u` against the zero
+extension of {lean}`m` on $`\Omega`: both are the integral of $`\langle a \nabla u, \nabla m\rangle`
+over $`\Omega \cap D`. -/
 private theorem energyFormH1_restrictL_extendByZeroL_posPart_eq
     {D : Opens (EuclideanSpace ℝ ι)} {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (haa' : EqOn a' a (Omega : Set (EuclideanSpace ℝ ι))) {u : W1p mu Omega 2}
@@ -141,8 +153,10 @@ private theorem energyFormH1_restrictL_extendByZeroL_posPart_eq
   · rw [indicator_of_notMem (s := {y | 0 < W1p.value u y}) hu, map_zero,
       h2 hx.2 hx.1 (not_lt.1 hu), map_zero, zero_apply]
 
-/-- Moving the divergence datum from `Ω` to the ball `D`: for `m ∈ H¹₀(D)` with zero extension
-`m₀` to `Ω`, `∫_Ω ⟪F, ∇m₀⟫ = ∫_D ⟪1_Ω F, ∇m⟫`, both being the integral over `Ω ∩ D`. -/
+/-- Moving the divergence datum from $`\Omega` to the ball {lean}`D`: for $`m \in H^1_0(D)` with
+zero extension $`m_0` to $`\Omega`,
+$`\int_\Omega \langle F, \nabla m_0 \rangle = \int_D \langle 1_\Omega F, \nabla m \rangle`, both
+being the integral over $`\Omega \cap D`. -/
 private theorem setIntegral_inner_gradient_restrictL_extendByZeroL
     {D : Opens (EuclideanSpace ℝ ι)} (F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (m : W1p0 mu D 2) :
@@ -160,7 +174,8 @@ private theorem setIntegral_inner_gradient_restrictL_extendByZeroL
   rw [W1p0.setIntegral_gradient_restrictL_extendByZeroL le_top le_top m (fun x g => ⟪F x, g⟫)
     fun _ => inner_zero_right _, h₂, setIntegral_indicator Omega.isOpen.measurableSet, inter_comm]
 
-/-- The value of `ū - (w + K)` on `D`, where `ū` is the zero extension of `u⁺`. -/
+/-- The value of $`\bar{u} - (w + K)` on {lean}`D`, where {forward_lean}`ū` is the zero extension of
+$`u^+`. -/
 private theorem value_restrictL_extendByZeroL_posPart_sub_ae
     {D : Opens (EuclideanSpace ℝ ι)} [IsFiniteMeasure (mu.restrict (D : Set (EuclideanSpace ℝ ι)))]
     {u : W1p mu Omega 2} (hb : W1p.posPart (by norm_num) u ∈ w1p0Submodule mu Omega 2)
@@ -189,8 +204,8 @@ private theorem value_restrictL_extendByZeroL_posPart_sub_ae
 variable [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- A function `0 ≤ m ≤ u⁺` in `H¹₀(D)`, extended by zero to `Ω`, is a nonnegative element of
-`H¹₀(Ω)` vanishing off `D` when `u⁺ ∈ H¹₀(Ω)`. -/
+/-- A function $`0 \le m \le u^+` in $`H^1_0(D)`, extended by zero to $`\Omega`, is a nonnegative
+element of $`H^1_0(\Omega)` vanishing off {lean}`D` when $`u^+ \in H^1_0(\Omega)`. -/
 private theorem mem_w1p0Submodule_restrictL_extendByZeroL_of_le
     {D : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2}
     (hb : W1p.posPart (by norm_num) u ∈ w1p0Submodule mu Omega 2) (m : W1p0 mu D 2)
@@ -227,10 +242,11 @@ private theorem mem_w1p0Submodule_restrictL_extendByZeroL_of_le
   · rw [indicator_of_notMem hxD]
     exact le_max_right _ _
 
-/-- The energy step of the splitting: test the weak formulation of `u` on `Ω`, required only for
-test functions vanishing off `D`, against the zero extension of a truncation `m ∈ H¹₀(D)`, and
-that of `w` on `D` against `m`. If the energy of `ū` against `m` on `D` is that of `u` against
-the extension on `Ω`, then the energy of `ū - w - K` against `m` is nonpositive: the two data
+/-- The energy step of the splitting: test the weak formulation of {lean}`u` on $`\Omega`, required
+only for test functions vanishing off {lean}`D`, against the zero extension of a truncation
+$`m \in H^1_0(D)`, and that of {lean}`w` on {lean}`D` against {lean}`m`. If the energy of
+{forward_lean}`ū` against {lean}`m` on {lean}`D` is that of {lean}`u` against the extension on
+$`\Omega`, then the energy of $`\bar{u} - w - K` against {lean}`m` is nonpositive: the two data
 terms cancel. -/
 private theorem energyFormH1_sub_add_const_nonpos_of_eq
     {D : Opens (EuclideanSpace ℝ ι)} [IsFiniteMeasure (mu.restrict (D : Set (EuclideanSpace ℝ ι)))]
@@ -277,12 +293,15 @@ private theorem energyFormH1_sub_add_const_nonpos_of_eq
     rw [energyFormH1_sub_left hcoeff, energyFormH1_add_const_left]
   linarith [hw m]
 
-/-- **Splitting off the divergence datum on a ball keeps a subsolution.** Let `u ∈ H¹(Ω)` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` near `D`, tested against the nonnegative
-`v ∈ H¹₀(Ω)` vanishing off `D`, with `u⁺ ∈ H¹₀(Ω)`, and let `ū` be the zero extension of
-`u⁺` to an open set `D` of finite measure. Let `a'` be uniformly elliptic on `D` and agree with
-`a` on `Ω`, and let `w ∈ H¹₀(D)` solve `-∂ᵢ(a'ⁱʲ ∂ⱼw) = ∂ᵢ(1_Ω F)ⁱ` on `D` with `w ≥ -K`. Then
-`(ū - w - K)⁺` is a weak subsolution of `-∂ᵢ(a'ⁱʲ ∂ⱼ·) ≤ 0` on `D`. -/
+/-- *Splitting off the divergence datum on a ball keeps a subsolution.* Let $`u \in H^1(\Omega)` be
+a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` near {lean}`D`, tested
+against the nonnegative $`v \in H^1_0(\Omega)` vanishing off {lean}`D`, with
+$`u^+ \in H^1_0(\Omega)`, and let {forward_lean}`ū` be the zero extension of $`u^+` to an open set
+{lean}`D` of finite measure. Let {lean}`a'` be uniformly elliptic on {lean}`D` and agree with
+{lean}`a` on $`\Omega`, and let $`w \in H^1_0(D)` solve
+$`-\partial_i(a'^{ij} \partial_j w) = \partial_i(1_\Omega F)^i` on {lean}`D` with $`w \ge -K`. Then
+$`(\bar{u} - w - K)^+` is a weak subsolution of $`-\partial_i(a'^{ij} \partial_j \cdot) \le 0` on
+{lean}`D`. -/
 private theorem energyFormH1_posPart_restrictL_extendByZeroL_sub_nonpos
     {D : Opens (EuclideanSpace ℝ ι)} [IsFiniteMeasure (mu.restrict (D : Set (EuclideanSpace ℝ ι)))]
     {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -353,13 +372,14 @@ private theorem energyFormH1_posPart_restrictL_extendByZeroL_sub_nonpos
   exact energyFormH1_sub_add_const_nonpos_of_eq h' ha' hu hw ub K ⟨m, hmD⟩ (hE ⟨m, hmD⟩ hgrad)
     hmΩnn hmΩ hmΩD
 
-/-- **Splitting off the divergence datum at a boundary point.** For `q > 2`, `q > n` there is
-`K > 0`, depending only on `q`, the dimension and `mu`, such that the following holds. Let `u`
-be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in `Ω ∩ D`, `D = B(x₀, 2R)`, tested against the
-nonnegative `v ∈ H¹₀(Ω)` vanishing off `D`, with `u⁺ ∈ H¹₀(Ω)`. Then there are a coefficient
-field `a'` on `D`, uniformly elliptic with the constants of `a`, and `U ∈ H¹(D)` with `U⁺` a weak
-subsolution of `-∂ᵢ(a'ⁱʲ ∂ⱼ·) ≤ 0` on `D`, such that
-`U ≤ 1_Ω u⁺ ≤ U + K R^(1 - n/q) ‖F‖_{L^q(Ω ∩ D)} / λ` on `D`. -/
+/-- *Splitting off the divergence datum at a boundary point.* For $`q > 2`, $`q > n` there is
+$`K > 0`, depending only on {lean}`q`, the dimension and {lean}`mu`, such that the following holds.
+Let $`u` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in
+$`\Omega \cap D`, $`D = B(x_0, 2R)`, tested against the nonnegative $`v \in H^1_0(\Omega)` vanishing
+off $`D`, with $`u^+ \in H^1_0(\Omega)`. Then there are a coefficient field $`a'` on $`D`, uniformly
+elliptic with the constants of $`a`, and $`U \in H^1(D)` with $`U^+` a weak subsolution of
+$`-\partial_i(a'^{ij} \partial_j \cdot) \le 0` on $`D`, such that
+$`U \le 1_\Omega u^+ \le U + K R^{1 - n/q} \|F\|_{L^q(\Omega \cap D)} / \lambda` on $`D`. -/
 private theorem exists_posPart_subsolution_ball_divergence [Nonempty ι] {q : ℝ≥0}
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) :
     ∃ K : ℝ, 0 < K ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -436,20 +456,23 @@ private theorem exists_posPart_subsolution_ball_divergence [Nonempty ι] {q : �
   have := abs_le.1 (h2 hxB)
   constructor <;> linarith
 
-/-- **Reduction of the supremum at the boundary with a divergence datum (De Giorgi).** Let
-`n ≥ 1` be the dimension and fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on
-`λ`, `Λ`, `θ`, the dimension and the normalization of the additive Haar measure `mu`, and for every
-exponent `q > 2` with `q > n` there is `K > 0`, depending only on `q`, the dimension and `mu`, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in `Ω ∩ B(x₀, 2R)`, that is
-`a(u, v) ≤ -∫_Ω ⟪F, ∇v⟫` for every nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, 2R)`, with
-`u ≤ 0` on `∂Ω` in the sense that `u⁺ ∈ H¹₀(Ω)`, and `F ∈ L^q(Ω ∩ B(x₀, 2R); ℝⁿ)`. If `u ≤ M`
-almost everywhere on `Ω ∩ B(x₀, 2R)` and the complement of `Ω` fills the proportion `θ` of
-`B(x₀, R)`, then almost everywhere on `Ω ∩ B(x₀, R/2)`
+/-- *Reduction of the supremum at the boundary with a divergence datum (De Giorgi).* Let $`n \ge 1`
+be the dimension and fix a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only
+on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, and for every exponent $`q > 2` with $`q > n` there is $`K > 0`, depending only
+on $`q`, the dimension and {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be
+a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in
+$`\Omega \cap B(x_0, 2R)`, that is $`a(u, v) \le -\int_\Omega \langle F, \nabla v \rangle` for every
+nonnegative $`v \in H^1_0(\Omega)` vanishing off $`B(x_0, 2R)`, with $`u \le 0` on $`\partial\Omega`
+in the sense that $`u^+ \in H^1_0(\Omega)`, and $`F \in L^q(\Omega \cap B(x_0, 2R); \mathbb{R}^n)`.
+If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, 2R)` and the complement of $`\Omega` fills
+the proportion {lean}`θ` of $`B(x_0, R)`, then almost everywhere on $`\Omega \cap B(x_0, R/2)`
 
-`u ≤ (1 - δ) M + K R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, 2R))} / λ`.
+$`u \le (1 - \delta) M + K R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, 2R))} / \lambda`.
 
-The ball `B(x₀, 2R)` need not lie in `Ω`, and no regularity of `∂Ω` is assumed. -/
+The ball $`B(x_0, 2R)` need not lie in $`\Omega`, and no regularity of $`\partial\Omega` is assumed.
+-/
 theorem exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q →
@@ -524,8 +547,8 @@ theorem exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff_d
   rw [indicator_of_mem hxO] at h3
   linarith [le_max_left (W1p.value U x) 0, le_max_left (W1p.value u x) 0]
 
-/-- The datum term at the radius `R / 4ʲ / 2` is at most `τʲ` times the one at `R`, for
-`4^(-γ) ≤ τ` and `γ > 0`. -/
+/-- The datum term at the radius $`R / 4^j / 2` is at most $`\tau^j` times the one at {lean}`R`, for
+$`4^{-\gamma} \le \tau` and $`\gamma > 0`. -/
 private theorem div_pow_div_two_rpow_le {R γ τ : ℝ} (hR : 0 < R) (hγ : 0 < γ)
     (hτ : (4 : ℝ) ^ (-γ) ≤ τ) (j : ℕ) :
     (R / 4 ^ j / 2) ^ γ ≤ τ ^ j * R ^ γ := by
@@ -537,18 +560,21 @@ private theorem div_pow_div_two_rpow_le {R γ τ : ℝ} (hR : 0 < R) (hγ : 0 < 
           (by norm_num), inv_pow, div_eq_mul_inv, mul_comm]
     _ ≤ τ ^ j * R ^ γ := by gcongr
 
-/-- **Geometric decay of the supremum at the boundary with a divergence datum (De Giorgi).** Let
-`n ≥ 1` be the dimension and fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on
-`λ`, `Λ`, `θ`, the dimension and the normalization of `mu`, with the following property. Let
-`q > 2` with `q > n`, and let `τ > max (1 - δ) 4^(-(1 - n/q))`. There is `C > 0`, depending only on
-these quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in
-`Ω ∩ B(x₀, R)`, tested against the nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with
-`u⁺ ∈ H¹₀(Ω)` and `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for every `j`, almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`,
+/-- *Geometric decay of the supremum at the boundary with a divergence datum (De Giorgi).* Let
+$`n \ge 1` be the dimension and fix a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`,
+depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the normalization of
+{lean}`mu`, with the following property. Let $`q > 2` with $`q > n`, and let
+$`\tau > \max (1 - \delta) 4^{-(1 - n/q)}`. There is $`C > 0`, depending only on these quantities,
+such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in $`\Omega \cap B(x_0, R)`, tested against
+the nonnegative $`v \in H^1_0(\Omega)` vanishing off $`B(x_0, R)`, with $`u^+ \in H^1_0(\Omega)` and
+$`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`u \le M` almost everywhere on
+$`\Omega \cap B(x_0, R)`, $`M \ge 0`, and the complement of $`\Omega` fills the proportion {lean}`θ`
+of every ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`, almost everywhere on
+$`\Omega \cap B(x_0, R / 4^j)`,
 
-`u ≤ τʲ (M + C R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`. -/
+$`u \le \tau^j (M + C R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`. -/
 theorem exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {τ : ℝ},
@@ -623,8 +649,8 @@ theorem exists_ae_value_le_pow_mul_add_of_mul_measureReal_le_measureReal_ball_di
             (eLpNorm_mono_measure _ (Measure.restrict_mono hsub le_rfl))
       _ = q₁ ^ j * (K * R ^ γ * N / lam) := by ring
 
-/-- From the dyadic radii to all radii: if `R / ρ < 4^(j + 1)`, then
-`(4^(-α))ʲ ≤ 4^α (ρ / R)^α`. -/
+/-- From the dyadic radii to all radii: if $`R / \rho < 4^{j + 1}`, then
+$`(4^{-\alpha})^j \le 4^{\alpha} (\rho / R)^{\alpha}`. -/
 private theorem inv_rpow_pow_le_rpow_mul_div_rpow {α ρ R : ℝ} (hα : 0 ≤ α) (hρ : 0 < ρ)
     (hR : 0 < R) {j : ℕ} (hj : R / ρ < 4 ^ (j + 1)) :
     (((4 : ℝ) ^ α)⁻¹) ^ j ≤ 4 ^ α * (ρ / R) ^ α := by
@@ -640,18 +666,21 @@ private theorem inv_rpow_pow_le_rpow_mul_div_rpow {α ρ R : ℝ} (hα : 0 ≤ �
   linarith [show ((4 : ℝ) ^ j) ^ α * 4 ^ α * (ρ / R) ^ α = 4 ^ α * (ρ / R) ^ α *
     ((4 : ℝ) ^ j) ^ α by ring]
 
-/-- **Power decay at the boundary with a divergence datum (De Giorgi).** Let `n ≥ 1` be the
-dimension and fix a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on `λ`, `Λ`,
-`θ`, the dimension and the normalization of `mu`, with the following property. Let `q > 2` with
-`q > n`, and let `0 < α < α₀` with `α < 1 - n/q`. There is `C > 0`, depending only on these
-quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ ∂ᵢFⁱ` in
-`Ω ∩ B(x₀, R)`, tested against the nonnegative `v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with
-`u⁺ ∈ H¹₀(Ω)` and `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for `0 < ρ ≤ R`, almost everywhere on `Ω ∩ B(x₀, ρ)`,
+/-- *Power decay at the boundary with a divergence datum (De Giorgi).* Let $`n \ge 1` be the
+dimension and fix a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`, depending only
+on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the normalization of {lean}`mu`, with the
+following property. Let $`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha < 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le \partial_i F^i` in $`\Omega \cap B(x_0, R)`, tested against
+the nonnegative $`v \in H^1_0(\Omega)` vanishing off $`B(x_0, R)`, with $`u^+ \in H^1_0(\Omega)` and
+$`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`u \le M` almost everywhere on
+$`\Omega \cap B(x_0, R)`, $`M \ge 0`, and the complement of $`\Omega` fills the proportion {lean}`θ`
+of every ball $`B(x_0, r)`, $`0 < r \le R`, then for $`0 < \rho \le R`, almost everywhere on
+$`\Omega \cap B(x_0, \rho)`,
 
-`u ≤ C (ρ / R)^α (M + R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`. -/
+$`u \le C (\rho / R)^\alpha (M + R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`. -/
 theorem exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ}, 0 < α →
@@ -709,18 +738,21 @@ theorem exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ba
         mul_le_mul hτj hMA (by positivity) (by positivity)
     _ = _ := by simp only [A]; ring
 
-/-- **Power decay of weak solutions at the boundary with a divergence datum (De Giorgi).** Let
-`n ≥ 1` be the dimension and fix a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending
-only on `λ`, `Λ`, `θ`, the dimension and the normalization of `mu`, with the following property.
-Let `q > 2` with `q > n`, and let `0 < α < α₀` with `α < 1 - n/q`. There is `C > 0`, depending
-only on these quantities, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω ∩ B(x₀, R)`, that is `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)` vanishing off `B(x₀, R)`, with `F ∈ L^q(Ω ∩ B(x₀, R); ℝⁿ)`. If `|u| ≤ M` almost
-everywhere on `Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, r)`, `0 < r ≤ R`, then for `0 < ρ ≤ R`, almost everywhere on `Ω ∩ B(x₀, ρ)`,
+/-- *Power decay of weak solutions at the boundary with a divergence datum (De Giorgi).* Let
+$`n \ge 1` be the dimension and fix a proportion $`\theta > 0`. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the
+normalization of {lean}`mu`, with the following property. Let $`q > 2` with $`q > n`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega \cap B(x_0, R)`, that is
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)` vanishing off
+$`B(x_0, R)`, with $`F \in L^q(\Omega \cap B(x_0, R); \mathbb{R}^n)`. If $`|u| \le M` almost
+everywhere on $`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the proportion
+{lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for $`0 < \rho \le R`, almost everywhere
+on $`\Omega \cap B(x_0, \rho)`,
 
-`|u| ≤ C (ρ / R)^α (M + R^(1 - n/q) ‖F‖_{L^q(Ω ∩ B(x₀, R))} / λ)`. -/
+$`|u| \le C (\rho / R)^\alpha (M + R^{1 - n/q} \|F\|_{L^q(\Omega \cap B(x_0, R))} / \lambda)`. -/
 theorem
     exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff_divergence
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :

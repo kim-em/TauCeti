@@ -14,6 +14,8 @@ import TauCeti.MeasureTheory.Function.Lp.Trace
 import TauCeti.MeasureTheory.Function.Lp.WeakConvergence
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak limits of strong solutions of non-divergence-form equations
 
@@ -41,14 +43,14 @@ solutions has a weakly convergent subsequence, since `W^{2,p}(Ω)` is reflexive
 convergence almost everywhere, as fields with a common bound and a common modulus of vanishing
 mean oscillation are, the limit solves the limit equation. A zero-order term `cₙ uₙ` with bounded
 `cₙ` is handled by moving it into `fₙ`: when `uₙ → u₀` strongly in `Lᵖ(Ω)`, as a compact embedding
-provides, and `cₙ → c₀` weak-* in `L^∞(Ω)`, then `∫_S cₙ uₙ → ∫_S c₀ u₀`.
+provides, and `cₙ → c₀` weak-\* in `L^∞(Ω)`, then `∫_S cₙ uₙ → ∫_S c₀ u₀`.
 
 ## References
 
 * F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. **336** (1993),
+  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
   841–853, §4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.17 (the contradiction argument removing the `Lᵖ` norm from the a priori estimate).
 -/
 
@@ -65,11 +67,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasure] {Omega : Opens V}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Weak limits of strong solutions with converging coefficients.** Let `1 < p`, let `uₙ → u₀`
-weakly in `W^{2,p}(Ω)`, and let the coefficient fields `Aₙ` be bounded by `Λ` and converge almost
-everywhere on `Ω` to `A₀`. If `tr (Aₙ ∘ D²uₙ) = fₙ` almost everywhere on `Ω`, and `∫_S fₙ → ∫_S f₀`
-for every measurable `S` of finite measure, with `f₀` integrable on such sets, then
-`tr (A₀ ∘ D²u₀) = f₀` almost everywhere on `Ω`. -/
+/-- *Weak limits of strong solutions with converging coefficients.* Let $`1 < p`, let $`u_n \to u_0`
+weakly in $`W^{2,p}(\Omega)`, and let the coefficient fields $`A_n` be bounded by {lean}`Λ` and
+converge almost everywhere on $`\Omega` to {lean}`A₀`. If $`tr (A_n \circ D^2u_n) = f_n` almost
+everywhere on $`\Omega`, and $`\int_S f_n \to \int_S f_0` for every measurable $`S` of finite
+measure, with {lean}`f₀` integrable on such sets, then $`tr (A_0 \circ D^2u_0) = f_0` almost
+everywhere on $`\Omega`. -/
 theorem ae_traceCLM_comp_iteratedGradient_eq_of_tendsto_toWeakSpace (hp : 1 < p)
     {A : ℕ → V → V →L[ℝ] V} {A₀ : V → V →L[ℝ] V} {Λ : ℝ}
     (hA : ∀ n, AEStronglyMeasurable (A n) (μ.restrict Omega))

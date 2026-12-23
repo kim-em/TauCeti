@@ -11,56 +11,63 @@ import TauCeti.Analysis.Sobolev.FiniteMeasure
 import TauCeti.Analysis.SpecificLimits.FastGeometric
 import TauCeti.MeasureTheory.Function.LocalBoundsOnBalls
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's energy recursion and iteration
 
 This file proves De Giorgi's local boundedness theorem for functions in De Giorgi's classes
-`TauCeti.PDE.CaccioppoliAbove` and `TauCeti.PDE.CaccioppoliAboveLinear`, together with the
-auxiliary transfers from one-sided to two-sided bounds and from `L²` bounds to `Lᵖ` bounds for
-`0 < p ≤ 2`.
+{name}`TauCeti.PDE.CaccioppoliAbove` and {name}`TauCeti.PDE.CaccioppoliAboveLinear`, together with
+the auxiliary transfers from one-sided to two-sided bounds and from $`L^2` bounds to $`L^p` bounds
+for $`0 < p \le 2`.
 
-The energy recursion `TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli` combines a
-Caccioppoli inequality with a Sobolev inequality `‖v‖_q ≤ S ‖∇v‖₂` (`q ≥ 2`) on `W^{1,2}_0(Ω)` to
-control a higher truncation level by a superlinear power `1 + (1 - 2/q)` of a lower one. When
-`q > 2`, iterating along shrinking balls `B(x₀, R/2 + R/2^{j+1})` and rising levels
-`k + K - K/2ʲ` and applying fast geometric convergence
-(`TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow`) yields a local upper bound with constant
-homogeneous in `S`
-(`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_memLp`).
-Applying the Sobolev inequality for sets of finite measure on `B(x₀, R)`
-(`TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`) gives the
-scale-invariant local bound in every dimension `n ≥ 1`
-(`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`
-and `exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`).
+The energy recursion {forward}`TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli` combines
+a Caccioppoli inequality with a Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2` ($`q \ge 2`) on
+$`W^{1,2}_0(\Omega)` to control a higher truncation level by a superlinear power $`1 + (1 - 2/q)` of
+a lower one. When $`q > 2`, iterating along shrinking balls $`B(x_0, R/2 + R/2^{j+1})` and rising
+levels $`k + K - K/2^j` and applying fast geometric convergence
+({name}`TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow`) yields a local upper bound with constant
+homogeneous in $`S`
+({forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_memLp`).
+Applying the Sobolev inequality for sets of finite measure on $`B(x_0, R)`
+({name}`TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`) gives
+the scale-invariant local bound in every dimension $`n \ge 1`
+({forward (full := TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear)}`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`
+and
+{forward (full := TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli)}`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`).
 
 Applications to divergence-form elliptic equations are in
-`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic` (principal part) and
-`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.LowerOrder` (with lower-order terms).
+{module -checked}`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic` (principal part) and
+{module -checked}`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.LowerOrder` (with lower-order
+terms).
 
 ## Main declarations
 
-* `TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli`: De Giorgi's energy recursion
-  between two truncation levels, for a function satisfying the Caccioppoli inequality.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_memLp`:
-  local boundedness for functions in `TauCeti.PDE.CaccioppoliAboveLinear` under a Sobolev
-  inequality with exponent `q > 2` and constant `S`.
-* `exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`:
-  the scale-invariant local bound for functions in De Giorgi's classes with a linear term, in
-  every dimension `n ≥ 1`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`: the
-  scale-invariant local bound for functions in De Giorgi's classes, in every dimension `n ≥ 1`.
-* `TauCeti.PDE.ae_abs_value_le_mul_sqrt_setIntegral_of_ae_value_le`: one-sided bounds for `u`
-  and `-u` give a two-sided bound.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_ball`: transfer of
-  local `L²` bounds above a level on all subballs to an `Lᵖ` bound for `0 < p ≤ 2`.
+* {forward}`TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli`: De Giorgi's energy
+  recursion between two truncation levels, for a function satisfying the Caccioppoli inequality.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_memLp`:
+  local boundedness for functions in {name}`TauCeti.PDE.CaccioppoliAboveLinear` under a Sobolev
+  inequality with exponent $`q > 2` and constant $`S`.
+* {forward (full := TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear)}`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`:
+  the scale-invariant local bound for functions in De Giorgi's classes with a linear term, in every
+  dimension $`n \ge 1`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`:
+  the scale-invariant local bound for functions in De Giorgi's classes, in every dimension
+  $`n \ge 1`.
+* {forward}`TauCeti.PDE.ae_abs_value_le_mul_sqrt_setIntegral_of_ae_value_le`: one-sided bounds for
+  $`u` and $`-u` give a two-sided bound.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_ball`:
+  transfer of local $`L^2` bounds above a level on all subballs to an $`L^p` bound for
+  $`0 < p \le 2`.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 8.
 -/
 
@@ -83,8 +90,8 @@ section EnergyRecursion
 
 variable {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- The truncation `(u - l)⁺`, as an element of `W^{1,2}(Ω)`, has pointwise square at most
-`((u - k)⁺)²` almost everywhere on `Ω` when `k ≤ l`. -/
+/-- The truncation $`(u - l)^+`, as an element of $`W^{1,2}(\Omega)`, has pointwise square at most
+$`((u - k)^+)^2` almost everywhere on $`\Omega` when $`k \le l`. -/
 private theorem value_posPartAboveOfMemLp_sq_le_ae {u : W1p mu Omega 2} {k l : ℝ} (hkl : k ≤ l)
     (hwl : MemLp (fun x => max (W1p.value u x - l) 0) 2 (mu.restrict Omega)) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -94,10 +101,11 @@ private theorem value_posPartAboveOfMemLp_sq_le_ae {u : W1p mu Omega 2} {k l : �
   rw [hx]
   exact pow_le_pow_left₀ (le_max_right _ _) (max_le_max (sub_le_sub_left hkl _) le_rfl) 2
 
-/-- The cutoff step of De Giorgi's energy recursion. If `w = (u - l)⁺` satisfies the Caccioppoli
-inequality with `I = ∫_{Ω ∩ supp ψ} ((u - k)⁺)²`, then `z = ψ w ∈ W^{1,2}_0(Ω)` has
-`‖∇z‖² ≤ 2 ((1 + A) G² + B) I`, `z² = ψ² ((u - l)⁺)²` almost everywhere, and `z = 0` off
-`supp ψ ∩ {u > l}`. -/
+/-- The cutoff step of De Giorgi's energy recursion. If $`w = (u - l)^+` satisfies the Caccioppoli
+inequality with $`I = \int_{\Omega \cap \operatorname{supp} \psi} ((u - k)^+)^2`, then
+$`z = \psi w \in W^{1,2}_0(\Omega)` has $`\|\nabla z\|^2 \le 2 ((1 + A) G^2 + B) I`,
+$`z^2 = \psi^2 ((u - l)^+)^2` almost everywhere, and $`z = 0` off
+$`\operatorname{supp} \psi \cap \{u > l\}`. -/
 private theorem exists_mem_w1p0Submodule_norm_gradient_sq_le_of_caccioppoli
     {u : W1p mu Omega 2} {k l : ℝ} (hkl : k < l)
     (hwLp : MemLp (fun x => max (W1p.value u x - k) 0) 2 (mu.restrict Omega))
@@ -155,23 +163,26 @@ private theorem exists_mem_w1p0Submodule_norm_gradient_sq_le_of_caccioppoli
       rw [max_eq_right (by linarith), mul_zero]
     · rw [image_eq_zero_of_notMem_tsupport hxT, zero_mul]
 
-/-- **De Giorgi's energy recursion.** Suppose that `W^{1,2}_0(Ω)` satisfies a Sobolev inequality
-`‖v‖_q ≤ S ‖∇v‖₂` for some exponent `q ≥ 2`. Let `u ∈ H¹(Ω)`, take levels `k < l` with
-`(u - k)⁺ ∈ L²(Ω)`, and a smooth `ψ` compactly supported in `Ω` with `‖∇ψ‖ ≤ G`. Write
-`w = (u - l)⁺` and `I = ∫_{Ω ∩ supp ψ} ((u - k)⁺)²`, and suppose that `w` satisfies the
-Caccioppoli inequality
+/-- *De Giorgi's energy recursion.* Suppose that $`W^{1,2}_0(\Omega)` satisfies a Sobolev inequality
+$`\|v\|_q \le S \|\nabla v\|_2` for some exponent $`q \ge 2`. Let $`u \in H^1(\Omega)`, take levels
+$`k < l` with $`(u - k)^+ \in L^2(\Omega)`, and a smooth {lean}`ψ` compactly supported in $`\Omega`
+with $`\|\nabla\psi\| \le G`. Write $`w = (u - l)^+` and
+$`I = \int_{\Omega \cap \operatorname{supp} \psi} ((u - k)^+)^2`, and suppose that $`w` satisfies
+the Caccioppoli inequality
 
-`∫_Ω ψ² ‖∇w‖² ≤ A ∫_Ω ‖∇ψ‖² w² + B I`
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 \le A \int_{\Omega} \|\nabla \psi\|^2 w^2 + B I`
 
-with `A ≥ 0`. Then
+with $`A \ge 0`. Then
 
-`∫_Ω ψ² w² ≤ 2 ((1 + A) G² + B) S² · I · (I / (l - k)²)^{1 - 2/q}`.
+$`\int_{\Omega} \psi^2 w^2 \le 2 ((1 + A) G^2 + B) S^2 \cdot I \cdot (I / (l - k)^2)^{1 - 2/q}`.
 
-The truncation at the higher level is controlled by a power `1 + (1 - 2/q) > 1` of the
-truncation at the lower level: this superlinear gain is what drives De Giorgi's iteration. For
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` the Caccioppoli inequality holds with `A = (2Λ/λ)²` and `B = 0`
-(`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`). For equations with a
-drift it carries a zeroth-order term `B ∫_Ω ψ² w²`, which is at most `B I` when `|ψ| ≤ 1`. -/
+The truncation at the higher level is controlled by a power $`1 + (1 - 2/q) > 1` of the truncation
+at the lower level: this superlinear gain is what drives De Giorgi's iteration. For
+$`-\partial_i(a^{ij} \partial_j u) \le 0` the Caccioppoli inequality holds with
+$`A = (2\Lambda/\lambda)^2` and $`B = 0`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic")}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`).
+For equations with a drift it carries a zeroth-order term $`B \int_{\Omega} \psi^2 w^2`, which is at
+most $`B I` when $`|\psi| \le 1`. -/
 theorem setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli {q : ℝ≥0∞} (hq : 2 ≤ q) {S : ℝ≥0}
     (hS : ∀ v ∈ w1p0Submodule mu Omega 2,
       eLpNorm (W1p.value v) q (mu.restrict Omega) ≤ S * ‖W1p.gradient v‖ₑ)
@@ -221,8 +232,9 @@ theorem setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli {q : ℝ≥0∞} (hq : 2
 
 /-! ### De Giorgi's iteration -/
 
-/-- The radii `r₀ = R/2 + R/2^{j+1}`, `r₁ = R/2 + R/2^{j+2}` and `ρ = (r₀ + r₁)/2` of one step of
-De Giorgi's iteration on balls are ordered `0 < r₁ < ρ < r₀ ≤ R`, with gap `ρ - r₁ = R/2^{j+3}`. -/
+/-- The radii $`r_0 = R/2 + R/2^{j+1}`, $`r_1 = R/2 + R/2^{j+2}` and $`\rho = (r_0 + r_1)/2` of one
+step of De Giorgi's iteration on balls are ordered $`0 < r_1 < \rho < r_0 \le R`, with gap
+$`\rho - r_1 = R/2^{j+3}`. -/
 private theorem sub_eq_div_two_pow_and_pos_and_lt_and_lt_and_le {R r₀ r₁ ρ : ℝ} (hR : 0 < R) {j : ℕ}
     (h₀ : r₀ = R / 2 + R / 2 ^ (j + 1))
     (h₁ : r₁ = R / 2 + R / 2 ^ (j + 2)) (hρ : ρ = (r₀ + r₁) / 2) :
@@ -243,8 +255,8 @@ private theorem sub_eq_div_two_pow_and_pos_and_lt_and_lt_and_le {R r₀ r₁ ρ 
     rw [h₀]
     linarith
 
-/-- The levels `k = k₀ + (K - K/2^j)` and `l = k₀ + (K - K/2^{j+1})` of one step of De Giorgi's
-iteration satisfy `k₀ ≤ k < l`, with gap `l - k = K/2^{j+1}`. -/
+/-- The levels $`k = k_0 + (K - K/2^j)` and $`l = k_0 + (K - K/2^{j+1})` of one step of De Giorgi's
+iteration satisfy $`k_0 \le k < l`, with gap $`l - k = K/2^{j+1}`. -/
 private theorem sub_eq_div_two_pow_and_le_and_lt {k₀ K k l : ℝ} (hK : 0 < K) {j : ℕ}
     (hk : k = k₀ + (K - K / 2 ^ j))
     (hl : l = k₀ + (K - K / 2 ^ (j + 1))) : l - k = K / 2 ^ (j + 1) ∧ k₀ ≤ k ∧ k < l := by
@@ -258,8 +270,8 @@ private theorem sub_eq_div_two_pow_and_le_and_lt {k₀ K k l : ℝ} (hK : 0 < K)
   linarith
 
 /-- The cutoff, zeroth-order and linear coefficients of one step of De Giorgi's iteration are at
-most a multiple of `4ʲ R⁻²`, since the cutoff has gradient at most `c / (R / 2^{j+3})` and
-`2^{j+1} ≤ 2 · 4ʲ`. -/
+most a multiple of $`4^j R^{-2}`, since the cutoff has gradient at most $`c / (R / 2^{j+3})` and
+$`2^{j+1} \le 2 \cdot 4^j`. -/
 private theorem one_add_mul_div_div_two_pow_sq_add_le {A B E c R : ℝ} (hB : 0 ≤ B) (hE : 0 ≤ E)
     (hR : 0 < R) (j : ℕ) :
     (1 + A) * (c / (R / 2 ^ (j + 3))) ^ 2 + (B + E * 2 ^ (j + 1)) ≤
@@ -280,9 +292,10 @@ private theorem one_add_mul_div_div_two_pow_sq_add_le {A B E c R : ℝ} (hB : 0 
   rw [hcR]
   linarith
 
-/-- The algebra closing one step of De Giorgi's iteration: with `Y` in place of the integral over
-the larger ball,
-`2 (M 4ʲ R⁻²) S² Y (Y / (K / 2^{j+1})²)^α = (2 M S² 4^α R⁻² (K²)^{-α}) (4 · 4^α)ʲ Y^{1+α}`. -/
+/-- The algebra closing one step of De Giorgi's iteration: with {lean}`Y` in place of the integral
+over the larger ball,
+$`2 (M 4^j R^{-2}) S^2 Y (Y / (K / 2^{j+1})^2)^{\alpha} = (2 M S^2 4^{\alpha} R^{-2} (K^2)^{-\alpha}) (4 \cdot 4^{\alpha})^j Y^{1+\alpha}`.
+-/
 private theorem mul_mul_div_div_two_pow_sq_rpow_eq {M S R Y K α : ℝ} {j : ℕ} (hY : 0 ≤ Y)
     (hK : 0 < K)
     (hα : 0 ≤ α) :
@@ -306,8 +319,9 @@ private theorem mul_mul_div_div_two_pow_sq_rpow_eq {M S R Y K α : ℝ} {j : ℕ
   rw [hdiv, hpow, ← hYpow, mul_pow]
   ring
 
-/-- For `0 ≤ ψ ≤ 1` and `k ≤ l`, `∫_Ω ψ² ((u - l)⁺)² ≤ ∫_{Ω ∩ supp ψ} ((u - k)⁺)²`: the
-zeroth-order term of the Caccioppoli inequality at the level `l`. -/
+/-- For $`0 \le \psi \le 1` and $`k \le l`,
+$`\int_{\Omega} \psi^2 ((u - l)^+)^2 \le \int_{\Omega \cap \operatorname{supp} \psi} ((u - k)^+)^2`:
+the zeroth-order term of the Caccioppoli inequality at the level {lean}`l`. -/
 private theorem setIntegral_sq_mul_posPart_sq_le {u : W1p mu Omega 2} {k l : ℝ} (hkl : k ≤ l)
     (hwk : MemLp (fun x => max (W1p.value u x - k) 0) 2 (mu.restrict Omega))
     (hwl : MemLp (fun x => max (W1p.value u x - l) 0) 2 (mu.restrict Omega))
@@ -321,10 +335,10 @@ private theorem setIntegral_sq_mul_posPart_sq_le {u : W1p mu Omega 2} {k l : ℝ
     exact pow_le_one₀ h0 h1) subset_rfl
     hwk.integrable_sq (value_posPartAboveOfMemLp_sq_le_ae hkl hwl)
 
-/-- For continuous `0 ≤ ψ ≤ 1`, `k ≤ l` and `l - k₀ ≤ N (l - k)`,
-`E (l - k₀) ∫_Ω ψ² (u - l)⁺ ≤ E N ∫_{Ω ∩ supp ψ} ((u - k)⁺)²`: the linear term of the
-Caccioppoli inequality above `k₀` at the level `l`, since `(l - k) (u - l)⁺ ≤ ((u - k)⁺)²`
-pointwise. -/
+/-- For continuous $`0 \le \psi \le 1`, $`k \le l` and $`l - k_0 \le N (l - k)`,
+$`E (l - k_0) \int_{\Omega} \psi^2 (u - l)^+ \le E N \int_{\Omega \cap \operatorname{supp} \psi} ((u - k)^+)^2`:
+the linear term of the Caccioppoli inequality above {lean}`k₀` at the level {lean}`l`, since
+$`(l - k) (u - l)^+ \le ((u - k)^+)^2` pointwise. -/
 private theorem mul_mul_setIntegral_sq_mul_posPart_le {u : W1p mu Omega 2} {k₀ k l E N : ℝ}
     (hE : 0 ≤ E) (hN : 0 ≤ N) (hkl : k ≤ l) (hlk₀ : l - k₀ ≤ N * (l - k))
     (hwk : MemLp (fun x => max (W1p.value u x - k) 0) 2 (mu.restrict Omega))
@@ -372,15 +386,16 @@ private theorem mul_mul_setIntegral_sq_mul_posPart_le {u : W1p mu Omega 2} {k₀
       _ ≤ ψ x ^ 2 * max (W1p.value u x - k) 0 ^ 2 :=
         mul_le_mul_of_nonneg_left hpt (sq_nonneg _)
 
-/-- One step of De Giorgi's iteration on balls. Suppose that the truncations `(u - l)⁺` at every
-level `l ≥ k₀` satisfy the Caccioppoli inequality with a linear term, with constants
-`A, B, E ≥ 0`, against every cutoff (`TauCeti.PDE.CaccioppoliAboveLinear`).
-Along the radii `rⱼ = R/2 + R/2^{j+1}`, shrinking from `R` to `R/2`, and the levels
-`kⱼ = k₀ + (K - K/2^j)`, rising from `k₀` to `k₀ + K`, the quantities
-`Yⱼ = ∫_{B(x₀, rⱼ)} ((u - kⱼ)⁺)²` satisfy `Yⱼ₊₁ ≤ C bʲ Yⱼ^{1 + α}` with `α = 1 - 2/q`,
-`b = 4 · 4^α` and `C` proportional to `R⁻² (K²)^{-α}`. The cutoff between `B(x₀, rⱼ₊₁)` and
-`B(x₀, rⱼ)` is supplied by `hc`, with gradient at most `c` over the gap. The linear term costs at
-most `2^{j+1} E` times the integral at the lower level, because the level gap is `K/2^{j+1}`. -/
+/-- One step of De Giorgi's iteration on balls. Suppose that the truncations $`(u - l)^+` at every
+level $`l \ge k_0` satisfy the Caccioppoli inequality with a linear term, with constants
+$`A, B, E \ge 0`, against every cutoff ({name}`TauCeti.PDE.CaccioppoliAboveLinear`). Along the radii
+$`r_j = R/2 + R/2^{j+1}`, shrinking from {lean}`R` to $`R/2`, and the levels
+$`k_j = k_0 + (K - K/2^j)`, rising from {lean}`k₀` to $`k_0 + K`, the quantities
+$`Y_j = \int_{B(x_0, r_j)} ((u - k_j)^+)^2` satisfy $`Y_{j+1} \le C b^j Y_j^{1 + \alpha}` with
+$`\alpha = 1 - 2/q`, $`b = 4 \cdot 4^{\alpha}` and $`C` proportional to $`R^{-2} (K^2)^{-\alpha}`.
+The cutoff between $`B(x_0, r_{j+1})` and $`B(x_0, r_j)` is supplied by {lean}`hc`, with gradient at
+most {lean}`c` over the gap. The linear term costs at most $`2^{j+1} E` times the integral at the
+lower level, because the level gap is $`K/2^{j+1}`. -/
 private theorem setIntegral_ball_max_sub_sq_succ_le {q : ℝ≥0∞} (hq : 2 ≤ q) {S : ℝ≥0}
     (hS : ∀ v ∈ w1p0Submodule mu Omega 2,
       eLpNorm (W1p.value v) q (mu.restrict Omega) ≤ S * ‖W1p.gradient v‖ₑ)
@@ -464,12 +479,13 @@ private theorem setIntegral_ball_max_sub_sq_succ_le {q : ℝ≥0∞} (hq : 2 ≤
   rw [← hα]
   gcongr
 
-/-- **De Giorgi's threshold.** Suppose that the truncations of `u` at every level `l ≥ k₀`
-satisfy the Caccioppoli inequality with a linear term, with constants `A, B, E ≥ 0`, and let `M`
-dominate the constant `2 (64 c² (1 + A) + (B + 2E) R²) S²` of the recursion of
-`setIntegral_ball_max_sub_sq_succ_le`. If `∫_{B(x₀, R)} ((u - k₀)⁺)²` lies below the threshold of
-the fast geometric convergence lemma for that recursion with `M` in place of its constant, at
-height `K > 0` above `k₀`, then `u ≤ k₀ + K` almost everywhere on `B(x₀, R/2)`. -/
+/-- *De Giorgi's threshold.* Suppose that the truncations of {lean}`u` at every level $`l \ge k_0`
+satisfy the Caccioppoli inequality with a linear term, with constants $`A, B, E \ge 0`, and let
+{lean}`M` dominate the constant $`2 (64 c^2 (1 + A) + (B + 2E) R^2) S^2` of the recursion of
+{name}`setIntegral_ball_max_sub_sq_succ_le`. If $`\int_{B(x_0, R)} ((u - k_0)^+)^2` lies below the
+threshold of the fast geometric convergence lemma for that recursion with {lean}`M` in place of its
+constant, at height $`K > 0` above {lean}`k₀`, then $`u \le k_0 + K` almost everywhere on
+$`B(x_0, R/2)`. -/
 private theorem ae_value_le_of_setIntegral_le {q : ℝ≥0∞} (hq : 2 ≤ q) {S : ℝ≥0}
     (hS : ∀ v ∈ w1p0Submodule mu Omega 2,
       eLpNorm (W1p.value v) q (mu.restrict Omega) ≤ S * ‖W1p.gradient v‖ₑ)
@@ -537,8 +553,8 @@ private theorem ae_value_le_of_setIntegral_le {q : ℝ≥0∞} (hq : 2 ≤ q) {S
   exact MeasureTheory.ae_le_of_setIntegral_max_sub_sq_eq_zero
     ((hint _ (by linarith)).mono_set hhalf) hZ0
 
-/-- Enlarging the recursion constant `2 (64 C² (1 + A) + B R²) S²` to `2 (64 C²) (1 + A + B R²) S²`
-is harmless when `C ≥ 1`. -/
+/-- Enlarging the recursion constant $`2 (64 C^2 (1 + A) + B R^2) S^2` to
+$`2 (64 C^2) (1 + A + B R^2) S^2` is harmless when $`C \ge 1`. -/
 private theorem mul_add_mul_sq_le_mul_add_mul_sq_of_one_le {C A B R S : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B)
     :
     2 * (64 * C ^ 2 * (1 + A) + B * R ^ 2) * S ^ 2 ≤
@@ -546,8 +562,10 @@ private theorem mul_add_mul_sq_le_mul_add_mul_sq_of_one_le {C A B R S : ℝ} (hC
   have hc64 : 0 ≤ 64 * C ^ 2 - 1 := by nlinarith
   nlinarith [mul_nonneg (sq_nonneg S) (mul_nonneg hc64 (mul_nonneg hB (sq_nonneg R)))]
 
-/-- The level gap `K = √(F^{1/α} b^{1/α²}) M^{1/(2α)} S^{1/α} R^{-1/α} √Y₀` makes `Y₀` exactly the
-threshold `(E₁ R⁻² (K²)^{-α})^{-1/α} b^{-1/α²}` of fast geometric convergence, `E₁ = F M S²`. -/
+/-- The level gap
+$`K = \sqrt{F^{1/\alpha} b^{1/\alpha^2}} M^{1/(2\alpha)} S^{1/\alpha} R^{-1/\alpha} \sqrt{Y}_0`
+makes {lean}`Y₀` exactly the threshold $`(E_1 R^{-2} (K^2)^{-\alpha})^{-1/\alpha} b^{-1/\alpha^2}`
+of fast geometric convergence, $`E_1 = F M S^2`. -/
 private theorem eq_mul_inv_mul_sq_rpow_neg_rpow_mul_rpow {α F b M S R Y₀ K E₁ : ℝ} (hα0 : 0 < α)
     (hF : 0 < F) (hb0 : 0 < b)
     (hM : 0 < M) (hS0 : 0 < S) (hR : 0 < R) (hY₀ : 0 ≤ Y₀) (hE₁ : E₁ = F * M * S ^ 2)
@@ -584,8 +602,8 @@ private theorem eq_mul_inv_mul_sq_rpow_neg_rpow_mul_rpow {α F b M S R Y₀ K E�
     Real.rpow_neg hR.le]
   field_simp
 
-/-- The degenerate `S = 0` case is impossible: if `B(x₀, R) ⊆ Ω` with `0 < R` and `q ≠ 0`, then
-no Sobolev inequality with constant `0` can hold on `W^{1,2}_0(Ω)`. -/
+/-- The degenerate $`S = 0` case is impossible: if $`B(x_0, R) \subseteq \Omega` with $`0 < R` and
+$`q \ne 0`, then no Sobolev inequality with constant $`0` can hold on $`W^{1,2}_0(\Omega)`. -/
 private theorem not_forall_eLpNorm_le_zero {q : ℝ≥0∞} (hq : q ≠ 0)
     {x₀ : EuclideanSpace ℝ ι} {R : ℝ} (hR : 0 < R)
     (hball : Metric.ball x₀ R ⊆ (Omega : Set (EuclideanSpace ℝ ι)))
@@ -618,14 +636,15 @@ private theorem not_forall_eLpNorm_le_zero {q : ℝ≥0∞} (hq : q ≠ 0)
   obtain ⟨_, h⟩ := h10.exists
   norm_num at h
 
-/-- **Local boundedness from the Caccioppoli and Sobolev inequalities.** Suppose that the
-truncations of `u` at every level `l ≥ k` satisfy the Caccioppoli inequality with a linear term,
-with constants `A, B, E ≥ 0`, that `(u - k)⁺ ∈ L²(Ω)`, and that `W^{1,2}_0(Ω)` satisfies a Sobolev
-inequality with exponent `q > 2` and constant `S`. Then on every ball `B(x₀, R) ⊆ Ω`, `u` is at
-most `k + D (1 + A + (B + 2E) R²)^{1/(2α)} S^{1/α} R^{-1/α} ‖(u - k)⁺‖_{L²(B(x₀, R))}`,
-`α = 1 - 2/q`, almost everywhere on `B(x₀, R/2)`, with `D` independent of `S`, `A`, `B`, `E` and
-`R`: this homogeneity in `S` is what makes the bound scale-invariant when `S` is the Sobolev
-constant of the ball `B(x₀, R)` itself. -/
+/-- *Local boundedness from the Caccioppoli and Sobolev inequalities.* Suppose that the truncations
+of $`u` at every level $`l \ge k` satisfy the Caccioppoli inequality with a linear term, with
+constants $`A, B, E \ge 0`, that $`(u - k)^+ \in L^2(\Omega)`, and that $`W^{1,2}_0(\Omega)`
+satisfies a Sobolev inequality with exponent $`q > 2` and constant $`S`. Then on every ball
+$`B(x_0, R) \subseteq \Omega`, $`u` is at most
+$`k + D (1 + A + (B + 2E) R^2)^{1/(2\alpha)} S^{1/\alpha} R^{-1/\alpha} \|(u - k)^+\|_{L^2(B(x_0, R))}`,
+$`\alpha = 1 - 2/q`, almost everywhere on $`B(x_0, R/2)`, with $`D` independent of $`S`, $`A`, $`B`,
+$`E` and $`R`: this homogeneity in $`S` is what makes the bound scale-invariant when $`S` is the
+Sobolev constant of the ball $`B(x_0, R)` itself. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_memLp
     {q : ℝ≥0∞} (hq : 2 < q) :
     ∃ D : ℝ, 0 < D ∧ ∀ {S : ℝ≥0} {Omega : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2}
@@ -689,8 +708,8 @@ theorem exists_ae_value_le_add_mul_rpow_mul_rpow_mul_rpow_mul_sqrt_setIntegral_o
     exact eq_mul_inv_mul_sq_rpow_neg_rpow_mul_rpow hα0 (by positivity) (by positivity)
       (by positivity) (NNReal.coe_pos.2 hS0) hR hY₀ (by simp only [N, F]; ring) rfl hK
 
-/-- For `δ = 1/(4n)` and `S = K R ^ (1 - n δ)`,
-`D₀ M ^ (1/(4δ)) S ^ (1/(2δ)) R ^ (-1/(2δ)) = D₀ K ^ (1/(2δ)) Mⁿ R ^ (-n/2)`. -/
+/-- For $`\delta = 1/(4n)` and $`S = K R^{1 - n \delta}`,
+$`D_0 M^{1/(4\delta)} S^{1/(2\delta)} R^{-1/(2\delta)} = D_0 K^{1/(2\delta)} M^n R^{-n/2}`. -/
 private theorem mul_rpow_mul_rpow_mul_rpow_neg_eq_mul_rpow_mul_pow_mul_rpow {n : ℕ}
     (hn : (0 : ℝ) < n) {δ : ℝ}
     (hδ : δ = (4 * (n : ℝ))⁻¹) {K R S : ℝ} {D₀ M : ℝ} (hK : 0 < K) (hR : 0 < R)
@@ -711,8 +730,9 @@ private theorem mul_rpow_mul_rpow_mul_rpow_neg_eq_mul_rpow_mul_pow_mul_rpow {n :
     _ = _ := by rw [← Real.rpow_add hR, hexp]
 
 /-- The scale-invariant local bound of
-`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear` when `Ω`
-is the ball `B(x₀, R)` itself, with the constant `1 + A + (B + 2E) R²` of the iteration. -/
+{forward}`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`
+when $`\Omega` is the ball $`B(x_0, R)` itself, with the constant $`1 + A + (B + 2E) R^2` of the
+iteration. -/
 private theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_eq_ball
     [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2} {k A B E : ℝ}
@@ -766,31 +786,32 @@ private theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_
   rw [hα] at hbound
   rwa [mul_rpow_mul_rpow_mul_rpow_neg_eq_mul_rpow_mul_pow_mul_rpow hn0 rfl hK hR hS] at hbound
 
-/-- **Local boundedness from the Caccioppoli inequality with a linear term (De Giorgi).** In
-every dimension `n ≥ 1` there is `D > 0`, depending on the dimension and the normalization of the
-additive Haar measure `mu`, such that the following holds. Let `u ∈ H¹(Ω)`, let `B(x₀, R) ⊆ Ω`
-and `k` be a level, and suppose that the restriction of `u` to the ball satisfies the
-Caccioppoli inequality with a linear term at every level `l ≥ k`: with `w = (u - l)⁺`, every
-smooth `ψ` compactly supported in `B(x₀, R)` satisfies
+/-- *Local boundedness from the Caccioppoli inequality with a linear term (De Giorgi).* In every
+dimension $`n \ge 1` there is $`D > 0`, depending on the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`u \in H^1(\Omega)`, let
+$`B(x_0, R) \subseteq \Omega` and $`k` be a level, and suppose that the restriction of $`u` to the
+ball satisfies the Caccioppoli inequality with a linear term at every level $`l \ge k`: with
+$`w = (u - l)^+`, every smooth $`\psi` compactly supported in $`B(x_0, R)` satisfies
 
-`∫ ψ² ‖∇w‖² ≤ A ∫ ‖∇ψ‖² w² + B ∫ ψ² w² + E (l - k) ∫ ψ² w`
+$`\int \psi^2 \|\nabla w\|^2 \le A \int \|\nabla \psi\|^2 w^2 + B \int \psi^2 w^2 + E (l - k) \int \psi^2 w`
 
-over `B(x₀, R)`, with `A, B, E ≥ 0`. Then
+over $`B(x_0, R)`, with $`A, B, E \ge 0`. Then
 
-`u ≤ k + D (1 + A + (B + E) R²)ⁿ R^{-n/2} (∫_{B(x₀, R)} ((u - k)⁺)²)^{1/2}` almost everywhere
-on `B(x₀, R/2)`.
+$`u \le k + D (1 + A + (B + E) R^2)^n R^{-n/2} (\int_{B(x_0, R)} ((u - k)^+)^2)^{1/2}` almost
+everywhere on $`B(x_0, R/2)`.
 
 Functions satisfying such Caccioppoli inequalities form the classes
-`TauCeti.PDE.CaccioppoliAboveLinear`. Weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`
-with `c` of either sign belong to such a class above the level `0`, with `E` proportional to the
-bound on `|c|`. In De Giorgi's iteration the levels `l` lie between `k` and `k + K` and are
-`K/2^{j+1}` apart at the `j`-th step, so the linear term costs at most `2^{j+1} E` times the
-truncation at the lower level, comparable to the factor `4ʲ` the cutoffs cost.
+{name}`TauCeti.PDE.CaccioppoliAboveLinear`. Weak subsolutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` with $`c` of either sign belong
+to such a class above the level $`0`, with $`E` proportional to the bound on $`|c|`. In De Giorgi's
+iteration the levels $`l` lie between $`k` and $`k + K` and are $`K/2^{j+1}` apart at the $`j`-th
+step, so the linear term costs at most $`2^{j+1} E` times the truncation at the lower level,
+comparable to the factor $`4^j` the cutoffs cost.
 
-The Sobolev inequality that drives De Giorgi's iteration is the one on `W^{1,2}_0(B(x₀, R))`,
-`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`, at an exponent `q > 2`
-with `1/2 - 1/q < 1/n`, which exists in every dimension. Its constant is a multiple of
-`R ^ (1 - n (1/2 - 1/q))`, and this power of `R` is exactly what turns the bound into the
+The Sobolev inequality that drives De Giorgi's iteration is the one on $`W^{1,2}_0(B(x_0, R))`,
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`, at an exponent $`q > 2`
+with $`1/2 - 1/q < 1/n`, which exists in every dimension. Its constant is a multiple of
+$`R^{1 - n (1/2 - 1/q)}`, and this power of $`R` is exactly what turns the bound into the
 scale-invariant one above. -/
 theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear
     [Nonempty ι] :
@@ -824,26 +845,29 @@ theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_cacciopp
   refine hx.trans ?_
   gcongr k + ?_ * _ * _
 
-/-- **Local boundedness from the Caccioppoli inequality (De Giorgi).** In every dimension
-`n ≥ 1` there is `D > 0`, depending on the dimension and the normalization of the additive Haar
-measure `mu`, such that the following holds. Let `u ∈ H¹(Ω)`, let `B(x₀, R) ⊆ Ω` and `k` be a
-level, and suppose that the restriction of `u` to the ball satisfies the Caccioppoli inequality
-at every level `l ≥ k`: with `w = (u - l)⁺`, every smooth `ψ` compactly supported in `B(x₀, R)`
-satisfies
+/-- *Local boundedness from the Caccioppoli inequality (De Giorgi).* In every dimension $`n \ge 1`
+there is $`D > 0`, depending on the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`u \in H^1(\Omega)`, let
+$`B(x_0, R) \subseteq \Omega` and $`k` be a level, and suppose that the restriction of $`u` to the
+ball satisfies the Caccioppoli inequality at every level $`l \ge k`: with $`w = (u - l)^+`, every
+smooth $`\psi` compactly supported in $`B(x_0, R)` satisfies
 
-`∫ ψ² ‖∇w‖² ≤ A ∫ ‖∇ψ‖² w² + B ∫ ψ² w²`
+$`\int \psi^2 \|\nabla w\|^2 \le A \int \|\nabla \psi\|^2 w^2 + B \int \psi^2 w^2`
 
-over `B(x₀, R)`, with `A, B ≥ 0`. Then
+over $`B(x_0, R)`, with $`A, B \ge 0`. Then
 
-`u ≤ k + D (1 + A + B R²)ⁿ R^{-n/2} (∫_{B(x₀, R)} ((u - k)⁺)²)^{1/2}` almost everywhere on
-`B(x₀, R/2)`.
+$`u \le k + D (1 + A + B R^2)^n R^{-n/2} \left(\int_{B(x_0, R)} ((u - k)^+)^2\right)^{1/2}` almost
+everywhere on $`B(x_0, R/2)`.
 
 Functions satisfying such Caccioppoli inequalities form De Giorgi's classes
-(`TauCeti.PDE.CaccioppoliAbove`). Weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` belong to them at every
-level with `B = 0`, which gives the scale-invariant bound
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`. A drift contributes the
-zeroth-order term `B ∫ ψ² w²`, which is why the bound depends on `B R²`. This is the case `E = 0`
-of `exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`. -/
+({name}`TauCeti.PDE.CaccioppoliAbove`). Weak subsolutions of
+$`-\partial_i(a^{ij} \partial_j u) \le 0` belong to them at every level with $`B = 0`, which gives
+the scale-invariant bound
+{name (scope := "TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic")}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`.
+A drift contributes the zeroth-order term $`B \int \psi^2 w^2`, which is why the bound depends on
+$`B R^2`. This is the case $`E = 0` of
+{name}`exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoliAboveLinear`.
+-/
 theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli
     [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2} {k A B : ℝ}
@@ -865,14 +889,15 @@ theorem exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_cacciopp
 
 /-! ### Transfers for local bounds -/
 
-/-- **From one-sided to two-sided local bounds.** If `u ∈ H¹(Ω)` and `-u` both satisfy the
-one-sided local bound above the level `0` on `B(x₀, R) ⊆ Ω` with the same constant `K ≥ 0`, that
-is `±u ≤ K ‖(±u)⁺‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`, then
+/-- *From one-sided to two-sided local bounds.* If $`u \in H^1(\Omega)` and $`-u` both satisfy the
+one-sided local bound above the level $`0` on $`B(x_0, R) \subseteq \Omega` with the same constant
+$`K \ge 0`, that is $`\pm u \le K \|(\pm u)^+\|_{L^2(B(x_0, R))}` almost everywhere on
+$`B(x_0, R/2)`, then
 
-`|u| ≤ K ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`|u| \le K \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
 This is how local boundedness of weak subsolutions gives local boundedness of weak solutions of
-linear equations, for which `u` and `-u` are both subsolutions. -/
+linear equations, for which {lean}`u` and $`-u` are both subsolutions. -/
 theorem ae_abs_value_le_mul_sqrt_setIntegral_of_ae_value_le
     {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι} {R K : ℝ} (hK : 0 ≤ K)
     (hball : Metric.ball x₀ R ⊆ (Omega : Set (EuclideanSpace ℝ ι)))
@@ -911,15 +936,15 @@ theorem ae_abs_value_le_mul_sqrt_setIntegral_of_ae_value_le
 
 end EnergyRecursion
 
-/-- **Transfer of local `L²` bounds above a level to `Lᵖ` bounds.** Fix `e`, `D ≥ 0` and
-`0 < p ≤ 2`. There is `C > 0` such that for every `u ∈ H¹(Ω)`, every level `k` and every ball
-`B(x₀, R) ⊆ Ω`, if `u ≤ k + D sᵉ ‖(u - k)⁺‖_{L²(B(y, s))}` almost everywhere on `B(y, s/2)` for
-every ball `B(y, s) ⊆ B(x₀, R)`, then
+/-- *Transfer of local $`L^2` bounds above a level to $`L^p` bounds.* Fix {lean}`e`, $`D \ge 0` and
+$`0 < p \le 2`. There is $`C > 0` such that for every $`u \in H^1(\Omega)`, every level $`k` and
+every ball $`B(x_0, R) \subseteq \Omega`, if $`u \le k + D s^e \|(u - k)^+\|_{L^2(B(y, s))}` almost
+everywhere on $`B(y, s/2)` for every ball $`B(y, s) \subseteq B(x_0, R)`, then
 
-`u ≤ k + C R^{2e/p} (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + C R^{2e/p} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-This is `TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball` applied to
-`(u - k)⁺`. -/
+This is {name}`TauCeti.exists_ae_le_mul_rpow_mul_setIntegral_rpow_of_forall_ball` applied to
+$`(u - k)^+`. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_ball (e : ℝ)
     (D : ℝ) (hD : 0 ≤ D) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)} {u : W1p mu Omega 2} {k : ℝ}

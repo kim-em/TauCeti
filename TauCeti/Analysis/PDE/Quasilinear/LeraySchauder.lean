@@ -6,56 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Quasilinear.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Schauder homotopy for quasilinear divergence-form equations
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set, let `A : Ω × ℝ → Mat(n + 1, ℝ)` be a Carathéodory
-coefficient, uniformly elliptic and bounded with constants `λ, Λ` in each value of its second
-argument, and let `g ∈ H¹(Ω)` and `ℓ ∈ H⁻¹(Ω)`. Freezing the coefficient at `v ∈ L²(Ω)` and solving
-the linear problem `-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, gives the frozen solution `S v`
-(`TauCeti.PDE.frozenSolution`). Its value `T v ∈ L²(Ω)` defines a continuous map `T` of `L²(Ω)`
-with relatively compact range, whose fixed points are the values of the weak solutions of the
-quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set, let
+$`A : \Omega \times \mathbb{R} \to \operatorname{Mat}(n + 1, \mathbb{R})` be a Carathéodory
+coefficient, uniformly elliptic and bounded with constants $`\lambda, \Lambda` in each value of its
+second argument, and let $`g \in H^1(\Omega)` and $`\mathcal{l} \in H^{-1}(\Omega)`. Freezing the
+coefficient at $`v \in L^2(\Omega)` and solving the linear problem
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, gives the frozen
+solution $`S v` ({name}`TauCeti.PDE.frozenSolution`). Its value $`T v \in L^2(\Omega)` defines a
+continuous map $`T` of $`L^2(\Omega)` with relatively compact range, whose fixed points are the
+values of the weak solutions of the quasilinear Dirichlet problem
 
-`-div (A(x, u) ∇u) = ℓ` in `Ω`, `u - g ∈ H¹₀(Ω)`.
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` in $`\Omega`, $`u - g \in H^1_0(\Omega)`.
 
-The Leray–Schauder method (Schaefer's form, `TauCeti.schaeferFixedPoint`) deforms this fixed-point
-equation through the family `v = θ T v`, `0 ≤ θ ≤ 1`, and asks for a bound on its solutions that
-does not depend on `θ`. This file identifies the deformed equations with the quasilinear problems
-with scaled data: since the frozen solution is homogeneous in `(g, ℓ)`
-(`TauCeti.PDE.smul_frozenSolution`), `v = θ T v` holds exactly when `v` is the value of a weak
-solution `u` of
+The Leray–Schauder method (Schaefer's form,
+{name (scope := "TauCeti.Analysis.Convex.SchauderFixedPoint")}`TauCeti.schaeferFixedPoint`) deforms
+this fixed-point equation through the family $`v = \theta T v`, $`0 \le \theta \le 1`, and asks for
+a bound on its solutions that does not depend on $`\theta`. This file identifies the deformed
+equations with the quasilinear problems with scaled data: since the frozen solution is homogeneous
+in $`(g, \mathcal{l})` ({name}`TauCeti.PDE.smul_frozenSolution`), $`v = \theta T v` holds exactly
+when $`v` is the value of a weak solution $`u` of
 
-`-div (A(x, u) ∇u) = θ ℓ` in `Ω`, `u - θ g ∈ H¹₀(Ω)`
+$`-\operatorname{div}(A(x, u) \nabla u) = \theta(\mathcal{l})` in $`\Omega`,
+$`u - \theta g \in H^1_0(\Omega)`
 
-(`TauCeti.PDE.eq_smul_value_frozenSolution_iff`). The energy bound for this problem therefore
-bounds every solution of the deformed equation, uniformly in `θ ∈ [0, 1]`: for `Ω ⊆ B(z, R)`,
+({forward}`TauCeti.PDE.eq_smul_value_frozenSolution_iff`). The energy bound for this problem
+therefore bounds every solution of the deformed equation, uniformly in $`\theta \in [0, 1]`: for
+$`\Omega \subseteq B(z, R)`,
 
-`‖v‖_{L²} ≤ θ (‖g‖ + 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ)`
+$`\|v\|_{L^2} \le \theta \left(\|g\| + 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda\right)`
 
-(`TauCeti.PDE.norm_le_of_eq_smul_value_frozenSolution`), so the solutions of the deformed equations
-form a bounded subset of `L²(Ω)` (`TauCeti.PDE.isBounded_setOf_eq_smul_value_frozenSolution`). This
-bound over `0 ≤ θ ≤ 1` implies the a priori hypothesis of Schaefer's theorem, which ranges over
-`0 < θ < 1`. The solution `u = θ S v`
-of the deformed problem is the frozen solution with data `θ g` and `θ ℓ`. The same deformation on
-the space `C(closure Ω)` of a bounded Lipschitz domain, with a Hölder bound uniform in `θ`, is in
-`TauCeti.Analysis.PDE.Quasilinear.ContinuousFrozenSolution`.
+({forward}`TauCeti.PDE.norm_le_of_eq_smul_value_frozenSolution`), so the solutions of the deformed
+equations form a bounded subset of $`L^2(\Omega)`
+({forward}`TauCeti.PDE.isBounded_setOf_eq_smul_value_frozenSolution`). This bound over
+$`0 \le \theta \le 1` implies the a priori hypothesis of Schaefer's theorem, which ranges over
+$`0 < \theta < 1`. The solution $`u = \theta S v` of the deformed problem is the frozen solution
+with data $`\theta g` and $`\theta \mathcal{l}`. The same deformation on the space
+$`C(\operatorname{closure}(\Omega))` of a bounded Lipschitz domain, with a Hölder bound uniform in
+$`\theta`, is in {module -checked}`TauCeti.Analysis.PDE.Quasilinear.ContinuousFrozenSolution`.
 
 ## Main declarations
 
-* `TauCeti.PDE.eq_smul_value_frozenSolution_iff`: the solutions of `v = θ T v` are the values of
-  the weak solutions of the quasilinear problem with data `θ g` and `θ ℓ`.
-* `TauCeti.PDE.norm_le_of_eq_smul_value_frozenSolution`: the a priori bound, linear in `θ`.
-* `TauCeti.PDE.isBounded_setOf_eq_smul_value_frozenSolution`: the solutions of the deformed
-  equations, `0 ≤ θ ≤ 1`, form a bounded set.
+* {forward}`TauCeti.PDE.eq_smul_value_frozenSolution_iff`: the solutions of $`v = \theta T v` are
+  the values of the weak solutions of the quasilinear problem with data $`\theta g` and
+  $`\theta \mathcal{l}`.
+* {forward}`TauCeti.PDE.norm_le_of_eq_smul_value_frozenSolution`: the a priori bound, linear in
+  $`\theta`.
+* {forward}`TauCeti.PDE.isBounded_setOf_eq_smul_value_frozenSolution`: the solutions of the deformed
+  equations, $`0 \le \theta \le 1`, form a bounded set.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 11.3 (the Leray–Schauder theorem in Schaefer's form) and Section 11.3 (its application
-  to quasilinear Dirichlet problems through the family `u = σ T u` and a priori estimates
-  uniform in `σ`).
+  to quasilinear Dirichlet problems through the family $`u = \sigma T u` and a priori estimates
+  uniform in $`\sigma`).
 -/
 
 public section
@@ -72,15 +83,17 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {lam Lam : ℝ} {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
 
-/-- **The Leray–Schauder deformation of the quasilinear Dirichlet problem.** Let `T` be the map
-of `L²(Ω)` sending `v` to the value `T v` of the frozen solution `S v` of
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`. Then `v = θ T v` exactly when `v` is the value of a
-weak solution `u` of the quasilinear problem with scaled data,
+/-- *The Leray–Schauder deformation of the quasilinear Dirichlet problem.* Let $`T` be the map of
+$`L^2(\Omega)` sending {lean}`v` to the value $`T v` of the frozen solution $`S v` of
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`. Then
+$`v = \theta T v` exactly when {lean}`v` is the value of a weak solution $`u` of the quasilinear
+problem with scaled data,
 
-`-div (A(x, u) ∇u) = θ ℓ` in `Ω`, `u - θ g ∈ H¹₀(Ω)`.
+$`-\operatorname{div}(A(x, u) \nabla u) = \theta(\mathcal{l})` in $`\Omega`,
+$`u - \theta g \in H^1_0(\Omega)`.
 
-At `θ = 1` these are the fixed points of `T`, the weak solutions of the quasilinear problem, and at
-`θ = 0` the only solution is `v = 0`. -/
+At $`\theta = 1` these are the fixed points of $`T`, the weak solutions of the quasilinear problem,
+and at $`\theta = 0` the only solution is $`v = 0`. -/
 theorem eq_smul_value_frozenSolution_iff
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -112,13 +125,15 @@ theorem eq_smul_value_frozenSolution_iff
       (eq_frozenSolution_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq hA hAm hAc hΩ hv hug
         hu)).trans key.symm
 
-/-- **The a priori bound along the Leray–Schauder deformation.** Let `Ω ⊆ B(z, R)`. Every
-solution `v ∈ L²(Ω)` of `v = θ T v`, where `T v` is the value of the frozen solution `S v` of
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, satisfies
+/-- *The a priori bound along the Leray–Schauder deformation.* Let $`\Omega \subseteq B(z, R)`.
+Every solution $`v \in L^2(\Omega)` of $`v = \theta T v`, where $`T v` is the value of the frozen
+solution $`S v` of $`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`,
+$`u - g \in H^1_0(\Omega)`, satisfies
 
-`‖v‖ ≤ |θ| (‖g‖ + 2 ((2R)² + 1) (‖ℓ‖ + Λ ‖g‖) / λ)`.
+$`\|v\| \le |\theta| \left(\|g\| + 2((2R)^2 + 1)(\|\mathcal{l}\| + \Lambda \|g\|) / \lambda\right)`.
 
-The bound depends on `A` only through `λ` and `Λ`; for `0 ≤ θ ≤ 1` it is uniform in `θ`. -/
+The bound depends on {lean}`A` only through $`\lambda` and $`\Lambda`; for $`0 \le \theta \le 1` it
+is uniform in {lean}`θ`. -/
 theorem norm_le_of_eq_smul_value_frozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -138,10 +153,12 @@ theorem norm_le_of_eq_smul_value_frozenSolution
     _ ≤ |θ| * (‖g‖ + 2 * ((2 * R) ^ 2 + 1) * (‖ℓ‖ + Lam * ‖g‖) / lam) :=
         mul_le_mul_of_nonneg_left hvS (abs_nonneg θ)
 
-/-- **Boundedness of the Leray–Schauder family.** The solutions `v ∈ L²(Ω)` of the deformed
-equations `v = θ T v`, `0 ≤ θ ≤ 1`, where `T v` is the value of the frozen solution `S v` of
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, form a bounded set. It implies the a priori hypothesis
-of Schaefer's fixed-point theorem `TauCeti.schaeferFixedPoint`, which ranges over `0 < θ < 1`. -/
+/-- *Boundedness of the Leray–Schauder family.* The solutions $`v \in L^2(\Omega)` of the deformed
+equations $`v = \theta T v`, $`0 \le \theta \le 1`, where $`T v` is the value of the frozen solution
+$`S v` of $`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, form a
+bounded set. It implies the a priori hypothesis of Schaefer's fixed-point theorem
+{name (scope := "TauCeti.Analysis.Convex.SchauderFixedPoint")}`TauCeti.schaeferFixedPoint`, which
+ranges over $`0 < \theta < 1`. -/
 theorem isBounded_setOf_eq_smul_value_frozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)

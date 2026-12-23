@@ -14,96 +14,103 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.Analysis.Normed.Operator.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison with the frozen-coefficient problem
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`,
 
-tested against test functions, with a variable coefficient matrix `a`, a vector field `G` and a
-scalar datum `f`. On an open `B ⊆ Ω`, freeze the coefficients at a constant elliptic matrix `A`,
-typically `A = a(x₀)` for a centre `x₀`, and let `w ∈ H¹(B)` be the weak solution of the frozen
-problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` in `B` with the boundary values of `u`, `u - w ∈ H¹₀(B)`. This file
-bounds the energy of the error `u - w`: if `‖a(x) - A‖ ≤ ε` on `B`, `A` has lower ellipticity
-constant `λ`, and `H¹₀(B)` satisfies the Poincaré inequality `‖v‖_{L²(B)} ≤ P ‖∇v‖_{L²(B)}`, then
+tested against test functions, with a variable coefficient matrix $`a`, a vector field $`G` and a
+scalar datum $`f`. On an open $`B \subseteq \Omega`, freeze the coefficients at a constant elliptic
+matrix $`A`, typically $`A = a(x_0)` for a centre $`x_0`, and let $`w \in H^1(B)` be the weak
+solution of the frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0` in $`B` with the boundary
+values of $`u`, $`u - w \in H^1_0(B)`. This file bounds the energy of the error $`u - w`: if
+$`\|a(x) - A\| \le \varepsilon` on $`B`, $`A` has lower ellipticity constant $`\lambda`, and
+$`H^1_0(B)` satisfies the Poincaré inequality $`\|v\|_{L^2(B)} \le P \|\nabla v\|_{L^2(B)}`, then
 
-`λ ‖∇(u - w)‖_{L²(B)} ≤ ε ‖∇u‖_{L²(B)} + ‖G - c‖_{L²(B)} + P ‖f‖_{L²(B)}`
+$`\lambda \|\nabla(u - w)\|_{L^2(B)} \le \varepsilon \|\nabla u\|_{L^2(B)} + \|G - c\|_{L^2(B)} + P \|f\|_{L^2(B)}`
 
-for every constant `c` such that `G - c ∈ L²(B)`. For `α`-Hölder coefficients and field on an
-open set `B ⊆ B(x₀, r)`, freezing at `x₀` makes the first two terms of order `r^α`, and the
-Poincaré constant of `B` is at most `2 r`:
+for every constant $`c` such that $`G - c \in L^2(B)`. For $`\alpha`-Hölder coefficients and field
+on an open set $`B \subseteq B(x_0, r)`, freezing at $`x_0` makes the first two terms of order
+$`r^{\alpha}`, and the Poincaré constant of $`B` is at most $`2 r`:
 
-`λ ‖∇(u - w)‖_{L²(B)} ≤ r^α ([a]_α ‖∇u‖_{L²(B)} + [G]_α |B|^{1/2}) + 2 r ‖f‖_{L²(B)}`.
+$`\lambda \|\nabla(u - w)\|_{L^2(B)} \le r^{\alpha} ([a]_{\alpha} \|\nabla u\|_{L^2(B)} + [G]_{\alpha} |B|^{1/2}) + 2 r \|f\|_{L^2(B)}`.
 
 This is the comparison step of Campanato's approach to the Schauder estimates for equations with
-Hölder continuous coefficients. Squared, it bounds `∫_B ‖∇u - ∇w‖²` by
-`3 (1 + ω) λ⁻² (r^{2α} ([a]_α² ∫_B ‖∇u‖² + [G]_α² r^{n+1}) + 4 r² ∫_B f²)` on `B = B(x₀, r)`,
-where `ω` is the volume of the unit ball. Together with the decay of solutions of the frozen
-problem on concentric balls
-(`TauCeti.PDE.setIntegral_ball_norm_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`), the
-coefficient term plays the role of the perturbation `ε` in the iteration lemma
-`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add` and the data terms that of its
-inhomogeneity. For `a = 1`, `A = 1` and `f = 0` the coefficient term vanishes and the estimate is
-the one behind `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`.
+Hölder continuous coefficients. Squared, it bounds $`\int_B \|\nabla u - \nabla w\|^2` by
+$`3 (1 + \omega) \lambda^{-2} (r^{2\alpha} ([a]_{\alpha}^2 \int_B \|\nabla u\|^2 + [G]_{\alpha}^2 r^{n+1}) + 4 r^2 \int_B f^2)`
+on $`B = B(x_0, r)`, where $`\omega` is the volume of the unit ball. Together with the decay of
+solutions of the frozen problem on concentric balls
+({name (scope := "TauCeti.Analysis.PDE.Regularity.ConstantCoefficientDecay")}`TauCeti.PDE.setIntegral_ball_norm_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`),
+the coefficient term plays the role of the perturbation $`\varepsilon` in the iteration lemma
+{name (scope := "TauCeti.Analysis.SpecificLimits.DecayIteration")}`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`
+and the data terms that of its inhomogeneity. For $`a = 1`, $`A = 1` and $`f = 0` the coefficient
+term vanishes and the estimate is the one behind
+{name (scope := "TauCeti.Analysis.PDE.Regularity.GradientHolder")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`.
 
-For `f = 0`, keeping the local deviation `θ(x) = ‖a(x) - A‖` in place of its supremum `ε` gives
-the sharper
+For $`f = 0`, keeping the local deviation $`\theta(x) = \|a(x) - A\|` in place of its supremum
+$`\varepsilon` gives the sharper
 
-`∫_B ‖∇u - ∇w‖² ≤ (2 / λ²) (∫_B θ² ‖∇u‖² + ∫_B ‖G - c‖²)`,
+$`\int_B \|\nabla u - \nabla w\|^2 \le (2 / \lambda^2) (\int_B \theta^2 \|\nabla u\|^2 + \int_B \|G - c\|^2)`,
 
-whose coefficient term is small when `θ` is small in mean and `∇u` is slightly more than square
-integrable. This is the comparison step for coefficients of vanishing mean oscillation.
+whose coefficient term is small when $`\theta` is small in mean and $`\nabla u` is slightly more
+than square integrable. This is the comparison step for coefficients of vanishing mean oscillation.
 
 The coefficient oscillation is measured in the operator norm of the attached bilinear forms
-`TauCeti.PDE.matrixBilinearForm`, as in the Lipschitz hypothesis of whole-space `H²` regularity.
+{name}`TauCeti.PDE.matrixBilinearForm`, as in the Lipschitz hypothesis of whole-space $`H^2`
+regularity.
 
 ## The argument
 
-Since constants have zero divergence, `u` satisfies
-`a(u, v) = ⟪G - c, ∇v⟫_{L²(B)} + ⟪f, v⟫_{L²(B)}` on `B` against all of `H¹₀(B)`
-(`TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner_add_inner`). Adding `-∂ᵢ((A - a)ⁱʲ ∂ⱼu)` to
-both sides, `u` solves the frozen equation
+Since constants have zero divergence, $`u` satisfies
+$`a(u, v) = \langle G - c, \nabla v \rangle_{L^2(B)} + \langle f, v \rangle_{L^2(B)}` on $`B`
+against all of $`H^1_0(B)` ({name}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner_add_inner`).
+Adding $`-\partial_i((A - a)^{ij} \partial_j u)` to both sides, $`u` solves the frozen equation
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) = f - div (G - c + (A - a) ∇u)` on `B`,
+$`-\partial_i(A^{ij} \partial_j u) = f - \operatorname{div}(G - c + (A - a) \nabla u)` on $`B`,
 
-whose field is square integrable with norm at most `‖G - c‖_{L²(B)} + ‖θ ∇u‖_{L²(B)}`, where
-`θ(x) = ‖a(x) - A‖` and `‖θ ∇u‖_{L²(B)} ≤ ε ‖∇u‖_{L²(B)}`, while the Poincaré inequality bounds
-the pairing of `f` with `v ∈ H¹₀(B)` by `P ‖f‖_{L²(B)} ‖∇v‖_{L²(B)}`. The energy estimate for the
-replacement relative to the elliptic matrix `A`
-(`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le_add`) bounds `λ ‖∇(u - w)‖_{L²(B)}` by
-the sum of these.
+whose field is square integrable with norm at most
+$`\|G - c\|_{L^2(B)} + \|\theta \nabla u\|_{L^2(B)}`, where $`\theta(x) = \|a(x) - A\|` and
+$`\|\theta \nabla u\|_{L^2(B)} \le \varepsilon \|\nabla u\|_{L^2(B)}`, while the Poincaré inequality
+bounds the pairing of $`f` with $`v \in H^1_0(B)` by $`P \|f\|_{L^2(B)} \|\nabla v\|_{L^2(B)}`. The
+energy estimate for the replacement relative to the elliptic matrix $`A`
+({name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sub_le_add`) bounds
+$`\lambda \|\nabla(u - w)\|_{L^2(B)}` by the sum of these.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le`: the comparison estimate
-  for a frozen elliptic matrix `A` with `‖a - A‖ ≤ ε` on `B`.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`: its squared form with the
-  coefficient term weighted by the local deviation `‖a(x) - A‖²`.
-* `TauCeti.PDE.aestronglyMeasurable_of_holderOnWith_matrixBilinearForm` and
-  `TauCeti.PDE.memLp_energyIntegrand_of_holderOnWith`: inside a set on which `a` is `α`-Hölder,
-  `a` is measurable and its energy integrands are essentially bounded where it is elliptic.
-* `TauCeti.PDE.memLp_energyIntegrand_and_memLp_of_holderOnWith`: on an open set of finite
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le`: the comparison
+  estimate for a frozen elliptic matrix $`A` with $`\|a - A\| \le \varepsilon` on $`B`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`: its squared form
+  with the coefficient term weighted by the local deviation $`\|a(x) - A\|^2`.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_of_holderOnWith_matrixBilinearForm` and
+  {forward}`TauCeti.PDE.memLp_energyIntegrand_of_holderOnWith`: inside a set on which $`a` is
+  $`\alpha`-Hölder, $`a` is measurable and its energy integrands are essentially bounded where it is
+  elliptic.
+* {forward}`TauCeti.PDE.memLp_energyIntegrand_and_memLp_of_holderOnWith`: on an open set of finite
   measure, Hölder elliptic coefficients give an essentially bounded energy integrand and a
   bounded Hölder field is square integrable.
-* `TauCeti.PDE.holderOnWith_continuousLinearMapOfBilin_flip_matrixBilinearForm`: for a constant
-  vector `p`, the field `x ↦ a(x) p`, written as a Riesz representative, is Hölder with constant
-  `K_a ‖p‖`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`: on an
-  open set inside a ball `B(x₀, r)`, the replacement frozen at `x₀` exists and its error is
-  `O(r^α)` for `α`-Hölder coefficients and field, plus `2 r ‖f‖_{L²(B)}`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_frozen_setIntegral_norm_gradient_sub_sq_le`: the squared
-  form of this estimate on a ball `B(x₀, r)`,
-  `∫_{B_r} ‖∇u - ∇w‖² ≤ 3 (1 + ω) (r^{2α} ([a]_α² ∫_{B_r} ‖∇u‖² + [G]_α² r^{n+1}) + 4 r² ∫_{B_r} f²)
-  / λ²`.
+* {forward}`TauCeti.PDE.holderOnWith_continuousLinearMapOfBilin_flip_matrixBilinearForm`: for a
+  constant vector $`p`, the field $`x \mapsto a(x) p`, written as a Riesz representative, is Hölder
+  with constant $`K_a \|p\|`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`:
+  on an open set inside a ball $`B(x_0, r)`, the replacement frozen at $`x_0` exists and its error
+  is $`O(r^{\alpha})` for $`\alpha`-Hölder coefficients and field, plus $`2 r \|f\|_{L^2(B)}`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_frozen_setIntegral_norm_gradient_sub_sq_le`: the
+  squared form of this estimate on a ball $`B(x_0, r)`,
+  $`\int_{B_r} \|\nabla u - \nabla w\|^2 \le 3 (1 + \omega) (r^{2\alpha} ([a]_{\alpha}^2 \int_{B_r} \|\nabla u\|^2 + [G]_{\alpha}^2 r^{n+1}) + 4 r^2 \int_{B_r} f^2) / \lambda^2`.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates for equations with
   variable coefficients, by freezing the coefficients).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 3.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 3.
 -/
 
 public section
@@ -121,10 +128,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure]
 
 /-- The common step of the frozen comparison estimates. Since constants have zero divergence and
-`-∂ᵢ((A - a)ⁱʲ ∂ⱼu)` may be added to both sides, `u` solves the frozen equation
-`-∂ᵢ(Aⁱʲ ∂ⱼu) = f - div (G - c + (A - a) ∇u)` on `B`, so if the pairing of `f` with `v ∈ H¹₀(B)`
-is at most `L ‖∇v‖_{L²(B)}`, then the energy distance between `u` and the replacement is at most
-the sum of the `L²(B)` norms of the two parts of the field and `L`. -/
+$`-\partial_i((A - a)^{ij} \partial_j u)` may be added to both sides, {lean}`u` solves the frozen
+equation $`-\partial_i(A^{ij} \partial_j u) = f - \operatorname{div}(G - c + (A - a) \nabla u)` on
+{lean}`B`, so if the pairing of {lean}`f` with $`v \in H^1_0(B)` is at most
+$`L \|\nabla v\|_{L^2(B)}`, then the energy distance between {lean}`u` and the replacement is at
+most the sum of the $`L^2(B)` norms of the two parts of the field and {lean}`L`. -/
 private theorem UniformlyEllipticOn.exists_memLp_mul_norm_gradient_restrictL_sub_le
     {Omega B : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : UniformlyEllipticOn (B : Set (EuclideanSpace ℝ ι)) (fun _ => A) lam Lam)
@@ -196,16 +204,20 @@ private theorem UniformlyEllipticOn.exists_memLp_mul_norm_gradient_restrictL_sub
     (ℓ := fun v => ⟪hf.toLp, W1p.value (v : W1p mu B 2)⟫_ℝ) hL hℓ hF).trans
     (add_le_add_left (norm_add_le _ _) _)⟩
 
-/-- **Comparison with the frozen problem.** Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G`
-weakly on `Ω`, tested against test functions, let `B ⊆ Ω` be open, and let `A` be a constant
-matrix, uniformly elliptic with lower constant `λ`, with `‖a(x) - A‖ ≤ ε` for `x ∈ B` in the
-operator norm of the attached bilinear forms. Let `f ∈ L²(B)` and suppose that its pairing with
-`v ∈ H¹₀(B)` is at most `L ‖∇v‖_{L²(B)}`; by the Poincaré inequality `‖v‖_{L²(B)} ≤ P ‖∇v‖_{L²(B)}`
-one may take `L = P ‖f‖_{L²(B)}`, and for `f = 0` one may take `L = 0` on any open `B`. If
-`w ∈ H¹(B)` has the boundary values of `u`, `u - w ∈ H¹₀(B)`, and solves the frozen problem
-`-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly on `B`, then for every constant `c` with `G - c ∈ L²(B)`
+/-- *Comparison with the frozen problem.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`\Omega`, tested against
+test functions, let $`B \subseteq \Omega` be open, and let {lean}`A` be a constant matrix, uniformly
+elliptic with lower constant $`\lambda`, with $`\|a(x) - A\| \le \varepsilon` for $`x \in B` in the
+operator norm of the attached bilinear forms. Let $`f \in L^2(B)` and suppose that its pairing with
+$`v \in H^1_0(B)` is at most $`L \|\nabla v\|_{L^2(B)}`; by the Poincaré inequality
+$`\|v\|_{L^2(B)} \le P \|\nabla v\|_{L^2(B)}` one may take $`L = P \|f\|_{L^2(B)}`, and for $`f = 0`
+one may take $`L = 0` on any open {lean}`B`. If $`w \in H^1(B)` has the boundary values of
+{lean}`u`, $`u - w \in H^1_0(B)`, and solves the frozen problem
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly on {lean}`B`, then for every constant {lean}`c` with
+$`G - c \in L^2(B)`
 
-`λ ‖∇(u - w)‖_{L²(B)} ≤ ε ‖∇u‖_{L²(B)} + ‖G - c‖_{L²(B)} + L`. -/
+$`\lambda \|\nabla(u - w)\|_{L^2(B)} \le \varepsilon \|\nabla u\|_{L^2(B)} + \|G - c\|_{L^2(B)} + L`.
+-/
 theorem UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le
     {Omega B : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : UniformlyEllipticOn (B : Set (EuclideanSpace ℝ ι)) (fun _ => A) lam Lam)
@@ -237,19 +249,21 @@ theorem UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le
     exact (norm_sub_rev (matrixBilinearForm A) (matrixBilinearForm (a x))).trans_le (haA x hxB)
   linarith
 
-/-- **Comparison with the frozen problem, with a variable coefficient deviation.** Let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `Ω`, tested against test functions, let
-`B ⊆ Ω` be open, and let `A` be a constant matrix, uniformly elliptic with lower constant `λ`, such
-that the deviation `θ(x) = ‖a(x) - A‖`, in the operator norm of the attached bilinear forms, is
-bounded on `B`. If `w ∈ H¹(B)` has the boundary values of `u`, `u - w ∈ H¹₀(B)`, and solves the
-frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly on `B`, then for every constant `c` with `G - c ∈ L²(B)`
+/-- *Comparison with the frozen problem, with a variable coefficient deviation.* Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on
+$`\Omega`, tested against test functions, let $`B \subseteq \Omega` be open, and let {lean}`A` be a
+constant matrix, uniformly elliptic with lower constant $`\lambda`, such that the deviation
+$`\theta(x) = \|a(x) - A\|`, in the operator norm of the attached bilinear forms, is bounded on
+{lean}`B`. If $`w \in H^1(B)` has the boundary values of {lean}`u`, $`u - w \in H^1_0(B)`, and
+solves the frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0` weakly on {lean}`B`, then for
+every constant {lean}`c` with $`G - c \in L^2(B)`
 
-`∫_B ‖∇u - ∇w‖² ≤ (2 / λ²) (∫_B θ² ‖∇u‖² + ∫_B ‖G - c‖²)`.
+$`\int_B \|\nabla u - \nabla w\|^2 \le (2 / \lambda^2) (\int_B \theta^2 \|\nabla u\|^2 + \int_B \|G - c\|^2)`.
 
-Unlike `UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le`, the coefficient term weighs `‖∇u‖²`
-by the local deviation `θ²` rather than by its supremum, so it is small whenever `θ` is small in
-mean and `∇u` is slightly more than square integrable. This is the form needed for coefficients of
-vanishing mean oscillation. -/
+Unlike {name}`UniformlyEllipticOn.mul_norm_gradient_restrictL_sub_le`, the coefficient term weighs
+$`\|\nabla u\|^2` by the local deviation $`\theta^2` rather than by its supremum, so it is small
+whenever $`\theta` is small in mean and $`\nabla u` is slightly more than square integrable. This is
+the form needed for coefficients of vanishing mean oscillation. -/
 theorem UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le
     {Omega B : Opens (EuclideanSpace ℝ ι)} {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : UniformlyEllipticOn (B : Set (EuclideanSpace ℝ ι)) (fun _ => A) lam Lam)
@@ -308,8 +322,9 @@ theorem UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le
     _ ≤ _ := by linarith
 
 omit [DecidableEq ι] [mu.IsAddHaarMeasure] in
-/-- On a measurable set `B` inside a set `S` on which the bilinear forms of `a` are `α`-Hölder,
-with `α > 0`, the coefficient matrix `a` is almost everywhere strongly measurable on `B`. -/
+/-- On a measurable set {lean}`B` inside a set {lean}`S` on which the bilinear forms of {lean}`a`
+are {lean}`α`-Hölder, with $`\alpha > 0`, the coefficient matrix {lean}`a` is almost everywhere
+strongly measurable on {lean}`B`. -/
 theorem aestronglyMeasurable_of_holderOnWith_matrixBilinearForm {B S : Set (EuclideanSpace ℝ ι)}
     (hB : MeasurableSet B) (hBS : B ⊆ S) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {α Ka : ℝ≥0}
     (hα : 0 < α) (haK : HolderOnWith Ka α (fun x => matrixBilinearForm (a x)) S) :
@@ -318,9 +333,9 @@ theorem aestronglyMeasurable_of_holderOnWith_matrixBilinearForm {B S : Set (Eucl
     ((haK.continuousOn hα).mono hBS)).aestronglyMeasurable hB
 
 omit [DecidableEq ι] in
-/-- If the bilinear forms of `a` are `α`-Hölder with constant `K_a` on `s`, then for a constant
-vector `p` the field `x ↦ a(x) p`, the Riesz representative of `η ↦ ηᵀ a(x) p`, is `α`-Hölder on
-`s` with constant `K_a ‖p‖`. -/
+/-- If the bilinear forms of {lean}`a` are {lean}`α`-Hölder with constant $`K_a` on {lean}`s`, then
+for a constant vector {lean}`p` the field $`x \mapsto a(x) p`, the Riesz representative of
+$`\eta \mapsto \eta^T a(x) p`, is {lean}`α`-Hölder on {lean}`s` with constant $`K_a \|p\|`. -/
 theorem holderOnWith_continuousLinearMapOfBilin_flip_matrixBilinearForm
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {s : Set (EuclideanSpace ℝ ι)} {α Ka : ℝ≥0}
     (haK : HolderOnWith Ka α (fun x => matrixBilinearForm (a x)) s) (p : EuclideanSpace ℝ ι) :
@@ -329,9 +344,9 @@ theorem holderOnWith_continuousLinearMapOfBilin_flip_matrixBilinearForm
   (toDual ℝ (EuclideanSpace ℝ ι)).symm.isometry.comp_holderOnWith (haK.clm_flip.clm_apply_const p)
 
 omit [mu.IsAddHaarMeasure] in
-/-- On an open set `B` inside a set `S` on which the bilinear forms of `a` are `α`-Hölder, with
-`α > 0`, and on which `a` is uniformly elliptic, the energy integrands of `a` are essentially
-bounded. -/
+/-- On an open set {lean}`B` inside a set {lean}`S` on which the bilinear forms of {lean}`a` are
+{lean}`α`-Hölder, with $`\alpha > 0`, and on which {lean}`a` is uniformly elliptic, the energy
+integrands of {lean}`a` are essentially bounded. -/
 theorem memLp_energyIntegrand_of_holderOnWith {B : Opens (EuclideanSpace ℝ ι)}
     {S : Set (EuclideanSpace ℝ ι)} (hBS : (B : Set (EuclideanSpace ℝ ι)) ⊆ S)
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -344,10 +359,10 @@ theorem memLp_energyIntegrand_of_holderOnWith {B : Opens (EuclideanSpace ℝ ι)
     (fun _ _ => by simp) (fun _ _ => by simp)
 
 omit [mu.IsAddHaarMeasure] in
-/-- **Integrability of Hölder data on a piece of finite measure.** On an open set `D` of finite
-measure inside `t`, a uniformly elliptic coefficient `a` that is Hölder on `t` defines an
-essentially bounded energy integrand, and a field `G` that is Hölder and bounded on `t` is
-square integrable. -/
+/-- *Integrability of Hölder data on a piece of finite measure.* On an open set {lean}`D` of finite
+measure inside {lean}`t`, a uniformly elliptic coefficient {lean}`a` that is Hölder on {lean}`t`
+defines an essentially bounded energy integrand, and a field {lean}`G` that is Hölder and bounded on
+{lean}`t` is square integrable. -/
 theorem memLp_energyIntegrand_and_memLp_of_holderOnWith {α : ℝ≥0} (hα : 0 < α)
     {D : Opens (EuclideanSpace ℝ ι)} [IsFiniteMeasure (mu.restrict (D : Set (EuclideanSpace ℝ ι)))]
     {t : Set (EuclideanSpace ℝ ι)} (hDt : (D : Set (EuclideanSpace ℝ ι)) ⊆ t)
@@ -363,19 +378,22 @@ theorem memLp_energyIntegrand_and_memLp_of_holderOnWith {α : ℝ≥0} (hα : 0 
       D.isOpen.measurableSet) _
       ((ae_restrict_mem D.isOpen.measurableSet).mono fun x hx => hGM x (hDt hx))⟩
 
-/-- **The replacement frozen at a centre.** Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G`
-weakly on `Ω ⊆ ℝ^{n+1}`, tested against test functions, let `B ⊆ Ω` be open with
-`B ⊆ B(x₀, r)`, and let `a` be uniformly elliptic with constants `0 < λ ≤ Λ` on a set
-containing `x₀`. Suppose that on `B(x₀, r)` the coefficients are `α`-Hölder with constant `K_a`,
-in the operator norm of the attached bilinear forms, and `G` is `α`-Hölder with constant `K_G`,
-where `α > 0`, and that `f ∈ L²(B)`. Then there is `w ∈ H¹(B)` with the boundary values of `u`,
-`u - w ∈ H¹₀(B)`, solving the problem `-∂ᵢ(a(x₀)ⁱʲ ∂ⱼw) = 0` with coefficients frozen at `x₀`
-weakly on `B`, such that
+/-- *The replacement frozen at a centre.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, tested against test functions, let $`B \subseteq \Omega` be
+open with $`B \subseteq B(x_0, r)`, and let {lean}`a` be uniformly elliptic with constants
+$`0 < \lambda \le \Lambda` on a set containing {lean}`x₀`. Suppose that on $`B(x_0, r)` the
+coefficients are {lean}`α`-Hölder with constant $`K_a`, in the operator norm of the attached
+bilinear forms, and {lean}`G` is {lean}`α`-Hölder with constant $`K_G`, where $`\alpha > 0`, and
+that $`f \in L^2(B)`. Then there is $`w \in H^1(B)` with the boundary values of {lean}`u`,
+$`u - w \in H^1_0(B)`, solving the problem $`-\partial_i(a(x_0)^{ij} \partial_j w) = 0` with
+coefficients frozen at {lean}`x₀` weakly on {lean}`B`, such that
 
-`λ ‖∇(u - w)‖_{L²(B)} ≤ r^α (K_a ‖∇u‖_{L²(B)} + K_G |B|^{1/2}) + 2 r ‖f‖_{L²(B)}`.
+$`\lambda \|\nabla(u - w)\|_{L^2(B)} \le r^{\alpha} (K_a \|\nabla u\|_{L^2(B)} + K_G |B|^{1/2}) + 2 r \|f\|_{L^2(B)}`.
 
 The replacement is unique, by
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`. -/
+{name}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
+-/
 theorem UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le {n : ℕ}
     {Omega B : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -452,9 +470,9 @@ theorem UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_l
           KG * √(volume.real (B : Set (EuclideanSpace ℝ (Fin (n + 1)))))) +
           2 * r * ‖hf.toLp‖ := by ring
 
-/-- Squaring the energy estimate `λ E ≤ t (K_a X + K_G Y) + 2 r F` of a frozen replacement, with
-`X² = Φ`, `Y² ≤ ω V` and `F² = I`. Here `Y²` is the volume of the domain of the replacement, at
-most the volume `ω V` of a ball containing it. -/
+/-- Squaring the energy estimate $`\lambda E \le t (K_a X + K_G Y) + 2 r F` of a frozen replacement,
+with $`X^2 = \Phi`, $`Y^2 \le \omega V` and $`F^2 = I`. Here $`Y^2` is the volume of the domain of
+the replacement, at most the volume $`\omega V` of a ball containing it. -/
 theorem sq_le_of_mul_le_mul_add_mul_add {lam t E X Y Ka KG ω V Φ r F I : ℝ}
     (hlam : 0 < lam) (hE : 0 ≤ E) (hω : 0 ≤ ω) (hV : 0 ≤ V)
     (hest : lam * E ≤ t * (Ka * X + KG * Y) + 2 * r * F) (hXΦ : X ^ 2 = Φ) (hYV : Y ^ 2 ≤ ω * V)
@@ -480,10 +498,11 @@ theorem sq_le_of_mul_le_mul_add_mul_add {lam t E X Y Ka KG ω V Φ r F I : ℝ}
   rw [mul_div_assoc', le_div_iff₀ (by positivity), mul_comm, ← mul_pow]
   nlinarith
 
-/-- The error term `(r^{2α} (K_a² Φ + K_G² d) + 4 r² I) / λ²` of the comparison with a frozen
-problem is at most `(1 + λ⁻²) (r^{2α} (K_a / λ)² Φ + r^{2α} K_G² d + 4 r² I)`: the coefficient
-term enters the decay steps through `K = K_a / λ`, and the data term `D = r^{2α} K_G² d + 4 r² I`
-does not depend on `λ`. -/
+/-- The error term $`(r^{2\alpha} (K_a^2 \Phi + K_G^2 d) + 4 r^2 I) / \lambda^2` of the comparison
+with a frozen problem is at most
+$`(1 + \lambda^{-2}) (r^{2\alpha} (K_a / \lambda)^2 \Phi + r^{2\alpha} K_G^2 d + 4 r^2 I)`: the
+coefficient term enters the decay steps through $`K = K_a / \lambda`, and the data term
+$`D = r^{2\alpha} K_G^2 d + 4 r^2 I` does not depend on $`\lambda`. -/
 theorem rpow_mul_add_mul_div_sq_le {r α Ka KG Φ d I lam : ℝ} (hr : 0 ≤ r) (hΦ : 0 ≤ Φ)
     (hd : 0 ≤ d) (hI : 0 ≤ I) :
     (r ^ (2 * α) * (Ka ^ 2 * Φ + KG ^ 2 * d) + 4 * r ^ 2 * I) / lam ^ 2 ≤
@@ -503,13 +522,14 @@ theorem rpow_mul_add_mul_div_sq_le {r α Ka KG Φ d I lam : ℝ} (hr : 0 ≤ r) 
   rw [heq]
   nlinarith [mul_nonneg (inv_nonneg.2 (sq_nonneg lam)) h1]
 
-/-- The constants of a comparison estimate combine into one: if `Y ≤ 4 D q X + (4 D + 2) E`,
-`E ≤ 3 (1 + ω) e` and `e ≤ (1 + l) e'`, then `Y ≤ A q X + A e'` with
-`A = 3 (1 + ω) (4 (D + D') + 2) (1 + l)`, for `D, D', ω, l ≥ 0`. This is how the decay `D q` of the
-frozen problem, its transfer to a solution `Y` at the cost `E` of the comparison
-(`TauCeti.MeasureTheory.setIntegral_norm_sub_sq_le_add_of_le`), and the bound on `E` by the
-error term `e` of `rpow_mul_add_mul_div_sq_le` combine into the form taken by the decay steps;
-`D'` lets two such estimates share one constant. -/
+/-- The constants of a comparison estimate combine into one: if $`Y \le 4 D q X + (4 D + 2) E`,
+$`E \le 3 (1 + \omega) e` and $`e \le (1 + l) e'`, then $`Y \le A q X + A e'` with
+$`A = 3 (1 + \omega) (4 (D + D') + 2) (1 + l)`, for $`D, D', \omega, l \ge 0`. This is how the decay
+$`D q` of the frozen problem, its transfer to a solution {lean}`Y` at the cost {lean}`E` of the
+comparison
+({name (scope := "TauCeti.MeasureTheory.Integral.Bochner.Basic")}`TauCeti.MeasureTheory.setIntegral_norm_sub_sq_le_add_of_le`),
+and the bound on {lean}`E` by the error term {lean}`e` of {name}`rpow_mul_add_mul_div_sq_le` combine
+into the form taken by the decay steps; {lean}`D'` lets two such estimates share one constant. -/
 theorem le_mul_add_mul_of_le_of_le_mul {Y D D' q X E ω e e' l : ℝ} (hD : 0 ≤ D)
     (hD' : 0 ≤ D') (hqX : 0 ≤ q * X) (hω : 0 ≤ ω) (hl : 0 ≤ l) (he' : 0 ≤ e')
     (hY : Y ≤ 4 * D * q * X + (4 * D + 2) * E) (hE : E ≤ 3 * (1 + ω) * e)
@@ -533,16 +553,18 @@ theorem le_mul_add_mul_of_le_of_le_mul {Y D D' q X E ω e e' l : ℝ} (hD : 0 �
       _ = _ := by ring
   linarith
 
-/-- **The frozen replacement on a ball, squared.** Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω ⊆ ℝ^{n+1}`, let `ball x₀ r ⊆ Ω`, let `a(x₀)` be uniformly
-elliptic with lower constant `λ`, let `a` and `G` be `α`-Hölder on `ball x₀ r` with constants
-`K_a` and `K_G`, and let `f ∈ L²(B_r)`. Then there is `w ∈ H¹(B_r)` solving the homogeneous
-problem `-∂ᵢ(a(x₀)ⁱʲ ∂ⱼw) = 0` frozen at `x₀` weakly on `B_r` with
+/-- *The frozen replacement on a ball, squared.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, let $`\operatorname{ball}(x_0, r) \subseteq \Omega`, let
+$`a(x_0)` be uniformly elliptic with lower constant $`\lambda`, let {lean}`a` and {lean}`G` be
+{lean}`α`-Hölder on {lean}`ball x₀ r` with constants $`K_a` and $`K_G`, and let $`f \in L^2(B_r)`.
+Then there is $`w \in H^1(B_r)` solving the homogeneous problem
+$`-\partial_i(a(x_0)^{ij} \partial_j w) = 0` frozen at {lean}`x₀` weakly on $`B_r` with
 
-`∫_{B_r} ‖∇u - ∇w‖² ≤ 3 (1 + ω) (r^{2α} (K_a² ∫_{B_r} ‖∇u‖² + K_G² r^{n+1}) + 4 r² ∫_{B_r} f²)
-/ λ²`, where `ω` is the volume of the unit ball. The proof takes for `w` the frozen replacement of
-`UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`, which has the
-boundary values of `u`; that boundary condition is not part of the conclusion. -/
+$`\int_{B_r} \|\nabla u - \nabla w\|^2 \le 3 (1 + \omega) (r^{2\alpha} (K_a^2 \int_{B_r} \|\nabla u\|^2 + K_G^2 r^{n+1}) + 4 r^2 \int_{B_r} f^2) / \lambda^2`,
+where $`\omega` is the volume of the unit ball. The proof takes for $`w` the frozen replacement of
+{name}`UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`, which has the
+boundary values of {lean}`u`; that boundary condition is not part of the conclusion. -/
 theorem UniformlyEllipticOn.exists_frozen_setIntegral_norm_gradient_sub_sq_le {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

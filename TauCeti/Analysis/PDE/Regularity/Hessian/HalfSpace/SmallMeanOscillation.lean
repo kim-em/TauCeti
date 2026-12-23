@@ -22,87 +22,98 @@ import TauCeti.MeasureTheory.Integral.Average.Comparison
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation
+# The $`W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}` and let `u ∈ W^{2,s}(H)`,
-`1 < s ≤ ∞`, have zero boundary values, in the sense that its first-order part lies in
-`W^{1,s}_0(H)`, and solve the non-divergence-form equation
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}` and
+let $`u \in W^{2,s}(H)`, $`1 < s \le \infty`, have zero boundary values, in the sense that its
+first-order part lies in $`W^{1,s}_0(H)`, and solve the non-divergence-form equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere in `H`.
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere in $`H`.
 
-Suppose that `a` is measurable and uniformly elliptic with constants `0 < λ ≤ Λ` on `H`, neither
-continuous nor symmetric in general, and has small mean oscillation on the half-balls: for every
-ball `B` centred in the closed half-space, some constant matrix `A`, uniformly elliptic with
-constants `λ, Λ` and not assumed invariant under the reflection in the hyperplane, has
-`⨍_{B ∩ H} ‖a - A‖ ≤ δ`, in the operator norm of the attached bilinear forms. This file proves the
-a priori estimate
+Suppose that $`a` is measurable and uniformly elliptic with constants $`0 < \lambda \le \Lambda` on
+$`H`, neither continuous nor symmetric in general, and has small mean oscillation on the half-balls:
+for every ball $`B` centred in the closed half-space, some constant matrix $`A`, uniformly elliptic
+with constants $`\lambda, \Lambda` and not assumed invariant under the reflection in the hyperplane,
+has $`\mathop{\int\kern-0.9em-}_{B \cap H} \|a - A\| \le \delta`, in the operator norm of the
+attached bilinear forms. This file proves the a priori estimate
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`, `1 < p < ∞`,
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`, $`1 < p < \infty`,
 
-for every such `u` whose weak Hessian lies in `Lᵖ(H)`, with `C` and the threshold `δ` depending
-only on `n`, `p`, `s`, `λ` and `Λ`
-(`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`). It is the boundary
-counterpart of the whole-space estimate
-`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`, and the
-flat-boundary model of the global `W^{2,p}` estimate for the Dirichlet problem with coefficients of
-vanishing mean oscillation, after flattening the boundary of a `C^{1,1}` domain in charts.
+for every such $`u` whose weak Hessian lies in $`L^p(H)`, with $`C` and the threshold $`\delta`
+depending only on $`n`, $`p`, $`s`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`). It is the
+boundary counterpart of the whole-space estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.SmallMeanOscillation")}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`,
+and the flat-boundary model of the global $`W^{2,p}` estimate for the Dirichlet problem with
+coefficients of vanishing mean oscillation, after flattening the boundary of a $`C^{1,1}` domain in
+charts.
 
 ## The argument
 
-Fix an exponent `1 < γ < p` with `γ ≤ s`, let `w = ν / ‖ν‖` and let `τⱼ = eⱼ - ⟪eⱼ, w⟫ w` be the
-tangential parts of the coordinate vectors.
+Fix an exponent $`1 < \gamma < p` with $`\gamma \le s`, let $`w = \nu / \|\nu\|` and let
+$`\tau_j = e_j - \langle e_j, w \rangle w` be the tangential parts of the coordinate vectors.
 
-* **The tangential columns.** The field `g` with components `D²u τⱼ` on `H`, extended to the whole
-  space by the odd reflection `g ∘ σ = -R g` with `R` the reflection in `ν^⊥` applied to each
-  component (`TauCeti.exists_eqOn_and_comp_hyperplaneReflection_eq_neg_and_memLp`), is the
-  field the sharp function method controls.
-* **The normal-normal entry.** The entry `⟪D²u w, w⟫`, which the columns `D²u τⱼ` do not see, is
-  recovered pointwise from the equation, since `⟪a w, w⟫ ≥ λ`
-  (`TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`): `‖D²u‖ ≤ κ ‖g‖ + λ⁻¹ |f|` on `H`.
-  With the coefficients frozen at `A`, this also bounds the frozen right-hand side
-  `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f + ∑ᵢⱼ (A - a)ᵢⱼ ∂ᵢ∂ⱼu` by `f`, the deviation `‖a - A‖` and `g`, and Hölder's
-  inequality turns the coefficient term into a mean deviation of `a`.
-* **Half-balls centred on the hyperplane.** The columns `D²u τⱼ` are close in mean, in `L^γ`, to
-  multiples of `ν`, by the decay estimate for the frozen problem with a right-hand side,
-  `exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`
-  in the `TauCeti.PDE` namespace, and `R` sends these multiples to their negatives.
-* **Balls inside `H`.** On a ball `B_t ⊆ H` the mean oscillation of `D²u` on `B_ρ` is bounded by
-  `(ρ / t)^γ ⨍_{B_t} ‖D²u - M‖^γ` for any constant `M`, plus the frozen right-hand side
-  (`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`).
-  Measured from the average `M` of `D²u` over `B_t`, which is symmetric
-  (`TauCeti.Wkp.inner_setAverage_iteratedGradient_one_apply_comm`), that deviation is controlled
-  by the oscillation of `g` and of the frozen right-hand side, again by recovering the
+* *The tangential columns.* The field $`g` with components $`D^2u \tau_j` on $`H`, extended to the
+  whole space by the odd reflection $`g \circ \sigma = -R g` with $`R` the reflection in
+  $`\nu^{\perp}` applied to each component
+  ({name}`TauCeti.exists_eqOn_and_comp_hyperplaneReflection_eq_neg_and_memLp`), is the field the
+  sharp function method controls.
+* *The normal-normal entry.* The entry $`\langle D^2u\, w, w \rangle`, which the columns
+  $`D^2u \tau_j` do not see, is recovered pointwise from the equation, since
+  $`\langle a w, w \rangle \ge \lambda`
+  ({name}`TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`):
+  $`\|D^2u\| \le \kappa \|g\| + \lambda^{-1} |f|` on $`H`. With the coefficients frozen at $`A`,
+  this also bounds the frozen right-hand side
+  $`\sum_{ij} A_{ij} \partial_i \partial_j u = f + \sum_{ij} (A - a)_{ij} \partial_i \partial_j u`
+  by $`f`, the deviation $`\|a - A\|` and $`g`, and Hölder's inequality turns the coefficient term
+  into a mean deviation of $`a`.
+* *Half-balls centred on the hyperplane.* The columns $`D^2u \tau_j` are close in mean, in
+  $`L^{\gamma}`, to multiples of $`\nu`, by the decay estimate for the frozen problem with a
+  right-hand side,
+  {name (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq)}`exists_setAverage_ball_inter_norm_iteratedGradient_apply_sub_smul_rpow_le_of_sum_mul_inner_eq`
+  in the TauCeti.PDE namespace, and $`R` sends these multiples to their negatives.
+* *Balls inside $`H`.* On a ball $`B_t \subseteq H` the mean oscillation of $`D^2u` on $`B_{\rho}`
+  is bounded by $`(\rho / t)^{\gamma} \mathop{\int\kern-0.9em-}_{B_t} \|D^2u - M\|^{\gamma}` for any
+  constant $`M`, plus the frozen right-hand side
+  ({name}`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`).
+  Measured from the average $`M` of $`D^2u` over $`B_t`, which is symmetric
+  ({name}`TauCeti.Wkp.inner_setAverage_iteratedGradient_one_apply_comm`), that deviation is
+  controlled by the oscillation of $`g` and of the frozen right-hand side, again by recovering the
   normal-normal entry.
-* **The sharp function method.** The two families of mean oscillation estimates are the hypotheses
-  of Krylov's sharp function method at a flat boundary
-  (`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`), which bounds
-  `‖g‖_{Lᵖ}` by the `Lᵖ` norm of the odd reflection of `f`.
+* *The sharp function method.* The two families of mean oscillation estimates are the hypotheses of
+  Krylov's sharp function method at a flat boundary
+  ({name}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`), which
+  bounds $`\|g\|_{L^p}` by the $`L^p` norm of the odd reflection of $`f`.
 
-Taking `γ` close to `1` is what reaches `p ≤ 2`.
+Taking $`\gamma` close to $`1` is what reaches $`p \le 2`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`: the `W^{2,p}` estimate
-  up to a flat boundary for coefficients of small mean oscillation on the half-balls.
-* `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le_of_le_mul`: the same
-  estimate normalized by the ellipticity constant, `‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)} / λ`, with `C`
-  and `δ` depending on `λ` and `Λ` only through a bound for `Λ / λ`, and the mean deviation
-  measured relative to `λ`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`: the $`W^{2,p}`
+  estimate up to a flat boundary for coefficients of small mean oscillation on the half-balls.
+* {forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le_of_le_mul`: the
+  same estimate normalized by the ellipticity constant,
+  $`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)} / \lambda`, with $`C` and $`\delta` depending on
+  $`\lambda` and $`\Lambda` only through a bound for $`\Lambda / \lambda`, and the mean deviation
+  measured relative to $`\lambda`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (the sharp function method, and estimates near a flat boundary
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (the sharp function method, and estimates near a flat boundary
   through the tangential derivatives).
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
-  BMO coefficients*, Arch. Ration. Mech. Anal. **199** (2011), 889–941 (mean oscillation estimates
-  of the frozen problem in `L^γ`, `γ > 1`).
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. **336** (1993),
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
+  BMO coefficients*, Arch. Ration. Mech. Anal. *199* (2011), 889–941 (mean oscillation estimates
+  of the frozen problem in $`L^{\gamma}`, $`\gamma > 1`).
+* F. Chiarenza, M. Frasca, P. Longo, *$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
   841–853.
 -/
 
@@ -123,7 +134,8 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 local notation "V" => PiLp 2 (fun _ : Fin (n + 1) => EuclideanSpace ℝ (Fin (n + 1)))
 
-/-- The tangential columns `S ↦ (S τⱼ)ⱼ` of an endomorphism, with values in `ℓ²`. -/
+/-- The tangential columns $`S \mapsto (S \tau_j)_j` of an endomorphism, with values in
+$`\mathcal{l}^2`. -/
 private def columnsL (τ : Fin (n + 1) → E) : (E →L[ℝ] E) →L[ℝ] V :=
   (PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin (n + 1) => E).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun j => ContinuousLinearMap.apply ℝ E (τ j))
@@ -132,7 +144,7 @@ private theorem columnsL_apply (τ : Fin (n + 1) → E) (S : E →L[ℝ] E) (j :
     columnsL τ S j = S (τ j) := by
   simp [columnsL]
 
-/-- With `‖τⱼ‖ ≤ 2`, the columns have norm at most `2 (n + 1) ‖S‖`. -/
+/-- With $`\|\tau_j\| \le 2`, the columns have norm at most $`2 (n + 1) \|S\|`. -/
 private theorem norm_columnsL_le {τ : Fin (n + 1) → E} (hτ2 : ∀ j, ‖τ j‖ ≤ 2) (S : E →L[ℝ] E) :
     ‖columnsL τ S‖ ≤ 2 * (n + 1) * ‖S‖ := by
   calc ‖columnsL τ S‖ ≤ ∑ j, ‖columnsL τ S j‖ := PiLp.norm_le_sum_norm _
@@ -140,9 +152,11 @@ private theorem norm_columnsL_le {τ : Fin (n + 1) → E} (hτ2 : ∀ j, ‖τ j
         (S.le_opNorm (τ j)).trans (by nlinarith [hτ2 j, norm_nonneg S])
     _ = 2 * (n + 1) * ‖S‖ := by simp; ring
 
-/-- **An endomorphism is controlled by its tangential columns and one contraction.** If `S` is
-symmetric between `w` and each `τⱼ`, and `A` has `λ ≤ ⟪A w, w⟫` and form norm at most `Λ`, then
-`‖S‖ ≤ (2 + 2 (n + 1) Λ / λ) (n + 1) ‖(S τⱼ)ⱼ‖ + |∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫| / λ`. -/
+/-- *An endomorphism is controlled by its tangential columns and one contraction.* If {lean}`S` is
+symmetric between {lean}`w` and each $`\tau_j`, and {lean}`A` has
+$`\lambda \le \langle A w, w \rangle` and form norm at most $`\Lambda`, then
+$`\|S\| \le (2 + 2 (n + 1) \Lambda / \lambda) (n + 1) \|(S \tau_j)_j\| + |\sum_{ij} A_{ij} \langle S e_i, e_j \rangle| / \lambda`.
+-/
 private theorem norm_le_mul_norm_columnsL_add {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {lam Lam : ℝ} (hlam : 0 < lam) (hAΛ : ‖matrixBilinearForm A‖ ≤ Lam) {w : E} (hw : ‖w‖ = 1)
     (hAw : lam ≤ matrixBilinearForm A w w) {τ : Fin (n + 1) → E}
@@ -168,10 +182,11 @@ private theorem norm_le_mul_norm_columnsL_add {A : Matrix (Fin (n + 1)) (Fin (n 
         mul_le_mul_of_nonneg_left hsum (hc0.trans hc)
     _ = _ := by ring
 
-/-- **The Hessian is controlled by its tangential columns and the equation.** Let `w` be a unit
-vector, `τⱼ = eⱼ - ⟪eⱼ, w⟫ w`, and let `a` be uniformly elliptic on `H`. Almost everywhere on `H`
-where `u ∈ W^{2,s}(H)` solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f`, the weak Hessian satisfies
-`‖D²u‖ ≤ (2 + 2 (n + 1) Λ / λ) (n + 1) ‖(D²u τⱼ)ⱼ‖ + |f| / λ`. -/
+/-- *The Hessian is controlled by its tangential columns and the equation.* Let {lean}`w` be a unit
+vector, $`\tau_j = e_j - \langle e_j, w \rangle w`, and let {lean}`a` be uniformly elliptic on
+{lean}`H`. Almost everywhere on {lean}`H` where $`u \in W^{2,s}(H)` solves
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f`, the weak Hessian satisfies
+$`\|D^2u\| \le (2 + 2 (n + 1) \Lambda / \lambda) (n + 1) \|(D^2u\, \tau_j)_j\| + |f| / \lambda`. -/
 private theorem ae_norm_iteratedGradient_le {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E}
     (u : Wkp volume H s 2) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {f : E → ℝ}
     {lam Lam : ℝ} (ha : UniformlyEllipticOn H a lam Lam)
@@ -190,7 +205,7 @@ private theorem ae_norm_iteratedGradient_le {s : ℝ≥0∞} [Fact (1 ≤ s)] {H
   rwa [Matrix.contraction_apply, hx, ← Real.norm_eq_abs] at key
 
 /-- The constant of the frozen right-hand side in
-`setAverage_norm_contraction_rpow_le_of_columns`. -/
+{forward}`TauCeti.PDE.setAverage_norm_contraction_rpow_le_of_columns`. -/
 private noncomputable def frozenConst (n : ℕ) (lam Lam γ : ℝ) : ℝ :=
   2 ^ (γ - 1) * ((1 + (n + 1) * (2 * Lam) / lam) ^ γ +
     ((n + 1) * ((2 + 2 * (n + 1) * Lam / lam) * (n + 1))) ^ γ)
@@ -200,8 +215,9 @@ private theorem frozenConst_nonneg (n : ℕ) {lam Lam : ℝ} (hlam : 0 < lam) (h
   unfold frozenConst
   positivity
 
-/-- The forcing term `⨍ ‖G‖^γ + ((2Λ)^(γq' - 1) δ)^(1/q') (⨍ ‖g‖^(γq))^(1/q)` of the mean
-oscillation estimates is nonnegative. -/
+/-- The forcing term
+$`\mathop{\int\kern-0.9em-} \|G\|^{\gamma} + ((2\Lambda)^{\gamma q' - 1} \delta)^{1/q'} (\mathop{\int\kern-0.9em-} \|g\|^{\gamma q})^{1/q}`
+of the mean oscillation estimates is nonnegative. -/
 private theorem forcing_nonneg {S : Set E} {G : E → ℝ} {g : E → V} {Lam γ δ q q' : ℝ}
     (hLam : 0 ≤ Lam) (hδ : 0 ≤ δ) :
     0 ≤ (⨍ x in S, ‖G x‖ ^ γ) +
@@ -210,17 +226,18 @@ private theorem forcing_nonneg {S : Set E} {G : E → ℝ} {g : E → V} {Lam γ
     (mul_nonneg (Real.rpow_nonneg (by positivity) _) hδ) _)
     (Real.rpow_nonneg (average_nonneg fun x => by positivity) _))
 
-/-- Collecting two nonnegative constants into one: `X ≤ K₁ (a b) + K₂ (c d)` gives
-`X ≤ (K₁ + K₂ + 1) a b + (K₁ + K₂ + 1) c d` when all factors are nonnegative. -/
+/-- Collecting two nonnegative constants into one: $`X \le K_1 (a b) + K_2 (c d)` gives
+$`X \le (K_1 + K_2 + 1) a b + (K_1 + K_2 + 1) c d` when all factors are nonnegative. -/
 private theorem le_add_add_one_mul {X K₁ K₂ a b c d : ℝ} (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (h : X ≤ K₁ * (a * b) + K₂ * (c * d)) :
     X ≤ (K₁ + K₂ + 1) * a * b + (K₁ + K₂ + 1) * c * d := by
   nlinarith [mul_nonneg ha hb, mul_nonneg hc hd, mul_nonneg hK₂ (mul_nonneg ha hb),
     mul_nonneg hK₁ (mul_nonneg hc hd)]
 
-/-- **The frozen right-hand side, pointwise.** If `∑ᵢⱼ aᵢⱼ Xᵢⱼ = f`, `‖a - A‖ = θ ≤ 2Λ` and
-`‖X‖ ≤ κ ‖(X τⱼ)ⱼ‖ + |f| / λ`, then
-`|∑ᵢⱼ Aᵢⱼ Xᵢⱼ|^γ ≤ 2^(γ - 1) ((1 + 2 (n + 1) Λ / λ)^γ |f|^γ + ((n + 1) κ)^γ θ^γ ‖(X τⱼ)ⱼ‖^γ)`. -/
+/-- *The frozen right-hand side, pointwise.* If $`\sum_{ij} a_{ij} X_{ij} = f`,
+$`\|a - A\| = \theta \le 2\Lambda` and $`\|X\| \le \kappa \|(X \tau_j)_j\| + |f| / \lambda`, then
+$`|\sum_{ij} A_{ij} X_{ij}|^{\gamma} \le 2^{\gamma - 1} ((1 + 2 (n + 1) \Lambda / \lambda)^{\gamma} |f|^{\gamma} + ((n + 1) \kappa)^{\gamma} \theta^{\gamma} \|(X \tau_j)_j\|^{\gamma})`.
+-/
 private theorem norm_contraction_rpow_le_of_columns {a A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {X : E →L[ℝ] E} {τ : Fin (n + 1) → E} {f lam Lam γ κ : ℝ} (hγ : 1 ≤ γ) (hlam : 0 < lam)
     (hLam : 0 ≤ Lam) (hκ : 0 ≤ κ) (hx : Matrix.contraction a X = f)
@@ -251,14 +268,16 @@ private theorem norm_contraction_rpow_le_of_columns {a A : Matrix (Fin (n + 1)) 
   exact Real.rpow_le_mul_rpow_add_rpow_of_le_add hγ (norm_nonneg _) (by positivity) (by positivity)
     (norm_nonneg _) (by positivity) hle
 
-/-- **The frozen right-hand side in `L^γ`.** Let `u ∈ W^{2,s}(H)` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` on `H`,
-with `a` uniformly elliptic, let `g` be its tangential columns on `H` and `G = f` on `H`, and let
-`S ⊆ H` have finite measure. If `A` is uniformly elliptic on a set containing `S` and
-`⨍_S ‖a - A‖ ≤ δ`, then for Hölder conjugate exponents `q, q'` the frozen right-hand side satisfies
+/-- *The frozen right-hand side in $`L^{\gamma}`.* Let $`u \in W^{2,s}(H)` solve
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = f` on {lean}`H`, with {lean}`a` uniformly elliptic, let
+{lean}`g` be its tangential columns on {lean}`H` and $`G = f` on {lean}`H`, and let $`S \subseteq H`
+have finite measure. If {lean}`A` is uniformly elliptic on a set containing {lean}`S` and
+$`\mathop{\int\kern-0.9em-}_S \|a - A\| \le \delta`, then for Hölder conjugate exponents $`q, q'`
+the frozen right-hand side satisfies
 
-`⨍_S |∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu| ^ γ ≤ c (⨍_S |G| ^ γ + ((2Λ)^(γq' - 1) δ)^(1/q') (⨍_S ‖g‖^(γq))^(1/q))`
+$`\mathop{\int\kern-0.9em-}_S |\sum_{ij} A_{ij} \partial_i \partial_j u|^{\gamma} \le c (\mathop{\int\kern-0.9em-}_S |G|^{\gamma} + ((2\Lambda)^{\gamma q' - 1} \delta)^{1/q'} (\mathop{\int\kern-0.9em-}_S \|g\|^{\gamma q})^{1/q})`
 
-with `c = frozenConst n λ Λ γ`. -/
+with $`c` given by {name}`frozenConst` at $`n, \lambda, \Lambda, \gamma`. -/
 private theorem setAverage_norm_contraction_rpow_le_of_columns {s : ℝ≥0∞} [Fact (1 ≤ s)]
     {H : Opens E} (u : Wkp volume H s 2) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {f G : E → ℝ} {g : E → V}
@@ -339,8 +358,8 @@ private theorem setAverage_norm_contraction_rpow_le_of_columns {s : ℝ≥0∞} 
   have := mul_le_mul_of_nonneg_left hHo hc₂
   nlinarith [mul_nonneg h2 (mul_nonneg hc₂ hY), mul_nonneg h2 (mul_nonneg hc₁ hD)]
 
-/-- The average of the tangential columns over `S ⊆ H` is the field of columns of the average of
-the Hessian. -/
+/-- The average of the tangential columns over $`S \subseteq H` is the field of columns of the
+average of the Hessian. -/
 private theorem setAverage_columns_eq {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E}
     (u : Wkp volume H s 2) {g : E → V} {τ : Fin (n + 1) → E}
     (hgH : ∀ x ∈ H, g x = columnsL τ (Wkp.iteratedGradient 1 u x)) {S : Set E} (hSH : S ⊆ H)
@@ -349,7 +368,7 @@ private theorem setAverage_columns_eq {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Ope
   rw [← (columnsL τ).average_comp_comm hint]
   exact setAverage_congr_fun hSm (ae_of_all _ fun x hx => hgH x (hSH hx))
 
-/-- The tangential columns lie in `L^γ` on `S ⊆ H` when the Hessian does. -/
+/-- The tangential columns lie in $`L^{\gamma}` on $`S \subseteq H` when the Hessian does. -/
 private theorem memLp_columns {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E} (u : Wkp volume H s 2)
     {g : E → V} {τ : Fin (n + 1) → E}
     (hgH : ∀ x ∈ H, g x = columnsL τ (Wkp.iteratedGradient 1 u x)) {S : Set E} (hSH : S ⊆ H)
@@ -359,11 +378,11 @@ private theorem memLp_columns {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E} (u
   ((columnsL τ).comp_memLp' hX).ae_eq
     ((ae_restrict_mem hSm).mono fun x hx => (hgH x (hSH hx)).symm)
 
-/-- **The deviation of the Hessian from its average.** On `S ⊆ H` of finite measure, with `A`
-elliptic, the deviation of `D²u` from its average over `S` is controlled by the oscillation of the
-tangential columns and by the size of the frozen right-hand side:
-`⨍_S ‖D²u - (D²u)_S‖^γ ≤ 2^(γ - 1) (κ^γ ⨍_S ‖g - g_S‖^γ + λ^(-γ) 2^γ ⨍_S |∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu|^γ)`
-with `κ = (2 + 2 (n + 1) Λ / λ) (n + 1)`. -/
+/-- *The deviation of the Hessian from its average.* On $`S \subseteq H` of finite measure, with
+{lean}`A` elliptic, the deviation of $`D^2u` from its average over {lean}`S` is controlled by the
+oscillation of the tangential columns and by the size of the frozen right-hand side:
+$`\mathop{\int\kern-0.9em-}_S \|D^2u - (D^2u)_S\|^{\gamma} \le 2^{\gamma - 1} (\kappa^{\gamma} \mathop{\int\kern-0.9em-}_S \|g - g_S\|^{\gamma} + \lambda^{-\gamma} 2^{\gamma} \mathop{\int\kern-0.9em-}_S |\sum_{ij} A_{ij} \partial_i \partial_j u|^{\gamma})`
+with $`\kappa = (2 + 2 (n + 1) \Lambda / \lambda) (n + 1)`. -/
 private theorem setAverage_norm_iteratedGradient_sub_setAverage_rpow_le {s : ℝ≥0∞}
     [Fact (1 ≤ s)] {H : Opens E} (u : Wkp volume H s 2) {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {g : E → V} {lam Lam γ : ℝ} {w : E} {τ : Fin (n + 1) → E} {S : Set E} (hγ : 1 ≤ γ)
@@ -421,8 +440,8 @@ private theorem setAverage_norm_iteratedGradient_sub_setAverage_rpow_le {s : ℝ
   refine hXMavg.trans ?_
   gcongr
 
-/-- **The columns oscillate at most `2 (n + 1)` times as much as the Hessian**, in `L^γ` on a set
-`S ⊆ H` of finite measure on which `D²u` lies in `L^γ`. -/
+/-- *The columns oscillate at most $`2 (n + 1)` times as much as the Hessian*, in $`L^{\gamma}` on a
+set $`S \subseteq H` of finite measure on which $`D^2u` lies in $`L^{\gamma}`. -/
 private theorem setAverage_norm_columns_sub_setAverage_rpow_le {s : ℝ≥0∞} [Fact (1 ≤ s)]
     {H : Opens E} (u : Wkp volume H s 2) {g : E → V} {τ : Fin (n + 1) → E}
     (hτ2 : ∀ j, ‖τ j‖ ≤ 2) {γ : ℝ} (hγ : 1 ≤ γ)
@@ -443,9 +462,10 @@ private theorem setAverage_norm_columns_sub_setAverage_rpow_le {s : ℝ≥0∞} 
   rw [hgS, hgH x (hSH hx), ← map_sub, ← Real.mul_rpow (by positivity) (norm_nonneg _)]
   exact Real.rpow_le_rpow (norm_nonneg _) (norm_columnsL_le hτ2 _) hγ0.le
 
-/-- **The size of the Hessian, from its columns and the equation**, in `L^γ` on `S ⊆ H`:
-`⨍_S ‖D²u‖^γ ≤ 2^(γ - 1) (κ^γ ⨍_S ‖g‖^γ + λ^(-γ) ⨍_S |G|^γ)` with
-`κ = (2 + 2 (n + 1) Λ / λ) (n + 1)`, where `G = f` on `H`. -/
+/-- *The size of the Hessian, from its columns and the equation*, in $`L^{\gamma}` on
+$`S \subseteq H`:
+$`\mathop{\int\kern-0.9em-}_S \|D^2u\|^{\gamma} \le 2^{\gamma - 1} (\kappa^{\gamma} \mathop{\int\kern-0.9em-}_S \|g\|^{\gamma} + \lambda^{-\gamma} \mathop{\int\kern-0.9em-}_S |G|^{\gamma})`
+with $`\kappa = (2 + 2 (n + 1) \Lambda / \lambda) (n + 1)`, where $`G = f` on {lean}`H`. -/
 private theorem setAverage_norm_iteratedGradient_rpow_le {s : ℝ≥0∞} [Fact (1 ≤ s)]
     {H : Opens E} (u : Wkp volume H s 2) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {f G : E → ℝ} {g : E → V} {lam Lam γ : ℝ} {w : E} {τ : Fin (n + 1) → E} {S : Set E}
@@ -479,8 +499,9 @@ private theorem setAverage_norm_iteratedGradient_rpow_le {s : ℝ≥0∞} [Fact 
         (inv_nonneg.2 hlam.le) (norm_nonneg _) (norm_nonneg _) hD)
   rwa [average_const_mul, average_const_mul] at h
 
-/-- **The column estimates add up**: on `S ⊆ H` of finite measure, for `P = (tⱼ ν)ⱼ`,
-`⨍_S ‖g - P‖^γ ≤ (n + 1)^(γ - 1) ∑ⱼ ⨍_S ‖D²u τⱼ - tⱼ ν‖^γ`. -/
+/-- *The column estimates add up*: on $`S \subseteq H` of finite measure, for $`P = (t_j \nu)_j`,
+$`\mathop{\int\kern-0.9em-}_S \|g - P\|^{\gamma} \le (n + 1)^{\gamma - 1} \sum_j \mathop{\int\kern-0.9em-}_S \|D^2u\, \tau_j - t_j \nu\|^{\gamma}`.
+-/
 private theorem setAverage_norm_sub_rpow_le_sum {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E}
     (u : Wkp volume H s 2) {g : E → V} {τ : Fin (n + 1) → E} (ν : E) (t : Fin (n + 1) → ℝ)
     {γ : ℝ} (hγ : 1 ≤ γ) (hgH : ∀ x ∈ H, g x = columnsL τ (Wkp.iteratedGradient 1 u x))
@@ -512,7 +533,7 @@ private theorem setAverage_norm_sub_rpow_le_sum {s : ℝ≥0∞} [Fact (1 ≤ s)
   exact (Real.rpow_le_rpow (norm_nonneg _) hle hγ0.le).trans hpow
 
 /-- The arithmetic of the interior step: the chain of estimates collapses into a decaying term in
-the oscillation `O_g` of the columns and a forcing term `Φ`, using `r^γ ≤ R`. -/
+the oscillation $`O_g` of the columns and a forcing term {lean}`Φ`, using $`r^{\gamma} \le R`. -/
 private theorem interior_arith {L Xρ Xm Og Fγ Φ rγ R P C₁ T k l e cF : ℝ} (hP : 0 ≤ P)
     (hC₁ : 0 ≤ C₁) (hT : 0 ≤ T) (hl : 0 ≤ l) (he : 0 ≤ e) (hrγ : 0 ≤ rγ) (hrR : rγ ≤ R)
     (hFγ : 0 ≤ Fγ) (h1 : L ≤ P * Xρ) (h2 : Xρ ≤ C₁ * rγ * Xm + C₁ * R * Fγ)
@@ -535,10 +556,10 @@ private theorem interior_arith {L Xρ Xm Og Fγ Φ rγ R P C₁ T k l e cF : ℝ
           (mul_nonneg hPC (add_nonneg hTle zero_le_one)))
     _ = _ := by ring
 
-/-- **The interior step.** On a ball `B(c, t) ⊆ H`, the mean oscillation in `L^γ` of the
-tangential columns `g` of `D²u` decays, in the form the boundary sharp function method consumes,
-with a field `G` agreeing with `f` on `H` and the coefficients frozen at a uniformly elliptic
-matrix `A` of mean deviation at most `δ` from `a` on `B(c, t)`. -/
+/-- *The interior step.* On a ball $`B(c, t) \subseteq H`, the mean oscillation in $`L^{\gamma}` of
+the tangential columns $`g` of $`D^2u` decays, in the form the boundary sharp function method
+consumes, with a field $`G` agreeing with $`f` on $`H` and the coefficients frozen at a uniformly
+elliptic matrix $`A` of mean deviation at most $`\delta` from $`a` on $`B(c, t)`. -/
 private theorem exists_interior_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) {γ : ℝ} (hγ : 1 < γ) :
     ∃ C : ℝ, 0 < C ∧
     ∀ {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E} {u : Wkp volume H s 2}
@@ -617,8 +638,10 @@ private theorem exists_interior_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) {�
       (Real.rpow_nonneg (div_nonneg hρ.le ht.le) _) (hrγ.trans hR)
       (average_nonneg fun x => by positivity) hcol hone' hXM hFr)
 
-/-- The arithmetic of the boundary step: with `r^γ ≤ R` and `Y ≤ Φ`, the estimate in terms of
-`X_r = ⨍ ‖D²u‖^γ` and `F_r = ⨍ |F|^γ` becomes one in terms of `⨍ ‖g‖^γ` and `Φ`. -/
+/-- The arithmetic of the boundary step: with $`r^{\gamma} \le R` and $`Y \le \Phi`, the estimate in
+terms of $`X_r = \mathop{\int\kern-0.9em-} \|D^2u\|^{\gamma}` and
+$`F_r = \mathop{\int\kern-0.9em-} |F|^{\gamma}` becomes one in terms of
+$`\mathop{\int\kern-0.9em-} \|g\|^{\gamma}` and {lean}`Φ`. -/
 private theorem boundary_arith {L B₀ Xr Fr Gg Y Φ rγ R b κ l cF : ℝ} (hB₀ : 0 ≤ B₀)
     (hb : 0 ≤ b) (hl : 0 ≤ l) (hrγ : 0 ≤ rγ) (hrR : rγ ≤ R)
     (h0 : L ≤ B₀ * (rγ * Xr + R * Fr)) (hX : Xr ≤ b * (κ * Gg + l * Y)) (hF : Fr ≤ cF * Φ)
@@ -635,8 +658,9 @@ private theorem boundary_arith {L B₀ Xr Fr Gg Y Φ rγ R b κ l cF : ℝ} (hB�
         h0.trans (mul_le_mul_of_nonneg_left h4 hB₀)
     _ = _ := by ring
 
-/-- Summing the column estimates: if `Bⱼ ≤ C x ‖τⱼ‖^γ X + C y ‖τⱼ‖^γ F` with `‖τⱼ‖ ≤ 2` and
-`x X + y F ≥ 0`, then `∑ⱼ Bⱼ ≤ (n + 1) (C 2^γ (x X + y F))`. -/
+/-- Summing the column estimates: if
+$`B_j \le C x \|\tau_j\|^{\gamma} X + C y \|\tau_j\|^{\gamma} F` with $`\|\tau_j\| \le 2` and
+$`x X + y F \ge 0`, then $`\sum_j B_j \le (n + 1) (C 2^{\gamma} (x X + y F))`. -/
 private theorem sum_le_of_le_mul_rpow {τ : Fin (n + 1) → E} {B : Fin (n + 1) → ℝ}
     {C γ x X y F : ℝ} (hγ : 0 < γ) (hC : 0 ≤ C) (hτ2 : ∀ j, ‖τ j‖ ≤ 2) (hS : 0 ≤ x * X + y * F)
     (hB : ∀ j, B j ≤ C * x * ‖τ j‖ ^ γ * X + C * y * ‖τ j‖ ^ γ * F) :
@@ -648,10 +672,10 @@ private theorem sum_le_of_le_mul_rpow {τ : Fin (n + 1) → E} {B : Fin (n + 1) 
             _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hτγ hC) hS)
     _ = _ := by simp
 
-/-- **The boundary step.** On a half-ball `B(z, ρ) ∩ H` centred on the boundary hyperplane, the
-mean oscillation in `L^γ` of the tangential columns `g` of `D²u`, measured from a field `P` whose
-components are multiples of `ν`, decays in the form the boundary sharp function method consumes.
-The reflection `R` in `ν^⊥`, applied to each component, sends `P` to `-P`. -/
+/-- *The boundary step.* On a half-ball $`B(z, \rho) \cap H` centred on the boundary hyperplane, the
+mean oscillation in $`L^{\gamma}` of the tangential columns $`g` of $`D^2u`, measured from a field
+$`P` whose components are multiples of $`\nu`, decays in the form the boundary sharp function method
+consumes. The reflection $`R` in $`\nu^{\perp}`, applied to each component, sends $`P` to $`-P`. -/
 private theorem exists_boundary_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) {γ : ℝ} (hγ : 1 < γ) :
     ∃ C : ℝ, 0 < C ∧
     ∀ {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E} {u : Wkp volume H s 2}
@@ -756,10 +780,11 @@ private theorem exists_boundary_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) {�
         (Real.rpow_nonneg (by positivity) _) hδ0) _)
         (Real.rpow_nonneg (average_nonneg fun x => by positivity) _))) hY0)
 
-/-- **The odd reflection of the tangential columns.** If `D²u ∈ Lᵖ(H)`, `1 ≤ p`, there is a field
-`g ∈ Lᵖ(ℝ^{n+1}; ℓ²)` which is the field of columns `(D²u τⱼ)ⱼ` on `H` and which is odd under the
-reflection `σ` in the boundary hyperplane, `g ∘ σ = -T ∘ g`, for the involution `T` applying the
-reflection in `ν^⊥` to each component. -/
+/-- *The odd reflection of the tangential columns.* If $`D^2u \in L^p(H)`, $`1 \le p`, there is a
+field $`g \in L^p(\mathbb{R}^{n+1}; \ell^2)` which is the field of columns $`(D^2u \tau_j)_j` on
+{lean}`H` and which is odd under the reflection $`\sigma` in the boundary hyperplane,
+$`g \circ \sigma = -T \circ g`, for the involution $`T` applying the reflection in $`\nu^{\perp}` to
+each component. -/
 private theorem exists_columns_reflection {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E}
     (u : Wkp volume H s 2) {ν : E} {c₀ : ℝ} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (τ : Fin (n + 1) → E) {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -775,9 +800,9 @@ private theorem exists_columns_reflection {s : ℝ≥0∞} [Fact (1 ≤ s)] {H :
     ((columnsL τ).comp_memLp' hD2)
   exact ⟨g, fun x hx => hgH hx, hgσ, hgp⟩
 
-/-- **The Hessian is dominated by the columns and the datum in `Lᵖ`.** With `g` as in
-`exists_columns_reflection` and `κ = (2 + 2 (n + 1) Λ / λ) (n + 1)`,
-`‖D²u‖_{Lᵖ(H)} ≤ κ ‖g‖_{Lᵖ} + λ⁻¹ ‖f‖_{Lᵖ(H)}`. -/
+/-- *The Hessian is dominated by the columns and the datum in $`L^p`.* With {lean}`g` as in
+{name}`exists_columns_reflection` and $`\kappa = (2 + 2 (n + 1) \Lambda / \lambda) (n + 1)`,
+$`\|D^2u\|_{L^p(H)} \le \kappa \|g\|_{L^p} + \lambda^{-1} \|f\|_{L^p(H)}`. -/
 private theorem eLpNorm_iteratedGradient_le {s : ℝ≥0∞} [Fact (1 ≤ s)] {H : Opens E}
     (u : Wkp volume H s 2) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {f : E → ℝ}
     {lam Lam : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (ha : UniformlyEllipticOn H a lam Lam)
@@ -806,20 +831,22 @@ private theorem eLpNorm_iteratedGradient_le {s : ℝ≥0∞} [Fact (1 ≤ s)] {H
   gcongr
   exact Measure.restrict_le_self
 
-/-- **The `W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation.**
-Let `1 < p < ∞`, `1 < s ≤ ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only
-on `n`, `p`, `s`, `λ` and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, and let `a` be a measurable coefficient matrix, uniformly elliptic with constants `λ, Λ`
-on `H`, of small mean oscillation on the half-balls: for every ball `B` centred in the closed
-half-space `{c₀ ≤ ⟪x, ν⟫}`, some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has
-`⨍_{B ∩ H} ‖a - A‖ ≤ δ`. Let `u ∈ W^{2,s}(H)` have zero boundary values, in the sense that its
-first-order part lies in `W^{1,s}_0(H)`, and solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere in `H`,
-with `D²u ∈ Lᵖ(H)`. Then
+/-- *The $`W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation.* Let
+$`1 < p < \infty`, $`1 < s \le \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, {lean}`s`, $`\lambda` and $`\Lambda`, with
+the following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and
+let $`a` be a measurable coefficient matrix, uniformly elliptic with constants $`\lambda, \Lambda`
+on $`H`, of small mean oscillation on the half-balls: for every ball $`B` centred in the closed
+half-space $`\{c_0 \le \langle x, \nu \rangle\}`, some constant matrix $`A`, uniformly elliptic with
+constants $`\lambda, \Lambda`, has $`\mathop{\int\kern-0.9em-}_{B \cap H} \|a - A\| \le \delta`. Let
+$`u \in W^{2,s}(H)` have zero boundary values, in the sense that its first-order part lies in
+$`W^{1,s}_0(H)`, and solve $`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere in
+$`H`, with $`D^2u \in L^p(H)`. Then
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`.
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`.
 
-Neither continuity nor symmetry of `a` is assumed, and the frozen matrices `A` need not be
-invariant under the reflection in the boundary hyperplane. For `u ∈ W^{2,p}(H)` take `s = p`. -/
+Neither continuity nor symmetry of $`a` is assumed, and the frozen matrices $`A` need not be
+invariant under the reflection in the boundary hyperplane. For $`u \in W^{2,p}(H)` take $`s = p`. -/
 theorem exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le {p s : ℝ≥0∞} [Fact (1 ≤ s)]
     (hp : 1 < p) (hp_top : p ≠ ∞) (hs : 1 < s) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -896,20 +923,24 @@ theorem exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le {p s : ℝ≥0
         hD.trans (by gcongr; exact hg.trans (by gcongr))
     _ = _ := by rw [ENNReal.coe_toNNReal hfin]; ring
 
-/-- **The `W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation,
-normalized by the ellipticity constant.** Let `1 < p < ∞`, `1 < s ≤ ∞` and fix `ratio`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p`, `s` and `ratio`, with the following
-property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `a` be a measurable coefficient matrix,
-uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ` on `H`, of small mean oscillation relative
-to `λ` on the half-balls: for every ball `B` centred in the closed half-space `{c₀ ≤ ⟪x, ν⟫}`, some
-constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has `⨍_{B ∩ H} ‖a - A‖ ≤ δ λ`. Let
-`u ∈ W^{2,s}(H)` have zero boundary values, in the sense that its first-order part lies in
-`W^{1,s}_0(H)`, and solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere in `H`, with `D²u ∈ Lᵖ(H)`. Then
+/-- *The $`W^{2,p}` estimate up to a flat boundary for coefficients of small mean oscillation,
+normalized by the ellipticity constant.* Let $`1 < p < \infty`, $`1 < s \le \infty` and fix
+{lean}`ratio`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`,
+{lean}`s` and {lean}`ratio`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`a` be a measurable
+coefficient matrix, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda` on $`H`, of small mean oscillation relative
+to $`\lambda` on the half-balls: for every ball $`B` centred in the closed half-space
+$`\{c_0 \le \langle x, \nu \rangle\}`, some constant matrix $`A`, uniformly elliptic with constants
+$`\lambda, \Lambda`, has $`\mathop{\int\kern-0.9em-}_{B \cap H} \|a - A\| \le \delta \lambda`. Let
+$`u \in W^{2,s}(H)` have zero boundary values, in the sense that its first-order part lies in
+$`W^{1,s}_0(H)`, and solve $`\sum_{ij} a_{ij} \partial_i \partial_j u = f` almost everywhere in
+$`H`, with $`D^2u \in L^p(H)`. Then
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)} / λ`.
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`, whose constant
-and threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`, whose
+constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le_of_le_mul {p s : ℝ≥0∞}
     [Fact (1 ≤ s)] (hp : 1 < p) (hp_top : p ≠ ∞) (hs : 1 < s) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

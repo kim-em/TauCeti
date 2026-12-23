@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.EnergyForm.TestFunction
 public import TauCeti.Analysis.PDE.Regularity.DifferentiatedEquation
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Gradient
 
+set_option doc.verso true
+
 /-!
 # Differentiating divergence equations with finite coefficient regularity
 
@@ -20,8 +22,8 @@ in the chosen direction. No ellipticity, coefficient bounds or boundary conditio
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 6.3.1, Theorem 2.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 6.3.1, Theorem 2.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
 -/
 

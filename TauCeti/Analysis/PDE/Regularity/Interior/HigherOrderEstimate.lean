@@ -14,76 +14,84 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Assembly
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scaled interior `H^{k+2}` estimate
+# The scaled interior $`H^{k+2}` estimate
 
-Let `k ≥ 0`, let `u ∈ H¹(Ω)` be a weak solution of
+Let $`k \ge 0`, let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`, with `F ∈ W^{k,2}(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = F` in $`\Omega`, with
+$`F \in W^{k,2}(\Omega)`
 
-and no boundary condition, where `a` is uniformly elliptic with constants `λ ≤ Λ` and
-`K`-Lipschitz, with entries in `W^{k+1,∞}(Ω)`, and `b`, `c` have components in `W^{k,∞}(Ω)`.
-Interior regularity `u ∈ H^{k+2}_loc(Ω)` is
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`; its estimate from the
-closed graph theorem has a constant depending on the coefficients themselves. This file proves the
-estimate in the scaled form of Evans (§6.3.1, Theorem 2) and Gilbarg–Trudinger (Theorem 8.10), on
-every open `V` whose `δ`-thickening lies in `Ω`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_thickening`):
+and no boundary condition, where $`a` is uniformly elliptic with constants $`\lambda \le \Lambda`
+and $`K`-Lipschitz, with entries in $`W^{k+1,\infty}(\Omega)`, and $`b`, $`c` have components in
+$`W^{k,\infty}(\Omega)`. Interior regularity $`u \in H^{k+2}_{\mathrm{loc}}(\Omega)` is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`; its estimate
+from the closed graph theorem has a constant depending on the coefficients themselves. This file
+proves the estimate in the scaled form of Evans (§6.3.1, Theorem 2) and Gilbarg–Trudinger (Theorem
+8.10), on every open $`V` whose $`\delta`-thickening lies in $`\Omega`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_thickening`):
 if the dimensionless coefficient parameters
 
-`Λ / λ`, `δ K / λ`, `δ ^ l |Aⁱʲ|_{l,∞} / λ` (`2 ≤ l ≤ k + 1`),
-`δ ^ (l + 1) |Bᵢ|_{l,∞} / λ`, `δ ^ (l + 2) |C|_{l,∞} / λ` (`l ≤ k`)
+$`\Lambda / \lambda`, $`\delta K / \lambda`, $`\delta^l |A^{ij}|_{l,\infty} / \lambda`
+($`2 \le l \le k + 1`), $`\delta^{l + 1} |B_i|_{l,\infty} / \lambda`,
+$`\delta^{l + 2} |C|_{l,\infty} / \lambda` ($`l \le k`)
 
-are at most `M`, and `δ ^ (l + 2) |F|_{l,2} ≤ D λ` for `l ≤ k`, then
+are at most $`M`, and $`\delta^{l + 2} |F|_{l,2} \le D \lambda` for $`l \le k`, then
 
-`δ ^ l |u|_{l,2; V} ≤ C (D + ‖u‖_{L²(Ω)})` for every `l ≤ k + 2`,
+$`\delta^l |u|_{l,2; V} \le C (D + \|u\|_{L^2(\Omega)})` for every $`l \le k + 2`,
 
-with `C` depending only on the dimension, `k` and `M`. Every quantity has the scaling of the
-dilation `x ↦ δ x`, so the constant does not depend on `δ`, `Ω`, `V` or the coefficients beyond
-these bounds. The case `k = 0` is the interior `H²` estimate of
-`TauCeti.Analysis.PDE.Regularity.Interior.Estimate`, and the case `k = 1` under classical
-hypotheses on the coefficients is `TauCeti.Analysis.PDE.Regularity.Interior.ThirdOrder`.
+with $`C` depending only on the dimension, $`k` and $`M`. Every quantity has the scaling of the
+dilation $`x \mapsto \delta x`, so the constant does not depend on $`\delta`, $`\Omega`, $`V` or the
+coefficients beyond these bounds. The case $`k = 0` is the interior $`H^2` estimate of
+{module}`TauCeti.Analysis.PDE.Regularity.Interior.Estimate`, and the case $`k = 1` under classical
+hypotheses on the coefficients is
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Interior.ThirdOrder`.
 
-For the principal equation with a coefficient of class `C^{k+1}` whose derivatives of order at most
-`k + 1` are bounded by `A`, the estimate on a ball gives, near each point of `Ω`,
+For the principal equation with a coefficient of class $`C^{k+1}` whose derivatives of order at most
+$`k + 1` are bounded by $`A`, the estimate on a ball gives, near each point of $`\Omega`,
 
-`‖u‖_{W^{k+2,2}} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{H¹(Ω)})`,
+$`\|u\|_{W^{k+2,2}} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{H^1(\Omega)})`,
 
-with `C` depending on the coefficient only through `λ`, `Λ` and `A`
-(`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mem`).
+with $`C` depending on the coefficient only through $`\lambda`, $`\Lambda` and $`A`
+({forward}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mem`).
 
 ## The argument
 
-The proof is an induction on `k`, with `M` fixed. For the step from `k` to `k + 1`, let
-`W = V_{δ/2}` be the `δ / 2`-thickening of `V`, so that `W_{δ/2} ⊆ V_δ ⊆ Ω`.
+The proof is an induction on $`k`, with $`M` fixed. For the step from $`k` to $`k + 1`, let
+$`W = V_{\delta/2}` be the $`\delta / 2`-thickening of $`V`, so that
+$`W_{\delta/2} \subseteq V_{\delta} \subseteq \Omega`.
 
-* **The solution on `W`.** The estimate of order `k` at the scale `δ / 2` bounds the seminorms of
-  `u` on `W` of order at most `k + 2`; the coefficient bounds at the scale `δ` imply those at the
-  scale `δ / 2`.
-* **The principal equation on `W`.** On `W`, `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = G` with
-  `G = F - ⟪b, ∇u⟫ - c u ∈ W^{k+1,2}(W)`, and the Leibniz estimate bounds `δ ^ (l + 2) |G|_{l,2}`
-  by `λ` times a multiple of `D + ‖u‖`
-  (`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`).
-* **The differentiated equation.** Along each basis vector `eᵢ`, `∂ᵢu` solves the principal
-  equation on `W` with forcing `∂ᵢG + ∑ⱼₗ ∂ⱼ((∂ᵢaʲˡ) ∂ₗu) ∈ W^{k,2}(W)`, again bounded in scaled
-  form (in the `TauCeti.PDE` namespace,
-  `exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
-  The estimate of order `k` at the scale `δ / 2`, from `W` to `V`, bounds the seminorms of `∂ᵢu`
-  on `V` of order at most `k + 2`.
-* **Assembly.** So `u ∈ W^{k+3,2}(V)`
-  (`TauCeti.Wkp.exists_value_eq_and_lineDerivL_eq_of_forall_hasWeakLineDerivOn`), and
-  `|u|_{l+1,2} ≤ ∑ᵢ |∂ᵢu|_{l,2}`, by `TauCeti.Wkp.seminorm_succ_self_le_sum_seminorm_lineDerivL` at
-  order `l + 1`.
+* *The solution on $`W`.* The estimate of order $`k` at the scale $`\delta / 2` bounds the seminorms
+  of $`u` on $`W` of order at most $`k + 2`; the coefficient bounds at the scale $`\delta` imply
+  those at the scale $`\delta / 2`.
+* *The principal equation on $`W`.* On $`W`, $`u` solves $`-\partial_i(a^{ij} \partial_j u) = G`
+  with $`G = F - \langle b, \nabla u \rangle - c u \in W^{k+1,2}(W)`, and the Leibniz estimate
+  bounds $`\delta^{l + 2} |G|_{l,2}` by $`\lambda` times a multiple of $`D + \|u\|`
+  ({name}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`).
+* *The differentiated equation.* Along each basis vector $`e_i`, $`\partial_i u` solves the
+  principal equation on $`W` with forcing
+  $`\partial_i G + \sum_{j,l} \partial_j((\partial_i a^{jl}) \partial_l u) \in W^{k,2}(W)`, again
+  bounded in scaled form (in the TauCeti.PDE namespace,
+  {name (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top)}`exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
+  The estimate of order $`k` at the scale $`\delta / 2`, from $`W` to $`V`, bounds the seminorms of
+  $`\partial_i u` on $`V` of order at most $`k + 2`.
+* *Assembly.* So $`u \in W^{k+3,2}(V)`
+  ({name}`TauCeti.Wkp.exists_value_eq_and_lineDerivL_eq_of_forall_hasWeakLineDerivOn`), and
+  $`|u|_{l+1,2} \le \sum_i |\partial_i u|_{l,2}`, by
+  {name}`TauCeti.Wkp.seminorm_succ_self_le_sum_seminorm_lineDerivL` at order $`l + 1`.
 
-Only the scale changes from one application to the next, never `M`: halving `δ` preserves every
-bound on the coefficients. The constant grows with `k` through the factors `2 ^ l` from the change
-of scale and the binomial sums of the Leibniz estimate.
+Only the scale changes from one application to the next, never $`M`: halving $`\delta` preserves
+every bound on the coefficients. The constant grows with $`k` through the factors $`2^l` from the
+change of scale and the binomial sums of the Leibniz estimate.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
 -/
 
@@ -104,8 +112,9 @@ local notation "E" => EuclideanSpace ℝ ι
 
 /-! ### The two forcings of the induction, in scaled form -/
 
-/-- The power identity behind the scaled forcing bounds: for `l ≤ m` and `δ ≠ 0`,
-`δ ^ (m + s) * (x / δ ^ (l + s - t)) * (y / δ ^ (m - l + t)) = x * y`. Here `s ≥ t`. -/
+/-- The power identity behind the scaled forcing bounds: for $`l \le m` and $`\delta \ne 0`,
+$`\delta^{m + s} \cdot (x / \delta^{l + s - t}) \cdot (y / \delta^{m - l + t}) = x \cdot y`. Here
+$`s \ge t`. -/
 private theorem pow_mul_div_pow_mul_div_pow {δ x y : ℝ} (hδ : δ ≠ 0) {l m s t : ℕ} (hlm : l ≤ m)
     (hts : t ≤ s) :
     δ ^ (m + s) * (x / δ ^ (l + s - t)) * (y / δ ^ (m - l + t)) = x * y := by
@@ -114,9 +123,10 @@ private theorem pow_mul_div_pow_mul_div_pow {δ x y : ℝ} (hδ : δ ≠ 0) {l m
   field_simp
 
 /-- The scaled terms of the bound on the forcing of the principal equation: with
-`β j = M λ / δ ^ (j + 1)`, `γ j = M λ / δ ^ (j + 2)` and `η j = Q / δ ^ j`, the bound
-`n ^ l ∑_{j ≤ l} (l choose j) (n β j η (l - j + 1) + γ j η (l - j))` times `δ ^ (l + 2)` is a
-multiple of `Q λ`. -/
+$`\beta j = M \lambda / \delta^{j + 1}`, $`\gamma j = M \lambda / \delta^{j + 2}` and
+$`\eta j = Q / \delta^j`, the bound
+$`n^l \sum_{j \le l} \binom{l}{j} (n \beta j \eta (l - j + 1) + \gamma j \eta (l - j))` times
+$`\delta^{l + 2}` is a multiple of $`Q \lambda`. -/
 private theorem pow_add_two_mul_sum_choose_eq {δ lam M Q n : ℝ} (hδ : δ ≠ 0) (l : ℕ) :
     δ ^ (l + 2) * (n ^ l * ∑ j ∈ Finset.range (l + 1), (l.choose j : ℝ) *
       (n * (M * lam / δ ^ (j + 1)) * (Q / δ ^ (l - j + 1)) +
@@ -136,9 +146,9 @@ private theorem pow_add_two_mul_sum_choose_eq {δ lam M Q n : ℝ} (hδ : δ ≠
     _ = _ := by rw [h₁, h₂]; ring
 
 /-- The scaled terms of the bound on the forcing of the differentiated equation: with
-`α (j + 1) = M λ / δ ^ (j + 1)` and `β j = Q / δ ^ j`, the bound
-`n ^ (l + 3) ∑_{j ≤ l + 1} (l + 1 choose j) α (j + 1) β (l + 2 - j)` times `δ ^ (l + 3)` is a
-multiple of `Q λ`. -/
+$`\alpha (j + 1) = M \lambda / \delta^{j + 1}` and $`\beta j = Q / \delta^j`, the bound
+$`n^{l + 3} \sum_{j \le l + 1} \binom{l + 1}{j} \alpha (j + 1) \beta (l + 2 - j)` times
+$`\delta^{l + 3}` is a multiple of $`Q \lambda`. -/
 private theorem pow_add_three_mul_sum_choose_eq {δ lam M Q n : ℝ} (hδ : δ ≠ 0) (l : ℕ) :
     δ ^ (l + 3) * (n ^ (l + 3) * ∑ j ∈ Finset.range (l + 2),
       ((l + 1).choose j : ℝ) * (M * lam / δ ^ (j + 1)) * (Q / δ ^ (l + 2 - j))) =
@@ -155,11 +165,12 @@ private theorem pow_add_three_mul_sum_choose_eq {δ lam M Q n : ℝ} (hδ : δ �
         (δ ^ (l + 3) * (M * lam / δ ^ (j + 1)) * (Q / δ ^ (l + 2 - j))) := by ring
     _ = _ := by rw [h₁]; ring
 
-/-- **The forcing of the principal equation, in scaled form.** If the drift, mass and forcing
-satisfy `δ ^ (l + 1) |Bᵢ|_l ≤ M λ`, `δ ^ (l + 2) |C|_l ≤ M λ` and `δ ^ (l + 2) |F|_l ≤ D λ`, and
-the solution satisfies `δ ^ l |w|_l ≤ Q`, then the forcing `G = F - ⟪b, ∇u⟫ - c u` of the principal
-equation satisfies `δ ^ (l + 2) |G|_l ≤ (D + c₁ Q) λ`, with `c₁` depending only on the dimension,
-`k` and `M`. -/
+/-- *The forcing of the principal equation, in scaled form.* If the drift, mass and forcing satisfy
+$`\delta^{l + 1} |B_i|_l \le M \lambda`, $`\delta^{l + 2} |C|_l \le M \lambda` and
+$`\delta^{l + 2} |F|_l \le D \lambda`, and the solution satisfies $`\delta^l |w|_l \le Q`, then the
+forcing $`G = F - \langle b, \nabla u \rangle - c u` of the principal equation satisfies
+$`\delta^{l + 2} |G|_l \le (D + c_1 Q) \lambda`, with $`c_1` depending only on the dimension,
+{lean}`k` and {lean}`M`. -/
 private theorem exists_forcing_principal_eq_and_seminorm_le {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {a : E → Matrix ι ι ℝ} {b : E → E} {c : E → ℝ} {δ lam M D Q : ℝ}
     (hδ : 0 < δ) (hlam : 0 < lam) (hM : 0 ≤ M)
@@ -212,11 +223,12 @@ private theorem exists_forcing_principal_eq_and_seminorm_le {mu : Measure E} [mu
           (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hsum hQ) hlam.le)
     _ = _ := by ring
 
-/-- **The differentiated equation, in scaled form.** If the principal coefficients satisfy
-`δ ^ l |Aⁱʲ|_l ≤ M λ` for `1 ≤ l ≤ k + 2`, the forcing `δ ^ (l + 2) |F|_l ≤ D λ` and the solution
-`δ ^ l |w|_l ≤ Q`, then along a unit vector `e` the derivative `∂ₑu` solves a principal equation
-whose forcing satisfies `δ ^ (l + 3) |G|_l ≤ (D + c₂ Q) λ`, with `c₂` depending only on the
-dimension, `k` and `M`. -/
+/-- *The differentiated equation, in scaled form.* If the principal coefficients satisfy
+$`\delta^l |A^{ij}|_l \le M \lambda` for $`1 \le l \le k + 2`, the forcing
+$`\delta^{l + 2} |F|_l \le D \lambda` and the solution $`\delta^l |w|_l \le Q`, then along a unit
+vector {lean}`e` the derivative $`\partial_e u` solves a principal equation whose forcing satisfies
+$`\delta^{l + 3} |G|_l \le (D + c_2 Q) \lambda`, with $`c_2` depending only on the dimension,
+{lean}`k` and {lean}`M`. -/
 private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_and_seminorm_le {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega : Opens E} {a : E → Matrix ι ι ℝ} {δ lam M D Q : ℝ} (hδ : 0 < δ)
     (hlam : 0 < lam) (hM : 0 ≤ M) (k : ℕ) (A : ι → ι → Wkp mu Omega ∞ (k + 2))
@@ -285,9 +297,10 @@ private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_and_seminorm_le {m
 
 /-! ### The induction -/
 
-/-- The statement of the scaled interior `H^{k+2}` estimate with constant `C`, which the induction
-on `k` carries; it is
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_thickening`. -/
+/-- The statement of the scaled interior $`H^{k+2}` estimate with constant {lean}`C`, which the
+induction on {lean}`k` carries; it is
+{forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_thickening`.
+-/
 private def HigherOrderEstimate [DecidableEq ι] (k : ℕ) (M C : ℝ) : Prop :=
   ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega V : Opens E⦄ ⦃a : E → Matrix ι ι ℝ⦄
     ⦃b : E → E⦄ ⦃c : E → ℝ⦄ ⦃δ lam Lam D : ℝ⦄ ⦃K : ℝ≥0⦄
@@ -310,8 +323,8 @@ private def HigherOrderEstimate [DecidableEq ι] (k : ℕ) (M C : ℝ) : Prop :=
         (SetLike.coe_subset_coe.mp ((Metric.self_subset_thickening hδ _).trans hΩ)) u) ∧
       ∀ l (hl : l ≤ k + 2), δ ^ l * Wkp.seminorm (k + 2) l hl U ≤ C * (D + ‖W1p.value u‖)
 
-/-- The base of the induction: the interior `H²` estimate, with `b` and `c` bounded through the
-order-zero seminorms of their representatives in `L∞`. -/
+/-- The base of the induction: the interior $`H^2` estimate, with $`b` and $`c` bounded through the
+order-zero seminorms of their representatives in $`L^\infty`. -/
 private theorem higherOrderEstimate_zero [DecidableEq ι] (M : ℝ) :
     ∃ C, 0 ≤ C ∧ HigherOrderEstimate (ι := ι) 0 M C := by
   obtain ⟨C₀, hC₀, hbase⟩ :=
@@ -360,18 +373,19 @@ private theorem higherOrderEstimate_zero [DecidableEq ι] (M : ℝ) :
       (by positivity)).trans hF0
   · exact Lp.toReal_eLpNorm_restrict_le_norm _ hΩ
 
-/-- Shrinking the scale: `(δ / 2) ^ j ≤ δ ^ j` for `δ ≥ 0`. -/
+/-- Shrinking the scale: $`(\delta / 2)^j \le \delta^j` for $`\delta \ge 0`. -/
 private theorem half_pow_le_pow {δ : ℝ} (hδ : 0 ≤ δ) (j : ℕ) : (δ / 2) ^ j ≤ δ ^ j :=
   pow_le_pow_left₀ (by positivity) (half_le_self hδ) j
 
-/-- Undoing the scale `δ / 2`: `δ ^ l s = 2 ^ l ((δ / 2) ^ l s)`. -/
+/-- Undoing the scale $`\delta / 2`: $`\delta^l s = 2^l ((\delta / 2)^l s)`. -/
 private theorem pow_mul_eq_two_pow_mul_half_pow_mul (δ s : ℝ) (l : ℕ) :
     δ ^ l * s = 2 ^ l * ((δ / 2) ^ l * s) := by
   rw [div_pow]
   field_simp
 
-/-- Passing a forcing bound of the differentiated equation from the scale `δ` to `δ / 2`: if
-`δ ^ (l + 3) s ≤ X λ` and `s ≥ 0`, then `(δ / 2) ^ (l + 2) s ≤ (X / δ) λ`. -/
+/-- Passing a forcing bound of the differentiated equation from the scale {lean}`δ` to
+$`\delta / 2`: if $`\delta^{l + 3} s \le X \lambda` and $`s \ge 0`, then
+$`(\delta / 2)^{l + 2} s \le (X / \delta) \lambda`. -/
 private theorem half_pow_add_two_mul_le {δ s X lam : ℝ} (hδ : 0 < δ) (hs : 0 ≤ s) (l : ℕ)
     (h : δ ^ (l + 3) * s ≤ X * lam) : (δ / 2) ^ (l + 2) * s ≤ X / δ * lam := by
   rw [div_mul_eq_mul_div, le_div_iff₀ hδ]
@@ -379,8 +393,8 @@ private theorem half_pow_add_two_mul_le {δ s X lam : ℝ} (hδ : 0 < δ) (hs : 
     _ = δ ^ (l + 3) * s := by ring
     _ ≤ _ := h
 
-/-- Undoing the scale `δ / 2`: if `(δ / 2) ^ l s ≤ C (X / δ + Y)` and `Y ≤ Z / δ`, then
-`δ ^ (l + 1) s ≤ 2 ^ l C (X + Z)`. -/
+/-- Undoing the scale $`\delta / 2`: if $`(\delta / 2)^l s \le C (X / \delta + Y)` and
+$`Y \le Z / \delta`, then $`\delta^{l + 1} s \le 2^l C (X + Z)`. -/
 private theorem pow_succ_mul_le_of_half_pow_mul_le {δ s C X Y Z : ℝ} (hδ : 0 < δ) (hC : 0 ≤ C)
     (l : ℕ) (h : (δ / 2) ^ l * s ≤ C * (X / δ + Y)) (hY : Y ≤ Z / δ) :
     δ ^ (l + 1) * s ≤ 2 ^ l * C * (X + Z) := by
@@ -391,9 +405,10 @@ private theorem pow_succ_mul_le_of_half_pow_mul_le {δ s C X Y Z : ℝ} (hδ : 0
         gcongr
     _ = 2 ^ l * C * (X + Z) := by field_simp
 
-/-- The bounds on the principal coefficients from order one: the first derivatives of the entries
-of `a` are bounded by the Lipschitz constant `K` of `a`, so `δ K ≤ M λ` and the bounds of order at
-least two give `δ ^ l |Aⁱʲ|_l ≤ M λ` for `1 ≤ l ≤ k + 2`. -/
+/-- The bounds on the principal coefficients from order one: the first derivatives of the entries of
+{lean}`a` are bounded by the Lipschitz constant {lean}`K` of {lean}`a`, so $`\delta K \le M \lambda`
+and the bounds of order at least two give $`\delta^l |A^{ij}|_l \le M \lambda` for
+$`1 \le l \le k + 2`. -/
 private theorem pow_mul_seminorm_le_of_lipschitzOnWith {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {a : E → Matrix ι ι ℝ} {δ lam M : ℝ} {K : ℝ≥0} {k : ℕ} (hδ : 0 < δ)
     (hK : LipschitzOnWith K (fun x => matrixBilinearForm (a x)) (Omega : Set E))
@@ -413,10 +428,11 @@ private theorem pow_mul_seminorm_le_of_lipschitzOnWith {mu : Measure E} [mu.IsAd
     exact (mul_le_mul_of_nonneg_left (Lp.norm_le_of_ae_bound_top K.coe_nonneg hg) hδ.le).trans hMK
   · exact hAb i j l hl hl2
 
-/-- One direction of the induction step: if `u`, the value of `w ∈ W^{k+2,2}(Ω)` with
-`δ ^ l |w|_l ≤ Q`, solves the principal equation with forcing `δ ^ (l + 2) |G|_l ≤ D λ`, then on a
-set `V` at distance `δ / 2` from the boundary the derivative `∂ₑu` along a unit vector lies in
-`W^{k+2,2}(V)`, with `δ ^ (l + 1) |∂ₑu|_l ≤ 2 ^ l C (D + c₂ Q + Q)`. -/
+/-- One direction of the induction step: if {lean}`u`, the value of $`w \in W^{k+2,2}(\Omega)` with
+$`\delta^l |w|_l \le Q`, solves the principal equation with forcing
+$`\delta^{l + 2} |G|_l \le D \lambda`, then on a set {lean}`V` at distance $`\delta / 2` from the
+boundary the derivative $`\partial_e u` along a unit vector lies in $`W^{k+2,2}(V)`, with
+$`\delta^{l + 1} |\partial_e u|_l \le 2^l C (D + c_2 Q + Q)`. -/
 private theorem exists_hasWeakLineDerivOn_and_seminorm_le_of_higherOrderEstimate [DecidableEq ι]
     {k : ℕ} {M C : ℝ} (h : HigherOrderEstimate (ι := ι) k M C) (hC : 0 ≤ C) {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega V : Opens E} {a : E → Matrix ι ι ℝ} {δ lam Lam D Q : ℝ}
@@ -480,9 +496,9 @@ private theorem exists_hasWeakLineDerivOn_and_seminorm_le_of_higherOrderEstimate
   rw [hZd]
   exact (W1p.value_restrictL_ae hVΩ d).symm
 
-/-- The arithmetic of the induction step: with `Q = 2 ^ (k + 2) C (D + N)`, the bound
-`n 2 ^ (k + 2) C ((D + c₁ Q) + c₂ Q + Q)` on the derivatives is at most
-`(1 + n 2 ^ (k + 2) C (1 + (c₁ + c₂ + 1) 2 ^ (k + 2) C)) (D + N)`. -/
+/-- The arithmetic of the induction step: with $`Q = 2^{k + 2} C (D + N)`, the bound
+$`n 2^{k + 2} C ((D + c_1 Q) + c_2 Q + Q)` on the derivatives is at most
+$`(1 + n 2^{k + 2} C (1 + (c_1 + c_2 + 1) 2^{k + 2} C)) (D + N)`. -/
 private theorem mul_pow_mul_add_le {n C D N c₁ c₂ : ℝ} {k : ℕ} (hn : 0 ≤ n) (hC : 0 ≤ C)
     (hD : 0 ≤ D) (hN : 0 ≤ N) :
     n * (2 ^ (k + 2) * C * (D + c₁ * (2 ^ (k + 2) * C * (D + N)) +
@@ -496,9 +512,9 @@ private theorem mul_pow_mul_add_le {n C D N c₁ c₂ : ℝ} {k : ℕ} (hn : 0 �
         le_add_of_nonneg_left (add_nonneg hD hN)
     _ = _ := by ring
 
-/-- The forcing of the principal equation on an open subset `W ⊆ Ω`, in scaled form: the data are
-those on `Ω`, restricted to `W`, and the solution is represented on `W` by `w` with
-`δ ^ l |w|_l ≤ Q`. -/
+/-- The forcing of the principal equation on an open subset $`W \subseteq \Omega`, in scaled form:
+the data are those on $`\Omega`, restricted to {lean}`W`, and the solution is represented on
+{lean}`W` by {lean}`w` with $`\delta^l |w|_l \le Q`. -/
 private theorem exists_forcing_restrictL_principal_eq_and_seminorm_le [DecidableEq ι]
     {mu : Measure E} [mu.IsAddHaarMeasure] {Omega W : Opens E} (hWΩ : W ≤ Omega)
     {a : E → Matrix ι ι ℝ} {b : E → E} {c : E → ℝ} {δ lam Lam M D Q : ℝ} {K : ℝ≥0} (hδ : 0 < δ)
@@ -541,9 +557,9 @@ private theorem exists_forcing_restrictL_principal_eq_and_seminorm_le [Decidable
     (fun i l hl => hres (B i) l hl 1 _ (hBb i l hl)) (fun l hl => hres C l hl 2 _ (hCb l hl))
     (fun l hl => hres F l hl 2 _ (hFb l hl)) hwb
 
-/-- The first part of the induction step: the estimate of order `k`, applied at the scale `δ / 2`
-on an open set `W` whose `δ / 2`-thickening lies in `Ω`, to data of order `k + 1` satisfying the
-bounds at the scale `δ`. -/
+/-- The first part of the induction step: the estimate of order {lean}`k`, applied at the scale
+$`\delta / 2` on an open set {lean}`W` whose $`\delta / 2`-thickening lies in $`\Omega`, to data of
+order $`k + 1` satisfying the bounds at the scale {lean}`δ`. -/
 private theorem exists_value_eq_and_seminorm_le_of_higherOrderEstimate [DecidableEq ι] {k : ℕ}
     {M C : ℝ} (h : HigherOrderEstimate (ι := ι) k M C) {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega W : Opens E} {a : E → Matrix ι ι ℝ} {b : E → E} {c : E → ℝ} {δ lam Lam D : ℝ}
@@ -590,9 +606,10 @@ private theorem exists_value_eq_and_seminorm_le_of_higherOrderEstimate [Decidabl
           ((mul_nonneg (by positivity) (apply_nonneg _ _))) (by positivity)
     _ = _ := by ring
 
-/-- The last part of the induction step: if the value of `U ∈ W^{k+3,2}(V)` is the restriction of
-`u` and its derivatives along the standard basis are the `Zᵢ`, with `δ ^ (j + 1) |Zᵢ|_j ≤ Y`, then
-every scaled seminorm `δ ^ l |U|_l` is at most any `R` with `‖u‖ ≤ R` and `n Y ≤ R`. -/
+/-- The last part of the induction step: if the value of $`U \in W^{k+3,2}(V)` is the restriction of
+{lean}`u` and its derivatives along the standard basis are the $`Z_i`, with
+$`\delta^{j + 1} |Z_i|_j \le Y`, then every scaled seminorm $`\delta^l |U|_l` is at most any
+{lean}`R` with $`\|u\| \le R` and $`n Y \le R`. -/
 private theorem pow_mul_seminorm_le_of_lineDerivL_eq {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega V : Opens E} (hVΩ : V ≤ Omega) {u : W1p mu Omega 2} {k : ℕ} {δ Y R : ℝ} (hδ : 0 < δ)
     (U : Wkp mu V 2 (k + 3)) (hU : Wkp.value (k + 3) U = W1p.value (W1p.restrictL hVΩ u))
@@ -620,9 +637,9 @@ private theorem pow_mul_seminorm_le_of_lineDerivL_eq {mu : Measure E} [mu.IsAddH
       _ = Fintype.card ι * Y := by simp [Finset.sum_const, Finset.card_univ]
       _ ≤ R := hYR
 
-/-- The induction step: the estimate of order `k` for `u` on the `δ / 2`-thickening `W` of `V`, the
-two forcings of the induction on `W`, and the estimate of order `k` for each derivative `∂ᵢu` on
-`V` give the estimate of order `k + 1`. -/
+/-- The induction step: the estimate of order {lean}`k` for $`u` on the $`\delta / 2`-thickening
+$`W` of $`V`, the two forcings of the induction on $`W`, and the estimate of order {lean}`k` for
+each derivative $`\partial_i u` on $`V` give the estimate of order $`k + 1`. -/
 private theorem higherOrderEstimate_succ [DecidableEq ι] {k : ℕ} {M C : ℝ} (hC : 0 ≤ C)
     (h : HigherOrderEstimate (ι := ι) k M C) :
     ∃ C'', 0 ≤ C'' ∧ HigherOrderEstimate (ι := ι) (k + 1) M C'' := by
@@ -676,38 +693,41 @@ private theorem higherOrderEstimate_succ [DecidableEq ι] {k : ℕ} {M C : ℝ} 
   exact (le_add_of_nonneg_left hD).trans (le_mul_of_one_le_left (by positivity)
     (le_add_of_nonneg_right (by positivity)))
 
-/-! ### The scaled interior `H^{k+2}` estimate -/
+/-! ### The scaled interior $`H^{k+2}` estimate -/
 
-/-- **The scaled interior `H^{k+2}` estimate** (Evans, §6.3.1, Theorem 2; Gilbarg–Trudinger,
-Theorem 8.10). Fix `k` and `M`. There is a constant `C`, depending only on the dimension `n`, on
-`k` and on `M`, with the following property. Let `V` be open, let `δ > 0`, and let the
-`δ`-thickening `V_δ` of `V` lie in `Ω`. Let `a` be uniformly elliptic on `Ω` with constants
-`λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω` in the operator norm of its bilinear forms, and with
-entries the values of `Aⁱʲ ∈ W^{k+1,∞}(Ω)`; let the components of the drift `b` and the mass `c`
-be the values of `Bᵢ, C' ∈ W^{k,∞}(Ω)`. Suppose that the dimensionless coefficient parameters are
-bounded,
+/-- *The scaled interior $`H^{k+2}` estimate* (Evans, §6.3.1, Theorem 2; Gilbarg–Trudinger, Theorem
+8.10). Fix {lean}`k` and {lean}`M`. There is a constant $`C`, depending only on the dimension $`n`,
+on {lean}`k` and on {lean}`M`, with the following property. Let $`V` be open, let $`\delta > 0`, and
+let the $`\delta`-thickening $`V_{\delta}` of $`V` lie in $`\Omega`. Let $`a` be uniformly elliptic
+on $`\Omega` with constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)` $`K`-Lipschitz on
+$`\Omega` in the operator norm of its bilinear forms, and with entries the values of
+$`A^{ij} \in W^{k+1,\infty}(\Omega)`; let the components of the drift $`b` and the mass $`c` be the
+values of $`B_i, C' \in W^{k,\infty}(\Omega)`. Suppose that the dimensionless coefficient parameters
+are bounded,
 
-`Λ ≤ M λ`, `δ K ≤ M λ`, `δ ^ l |Aⁱʲ|_{l,∞} ≤ M λ` (`2 ≤ l ≤ k + 1`),
-`δ ^ (l + 1) |Bᵢ|_{l,∞} ≤ M λ` and `δ ^ (l + 2) |C'|_{l,∞} ≤ M λ` (`l ≤ k`),
+$`\Lambda \le M \lambda`, $`\delta K \le M \lambda`, $`\delta^l |A^{ij}|_{l,\infty} \le M \lambda`
+($`2 \le l \le k + 1`), $`\delta^{l + 1} |B_i|_{l,\infty} \le M \lambda` and
+$`\delta^{l + 2} |C'|_{l,\infty} \le M \lambda` ($`l \le k`),
 
-where the first derivatives of the `Aⁱʲ` need no separate bound, being bounded by `K`, and that the
-forcing `F ∈ W^{k,2}(Ω)` has `δ ^ (l + 2) |F|_{l,2} ≤ D λ` for `l ≤ k`. Let `u ∈ H¹(Ω)` be a weak
-solution of
+where the first derivatives of the $`A^{ij}` need no separate bound, being bounded by $`K`, and that
+the forcing $`F \in W^{k,2}(\Omega)` has $`\delta^{l + 2} |F|_{l,2} \le D \lambda` for $`l \le k`.
+Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = F` in $`\Omega`
 
-with no boundary condition. Then the restriction of `u` to `V` is the value of some
-`U ∈ W^{k+2,2}(V)` with
+with no boundary condition. Then the restriction of $`u` to $`V` is the value of some
+$`U \in W^{k+2,2}(V)` with
 
-`δ ^ l |U|_{l,2} ≤ C (D + ‖u‖_{L²(Ω)})` for every `l ≤ k + 2`.
+$`\delta^l |U|_{l,2} \le C (D + \|u\|_{L^2(\Omega)})` for every $`l \le k + 2`.
 
-Every quantity is in the dimensionless form of the dilation `x ↦ δ x` and of
-`(a, b, c, F) ↦ (a, b, c, F) / λ`, so the constant does not depend on `δ`, `λ`, `Ω`, `V` or the
-coefficients beyond these bounds. It is quantitative in `u`, as it must be, since the equation with
-`F = 0` is invariant under `u ↦ t u`. Neither the sign of `c` nor the regularity of `∂Ω` enters. At
-`k = 0` this is the interior `H²` estimate (in the `TauCeti.PDE.UniformlyEllipticOn` namespace,
-`exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`) together with
-Caccioppoli's inequality, seminorm by seminorm. -/
+Every quantity is in the dimensionless form of the dilation $`x \mapsto \delta x` and of
+$`(a, b, c, F) \mapsto (a, b, c, F) / \lambda`, so the constant does not depend on $`\delta`,
+$`\lambda`, $`\Omega`, $`V` or the coefficients beyond these bounds. It is quantitative in $`u`, as
+it must be, since the equation with $`F = 0` is invariant under $`u \mapsto t u`. Neither the sign
+of $`c` nor the regularity of $`\partial\Omega` enters. At $`k = 0` this is the interior $`H^2`
+estimate (in the {name}`TauCeti.PDE.UniformlyEllipticOn` namespace,
+{name (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening)}`exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`)
+together with Caccioppoli's inequality, seminorm by seminorm. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_thickening
     [DecidableEq ι] (k : ℕ) (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega V : Opens E⦄
@@ -737,7 +757,8 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_and_seminorm_le_of_t
     obtain ⟨C, hC, h⟩ := ih
     exact higherOrderEstimate_succ hC h
 
-/-! ### The interior `H^{m+2}` estimate for `C^{m+1}` coefficients, uniformly in the coefficient -/
+/-! ### The interior $`H^{m+2}` estimate for $`C^{m+1}` coefficients, uniformly in the coefficient
+-/
 
 section Ball
 
@@ -747,9 +768,10 @@ variable [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMe
   {Omega : Opens (EuclideanSpace ℝ ι)}
 
 omit [DecidableEq ι] in
-/-- A coefficient field whose entries are `C^{m+1}` on `Ω`, with derivatives of order at most
-`m + 1` bounded by `A` there, has entries in `W^{m+1,∞}(B)` with seminorms at most `max A 0` on a
-ball `B ⊆ Ω`, and is Lipschitz on `B` with a constant determined by `A`. -/
+/-- A coefficient field whose entries are $`C^{m+1}` on $`\Omega`, with derivatives of order at most
+$`m + 1` bounded by {lean}`A` there, has entries in $`W^{m+1,\infty}(B)` with seminorms at most
+{lean}`max A 0` on a ball $`B \subseteq \Omega`, and is Lipschitz on $`B` with a constant determined
+by {lean}`A`. -/
 private theorem exists_wkp_top_and_lipschitzOnWith_of_ball (m : ℕ) {x : EuclideanSpace ℝ ι}
     {ρ A : ℝ} (hBρ : ball x ρ ⊆ (Omega : Set (EuclideanSpace ℝ ι)))
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -771,12 +793,14 @@ private theorem exists_wkp_top_and_lipschitzOnWith_of_ball (m : ℕ) {x : Euclid
       (convex_ball x ρ) Omega.isOpen hBρ (by simp) hdiff
       fun i j y hy => hA i j 1 (by omega) y (hBρ hy)⟩
 
-/-- **The interior estimate on a ball, uniformly in the coefficient.** Let `B(x, 2δ) ⊆ Ω`. There
-is a constant `C` such that for every `a` uniformly elliptic on `Ω` with constants `λ`, `Λ`, with
-entries of class `C^{m+1}` on `Ω` whose derivatives of order at most `m + 1` are bounded by `A`
-there, and every weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = F` with `F ∈ W^{m,2}(Ω)`, the
-function `u` is almost everywhere on `B(x, δ)` the value of some `U ∈ W^{m+2,2}(B(x, δ))` with
-`δ ^ l |U|_l ≤ C (‖F‖ + ‖u‖_{H¹(Ω)})` for every `l ≤ m + 2`. -/
+/-- *The interior estimate on a ball, uniformly in the coefficient.* Let
+$`B(x, 2\delta) \subseteq \Omega`. There is a constant $`C` such that for every $`a` uniformly
+elliptic on $`\Omega` with constants $`\lambda`, $`\Lambda`, with entries of class $`C^{m+1}` on
+$`\Omega` whose derivatives of order at most $`m + 1` are bounded by {lean}`A` there, and every weak
+solution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = F` with
+$`F \in W^{m,2}(\Omega)`, the function $`u` is almost everywhere on $`B(x, \delta)` the value of
+some $`U \in W^{m+2,2}(B(x, \delta))` with $`\delta^l |U|_l \le C (\|F\| + \|u\|_{H^1(\Omega)})` for
+every $`l \le m + 2`. -/
 private theorem exists_value_ae_eq_and_seminorm_le_of_ball (m : ℕ) {x : EuclideanSpace ℝ ι}
     {δ : ℝ} (hδ : 0 < δ) (hBΩ : ball x (2 * δ) ⊆ (Omega : Set (EuclideanSpace ℝ ι)))
     (lam Lam A : ℝ) :
@@ -843,12 +867,13 @@ private theorem exists_value_ae_eq_and_seminorm_le_of_ball (m : ℕ) {x : Euclid
       (le_mul_of_one_le_left (norm_nonneg _) (le_max_right _ _))
   linarith
 
-/-- **The interior `H^{m+2}` estimate near a point, uniformly in the coefficient.** For `x ∈ Ω`
-there are a ball `V` about `x` and a constant `C` such that for every `a` uniformly elliptic on
-`Ω` with constants `λ`, `Λ`, with entries of class `C^{m+1}` on `Ω` whose derivatives of order at
-most `m + 1` are bounded by `A` there, and every weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` with `F ∈ W^{m,2}(Ω)`, the restriction of `u` to `Ω ∩ V` is the value of some
-`w ∈ W^{m+2,2}(Ω ∩ V)` with `‖w‖ ≤ C (‖F‖ + ‖u‖_{H¹(Ω)})`. -/
+/-- *The interior $`H^{m+2}` estimate near a point, uniformly in the coefficient.* For
+$`x \in \Omega` there are a ball $`V` about {lean}`x` and a constant $`C` such that for every $`a`
+uniformly elliptic on $`\Omega` with constants $`\lambda`, $`\Lambda`, with entries of class
+$`C^{m+1}` on $`\Omega` whose derivatives of order at most $`m + 1` are bounded by {lean}`A` there,
+and every weak solution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = F` with
+$`F \in W^{m,2}(\Omega)`, the restriction of $`u` to $`\Omega \cap V` is the value of some
+$`w \in W^{m+2,2}(\Omega \cap V)` with $`\|w\| \le C (\|F\| + \|u\|_{H^1(\Omega)})`. -/
 theorem exists_value_eq_value_restrictL_and_norm_le_of_mem (m : ℕ)
     {x : EuclideanSpace ℝ ι} (hx : x ∈ (Omega : Set (EuclideanSpace ℝ ι))) (lam Lam A : ℝ) :
     ∃ V : Opens (EuclideanSpace ℝ ι), x ∈ V ∧ ∃ C : ℝ, 0 ≤ C ∧

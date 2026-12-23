@@ -15,65 +15,74 @@ import TauCeti.Analysis.PDE.Regularity.Interior.SobolevCoefficients
 import TauCeti.Analysis.Sobolev.Wkp.InfinityMultiplication
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Assembly
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `H^{m+2}` estimate up to a flat boundary, uniformly in the coefficients
+# The $`H^{m+2}` estimate up to a flat boundary, uniformly in the coefficients
 
-Let `Ω` be a half-space `{x | c < ⟪x, ν⟫}`, or more generally a convex open set mapped into
-itself by every translation orthogonal to `ν ≠ 0`, let `m ≥ 0`, and let `u ∈ H¹₀(Ω)` be a weak
-solution of the Dirichlet problem
+Let $`\Omega` be a half-space $`\{x \mid c < \langle x, \nu \rangle\}`, or more generally a convex
+open set mapped into itself by every translation orthogonal to $`\nu \ne 0`, let $`m \ge 0`, and let
+$`u \in H^1_0(\Omega)` be a weak solution of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω`, `u = 0` on `∂Ω`, with `F ∈ W^{m,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega`, $`u = 0` on $`\partial\Omega`, with
+$`F \in W^{m,2}(\Omega)`,
 
-where `a` is uniformly elliptic with constants `λ ≤ Λ`, `K`-Lipschitz, and has entries of class
-`C^{m+1}` on `Ω` whose derivatives of orders `2 ≤ l ≤ m + 1` are bounded on `Ω`. Then
-`u ∈ H^{m+2}(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`). This file
-proves the accompanying estimate with a constant that depends on the coefficients only through
-their bounds (`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, with the half-space
-case `TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_halfSpace`): if
+where $`a` is uniformly elliptic with constants $`\lambda \le \Lambda`, $`K`-Lipschitz, and has
+entries of class $`C^{m+1}` on $`\Omega` whose derivatives of orders $`2 \le l \le m + 1` are
+bounded on $`\Omega`. Then $`u \in H^{m+2}(\Omega)`
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`). This file
+proves the accompanying estimate with a constant that depends on the coefficients only through their
+bounds ({forward}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, with the half-space
+case {forward}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_halfSpace`): if
 
-`Λ ≤ M λ`, `K ≤ M λ`, `‖Dˡ aⁱʲ‖ ≤ M λ` on `Ω` (`2 ≤ l ≤ m + 1`) and `|F|_{l,2} ≤ D λ` (`l ≤ m`),
+$`\Lambda \le M \lambda`, $`K \le M \lambda`, $`\|D^l a^{ij}\| \le M \lambda` on $`\Omega`
+($`2 \le l \le m + 1`) and $`|F|_{l,2} \le D \lambda` ($`l \le m`),
 
-then the element `W ∈ W^{m+2,2}(Ω)` with the value of `u` satisfies
+then the element $`W \in W^{m+2,2}(\Omega)` with the value of $`u` satisfies
 
-`|W|_{l,2} ≤ C (D + ‖u‖_{H¹(Ω)})` for every `l ≤ m + 2`,
+$`|W|_{l,2} \le C (D + \|u\|_{H^1(\Omega)})` for every $`l \le m + 2`,
 
-with `C` depending only on the dimension, `m` and `M`. It is the flat model of the global
+with $`C` depending only on the dimension, $`m` and $`M`. It is the flat model of the global
 estimate of Evans (§6.3.2, Theorem 5) and Gilbarg–Trudinger (Theorem 8.13): flattening the
-boundary of a domain of class `C^{m+2}` turns the equation in each chart into one of this form,
-with coefficient bounds fixed by the chart. The case `m = 0` is the estimate of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo`.
+boundary of a domain of class $`C^{m+2}` turns the equation in each chart into one of this form,
+with coefficient bounds fixed by the chart. The case $`m = 0` is the estimate of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo`.
 
-The `Lᵖ` form of division by a coefficient bounded below, used for the normal derivative, is
-`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`.
+The $`L^p` form of division by a coefficient bounded below, used for the normal derivative, is
+{name}`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`.
 
 ## The argument
 
-The proof is an induction on `m` that follows the regularity proof, keeping track of the
-seminorms. Suppose the estimate holds at order `m`, with constant `C`, and that the data are of
-order `m + 1`. By regularity `u` is the value of some `U ∈ W^{m+3,2}(Ω)`, and the estimate of
-order `m` bounds the seminorms of `U` of order at most `m + 2` by `Q = C (D + ‖u‖)`.
+The proof is an induction on $`m` that follows the regularity proof, keeping track of the seminorms.
+Suppose the estimate holds at order $`m`, with constant $`C`, and that the data are of order
+$`m + 1`. By regularity $`u` is the value of some $`U \in W^{m+3,2}(\Omega)`, and the estimate of
+order $`m` bounds the seminorms of $`U` of order at most $`m + 2` by $`Q = C (D + \|u\|)`.
 
-* **Tangential directions.** For `τ` orthogonal to `ν` with `‖τ‖ ≤ 1`, the derivative `∂_τ u`
-  lies in `H¹₀(Ω)` (`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo`) and
-  solves the differentiated equation, whose forcing has its seminorms bounded in terms of those
-  of `F`, of the coefficients and of `U` (in the `TauCeti.PDE` namespace,
-  `exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
-  The estimate of order `m`, applied to `∂_τ u`, bounds the seminorms of `∂_τ U` of order at most
-  `m + 2`.
-* **The normal direction.** With `e = ν / ‖ν‖`, the equation, holding almost everywhere, gives
-  `ρ ∂_e ∂_e u = z` for `ρ = ⟪e, a e⟫ ≥ λ` and a `z ∈ W^{m+1,2}(Ω)` built from `F`, the
-  coefficients and the derivatives of the `∂_τ U`; the Leibniz estimate bounds the seminorms of
-  `z`, and dividing by `ρ` bounds those of `∂_e ∂_e U`.
-* **Assembly.** Every first derivative of `U` is `⟪e, y⟫ ∂_e U + ∂_{P y} U` with `P y` tangential,
-  and every first derivative of `∂_e U` is `⟪e, y⟫ ∂_e ∂_e U + ∂_e ∂_{P y} U`, so
-  `|U|_{m+3,2} ≤ ∑ᵢ |∂ᵢU|_{m+2,2}` is bounded by the two previous steps.
+* *Tangential directions.* For $`\tau` orthogonal to $`\nu` with $`\|\tau\| \le 1`, the derivative
+  $`\partial_\tau u` lies in $`H^1_0(\Omega)`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo`) and solves the
+  differentiated equation, whose forcing has its seminorms bounded in terms of those of $`F`, of the
+  coefficients and of $`U` (in the TauCeti.PDE namespace,
+  {name (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top)}`exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
+  The estimate of order $`m`, applied to $`\partial_\tau u`, bounds the seminorms of
+  $`\partial_\tau U` of order at most $`m + 2`.
+* *The normal direction.* With $`e = \nu / \|\nu\|`, the equation, holding almost everywhere, gives
+  $`\rho \, \partial_e \partial_e u = z` for $`\rho = \langle e, a e \rangle \ge \lambda` and a
+  $`z \in W^{m+1,2}(\Omega)` built from $`F`, the coefficients and the derivatives of the
+  $`\partial_\tau U`; the Leibniz estimate bounds the seminorms of $`z`, and dividing by $`\rho`
+  bounds those of $`\partial_e \partial_e U`.
+* *Assembly.* Every first derivative of $`U` is
+  $`\langle e, y \rangle \partial_e U + \partial_{P y} U` with $`P y` tangential, and every first
+  derivative of $`\partial_e U` is
+  $`\langle e, y \rangle \partial_e \partial_e U + \partial_e \partial_{P y} U`, so
+  $`|U|_{m+3,2} \le \sum_i |\partial_i U|_{m+2,2}` is bounded by the two previous steps.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorem 5.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorem 5.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.13.
 -/
 
@@ -92,8 +101,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 local notation "E" => EuclideanSpace ℝ ι
 
-/-- The statement of the flat `H^{m+2}` estimate with constant `C`, which the induction on `m`
-carries; it is `TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`. -/
+/-- The statement of the flat $`H^{m+2}` estimate with constant {lean}`C`, which the induction on
+{lean}`m` carries; it is {forward}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`. -/
 private def FlatHigherOrderEstimate (m : ℕ) (M C : ℝ) : Prop :=
   ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄ ⦃ν : E⦄ ⦃a : E → Matrix ι ι ℝ⦄
     ⦃lam Lam D : ℝ⦄ ⦃K : ℝ≥0⦄ ⦃F : Wkp mu Omega 2 m⦄ ⦃u : W1p0 mu Omega 2⦄,
@@ -110,9 +119,10 @@ private def FlatHigherOrderEstimate (m : ℕ) (M C : ℝ) : Prop :=
     ∃ W : Wkp mu Omega 2 (m + 2), Wkp.value (m + 2) W = W1p.value (u : W1p mu Omega 2) ∧
       ∀ l (hl : l ≤ m + 2), Wkp.seminorm (m + 2) l hl W ≤ C * (D + ‖(u : W1p mu Omega 2)‖)
 
-/-- The entries of a coefficient field satisfying the bounds of the estimate represent elements
-of `W^{m+1,∞}(Ω)` whose seminorms are all at most `M λ`: the entries are bounded by `Λ`, their
-first derivatives by the Lipschitz constant `K`, and the higher ones by hypothesis. -/
+/-- The entries of a coefficient field satisfying the bounds of the estimate represent elements of
+$`W^{m+1,\infty}(\Omega)` whose seminorms are all at most $`M \lambda`: the entries are bounded by
+$`\Lambda`, their first derivatives by the Lipschitz constant {lean}`K`, and the higher ones by
+hypothesis. -/
 private theorem exists_wkp_top_coefficient {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {a : E → Matrix ι ι ℝ} {lam Lam M : ℝ} {K : ℝ≥0}
     (ha : UniformlyEllipticOn (Omega : Set E) a lam Lam)
@@ -129,7 +139,7 @@ private theorem exists_wkp_top_coefficient {mu : Measure E} [mu.IsAddHaarMeasure
       (ha.norm_iteratedFDeriv_apply_apply_le_max Omega.isOpen hK hb i j hl hx).trans
         (max_le (max_le hΛ hKM) le_rfl)
 
-/-- The base of the induction: the `H²` estimate up to the flat boundary. -/
+/-- The base of the induction: the $`H^2` estimate up to the flat boundary. -/
 private theorem flatHigherOrderEstimate_zero (M : ℝ) :
     ∃ C, 0 ≤ C ∧ FlatHigherOrderEstimate (ι := ι) 0 M C := by
   set n : ℝ := (Fintype.card ι : ℝ)
@@ -164,11 +174,11 @@ private theorem flatHigherOrderEstimate_zero (M : ℝ) :
         nlinarith [mul_nonneg hc hD, mul_nonneg (mul_nonneg hc (abs_nonneg M)) hD,
           mul_nonneg hc hN, mul_nonneg (mul_nonneg hc (abs_nonneg M)) hN]
 
-/-- **The tangential step.** Under the estimate of order `m` with constant `C ≥ 0`, let the data
-be of order `m + 1`, let `u` be the value of `U ∈ W^{m+3,2}(Ω)` whose seminorms of order at most
-`m + 2` are at most `Q`, and let `τ` be orthogonal to `ν` with `‖τ‖ ≤ 1`. Then the seminorms of
-`∂_τ U` of order at most `m + 2` are at most
-`C (D + ((n + 1) ^ (m + 3) 2 ^ (m + 1) |M| + 2) Q)`. -/
+/-- *The tangential step.* Under the estimate of order {lean}`m` with constant $`C \ge 0`, let the
+data be of order $`m + 1`, let {lean}`u` be the value of $`U \in W^{m+3,2}(\Omega)` whose seminorms
+of order at most $`m + 2` are at most {lean}`Q`, and let {lean}`τ` be orthogonal to {lean}`ν` with
+$`\|\tau\| \le 1`. Then the seminorms of $`\partial_\tau U` of order at most $`m + 2` are at most
+$`C (D + ((n + 1)^{m + 3} 2^{m + 1} |M| + 2) Q)`. -/
 private theorem seminorm_lineDerivL_le_of_flatHigherOrderEstimate {m : ℕ} {M C : ℝ}
     (h : FlatHigherOrderEstimate (ι := ι) m M C) (hC : 0 ≤ C) {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega : Opens E} {ν : E} {a : E → Matrix ι ι ℝ} {lam Lam D Q : ℝ}
@@ -238,9 +248,10 @@ private theorem seminorm_lineDerivL_le_of_flatHigherOrderEstimate {m : ℕ} {M C
   simp only [D']
   linarith [ht2]
 
-/-- The coefficient `ρ = ∑ᵢⱼ eᵢ eⱼ aⁱʲ = ⟪e, a e⟫` of the purely normal second derivative, for a
-unit vector `e`, represents an element of `W^{k,∞}(Ω)` that is at least `λ` almost everywhere on
-`Ω`, with seminorms at most `n² |M| λ` when those of the entries of `a` are at most `M λ`. -/
+/-- The coefficient $`\rho = \sum_{ij} e_i e_j a^{ij} = \langle e, a e \rangle` of the purely normal
+second derivative, for a unit vector {lean}`e`, represents an element of $`W^{k,\infty}(\Omega)`
+that is at least $`\lambda` almost everywhere on $`\Omega`, with seminorms at most
+$`n^2 |M| \lambda` when those of the entries of {lean}`a` are at most $`M \lambda`. -/
 private theorem exists_wkp_top_rho {mu : Measure E} [mu.IsAddHaarMeasure] {Omega : Opens E}
     {a : E → Matrix ι ι ℝ} {lam Lam M : ℝ} {k : ℕ} {e : E} (he : ‖e‖ = 1)
     (ha : UniformlyEllipticOn (Omega : Set E) a lam Lam) (A : ι → ι → Wkp mu Omega ∞ k)
@@ -283,10 +294,11 @@ private theorem exists_wkp_top_rho {mu : Measure E} [mu.IsAddHaarMeasure] {Omega
   exact (Seminorm.apply_sum_sum_le _ _ hterm).trans_eq (mul_assoc _ _ _).symm
 
 omit [DecidableEq ι] in
-/-- The second derivatives `⟪e, y⟫ ∂_e T (P w) + ∂_w T (P y)` of the equation other than the
-purely normal one, for directions `w`, `y` of norm at most one and `P` the projection onto the
-hyperplane orthogonal to the unit vector `e`, have seminorms at most `2 R` when the `T τ` along
-the tangential `τ` of norm at most one have seminorms at most `R`. -/
+/-- The second derivatives $`\langle e, y \rangle \partial_e T(P w) + \partial_w T(P y)` of the
+equation other than the purely normal one, for directions {lean}`w`, {lean}`y` of norm at most one
+and $`P` the projection onto the hyperplane orthogonal to the unit vector {lean}`e`, have seminorms
+at most $`2 R` when the $`T \tau` along the tangential $`\tau` of norm at most one have seminorms at
+most {lean}`R`. -/
 private theorem seminorm_smul_lineDerivL_add_lineDerivL_le {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {k : ℕ} {e : E} (he : ‖e‖ = 1) (T : E → Wkp mu Omega 2 (k + 1)) {R : ℝ}
     (hR : ∀ τ, ⟪τ, e⟫_ℝ = 0 → ‖τ‖ ≤ 1 → ∀ l (hl : l ≤ k + 1), Wkp.seminorm (k + 1) l hl (T τ) ≤ R)
@@ -311,9 +323,10 @@ private theorem seminorm_smul_lineDerivL_add_lineDerivL_le {mu : Measure E} [mu.
     (Wkp.lineDerivL e k (T (P w)))) hey]
 
 omit [DecidableEq ι] in
-/-- The identity `TauCeti.PDE.ae_value_neg_add_sum_sum_eq_mul` for products with coefficients
-`Aⁱʲ ∈ W^{m+2,∞}(Ω)` representing the entries of `a`: if `Y₁ⁱʲ` and `Y₂ⁱʲ` are the products
-`(∂ⱼU) (∂ᵢAⁱʲ)` and `Rᵢⱼ Aⁱʲ`, then `-F - ∑ᵢⱼ (Y₁ⁱʲ + Y₂ⁱʲ) = ρ ∂_e ∂_e U` almost everywhere. -/
+/-- The identity {name}`TauCeti.PDE.ae_value_neg_add_sum_sum_eq_mul` for products with coefficients
+$`A^{ij} \in W^{m+2,\infty}(\Omega)` representing the entries of {lean}`a`: if $`Y_1^{ij}` and
+$`Y_2^{ij}` are the products $`(\partial_j U)(\partial_i A^{ij})` and $`R_{ij} A^{ij}`, then
+$`-F - \sum_{ij} (Y_1^{ij} + Y_2^{ij}) = \rho \, \partial_e \partial_e U` almost everywhere. -/
 private theorem ae_value_neg_add_sum_sum_eq_mul_of_wkp_top {m : ℕ} {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega : Opens E} {a : E → Matrix ι ι ℝ} {F : Wkp mu Omega 2 (m + 1)}
     {u : W1p0 mu Omega 2} {e : E} (he : ‖e‖ = 1)
@@ -359,17 +372,19 @@ private theorem ae_value_neg_add_sum_sum_eq_mul_of_wkp_top {m : ℕ} {mu : Measu
   exact ae_value_neg_add_sum_sum_eq_mul he (fun i j => (hsmooth i j).of_le (by norm_cast; omega))
     hu hU hT hY₁' hY₂'
 
-/-- **The normal step.** Let `e` be a unit vector, let `F ∈ W^{m+1,2}(Ω)` have seminorms at most
-`D λ`, let the entries of `a` be `C^{m+2}` and represent elements of `W^{m+2,∞}(Ω)` with seminorms
-at most `M λ`, and let `u ∈ H¹₀(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = F`. Suppose `u` is the value of
-`U ∈ W^{m+2,2}(Ω)` with seminorms at most `Q`, whose derivatives `T τ ∈ W^{m+2,2}(Ω)` along the
-directions `τ` orthogonal to `e` with `‖τ‖ ≤ 1` have seminorms at most `R`. Then
-`ρ ∂_e ∂_e u = z` almost everywhere for `ρ = ⟪e, a e⟫` and some `z ∈ W^{m+1,2}(Ω)` with
+/-- *The normal step.* Let {lean}`e` be a unit vector, let $`F \in W^{m+1,2}(\Omega)` have seminorms
+at most $`D \lambda`, let the entries of {lean}`a` be $`C^{m+2}` and represent elements of
+$`W^{m+2,\infty}(\Omega)` with seminorms at most $`M \lambda`, and let $`u \in H^1_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = F`. Suppose {lean}`u` is the value of
+$`U \in W^{m+2,2}(\Omega)` with seminorms at most {lean}`Q`, whose derivatives
+$`T \tau \in W^{m+2,2}(\Omega)` along the directions $`\tau` orthogonal to {lean}`e` with
+$`\|\tau\| \le 1` have seminorms at most {lean}`R`. Then $`\rho \, \partial_e \partial_e u = z`
+almost everywhere for $`\rho = \langle e, a e \rangle` and some $`z \in W^{m+1,2}(\Omega)` with
 
-`|z|_{l,2} ≤ (D + n² (n + 1) ^ (m + 1) 2 ^ (m + 1) |M| (Q + 2 R)) λ` for `l ≤ m + 1`:
+$`|z|_{l,2} \le (D + n^2 (n + 1)^{m + 1} 2^{m + 1} |M| (Q + 2 R)) \lambda` for $`l \le m + 1`:
 
-`z` is `-F` minus the terms of the equation other than `ρ ∂_e ∂_e u`, each a product that the
-Leibniz estimate bounds. -/
+$`z` is $`-F` minus the terms of the equation other than $`\rho \, \partial_e \partial_e u`, each a
+product that the Leibniz estimate bounds. -/
 private theorem exists_value_ae_eq_mul_and_seminorm_le {m : ℕ} {M : ℝ} {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega : Opens E} {a : E → Matrix ι ι ℝ} {lam Lam D Q R : ℝ}
     {F : Wkp mu Omega 2 (m + 1)} {u : W1p0 mu Omega 2} {e : E} (he : ‖e‖ = 1)
@@ -436,9 +451,9 @@ private theorem exists_value_ae_eq_mul_and_seminorm_le {m : ℕ} {M : ℝ} {mu :
     _ = _ := by ring
 
 omit [DecidableEq ι] in
-/-- The last part of the induction step: if the derivatives of `U ∈ W^{m+3,2}(Ω)` along the unit
-directions orthogonal to `e` have top seminorm at most `R` and `|∂_e ∂_e U|_{m+1,2} ≤ S`, then
-`|U|_{m+3,2} ≤ n (n (S + R) + R)`. -/
+/-- The last part of the induction step: if the derivatives of $`U \in W^{m+3,2}(\Omega)` along the
+unit directions orthogonal to {lean}`e` have top seminorm at most {lean}`R` and
+$`|\partial_e \partial_e U|_{m+1,2} \le S`, then $`|U|_{m+3,2} \le n (n (S + R) + R)`. -/
 private theorem seminorm_le_of_normal_of_tangential {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {m : ℕ} {e : E} (he : ‖e‖ = 1) (U : Wkp mu Omega 2 (m + 3)) {R S : ℝ}
     (hR : ∀ τ, ⟪τ, e⟫_ℝ = 0 → ‖τ‖ ≤ 1 →
@@ -487,9 +502,9 @@ private theorem seminorm_le_of_normal_of_tangential {mu : Measure E} [mu.IsAddHa
     _ ≤ ∑ _i : ι, ((Fintype.card ι : ℝ) * (S + R) + R) := Finset.sum_le_sum fun i _ => hi i
     _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- The first part of the induction step: under the estimate of order `m`, a solution with data of
-order `m + 1` is the value of some `U ∈ W^{m+3,2}(Ω)` whose seminorms of order at most `m + 2`
-are at most `C (D + ‖u‖_{H¹})`. -/
+/-- The first part of the induction step: under the estimate of order {lean}`m`, a solution with
+data of order $`m + 1` is the value of some $`U \in W^{m+3,2}(\Omega)` whose seminorms of order at
+most $`m + 2` are at most $`C (D + \|u\|_{H^1})`. -/
 private theorem exists_value_eq_value_and_seminorm_le_of_flatHigherOrderEstimate {m : ℕ}
     {M C : ℝ} (h : FlatHigherOrderEstimate (ι := ι) m M C) {mu : Measure E} [mu.IsAddHaarMeasure]
     {Omega : Opens E} {ν : E} {a : E → Matrix ι ι ℝ} {lam Lam D : ℝ} {K : ℝ≥0}
@@ -520,12 +535,14 @@ private theorem exists_value_eq_value_and_seminorm_le_of_flatHigherOrderEstimate
     Wkp.ext (m + 2) (by rw [← Wkp.value_succ, hU, hW₁])
   exact ⟨U, hU, fun l hl => by rw [← Wkp.seminorm_lowerOrder hl, hUW]; exact hW₁b l hl⟩
 
-/-- The normal part of the induction step. Under the hypotheses of the normal step, let `u` be the
-value of `U ∈ W^{m+3,2}(Ω)` whose seminorms of order at most `m + 2` are at most `Q` and whose
-derivatives along the directions `τ` orthogonal to `e` with `‖τ‖ ≤ 1` have seminorms at most `R`.
-Then `∂_e ∂_e U` is the quotient of some `z` by `ρ = ⟪e, a e⟫ ≥ λ`, and a bound `cd B` for such
-quotients, valid when `|z|_{i,2} ≤ B λ`, gives
-`|∂_e ∂_e U|_{m+1,2} ≤ cd (D + n² (n + 1) ^ (m + 1) 2 ^ (m + 1) |M| (Q + 2 R))`. -/
+/-- The normal part of the induction step. Under the hypotheses of the normal step, let {lean}`u` be
+the value of $`U \in W^{m+3,2}(\Omega)` whose seminorms of order at most $`m + 2` are at most
+{lean}`Q` and whose derivatives along the directions $`\tau` orthogonal to {lean}`e` with
+$`\|\tau\| \le 1` have seminorms at most {lean}`R`. Then $`\partial_e \partial_e U` is the quotient
+of some $`z` by $`\rho = \langle e, a e \rangle \ge \lambda`, and a bound $`\operatorname{cd}(B)`
+for such quotients, valid when $`|z|_{i,2} \le B \lambda`, gives
+$`|\partial_e \partial_e U|_{m+1,2} \le \operatorname{cd}(D + n^2 (n + 1)^{m + 1} 2^{m + 1} |M| (Q + 2 R))`.
+-/
 private theorem seminorm_lineDerivL_lineDerivL_le {m : ℕ} {M cd : ℝ} {mu : Measure E}
     [mu.IsAddHaarMeasure] {Omega : Opens E} {a : E → Matrix ι ι ℝ} {lam Lam D Q R : ℝ}
     {F : Wkp mu Omega 2 (m + 1)} {u : W1p0 mu Omega 2} {e : E} (he : ‖e‖ = 1)
@@ -570,9 +587,9 @@ private theorem seminorm_lineDerivL_lineDerivL_le {m : ℕ} {M cd : ℝ} {mu : M
   exact hdiv (by filter_upwards [hz, hRρ] with x h₁ h₂; rw [h₁, h₂, hN, mul_comm]) hRlam
     (fun i hi _ => hRb i hi) hzb
 
-/-- The induction step: the estimate of order `m` for `u` and for its tangential derivatives, and
-the equation solved for the purely normal second derivative, give the estimate of order
-`m + 1`. -/
+/-- The induction step: the estimate of order {lean}`m` for $`u` and for its tangential derivatives,
+and the equation solved for the purely normal second derivative, give the estimate of order
+$`m + 1`. -/
 private theorem flatHigherOrderEstimate_succ {m : ℕ} {M C : ℝ} (hC : 0 ≤ C)
     (h : FlatHigherOrderEstimate (ι := ι) m M C) :
     ∃ C', 0 ≤ C' ∧ FlatHigherOrderEstimate (ι := ι) (m + 1) M C' := by
@@ -627,26 +644,29 @@ private theorem flatHigherOrderEstimate_succ {m : ℕ} {M C : ℝ} (hC : 0 ≤ C
 
 /-! ### The estimate -/
 
-/-- **The `H^{m+2}` estimate up to a flat boundary, uniformly in the coefficients** (Evans, §6.3.2,
-Theorem 5; Gilbarg–Trudinger, Theorem 8.13, flat case). Fix `m` and `M`. There is a constant
-`C`, depending only on the dimension `n`, on `m` and on `M`, with the following property. Let
-`ν ≠ 0` and let `Ω` be convex and mapped into itself by every translation orthogonal to `ν`, as a
-half-space `{x | c < ⟪x, ν⟫}` or a slab is. Let `a` be uniformly elliptic on `Ω` with constants
-`λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω` as a bilinear form, and with entries of class
-`C^{m+1}` on `Ω`, and suppose that
+/-- *The $`H^{m+2}` estimate up to a flat boundary, uniformly in the coefficients* (Evans, §6.3.2,
+Theorem 5; Gilbarg–Trudinger, Theorem 8.13, flat case). Fix {lean}`m` and {lean}`M`. There is a
+constant $`C`, depending only on the dimension $`n`, on {lean}`m` and on {lean}`M`, with the
+following property. Let $`\nu \ne 0` and let $`\Omega` be convex and mapped into itself by every
+translation orthogonal to $`\nu`, as a half-space $`\{x \mid c < \langle x, \nu \rangle\}` or a slab
+is. Let $`a` be uniformly elliptic on $`\Omega` with constants $`\lambda \le \Lambda`, with
+$`x \mapsto a(x)` $`K`-Lipschitz on $`\Omega` as a bilinear form, and with entries of class
+$`C^{m+1}` on $`\Omega`, and suppose that
 
-`Λ ≤ M λ`, `K ≤ M λ` and `‖Dˡ aⁱʲ(x)‖ ≤ M λ` on `Ω` for `2 ≤ l ≤ m + 1`,
+$`\Lambda \le M \lambda`, $`K \le M \lambda` and $`\|D^l a^{ij}(x)\| \le M \lambda` on $`\Omega` for
+$`2 \le l \le m + 1`,
 
-and that `F ∈ W^{m,2}(Ω)` has `|F|_{l,2} ≤ D λ` for `l ≤ m`. Let `u ∈ H¹₀(Ω)` be a weak solution
-of the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) = F`. Then `u` is the value of some `W ∈ W^{m+2,2}(Ω)`
+and that $`F \in W^{m,2}(\Omega)` has $`|F|_{l,2} \le D \lambda` for $`l \le m`. Let
+$`u \in H^1_0(\Omega)` be a weak solution of the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = F`. Then $`u` is the value of some $`W \in W^{m+2,2}(\Omega)`
 with
 
-`|W|_{l,2} ≤ C (D + ‖u‖_{H¹(Ω)})` for every `l ≤ m + 2`.
+$`|W|_{l,2} \le C (D + \|u\|_{H^1(\Omega)})` for every $`l \le m + 2`.
 
-The constant does not depend on `Ω`, `ν`, `λ` or the coefficients beyond these bounds, and it is
-quantitative in `u`, as it must be, since the equation with `F = 0` is invariant under
-`u ↦ t u`. No regularity of `∂Ω` is assumed. The regularity alone is
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`. -/
+The constant does not depend on $`\Omega`, $`\nu`, $`\lambda` or the coefficients beyond these
+bounds, and it is quantitative in $`u`, as it must be, since the equation with $`F = 0` is invariant
+under $`u \mapsto t u`. No regularity of $`\partial\Omega` is assumed. The regularity alone is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`. -/
 theorem exists_value_eq_value_and_seminorm_le_of_mapsTo (m : ℕ) (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄ ⦃ν : E⦄
       ⦃a : E → Matrix ι ι ℝ⦄ ⦃lam Lam D : ℝ⦄ ⦃K : ℝ≥0⦄ ⦃F : Wkp mu Omega 2 m⦄
@@ -671,11 +691,13 @@ theorem exists_value_eq_value_and_seminorm_le_of_mapsTo (m : ℕ) (M : ℝ) :
     obtain ⟨C, hC, h⟩ := ih
     exact flatHigherOrderEstimate_succ hC h
 
-/-- **The `H^{m+2}` estimate up to the boundary of a half-space, uniformly in the coefficients.**
-The case `Ω = {x | c < ⟪x, ν⟫}` of `TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`:
-for fixed `m` and `M` one constant `C`, depending only on the dimension, `m` and `M`, gives
-`|W|_{l,2} ≤ C (D + ‖u‖_{H¹(Ω)})` for `l ≤ m + 2` under the bounds `Λ ≤ M λ`, `K ≤ M λ`,
-`‖Dˡ aⁱʲ‖ ≤ M λ` (`2 ≤ l ≤ m + 1`) and `|F|_{l,2} ≤ D λ` (`l ≤ m`). -/
+/-- *The $`H^{m+2}` estimate up to the boundary of a half-space, uniformly in the coefficients.* The
+case $`\Omega = \{x \mid c < \langle x, \nu \rangle\}` of
+{name}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`: for fixed {lean}`m` and
+{lean}`M` one constant $`C`, depending only on the dimension, {lean}`m` and {lean}`M`, gives
+$`|W|_{l,2} \le C (D + \|u\|_{H^1(\Omega)})` for $`l \le m + 2` under the bounds
+$`\Lambda \le M \lambda`, $`K \le M \lambda`, $`\|D^l a^{ij}\| \le M \lambda` ($`2 \le l \le m + 1`)
+and $`|F|_{l,2} \le D \lambda` ($`l \le m`). -/
 theorem exists_value_eq_value_and_seminorm_le_of_halfSpace (m : ℕ) (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄ ⦃ν : E⦄ ⦃c : ℝ⦄
       ⦃a : E → Matrix ι ι ℝ⦄ ⦃lam Lam D : ℝ⦄ ⦃K : ℝ≥0⦄ ⦃F : Wkp mu Omega 2 m⦄

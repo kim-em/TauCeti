@@ -11,54 +11,62 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Schauder estimate on small balls
 
-Let `0 < α < 1`, and let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` be a non-divergence-form operator on `ℝ^{n+1}`
-whose coefficients are `α`-Hölder with constant `L` on the closed ball `closedBall x₀ R`, and such
-that `a(x₀)` has ellipticity constants `0 < λ ≤ Λ`. If `R` is small compared with the Hölder
-modulus of the coefficients, in the sense of the scale condition of
-`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_support_subset_closedBall`, then for every
-`ρ < R` there is a constant `C`, independent of the solution, such that every `u` which is `C²` on
-the open ball `B_R` with `α`-Hölder Hessian there satisfies
+Let $`0 < \alpha < 1`, and let $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u` be a
+non-divergence-form operator on $`\mathbb{R}^{n+1}` whose coefficients are $`\alpha`-Hölder with
+constant $`L` on the closed ball $`\operatorname{closedBall}(x_0, R)`, and such that $`a(x_0)` has
+ellipticity constants $`0 < \lambda \le \Lambda`. If $`R` is small compared with the Hölder modulus
+of the coefficients, in the sense of the scale condition of
+{name}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_support_subset_closedBall`, then for
+every $`\rho < R` there is a constant $`C`, independent of the solution, such that every $`u` which
+is $`C^2` on the open ball $`B_R` with $`\alpha`-Hölder Hessian there satisfies
 
-`[D²u]_{α; closedBall x₀ ρ} ≤ C ([L u]_{α; B_R} + N)`,
+$`[D^2u]_{\alpha; \operatorname{closedBall}(x_0, \rho)} \le C ([L u]_{\alpha; B_R} + N)`,
 
-where `N` bounds `|u|`, `‖Du‖` and `‖D²u‖` on `B_R`. The Hölder constant of the Hessian on `B_R`
-enters only qualitatively: the estimate does not depend on it. The constant `C` depends on the
-coefficients only through `λ`, `Λ`, `L` and a bound `M` for their entries on the ball, and not on
-the centre `x₀`. This is the localized form of the Schauder estimate used to pass from
-coefficients of small oscillation on a ball to Hölder continuous coefficients, by covering a
+where $`N` bounds $`|u|`, $`\|Du\|` and $`\|D^2u\|` on $`B_R`. The Hölder constant of the Hessian on
+$`B_R` enters only qualitatively: the estimate does not depend on it. The constant $`C` depends on
+the coefficients only through $`\lambda`, $`\Lambda`, $`L` and a bound $`M` for their entries on the
+ball, and not on the centre $`x_0`. This is the localized form of the Schauder estimate used to pass
+from coefficients of small oscillation on a ball to Hölder continuous coefficients, by covering a
 compact set with finitely many small balls, or the whole space with balls of one radius.
 
 ## The argument
 
-Choose a smooth cutoff `ζ` equal to one near `closedBall x₀ ρ` with support in `B_R`, the
-translate of one fixed cutoff about the origin so that its bounds do not depend on `x₀`, and put
-`w = ζ u`, which is `C²` on the whole space (`ContDiffOn.contDiff_smul_of_tsupport_subset`). By the
-second-order product rule (`TauCeti.fderiv_fderiv_mul_apply_of_mem_or_notMem_tsupport`),
+Choose a smooth cutoff $`\zeta` equal to one near $`\operatorname{closedBall}(x_0, \rho)` with
+support in $`B_R`, the translate of one fixed cutoff about the origin so that its bounds do not
+depend on $`x_0`, and put $`w = \zeta u`, which is $`C^2` on the whole space
+({name}`ContDiffOn.contDiff_smul_of_tsupport_subset`). By the second-order product rule
+({name}`TauCeti.fderiv_fderiv_mul_apply_of_mem_or_notMem_tsupport`),
 
-`∂ᵢ∂ⱼw = ζ ∂ᵢ∂ⱼu + Tᵢⱼ`, where `Tᵢⱼ = u ∂ᵢ∂ⱼζ + ∂ᵢζ ∂ⱼu + ∂ⱼζ ∂ᵢu`,
+$`\partial_i \partial_j w = \zeta \partial_i \partial_j u + T_{ij}`, where
+$`T_{ij} = u \partial_i \partial_j \zeta + \partial_i \zeta \partial_j u + \partial_j \zeta \partial_i u`,
 
-so `L w = ζ L u + ∑ᵢⱼ aᵢⱼ Tᵢⱼ`. Every term is a product of a globally Hölder factor built from
-`ζ`, vanishing off `B_R`, and a factor that is bounded and Hölder on `B_R`; such products are
-globally Hölder (`HolderOnWith.smul_of_eq_zero`, through the cutoff calculus of
-`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul` relative to the whole space). On the
-ball the lower-order factors `u` and `∂ⱼu` are Lipschitz, with constant `N`, hence `α`-Hölder.
-This bounds the Hölder constant of `L w` by `C (K + N)`, where `K` is the Hölder constant of
-`L u`, and `‖D²w‖_{L²} ≤ C N`; the Hessian of `w` is supported in `B_R` and globally Hölder a
-priori. The compact-support estimate then bounds the
-Hölder constant of `D²w`, which equals `D²u` near `closedBall x₀ ρ`.
+so $`L w = \zeta L u + \sum_{i,j} a_{ij} T_{ij}`. Every term is a product of a globally Hölder
+factor built from $`\zeta`, vanishing off $`B_R`, and a factor that is bounded and Hölder on $`B_R`;
+such products are globally Hölder
+({name (scope := "TauCeti.Analysis.Normed.Operator.Holder")}`HolderOnWith.smul_of_eq_zero`, through
+the cutoff calculus of {name}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul` relative
+to the whole space). On the ball the lower-order factors $`u` and $`\partial_j u` are Lipschitz,
+with constant $`N`, hence $`\alpha`-Hölder. This bounds the Hölder constant of $`L w` by
+$`C(K + N)`, where $`K` is the Hölder constant of $`L u`, and $`\|D^2w\|_{L^2} \le C N`; the Hessian
+of $`w` is supported in $`B_R` and globally Hölder a priori. The compact-support estimate then
+bounds the Hölder constant of $`D^2w`, which equals $`D^2u` near
+$`\operatorname{closedBall}(x_0, \rho)`.
 
 ## Main declaration
 
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`: the
-  interior Schauder estimate on small balls.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`:
+  the interior Schauder estimate on small balls.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, proof of Theorem 6.2 (localization of the Schauder estimate by cutoffs).
 -/
 
@@ -75,11 +83,13 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The cutoff product `ζ u` of a cutoff `ζ` supported in the ball `B_R` and a `C²` function `u`
-on `B_R` with bounds `N` on `u` and its first two derivatives and a Hölder Hessian is a `C²`
-function with Hölder Hessian supported in `closedBall x₀ R`. The operator `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ` applied
-to it is globally Hölder with constant `Z K + N B₂`, and the `L²` norm of its Hessian is at most
-`|closedBall 0 R|^{1/2} (n+1)² 4 Z N`. The constants `δ` and `B₂` are given by their definitions. -/
+/-- The cutoff product $`\zeta u` of a cutoff {lean}`ζ` supported in the ball $`B_R` and a $`C^2`
+function {lean}`u` on $`B_R` with bounds {lean}`N` on {lean}`u` and its first two derivatives and a
+Hölder Hessian is a $`C^2` function with Hölder Hessian supported in {lean}`closedBall x₀ R`. The
+operator $`\sum_{i,j} a_{ij} \partial_i \partial_j` applied to it is globally Hölder with constant
+$`Z K + N B_2`, and the $`L^2` norm of its Hessian is at most
+$`|\operatorname{closedBall}(0, R)|^{1/2} (n+1)^2 \cdot 4 Z N`. The constants {lean}`δ` and
+{lean}`B₂` are given by their definitions. -/
 private theorem cutoff_mul_data {ζ u : E → ℝ} {x₀ : E} {R : ℝ} {α Z N K V L M δ B₂ : ℝ≥0}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hα1 : α ≤ 1)
     (hζ : ContDiff ℝ 2 ζ) (hζs : tsupport ζ ⊆ ball x₀ R)
@@ -131,22 +141,26 @@ private theorem cutoff_mul_data {ζ u : E → ℝ} {x₀ : E} {R : ℝ} {α Z N 
   rw [Measure.restrict_univ] at hL2
   exact hL2.trans_eq (by simp only [Fintype.card_fin, ENNReal.toReal_ofNat]; push_cast; ring)
 
-/-- **The interior Schauder estimate on small balls.** Let `0 < α < 1`. There is `C₀ > 0`,
-depending only on dimension and `α`, with the following property. Let `0 < λ`, `Λ`, `L`, `M` and
-`R` be given, put `κ = C₀ (Λ / λ)^(1 + (n+1)/4 + α/2)`, and assume the scale condition
+/-- *The interior Schauder estimate on small balls.* Let $`0 < \alpha < 1`. There is $`C_0 > 0`,
+depending only on dimension and {lean}`α`, with the following property. Let $`0 < \lambda`,
+$`\Lambda`, $`L`, $`M` and $`R` be given, put
+$`\kappa = C_0 (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`, and assume the scale condition
 
-`2 κ (n+1)² (1 + 2ᵅ) L Rᵅ ≤ λ`.
+$`2 \kappa (n+1)^2 (1 + 2^\alpha) L R^\alpha \le \lambda`.
 
-Then for every `ρ < R` there is `C`, depending only on `n`, `α`, `λ`, `Λ`, `L`, `M`, `R` and `ρ`,
-with the following property. Let `a` be `α`-Hölder entrywise with constant `L` and bounded entrywise
-by `M` on the closed ball `closedBall x₀ R`, and suppose `a x₀` has ellipticity bounds `λ, Λ`. Put
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu`. Let `u` be `C²` on the open ball `B_R`, with `|u|`, `‖Du‖` and `‖D²u‖` bounded
-by `N` there and with `D²u` `α`-Hölder on `B_R` (with any constant). If `L u` is `α`-Hölder on `B_R`
-with constant `K`, then `D²u` is `α`-Hölder on `closedBall x₀ ρ` with constant `C (K + N)`.
+Then for every $`\rho < R` there is $`C`, depending only on {lean}`n`, {lean}`α`, $`\lambda`,
+$`\Lambda`, $`L`, $`M`, $`R` and $`\rho`, with the following property. Let $`a` be {lean}`α`-Hölder
+entrywise with constant $`L` and bounded entrywise by $`M` on the closed ball
+$`\operatorname{closedBall}(x_0, R)`, and suppose $`a x_0` has ellipticity bounds
+$`\lambda, \Lambda`. Put $`L u = \sum_{i,j} a_{ij} \partial_{ij} u`. Let $`u` be $`C^2` on the open
+ball $`B_R`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|` bounded by $`N` there and with $`D^2u`
+{lean}`α`-Hölder on $`B_R` (with any constant). If $`L u` is {lean}`α`-Hölder on $`B_R` with
+constant $`K`, then $`D^2u` is {lean}`α`-Hölder on $`\operatorname{closedBall}(x_0, \rho)` with
+constant $`C(K + N)`.
 
-The constant `C` does not depend on the centre `x₀` or on the coefficient field `a` beyond the
-bounds `λ`, `Λ`, `L` and `M`; this uniformity is what makes the estimate usable on infinitely many
-balls at once. -/
+The constant $`C` does not depend on the centre $`x_0` or on the coefficient field $`a` beyond the
+bounds $`\lambda`, $`\Lambda`, $`L` and $`M`; this uniformity is what makes the estimate usable on
+infinitely many balls at once. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
     ∃ C₀ : ℝ, 0 < C₀ ∧

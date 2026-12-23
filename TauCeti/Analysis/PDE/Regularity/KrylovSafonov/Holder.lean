@@ -10,65 +10,74 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.PosPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Hölder estimate of Krylov and Safonov
 
-Let `a` be uniformly elliptic on a ball `B(x₀, 2 r) ⊆ ℝⁿ`, `n ≥ 1`, with constants
-`λ ≤ Λ ≤ κ λ`, and let `u` be a `C²` solution of the non-divergence-form equation
+Let $`a` be uniformly elliptic on a ball $`B(x_0, 2 r) \subseteq \mathbb{R}^n`, $`n \ge 1`, with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be a $`C^2` solution of the
+non-divergence-form equation
 
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`
 
-with `|u| ≤ M` there and `f ∈ Lⁿ(B(x₀, 2 r))`. Then `u` is `α`-Hölder on `B(x₀, r)` with
+with $`|u| \le M` there and $`f \in L^n(B(x_0, 2 r))`. Then $`u` is $`\alpha`-Hölder on $`B(x_0, r)`
+with
 
-`|u(x) - u(y)| ≤ C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ) ‖x - y‖^α`
+$`|u(x) - u(y)| \le C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda) \|x - y\|^\alpha`
 
-(`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`), where `0 < α ≤ 1` and `C`
-depend only on the dimension and on `κ`. The coefficients need no regularity, not even
-measurability, and need not be symmetric. This is the interior Hölder estimate of Krylov and
-Safonov (Gilbarg–Trudinger, Corollary 9.24) for classical solutions. More generally, the same
-bound holds when only `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`
-(`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`; Caffarelli–Cabré,
+({forward}`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`), where $`0 < \alpha \le 1`
+and $`C` depend only on the dimension and on $`\kappa`. The coefficients need no regularity, not
+even measurability, and need not be symmetric. This is the interior Hölder estimate of Krylov and
+Safonov (Gilbarg–Trudinger, Corollary 9.24) for classical solutions. More generally, the same bound
+holds when only $`|\sum_{i,j} a^{ij} \partial_i \partial_j u| \le f`
+({forward}`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`; Caffarelli–Cabré,
 Proposition 4.10).
 
 ## The argument
 
 The estimate follows from the power decay of the superlevel sets of a nonnegative supersolution
-(`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`), without passing through the
-weak Harnack inequality.
+({name}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`), without passing through
+the weak Harnack inequality.
 
-* **Oscillation decay.** Let `m ≤ u ≤ m + L` on `closedBall c ρ`. Translate a dyadic cube `Q` of
-  side `2ᵏ ≈ ρ / (4 √n)` to be centred at `c`. The functions `v₁ = (u - m) / s` and
-  `v₂ = (m + L - u) / s` are nonnegative supersolutions with right-hand side `f / s`, and
-  `v₁ + v₂ = L / s`. With `s = L / (2 T)`, one of them is at least `T` at every point, so the
-  two superlevel sets `{vᵢ ≥ T}` cover `Q`. For `T` large the power decay forbids this when
-  both `vᵢ` are at most `1` somewhere near `c`. So one of them exceeds `1` on
-  `closedBall c (ρ / 4)`, and there the oscillation of `u` is at most `(1 - δ) L`, with
-  `δ = 1 / (2 T)`. The power decay needs `ρ ‖f / s‖_{Lⁿ} ≤ ε₀ λ`; when this fails, `L` is already
-  at most a multiple of `ρ ‖f‖_{Lⁿ} / λ`. In both cases the oscillation on `closedBall c (ρ / 4)`
-  is at most `(1 - δ) L + K ρ ‖f‖_{Lⁿ} / λ`.
-* **Iteration.** On the balls of radii `ρ / 4ʲ` the quantity `Lⱼ + 4 K (ρ / 4ʲ) ‖f‖ / λ` decreases
-  geometrically, with ratio `θ = max (1 - δ) (1 / 2)`.
-* **Hölder bound.** Let `θ = 4^(-α)` and let two points be at distance `0 < d < r`. Choose `j`
-  with `r / 4ʲ⁺¹ < d ≤ r / 4ʲ`. Then their values differ by at most
-  `θʲ (2 M + 4 K r ‖f‖ / λ) ≤ 4 (d / r)^α (2 M + 4 K r ‖f‖ / λ)`. Coincident points are trivial,
-  and for `d ≥ r` the bound `|u| ≤ M` suffices.
+* *Oscillation decay.* Let $`m \le u \le m + L` on $`\operatorname{closedBall}(c, \rho)`. Translate
+  a dyadic cube $`Q` of side $`2^k \approx \rho / (4 \sqrt{n})` to be centred at $`c`. The functions
+  $`v_1 = (u - m) / s` and $`v_2 = (m + L - u) / s` are nonnegative supersolutions with right-hand
+  side $`f / s`, and $`v_1 + v_2 = L / s`. With $`s = L / (2 T)`, one of them is at least $`T` at
+  every point, so the two superlevel sets $`\{v_i \ge T\}` cover $`Q`. For $`T` large the power
+  decay forbids this when both $`v_i` are at most $`1` somewhere near $`c`. So one of them exceeds
+  $`1` on $`\operatorname{closedBall}(c, \rho / 4)`, and there the oscillation of $`u` is at most
+  $`(1 - \delta) L`, with $`\delta = 1 / (2 T)`. The power decay needs
+  $`\rho \|f / s\|_{L^n} \le \varepsilon_0 \lambda`; when this fails, $`L` is already at most a
+  multiple of $`\rho \|f\|_{L^n} / \lambda`. In both cases the oscillation on
+  $`\operatorname{closedBall}(c, \rho / 4)` is at most
+  $`(1 - \delta) L + K \rho \|f\|_{L^n} / \lambda`.
+* *Iteration.* On the balls of radii $`\rho / 4^j` the quantity
+  $`L_j + 4 K (\rho / 4^j) \|f\| / \lambda` decreases geometrically, with ratio
+  $`\theta = \max (1 - \delta) (1 / 2)`.
+* *Hölder bound.* Let $`\theta = 4^{-\alpha}` and let two points be at distance $`0 < d < r`. Choose
+  $`j` with $`r / 4^{j+1} < d \le r / 4^j`. Then their values differ by at most
+  $`\theta^j (2 M + 4 K r \|f\| / \lambda) \le 4 (d / r)^\alpha (2 M + 4 K r \|f\| / \lambda)`.
+  Coincident points are trivial, and for $`d \ge r` the bound $`|u| \le M` suffices.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`: **the interior Hölder
-  estimate of Krylov and Safonov** for `C²` functions with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`.
-* `TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`: the same estimate for classical
-  solutions of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`: *the interior Hölder
+  estimate of Krylov and Safonov* for $`C^2` functions with
+  $`|\sum_{i,j} a^{ij} \partial_i \partial_j u| \le f`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`: the same estimate for
+  classical solutions of $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f`.
 
 ## References
 
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Proposition 4.10.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Proposition 4.10.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7, Corollary 9.24.
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -84,12 +93,13 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
-/-- **Two supersolutions with constant sum.** There are `T ≥ 1` and `ε₀ > 0`, depending only on
-the dimension and on `κ`, with the following property. Let `v₁` and `v₂` be nonnegative
-supersolutions near `closedBall c R`, with `R ≥ 4 · 2ᵏ √n`, with a common right-hand side `g`
-satisfying `R ‖g⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `v₁ + v₂ = 2 T`, then one of them exceeds `1` on
-`B(c, 2 · 2ᵏ √n)`. Otherwise the power decay would make both superlevel sets `{vᵢ ≥ T}` small in a
-translate of `dyadicCube k 0`, which they cover. -/
+/-- *Two supersolutions with constant sum.* There are $`T \ge 1` and $`\varepsilon_0 > 0`, depending
+only on the dimension and on {lean}`κ`, with the following property. Let $`v_1` and $`v_2` be
+nonnegative supersolutions near $`\operatorname{closedBall}(c, R)`, with
+$`R \ge 4 \cdot 2^k \sqrt{n}`, with a common right-hand side $`g` satisfying
+$`R \|g^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`. If $`v_1 + v_2 = 2 T`, then one of them
+exceeds $`1` on $`B(c, 2 \cdot 2^k \sqrt{n})`. Otherwise the power decay would make both superlevel
+sets $`\{v_i \ge T\}` small in a translate of {forward_lean}`dyadicCube k 0`, which they cover. -/
 private theorem exists_forall_one_lt_or_forall_one_lt_of_add_eq {κ : ℝ} (hκ : 0 < κ) :
     ∃ T ε₀ : ℝ, 1 ≤ T ∧ 0 < ε₀ ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃k : ℤ⦄ ⦃c : EuclideanSpace ℝ ι⦄
@@ -157,8 +167,9 @@ private theorem exists_forall_one_lt_or_forall_one_lt_of_add_eq {κ : ℝ} (hκ 
   exact (hle.trans_lt h2).false
 
 omit [Nonempty ι] in
-/-- **Rescaled solutions are supersolutions.** If `|∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu| ≤ y` at `x`, then
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ (t (u - b)) ≤ |t| y` at `x`, for all constants `t` and `b`. -/
+/-- *Rescaled solutions are supersolutions.* If $`|\sum_{i,j} A_{ij} \partial_i \partial_j u| \le y`
+at {lean}`x`, then $`\sum_{i,j} A_{ij} \partial_i \partial_j (t (u - b)) \le |t| y` at {lean}`x`,
+for all constants {lean}`t` and {lean}`b`. -/
 private theorem sum_mul_fderiv_fderiv_const_mul_sub_const_le {A : Matrix ι ι ℝ}
     {u : EuclideanSpace ℝ ι → ℝ} {x : EuclideanSpace ℝ ι} {y : ℝ} (t b : ℝ)
     (h : |∑ i, ∑ j, A i j * fderiv ℝ (fderiv ℝ u) x
@@ -169,8 +180,8 @@ private theorem sum_mul_fderiv_fderiv_const_mul_sub_const_le {A : Matrix ι ι �
   rw [sum_mul_fderiv_fderiv_const_mul, h']
   exact (le_abs_self _).trans (abs_mul t _ ▸ mul_le_mul_of_nonneg_left h (abs_nonneg t))
 
-/-- **Smallness of the rescaled right-hand side.** If `‖f‖_{Lᵖ} ≤ F` and `ρ F ≤ b s` with
-`ρ ≥ 0` and `s > 0`, then `ρ ‖(s⁻¹ ‖f‖)⁺‖_{Lᵖ} ≤ b`. -/
+/-- *Smallness of the rescaled right-hand side.* If $`\|f\|_{L^p} \le F` and $`\rho F \le b s` with
+$`\rho \ge 0` and $`s > 0`, then $`\rho \|(s^{-1} \|f\|)^+\|_{L^p} \le b`. -/
 private theorem ofReal_mul_eLpNorm_posPart_inv_mul_norm_le {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {p : ℝ≥0∞} {f : X → ℝ} {ρ s F b : ℝ} (hρ : 0 ≤ ρ) (hs : 0 < s)
     (hf : eLpNorm f p μ ≤ ENNReal.ofReal F) (hsF : ρ * F ≤ b * s) :
@@ -188,12 +199,14 @@ private theorem ofReal_mul_eLpNorm_posPart_inv_mul_norm_le {X : Type*} [Measurab
       rw [← div_eq_inv_mul, mul_div_assoc', div_le_iff₀ hs]
       exact hsF
 
-/-- **One step of oscillation decay.** There are `0 < δ < 1` and `K ≥ 0`, depending only on the
-dimension and on `κ`, with the following property. Let `a` be uniformly elliptic on `B(c, ρ)`
-with `λ ≤ Λ ≤ κ λ`, and let `u` be continuous on `closedBall c ρ` and `C²` in `B(c, ρ)` with
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` there and `‖f‖_{Lⁿ(B(c, ρ))} ≤ F`. If `m ≤ u ≤ m + L` on `closedBall c ρ`,
-then on `closedBall c (ρ / 4)` the function `u` takes values in an interval of length
-`(1 - δ) L + K ρ F / λ`. -/
+/-- *One step of oscillation decay.* There are $`0 < \delta < 1` and $`K \ge 0`, depending only on
+the dimension and on {lean}`κ`, with the following property. Let $`a` be uniformly elliptic on
+$`B(c, \rho)` with $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be continuous on
+$`\operatorname{closedBall}(c, \rho)` and $`C^2` in $`B(c, \rho)` with
+$`|\sum_{i,j} a^{ij} \partial_i \partial_j u| \le f` there and $`\|f\|_{L^n(B(c, \rho))} \le F`. If
+$`m \le u \le m + L` on $`\operatorname{closedBall}(c, \rho)`, then on
+$`\operatorname{closedBall}(c, \rho / 4)` the function $`u` takes values in an interval of length
+$`(1 - \delta) L + K \rho F / \lambda`. -/
 private theorem exists_mem_Icc_closedBall_div_four {κ : ℝ} (hκ : 0 < κ) :
     ∃ δ K : ℝ, 0 < δ ∧ δ < 1 ∧ 0 ≤ K ∧
       ∀ ⦃lam Lam ρ m L F : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄
@@ -272,10 +285,11 @@ private theorem exists_mem_Icc_closedBall_div_four {κ : ℝ} (hκ : 0 < κ) :
     have hv := (lt_inv_mul_iff₀ hs).1 (h₂ x (hsub hx))
     exact ⟨h.1, by linarith⟩
 
-/-- **Iterated oscillation decay.** There are `1 / 2 ≤ θ < 1` and `K ≥ 0`, depending only on the
-dimension and on `κ`, with the following property. Under the hypotheses of
-`exists_mem_Icc_closedBall_div_four`, for every `j` the function `u` takes values on
-`closedBall c (ρ / 4ʲ)` in an interval of length `θʲ (L + K ρ F / λ)`. -/
+/-- *Iterated oscillation decay.* There are $`1 / 2 \le \theta < 1` and $`K \ge 0`, depending only
+on the dimension and on {lean}`κ`, with the following property. Under the hypotheses of
+{name}`exists_mem_Icc_closedBall_div_four`, for every $`j` the function $`u` takes values on
+$`\operatorname{closedBall}(c, \rho / 4^j)` in an interval of length
+$`\theta^j (L + K \rho F / \lambda)`. -/
 private theorem exists_mem_Icc_closedBall_div_four_pow {κ : ℝ} (hκ : 0 < κ) :
     ∃ θ K : ℝ, 2⁻¹ ≤ θ ∧ θ < 1 ∧ 0 ≤ K ∧
       ∀ ⦃lam Lam ρ m L F : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄
@@ -336,8 +350,9 @@ private theorem exists_mem_Icc_closedBall_div_four_pow {κ : ℝ} (hκ : 0 < κ)
       _ ≤ θ * (θ ^ j * (L + 4 * K * ρ * F / lam)) := mul_le_mul_of_nonneg_left hL' hθ0
       _ = θ ^ j * θ * (L + 4 * K * ρ * F / lam) := by ring
 
-/-- **Choice of scale for the Hölder bound.** Let `0 ≤ α ≤ 1` with `4^α = θ⁻¹`. For
-`0 < d < r` there is `j` with `d ≤ r / 4ʲ` and `θʲ ≤ 4 (d / r)^α`. -/
+/-- *Choice of scale for the Hölder bound.* Let $`0 \le \alpha \le 1` with
+$`4^{\alpha} = \theta^{-1}`. For $`0 < d < r` there is $`j` with $`d \le r / 4^j` and
+$`\theta^j \le 4 (d / r)^{\alpha}`. -/
 private theorem exists_le_div_four_pow_and_pow_le {θ α d r : ℝ} (h4α : (4 : ℝ) ^ α = θ⁻¹)
     (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hd : 0 < d) (hdr : d < r) :
     ∃ j : ℕ, d ≤ r / 4 ^ j ∧ θ ^ j ≤ 4 * (d / r) ^ α := by
@@ -368,10 +383,10 @@ private theorem exists_le_div_four_pow_and_pow_le {θ α d r : ℝ} (h4α : (4 :
         calc (4 : ℝ) ^ α ≤ 4 ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) hα1
           _ = 4 := Real.rpow_one 4
 
-/-- **Hölder bound from oscillation decay.** Let `0 ≤ α ≤ 1` with `4^α = θ⁻¹`, and let
-`|u x|, |u y| ≤ M` with `2 M ≤ B`. If for every `j` the function `u` takes values on
-`closedBall x (r / 4ʲ)` in an interval of length `θʲ B`, then
-`|u x - u y| ≤ 4 (dist x y / r)^α B`. -/
+/-- *Hölder bound from oscillation decay.* Let $`0 \le \alpha \le 1` with
+$`4^{\alpha} = \theta^{-1}`, and let $`|u x|, |u y| \le M` with $`2 M \le B`. If for every $`j` the
+function {lean}`u` takes values on $`\operatorname{closedBall}(x, r / 4^j)` in an interval of length
+$`\theta^j B`, then $`|u x - u y| \le 4 (\operatorname{dist} x y / r)^{\alpha} B`. -/
 private theorem dist_le_four_mul_dist_div_rpow_mul {X : Type*} [MetricSpace X]
     {θ α r M B : ℝ} {u : X → ℝ} {x y : X} (h4α : (4 : ℝ) ^ α = θ⁻¹) (hα0 : 0 ≤ α)
     (hα1 : α ≤ 1) (hr : 0 < r) (hMB : 2 * M ≤ B) (hux : |u x| ≤ M) (huy : |u y| ≤ M)
@@ -403,12 +418,13 @@ private theorem dist_le_four_mul_dist_div_rpow_mul {X : Type*} [MetricSpace X]
         gcongr
         linarith
 
-/-- **The interior Hölder estimate of Krylov and Safonov** (Caffarelli–Cabré, Proposition 4.10,
-for classical functions). Let `κ > 0`. There are `0 < α ≤ 1` and `C > 0`, depending only on the
-dimension and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u` be `C²` in `B(x₀, 2 r)` with `|u| ≤ M`
-and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` there, where `f ∈ Lⁿ(B(x₀, 2 r))`. Then `u` is `α`-Hölder on
-`B(x₀, r)` with constant `C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov* (Caffarelli–Cabré, Proposition 4.10, for
+classical functions). Let $`\kappa > 0`. There are $`0 < \alpha \le 1` and $`C > 0`, depending only
+on the dimension and on {lean}`κ`, with the following property. Let $`a` be uniformly elliptic on
+$`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be $`C^2` in
+$`B(x_0, 2 r)` with $`|u| \le M` and $`|\sum_{i,j} a^{ij} \partial_i \partial_j u| \le f` there,
+where $`f \in L^n(B(x_0, 2 r))`. Then $`u` is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le {κ : ℝ} (hκ : 0 < κ) :
@@ -474,12 +490,13 @@ theorem exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le {κ : ℝ} (hκ : 0 
     _ ≤ 4 * (dist x y / r) ^ α * (max 2 K * (M + r * F / lam)) := by gcongr
     _ = 4 * max 2 K * r ^ (-α) * (M + r * F / lam) * dist x y ^ α := by rw [← hrd]; ring
 
-/-- **The interior Hölder estimate of Krylov and Safonov** (Gilbarg–Trudinger, Corollary 9.24,
-for classical solutions). Let `κ > 0`. There are `0 < α ≤ 1` and `C > 0`, depending only on the
-dimension and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u` be `C²` in `B(x₀, 2 r)` with `|u| ≤ M`
-and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` there, where `f ∈ Lⁿ(B(x₀, 2 r))`. Then `u` is `α`-Hölder on `B(x₀, r)`
-with constant `C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov* (Gilbarg–Trudinger, Corollary 9.24, for
+classical solutions). Let $`\kappa > 0`. There are $`0 < \alpha \le 1` and $`C > 0`, depending only
+on the dimension and on {lean}`κ`, with the following property. Let $`a` be uniformly elliptic on
+$`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be $`C^2` in
+$`B(x_0, 2 r)` with $`|u| \le M` and $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` there, where
+$`f \in L^n(B(x_0, 2 r))`. Then $`u` is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq {κ : ℝ} (hκ : 0 < κ) :

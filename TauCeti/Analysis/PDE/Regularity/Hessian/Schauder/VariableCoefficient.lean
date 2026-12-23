@@ -12,39 +12,42 @@ import TauCeti.Analysis.Holder.Coefficient
 import TauCeti.Analysis.Holder.Lp
 import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates for coefficients of small oscillation
 
 This file proves a global a priori Schauder estimate for a non-divergence-form operator with
-Hölder coefficients close to a constant elliptic matrix. The solution is assumed `C²`, with a
-globally Hölder Hessian in `L²`. The resulting Hölder constant depends only on the forcing,
-the `L²` Hessian, the coefficient bounds and the chosen scale; its initial Hölder constant is
-absorbed. Compactly supported `C^{2,α}` functions are an important application.
+Hölder coefficients close to a constant elliptic matrix. The solution is assumed $`C^2`, with a
+globally Hölder Hessian in $`L^2`. The resulting Hölder constant depends only on the forcing,
+the $`L^2` Hessian, the coefficient bounds and the chosen scale; its initial Hölder constant is
+absorbed. Compactly supported $`C^{2,\alpha}` functions are an important application.
 
-The scale condition combines the uniform oscillation `ε` with `L r^α`, where `L` bounds the
-coefficient Hölder constants. Thus an arbitrary finite `L` is allowed by taking `r` sufficiently
-small, provided the uniform oscillation is strictly below the perturbation threshold. This is
-the global estimate used after applying an interior cutoff; localization and covering are
+The scale condition combines the uniform oscillation $`\varepsilon` with $`L r^{\alpha}`, where $`L`
+bounds the coefficient Hölder constants. Thus an arbitrary finite $`L` is allowed by taking $`r`
+sufficiently small, provided the uniform oscillation is strictly below the perturbation threshold.
+This is the global estimate used after applying an interior cutoff; localization and covering are
 separate from the estimate here.
 
 The proof freezes the coefficients, uses
-`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv`, and absorbs the
-Hölder norm of the Hessian. The freezing step
-(`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le`) and the absorption step
-(`TauCeti.PDE.holderOnWith_of_forall_holderOnWith_dist_le`) are stated on an arbitrary set, so
-that they also serve the estimate up to a flat boundary. The pointwise interpolation estimate is
-the arbitrary-scale form of `HolderWith.enorm_le_add_eLpNorm`.
+{name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv`, and absorbs
+the Hölder norm of the Hessian. The freezing step
+({forward}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le`) and the absorption step
+({forward}`TauCeti.PDE.holderOnWith_of_forall_holderOnWith_dist_le`) are stated on an arbitrary set,
+so that they also serve the estimate up to a flat boundary. The pointwise interpolation estimate is
+the arbitrary-scale form of {name}`HolderWith.enorm_le_add_eLpNorm`.
 
 The last section records how the principal part and the bounds on its coefficients scale when the
-coefficients are divided by the ellipticity constant `λ`
-(`TauCeti.sum_smul_fderiv_fderiv_smul_coefficients`,
-`TauCeti.PDE.inv_smul_principal_coefficients_of_le_mul`), the step that normalizes the Schauder
-estimates so that they depend on the ellipticity constants only through their ratio.
+coefficients are divided by the ellipticity constant $`\lambda`
+({name (scope := "TauCeti.Analysis.Calculus.SecondDerivative")}`TauCeti.sum_smul_fderiv_fderiv_smul_coefficients`,
+{forward}`TauCeti.PDE.inv_smul_principal_coefficients_of_le_mul`), the step that normalizes the
+Schauder estimates so that they depend on the ellipticity constants only through their ratio.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, proof of the interior Schauder estimate by freezing coefficients.
 -/
 
@@ -77,10 +80,12 @@ private theorem holderOnWith_frozen_hessian_error {α ε L J B : ℝ≥0} {s : S
         simpa only [Matrix.sub_apply, edist_sub_left] using hL i j x hx y hy)
       (fun x hx i j => by simpa [Matrix.sub_apply, abs_sub_comm] using ha x hx i j) hJ hB
 
-/-- **Freezing the coefficients on a set.** The frozen operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` is `α`-Hölder on a
-set `s` when the operator with coefficients `a`, within `ε` of `A` and `L`-Hölder on `s`, is
-`K`-Hölder on `s` and the Hessian is `J`-Hölder on `s` and bounded by `B` there, with constant
-`K + (n + 1)² (ε J + B L)`. -/
+/-- *Freezing the coefficients on a set.* The frozen operator
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u` is {lean}`α`-Hölder on a set {lean}`s` when the
+operator with coefficients {lean}`a`, within {lean}`ε` of {lean}`A` and {lean}`L`-Hölder on
+{lean}`s`, is {lean}`K`-Hölder on {lean}`s` and the Hessian is {lean}`J`-Hölder on {lean}`s` and
+bounded by {lean}`B` there, with constant $`K + (n + 1)^2 (\varepsilon J + B L)`.
+-/
 theorem holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le {α ε L J K B : ℝ≥0} {s : Set E}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : E → ℝ}
@@ -103,14 +108,16 @@ theorem holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le {α ε L J K B : ℝ�
   ext j
   ring
 
-/-- **The absorption step of the perturbation argument.** Let `H` be `α`-Hölder on `s`. Suppose
-every `α`-Hölder constant `J` of `H` on `s` gives, for all `x, y ∈ s`, the two-point bound
+/-- *The absorption step of the perturbation argument.* Let {lean}`H` be {lean}`α`-Hölder on
+{lean}`s`. Suppose every {lean}`α`-Hölder constant $`J` of {lean}`H` on {lean}`s` gives, for all
+$`x, y \in s`, the two-point bound
 
-`dist (H x) (H y) ≤ κ ((K + N (ε J + (J ρ + V M) L)) / λ + Q M) dist x y ^ α`,
+$`\operatorname{dist}(H(x), H(y)) \le \kappa \left(\frac{K + N(\varepsilon J + (J \rho + V M) L)}{\lambda} + Q M\right) \operatorname{dist}(x, y)^{\alpha}`,
 
-which freezing the coefficients yields for a Hessian `H` bounded by `J ρ + V M`. If the
-smallness condition `2 κ N (ε + L ρ) ≤ λ` holds, then the terms in `J` are absorbed and `H` is
-`α`-Hölder on `s` with constant `2 κ (K / λ + (N L / λ V + Q) M)`. -/
+which freezing the coefficients yields for a Hessian {lean}`H` bounded by $`J \rho + V M`. If the
+smallness condition $`2 \kappa N (\varepsilon + L \rho) \le \lambda` holds, then the terms in $`J`
+are absorbed and {lean}`H` is {lean}`α`-Hölder on {lean}`s` with constant
+$`2 \kappa \left(\frac{K}{\lambda} + \left(\frac{N L}{\lambda} V + Q\right) M\right)`. -/
 theorem holderOnWith_of_forall_holderOnWith_dist_le {X Y : Type*} [MetricSpace X]
     [MetricSpace Y] {α : ℝ≥0} {s : Set X} {H : X → Y} {κ N K ε L ρ V M Q lam : ℝ}
     (hH : ∃ J, HolderOnWith J α H s) (hlam : 0 < lam) (hsmall : 2 * κ * N * (ε + L * ρ) ≤ lam)
@@ -137,17 +144,17 @@ theorem holderOnWith_of_forall_holderOnWith_dist_le {X Y : Type*} [MetricSpace X
     ring
   · exact le_max_of_le_right hb
 
-/-- **Global a priori Schauder estimate for coefficients of small oscillation.**
-For `0 < α < 1` there is `C > 0`, depending only on dimension and `α`, with the following
-property. Put `κ = C (Λ / λ)^(1 + (n+1)/4 + α/2)`. Let `A` have ellipticity bounds `λ, Λ`, with
-`λ > 0`, and assume every coefficient entry is globally `α`-Hölder with constant `L` and within
-`ε` of the corresponding entry of `A`. If
+/-- *Global a priori Schauder estimate for coefficients of small oscillation.* For $`0 < \alpha < 1`
+there is $`C > 0`, depending only on dimension and {lean}`α`, with the following property. Put
+$`\kappa = C (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`. Let $`A` have ellipticity bounds
+$`\lambda, \Lambda`, with $`\lambda > 0`, and assume every coefficient entry is globally
+{lean}`α`-Hölder with constant $`L` and within $`\varepsilon` of the corresponding entry of $`A`. If
 
-`2 κ (n+1)² (ε + L r^α) ≤ λ`,
+$`2 \kappa (n+1)^2 (\varepsilon + L r^{\alpha}) \le \lambda`,
 
-then a global `C²` function with globally `α`-Hölder Hessian `H ∈ L²` satisfies
+then a global $`C^2` function with globally {lean}`α`-Hölder Hessian $`H \in L^2` satisfies
 
-`[H]_α ≤ 2 κ ([Lu]_α / λ + ((n+1)² L / λ |B_r|^(-1/2) + r^(-(n+1)/2-α)) ‖H‖₂)`.
+$`[H]_{\alpha} \le 2 \kappa \left(\frac{[Lu]_{\alpha}}{\lambda} + \left(\frac{(n+1)^2 L}{\lambda} |B_r|^{-1/2} + r^{-(n+1)/2 - \alpha}\right) \|H\|_2\right)`.
 
 The Hölder hypothesis on the Hessian is an a priori regularity assumption; its constant does
 not occur in the conclusion. No compact-support or boundary hypothesis is imposed. -/
@@ -207,9 +214,10 @@ theorem exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_su
 
 /-! ### Normalization by the ellipticity constant -/
 
-/-- **Dividing the principal coefficients by `λ`.** If `a` has ellipticity bounds `λ, ratio · λ`
-on `s`, entries `α`-Hölder with constant `L λ` on `t` and bounded by `M λ` on `v`, then `λ⁻¹ • a`
-satisfies the same bounds with `λ = 1`. -/
+/-- *Dividing the principal coefficients by $`\lambda`.* If {lean}`a` has ellipticity bounds
+$`\lambda, \operatorname{ratio} \cdot \lambda` on {lean}`s`, entries {lean}`α`-Hölder with constant
+$`L \lambda` on {lean}`t` and bounded by $`M \lambda` on {lean}`v`, then $`\lambda^{-1} \cdot a`
+satisfies the same bounds with $`\lambda = 1`. -/
 theorem inv_smul_principal_coefficients_of_le_mul {α : ℝ≥0} {s t v : Set E} {ratio : ℝ}
     {L M lam : ℝ≥0} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hlam : 0 < lam)
     (hEll : ∀ z ∈ s, ∀ ξ : E, lam * ‖ξ‖ ^ 2 ≤ (a z).toQuadraticForm' ξ)

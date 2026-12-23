@@ -17,68 +17,78 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.Flattening
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Hessian
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives up to a curved boundary
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be open. Near a boundary point `x₀`, suppose that `∂Ω` is
-straightened by a chart: changes of variables `Φ : U' → U` and `Ψ : U → U'` of order two, inverse
-to each other on `U'` and `U`, with Jacobian determinant one and `D²Ψ` `α`-Hölder, such that `Φ`
-maps the part of `U'` in an open half-space `H = {c₀ < ⟪y, ν⟫}` onto `Ω ∩ U` and `x₀ = Φ y₀` with
-`y₀` on the boundary hyperplane. This is the situation at a boundary point of a domain with
-`C^{2,α}` boundary. Let `a` be uniformly elliptic near `x₀` with entries of class `C^{1,α}` there,
-let `f ∈ L²(Ω)` be `α`-Hölder up to the boundary near `x₀`, and let `u ∈ H¹(Ω)` be a weak solution
-of
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be open. Near a boundary point
+$`x_0`, suppose that $`\partial\Omega` is straightened by a chart: changes of variables
+$`\Phi : U' \to U` and $`\Psi : U \to U'` of order two, inverse to each other on $`U'` and $`U`,
+with Jacobian determinant one and $`D^2\Psi` $`\alpha`-Hölder, such that $`\Phi` maps the part of
+$`U'` in an open half-space $`H = \{ y : c_0 < \langle y, \nu \rangle \}` onto $`\Omega \cap U` and
+$`x_0 = \Phi y_0` with $`y_0` on the boundary hyperplane. This is the situation at a boundary point
+of a domain with $`C^{2,\alpha}` boundary. Let $`a` be uniformly elliptic near $`x_0` with entries
+of class $`C^{1,\alpha}` there, let $`f \in L^2(\Omega)` be $`\alpha`-Hölder up to the boundary near
+$`x_0`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`
 
-that vanishes on `∂Ω` near `x₀`. This file proves the Sobolev form of `C^{2,α}` regularity of `u`
-up to the boundary near `x₀`: on `Ω ∩ V` for an open neighbourhood `V` of `x₀`, `u` is the
-first-order part of an element of `W^{2,2}(Ω ∩ V)` whose weak gradient and weak Hessian agree
-almost everywhere with fields that are `α`-Hölder on `closure Ω ∩ V`
-(`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`; this and
-the other declarations named below are in the `TauCeti.PDE` namespace). No classical `C²`
-representative of `u` is constructed here. With the interior regularity of
-`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`, this is the local
-regularity from which the `C^{2,α}` regularity of weak solutions of the Dirichlet problem on a
-domain with `C^{2,α}` boundary is assembled (Gilbarg–Trudinger, Lemma 6.18 and Theorem 6.19, here
-for divergence-form equations).
+that vanishes on $`\partial\Omega` near $`x_0`. This file proves the Sobolev form of $`C^{2,\alpha}`
+regularity of $`u` up to the boundary near $`x_0`: on $`\Omega \cap V` for an open neighbourhood
+$`V` of $`x_0`, $`u` is the first-order part of an element of $`W^{2,2}(\Omega \cap V)` whose weak
+gradient and weak Hessian agree almost everywhere with fields that are $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega) \cap V`
+({forward (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`;
+the other declarations named below are in the same namespace). No classical $`C^2`
+representative of $`u` is constructed here. With the interior regularity of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.DivergenceForm")}`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`,
+this is the local regularity from which the $`C^{2,\alpha}` regularity of weak solutions of the
+Dirichlet problem on a domain with $`C^{2,\alpha}` boundary is assembled (Gilbarg–Trudinger, Lemma
+6.18 and Theorem 6.19, here for divergence-form equations).
 
 ## The argument
 
-* **Flattening.** The function `v = u ∘ Φ` lies in `H¹` of the flat half-ball `H ∩ B(y₀, r)`,
-  vanishes on its flat boundary, and solves `-∂ᵢ(a'ⁱʲ ∂ⱼv) = f ∘ Φ` weakly there
-  (`energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp`), with the pulled-back coefficient
-  `a' = DΨ(Φ ·) a(Φ ·) DΨ(Φ ·)ᵀ`. It is uniformly elliptic, and its entries are `C¹`
-  (`contDiffOn_pullbackPrincipal_apply`) with `α`-Hölder derivatives
-  (`exists_holderOnWith_fderiv_pullbackPrincipal_apply`). The datum `f ∘ Φ` is
-  `α`-Hölder up to the flat boundary.
-* **The flat case.** Every second derivative of `v` is `α`-Hölder up to the flat boundary, so
-  `v ∈ W^{2,2}` on a smaller half-ball, and its weak Hessian and weak gradient agree almost
-  everywhere with `α`-Hölder fields
-  (`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`).
-* **Back to `Ω`.** On `Ω ∩ V` the function `u = v ∘ Ψ` lies in `W^{2,2}`
-  (`TauCeti.Wkp.compL`), and the chain rule for the weak Hessian
-  (`TauCeti.Wkp.inner_iteratedGradient_compL_ae`)
+* *Flattening.* The function $`v = u \circ \Phi` lies in $`H^1` of the flat half-ball
+  $`H \cap B(y_0, r)`, vanishes on its flat boundary, and solves
+  $`-\partial_i(a'^{ij} \partial_j v) = f \circ \Phi` weakly there
+  ({name (full := TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp)}`energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp`),
+  with the pulled-back coefficient
+  $`a' = D\Psi(\Phi(\cdot))\, a(\Phi(\cdot))\, D\Psi(\Phi(\cdot))^{T}`. It is uniformly elliptic,
+  and its entries are $`C^1`
+  ({name (full := TauCeti.PDE.contDiffOn_pullbackPrincipal_apply)}`contDiffOn_pullbackPrincipal_apply`)
+  with $`\alpha`-Hölder derivatives
+  ({name (full := TauCeti.PDE.exists_holderOnWith_fderiv_pullbackPrincipal_apply)}`exists_holderOnWith_fderiv_pullbackPrincipal_apply`).
+  The datum $`f \circ \Phi` is $`\alpha`-Hölder up to the flat boundary.
+* *The flat case.* Every second derivative of $`v` is $`\alpha`-Hölder up to the flat boundary, so
+  $`v \in W^{2,2}` on a smaller half-ball, and its weak Hessian and weak gradient agree almost
+  everywhere with $`\alpha`-Hölder fields
+  ({name (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_inter_ball_eq`).
+* *Back to $`\Omega`.* On $`\Omega \cap V` the function $`u = v \circ \Psi` lies in $`W^{2,2}`
+  ({name}`TauCeti.Wkp.compL`), and the chain rule for the weak Hessian
+  ({name}`TauCeti.Wkp.inner_iteratedGradient_compL_ae`)
 
-  `⟪D²u h, g⟫ = ⟪D²v(Ψ ·) (DΨ h), DΨ g⟫ + ⟪∇v(Ψ ·), D²Ψ h g⟫`
+  $`\langle D^2u\, h, g\rangle = \langle D^2v(\Psi(\cdot))(D\Psi\, h), D\Psi\, g\rangle + \langle \nabla v(\Psi(\cdot)), D^2\Psi\, h\, g\rangle`
 
-  expresses its entries through `α`-Hölder functions, since `Ψ` maps `closure Ω` near `x₀` into
-  the closed half-space (`TauCeti.Wkp.exists_holderOnWith_iteratedGradient_compL`). The weak
-  gradient `∇u = DΨ† ∇v(Ψ ·)` is `α`-Hölder in the same way
-  (`TauCeti.Wkp.exists_holderOnWith_gradient_firstOrder_compL`).
+  expresses its entries through $`\alpha`-Hölder functions, since $`\Psi` maps
+  $`\operatorname{closure}(\Omega)` near $`x_0` into the closed half-space
+  ({name}`TauCeti.Wkp.exists_holderOnWith_iteratedGradient_compL`). The weak gradient
+  $`\nabla u = D\Psi^{\dagger} \nabla v(\Psi(\cdot))` is $`\alpha`-Hölder in the same way
+  ({name}`TauCeti.Wkp.exists_holderOnWith_gradient_firstOrder_compL`).
 
 ## Main declarations
 
-* `exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`:
-  `W^{2,2}` regularity of weak solutions with `α`-Hölder weak gradient and weak Hessian up to a
-  straightened boundary portion.
+* {forward (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`:
+  $`W^{2,2}` regularity of weak solutions with $`\alpha`-Hölder weak gradient and weak Hessian up to
+  a straightened boundary portion.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (flattening the boundary), Lemma 6.18 and Theorem 6.19.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2 (regularity up to the boundary
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2 (regularity up to the boundary
   by flattening).
 -/
 
@@ -101,11 +111,12 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 section Curved
 
-/-- **The hypotheses of the flat theorem in a chart.** In the setting of
-`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`, on a
-ball `B(y₀, r) ⊆ U'` that `Φ` maps into `W`, the pulled-back coefficient `a'` has `C¹` entries with
-locally `α`-Hölder derivatives and is uniformly elliptic, and `f ∘ Φ` is `α`-Hölder up to the flat
-boundary near each point of the ball in the closed half-space. -/
+/-- *The hypotheses of the flat theorem in a chart.* In the setting of
+{forward}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`,
+on a ball $`B(y_0, r) \subseteq U'` that {lean}`Φ` maps into {lean}`W`, the pulled-back coefficient
+$`a'` has $`C^1` entries with locally {lean}`α`-Hölder derivatives and is uniformly elliptic, and
+$`f \circ \Phi` is {lean}`α`-Hölder up to the flat boundary near each point of the ball in the
+closed half-space. -/
 private theorem flat_hypotheses_of_isChangeOfVariables
     {α : ℝ≥0} (hα1 : α < 1) {Ω W U' U : Opens E} {Φ Ψ : E → E} {L L' : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 2 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 2 U U' Ψ L' 1)
@@ -160,12 +171,14 @@ private theorem flat_hypotheses_of_isChangeOfVariables
     fun y (hy : y ∈ ball x ρ ∩ {y | c₀ ≤ ⟪y, ν⟫_ℝ}) => ⟨(hρs (ball_subset_closedBall hy.1)).2,
       hΦcl (hBU' (hρs (ball_subset_closedBall hy.1)).1) hy.2⟩⟩
 
-/-- **The flattened problem.** Let `Φ` and `Ψ` be changes of variables of order one between open
-sets `U'` and `U`, inverse to each other, with Jacobian determinant one, such that `Φ` maps the part
-of `U'` in an open set `H` onto `Ω ∩ U`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` that vanishes on `∂Ω ∩ W`. On an open `B ⊆ U'` that `Φ` maps into `W`, the
-function `v = u ∘ Φ` on `H ∩ B` lies in `H¹`, vanishes on `∂H ∩ B` and solves
-`-∂ᵢ(a'ⁱʲ ∂ⱼv) = f ∘ Φ` weakly, with `f ∘ Φ` square integrable. -/
+/-- *The flattened problem.* Let {lean}`Φ` and {lean}`Ψ` be changes of variables of order one
+between open sets {lean}`U'` and {lean}`U`, inverse to each other, with Jacobian determinant one,
+such that {lean}`Φ` maps the part of {lean}`U'` in an open set {lean}`H` onto $`\Omega \cap U`, and
+let $`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` that vanishes
+on $`\partial\Omega \cap W`. On an open $`B \subseteq U'` that {lean}`Φ` maps into {lean}`W`, the
+function $`v = u \circ \Phi` on $`H \cap B` lies in $`H^1`, vanishes on $`\partial H \cap B` and
+solves $`-\partial_i(a'^{ij} \partial_j v) = f \circ \Phi` weakly, with $`f \circ \Phi` square
+integrable. -/
 private theorem exists_flattened_problem {Ω W U' U H B : Opens E} {Φ Ψ : E → E} {L L' : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1)
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U)
@@ -206,11 +219,12 @@ private theorem exists_flattened_problem {Ω W U' U H B : Opens E} {Φ Ψ : E �
     rwa [pullbackDrift_zero, pullbackDensity_zero] at h
   · exact hΦ'.memLp_comp (H ⊓ B).isOpen.measurableSet subset_rfl (fun y hy => (hΦ'.mapsTo hy).1) hf
 
-/-- **The flattened solution has a Hölder Hessian up to the flat boundary.** Under the hypotheses of
-`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`, there is
-`r > 0` such that on the half-ball `H ∩ B(y₀, r / 16)` the function `u ∘ Φ`
-is the value of an element of `W^{2,2}` whose weak Hessian and weak gradient agree almost
-everywhere with fields that are `α`-Hölder on `closure (H ∩ B(y₀, r / 16))`. -/
+/-- *The flattened solution has a Hölder Hessian up to the flat boundary.* Under the hypotheses of
+{forward}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`,
+there is $`r > 0` such that on the half-ball $`H \cap B(y_0, r / 16)` the function $`u \circ \Phi`
+is the value of an element of $`W^{2,2}` whose weak Hessian and weak gradient agree almost
+everywhere with fields that are {lean}`α`-Hölder on
+$`\operatorname{closure}(H \cap B(y_0, r / 16))`. -/
 private theorem exists_flat_of_isChangeOfVariables
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω W U' U : Opens E} {Φ Ψ : E → E} {L L' : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 2 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 2 U U' Ψ L' 1)
@@ -271,12 +285,14 @@ private theorem exists_flat_of_isChangeOfVariables
     ae_restrict_of_ae_restrict_of_subset inter_subset_left hvu] with x h1 h2
   rw [h1, h2]
 
-/-- **The gradient and the Hessian are `α`-Hölder up to the curved boundary.** In the setting of
-`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`, if
-`V ∈ W^{2,2}` on the flat half-ball `Ω₂` has weak Hessian and weak gradient equal almost everywhere
-to fields that are `α`-Hölder on `closure (H ∩ B(y₀, r / 16))`, then for `V ∘ Ψ` on `Ω₁` the weak
-gradient and the weak Hessian agree almost everywhere with fields that are `α`-Hölder on
-`closure Ω ∩ U ∩ Ψ⁻¹ B(y₀, r / 32) ∩ B(z, ρ)`, whenever `closedBall z ρ ⊆ U`. -/
+/-- *The gradient and the Hessian are {lean}`α`-Hölder up to the curved boundary.* In the setting of
+{forward}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`,
+if $`V \in W^{2,2}` on the flat half-ball {lean}`Ω₂` has weak Hessian and weak gradient equal almost
+everywhere to fields that are {lean}`α`-Hölder on $`\operatorname{closure}(H \cap B(y_0, r / 16))`,
+then for $`V \circ \Psi` on {lean}`Ω₁` the weak gradient and the weak Hessian agree almost
+everywhere with fields that are {lean}`α`-Hölder on
+$`\operatorname{closure}(\Omega) \cap U \cap \Psi^{-1} B(y_0, r / 32) \cap B(z, \rho)`, whenever
+{lean}`closedBall z ρ ⊆ U`. -/
 private theorem exists_holderOnWith_gradient_and_iteratedGradient_compL_closure {α : ℝ≥0}
     (hα1 : α < 1) {Ω U U' Ω₁ Ω₂ H : Opens E} {Ψ : E → E} {L : ℝ}
     (hΨ : Wkp.IsChangeOfVariables 2 U U' Ψ L 1) (hΨ'' : Wkp.IsChangeOfVariables 2 Ω₁ Ω₂ Ψ L 1)
@@ -325,22 +341,27 @@ private theorem exists_holderOnWith_gradient_and_iteratedGradient_compL_closure 
     ENNReal.ofNat_ne_top V hKb hΨK hLΨK hCDK (hT.mono hKU) hCG hCP hGvae hPae
   exact ⟨_, ⟨C, hC.mono hSK⟩, hG⟩
 
-/-- **Second derivatives up to a straightened boundary portion.** Let `Φ` and `Ψ` be changes of
-variables of order two between open sets `U'` and `U`, inverse to each other there, with Jacobian
-determinant one, such that `Φ` maps the part of `U'` in the half-space `H = {c₀ < ⟪x, ν⟫}` onto
-`Ω ∩ U`, and suppose that `D²Ψ` is `α`-Hölder on `U`, `0 < α < 1`. Let `y₀ ∈ U'` lie on the
-boundary hyperplane, so that `Φ y₀` is a boundary point of `Ω`, and let `W` be an open
-neighbourhood of `Φ y₀`. Suppose that `a` is uniformly elliptic on `W`, that its entries are `C¹`
-there with first derivatives `α`-Hölder near each point of `W`, and that `f ∈ L²(Ω)` is `α`-Hölder
-on `closure Ω` near each point of `W ∩ closure Ω`. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, such that
-`ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `W`: `u` vanishes on `∂Ω ∩ W`.
+/-- *Second derivatives up to a straightened boundary portion.* Let {lean}`Φ` and {lean}`Ψ` be
+changes of variables of order two between open sets {lean}`U'` and {lean}`U`, inverse to each other
+there, with Jacobian determinant one, such that {lean}`Φ` maps the part of {lean}`U'` in the
+half-space $`H = \{ x : c_0 < \langle x, \nu \rangle \}` onto $`\Omega \cap U`, and suppose that
+$`D^2\Psi` is {lean}`α`-Hölder on {lean}`U`, $`0 < \alpha < 1`. Let $`y_0 \in U'` lie on the
+boundary hyperplane, so that {lean}`Φ y₀` is a boundary point of {lean}`Ω`, and let {lean}`W` be an
+open neighbourhood of {lean}`Φ y₀`. Suppose that {lean}`a` is uniformly elliptic on {lean}`W`, that
+its entries are $`C^1` there with first derivatives {lean}`α`-Hölder near each point of {lean}`W`,
+and that $`f \in L^2(\Omega)` is {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` near each
+point of $`W \cap \operatorname{closure}(\Omega)`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`Ω`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly
+supported in {lean}`W`: {lean}`u` vanishes on $`\partial\Omega \cap W`.
 
-Then there is an open neighbourhood `V` of `Φ y₀` such that, on `Ω ∩ V`, `u` is the first-order
-part of an element `w` of `W^{2,2}(Ω ∩ V)` whose weak gradient and weak Hessian agree almost
-everywhere on `Ω ∩ V` with fields that are `α`-Hölder on `closure Ω ∩ V`. This is the Sobolev form
-of `C^{2,α}` regularity up to the boundary near `Φ y₀`; no classical `C²` representative of `u` is
-constructed here. -/
+Then there is an open neighbourhood $`V` of {lean}`Φ y₀` such that, on $`\Omega \cap V`, {lean}`u`
+is the first-order part of an element $`w` of $`W^{2,2}(\Omega \cap V)` whose weak gradient and weak
+Hessian agree almost everywhere on $`\Omega \cap V` with fields that are {lean}`α`-Hölder on
+$`\operatorname{closure}(\Omega) \cap V`. This is the Sobolev form of $`C^{2,\alpha}` regularity up
+to the boundary near {lean}`Φ y₀`; no classical $`C^2` representative of {lean}`u` is constructed
+here. -/
 theorem exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω W U' U : Opens E} {Φ Ψ : E → E} {L L' : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 2 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 2 U U' Ψ L' 1)

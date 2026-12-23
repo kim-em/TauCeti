@@ -7,54 +7,60 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.ConstantCoefficient.CauchyProblem
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Freezing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parabolic Schauder estimate for maps of small support
 
-On `ℝⁿ × [0, T]`, `ℝⁿ = EuclideanSpace ℝ ι`, let
+On $`\mathbb{R}^n \times [0, T]`,
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, let
 
-`P u = ∂ₜu - ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu - ∑ᵢ bⁱ ∂ᵢu - c u`
+$`P u = \partial_t u - \sum_{i,j} a^{ij} \partial_i \partial_j u - \sum_i b^i \partial_i u - c u`
 
-have coefficients `aⁱʲ`, `bⁱ`, `c` in the bounded parabolic Hölder space `C_b^{α,α/2}`, with
-`0 < α < 1`, norms at most `M`, and `a` uniformly elliptic, `lam ‖ξ‖² ≤ ξᵀ a(x, t) ξ` with
-`0 < lam`. No symmetry of `a`, no sign of `c` and no smallness of the coefficients is assumed.
-This file proves the local form of the Schauder estimate for `P`: there are a radius `r₀ > 0` and
-a constant `C`, depending only on `α`, `lam`, `M`, `T` and the dimension, such that
+have coefficients $`a^{ij}`, $`b^i`, $`c` in the bounded parabolic Hölder space
+$`C_b^{\alpha,\alpha/2}`, with $`0 < \alpha < 1`, norms at most $`M`, and $`a` uniformly elliptic,
+$`\mathrm{lam} \|\xi\|^2 \le \xi^T a(x, t) \xi` with $`0 < \mathrm{lam}`. No symmetry of $`a`, no
+sign of $`c` and no smallness of the coefficients is assumed. This file proves the local form of the
+Schauder estimate for $`P`: there are a radius $`r_0 > 0` and a constant $`C`, depending only on
+$`\alpha`, $`\mathrm{lam}`, $`M`, $`T` and the dimension, such that
 
-`‖u‖_{2+α,par} ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α} + ‖u‖_∞)`
+$`\|u\|_{2+\alpha,\mathrm{par}} \le C (\|P u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha} + \|u\|_{\infty})`
 
-for every `u ∈ C_b^{2+α,1+α/2}` whose spatial Hessian vanishes outside the closed parabolic ball
-of radius `r₀` about some point `z₀`
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_spatialSecondFDerivL_eq_zero`).
-The radius and the constant are independent of `z₀` and of the coefficients within these bounds.
-An upper ellipticity bound is not a separate hypothesis: it follows from the bound on `a`
-(`TauCeti.ParabolicC2HolderSpace.toQuadraticForm'_le_of_norm_coeff_le`).
+for every $`u \in C_b^{2+\alpha,1+\alpha/2}` whose spatial Hessian vanishes outside the closed
+parabolic ball of radius $`r_0` about some point $`z_0`
+({forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_spatialSecondFDerivL_eq_zero`). The
+radius and the constant are independent of $`z_0` and of the coefficients within these bounds. An
+upper ellipticity bound is not a separate hypothesis: it follows from the bound on $`a`
+({name}`TauCeti.ParabolicC2HolderSpace.toQuadraticForm'_le_of_norm_coeff_le`).
 
 This is the local step of the global Schauder estimate for variable coefficients. Applied to the
-localizations `χ u` of a map `u` by space-time cutoffs centred at every point, whose commutator
-with `P` involves only `u` and `D_x u`
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le`),
-it bounds every localization of `u` uniformly, which is what a global estimate patches together.
+localizations $`\chi u` of a map $`u` by space-time cutoffs centred at every point, whose commutator
+with $`P` involves only $`u` and $`D_x u`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Localization")}`TauCeti.ParabolicC2HolderSpace.exists_norm_parabolicOperatorL_mul_sub_mul_parabolicOperatorL_le`),
+it bounds every localization of $`u` uniformly, which is what a global estimate patches together.
 
 ## The argument
 
-Freezing `a` at `z₀` gives
-`P_{a(z₀)} u = P u + (a - a(z₀))·D_x²u + b·D_xu + c u`
-(`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_const_apply_eq_add`). The
+Freezing $`a` at $`z_0` gives
+$`P_{a(z_0)} u = P u + (a - a(z_0)) \cdot D_x^2 u + b \cdot D_x u + c u`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_const_apply_eq_add`). The
 constant-coefficient estimate
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`), uniform over
-the frozen matrices, bounds `‖u‖` by the norm of the right side and of `u(·, 0)`. For
-`r₀` small the freezing error is at most a small multiple of `‖u‖` plus a multiple of `‖u‖_∞`
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_spatialOperatorL_sub_const_apply_le`), and so are the
-lower-order terms by interpolation
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_valueHolderL_add_norm_spatialFDerivHolderL_le`);
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL_const`), uniform
+over the frozen matrices, bounds $`\|u\|` by the norm of the right side and of $`u(\cdot, 0)`. For
+$`r_0` small the freezing error is at most a small multiple of $`\|u\|` plus a multiple of
+$`\|u\|_{\infty}`
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_spatialOperatorL_sub_const_apply_le`), and so are
+the lower-order terms by interpolation
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_valueHolderL_add_norm_spatialFDerivHolderL_le`);
 both are absorbed into the left side.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (freezing the coefficients in the interior Schauder estimate).
 -/
 
@@ -70,18 +76,19 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
 
 /-- A local shortcut for the norm on Euclidean Hessians. Without it, instance search for the norm
 on the coefficient space of the second-order term fails, as in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
+{module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
 local instance : NormedAddCommGroup (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 /-- A local shortcut for scalar operations on Euclidean Hessians, needed for the same reason. -/
 local instance : NormedSpace ℝ (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
   inferInstance
 
-/-- **The perturbation by freezing at a point.** For every `η > 0` there are a radius `r₀ > 0` and
-a constant `C`, depending only on `α`, `M`, `η` and the dimension, such that freezing the
-coefficient matrix at `z₀` and dropping the lower-order terms changes `P u` by at most
-`η ‖u‖ + C ‖u‖_∞`, whenever the spatial Hessian of `u` vanishes outside the closed parabolic ball of
-radius `r₀` about `z₀` and the coefficients have norms at most `M`. -/
+/-- *The perturbation by freezing at a point.* For every $`\eta > 0` there are a radius $`r_0 > 0`
+and a constant $`C`, depending only on {lean}`α`, {lean}`M`, {lean}`η` and the dimension, such that
+freezing the coefficient matrix at $`z_0` and dropping the lower-order terms changes $`P u` by at
+most $`\eta \|u\| + C \|u\|_{\infty}`, whenever the spatial Hessian of $`u` vanishes outside the
+closed parabolic ball of radius $`r_0` about $`z_0` and the coefficients have norms at most
+{lean}`M`. -/
 private theorem exists_norm_euclideanParabolicOperatorL_const_le (hα₀ : 0 < α) (hα₁ : α < 1)
     (M : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ r₀ > 0, ∃ C : ℝ, 0 ≤ C ∧ ∀ {t₀ t₁ : ℝ} {ht : t₀ < t₁}
@@ -150,10 +157,10 @@ private theorem exists_norm_euclideanParabolicOperatorL_const_le (hα₀ : 0 < �
       MB * (η / 2 / (MB + 1) * ‖u‖) + MB * (C₂ * ‖valueL u‖) := by ring
   linarith only [hsum, e₁, e₂, expand]
 
-/-- **The Schauder estimate for maps of small support.** There are a radius `r₀ > 0` and a
-constant `C`, depending only on `α`, `lam`, `M`, `T` and the dimension, such that
-`‖u‖ ≤ C (‖P u‖ + ‖u(·, 0)‖ + ‖u‖_∞)` whenever the spatial Hessian of `u` vanishes outside the
-closed parabolic ball of radius `r₀` about some point. -/
+/-- *The Schauder estimate for maps of small support.* There are a radius $`r_0 > 0` and a constant
+$`C`, depending only on {lean}`α`, {lean}`lam`, {lean}`M`, {lean}`T` and the dimension, such that
+$`\|u\| \le C (\|P u\| + \|u(\cdot, 0)\| + \|u\|_{\infty})` whenever the spatial Hessian of $`u`
+vanishes outside the closed parabolic ball of radius $`r_0` about some point. -/
 theorem exists_norm_le_of_spatialSecondFDerivL_eq_zero (hα₀ : 0 < α) (hα₁ : α < 1)
     {lam : ℝ} (hlam : 0 < lam) (M : ℝ) (hT : (0 : ℝ) < T) :
     ∃ r₀ > 0, ∃ C : ℝ, 0 ≤ C ∧

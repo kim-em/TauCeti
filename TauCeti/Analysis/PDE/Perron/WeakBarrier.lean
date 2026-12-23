@@ -12,52 +12,62 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.MeanValue.Basic
 import TauCeti.Analysis.PDE.Harnack.Basic
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Measure.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak barriers and Bouligand's lemma
 
-A barrier at a boundary point `ξ` of an open set `Ω` (`TauCeti.IsBarrier`) is superharmonic on `Ω`,
-continuous on `closure Ω`, zero at `ξ` and positive elsewhere on `closure Ω`. Continuity up to
-the whole boundary is a strong demand. A **weak barrier** at `ξ` (`TauCeti.IsWeakBarrier`) is only
-a positive superharmonic function on `Ω ∩ ball ξ R`, for some `R > 0`, tending to `0` as `x → ξ`
-within `Ω`; nothing is asked of it at the other boundary points. Weak barriers are what explicit
-constructions often deliver: in the plane, `-Re (1 / log ((z - ξ) / (z - q)))` is one at a point
-`ξ` of a continuum in the complement of `Ω`, but its argument may jump across the continuum.
+A barrier at a boundary point $`\xi` of an open set $`\Omega` ({name}`TauCeti.IsBarrier`) is
+superharmonic on $`\Omega`, continuous on $`\operatorname{closure}(\Omega)`, zero at $`\xi` and
+positive elsewhere on $`\operatorname{closure}(\Omega)`. Continuity up to the whole boundary is a
+strong demand. A *weak barrier* at $`\xi` ({forward}`TauCeti.IsWeakBarrier`) is only a positive
+superharmonic function on $`\Omega \cap \operatorname{ball}(\xi, R)`, for some $`R > 0`, tending to
+$`0` as $`x \to \xi` within $`\Omega`; nothing is asked of it at the other boundary points. Weak
+barriers are what explicit constructions often deliver: in the plane,
+$`-\operatorname{Re} (1 / \log ((z - \xi) / (z - q)))` is one at a point $`\xi` of a continuum in
+the complement of $`\Omega`, but its argument may jump across the continuum.
 
-This file proves **Bouligand's lemma**: weak barriers suffice. At a point `ξ` with a weak barrier,
-where the boundary datum `g` is continuous along `frontier Ω`, the Perron solution is eventually at
-most `g ξ + ε` near `ξ` (`TauCeti.IsWeakBarrier.eventually_perronSolution_le`). Consequently, if
-every boundary point of a bounded open set admits a weak barrier, every boundary point admits a
-barrier (`TauCeti.exists_isBarrier_of_forall_isWeakBarrier`), and the Dirichlet problem is solvable
+This file proves *Bouligand's lemma*: weak barriers suffice. At a point $`\xi` with a weak barrier,
+where the boundary datum $`g` is continuous along $`\operatorname{frontier}(\Omega)`, the Perron
+solution is eventually at most $`g \xi + \varepsilon` near $`\xi`
+({forward}`TauCeti.IsWeakBarrier.eventually_perronSolution_le`). Consequently, if every boundary
+point of a bounded open set admits a weak barrier, every boundary point admits a barrier
+({forward}`TauCeti.exists_isBarrier_of_forall_isWeakBarrier`), and the Dirichlet problem is solvable
 for continuous data
-(`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isWeakBarrier`).
+({forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isWeakBarrier`).
 
 ## The argument
 
-Let `s` be a weak barrier on `Ω ∩ ball ξ R`, let `v` be a member of the Perron family of `g`, and
-let `M` bound `|g|`. Choose `r < R` so small that `g < c = g ξ + ε / 2` at the boundary points in
-`closedBall ξ r`. On `Ω ∩ ball ξ r` the comparison function is `c + 2 M (u + min 1 (s / t))`. At
-the points of the sphere `sphere ξ r` inside `Ω` where `s ≥ t`, the term `min 1 (s / t) = 1`
-dominates `v`; where `s < t`, the point is close to `frontier Ω`, and the harmonic function `u`,
-whose boundary values on the sphere are a continuous cutoff equal to `1` there, takes over. The
-cutoff is supported in the open set `{s < 2 t}` of the sphere, whose surface measure tends to `0`
-with `t` because `s > 0`; by the mean-value property and Harnack's inequality, `u` is then small
-on `ball ξ (r / 4)`. The comparison itself is a maximum principle with boundary conditions in
-`limsup` form (`TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le`), proved from the
-comparison principle on a superlevel set of `v - c - 2 M u - 2 M min 1 (s / t)` whose closure
-stays inside the domain.
+Let $`s` be a weak barrier on $`\Omega \cap \operatorname{ball}(\xi, R)`, let $`v` be a member of
+the Perron family of $`g`, and let $`M` bound $`|g|`. Choose $`r < R` so small that
+$`g < c = g \xi + \varepsilon / 2` at the boundary points in $`\operatorname{closedBall}(\xi, r)`.
+On $`\Omega \cap \operatorname{ball}(\xi, r)` the comparison function is
+$`c + 2 M (u + \min(1, s / t))`. At the points of the sphere $`\operatorname{sphere}(\xi, r)` inside
+$`\Omega` where $`s \ge t`, the term {forward_lean}`min 1 (s / t) = 1` dominates $`v`; where
+$`s < t`, the point is close to $`\operatorname{frontier}(\Omega)`, and the harmonic function $`u`,
+whose boundary values on the sphere are a continuous cutoff equal to $`1` there, takes over. The
+cutoff is supported in the open set $`\{s < 2 t\}` of the sphere, whose surface measure tends to
+$`0` with $`t` because $`s > 0`; by the mean-value property and Harnack's inequality, $`u` is then
+small on $`\operatorname{ball}(\xi, r / 4)`. The comparison itself is a maximum principle with
+boundary conditions in $`\limsup` form
+({name}`TauCeti.SubharmonicOn.le_of_forall_frontier_eventually_le`), proved from the comparison
+principle on a superlevel set of $`v - c - 2 M u - 2 M \min(1, s / t)` whose closure stays inside
+the domain.
 
-For the datum `x ↦ dist x ξ`, which is itself a member of its Perron family, the Perron solution
-also lies above the datum, so it attains its boundary values at every point with a weak barrier.
-If every boundary point has one, the Perron solution is continuous on `closure Ω`, and it is a
-barrier at `ξ` (`InnerProductSpace.HarmonicOnNhd.isBarrier`).
+For the datum $`x \mapsto \operatorname{dist} x \xi`, which is itself a member of its Perron family,
+the Perron solution also lies above the datum, so it attains its boundary values at every point with
+a weak barrier. If every boundary point has one, the Perron solution is continuous on
+$`\operatorname{closure}(\Omega)`, and it is a barrier at $`\xi`
+({name}`InnerProductSpace.HarmonicOnNhd.isBarrier`).
 
 ## References
 
-* G. Bouligand, *Sur le problème de Dirichlet*, Ann. Soc. Polon. Math. 4 (1926), 59–112.
-* T. Ransford, *Potential Theory in the Complex Plane*, London Mathematical Society Student
+* G. Bouligand, _Sur le problème de Dirichlet_, Ann. Soc. Polon. Math. 4 (1926), 59–112.
+* T. Ransford, _Potential Theory in the Complex Plane_, London Mathematical Society Student
   Texts 28, Cambridge University Press, 1995, Section 4.1 (barriers and Bouligand's lemma).
-* D. H. Armitage, S. J. Gardiner, *Classical Potential Theory*, Springer, 2001, Section 6.6
+* D. H. Armitage, S. J. Gardiner, _Classical Potential Theory_, Springer, 2001, Section 6.6
   (barriers and regular boundary points).
 -/
 
@@ -70,16 +80,17 @@ open InnerProductSpace MeasureTheory Metric Set Filter Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω U : Set E} {ξ : E} {s u w : E → ℝ}
 
-/-- A **weak barrier** at `ξ` relative to `Ω`: for some `R > 0`, the function `s` is superharmonic
-(`-s` is subharmonic) and positive on `Ω ∩ ball ξ R`, and `s x → 0` as `x → ξ` within `Ω`. No
-continuity at the other boundary points of `Ω` is required. -/
+/-- A *weak barrier* at {lean}`ξ` relative to {lean}`Ω`: for some $`R > 0`, the function {lean}`s`
+is superharmonic ($`-s` is subharmonic) and positive on $`\Omega \cap \operatorname{ball}(\xi, R)`,
+and $`s x \to 0` as $`x \to \xi` within {lean}`Ω`. No continuity at the other boundary points of
+{lean}`Ω` is required. -/
 structure IsWeakBarrier (Ω : Set E) (ξ : E) (s : E → ℝ) : Prop where
-  /-- A weak barrier is superharmonic and positive on `Ω` near its point. -/
+  /-- A weak barrier is superharmonic and positive on {lean}`Ω` near its point. -/
   exists_ball : ∃ R > 0, SubharmonicOn (-s) (Ω ∩ ball ξ R) ∧ ∀ x ∈ Ω ∩ ball ξ R, 0 < s x
-  /-- A weak barrier tends to `0` at its point. -/
+  /-- A weak barrier tends to $`0` at its point. -/
   tendsto : Tendsto s (𝓝[Ω] ξ) (𝓝 0)
 
-/-- A weak barrier relative to `Ω` is a weak barrier relative to every subset of `Ω`. -/
+/-- A weak barrier relative to {lean}`Ω` is a weak barrier relative to every subset of {lean}`Ω`. -/
 theorem IsWeakBarrier.mono {Ω' : Set E} (hs : IsWeakBarrier Ω ξ s) (h : Ω' ⊆ Ω) :
     IsWeakBarrier Ω' ξ s := by
   obtain ⟨R, hR, hsub, hpos⟩ := hs.exists_ball
@@ -97,14 +108,14 @@ theorem IsWeakBarrier.notMem (hΩ : IsOpen Ω) (hs : IsWeakBarrier Ω ξ s) : ξ
   have h0 : s ξ = 0 := tendsto_nhds_unique hc.tendsto h
   exact (hpos ξ ⟨hξ, mem_ball_self hR⟩).ne' h0
 
-/-- A weak barrier relative to an open set at a point of its closure forces `E` to be nontrivial:
-the open set is nonempty and misses the point. -/
+/-- A weak barrier relative to an open set at a point of its closure forces {lean}`E` to be
+nontrivial: the open set is nonempty and misses the point. -/
 theorem IsWeakBarrier.nontrivial (hΩ : IsOpen Ω) (hs : IsWeakBarrier Ω ξ s)
     (hξ : ξ ∈ closure Ω) : Nontrivial E := by
   obtain ⟨x, hx⟩ := (mem_closure_iff_nhdsWithin_neBot.1 hξ).nonempty_of_mem self_mem_nhdsWithin
   exact ⟨⟨x, ξ, fun h ↦ hs.notMem hΩ (h ▸ hx)⟩⟩
 
-/-- A barrier at a point outside `Ω` is a weak barrier there. -/
+/-- A barrier at a point outside {lean}`Ω` is a weak barrier there. -/
 theorem IsBarrier.isWeakBarrier (hw : IsBarrier Ω ξ w) (hξ : ξ ∉ Ω) : IsWeakBarrier Ω ξ w := by
   refine ⟨⟨1, one_pos, hw.subharmonicOn_neg.mono inter_subset_left, fun x hx ↦
     hw.pos x (subset_closure hx.1) fun h ↦ hξ (h ▸ hx.1)⟩, ?_⟩
@@ -114,10 +125,10 @@ theorem IsBarrier.isWeakBarrier (hw : IsBarrier Ω ξ w) (hξ : ξ ∉ Ω) : IsW
   · rw [notMem_closure_iff_nhdsWithin_eq_bot.1 hcl]
     exact tendsto_bot
 
-/-- A harmonic function on `ball c r`, continuous on the closed ball, with values in `[0, 1]` on
-the sphere and vanishing on the sphere outside an open set `O`, is at most `2ⁿ` times the
-normalized surface measure of `O ∩ sphere c r` on `closedBall c (r / 4)`: the mean-value property
-bounds its value at the centre, and Harnack's inequality the others. -/
+/-- A harmonic function on {lean}`ball c r`, continuous on the closed ball, with values in $`[0, 1]`
+on the sphere and vanishing on the sphere outside an open set {lean}`O`, is at most $`2^n` times the
+normalized surface measure of {lean}`O ∩ sphere c r` on {lean}`closedBall c (r / 4)`: the mean-value
+property bounds its value at the centre, and Harnack's inequality the others. -/
 private lemma le_two_pow_mul_toSphere_of_le_indicator [Nontrivial E] {c : E} {r : ℝ} (hr : 0 < r)
     {O : Set E} (hO : IsOpen O) (hu : HarmonicOnNhd u (ball c r))
     (huc : ContinuousOn u (closedBall c r)) (h0 : ∀ z ∈ closedBall c r, 0 ≤ u z)
@@ -156,9 +167,9 @@ private lemma le_two_pow_mul_toSphere_of_le_indicator [Nontrivial E] {c : E} {r 
   rw [show r / 2 / (r / 4) = 2 by field_simp; norm_num] at hH
   exact hH.trans (mul_le_mul_of_nonneg_left hc (by positivity))
 
-/-- **A harmonic cutoff.** For a compact `K` inside an open `O`, there is a function harmonic in
-`ball c r` and continuous on the closed ball, nonnegative there, equal to `1` on `K ∩ sphere c r`
-and bounded on the sphere by the indicator of `O`. -/
+/-- *A harmonic cutoff.* For a compact {lean}`K` inside an open {lean}`O`, there is a function
+harmonic in {lean}`ball c r` and continuous on the closed ball, nonnegative there, equal to $`1` on
+{lean}`K ∩ sphere c r` and bounded on the sphere by the indicator of {lean}`O`. -/
 private lemma exists_harmonicOnNhd_cutoff [Nontrivial E] {c : E} {r : ℝ} (hr : 0 < r)
     {K O : Set E} (hK : IsCompact K) (hO : IsOpen O) (hKO : K ⊆ O) :
     ∃ u : E → ℝ, HarmonicOnNhd u (ball c r) ∧ ContinuousOn u (closedBall c r) ∧
@@ -181,9 +192,11 @@ private lemma exists_harmonicOnNhd_cutoff [Nontrivial E] {c : E} {r : ℝ} (hr :
     · simp [indicator_of_notMem hzO, hf0 hzO]
 
 /-- The boundary condition of the comparison step of Bouligand's lemma: under the hypotheses of
-`le_add_mul_of_mem_perronFamily`, at every point `z` of `frontier (Ω ∩ ball ξ r)` and for every
-`δ > 0`, eventually `v - c - 2 M u ≤ 2 M min 1 (s / t) + δ`. At a point of `frontier Ω` this holds
-because `v ≤ g < c` there; at a point of the sphere inside `Ω`, because the limit is at most `0`. -/
+{forward}`TauCeti.le_add_mul_of_mem_perronFamily`, at every point {lean}`z` of
+{lean}`frontier (Ω ∩ ball ξ r)` and for every $`\delta > 0`, eventually
+$`v - c - 2 M u \le 2 M \min 1 (s / t) + \delta`. At a point of {lean}`frontier Ω` this holds
+because $`v \le g < c` there; at a point of the sphere inside {lean}`Ω`, because the limit is at
+most $`0`. -/
 private lemma eventually_le_of_mem_frontier [Nontrivial E] (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) {g v : E → ℝ} (hv : v ∈ perronFamily Ω g) {R r t c M : ℝ}
     (hrR : r < R) (ht : 0 < t) (hsc : ContinuousOn s (Ω ∩ ball ξ R))
@@ -240,11 +253,12 @@ private lemma eventually_le_of_mem_frontier [Nontrivial E] (hΩ : IsOpen Ω)
     have hmx := hmin0 x ⟨hxD.1, ball_subset_ball hrR.le hxD.2⟩
     nlinarith [mul_nonneg hM0 hux, mul_nonneg hM0 hmx]
 
-/-- **The comparison step of Bouligand's lemma.** Let `s` be positive and superharmonic on
-`Ω ∩ ball ξ R`, let `v` be a member of the Perron family of `g`, with `g ≤ M` on `frontier Ω`, and
-let `g < c` at the boundary points in `closedBall ξ r`, `r < R`. If `u ≥ 0` is harmonic in
-`ball ξ r`, continuous on the closed ball, and at least `1` at the points of `sphere ξ r ∩ Ω`
-where `s ≤ t` and `c ≤ v`, then `v ≤ c + 2 M (u + min 1 (s / t))` on `Ω ∩ ball ξ r`. -/
+/-- *The comparison step of Bouligand's lemma.* Let {lean}`s` be positive and superharmonic on
+{lean}`Ω ∩ ball ξ R`, let {lean}`v` be a member of the Perron family of {lean}`g`, with $`g \le M`
+on {lean}`frontier Ω`, and let $`g < c` at the boundary points in {lean}`closedBall ξ r`, $`r < R`.
+If $`u \ge 0` is harmonic in {lean}`ball ξ r`, continuous on the closed ball, and at least $`1` at
+the points of {lean}`sphere ξ r ∩ Ω` where $`s \le t` and $`c \le v`, then
+$`v \le c + 2 M (u + \min 1 (s / t))` on {lean}`Ω ∩ ball ξ r`. -/
 private lemma le_add_mul_of_mem_perronFamily [Nontrivial E] (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) {g v : E → ℝ} (hv : v ∈ perronFamily Ω g) {R r t c M : ℝ}
     (hrR : r < R) (ht : 0 < t) (hsub : SubharmonicOn (-s) (Ω ∩ ball ξ R))
@@ -277,9 +291,9 @@ private lemma le_add_mul_of_mem_perronFamily [Nontrivial E] (hΩ : IsOpen Ω)
       hsub.continuousOn_of_neg hpos hM0 hM hcM hfr huc hu0 hu1 hz hδ) x hx
   linear_combination h
 
-/-- Where `s` is positive and continuous on an open set `V`, the part of the sphere `sphere c r`
-inside `V` on which `s < t` has surface measure tending to `0` with `t`: some `t > 0` makes it
-smaller than any given `η > 0`. -/
+/-- Where {lean}`s` is positive and continuous on an open set {lean}`V`, the part of the sphere
+{lean}`sphere c r` inside {lean}`V` on which $`s < t` has surface measure tending to $`0` with $`t`:
+some $`t > 0` makes it smaller than any given $`\eta > 0`. -/
 private lemma exists_toSphere_real_lt {V : Set E} (hV : IsOpen V)
     (hsc : ContinuousOn s V) (hpos : ∀ x ∈ V, 0 < s x) (c : E) (r : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ t > 0, (volume : Measure E).toSphere.real
@@ -294,11 +308,12 @@ private lemma exists_toSphere_real_lt {V : Set E} (hV : IsOpen V)
     self_mem_nhdsWithin).exists
   exact ⟨t, ht, ENNReal.toReal_lt_of_lt_ofReal hlt⟩
 
-/-- **The bound on the Perron family in Bouligand's lemma.** Under the hypotheses of
-`le_add_mul_of_mem_perronFamily`, suppose that the part of `sphere ξ r` inside `Ω ∩ ball ξ R` on
-which `s < 2 t` has normalized surface measure less than `ε' / 2ⁿ`. Then every member `v` of the
-Perron family satisfies `v ≤ c + 2 M (ε' + min 1 (s / t))` on `Ω ∩ ball ξ (r / 4)`: compare `v`
-with the harmonic cutoff equal to `1` where `s ≤ t` and `c ≤ v` on the sphere. -/
+/-- *The bound on the Perron family in Bouligand's lemma.* Under the hypotheses of
+{name}`le_add_mul_of_mem_perronFamily`, suppose that the part of {lean}`sphere ξ r` inside
+{lean}`Ω ∩ ball ξ R` on which $`s < 2 t` has normalized surface measure less than
+$`\varepsilon' / 2^n`. Then every member {lean}`v` of the Perron family satisfies
+$`v \le c + 2 M (\varepsilon' + \min 1 (s / t))` on {lean}`Ω ∩ ball ξ (r / 4)`: compare {lean}`v`
+with the harmonic cutoff equal to $`1` where $`s \le t` and $`c \le v` on the sphere. -/
 private lemma le_add_mul_of_mem_perronFamily_of_toSphere_real_lt [Nontrivial E] (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) {g v : E → ℝ} (hv : v ∈ perronFamily Ω g) {R r t c M ε' : ℝ}
     (hr : 0 < r) (hrR : r < R) (ht : 0 < t) (hsub : SubharmonicOn (-s) (Ω ∩ ball ξ R))
@@ -341,9 +356,10 @@ private lemma le_add_mul_of_mem_perronFamily_of_toSphere_real_lt [Nontrivial E] 
     ⟨hx.1, ball_subset_ball (by linarith) hx.2⟩
   nlinarith [mul_le_mul_of_nonneg_left hux (by positivity : 0 ≤ 2 * M)]
 
-/-- **Bouligand's lemma.** Let `Ω` be a bounded open set, `g` bounded on `frontier Ω`, and let
-`ξ` admit a weak barrier relative to `Ω`. If `g` is continuous along `frontier Ω` at `ξ`, then for
-every `ε > 0` the Perron solution of `g` is at most `g ξ + ε` near `ξ` in `Ω`. -/
+/-- *Bouligand's lemma.* Let {lean}`Ω` be a bounded open set, {lean}`g` bounded on
+{lean}`frontier Ω`, and let {lean}`ξ` admit a weak barrier relative to {lean}`Ω`. If {lean}`g` is
+continuous along {lean}`frontier Ω` at {lean}`ξ`, then for every $`\varepsilon > 0` the Perron
+solution of {lean}`g` is at most {lean}`g ξ + ε` near {lean}`ξ` in {lean}`Ω`. -/
 theorem IsWeakBarrier.eventually_perronSolution_le (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     {g : E → ℝ} (hg : Bornology.IsBounded (g '' frontier Ω))
     (hgξ : ContinuousWithinAt g (frontier Ω) ξ) (hs : IsWeakBarrier Ω ξ s) {ε : ℝ}
@@ -394,9 +410,10 @@ theorem IsWeakBarrier.eventually_perronSolution_le (hΩ : IsOpen Ω) (hb : Borno
     exact mul_le_of_le_one_right (by positivity) ((div_le_one (by positivity)).2 (by linarith))
   nlinarith [mul_le_mul_of_nonneg_left hmin (by positivity : 0 ≤ 2 * M)]
 
-/-- **Weak barriers at every boundary point give barriers.** If every boundary point of the
-bounded open set `Ω` admits a weak barrier, then every boundary point `ξ` admits a barrier: the
-Perron solution of the datum `x ↦ dist x ξ`, extended to `frontier Ω` by its boundary values. -/
+/-- *Weak barriers at every boundary point give barriers.* If every boundary point of the bounded
+open set {lean}`Ω` admits a weak barrier, then every boundary point {lean}`ξ` admits a barrier: the
+Perron solution of the datum $`x \mapsto \operatorname{dist} x \xi`, extended to {lean}`frontier Ω`
+by its boundary values. -/
 theorem exists_isBarrier_of_forall_isWeakBarrier (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (h : ∀ y ∈ frontier Ω, ∃ s, IsWeakBarrier Ω y s) (hξ : ξ ∈ frontier Ω) :
     ∃ w, IsBarrier Ω ξ w := by
@@ -427,10 +444,10 @@ theorem exists_isBarrier_of_forall_isWeakBarrier (hΩ : IsOpen Ω) (hb : Bornolo
     exists_harmonicOnNhd_continuousOn_closure_eqOn_of_tendsto hΩ hu hlim
   exact ⟨ū, hūh.isBarrier hΩ hb hū hξ fun y hy ↦ hūg hy⟩
 
-/-- **The Dirichlet problem when every boundary point admits a weak barrier.** For a bounded open
-set `Ω` every boundary point of which admits a weak barrier, and boundary data `g` continuous on
-`frontier Ω`, there is a function harmonic in `Ω`, continuous on `closure Ω` and equal to `g` on
-`frontier Ω`. -/
+/-- *The Dirichlet problem when every boundary point admits a weak barrier.* For a bounded open set
+{lean}`Ω` every boundary point of which admits a weak barrier, and boundary data {lean}`g`
+continuous on {lean}`frontier Ω`, there is a function harmonic in {lean}`Ω`, continuous on
+{lean}`closure Ω` and equal to {lean}`g` on {lean}`frontier Ω`. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isWeakBarrier
     (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (h : ∀ y ∈ frontier Ω, ∃ s, IsWeakBarrier Ω y s)
     {g : E → ℝ} (hg : ContinuousOn g (frontier Ω)) :

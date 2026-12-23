@@ -12,97 +12,112 @@ import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.PDE.Ellipticity.Extension
 import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.Analysis.Sobolev.W1p.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `H²` and `H^{m+2}` regularity near a flat part of the boundary
+# Local $`H^2` and $`H^{m+2}` regularity near a flat part of the boundary
 
-Let `H` be an open half-space `{x | c < ⟪x, ν⟫}` in `ℝⁿ`, and let `Ω` and `U` be open with
-`Ω ∩ U = H ∩ U`: inside `U`, the domain is the half-space and its boundary is the flat
-hyperplane `∂H`. Let `a` be uniformly elliptic on `Ω ∩ U` and Lipschitz there, up to the flat
-boundary, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+Let $`H` be an open half-space $`\{x \mid c < \langle x, \nu \rangle\}` in $`\mathbb{R}^n`, and let
+$`\Omega` and $`U` be open with $`\Omega \cap U = H \cap U`: inside $`U`, the domain is the
+half-space and its boundary is the flat hyperplane $`\partial H`. Let $`a` be uniformly elliptic on
+$`\Omega \cap U` and Lipschitz there, up to the flat boundary, let $`b, c \in L^\infty(\Omega)`, and
+let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-that vanishes on the flat boundary portion `∂Ω ∩ U`, in the sense that `ψ u ∈ H¹₀(Ω)` for every
-smooth `ψ` compactly supported in `U`. This file proves that `u` is `H²` up to that boundary
-portion: on `Ω ∩ V` for every open `V` whose closure is compact and contained in `U`, the
-restriction of `u` is the first-order part of an element of `W^{2,2}(Ω ∩ V)`.
+that vanishes on the flat boundary portion $`\partial\Omega \cap U`, in the sense that
+$`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in $`U`. This file proves
+that $`u` is $`H^2` up to that boundary portion: on $`\Omega \cap V` for every open $`V` whose
+closure is compact and contained in $`U`, the restriction of $`u` is the first-order part of an
+element of $`W^{2,2}(\Omega \cap V)`.
 
-Nothing is assumed about the rest of `∂Ω`, nor about `a` away from `U` beyond the weak
-formulation; the lower-order coefficients `b` and `c` are still assumed to lie in `L∞(Ω)` on all
-of `Ω`. This is the local statement used to prove global `H²` regularity on a `C²`
-domain: flattening the boundary in a chart turns the equation into one of the same form on a
-half-space, with Lipschitz coefficients, near the flat part of its boundary.
+Nothing is assumed about the rest of $`\partial\Omega`, nor about $`a` away from $`U` beyond the
+weak formulation; the lower-order coefficients $`b` and $`c` are still assumed to lie in
+$`L^\infty(\Omega)` on all of $`\Omega`. This is the local statement used to prove global $`H^2`
+regularity on a $`C^2` domain: flattening the boundary in a chart turns the equation into one of the
+same form on a half-space, with Lipschitz coefficients, near the flat part of its boundary.
 
-Each derivative of the data buys one more derivative of the solution when the coefficients allow
-it. If the entries of `a` are of class `C^{m+1}` on `U`, up to the flat boundary portion, and `u`
-solves `-∂ᵢ(aⁱʲ ∂ⱼu) = F` with `F ∈ W^{m,2}(Ω)`, then the restriction of `u` to `Ω ∩ V` lies in
-`W^{m+2,2}(Ω ∩ V)`, for every `m ≥ 0`. This is the flat model of higher regularity up to the
-boundary (Evans, §6.3.2, Theorem 5): for a domain of class `C^{m+2}` and coefficients of class
-`C^{m+1}`, flattening a boundary portion in a chart leads to it, since the flattened coefficient
-involves the first derivatives of the chart and so is again of class `C^{m+1}`.
+Each derivative of the data buys one more derivative of the solution when the coefficients allow it.
+If the entries of $`a` are of class $`C^{m+1}` on $`U`, up to the flat boundary portion, and $`u`
+solves $`-\partial_i(a^{ij} \partial_j u) = F` with $`F \in W^{m,2}(\Omega)`, then the restriction
+of $`u` to $`\Omega \cap V` lies in $`W^{m+2,2}(\Omega \cap V)`, for every $`m \ge 0`. This is the
+flat model of higher regularity up to the boundary (Evans, §6.3.2, Theorem 5): for a domain of class
+$`C^{m+2}` and coefficients of class $`C^{m+1}`, flattening a boundary portion in a chart leads to
+it, since the flattened coefficient involves the first derivatives of the chart and so is again of
+class $`C^{m+1}`.
 
 ## The argument
 
 The classical proof (Evans, §6.3.2, Theorem 4) localizes the global theorem on the half-space
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`).
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`).
 
-* The field `a` agrees, on `Ω ∩ W` for an open `W` with `closure V ⊆ W ⊆ U`, with a bounded
-  Lipschitz field `a'` on `ℝⁿ` that is uniformly elliptic on `H`
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`).
-* On `Ω ∩ W` the restriction of `u` solves the equation with `a'`, and the lower-order terms move
-  to the right-hand side.
-* For a cutoff `ψ` equal to one near `closure V` and supported in `W`, the zero boundary values of
-  `u` give `ψ u ∈ H¹₀(Ω ∩ W)` (`TauCeti.W1p.exists_w1p0_value_ae_eq_mul_restrictL`). Extended by
-  zero, `ψ u ∈ H¹₀(H)` solves an equation `-div(a' ∇w) = g` on all of `H` with `g ∈ L²(H)`
-  (`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`), because
-  `tsupport ψ ∩ H ⊆ Ω ∩ W`. Near `closure V`, where `ψ = 1`, the function `ψ u` is `u` and `g` is
-  the forcing on `Ω ∩ W` (`TauCeti.PDE.exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`).
-* The global theorem on `H` gives `L²` second derivatives of `ψ u`, which agrees with `u` on
-  `Ω ∩ V`.
+* The field $`a` agrees, on $`\Omega \cap W` for an open $`W` with
+  $`\operatorname{closure}(V) \subseteq W \subseteq U`, with a bounded Lipschitz field $`a'` on
+  $`\mathbb{R}^n` that is uniformly elliptic on $`H`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`).
+* On $`\Omega \cap W` the restriction of $`u` solves the equation with $`a'`, and the lower-order
+  terms move to the right-hand side.
+* For a cutoff $`\psi` equal to one near $`\operatorname{closure}(V)` and supported in $`W`, the
+  zero boundary values of $`u` give $`\psi u \in H^1_0(\Omega \cap W)`
+  ({name}`TauCeti.W1p.exists_w1p0_value_ae_eq_mul_restrictL`). Extended by zero,
+  $`\psi u \in H^1_0(H)` solves an equation $`-\operatorname{div}(a' \nabla w) = g` on all of $`H`
+  with $`g \in L^2(H)`
+  ({name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`), because
+  $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega \cap W`. Near
+  $`\operatorname{closure}(V)`, where $`\psi = 1`, the function $`\psi u` is $`u` and $`g` is the
+  forcing on $`\Omega \cap W`
+  ({forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`).
+* The global theorem on $`H` gives $`L^2` second derivatives of $`\psi u`, which agrees with $`u` on
+  $`\Omega \cap V`.
 
-The `H^{m+2}` statement localizes the global `H^{m+2}` theorem on the half-space
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`) in the same way,
-by induction on `m`, with two changes.
+The $`H^{m+2}` statement localizes the global $`H^{m+2}` theorem on the half-space
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`) in the same
+way, by induction on $`m`, with two changes.
 
-* The field `a` is replaced, near `closure V`, by a field `a'` with entries of class `C^{m+1}` that
-  is uniformly elliptic on `H` and equal to `λ I` far away
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_contDiff_eqOn_inter`), so that its derivatives of order
-  at most `m + 1` are bounded, as the half-space theorem requires.
-* The forcing of the equation for `ψ u`,
-  `ψ F - ⟨∇u, a' ∇ψ⟩ - ⟨∇ψ, a' ∇u⟩ - u div(a' ∇ψ)`, must now lie in `W^{m+1,2}(H)` when
-  `F ∈ W^{m+1,2}(Ω)`. It is a combination of `F`, the first derivatives of `u` and `u` with
-  compactly supported multipliers of class `C^{m+1}` (that of `u` is `div(a' ∇ψ)`, which costs one
-  derivative of `a'`), so it lies in `W^{m+1,2}(Ω ∩ W)` because `u` is already `W^{m+2,2}` there
-  by the induction hypothesis, applied on `W`
-  (`TauCeti.PDE.exists_value_ae_eq_localizedForcing`). It vanishes off `tsupport ψ`, and
-  `tsupport ψ ∩ H ⊆ Ω ∩ W`, so its extension by zero lies in `W^{m+1,2}(H)`
-  (`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`).
+* The field $`a` is replaced, near $`\operatorname{closure}(V)`, by a field $`a'` with entries of
+  class $`C^{m+1}` that is uniformly elliptic on $`H` and equal to $`\lambda I` far away
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiff_eqOn_inter`), so that its derivatives of
+  order at most $`m + 1` are bounded, as the half-space theorem requires.
+* The forcing of the equation for $`\psi u`,
+  $`\psi F - \langle \nabla u, a' \nabla\psi \rangle - \langle \nabla\psi, a' \nabla u \rangle - u \operatorname{div}(a' \nabla\psi)`,
+  must now lie in $`W^{m+1,2}(H)` when $`F \in W^{m+1,2}(\Omega)`. It is a combination of $`F`, the
+  first derivatives of $`u` and $`u` with compactly supported multipliers of class $`C^{m+1}` (that
+  of $`u` is $`\operatorname{div}(a' \nabla\psi)`, which costs one derivative of $`a'`), so it lies
+  in $`W^{m+1,2}(\Omega \cap W)` because $`u` is already $`W^{m+2,2}` there by the induction
+  hypothesis, applied on $`W` ({name}`TauCeti.PDE.exists_value_ae_eq_localizedForcing`). It vanishes
+  off $`\operatorname{tsupport}(\psi)`, and
+  $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega \cap W`, so its extension by zero lies in
+  $`W^{m+1,2}(H)`
+  ({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Extension")}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`: near a compact set, a
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq`: near a compact set, a
   solution vanishing on a flat part of the boundary agrees with a solution of a Dirichlet problem
   on the whole flat domain.
-* `TauCeti.PDE.norm_coe_le_of_value_ae_eq_indicator`: a function in `H¹₀(H)` whose value is
-  `ψ u` extended by zero has norm at most `2 N ‖u‖` when `|ψ|, ‖∇ψ‖ ≤ N`.
-* `TauCeti.PDE.value_restrictL_eq_value_restrictL_of_eqOn_one`: conversely, a Sobolev function on
-  the whole flat domain whose value is `ψ u` extended by zero restricts to `u` where `ψ = 1`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`: local `H²`
-  regularity near a part of the boundary along which `Ω` agrees with a domain invariant under
+* {forward}`TauCeti.PDE.norm_coe_le_of_value_ae_eq_indicator`: a function in $`H^1_0(H)` whose value
+  is $`\psi u` extended by zero has norm at most $`2 N \|u\|` when $`|\psi|, \|\nabla\psi\| \le N`.
+* {forward}`TauCeti.PDE.value_restrictL_eq_value_restrictL_of_eqOn_one`: conversely, a Sobolev
+  function on the whole flat domain whose value is $`\psi u` extended by zero restricts to $`u`
+  where $`\psi = 1`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`: local $`H^2`
+  regularity near a part of the boundary along which $`\Omega` agrees with a domain invariant under
   the translations parallel to a hyperplane.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace`: the case of a
-  half-space.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo` and
-  `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_halfSpace`:
-  local `H^{m+2}` regularity near such a boundary portion for coefficients of class `C^{m+1}` up
-  to it and forcing in `W^{m,2}`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace`: the case
+  of a half-space.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_halfSpace`:
+  local $`H^{m+2}` regularity near such a boundary portion for coefficients of class $`C^{m+1}` up
+  to it and forcing in $`W^{m,2}`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorems 4 and 5 (boundary `H²`
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorems 4 and 5 (boundary $`H^2`
   and higher regularity, flat boundary case).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.12.
 -/
 
@@ -123,19 +138,22 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
 
 omit [DecidableEq ι] in
-/-- **Localizing a solution near a flat part of the boundary.** Let `Ω` and `U` be open with
-`Ω ∩ U = H ∩ U`, let `W ⊆ U` be open and let `S ⊆ W` be compact. Let `a` be a coefficient field on
-the whole space with `‖a(x)‖ ≤ M` and `x ↦ a(x)` Lipschitz, both measured in the operator norm of
-its bilinear forms. Let `u ∈ H¹(Ω)` vanish on `∂Ω ∩ U`, in the sense that `ψ u ∈ H¹₀(Ω)` for every
-smooth `ψ` compactly supported in `U`, and let its restriction to `Ω ∩ W` be a weak solution of
-`-div(a ∇u) = f` in `Ω ∩ W` with `f ∈ L²(Ω ∩ W)`. Then near `S`, `u` agrees, in value and in
-gradient, with a weak solution `w ∈ H¹₀(H)` of an equation `-div(a ∇w) = g` on `H`, with
-`g ∈ L²(H)` and `g = f` almost everywhere on `S ∩ H`.
+/-- *Localizing a solution near a flat part of the boundary.* Let $`\Omega` and {lean}`U` be open
+with $`\Omega \cap U = H \cap U`, let $`W \subseteq U` be open and let $`S \subseteq W` be compact.
+Let {lean}`a` be a coefficient field on the whole space with $`\|a(x)\| \le M` and $`x \mapsto a(x)`
+Lipschitz, both measured in the operator norm of its bilinear forms. Let $`u \in H^1(\Omega)` vanish
+on $`\partial\Omega \cap U`, in the sense that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi`
+compactly supported in {lean}`U`, and let its restriction to $`\Omega \cap W` be a weak solution of
+$`-\operatorname{div}(a \nabla u) = f` in $`\Omega \cap W` with $`f \in L^2(\Omega \cap W)`. Then
+near {lean}`S`, {lean}`u` agrees, in value and in gradient, with a weak solution $`w \in H^1_0(H)`
+of an equation $`-\operatorname{div}(a \nabla w) = g` on {lean}`H`, with $`g \in L^2(H)` and
+$`g = f` almost everywhere on $`S \cap H`.
 
-One may take for `w` the product of `u` with a smooth cutoff equal to one near `S` and supported
-in `W`, extended by zero
-(`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`). This is the
-boundary counterpart of `TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact`. -/
+One may take for $`w` the product of {lean}`u` with a smooth cutoff equal to one near {lean}`S` and
+supported in {lean}`W`, extended by zero
+({name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`). This is the
+boundary counterpart of
+{name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact`. -/
 theorem exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq {M : ℝ}
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x))
@@ -190,17 +208,20 @@ theorem exists_isWeakSolutionDirichlet_ae_eq_on_of_inter_eq {M : ℝ}
     rw [h1, indicator_of_mem (hHW ⟨hxH, hSW hxS⟩),
       localizedForcing_eq_of_eventuallyEq_one (hψS x hxS)]
 
-/-- **Local `H²` regularity near a flat part of the boundary.** Let `ν ≠ 0`, and let `H` be an
-open set mapped into itself by every translation orthogonal to `ν`, as a half-space
-`{x | c₀ < ⟪x, ν⟫}` is. Let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`. Let `a` be uniformly
-elliptic on `Ω ∩ U`, with `x ↦ a(x)` Lipschitz on `Ω ∩ U` in the operator norm of its bilinear
-forms, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Local $`H^2` regularity near a flat part of the boundary.* Let $`\nu \ne 0`, and let {lean}`H`
+be an open set mapped into itself by every translation orthogonal to {lean}`ν`, as a half-space
+$`\{x \mid c_0 < \langle x, \nu \rangle\}` is. Let $`\Omega` and {lean}`U` be open with
+$`\Omega \cap U = H \cap U`. Let {lean}`a` be uniformly elliptic on $`\Omega \cap U`, with
+$`x \mapsto a(x)` Lipschitz on $`\Omega \cap U` in the operator norm of its bilinear forms, let
+$`b, c \in L^\infty(\Omega)`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `U`: `u` vanishes on
-`∂Ω ∩ U`. Then on every open `V` whose closure is compact and contained in `U`, the restriction
-of `u` to `Ω ∩ V` is the first-order part of an element of `W^{2,2}(Ω ∩ V)`. -/
+such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`:
+{lean}`u` vanishes on $`\partial\Omega \cap U`. Then on every open {lean}`V` whose closure is
+compact and contained in {lean}`U`, the restriction of {lean}`u` to $`\Omega \cap V` is the
+first-order part of an element of $`W^{2,2}(\Omega \cap V)`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo (hν : ν ≠ 0)
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
     (hΩU : (Omega : Set (EuclideanSpace ℝ ι)) ∩ U = (H : Set (EuclideanSpace ℝ ι)) ∩ U)
@@ -250,15 +271,19 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo (hν : ν �
         ha'.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo hν hH hK'.lipschitzOnWith hw _ _
       exact ⟨G, hG⟩
 
-/-- **Local `H²` regularity near the boundary of a half-space.** Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, so that `∂Ω ∩ U` is a piece of the
-hyperplane `∂H`. Let `a` be uniformly elliptic on `Ω ∩ U`, with `x ↦ a(x)` Lipschitz on `Ω ∩ U`
-in the operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`, such that `ψ u ∈ H¹₀(Ω)`
-for every smooth `ψ` compactly supported in `U`. Then on every open `V` whose closure is compact
-and contained in `U`, the restriction of `u` to `Ω ∩ V` is the first-order part of an element of
-`W^{2,2}(Ω ∩ V)`. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`. -/
+/-- *Local $`H^2` regularity near the boundary of a half-space.* Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`\Omega` and {lean}`U` be
+open with $`\Omega \cap U = H \cap U`, so that $`\partial\Omega \cap U` is a piece of the hyperplane
+$`\partial H`. Let {lean}`a` be uniformly elliptic on $`\Omega \cap U`, with $`x \mapsto a(x)`
+Lipschitz on $`\Omega \cap U` in the operator norm of its bilinear forms, let
+$`b, c \in L^\infty(\Omega)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`, such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly
+supported in {lean}`U`. Then on every open {lean}`V` whose closure is compact and contained in
+{lean}`U`, the restriction of {lean}`u` to $`\Omega \cap V` is the first-order part of an element of
+$`W^{2,2}(\Omega \cap V)`. This is the half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`.
+-/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hΩU : (Omega : Set (EuclideanSpace ℝ ι)) ∩ U = (H : Set (EuclideanSpace ℝ ι)) ∩ U)
@@ -280,9 +305,10 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace (hν : �
     (fun _ hτ => TauCeti.mapsTo_add_smul_of_halfSpace hH hτ) hΩU hK hb hc hu hu0 hV hVU
 
 omit [DecidableEq ι] in
-/-- **The norm of a cutoff extended by zero.** If `Ω ≤ H` and `w ∈ H¹₀(H)` agrees almost
-everywhere on `H` with `ψ u` extended by zero, where `u ∈ H¹(Ω)`, `ψ u ∈ H¹₀(Ω)` and
-`|ψ|, ‖∇ψ‖ ≤ N` on `Ω`, then `‖w‖ ≤ 2 N ‖u‖`. -/
+/-- *The norm of a cutoff extended by zero.* If $`\Omega \le H` and $`w \in H^1_0(H)` agrees almost
+everywhere on {lean}`H` with $`\psi u` extended by zero, where $`u \in H^1(\Omega)`,
+$`\psi u \in H^1_0(\Omega)` and $`|\psi|, \|\nabla\psi\| \le N` on $`\Omega`, then
+$`\|w\| \le 2 N \|u\|`. -/
 theorem norm_coe_le_of_value_ae_eq_indicator (hΩH : Omega ≤ H) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) {N : ℝ} (hN : 0 ≤ N) (hψN : ∀ x ∈ Omega, |ψ x| ≤ N)
     (hgradN : ∀ x ∈ Omega, ‖∇ ψ x‖ ≤ N) {u : W1p mu Omega 2}
@@ -298,15 +324,15 @@ theorem norm_coe_le_of_value_ae_eq_indicator (hΩH : Omega ≤ H) {ψ : Euclidea
   rw [Submodule.norm_coe, hweq, W1p0.norm_extendByZeroL]
   exact W1p.norm_contDiffSMul_le hψ hN _ _ _
 
-/-! ### `H^{m+2}` regularity near a flat part of the boundary -/
+/-! ### $`H^{m+2}` regularity near a flat part of the boundary -/
 
 section HigherOrder
 
-/-- **The localized solution is `W^{m+2,2}` on the whole flat domain.** Under the hypotheses of
-`exists_isWeakSolutionDirichlet_value_ae_eq_indicator`, for a field uniformly elliptic on `H`
-whose entries have derivatives of order at most `m + 1` bounded, the function `ψ u`, extended by
-zero, is the value of an element of `W^{m+2,2}(H)`, by the half-space theorem
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`. -/
+/-- *The localized solution is $`W^{m+2,2}` on the whole flat domain.* Under the hypotheses of
+{name}`exists_isWeakSolutionDirichlet_value_ae_eq_indicator`, for a field uniformly elliptic on
+{lean}`H` whose entries have derivatives of order at most $`m + 1` bounded, the function $`\psi u`,
+extended by zero, is the value of an element of $`W^{m+2,2}(H)`, by the half-space theorem
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_mapsTo_of_contDiffOn`. -/
 private theorem exists_wkp_value_ae_eq_indicator_of_bddDerivOn (hν : ν ≠ 0)
     (hHc : Convex ℝ (H : Set (EuclideanSpace ℝ ι)))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -337,9 +363,10 @@ private theorem exists_wkp_value_ae_eq_indicator_of_bddDerivOn (hν : ν ≠ 0)
   exact ⟨W, by filter_upwards [hwv] with x hx; rw [hW, hx]⟩
 
 omit [DecidableEq ι] in
-/-- **Back from the whole flat domain.** Let `Ω₁ ⊆ Ω ∩ H` and let `w ∈ W^{k,2}(H)` agree almost
-everywhere with `ψ u` on `Ω₁` and with `0` off `Ω₁`. If `Ω ∩ V ⊆ Ω₁` and `ψ = 1` on `V`, then the
-restriction of `w` to `Ω ∩ V` has the value of the restriction of `u`. -/
+/-- *Back from the whole flat domain.* Let $`\Omega_1 \subseteq \Omega \cap H` and let
+$`w \in W^{k,2}(H)` agree almost everywhere with $`\psi u` on {lean}`Ω₁` and with $`0` off
+{lean}`Ω₁`. If $`\Omega \cap V \subseteq \Omega_1` and $`\psi = 1` on {lean}`V`, then the
+restriction of {lean}`w` to $`\Omega \cap V` has the value of the restriction of {lean}`u`. -/
 theorem value_restrictL_eq_value_restrictL_of_eqOn_one {Ω₁ : Opens (EuclideanSpace ℝ ι)}
     (hΩ₁ : Ω₁ ≤ Omega) (hΩ₁H : Ω₁ ≤ H) (hVΩ₁ : Omega ⊓ V ≤ Ω₁) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψV : ∀ x ∈ V, ψ x = 1) {u : W1p mu Omega 2} {k : ℕ} {w : Wkp mu H 2 k}
@@ -357,17 +384,17 @@ theorem value_restrictL_eq_value_restrictL_of_eqOn_one {Ω₁ : Opens (Euclidean
     ae_restrict_mem (Omega ⊓ V).isOpen.measurableSet] with x h1 h2 h3 h4 hx
   rw [h1, h2, indicator_of_mem (hVΩ₁ hx), hψV x hx.2, one_mul, h3, h4]
 
-/-- **Local `H^{m+2}` regularity near a flat part of the boundary, for a `C^{m+1}` field on the
-whole space.** The case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo` in which
-the coefficient field is defined on the whole space, uniformly elliptic on `H`, with entries whose
-derivatives of order at most `m + 1` are bounded, and bounded Lipschitz bilinear forms.
+/-- *Local $`H^{m+2}` regularity near a flat part of the boundary, for a $`C^{m+1}` field on the
+whole space.* The case of
+{forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo` in which the
+coefficient field is defined on the whole space, uniformly elliptic on {lean}`H`, with entries whose
+derivatives of order at most $`m + 1` are bounded, and bounded Lipschitz bilinear forms.
 
-The proof is by induction on `m`. The case `m = 0` is local `H²` regularity
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`). For the step, the
-induction hypothesis on a neighbourhood `W` of `closure V` puts `u` in `W^{m+2,2}(Ω ∩ W)`, so the
-equation of a cutoff `ψ u` has its forcing in `W^{m+1,2}`, and the half-space theorem applies to
-it. -/
+The proof is by induction on {lean}`m`. The case $`m = 0` is local $`H^2` regularity
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_mapsTo`). For the step,
+the induction hypothesis on a neighbourhood $`W` of $`\operatorname{closure}(V)` puts {lean}`u` in
+$`W^{m+2,2}(\Omega \cap W)`, so the equation of a cutoff $`\psi u` has its forcing in $`W^{m+1,2}`,
+and the half-space theorem applies to it. -/
 private theorem exists_value_eq_value_restrictL_of_bddDerivOn (hν : ν ≠ 0)
     (hHc : Convex ℝ (H : Set (EuclideanSpace ℝ ι)))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -428,17 +455,20 @@ private theorem exists_value_eq_value_restrictL_of_bddDerivOn (hν : ν ≠ 0)
       (fun x hx => ⟨hx.1, subset_closure.trans hVW hx.2⟩)
       (fun x hx => interior_subset (hψ1 (subset_closure hx))) (hU2 ▸ hW3)⟩
 
-/-- **Local `H^{m+2}` regularity near a flat part of the boundary.** Let `ν ≠ 0`, and let `H` be a
-convex open set mapped into itself by every translation orthogonal to `ν`, as a half-space
-`{x | c₀ < ⟪x, ν⟫}` is. Let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`. Let `m ≥ 0`, and let `a`
-be uniformly elliptic on `Ω ∩ U`, with entries of class `C^{m+1}` on `U`, up to the flat boundary
-portion `∂Ω ∩ U`. Let `F ∈ W^{m,2}(Ω)` and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Local $`H^{m+2}` regularity near a flat part of the boundary.* Let $`\nu \ne 0`, and let
+{lean}`H` be a convex open set mapped into itself by every translation orthogonal to {lean}`ν`, as a
+half-space $`\{x \mid c_0 < \langle x, \nu \rangle\}` is. Let $`\Omega` and {lean}`U` be open with
+$`\Omega \cap U = H \cap U`. Let $`m \ge 0`, and let {lean}`a` be uniformly elliptic on
+$`\Omega \cap U`, with entries of class $`C^{m+1}` on {lean}`U`, up to the flat boundary portion
+$`\partial\Omega \cap U`. Let $`F \in W^{m,2}(\Omega)` and let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega`
 
-such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `U`: `u` vanishes on
-`∂Ω ∩ U`. Then on every open `V` whose closure is compact and contained in `U`, the restriction
-of `u` to `Ω ∩ V` is the value of an element of `W^{m+2,2}(Ω ∩ V)`. -/
+such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`:
+{lean}`u` vanishes on $`\partial\Omega \cap U`. Then on every open {lean}`V` whose closure is
+compact and contained in {lean}`U`, the restriction of {lean}`u` to $`\Omega \cap V` is the value of
+an element of $`W^{m+2,2}(\Omega \cap V)`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo (hν : ν ≠ 0)
     (hHc : Convex ℝ (H : Set (EuclideanSpace ℝ ι)))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -492,14 +522,16 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo (hν : ν 
     W1p.value_restrictL_ae (inf_le_left : Omega ⊓ V ≤ Omega) u] with x h1 h2 h3 h4
   rw [h1, hW, h2, h3, h4]
 
-/-- **Local `H^{m+2}` regularity near the boundary of a half-space.** Let `H = {x | c₀ < ⟪x, ν⟫}`
-with `ν ≠ 0`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, so that `∂Ω ∩ U` is a piece of
-the hyperplane `∂H`. Let `m ≥ 0`, let `a` be uniformly elliptic on `Ω ∩ U`, with entries of class
-`C^{m+1}` on `U`, let `F ∈ W^{m,2}(Ω)` and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω` such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in
-`U`. Then on every open `V` whose closure is compact and contained in `U`, the restriction of `u`
-to `Ω ∩ V` is the value of an element of `W^{m+2,2}(Ω ∩ V)`. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`. -/
+/-- *Local $`H^{m+2}` regularity near the boundary of a half-space.* Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`\Omega` and {lean}`U` be
+open with $`\Omega \cap U = H \cap U`, so that $`\partial\Omega \cap U` is a piece of the hyperplane
+$`\partial H`. Let $`m \ge 0`, let {lean}`a` be uniformly elliptic on $`\Omega \cap U`, with entries
+of class $`C^{m+1}` on {lean}`U`, let $`F \in W^{m,2}(\Omega)` and let $`u \in H^1(\Omega)` be a
+weak solution of $`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega` such that
+$`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`. Then on every
+open {lean}`V` whose closure is compact and contained in {lean}`U`, the restriction of {lean}`u` to
+$`\Omega \cap V` is the value of an element of $`W^{m+2,2}(\Omega \cap V)`. This is the half-space
+case of {name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_halfSpace
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hΩU : (Omega : Set (EuclideanSpace ℝ ι)) ∩ U = (H : Set (EuclideanSpace ℝ ι)) ∩ U)

@@ -19,87 +19,96 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of the Hessian of strong solutions with Hölder coefficients
 
-Let `u ∈ W^{2,2}(Ω)`, `Ω ⊆ ℝ^{n+1}` open, be a strong solution of the non-divergence-form equation
+Let $`u \in W^{2,2}(\Omega)`, $`\Omega \subseteq \mathbb{R}^{n+1}` open, be a strong solution of the
+non-divergence-form equation
 
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` almost everywhere,
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` almost everywhere,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. Nothing is assumed of `u`
-beyond `W^{2,2}`: it need not be `C²`. This file proves the interior Schauder estimate for such
-solutions, and with it the Hölder continuity of a representative of `D²u`. Let the open
-`R`-thickening `S_R` of a set `S` lie in `Ω`, let `a` be uniformly elliptic with constants `λ`,
-`Λ` at the points of `S`, let `a` and `f` be `α`-Hölder on `S_R` with constants `K_a` and `K_f`,
-the oscillation of `a` measured in the operator norm of the attached bilinear forms
-`TauCeti.PDE.matrixBilinearForm`, and let the equation hold almost everywhere on `S_R`. Then for
-every `0 < β < 1` with `β ≤ α` the precise representative of `D²u` is `β`-Hölder on `S`, with
-constant
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`.
+Nothing is assumed of $`u` beyond $`W^{2,2}`: it need not be $`C^2`. This file proves the interior
+Schauder estimate for such solutions, and with it the Hölder continuity of a representative of
+$`D^2u`. Let the open $`R`-thickening $`S_R` of a set $`S` lie in $`\Omega`, let $`a` be uniformly
+elliptic with constants $`\lambda`, $`\Lambda` at the points of $`S`, let $`a` and $`f` be
+$`\alpha`-Hölder on $`S_R` with constants $`K_a` and $`K_f`, the oscillation of $`a` measured in the
+operator norm of the attached bilinear forms {name}`TauCeti.PDE.matrixBilinearForm`, and let the
+equation hold almost everywhere on $`S_R`. Then for every $`0 < \beta < 1` with $`\beta \le \alpha`
+the precise representative of $`D^2u` is $`\beta`-Hölder on $`S`, with constant
 
-`C (K_f R^{α-β} + R^{-(n+1)/2-β} ‖D²u‖_{L²(Ω)})`
+$`C (K_f R^{\alpha-\beta} + R^{-(n+1)/2-\beta} \|D^2u\|_{L^2(\Omega)})`
 
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`),
-where `C` depends only on `n`, `α`, `β`, `λ`, `Λ` and a bound `M ≥ R^α K_a`. The coefficients need
-not be symmetric. Since the precise representative agrees with `D²u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`), the weak Hessian has a
-representative which is `β`-Hölder on `S`; for `α < 1` the exponent `β = α` is allowed.
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`),
+where $`C` depends only on $`n`, $`\alpha`, $`\beta`, $`\lambda`, $`\Lambda` and a bound
+$`M \ge R^{\alpha} K_a`. The coefficients need not be symmetric. Since the precise representative
+agrees with $`D^2u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`), the weak Hessian has a
+representative which is $`\beta`-Hölder on $`S`; for $`\alpha < 1` the exponent $`\beta = \alpha` is
+allowed.
 
-Dividing `a` and `f` by `λ` leaves the strong solutions unchanged and normalizes the ellipticity
-constants to `1` and `Λ / λ`. So the estimate also holds with a constant depending only on `n`,
-`α`, `β`, a bound for the ratio `Λ / λ` and a bound `M ≥ R^α K_a / λ`, with `K_f / λ` in place of
-`K_f`
-(`PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq_of_le_mul`).
+Dividing $`a` and $`f` by $`\lambda` leaves the strong solutions unchanged and normalizes the
+ellipticity constants to $`1` and $`\Lambda / \lambda`. So the estimate also holds with a constant
+depending only on $`n`, $`\alpha`, $`\beta`, a bound for the ratio $`\Lambda / \lambda` and a bound
+$`M \ge R^{\alpha} K_a / \lambda`, with $`K_f / \lambda` in place of $`K_f`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq_of_le_mul)}`PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq_of_le_mul`).
 
 The interior Schauder estimate
-`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`
-bounds the Hölder constant of `D²u` for functions already known to be `C²` with locally Hölder
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.HolderCoefficient")}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`
+bounds the Hölder constant of $`D^2u` for functions already known to be $`C^2` with locally Hölder
 Hessian. The estimate here makes no such assumption, so it also applies to the strong solutions
-produced by the `L²` and `Lᵖ` theories. For instance, a weak solution of a divergence-form equation
-with `C^{1,α}` coefficients lies in `H²_loc`, and once its gradient is known to be Hölder it solves
-the equation rewritten in non-divergence form, with Hölder data.
+produced by the $`L^2` and $`L^p` theories. For instance, a weak solution of a divergence-form
+equation with $`C^{1,\alpha}` coefficients lies in $`H^2_{\mathrm{loc}}`, and once its gradient is
+known to be Hölder it solves the equation rewritten in non-divergence form, with Hölder data.
 
 ## The argument
 
 The proof is Campanato's, as for divergence-form equations
-(`PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`),
-applied to the columns of the Hessian. Fix a centre `z ∈ S` and freeze the coefficients at
-`A = a(z)`. The weak derivative `Dₖ = ∂ₖu ∈ H¹(Ω)` has the column `D²u eₖ` as its gradient and
-solves the divergence-form equation `-div(A ∇Dₖ) = -div(g eₖ)` with
-`g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f + ∑ᵢⱼ (A - a)ᵢⱼ ∂ᵢ∂ⱼu`
-(`TauCeti.PDE.exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq`). On
-`B_r = ball z r`, the comparison with the frozen problem for `L²` data
-(`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_add_of_forall_energyFormH1_eq` and
-`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`,
-with the constant `f(z) eₖ` subtracted from the datum) bounds the decay of `∇Dₖ` by
-`∫_{B_r} (g - f(z))²`, which is at most `2 r^{2α} (K_f² |B_r| + (n + 1)² K_a² ∫_{B_r} ‖D²u‖²)`.
-Summing over `k`, the quantities `Φ(t) = ∑ₖ ∫_{B_t} ‖∇Dₖ‖²` and
-`ψ(t) = ∑ₖ ∫_{B_t} ‖∇Dₖ - (∇Dₖ)_{B_t}‖²` satisfy, for `0 < ρ ≤ r`,
+({name (scope := "TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`),
+applied to the columns of the Hessian. Fix a centre $`z \in S` and freeze the coefficients at
+$`A = a(z)`. The weak derivative $`D_k = \partial_k u \in H^1(\Omega)` has the column $`D^2u e_k` as
+its gradient and solves the divergence-form equation
+$`-\operatorname{div}(A \nabla D_k) = -\operatorname{div}(g(e_k))` with
+$`g = \sum_{i,j} A_{ij} \partial_i \partial_j u = f + \sum_{i,j} (A - a)_{ij} \partial_i \partial_j u`
+({name}`TauCeti.PDE.exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq`). On
+$`B_r = \operatorname{ball}(z, r)`, the comparison with the frozen problem for $`L^2` data
+({name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_add_of_forall_energyFormH1_eq` and
+{name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`,
+with the constant $`f(z) e_k` subtracted from the datum) bounds the decay of $`\nabla D_k` by
+$`\int_{B_r} (g - f(z))^2`, which is at most
+$`2 r^{2\alpha} (K_f^2 |B_r| + (n + 1)^2 K_a^2 \int_{B_r} \|D^2u\|^2)`. Summing over $`k`, the
+quantities $`\Phi(t) = \sum_k \int_{B_t} \|\nabla D_k\|^2` and
+$`\psi(t) = \sum_k \int_{B_t} \|\nabla D_k - (\nabla D_k)_{B_t}\|^2` satisfy, for $`0 < \rho \le r`,
 
-`Φ(ρ) ≤ A (ρ / r)^{n+1} Φ(r) + A (r^{2α} (K_a / λ)² Φ(r) + r^{2α} K_f² r^{n+1})`,
-`ψ(ρ) ≤ A (ρ / r)^{n+3} ψ(r) + A (r^{2α} (K_a / λ)² Φ(r) + r^{2α} K_f² r^{n+1})`,
+$`\Phi(\rho) \le A (\rho / r)^{n+1} \Phi(r) + A (r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + r^{2\alpha} K_f^2 r^{n+1})`,
+$`\psi(\rho) \le A (\rho / r)^{n+3} \psi(r) + A (r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + r^{2\alpha} K_f^2 r^{n+1})`,
 
-which are the inequalities of the divergence-form case. Summing over the columns, rather than
-using the operator norm of `D²u`, keeps `ψ` nondecreasing in the radius. The two steps of
-Campanato's perturbation argument (`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add`
-and `TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`) and
+which are the inequalities of the divergence-form case. Summing over the columns, rather than using
+the operator norm of $`D^2u`, keeps $`\psi` nondecreasing in the radius. The two steps of
+Campanato's perturbation argument
+({name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add` and
+{name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`) and
 the bounded-averages step
-(`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`, column by column)
-give `ψ(t) ≲ (t / R)^{n+1+2β}`. The mean oscillation and the averages of `D²u` on closed balls are
-controlled by those of its columns
-(`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`), and Campanato's theorem
-(`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`) gives the
-Hölder estimate.
+({name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`, column by
+column) give $`\psi(t) \lesssim (t / R)^{n+1+2\beta}`. The mean oscillation and the averages of
+$`D^2u` on closed balls are controlled by those of its columns
+({name}`ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`), and Campanato's theorem
+({name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`) gives
+the Hölder estimate.
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates by freezing the
   coefficients).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 9.19 (regularity of strong solutions; its case `k = 0` with Hölder data).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 9.19 (regularity of strong solutions; its case $`k = 0` with Hölder data).
 -/
 
 public section
@@ -117,14 +126,15 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 section Columns
 
-/-- `∑ₖ ∫_{B(z, t)} ‖∇Dₖ‖²`. For `Dₖ = ∂ₖu` this is the `L²` mass of the weak Hessian of `u` on
-the ball, summed over its columns. -/
+/-- $`\sum_k \int_{B(z, t)} \|\nabla D_k\|^2`. For $`D_k = \partial_k u` this is the $`L^2` mass of
+the weak Hessian of $`u` on the ball, summed over its columns. -/
 private def columnMass (D : Fin (n + 1) → W1p volume Omega 2)
     (z : EuclideanSpace ℝ (Fin (n + 1))) (t : ℝ) : ℝ :=
   ∑ k, ∫ x in ball z t, ‖W1p.gradient (D k) x‖ ^ 2
 
-/-- `∑ₖ ∫_{B(z, t)} ‖∇Dₖ - (∇Dₖ)_{B(z, t)}‖²`. For `Dₖ = ∂ₖu` this is the square mean
-oscillation of the weak Hessian of `u` on the ball, summed over its columns. -/
+/-- $`\sum_k \int_{B(z, t)} \|\nabla D_k - (\nabla D_k)_{B(z, t)}\|^2`. For $`D_k = \partial_k u`
+this is the square mean oscillation of the weak Hessian of $`u` on the ball, summed over its
+columns. -/
 private def columnOsc (D : Fin (n + 1) → W1p volume Omega 2)
     (z : EuclideanSpace ℝ (Fin (n + 1))) (t : ℝ) : ℝ :=
   ∑ k, ∫ x in ball z t, ‖W1p.gradient (D k) x - ⨍ y in ball z t, W1p.gradient (D k) y‖ ^ 2
@@ -153,7 +163,7 @@ private theorem columnOsc_le_columnMass {t : ℝ} (hball : ball z t ⊆ Omega) :
     columnOsc D z t ≤ columnMass D z t :=
   Finset.sum_le_sum fun k _ => W1p.setIntegral_norm_gradient_sub_setAverage_sq_le (D k) hball
 
-/-- The `L²` mass of one column is at most the sum over all columns. -/
+/-- The $`L^2` mass of one column is at most the sum over all columns. -/
 private theorem setIntegral_norm_gradient_sq_le_columnMass (k : Fin (n + 1)) (t : ℝ) :
     ∫ x in ball z t, ‖W1p.gradient (D k) x‖ ^ 2 ≤ columnMass D z t :=
   Finset.single_le_sum (f := fun k => ∫ x in ball z t, ‖W1p.gradient (D k) x‖ ^ 2)
@@ -172,7 +182,7 @@ private theorem setIntegral_norm_gradient_sub_setAverage_sq_le_columnOsc (k : Fi
 
 variable {u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2}
 
-/-- The `L²` mass of the Hessian on a ball, in the operator norm, is at most the sum of those of
+/-- The $`L^2` mass of the Hessian on a ball, in the operator norm, is at most the sum of those of
 its columns. -/
 private theorem setIntegral_norm_iteratedGradient_sq_le_columnMass
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
@@ -192,8 +202,8 @@ private theorem setIntegral_norm_iteratedGradient_sq_le_columnMass
       (Wkp.iteratedGradient 1 u x).opNorm_sq_le_sum_norm_apply_sq_orthonormalBasis
         (EuclideanSpace.basisFun (Fin (n + 1)) ℝ)
 
-/-- On a ball inside `Ω`, the `L²` mass of one column is at most the squared `L²(Ω)` norm of the
-Hessian. -/
+/-- On a ball inside $`\Omega`, the $`L^2` mass of one column is at most the squared $`L^2(\Omega)`
+norm of the Hessian. -/
 private theorem setIntegral_norm_gradient_sq_le_norm_sq
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -209,8 +219,8 @@ private theorem setIntegral_norm_gradient_sq_le_norm_sq
   rw [hx]
   exact pow_le_pow_left₀ (norm_nonneg _) ((ContinuousLinearMap.le_opNorm _ _).trans (by simp)) 2
 
-/-- On a ball inside `Ω`, the sum of the `L²` masses of the columns is at most `n + 1` times the
-squared `L²(Ω)` norm of the Hessian. -/
+/-- On a ball inside $`\Omega`, the sum of the $`L^2` masses of the columns is at most $`n + 1`
+times the squared $`L^2(\Omega)` norm of the Hessian. -/
 private theorem columnMass_le_mul_norm_sq
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -225,9 +235,11 @@ end Columns
 
 section Comparison
 
-/-- Freezing the coefficients at one point: at a point `x` of a ball `B_r` about `x₀` on which `a`
-and `f` are `α`-Hölder with constants `K_a` and `K_f`, if `∑ᵢⱼ aᵢⱼ(x) ⟪H eᵢ, eⱼ⟫ = f(x)`, then
-`(∑ᵢⱼ aᵢⱼ(x₀) ⟪H eᵢ, eⱼ⟫ - f(x₀))² ≤ 2 r^{2α} (K_f² + (n + 1)² K_a² ‖H‖²)`. -/
+/-- Freezing the coefficients at one point: at a point {lean}`x` of a ball $`B_r` about {lean}`x₀`
+on which {lean}`a` and {lean}`f` are {lean}`α`-Hölder with constants $`K_a` and $`K_f`, if
+$`\sum_{i,j} a_{ij}(x) \langle H e_i, e_j \rangle = f(x)`, then
+$`(\sum_{i,j} a_{ij}(x_0) \langle H e_i, e_j \rangle - f(x_0))^2 \le 2 r^{2\alpha} (K_f^2 + (n + 1)^2 K_a^2 \|H\|^2)`.
+-/
 private theorem sq_contraction_sub_le
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {x₀ x : EuclideanSpace ℝ (Fin (n + 1))} {r : ℝ}
@@ -263,10 +275,13 @@ private theorem sq_contraction_sub_le
         gcongr
     _ = _ := by ring
 
-/-- Freezing the coefficients of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` at the centre of a ball `B_r ⊆ Ω` on which
-`a` and `f` are `α`-Hölder, the frozen right-hand side `g = ∑ᵢⱼ aᵢⱼ(x₀) ∂ᵢ∂ⱼu` deviates from
-`f(x₀)` in square mean by `∫_{B_r} (g - f(x₀))² ≤ 2 r^{2α} (K_f² ω r^{n+1} + (n + 1)² K_a² Φ(r))`,
-where `ω` is the volume of the unit ball and `Φ(r) = ∑ₖ ∫_{B_r} ‖∇Dₖ‖²`. -/
+/-- Freezing the coefficients of $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` at the centre of a
+ball $`B_r \subseteq \Omega` on which {lean}`a` and {lean}`f` are {lean}`α`-Hölder, the frozen
+right-hand side $`g = \sum_{i,j} a_{ij}(x_0) \partial_i \partial_j u` deviates from $`f(x_0)` in
+square mean by
+$`\int_{B_r} (g - f(x_0))^2 \le 2 r^{2\alpha} (K_f^2 \omega r^{n+1} + (n + 1)^2 K_a^2 \Phi(r))`,
+where $`\omega` is the volume of the unit ball and $`\Phi(r) = \sum_k \int_{B_r} \|\nabla D_k\|^2`.
+-/
 private theorem setIntegral_sum_mul_inner_sub_sq_le
     {u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2}
     {D : Fin (n + 1) → W1p volume Omega 2}
@@ -320,8 +335,9 @@ private theorem setIntegral_sum_mul_inner_sub_sq_le
         exact setIntegral_norm_iteratedGradient_sq_le_columnMass hD hball
 
 /-- The constants of the column comparison combine into the form taken by the decay steps: if
-`Y ≤ 4 D q X + N ((4 D + 2) / λ²) E` and `E ≤ 2 s (K_f² ω t + N² K_a² Φ)`, then
-`Y ≤ A q X + A (s (K_a / λ)² Φ + s K_f² t)` with `A = 2 N (4 (D + D') + 2) (ω / λ² + N²)`. -/
+$`Y \le 4 D q X + N ((4 D + 2) / \lambda^2) E` and $`E \le 2 s (K_f^2 \omega t + N^2 K_a^2 \Phi)`,
+then $`Y \le A q X + A (s (K_a / \lambda)^2 \Phi + s K_f^2 t)` with
+$`A = 2 N (4 (D + D') + 2) (\omega / \lambda^2 + N^2)`. -/
 private theorem le_mul_mul_add_mul_of_le_of_le {Y X Φ q E D D' N lam ω s t Ka Kf : ℝ}
     (hD : 0 ≤ D) (hD' : 0 ≤ D') (hN : 1 ≤ N) (hlam : 0 < lam) (hω : 0 ≤ ω) (hs : 0 ≤ s)
     (ht : 0 ≤ t) (hΦ : 0 ≤ Φ) (hqX : 0 ≤ q * X)
@@ -362,10 +378,11 @@ private theorem le_mul_mul_add_mul_of_le_of_le {Y X Φ q E D D' N lam ω s t Ka 
       _ = _ := by ring
   linarith
 
-/-- **Comparison for one column.** Let `u ∈ W^{2,2}(Ω)` with weak first derivatives `Dₖ`, let `A`
-be a constant matrix, uniformly elliptic on `B_r ⊆ Ω` with constants `λ`, `Λ`, and let `c` be a
-constant. Then for `0 < ρ ≤ r` the gradient of `Dₖ` satisfies the decay estimates of the frozen
-problem, up to `E = ∫_{B_r} (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu - c)²`. -/
+/-- *Comparison for one column.* Let $`u \in W^{2,2}(\Omega)` with weak first derivatives $`D_k`,
+let {lean}`A` be a constant matrix, uniformly elliptic on $`B_r \subseteq \Omega` with constants
+$`\lambda`, $`\Lambda`, and let {lean}`c` be a constant. Then for $`0 < \rho \le r` the gradient of
+$`D_k` satisfies the decay estimates of the frozen problem, up to
+$`E = \int_{B_r} (\sum_{i,j} A_{ij} \partial_i \partial_j u - c)^2`. -/
 private theorem column_comparison {lam Lam : ℝ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {r ρ : ℝ}
     (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
@@ -413,20 +430,23 @@ private theorem column_comparison {lam Lam : ℝ} {A : Matrix (Fin (n + 1)) (Fin
   rw [hGE] at h1 h2
   exact ⟨h1, h2⟩
 
-/-- Summing a family of bounds `Fₖ ≤ c q Gₖ + P` over `k : Fin (n + 1)`. -/
+/-- Summing a family of bounds $`F_k \le c q G_k + P` over $`k` in {lean}`Fin (n + 1)`. -/
 private theorem sum_le_mul_mul_sum_add {F G : Fin (n + 1) → ℝ} {c q P : ℝ}
     (h : ∀ k, F k ≤ c * q * G k + P) : ∑ k, F k ≤ c * q * ∑ k, G k + ((n : ℝ) + 1) * P := by
   refine (Finset.sum_le_sum fun k _ => h k).trans_eq ?_
   simp [Finset.sum_add_distrib, ← Finset.mul_sum]
 
-/-- **Comparison with the frozen problem, summed over the columns.** There is `A`, depending only
-on `n`, `λ` and `Λ`, such that the following holds. Let `u ∈ W^{2,2}(Ω)` solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `ball z R ⊆ Ω`, let `Dₖ = ∂ₖu` be its weak first
-derivatives, let `a(z)` be uniformly elliptic with constants `λ`, `Λ`, and let `a` and `f` be
-`α`-Hölder on `ball z R` with constants `K_a` and `K_f`. Write `Φ(t) = ∑ₖ ∫_{B_t} ‖∇Dₖ‖²` and
-`ψ(t) = ∑ₖ ∫_{B_t} ‖∇Dₖ - (∇Dₖ)_{B_t}‖²`, and
-`e(r) = r^{2α} (K_a / λ)² Φ(r) + r^{2α} K_f² r^{n+1}`. Then for `0 < ρ ≤ r ≤ R`,
-`Φ(ρ) ≤ A (ρ / r)^{n+1} Φ(r) + A e(r)` and `ψ(ρ) ≤ A (ρ / r)^{n+3} ψ(r) + A e(r)`. -/
+/-- *Comparison with the frozen problem, summed over the columns.* There is $`A`, depending only on
+{lean}`n`, $`\lambda` and $`\Lambda`, such that the following holds. Let $`u \in W^{2,2}(\Omega)`
+solve $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on
+$`\operatorname{ball}(z, R) \subseteq \Omega`, let $`D_k = \partial_k u` be its weak first
+derivatives, let $`a(z)` be uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a`
+and $`f` be $`\alpha`-Hölder on $`\operatorname{ball}(z, R)` with constants $`K_a` and $`K_f`. Write
+$`\Phi(t) = \sum_k \int_{B_t} \|\nabla D_k\|^2` and
+$`\psi(t) = \sum_k \int_{B_t} \|\nabla D_k - (\nabla D_k)_{B_t}\|^2`, and
+$`e(r) = r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + r^{2\alpha} K_f^2 r^{n+1}`. Then for
+$`0 < \rho \le r \le R`, $`\Phi(\rho) \le A (\rho / r)^{n+1} \Phi(r) + A e(r)` and
+$`\psi(\rho) \le A (\rho / r)^{n+3} \psi(r) + A e(r)`. -/
 private theorem exists_comparison (n : ℕ) (lam Lam : ℝ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
       {u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2}
@@ -502,13 +522,14 @@ end Comparison
 
 section Iteration
 
-/-- **Morrey decay with the full exponent from Campanato decay, column by column.** Let `κ > 0`
-and `θ ∈ (0, 1]`. There is `C₃`, depending only on `n`, `κ`, `θ` and `C₂`, such that the
-following holds. If `ball z R ⊆ Ω`, `Φ(R) ≤ V` and `ψ(t) ≤ C₂ V (t / R)^{n+1+2κ}` for
-`0 < t ≤ θ R`, then `Φ(t) ≤ C₃ V (t / R)^{n+1}` for `0 < t ≤ θ R`, where `Φ` and `ψ` are the sums
-over the columns of the `L²` masses and of the square mean oscillations. By Campanato's estimate
+/-- *Morrey decay with the full exponent from Campanato decay, column by column.* Let $`\kappa > 0`
+and $`\theta \in (0, 1]`. There is $`C_3`, depending only on {lean}`n`, {lean}`κ`, {lean}`θ` and
+{lean}`C₂`, such that the following holds. If $`\operatorname{ball}(z, R) \subseteq \Omega`,
+$`\Phi(R) \le V` and $`\psi(t) \le C_2 V (t / R)^{n+1+2\kappa}` for $`0 < t \le \theta R`, then
+$`\Phi(t) \le C_3 V (t / R)^{n+1}` for $`0 < t \le \theta R`, where $`\Phi` and $`\psi` are the sums
+over the columns of the $`L^2` masses and of the square mean oscillations. By Campanato's estimate
 the averages of each column over the balls stay bounded
-(`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`). -/
+({name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`). -/
 private theorem exists_columnMass_le_pow {κ θ C₂ : ℝ} (hκ : 0 < κ) (hθ : 0 < θ) (hθ1 : θ ≤ 1)
     (hC₂ : 0 ≤ C₂) :
     ∃ C₃ : ℝ, 0 ≤ C₃ ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -537,14 +558,17 @@ private theorem exists_columnMass_le_pow {κ θ C₂ : ℝ} (hκ : 0 < κ) (hθ 
         Finset.sum_le_sum fun k _ => hk k
     _ = _ := by rw [Fin.sum_const, nsmul_eq_mul, Nat.cast_succ]; ring
 
-/-- **Decay of the mean oscillation of the Hessian at a centre.** Let `0 < γ < 1` with `γ ≤ α`.
-There are `θ ∈ (0, 1]` and `C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that the
-following holds. Let `u ∈ W^{2,2}(Ω)` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on
-`ball z R ⊆ Ω`, let `Dₖ = ∂ₖu` be its weak first derivatives, let `a(z)` be uniformly elliptic
-with constants `λ`, `Λ`, and let `a` and `f` be `α`-Hölder on `ball z R` with constants `K_a`,
-`K_f`, where `K_a R^α ≤ M`. If the data decay like `r^{2α} K_f² r^{n+1} ≤ V (r / R)^{n+1+2γ}` for
-`0 < r ≤ R` and `Φ(R) ≤ V`, then `ψ(ρ) ≤ C V (ρ / R)^{n+1+2γ}` for `0 < ρ ≤ θ R`, where `Φ` and
-`ψ` are the sums over the columns of the Hessian of the `L²` masses and of the square mean
+/-- *Decay of the mean oscillation of the Hessian at a centre.* Let $`0 < \gamma < 1` with
+$`\gamma \le \alpha`. There are $`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`,
+{lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`u \in W^{2,2}(\Omega)` solve $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on
+$`\operatorname{ball}(z, R) \subseteq \Omega`, let $`D_k = \partial_k u` be its weak first
+derivatives, let $`a(z)` be uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a`
+and $`f` be {lean}`α`-Hölder on $`\operatorname{ball}(z, R)` with constants $`K_a`, $`K_f`, where
+$`K_a R^{\alpha} \le M`. If the data decay like
+$`r^{2\alpha} K_f^2 r^{n+1} \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R` and $`\Phi(R) \le V`,
+then $`\psi(\rho) \le C V (\rho / R)^{n+1+2\gamma}` for $`0 < \rho \le \theta R`, where $`\Phi` and
+$`\psi` are the sums over the columns of the Hessian of the $`L^2` masses and of the square mean
 oscillations. -/
 private theorem exists_columnOsc_le_rpow {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α)
     (hγ1 : γ < 1) {lam Lam M : ℝ} :
@@ -633,8 +657,8 @@ section Holder
 variable {D : Fin (n + 1) → W1p volume Omega 2} {z : EuclideanSpace ℝ (Fin (n + 1))}
   {u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2}
 
-/-- On a ball inside `Ω`, the average of the weak Hessian applied to `eₖ` is the average of the
-column `∇Dₖ`. -/
+/-- On a ball inside $`\Omega`, the average of the weak Hessian applied to $`e_k` is the average of
+the column $`\nabla D_k`. -/
 private theorem setAverage_iteratedGradient_apply
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -651,8 +675,8 @@ private theorem setAverage_iteratedGradient_apply
     ae_restrict_of_ae_restrict_of_subset hball (hD k)
   exact average_congr h.symm
 
-/-- On a ball inside `Ω`, the mean oscillation of the weak Hessian over the closed ball, in the
-operator norm, is at most the sum of those of its columns. -/
+/-- On a ball inside $`\Omega`, the mean oscillation of the weak Hessian over the closed ball, in
+the operator norm, is at most the sum of those of its columns. -/
 private theorem setAverage_closedBall_norm_iteratedGradient_sub_le_sum
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -679,8 +703,8 @@ private theorem setAverage_closedBall_norm_iteratedGradient_sub_le_sum
   rw [EuclideanSpace.basisFun_apply, sub_apply, setAverage_iteratedGradient_apply hD hball k,
     hy k]
 
-/-- On a ball inside `Ω`, the norm of the average of the weak Hessian over the closed ball is at
-most the sum of those of the averages of its columns. -/
+/-- On a ball inside $`\Omega`, the norm of the average of the weak Hessian over the closed ball is
+at most the sum of those of the averages of its columns. -/
 private theorem norm_setAverage_closedBall_iteratedGradient_le_sum
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -693,10 +717,10 @@ private theorem norm_setAverage_closedBall_iteratedGradient_le_sum
     (EuclideanSpace.basisFun (Fin (n + 1)) ℝ)).trans_eq (Finset.sum_congr rfl fun k _ => ?_)
   rw [EuclideanSpace.basisFun_apply, setAverage_iteratedGradient_apply hD hball k]
 
-/-- If `ψ(t) ≤ C (R^{(n+1)/2+a} Q)² (t / R)^{n+1+2a}`, where `ψ(t)` sums the square mean
-oscillations of the columns on `B_t`, then the mean oscillation of the weak Hessian on
-`closedBall z t`, in the operator norm, is at most `(n + 1) √(C / ω) Q t^a`, where `ω` is the volume
-of the unit ball. -/
+/-- If $`\psi(t) \le C (R^{(n+1)/2+a} Q)^2 (t / R)^{n+1+2a}`, where $`\psi(t)` sums the square mean
+oscillations of the columns on $`B_t`, then the mean oscillation of the weak Hessian on
+{lean}`closedBall z t`, in the operator norm, is at most $`(n + 1) \sqrt{C / \omega} Q t^a`, where
+$`\omega` is the volume of the unit ball. -/
 private theorem setAverage_closedBall_norm_iteratedGradient_sub_le_mul_rpow
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -718,9 +742,10 @@ private theorem setAverage_closedBall_norm_iteratedGradient_sub_le_mul_rpow
             ((setIntegral_norm_gradient_sub_setAverage_sq_le_columnOsc k t).trans hψ)
     _ = _ := by rw [Fin.sum_const, nsmul_eq_mul, Nat.cast_succ]; ring
 
-/-- If `‖D²u‖_{L²(Ω)} ≤ R^{(n+1)/2+a} Q` and `ball z R ⊆ Ω`, then for `0 < θ ≤ 1` the norm of the
-average of the weak Hessian over `closedBall z (θ R)` is at most `(n + 1) R^a Q / √(ω θ^{n+1})`,
-where `ω` is the volume of the unit ball. -/
+/-- If $`\|D^2u\|_{L^2(\Omega)} \le R^{(n+1)/2+a} Q` and
+$`\operatorname{ball}(z, R) \subseteq \Omega`, then for $`0 < \theta \le 1` the norm of the average
+of the weak Hessian over $`\operatorname{closedBall}(z, \theta(R))` is at most
+$`(n + 1) R^a Q / \sqrt{\omega \theta^{n+1}}`, where $`\omega` is the volume of the unit ball. -/
 private theorem norm_setAverage_closedBall_iteratedGradient_le_mul_div
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -748,11 +773,12 @@ private theorem norm_setAverage_closedBall_iteratedGradient_le_mul_div
               (H := univ) hball hθR le_rfl hθR
     _ = _ := by simp
 
-/-- **Campanato's theorem for the Hessian.** Let `β > 0`, `0 < θ ≤ 1`, `R > 0` and
-`‖D²u‖_{L²(Ω)} ≤ R^{(n+1)/2+β} Q`. If `ball z R ⊆ Ω` and the sum `ψ` of the square mean
-oscillations of the columns satisfies `ψ(t) ≤ C₀ (n + 1) (R^{(n+1)/2+β} Q)² (t / R)^{n+1+2β}` for
-`0 < t ≤ θ R`, at every `z ∈ S`, then the precise representative of `D²u` is `β`-Hölder on `S`,
-with constant `C Q` for a `C` depending only on `n`, `β`, `θ` and `C₀`. -/
+/-- *Campanato's theorem for the Hessian.* Let $`\beta > 0`, $`0 < \theta \le 1`, $`R > 0` and
+$`\|D^2u\|_{L^2(\Omega)} \le R^{(n+1)/2+\beta} Q`. If $`\operatorname{ball}(z, R) \subseteq \Omega`
+and the sum $`\psi` of the square mean oscillations of the columns satisfies
+$`\psi(t) \le C_0 (n + 1) (R^{(n+1)/2+\beta} Q)^2 (t / R)^{n+1+2\beta}` for $`0 < t \le \theta R`,
+at every $`z \in S`, then the precise representative of $`D^2u` is {lean}`β`-Hölder on {lean}`S`,
+with constant $`C Q` for a $`C` depending only on {lean}`n`, {lean}`β`, {lean}`θ` and {lean}`C₀`. -/
 private theorem holderOnWith_preciseRepresentative_iteratedGradient_of_columnOsc_le
     (hD : ∀ k, (W1p.gradient (D k) : EuclideanSpace ℝ (Fin (n + 1)) →
       EuclideanSpace ℝ (Fin (n + 1))) =ᵐ[volume.restrict Omega]
@@ -796,22 +822,26 @@ private theorem holderOnWith_preciseRepresentative_iteratedGradient_of_columnOsc
 
 end Holder
 
-/-- **Interior Schauder estimate for strong solutions of non-divergence-form equations.** Let
-`0 < β < 1` with `β ≤ α`. There is a constant `C`, depending only on `n`, `α`, `β`, `λ`, `Λ` and
-`M`, such that the following holds. Let `Ω ⊆ ℝ^{n+1}` be open, let `S` be a set whose open
-`R`-thickening `S_R` lies in `Ω`, and let `u ∈ W^{2,2}(Ω)` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost
-everywhere on `S_R`, where `∂ᵢ∂ⱼu = ⟪D²u eᵢ, eⱼ⟫` are the entries of the weak Hessian
-`D²u = TauCeti.Wkp.iteratedGradient 1 u`. Let `a` be uniformly elliptic with constants `λ`, `Λ`
-at the points of `S`, and let `a` and `f` be `α`-Hölder on `S_R` with constants `K_a` and `K_f`,
-the oscillation of `a` measured in the operator norm of the attached bilinear forms, where
-`K_a R^α ≤ M`. Then the precise representative of `D²u` is `β`-Hölder on `S`, with constant
+/-- *Interior Schauder estimate for strong solutions of non-divergence-form equations.* Let
+$`0 < \beta < 1` with $`\beta \le \alpha`. There is a constant $`C`, depending only on {lean}`n`,
+{lean}`α`, {lean}`β`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, let $`S` be a set whose open $`R`-thickening $`S_R`
+lies in $`\Omega`, and let $`u \in W^{2,2}(\Omega)` solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`S_R`, where
+$`\partial_i \partial_j u = \langle D^2u e_i, e_j \rangle` are the entries of the weak Hessian
+$`D^2u =` {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`. Let $`a` be uniformly
+elliptic with constants $`\lambda`, $`\Lambda` at the points of $`S`, and let $`a` and $`f` be
+{lean}`α`-Hölder on $`S_R` with constants $`K_a` and $`K_f`, the oscillation of $`a` measured in the
+operator norm of the attached bilinear forms, where $`K_a R^{\alpha} \le M`. Then the precise
+representative of $`D^2u` is {lean}`β`-Hölder on $`S`, with constant
 
-`C (K_f R^{α-β} + R^{-(n+1)/2-β} ‖D²u‖_{L²(Ω)})`.
+$`C (K_f R^{\alpha-\beta} + R^{-(n+1)/2-\beta} \|D^2u\|_{L^2(\Omega)})`.
 
-No regularity of `u` beyond `W^{2,2}(Ω)` is assumed, and `a` need not be symmetric. Every term of
-the constant scales like `[D²u]_β`, so the estimate is invariant under dilations. For `α < 1` the
-exponent `β = α` is allowed. The precise representative agrees with `D²u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+No regularity of $`u` beyond $`W^{2,2}(\Omega)` is assumed, and $`a` need not be symmetric. Every
+term of the constant scales like $`[D^2u]_{\beta}`, so the estimate is invariant under dilations.
+For $`\alpha < 1` the exponent $`\beta = \alpha` is allowed. The precise representative agrees with
+$`D^2u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {lam Lam M : ℝ} :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -875,28 +905,33 @@ theorem exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_in
 
 /-! ### Normalizing the ellipticity constant
 
-Dividing `a` and `f` by `λ > 0` does not change the strong solutions of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` and
-turns the ellipticity constants `λ`, `Λ` into `1`, `Λ / λ`. The interior estimate therefore holds
-with a constant depending on `λ` and `Λ` only through the ratio `Λ / λ`, once the Hölder constants
-of `a` and `f` are measured relative to `λ`. -/
+Dividing $`a` and $`f` by $`\lambda > 0` does not change the strong solutions of
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` and turns the ellipticity constants $`\lambda`,
+$`\Lambda` into $`1`, $`\Lambda / \lambda`. The interior estimate therefore holds with a constant
+depending on $`\lambda` and $`\Lambda` only through the ratio $`\Lambda / \lambda`, once the Hölder
+constants of $`a` and $`f` are measured relative to $`\lambda`. -/
 
-/-- **Interior Schauder estimate for strong solutions, normalized by the ellipticity constant.**
-Let `0 < β < 1` with `β ≤ α`. For every bound `ratio` of the ellipticity ratio `Λ / λ` and every
-bound `M` there is a constant `C`, depending only on `n`, `α`, `β`, `ratio` and `M`, such that the
-following holds. Let `Ω ⊆ ℝ^{n+1}` be open, let `S` be a set whose open `R`-thickening `S_R` lies in
-`Ω`, and let `u ∈ W^{2,2}(Ω)` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `S_R`. Let `a` be
-uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ` at the points of `S`, and let `a` and `f` be
-`α`-Hölder on `S_R` with constants `K_a` and `K_f`, the oscillation of `a` measured in the operator
-norm of the attached bilinear forms, where `K_a R^α ≤ M λ`. Then the precise representative of
-`D²u` is `β`-Hölder on `S`, with constant
+/-- *Interior Schauder estimate for strong solutions, normalized by the ellipticity constant.* Let
+$`0 < \beta < 1` with $`\beta \le \alpha`. For every bound {lean}`ratio` of the ellipticity ratio
+$`\Lambda / \lambda` and every bound {lean}`M` there is a constant $`C`, depending only on
+{lean}`n`, {lean}`α`, {lean}`β`, {lean}`ratio` and {lean}`M`, such that the following holds. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, let $`S` be a set whose open $`R`-thickening $`S_R`
+lies in $`\Omega`, and let $`u \in W^{2,2}(\Omega)` solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`S_R`. Let $`a` be uniformly
+elliptic with constants $`\lambda \le \Lambda \le \mathit{ratio} \cdot \lambda` at the points of
+$`S`, and let $`a` and $`f` be {lean}`α`-Hölder on $`S_R` with constants $`K_a` and $`K_f`, the
+oscillation of $`a` measured in the operator norm of the attached bilinear forms, where
+$`K_a R^{\alpha} \le M \lambda`. Then the precise representative of $`D^2u` is {lean}`β`-Hölder on
+$`S`, with constant
 
-`C ((K_f / λ) R^{α-β} + R^{-(n+1)/2-β} ‖D²u‖_{L²(Ω)})`.
+$`C ((K_f / \lambda) R^{\alpha-\beta} + R^{-(n+1)/2-\beta} \|D^2u\|_{L^2(\Omega)})`.
 
-Replacing `(a, f)` by `(a / λ, f / λ)` leaves the strong solutions unchanged, so the estimate is
-invariant under this normalization: `λ` and `Λ` enter only through `Λ / λ`, while the Hölder
-constants of `a` and `f` are measured relative to `λ`. Compare
-`exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`, whose constant
-depends on `λ`, `Λ` and `M` separately. -/
+Replacing $`(a, f)` by $`(a / \lambda, f / \lambda)` leaves the strong solutions unchanged, so the
+estimate is invariant under this normalization: $`\lambda` and $`\Lambda` enter only through
+$`\Lambda / \lambda`, while the Hölder constants of $`a` and $`f` are measured relative to
+$`\lambda`. Compare
+{name}`exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`, whose
+constant depends on $`\lambda`, $`\Lambda` and {lean}`M` separately. -/
 theorem exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq_of_le_mul
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) (ratio M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

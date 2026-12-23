@@ -8,52 +8,61 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Logarithm
 public import TauCeti.MeasureTheory.Integral.JohnNirenberg
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's crossover estimate for positive supersolutions
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants `0 < λ ≤ Λ`, and
-let `u ∈ H¹(Ω)` be a weak supersolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, with
+constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` in $`\Omega`,
 
-meaning `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, with `u ≥ ε` almost everywhere for some
-`ε > 0`. This file proves Moser's **crossover estimate**: there are constants `c > 0` and `K`,
-depending only on the dimension, such that for every exponent `|p| ≤ c λ/Λ` and every ball with
-`B(x₀, 4√n r) ⊆ Ω`,
+meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge \varepsilon`
+almost everywhere for some $`\varepsilon > 0`. This file proves Moser's *crossover estimate*: there
+are constants $`c > 0` and $`K`, depending only on the dimension, such that for every exponent
+$`|p| \le c \lambda/\Lambda` and every ball with $`B(x_0, 4\sqrt{n} r) \subseteq \Omega`,
 
-`⨍_{B(x₀, r)} u^p · ⨍_{B(x₀, r)} u^{-p} ≤ K`.
+$`⨍_{B(x_0, r)} u^p \cdot ⨍_{B(x_0, r)} u^{-p} \le K`.
 
-Neither factor is controlled on its own, but their product is, uniformly in `u`, `ε` and the ball.
-In Moser's proof of the weak Harnack inequality this links the bound on negative powers of a
-positive supersolution to a bound on its positive powers: lower bounds on `u` are stated in terms
-of `⨍ u^{-p}`, and the crossover estimate turns them into lower bounds in terms of `⨍ u^p`.
+Neither factor is controlled on its own, but their product is, uniformly in $`u`, $`\varepsilon` and
+the ball. In Moser's proof of the weak Harnack inequality this links the bound on negative powers of
+a positive supersolution to a bound on its positive powers: lower bounds on $`u` are stated in terms
+of $`⨍ u^{-p}`, and the crossover estimate turns them into lower bounds in terms of $`⨍ u^p`.
 
-The proof combines two results. The logarithm `log u` has mean oscillation at most `C Λ/λ` on every
-ball `B` with `2B ⊆ Ω` (`TauCeti.PDE.exists_setAverage_abs_log_sub_setAverage_le`), and the
-crossover form of the John–Nirenberg inequality on Euclidean balls
-(`TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`) bounds
-`∫_B exp (p log u) · ∫_B exp (-p log u)` by `K |B|²` once `|p| Λ/λ` is small. On `B` the integrands
-are `u^p` and `u^{-p}`.
+The proof combines two results. The logarithm $`\log u` has mean oscillation at most
+$`C \Lambda/\lambda` on every ball $`B` with $`2B \subseteq \Omega`
+({name}`TauCeti.PDE.exists_setAverage_abs_log_sub_setAverage_le`), and the crossover form of the
+John–Nirenberg inequality on Euclidean balls
+({name}`TauCeti.exists_setLIntegral_exp_mul_mul_setLIntegral_exp_neg_mul_ball_le`) bounds
+$`\int_B \exp(p \log u) \cdot \int_B \exp(-p \log u)` by $`K |B|^2` once $`|p| \Lambda/\lambda` is
+small. On $`B` the integrands are $`u^p` and $`u^{-p}`.
 
-The estimate extends to supersolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with measurable
-`‖b‖ ≤ β` and `|c| ≤ γ`: the mean oscillation of `log u` on balls `B ⊆ B(x₀, 2√n r)` is then at
-most a dimensional multiple of `√((Λ/λ)² + (βr/λ)² + γr²/λ)`
-(`TauCeti.PDE.exists_setAverage_abs_log_sub_setAverage_le_lowerOrder`), and the crossover estimate
-holds for every exponent with `|p| √((Λ/λ)² + (βr/λ)² + γr²/λ) ≤ c₀`, for a dimensional constant
-`c₀ > 0`. The estimate without lower-order terms is the case `b = 0`, `c = 0`.
+The estimate extends to supersolutions of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with measurable
+$`\|b\| \le \beta` and $`|c| \le \gamma`: the mean oscillation of $`\log u` on balls
+$`B \subseteq B(x_0, 2\sqrt{n} r)` is then at most a dimensional multiple of
+$`\sqrt{(\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda}`
+({name}`TauCeti.PDE.exists_setAverage_abs_log_sub_setAverage_le_lowerOrder`), and the crossover
+estimate holds for every exponent with
+$`|p| \sqrt{(\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda} \le c_0`, for a
+dimensional constant $`c_0 > 0`. The estimate without lower-order terms is the case $`b = 0`,
+$`c = 0`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le`: the crossover estimate.
-* `TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder`: the crossover
+* {forward}`TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le`: the crossover estimate.
+* {forward}`TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder`: the crossover
   estimate for supersolutions of the equation with lower-order terms.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.6 (the proofs of Theorems 8.18 and 8.20).
 -/
 
@@ -70,15 +79,17 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The dimensionless size `(Λ/λ)² + (βρ/λ)² + γρ²/λ` of the coefficients on balls of radius `ρ`
-is nondecreasing in `ρ ≥ 0`. -/
+/-- The dimensionless size $`(\Lambda/\lambda)^2 + (\beta\rho/\lambda)^2 + \gamma\rho^2/\lambda` of
+the coefficients on balls of radius {lean}`ρ` is nondecreasing in $`\rho \ge 0`. -/
 private lemma lowerOrderSize_le_of_le {lam Lam beta gamma ρ ρ' : ℝ} (hlam : 0 ≤ lam)
     (hbeta : 0 ≤ beta) (hgamma : 0 ≤ gamma) (hρ : 0 ≤ ρ) (hρρ' : ρ ≤ ρ') :
     (Lam / lam) ^ 2 + (beta * ρ / lam) ^ 2 + gamma * ρ ^ 2 / lam ≤
       (Lam / lam) ^ 2 + (beta * ρ' / lam) ^ 2 + gamma * ρ' ^ 2 / lam := by
   gcongr
 
-/-- Scaling the radius by `t ≥ 1` multiplies `√((Λ/λ)² + (βρ/λ)² + γρ²/λ)` by at most `t`. -/
+/-- Scaling the radius by $`t \ge 1` multiplies
+$`\sqrt{(\Lambda/\lambda)^2 + (\beta\rho/\lambda)^2 + \gamma\rho^2/\lambda}` by at most {lean}`t`.
+-/
 private lemma sqrt_lowerOrderSize_mul_le {lam Lam beta gamma ρ t : ℝ} (ht : 1 ≤ t) :
     √((Lam / lam) ^ 2 + (beta * (t * ρ) / lam) ^ 2 + gamma * (t * ρ) ^ 2 / lam) ≤
       t * √((Lam / lam) ^ 2 + (beta * ρ / lam) ^ 2 + gamma * ρ ^ 2 / lam) := by
@@ -91,18 +102,20 @@ private lemma sqrt_lowerOrderSize_mul_le {lam Lam beta gamma ρ t : ℝ} (ht : 1
   exact (Real.sqrt_le_sqrt key).trans_eq
     (by rw [Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq (by linarith)])
 
-/-- **Moser's crossover estimate with lower-order terms.** There are constants `c₀ > 0` and `K`,
-depending only on the dimension `n ≥ 1`, with the following property. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`
-and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` with `u ≥ ε` almost everywhere for some `ε > 0`. Then for every
-ball with `B(x₀, 4√n r) ⊆ Ω` and every exponent `p` with
-`|p| √((Λ/λ)² + (βr/λ)² + γr²/λ) ≤ c₀`,
+/-- *Moser's crossover estimate with lower-order terms.* There are constants $`c_0 > 0` and $`K`,
+depending only on the dimension $`n \ge 1`, with the following property. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let $`b` and $`c` be
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)`
+be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` with
+$`u \ge \varepsilon` almost everywhere for some $`\varepsilon > 0`. Then for every ball with
+$`B(x_0, 4\sqrt{n} r) \subseteq \Omega` and every exponent $`p` with
+$`|p| \sqrt{(\Lambda/\lambda)^2 + (\beta r/\lambda)^2 + \gamma r^2/\lambda} \le c_0`,
 
-`⨍_{B(x₀, r)} u^p · ⨍_{B(x₀, r)} u^{-p} ≤ K`.
+$`⨍_{B(x_0, r)} u^p \cdot ⨍_{B(x_0, r)} u^{-p} \le K`.
 
-The bound is independent of `u`, `ε`, the coefficients and the ball; the admissible exponents
-depend on the coefficients only through `Λ/λ`, `βr/λ` and `γr²/λ`. -/
+The bound is independent of $`u`, $`\varepsilon`, the coefficients and the ball; the admissible
+exponents depend on the coefficients only through $`\Lambda/\lambda`, $`\beta r/\lambda` and
+$`\gamma r^2/\lambda`. -/
 theorem exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder [Nonempty ι] :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ K : ℝ, ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -201,15 +214,16 @@ theorem exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder [Nonempty �
   rw [hexp p, hexp (-p)]
   simpa only [neg_mul] using hJ
 
-/-- **Moser's crossover estimate.** There are constants `c > 0` and `K`, depending only on the
-dimension `n ≥ 1`, with the following property. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` with `u ≥ ε` almost everywhere for some `ε > 0`. Then for every ball with
-`B(x₀, 4√n r) ⊆ Ω` and every exponent `|p| ≤ c λ/Λ`,
+/-- *Moser's crossover estimate.* There are constants $`c > 0` and $`K`, depending only on the
+dimension $`n \ge 1`, with the following property. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0` with $`u \ge \varepsilon` almost
+everywhere for some $`\varepsilon > 0`. Then for every ball with
+$`B(x_0, 4\sqrt{n} r) \subseteq \Omega` and every exponent $`|p| \le c \lambda/\Lambda`,
 
-`⨍_{B(x₀, r)} u^p · ⨍_{B(x₀, r)} u^{-p} ≤ K`.
+$`⨍_{B(x_0, r)} u^p \cdot ⨍_{B(x_0, r)} u^{-p} \le K`.
 
-The bound is independent of `u`, `ε`, `λ`, `Λ` and the ball. -/
+The bound is independent of $`u`, $`\varepsilon`, $`\lambda`, $`\Lambda` and the ball. -/
 theorem exists_setAverage_rpow_mul_setAverage_rpow_neg_le [Nonempty ι] :
     ∃ c : ℝ, 0 < c ∧ ∃ K : ℝ, ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

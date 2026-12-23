@@ -13,46 +13,56 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `W^{2,q}` regularity for continuous principal coefficients
+# Interior $`W^{2,q}` regularity for continuous principal coefficients
 
-Let `E` be a finite-dimensional real inner product space, `Ω ⊆ E` open and `1 < p, q < ∞`. Let `a`
-be a field of endomorphisms of `E`, continuous on `Ω` and elliptic at each point of `Ω`:
-`λₓ ‖ξ‖² ≤ ⟪a(x) ξ, ξ⟫` for some `λₓ > 0`. This file proves the interior part of
-Gilbarg–Trudinger, Lemma 9.16: a strong solution `u ∈ W^{2,p}(Ω)` of
+Let $`E` be a finite-dimensional real inner product space, $`\Omega \subseteq E` open and
+$`1 < p, q < \infty`. Let $`a` be a field of endomorphisms of $`E`, continuous on $`\Omega` and
+elliptic at each point of $`\Omega`: $`\lambda_x \|\xi\|^2 \le \langle a(x) \xi, \xi \rangle` for
+some $`\lambda_x > 0`. This file proves the interior part of Gilbarg–Trudinger, Lemma 9.16: a strong
+solution $`u \in W^{2,p}(\Omega)` of
 
-`tr (a D²u) = f`
+$`\operatorname{tr}(a D^2u) = f`
 
-with `f`, `u` and the weak gradient `∇u` in `L^q(Ω)` lies in `W^{2,q}` near every point of `Ω`
-(`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`). The exponents
-`p` and `q` are unrelated: the statement improves integrability when `q > p` and is a localization
-statement when `q < p`.
+with $`f`, $`u` and the weak gradient $`\nabla u` in $`L^q(\Omega)` lies in $`W^{2,q}` near every
+point of $`\Omega`
+({forward}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`). The
+exponents $`p` and $`q` are unrelated: the statement improves integrability when $`q > p` and is a
+localization statement when $`q < p`.
 
-Lower-order terms are covered: if `u` solves `tr (a D²u) + ⟪b, ∇u⟫ + c u = f` with bounded
-measurable `b` and `c`, then `tr (a D²u) = f - ⟪b, ∇u⟫ - c u`, and the right side lies in `L^q(Ω)`
-because `u` and `∇u` do.
+Lower-order terms are covered: if $`u` solves
+$`\operatorname{tr}(a D^2u) + \langle b, \nabla u \rangle + c u = f` with bounded measurable $`b`
+and $`c`, then $`\operatorname{tr}(a D^2u) = f - \langle b, \nabla u \rangle - c u`, and the right
+side lies in $`L^q(\Omega)` because $`u` and $`\nabla u` do.
 
 ## The argument
 
-Fix `x₀ ∈ Ω`, freeze the coefficient at `A = a(x₀)` with ellipticity constant `λ`, and let `δ` be
-the constant of the whole-space integrability gain for a frozen elliptic operator
-(`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`). By continuity
-there is `ρ > 0` with `K = closedBall x₀ (2ρ) ⊆ Ω` and `‖a(x) - A‖ ≤ δ λ` on `K`. Let `ζ` be a
-smooth cutoff equal to `1` on `closedBall x₀ ρ` and supported in `B(x₀, 2ρ)`. The product `ζ u`,
-extended by zero, is an element `w` of `W^{2,p}(E)` with weak Hessian `ζ D²u + T` on `K` and `0`
-off `K`, where `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz remainder
-(`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`). So `w` solves
+Fix $`x_0 \in \Omega`, freeze the coefficient at $`A = a(x_0)` with ellipticity constant $`\lambda`,
+and let $`\delta` be the constant of the whole-space integrability gain for a frozen elliptic
+operator ({name}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`).
+By continuity there is $`\rho > 0` with
+$`K = \operatorname{closedBall}(x_0, 2\rho) \subseteq \Omega` and $`\|a(x) - A\| \le \delta \lambda`
+on $`K`. Let $`\zeta` be a smooth cutoff equal to $`1` on $`\operatorname{closedBall}(x_0, \rho)`
+and supported in $`B(x_0, 2\rho)`. The product $`\zeta u`, extended by zero, is an element $`w` of
+$`W^{2,p}(E)` with weak Hessian $`\zeta D^2u + T` on $`K` and $`0` off $`K`, where
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is the Leibniz
+remainder ({name}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`). So $`w` solves
 
-`tr (ã D²w) = 1_K (ζ f + tr (a T))`,
+$`\operatorname{tr}(\tilde{a} D^2w) = 1_K (\zeta f + \operatorname{tr}(a T))`,
 
-where `ã = a` on `K` and `ã = A` off `K`, so that `‖ã - A‖ ≤ δ λ` everywhere. The right side lies
-in `L^q(E)` since `a` is bounded on `K` and `u, ∇u ∈ L^q(Ω)`, and so does the value `ζ u` of `w`.
-The whole-space theorem places `w` in `W^{2,q}(E)`, and on `B(x₀, ρ)`, where `ζ = 1`, `w` is `u`.
+where {forward_lean}`ã = a` on $`K` and {forward_lean}`ã = A` off $`K`, so that
+$`\|\tilde{a} - A\| \le \delta \lambda` everywhere. The right side lies in $`L^q(E)` since $`a` is
+bounded on $`K` and $`u, \nabla u \in L^q(\Omega)`, and so does the value $`\zeta u` of $`w`. The
+whole-space theorem places $`w` in $`W^{2,q}(E)`, and on $`B(x_0, \rho)`, where $`\zeta = 1`, $`w`
+is $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16, and the proof of Theorem 9.11 (freezing the coefficients and localizing by a
   cutoff).
 -/
@@ -71,8 +81,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {Omega : Opens E}
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- By continuity, a coefficient continuous on `Ω` stays within `ε` of its value at `x₀` on a
-closed ball `closedBall x₀ (2ρ) ⊆ Ω`. -/
+/-- By continuity, a coefficient continuous on $`\Omega` stays within {lean}`ε` of its value at
+{lean}`x₀` on a closed ball $`\operatorname{closedBall}(x_0, 2\rho) \subseteq \Omega`. -/
 private theorem exists_closedBall_subset_and_norm_sub_le {a : E → E →L[ℝ] E}
     (ha : ContinuousOn a Omega) {x₀ : E} (hx₀ : x₀ ∈ Omega) {ε : ℝ} (hε : 0 < ε) :
     ∃ ρ > 0, closedBall x₀ (2 * ρ) ⊆ Omega ∧
@@ -89,17 +99,22 @@ private theorem exists_closedBall_subset_and_norm_sub_le {a : E → E →L[ℝ] 
   · rw [← dist_eq_norm]
     exact (hθa ((hlt x hx).trans_le (min_le_right _ _))).le
 
-/-- **Interior `W^{2,q}` regularity for continuous principal coefficients** (Gilbarg–Trudinger,
-Lemma 9.16). Let `1 < p, q < ∞`, let `Ω ⊆ E` be open, and let `a` be a field of endomorphisms of
-`E`, continuous on `Ω`, with `λₓ ‖ξ‖² ≤ ⟪a(x) ξ, ξ⟫` for some `λₓ > 0` at each `x ∈ Ω`. Let
-`u ∈ W^{2,p}(Ω)` solve `tr (a D²u) = f` almost everywhere on `Ω`, where `f`, the value of `u` and
-its weak gradient `∇u = TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` lie in
-`L^q(Ω)`. Then every `x₀ ∈ Ω` has a ball `B(x₀, ρ) ⊆ Ω` on which `u` lies in `W^{2,q}`: some
-`v ∈ W^{2,q}(B(x₀, ρ))` has the value and the weak Hessian of `u` there.
+/-- *Interior $`W^{2,q}` regularity for continuous principal coefficients* (Gilbarg–Trudinger, Lemma
+9.16). Let $`1 < p, q < \infty`, let $`\Omega \subseteq E` be open, and let {lean}`a` be a field of
+endomorphisms of {lean}`E`, continuous on $`\Omega`, with
+$`\lambda_x \|\xi\|^2 \le \langle a(x) \xi, \xi \rangle` for some $`\lambda_x > 0` at each
+$`x \in \Omega`. Let $`u \in W^{2,p}(\Omega)` solve $`\operatorname{tr}(a D^2u) = f` almost
+everywhere on $`\Omega`, where {lean}`f`, the value of {lean}`u` and its weak gradient $`\nabla u` =
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` lie in $`L^q(\Omega)`. Then
+every $`x_0 \in \Omega` has a ball $`B(x_0, \rho) \subseteq \Omega` on which {lean}`u` lies in
+$`W^{2,q}`: some $`v \in W^{2,q}(B(x_0, \rho))` has the value and the weak Hessian of {lean}`u`
+there.
 
-No relation between `p` and `q` is assumed, and `a` need not be symmetric. Lower-order terms
-`⟪b, ∇u⟫ + c u` with bounded measurable `b` and `c` are covered by moving them into `f`, which
-keeps `f` in `L^q(Ω)` because `u` and `∇u` lie there. -/
+No relation between {lean}`p` and {lean}`q` is assumed, and {lean}`a` need not be symmetric.
+Lower-order terms $`\langle b, \nabla u \rangle + c u` with bounded measurable $`b` and $`c` are
+covered by moving them into {lean}`f`, which keeps {lean}`f` in $`L^q(\Omega)` because {lean}`u` and
+$`\nabla u` lie there.
+-/
 theorem exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) {a : E → E →L[ℝ] E}
     (ha : ContinuousOn a Omega) (hell : ∀ x ∈ Omega, ∃ lam > 0, ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪a x ξ, ξ⟫_ℝ)

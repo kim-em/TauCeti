@@ -7,73 +7,87 @@ module
 
 public import TauCeti.Analysis.PDE.Ellipticity.InverseCoercive
 public import TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Meyers' global `W^{1,p}` theory under inverse-coercive ellipticity
+# Meyers' global $`W^{1,p}` theory under inverse-coercive ellipticity
 
-Let `a` be a measurable coefficient field on an open set `Ω ⊆ ℝⁿ` which is uniformly elliptic in
-the almost-everywhere inverse-coercive sense (`TauCeti.PDE.IsUniformlyEllipticAE`) with constants
-`0 < λ ≤ Λ ≤ K λ`: for almost every `x ∈ Ω` and every `ξ`, `ξ · a(x)ξ ≥ λ‖ξ‖²` and
-`ξ · a(x)⁻¹ξ ≥ Λ⁻¹‖ξ‖²`, with no symmetry. This is the ellipticity hypothesis of the
-divergence-form theory. Suppose that the complement of `Ω` has density at least `θ > 0` at its
-points up to a scale `r₀ > 0`, `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`, as for
-Lipschitz domains. This file proves Meyers' global theory of the Dirichlet problem
+Let $`a` be a measurable coefficient field on an open set $`\Omega \subseteq \mathbb{R}^n` which is
+uniformly elliptic in the almost-everywhere inverse-coercive sense
+({name}`TauCeti.PDE.IsUniformlyEllipticAE`) with constants $`0 < \lambda \le \Lambda \le K \lambda`:
+for almost every $`x \in \Omega` and every $`\xi`, $`\xi \cdot a(x)\xi \ge \lambda \|\xi\|^2` and
+$`\xi \cdot a(x)^{-1}\xi \ge \Lambda^{-1} \|\xi\|^2`, with no symmetry. This is the ellipticity
+hypothesis of the divergence-form theory. Suppose that the complement of $`\Omega` has density at
+least $`\theta > 0` at its points up to a scale $`r_0 > 0`,
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`, as
+for Lipschitz domains. This file proves Meyers' global theory of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`
 
-under this hypothesis, for exponents near `2` on either side (Meyers, Theorem 1). The range of
-exponents is `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`, where `A` depends only on the dimension
-`n` and the normalization of the Haar measure (`TauCeti.PDE.meyersGain`); it is positive and
-shrinks as the ratio bound `K` grows or `θ` decreases (`TauCeti.PDE.meyersGain_antitoneOn`). The
-constants depend only on `n`, the normalization of the Haar measure, `K`, `θ` and `ε`, and the
-datum enters through `‖F‖ / λ`. All declarations are in the namespace
-`TauCeti.PDE.IsUniformlyEllipticAE`.
+under this hypothesis, for exponents near $`2` on either side (Meyers, Theorem 1). The range of
+exponents is $`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`, where
+$`A` depends only on the dimension $`n` and the normalization of the Haar measure
+({name}`TauCeti.PDE.meyersGain`); it is positive and shrinks as the ratio bound $`K` grows or
+$`\theta` decreases ({name}`TauCeti.PDE.meyersGain_antitoneOn`). The constants depend only on $`n`,
+the normalization of the Haar measure, $`K`, $`\theta` and $`\varepsilon`, and the datum enters
+through $`\|F\| / \lambda`. All declarations are in the namespace
+{name}`TauCeti.PDE.IsUniformlyEllipticAE`.
 
-* **Above `2`, up to the boundary.** For `u ∈ H¹₀(Ω)` solving the problem with `F ∈ L²(Ω; ℝⁿ)`,
-  the gradient of the zero extension of `u` satisfies a reverse Hölder inequality with exponent
-  `2 + ε` on every ball of radius at most `r₀`
-  (`exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`), so `∇u ∈ L^{2+ε}(Ω)` on a
-  bounded `Ω` when `F ∈ L^{2+ε}(Ω)` (`exists_memLp_gradient_divergence`).
-* **Above `2`, globally.**
-  `∫_Ω ‖∇u‖^(2+ε) ≤ C (|B_{r₀}|^(-ε/2) (∫_Ω (‖F‖/λ)²)^((2+ε)/2) + ∫_Ω (‖F‖/λ)^(2+ε))`
-  (`exists_lintegral_enorm_gradient_rpow_le_divergence`), and in norm form
-  `‖∇u‖_{L^{2+ε}(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{L^{2+ε}(Ω)} / λ`
-  (`exists_eLpNorm_gradient_le_divergence`).
-* **Below `2`.** For the conjugate exponent `p = (2+ε)/(1+ε)` and `Ω` of finite measure, every
-  `u ∈ W^{1,p}_0(Ω)` with `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with
-  `∇v ∈ L^{2+ε}(Ω)` satisfies the same bound with `Lᵖ` norms
-  (`exists_eLpNorm_gradient_conjExponent_le_divergence`); for every `F ∈ Lᵖ(Ω; ℝⁿ)` there is
-  exactly one such `u` (`exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`),
-  and a solution tested against `W^{1,2+ε}_0(Ω)` obeying the bound
-  (`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`).
-* **Well-posedness below `2` on a bounded set.** On a bounded `Ω` the estimate holds for every
-  weak solution `u ∈ W^{1,p}_0(Ω)` tested against `C_c^∞(Ω)`
-  (`exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`), and for every
-  `F ∈ Lᵖ(Ω; ℝⁿ)` the problem has exactly one such weak solution
-  (`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`).
+* *Above $`2`, up to the boundary.* For $`u \in H^1_0(\Omega)` solving the problem with
+  $`F \in L^2(\Omega; \mathbb{R}^n)`, the gradient of the zero extension of $`u` satisfies a reverse
+  Hölder inequality with exponent $`2 + \varepsilon` on every ball of radius at most $`r_0`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence)}`exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`),
+  so $`\nabla u \in L^{2+\varepsilon}(\Omega)` on a bounded $`\Omega` when
+  $`F \in L^{2+\varepsilon}(\Omega)`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_memLp_gradient_divergence)}`exists_memLp_gradient_divergence`).
+* *Above $`2`, globally.*
+  $`\int_\Omega \|\nabla u\|^{2+\varepsilon} \le C \left(|B_{r_0}|^{-\varepsilon/2} \left(\int_\Omega (\|F\|/\lambda)^2\right)^{(2+\varepsilon)/2} + \int_\Omega (\|F\|/\lambda)^{2+\varepsilon}\right)`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_lintegral_enorm_gradient_rpow_le_divergence)}`exists_lintegral_enorm_gradient_rpow_le_divergence`),
+  and in norm form
+  $`\|\nabla u\|_{L^{2+\varepsilon}(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^{2+\varepsilon}(\Omega)} / \lambda`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_eLpNorm_gradient_le_divergence)}`exists_eLpNorm_gradient_le_divergence`).
+* *Below $`2`.* For the conjugate exponent $`p = (2+\varepsilon)/(1+\varepsilon)` and $`\Omega` of
+  finite measure, every $`u \in W^{1,p}_0(\Omega)` with
+  $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+  every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)` satisfies the same
+  bound with $`L^p` norms
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_eLpNorm_gradient_conjExponent_le_divergence)}`exists_eLpNorm_gradient_conjExponent_le_divergence`);
+  for every $`F \in L^p(\Omega; \mathbb{R}^n)` there is exactly one such $`u`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence)}`exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`),
+  and a solution tested against $`W^{1,2+\varepsilon}_0(\Omega)` obeying the bound
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le)}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`).
+* *Well-posedness below $`2` on a bounded set.* On a bounded $`\Omega` the estimate holds for every
+  weak solution $`u \in W^{1,p}_0(\Omega)` tested against $`C_c^{\infty}(\Omega)`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction)}`exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`),
+  and for every $`F \in L^p(\Omega; \mathbb{R}^n)` the problem has exactly one such weak solution
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence)}`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`).
 
 ## The argument
 
-An inverse-coercive field with constants `(λ, Λ)` agrees almost everywhere on `Ω` with a field
-satisfying the pointwise operator-bound predicate `TauCeti.PDE.UniformlyEllipticOn` everywhere,
-with the same constants (`TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_eq_uniformlyEllipticOn`).
-Every weak formulation above only sees `a` through integrals over `Ω`, so the two fields have the
-same weak solutions, and each statement is its operator-bound counterpart applied to the
-representative: `TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`,
-`TauCeti.PDE.exists_memLp_gradient_divergence`,
-`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
-`TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`,
-`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`,
-`TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`,
-`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`,
-`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction` and
-`TauCeti.PDE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`.
-The constants of these depend on the ellipticity constants only through the bound `K` for their
-ratio and through `λ` in `‖F‖ / λ`, so they are calibrated against the inverse-coercive pair.
+An inverse-coercive field with constants $`(\lambda, \Lambda)` agrees almost everywhere on $`\Omega`
+with a field satisfying the pointwise operator-bound predicate
+{name}`TauCeti.PDE.UniformlyEllipticOn` everywhere, with the same constants
+({name}`TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_eq_uniformlyEllipticOn`). Every weak formulation
+above only sees $`a` through integrals over $`\Omega`, so the two fields have the same weak
+solutions, and each statement is its operator-bound counterpart applied to the representative:
+{name}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`,
+{name}`TauCeti.PDE.exists_memLp_gradient_divergence`,
+{name}`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`,
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`,
+{name}`TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`,
+{name}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`,
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction` and
+{name}`TauCeti.PDE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`.
+The constants of these depend on the ellipticity constants only through the bound $`K` for their
+ratio and through $`\lambda` in $`\|F\| / \lambda`, so they are calibrated against the
+inverse-coercive pair.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, Theorem 1.
 -/
 
@@ -89,22 +103,26 @@ namespace IsUniformlyEllipticAE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-! ### Above the exponent `2` -/
+/-! ### Above the exponent $`2` -/
 
-/-- **Meyers' higher integrability estimate up to the boundary under inverse-coercive
-ellipticity.** There is a constant `A`, depending only on the dimension `n` and the normalization
-of `mu`, with the following property. Let `K` bound the ellipticity ratio, let `θ > 0` and let
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`. There is a constant `C`, depending only on `n`,
-the normalization of `mu`, `K`, `θ` and `ε`, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ K λ`, not
-necessarily symmetric, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫`
-for every `v ∈ H¹₀(Ω)`. Suppose that the complement of `Ω` has density at least `θ` at its points
-up to the scale `r₀`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Then for every
-ball `B = B(x₀, R)` with `R ≤ r₀`, centred anywhere,
+/-- *Meyers' higher integrability estimate up to the boundary under inverse-coercive ellipticity.*
+There is a constant $`A`, depending only on the dimension $`n` and the normalization of {lean}`mu`,
+with the following property. Let $`K` bound the ellipticity ratio, let $`\theta > 0` and let
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`. There is a
+constant $`C`, depending only on $`n`, the normalization of {lean}`mu`, $`K`, $`\theta` and
+$`\varepsilon`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le K \lambda`, not necessarily symmetric, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let
+$`u \in H^1_0(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. Suppose that the complement of $`\Omega` has density at least $`\theta` at
+its points up to the scale $`r_0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0`. Then for every ball $`B = B(x_0, R)` with $`R \le r_0`,
+centred anywhere,
 
-`⨍_{½B} ‖1_Ω ∇u‖ ^ (2 + ε) ≤ C ((⨍_B ‖1_Ω ∇u‖²) ^ ((2 + ε)/2) + ⨍_B (‖1_Ω F‖/λ) ^ (2 + ε))`,
+$`\mathop{\rlap{\,-}\int}_{\frac{1}{2}B} \|\mathbf{1}_\Omega \nabla u\|^{2 + \varepsilon} \le C \left(\left(\mathop{\rlap{\,-}\int}_B \|\mathbf{1}_\Omega \nabla u\|^2\right)^{(2 + \varepsilon)/2} + \mathop{\rlap{\,-}\int}_B (\|\mathbf{1}_\Omega F\|/\lambda)^{2 + \varepsilon}\right)`,
 
-where `1_Ω ∇u` is the gradient of the zero extension of `u`. The averages are extended-valued. -/
+where $`1_{\Omega} \nabla u` is the gradient of the zero extension of $`u`. The averages are
+extended-valued. -/
 theorem exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →
@@ -136,14 +154,17 @@ theorem exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence [Nonempty
   exact hC (hb.mono_set (subset_univ _)) hK (ha.congr hab) hF
     (fun v => (energyFormH1_congr_ae hab.symm .rfl .rfl _ _).trans (hu v)) hdens hR
 
-/-- **Meyers' theorem up to the boundary under inverse-coercive ellipticity.** There is a constant
-`A`, depending only on the dimension `n` and the normalization of `mu`, with the following
-property. Let `K` bound the ellipticity ratio, let `θ > 0` and let
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`. Let `Ω` be bounded, and suppose that the complement
-of `Ω` has density at least `θ` at its points up to a scale `r₀ > 0`. Let `a` be measurable and
-uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ K λ`, not
-necessarily symmetric, and let `u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)`. If `F ∈ L^{2 + ε}(Ω; ℝⁿ)`, then `∇u ∈ L^{2 + ε}(Ω)`. -/
+/-- *Meyers' theorem up to the boundary under inverse-coercive ellipticity.* There is a constant
+$`A`, depending only on the dimension $`n` and the normalization of {lean}`mu`, with the following
+property. Let $`K` bound the ellipticity ratio, let $`\theta > 0` and let
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`. Let $`\Omega` be
+bounded, and suppose that the complement of $`\Omega` has density at least $`\theta` at its points
+up to a scale $`r_0 > 0`. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the
+inverse-coercive sense with constants $`\lambda, \Lambda`, $`\Lambda \le K \lambda`, not necessarily
+symmetric, and let $`u \in H^1_0(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. If
+$`F \in L^{2 + \varepsilon}(\Omega; \mathbb{R}^n)`, then
+$`\nabla u \in L^{2 + \varepsilon}(\Omega)`. -/
 theorem exists_memLp_gradient_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →
@@ -165,19 +186,21 @@ theorem exists_memLp_gradient_divergence [Nonempty ι] :
   exact hM K hθ ε hε hεle (ha'.mono_set (subset_univ _)) hK (ha.congr haa')
     (fun v => (energyFormH1_congr_ae haa'.symm .rfl .rfl _ _).trans (hu v)) hdens hr₀ hb hF
 
-/-- **Meyers' global estimate above `2` under inverse-coercive ellipticity.** Let `n ≥ 1` be the
-dimension, let `K` bound the ellipticity ratio and let `θ > 0`. There is a constant `A`, depending
-only on `n` and the normalization of `mu`, and for each
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`, depending only on `n`, `K`, `θ` and
-`ε`, with the following property. Let `a` be measurable and uniformly elliptic on `Ω` in the
-inverse-coercive sense with constants `λ, Λ`, `Λ ≤ K λ`, not necessarily symmetric, let
-`F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`.
-Suppose that the complement of `Ω` has density at least `θ` at its points up to a scale `r₀ > 0`.
+/-- *Meyers' global estimate above $`2` under inverse-coercive ellipticity.* Let $`n \ge 1` be the
+dimension, let $`K` bound the ellipticity ratio and let $`\theta > 0`. There is a constant $`A`,
+depending only on $`n` and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on $`n`, $`K`, $`\theta` and $`\varepsilon`, with the following property. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le K \lambda`, not necessarily symmetric, let
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1_0(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. Suppose that
+the complement of $`\Omega` has density at least $`\theta` at its points up to a scale $`r_0 > 0`.
 Then
 
-`∫_Ω ‖∇u‖^(2+ε) ≤ C (|B_{r₀}|^(-ε/2) (∫_Ω (‖F‖/λ)²)^((2+ε)/2) + ∫_Ω (‖F‖/λ)^(2+ε))`,
+$`\int_\Omega \|\nabla u\|^{2+\varepsilon} \le C \left(|B_{r_0}|^{-\varepsilon/2} \left(\int_\Omega (\|F\|/\lambda)^2\right)^{(2+\varepsilon)/2} + \int_\Omega (\|F\|/\lambda)^{2+\varepsilon}\right)`,
 
-where `B_{r₀}` is a ball of radius `r₀`. No boundedness of `Ω` is assumed. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. No boundedness of $`\Omega` is assumed. -/
 theorem exists_lintegral_enorm_gradient_rpow_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -203,17 +226,18 @@ theorem exists_lintegral_enorm_gradient_rpow_le_divergence [Nonempty ι] :
   exact hC (hb.mono_set (subset_univ _)) hK (ha.congr hab) hF
     (fun v => (energyFormH1_congr_ae hab.symm .rfl .rfl _ _).trans (hu v)) hdens hr₀
 
-/-- **Meyers' global estimate above `2` under inverse-coercive ellipticity, in norm form.** Let
-`K` bound the ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the
-dimension and the normalization of `mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))`
-a constant `C`, depending only on the dimension, `K`, `θ` and `ε`, with the following property.
+/-- *Meyers' global estimate above $`2` under inverse-coercive ellipticity, in norm form.* Let $`K`
+bound the ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on the
+dimension and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property.
 Under the hypotheses of
-`TauCeti.PDE.IsUniformlyEllipticAE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
+{name}`TauCeti.PDE.IsUniformlyEllipticAE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
 
-`‖∇u‖_{L^{2+ε}(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{L^{2+ε}(Ω)} / λ`,
+$`\|\nabla u\|_{L^{2+\varepsilon}(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^{2+\varepsilon}(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. The bound is finite when `Ω` has finite measure and
-`F ∈ L^{2+ε}(Ω)`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. The bound is finite when $`\Omega` has finite measure
+and $`F \in L^{2+\varepsilon}(\Omega)`. -/
 theorem exists_eLpNorm_gradient_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -238,21 +262,24 @@ theorem exists_eLpNorm_gradient_le_divergence [Nonempty ι] :
   exact hC (hb.mono_set (subset_univ _)) hK (ha.congr hab) hF
     (fun v => (energyFormH1_congr_ae hab.symm .rfl .rfl _ _).trans (hu v)) hdens hr₀
 
-/-! ### Below the exponent `2` -/
+/-! ### Below the exponent $`2` -/
 
-/-- **Meyers' global estimate below `2` under inverse-coercive ellipticity.** Let `K` bound the
-ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the dimension and the
-normalization of `mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`,
-depending only on the dimension, `K`, `θ` and `ε`, with the following property for the exponent
-`p = (2+ε)/(1+ε)`, the conjugate of `2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and suppose
-that its complement has density at least `θ` at its points up to a scale `r₀ > 0`. Let `a` be
-measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ K λ`, not necessarily symmetric, and let `u ∈ W^{1,p}_0(Ω)` satisfy
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`. Then
+/-- *Meyers' global estimate below $`2` under inverse-coercive ellipticity.* Let $`K` bound the
+ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on the dimension
+and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property for
+the exponent $`p = (2+\varepsilon)/(1+\varepsilon)`, the conjugate of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that its complement has
+density at least $`\theta` at its points up to a scale $`r_0 > 0`. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le K \lambda`, not necessarily symmetric, and let $`u \in W^{1,p}_0(\Omega)` satisfy
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`. Then
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. The test functions include `C_c^∞(Ω)`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. The test functions include $`C_c^{\infty}(\Omega)`. -/
 theorem exists_eLpNorm_gradient_conjExponent_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -282,19 +309,24 @@ theorem exists_eLpNorm_gradient_conjExponent_le_divergence [Nonempty ι] :
   rw [← hu v hv]
   exact integral_congr_ae (hab.mono fun x hx => by simp only [hx])
 
-/-- **Existence, and uniqueness in a solution class, for the Dirichlet problem in `W^{1,p}_0`
-below `2` under inverse-coercive ellipticity.** Let `K` bound the ellipticity ratio and let
-`θ > 0`. There is a constant `A`, depending only on the dimension and the normalization of `mu`,
-with the following property for every `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` and the
-conjugate exponent `p = (2+ε)/(1+ε)` of `2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and
-suppose that its complement has density at least `θ` at its points up to a scale `r₀ > 0`. Let `a`
-be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ K λ`, not necessarily symmetric. Then for every `F ∈ Lᵖ(Ω; ℝⁿ)` the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly one solution `u ∈ W^{1,p}_0(Ω)` in the
-following sense: `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with
-`∇v ∈ L^{2+ε}(Ω)`. These test functions include `C_c^∞(Ω)`; uniqueness among all solutions tested
-only against `C_c^∞(Ω)` on a bounded `Ω` is, in the same namespace,
-`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`. -/
+/-- *Existence, and uniqueness in a solution class, for the Dirichlet problem in $`W^{1,p}_0` below
+$`2` under inverse-coercive ellipticity.* Let $`K` bound the ellipticity ratio and let
+$`\theta > 0`. There is a constant $`A`, depending only on the dimension and the normalization of
+{lean}`mu`, with the following property for every
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` and the conjugate
+exponent $`p = (2+\varepsilon)/(1+\varepsilon)` of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that its complement has
+density at least $`\theta` at its points up to a scale $`r_0 > 0`. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le K \lambda`, not necessarily symmetric. Then for every
+$`F \in L^p(\Omega; \mathbb{R}^n)` the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one solution $`u \in W^{1,p}_0(\Omega)` in the following sense:
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`. These test functions
+include $`C_c^{\infty}(\Omega)`; uniqueness among all solutions tested only against
+$`C_c^{\infty}(\Omega)` on a bounded $`\Omega` is, in the same namespace,
+{forward}`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`. -/
 theorem exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →
@@ -321,21 +353,24 @@ theorem exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence 
     (W1p.gradient (v : W1p mu Omega 2) x) (W1p.gradient (u : W1p mu Omega p) x))
     (hab.mono fun x hx => by simp only [hx])]
 
-/-- **Meyers' `W^{1,p}` solutions of the Dirichlet problem below `2` under inverse-coercive
-ellipticity.** Let `K` bound the ellipticity ratio and let `θ > 0`. There is a constant `A`,
-depending only on the dimension and the normalization of `mu`, and for each
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`, depending only on the dimension, `K`,
-`θ` and `ε`, with the following property for the exponent `p = (2+ε)/(1+ε)` and its conjugate
-`q = 2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and suppose that its complement has density
-at least `θ` at its points up to a scale `r₀ > 0`. Let `a` be measurable and uniformly elliptic on
-`Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ K λ`, not necessarily symmetric, and
-let `F ∈ Lᵖ(Ω; ℝⁿ)`, which need not be square integrable. Then the Dirichlet problem
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω` has a solution `u ∈ W^{1,p}_0(Ω)`, in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, with
+/-- *Meyers' $`W^{1,p}` solutions of the Dirichlet problem below $`2` under inverse-coercive
+ellipticity.* Let $`K` bound the ellipticity ratio and let $`\theta > 0`. There is a constant $`A`,
+depending only on the dimension and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property for
+the exponent $`p = (2+\varepsilon)/(1+\varepsilon)` and its conjugate $`q = 2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that its complement has
+density at least $`\theta` at its points up to a scale $`r_0 > 0`. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le K \lambda`, not necessarily symmetric, and let $`F \in L^p(\Omega; \mathbb{R}^n)`,
+which need not be square integrable. Then the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega` has
+a solution $`u \in W^{1,p}_0(\Omega)`, in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le
     [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
@@ -368,22 +403,26 @@ theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conj
   exact ⟨u, fun v => (energyFormIntegral_congr_ae _ _ _ _ _ _ hab .rfl .rfl .rfl .rfl).trans
     (hu v), hle⟩
 
-/-- **Meyers' global estimate below `2` on a bounded open set under inverse-coercive ellipticity,
-for weak solutions.** Let `K` bound the ellipticity ratio and let `θ > 0`. There is a constant
-`A`, depending only on the dimension and the normalization of `mu`, and for each
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`, depending only on the dimension, `K`,
-`θ` and `ε`, with the following property for the exponent `p = (2+ε)/(1+ε)`, the conjugate of
-`2 + ε`. Let `Ω ⊆ ℝⁿ` be a bounded open set whose complement has density at least `θ` at its points
-up to a scale `r₀ > 0`, as every bounded Lipschitz domain does for some `θ` and `r₀`
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). Let `a` be
-measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ K λ`, not necessarily symmetric, let `F ∈ Lᵖ(Ω; ℝⁿ)`, and let `u ∈ W^{1,p}_0(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the usual sense: `∫_Ω ⟪∇φ, a ∇u⟫ = -∫_Ω ⟪F, ∇φ⟫` for every
-`φ ∈ C_c^∞(Ω)`. Then
+/-- *Meyers' global estimate below $`2` on a bounded open set under inverse-coercive ellipticity,
+for weak solutions.* Let $`K` bound the ellipticity ratio and let $`\theta > 0`. There is a constant
+$`A`, depending only on the dimension and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property for
+the exponent $`p = (2+\varepsilon)/(1+\varepsilon)`, the conjugate of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be a bounded open set whose complement has density at least
+$`\theta` at its points up to a scale $`r_0 > 0`, as every bounded Lipschitz domain does for some
+$`\theta` and $`r_0`
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity")}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`).
+Let $`a` be measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with
+constants $`\lambda, \Lambda`, $`\Lambda \le K \lambda`, not necessarily symmetric, let
+$`F \in L^p(\Omega; \mathbb{R}^n)`, and let $`u \in W^{1,p}_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the usual sense:
+$`\int_\Omega \langle \nabla \varphi, a \nabla u \rangle = -\int_\Omega \langle F, \nabla \varphi \rangle`
+for every $`\varphi \in C_c^{\infty}(\Omega)`. Then
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. -/
 theorem exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -414,18 +453,22 @@ theorem exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunctio
   rw [← hu φ]
   exact integral_congr_ae (hab.mono fun x hx => by simp only [hx])
 
-/-- **Well-posedness of the Dirichlet problem in `W^{1,p}_0` below `2` on a bounded open set
-under inverse-coercive ellipticity.** Let `K` bound the ellipticity ratio and let `θ > 0`. There
-is a constant `A`, depending only on the dimension and the normalization of `mu`, with the
-following property for every `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` and the conjugate
-exponent `p = (2+ε)/(1+ε)` of `2 + ε`. Let `Ω ⊆ ℝⁿ` be a bounded open set whose complement has
-density at least `θ` at its points up to a scale `r₀ > 0`, as every bounded Lipschitz domain does
-for some `θ` and `r₀`. Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive
-sense with constants `λ, Λ`, `Λ ≤ K λ`, not necessarily symmetric. Then for every
-`F ∈ Lᵖ(Ω; ℝⁿ)` the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`, has exactly
-one weak solution `u ∈ W^{1,p}_0(Ω)` in the usual sense: `∫_Ω ⟪∇φ, a ∇u⟫ = -∫_Ω ⟪F, ∇φ⟫` for
-every `φ ∈ C_c^∞(Ω)`. Its gradient obeys the bound of
-`exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`, in the same
+/-- *Well-posedness of the Dirichlet problem in $`W^{1,p}_0` below $`2` on a bounded open set under
+inverse-coercive ellipticity.* Let $`K` bound the ellipticity ratio and let $`\theta > 0`. There is
+a constant $`A`, depending only on the dimension and the normalization of {lean}`mu`, with the
+following property for every
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` and the conjugate
+exponent $`p = (2+\varepsilon)/(1+\varepsilon)` of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be a bounded open set whose complement has density at least
+$`\theta` at its points up to a scale $`r_0 > 0`, as every bounded Lipschitz domain does for some
+$`\theta` and $`r_0`. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the
+inverse-coercive sense with constants $`\lambda, \Lambda`, $`\Lambda \le K \lambda`, not necessarily
+symmetric. Then for every $`F \in L^p(\Omega; \mathbb{R}^n)` the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has exactly one weak solution $`u \in W^{1,p}_0(\Omega)` in the usual sense:
+$`\int_\Omega \langle \nabla \varphi, a \nabla u \rangle = -\int_\Omega \langle F, \nabla \varphi \rangle`
+for every $`\varphi \in C_c^{\infty}(\Omega)`. Its gradient obeys the bound of
+{name}`exists_eLpNorm_gradient_conjExponent_le_divergence_of_forall_testFunction`, in the same
 namespace. -/
 theorem exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence
     [Nonempty ι] :

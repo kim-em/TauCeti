@@ -8,61 +8,72 @@ module
 public import TauCeti.Analysis.PDE.Ellipticity.InverseCoercive
 public import TauCeti.Analysis.PDE.Regularity.Meyers.Example
 public import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent in De Giorgi's theorem degenerates with the ellipticity ratio
 
-De Giorgi's theorem (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`) gives an exponent
-`α ∈ (0, 1]`, depending only on the dimension and the ellipticity constants `λ ≤ Λ`, such that
-every weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` with measurable coefficients, uniformly elliptic with
-constants `λ, Λ`, is locally `α`-Hölder. This file shows that in dimension `n + 2 ≥ 2` every such
-exponent satisfies
+De Giorgi's theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HolderContinuity")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`)
+gives an exponent $`\alpha \in (0, 1]`, depending only on the dimension and the ellipticity
+constants $`\lambda \le \Lambda`, such that every weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0` with measurable coefficients, uniformly elliptic with
+constants $`\lambda, \Lambda`, is locally $`\alpha`-Hölder. This file shows that in dimension
+$`n + 2 \ge 2` every such exponent satisfies
 
-`α (α + n) ≤ (n + 1) λ / Λ`.
+$`\alpha (\alpha + n) \le (n + 1) \lambda / \Lambda`.
 
-In particular `α ≤ √((n + 1) λ / Λ)`, and for `n ≥ 1` also `α ≤ (n + 1) λ / (n Λ)`, so in every
-dimension `n + 2 ≥ 2` the exponent `α` tends to `0` as the ellipticity ratio `Λ / λ` tends to
-infinity. In the plane, `n = 0`, the bound reads `α ≤ √(λ / Λ)`. On the line no such bound holds:
-there every weak solution is Lipschitz.
+In particular $`\alpha \le \sqrt{(n + 1) \lambda / \Lambda}`, and for $`n \ge 1` also
+$`\alpha \le (n + 1) \lambda / (n \Lambda)`, so in every dimension $`n + 2 \ge 2` the exponent
+$`\alpha` tends to $`0` as the ellipticity ratio $`\Lambda / \lambda` tends to infinity. In the
+plane, $`n = 0`, the bound reads $`\alpha \le \sqrt{\lambda / \Lambda}`. On the line no such bound
+holds: there every weak solution is Lipschitz.
 
 The witness field is symmetric, so for it the operator-bound and the inverse-coercive constants
-agree (`TauCeti.PDE.UniformlyEllipticOn.isUniformlyEllipticAE_of_ae_isSymm`). The bound therefore
-also applies to the normalized form of De Giorgi's theorem under inverse-coercive ellipticity
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`), whose
-exponent depends only on a bound `ratio` for `Λ / λ`: every such exponent satisfies
-`α (α + n) ≤ (n + 1) / ratio`, and any choice of exponents `α(ratio)` tends to `0` as
-`ratio → ∞`.
+agree ({name}`TauCeti.PDE.UniformlyEllipticOn.isUniformlyEllipticAE_of_ae_isSymm`). The bound
+therefore also applies to the normalized form of De Giorgi's theorem under inverse-coercive
+ellipticity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`),
+whose exponent depends only on a bound $`\mathrm{ratio}` for $`\Lambda / \lambda`: every such
+exponent satisfies $`\alpha (\alpha + n) \le (n + 1) / \mathrm{ratio}`, and any choice of exponents
+$`\alpha(\mathrm{ratio})` tends to $`0` as $`\mathrm{ratio} \to \infty`.
 
-The witness is Meyers' example (`TauCeti.Analysis.PDE.Regularity.Meyers.Example`). For
-`0 < μ ≤ 1` the coefficient field `a = TauCeti.PDE.meyersCoefficient μ` on `ℝ^{n+2}`, with
-eigenvalue `1` in the radial direction and `κ = μ (μ + n) / (n + 1)` in the tangential directions,
-is uniformly elliptic with constants `κ` and `1`, and `u(x) = ‖x‖ ^ (μ - 1) x₀` is a weak solution
-of `div(a ∇u) = 0` lying in `H¹` of every bounded open set. It is `μ`-Hölder
-(`TauCeti.PDE.holderWith_meyersSolution`) and no better at the origin
-(`TauCeti.PDE.not_holderOnWith_meyersSolution`). Taking for `μ` the positive root of
-`μ (μ + n) = (n + 1) λ / Λ` and the field `Λ a`, whose constants are `Λ κ = λ` and `Λ`, gives a
-solution whose precise representative is not `α`-Hölder near the origin for any `α > μ`.
+The witness is Meyers' example ({module}`TauCeti.Analysis.PDE.Regularity.Meyers.Example`). For
+$`0 < \mu \le 1` the coefficient field {forward_lean}`a = TauCeti.PDE.meyersCoefficient μ` on
+$`\mathbb{R}^{n+2}`, with eigenvalue $`1` in the radial direction and
+$`\kappa = \mu (\mu + n) / (n + 1)` in the tangential directions, is uniformly elliptic with
+constants $`\kappa` and $`1`, and $`u(x) = \|x\|^{\mu - 1} x_0` is a weak solution of
+$`\operatorname{div}(a \nabla u) = 0` lying in $`H^1` of every bounded open set. It is $`\mu`-Hölder
+({name}`TauCeti.PDE.holderWith_meyersSolution`) and no better at the origin
+({name}`TauCeti.PDE.not_holderOnWith_meyersSolution`). Taking for $`\mu` the positive root of
+$`\mu (\mu + n) = (n + 1) \lambda / \Lambda` and the field $`\Lambda a`, whose constants are
+$`\Lambda \kappa = \lambda` and $`\Lambda`, gives a solution whose precise representative is not
+$`\alpha`-Hölder near the origin for any $`\alpha > \mu`.
 
 ## Main declarations
 
-* `TauCeti.PDE.mul_add_le_mul_div_of_forall_exists_holderOnWith`: if, on a bounded open set
-  `Ω ⊆ ℝ^{n+2}` containing the origin, every weak solution with measurable symmetric
-  coefficients, uniformly elliptic with constants `λ, Λ`, has a precise representative that is
-  `α`-Hölder on a fixed neighbourhood of the origin, then `α (α + n) ≤ (n + 1) λ / Λ`.
-* `TauCeti.PDE.mul_add_le_mul_div_of_forall_holderOnWith_preciseRepresentative`: the same bound
-  for every exponent with the property stated by De Giorgi's theorem in `ℝ^{n+2}`.
-* `TauCeti.PDE.mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE`:
+* {forward}`TauCeti.PDE.mul_add_le_mul_div_of_forall_exists_holderOnWith`: if, on a bounded open set
+  $`\Omega \subseteq \mathbb{R}^{n+2}` containing the origin, every weak solution with measurable
+  symmetric coefficients, uniformly elliptic with constants $`\lambda, \Lambda`, has a precise
+  representative that is $`\alpha`-Hölder on a fixed neighbourhood of the origin, then
+  $`\alpha (\alpha + n) \le (n + 1) \lambda / \Lambda`.
+* {forward}`TauCeti.PDE.mul_add_le_mul_div_of_forall_holderOnWith_preciseRepresentative`: the same
+  bound for every exponent with the property stated by De Giorgi's theorem in $`\mathbb{R}^{n+2}`.
+* {forward}`TauCeti.PDE.mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE`:
   every exponent with the property stated by the normalized De Giorgi theorem for the ratio bound
-  `ratio ≥ 1` satisfies `α (α + n) ≤ (n + 1) / ratio`.
-* `TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_holderOnWith_of_isUniformlyEllipticAE`:
-  any choice of such exponents `α(ratio)` tends to `0` as `ratio` tends to infinity.
+  $`\mathrm{ratio} \ge 1` satisfies $`\alpha (\alpha + n) \le (n + 1) / \mathrm{ratio}`.
+* {forward}`TauCeti.PDE.tendsto_atTop_nhds_zero_of_forall_holderOnWith_of_isUniformlyEllipticAE`:
+  any choice of such exponents $`\alpha(\mathrm{ratio})` tends to $`0` as $`\mathrm{ratio}` tends to
+  infinity.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
   divergence equations*, Ann. Scuola Norm. Sup. Pisa (3) 17 (1963), 189–206, §5 (the coefficient
   field and the solution in the plane).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.22 (De Giorgi's theorem).
 -/
 
@@ -77,16 +88,20 @@ namespace TauCeti
 
 namespace PDE
 
-/-- **The exponent in De Giorgi's theorem degenerates with the ellipticity ratio.** Let
-`0 < λ ≤ Λ`, let `Ω ⊆ ℝ^{n+2}` be a bounded open set containing the origin and let `s` be a
-neighbourhood of the origin. Suppose that for every measurable coefficient field `a`, symmetric
-and uniformly elliptic on `Ω` with constants `λ, Λ`, every weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0` on `Ω` has a precise representative that is `α`-Hölder on `s`, with some
-constant. Then `α (α + n) ≤ (n + 1) λ / Λ`; in the plane this is `α ≤ √(λ / Λ)`.
+/-- *The exponent in De Giorgi's theorem degenerates with the ellipticity ratio.* Let
+$`0 < \lambda \le \Lambda`, let $`\Omega \subseteq \mathbb{R}^{n+2}` be a bounded open set
+containing the origin and let {lean}`s` be a neighbourhood of the origin. Suppose that for every
+measurable coefficient field $`a`, symmetric and uniformly elliptic on {lean}`Ω` with constants
+$`\lambda, \Lambda`, every weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = 0` on {lean}`Ω` has a precise representative that is
+{lean}`α`-Hölder on {lean}`s`, with some constant. Then
+$`\alpha (\alpha + n) \le (n + 1) \lambda / \Lambda`; in the plane this is
+$`\alpha \le \sqrt{\lambda / \Lambda}`.
 
-The witness is Meyers' solution for the field `Λ a` with `a = TauCeti.PDE.meyersCoefficient μ`
-and `μ (μ + n) = (n + 1) λ / Λ`. It is itself `μ`-Hölder
-(`TauCeti.PDE.holderWith_meyersSolution`), so this example yields no smaller bound. -/
+The witness is Meyers' solution for the field $`\Lambda a` with
+{forward_lean}`a = TauCeti.PDE.meyersCoefficient μ` and
+$`\mu (\mu + n) = (n + 1) \lambda / \Lambda`. It is itself $`\mu`-Hölder
+({name}`TauCeti.PDE.holderWith_meyersSolution`), so this example yields no smaller bound. -/
 theorem mul_add_le_mul_div_of_forall_exists_holderOnWith {n : ℕ} {lam Lam : ℝ} (hlam : 0 < lam)
     (hLam : lam ≤ Lam) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 2)))))
@@ -125,14 +140,18 @@ theorem mul_add_le_mul_div_of_forall_exists_holderOnWith {n : ℕ} {lam Lam : �
   rw [← meyersEigenvalue_eq_iff.1 hμ]
   exact mul_le_mul hαμ (by linarith) (by positivity) hμ0.le
 
-/-- **The exponent of De Giorgi's theorem in `ℝ^{n+2}` satisfies `α (α + n) ≤ (n + 1) λ / Λ`.**
-Let `0 < λ ≤ Λ`. If `α` and `C` have the property stated by De Giorgi's theorem
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`) for Lebesgue measure on `ℝ^{n+2}`,
-namely that for every open `Ω`, every measurable `a` uniformly elliptic on `Ω` with constants
-`λ, Λ` and every weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, the precise representative of
-`u` is `α`-Hölder with constant `C R^(-α - (n + 2) / 2) ‖u‖_{L²(Ω)}` on every `K` whose closed
-`R`-thickening lies in `Ω`, then `α (α + n) ≤ (n + 1) λ / Λ`. So `α` tends to `0` as `Λ / λ`
-tends to infinity; in the plane the bound is `α ≤ √(λ / Λ)`. -/
+/-- *The exponent of De Giorgi's theorem in $`\mathbb{R}^{n+2}` satisfies
+$`\alpha (\alpha + n) \le (n + 1) \lambda / \Lambda`.* Let $`0 < \lambda \le \Lambda`. If {lean}`α`
+and {lean}`C` have the property stated by De Giorgi's theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HolderContinuity")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`)
+for Lebesgue measure on $`\mathbb{R}^{n+2}`, namely that for every open $`\Omega`, every measurable
+$`a` uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda` and every weak solution
+$`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = 0`, the precise representative of $`u`
+is {lean}`α`-Hölder with constant $`C R^{-\alpha - (n + 2) / 2} \|u\|_{L^2(\Omega)}` on every $`K`
+whose closed $`R`-thickening lies in $`\Omega`, then
+$`\alpha (\alpha + n) \le (n + 1) \lambda / \Lambda`. So {lean}`α` tends to $`0` as
+$`\Lambda / \lambda` tends to infinity; in the plane the bound is
+$`\alpha \le \sqrt{\lambda / \Lambda}`. -/
 theorem mul_add_le_mul_div_of_forall_holderOnWith_preciseRepresentative {n : ℕ} {lam Lam : ℝ}
     (hlam : 0 < lam) (hLam : lam ≤ Lam) {α : ℝ≥0} {C : ℝ}
     (h : ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 2)))}
@@ -154,16 +173,19 @@ theorem mul_add_le_mul_div_of_forall_holderOnWith_preciseRepresentative {n : ℕ
   rw [cthickening_closedBall zero_le_one (by norm_num)]
   exact closedBall_subset_ball (by norm_num)
 
-/-- **The exponent of the normalized De Giorgi theorem in `ℝ^{n+2}` satisfies
-`α (α + n) ≤ (n + 1) / ratio`.** Let `ratio ≥ 1` bound the ellipticity ratio. If `α` and `C`
-have the property stated by De Giorgi's theorem under inverse-coercive ellipticity
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`) for Lebesgue
-measure on `ℝ^{n+2}` and the bound `ratio`, namely that for every ball `B(x₀, 2r)`, every
-measurable `a` uniformly elliptic on it in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, and every weak solution `u ∈ H¹(B(x₀, 2r))` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, the precise
-representative of `u` is `α`-Hölder on `B(x₀, r)` with constant
-`C r^(-α) r^(-(n + 2)/2) ‖u‖_{L²(B(x₀, 2r))}`, then `α (α + n) ≤ (n + 1) / ratio`. In the plane
-the bound is `α ≤ 1 / √ratio`. -/
+/-- *The exponent of the normalized De Giorgi theorem in $`\mathbb{R}^{n+2}` satisfies
+$`\alpha (\alpha + n) \le (n + 1) / \mathrm{ratio}`.* Let {lean}`ratio ≥ 1` bound the ellipticity
+ratio. If {lean}`α` and {lean}`C` have the property stated by De Giorgi's theorem under
+inverse-coercive ellipticity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`)
+for Lebesgue measure on $`\mathbb{R}^{n+2}` and the bound {lean}`ratio`, namely that for every ball
+$`B(x_0, 2r)`, every measurable $`a` uniformly elliptic on it in the inverse-coercive sense with
+constants $`\lambda, \Lambda`, $`\Lambda \le \mathrm{ratio} \cdot \lambda`, and every weak solution
+$`u \in H^1(B(x_0, 2r))` of $`-\partial_i(a^{ij} \partial_j u) = 0`, the precise representative of
+$`u` is {lean}`α`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} r^{-(n + 2)/2} \|u\|_{L^2(B(x_0, 2r))}`, then
+$`\alpha (\alpha + n) \le (n + 1) / \mathrm{ratio}`. In the plane the bound is
+{lean}`α ≤ 1 / √ratio`. -/
 theorem mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE {n : ℕ} {ratio : ℝ}
     (hratio : 1 ≤ ratio) {α : ℝ≥0} {C : ℝ}
     (h : ∀ {lam Lam : ℝ} {x₀ : EuclideanSpace ℝ (Fin (n + 2))} {r : ℝ}
@@ -186,13 +208,14 @@ theorem mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE {n : ℕ}
         measurableSet_ball.nullMeasurableSet) (mul_one ratio).ge ham hu⟩
   rwa [one_div, ← div_eq_mul_inv] at this
 
-/-- **The exponent of the normalized De Giorgi theorem tends to zero as the ellipticity ratio
-tends to infinity.** In `ℝ^{n+2}`, let `α(ratio)` and `C(ratio)` have, for every `ratio`, the
-property stated by De Giorgi's theorem under inverse-coercive ellipticity
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`) for the bound
-`ratio` on the ellipticity ratio, as in
-`TauCeti.PDE.mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE`.
-Then `α(ratio) → 0` as `ratio → ∞`. -/
+/-- *The exponent of the normalized De Giorgi theorem tends to zero as the ellipticity ratio tends
+to infinity.* In $`\mathbb{R}^{n+2}`, let $`\alpha(\mathrm{ratio})` and $`C(\mathrm{ratio})` have,
+for every $`\mathrm{ratio}`, the property stated by De Giorgi's theorem under inverse-coercive
+ellipticity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.InverseCoercive")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`)
+for the bound $`\mathrm{ratio}` on the ellipticity ratio, as in
+{name}`TauCeti.PDE.mul_add_le_div_of_forall_holderOnWith_of_isUniformlyEllipticAE`. Then
+$`\alpha(\mathrm{ratio}) \to 0` as $`\mathrm{ratio} \to \infty`. -/
 theorem tendsto_atTop_nhds_zero_of_forall_holderOnWith_of_isUniformlyEllipticAE {n : ℕ}
     {α : ℝ → ℝ≥0} {C : ℝ → ℝ}
     (h : ∀ ratio, ∀ {lam Lam : ℝ} {x₀ : EuclideanSpace ℝ (Fin (n + 2))} {r : ℝ}

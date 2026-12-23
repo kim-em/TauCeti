@@ -11,28 +11,33 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.ContinuousRepresentative
 import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
 import TauCeti.MeasureTheory.Function.LocalRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical second differentiability for Poisson's equation with Hölder data
 
-A weak `H¹` solution of `-Δu = f` with Hölder continuous data has a `C²` representative
+A weak $`H^1` solution of $`-\Delta u = f` with Hölder continuous data has a $`C^2` representative
 solving the equation pointwise in the interior. No boundary condition or regularity of the
 domain boundary is needed.
 
-The Hölder estimates for weak second derivatives in `Hessian.Holder` alone do not assert
-classical differentiability of the solution. Here continuous representatives of these fields
-first give `C¹` representatives of the first derivatives, by
-`HasWeakFDerivOn.exists_contDiffOn_one_ae_eq`. Their assembly into a `C¹` weak derivative of
-`u` then gives a `C²` representative. This requires no extra derivatives of the data. Where
-the data is locally Hölder, this `C²` representative is the precise representative of `u`, so
-the precise representative is a classical solution there.
+The Hölder estimates for weak second derivatives in
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.Holder` alone do not assert classical
+differentiability of the solution. Here continuous representatives of these fields first give $`C^1`
+representatives of the first derivatives, by
+{name (full := TauCeti.HasWeakFDerivOn.exists_contDiffOn_one_ae_eq)}`HasWeakFDerivOn.exists_contDiffOn_one_ae_eq`.
+Their assembly into a $`C^1` weak derivative of $`u` then gives a $`C^2` representative. This
+requires no extra derivatives of the data. Where the data is locally Hölder, this $`C^2`
+representative is the precise representative of $`u`, so the precise representative is a classical
+solution there.
 
 The result is a regularity statement, not a quantitative Schauder estimate: no estimate of
-the `C^{2,α}` norm in terms of the data and the value of `u` is asserted here.
+the $`C^{2,\alpha}` norm in terms of the data and the value of $`u` is asserted here.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 4.6.
 -/
 
@@ -48,12 +53,12 @@ namespace TauCeti.PDE
 
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- A weak solution of `-Δu = f` with Hölder data has a `C²` representative on an open
+/-- A weak solution of $`-\Delta u = f` with Hölder data has a $`C^2` representative on an open
 set whose positive thickening lies in a relatively compact subdomain. Hölder control of
 the data is needed only on this thickening, rather than throughout the original domain.
-The auxiliary subdomain `V` supplies a compactness margin; no Hölder control is required
+The auxiliary subdomain {lean}`V` supplies a compactness margin; no Hölder control is required
 outside the thickening. For data locally Hölder throughout the original domain, use
-`exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith`. -/
+{forward}`exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith`. -/
 theorem exists_contDiffOn_two_ae_eq_on_of_holderOnWith
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {u : W1p volume Omega 2} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -91,12 +96,12 @@ theorem exists_contDiffOn_two_ae_eq_on_of_holderOnWith
   obtain ⟨g, hg, hug, -⟩ := huD.exists_contDiffOn_succ_ae_eq (n := 1) hD
   exact ⟨g, by exact_mod_cast hg, hug⟩
 
-/-- **Classical second differentiability for Poisson's equation with Hölder data.**
-Let `0 < α < 1`. A weak `H¹(Ω)` solution of `-Δu = f`, with `f ∈ L²(Ω)` and `f` locally
-`α`-Hölder on `Ω`, agrees almost everywhere with a `C²` function `g` satisfying `-Δg = f`
-at every point of `Ω`. The Hölder constants and neighbourhoods may vary with the point.
-No boundary condition or boundary regularity is assumed. This does not assert a quantitative
-Schauder norm estimate. -/
+/-- *Classical second differentiability for Poisson's equation with Hölder data.* Let
+$`0 < \alpha < 1`. A weak $`H^1(\Omega)` solution of $`-\Delta u = f`, with $`f \in L^2(\Omega)` and
+{lean}`f` locally {lean}`α`-Hölder on $`\Omega`, agrees almost everywhere with a $`C^2` function
+$`g` satisfying $`-\Delta g = f` at every point of $`\Omega`. The Hölder constants and
+neighbourhoods may vary with the point. No boundary condition or boundary regularity is assumed.
+This does not assert a quantitative Schauder norm estimate. -/
 theorem exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {u : W1p volume Omega 2} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -146,10 +151,11 @@ theorem exists_contDiffOn_two_ae_eq_and_neg_laplacian_eq_of_locally_holderOnWith
     (by positivity) hSV
   exact ⟨S, ball_mem_nhds x (by positivity), g, hg, hug⟩
 
-/-- **The precise representative is a classical solution.** Let `u ∈ H¹(Ω)` be a weak solution
-of `-Δu = f` with `f ∈ L²(Ω)`, and let `U ⊆ Ω` be open. If `f` is locally `α`-Hölder on `U`, with
-`0 < α < 1`, then the precise representative of `u` is of class `C²` on `U` and solves
-`-Δu = f` at every point of `U`. -/
+/-- *The precise representative is a classical solution.* Let $`u \in H^1(\Omega)` be a weak
+solution of $`-\Delta u = f` with $`f \in L^2(\Omega)`, and let $`U \subseteq \Omega` be open. If
+{lean}`f` is locally {lean}`α`-Hölder on {lean}`U`, with $`0 < \alpha < 1`, then the precise
+representative of {lean}`u` is of class $`C^2` on {lean}`U` and solves $`-\Delta u = f` at every
+point of {lean}`U`. -/
 theorem contDiffOn_preciseRepresentative_and_neg_laplacian_eq
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {u : W1p volume Omega 2} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}

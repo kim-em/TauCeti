@@ -18,67 +18,78 @@ import TauCeti.MeasureTheory.Function.Lp.BoundedFactor
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Topology.EMetricSpace.Lipschitz
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The interior `H³` estimate
+# The interior $`H^3` estimate
 
-Let `a` be uniformly elliptic on `B = B(x₀, 8 r)` with constants `λ ≤ Λ`, with entries of class
-`C¹` there, `x ↦ a(x)` `K`-Lipschitz and every directional derivative `∂ᵥa` `K' ‖v‖`-Lipschitz on
-`B`, in the operator norm of the attached bilinear forms; let the drift `b` and the mass `c` be
-essentially bounded on `Ω ⊇ B`, and Lipschitz on `B`, with constants `β'` and `γ'`, and bounded
-there by `β` and `γ`. Let `u ∈ H¹(Ω)` be a weak solution of
+Let $`a` be uniformly elliptic on $`B = B(x_0, 8 r)` with constants $`\lambda \le \Lambda`, with
+entries of class $`C^1` there, $`x \mapsto a(x)` $`K`-Lipschitz and every directional derivative
+$`\partial_v a` $`K' \|v\|`-Lipschitz on $`B`, in the operator norm of the attached bilinear forms;
+let the drift $`b` and the mass $`c` be essentially bounded on $`\Omega \supseteq B`, and Lipschitz
+on $`B`, with constants $`\beta'` and $`\gamma'`, and bounded there by $`\beta` and $`\gamma`. Let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`,
 
-with no boundary condition, where `f ∈ L²(Ω)` agrees on `B` with some `f₁ ∈ H¹(B)`. This file
-proves the **interior `H³` estimate** (in the `TauCeti.PDE` namespace,
-`UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball`): `u` lies in
-`H³(B(x₀, r))`, with
+with no boundary condition, where $`f \in L^2(\Omega)` agrees on $`B` with some $`f_1 \in H^1(B)`.
+This file proves the *interior $`H^3` estimate* (in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball)}`UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball`):
+$`u` lies in $`H^3(B(x_0, r))`, with
 
-`‖D³u‖_{L²(B(x₀, r))} ≤ C (‖∇f₁‖ / λ + ‖f‖ / (λ r) + ‖u‖ / r³)`,
+$`\|D^3u\|_{L^2(B(x_0, r))} \le C (\|\nabla f_1\| / \lambda + \|f\| / (\lambda r) + \|u\| / r^3)`,
 
-the norms on the right being those of `L²(B)`, where `C` depends only on the dimension and on a
-bound `M` for the dimensionless coefficient parameters
+the norms on the right being those of $`L^2(B)`, where $`C` depends only on the dimension and on a
+bound $`M` for the dimensionless coefficient parameters
 
-`Λ / λ`, `r β / λ`, `r K / λ`, `r² γ / λ`, `r² K' / λ`, `r² β' / λ`, `r³ γ' / λ`.
+$`\Lambda / \lambda`, $`r \beta / \lambda`, $`r K / \lambda`, $`r^2 \gamma / \lambda`,
+$`r^2 K' / \lambda`, $`r^2 \beta' / \lambda`, $`r^3 \gamma' / \lambda`.
 
-This is the case `k = 1` of the higher interior estimate of Evans (§6.3.1, Theorem 2) and
+This is the case $`k = 1` of the higher interior estimate of Evans (§6.3.1, Theorem 2) and
 Gilbarg–Trudinger (Theorem 8.10), with the constant in the scaled form in which it does not depend
 on the coefficients beyond these parameters. The qualitative estimate
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top` is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top` is
 obtained from the closed graph theorem, and its constant depends on the coefficients themselves.
 
 ## The argument
 
-* **The second derivatives of `u`.** The interior `H²` estimate on a set at positive distance from
-  the boundary (in the `TauCeti.PDE.UniformlyEllipticOn` namespace,
-  `exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`, and
-  `TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`) bounds the second derivatives
-  and the gradient of `u` on `V = B(x₀, 6 r)` by `‖f‖` and `‖u‖` on `B`.
-* **The differentiated equation.** Along every direction `e`, the derivative `d = ∂ₑu` lies in
-  `H¹(V)` and satisfies `∫ ∇φᵀ a ∇d = -∫ (f - ⟪b, ∇u⟫ - c u) ∂ₑφ - ∫ ∇φᵀ (∂ₑa) ∇u` for every test
-  function `φ` on `V` (in the `TauCeti.PDE.UniformlyEllipticOn` namespace,
-  `exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`).
-  The Leibniz rule with Lipschitz factors (`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`)
-  moves both derivatives on the right off the test function: the right-hand side is integration
-  against `∂ₑ(f - ⟪b, ∇u⟫ - c u) + ∑ᵢⱼ ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)`, a function in `L²(V)` whose norm is
-  bounded by `‖∇f₁‖` and the coefficient parameters times the norms of `u`, `∇u` and `D²u` on `V`.
-* **The second derivatives of `d`.** The interior `H²` estimate on balls for the principal
-  equation (in the `TauCeti.PDE.UniformlyEllipticOn` namespace,
-  `exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`), applied to `d` on `B(x₀, r)`
-  with `B(x₀, 4 r) ⊆ V`, bounds the second derivatives of `d`.
-* **Assembly.** The derivatives `∂ₗu` along an orthonormal basis lie in `H²(B(x₀, r))`, so `u`
-  lies in `H³(B(x₀, r))`
-  (`TauCeti.Wkp.exists_value_eq_and_lineDerivL_eq_of_forall_hasWeakLineDerivOn`), and its third
-  derivative is bounded by those of the `∂ₗu`
-  (`TauCeti.Wkp.norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL`).
+* *The second derivatives of $`u`.* The interior $`H^2` estimate on a set at positive distance from
+  the boundary (in the {name}`TauCeti.PDE.UniformlyEllipticOn` namespace,
+  {name (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening)}`exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`,
+  and {name}`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`) bounds the second
+  derivatives and the gradient of $`u` on $`V = B(x_0, 6 r)` by $`\|f\|` and $`\|u\|` on $`B`.
+* *The differentiated equation.* Along every direction $`e`, the derivative $`d = \partial_e u` lies
+  in $`H^1(V)` and satisfies
+  $`\int \nabla\varphi^T a \nabla d = -\int (f - \langle b, \nabla u \rangle - c u) \partial_e\varphi - \int \nabla\varphi^T (\partial_e a) \nabla u`
+  for every test function $`\varphi` on $`V` (in the {name}`TauCeti.PDE.UniformlyEllipticOn`
+  namespace,
+  {name (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn)}`exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`).
+  The Leibniz rule with Lipschitz factors
+  ({name}`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`) moves both derivatives on the right
+  off the test function: the right-hand side is integration against
+  $`\partial_e(f - \langle b, \nabla u \rangle - c u) + \sum_{ij} \partial_i((\partial_e a^{ij}) \partial_j u)`,
+  a function in $`L^2(V)` whose norm is bounded by $`\|\nabla f_1\|` and the coefficient parameters
+  times the norms of $`u`, $`\nabla u` and $`D^2u` on $`V`.
+* *The second derivatives of $`d`.* The interior $`H^2` estimate on balls for the principal equation
+  (in the {name}`TauCeti.PDE.UniformlyEllipticOn` namespace,
+  {name (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball)}`exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`),
+  applied to $`d` on $`B(x_0, r)` with $`B(x_0, 4 r) \subseteq V`, bounds the second derivatives of
+  $`d`.
+* *Assembly.* The derivatives $`\partial_l u` along an orthonormal basis lie in $`H^2(B(x_0, r))`,
+  so $`u` lies in $`H^3(B(x_0, r))`
+  ({name}`TauCeti.Wkp.exists_value_eq_and_lineDerivL_eq_of_forall_hasWeakLineDerivOn`), and its
+  third derivative is bounded by those of the $`\partial_l u`
+  ({name}`TauCeti.Wkp.norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL`).
 
-The dimensionless parameters make every term scale like `‖∇f₁‖ / λ`, `‖f‖ / (λ r)` or `‖u‖ / r³`.
+The dimensionless parameters make every term scale like $`\|\nabla f_1\| / \lambda`,
+$`\|f\| / (\lambda r)` or $`\|u\| / r^3`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
 -/
 
@@ -100,14 +111,16 @@ local notation "eb" => EuclideanSpace.basisFun ι ℝ
 
 /-! ### The differentiated equation -/
 
-/-- **The derivative of the forcing of the principal equation.** On an open set `V`, let `f` have
-the weak derivative `Df` in the direction `e`, let `w` have the weak derivative `⟪g, e⟫`, and let
-each coordinate `⟪g, eⱼ⟫` have a weak derivative `Gⱼ` in the direction `e`. For a Lipschitz drift
-`b` and a Lipschitz mass `c`, the function `f - ⟪b, g⟫ - c w` then has the weak derivative
+/-- *The derivative of the forcing of the principal equation.* On an open set {lean}`V`, let
+{lean}`f` have the weak derivative {lean}`Df` in the direction {lean}`e`, let {lean}`w` have the
+weak derivative $`\langle g, e \rangle`, and let each coordinate $`\langle g, e_j \rangle` have a
+weak derivative $`G_j` in the direction {lean}`e`. For a Lipschitz drift {lean}`b` and a Lipschitz
+mass {lean}`c`, the function $`f - \langle b, g \rangle - c w` then has the weak derivative
 
-`Df - ∑ⱼ (⟪b, eⱼ⟫ Gⱼ + ∂ₑ⟪b, eⱼ⟫ ⟪g, eⱼ⟫) - (c ⟪g, e⟫ + (∂ₑc) w)`
+$`Df - \sum_j (\langle b, e_j \rangle G_j + \partial_e\langle b, e_j \rangle \langle g, e_j \rangle) - (c \langle g, e \rangle + (\partial_e c) w)`
 
-in the direction `e`. For `g = ∇u` and `w = u` this is the derivative of `f - ⟪b, ∇u⟫ - c u`. -/
+in the direction {lean}`e`. For $`g = \nabla u` and $`w = u` this is the derivative of
+$`f - \langle b, \nabla u \rangle - c u`. -/
 private theorem hasWeakLineDerivOn_sub_inner_sub_mul {V : Opens E} {f Df w : E → ℝ}
     {b g : E → E} {c : E → ℝ} {β' γ' : ℝ≥0} (hb : LipschitzOnWith β' b V)
     (hc : LipschitzOnWith γ' c V) {e : E} (hf : HasWeakLineDerivOn mu V f Df e)
@@ -129,9 +142,10 @@ private theorem hasWeakLineDerivOn_sub_inner_sub_mul {V : Opens E} {f Df w : E �
   rw [← hbg] at hsum
   convert (hf.sub hsum).sub hcw using 1
 
-/-- The row `∑ⱼ βᵢⱼ ⟪g, eⱼ⟫` of a locally Lipschitz matrix field applied to `g` has the weak
-derivative `∑ⱼ (βᵢⱼ Gⱼᵢ + ∂ᵢβᵢⱼ ⟪g, eⱼ⟫)` along `eᵢ`, when each coordinate `⟪g, eⱼ⟫` has the weak
-derivative `Gⱼᵢ` along `eᵢ`. -/
+/-- The row $`\sum_j \beta_{ij} \langle g, e_j \rangle` of a locally Lipschitz matrix field applied
+to {lean}`g` has the weak derivative
+$`\sum_j (\beta_{ij} G_{ji} + \partial_i\beta_{ij} \langle g, e_j \rangle)` along $`e_i`, when each
+coordinate $`\langle g, e_j \rangle` has the weak derivative $`G_{ji}` along $`e_i`. -/
 private theorem hasWeakLineDerivOn_sum_mul_inner {V : Opens E}
     {β : ι → ι → E → ℝ} (hβ : ∀ i j, LocallyLipschitzOn (V : Set E) (β i j)) {g : E → E}
     {G : ι → ι → E → ℝ}
@@ -143,13 +157,15 @@ private theorem hasWeakLineDerivOn_sum_mul_inner {V : Opens E}
     (hG i j).locallyLipschitzOn_smul (hβ i j)
   simpa only [smul_eq_mul] using this
 
-/-- **The divergence of a Lipschitz matrix field applied to a gradient.** On an open set `V`, let
-`β` be a matrix of locally Lipschitz functions and let each coordinate `⟪g, eⱼ⟫` of `g` have the
-weak derivative `Gⱼᵢ` in the direction `eᵢ`. Then for every test function `φ` on `V`,
+/-- *The divergence of a Lipschitz matrix field applied to a gradient.* On an open set {lean}`V`,
+let {lean}`β` be a matrix of locally Lipschitz functions and let each coordinate
+$`\langle g, e_j \rangle` of {lean}`g` have the weak derivative $`G_{ji}` in the direction $`e_i`.
+Then for every test function {lean}`φ` on {lean}`V`,
 
-`∫_V ∇φᵀ β g = -∫_V φ ∑ᵢⱼ (βᵢⱼ Gⱼᵢ + ∂ᵢβᵢⱼ ⟪g, eⱼ⟫)`:
+$`\int_V \nabla\varphi^T \beta g = -\int_V \varphi \sum_{ij} (\beta_{ij} G_{ji} + \partial_i\beta_{ij} \langle g, e_j \rangle)`:
 
-the divergence of the field `β g` is the function `∑ᵢⱼ ∂ᵢ(βᵢⱼ ⟪g, eⱼ⟫)`. -/
+the divergence of the field $`\beta g` is the function
+$`\sum_{ij} \partial_i(\beta_{ij} \langle g, e_j \rangle)`. -/
 private theorem setIntegral_matrixBilinearForm_gradient_eq_neg {V : Opens E}
     {β : ι → ι → E → ℝ} (hβ : ∀ i j, LocallyLipschitzOn (V : Set E) (β i j)) {g : E → E}
     {G : ι → ι → E → ℝ}
@@ -182,8 +198,8 @@ private theorem setIntegral_matrixBilinearForm_gradient_eq_neg {V : Opens E}
   · exact (integrable_lineDeriv_smul_of_locallyIntegrableOn (hh i).locallyIntegrableOn φ
       (eb i)).integrableOn
 
-/-- On an open set `V`, a function bounded by `B` and continuous there, times a square integrable
-function `h`, is an element of `L²(V)` of norm at most `B ‖h‖`. -/
+/-- On an open set {lean}`V`, a function bounded by {lean}`B` and continuous there, times a square
+integrable function {lean}`h`, is an element of $`L^2(V)` of norm at most $`B \|h\|`. -/
 private theorem exists_lp_smul_and_norm_le_of_continuousOn {X : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} {V : Opens X} {β h : X → ℝ}
     {B : ℝ} (hβ : ContinuousOn β V) (hB : ∀ x ∈ V, |β x| ≤ B) (hh : MemLp h 2 (μ.restrict V)) :
@@ -194,8 +210,9 @@ private theorem exists_lp_smul_and_norm_le_of_continuousOn {X : Type*} [Topologi
       (Real.norm_eq_abs _).trans_le (hB x hx))
 
 omit [mu.IsAddHaarMeasure] in
-/-- On an open set `V`, the derivative along `e` of a `K`-Lipschitz function, times a square
-integrable function `h`, is an element of `L²(V)` of norm at most `K ‖e‖ ‖h‖`. -/
+/-- On an open set {lean}`V`, the derivative along {lean}`e` of a {lean}`K`-Lipschitz function,
+times a square integrable function {lean}`h`, is an element of $`L^2(V)` of norm at most
+$`K \|e\| \|h\|`. -/
 private theorem exists_lp_lineDeriv_smul_and_norm_le {V : Opens E} {β h : E → ℝ} {K : ℝ≥0}
     (hβ : LipschitzOnWith K β V) (e : E) (hh : MemLp h 2 (mu.restrict V)) :
     ∃ P : Lp ℝ 2 (mu.restrict V), ⇑P =ᵐ[mu.restrict V] (fun x => lineDeriv ℝ β x e • h x) ∧
@@ -206,14 +223,15 @@ private theorem exists_lp_lineDeriv_smul_and_norm_le {V : Opens E} {β h : E →
       norm_lineDeriv_le_of_lipschitzOn ℝ (V.isOpen.mem_nhds hx) hβ)
 
 omit [mu.IsAddHaarMeasure] in
-/-- **The derivative of the lower-order forcing in `L²`.** On an open set `V`, let `b` and `c` be
-Lipschitz and bounded by `β₀` and `γ`, let `Df`, `g` and `w` be square integrable, and let
-`G j ∈ L²(V)` have norm at most `S ‖e‖`. Then the function
+/-- *The derivative of the lower-order forcing in $`L^2`.* On an open set {lean}`V`, let {lean}`b`
+and {lean}`c` be Lipschitz and bounded by {lean}`β₀` and {lean}`γ`, let {lean}`Df`, {lean}`g` and
+{lean}`w` be square integrable, and let $`G j \in L^2(V)` have norm at most $`S \|e\|`. Then the
+function
 
-`Df - ∑ⱼ (⟪b, eⱼ⟫ Gⱼ + ∂ₑ⟪b, eⱼ⟫ ⟪g, eⱼ⟫) - (c ⟪g, e⟫ + (∂ₑc) w)`
+$`Df - \sum_j (\langle b, e_j \rangle G_j + \partial_e\langle b, e_j \rangle \langle g, e_j \rangle) - (c \langle g, e \rangle + (\partial_e c) w)`
 
-lies in `L²(V)`, with norm at most `‖Df‖ + ‖e‖ (n β₀ S + (n β' + γ) ‖g‖ + γ' ‖w‖)` in
-dimension `n`. -/
+lies in $`L^2(V)`, with norm at most
+$`\|Df\| + \|e\| (n \beta_0 S + (n \beta' + \gamma) \|g\| + \gamma' \|w\|)` in dimension $`n`. -/
 private theorem exists_lp_sub_sum_sub_le {V : Opens E} {e : E} {b g : E → E}
     {c Df w : E → ℝ} {β₀ γ S : ℝ} {β' γ' : ℝ≥0} (hβ₀ : 0 ≤ β₀) (hγ : 0 ≤ γ)
     (hb : ∀ x ∈ V, ‖b x‖ ≤ β₀) (hb' : LipschitzOnWith β' b V)
@@ -267,10 +285,11 @@ private theorem exists_lp_sub_sum_sub_le {V : Opens E} {e : E} {b g : E → E}
     linear_combination h₂
 
 omit [mu.IsAddHaarMeasure] in
-/-- **The divergence term in `L²`.** On an open set `V`, let `β` be a matrix of
-`K' ‖e‖`-Lipschitz functions bounded by `K ‖e‖`, let `g` be square integrable, and let
-`G j i ∈ L²(V)` have norm at most `S`. Then the function `∑ᵢⱼ (βᵢⱼ Gⱼᵢ + ∂ᵢβᵢⱼ ⟪g, eⱼ⟫)` lies in
-`L²(V)`, with norm at most `‖e‖ n² (K S + K' ‖g‖)` in dimension `n`. -/
+/-- *The divergence term in $`L^2`.* On an open set {lean}`V`, let {lean}`β` be a matrix of
+$`K' \|e\|`-Lipschitz functions bounded by $`K \|e\|`, let {lean}`g` be square integrable, and let
+$`G j i \in L^2(V)` have norm at most {lean}`S`. Then the function
+$`\sum_{ij} (\beta_{ij} G_{ji} + \partial_i\beta_{ij} \langle g, e_j \rangle)` lies in $`L^2(V)`,
+with norm at most $`\|e\| n^2 (K S + K' \|g\|)` in dimension $`n`. -/
 private theorem exists_lp_sum_sum_le {V : Opens E} {e : E} {g : E → E} {β : ι → ι → E → ℝ}
     {K S : ℝ} {K' : ℝ≥0} (hK : 0 ≤ K) (hβ : ∀ i j, ∀ x ∈ V, |β i j x| ≤ K * ‖e‖)
     (hβ' : ∀ i j, LipschitzOnWith (K' * ‖e‖₊) (β i j) V) (hg : MemLp g 2 (mu.restrict V))
@@ -306,15 +325,17 @@ private theorem exists_lp_sum_sum_le {V : Opens E} {e : E} {g : E → E} {β : �
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   ring
 
-/-- **The forcing of the differentiated equation.** On an open set `V`, in the setting of
-`exists_lp_sub_sum_sub_le` and `exists_lp_sum_sum_le`, let moreover `f` have the weak derivative
-`Df` along `e`, `w` the weak derivative `⟪g, e⟫` along `e`, and each `⟪g, eⱼ⟫` the weak derivative
-`G j y` along every `y`. Then the right-hand side of the differentiated equation,
+/-- *The forcing of the differentiated equation.* On an open set {lean}`V`, in the setting of
+{name}`exists_lp_sub_sum_sub_le` and {name}`exists_lp_sum_sum_le`, let moreover {lean}`f` have the
+weak derivative {lean}`Df` along {lean}`e`, {lean}`w` the weak derivative $`\langle g, e \rangle`
+along {lean}`e`, and each $`\langle g, e_j \rangle` the weak derivative $`G(j, y)` along every $`y`.
+Then the right-hand side of the differentiated equation,
 
-`φ ↦ -∫_V (f - ⟪b, g⟫ - c w) ∂ₑφ - ∫_V ∇φᵀ β g`,
+$`\varphi \mapsto -\int_V (f - \langle b, g \rangle - c w) \partial_e\varphi - \int_V \nabla\varphi^T \beta g`,
 
-is integration against some `h ∈ L²(V)` with
-`‖h‖ ≤ ‖Df‖ + ‖e‖ ((n β₀ + n² K) S + (n β' + γ + n² K') ‖g‖ + γ' ‖w‖)` in dimension `n`. -/
+is integration against some $`h \in L^2(V)` with
+$`\|h\| \le \|Df\| + \|e\| ((n \beta_0 + n^2 K) S + (n \beta' + \gamma + n^2 K') \|g\| + \gamma' \|w\|)`
+in dimension $`n`. -/
 private theorem exists_lp_forcing_lineDeriv {V : Opens E} {e : E} {b g : E → E}
     {c f Df w : E → ℝ} {β : ι → ι → E → ℝ} {β₀ γ K S : ℝ} {β' γ' K' : ℝ≥0} (hβ₀ : 0 ≤ β₀)
     (hγ : 0 ≤ γ) (hK : 0 ≤ K)
@@ -362,13 +383,16 @@ private theorem exists_lp_forcing_lineDeriv {V : Opens E} {e : E} {b g : E → E
   rw [hx, Pi.add_apply]
   ring
 
-/-- **The differentiated equation against test functions.** Let `B ⊆ Ω` be open, let `a` be
-uniformly elliptic on `B` with entries of class `C¹` there, let `b` and `c` be essentially bounded,
-and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`. Let `V` have
-compact closure in `B`. Then in every direction `e` the weak derivative `d = ∂ₑu` lies in `H¹(V)`
-and satisfies, for every test function `φ` on `V`,
+/-- *The differentiated equation against test functions.* Let $`B \subseteq \Omega` be open, let
+{lean}`a` be uniformly elliptic on {lean}`B` with entries of class $`C^1` there, let {lean}`b` and
+{lean}`c` be essentially bounded, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`. Let
+{lean}`V` have compact closure in {lean}`B`. Then in every direction {lean}`e` the weak derivative
+$`d = \partial_e u` lies in $`H^1(V)` and satisfies, for every test function $`\varphi` on
+{lean}`V`,
 
-`∫_V ∇φᵀ a ∇d = -∫_V (f - ⟪b, ∇u⟫ - c u) ∂ₑφ - ∫_V ∇φᵀ (∂ₑa) ∇u`. -/
+$`\int_V \nabla\varphi^T a \nabla d = -\int_V (f - \langle b, \nabla u \rangle - c u) \partial_e\varphi - \int_V \nabla\varphi^T (\partial_e a) \nabla u`.
+-/
 private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub [DecidableEq ι]
     {Omega B V : Opens E} {a : E → Matrix ι ι ℝ} {b : E → E} {c : E → ℝ} {lam Lam : ℝ}
     {f : Lp ℝ 2 (mu.restrict Omega)} {u : W1p mu Omega 2} (hBΩ : B ≤ Omega)
@@ -421,18 +445,21 @@ private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub [Decidable
     filter_upwards [hgu] with x h₁
     rw [h₁]
 
-/-- **The differentiated equation as a weak solution.** Let `B ⊆ Ω` be open, let `a` be uniformly
-elliptic on `B` with entries of class `C¹` there, `x ↦ a(x)` `K`-Lipschitz and each `∂ᵥa`
-`K' ‖v‖`-Lipschitz on `B`, let `b` and `c` be essentially bounded on `Ω`, and Lipschitz and
-bounded by `β` and `γ` on `B`, let `f` agree on `B` with some `f₁ ∈ H¹(B)`, and let `u ∈ H¹(Ω)`
-be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`. Let `V` have compact closure in
-`B`, and let each `⟪∇u, eⱼ⟫` have a weak derivative `G j y ∈ L²(V)` along every `y`, of norm at
-most `S ‖y‖`. Then in every direction `e` the weak derivative `∂ₑu` lies in `H¹(V)` and solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = h` in `V` for some `h ∈ L²(V)` with
+/-- *The differentiated equation as a weak solution.* Let $`B \subseteq \Omega` be open, let
+{lean}`a` be uniformly elliptic on {lean}`B` with entries of class $`C^1` there, $`x \mapsto a(x)`
+{lean}`K`-Lipschitz and each $`\partial_v a` $`K' \|v\|`-Lipschitz on {lean}`B`, let {lean}`b` and
+{lean}`c` be essentially bounded on $`\Omega`, and Lipschitz and bounded by {lean}`β` and {lean}`γ`
+on {lean}`B`, let {lean}`f` agree on {lean}`B` with some $`f_1 \in H^1(B)`, and let
+$`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`. Let
+{lean}`V` have compact closure in {lean}`B`, and let each $`\langle \nabla u, e_j \rangle` have a
+weak derivative $`G j y \in L^2(V)` along every $`y`, of norm at most $`S \|y\|`. Then in every
+direction {lean}`e` the weak derivative $`\partial_e u` lies in $`H^1(V)` and solves
+$`-\partial_i(a^{ij} \partial_j(\partial_e u)) = h` in {lean}`V` for some $`h \in L^2(V)` with
 
-`‖h‖ ≤ ‖e‖ ‖∇f₁‖ + ‖e‖ ((n β + n² K) S + (n β' + γ + n² K') ‖∇u‖ + γ' ‖u‖)`,
+$`\|h\| \le \|e\| \|\nabla f_1\| + \|e\| ((n \beta + n^2 K) S + (n \beta' + \gamma + n^2 K') \|\nabla u\| + \gamma' \|u\|)`,
 
-the norms of `u` and `∇u` being those of `L²(V)`. -/
+the norms of {lean}`u` and $`\nabla u` being those of $`L^2(V)`. -/
 private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_and_norm_le [DecidableEq ι]
     {Omega B V : Opens E} {a : E → Matrix ι ι ℝ} {b : E → E} {c : E → ℝ}
     {lam Lam β γ S : ℝ} {K K' β' γ' : ℝ≥0} {f : Lp ℝ 2 (mu.restrict Omega)}
@@ -506,12 +533,12 @@ private theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_and_norm_le [Decid
     rw [Lp.norm_def]
     exact Lp.toReal_eLpNorm_restrict_mono _ hVBs le_rfl
 
-/-! ### The interior `H³` estimate on balls -/
+/-! ### The interior $`H^3` estimate on balls -/
 
-/-- The arithmetic of the interior `H³` estimate: the bound on the third derivatives by the
-forcing of the differentiated equation, with the second derivatives bounded by `S` and the gradient
-by `Γ`, and the dimensionless coefficient parameters at most `M`, is a bound by
-`‖∇f₁‖ / λ + ‖f‖ / (λ r) + ‖u‖ / r³` alone. -/
+/-- The arithmetic of the interior $`H^3` estimate: the bound on the third derivatives by the
+forcing of the differentiated equation, with the second derivatives bounded by {lean}`S` and the
+gradient by {lean}`Γ`, and the dimensionless coefficient parameters at most {lean}`M`, is a bound by
+$`\|\nabla f_1\| / \lambda + \|f\| / (\lambda r) + \|u\| / r^3` alone. -/
 private theorem le_mul_add_div_add_div_of_le {n M C₀ C₁ C₂ lam r A F U U₆ Γ S β γ K β' γ' K' N : ℝ}
     (hn : 0 ≤ n) (hM : 0 ≤ M) (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hlam : 0 < lam)
     (hr : 0 < r) (hA : 0 ≤ A) (hF : 0 ≤ F) (hU : 0 ≤ U) (hU₆ : 0 ≤ U₆) (hU₆U : U₆ ≤ U)
@@ -571,10 +598,12 @@ private theorem le_mul_add_div_add_div_of_le {n M C₀ C₁ C₂ lam r A F U U�
     _ ≤ n ^ 3 * (C₀ * (C' * (A / lam + Y + Z))) := by gcongr
     _ = _ := by ring
 
-/-- **Assembling `H³` from second derivatives of first derivatives.** Let `W ⊆ V ⊆ Ω` be open,
-let `u ∈ H¹(Ω)` have, along each `eₗ`, a weak derivative `d l ∈ H¹(V)` on `V`, and let each
-coordinate `⟪∇(d l), eⱼ⟫` have on `W` a weak derivative of `L²` norm at most `A` along each `eᵢ`.
-Then `u` agrees on `W` with some `U ∈ W^{3,2}(W)` with `‖D³U‖ ≤ n³ A` in dimension `n`. -/
+/-- *Assembling $`H^3` from second derivatives of first derivatives.* Let
+$`W \subseteq V \subseteq \Omega` be open, let $`u \in H^1(\Omega)` have, along each $`e_l`, a weak
+derivative $`d l \in H^1(V)` on {lean}`V`, and let each coordinate
+$`\langle \nabla(d(l)), e_j \rangle` have on {lean}`W` a weak derivative of $`L^2` norm at most
+{lean}`A` along each $`e_i`. Then {lean}`u` agrees on {lean}`W` with some $`U \in W^{3,2}(W)` with
+$`\|D^3U\| \le n^3 A` in dimension $`n`. -/
 private theorem exists_wkp_three_value_ae_eq_and_norm_le {Omega V W : Opens E} (hWV : W ≤ V)
     (hVΩ : V ≤ Omega) (u : W1p mu Omega 2) (d : ι → W1p mu V 2)
     (hd : ∀ l, HasWeakLineDerivOn mu V (W1p.value u) (W1p.value (d l)) (eb l)) {A : ℝ}
@@ -609,13 +638,14 @@ private theorem exists_wkp_three_value_ae_eq_and_norm_le {Omega V W : Opens E} (
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   ring
 
-/-- **The interior `H²` data on `B(x₀, 6 r)`.** Fix `M`. There are constants `C₁` and `C₂`,
-depending only on the dimension and on `M`, with the following property. Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`
-on `B(x₀, 8 r)`, each coordinate `⟪∇u, eⱼ⟫` has on `B(x₀, 6 r)` a weak derivative along every `y`
-of `L²` norm at most `C₁ (‖f‖ / λ + ‖u‖ / (2 r)²) ‖y‖`, and
-`‖∇u‖_{L²(B(x₀, 6 r))} ≤ C₂ (2 r ‖f‖ / λ + ‖u‖ / (2 r))`, the norms on the right being those of
-`L²(B(x₀, 8 r))`. -/
+/-- *The interior $`H^2` data on $`B(x_0, 6 r)`.* Fix {lean}`M`. There are constants $`C_1` and
+$`C_2`, depending only on the dimension and on {lean}`M`, with the following property. Under the
+hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`
+on $`B(x_0, 8 r)`, each coordinate $`\langle \nabla u, e_j \rangle` has on $`B(x_0, 6 r)` a weak
+derivative along every $`y` of $`L^2` norm at most $`C_1 (\|f\| / \lambda + \|u\| / (2 r)^2) \|y\|`,
+and $`\|\nabla u\|_{L^2(B(x_0, 6 r))} \le C_2 (2 r \|f\| / \lambda + \|u\| / (2 r))`, the norms on
+the right being those of $`L^2(B(x_0, 8 r))`. -/
 private theorem exists_hasWeakLineDerivOn_inner_gradient_and_toReal_eLpNorm_gradient_le
     [DecidableEq ι] (M : ℝ) :
     ∃ C₁ C₂ : ℝ, 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄
@@ -678,13 +708,14 @@ private theorem exists_hasWeakLineDerivOn_inner_gradient_and_toReal_eLpNorm_grad
     rw [hT] at h
     exact h
 
-/-- **The second derivatives of a solution of the principal equation on `B(x₀, r)`.** Fix `M`.
-There is a constant `C₀`, depending only on the dimension and on `M`, with the following property.
-Let `B(x₀, 4 r) ⊆ V`, let `a` be uniformly elliptic on `B(x₀, 4 r)` with constants `λ ≤ Λ` and
-`x ↦ a(x)` `K`-Lipschitz there, with `Λ ≤ M λ` and `r K ≤ M λ`, and let `d ∈ H¹(V)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼd) = h` in `V`, with `‖h‖ ≤ H` and `‖d‖ ≤ Γ` in `L²(B(x₀, 4 r))`. Then each coordinate
-`⟪∇d, eⱼ⟫` has on `B(x₀, r)` a weak derivative along each `eᵢ` of `L²` norm at most
-`C₀ (H / λ + Γ / r²)`. -/
+/-- *The second derivatives of a solution of the principal equation on $`B(x_0, r)`.* Fix {lean}`M`.
+There is a constant $`C_0`, depending only on the dimension and on {lean}`M`, with the following
+property. Let $`B(x_0, 4 r) \subseteq V`, let $`a` be uniformly elliptic on $`B(x_0, 4 r)` with
+constants $`\lambda \le \Lambda` and $`x \mapsto a(x)` $`K`-Lipschitz there, with
+$`\Lambda \le M \lambda` and $`r K \le M \lambda`, and let $`d \in H^1(V)` solve
+$`-\partial_i(a^{ij} \partial_j d) = h` in $`V`, with $`\|h\| \le H` and $`\|d\| \le \Gamma` in
+$`L^2(B(x_0, 4 r))`. Then each coordinate $`\langle \nabla d, e_j \rangle` has on $`B(x_0, r)` a
+weak derivative along each $`e_i` of $`L^2` norm at most $`C_0 (H / \lambda + \Gamma / r^2)`. -/
 private theorem exists_hasWeakLineDerivOn_inner_gradient_restrictL_le [DecidableEq ι] (M : ℝ) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃V : Opens E⦄
       ⦃a : E → Matrix ι ι ℝ⦄ ⦃x₀ : E⦄ ⦃r lam Lam H Γ : ℝ⦄ ⦃K : ℝ≥0⦄
@@ -715,17 +746,18 @@ private theorem exists_hasWeakLineDerivOn_inner_gradient_restrictL_le [Decidable
   have hlam := ha.pos
   gcongr
 
-/-- **The third derivatives on `B(x₀, r)` from the second derivatives on `B(x₀, 6 r)`.** Fix `M`.
-There is a constant `C₀`, depending only on the dimension and on `M`, with the following property.
-Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball` on
-`B(x₀, 8 r)`, with `Λ ≤ M λ` and `r K ≤ M λ`, let each coordinate `⟪∇u, eⱼ⟫` have on
-`V = B(x₀, 6 r)` a weak derivative along every `y` of `L²` norm at most `S ‖y‖`. Then `u` agrees on
-`B(x₀, r)` with some `U ∈ H³(B(x₀, r))` with
+/-- *The third derivatives on $`B(x_0, r)` from the second derivatives on $`B(x_0, 6 r)`.* Fix
+{lean}`M`. There is a constant $`C_0`, depending only on the dimension and on {lean}`M`, with the
+following property. Under the hypotheses of
+{forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball`
+on $`B(x_0, 8 r)`, with $`\Lambda \le M \lambda` and $`r K \le M \lambda`, let each coordinate
+$`\langle \nabla u, e_j \rangle` have on $`V = B(x_0, 6 r)` a weak derivative along every $`y` of
+$`L^2` norm at most $`S \|y\|`. Then $`u` agrees on $`B(x_0, r)` with some $`U \in H^3(B(x_0, r))`
+with
 
-`‖D³U‖ ≤ n³ C₀ ((‖∇f₁‖ + (n β + n² K) S + (n β' + γ + n² K') ‖∇u‖ + γ' ‖u‖) / λ + ‖∇u‖ / r²)`
+$`\|D^3U\| \le n^3 C_0 ((\|\nabla f_1\| + (n \beta + n^2 K) S + (n \beta' + \gamma + n^2 K') \|\nabla u\| + \gamma' \|u\|) / \lambda + \|\nabla u\| / r^2)`
 
-in dimension `n`, the norms of `u` and `∇u` being those of `L²(V)`. -/
+in dimension $`n`, the norms of $`u` and $`\nabla u` being those of $`L^2(V)`. -/
 private theorem exists_wkp_three_value_ae_eq_and_norm_le_ball [DecidableEq ι] (M : ℝ) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄
       ⦃a : E → Matrix ι ι ℝ⦄ ⦃b : E → E⦄ ⦃c : E → ℝ⦄ ⦃x₀ : E⦄ ⦃r lam Lam β γ S : ℝ⦄
@@ -793,29 +825,33 @@ private theorem exists_wkp_three_value_ae_eq_and_norm_le_ball [DecidableEq ι] (
         (by rw [OrthonormalBasis.norm_eq_one, one_mul])))
   exact exists_wkp_three_value_ae_eq_and_norm_le hB₁V (SetLike.coe_subset_coe.mp hVΩ) u d hd hsecd
 
-/-- **The interior `H³` estimate on balls** (Evans, §6.3.1, Theorem 2, and Gilbarg–Trudinger,
-Theorem 8.10, at `k = 1`). Fix `M`. There is a constant `C`, depending only on the dimension `n` and
-on `M`, with the following property. On `B = B(x₀, 8 r) ⊆ Ω` let `a` be uniformly elliptic with
-constants `λ ≤ Λ`, with entries of class `C¹`, `x ↦ a(x)` `K`-Lipschitz and every directional
-derivative `∂ᵥa` `K' ‖v‖`-Lipschitz, all in the operator norm of the bilinear forms; let the drift
-`b` and the mass `c` be essentially bounded on `Ω`, and on `B` let them be `β'`- and
-`γ'`-Lipschitz, with `‖b‖ ≤ β` and `|c| ≤ γ`; and suppose that the dimensionless coefficient
-parameters are bounded:
+/-- *The interior $`H^3` estimate on balls* (Evans, §6.3.1, Theorem 2, and Gilbarg–Trudinger,
+Theorem 8.10, at $`k = 1`). Fix {lean}`M`. There is a constant $`C`, depending only on the dimension
+$`n` and on {lean}`M`, with the following property. On $`B = B(x_0, 8 r) \subseteq \Omega` let $`a`
+be uniformly elliptic with constants $`\lambda \le \Lambda`, with entries of class $`C^1`,
+$`x \mapsto a(x)` $`K`-Lipschitz and every directional derivative $`\partial_v a`
+$`K' \|v\|`-Lipschitz, all in the operator norm of the bilinear forms; let the drift $`b` and the
+mass $`c` be essentially bounded on $`\Omega`, and on $`B` let them be $`\beta'`- and
+$`\gamma'`-Lipschitz, with $`\|b\| \le \beta` and $`|c| \le \gamma`; and suppose that the
+dimensionless coefficient parameters are bounded:
 
-`Λ ≤ M λ`, `r β ≤ M λ`, `r K ≤ M λ`, `r² γ ≤ M λ`, `r² K' ≤ M λ`, `r² β' ≤ M λ`, `r³ γ' ≤ M λ`.
+$`\Lambda \le M \lambda`, $`r \beta \le M \lambda`, $`r K \le M \lambda`,
+$`r^2 \gamma \le M \lambda`, $`r^2 K' \le M \lambda`, $`r^2 \beta' \le M \lambda`,
+$`r^3 \gamma' \le M \lambda`.
 
-Let `u ∈ H¹(Ω)` be a weak solution of
+Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition, and let `f` agree on `B` with some `f₁ ∈ H¹(B)`. Then `u ∈ H³(B(x₀, r))`,
-with
+and no boundary condition, and let $`f` agree on $`B` with some $`f_1 \in H^1(B)`. Then
+$`u \in H^3(B(x_0, r))`, with
 
-`‖D³u‖_{L²(B(x₀, r))} ≤ C (‖∇f₁‖ / λ + ‖f‖ / (λ r) + ‖u‖ / r³)`,
+$`\|D^3u\|_{L^2(B(x_0, r))} \le C (\|\nabla f_1\| / \lambda + \|f\| / (\lambda r) + \|u\| / r^3)`,
 
-the norms on the right being those of `L²(B)`. The estimate is invariant under the dilations
-`x ↦ x₀ + r x` and under `(a, b, c, f) ↦ (a, b, c, f) / λ`. No sign of `c`, smallness of `b` or
-regularity of `∂Ω` is assumed. -/
+the norms on the right being those of $`L^2(B)`. The estimate is invariant under the dilations
+$`x \mapsto x_0 + r x` and under $`(a, b, c, f) \mapsto (a, b, c, f) / \lambda`. No sign of $`c`,
+smallness of $`b` or regularity of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_value_ae_eq_and_norm_iteratedGradient_two_le_ball
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] ⦃Omega : Opens E⦄

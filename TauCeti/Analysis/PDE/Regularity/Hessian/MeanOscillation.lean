@@ -18,75 +18,82 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the Hessian for non-divergence-form equations
 
-Let `A` be a constant coefficient matrix, uniformly elliptic with constants `0 < λ ≤ Λ`, and let
-`u ∈ W^{2,2}(Ω)` be a strong solution of
+Let $`A` be a constant coefficient matrix, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in W^{2,2}(\Omega)` be a strong solution of
 
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on a ball `B_r = ball x₀ r ⊆ Ω ⊆ ℝ^{n+1}`.
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = f` almost everywhere on a ball
+$`B_r = \operatorname{ball}(x_0, r) \subseteq \Omega \subseteq \mathbb{R}^{n+1}`.
 
-Then `f ∈ L²(B_r)`, and this file proves that the square mean oscillation
-`ψ(t) = ∫_{B_t} ‖D²u - (D²u)_{B_t}‖²` of the weak Hessian decays from `B_r` to `B_ρ` like that of a
-solution of the homogeneous equation, up to the `L²` norm of `f`:
+Then $`f \in L^2(B_r)`, and this file proves that the square mean oscillation
+$`\psi(t) = \int_{B_t} \|D^2u - (D^2u)_{B_t}\|^2` of the weak Hessian decays from $`B_r` to
+$`B_{\rho}` like that of a solution of the homogeneous equation, up to the $`L^2` norm of $`f`:
 
-`ψ(ρ) ≤ (n + 1)² (4 D (ρ / r)^(n + 3) ψ(r) + ((4 D + 2) / λ²) ∫_{B_r} f²)`
+$`\psi(\rho) \le (n + 1)^2 (4 D (\rho / r)^{n + 3} \psi(r) + ((4 D + 2) / \lambda^2) \int_{B_r} f^2)`
 
-for `0 < ρ ≤ r`, with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`
-(`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_mul_inner_eq`).
-Here `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm.
-Dividing by `|B_ρ|` and writing `κ = r / ρ`, it gives the estimate
+for $`0 < \rho \le r`, with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`
+({forward}`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_mul_inner_eq`).
+Here $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`, with
+the operator norm. Dividing by $`|B_{\rho}|` and writing $`\kappa = r / \rho`, it gives the estimate
 
-`⨍_{B_ρ} ‖D²u - (D²u)_{B_ρ}‖² ≤ C κ⁻² ⨍_{B_r} ‖D²u‖² + C κ^(n + 1) ⨍_{B_r} f²`
+$`\mathop{\,\rlap{-}\!\!\int}_{B_\rho} \|D^2u - (D^2u)_{B_\rho}\|^2 \le C \kappa^{-2} \mathop{\,\rlap{-}\!\!\int}_{B_r} \|D^2u\|^2 + C \kappa^{n + 1} \mathop{\,\rlap{-}\!\!\int}_{B_r} f^2`
 
-for the mean oscillation of the Hessian in Krylov's proof of the `W^{2,p}` estimates for
+for the mean oscillation of the Hessian in Krylov's proof of the $`W^{2,p}` estimates for
 coefficients of vanishing mean oscillation, where it is combined with the Fefferman–Stein
 inequality for the sharp maximal function.
 
-For a measurable coefficient matrix `a`, neither continuous nor symmetric, and a strong solution
-of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` on `B_r`, freezing the coefficients at `A` gives
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f + ∑ᵢⱼ (A - a)ᵢⱼ ∂ᵢ∂ⱼu`. With `θ(x) = ‖a(x) - A‖`, in the operator norm of the
-attached bilinear forms `TauCeti.PDE.matrixBilinearForm`, the extra term is at most
-`(n + 1) θ ‖D²u‖` (`Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm`), so
+For a measurable coefficient matrix $`a`, neither continuous nor symmetric, and a strong solution of
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` on $`B_r`, freezing the coefficients at $`A` gives
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = f + \sum_{i,j} (A - a)_{ij} \partial_i \partial_j u`.
+With $`\theta(x) = \|a(x) - A\|`, in the operator norm of the attached bilinear forms
+{name}`TauCeti.PDE.matrixBilinearForm`, the extra term is at most $`(n + 1) \theta \|D^2u\|`
+({name}`Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm`), so
 
-`ψ(ρ) ≤ (n + 1)² (4 D (ρ / r)^(n + 3) ψ(r)`
-`  + (2 (4 D + 2) / λ²) (∫_{B_r} f² + (n + 1)² ∫_{B_r} θ² ‖D²u‖²))`
+$`\psi(\rho) \le (n + 1)^2 (4 D (\rho / r)^{n + 3} \psi(r)`
+$`+ (2 (4 D + 2) / \lambda^2) (\int_{B_r} f^2 + (n + 1)^2 \int_{B_r} \theta^2 \|D^2u\|^2))`
 
-(`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`).
-If `θ ≤ K` on `B_r` and `D²u ∈ L^{2q}(B_r)` for Hölder conjugate exponents `q, q'`, Hölder's
-inequality turns the coefficient term into the mean deviation `⨍_{B_r} θ`, which gives the
-scale-invariant averaged form
-(`setAverage_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`).
+({forward (full := TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le)}`setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`).
+If $`\theta \le K` on $`B_r` and $`D^2u \in L^{2q}(B_r)` for Hölder conjugate exponents $`q, q'`,
+Hölder's inequality turns the coefficient term into the mean deviation
+$`\mathop{\,\rlap{-}\!\!\int}_{B_r} \theta`, which gives the scale-invariant averaged form
+({forward (full := TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le)}`setAverage_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`).
 These are the non-divergence counterparts of the gradient estimates in
-`TauCeti.Analysis.PDE.Regularity.MeanOscillation`.
+{module -checked}`TauCeti.Analysis.PDE.Regularity.MeanOscillation`.
 
 ## The argument
 
-Each first derivative `∂ₖu` lies in `H¹(Ω)`, and differentiating the equation shows that it
-solves the divergence-form equation `-div(A ∇(∂ₖu)) = -div(f eₖ)` weakly: for every test function
-`φ`, moving `∂ₖ` and then the remaining derivative onto `φ` gives
-`∫ ⟨A ∇(∂ₖu), ∇φ⟩ = ∫ f ∂ₖφ`
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn` and
-`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn`; for any
-`u ∈ W^{2,2}(Ω)`, with `f = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`, this is
-`TauCeti.PDE.exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq`, and along any
-direction
-`TauCeti.PDE.gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn`). The
-comparison with the frozen problem for divergence-form equations with `L²` data
-(`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`)
-then bounds the square mean oscillation of `∇(∂ₖu)`, which is the column `D²u eₖ` of the Hessian
-by the symmetry of weak second derivatives; along any direction `τ`, the column `D²u τ` satisfies
-the same estimate, with no equation for `u` assumed
-(`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_apply_sub_setAverage_sq_le`). Summing over
-`k`, the operator norm is controlled by the columns: `‖T‖² ≤ (n + 1) ∑ₖ ‖T eₖ‖²` and `‖T eₖ‖ ≤ ‖T‖`.
+Each first derivative $`\partial_k u` lies in $`H^1(\Omega)`, and differentiating the equation shows
+that it solves the divergence-form equation
+$`-\operatorname{div}(A \nabla(\partial_k u)) = -\operatorname{div}(f e_k)` weakly: for every test
+function $`\varphi`, moving $`\partial_k` and then the remaining derivative onto $`\varphi` gives
+$`\int \langle A \nabla(\partial_k u), \nabla \varphi \rangle = \int f \partial_k \varphi`
+({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn` and
+{name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn`; for any
+$`u \in W^{2,2}(\Omega)`, with $`f = \sum_{i,j} A_{ij} \partial_i \partial_j u`, this is
+{forward}`TauCeti.PDE.exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq`, and along
+any direction
+{forward}`TauCeti.PDE.gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn`).
+The comparison with the frozen problem for divergence-form equations with $`L^2` data
+({name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`)
+then bounds the square mean oscillation of $`\nabla(\partial_k u)`, which is the column $`D^2u e_k`
+of the Hessian by the symmetry of weak second derivatives; along any direction $`\tau`, the column
+$`D^2u \tau` satisfies the same estimate, with no equation for $`u` assumed
+({forward}`TauCeti.PDE.setIntegral_ball_norm_iteratedGradient_apply_sub_setAverage_sq_le`). Summing
+over $`k`, the operator norm is controlled by the columns: $`\|T\|^2 \le (n + 1) \sum_k \|T e_k\|^2`
+and $`\|T e_k\| \le \|T\|`.
 
 ## References
 
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, AMS, 2008,
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, AMS, 2008,
   Chapter 3 (mean oscillation estimates for the second derivatives).
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475 (freezing coefficients of small mean
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475 (freezing coefficients of small mean
   oscillation).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.3 (comparison with the frozen problem).
@@ -104,8 +111,9 @@ namespace PDE
 variable {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {ρ r : ℝ}
 
-/-- A strong solution `u ∈ W^{2,2}(Ω)` of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` with constant `A` has first
-derivatives `∂ᵥu ∈ H¹(Ω)` solving `-div(A ∇(∂ᵥu)) = -div(f v)` weakly. -/
+/-- A strong solution $`u \in W^{2,2}(\Omega)` of $`\sum_{i,j} A_{ij} \partial_i \partial_j u = f`
+with constant {lean}`A` has first derivatives $`\partial_v u \in H^1(\Omega)` solving
+$`-\operatorname{div}(A \nabla(\partial_v u)) = -\operatorname{div}(f v)` weakly. -/
 private theorem energyFormH1_eq_setIntegral_inner_smul
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
     {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -147,7 +155,7 @@ private theorem energyFormH1_eq_setIntegral_inner_smul
   rw [(φ.contDiff.differentiable (by simp) x).lineDeriv_eq_fderiv, real_inner_comm,
     inner_gradient_left, mul_comm]
 
-/-- The weak Hessian of `u` is square integrable on `Ω`. -/
+/-- The weak Hessian of {lean}`u` is square integrable on $`\Omega`. -/
 private theorem memLp_iteratedGradient_one
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2) :
     MemLp (Wkp.iteratedGradient 1 u : EuclideanSpace ℝ (Fin (n + 1)) →
@@ -155,7 +163,7 @@ private theorem memLp_iteratedGradient_one
       (volume.restrict Omega) :=
   Lp.memLp _
 
-/-- Each column of the weak Hessian of `u` is square integrable on `Ω`. -/
+/-- Each column of the weak Hessian of {lean}`u` is square integrable on $`\Omega`. -/
 private theorem memLp_iteratedGradient_one_apply
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
     (v : EuclideanSpace ℝ (Fin (n + 1))) :
@@ -164,7 +172,7 @@ private theorem memLp_iteratedGradient_one_apply
   (ContinuousLinearMap.apply ℝ (EuclideanSpace ℝ (Fin (n + 1))) v).comp_memLp'
     (memLp_iteratedGradient_one u)
 
-/-- The set average of the weak Hessian over a ball in `Ω`, applied to a vector, is the set
+/-- The set average of the weak Hessian over a ball in $`\Omega`, applied to a vector, is the set
 average of the corresponding column. -/
 private theorem setAverage_ball_iteratedGradient_apply
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -175,12 +183,15 @@ private theorem setAverage_ball_iteratedGradient_apply
     ((memLp_iteratedGradient_one u).integrableOn_of_subset one_le_two ht
       measure_ball_lt_top.ne) v
 
-/-- **The differentiated equation for constant coefficients, in one direction.** Let
-`u ∈ W^{2,2}(Ω)`, `Ω ⊆ ℝ^{n+1}` open, and let `d ∈ H¹(Ω)` be its weak derivative `∂ᵥu` along `v`.
-Then the gradient of `d` is the column `D²u v` of the weak Hessian almost everywhere, and for every
-constant matrix `A`, `d` solves the equation `-div(A ∇d) = -div(g v)` weakly in `Ω`, with
-`g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`: for every test function `φ`, `∫_Ω ⟨A ∇d, ∇φ⟩ = ∫_Ω g ∂ᵥφ`. No equation for
-`u` is assumed. -/
+/-- *The differentiated equation for constant coefficients, in one direction.* Let
+$`u \in W^{2,2}(\Omega)`, $`\Omega \subseteq \mathbb{R}^{n+1}` open, and let $`d \in H^1(\Omega)` be
+its weak derivative $`\partial_v u` along {lean}`v`. Then the gradient of {lean}`d` is the column
+$`D^2u v` of the weak Hessian almost everywhere, and for every constant matrix $`A`, {lean}`d`
+solves the equation $`-\operatorname{div}(A \nabla d) = -\operatorname{div}(g(v))` weakly in
+$`\Omega`, with $`g = \sum_{i,j} A_{ij} \partial_i \partial_j u`: for every test function
+$`\varphi`,
+$`\int_\Omega \langle A \nabla d, \nabla \varphi \rangle = \int_\Omega g \partial_v \varphi`. No
+equation for {lean}`u` is assumed. -/
 theorem gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
     {v : EuclideanSpace ℝ (Fin (n + 1))} {d : W1p volume Omega 2}
@@ -211,11 +222,14 @@ theorem gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLine
   simp only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply]
   rw [h1 i, h2 i]
 
-/-- **The differentiated equation for constant coefficients.** Let `u ∈ W^{2,2}(Ω)`, `Ω ⊆ ℝ^{n+1}`
-open. Its weak first derivatives are elements `Dₖ = ∂ₖu` of `H¹(Ω)` whose gradients are the columns
-`D²u eₖ` of the weak Hessian almost everywhere, and which solve, for every constant matrix `A`, the
-equation `-div(A ∇Dₖ) = -div(g eₖ)` weakly in `Ω`, with `g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`: for every test
-function `φ`, `∫_Ω ⟨A ∇Dₖ, ∇φ⟩ = ∫_Ω g ∂ₖφ`. No equation for `u` is assumed. -/
+/-- *The differentiated equation for constant coefficients.* Let $`u \in W^{2,2}(\Omega)`,
+$`\Omega \subseteq \mathbb{R}^{n+1}` open. Its weak first derivatives are elements
+$`D_k = \partial_k u` of $`H^1(\Omega)` whose gradients are the columns $`D^2u e_k` of the weak
+Hessian almost everywhere, and which solve, for every constant matrix $`A`, the equation
+$`-\operatorname{div}(A \nabla D_k) = -\operatorname{div}(g(e_k))` weakly in $`\Omega`, with
+$`g = \sum_{i,j} A_{ij} \partial_i \partial_j u`: for every test function $`\varphi`,
+$`\int_\Omega \langle A \nabla D_k, \nabla \varphi \rangle = \int_\Omega g \partial_k \varphi`. No
+equation for {lean}`u` is assumed. -/
 theorem exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2) :
     ∃ D : Fin (n + 1) → W1p volume Omega 2,
@@ -233,8 +247,8 @@ theorem exists_gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq
     gradient_ae_eq_iteratedGradient_apply_and_energyFormH1_eq_of_hasWeakLineDerivOn u (hD k).1
   exact ⟨D, fun k => (h k).1, fun A k => (h k).2 A⟩
 
-/-- The square mean oscillation of the Hessian over a ball in `Ω` is controlled by the sum of
-those of its columns, with the factor `n + 1`. -/
+/-- The square mean oscillation of the Hessian over a ball in $`\Omega` is controlled by the sum of
+those of its columns, with the factor $`n + 1`. -/
 private theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_sum
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
     {t : ℝ} (ht : ball x₀ t ⊆ Omega) :
@@ -257,17 +271,20 @@ private theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_sum
       ContinuousLinearMap.opNorm_sq_le_card_mul_sum_norm_apply_sq_orthonormalBasis _
         (EuclideanSpace.basisFun (Fin (n + 1)) ℝ)
 
-/-- **The interior estimate for one column of the Hessian.** Let `u ∈ W^{2,2}(Ω)` and let `A` be a
-constant matrix, uniformly elliptic on `B(x₀, r) ⊆ Ω` with constants `λ, Λ`. For every direction
-`τ` and `0 < ρ ≤ r`, the square mean oscillation of the column `D²u τ` decays from `B(x₀, r)` to
-`B(x₀, ρ)` like that of a solution of the homogeneous equation, up to the `L²` norm of
-`g = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`: with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`,
+/-- *The interior estimate for one column of the Hessian.* Let $`u \in W^{2,2}(\Omega)` and let
+{lean}`A` be a constant matrix, uniformly elliptic on $`B(x_0, r) \subseteq \Omega` with constants
+$`\lambda, \Lambda`. For every direction {lean}`τ` and $`0 < \rho \le r`, the square mean
+oscillation of the column $`D^2u \tau` decays from $`B(x_0, r)` to $`B(x_0, \rho)` like that of a
+solution of the homogeneous equation, up to the $`L^2` norm of
+$`g = \sum_{i,j} A_{ij} \partial_i \partial_j u`: with
+$`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`,
 
-`∫_{B_ρ} ‖D²u τ - (D²u τ)_{B_ρ}‖² ≤ 4 D (ρ / r)^(n + 3) ∫_{B_r} ‖D²u τ - (D²u τ)_{B_r}‖²`
-`  + ((4 D + 2) / λ²) ‖τ‖² ∫_{B_r} g²`.
+$`\int_{B_\rho} \|D^2u \tau - (D^2u \tau)_{B_\rho}\|^2 \le 4 D (\rho / r)^{n + 3} \int_{B_r} \|D^2u \tau - (D^2u \tau)_{B_r}\|^2`
+$`+ ((4 D + 2) / \lambda^2) \|\tau\|^2 \int_{B_r} g^2`.
 
-No equation for `u` is assumed: the derivative `∂_τ u ∈ H¹(Ω)` solves `-div(A ∇(∂_τ u)) = -div(g τ)`
-and its gradient is `D²u τ`. -/
+No equation for {lean}`u` is assumed: the derivative $`\partial_\tau u \in H^1(\Omega)` solves
+$`-\operatorname{div}(A \nabla(\partial_\tau u)) = -\operatorname{div}(g \tau)` and its gradient is
+$`D^2u \tau`. -/
 theorem setIntegral_ball_norm_iteratedGradient_apply_sub_setAverage_sq_le
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -310,7 +327,8 @@ theorem setIntegral_ball_norm_iteratedGradient_apply_sub_setAverage_sq_le
   simp only [hG, integral_const_mul]
   ring
 
-/-- The comparison estimate for one column of the Hessian of a strong solution on all of `Ω`. -/
+/-- The comparison estimate for one column of the Hessian of a strong solution on all of $`\Omega`.
+-/
 private theorem setIntegral_ball_norm_column_sub_setAverage_sq_le_aux
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -348,7 +366,7 @@ private theorem setIntegral_ball_norm_column_sub_setAverage_sq_le_aux
   · rw [← setAverage_ball_iteratedGradient_apply u hball, ← sub_apply]
     exact pow_le_pow_left₀ (norm_nonneg _) ((ContinuousLinearMap.le_opNorm _ _).trans (by simp)) 2
 
-/-- The core estimate, for a strong solution on all of `Ω`. -/
+/-- The core estimate, for a strong solution on all of $`\Omega`. -/
 private theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_aux
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -381,16 +399,18 @@ private theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_aux
         push_cast
         ring
 
-/-- **Mean oscillation of the Hessian for constant coefficients.** Let `A` be a constant
-coefficient matrix, uniformly elliptic with constants `0 < λ ≤ Λ`, and let `u ∈ W^{2,2}(Ω)`,
-`Ω ⊆ ℝ^{n+1}` open, solve `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on a ball `B_r = ball x₀ r ⊆ Ω`.
-Then for `0 < ρ ≤ r` the square mean oscillation
-`ψ(t) = ∫_{B_t} ‖D²u - (D²u)_{B_t}‖²` of the weak Hessian satisfies
+/-- *Mean oscillation of the Hessian for constant coefficients.* Let {lean}`A` be a constant
+coefficient matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in W^{2,2}(\Omega)`, $`\Omega \subseteq \mathbb{R}^{n+1}` open, solve
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = f` almost everywhere on a ball
+$`B_r = \operatorname{ball}(x_0, r) \subseteq \Omega`. Then for $`0 < \rho \le r` the square mean
+oscillation $`\psi(t) = \int_{B_t} \|D^2u - (D^2u)_{B_t}\|^2` of the weak Hessian satisfies
 
-`ψ(ρ) ≤ (n + 1)² (4 D (ρ / r)^(n + 3) ψ(r) + ((4 D + 2) / λ²) ∫_{B_r} f²)`,
+$`\psi(\rho) \le (n + 1)^2 (4 D (\rho / r)^{n + 3} \psi(r) + ((4 D + 2) / \lambda^2) \int_{B_r} f^2)`,
 
-with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. Here `D²u` is the weak Hessian
-`TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm, and `∂ᵢ∂ⱼu = ⟪D²u eᵢ, eⱼ⟫`. -/
+with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. Here $`D^2u` is the weak
+Hessian {lean}`TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm, and
+$`\partial_i \partial_j u = \langle D^2u e_i, e_j \rangle`. -/
 theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_mul_inner_eq
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Omega 2 2)
@@ -425,11 +445,12 @@ theorem setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_add_of_sum_m
   rwa [average_congr hHρ, integral_congr_ae (hHρ.mono fun x hx => by rw [hx]),
     average_congr hHB, integral_congr_ae (hHB.mono fun x hx => by rw [hx])] at key
 
-/-- **Freezing the coefficients.** Let `u ∈ W^{2,2}(Ω)` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost
-everywhere on a measurable set `S ⊆ Ω`. Freezing the coefficients at a constant matrix `A` changes
-the right-hand side by at most `(n + 1) ‖a - A‖ ‖D²u‖`, the norm of `a - A` being that of the
-attached bilinear forms; when `a` is measurable and `‖a - A‖` is bounded on `S`, this bound and `f`
-are square integrable on `S`. -/
+/-- *Freezing the coefficients.* Let $`u \in W^{2,2}(\Omega)` solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on a measurable set
+$`S \subseteq \Omega`. Freezing the coefficients at a constant matrix {lean}`A` changes the
+right-hand side by at most $`(n + 1) \|a - A\| \|D^2u\|`, the norm of $`a - A` being that of the
+attached bilinear forms; when {lean}`a` is measurable and $`\|a - A\|` is bounded on {lean}`S`, this
+bound and {lean}`f` are square integrable on {lean}`S`. -/
 private theorem abs_contraction_sub_le_and_memLp {S : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hS : MeasurableSet S) {K : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -492,10 +513,13 @@ private theorem abs_contraction_sub_le_and_memLp {S : Set (EuclideanSpace ℝ (F
     linarith
   exact (hf₀.sub hsub).ae_eq (ae_of_all _ fun x => by simp)
 
-/-- **The frozen right-hand side.** Let `u ∈ W^{2,2}(Ω)` solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on a measurable set `S ⊆ Ω`, with `a` measurable on `S` and
-`θ = ‖a - A‖` bounded there for a constant matrix `A`. Then the frozen right-hand side
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` satisfies `∫_S (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu)² ≤ 2 (∫_S f² + (n + 1)² ∫_S θ² ‖D²u‖²)`. -/
+/-- *The frozen right-hand side.* Let $`u \in W^{2,2}(\Omega)` solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on a measurable set
+$`S \subseteq \Omega`, with {lean}`a` measurable on {lean}`S` and $`\theta = \|a - A\|` bounded
+there for a constant matrix {lean}`A`. Then the frozen right-hand side
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u` satisfies
+$`\int_S (\sum_{i,j} A_{ij} \partial_i \partial_j u)^2 \le 2 (\int_S f^2 + (n + 1)^2 \int_S \theta^2 \|D^2u\|^2)`.
+-/
 theorem setIntegral_contraction_sq_le {S : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hS : MeasurableSet S) {K : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -537,18 +561,20 @@ theorem setIntegral_contraction_sq_le {S : Set (EuclideanSpace ℝ (Fin (n + 1))
     _ = _ := by
         rw [integral_const_mul, integral_add hf2 (hθH2.const_mul _), integral_const_mul]
 
-/-- **Mean oscillation of the Hessian for variable coefficients.** Let `u ∈ W^{2,2}(Ω)`,
-`Ω ⊆ ℝ^{n+1}` open, solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on a ball `B_r = ball x₀ r ⊆ Ω`,
-let `A` be a constant matrix, uniformly elliptic with constants `0 < λ ≤ Λ`, and suppose that `a`
-is measurable on `B_r` and that the deviation `θ(x) = ‖a(x) - A‖`, in the operator norm of the
-attached bilinear forms, is bounded there. Then for `0 < ρ ≤ r` the square mean oscillation
-`ψ(t) = ∫_{B_t} ‖D²u - (D²u)_{B_t}‖²` of the weak Hessian satisfies
+/-- *Mean oscillation of the Hessian for variable coefficients.* Let $`u \in W^{2,2}(\Omega)`,
+$`\Omega \subseteq \mathbb{R}^{n+1}` open, solve $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f`
+almost everywhere on a ball $`B_r = \operatorname{ball}(x_0, r) \subseteq \Omega`, let {lean}`A` be
+a constant matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and suppose that
+{lean}`a` is measurable on $`B_r` and that the deviation $`\theta(x) = \|a(x) - A\|`, in the
+operator norm of the attached bilinear forms, is bounded there. Then for $`0 < \rho \le r` the
+square mean oscillation $`\psi(t) = \int_{B_t} \|D^2u - (D^2u)_{B_t}\|^2` of the weak Hessian
+satisfies
 
-`ψ(ρ) ≤ (n + 1)² (4 D (ρ / r)^(n + 3) ψ(r)`
-`  + (2 (4 D + 2) / λ²) (∫_{B_r} f² + (n + 1)² ∫_{B_r} θ² ‖D²u‖²))`,
+$`\psi(\rho) \le (n + 1)^2 (4 D (\rho / r)^{n + 3} \psi(r)`
+$`+ (2 (4 D + 2) / \lambda^2) (\int_{B_r} f^2 + (n + 1)^2 \int_{B_r} \theta^2 \|D^2u\|^2))`,
 
-with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. Neither continuity nor symmetry of `a` is
-assumed. -/
+with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. Neither continuity nor symmetry
+of {lean}`a` is assumed. -/
 theorem
     setIntegral_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le
     {lam Lam K : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
@@ -586,19 +612,23 @@ theorem
         exact setIntegral_contraction_sq_le measurableSet_ball ha haK u hball heq
     _ = _ := by ring
 
-/-- **Mean oscillation of the Hessian for variable coefficients, averaged form.** Let
-`u ∈ W^{2,2}(Ω)`, `Ω ⊆ ℝ^{n+1}` open, solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on a ball
-`B_r = ball x₀ r ⊆ Ω`, and let `A` be a constant matrix, uniformly elliptic with constants
-`0 < λ ≤ Λ`. Suppose that `a` is measurable on `B_r` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the
-operator norm of the attached bilinear forms, and that `D²u ∈ L^{2q}(B_r)` for a pair of Hölder
-conjugate exponents `q, q'`. Then for `0 < ρ ≤ r`
+/-- *Mean oscillation of the Hessian for variable coefficients, averaged form.* Let
+$`u \in W^{2,2}(\Omega)`, $`\Omega \subseteq \mathbb{R}^{n+1}` open, solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on a ball
+$`B_r = \operatorname{ball}(x_0, r) \subseteq \Omega`, and let {lean}`A` be a constant matrix,
+uniformly elliptic with constants $`0 < \lambda \le \Lambda`. Suppose that {lean}`a` is measurable
+on $`B_r` with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached
+bilinear forms, and that $`D^2u \in L^{2q}(B_r)` for a pair of Hölder conjugate exponents $`q, q'`.
+Then for $`0 < \rho \le r`
 
-`⨍_{B_ρ} ‖D²u - (D²u)_{B_ρ}‖² ≤ (n + 1)² (4 D (ρ / r)² ⨍_{B_r} ‖D²u - (D²u)_{B_r}‖²`
-`  + (2 (4 D + 2) / λ²) (r / ρ)^(n + 1) (⨍_{B_r} f² + (n + 1)² E))`
+$`\mathop{\,\rlap{-}\!\!\int}_{B_\rho} \|D^2u - (D^2u)_{B_\rho}\|^2 \le (n + 1)^2 (4 D (\rho / r)^2 \mathop{\,\rlap{-}\!\!\int}_{B_r} \|D^2u - (D^2u)_{B_r}\|^2`
+$`+ (2 (4 D + 2) / \lambda^2) (r / \rho)^{n + 1} (\mathop{\,\rlap{-}\!\!\int}_{B_r} f^2 + (n + 1)^2 E))`
 
-with `E = (K^(2q' - 1) ⨍_{B_r} θ)^(1/q') (⨍_{B_r} ‖D²u‖^(2q))^(1/q)` and
-`D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. Every average is invariant under dilations, and
-the coefficients enter only through the mean deviation `⨍_{B_r} θ`. -/
+with
+$`E = (K^{2q' - 1} \mathop{\,\rlap{-}\!\!\int}_{B_r} \theta)^{1/q'} (\mathop{\,\rlap{-}\!\!\int}_{B_r} \|D^2u\|^{2q})^{1/q}`
+and $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. Every average is invariant under
+dilations, and the coefficients enter only through the mean deviation
+$`\mathop{\,\rlap{-}\!\!\int}_{B_r} \theta`. -/
 theorem setAverage_ball_norm_iteratedGradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le
     {lam Lam K : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

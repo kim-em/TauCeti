@@ -10,68 +10,82 @@ import TauCeti.Analysis.Sobolev.Poincare.W1p0
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison and uniqueness for quasilinear divergence-form equations
 
-On an open set `Ω ⊆ ℝⁿ` consider the quasilinear divergence-form operator
+On an open set $`\Omega \subseteq \mathbb{R}^n` consider the quasilinear divergence-form operator
 
-`Q u = -∂ᵢ(Aⁱʲ(x, u) ∂ⱼu)`,
+$`Q u = -\partial_i(A^{ij}(x, u) \partial_j u)`,
 
 whose coefficient matrix depends on the solution itself. Its weak form against a test function
-`φ` is the energy form of the linear operator with the frozen coefficient `a(x) = A(x, u(x))`,
+$`\varphi` is the energy form of the linear operator with the frozen coefficient
+$`a(x) = A(x, u(x))`,
 
-`Q(u, φ) = ∫_Ω ⟨A(x, u) ∇u, ∇φ⟩`,
+$`Q(u, \varphi) = \int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle`,
 
-which is `TauCeti.PDE.energyFormH1 (fun x ↦ A x (u x)) 0 0 u φ`. Suppose that `A(·, s)` is
-uniformly elliptic with constants `λ, Λ` for every `s`, and that `A` is Lipschitz in its second
-variable, uniformly in `x`:
+which is
+{forward_lean (ns := TauCeti.PDE)}`energyFormH1 (mu := (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) a 0 0 u φ`.
+Suppose that $`A(\cdot, s)` is uniformly elliptic with constants $`\lambda, \Lambda` for every
+$`s`, and that $`A` is Lipschitz in its second variable, uniformly in $`x`:
 
-`|ηᵀ (A(x, s) - A(x, t)) ξ| ≤ L |s - t| ‖η‖ ‖ξ‖`.
+$`|\eta^T (A(x, s) - A(x, t)) \xi| \le L |s - t| \|\eta\| \|\xi\|`.
 
-No continuity in `x` is assumed. If `Ω` carries a Poincaré inequality on `W^{1,2}_0(Ω)`, for
-instance when `Ω` is bounded, this file proves the **comparison principle**
-(`TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le`): if `u` is a weak subsolution and `v` a
-weak supersolution of the same equation, in the sense that `Q(u, φ) ≤ Q(v, φ)` for every
-nonnegative `φ ∈ W^{1,2}_0(Ω)`, and `u ≤ v` on `∂Ω` in the sense that `(u - v)⁺ ∈ W^{1,2}_0(Ω)`,
-then `u ≤ v` almost everywhere. In particular the weak Dirichlet problem `Q u = ℓ`, `u = g` on
-`∂Ω`, has at most one solution in `W^{1,2}(Ω)`
-(`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`), whatever the right-hand side `ℓ`, and
-this applies to every bounded open `Ω ⊆ ℝⁿ⁺¹`
-(`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`).
+No continuity in $`x` is assumed. If $`\Omega` carries a Poincaré inequality on
+$`W^{1,2}_0(\Omega)`, for instance when $`\Omega` is bounded, this file proves the *comparison
+principle* ({forward}`TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le`): if $`u` is a weak
+subsolution and $`v` a weak supersolution of the same equation, in the sense that
+$`Q(u, \varphi) \le Q(v, \varphi)` for every nonnegative $`\varphi \in W^{1,2}_0(\Omega)`, and
+$`u \le v` on $`\partial\Omega` in the sense that $`(u - v)^+ \in W^{1,2}_0(\Omega)`, then
+$`u \le v` almost everywhere. In particular the weak Dirichlet problem $`Q u = \mathcal{l}`,
+$`u = g` on $`\partial\Omega`, has at most one solution in $`W^{1,2}(\Omega)`
+({forward}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`), whatever the right-hand side
+$`\mathcal{l}`, and this applies to every bounded open $`\Omega \subseteq \mathbb{R}^{n+1}`
+({forward}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`).
 
-The operator is not monotone in general, so testing with `u - v` does not work. The Lipschitz
-dependence on `u` is used only at small values of `u - v`, through truncation.
+The operator is not monotone in general, so testing with $`u - v` does not work. The Lipschitz
+dependence on $`u` is used only at small values of $`u - v`, through truncation.
 
 ## The argument
 
-This is the truncation argument of Chipot and Michaille. Let `w = u - v`, fix `ε > 0`, and test
-with the truncation `φ_ε = min(w⁺, ε) = w⁺ - (w - ε)⁺`, which lies in `W^{1,2}_0(Ω)`, is
-nonnegative, and has gradient `1_{S_ε} ∇w` on `S_ε = {0 < w ≤ ε}`. Writing
-`A(u) ∇u - A(v) ∇v = A(u) ∇w + (A(u) - A(v)) ∇v` and using `|A(u) - A(v)| ≤ L w ≤ L ε` on `S_ε`,
+This is the truncation argument of Chipot and Michaille. Let $`w = u - v`, fix $`\varepsilon > 0`,
+and test with the truncation
+$`\varphi_{\varepsilon} = \min(w^+, \varepsilon) = w^+ - (w - \varepsilon)^+`, which lies in
+$`W^{1,2}_0(\Omega)`, is nonnegative, and has gradient $`1_{S_{\varepsilon}} \nabla w` on
+$`S_{\varepsilon} = \{0 < w \le \varepsilon\}`. Writing
+$`A(u) \nabla u - A(v) \nabla v = A(u) \nabla w + (A(u) - A(v)) \nabla v` and using
+$`|A(u) - A(v)| \le L w \le L \varepsilon` on $`S_{\varepsilon}`,
 
-`λ ∫_{S_ε} |∇w|² ≤ ∫_{S_ε} ⟨A(u) ∇w, ∇w⟩ ≤ L ε ∫_{S_ε} |∇v| |∇w|`,
+$`\lambda \int_{S_{\varepsilon}} |\nabla w|^2 \le \int_{S_{\varepsilon}} \langle A(u) \nabla w, \nabla w \rangle \le L \varepsilon \int_{S_{\varepsilon}} |\nabla v| |\nabla w|`,
 
-so that `‖∇φ_ε‖₂ ≤ (L ε / λ) ‖∇v‖_{L²(S_ε)}`. By the Poincaré inequality the same bound, with the
-factor `P`, holds for `‖φ_ε‖₂`. For `ε ≤ δ`, `φ_ε = ε` on `{w > δ}`, so dividing by `ε`,
+so that
+$`\|\nabla \varphi_{\varepsilon}\|_2 \le (L \varepsilon / \lambda) \|\nabla v\|_{L^2(S_{\varepsilon})}`.
+By the Poincaré inequality the same bound, with the factor $`P`, holds for
+$`\|\varphi_{\varepsilon}\|_2`. For $`\varepsilon \le \delta`,
+$`\varphi_{\varepsilon} = \varepsilon` on $`\{w > \delta\}`, so dividing by $`\varepsilon`,
 
-`|{w > δ}|^{1/2} ≤ (P L / λ) ‖∇v‖_{L²(S_ε)}`.
+$`|\{w > \delta\}|^{1/2} \le (P L / \lambda) \|\nabla v\|_{L^2(S_{\varepsilon})}`.
 
-As `ε → 0` the sets `S_ε` decrease to the empty set, so the right-hand side tends to `0`. Hence
-`{w > δ}` is null for every `δ > 0`, and `w ≤ 0` almost everywhere. The factor `ε` gained from the
-Lipschitz bound exactly compensates the division by `ε`.
+As $`\varepsilon \to 0` the sets $`S_{\varepsilon}` decrease to the empty set, so the right-hand
+side tends to $`0`. Hence $`\{w > \delta\}` is null for every $`\delta > 0`, and $`w \le 0` almost
+everywhere. The factor $`\varepsilon` gained from the Lipschitz bound exactly compensates the
+division by $`\varepsilon`.
 
 ## Main declarations
 
-* `TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le`: the comparison principle.
-* `TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`: uniqueness for the Dirichlet problem.
-* `TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`: uniqueness on a bounded
-  domain.
+* {forward}`TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le`: the comparison principle.
+* {forward}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq`: uniqueness for the Dirichlet
+  problem.
+* {forward}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`: uniqueness on a
+  bounded domain.
 
 ## References
 
 * M. Chipot and G. Michaille, *Uniqueness results and monotonicity properties for strongly
-  nonlinear elliptic variational inequalities*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **16**
+  nonlinear elliptic variational inequalities*, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *16*
   (1989), 137–166.
 -/
 
@@ -87,14 +101,15 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-! ### Truncation between the levels `0` and `ε` -/
+/-! ### Truncation between the levels $`0` and $`\varepsilon` -/
 
-/-- The truncation `min(w⁺, ε) = w⁺ - (w - ε)⁺` of a Sobolev function between the levels `0`
-and `ε`. -/
+/-- The truncation $`\min(w^+, \varepsilon) = w^+ - (w - \varepsilon)^+` of a Sobolev function
+between the levels $`0` and {lean}`ε`. -/
 private def truncation {ε : ℝ} (hε : 0 ≤ ε) (w : W1p mu Omega 2) : W1p mu Omega 2 :=
   W1p.posPart (by norm_num) w - W1p.posPartAbove (by norm_num) hε w
 
-/-- The set `{0 < w ≤ ε}` on which the truncation has nonzero gradient is measurable. -/
+/-- The set $`\{0 < w \le \varepsilon\}` on which the truncation has nonzero gradient is measurable.
+-/
 private theorem measurableSet_truncationSet (w : W1p mu Omega 2) (ε : ℝ) :
     MeasurableSet {x | 0 < W1p.value w x ∧ W1p.value w x ≤ ε} := by
   have hmeas := (Lp.stronglyMeasurable (W1p.value w)).measurable
@@ -111,7 +126,7 @@ private theorem truncation_mem_w1p0Submodule {ε : ℝ} (hε : 0 ≤ ε) {w : W1
   exact Submodule.sub_mem _ hw
     (W1p.posPartAbove_mem_w1p0Submodule_of_le (by norm_num) (le_refl 0) hε h0)
 
-/-- The value of the truncation is `w⁺ - (w - ε)⁺` almost everywhere. -/
+/-- The value of the truncation is $`w^+ - (w - \varepsilon)^+` almost everywhere. -/
 private theorem value_truncation_ae {ε : ℝ} (hε : 0 ≤ ε) (w : W1p mu Omega 2) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.value (truncation hε w) x =
       max (W1p.value w x) 0 - max (W1p.value w x - ε) 0 := by
@@ -120,7 +135,8 @@ private theorem value_truncation_ae {ε : ℝ} (hε : 0 ≤ ε) (w : W1p mu Omeg
     W1p.value_posPartAbove_ae (by norm_num) hε w] with x h₁ h₂ h₃
   rw [truncation, h₁, Pi.sub_apply, W1p.value_posPart, h₂, h₃]
 
-/-- The weak gradient of the truncation is `1_{0 < w ≤ ε} ∇w` almost everywhere. -/
+/-- The weak gradient of the truncation is $`1_{0 < w \le \varepsilon} \nabla w` almost everywhere.
+-/
 private theorem gradient_truncation_ae {ε : ℝ} (hε : 0 ≤ ε) (w : W1p mu Omega 2) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.gradient (truncation hε w) x =
       {x | 0 < W1p.value w x ∧ W1p.value w x ≤ ε}.indicator (W1p.gradient w) x := by
@@ -145,10 +161,13 @@ private theorem value_truncation_nonneg_ae {ε : ℝ} (hε : 0 ≤ ε) (w : W1p 
 
 /-! ### The truncation argument -/
 
-/-- **The level-set bound.** If `w⁺ ∈ W^{1,2}_0(Ω)`, `Ω` carries a Poincaré inequality with
-constant `P`, and the truncation `φ_ε = min(w⁺, ε)` satisfies
-`‖∇φ_ε‖² ≤ (K ε)² ∫_{0 < w ≤ ε} g`, then for every `δ ≥ ε` the measure of `{w > δ}` is at most
-`(P K)² ∫_{0 < w ≤ ε} g`: on `{w > δ}` the truncation equals `ε`, and the factor `ε²` cancels. -/
+/-- *The level-set bound.* If $`w^+ \in W^{1,2}_0(\Omega)`, $`\Omega` carries a Poincaré inequality
+with constant {lean}`P`, and the truncation $`\varphi_{\varepsilon} = \min(w^+, \varepsilon)`
+satisfies
+$`\|\nabla \varphi_{\varepsilon}\|^2 \le (K \varepsilon)^2 \int_{0 < w \le \varepsilon} g`, then for
+every $`\delta \ge \varepsilon` the measure of $`\{w > \delta\}` is at most
+$`(P K)^2 \int_{0 < w \le \varepsilon} g`: on $`\{w > \delta\}` the truncation equals {lean}`ε`, and
+the factor $`\varepsilon^2` cancels. -/
 private theorem measureReal_lt_value_le_of_norm_gradient_truncation_sq_le {P K δ ε : ℝ}
     (hpoincare : ∀ w : W1p0 mu Omega 2,
       ‖W1p.value (w : W1p mu Omega 2)‖ ≤ P * ‖W1p.gradient (w : W1p mu Omega 2)‖)
@@ -181,8 +200,8 @@ private theorem measureReal_lt_value_le_of_norm_gradient_truncation_sq_le {P K �
   rw [show P ^ 2 * ((K * ε) ^ 2 * I) = (P * K) ^ 2 * I * ε ^ 2 by ring] at this
   exact le_of_mul_le_mul_right this (by positivity)
 
-/-- The integrals of an integrable `g` over the sets `{0 < w ≤ δ / (k + 1)}` tend to `0`: the sets
-decrease to the empty set. -/
+/-- The integrals of an integrable {lean}`g` over the sets $`\{0 < w \le \delta / (k + 1)\}` tend to
+$`0`: the sets decrease to the empty set. -/
 private theorem tendsto_setIntegral_truncationSet (w : W1p mu Omega 2)
     {g : EuclideanSpace ℝ ι → ℝ} (hg : Integrable g (mu.restrict Omega)) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun k : ℕ ↦ ∫ x in {x | 0 < W1p.value w x ∧ W1p.value w x ≤ δ / (k + 1)}, g x
@@ -203,10 +222,12 @@ private theorem tendsto_setIntegral_truncationSet (w : W1p mu Omega 2)
     (fun k ↦ measurableSet_truncationSet w _) hanti ⟨0, hg.integrableOn⟩
   rwa [hempty, Measure.restrict_empty, integral_zero_measure] at this
 
-/-- **The truncation argument.** Let `w ∈ W^{1,2}(Ω)` have `w⁺ ∈ W^{1,2}_0(Ω)`, let `Ω` carry a
-Poincaré inequality with constant `P`, and let `g` be integrable. If for every `ε > 0` the
-truncation `φ_ε = min(w⁺, ε)` satisfies `‖∇φ_ε‖² ≤ (K ε)² ∫_{0 < w ≤ ε} g`, then `w ≤ 0` almost
-everywhere. -/
+/-- *The truncation argument.* Let $`w \in W^{1,2}(\Omega)` have $`w^+ \in W^{1,2}_0(\Omega)`, let
+$`\Omega` carry a Poincaré inequality with constant {lean}`P`, and let {lean}`g` be integrable. If
+for every $`\varepsilon > 0` the truncation $`\varphi_{\varepsilon} = \min(w^+, \varepsilon)`
+satisfies
+$`\|\nabla \varphi_{\varepsilon}\|^2 \le (K \varepsilon)^2 \int_{0 < w \le \varepsilon} g`, then
+$`w \le 0` almost everywhere. -/
 private theorem value_nonpos_of_norm_gradient_truncation_sq_le {P K : ℝ}
     (hpoincare : ∀ w : W1p0 mu Omega 2,
       ‖W1p.value (w : W1p mu Omega 2)‖ ≤ P * ‖W1p.gradient (w : W1p mu Omega 2)‖)
@@ -241,9 +262,9 @@ private theorem value_nonpos_of_norm_gradient_truncation_sq_le {P K : ℝ}
 variable [DecidableEq ι]
 
 
-/-- The pointwise inequality behind the energy estimate: if `M` is elliptic with constant `λ` and
-`|gᵀ (M - N) h| ≤ L |d| ‖g‖ ‖h‖` with `|d| ≤ ε`, then
-`gᵀ M (g + h) - gᵀ N h ≥ (λ / 2) ‖g‖² - ((L ε)² / (2 λ)) ‖h‖²`. -/
+/-- The pointwise inequality behind the energy estimate: if {lean}`M` is elliptic with constant
+$`\lambda` and $`|g^T (M - N) h| \le L |d| \|g\| \|h\|` with $`|d| \le \varepsilon`, then
+$`g^T M (g + h) - g^T N h \ge (\lambda / 2) \|g\|^2 - ((L \varepsilon)^2 / (2 \lambda)) \|h\|^2`. -/
 private theorem le_matrixBilinearForm_add_sub {M N : Matrix ι ι ℝ}
     {g h : EuclideanSpace ℝ ι} {lam L d ε : ℝ} (hlam : 0 < lam)
     (hM : lam * ‖g‖ ^ 2 ≤ M.toQuadraticForm' g)
@@ -271,9 +292,10 @@ private theorem le_matrixBilinearForm_add_sub {M N : Matrix ι ι ℝ}
 
 variable {A : EuclideanSpace ℝ ι → ℝ → Matrix ι ι ℝ} {lam Lam L : ℝ}
 
-/-- The pointwise form of the energy estimate: on `S_ε = {0 < u - v ≤ ε}` the difference of the
-two energy densities tested against the truncation `φ_ε` is at least
-`(λ / 2) ‖∇(u - v)‖² - ((L ε)² / (2 λ)) ‖∇v‖²`, and off `S_ε` it vanishes. -/
+/-- The pointwise form of the energy estimate: on $`S_{\varepsilon} = \{0 < u - v \le \varepsilon\}`
+the difference of the two energy densities tested against the truncation $`\varphi_{\varepsilon}` is
+at least $`(\lambda / 2) \|\nabla(u - v)\|^2 - ((L \varepsilon)^2 / (2 \lambda)) \|\nabla v\|^2`,
+and off $`S_{\varepsilon}` it vanishes. -/
 private theorem ae_indicator_le_matrixBilinearForm_sub
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -303,9 +325,11 @@ private theorem ae_indicator_le_matrixBilinearForm_sub
   · rw [indicator_of_notMem hx, indicator_of_notMem hx]
     simp
 
-/-- **The energy estimate for the truncation.** If `u` is a subsolution and `v` a supersolution
-of the quasilinear equation, tested against the truncation `φ_ε = min((u - v)⁺, ε)`, then
-`‖∇φ_ε‖² ≤ (L ε / λ)² ∫_{S_ε} ‖∇v‖²` with `S_ε = {0 < u - v ≤ ε}`. -/
+/-- *The energy estimate for the truncation.* If {lean}`u` is a subsolution and {lean}`v` a
+supersolution of the quasilinear equation, tested against the truncation
+$`\varphi_{\varepsilon} = \min((u - v)^+, \varepsilon)`, then
+$`\|\nabla \varphi_{\varepsilon}\|^2 \le (L \varepsilon / \lambda)^2 \int_{S_{\varepsilon}} \|\nabla v\|^2`
+with $`S_{\varepsilon} = \{0 < u - v \le \varepsilon\}`. -/
 private theorem norm_gradient_truncation_sq_le
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -362,15 +386,18 @@ private theorem norm_gradient_truncation_sq_le
 
 /-! ### The comparison principle and uniqueness -/
 
-/-- **The comparison principle for quasilinear divergence-form equations.** Let `A(x, s)` be
-uniformly elliptic with constants `λ, Λ` on `Ω` for every `s`, and Lipschitz in `s` with constant
-`L`, uniformly in `x ∈ Ω`, and let `Ω` carry a Poincaré inequality on `W^{1,2}_0(Ω)`. Let
-`u, v ∈ W^{1,2}(Ω)`, with `x ↦ A(x, u(x))` and `x ↦ A(x, v(x))` measurable, satisfy
+/-- *The comparison principle for quasilinear divergence-form equations.* Let $`A(x, s)` be
+uniformly elliptic with constants $`\lambda, \Lambda` on $`\Omega` for every $`s`, and Lipschitz in
+$`s` with constant {lean}`L`, uniformly in $`x \in \Omega`, and let $`\Omega` carry a Poincaré
+inequality on $`W^{1,2}_0(\Omega)`. Let $`u, v \in W^{1,2}(\Omega)`, with $`x \mapsto A(x, u(x))`
+and $`x \mapsto A(x, v(x))` measurable, satisfy
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ ≤ ∫_Ω ⟨A(x, v) ∇v, ∇φ⟩` for every nonnegative `φ ∈ W^{1,2}_0(Ω)`,
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle \le \int_{\Omega} \langle A(x, v) \nabla v, \nabla\varphi\rangle`
+for every nonnegative $`\varphi \in W^{1,2}_0(\Omega)`,
 
-that is `-div(A(x, u) ∇u) ≤ -div(A(x, v) ∇v)` weakly, and `u ≤ v` on `∂Ω` in the sense that
-`(u - v)⁺ ∈ W^{1,2}_0(Ω)`. Then `u ≤ v` almost everywhere in `Ω`. -/
+that is $`-\operatorname{div}(A(x, u) \nabla u) \le -\operatorname{div}(A(x, v) \nabla v)` weakly,
+and $`u \le v` on $`\partial\Omega` in the sense that $`(u - v)^+ \in W^{1,2}_0(\Omega)`. Then
+$`u \le v` almost everywhere in $`\Omega`. -/
 theorem value_le_of_energyFormH1_quasilinear_le {P : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -397,13 +424,15 @@ theorem value_le_of_energyFormH1_quasilinear_le {P : ℝ}
   rw [hsub, Pi.sub_apply] at hx
   exact sub_nonpos.1 hx
 
-/-- **Uniqueness for the quasilinear Dirichlet problem.** Under the hypotheses of
-`TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le` on `A` and `Ω`, if `u, v ∈ W^{1,2}(Ω)` have
-the same boundary values, `u - v ∈ W^{1,2}_0(Ω)`, and are weak solutions of the same equation,
+/-- *Uniqueness for the quasilinear Dirichlet problem.* Under the hypotheses of
+{name}`TauCeti.PDE.value_le_of_energyFormH1_quasilinear_le` on {lean}`A` and $`\Omega`, if
+$`u, v \in W^{1,2}(\Omega)` have the same boundary values, $`u - v \in W^{1,2}_0(\Omega)`, and are
+weak solutions of the same equation,
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω ⟨A(x, v) ∇v, ∇φ⟩` for every `φ ∈ W^{1,2}_0(Ω)`,
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle A(x, v) \nabla v, \nabla\varphi\rangle`
+for every $`\varphi \in W^{1,2}_0(\Omega)`,
 
-then `u = v`. -/
+then $`u = v`. -/
 theorem eq_of_forall_energyFormH1_quasilinear_eq {P : ℝ}
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun x ↦ A x s) lam Lam)
     (hlip : ∀ x ∈ Omega, ∀ s t : ℝ, ∀ η ξ : EuclideanSpace ℝ ι,
@@ -428,11 +457,13 @@ theorem eq_of_forall_energyFormH1_quasilinear_eq {P : ℝ}
   filter_upwards [h₁, h₂] with x hx₁ hx₂
   exact le_antisymm hx₁ hx₂
 
-/-- **Uniqueness for the quasilinear Dirichlet problem on a bounded domain.** Let
-`Ω ⊆ B(z, R) ⊆ ℝⁿ⁺¹`, let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `Ω` for every
-`s`, and Lipschitz in `s` with constant `L`, uniformly in `x ∈ Ω`. Two weak solutions
-`u, v ∈ W^{1,2}(Ω)` of `-div(A(x, u) ∇u) = -div(A(x, v) ∇v)` with `u - v ∈ W^{1,2}_0(Ω)`, and with
-`x ↦ A(x, u(x))` and `x ↦ A(x, v(x))` measurable, are equal. -/
+/-- *Uniqueness for the quasilinear Dirichlet problem on a bounded domain.* Let
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}`, let $`A(x, s)` be uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\Omega` for every $`s`, and Lipschitz in $`s` with constant
+{lean}`L`, uniformly in $`x \in \Omega`. Two weak solutions $`u, v \in W^{1,2}(\Omega)` of
+$`-\operatorname{div}(A(x, u) \nabla u) = -\operatorname{div}(A(x, v) \nabla v)` with
+$`u - v \in W^{1,2}_0(\Omega)`, and with $`x \mapsto A(x, u(x))` and $`x \mapsto A(x, v(x))`
+measurable, are equal. -/
 theorem eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

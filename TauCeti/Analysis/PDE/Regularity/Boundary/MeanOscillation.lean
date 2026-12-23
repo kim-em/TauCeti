@@ -11,76 +11,86 @@ import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.InterBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the gradient at a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on its boundary hyperplane, and write
-`B_t⁺ = B(z, t) ∩ H`. Let `u ∈ H¹(U)`, `B(z, r) ⊆ U`, vanish on `U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in H^1(U)`, $`B(z, r) \subseteq U`, vanish
+on $`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`U \cap H`,
 
-so that `u` has zero boundary values on the flat part of the boundary, with a bounded measurable
-coefficient matrix `a` that need be neither continuous nor symmetric. Fix any constant matrix `A`,
-uniformly elliptic with constants `0 < λ ≤ Λ`, and write `θ(x) = ‖a(x) - A‖` for the deviation of
-the coefficients from `A`, in the operator norm of the attached bilinear forms
-`TauCeti.PDE.matrixBilinearForm`. This file proves the boundary counterparts of Krylov's mean
-oscillation estimates for the gradient on balls, in the `TauCeti.PDE` namespace
-(`setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le`
-in the interior): there is `C`, depending only on `n`, `λ` and `Λ`, such that for `0 < ρ ≤ r`,
-every constant vector `c` and every real `t`, with
-`E = ∫_{B_r⁺} θ² ‖∇u‖² + ∫_{B_r⁺} ‖G - c‖²`,
+so that $`u` has zero boundary values on the flat part of the boundary, with a bounded measurable
+coefficient matrix $`a` that need be neither continuous nor symmetric. Fix any constant matrix $`A`,
+uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and write $`\theta(x) = \|a(x) - A\|`
+for the deviation of the coefficients from $`A`, in the operator norm of the attached bilinear forms
+{name}`TauCeti.PDE.matrixBilinearForm`. This file proves the boundary counterparts of Krylov's mean
+oscillation estimates for the gradient on balls, in the TauCeti.PDE namespace
+({name (scope := "TauCeti.Analysis.PDE.Regularity.MeanOscillation")}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_norm_matrixBilinearForm_sub_le`
+in the interior): there is $`C`, depending only on $`n`, $`\lambda` and $`\Lambda`, such that for
+$`0 < \rho \le r`, every constant vector $`c` and every real $`t`, with
+$`E = \int_{B_r^+} \theta^2 \|\nabla u\|^2 + \int_{B_r^+} \|G - c\|^2`,
 
-* `∫_{B_ρ⁺} ‖∇u‖² ≤ C (ρ / r)^(n + 1) ∫_{B_r⁺} ‖∇u‖² + C E`
-  (`exists_setIntegral_ball_inter_norm_gradient_sq_le_add`);
-* `∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖∇u - t ν‖² + C E`, where `p_ρ` is the
-  multiple of `ν` closest to `∇u` in `L²(B_ρ⁺)`
-  (`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add`).
+* $`\int_{B_\rho^+} \|\nabla u\|^2 \le C (\rho / r)^{n + 1} \int_{B_r^+} \|\nabla u\|^2 + C E`
+  ({forward (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le_add)}`exists_setIntegral_ball_inter_norm_gradient_sq_le_add`);
+* $`\int_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^{n + 3} \int_{B_r^+} \|\nabla u - t \nu\|^2 + C E`,
+  where $`p_{\rho}` is the multiple of $`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`
+  ({forward (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add)}`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add`).
 
-The square mean oscillation `∫_{B_ρ⁺} ‖∇u - (∇u)_{B_ρ⁺}‖²` is at most the left side of the second
-estimate, and its right side with `t = 0` is the `L²` mass of `∇u`. Only multiples of the normal
-are compared with `∇u` on the right: they are the gradients of the linear functions
-`t (⟪x, ν⟫ - c₀)`, which vanish on the hyperplane. Any constant `c` may be subtracted from `G`,
-since a constant field integrates to zero against the gradients of test functions.
+The square mean oscillation $`\int_{B_\rho^+} \|\nabla u - (\nabla u)_{B_\rho^+}\|^2` is at most the
+left side of the second estimate, and its right side with $`t = 0` is the $`L^2` mass of
+$`\nabla u`. Only multiples of the normal are compared with $`\nabla u` on the right: they are the
+gradients of the linear functions $`t (\langle x, \nu \rangle - c_0)`, which vanish on the
+hyperplane. Any constant $`c` may be subtracted from $`G`, since a constant field integrates to zero
+against the gradients of test functions.
 
-The coefficients enter only through `∫_{B_r⁺} θ² ‖∇u‖²`. If `θ ≤ K` on `B_r⁺` and
-`∇u ∈ L^{2q}(B_r⁺)` for a pair of Hölder conjugate exponents `q, q'`, Hölder's inequality turns
-this term into the mean deviation `⨍_{B_r⁺} θ`, and dividing by the volumes of the half-balls,
-which are half those of the balls, gives the scale-invariant form
+The coefficients enter only through $`\int_{B_r^+} \theta^2 \|\nabla u\|^2`. If $`\theta \le K` on
+$`B_r^+` and $`\nabla u \in L^{2q}(B_r^+)` for a pair of Hölder conjugate exponents $`q, q'`,
+Hölder's inequality turns this term into the mean deviation
+$`\mathop{\int\mkern-19mu-}_{B_r^+} \theta`, and dividing by the volumes of the half-balls, which
+are half those of the balls, gives the scale-invariant form
 
-`⨍_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)² ⨍_{B_r⁺} ‖∇u - t ν‖² + C (r / ρ)^(n + 1) (⨍_{B_r⁺} ‖G - c‖² + F)`
+$`\mathop{\int\mkern-19mu-}_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^2 \mathop{\int\mkern-19mu-}_{B_r^+} \|\nabla u - t \nu\|^2 + C (r / \rho)^{n + 1} \left(\mathop{\int\mkern-19mu-}_{B_r^+} \|G - c\|^2 + F\right)`
 
-with `F = (K^(2q' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖∇u‖^(2q))^(1/q)`
-(`exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`). For `A` the
-average of `a` over `B_r⁺`, `⨍_{B_r⁺} θ` is a mean oscillation of `a`. So at boundary points, as
-in the interior, the gradient of a solution whose coefficients have small mean oscillation
-oscillates like that of a solution of a constant-coefficient equation, up to the data and a small
-multiple of a higher average of `‖∇u‖`. The frozen matrix `A` is arbitrary: unlike an argument
-reflecting the coefficients across the hyperplane (`TauCeti.PDE.reflectPrincipal`), nothing
-requires the coefficients near the boundary to be close to a matrix invariant under the reflection
-in the hyperplane, which coefficients of vanishing mean oscillation need not be.
+with
+$`F = \left(K^{2q' - 1} \mathop{\int\mkern-19mu-}_{B_r^+} \theta\right)^{1/q'} \left(\mathop{\int\mkern-19mu-}_{B_r^+} \|\nabla u\|^{2q}\right)^{1/q}`
+({forward (full := TauCeti.PDE.exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le)}`exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`).
+For $`A` the average of $`a` over $`B_r^+`, $`\mathop{\int\mkern-19mu-}_{B_r^+} \theta` is a mean
+oscillation of $`a`. So at boundary points, as in the interior, the gradient of a solution whose
+coefficients have small mean oscillation oscillates like that of a solution of a
+constant-coefficient equation, up to the data and a small multiple of a higher average of
+$`\|\nabla u\|`. The frozen matrix $`A` is arbitrary: unlike an argument reflecting the coefficients
+across the hyperplane ({name}`TauCeti.PDE.reflectPrincipal`), nothing requires the coefficients near
+the boundary to be close to a matrix invariant under the reflection in the hyperplane, which
+coefficients of vanishing mean oscillation need not be.
 
 ## The argument
 
-On `B_r⁺` let `w` solve the frozen problem `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` with the boundary values of `u`
-(`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`,
-in the `TauCeti.PDE` namespace), and extend `w` to `B(z, r)`, vanishing off `H`, by adding the
-zero extension of `w - u` to `u` (`TauCeti.W1p0.exists_restrictL_eq_and_value_eq_zero`).
-The decay estimates for constant coefficients at a flat boundary
-(`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` and
-`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`)
-apply to the extension, and transfer to `u` up to the energy distance
-`∫_{B_r⁺} ‖∇u - ∇w‖²` (`TauCeti.PDE.setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le`).
-Since `u` solves the frozen equation on `B_r⁺` with the field `G - c + (A - a) ∇u`, that distance
-is at most `(2 / λ²) E` (`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`).
+On $`B_r^+` let $`w` solve the frozen problem $`-\partial_i(A^{ij} \partial_j w) = 0` with the
+boundary values of $`u`
+({name (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`,
+in the TauCeti.PDE namespace), and extend $`w` to $`B(z, r)`, vanishing off $`H`, by adding the zero
+extension of $`w - u` to $`u` ({name}`TauCeti.W1p0.exists_restrictL_eq_and_value_eq_zero`). The
+decay estimates for constant coefficients at a flat boundary
+({name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` and
+{name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`)
+apply to the extension, and transfer to $`u` up to the energy distance
+$`\int_{B_r^+} \|\nabla u - \nabla w\|^2`
+({name}`TauCeti.PDE.setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le`). Since $`u` solves
+the frozen equation on $`B_r^+` with the field $`G - c + (A - a) \nabla u`, that distance is at most
+$`(2 / \lambda^2) E` ({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_norm_gradient_sub_sq_le`).
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475 (mean oscillation estimates for equations with
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475 (mean oscillation estimates for equations with
   coefficients of vanishing mean oscillation).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (estimates near a flat boundary).
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (estimates near a flat boundary).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Sections 5.3 and 5.4 (comparison with the frozen
   problem, at interior and boundary points).
@@ -99,15 +109,17 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **The frozen replacement on a half-ball, with a variable coefficient deviation.** Let
-`u ∈ H¹(U)` vanish on `U ∖ H` and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`, and let
-`ball z r ⊆ U`. Let `A` be a constant matrix, uniformly elliptic with lower constant `λ` on
-`B_r⁺ = B(z, r) ∩ H`, such that `θ(x) = ‖a(x) - A‖`, in the operator norm of the attached bilinear
-forms, is bounded on `B_r⁺`, and let `c` be a constant vector with `G - c ∈ L²(B_r⁺)`. Then there
-is `W ∈ H¹(B(z, r))` vanishing on `B(z, r) ∖ H` and solving the frozen problem
-`-∂ᵢ(Aⁱʲ ∂ⱼW) = 0` weakly on `B_r⁺`, with
+/-- *The frozen replacement on a half-ball, with a variable coefficient deviation.* Let
+$`u \in H^1(U)` vanish on $`U \setminus H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`U \cap H`, and let
+{lean}`ball z r ⊆ U`. Let {lean}`A` be a constant matrix, uniformly elliptic with lower constant
+$`\lambda` on $`B_r^+ = B(z, r) \cap H`, such that $`\theta(x) = \|a(x) - A\|`, in the operator norm
+of the attached bilinear forms, is bounded on $`B_r^+`, and let {lean}`c` be a constant vector with
+$`G - c \in L^2(B_r^+)`. Then there is $`W \in H^1(B(z, r))` vanishing on $`B(z, r) \setminus H` and
+solving the frozen problem $`-\partial_i(A^{ij} \partial_j W) = 0` weakly on $`B_r^+`, with
 
-`∫_{B_r⁺} ‖∇u - ∇W‖² ≤ (2 / λ²) (∫_{B_r⁺} θ² ‖∇u‖² + ∫_{B_r⁺} ‖G - c‖²)`. -/
+$`\int_{B_r^+} \|\nabla u - \nabla W\|^2 \le (2 / \lambda^2) \left(\int_{B_r^+} \theta^2 \|\nabla u\|^2 + \int_{B_r^+} \|G - c\|^2\right)`.
+-/
 theorem exists_frozen_ball_inter_of_norm_matrixBilinearForm_sub_le
     {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -176,12 +188,14 @@ theorem exists_frozen_ball_inter_of_norm_matrixBilinearForm_sub_le
         congr 2
         exact integral_congr_ae (by filter_upwards [hgu] with x hx; rw [hx])
 
-/-- **Transferring decay from the frozen replacement on half-balls.** Let `u ∈ H¹(U)`,
-`ball z r ⊆ U`, `W ∈ H¹(B(z, r))` and `0 < ρ ≤ r`, and write `B_t⁺ = B(z, t) ∩ H`. Suppose that `b`
-is at least as close to `∇u` in `L²(B_ρ⁺)` as `k`, that `W` decays like
-`∫_{B_ρ⁺} ‖∇W - k‖² ≤ D q ∫_{B_r⁺} ‖∇W - c‖²` with `0 ≤ q ≤ 1`, and that the energy distance
-`∫_{B_r⁺} ‖∇u - ∇W‖²` is at most `(2 / λ²) e`. Then, with `C = (4 D + 2) (1 + 2 / λ²)`,
-`∫_{B_ρ⁺} ‖∇u - b‖² ≤ C q ∫_{B_r⁺} ‖∇u - c‖² + C e`. -/
+/-- *Transferring decay from the frozen replacement on half-balls.* Let $`u \in H^1(U)`,
+{lean}`ball z r ⊆ U`, $`W \in H^1(B(z, r))` and $`0 < \rho \le r`, and write
+$`B_t^+ = B(z, t) \cap H`. Suppose that {lean}`b` is at least as close to $`\nabla u` in
+$`L^2(B_{\rho}^+)` as {lean}`k`, that {lean}`W` decays like
+$`\int_{B_\rho^+} \|\nabla W - k\|^2 \le D q \int_{B_r^+} \|\nabla W - c\|^2` with $`0 \le q \le 1`,
+and that the energy distance $`\int_{B_r^+} \|\nabla u - \nabla W\|^2` is at most
+$`(2 / \lambda^2) e`. Then, with $`C = (4 D + 2) (1 + 2 / \lambda^2)`,
+$`\int_{B_\rho^+} \|\nabla u - b\|^2 \le C q \int_{B_r^+} \|\nabla u - c\|^2 + C e`. -/
 private theorem setIntegral_ball_inter_le_mul_add_mul_of_frozen
     {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
     {z b k c : EuclideanSpace ℝ (Fin (n + 1))} {r ρ D q lam e : ℝ}
@@ -213,19 +227,21 @@ private theorem setIntegral_ball_inter_le_mul_add_mul_of_frozen
   simp only [mul_assoc] at hX h1 h2 h3 ⊢
   linarith
 
-/-- **Decay of the `L²` mass of the gradient at a flat boundary, with a coefficient deviation.**
-Let `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the following property. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary hyperplane, and write
-`B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with constants `λ`, `Λ`, and
-let `a` be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm of the
-attached bilinear forms. Let `u ∈ H¹(U)`, `ball z r ⊆ U`, vanish on `U ∖ H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`. Then for `0 < ρ ≤ r` and every constant vector `c` with
-`G - c ∈ L²(B_r⁺)`,
+/-- *Decay of the $`L^2` mass of the gradient at a flat boundary, with a coefficient deviation.* Let
+$`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z`
+lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A` be a constant matrix,
+uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a` be measurable on $`B_r^+`
+with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached bilinear forms.
+Let $`u \in H^1(U)`, $`\operatorname{ball}(z, r) \subseteq U`, vanish on $`U \setminus H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`U \cap H`. Then for
+$`0 < \rho \le r` and every constant vector $`c` with $`G - c \in L^2(B_r^+)`,
 
-`∫_{B_ρ⁺} ‖∇u‖² ≤ C (ρ / r)^(n + 1) ∫_{B_r⁺} ‖∇u‖² + C (∫_{B_r⁺} θ² ‖∇u‖² + ∫_{B_r⁺} ‖G - c‖²)`.
+$`\int_{B_\rho^+} \|\nabla u\|^2 \le C (\rho / r)^{n + 1} \int_{B_r^+} \|\nabla u\|^2 + C \left(\int_{B_r^+} \theta^2 \|\nabla u\|^2 + \int_{B_r^+} \|G - c\|^2\right)`.
 
-For `a = A` this is the decay estimate for constant coefficients
-`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` with a divergence datum `G`. -/
+For $`a = A` this is the decay estimate for constant coefficients
+{name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` with a divergence datum $`G`.
+-/
 theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_add {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
       {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -266,24 +282,27 @@ theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_add {lam Lam : ℝ} (h
         fun _ _ => by positivity))
     le_rfl (by simpa only [sub_zero] using hd) hE
 
-/-- **Decay of the gradient's distance to the normal constants at a flat boundary, with a
-coefficient deviation.** Let `0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with
-the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary
-hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with
-constants `λ`, `Λ`, and let `a` be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the
-operator norm of the attached bilinear forms. Let `u ∈ H¹(U)`, `ball z r ⊆ U`, vanish on `U ∖ H`
-and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`. Then for `0 < ρ ≤ r`, every real `t` and
-every constant vector `c` with `G - c ∈ L²(B_r⁺)`,
+/-- *Decay of the gradient's distance to the normal constants at a flat boundary, with a coefficient
+deviation.* Let $`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and
+$`\Lambda`, with the following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, let $`z` lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A`
+be a constant matrix, uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a` be
+measurable on $`B_r^+` with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the
+attached bilinear forms. Let $`u \in H^1(U)`, $`\operatorname{ball}(z, r) \subseteq U`, vanish on
+$`U \setminus H` and solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on
+$`U \cap H`. Then for $`0 < \rho \le r`, every real $`t` and every constant vector $`c` with
+$`G - c \in L^2(B_r^+)`,
 
-`∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)^(n + 3) ∫_{B_r⁺} ‖∇u - t ν‖²`
-`  + C (∫_{B_r⁺} θ² ‖∇u‖² + ∫_{B_r⁺} ‖G - c‖²)`,
+$`\int_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^{n + 3} \int_{B_r^+} \|\nabla u - t \nu\|^2`
+$`+ C \left(\int_{B_r^+} \theta^2 \|\nabla u\|^2 + \int_{B_r^+} \|G - c\|^2\right)`,
 
-where `p_ρ = (⟪(∇u)_{B_ρ⁺}, ν⟫ / ‖ν‖²) ν` is the multiple of `ν` closest to `∇u` in `L²(B_ρ⁺)`.
-The left side bounds the square mean oscillation of `∇u` on `B_ρ⁺`, and for `t = 0` the first
-term on the right is the `L²` mass of `∇u` on `B_r⁺`. For `a = A` this is the decay estimate for
-constant coefficients
-`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`
-with a divergence datum `G`. -/
+where $`p_\rho = (\langle (\nabla u)_{B_\rho^+}, \nu \rangle / \|\nu\|^2) \nu` is the multiple of
+$`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`. The left side bounds the square mean
+oscillation of $`\nabla u` on $`B_{\rho}^+`, and for $`t = 0` the first term on the right is the
+$`L^2` mass of $`\nabla u` on $`B_r^+`. For $`a = A` this is the decay estimate for constant
+coefficients
+{name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`
+with a divergence datum $`G`. -/
 theorem exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_add
     {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
@@ -330,23 +349,27 @@ theorem exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smu
         (Measure.restrict_mono (inter_subset_left.trans ((ball_subset_ball hρr).trans hball))
           le_rfl)) ν _) hd hE
 
-/-- **Krylov's mean oscillation estimate for the gradient at a flat boundary, averaged form.** Let
-`0 < λ`. There is `C > 0`, depending only on `n`, `λ` and `Λ`, with the following property. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on the boundary hyperplane, and write
-`B_t⁺ = B(z, t) ∩ H`. Let `A` be a constant matrix, uniformly elliptic with constants `λ`, `Λ`, and
-let `a` be measurable on `B_r⁺` with `θ(x) = ‖a(x) - A‖ ≤ K` there, in the operator norm of the
-attached bilinear forms. Let `u ∈ H¹(U)`, `ball z r ⊆ U`, vanish on `U ∖ H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`, and let `∇u ∈ L^{2q}(B_r⁺)` for a pair of Hölder
-conjugate exponents `q, q'`. Then for `0 < ρ ≤ r`, every real `t` and every constant vector `c`
-with `G - c ∈ L²(B_r⁺)`,
+/-- *Krylov's mean oscillation estimate for the gradient at a flat boundary, averaged form.* Let
+$`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z`
+lie on the boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`A` be a constant matrix,
+uniformly elliptic with constants $`\lambda`, $`\Lambda`, and let $`a` be measurable on $`B_r^+`
+with $`\theta(x) = \|a(x) - A\| \le K` there, in the operator norm of the attached bilinear forms.
+Let $`u \in H^1(U)`, $`\operatorname{ball}(z, r) \subseteq U`, vanish on $`U \setminus H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`U \cap H`, and let
+$`\nabla u \in L^{2q}(B_r^+)` for a pair of Hölder conjugate exponents $`q, q'`. Then for
+$`0 < \rho \le r`, every real $`t` and every constant vector $`c` with $`G - c \in L^2(B_r^+)`,
 
-`⨍_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C (ρ / r)² ⨍_{B_r⁺} ‖∇u - t ν‖² + C (r / ρ)^(n + 1) (⨍_{B_r⁺} ‖G - c‖² + E)`
+$`\mathop{\int\mkern-19mu-}_{B_\rho^+} \|\nabla u - p_\rho\|^2 \le C (\rho / r)^2 \mathop{\int\mkern-19mu-}_{B_r^+} \|\nabla u - t \nu\|^2 + C (r / \rho)^{n + 1} \left(\mathop{\int\mkern-19mu-}_{B_r^+} \|G - c\|^2 + E\right)`
 
-with `E = (K^(2q' - 1) ⨍_{B_r⁺} θ)^(1/q') (⨍_{B_r⁺} ‖∇u‖^(2q))^(1/q)`, where `p_ρ` is the multiple
-of `ν` closest to `∇u` in `L²(B_ρ⁺)`. Every average is invariant under dilations about `z`, and the
-coefficients enter only through the mean deviation `⨍_{B_r⁺} θ`. This is the boundary counterpart
-of the interior estimate
-`setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`. -/
+with
+$`E = \left(K^{2q' - 1} \mathop{\int\mkern-19mu-}_{B_r^+} \theta\right)^{1/q'} \left(\mathop{\int\mkern-19mu-}_{B_r^+} \|\nabla u\|^{2q}\right)^{1/q}`,
+where $`p_{\rho}` is the multiple of $`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`. Every
+average is invariant under dilations about $`z`, and the coefficients enter only through the mean
+deviation $`\mathop{\int\mkern-19mu-}_{B_r^+} \theta`. This is the boundary counterpart of the
+interior estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.MeanOscillation")}`TauCeti.PDE.setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`.
+-/
 theorem exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le
     {lam Lam : ℝ} (hlam : 0 < lam) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}

@@ -14,44 +14,50 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Weyl
 import TauCeti.Analysis.PDE.WeakLaplacian
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian is not `W^{1,q}`-regular on the slit disc for `q ≥ 4`
+# The Laplacian is not $`W^{1,q}`-regular on the slit disc for $`q \ge 4`
 
-Let `Ω = B(0, 1) ∖ [0, 1) × {0}` be the slit disc, placed in `ℝⁿ` by a linear isometry
-`e : ℝⁿ ≃ ℝ²` (so `n = 2`), and let `u = r^{1/2} sin(θ/2)` be the harmonic function of the slit
-plane (`TauCeti.PDE.slitSolution`). The function
+Let $`\Omega = B(0, 1) \setminus [0, 1) \times \{0\}` be the slit disc, placed in $`\mathbb{R}^n` by
+a linear isometry $`e : \mathbb{R}^n \simeq \mathbb{R}^2` (so $`n = 2`), and let
+$`u = r^{1/2} \sin(\theta/2)` be the harmonic function of the slit plane
+({name}`TauCeti.PDE.slitSolution`). The function
 
-`w = (1 - ‖x‖²) u`
+$`w = (1 - \|x\|^2) u`
 
-lies in `H¹₀(Ω)`: it is continuous on the closed disc and vanishes on the unit circle and on the
-slit. It solves `-Δw = -div H` against test functions on `Ω`, with `H = ∇((1 - ‖x‖²) u - u)`,
-because `u` is harmonic on `Ω`, and `H` is bounded on `Ω`. But `∇w` differs from `∇u` by `H`, and
-`|∇u| = 1 / (2 √r)` is not `q`-integrable near the tip of the slit for `q ≥ 4`.
+lies in $`H^1_0(\Omega)`: it is continuous on the closed disc and vanishes on the unit circle and on
+the slit. It solves $`-\Delta w = -\operatorname{div} H` against test functions on $`\Omega`, with
+$`H = \nabla((1 - \|x\|^2) u - u)`, because $`u` is harmonic on $`\Omega`, and $`H` is bounded on
+$`\Omega`. But $`\nabla w` differs from $`\nabla u` by $`H`, and $`|\nabla u| = 1 / (2 \sqrt{r})` is
+not $`q`-integrable near the tip of the slit for $`q \ge 4`.
 
-So the global estimate `‖∇w‖_q ≤ K ‖H‖_q` for the `H¹₀(Ω)` solutions of `-Δw = -div H` fails on
-the slit disc for every `q ≥ 4` and every constant `K`: the Laplacian is not `W^{1,q}`-regular
-there (`TauCeti.PDE.LaplacianW1qRegular`), nor `W^{1,q}_0`-regular. The full range of exponents in
-the global `W^{1,q}` theory of the Dirichlet problem, which holds on bounded `C¹` domains, needs
-a hypothesis on the boundary; the slit disc is not even a Lipschitz domain
-(`TauCeti.not_isLipschitzDomain_slitUnitDisc`).
+So the global estimate $`\|\nabla w\|_q \le K \|H\|_q` for the $`H^1_0(\Omega)` solutions of
+$`-\Delta w = -\operatorname{div} H` fails on the slit disc for every $`q \ge 4` and every constant
+$`K`: the Laplacian is not $`W^{1,q}`-regular there ({name}`TauCeti.PDE.LaplacianW1qRegular`), nor
+$`W^{1,q}_0`-regular. The full range of exponents in the global $`W^{1,q}` theory of the Dirichlet
+problem, which holds on bounded $`C^1` domains, needs a hypothesis on the boundary; the slit disc is
+not even a Lipschitz domain ({name}`TauCeti.not_isLipschitzDomain_slitUnitDisc`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_mem_w1p0Submodule_one_sub_norm_sq_mul_slitSolution`: the
-  function `w = (1 - ‖x‖²) u ∈ H¹₀(Ω)` solves `-Δw = -div H` with `H ∈ L^∞(Ω)`, while `∇w ∉ L^q(Ω)`
-  for every `q ≥ 4`.
-* `TauCeti.PDE.not_laplacianW1qRegular_comap_slitUnitDiscOpens`,
-  `TauCeti.PDE.not_laplacianW1q0Regular_comap_slitUnitDiscOpens`: for `q ≥ 4` the Laplacian is
-  neither `W^{1,q}`-regular nor `W^{1,q}_0`-regular on the slit disc, with any constant.
+* {forward}`TauCeti.PDE.exists_mem_w1p0Submodule_one_sub_norm_sq_mul_slitSolution`: the function
+  $`w = (1 - \|x\|^2) u \in H^1_0(\Omega)` solves $`-\Delta w = -\operatorname{div} H` with
+  $`H \in L^{\infty}(\Omega)`, while $`\nabla w \notin L^q(\Omega)` for every $`q \ge 4`.
+* {forward}`TauCeti.PDE.not_laplacianW1qRegular_comap_slitUnitDiscOpens`,
+  {forward}`TauCeti.PDE.not_laplacianW1q0Regular_comap_slitUnitDiscOpens`: for $`q \ge 4` the
+  Laplacian is neither $`W^{1,q}`-regular nor $`W^{1,q}_0`-regular on the slit disc, with any
+  constant.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Chapter 4 (the singular solutions
-  `r^{π/ω} sin(πθ/ω)` at a corner of opening `ω`; here `ω = 2π`).
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206 (the global
-  `W^{1,q}` estimate for the Laplacian as the hypothesis of Theorem 1).
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Chapter 4 (the singular solutions
+  $`r^{\pi/\omega} \sin(\pi\theta/\omega)` at a corner of opening $`\omega`; here $`\omega = 2\pi`).
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206 (the global
+  $`W^{1,q}` estimate for the Laplacian as the hypothesis of Theorem 1).
 -/
 
 public section
@@ -69,19 +75,19 @@ variable {ι : Type*} [Fintype ι] (e : EuclideanSpace ℝ ι ≃ₗᵢ[ℝ] Wit
 
 /-! ### The slit disc and the singular solution in coordinates -/
 
-/-- Membership in the slit disc pulled back along `e`. -/
+/-- Membership in the slit disc pulled back along {lean}`e`. -/
 private theorem mem_comap_slitUnitDiscOpens {x : EuclideanSpace ℝ ι} :
     x ∈ (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens :
       Set (EuclideanSpace ℝ ι)) ↔ ‖x‖ < 1 ∧ ((e x).fst < 0 ∨ (e x).snd ≠ 0) := by
   rw [Opens.coe_comap, coe_slitUnitDiscOpens, mem_preimage, slitUnitDisc_eq_ball_inter]
   simp [e.norm_map]
 
-/-- The slit plane pulled back along `e` is open. -/
+/-- The slit plane pulled back along {lean}`e` is open. -/
 private theorem isOpen_setOf_fst_lt_zero_or_snd_ne_zero_comp :
     IsOpen {x : EuclideanSpace ℝ ι | (e x).fst < 0 ∨ (e x).snd ≠ 0} :=
   isOpen_setOf_fst_lt_zero_or_snd_ne_zero.preimage e.continuous
 
-/-- The slit disc pulled back along `e` is bounded. -/
+/-- The slit disc pulled back along {lean}`e` is bounded. -/
 private theorem isBounded_comap_slitUnitDiscOpens :
     Bornology.IsBounded (Opens.comap ⟨e, e.continuous⟩
       slitUnitDiscOpens : Set (EuclideanSpace ℝ ι)) :=
@@ -93,12 +99,12 @@ private theorem harmonicAt_slitSolution_comp {x : EuclideanSpace ℝ ι}
     (hx : (e x).fst < 0 ∨ (e x).snd ≠ 0) : HarmonicAt (slitSolution ∘ e) x :=
   (harmonicAt_comp_linearIsometryEquiv_right_iff e).2 (harmonicAt_slitSolution hx)
 
-/-- The singular solution in coordinates is `C¹` off the pulled-back ray. -/
+/-- The singular solution in coordinates is $`C^1` off the pulled-back ray. -/
 private theorem contDiffOn_slitSolution_comp :
     ContDiffOn ℝ 1 (slitSolution ∘ e) {x | (e x).fst < 0 ∨ (e x).snd ≠ 0} := fun _ hx =>
   ((harmonicAt_slitSolution_comp e hx).1.of_le (by norm_num)).contDiffWithinAt
 
-/-- The gradient of the singular solution in coordinates has length `1 / (2 √‖x‖)`. -/
+/-- The gradient of the singular solution in coordinates has length $`1 / (2 \sqrt{\|}x\|)`. -/
 private theorem norm_gradient_slitSolution_comp {x : EuclideanSpace ℝ ι}
     (hx : (e x).fst < 0 ∨ (e x).snd ≠ 0) :
     ‖∇ (slitSolution ∘ e) x‖ = ‖x‖ ^ (-(2⁻¹ : ℝ)) / 2 := by
@@ -107,7 +113,7 @@ private theorem norm_gradient_slitSolution_comp {x : EuclideanSpace ℝ ι}
 
 /-! ### The correction term -/
 
-/-- The gradient of `-‖x‖² u` off the pulled-back ray. -/
+/-- The gradient of $`-\|x\|^2 u` off the pulled-back ray. -/
 private theorem gradient_neg_norm_sq_mul_slitSolution_comp {x : EuclideanSpace ℝ ι}
     (hx : (e x).fst < 0 ∨ (e x).snd ≠ 0) :
     ∇ (fun y => -‖y‖ ^ 2 * (slitSolution ∘ e) y) x =
@@ -121,7 +127,7 @@ private theorem gradient_neg_norm_sq_mul_slitSolution_comp {x : EuclideanSpace �
     ((harmonicAt_slitSolution_comp e hx).1.differentiableAt (by norm_num)), hq]
   simp
 
-/-- The gradient of `-‖x‖² u` is bounded by `3` on the slit disc. -/
+/-- The gradient of $`-\|x\|^2 u` is bounded by $`3` on the slit disc. -/
 private theorem norm_gradient_neg_norm_sq_mul_slitSolution_comp_le {x : EuclideanSpace ℝ ι}
     (hx : x ∈ (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens :
       Set (EuclideanSpace ℝ ι))) :
@@ -153,7 +159,7 @@ private theorem norm_gradient_neg_norm_sq_mul_slitSolution_comp_le {x : Euclidea
   rw [gradient_neg_norm_sq_mul_slitSolution_comp e hx]
   linarith [norm_add_le (-‖x‖ ^ 2 • ∇ (slitSolution ∘ e) x) ((slitSolution ∘ e) x • (-2 : ℝ) • x)]
 
-/-- The correction term `-‖x‖² u` is `C¹` off the pulled-back ray. -/
+/-- The correction term $`-\|x\|^2 u` is $`C^1` off the pulled-back ray. -/
 private theorem contDiffOn_neg_norm_sq_mul_slitSolution_comp :
     ContDiffOn ℝ 1 (fun y => -‖y‖ ^ 2 * (slitSolution ∘ e) y)
       {x | (e x).fst < 0 ∨ (e x).snd ≠ 0} :=
@@ -161,13 +167,13 @@ private theorem contDiffOn_neg_norm_sq_mul_slitSolution_comp :
 
 /-! ### Integrability on the slit disc -/
 
-/-- The slit disc pulled back along `e` lies in the pulled-back slit plane. -/
+/-- The slit disc pulled back along {lean}`e` lies in the pulled-back slit plane. -/
 private theorem comap_slitUnitDiscOpens_subset :
     (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι)) ⊆
       {x | (e x).fst < 0 ∨ (e x).snd ≠ 0} :=
   fun _ hx => ((mem_comap_slitUnitDiscOpens e).1 hx).2
 
-/-- The slit disc pulled back along `e` has finite measure. -/
+/-- The slit disc pulled back along {lean}`e` has finite measure. -/
 private theorem isFiniteMeasure_restrict_comap_slitUnitDiscOpens :
     IsFiniteMeasure (volume.restrict
       (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) :=
@@ -184,7 +190,7 @@ private theorem memLp_slitSolution_comp (p : ℝ≥0∞) :
   exact (slitSolution_le_sqrt_norm _).trans (Real.sqrt_le_one.2
     (by rw [e.norm_map]; exact ((mem_comap_slitUnitDiscOpens e).1 hx).1.le))
 
-/-- The correction term `-‖x‖² u` is bounded on the slit disc. -/
+/-- The correction term $`-\|x\|^2 u` is bounded on the slit disc. -/
 private theorem memLp_neg_norm_sq_mul_slitSolution_comp (p : ℝ≥0∞) :
     MemLp (fun y => -‖y‖ ^ 2 * (slitSolution ∘ e) y) p (volume.restrict
       (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) := by
@@ -196,7 +202,7 @@ private theorem memLp_neg_norm_sq_mul_slitSolution_comp (p : ℝ≥0∞) :
   have hx1 := ((mem_comap_slitUnitDiscOpens e).1 hx).1
   exact mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hx1.le)
 
-/-- The gradient of the correction term `-‖x‖² u` is bounded on the slit disc. -/
+/-- The gradient of the correction term $`-\|x\|^2 u` is bounded on the slit disc. -/
 private theorem memLp_gradient_neg_norm_sq_mul_slitSolution_comp :
     MemLp (∇ (fun y => -‖y‖ ^ 2 * (slitSolution ∘ e) y)) ⊤ (volume.restrict
       (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) := by
@@ -207,9 +213,9 @@ private theorem memLp_gradient_neg_norm_sq_mul_slitSolution_comp :
   filter_upwards [ae_restrict_mem (Opens.isOpen _).measurableSet] with x hx
   exact norm_gradient_neg_norm_sq_mul_slitSolution_comp_le e hx
 
-/-- The gradient of the singular solution in coordinates is `p`-integrable on the pulled-back slit
-disc exactly when the gradient of the singular solution is `p`-integrable on the slit disc: `e`
-preserves volume and `∇(u ∘ e) = e⁻¹ ∘ ∇u ∘ e`. -/
+/-- The gradient of the singular solution in coordinates is {lean}`p`-integrable on the pulled-back
+slit disc exactly when the gradient of the singular solution is {lean}`p`-integrable on the slit
+disc: {lean}`e` preserves volume and $`\nabla(u \circ e) = e^{-1} \circ \nabla u \circ e`. -/
 private theorem memLp_gradient_slitSolution_comp_iff {p : ℝ≥0∞} :
     MemLp (∇ (slitSolution ∘ e)) p (volume.restrict
         (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) ↔
@@ -233,7 +239,7 @@ private theorem memLp_gradient_slitSolution_comp_two :
     (by norm_num) isOpen_slitUnitDisc.measurableSet (isBounded_ball.subset slitUnitDisc_subset_ball)
     slitUnitDisc_subset_setOf_fst_lt_zero_or_snd_ne_zero)
 
-/-- The gradient of the singular solution in coordinates is not `4`-integrable on the slit disc. -/
+/-- The gradient of the singular solution in coordinates is not $`4`-integrable on the slit disc. -/
 private theorem not_memLp_gradient_slitSolution_comp_four :
     ¬ MemLp (∇ (slitSolution ∘ e)) 4 (volume.restrict
       (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) := fun h =>
@@ -242,8 +248,8 @@ private theorem not_memLp_gradient_slitSolution_comp_four :
 
 /-! ### The counterexample -/
 
-/-- `w = (1 - ‖x‖²) u` vanishes on the frontier of the slit disc: on the unit circle the first
-factor vanishes, and on the slit `u` does. -/
+/-- $`w = (1 - \|x\|^2) u` vanishes on the frontier of the slit disc: on the unit circle the first
+factor vanishes, and on the slit $`u` does. -/
 private theorem one_sub_norm_sq_mul_slitSolution_eq_zero {x : EuclideanSpace ℝ ι}
     (hx : x ∈ frontier
       (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens : Set (EuclideanSpace ℝ ι))) :
@@ -261,11 +267,13 @@ private theorem one_sub_norm_sq_mul_slitSolution_eq_zero {x : EuclideanSpace ℝ
 
 variable [DecidableEq ι]
 
-/-- **The global `W^{1,q}` estimate fails on the slit disc for `q ≥ 4`.** Let `Ω` be the slit
-disc `B(0, 1) ∖ [0, 1) × {0}`, pulled back to `ℝⁿ` along a linear isometry `e : ℝⁿ ≃ ℝ²`, and let
-`u = r^{1/2} sin(θ/2)` (`TauCeti.PDE.slitSolution`). Then `w = (1 - ‖x‖²) u` lies in `H¹₀(Ω)` and
-solves `-Δw = -div H` against test functions on `Ω` for a bounded field `H`, namely
-`H = ∇(-‖x‖² u)`, while `∇w` is not `q`-integrable on `Ω` for any `q ≥ 4`, including `q = ∞`. -/
+/-- *The global $`W^{1,q}` estimate fails on the slit disc for $`q \ge 4`.* Let $`\Omega` be the
+slit disc $`B(0, 1) \setminus [0, 1) \times \{0\}`, pulled back to $`\mathbb{R}^n` along a linear
+isometry $`e : \mathbb{R}^n \simeq \mathbb{R}^2`, and let $`u = r^{1/2} \sin(\theta/2)`
+({name}`TauCeti.PDE.slitSolution`). Then $`w = (1 - \|x\|^2) u` lies in $`H^1_0(\Omega)` and solves
+$`-\Delta w = -\operatorname{div} H` against test functions on $`\Omega` for a bounded field $`H`,
+namely $`H = \nabla(-\|x\|^2 u)`, while $`\nabla w` is not $`q`-integrable on $`\Omega` for any
+$`q \ge 4`, including $`q = \infty`. -/
 theorem exists_mem_w1p0Submodule_one_sub_norm_sq_mul_slitSolution :
     ∃ w : W1p volume (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens) 2,
       w ∈ w1p0Submodule volume (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens) 2 ∧
@@ -318,10 +326,11 @@ theorem exists_mem_w1p0Submodule_one_sub_norm_sq_mul_slitSolution :
     filter_upwards [W1p.gradient_add_ae V W, hVg, hWg] with x h1 h2 h3
     rw [Pi.sub_apply, h1, Pi.add_apply, h2, h3, add_sub_cancel_right]
 
-/-- **The Laplacian is not `W^{1,q}`-regular on the slit disc for `q ≥ 4`.** For the slit disc
-`B(0, 1) ∖ [0, 1) × {0}`, pulled back to `ℝⁿ` along a linear isometry `e : ℝⁿ ≃ ℝ²`, no constant
-`K` bounds `‖∇w‖_q` by `K ‖H‖_q` for the `H¹₀` solutions `w` of `-Δw = -div H`. So the global
-`W^{1,q}` estimate, which holds for every finite `q > 2` on bounded `C¹` domains, depends on the
+/-- *The Laplacian is not $`W^{1,q}`-regular on the slit disc for $`q \ge 4`.* For the slit disc
+$`B(0, 1) \setminus [0, 1) \times \{0\}`, pulled back to $`\mathbb{R}^n` along a linear isometry
+$`e : \mathbb{R}^n \simeq \mathbb{R}^2`, no constant {lean}`K` bounds $`\|\nabla w\|_q` by
+$`K \|H\|_q` for the $`H^1_0` solutions $`w` of $`-\Delta w = -\operatorname{div} H`. So the global
+$`W^{1,q}` estimate, which holds for every finite $`q > 2` on bounded $`C^1` domains, depends on the
 boundary. -/
 theorem not_laplacianW1qRegular_comap_slitUnitDiscOpens {q : ℝ≥0∞} (hq : 4 ≤ q) (K : ℝ≥0) :
     ¬ LaplacianW1qRegular volume (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens) q K := by
@@ -335,8 +344,9 @@ theorem not_laplacianW1qRegular_comap_slitUnitDiscOpens {q : ℝ≥0∞} (hq : 4
     ((laplacianW1qRegular_iff.1 hreg w hw H hφ hHq).trans_lt
       (ENNReal.mul_lt_top ENNReal.coe_lt_top hHq.eLpNorm_lt_top)))
 
-/-- **The Laplacian is not `W^{1,q}_0`-regular on the slit disc for `q ≥ 4`**, since it is not
-even `W^{1,q}`-regular there (`TauCeti.PDE.not_laplacianW1qRegular_comap_slitUnitDiscOpens`). -/
+/-- *The Laplacian is not $`W^{1,q}_0`-regular on the slit disc for $`q \ge 4`*, since it is not
+even $`W^{1,q}`-regular there ({name}`TauCeti.PDE.not_laplacianW1qRegular_comap_slitUnitDiscOpens`).
+-/
 theorem not_laplacianW1q0Regular_comap_slitUnitDiscOpens {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : 4 ≤ q)
     (K : ℝ≥0) :
     ¬ LaplacianW1q0Regular volume (Opens.comap ⟨e, e.continuous⟩ slitUnitDiscOpens) q K :=

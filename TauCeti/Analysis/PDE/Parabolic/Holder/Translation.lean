@@ -19,14 +19,16 @@ equivalence of the order-two parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}
 ({forward}`TauCeti.ParabolicC2HolderSpace.translateLIE`). Its derivative fields are the translated
 fields of $`u`, and its spatial traces are the translated traces.
 
-Translating $`u` and the coefficients of the parabolic operator $`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u`
-translates $`P u`. Consequently the solution operator of the Cauchy problem $`P u = f`,
-$`u(\cdot, 0) = g` on $`\mathbb{R}^n \times [0, T]` is covariant: the solution with translated
-coefficients and translated data $`(f(\cdot + v, \cdot), g(\cdot + v))` is the translate of the
-solution ({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_translate`). When
-the coefficients are invariant under the translation, the solution operator commutes with it
+Translating $`u` and the coefficients of the parabolic operator
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u` translates $`P u`. Consequently
+the solution operator of the Cauchy problem $`P u = f`, $`u(\cdot, 0) = g` on
+$`\mathbb{R}^n \times [0, T]` is covariant: the solution with translated coefficients and translated
+data $`(f(\cdot + v, \cdot), g(\cdot + v))` is the translate of the solution
+({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_translate`). When the
+coefficients are invariant under the translation, the solution operator commutes with it
 ({forward}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_translate_of_invariant`). The
-same holds for the backward operator $`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` and the solution
+same holds for the backward operator
+$`P_{\mathrm{back}} u = \partial_t u + A \cdot D_x^2 u + B \cdot D_x u + C \cdot u` and the solution
 operator of the terminal-value problem $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g`
 ({forward}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE_symm_translate` and
 {forward}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE_symm_translate_of_invariant`).
@@ -262,7 +264,8 @@ theorem euclideanParabolicOperatorL_translateLIE {t₀ t₁ : ℝ} {ht : t₀ < 
   simp
 
 /-- Translating the scalar coefficients $`a^{ij}`, $`b^i`, {lean}`c` and the map {lean}`u`
-translates $`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`. -/
+translates
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`. -/
 @[simp]
 theorem euclideanBackwardParabolicOperatorL_translateLIE {t₀ t₁ : ℝ} {ht : t₀ < t₁} (hα : α ≤ 1)
     (v : EuclideanSpace ℝ ι)
@@ -354,10 +357,10 @@ theorem euclideanInitialDataCLE_symm_translate_of_invariant (v : EuclideanSpace 
   simpa only [ha_inv, hb_inv, hc_inv] using h
 
 /-- *Translation covariance of the terminal-value problem.* The solution of the terminal-value
-problem $`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)` for the backward operator with
-translated coefficients $`a^{ij}(\cdot + v, \cdot)`, $`b^i(\cdot + v, \cdot)`,
-$`c(\cdot + v, \cdot)` is the translate $`u(\cdot + v, \cdot)` of the solution of $`P_{\mathrm{back}} u = f`,
-$`u(\cdot, T) = g` for the original coefficients. -/
+problem $`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)` for the backward
+operator with translated coefficients $`a^{ij}(\cdot + v, \cdot)`, $`b^i(\cdot + v, \cdot)`,
+$`c(\cdot + v, \cdot)` is the translate $`u(\cdot + v, \cdot)` of the solution of
+$`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g` for the original coefficients. -/
 theorem euclideanTerminalDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
@@ -385,8 +388,8 @@ theorem euclideanTerminalDataCLE_symm_translate (v : EuclideanSpace ℝ ι)
 /-- *The terminal-value solution operator commutes with translations leaving the coefficients
 invariant.* If $`a^{ij}(\cdot + v, \cdot) = a^{ij}`, $`b^i(\cdot + v, \cdot) = b^i` and
 $`c(\cdot + v, \cdot) = c`, then the solution of the terminal-value problem
-$`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)` is the translate $`u(\cdot + v, \cdot)` of
-the solution of $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g`. -/
+$`P_{\mathrm{back}} u = f(\cdot + v, \cdot)`, $`u(\cdot, T) = g(\cdot + v)` is the translate
+$`u(\cdot + v, \cdot)` of the solution of $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g`. -/
 theorem euclideanTerminalDataCLE_symm_translate_of_invariant (v : EuclideanSpace ℝ ι)
     {a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}
     {b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ}

@@ -16,41 +16,48 @@ import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.Analysis.Sobolev.W1p.Shear
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flattening weak solutions and `Lᵖ` gradient bounds by a graph shear
+# Flattening weak solutions and $`L^p` gradient bounds by a graph shear
 
-Let `ν` be a unit vector of `ℝ^{n+1}` and let `γ : ℝ^{n+1} → ℝ` be differentiable, invariant under
-translation along `ν`, with `‖Dγ‖ ≤ K`. The flattening shear `Φ = TauCeti.shearAlong γ ν`,
-`Φ y = y + γ y ν`, preserves volume (`TauCeti.measurePreserving_shearAlong`), has inverse the shear
-`Ψ` by `-γ`, and maps the half-space `H = {0 < ⟪y, ν⟫}` onto the epigraph
-`Ω = {x | γ x < ⟪x, ν⟫}`. Precomposition with `Φ` carries a weak solution `u` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω` (or in a local ball intersection `Ω ∩ B(x₀, ρ)`) to a weak
-solution `v = u ∘ Φ` of `-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` on the flattened domain, with
-`a' = pullbackPrincipal Φ a` and `G' = pullbackDrift Φ G`, preserving zero boundary values and
-controlling `Lᵖ` norms of `∇u`, `∇v`, `G` and `G'` up to factors `1 + K`.
+Let $`\nu` be a unit vector of $`\mathbb{R}^{n+1}` and let
+$`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be differentiable, invariant under translation along
+$`\nu`, with $`\|D\gamma\| \le K`. The flattening shear $`\Phi =` {name}`TauCeti.shearAlong`
+$`\gamma\ \nu`, $`\Phi y = y + \gamma y \nu`, preserves volume
+({name}`TauCeti.measurePreserving_shearAlong`), has inverse the shear $`\Psi` by $`-\gamma`, and
+maps the half-space $`H = \{0 < \langle y, \nu \rangle\}` onto the epigraph
+$`\Omega = \{x \mid \gamma(x) < \langle x, \nu \rangle\}`. Precomposition with $`\Phi` carries a
+weak solution $`u` of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega` (or
+in a local ball intersection $`\Omega \cap B(x_0, \rho)`) to a weak solution $`v = u \circ \Phi` of
+$`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` on the flattened domain, with
+$`a' = \operatorname{pullbackPrincipal}(\Phi, a)` and $`G' = \operatorname{pullbackDrift}(\Phi, G)`,
+preserving zero boundary values and controlling $`L^p` norms of $`\nabla u`, $`\nabla v`, $`G` and
+$`G'` up to factors $`1 + K`.
 
 This file collects the Sobolev and weak-solution transfer lemmas shared by the curved-boundary
-`W^{1,p}` estimates for continuous and VMO coefficients:
+$`W^{1,p}` estimates for continuous and VMO coefficients:
 
-* `TauCeti.PDE.eLpNorm_gradient_le_of_shearAlong`: transfers a flat half-space a priori `W^{1,p}`
-  estimate to the region above a differentiable graph.
-* `TauCeti.PDE.exists_w1p0_value_ae_eq_mul_of_shearAlong`: preserves local zero boundary values on
-  a ball around a graph point under flattening.
-* `TauCeti.PDE.eLpNorm_gradient_inter_ball_le_of_shearAlong`: carries `L^q` gradient norms back
-  through the shear on local ball intersections.
-* `TauCeti.PDE.exists_w1p_value_gradient_and_energyFormH1_eq_of_shearAlong`: constructs the
-  flattened local weak solution `v ∈ H¹(U')` together with measurability of `a'` and `Lᵖ`/`L²`
-  bounds for `G'` and `∇v`.
-* `TauCeti.PDE.Internal.one_add_mul_two_mul_div_eq_and_min_div_sq_mul_le` and
-  `TauCeti.PDE.Internal.le_mul_add_mul_of_le_ball_div`: radii and volume-factor arithmetic for
-  carrying local flat-boundary bounds back through the shear.
+* {forward}`TauCeti.PDE.eLpNorm_gradient_le_of_shearAlong`: transfers a flat half-space a priori
+  $`W^{1,p}` estimate to the region above a differentiable graph.
+* {forward}`TauCeti.PDE.exists_w1p0_value_ae_eq_mul_of_shearAlong`: preserves local zero boundary
+  values on a ball around a graph point under flattening.
+* {forward}`TauCeti.PDE.eLpNorm_gradient_inter_ball_le_of_shearAlong`: carries $`L^q` gradient norms
+  back through the shear on local ball intersections.
+* {forward}`TauCeti.PDE.exists_w1p_value_gradient_and_energyFormH1_eq_of_shearAlong`: constructs the
+  flattened local weak solution $`v \in H^1(U')` together with measurability of $`a'` and
+  $`L^p`/$`L^2` bounds for $`G'` and $`\nabla v`.
+* {forward}`TauCeti.PDE.Internal.one_add_mul_two_mul_div_eq_and_min_div_sq_mul_le` and
+  {forward}`TauCeti.PDE.Internal.le_mul_add_mul_of_le_ball_div`: radii and volume-factor arithmetic
+  for carrying local flat-boundary bounds back through the shear.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (flattening the boundary).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
   in Mathematics 96, American Mathematical Society, 2008.
 -/
 
@@ -73,11 +80,13 @@ section Shear
 
 variable {γ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {ν : EuclideanSpace ℝ (Fin (n + 1))} {K : ℝ≥0}
 
-/-- **The flattened function.** For the shear `Φ = shearAlong γ ν` and open sets `U` and
-`U' = Φ⁻¹(U)`, precomposition with `Φ` maps `u ∈ H¹(U)` to some `v ∈ H¹(U')` with value `u ∘ Φ`
-and gradient `DΦ* (∇u ∘ Φ)`. It lies in `H¹₀(U')` when `u ∈ H¹₀(U)`, and if `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `U`, then `v` solves `-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` weakly in `U'`,
-with the transformed coefficient `a'` and datum `G'`. -/
+/-- *The flattened function.* For the shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)` and
+open sets {lean}`U` and $`U' = \Phi^{-1}(U)`, precomposition with $`\Phi` maps $`u \in H^1(U)` to
+some $`v \in H^1(U')` with value $`u \circ \Phi` and gradient $`D\Phi^* (\nabla u \circ \Phi)`. It
+lies in $`H^1_0(U')` when $`u \in H^1_0(U)`, and if {lean}`u` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in {lean}`U`, then $`v` solves
+$`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` weakly in {lean}`U'`, with the
+transformed coefficient $`a'` and datum $`G'`. -/
 private theorem exists_compL_shearAlong (hν : ‖ν‖ ≤ 1) (hγ : Differentiable ℝ γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {U U' : Opens E}
     (hU' : (U' : Set E) = shearAlong γ ν ⁻¹' U) (u : W1p volume U 2) :
@@ -122,9 +131,11 @@ private theorem exists_compL_shearAlong (hν : ‖ν‖ ≤ 1) (hγ : Differenti
     (fun y _ => (abs_det_fderiv_shearAlong hγ.neg (neg_apply_add_smul_eq hγν) y).ge)
     (fun y _ => shearAlong_neg_shearAlong hγν y) (fun x _ => shearAlong_shearAlong_neg hγν x) hu' w
 
-/-- **The flattened equation.** If `u ∈ H¹(ℝ^{n+1})` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in
-`Ω = Φ(H)`, for the shear `Φ = shearAlong γ ν`, then a function `v` with value `u ∘ Φ` solves
-`-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` weakly in `H`, with the transformed coefficient `a'` and datum `G'`. -/
+/-- *The flattened equation.* If $`u \in H^1(\mathbb{R}^{n+1})` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega = \Phi(H)`, for the
+shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, then a function {lean}`v` with value
+$`u \circ \Phi` solves $`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` weakly in
+{lean}`H`, with the transformed coefficient $`a'` and datum $`G'`. -/
 private theorem energyFormH1_pullbackPrincipal_shearAlong_eq (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω H : Opens E} (hpre : shearAlong γ ν ⁻¹' (Ω : Set E) = H)
@@ -150,9 +161,10 @@ private theorem energyFormH1_pullbackPrincipal_shearAlong_eq (hν : ‖ν‖ ≤
   rw [hvw]
   exact hv'eq a G hu w
 
-/-- **Divergence data under the shear.** For the shear `Φ = shearAlong γ ν` carrying `H` onto `Ω`,
-the transformed datum `G' = DΨ(Φ ·) (G ∘ Φ)` lies in `L^q(H)` when `G ∈ L^q(Ω)`, with
-`‖G'‖_{L^q(H)} ≤ (1 + K) ‖G‖_{L^q(Ω)}`. -/
+/-- *Divergence data under the shear.* For the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` carrying {lean}`H` onto {lean}`Ω`, the transformed
+datum $`G' = D\Psi(\Phi \cdot) (G \circ \Phi)` lies in $`L^q(H)` when $`G \in L^q(\Omega)`, with
+$`\|G'\|_{L^q(H)} \le (1 + K) \|G\|_{L^q(\Omega)}`. -/
 private theorem memLp_pullbackDrift_shearAlong_and_eLpNorm_le (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω H : Opens E} (hpre : shearAlong γ ν ⁻¹' (Ω : Set E) = H)
@@ -179,12 +191,15 @@ private theorem memLp_pullbackDrift_shearAlong_and_eLpNorm_le (hν : ‖ν‖ �
     abs_det_fderiv_shearAlong hγ hγν y, one_smul, Function.comp_apply]
   exact ContinuousLinearMap.le_of_opNorm_le _ (norm_fderiv_shearAlong_neg_le hν (hγ _) (hK _)) _
 
-/-- **Transfer through the flattening shear.** Let `Φ = shearAlong γ ν` carry `H = {0 < ⟪y, ν⟫}`
-onto `Ω = {γ x < ⟪x, ν⟫}`, and let `b` agree on `Φ⁻¹(s)` with the transformed coefficient `a'`.
-If the flat estimate `‖∇v‖_{Lᵖ} ≤ C ‖G'‖_{Lᵖ(H)}` holds for every `v ∈ H¹(ℝ^{n+1})` vanishing off
-`H` with `∇v = 0` off `Φ⁻¹(s)`, `∇v ∈ Lᵖ`, and solving `-∂ᵢ(bⁱʲ ∂ⱼv) = -div G'` in `H`, then
-`‖∇u‖_{Lᵖ} ≤ (1 + K)² C ‖G‖_{Lᵖ(Ω)}` holds for every corresponding solution `u` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`, since `u ∘ Φ` is such a `v`. -/
+/-- *Transfer through the flattening shear.* Let $`\Phi = \operatorname{shearAlong}(\gamma, \nu)`
+carry $`H = \{0 < \langle y, \nu \rangle\}` onto $`\Omega = \{\gamma(x) < \langle x, \nu \rangle\}`,
+and let {lean}`b` agree on $`\Phi^{-1}(s)` with the transformed coefficient $`a'`. If the flat
+estimate $`\|\nabla v\|_{L^p} \le C \|G'\|_{L^p(H)}` holds for every $`v \in H^1(\mathbb{R}^{n+1})`
+vanishing off {lean}`H` with $`\nabla v = 0` off $`\Phi^{-1}(s)`, $`\nabla v \in L^p`, and solving
+$`-\partial_i(b^{ij} \partial_j v) = -\operatorname{div} G'` in {lean}`H`, then
+$`\|\nabla u\|_{L^p} \le (1 + K)^2 C \|G\|_{L^p(\Omega)}` holds for every corresponding solution
+{lean}`u` of $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in {lean}`Ω`, since
+$`u \circ \Phi` is such a $`v`. -/
 theorem eLpNorm_gradient_le_of_shearAlong (hν : ‖ν‖ = 1) (hγ : Differentiable ℝ γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω H : Opens E}
     (hΩ : ∀ x, x ∈ Ω ↔ γ x < ⟪x, ν⟫_ℝ) (hH : ∀ y, y ∈ H ↔ 0 < ⟪y, ν⟫_ℝ)
@@ -257,11 +272,13 @@ section Local
 open Metric InnerProductSpace
 open scoped Distributions Gradient
 
-/-- **The flattened local solution.** Let `U ⊆ Ω` be open, `U' = Φ⁻¹(U)` for the shear
-`Φ = shearAlong γ ν`, and let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested
-against test functions, with `a` bounded on `U` and `G ∈ L²(U)`. Then some `v ∈ H¹(U')` has value
-`u ∘ Φ`, gradient `DΦ* (∇u ∘ Φ)`, and solves `-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` weakly in `U'` with the
-transformed coefficient `a'` and datum `G'`. -/
+/-- *The flattened local solution.* Let $`U \subseteq \Omega` be open, $`U' = \Phi^{-1}(U)` for the
+shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, and let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in {lean}`Ω`, tested against test
+functions, with {lean}`a` bounded on {lean}`U` and $`G \in L^2(U)`. Then some $`v \in H^1(U')` has
+value $`u \circ \Phi`, gradient $`D\Phi^* (\nabla u \circ \Phi)`, and solves
+$`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` weakly in {lean}`U'` with the
+transformed coefficient $`a'` and datum $`G'`. -/
 private theorem exists_value_gradient_and_energyFormH1_eq_of_shearAlong (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U U' : Opens E} (hUΩ : U ≤ Ω)
@@ -305,11 +322,13 @@ private theorem exists_value_gradient_and_energyFormH1_eq_of_shearAlong (hν : �
     filter_upwards [gradientTestFunctionLp_apply_ae (mu := volume) 2 φ] with y hy
     rw [hy]
 
-/-- **Zero boundary values through the shear.** If `χ u ∈ H¹₀(Ω)` for every smooth `χ` compactly
-supported in `B(x₀, ρ)`, and `v` has value `u ∘ Φ` on `U' = Φ⁻¹(Ω ∩ B(x₀, ρ))` for the shear
-`Φ = shearAlong γ ν` (with `‖ν‖ ≤ 1`), then `χ v ∈ H¹₀(U')` for every smooth `χ` compactly
-supported in the ball of radius `r` about `Ψ x₀`, for the inverse shear `Ψ = shearAlong (-γ) ν`
-and `(1 + K) r ≤ ρ / 2`. -/
+/-- *Zero boundary values through the shear.* If $`\chi u \in H^1_0(\Omega)` for every smooth
+{lean}`χ` compactly supported in $`B(x_0, \rho)`, and {lean}`v` has value $`u \circ \Phi` on
+$`U' = \Phi^{-1}(\Omega \cap B(x_0, \rho))` for the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` (with $`\|\nu\| \le 1`), then
+$`\chi v \in H^1_0(U')` for every smooth {lean}`χ` compactly supported in the ball of radius
+{lean}`r` about $`\Psi x_0`, for the inverse shear $`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`
+and $`(1 + K) r \le \rho / 2`. -/
 theorem exists_w1p0_value_ae_eq_mul_of_shearAlong (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U' : Opens E} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -358,10 +377,12 @@ theorem exists_w1p0_value_ae_eq_mul_of_shearAlong (hν : ‖ν‖ ≤ 1)
     rw [hψ1 (ball_subset_closedBall (h.trans_le hr)), Pi.one_apply, one_mul]
   · rw [image_eq_zero_of_notMem_tsupport hy, zero_mul, zero_mul]
 
-/-- **Gradients back through the shear.** If `v ∈ H¹(U')` has gradient `DΦ* (∇u ∘ Φ)` on
-`U' = Φ⁻¹(Ω ∩ B(x₀, ρ))`, for the shear `Φ = shearAlong γ ν` (with `‖ν‖ ≤ 1`), then for `r ≤ ρ`
-and `(1 + K) r ≤ s`, `‖∇u‖_{Lᵖ(Ω ∩ B(x₀, r))} ≤ (1 + K) ‖∇v‖_{Lᵖ(U' ∩ B(Ψ x₀, s))}`, for the
-inverse shear `Ψ = shearAlong (-γ) ν`. -/
+/-- *Gradients back through the shear.* If $`v \in H^1(U')` has gradient
+$`D\Phi^* (\nabla u \circ \Phi)` on $`U' = \Phi^{-1}(\Omega \cap B(x_0, \rho))`, for the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` (with $`\|\nu\| \le 1`), then for $`r \le \rho` and
+$`(1 + K) r \le s`,
+$`\|\nabla u\|_{L^p(\Omega \cap B(x_0, r))} \le (1 + K) \|\nabla v\|_{L^p(U' \cap B(\Psi x_0, s))}`,
+for the inverse shear $`\Psi = \operatorname{shearAlong}(-\gamma, \nu)`. -/
 theorem eLpNorm_gradient_inter_ball_le_of_shearAlong (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U' : Opens E} {x₀ : E} {ρ r s : ℝ}
@@ -384,12 +405,17 @@ theorem eLpNorm_gradient_inter_ball_le_of_shearAlong (hν : ‖ν‖ ≤ 1)
         exact norm_le_mul_norm_adjoint_fderiv_shearAlong_apply hν (hγ y)
           (fderiv_apply_eq_zero_of_forall_periodic_smul (fun t z => hγν z t) y) (hK y) _)) q
 
-/-- **The flattened local data.** Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, with
-`a` measurable and bounded on `S = Ω ∩ B(x₀, ρ)` and `G ∈ Lᵖ(S)`, `p ≥ 2`. For the shear
-`Φ = shearAlong γ ν` (`‖ν‖ ≤ 1`, `‖Dγ‖ ≤ K`), `U' = Φ⁻¹(S)`, `a' = pullbackPrincipal Φ a` and
-`G' = pullbackDrift Φ G`, some `v ∈ H¹(U')` with value `u ∘ Φ` and gradient `DΦ* (∇u ∘ Φ)` a.e.
-solves `-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` weakly in `U'`, and for `t ⊆ U'`, `a'` is measurable on `t`,
-`G' ∈ Lᵖ(t)`, `‖G'‖_{Lᵖ(t)} ≤ (1 + K) ‖G‖_{Lᵖ(S)}` and `‖∇v‖_{L²(t)} ≤ (1 + K) ‖∇u‖_{L²(S)}`. -/
+/-- *The flattened local data.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in {lean}`Ω`, with {lean}`a`
+measurable and bounded on $`S = \Omega \cap B(x_0, \rho)` and $`G \in L^p(S)`, $`p \ge 2`. For the
+shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)` ($`\|\nu\| \le 1`, $`\|D\gamma\| \le K`),
+$`U' = \Phi^{-1}(S)`, $`a' = \operatorname{pullbackPrincipal}(\Phi, a)` and
+$`G' = \operatorname{pullbackDrift}(\Phi, G)`, some $`v \in H^1(U')` with value $`u \circ \Phi` and
+gradient $`D\Phi^* (\nabla u \circ \Phi)` a.e. solves
+$`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` weakly in {lean}`U'`, and for
+$`t \subseteq U'`, $`a'` is measurable on {lean}`t`, $`G' \in L^p(t)`,
+$`\|G'\|_{L^p(t)} \le (1 + K) \|G\|_{L^p(S)}` and
+$`\|\nabla v\|_{L^2(t)} \le (1 + K) \|\nabla u\|_{L^2(S)}`. -/
 theorem exists_w1p_value_gradient_and_energyFormH1_eq_of_shearAlong (hν : ‖ν‖ ≤ 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U' : Opens E} {x₀ : E} {ρ : ℝ}
@@ -441,9 +467,11 @@ namespace Internal
 
 open Metric
 
-/-- For `R = ρ / (4 (1 + K))` and `θ = min θ₀ 1 / (4 (1 + K)²)`: `(1 + K) · 2R = ρ / 2`, `θρ ≤ ρ`
-and `(1 + K) θρ ≤ θ₀R`, the radii conditions for the shear (`‖Dγ‖ ≤ K`) to map `B(Ψ x₀, 2R)` into
-`B(x₀, ρ / 2)` and for its inverse to map `B(x₀, θρ) ⊆ B(x₀, ρ)` into `B(Ψ x₀, θ₀R)`. -/
+/-- For $`R = \rho / (4 (1 + K))` and $`\theta = \min \theta_0 1 / (4 (1 + K)^2)`:
+$`(1 + K) \cdot 2R = \rho / 2`, $`\theta\rho \le \rho` and $`(1 + K) \theta\rho \le \theta_0 R`, the
+radii conditions for the shear ($`\|D\gamma\| \le K`) to map $`B(\Psi x_0, 2R)` into
+$`B(x_0, \rho / 2)` and for its inverse to map $`B(x_0, \theta\rho) \subseteq B(x_0, \rho)` into
+$`B(\Psi x_0, \theta_0R)`. -/
 theorem one_add_mul_two_mul_div_eq_and_min_div_sq_mul_le (K : ℝ≥0) (θ₀ : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     (1 + (K : ℝ)) * (2 * (ρ / (4 * (1 + K)))) = ρ / 2 ∧
       min θ₀ 1 / (4 * (1 + K) ^ 2) * ρ ≤ ρ ∧
@@ -456,9 +484,9 @@ theorem one_add_mul_two_mul_div_eq_and_min_div_sq_mul_le (K : ℝ≥0) (θ₀ : 
         gcongr
         exact min_le_left _ _
 
-/-- **Carrying a flat bound back through the shear.** For `R = ρ / c`, `c ≥ 1`, and `L = 1 + K`:
-if `X ≤ L Y` and `Y ≤ C₀ (g' + |B(y₀, R)|^(1/p - 1/2) w')` with `g' ≤ L g` and `w' ≤ L w`, then
-`X ≤ L² C₀ c^(n+1) (g + |B(x₀, ρ)|^(1/p - 1/2) w)`. -/
+/-- *Carrying a flat bound back through the shear.* For $`R = \rho / c`, $`c \ge 1`, and
+$`L = 1 + K`: if $`X \le L Y` and $`Y \le C_0 (g' + |B(y_0, R)|^{1/p - 1/2} w')` with $`g' \le L g`
+and $`w' \le L w`, then $`X \le L^2 C_0 c^{n+1} (g + |B(x_0, \rho)|^{1/p - 1/2} w)`. -/
 theorem le_mul_add_mul_of_le_ball_div {K c C₀ : ℝ≥0} (hc : 1 ≤ c) {ρ : ℝ}
     (hρ : 0 < ρ) (x₀ y₀ : E) {p : ℝ≥0∞} {X Y g g' w w' : ℝ≥0∞}
     (hX : X ≤ ENNReal.ofReal (1 + K) * Y)

@@ -23,107 +23,115 @@ import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Function.LpSeminorm.PosPart
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem with continuous coefficients: estimate and uniqueness
+# The $`W^{2,p}` Dirichlet problem with continuous coefficients: estimate and uniqueness
 
-Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, whose height functions are
-differentiable with locally Lipschitz derivative, and let
+Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, whose
+height functions are differentiable with locally Lipschitz derivative, and let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$`L u = \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u`
 
-be a non-divergence-form operator whose principal coefficients `A` are continuous up to the boundary
-and elliptic there, with `b` and `c` bounded and measurable. This file turns the boundary
-Calderón–Zygmund estimate `‖D²u‖ ≤ C (‖L u‖ + ‖∇u‖ + ‖u‖)`
-(`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`)
-into the a priori estimates of the Dirichlet problem `L u = f` in `Ω`,
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, `1 < p < ∞`. Norms are those of `W^{2,p}(Ω)` and `Lᵖ(Ω)`.
+be a non-divergence-form operator whose principal coefficients $`A` are continuous up to the
+boundary and elliptic there, with $`b` and $`c` bounded and measurable. This file turns the boundary
+Calderón–Zygmund estimate $`\|D^2u\| \le C (\|L u\| + \|\nabla u\| + \|u\|)`
+({name}`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`)
+into the a priori estimates of the Dirichlet problem $`L u = f` in $`\Omega`,
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, $`1 < p < \infty`. Norms are those of
+$`W^{2,p}(\Omega)` and $`L^p(\Omega)`.
 
-* **Gilbarg–Trudinger, Theorem 9.14.** `‖u‖_{W^{2,p}} ≤ C (‖L u‖ + ‖u‖_{Lᵖ})`
-  (`TauCeti.exists_norm_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`). The
-  lower-order terms are absorbed by Ehrling's inequality, which holds since `Ω` is a bounded
-  Lipschitz domain (`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv`).
-* **Uniqueness.** For `b = 0`, `c ≤ 0` and `p ≥ n = dim (ℝ × E)`, a solution of `L u = 0` in
-  `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` vanishes
-  (`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`). This needs neither the
-  continuity of `A`, only its positive definiteness almost everywhere, nor more than a bounded
-  Lipschitz domain in any finite-dimensional inner product space.
-  Some sign condition on `c` is needed: `sin x` on `(0, π)` solves `u'' + u = 0`.
-  More generally, for `n < 2p` it suffices that the solution lie in `W^{2,q}`, `q ≥ n`, near every
-  compact subset of `Ω`
-  (`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_wkpLoc`). For `p < n`,
-  where `u` need not lie in `W^{2,n}(Ω)`, interior regularity supplies this when `A` has vanishing
-  mean oscillation (in the `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_memVMO`), but not for discontinuous
-  `A` in general.
-  With a drift `b` the same holds for `p ≥ n` whenever `|b|ⁿ / det S` is integrable, `S` the
-  symmetric part of `A`
-  (`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero`). In particular
-  it holds for `A` measurable and uniformly elliptic almost everywhere and `b` bounded, on a bounded
-  Lipschitz domain in any finite-dimensional inner product space, since then `det S ≥ λⁿ` (in the
-  `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`).
-  As without drift, for `n < 2p` it suffices that the solution lie in `W^{2,q}` near every compact
-  subset of `Ω`, `q ≥ n` (in the `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc`); for `A` of
-  vanishing mean oscillation interior regularity supplies this (in the `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`).
-  For continuous
-  `A` and bounded `b` uniqueness holds for every `1 < p < ∞`
-  (in the `TauCeti` namespace,
-  `eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_locallyLipschitz_fderiv`,
-  which needs only a `C^{1,1}` boundary): by Gilbarg–Trudinger's Lemma 9.16 a solution in
-  `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` lies in `W^{2,q}(Ω) ∩ W^{1,q}_0(Ω)` for every finite `q ≥ p`, in
-  particular for some `q ≥ n`.
-* **The `Lᵖ` bound.** For `b = 0`, `c ≤ 0` and `n ≤ p < ∞`, on a bounded Lipschitz domain, the
-  Aleksandrov–Bakelman–Pucci estimate makes uniqueness quantitative: a solution of `L u = f` in
-  `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` satisfies `‖u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`, with `C` depending only on `Ω`,
-  `p` and the ellipticity constant `λ` of `A`, and not otherwise on `A` or `c` (in the `TauCeti`
+* *Gilbarg–Trudinger, Theorem 9.14.* $`\|u\|_{W^{2,p}} \le C (\|L u\| + \|u\|_{L^p})`
+  ({forward}`TauCeti.exists_norm_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`). The
+  lower-order terms are absorbed by Ehrling's inequality, which holds since $`\Omega` is a bounded
+  Lipschitz domain
+  ({name}`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv`).
+* *Uniqueness.* For $`b = 0`, $`c \le 0` and $`p \ge n = \dim (\mathbb{R} \times E)`, a solution of
+  $`L u = 0` in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` vanishes
+  ({forward}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`). This needs neither
+  the continuity of $`A`, only its positive definiteness almost everywhere, nor more than a bounded
+  Lipschitz domain in any finite-dimensional inner product space. Some sign condition on $`c` is
+  needed: $`\sin x` on $`(0, \pi)` solves $`u'' + u = 0`. More generally, for $`n < 2p` it suffices
+  that the solution lie in $`W^{2,q}`, $`q \ge n`, near every compact subset of $`\Omega`
+  ({forward}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_wkpLoc`). For
+  $`p < n`, where $`u` need not lie in $`W^{2,n}(\Omega)`, interior regularity supplies this when
+  $`A` has vanishing mean oscillation (in the TauCeti namespace,
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Dirichlet")}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_memVMO`),
+  but not for discontinuous $`A` in general. With a drift $`b` the same holds for $`p \ge n`
+  whenever $`|b|^n / \det S` is integrable, $`S` the symmetric part of $`A`
+  ({forward}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero`). In
+  particular it holds for $`A` measurable and uniformly elliptic almost everywhere and $`b` bounded,
+  on a bounded Lipschitz domain in any finite-dimensional inner product space, since then
+  $`\det S \ge \lambda^n` (in the TauCeti namespace,
+  {forward (full := TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic)}`eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`).
+  As without drift, for $`n < 2p` it suffices that the solution lie in $`W^{2,q}` near every compact
+  subset of $`\Omega`, $`q \ge n` (in the TauCeti namespace,
+  {forward (full := TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc)}`eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc`);
+  for $`A` of vanishing mean oscillation interior regularity supplies this (in the TauCeti
   namespace,
-  `exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain`).
-  With a drift `‖b‖ ≤ β` the same holds for `n ≤ p < ∞`, with `C` depending only on `Ω`, `p`, `λ`
-  and `β`, by the Aleksandrov–Bakelman–Pucci estimate with a drift: this is
-  `exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_isLipschitzDomain`
-  in the `TauCeti` namespace.
-* **Gilbarg–Trudinger, Lemma 9.17.** For `c ≤ 0` and `1 < p < ∞`, the uniqueness removes the
-  `Lᵖ` norm of `u`: `‖u‖_{W^{2,p}} ≤ C ‖L u‖`
-  (`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`).
-  For constant coefficients the constant is uniform over the class of matrices `A` with
-  `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `‖A‖ ≤ Λ`
-  (`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`), and in the form
-  `λ ‖u‖_{W^{2,p}} ≤ C ‖L u‖` its constant depends on `λ` and `Λ` only through a bound
-  `K ≥ Λ / λ` (`TauCeti.exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le_mul`).
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Dirichlet")}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`).
+  For continuous $`A` and bounded $`b` uniqueness holds for every $`1 < p < \infty` (in the TauCeti
+  namespace,
+  {forward (full := TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_locallyLipschitz_fderiv)}`eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_locallyLipschitz_fderiv`,
+  which needs only a $`C^{1,1}` boundary): by Gilbarg–Trudinger's Lemma 9.16 a solution in
+  $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` lies in $`W^{2,q}(\Omega) \cap W^{1,q}_0(\Omega)` for
+  every finite $`q \ge p`, in particular for some $`q \ge n`.
+* *The $`L^p` bound.* For $`b = 0`, $`c \le 0` and $`n \le p < \infty`, on a bounded Lipschitz
+  domain, the Aleksandrov–Bakelman–Pucci estimate makes uniqueness quantitative: a solution of
+  $`L u = f` in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` satisfies
+  $`\|u\|_{L^p} \le C \|f\|_{L^p}`, with $`C` depending only on $`\Omega`, $`p` and the ellipticity
+  constant $`\lambda` of $`A`, and not otherwise on $`A` or $`c` (in the TauCeti namespace,
+  {forward (full := TauCeti.exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain)}`exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain`).
+  With a drift $`\|b\| \le \beta` the same holds for $`n \le p < \infty`, with $`C` depending only
+  on $`\Omega`, $`p`, $`\lambda` and $`\beta`, by the Aleksandrov–Bakelman–Pucci estimate with a
+  drift: this is
+  {forward (full := TauCeti.exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_isLipschitzDomain)}`exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_isLipschitzDomain`
+  in the TauCeti namespace.
+* *Gilbarg–Trudinger, Lemma 9.17.* For $`c \le 0` and $`1 < p < \infty`, the uniqueness removes the
+  $`L^p` norm of $`u`: $`\|u\|_{W^{2,p}} \le C \|L u\|`
+  ({forward}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`). For
+  constant coefficients the constant is uniform over the class of matrices $`A` with
+  $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`\|A\| \le \Lambda`
+  ({forward}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`), and in the
+  form $`\lambda \|u\|_{W^{2,p}} \le C \|L u\|` its constant depends on $`\lambda` and $`\Lambda`
+  only through a bound $`K \ge \Lambda / \lambda`
+  ({forward}`TauCeti.exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le_mul`).
 
 ## The arguments
 
-For uniqueness, `n < 2p` makes `u` have a representative `ū` continuous on `closure Ω`, by
-Morrey's embedding on Lipschitz domains, which vanishes on `frontier Ω` since `u ∈ W^{1,p}_0(Ω)`
-(`TauCeti.Wkp.exists_continuousOn_closure_ae_eq_and_eqOn_frontier_of_isLipschitzDomain`). The weak
-maximum principle for strong subsolutions in `W^{2,n}_loc`
-(`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLoc`), applied
-to `u` and `-u`, gives `ū = 0`. For `p ≥ n` the hypothesis in `W^{2,n}_loc` holds with `V = Ω` and
-`u` itself. With a drift, the weak maximum principle with a drift
-(`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier`) and its
-form in `W^{2,n}_loc` apply in the same way.
-On a `C^{1,1}` domain, Gilbarg–Trudinger's Lemma 9.16 (in the `TauCeti` namespace,
-`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`)
-puts a solution of `L u = 0` in `W^{2,q}(Ω) ∩ W^{1,q}_0(Ω)` with `q = max p n`, and the case
-`p ≥ n` applies to it. There `|b|ⁿ / det S` is bounded, since `det S` is continuous up to the
-compact boundary and positive on `closure Ω`.
+For uniqueness, $`n < 2p` makes $`u` have a representative {forward_lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)`, by Morrey's embedding on Lipschitz domains, which vanishes on
+$`\operatorname{frontier}(\Omega)` since $`u \in W^{1,p}_0(\Omega)`
+({name}`TauCeti.Wkp.exists_continuousOn_closure_ae_eq_and_eqOn_frontier_of_isLipschitzDomain`). The
+weak maximum principle for strong subsolutions in $`W^{2,n}_{\mathrm{loc}}`
+({name}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_mul_nonneg_le_frontier_of_wkpLoc`),
+applied to $`u` and $`-u`, gives {forward_lean}`ū = 0`. For $`p \ge n` the hypothesis in
+$`W^{2,n}_{\mathrm{loc}}` holds with $`V = \Omega` and $`u` itself. With a drift, the weak maximum
+principle with a drift
+({name}`TauCeti.PDE.le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_nonneg_le_frontier`) and
+its form in $`W^{2,n}_{\mathrm{loc}}` apply in the same way. On a $`C^{1,1}` domain,
+Gilbarg–Trudinger's Lemma 9.16 (in the TauCeti namespace,
+{name (full := TauCeti.exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`)
+puts a solution of $`L u = 0` in $`W^{2,q}(\Omega) \cap W^{1,q}_0(\Omega)` with $`q = \max(p, n)`,
+and the case $`p \ge n` applies to it. There $`|b|^n / \det S` is bounded, since $`\det S` is
+continuous up to the compact boundary and positive on $`\operatorname{closure}(\Omega)`.
 
-For Lemma 9.17, `u ↦ L u` is a bounded operator `W^{2,p}(Ω) → Lᵖ(Ω)`
-(`TauCeti.exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul`): `A` is bounded on `Ω` by its
-continuity on the compact set `closure Ω`. On the closed subspace of `u` with zero boundary values,
-Theorem 9.14 is an estimate `‖u‖ ≤ C ‖L u‖ + ‖K u‖` with `K` a multiple of the compact inclusion
-`W^{2,p}(Ω) → Lᵖ(Ω)` (Rellich–Kondrachov), and `L` is injective there by uniqueness, so `L` is
-bounded below there (`TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule`). For constant
-coefficients, `u ↦ tr (A ∘ D²u)` depends linearly, hence continuously, on `A`, and the class of
-`A` is compact, so a perturbation argument over a finite cover
-(`IsCompact.exists_forall_norm_le_mul_norm_apply`) makes the constant uniform in `A`.
+For Lemma 9.17, $`u \mapsto L u` is a bounded operator $`W^{2,p}(\Omega) \to L^p(\Omega)`
+({name}`TauCeti.exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul`): $`A` is bounded on
+$`\Omega` by its continuity on the compact set $`\operatorname{closure}(\Omega)`. On the closed
+subspace of $`u` with zero boundary values, Theorem 9.14 is an estimate
+$`\|u\| \le C \|L u\| + \|K u\|` with $`K` a multiple of the compact inclusion
+$`W^{2,p}(\Omega) \to L^p(\Omega)` (Rellich–Kondrachov), and $`L` is injective there by uniqueness,
+so $`L` is bounded below there ({name}`TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule`).
+For constant coefficients, $`u \mapsto tr (A \circ D^2u)` depends linearly, hence continuously, on
+$`A`, and the class of $`A` is compact, so a perturbation argument over a finite cover
+({name}`IsCompact.exists_forall_norm_le_mul_norm_apply`) makes the constant uniform in $`A`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 9.14 and 9.15 and Lemmas 9.16 and 9.17.
 -/
 
@@ -141,14 +149,16 @@ open Wkp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The global estimate for the Dirichlet problem** (Gilbarg–Trudinger, Theorem 9.14). Let
-`1 < p < ∞` and let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary: near each boundary
-point, in rigid coordinates, `Ω` lies above the graph of a differentiable function with locally
-Lipschitz derivative. Let `A` be continuous
-within `Ω` and elliptic at every point of `closure Ω`, and let `b`, `c` be measurable and
-bounded. Then there is `C` such that every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere satisfies
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. -/
+/-- *The global estimate for the Dirichlet problem* (Gilbarg–Trudinger, Theorem 9.14). Let
+$`1 < p < \infty` and let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with
+$`C^{1,1}` boundary: near each boundary point, in rigid coordinates, $`\Omega` lies above the graph
+of a differentiable function with locally Lipschitz derivative. Let {lean}`A` be continuous within
+$`\Omega` and elliptic at every point of $`\operatorname{closure}(\Omega)`, and let {lean}`b`,
+{lean}`c` be measurable and bounded. Then there is $`C` such that every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)` almost
+everywhere satisfies $`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+-/
 theorem exists_norm_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -193,9 +203,9 @@ section Uniqueness
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- A Sobolev function whose value is almost everywhere a function `ū` with `ū ≤ 0` and `-ū ≤ 0`
-on `Ω` vanishes. This closes the uniqueness theorems below, where the weak maximum principle,
-applied to `u` and to `-u`, gives the two inequalities. -/
+/-- A Sobolev function whose value is almost everywhere a function {lean}`ū` with {lean}`ū ≤ 0` and
+{lean}`-ū ≤ 0` on $`\Omega` vanishes. This closes the uniqueness theorems below, where the weak
+maximum principle, applied to {lean}`u` and to $`-u`, gives the two inequalities. -/
 private theorem eq_zero_of_value_ae_eq_of_le_zero_of_neg_le_zero {Omega : Opens F}
     {u : Wkp (volume : Measure F) Omega p 2} {ū : F → ℝ}
     (huū : ⇑(value 2 u) =ᵐ[volume.restrict (Omega : Set F)] ū)
@@ -204,12 +214,14 @@ private theorem eq_zero_of_value_ae_eq_of_le_zero_of_neg_le_zero {Omega : Opens 
   filter_upwards [ae_restrict_mem Omega.isOpen.measurableSet] with x hx
   exact le_antisymm (hle x hx) (neg_nonpos.1 (hge x hx))
 
-/-- The frame of the uniqueness theorem with a drift below. Let `Ω ⊆ F` be a bounded open set of
-dimension `n > 0`, let `n ≤ p` and let `u ∈ W^{2,p}(Ω)` agree almost everywhere with a function
-`ū`, as Morrey's embedding gives, for `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` on a Lipschitz domain, with
-`ū` continuous on `closure Ω` and vanishing on `frontier Ω`. Then `u` lies in `W^{2,n}(Ω)`, as some
-`v` with the same value and Hessian. If `ū ≤ 0` and `-ū ≤ 0` on `Ω` for all such `v`, as the weak
-maximum principle applied to `v` and `-v` gives, then `u = 0`. -/
+/-- The frame of the uniqueness theorem with a drift below. Let $`\Omega \subseteq F` be a bounded
+open set of dimension $`n > 0`, let $`n \le p` and let $`u \in W^{2,p}(\Omega)` agree almost
+everywhere with a function {lean}`ū`, as Morrey's embedding gives, for
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` on a Lipschitz domain, with {lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)` and vanishing on $`\operatorname{frontier}(\Omega)`. Then
+{lean}`u` lies in $`W^{2,n}(\Omega)`, as some $`v` with the same value and Hessian. If {lean}`ū ≤ 0`
+and {lean}`-ū ≤ 0` on $`\Omega` for all such $`v`, as the weak maximum principle applied to $`v` and
+$`-v` gives, then $`u = 0`. -/
 private theorem eq_zero_of_forall_le_zero_and_neg_le_zero (hn : 0 < finrank ℝ F)
     (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F} (hb : Bornology.IsBounded (Omega : Set F))
     {u : Wkp (volume : Measure F) Omega p 2} {ū : F → ℝ}
@@ -227,9 +239,10 @@ private theorem eq_zero_of_forall_le_zero_and_neg_le_zero (hn : 0 < finrank ℝ 
     (iteratedGradient_ofExponentLEL_ae hpn 1 u)
   exact eq_zero_of_value_ae_eq_of_le_zero_of_neg_le_zero huū hle hge
 
-/-- Near a compact subset `K` of `Ω`, a function `u ∈ W^{2,p}(Ω)` that lies in `W^{2,q}` near `K`,
-`q ≥ n`, is some `w ∈ W^{2,n}(V)` with the same value, gradient and Hessian on `V`. This is the form
-in which the weak maximum principles in `W^{2,n}_loc` take the interior regularity of a solution. -/
+/-- Near a compact subset {lean}`K` of $`\Omega`, a function $`u \in W^{2,p}(\Omega)` that lies in
+$`W^{2,q}` near {lean}`K`, $`q \ge n`, is some $`w \in W^{2,n}(V)` with the same value, gradient and
+Hessian on $`V`. This is the form in which the weak maximum principles in $`W^{2,n}_{\mathrm{loc}}`
+take the interior regularity of a solution. -/
 private theorem exists_wkp_finrank_of_wkpLoc [Fact (1 ≤ (finrank ℝ F : ℝ≥0∞))] {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (hqn : (finrank ℝ F : ℝ≥0∞) ≤ q) {Omega : Opens F}
     (hb : Bornology.IsBounded (Omega : Set F)) {u : Wkp (volume : Measure F) Omega p 2}
@@ -254,9 +267,10 @@ private theorem exists_wkp_finrank_of_wkpLoc [Fact (1 ≤ (finrank ℝ F : ℝ�
     (iteratedGradient_ae_eq_of_value_ae_eq 1 hw).trans (iteratedGradient_restrictL_ae hVΩ 1 u),
     hG.trans (iteratedGradient_restrictL_ae hVΩ 0 _)⟩
 
-/-- Negation preserves solutions: if `w ∈ W^{2,r}(V)` solves `tr (A ∘ D²w) + ⟪b, ∇w⟫ + c w = 0`
-almost everywhere on `V`, then so does `-w`. The uniqueness theorems with a drift apply the weak
-maximum principle to `-w` in this form. -/
+/-- Negation preserves solutions: if $`w \in W^{2,r}(V)` solves
+$`\operatorname{tr}(A \circ D^2w) + \langle b, \nabla w \rangle + c w = 0` almost everywhere on
+{lean}`V`, then so does $`-w`. The uniqueness theorems with a drift apply the weak maximum principle
+to $`-w` in this form. -/
 private theorem ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_neg_eq_zero {V : Opens F}
     {r : ℝ≥0∞} [Fact (1 ≤ r)] {w : Wkp (volume : Measure F) V r 2} {A : F → F →L[ℝ] F}
     {b : F → F} {c : F → ℝ}
@@ -273,11 +287,12 @@ private theorem ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_neg_eq_zero 
   rw [ContinuousLinearMap.comp_neg, map_neg, inner_neg_right]
   linarith
 
-/-- The weak maximum principle step of the uniqueness theorems without drift: let `Ω ⊆ F` be a
-bounded open set of dimension `n > 0` and let `q ≥ n`. If `u ∈ W^{2,p}(Ω)` solves
-`tr (A ∘ D²u) + c u = 0` almost everywhere on `Ω`, lies in `W^{2,q}` near every compact subset of
-`Ω`, and agrees almost everywhere with a function `ū` continuous on `closure Ω` and vanishing on
-`frontier Ω`, then `u = 0`. -/
+/-- The weak maximum principle step of the uniqueness theorems without drift: let
+$`\Omega \subseteq F` be a bounded open set of dimension $`n > 0` and let $`q \ge n`. If
+$`u \in W^{2,p}(\Omega)` solves $`tr (A \circ D^2u) + c u = 0` almost everywhere on $`\Omega`, lies
+in $`W^{2,q}` near every compact subset of $`\Omega`, and agrees almost everywhere with a function
+{lean}`ū` continuous on $`\operatorname{closure}(\Omega)` and vanishing on
+$`\operatorname{frontier}(\Omega)`, then $`u = 0`. -/
 private theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_continuousOn
     (hn : 0 < finrank ℝ F) {q : ℝ≥0∞} [Fact (1 ≤ q)] (hqn : (finrank ℝ F : ℝ≥0∞) ≤ q)
     {Omega : Opens F} (hb : Bornology.IsBounded (Omega : Set F)) {A : F → F →L[ℝ] F}
@@ -326,12 +341,14 @@ private theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_con
   exact eq_zero_of_value_ae_eq_of_le_zero_of_neg_le_zero huū hle hge
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Uniqueness for the Dirichlet problem with strong solutions in `W^{2,n}_loc`.** Let `Ω` be a
-bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space `F` of
-dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), let `n < 2p` and `p < ∞`, and let
-`q ≥ n`. Let `A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, and let `c(x) ≤ 0`, for
-almost every `x ∈ Ω`. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + c u = 0` almost
-everywhere on `Ω` and lies in `W^{2,q}` near every compact subset of `Ω`, then `u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with strong solutions in $`W^{2,n}_{\mathrm{loc}}`.* Let
+$`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space
+{lean}`F` of dimension $`n`, modelled on {lean}`E` ({name}`Set.IsLipschitzDomain`), let $`n < 2p`
+and $`p < \infty`, and let $`q \ge n`. Let $`A(x)` be positive definite,
+$`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and let $`c(x) \le 0`, for almost every
+$`x \in \Omega`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`tr (A \circ D^2u) + c u = 0` almost everywhere on $`\Omega` and lies in $`W^{2,q}` near every
+compact subset of $`\Omega`, then $`u = 0`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_wkpLoc [Nontrivial F]
     (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hqn : (finrank ℝ F : ℝ≥0∞) ≤ q) {Omega : Opens F} (hΩ : (Omega : Set F).IsLipschitzDomain E)
@@ -353,12 +370,12 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_wkpLoc [Non
     Module.finrank_pos hqn hb hA hc hcont huū hfr heq hloc
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Uniqueness for the Dirichlet problem with strong solutions.** Let `Ω` be a bounded Lipschitz
-domain in a nontrivial finite-dimensional real inner product space `F` of dimension `n`, modelled
-on `E` (`Set.IsLipschitzDomain`), and let `n ≤ p < ∞`. Let `A(x)` be positive definite,
-`⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, and let `c(x) ≤ 0`, for almost every `x ∈ Ω`. If
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + c u = 0` almost everywhere on `Ω`, then
-`u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with strong solutions.* Let $`\Omega` be a bounded
+Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of dimension
+$`n`, modelled on {lean}`E` ({name}`Set.IsLipschitzDomain`), and let $`n \le p < \infty`. Let
+$`A(x)` be positive definite, $`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and let
+$`c(x) \le 0`, for almost every $`x \in \Omega`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+solves $`tr (A \circ D^2u) + c u = 0` almost everywhere on $`\Omega`, then $`u = 0`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero
     [Nontrivial F] (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F}
     (hΩ : (Omega : Set F).IsLipschitzDomain E) (hb : Bornology.IsBounded (Omega : Set F))
@@ -377,11 +394,12 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero
   exact eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_continuousOn
     Module.finrank_pos hpn hb hA hc hcont huū hfr heq fun _ hK _ => ⟨Omega, hK, le_rfl, u, .rfl⟩
 
-/-- The Hölder step of the `Lᵖ` bounds for the Dirichlet problem below. Let `Ω ⊆ F` be a bounded
-open set of dimension `n`, let `n ≤ p < ∞` and `K ≥ 0`, and let `u ∈ W^{2,p}(Ω)` agree almost
-everywhere with a function `ū` such that `|ū| ≤ K ‖f‖_{Lⁿ(Ω)}` on `Ω`, for some `f ∈ Lᵖ(Ω)`. Then
-`‖u‖_{Lᵖ(Ω)} ≤ |Ω|^{1/p} K |Ω|^{1/n - 1/p} ‖f‖_{Lᵖ(Ω)}`, by Hölder's inequality
-`‖f‖_{Lⁿ(Ω)} ≤ |Ω|^{1/n - 1/p} ‖f‖_{Lᵖ(Ω)}`. -/
+/-- The Hölder step of the $`L^p` bounds for the Dirichlet problem below. Let $`\Omega \subseteq F`
+be a bounded open set of dimension $`n`, let $`n \le p < \infty` and $`K \ge 0`, and let
+$`u \in W^{2,p}(\Omega)` agree almost everywhere with a function {lean}`ū` such that
+$`|\bar u| \le K \|f\|_{L^n(\Omega)}` on $`\Omega`, for some $`f \in L^p(\Omega)`. Then
+$`\|u\|_{L^p(\Omega)} \le |\Omega|^{1/p} K |\Omega|^{1/n - 1/p} \|f\|_{L^p(\Omega)}`, by Hölder's
+inequality $`\|f\|_{L^n(\Omega)} \le |\Omega|^{1/n - 1/p} \|f\|_{L^p(\Omega)}`. -/
 private theorem norm_value_le_of_forall_abs_le_mul_eLpNorm [Nontrivial F] (hp_top : p ≠ ⊤)
     (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F} (hb : Bornology.IsBounded (Omega : Set F))
     {K : ℝ} (hK : 0 ≤ K) {u : Wkp (volume : Measure F) Omega p 2} {ū : F → ℝ}
@@ -423,9 +441,10 @@ private theorem norm_value_le_of_forall_abs_le_mul_eLpNorm [Nontrivial F] (hp_to
           ENNReal.toReal_mono (ENNReal.mul_ne_top (Lp.eLpNorm_ne_top f) ha_ne) hfn
     _ = _ := by rw [Lp.norm_def]; ring
 
-/-- The final step of the Aleksandrov–Bakelman–Pucci bounds below, combining the estimates for `u`
-and for `-u`. Let `f ∈ Lⁿ` and `K ≥ 0`. If `a ≤ K ‖f⁻‖_{Lⁿ}` and `-a ≤ K ‖(-f)⁻‖_{Lⁿ}`, each as
-soon as the negative part on the right has finite norm, then `|a| ≤ K ‖f‖_{Lⁿ}`. -/
+/-- The final step of the Aleksandrov–Bakelman–Pucci bounds below, combining the estimates for $`u`
+and for $`-u`. Let $`f \in L^n` and $`K \ge 0`. If $`a \le K \|f^-\|_{L^n}` and
+$`-a \le K \|(-f)^-\|_{L^n}`, each as soon as the negative part on the right has finite norm, then
+$`|a| \le K \|f\|_{L^n}`. -/
 private theorem abs_le_mul_eLpNorm_of_le_mul_eLpNorm_negPart {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {q : ℝ≥0∞} {f : α → ℝ} (hf : eLpNorm f q μ ≠ ∞) {K a : ℝ} (hK : 0 ≤ K)
     (hle : eLpNorm (fun y => (f y)⁻) q μ ≠ ∞ → a ≤ K * (eLpNorm (fun y => (f y)⁻) q μ).toReal)
@@ -442,11 +461,14 @@ private theorem abs_le_mul_eLpNorm_of_le_mul_eLpNorm_negPart {α : Type*} [Measu
   exact ⟨by linarith, (hle (ne_top_of_le_ne_top hf hfneg)).trans
     (mul_le_mul_of_nonneg_left (ENNReal.toReal_mono hf hfneg) hK)⟩
 
-/-- The Aleksandrov–Bakelman–Pucci step of the `Lᵖ` bound below. Let `Ω ⊆ F` be a bounded open set
-of dimension `n`, let `n ≤ p`, and let `u ∈ W^{2,p}(Ω)` agree almost everywhere with a function `ū`
-continuous on `closure Ω` and vanishing on `frontier Ω`. If `u` solves `tr (A ∘ D²u) + c u = f`
-almost everywhere on `Ω`, with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`, `c ≤ 0` and `f ∈ Lⁿ(Ω)`, then
-`|ū| ≤ diam Ω / (n λ |B(0, 1)|^{1/n}) ‖f‖_{Lⁿ(Ω)}` on `Ω`. -/
+/-- The Aleksandrov–Bakelman–Pucci step of the $`L^p` bound below. Let $`\Omega \subseteq F` be a
+bounded open set of dimension $`n`, let $`n \le p`, and let $`u \in W^{2,p}(\Omega)` agree almost
+everywhere with a function {lean}`ū` continuous on $`\operatorname{closure}(\Omega)` and vanishing
+on $`\operatorname{frontier}(\Omega)`. If {lean}`u` solves $`tr (A \circ D^2u) + c u = f` almost
+everywhere on $`\Omega`, with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`, $`c \le 0` and
+$`f \in L^n(\Omega)`, then
+$`|\bar u| \le \operatorname{diam} \Omega / (n \lambda |B(0, 1)|^{1/n}) \|f\|_{L^n(\Omega)}` on
+$`\Omega`. -/
 private theorem abs_le_mul_eLpNorm_of_traceCLM_comp_iteratedGradient_add_mul_eq [Nontrivial F]
     (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F} (hb : Bornology.IsBounded (Omega : Set F))
     {lam : ℝ} (hlam : 0 < lam) {A : F → F →L[ℝ] F}
@@ -489,16 +511,17 @@ private theorem abs_le_mul_eLpNorm_of_traceCLM_comp_iteratedGradient_add_mul_eq 
         linarith [hy]) le_rfl (fun z hz => by simp [hfr hz]) hx).trans_eq (zero_add _)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The `Lᵖ` bound for the Dirichlet problem with strong solutions, uniformly in the
-coefficients.** Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
-product space `F` of dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), let `n ≤ p < ∞` and
-`λ > 0`. There is a constant `C`, depending only on `Ω`, `p` and `λ`, with the following property.
-Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `c(x) ≤ 0` for almost every `x ∈ Ω`. If
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`,
-then `‖u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`. Nothing else is assumed of `A` and `c`: this is the
-quantitative form of
-`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`, by the
-Aleksandrov–Bakelman–Pucci estimate (Gilbarg–Trudinger, Theorem 9.1). -/
+/-- *The $`L^p` bound for the Dirichlet problem with strong solutions, uniformly in the
+coefficients.* Let $`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real
+inner product space {lean}`F` of dimension $`n`, modelled on {lean}`E`
+({name}`Set.IsLipschitzDomain`), let $`n \le p < \infty` and $`\lambda > 0`. There is a constant
+$`C`, depending only on $`\Omega`, {lean}`p` and $`\lambda`, with the following property. Let
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`c(x) \le 0` for almost every
+$`x \in \Omega`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`tr (A \circ D^2u) + c u = f \in L^p(\Omega)` almost everywhere on $`\Omega`, then
+$`\|u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`. Nothing else is assumed of $`A` and $`c`: this is
+the quantitative form of {name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`,
+by the Aleksandrov–Bakelman–Pucci estimate (Gilbarg–Trudinger, Theorem 9.1). -/
 theorem exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isLipschitzDomain
     [Nontrivial F] (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F}
     (hΩ : (Omega : Set F).IsLipschitzDomain E) (hb : Bornology.IsBounded (Omega : Set F))
@@ -526,13 +549,15 @@ theorem exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_mul_eq_of_isL
       hc hcont huū hfr hfn heq hx
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Uniqueness for the Dirichlet problem with strong solutions and a drift.** Let `Ω` be a bounded
-Lipschitz domain in a nontrivial finite-dimensional real inner product space `F` of dimension `n`,
-modelled on `E` (`Set.IsLipschitzDomain`), and let `n ≤ p < ∞`. Let `A(x)` be positive definite,
-`⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`, and `c(x) ≤ 0`, for almost every `x ∈ Ω`, and let the drift `b`
-satisfy `∫_Ω |b|ⁿ / det S < ∞` for the symmetric part `S = (A + A†) / 2` of `A`. If
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = 0` almost everywhere on
-`Ω`, then `u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with strong solutions and a drift.* Let $`\Omega` be a
+bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of
+dimension $`n`, modelled on {lean}`E` ({name}`Set.IsLipschitzDomain`), and let $`n \le p < \infty`.
+Let $`A(x)` be positive definite, $`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and
+$`c(x) \le 0`, for almost every $`x \in \Omega`, and let the drift {lean}`b` satisfy
+$`\int_\Omega |b|^n / \det S < \infty` for the symmetric part $`S = (A + A^\dagger) / 2` of
+{lean}`A`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = 0` almost everywhere on
+$`\Omega`, then $`u = 0`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero [Nontrivial F]
     (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F}
     (hΩ : (Omega : Set F).IsLipschitzDomain E) (hb : Bornology.IsBounded (Omega : Set F))
@@ -570,14 +595,16 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero [Non
       le_rfl (fun z hz => by simp [hfr hz]) hx
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Uniqueness for the Dirichlet problem with a drift and strong solutions in `W^{2,q}_loc`,
-`q ≥ n`.** Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
-product space `F` of dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), let `n < 2p` and
-`p < ∞`, and let `n ≤ q ≤ ∞`. Let `A(x)` be positive definite, `⟪A(x) ξ, ξ⟫ > 0` for `ξ ≠ 0`,
-and `c(x) ≤ 0`, for almost every `x ∈ Ω`, and let the drift `b` satisfy `∫_Ω |b|ⁿ / det S < ∞` for
-the symmetric part `S = (A + A†) / 2` of `A`. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = 0` almost everywhere on `Ω` and lies in `W^{2,q}` near every compact
-subset of `Ω`, then `u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with a drift and strong solutions in
+$`W^{2,q}_{\mathrm{loc}}`, $`q \ge n`.* Let $`\Omega` be a bounded Lipschitz domain in a nontrivial
+finite-dimensional real inner product space {lean}`F` of dimension $`n`, modelled on {lean}`E`
+({name}`Set.IsLipschitzDomain`), let $`n < 2p` and $`p < \infty`, and let $`n \le q \le \infty`. Let
+$`A(x)` be positive definite, $`\langle A(x) \xi, \xi \rangle > 0` for $`\xi \ne 0`, and
+$`c(x) \le 0`, for almost every $`x \in \Omega`, and let the drift {lean}`b` satisfy
+$`\int_\Omega |b|^n / \det S < \infty` for the symmetric part $`S = (A + A^\dagger) / 2` of
+{lean}`A`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = 0` almost everywhere on
+$`\Omega` and lies in $`W^{2,q}` near every compact subset of $`\Omega`, then $`u = 0`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc
     [Nontrivial F] (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hqn : (finrank ℝ F : ℝ≥0∞) ≤ q) {Omega : Opens F} (hΩ : (Omega : Set F).IsLipschitzDomain E)
@@ -625,13 +652,15 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_w
     exact ⟨V, -w, hKV, (value_neg_ae 2 w).trans hw.neg,
       (ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_neg_eq_zero hL).mono fun y hy => hy.ge⟩
 
-/-- **Uniqueness for the Dirichlet problem with measurable coefficients.** Let `Ω` be a bounded open
-set in a nontrivial finite-dimensional real inner product space `F` of dimension `d` that is a
-Lipschitz domain modelled on a space `E'`, for instance one with Lipschitz graph boundary
-(`Set.HasLipschitzGraphBoundary.isLipschitzDomain`). Let `d ≤ p < ∞`, let `A` be elliptic with
-constant `λ > 0` almost everywhere on `Ω`, with no regularity in `x`, and let `b` be bounded and
-`c ≤ 0`. A solution `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` of `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = 0`
-vanishes. -/
+/-- *Uniqueness for the Dirichlet problem with measurable coefficients.* Let $`\Omega` be a bounded
+open set in a nontrivial finite-dimensional real inner product space {lean}`F` of dimension $`d`
+that is a Lipschitz domain modelled on a space {lean}`E'`, for instance one with Lipschitz graph
+boundary
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch")}`Set.HasLipschitzGraphBoundary.isLipschitzDomain`).
+Let $`d \le p < \infty`, let {lean}`A` be elliptic with constant $`\lambda > 0` almost everywhere on
+$`\Omega`, with no regularity in $`x`, and let {lean}`b` be bounded and $`c \le 0`. A solution
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` of
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = 0` vanishes. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [MeasurableSpace F] [BorelSpace F] [Nontrivial F] {E' : Type*} [NormedAddCommGroup E']
@@ -653,12 +682,16 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_u
     hpos (PDE.setLIntegral_ofReal_norm_pow_div_det_ne_top hΩ.measure_lt_top.ne hlam hell hbβ) hc0
     hu0 heq
 
-/-- The Aleksandrov–Bakelman–Pucci step of the `Lᵖ` bound with a drift below. Let `Ω ⊆ F` be a
-bounded open set of dimension `n`, let `n ≤ p`, and let `u ∈ W^{2,p}(Ω)` agree almost everywhere
-with a function `ū` continuous on `closure Ω` and vanishing on `frontier Ω`. If `u`
-solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω`, with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`,
-`‖b‖ ≤ β`, `c ≤ 0` and `f ∈ Lⁿ(Ω)`, then `|ū| ≤ 2^{K + 1} diam Ω / λ ‖f‖_{Lⁿ(Ω)}` on `Ω`, where
-`K = 2 ((1 + β |Ω|^{1/n} / λ) / n)ⁿ / |B(0, 1)|` (`TauCeti.PDE.abpDriftConst`). -/
+/-- The Aleksandrov–Bakelman–Pucci step of the $`L^p` bound with a drift below. Let
+$`\Omega \subseteq F` be a bounded open set of dimension $`n`, let $`n \le p`, and let
+$`u \in W^{2,p}(\Omega)` agree almost everywhere with a function {lean}`ū` continuous on
+$`\operatorname{closure}(\Omega)` and vanishing on $`\operatorname{frontier}(\Omega)`. If {lean}`u`
+solves $`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f` almost everywhere
+on $`\Omega`, with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`, $`\|b\| \le \beta`,
+$`c \le 0` and $`f \in L^n(\Omega)`, then
+$`|\bar u| \le 2^{K + 1} \operatorname{diam} \Omega / \lambda \, \|f\|_{L^n(\Omega)}` on $`\Omega`,
+where $`K = 2 ((1 + \beta |\Omega|^{1/n} / \lambda) / n)^n / |B(0, 1)|`
+({name}`TauCeti.PDE.abpDriftConst`). -/
 private theorem abs_le_mul_eLpNorm_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq
     [Nontrivial F] (hpn : (finrank ℝ F : ℝ≥0∞) ≤ p) {Omega : Opens F}
     (hb : Bornology.IsBounded (Omega : Set F)) {lam : ℝ} (hlam : 0 < lam) {A : F → F →L[ℝ] F}
@@ -707,15 +740,17 @@ private theorem abs_le_mul_eLpNorm_of_traceCLM_comp_iteratedGradient_add_inner_a
         linarith [hy]) le_rfl (fun z hz => by simp [hfr hz]) hx).trans_eq (zero_add _)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The `Lᵖ` bound for the Dirichlet problem with a drift and strong solutions, uniformly in the
-coefficients.** Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
-product space `F` of dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), let `n ≤ p < ∞`,
-`λ > 0` and `β`. There is a constant `C`, depending only on `Ω`, `p`, `λ` and `β`, with the
-following property. Let `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫`, `‖b(x)‖ ≤ β` and `c(x) ≤ 0` for almost every
-`x ∈ Ω`. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)`
-almost everywhere on `Ω`, then `‖u‖_{Lᵖ(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`. Nothing else is assumed of `A`, `b`
-and `c`: this is the quantitative form of
-`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`,
+/-- *The $`L^p` bound for the Dirichlet problem with a drift and strong solutions, uniformly in the
+coefficients.* Let $`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real
+inner product space {lean}`F` of dimension $`n`, modelled on {lean}`E`
+({name}`Set.IsLipschitzDomain`), let $`n \le p < \infty`, $`\lambda > 0` and {lean}`β`. There is a
+constant $`C`, depending only on $`\Omega`, {lean}`p`, $`\lambda` and {lean}`β`, with the following
+property. Let $`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle`, $`\|b(x)\| \le \beta` and
+$`c(x) \le 0` for almost every $`x \in \Omega`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+solves $`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)`
+almost everywhere on $`\Omega`, then $`\|u\|_{L^p(\Omega)} \le C \|f\|_{L^p(\Omega)}`. Nothing else
+is assumed of $`A`, $`b` and $`c`: this is the quantitative form of
+{name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`,
 by the Aleksandrov–Bakelman–Pucci estimate with a drift (Gilbarg–Trudinger, Theorem 9.1). -/
 theorem
     exists_norm_value_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_isLipschitzDomain
@@ -748,10 +783,11 @@ theorem
 
 end Uniqueness
 
-/-- On a bounded open set, if `A` is continuous within `Ω` and positive definite at every point of
-`closure Ω` and the drift `b` is bounded, then `|b|ⁿ / det S` is integrable over `Ω`, for the
-symmetric part `S = (A + A†) / 2` of `A`: `det S` is continuous up to the compact boundary and
-positive there, so it is bounded below on `Ω`. -/
+/-- On a bounded open set, if {lean}`A` is continuous within $`\Omega` and positive definite at
+every point of $`\operatorname{closure}(\Omega)` and the drift {lean}`b` is bounded, then
+$`|b|^n / \det S` is integrable over $`\Omega`, for the symmetric part $`S = (A + A^\dagger) / 2` of
+{lean}`A`: $`\det S` is continuous up to the compact boundary and positive there, so it is bounded
+below on $`\Omega`. -/
 private theorem lintegral_ofReal_norm_pow_div_det_ne_top {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     {A : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -791,13 +827,16 @@ private theorem lintegral_ofReal_norm_pow_div_det_ne_top {Omega : Opens (WithLp 
   rw [setLIntegral_const]
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hΩ.measure_lt_top.ne
 
-/-- **Uniqueness for the Dirichlet problem with strong solutions, at every exponent.** Let
-`1 < p < ∞` and let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary: near each boundary
-point, in rigid coordinates, `Ω` lies above the graph of a differentiable function with locally
-Lipschitz derivative. A `C²` height function is one. Let `A` be continuous
-within `Ω` and elliptic at every point of `closure Ω`, let `b` be measurable and bounded, and let
-`c` be measurable, bounded and `c ≤ 0` almost everywhere. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`
-solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = 0` almost everywhere on `Ω`, then `u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with strong solutions, at every exponent.* Let
+$`1 < p < \infty` and let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with
+$`C^{1,1}` boundary: near each boundary point, in rigid coordinates, $`\Omega` lies above the graph
+of a differentiable function with locally Lipschitz derivative. A $`C^2` height function is one. Let
+{lean}`A` be continuous within $`\Omega` and elliptic at every point of
+$`\operatorname{closure}(\Omega)`, let {lean}`b` be measurable and bounded, and let {lean}`c` be
+measurable, bounded and $`c \le 0` almost everywhere. If
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = 0` almost everywhere on
+$`\Omega`, then $`u = 0`. -/
 theorem
     eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_locallyLipschitz_fderiv
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens (WithLp 2 (ℝ × E))}
@@ -851,10 +890,12 @@ theorem
   rw [hv'] at hv
   exact Wkp.ext 2 (Lp.ext (hv.symm.trans (value_zero_ae 2) |>.trans (value_zero_ae 2).symm))
 
-/-- **The operator of the Dirichlet problem is bounded.** Let `Ω ⊆ ℝ × E` be a bounded open set,
-let `A` be continuous within `Ω` at every point of `closure Ω`, and let `b` and `c` be measurable
-and bounded. Then `u ↦ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u` is a continuous linear map
-`W^{2,p}(Ω) → Lᵖ(Ω)`: the continuity of `A` up to the compact boundary bounds it on `Ω`. -/
+/-- *The operator of the Dirichlet problem is bounded.* Let $`\Omega \subseteq \mathbb{R} \times E`
+be a bounded open set, let {lean}`A` be continuous within $`\Omega` at every point of
+$`\operatorname{closure}(\Omega)`, and let {lean}`b` and {lean}`c` be measurable and bounded. Then
+$`u \mapsto \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u` is a continuous
+linear map $`W^{2,p}(\Omega) \to L^p(\Omega)`: the continuity of {lean}`A` up to the compact
+boundary bounds it on $`\Omega`. -/
 theorem exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul_of_continuousWithinAt
     {Omega : Opens (WithLp 2 (ℝ × E))} (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     {A : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -883,9 +924,9 @@ theorem exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul_of_continuous
       Omega.isOpen.measurableSet
   exact exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul hA hAΛ hb hbβ hc hcγ
 
-/-- If a bounded operator `T : W^{2,p}(Ω) → Lᵖ(Ω)` agrees almost everywhere with
-`u ↦ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`, then the equation `L u = f` almost everywhere is the equation
-`T u = f` in `Lᵖ(Ω)`. -/
+/-- If a bounded operator $`T : W^{2,p}(\Omega) \to L^p(\Omega)` agrees almost everywhere with
+$`u \mapsto \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u`, then the equation
+$`L u = f` almost everywhere is the equation {lean}`T u = f` in $`L^p(\Omega)`. -/
 theorem eq_iff_ae_traceCLM_comp_add_inner_add_mul_eq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
     {μ : Measure F} [μ.IsAddHaarMeasure]
@@ -904,10 +945,11 @@ theorem eq_iff_ae_traceCLM_comp_add_inner_add_mul_eq {F : Type*} [NormedAddCommG
   · filter_upwards [hT u, h] with x h₁ h₂
     rw [h₁, h₂]
 
-/-- **The segment from the Laplacian.** If bounded operators `T₀` and `T₁` on `W^{2,p}(Ω)` agree
-almost everywhere with `u ↦ Δu` and with `u ↦ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`, then
-`(1 - t) T₀ + t T₁` agrees almost everywhere with the operator of the same form with coefficients
-`(1 - t) I + t A`, `t b` and `t c`. -/
+/-- *The segment from the Laplacian.* If bounded operators {lean}`T₀` and {lean}`T₁` on
+$`W^{2,p}(\Omega)` agree almost everywhere with $`u \mapsto \Delta u` and with
+$`u \mapsto \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u`, then
+$`(1 - t) T_0 + t T_1` agrees almost everywhere with the operator of the same form with coefficients
+$`(1 - t) I + t A`, $`t b` and $`t c`. -/
 theorem ae_traceCLM_comp_add_inner_add_mul_eq_lineMap_apply {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
     {Omega : Opens F} {A : F → F →L[ℝ] F} {b : F → F} {c : F → ℝ}
@@ -931,14 +973,15 @@ theorem ae_traceCLM_comp_add_inner_add_mul_eq_lineMap_apply {F : Type*} [NormedA
     real_inner_smul_left]
   ring
 
-/-- **The a priori estimate for the Dirichlet problem** (Gilbarg–Trudinger, Lemma 9.17). Let
-`Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary: near each boundary point, in rigid
-coordinates, `Ω` lies above the graph of a differentiable function with locally Lipschitz
-derivative. Let `1 < p < ∞`. Let `A` be continuous within `Ω` and elliptic at every point of
-`closure Ω`, let `b` be measurable and bounded, and let `c` be measurable, bounded and `c ≤ 0`
-almost everywhere. Then there is `C` such that every
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost
-everywhere satisfies `‖u‖_{W^{2,p}(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`. -/
+/-- *The a priori estimate for the Dirichlet problem* (Gilbarg–Trudinger, Lemma 9.17). Let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary: near each
+boundary point, in rigid coordinates, $`\Omega` lies above the graph of a differentiable function
+with locally Lipschitz derivative. Let $`1 < p < \infty`. Let {lean}`A` be continuous within
+$`\Omega` and elliptic at every point of $`\operatorname{closure}(\Omega)`, let {lean}`b` be
+measurable and bounded, and let {lean}`c` be measurable, bounded and $`c \le 0` almost everywhere.
+Then there is $`C` such that every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)` almost
+everywhere satisfies $`\|u\|_{W^{2,p}(\Omega)} \le C \|f\|_{L^p(\Omega)}`. -/
 theorem exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -991,8 +1034,8 @@ theorem exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq (h
   rw [inv_mul_eq_div, le_div_iff₀ hκ]
   linarith
 
-/-- The constant-coefficient operator `u ↦ tr (A ∘ D²u)` from `W^{2,p}(Ω)` to `Lᵖ(Ω)`; its
-values are given almost everywhere by `TauCeti.coeFn_hessianTraceL`. -/
+/-- The constant-coefficient operator $`u \mapsto tr (A \circ D^2u)` from $`W^{2,p}(\Omega)` to
+$`L^p(\Omega)`; its values are given almost everywhere by {forward}`TauCeti.coeFn_hessianTraceL`. -/
 def hessianTraceL (Omega : Opens (WithLp 2 (ℝ × E)))
     (A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)) :
     Wkp (volume : Measure (WithLp 2 (ℝ × E))) Omega p 2 →L[ℝ]
@@ -1000,9 +1043,9 @@ def hessianTraceL (Omega : Opens (WithLp 2 (ℝ × E)))
   ((traceCLM ℝ (WithLp 2 (ℝ × E))).comp (ContinuousLinearMap.compL ℝ (WithLp 2 (ℝ × E))
     (WithLp 2 (ℝ × E)) (WithLp 2 (ℝ × E)) A)).compLpL p _ ∘L iteratedGradientL 1
 
-/-- `hessianTraceL Omega A` unfolded to its defining composite. It is proved by `delta` rather than
-`rw [hessianTraceL]`, because the equation lemma of this unexposed definition has a type that is
-slow to check. -/
+/-- {lean}`hessianTraceL (p := p) Omega A` unfolded to its defining composite. It is proved by
+{tactic}`delta` rather than {tactic}`rw [hessianTraceL]`, because the equation lemma of this
+unexposed definition has a type that is slow to check. -/
 private theorem hessianTraceL_eq (Omega : Opens (WithLp 2 (ℝ × E)))
     (A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)) :
     hessianTraceL (p := p) Omega A =
@@ -1011,7 +1054,7 @@ private theorem hessianTraceL_eq (Omega : Opens (WithLp 2 (ℝ × E)))
   delta hessianTraceL
   rfl
 
-/-- Almost everywhere on `Ω`, `hessianTraceL Omega A u` is `tr (A ∘ D²u)`. -/
+/-- Almost everywhere on $`\Omega`, {lean}`hessianTraceL Omega A u` is $`tr (A \circ D^2u)`. -/
 theorem coeFn_hessianTraceL (Omega : Opens (WithLp 2 (ℝ × E)))
     (A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E))
     (u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) Omega p 2) :
@@ -1023,8 +1066,8 @@ theorem coeFn_hessianTraceL (Omega : Opens (WithLp 2 (ℝ × E)))
   rw [hessianTraceL_eq, ContinuousLinearMap.comp_apply, iteratedGradientL_apply, hx,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply]
 
-/-- The operator `u ↦ tr (A ∘ D²u)` depends continuously on `A`, since it is linear in `A` and the
-coefficient matrices form a finite-dimensional space. -/
+/-- The operator $`u \mapsto tr (A \circ D^2u)` depends continuously on $`A`, since it is linear in
+$`A` and the coefficient matrices form a finite-dimensional space. -/
 private theorem continuous_hessianTraceL (Omega : Opens (WithLp 2 (ℝ × E))) :
     Continuous fun A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E) =>
       (hessianTraceL (p := p) Omega A) := by
@@ -1088,12 +1131,14 @@ private theorem exists_norm_le_mul_norm_hessianTraceL (hp : 1 < p) (hp_top : p �
     have hAK : A ∈ K := ⟨hA, mem_closedBall.2 ((dist_zero_right A).le.trans hAΛ)⟩
     simpa using hC A hAK ⟨u, mem_firstOrderW1p0Submodule.2 hu⟩⟩
 
-/-- **The a priori estimate, uniformly in the coefficients** (Gilbarg–Trudinger, Lemma 9.17, for
-constant coefficients). Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, as in
-`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`, `1 < p < ∞` and
-`0 < λ`. There is one constant `C` such that for every constant matrix `A` with
-`λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `‖A‖ ≤ Λ`, every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr (A ∘ D²u) = f`
-almost everywhere on `Ω` satisfies `‖u‖_{W^{2,p}(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`. -/
+/-- *The a priori estimate, uniformly in the coefficients* (Gilbarg–Trudinger, Lemma 9.17, for
+constant coefficients). Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with
+$`C^{1,1}` boundary, as in
+{name}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`,
+$`1 < p < \infty` and $`0 < \lambda`. There is one constant $`C` such that for every constant matrix
+$`A` with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`\|A\| \le \Lambda`, every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with $`tr (A \circ D^2u) = f` almost everywhere on
+$`\Omega` satisfies $`\|u\|_{W^{2,p}(\Omega)} \le C \|f\|_{L^p(\Omega)}`. -/
 theorem exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -1119,8 +1164,8 @@ theorem exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le (hp : 1 <
   exact hT ▸ hC A hA hAΛ u hu
 
 omit [Fact (1 ≤ p)] in
-/-- Scaling a constant operator `A` and the right-hand side `f ∈ Lᵖ` by the same factor `c`
-preserves the equation `tr (A ∘ G) = f` almost everywhere. -/
+/-- Scaling a constant operator {lean}`A` and the right-hand side $`f \in L^p` by the same factor
+{lean}`c` preserves the equation $`tr (A \circ G) = f` almost everywhere. -/
 theorem ae_traceCLM_smul_comp_eq_smul {X F : Type*} [MeasurableSpace X] {μ : Measure X}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {A : F →L[ℝ] F}
     {G : X → F →L[ℝ] F} {f : Lp ℝ p μ} (c : ℝ) (h : ∀ᵐ x ∂μ, traceCLM ℝ F (A ∘L G x) = f x) :
@@ -1128,19 +1173,22 @@ theorem ae_traceCLM_smul_comp_eq_smul {X F : Type*} [MeasurableSpace X] {μ : Me
   filter_upwards [h, Lp.coeFn_smul c f] with x hx hfx
   rw [hfx, ContinuousLinearMap.smul_comp, map_smul, hx, Pi.smul_apply]
 
-/-- **The a priori estimate, uniformly in the coefficients, with a constant depending on them only
-through the ellipticity ratio** (Gilbarg–Trudinger, Lemma 9.17, for constant coefficients). Let
-`Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, as in
-`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`, let `1 < p < ∞`, and fix
-a bound `K` on the ellipticity ratio. There is one constant `C` such that for every `λ > 0` and
-every constant matrix `A` with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `‖A‖ ≤ K λ`, every
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr (A ∘ D²u) = f` almost everywhere on `Ω` satisfies
+/-- *The a priori estimate, uniformly in the coefficients, with a constant depending on them only
+through the ellipticity ratio* (Gilbarg–Trudinger, Lemma 9.17, for constant coefficients). Let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, as in
+{name}`TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le`, let
+$`1 < p < \infty`, and fix a bound {lean}`K` on the ellipticity ratio. There is one constant $`C`
+such that for every $`\lambda > 0` and every constant matrix $`A` with
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`\|A\| \le K \lambda`, every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with $`tr (A \circ D^2u) = f` almost everywhere on
+$`\Omega` satisfies
 
-`λ ‖u‖_{W^{2,p}(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+$`\lambda \|u\|_{W^{2,p}(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 
-Dividing `A` and `f` by `λ` does not change `u`, and turns the ellipticity constant `λ` and the
-bound `K λ` into `1` and `K`. The factor `λ` cannot be dropped: the solution of `λ Δu = f` is
-`λ⁻¹` times that of `Δu = f`. -/
+Dividing $`A` and $`f` by $`\lambda` does not change $`u`, and turns the ellipticity constant
+$`\lambda` and the bound $`K \lambda` into $`1` and {lean}`K`. The factor $`\lambda` cannot be
+dropped: the solution of $`\lambda \Delta u = f` is $`\lambda^{-1}` times that of $`\Delta u = f`.
+-/
 theorem exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_eq_of_norm_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens (WithLp 2 (ℝ × E))}
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))

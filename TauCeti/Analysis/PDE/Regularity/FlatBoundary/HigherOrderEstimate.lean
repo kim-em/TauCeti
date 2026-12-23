@@ -13,56 +13,66 @@ import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Analysis.PDE.Regularity.HalfSpace.HigherOrder.Estimate
 import TauCeti.Analysis.PDE.Regularity.Interior.SobolevCoefficients
 import TauCeti.Analysis.Sobolev.W1p.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local `H^{m+2}` estimate at a flat boundary, uniformly in the coefficients
+# The local $`H^{m+2}` estimate at a flat boundary, uniformly in the coefficients
 
-Let `H` be a half-space `{x | c₀ < ⟪x, ν⟫}`, or more generally a convex open set mapped into itself
-by every translation orthogonal to `ν ≠ 0`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`:
-inside `U`, the boundary of `Ω` is flat. Let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω`, with `F ∈ W^{m,2}(Ω)`, vanishing on `∂Ω ∩ U`, where `a` is uniformly
-elliptic with constants `λ ≤ Λ` on `Ω ∩ U`, `K`-Lipschitz there, with entries of class `C^{m+1}`.
-Near a flat boundary portion `u` is `H^{m+2}`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`). This file proves
-the estimate that goes with it, with a constant that depends on the coefficients only through
-their bounds (`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo`, with the
-half-space case `TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_halfSpace`): for
-`V` with compact closure in `U`, if
+Let $`H` be a half-space $`\{x \mid c_0 < \langle x, \nu \rangle\}`, or more generally a convex open
+set mapped into itself by every translation orthogonal to $`\nu \ne 0`, and let $`\Omega` and $`U`
+be open with $`\Omega \cap U = H \cap U`: inside $`U`, the boundary of $`\Omega` is flat. Let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega`,
+with $`F \in W^{m,2}(\Omega)`, vanishing on $`\partial\Omega \cap U`, where $`a` is uniformly
+elliptic with constants $`\lambda \le \Lambda` on $`\Omega \cap U`, $`K`-Lipschitz there, with
+entries of class $`C^{m+1}`. Near a flat boundary portion $`u` is $`H^{m+2}`
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`). This file
+proves the estimate that goes with it, with a constant that depends on the coefficients only through
+their bounds ({forward}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo`, with the
+half-space case {forward}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_halfSpace`):
+for $`V` with compact closure in $`U`, if
 
-`Λ ≤ M λ`, `K ≤ M λ`, `‖Dˡ aⁱʲ‖ ≤ M λ` on `Ω ∩ U` (`2 ≤ l ≤ m + 1`) and `‖F‖ ≤ D λ`,
+$`\Lambda \le M \lambda`, $`K \le M \lambda`, $`\|D^l a^{ij}\| \le M \lambda` on $`\Omega \cap U`
+($`2 \le l \le m + 1`) and $`\|F\| \le D \lambda`,
 
-then `‖u‖_{W^{m+2,2}(Ω ∩ V)} ≤ C (D + ‖u‖_{H¹(Ω)})` with `C` depending only on the dimension, `m`,
-`M`, `H`, `U` and `V`. It is the local form of the flat estimate
-`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, which needs `u ∈ H¹₀(H)` and a field
-defined on all of `H`. Flattening a boundary of class `C^{m+2}` in a chart leads to it: this is the
-flat input of the global `H^{m+2}` estimate up to a curved boundary (Evans, §6.3.2, Theorem 5)
-with a constant uniform in the coefficients.
+then $`\|u\|_{W^{m+2,2}(\Omega \cap V)} \le C (D + \|u\|_{H^1(\Omega)})` with $`C` depending only on
+the dimension, $`m`, $`M`, $`H`, $`U` and $`V`. It is the local form of the flat estimate
+{name}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, which needs $`u \in H^1_0(H)`
+and a field defined on all of $`H`. Flattening a boundary of class $`C^{m+2}` in a chart leads to
+it: this is the flat input of the global $`H^{m+2}` estimate up to a curved boundary (Evans, §6.3.2,
+Theorem 5) with a constant uniform in the coefficients.
 
 ## The argument
 
-* **The field.** Near `closure V`, `a` agrees with `χ a + (1 - χ) λ I` for a fixed cutoff `χ`
-  supported in `U`. This field is uniformly elliptic with constants `λ ≤ Λ` on `H`, and its
-  derivatives of order at most `m + 1` are bounded on `H` by `(2 ^ (m + 1) N (M + 1) + 1) λ`, where
-  `N` bounds the derivatives of `χ` (`TauCeti.PDE.norm_iteratedFDeriv_smul_add_one_sub_smul_le`).
-* **The forcing.** For a fixed smooth compactly supported `ψ`, the forcing
-  `ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)` of the equation of `ψ u` is the value of some
-  `h ∈ W^{k,2}(Ω)` with `‖h‖ ≤ C (‖F‖ + A ‖U‖)` when `u` is the first-order part of
-  `U ∈ W^{k+1,2}(Ω)` and the derivatives of order at most `k + 1` of the entries of `a` are bounded
-  by `A` (`TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`). The multipliers
-  `a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)` and `div(a ∇ψ)` are products of the entries of `a` and their first
-  derivatives with fixed functions, so they lie in `W^{k,∞}(Ω)` with seminorms at most a fixed
-  multiple of `A`, and the Leibniz estimate applies.
-* **Induction on `m`.** Let `W` be open with `closure V ⊆ W` and `closure W ⊆ U`. The estimate of
-  order `m - 1` on `W` bounds `u` in `W^{m+1,2}(Ω ∩ W)`. A cutoff `ψ` equal to one near
-  `closure V` and supported in `W` turns `u` into a solution `ψ u ∈ H¹₀(H)` of an equation on
-  `H` whose forcing, the zero extension of `h` above, has the same norm
-  (`TauCeti.Wkp.exists_value_ae_eq_indicator_and_norm_eq_of_isClosed`). The flat estimate applies
-  to it, and `ψ u = u` on `Ω ∩ V`. For `m = 0` the bound on `u` in `H¹(Ω ∩ W)` is `‖u‖` itself.
+* *The field.* Near $`\operatorname{closure}(V)`, $`a` agrees with $`\chi a + (1 - \chi) \lambda I`
+  for a fixed cutoff $`\chi` supported in $`U`. This field is uniformly elliptic with constants
+  $`\lambda \le \Lambda` on $`H`, and its derivatives of order at most $`m + 1` are bounded on $`H`
+  by $`(2^{m + 1} N (M + 1) + 1) \lambda`, where $`N` bounds the derivatives of $`\chi`
+  ({name}`TauCeti.PDE.norm_iteratedFDeriv_smul_add_one_sub_smul_le`).
+* *The forcing.* For a fixed smooth compactly supported $`\psi`, the forcing
+  $`\psi F - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`
+  of the equation of $`\psi u` is the value of some $`h \in W^{k,2}(\Omega)` with
+  $`\|h\| \le C (\|F\| + A \|U\|)` when $`u` is the first-order part of $`U \in W^{k+1,2}(\Omega)`
+  and the derivatives of order at most $`k + 1` of the entries of $`a` are bounded by $`A`
+  ({name}`TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`). The multipliers
+  $`a(e_i, \nabla\psi) + a(\nabla\psi, e_i)` and $`\operatorname{div}(a \nabla\psi)` are products of
+  the entries of $`a` and their first derivatives with fixed functions, so they lie in
+  $`W^{k,\infty}(\Omega)` with seminorms at most a fixed multiple of $`A`, and the Leibniz estimate
+  applies.
+* *Induction on $`m`.* Let $`W` be open with $`\operatorname{closure}(V) \subseteq W` and
+  $`\operatorname{closure}(W) \subseteq U`. The estimate of order $`m - 1` on $`W` bounds $`u` in
+  $`W^{m+1,2}(\Omega \cap W)`. A cutoff $`\psi` equal to one near $`\operatorname{closure}(V)` and
+  supported in $`W` turns $`u` into a solution $`\psi u \in H^1_0(H)` of an equation on $`H` whose
+  forcing, the zero extension of $`h` above, has the same norm
+  ({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Extension.Estimate")}`TauCeti.Wkp.exists_value_ae_eq_indicator_and_norm_eq_of_isClosed`).
+  The flat estimate applies to it, and $`\psi u = u` on $`\Omega \cap V`. For $`m = 0` the bound on
+  $`u` in $`H^1(\Omega \cap W)` is $`\|u\|` itself.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorem 5.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorem 5.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.13.
 -/
 
@@ -85,15 +95,16 @@ section Localization
 variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega H U V W : Opens (EuclideanSpace ℝ ι)} {ν : EuclideanSpace ℝ ι}
 
-/-- **One localization step of the flat estimate.** Let `Ω` agree inside `U` with an open set
-`H` as in `TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, let `W ⊆ U` be open and
-let the closure of `V` be compact and contained in `W`. For a field `a` on the whole space whose
-bounds on `H` are those of the flat estimate at order `k`, every solution `u` of
-`-div(a ∇u) = F` on `Ω ∩ W`, vanishing on `∂Ω ∩ U`, whose restriction to `Ω ∩ W` is the
-first-order part of some `U' ∈ W^{k+1,2}(Ω ∩ W)` with `‖U'‖ ≤ Q`, is `W^{k+2,2}` on `Ω ∩ V` with
-norm at most `C (D + Q + ‖u‖)` when `‖F‖ ≤ D λ`. A fixed cutoff equal to one near `closure V` and
-supported in `W` takes `u` to a solution on `H`, whose forcing is bounded by
-`TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`. -/
+/-- *One localization step of the flat estimate.* Let $`\Omega` agree inside {lean}`U` with an open
+set {lean}`H` as in {name}`TauCeti.PDE.exists_value_eq_value_and_seminorm_le_of_mapsTo`, let
+$`W \subseteq U` be open and let the closure of {lean}`V` be compact and contained in {lean}`W`. For
+a field $`a` on the whole space whose bounds on {lean}`H` are those of the flat estimate at order
+{lean}`k`, every solution $`u` of $`-\operatorname{div}(a \nabla u) = F` on $`\Omega \cap W`,
+vanishing on $`\partial\Omega \cap U`, whose restriction to $`\Omega \cap W` is the first-order part
+of some $`U' \in W^{k+1,2}(\Omega \cap W)` with $`\|U'\| \le Q`, is $`W^{k+2,2}` on $`\Omega \cap V`
+with norm at most $`C (D + Q + \|u\|)` when $`\|F\| \le D \lambda`. A fixed cutoff equal to one near
+$`\operatorname{closure}(V)` and supported in {lean}`W` takes $`u` to a solution on {lean}`H`, whose
+forcing is bounded by {name}`TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`. -/
 private theorem exists_value_eq_value_restrictL_and_norm_le_of_cutoff [DecidableEq ι]
     (hν : ν ≠ 0) (hHc : Convex ℝ (H : Set E))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -171,12 +182,13 @@ private theorem exists_value_eq_value_restrictL_and_norm_le_of_cutoff [Decidable
         gcongr
     _ = _ := by push_cast; ring
 
-/-- **The local estimate for a field on the whole space**, by induction on `m`. The case of
-`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo` in which the coefficient field
-is defined on the whole space, of class `C^{m+1}`, bounded and Lipschitz there, and satisfies the
-bounds of the flat estimate on `H`. Each order applies
-`exists_value_eq_value_restrictL_and_norm_le_of_cutoff` on a neighbourhood of `closure V`, to
-the restriction of `u` given by the estimate of the previous order there. -/
+/-- *The local estimate for a field on the whole space*, by induction on {lean}`m`. The case of
+{forward}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo` in which the
+coefficient field is defined on the whole space, of class $`C^{m+1}`, bounded and Lipschitz there,
+and satisfies the bounds of the flat estimate on {lean}`H`. Each order applies
+{name}`exists_value_eq_value_restrictL_and_norm_le_of_cutoff` on a neighbourhood of
+$`\operatorname{closure}(V)`, to the restriction of $`u` given by the estimate of the previous order
+there. -/
 private theorem exists_value_eq_value_restrictL_and_norm_le_of_contDiff [DecidableEq ι]
     (hν : ν ≠ 0) (hHc : Convex ℝ (H : Set E))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -246,12 +258,14 @@ private theorem exists_value_eq_value_restrictL_and_norm_le_of_contDiff [Decidab
     nlinarith [mul_nonneg hC₂ (norm_nonneg u), mul_nonneg hC₂ hD,
       mul_nonneg (mul_nonneg hC₂ hC₁) (norm_nonneg u), mul_nonneg (mul_nonneg hC₂ hC₁) hD]
 
-/-- **The bounds of the blended field on the flat domain.** Let `χ` be a smooth cutoff with values
-in `[0, 1]`, supported in `U`, with derivatives of order at most `m + 1` bounded by `N`, and let
-`a` satisfy the hypotheses of `TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo`
-with the constant `M`. Then `χ a + (1 - χ) λ I` satisfies on `H` the hypotheses of the flat
-estimate at order `m`, with `M` replaced by `M' = M + (n² + 1) (2 ^ (m + 1) N (M + 1) + 1)`, and it
-is of class `C^{m+1}`, bounded and Lipschitz on the whole space. -/
+/-- *The bounds of the blended field on the flat domain.* Let {lean}`χ` be a smooth cutoff with
+values in $`[0, 1]`, supported in {lean}`U`, with derivatives of order at most $`m + 1` bounded by
+{lean}`N`, and let {lean}`a` satisfy the hypotheses of
+{forward}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo` with the constant
+{lean}`M`. Then $`\chi a + (1 - \chi) \lambda I` satisfies on {lean}`H` the hypotheses of the flat
+estimate at order {lean}`m`, with {lean}`M` replaced by
+$`M' = M + (n^2 + 1) (2^{m + 1} N (M + 1) + 1)`, and it is of class $`C^{m+1}`, bounded and
+Lipschitz on the whole space. -/
 private theorem smul_add_one_sub_smul_bounds [DecidableEq ι] (hHc : Convex ℝ (H : Set E))
     (hΩU : (Omega : Set E) ∩ U = (H : Set E) ∩ U) {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχI : ∀ x, χ x ∈ Icc (0 : ℝ) 1) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ U)
@@ -307,28 +321,32 @@ private theorem smul_add_one_sub_smul_bounds [DecidableEq ι] (hHc : Convex ℝ 
     hΛ.trans (by nlinarith), by rw [hK']; nlinarith [mul_nonneg hM hlam.le],
     fun i j l hl x hx => (hbd' i j l hl x hx).trans (by nlinarith)⟩
 
-/-- **The local `H^{m+2}` estimate near a flat part of the boundary, uniformly in the
-coefficients.** Let `ν ≠ 0`, let `H` be a convex open set mapped into itself by every translation
-orthogonal to `ν`, as a half-space `{x | c₀ < ⟪x, ν⟫}` is, and let `Ω` and `U` be open with
-`Ω ∩ U = H ∩ U`. Fix `m`, `M` and an open `V` whose closure is compact and contained in `U`.
-There is a constant `C` with the following property. Let `a` be uniformly elliptic on `Ω ∩ U`
-with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω ∩ U` as a bilinear form and entries
-of class `C^{m+1}` on `U`, and suppose that
+/-- *The local $`H^{m+2}` estimate near a flat part of the boundary, uniformly in the coefficients.*
+Let $`\nu \ne 0`, let {lean}`H` be a convex open set mapped into itself by every translation
+orthogonal to {lean}`ν`, as a half-space $`\{x \mid c_0 < \langle x, \nu \rangle\}` is, and let
+$`\Omega` and {lean}`U` be open with $`\Omega \cap U = H \cap U`. Fix {lean}`m`, {lean}`M` and an
+open {lean}`V` whose closure is compact and contained in {lean}`U`. There is a constant $`C` with
+the following property. Let $`a` be uniformly elliptic on $`\Omega \cap U` with constants
+$`\lambda \le \Lambda`, with $`x \mapsto a(x)` $`K`-Lipschitz on $`\Omega \cap U` as a bilinear form
+and entries of class $`C^{m+1}` on {lean}`U`, and suppose that
 
-`Λ ≤ M λ`, `K ≤ M λ` and `‖Dˡ aⁱʲ‖ ≤ M λ` on `Ω ∩ U` for `2 ≤ l ≤ m + 1`.
+$`\Lambda \le M \lambda`, $`K \le M \lambda` and $`\|D^l a^{ij}\| \le M \lambda` on $`\Omega \cap U`
+for $`2 \le l \le m + 1`.
 
-Let `F ∈ W^{m,2}(Ω)` with `‖F‖ ≤ D λ`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω` such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in
-`U`: `u` vanishes on `∂Ω ∩ U`. Then the restriction of `u` to `Ω ∩ V` is the value of some
-`W ∈ W^{m+2,2}(Ω ∩ V)` with
+Let $`F \in W^{m,2}(\Omega)` with $`\|F\| \le D \lambda`, and let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega` such that
+$`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`U`: $`u` vanishes
+on $`\partial\Omega \cap U`. Then the restriction of $`u` to $`\Omega \cap V` is the value of some
+$`W \in W^{m+2,2}(\Omega \cap V)` with
 
-`‖W‖_{W^{m+2,2}(Ω ∩ V)} ≤ C (D + ‖u‖_{H¹(Ω)})`.
+$`\|W\|_{W^{m+2,2}(\Omega \cap V)} \le C (D + \|u\|_{H^1(\Omega)})`.
 
-The constant depends only on the dimension, `m`, `M`, `H`, `U` and `V`, not on `λ` or on the
-field beyond these bounds. The regularity alone is
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`, and the case
-`m = 0` with fixed `λ, Λ, K` is
-`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`. -/
+The constant depends only on the dimension, {lean}`m`, {lean}`M`, {lean}`H`, {lean}`U` and
+{lean}`V`, not on $`\lambda` or on the field beyond these bounds. The regularity alone is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`, and the case
+$`m = 0` with fixed $`\lambda, \Lambda, K` is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.FlatBoundary.Estimate")}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`.
+-/
 theorem exists_value_eq_value_restrictL_and_norm_le_of_mapsTo [DecidableEq ι] (hν : ν ≠ 0)
     (hHc : Convex ℝ (H : Set E)) (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
     (hΩU : (Omega : Set E) ∩ U = (H : Set E) ∩ U) (hV : IsCompact (closure (V : Set E)))
@@ -396,13 +414,14 @@ theorem exists_value_eq_value_restrictL_and_norm_le_of_mapsTo [DecidableEq ι] (
     W1p.value_restrictL_ae (inf_le_left : Omega ⊓ V ≤ Omega) u] with x h1 h2 h3 h4
   rw [h1, hWv, h2, h3, h4]
 
-/-- **The local `H^{m+2}` estimate near the boundary of a half-space, uniformly in the
-coefficients.** The case `H = {x | c₀ < ⟪x, ν⟫}` of
-`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo`: for `Ω ∩ U = H ∩ U` and `V`
-with compact closure in `U`, one constant `C` gives
-`‖u‖_{W^{m+2,2}(Ω ∩ V)} ≤ C (D + ‖u‖_{H¹(Ω)})` for every weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = F`
-vanishing on `∂Ω ∩ U`, under the bounds `Λ ≤ M λ`, `K ≤ M λ`, `‖Dˡ aⁱʲ‖ ≤ M λ`
-(`2 ≤ l ≤ m + 1`) on `Ω ∩ U` and `‖F‖_{W^{m,2}(Ω)} ≤ D λ`. -/
+/-- *The local $`H^{m+2}` estimate near the boundary of a half-space, uniformly in the
+coefficients.* The case $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` of
+{name}`TauCeti.PDE.exists_value_eq_value_restrictL_and_norm_le_of_mapsTo`: for
+$`\Omega \cap U = H \cap U` and {lean}`V` with compact closure in {lean}`U`, one constant $`C` gives
+$`\|u\|_{W^{m+2,2}(\Omega \cap V)} \le C (D + \|u\|_{H^1(\Omega)})` for every weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = F` vanishing on $`\partial\Omega \cap U`, under the bounds
+$`\Lambda \le M \lambda`, $`K \le M \lambda`, $`\|D^l a^{ij}\| \le M \lambda` ($`2 \le l \le m + 1`)
+on $`\Omega \cap U` and $`\|F\|_{W^{m,2}(\Omega)} \le D \lambda`. -/
 theorem exists_value_eq_value_restrictL_and_norm_le_of_halfSpace [DecidableEq ι] {c₀ : ℝ}
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hΩU : (Omega : Set E) ∩ U = (H : Set E) ∩ U) (hV : IsCompact (closure (V : Set E)))

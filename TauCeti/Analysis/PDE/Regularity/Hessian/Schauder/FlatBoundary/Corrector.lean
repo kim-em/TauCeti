@@ -12,45 +12,51 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Analytic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary corrector for Poisson's equation at a flat boundary
 
-This file builds the corrector used to prove `C^{2,α}` regularity up to the hyperplane `y 0 = 0`
-of `ℝ^{n+1}` for solutions of Poisson's equation with zero Dirichlet data there
-(`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.FlatBoundary.Basic`). Let `g` be bounded and
-`α`-Hölder on the hyperplane, `0 < α < 1`, and let `P[g]` be its Poisson integral in the half-space
-`0 < y 0` (`TauCeti.halfSpacePoissonIntegral`). The corrector is
+This file builds the corrector used to prove $`C^{2,\alpha}` regularity up to the hyperplane
+$`y_0 = 0` of $`\mathbb{R}^{n+1}` for solutions of Poisson's equation with zero Dirichlet data there
+({module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.FlatBoundary.Basic`). Let $`g`
+be bounded and $`\alpha`-Hölder on the hyperplane, $`0 < \alpha < 1`, and let $`P[g]` be its Poisson
+integral in the half-space $`0 < y_0` ({name}`TauCeti.halfSpacePoissonIntegral`). The corrector is
 
-`P = halfSq · P[g]`, `halfSq y = y₀² / 2` (`TauCeti.PDE.FlatBoundary.corrector`).
+$`P = \operatorname{halfSq} \cdot P[g]`, $`\operatorname{halfSq}(y) = y_0^2 / 2`
+({forward}`TauCeti.PDE.FlatBoundary.corrector`).
 
-It vanishes on the hyperplane together with its first derivatives, its Laplacian tends to `g`
-there from the half-space `0 < y 0`, and so does its second derivative to
-`g D²halfSq = g e₀* ⊗ e₀*`. Quantitatively, at height
-`t = y 0 > 0` (`TauCeti.PDE.FlatBoundary.exists_corrector_bounds`),
+It vanishes on the hyperplane together with its first derivatives, its Laplacian tends to $`g`
+there from the half-space $`0 < y_0`, and so does its second derivative to
+$`g\, D^2\operatorname{halfSq} = g\, e_0^* \otimes e_0^*`. Quantitatively, at height
+$`t = y_0 > 0` ({forward}`TauCeti.PDE.FlatBoundary.exists_corrector_bounds`),
 
-`|P y| = O(t²)`, `‖DP y‖ = O(t^(α + 1) + t)`, `‖D²P y - g(y') D²halfSq‖ = O(t^α)`,
-`‖D³P y‖ = O(t^(α - 1))`,
+$`|P y| = O(t^2)`, $`\|DP(y)\| = O(t^{\alpha + 1} + t)`,
+$`\|D^2P(y) - g(y')\, D^2\operatorname{halfSq}\| = O(t^{\alpha})`,
+$`\|D^3P y\| = O(t^{\alpha - 1})`,
 
-`y'` the foot of `y` on the hyperplane. These follow from the derivative estimates
-`‖D^k P[g]‖ = O(t^(α - k))` of the Poisson integral of Hölder data
-(`TauCeti.exists_norm_iteratedFDeriv_halfSpacePoissonIntegral_le`) and the Leibniz rule. Hence the
-second derivative of `P`, extended to the hyperplane by `g D²halfSq`, is `α`-Hölder up to the
-hyperplane on half-balls centred on it (`TauCeti.PDE.FlatBoundary.correctorHessian`,
-`TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`), by the weighted derivative
-criterion `TauCeti.holderOnWith_of_norm_fderiv_le_mul_rpow`.
+$`y'` the foot of $`y` on the hyperplane. These follow from the derivative estimates
+$`\|D^k P[g]\| = O(t^{\alpha - k})` of the Poisson integral of Hölder data
+({name}`TauCeti.exists_norm_iteratedFDeriv_halfSpacePoissonIntegral_le`) and the Leibniz rule. Hence
+the second derivative of $`P`, extended to the hyperplane by $`g\, D^2\operatorname{halfSq}`, is
+$`\alpha`-Hölder up to the hyperplane on half-balls centred on it
+({forward}`TauCeti.PDE.FlatBoundary.correctorHessian`,
+{forward}`TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`), by the weighted
+derivative criterion {name}`TauCeti.holderOnWith_of_norm_fderiv_le_mul_rpow`.
 
 ## Main declarations
 
-* `TauCeti.PDE.FlatBoundary.corrector`: the corrector `halfSq · P[g]`.
-* `TauCeti.PDE.FlatBoundary.exists_corrector_bounds`: its estimates near the hyperplane.
-* `TauCeti.PDE.FlatBoundary.correctorHessian` and
-  `TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`: its second derivative,
+* {forward}`TauCeti.PDE.FlatBoundary.corrector`: the corrector $`\operatorname{halfSq} \cdot P[g]`.
+* {forward}`TauCeti.PDE.FlatBoundary.exists_corrector_bounds`: its estimates near the hyperplane.
+* {forward}`TauCeti.PDE.FlatBoundary.correctorHessian` and
+  {forward}`TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`: its second derivative,
   extended to the hyperplane, is Hölder up to the hyperplane.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.10 (interior derivative estimates for harmonic functions).
 -/
 
@@ -77,10 +83,10 @@ local notation "e₀" => (EuclideanSpace.single (0 : Fin (n + 1)) (1 : ℝ) : E)
 /-- The first coordinate, the height above the hyperplane `x 0 = 0`. -/
 local notation "ℓ₀" => (EuclideanSpace.proj (0 : Fin (n + 1)) : E →L[ℝ] ℝ)
 
-/-! ### The quadratic `a(y) = y₀² / 2` -/
+/-! ### The quadratic $`a(y) = y_0^2 / 2` -/
 
-/-- The quadratic `y ↦ y₀² / 2`, which vanishes to second order on the hyperplane `y 0 = 0` and
-whose second derivative is `e₀* ⊗ e₀*`. -/
+/-- The quadratic $`y \mapsto y_0^2 / 2`, which vanishes to second order on the hyperplane
+{lean}`y 0 = 0` and whose second derivative is $`e_0^* \otimes e_0^*`. -/
 def halfSq (y : E) : ℝ := y 0 ^ 2 / 2
 
 theorem halfSq_apply (y : E) : halfSq y = y 0 ^ 2 / 2 := (rfl)
@@ -120,13 +126,14 @@ theorem contDiff_halfSq : ContDiff ℝ ⊤ (halfSq (n := n)) := by
   rw [this]
   fun_prop
 
-/-- The second derivative of `halfSq` is the constant bilinear form `(m, m') ↦ m₀ m'₀`. -/
+/-- The second derivative of {name}`halfSq` is the constant bilinear form
+$`(m, m') \mapsto m_0 m'_0`. -/
 theorem iteratedFDeriv_two_halfSq_apply (y : E) (m : Fin 2 → E) :
     iteratedFDeriv ℝ 2 halfSq y m = m 0 0 * m 1 0 := by
   rw [iteratedFDeriv_two_apply, fderiv_fderiv_halfSq]
   simp
 
-/-- The second derivative of `halfSq` does not depend on the point. -/
+/-- The second derivative of {name}`halfSq` does not depend on the point. -/
 theorem iteratedFDeriv_two_halfSq_eq_iteratedFDeriv_two_halfSq (y y' : E) :
     iteratedFDeriv ℝ 2 (halfSq (n := n)) y = iteratedFDeriv ℝ 2 halfSq y' := by
   ext m
@@ -161,7 +168,7 @@ private theorem iteratedFDeriv_three_halfSq (y : E) :
     norm_iteratedFDeriv_one, funext fderiv_fderiv_halfSq, fderiv_fun_const]
   simp
 
-/-- The Laplacian of `halfSq` is `1`. -/
+/-- The Laplacian of {name}`halfSq` is $`1`. -/
 @[simp]
 theorem laplacian_halfSq (y : E) : Δ (halfSq (n := n)) y = 1 := by
   have h : halfSq (n := n) = (1 / 2 : ℝ) • fun z : E ↦ ⟪e₀, z⟫ ^ 2 := by
@@ -173,12 +180,13 @@ theorem laplacian_halfSq (y : E) : Δ (halfSq (n := n)) y = 1 := by
   rw [h, laplacian_smul _ hd.contDiffAt, laplacian_inner_sq]
   simp
 
-/-! ### Leibniz bounds for `halfSq * (f - c)` -/
+/-! ### Leibniz bounds for {forward_lean}`halfSq * (f - c)` -/
 
-/-- **Leibniz bounds.** Let `f` be `C³` on an open set containing `y`, at height `t = y 0 > 0`,
-with `|f y - c| ≤ B₀ t^α` and `‖D^j f y‖ ≤ B t^(α - j)` for `j = 1, 2, 3`. Then the derivatives of
-order `1`, `2` and `3` of `halfSq * (f - c)` at `y` are at most multiples of `t^(α + 1)`, `t^α`
-and `t^(α - 1)`. -/
+/-- *Leibniz bounds.* Let {lean}`f` be $`C^3` on an open set containing {lean}`y`, at height
+$`t = y_0 > 0`, with $`|f y - c| \le B_0 t^{\alpha}` and $`\|D^j f y\| \le B t^{\alpha - j}` for
+$`j = 1, 2, 3`. Then the derivatives of order $`1`, $`2` and $`3` of
+{forward_lean}`halfSq * (f - c)` at {lean}`y` are at most multiples of $`t^{\alpha + 1}`,
+$`t^{\alpha}` and $`t^{\alpha - 1}`. -/
 private theorem norm_iteratedFDeriv_halfSq_mul_sub_le {s : Set E} (hs : IsOpen s) {f : E → ℝ}
     (hf : ContDiffOn ℝ 3 f s) {y : E} (hy : y ∈ s) (ht : 0 < y 0) {c α B₀ B : ℝ}
     (h₀ : |f y - c| ≤ B₀ * y 0 ^ α) (hB : ∀ j : ℕ, 1 ≤ j → j ≤ 3 →
@@ -273,9 +281,9 @@ private theorem norm_iteratedFDeriv_halfSq_mul_sub_le {s : Set E} (hs : IsOpen s
           rw [e3, e6]
           ring
 
-/-! ### The corrector `halfSq · P[g]` -/
+/-! ### The corrector $`\operatorname{halfSq} \cdot P[g]` -/
 
-/-- The unit normal `e₀`, as a point of the unit sphere for the Poisson integral. -/
+/-- The unit normal $`e_0`, as a point of the unit sphere for the Poisson integral. -/
 def unitNormal : {w : E // ‖w‖ = 1} := ⟨e₀, by simp⟩
 
 local notation "v₀" => (unitNormal (n := n))
@@ -293,7 +301,7 @@ theorem inner_unitNormal (y : E) : ⟪((v₀ : {w : E // ‖w‖ = 1}) : E), y�
 theorem mem_hyperplane_iff (y : E) : y ∈ V ↔ y 0 = 0 := by
   rw [Submodule.mem_orthogonal_singleton_iff_inner_right, inner_unitNormal]
 
-/-- The orthogonal projection of `y` onto the hyperplane, its foot, is `y - y₀ e₀`. -/
+/-- The orthogonal projection of {lean}`y` onto the hyperplane, its foot, is $`y - y_0 e_0`. -/
 theorem coe_orthogonalProjectionOnto_hyperplane (y : E) :
     (orthogonalProjectionOnto V y : E) = y - y 0 • e₀ :=
   coe_orthogonalProjectionOnto_single_one_apply 0 y
@@ -304,9 +312,9 @@ theorem coe_orthogonalProjectionOnto_hyperplane_of_apply_eq_zero {y : E} (hy : y
   rw [Submodule.coe_orthogonalProjectionOnto_apply]
   exact Submodule.starProjection_eq_self_iff.2 ((mem_hyperplane_iff y).2 hy)
 
-/-- The corrector `halfSq · P[g]`: it vanishes on the hyperplane together with its first
-derivatives, while its second derivative tends to `g e₀* ⊗ e₀*` at the hyperplane from the
-half-space `0 < y 0`. -/
+/-- The corrector $`\operatorname{halfSq} \cdot P[g]`: it vanishes on the hyperplane together with
+its first derivatives, while its second derivative tends to $`g e_0^* \otimes e_0^*` at the
+hyperplane from the half-space {lean}`0 < y 0`. -/
 def corrector (g : V → ℝ) (y : E) : ℝ :=
   halfSq y * halfSpacePoissonIntegral v₀ g y
 
@@ -318,10 +326,12 @@ theorem corrector_apply (g : V → ℝ) (y : E) :
 theorem corrector_eq_zero (g : V → ℝ) {y : E} (hy : y 0 = 0) : corrector g y = 0 := by
   simp [corrector_apply, halfSq_apply, hy]
 
-/-- **Estimates for the corrector.** For bounded `α`-Hölder data `g` there is `C` such that at
-every point `y` at height `t = y 0 > 0` the corrector `P = halfSq · P[g]` is smooth and
-`|P y| ≤ C t²`, `‖DP y‖ ≤ C (t^(α + 1) + t)`, `‖D²P y - g(y') D²halfSq‖ ≤ C t^α` and
-`‖D³P y‖ ≤ C t^(α - 1)`, `y'` the foot of `y`. -/
+/-- *Estimates for the corrector.* For bounded {lean}`α`-Hölder data {lean}`g` there is $`C` such
+that at every point $`y` at height $`t = y_0 > 0` the corrector
+$`P = \operatorname{halfSq} \cdot P[g]` is smooth and $`|P y| \le C t^2`,
+$`\|DP(y)\| \le C (t^{\alpha + 1} + t)`,
+$`\|D^2P(y) - g(y')\, D^2\operatorname{halfSq}\| \le C t^{\alpha}` and
+$`\|D^3P y\| \le C t^{\alpha - 1}`, $`y'` the foot of $`y`. -/
 theorem exists_corrector_bounds {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {g : V → ℝ}
     {Mg : ℝ} {Kg : ℝ≥0} (hgb : ∀ y, |g y| ≤ Mg) (hgH : HolderWith Kg α g) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : E, 0 < y 0 →
@@ -424,7 +434,7 @@ theorem exists_corrector_bounds {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {g
     nlinarith
 
 /-- The second derivative of the corrector above the hyperplane, extended to the hyperplane by
-its boundary value `g(y') D²halfSq`. -/
+its boundary value $`g(y')\, D^2\operatorname{halfSq}`. -/
 def correctorHessian (g : V → ℝ) (y : E) :
     ContinuousMultilinearMap ℝ (fun _ : Fin 2 ↦ E) ℝ :=
   if 0 < y 0 then iteratedFDeriv ℝ 2 (corrector g) y
@@ -439,10 +449,11 @@ theorem correctorHessian_of_apply_eq_zero (g : V → ℝ) {y : E} (hy : y 0 = 0)
     correctorHessian g y = g (orthogonalProjectionOnto V y) • iteratedFDeriv ℝ 2 halfSq y := by
   simp only [correctorHessian, hy, lt_irrefl, ↓reduceIte]
 
-/-- **The extended Hessian of the corrector is Hölder up to the hyperplane.** On every closed
-half-ball centred on the hyperplane, `correctorHessian g` is `α`-Hölder, by the weighted
-derivative criterion: its derivative above the hyperplane is `D³P = O(t^(α - 1))`, it is within
-`O(t^α)` of its value at the foot, and on the hyperplane it is `g D²halfSq`. -/
+/-- *The extended Hessian of the corrector is Hölder up to the hyperplane.* On every closed
+half-ball centred on the hyperplane, {lean}`correctorHessian g` is {lean}`α`-Hölder, by the weighted
+derivative criterion: its derivative above the hyperplane is $`D^3P = O(t^{\alpha - 1})`, it is
+within $`O(t^{\alpha})` of its value at the foot, and on the hyperplane it is
+$`g\, D^2\operatorname{halfSq}`. -/
 theorem exists_holderOnWith_correctorHessian {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {g : V → ℝ} {Mg : ℝ} {Kg : ℝ≥0} (hgb : ∀ y, |g y| ≤ Mg) (hgH : HolderWith Kg α g) {x : E}
     (hx : x 0 = 0) (r : ℝ) :

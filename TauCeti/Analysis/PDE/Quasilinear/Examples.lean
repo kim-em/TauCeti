@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Analysis.PDE.DirichletProblem.Interval
 public import TauCeti.Analysis.PDE.Quasilinear.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An example: the quasilinear coefficient `1 + u² / (1 + u²)` on an interval
+# An example: the quasilinear coefficient $`1 + u^2 / (1 + u^2)` on an interval
 
-The coefficient `A(y) = 1 + y² / (1 + y²)` lies between `1` and `2`. For `f = 1` on `(0, 1)` with
-zero boundary values, the decay bound
-`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq` gives a
-solution with `|ū y| ≤ min y (1 - y) ≤ 1 / 2`
-(`TauCeti.PDE.exists_intervalTraceL_eq_zero_and_forall_setIntegral_one_add_sq_div_and_abs_le_min`),
-and the same bound shows that the frozen-coefficient map sends all of `C([0, 1])` into the closed
-ball of radius `1 / 2` (`TauCeti.PDE.norm_intervalDirichletSolution_one_add_sq_div_le`).
+The coefficient $`A(y) = 1 + y^2 / (1 + y^2)` lies between $`1` and $`2`. For $`f = 1` on $`(0, 1)`
+with zero boundary values, the decay bound
+{name}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq` gives a
+solution with $`|\bar{u}(y)| \le \min(y, 1 - y) \le 1 / 2`
+({forward}`TauCeti.PDE.exists_intervalTraceL_eq_zero_and_forall_setIntegral_one_add_sq_div_and_abs_le_min`),
+and the same bound shows that the frozen-coefficient map sends all of $`C([0, 1])` into the closed
+ball of radius $`1 / 2` ({forward}`TauCeti.PDE.norm_intervalDirichletSolution_one_add_sq_div_le`).
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti.PDE
 
 variable {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The coefficient `1 + y² / (1 + y²)` lies between `1` and `2`. -/
+/-- The coefficient $`1 + y^2 / (1 + y^2)` lies between $`1` and $`2`. -/
 private theorem one_le_one_add_sq_div_and_le_two (y : ℝ) :
     1 ≤ 1 + y ^ 2 / (1 + y ^ 2) ∧ 1 + y ^ 2 / (1 + y ^ 2) ≤ 2 := by
   have h : 0 < 1 + y ^ 2 := by positivity
@@ -39,14 +42,14 @@ private theorem one_le_one_add_sq_div_and_le_two (y : ℝ) :
   have : y ^ 2 / (1 + y ^ 2) ≤ 1 := (div_le_one h).2 (by linarith)
   linarith
 
-/-- The data `f = 1`, `F = 0` on `(0, 1)` give `G t = ∫_0^t 1 + 0 = t`. -/
+/-- The data $`f = 1`, $`F = 0` on $`(0, 1)` give $`G t = \int_0^t 1 + 0 = t`. -/
 private theorem intervalIntegral_one_add_zero :
     (fun t : ℝ => (∫ _ in (0 : ℝ)..t, (1 : ℝ)) + 0) = fun t => t := by
   ext t
   simp
 
-/-- For the data `f = 1`, `F = 0`, the function `G t = ∫_0^t 1 + 0 = t` lies in `[0, 1]` on
-`(0, 1)`. -/
+/-- For the data $`f = 1`, $`F = 0`, the function $`G t = \int_0^t 1 + 0 = t` lies in $`[0, 1]` on
+$`(0, 1)`. -/
 private theorem ae_intervalIntegral_one_add_zero_mem_Icc :
     ∀ᵐ t ∂volume.restrict (Ioo (0 : ℝ) 1),
       0 ≤ (∫ _ in (0 : ℝ)..t, (1 : ℝ)) + 0 ∧ (∫ _ in (0 : ℝ)..t, (1 : ℝ)) + 0 ≤ 0 + 1 := by
@@ -54,11 +57,12 @@ private theorem ae_intervalIntegral_one_add_zero_mem_Icc :
   rw [congrFun intervalIntegral_one_add_zero t]
   exact ⟨ht.1.le, by linarith [ht.2]⟩
 
-/-- **The quasilinear problem `-((1 + u² / (1 + u²)) u')' = 1` on `(0, 1)`.** Its coefficient
-`1 + y² / (1 + y²)` lies between `1` and `2`, so the problem with zero boundary values
-`u(0) = u(1) = 0` has a solution `u ∈ W^{1,p}(0, 1)`. Its continuous representative `ū` satisfies
-`|ū y| ≤ min y (1 - y)`, in particular `|ū| ≤ 1 / 2`; by
-`abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq` the same bound holds
+/-- *The quasilinear problem $`-((1 + u^2 / (1 + u^2)) u')' = 1` on $`(0, 1)`.* Its coefficient
+$`1 + y^2 / (1 + y^2)` lies between $`1` and $`2`, so the problem with zero boundary values
+$`u(0) = u(1) = 0` has a solution $`u \in W^{1,p}(0, 1)`. Its continuous representative
+{forward_lean}`ū` satisfies $`|\bar{u}(y)| \le \min(y, 1 - y)`, in particular
+$`|\bar{u}| \le 1 / 2`; by
+{name}`abs_intervalRepresentativeL_sub_le_min_mul_div_of_forall_setIntegral_eq` the same bound holds
 for every solution. -/
 theorem exists_intervalTraceL_eq_zero_and_forall_setIntegral_one_add_sq_div_and_abs_le_min :
     ∃ u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p,
@@ -88,11 +92,11 @@ theorem exists_intervalTraceL_eq_zero_and_forall_setIntegral_one_add_sq_div_and_
     zero_lt_one one_pos hAm hAc hA hf integrableOn_zero hu htr
     ae_intervalIntegral_one_add_zero_mem_Icc y
 
-/-- **The frozen-coefficient map of the example preserves the ball of radius `1 / 2`.** For every
-`v ∈ C([0, 1])`, the explicit solution of the linear problem `-((1 + v² / (1 + v²)) u')' = 1`,
-`u(0) = u(1) = 0`, has supremum norm at most `1 / 2`. So the frozen-coefficient map
-`v ↦ intervalDirichletSolution` sends `C([0, 1])` into the closed ball of radius `1 / 2`, to which
-Schauder's theorem applies. -/
+/-- *The frozen-coefficient map of the example preserves the ball of radius $`1 / 2`.* For every
+$`v \in C([0, 1])`, the explicit solution of the linear problem $`-((1 + v^2 / (1 + v^2)) u')' = 1`,
+$`u(0) = u(1) = 0`, has supremum norm at most $`1 / 2`. So the frozen-coefficient map $`v \mapsto`
+{name}`intervalDirichletSolution` sends $`C([0, 1])` into the closed ball of radius $`1 / 2`, to
+which Schauder's theorem applies. -/
 theorem norm_intervalDirichletSolution_one_add_sq_div_le (v : C(Icc (0 : ℝ) 1, ℝ))
     (hs : IntegrableOn (intervalDirichletSlope 0 1 0 0 (fun t => t) fun t =>
       1 + v (projIcc 0 1 zero_le_one t) ^ 2 / (1 + v (projIcc 0 1 zero_le_one t) ^ 2))

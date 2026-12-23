@@ -24,108 +24,118 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` estimate near a flat boundary portion for VMO coefficients
+# The $`W^{2,p}` estimate near a flat boundary portion for VMO coefficients
 
-Let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor continuous in general, let
-`H = {x | c₀ < ⟪x, ν⟫}` be a half-space, and let `Ω` be an open set which agrees with `H` inside a
-ball `B_R = B(x₀, R)`, so that inside `B_R` the boundary of `Ω` is the hyperplane `∂H`. Let
-`u ∈ W^{2,p}(Ω)`, `1 < p < ∞`, vanish on this flat boundary portion and be a strong solution of the
-non-divergence-form equation
+Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in
+general, let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be a half-space, and let $`\Omega` be an
+open set which agrees with $`H` inside a ball $`B_R = B(x_0, R)`, so that inside $`B_R` the boundary
+of $`\Omega` is the hyperplane $`\partial H`. Let $`u \in W^{2,p}(\Omega)`, $`1 < p < \infty`,
+vanish on this flat boundary portion and be a strong solution of the non-divergence-form equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω ∩ B_R`.
+$`\sum_{ij} a_{ij} \partial_i\partial_j u = f` almost everywhere on $`\Omega \cap B_R`.
 
-Suppose that `a` is uniformly elliptic with constants `0 < λ ≤ Λ` on `B(x₀, 2 R)` and that its VMO
-modulus at the scale `16 R` is at most `δ`, in the operator norm of `a(x)` acting on Euclidean
-space. This file proves the local estimate up to the flat boundary portion
+Suppose that $`a` is uniformly elliptic with constants $`0 < \lambda \le \Lambda` on $`B(x_0, 2 R)`
+and that its VMO modulus at the scale $`16 R` is at most $`\delta`, in the operator norm of $`a(x)`
+acting on Euclidean space. This file proves the local estimate up to the flat boundary portion
 
-`‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤ C (‖f‖_{Lᵖ(Ω ∩ B_R)} + R⁻¹ ‖∇u‖_{Lᵖ(Ω ∩ B_R)} + R⁻² ‖u‖_{Lᵖ(Ω ∩ B_R)})`,
+$`\|D^2u\|_{L^p(\Omega \cap B_{R/2})} \le C (\|f\|_{L^p(\Omega \cap B_R)} + R^{-1} \|\nabla u\|_{L^p(\Omega \cap B_R)} + R^{-2} \|u\|_{L^p(\Omega \cap B_R)})`,
 
-with `C` and the threshold `δ` depending only on `n`, `p`, `λ` and `Λ`
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`). For coefficients
-of vanishing mean oscillation the threshold is reached below a radius `r₀`, and the estimate holds
-on every such ball of radius `R ≤ r₀`
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO`).
+with $`C` and the threshold $`\delta` depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`). For
+coefficients of vanishing mean oscillation the threshold is reached below a radius $`r_0`, and the
+estimate holds on every such ball of radius $`R \le r_0`
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO`).
 
 It is the boundary counterpart of the interior estimate
-`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le`. Together they are the
-local ingredients for a global `W^{2,p}` estimate for the Dirichlet problem with coefficients of
-vanishing mean oscillation on a domain whose boundary is flattened in charts, where the gradient
+{name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le`. Together they are
+the local ingredients for a global $`W^{2,p}` estimate for the Dirichlet problem with coefficients
+of vanishing mean oscillation on a domain whose boundary is flattened in charts, where the gradient
 term would be absorbed by an interpolation inequality; this is why it is kept on the right here.
 
-With bounded lower-order terms, `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f`, and for a coefficient field `A`
-of vanishing mean oscillation, elliptic on an open set `U` in which `Ω` agrees with the half-space,
-the same holds on every compact `K ⊆ U` in the form
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`): the lower-order terms
-move to the right-hand side, and finitely many balls of a radius below `r₀` cover `K`. This is the
-form in which the estimate is transported along a chart flattening a curved boundary. On a ball
-`B(x, ρ) ⊆ Ω`, which lies inside a half-space and meets no boundary of `Ω`, it gives the interior
-estimate `‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})` on every compact
-`K ⊆ B(x, ρ)`, for every `u ∈ W^{2,p}(Ω)` solving the equation
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_ball_subset`). Both constants depend
-on `A` only through `λ`, `Λ` and a radius `r₀` at which its VMO modulus is below a threshold `δ`
-that depends only on `n`, `p`, `λ` and `Λ`
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`,
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`), as the
+With bounded lower-order terms,
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f`, and for a coefficient
+field $`A` of vanishing mean oscillation, elliptic on an open set $`U` in which $`\Omega` agrees
+with the half-space, the same holds on every compact $`K \subseteq U` in the form
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`): the lower-order
+terms move to the right-hand side, and finitely many balls of a radius below $`r_0` cover $`K`. This
+is the form in which the estimate is transported along a chart flattening a curved boundary. On a
+ball $`B(x, \rho) \subseteq \Omega`, which lies inside a half-space and meets no boundary of
+$`\Omega`, it gives the interior estimate
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`
+on every compact $`K \subseteq B(x, \rho)`, for every $`u \in W^{2,p}(\Omega)` solving the equation
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_ball_subset`). Both constants
+depend on $`A` only through $`\lambda`, $`\Lambda` and a radius $`r_0` at which its VMO modulus is
+below a threshold $`\delta` that depends only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`,
+{forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`), as the
 Calderón–Zygmund theory for VMO coefficients requires of its estimates.
 
-Both estimates also hold with `δ` and `C` depending on the ellipticity constants only through a
-bound `ratio` for `Λ / λ`, uniformly over `λ > 0`, when `A` is elliptic with constant `λ` and
-bounded by `ratio * λ`, `η_A(r₀) ≤ λ δ`, `‖b‖ ≤ β λ`, `|c| ≤ γ λ`, and `‖f‖` is replaced by
-`‖f‖ / λ` (`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq_of_le_mul`,
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset_of_le_mul`). The
-equation is invariant under dividing `A`, `b`, `c` and `f` by `λ`
-(`TauCeti.PDE.inv_smul_coefficients_of_le_mul`), which divides the ellipticity constants
-(`TauCeti.PDE.inv_smul_principal_of_le_mul`, `TauCeti.PDE.smul_mem_ellipticCLMSet`) and the VMO
-modulus (`TauCeti.vmoModulus_inv_smul_le`) by `λ` and reduces them to the estimates at the
-constants `(1, ratio)`.
+Both estimates also hold with $`\delta` and $`C` depending on the ellipticity constants only through
+a bound $`\mathrm{ratio}` for $`\Lambda / \lambda`, uniformly over $`\lambda > 0`, when $`A` is
+elliptic with constant $`\lambda` and bounded by $`\mathrm{ratio} \cdot \lambda`,
+$`\eta_A(r_0) \le \lambda \delta`, $`\|b\| \le \beta \lambda`, $`|c| \le \gamma \lambda`, and
+$`\|f\|` is replaced by $`\|f\| / \lambda`
+({forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq_of_le_mul`,
+{forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset_of_le_mul`).
+The equation is invariant under dividing $`A`, $`b`, $`c` and $`f` by $`\lambda`
+({forward}`TauCeti.PDE.inv_smul_coefficients_of_le_mul`), which divides the ellipticity constants
+({name}`TauCeti.PDE.inv_smul_principal_of_le_mul`, {name}`TauCeti.PDE.smul_mem_ellipticCLMSet`) and
+the VMO modulus ({name}`TauCeti.vmoModulus_inv_smul_le`) by $`\lambda` and reduces them to the
+estimates at the constants $`(1, \mathrm{ratio})`.
 
-On the whole half-space the ball estimates combine into a global one: every `u ∈ W^{2,p}(H)` whose
-first-order part lies in `W^{1,p}_0(H)` and which solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(H)` almost
-everywhere on `H` satisfies
+On the whole half-space the ball estimates combine into a global one: every $`u \in W^{2,p}(H)`
+whose first-order part lies in $`W^{1,p}_0(H)` and which solves
+$`\sum_{ij} a_{ij} \partial_i\partial_j u = f \in L^p(H)` almost everywhere on $`H` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} + r₀⁻² ‖u‖_{Lᵖ(H)})`,
+$`\|D^2u\|_{L^p(H)} \le C (\|f\|_{L^p(H)} + r_0^{-2} \|u\|_{L^p(H)})`,
 
-with `C` depending only on `n`, `p`, `λ` and `Λ`, and `r₀` any radius at which the VMO modulus
-satisfies `η_a(16 r₀) ≤ δ`
-(`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt`); for coefficients of
-vanishing mean oscillation such a radius exists
-(`TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt`). The ball estimates are
-summed over all centres (`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`), and the
+with $`C` depending only on $`n`, $`p`, $`\lambda` and $`\Lambda`, and $`r_0` any radius at which
+the VMO modulus satisfies $`\eta_a(16 r_0) \le \delta`
+({forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt`); for
+coefficients of vanishing mean oscillation such a radius exists
+({forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt`). The ball estimates
+are summed over all centres ({name}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`), and the
 gradient term is absorbed by the interpolation inequality on a half-space
-(`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_inner_lt`). This is the half-space
+({name}`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_inner_lt`). This is the half-space
 counterpart of the whole-space estimate
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`, the form to which
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`, the form to which
 Agmon's device of an extra variable applies in the whole-space estimate with a zero-order shift,
-`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`.
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift")}`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO`.
 
 ## The argument
 
-* **Extension of the coefficients.** As in the interior, the coefficients are replaced by a
-  uniformly elliptic field which agrees with `a` on `B_R` and has small mean oscillation on every
-  ball (`TauCeti.PDE.exists_eqOn_ball_and_forall_setAverage_matrixBilinearForm_sub_le`). On a ball
-  centred in the closed half-space, `H` carries at least half of the ball's measure, so the mean
+* *Extension of the coefficients.* As in the interior, the coefficients are replaced by a uniformly
+  elliptic field which agrees with $`a` on $`B_R` and has small mean oscillation on every ball
+  ({name}`TauCeti.PDE.exists_eqOn_ball_and_forall_setAverage_matrixBilinearForm_sub_le`). On a ball
+  centred in the closed half-space, $`H` carries at least half of the ball's measure, so the mean
   deviation on the half-ball is at most twice that on the ball.
-* **Localization.** For a cutoff `ζ` between `B_{R/2}` and `B_{3R/4}`, the product `ζ u` has zero
-  boundary values on `Ω` and vanishes off a compact subset of `B_R`, so its extension by zero lies
-  in `W^{2,p}(H)` with first-order part in `W^{1,p}_0(H)`. Its Hessian is `ζ D²u + T` with the
-  Leibniz remainder `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`, and it solves the equation on `H` with the
-  extended coefficients and right side the extension by zero of `ζ f + ∑ᵢⱼ aᵢⱼ Tᵢⱼ`.
-* **The half-space estimate.** The `W^{2,p}` estimate up to a flat boundary for coefficients of
-  small mean oscillation (`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`)
-  bounds `D²(ζ u)` by that right side, and `ζ D²u = D²(ζ u) - T`. It holds for every
-  `1 < p < ∞`, and is applied with `s = p` to the extension of `ζ u` in `W^{2,p}(H)`.
+* *Localization.* For a cutoff $`\zeta` between $`B_{R/2}` and $`B_{3R/4}`, the product $`\zeta u`
+  has zero boundary values on $`\Omega` and vanishes off a compact subset of $`B_R`, so its
+  extension by zero lies in $`W^{2,p}(H)` with first-order part in $`W^{1,p}_0(H)`. Its Hessian is
+  $`\zeta D^2u + T` with the Leibniz remainder
+  $`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`, and it solves the
+  equation on $`H` with the extended coefficients and right side the extension by zero of
+  $`\zeta f + \sum_{ij} a_{ij} T_{ij}`.
+* *The half-space estimate.* The $`W^{2,p}` estimate up to a flat boundary for coefficients of small
+  mean oscillation ({name}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_setAverage_inter_le`)
+  bounds $`D^2(\zeta u)` by that right side, and $`\zeta D^2u = D^2(\zeta u) - T`. It holds for
+  every $`1 < p < \infty`, and is applied with $`s = p` to the extension of $`\zeta u` in
+  $`W^{2,p}(H)`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. **336** (1993),
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* F. Chiarenza, M. Frasca, P. Longo, *$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
   841–853.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.12 and the proof of Theorem 9.13 (the localization near a flat boundary portion).
 -/
 
@@ -144,11 +154,11 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Mean deviations on half-balls.** If the coefficient field `a`, uniformly elliptic everywhere,
-deviates in mean by at most `δ` from a uniformly elliptic constant matrix on every ball, then on
-every ball centred in the closed half-space `{c₀ ≤ ⟪x, ν⟫}` it deviates in mean by at most `2 δ`
-from one on the part of the ball in `H = {c₀ < ⟪x, ν⟫}`, which carries at least half the ball's
-measure. -/
+/-- *Mean deviations on half-balls.* If the coefficient field {lean}`a`, uniformly elliptic
+everywhere, deviates in mean by at most {lean}`δ` from a uniformly elliptic constant matrix on every
+ball, then on every ball centred in the closed half-space $`\{c_0 \le \langle x, \nu\rangle\}` it
+deviates in mean by at most $`2 \delta` from one on the part of the ball in
+$`H = \{c_0 < \langle x, \nu\rangle\}`, which carries at least half the ball's measure. -/
 private theorem forall_exists_setAverage_inter_le {lam Lam δ : ℝ}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (ham : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam)
@@ -180,12 +190,14 @@ private theorem forall_exists_setAverage_inter_le {lam Lam δ : ℝ}
           (ae_of_all _ fun _ => ContinuousLinearMap.opNorm_nonneg _) hint
     _ ≤ 2 * δ := by gcongr
 
-/-- **The half-space estimate near a flat boundary portion.** Let `1 < p < ∞`, let `a` be
-uniformly elliptic everywhere with small mean oscillation on every ball, and let `Ω ∩ B = H ∩ B`
-for a ball `B = B(x₀, R)` and the half-space `H`. Every `w ∈ W^{2,p}(Ω)`, with first-order part in
-`W^{1,p}_0(Ω)`, which vanishes off a compact subset of `B` and solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = F` on
-`Ω ∩ B` satisfies `‖D²w‖_{Lᵖ(Ω ∩ B)} ≤ C ‖F‖_{Lᵖ(Ω ∩ B)}`: extended by zero, `w` is a function on
-`H` to which the half-space estimate for coefficients of small mean oscillation applies. -/
+/-- *The half-space estimate near a flat boundary portion.* Let $`1 < p < \infty`, let $`a` be
+uniformly elliptic everywhere with small mean oscillation on every ball, and let
+$`\Omega \cap B = H \cap B` for a ball $`B = B(x_0, R)` and the half-space $`H`. Every
+$`w \in W^{2,p}(\Omega)`, with first-order part in $`W^{1,p}_0(\Omega)`, which vanishes off a
+compact subset of $`B` and solves $`\sum_{ij} a_{ij} \partial_i\partial_j w = F` on $`\Omega \cap B`
+satisfies $`\|D^2w\|_{L^p(\Omega \cap B)} \le C \|F\|_{L^p(\Omega \cap B)}`: extended by zero, $`w`
+is a function on $`H` to which the half-space estimate for coefficients of small mean oscillation
+applies. -/
 private theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_setAverage_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -256,12 +268,14 @@ private theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_setAverage_le {p
   rw [← toReal_eLpNorm, ← toReal_eLpNorm, ← ENNReal.coe_toReal, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top hF.eLpNorm_ne_top) hkey
 
-/-- **The localized estimate near a flat boundary portion.** Let `1 < p < ∞`, let `a` be uniformly
-elliptic everywhere with small mean oscillation on every ball, let `Ω ∩ B = H ∩ B` for a ball
-`B = B(x₀, R)` and the half-space `H`, and let `ζ` be smooth with compact support in `B`,
-`‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`. Every `u ∈ W^{2,p}(Ω)` with `ζ u ∈ W^{1,p}_0(Ω)` which solves
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` on `Ω ∩ B` satisfies, in `Lᵖ(Ω ∩ B)`,
-`‖ζ D²u‖ ≤ C ‖ζ f‖ + (C (n + 1)² Λ + 1) (2 M₁ ‖∇u‖ + M₂ ‖u‖)`. -/
+/-- *The localized estimate near a flat boundary portion.* Let $`1 < p < \infty`, let $`a` be
+uniformly elliptic everywhere with small mean oscillation on every ball, let
+$`\Omega \cap B = H \cap B` for a ball $`B = B(x_0, R)` and the half-space $`H`, and let $`\zeta` be
+smooth with compact support in $`B`, $`\|\nabla\zeta\| \le M_1` and $`\|D^2\zeta\| \le M_2`. Every
+$`u \in W^{2,p}(\Omega)` with $`\zeta u \in W^{1,p}_0(\Omega)` which solves
+$`\sum_{ij} a_{ij} \partial_i\partial_j u = f` on $`\Omega \cap B` satisfies, in
+$`L^p(\Omega \cap B)`,
+$`\|\zeta D^2u\| \le C \|\zeta f\| + (C (n + 1)^2 \Lambda + 1) (2 M_1 \|\nabla u\| + M_2 \|u\|)`. -/
 private theorem exists_lpNorm_smul_iteratedGradient_inter_ball_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -341,8 +355,8 @@ private theorem exists_lpNorm_smul_iteratedGradient_inter_ball_le {p : ℝ≥0�
         exact hTle
 
 /-- The bookkeeping of constants in
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`, for a cutoff between
-`B_{R/2}` and `B_{3R/4}`. -/
+{forward}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`, for a cutoff
+between $`B_{R/2}` and $`B_{3R/4}`. -/
 private theorem le_mul_add_add_of_le_mul_add {C K c R L X X' Y Z : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)
     (hc : 0 ≤ c) (hR : 0 < R) (hX : X' ≤ X) (hX' : 0 ≤ X') (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
     (h : L ≤ C * X' + K * (2 * (c / (3 * R / 4 - R / 2)) * Y + c / (3 * R / 4 - R / 2) ^ 2 * Z)) :
@@ -357,8 +371,8 @@ private theorem le_mul_add_add_of_le_mul_add {C K c R L X X' Y Z : ℝ} (hC : 0 
   nlinarith [mul_le_mul_of_nonneg_left hX hC, mul_nonneg (mul_nonneg hc hK) (hX'.trans hX),
     mul_nonneg (mul_nonneg hc hK) hY', mul_nonneg hC hY', mul_nonneg hC hZ']
 
-/-- A cutoff equal to `1` on `B(x₀, R/2)` dominates the indicator of `Ω ∩ B(x₀, R/2)` in the
-`Lᵖ(Ω ∩ B(x₀, R))` norm of `ζ D²u`. -/
+/-- A cutoff equal to $`1` on $`B(x_0, R/2)` dominates the indicator of $`\Omega \cap B(x_0, R/2)`
+in the $`L^p(\Omega \cap B(x_0, R))` norm of $`\zeta D^2u`. -/
 private theorem lpNorm_iteratedGradient_inter_ball_half_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Omega : Opens E} {x₀ : E} {R : ℝ} (hR : 0 < R) {ζ : E → ℝ} (hζ : Continuous ζ)
     (hζc : HasCompactSupport ζ) (hζ1 : EqOn ζ 1 (closedBall x₀ (R / 2)))
@@ -375,26 +389,29 @@ private theorem lpNorm_iteratedGradient_inter_ball_half_le {p : ℝ≥0∞} [Fac
     ((hζ.memLp_top_of_hasCompactSupport hζc _).smul
       ((Lp.memLp _).mono_measure (Measure.restrict_mono inter_subset_left le_rfl)))
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
-oscillation.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending
-only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient matrix on
-`ℝ^{n+1}`, neither symmetric nor continuous in general, whose operators `a(x)` are locally
-integrable, uniformly elliptic with the constants `λ, Λ` on `B(x₀, 2 R)`, and of VMO modulus
-`η_a(16 R) ≤ δ`: on every ball of radius at most `16 R`, `a` deviates in mean from its average by
-at most `δ` in operator norm. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `Ω` be open with
-`Ω ∩ B_R = H ∩ B_R`, where `B_R = B(x₀, R)`: inside `B_R`, the boundary of `Ω` is the hyperplane
-`∂H`. Let `u ∈ W^{2,p}(Ω)` vanish on this flat boundary portion, in the sense that
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` with compact support in `B_R`, and solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω ∩ B_R`. Then
+/-- *The $`W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
+oscillation.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous
+in general, whose operators $`a(x)` are locally integrable, uniformly elliptic with the constants
+$`\lambda, \Lambda` on $`B(x_0, 2 R)`, and of VMO modulus $`\eta_a(16 R) \le \delta`: on every ball
+of radius at most $`16 R`, $`a` deviates in mean from its average by at most $`\delta` in operator
+norm. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let $`\Omega` be open
+with $`\Omega \cap B_R = H \cap B_R`, where $`B_R = B(x_0, R)`: inside $`B_R`, the boundary of
+$`\Omega` is the hyperplane $`\partial H`. Let $`u \in W^{2,p}(\Omega)` vanish on this flat boundary
+portion, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` with compact
+support in $`B_R`, and solve $`\sum_{ij} a_{ij} \partial_i\partial_j u = f` almost everywhere on
+$`\Omega \cap B_R`. Then
 
-`‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤ C (‖f‖_{Lᵖ(Ω ∩ B_R)} + R⁻¹ ‖∇u‖_{Lᵖ(Ω ∩ B_R)} + R⁻² ‖u‖_{Lᵖ(Ω ∩ B_R)})`,
+$`\|D^2u\|_{L^p(\Omega \cap B_{R/2})} \le C (\|f\|_{L^p(\Omega \cap B_R)} + R^{-1} \|\nabla u\|_{L^p(\Omega \cap B_R)} + R^{-2} \|u\|_{L^p(\Omega \cap B_R)})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` and `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. The centre `x₀` need not lie on
-`∂H`, and `f` is not assumed to be in `Lᵖ`: the equation and the bound on `a` force it. This is the
-boundary counterpart of the interior estimate
-`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le`, with the gradient term
-kept on the right. -/
+where $`D^2u` is the weak Hessian, {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and
+$`u`, and $`\nabla u` the weak gradient {name}`TauCeti.Wkp.iteratedGradient` applied to $`0`
+and to {name}`TauCeti.Wkp.lowerOrder` of $`1` and $`u`. The centre $`x_0` need not lie on
+$`\partial H`, and $`f` is not assumed to be in $`L^p`: the equation and the bound on $`a` force
+it. This is the boundary counterpart of the
+interior estimate {name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le`,
+with the gradient term kept on the right. -/
 theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -471,20 +488,22 @@ theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le {p : ℝ�
     (le_mul_add_add_of_le_mul_add C.val_nonneg hK hc0 hR hζf lpNorm_nonneg lpNorm_nonneg
       lpNorm_nonneg key)
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
-oscillation, below a radius `r₀`.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There is a constant `C`,
-depending only on `n`, `p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient
-matrix on `ℝ^{n+1}`, uniformly elliptic with the constants `λ, Λ`, whose operators `a(x)` have
-vanishing mean oscillation. Then there is a radius `r₀ > 0` such that for every ball
-`B_R = B(x₀, R)` with `R ≤ r₀` and every open `Ω` with `Ω ∩ B_R = H ∩ B_R` for a half-space
-`H = {x | c₀ < ⟪x, ν⟫}`, every `u ∈ W^{2,p}(Ω)` vanishing on the flat boundary portion, in the
-sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` with compact support in `B_R`, with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω ∩ B_R` satisfies
+/-- *The $`W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
+oscillation, below a radius $`r_0`.* Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There is
+a constant $`C`, depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the
+following property. Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with
+the constants $`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean oscillation. Then
+there is a radius $`r_0 > 0` such that for every ball $`B_R = B(x_0, R)` with $`R \le r_0` and every
+open $`\Omega` with $`\Omega \cap B_R = H \cap B_R` for a half-space
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}`, every $`u \in W^{2,p}(\Omega)` vanishing on the flat
+boundary portion, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` with
+compact support in $`B_R`, with $`\sum_{ij} a_{ij} \partial_i\partial_j u = f` almost everywhere on
+$`\Omega \cap B_R` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤ C (‖f‖_{Lᵖ(Ω ∩ B_R)} + R⁻¹ ‖∇u‖_{Lᵖ(Ω ∩ B_R)} + R⁻² ‖u‖_{Lᵖ(Ω ∩ B_R)})`.
+$`\|D^2u\|_{L^p(\Omega \cap B_{R/2})} \le C (\|f\|_{L^p(\Omega \cap B_R)} + R^{-1} \|\nabla u\|_{L^p(\Omega \cap B_R)} + R^{-2} \|u\|_{L^p(\Omega \cap B_R)})`.
 
-For the explicit dependence of the admissible radii on the VMO modulus of `a`, see
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`. -/
+For the explicit dependence of the admissible radii on the VMO modulus of $`a`, see
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le`. -/
 theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -527,7 +546,7 @@ theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO {p : ℝ≥0∞} 
 /-! ### Lower-order terms and compact sets -/
 
 /-- The arithmetic of the ball estimate: a bound by
-`C₀ (F + β G + γ V + R⁻¹ G + R⁻² V)` is a bound by a multiple of `F + G + V`. -/
+$`C_0 (F + \beta G + \gamma V + R^{-1} G + R^{-2} V)` is a bound by a multiple of $`F + G + V`. -/
 private theorem le_mul_add_add_of_le_mul_add_add {X C₀ F G V g G' V' β γ s t : ℝ} (hC₀ : 0 ≤ C₀)
     (hβ : 0 ≤ β) (hγ : 0 ≤ γ) (hs : 0 ≤ s) (ht : 0 ≤ t) (hF : 0 ≤ F) (hG : 0 ≤ G) (hV : 0 ≤ V)
     (hX : X ≤ C₀ * (g + s * G' + t * V')) (hg : g ≤ F + β * G + γ * V) (hG' : G' ≤ G)
@@ -542,13 +561,15 @@ private theorem le_mul_add_add_of_le_mul_add_add {X C₀ F G V g G' V' β γ s t
     _ ≤ C₀ * ((1 + β + γ + s + t) * (F + G + V)) := mul_le_mul_of_nonneg_left h₁ hC₀
     _ = _ := by ring
 
-/-- **The estimate on one ball.** Let `0 < λ ≤ Λ`. There are constants `C₀` and `δ > 0` with the
-following property. Let `A` be locally integrable, elliptic with constant `λ` and bounded by `Λ` on
-`B(x, 2 R)`, `R > 0`, with VMO modulus `η_A(16 R) ≤ δ`, let `Ω ∩ B(x, R) = H ∩ B(x, R)` for a
-half-space `H`, and let `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then every
-`u ∈ W^{2,p}(Ω)` vanishing on the flat boundary portion and solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` has
-`‖D²u‖_{Lᵖ(Ω ∩ B(x, R/2))} ≤ C₀ (1 + β + γ + R⁻¹ + R⁻²) (‖f‖ + ‖∇u‖ + ‖u‖)`. -/
+/-- *The estimate on one ball.* Let $`0 < \lambda \le \Lambda`. There are constants $`C_0` and
+$`\delta > 0` with the following property. Let $`A` be locally integrable, elliptic with constant
+$`\lambda` and bounded by $`\Lambda` on $`B(x, 2 R)`, $`R > 0`, with VMO modulus
+$`\eta_A(16 R) \le \delta`, let $`\Omega \cap B(x, R) = H \cap B(x, R)` for a half-space $`H`, and
+let $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega)` vanishing on the flat boundary portion and solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` has
+$`\|D^2u\|_{L^p(\Omega \cap B(x, R/2))} \le C_0 (1 + \beta + \gamma + R^{-1} + R^{-2}) (\|f\| + \|\nabla u\| + \|u\|)`.
+-/
 private theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_lowerOrder {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {lam Lam : ℝ} (hlam : 0 < lam)
     (hle : lam ≤ Lam) :
@@ -608,21 +629,27 @@ private theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_lowerOrder {p : 
     ((lpNorm_mono_measure (Lp.memLp G) hsub).trans (Lp.norm_eq_lpNorm_of_ae_eq .rfl).ge)
     ((lpNorm_mono_measure (Lp.memLp V) hsub).trans (Lp.norm_eq_lpNorm_of_ae_eq .rfl).ge)
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion, uniformly in the VMO modulus.** Let
-`1 < p < ∞` and `0 < λ`. There is a threshold `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`,
-with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a half-space of
-`ℝ^{n+1}`, let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, let `K ⊆ U` be compact, and fix a radius
-`r₀ > 0` and bounds `β`, `γ`. Then there is a constant `C`, depending only on these data, such that
-for every locally integrable field `A` of endomorphisms of `ℝ^{n+1}` which is elliptic with
-constant `λ` and bounded by `Λ` at every point of `U`, in the sense of
-`TauCeti.PDE.ellipticCLMSet`, and whose VMO modulus satisfies `η_A(r₀) ≤ δ`, and for all `b` and
-`c` measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`, every `u ∈ W^{2,p}(Ω)` with
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` and solving
+/-- *The $`W^{2,p}` estimate near a flat boundary portion, uniformly in the VMO modulus.* Let
+$`1 < p < \infty` and $`0 < \lambda`. There is a threshold $`\delta > 0`, depending only on
+{lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0` be a half-space of
+$`\mathbb{R}^{n+1}`, let $`\Omega` and $`U` be open with $`\Omega \cap U = H \cap U`, let
+$`K \subseteq U` be compact, and fix a radius $`r_0 > 0` and bounds $`\beta`, $`\gamma`. Then there
+is a constant $`C`, depending only on these data, such that for every locally integrable field $`A`
+of endomorphisms of $`\mathbb{R}^{n+1}` which is elliptic with constant $`\lambda` and bounded by
+$`\Lambda` at every point of $`U`, in the sense of {name}`TauCeti.PDE.ellipticCLMSet`, and whose VMO
+modulus satisfies $`\eta_A(r_0) \le \delta`, and for all $`b` and $`c` measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`, every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`U` and solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The constant does
-not depend on `A` beyond `λ`, `Λ` and the radius `r₀` at which its modulus is below `δ`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The constant does not depend on $`A` beyond $`\lambda`, $`\Lambda` and the radius $`r_0` at which
+its modulus is below $`\delta`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {H Omega U : Opens E} {ν : E} {c₀ : ℝ}, ν ≠ 0 →
@@ -691,23 +718,29 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq {p : ℝ�
         rw [Finset.sum_const, nsmul_eq_mul]
         ring
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion for VMO coefficients, with lower-order
-terms.** Let `1 < p < ∞`, let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a half-space of `ℝ^{n+1}`,
-let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, so that inside `U` the boundary of `Ω` is the
-hyperplane `∂H`, and let `K ⊆ U` be compact. Let `A` be a field of endomorphisms of `ℝ^{n+1}` of
-vanishing mean oscillation which is elliptic with constant `λ > 0` and bounded by `Λ` at every point
-of `U`, in the sense of `TauCeti.PDE.ellipticCLMSet`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then there is a constant `C` such that every
-`u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` (zero
-boundary values on `∂Ω ∩ U`) and solving
+/-- *The $`W^{2,p}` estimate near a flat boundary portion for VMO coefficients, with lower-order
+terms.* Let $`1 < p < \infty`, let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`
+be a half-space of $`\mathbb{R}^{n+1}`, let $`\Omega` and {lean}`U` be open with
+$`\Omega \cap U = H \cap U`, so that inside {lean}`U` the boundary of $`\Omega` is the hyperplane
+$`\partial H`, and let $`K \subseteq U` be compact. Let {lean}`A` be a field of endomorphisms of
+$`\mathbb{R}^{n+1}` of vanishing mean oscillation which is elliptic with constant $`\lambda > 0` and
+bounded by $`\Lambda` at every point of {lean}`U`, in the sense of
+{name}`TauCeti.PDE.ellipticCLMSet`, and let {lean}`b` and {lean}`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then there is a constant
+$`C` such that every $`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth
+$`\psi` compactly supported in {lean}`U` (zero boundary values on $`\partial\Omega \cap U`) and
+solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The set `K` may meet
-the boundary hyperplane, and nothing is assumed about `∂Ω` outside `U`. This is the VMO counterpart
-of `TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`; for a
-constant depending on `A` only through `λ`, `Λ` and its VMO modulus, see
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The set {lean}`K` may meet the boundary hyperplane, and nothing is assumed about $`\partial\Omega`
+outside {lean}`U`. This is the VMO counterpart of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.ContinuousCoefficient")}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`;
+for a constant depending on {lean}`A` only through $`\lambda`, $`\Lambda` and its VMO modulus, see
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {A : E → E →L[ℝ] E} (hA : MemVMO A volume) {lam Lam : ℝ}
     (hlam : 0 < lam) {H Omega U : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
@@ -733,17 +766,21 @@ theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq {p : ℝ≥0∞}
   obtain ⟨C, hC⟩ := hunif hν hH hΩU hK hKU hr₀ β γ
   exact ⟨C, hC hA.memBMO.locallyIntegrable hell hη hb hbβ hc hcγ⟩
 
-/-- **The interior Calderón–Zygmund estimate with lower-order terms, uniformly in the VMO
-modulus.** Let `1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open, let the ball `B(x, ρ)` lie in `Ω`, let
-`K ⊆ B(x, ρ)` be compact, and let `λ > 0`, `Λ`, `β` and `κ` be constants. There is a threshold
-`δ > 0` such that for every radius `r₀ > 0` there is a constant `C` with the following property.
-Let `A` be a locally integrable field of endomorphisms of `ℝ^{n+1}`, bounded by `Λ` and elliptic
-with constant `λ` at every point of `B(x, ρ)`, with VMO modulus `η_A(r₀) ≤ δ`, and let `b` and `c`
-be measurable with `‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)`
-solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
-`‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. This is the uniform estimate near a
-flat boundary portion (`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`)
-on a ball inside `Ω` and inside a half-space, which meets no boundary of `Ω`. -/
+/-- *The interior Calderón–Zygmund estimate with lower-order terms, uniformly in the VMO modulus.*
+Let $`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, let the ball $`B(x, \rho)`
+lie in $`\Omega`, let $`K \subseteq B(x, \rho)` be compact, and let $`\lambda > 0`, {lean}`Λ`,
+{lean}`β` and {lean}`κ` be constants. There is a threshold $`\delta > 0` such that for every radius
+$`r_0 > 0` there is a constant $`C` with the following property. Let $`A` be a locally integrable
+field of endomorphisms of $`\mathbb{R}^{n+1}`, bounded by {lean}`Λ` and elliptic with constant
+$`\lambda` at every point of $`B(x, \rho)`, with VMO modulus $`\eta_A(r_0) \le \delta`, and let $`b`
+and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \kappa` almost everywhere on $`\Omega`.
+Then every $`u \in W^{2,p}(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+This is the uniform estimate near a flat boundary portion
+({name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`) on a ball
+inside $`\Omega` and inside a half-space, which meets no boundary of $`\Omega`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} {x : E} {ρ : ℝ}
     (hρΩ : ball x ρ ⊆ (Omega : Set E)) {K : Set E} (hK : IsCompact K) (hKρ : K ⊆ ball x ρ)
@@ -796,16 +833,19 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset {p : �
   simpa only [inter_eq_right.2 (hKρ.trans hρΩ)] using
     hC hli hellB hη hb hbβ hc hcκ u f hu heq
 
-/-- **The interior Calderón–Zygmund estimate with lower-order terms, for VMO coefficients.** Let
-`1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open and let the ball `B(x, ρ)` lie in `Ω`. Let `A` be a field
-of endomorphisms of `ℝ^{n+1}` of vanishing mean oscillation, bounded by `Λ` and elliptic with
-constant `λ > 0` at every point of `B(x, ρ)`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `|c| ≤ κ` almost everywhere on `Ω`. Then for every compact `K ⊆ B(x, ρ)` there is a
-constant `C` such that every `u ∈ W^{2,p}(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)`
-almost everywhere on `Ω` satisfies `‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+/-- *The interior Calderón–Zygmund estimate with lower-order terms, for VMO coefficients.* Let
+$`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let the ball $`B(x, \rho)`
+lie in $`\Omega`. Let {lean}`A` be a field of endomorphisms of $`\mathbb{R}^{n+1}` of vanishing mean
+oscillation, bounded by {lean}`Λ` and elliptic with constant $`\lambda > 0` at every point of
+$`B(x, \rho)`, and let {lean}`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \kappa` almost everywhere on $`\Omega`. Then for every compact $`K \subseteq B(x, \rho)`
+there is a constant $`C` such that every $`u \in W^{2,p}(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 This is the estimate near a flat boundary portion
-(`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`) on a ball inside `Ω` and
-inside a half-space, which meets no boundary of `Ω`. -/
+({name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_memVMO_of_inter_eq`) on a ball inside
+$`\Omega` and inside a half-space, which meets no boundary of $`\Omega`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_ball_subset {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E} {x : E} {ρ : ℝ}
     (hρΩ : ball x ρ ⊆ (Omega : Set E)) {K : Set E} (hK : IsCompact K) (hKρ : K ⊆ ball x ρ)
@@ -829,9 +869,9 @@ theorem exists_lpNorm_iteratedGradient_le_of_memVMO_of_ball_subset {p : ℝ≥0�
 
 /-! ### The estimate on the whole half-space -/
 
-/-- The arithmetic of the absorption: a bound `D ≤ B F + 2 B r⁻¹ G + 2 B r⁻² U` together with the
-interpolation inequality `G ≤ ε D + (4 N² / ε) U` at the step `ε = r / (4 B + 1)` gives
-`D ≤ (6 B + 16 B N² (4 B + 1)) (F + r⁻² U)`. -/
+/-- The arithmetic of the absorption: a bound $`D \le B F + 2 B r^{-1} G + 2 B r^{-2} U` together
+with the interpolation inequality $`G \le \varepsilon D + (4 N^2 / \varepsilon) U` at the step
+$`\varepsilon = r / (4 B + 1)` gives $`D \le (6 B + 16 B N^2 (4 B + 1)) (F + r^{-2} U)`. -/
 private theorem le_mul_add_of_le_add_mul_of_le_add {B N r D F G U : ℝ} (hB : 0 ≤ B) (hr : 0 < r)
     (hD0 : 0 ≤ D) (hF : 0 ≤ F) (hU : 0 ≤ U)
     (hD : D ≤ B * F + 2 * B * (r⁻¹ * G) + 2 * B * ((r ^ 2)⁻¹ * U))
@@ -861,12 +901,13 @@ private theorem le_mul_add_of_le_add_mul_of_le_add {B N r D F G U : ℝ} (hB : 0
     mul_nonneg (mul_nonneg (mul_nonneg hB (sq_nonneg N)) hB1.le) hF,
     mul_nonneg (mul_nonneg (mul_nonneg hB (sq_nonneg N)) hB1.le) hV]
 
-/-- **The estimate on one ball, collected.** If on the ball `B(y, r₀)`
+/-- *The estimate on one ball, collected.* If on the ball $`B(y, r_0)`
 
-`‖D²u‖_{Lᵖ(H ∩ B(y, r₀/2))} ≤ C₁ (‖f‖ + r₀⁻¹ ‖∇u‖ + r₀⁻² ‖u‖)`, norms on `H ∩ B(y, r₀)`,
+$`\|D^2u\|_{L^p(H \cap B(y, r_0/2))} \le C_1 (\|f\| + r_0^{-1} \|\nabla u\| + r_0^{-2} \|u\|)`,
+norms on $`H \cap B(y, r_0)`,
 
-then the same holds for the extensions by zero off `H`, with the lower-order terms collected in
-the single function `h = r₀⁻¹ |∇u| + r₀⁻² |u|` at the price of a factor `2`. -/
+then the same holds for the extensions by zero off {lean}`H`, with the lower-order terms collected
+in the single function $`h = r_0^{-1} |\nabla u| + r_0^{-2} |u|` at the price of a factor $`2`. -/
 private theorem eLpNorm_indicator_norm_le_of_lpNorm_inter_ball_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {C₁ : ℝ≥0} {r₀ : ℝ} (hr₀ : 0 < r₀) {H : Opens E} (u : Wkp volume H p 2)
     (f : Lp ℝ p (volume.restrict (H : Set E))) {y : E}
@@ -919,13 +960,14 @@ private theorem eLpNorm_indicator_norm_le_of_lpNorm_inter_ball_le {p : ℝ≥0�
       ENNReal.ofReal_mul C₁.coe_nonneg, ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 2 * C₁)]
     using ENNReal.ofReal_le_ofReal key
 
-/-- **From the estimate on balls to the global estimate.** Let `H ⊆ ℝ^{n+1}` be open and
-`u ∈ W^{2,p}(H)`, `1 ≤ p < ∞`. If, on every ball `B(y, r₀)`,
+/-- *From the estimate on balls to the global estimate.* Let $`H \subseteq \mathbb{R}^{n+1}` be open
+and $`u \in W^{2,p}(H)`, $`1 \le p < \infty`. If, on every ball $`B(y, r_0)`,
 
-`‖D²u‖_{Lᵖ(H ∩ B(y, r₀/2))} ≤ C₁ (‖f‖ + r₀⁻¹ ‖∇u‖ + r₀⁻² ‖u‖)`, norms on `H ∩ B(y, r₀)`,
+$`\|D^2u\|_{L^p(H \cap B(y, r_0/2))} \le C_1 (\|f\| + r_0^{-1} \|\nabla u\| + r_0^{-2} \|u\|)`,
+norms on $`H \cap B(y, r_0)`,
 
-then `‖D²u‖_{Lᵖ(H)} ≤ B ‖f‖ + 2 B r₀⁻¹ ‖∇u‖ + 2 B r₀⁻² ‖u‖` with `B = 2 · 2^{n+1} C₁`, norms on
-`H`. -/
+then $`\|D^2u\|_{L^p(H)} \le B \|f\| + 2 B r_0^{-1} \|\nabla u\| + 2 B r_0^{-2} \|u\|` with
+$`B = 2 \cdot 2^{n+1} C_1`, norms on {lean}`H`. -/
 private theorem norm_iteratedGradient_le_of_lpNorm_inter_ball_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp_top : p ≠ ⊤) {C₁ : ℝ≥0} {r₀ : ℝ} (hr₀ : 0 < r₀) {H : Opens E} (u : Wkp volume H p 2)
     (f : Lp ℝ p (volume.restrict (H : Set E)))
@@ -976,19 +1018,21 @@ private theorem norm_iteratedGradient_le_of_lpNorm_inter_ball_le {p : ℝ≥0∞
   have : (0 : ℝ) ≤ 2 * 2 ^ (n + 1) * C₁ := by positivity
   nlinarith [lpNorm_nonneg (f := (f : E → ℝ)) (p := p) (μ := volume.restrict (H : Set E))]
 
-/-- **The Calderón–Zygmund estimate on a half-space, explicit in the VMO modulus.** Let
-`1 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ`
-and `Λ`, with the following property. Let `a` be a coefficient matrix on `ℝ^{n+1}`, neither
-symmetric nor continuous in general, whose operators `a(x)` are locally integrable and uniformly
-elliptic with the constants `λ, Λ`, and let `r₀ > 0` be a radius at which the VMO modulus satisfies
-`η_a(16 r₀) ≤ δ`. Then for every half-space `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, every
-`u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its first-order part lies
-in `W^{1,p}_0(H)`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(H)` almost everywhere on `H` satisfies
+/-- *The Calderón–Zygmund estimate on a half-space, explicit in the VMO modulus.* Let
+$`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general,
+whose operators $`a(x)` are locally integrable and uniformly elliptic with the constants
+$`\lambda, \Lambda`, and let $`r_0 > 0` be a radius at which the VMO modulus satisfies
+$`\eta_a(16 r_0) \le \delta`. Then for every half-space
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, every $`u \in W^{2,p}(H)` vanishing
+on the boundary hyperplane, in the sense that its first-order part lies in $`W^{1,p}_0(H)`, with
+$`\sum_{ij} a_{ij} \partial_i\partial_j u = f \in L^p(H)` almost everywhere on $`H` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} + r₀⁻² ‖u‖_{Lᵖ(H)})`.
+$`\|D^2u\|_{L^p(H)} \le C (\|f\|_{L^p(H)} + r_0^{-2} \|u\|_{L^p(H)})`.
 
 This is the half-space counterpart of the whole-space estimate
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le`. -/
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le`. -/
 theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {r₀ : ℝ},
@@ -1027,21 +1071,22 @@ theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt {p : ℝ≥
   exact le_mul_add_of_le_add_mul_of_le_add B.coe_nonneg hr₀ (norm_nonneg _) (norm_nonneg _)
     (norm_nonneg _) hD hG
 
-/-- **The Calderón–Zygmund estimate on a half-space for coefficients of vanishing mean
-oscillation.** Let `1 < p < ∞` and `0 < λ ≤ Λ`. There is a constant `C`, depending only on `n`,
-`p`, `λ` and `Λ`, with the following property. Let `a` be a coefficient matrix on `ℝ^{n+1}`,
-uniformly elliptic with the constants `λ, Λ`, whose operators `a(x)` have vanishing mean
-oscillation. Then there is a radius `r₀ > 0` such that for every half-space
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, every `u ∈ W^{2,p}(H)` vanishing on the boundary
-hyperplane, in the sense that its first-order part lies in `W^{1,p}_0(H)`, with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(H)` almost everywhere on `H` satisfies
+/-- *The Calderón–Zygmund estimate on a half-space for coefficients of vanishing mean oscillation.*
+Let $`1 < p < \infty` and $`0 < \lambda \le \Lambda`. There is a constant $`C`, depending only on
+{lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let $`a` be a
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with the constants
+$`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean oscillation. Then there is a radius
+$`r_0 > 0` such that for every half-space $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with
+$`\nu \ne 0`, every $`u \in W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its
+first-order part lies in $`W^{1,p}_0(H)`, with
+$`\sum_{ij} a_{ij} \partial_i\partial_j u = f \in L^p(H)` almost everywhere on $`H` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} + r₀⁻² ‖u‖_{Lᵖ(H)})`.
+$`\|D^2u\|_{L^p(H)} \le C (\|f\|_{L^p(H)} + r_0^{-2} \|u\|_{L^p(H)})`.
 
-There is such a radius `r₀`, independent of `H`; any radius with `η_a(16 r₀) ≤ δ` works in
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt`, which states the
-estimate for a given `r₀`. This is the half-space counterpart of the whole-space estimate
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`. -/
+There is such a radius $`r_0`, independent of $`H`; any radius with $`\eta_a(16 r_0) \le \delta`
+works in {name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt`, which
+states the estimate for a given $`r_0`. This is the half-space counterpart of the whole-space
+estimate {name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO`. -/
 theorem exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -1068,9 +1113,11 @@ open Wkp
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Normalizing the lower-order terms and the equation.** Dividing `A`, `b`, `c` and `f` by
-`λ > 0` keeps `u` a solution of `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f`, and turns the bounds
-`‖b‖ ≤ β λ` and `|c| ≤ κ λ` into `‖b‖ ≤ β` and `|c| ≤ κ`. -/
+/-- *Normalizing the lower-order terms and the equation.* Dividing {lean}`A`, {lean}`b`, $`c` and
+{lean}`f` by $`\lambda > 0` keeps {lean}`u` a solution of
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f`, and turns the bounds
+$`\|b\| \le \beta \lambda` and $`|c| \le \kappa \lambda` into $`\|b\| \le \beta` and
+$`|c| \le \kappa`. -/
 theorem inv_smul_coefficients_of_le_mul {Omega : Opens E} {lam : ℝ} (hlam : 0 < lam)
     {A : E → E →L[ℝ] E} {b : E → E} {β : ℝ}
     (hbβ : ∀ᵐ x ∂volume.restrict (Omega : Set E), ‖b x‖ ≤ β * lam)
@@ -1096,23 +1143,28 @@ theorem inv_smul_coefficients_of_le_mul {Omega : Opens E} {lam : ℝ} (hlam : 0 
       real_inner_smul_left, ← hx]
     ring
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion, uniformly in the VMO modulus, with
-constants depending on the coefficients only through the ellipticity ratio.** Let `1 < p < ∞` and
-fix a bound `ratio` on the ellipticity ratio. There is a threshold `δ > 0`, depending only on `n`,
-`p` and `ratio`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0` be a
-half-space of `ℝ^{n+1}`, let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, let `K ⊆ U` be compact, and
-fix a radius `r₀ > 0` and bounds `β`, `γ`. Then there is a constant `C`, depending only on these
-data, such that for every `λ > 0`, every locally integrable field `A` of endomorphisms of
-`ℝ^{n+1}` which is elliptic with constant `λ` and bounded by `ratio * λ` at every point of `U`, in
-the sense of `TauCeti.PDE.ellipticCLMSet`, and whose VMO modulus satisfies `η_A(r₀) ≤ λ δ`, and for
-all `b` and `c` measurable with `‖b‖ ≤ β λ` and `|c| ≤ γ λ` almost everywhere on `Ω`, every
-`u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` and
-solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The $`W^{2,p}` estimate near a flat boundary portion, uniformly in the VMO modulus, with
+constants depending on the coefficients only through the ellipticity ratio.* Let $`1 < p < \infty`
+and fix a bound {lean}`ratio` on the ellipticity ratio. There is a threshold $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0` be a half-space of
+$`\mathbb{R}^{n+1}`, let $`\Omega` and $`U` be open with $`\Omega \cap U = H \cap U`, let
+$`K \subseteq U` be compact, and fix a radius $`r_0 > 0` and bounds $`\beta`, $`\gamma`. Then there
+is a constant $`C`, depending only on these data, such that for every $`\lambda > 0`, every locally
+integrable field $`A` of endomorphisms of $`\mathbb{R}^{n+1}` which is elliptic with constant
+$`\lambda` and bounded by $`\mathrm{ratio} \cdot \lambda` at every point of $`U`, in the sense of
+{name}`TauCeti.PDE.ellipticCLMSet`, and whose VMO modulus satisfies
+$`\eta_A(r_0) \le \lambda \delta`, and for all $`b` and $`c` measurable with
+$`\|b\| \le \beta \lambda` and $`|c| \le \gamma \lambda` almost everywhere on $`\Omega`, every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`U` and solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is the normalized form of
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`. -/
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {H Omega U : Opens E} {ν : E} {c₀ : ℝ}, ν ≠ 0 →
@@ -1151,21 +1203,24 @@ theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_inter_eq_of_le_mul
     hell' hη' (hb.const_smul _) hbβ' (hc.const_mul _) hcγ' u _ hu0 heq'
   rwa [norm_inv_smul_of_nonneg hlam.le] at key
 
-/-- **The interior Calderón–Zygmund estimate with lower-order terms, uniformly in the VMO
-modulus, with constants depending on the coefficients only through the ellipticity ratio.** Let
-`1 < p < ∞`, let `Ω ⊆ ℝ^{n+1}` be open, let the ball `B(x, ρ)` lie in `Ω`, let `K ⊆ B(x, ρ)` be
-compact, and fix a bound `ratio` on the ellipticity ratio and bounds `β`, `κ`. There is a threshold
-`δ > 0` such that for every radius `r₀ > 0` there is a constant `C` with the following property.
-Let `λ > 0`, let `A` be a locally integrable field of endomorphisms of `ℝ^{n+1}`, bounded by
-`ratio * λ` and elliptic with constant `λ` at every point of `B(x, ρ)`, with VMO modulus
-`η_A(r₀) ≤ λ δ`, and let `b` and `c` be measurable with `‖b‖ ≤ β λ` and `|c| ≤ κ λ` almost
-everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)`
-almost everywhere on `Ω` satisfies
+/-- *The interior Calderón–Zygmund estimate with lower-order terms, uniformly in the VMO modulus,
+with constants depending on the coefficients only through the ellipticity ratio.* Let
+$`1 < p < \infty`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, let the ball $`B(x, \rho)` lie
+in $`\Omega`, let $`K \subseteq B(x, \rho)` be compact, and fix a bound {lean}`ratio` on the
+ellipticity ratio and bounds {lean}`β`, {lean}`κ`. There is a threshold $`\delta > 0` such that for
+every radius $`r_0 > 0` there is a constant $`C` with the following property. Let $`\lambda > 0`,
+let $`A` be a locally integrable field of endomorphisms of $`\mathbb{R}^{n+1}`, bounded by
+$`\mathrm{ratio} \cdot \lambda` and elliptic with constant $`\lambda` at every point of
+$`B(x, \rho)`, with VMO modulus $`\eta_A(r_0) \le \lambda \delta`, and let $`b` and $`c` be
+measurable with $`\|b\| \le \beta \lambda` and $`|c| \le \kappa \lambda` almost everywhere on
+$`\Omega`. Then every $`u \in W^{2,p}(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(K)} ≤ C (‖f‖_{Lᵖ(Ω)} / λ + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(K)} \le C (\|f\|_{L^p(\Omega)} / \lambda + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is the normalized form of
-`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`. -/
+{name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_vmoModulus_le_of_ball_subset_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) {Omega : Opens E} {x : E} {ρ : ℝ} (hρΩ : ball x ρ ⊆ (Omega : Set E))
     {K : Set E} (hK : IsCompact K) (hKρ : K ⊆ ball x ρ) (ratio : ℝ≥0) (β κ : ℝ) :

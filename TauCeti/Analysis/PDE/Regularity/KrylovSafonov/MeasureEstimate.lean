@@ -15,94 +15,110 @@ import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basic measure estimate of Krylov and Safonov
 
-Let `u` be a `C²` supersolution of a non-divergence-form equation
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` on a ball `B(c, R) ⊆ ℝⁿ`, `n ≥ 1`, with a coefficient matrix
-satisfying `λ ‖ξ‖² ≤ ξᵀ a ξ` and `|ηᵀ a ξ| ≤ Λ ‖η‖ ‖ξ‖`, and `Λ ≤ κ λ`. The estimate says that if
-`u ≥ 0` on the boundary sphere and `u ≤ 1` somewhere in the concentric ball `B(c, τ R)`, then `u`
-stays below a fixed level `M` on a fixed fraction `μ` of the small ball `B(c, θ R)`, provided the
-right-hand side is small, `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`:
+Let $`u` be a $`C^2` supersolution of a non-divergence-form equation
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` on a ball $`B(c, R) \subseteq \mathbb{R}^n`,
+$`n \ge 1`, with a coefficient matrix satisfying $`\lambda \|\xi\|^2 \le \xi^T a \xi` and
+$`|\eta^T a \xi| \le \Lambda \|\eta\| \|\xi\|`, and $`\Lambda \le \kappa \lambda`. The estimate says
+that if $`u \ge 0` on the boundary sphere and $`u \le 1` somewhere in the concentric ball
+$`B(c, \tau R)`, then $`u` stays below a fixed level $`M` on a fixed fraction $`\mu` of the small
+ball $`B(c, \theta R)`, provided the right-hand side is small,
+$`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`:
 
-`μ |B(c, θ R)| ≤ |{u < M} ∩ B(c, θ R)|`
+$`\mu |B(c, \theta R)| \le |\{u < M\} \cap B(c, \theta R)|`
 
-(`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`), and the same holds for strong
-supersolutions `u ∈ W^{2,n}(B(c, R))`
-(`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_wkp`). The constants `M`, `μ`
-and `ε₀` depend only on the dimension, on `κ` and on the radii ratios `θ > 0` and `0 < τ < 1`;
-they do not depend on `R`, the centre, `λ`, the coefficients or `u`. This is the step that
-converts the Aleksandrov–Bakelman–Pucci maximum principle into information about the distribution
-of `u`.
-Iterated with the Krylov–Safonov covering lemma on dyadic cubes
-(`TauCeti.volume_le_mul_volume_of_forall_dyadicCube`), it gives the power decay
-`|{u > t}| ≤ C t^(-ε)` of a nonnegative supersolution behind the weak Harnack inequality, the
-Harnack inequality and the interior Hölder estimate of Krylov and Safonov.
+({forward}`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`), and the same holds
+for strong supersolutions $`u \in W^{2,n}(B(c, R))`
+({forward}`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_wkp`). The constants
+$`M`, $`\mu` and $`\varepsilon_0` depend only on the dimension, on $`\kappa` and on the radii ratios
+$`\theta > 0` and $`0 < \tau < 1`; they do not depend on $`R`, the centre, $`\lambda`, the
+coefficients or $`u`. This is the step that converts the Aleksandrov–Bakelman–Pucci maximum
+principle into information about the distribution of $`u`. Iterated with the Krylov–Safonov covering
+lemma on dyadic cubes
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.KrylovSafonov")}`TauCeti.volume_le_mul_volume_of_forall_dyadicCube`),
+it gives the power decay $`|\{u > t\}| \le C t^{-\varepsilon}` of a nonnegative supersolution behind
+the weak Harnack inequality, the Harnack inequality and the interior Hölder estimate of Krylov and
+Safonov.
 
 ## The barrier
 
-The proof compares `u` with the radial barrier
+The proof compares $`u` with the radial barrier
 
-`g(y) = (σ ‖y - c‖² + ε)^(-β)`, `σ = R⁻²`, `ε = θ²`, `β = n κ`.
+$`g(y) = (\sigma \|y - c\|^2 + \varepsilon)^{-\beta}`, $`\sigma = R^{-2}`,
+$`\varepsilon = \theta^2`, $`\beta = n \kappa`.
 
 Its second derivative is computed in
-`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`:
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg = 2 σ β s^(-β-2) (2 σ (β + 1) yᵀ A y - s tr A)` with `y = x - c` and
-`s = σ ‖y‖² + ε`. Once `ε ≤ σ ‖y‖²`, that is outside `B(c, θ R)`, this is nonnegative as soon as
-`tr A ≤ (β + 1) λ` (`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg`), and
-everywhere it is bounded below by `-2 σ β ε^(-β-1) T` for every bound `0 ≤ T` of `tr A`
-(`TauCeti.PDE.neg_mul_le_sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`). So `g` is a
+{forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`:
+$`\sum_{i,j} A_{ij} \partial_i \partial_j g = 2 \sigma \beta s^{-\beta-2} (2 \sigma (\beta + 1) y^T A y - s \operatorname{tr} A)`
+with $`y = x - c` and $`s = \sigma \|y\|^2 + \varepsilon`. Once $`\varepsilon \le \sigma \|y\|^2`,
+that is outside $`B(c, \theta R)`, this is nonnegative as soon as
+$`\operatorname{tr} A \le (\beta + 1) \lambda`
+({forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg`), and everywhere it is
+bounded below by $`-2 \sigma \beta \varepsilon^{-\beta-1} T` for every bound $`0 \le T` of
+$`\operatorname{tr} A`
+({forward}`TauCeti.PDE.neg_mul_le_sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`). So $`g` is a
 subsolution of every operator in the ellipticity class away from the small ball.
 
 ## The argument
 
-Normalize the barrier to `φ = A (g|_{∂B} - g)` with `A` chosen so that `φ = 0` on the sphere and
-`φ ≤ -2` on `B(c, τ R)`. Then `v = -(u + φ)` is at most `0` on the frontier of the open set
-`Ω' = {v > 0} ∩ B(c, R)`, it is at least `1` at the point where `u ≤ 1`, and
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv ≥ -f - K 1_{B(c, θ R)}`. The Aleksandrov–Bakelman–Pucci estimate in measure form
-(`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`) on `Ω'` bounds the volume of a ball of
-radius `1 / (2 R)` by an integral over the upper contact set of `v`. That contact set lies in
-`Ω'`, where `u < -φ ≤ M`, so the integral is at most a multiple of `‖f⁺‖ⁿ_{Lⁿ}` plus a multiple of
-`|{u < M} ∩ B(c, θ R)|`. When `f` is small the first term is absorbed.
+Normalize the barrier to $`\varphi = A (g|_{\partial B} - g)` with $`A` chosen so that
+$`\varphi = 0` on the sphere and $`\varphi \le -2` on $`B(c, \tau R)`. Then $`v = -(u + \varphi)` is
+at most $`0` on the frontier of the open set $`\Omega' = \{v > 0\} \cap B(c, R)`, it is at least
+$`1` at the point where $`u \le 1`, and
+$`\sum_{i,j} a^{ij} \partial_i \partial_j v \ge -f - K 1_{B(c, \theta R)}`. The
+Aleksandrov–Bakelman–Pucci estimate in measure form
+({name}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`) on $`\Omega'` bounds the volume of
+a ball of radius $`1 / (2 R)` by an integral over the upper contact set of $`v`. That contact set
+lies in $`\Omega'`, where $`u < -\varphi \le M`, so the integral is at most a multiple of
+$`\|f^+\|^n_{L^n}` plus a multiple of $`|\{u < M\} \cap B(c, \theta R)|`. When $`f` is small the
+first term is absorbed.
 
-The argument uses `u` only through the Aleksandrov–Bakelman–Pucci estimate for `v` on `Ω'`, so it
-applies to every class of functions for which that estimate is available, with the same constants.
+The argument uses $`u` only through the Aleksandrov–Bakelman–Pucci estimate for $`v` on $`\Omega'`,
+so it applies to every class of functions for which that estimate is available, with the same
+constants.
 
 * For classical supersolutions it is
-  `TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`. No regularity of `a` beyond the
-  pointwise bounds is used, not even measurability. Nor need `a` be symmetric: since the Hessian
-  of `u` is symmetric, `a` may be replaced by its symmetric part
-  (`TauCeti.PDE.sum_coefficientSymmetricPart_mul_fderiv_fderiv`), which has the same ellipticity
-  constants.
-* For strong supersolutions, functions `u ∈ W^{2,n}(B(c, R))` with a representative continuous on
-  `closedBall c R` satisfying `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere for the weak Hessian, it is
-  `TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkp`, applied on `Ω'` to the
-  Sobolev function represented by the smooth barrier term `-φ`, minus the restriction of `u`; this
-  difference represents `v = -φ - u` (`TauCeti.Wkp.exists_value_ae_eq_sub_of_contDiffOn`). Here
-  `a` is taken symmetric, as in the non-divergence theory of strong solutions; again no
-  measurability of `a` is needed.
+  {name}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet`. No regularity of $`a` beyond the
+  pointwise bounds is used, not even measurability. Nor need $`a` be symmetric: since the Hessian of
+  $`u` is symmetric, $`a` may be replaced by its symmetric part
+  ({name}`TauCeti.PDE.sum_coefficientSymmetricPart_mul_fderiv_fderiv`), which has the same
+  ellipticity constants.
+* For strong supersolutions, functions $`u \in W^{2,n}(B(c, R))` with a representative continuous on
+  $`\operatorname{closedBall}(c, R)` satisfying $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f`
+  almost everywhere for the weak Hessian, it is
+  {name}`TauCeti.PDE.volume_ball_le_setLIntegral_upperContactSet_of_wkp`, applied on $`\Omega'` to
+  the Sobolev function represented by the smooth barrier term $`-\varphi`, minus the restriction of
+  $`u`; this difference represents $`v = -\varphi - u`
+  ({name}`TauCeti.Wkp.exists_value_ae_eq_sub_of_contDiffOn`). Here $`a` is taken symmetric, as in
+  the non-divergence theory of strong solutions; again no measurability of $`a` is needed.
 
 ## Main declarations
 
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`: the operator applied to the
-  barrier `(σ ‖y - c‖² + ε)^(-β)`.
-* `TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg`: the barrier is a
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`: the operator applied to the
+  barrier $`(\sigma \|y - c\|^2 + \varepsilon)^{-\beta}`.
+* {forward}`TauCeti.PDE.sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg`: the barrier is a
   subsolution away from its centre.
-* `TauCeti.PDE.neg_mul_le_sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`: the global lower bound.
-* `TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`: **the basic measure
-  estimate**.
-* `TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_wkp`: the basic measure
-  estimate for strong supersolutions.
+* {forward}`TauCeti.PDE.neg_mul_le_sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add`: the global lower
+  bound.
+* {forward}`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball`: *the basic measure
+  estimate*.
+* {forward}`TauCeti.PDE.exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_wkp`: the basic
+  measure estimate for strong supersolutions.
 
 ## References
 
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Lemma 4.1 (the barrier) and Lemma 4.5 (the measure estimate).
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Lemma 4.1 (the barrier) and Lemma 4.5 (the measure estimate).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7.
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -118,14 +134,15 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {σ ε β lam T : ℝ} {c x : EuclideanSpace ℝ ι}
 
-/-- The exponent shift `s^(-β-1) = s s^(-β-2)` used to factor the barrier's second derivative. -/
+/-- The exponent shift $`s^{-\beta-1} = s s^{-\beta-2}` used to factor the barrier's second
+derivative. -/
 private theorem rpow_neg_sub_one_eq_mul_rpow_neg_sub_two {s : ℝ} (hs : 0 < s) (β : ℝ) :
     s ^ (-β - 1) = s * s ^ (-β - 2) := by
   rw [show -β - 1 = 1 + (-β - 2) by ring, Real.rpow_add hs, Real.rpow_one]
 
-/-- **The operator applied to the Krylov–Safonov barrier.** For `σ ≥ 0` and `ε > 0`, with
-`s = σ ‖x - c‖² + ε`,
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ (σ ‖· - c‖² + ε)^(-β) (x) = 2 σ β s^(-β-2) (2 σ (β + 1) (x - c)ᵀ A (x - c) - s tr A)`.
+/-- *The operator applied to the Krylov–Safonov barrier.* For $`\sigma \ge 0` and
+$`\varepsilon > 0`, with $`s = \sigma \|x - c\|^2 + \varepsilon`,
+$`\sum_{i,j} A_{ij} \partial_i \partial_j (\sigma \|\cdot - c\|^2 + \varepsilon)^{-\beta} (x) = 2 \sigma \beta s^{-\beta-2} (2 \sigma (\beta + 1) (x - c)^T A (x - c) - s \operatorname{tr} A)`.
 -/
 theorem sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add {A : Matrix ι ι ℝ} (hσ : 0 ≤ σ)
     (hε : 0 < ε) (β : ℝ) :
@@ -157,8 +174,11 @@ theorem sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add {A : Matrix ι ι ℝ} (h
   simp only [y, WithLp.ofLp_sub]
   ring
 
-/-- **The barrier is a subsolution away from its centre.** If `λ ‖ξ‖² ≤ ξᵀ A ξ` with `λ ≥ 0`,
-`tr A ≤ (β + 1) λ` and `ε ≤ σ ‖x - c‖²`, then `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ (σ ‖· - c‖² + ε)^(-β) (x) ≥ 0`. -/
+/-- *The barrier is a subsolution away from its centre.* If $`\lambda \|\xi\|^2 \le \xi^T A \xi`
+with $`\lambda \ge 0`, $`\operatorname{tr} A \le (\beta + 1) \lambda` and
+$`\varepsilon \le \sigma \|x - c\|^2`, then
+$`\sum_{i,j} A_{ij} \partial_i \partial_j (\sigma \|\cdot - c\|^2 + \varepsilon)^{-\beta} (x) \ge 0`.
+-/
 theorem sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg {A : Matrix ι ι ℝ} (hσ : 0 ≤ σ)
     (hε : 0 < ε) (hβ : 0 ≤ β) (hlam : 0 ≤ lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -184,8 +204,10 @@ theorem sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add_nonneg {A : Matrix ι ι 
     have h5 := mul_nonneg hs.le (neg_nonneg.2 htr0)
     linarith
 
-/-- **The global lower bound for the barrier.** If `ξᵀ A ξ ≥ 0` and `tr A ≤ T` with `T ≥ 0`, then
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ (σ ‖· - c‖² + ε)^(-β) ≥ -2 σ β ε^(-β-1) T` everywhere. -/
+/-- *The global lower bound for the barrier.* If $`\xi^T A \xi \ge 0` and $`tr A \le T` with
+$`T \ge 0`, then
+$`\sum_{i,j} A_{ij} \partial_i \partial_j (\sigma \|\cdot - c\|^2 + \varepsilon)^{-\beta} \ge -2 \sigma \beta \varepsilon^{-\beta-1} T`
+everywhere. -/
 theorem neg_mul_le_sum_mul_fderiv_fderiv_rpow_mul_norm_sq_sub_add {A : Matrix ι ι ℝ}
     (hσ : 0 ≤ σ) (hε : 0 < ε) (hβ : 0 ≤ β) (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ)
     (htr : A.trace ≤ T) (hT : 0 ≤ T) :
@@ -230,8 +252,8 @@ private theorem div_pow_div_le {n : ℕ} {lam d F p q : ℝ} (hn : 0 < n) (hlam 
         · rw [max_eq_right hpq]; exact le_add_of_nonneg_left (by positivity)
         · rw [max_eq_left hpq]; exact le_add_of_nonneg_right (by positivity)
 
-/-- The operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ` applied to `r g - u - C` is
-`r (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ g) - ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ u`. -/
+/-- The operator $`\sum_{i,j} A_{ij} \partial_i \partial_j` applied to $`r g - u - C` is
+$`r (\sum_{i,j} A_{ij} \partial_i \partial_j g) - \sum_{i,j} A_{ij} \partial_i \partial_j u`. -/
 private theorem sum_mul_fderiv_fderiv_mul_sub_sub_const (A : Matrix ι ι ℝ)
     {u g : EuclideanSpace ℝ ι → ℝ} {y : EuclideanSpace ℝ ι} (hu : ContDiffAt ℝ 2 u y)
     (hg : ContDiffAt ℝ 2 g y) (r C : ℝ) :
@@ -254,7 +276,7 @@ private theorem sum_mul_fderiv_fderiv_mul_sub_sub_const (A : Matrix ι ι ℝ)
   ring
 
 omit [DecidableEq ι] in
-/-- The Krylov–Safonov barrier `(R⁻² ‖· - c‖² + θ²)^(-β)` is smooth. -/
+/-- The Krylov–Safonov barrier $`(R^{-2} \|\cdot - c\|^2 + \theta^2)^{-\beta}` is smooth. -/
 private theorem contDiff_barrier {R θ β : ℝ} (hθ : 0 < θ) (c : EuclideanSpace ℝ ι)
     {k : WithTop ℕ∞} :
     ContDiff ℝ k fun z : EuclideanSpace ℝ ι ↦ ((R ^ 2)⁻¹ * ‖z - c‖ ^ 2 + θ ^ 2) ^ (-β) :=
@@ -263,9 +285,11 @@ private theorem contDiff_barrier {R θ β : ℝ} (hθ : 0 < θ) (c : EuclideanSp
 
 variable [Nonempty ι]
 
-/-- **The barrier inequality inside and outside the small ball.** For `y ∈ B(c, R)`, the barrier
-`g = (R⁻² ‖· - c‖² + θ²)^(-β)` with `β = n κ` satisfies `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼg ≥ 0` outside `B(c, θ R)`,
-and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼg ≥ -K₀` inside it, for the explicit constant `K₀` below. -/
+/-- *The barrier inequality inside and outside the small ball.* For $`y \in B(c, R)`, the barrier
+$`g = (R^{-2} \|\cdot - c\|^2 + \theta^2)^{-\beta}` with $`\beta = n \kappa` satisfies
+$`\sum_{i,j} a^{ij} \partial_i \partial_j g \ge 0` outside $`B(c, \theta R)`, and
+$`\sum_{i,j} a^{ij} \partial_i \partial_j g \ge -K_0` inside it, for the explicit constant $`K_0`
+below. -/
 private theorem neg_indicator_le_mul_sum_mul_fderiv_fderiv_barrier {lam Lam κ R θ A : ℝ}
     {c : EuclideanSpace ℝ ι} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : UniformlyEllipticOn (ball c R) a lam Lam) (hLam : Lam ≤ κ * lam) (hκ : 0 < κ)
@@ -294,11 +318,13 @@ private theorem neg_indicator_le_mul_sum_mul_fderiv_fderiv_barrier {lam Lam κ R
     rw [inv_mul_eq_div, le_div_iff₀ (by positivity)]
     nlinarith [mul_le_mul hd hd (by positivity) (norm_nonneg _)]
 
-/-- **The Aleksandrov–Bakelman–Pucci estimate with a split right-hand side.** Let `Ω ⊆ B(c, R)` be
-open, let `v x₀ ≥ 1` at some `x₀ ∈ Ω`, and suppose that `v` satisfies the Aleksandrov–Bakelman–Pucci
-estimate `|B(0, v x₀ / diam Ω)| ≤ ∫_{Γ⁺} (F⁻ / n)ⁿ / det a` over its upper contact set `Γ⁺`. If on
-`Ω` the matrices `a` have `det a ≥ λⁿ` and `F⁻ ≤ p + q 1_B` with `p ≥ 0` and `q ≥ 0`, then
-`|B(0, 1 / (2 R))| ≤ (2 / (n λ))ⁿ (∫_{Γ⁺} pⁿ + qⁿ |B ∩ Γ⁺|)`. -/
+/-- *The Aleksandrov–Bakelman–Pucci estimate with a split right-hand side.* Let
+$`\Omega \subseteq B(c, R)` be open, let {lean}`v x₀ ≥ 1` at some $`x_0 \in \Omega`, and suppose
+that {lean}`v` satisfies the Aleksandrov–Bakelman–Pucci estimate
+$`|B(0, v x_0 / \operatorname{diam} \Omega)| \le \int_{\Gamma^+} (F^- / n)^n / \det a` over its
+upper contact set $`\Gamma^+`. If on {lean}`Ω` the matrices {lean}`a` have $`\det a \ge \lambda^n`
+and $`F^- \le p + q 1_B` with $`p \ge 0` and $`q \ge 0`, then
+$`|B(0, 1 / (2 R))| \le (2 / (n \lambda))^n (\int_{\Gamma^+} p^n + q^n |B \cap \Gamma^+|)`. -/
 private theorem volume_ball_le_of_upperContactSet {Ω B : Set (EuclideanSpace ℝ ι)}
     {v F p : EuclideanSpace ℝ ι → ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam q R : ℝ}
     {c x₀ : EuclideanSpace ℝ ι} (hΩR : Ω ⊆ ball c R) (hΩ : IsOpen Ω) (hlam : 0 < lam)
@@ -349,10 +375,12 @@ private theorem volume_ball_le_of_upperContactSet {Ω B : Set (EuclideanSpace �
     Measure.restrict_apply hB, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
 omit [DecidableEq ι] in
-/-- **The conclusion of the measure estimate.** If `|B(0, 1 / (2 R))|` is bounded by
-`c₁ ∫_Γ (f⁺)ⁿ + c₁ qⁿ |S|` with `Γ ⊆ B(c, R)`, `c₁ = (2 / (n λ))ⁿ`, `2 q / (n λ) = K₁ / R²` and
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ` for the threshold `ε₀ = n (ω / 2)^{1/n} / 4`, `ω = |B(0, 1)|`, then
-`|S|` is at least the fraction `1 / (2ⁿ⁺¹ K₁ⁿ θⁿ)` of `|B(c, θ R)|`. -/
+/-- *The conclusion of the measure estimate.* If $`|B(0, 1 / (2 R))|` is bounded by
+$`c_1 \int_{\Gamma} (f^+)^n + c_1 q^n |S|` with $`\Gamma \subseteq B(c, R)`,
+$`c_1 = (2 / (n \lambda))^n`, $`2 q / (n \lambda) = K_1 / R^2` and
+$`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda` for the threshold
+$`\varepsilon_0 = n (\omega / 2)^{1/n} / 4`, $`\omega = |B(0, 1)|`, then $`|S|` is at least the
+fraction $`1 / (2^{n+1} K_1^n \theta^n)` of $`|B(c, \theta R)|`. -/
 private theorem ofReal_mul_volume_ball_le_of_volume_ball_le {Γ S : Set (EuclideanSpace ℝ ι)}
     {f : EuclideanSpace ℝ ι → ℝ} {c : EuclideanSpace ℝ ι} {lam q R θ K₁ : ℝ} (hlam : 0 < lam)
     (hR : 0 < R) (hθ : 0 < θ) (hK₁ : 0 < K₁) (hΓ : Γ ⊆ ball c R) (hS : volume S ≠ ∞)
@@ -423,20 +451,24 @@ private theorem ofReal_mul_volume_ball_le_of_volume_ball_le {Γ S : Set (Euclide
   rw [e3]
   linarith
 
-/-- **The measure estimate from the Aleksandrov–Bakelman–Pucci estimate.** Let `θ > 0`,
-`0 < τ < 1` and `κ > 0`. There are constants `M, μ, ε₀ > 0` and a normalization `A > 0` of the
-barrier `g = (R⁻² ‖· - c‖² + θ²)^(-n κ)`, depending only on the dimension, `κ`, `θ` and `τ`, with
-the following property. Let `a` be symmetric and uniformly elliptic on `B(c, R)` with
-`λ ≤ Λ ≤ κ λ`, let `u` be continuous on `closedBall c R` and nonnegative on the sphere, with
-`u ≤ 1` somewhere in `B(c, τ R)` and `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`, and let
-`v = A g - u - A g₁` be the comparison function, where `g₁ = (1 + θ²)^(-n κ)` is the value of `g`
-on the sphere, so that `v ≤ 0` there.
-Suppose that on every open `Ω ⊆ B(c, R)` on whose closure `v` is continuous and on whose frontier
-`v ≤ 0`, the function `v` satisfies the Aleksandrov–Bakelman–Pucci estimate in measure form with
-right-hand side `A ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼg - f`. Then `μ |B(c, θ R)| ≤ |{u < M} ∩ B(c, θ R)|`.
+/-- *The measure estimate from the Aleksandrov–Bakelman–Pucci estimate.* Let $`\theta > 0`,
+$`0 < \tau < 1` and $`\kappa > 0`. There are constants $`M, \mu, \varepsilon_0 > 0` and a
+normalization $`A > 0` of the barrier $`g = (R^{-2} \|\cdot - c\|^2 + \theta^2)^{-n \kappa}`,
+depending only on the dimension, {lean}`κ`, {lean}`θ` and {lean}`τ`, with the following property.
+Let $`a` be symmetric and uniformly elliptic on $`B(c, R)` with
+$`\lambda \le \Lambda \le \kappa \lambda`, let $`u` be continuous on
+$`\operatorname{closedBall}(c, R)` and nonnegative on the sphere, with $`u \le 1` somewhere in
+$`B(c, \tau R)` and $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`, and let
+$`v = A g - u - A g_1` be the comparison function, where $`g_1 = (1 + \theta^2)^{-n \kappa}` is the
+value of $`g` on the sphere, so that $`v \le 0` there. Suppose that on every open
+$`\Omega \subseteq B(c, R)` on whose closure $`v` is continuous and on whose frontier $`v \le 0`,
+the function $`v` satisfies the Aleksandrov–Bakelman–Pucci estimate in measure form with right-hand
+side $`A \sum_{i,j} a^{ij} \partial_i \partial_j g - f`. Then
+$`\mu |B(c, \theta R)| \le |\{u < M\} \cap B(c, \theta R)|`.
 
-For a classical supersolution `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f`, and for a strong one, the Aleksandrov–Bakelman–
-Pucci estimate of the corresponding class supplies this hypothesis. -/
+For a classical supersolution $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f`, and for a strong
+one, the Aleksandrov–Bakelman– Pucci estimate of the corresponding class supplies this hypothesis.
+-/
 private theorem exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_volume_ball_le
     {κ θ τ : ℝ} (hκ : 0 < κ) (hθ : 0 < θ) (hτ₀ : 0 < τ) (hτ : τ < 1) :
     ∃ M μ ε₀ A : ℝ, 0 < M ∧ 0 < μ ∧ 0 < ε₀ ∧ 0 < A ∧
@@ -534,14 +566,15 @@ private theorem exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_volume_b
   field_simp
   ring
 
-/-- **The basic measure estimate of Krylov and Safonov** (Caffarelli–Cabré, Lemma 4.5, for
-classical supersolutions of linear equations). Let `θ > 0`, `0 < τ < 1` and `κ > 0`. There are
-constants `M, μ, ε₀ > 0`, depending only on the dimension, `κ`, `θ` and `τ`, with the following
-property. Let `R > 0`, let the coefficient matrix `a` be uniformly elliptic on
-`B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u` be continuous on `closedBall c R`, `C²` in
-`B(c, R)`, nonnegative on the sphere `‖x - c‖ = R`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` in `B(c, R)` and
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `u ≤ 1` somewhere in `B(c, τ R)`, then
-`μ |B(c, θ R)| ≤ |{u < M} ∩ B(c, θ R)|`. -/
+/-- *The basic measure estimate of Krylov and Safonov* (Caffarelli–Cabré, Lemma 4.5, for classical
+supersolutions of linear equations). Let $`\theta > 0`, $`0 < \tau < 1` and $`\kappa > 0`. There are
+constants $`M, \mu, \varepsilon_0 > 0`, depending only on the dimension, {lean}`κ`, {lean}`θ` and
+{lean}`τ`, with the following property. Let $`R > 0`, let the coefficient matrix $`a` be uniformly
+elliptic on $`B(c, R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be
+continuous on $`\operatorname{closedBall}(c, R)`, $`C^2` in $`B(c, R)`, nonnegative on the sphere
+$`\|x - c\| = R`, with $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` in $`B(c, R)` and
+$`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`. If $`u \le 1` somewhere in $`B(c, \tau R)`,
+then $`\mu |B(c, \theta R)| \le |\{u < M\} \cap B(c, \theta R)|`. -/
 theorem exists_mul_volume_ball_le_volume_setOf_lt_inter_ball {κ θ τ : ℝ} (hκ : 0 < κ)
     (hθ : 0 < θ) (hτ₀ : 0 < τ) (hτ : τ < 1) :
     ∃ M μ ε₀ : ℝ, 0 < M ∧ 0 < μ ∧ 0 < ε₀ ∧
@@ -576,15 +609,17 @@ theorem exists_mul_volume_ball_le_volume_setOf_lt_inter_ball {κ θ τ : ℝ} (h
   linarith [(sum_coefficientSymmetricPart_mul_fderiv_fderiv (hu'.contDiffAt
     (hΩ.mem_nhds hyΩ))).trans_le (hsuper y (hΩR hyΩ))]
 
-/-- **The basic measure estimate of Krylov and Safonov for strong supersolutions**
-(Gilbarg–Trudinger, Section 9.7, for `W^{2,n}` functions). Let `θ > 0`, `0 < τ < 1` and `κ > 0`.
-There are constants `M, μ, ε₀ > 0`, depending only on the dimension, `κ`, `θ` and `τ`, with the
-following property. Let `R > 0`, let the coefficient matrix `a` be symmetric and uniformly elliptic
-on `B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(B(c, R))` have a representative
-`ū` continuous on `closedBall c R` and nonnegative on the sphere `‖x - c‖ = R`, with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere in `B(c, R)` for the weak Hessian of `u` and
-`R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `ū ≤ 1` somewhere in `B(c, τ R)`, then
-`μ |B(c, θ R)| ≤ |{ū < M} ∩ B(c, θ R)|`. -/
+/-- *The basic measure estimate of Krylov and Safonov for strong supersolutions* (Gilbarg–Trudinger,
+Section 9.7, for $`W^{2,n}` functions). Let $`\theta > 0`, $`0 < \tau < 1` and $`\kappa > 0`. There
+are constants $`M, \mu, \varepsilon_0 > 0`, depending only on the dimension, {lean}`κ`, {lean}`θ`
+and {lean}`τ`, with the following property. Let $`R > 0`, let the coefficient matrix $`a` be
+symmetric and uniformly elliptic on $`B(c, R)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(B(c, R))` have a representative
+{forward_lean}`ū` continuous on $`\operatorname{closedBall}(c, R)` and nonnegative on the sphere
+$`\|x - c\| = R`, with $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in
+$`B(c, R)` for the weak Hessian of $`u` and $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`.
+If {forward_lean}`ū ≤ 1` somewhere in $`B(c, \tau R)`, then
+$`\mu |B(c, \theta R)| \le |\{\bar{u} < M\} \cap B(c, \theta R)|`. -/
 theorem exists_mul_volume_ball_le_volume_setOf_lt_inter_ball_of_wkp {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p = Fintype.card ι) {κ θ τ : ℝ} (hκ : 0 < κ) (hθ : 0 < θ) (hτ₀ : 0 < τ) (hτ : τ < 1) :
     ∃ M μ ε₀ : ℝ, 0 < M ∧ 0 < μ ∧ 0 < ε₀ ∧

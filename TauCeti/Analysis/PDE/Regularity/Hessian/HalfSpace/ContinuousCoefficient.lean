@@ -11,58 +11,67 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Freezing
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Calderón–Zygmund estimate near a flat boundary for continuous coefficients
 
-Let `E` be a finite-dimensional real inner product space, `1 < p < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of `ℝ × E`. Let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`, so
-that inside `U` the domain is the half-space and its boundary is the hyperplane `∂H`, and let
-`K ⊆ U` be compact; `K` may meet the boundary hyperplane. This file proves the `W^{2,p}` estimate up
-to the flat boundary portion for strong solutions of the non-divergence-form equation
+Let $`E` be a finite-dimensional real inner product space, $`1 < p < \infty`, and let
+$`H = \{x \mid a < x_1\}` be a half-space of $`\mathbb{R} \times E`. Let $`\Omega` and $`U` be open
+with $`\Omega \cap U = H \cap U`, so that inside $`U` the domain is the half-space and its boundary
+is the hyperplane $`\partial H`, and let $`K \subseteq U` be compact; $`K` may meet the boundary
+hyperplane. This file proves the $`W^{2,p}` estimate up to the flat boundary portion for strong
+solutions of the non-divergence-form equation
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` in `Ω`, `u = 0` on `∂Ω ∩ U`,
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega \cap U`,
 
-whose principal coefficients are continuous up to the boundary at the points of `K` and whose
+whose principal coefficients are continuous up to the boundary at the points of $`K` and whose
 lower-order coefficients are bounded
-(`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`).
-Here `A` is a measurable field of endomorphisms of `ℝ × E`, continuous within `Ω` at every point
-of `K`, and elliptic at every point of `K` in the closure of `Ω`: `λₓ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` for some
-`λₓ > 0`. At a boundary point this concerns the boundary value of `A`, its limit from inside `Ω`.
-The fields `b` and `c` are measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. The
-boundary condition is that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U`.
-Then there is a constant `C` such that every such `u ∈ W^{2,p}(Ω)` with `f ∈ Lᵖ(Ω)` satisfies
+({forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`).
+Here $`A` is a measurable field of endomorphisms of $`\mathbb{R} \times E`, continuous within
+$`\Omega` at every point of $`K`, and elliptic at every point of $`K` in the closure of $`\Omega`:
+$`\lambda_x \|\xi\|^2 \le \langle A(x) \xi, \xi\rangle` for some $`\lambda_x > 0`. At a boundary
+point this concerns the boundary value of $`A`, its limit from inside $`\Omega`. The fields $`b` and
+$`c` are measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`.
+The boundary condition is that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in $`U`. Then there is a constant $`C` such that every such $`u \in W^{2,p}(\Omega)` with
+$`f \in L^p(\Omega)` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
-The constant may depend on all the data fixed before it, namely `E`, `p`, `a`, `Ω`, `U`, `K`, the
-coefficients `A`, `b`, `c` and the bounds `β` and `γ`, but not on `u` or `f`. Nothing is assumed
-about `∂Ω` outside `U`. This is the boundary counterpart of the interior estimate for continuous
-coefficients (in namespace `TauCeti.PDE`,
-`exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt`),
-in the form with the full `W^{1,p}` norm of `u` on the right. After flattening the boundary of a
-`C^{1,1}` domain in charts, it is the local estimate near the boundary behind the global `W^{2,p}`
-estimate for the Dirichlet problem with continuous coefficients; that global estimate then
-absorbs the gradient term by an interpolation inequality.
+The constant may depend on all the data fixed before it, namely $`E`, $`p`, $`a`, $`\Omega`, $`U`,
+$`K`, the coefficients $`A`, $`b`, $`c` and the bounds $`\beta` and $`\gamma`, but not on $`u` or
+$`f`. Nothing is assumed about $`\partial\Omega` outside $`U`. This is the boundary counterpart of
+the interior estimate for continuous coefficients (in namespace TauCeti.PDE,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Basic")}`TauCeti.PDE.exists_lpNorm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_continuousAt`),
+in the form with the full $`W^{1,p}` norm of $`u` on the right. After flattening the boundary of a
+$`C^{1,1}` domain in charts, it is the local estimate near the boundary behind the global $`W^{2,p}`
+estimate for the Dirichlet problem with continuous coefficients; that global estimate then absorbs
+the gradient term by an interpolation inequality.
 
 ## The argument
 
-Every `x ∈ K` is the centre of a ball `B(x, 3 rₓ) ⊆ U` on whose part in `Ω` the coefficients stay
-within `δ λₓ` of an elliptic operator with constant `λₓ`, where `δ` is the threshold of the
-localized half-space estimate (in namespace `TauCeti`,
-`exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
-If `x` lies in the closure of `Ω`, that operator is `A(x)`, by continuity of `A` within `Ω`; if
-not, a small ball about `x` misses `Ω` and the identity serves. A cutoff `ψₓ` equal to one on
-`B(x, rₓ)` and supported in the closed ball of radius `2 rₓ` makes `ψₓ u` an admissible function
-for the localized estimate, applied to the equation `tr (A ∘ D²u) = g` with
-`g = f - ⟪b, ∇u⟫ - c u`, whose `Lᵖ(Ω)` norm is at most `‖f‖ + β ‖∇u‖ + γ ‖u‖`. This bounds
-`‖D²u‖_{Lᵖ(Ω ∩ B(x, rₓ))}` by a multiple of `‖f‖ + ‖∇u‖ + ‖u‖`. Finitely many of the balls
-`B(x, rₓ)` cover `K`, and the `Lᵖ` norm on `Ω ∩ K` is at most the sum of the `Lᵖ` norms on the
-pieces (`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
+Every $`x \in K` is the centre of a ball $`B(x, 3 r_x) \subseteq U` on whose part in $`\Omega` the
+coefficients stay within $`\delta \lambda_x` of an elliptic operator with constant $`\lambda_x`,
+where $`\delta` is the threshold of the localized half-space estimate (in namespace TauCeti,
+{name (full := TauCeti.exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace)}`exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
+If $`x` lies in the closure of $`\Omega`, that operator is $`A(x)`, by continuity of $`A` within
+$`\Omega`; if not, a small ball about $`x` misses $`\Omega` and the identity serves. A cutoff
+$`\psi_x` equal to one on $`B(x, r_x)` and supported in the closed ball of radius $`2 r_x` makes
+$`\psi_x u` an admissible function for the localized estimate, applied to the equation
+$`tr (A \circ D^2u) = g` with $`g = f - \langle b, \nabla u\rangle - c u`, whose $`L^p(\Omega)` norm
+is at most $`\|f\| + \beta \|\nabla u\| + \gamma \|u\|`. This bounds
+$`\|D^2u\|_{L^p(\Omega \cap B(x, r_x))}` by a multiple of $`\|f\| + \|\nabla u\| + \|u\|`. Finitely
+many of the balls $`B(x, r_x)` cover $`K`, and the $`L^p` norm on $`\Omega \cap K` is at most the
+sum of the $`L^p` norms on the pieces
+({name}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.13 and its proof (the estimate near a flat boundary portion, by covering with balls on
   which the coefficients have small oscillation).
 -/
@@ -80,8 +89,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The arithmetic of the ball estimate: a bound by `a (F + β G + γ V) + K (m₁ G + m₂ V)` with
-nonnegative constants is a bound by a multiple of `F + G + V`. -/
+/-- The arithmetic of the ball estimate: a bound by
+{lean}`a * (F + β * G + γ * V) + K * (m₁ * G + m₂ * V)` with nonnegative constants is a bound by a
+multiple of $`F + G + V`. -/
 private theorem le_mul_add_add_of_le {L a β γ K m₁ m₂ F G V : ℝ} (ha : 0 ≤ a) (hβ : 0 ≤ β)
     (hγ : 0 ≤ γ) (hK : 0 ≤ K) (hm₁ : 0 ≤ m₁) (hm₂ : 0 ≤ m₂) (hF : 0 ≤ F) (hG : 0 ≤ G)
     (hV : 0 ≤ V) (h : L ≤ a * (F + β * G + γ * V) + K * (m₁ * G + m₂ * V)) :
@@ -90,12 +100,13 @@ private theorem le_mul_add_add_of_le {L a β γ K m₁ m₂ F G V : ℝ} (ha : 0
     positivity
   linarith
 
-/-- **The estimate on one ball.** Let `Ω ∩ U = H ∩ U`, let `B(x, 3 r) ⊆ U`, and let the
-coefficients satisfy `‖A y - A₀‖ ≤ δ λ` on `Ω ∩ B(x, 3 r)` for an operator `A₀` with
-`λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫` and `0 < λ`, where `δ` is the threshold of the localized half-space estimate.
-Then every `u ∈ W^{2,p}(Ω)` vanishing on the flat boundary portion and solving the equation with
-`‖b‖ ≤ β`, `|c| ≤ γ` has `‖D²u‖_{Lᵖ(Ω ∩ B(x, r))}` at most an explicit multiple of
-`‖f‖ + ‖∇u‖ + ‖u‖`. -/
+/-- *The estimate on one ball.* Let $`\Omega \cap U = H \cap U`, let $`B(x, 3 r) \subseteq U`, and
+let the coefficients satisfy $`\|A(y) - A_0\| \le \delta \lambda` on $`\Omega \cap B(x, 3 r)` for an
+operator $`A_0` with $`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi\rangle` and $`0 < \lambda`, where
+$`\delta` is the threshold of the localized half-space estimate. Then every $`u \in W^{2,p}(\Omega)`
+vanishing on the flat boundary portion and solving the equation with $`\|b\| \le \beta`,
+$`|c| \le \gamma` has $`\|D^2u\|_{L^p(\Omega \cap B(x, r))}` at most an explicit multiple of
+$`\|f\| + \|\nabla u\| + \|u\|`. -/
 private theorem exists_lpNorm_iteratedGradient_inter_ball_le (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C₀ : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∃ c₀ : ℝ, 0 ≤ c₀ ∧ ∀ (a : ℝ)
       {A₀ : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {lam : ℝ}, 0 < lam →
@@ -180,23 +191,28 @@ private theorem exists_lpNorm_iteratedGradient_inter_ball_le (hp : 1 < p) (hp_to
             (one_mul _)).trans ((Lp.norm_eq_lpNorm_of_ae_eq .rfl).ge.trans hgnorm)
     _ = _ := by ring
 
-/-- **The Calderón–Zygmund estimate near a flat boundary for continuous coefficients.** Let
-`1 < p < ∞`, let `H = {x | a < x.fst}` be a half-space of `ℝ × E`, let `Ω` and `U` be open with
-`Ω ∩ U = H ∩ U`, and let `K ⊆ U` be compact. Let `A` be a field of endomorphisms of `ℝ × E`,
-measurable on `Ω` and continuous within `Ω` at every point of `K`, such that `A x` is elliptic at
-every `x ∈ K` in the closure of `Ω`, that is, `λₓ ‖ξ‖² ≤ ⟪A x ξ, ξ⟫` for some `λₓ > 0`. Let `b` and
-`c` be measurable lower-order coefficients with `‖b x‖ ≤ β` and `|c x| ≤ γ` for almost every
-`x ∈ Ω`. Then there is a constant `C`, which may depend on `E`, `p`, `a`, `Ω`, `U`, `K`, `A`, `b`,
-`c`, `β` and `γ` but not on `u` or `f`, such that every `u ∈ W^{2,p}(Ω)` which vanishes on the
-flat boundary portion, in the sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` with compact
-support in `U`, and solves
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`, satisfies
+/-- *The Calderón–Zygmund estimate near a flat boundary for continuous coefficients.* Let
+$`1 < p < \infty`, let $`H = \{x \mid a < x_1\}` be a half-space of $`\mathbb{R} \times E`, let
+$`\Omega` and {lean}`U` be open with $`\Omega \cap U = H \cap U`, and let $`K \subseteq U` be
+compact. Let {lean}`A` be a field of endomorphisms of $`\mathbb{R} \times E`, measurable on
+$`\Omega` and continuous within $`\Omega` at every point of {lean}`K`, such that $`A(x)` is elliptic
+at every $`x \in K` in the closure of $`\Omega`, that is,
+$`\lambda_x \|\xi\|^2 \le \langle A(x) \xi, \xi\rangle` for some $`\lambda_x > 0`. Let {lean}`b` and
+{lean}`c` be measurable lower-order coefficients with $`\|b x\| \le \beta` and $`|c x| \le \gamma`
+for almost every $`x \in \Omega`. Then there is a constant $`C`, which may depend on {lean}`E`,
+{lean}`p`, {lean}`a`, $`\Omega`, {lean}`U`, {lean}`K`, {lean}`A`, {lean}`b`, {lean}`c`, {lean}`β`
+and {lean}`γ` but not on $`u` or $`f`, such that every $`u \in W^{2,p}(\Omega)` which vanishes on
+the flat boundary portion, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every smooth
+$`\psi` with compact support in {lean}`U`, and solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`, satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`,
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` and `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. The set `K` may meet the boundary
-hyperplane, and nothing is assumed about `∂Ω` outside `U`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+and $`\nabla u` the weak gradient {name}`TauCeti.Wkp.iteratedGradient` applied to $`0` and
+{name}`TauCeti.Wkp.lowerOrder` of $`1` and $`u`. The set {lean}`K` may meet the boundary
+hyperplane, and nothing is assumed about $`\partial\Omega` outside {lean}`U`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ) {Omega U : Opens (WithLp 2 (ℝ × E))}
     (hΩU : (Omega : Set (WithLp 2 (ℝ × E))) ∩ U =

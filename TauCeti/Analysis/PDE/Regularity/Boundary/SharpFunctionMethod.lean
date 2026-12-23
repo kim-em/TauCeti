@@ -12,68 +12,74 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov's sharp function method at a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `σ` be the reflection
-in its boundary hyperplane, and let `T` be a linear isometric involution of a Banach space `V`.
-Let `1 ≤ γ < p < ∞`, let `g : ℝ^{n+1} → V` be odd under the reflection, `g ∘ σ = -T ∘ g`, and let
-`G` satisfy `‖G ∘ σ‖ = ‖G‖`, both in `Lᵖ`. This file proves that `‖g‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}` as soon
-as `g` satisfies two families of mean oscillation estimates in `L^γ`, the form in which Krylov's
-estimates for the gradient or the Hessian of a solution of an elliptic equation near a flat
-boundary come
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`):
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, let $`\sigma` be the reflection in its boundary hyperplane, and let $`T` be a linear
+isometric involution of a Banach space $`V`. Let $`1 \le \gamma < p < \infty`, let
+$`g : \mathbb{R}^{n+1} \to V` be odd under the reflection, $`g \circ \sigma = -T \circ g`, and let
+$`G` satisfy $`\|G \circ \sigma\| = \|G\|`, both in $`L^p`. This file proves that
+$`\|g\|_{L^p} \le C \|G\|_{L^p}` as soon as $`g` satisfies two families of mean oscillation
+estimates in $`L^{\gamma}`, the form in which Krylov's estimates for the gradient or the Hessian of
+a solution of an elliptic equation near a flat boundary come
+({forward}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`):
 
-* **on balls inside `H`**, for `0 < ρ ≤ t` and `B(c, t) ⊆ H`,
-  `⨍_{B(c, ρ)} ‖g - g_{B(c, ρ)}‖^γ ≤ C_I (ρ/t)^γ ⨍_{B(c, t)} ‖g - g_{B(c, t)}‖^γ`
-  `  + C_I (t/ρ)^(n+1) (⨍_{B(c, t)} ‖G‖^γ + D (⨍_{B(c, t)} ‖g‖^(γq))^(1/q))`;
-* **on half-balls centred on the hyperplane**, for `⟪z, ν⟫ = c₀` and `0 < s ≤ r`, there is `P`
-  with `T P = -P` and
-  `⨍_{B(z, s) ∩ H} ‖g - P‖^γ ≤ C_B (s/r)^γ ⨍_{B(z, r) ∩ H} ‖g‖^γ`
-  `  + C_B (r/s)^(n+1) (⨍_{B(z, r) ∩ H} ‖G‖^γ + D (⨍_{B(z, r) ∩ H} ‖g‖^(γq))^(1/q))`,
+* *on balls inside $`H`*, for $`0 < \rho \le t` and $`B(c, t) \subseteq H`,
+  $`\mathop{-\!\!\!\!\!\!\int}_{B(c, \rho)} \|g - g_{B(c, \rho)}\|^{\gamma} \le C_I (\rho/t)^{\gamma} \mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|g - g_{B(c, t)}\|^{\gamma}`
+  $`{} + C_I (t/\rho)^{n+1} \left(\mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|G\|^{\gamma} + D \left(\mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|g\|^{\gamma q}\right)^{1/q}\right)`;
+* *on half-balls centred on the hyperplane*, for $`\langle z, \nu \rangle = c_0` and $`0 < s \le r`,
+  there is $`P` with $`T(P) = -P` and
+  $`\mathop{-\!\!\!\!\!\!\int}_{B(z, s) \cap H} \|g - P\|^{\gamma} \le C_B (s/r)^{\gamma} \mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|g\|^{\gamma}`
+  $`{} + C_B (r/s)^{n+1} \left(\mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|G\|^{\gamma} + D \left(\mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|g\|^{\gamma q}\right)^{1/q}\right)`,
 
-for every pair of Hölder conjugate exponents `q, q'` with `γq ≤ p`, where
-`D = (L^(γq' - 1) δ)^(1/q')` and `δ` is small enough, depending only on `n`, `γ`, `p`, `C_I`, `C_B`
-and `L`. In the applications `g` is the odd reflection of the gradient or of the tangential columns
-of the Hessian of a solution on `H`, `G` is the reflected datum, `δ` bounds the mean deviation of
-the coefficients from frozen elliptic matrices and `L` bounds that deviation pointwise. Only the
-values on `H` enter the half-ball estimates; the frozen matrices need not be invariant under the
-reflection, which coefficients of vanishing mean oscillation need not be. For `γ = 2` these are
-the square mean oscillation estimates that energy methods give, and they reach `2 < p < ∞`; mean
-oscillation in `L^γ` with `γ` close to `1` is what reaches exponents `p ≤ 2`, as on the whole
-space.
+for every pair of Hölder conjugate exponents $`q, q'` with $`\gamma q \le p`, where
+$`D = (L^{\gamma q' - 1} \delta)^{1/q'}` and $`\delta` is small enough, depending only on $`n`,
+$`\gamma`, $`p`, $`C_I`, $`C_B` and $`L`. In the applications $`g` is the odd reflection of the
+gradient or of the tangential columns of the Hessian of a solution on $`H`, $`G` is the reflected
+datum, $`\delta` bounds the mean deviation of the coefficients from frozen elliptic matrices and
+$`L` bounds that deviation pointwise. Only the values on $`H` enter the half-ball estimates; the
+frozen matrices need not be invariant under the reflection, which coefficients of vanishing mean
+oscillation need not be. For $`\gamma = 2` these are the square mean oscillation estimates that
+energy methods give, and they reach $`2 < p < \infty`; mean oscillation in $`L^{\gamma}` with
+$`\gamma` close to $`1` is what reaches exponents $`p \le 2`, as on the whole space.
 
 ## The argument
 
 Krylov's sharp function method on the whole space
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`) applies to `g` once the
-`L^γ` mean oscillation of `g` on every ball `B(c, ρ)` is bounded by averages over `B(c, κρ)`,
-`κ ≥ 1`, with a factor `κ^(-γ)` on the average of `‖g‖^γ`.
+({name}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`) applies to $`g` once
+the $`L^{\gamma}` mean oscillation of $`g` on every ball $`B(c, \rho)` is bounded by averages over
+$`B(c, \kappa\rho)`, $`\kappa \ge 1`, with a factor $`\kappa^{-\gamma}` on the average of
+$`\|g\|^{\gamma}`.
 
-* **Balls centred on the hyperplane.** Since `T P = -P`, the oddness of `g` makes `‖g - P‖^γ`,
-  `‖g‖^γ` and `‖G‖^γ` invariant under `σ`, so their averages over a ball centred on the hyperplane
-  are the averages over its upper half.
-* **The case split.** For a centre `c` at distance `d` from the hyperplane and `κ ≥ 8`: if
-  `d ≥ κρ/4` the interior estimate on `B(c, κρ/4) ⊆ H` suffices; if `d ≤ ρ` the boundary estimate at
-  the foot `z` of the perpendicular from `c` applies on `B(z, 2ρ) ⊇ B(c, ρ)`; otherwise the interior
-  estimate on `B(c, d) ⊆ H` is followed by the boundary estimate on `B(z, 2d) ⊇ B(c, d)`. Small
-  `κ` is trivial, and centres below the hyperplane reduce to their reflections. The deviation from
-  a constant `P` controls the oscillation about the average up to the factor `2^γ`
-  (`TauCeti.setAverage_norm_sub_setAverage_rpow_le`).
+* *Balls centred on the hyperplane.* Since $`T(P) = -P`, the oddness of $`g` makes
+  $`\|g - P\|^{\gamma}`, $`\|g\|^{\gamma}` and $`\|G\|^{\gamma}` invariant under $`\sigma`, so their
+  averages over a ball centred on the hyperplane are the averages over its upper half.
+* *The case split.* For a centre $`c` at distance $`d` from the hyperplane and $`\kappa \ge 8`: if
+  $`d \ge \kappa\rho/4` the interior estimate on $`B(c, \kappa\rho/4) \subseteq H` suffices; if
+  $`d \le \rho` the boundary estimate at the foot $`z` of the perpendicular from $`c` applies on
+  $`B(z, 2\rho) \supseteq B(c, \rho)`; otherwise the interior estimate on $`B(c, d) \subseteq H` is
+  followed by the boundary estimate on $`B(z, 2d) \supseteq B(c, d)`. Small $`\kappa` is trivial,
+  and centres below the hyperplane reduce to their reflections. The deviation from a constant $`P`
+  controls the oscillation about the average up to the factor $`2^{\gamma}`
+  ({name}`TauCeti.setAverage_norm_sub_setAverage_rpow_le`).
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (the sharp function method, and half-space problems).
-* H. Dong, D. Kim, *Elliptic equations in divergence form with partially BMO coefficients*, Arch.
-  Ration. Mech. Anal. **196** (2010), 25–70 (mean oscillation estimates on balls centred on a flat
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (the sharp function method, and half-space problems).
+* H. Dong, D. Kim, _Elliptic equations in divergence form with partially BMO coefficients_, Arch.
+  Ration. Mech. Anal. *196* (2010), 25–70 (mean oscillation estimates on balls centred on a flat
   boundary, combined with interior ones).
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
-  BMO coefficients*, Arch. Ration. Mech. Anal. **199** (2011), 889–941 (mean oscillation estimates
-  in `L^γ`, `γ > 1`).
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
+  BMO coefficients*, Arch. Ration. Mech. Anal. *199* (2011), 889–941 (mean oscillation estimates
+  in $`L^{\gamma}`, $`\gamma > 1`).
 -/
 
 public section
@@ -90,9 +96,10 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Half-ball averages as ball averages.** Let `z` lie on the boundary hyperplane of
-`H = {c₀ < ⟪x, ν⟫}`. If `φ` is invariant under the reflection `σ` in the hyperplane and integrable
-on `B(z, t)`, its average there is its average over the half-ball `B(z, t) ∩ H`. -/
+/-- *Half-ball averages as ball averages.* Let {lean}`z` lie on the boundary hyperplane of
+$`H = \{c_0 < \langle x, \nu \rangle\}`. If {lean}`φ` is invariant under the reflection $`\sigma` in
+the hyperplane and integrable on $`B(z, t)`, its average there is its average over the half-ball
+$`B(z, t) \cap H`. -/
 private theorem setAverage_ball_inter_eq_setAverage_ball {H : Set E} {ν : E} (hν : ν ≠ 0)
     {c₀ : ℝ} (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {z : E} (hz : ⟪z, ν⟫_ℝ = c₀) {φ : E → ℝ}
     (hφ : ∀ x, φ (hyperplaneReflection ν c₀ x) = φ x) {t : ℝ} (hi : IntegrableOn φ (ball z t)) :
@@ -100,9 +107,10 @@ private theorem setAverage_ball_inter_eq_setAverage_ball {H : Set E} {ν : E} (h
   have hHs : H = {x | c₀ < ⟪x, ν⟫_ℝ} := Set.ext hH
   rw [setAverage_ball_eq_setAverage_setOf_lt_inner_inter_ball hν hz hφ hi, ← hHs, inter_comm H]
 
-/-- **The boundary step.** On a ball `B(z, s)` centred on the boundary hyperplane, the half-ball
-estimate for an odd `g`, `g ∘ σ = -T g`, and a `G` with `‖G ∘ σ‖ = ‖G‖`, read on whole balls: the
-symmetries turn the averages over half-balls into averages over balls. -/
+/-- *The boundary step.* On a ball $`B(z, s)` centred on the boundary hyperplane, the half-ball
+estimate for an odd {lean}`g`, $`g \circ \sigma = -T g`, and a {lean}`G` with
+$`\|G \circ \sigma\| = \|G\|`, read on whole balls: the symmetries turn the averages over half-balls
+into averages over balls. -/
 private theorem exists_setAverage_ball_norm_sub_rpow_le_of_boundary {γ CB D q q' : ℝ} {H : Set E}
     {ν : E} {c₀ : ℝ} {T : V ≃ₗᵢ[ℝ] V} {g : E → V} {G : E → W} {p : ℝ≥0∞} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hgσ : ∀ x, g (hyperplaneReflection ν c₀ x) = -T (g x))
@@ -144,9 +152,10 @@ private theorem exists_setAverage_ball_norm_sub_rpow_le_of_boundary {γ CB D q q
   exact hP
 
 omit [NormedSpace ℝ V] in
-/-- **Averages over an inner ball of half the radius.** If `B(z, R/2) ⊆ B(c, R)`, the averages over
-`B(z, R/2)` of `‖g‖^γ` and `‖G‖^γ`, and the `1/q`-th power of that of `‖g‖^(γq)`, are at most
-`2^(n+1)` times the corresponding quantities over `B(c, R)`. -/
+/-- *Averages over an inner ball of half the radius.* If $`B(z, R/2) \subseteq B(c, R)`, the
+averages over $`B(z, R/2)` of $`\|g\|^{\gamma}` and $`\|G\|^{\gamma}`, and the $`1/q`-th power of
+that of $`\|g\|^{\gamma q}`, are at most $`2^{n+1}` times the corresponding quantities over
+$`B(c, R)`. -/
 private theorem setAverage_ball_half_le {g : E → V} {G : E → W} {p : ℝ≥0∞} {γ q q' : ℝ}
     (hγ : 0 < γ) (hγp : ENNReal.ofReal γ ≤ p) (hgp : MemLp g p volume) (hGp : MemLp G p volume)
     (hq : q.HolderConjugate q') (hqp : ENNReal.ofReal (γ * q) ≤ p) {z c : E} {R : ℝ} (hR : 0 < R)
@@ -175,9 +184,9 @@ private theorem setAverage_ball_half_le {g : E → V} {G : E → W} {p : ℝ≥0
     (Real.rpow_le_self_of_one_le (one_le_pow₀ one_le_two) (inv_le_one_of_one_le₀ hq.lt.le))
     (Real.rpow_nonneg (average_nonneg fun x => by positivity) _))⟩
 
-/-- The arithmetic of the boundary bound: the constants of the boundary estimate on `B(z, 2t)`,
-read through `B(z, R/2) ⊆ B(c, R)` and the comparison of the oscillation about the average with
-the deviation from `P`, combine into `8^γ · 4^(n+1) · C_B`. -/
+/-- The arithmetic of the boundary bound: the constants of the boundary estimate on $`B(z, 2t)`,
+read through $`B(z, R/2) \subseteq B(c, R)` and the comparison of the oscillation about the average
+with the deviation from $`P`, combine into $`8^{\gamma} \cdot 4^{n+1} \cdot C_B`. -/
 private theorem le_of_le_two_pow_mul {γ CB D t R O Q X Y Z X' Y' Z' : ℝ} (hγ : 0 < γ)
     (hCB : 0 < CB) (hD : 0 ≤ D) (ht : 0 < t) (hR : 0 < R) (hY0 : 0 ≤ Y) (hZ0 : 0 ≤ Z)
     (hX : X' ≤ 2 ^ (n + 1) * X) (hY : Y' ≤ 2 ^ (n + 1) * Y) (hZ : Z' ≤ 2 ^ (n + 1) * Z)
@@ -213,10 +222,11 @@ private theorem le_of_le_two_pow_mul {γ CB D t R O Q X Y Z X' Y' Z' : ℝ} (hγ
           (Real.rpow_le_rpow (by norm_num) (by norm_num) hγ.le) (one_le_pow₀ (by norm_num))
           zero_le_one (by positivity))
 
-/-- **The boundary bound.** Let `c` lie in the closed half-space at distance `d` from the
-hyperplane, and let `d ≤ t` and `4t ≤ R`. The `L^γ` mean oscillation of `g` on `B(c, t)` is
-bounded by the averages over `B(c, R)` of `‖g‖^γ`, `‖G‖^γ` and `‖g‖^(γq)`, by the boundary step at
-the foot `z` of the perpendicular from `c`, since `B(c, t) ⊆ B(z, 2t)` and `B(z, R/2) ⊆ B(c, R)`. -/
+/-- *The boundary bound.* Let {lean}`c` lie in the closed half-space at distance $`d` from the
+hyperplane, and let $`d \le t` and $`4t \le R`. The $`L^{\gamma}` mean oscillation of {lean}`g` on
+$`B(c, t)` is bounded by the averages over $`B(c, R)` of $`\|g\|^{\gamma}`, $`\|G\|^{\gamma}` and
+$`\|g\|^{\gamma q}`, by the boundary step at the foot $`z` of the perpendicular from {lean}`c`,
+since $`B(c, t) \subseteq B(z, 2t)` and $`B(z, R/2) \subseteq B(c, R)`. -/
 private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_boundary [CompleteSpace V]
     {γ CB D q q' : ℝ} (hγ : 1 ≤ γ) (hCB : 0 < CB) (hD : 0 ≤ D) {H : Set E} {ν : E} {c₀ : ℝ}
     {T : V ≃ₗᵢ[ℝ] V} {g : E → V} {G : E → W} {p : ℝ≥0∞} (hν : ν ≠ 0)
@@ -262,9 +272,9 @@ private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_boundary [Complet
   exact le_of_le_two_pow_mul hγ0 hCB hD ht hR (average_nonneg fun x => by positivity)
     (Real.rpow_nonneg (average_nonneg fun x => by positivity) _) hX hY hZ h1 hP
 
-/-- **Chaining the interior estimate.** On a ball `B(c, t) ⊆ H` with `ρ ≤ t ≤ R`, a bound for the
-`L^γ` mean oscillation of `g` on `B(c, t)` by the averages over `B(c, R)` gives one on `B(c, ρ)`,
-through the interior estimate. -/
+/-- *Chaining the interior estimate.* On a ball $`B(c, t) \subseteq H` with $`\rho \le t \le R`, a
+bound for the $`L^{\gamma}` mean oscillation of {lean}`g` on $`B(c, t)` by the averages over
+$`B(c, R)` gives one on $`B(c, \rho)`, through the interior estimate. -/
 private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_interior {γ CI D q q' α β : ℝ}
     (hγ : 0 < γ) (hD : 0 ≤ D) {g : E → V} {G : E → W} {p : ℝ≥0∞} (hγp : ENNReal.ofReal γ ≤ p)
     (hgp : MemLp g p volume) (hGp : MemLp G p volume) (hq : q.HolderConjugate q')
@@ -331,18 +341,19 @@ private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_interior {γ CI D
         gcongr
     _ = _ := by ring
 
-/-- The constant `16^γ 16^(n+3) (C_I + 1) (C_B' + 1)` dominates every product `a b c` with
-`a ≤ 16^γ`, `b ≤ 16^(n+3)` and `c ≤ (C_I + 1) (C_B' + 1)`, the form of every constant arising in the
-case split of `setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace`. -/
+/-- The constant $`16^{\gamma} 16^{n+3} (C_I + 1) (C_B' + 1)` dominates every product
+{lean}`a * b * c` with $`a \le 16^{\gamma}`, $`b \le 16^{n+3}` and $`c \le (C_I + 1) (C_B' + 1)`,
+the form of every constant arising in the case split of
+{forward}`TauCeti.PDE.setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace`. -/
 private theorem mul_mul_le_sixteen_rpow_mul {γ CI CB a b c : ℝ} (ha : a ≤ 16 ^ γ)
     (hb0 : 0 ≤ b) (hb : b ≤ 16 ^ (n + 3)) (hc0 : 0 ≤ c) (hc : c ≤ (CI + 1) * (CB + 1)) :
     a * b * c ≤ 16 ^ γ * 16 ^ (n + 3) * (CI + 1) * (CB + 1) := by
   rw [mul_assoc _ (CI + 1)]
   gcongr
 
-/-- **The interior case of the case split.** If `B(c, R/4) ⊆ H` and `4ρ ≤ R`, the trivial bound on
-`B(c, R/4)` followed by the interior estimate bounds the `L^γ` mean oscillation of `g` on
-`B(c, ρ)` by the averages over `B(c, R)`. -/
+/-- *The interior case of the case split.* If $`B(c, R/4) \subseteq H` and $`4\rho \le R`, the
+trivial bound on $`B(c, R/4)` followed by the interior estimate bounds the $`L^{\gamma}` mean
+oscillation of {lean}`g` on $`B(c, \rho)` by the averages over $`B(c, R)`. -/
 private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_ball_subset
     {γ CI D q q' : ℝ} (hγ : 1 ≤ γ) (hCI : 0 ≤ CI) (hD : 0 ≤ D) {H : Set E} {g : E → V}
     {G : E → W} {p : ℝ≥0∞} (hγp : ENNReal.ofReal γ ≤ p) (hgp : MemLp g p volume)
@@ -377,8 +388,9 @@ private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_ball_subset
   exact setAverage_ball_norm_sub_setAverage_rpow_le_of_interior hγ0 hD hγp hgp hGp hq hqp hρ hρt
     (by linarith) (hI c ρ (R / 4) hρ hρt hball) hCI le_rfl htriv
 
-/-- The conversion closing the case split: a bound `α (ρ/R)^γ X + β (R/ρ)^(n+1) W` with
-`α, β ≤ M` and `R = κρ` is a bound `M κ^(-γ) X + M κ^(n+1) W`. -/
+/-- The conversion closing the case split: a bound
+$`\alpha (\rho/R)^{\gamma} X + \beta (R/\rho)^{n+1} W` with $`\alpha, \beta \le M` and
+$`R = \kappa\rho` is a bound $`M \kappa^{-\gamma} X + M \kappa^{n+1} W`. -/
 private theorem le_div_rpow_mul_add_of_exists {γ O X W M κ ρ : ℝ} (hκ : 1 ≤ κ) (hρ : 0 < ρ)
     (hX : 0 ≤ X) (hW : 0 ≤ W) (h : ∃ α β : ℝ, α ≤ M ∧ β ≤ M ∧
       O ≤ α * (ρ / (κ * ρ)) ^ γ * X + β * (κ * ρ / ρ) ^ (n + 1) * W) :
@@ -390,12 +402,14 @@ private theorem le_div_rpow_mul_add_of_exists {γ O X W M κ ρ : ℝ} (hκ : 1 
   calc O ≤ M * (κ ^ γ)⁻¹ * X + M * κ ^ (n + 1) * W := hbound.trans (by gcongr)
     _ = _ := by rw [div_eq_mul_inv]
 
-/-- **The case split for `κ ≥ 8`.** For `c` with `c₀ ≤ ⟪c, ν⟫` and `κ ≥ 8`, the `L^γ` mean
-oscillation of `g` on `B(c, ρ)` is at most `α (ρ/R)^γ X + β (R/ρ)^(n+1) W` with `R = κρ`, `X` and
-`W` the averages over `B(c, R)` and `α, β ≤ 16^γ 16^(n+3) (C_I + 1) (C_B' + 1)`. The proof splits
-according to the distance `d` from `c` to the hyperplane: if `d ≥ κρ/4` the interior estimate
-applies on `B(c, κρ/4) ⊆ H`; if `d ≤ ρ` the boundary bound applies to `B(c, ρ)`; otherwise the
-interior estimate on `B(c, d) ⊆ H` is followed by the boundary bound for `B(c, d)`. -/
+/-- *The case split for $`\kappa \ge 8`.* For {lean}`c` with {lean}`c₀ ≤ ⟪c, ν⟫_ℝ` and
+$`\kappa \ge 8`, the $`L^{\gamma}` mean oscillation of {lean}`g` on $`B(c, \rho)` is at most
+$`\alpha (\rho/R)^{\gamma} X + \beta (R/\rho)^{n+1} W` with $`R = \kappa\rho`, $`X` and {lean}`W`
+the averages over $`B(c, R)` and $`\alpha, \beta \le 16^{\gamma} 16^{n+3} (C_I + 1) (C_B' + 1)`. The
+proof splits according to the distance $`d` from {lean}`c` to the hyperplane: if
+$`d \ge \kappa\rho/4` the interior estimate applies on $`B(c, \kappa\rho/4) \subseteq H`; if
+$`d \le \rho` the boundary bound applies to $`B(c, \rho)`; otherwise the interior estimate on
+$`B(c, d) \subseteq H` is followed by the boundary bound for $`B(c, d)`. -/
 private theorem exists_setAverage_ball_norm_sub_setAverage_rpow_le_of_eight_le [CompleteSpace V]
     {γ CI CB D q q' : ℝ} (hγ : 1 ≤ γ) (hCI : 0 < CI) (hCB : 0 < CB) (hD : 0 ≤ D) {H : Set E}
     {ν : E} {c₀ : ℝ} {T : V ≃ₗᵢ[ℝ] V} {g : E → V} {G : E → W} {p : ℝ≥0∞} (hν : ν ≠ 0)
@@ -466,11 +480,13 @@ private theorem exists_setAverage_ball_norm_sub_setAverage_rpow_le_of_eight_le [
     · exact (mul_mul_le_sixteen_rpow_mul h116 zero_le_one h1 (by positivity)
         (hIB le_rfl)).trans_eq' (by ring)
 
-/-- **The mean oscillation bound on balls centred in the closed half-space.** For `c` with
-`c₀ ≤ ⟪c, ν⟫` and `κ ≥ 1`, the `L^γ` mean oscillation of `g` on `B(c, ρ)` is bounded by the
-averages over `B(c, κρ)`, in the form Krylov's sharp function method consumes. For `κ < 8` the
-trivial bound `2^γ κ^(n+1) ⨍_{B(c, κρ)} ‖g‖^γ` suffices; for `κ ≥ 8` this is the case split of
-`exists_setAverage_ball_norm_sub_setAverage_rpow_le_of_eight_le`. -/
+/-- *The mean oscillation bound on balls centred in the closed half-space.* For {lean}`c` with
+{lean}`c₀ ≤ ⟪c, ν⟫_ℝ` and $`\kappa \ge 1`, the $`L^{\gamma}` mean oscillation of {lean}`g` on
+$`B(c, \rho)` is bounded by the averages over $`B(c, \kappa\rho)`, in the form Krylov's sharp
+function method consumes. For $`\kappa < 8` the trivial bound
+$`2^{\gamma} \kappa^{n+1} \mathop{-\!\!\!\!\!\!\int}_{B(c, \kappa\rho)} \|g\|^{\gamma}` suffices;
+for $`\kappa \ge 8` this is the case split of
+{name}`exists_setAverage_ball_norm_sub_setAverage_rpow_le_of_eight_le`. -/
 private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace [CompleteSpace V]
     {γ CI CB D q q' : ℝ} (hγ : 1 ≤ γ) (hCI : 0 < CI) (hCB : 0 < CB) (hD : 0 ≤ D) {H : Set E}
     {ν : E} {c₀ : ℝ} {T : V ≃ₗᵢ[ℝ] V} {g : E → V} {G : E → W} {p : ℝ≥0∞} (hν : ν ≠ 0)
@@ -520,10 +536,11 @@ private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace [
     field_simp, show κ * ρ / ρ = κ by field_simp, Real.inv_rpow hκ0.le]
   field_simp
 
-/-- **The mean oscillation bound on every ball.** Up to the factor `2^γ`, the bound of
-`setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace` holds for balls centred anywhere:
-below the hyperplane, the reflection carries `B(c, ρ)` and `B(c, κρ)` onto the balls about `σ c`,
-and the symmetries of `g` and `G` preserve every average involved. -/
+/-- *The mean oscillation bound on every ball.* Up to the factor $`2^{\gamma}`, the bound of
+{name}`setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace` holds for balls centred
+anywhere: below the hyperplane, the reflection carries $`B(c, \rho)` and $`B(c, \kappa\rho)` onto
+the balls about $`\sigma c`, and the symmetries of {lean}`g` and {lean}`G` preserve every average
+involved. -/
 private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_reflection [CompleteSpace V]
     {γ CI CB D q q' : ℝ} (hγ : 1 ≤ γ) (hCI : 0 < CI) (hCB : 0 < CB) (hD : 0 ≤ D) {H : Set E}
     {ν : E} {c₀ : ℝ} {T : V ≃ₗᵢ[ℝ] V} {g : E → V} {G : E → W} {p : ℝ≥0∞} (hν : ν ≠ 0)
@@ -583,22 +600,24 @@ private theorem setAverage_ball_norm_sub_setAverage_rpow_le_of_reflection [Compl
   exact setAverage_ball_norm_sub_setAverage_rpow_le_of_closedHalfSpace hγ hCI hCB hD hν hH hgσ hGσ
     hγp hgp hGp hq hqp hI hB hc' hρ hκ
 
-/-- **Krylov's sharp function method at a flat boundary.** Let `1 ≤ γ < p < ∞` and let
-`C_I, C_B > 0`, `L ≥ 0`. There are constants `C` and `δ > 0`, depending only on `n`, `γ`, `p`,
-`C_I`, `C_B` and `L`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let
-`σ` be the reflection in its boundary hyperplane, let `T` be a linear isometric involution of `V`,
-and let `g ∈ Lᵖ(ℝ^{n+1}; V)` and `G ∈ Lᵖ(ℝ^{n+1}; W)` satisfy `g ∘ σ = -T ∘ g` and `‖G ∘ σ‖ = ‖G‖`.
-Write `D = (L^(γq' - 1) δ)^(1/q')` for Hölder conjugate exponents `q, q'`, and suppose that for
-all such `q, q'` with `γq ≤ p`:
+/-- *Krylov's sharp function method at a flat boundary.* Let $`1 \le \gamma < p < \infty` and let
+$`C_I, C_B > 0`, $`L \ge 0`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n`, {lean}`γ`, {lean}`p`, $`C_I`, $`C_B` and {lean}`L`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\sigma` be the reflection in
+its boundary hyperplane, let $`T` be a linear isometric involution of {lean}`V`, and let
+$`g \in L^p(\mathbb{R}^{n+1}; V)` and $`G \in L^p(\mathbb{R}^{n+1}; W)` satisfy
+$`g \circ \sigma = -T \circ g` and $`\|G \circ \sigma\| = \|G\|`. Write
+$`D = (L^{\gamma q' - 1} \delta)^{1/q'}` for Hölder conjugate exponents $`q, q'`, and suppose that
+for all such $`q, q'` with $`\gamma q \le p`:
 
-* for every ball `B(c, t) ⊆ H` and `0 < ρ ≤ t`,
-  `⨍_{B(c, ρ)} ‖g - g_{B(c, ρ)}‖^γ ≤ C_I (ρ/t)^γ ⨍_{B(c, t)} ‖g - g_{B(c, t)}‖^γ`
-  `  + C_I (t/ρ)^(n+1) (⨍_{B(c, t)} ‖G‖^γ + D (⨍_{B(c, t)} ‖g‖^(γq))^(1/q))`;
-* for every `z` on the hyperplane and `0 < s ≤ r` there is `P` with `T P = -P` and
-  `⨍_{B(z, s) ∩ H} ‖g - P‖^γ ≤ C_B (s/r)^γ ⨍_{B(z, r) ∩ H} ‖g‖^γ`
-  `  + C_B (r/s)^(n+1) (⨍_{B(z, r) ∩ H} ‖G‖^γ + D (⨍_{B(z, r) ∩ H} ‖g‖^(γq))^(1/q))`.
+* for every ball $`B(c, t) \subseteq H` and $`0 < \rho \le t`,
+  $`\mathop{-\!\!\!\!\!\!\int}_{B(c, \rho)} \|g - g_{B(c, \rho)}\|^{\gamma} \le C_I (\rho/t)^{\gamma} \mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|g - g_{B(c, t)}\|^{\gamma}`
+  $`{} + C_I (t/\rho)^{n+1} \left(\mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|G\|^{\gamma} + D \left(\mathop{-\!\!\!\!\!\!\int}_{B(c, t)} \|g\|^{\gamma q}\right)^{1/q}\right)`;
+* for every $`z` on the hyperplane and $`0 < s \le r` there is $`P` with $`T(P) = -P` and
+  $`\mathop{-\!\!\!\!\!\!\int}_{B(z, s) \cap H} \|g - P\|^{\gamma} \le C_B (s/r)^{\gamma} \mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|g\|^{\gamma}`
+  $`{} + C_B (r/s)^{n+1} \left(\mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|G\|^{\gamma} + D \left(\mathop{-\!\!\!\!\!\!\int}_{B(z, r) \cap H} \|g\|^{\gamma q}\right)^{1/q}\right)`.
 
-Then `‖g‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ}`. -/
+Then $`\|g\|_{L^p} \le C \|G\|_{L^p}`. -/
 theorem exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le [CompleteSpace V]
     {γ : ℝ} (hγ : 1 ≤ γ) {p : ℝ≥0∞} (hγp : ENNReal.ofReal γ < p) (hp_top : p ≠ ∞)
     {CI CB L : ℝ} (hCI : 0 < CI) (hCB : 0 < CB) (hL : 0 ≤ L) :

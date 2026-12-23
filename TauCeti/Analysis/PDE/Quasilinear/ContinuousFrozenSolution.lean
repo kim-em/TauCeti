@@ -21,91 +21,109 @@ import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.MetricSpace.Equicontinuity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.Cauchy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The frozen-coefficient map of a quasilinear problem on `C(closure Ω)`
+# The frozen-coefficient map of a quasilinear problem on $`C(\operatorname{closure}(\Omega))`
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded Lipschitz domain and consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain and consider the quasilinear
+Dirichlet problem
 
-`-div (A(x, u) ∇u) = f + div F` in `Ω`, `u = G` on `∂Ω`,
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` in $`\Omega`, $`u = G` on
+$`\partial\Omega`,
 
-with a Carathéodory coefficient `A`, every `A(·, s)` uniformly elliptic with constants `λ, Λ`,
-data `f ∈ Lʳ(Ω)`, `r > 1`, `r > (n + 1)/2`, and `F ∈ L^q(Ω; ℝⁿ⁺¹)`, `q > 2`, `q > n + 1`, and
-boundary values `g ∈ H¹(Ω)` whose value `G` is bounded and Lipschitz on `Ω`. The forcing enters as
-the functional `ℓ φ = ∫_Ω f φ - ∫_Ω F · ∇φ` on `H¹₀(Ω)`.
+with a Carathéodory coefficient $`A`, every $`A(\cdot, s)` uniformly elliptic with constants
+$`\lambda, \Lambda`, data $`f \in L^r(\Omega)`, $`r > 1`, $`r > (n + 1)/2`, and
+$`F \in L^q(\Omega; \mathbb{R}^{n+1})`, $`q > 2`, $`q > n + 1`, and boundary values
+$`g \in H^1(\Omega)` whose value $`G` is bounded and Lipschitz on $`\Omega`. The forcing enters as
+the functional
+$`\mathcal{l} \varphi = \int_{\Omega} f \varphi - \int_{\Omega} F \cdot \nabla\varphi` on
+$`H^1_0(\Omega)`.
 
-For `v ∈ C(closure Ω)`, freezing the coefficient at `v` gives the linear problem
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, whose unique weak solution is
-`TauCeti.PDE.frozenSolution A g ℓ v`. By the global Hölder estimate it has a representative that
-is Hölder continuous up to the boundary, so it defines an element `T v` of `C(closure Ω)`,
-realized as the space `closure Ω →ᵇ ℝ` of bounded continuous functions with the uniform norm. This
-file constructs the map `T = TauCeti.PDE.continuousFrozenSolution A g ℓ` from `C(closure Ω)` to
-itself and proves:
+For $`v \in C(\operatorname{closure}(\Omega))`, freezing the coefficient at $`v` gives the linear
+problem $`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, whose
+unique weak solution is {forward_lean}`TauCeti.PDE.frozenSolution A g ℓ v`. By the global Hölder
+estimate it has a representative that is Hölder continuous up to the boundary, so it defines an
+element $`T(v)` of $`C(\operatorname{closure}(\Omega))`, realized as the space
+$`\operatorname{closure}(\Omega) \to \mathbb{R}` ({name}`BoundedContinuousFunction`) of bounded
+continuous functions with the uniform norm. This file constructs the map
+{forward_lean}`T = TauCeti.PDE.continuousFrozenSolution A g ℓ` from
+$`C(\operatorname{closure}(\Omega))` to itself and proves:
 
-* `T v` is the unique element of `C(closure Ω)` agreeing almost everywhere on `Ω` with the frozen
-  solution (`TauCeti.PDE.eq_continuousFrozenSolution_iff`);
-* all the `T v` are `α`-Hölder with one constant, for every exponent `α` below an exponent
-  `α₀ > 0` and the Morrey gains `2 - (n + 1)/r` and `1 - (n + 1)/q`
-  (`TauCeti.PDE.exists_holderWith_continuousFrozenSolution`);
-* when `G` is continuous on `closure Ω`, every `T v` equals `G` on the frontier
-  (`TauCeti.PDE.continuousFrozenSolution_apply_of_mem_frontier`), since on a Lipschitz domain the
-  condition `u - g ∈ H¹₀(Ω)` between functions continuous up to the boundary is equality on the
-  frontier (`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`);
-* `T` is continuous (`TauCeti.PDE.continuous_continuousFrozenSolution`);
-* `T` has relatively compact range (`TauCeti.PDE.isCompact_closure_range_continuousFrozenSolution`);
-* the fixed points of `T` are exactly the continuous representatives on `closure Ω` of the weak
-  solutions of the quasilinear problem (`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`), and
-  there is one, by Schauder's theorem (`TauCeti.PDE.exists_isFixedPt_continuousFrozenSolution`);
-* the fixed points of `T` form a compact subset of `C(closure Ω)`
-  (`TauCeti.PDE.isCompact_fixedPoints_continuousFrozenSolution`).
+* $`T(v)` is the unique element of $`C(\operatorname{closure}(\Omega))` agreeing almost everywhere
+  on $`\Omega` with the frozen solution ({forward}`TauCeti.PDE.eq_continuousFrozenSolution_iff`);
+* all the $`T(v)` are $`\alpha`-Hölder with one constant, for every exponent $`\alpha` below an
+  exponent $`\alpha_0 > 0` and the Morrey gains $`2 - (n + 1)/r` and $`1 - (n + 1)/q`
+  ({forward}`TauCeti.PDE.exists_holderWith_continuousFrozenSolution`);
+* when $`G` is continuous on $`\operatorname{closure}(\Omega)`, every $`T(v)` equals $`G` on the
+  frontier ({forward}`TauCeti.PDE.continuousFrozenSolution_apply_of_mem_frontier`), since on a
+  Lipschitz domain the condition $`u - g \in H^1_0(\Omega)` between functions continuous up to the
+  boundary is equality on the frontier
+  ({name}`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`);
+* $`T` is continuous ({forward}`TauCeti.PDE.continuous_continuousFrozenSolution`);
+* $`T` has relatively compact range
+  ({forward}`TauCeti.PDE.isCompact_closure_range_continuousFrozenSolution`);
+* the fixed points of $`T` are exactly the continuous representatives on
+  $`\operatorname{closure}(\Omega)` of the weak solutions of the quasilinear problem
+  ({forward}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`), and there is one, by Schauder's
+  theorem ({forward}`TauCeti.PDE.exists_isFixedPt_continuousFrozenSolution`);
+* the fixed points of $`T` form a compact subset of $`C(\operatorname{closure}(\Omega))`
+  ({forward}`TauCeti.PDE.isCompact_fixedPoints_continuousFrozenSolution`).
 
-The file also realizes the Leray–Schauder deformation `v = θ • T v` of the fixed-point equation on
-`C(closure Ω)`. Since `T` is homogeneous in the data, `θ • T v` is the frozen-coefficient map with
-data `θ g` and `θ ℓ` (`TauCeti.PDE.smul_continuousFrozenSolution`), so:
+The file also realizes the Leray–Schauder deformation $`v = \theta \cdot T v` of the fixed-point
+equation on $`C(\operatorname{closure}(\Omega))`. Since $`T` is homogeneous in the data,
+$`\theta \cdot T v` is the frozen-coefficient map with data $`\theta g` and $`\theta \mathcal{l}`
+({forward}`TauCeti.PDE.smul_continuousFrozenSolution`), so:
 
-* `v = θ • T v` exactly when `v` is the continuous representative of a weak solution of the
-  quasilinear problem `-div (A(x, u) ∇u) = θ ℓ`, `u - θ g ∈ H¹₀(Ω)`
-  (`TauCeti.PDE.eq_smul_continuousFrozenSolution_iff`);
-* the solutions of `v = θ • T v` with `|θ| ≤ 1` are `α`-Hölder with one constant, uniformly in `θ`,
-  for every such exponent `α`
-  (`TauCeti.PDE.exists_holderWith_of_eq_smul_continuousFrozenSolution`);
-* for every compact set `s` of parameters, the solutions of `v = θ • T v` with `θ ∈ s` form a
-  compact subset of `C(closure Ω)`
-  (`TauCeti.PDE.isCompact_setOf_eq_smul_continuousFrozenSolution`). For `s = Icc 0 1` this is the
-  a priori bound of the Leray–Schauder method in Schaefer's form (`TauCeti.schaeferFixedPoint`).
+* $`v = \theta \cdot T v` exactly when $`v` is the continuous representative of a weak solution of
+  the quasilinear problem $`-\operatorname{div}(A(x, u) \nabla u) = \theta(\mathcal{l})`,
+  $`u - \theta g \in H^1_0(\Omega)` ({forward}`TauCeti.PDE.eq_smul_continuousFrozenSolution_iff`);
+* the solutions of $`v = \theta \cdot T v` with $`|\theta| \le 1` are $`\alpha`-Hölder with one
+  constant, uniformly in $`\theta`, for every such exponent $`\alpha`
+  ({forward}`TauCeti.PDE.exists_holderWith_of_eq_smul_continuousFrozenSolution`);
+* for every compact set $`s` of parameters, the solutions of $`v = \theta \cdot T v` with
+  $`\theta \in s` form a compact subset of $`C(\operatorname{closure}(\Omega))`
+  ({forward}`TauCeti.PDE.isCompact_setOf_eq_smul_continuousFrozenSolution`). For
+  {forward_lean}`s = Set.Icc (0 : ℝ) 1` this is the a priori bound of the Leray–Schauder method in
+  Schaefer's form ({name}`TauCeti.schaeferFixedPoint`).
 
-So `T` is a compact continuous self-map of the Banach space `C(closure Ω)`, the map of the classical
-Schauder approach to quasilinear equations. Its continuity and compactness come from those of the
-frozen solutions in `L²(Ω)` (`TauCeti.PDE.continuous_value_frozenSolution`,
-`TauCeti.PDE.isCompact_closure_range_value_frozenSolution`): the Hölder representatives form a
-uniformly equicontinuous family, so their convergence in measure on `Ω` is uniform
-(`MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn`), and uniform
-convergence on `Ω` is convergence in `C(closure Ω)`.
+So $`T` is a compact continuous self-map of the Banach space $`C(\operatorname{closure}(\Omega))`,
+the map of the classical Schauder approach to quasilinear equations. Its continuity and compactness
+come from those of the frozen solutions in $`L^2(\Omega)`
+({name}`TauCeti.PDE.continuous_value_frozenSolution`,
+{name}`TauCeti.PDE.isCompact_closure_range_value_frozenSolution`): the Hölder representatives form a
+uniformly equicontinuous family, so their convergence in measure on $`\Omega` is uniform
+({name}`MeasureTheory.TendstoInMeasure.tendstoUniformlyOn_of_uniformEquicontinuousOn`), and uniform
+convergence on $`\Omega` is convergence in $`C(\operatorname{closure}(\Omega))`.
 
 The same argument makes the continuous solutions stable under perturbation of the data. Let the
-coefficients `Aₖ → A` converge for almost every `x` locally uniformly in the second variable, with
-common constants `λ, Λ`, let the forcings `ℓₖ → ℓ` converge in `H⁻¹(Ω)`, given by data `fₖ`, `Fₖ`
-with norms in `Lʳ(Ω)` and `L^q(Ω)` bounded by one constant, and let the boundary values `gₖ → g`
-converge in `H¹(Ω)`, with values bounded by one constant and Lipschitz with one constant. Then:
+coefficients $`A_k \to A` converge for almost every $`x` locally uniformly in the second variable,
+with common constants $`\lambda, \Lambda`, let the forcings $`\mathcal{l}_k \to \mathcal{l}`
+converge in $`H^{-1}(\Omega)`, given by data $`f_k`, $`F_k` with norms in $`L^r(\Omega)` and
+$`L^q(\Omega)` bounded by one constant, and let the boundary values $`g_k \to g` converge in
+$`H^1(\Omega)`, with values bounded by one constant and Lipschitz with one constant. Then:
 
-* the continuous representatives `vₖ ∈ C(closure Ω)` of weak solutions of the problems with data
-  `(Aₖ, gₖ, ℓₖ)` have a subsequence converging in `C(closure Ω)` to the continuous representative
-  of a weak solution of the problem with data `(A, g, ℓ)` (in the `TauCeti.PDE` namespace,
-  `exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq`);
+* the continuous representatives $`v_k \in C(\operatorname{closure}(\Omega))` of weak solutions of
+  the problems with data $`(A_k, g_k, \mathcal{l}_k)` have a subsequence converging in
+  $`C(\operatorname{closure}(\Omega))` to the continuous representative of a weak solution of the
+  problem with data $`(A, g, \mathcal{l})` (in the TauCeti.PDE namespace,
+  {forward (full := TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq)}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq`);
 * the continuous solutions depend upper semicontinuously on the data: an open subset of
-  `C(closure Ω)` containing those of the limit problem contains those of the `k`-th problem for
-  all large `k`
-  (`TauCeti.PDE.eventually_setOf_exists_forall_energyFormH1_quasilinear_eq_subset`).
+  $`C(\operatorname{closure}(\Omega))` containing those of the limit problem contains those of the
+  $`k`-th problem for all large $`k`
+  ({forward}`TauCeti.PDE.eventually_setOf_exists_forall_energyFormH1_quasilinear_eq_subset`).
 
-The weak solutions converge in `H¹(Ω)` along a subsequence by the stability theorem
-`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`,
-so their values converge in `L²(Ω)`. The bounds on the data give one Hölder bound for all the
-`vₖ`, by the global Hölder estimate, so this convergence is uniform on `Ω`. In dimension at least
-two, convergence in `H¹(Ω)` alone does not control the uniform norm.
+The weak solutions converge in $`H^1(\Omega)` along a subsequence by the stability theorem
+{name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`,
+so their values converge in $`L^2(\Omega)`. The bounds on the data give one Hölder bound for all the
+$`v_k`, by the global Hölder estimate, so this convergence is uniform on $`\Omega`. In dimension at
+least two, convergence in $`H^1(\Omega)` alone does not control the uniform norm.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 11.3 (quasilinear equations by Schauder's theorem in a space of continuous functions,
   with Hölder estimates uniform in the frozen coefficient) and Theorem 8.29 (the global Hölder
   estimate).
@@ -125,7 +143,8 @@ namespace PDE
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 open scoped Classical in
-/-- The function on `ℝⁿ⁺¹` equal to `v` on `closure Ω` and to `0` off it. -/
+/-- The function on $`\mathbb{R}^{n+1}` equal to {lean}`v` on $`\operatorname{closure}(\Omega)` and
+to $`0` off it. -/
 private def extendClosure (v : closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ) :
     EuclideanSpace ℝ (Fin (n + 1)) → ℝ :=
   fun x => if hx : x ∈ closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) then v ⟨x, hx⟩
@@ -165,8 +184,9 @@ private theorem memLp_extendClosure
   · exact v.norm_coe_le_norm _
   · simp
 
-/-- A bounded continuous function on `closure Ω` that agrees almost everywhere on `Ω` with `w`
-extends to a function on `ℝⁿ⁺¹` that agrees almost everywhere on `Ω` with `w`. -/
+/-- A bounded continuous function on $`\operatorname{closure}(\Omega)` that agrees almost everywhere
+on $`\Omega` with {lean}`w` extends to a function on $`\mathbb{R}^{n+1}` that agrees almost
+everywhere on $`\Omega` with {lean}`w`. -/
 private theorem extendClosure_ae_eq
     {u : closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ}
     {w : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -176,8 +196,9 @@ private theorem extendClosure_ae_eq
   filter_upwards [h, ae_restrict_mem Omega.isOpen.measurableSet] with x hx hxΩ
   rw [extendClosure_of_mem u (subset_closure hxΩ), hx]
 
-/-- Two bounded continuous functions on `closure Ω` that agree almost everywhere on `Ω` with the
-same function `w` are equal; this is `IsOpen.ext_closure_of_ae_eq` in the form used below. -/
+/-- Two bounded continuous functions on $`\operatorname{closure}(\Omega)` that agree almost
+everywhere on $`\Omega` with the same function {lean}`w` are equal; this is
+{name}`IsOpen.ext_closure_of_ae_eq` in the form used below. -/
 private theorem eq_of_ae_eq_of_ae_eq
     {u u' : closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ}
     {w : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -200,8 +221,8 @@ private theorem holderOnWith_extendClosure
     rw [extendClosure_of_mem u hx, extendClosure_of_mem u hy]
     exact hu ⟨x, hx⟩ ⟨y, hy⟩
 
-/-- Bounded continuous functions on `closure Ω` that are `α`-Hölder with one constant, `α > 0`,
-extend to a family uniformly equicontinuous on `Ω`. -/
+/-- Bounded continuous functions on $`\operatorname{closure}(\Omega)` that are {lean}`α`-Hölder with
+one constant, $`\alpha > 0`, extend to a family uniformly equicontinuous on $`\Omega`. -/
 private theorem uniformEquicontinuousOn_extendClosure {ι : Type*}
     {u : ι → closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ} {C α : ℝ≥0}
     (hα : 0 < α) (hu : ∀ i, HolderWith C α (u i)) :
@@ -210,8 +231,9 @@ private theorem uniformEquicontinuousOn_extendClosure {ι : Type*}
   HolderOnWith.uniformEquicontinuousOn _ hα fun i =>
     (holderOnWith_extendClosure (hu i)).mono subset_closure
 
-/-- Two bounded continuous functions on `closure Ω` whose extensions are within `c` of each other
-at each point of `Ω` are within `c` of each other in the uniform distance. -/
+/-- Two bounded continuous functions on $`\operatorname{closure}(\Omega)` whose extensions are
+within {lean}`c` of each other at each point of $`\Omega` are within {lean}`c` of each other in the
+uniform distance. -/
 private theorem dist_le_of_forall_dist_extendClosure_le
     (u u' : closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))),
@@ -220,8 +242,8 @@ private theorem dist_le_of_forall_dist_extendClosure_le
   BoundedContinuousFunction.dist_le_of_forall_mem _ _ hc fun x hx => by
     simpa only [extendClosure_of_mem _ (subset_closure hx)] using h x hx
 
-/-- A sequence of bounded continuous functions on `closure Ω` whose extensions are uniformly Cauchy
-on `Ω` is Cauchy for the uniform distance. -/
+/-- A sequence of bounded continuous functions on $`\operatorname{closure}(\Omega)` whose extensions
+are uniformly Cauchy on $`\Omega` is Cauchy for the uniform distance. -/
 private theorem cauchySeq_of_uniformCauchySeqOn_extendClosure
     {v : ℕ → closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ}
     (hv : UniformCauchySeqOn (fun k => extendClosure (v k)) atTop
@@ -236,14 +258,15 @@ private theorem cauchySeq_of_uniformCauchySeqOn_extendClosure
 variable {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {lam Lam : ℝ}
 
-/-- **The frozen-coefficient map on `C(closure Ω)`.** For `v` a bounded continuous function on
-`closure Ω`, `continuousFrozenSolution A g ℓ v` is the continuous function on `closure Ω` that
-agrees almost everywhere on `Ω` with the weak solution `u` of the linear Dirichlet problem
-`-div (A(x, v) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)` (`TauCeti.PDE.frozenSolution`), when there is one, and `0`
-otherwise.
+/-- *The frozen-coefficient map on $`C(\operatorname{closure}(\Omega))`.* For {lean}`v` a bounded
+continuous function on $`\operatorname{closure}(\Omega)`, {lean}`continuousFrozenSolution A g ℓ v`
+is the continuous function on $`\operatorname{closure}(\Omega)` that agrees almost everywhere on
+$`\Omega` with the weak solution $`u` of the linear Dirichlet problem
+$`-\operatorname{div}(A(x, v) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`
+({name}`TauCeti.PDE.frozenSolution`), when there is one, and $`0` otherwise.
 
 On a bounded Lipschitz domain and for the data of the global Hölder estimate there always is one
-(`TauCeti.PDE.eq_continuousFrozenSolution_iff`). -/
+({forward}`TauCeti.PDE.eq_continuousFrozenSolution_iff`). -/
 def continuousFrozenSolution
     (A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (g : W1p volume Omega 2) (ℓ : StrongDual ℝ (W1p0 volume Omega 2))
@@ -263,8 +286,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : W1p volume Omega 2} {G : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {K₀ K₁ : ℝ≥0}
   {ℓ : StrongDual ℝ (W1p0 volume Omega 2)} {r q : ℝ≥0}
 
-/-- A continuous function on `closure Ω` agreeing almost everywhere on `Ω` with the frozen solution
-at `v` is `T v`. -/
+/-- A continuous function on $`\operatorname{closure}(\Omega)` agreeing almost everywhere on
+$`\Omega` with the frozen solution at {lean}`v` is $`T(v)`. -/
 private theorem continuousFrozenSolution_eq_of_ae_eq
     {v u : closure (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →ᵇ ℝ}
     (h : ∀ᵐ x ∂volume.restrict Omega,
@@ -278,9 +301,9 @@ private theorem continuousFrozenSolution_eq_of_ae_eq
   rw [continuousFrozenSolution, dite_eq_left hex]
   exact eq_of_ae_eq_of_ae_eq hex.choose_spec h
 
-/-- The frozen solutions have representatives that are Hölder on `Ω` with one constant, at every
-exponent below an exponent `α₀ > 0` and the two Morrey gains, by the global Hölder estimate applied
-to the frozen coefficients. -/
+/-- The frozen solutions have representatives that are Hölder on $`\Omega` with one constant, at
+every exponent below an exponent $`\alpha_0 > 0` and the two Morrey gains, by the global Hölder
+estimate applied to the frozen coefficients. -/
 private theorem exists_forall_exists_ae_eq_and_holderOnWith
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -315,9 +338,9 @@ private theorem exists_forall_exists_ae_eq_and_holderOnWith
     (fun φ => (forall_energyFormH1_frozenSolution_eq hA hAm hAc hb g ℓ hw φ).trans (hℓ φ))
     hgG hG hG0⟩
 
-/-- If the frozen solutions have representatives that are `α`-Hölder on `Ω` with one constant `C`,
-then every `T v` agrees almost everywhere on `Ω` with the frozen solution at `v` and is `α`-Hölder
-with constant `C`. -/
+/-- If the frozen solutions have representatives that are {lean}`α`-Hölder on $`\Omega` with one
+constant {lean}`C`, then every $`T(v)` agrees almost everywhere on $`\Omega` with the frozen
+solution at {lean}`v` and is {lean}`α`-Hölder with constant {lean}`C`. -/
 private theorem forall_holderWith_and_ae_eq_of_forall_exists_ae_eq_and_holderOnWith
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) {α C : ℝ≥0}
     (hα : 0 < α) (hrep : ∀ w : EuclideanSpace ℝ (Fin (n + 1)) → ℝ,
@@ -341,8 +364,8 @@ private theorem forall_holderWith_and_ae_eq_of_forall_exists_ae_eq_and_holderOnW
   rw [continuousFrozenSolution_eq_of_ae_eq hspec]
   exact ⟨hu, hspec⟩
 
-/-- Under the hypotheses of the global Hölder estimate, every `T v` agrees almost everywhere on `Ω`
-with the frozen solution at `v`, and all the `T v` are Hölder with one exponent and one
+/-- Under the hypotheses of the global Hölder estimate, every $`T(v)` agrees almost everywhere on
+$`\Omega` with the frozen solution at $`v`, and all the $`T(v)` are Hölder with one exponent and one
 constant. -/
 private theorem exists_forall_holderWith_and_ae_eq
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
@@ -374,14 +397,18 @@ private theorem exists_forall_holderWith_and_ae_eq
   obtain ⟨C, hrep⟩ := hrep hα hαα₀ (by rwa [← hcard]) (by rwa [← hcard])
   exact ⟨α, C, hα, forall_holderWith_and_ae_eq_of_forall_exists_ae_eq_and_holderOnWith hb hα hrep⟩
 
-/-- **The defining property of the frozen-coefficient map on `C(closure Ω)`.** Let `Ω ⊆ ℝⁿ⁺¹` be a
-bounded Lipschitz domain, let `r > 1` with `r > (n + 1)/2`, and let `q > 2` with `q > n + 1`.
-Let `A` be a Carathéodory coefficient on `Ω` with every `A(·, s)` uniformly elliptic with
-constants `λ, Λ`, let `f ∈ Lʳ(Ω)`, `F ∈ L^q(Ω; ℝⁿ⁺¹)` and `ℓ φ = ∫_Ω f φ - ∫_Ω F · ∇φ`,
-and let `g ∈ H¹(Ω)` have a value `G` that is bounded and Lipschitz on `Ω`. For
-`v ∈ C(closure Ω)` and any `w` agreeing with `v` on `Ω`, a function `u ∈ C(closure Ω)` is
-`T v = continuousFrozenSolution A g ℓ v` exactly when it agrees almost everywhere on `Ω` with the
-weak solution of `-div (A(x, w) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`. -/
+/-- *The defining property of the frozen-coefficient map on $`C(\operatorname{closure}(\Omega))`.*
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain, let $`r > 1` with
+$`r > (n + 1)/2`, and let $`q > 2` with $`q > n + 1`. Let {lean}`A` be a Carathéodory coefficient on
+$`\Omega` with every $`A(\cdot, s)` uniformly elliptic with constants $`\lambda, \Lambda`, let
+$`f \in L^r(\Omega)`, $`F \in L^q(\Omega; \mathbb{R}^{n+1})` and
+$`\mathcal{l} \varphi = \int_{\Omega} f \varphi - \int_{\Omega} F \cdot \nabla\varphi`, and let
+$`g \in H^1(\Omega)` have a value {lean}`G` that is bounded and Lipschitz on $`\Omega`. For
+$`v \in C(\operatorname{closure}(\Omega))` and any {lean}`w` agreeing with {lean}`v` on $`\Omega`, a
+function $`u \in C(\operatorname{closure}(\Omega))` is
+$`T(v) = \operatorname{continuousFrozenSolution}(A, g, \mathcal{l}, v)` exactly when it agrees
+almost everywhere on $`\Omega` with the weak solution of
+$`-\operatorname{div}(A(x, w) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`. -/
 theorem eq_continuousFrozenSolution_iff
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -417,11 +444,12 @@ theorem eq_continuousFrozenSolution_iff
     exact (hT v).2
   · exact fun hu => eq_of_ae_eq_of_ae_eq hu (hT v).2
 
-/-- **A uniform Hölder bound for the frozen-coefficient map.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, there is an exponent `α₀ > 0` such that for every
-exponent `α` with `0 < α < min α₀ (2 - (n + 1)/r) (1 - (n + 1)/q)` there is `C` such that every
-`continuousFrozenSolution A g ℓ v`, `v ∈ C(closure Ω)`, is `α`-Hölder on `closure Ω` with
-constant `C`. -/
+/-- *A uniform Hölder bound for the frozen-coefficient map.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, there is an exponent $`\alpha_0 > 0` such that
+for every exponent $`\alpha` with $`0 < \alpha < \min \alpha_0 (2 - (n + 1)/r) (1 - (n + 1)/q)`
+there is $`C` such that every {forward_lean}`continuousFrozenSolution A g ℓ v`,
+$`v \in C(\operatorname{closure}(\Omega))`, is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)`
+with constant $`C`. -/
 theorem exists_holderWith_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -448,12 +476,15 @@ theorem exists_holderWith_continuousFrozenSolution
   exact ⟨C, fun v =>
     (forall_holderWith_and_ae_eq_of_forall_exists_ae_eq_and_holderOnWith hb hα hrep v).1⟩
 
-/-- **The frozen-coefficient map takes the boundary values.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, if the boundary values `G` are moreover continuous on
-`closure Ω`, then every `T v = continuousFrozenSolution A g ℓ v` equals `G` at every point of the
-frontier of `Ω`. In particular so does every fixed point of `T`, the continuous representative of a
-weak solution of the quasilinear problem (`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`):
-the condition `u - g ∈ H¹₀(Ω)` is attained as the classical boundary condition `u = G` on `∂Ω`. -/
+/-- *The frozen-coefficient map takes the boundary values.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, if the boundary values {lean}`G` are moreover
+continuous on $`\operatorname{closure}(\Omega)`, then every
+$`T(v) = \operatorname{continuousFrozenSolution}(A, g, \mathcal{l}, v)` equals {lean}`G` at every
+point of the frontier of $`\Omega`. In particular so does every fixed point of $`T`, the continuous
+representative of a weak solution of the quasilinear problem
+({forward}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`): the condition
+$`u - g \in H^1_0(\Omega)` is attained as the classical boundary condition $`u = G` on
+$`\partial\Omega`. -/
 theorem continuousFrozenSolution_apply_of_mem_frontier
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -485,9 +516,10 @@ theorem continuousFrozenSolution_apply_of_mem_frontier
     hx
   rwa [extendClosure_of_mem _ (frontier_subset_closure hx)] at heq
 
-/-- **The frozen-coefficient map is continuous on `C(closure Ω)`.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, `continuousFrozenSolution A g ℓ` is continuous for
-the uniform norm on `C(closure Ω)`. -/
+/-- *The frozen-coefficient map is continuous on $`C(\operatorname{closure}(\Omega))`.* Under the
+hypotheses of {name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`,
+{lean}`continuousFrozenSolution A g ℓ` is continuous for the uniform norm on
+$`C(\operatorname{closure}(\Omega))`. -/
 theorem continuous_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -537,9 +569,10 @@ theorem continuous_continuousFrozenSolution
   rw [dist_comm]
   exact (hw x hx).le
 
-/-- **The frozen-coefficient map is compact on `C(closure Ω)`.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, the range of `continuousFrozenSolution A g ℓ` is
-relatively compact in `C(closure Ω)`. -/
+/-- *The frozen-coefficient map is compact on $`C(\operatorname{closure}(\Omega))`.* Under the
+hypotheses of {name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, the range of
+{lean}`continuousFrozenSolution A g ℓ` is relatively compact in
+$`C(\operatorname{closure}(\Omega))`. -/
 theorem isCompact_closure_range_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -584,8 +617,10 @@ theorem isCompact_closure_range_continuousFrozenSolution
     (uniformEquicontinuousOn_extendClosure hα fun k => (hT _).1)
   simpa only [comp_def, hv] using cauchySeq_of_uniformCauchySeqOn_extendClosure hcauchy
 
-/-- The fixed points of the frozen-coefficient map at a `v` where `T v` represents the frozen
-solution: `v` is fixed exactly when it represents a weak solution of the quasilinear problem. -/
+/-- The fixed points of the frozen-coefficient map at a {lean}`v` where $`T(v)` represents the
+frozen solution: {lean}`v` is fixed exactly when it represents a weak solution of the quasilinear
+problem.
+-/
 private theorem isFixedPt_continuousFrozenSolution_iff_of_ae_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -626,10 +661,11 @@ private theorem isFixedPt_continuousFrozenSolution_iff_of_ae_eq
     rw [hfrozen] at hvu
     exact eq_of_ae_eq_of_ae_eq hTv hvu
 
-/-- **The fixed points of the frozen-coefficient map are the solutions.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, `v ∈ C(closure Ω)` is a fixed point of
-`continuousFrozenSolution A g ℓ` exactly when it agrees almost everywhere on `Ω` with a weak
-solution `u ∈ H¹(Ω)` of the quasilinear problem `-div (A(x, u) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`. -/
+/-- *The fixed points of the frozen-coefficient map are the solutions.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, $`v \in C(\operatorname{closure}(\Omega))` is a
+fixed point of {lean}`continuousFrozenSolution A g ℓ` exactly when it agrees almost everywhere on
+$`\Omega` with a weak solution $`u \in H^1(\Omega)` of the quasilinear problem
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`. -/
 theorem isFixedPt_continuousFrozenSolution_iff
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -657,10 +693,11 @@ theorem isFixedPt_continuousFrozenSolution_iff
     hF hℓ hgG hG hG0
   exact isFixedPt_continuousFrozenSolution_iff_of_ae_eq hA hAm hAc hb (hT v).2
 
-/-- **Schauder's theorem for the frozen-coefficient map.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, `continuousFrozenSolution A g ℓ` has a fixed point
-in `C(closure Ω)`; by `TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff` it is the continuous
-representative on `closure Ω` of a weak solution of the quasilinear problem. -/
+/-- *Schauder's theorem for the frozen-coefficient map.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, {lean}`continuousFrozenSolution A g ℓ` has a
+fixed point in $`C(\operatorname{closure}(\Omega))`; by
+{name}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff` it is the continuous representative on
+$`\operatorname{closure}(\Omega)` of a weak solution of the quasilinear problem. -/
 theorem exists_isFixedPt_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -685,12 +722,13 @@ theorem exists_isFixedPt_continuousFrozenSolution
       hgG hG hG0).continuousOn (mapsTo_univ _ _) hK
   exact ⟨v, hv⟩
 
-/-- **The continuous solutions of the quasilinear problem form a compact set.** Under the
-hypotheses of `TauCeti.PDE.eq_continuousFrozenSolution_iff`, the fixed points of
-`continuousFrozenSolution A g ℓ` form a compact subset of `C(closure Ω)`. By
-`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff` they are the continuous representatives on
-`closure Ω` of the weak solutions of `-div (A(x, u) ∇u) = ℓ`, `u - g ∈ H¹₀(Ω)`, and by
-`TauCeti.PDE.exists_isFixedPt_continuousFrozenSolution` there is one. -/
+/-- *The continuous solutions of the quasilinear problem form a compact set.* Under the hypotheses
+of {name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, the fixed points of
+{lean}`continuousFrozenSolution A g ℓ` form a compact subset of
+$`C(\operatorname{closure}(\Omega))`. By {name}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`
+they are the continuous representatives on $`\operatorname{closure}(\Omega)` of the weak solutions
+of $`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}`, $`u - g \in H^1_0(\Omega)`, and by
+{name}`TauCeti.PDE.exists_isFixedPt_continuousFrozenSolution` there is one. -/
 theorem isCompact_fixedPoints_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -715,10 +753,11 @@ theorem isCompact_fixedPoints_continuousFrozenSolution
 
 /-! ### The Leray–Schauder deformation -/
 
-/-- **The frozen-coefficient map is homogeneous in the data.** Scaling the boundary values `g`
-and the forcing `ℓ` by `θ` scales `T v = continuousFrozenSolution A g ℓ v` by `θ`, for every
-`v ∈ C(closure Ω)`. This holds whether or not the frozen solution at `v` has a continuous
-representative on `closure Ω`. -/
+/-- *The frozen-coefficient map is homogeneous in the data.* Scaling the boundary values {lean}`g`
+and the forcing {lean}`ℓ` by {lean}`θ` scales
+$`T(v) = \operatorname{continuousFrozenSolution}(A, g, \mathcal{l}, v)` by {lean}`θ`, for every
+$`v \in C(\operatorname{closure}(\Omega))`. This holds whether or not the frozen solution at
+{lean}`v` has a continuous representative on $`\operatorname{closure}(\Omega)`. -/
 theorem smul_continuousFrozenSolution
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -758,15 +797,18 @@ theorem smul_continuousFrozenSolution
     simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, hx hxc, hxv]
     field_simp
 
-/-- **The Leray–Schauder deformation on `C(closure Ω)`.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, let `T = continuousFrozenSolution A g ℓ`. Then
-`v ∈ C(closure Ω)` solves the deformed equation `v = θ • T v` exactly when it agrees almost
-everywhere on `Ω` with a weak solution `u` of the quasilinear problem with scaled data,
+/-- *The Leray–Schauder deformation on $`C(\operatorname{closure}(\Omega))`.* Under the hypotheses
+of {name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, let
+{forward_lean}`T = continuousFrozenSolution A g ℓ`. Then $`v \in C(\operatorname{closure}(\Omega))`
+solves the deformed equation $`v = \theta \cdot T v` exactly when it agrees almost everywhere on
+$`\Omega` with a weak solution $`u` of the quasilinear problem with scaled data,
 
-`-div (A(x, u) ∇u) = θ ℓ` in `Ω`, `u - θ g ∈ H¹₀(Ω)`.
+$`-\operatorname{div}(A(x, u) \nabla u) = \theta(\mathcal{l})` in $`\Omega`,
+$`u - \theta g \in H^1_0(\Omega)`.
 
-At `θ = 1` these are the fixed points of `T` (`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`),
-and at `θ = 0` the only solution is `v = 0`. -/
+At $`\theta = 1` these are the fixed points of $`T`
+({name}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`), and at $`\theta = 0` the only solution
+is $`v = 0`. -/
 theorem eq_smul_continuousFrozenSolution_iff
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -801,13 +843,14 @@ theorem eq_smul_continuousFrozenSolution_iff
     with x hx hxv hxc
   simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, hx hxc, hxv]
 
-/-- **A Hölder bound uniform along the Leray–Schauder deformation.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, there is an exponent `α₀ > 0` such that for every
-exponent `α` with `0 < α < min α₀ (2 - (n + 1)/r) (1 - (n + 1)/q)` there is `C` such that every
-solution `v ∈ C(closure Ω)` of `v = θ • continuousFrozenSolution A g ℓ v` with `|θ| ≤ 1` is
-`α`-Hölder on `closure Ω` with constant `C`. By `TauCeti.PDE.eq_smul_continuousFrozenSolution_iff`
-these are the continuous representatives of the weak solutions of the quasilinear problems with
-data `θ g` and `θ ℓ`. -/
+/-- *A Hölder bound uniform along the Leray–Schauder deformation.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, there is an exponent $`\alpha_0 > 0` such that
+for every exponent $`\alpha` with $`0 < \alpha < \min \alpha_0 (2 - (n + 1)/r) (1 - (n + 1)/q)`
+there is $`C` such that every solution $`v \in C(\operatorname{closure}(\Omega))` of
+$`v = \theta \cdot \operatorname{continuousFrozenSolution}(A, g, \mathcal{l}, v)` with
+$`|\theta| \le 1` is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with constant $`C`. By
+{name}`TauCeti.PDE.eq_smul_continuousFrozenSolution_iff` these are the continuous representatives of
+the weak solutions of the quasilinear problems with data $`\theta g` and $`\theta \mathcal{l}`. -/
 theorem exists_holderWith_of_eq_smul_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -836,13 +879,15 @@ theorem exists_holderWith_of_eq_smul_continuousFrozenSolution
   refine ((hT v).smul θ).mono (mul_le_of_le_one_right zero_le ?_)
   rwa [← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs, NNReal.coe_one]
 
-/-- **Compactness along the Leray–Schauder deformation.** Under the hypotheses of
-`TauCeti.PDE.eq_continuousFrozenSolution_iff`, for every compact set `s` of parameters the
-solutions `v ∈ C(closure Ω)` of `v = θ • continuousFrozenSolution A g ℓ v` with `θ ∈ s` form a
-compact subset of `C(closure Ω)`. For `s = Icc 0 1` they are bounded uniformly in `θ`, which is the
-a priori bound of Schaefer's theorem `TauCeti.schaeferFixedPoint`; by
-`TauCeti.PDE.eq_smul_continuousFrozenSolution_iff` they are the continuous representatives of the
-weak solutions of the quasilinear problems with data `θ g` and `θ ℓ`. -/
+/-- *Compactness along the Leray–Schauder deformation.* Under the hypotheses of
+{name}`TauCeti.PDE.eq_continuousFrozenSolution_iff`, for every compact set {lean}`s` of parameters
+the solutions $`v \in C(\operatorname{closure}(\Omega))` of
+$`v = \theta \cdot \operatorname{continuousFrozenSolution}(A, g, \mathcal{l}, v)` with
+$`\theta \in s` form a compact subset of $`C(\operatorname{closure}(\Omega))`. For
+{lean}`s = Icc 0 1` they are bounded uniformly in $`\theta`, which is the a priori bound of
+Schaefer's theorem {name}`TauCeti.schaeferFixedPoint`; by
+{name}`TauCeti.PDE.eq_smul_continuousFrozenSolution_iff` they are the continuous representatives of
+the weak solutions of the quasilinear problems with data $`\theta g` and $`\theta \mathcal{l}`. -/
 theorem isCompact_setOf_eq_smul_continuousFrozenSolution
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -867,10 +912,11 @@ theorem isCompact_setOf_eq_smul_continuousFrozenSolution
 
 /-! ### Stability of the continuous solutions under perturbation of the data -/
 
-/-- The continuous representatives on `closure Ω` of the weak solutions of quasilinear problems
-are `α`-Hölder with one exponent, and with a constant depending only on bounds `M` for the norms
-of `f` and `F` and on the bound `K₀` and Lipschitz constant `K₁` of the boundary values. This is
-the global Hölder estimate, read on `C(closure Ω)`. -/
+/-- The continuous representatives on $`\operatorname{closure}(\Omega)` of the weak solutions of
+quasilinear problems are $`\alpha`-Hölder with one exponent, and with a constant depending only on
+bounds $`M` for the norms of $`f` and $`F` and on the bound $`K_0` and Lipschitz constant $`K_1` of
+the boundary values. This is the global Hölder estimate, read on
+$`C(\operatorname{closure}(\Omega))`. -/
 private theorem exists_forall_holderWith_of_ae_eq_value
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -935,22 +981,27 @@ variable {An : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin 
   {gn : ℕ → W1p volume Omega 2} {Gn : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
   {ℓn : ℕ → StrongDual ℝ (W1p0 volume Omega 2)} {M : ℝ≥0}
 
-/-- **Stability of the quasilinear Dirichlet problem in `C(closure Ω)`.** Let `Ω ⊆ ℝⁿ⁺¹` be a
-bounded Lipschitz domain, let `r > 1` with `r > (n + 1)/2`, and let `q > 2` with `q > n + 1`. Let
-`Aₖ` be Carathéodory coefficients on `Ω`, uniformly elliptic and bounded with common constants
-`λ, Λ`, converging for almost every `x ∈ Ω` locally uniformly in the second variable to a
-coefficient `A` with the same bounds. Let the forcings `ℓₖ φ = ∫_Ω fₖ φ - ∫_Ω Fₖ · ∇φ` converge,
-`ℓₖ → ℓ` in `H⁻¹(Ω)`, with `‖fₖ‖_{Lʳ(Ω)}` and `‖Fₖ‖_{L^q(Ω)}` bounded by one constant `M`, and let
-the boundary values converge, `gₖ → g` in `H¹(Ω)`, with values `Gₖ` bounded by one constant `K₀`
-and Lipschitz on `Ω` with one constant `K₁`.
+/-- *Stability of the quasilinear Dirichlet problem in $`C(\operatorname{closure}(\Omega))`.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain, let $`r > 1` with
+$`r > (n + 1)/2`, and let $`q > 2` with $`q > n + 1`. Let $`A_k` be Carathéodory coefficients on
+$`\Omega`, uniformly elliptic and bounded with common constants $`\lambda, \Lambda`, converging for
+almost every $`x \in \Omega` locally uniformly in the second variable to a coefficient {lean}`A`
+with the same bounds. Let the forcings
+$`\mathcal{l}_k \varphi = \int_{\Omega} f_k \varphi - \int_{\Omega} F_k \cdot \nabla\varphi`
+converge, $`\mathcal{l}_k \to \mathcal{l}` in $`H^{-1}(\Omega)`, with $`\|f_k\|_{L^r(\Omega)}` and
+$`\|F_k\|_{L^q(\Omega)}` bounded by one constant {lean}`M`, and let the boundary values converge,
+$`g_k \to g` in $`H^1(\Omega)`, with values $`G_k` bounded by one constant {lean}`K₀` and Lipschitz
+on $`\Omega` with one constant {lean}`K₁`.
 
-If each `uₖ ∈ H¹(Ω)` solves the problem with data `(Aₖ, gₖ, ℓₖ)`,
+If each $`u_k \in H^1(\Omega)` solves the problem with data $`(A_k, g_k, \mathcal{l}_k)`,
 
-`-div (Aₖ(x, uₖ) ∇uₖ) = ℓₖ` in `Ω`, `uₖ - gₖ ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A_k(x, u_k) \nabla u_k) = \mathcal{l}_k` in $`\Omega`,
+$`u_k - g_k \in H^1_0(\Omega)`,
 
-and `vₖ ∈ C(closure Ω)` agrees almost everywhere on `Ω` with `uₖ`, then along a subsequence `uₖ`
-converges in `H¹(Ω)` to a solution `u` of the problem with data `(A, g, ℓ)` and `vₖ` converges
-uniformly on `closure Ω` to a `v ∈ C(closure Ω)` agreeing almost everywhere on `Ω` with `u`. -/
+and $`v_k \in C(\operatorname{closure}(\Omega))` agrees almost everywhere on $`\Omega` with $`u_k`,
+then along a subsequence $`u_k` converges in $`H^1(\Omega)` to a solution $`u` of the problem with
+data $`(A, g, \mathcal{l})` and $`v_k` converges uniformly on $`\operatorname{closure}(\Omega)` to a
+$`v \in C(\operatorname{closure}(\Omega))` agreeing almost everywhere on $`\Omega` with $`u`. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -1026,13 +1077,14 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tend
   filter_upwards [tendstoInMeasure_ae_unique hmeas' hmeas] with x hx hxc
   rw [← extendClosure_of_mem v hxc, hx]
 
-/-- **Upper semicontinuity in `C(closure Ω)` of the continuous solutions.** Under the
-hypotheses of
-`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq`, in
-the `TauCeti.PDE` namespace, let `U` be an open subset of `C(closure Ω)` containing the continuous
-representative on `closure Ω` of every weak solution of the limit problem with data `(A, g, ℓ)`.
-Then for all large `k`, `U` contains the continuous representative of every weak solution of the
-problem with data `(Aₖ, gₖ, ℓₖ)`. -/
+/-- *Upper semicontinuity in $`C(\operatorname{closure}(\Omega))` of the continuous solutions.*
+Under the hypotheses of
+{name}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq_of_ae_eq`,
+in the TauCeti.PDE namespace, let {lean}`U` be an open subset of
+$`C(\operatorname{closure}(\Omega))` containing the continuous representative on
+$`\operatorname{closure}(\Omega)` of every weak solution of the limit problem with data
+$`(A, g, \mathcal{l})`. Then for all large $`k`, {lean}`U` contains the continuous representative of
+every weak solution of the problem with data $`(A_k, g_k, \mathcal{l}_k)`. -/
 theorem eventually_setOf_exists_forall_energyFormH1_quasilinear_eq_subset
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))

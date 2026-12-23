@@ -9,6 +9,9 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.VariableCoefficie
 
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates with compactly supported Hessian
@@ -25,12 +28,12 @@ with the Hölder modulus of the coefficients.
 
 ## Main declaration
 
-* `TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_support_subset_closedBall`: the global
-  Hölder estimate for the Hessian of a function whose Hessian is supported in a ball.
+* {forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_support_subset_closedBall`: the
+  global Hölder estimate for the Hessian of a function whose Hessian is supported in a ball.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, proof of the interior Schauder estimate by freezing coefficients and localization.
 -/
 
@@ -47,25 +50,24 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Schauder estimate for a Hessian supported in a ball.** Let `0 < α < 1`. There is
-`C > 0`, depending only on dimension and `α`, with the following property. Let `a` be
-`α`-Hölder entrywise with constant `L` on the support ball, and suppose `a x₀` has
-ellipticity bounds `λ, Λ`,
-with `λ > 0`. Put
+/-- *Schauder estimate for a Hessian supported in a ball.* Let $`0 < \alpha < 1`. There is
+$`C > 0`, depending only on dimension and {lean}`α`, with the following property. Let $`a` be
+{lean}`α`-Hölder entrywise with constant $`L` on the support ball, and suppose $`a x_0` has
+ellipticity bounds $`\lambda, \Lambda`,
+with $`\lambda > 0`. Put
 
-`Lu = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu`.
+$`Lu = \sum_{ij} a_{ij} \partial_{ij} u`.
 
-If the Hessian of a global `C²` function `u` is supported in the closed ball of radius `R`
-about `x₀` and is globally `α`-Hölder a priori, then the scale condition
+If the Hessian of a global $`C^2` function $`u` is supported in the closed ball of radius $`R`
+about $`x_0` and is globally {lean}`α`-Hölder a priori, then the scale condition
 
-`2 κ (n+1)² (L Rᵅ + 2ᵅ L rᵅ) ≤ λ`,
+$`2 \kappa (n+1)^2 (L R^{\alpha} + 2^{\alpha} L r^{\alpha}) \le \lambda`,
 
-where `κ = C (Λ / λ)^(1 + (n+1)/4 + α/2)`, implies the estimate
+where $`\kappa = C (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`, implies the estimate
 
-`[D²u]ᵅ ≤ 2 κ ([Lu]ᵅ / λ + ((n+1)² 2ᵅ L / λ |Bᵣ|⁻¹/²
-  + r^(-(n+1)/2-α)) ‖D²u‖₂)`.
+$`[D^2 u]^{\alpha} \le 2 \kappa \left( [Lu]^{\alpha} / \lambda + \left( (n+1)^2 2^{\alpha} L / \lambda \, |B_r|^{-1/2} + r^{-(n+1)/2-\alpha} \right) \|D^2 u\|_2 \right)`.
 
-Thus no uniform comparison of `a` with one constant matrix is assumed: the support condition
+Thus no uniform comparison of $`a` with one constant matrix is assumed: the support condition
 allows the coefficients to be retracted to the support ball and frozen at its centre. -/
 theorem exists_holderWith_iteratedFDeriv_two_of_support_subset_closedBall
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :

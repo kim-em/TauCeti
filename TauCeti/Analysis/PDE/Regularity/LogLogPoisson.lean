@@ -18,51 +18,54 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An unbounded solution of Poisson's equation with datum in `L^{d/2}`
+# An unbounded solution of Poisson's equation with datum in $`L^{d/2}`
 
-On the unit ball `B ⊆ ℝᵈ`, `d ≥ 3`, the function
+On the unit ball $`B \subseteq \mathbb{R}^d`, $`d \ge 3`, the function
 
-`u(x) = log log (4 / ‖x‖) - log log 4`
+$`u(x) = \log \log (4 / \|x\|) - \log \log 4`
 
-vanishes on the unit sphere and tends to `∞` at the origin. Writing `r = ‖x‖` and
-`L = log (4 / r) > 1`, its gradient is `∇u(x) = -x / (r² L)`, of size `1 / (r L)`, and away from the
-origin
+vanishes on the unit sphere and tends to $`\infty` at the origin. Writing $`r = \|x\|` and
+$`L = \log (4 / r) > 1`, its gradient is $`\nabla u(x) = -x / (r^2 L)`, of size $`1 / (r L)`, and
+away from the origin
 
-`-Δu = ((d - 2) L + 1) / (r² L²)`.
+$`-\Delta u = ((d - 2) L + 1) / (r^2 L^2)`.
 
-This datum `f` is positive and at most `(d - 1) / (r² L)`, so `f ^ (d / 2)` is at most a multiple of
-`r⁻ᵈ L^{-d/2}`, whose radial profile `1 / (r L ^ (d / 2))` is integrable at `0` because
-`d / 2 > 1`. Hence `f ∈ L^{d/2}(B)`, and so `f ∈ Lᵠ(B)` for every `q ≤ d / 2`.
+This datum $`f` is positive and at most $`(d - 1) / (r^2 L)`, so $`f^{d / 2}` is at most a multiple
+of $`r^{-d} L^{-d/2}`, whose radial profile $`1 / (r L^{d / 2})` is integrable at $`0` because
+$`d / 2 > 1`. Hence $`f \in L^{d/2}(B)`, and so $`f \in L^q(B)` for every $`q \le d / 2`.
 
-The gradient field `-x / (r² L)` has its classical derivative, of size `O(r⁻²)`, as weak derivative
-across the origin, because `r⁻²` is integrable in dimension `d ≥ 3` and the field is small there in
-mean (`TauCeti.HasWeakFDerivOn.of_diff_singleton`); and `u` lies in `H¹(B)` with this gradient
-(`TauCeti.hasWeakFDerivOn_logLogInterior`). So `u` is a weak solution of `-Δu = f`. It lies in
-`H¹₀(B)` although it is unbounded, because its superlevel sets `{u ≥ k}`, `k > 0`, are closed balls
-inside `B` (`TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`). Since
-`d / 2 > 2d / (d + 2)`, the datum acts continuously on `H¹₀(B)` and the weak equation holds against
-all of `H¹₀(B)`.
+The gradient field $`-x / (r^2 L)` has its classical derivative, of size $`O(r^{-2})`, as weak
+derivative across the origin, because $`r^{-2}` is integrable in dimension $`d \ge 3` and the field
+is small there in mean ({name}`TauCeti.HasWeakFDerivOn.of_diff_singleton`); and $`u` lies in
+$`H^1(B)` with this gradient ({name}`TauCeti.hasWeakFDerivOn_logLogInterior`). So $`u` is a weak
+solution of $`-\Delta u = f`. It lies in $`H^1_0(B)` although it is unbounded, because its
+superlevel sets $`\{u \ge k\}`, $`k > 0`, are closed balls inside $`B`
+({name}`TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`). Since $`d / 2 > 2d / (d + 2)`,
+the datum acts continuously on $`H^1_0(B)` and the weak equation holds against all of $`H^1_0(B)`.
 
-The global Hölder estimate for the Dirichlet problem with a datum in `Lᵠ`,
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, assumes `q > d / 2`, and its
-Hölder exponent is below `2 - d / q`, which tends to `0` as `q ↓ d / 2`. The example shows that the
-assumption cannot be weakened to `q ≤ d / 2`: the solution is not essentially bounded near the
-origin
-(`TauCeti.PDE.exists_forall_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_memLp_top`),
-while a Hölder continuous function on the bounded set `B` is bounded. The pure power data
-`‖x‖ ^ (-γ)`, `γ < 2`, which show that the exponent `2 - d / q` cannot be raised
-(`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`),
+The global Hölder estimate for the Dirichlet problem with a datum in $`L^q`,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`,
+assumes $`q > d / 2`, and its Hölder exponent is below $`2 - d / q`, which tends to $`0` as
+$`q \downarrow d / 2`. The example shows that the assumption cannot be weakened to $`q \le d / 2`:
+the solution is not essentially bounded near the origin
+({forward}`TauCeti.PDE.exists_forall_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_memLp_top`),
+while a Hölder continuous function on the bounded set $`B` is bounded. The pure power data
+$`\|x\|^{-\gamma}`, $`\gamma < 2`, which show that the exponent $`2 - d / q` cannot be raised
+({name (scope := "TauCeti.Analysis.PDE.Regularity.RadialPoisson")}`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`),
 do not reach this case: their solutions are Hölder continuous.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.15 (global boundedness of weak solutions for data in `Lᵠ`, `q > d / 2`) and
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.15 (global boundedness of weak solutions for data in $`L^q`, $`q > d / 2`) and
   Theorem 8.29 (the global Hölder estimate).
-* L. C. Evans, *Partial Differential Equations*, §5.6.3 (the example `log log (1 / |x|)` of an
-  unbounded `W^{1,d}` function).
+* L. C. Evans, _Partial Differential Equations_, §5.6.3 (the example $`\log \log (1 / |x|)` of an
+  unbounded $`W^{1,d}` function).
 -/
 
 public section
@@ -80,28 +83,28 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The gradient field and its derivative -/
 
-/-- For `0 < r ≤ 1`, the inner logarithm `log (4 / r)` exceeds `1`. -/
+/-- For $`0 < r \le 1`, the inner logarithm $`\log (4 / r)` exceeds $`1`. -/
 private theorem one_lt_log_four_div {r : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) :
     1 < Real.log (4 / r) := by
   rw [Real.log_div four_ne_zero hr0.ne', Real.log_four_eq]
   linarith [Real.log_nonpos hr0.le hr1, Real.log_two_gt_d9]
 
-/-- The power `‖x‖ ^ (-2)` is `(‖x‖ ^ 2)⁻¹`. -/
+/-- The power $`\|x\|^{-2}` is $`(\|x\|^2)^{-1}`. -/
 private theorem norm_rpow_neg_two (x : EuclideanSpace ℝ ι) : ‖x‖ ^ (-2 : ℝ) = (‖x‖ ^ 2)⁻¹ := by
   rw [Real.rpow_neg (norm_nonneg x), Real.rpow_two]
 
-/-- The gradient `-(log (4 / ‖x‖))⁻¹ ‖x‖⁻² x` of `log log (4 / ‖x‖)`. -/
+/-- The gradient $`-(\log (4 / \|x\|))^{-1} \|x\|^{-2} x` of $`\log \log (4 / \|x\|)`. -/
 private def logLogGradient (x : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   (-(Real.log (4 / ‖x‖))⁻¹) • (‖x‖ ^ (-2 : ℝ) • x)
 
-/-- The classical derivative of `TauCeti.PDE.logLogGradient` away from the origin. -/
+/-- The classical derivative of {name}`TauCeti.PDE.logLogGradient` away from the origin. -/
 private def logLogHessian (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι :=
   (-(Real.log (4 / ‖x‖))⁻¹) • (‖x‖ ^ (-2 : ℝ) • ContinuousLinearMap.id ℝ _ +
       ((-2 * ‖x‖ ^ ((-2 : ℝ) - 2)) • innerSL ℝ x).smulRight x) +
     ((-(Real.log (4 / ‖x‖) ^ 2)⁻¹ * (‖x‖ ^ 2)⁻¹) • innerSL ℝ x).smulRight (‖x‖ ^ (-2 : ℝ) • x)
 
-/-- The datum `((d - 2) log (4 / ‖x‖) + 1) / (‖x‖² log (4 / ‖x‖)²)` of the example. -/
+/-- The datum $`((d - 2) \log (4 / \|x\|) + 1) / (\|x\|^2 \log (4 / \|x\|)^2)` of the example. -/
 private def logLogDatum (x : EuclideanSpace ℝ ι) : ℝ :=
   ((Fintype.card ι - 2) * Real.log (4 / ‖x‖) + 1) / (‖x‖ ^ 2 * Real.log (4 / ‖x‖) ^ 2)
 
@@ -113,7 +116,7 @@ private theorem measurable_logLogDatum : Measurable (logLogDatum (ι := ι)) := 
   unfold logLogDatum
   fun_prop
 
-/-- On the closed unit ball, `‖∇u(x)‖ ≤ ‖x‖⁻¹`. -/
+/-- On the closed unit ball, $`\|\nabla u(x)\| \le \|x\|^{-1}`. -/
 private theorem norm_logLogGradient_le {x : EuclideanSpace ℝ ι} (hx : ‖x‖ ≤ 1) :
     ‖logLogGradient x‖ ≤ ‖x‖ ^ (-1 : ℝ) := by
   rcases eq_or_ne x 0 with rfl | hx0
@@ -128,7 +131,8 @@ private theorem norm_logLogGradient_le {x : EuclideanSpace ℝ ι} (hx : ‖x‖
     Real.norm_of_nonneg (by linarith), h]
   exact mul_le_of_le_one_left (by positivity) (inv_le_one_of_one_le₀ hL.le)
 
-/-- Away from the origin, the classical derivative of `log log (4 / ‖x‖)` is `⟪∇u(x), ·⟫`. -/
+/-- Away from the origin, the classical derivative of $`\log \log (4 / \|x\|)` is
+$`\langle \nabla u(x), \cdot \rangle`. -/
 private theorem fderiv_logLogInterior_eq {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0) (hx : ‖x‖ < 4) :
     fderiv ℝ logLogInterior x = innerSL ℝ (logLogGradient x) := by
   rw [(hasFDerivAt_logLogInterior (mem_ball_zero_iff.2 hx) hx0).fderiv,
@@ -139,7 +143,8 @@ private theorem fderiv_logLogInterior_eq {x : EuclideanSpace ℝ ι} (hx0 : x �
     inner_smul_left, RCLike.conj_to_real, norm_rpow_neg_two]
   field_simp
 
-/-- Away from the origin, `log (4 / ‖y‖)` has derivative `-‖x‖⁻² ⟪x, ·⟫`. -/
+/-- Away from the origin, $`\log (4 / \|y\|)` has derivative
+$`-\|x\|^{-2} \langle x, \cdot \rangle`. -/
 private theorem hasFDerivAt_log_four_div_norm {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0) :
     HasFDerivAt (fun y : EuclideanSpace ℝ ι ↦ Real.log (4 / ‖y‖))
       (0 - (‖x‖ ^ 2)⁻¹ • innerSL ℝ x) x := by
@@ -148,7 +153,7 @@ private theorem hasFDerivAt_log_four_div_norm {x : EuclideanSpace ℝ ι} (hx0 :
   filter_upwards [isOpen_ne.mem_nhds hx0] with y hy
   simp [Real.log_div four_ne_zero (norm_ne_zero_iff.2 hy)]
 
-/-- Away from the origin, the gradient field has derivative `TauCeti.PDE.logLogHessian`. -/
+/-- Away from the origin, the gradient field has derivative {name}`TauCeti.PDE.logLogHessian`. -/
 private theorem hasFDerivAt_logLogGradient {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0)
     (hx : ‖x‖ < 4) : HasFDerivAt logLogGradient (logLogHessian x) x := by
   have hL : Real.log (4 / ‖x‖) ≠ 0 :=
@@ -162,7 +167,7 @@ private theorem hasFDerivAt_logLogGradient {x : EuclideanSpace ℝ ι} (hx0 : x 
   congr 2
   ring
 
-/-- Away from the origin, the divergence of the gradient field is `-f`. -/
+/-- Away from the origin, the divergence of the gradient field is $`-f`. -/
 private theorem trace_logLogHessian {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0)
     (hx : ‖x‖ < 4) : LinearMap.trace ℝ (EuclideanSpace ℝ ι) (logLogHessian x) = -logLogDatum x := by
   have h0 : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx0
@@ -175,7 +180,7 @@ private theorem trace_logLogHessian {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0)
   field_simp
   ring
 
-/-- On the closed unit ball away from the origin, `‖D∇u(x)‖ ≤ 4 ‖x‖⁻²`. -/
+/-- On the closed unit ball away from the origin, $`\|D\nabla u(x)\| \le 4 \|x\|^{-2}`. -/
 private theorem norm_logLogHessian_le {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0) (hx : ‖x‖ ≤ 1) :
     ‖logLogHessian x‖ ≤ 4 * ‖x‖ ^ (-2 : ℝ) := by
   have h0 := norm_pos_iff.2 hx0
@@ -206,8 +211,8 @@ private theorem norm_logLogHessian_le {x : EuclideanSpace ℝ ι} (hx0 : x ≠ 0
 
 /-! ### Weak derivatives across the origin -/
 
-/-- In dimension `d ≥ 3`, on the unit ball the gradient field has its classical derivative as weak
-derivative, across the origin. -/
+/-- In dimension $`d \ge 3`, on the unit ball the gradient field has its classical derivative as
+weak derivative, across the origin. -/
 private theorem hasWeakFDerivOn_logLogGradient (hd : 3 ≤ Fintype.card ι) :
     HasWeakFDerivOn volume (⟨ball 0 1, isOpen_ball⟩ : Opens (EuclideanSpace ℝ ι))
       logLogGradient logLogHessian := by
@@ -249,8 +254,8 @@ private theorem hasWeakFDerivOn_logLogGradient (hd : 3 ≤ Fintype.card ι) :
 
 /-! ### The datum -/
 
-/-- In dimension `d ≥ 3` the function `(‖x‖² log (4 / ‖x‖))⁻¹` lies in `L^{d/2}` of the unit ball:
-the radial profile of its `d / 2`-th power is `(r log (4 / r) ^ (d / 2))⁻¹`. -/
+/-- In dimension $`d \ge 3` the function $`(\|x\|^2 \log (4 / \|x\|))^{-1}` lies in $`L^{d/2}` of
+the unit ball: the radial profile of its $`d / 2`-th power is $`(r \log (4 / r)^{d / 2})^{-1}`. -/
 private theorem memLp_inv_norm_sq_mul_log_four_div (hd : 3 ≤ Fintype.card ι) :
     MemLp (fun x : EuclideanSpace ℝ ι ↦ (‖x‖ ^ 2 * Real.log (4 / ‖x‖))⁻¹)
       (Fintype.card ι / 2 : ℝ≥0) (volume.restrict (ball (0 : EuclideanSpace ℝ ι) 1)) := by
@@ -293,7 +298,7 @@ private theorem memLp_inv_norm_sq_mul_log_four_div (hd : 3 ≤ Fintype.card ι) 
     Real.mul_rpow (by positivity) (by positivity), hpow]
   field_simp
 
-/-- In dimension `d ≥ 3` the datum lies in `L^{d/2}` of the unit ball. -/
+/-- In dimension $`d \ge 3` the datum lies in $`L^{d/2}` of the unit ball. -/
 private theorem memLp_logLogDatum (hd : 3 ≤ Fintype.card ι) :
     MemLp (logLogDatum (ι := ι)) (Fintype.card ι / 2 : ℝ≥0)
       (volume.restrict (ball (0 : EuclideanSpace ℝ ι) 1)) := by
@@ -324,8 +329,8 @@ private theorem memLp_logLogDatum (hd : 3 ≤ Fintype.card ι) :
 
 /-! ### The Dirichlet problem -/
 
-/-- The superlevel sets of `log log (4 / ‖x‖) - log log 4` on the unit ball are closed balls inside
-it. -/
+/-- The superlevel sets of $`\log \log (4 / \|x\|) - \log \log 4` on the unit ball are closed balls
+inside it. -/
 private theorem exists_isCompact_logLogInterior_sub {k : ℝ} (hk : 0 < k) :
     ∃ K, IsCompact K ∧ K ⊆ ball (0 : EuclideanSpace ℝ ι) 1 ∧
       ∀ x ∈ ball (0 : EuclideanSpace ℝ ι) 1,
@@ -354,8 +359,9 @@ private theorem exists_isCompact_logLogInterior_sub {k : ℝ} (hk : 0 < k) :
   rw [le_div_iff₀ h0] at hkx
   linarith
 
-/-- **The weak equation.** In dimension `d ≥ 3`, an element of `H¹(B)` equal to
-`log log (4 / ‖x‖)` on the unit ball `B` is a weak solution of `-Δu = f` against test functions. -/
+/-- *The weak equation.* In dimension $`d \ge 3`, an element of $`H^1(B)` equal to
+$`\log \log (4 / \|x\|)` on the unit ball $`B` is a weak solution of $`-\Delta u = f` against test
+functions. -/
 private theorem energyFormH1_ofTestFunctionₗ_eq_of_value_ae_eq_logLogInterior [DecidableEq ι]
     (hd : 3 ≤ Fintype.card ι)
     {u : W1p volume (⟨ball 0 1, isOpen_ball⟩ : Opens (EuclideanSpace ℝ ι)) 2}
@@ -384,18 +390,18 @@ private theorem energyFormH1_ofTestFunctionₗ_eq_of_value_ae_eq_logLogInterior 
   rw [smul_eq_mul, trace_logLogHessian hx0 ((mem_ball_zero_iff.1 hx).trans (by norm_num))]
   ring
 
-/-- **The critical exponent `q = d / 2` of the global Hölder estimate.** Let `B` be the unit ball of
-`ℝᵈ`, `d ≥ 3`. There are a datum `f` lying in `Lᵠ(B)` for every `q ≤ d / 2` and a weak solution
-`u ∈ H¹₀(B)` of the Dirichlet problem `-Δu = f` in `B`, `u = 0` on `∂B`, that is
-`∫_B ∇v · ∇u = ∫_B f v` for every `v ∈ H¹₀(B)`, which is not essentially bounded on any
-neighbourhood of the origin.
+/-- *The critical exponent $`q = d / 2` of the global Hölder estimate.* Let $`B` be the unit ball of
+$`\mathbb{R}^d`, $`d \ge 3`. There are a datum $`f` lying in $`L^q(B)` for every $`q \le d / 2` and
+a weak solution $`u \in H^1_0(B)` of the Dirichlet problem $`-\Delta u = f` in $`B`, $`u = 0` on
+$`\partial B`, that is $`\int_B \nabla v \cdot \nabla u = \int_B f v` for every $`v \in H^1_0(B)`,
+which is not essentially bounded on any neighbourhood of the origin.
 
-For `q > d / 2` the global Hölder estimate on bounded Lipschitz domains
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`) gives every such weak
-solution a Hölder continuous, hence bounded, representative; this theorem shows that the condition
-`q > d / 2` cannot be dropped, even for the Laplacian on a ball. The example is
-`u(x) = log log (4 / ‖x‖) - log log 4` with
-`f(x) = ((d - 2) log (4 / ‖x‖) + 1) / (‖x‖² log (4 / ‖x‖)²)`. -/
+For $`q > d / 2` the global Hölder estimate on bounded Lipschitz domains
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`)
+gives every such weak solution a Hölder continuous, hence bounded, representative; this theorem
+shows that the condition $`q > d / 2` cannot be dropped, even for the Laplacian on a ball. The
+example is $`u(x) = \log \log (4 / \|x\|) - \log \log 4` with
+$`f(x) = ((d - 2) \log (4 / \|x\|) + 1) / (\|x\|^2 \log (4 / \|x\|)^2)`. -/
 theorem exists_forall_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_memLp_top
     [DecidableEq ι] (hd : 3 ≤ Fintype.card ι) :
     ∃ f : EuclideanSpace ℝ ι → ℝ, (∀ q : ℝ≥0∞, q ≤ Fintype.card ι / 2 →

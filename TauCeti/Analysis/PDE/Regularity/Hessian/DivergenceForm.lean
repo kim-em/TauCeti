@@ -14,76 +14,87 @@ import TauCeti.Analysis.PDE.Regularity.HigherOrder
 import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
 import TauCeti.Analysis.Sobolev.WeakDeriv.Classical
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of the second derivatives for divergence-form equations
 
-Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be open, and let `u ∈ H¹(Ω)` be a weak solution of
+Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`,
 
-that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, where `a` is uniformly elliptic on `Ω`,
-its entries are `C¹` on `Ω` with locally `α`-Hölder derivatives, and `f ∈ L²(Ω)` is locally
-`α`-Hölder. This file proves that the second derivatives of `u` are locally `α`-Hölder
-(`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`):
-on every open `V` whose closure is compact and contained in `Ω`, each weak derivative `∂ₑu` lies in
-`H¹(V)`, and the precise representative of its gradient is `α`-Hölder on every compact subset of
-`V`. So the second weak derivatives of a weak solution of an equation with `C^{1,α}` coefficients
-and `C^α` data have locally `α`-Hölder representatives: this is interior `C^{2,α}` regularity. In
-classical form, `u` agrees almost everywhere with a function that is `C²` on `Ω` and whose second
-derivative is `α`-Hölder on every compact subset of `Ω`
-(`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`). No
-boundary condition on `u` and no regularity of `∂Ω` are used. For `a = 1` this
-is the qualitative content of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`, which also
-gives an explicit constant.
+that is $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, where $`a` is uniformly elliptic on $`\Omega`, its entries are $`C^1` on
+$`\Omega` with locally $`\alpha`-Hölder derivatives, and $`f \in L^2(\Omega)` is locally
+$`\alpha`-Hölder. This file proves that the second derivatives of $`u` are locally $`\alpha`-Hölder
+({forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`):
+on every open $`V` whose closure is compact and contained in $`\Omega`, each weak derivative
+$`\partial_e u` lies in $`H^1(V)`, and the precise representative of its gradient is
+$`\alpha`-Hölder on every compact subset of $`V`. So the second weak derivatives of a weak solution
+of an equation with $`C^{1,\alpha}` coefficients and $`C^{\alpha}` data have locally
+$`\alpha`-Hölder representatives: this is interior $`C^{2,\alpha}` regularity. In classical form,
+$`u` agrees almost everywhere with a function that is $`C^2` on $`\Omega` and whose second
+derivative is $`\alpha`-Hölder on every compact subset of $`\Omega`
+({forward (full := TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn)}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`).
+No boundary condition on $`u` and no regularity of $`\partial\Omega` are used. For $`a = 1` this is
+the qualitative content of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Holder")}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`,
+which also gives an explicit constant.
 
-Divergence-form equations with coefficients that are only `C^α` have solutions in `C^{1,α}` and
-no better
-(`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm` is the
-corresponding estimate); one more derivative of the coefficients buys one more derivative
-of the solution. This is the linear step of the regularity bootstrap for quasilinear equations
-`-div(A(x, u) ∇u) = f`: once `∇u` is Hölder, the coefficient `x ↦ A(x, u(x))` is `C^{1,β}` when
-`A` is, and the theorem applies to `u` as a solution of a linear equation.
+Divergence-form equations with coefficients that are only $`C^{\alpha}` have solutions in
+$`C^{1,\alpha}` and no better
+({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`
+is the corresponding estimate); one more derivative of the coefficients buys one more derivative of
+the solution. This is the linear step of the regularity bootstrap for quasilinear equations
+$`-\operatorname{div}(A(x, u) \nabla u) = f`: once $`\nabla u` is Hölder, the coefficient
+$`x \mapsto A(x, u(x))` is $`C^{1,\beta}` when $`A` is, and the theorem applies to $`u` as a
+solution of a linear equation.
 
 ## The argument
 
-* **The differentiated equation.** Since the bilinear forms of `a` are locally Lipschitz,
-  `u ∈ H²(V)`, so `d = ∂ₑu` lies in `H¹(V)`, and moving `∂ₑ` across the energy form shows that `d`
-  solves `-∂ᵢ(aⁱʲ ∂ⱼd) = -div G` in `V`, with the field `G = -f e - (∂ₑa) ∇u`
-  (`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`).
-  Since `∂ₑa` is only Hölder, the term `div((∂ₑa) ∇u)` is kept as a divergence datum rather than
-  expanded.
-* **The datum is Hölder.** Since `f` is bounded near a compact set, the Schauder estimate for a
+* *The differentiated equation.* Since the bilinear forms of $`a` are locally Lipschitz,
+  $`u \in H^2(V)`, so $`d = \partial_e u` lies in $`H^1(V)`, and moving $`\partial_e` across the
+  energy form shows that $`d` solves $`-\partial_i(a^{ij} \partial_j d) = -\operatorname{div} G` in
+  $`V`, with the field $`G = -f e - (\partial_e a) \nabla u`
+  ({name (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`).
+  Since $`\partial_e a` is only Hölder, the term $`\operatorname{div}((\partial_e a) \nabla u)` is
+  kept as a divergence datum rather than expanded.
+* *The datum is Hölder.* Since $`f` is bounded near a compact set, the Schauder estimate for a
   bounded scalar datum
-  (`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`)
-  makes the precise representative of `∇u` `α`-Hölder there. Products of bounded Hölder functions
-  are Hölder (`ContinuousLinearMap.exists_holderOnWith_comp₂_of_isCompact`), so `G`, written with
-  this representative, is `α`-Hölder near the compact set.
-* **Schauder for `d`.** The Schauder estimate for a divergence datum
-  (`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`)
-  applied to `d` gives the conclusion.
+  ({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`)
+  makes the precise representative of $`\nabla u` $`\alpha`-Hölder there. Products of bounded Hölder
+  functions are Hölder ({name}`ContinuousLinearMap.exists_holderOnWith_comp₂_of_isCompact`), so
+  $`G`, written with this representative, is $`\alpha`-Hölder near the compact set.
+* *Schauder for $`d`.* The Schauder estimate for a divergence datum
+  ({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`)
+  applied to $`d` gives the conclusion.
 
 ## Main declarations
 
-* `exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`:
-  interior `C^{2,α}` regularity for divergence-form equations with `C^{1,α}` coefficients.
-* `exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`: the same
-  in classical form, a `C²` representative with locally `α`-Hölder second derivative. The
-  continuous representatives of the second weak derivatives give `C¹` representatives of the first
-  derivatives (`TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`),
-  which assemble into a `C¹` derivative of `u`.
-* `exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm`: the divergence datum
-  `G = -f e - (∂ₑa) P` of the differentiated equation is Hölder on a compact set where the
-  derivatives of the coefficients, the data and the field `P` are.
-* `energyFormH1_eq_setIntegral_inner_of_eq_neg_sub`: the differentiated equation written with the
-  divergence datum `G = -f e - (∂ₑa) ∇u`, for any representative of `∇u` and on any relatively
-  compact `V ≤ Ω`, such as a half-ball at a flat boundary.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn)}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`:
+  interior $`C^{2,\alpha}` regularity for divergence-form equations with $`C^{1,\alpha}`
+  coefficients.
+* {forward (full := TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn)}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`:
+  the same in classical form, a $`C^2` representative with locally $`\alpha`-Hölder second
+  derivative. The continuous representatives of the second weak derivatives give $`C^1`
+  representatives of the first derivatives
+  ({name}`TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`), which
+  assemble into a $`C^1` derivative of $`u`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm)}`exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm`:
+  the divergence datum $`G = -f e - (\partial_e a) P` of the differentiated equation is Hölder on a
+  compact set where the derivatives of the coefficients, the data and the field $`P` are.
+* {forward (full := TauCeti.PDE.energyFormH1_eq_setIntegral_inner_of_eq_neg_sub)}`energyFormH1_eq_setIntegral_inner_of_eq_neg_sub`:
+  the differentiated equation written with the divergence datum
+  $`G = -f e - (\partial_e a) \nabla u`, for any representative of $`\nabla u` and on any relatively
+  compact $`V \le \Omega`, such as a half-ball at a flat boundary.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.10 (differentiating the equation) and Theorem 8.32 (the `C^{1,α}` estimate).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.10 (differentiating the equation) and Theorem 8.32 (the $`C^{1,\alpha}` estimate).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (Schauder estimates in divergence form).
 -/
@@ -101,10 +112,11 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The datum of the differentiated equation is Hölder.** Let the derivatives of the entries of
-`a` and the function `f` be `α`-Hölder near each point of a set `Ω`, and let `P` be `α`-Hölder on a
-compact set `S ⊆ Ω`. Then the field `G = -f e - (∂ₑa) P`, the divergence datum of the equation
-differentiated along `e` when `P` is the gradient of the solution, is `α`-Hölder on `S`. -/
+/-- *The datum of the differentiated equation is Hölder.* Let the derivatives of the entries of
+{lean}`a` and the function {lean}`f` be {lean}`α`-Hölder near each point of a set $`\Omega`, and let
+{lean}`P` be {lean}`α`-Hölder on a compact set $`S \subseteq \Omega`. Then the field
+$`G = -f e - (\partial_e a) P`, the divergence datum of the equation differentiated along {lean}`e`
+when {lean}`P` is the gradient of the solution, is {lean}`α`-Hölder on {lean}`S`. -/
 theorem exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm {Omega : Set E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {α : ℝ≥0} (hα : 0 < α)
     (hda : ∀ x ∈ Omega, ∃ r > 0, ∃ L : ℝ≥0, ∀ i j,
@@ -137,9 +149,10 @@ theorem exists_holderOnWith_smul_neg_sub_toDual_symm_matrixBilinearForm {Omega :
     rwa [ContinuousLinearMap.nnNorm_toSpanSingleton, nnNorm_neg] at h
   exact ⟨_, (hF.sub ((toDual ℝ E).symm.isometry.comp_holderOnWith hT)).congr fun _ _ => rfl⟩
 
-/-- **The gradient is Hölder.** For a weak solution `u` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` with uniformly
-elliptic `a` whose entries are `C¹`, and `f ∈ L²(Ω)` which is `α`-Hölder near each point, the
-precise representative of `∇u` is `α`-Hölder on every compact subset of `Ω`. -/
+/-- *The gradient is Hölder.* For a weak solution {lean}`u` of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega` with uniformly elliptic {lean}`a` whose entries
+are $`C^1`, and $`f \in L^2(\Omega)` which is {lean}`α`-Hölder near each point, the precise
+representative of $`\nabla u` is {lean}`α`-Hölder on every compact subset of $`\Omega`. -/
 private theorem exists_holderOnWith_preciseRepresentative_gradient_of_contDiffOn {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {Omega : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -176,12 +189,15 @@ private theorem exists_holderOnWith_preciseRepresentative_gradient_of_contDiffOn
   filter_upwards [W1p.value_ofTestFunctionₗ_ae (mu := volume) (p := 2) φ] with x hx
   rw [hx]
 
-/-- **The differentiated equation in divergence form.** Let `V ≤ Ω` have compact closure,
-contained in an open set `W` on which the entries of `a` are `C¹`, and let `d ∈ H¹(V)` satisfy
-`a(d, φ) = -∫_V f ∂ₑφ - ∫_V ⟨∇φ, (∂ₑa) ∇u⟩` for a test function `φ` on `V`, where `f ∈ L²(Ω)` and
-`u ∈ H¹(Ω)`. Then `a(d, φ) = ∫_V ⟨G, ∇φ⟩` for the field `G = -f e - (∂ₑa) P`, for every `P` equal
-to `∇u` almost everywhere on `V`, such as a precise representative of `∇u`. The closure of `V`
-need not lie in `Ω`: at a flat boundary, `V` is a half-ball. -/
+/-- *The differentiated equation in divergence form.* Let $`V \le \Omega` have compact closure,
+contained in an open set {lean}`W` on which the entries of {lean}`a` are $`C^1`, and let
+$`d \in H^1(V)` satisfy
+$`a(d, \varphi) = -\int_V f \partial_e\varphi - \int_V \langle \nabla\varphi, (\partial_e a) \nabla u\rangle`
+for a test function {lean}`φ` on {lean}`V`, where $`f \in L^2(\Omega)` and $`u \in H^1(\Omega)`.
+Then $`a(d, \varphi) = \int_V \langle G, \nabla\varphi\rangle` for the field
+$`G = -f e - (\partial_e a) P`, for every {lean}`P` equal to $`\nabla u` almost everywhere on
+{lean}`V`, such as a precise representative of $`\nabla u`. The closure of {lean}`V` need not lie in
+$`\Omega`: at a flat boundary, {lean}`V` is a half-ball. -/
 theorem energyFormH1_eq_setIntegral_inner_of_eq_neg_sub {Omega V : Opens E} {W : Set E}
     (hV : IsCompact (closure (V : Set E))) (hVΩ : V ≤ Omega) (hW : IsOpen W)
     (hVW : closure (V : Set E) ⊆ W) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -239,18 +255,21 @@ theorem energyFormH1_eq_setIntegral_inner_of_eq_neg_sub {Omega V : Opens E} {W :
   filter_upwards [hP] with x hx
   rw [hx]
 
-/-- **Interior `C^{2,α}` regularity for divergence-form equations with `C^{1,α}` coefficients.**
-Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be open, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. Suppose that
-`a` is uniformly elliptic on `Ω`, that its entries are `C¹` on `Ω` with derivatives `α`-Hölder near
-each point of `Ω`, and that `f ∈ L²(Ω)` is `α`-Hölder near each point of `Ω`. Let `V` be open with
-compact closure contained in `Ω`. Then for every direction `e`, the weak derivative `∂ₑu` lies in
-`H¹(V)`, and the precise representative of its gradient is `α`-Hölder on every compact subset of
-`V`.
+/-- *Interior $`C^{2,\alpha}` regularity for divergence-form equations with $`C^{1,\alpha}`
+coefficients.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be open, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`,
+that is $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`. Suppose that {lean}`a` is uniformly elliptic on $`\Omega`, that its entries
+are $`C^1` on $`\Omega` with derivatives {lean}`α`-Hölder near each point of $`\Omega`, and that
+$`f \in L^2(\Omega)` is {lean}`α`-Hölder near each point of $`\Omega`. Let {lean}`V` be open with
+compact closure contained in $`\Omega`. Then for every direction {lean}`e`, the weak derivative
+$`\partial_e u` lies in $`H^1(V)`, and the precise representative of its gradient is
+{lean}`α`-Hölder on every compact subset of {lean}`V`.
 
-So the second weak derivatives of `u` have locally `α`-Hölder representatives. No boundary condition
-is imposed on `u` and nothing is assumed about `∂Ω`. The precise representative agrees with
-`∇∂ₑu` almost everywhere on `V` (`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+So the second weak derivatives of {lean}`u` have locally {lean}`α`-Hölder representatives. No
+boundary condition is imposed on {lean}`u` and nothing is assumed about $`\partial\Omega`. The
+precise representative agrees with $`\nabla\partial_e u` almost everywhere on {lean}`V`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Omega V : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -295,9 +314,10 @@ theorem exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradien
       (SetLike.coe_subset_coe.mp (subset_closure.trans hVΩ)) Omega.isOpen hVΩ ha hf hP' (hdeq φ)) hδ
     (hth.trans hKδ)⟩
 
-/-- On the ball `B(x, r / 2)`, where `closedBall x r ⊆ Ω`, each directional derivative `∂ₑu` of a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `C^{1,α}` coefficients and `C^α` data has a `C¹`
-representative `gₑ` whose derivative is `⟪G, ·⟫` for an `α`-Hölder field `G`. -/
+/-- On the ball $`B(x, r / 2)`, where $`\operatorname{closedBall}(x, r) \subseteq \Omega`, each
+directional derivative $`\partial_e u` of a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`
+with $`C^{1,\alpha}` coefficients and $`C^{\alpha}` data has a $`C^1` representative $`g_e` whose
+derivative is $`\langle G, \cdot\rangle` for an {lean}`α`-Hölder field $`G`. -/
 private theorem exists_contDiffOn_hasWeakLineDerivOn_and_holderOnWith_of_contDiffOn {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {Omega : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -333,9 +353,9 @@ private theorem exists_contDiffOn_hasWeakLineDerivOn_and_holderOnWith_of_contDif
       (hCW.continuousOn hα)
   exact ⟨ge, _, C, hge, hCW, (hd.mono hWV).congr_ae_deriv hdge, hgd⟩
 
-/-- Near each point of `Ω`, a continuous representative `g` of a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `C^{1,α}` coefficients and `C^α` data is `C²`, with `α`-Hölder second
-derivative. -/
+/-- Near each point of $`\Omega`, a continuous representative {lean}`g` of a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` with $`C^{1,\alpha}` coefficients and $`C^{\alpha}` data is
+$`C^2`, with {lean}`α`-Hölder second derivative. -/
 private theorem exists_ball_contDiffOn_two_and_holderOnWith_iteratedFDeriv_two {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {Omega : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -386,16 +406,18 @@ private theorem exists_ball_contDiffOn_two_and_holderOnWith_iteratedFDeriv_two {
       (Finset.single_le_sum (f := fun i => (C i : ℝ)) (fun _ _ => NNReal.coe_nonneg _)
         (Finset.mem_univ i)) (by positivity))
 
-/-- **Classical interior `C^{2,α}` regularity for divergence-form equations with `C^{1,α}`
-coefficients.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be open, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, where `a` is uniformly elliptic on `Ω` with entries `C¹`
-on `Ω` and derivatives `α`-Hölder near each point of `Ω`, and `f ∈ L²(Ω)` is `α`-Hölder near each
-point of `Ω`. Then `u` agrees almost everywhere on `Ω` with a function `g` that is `C²` on `Ω`
-and whose second derivative is `α`-Hölder on every compact subset of `Ω`.
+/-- *Classical interior $`C^{2,\alpha}` regularity for divergence-form equations with
+$`C^{1,\alpha}` coefficients.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+open, and let $`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in
+$`\Omega`, where {lean}`a` is uniformly elliptic on $`\Omega` with entries $`C^1` on $`\Omega` and
+derivatives {lean}`α`-Hölder near each point of $`\Omega`, and $`f \in L^2(\Omega)` is
+{lean}`α`-Hölder near each point of $`\Omega`. Then {lean}`u` agrees almost everywhere on $`\Omega`
+with a function $`g` that is $`C^2` on $`\Omega` and whose second derivative is {lean}`α`-Hölder on
+every compact subset of $`\Omega`.
 
 This is the classical form of
-`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`. No
-boundary condition is imposed on `u` and nothing is assumed about `∂Ω`. -/
+{name}`exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient_of_contDiffOn`. No
+boundary condition is imposed on {lean}`u` and nothing is assumed about $`\partial\Omega`. -/
 theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Omega : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}

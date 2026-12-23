@@ -16,55 +16,59 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Scaled
 import TauCeti.Analysis.PDE.Regularity.Smooth
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hessian of weak solutions of Poisson's equation
 
-Let `Ω ⊆ ℝ^{n+1}` be open and let `u ∈ H¹(Ω)` be a weak solution of Poisson's equation
-`-Δu = f` in `Ω`, that is `∫_Ω ∇u · ∇v = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, with no boundary
-condition. The main example is the weak solution of the Dirichlet problem, `u ∈ H¹₀(Ω)`
-(`TauCeti.PDE.IsWeakSolutionDirichlet`, through `TauCeti.PDE.isWeakSolutionDirichlet_iff`), which
-exists and is unique when `Ω` lies in a ball
-(`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`).
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`u \in H^1(\Omega)` be a weak solution of
+Poisson's equation $`-\Delta u = f` in $`\Omega`, that is
+$`\int_{\Omega} \nabla u \cdot \nabla v = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, with
+no boundary condition. The main example is the weak solution of the Dirichlet problem,
+$`u \in H^1_0(\Omega)` ({name}`TauCeti.PDE.IsWeakSolutionDirichlet`, through
+{name}`TauCeti.PDE.isWeakSolutionDirichlet_iff`), which exists and is unique when $`\Omega` lies in
+a ball ({name}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`).
 
 The Laplacian has two regularity theories, each with its own notion of solution: the
-divergence-form theory of weak solutions in `H¹`, and the non-divergence theory of classical
-`C²` solutions, with its Calderón–Zygmund and Schauder estimates. This file shows that for smooth
-data both describe the same function, the precise representative `U` of `u`.
+divergence-form theory of weak solutions in $`H^1`, and the non-divergence theory of classical
+$`C^2` solutions, with its Calderón–Zygmund and Schauder estimates. This file shows that for smooth
+data both describe the same function, the precise representative $`U` of $`u`.
 
-* **Weak solutions with smooth data are smooth.** If `f` is smooth on `Ω`, then `U` is smooth on
-  `Ω` and solves `-ΔU = f` at every point of `Ω`
-  (`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq_of_contDiffOn`). This is
-  interior regularity of weak solutions
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`) combined with the
+* *Weak solutions with smooth data are smooth.* If $`f` is smooth on $`\Omega`, then $`U` is smooth
+  on $`\Omega` and solves $`-\Delta U = f` at every point of $`\Omega`
+  ({forward}`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq_of_contDiffOn`). This
+  is interior regularity of weak solutions
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`) combined with the
   identification of the precise representative as a classical solution
-  (`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`).
-* **Second derivatives are Riesz transforms.** If `f` is smooth with compact support on `ℝ^{n+1}`,
-  there is a function `h` harmonic in `Ω` with
+  ({name}`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`).
+* *Second derivatives are Riesz transforms.* If $`f` is smooth with compact support on
+  $`\mathbb{R}^{n+1}`, there is a function $`h` harmonic in $`\Omega` with
 
-  `D²U(v, w) = R_v R_w f + D²h(v, w)` almost everywhere on `Ω`
+  $`D^2U(v, w) = R_v R_w f + D^2h(v, w)` almost everywhere on $`\Omega`
 
-  (`TauCeti.PDE.exists_harmonicOnNhd_and_ae_iteratedFDeriv_preciseRepresentative_eq`), namely
-  `h = U - P` for the potential `P` of
-  `TauCeti.exists_contDiff_laplacian_eq_neg_and_rieszTransform_ae_eq`. The harmonic part depends
-  on `Ω` and on the boundary values of `u` and is smooth in `Ω`; the singular integral part
-  `R_v R_w f` depends on neither.
-* **The interior Schauder estimate.** There is `C`, depending only on the dimension and on
-  `α ∈ (0, 1)`, such that whenever `B(x₀, 2r) ⊆ Ω`, `|U| ≤ M` there and `f` is `α`-Hölder there
-  with constant `K`,
+  ({forward}`TauCeti.PDE.exists_harmonicOnNhd_and_ae_iteratedFDeriv_preciseRepresentative_eq`),
+  namely $`h = U - P` for the potential $`P` of
+  {name}`TauCeti.exists_contDiff_laplacian_eq_neg_and_rieszTransform_ae_eq`. The harmonic part
+  depends on $`\Omega` and on the boundary values of $`u` and is smooth in $`\Omega`; the singular
+  integral part $`R_v R_w f` depends on neither.
+* *The interior Schauder estimate.* There is $`C`, depending only on the dimension and on
+  $`\alpha \in (0, 1)`, such that whenever $`B(x_0, 2r) \subseteq \Omega`, $`|U| \le M` there and
+  $`f` is $`\alpha`-Hölder there with constant $`K`,
 
-  `[D²U]_{α; B[x₀, r]} ≤ C (r^{-2-α} M + K)`
+  $`[D^2 U]_{\alpha; B[x_0, r]} \le C (r^{-2-\alpha} M + K)`
 
-  (`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_preciseRepresentative_closedBall`). No
-  regularity of `f` outside the ball is needed: `U` is a classical solution on the ball, to which
-  the scaled interior Schauder estimate of the non-divergence theory applies.
+  ({forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_preciseRepresentative_closedBall`).
+  No regularity of $`f` outside the ball is needed: $`U` is a classical solution on the ball, to
+  which the scaled interior Schauder estimate of the non-divergence theory applies.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.1, Theorem 3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.1, Theorem 3.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 6.2 and Section 9.4.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
 -/
 
@@ -80,10 +84,11 @@ namespace TauCeti.PDE
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {u : W1p volume Omega 2}
 
-/-- **Weak solutions of Poisson's equation with smooth data are smooth classical solutions.** Let
-`u ∈ H¹(Ω)` be a weak solution of `-Δu = f` in `Ω`, with `f ∈ L²(Ω)` smooth on `Ω`. Then the
-precise representative `U` of `u` is smooth on `Ω` and solves `-ΔU = f` at every point of `Ω`. No
-boundary condition on `u` and no regularity of `∂Ω` is assumed. -/
+/-- *Weak solutions of Poisson's equation with smooth data are smooth classical solutions.* Let
+$`u \in H^1(\Omega)` be a weak solution of $`-\Delta u = f` in $`\Omega`, with $`f \in L^2(\Omega)`
+smooth on $`\Omega`. Then the precise representative $`U` of {lean}`u` is smooth on $`\Omega` and
+solves $`-\Delta U = f` at every point of $`\Omega`. No boundary condition on {lean}`u` and no
+regularity of $`\partial\Omega` is assumed. -/
 theorem contDiffOn_preciseRepresentative_and_neg_laplacian_eq_of_contDiffOn
     (hf : ContDiffOn ℝ ∞ f Omega) (hf2 : MemLp f 2 (volume.restrict Omega))
     (hu : ∀ v : W1p0 volume Omega 2,
@@ -116,17 +121,17 @@ theorem contDiffOn_preciseRepresentative_and_neg_laplacian_eq_of_contDiffOn
     (isCompact_closedBall x r) subset_rfl
   exact ⟨closedBall x r, closedBall_mem_nhds x hr, K, hK⟩
 
-/-- **The second derivatives of a weak solution of Poisson's equation are Riesz transforms, up to
-a harmonic function.** Let `f` be smooth with compact support on `ℝ^{n+1}`, let
-`F ∈ L²(ℝ^{n+1}; ℂ)` be `f` read as a complex function, and let `u ∈ H¹(Ω)` be a weak solution of
-`-Δu = f` in `Ω`. Then there is a function `h` harmonic in `Ω` such that the precise
-representative `U` of `u` satisfies
+/-- *The second derivatives of a weak solution of Poisson's equation are Riesz transforms, up to a
+harmonic function.* Let {lean}`f` be smooth with compact support on $`\mathbb{R}^{n+1}`, let
+$`F \in L^2(\mathbb{R}^{n+1}; \mathbb{C})` be {lean}`f` read as a complex function, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\Delta u = f` in $`\Omega`. Then there is a function
+$`h` harmonic in $`\Omega` such that the precise representative $`U` of {lean}`u` satisfies
 
-`D²U(v, w) = R_v R_w F + D²h(v, w)` almost everywhere on `Ω`, for all `v, w`.
+$`D^2U(v, w) = R_v R_w F + D^2h(v, w)` almost everywhere on $`\Omega`, for all $`v, w`.
 
-The function `h` is `U - P` for the potential `P` of
-`TauCeti.exists_contDiff_laplacian_eq_neg_and_rieszTransform_ae_eq`. It carries the boundary
-values of `u`, while `R_v R_w F` does not depend on `Ω` or on `u`. -/
+The function $`h` is $`U - P` for the potential $`P` of
+{name}`TauCeti.exists_contDiff_laplacian_eq_neg_and_rieszTransform_ae_eq`. It carries the boundary
+values of {lean}`u`, while $`R_v R_w F` does not depend on $`\Omega` or on {lean}`u`. -/
 theorem exists_harmonicOnNhd_and_ae_iteratedFDeriv_preciseRepresentative_eq
     (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f)
     (hu : ∀ v : W1p0 volume Omega 2,
@@ -156,17 +161,19 @@ theorem exists_harmonicOnNhd_and_ae_iteratedFDeriv_preciseRepresentative_eq
     rw [hx, iteratedFDeriv_sub_apply (hU2 x hxΩ) (hP2 x)]
     simp
 
-/-- **The interior Schauder estimate for weak solutions of Poisson's equation.** Let
-`0 < α < 1`. There is a constant `C ≥ 0`, depending only on the dimension and on `α`, with the
-following property. Let `u ∈ H¹(Ω)` be a weak solution of `-Δu = f` in `Ω`, with `f ∈ L²(Ω)`. If
-`B(x₀, 2r) ⊆ Ω`, the precise representative `U` of `u` is bounded by `M` on `B(x₀, 2r)` and `f`
-is `α`-Hölder there with constant `K`, then
+/-- *The interior Schauder estimate for weak solutions of Poisson's equation.* Let
+$`0 < \alpha < 1`. There is a constant $`C \ge 0`, depending only on the dimension and on {lean}`α`,
+with the following property. Let $`u \in H^1(\Omega)` be a weak solution of $`-\Delta u = f` in
+$`\Omega`, with $`f \in L^2(\Omega)`. If $`B(x_0, 2r) \subseteq \Omega`, the precise representative
+$`U` of $`u` is bounded by $`M` on $`B(x_0, 2r)` and $`f` is {lean}`α`-Hölder there with constant
+$`K`, then
 
-`[D²U]_{α; B[x₀, r]} ≤ C (r^{-2-α} M + K)`.
+$`[D^2 U]_{\alpha; B[x_0, r]} \le C (r^{-2-\alpha} M + K)`.
 
-The constant does not depend on `Ω`, `f`, `u`, `x₀` or `r`, and nothing is assumed of `f` outside
-the ball beyond `f ∈ L²(Ω)`. That `U` is `C²` on the ball, so that `D²U` is its classical
-Hessian, is `TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`. -/
+The constant does not depend on $`\Omega`, $`f`, $`u`, $`x_0` or $`r`, and nothing is assumed of
+$`f` outside the ball beyond $`f \in L^2(\Omega)`. That $`U` is $`C^2` on the ball, so that $`D^2U`
+is its classical Hessian, is
+{name}`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_preciseRepresentative_closedBall {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

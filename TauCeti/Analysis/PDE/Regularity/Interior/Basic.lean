@@ -11,67 +11,76 @@ import TauCeti.Analysis.PDE.Ellipticity.Extension
 import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.Analysis.PDE.Regularity.Interior.Localization
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `H²` regularity for Lipschitz principal coefficients
+# Interior $`H^2` regularity for Lipschitz principal coefficients
 
-Let `a` be a coefficient field that is uniformly elliptic on `Ω` and whose bilinear forms
-`x ↦ a(x)` are locally Lipschitz on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of the
-divergence-form equation
+Let $`a` be a coefficient field that is uniformly elliptic on $`\Omega` and whose bilinear forms
+$`x \mapsto a(x)` are locally Lipschitz on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak
+solution of the divergence-form equation
 
-`-div(a ∇u) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)` and `b, c ∈ L∞(Ω)`,
+$`-\operatorname{div}(a \nabla u) + \langle b, \nabla u\rangle + c(u) = f` in $`\Omega`, with
+$`f \in L^2(\Omega)` and $`b, c \in L^\infty(\Omega)`,
 
-meaning `∫_Ω (⟨∇v, a ∇u⟩ + ⟨b, ∇u⟩ v + c u v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`.
-No boundary condition is imposed on `u` and nothing is assumed about `∂Ω`. This file proves that
-`u ∈ H²_loc(Ω)`: on every open `V` whose closure is compact and contained in `Ω`, the restriction
-of `u` is the first-order part of an element of `W^{2,2}(V)`. A constant coefficient matrix is the
-case of a field with Lipschitz constant zero. It also proves the corresponding estimate on balls:
-if `a` is `K`-Lipschitz with constants `λ ≤ Λ` on `B(x₀, 2 r) ⊆ Ω`, and `‖b‖ ≤ β`, `|c| ≤ γ`
-almost everywhere there, then the second weak derivatives of `u` on `B(x₀, r)` satisfy
+meaning
+$`\int_\Omega (\langle \nabla v, a \nabla u\rangle + \langle b, \nabla u\rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`. No boundary condition is imposed on $`u` and nothing is assumed
+about $`\partial\Omega`. This file proves that $`u \in H^2_{\mathrm{loc}}(\Omega)`: on every open
+$`V` whose closure is compact and contained in $`\Omega`, the restriction of $`u` is the first-order
+part of an element of $`W^{2,2}(V)`. A constant coefficient matrix is the case of a field with
+Lipschitz constant zero. It also proves the corresponding estimate on balls: if $`a` is
+$`K`-Lipschitz with constants $`\lambda \le \Lambda` on $`B(x_0, 2 r) \subseteq \Omega`, and
+$`\|b\| \le \beta`, $`|c| \le \gamma` almost everywhere there, then the second weak derivatives of
+$`u` on $`B(x_0, r)` satisfy
 
-`λ ‖D²u‖_{L²(B_r)} ≲ ‖f‖ + (β + K + Λ / r) ‖∇u‖ + (γ + K / r + Λ / r²) ‖u‖`,
+$`\lambda \|D^2 u\|_{L^2(B_r)} \lesssim \|f\| + (\beta + K + \Lambda / r) \|\nabla u\| + (\gamma + K / r + \Lambda / r^2) \|u\|`,
 
-with norms on `B(x₀, 2 r)` on the right and a constant depending only on the dimension.
+with norms on $`B(x_0, 2 r)` on the right and a constant depending only on the dimension.
 
 ## Proof outline
 
-The lower-order terms belong to `L²`, so moving them to the right-hand side gives
-`-div(a ∇u) = g` with `g = f - ⟨b, ∇u⟩ - c u ∈ L²(Ω)`. No sign or smallness condition on `b`
-or `c` is needed. The whole-space theorem
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`
+The lower-order terms belong to $`L^2`, so moving them to the right-hand side gives
+$`-\operatorname{div}(a \nabla u) = g` with
+$`g = f - \langle b, \nabla u\rangle - c u \in L^2(\Omega)`. No sign or smallness condition on $`b`
+or $`c` is needed. The whole-space theorem
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`
 does the analytic work, combined with cutoff localization to the whole space
-(`TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact` and
-`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul` in
-`TauCeti.Analysis.PDE.Regularity.Interior.Localization`) and extension of the coefficients
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn`).
+({name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact` and
+{name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul` in
+{module}`TauCeti.Analysis.PDE.Regularity.Interior.Localization`) and extension of the coefficients
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn`).
 
-For the quantitative estimate on balls, a cutoff with `|ψ| ≤ 1`, `‖∇ψ‖ ≤ N` and `∇ψ`
-`L`-Lipschitz gives a localized forcing bounded in `L²` by
-`‖f‖ + 2 Λ N ‖∇u‖ + n (K N + Λ L) ‖u‖` (`TauCeti.PDE.eLpNorm_localizedForcing_le`), and the
-gradient of `ψ u` is bounded by `‖∇u‖ + N ‖u‖`; the whole-space estimate then bounds `D²(ψ u)`.
-On a ball the field is extended by precomposing with the radial retraction onto a closed ball,
-which keeps the ellipticity constants and at most doubles the Lipschitz constant, and the cutoff
-from radius `r` to `3 r / 2` has `N ≲ 1 / r` and `L ≲ 1 / r²`
-(`TauCeti.exists_forall_contDiff_cutoff_closedBall`).
+For the quantitative estimate on balls, a cutoff with $`|\psi| \le 1`, $`\|\nabla\psi\| \le N` and
+$`\nabla\psi` $`L`-Lipschitz gives a localized forcing bounded in $`L^2` by
+$`\|f\| + 2 \Lambda N \|\nabla u\| + n (K N + \Lambda L) \|u\|`
+({name}`TauCeti.PDE.eLpNorm_localizedForcing_le`), and the gradient of $`\psi u` is bounded by
+$`\|\nabla u\| + N \|u\|`; the whole-space estimate then bounds $`D^2(\psi u)`. On a ball the field
+is extended by precomposing with the radial retraction onto a closed ball, which keeps the
+ellipticity constants and at most doubles the Lipschitz constant, and the cutoff from radius $`r` to
+$`3 r / 2` has $`N \lesssim 1 / r` and $`L \lesssim 1 / r^2`
+({name}`TauCeti.exists_forall_contDiff_cutoff_closedBall`).
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
-  interior `H²` regularity for locally Lipschitz principal coefficients.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL`: its case of a constant
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
+  interior $`H^2` regularity for locally Lipschitz principal coefficients.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL`: its case of a constant
   principal coefficient.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_one`: the
-  interior `H²` estimate on the set where a given cutoff equals one.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`: **the
-  interior `H²` estimate on balls**, with lower-order terms and explicit dependence on the radius.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_ball_and_norm_le`: the same
-  estimate as a bound on the norm of `u` in `W^{2,2}(B(x₀, r))`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_one`:
+  the interior $`H^2` estimate on the set where a given cutoff equals one.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`: *the
+  interior $`H^2` estimate on balls*, with lower-order terms and explicit dependence on the radius.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_ball_and_norm_le`: the
+  same estimate as a bound on the norm of $`u` in $`W^{2,2}(B(x_0, r))`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 1 (interior `H²` regularity, for
-  `C¹` coefficients).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 1 (interior $`H^2` regularity, for
+  $`C^1` coefficients).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.8 (for Lipschitz coefficients).
 -/
 
@@ -89,21 +98,24 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {K : ℝ≥0}
 
-/-! ### Interior `H²` regularity -/
+/-! ### Interior $`H^2` regularity -/
 
-/-- **Interior `H²` regularity for Lipschitz principal coefficients.** Let `a` be uniformly
-elliptic on `Ω`, with `x ↦ a(x)` locally Lipschitz on `Ω` in the operator norm of its bilinear
-forms, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^2` regularity for Lipschitz principal coefficients.* Let {lean}`a` be uniformly
+elliptic on $`\Omega`, with $`x \mapsto a(x)` locally Lipschitz on $`\Omega` in the operator norm of
+its bilinear forms, let $`b, c \in L^\infty(\Omega)`, and let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-in the sense that `∫_Ω (⟨∇v, a ∇u⟩ + ⟨b, ∇u⟩ v + c u v) = ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`, with no boundary condition on `u`. Then `u ∈ H²_loc(Ω)`: on every open `V`
-whose closure is compact and contained in `Ω`, the restriction of `u` is the first-order part
-of an element of `W^{2,2}(V)`.
+in the sense that
+$`\int_\Omega (\langle \nabla v, a \nabla u\rangle + \langle b, \nabla u\rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^2_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and contained
+in $`\Omega`, the restriction of {lean}`u` is the first-order part of an element of $`W^{2,2}(V)`.
 
-No regularity of `∂Ω`, sign of `c`, or smallness of the lower-order terms is assumed, and the
-Lipschitz bound on `a` need not be uniform on `Ω`. -/
+No regularity of $`\partial\Omega`, sign of {lean}`c`, or smallness of the lower-order terms is
+assumed, and the Lipschitz bound on {lean}`a` need not be uniform on $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn [DecidableEq ι]
     {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -143,16 +155,20 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn
         (EuclideanSpace.basisFun ι ℝ j) (EuclideanSpace.basisFun ι ℝ i)
       exact ⟨G, hG⟩
 
-/-- **Interior `H²` regularity for a constant principal coefficient.** Let `A` be a constant,
-uniformly elliptic matrix, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^2` regularity for a constant principal coefficient.* Let {lean}`A` be a constant,
+uniformly elliptic matrix, let $`b, c \in L^\infty(\Omega)`, and let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(A^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-in the sense that `∫_Ω (⟨∇v, A ∇u⟩ + ⟨b, ∇u⟩ v + c u v) = ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`, with no boundary condition on `u`. Then `u ∈ H²_loc(Ω)`: on every open `V`
-whose closure is compact and contained in `Ω`, the restriction of `u` is the first-order part
-of an element of `W^{2,2}(V)`. This is the constant case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`. -/
+in the sense that
+$`\int_\Omega (\langle \nabla v, A \nabla u\rangle + \langle b, \nabla u\rangle v + c u v) = \int_\Omega f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^2_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and contained
+in $`\Omega`, the restriction of {lean}`u` is the first-order part of an element of $`W^{2,2}(V)`.
+This is the constant case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL {A : Matrix ι ι ℝ} {lam : ℝ}
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
@@ -169,18 +185,20 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL {A : Matrix ι ι ℝ
   exact (uniformlyEllipticOn_const _ hlam hA).exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn
     (LipschitzWith.const _).locallyLipschitz.locallyLipschitzOn hb hc hu hV hVΩ
 
-/-! ### The interior `H²` estimate -/
+/-! ### The interior $`H^2` estimate -/
 
-/-- **The interior `H²` estimate, given a cutoff.** Let `a` be uniformly elliptic on the whole
-space with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz in the operator norm of its bilinear
-forms, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, with `f ∈ L²(Ω)` and
-no boundary condition. Let `ψ` be smooth and compactly supported in `Ω`, with `|ψ| ≤ 1`,
-`‖∇ψ‖ ≤ N` and `∇ψ` `L`-Lipschitz, and equal to one on an open `V`. Then on `V` every derivative
-`∂_y u` has a weak derivative in every direction `w`, with
+/-- *The interior $`H^2` estimate, given a cutoff.* Let {lean}`a` be uniformly elliptic on the whole
+space with constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)` {lean}`K`-Lipschitz in the
+operator norm of its bilinear forms, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, with $`f \in L^2(\Omega)` and no boundary
+condition. Let {lean}`ψ` be smooth and compactly supported in $`\Omega`, with $`|\psi| \le 1`,
+$`\|\nabla\psi\| \le N` and $`\nabla\psi` {lean}`L`-Lipschitz, and equal to one on an open
+{lean}`V`. Then on {lean}`V` every derivative $`\partial_y u` has a weak derivative in every
+direction {lean}`w`, with
 
-`‖∂_w ∂_y u‖_{L²(V)} ≤ ‖y‖ ‖w‖ (‖f‖ + (2 Λ N + K) ‖∇u‖ + (n (K N + Λ L) + K N) ‖u‖) / λ`,
+$`\|\partial_w \partial_y u\|_{L^2(V)} \le \|y\| \|w\| (\|f\| + (2 \Lambda N + K) \|\nabla u\| + (n (K N + \Lambda L) + K N) \|u\|) / \lambda`,
 
-the norms on the right being those of `L²(Ω)` and `n` the dimension. -/
+the norms on the right being those of $`L^2(\Omega)` and $`n` the dimension. -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_one
     [DecidableEq ι] {lam Lam N L : ℝ} (ha : UniformlyEllipticOn univ a lam Lam)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x))
@@ -239,10 +257,11 @@ theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_o
     rw [h1, indicator_of_mem (hVΩ hxV), (hψV x hxV).1, (hψV x hxV).2, one_smul, smul_zero,
       add_zero]
 
-/-- The arithmetic of the interior estimate on balls: with the cutoff from radius `r` to
-`3 r / 2`, whose gradient and Hessian are bounded by `N = c / (r / 2)` and `L = c / (r / 2)²`, the
-bound of `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_one`
-for the extended field, with Lipschitz constant `2 K`, implies the bound with `C = 4 c (n + 1)`. -/
+/-- The arithmetic of the interior estimate on balls: with the cutoff from radius {lean}`r` to
+$`3 r / 2`, whose gradient and Hessian are bounded by $`N = c / (r / 2)` and $`L = c / (r / 2)^2`,
+the bound of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_eqOn_one` for
+the extended field, with Lipschitz constant $`2 K`, implies the bound with $`C = 4 c (n + 1)`. -/
 private theorem le_of_le_ball_bound {X g Gu Vu F G V β γ c r lam Lam Y : ℝ} {K : ℝ≥0} {n : ℕ}
     (hX : X ≤ Y * (g + (2 * Lam * (c / (r / 2)) + (K * 2 : ℝ≥0)) * Gu +
       (n * ((K * 2 : ℝ≥0) * (c / (r / 2)) + Lam * (c / (r / 2) ^ 2)) +
@@ -272,11 +291,13 @@ private theorem le_of_le_ball_bound {X g Gu Vu F G V β γ c r lam Lam Y : ℝ} 
     mul_le_mul_of_nonneg_right hc1 (hGu0.trans hGu),
     mul_le_mul_of_nonneg_right hc2 (hVu0.trans hVu)]
 
-/-- The two reductions behind the interior estimate on balls. Let `a` be uniformly elliptic and
-`K`-Lipschitz on `S ⊇ closedBall x₀ ρ`, and let `U ⊆ closedBall x₀ ρ`. Precomposed with the radial
-retraction onto `closedBall x₀ ρ`, `a` becomes a field on the whole space, uniformly elliptic with
-the same constants and `2 K`-Lipschitz, that agrees with `a` on `U`. On `U` the restriction of `u`
-solves the principal equation for this field with a forcing bounded by `‖f‖ + β ‖∇u‖ + γ ‖u‖`. -/
+/-- The two reductions behind the interior estimate on balls. Let {lean}`a` be uniformly elliptic
+and {lean}`K`-Lipschitz on $`S \supseteq \operatorname{closedBall}(x_0, \rho)`, and let
+$`U \subseteq \operatorname{closedBall}(x_0, \rho)`. Precomposed with the radial retraction onto
+$`\operatorname{closedBall}(x_0, \rho)`, {lean}`a` becomes a field on the whole space, uniformly
+elliptic with the same constants and $`2 K`-Lipschitz, that agrees with {lean}`a` on {lean}`U`. On
+{lean}`U` the restriction of {lean}`u` solves the principal equation for this field with a forcing
+bounded by $`\|f\| + \beta \|\nabla u\| + \gamma \|u\|`. -/
 private theorem exists_forcing_restrictL_of_subset_closedBall [DecidableEq ι]
     {U : Opens (EuclideanSpace ℝ ι)} {S : Set (EuclideanSpace ℝ ι)} {x₀ : EuclideanSpace ℝ ι}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
@@ -316,24 +337,26 @@ private theorem exists_forcing_restrictL_of_subset_closedBall [DecidableEq ι]
     rw [eLpNorm_exponent_top (hc.mono_measure hle).aestronglyMeasurable]
     exact eLpNormEssSup_le_of_ae_bound (hγ.mono fun x hx => (Real.norm_eq_abs _).trans_le hx)
 
-/-- **The interior `H²` estimate on balls** (Gilbarg–Trudinger, Theorem 8.8; Evans, §6.3.1,
-Theorem 1). There is a constant `C`, depending only on the dimension `n`, with the following
-property. Let `a` be uniformly elliptic on `B(x₀, 2 r) ⊆ Ω` with constants `λ ≤ Λ`, with
-`x ↦ a(x)` `K`-Lipschitz there in the operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)` with
-`‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `B(x₀, 2 r)`, and let `u ∈ H¹(Ω)` be a weak
-solution of
+/-- *The interior $`H^2` estimate on balls* (Gilbarg–Trudinger, Theorem 8.8; Evans, §6.3.1, Theorem
+1). There is a constant $`C`, depending only on the dimension $`n`, with the following property. Let
+$`a` be uniformly elliptic on $`B(x_0, 2 r) \subseteq \Omega` with constants $`\lambda \le \Lambda`,
+with $`x \mapsto a(x)` $`K`-Lipschitz there in the operator norm of its bilinear forms, let
+$`b, c \in L^\infty(\Omega)` with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on
+$`B(x_0, 2 r)`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then on `B(x₀, r)` every derivative `∂_y u` has a weak derivative in
-every direction `w`, with
+and no boundary condition. Then on $`B(x_0, r)` every derivative $`\partial_y u` has a weak
+derivative in every direction $`w`, with
 
-`λ ‖∂_w ∂_y u‖_{L²(B(x₀, r))} ≤`
-`  ‖y‖ ‖w‖ (‖f‖ + (β + 2 K + C Λ / r) ‖∇u‖ + (γ + C K / r + C Λ / r²) ‖u‖)`,
+$`\lambda \|\partial_w \partial_y u\|_{L^2(B(x_0, r))} \le`
+$`\|y\| \|w\| (\|f\| + (\beta + 2 K + C \Lambda / r) \|\nabla u\| + (\gamma + C K / r + C \Lambda / r^2) \|u\|)`,
 
-the norms on the right being those of `L²(B(x₀, 2 r))`. The estimate is invariant under dilation:
-multiplied by `r²`, its coefficients are the dimensionless `r β`, `r K`, `Λ` and `r² γ`, divided by
-`λ`. No sign of `c`, smallness of `b` or regularity of `∂Ω` is assumed. -/
+the norms on the right being those of $`L^2(B(x_0, 2 r))`. The estimate is invariant under dilation:
+multiplied by $`r^2`, its coefficients are the dimensionless $`r \beta`, $`r K`, $`\Lambda` and
+$`r^2 \gamma`, divided by $`\lambda`. No sign of $`c`, smallness of $`b` or regularity of
+$`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball [DecidableEq ι] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -401,22 +424,24 @@ theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball [Dec
   exact le_of_le_ball_bound hGle (hg.trans (by linarith)) hGU hVU (norm_nonneg _) (norm_nonneg _)
     hβ0 hγ0 hc₀ hr ha.pos ha.upper_nonneg (by positivity)
 
-/-- **The interior `H²` estimate on balls, in the norm of `W^{2,2}`.** There is a constant `C`,
-depending only on the dimension `n`, with the following property. Let `a` be uniformly elliptic on
-`B(x₀, 2 r) ⊆ Ω` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz there in the operator norm
-of its bilinear forms, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on
-`B(x₀, 2 r)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *The interior $`H^2` estimate on balls, in the norm of $`W^{2,2}`.* There is a constant $`C`,
+depending only on the dimension $`n`, with the following property. Let $`a` be uniformly elliptic on
+$`B(x_0, 2 r) \subseteq \Omega` with constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)`
+$`K`-Lipschitz there in the operator norm of its bilinear forms, let $`b, c \in L^\infty(\Omega)`
+with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`B(x_0, 2 r)`, and let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then the restriction of `u` to `B(x₀, r)` is the first-order part of
-some `U ∈ W^{2,2}(B(x₀, r))` with
+and no boundary condition. Then the restriction of $`u` to $`B(x_0, r)` is the first-order part of
+some $`U \in W^{2,2}(B(x_0, r))` with
 
-`‖U‖ ≤ ‖u‖ + n² (‖f‖ + (β + 2 K + C Λ / r) ‖u‖ + (γ + C K / r + C Λ / r²) ‖u‖) / λ`,
+$`\|U\| \le \|u\| + n^2 (\|f\| + (\beta + 2 K + C \Lambda / r) \|u\| + (\gamma + C K / r + C \Lambda / r^2) \|u\|) / \lambda`,
 
-the norms on the right being those of `W^{1,2}(Ω)` and `L²(Ω)`. This is
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball` for the
-directions of the standard basis, summed by `TauCeti.Wkp.norm_iteratedGradient_one_le_sum`. -/
+the norms on the right being those of $`W^{1,2}(\Omega)` and $`L^2(\Omega)`. This is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball` for the
+directions of the standard basis, summed by {name}`TauCeti.Wkp.norm_iteratedGradient_one_le_sum`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_ball_and_norm_le [DecidableEq ι] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄

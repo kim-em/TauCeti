@@ -9,53 +9,60 @@ public import TauCeti.Analysis.PDE.Regularity.Oscillation
 public import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of weak solutions (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, with constants
-`0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. This file proves
-De Giorgi's theorem: `u` has a representative which is locally Hölder continuous in `Ω`, with an
-exponent `α ∈ (0, 1]` depending only on `λ`, `Λ`, the dimension and the normalization of the
-Haar measure. No regularity of the coefficients beyond measurability is assumed.
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`, with
+constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`. This file proves De Giorgi's theorem: $`u` has a
+representative which is locally Hölder continuous in $`\Omega`, with an exponent
+$`\alpha \in (0, 1]` depending only on $`\lambda`, $`\Lambda`, the dimension and the normalization
+of the Haar measure. No regularity of the coefficients beyond measurability is assumed.
 
-The representative is the precise representative `TauCeti.MeasureTheory.preciseRepresentative`
-of `u`, the limit of its averages over shrinking balls. It agrees with `u` almost everywhere on
-`Ω` by the Lebesgue differentiation theorem
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). The Hölder estimate on a set `K` whose closed
-`R`-thickening lies in `Ω` combines two a-priori estimates on the balls `B(x, R)`, `x ∈ K`:
-De Giorgi's interior oscillation estimate, which bounds the oscillation of `u` on `B(x, r)` by
-`C r^α`, and local boundedness, which bounds `|u|` on `B(x, R/2)`. Both constants are controlled
-by the `L²` norm of `u` on `Ω`, and `TauCeti.MeasureTheory.holderOnWith_preciseRepresentative`
-turns them into a Hölder bound for the precise representative, with constant
-`C R^(-α - n/2) ‖u‖_{L²(Ω)}`.
+The representative is the precise representative {name}`TauCeti.MeasureTheory.preciseRepresentative`
+of $`u`, the limit of its averages over shrinking balls. It agrees with $`u` almost everywhere on
+$`\Omega` by the Lebesgue differentiation theorem ({name}`TauCeti.W1p.ae_eq_preciseRepresentative`).
+The Hölder estimate on a set $`K` whose closed $`R`-thickening lies in $`\Omega` combines two
+a-priori estimates on the balls $`B(x, R)`, $`x \in K`: De Giorgi's interior oscillation estimate,
+which bounds the oscillation of $`u` on $`B(x, r)` by $`C r^{\alpha}`, and local boundedness, which
+bounds $`|u|` on $`B(x, R/2)`. Both constants are controlled by the $`L^2` norm of $`u` on
+$`\Omega`, and {name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative` turns them into a
+Hölder bound for the precise representative, with constant
+$`C R^{-\alpha - n/2} \|u\|_{L^2(\Omega)}`.
 
-The same holds for weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0` with a measurable drift
-`‖b‖ ≤ β`, from the oscillation estimate with a drift and local boundedness with lower-order
-terms. Their constants depend on a bound `σ` for `βR/λ`. On a compact subset of `Ω` the radius can
-be taken with `βR ≤ λ`, so there the Hölder exponent depends only on `λ`, `Λ`, the dimension and
-the Haar normalization, as for `b = 0`. The theorems for `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` are the case `b = 0`.
+The same holds for weak solutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0` with
+a measurable drift $`\|b\| \le \beta`, from the oscillation estimate with a drift and local
+boundedness with lower-order terms. Their constants depend on a bound $`\sigma` for
+$`\beta R/\lambda`. On a compact subset of $`\Omega` the radius can be taken with
+$`\beta R \le \lambda`, so there the Hölder exponent depends only on $`\lambda`, $`\Lambda`, the
+dimension and the Haar normalization, as for $`b = 0`. The theorems for
+$`-\partial_i(a^{ij} \partial_j u) = 0` are the case $`b = 0`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative`: **De Giorgi's theorem**; the precise
-  representative of a weak solution is Hölder continuous on every set at positive distance from
-  `∂Ω`, with an explicit constant and a uniform exponent.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact`: the precise representative
-  of a weak solution is Hölder continuous on every compact subset of `Ω`, with a uniform exponent.
-* `TauCeti.PDE.continuousOn_preciseRepresentative`: the precise representative of a weak solution
-  is continuous on `Ω`.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`,
-  `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact_drift`,
-  `TauCeti.PDE.continuousOn_preciseRepresentative_drift`: the same three statements for weak
-  solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`: *De Giorgi's theorem*; the
+  precise representative of a weak solution is Hölder continuous on every set at positive distance
+  from $`\partial\Omega`, with an explicit constant and a uniform exponent.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact`: the precise
+  representative of a weak solution is Hölder continuous on every compact subset of $`\Omega`, with
+  a uniform exponent.
+* {forward}`TauCeti.PDE.continuousOn_preciseRepresentative`: the precise representative of a weak
+  solution is continuous on $`\Omega`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`,
+  {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact_drift`,
+  {forward}`TauCeti.PDE.continuousOn_preciseRepresentative_drift`: the same three statements for
+  weak solutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.22 and Theorem 8.24.
 -/
 
@@ -73,18 +80,20 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- **De Giorgi's theorem with a drift: Hölder continuity of weak solutions.** Let `n` be
-the dimension, and fix a bound `σ` for `βR/λ`. There are `α ∈ (0, 1]` and `C > 0`, depending only
-on `λ`, `Λ`, `σ`, the dimension and the normalization of the additive Haar measure `mu`, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-let `b` be measurable with `‖b‖ ≤ β` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the
-energy form with drift `b` and no mass term. If the closed `R`-thickening of a set `K` lies in
-`Ω` and `βR ≤ σλ`, then the precise representative of `u` is Hölder continuous on `K` with
-exponent `α` and constant `C R^(-α - n/2) ‖u‖_{L²(Ω)}`.
+/-- *De Giorgi's theorem with a drift: Hölder continuity of weak solutions.* Let $`n` be the
+dimension, and fix a bound {lean}`σ` for $`\beta R/\lambda`. There are $`\alpha \in (0, 1]` and
+$`C > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable with
+$`\|b\| \le \beta` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift $`b` and no mass
+term. If the closed $`R`-thickening of a set $`K` lies in $`\Omega` and
+$`\beta R \le \sigma\lambda`, then the precise representative of $`u` is Hölder continuous on $`K`
+with exponent $`\alpha` and constant $`C R^{-\alpha - n/2} \|u\|_{L^2(\Omega)}`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the coefficients beyond
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the coefficients beyond
 measurability and boundedness is assumed. -/
 theorem exists_holderOnWith_preciseRepresentative_drift (σ : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -156,18 +165,18 @@ theorem exists_holderOnWith_preciseRepresentative_drift (σ : ℝ) :
   · -- The constant: `2 C = C₀ N R^(-α)` and `2 M / ρ^α = 2^(1+α) D N R^(-α) ≤ 4 D N R^(-α)`.
     exact NNReal.max_two_mul_le_toNNReal hα1 hR hC₀.le (by positivity) (by positivity) hC hM hρ
 
-/-- **De Giorgi's theorem: Hölder continuity of weak solutions.** Let `n` be the
-dimension. There are `α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`, the dimension and the
-normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If the closed `R`-thickening of a set `K` lies in `Ω`, then the
-precise representative of `u` is Hölder continuous on `K` with exponent `α` and constant
-`C R^(-α - n/2) ‖u‖_{L²(Ω)}`.
+/-- *De Giorgi's theorem: Hölder continuity of weak solutions.* Let $`n` be the dimension. There are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on $`\lambda`, $`\Lambda`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If the closed
+$`R`-thickening of a set $`K` lies in $`\Omega`, then the precise representative of $`u` is Hölder
+continuous on $`K` with exponent $`\alpha` and constant $`C R^{-\alpha - n/2} \|u\|_{L^2(\Omega)}`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the coefficients
-beyond measurability is assumed. This is the case `b = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`. -/
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the coefficients
+beyond measurability is assumed. This is the case $`b = 0` of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`. -/
 theorem exists_holderOnWith_preciseRepresentative :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -184,11 +193,12 @@ theorem exists_holderOnWith_preciseRepresentative :
   exact ⟨α, C, hα, hα1, hC, fun h ha hu hR hRK =>
     hhol (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hR hRK (by simp)⟩
 
-/-- **Choice of radius around a compact set.** Let `K` be a compact subset of an open set `U` in a
-pseudometric space, `λ > 0`, and `β, γ` real. There is `R > 0` such that the closed
-`R`-thickening of `K` lies in `U`, `βR ≤ λ` and `γR² ≤ λ`. On such a radius the lower-order
-coefficients `‖b‖ ≤ β` and `|c| ≤ γ` are comparable to the principal part, so the estimates on
-thickenings give compact-set results whose exponent depends on neither `β` nor `γ`. -/
+/-- *Choice of radius around a compact set.* Let {lean}`K` be a compact subset of an open set
+{lean}`U` in a pseudometric space, $`\lambda > 0`, and $`\beta, \gamma` real. There is $`R > 0` such
+that the closed $`R`-thickening of {lean}`K` lies in {lean}`U`, $`\beta R \le \lambda` and
+$`\gamma R^2 \le \lambda`. On such a radius the lower-order coefficients $`\|b\| \le \beta` and
+$`|c| \le \gamma` are comparable to the principal part, so the estimates on thickenings give
+compact-set results whose exponent depends on neither $`\beta` nor $`\gamma`. -/
 theorem exists_pos_cthickening_subset_mul_le_of_isCompact {X : Type*} [PseudoMetricSpace X]
     {K U : Set X} {lam : ℝ} (beta gamma : ℝ) (hlam : 0 < lam) (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) :
@@ -211,16 +221,17 @@ theorem exists_pos_cthickening_subset_mul_le_of_isCompact {X : Type*} [PseudoMet
       _ ≤ R * (|beta| + |gamma| + 1) := by nlinarith [abs_nonneg beta]
       _ ≤ lam := hRlam
 
-/-- **De Giorgi's theorem with a drift on compact sets.** Let `n` be the dimension. There is
-`α ∈ (0, 1]`, depending only on `λ`, `Λ`, the dimension and the normalization of the additive
-Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, let `b` be measurable and bounded on `Ω`, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`. Then the precise representative of `u` is Hölder
-continuous with exponent `α` on every compact `K ⊆ Ω`.
+/-- *De Giorgi's theorem with a drift on compact sets.* Let $`n` be the dimension. There is
+$`\alpha \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` be measurable and
+bounded on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. Then the precise representative of $`u`
+is Hölder continuous with exponent $`\alpha` on every compact $`K \subseteq \Omega`.
 
-The exponent does not depend on the bound `β` of the drift: the drift is comparable to the
-principal part only on balls with `βR/λ` bounded, and around a compact set the radius `R` can be
-chosen with `βR ≤ λ`. -/
+The exponent does not depend on the bound $`\beta` of the drift: the drift is comparable to the
+principal part only on balls with $`\beta R/\lambda` bounded, and around a compact set the radius
+$`R` can be chosen with $`\beta R \le \lambda`. -/
 theorem exists_holderOnWith_preciseRepresentative_of_isCompact_drift :
     ∃ α : ℝ≥0, 0 < α ∧ α ≤ 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -240,14 +251,15 @@ theorem exists_holderOnWith_preciseRepresentative_of_isCompact_drift :
     exists_pos_cthickening_subset_mul_le_of_isCompact beta 0 h.pos hK Omega.isOpen hKΩ
   exact ⟨_, hhol h ha hb hb_bound hu hR hRK (by rwa [one_mul])⟩
 
-/-- **De Giorgi's theorem on compact sets.** In every finite dimension `n` there is `α ∈ (0, 1]`,
-depending only on `λ`, `Λ`, the dimension and the normalization of the additive Haar measure `mu`,
-such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ, Λ`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. Then the precise
-representative of `u` is Hölder continuous with exponent `α` on every compact `K ⊆ Ω`.
-This is the case `b = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact_drift`. In dimension zero the
-space is a single point, so every function is Hölder continuous there with exponent `α = 1`. -/
+/-- *De Giorgi's theorem on compact sets.* In every finite dimension $`n` there is
+$`\alpha \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be
+a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. Then the precise representative of $`u`
+is Hölder continuous with exponent $`\alpha` on every compact $`K \subseteq \Omega`. This is the
+case $`b = 0` of {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact_drift`.
+In dimension zero the space is a single point, so every function is Hölder continuous there with
+exponent $`\alpha = 1`. -/
 theorem exists_holderOnWith_preciseRepresentative_of_isCompact :
     ∃ α : ℝ≥0, 0 < α ∧ α ≤ 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -263,10 +275,12 @@ theorem exists_holderOnWith_preciseRepresentative_of_isCompact :
   exact ⟨α, hα, hα1, fun h ha hu hK hKΩ =>
     hhol (beta := 0) h ha aestronglyMeasurable_const (fun _ _ => by simp) hu hK hKΩ⟩
 
-/-- **Continuity of weak solutions with a drift.** Let `n` be the dimension. Let `a` be
-measurable and uniformly elliptic on `Ω`, let `b` be measurable and bounded on `Ω`, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = 0`. Then the precise representative of
-`u`, which agrees with `u` almost everywhere on `Ω`, is continuous on `Ω`. -/
+/-- *Continuity of weak solutions with a drift.* Let $`n` be the dimension. Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega`, let {lean}`b` be measurable and bounded on
+$`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u = 0`. Then the precise representative of
+{lean}`u`, which agrees with {lean}`u` almost everywhere on $`\Omega`, is continuous on $`\Omega`.
+-/
 theorem continuousOn_preciseRepresentative_drift
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {beta : ℝ} {u : W1p mu Omega 2}
@@ -284,10 +298,11 @@ theorem continuousOn_preciseRepresentative_drift
   obtain ⟨C, hC⟩ := hhol h ha hb hb_bound hu (isCompact_closedBall x ε) hsub
   exact ((hC.continuousOn hα).continuousAt (closedBall_mem_nhds x hε)).continuousWithinAt
 
-/-- **Continuity of weak solutions.** Let `n` be the dimension. Let `a` be measurable and
-uniformly elliptic on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. Then the
-precise representative of `u`, which agrees with `u` almost everywhere on `Ω`, is continuous on
-`Ω`. This is the case `b = 0` of `TauCeti.PDE.continuousOn_preciseRepresentative_drift`. -/
+/-- *Continuity of weak solutions.* Let $`n` be the dimension. Let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`. Then the precise representative of {lean}`u`, which agrees
+with {lean}`u` almost everywhere on $`\Omega`, is continuous on $`\Omega`. This is the case $`b = 0`
+of {name}`TauCeti.PDE.continuousOn_preciseRepresentative_drift`. -/
 theorem continuousOn_preciseRepresentative {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

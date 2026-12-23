@@ -16,53 +16,64 @@ import TauCeti.Analysis.Sobolev.Wkp.Density
 import TauCeti.Analysis.Sobolev.Wkp.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate for strong solutions in `W^{2,p}` of the whole space
+# The Calderón–Zygmund estimate for strong solutions in $`W^{2,p}` of the whole space
 
-For `1 < p < ∞`, this file proves the `W^{2,p}` estimate of the Hessian on the whole space for
-constant-coefficient operators on `ℝⁿ`, and for the Laplacian on every finite-dimensional real
-inner product space `V`. Here `D²u` is the highest recorded weak derivative
-`TauCeti.Wkp.iteratedGradient 1 u`, the weak Hessian as an `Lᵖ` field of endomorphisms with the
-operator norm, so that `⟪D²u(x) eᵢ, eⱼ⟫` is the weak second derivative `∂ᵢ∂ⱼu`.
+For $`1 < p < \infty`, this file proves the $`W^{2,p}` estimate of the Hessian on the whole space
+for constant-coefficient operators on $`\mathbb{R}^n`, and for the Laplacian on every
+finite-dimensional real inner product space $`V`. Here $`D^2u` is the highest recorded weak
+derivative {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`, the weak Hessian as an
+$`L^p` field of endomorphisms with the operator norm, so that $`\langle D^2u(x)\, e_i, e_j \rangle`
+is the weak second derivative $`\partial_i \partial_j u`.
 
-* **Constant coefficients**
-  (`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq`). There is a constant
-  `C`, depending only on `n` and `p`, such that for every matrix `A` with `λ ‖ξ‖² ≤ ξᵀ A ξ` and
-  `0 < λ`, every `u ∈ W^{2,p}(ℝⁿ)` with `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝⁿ)` almost everywhere satisfies
-  `‖D²u‖_{Lᵖ} ≤ (C / λ) ‖f‖_{Lᵖ}`.
-* **The Laplacian**. There is a constant `C`, depending only on `V` and `p`, such that
-  `‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}` for every `u ∈ W^{2,p}(V)` and `f ∈ Lᵖ(V)` with `Δu = f`. The
-  equation `Δu = f` is taken either strongly, the trace of the weak Hessian of `u` being `f` in
-  `Lᵖ` (`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`), or against
-  test functions, `∫ Δφ • u = ∫ φ • f` for every `φ ∈ C_c^∞(V)`
-  (`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq`); the two
-  agree by `TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`. Stating this on a general
-  `V` rather than on `ℝⁿ` lets it apply on products such as `ℝ × E`, where half-spaces are
-  described.
+* *Constant coefficients*
+  ({forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq`). There is a
+  constant $`C`, depending only on $`n` and $`p`, such that for every matrix $`A` with
+  $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`0 < \lambda`, every $`u \in W^{2,p}(\mathbb{R}^n)` with
+  $`\sum_{ij} A_{ij} \partial_i \partial_j u = f \in L^p(\mathbb{R}^n)` almost everywhere satisfies
+  $`\|D^2u\|_{L^p} \le (C / \lambda) \|f\|_{L^p}`.
+* *The Laplacian*. There is a constant $`C`, depending only on $`V` and $`p`, such that
+  $`\|D^2u\|_{L^p} \le C \|f\|_{L^p}` for every $`u \in W^{2,p}(V)` and $`f \in L^p(V)` with
+  $`\Delta u = f`. The equation $`\Delta u = f` is taken either strongly, the trace of the weak
+  Hessian of $`u` being $`f` in $`L^p`
+  ({forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`), or against
+  test functions, $`\int \Delta\varphi \cdot u = \int \varphi \cdot f` for every
+  $`\varphi \in C_c^{\infty}(V)`
+  ({forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq`); the
+  two agree by {name}`TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`. Stating this on a
+  general $`V` rather than on $`\mathbb{R}^n` lets it apply on products such as
+  $`\mathbb{R} \times E`, where half-spaces are described.
 
-On an open set `Ω ⊆ V`, a non-divergence-form operator `u ↦ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u` with
-bounded measurable coefficients is a bounded operator `W^{2,p}(Ω) → Lᵖ(Ω)`
-(`TauCeti.exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul`).
+On an open set $`\Omega \subseteq V`, a non-divergence-form operator
+$`u \mapsto \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u` with bounded
+measurable coefficients is a bounded operator $`W^{2,p}(\Omega) \to L^p(\Omega)`
+({forward}`TauCeti.exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul`).
 
 ## The argument
 
 For Schwartz functions the constant-coefficient estimate is
-`TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_sum_smul_fderiv_fderiv_real` and the
-estimate for the Laplacian is `TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`,
-the singular integral estimates for the Hessian, and test functions are Schwartz functions. Both
-sides of each estimate are continuous on `W^{2,p}`: `D²u` is a continuous projection, and
-`D²u ↦ ∑ᵢⱼ Aᵢⱼ ⟪D²u eᵢ, eⱼ⟫` and `D²u ↦ tr D²u` are continuous linear functionals
-(`Matrix.contraction A` and `traceCLM`) applied pointwise. For a test function `φ` the trace of
-the Hessian is `Δφ` (`TauCeti.Wkp.trace_iteratedGradient_ofTestFunctionₗ_ae_eq`). Test functions
-are dense in `W^{2,p}` of the whole space for `p < ∞`
-(`TauCeti.Wkp.denseRange_ofTestFunctionₗ_top`), so the estimates hold on all of `W^{2,p}`.
+{name}`TauCeti.PDE.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_sum_smul_fderiv_fderiv_real` and the
+estimate for the Laplacian is
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`, the singular integral
+estimates for the Hessian, and test functions are Schwartz functions. Both sides of each estimate
+are continuous on $`W^{2,p}`: $`D^2u` is a continuous projection, and
+$`D^2u \mapsto \sum_{ij} A_{ij} \langle D^2u\, e_i, e_j \rangle` and $`D^2u \mapsto tr D^2u` are
+continuous linear functionals ({forward_lean}`Matrix.contraction A` and
+{forward_lean (ns := TauCeti)}`traceCLM`) applied pointwise. For a test function $`\varphi` the
+trace of the Hessian is $`\Delta\varphi`
+({name}`TauCeti.Wkp.trace_iteratedGradient_ofTestFunctionₗ_ae_eq`). Test functions are dense in
+$`W^{2,p}` of the whole space for $`p < \infty`
+({name}`TauCeti.Wkp.denseRange_ofTestFunctionₗ_top`), so the estimates hold on all of $`W^{2,p}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9 and §9.4.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3.
 -/
 
@@ -77,8 +88,9 @@ open scoped ENNReal NNReal Laplacian Distributions SchwartzMap Topology
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Hessian of a test function `φ`, regarded as an element of `W^{2,p}(ℝⁿ)`, contracted with a
-matrix `A` is `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼφ` almost everywhere. -/
+/-- The Hessian of a test function {lean}`φ`, regarded as an element of $`W^{2,p}(\mathbb{R}^n)`,
+contracted with a matrix {lean}`A` is $`\sum_{ij} A_{ij} \partial_i \partial_j \varphi` almost
+everywhere. -/
 private theorem contraction_compLpL_iteratedGradient_ofTestFunctionₗ_ae_eq
     (A : Matrix (Fin n) (Fin n) ℝ) (φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ (Fin n))), ℝ)) :
     ((Matrix.contraction A).compLpL p _ (Wkp.iteratedGradient 1
@@ -95,8 +107,8 @@ private theorem contraction_compLpL_iteratedGradient_ofTestFunctionₗ_ae_eq
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [smul_eq_mul, inner_iteratedGradientChain_one_apply]
 
-/-- An `Lᵖ` bound on the classical Hessian of a test function `φ` bounds the weak Hessian of `φ`,
-regarded as an element of `W^{2,p}(ℝⁿ)`. -/
+/-- An $`L^p` bound on the classical Hessian of a test function {lean}`φ` bounds the weak Hessian of
+{lean}`φ`, regarded as an element of $`W^{2,p}(\mathbb{R}^n)`. -/
 private theorem norm_iteratedGradient_ofTestFunctionₗ_le {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     {c : ℝ} (hc : 0 ≤ c) {L : V → ℝ} (hL : eLpNorm L p volume ≠ ∞) (φ : 𝓓((⊤ : Opens V), ℝ))
@@ -114,15 +126,17 @@ private theorem norm_iteratedGradient_ofTestFunctionₗ_le {V : Type*} [NormedAd
     _ = c * lpNorm L p volume := by
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hc, lpNorm]
 
-/-- **The Calderón–Zygmund estimate for constant coefficients in `W^{2,p}(ℝⁿ)`.** Let `1 < p < ∞`,
-in any dimension `n`. There is a constant `C`, depending only on `n` and `p`, such that for every
-matrix `A` with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, every `u ∈ W^{2,p}(ℝⁿ)` solving
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere, with `f ∈ Lᵖ(ℝⁿ)`, satisfies
+/-- *The Calderón–Zygmund estimate for constant coefficients in $`W^{2,p}(\mathbb{R}^n)`.* Let
+$`1 < p < \infty`, in any dimension {lean}`n`. There is a constant $`C`, depending only on {lean}`n`
+and {lean}`p`, such that for every matrix $`A` with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and
+$`0 < \lambda`, every $`u \in W^{2,p}(\mathbb{R}^n)` solving
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = f` almost everywhere, with $`f \in L^p(\mathbb{R}^n)`,
+satisfies
 
-`‖D²u‖_{Lᵖ} ≤ (C / λ) ‖f‖_{Lᵖ}`,
+$`\|D^2u\|_{L^p} \le (C / \lambda) \|f\|_{L^p}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `ℝⁿ`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of $`\mathbb{R}^n`. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ}, 0 < lam →
@@ -182,15 +196,15 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **The Calderón–Zygmund estimate for strong solutions in `W^{2,p}`.** Let `1 < p < ∞`, and let
-`V` be a finite-dimensional real inner product space with its volume measure. There is a constant
-`C` such that every `u ∈ W^{2,p}(V)` solving `Δu = f` with `f ∈ Lᵖ(V)` strongly, in the sense that
-the trace of the weak Hessian of `u` is `f` in `Lᵖ`, satisfies
+/-- *The Calderón–Zygmund estimate for strong solutions in $`W^{2,p}`.* Let $`1 < p < \infty`, and
+let {lean}`V` be a finite-dimensional real inner product space with its volume measure. There is a
+constant $`C` such that every $`u \in W^{2,p}(V)` solving $`\Delta u = f` with $`f \in L^p(V)`
+strongly, in the sense that the trace of the weak Hessian of $`u` is $`f` in $`L^p`, satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`,
+$`\|D^2u\|_{L^p} \le C \|f\|_{L^p}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `V`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of {lean}`V`. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (u : Wkp (volume : Measure V) ⊤ p 2)
@@ -235,15 +249,16 @@ theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq
   rw [hTH]
   exact norm_iteratedGradient_ofTestFunctionₗ_le C.coe_nonneg hLfin φ h
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}`, against test functions.** Let `1 < p < ∞`, and
-let `V` be a finite-dimensional real inner product space with its volume measure. There is a
-constant `C` such that every `u ∈ W^{2,p}(V)` solving `Δu = f` with `f ∈ Lᵖ(V)`, in the sense that
-`∫ Δφ • u = ∫ φ • f` for every test function `φ`, satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}`, against test functions.* Let $`1 < p < \infty`,
+and let {lean}`V` be a finite-dimensional real inner product space with its volume measure. There is
+a constant $`C` such that every $`u \in W^{2,p}(V)` solving $`\Delta u = f` with $`f \in L^p(V)`, in
+the sense that $`\int \Delta\varphi \cdot u = \int \varphi \cdot f` for every test function
+$`\varphi`, satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`,
+$`\|D^2u\|_{L^p} \le C \|f\|_{L^p}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `V`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of {lean}`V`. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (u : Wkp (volume : Measure V) ⊤ p 2)
@@ -262,10 +277,11 @@ theorem exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq
     (Wkp.forall_integral_laplacian_smul_value_eq_iff u hloc).1 hf] with x hx htr
   rw [hx, traceCLM_apply, htr]
 
-/-- **A non-divergence-form operator with bounded measurable coefficients is bounded on
-`W^{2,p}`.** Let `A`, `b` and `c` be almost everywhere strongly measurable on `Ω`, with
-`‖A x‖ ≤ Λ`, `‖b x‖ ≤ β` and `|c x| ≤ γ` almost everywhere. Then
-`u ↦ tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u` is a continuous linear map `W^{2,p}(Ω) → Lᵖ(Ω)`. -/
+/-- *A non-divergence-form operator with bounded measurable coefficients is bounded on $`W^{2,p}`.*
+Let {lean}`A`, {lean}`b` and {lean}`c` be almost everywhere strongly measurable on $`\Omega`, with
+$`\|A x\| \le \Lambda`, $`\|b x\| \le \beta` and $`|c x| \le \gamma` almost everywhere. Then
+$`u \mapsto \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u` is a continuous
+linear map $`W^{2,p}(\Omega) \to L^p(\Omega)`. -/
 theorem exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul {μ : Measure V}
     [μ.IsAddHaarMeasure] {Omega : Opens V} {A : V → V →L[ℝ] V} {b : V → V} {c : V → ℝ}
     {Λ β γ : ℝ} (hA : AEStronglyMeasurable A (μ.restrict Omega))

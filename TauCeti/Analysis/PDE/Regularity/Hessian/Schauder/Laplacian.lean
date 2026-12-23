@@ -10,37 +10,41 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.WholeSpace
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scale-invariant Schauder estimate for the Laplacian on the whole space
 
-Let `0 < α < 1`. For the Laplacian on `ℝ^{n+1}`, the global Schauder estimate
-`[D²u]_α ≤ C ([Δu]_α + ‖u‖_∞)`
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv` with the
-identity coefficient matrix) improves to the scale-invariant estimate
+Let $`0 < \alpha < 1`. For the Laplacian on $`\mathbb{R}^{n+1}`, the global Schauder estimate
+$`[D^2u]_{\alpha} \le C ([\Delta u]_{\alpha} + \|u\|_{\infty})`
+({name}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv` with
+the identity coefficient matrix) improves to the scale-invariant estimate
 
-`[D²u]_α ≤ C [Δu]_α`
+$`[D^2u]_{\alpha} \le C [\Delta u]_{\alpha}`
 
-for every bounded `C²` function `u` with globally `α`-Hölder Hessian, with `C` depending only on
-`n` and `α` (`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`). The
-dilation `u_t(z) = u(t z)` multiplies `[D²u]_α` and `[Δu]_α` by the same factor `t^(2+α)` and
-leaves `‖u‖_∞` unchanged, so the global estimate for `u_t` reads
-`[D²u]_α ≤ C ([Δu]_α + t^(-2-α) ‖u‖_∞)`, and letting `t → ∞` removes the supremum. The
-boundedness of `u` is used only so that the global estimate applies to the dilations; it does not
-enter the final constant.
+for every bounded $`C^2` function $`u` with globally $`\alpha`-Hölder Hessian, with $`C` depending
+only on $`n` and $`\alpha`
+({forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`). The dilation
+$`u_t(z) = u(t z)` multiplies $`[D^2u]_{\alpha}` and $`[\Delta u]_{\alpha}` by the same factor
+$`t^{2+\alpha}` and leaves $`\|u\|_{\infty}` unchanged, so the global estimate for $`u_t` reads
+$`[D^2u]_{\alpha} \le C ([\Delta u]_{\alpha} + t^{-2-\alpha} \|u\|_{\infty})`, and letting
+$`t \to \infty` removes the supremum. The boundedness of $`u` is used only so that the global
+estimate applies to the dilations; it does not enter the final constant.
 
 ## Main declarations
 
-* `TauCeti.PDE.sum_one_smul_fderiv_fderiv_eq_laplacian`: the non-divergence-form operator with
-  the identity coefficient matrix is the Laplacian.
-* `TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`: the
+* {forward}`TauCeti.PDE.sum_one_smul_fderiv_fderiv_eq_laplacian`: the non-divergence-form operator
+  with the identity coefficient matrix is the Laplacian.
+* {forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian`: the
   scale-invariant estimate.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 4.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Hölder Spaces*, Graduate Studies
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Hölder Spaces_, Graduate Studies
   in Mathematics 12, AMS, 1996, Chapter 3.
 -/
 
@@ -57,8 +61,8 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The non-divergence-form operator `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` with the identity coefficient matrix is the
-Laplacian. -/
+/-- The non-divergence-form operator $`\sum_{i,j} a_{ij} \partial_i \partial_j u` with the identity
+coefficient matrix is the Laplacian. -/
 theorem sum_one_smul_fderiv_fderiv_eq_laplacian (u : E → ℝ) :
     (fun x ↦ ∑ i, ∑ j, (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) i j •
       fderiv ℝ (fderiv ℝ u) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) = Δ u := by
@@ -66,9 +70,9 @@ theorem sum_one_smul_fderiv_fderiv_eq_laplacian (u : E → ℝ) :
   funext x
   simp [Matrix.one_apply, iteratedFDeriv_two_apply, EuclideanSpace.basisFun_apply]
 
-/-- The global Schauder estimate for the Laplacian, applied to the dilation `z ↦ u (t • z)` and
-rescaled back: the Hölder quotients of `D²u` are at most `C ([Δu]_α + ‖u‖_∞ t^(-2-α))` for every
-`t > 0`. -/
+/-- The global Schauder estimate for the Laplacian, applied to the dilation
+$`z \mapsto u (t \cdot z)` and rescaled back: the Hölder quotients of $`D^2u` are at most
+$`C ([\Delta u]_{\alpha} + \|u\|_{\infty} t^{-2-\alpha})` for every $`t > 0`. -/
 private theorem exists_dist_iteratedFDeriv_two_le_of_laplacian {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ≥0, ∀ {u : E → ℝ} {N H Cu : ℝ≥0}, ContDiff ℝ 2 u → (∀ x, |u x| ≤ N) →
@@ -112,11 +116,11 @@ private theorem exists_dist_iteratedFDeriv_two_le_of_laplacian {α : ℝ≥0} (h
     Real.inv_rpow ht.le]
   field_simp
 
-/-- **The scale-invariant Schauder estimate for the Laplacian.** For `0 < α < 1` there is a
-constant `C`, depending only on `n` and `α`, such that every bounded `C²` function `u` on
-`ℝ^{n+1}` with globally `α`-Hölder Hessian whose Laplacian is `α`-Hölder with constant `H`
-satisfies `[D²u]_α ≤ C H`. The bound on `u` and the Hölder continuity of `D²u` enter only
-qualitatively. -/
+/-- *The scale-invariant Schauder estimate for the Laplacian.* For $`0 < \alpha < 1` there is a
+constant $`C`, depending only on {lean}`n` and {lean}`α`, such that every bounded $`C^2` function
+$`u` on $`\mathbb{R}^{n+1}` with globally {lean}`α`-Hölder Hessian whose Laplacian is
+{lean}`α`-Hölder with constant $`H` satisfies $`[D^2u]_{\alpha} \le C H`. The bound on $`u` and the
+Hölder continuity of $`D^2u` enter only qualitatively. -/
 theorem exists_holderWith_iteratedFDeriv_two_of_holderWith_laplacian {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ≥0, ∀ {u : E → ℝ} {N H : ℝ≥0}, ContDiff ℝ 2 u → (∀ x, |u x| ≤ N) →

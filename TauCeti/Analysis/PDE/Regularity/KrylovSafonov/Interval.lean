@@ -9,54 +9,61 @@ public import TauCeti.Analysis.Sobolev.Wkp.Interval
 import TauCeti.Analysis.PDE.Regularity.Hessian.Interval
 import TauCeti.Analysis.Sobolev.Wkp.InteriorMorrey
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krylov–Safonov estimate in dimension one
 
 The interior Hölder estimate of Krylov and Safonov
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`)
-bounds the `α`-Hölder seminorm of a `W^{2,n}` strong solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`, with
-uniformly elliptic coefficients, by `C r^(-α) (sup |u| + r ‖f‖_{Lⁿ} / λ)` on balls of
-radius `r`, for some exponent `0 < α ≤ 1` depending on the dimension and the ellipticity ratio.
-This file treats dimension one, where the estimate holds with the optimal exponent `α = 1`, no
-upper bound on the coefficient, and explicit constants.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.KrylovSafonov.Sobolev")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`)
+bounds the $`\alpha`-Hölder seminorm of a $`W^{2,n}` strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f`, with uniformly elliptic coefficients, by
+$`C r^{-\alpha} (\sup |u| + r \|f\|_{L^n} / \lambda)` on balls of radius $`r`, for some exponent
+$`0 < \alpha \le 1` depending on the dimension and the ellipticity ratio. This file treats dimension
+one, where the estimate holds with the optimal exponent $`\alpha = 1`, no upper bound on the
+coefficient, and explicit constants.
 
-On an interval `(a, b)` let `σ ≥ λ > 0` almost everywhere, with no measurability or upper bound,
-and let `u ∈ W^{2,p}(a, b)`, `1 ≤ p ≤ ∞`, satisfy `|σ u''| ≤ f` almost everywhere, with
-`f ∈ L¹(a, b)` and `u''` the weak second derivative. A strong solution of `σ u'' = f` satisfies
-this with `|f|` in place of `f`. Then `|u''| ≤ f / λ`, and the precise representative `ū` of `u`,
-which is `C¹` on `(a, b)` (`TauCeti.Wkp.contDiffOn_preciseRepresentative_Ioo`), satisfies:
+On an interval $`(a, b)` let $`\sigma \ge \lambda > 0` almost everywhere, with no measurability or
+upper bound, and let $`u \in W^{2,p}(a, b)`, $`1 \le p \le \infty`, satisfy $`|\sigma u''| \le f`
+almost everywhere, with $`f \in L^1(a, b)` and $`u''` the weak second derivative. A strong solution
+of $`\sigma u'' = f` satisfies this with $`|f|` in place of $`f`. Then $`|u''| \le f / \lambda`, and
+the precise representative {forward_lean}`ū` of $`u`, which is $`C^1` on $`(a, b)`
+({name}`TauCeti.Wkp.contDiffOn_preciseRepresentative_Ioo`), satisfies:
 
 * the oscillation of the derivative is controlled by the datum,
-  `|ū'(y) - ū'(x)| ≤ (∫_x^y f) / λ` for `a < x ≤ y < b`
-  (`TauCeti.PDE.abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le`);
-* if `|u| ≤ M` almost everywhere, then `|ū'| ≤ 2 M / (b - a) + (∫_a^b f) / λ` on `(a, b)`
-  (`TauCeti.PDE.abs_deriv_preciseRepresentative_le_of_abs_mul_iteratedGradient_le`), so `ū` is
-  Lipschitz on `(a, b)` with that constant
-  (`TauCeti.PDE.lipschitzOnWith_preciseRepresentative_of_abs_mul_iteratedGradient_le`).
+  $`|\bar{u}'(y) - \bar{u}'(x)| \le (\int_x^y f) / \lambda` for $`a < x \le y < b`
+  ({forward}`TauCeti.PDE.abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le`);
+* if $`|u| \le M` almost everywhere, then $`|\bar{u}'| \le 2 M / (b - a) + (\int_a^b f) / \lambda`
+  on $`(a, b)`
+  ({forward}`TauCeti.PDE.abs_deriv_preciseRepresentative_le_of_abs_mul_iteratedGradient_le`), so
+  {forward_lean}`ū` is Lipschitz on $`(a, b)` with that constant
+  ({forward}`TauCeti.PDE.lipschitzOnWith_preciseRepresentative_of_abs_mul_iteratedGradient_le`).
 
-On the ball `(x₀ - 2 r, x₀ + 2 r)` the Lipschitz constant is
-`M / (2 r) + ‖f‖_{L¹} / λ ≤ r⁻¹ (M + r ‖f‖_{L¹} / λ)`, which is the Krylov–Safonov bound with
-`n = 1`, `α = 1` and `C = 1`, valid on the whole ball rather than on the ball of half the radius.
-The derivative bound comes from the mean value theorem, which produces a point of `(a, b)` where
-`|ū'| ≤ 2 M / (b - a)` up to an arbitrarily small loss, and the oscillation bound, which is the
-fundamental theorem of calculus `ū'(y) - ū'(x) = ∫_x^y u''`.
+On the ball $`(x_0 - 2 r, x_0 + 2 r)` the Lipschitz constant is
+$`M / (2 r) + \|f\|_{L^1} / \lambda \le r^{-1} (M + r \|f\|_{L^1} / \lambda)`, which is the
+Krylov–Safonov bound with $`n = 1`, $`\alpha = 1` and $`C = 1`, valid on the whole ball rather than
+on the ball of half the radius. The derivative bound comes from the mean value theorem, which
+produces a point of $`(a, b)` where $`|\bar{u}'| \le 2 M / (b - a)` up to an arbitrarily small loss,
+and the oscillation bound, which is the fundamental theorem of calculus
+$`\bar{u}'(y) - \bar{u}'(x) = \int_x^y u''`.
 
-The regularity stops at `C^{1,1}`. For the jump coefficient `σ = 2` on `(0, 1)`, `σ = 1` on
-`(-1, 0]`, the equation `-σ u'' = 1` has strong solutions in `W^{2,p}(-1, 1)` for every `p < ∞`
-(`TauCeti.PDE.exists_neg_ite_mul_iteratedGradient_eq_one`), and the derivative of each of them is
-`1`-Lipschitz on `(-1, 1)` by the oscillation bound, but is not differentiable at `0`
-(`not_differentiableAt_deriv_preciseRepresentative_of_neg_ite_mul_iteratedGradient_eq_one`, in
-the `TauCeti.PDE` namespace): its one-sided derivatives there are `u'' = -1` from the left and
-`u'' = -1/2` from the right. So no `C²` conclusion holds for measurable coefficients, even in
-dimension one.
+The regularity stops at $`C^{1,1}`. For the jump coefficient $`\sigma = 2` on $`(0, 1)`,
+$`\sigma = 1` on $`(-1, 0]`, the equation $`-\sigma u'' = 1` has strong solutions in
+$`W^{2,p}(-1, 1)` for every $`p < \infty`
+({forward}`TauCeti.PDE.exists_neg_ite_mul_iteratedGradient_eq_one`), and the derivative of each of
+them is $`1`-Lipschitz on $`(-1, 1)` by the oscillation bound, but is not differentiable at $`0`
+({forward (full := TauCeti.PDE.not_differentiableAt_deriv_preciseRepresentative_of_neg_ite_mul_iteratedGradient_eq_one)}`not_differentiableAt_deriv_preciseRepresentative_of_neg_ite_mul_iteratedGradient_eq_one`):
+its one-sided derivatives there are $`u'' = -1` from the left and $`u'' = -1/2` from the right.
+So no $`C^2` conclusion holds for measurable coefficients, even in dimension one.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Corollary 9.24 (the interior Hölder estimate of Krylov and Safonov).
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -70,7 +77,8 @@ namespace PDE
 
 variable {a b : ℝ} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- From `|σ u''| ≤ f` and `σ ≥ λ > 0`, the weak second derivative is bounded by `f / λ`. -/
+/-- From $`|\sigma u''| \le f` and $`\sigma \ge \lambda > 0`, the weak second derivative is bounded
+by $`f / \lambda`. -/
 private theorem ae_abs_iteratedGradient_le_div {σ f : ℝ → ℝ} {lam : ℝ} (hlam : 0 < lam)
     (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x)
     {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2}
@@ -84,12 +92,13 @@ private theorem ae_abs_iteratedGradient_le_div {σ f : ℝ → ℝ} {lam : ℝ} 
         rw [abs_mul, abs_of_pos (hlam.trans_le hσx), mul_comm]
     _ ≤ f x := hx
 
-/-- **The oscillation of the derivative in the one-dimensional Krylov–Safonov estimate.** Let
-`σ ≥ λ > 0` almost everywhere on `(a, b)` and let `u ∈ W^{2,p}(a, b)` satisfy `|σ u''| ≤ f`
-almost everywhere. Then the derivative of the precise representative `ū` of `u` satisfies
-`|ū'(y) - ū'(x)| ≤ (∫_x^y f) / λ` for `a < x ≤ y < b` with `f` integrable on `(x, y)`.
+/-- *The oscillation of the derivative in the one-dimensional Krylov–Safonov estimate.* Let
+$`\sigma \ge \lambda > 0` almost everywhere on $`(a, b)` and let $`u \in W^{2,p}(a, b)` satisfy
+$`|\sigma u''| \le f` almost everywhere. Then the derivative of the precise representative
+{forward_lean}`ū` of {lean}`u` satisfies $`|\bar{u}'(y) - \bar{u}'(x)| \le (\int_x^y f) / \lambda`
+for $`a < x \le y < b` with {lean}`f` integrable on $`(x, y)`.
 
-No measurability or upper bound of `σ` is needed. -/
+No measurability or upper bound of {lean}`σ` is needed. -/
 theorem abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le
     {σ f : ℝ → ℝ} {lam : ℝ} (hlam : 0 < lam) (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x)
     {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2}
@@ -109,8 +118,8 @@ theorem abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le
       (ae_restrict_of_ae_restrict_of_subset (Icc_subset_Ioo hx.1 hy.2)
         (ae_abs_iteratedGradient_le_div hlam hσ hu)))
 
-/-- On all of `(a, b)`, the derivative of the precise representative oscillates by at most
-`(∫_a^b f) / λ`, since `f ≥ |σ u''| ≥ 0`. -/
+/-- On all of $`(a, b)`, the derivative of the precise representative oscillates by at most
+$`(\int_a^b f) / \lambda`, since $`f \ge |\sigma u''| \ge 0`. -/
 private theorem abs_deriv_preciseRepresentative_sub_le_integral_div {σ f : ℝ → ℝ} {lam : ℝ}
     (hlam : 0 < lam) (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x)
     {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2}
@@ -134,12 +143,13 @@ private theorem abs_deriv_preciseRepresentative_sub_le_integral_div {σ f : ℝ 
       hy hx hyx (hfs hy hx)).trans
       (div_le_div_of_nonneg_right (integral_mono_interval hy.1.le hyx hx.2.le hf0 hfi) hlam.le)
 
-/-- **The derivative bound in the one-dimensional Krylov–Safonov estimate.** Let `σ ≥ λ > 0`
-almost everywhere on `(a, b)` and let `u ∈ W^{2,p}(a, b)` satisfy `|u| ≤ M` and `|σ u''| ≤ f`
-almost everywhere, with `f` integrable. Then the derivative of the precise representative `ū` of
-`u` satisfies `|ū'| ≤ 2 M / (b - a) + (∫_a^b f) / λ` at every point of `(a, b)`.
+/-- *The derivative bound in the one-dimensional Krylov–Safonov estimate.* Let
+$`\sigma \ge \lambda > 0` almost everywhere on $`(a, b)` and let $`u \in W^{2,p}(a, b)` satisfy
+$`|u| \le M` and $`|\sigma u''| \le f` almost everywhere, with {lean}`f` integrable. Then the
+derivative of the precise representative {forward_lean}`ū` of {lean}`u` satisfies
+$`|\bar{u}'| \le 2 M / (b - a) + (\int_a^b f) / \lambda` at every point of $`(a, b)`.
 
-No measurability or upper bound of `σ` is needed. -/
+No measurability or upper bound of {lean}`σ` is needed. -/
 theorem abs_deriv_preciseRepresentative_le_of_abs_mul_iteratedGradient_le
     {σ f : ℝ → ℝ} {lam M : ℝ} (hlam : 0 < lam)
     (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x) {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2}
@@ -184,13 +194,13 @@ theorem abs_deriv_preciseRepresentative_le_of_abs_mul_iteratedGradient_le
   simp only [mul_zero, sub_zero] at hlim
   exact ge_of_tendsto hlim hev
 
-/-- **The Krylov–Safonov estimate in dimension one.** Let `σ ≥ λ > 0` almost everywhere on
-`(a, b)` and let `u ∈ W^{2,p}(a, b)` satisfy `|u| ≤ M` and `|σ u''| ≤ f` almost everywhere, with
-`f` integrable. Then the precise representative of `u` is Lipschitz on `(a, b)` with constant
-`2 M / (b - a) + (∫_a^b f) / λ`.
+/-- *The Krylov–Safonov estimate in dimension one.* Let $`\sigma \ge \lambda > 0` almost everywhere
+on $`(a, b)` and let $`u \in W^{2,p}(a, b)` satisfy $`|u| \le M` and $`|\sigma u''| \le f` almost
+everywhere, with {lean}`f` integrable. Then the precise representative of {lean}`u` is Lipschitz on
+$`(a, b)` with constant $`2 M / (b - a) + (\int_a^b f) / \lambda`.
 
 This is the interior Hölder estimate of Krylov and Safonov in dimension one, with the exponent
-`α = 1`; no measurability or upper bound of `σ` is needed. -/
+$`\alpha = 1`; no measurability or upper bound of {lean}`σ` is needed. -/
 theorem lipschitzOnWith_preciseRepresentative_of_abs_mul_iteratedGradient_le
     {σ f : ℝ → ℝ} {lam M : ℝ} (hlam : 0 < lam)
     (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x) {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2}
@@ -208,9 +218,9 @@ theorem lipschitzOnWith_preciseRepresentative_of_abs_mul_iteratedGradient_le
 
 /-! ### A coefficient with a jump -/
 
-/-- **Strong solutions with a jump coefficient exist.** For every `1 ≤ p < ∞` the equation
-`-σ u'' = 1` on `(-1, 1)`, with `σ = 2` on `(0, 1)` and `σ = 1` on `(-1, 0]`, has a strong
-solution `u ∈ W^{2,p}(-1, 1)`. -/
+/-- *Strong solutions with a jump coefficient exist.* For every $`1 \le p < \infty` the equation
+$`-\sigma u'' = 1` on $`(-1, 1)`, with $`\sigma = 2` on $`(0, 1)` and $`\sigma = 1` on $`(-1, 0]`,
+has a strong solution $`u \in W^{2,p}(-1, 1)`. -/
 theorem exists_neg_ite_mul_iteratedGradient_eq_one (hp : p ≠ ⊤) :
     ∃ u : Wkp volume ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩ p 2, ∀ᵐ x ∂volume.restrict (Ioo (-1 : ℝ) 1),
       -((if 0 < x then 2 else 1) * Wkp.iteratedGradient 1 u x 1) = 1 := by
@@ -226,11 +236,12 @@ theorem exists_neg_ite_mul_iteratedGradient_eq_one (hp : p ≠ ⊤) :
   filter_upwards [hu, Lp.coeFn_const p (volume.restrict (Ioo (-1 : ℝ) 1)) (1 : ℝ)] with x hx hc
   rw [hx, hc, Function.const_apply]
 
-/-- **The one-dimensional Krylov–Safonov estimate does not give `C²`.** Let `σ = 2` on `(0, 1)`
-and `σ = 1` on `(-1, 0]`, and let `u ∈ W^{2,p}(-1, 1)` be a strong solution of `-σ u'' = 1`.
-The derivative of the precise representative `ū` of `u` is `1`-Lipschitz on `(-1, 1)`
-(`TauCeti.PDE.abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le`), but it is
-not differentiable at `0`: its one-sided derivatives there are `-1` and `-1/2`. -/
+/-- *The one-dimensional Krylov–Safonov estimate does not give $`C^2`.* Let $`\sigma = 2` on
+$`(0, 1)` and $`\sigma = 1` on $`(-1, 0]`, and let $`u \in W^{2,p}(-1, 1)` be a strong solution of
+$`-\sigma u'' = 1`. The derivative of the precise representative {forward_lean}`ū` of {lean}`u` is
+$`1`-Lipschitz on $`(-1, 1)`
+({name}`TauCeti.PDE.abs_deriv_preciseRepresentative_sub_le_of_abs_mul_iteratedGradient_le`), but it
+is not differentiable at $`0`: its one-sided derivatives there are $`-1` and $`-1/2`. -/
 theorem not_differentiableAt_deriv_preciseRepresentative_of_neg_ite_mul_iteratedGradient_eq_one
     {u : Wkp volume ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩ p 2}
     (hu : ∀ᵐ x ∂volume.restrict (Ioo (-1 : ℝ) 1),

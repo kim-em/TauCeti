@@ -7,61 +7,71 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Schauder
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Weight.Backward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A priori estimates in spatially weighted parabolic Hölder classes
 
-On `ℝⁿ = EuclideanSpace ℝ ι` let `w = exp ∘ ℓ` be a positive time-independent weight whose
-logarithm `ℓ` is `C²` with bounded `α`-Hölder first and second partial derivatives `∂ᵢℓ`,
-`∂ᵢ∂ⱼℓ`; `ℓ` itself may be unbounded, so `w` may grow or decay exponentially at infinity. The
-**weighted class** consists of the functions `u = w v` with `v` in the bounded order-two parabolic
-Hölder space `C_b^{2+α,1+α/2}` on a slab. Such `u` are in general unbounded, so the theory of
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` in bounded spaces does not apply to them directly. By the
-conjugation identity `P (w v) = w P_w v`
-(`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`), where `P_w` has the
-same principal coefficients and the bounded Hölder lower-order coefficients `b_w`, `c_w`, it does
-apply to `v`. This file transports the a priori theory along this conjugation.
+On $`\mathbb{R}^n` ({name}`EuclideanSpace` over $`\mathbb{R}` indexed by $`\iota`) let
+$`w = \exp \circ \mathcal{l}` be a positive time-independent weight whose logarithm $`\mathcal{l}`
+is $`C^2` with bounded $`\alpha`-Hölder first and second partial derivatives $`\partial_i \ell`,
+$`\partial_i \partial_j \ell`; $`\mathcal{l}` itself may be unbounded, so $`w` may grow or decay
+exponentially at infinity. The *weighted class* consists of the functions $`u = w v` with $`v` in
+the bounded order-two parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}` on a slab. Such $`u` are
+in general unbounded, so the theory of
+$`P(u) = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` in bounded spaces
+does not apply to them directly. By the conjugation identity $`P(w v) = w P_w(v)`
+({name}`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`), where $`P_w` has
+the same principal coefficients and the bounded Hölder lower-order coefficients $`b_w`, $`c_w`, it
+does apply to $`v`. This file transports the a priori theory along this conjugation.
 
-* **The Schauder estimate.** If `P u = w g` and `u = w v`, then
-  `‖v‖_{2+α,par} ≤ C (‖g‖_{α,par} + ‖v(·, 0)‖_{2,α})`, that is
-  `‖u / w‖_{2+α,par} ≤ C (‖P u / w‖_{α,par} + ‖u(·, 0) / w‖_{2,α})`. The constant depends only
-  on the dimension, `α`, the ellipticity constants, a bound on the coefficient norms, a bound on
-  the norms of `∂ᵢℓ` and `∂ᵢ∂ⱼℓ`, and a bound on the horizon.
-* **The comparison bound in the weighted uniform norm.** For degenerate elliptic `a`, `c_w ≤ γ`
-  and `0 ≤ γ`, `|P u| ≤ K w` and `|u(·, t₀)| ≤ M w` give
-  `|u(x, t)| ≤ w(x) exp (γ (t - t₀)) (M + (t - t₀) K)`. The sign condition is on `c_w`, not on
-  `c`: for `w = exp x` on the line and constant coefficients, `c_w = c + a + b`.
-* **Uniqueness.** For degenerate elliptic `a`, with no sign condition on `c`, an element of the
-  weighted class is determined by `P u` and `u(·, t₀)`. This is uniqueness for the Cauchy
-  problem in the weighted class `w C_b^{2+α,1+α/2}`, whose elements grow at most like `w`, for
-  weights such as `w = exp ⟨x⟩` with `⟨x⟩ = √(1 + ‖x‖²)`. Some growth restriction is necessary:
-  Tychonoff constructed a nonzero solution of the heat equation with zero initial data. The
-  weight `exp ‖x‖²` is not admissible here, since its logarithm has unbounded gradient and the
-  conjugated coefficient `c_w` is then unbounded.
-* **Time reversal.** The backward operator `P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u`
-  conjugates in the same way, `P_back (w v) = w P_back,w v`, with the same coefficients
-  `b_w`, `c_w`, because `w` does not depend on time
-  (`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanBackwardParabolicOperatorL_eq`). The
-  terminal-value problem therefore has the same comparison bound, again under `c_w ≤ γ` and
-  `0 ≤ γ` with `|P_back u| ≤ K w` and `|u(·, t₁)| ≤ M w`, and the same uniqueness in the weighted
-  class.
+* *The Schauder estimate.* If $`P(u) = w g` and $`u = w v`, then
+  $`\|v\|_{2+\alpha,\mathrm{par}} \le C (\|g\|_{\alpha,\mathrm{par}} + \|v(\cdot, 0)\|_{2,\alpha})`,
+  that is
+  $`\|u / w\|_{2+\alpha,\mathrm{par}} \le C (\|P(u) / w\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0) / w\|_{2,\alpha})`.
+  The constant depends only on the dimension, $`\alpha`, the ellipticity constants, a bound on the
+  coefficient norms, a bound on the norms of $`\partial_i \ell` and $`\partial_i \partial_j \ell`,
+  and a bound on the horizon.
+* *The comparison bound in the weighted uniform norm.* For degenerate elliptic $`a`,
+  $`c_w \le \gamma` and $`0 \le \gamma`, $`|P u| \le K w` and $`|u(\cdot, t_0)| \le M w` give
+  $`|u(x, t)| \le w(x) \exp (\gamma (t - t_0)) (M + (t - t_0) K)`. The sign condition is on $`c_w`,
+  not on $`c`: for $`w = \exp x` on the line and constant coefficients, $`c_w = c + a + b`.
+* *Uniqueness.* For degenerate elliptic $`a`, with no sign condition on $`c`, an element of the
+  weighted class is determined by $`P(u)` and $`u(\cdot, t_0)`. This is uniqueness for the Cauchy
+  problem in the weighted class $`w C_b^{2+\alpha,1+\alpha/2}`, whose elements grow at most like
+  $`w`, for weights such as $`w = \exp \langle x\rangle` with
+  $`\langle x\rangle = \sqrt{1 + \|x\|^2}`. Some growth restriction is necessary: Tychonoff
+  constructed a nonzero solution of the heat equation with zero initial data. The weight
+  $`\exp \|x\|^2` is not admissible here, since its logarithm has unbounded gradient and the
+  conjugated coefficient $`c_w` is then unbounded.
+* *Time reversal.* The backward operator
+  $`P_{\mathrm{back}}(u) = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
+  conjugates in the same way, $`P_{\mathrm{back}}(w v) = w P_{\mathrm{back},w}(v)`, with the same
+  coefficients $`b_w`, $`c_w`, because $`w` does not depend on time
+  ({name}`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanBackwardParabolicOperatorL_eq`). The
+  terminal-value problem therefore has the same comparison bound, again under $`c_w \le \gamma` and
+  $`0 \le \gamma` with $`|P_{\mathrm{back}}(u)| \le K w` and $`|u(\cdot, t_1)| \le M w`, and the
+  same uniqueness in the weighted class.
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_eq_exp_mul`: the weighted Schauder estimate.
-* `TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul`: the weighted
-  comparison bound.
-* `TauCeti.ParabolicC2HolderSpace.eq_of_eq_exp_mul`: uniqueness in the weighted class.
-* `TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul_backward` and
-  `TauCeti.ParabolicC2HolderSpace.eq_of_eq_exp_mul_backward`: the comparison bound and uniqueness
-  for the terminal-value problem.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_of_eq_exp_mul`: the weighted Schauder
+  estimate.
+* {forward}`TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul`: the
+  weighted comparison bound.
+* {forward}`TauCeti.ParabolicC2HolderSpace.eq_of_eq_exp_mul`: uniqueness in the weighted class.
+* {forward}`TauCeti.ParabolicC2HolderSpace.abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul_backward`
+  and {forward}`TauCeti.ParabolicC2HolderSpace.eq_of_eq_exp_mul_backward`: the comparison bound and
+  uniqueness for the terminal-value problem.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2 (the substitution
-  `u = w v` by a positive weight).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
-* A. N. Tychonoff, *Théorèmes d'unicité pour l'équation de la chaleur*, Mat. Sb. 42 (1935),
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2 (the substitution
+  $`u = w v` by a positive weight).
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
+* A. N. Tychonoff, _Théorèmes d'unicité pour l'équation de la chaleur_, Mat. Sb. 42 (1935),
   199–216.
 -/
 
@@ -78,13 +88,17 @@ variable {α : ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 section Forward
 
-/-- **The Schauder estimate in a weighted class.** For `0 < α < 1`, ellipticity constants
-`λ > 0` and `Λ`, a bound `K` on the Hölder norms of the coefficients, a bound `L` on the Hölder
-norms of the partial derivatives `∂ᵢℓ` and `∂ᵢ∂ⱼℓ` of the logarithm of the weight, and a bound
-`T₀` on the horizon, there is a constant `C` with the following property. On `ℝⁿ × [0, T]`,
-`T ≤ T₀`, let `u = exp ℓ * v` with `v ∈ C_b^{2+α,1+α/2}`, and let `u` be a classical solution of
-`P u = exp ℓ * g` with `g ∈ C_b^{α,α/2}`, where `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. Then
-`‖v‖_{2+α,par} ≤ C (‖g‖_{α,par} + ‖v(·, 0)‖_{2,α})`. -/
+/-- *The Schauder estimate in a weighted class.* For $`0 < \alpha < 1`, ellipticity constants
+$`\lambda > 0` and $`\Lambda`, a bound {lean}`K` on the Hölder norms of the coefficients, a bound
+{lean}`L` on the Hölder norms of the partial derivatives $`\partial_i \ell` and
+$`\partial_i \partial_j \ell` of the logarithm of the weight, and a bound {lean}`T₀` on the horizon,
+there is a constant $`C` with the following property. On $`\mathbb{R}^n \times [0, T]`,
+$`T \le T_0`, let $`u = \exp \mathcal{l} \cdot v` with $`v \in C_b^{2+\alpha,1+\alpha/2}`, and let
+$`u` be a classical solution of $`P(u) = \exp \mathcal{l} \cdot g` with
+$`g \in C_b^{\alpha,\alpha/2}`, where
+$`P(u) = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u`. Then
+$`\|v\|_{2+\alpha,\mathrm{par}} \le C (\|g\|_{\alpha,\mathrm{par}} + \|v(\cdot, 0)\|_{2,\alpha})`.
+-/
 theorem exists_norm_le_of_eq_exp_mul (hα₀ : 0 < α) (hα₁ : α < 1) {lam Lam : ℝ} (hlam : 0 < lam)
     (K L T₀ : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T), T ≤ T₀ →
@@ -148,10 +162,12 @@ variable {t₀ t₁ : ℝ} {ht : t₀ < t₁} (hα : α ≤ 1)
 
 include hα
 
-/-- **The comparison bound in the weighted uniform norm.** Let `a` be degenerate elliptic and let
-the conjugated zeroth-order coefficient satisfy `c_w ≤ γ` with `0 ≤ γ`. If `u = exp ℓ * v` with
-`v ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` satisfies `|P u| ≤ K exp ℓ` and
-`|u(·, t₀)| ≤ M exp ℓ`, then `|u(x, t)| ≤ exp (ℓ x) exp (γ (t - t₀)) (M + (t - t₀) K)`. -/
+/-- *The comparison bound in the weighted uniform norm.* Let {lean}`a` be degenerate elliptic and
+let the conjugated zeroth-order coefficient satisfy $`c_w \le \gamma` with $`0 \le \gamma`. If
+$`u = \exp \mathcal{l} \cdot v` with $`v \in C_b^{2+\alpha,1+\alpha/2}` on
+$`\mathbb{R}^n \times [t_0, t_1]` satisfies $`|P u| \le K \exp \mathcal{l}` and
+$`|u(\cdot, t_0)| \le M \exp \mathcal{l}`, then
+$`|u(x, t)| \le \exp (\mathcal{l} x) \exp (\gamma (t - t_0)) (M + (t - t_0) K)`. -/
 theorem abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, euclideanWeightedZerothOrderCoeff a b c dℓ d2ℓ p ≤ γ) (hγ : 0 ≤ γ)
@@ -183,10 +199,13 @@ theorem abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul
   rw [hu x t, abs_mul, abs_of_pos (exp_pos _)]
   exact mul_le_mul_of_nonneg_left h (exp_pos _).le
 
-/-- **Uniqueness in the weighted class.** Let `a` be degenerate elliptic. If `u₁ = exp ℓ * v₁`
-and `u₂ = exp ℓ * v₂` with `v₁, v₂ ∈ C_b^{2+α,1+α/2}` on `ℝⁿ × [t₀, t₁]` have the same
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` and the same initial values, then `v₁ = v₂`, so `u₁` and
-`u₂` agree on `ℝⁿ × [t₀, t₁]`. No sign condition on `c` is needed. -/
+/-- *Uniqueness in the weighted class.* Let {lean}`a` be degenerate elliptic. If
+$`u_1 = \exp \mathcal{l} \cdot v_1` and $`u_2 = \exp \mathcal{l} \cdot v_2` with
+$`v_1, v_2 \in C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]` have the same
+$`P(u) = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` and the same
+initial values, then $`v_1 = v_2`, so {lean}`u₁` and {lean}`u₂` agree on
+$`\mathbb{R}^n \times [t_0, t_1]`. No sign condition on {lean}`c` is needed.
+-/
 theorem eq_of_eq_exp_mul
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     (hℓ : ContDiff ℝ 2 ℓ) (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
@@ -231,10 +250,11 @@ variable {t₀ t₁ : ℝ} {ht : t₀ < t₁} (hα : α ≤ 1)
 
 include hα
 
-/-- **The terminal-value comparison bound in the weighted uniform norm.** Let `a` be degenerate
-elliptic and `c_w ≤ γ` with `0 ≤ γ`. If `u = exp ℓ * v` with `v ∈ C_b^{2+α,1+α/2}` on
-`ℝⁿ × [t₀, t₁]` satisfies `|P_back u| ≤ K exp ℓ` and `|u(·, t₁)| ≤ M exp ℓ`, then
-`|u(x, t)| ≤ exp (ℓ x) exp (γ (t₁ - t)) (M + (t₁ - t) K)`. -/
+/-- *The terminal-value comparison bound in the weighted uniform norm.* Let {lean}`a` be degenerate
+elliptic and $`c_w \le \gamma` with $`0 \le \gamma`. If $`u = \exp \mathcal{l} \cdot v` with
+$`v \in C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]` satisfies
+$`|P_{\mathrm{back}}(u)| \le K \exp \ell` and $`|u(\cdot, t_1)| \le M \exp \mathcal{l}`, then
+$`|u(x, t)| \le \exp (\mathcal{l} x) \exp (\gamma (t_1 - t)) (M + (t_1 - t) K)`. -/
 theorem abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul_backward
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     {γ : ℝ} (hc : ∀ p, euclideanWeightedZerothOrderCoeff a b c dℓ d2ℓ p ≤ γ) (hγ : 0 ≤ γ)
@@ -267,10 +287,12 @@ theorem abs_le_exp_mul_exp_mul_mul_add_mul_of_eq_exp_mul_backward
   rw [hu x t, abs_mul, abs_of_pos (exp_pos _)]
   exact mul_le_mul_of_nonneg_left h (exp_pos _).le
 
-/-- **Uniqueness for the terminal-value problem in the weighted class.** Let `a` be degenerate
-elliptic. If `u₁ = exp ℓ * v₁` and `u₂ = exp ℓ * v₂` with `v₁, v₂ ∈ C_b^{2+α,1+α/2}` on
-`ℝⁿ × [t₀, t₁]` have the same `P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u` and the same terminal
-values, then `v₁ = v₂`, so `u₁` and `u₂` agree on `ℝⁿ × [t₀, t₁]`. -/
+/-- *Uniqueness for the terminal-value problem in the weighted class.* Let {lean}`a` be degenerate
+elliptic. If $`u_1 = \exp \mathcal{l} \cdot v_1` and $`u_2 = \exp \mathcal{l} \cdot v_2` with
+$`v_1, v_2 \in C_b^{2+\alpha,1+\alpha/2}` on $`\mathbb{R}^n \times [t_0, t_1]` have the same
+$`P_{\mathrm{back}}(u) = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u` and
+the same terminal values, then $`v_1 = v_2`, so {lean}`u₁` and {lean}`u₂` agree on
+$`\mathbb{R}^n \times [t_0, t_1]`. -/
 theorem eq_of_eq_exp_mul_backward
     (ha : ∀ p (ξ : EuclideanSpace ℝ ι), 0 ≤ (Matrix.of fun i j ↦ a i j p).toQuadraticForm' ξ)
     (hℓ : ContDiff ℝ 2 ℓ) (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)

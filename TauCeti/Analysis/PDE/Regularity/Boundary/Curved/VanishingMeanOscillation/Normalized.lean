@@ -7,56 +7,65 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.LowerRange
 import TauCeti.Analysis.Matrix.EuclideanLin.BoundedMeanOscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global `W^{1,p}` estimates on a `C¹` domain for VMO coefficients, normalized by `λ`
+# Global $`W^{1,p}` estimates on a $`C^1` domain for VMO coefficients, normalized by $`\lambda`
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`), and
-let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`,
-neither symmetric nor continuous. The global gradient estimates for the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`), and let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`, neither symmetric nor
+continuous. The global gradient estimates for the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-uniformly in the VMO modulus of `a`, are proved in
-`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.Regularity` for
-`2 < p < ∞` and in
-`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.LowerRange` for
-`1 < p ≤ 2`, with constants and a smallness threshold that depend on `λ` and `Λ` separately.
-This file states them in normalized form: the constant `C` and the threshold `δ > 0` depend only on
-`n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`, the smallness condition on the VMO
-modulus of `a` at the scale `r₀` reads `η_a(r₀) ≤ λ δ`, and the datum is measured relative to `λ`:
+uniformly in the VMO modulus of $`a`, are proved in
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.Regularity` for
+$`2 < p < \infty` and in
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.LowerRange` for
+$`1 < p \le 2`, with constants and a smallness threshold that depend on $`\lambda` and $`\Lambda`
+separately. This file states them in normalized form: the constant $`C` and the threshold
+$`\delta > 0` depend only on $`n`, $`p` and a bound $`\mathit{ratio}` for the ellipticity ratio
+$`\Lambda / \lambda`, the smallness condition on the VMO modulus of $`a` at the scale $`r_0` reads
+$`\eta_a(r_0) \le \lambda \delta`, and the datum is measured relative to $`\lambda`:
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, min r₀ R)|)^(1/2)) ‖G‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(\frac{|\Omega|}{|B(0, \min(r_0, R))|}\right)^{1/2}\right) \frac{\|G\|_{L^p(\Omega)}}{\lambda}`,
 
-where the radius `R > 0` depends moreover on `Ω`. The factor `1 / λ` cannot be dropped:
-for `a = λ I` the solution of `-λ Δu = -div G` is `λ⁻¹` times that of `-Δu = -div G`.
+where the radius $`R > 0` depends moreover on $`\Omega`. The factor $`1 / \lambda` cannot be
+dropped: for $`a = \lambda I` the solution of $`-\lambda \Delta u = -\operatorname{div} G` is
+$`\lambda^{-1}` times that of $`-\Delta u = -\operatorname{div} G`.
 
-The equation is invariant under dividing `a` and `G` by `λ`. The coefficient field `a / λ` is
-uniformly elliptic with constants `1` and `ratio`
-(`TauCeti.PDE.UniformlyEllipticOn.inv_smul_of_le_mul`), and its VMO modulus is `η_a / λ`, at most
-`δ` where `η_a ≤ λ δ` (`Matrix.vmoModulus_toEuclideanCLM_inv_smul_le`), so each statement is the
-corresponding uniform estimate at the ellipticity constants `1, ratio`, applied to `a / λ` and
-`G / λ`.
+The equation is invariant under dividing $`a` and $`G` by $`\lambda`. The coefficient field
+$`a / \lambda` is uniformly elliptic with constants $`1` and $`\mathit{ratio}`
+({name}`TauCeti.PDE.UniformlyEllipticOn.inv_smul_of_le_mul`), and its VMO modulus is
+$`\eta_a / \lambda`, at most $`\delta` where $`\eta_a \le \lambda \delta`
+({name}`Matrix.vmoModulus_toEuclideanCLM_inv_smul_le`), so each statement is the corresponding
+uniform estimate at the ellipticity constants $`1, \mathit{ratio}`, applied to $`a / \lambda` and
+$`G / \lambda`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph_of_le_mul`:
-  global `W^{1,p}` regularity of `H¹₀` solutions for `2 < p < ∞`.
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two_of_le_mul`:
-  the estimate for `1 < p ≤ 2`, for `W^{1,p}_0` solutions tested against `H¹₀` functions whose
-  gradient lies in the conjugate space `L^q`.
-* In the `TauCeti.PDE` namespace,
-  `exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_le_mul` and
-  `exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`: for
-  `1 < p ≤ 2`, the estimate for solutions tested against `W^{1,q}_0(Ω)`, and existence of such a
-  solution obeying it, for every datum in `Lᵖ`.
+* {forward}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph_of_le_mul`:
+  global $`W^{1,p}` regularity of $`H^1_0` solutions for $`2 < p < \infty`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two_of_le_mul`:
+  the estimate for $`1 < p \le 2`, for $`W^{1,p}_0` solutions tested against $`H^1_0` functions
+  whose gradient lies in the conjugate space $`L^q`.
+* In the TauCeti.PDE namespace,
+  {forward (full := TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_le_mul)}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_le_mul)}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_le_mul`:
+  for $`1 < p \le 2`, the estimate for solutions tested against $`W^{1,q}_0(\Omega)`, and existence
+  of such a solution obeying it, for every datum in $`L^p`.
 
 ## References
 
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm. Pure
-  Appl. Math. **57** (2004), 1283–1310, Theorem 1.5.
-* P. Auscher, M. Qafsaoui, *Observations on `W^{1,p}` estimates for divergence elliptic equations
-  with VMO coefficients*, Boll. Unione Mat. Ital. Sez. B (8) **5** (2002), 487–509.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm. Pure
+  Appl. Math. *57* (2004), 1283–1310, Theorem 1.5.
+* P. Auscher, M. Qafsaoui, *Observations on $`W^{1,p}` estimates for divergence elliptic equations
+  with VMO coefficients*, Boll. Unione Mat. Ital. Sez. B (8) *5* (2002), 487–509.
 -/
 
 public section
@@ -72,21 +81,24 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Global `W^{1,p}` regularity on a bounded `C¹` domain for coefficients of small VMO modulus,
-normalized by the ellipticity constant.** Let `2 < p < ∞`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`, with the following
-property. Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph boundary
-(`Set.HasC1GraphBoundary`). Then there is a radius `R > 0` such that for every scale `r₀ > 0` and
-every measurable coefficient matrix `a` on `ℝ^{n+1}`, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, neither symmetric nor continuous, whose operators `a(x)` have VMO modulus at
-most `λ δ` at the scale `r₀`, every `u ∈ H¹₀(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, that
-is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`, with `G ∈ Lᵖ(Ω)`, has
-`∇u ∈ Lᵖ(Ω)` and
+/-- *Global $`W^{1,p}` regularity on a bounded $`C^1` domain for coefficients of small VMO modulus,
+normalized by the ellipticity constant.* Let $`2 < p < \infty`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity
+ratio $`\Lambda / \lambda`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+a bounded open set with $`C^1` graph boundary ({name}`Set.HasC1GraphBoundary`). Then there is a
+radius $`R > 0` such that for every scale $`r_0 > 0` and every measurable coefficient matrix $`a` on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \mathit{ratio} \cdot \lambda`, neither symmetric nor continuous, whose
+operators $`a(x)` have VMO modulus at most $`\lambda \delta` at the scale $`r_0`, every
+$`u \in H^1_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`, with $`G \in L^p(\Omega)`, has $`\nabla u \in L^p(\Omega)` and
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, min r₀ R)|)^(1/2)) ‖G‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(\frac{|\Omega|}{|B(0, \min(r_0, R))|}\right)^{1/2}\right) \frac{\|G\|_{L^p(\Omega)}}{\lambda}`.
 
-Compare `TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`,
-whose constants depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`,
+whose constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph_of_le_mul
     {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {Ω : Opens E}, Bornology.IsBounded (Ω : Set E) →
@@ -121,22 +133,25 @@ theorem exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph_
     (hG.const_smul lam⁻¹)
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_pos.2 hlam).le] at key
 
-/-- **The global `W^{1,p}` estimate on a bounded `C¹` domain for coefficients of small VMO modulus,
-`1 < p ≤ 2`, normalized by the ellipticity constant.** Let `1 < p ≤ 2` with conjugate exponent `q`.
-There are constants `C` and `δ > 0`, depending only on `n`, `p` and a bound `ratio` for the
-ellipticity ratio `Λ / λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be a bounded open set
-with `C¹` graph boundary (`Set.HasC1GraphBoundary`). Then there is a radius `R > 0` such that for
-every scale `r₀ > 0` and every measurable coefficient matrix `a` on `ℝ^{n+1}`, uniformly elliptic
-with constants `λ ≤ Λ ≤ ratio · λ`, neither symmetric nor continuous, whose operators `a(x)` have
-VMO modulus at most `λ δ` at the scale `r₀`, every `u ∈ W^{1,p}_0(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`
-with `∇v ∈ L^q(Ω)` satisfies
+/-- *The global $`W^{1,p}` estimate on a bounded $`C^1` domain for coefficients of small VMO
+modulus, $`1 < p \le 2`, normalized by the ellipticity constant.* Let $`1 < p \le 2` with conjugate
+exponent {lean}`q`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p` and a bound {lean}`ratio` for the ellipticity ratio $`\Lambda / \lambda`, with the
+following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph
+boundary ({name}`Set.HasC1GraphBoundary`). Then there is a radius $`R > 0` such that for every scale
+$`r_0 > 0` and every measurable coefficient matrix $`a` on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda \le \Lambda \le \mathit{ratio} \cdot \lambda`, neither symmetric nor
+continuous, whose operators $`a(x)` have VMO modulus at most $`\lambda \delta` at the scale $`r_0`,
+every $`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the
+sense that
+$`\int_{\Omega} \langle \nabla v, a \nabla u\rangle = -\int_{\Omega} \langle F, \nabla v\rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, min r₀ R)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(\frac{|\Omega|}{|B(0, \min(r_0, R))|}\right)^{1/2}\right) \frac{\|F\|_{L^p(\Omega)}}{\lambda}`.
 
-The datum `F` need not be square integrable. Compare
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two`, whose
-constants depend on `λ` and `Λ` separately. -/
+The datum $`F` need not be square integrable. Compare
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {Ω : Opens E}, Bornology.IsBounded (Ω : Set E) →
@@ -168,22 +183,25 @@ theorem exists_eLpNorm_gradient_le_of_vmoModulus_le_of_contDiff_graph_of_le_two_
     (lam⁻¹ • F) (fun v hv => integral_matrixBilinearForm_smul_eq_of_eq lam⁻¹ (hu v hv))
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_pos.2 hlam).le] at key
 
-/-- **The global `W^{1,p}` estimate on a bounded `C¹` domain for coefficients of small VMO modulus,
-`1 < p ≤ 2`, against `W^{1,q}_0` test functions, normalized by the ellipticity constant.** Let
-`1 < p ≤ 2` with conjugate exponent `q`. There are constants `C` and `δ > 0`, depending only on
-`n`, `p` and a bound `ratio` for the ellipticity ratio `Λ / λ`, with the following property. Let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`). Then there
-is a radius `R > 0` such that for every scale `r₀ > 0` and every measurable coefficient matrix `a`
-on `ℝ^{n+1}`, uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ`, whose operators `a(x)` have
-VMO modulus at most `λ δ` at the scale `r₀`, every `u ∈ W^{1,p}_0(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`
+/-- *The global $`W^{1,p}` estimate on a bounded $`C^1` domain for coefficients of small VMO
+modulus, $`1 < p \le 2`, against $`W^{1,q}_0` test functions, normalized by the ellipticity
+constant.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p` and a bound {lean}`ratio` for the ellipticity
+ratio $`\Lambda / \lambda`, with the following property. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be
+a bounded open set with $`C^1` graph boundary ({name}`Set.HasC1GraphBoundary`). Then there is a
+radius $`R > 0` such that for every scale $`r_0 > 0` and every measurable coefficient matrix $`a` on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \mathit{ratio} \cdot \lambda`, whose operators $`a(x)` have VMO modulus at
+most $`\lambda \delta` at the scale $`r_0`, every $`u \in W^{1,p}_0(\Omega)` solving
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the sense that
+$`a(u, v) = -\int_{\Omega} \langle F, \nabla v\rangle` for every $`v \in W^{1,q}_0(\Omega)`
 satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, min r₀ R)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(\frac{|\Omega|}{|B(0, \min(r_0, R))|}\right)^{1/2}\right) \frac{\|F\|_{L^p(\Omega)}}{\lambda}`.
 
 Compare
-`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_contDiff_graph`
-in the `TauCeti.PDE` namespace, whose constants depend on `λ` and `Λ` separately. -/
+{name}`exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_contDiff_graph`
+in the TauCeti.PDE namespace, whose constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus_le_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :
@@ -215,22 +233,25 @@ theorem exists_eLpNorm_gradient_le_of_forall_energyFormIntegral_eq_of_vmoModulus
       simpa only [smul_zero] using energyFormIntegral_smul_coefficients_eq_of_eq lam⁻¹ (hu v))
   rwa [eLpNorm_const_smul, Real.eNorm_of_nonneg (inv_pos.2 hlam).le] at key
 
-/-- **The Dirichlet problem on a bounded `C¹` domain with `Lᵖ` divergence data, `1 < p ≤ 2`,
-normalized by the ellipticity constant.** Let `1 < p ≤ 2` with conjugate exponent `q`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and a bound `ratio` for the ellipticity ratio
-`Λ / λ`, with the following property. Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C¹` graph
-boundary (`Set.HasC1GraphBoundary`). Then there is a radius `R > 0` such that for every scale
-`r₀ > 0` and every measurable coefficient matrix `a` on `ℝ^{n+1}`, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, whose operators `a(x)` have VMO modulus at most `λ δ` at the scale `r₀`, and
-every `F ∈ Lᵖ(Ω; ℝ^{n+1})`, which need not be square integrable, the problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`
-in `Ω`, `u = 0` on `∂Ω`, has a solution `u ∈ W^{1,p}_0(Ω)` in the sense that
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, with
+/-- *The Dirichlet problem on a bounded $`C^1` domain with $`L^p` divergence data, $`1 < p \le 2`,
+normalized by the ellipticity constant.* Let $`1 < p \le 2` with conjugate exponent {lean}`q`. There
+are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and a bound
+{lean}`ratio` for the ellipticity ratio $`\Lambda / \lambda`, with the following property. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`). Then there is a radius $`R > 0` such that for every scale
+$`r_0 > 0` and every measurable coefficient matrix $`a` on $`\mathbb{R}^{n+1}`, uniformly elliptic
+with constants $`\lambda \le \Lambda \le \mathit{ratio} \cdot \lambda`, whose operators $`a(x)` have
+VMO modulus at most $`\lambda \delta` at the scale $`r_0`, and every
+$`F \in L^p(\Omega; \mathbb{R}^{n+1})`, which need not be square integrable, the problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
+has a solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+$`a(u, v) = -\int_{\Omega} \langle F, \nabla v\rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C (1 + (|Ω| / |B(0, min r₀ R)|)^(1/2)) ‖F‖_{Lᵖ(Ω)} / λ`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C \left(1 + \left(\frac{|\Omega|}{|B(0, \min(r_0, R))|}\right)^{1/2}\right) \frac{\|F\|_{L^p(\Omega)}}{\lambda}`.
 
 Compare
-`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`
-in the `TauCeti.PDE` namespace, whose constants depend on `λ` and `Λ` separately. -/
+{name}`exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`
+in the TauCeti.PDE namespace, whose constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_le_of_vmoModulus_le_of_le_mul
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p) (hp2 : p ≤ 2)
     (ratio : ℝ) :

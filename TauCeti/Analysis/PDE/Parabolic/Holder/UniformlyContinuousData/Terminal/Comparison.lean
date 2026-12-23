@@ -15,13 +15,14 @@ set_option doc.verso true
 /-!
 # Terminal-value problems with uniformly continuous data: rate and classical solutions
 
-On `ℝⁿ = EuclideanSpace ℝ ι` and a time slab $`Q = \mathbb{R}^n \times [0, T]`, let
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` and a time slab
+$`Q = \mathbb{R}^n \times [0, T]`, let
 
-`P_back u = ∂ₜu + aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + c u`
+$`P_{\mathrm{back}} u = \partial_t u + a^{ij} \partial_i \partial_j u + b^i \partial_i u + c u`
 
 have coefficients in $`C_b^{\alpha,\alpha/2}(Q)`, $`0 < \alpha < 1`, with $`a` uniformly elliptic.
 For a forcing $`f \in C_b^{\alpha,\alpha/2}(Q)` and a bounded uniformly continuous terminal datum
-$`g`, the terminal-value problem `P_back u = f`, $`u(\cdot, T) = g` is solved by
+$`g`, the terminal-value problem $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g` is solved by
 {name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC`, the time reversal of the
 extended solution operator {name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` of the
 Cauchy problem. This file transports to it, by time reversal, the remaining properties of that
@@ -37,8 +38,8 @@ operator:
   ({forward (full := TauCeti.ParabolicC2HolderSpace.exists_forall_abs_euclideanTerminalSolutionBUC_sub_lt_of_uniformEquicontinuous)}`exists_forall_abs_euclideanTerminalSolutionBUC_sub_lt_of_uniformEquicontinuous`,
   {forward (full := TauCeti.ParabolicC2HolderSpace.tendstoUniformly_euclideanTerminalSolutionBUC_of_uniformEquicontinuous)}`tendstoUniformly_euclideanTerminalSolutionBUC_of_uniformEquicontinuous`).
 * *Bounded classical solutions.* A bounded function $`v` on $`[0, T] \times \mathbb{R}^n`,
-  continuous there, $`C^2` in space and differentiable in time for $`0 < t < T`, with `P_back v ≥ f`
-  there and $`v(\cdot, T) \le g`, lies below the extended solution
+  continuous there, $`C^2` in space and differentiable in time for $`0 < t < T`, with
+  $`P_{\mathrm{back}} v \ge f` there and $`v(\cdot, T) \le g`, lies below the extended solution
   ({forward (full := TauCeti.ParabolicC2HolderSpace.le_euclideanTerminalSolutionBUC_apply_of_le_deriv_add)}`le_euclideanTerminalSolutionBUC_apply_of_le_deriv_add`);
   with the inequalities reversed it lies above it
   ({forward (full := TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC_apply_le_of_deriv_add_le)}`euclideanTerminalSolutionBUC_apply_le_of_deriv_add_le`).
@@ -49,11 +50,12 @@ operator:
 ## The argument
 
 Time reversal $`R(x, s) = (x, T - s)` sends a function $`v` of time and space to
-$`v_R(s, \cdot) = v(T - s, \cdot)`, with `∂ₛv_R(s) = -∂ₜv(T - s)`. So
-`∂ₛv_R - (aⁱʲ ∘ R) ∂ᵢ∂ⱼv_R - (bⁱ ∘ R) ∂ᵢv_R - (c ∘ R) v_R = -(P_back v) ∘ R`, and `P_back v ≥ f`
-becomes $`P_R v_R \le -f \circ R` for the forward operator $`P_R` with the reversed coefficients,
-while the terminal condition at $`t = T` becomes the initial condition at $`s = 0`. Since
-`euclideanTerminalSolutionBUC` is by definition the reversal of `euclideanCauchySolutionBUC` with
+$`v_R(s, \cdot) = v(T - s, \cdot)`, with $`\partial_s v_R(s) = -\partial_t v(T - s)`. So
+$`\partial_s v_R - (a^{ij} \circ R) \partial_i \partial_j v_R - (b^i \circ R) \partial_i v_R - (c \circ R) v_R = -(P_{\mathrm{back}} v) \circ R`,
+and $`P_{\mathrm{back}} v \ge f` becomes $`P_R v_R \le -f \circ R` for the forward operator $`P_R`
+with the reversed coefficients, while the terminal condition at $`t = T` becomes the initial
+condition at $`s = 0`. Since {name}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalSolutionBUC` is
+by definition the reversal of {name}`TauCeti.ParabolicC2HolderSpace.euclideanCauchySolutionBUC` with
 these coefficients and data $`(-f \circ R, g)`, every statement follows from its forward
 counterpart: the rate from
 {name}`TauCeti.ParabolicC2HolderSpace.exists_abs_euclideanCauchySolutionBUC_sub_le`, and the
@@ -89,11 +91,11 @@ variable [Fintype ι] [DecidableEq ι] (hT : (0 : ℝ) < T)
 
 /-- *The rate of attainment of the terminal datum.* There is a constant {name}`C`, depending only on
 the dimension, {lean}`T`, {lean}`Λ`, {lean}`β` and {lean}`γ`, with the following property. Let
-`P_back` have coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with $`a`
-uniformly elliptic, $`|a^{ij}| \le \Lambda`, $`|b^i| \le \beta` and $`|c| \le \gamma`, and let $`u`
-be the extended solution of `P_back u = f`, $`u(\cdot, T) = g` with $`|f| \le K` and terminal datum
-`g ∈ BUC(ℝⁿ)` with $`|g| \le M`. If, at a point $`(x, t)` of the slab, $`g` moves by at most $`\eta`
-over distances at most $`\sqrt{T - t}`, then
+$`P_{\mathrm{back}}` have coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with
+$`a` uniformly elliptic, $`|a^{ij}| \le \Lambda`, $`|b^i| \le \beta` and $`|c| \le \gamma`, and let
+$`u` be the extended solution of $`P_{\mathrm{back}} u = f`, $`u(\cdot, T) = g` with $`|f| \le K`
+and terminal datum $`g \in \operatorname{BUC}(\mathbb{R}^n)` with $`|g| \le M`. If, at a point
+$`(x, t)` of the slab, $`g` moves by at most $`\eta` over distances at most $`\sqrt{T - t}`, then
 
 $`|u(x, t) - g(x)| \le C (\eta + (T - t) (M + K))`.
 
@@ -134,11 +136,12 @@ theorem exists_abs_euclideanTerminalSolutionBUC_sub_le (Λ β γ : ℝ) :
   rw [coe_slabTime_slabTimeReverse, coe_slabTimeReverse, space_timeReverse] at h
   rwa [euclideanTerminalSolutionBUC_apply]
 
-/-- *Uniform attainment for equicontinuous families of data.* Let `P_back` have coefficients in
-$`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly elliptic, and let
-$`u_k` be the extended solutions of `P_back u_k = f_k`, $`u_k(\cdot, T) = g_k` for a family of
-forcings with $`|f_k| \le K` and of terminal data `g_k ∈ BUC(ℝⁿ)` with $`|g_k| \le M` that is
-uniformly equicontinuous. Then $`u_k(x, t) \to g_k(x)` as $`t \to T^-`, uniformly in $`k` and $`x`.
+/-- *Uniform attainment for equicontinuous families of data.* Let $`P_{\mathrm{back}}` have
+coefficients in $`C_b^{\alpha,\alpha/2}(\mathbb{R}^n \times [0, T])` with {lean}`a` uniformly
+elliptic, and let $`u_k` be the extended solutions of $`P_{\mathrm{back}} u_k = f_k`,
+$`u_k(\cdot, T) = g_k` for a family of forcings with $`|f_k| \le K` and of terminal data
+$`g_k \in \operatorname{BUC}(\mathbb{R}^n)` with $`|g_k| \le M` that is uniformly equicontinuous.
+Then $`u_k(x, t) \to g_k(x)` as $`t \to T^-`, uniformly in $`k` and $`x`.
 -/
 theorem exists_forall_abs_euclideanTerminalSolutionBUC_sub_lt_of_uniformEquicontinuous
     (hα₀ : 0 < α) (hα₁ : α < 1)
@@ -177,9 +180,9 @@ section Uniform
 variable [Fintype ι] [DecidableEq ι]
 
 /-- *Uniform attainment for an equicontinuous family of terminal data.* If the terminal data
-`gₖ ∈ BUC` are uniformly bounded and uniformly equicontinuous, the extended solutions $`u_k` of
-`P_back uₖ = f`, $`u_k(\cdot, T) = g_k` attain them uniformly in the family:
-$`\sup_{k, x} |u_k(x, t) - g_k(x)| \to 0` as $`t \to T^-`. -/
+$`g_k \in \operatorname{BUC}` are uniformly bounded and uniformly equicontinuous, the extended
+solutions $`u_k` of $`P_{\mathrm{back}} u_k = f`, $`u_k(\cdot, T) = g_k` attain them uniformly in
+the family: $`\sup_{k, x} |u_k(x, t) - g_k(x)| \to 0` as $`t \to T^-`. -/
 theorem tendstoUniformly_euclideanTerminalSolutionBUC_of_uniformEquicontinuous (hα₀ : 0 < α)
     (hα₁ : α < 1) (hT : (0 : ℝ) < T)
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -231,7 +234,7 @@ variable [DecidableEq ι]
 
 /-- *The reversed forward operator.* At $`0 < s < T`, the forward operator with the reversed
 coefficients $`a^{ij} \circ R`, $`b^i \circ R`, $`c \circ R` applied to the time reversal
-$`v_R(s) = v(T - s)` is minus the backward operator `P_back v` at $`T - s`. -/
+$`v_R(s) = v(T - s)` is minus the backward operator $`P_{\mathrm{back}} v` at $`T - s`. -/
 private theorem deriv_comp_const_sub_sub_eq_neg
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -268,9 +271,11 @@ variable (hα₀ : 0 < α) (hα₁ : α < 1) (hT : (0 : ℝ) < T)
 /-- *Bounded classical subsolutions lie below the extended solution.* Let
 $`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be continuous on
 $`[0, T] \times \mathbb{R}^n` and bounded above there, $`C^2` in space and differentiable in time
-for $`0 < t < T`, with `f ≤ ∂ₜv + aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v` there and $`v(\cdot, T) \le g`. Then
-{lean}`v` lies below the extended solution $`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on
-$`[0, T] \times \mathbb{R}^n`. No regularity of {lean}`v` at $`t = T` beyond continuity is needed.
+for $`0 < t < T`, with
+$`f \le \partial_t v + a^{ij} \partial_i \partial_j v + b^i \partial_i v + c v` there and
+$`v(\cdot, T) \le g`. Then {lean}`v` lies below the extended solution
+$`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on $`[0, T] \times \mathbb{R}^n`. No regularity
+of {lean}`v` at $`t = T` beyond continuity is needed.
 -/
 theorem le_euclideanTerminalSolutionBUC_apply_of_le_deriv_add
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
@@ -310,9 +315,10 @@ theorem le_euclideanTerminalSolutionBUC_apply_of_le_deriv_add
 /-- *Bounded classical supersolutions lie above the extended solution.* Let
 $`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be continuous on
 $`[0, T] \times \mathbb{R}^n` and bounded below there, $`C^2` in space and differentiable in time
-for $`0 < t < T`, with `∂ₜv + aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v ≤ f` there and $`g \le v(\cdot, T)`. Then
-{lean}`v` lies above the extended solution $`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on
-$`[0, T] \times \mathbb{R}^n`. -/
+for $`0 < t < T`, with
+$`\partial_t v + a^{ij} \partial_i \partial_j v + b^i \partial_i v + c v \le f` there and
+$`g \le v(\cdot, T)`. Then {lean}`v` lies above the extended solution
+$`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on $`[0, T] \times \mathbb{R}^n`. -/
 theorem euclideanTerminalSolutionBUC_apply_le_of_deriv_add_le
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ}
@@ -352,11 +358,12 @@ theorem euclideanTerminalSolutionBUC_apply_le_of_deriv_add_le
 /-- *Uniqueness among bounded classical solutions.* Let
 $`v : \mathbb{R} \to \mathbb{R}^n \to \mathbb{R}`, with time as its first argument, be bounded and
 continuous on $`[0, T] \times \mathbb{R}^n`, $`C^2` in space and differentiable in time for
-$`0 < t < T`, with `∂ₜv + aⁱʲ ∂ᵢ∂ⱼv + bⁱ ∂ᵢv + c v = f` there and $`v(\cdot, T) = g`. Then {lean}`v`
-is the extended solution $`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on
-$`[0, T] \times \mathbb{R}^n`. In particular the terminal-value problem with data in
-`C_b^{α,α/2} × BUC` has at most one solution among bounded functions that are continuous on
-$`[0, T] \times \mathbb{R}^n` and classical for $`t < T`. -/
+$`0 < t < T`, with $`\partial_t v + a^{ij} \partial_i \partial_j v + b^i \partial_i v + c v = f`
+there and $`v(\cdot, T) = g`. Then {lean}`v` is the extended solution
+$`\operatorname{euclideanTerminalSolutionBUC}(f, g)` on $`[0, T] \times \mathbb{R}^n`. In particular
+the terminal-value problem with data in $`C_b^{\alpha,\alpha/2} \times \operatorname{BUC}` has at
+most one solution among bounded functions that are continuous on $`[0, T] \times \mathbb{R}^n` and
+classical for $`t < T`. -/
 theorem eq_euclideanTerminalSolutionBUC_apply_of_deriv_add_eq
     (f : HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (w : uniformContinuousSubmodule ℝ (EuclideanSpace ℝ ι) ℝ) {v : ℝ → EuclideanSpace ℝ ι → ℝ}

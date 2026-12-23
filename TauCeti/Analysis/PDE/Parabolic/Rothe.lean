@@ -15,50 +15,60 @@ import TauCeti.MeasureTheory.Function.IntervalStep.CellAverage
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.Analysis.Sobolev.WeakDeriv.WeakLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time regularity for time-dependent coefficients by Rothe's method
 
-Let `ι : V →L[ℝ] H` give a Gelfand triple `V ↪ H ↪ V*` of real Hilbert spaces, and let
-`A(t) : V →L[ℝ] V*`, `t ∈ [a, b]`, be symmetric, coercive, `α ‖v‖² ≤ A(t) v v`, and Lipschitz in
-time, `‖A(t) - A(s)‖ ≤ L |t - s|`. A weak solution of `u' + A(t) u = ι* g`, `u(a) = ι v₀`, with
-`g ∈ L²(a, b; H)` and `v₀ ∈ V`, has a weak time derivative `d ∈ L²(a, b; H)` of `ι ∘ u`, and with
-`M = exp (L (b - a) / α) (A(a) v₀ v₀ + ∫ₐᵇ ‖g‖²)`, `∫ₐᵇ ‖d‖² ≤ M` and `A(t) u(t) u(t) ≤ M` for
-almost every `t`
-(`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_lipschitz`). For
-`∂ₜu - ∂ᵢ(aⁱʲ(t, x) ∂ⱼu) = f` with symmetric, uniformly elliptic coefficients `aⁱʲ` and `∂ₜa`
-bounded, applied to `A(t)` the energy form of `a(t, ·)` on `H¹₀(Ω)`, this is
-`∂ₜu ∈ L²(0, T; L²(Ω))` and `u ∈ L^∞(0, T; H¹₀(Ω))`
-(`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`).
-When `A` does not depend on time,
-`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` proves these
-estimates by a shifted Gelfand triple, which has no counterpart for time-dependent `A`.
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`V` to $`H`, give a Gelfand triple
+$`V \hookrightarrow H \hookrightarrow V^*` of real Hilbert spaces, and let $`A(t)`, a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V^*`, $`t \in [a, b]`, be symmetric, coercive,
+$`\alpha \|v\|^2 \le A(t)(v, v)`, and Lipschitz in time, $`\|A(t) - A(s)\| \le L |t - s|`. A weak
+solution of $`u' + A(t) u = \iota^* g`, $`u(a) = \iota v_0`, with $`g \in L^2(a, b; H)` and
+$`v_0 \in V`, has a weak time derivative $`d \in L^2(a, b; H)` of $`\iota \circ u`, and with
+$`M = \exp(L (b - a) / \alpha) \left(A(a)(v_0, v_0) + \int_a^b \|g\|^2\right)`,
+$`\int_a^b \|d\|^2 \le M` and $`A(t) u(t) u(t) \le M` for almost every $`t`
+({forward}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_lipschitz`).
+For $`\partial_t u - \partial_i(a^{ij}(t, x) \partial_j u) = f` with symmetric, uniformly elliptic
+coefficients $`a^{ij}` and $`\partial_t a` bounded, applied to $`A(t)` the energy form of
+$`a(t, \cdot)` on $`H^1_0(\Omega)`, this is $`\partial_t u \in L^2(0, T; L^2(\Omega))` and
+$`u \in L^\infty(0, T; H^1_0(\Omega))`
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.DirichletProblem")}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`).
+When $`A` does not depend on time,
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.TimeRegularity")}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`
+proves these estimates by a shifted Gelfand triple, which has no counterpart for time-dependent
+$`A`.
 
 ## The argument
 
-Formally, testing the equation with `u'` gives `‖u'‖² + ½ (A u u)' = ⟪g, u'⟫ + ½ A' u u` with
-`‖A'‖ ≤ L`. This is carried out on the implicit Euler scheme for `N` cells of length `h`,
-`ι* ι (x (k + 1) - x k) + h A(t_{k+1}) x (k + 1) = h ι* gₖ` with the cell averages `gₖ` of `g`,
-a sequence of stationary problems solved by Lax–Milgram. Testing a step with `x (k + 1) - x k`
-bounds the energies `A(t_k) x_k x_k` and the dissipation `∑ ‖ι (x (k + 1) - x k)‖² / h` by `M`,
-uniformly in `N`. The piecewise linear interpolant `uh` of the scheme has weak derivative `D`,
-`ι* ι D + A(t_{k+1}) ub = ι* G` for the piecewise constant interpolant `ub` and the cellwise
-average `G` of `g`, and `∫ ‖uh - ub‖² ≤ h M / α`. The energy estimate for `uh - u`
-(`TauCeti.HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual`), whose forcing
-`ι* (G - g) + A(t) (uh - ub) + (A(t) - A(t_{k+1})) ub` tends to zero since cell averages converge in
-`L²` (`MeasureTheory.tendsto_integral_norm_intervalStepAverage_sub_sq`), gives `uh → u` and
-`ub → u` in `L²(a, b; V)`. An almost everywhere convergent subsequence of `ub` passes the energy
-bound to `u` (`MeasureTheory.ae_le_of_tendsto_integral_norm_sub_sq`), and a weakly convergent
-subsequence of `ι D` in `L²(a, b; H)` gives `d`
-(`TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`).
+Formally, testing the equation with $`u'` gives
+$`\|u'\|^2 + \tfrac{1}{2} (A(u, u))' = \langle g, u' \rangle + \tfrac{1}{2} A'(u, u)` with
+$`\|A'\| \le L`. This is carried out on the implicit Euler scheme for $`N` cells of length $`h`,
+$`\iota^* \iota (x (k + 1) - x k) + h A(t_{k+1}) x (k + 1) = h \iota^* g_k` with the cell averages
+$`g_k` of $`g`, a sequence of stationary problems solved by Lax–Milgram. Testing a step with
+$`x(k + 1) - x(k)` bounds the energies $`A(t_k) x_k x_k` and the dissipation
+$`\sum \|\iota(x(k + 1) - x(k))\|^2 / h` by $`M`, uniformly in $`N`. The piecewise linear
+interpolant $`uh` of the scheme has weak derivative $`D`,
+$`\iota^* \iota D + A(t_{k+1}) ub = \iota^* G` for the piecewise constant interpolant $`ub` and the
+cellwise average $`G` of $`g`, and $`\int \|uh - ub\|^2 \le h M / \alpha`. The energy estimate for
+$`uh - u` ({name}`TauCeti.HasWeakLineDerivOn.sq_mul_integral_norm_sub_sq_le_of_gelfandDual`), whose
+forcing $`\iota^* (G - g) + A(t) (uh - ub) + (A(t) - A(t_{k+1})) ub` tends to zero since cell
+averages converge in $`L^2`
+({name}`MeasureTheory.tendsto_integral_norm_intervalStepAverage_sub_sq`), gives $`uh \to u` and
+$`ub \to u` in $`L^2(a, b; V)`. An almost everywhere convergent subsequence of $`ub` passes the
+energy bound to $`u` ({name}`MeasureTheory.ae_le_of_tendsto_integral_norm_sub_sq`), and a weakly
+convergent subsequence of $`\iota D` in $`L^2(a, b; H)` gives $`d`
+({name}`TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5 (time-independent
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5 (time-independent
   coefficients, by Galerkin approximation).
-* J. Kačur, *Method of Rothe in Evolution Equations*, Teubner-Texte zur Mathematik **80**, Teubner,
+* J. Kačur, _Method of Rothe in Evolution Equations_, Teubner-Texte zur Mathematik *80*, Teubner,
   Leipzig, 1985, Chapter 2.
-* K. Rektorys, *The Method of Discretization in Time and Partial Differential Equations*, Reidel,
+* K. Rektorys, _The Method of Discretization in Time and Partial Differential Equations_, Reidel,
   Dordrecht, 1982.
 -/
 
@@ -76,10 +86,12 @@ namespace TauCeti
 variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H}
 
-/-- **Solvability of the implicit Euler scheme.** For `h > 0`, coercive operators `B (k + 1)` and
-data `G k ∈ H`, there are `x k ∈ V` with `x 0 = v₀` and
-`⟪ι (x (k + 1) - x k), ι v⟫ + h B (k + 1) (x (k + 1)) v = h ⟪G k, ι v⟫` for all `v`: each step is a
-stationary problem for the coercive operator `ι* ι + h B (k + 1)`, solved by Lax–Milgram. -/
+/-- *Solvability of the implicit Euler scheme.* For $`h > 0`, coercive operators $`B(k + 1)` and
+data $`G k \in H`, there are $`x k \in V` with $`x 0 = v_0` and
+$`\langle \iota(x(k + 1) - x(k)), \iota(v) \rangle + h B(k + 1)(x(k + 1), v) = h \langle G(k), \iota(v) \rangle`
+for all $`v`: each step is a stationary problem for the coercive operator
+$`\iota^* \iota + h B (k + 1)`, solved by Lax–Milgram.
+-/
 private theorem exists_rotheScheme [CompleteSpace V] {B : ℕ → V →L[ℝ] StrongDual ℝ V} {α h : ℝ}
     (hα : 0 < α) (hh : 0 < h) (hB : ∀ k v, α * ‖v‖ ^ 2 ≤ B (k + 1) v v) (G : ℕ → H) (v₀ : V) :
     ∃ x : ℕ → V, x 0 = v₀ ∧ ∀ k v,
@@ -104,9 +116,11 @@ private theorem exists_rotheScheme [CompleteSpace V] {B : ℕ → V →L[ℝ] St
   rw [hxS, map_sub, inner_sub_left]
   linarith
 
-/-- **One step of the discrete energy estimate.** If `B'` is symmetric, `B` and `B'` are coercive
-and `‖B' - B‖ ≤ L h`, a step `x ↦ y` of the implicit Euler scheme tested with `y - x` gives
-`‖ι (y - x)‖² / h + α ‖y - x‖² + B' y y ≤ (1 + L h / α) B x x + h ‖G‖²`. -/
+/-- *One step of the discrete energy estimate.* If {lean}`B'` is symmetric, {lean}`B` and {lean}`B'`
+are coercive and $`\|B' - B\| \le L h`, a step $`x \mapsto y` of the implicit Euler scheme tested
+with $`y - x` gives
+$`\|\iota(y - x)\|^2 / h + \alpha \|y - x\|^2 + B'(y, y) \le (1 + L h / \alpha) B(x, x) + h \|G\|^2`.
+-/
 private theorem rotheStep_energy {B B' : V →L[ℝ] StrongDual ℝ V} {α L h : ℝ} (hα : 0 < α)
     (hL : 0 ≤ L) (hh : 0 < h) (hsymm : ∀ v w, B' v w = B' w v)
     (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) (hB' : ∀ v, α * ‖v‖ ^ 2 ≤ B' v v) (hBB : ‖B' - B‖ ≤ L * h)
@@ -139,10 +153,10 @@ private theorem rotheStep_energy {B B' : V →L[ℝ] StrongDual ℝ V} {α L h :
     nlinarith
   exact le_of_mul_le_mul_left hmain hh
 
-/-- **The discrete energy estimate.** For the implicit Euler scheme with symmetric, coercive
-operators `B k` that vary by at most `L h` per step,
-`B k (x k) (x k) + ∑_{j < k} (‖ι (x (j + 1) - x j)‖² / h + α ‖x (j + 1) - x j‖²)` is at most
-`(1 + L h / α)ᵏ (B 0 (x 0) (x 0) + ∑_{j < k} h ‖G j‖²)`. -/
+/-- *The discrete energy estimate.* For the implicit Euler scheme with symmetric, coercive operators
+{lean}`B k` that vary by at most $`L h` per step,
+$`B(k)(x(k), x(k)) + \sum_{j < k} \left(\|\iota(x(j + 1) - x(j))\|^2 / h + \alpha \|x(j + 1) - x(j)\|^2\right)`
+is at most $`(1 + L h / \alpha)^k \left(B(0)(x(0), x(0)) + \sum_{j < k} h \|G(j)\|^2\right)`. -/
 private theorem rotheScheme_energy {B : ℕ → V →L[ℝ] StrongDual ℝ V} {α L h : ℝ} (hα : 0 < α)
     (hL : 0 ≤ L) (hh : 0 < h) {N : ℕ} (hsymm : ∀ k ≤ N, ∀ v w, B k v w = B k w v)
     (hB : ∀ k ≤ N, ∀ v, α * ‖v‖ ^ 2 ≤ B k v v) (hBB : ∀ k < N, ‖B (k + 1) - B k‖ ≤ L * h)
@@ -170,8 +184,8 @@ private theorem rotheScheme_energy {B : ℕ → V →L[ℝ] StrongDual ℝ V} {�
       mul_nonneg (sub_nonneg.2 hq) hS,
       mul_nonneg (sub_nonneg.2 hpow) (mul_nonneg hh.le (sq_nonneg ‖G k‖))]
 
-/-- The growth factor of the discrete energy estimate over at most `N` steps of length
-`(b - a) / N` is at most `exp (L (b - a) / α)`. -/
+/-- The growth factor of the discrete energy estimate over at most {lean}`N` steps of length
+$`(b - a) / N` is at most $`\exp (L (b - a) / \alpha)`. -/
 private theorem one_add_pow_le_exp {α L a b : ℝ} (hα : 0 < α) (hL : 0 ≤ L) (hab : a ≤ b)
     {N k : ℕ} (hk : k ≤ N) :
     (1 + L * ((b - a) / N) / α) ^ k ≤ Real.exp (L * (b - a) / α) := by
@@ -186,12 +200,13 @@ section Interpolant
 
 variable (x : ℕ → V) (a h : ℝ)
 
-/-- The difference quotients of the scheme, constant on each cell: `(x k - x (k - 1)) / h` on the
-`k`-th cell. -/
+/-- The difference quotients of the scheme, constant on each cell: $`(x(k) - x(k - 1)) / h` on the
+$`k`-th cell. -/
 private def rotheDeriv (t : ℝ) : V :=
   h⁻¹ • (x (intervalCellIndex a h t) - x (intervalCellIndex a h t - 1))
 
-/-- The piecewise linear interpolant of the scheme, the primitive of `rotheDeriv` from `x 0`. -/
+/-- The piecewise linear interpolant of the scheme, the primitive of {name}`rotheDeriv` from
+{lean}`x 0`. -/
 private def rotheInterp (t : ℝ) : V :=
   x 0 + ∫ s in a..t, rotheDeriv x a h s
 
@@ -211,7 +226,7 @@ private theorem intervalIntegral_rotheDeriv_cell [CompleteSpace V] (hh : 0 < h) 
   rw [intervalIntegral.integral_congr_ae hae, intervalIntegral.integral_const, smul_smul,
     div_eq_mul_inv]
 
-/-- The difference quotient is interval integrable from `a` to every node. -/
+/-- The difference quotient is interval integrable from {lean}`a` to every node. -/
 private theorem intervalIntegrable_rotheDeriv_node [CompleteSpace V] (hh : 0 < h) (k : ℕ) :
     IntervalIntegrable (rotheDeriv x a h) volume a (a + k * h) := by
   induction k with
@@ -222,8 +237,8 @@ private theorem intervalIntegrable_rotheDeriv_node [CompleteSpace V] (hh : 0 < h
     push_cast
     exact ih.trans hk
 
-/-- **The interpolant on a cell.** On `[a + k h, a + (k + 1) h]`,
-`rotheInterp s = x k + ((s - (a + k h)) / h) (x (k + 1) - x k)`. -/
+/-- *The interpolant on a cell.* On $`[a + k h, a + (k + 1) h]`,
+{lean}`rotheInterp x a h s = x k + ((s - (a + k * h)) / h) • (x (k + 1) - x k)`. -/
 private theorem rotheInterp_eq [CompleteSpace V] (hh : 0 < h) {k : ℕ} {s : ℝ}
     (hs : s ∈ Icc (a + k * h) (a + (k + 1) * h)) :
     rotheInterp x a h s = x k + ((s - (a + k * h)) / h) • (x (k + 1) - x k) := by
@@ -244,7 +259,7 @@ private theorem rotheInterp_eq [CompleteSpace V] (hh : 0 < h) {k : ℕ} {s : ℝ
     rw [rotheInterp] at hnode
     rw [hnode]
 
-/-- On `(a, b)`, the interpolant is within one step of the piecewise constant interpolant. -/
+/-- On $`(a, b)`, the interpolant is within one step of the piecewise constant interpolant. -/
 private theorem norm_rotheInterp_sub_le [CompleteSpace V] {b t : ℝ} (ht : t ∈ Ioo a b) {N : ℕ}
     (hN : 0 < N)
     (hh : h = (b - a) / N) :
@@ -261,12 +276,12 @@ private theorem norm_rotheInterp_sub_le [CompleteSpace V] {b t : ℝ} (ht : t �
     rw [smul_neg, sub_smul, one_smul]; abel, norm_smul, norm_neg, Real.norm_of_nonneg (by linarith)]
   exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
 
-/-- The difference quotient of the scheme is in `L²(a, b)`. -/
+/-- The difference quotient of the scheme is in $`L^2(a, b)`. -/
 private theorem memLp_rotheDeriv {b : ℝ} {N : ℕ} (hN : 0 < N) (p : ENNReal) :
     MemLp (rotheDeriv x a ((b - a) / N)) p (volume.restrict (Ioo a b)) :=
   memLp_comp_intervalCellIndex hN (fun n ↦ ((b - a) / N)⁻¹ • (x n - x (n - 1))) p
 
-/-- The interpolant is continuous on `[a, b]`. -/
+/-- The interpolant is continuous on $`[a, b]`. -/
 private theorem continuousOn_rotheInterp {b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N) :
     ContinuousOn (rotheInterp x a ((b - a) / N)) (Icc a b) := by
   have hi : IntegrableOn (rotheDeriv x a ((b - a) / N)) (uIcc a b) := by
@@ -276,7 +291,7 @@ private theorem continuousOn_rotheInterp {b : ℝ} (hab : a < b) {N : ℕ} (hN :
   rw [← uIcc_of_le hab.le]
   exact continuousOn_const.add (intervalIntegral.continuousOn_primitive_interval hi)
 
-/-- The interpolant is in `L²(a, b)`. -/
+/-- The interpolant is in $`L^2(a, b)`. -/
 private theorem memLp_rotheInterp {b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N) :
     MemLp (rotheInterp x a ((b - a) / N)) 2 (volume.restrict (Ioo a b)) := by
   have hc := continuousOn_rotheInterp (x := x) hab hN
@@ -285,7 +300,7 @@ private theorem memLp_rotheInterp {b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N)
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
   exact hC t (Ioo_subset_Icc_self ht)
 
-/-- **The weak derivative of the interpolant** on `(a, b)` is the difference quotient. -/
+/-- *The weak derivative of the interpolant* on $`(a, b)` is the difference quotient. -/
 private theorem hasWeakLineDerivOn_rotheInterp [CompleteSpace V] {b : ℝ} (hab : a < b) {N : ℕ}
     (hN : 0 < N) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (rotheInterp x a ((b - a) / N))
@@ -309,7 +324,9 @@ private theorem hasWeakLineDerivOn_rotheInterp [CompleteSpace V] {b : ℝ} (hab 
     (hint a t₀ (left_mem_Icc.2 hab.le) (Ioo_subset_Icc_self ht₀))
     (hint t₀ t (Ioo_subset_Icc_self ht₀) (Ioo_subset_Icc_self ht))]
 
-/-- `∫_{(a, b)} ‖ι (rotheDeriv t)‖² = ∑_{k < N} ‖ι (x (k + 1) - x k)‖² / h`. -/
+/-- $`\int_{(a, b)} \|\iota(\operatorname{rotheDeriv}(t))\|^2
+= \sum_{k < N} \|\iota(x(k + 1) - x(k))\|^2 / h`.
+-/
 private theorem integral_norm_rotheDeriv_sq {b : ℝ} (hab : a < b) {N : ℕ} (hN : 0 < N) :
     ∫ t in Ioo a b, ‖ι (rotheDeriv x a ((b - a) / N) t)‖ ^ 2 =
       ∑ k ∈ Finset.range N, ‖ι (x (k + 1) - x k)‖ ^ 2 / ((b - a) / N) := by
@@ -322,7 +339,9 @@ private theorem integral_norm_rotheDeriv_sq {b : ℝ} (hab : a < b) {N : ℕ} (h
   rw [Nat.add_sub_cancel, map_smul, norm_smul, norm_inv, Real.norm_of_nonneg hh.le, smul_eq_mul]
   field_simp
 
-/-- `∫_{(a, b)} ‖rotheInterp t - x (intervalCellIndex t)‖² ≤ ∑_{k < N} h ‖x (k + 1) - x k‖²`. -/
+/-- $`\int_{(a, b)} \|\operatorname{rotheInterp}(t) - x(\operatorname{intervalCellIndex}(t))\|^2
+\le \sum_{k < N} h \|x(k + 1) - x(k)\|^2`.
+-/
 private theorem integral_norm_rotheInterp_sub_sq_le [CompleteSpace V] {b : ℝ} (hab : a < b) {N : ℕ}
     (hN : 0 < N) :
     ∫ t in Ioo a b,
@@ -348,12 +367,13 @@ section Scheme
 
 variable [CompleteSpace V] {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α L : ℝ}
 
-/-- **The scheme with its uniform energy bound.** For the partition of `[a, b]` into `N` cells of
-length `h`, the implicit Euler scheme for `u' + A(t) u = ι* g`, `u(a) = v₀`, with the operators
-frozen at the right end of each step and `g` averaged over each step, has a solution with
-`A(a + k h) (x k) (x k) ≤ M` for `k ≤ N` and
-`∑_{j < N} (‖ι (x (j + 1) - x j)‖² / h + α ‖x (j + 1) - x j‖²) ≤ M`, where
-`M = exp (L (b - a) / α) (A a v₀ v₀ + ∫ ‖g‖²)` does not depend on `N`. -/
+/-- *The scheme with its uniform energy bound.* For the partition of $`[a, b]` into {lean}`N` cells
+of length $`h`, the implicit Euler scheme for $`u' + A(t) u = \iota^* g`, $`u(a) = v_0`, with the
+operators frozen at the right end of each step and {lean}`g` averaged over each step, has a solution
+with $`A(a + k h) (x k) (x k) \le M` for $`k \le N` and
+$`\sum_{j < N} \left(\|\iota(x(j + 1) - x(j))\|^2 / h + \alpha \|x(j + 1) - x(j)\|^2\right) \le M`,
+where $`M = \exp(L (b - a) / \alpha) \left(A(a)(v_0, v_0) + \int \|g\|^2\right)` does not depend on
+{lean}`N`. -/
 private theorem exists_rotheScheme_bound [CompleteSpace H] (hab : a < b) {N : ℕ} (hN : 0 < N)
     (hsymm : ∀ t ∈ Icc a b, ∀ v w, A t v w = A t w v) (hα : 0 < α)
     (hA : ∀ t ∈ Icc a b, ∀ v, α * ‖v‖ ^ 2 ≤ A t v v) (hL : 0 ≤ L)
@@ -415,9 +435,9 @@ private theorem exists_rotheScheme_bound [CompleteSpace H] (hab : a < b) {N : �
     linarith [hbound N le_rfl]
 
 omit [CompleteSpace V] in
-/-- **The scheme as an equation on `(a, b)`.** On each cell the difference quotient and the
-piecewise constant interpolant satisfy `ι* ι D + A(node) ū = ι* G`, with the operator frozen at the
-right node of the cell and the cell average `G` of `g`. -/
+/-- *The scheme as an equation on $`(a, b)`.* On each cell the difference quotient and the piecewise
+constant interpolant satisfy $`\iota^* \iota D + A(\mathrm{node})\, \bar{u} = \iota^* G`, with the
+operator frozen at the right node of the cell and the cell average $`G` of {lean}`g`. -/
 private theorem rotheDeriv_add_eq {g : ℝ → H} {x : ℕ → V} (hab : a < b) {N : ℕ} (hN : 0 < N)
     (hx : ∀ k < N, ∀ v, ⟪ι (x (k + 1) - x k), ι v⟫_ℝ +
           (b - a) / N * A (a + (k + 1 : ℕ) * ((b - a) / N)) (x (k + 1)) v =
@@ -446,8 +466,9 @@ section Approx
 variable [CompleteSpace V] {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α L : ℝ}
 
 omit [CompleteSpace V] in
-/-- On `(a, b)`, operators that are `L`-Lipschitz on `[a, b]` are bounded by `‖A a‖ + L (b - a)`,
-and differ by at most `L h` from their value at the right node of the cell. -/
+/-- On $`(a, b)`, operators that are {lean}`L`-Lipschitz on $`[a, b]` are bounded by
+$`\|A a\| + L (b - a)`, and differ by at most $`L h` from their value at the right node of the cell.
+-/
 private theorem norm_le_and_norm_sub_node_le (hL : 0 ≤ L)
     (hLip : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ‖A t - A s‖ ≤ L * |t - s|) {N : ℕ} (hN : 0 < N)
     {t : ℝ} (ht : t ∈ Ioo a b) :
@@ -468,8 +489,8 @@ private theorem norm_le_and_norm_sub_node_le (hL : 0 ≤ L)
     exact (hLip _ (Ioo_subset_Icc_self ht) _ hn).trans
       (by rw [abs_sub_comm]; exact mul_le_mul_of_nonneg_left hd hL)
 
-/-- The `L²` bounds on the interpolants of a scheme with energy at most `M`:
-`∫ ‖uh - ub‖² ≤ h M / α` and `∫ ‖ub‖² ≤ (b - a) M / α`. -/
+/-- The $`L^2` bounds on the interpolants of a scheme with energy at most {lean}`M`:
+$`\int \|uh - ub\|^2 \le h M / \alpha` and $`\int \|ub\|^2 \le (b - a) M / \alpha`. -/
 private theorem rotheScheme_integral_le (hab : a < b) {N : ℕ} (hN : 0 < N) (hα : 0 < α)
     (hA : ∀ t ∈ Icc a b, ∀ v, α * ‖v‖ ^ 2 ≤ A t v v) {M : ℝ} {x : ℕ → V}
     (hE : ∀ k ≤ N, A (a + k * ((b - a) / N)) (x k) (x k) ≤ M)
@@ -504,8 +525,9 @@ private theorem rotheScheme_integral_le (hab : a < b) {N : ℕ} (hN : 0 < N) (h�
           mul_div_cancel₀ _ (Nat.cast_ne_zero.2 hN.ne')]
 
 omit [CompleteSpace V] in
-/-- The energy of the piecewise constant interpolant at a time `t ∈ (a, b)`, measured with `A t`,
-is at most `(1 + L h / α) M` when the energies at the nodes are at most `M`. -/
+/-- The energy of the piecewise constant interpolant at a time $`t \in (a, b)`, measured with
+{lean}`A t`, is at most $`(1 + L h / \alpha) M` when the energies at the nodes are at most
+{lean}`M`. -/
 private theorem apply_rotheScheme_le (hab : a < b) {N : ℕ} (hN : 0 < N) (hL : 0 ≤ L)
     (hLip : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ‖A t - A s‖ ≤ L * |t - s|) {M : ℝ} {x : ℕ → V}
     (hE : ∀ k ≤ N, A (a + k * ((b - a) / N)) (x k) (x k) ≤ M)
@@ -527,13 +549,14 @@ private theorem apply_rotheScheme_le (hab : a < b) {N : ℕ} (hN : 0 < N) (hL : 
         nlinarith [norm_nonneg (x κ), mul_le_mul_of_nonneg_left (hxk κ hκ) hLh]
     _ = (1 + L * ((b - a) / N) / α) * M := by ring
 
-/-- **The approximations for one partition.** For the partition of `[a, b]` into `N` cells of
-length `h`, the interpolants `uh` (piecewise linear) and `ub` (piecewise constant) of the implicit
-Euler scheme satisfy, with `M = exp (L (b - a) / α) (A a v₀ v₀ + ∫ ‖g‖²)`:
-`uh` has weak derivative `D` with `∫ ‖ι D‖² ≤ M`; `A t (ub t) (ub t) ≤ M + L h M / α`;
-`∫ ‖uh - ub‖² ≤ h M / α`; and `uh` is close to the weak solution `u`:
-`α² ∫ ‖uh - u‖² ≤ 3 (‖ι‖² ∫ ‖G - g‖² + Λ² h M / α + (L h)² (b - a) M / α)` with
-`Λ = ‖A a‖ + L (b - a)` and the cell averages `G` of `g`. -/
+/-- *The approximations for one partition.* For the partition of $`[a, b]` into {lean}`N` cells of
+length {lean}`h`, the interpolants $`uh` (piecewise linear) and $`ub` (piecewise constant) of the
+implicit Euler scheme satisfy, with
+$`M = \exp(L (b - a) / \alpha) \left(A(a)(v_0, v_0) + \int \|g\|^2\right)`: $`uh` has weak
+derivative $`D` with $`\int \|\iota D\|^2 \le M`; $`A(t)(ub(t), ub(t)) \le M + L h M / \alpha`;
+$`\int \|uh - ub\|^2 \le h M / \alpha`; and $`uh` is close to the weak solution {lean}`u`:
+$`\alpha^2 \int \|uh - u\|^2 \le 3 \left(\|\iota\|^2 \int \|G - g\|^2 + \Lambda^2 h M / \alpha + (L h)^2 (b - a) M / \alpha\right)`
+with $`\Lambda = \|A a\| + L (b - a)` and the cell averages $`G` of {lean}`g`. -/
 private theorem exists_rotheApprox [CompleteSpace H] (hab : a < b) {N : ℕ} (hN : 0 < N)
     (hsymm : ∀ t ∈ Icc a b, ∀ v w, A t v w = A t w v) (hα : 0 < α)
     (hA : ∀ t ∈ Icc a b, ∀ v, α * ‖v‖ ^ 2 ≤ A t v v) (hL : 0 ≤ L)
@@ -607,14 +630,15 @@ section Main
 
 variable [CompleteSpace V] {A : ℝ → V →L[ℝ] StrongDual ℝ V} {a b α L : ℝ}
 
-/-- The cell length `(b - a) / (n + 1)` of the partitions into `n + 1` cells tends to `0`. -/
+/-- The cell length $`(b - a) / (n + 1)` of the partitions into $`n + 1` cells tends to $`0`. -/
 private theorem tendsto_sub_div_natCast_succ :
     Tendsto (fun n : ℕ ↦ (b - a) / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 0) :=
   (tendsto_const_div_atTop_nhds_zero_nat (b - a)).comp (tendsto_add_atTop_nat 1)
 
 omit [CompleteSpace V] in
-/-- The interpolants of the schemes converge to the weak solution in `L²(a, b)`: given the bounds of
-`exists_rotheApprox` for the partitions into `n + 1` cells, `∫ ‖uh n - u‖² → 0`. -/
+/-- The interpolants of the schemes converge to the weak solution in $`L^2(a, b)`: given the bounds
+of {name}`exists_rotheApprox` for the partitions into $`n + 1` cells, $`\int \|uh(n) - u\|^2 \to 0`.
+-/
 private theorem tendsto_integral_norm_rotheApprox_sub [CompleteSpace H] {M : ℝ} (hab : a < b)
     (hα : 0 < α)
     {g : ℝ → H} (hg : MemLp g 2 (volume.restrict (Ioo a b))) {u : ℝ → V} {uh : ℕ → ℝ → V}
@@ -637,27 +661,32 @@ private theorem tendsto_integral_norm_rotheApprox_sub [CompleteSpace H] {M : ℝ
   rw [le_inv_mul_iff₀ (by positivity)]
   exact hcmp n
 
-/-- **Time regularity of weak solutions with time-dependent coefficients.** Let `V ↪ H ↪ V*` be
-given by `ι : V →L[ℝ] H`, and let `A(t) : V →L[ℝ] V*`, `t ∈ [a, b]`, be symmetric and coercive,
-`α ‖v‖² ≤ A(t) v v`, and Lipschitz in time, `‖A(t) - A(s)‖ ≤ L |t - s|`. If `u` is a weak solution
-of `u' + A(t) u = ι* g` with `g ∈ L²(a, b; H)` and initial value `ι v₀`, `v₀ ∈ V`, then
+/-- *Time regularity of weak solutions with time-dependent coefficients.* Let
+$`V \hookrightarrow H \hookrightarrow V^*` be given by {lean}`ι : V →L[ℝ] H`, and let $`A(t)`, a
+continuous $`\mathbb{R}`-linear map from $`V` to $`V^*`, $`t \in [a, b]`, be symmetric and coercive,
+$`\alpha \|v\|^2 \le A(t)(v, v)`, and Lipschitz in time, $`\|A(t) - A(s)\| \le L |t - s|`. If
+{lean}`u` is a weak solution of $`u' + A(t) u = \iota^* g` with $`g \in L^2(a, b; H)` and initial
+value {lean}`ι v₀`, $`v_0 \in V`, then
 
-* `ι ∘ u` has a weak time derivative `d ∈ L²(a, b; H)`, with `u' = ι* d`, and
-  `∫ₐᵇ ‖d‖² ≤ exp (L (b - a) / α) (A(a) v₀ v₀ + ∫ₐᵇ ‖g‖²)`;
-* `u` is essentially bounded in `V`:
-  `A(t) u(t) u(t) ≤ exp (L (b - a) / α) (A(a) v₀ v₀ + ∫ₐᵇ ‖g‖²)` for almost every `t`.
+* $`\iota \circ u` has a weak time derivative $`d \in L^2(a, b; H)`, with $`u' = \iota^* d`, and
+  $`\int_a^b \|d\|^2 \le \exp(L (b - a) / \alpha) \left(A(a)(v_0, v_0) + \int_a^b \|g\|^2\right)`;
+* {lean}`u` is essentially bounded in {lean}`V`:
+  $`A(t)(u(t), u(t)) \le \exp(L (b - a) / \alpha) \left(A(a)(v_0, v_0) + \int_a^b \|g\|^2\right)`
+  for almost every $`t`.
 
-For a parabolic equation `∂ₜu - ∂ᵢ(aⁱʲ(t, x) ∂ⱼu) = f` whose coefficients `aⁱʲ` are symmetric and
-uniformly elliptic with a bounded time derivative, applied to `A(t)` the energy form of `a(t, ·)`
-on `H¹₀(Ω)`, this says `∂ₜu ∈ L²(0, T; L²(Ω))` and `u ∈ L^∞(0, T; H¹₀(Ω))` when
-`f ∈ L²(0, T; L²(Ω))` and `u(0) ∈ H¹₀(Ω)`; this instantiation is
-`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`. This is
-the time-dependent counterpart of Evans, §7.1.3, Theorem 5, which treats time-independent
-coefficients. For `L = 0` it recovers the bound
-`A u u ≤ A v₀ v₀ + ∫ₐᵇ ‖g‖²` of the time-independent theorem
-`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` and sharpens
-its derivative bound `∫ₐᵇ ‖d‖² ≤ 2 A v₀ v₀ + 4 ∫ₐᵇ ‖g‖²` to `∫ₐᵇ ‖d‖² ≤ A v₀ v₀ + ∫ₐᵇ ‖g‖²`,
-without its assumptions that `ι` is injective and `H` separable. -/
+For a parabolic equation $`\partial_t u - \partial_i(a^{ij}(t, x) \partial_j u) = f` whose
+coefficients $`a^{ij}` are symmetric and uniformly elliptic with a bounded time derivative, applied
+to $`A(t)` the energy form of $`a(t, \cdot)` on $`H^1_0(\Omega)`, this says
+$`\partial_t u \in L^2(0, T; L^2(\Omega))` and $`u \in L^\infty(0, T; H^1_0(\Omega))` when
+$`f \in L^2(0, T; L^2(\Omega))` and $`u(0) \in H^1_0(\Omega)`; this instantiation is
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.DirichletProblem")}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`.
+This is the time-dependent counterpart of Evans, §7.1.3, Theorem 5, which treats time-independent
+coefficients. For $`L = 0` it recovers the bound $`A(u, u) \le A(v_0, v_0) + \int_a^b \|g\|^2` of
+the time-independent theorem
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.TimeRegularity")}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`
+and sharpens its derivative bound $`\int_a^b \|d\|^2 \le 2 A(v_0, v_0) + 4 \int_a^b \|g\|^2` to
+$`\int_a^b \|d\|^2 \le A(v_0, v_0) + \int_a^b \|g\|^2`, without its assumptions that {lean}`ι` is
+injective and {lean}`H` separable. -/
 theorem HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_lipschitz
     [CompleteSpace H] (hab : a ≤ b) (hsymm : ∀ t ∈ Icc a b, ∀ v w, A t v w = A t w v) (hα : 0 < α)
     (hA : ∀ t ∈ Icc a b, ∀ v, α * ‖v‖ ^ 2 ≤ A t v v)

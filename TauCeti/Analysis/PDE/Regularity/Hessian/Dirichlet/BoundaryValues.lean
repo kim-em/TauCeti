@@ -8,52 +8,59 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Existence
 
 import TauCeti.Analysis.Sobolev.Wkp.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem with boundary values
+# The $`W^{2,p}` Dirichlet problem with boundary values
 
-Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, whose height functions are
-differentiable with locally Lipschitz derivative, let `1 < p < ∞`, and let
+Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, whose
+height functions are differentiable with locally Lipschitz derivative, let $`1 < p < \infty`, and
+let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u`
 
-with `A` continuous up to the boundary and elliptic there, and `b`, `c` bounded and measurable.
-The Dirichlet problem with boundary values given by a function `φ ∈ W^{2,p}(Ω)` asks for
-`u ∈ W^{2,p}(Ω)` with
+with $`A` continuous up to the boundary and elliptic there, and $`b`, $`c` bounded and measurable.
+The Dirichlet problem with boundary values given by a function $`\varphi \in W^{2,p}(\Omega)` asks
+for $`u \in W^{2,p}(\Omega)` with
 
-`L u = f` almost everywhere in `Ω`, `u - φ ∈ W^{1,p}_0(Ω)`.
+$`L u = f` almost everywhere in $`\Omega`, $`u - \varphi \in W^{1,p}_0(\Omega)`.
 
-The boundary condition says that `u` and `φ` have the same trace on `∂Ω`. This file proves
-Gilbarg–Trudinger's Theorem 9.15 in this form, together with the estimate and the regularity that
-go with it.
+The boundary condition says that $`u` and $`\varphi` have the same trace on $`\partial\Omega`. This
+file proves Gilbarg–Trudinger's Theorem 9.15 in this form, together with the estimate and the
+regularity that go with it.
 
-In the `TauCeti` namespace:
+In the TauCeti namespace:
 
-* **Solvability**
-  (`existsUnique_firstOrder_sub_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
-  If `c ≤ 0`, then for every `f ∈ Lᵖ(Ω)` and every `φ ∈ W^{2,p}(Ω)` the problem has exactly one
-  solution.
-* **The estimate**
-  (`exists_norm_le_of_firstOrder_sub_mem_w1p0Submodule_of_traceCLM_comp_add_inner_add_mul_eq`).
-  If `c ≤ 0`, there is `C` such that every solution satisfies
-  `‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖φ‖_{W^{2,p}(Ω)})`.
-* **Regularity**
-  (`exists_firstOrder_sub_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
-  For `p ≤ q < ∞`, if `f ∈ L^q(Ω)` and the boundary values `φ` lie in `W^{2,q}(Ω)`, then every
-  solution lies in `W^{2,q}(Ω)`, with `u - φ ∈ W^{1,q}_0(Ω)`. No sign condition on `c` is needed.
+* *Solvability*
+  ({forward (full := TauCeti.existsUnique_firstOrder_sub_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq)}`existsUnique_firstOrder_sub_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
+  If $`c \le 0`, then for every $`f \in L^p(\Omega)` and every $`\varphi \in W^{2,p}(\Omega)` the
+  problem has exactly one solution.
+* *The estimate*
+  ({forward (full := TauCeti.exists_norm_le_of_firstOrder_sub_mem_w1p0Submodule_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_norm_le_of_firstOrder_sub_mem_w1p0Submodule_of_traceCLM_comp_add_inner_add_mul_eq`).
+  If $`c \le 0`, there is $`C` such that every solution satisfies
+  $`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|\varphi\|_{W^{2,p}(\Omega)})`.
+* *Regularity*
+  ({forward (full := TauCeti.exists_firstOrder_sub_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_firstOrder_sub_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
+  For $`p \le q < \infty`, if $`f \in L^q(\Omega)` and the boundary values $`\varphi` lie in
+  $`W^{2,q}(\Omega)`, then every solution lies in $`W^{2,q}(\Omega)`, with
+  $`u - \varphi \in W^{1,q}_0(\Omega)`. No sign condition on $`c` is needed.
 
-All three reduce to the case of zero boundary values, Gilbarg–Trudinger's Theorem 9.15 and
-Lemmas 9.16 and 9.17 as stated for `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`
-(`existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`,
-`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq` and
-`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`):
-`w = u - φ` lies in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` and solves `L w = f - L φ`, where `L φ ∈ Lᵖ(Ω)`
-because `L` is a bounded operator `W^{2,p}(Ω) → Lᵖ(Ω)`
-(`exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul_of_continuousWithinAt`).
+All three reduce to the case of zero boundary values, Gilbarg–Trudinger's Theorem 9.15 and Lemmas
+9.16 and 9.17 as stated for $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+({name (full := TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq)}`existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`,
+{name (full := TauCeti.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq)}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq`
+and
+{name (full := TauCeti.exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`):
+$`w = u - \varphi` lies in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` and solves
+$`L w = f - L \varphi`, where $`L \varphi \in L^p(\Omega)` because $`L` is a bounded operator
+$`W^{2,p}(\Omega) \to L^p(\Omega)`
+({name (full := TauCeti.exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul_of_continuousWithinAt)}`exists_continuousLinearMap_traceCLM_comp_add_inner_add_mul_of_continuousWithinAt`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.15 and Lemmas 9.16 and 9.17.
 -/
 
@@ -74,12 +81,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {A : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
   {b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {β : ℝ} {c : WithLp 2 (ℝ × E) → ℝ} {γ : ℝ}
 
-/-- **The Dirichlet problem in `W^{2,p}` with boundary values** (Gilbarg–Trudinger, Theorem 9.15).
-Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, and let `1 < p < ∞`. Let `A` be
-continuous within `Ω` and elliptic at every point of `closure Ω`, let `b` be measurable and bounded,
-and let `c` be measurable, bounded and `c ≤ 0` almost everywhere. Then for every `f ∈ Lᵖ(Ω)` and
-every `φ ∈ W^{2,p}(Ω)` there is exactly one `u ∈ W^{2,p}(Ω)` with `u - φ ∈ W^{1,p}_0(Ω)` and
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω`. -/
+/-- *The Dirichlet problem in $`W^{2,p}` with boundary values* (Gilbarg–Trudinger, Theorem 9.15).
+Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, and let
+$`1 < p < \infty`. Let {lean}`A` be continuous within $`\Omega` and elliptic at every point of
+$`\operatorname{closure}(\Omega)`, let {lean}`b` be measurable and bounded, and let {lean}`c` be
+measurable, bounded and $`c \le 0` almost everywhere. Then for every $`f \in L^p(\Omega)` and every
+$`\varphi \in W^{2,p}(\Omega)` there is exactly one $`u \in W^{2,p}(\Omega)` with
+$`u - \varphi \in W^{1,p}_0(\Omega)` and
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere on
+$`\Omega`. -/
 theorem existsUnique_firstOrder_sub_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -118,13 +128,16 @@ theorem existsUnique_firstOrder_sub_mem_w1p0Submodule_and_traceCLM_comp_add_inne
   rw [← hwu (v - φ) ⟨hv0, (eq_iff_ae_traceCLM_comp_add_inner_add_mul_eq hT _ _).1
     (by rw [map_sub, hv])⟩, sub_add_cancel]
 
-/-- **The a priori estimate for the Dirichlet problem with boundary values** (Gilbarg–Trudinger,
-Lemma 9.17, for boundary values in `W^{2,p}`). Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}`
-boundary, and let `1 < p < ∞`. Let `A` be continuous within `Ω` and elliptic at every point of
-`closure Ω`, let `b` be measurable and bounded, and let `c` be measurable, bounded and `c ≤ 0`
-almost everywhere. Then there is `C` such that for all `u, φ ∈ W^{2,p}(Ω)` with
-`u - φ ∈ W^{1,p}_0(Ω)` and `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere,
-`‖u‖_{W^{2,p}(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖φ‖_{W^{2,p}(Ω)})`. -/
+/-- *The a priori estimate for the Dirichlet problem with boundary values* (Gilbarg–Trudinger, Lemma
+9.17, for boundary values in $`W^{2,p}`). Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded
+open set with $`C^{1,1}` boundary, and let $`1 < p < \infty`. Let {lean}`A` be continuous within
+$`\Omega` and elliptic at every point of $`\operatorname{closure}(\Omega)`, let {lean}`b` be
+measurable and bounded, and let {lean}`c` be measurable, bounded and $`c \le 0` almost everywhere.
+Then there is $`C` such that for all $`u, \varphi \in W^{2,p}(\Omega)` with
+$`u - \varphi \in W^{1,p}_0(\Omega)` and
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)` almost
+everywhere, $`\|u\|_{W^{2,p}(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|\varphi\|_{W^{2,p}(\Omega)})`.
+-/
 theorem exists_norm_le_of_firstOrder_sub_mem_w1p0Submodule_of_traceCLM_comp_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -170,14 +183,17 @@ theorem exists_norm_le_of_firstOrder_sub_mem_w1p0Submodule_of_traceCLM_comp_add_
       nlinarith [mul_nonneg (mul_nonneg hm (norm_nonneg T)) (norm_nonneg f),
         mul_nonneg hm (norm_nonneg φ), norm_nonneg f]
 
-/-- **`W^{2,q}` regularity for the Dirichlet problem with boundary values** (Gilbarg–Trudinger,
-Lemma 9.16, for boundary values in `W^{2,q}`). Let `1 < p ≤ q < ∞` and let `Ω ⊆ ℝ × E` be a bounded
-open set with `C^{1,1}` boundary. Let `A` be continuous within `Ω` and elliptic at every point of
-`closure Ω`, and let `b`, `c` be measurable and bounded. Let `u, φ ∈ W^{2,p}(Ω)` with
-`u - φ ∈ W^{1,p}_0(Ω)` and `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω`. If
-`f ∈ L^q(Ω)` and the boundary values `φ` lie in `W^{2,q}(Ω)`, that is `ψ ∈ W^{2,q}(Ω)` has the value
-of `φ`, then `u ∈ W^{2,q}(Ω)` with `u - ψ ∈ W^{1,q}_0(Ω)`: some `v ∈ W^{2,q}(Ω)` with
-`v - ψ ∈ W^{1,q}_0(Ω)` has the value and the weak Hessian of `u`. -/
+/-- *$`W^{2,q}` regularity for the Dirichlet problem with boundary values* (Gilbarg–Trudinger, Lemma
+9.16, for boundary values in $`W^{2,q}`). Let $`1 < p \le q < \infty` and let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary. Let
+{lean}`A` be continuous within $`\Omega` and elliptic at every point of
+$`\operatorname{closure}(\Omega)`, and let {lean}`b`, {lean}`c` be measurable and bounded. Let
+$`u, \varphi \in W^{2,p}(\Omega)` with $`u - \varphi \in W^{1,p}_0(\Omega)` and
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere on
+$`\Omega`. If $`f \in L^q(\Omega)` and the boundary values {lean}`φ` lie in $`W^{2,q}(\Omega)`, that
+is $`\psi \in W^{2,q}(\Omega)` has the value of {lean}`φ`, then $`u \in W^{2,q}(\Omega)` with
+$`u - \psi \in W^{1,q}_0(\Omega)`: some $`v \in W^{2,q}(\Omega)` with
+$`v - \psi \in W^{1,q}_0(\Omega)` has the value and the weak Hessian of {lean}`u`. -/
 theorem
     exists_firstOrder_sub_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤)

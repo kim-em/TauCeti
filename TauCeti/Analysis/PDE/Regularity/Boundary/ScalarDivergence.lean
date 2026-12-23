@@ -8,62 +8,68 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Boundary.BoundaryValues
 import TauCeti.Analysis.PDE.DirichletProblem.Poincare
 import TauCeti.Analysis.PDE.Regularity.Boundary.DirichletHolder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Hölder estimate for the Dirichlet problem with general data
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set, let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ`, and consider the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set, let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and consider the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in `Ω`, `u = G` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in $`\Omega`, $`u = G` on
+$`\partial\Omega`,
 
-with a scalar datum `f ∈ L² ∩ Lʳ(Ω)`, `r > 1`, `2 r > n + 1`, a divergence datum
-`F ∈ L^q(Ω; ℝⁿ⁺¹)`, `q > 2`, `q > n + 1`, and boundary values `G` that are bounded by `K₀` and
-`K₁`-Lipschitz on `Ω`. A weak solution is `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` for some `g ∈ H¹(Ω)`
-whose value is `G` almost everywhere, and `a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every
-`v ∈ H¹₀(Ω)`. By Lax–Milgram such a solution exists and is unique
-(`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`,
-in the `TauCeti.PDE` namespace).
-This file proves that it is Hölder continuous up to the boundary, with the estimate
+with a scalar datum $`f \in L^2 \cap L^r(\Omega)`, $`r > 1`, $`2 r > n + 1`, a divergence datum
+$`F \in L^q(\Omega; \mathbb{R}^{n+1})`, $`q > 2`, $`q > n + 1`, and boundary values $`G` that are
+bounded by $`K_0` and $`K_1`-Lipschitz on $`\Omega`. A weak solution is $`u \in H^1(\Omega)` with
+$`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere, and
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`. By
+Lax–Milgram such a solution exists and is unique
+({name (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`,
+in the TauCeti.PDE namespace). This file proves that it is Hölder continuous up to the boundary,
+with the estimate
 
-`[u]_{α; Ω} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`,
+$`[u]_{\alpha; \Omega} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`,
 
-for every exponent `0 < α < min α₀ (2 - (n + 1)/r) (1 - (n + 1)/q)`, as soon as the complement of
-`Ω` has uniform positive density at its own points. This is the global Hölder estimate of
-Gilbarg–Trudinger, Theorem 8.29, with all three kinds of data at once. It is the linear input of
-Schauder's fixed-point method for quasilinear equations, where the estimate must be uniform over
-all coefficients with the same ellipticity constants: here `α₀` depends only on `λ`, `Λ`, the
-dimension and the exterior density, and `C` only on these, `r`, `q`, `α` and the geometry of `Ω`,
-never on `a`.
+for every exponent $`0 < \alpha < \min \alpha_0 (2 - (n + 1)/r) (1 - (n + 1)/q)`, as soon as the
+complement of $`\Omega` has uniform positive density at its own points. This is the global Hölder
+estimate of Gilbarg–Trudinger, Theorem 8.29, with all three kinds of data at once. It is the linear
+input of Schauder's fixed-point method for quasilinear equations, where the estimate must be uniform
+over all coefficients with the same ellipticity constants: here $`\alpha_0` depends only on
+$`\lambda`, $`\Lambda`, the dimension and the exterior density, and $`C` only on these, $`r`, $`q`,
+$`\alpha` and the geometry of $`\Omega`, never on $`a`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`: the
-  estimate on a set `Ω ⊆ B(z, ρ)` whose complement fills the proportion `θ` of every ball
-  `B(y, s)` with `y ∉ Ω` and `0 < s ≤ R`, with `α₀` depending on `Ω` only through `θ`, and `C`
-  only through `θ`, `R` and `ρ`.
+* {forward}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence`: the
+  estimate on a set $`\Omega \subseteq B(z, \rho)` whose complement fills the proportion $`\theta`
+  of every ball $`B(y, s)` with $`y \notin \Omega` and $`0 < s \le R`, with $`\alpha_0` depending on
+  $`\Omega` only through $`\theta`, and $`C` only through $`\theta`, $`R` and $`\rho`.
 
-The estimate on a bounded Lipschitz domain, for any additive Haar measure and with `f ∈ Lʳ(Ω)`
-alone, is `Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence` in
-`TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData`.
+The estimate on a bounded Lipschitz domain, for any additive Haar measure and with
+$`f \in L^r(\Omega)` alone, is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData")}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`
+in {module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.GeneralData`.
 
 ## The argument
 
 The equation is linear, so the data are treated separately. By Lax–Milgram there is
-`w ∈ H¹₀(Ω)` with `a(w, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. The global Hölder estimate with
-zero boundary values
-(`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`)
-makes `w` Hölder with constant `O(‖f‖_{Lʳ(Ω)} / λ)`. The difference `u - w` has boundary values
-`G` and solves `-∂ᵢ(aⁱʲ ∂ⱼ(u - w)) = ∂ᵢFⁱ`, so the estimate with a divergence datum and
-Lipschitz boundary values
-(`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`) makes it
-Hölder with constant `O(‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`. Both estimates hold at every exponent below
-their own `α₀` and the relevant Morrey gain, so the smaller `α₀` serves for both, and the sum of
-the two `α`-Hölder functions represents `u`.
+$`w \in H^1_0(\Omega)` with $`a(w, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. The
+global Hölder estimate with zero boundary values
+({name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`)
+makes $`w` Hölder with constant $`O(\|f\|_{L^r(\Omega)} / \lambda)`. The difference $`u - w` has
+boundary values $`G` and solves $`-\partial_i(a^{ij} \partial_j(u - w)) = \partial_i F^i`, so the
+estimate with a divergence datum and Lipschitz boundary values
+({name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`) makes it
+Hölder with constant $`O(\|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`. Both estimates hold at every
+exponent below their own $`\alpha_0` and the relevant Morrey gain, so the smaller $`\alpha_0` serves
+for both, and the sum of the two $`\alpha`-Hölder functions represents $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.3 and 8.29.
 -/
 
@@ -78,10 +84,11 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **Splitting off the scalar datum.** On `Ω ⊆ B(z, ρ)`, let `u` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `f ∈ L²(Ω)` and boundary values `g`. Then there is `w ∈ H¹₀(Ω)`
-solving `-∂ᵢ(aⁱʲ ∂ⱼw) = f`, and `u - w` has boundary values `g` and solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(u - w)) = ∂ᵢFⁱ`. -/
+/-- *Splitting off the scalar datum.* On $`\Omega \subseteq B(z, \rho)`, let {lean}`u` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with $`f \in L^2(\Omega)` and
+boundary values {lean}`g`. Then there is $`w \in H^1_0(\Omega)` solving
+$`-\partial_i(a^{ij} \partial_j w) = f`, and $`u - w` has boundary values {lean}`g` and solves
+$`-\partial_i(a^{ij} \partial_j(u - w)) = \partial_i F^i`. -/
 private theorem exists_w1p0_forall_energyFormH1_eq_and_sub
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -119,8 +126,8 @@ private theorem exists_w1p0_forall_energyFormH1_eq_and_sub
   · rw [energyFormH1_sub_left (b := 0) (c := 0) hcoeff, hu v, hw' v]
     ring
 
-/-- A set inside a ball of radius `ρ` has finite volume, at most the volume of the ball of radius
-`ρ` about `0`. -/
+/-- A set inside a ball of radius {lean}`ρ` has finite volume, at most the volume of the ball of
+radius {lean}`ρ` about $`0`. -/
 private theorem measure_ne_top_and_measureReal_le_of_subset_ball
     {s : Set (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
     (hball : s ⊆ ball z ρ) :
@@ -130,9 +137,9 @@ private theorem measure_ne_top_and_measureReal_le_of_subset_ball
   exact measureReal_mono hball measure_ball_lt_top.ne
 
 /-- The global Hölder estimate with zero boundary values
-(`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`), with
-a constant uniform over the open sets inside a ball of radius `ρ` whose complement has density
-`θ` at the radii `s ≤ R`. -/
+({name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`),
+with a constant uniform over the open sets inside a ball of radius $`\rho` whose complement has
+density {lean}`θ` at the radii $`s \le R`. -/
 private theorem exists_holderWith_preciseRepresentative_indicator_of_subset_ball
     {lam Lam : ℝ} {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {R ρ : ℝ}, 0 < R → ∀ {r : ℝ≥0}, 1 < r → (n : ℝ) + 1 < 2 * r →
@@ -176,8 +183,9 @@ private theorem exists_holderWith_preciseRepresentative_indicator_of_subset_ball
   gcongr
 
 /-- The arithmetic of the constant of the divergence datum and the boundary values: if
-`0 ≤ P' ≤ P` and `0 ≤ S' ≤ S`, then
-`P' (Y + Λ K₁ S') / λ + R K₁ + K₀ ≤ (P (1 + Λ S / λ) + R + 1) (Y / λ + K₀ + K₁)`. -/
+$`0 \le P' \le P` and $`0 \le S' \le S`, then
+$`P' (Y + \Lambda K_1 S') / \lambda + R K_1 + K_0 \le (P (1 + \Lambda S / \lambda) + R + 1) (Y / \lambda + K_0 + K_1)`.
+-/
 private theorem mul_add_mul_div_add_add_le {P P' S S' Y K₀ K₁ R lam Lam : ℝ} (hP' : 0 ≤ P')
     (hPP : P' ≤ P) (hS' : 0 ≤ S') (hSS : S' ≤ S) (hY : 0 ≤ Y) (hK₀ : 0 ≤ K₀) (hK₁ : 0 ≤ K₁)
     (hR : 0 ≤ R) (hlam : 0 < lam) (hLam : 0 ≤ Lam) :
@@ -197,9 +205,9 @@ private theorem mul_add_mul_div_add_add_le {P P' S S' Y K₀ K₁ R lam Lam : �
     mul_nonneg (mul_nonneg hP (div_nonneg (mul_nonneg hLam (hS'.trans hSS)) hlam.le)) hK₀]
 
 /-- The global Hölder estimate with a divergence datum and Lipschitz boundary values
-(`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`), with a
-constant uniform over the open sets inside a ball of radius `ρ` whose complement has density `θ`
-at the radii `s ≤ R`. -/
+({name}`TauCeti.PDE.exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_divergence`), with a
+constant uniform over the open sets inside a ball of radius $`\rho` whose complement has density
+{lean}`θ` at the radii $`s \le R`. -/
 private theorem exists_ae_eq_and_holderOnWith_of_subset_ball_divergence
     {lam Lam : ℝ} {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {R ρ : ℝ}, 0 < R → ∀ {q : ℝ≥0}, 2 < (q : ℝ) → (n : ℝ) + 1 < q →
@@ -253,25 +261,29 @@ private theorem exists_ae_eq_and_holderOnWith_of_subset_ball_divergence
   have := Real.rpow_le_rpow measureReal_nonneg hΩV he
   linarith
 
-/-- **The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence
-datum and Lipschitz boundary values, under an exterior density condition.** Fix a proportion
-`θ > 0`. There is an exponent `α₀ > 0`, depending only on `λ`, `Λ`, `θ` and `n`, with the
-following property. Let `R > 0` and `ρ` be radii, let `r > 1` with `2 r > n + 1`, let `q > 2` with
-`q > n + 1`, and let `0 < α < α₀` with `α < 2 - (n + 1)/r` and `α < 1 - (n + 1)/q`. There is
-`C > 0`, depending only on these quantities, such that the following holds on `ℝⁿ⁺¹`. Let
-`Ω ⊆ B(z, ρ)` be open, and suppose that the complement of `Ω` fills the proportion `θ` of every
-ball `B(y, s)` with `y ∉ Ω` and `0 < s ≤ R`. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ, Λ`, let `f ∈ L² ∩ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ⁺¹)`, and let `G` be bounded by
-`K₀` and `K₁`-Lipschitz on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`
-with boundary values `G`: `a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every `v ∈ H¹₀(Ω)`, and
-`u - g ∈ H¹₀(Ω)` for some `g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Then `u` agrees
-almost everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with constant
+/-- *The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence datum
+and Lipschitz boundary values, under an exterior density condition.* Fix a proportion $`\theta > 0`.
+There is an exponent $`\alpha_0 > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ` and
+{lean}`n`, with the following property. Let $`R > 0` and $`\rho` be radii, let $`r > 1` with
+$`2 r > n + 1`, let $`q > 2` with $`q > n + 1`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha < 2 - (n + 1)/r` and $`\alpha < 1 - (n + 1)/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds on $`\mathbb{R}^{n+1}`. Let $`\Omega \subseteq B(z, \rho)`
+be open, and suppose that the complement of $`\Omega` fills the proportion {lean}`θ` of every ball
+$`B(y, s)` with $`y \notin \Omega` and $`0 < s \le R`. Let $`a` be measurable and uniformly elliptic
+on $`\Omega` with constants $`\lambda, \Lambda`, let $`f \in L^2 \cap L^r(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^{n+1})`, and let $`G` be bounded by $`K_0` and $`K_1`-Lipschitz on
+$`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with boundary values $`G`:
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`,
+and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere
+on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with a function that is
+$`\alpha`-Hölder on $`\Omega` with constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-No regularity of `∂Ω` beyond the exterior density condition, and no regularity of the
-coefficients beyond measurability, is assumed. The datum `f` is assumed square integrable only so
-that the scalar part of the problem can be solved by Lax–Milgram; its `L²` norm does not enter the
+No regularity of $`\partial\Omega` beyond the exterior density condition, and no regularity of the
+coefficients beyond measurability, is assumed. The datum $`f` is assumed square integrable only so
+that the scalar part of the problem can be solved by Lax–Milgram; its $`L^2` norm does not enter the
 estimate. -/
 theorem exists_ae_eq_and_holderOnWith_of_measureReal_ball_diff_add_divergence
     {lam Lam : ℝ} {θ : ℝ} (hθ : 0 < θ) :

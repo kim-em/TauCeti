@@ -13,64 +13,76 @@ import TauCeti.Analysis.PDE.Regularity.FrozenCoefficient
 import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Morrey
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global Schauder theory for divergence-form equations with a zero-order term
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary, given by rigid graph charts at its
-frontier points as in `TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.BoundaryData`, and
-consider the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary, given
+by rigid graph charts at its frontier points as in
+{module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.BoundaryData`, and consider the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f - div G` in `Ω`, `u = g` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + c u = f - \operatorname{div} G` in $`\Omega`, $`u = g` on
+$`\partial\Omega`,
 
-with `a` uniformly elliptic and `α`-Hölder on `closure Ω`, `c` bounded and measurable, `G` and the
-gradient of the boundary datum `g` `α`-Hölder on `closure Ω`, and `f ∈ L^q(Ω)`. A weak solution is
-a `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and `∫_Ω ⟨a ∇u, ∇v⟩ + ∫_Ω c u v = ∫_Ω ⟨G, ∇v⟩ + ∫_Ω f v`.
-This file adds the zero-order term to the global `C^{1,β}` theory without lower-order terms.
+with $`a` uniformly elliptic and $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)`, $`c` bounded
+and measurable, $`G` and the gradient of the boundary datum $`g` $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)`, and $`f \in L^q(\Omega)`. A weak solution is a
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle + \int_{\Omega} c u v = \int_{\Omega} \langle G, \nabla v\rangle + \int_{\Omega} f v`.
+This file adds the zero-order term to the global $`C^{1,\beta}` theory without lower-order terms.
 
-* **The global estimate** (Gilbarg–Trudinger, Theorem 8.33). For `0 < β < 1` with `β ≤ α` and
-  `β ≤ 1 - (n + 1) / q`, and `|c| ≤ Γ`, the gradient of a weak solution that is essentially
-  bounded agrees almost everywhere with a function `β`-Hölder on `closure Ω`, with Hölder constant
-  and supremum at most
+* *The global estimate* (Gilbarg–Trudinger, Theorem 8.33). For $`0 < \beta < 1` with
+  $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, and $`|c| \le \Gamma`, the gradient of a
+  weak solution that is essentially bounded agrees almost everywhere with a function $`\beta`-Hölder
+  on $`\operatorname{closure}(\Omega)`, with Hölder constant and supremum at most
 
-  `C (K_G + ‖f‖_{L^q(Ω)} + ‖u - g‖_{H¹(Ω)} + K_g + M_g + ‖u‖_{L^∞(Ω)})`,
+  $`C (K_G + \|f\|_{L^q(\Omega)} + \|u - g\|_{H^1(\Omega)} + K_g + M_g + \|u\|_{L^{\infty}(\Omega)})`,
 
-  where `C` depends only on `Ω`, `n`, `α`, `β`, `q`, `λ`, `Λ`, a bound for the Hölder constant of
-  `a` and `Γ` (`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`).
-  No sign of `c` is needed; as in Gilbarg–Trudinger, the supremum of `u` enters the estimate.
-* **Solvability** (Gilbarg–Trudinger, Theorem 8.34). For `c ≥ 0` the Dirichlet problem has exactly
+  where $`C` depends only on $`\Omega`, $`n`, $`\alpha`, $`\beta`, $`q`, $`\lambda`, $`\Lambda`, a
+  bound for the Hölder constant of $`a` and $`\Gamma`
+  ({forward}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`). No
+  sign of $`c` is needed; as in Gilbarg–Trudinger, the supremum of $`u` enters the estimate.
+* *Solvability* (Gilbarg–Trudinger, Theorem 8.34). For $`c \ge 0` the Dirichlet problem has exactly
   one weak solution; it is essentially bounded and its gradient agrees almost everywhere with a
-  function `β`-Hölder on `closure Ω`, so the estimate above applies to it. No boundedness of the
-  boundary datum is assumed: a datum with bounded gradient on a bounded Lipschitz domain is
-  essentially bounded. In the `TauCeti.PDE` namespace, this theorem carries the name of its
-  counterpart without lower-order terms,
-  `existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure`,
-  with the suffix `_of_mass`. The weak solvability step for `c ≥ 0` alone is
-  `UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded`.
-  Without a sign condition on `c` uniqueness fails: on
-  `(0, π)` the function `sin x` solves `-u'' - u = 0` with zero boundary values.
+  function $`\beta`-Hölder on $`\operatorname{closure}(\Omega)`, so the estimate above applies to
+  it. No boundedness of the boundary datum is assumed: a datum with bounded gradient on a bounded
+  Lipschitz domain is essentially bounded. In the TauCeti.PDE namespace, this theorem carries the
+  name of its counterpart without lower-order terms,
+  {name (full := TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure)}`existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure`,
+  extended to
+  {forward}`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure_of_mass`.
+  The weak solvability step for $`c \ge 0` alone is
+  {name (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded`.
+  Without a sign condition on $`c` uniqueness fails: on $`(0, \pi)` the function $`\sin x` solves
+  $`-u'' - u = 0` with zero boundary values.
 
 ## The argument
 
-For the estimate, the zero-order term is moved to the right-hand side: `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = (f - c u) - div G`, and `‖f - c u‖_{L^q} ≤ ‖f‖_{L^q} + Γ |Ω|^{1/q} ‖u‖_{L^∞}`, so
-the estimate without lower-order terms
-(`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`) applies.
+For the estimate, the zero-order term is moved to the right-hand side: $`u` solves
+$`-\partial_i(a^{ij} \partial_j u) = (f - c u) - \operatorname{div} G`, and
+$`\|f - c u\|_{L^q} \le \|f\|_{L^q} + \Gamma |\Omega|^{1/q} \|u\|_{L^{\infty}}`, so the estimate
+without lower-order terms
+({name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`) applies.
 
-For solvability, the energy form is coercive on `H¹₀(Ω)` when `c ≥ 0`, since `Ω` lies in a ball,
-and Lax–Milgram gives the weak solution. The boundary datum `g` is essentially bounded, since `Ω`
-is a bounded Lipschitz domain (`TauCeti.isLipschitzDomain_of_contDiffAt`) and `∇g` is bounded
-(`TauCeti.W1p.memLp_value_top_of_memLp_gradient_top_of_isLipschitzDomain`). So the solution is
+For solvability, the energy form is coercive on $`H^1_0(\Omega)` when $`c \ge 0`, since $`\Omega`
+lies in a ball, and Lax–Milgram gives the weak solution. The boundary datum $`g` is essentially
+bounded, since $`\Omega` is a bounded Lipschitz domain
+({name}`TauCeti.isLipschitzDomain_of_contDiffAt`) and $`\nabla g` is bounded
+({name}`TauCeti.W1p.memLp_value_top_of_memLp_gradient_top_of_isLipschitzDomain`). So the solution is
 essentially bounded by Stampacchia's maximum principle with boundary values
-(`TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule`), applied at an exponent
-`r > max 2 (n + 1)` with `f ∈ L^{r/2}(Ω)`, which exists because `q > n + 1`. The estimate then
-gives the regularity of the gradient.
+({name}`TauCeti.PDE.exists_ae_abs_value_le_add_of_sub_mem_w1p0Submodule`), applied at an exponent
+{forward_lean}`r > max 2 (n + 1)` with $`f \in L^{r/2}(\Omega)`, which exists because $`q > n + 1`.
+The estimate then gives the regularity of the gradient.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.16 (the global bound), Theorem 8.33 (the global `C^{1,α}` estimate) and Theorem 8.34
-  (solvability of the Dirichlet problem in `C^{1,α}(closure Ω)`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Theorem
+  8.16 (the global bound), Theorem 8.33 (the global $`C^{1,\alpha}` estimate) and Theorem 8.34
+  (solvability of the Dirichlet problem in $`C^{1,\alpha}(\operatorname{closure}(\Omega))`).
 -/
 
 public section
@@ -86,10 +98,11 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **Moving the zero-order term to the right-hand side.** If `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f - div G` weakly in `Ω`, tested against test functions, with an essentially
-bounded principal energy density, an essentially bounded `c` and `f ∈ L²(Ω)`, then `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = (f - c u) - div G` in the same sense. -/
+/-- *Moving the zero-order term to the right-hand side.* If {lean}`u` solves
+$`-\partial_i(a^{ij} \partial_j u) + c u = f - \operatorname{div} G` weakly in {lean}`Ω`, tested
+against test functions, with an essentially bounded principal energy density, an essentially bounded
+{lean}`c` and $`f \in L^2(\Omega)`, then {lean}`u` solves
+$`-\partial_i(a^{ij} \partial_j u) = (f - c u) - \operatorname{div} G` in the same sense. -/
 private theorem energyFormH1_ofTestFunctionₗ_eq_sub_mul
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -118,10 +131,11 @@ private theorem energyFormH1_ofTestFunctionₗ_eq_sub_mul
   linarith [hu φ, hval, energyFormH1_eq_energyFormH1_zero_add_setIntegral (b := 0) ha hc u
     (W1p.ofTestFunctionₗ volume Ω 2 φ)]
 
-/-- **The datum without zero-order term.** If `|c| ≤ Γ` almost everywhere on `Ω`, which has finite
-measure, and `u` is essentially bounded, then the datum `f - c u` of the equation
-`-∂ᵢ(aⁱʲ ∂ⱼu) = (f - c u) - div G` lies in `L^q(Ω)` whenever `f` does, with
-`‖f - c u‖_{L^q} ≤ ‖f‖_{L^q} + Γ |Ω|^{1/q} ‖u‖_{L^∞}`. -/
+/-- *The datum without zero-order term.* If $`|c| \le \Gamma` almost everywhere on {lean}`Ω`, which
+has finite measure, and {lean}`u` is essentially bounded, then the datum $`f - c u` of the equation
+$`-\partial_i(a^{ij} \partial_j u) = (f - c u) - \operatorname{div} G` lies in $`L^q(\Omega)`
+whenever {lean}`f` does, with
+$`\|f - c u\|_{L^q} \le \|f\|_{L^q} + \Gamma |\Omega|^{1/q} \|u\|_{L^{\infty}}`. -/
 private theorem memLp_sub_mul_value_and_toReal_eLpNorm_le
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     [IsFiniteMeasure (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))]
@@ -154,9 +168,10 @@ private theorem memLp_sub_mul_value_and_toReal_eLpNorm_le
     ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal (by positivity)]
   ring
 
-/-- For `2 ≤ q` with `β ≤ 1 - (n + 1) / q` and `β > 0`, and `f ∈ L^q(Ω)` on a set of finite
-measure, there is an exponent `r > max 2 (n + 1)` with `f ∈ L^{r/2}(Ω)`: `r = 2q` if `q < ∞`, and
-`r = n + 3` if `q = ∞`. This is the exponent at which Stampacchia's global bound applies. -/
+/-- For $`2 \le q` with $`\beta \le 1 - (n + 1) / q` and $`\beta > 0`, and $`f \in L^q(\Omega)` on a
+set of finite measure, there is an exponent {forward_lean}`r > max 2 (n + 1)` with
+$`f \in L^{r/2}(\Omega)`: $`r = 2q` if $`q < \infty`, and $`r = n + 3` if $`q = \infty`. This is the
+exponent at which Stampacchia's global bound applies. -/
 private theorem exists_two_lt_and_lt_and_memLp_div_two {X : Type*} [MeasurableSpace X]
     {μ : Measure X} [IsFiniteMeasure μ] {β : ℝ≥0} (hβ : 0 < β) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {f : X → ℝ} (hf : MemLp f q μ) :
@@ -178,26 +193,31 @@ private theorem exists_two_lt_and_lt_and_memLp_div_two {X : Type*} [MeasurableSp
   · rw [mul_div_cancel_left₀ _ two_ne_zero, ENNReal.coe_toNNReal hqt]
     exact hf
 
-/-- **The global `C^{1,β}` estimate with a zero-order term** (Gilbarg–Trudinger, Theorem 8.33).
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary: for every frontier point `x` there
-are rigid coordinates `e` with `e x = 0` and a `C¹` function `γ` with `γ 0 = 0` and `α`-Hölder
-derivative such that, inside a normal cylinder, `Ω` is the region above the graph of `γ`. Let
-`0 < β < 1` with `β ≤ α`, let `2 ≤ q` with `β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`, and let
-`λ, Λ, M, Γ` be given. Then there is a constant `C`, depending only on these data, with the
-following property.
+/-- *The global $`C^{1,\beta}` estimate with a zero-order term* (Gilbarg–Trudinger, Theorem 8.33).
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: for
+every frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` and a $`C^1` function
+$`\gamma` with $`\gamma 0 = 0` and {lean}`α`-Hölder derivative such that, inside a normal cylinder,
+{lean}`Ω` is the region above the graph of $`\gamma`. Let $`0 < \beta < 1` with $`\beta \le \alpha`,
+let $`2 \le q` with $`\beta \le 1 - (n + 1) / q`, where $`(n + 1) / \infty = 0`, and let
+$`\lambda, \Lambda, M, \Gamma` be given. Then there is a constant $`C`, depending only on these
+data, with the following property.
 
-Let `u, g ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and let `u` solve `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f - div G` weakly
-in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ + ∫_Ω c u φ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`.
-Suppose that on `closure Ω` the coefficient `a` is uniformly elliptic with constants `λ, Λ` and
-`α`-Hölder with constant `K_a ≤ M`, `G` is `α`-Hölder with constant `K_G`, and `∇g` agrees almost
-everywhere on `Ω` with a field `Dg` that is `α`-Hölder with constant `K_g` and bounded by `M_g`;
-let `c` be measurable with `|c| ≤ Γ` on `Ω`, let `f ∈ L^q(Ω)`, and let `u` be essentially bounded.
-Then `∇u` agrees almost everywhere on `Ω` with a function `h` that is `β`-Hölder on `closure Ω`,
-with Hölder constant and supremum at most
-`C (K_G + ‖f‖_{L^q(Ω)} + ‖u - g‖_{H¹(Ω)} + K_g + M_g + ‖u‖_{L^∞(Ω)})`.
+Let $`u, g \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and let $`u` solve
+$`-\partial_i(a^{ij} \partial_j u) + c u = f - \operatorname{div} G` weakly in {lean}`Ω`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle + \int_{\Omega} c u \varphi = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Suppose that on $`\operatorname{closure}(\Omega)` the
+coefficient $`a` is uniformly elliptic with constants $`\lambda, \Lambda` and {lean}`α`-Hölder with
+constant $`K_a \le M`, $`G` is {lean}`α`-Hölder with constant $`K_G`, and $`\nabla g` agrees almost
+everywhere on {lean}`Ω` with a field $`Dg` that is {lean}`α`-Hölder with constant $`K_g` and bounded
+by $`M_g`; let $`c` be measurable with $`|c| \le \Gamma` on {lean}`Ω`, let $`f \in L^q(\Omega)`, and
+let $`u` be essentially bounded. Then $`\nabla u` agrees almost everywhere on {lean}`Ω` with a
+function $`h` that is {lean}`β`-Hölder on $`\operatorname{closure}(\Omega)`, with Hölder constant
+and supremum at most
+$`C (K_G + \|f\|_{L^q(\Omega)} + \|u - g\|_{H^1(\Omega)} + K_g + M_g + \|u\|_{L^{\infty}(\Omega)})`.
 
-No sign condition on `c` is needed. For `c = 0` the term `‖u‖_{L^∞(Ω)}` is superfluous, by
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`. -/
+No sign condition on $`c` is needed. For $`c = 0` the term $`\|u\|_{L^{\infty}(\Omega)}` is
+superfluous, by {name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`.
+-/
 theorem exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1)
     (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
@@ -272,28 +292,32 @@ theorem exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass {E
         exact mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg (mul_nonneg hΓ' hV) hU]) hC₀
   refine ⟨h, hae, hK.mono_const (Real.toNNReal_le_toNNReal key), fun y hy => (hM y hy).trans key⟩
 
-/-- **The Dirichlet problem with a nonnegative zero-order term on a `C^{1,α}` domain is uniquely
-solvable, with a gradient Hölder up to the boundary** (Gilbarg–Trudinger, Theorem 8.34). Let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,α}` boundary, given by rigid graph charts at its
-frontier points as in
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`, and let
-`0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, `q ≥ 2`.
+/-- *The Dirichlet problem with a nonnegative zero-order term on a $`C^{1,\alpha}` domain is
+uniquely solvable, with a gradient Hölder up to the boundary* (Gilbarg–Trudinger, Theorem 8.34). Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary, given by
+rigid graph charts at its frontier points as in
+{name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`, and let
+$`0 < \beta < 1` with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, $`q \ge 2`.
 
-Let `a` be uniformly elliptic and `α`-Hölder on `closure Ω`, let `c` be measurable with
-`0 ≤ c ≤ Γ` on `Ω`, let `G` be `α`-Hölder on `closure Ω`, and let `f ∈ L^q(Ω)`. Let `g ∈ H¹(Ω)` have
-a gradient that agrees almost everywhere on `Ω` with a function `Dg` that is `α`-Hölder and bounded
-on `closure Ω`; such a `g` is essentially bounded, since `Ω` is a bounded Lipschitz domain. Then
-there is exactly one `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and
+Let {lean}`a` be uniformly elliptic and {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)`, let
+{lean}`c` be measurable with $`0 \le c \le \Gamma` on {lean}`Ω`, let {lean}`G` be {lean}`α`-Hölder
+on $`\operatorname{closure}(\Omega)`, and let $`f \in L^q(\Omega)`. Let $`g \in H^1(\Omega)` have a
+gradient that agrees almost everywhere on {lean}`Ω` with a function {lean}`Dg` that is
+{lean}`α`-Hölder and bounded on $`\operatorname{closure}(\Omega)`; such a {lean}`g` is essentially
+bounded, since {lean}`Ω` is a bounded Lipschitz domain. Then there is exactly one
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
 
-`∫_Ω ⟨a ∇u, ∇v⟩ + ∫_Ω c u v = ∫_Ω ⟨G, ∇v⟩ + ∫_Ω f v` for every `v ∈ H¹₀(Ω)`,
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle + \int_{\Omega} c u v = \int_{\Omega} \langle G, \nabla v\rangle + \int_{\Omega} f v`
+for every $`v \in H^1_0(\Omega)`,
 
-the weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f - div G` in `Ω`, `u = g` on `∂Ω`. It is essentially
-bounded, and its gradient agrees almost everywhere on `Ω` with a function that is `β`-Hölder on
-`closure Ω`. Its Hölder constant and supremum are bounded by
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`.
+the weak solution of $`-\partial_i(a^{ij} \partial_j u) + c u = f - \operatorname{div} G` in
+{lean}`Ω`, $`u = g` on $`\partial\Omega`. It is essentially bounded, and its gradient agrees almost
+everywhere on {lean}`Ω` with a function that is {lean}`β`-Hölder on
+$`\operatorname{closure}(\Omega)`. Its Hölder constant and supremum are bounded by
+{name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule_of_mass`.
 
-Some sign condition on `c` is needed for uniqueness: `sin x` solves `-u'' - u = 0` on `(0, π)` with
-zero boundary values. -/
+Some sign condition on {lean}`c` is needed for uniqueness: $`\sin x` solves $`-u'' - u = 0` on
+$`(0, \pi)` with zero boundary values. -/
 theorem
 existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_holderOnWith_gradient_closure_of_mass
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β)

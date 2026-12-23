@@ -12,67 +12,77 @@ import Mathlib.Topology.Order.IsLUB
 import TauCeti.Analysis.InnerProductSpace.Laplacian.StrongMaximumPrinciple
 import TauCeti.Analysis.PDE.Harnack.Convergence
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perron's method: the Perron solution is harmonic
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space `E`, and let
-`g : E → ℝ` be boundary data, bounded above on `frontier Ω`. The **Perron family** of `g` consists
-of the functions `v`, continuous on `closure Ω` and subharmonic on `Ω`, with `v ≤ g` on
-`frontier Ω`. Its pointwise supremum is the **Perron solution**
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space $`E`, and
+let $`g : E \to \mathbb{R}` be boundary data, bounded above on $`\operatorname{frontier}(\Omega)`.
+The *Perron family* of $`g` consists of the functions $`v`, continuous on
+$`\operatorname{closure}(\Omega)` and subharmonic on $`\Omega`, with $`v \le g` on
+$`\operatorname{frontier}(\Omega)`. Its pointwise supremum is the *Perron solution*
 
-`u x = sup {v x | v in the Perron family}`.
+$`u(x) = \sup \{ v(x) \mid v \text{ in the Perron family} \}`.
 
-This file proves Perron's theorem: if the Perron family is nonempty (for instance, if `g` is
-bounded on `frontier Ω`), then `u` is harmonic in `Ω`, for any bounded open `Ω`, with no
-regularity of `frontier Ω` and no continuity of `g`. Whether `u` attains the boundary values `g`
-is a separate question, decided at each boundary point by the existence of a barrier.
+This file proves Perron's theorem: if the Perron family is nonempty (for instance, if $`g` is
+bounded on $`\operatorname{frontier}(\Omega)`), then $`u` is harmonic in $`\Omega`, for any bounded
+open $`\Omega`, with no regularity of $`\operatorname{frontier}(\Omega)` and no continuity of $`g`.
+Whether $`u` attains the boundary values $`g` is a separate question, decided at each boundary point
+by the existence of a barrier.
 
 ## The argument
 
-By the comparison principle every member of the Perron family is bounded by an upper bound `M`
-of `g` on `frontier Ω`. The family is closed under pointwise maxima, and under **harmonic
-lifting** in a ball `B` with `closure B ⊆ Ω`: replacing `v` inside `B` by the solution of the
-Dirichlet problem on `B` with boundary values `v` gives a member of the family that is harmonic in
-`B` and lies above `v`.
+By the comparison principle every member of the Perron family is bounded by an upper bound $`M` of
+$`g` on $`\operatorname{frontier}(\Omega)`. The family is closed under pointwise maxima, and under
+*harmonic lifting* in a ball $`B` with $`\operatorname{closure}(B) \subseteq \Omega`: replacing $`v`
+inside $`B` by the solution of the Dirichlet problem on $`B` with boundary values $`v` gives a
+member of the family that is harmonic in $`B` and lies above $`v`.
 
-Fix a ball `B` centred at `c`. Choose members `v n` of the family with `v n c → u c`, replace them
-by their running maxima, and lift each in `B`. The lifts increase, so by Harnack's convergence
-theorem they converge in `B` to a harmonic function `W ≤ u` with `W c = u c`. If `W z < u z` at
-some `z ∈ B`, a member `v` of the family with `W z < v z` can be added to the running maxima;
-the resulting harmonic limit `W' ≥ W` agrees with `W` at the centre, so by the strong maximum
-principle `W' = W` on `B`, contradicting `W' z ≥ v z > W z`. Hence `u = W` is harmonic in `B`.
+Fix a ball $`B` centred at $`c`. Choose members $`v(n)` of the family with $`v n c \to u c`, replace
+them by their running maxima, and lift each in $`B`. The lifts increase, so by Harnack's convergence
+theorem they converge in $`B` to a harmonic function $`W \le u` with $`W(c) = u(c)`. If
+$`W(z) < u(z)` at some $`z \in B`, a member $`v` of the family with $`W(z) < v(z)` can be added to
+the running maxima; the resulting harmonic limit $`W' \ge W` agrees with $`W` at the centre, so by
+the strong maximum principle $`W' = W` on $`B`, contradicting $`W' z \ge v z > W z`. Hence $`u = W`
+is harmonic in $`B`.
 
 ## Main declarations
 
-* `TauCeti.perronFamily`: the Perron family of subharmonic functions below the boundary data.
-* `TauCeti.perronFamily_nonempty`: the Perron family is nonempty when the boundary data is
+* {forward}`TauCeti.perronFamily`: the Perron family of subharmonic functions below the boundary
+  data.
+* {forward}`TauCeti.perronFamily_nonempty`: the Perron family is nonempty when the boundary data is
   bounded below.
-* `TauCeti.sup_mem_perronFamily`: the Perron family is closed under pointwise maxima.
-* `TauCeti.perronFamily_mono`, `TauCeti.sub_const_mem_perronFamily`: the Perron family grows with
-  the boundary data, and a member lowered by `δ` lies in the family of any data exceeding the
-  original data minus `δ`.
-* `TauCeti.perronSolution`: the Perron solution, the pointwise supremum of the Perron family.
-* `TauCeti.le_perronSolution`, `TauCeti.perronSolution_le`: the Perron solution lies above every
-  member of the Perron family and below every upper bound of the boundary data.
-* `TauCeti.perronSolution_le_of_forall_le`: the Perron solution at `x` is at most every common
-  upper bound of the values at `x` of the members of a nonempty Perron family.
-* `TauCeti.perronSolution_mono`, `TauCeti.perronSolution_le_perronSolution_add` and
-  `TauCeti.abs_perronSolution_sub_perronSolution_le`: the Perron solution is monotone in the
-  boundary data and depends on it `1`-Lipschitz continuously in the supremum norm.
-* `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_of_tendsto`: a harmonic function with
-  boundary limits `g` extends by these limits to a function continuous on `closure Ω`.
-* `TauCeti.eqOn_closure_perronSolution_of_continuousOn` and
-  `TauCeti.eqOn_perronSolution_of_tendsto`: for `E` nontrivial, a function harmonic in `Ω` that
-  attains the data as boundary limits is the Perron solution, in particular the Perron solution is
-  the only solution of the Dirichlet problem continuous on `closure Ω`.
-* `TauCeti.harmonicOnNhd_perronSolution`: **Perron's theorem**, the Perron solution of a
-  nonempty Perron family is harmonic in `Ω`.
+* {forward}`TauCeti.sup_mem_perronFamily`: the Perron family is closed under pointwise maxima.
+* {forward}`TauCeti.perronFamily_mono`, {forward}`TauCeti.sub_const_mem_perronFamily`: the Perron
+  family grows with the boundary data, and a member lowered by $`\delta` lies in the family of any
+  data exceeding the original data minus $`\delta`.
+* {forward}`TauCeti.perronSolution`: the Perron solution, the pointwise supremum of the Perron
+  family.
+* {forward}`TauCeti.le_perronSolution`, {forward}`TauCeti.perronSolution_le`: the Perron solution
+  lies above every member of the Perron family and below every upper bound of the boundary data.
+* {forward}`TauCeti.perronSolution_le_of_forall_le`: the Perron solution at $`x` is at most every
+  common upper bound of the values at $`x` of the members of a nonempty Perron family.
+* {forward}`TauCeti.perronSolution_mono`, {forward}`TauCeti.perronSolution_le_perronSolution_add`
+  and {forward}`TauCeti.abs_perronSolution_sub_perronSolution_le`: the Perron solution is monotone
+  in the boundary data and depends on it $`1`-Lipschitz continuously in the supremum norm.
+* {forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_of_tendsto`: a harmonic function
+  with boundary limits $`g` extends by these limits to a function continuous on
+  $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.eqOn_closure_perronSolution_of_continuousOn` and
+  {forward}`TauCeti.eqOn_perronSolution_of_tendsto`: for $`E` nontrivial, a function harmonic in
+  $`\Omega` that attains the data as boundary limits is the Perron solution, in particular the
+  Perron solution is the only solution of the Dirichlet problem continuous on
+  $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.harmonicOnNhd_perronSolution`: *Perron's theorem*, the Perron solution of a
+  nonempty Perron family is harmonic in $`\Omega`.
 
 ## References
 
-* O. Perron, *Eine neue Behandlung der ersten Randwertaufgabe für Δu = 0*, Math. Z. 18 (1923).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* O. Perron, _Eine neue Behandlung der ersten Randwertaufgabe für Δu = 0_, Math. Z. 18 (1923).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8, Theorem 2.12.
 -/
 
@@ -90,8 +100,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-! ### Harmonic lifting in a ball -/
 
 open Classical in
-/-- The harmonic lifting of `v` in `ball c r`: inside the ball, the solution of the Dirichlet
-problem with boundary values `v` on `sphere c r`; outside the ball, `v` itself. -/
+/-- The harmonic lifting of {lean}`v` in {lean}`ball c r`: inside the ball, the solution of the
+Dirichlet problem with boundary values {lean}`v` on {lean}`sphere c r`; outside the ball, {lean}`v`
+itself. -/
 private def ballLift (c : E) (r : ℝ) (v : E → ℝ) : E → ℝ :=
   if hv : ContinuousOn v (sphere c r) then
     (ball c r).piecewise (exists_harmonicOnNhd_ball_continuousOn_closedBall_eqOn_sphere hv).choose
@@ -126,8 +137,8 @@ private lemma ballLift_eqOn_compl : EqOn (ballLift c r v) v (ball c r)ᶜ := by
   · intro x _
     rw [ballLift, dite_eq_right hv]
 
-/-- The harmonic lifting of a function continuous on a set `s ⊇ closedBall c r` is continuous on
-`s`. -/
+/-- The harmonic lifting of a function continuous on a set {lean}`s ⊇ closedBall c r` is continuous
+on {lean}`s`. -/
 private lemma continuousOn_ballLift {s : Set E} (hr : 0 < r) (hv : ContinuousOn v s)
     (hs : closedBall c r ⊆ s) : ContinuousOn (ballLift c r v) s := by
   classical
@@ -141,8 +152,9 @@ private lemma continuousOn_ballLift {s : Set E} (hr : 0 < r) (hv : ContinuousOn 
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The **Perron family** of the boundary data `g` on `Ω`: the functions that are subharmonic on
-`Ω`, continuous on `closure Ω`, and at most `g` on `frontier Ω`. -/
+/-- The *Perron family* of the boundary data {lean}`g` on {lean}`Ω`: the functions that are
+subharmonic on {lean}`Ω`, continuous on {lean}`closure Ω`, and at most {lean}`g` on
+{lean}`frontier Ω`. -/
 def perronFamily (Ω : Set E) (g : E → ℝ) : Set (E → ℝ) :=
   {v | SubharmonicOn v Ω ∧ ContinuousOn v (closure Ω) ∧ ∀ x ∈ frontier Ω, v x ≤ g x}
 
@@ -151,21 +163,22 @@ theorem mem_perronFamily : v ∈ perronFamily Ω g ↔
     SubharmonicOn v Ω ∧ ContinuousOn v (closure Ω) ∧ ∀ x ∈ frontier Ω, v x ≤ g x :=
   Iff.rfl
 
-/-- If the boundary data is bounded below on `frontier Ω`, the Perron family is nonempty: it
-contains the constant function at any lower bound of `g` on `frontier Ω`. -/
+/-- If the boundary data is bounded below on {lean}`frontier Ω`, the Perron family is nonempty: it
+contains the constant function at any lower bound of {lean}`g` on {lean}`frontier Ω`. -/
 theorem perronFamily_nonempty (hg : BddBelow (g '' frontier Ω)) :
     (perronFamily Ω g).Nonempty := by
   obtain ⟨m, hm⟩ := hg
   exact ⟨fun _ ↦ m, (harmonicOnNhd_const m).subharmonicOn, continuousOn_const,
     fun x hx ↦ hm (mem_image_of_mem g hx)⟩
 
-/-- The **Perron solution** of the Dirichlet problem on `Ω` with boundary data `g`: the pointwise
-supremum of the Perron family `TauCeti.perronFamily Ω g`. It is harmonic in `Ω` when `Ω` is
-bounded and open, `g` is bounded above on `frontier Ω` and the Perron family is nonempty
-(`TauCeti.harmonicOnNhd_perronSolution`); the family is nonempty when `g` is also bounded below
-on `frontier Ω` (`TauCeti.perronFamily_nonempty`).
+/-- The *Perron solution* of the Dirichlet problem on {lean}`Ω` with boundary data {lean}`g`: the
+pointwise supremum of the Perron family {lean}`TauCeti.perronFamily Ω g`. It is harmonic in
+{lean}`Ω` when {lean}`Ω` is bounded and open, {lean}`g` is bounded above on {lean}`frontier Ω` and
+the Perron family is nonempty ({forward}`TauCeti.harmonicOnNhd_perronSolution`); the family is
+nonempty when {lean}`g` is also bounded below on {lean}`frontier Ω`
+({name}`TauCeti.perronFamily_nonempty`).
 
-If the family is empty, the supremum is the junk value `sSup ∅ = 0`; no result here is stated
+If the family is empty, the supremum is the junk value {lean}`sSup ∅ = 0`; no result here is stated
 for that case. -/
 def perronSolution (Ω : Set E) (g : E → ℝ) (x : E) : ℝ :=
   sSup ((fun v ↦ v x) '' perronFamily Ω g)
@@ -179,22 +192,22 @@ theorem sup_mem_perronFamily (hΩ : IsOpen Ω) (hv : v ∈ perronFamily Ω g)
     (hw : w ∈ perronFamily Ω g) : v ⊔ w ∈ perronFamily Ω g :=
   ⟨hv.1.sup hw.1 hΩ, hv.2.1.sup hw.2.1, fun x hx ↦ sup_le (hv.2.2 x hx) (hw.2.2 x hx)⟩
 
-/-- The Perron family is monotone in the boundary data: raising the data on `frontier Ω` enlarges
-the family. -/
+/-- The Perron family is monotone in the boundary data: raising the data on {lean}`frontier Ω`
+enlarges the family. -/
 theorem perronFamily_mono {g' : E → ℝ} (h : ∀ x ∈ frontier Ω, g x ≤ g' x) :
     perronFamily Ω g ⊆ perronFamily Ω g' :=
   fun _ hv ↦ ⟨hv.1, hv.2.1, fun x hx ↦ (hv.2.2 x hx).trans (h x hx)⟩
 
-/-- Lowering a member of the Perron family of `g` by `δ` gives a member of the Perron family of
-any `g'` with `g ≤ g' + δ` on `frontier Ω`. -/
+/-- Lowering a member of the Perron family of {lean}`g` by {lean}`δ` gives a member of the Perron
+family of any {lean}`g'` with $`g \le g' + \delta` on {lean}`frontier Ω`. -/
 theorem sub_const_mem_perronFamily (hΩ : IsOpen Ω) {g' : E → ℝ} {δ : ℝ}
     (hv : v ∈ perronFamily Ω g) (h : ∀ x ∈ frontier Ω, g x ≤ g' x + δ) :
     (v - fun _ ↦ δ) ∈ perronFamily Ω g' :=
   ⟨hv.1.sub_harmonicOnNhd (harmonicOnNhd_const δ) hΩ, hv.2.1.sub continuousOn_const,
     fun x hx ↦ by simpa using (hv.2.2 x hx).trans (h x hx)⟩
 
-/-- If the Perron family is nonempty, the Perron solution at `x` is at most any common upper bound
-of the values at `x` of the members of the family. -/
+/-- If the Perron family is nonempty, the Perron solution at {lean}`x` is at most any common upper
+bound of the values at {lean}`x` of the members of the family. -/
 theorem perronSolution_le_of_forall_le (hne : (perronFamily Ω g).Nonempty)
     (h : ∀ v ∈ perronFamily Ω g, v x ≤ M) : perronSolution Ω g x ≤ M :=
   csSup_le (hne.image _) (forall_mem_image.2 h)
@@ -203,15 +216,15 @@ section Nontrivial
 
 variable [Nontrivial E]
 
-/-- Every member of the Perron family is bounded on `closure Ω` by an upper bound `M` of the
-boundary data. -/
+/-- Every member of the Perron family is bounded on {lean}`closure Ω` by an upper bound {lean}`M` of
+the boundary data. -/
 private lemma le_of_mem_perronFamily (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hM : ∀ x ∈ frontier Ω, g x ≤ M) (hv : v ∈ perronFamily Ω g) (hx : x ∈ closure Ω) :
     v x ≤ M :=
   hv.1.le_of_le_frontier hΩ hb hv.2.1 (harmonicOnNhd_const M) continuousOn_const
     (fun y hy ↦ (hv.2.2 y hy).trans (hM y hy)) x hx
 
-/-- The Perron solution lies above every member of the Perron family on `closure Ω`. -/
+/-- The Perron solution lies above every member of the Perron family on {lean}`closure Ω`. -/
 theorem le_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hg : BddAbove (g '' frontier Ω)) (hv : v ∈ perronFamily Ω g) (hx : x ∈ closure Ω) :
     v x ≤ perronSolution Ω g x := by
@@ -220,16 +233,17 @@ theorem le_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     le_of_mem_perronFamily hΩ hb (fun y hy ↦ hM (mem_image_of_mem g hy)) hw hx⟩
     (mem_image_of_mem _ hv)
 
-/-- If the Perron family is nonempty, the Perron solution is bounded on `closure Ω` by every
+/-- If the Perron family is nonempty, the Perron solution is bounded on {lean}`closure Ω` by every
 upper bound of the boundary data. -/
 theorem perronSolution_le (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hne : (perronFamily Ω g).Nonempty) (hM : ∀ x ∈ frontier Ω, g x ≤ M) (hx : x ∈ closure Ω) :
     perronSolution Ω g x ≤ M :=
   perronSolution_le_of_forall_le hne fun _ hv ↦ le_of_mem_perronFamily hΩ hb hM hv hx
 
-/-- **Comparison of Perron solutions.** If `g ≤ g' + δ` on `frontier Ω`, the Perron family of
-`g` is nonempty and `g'` is bounded above on `frontier Ω`, then the Perron solution of `g` is at
-most the Perron solution of `g'` plus `δ` on `closure Ω`. -/
+/-- *Comparison of Perron solutions.* If $`g \le g' + \delta` on {lean}`frontier Ω`, the Perron
+family of {lean}`g` is nonempty and {lean}`g'` is bounded above on {lean}`frontier Ω`, then the
+Perron solution of {lean}`g` is at most the Perron solution of {lean}`g'` plus {lean}`δ` on
+{lean}`closure Ω`. -/
 theorem perronSolution_le_perronSolution_add (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     {g' : E → ℝ} {δ : ℝ} (hne : (perronFamily Ω g).Nonempty) (hg' : BddAbove (g' '' frontier Ω))
     (h : ∀ x ∈ frontier Ω, g x ≤ g' x + δ) (hx : x ∈ closure Ω) :
@@ -237,9 +251,9 @@ theorem perronSolution_le_perronSolution_add (hΩ : IsOpen Ω) (hb : Bornology.I
   perronSolution_le_of_forall_le hne fun _ hv ↦ by
     simpa using le_perronSolution hΩ hb hg' (sub_const_mem_perronFamily hΩ hv h) hx
 
-/-- **Perron's solution is monotone in the boundary data.** If `g ≤ g'` on `frontier Ω`, the
-Perron family of `g` is nonempty and `g'` is bounded above on `frontier Ω`, then the Perron
-solution of `g` lies below that of `g'` on `closure Ω`. -/
+/-- *Perron's solution is monotone in the boundary data.* If $`g \le g'` on {lean}`frontier Ω`, the
+Perron family of {lean}`g` is nonempty and {lean}`g'` is bounded above on {lean}`frontier Ω`, then
+the Perron solution of {lean}`g` lies below that of {lean}`g'` on {lean}`closure Ω`. -/
 theorem perronSolution_mono (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) {g' : E → ℝ}
     (hne : (perronFamily Ω g).Nonempty) (hg' : BddAbove (g' '' frontier Ω))
     (h : ∀ x ∈ frontier Ω, g x ≤ g' x) (hx : x ∈ closure Ω) :
@@ -247,9 +261,10 @@ theorem perronSolution_mono (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) {g' 
   simpa using perronSolution_le_perronSolution_add hΩ hb (δ := 0) hne hg'
     (fun y hy ↦ by simpa using h y hy) hx
 
-/-- **Perron's solution depends Lipschitz continuously on the boundary data**, in the supremum
-norm: if `|g - g'| ≤ δ` on `frontier Ω`, the Perron family of `g` is nonempty and `g` is bounded
-above on `frontier Ω`, then the two Perron solutions differ by at most `δ` on `closure Ω`. -/
+/-- *Perron's solution depends Lipschitz continuously on the boundary data*, in the supremum norm:
+if $`|g - g'| \le \delta` on {lean}`frontier Ω`, the Perron family of {lean}`g` is nonempty and
+{lean}`g` is bounded above on {lean}`frontier Ω`, then the two Perron solutions differ by at most
+{lean}`δ` on {lean}`closure Ω`. -/
 theorem abs_perronSolution_sub_perronSolution_le (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     {g' : E → ℝ} {δ : ℝ} (hne : (perronFamily Ω g).Nonempty) (hg : BddAbove (g '' frontier Ω))
     (h : ∀ x ∈ frontier Ω, |g x - g' x| ≤ δ) (hx : x ∈ closure Ω) :
@@ -265,10 +280,10 @@ theorem abs_perronSolution_sub_perronSolution_le (hΩ : IsOpen Ω) (hb : Bornolo
   have h₂ := perronSolution_le_perronSolution_add hΩ hb hne' hg hge hx
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-/-- **Uniqueness for the Dirichlet problem.** A function harmonic in the bounded open set `Ω`,
-continuous on `closure Ω` and equal to `g` on `frontier Ω` is the Perron solution of `g` on
-`closure Ω`: it is a member of the Perron family, and lies above every other member by the
-comparison principle. -/
+/-- *Uniqueness for the Dirichlet problem.* A function harmonic in the bounded open set {lean}`Ω`,
+continuous on {lean}`closure Ω` and equal to {lean}`g` on {lean}`frontier Ω` is the Perron solution
+of {lean}`g` on {lean}`closure Ω`: it is a member of the Perron family, and lies above every other
+member by the comparison principle. -/
 theorem eqOn_closure_perronSolution_of_continuousOn (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     {u : E → ℝ} (hu : HarmonicOnNhd u Ω) (huc : ContinuousOn u (closure Ω))
     (hug : EqOn u g (frontier Ω)) : EqOn u (perronSolution Ω g) (closure Ω) := by
@@ -284,10 +299,11 @@ theorem eqOn_closure_perronSolution_of_continuousOn (hΩ : IsOpen Ω) (hb : Born
     (fun y hy ↦ (hv.2.2 y hy).trans (hug hy).ge) x hx
 
 omit [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in
-/-- **Extension by boundary limits.** If `u` is harmonic in the open set `Ω` and `u x → g ξ` as
-`x → ξ` within `Ω`, for every `ξ ∈ frontier Ω`, then extending `u` to `frontier Ω` by these limits
-gives a function harmonic in `Ω`, continuous on `closure Ω`, equal to `u` on `Ω` and to `g` on
-`frontier Ω`. -/
+/-- *Extension by boundary limits.* If {lean}`u` is harmonic in the open set {lean}`Ω` and
+$`u x \to g \xi` as $`x \to \xi` within {lean}`Ω`, for every
+$`\xi \in \operatorname{frontier}(\Omega)`, then extending {lean}`u` to {lean}`frontier Ω` by these
+limits gives a function harmonic in {lean}`Ω`, continuous on {lean}`closure Ω`, equal to {lean}`u`
+on {lean}`Ω` and to {lean}`g` on {lean}`frontier Ω`. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_of_tendsto (hΩ : IsOpen Ω) {u : E → ℝ}
     (hu : HarmonicOnNhd u Ω) (hlim : ∀ ξ ∈ frontier Ω, Tendsto u (𝓝[Ω] ξ) (𝓝 (g ξ))) :
     ∃ ū, HarmonicOnNhd ū Ω ∧ ContinuousOn ū (closure Ω) ∧ EqOn ū u Ω ∧
@@ -301,10 +317,11 @@ theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_of_tendsto (hΩ : IsOpen 
   · exact ⟨u x, (hu x hxΩ).1.continuousAt.continuousWithinAt⟩
   · exact ⟨g x, hlim x (hΩ.frontier_eq ▸ ⟨hx, hxΩ⟩)⟩
 
-/-- **Uniqueness for the Dirichlet problem with boundary limits.** Let `Ω` be a bounded open set,
-and let `u` be harmonic in `Ω` with `u x → g ξ` as `x → ξ` within `Ω`, for every
-`ξ ∈ frontier Ω`. Then `u` is the Perron solution of `g` on `Ω`. Neither the continuity of `g` on
-`frontier Ω` nor the boundedness of `u` is assumed: both follow from the boundary limits. -/
+/-- *Uniqueness for the Dirichlet problem with boundary limits.* Let {lean}`Ω` be a bounded open
+set, and let {lean}`u` be harmonic in {lean}`Ω` with $`u x \to g \xi` as $`x \to \xi` within
+{lean}`Ω`, for every $`\xi \in \operatorname{frontier}(\Omega)`. Then {lean}`u` is the Perron
+solution of {lean}`g` on {lean}`Ω`. Neither the continuity of {lean}`g` on {lean}`frontier Ω` nor
+the boundedness of {lean}`u` is assumed: both follow from the boundary limits. -/
 theorem eqOn_perronSolution_of_tendsto (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) {u : E → ℝ}
     (hu : HarmonicOnNhd u Ω) (hlim : ∀ ξ ∈ frontier Ω, Tendsto u (𝓝[Ω] ξ) (𝓝 (g ξ))) :
     EqOn u (perronSolution Ω g) Ω := by
@@ -369,8 +386,8 @@ section Perron
 variable [Nontrivial E]
 
 /-- Lifting a monotone sequence of members of the Perron family in a ball whose closure lies in
-`Ω` gives a monotone sequence of harmonic functions in the ball, bounded above; its supremum is
-harmonic in the ball. -/
+{lean}`Ω` gives a monotone sequence of harmonic functions in the ball, bounded above; its supremum
+is harmonic in the ball. -/
 private lemma harmonicOnNhd_iSup_ballLift (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hM : ∀ x ∈ frontier Ω, g x ≤ M) (hr : 0 < r) (hrΩ : closedBall c r ⊆ Ω)
     {w : ℕ → E → ℝ} (hw : ∀ n, w n ∈ perronFamily Ω g) (hmono : Monotone w) :
@@ -387,7 +404,7 @@ private lemma harmonicOnNhd_iSup_ballLift (hΩ : IsOpen Ω) (hb : Bornology.IsBo
     (fun x _ m n hmn ↦ ballLift_mono (hsph m) (hsph n) (hmono hmn) x) (mem_ball_self hr)
     (hbdd c (mem_ball_self hr)), hbdd⟩
 
-/-- On a ball whose closure lies in `Ω`, there is a monotone sequence of members of the Perron
+/-- On a ball whose closure lies in {lean}`Ω`, there is a monotone sequence of members of the Perron
 family whose lifts to the ball have supremum at the centre at least the Perron solution there. -/
 private lemma exists_monotone_perronFamily_le_iSup_ballLift (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hg : BddAbove (g '' frontier Ω))
@@ -416,7 +433,8 @@ private lemma exists_monotone_perronFamily_le_iSup_ballLift (hΩ : IsOpen Ω)
   exact (le_partialSups v n c).trans
     ((le_ballLift hrΩ (hw n) c).trans (le_ciSup (hWbdd c hc) n))
 
-/-- On a ball whose closure lies in `Ω`, the Perron solution agrees with a harmonic function. -/
+/-- On a ball whose closure lies in {lean}`Ω`, the Perron solution agrees with a harmonic function.
+-/
 private lemma exists_harmonicOnNhd_eqOn_perronSolution (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hg : BddAbove (g '' frontier Ω))
     (hne : (perronFamily Ω g).Nonempty) (hr : 0 < r) (hrΩ : closedBall c r ⊆ Ω) :
@@ -468,12 +486,12 @@ private lemma exists_harmonicOnNhd_eqOn_perronSolution (hΩ : IsOpen Ω)
 
 end Perron
 
-/-- **Perron's theorem.** Let `Ω` be a bounded open set, let `g` be bounded above on
-`frontier Ω`, and suppose the Perron family of `g` is nonempty. Then the Perron solution
-`TauCeti.perronSolution Ω g` is harmonic in `Ω`.
+/-- *Perron's theorem.* Let {lean}`Ω` be a bounded open set, let {lean}`g` be bounded above on
+{lean}`frontier Ω`, and suppose the Perron family of {lean}`g` is nonempty. Then the Perron solution
+{lean}`TauCeti.perronSolution Ω g` is harmonic in {lean}`Ω`.
 
 In Perron's setting of bounded boundary data the family is nonempty by
-`TauCeti.perronFamily_nonempty`. -/
+{name}`TauCeti.perronFamily_nonempty`. -/
 theorem harmonicOnNhd_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hg : BddAbove (g '' frontier Ω)) (hne : (perronFamily Ω g).Nonempty) :
     HarmonicOnNhd (perronSolution Ω g) Ω := by

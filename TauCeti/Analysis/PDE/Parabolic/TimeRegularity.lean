@@ -12,80 +12,94 @@ import TauCeti.Analysis.InnerProductSpace.Renorming
 import TauCeti.Analysis.PDE.Parabolic.Existence
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time regularity of weak solutions of parabolic equations
 
-Let `V ↪ H ↪ V*` be a Gelfand triple, given by an injective `ι : V →L[ℝ] H` from a real Banach
-space to a real Hilbert space (`ContinuousLinearMap.gelfandDual`), and let `A : V →L[ℝ] V*` be a
-bounded, **time-independent and symmetric** operator satisfying **Gårding's inequality**:
-`A v w = A w v` and `α ‖v‖² - β ‖ι v‖² ≤ A v v` with `α > 0`. A weak solution of
+Let $`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by an injective
+$`\iota : V \to H` (a continuous $`\mathbb{R}`-linear map) from a real Banach space to a real
+Hilbert space ({name}`ContinuousLinearMap.gelfandDual`), and let $`A` (a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V^*`) be a bounded, *time-independent and symmetric*
+operator satisfying *Gårding's inequality*: $`A(v, w) = A(w, v)` and
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(v, v)` with
+$`\alpha > 0`. A weak solution of
 
-`u' + A u = f`, `u(a) = u₀`,
+$`u' + A u = f`, $`u(a) = u_0`,
 
-with `f ∈ L²(a, b; V*)` and `u₀ ∈ H` only has `u' ∈ L²(a, b; V*)`. This file proves that the
-solution gains regularity when the data do: if `f = ι* g` with `g ∈ L²(a, b; H)` and `u₀ = ι v₀`
-with `v₀ ∈ V`, then
+with $`f \in L^2(a, b; V^*)` and $`u_0 \in H` only has $`u' \in L^2(a, b; V^*)`. This file proves
+that the solution gains regularity when the data do: if $`f = \iota^* g` with $`g \in L^2(a, b; H)`
+and $`u_0 = \iota v_0` with $`v_0 \in V`, then
 
-* `ι ∘ u` has a weak time derivative `d ∈ L²(a, b; H)`, with `u' = ι* d`;
-* `u` has a representative `v` continuous on `[a, b]` with values in `V`, with `v a = v₀`;
-* the **second energy identity** `A v(t) v(t) - A v(s) v(s) = 2 ∫ₛᵗ ⟪g - d, d⟫` holds for all
-  `s, t ∈ [a, b]`, where `g - d` is the element of `H` representing `A u`, and with it the bound
-  `A v(t) v(t) + ∫ₐᵗ ‖d‖² ≤ A v₀ v₀ + ∫ₐᵗ ‖g‖²`
+* $`\iota \circ u` has a weak time derivative $`d \in L^2(a, b; H)`, with $`u' = \iota^* d`;
+* $`u` has a representative $`v` continuous on $`[a, b]` with values in $`V`, with $`v a = v_0`;
+* the *second energy identity*
+  $`A(v(t), v(t)) - A(v(s), v(s)) = 2 \int_s^t \langle g - d, d \rangle` holds for all
+  $`s, t \in [a, b]`, where $`g - d` is the element of $`H` representing $`A u`, and with it the
+  bound $`A(v(t), v(t)) + \int_a^t \|d\|^2 \le A(v_0, v_0) + \int_a^t \|g\|^2`
 
-(`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`).
-For a parabolic equation `∂ₜu - div(a ∇u) + … = f` this says `∂ₜu ∈ L²(0, T; L²(Ω))` and
-`u ∈ C([0, T]; H¹₀(Ω))` when `f ∈ L²(0, T; L²(Ω))` and `u(0) ∈ H¹₀(Ω)`. Lower-order terms `M u`
-with `M : V →L[ℝ] H` are absorbed into `g`, since `M ∘ u ∈ L²(a, b; H)`. For the Stokes operator,
-`A` is the gradient form `∫ ⟪∇u, ∇v⟫` on solenoidal fields, which satisfies Gårding's inequality
-but is not coercive.
-The energy identity is exact, not only an estimate, so it can be added up over the pieces of a
-partition of `[a, b]` on which the operator is frozen, as for coefficients depending on time.
+({forward}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`). For
+a parabolic equation $`\partial_t u - \operatorname{div}(a \nabla u) + \dots = f` this says
+$`\partial_t u \in L^2(0, T; L^2(\Omega))` and $`u \in C([0, T]; H^1_0(\Omega))` when
+$`f \in L^2(0, T; L^2(\Omega))` and $`u(0) \in H^1_0(\Omega)`. Lower-order terms $`M u` with $`M` a
+continuous $`\mathbb{R}`-linear map from $`V` to $`H` are absorbed into $`g`, since
+$`M \circ u \in L^2(a, b; H)`. For the Stokes operator, $`A` is the gradient form
+$`\int \langle \nabla u, \nabla v \rangle` on solenoidal fields, which satisfies Gårding's
+inequality but is not coercive. The energy identity is exact, not only an estimate, so it can be
+added up over the pieces of a partition of $`[a, b]` on which the operator is frozen, as for
+coefficients depending on time.
 
 ## The argument
 
-Formally the estimate comes from testing the equation with `u'`: since `A` is symmetric and
-constant, `A u u' = ½ (A u u)'`, so `‖u'‖² + ½ (A u u)' = ⟪g, u'⟫`. Instead of justifying this
-for a weak solution, the solution is constructed a second time in a **shifted Gelfand triple**, in
-which `H` plays the role of `V` and `V`, with the inner product `A v w`, that of `H`.
+Formally the estimate comes from testing the equation with $`u'`: since $`A` is symmetric and
+constant, $`A(u, u') = \tfrac{1}{2} (A(u, u))'`, so
+$`\|u'\|^2 + \tfrac{1}{2} (A(u, u))' = \langle g, u' \rangle`. Instead of justifying this for a weak
+solution, the solution is constructed a second time in a *shifted Gelfand triple*, in which $`H`
+plays the role of $`V` and $`V`, with the inner product $`A(v, w)`, that of $`H`.
 
-Write `A v w = ⟪Q v, Q w⟫` for the automorphism `Q`, the square root of the Riesz operator of `A`
-(`ContinuousLinearMap.metricChangeEquiv`), and let `R : H →L[ℝ] V` be the solution operator of the
-stationary problem, `A (R h) = ι* h` (`IsCoercive.solutionOfFunctional`). The shifted embedding is
-`J = Q ∘ R : H → V`; it has dense range because `ι` is injective, and
-`⟪J x, J y⟫ = A (R x) (R y) = ⟪ι (R x), y⟫`. In the shifted triple the problem
+Write $`A(v, w) = \langle Q v, Q w \rangle` for the automorphism $`Q`, the square root of the Riesz
+operator of $`A` ({name}`ContinuousLinearMap.metricChangeEquiv`), and let $`R` (a continuous
+$`\mathbb{R}`-linear map from $`H` to $`V`) be the solution operator of the stationary problem,
+$`A(R h) = \iota^* h` ({name}`IsCoercive.solutionOfFunctional`). The shifted embedding is
+$`J = Q \circ R : H \to V`; it has dense range because $`\iota` is injective, and
+$`\langle J x, J y \rangle = A(R x, R y) = \langle \iota(R x), y \rangle`. In the shifted triple the
+problem
 
-`z' + z = g`, `z(a) = Q v₀`
+$`z' + z = g`, $`z(a) = Q v_0`
 
 is coercive, and the abstract existence theorem
-(`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`) produces `z ∈ L²(a, b; H)`. Read in `H`, its
-equation says that `ι (R z)` has weak derivative `g - z ∈ L²(a, b; H)`, and read in `V*` it says
-that `R z` is a weak solution of the original problem with the original initial value; by
-uniqueness (`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`) it is `u`. In the shifted triple
-the continuous pivot representative of `z` is that of `Q (R z) = Q u`, so `Q⁻¹` of it is a
-representative of `u` continuous into `V`, and the energy identity of the shifted triple
-(`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`) is the second energy identity
-above, with `‖Q u‖² = A u u` and `z = g - d`.
+({name}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`) produces $`z \in L^2(a, b; H)`. Read in
+$`H`, its equation says that $`\iota(R z)` has weak derivative $`g - z \in L^2(a, b; H)`, and read
+in $`V^*` it says that $`R z` is a weak solution of the original problem with the original initial
+value; by uniqueness ({name}`TauCeti.HasWeakLineDerivOn.ae_eq_of_gelfandDual`) it is $`u`. In the
+shifted triple the continuous pivot representative of $`z` is that of $`Q(R z) = Q u`, so $`Q^{-1}`
+of it is a representative of $`u` continuous into $`V`, and the energy identity of the shifted
+triple ({name}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`) is the second
+energy identity above, with $`\|Q u\|^2 = A(u, u)` and $`z = g - d`.
 
-This argument needs `V` to be a Hilbert space and `A` to be coercive. In general, the operator
-`A + β ι* ι` is coercive, and it makes `V` isomorphic to a Hilbert space, its energy space
-(`IsCoercive.coerciveHermitianForm`), where the argument applies to `u' + (A + β ι* ι) u =
-ι* (g + β ι u)`. The extra term `β ‖ι u‖²` in the second energy identity is removed again by the
-energy identity `‖ι u(t)‖² - ‖ι u(s)‖² = 2 ∫ₛᵗ ⟪d, ι u⟫` in `H`.
+This argument needs $`V` to be a Hilbert space and $`A` to be coercive. In general, the operator
+$`A + \beta \iota^* \iota` is coercive, and it makes $`V` isomorphic to a Hilbert space, its energy
+space ({name}`IsCoercive.coerciveHermitianForm`), where the argument applies to
+$`u' + (A + \beta \iota^* \iota) u = \iota^*(g + \beta \iota u)`. The extra term
+$`\beta \|\iota u\|^2` in the second energy identity is removed again by the energy identity
+$`\|\iota u(t)\|^2 - \|\iota u(s)\|^2 = 2 \int_s^t \langle d, \iota u \rangle` in $`H`.
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`: the weak
-  time derivative in `L²(a, b; H)`, the continuous representative in `V` and the second energy
-  identity.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm`: the
+  weak time derivative in $`L^2(a, b; H)`, the continuous representative in $`V` and the second
+  energy identity.
 
 The parabolic Dirichlet problem with time-independent symmetric principal coefficients is the
-instance `TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm`.
+instance
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.DirichletProblem")}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5, which proves the
-  bounds on `∂ₜu` and `sup_t ‖u(t)‖_{H¹₀}` for second-order parabolic equations by Galerkin
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5, which proves the bounds
+  on $`\partial_t u` and $`\sup_t \|u(t)\|_{H^1_0}` for second-order parabolic equations by Galerkin
   approximation.
 -/
 
@@ -101,7 +115,7 @@ namespace TauCeti
 variable {V H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {a b α β : ℝ}
 
-/-! ### The case of a Hilbert space `V` and a coercive operator -/
+/-! ### The case of a Hilbert space $`V` and a coercive operator -/
 
 section Hilbert
 
@@ -109,9 +123,10 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V}
 
 omit [CompleteSpace H] in
-/-- **The shifted embedding.** For an injective `ι` and a symmetric coercive `A`, there are an
-automorphism `Q` of `V` with `A v w = ⟪Q v, Q w⟫` and the solution operator `R : H →L[ℝ] V` of the
-stationary problem, `A (R x) = ι* x` (Lax–Milgram), such that `Q ∘ R` has dense range. -/
+/-- *The shifted embedding.* For an injective {lean}`ι` and a symmetric coercive {lean}`A`, there
+are an automorphism $`Q` of {lean}`V` with $`A(v, w) = \langle Q v, Q w \rangle` and the solution
+operator $`R` (a continuous $`\mathbb{R}`-linear map from $`H` to $`V`) of the stationary problem,
+$`A(R x) = \iota^* x` (Lax–Milgram), such that $`Q \circ R` has dense range. -/
 private theorem exists_shiftedEmbedding (hι : Function.Injective ι)
     (hsymm : ∀ v w, A v w = A w v) (hα : 0 < α) (hA : ∀ v, α * ‖v‖ ^ 2 ≤ A v v) :
     ∃ (Q : V ≃L[ℝ] V) (R : H →L[ℝ] V), (∀ v w, ⟪Q v, Q w⟫_ℝ = A v w) ∧
@@ -144,12 +159,14 @@ private theorem exists_shiftedEmbedding (hι : Function.Injective ι)
   exact Submodule.dense_iff_topologicalClosure_eq_top.2
     (Submodule.topologicalClosure_eq_top_iff.2 hperp)
 
-/-- **The shifted problem.** Let `J : H →L[ℝ] V` have dense range, with
-`⟪J x, J y⟫ = ⟪ι (R x), y⟫` for some `R : H →L[ℝ] V`. Then for `g ∈ L²(a, b; H)` and `y₀ ∈ V`
-the problem `z' + z = g`, `z(a) = y₀` in the Gelfand triple `H ↪ V ↪ H*` given by `J` has a
-solution `z ∈ L²(a, b; H)`. Read in `H`, its equation says that `ι ∘ R ∘ z` has weak derivative
-`g - z`; the continuous representative `w₁` of `J ∘ z` starts at `y₀` and satisfies the energy
-identity `‖w₁ t‖² - ‖w₁ s‖² = 2 ∫ₛᵗ ⟪g - z, z⟫`. -/
+/-- *The shifted problem.* Let {lean}`J : H →L[ℝ] V` have dense range, with
+{lean}`∀ x y, ⟪J x, J y⟫_ℝ = ⟪ι (R x), y⟫_ℝ` for some {lean}`R : H →L[ℝ] V`. Then for
+$`g \in L^2(a, b; H)` and $`y_0 \in V` the problem $`z' + z = g`, $`z(a) = y_0` in the Gelfand
+triple $`H \hookrightarrow V \hookrightarrow H^*` given by {lean}`J` has a solution
+$`z \in L^2(a, b; H)`. Read in {lean}`H`, its equation says that $`\iota \circ R \circ z` has weak
+derivative $`g - z`; the continuous representative $`w_1` of $`J \circ z` starts at {lean}`y₀` and
+satisfies the energy identity $`\|w_1(t)\|^2 - \|w_1(s)\|^2 = 2 \int_s^t \langle g - z, z \rangle`.
+-/
 private theorem exists_shiftedSolution [TopologicalSpace.SeparableSpace H] (hab : a ≤ b)
     {J R : H →L[ℝ] V} (hJd : DenseRange J) (hJ : ∀ x y, ⟪J x, J y⟫_ℝ = ⟪ι (R x), y⟫_ℝ)
     {g : ℝ → H} (hg : MemLp g 2 (volume.restrict (Ioo a b))) (y₀ : V) :
@@ -191,8 +208,8 @@ private theorem exists_shiftedSolution [TopologicalSpace.SeparableSpace H] (hab 
   -- stated for the conjugate-linear `H →L⋆[ℝ] H*`; over `ℝ` the two agree by definition.
   rfl
 
-/-- `TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for
-`a ≤ b`, where the shifted problem can be solved, without the energy bound. -/
+/-- {forward}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for
+$`a \le b`, where the shifted problem can be solved, without the energy bound. -/
 private theorem exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm_of_le
     [TopologicalSpace.SeparableSpace H] (hab : a ≤ b) (hι : Function.Injective ι)
     (hsymm : ∀ v w, A v w = A w v) (hα : 0 < α) (hA : ∀ v, α * ‖v‖ ^ 2 ≤ A v v)
@@ -253,9 +270,9 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V}
 
 omit [CompleteSpace V] in
-/-- `TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for
-`a ≤ b`, when `V` is isomorphic to a Hilbert space `W` in which `A` is coercive. The problem is
-carried to `W`, and the conclusions are carried back to `V`. -/
+/-- {forward}`TauCeti.HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm` for
+$`a \le b`, when {lean}`V` is isomorphic to a Hilbert space {lean}`W` in which {lean}`A` is
+coercive. The problem is carried to {lean}`W`, and the conclusions are carried back to {lean}`V`. -/
 private theorem exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm_of_continuousLinearEquiv
     [TopologicalSpace.SeparableSpace H] {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [CompleteSpace W] (e : W ≃L[ℝ] V) (hab : a ≤ b) (hι : Function.Injective ι)
@@ -301,9 +318,9 @@ private theorem exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm_of_contin
   · filter_upwards [huv] with t ht
     rw [← ht, hTS]
 
-/-- The time regularity theorem for `a ≤ b` and an operator `A` that only satisfies Gårding's
-inequality. The term `β ι* ι u` is moved into the forcing, and the energy identity of `ι u` in `H`
-removes it from the second energy identity again. -/
+/-- The time regularity theorem for $`a \le b` and an operator {lean}`A` that only satisfies
+Gårding's inequality. The term $`\beta \iota^* \iota u` is moved into the forcing, and the energy
+identity of $`\iota u` in {lean}`H` removes it from the second energy identity again. -/
 private theorem exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm_of_le_of_garding
     [TopologicalSpace.SeparableSpace H] (hab : a ≤ b) (hι : Function.Injective ι)
     (hsymm : ∀ v w, A v w = A w v) (hα : 0 < α) (hA : ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A v v)
@@ -364,19 +381,21 @@ private theorem exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm_of_le_of_
   simp only [Function.comp_apply, ContinuousLinearMap.gelfandDual_apply] at hen
   linear_combination hid' - β * hen
 
-/-- **Time regularity of weak solutions.** Let `ι : V →L[ℝ] H` be an injective map from a Banach
-space to a separable real Hilbert space, and let `A : V →L[ℝ] V*` be symmetric and satisfy
-**Gårding's inequality** `α ‖v‖² - β ‖ι v‖² ≤ A v v` with `α > 0`. Let `u ∈ L²(a, b; V)` be a weak
-solution of `u' + A u = ι* g` with `g ∈ L²(a, b; H)`, whose continuous `H`-valued representative
-`w` takes the value `w a = ι v₀` for some `v₀ ∈ V`. Then `ι ∘ u` has a weak time derivative
-`d ∈ L²(a, b; H)` on `(a, b)`, with `u' = ι* d` almost everywhere, and `u` has a representative `v`
-continuous on `[a, b]` with values in `V` and `v a = v₀`. It satisfies the **second energy
-identity**
+/-- *Time regularity of weak solutions.* Let {lean}`ι : V →L[ℝ] H` be an injective map from a Banach
+space to a separable real Hilbert space, and let {lean}`A : V →L[ℝ] StrongDual ℝ V` be symmetric and
+satisfy *Gårding's inequality* $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(v, v)` with
+$`\alpha > 0`. Let $`u \in L^2(a, b; V)` be a weak solution of $`u' + A u = \iota^* g` with
+$`g \in L^2(a, b; H)`, whose continuous {lean}`H`-valued representative {lean}`w` takes the value
+{lean}`w a = ι v₀` for some $`v_0 \in V`. Then $`\iota \circ u` has a weak time derivative
+$`d \in L^2(a, b; H)` on $`(a, b)`, with $`u' = \iota^* d` almost everywhere, and {lean}`u` has a
+representative $`v` continuous on $`[a, b]` with values in {lean}`V` and $`v a = v_0`. It satisfies
+the *second energy identity*
 
-`A v(t) v(t) - A v(s) v(s) = 2 ∫ₛᵗ ⟪g - d, d⟫` for all `s, t ∈ [a, b]`,
+$`A(v(t), v(t)) - A(v(s), v(s)) = 2 \int_s^t \langle g - d, d \rangle` for all $`s, t \in [a, b]`,
 
-the integrated form of `(A u u)' = 2 A u u'`, in which `g - d` represents `A u` in `H`, and the
-energy bound `A v(t) v(t) + ∫ₐᵗ ‖d‖² ≤ A v₀ v₀ + ∫ₐᵗ ‖g‖²` for every `t ∈ [a, b]`. -/
+the integrated form of $`(A(u, u))' = 2 A(u, u')`, in which $`g - d` represents $`A u` in {lean}`H`,
+and the energy bound $`A(v(t), v(t)) + \int_a^t \|d\|^2 \le A(v_0, v_0) + \int_a^t \|g\|^2` for
+every $`t \in [a, b]`. -/
 theorem HasWeakLineDerivOn.exists_memLp_hasWeakLineDerivOn_of_gelfandDual_of_symm
     [TopologicalSpace.SeparableSpace H] (hι : Function.Injective ι)
     (hsymm : ∀ v w, A v w = A w v) (hα : 0 < α) (hA : ∀ v, α * ‖v‖ ^ 2 - β * ‖ι v‖ ^ 2 ≤ A v v)

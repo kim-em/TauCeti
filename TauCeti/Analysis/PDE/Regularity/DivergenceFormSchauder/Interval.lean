@@ -12,76 +12,82 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence-form Schauder estimate on an interval
 
-On a bounded interval `(x₀, x₁)` of length `L = x₁ - x₀` consider the one-dimensional
+On a bounded interval $`(x_0, x_1)` of length $`L = x_1 - x_0` consider the one-dimensional
 divergence-form equation
 
-`-(a u')' = f + F'`
+$`-(a u')' = f + F'`
 
-with a coefficient `λ ≤ a ≤ Λ`, `λ > 0`, and a field `F` that are `α`-Hölder on `[x₀, x₁]`,
-with constants `K_a` and `K_F`, and a datum `f ∈ L^q(x₀, x₁)`, `1 ≤ q ≤ ∞`. A solution is
-`u ∈ W^{1,p}(x₀, x₁)` with `∫ a u' φ' = ∫ f φ - ∫ F φ'` for every test function `φ`. This file
-proves the `C^{1,β}` estimate up to the boundary for every `β ≤ min α (1 - 1 / q)`
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`): the continuous
-representative `ū` of `u` is `C¹` on `[x₀, x₁]`, and with `Q = |ū x₀| + |ū x₁| +
-L^{2-1/q} ‖f‖_q + L^{1+α} K_F`,
+with a coefficient $`\lambda \le a \le \Lambda`, $`\lambda > 0`, and a field $`F` that are
+$`\alpha`-Hölder on $`[x_0, x_1]`, with constants $`K_a` and $`K_F`, and a datum
+$`f \in L^q(x_0, x_1)`, $`1 \le q \le \infty`. A solution is $`u \in W^{1,p}(x_0, x_1)` with
+$`\int a u' \varphi' = \int f \varphi - \int F \varphi'` for every test function $`\varphi`. This
+file proves the $`C^{1,\beta}` estimate up to the boundary for every
+$`\beta \le \min \alpha (1 - 1 / q)`
+({forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`): the
+continuous representative {forward_lean}`ū` of $`u` is $`C^1` on $`[x_0, x_1]`, and with
+$`Q = |\bar u(x_0)| + |\bar u(x_1)| + L^{2-1/q} \|f\|_q + L^{1+\alpha} K_F`,
 
-`L^{1+β} [ū']_{β; [x₀, x₁]} + L sup_{[x₀, x₁]} |ū'| ≤ C Q`,
+$`L^{1+\beta} [\bar u']_{\beta; [x_0, x_1]} + L \sup_{[x_0, x_1]} |\bar u'| \le C Q`,
 
-with `C` depending only on `λ`, `Λ` and a bound `M` for `L^α K_a`, not on the interval, the
-exponents, the data or the solution. Every term scales like `u` under `u ↦ u(x₀ + L ·)`; the
-field `F` enters through its Hölder constant only, since `F` and `F - F x₀` define the same
-equation.
+with $`C` depending only on $`\lambda`, $`\Lambda` and a bound $`M` for $`L^{\alpha} K_a`, not on
+the interval, the exponents, the data or the solution. Every term scales like $`u` under
+$`u \mapsto u(x_0 + L \cdot)`; the field $`F` enters through its Hölder constant only, since $`F`
+and $`F - F x_0` define the same equation.
 
 This is the one-dimensional case of the divergence-form Schauder estimate, where the datum may lie
-in `L^q` for every `q > n = 1`, with the exponent `min α (1 - 1 / q)`. The estimates of
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` and the files beside it are proved
-in every dimension `d` for `q ≥ 2`. On balls of the Euclidean line,
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Line` derives the scaled interior estimate
-from the one here for every `q ≥ 1`, and gives its form with the `L²` norm of `u`. This file gives
-the version up to the boundary of a real interval, with the endpoint values `|ū x₀| + |ū x₁|` in
-place of a norm of `u`.
+in $`L^q` for every $`q > n = 1`, with the exponent $`\min \alpha (1 - 1 / q)`. The estimates of
+{module -checked}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` and the files
+beside it are proved in every dimension $`d` for $`q \ge 2`. On balls of the Euclidean line,
+{module -checked}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Line` derives the scaled
+interior estimate from the one here for every $`q \ge 1`, and gives its form with the $`L^2` norm of
+$`u`. This file gives the version up to the boundary of a real interval, with the endpoint values
+$`|\bar u(x_0)| + |\bar u(x_1)|` in place of a norm of $`u`.
 
 ## The argument
 
 The equation integrates once
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`): `ū` agrees on
-`[x₀, x₁]` with a `C¹` function `w` whose flux is `a w' = k - Φ - F` for a constant `k`, where
-`Φ t = ∫_{x₀}^t f`. The constant cancels in the increments of the flux, and Hölder's inequality
-bounds those of `Φ` (`TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm`):
+({name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`): {forward_lean}`ū`
+agrees on $`[x_0, x_1]` with a $`C^1` function $`w` whose flux is $`a w' = k - \Phi - F` for a
+constant $`k`, where $`\Phi t = \int_{x_0}^t f`. The constant cancels in the increments of the flux,
+and Hölder's inequality bounds those of $`\Phi`
+({name}`TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm`):
 
-`|a w'(t) - a w'(s)| ≤ ‖f‖_q |t - s|^{1-1/q} + K_F |t - s|^α`.
+$`|a w'(t) - a w'(s)| \le \|f\|_q |t - s|^{1-1/q} + K_F |t - s|^{\alpha}`.
 
-On an interval of length `L` both exponents can be lowered to `β` (`HolderOnWith.of_le_Icc`), so the
-flux is `β`-Hölder whatever the regularity of `a`
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv`). By the
-mean value theorem `w'(c) = (ū x₁ - ū x₀) / L` at some `c`, so the flux is bounded by
-`Λ (|ū x₀| + |ū x₁|) / L` plus its oscillation. Finally `w' = a⁻¹ (a w')` is the product of two
-bounded Hölder functions (`HolderOnWith.inv₀`, `HolderOnWith.smul_of_norm_le`), and
-`|w'| ≤ |a w'| / λ`.
+On an interval of length $`L` both exponents can be lowered to $`\beta`
+({name}`HolderOnWith.of_le_Icc`), so the flux is $`\beta`-Hölder whatever the regularity of $`a`
+({forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv`). By
+the mean value theorem $`w'(c) = (\bar u(x_1) - \bar u(x_0)) / L` at some $`c`, so the flux is
+bounded by $`\Lambda (|\bar u(x_0)| + |\bar u(x_1)|) / L` plus its oscillation. Finally
+$`w' = a^{-1} (a w')` is the product of two bounded Hölder functions ({name}`HolderOnWith.inv₀`,
+{name}`HolderOnWith.smul_of_norm_le`), and $`|w'| \le |a w'| / \lambda`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv`: the flux
-  `a ū'` is `β`-Hölder and bounded, for a merely continuous coefficient.
-* `TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`: the scaled
-  `C^{1,β}` estimate for an `α`-Hölder coefficient.
-* `TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos`: the
-  qualitative `C^{1,β}` regularity for a positive `α`-Hölder coefficient.
-* `TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_ne_zero`: the
-  qualitative `C^{1,β}` regularity for an `α`-Hölder coefficient that does not vanish on
-  `[x₀, x₁]`, of either sign.
+* {forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv`: the
+  flux $`a \bar u'` is $`\beta`-Hölder and bounded, for a merely continuous coefficient.
+* {forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`: the
+  scaled $`C^{1,\beta}` estimate for an $`\alpha`-Hölder coefficient.
+* {forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos`:
+  the qualitative $`C^{1,\beta}` regularity for a positive $`\alpha`-Hölder coefficient.
+* {forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_ne_zero`:
+  the qualitative $`C^{1,\beta}` regularity for an $`\alpha`-Hölder coefficient that does not vanish
+  on $`[x_0, x_1]`, of either sign.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.32 (the interior `C^{1,α}` estimate for divergence-form equations).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.32 (the interior $`C^{1,\alpha}` estimate for divergence-form equations).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
-  Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (data in `L^q` and the exponent
-  `1 - n / q`).
+  Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (data in $`L^q` and the exponent
+  $`1 - n / q`).
 -/
 
 public section
@@ -93,8 +99,8 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The mean value theorem bounds a flux `a w'` with `0 < a ≤ Λ` on `[x₀, x₁]` by
-`Λ (|w x₀| + |w x₁|) / (x₁ - x₀)` plus its oscillation `ω` there. -/
+/-- The mean value theorem bounds a flux $`a w'` with $`0 < a \le \Lambda` on $`[x_0, x_1]` by
+$`\Lambda (|w x_0| + |w x_1|) / (x_1 - x_0)` plus its oscillation {lean}`ω` there. -/
 private theorem abs_mul_deriv_le_of_abs_sub_le (hx : x₀ < x₁) {w a : ℝ → ℝ} (hw : ContDiff ℝ 1 w)
     {Lam ω : ℝ} (ha : ∀ t ∈ Icc x₀ x₁, 0 < a t ∧ a t ≤ Lam)
     (hosc : ∀ s ∈ Icc x₀ x₁, ∀ t ∈ Icc x₀ x₁, |a t * deriv w t - a s * deriv w s| ≤ ω)
@@ -116,16 +122,17 @@ private theorem abs_mul_deriv_le_of_abs_sub_le (hx : x₀ < x₁) {w a : ℝ →
   rw [add_sub_cancel] at h
   linarith [hosc c hcI t ht]
 
-/-- **The flux of a solution on an interval is Hölder continuous.** Let `x₀ < x₁` and
-`L = x₁ - x₀`, let `a` be continuous on `[x₀, x₁]` with `0 < a ≤ Λ` there, let `F`
-be `α`-Hölder on `[x₀, x₁]` with constant `K_F`, `α > 0`, let `f ∈ L^q(x₀, x₁)` with
-`1 ≤ q ≤ ∞`, and let `u ∈ W^{1,p}(x₀, x₁)` solve `-(a u')' = f + F'` in the sense of
-distributions. Then the continuous representative `ū` of `u` agrees on `[x₀, x₁]` with a `C¹`
-function `w` whose flux `a w'` is
-`β`-Hölder on `[x₀, x₁]`, for every `β ≤ α` with `β ≤ 1 - 1 / q`, with constant
-`‖f‖_q L^{1-1/q-β} + K_F L^{α-β}`, and bounded there by
-`Λ (|ū x₀| + |ū x₁|) / L + L^{1-1/q} ‖f‖_q + K_F L^α`. No regularity of `a` beyond continuity
-enters: the flux is `k - ∫_{x₀}^t f - F` for a constant `k`. -/
+/-- *The flux of a solution on an interval is Hölder continuous.* Let $`x_0 < x_1` and
+$`L = x_1 - x_0`, let {lean}`a` be continuous on $`[x_0, x_1]` with $`0 < a \le \Lambda` there, let
+{lean}`F` be {lean}`α`-Hölder on $`[x_0, x_1]` with constant $`K_F`, $`\alpha > 0`, let
+$`f \in L^q(x_0, x_1)` with $`1 \le q \le \infty`, and let $`u \in W^{1,p}(x_0, x_1)` solve
+$`-(a u')' = f + F'` in the sense of distributions. Then the continuous representative
+{forward_lean}`ū` of {lean}`u` agrees on $`[x_0, x_1]` with a $`C^1` function $`w` whose flux
+$`a w'` is {lean}`β`-Hölder on $`[x_0, x_1]`, for every $`\beta \le \alpha` with
+$`\beta \le 1 - 1 / q`, with constant $`\|f\|_q L^{1-1/q-\beta} + K_F L^{\alpha-\beta}`, and bounded
+there by $`\Lambda (|\bar u(x_0)| + |\bar u(x_1)|) / L + L^{1-1/q} \|f\|_q + K_F L^{\alpha}`. No
+regularity of {lean}`a` beyond continuity enters: the flux is $`k - \int_{x_0}^t f - F` for a
+constant $`k`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv (hx : x₀ < x₁)
     {Lam : ℝ} {a f F : ℝ → ℝ} (ha : ∀ t ∈ Icc x₀ x₁, 0 < a t ∧ a t ≤ Lam)
     (haC : ContinuousOn a (Icc x₀ x₁)) {α β KF : ℝ≥0} (hα : 0 < α) (hβα : β ≤ α)
@@ -193,10 +200,12 @@ theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_mul_deriv (h
         α.coe_nonneg) KF.coe_nonneg
 
 /-- The arithmetic of the constants of
-`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`. With the bound
-`S = Λ X / L + L^γ N + K_F L^α` for the flux, `Q = X + L^{1+γ} N + L^{1+α} K_F` and
-`C = (1 + |Λ|) (1 + |M| / λ) / λ`, the supremum bound `L S / λ` is at most `C Q`, and the Hölder
-constant of the quotient of the flux by the coefficient is at most `C L^{-(1+β)} Q`. -/
+{forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`. With the
+bound $`S = \Lambda X / L + L^{\gamma} N + K_F L^{\alpha}` for the flux,
+$`Q = X + L^{1+\gamma} N + L^{1+\alpha} K_F` and
+$`C = (1 + |\Lambda|) (1 + |M| / \lambda) / \lambda`, the supremum bound $`L S / \lambda` is at most
+$`C Q`, and the Hölder constant of the quotient of the flux by the coefficient is at most
+$`C L^{-(1+\beta)} Q`. -/
 private theorem mul_div_le_mul_and_le_mul_rpow_mul {L lam Lam M X N KF Ka γ α β : ℝ}
     (hL : 0 < L) (hlam : 0 < lam) (hX : 0 ≤ X) (hN : 0 ≤ N) (hKF : 0 ≤ KF) (hKa : 0 ≤ Ka)
     (hKaM : Ka * L ^ α ≤ M) :
@@ -255,20 +264,22 @@ private theorem mul_div_le_mul_and_le_mul_rpow_mul {L lam Lam M X N KF Ka γ α 
     _ ≤ P * (C * Q) := by gcongr
     _ = C * P * Q := by ring
 
-/-- **The divergence-form Schauder estimate on an interval.** Let `λ > 0`. There is a constant
-`C`, depending only on `λ`, `Λ` and `M`, with the following property. Let `x₀ < x₁` and
-`L = x₁ - x₀`, let `1 ≤ p`, let `0 < α`, `1 ≤ q ≤ ∞` and `β ≤ α` with `β ≤ 1 - 1 / q`, where
-`1 / ∞ = 0`. Let `a` and `F` be `α`-Hölder on `[x₀, x₁]` with constants `K_a` and `K_F`, where
-`L^α K_a ≤ M`, let `λ ≤ a ≤ Λ` there, let `f ∈ L^q(x₀, x₁)`, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = f + F'` in the sense of distributions. Write
+/-- *The divergence-form Schauder estimate on an interval.* Let $`\lambda > 0`. There is a constant
+$`C`, depending only on $`\lambda`, $`\Lambda` and {lean}`M`, with the following property. Let
+$`x_0 < x_1` and $`L = x_1 - x_0`, let $`1 \le p`, let $`0 < \alpha`, $`1 \le q \le \infty` and
+$`\beta \le \alpha` with $`\beta \le 1 - 1 / q`, where $`1 / \infty = 0`. Let $`a` and $`F` be
+$`\alpha`-Hölder on $`[x_0, x_1]` with constants $`K_a` and $`K_F`, where $`L^{\alpha} K_a \le M`,
+let $`\lambda \le a \le \Lambda` there, let $`f \in L^q(x_0, x_1)`, and let
+$`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = f + F'` in the sense of distributions. Write
 
-`Q = |ū x₀| + |ū x₁| + L^{2-1/q} ‖f‖_{L^q(x₀, x₁)} + L^{1+α} K_F`.
+$`Q = |\bar u(x_0)| + |\bar u(x_1)| + L^{2-1/q} \|f\|_{L^q(x_0, x_1)} + L^{1+\alpha} K_F`.
 
-Then the continuous representative `ū` of `u` agrees on `[x₀, x₁]` with a `C¹` function `w`, whose
-derivative is `β`-Hölder on `[x₀, x₁]` with constant `C L^{-(1+β)} Q` and satisfies
-`L |w'(t)| ≤ C Q` there. In other words `L^{1+β} [ū']_β + L sup |ū'| ≤ 2 C Q`, an estimate that
-is invariant under `u ↦ u(x₀ + L ·)`. The largest admissible exponent is `β = min α (1 - 1 / q)`,
-which is positive for every `q > 1`. -/
+Then the continuous representative {forward_lean}`ū` of $`u` agrees on $`[x_0, x_1]` with a $`C^1`
+function $`w`, whose derivative is $`\beta`-Hölder on $`[x_0, x_1]` with constant
+$`C L^{-(1+\beta)} Q` and satisfies $`L |w'(t)| \le C Q` there. In other words
+$`L^{1+\beta} [\bar u']_{\beta} + L \sup |\bar u'| \le 2 C Q`, an estimate that is invariant under
+$`u \mapsto u(x_0 + L \cdot)`. The largest admissible exponent is
+$`\beta = \min \alpha (1 - 1 / q)`, which is positive for every $`q > 1`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv {lam Lam M : ℝ}
     (hlam : 0 < lam) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {x₀ x₁ : ℝ} (hx : x₀ < x₁) {p : ℝ≥0∞} [Fact (1 ≤ p)] {α β : ℝ≥0}
@@ -336,14 +347,16 @@ theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv {lam L
           nlinarith
       _ ≤ _ := hsup
 
-/-- **Schauder regularity on an interval for a positive coefficient.** Let `x₀ < x₁`, `0 < α`,
-`1 ≤ q ≤ ∞` and `β ≤ α` with `β ≤ 1 - 1 / q`, where `1 / ∞ = 0`. Let `a` and `F` be `α`-Hölder on
-`[x₀, x₁]`, with `a` positive there, let `f ∈ L^q(x₀, x₁)`, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = f + F'` in the sense of distributions. Then the continuous representative `ū` of `u`
-agrees on `[x₀, x₁]` with a `C¹` function whose derivative is `β`-Hölder on `[x₀, x₁]`.
+/-- *Schauder regularity on an interval for a positive coefficient.* Let $`x_0 < x_1`,
+$`0 < \alpha`, $`1 \le q \le \infty` and $`\beta \le \alpha` with $`\beta \le 1 - 1 / q`, where
+$`1 / \infty = 0`. Let {lean}`a` and {lean}`F` be {lean}`α`-Hölder on $`[x_0, x_1]`, with {lean}`a`
+positive there, let $`f \in L^q(x_0, x_1)`, and let $`u \in W^{1,p}(x_0, x_1)` solve
+$`-(a u')' = f + F'` in the sense of distributions. Then the continuous representative
+{forward_lean}`ū` of {lean}`u` agrees on $`[x_0, x_1]` with a $`C^1` function whose derivative is
+{lean}`β`-Hölder on $`[x_0, x_1]`.
 
-The extreme values of `a` on `[x₀, x₁]` serve as `λ` and `Λ` in
-`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`. -/
+The extreme values of {lean}`a` on $`[x_0, x_1]` serve as $`\lambda` and $`\Lambda` in
+{name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos
     (hx : x₀ < x₁) {α β Ka KF : ℝ≥0} {q : ℝ≥0∞} {a f F : ℝ → ℝ} (hα : 0 < α) (hβα : β ≤ α)
     (hq : 1 ≤ q) (hβq : (β : ℝ) ≤ 1 - 1 / q.toReal) (haH : HolderOnWith Ka α a (Icc x₀ x₁))
@@ -365,17 +378,18 @@ theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos
     hFH hf hu
   exact ⟨w, hw, hwu, _, hH⟩
 
-/-- **Schauder regularity on an interval for a nonvanishing coefficient.** Let `x₀ < x₁`,
-`0 < α`, `1 ≤ q ≤ ∞` and `β ≤ α` with `β ≤ 1 - 1 / q`, where `1 / ∞ = 0`. Let `a` and `F` be
-`α`-Hölder on `[x₀, x₁]`, with `a` nonvanishing there, let `f ∈ L^q(x₀, x₁)`, and let
-`u ∈ W^{1,p}(x₀, x₁)` solve `-(a u')' = f + F'` in the sense of distributions. Then the continuous
-representative `ū` of `u` agrees on `[x₀, x₁]` with a `C¹` function whose derivative is
-`β`-Hölder on `[x₀, x₁]`.
+/-- *Schauder regularity on an interval for a nonvanishing coefficient.* Let $`x_0 < x_1`,
+$`0 < \alpha`, $`1 \le q \le \infty` and $`\beta \le \alpha` with $`\beta \le 1 - 1 / q`, where
+$`1 / \infty = 0`. Let {lean}`a` and {lean}`F` be {lean}`α`-Hölder on $`[x_0, x_1]`, with {lean}`a`
+nonvanishing there, let $`f \in L^q(x_0, x_1)`, and let $`u \in W^{1,p}(x_0, x_1)` solve
+$`-(a u')' = f + F'` in the sense of distributions. Then the continuous representative
+{forward_lean}`ū` of {lean}`u` agrees on $`[x_0, x_1]` with a $`C^1` function whose derivative is
+{lean}`β`-Hölder on $`[x_0, x_1]`.
 
-No sign or bound of `a` is assumed. A continuous coefficient that does not vanish on `[x₀, x₁]` has
-a constant sign there, and changing the signs of `a`, `f` and `F` together does not change the
-equation, so this reduces to
-`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos`. -/
+No sign or bound of {lean}`a` is assumed. A continuous coefficient that does not vanish on
+$`[x_0, x_1]` has a constant sign there, and changing the signs of {lean}`a`, {lean}`f` and
+{lean}`F` together does not change the equation, so this reduces to
+{name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_pos`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv_of_ne_zero
     (hx : x₀ < x₁) {α β Ka KF : ℝ≥0} {q : ℝ≥0∞} {a f F : ℝ → ℝ} (hα : 0 < α) (hβα : β ≤ α)
     (hq : 1 ≤ q) (hβq : (β : ℝ) ≤ 1 - 1 / q.toReal) (haH : HolderOnWith Ka α a (Icc x₀ x₁))

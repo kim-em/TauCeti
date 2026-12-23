@@ -13,54 +13,62 @@ import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.StrongSolution
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder regularity of the Hessian of `C²` solutions
+# Hölder regularity of the Hessian of $`C^2` solutions
 
-Let `0 < α < 1` and let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u` be a non-divergence-form operator on
-an open set `U ⊆ ℝ^{n+1}` whose principal part is elliptic at every point of `U`,
-`ξᵀ a(y) ξ > 0` for `ξ ≠ 0`, with neither symmetry nor a uniform ellipticity constant assumed.
-This file proves that every `u` of class `C²` on `U` has a locally `α`-Hölder Hessian wherever the
-coefficients `a`, `b`, `c` and `L u` are locally `α`-Hölder: if they are `α`-Hölder near a point
-`x ∈ U`, then so is `D²u`. In the `TauCeti.PDE` namespace, this is
-`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv` for the principal part
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` and
-`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`
+Let $`0 < \alpha < 1` and let
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u` be a non-divergence-form
+operator on an open set $`U \subseteq \mathbb{R}^{n+1}` whose principal part is elliptic at every
+point of $`U`, $`\xi^T a(y) \xi > 0` for $`\xi \ne 0`, with neither symmetry nor a uniform
+ellipticity constant assumed. This file proves that every $`u` of class $`C^2` on $`U` has a locally
+$`\alpha`-Hölder Hessian wherever the coefficients $`a`, $`b`, $`c` and $`L u` are locally
+$`\alpha`-Hölder: if they are $`\alpha`-Hölder near a point $`x \in U`, then so is $`D^2u`. In the
+TauCeti.PDE namespace, this is
+{forward (full := TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv)}`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv`
+for the principal part $`\sum_{ij} a_{ij} \partial_i \partial_j u` and
+{forward (full := TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`
 for the full operator. On a compact set the local bounds combine into one
-(`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`).
+({name}`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`).
 
-The scaled interior Schauder estimate (in the `TauCeti.PDE` namespace,
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`)
-bounds the Hölder constant of `D²u` on `closedBall x₀ r`, and uses this file to obtain the
-qualitative Hölder continuity of `D²u` on the smaller closed balls from its own hypotheses. So it
-holds for every `C²` solution: the classical Schauder theory of Gilbarg–Trudinger, Theorem 6.2, as
-opposed to an a priori estimate. The unscaled estimate
-`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul` still
-assumes that `D²u` is Hölder on every compact subset of its domain.
+The scaled interior Schauder estimate (in the TauCeti.PDE namespace, the closed-ball version of the
+Schauder estimate for the full operator) bounds the Hölder constant of $`D^2u` on
+$`\operatorname{closedBall}(x_0, r)`, and uses this file to obtain the qualitative Hölder continuity
+of $`D^2u` on the smaller closed balls from its own hypotheses. So it holds for every $`C^2`
+solution: the classical Schauder theory of Gilbarg–Trudinger, Theorem 6.2, as opposed to an a priori
+estimate. The unscaled estimate
+{name (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`
+still assumes that $`D^2u` is Hölder on every compact subset of its domain.
 
 ## The argument
 
-For the principal part, take a ball `B = B(x, R)` whose closure lies in `U` and on which `a` and
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` are `α`-Hölder. The coefficient field `a` is continuous and elliptic on the compact
-closure of `B`, hence uniformly elliptic there
-(`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`). Since `u` is `C²` up to the boundary of
-`B`, it lies in `W^{2,2}(B)`, with weak Hessian equal to its classical Hessian almost everywhere
-(`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`,
-`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`), so it is a strong solution of
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = g` with `α`-Hölder datum `g`. The interior Schauder estimate for strong solutions
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`), at
-the exponent `β = α`, makes the precise representative of the weak Hessian `α`-Hölder on
-`B(x, R / 2)`. The classical Hessian is continuous, so it is this precise representative at every
-point of `B` (`TauCeti.MeasureTheory.preciseRepresentative_eq_of_continuousAt`).
+For the principal part, take a ball $`B = B(x, R)` whose closure lies in $`U` and on which $`a` and
+$`\sum_{ij} a_{ij} \partial_i \partial_j u` are $`\alpha`-Hölder. The coefficient field $`a` is
+continuous and elliptic on the compact closure of $`B`, hence uniformly elliptic there
+({name}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`). Since $`u` is $`C^2` up to the
+boundary of $`B`, it lies in $`W^{2,2}(B)`, with weak Hessian equal to its classical Hessian almost
+everywhere ({name}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`,
+{name}`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`), so it is a strong solution of
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = g` with $`\alpha`-Hölder datum $`g`. The interior
+Schauder estimate for strong solutions
+({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_iteratedGradient_of_sum_mul_inner_eq`),
+at the exponent $`\beta = \alpha`, makes the precise representative of the weak Hessian
+$`\alpha`-Hölder on $`B(x, R / 2)`. The classical Hessian is continuous, so it is this precise
+representative at every point of $`B`
+({name}`TauCeti.MeasureTheory.preciseRepresentative_eq_of_continuousAt`).
 
-For the full operator, `u` and `Du` have bounded derivatives on `B`, so they are `α`-Hölder on
-`B(x, R / 2)` (`TauCeti.holderOnWith_thickening_of_norm_fderiv_le`), and with them the lower-order
-part `b · ∇u + c u` (`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`). So
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = L u - b · ∇u - c u` is `α`-Hölder near `x`, and the principal case applies.
+For the full operator, $`u` and $`Du` have bounded derivatives on $`B`, so they are $`\alpha`-Hölder
+on $`B(x, R / 2)` ({name}`TauCeti.holderOnWith_thickening_of_norm_fderiv_le`), and with them the
+lower-order part $`b \cdot \nabla u + c u` ({name}`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`).
+So $`\sum_{ij} a_{ij} \partial_i \partial_j u = L u - b \cdot \nabla u - c u` is $`\alpha`-Hölder
+near $`x`, and the principal case applies.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 6.2 (the interior Schauder estimate) and Theorem 9.19 (regularity of strong solutions).
 -/
 
@@ -77,11 +85,12 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Local `C^{2,α}` regularity of `C²` solutions, principal part.** Let `0 < α < 1`, let
-`U ⊆ ℝ^{n+1}` be open, and let `a` be a matrix-valued coefficient, elliptic at every point of `U`
-in the sense that `ξᵀ a(y) ξ > 0` for `y ∈ U` and `ξ ≠ 0`; `a` need be neither symmetric nor
-uniformly elliptic. Let `u` be `C²` on `U`. If the entries of `a` and `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` are
-`α`-Hölder on a neighbourhood of `x ∈ U`, then so is `D²u`. -/
+/-- *Local $`C^{2,\alpha}` regularity of $`C^2` solutions, principal part.* Let $`0 < \alpha < 1`,
+let $`U \subseteq \mathbb{R}^{n+1}` be open, and let {lean}`a` be a matrix-valued coefficient,
+elliptic at every point of {lean}`U` in the sense that $`\xi^T a(y) \xi > 0` for $`y \in U` and
+$`\xi \ne 0`; {lean}`a` need be neither symmetric nor uniformly elliptic. Let {lean}`u` be $`C^2` on
+{lean}`U`. If the entries of {lean}`a` and $`\sum_{ij} a_{ij} \partial_i \partial_j u` are
+{lean}`α`-Hölder on a neighbourhood of $`x \in U`, then so is $`D^2u`. -/
 theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {U : Set E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : E → ℝ} (hU : IsOpen U)
@@ -141,12 +150,13 @@ theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderi
       (hP.congr hchain)).congr fun y _ => ?_⟩
   exact IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain u 1 y
 
-/-- **Local `C^{2,α}` regularity of `C²` solutions.** Let `0 < α < 1`, let `U ⊆ ℝ^{n+1}` be open,
-and let `a` be a matrix-valued coefficient, elliptic at every point of `U` in the sense that
-`ξᵀ a(y) ξ > 0` for `y ∈ U` and `ξ ≠ 0`; `a` need be neither symmetric nor uniformly elliptic. Put
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`, and let `u` be `C²` on `U`. If the entries of `a`, the
-drift `b`, the potential `c` and `L u` are `α`-Hölder on a neighbourhood of `x ∈ U`, then so is
-`D²u`. -/
+/-- *Local $`C^{2,\alpha}` regularity of $`C^2` solutions.* Let $`0 < \alpha < 1`, let
+$`U \subseteq \mathbb{R}^{n+1}` be open, and let {lean}`a` be a matrix-valued coefficient, elliptic
+at every point of {lean}`U` in the sense that $`\xi^T a(y) \xi > 0` for $`y \in U` and $`\xi \ne 0`;
+{lean}`a` need be neither symmetric nor uniformly elliptic. Put
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`, and let {lean}`u` be
+$`C^2` on {lean}`U`. If the entries of {lean}`a`, the drift {lean}`b`, the potential {lean}`c` and
+$`L u` are {lean}`α`-Hölder on a neighbourhood of $`x \in U`, then so is $`D^2u`. -/
 theorem
     exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {U : Set E}

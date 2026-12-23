@@ -13,47 +13,56 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.PlaneWave
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bounded Laplacian does not bound the Hessian
 
-For `1 < p < ∞` the Calderón–Zygmund estimate `‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}` holds for every
-Schwartz function `u` on a finite-dimensional real inner product space
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`). This file proves that it
-fails at the endpoint `p = ∞` in every dimension `n ≥ 2`, even with the supremum of `|u|` added to
-the right-hand side and even for smooth compactly supported functions: for every `C` there is a
-smooth compactly supported `u` with `|Δu| ≤ 1` and `|u| ≤ 1` everywhere and `‖D²u(0)‖ > C`
-(`TauCeti.exists_abs_laplacian_le_one_and_lt_norm_iteratedFDeriv_two`). Hence no estimate
-`‖D²u‖_{L^∞} ≤ C (‖Δu‖_{L^∞} + ‖u‖_{L^∞})` holds on smooth compactly supported functions
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_top`), and the
-estimate `‖D²u‖_{L^∞} ≤ C ‖Δu‖_{L^∞}` fails on Schwartz functions
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_top`). Correspondingly, the
-`W^{2,p}` theory of strong solutions stops short of `p = ∞`: a bounded Laplacian gives `W^{2,p}`
-for every finite `p`, but not `C^{1,1}`.
+For $`1 < p < \infty` the Calderón–Zygmund estimate $`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}` holds
+for every Schwartz function $`u` on a finite-dimensional real inner product space
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Lp")}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`).
+This file proves that it fails at the endpoint $`p = \infty` in every dimension $`n \ge 2`, even
+with the supremum of $`|u|` added to the right-hand side and even for smooth compactly supported
+functions: for every $`C` there is a smooth compactly supported $`u` with $`|\Delta u| \le 1` and
+$`|u| \le 1` everywhere and $`\|D^2u(0)\| > C`
+({forward}`TauCeti.exists_abs_laplacian_le_one_and_lt_norm_iteratedFDeriv_two`). Hence no estimate
+$`\|D^2u\|_{L^\infty} \le C (\|\Delta u\|_{L^\infty} + \|u\|_{L^\infty})` holds on smooth compactly
+supported functions
+({forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_top`), and
+the estimate $`\|D^2u\|_{L^\infty} \le C \|\Delta u\|_{L^\infty}` fails on Schwartz functions
+({forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_top`).
+Correspondingly, the $`W^{2,p}` theory of strong solutions stops short of $`p = \infty`: a bounded
+Laplacian gives $`W^{2,p}` for every finite $`p`, but not $`C^{1,1}`.
 
-The dimension hypothesis is necessary. In dimension one `‖D²u(x)‖ = |u''(x)| = |Δu(x)|`, so the
-estimate holds with `C = 1`, and in dimension zero every Hessian vanishes.
+The dimension hypothesis is necessary. In dimension one $`\|D^2u(x)\| = |u''(x)| = |\Delta u(x)|`,
+so the estimate holds with $`C = 1`, and in dimension zero every Hessian vanishes.
 
 ## The construction
 
-Let `q` be a smooth harmonic function with `D²q(0) ≠ 0`; in dimension at least two,
-`q(x) = ⟪v, x⟫² - ⟪w, x⟫²` for orthonormal `v, w` has `Δq = 2 ‖v‖² - 2 ‖w‖² = 0` and
-`D²q(0)(v, v) = 2`. Let `χ` be a smooth bump equal to `1` on the closed unit ball and vanishing
-outside the ball of radius `2`, and put `φ = χ q`. Then `Δφ` vanishes on the open unit ball,
-where `φ = q`, and outside the closed ball of radius `2`. Rescale by the factors `cₖ = 4ᵏ`:
+Let $`q` be a smooth harmonic function with $`D^2q(0) \ne 0`; in dimension at least two,
+$`q(x) = \langle v, x\rangle^2 - \langle w, x\rangle^2` for orthonormal $`v, w` has
+$`\Delta q = 2 \|v\|^2 - 2 \|w\|^2 = 0` and $`D^2q(0)(v, v) = 2`. Let $`\chi` be a smooth bump equal
+to $`1` on the closed unit ball and vanishing outside the ball of radius $`2`, and put
+$`\varphi = \chi q`. Then $`\Delta\varphi` vanishes on the open unit ball, where $`\varphi = q`, and
+outside the closed ball of radius $`2`. Rescale by the factors $`c_k = 4^k`:
 
-`φₖ(x) = cₖ⁻² φ(cₖ x)`, so that `Δφₖ(x) = (Δφ)(cₖ x)` and `D²φₖ(0) = D²q(0)`.
+$`\varphi_k(x) = c_k^{-2} \varphi(c_k x)`, so that $`\Delta\varphi_k(x) = (\Delta\varphi)(c_k x)`
+and $`D^2\varphi_k(0) = D^2q(0)`.
 
-The Laplacians `Δφₖ` are supported in the disjoint annuli `4⁻ᵏ ≤ ‖x‖ ≤ 2 · 4⁻ᵏ`, so the sum
-`u_N = ∑_{k < N} φₖ` has `|Δu_N| ≤ sup |Δφ|`, and `|u_N| ≤ ∑ₖ 16⁻ᵏ sup |φ| ≤ 2 sup |φ|`, while
-`D²u_N(0) = N D²q(0)` grows without bound. Normalizing `u_N` gives the counterexamples.
+The Laplacians $`\Delta\varphi_k` are supported in the disjoint annuli
+$`4^{-k} \le \|x\| \le 2 \cdot 4^{-k}`, so the sum $`u_N = \sum_{k < N} \varphi_k` has
+$`|\Delta u_N| \le \sup |\Delta\varphi|`, and
+$`|u_N| \le \sum_k 16^{-k} \sup |\varphi| \le 2 \sup |\varphi|`, while $`D^2u_N(0) = N D^2q(0)`
+grows without bound. Normalizing $`u_N` gives the counterexamples.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9 (the `Lᵖ` theory and its failure at the endpoints).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II
-  (singular integrals are not bounded on `L^∞`).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9 (the $`L^p` theory and its failure at the endpoints).
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II
+  (singular integrals are not bounded on $`L^{\infty}`).
 -/
 
 public section
@@ -67,10 +76,10 @@ open scoped ENNReal NNReal Laplacian ContDiff SchwartzMap
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The cut-off.** A smooth harmonic function `q`, multiplied by a bump equal to `1` on the closed
-unit ball and vanishing outside the ball of radius `2`, gives a smooth function `φ` vanishing
-outside the ball of radius `2`, with the Hessian of `q` at the origin and with `Δφ` supported in the
-closed annulus `1 ≤ ‖x‖ ≤ 2`. -/
+/-- *The cut-off.* A smooth harmonic function {lean}`q`, multiplied by a bump equal to $`1` on the
+closed unit ball and vanishing outside the ball of radius $`2`, gives a smooth function $`\varphi`
+vanishing outside the ball of radius $`2`, with the Hessian of {lean}`q` at the origin and with
+$`\Delta\varphi` supported in the closed annulus $`1 \le \|x\| \le 2`. -/
 private theorem exists_cutoff_of_harmonic {q : V → ℝ} (hq : ContDiff ℝ ∞ q)
     (hΔq : ∀ x, Δ q x = 0) :
     ∃ φ : V → ℝ, ContDiff ℝ ∞ φ ∧ (∀ x, 2 ≤ ‖x‖ → φ x = 0) ∧
@@ -92,9 +101,10 @@ private theorem exists_cutoff_of_harmonic {q : V → ℝ} (hq : ContDiff ℝ ∞
       exact (lt_irrefl (2 : ℝ)) (h.trans_le this)
 
 omit [FiniteDimensional ℝ V] in
-/-- **Disjoint annuli.** If `g` is supported in the closed annulus `1 ≤ ‖y‖ ≤ 2` and bounded by `M`,
-then every sum of its rescalings `y ↦ g (4ᵏ y)` over distinct `k` is bounded by `M`: the rescaled
-annuli `4⁻ᵏ ≤ ‖y‖ ≤ 2 · 4⁻ᵏ` are pairwise disjoint, so at most one term is nonzero. -/
+/-- *Disjoint annuli.* If {lean}`g` is supported in the closed annulus $`1 \le \|y\| \le 2` and
+bounded by {lean}`M`, then every sum of its rescalings $`y \mapsto g(4^k y)` over distinct $`k` is
+bounded by {lean}`M`: the rescaled annuli $`4^{-k} \le \|y\| \le 2 \cdot 4^{-k}` are pairwise
+disjoint, so at most one term is nonzero. -/
 private theorem abs_sum_comp_four_pow_smul_le {g : V → ℝ}
     (hg : ∀ y, g y ≠ 0 → 1 ≤ ‖y‖ ∧ ‖y‖ ≤ 2) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ y, |g y| ≤ M)
     (s : Finset ℕ) (x : V) : |∑ k ∈ s, g ((4 : ℝ) ^ k • x)| ≤ M := by
@@ -119,10 +129,10 @@ private theorem abs_sum_comp_four_pow_smul_le {g : V → ℝ}
     rw [Finset.sum_eq_zero h, abs_zero]
     exact hM0
 
-/-- **The lacunary sum.** Let `φ` be smooth, vanishing outside the ball of radius `2`, with `Δφ`
-supported in the closed annulus `1 ≤ ‖x‖ ≤ 2`, `|Δφ| ≤ M` and `|φ| ≤ P`. Then
-`u = ∑_{k < N} 16⁻ᵏ φ(4ᵏ ·)` is smooth and compactly supported, with `|Δu| ≤ M`, `|u| ≤ 2 P` and
-`D²u(0) = N D²φ(0)`. -/
+/-- *The lacunary sum.* Let {lean}`φ` be smooth, vanishing outside the ball of radius $`2`, with
+$`\Delta\varphi` supported in the closed annulus $`1 \le \|x\| \le 2`, $`|\Delta\varphi| \le M` and
+$`|\varphi| \le P`. Then $`u = \sum_{k < N} 16^{-k} \varphi(4^k \cdot)` is smooth and compactly
+supported, with $`|\Delta u| \le M`, $`|u| \le 2 P` and $`D^2u(0) = N D^2\varphi(0)`. -/
 private theorem exists_lacunary_sum {φ : V → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hφ0 : ∀ x, 2 ≤ ‖x‖ → φ x = 0) (hΔφ : ∀ x, Δ φ x ≠ 0 → 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2) {M P : ℝ}
     (hM0 : 0 ≤ M) (hM : ∀ x, |Δ φ x| ≤ M) (hP : ∀ x, |φ x| ≤ P) (N : ℕ) :
@@ -168,9 +178,9 @@ private theorem exists_lacunary_sum {φ : V → ℝ} (hφ : ContDiff ℝ ∞ φ)
     rw [iteratedFDeriv_sum hψ2, Finset.sum_apply]
     simp only [hD, Finset.sum_const, Finset.card_range, Nat.cast_smul_eq_nsmul]
 
-/-- **The lacunary construction.** If `q` is a smooth harmonic function whose Hessian does not
-vanish at the origin, then there are smooth compactly supported functions with `|Δu| ≤ 1` and
-`|u| ≤ 1` and with arbitrarily large Hessian at the origin. -/
+/-- *The lacunary construction.* If {lean}`q` is a smooth harmonic function whose Hessian does not
+vanish at the origin, then there are smooth compactly supported functions with $`|\Delta u| \le 1`
+and $`|u| \le 1` and with arbitrarily large Hessian at the origin. -/
 private theorem exists_abs_laplacian_le_one_and_lt_norm_of_harmonic {q : V → ℝ}
     (hq : ContDiff ℝ ∞ q) (hΔq : ∀ x, Δ q x = 0) (h0 : iteratedFDeriv ℝ 2 q 0 ≠ 0) (C : ℝ) :
     ∃ u : V → ℝ, ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧ (∀ x, |Δ u x| ≤ 1) ∧
@@ -204,9 +214,9 @@ private theorem exists_abs_laplacian_le_one_and_lt_norm_of_harmonic {q : V → �
       _ < N * a / K := by gcongr
       _ = K⁻¹ * N * a := by ring
 
-/-- **A bounded Laplacian does not bound the Hessian.** In dimension at least two, for every `C`
-there is a smooth compactly supported function `u` with `|Δu| ≤ 1` and `|u| ≤ 1` everywhere whose
-Hessian at the origin has norm greater than `C`. -/
+/-- *A bounded Laplacian does not bound the Hessian.* In dimension at least two, for every {lean}`C`
+there is a smooth compactly supported function $`u` with $`|\Delta u| \le 1` and $`|u| \le 1`
+everywhere whose Hessian at the origin has norm greater than {lean}`C`. -/
 theorem exists_abs_laplacian_le_one_and_lt_norm_iteratedFDeriv_two
     (hV : 2 ≤ Module.finrank ℝ V) (C : ℝ) :
     ∃ u : V → ℝ, ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧ (∀ x, |Δ u x| ≤ 1) ∧
@@ -235,9 +245,10 @@ theorem exists_abs_laplacian_le_one_and_lt_norm_iteratedFDeriv_two
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- **The `L^∞` estimate of the Hessian by the Laplacian fails.** In dimension at least two there
-is no constant `C` with `‖D²u‖_{L^∞} ≤ C (‖Δu‖_{L^∞} + ‖u‖_{L^∞})` for all smooth compactly
-supported functions `u`. -/
+/-- *The $`L^{\infty}` estimate of the Hessian by the Laplacian fails.* In dimension at least two
+there is no constant $`C` with
+$`\|D^2u\|_{L^\infty} \le C (\|\Delta u\|_{L^\infty} + \|u\|_{L^\infty})` for all smooth compactly
+supported functions $`u`. -/
 theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_top
     (hV : 2 ≤ Module.finrank ℝ V) :
     ¬ ∃ C : ℝ≥0, ∀ u : V → ℝ, ContDiff ℝ ∞ u → HasCompactSupport u →
@@ -260,9 +271,11 @@ theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_t
     simpa [one_add_one_eq_two] using ENNReal.toReal_mono (by finiteness) h
   linarith
 
-/-- **The Calderón–Zygmund estimate fails at `p = ∞`.** In dimension at least two there is no
-constant `C` with `‖D²u‖_{L^∞} ≤ C ‖Δu‖_{L^∞}` for all real Schwartz functions `u`, in contrast to
-`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real` for `1 < p < ∞`. -/
+/-- *The Calderón–Zygmund estimate fails at $`p = \infty`.* In dimension at least two there is no
+constant $`C` with $`\|D^2u\|_{L^\infty} \le C \|\Delta u\|_{L^\infty}` for all real Schwartz
+functions $`u`, in contrast to
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Lp")}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`
+for $`1 < p < \infty`. -/
 theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_top
     (hV : 2 ≤ Module.finrank ℝ V) :
     ¬ ∃ C : ℝ≥0, ∀ u : 𝓢(V, ℝ), eLpNorm (iteratedFDeriv ℝ 2 ⇑u) ∞ volume ≤

@@ -17,95 +17,113 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.BoundedDomain
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Kellogg
 import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet problem in `C^{2,α}(Ω)` by the method of continuity
+# The Dirichlet problem in $`C^{2,\alpha}(\Omega)` by the method of continuity
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). For coefficients `aⁱʲ`, `bⁱ`, `c` in the bounded `α`-Hölder functions
-on `Ω`, with `a` uniformly elliptic and `c ≤ 0`, consider the operator
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). For coefficients $`a^{ij}`, $`b^i`, $`c`
+in the bounded $`\alpha`-Hölder functions on $`\Omega`, with $`a` uniformly elliptic and $`c \le 0`,
+consider the operator
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`
 
-from `C^{2,α}(Ω)` to `C^{0,α}(Ω)` (`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`), and the closed
-subspace `X ⊆ C^{2,α}(Ω)` of the elements vanishing on `∂Ω`
-(`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`). This file proves Gilbarg–Trudinger's
+from $`C^{2,\alpha}(\Omega)` to $`C^{0,\alpha}(\Omega)`
+({name}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`), and the closed subspace
+$`X \subseteq C^{2,\alpha}(\Omega)` of the elements vanishing on $`\partial\Omega`
+({name}`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`). This file proves Gilbarg–Trudinger's
 Theorem 6.8 for this setting.
 
-* **The a priori estimate on `X`.** There is a constant `C`, depending only on `Ω`, `α`, the
-  ellipticity constant `λ` and a bound `K` on the norms of the coefficients, such that
-  `‖u‖_{C^{2,α}(Ω)} ≤ C ‖L u‖_{C^{0,α}(Ω)}` for every `u ∈ X`
-  (`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL`). With boundary
-  values, `‖u‖_{C^{2,α}(Ω)} ≤ C (‖L u‖_{C^{0,α}(Ω)} + ‖φ‖_{C^{2,α}(Ω)})` whenever `u - φ ∈ X`
-  (`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm`).
-  Dividing the coefficients by `λ` divides `L u` by `λ`, so if the coefficient norms are at most
-  `K λ` the constant depends only on `Ω`, `α` and `K`, and the estimates read
-  `‖u‖_{C^{2,α}(Ω)} ≤ C ‖L u‖_{C^{0,α}(Ω)} / λ` and
-  `‖u‖_{C^{2,α}(Ω)} ≤ C (‖L u‖_{C^{0,α}(Ω)} / λ + ‖φ‖_{C^{2,α}(Ω)})`
-  (`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_of_le_mul` and
-  `TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm_of_le_mul`).
-* **The method of continuity.** `L` maps `X` onto `C^{0,α}(Ω)` if and only if the Laplacian does
-  (`TauCeti.CkHolderSpaceOn.surjective_nonDivergenceOperatorL_comp_subtypeL_iff`). The Laplacian
-  does by Kellogg's theorem (`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`), so `L`
-  is an isomorphism of Banach spaces from `X` onto `C^{0,α}(Ω)`
-  (`TauCeti.CkHolderSpaceOn.isInvertible_nonDivergenceOperatorL_comp_subtypeL`). More generally,
-  for two such operators `L₀` and `L₁` the Dirichlet problem `L₀ u = f`, `u ∈ X`, is solvable for
-  every `f ∈ C^{0,α}(Ω)` if and only if the one for `L₁` is
-  (`TauCeti.CkHolderSpaceOn.forall_exists_nonDivergenceOperatorL_eq_iff`), with the case `L₀ = Δ`
-  stated as `TauCeti.CkHolderSpaceOn.forall_exists_nonDivergenceOperatorL_eq_iff_laplacianL`.
-* **Boundary values.** For every `f ∈ C^{0,α}(Ω)` and every `φ ∈ C^{2,α}(Ω)` the
-  Dirichlet problem `L u = f` in `Ω`, `u = φ` on `∂Ω`, has exactly one solution `u ∈ C^{2,α}(Ω)`
-  (`existsUnique_sub_mem_vanishingOnFrontierSubmodule_and_nonDivergenceOperatorL_eq`, in the
-  `TauCeti.CkHolderSpaceOn` namespace). The boundary condition is `u - φ ∈ X`: since elements of
-  `C^{2,α}(Ω)` are functions on `Ω`, `u - φ` tends to `0` at every frontier point.
+* *The a priori estimate on $`X`.* There is a constant $`C`, depending only on $`\Omega`, $`\alpha`,
+  the ellipticity constant $`\lambda` and a bound $`K` on the norms of the coefficients, such that
+  $`\|u\|_{C^{2,\alpha}(\Omega)} \le C \|L u\|_{C^{0,\alpha}(\Omega)}` for every $`u \in X`
+  ({forward}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL`). With boundary
+  values,
+  $`\|u\|_{C^{2,\alpha}(\Omega)} \le C (\|L u\|_{C^{0,\alpha}(\Omega)} + \|\varphi\|_{C^{2,\alpha}(\Omega)})`
+  whenever $`u - \varphi \in X`
+  ({forward}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm`).
+  Dividing the coefficients by $`\lambda` divides $`L u` by $`\lambda`, so if the coefficient norms
+  are at most $`K \lambda` the constant depends only on $`\Omega`, $`\alpha` and $`K`, and the
+  estimates read $`\|u\|_{C^{2,\alpha}(\Omega)} \le C \|L u\|_{C^{0,\alpha}(\Omega)} / \lambda` and
+  $`\|u\|_{C^{2,\alpha}(\Omega)} \le C (\|L u\|_{C^{0,\alpha}(\Omega)} / \lambda + \|\varphi\|_{C^{2,\alpha}(\Omega)})`
+  ({forward}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_of_le_mul` and
+  {forward}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm_of_le_mul`).
+* *The method of continuity.* $`L` maps $`X` onto $`C^{0,\alpha}(\Omega)` if and only if the
+  Laplacian does
+  ({forward}`TauCeti.CkHolderSpaceOn.surjective_nonDivergenceOperatorL_comp_subtypeL_iff`). The
+  Laplacian does by Kellogg's theorem
+  ({name}`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`), so $`L` is an isomorphism
+  of Banach spaces from $`X` onto $`C^{0,\alpha}(\Omega)`
+  ({forward}`TauCeti.CkHolderSpaceOn.isInvertible_nonDivergenceOperatorL_comp_subtypeL`). More
+  generally, for two such operators $`L_0` and $`L_1` the Dirichlet problem $`L_0 u = f`,
+  $`u \in X`, is solvable for every $`f \in C^{0,\alpha}(\Omega)` if and only if the one for $`L_1`
+  is ({forward}`TauCeti.CkHolderSpaceOn.forall_exists_nonDivergenceOperatorL_eq_iff`), with the case
+  $`L_0 = \Delta` stated as
+  {forward}`TauCeti.CkHolderSpaceOn.forall_exists_nonDivergenceOperatorL_eq_iff_laplacianL`.
+* *Boundary values.* For every $`f \in C^{0,\alpha}(\Omega)` and every
+  $`\varphi \in C^{2,\alpha}(\Omega)` the Dirichlet problem $`L u = f` in $`\Omega`, $`u = \varphi`
+  on $`\partial\Omega`, has exactly one solution $`u \in C^{2,\alpha}(\Omega)`
+  ({forward (full := TauCeti.CkHolderSpaceOn.existsUnique_sub_mem_vanishingOnFrontierSubmodule_and_nonDivergenceOperatorL_eq)}`existsUnique_sub_mem_vanishingOnFrontierSubmodule_and_nonDivergenceOperatorL_eq`,
+  in the {name}`TauCeti.CkHolderSpaceOn` namespace). The boundary condition is $`u - \varphi \in X`:
+  since elements of $`C^{2,\alpha}(\Omega)` are functions on $`\Omega`, $`u - \varphi` tends to $`0`
+  at every frontier point.
 
 Together these are Gilbarg–Trudinger's Theorem 6.14: the unique solvability of the Dirichlet problem
-for `L` in `C^{2,α}(Ω)` with boundary values in `C^{2,α}(Ω)`.
+for $`L` in $`C^{2,\alpha}(\Omega)` with boundary values in $`C^{2,\alpha}(\Omega)`.
 
-* **Classical solutions.** A function that is merely `C²` in `Ω`, with no bound on it or on its
-  derivatives, and solves `L u = f` in `Ω` with `u = φ` on `∂Ω` for `f ∈ C^{0,α}(Ω)` and
-  `φ ∈ C^{2,α}(Ω)`, agrees on `Ω` with an element of `C^{2,α}(Ω)`
-  (`exists_apply_eq_of_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_eq`, in the
-  `TauCeti.CkHolderSpaceOn` namespace). This is Gilbarg–Trudinger's Theorem 6.19 for `k = 0`,
-  under the sign condition `c ≤ 0`. It is how a solution obtained by other means, for instance a
-  weak solution shown to be `C²` in the interior, acquires `C^{2,α}` regularity up to the boundary.
+* *Classical solutions.* A function that is merely $`C^2` in $`\Omega`, with no bound on it or on
+  its derivatives, and solves $`L u = f` in $`\Omega` with $`u = \varphi` on $`\partial\Omega` for
+  $`f \in C^{0,\alpha}(\Omega)` and $`\varphi \in C^{2,\alpha}(\Omega)`, agrees on $`\Omega` with an
+  element of $`C^{2,\alpha}(\Omega)`
+  ({forward (full := TauCeti.CkHolderSpaceOn.exists_apply_eq_of_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_eq)}`exists_apply_eq_of_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_eq`,
+  in the {name}`TauCeti.CkHolderSpaceOn` namespace). This is Gilbarg–Trudinger's Theorem 6.19 for
+  $`k = 0`, under the sign condition $`c \le 0`. It is how a solution obtained by other means, for
+  instance a weak solution shown to be $`C^2` in the interior, acquires $`C^{2,\alpha}` regularity
+  up to the boundary.
 
 ## The argument
 
-* **The a priori estimate.** An element `u ∈ X` is the restriction of a function `w` that is `C²`
-  on the whole space, vanishes on `∂Ω` and has `D²w` `α`-Hölder on `closure Ω`
-  (`TauCeti.CkHolderSpaceOn.exists_contDiff_eq_of_mem_vanishingOnFrontierSubmodule`). The
-  coefficients extend from `Ω` to `α`-Hölder functions on `closure Ω` with the same norms
-  (`TauCeti.HolderSpace.exists_holderOnWith_closure_and_norm_le`), and ellipticity passes to
-  `closure Ω` by continuity. The global Schauder estimate with the maximum principle
-  (`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_add_fderiv_add_mul_of_nonpos`, in
-  the `TauCeti.PDE` namespace) then bounds `|w|`, `‖Dw‖`, `‖D²w‖` and the Hölder constant of `D²w`
-  on `closure Ω` by a multiple of the `C^{0,α}(Ω)` norm of `L u`, with a constant depending only on
-  the bounds on the coefficients.
-* **The method of continuity.** Along the segment `L_t = (1 - t) Δ + t L`, `t ∈ [0, 1]`, the
-  operator `L_t` has the coefficients `(1 - t) I + t a`, `t b` and `t c`
-  (`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_lineMap`). They are elliptic with constant
-  `min 1 λ`, bounded in norm by `1 + K`, and `t c ≤ 0`, so the a priori estimate holds along the
-  whole segment with one constant, and `L_0 = Δ` and `L_1 = L` are surjective together
-  (`ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`). Between two operators `L₀` and
-  `L₁` the coefficients along the segment are convex combinations of theirs, elliptic with constant
-  `min λ₀ λ₁` and bounded by a common bound on all the coefficient norms.
-* **Boundary values.** For `φ ∈ C^{2,α}(Ω)`, `u = φ + v` with `v ∈ X` solving `L v = f - L φ`.
-  Uniqueness is the maximum principle on `X`
-  (`TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`).
-* **Classical solutions.** Let `w ∈ C^{2,α}(Ω)` be the solution with the same data. The difference
-  `u - w` is `C²` in `Ω`, solves `L (u - w) = 0` there and tends to `0` at `∂Ω`, so the maximum
-  principle for such functions
-  (`TauCeti.CkHolderSpaceOn.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le`)
-  makes it vanish. Without `c ≤ 0`, Gilbarg–Trudinger instead prove the regularity locally at the
+* *The a priori estimate.* An element $`u \in X` is the restriction of a function $`w` that is
+  $`C^2` on the whole space, vanishes on $`\partial\Omega` and has $`D^2w` $`\alpha`-Hölder on
+  $`\operatorname{closure}(\Omega)`
+  ({name}`TauCeti.CkHolderSpaceOn.exists_contDiff_eq_of_mem_vanishingOnFrontierSubmodule`). The
+  coefficients extend from $`\Omega` to $`\alpha`-Hölder functions on
+  $`\operatorname{closure}(\Omega)` with the same norms
+  ({name}`TauCeti.HolderSpace.exists_holderOnWith_closure_and_norm_le`), and ellipticity passes to
+  $`\operatorname{closure}(\Omega)` by continuity. The global Schauder estimate with the maximum
+  principle
+  ({name (full := TauCeti.PDE.exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_add_fderiv_add_mul_of_nonpos)}`exists_abs_le_and_holderOnWith_iteratedFDeriv_two_closure_of_add_fderiv_add_mul_of_nonpos`,
+  in the TauCeti.PDE namespace) then bounds $`|w|`, $`\|Dw\|`, $`\|D^2w\|` and the Hölder constant
+  of $`D^2w` on $`\operatorname{closure}(\Omega)` by a multiple of the $`C^{0,\alpha}(\Omega)` norm
+  of $`L u`, with a constant depending only on the bounds on the coefficients.
+* *The method of continuity.* Along the segment $`L_t = (1 - t) \Delta + t L`, $`t \in [0, 1]`, the
+  operator $`L_t` has the coefficients $`(1 - t) I + t a`, $`t b` and $`t c`
+  ({name}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_lineMap`). They are elliptic with constant
+  $`\min(1, \lambda)`, bounded in norm by $`1 + K`, and $`t c \le 0`, so the a priori estimate holds
+  along the whole segment with one constant, and $`L_0 = \Delta` and $`L_1 = L` are surjective
+  together ({name}`ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`). Between two
+  operators $`L_0` and $`L_1` the coefficients along the segment are convex combinations of theirs,
+  elliptic with constant $`\min(\lambda_0, \lambda_1)` and bounded by a common bound on all the
+  coefficient norms.
+* *Boundary values.* For $`\varphi \in C^{2,\alpha}(\Omega)`, $`u = \varphi + v` with $`v \in X`
+  solving $`L v = f - L \varphi`. Uniqueness is the maximum principle on $`X`
+  ({name}`TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`).
+* *Classical solutions.* Let $`w \in C^{2,\alpha}(\Omega)` be the solution with the same data. The
+  difference $`u - w` is $`C^2` in $`\Omega`, solves $`L(u - w) = 0` there and tends to $`0` at
+  $`\partial\Omega`, so the maximum principle for such functions
+  ({name}`TauCeti.CkHolderSpaceOn.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le`)
+  makes it vanish. Without $`c \le 0`, Gilbarg–Trudinger instead prove the regularity locally at the
   boundary (Lemma 6.18), which is not done here.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity), Theorem 6.6 (the global Schauder estimate) and
-  Theorem 6.8 (solvability for `L` from solvability for `Δ`), Theorem 6.14 (the Dirichlet
-  problem in `C^{2,α}`) and Theorem 6.19 (regularity of classical solutions).
+  Theorem 6.8 (solvability for $`L` from solvability for $`\Delta`), Theorem 6.14 (the Dirichlet
+  problem in $`C^{2,\alpha}`) and Theorem 6.19 (regularity of classical solutions).
 -/
 
 public section
@@ -127,7 +145,7 @@ variable {n : ℕ} {α : ℝ≥0} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))
   [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 /-- The coefficients of the Laplacian, the constant identity matrix, are elliptic with constant
-`1`. -/
+$`1`. -/
 private theorem one_mul_norm_sq_le_toQuadraticForm'_const_one (x : Ω)
     (ξ : EuclideanSpace ℝ (Fin (n + 1))) :
     1 * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦
@@ -139,7 +157,8 @@ private theorem one_mul_norm_sq_le_toQuadraticForm'_const_one (x : Ω)
     simp [HolderSpace.const_apply]
   rw [hI, PDE.toQuadraticForm'_one, one_mul]
 
-/-- Ellipticity passes to `closure Ω` for continuous extensions of the coefficients. -/
+/-- Ellipticity passes to $`\operatorname{closure}(\Omega)` for continuous extensions of the
+coefficients. -/
 private theorem mul_norm_sq_le_toQuadraticForm'_of_mem_closure
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ}
     {A : Fin (n + 1) → Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
@@ -168,13 +187,16 @@ private theorem mul_norm_sq_le_toQuadraticForm'_of_mem_closure
 variable (hΩ : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E')
   (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
 
-/-- **The a priori estimate of the Dirichlet problem in `C^{2,α}(Ω)`.** Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and let `0 < λ` and `K` be given.
-There is a constant `C` such that for all coefficients `aⁱʲ`, `bⁱ`, `c` in `C^{0,α}(Ω)` with
-`λ ‖ξ‖² ≤ ξᵀ a ξ` on `Ω`, norms at most `K` and `c ≤ 0`, every `u ∈ C^{2,α}(Ω)` vanishing on `∂Ω`
-satisfies `‖u‖_{C^{2,α}(Ω)} ≤ C ‖L u‖_{C^{0,α}(Ω)}`, where
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`. The constant depends only on `Ω`, `α`, `λ` and `K`
-(Gilbarg–Trudinger, Theorem 6.6, with `sup |u|` bounded by the maximum principle). -/
+/-- *The a priori estimate of the Dirichlet problem in $`C^{2,\alpha}(\Omega)`.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and let $`0 < \lambda` and {lean}`K` be given. There is a constant $`C`
+such that for all coefficients $`a^{ij}`, $`b^i`, $`c` in $`C^{0,\alpha}(\Omega)` with
+$`\lambda \|\xi\|^2 \le \xi^T a \xi` on {lean}`Ω`, norms at most {lean}`K` and $`c \le 0`, every
+$`u \in C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` satisfies
+$`\|u\|_{C^{2,\alpha}(\Omega)} \le C \|L u\|_{C^{0,\alpha}(\Omega)}`, where
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`. The constant
+depends only on {lean}`Ω`, {lean}`α`, $`\lambda` and {lean}`K` (Gilbarg–Trudinger, Theorem 6.6, with
+$`\sup |u|` bounded by the maximum principle). -/
 theorem exists_norm_le_mul_norm_nonDivergenceOperatorL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) {lam : ℝ}
     (hlam : 0 < lam) (K : ℝ≥0) :
@@ -237,13 +259,16 @@ theorem exists_norm_le_mul_norm_nonDivergenceOperatorL (hα₀ : 0 < α) (hα₁
   · simpa [norm_iteratedFDeriv_one] using h1 x (subset_closure x.property)
   · exact_mod_cast h2' x (subset_closure x.property)
 
-/-- **The a priori estimate with boundary values.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded
-open set with `C^{2,α}` boundary, and let `0 < λ` and `K` be given. There is a constant `C` such
-that for all coefficients `aⁱʲ`, `bⁱ`, `c` in `C^{0,α}(Ω)` with `λ ‖ξ‖² ≤ ξᵀ a ξ` on `Ω`, norms at
-most `K` and `c ≤ 0`, and all `u, φ ∈ C^{2,α}(Ω)` with `u - φ` vanishing on `∂Ω`,
-`‖u‖_{C^{2,α}(Ω)} ≤ C (‖L u‖_{C^{0,α}(Ω)} + ‖φ‖_{C^{2,α}(Ω)})`, where
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`. The constant depends only on `Ω`, `α`, `λ` and `K`
-(Gilbarg–Trudinger, Theorem 6.6, with `sup |u|` bounded by the maximum principle). -/
+/-- *The a priori estimate with boundary values.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and let
+$`0 < \lambda` and {lean}`K` be given. There is a constant $`C` such that for all coefficients
+$`a^{ij}`, $`b^i`, $`c` in $`C^{0,\alpha}(\Omega)` with $`\lambda \|\xi\|^2 \le \xi^T a \xi` on
+{lean}`Ω`, norms at most {lean}`K` and $`c \le 0`, and all $`u, \varphi \in C^{2,\alpha}(\Omega)`
+with $`u - \varphi` vanishing on $`\partial\Omega`,
+$`\|u\|_{C^{2,\alpha}(\Omega)} \le C (\|L u\|_{C^{0,\alpha}(\Omega)} + \|\varphi\|_{C^{2,\alpha}(\Omega)})`,
+where $`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`. The
+constant depends only on {lean}`Ω`, {lean}`α`, $`\lambda` and {lean}`K` (Gilbarg–Trudinger, Theorem
+6.6, with $`\sup |u|` bounded by the maximum principle). -/
 theorem exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) {lam : ℝ}
     (hlam : 0 < lam) (K : ℝ≥0) :
@@ -283,9 +308,10 @@ theorem exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm (hα₀ : 0 < α
 
 /-! ### The a priori estimates normalized by the ellipticity constant -/
 
-/-- Dividing the coefficients by `λ` turns the hypotheses of the normalized estimates into those of
-the estimates at the ellipticity constant `1`: `a / λ` is elliptic with constant `1`, the norms of
-`a / λ`, `b / λ` and `c / λ` are at most `K`, and `c / λ ≤ 0`. -/
+/-- Dividing the coefficients by $`\lambda` turns the hypotheses of the normalized estimates into
+those of the estimates at the ellipticity constant $`1`: $`a / \lambda` is elliptic with constant
+$`1`, the norms of $`a / \lambda`, $`b / \lambda` and $`c / \lambda` are at most {lean}`K`, and
+$`c / \lambda \le 0`. -/
 private theorem holderSpace_inv_smul_coefficients_of_le_mul {K : ℝ≥0} {lam : ℝ} (hlam : 0 < lam)
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ} {b : Fin (n + 1) → HolderSpace α Ω ℝ}
     {c : HolderSpace α Ω ℝ}
@@ -311,19 +337,23 @@ private theorem holderSpace_inv_smul_coefficients_of_le_mul {K : ℝ≥0} {lam :
   · rw [HolderSpace.smul_apply, smul_eq_mul]
     exact mul_nonpos_of_nonneg_of_nonpos ht.le (hc x)
 
-/-- **The a priori estimate of the Dirichlet problem in `C^{2,α}(Ω)`, normalized by the ellipticity
-constant.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and
-let `K` be given. There is a constant `C`, depending only on `Ω`, `α` and `K`, such that for every
-`λ > 0` and all coefficients `aⁱʲ`, `bⁱ`, `c` in `C^{0,α}(Ω)` with `λ ‖ξ‖² ≤ ξᵀ a ξ` on `Ω`, norms
-at most `K λ` and `c ≤ 0`, every `u ∈ C^{2,α}(Ω)` vanishing on `∂Ω` satisfies
-`‖u‖_{C^{2,α}(Ω)} ≤ C ‖L u‖_{C^{0,α}(Ω)} / λ`, where `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`.
+/-- *The a priori estimate of the Dirichlet problem in $`C^{2,\alpha}(\Omega)`, normalized by the
+ellipticity constant.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded
+open set with $`C^{2,\alpha}` boundary, and let {lean}`K` be given. There is a constant $`C`,
+depending only on {lean}`Ω`, {lean}`α` and {lean}`K`, such that for every $`\lambda > 0` and all
+coefficients $`a^{ij}`, $`b^i`, $`c` in $`C^{0,\alpha}(\Omega)` with
+$`\lambda \|\xi\|^2 \le \xi^T a \xi` on {lean}`Ω`, norms at most $`K \lambda` and $`c \le 0`, every
+$`u \in C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` satisfies
+$`\|u\|_{C^{2,\alpha}(\Omega)} \le C \|L u\|_{C^{0,\alpha}(\Omega)} / \lambda`, where
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`.
 
-Replacing `(a, b, c)` by `(a / λ, b / λ, c / λ)` divides `L u` by `λ`
-(`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_smul`), so the estimate is invariant under this
-normalization. The ellipticity constant enters only through the bound `K` on the coefficient norms
-measured relative to `λ`, which also bounds the upper ellipticity constant by a multiple of `λ`.
-Compare `TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL`, whose constant
-depends on `λ` and `K` separately. -/
+Replacing $`(a, b, c)` by $`(a / \lambda, b / \lambda, c / \lambda)` divides $`L u` by $`\lambda`
+({name}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_smul`), so the estimate is invariant under
+this normalization. The ellipticity constant enters only through the bound {lean}`K` on the
+coefficient norms measured relative to $`\lambda`, which also bounds the upper ellipticity constant
+by a multiple of $`\lambda`. Compare
+{name}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL`, whose constant
+depends on $`\lambda` and {lean}`K` separately. -/
 theorem exists_norm_le_mul_norm_nonDivergenceOperatorL_of_le_mul (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (K : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {lam : ℝ}, 0 < lam → ∀ (a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ)
@@ -343,18 +373,20 @@ theorem exists_norm_le_mul_norm_nonDivergenceOperatorL_of_le_mul (hα₀ : 0 < �
     Real.norm_of_nonneg (inv_pos.2 hlam).le] at h
   exact h.trans_eq (by ring)
 
-/-- **The a priori estimate with boundary values, normalized by the ellipticity constant.** Let
-`0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and let `K` be given.
-There is a constant `C`, depending only on `Ω`, `α` and `K`, such that for every `λ > 0` and all
-coefficients `aⁱʲ`, `bⁱ`, `c` in `C^{0,α}(Ω)` with `λ ‖ξ‖² ≤ ξᵀ a ξ` on `Ω`, norms at most `K λ`
-and `c ≤ 0`, and all `u, φ ∈ C^{2,α}(Ω)` with `u - φ` vanishing on `∂Ω`,
-`‖u‖_{C^{2,α}(Ω)} ≤ C (‖L u‖_{C^{0,α}(Ω)} / λ + ‖φ‖_{C^{2,α}(Ω)})`, where
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`.
+/-- *The a priori estimate with boundary values, normalized by the ellipticity constant.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and let {lean}`K` be given. There is a constant $`C`, depending only on
+{lean}`Ω`, {lean}`α` and {lean}`K`, such that for every $`\lambda > 0` and all coefficients
+$`a^{ij}`, $`b^i`, $`c` in $`C^{0,\alpha}(\Omega)` with $`\lambda \|\xi\|^2 \le \xi^T a \xi` on
+{lean}`Ω`, norms at most $`K \lambda` and $`c \le 0`, and all $`u, \varphi \in C^{2,\alpha}(\Omega)`
+with $`u - \varphi` vanishing on $`\partial\Omega`,
+$`\|u\|_{C^{2,\alpha}(\Omega)} \le C (\|L u\|_{C^{0,\alpha}(\Omega)} / \lambda + \|\varphi\|_{C^{2,\alpha}(\Omega)})`,
+where $`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`.
 
-Dividing the coefficients by `λ` divides `L u` by `λ` and does not change the boundary values, so
-only the datum is measured relative to `λ`. Compare
-`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm`, whose constant
-depends on `λ` and `K` separately. -/
+Dividing the coefficients by $`\lambda` divides $`L u` by $`\lambda` and does not change the
+boundary values, so only the datum is measured relative to $`\lambda`. Compare
+{name}`TauCeti.CkHolderSpaceOn.exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm`, whose
+constant depends on $`\lambda` and {lean}`K` separately. -/
 theorem exists_norm_le_mul_norm_nonDivergenceOperatorL_add_norm_of_le_mul (hα₀ : 0 < α)
     (hα₁ : α < 1) (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     (K : ℝ≥0) :
@@ -381,9 +413,9 @@ section MethodOfContinuity
 
 variable (hα₁ : α < 1)
 
-/-- **The a priori estimate along the segment from the Laplacian.** For elliptic `a` and `c ≤ 0`
-there is `C` with `‖u‖ ≤ C ‖((1 - t) Δ + t L) u‖` for every `u ∈ C^{2,α}(Ω)` vanishing on `∂Ω` and
-every `t ∈ [0, 1]`. -/
+/-- *The a priori estimate along the segment from the Laplacian.* For elliptic {lean}`a` and
+$`c \le 0` there is $`C` with $`\|u\| \le C \|((1 - t) \Delta + t L) u\|` for every
+$`u \in C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` and every $`t \in [0, 1]`. -/
 private theorem exists_forall_norm_le_lineMap (hα₀ : 0 < α)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ} {b : Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -442,11 +474,13 @@ private theorem exists_forall_norm_le_lineMap (hα₀ : 0 < α)
       smul_eq_mul]
     exact mul_nonpos_of_nonneg_of_nonpos ht.1 (hc y)
 
-/-- **The method of continuity for the Dirichlet problem** (Gilbarg–Trudinger, Theorem 6.8). Let
-`0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and let
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` have coefficients in `C^{0,α}(Ω)` with `a` uniformly
-elliptic and `c ≤ 0`. Then `L` maps the elements of `C^{2,α}(Ω)` vanishing on `∂Ω` onto
-`C^{0,α}(Ω)` if and only if the Laplacian does. -/
+/-- *The method of continuity for the Dirichlet problem* (Gilbarg–Trudinger, Theorem 6.8). Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and let
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u` have coefficients
+in $`C^{0,\alpha}(\Omega)` with {lean}`a` uniformly elliptic and $`c \le 0`. Then $`L` maps the
+elements of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` onto $`C^{0,\alpha}(\Omega)` if
+and only if the Laplacian does. -/
 theorem surjective_nonDivergenceOperatorL_comp_subtypeL_iff (hα₀ : 0 < α)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ} {b : Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -461,12 +495,12 @@ theorem surjective_nonDivergenceOperatorL_comp_subtypeL_iff (hα₀ : 0 < α)
   obtain ⟨C, hC⟩ := exists_forall_norm_le_lineMap hΩ hb hα₁ hα₀ hbdry (b := b) hlam ha hc
   exact (ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap hC).symm
 
-/-- **The Dirichlet problem for `L` is well posed** (Gilbarg–Trudinger, Theorem 6.14). Under the
-hypotheses of `TauCeti.CkHolderSpaceOn.surjective_nonDivergenceOperatorL_comp_subtypeL_iff`, `L` is
-an isomorphism of Banach spaces from the elements of `C^{2,α}(Ω)` vanishing on `∂Ω` onto
-`C^{0,α}(Ω)`. The Laplacian is onto by Kellogg's theorem
-(`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`), and the method of continuity
-carries this to `L`. -/
+/-- *The Dirichlet problem for $`L` is well posed* (Gilbarg–Trudinger, Theorem 6.14). Under the
+hypotheses of {name}`TauCeti.CkHolderSpaceOn.surjective_nonDivergenceOperatorL_comp_subtypeL_iff`,
+$`L` is an isomorphism of Banach spaces from the elements of $`C^{2,\alpha}(\Omega)` vanishing on
+$`\partial\Omega` onto $`C^{0,\alpha}(\Omega)`. The Laplacian is onto by Kellogg's theorem
+({name}`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`), and the method of continuity
+carries this to $`L`. -/
 theorem isInvertible_nonDivergenceOperatorL_comp_subtypeL (hα₀ : 0 < α)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ} {b : Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -484,11 +518,13 @@ theorem isInvertible_nonDivergenceOperatorL_comp_subtypeL (hα₀ : 0 < α)
       exact surjective_laplacianL_comp_subtypeL hα₀ hα₁ hbdry hb)
   rwa [AffineMap.lineMap_apply_one] at h
 
-/-- **The Dirichlet problem with boundary values in `C^{2,α}(Ω)`.** Under the hypotheses of
-`TauCeti.CkHolderSpaceOn.isInvertible_nonDivergenceOperatorL_comp_subtypeL`, for every
-`f ∈ C^{0,α}(Ω)` and every `φ ∈ C^{2,α}(Ω)` there is exactly one `u ∈ C^{2,α}(Ω)` with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u = f` in `Ω` and `u = φ` on `∂Ω`, in the sense that `u - φ` vanishes
-on `∂Ω`. -/
+/-- *The Dirichlet problem with boundary values in $`C^{2,\alpha}(\Omega)`.* Under the hypotheses of
+{name}`TauCeti.CkHolderSpaceOn.isInvertible_nonDivergenceOperatorL_comp_subtypeL`, for every
+$`f \in C^{0,\alpha}(\Omega)` and every $`\varphi \in C^{2,\alpha}(\Omega)` there is exactly one
+$`u \in C^{2,\alpha}(\Omega)` with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u = f` in {lean}`Ω` and
+$`u = \varphi` on $`\partial\Omega`, in the sense that $`u - \varphi` vanishes on $`\partial\Omega`.
+-/
 theorem existsUnique_sub_mem_vanishingOnFrontierSubmodule_and_nonDivergenceOperatorL_eq
     (hα₀ : 0 < α) (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ} {b : Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -511,13 +547,15 @@ theorem existsUnique_sub_mem_vanishingOnFrontierSubmodule_and_nonDivergenceOpera
     (by rw [map_sub, hLu, hv])
   rw [← h, sub_add_cancel]
 
-/-- **The method of continuity between two operators.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set with `C^{2,α}` boundary, and let `L₀ u = ∑ᵢⱼ a₀ⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ b₀ⁱ ∂ᵢu + c₀ u` and
-`L₁ u = ∑ᵢⱼ a₁ⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ b₁ⁱ ∂ᵢu + c₁ u` have coefficients in the bounded `α`-Hölder functions
-on `Ω`, with `a₀` and `a₁` uniformly elliptic with constants `λ₀ > 0` and `λ₁ > 0` and
-`c₀, c₁ ≤ 0`. Then the Dirichlet problem `L₀ u = f` in `Ω`, `u = 0` on `∂Ω`, has a solution
-`u ∈ C^{2,α}(Ω)` for every `f ∈ C^{0,α}(Ω)` if and only if the Dirichlet problem for `L₁` does
-(Gilbarg–Trudinger, Theorems 5.2 and 6.8). -/
+/-- *The method of continuity between two operators.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and let
+$`L_0 u = \sum_{i,j} a_0^{ij} \partial_i \partial_j u + \sum_i b_0^i \partial_i u + c_0 u` and
+$`L_1 u = \sum_{i,j} a_1^{ij} \partial_i \partial_j u + \sum_i b_1^i \partial_i u + c_1 u` have
+coefficients in the bounded {lean}`α`-Hölder functions on {lean}`Ω`, with {lean}`a₀` and {lean}`a₁`
+uniformly elliptic with constants $`\lambda_0 > 0` and $`\lambda_1 > 0` and $`c_0, c_1 \le 0`. Then
+the Dirichlet problem $`L_0 u = f` in {lean}`Ω`, $`u = 0` on $`\partial\Omega`, has a solution
+$`u \in C^{2,\alpha}(\Omega)` for every $`f \in C^{0,\alpha}(\Omega)` if and only if the Dirichlet
+problem for $`L_1` does (Gilbarg–Trudinger, Theorems 5.2 and 6.8). -/
 theorem forall_exists_nonDivergenceOperatorL_eq_iff (hα₀ : 0 < α)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) {lam₀ lam₁ : ℝ}
     (hlam₀ : 0 < lam₀) (hlam₁ : 0 < lam₁) {a₀ a₁ : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -584,13 +622,15 @@ theorem forall_exists_nonDivergenceOperatorL_eq_iff (hα₀ : 0 < α)
       smul_eq_mul]
     nlinarith [hc₀ x, hc₁ x, ht.1, ht.2]
 
-/-- **Reduction of the Dirichlet problem to Poisson's equation.** Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and let
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` have coefficients in the bounded `α`-Hölder functions on
-`Ω`, with `a` uniformly elliptic and `c ≤ 0`. Then the Dirichlet problem `L u = f` in `Ω`, `u = 0`
-on `∂Ω`, has a solution `u ∈ C^{2,α}(Ω)` for every `f ∈ C^{0,α}(Ω)` if and only if the Dirichlet
-problem for Poisson's equation `Δu = f` does (Gilbarg–Trudinger, Theorem 6.8, for zero boundary
-values). The solution is unique (`TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`). -/
+/-- *Reduction of the Dirichlet problem to Poisson's equation.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and let
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u` have coefficients
+in the bounded {lean}`α`-Hölder functions on {lean}`Ω`, with {lean}`a` uniformly elliptic and
+$`c \le 0`. Then the Dirichlet problem $`L u = f` in {lean}`Ω`, $`u = 0` on $`\partial\Omega`, has a
+solution $`u \in C^{2,\alpha}(\Omega)` for every $`f \in C^{0,\alpha}(\Omega)` if and only if the
+Dirichlet problem for Poisson's equation $`\Delta u = f` does (Gilbarg–Trudinger, Theorem 6.8, for
+zero boundary values). The solution is unique
+({name}`TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`). -/
 theorem forall_exists_nonDivergenceOperatorL_eq_iff_laplacianL (hα₀ : 0 < α)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) {lam : ℝ}
     (hlam : 0 < lam) {a : Fin (n + 1) → Fin (n + 1) → HolderSpace α Ω ℝ}
@@ -608,9 +648,10 @@ theorem forall_exists_nonDivergenceOperatorL_eq_iff_laplacianL (hα₀ : 0 < α)
 
 end MethodOfContinuity
 
-/-- **The Dirichlet problem for the Laplacian with zero boundary values.** Let `0 < α < 1` and let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary. The Laplacian is an isomorphism of
-Banach spaces from the elements of `C^{2,α}(Ω)` vanishing on `∂Ω` onto `C^{0,α}(Ω)`. -/
+/-- *The Dirichlet problem for the Laplacian with zero boundary values.* Let $`0 < \alpha < 1` and
+let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary. The
+Laplacian is an isomorphism of Banach spaces from the elements of $`C^{2,\alpha}(\Omega)` vanishing
+on $`\partial\Omega` onto $`C^{0,\alpha}(\Omega)`. -/
 theorem isInvertible_laplacianL_comp_subtypeL (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
@@ -621,15 +662,18 @@ theorem isInvertible_laplacianL_comp_subtypeL (hα₀ : 0 < α) (hα₁ : α < 1
     (c := 0) one_pos one_mul_norm_sq_le_toQuadraticForm'_const_one fun _ ↦ le_rfl
   rwa [nonDivergenceOperatorL_eq_laplacianL] at h
 
-/-- **Classical solutions of the Dirichlet problem lie in `C^{2,α}(Ω)`** (Gilbarg–Trudinger,
-Theorem 6.19 for `k = 0`, here under the sign condition `c ≤ 0`). Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary, and let
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` have coefficients in `C^{0,α}(Ω)`, with `a` uniformly
-elliptic and `c ≤ 0`. Let `f ∈ C^{0,α}(Ω)` and `φ ∈ C^{2,α}(Ω)`, and let `u` be a function that is
-`C²` on `Ω`, solves `L u = f` in `Ω` and equals `φ` on `∂Ω`, in the sense that `u - φ` tends to `0`
-at every frontier point from inside `Ω`. Nothing else is assumed of `u`: no bound on it or on its
-derivatives. Then `u` agrees on `Ω` with an element of `C^{2,α}(Ω)`, so its derivatives through
-order two are bounded on `Ω` and its second derivative is `α`-Hölder on `Ω`. -/
+/-- *Classical solutions of the Dirichlet problem lie in $`C^{2,\alpha}(\Omega)`*
+(Gilbarg–Trudinger, Theorem 6.19 for $`k = 0`, here under the sign condition $`c \le 0`). Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and let
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u` have coefficients
+in $`C^{0,\alpha}(\Omega)`, with {lean}`a` uniformly elliptic and $`c \le 0`. Let
+$`f \in C^{0,\alpha}(\Omega)` and $`\varphi \in C^{2,\alpha}(\Omega)`, and let {lean}`u` be a
+function that is $`C^2` on {lean}`Ω`, solves $`L u = f` in {lean}`Ω` and equals {lean}`φ` on
+$`\partial\Omega`, in the sense that $`u - \varphi` tends to $`0` at every frontier point from
+inside {lean}`Ω`. Nothing else is assumed of {lean}`u`: no bound on it or on its derivatives. Then
+{lean}`u` agrees on {lean}`Ω` with an element of $`C^{2,\alpha}(\Omega)`, so its derivatives through
+order two are bounded on {lean}`Ω` and its second derivative is {lean}`α`-Hölder on {lean}`Ω`. -/
 theorem exists_apply_eq_of_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_eq (hα₀ : 0 < α)
     (hα₁ : α < 1) (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)

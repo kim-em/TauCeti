@@ -10,71 +10,80 @@ import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.InnerProductSpace.Harmonic.RemovableSingularity
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular boundary points
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space. A point `ξ` of
-`frontier Ω` is *regular* when it admits a barrier relative to `Ω` (`TauCeti.IsBarrier`): a
-superharmonic function on `Ω`, continuous on `closure Ω`, vanishing at `ξ` and positive on the
-rest of `closure Ω`. Perron's method
-(`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`) solves the Dirichlet problem
-for continuous data on a bounded open set all of whose boundary points are regular. This file
-proves two complements from Gilbarg–Trudinger, Section 2.8.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space. A point $`\xi` of
+$`\operatorname{frontier}(\Omega)` is _regular_ when it admits a barrier relative to $`\Omega`
+({name}`TauCeti.IsBarrier`): a superharmonic function on $`\Omega`, continuous on
+$`\operatorname{closure}(\Omega)`, vanishing at $`\xi` and positive on the rest of
+$`\operatorname{closure}(\Omega)`. Perron's method
+({name}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`) solves the Dirichlet
+problem for continuous data on a bounded open set all of whose boundary points are regular. This
+file proves two complements from Gilbarg–Trudinger, Section 2.8.
 
-**Regularity is local.** A barrier needs only to be constructed near `ξ`: if `ξ` admits a
-barrier relative to `Ω ∩ V` for a neighbourhood `V` of `ξ`, it admits one relative to `Ω`
-(`TauCeti.IsBarrier.exists_isBarrier_of_inter`). With `B = ball ξ ρ ⊆ V` and `m > 0` the minimum
-of the local barrier `w` over the points of `closure (Ω ∩ B)` at distance at least `ρ / 2` from
-`ξ`, the function equal to `min m w` on `B` and to `m` outside `B` is a barrier relative to `Ω`.
-It is superharmonic since it is the minimum of two superharmonic functions on `Ω ∩ B` and the
-constant `m` near every point of `Ω` outside `ball ξ (ρ / 2)`, and superharmonicity is a local
-property (`TauCeti.subharmonicOn_of_locally_subharmonicOn`). Consequently two open sets that
-coincide near `ξ` have the same regularity at `ξ` (`TauCeti.exists_isBarrier_iff_of_inter_eq`).
+*Regularity is local.* A barrier needs only to be constructed near $`\xi`: if $`\xi` admits a
+barrier relative to $`\Omega \cap V` for a neighbourhood $`V` of $`\xi`, it admits one relative to
+$`\Omega` ({forward}`TauCeti.IsBarrier.exists_isBarrier_of_inter`). With
+$`B = \operatorname{ball}(\xi, \rho) \subseteq V` and $`m > 0` the minimum of the local barrier $`w`
+over the points of $`\operatorname{closure}(\Omega \cap B)` at distance at least $`\rho / 2` from
+$`\xi`, the function equal to $`\min(m, w)` on $`B` and to $`m` outside $`B` is a barrier relative
+to $`\Omega`. It is superharmonic since it is the minimum of two superharmonic functions on
+$`\Omega \cap B` and the constant $`m` near every point of $`\Omega` outside
+$`\operatorname{ball}(\xi, \rho / 2)`, and superharmonicity is a local property
+({name}`TauCeti.subharmonicOn_of_locally_subharmonicOn`). Consequently two open sets that coincide
+near $`\xi` have the same regularity at $`\xi`
+({forward}`TauCeti.exists_isBarrier_iff_of_inter_eq`).
 
-**Regularity is necessary.** If the Dirichlet problem on the bounded open set `Ω` is solvable
-for every continuous boundary datum, then every boundary point is regular: the solution `u`
-with datum `x ↦ dist x ξ` is itself a barrier at `ξ`
-(`InnerProductSpace.HarmonicOnNhd.isBarrier`). Indeed `x ↦ dist x ξ` is continuous and convex,
-hence subharmonic (`ConvexOn.subharmonicOn`), so the comparison principle gives
-`dist x ξ ≤ u x` on `closure Ω`. Together with Perron's method this characterizes the bounded
-open sets on which the Dirichlet problem is solvable for all continuous data
-(`TauCeti.forall_mem_frontier_exists_isBarrier_iff`).
+*Regularity is necessary.* If the Dirichlet problem on the bounded open set $`\Omega` is solvable
+for every continuous boundary datum, then every boundary point is regular: the solution $`u` with
+datum $`x \mapsto \operatorname{dist} x \xi` is itself a barrier at $`\xi`
+({forward}`InnerProductSpace.HarmonicOnNhd.isBarrier`). Indeed
+$`x \mapsto \operatorname{dist} x \xi` is continuous and convex, hence subharmonic
+({name}`ConvexOn.subharmonicOn`), so the comparison principle gives
+$`\operatorname{dist} x \xi \le u x` on $`\operatorname{closure}(\Omega)`. Together with Perron's
+method this characterizes the bounded open sets on which the Dirichlet problem is solvable for all
+continuous data ({forward}`TauCeti.forall_mem_frontier_exists_isBarrier_iff`).
 
-**Isolated boundary points.** In dimension at least two, a point `ξ` with a punctured
-neighbourhood inside `Ω` admits no barrier (`TauCeti.not_isBarrier_of_mem_nhdsNE`). A barrier `w`
-has a positive minimum `m` on a small sphere about `ξ`, and since a single point does not affect
-the maximum principle (`TauCeti.SubharmonicOn.le_of_le_frontier_of_isBoundedUnder`), the
-superharmonic `w` stays above `m` on the punctured ball, so `w ξ ≥ m > 0` by continuity.
+*Isolated boundary points.* In dimension at least two, a point $`\xi` with a punctured neighbourhood
+inside $`\Omega` admits no barrier ({forward}`TauCeti.not_isBarrier_of_mem_nhdsNE`). A barrier $`w`
+has a positive minimum $`m` on a small sphere about $`\xi`, and since a single point does not affect
+the maximum principle ({name}`TauCeti.SubharmonicOn.le_of_le_frontier_of_isBoundedUnder`), the
+superharmonic $`w` stays above $`m` on the punctured ball, so $`w \xi \ge m > 0` by continuity.
 Consequently the Dirichlet problem on a bounded open set with an isolated boundary point is not
 solvable for some continuous boundary datum
-(`TauCeti.exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier`). In dimension one
-the opposite holds: `x ↦ ‖x - ξ‖` is a barrier at every point `ξ ∉ Ω`
-(`TauCeti.isBarrier_norm_sub_of_finrank_eq_one`), so every boundary point of every open subset of
-a line is regular.
+({forward}`TauCeti.exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier`). In
+dimension one the opposite holds: $`x \mapsto \|x - \xi\|` is a barrier at every point
+$`\xi \notin \Omega` ({forward}`TauCeti.isBarrier_norm_sub_of_finrank_eq_one`), so every boundary
+point of every open subset of a line is regular.
 
 ## Main declarations
 
-* `TauCeti.IsBarrier.exists_isBarrier_of_inter`: a local barrier yields a barrier.
-* `TauCeti.exists_isBarrier_iff_of_inter_eq`: regularity depends only on `Ω` near the point.
-* `InnerProductSpace.HarmonicOnNhd.isBarrier`: the harmonic function with boundary values
-  `dist x ξ` is a barrier at `ξ`.
-* `TauCeti.forall_mem_frontier_exists_isBarrier_iff`: **the Dirichlet problem on a bounded open
-  set is solvable for all continuous boundary data exactly when every boundary point is
-  regular.**
-* `TauCeti.not_isBarrier_of_mem_nhdsNE`: in dimension at least two, an isolated boundary point
-  is irregular.
-* `TauCeti.exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier`: the Dirichlet
-  problem on a bounded open set with an isolated boundary point is not solvable for some
+* {forward}`TauCeti.IsBarrier.exists_isBarrier_of_inter`: a local barrier yields a barrier.
+* {forward}`TauCeti.exists_isBarrier_iff_of_inter_eq`: regularity depends only on $`\Omega` near the
+  point.
+* {forward}`InnerProductSpace.HarmonicOnNhd.isBarrier`: the harmonic function with boundary values
+  $`\operatorname{dist} x \xi` is a barrier at $`\xi`.
+* {forward}`TauCeti.forall_mem_frontier_exists_isBarrier_iff`: *the Dirichlet problem on a bounded
+  open set is solvable for all continuous boundary data exactly when every boundary point is
+  regular.*
+* {forward}`TauCeti.not_isBarrier_of_mem_nhdsNE`: in dimension at least two, an isolated boundary
+  point is irregular.
+* {forward}`TauCeti.exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier`: the
+  Dirichlet problem on a bounded open set with an isolated boundary point is not solvable for some
   continuous boundary datum.
-* `TauCeti.isBarrier_norm_sub_of_finrank_eq_one`: in dimension one, every point outside `Ω` is
-  regular.
+* {forward}`TauCeti.isBarrier_norm_sub_of_finrank_eq_one`: in dimension one, every point outside
+  $`\Omega` is regular.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8, the remarks following Lemma 2.13 and Theorem 2.14.
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137,
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137,
   Chapter 2 (bounded isolated singularities of harmonic functions are removable).
 -/
 
@@ -88,9 +97,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {Ω Ω' V : Set E} {u w : E → ℝ} {ξ : E}
 
 open scoped Classical in
-/-- Gluing a barrier `w` relative to `Ω ∩ ball ξ ρ` with a constant: if `m > 0` lies below `w` at
-the points of `closure (Ω ∩ ball ξ ρ)` at distance at least `ρ / 2` from `ξ`, the function equal
-to `min m w` on `ball ξ ρ` and to `m` outside it is a barrier relative to `Ω`. -/
+/-- Gluing a barrier {lean}`w` relative to {lean}`Ω ∩ ball ξ ρ` with a constant: if $`m > 0` lies
+below {lean}`w` at the points of {lean}`closure (Ω ∩ ball ξ ρ)` at distance at least $`\rho / 2`
+from {lean}`ξ`, the function equal to $`\min(m, w)` on {lean}`ball ξ ρ` and to {lean}`m` outside it
+is a barrier relative to {lean}`Ω`. -/
 private lemma isBarrier_ite_min (hΩ : IsOpen Ω) {ρ m : ℝ} (hρ : 0 < ρ)
     (hw : IsBarrier (Ω ∩ ball ξ ρ) ξ w) (hm : 0 < m)
     (hmw : ∀ x ∈ closure (Ω ∩ ball ξ ρ) \ ball ξ (ρ / 2), m ≤ w x) :
@@ -141,8 +151,9 @@ private lemma isBarrier_ite_min (hΩ : IsOpen Ω) {ρ m : ℝ} (hρ : 0 < ρ)
     · have hWx : W x = m := ite_eq_right_iff.2 (absurd · hxρ)
       exact hWx ▸ hm
 
-/-- **A local barrier yields a barrier.** If `ξ` admits a barrier relative to `Ω ∩ V` for some
-neighbourhood `V` of `ξ`, then `ξ` admits a barrier relative to the open set `Ω`. -/
+/-- *A local barrier yields a barrier.* If {lean}`ξ` admits a barrier relative to $`\Omega \cap V`
+for some neighbourhood {lean}`V` of {lean}`ξ`, then {lean}`ξ` admits a barrier relative to the open
+set {lean}`Ω`. -/
 theorem IsBarrier.exists_isBarrier_of_inter (hΩ : IsOpen Ω) (hV : V ∈ 𝓝 ξ)
     (hw : IsBarrier (Ω ∩ V) ξ w) : ∃ W, IsBarrier Ω ξ W := by
   obtain ⟨ρ, hρ, hρV⟩ := Metric.mem_nhds_iff.1 hV
@@ -157,17 +168,18 @@ theorem IsBarrier.exists_isBarrier_of_inter (hΩ : IsOpen Ω) (hV : V ∈ 𝓝 �
     fun x hx ↦ hw'.pos x hx.1 fun h ↦ hx.2 (h ▸ mem_ball_self (half_pos hρ))
   exact ⟨_, isBarrier_ite_min hΩ hρ hw' hm hmw⟩
 
-/-- **Regularity is a local property.** If the open sets `Ω` and `Ω'` coincide on a neighbourhood
-`V` of `ξ`, then `ξ` admits a barrier relative to `Ω` exactly when it admits one relative to
-`Ω'`. -/
+/-- *Regularity is a local property.* If the open sets {lean}`Ω` and {lean}`Ω'` coincide on a
+neighbourhood {lean}`V` of {lean}`ξ`, then {lean}`ξ` admits a barrier relative to {lean}`Ω` exactly
+when it admits one relative to {lean}`Ω'`. -/
 theorem exists_isBarrier_iff_of_inter_eq (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hV : V ∈ 𝓝 ξ)
     (h : Ω ∩ V = Ω' ∩ V) : (∃ w, IsBarrier Ω ξ w) ↔ ∃ w, IsBarrier Ω' ξ w :=
   ⟨fun ⟨_, hw⟩ ↦ (h ▸ hw.mono inter_subset_left).exists_isBarrier_of_inter hΩ' hV,
     fun ⟨_, hw⟩ ↦ (h.symm ▸ hw.mono inter_subset_left).exists_isBarrier_of_inter hΩ hV⟩
 
-/-- **The solution with boundary values `dist x ξ` is a barrier at `ξ`.** Let `Ω` be a bounded
-open set and `ξ ∈ frontier Ω`. A function harmonic in `Ω`, continuous on `closure Ω` and equal to
-`dist x ξ` at every `x ∈ frontier Ω` is a barrier at `ξ` relative to `Ω`. -/
+/-- *The solution with boundary values $`\operatorname{dist} x \xi` is a barrier at {lean}`ξ`.* Let
+{lean}`Ω` be a bounded open set and {lean}`ξ ∈ frontier Ω`. A function harmonic in {lean}`Ω`,
+continuous on {lean}`closure Ω` and equal to $`\operatorname{dist} x \xi` at every
+$`x \in \operatorname{frontier}(\Omega)` is a barrier at {lean}`ξ` relative to {lean}`Ω`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.isBarrier (hu : HarmonicOnNhd u Ω)
     (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (huc : ContinuousOn u (closure Ω))
     (hξ : ξ ∈ frontier Ω) (hug : ∀ x ∈ frontier Ω, u x = dist x ξ) : IsBarrier Ω ξ u := by
@@ -181,10 +193,11 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.isBarrier (hu : HarmonicOnNhd u �
     (fun y hy ↦ (hug y hy).ge) x hx
   exact (dist_pos.2 hxξ).trans_le hle
 
-/-- **Characterization of regularity** (Gilbarg–Trudinger, Theorem 2.14). On a bounded open set
-`Ω`, the Dirichlet problem `Δu = 0` in `Ω`, `u = g` on `frontier Ω`, has a solution harmonic in
-`Ω` and continuous on `closure Ω` for every boundary datum `g` continuous on `frontier Ω` if and
-only if every boundary point of `Ω` admits a barrier. -/
+/-- *Characterization of regularity* (Gilbarg–Trudinger, Theorem 2.14). On a bounded open set
+{lean}`Ω`, the Dirichlet problem $`\Delta u = 0` in {lean}`Ω`, $`u = g` on {lean}`frontier Ω`, has a
+solution harmonic in {lean}`Ω` and continuous on {lean}`closure Ω` for every boundary datum $`g`
+continuous on {lean}`frontier Ω` if and only if every boundary point of {lean}`Ω` admits a barrier.
+-/
 theorem forall_mem_frontier_exists_isBarrier_iff (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) :
     (∀ ξ ∈ frontier Ω, ∃ w, IsBarrier Ω ξ w) ↔
       ∀ g : E → ℝ, ContinuousOn g (frontier Ω) →
@@ -196,8 +209,9 @@ theorem forall_mem_frontier_exists_isBarrier_iff (hΩ : IsOpen Ω) (hb : Bornolo
 
 /-! ### Isolated boundary points -/
 
-/-- **An isolated boundary point is irregular.** In dimension at least two, if `Ω` contains a
-punctured neighbourhood of `ξ`, then no function is a barrier at `ξ` relative to `Ω`. -/
+/-- *An isolated boundary point is irregular.* In dimension at least two, if {lean}`Ω` contains a
+punctured neighbourhood of {lean}`ξ`, then no function is a barrier at {lean}`ξ` relative to
+{lean}`Ω`. -/
 theorem not_isBarrier_of_mem_nhdsNE (hE : 2 ≤ Module.finrank ℝ E) (hΩ : Ω ∈ 𝓝[≠] ξ)
     (w : E → ℝ) : ¬IsBarrier Ω ξ w := by
   intro hw
@@ -243,10 +257,11 @@ theorem not_isBarrier_of_mem_nhdsNE (hE : 2 ≤ Module.finrank ℝ E) (hΩ : Ω 
   rw [hw.apply_self] at this
   linarith
 
-/-- **The Dirichlet problem fails at an isolated boundary point.** In dimension at least two, let
-`Ω` be a bounded open set containing a punctured neighbourhood of a point `ξ ∉ Ω`. Then there is a
-boundary datum `g`, continuous on `frontier Ω`, for which no function harmonic in `Ω` and
-continuous on `closure Ω` equals `g` on `frontier Ω`. -/
+/-- *The Dirichlet problem fails at an isolated boundary point.* In dimension at least two, let
+{lean}`Ω` be a bounded open set containing a punctured neighbourhood of a point
+$`\xi \notin \Omega`. Then there is a boundary datum $`g`, continuous on {lean}`frontier Ω`, for
+which no function harmonic in {lean}`Ω` and continuous on {lean}`closure Ω` equals $`g` on
+{lean}`frontier Ω`. -/
 theorem exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier
     (hE : 2 ≤ Module.finrank ℝ E) (hΩo : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hΩ : Ω ∈ 𝓝[≠] ξ) (hξΩ : ξ ∉ Ω) :
@@ -258,9 +273,9 @@ theorem exists_continuousOn_frontier_not_exists_harmonicOnNhd_eqOn_frontier
   obtain ⟨w, hw⟩ := (forall_mem_frontier_exists_isBarrier_iff hΩo hb).2 h ξ hξ
   exact not_isBarrier_of_mem_nhdsNE hE hΩ w hw
 
-/-- **In dimension one every point is regular.** If `E` is one-dimensional and `ξ ∉ Ω`, then
-`x ↦ ‖x - ξ‖` is a barrier at `ξ` relative to `Ω`: it is affine, hence harmonic, on each side of
-`ξ`. -/
+/-- *In dimension one every point is regular.* If {lean}`E` is one-dimensional and
+$`\xi \notin \Omega`, then $`x \mapsto \|x - \xi\|` is a barrier at {lean}`ξ` relative to {lean}`Ω`:
+it is affine, hence harmonic, on each side of {lean}`ξ`. -/
 theorem isBarrier_norm_sub_of_finrank_eq_one (hE : Module.finrank ℝ E = 1) (hξ : ξ ∉ Ω) :
     IsBarrier Ω ξ fun x ↦ ‖x - ξ‖ := by
   have hH : HarmonicOnNhd (fun x ↦ ‖x - ξ‖) {ξ}ᶜ := by

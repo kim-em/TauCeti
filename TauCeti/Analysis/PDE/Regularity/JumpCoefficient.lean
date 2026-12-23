@@ -20,68 +20,77 @@ import TauCeti.Analysis.Sobolev.W1p.LevelSet
 import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# De Giorgi's theorem and failure of `H²` regularity for a coefficient with a jump
+# De Giorgi's theorem and failure of $`H^2` regularity for a coefficient with a jump
 
 This file runs the energy method and De Giorgi's theorem on an explicit equation whose coefficient
 is discontinuous, so that no regularity theory for continuous coefficients applies to it, and shows
-that interior `H²` regularity fails for the same coefficient.
+that interior $`H^2` regularity fails for the same coefficient.
 
-The coefficient field is `TauCeti.PDE.jumpCoefficient n`, the matrix `κ(x) I` on `ℝⁿ⁺¹` with
-`κ(x) = 1` on the open half-space `{x₀ > 0}` and `κ(x) = 2` on its complement. It is measurable
-and uniformly elliptic with constants `1` and `2`, and it is discontinuous at every point of the
-hyperplane `{x₀ = 0}` (`TauCeti.PDE.not_continuousAt_jumpCoefficient`), in particular inside the
-unit ball.
+The coefficient field is {forward_lean}`TauCeti.PDE.jumpCoefficient n`, the matrix $`\kappa(x) I` on
+$`\mathbb{R}^{n+1}` with $`\kappa(x) = 1` on the open half-space $`\{x_0 > 0\}` and $`\kappa(x) = 2`
+on its complement. It is measurable and uniformly elliptic with constants $`1` and $`2`, and it is
+discontinuous at every point of the hyperplane $`\{x_0 = 0\}`
+({forward}`TauCeti.PDE.not_continuousAt_jumpCoefficient`), in particular inside the unit ball.
 
-On a bounded nonempty open set `Ω`, consider the Dirichlet problem
+On a bounded nonempty open set $`\Omega`, consider the Dirichlet problem
 
-`-div(κ ∇u) = 0` in `Ω`, `u = x₀` on `∂Ω`,
+$`-\operatorname{div}(\kappa \nabla u) = 0` in $`\Omega`, $`u = x_0` on $`\partial\Omega`,
 
-in its weak form: `u ∈ H¹(Ω)`, `u - g ∈ H¹₀(Ω)` for a function `g ∈ H¹(Ω)` equal to the
-coordinate `x₀` almost everywhere, and `∫_Ω κ ∇u · ∇v = 0` for every `v ∈ H¹₀(Ω)`.
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_jumpCoefficient` proves:
+in its weak form: $`u \in H^1(\Omega)`, $`u - g \in H^1_0(\Omega)` for a function
+$`g \in H^1(\Omega)` equal to the coordinate $`x_0` almost everywhere, and
+$`\int_{\Omega} \kappa \nabla u \cdot \nabla v = 0` for every $`v \in H^1_0(\Omega)`.
+{forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_jumpCoefficient` proves:
 
 * the problem has exactly one weak solution, by Lax–Milgram; a priori it is only known to lie in
-  `H¹(Ω)`;
-* the solution is not constant, since a constant minus `x₀` is not in `H¹₀(Ω)`
-  (`TauCeti.W1p0.not_exists_value_ae_eq_const_of_inner_gradient_eq_one`);
+  $`H^1(\Omega)`;
+* the solution is not constant, since a constant minus $`x_0` is not in $`H^1_0(\Omega)`
+  ({name}`TauCeti.W1p0.not_exists_value_ae_eq_const_of_inner_gradient_eq_one`);
 * by De Giorgi's theorem its precise representative is Hölder continuous on every compact subset
-  of `Ω`, with an exponent `α ∈ (0, 1]` depending only on the dimension.
+  of $`\Omega`, with an exponent $`\alpha \in (0, 1]` depending only on the dimension.
 
-For this coefficient De Giorgi's theorem gives Hölder continuity, but `H²` regularity fails near
-the jump: weak solutions need not lie in `H²`. The function `u(x) = κ(x)⁻¹ x₀`
-(`TauCeti.PDE.jumpSolution`), equal to `x₀` where `x₀ > 0` and to `x₀ / 2` elsewhere, has the
-constant flux `κ ∇u = e₀`, so on every bounded open set it is a weak solution of
-`-div(κ ∇u) = 0` (`TauCeti.PDE.energyFormH1_jumpCoefficient_eq_zero`). Its weak derivative
-`∂₀u = κ⁻¹` jumps across the hyperplane, and no element of `W^{2,p}(V)`, for any `1 ≤ p < ∞`,
-agrees with `u` on an open set `V` meeting the hyperplane
-(`TauCeti.PDE.not_exists_wkp_two_value_ae_eq_jumpSolution`). Together
-(`TauCeti.PDE.exists_energyFormH1_jumpCoefficient_eq_zero_not_exists_wkp_two`) this shows that the
-interior `H²` regularity theorem for Lipschitz coefficients
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`) does not
-extend to bounded measurable ones. In dimension one this is the coefficient `1 + 1_{x ≤ 0}` on an
-interval around `0`.
+For this coefficient De Giorgi's theorem gives Hölder continuity, but $`H^2` regularity fails near
+the jump: weak solutions need not lie in $`H^2`. The function $`u(x) = \kappa(x)^{-1} x_0`
+({forward}`TauCeti.PDE.jumpSolution`), equal to $`x_0` where $`x_0 > 0` and to $`x_0 / 2` elsewhere,
+has the constant flux $`\kappa \nabla u = e_0`, so on every bounded open set it is a weak solution
+of $`-\operatorname{div}(\kappa \nabla u) = 0`
+({forward}`TauCeti.PDE.energyFormH1_jumpCoefficient_eq_zero`). Its weak derivative
+$`\partial_0 u = \kappa^{-1}` jumps across the hyperplane, and no element of $`W^{2,p}(V)`, for any
+$`1 \le p < \infty`, agrees with $`u` on an open set $`V` meeting the hyperplane
+({forward}`TauCeti.PDE.not_exists_wkp_two_value_ae_eq_jumpSolution`). Together
+({forward}`TauCeti.PDE.exists_energyFormH1_jumpCoefficient_eq_zero_not_exists_wkp_two`) this shows
+that the interior $`H^2` regularity theorem for Lipschitz coefficients
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Interior.Basic")}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`)
+does not extend to bounded measurable ones. In dimension one this is the coefficient
+$`1 + 1_{x \le 0}` on an interval around $`0`.
 
-Cutting the explicit solution off by a smooth `χ`, equal to `1` near a compact `K ⊆ Ω` and
-compactly supported in `Ω`, gives `u₀ = χ u ∈ H¹₀(Ω)` with flux `κ ∇u₀ = ∇(x₀ χ)`. So `u₀` is a
-weak solution of `-div(κ ∇u₀) = f` with `f = -Δ(x₀ χ) ∈ L²(Ω)`, and it equals `u` on `K`
-(`TauCeti.PDE.exists_w1p0_forall_energyFormH1_jumpCoefficient_eq_inner_and_value_eq_jumpSolution`).
-As a stationary solution it shows that parabolic interior `H²` regularity fails for the same
-coefficient (`TauCeti.PDE.not_forall_exists_memLp_lowerOrder_eq_restrictL_jumpCoefficient`).
+Cutting the explicit solution off by a smooth $`\chi`, equal to $`1` near a compact
+$`K \subseteq \Omega` and compactly supported in $`\Omega`, gives $`u_0 = \chi u \in H^1_0(\Omega)`
+with flux $`\kappa \nabla u_0 = \nabla(x_0 \chi)`. So $`u_0` is a weak solution of
+$`-\operatorname{div}(\kappa \nabla u_0) = f` with $`f = -\Delta(x_0 \chi) \in L^2(\Omega)`, and it
+equals $`u` on $`K`
+({forward}`TauCeti.PDE.exists_w1p0_forall_energyFormH1_jumpCoefficient_eq_inner_and_value_eq_jumpSolution`).
+As a stationary solution it shows that parabolic interior $`H^2` regularity fails for the same
+coefficient
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.JumpCoefficient")}`TauCeti.PDE.not_forall_exists_memLp_lowerOrder_eq_restrictL_jumpCoefficient`).
 
-The proof that `u` is not in `W^{2,p}` uses no explicit second derivative. If it were, `∂₀u` would
-be a `W^{1,p}` function on a ball centred on the hyperplane taking only the values `1` and `1 / 2`.
-The weak gradient of a Sobolev function vanishes almost everywhere on each level set
-(`TauCeti.W1p.gradient_ae_eq_zero_on_level_set`), so `∂₀u` would be constant on the ball
-(`TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`), which it is not.
+The proof that $`u` is not in $`W^{2,p}` uses no explicit second derivative. If it were,
+$`\partial_0 u` would be a $`W^{1,p}` function on a ball centred on the hyperplane taking only the
+values $`1` and $`1 / 2`. The weak gradient of a Sobolev function vanishes almost everywhere on each
+level set ({name}`TauCeti.W1p.gradient_ae_eq_zero_on_level_set`), so $`\partial_0 u` would be
+constant on the ball ({name}`TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`), which it is
+not.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.3, Theorem 8.8 (interior `H²` regularity) and Theorem 8.24.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.3, Theorem 8.8 (interior $`H^2` regularity) and Theorem 8.24.
 -/
 
 public section
@@ -97,23 +106,24 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The coefficient field `κ(x) I` on `ℝⁿ⁺¹` with `κ(x) = 1` where `x₀ > 0` and `κ(x) = 2`
-elsewhere: a uniformly elliptic matrix field with a jump across the hyperplane `{x₀ = 0}`. -/
+/-- The coefficient field $`\kappa(x) I` on $`\mathbb{R}^{n+1}` with $`\kappa(x) = 1` where
+$`x_0 > 0` and $`\kappa(x) = 2` elsewhere: a uniformly elliptic matrix field with a jump across the
+hyperplane $`\{x_0 = 0\}`. -/
 def jumpCoefficient (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   (if 0 < x 0 then 1 else 2 : ℝ) • 1
 
-/-- Unfolding `TauCeti.PDE.jumpCoefficient`. -/
+/-- Unfolding {name}`TauCeti.PDE.jumpCoefficient`. -/
 theorem jumpCoefficient_apply (x : EuclideanSpace ℝ (Fin (n + 1))) :
     jumpCoefficient n x = (if 0 < x 0 then 1 else 2 : ℝ) • 1 :=
   (rfl)
 
-/-- The factor `κ(x)` of the jump coefficient is nonzero. -/
+/-- The factor $`\kappa(x)` of the jump coefficient is nonzero. -/
 private theorem ite_one_two_ne_zero (x : EuclideanSpace ℝ (Fin (n + 1))) :
     (if 0 < x 0 then 1 else 2 : ℝ) ≠ 0 := by
   split_ifs <;> norm_num
 
-/-- The jump coefficient is uniformly elliptic with constants `1` and `2` on every set. -/
+/-- The jump coefficient is uniformly elliptic with constants $`1` and $`2` on every set. -/
 theorem uniformlyEllipticOn_jumpCoefficient (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))) :
     UniformlyEllipticOn Ω (jumpCoefficient n) 1 2 :=
   uniformlyEllipticOn_smul_one Ω _ one_pos one_le_two fun x _ => by
@@ -124,7 +134,7 @@ theorem stronglyMeasurable_jumpCoefficient : StronglyMeasurable (jumpCoefficient
   (Measurable.ite (measurableSet_lt measurable_const (by fun_prop)) measurable_const
     measurable_const).stronglyMeasurable.smul_const _
 
-/-- The jump coefficient is discontinuous at every point of the hyperplane `{x₀ = 0}`. -/
+/-- The jump coefficient is discontinuous at every point of the hyperplane $`\{x_0 = 0\}`. -/
 theorem not_continuousAt_jumpCoefficient {x : EuclideanSpace ℝ (Fin (n + 1))} (hx : x 0 = 0) :
     ¬ ContinuousAt (jumpCoefficient n) x := by
   intro hcont
@@ -146,7 +156,7 @@ theorem isSymm_jumpCoefficient (x : EuclideanSpace ℝ (Fin (n + 1))) :
   rw [jumpCoefficient_apply]
   exact Matrix.isSymm_one.smul _
 
-/-- The bilinear form of the jump coefficient is `κ(x)` times the inner product. -/
+/-- The bilinear form of the jump coefficient is $`\kappa(x)` times the inner product. -/
 theorem matrixBilinearForm_jumpCoefficient_apply (x η ξ : EuclideanSpace ℝ (Fin (n + 1))) :
     matrixBilinearForm (jumpCoefficient n x) η ξ =
       (if 0 < x 0 then 1 else 2 : ℝ) * ⟪η, ξ⟫_ℝ := by
@@ -155,7 +165,7 @@ theorem matrixBilinearForm_jumpCoefficient_apply (x η ξ : EuclideanSpace ℝ (
   simp [dotProduct_comm]
 
 /-- The jump coefficient is not locally Lipschitz, in the operator norm of its bilinear forms, on
-any open set meeting the hyperplane `{x₀ = 0}`. -/
+any open set meeting the hyperplane $`\{x_0 = 0\}`. -/
 theorem not_locallyLipschitzOn_jumpCoefficient {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hs : IsOpen s) {z : EuclideanSpace ℝ (Fin (n + 1))} (hzs : z ∈ s) (hz : z 0 = 0) :
     ¬ LocallyLipschitzOn s fun x => matrixBilinearForm (jumpCoefficient n x) := by
@@ -175,8 +185,8 @@ theorem not_locallyLipschitzOn_jumpCoefficient {s : Set (EuclideanSpace ℝ (Fin
   exact hκ.smul continuousAt_const
 
 /-- The Dirichlet problem for the jump coefficient: on a bounded open set and for every
-`g ∈ H¹(Ω)`, the weak solution of `-div(κ ∇u) = 0` in `Ω`, `u = g` on `∂Ω` exists and is
-unique, by Lax–Milgram. -/
+$`g \in H^1(\Omega)`, the weak solution of $`-\operatorname{div}(\kappa \nabla u) = 0` in $`\Omega`,
+$`u = g` on $`\partial\Omega` exists and is unique, by Lax–Milgram. -/
 private theorem existsUnique_jumpCoefficient
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -193,14 +203,16 @@ private theorem existsUnique_jumpCoefficient
       (fun _ _ => by simp) (fun _ _ => le_rfl) hball (by simp) 0 g
   simpa only [zero_apply] using hexu
 
-/-- **De Giorgi's theorem on an equation with a discontinuous coefficient.** There is
-`α ∈ (0, 1]`, depending only on the dimension, such that the following holds on every bounded
-nonempty open set `Ω ⊆ ℝⁿ⁺¹`. Let `g ∈ H¹(Ω)` be the coordinate function `x₀`. The Dirichlet
-problem `-div(κ ∇u) = 0` in `Ω`, `u = x₀` on `∂Ω`, for the coefficient
-`κ I = TauCeti.PDE.jumpCoefficient n` with a jump across `{x₀ = 0}`, has exactly one weak solution
-`u ∈ H¹(Ω)`, that is `u - g ∈ H¹₀(Ω)` and `∫_Ω κ ∇u · ∇v = 0` for every `v ∈ H¹₀(Ω)`. This
-solution is not constant, and its precise representative is Hölder continuous with exponent `α`
-on every compact subset of `Ω`. -/
+/-- *De Giorgi's theorem on an equation with a discontinuous coefficient.* There is
+$`\alpha \in (0, 1]`, depending only on the dimension, such that the following holds on every
+bounded nonempty open set $`\Omega \subseteq \mathbb{R}^{n+1}`. Let $`g \in H^1(\Omega)` be the
+coordinate function $`x_0`. The Dirichlet problem $`-\operatorname{div}(\kappa \nabla u) = 0` in
+$`\Omega`, $`u = x_0` on $`\partial\Omega`, for the coefficient $`\kappa I` given by
+{lean}`TauCeti.PDE.jumpCoefficient n` with a jump across $`\{x_0 = 0\}`, has exactly one weak
+solution $`u \in H^1(\Omega)`, that is $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \kappa \nabla u \cdot \nabla v = 0` for every $`v \in H^1_0(\Omega)`. This solution
+is not constant, and its precise representative is Hölder continuous with exponent $`\alpha` on
+every compact subset of $`\Omega`. -/
 theorem exists_holderOnWith_preciseRepresentative_jumpCoefficient (n : ℕ) :
     ∃ α : ℝ≥0, 0 < α ∧ α ≤ 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))},
       Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) →
@@ -233,23 +245,24 @@ theorem exists_holderOnWith_preciseRepresentative_jumpCoefficient (n : ℕ) :
   · exact hDG (uniformlyEllipticOn_jumpCoefficient _)
       stronglyMeasurable_jumpCoefficient.aestronglyMeasurable hu.2 hK hKΩ
 
-/-! ### An explicit weak solution that is not in `H²` -/
+/-! ### An explicit weak solution that is not in $`H^2` -/
 
-/-- **The explicit solution for the jump coefficient**, `u(x) = κ(x)⁻¹ x₀`: it is `x₀` where
-`x₀ > 0` and `x₀ / 2` elsewhere. Its flux `κ ∇u` is the constant vector `e₀`, so it solves
-`-div(κ ∇u) = 0` (`TauCeti.PDE.energyFormH1_jumpCoefficient_eq_zero`), while its gradient jumps
-across the hyperplane `{x₀ = 0}`. -/
+/-- *The explicit solution for the jump coefficient*, $`u(x) = \kappa(x)^{-1} x_0`: it is $`x_0`
+where $`x_0 > 0` and $`x_0 / 2` elsewhere. Its flux $`\kappa \nabla u` is the constant vector
+$`e_0`, so it solves $`-\operatorname{div}(\kappa \nabla u) = 0`
+({forward}`TauCeti.PDE.energyFormH1_jumpCoefficient_eq_zero`), while its gradient jumps across the
+hyperplane $`\{x_0 = 0\}`. -/
 def jumpSolution (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) : ℝ :=
   (if 0 < x 0 then 1 else 2 : ℝ)⁻¹ * x 0
 
-/-- Unfolding `TauCeti.PDE.jumpSolution`. -/
+/-- Unfolding {name}`TauCeti.PDE.jumpSolution`. -/
 theorem jumpSolution_apply (x : EuclideanSpace ℝ (Fin (n + 1))) :
     jumpSolution n x = (if 0 < x 0 then 1 else 2 : ℝ)⁻¹ * x 0 :=
   (rfl)
 
-/-- **The explicit solution is a Sobolev function.** On a bounded open set and for
-`1 ≤ p < ∞`, `TauCeti.PDE.jumpSolution` lies in `W^{1,p}(Ω)`, with weak gradient `κ(x)⁻¹ e₀`.
-It is the midpoint of `x₀` and its positive part. -/
+/-- *The explicit solution is a Sobolev function.* On a bounded open set and for
+$`1 \le p < \infty`, {name}`TauCeti.PDE.jumpSolution` lies in $`W^{1,p}(\Omega)`, with weak gradient
+$`\kappa(x)^{-1} e_0`. It is the midpoint of $`x_0` and its positive part. -/
 theorem exists_w1p_value_gradient_ae_eq_jumpSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
@@ -279,7 +292,8 @@ theorem exists_w1p_value_gradient_ae_eq_jumpSolution {p : ℝ≥0∞} [Fact (1 �
     · rw [Set.indicator_of_notMem (by simpa [hx] using h), add_zero]
       norm_num
 
-/-- The flux of `TauCeti.PDE.jumpSolution`: the jump coefficient applied to `κ(x)⁻¹ e₀` is `e₀`. -/
+/-- The flux of {name}`TauCeti.PDE.jumpSolution`: the jump coefficient applied to
+$`\kappa(x)^{-1} e_0` is $`e_0`. -/
 private theorem matrixBilinearForm_jumpCoefficient_smul_single
     (x η : EuclideanSpace ℝ (Fin (n + 1))) :
     matrixBilinearForm (jumpCoefficient n x) η
@@ -288,9 +302,11 @@ private theorem matrixBilinearForm_jumpCoefficient_smul_single
   rw [matrixBilinearForm_jumpCoefficient_apply, real_inner_smul_right, ← mul_assoc,
     mul_inv_cancel₀ (ite_one_two_ne_zero x), one_mul]
 
-/-- **The explicit solution is a weak solution.** On a bounded open set `Ω`, every `u ∈ H¹(Ω)`
-equal to `TauCeti.PDE.jumpSolution` almost everywhere solves `-div(κ ∇u) = 0` weakly:
-`∫_Ω κ ∇u · ∇v = 0` for every `v ∈ H¹₀(Ω)`. Its flux `κ ∇u` is the constant `e₀`. -/
+/-- *The explicit solution is a weak solution.* On a bounded open set $`\Omega`, every
+$`u \in H^1(\Omega)` equal to {name}`TauCeti.PDE.jumpSolution` almost everywhere solves
+$`-\operatorname{div}(\kappa \nabla u) = 0` weakly:
+$`\int_{\Omega} \kappa \nabla u \cdot \nabla v = 0` for every $`v \in H^1_0(\Omega)`. Its flux
+$`\kappa \nabla u` is the constant $`e_0`. -/
 theorem energyFormH1_jumpCoefficient_eq_zero {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (u : W1p volume Omega 2)
@@ -308,9 +324,10 @@ theorem energyFormH1_jumpCoefficient_eq_zero {Omega : Opens (EuclideanSpace ℝ 
   filter_upwards [hwg] with x hx
   rw [hx, matrixBilinearForm_jumpCoefficient_smul_single]
 
-/-- The cutoff `χ u` of the jump solution `u = x₀ / κ` is a weak solution of
-`-div(κ ∇(χ u)) = -Δ(x₀ χ)`: its flux `κ (χ ∇u + u ∇χ) = χ e₀ + x₀ ∇χ` is the gradient of the test
-function `x₀ χ`. -/
+/-- The cutoff $`\chi u` of the jump solution $`u = x_0 / \kappa` is a weak solution of
+$`-\operatorname{div}(\kappa \nabla(\chi(u))) = -\Delta(x_0(\chi))`: its flux
+$`\kappa (\chi \nabla u + u \nabla\chi) = \chi e_0 + x_0 \nabla\chi` is the gradient of the test
+function $`x_0 \chi`. -/
 private theorem energyFormH1_jumpCoefficient_contDiffSMul_eq
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {χ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
@@ -360,14 +377,17 @@ private theorem energyFormH1_jumpCoefficient_contDiffSMul_eq
       rw [laplacian_of_notMem_tsupport (hout x hx), zero_smul], ← integral_neg, hφ]
   simp only [smul_eq_mul, neg_mul]
 
-/-- **A zero-boundary weak solution that agrees with the jump solution on a compact set.** Let
-`Ω ⊆ ℝⁿ⁺¹` be bounded and open, and let `K ⊆ Ω` be compact. Some `u₀ ∈ H¹₀(Ω)` is a weak solution
-of `-div(κ ∇u₀) = f` in `Ω` for the jump coefficient `κ I = TauCeti.PDE.jumpCoefficient n` and some
-`f ∈ L²(Ω)`, that is `∫_Ω κ ∇u₀ · ∇v = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, and `u₀` equals the
-explicit solution `TauCeti.PDE.jumpSolution` almost everywhere on `K`.
+/-- *A zero-boundary weak solution that agrees with the jump solution on a compact set.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be bounded and open, and let $`K \subseteq \Omega` be compact.
+Some $`u_0 \in H^1_0(\Omega)` is a weak solution of $`-\operatorname{div}(\kappa \nabla u_0) = f` in
+$`\Omega` for the jump coefficient $`\kappa I` given by {lean}`TauCeti.PDE.jumpCoefficient n` and
+some $`f \in L^2(\Omega)`, that is
+$`\int_{\Omega} \kappa \nabla u_0 \cdot \nabla v = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, and $`u_0` equals the explicit solution {name}`TauCeti.PDE.jumpSolution`
+almost everywhere on {lean}`K`.
 
-One may take `u₀ = χ x₀ / κ` for a smooth cutoff `χ` equal to `1` near `K` and compactly supported
-in `Ω`, and `f = -Δ(x₀ χ)`. -/
+One may take $`u_0 = \chi x_0 / \kappa` for a smooth cutoff $`\chi` equal to $`1` near {lean}`K` and
+compactly supported in $`\Omega`, and $`f = -\Delta(x_0 \chi)`. -/
 theorem exists_w1p0_forall_energyFormH1_jumpCoefficient_eq_inner_and_value_eq_jumpSolution
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -408,8 +428,8 @@ theorem exists_w1p0_forall_energyFormH1_jumpCoefficient_eq_inner_and_value_eq_ju
       huv] with x h1 h2 hxK
     rw [h1, h2, (hχ1 x hxK).self_of_nhds, one_smul]
 
-/-- On a bounded open set, the weak derivative of `TauCeti.PDE.jumpSolution` along `e₀` is
-`κ(x)⁻¹`. -/
+/-- On a bounded open set, the weak derivative of {name}`TauCeti.PDE.jumpSolution` along $`e_0` is
+$`\kappa(x)^{-1}`. -/
 private theorem hasWeakLineDerivOn_jumpSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
@@ -421,9 +441,9 @@ private theorem hasWeakLineDerivOn_jumpSolution {p : ℝ≥0∞} [Fact (1 ≤ p)
   rw [innerSL_apply_apply, hx, real_inner_smul_left, EuclideanSpace.inner_single_left]
   simp
 
-/-- The factor `κ(x)⁻¹` is not almost everywhere constant on a ball centred on the hyperplane
-`{x₀ = 0}`: it is `1` on the open half ball where `x₀ > 0` and `1 / 2` on the one where `x₀ < 0`,
-and both have positive measure. -/
+/-- The factor $`\kappa(x)^{-1}` is not almost everywhere constant on a ball centred on the
+hyperplane $`\{x_0 = 0\}`: it is $`1` on the open half ball where $`x_0 > 0` and $`1 / 2` on the one
+where $`x_0 < 0`, and both have positive measure. -/
 private theorem not_ae_eq_const_inv_ite_ball {z : EuclideanSpace ℝ (Fin (n + 1))} (hz : z 0 = 0)
     {r : ℝ} (hr : 0 < r) (c : ℝ) :
     ¬ ∀ᵐ x ∂volume.restrict (ball z r), (if 0 < x 0 then 1 else 2 : ℝ)⁻¹ = c := by
@@ -453,9 +473,9 @@ private theorem not_ae_eq_const_inv_ite_ball {z : EuclideanSpace ℝ (Fin (n + 1
   have h2 : c = 2⁻¹ := by simpa [not_lt.2 hy0.le] using hyc.symm
   norm_num [h1] at h2
 
-/-- **The explicit solution is not in `W^{2,p}` near the jump.** Let `1 ≤ p < ∞` and let `V` be an
-open set containing a point of the hyperplane `{x₀ = 0}`. Then no element of `W^{2,p}(V)` agrees
-almost everywhere with `TauCeti.PDE.jumpSolution` on `V`. -/
+/-- *The explicit solution is not in $`W^{2,p}` near the jump.* Let $`1 \le p < \infty` and let
+{lean}`V` be an open set containing a point of the hyperplane $`\{x_0 = 0\}`. Then no element of
+$`W^{2,p}(V)` agrees almost everywhere with {name}`TauCeti.PDE.jumpSolution` on {lean}`V`. -/
 theorem not_exists_wkp_two_value_ae_eq_jumpSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     {V : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))}
     (hzV : z ∈ V) (hz : z 0 = 0) :
@@ -493,17 +513,19 @@ theorem not_exists_wkp_two_value_ae_eq_jumpSolution {p : ℝ≥0∞} [Fact (1 �
   filter_upwards [hc, hdBv] with x h1 h2
   rw [← h1, h2]
 
-/-- **Interior `H²` regularity fails for a discontinuous coefficient.** On every bounded open set
-`Ω ⊆ ℝⁿ⁺¹` there is a weak solution `u ∈ H¹(Ω)` of `-div(κ ∇u) = 0` for the jump coefficient
-`κ I = TauCeti.PDE.jumpCoefficient n`, which is measurable and uniformly elliptic with constants `1`
-and `2`, such that on no open `V ⊆ Ω` meeting the hyperplane `{x₀ = 0}` does `u` agree with an
-element of `W^{2,p}(V)`, for any `1 ≤ p < ∞`; the same `u` works for every such `p`.
+/-- *Interior $`H^2` regularity fails for a discontinuous coefficient.* On every bounded open set
+$`\Omega \subseteq \mathbb{R}^{n+1}` there is a weak solution $`u \in H^1(\Omega)` of
+$`-\operatorname{div}(\kappa \nabla u) = 0` for the jump coefficient $`\kappa I` given by
+{lean}`TauCeti.PDE.jumpCoefficient n`, which is measurable and uniformly elliptic with constants
+$`1` and $`2`, such that on no open $`V \subseteq \Omega` meeting the hyperplane $`\{x_0 = 0\}` does
+$`u` agree with an element of $`W^{2,p}(V)`, for any $`1 \le p < \infty`; the same $`u` works for
+every such $`p`.
 
-So the Lipschitz hypothesis on the coefficients of interior `H²` regularity
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`) cannot be
-weakened to measurability, even with `b = 0`, `c = 0` and `f = 0`. For the same coefficient,
-De Giorgi's theorem still gives Hölder continuity
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_jumpCoefficient`). -/
+So the Lipschitz hypothesis on the coefficients of interior $`H^2` regularity
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Interior.Basic")}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`)
+cannot be weakened to measurability, even with $`b = 0`, $`c = 0` and $`f = 0`. For the same
+coefficient, De Giorgi's theorem still gives Hölder continuity
+({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_jumpCoefficient`). -/
 theorem exists_energyFormH1_jumpCoefficient_eq_zero_not_exists_wkp_two
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) :

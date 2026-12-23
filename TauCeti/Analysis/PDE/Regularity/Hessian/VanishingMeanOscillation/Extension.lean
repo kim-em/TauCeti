@@ -10,24 +10,28 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.UrysohnsLemma
 import TauCeti.Analysis.InnerProductSpace.Positive.Definite
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an elliptic coefficient of vanishing mean oscillation to the whole space
 
-The interior `W^{2,p}` regularity for coefficients `A` of vanishing mean oscillation asks for `A`
+The interior $`W^{2,p}` regularity for coefficients $`A` of vanishing mean oscillation asks for $`A`
 to be elliptic everywhere, while the coefficients of a boundary value problem are often elliptic
-only on a neighbourhood `W` of the closure of the domain. This file replaces such a coefficient by
-one elliptic everywhere that agrees with it on a compact set `K ⊆ W`: the blend `(1 - ψ) I + ψ A`
-for a continuous cutoff `0 ≤ ψ ≤ 1` equal to `1` on `K` with compact support in `W`
-(`TauCeti.MemVMO.exists_memVMO_forall_inner_and_eqOn`). It keeps vanishing mean oscillation, since
-`(1 - ψ) I + ψ A = I + ψ (A - I)` and `ψ (A - I)` is the product of a bounded function of vanishing
-mean oscillation with a uniformly continuous one (`TauCeti.MemVMO.bilinear`).
+only on a neighbourhood $`W` of the closure of the domain. This file replaces such a coefficient by
+one elliptic everywhere that agrees with it on a compact set $`K \subseteq W`: the blend
+$`(1 - \psi) I + \psi A` for a continuous cutoff $`0 \le \psi \le 1` equal to $`1` on $`K` with
+compact support in $`W` ({forward}`TauCeti.MemVMO.exists_memVMO_forall_inner_and_eqOn`). It keeps
+vanishing mean oscillation, since $`(1 - \psi) I + \psi A = I + \psi (A - I)` and $`\psi (A - I)` is
+the product of a bounded function of vanishing mean oscillation with a uniformly continuous one
+({name}`TauCeti.MemVMO.bilinear`).
 
 ## Main declarations
 
-* `TauCeti.MemVMO.exists_memVMO_forall_inner_and_eqOn`: a bounded coefficient of vanishing mean
-  oscillation, elliptic on an open set `W ⊇ K` with `K` compact, agrees on `K` with a bounded
-  coefficient of vanishing mean oscillation that is elliptic everywhere.
+* {forward}`TauCeti.MemVMO.exists_memVMO_forall_inner_and_eqOn`: a bounded coefficient of vanishing
+  mean oscillation, elliptic on an open set $`W \supseteq K` with $`K` compact, agrees on $`K` with
+  a bounded coefficient of vanishing mean oscillation that is elliptic everywhere.
 -/
 
 public section
@@ -43,11 +47,11 @@ variable {X V : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurabl
   [SecondCountableTopology X] [LocallyCompactSpace X] {μ : Measure X} [IsLocallyFiniteMeasure μ]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- A coefficient `A` of vanishing mean oscillation, bounded by `Λ` and elliptic with constant `λ`
-on an open set `W` containing a compact set `K`, agrees on `K` with a coefficient of vanishing mean
-oscillation that is elliptic with constant `min 1 λ` and bounded by `max 1 Λ` everywhere: the
-blend `(1 - ψ) I + ψ A` for a continuous cutoff `0 ≤ ψ ≤ 1` equal to `1` on `K` with compact
-support in `W`. -/
+/-- A coefficient {lean}`A` of vanishing mean oscillation, bounded by {lean}`Λ` and elliptic with
+constant $`\lambda` on an open set {lean}`W` containing a compact set {lean}`K`, agrees on {lean}`K`
+with a coefficient of vanishing mean oscillation that is elliptic with constant $`\min(1, \lambda)`
+and bounded by {lean}`max 1 Λ` everywhere: the blend $`(1 - \psi) I + \psi A` for a continuous
+cutoff $`0 \le \psi \le 1` equal to $`1` on {lean}`K` with compact support in {lean}`W`. -/
 theorem MemVMO.exists_memVMO_forall_inner_and_eqOn {A : X → V →L[ℝ] V} (hA : MemVMO A μ)
     {Λ : ℝ≥0} (hAΛ : ∀ y, ‖A y‖ ≤ Λ) {K W : Set X} (hK : IsCompact K) (hW : IsOpen W)
     (hKW : K ⊆ W) {lam : ℝ} (hell : ∀ y ∈ W, ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A y ξ, ξ⟫_ℝ) :

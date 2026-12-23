@@ -29,53 +29,64 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Basic
 import TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.VanishingMeanOscillation
 import TauCeti.Analysis.Sobolev.W1p.HyperplaneReflection
 import TauCeti.Analysis.InnerProductSpace.Euclidean.HyperplaneReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Agmon's extra variable for the zero-order shift
 
-This file proves the zero-order part of the `W^{2,p}` estimate with a zero-order shift, by
-Agmon's device of an extra variable: for `1 < p < ∞` there are `C`, `K > 0` and `δ > 0`, depending
-on `n`, `p`, `λ` and `Λ`, such that for every uniformly elliptic coefficient field `a` on
-`ℝ^{n+1}` whose VMO modulus satisfies `η_a(16 r₀) ≤ δ` at a radius `r₀ > 0`, every
-`u ∈ W^{2,p}(ℝ^{n+1})` satisfies `μ ‖u‖ ≤ 4 C ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u‖` for every `μ ≥ K r₀⁻²`
-(`TauCeti.PDE.exists_mul_norm_value_le_of_vmoModulus_le`). The same holds on every half-space
-`H = {x | c₀ < ⟪x, ν⟫}` for `u ∈ W^{2,p}(H)` vanishing on `∂H`
-(`TauCeti.PDE.exists_mul_norm_value_le_of_vmoModulus_le_of_inner_lt`). The full estimate, which
-adds the gradient and the Hessian, is in `TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift`.
+This file proves the zero-order part of the $`W^{2,p}` estimate with a zero-order shift, by Agmon's
+device of an extra variable: for $`1 < p < \infty` there are $`C`, $`K > 0` and $`\delta > 0`,
+depending on $`n`, $`p`, $`\lambda` and $`\Lambda`, such that for every uniformly elliptic
+coefficient field $`a` on $`\mathbb{R}^{n+1}` whose VMO modulus satisfies
+$`\eta_a(16 r_0) \le \delta` at a radius $`r_0 > 0`, every $`u \in W^{2,p}(\mathbb{R}^{n+1})`
+satisfies $`\mu \|u\| \le 4 C \|\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u\|` for every
+$`\mu \ge K r_0^{-2}` ({forward}`TauCeti.PDE.exists_mul_norm_value_le_of_vmoModulus_le`). The same
+holds on every half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` for $`u \in W^{2,p}(H)`
+vanishing on $`\partial H`
+({forward}`TauCeti.PDE.exists_mul_norm_value_le_of_vmoModulus_le_of_inner_lt`). The full estimate,
+which adds the gradient and the Hessian, is in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift`.
 
 ## The argument
 
-* **The extra variable.** On `ℝ^{n+2} = ℝ × ℝ^{n+1}`, `y = (t, x)`, the coefficient
-  `ã(y) = diag(1, a(x))` is uniformly elliptic with constants `min λ 1` and `max Λ 1`, and has
-  VMO modulus at most `2ⁿ⁺⁴` times that of `a` (`TauCeti.vmoModulus_comp_snd_consEquivL_symm_le`,
-  `LipschitzWith.vmoModulus_comp_le`), so the estimate without shift holds for it with the same
-  radius `r₀`, on the whole space and on every half-space.
-* **Agmon's inequality.** Let `μ = k²`, let `φ` be `C²` with compact support on `ℝ^{n+1}`, let
-  `g = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ`, and let `η(t) = ζ(t) cos(k t + θ)` for a fixed bump function `ζ`.
-  Then `v(t, x) = φ(x) η(t)` solves `∑ᵢⱼ ãᵢⱼ ∂ᵢ∂ⱼv = g(x) η(t) + φ(x) (η'' + k² η)(t)`, and
-  `η'' + k² η = ζ'' cos - 2 k ζ' sin` involves no factor `k²`. The estimate for `v`, whose
-  `Lᵖ` norms factor (`EuclideanSpace.lpNorm_smul_comp_consEquivL_symm`), and the lower bound
-  `‖D²v‖ ≥ ‖∂ₜ²v‖ = ‖φ‖ ‖η''‖` give `k² ‖η‖ ‖φ‖ ≤ C (‖ζ‖ ‖g‖ + (1 + k + r₀⁻²) ‖φ‖)` up to
-  constants depending on `ζ`.
-* **Two phases.** Since `|cos| + |sin| ≥ 1`, the phases `θ = 0` and `θ = -π/2` together carry the
-  norm of `ζ`; summing the two inequalities, the terms with `‖φ‖` on the right are absorbed for
-  `μ ≥ λ₀`, and `μ ‖φ‖ ≤ 4 C ‖g‖`. Rescaling the extra variable by `r₀` makes `λ₀ = K r₀⁻²`
-  with `K` independent of `r₀`.
-* **A half-space.** On a half-space `H`, `v` is restricted to the half-space
-  `{y | x ∈ H}` of `ℝ^{n+2}`, whose normal is `(0, ν)`. When `φ` is odd with respect to the
-  reflection `ρ` in `∂H`, `v` is odd with respect to the reflection in the new boundary, so it
-  vanishes there (`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`) and the half-space estimate
-  applies to it.
-* **Density.** The bound for `C²` functions with compact support, odd ones on a half-space,
-  extends to `W^{2,p}` by `TauCeti.PDE.mul_norm_value_le_of_forall_contDiff` and
-  `TauCeti.PDE.mul_norm_value_le_of_forall_contDiff_of_inner_lt`.
+* *The extra variable.* On $`\mathbb{R}^{n+2} = \mathbb{R} \times \mathbb{R}^{n+1}`, $`y = (t, x)`,
+  the coefficient $`\tilde a(y) = \operatorname{diag}(1, a(x))` is uniformly elliptic with constants
+  $`\min \lambda 1` and $`\max \Lambda 1`, and has VMO modulus at most $`2^{n+4}` times that of $`a`
+  ({name}`TauCeti.vmoModulus_comp_snd_consEquivL_symm_le`,
+  {name}`LipschitzWith.vmoModulus_comp_le`), so the estimate without shift holds for it with the
+  same radius $`r_0`, on the whole space and on every half-space.
+* *Agmon's inequality.* Let $`\mu = k^2`, let $`\varphi` be $`C^2` with compact support on
+  $`\mathbb{R}^{n+1}`, let $`g = \sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi`, and
+  let $`\eta(t) = \zeta(t) \cos(k t + \theta)` for a fixed bump function $`\zeta`. Then
+  $`v(t, x) = \varphi(x) \eta(t)` solves
+  $`\sum_{ij} \tilde a_{ij} \partial_i \partial_j v = g(x) \eta(t) + \varphi(x) (\eta'' + k^2 \eta)(t)`,
+  and $`\eta'' + k^2 \eta = \zeta'' \cos - 2 k \zeta' \sin` involves no factor $`k^2`. The estimate
+  for $`v`, whose $`L^p` norms factor ({name}`EuclideanSpace.lpNorm_smul_comp_consEquivL_symm`), and
+  the lower bound $`\|D^2 v\| \ge \|\partial_t^2 v\| = \|\varphi\| \|\eta''\|` give
+  $`k^2 \|\eta\| \|\varphi\| \le C (\|\zeta\| \|g\| + (1 + k + r_0^{-2}) \|\varphi\|)` up to
+  constants depending on $`\zeta`.
+* *Two phases.* Since $`|\cos| + |\sin| \ge 1`, the phases $`\theta = 0` and $`\theta = -\pi/2`
+  together carry the norm of $`\zeta`; summing the two inequalities, the terms with $`\|\varphi\|`
+  on the right are absorbed for $`\mu \ge \lambda_0`, and $`\mu \|\varphi\| \le 4 C \|g\|`.
+  Rescaling the extra variable by $`r_0` makes $`\lambda_0 = K r_0^{-2}` with $`K` independent of
+  $`r_0`.
+* *A half-space.* On a half-space $`H`, $`v` is restricted to the half-space $`\{y \mid x \in H\}`
+  of $`\mathbb{R}^{n+2}`, whose normal is $`(0, \nu)`. When $`\varphi` is odd with respect to the
+  reflection $`\rho` in $`\partial H`, $`v` is odd with respect to the reflection in the new
+  boundary, so it vanishes there ({name}`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`) and the
+  half-space estimate applies to it.
+* *Density.* The bound for $`C^2` functions with compact support, odd ones on a half-space,
+  extends to $`W^{2,p}` by {name}`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff` and
+  {name}`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff_of_inner_lt`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.6 and its use of Agmon's idea.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.6 and its use of Agmon's idea.
 * S. Agmon, *On the eigenfunctions and on the eigenvalues of general elliptic boundary value
-  problems*, Comm. Pure Appl. Math. **15** (1962), 119–147 (the extra variable).
+  problems*, Comm. Pure Appl. Math. *15* (1962), 119–147 (the extra variable).
 -/
 public section
 
@@ -92,13 +103,13 @@ open EuclideanSpace Matrix
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-! ### The coefficient `diag(1, a)` on `ℝ × ℝ^m` -/
+/-! ### The coefficient $`\operatorname{diag}(1, a)` on $`\mathbb{R} \times \mathbb{R}^m` -/
 
 section Coefficient
 
 variable {m : ℕ}
 
-/-- The block matrix `diag(1, A)`, with the new coordinate first. -/
+/-- The block matrix $`\operatorname{diag}(1, A)`, with the new coordinate first. -/
 private def consOneMatrix (A : Matrix (Fin m) (Fin m) ℝ) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ :=
   Matrix.of (Fin.cons (Fin.cons 1 0) fun i => Fin.cons 0 (A i))
 
@@ -114,7 +125,8 @@ private def consOneMatrix (A : Matrix (Fin m) (Fin m) ℝ) : Matrix (Fin (m + 1)
 @[simp] private theorem consOneMatrix_succ_succ (A : Matrix (Fin m) (Fin m) ℝ) (i j : Fin m) :
     consOneMatrix A i.succ j.succ = A i j := by simp [consOneMatrix]
 
-/-- The operator `(t, x) ↦ (t, M x)` on `ℝ^{m+1} = ℝ × ℝ^m`. -/
+/-- The operator $`(t, x) \mapsto (t, M x)` on $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m`.
+-/
 private def consOneCLM (M : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1)) :=
   (consEquivL ℝ m : ℝ × EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1))) ∘L
@@ -187,7 +199,8 @@ private theorem consOneCLM_mem_ellipticCLMSet {lam Lam : ℝ}
       _ ≤ max Lam 1 * ‖consEquivL ℝ m (s, z)‖ * ‖consEquivL ℝ m (t, x)‖ := by
           rw [mul_assoc]; gcongr
 
-/-- The coefficient field `diag(1, a(x))` on `ℝ^{m+1} = ℝ × ℝ^m`, constant in the new variable. -/
+/-- The coefficient field $`\operatorname{diag}(1, a(x))` on
+$`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m`, constant in the new variable. -/
 private def extCoeff (a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ)
     (y : EuclideanSpace ℝ (Fin (m + 1))) : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ :=
   consOneMatrix (a ((consEquivL ℝ m).symm y).2)
@@ -202,7 +215,8 @@ private theorem uniformlyEllipticOn_extCoeff
   exact consOneCLM_mem_ellipticCLMSet ((toEuclideanCLM_mem_ellipticCLMSet_iff _).2
     ((uniformlyEllipticOn_iff.1 hell).2.2 (mem_univ _)))
 
-/-- The operators of `diag(1, a(x))` are a.e. strongly measurable when those of `a` are. -/
+/-- The operators of $`\operatorname{diag}(1, a(x))` are a.e. strongly measurable when those of
+{lean}`a` are. -/
 private theorem aestronglyMeasurable_toEuclideanCLM_extCoeff
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     (ha : AEStronglyMeasurable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) :
@@ -211,8 +225,8 @@ private theorem aestronglyMeasurable_toEuclideanCLM_extCoeff
     ha.comp_snd_consEquivL_symm).congr (Filter.Eventually.of_forall fun y => ?_)
   simp only [extCoeff, toEuclideanCLM_consOneMatrix]
 
-/-- The VMO modulus of `diag(1, a)` on `ℝ^{m+1}` is at most `2^{m+3}` times that of `a` on
-`ℝ^m`, at every radius. -/
+/-- The VMO modulus of $`\operatorname{diag}(1, a)` on $`\mathbb{R}^{m+1}` is at most $`2^{m+3}`
+times that of {lean}`a` on $`\mathbb{R}^m`, at every radius. -/
 private theorem vmoModulus_extCoeff_le {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     (ha : LocallyIntegrable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) (r : ℝ) :
     vmoModulus (fun y => toEuclideanCLM (𝕜 := ℝ) (extCoeff a y)) volume r ≤
@@ -231,8 +245,8 @@ private theorem vmoModulus_extCoeff_le {a : EuclideanSpace ℝ (Fin m) → Matri
         exact vmoModulus_comp_snd_consEquivL_symm_le ha r
     _ = _ := by ring
 
-/-- If the VMO modulus of `a` at a radius `r` is at most `δ / 2^{m+3}`, then that of
-`diag(1, a)` is at most `δ`. -/
+/-- If the VMO modulus of {lean}`a` at a radius {lean}`r` is at most $`\delta / 2^{m+3}`, then that
+of $`\operatorname{diag}(1, a)` is at most {lean}`δ`. -/
 private theorem vmoModulus_extCoeff_le_ofReal
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     (ha : LocallyIntegrable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) {r δ : ℝ}
@@ -243,8 +257,8 @@ private theorem vmoModulus_extCoeff_le_ofReal
   rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_pow zero_le_two,
     ENNReal.ofReal_ofNat, ENNReal.mul_div_cancel (by positivity) (by finiteness)]
 
-/-- The operators of `diag(1, a(x))` are locally integrable when `a` is uniformly elliptic and
-its operators are locally integrable. -/
+/-- The operators of $`\operatorname{diag}(1, a(x))` are locally integrable when {lean}`a` is
+uniformly elliptic and its operators are locally integrable. -/
 private theorem locallyIntegrable_toEuclideanCLM_extCoeff
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} {lam Lam : ℝ}
     (hell : UniformlyEllipticOn univ a lam Lam)
@@ -262,22 +276,25 @@ section Tensor
 
 variable {m : ℕ}
 
-/-- The projection `(t, x) ↦ x` of `ℝ^{m+1} = ℝ × ℝ^m` onto the old variables. -/
+/-- The projection $`(t, x) \mapsto x` of $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m` onto
+the old variables. -/
 private abbrev consSndCLM (m : ℕ) : EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] EuclideanSpace ℝ (Fin m) :=
   ContinuousLinearMap.snd ℝ ℝ _ ∘L (consEquivL ℝ m).symm.toContinuousLinearMap
 
-/-- The projection `(t, x) ↦ t` of `ℝ^{m+1} = ℝ × ℝ^m` onto the new variable. -/
+/-- The projection $`(t, x) \mapsto t` of $`\mathbb{R}^{m+1} = \mathbb{R} \times \mathbb{R}^m` onto
+the new variable. -/
 private abbrev consFstCLM (m : ℕ) : EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] ℝ :=
   ContinuousLinearMap.fst ℝ ℝ _ ∘L (consEquivL ℝ m).symm.toContinuousLinearMap
 
-/-- The tensor product `y ↦ φ(x) η(t)`, `y = (t, x)`, of two `C²` functions is `C²`. -/
+/-- The tensor product $`y \mapsto \varphi(x) \eta(t)`, $`y = (t, x)`, of two $`C^2` functions is
+$`C^2`. -/
 private theorem contDiff_tensor {φ : EuclideanSpace ℝ (Fin m) → ℝ} {η : ℝ → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hη : ContDiff ℝ 2 η) :
     ContDiff ℝ 2 fun y => φ ((consEquivL ℝ m).symm y).2 * η ((consEquivL ℝ m).symm y).1 :=
   (hφ.comp (consSndCLM m).contDiff).mul (hη.comp (consFstCLM m).contDiff)
 
-/-- The second derivative of `y ↦ φ(x) η(t)`, `y = (t, x)`, in the new direction is
-`φ(x) η''(t)`. -/
+/-- The second derivative of $`y \mapsto \varphi(x) \eta(t)`, $`y = (t, x)`, in the new direction is
+$`\varphi(x) \eta''(t)`. -/
 private theorem fderiv_fderiv_tensor_single_zero {φ : EuclideanSpace ℝ (Fin m) → ℝ}
     {η : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (hη : ContDiff ℝ 2 η) (y : EuclideanSpace ℝ (Fin (m + 1))) :
     fderiv ℝ (fderiv ℝ fun y => φ ((consEquivL ℝ m).symm y).2 * η ((consEquivL ℝ m).symm y).1) y
@@ -287,8 +304,8 @@ private theorem fderiv_fderiv_tensor_single_zero {φ : EuclideanSpace ℝ (Fin m
     hφ.contDiffAt hη.contDiffAt (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1)
   simpa using h
 
-/-- The second derivatives of `y ↦ φ(x) η(t)`, `y = (t, x)`, in the old directions are
-`η(t) ∂ᵢ∂ⱼφ(x)`. -/
+/-- The second derivatives of $`y \mapsto \varphi(x) \eta(t)`, $`y = (t, x)`, in the old directions
+are $`\eta(t) \partial_i \partial_j \varphi(x)`. -/
 private theorem fderiv_fderiv_tensor_single_succ {φ : EuclideanSpace ℝ (Fin m) → ℝ}
     {η : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (hη : ContDiff ℝ 2 η) (y : EuclideanSpace ℝ (Fin (m + 1)))
     (i j : Fin m) :
@@ -300,8 +317,8 @@ private theorem fderiv_fderiv_tensor_single_succ {φ : EuclideanSpace ℝ (Fin m
     hφ.contDiffAt hη.contDiffAt (EuclideanSpace.single i.succ 1) (EuclideanSpace.single j.succ 1)
   simpa using h
 
-/-- The principal part of `diag(1, a)` applied to `y ↦ φ(x) η(t)` is `(aⁱʲ ∂ᵢ∂ⱼφ)(x) η(t) +
-φ(x) η''(t)`. -/
+/-- The principal part of $`\operatorname{diag}(1, a)` applied to $`y \mapsto \varphi(x) \eta(t)` is
+$`(a^{ij} \partial_i \partial_j \varphi)(x) \eta(t) + \varphi(x) \eta''(t)`. -/
 private theorem sum_extCoeff_mul_fderiv_fderiv_tensor
     (a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ) {φ : EuclideanSpace ℝ (Fin m) → ℝ}
     {η : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (hη : ContDiff ℝ 2 η) (y : EuclideanSpace ℝ (Fin (m + 1))) :
@@ -320,8 +337,9 @@ private theorem sum_extCoeff_mul_fderiv_fderiv_tensor
   congr 1
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- The tensor product `y ↦ φ(x) η(t)`, `y = (t, x)`, of two `C²` functions with compact support
-is a `W^{2,p}` function on `ℝ^{m+1}` whose weak Hessian is its classical one. -/
+/-- The tensor product $`y \mapsto \varphi(x) \eta(t)`, $`y = (t, x)`, of two $`C^2` functions with
+compact support is a $`W^{2,p}` function on $`\mathbb{R}^{m+1}` whose weak Hessian is its classical
+one. -/
 private theorem exists_wkp_tensor {φ : EuclideanSpace ℝ (Fin m) → ℝ} {η : ℝ → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (hη : ContDiff ℝ 2 η)
     (hηc : HasCompactSupport η) :
@@ -349,8 +367,10 @@ private theorem exists_wkp_tensor {φ : EuclideanSpace ℝ (Fin m) → ℝ} {η 
 
 /-! ### Agmon's inequality -/
 
-/-- The Calderón–Zygmund estimate `‖D²V‖ ≤ C (‖∑ᵢⱼ ãᵢⱼ ∂ᵢ∂ⱼV‖ + r₀⁻² ‖V‖)` on
-`W^{2,p}(ℝ^{m+1})` for the coefficient `ã = diag(1, a)`, the hypothesis of Agmon's argument. -/
+/-- The Calderón–Zygmund estimate
+$`\|D^2 V\| \le C (\|\sum_{ij} \tilde a_{ij} \partial_i \partial_j V\| + r_0^{-2} \|V\|)` on
+$`W^{2,p}(\mathbb{R}^{m+1})` for the coefficient $`\tilde a = \operatorname{diag}(1, a)`, the
+hypothesis of Agmon's argument. -/
 private def ExtCoeffEstimate (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ) (C r₀ : ℝ) : Prop :=
   ∀ (V : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) ⊤ p 2)
@@ -361,8 +381,9 @@ private def ExtCoeffEstimate (p : ℝ≥0∞) [Fact (1 ≤ p)]
     ‖Wkp.iteratedGradient 1 V‖ ≤ C * (‖F‖ + (r₀ ^ 2)⁻¹ * ‖Wkp.value 2 V‖)
 
 omit [Fact (1 ≤ p)] in
-/-- On the cylinder `S' = {y | x ∈ S}`, `y = (t, x)`, a function `g(x) h(t)` of separated
-variables with `g ∈ Lᵖ(S)` and `h ∈ Lᵖ(ℝ)` is in `Lᵖ(S')`, with norm `‖h‖ ‖g‖_{Lᵖ(S)}`. -/
+/-- On the cylinder $`S' = \{y \mid x \in S\}`, $`y = (t, x)`, a function $`g(x) h(t)` of separated
+variables with $`g \in L^p(S)` and $`h \in L^p(\mathbb{R})` is in $`L^p(S')`, with norm
+$`\|h\| \|g\|_{L^p(S)}`. -/
 private theorem memLp_and_lpNorm_mul_comp_consEquivL_symm
     {S : Set (EuclideanSpace ℝ (Fin m))} (hS : MeasurableSet S)
     {S' : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1)))}
@@ -379,9 +400,10 @@ private theorem memLp_and_lpNorm_mul_comp_consEquivL_symm
     lpNorm_smul_comp_consEquivL_symm_restrict_preimage hS hg.aestronglyMeasurable
       hh.aestronglyMeasurable⟩
 
-/-- On the cylinder `S' = {y | x ∈ S}`, `y = (t, x)`, the weak Hessian of `V ∈ W^{2,p}(S')` with
-value `φ(x) η(t)`, for `C²` functions `φ` and `η` with compact support, has `Lᵖ(S')` norm at least
-`‖η''‖ ‖φ‖_{Lᵖ(S)}`, the norm of `∂ₜ²V = φ(x) η''(t)`. -/
+/-- On the cylinder $`S' = \{y \mid x \in S\}`, $`y = (t, x)`, the weak Hessian of
+$`V \in W^{2,p}(S')` with value $`\varphi(x) \eta(t)`, for $`C^2` functions {lean}`φ` and {lean}`η`
+with compact support, has $`L^p(S')` norm at least $`\|\eta''\| \|\varphi\|_{L^p(S)}`, the norm of
+$`\partial_t^2 V = \varphi(x) \eta''(t)`. -/
 private theorem lpNorm_iteratedDeriv_two_mul_lpNorm_le_norm_iteratedGradient
     {S : Set (EuclideanSpace ℝ (Fin m))} (hS : MeasurableSet S)
     {S' : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1)))}
@@ -412,13 +434,15 @@ private theorem lpNorm_iteratedDeriv_two_mul_lpNorm_le_norm_iteratedGradient
   rw [one_mul, ← Lp.norm_eq_lpNorm_of_ae_eq .rfl] at h
   exact h3n.symm.le.trans h
 
-/-- **Agmon's inequality for a tensor product.** Let `S ⊆ ℝ^m` be measurable and let `S'` be the
-open set `{y | x ∈ S}` of `ℝ^{m+1}`, `y = (t, x)`. Let `φ` and `η` be `C²` with compact support,
-`g = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ` on `S`, and let `V ∈ W^{2,p}(S')` have value `y ↦ φ(x) η(t)`. If the
-Calderón–Zygmund estimate `‖D²V‖ ≤ C (‖∑ᵢⱼ ãᵢⱼ ∂ᵢ∂ⱼV‖ + r₀⁻² ‖V‖)` holds on `S'` for the
-coefficient `ã = diag(1, a)`, then
-`‖η''‖ ‖φ‖ ≤ C (‖η‖ ‖g‖ + ‖η'' + μ η‖ ‖φ‖ + r₀⁻² ‖η‖ ‖φ‖)`, the norms of `φ` and `g` being taken
-on `S`. -/
+/-- *Agmon's inequality for a tensor product.* Let $`S \subseteq \mathbb{R}^m` be measurable and let
+{lean}`S'` be the open set $`\{y \mid x \in S\}` of $`\mathbb{R}^{m+1}`, $`y = (t, x)`. Let
+{lean}`φ` and {lean}`η` be $`C^2` with compact support,
+$`g = \sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi` on {lean}`S`, and let
+$`V \in W^{2,p}(S')` have value $`y \mapsto \varphi(x) \eta(t)`. If the Calderón–Zygmund estimate
+$`\|D^2 V\| \le C (\|\sum_{ij} \tilde a_{ij} \partial_i \partial_j V\| + r_0^{-2} \|V\|)` holds on
+{lean}`S'` for the coefficient $`\tilde a = \operatorname{diag}(1, a)`, then
+$`\|\eta''\| \|\varphi\| \le C (\|\eta\| \|g\| + \|\eta'' + \mu \eta\| \|\varphi\| + r_0^{-2} \|\eta\| \|\varphi\|)`,
+the norms of {lean}`φ` and {lean}`g` being taken on {lean}`S`. -/
 private theorem lpNorm_iteratedDeriv_two_mul_lpNorm_le {C r₀ μ : ℝ} (hC : 0 ≤ C)
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {S : Set (EuclideanSpace ℝ (Fin m))} (hS : MeasurableSet S)
@@ -477,8 +501,9 @@ private theorem lpNorm_iteratedDeriv_two_mul_lpNorm_le {C r₀ μ : ℝ} (hC : 0
 
 /-! ### The oscillating cutoffs -/
 
-/-- The remainder `η'' + k² η = ζ'' cos(k t + θ) - 2 k ζ' sin(k t + θ)` of
-`η(t) = ζ(t) cos(k t + θ)` has `Lᵖ` norm at most `‖ζ''‖ + 2 |k| ‖ζ'‖`. -/
+/-- The remainder $`\eta'' + k^2 \eta = \zeta'' \cos(k t + \theta) - 2 k \zeta' \sin(k t + \theta)`
+of $`\eta(t) = \zeta(t) \cos(k t + \theta)` has $`L^p` norm at most
+$`\|\zeta''\| + 2 |k| \|\zeta'\|`. -/
 private theorem lpNorm_iteratedDeriv_two_mul_cos_add_le {ζ : ℝ → ℝ} (hζ : ContDiff ℝ 2 ζ)
     (hζc : HasCompactSupport ζ) (k θ : ℝ) :
     lpNorm (fun t => iteratedDeriv 2 (fun t => ζ t * Real.cos (k * t + θ)) t +
@@ -512,8 +537,8 @@ private theorem lpNorm_iteratedDeriv_two_mul_cos_add_le {ζ : ℝ → ℝ} (hζ 
             Real.norm_eq_abs]
           gcongr
 
-/-- Since `|cos x| + |sin x| ≥ 1`, the two phases `θ = 0` and `θ = -π/2` of `ζ(t) cos(k t + θ)`
-together carry the full `Lᵖ` norm of `ζ`. -/
+/-- Since $`|\cos x| + |\sin x| \ge 1`, the two phases $`\theta = 0` and $`\theta = -\pi/2` of
+$`\zeta(t) \cos(k t + \theta)` together carry the full $`L^p` norm of {lean}`ζ`. -/
 private theorem lpNorm_le_lpNorm_mul_cos_add_lpNorm_mul_cos {ζ : ℝ → ℝ} (hζ : MemLp ζ p volume)
     (k : ℝ) :
     lpNorm ζ p volume ≤ lpNorm (fun t => ζ t * Real.cos (k * t + 0)) p volume +
@@ -539,18 +564,21 @@ private theorem lpNorm_le_lpNorm_mul_cos_add_lpNorm_mul_cos {ζ : ℝ → ℝ} (
     nlinarith [Real.cos_sq_add_sin_sq (k * t), sq_abs (Real.cos (k * t)),
       sq_abs (Real.sin (k * t)), abs_nonneg (Real.cos (k * t)), abs_nonneg (Real.sin (k * t))]
 
-/-- Agmon's hypothesis, for `A = ‖φ‖` and `G = ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ‖`: the inequality
-`‖η''‖ A ≤ C (‖η‖ G + ‖η'' + μ η‖ A + r₀⁻² ‖η‖ A)` for every `C²` function `η` with compact
-support on `ℝ`. The Calderón–Zygmund estimate for `diag(1, a)` gives it, applied to
-`y ↦ φ(x) η(t)` (`lpNorm_iteratedDeriv_two_mul_lpNorm_le`). -/
+/-- Agmon's hypothesis, for $`A = \|\varphi\|` and
+$`G = \|\sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi\|`: the inequality
+$`\|\eta''\| A \le C (\|\eta\| G + \|\eta'' + \mu \eta\| A + r_0^{-2} \|\eta\| A)` for every $`C^2`
+function $`\eta` with compact support on $`\mathbb{R}`. The Calderón–Zygmund estimate for
+$`\operatorname{diag}(1, a)` gives it, applied to $`y \mapsto \varphi(x) \eta(t)`
+({name}`lpNorm_iteratedDeriv_two_mul_lpNorm_le`). -/
 private def AgmonBound (p : ℝ≥0∞) (C r₀ μ A G : ℝ) : Prop :=
   ∀ ⦃η : ℝ → ℝ⦄, ContDiff ℝ 2 η → HasCompactSupport η →
     lpNorm (iteratedDeriv 2 η) p volume * A ≤
       C * (lpNorm η p volume * G + lpNorm (fun t => iteratedDeriv 2 η t + μ * η t) p volume * A +
         (r₀ ^ 2)⁻¹ * (lpNorm η p volume * A))
 
-/-- Agmon's inequality for `η(t) = ζ(t) cos(k t + θ)` and the shift `μ = k²`: with
-`R = ‖ζ''‖ + 2 |k| ‖ζ'‖`, `k² ‖η‖ A ≤ C (‖ζ‖ G + R A + r₀⁻² ‖ζ‖ A) + R A`. -/
+/-- Agmon's inequality for $`\eta(t) = \zeta(t) \cos(k t + \theta)` and the shift $`\mu = k^2`: with
+$`R = \|\zeta''\| + 2 |k| \|\zeta'\|`,
+$`k^2 \|\eta\| A \le C (\|\zeta\| G + R A + r_0^{-2} \|\zeta\| A) + R A`. -/
 private theorem sq_mul_lpNorm_mul_cos_mul_le {C r₀ k A G : ℝ} (hC : 0 ≤ C) (hA : 0 ≤ A)
     (hG : 0 ≤ G) (hag : AgmonBound p C r₀ (k ^ 2) A G)
     {ζ : ℝ → ℝ} (hζ : ContDiff ℝ 2 ζ) (hζc : HasCompactSupport ζ) (θ : ℝ) :
@@ -590,9 +618,9 @@ private theorem sq_mul_lpNorm_mul_cos_mul_le {C r₀ k A G : ℝ} (hC : 0 ≤ C)
       refine add_le_add (hag.trans ?_) (by gcongr)
       gcongr
 
-/-- **Agmon's argument.** There is `λ₀ > 0`, depending only on `p`, `C` and `r₀`, such that
-Agmon's hypothesis `AgmonBound p C r₀ μ A G` with `A, G ≥ 0` and `μ ≥ λ₀` forces
-`μ A ≤ 4 C G`. -/
+/-- *Agmon's argument.* There is $`\lambda_0 > 0`, depending only on {lean}`p`, {lean}`C` and
+{lean}`r₀`, such that Agmon's hypothesis {lean}`fun r₀ μ A G => AgmonBound p C r₀ μ A G` with
+$`A, G \ge 0` and $`\mu \ge \lambda_0` forces $`\mu A \le 4 C G`. -/
 private theorem exists_mul_le_of_agmonBound {C : ℝ} (hC : 0 ≤ C) (r₀ : ℝ) :
     ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ μ, lam₀ ≤ μ → ∀ {A G : ℝ}, 0 ≤ A → 0 ≤ G →
       AgmonBound p C r₀ μ A G → μ * A ≤ 4 * C * G := by
@@ -637,8 +665,9 @@ private theorem exists_mul_le_of_agmonBound {C : ℝ} (hC : 0 ≤ C) (r₀ : ℝ
   exact (mul_le_mul_iff_left₀ hZ).1 (by linarith : μ * A * Z ≤ 4 * C * G * Z)
 
 omit [Fact (1 ≤ p)] in
-/-- **Rescaling Agmon's hypothesis.** Substituting `η(t) = ξ(t / r₀)`, Agmon's hypothesis at
-scale `r₀` with shift `μ` gives it at scale `1` with shift `r₀² μ` and `G` replaced by `r₀² G`. -/
+/-- *Rescaling Agmon's hypothesis.* Substituting $`\eta(t) = \xi(t / r_0)`, Agmon's hypothesis at
+scale {lean}`r₀` with shift {lean}`μ` gives it at scale $`1` with shift $`r_0^2 \mu` and {lean}`G`
+replaced by $`r_0^2 G`. -/
 private theorem agmonBound_one_of_agmonBound {C r₀ μ A G : ℝ} (hr₀ : 0 < r₀)
     (hag : AgmonBound p C r₀ μ A G) : AgmonBound p C 1 (r₀ ^ 2 * μ) A (r₀ ^ 2 * G) := by
   intro ξ hξ hξc
@@ -676,9 +705,10 @@ private theorem agmonBound_one_of_agmonBound {C r₀ μ A G : ℝ} (hr₀ : 0 < 
     _ ≤ _ := h
     _ = _ := by linear_combination (-(C * s * lpNorm ξ p volume * G)) * hcr
 
-/-- **Agmon's argument, at every scale.** There is `K > 0`, depending only on `p` and `C`, such
-that for every `r₀ > 0`, Agmon's hypothesis `AgmonBound p C r₀ μ A G` with `A, G ≥ 0` and
-`μ ≥ K r₀⁻²` forces `μ A ≤ 4 C G`. -/
+/-- *Agmon's argument, at every scale.* There is $`K > 0`, depending only on {lean}`p` and
+{lean}`C`, such that for every $`r_0 > 0`, Agmon's hypothesis
+{lean}`fun r₀ μ A G => AgmonBound p C r₀ μ A G` with $`A, G \ge 0` and $`\mu \ge K r_0^{-2}` forces
+$`\mu A \le 4 C G`. -/
 private theorem exists_mul_le_of_agmonBound_of_mul_inv_sq_le {C : ℝ} (hC : 0 ≤ C) :
     ∃ K : ℝ, 0 < K ∧ ∀ {r₀ : ℝ}, 0 < r₀ → ∀ μ, K * (r₀ ^ 2)⁻¹ ≤ μ →
       ∀ {A G : ℝ}, 0 ≤ A → 0 ≤ G → AgmonBound p C r₀ μ A G → μ * A ≤ 4 * C * G := by
@@ -692,10 +722,13 @@ private theorem exists_mul_le_of_agmonBound_of_mul_inv_sq_le {C : ℝ} (hC : 0 �
   refine le_of_mul_le_mul_left ?_ hr
   linear_combination h'
 
-/-- **The zero-order shift for smooth functions.** There is `K > 0`, depending only on `p` and
-`C`, such that if `r₀ > 0` and the Calderón–Zygmund estimate holds for `diag(1, a)` on
-`W^{2,p}(ℝ^{m+1})` with constants `C` and `r₀`, then every `C²` function `φ` with compact support
-on `ℝ^m` satisfies `μ ‖φ‖ ≤ 4 C ‖g‖` for `g = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ` and every `μ ≥ K r₀⁻²`. -/
+/-- *The zero-order shift for smooth functions.* There is $`K > 0`, depending only on {lean}`p` and
+{lean}`C`, such that if $`r_0 > 0` and the Calderón–Zygmund estimate holds for
+$`\operatorname{diag}(1, a)` on $`W^{2,p}(\mathbb{R}^{m+1})` with constants {lean}`C` and $`r_0`,
+then every $`C^2` function $`\varphi` with compact support on $`\mathbb{R}^m` satisfies
+$`\mu \|\varphi\| \le 4 C \|g\|` for
+$`g = \sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi` and every $`\mu \ge K r_0^{-2}`.
+-/
 private theorem exists_mul_lpNorm_le_of_contDiff {C : ℝ} (hC : 0 ≤ C) :
     ∃ K : ℝ, 0 < K ∧ ∀ {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} {r₀ : ℝ},
       0 < r₀ → ExtCoeffEstimate p a C r₀ → ∀ μ, K * (r₀ ^ 2)⁻¹ ≤ μ →
@@ -719,10 +752,12 @@ end Tensor
 
 variable {n : ℕ}
 
-/-- **The zero-order term of the shifted estimate.** For `1 < p < ∞` there are `C`, `K > 0` and
-`δ > 0`, depending on `n`, `p`, `λ`, `Λ`, such that for every uniformly elliptic coefficient field
-`a` whose VMO modulus satisfies `η_a(16 r₀) ≤ δ` at a radius `r₀ > 0`, every
-`u ∈ W^{2,p}(ℝ^{n+1})` satisfies `μ ‖u‖ ≤ 4 C ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u‖` for every `μ ≥ K r₀⁻²`. -/
+/-- *The zero-order term of the shifted estimate.* For $`1 < p < \infty` there are $`C`, $`K > 0`
+and $`\delta > 0`, depending on {lean}`n`, {lean}`p`, $`\lambda`, $`\Lambda`, such that for every
+uniformly elliptic coefficient field $`a` whose VMO modulus satisfies $`\eta_a(16 r_0) \le \delta`
+at a radius $`r_0 > 0`, every $`u \in W^{2,p}(\mathbb{R}^{n+1})` satisfies
+$`\mu \|u\| \le 4 C \|\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u\|` for every
+$`\mu \ge K r_0^{-2}`. -/
 theorem exists_mul_norm_value_le_of_vmoModulus_le (hp : 1 < p) (hp_top : p ≠ ⊤)
     (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
@@ -759,14 +794,17 @@ section HalfSpace
 
 variable {m : ℕ}
 
-/-- **Agmon's inequality on a half-space.** Suppose the Calderón–Zygmund estimate
-`‖D²V‖ ≤ C (‖∑ᵢⱼ ãᵢⱼ ∂ᵢ∂ⱼV‖ + r₀⁻² ‖V‖)` holds for the coefficient `ã = diag(1, a)` on every
-half-space of `ℝ^{m+1}`, for every `V` vanishing on the boundary hyperplane. Let
-`H = {x | c₀ < ⟪x, ν⟫}`, let `φ` be `C²` with compact support and odd with respect to the
-reflection `ρ` in `∂H`, and let `g = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ` on `H`. Then Agmon's hypothesis holds
-for `A = ‖φ‖_{Lᵖ(H)}` and `G = ‖g‖_{Lᵖ(H)}`: the tensor `y ↦ φ(x) η(t)` restricted to the
-half-space `{y | c₀ < ⟪y, (0, ν)⟫}` of `ℝ^{m+1}` is odd with respect to the reflection in its
-boundary, so it vanishes there. -/
+/-- *Agmon's inequality on a half-space.* Suppose the Calderón–Zygmund estimate
+$`\|D^2 V\| \le C (\|\sum_{ij} \tilde a_{ij} \partial_i \partial_j V\| + r_0^{-2} \|V\|)` holds for
+the coefficient $`\tilde a = \operatorname{diag}(1, a)` on every half-space of $`\mathbb{R}^{m+1}`,
+for every $`V` vanishing on the boundary hyperplane. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, let {lean}`φ` be $`C^2` with compact support and odd
+with respect to the reflection $`\rho` in $`\partial H`, and let
+$`g = \sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi` on {lean}`H`. Then Agmon's
+hypothesis holds for $`A = \|\varphi\|_{L^p(H)}` and $`G = \|g\|_{L^p(H)}`: the tensor
+$`y \mapsto \varphi(x) \eta(t)` restricted to the half-space
+$`\{y \mid c_0 < \langle y, (0, \nu) \rangle\}` of $`\mathbb{R}^{m+1}` is odd with respect to the
+reflection in its boundary, so it vanishes there. -/
 private theorem agmonBound_of_inner_lt {C r₀ μ : ℝ} (hC : 0 ≤ C) (hp_top : p ≠ ⊤)
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     (hest : ∀ {H' : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1)))}
@@ -821,11 +859,13 @@ private theorem agmonBound_of_inner_lt {C r₀ μ : ℝ} (hC : 0 ≤ C) (hp_top 
 
 end HalfSpace
 
-/-- **The zero-order term of the shifted estimate on a half-space.** For `1 < p < ∞` there are
-`C`, `K > 0` and `δ > 0`, depending on `n`, `p`, `λ`, `Λ`, such that for every uniformly elliptic
-coefficient field `a` whose VMO modulus satisfies `η_a(16 r₀) ≤ δ` at a radius `r₀ > 0`, every
-half-space `H = {x | c₀ < ⟪x, ν⟫}` and every `u ∈ W^{2,p}(H)` vanishing on `∂H`,
-`μ ‖u‖ ≤ 4 C ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u‖` for every `μ ≥ K r₀⁻²`. -/
+/-- *The zero-order term of the shifted estimate on a half-space.* For $`1 < p < \infty` there are
+$`C`, $`K > 0` and $`\delta > 0`, depending on {lean}`n`, {lean}`p`, $`\lambda`, $`\Lambda`, such
+that for every uniformly elliptic coefficient field $`a` whose VMO modulus satisfies
+$`\eta_a(16 r_0) \le \delta` at a radius $`r_0 > 0`, every half-space
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` and every $`u \in W^{2,p}(H)` vanishing on
+$`\partial H`, $`\mu \|u\| \le 4 C \|\sum_{ij} a_{ij} \partial_i \partial_j u - \mu u\|` for every
+$`\mu \ge K r_0^{-2}`. -/
 theorem exists_mul_norm_value_le_of_vmoModulus_le_of_inner_lt (hp : 1 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧

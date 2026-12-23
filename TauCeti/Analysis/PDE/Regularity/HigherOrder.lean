@@ -20,143 +20,162 @@ import TauCeti.Analysis.PDE.Regularity.Interior.Estimate
 import TauCeti.Analysis.Sobolev.Wkp.BoundedMultiplication
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `Hᵏ` regularity and estimates
+# Interior $`H^k` regularity and estimates
 
-Let `k ≥ 0`, let `a` be a uniformly elliptic coefficient field on `Ω` whose entries are of class
-`C^{k+1}` on `Ω`, let the drift `b` and the mass `c` lie in `W^{k,∞}_loc(Ω)`, for instance be of
-class `Cᵏ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`k \ge 0`, let $`a` be a uniformly elliptic coefficient field on $`\Omega` whose entries are of
+class $`C^{k+1}` on $`\Omega`, let the drift $`b` and the mass $`c` lie in
+$`W^{k,\infty}_{\mathrm{loc}}(\Omega)`, for instance be of class $`C^k` on $`\Omega`, and let
+$`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`, with `f ∈ W^{k,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = f` in
+$`\Omega`, with $`f \in W^{k,2}(\Omega)`,
 
-meaning `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, with no
-boundary condition on `u`, nothing assumed about `∂Ω` and no sign condition on `c`. This file
-proves that `u ∈ H^{k+2}_loc(Ω)`: on every open `V` whose closure is compact and contained in `Ω`,
-the restriction of `u` is the value of an element of `W^{k+2,2}(V)`. Each derivative of the data
-and of the coefficients buys one more derivative of the solution, so smooth data give a solution
-in every `H^m_loc(Ω)`. A constant matrix `A` is the special case
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL`.
+meaning
+$`\int_{\Omega} (\langle\nabla v, a \nabla u\rangle + \langle\!\langle b, \nabla u\rangle\!\rangle v + c u v) = \int_{\Omega} f v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on $`u`, nothing assumed about
+$`\partial\Omega` and no sign condition on $`c`. This file proves that
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`: on every open $`V` whose closure is compact and contained
+in $`\Omega`, the restriction of $`u` is the value of an element of $`W^{k+2,2}(V)`. Each derivative
+of the data and of the coefficients buys one more derivative of the solution, so smooth data give a
+solution in every $`H^m_{\mathrm{loc}}(\Omega)`. A constant matrix $`A` is the special case
+{forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL`.
 
-Evans (§6.3.1, Theorem 2) assumes all coefficients of class `C^{k+1}`; here the drift and the mass
-need only have `k` locally bounded weak derivatives, that is, lie in `W^{k,∞}` on every open set
-whose closure is compact and contained in `Ω`. At `k = 0` they are only locally essentially
-bounded. The coefficients and their derivatives need not be bounded on `Ω`: only their values on
-compact subsets of `Ω` enter.
+Evans (§6.3.1, Theorem 2) assumes all coefficients of class $`C^{k+1}`; here the drift and the mass
+need only have $`k` locally bounded weak derivatives, that is, lie in $`W^{k,\infty}` on every open
+set whose closure is compact and contained in $`\Omega`. At $`k = 0` they are only locally
+essentially bounded. The coefficients and their derivatives need not be bounded on $`\Omega`: only
+their values on compact subsets of $`\Omega` enter.
 
 ## Differentiating the equation
 
-Interior regularity rests on differentiating the equation. When `A` is constant, a weak
-derivative of a weak solution is again a weak solution, with the derivative of the data as
-right-hand side. If `u` solves `-div(A ∇u) = f`, `∂ₑu ∈ H¹(Ω)` and `∂ₑf ∈ L²(Ω)`, then `∂ₑu`
-solves `-div(A ∇(∂ₑu)) = ∂ₑf` (`TauCeti.PDE.energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn`).
-Since weak derivatives commute (`TauCeti.HasWeakLineDerivOn.comm`), the derivative `∂ₑ` moves
-from `∂ⱼ(∂ₑu)` onto the test function, so `a(∂ₑu, φ) = -a(u, ∂ₑφ) = -∫ f ∂ₑφ = ∫ (∂ₑf) φ`.
+Interior regularity rests on differentiating the equation. When $`A` is constant, a weak derivative
+of a weak solution is again a weak solution, with the derivative of the data as right-hand side. If
+$`u` solves $`-\operatorname{div}(A \nabla u) = f`, $`\partial_e u \in H^1(\Omega)` and
+$`\partial_e f \in L^2(\Omega)`, then $`\partial_e u` solves
+$`-\operatorname{div}(A \nabla(\partial_e u)) = \partial_e f`
+({forward}`TauCeti.PDE.energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn`). Since weak derivatives
+commute
+({name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry")}`TauCeti.HasWeakLineDerivOn.comm`),
+the derivative $`\partial_e` moves from $`\partial_j(\partial_e u)` onto the test function, so
+$`a(\partial_e u, \varphi) = -a(u, \partial_e\varphi) = -\int f \partial_e\varphi = \int (\partial_e f) \varphi`.
 
-For a variable field the derivative also falls on `a`, and `∂ₑu` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = ∂ₑf + ∑ᵢⱼ (∂ᵢ∂ₑaⁱʲ ∂ⱼu + ∂ₑaⁱʲ ∂ᵢ∂ⱼu)`
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`). When the
-entries of `a` lie in `W^{k+2,∞}(Ω)`, the derivative `∂ᵢ` can instead fall on the Sobolev product
-`∂ₑaⁱʲ ∂ⱼu`, so for `u ∈ H^{k+2}(Ω)` and `f ∈ W^{k+1,2}(Ω)` the right-hand side lies in
-`W^{k,2}(Ω)` (`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`).
-Entries of class `C^{k+2}` with bounded derivatives on `Ω` are a case
-(`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn`).
+For a variable field the derivative also falls on $`a`, and $`\partial_e u` solves
+$`-\partial_i(a^{ij} \partial_j(\partial_e u)) = \partial_e f + \sum_{ij} (\partial_i\partial_e a^{ij} \partial_j u + \partial_e a^{ij} \partial_i\partial_j u)`
+({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`). When the
+entries of $`a` lie in $`W^{k+2,\infty}(\Omega)`, the derivative $`\partial_i` can instead fall on
+the Sobolev product $`\partial_e a^{ij} \partial_j u`, so for $`u \in H^{k+2}(\Omega)` and
+$`f \in W^{k+1,2}(\Omega)` the right-hand side lies in $`W^{k,2}(\Omega)`
+({name}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`). Entries
+of class $`C^{k+2}` with bounded derivatives on $`\Omega` are a case
+({forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn`).
 
 ## Regularity
 
-Interior `H^{k+2}` regularity holds for principal coefficients in `W^{k+1,∞}` and lower-order
-coefficients in `W^{k,∞}`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`), by an induction
-on `k` that differentiates the equation and moves the drift and mass terms to the right-hand side,
-with no smallness of `b` and no sign of `c`. Principal coefficients of class `C^{k+1}` with
-lower-order coefficients in `W^{k,∞}_loc` are a special case
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top`).
-Given `V`, choose an open `W` with `closure V ⊆ W` and `closure W` compact in `Ω`, on which `u`
-still solves the equation (`TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`). The
-derivatives of coefficients of class `C^{k+1}` on `Ω` are bounded on `W`, so these coefficients
-lie in `W^{k+1,∞}(W)` (`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`), and
-regularity on `W` gives `u ∈ H^{k+2}(V)`. In the same way, the forcing `f - ⟪b, ∇u⟫ - c u` of
-the principal equation lies in `W^{k,2}(Ω)` for `u ∈ H^{k+1}(Ω)` and drift and mass of class `Cᵏ`
-near the compact set `closure Ω`
-(`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`).
+Interior $`H^{k+2}` regularity holds for principal coefficients in $`W^{k+1,\infty}` and lower-order
+coefficients in $`W^{k,\infty}`
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`), by an
+induction on $`k` that differentiates the equation and moves the drift and mass terms to the
+right-hand side, with no smallness of $`b` and no sign of $`c`. Principal coefficients of class
+$`C^{k+1}` with lower-order coefficients in $`W^{k,\infty}_{\mathrm{loc}}` are a special case
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top`).
+Given $`V`, choose an open $`W` with $`\operatorname{closure}(V) \subseteq W` and
+$`\operatorname{closure}(W)` compact in $`\Omega`, on which $`u` still solves the equation
+({name}`TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`). The derivatives of coefficients
+of class $`C^{k+1}` on $`\Omega` are bounded on $`W`, so these coefficients lie in
+$`W^{k+1,\infty}(W)` ({name}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`), and
+regularity on $`W` gives $`u \in H^{k+2}(V)`. In the same way, the forcing
+$`f - \langle\!\langle b, \nabla u\rangle\!\rangle - c u` of the principal equation lies in
+$`W^{k,2}(\Omega)` for $`u \in H^{k+1}(\Omega)` and drift and mass of class $`C^k` near the compact
+set $`\operatorname{closure}(\Omega)`
+({forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`).
 
 ## The estimate
 
-The regularity statement comes with the estimate of Evans (§6.3.1, Theorem 2) and
-Gilbarg–Trudinger (Theorem 8.10), proved here for principal coefficients in `W^{k+1,∞}(Ω)` and drift
-and mass in `W^{k,∞}(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`): for `V`
-as above there is a constant `C`, depending on `k`, `V`, `Ω` and the coefficients, with
-`‖u‖_{W^{k+2,2}(V)} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{L²(Ω)})` for every weak solution `u` with forcing
-`F`. Coefficients of class `C^{k+1}` and `Cᵏ` on `Ω`, which need not be bounded on `Ω`, lie in
-these spaces on an open set between `V` and `Ω` with compact closure in `Ω`, so the estimate holds
-for them too
-(`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`). It
-is proved in two steps.
+The regularity statement comes with the estimate of Evans (§6.3.1, Theorem 2) and Gilbarg–Trudinger
+(Theorem 8.10), proved here for principal coefficients in $`W^{k+1,\infty}(\Omega)` and drift and
+mass in $`W^{k,\infty}(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`):
+for $`V` as above there is a constant $`C`, depending on $`k`, $`V`, $`\Omega` and the coefficients,
+with $`\|u\|_{W^{k+2,2}(V)} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{L^2(\Omega)})` for every weak
+solution $`u` with forcing $`F`. Coefficients of class $`C^{k+1}` and $`C^k` on $`\Omega`, which
+need not be bounded on $`\Omega`, lie in these spaces on an open set between $`V` and $`\Omega` with
+compact closure in $`\Omega`, so the estimate holds for them too
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`).
+It is proved in two steps.
 
-* **With `‖u‖_{H¹}` on the right.** The bound with `‖u‖_{H¹(W)}` in place of `‖u‖_{L²(Ω)}`, on an
-  open `W` between `V` and `Ω` with compact closure in `Ω`, follows from regularity by the closed
-  graph theorem. The coefficients are essentially bounded, so the energy form is continuous on
-  `H¹(W)` and the solution-forcing pairs `(u, F)` on `W` form a closed subspace of
-  `H¹(W) × W^{k,2}(W)`, a Banach space. Regularity on `W` sends each pair to the element of
-  `W^{k+2,2}(V)` with the value of `u`, and this map has a closed graph because the value map on
-  `W^{k+2,2}(V)` is continuous and injective
-  (`ContinuousLinearMap.exists_norm_le_of_range_le_range`).
-* **Removing the gradient.** Caccioppoli's inequality with lower-order terms, on a set at positive
-  distance `δ` from `∂Ω` (`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`), bounds
-  `‖∇u‖_{L²(W)}` by `C (δ ‖F‖_{L²(Ω)} / λ + ‖u‖_{L²(Ω)} / δ)`, with `C` depending on the dimension
-  and the essential bounds of the coefficients on a compact neighbourhood of `closure W` in `Ω`.
-  Hence `‖u‖_{H¹(W)} ≤ C (‖F‖_{L²(Ω)} + ‖u‖_{L²(Ω)})`
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc`).
+* *With $`\|u\|_{H^1}` on the right.* The bound with $`\|u\|_{H^1(W)}` in place of
+  $`\|u\|_{L^2(\Omega)}`, on an open $`W` between $`V` and $`\Omega` with compact closure in
+  $`\Omega`, follows from regularity by the closed graph theorem. The coefficients are essentially
+  bounded, so the energy form is continuous on $`H^1(W)` and the solution-forcing pairs $`(u, F)` on
+  $`W` form a closed subspace of $`H^1(W) \times W^{k,2}(W)`, a Banach space. Regularity on $`W`
+  sends each pair to the element of $`W^{k+2,2}(V)` with the value of $`u`, and this map has a
+  closed graph because the value map on $`W^{k+2,2}(V)` is continuous and injective
+  ({name}`ContinuousLinearMap.exists_norm_le_of_range_le_range`).
+* *Removing the gradient.* Caccioppoli's inequality with lower-order terms, on a set at positive
+  distance $`\delta` from $`\partial\Omega`
+  ({name}`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`), bounds
+  $`\|\nabla u\|_{L^2(W)}` by
+  $`C (\delta \|F\|_{L^2(\Omega)} / \lambda + \|u\|_{L^2(\Omega)} / \delta)`, with $`C` depending on
+  the dimension and the essential bounds of the coefficients on a compact neighbourhood of
+  $`\operatorname{closure}(W)` in $`\Omega`. Hence
+  $`\|u\|_{H^1(W)} \le C (\|F\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)})`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc`).
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn`: a weak derivative
-  moves from the solution to the test function across the constant-coefficient energy form.
-* `TauCeti.PDE.energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn`: a weak derivative of a weak
-  solution of a constant-coefficient equation solves the differentiated equation.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral`: for `C¹`
-  coefficients, a weak derivative `∂ₑu` of a weak solution, on any open `V ⊆ Ω`, solves the
-  equation differentiated along `e`, with the derivative of the coefficients kept in divergence
-  form; no compactness of `V` in `Ω` is needed.
-* `UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`:
-  for `C¹` coefficients and `L²` data, each first derivative of a weak solution lies in `H¹` on
-  compactly contained open sets and solves the equation differentiated in the sense of
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn`: a weak
+  derivative moves from the solution to the test function across the constant-coefficient energy
+  form.
+* {forward}`TauCeti.PDE.energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn`: a weak derivative of a
+  weak solution of a constant-coefficient equation solves the differentiated equation.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral`: for $`C^1`
+  coefficients, a weak derivative $`\partial_e u` of a weak solution, on any open
+  $`V \subseteq \Omega`, solves the equation differentiated along $`e`, with the derivative of the
+  coefficients kept in divergence form; no compactness of $`V` in $`\Omega` is needed.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`:
+  for $`C^1` coefficients and $`L^2` data, each first derivative of a weak solution lies in $`H^1`
+  on compactly contained open sets and solves the equation differentiated in the sense of
   distributions.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_setIntegral`:
-  its constant-coefficient case: for `L²` data, each first derivative of a weak solution lies in
-  `H¹` on compactly contained open sets and solves the equation with the distributional derivative
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_setIntegral`:
+  its constant-coefficient case: for $`L^2` data, each first derivative of a weak solution lies in
+  $`H^1` on compactly contained open sets and solves the equation with the distributional derivative
   of the data.
-* `TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn`: for
-  `C^{k+2}` coefficients with bounded derivatives, `u ∈ H^{k+2}` and data in `W^{k+1,2}`, each
-  first derivative of a weak solution solves an equation with data in `W^{k,2}`.
-* `TauCeti.PDE.exists_wkp_value_ae_eq_inner_gradient_add_mul`: for `Cᵏ` drift and mass on a
-  neighbourhood of the compact set `closure Ω` and `u ∈ H^{k+1}`, the lower-order terms lie in
-  `W^{k,2}`.
-* `TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`: for `Cᵏ` drift and
-  mass on a neighbourhood of the compact set `closure Ω`, `u ∈ H^{k+1}` and data in `W^{k,2}`, the
-  forcing of the principal equation lies in `W^{k,2}`; a case of
-  `TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top`:
-  interior `H^{k+2}` regularity for principal coefficients of class `C^{k+1}`, lower-order
-  coefficients in `W^{k,∞}_loc` and data in `W^{k,2}`, as a case of
-  `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`: its case of
-  lower-order coefficients of class `Cᵏ`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL`: its constant-coefficient
-  case.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`: the
-  interior `H^{k+2}` estimate `‖u‖_{W^{k+2,2}(V)} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{L²(Ω)})` for
-  principal coefficients in `W^{k+1,∞}` and drift and mass in `W^{k,∞}`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`: its
-  case of principal coefficients of class `C^{k+1}` and drift and mass of class `Cᵏ`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL`: its
+* {forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn`:
+  for $`C^{k+2}` coefficients with bounded derivatives, $`u \in H^{k+2}` and data in $`W^{k+1,2}`,
+  each first derivative of a weak solution solves an equation with data in $`W^{k,2}`.
+* {forward}`TauCeti.PDE.exists_wkp_value_ae_eq_inner_gradient_add_mul`: for $`C^k` drift and mass on
+  a neighbourhood of the compact set $`\operatorname{closure}(\Omega)` and $`u \in H^{k+1}`, the
+  lower-order terms lie in $`W^{k,2}`.
+* {forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`: for $`C^k`
+  drift and mass on a neighbourhood of the compact set $`\operatorname{closure}(\Omega)`,
+  $`u \in H^{k+1}` and data in $`W^{k,2}`, the forcing of the principal equation lies in $`W^{k,2}`;
+  a case of {name}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top`:
+  interior $`H^{k+2}` regularity for principal coefficients of class $`C^{k+1}`, lower-order
+  coefficients in $`W^{k,\infty}_{\mathrm{loc}}` and data in $`W^{k,2}`, as a case of
+  {name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`: its case
+  of lower-order coefficients of class $`C^k`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL`: its
+  constant-coefficient case.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`:
+  the interior $`H^{k+2}` estimate
+  $`\|u\|_{W^{k+2,2}(V)} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{L^2(\Omega)})` for principal
+  coefficients in $`W^{k+1,\infty}` and drift and mass in $`W^{k,\infty}`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`:
+  its case of principal coefficients of class $`C^{k+1}` and drift and mass of class $`C^k`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL`: its
   constant-coefficient case.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 2 (higher interior regularity).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 2 (higher interior regularity).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
 -/
 
@@ -176,12 +195,13 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 /-! ### Differentiating the equation -/
 
-/-- **A derivative moves across the constant-coefficient energy form.** Let `A` be a constant
-matrix and `a(u, v) = ∫_Ω ⟨∇v, A ∇u⟩`. If `u, d ∈ H¹(Ω)` and `d` is the weak derivative of `u`
-in a direction `e`, then `a(d, φ) = -a(u, ∂ₑφ)` for every test function `φ` on `Ω`.
+/-- *A derivative moves across the constant-coefficient energy form.* Let {lean}`A` be a constant
+matrix and $`a(u, v) = \int_{\Omega} \langle\nabla v, A \nabla u\rangle`. If $`u, d \in H^1(\Omega)`
+and {lean}`d` is the weak derivative of {lean}`u` in a direction {lean}`e`, then
+$`a(d, \varphi) = -a(u, \partial_e\varphi)` for every test function {lean}`φ` on $`\Omega`.
 
-No ellipticity is needed. This is the case `∂ₑA = 0` of
-`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`. -/
+No ellipticity is needed. This is the case $`\partial_e A = 0` of
+{name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn {u d : W1p mu Omega 2}
     {e : EuclideanSpace ℝ ι} (hd : HasWeakLineDerivOn mu Omega (W1p.value u) (W1p.value d) e)
     (φ : 𝓓(Omega, ℝ)) :
@@ -196,13 +216,16 @@ theorem energyFormH1_ofTestFunctionₗ_eq_neg_of_hasWeakLineDerivOn {u d : W1p m
   rw [h0]
   simp [energyFormH1_zero_zero_eq_setIntegral]
 
-/-- **A weak derivative of a weak solution is a weak solution.** Let `A` be a constant matrix and
-let `u ∈ H¹(Ω)` satisfy `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, where
-`a(u, v) = ∫_Ω ⟨∇v, A ∇u⟩`. If, in a direction `e`, `u` has a weak derivative `∂ₑu ∈ H¹(Ω)` and
-`f` has a weak derivative `∂ₑf ∈ L²(Ω)`, then `a(∂ₑu, v) = ∫_Ω (∂ₑf) v` for every
-`v ∈ H¹₀(Ω)`: the derivative `∂ₑu` solves `-div(A ∇(∂ₑu)) = ∂ₑf` in `Ω`.
+/-- *A weak derivative of a weak solution is a weak solution.* Let {lean}`A` be a constant matrix
+and let $`u \in H^1(\Omega)` satisfy $`a(u, v) = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, where $`a(u, v) = \int_{\Omega} \langle\nabla v, A \nabla u\rangle`. If, in
+a direction {lean}`e`, {lean}`u` has a weak derivative $`\partial_e u \in H^1(\Omega)` and {lean}`f`
+has a weak derivative $`\partial_e f \in L^2(\Omega)`, then
+$`a(\partial_e u, v) = \int_{\Omega} (\partial_e f) v` for every $`v \in H^1_0(\Omega)`: the
+derivative $`\partial_e u` solves $`-\operatorname{div}(A \nabla(\partial_e u)) = \partial_e f` in
+$`\Omega`.
 
-No ellipticity is needed, and no boundary condition is imposed on `u`. -/
+No ellipticity is needed, and no boundary condition is imposed on {lean}`u`. -/
 theorem energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn {f g : Lp ℝ 2 (mu.restrict Omega)}
     {u d : W1p mu Omega 2} {e : EuclideanSpace ℝ ι}
     (hu : ∀ v : W1p0 mu Omega 2, energyFormH1 (fun _ => A) 0 0 u (v : W1p mu Omega 2) =
@@ -223,10 +246,12 @@ theorem energyFormH1_eq_setIntegral_of_hasWeakLineDerivOn {f g : Lp ℝ 2 (mu.re
   rw [neg_eq_iff_eq_neg]
   simpa only [mul_comm] using hfφ
 
-/-- **The differentiated equation with `C¹` coefficients.** Let `u` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, where the entries of `a` are `C¹` on `Ω`, let `V ≤ Ω` and let `d ∈ H¹(V)`
-be the weak derivative of `u` in a direction `e` on `V`. Then
-`a(d, φ) = -∫_V f ∂ₑφ - ∫_V ⟨∇φ, (∂ₑa) ∇u⟩` for every test function `φ` on `V`. -/
+/-- *The differentiated equation with $`C^1` coefficients.* Let {lean}`u` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, where the entries of {lean}`a` are $`C^1` on
+$`\Omega`, let $`V \le \Omega` and let $`d \in H^1(V)` be the weak derivative of {lean}`u` in a
+direction {lean}`e` on {lean}`V`. Then
+$`a(d, \varphi) = -\int_V f \partial_e\varphi - \int_V \langle\nabla\varphi, (\partial_e a) \nabla u\rangle`
+for every test function {lean}`φ` on {lean}`V`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral
     {V : Opens (EuclideanSpace ℝ ι)} (hVΩ : V ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : ∀ i j, ContDiffOn ℝ 1 (fun x => a x i j) Omega) {f : EuclideanSpace ℝ ι → ℝ}
@@ -261,19 +286,20 @@ theorem energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral
   rw [energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn
       (fun i j => (ha i j).mono (SetLike.coe_subset_coe.mpr hVΩ)) hd, h₁, h₂]
 
-/-- **The derivative of a weak solution with `C¹` coefficients and `L²` data.** Let `a` be
-uniformly elliptic on `Ω` with entries `C¹` on `Ω`, let `f ∈ L²(Ω)`, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, in the sense that `∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`. Let `V` be open with compact closure contained in `Ω`. Then in every direction `e`
-the weak derivative `d = ∂ₑu` lies in `H¹(V)` and satisfies
+/-- *The derivative of a weak solution with $`C^1` coefficients and $`L^2` data.* Let {lean}`a` be
+uniformly elliptic on $`\Omega` with entries $`C^1` on $`\Omega`, let $`f \in L^2(\Omega)`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, in
+the sense that $`\int_{\Omega} \langle\nabla v, a \nabla u\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`. Let {lean}`V` be open with compact closure contained in $`\Omega`. Then in
+every direction {lean}`e` the weak derivative $`d = \partial_e u` lies in $`H^1(V)` and satisfies
 
-`∫_V ⟨∇φ, a ∇d⟩ = -∫_V f ∂ₑφ - ∫_V ⟨∇φ, (∂ₑa) ∇u⟩`
+$`\int_V \langle\nabla\varphi, a \nabla d\rangle = -\int_V f \partial_e\varphi - \int_V \langle\nabla\varphi, (\partial_e a) \nabla u\rangle`
 
-for every test function `φ` on `V`: it is a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼd) = ∂ₑf + ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)` in `V`, with both derivatives on the right taken in the
-sense of distributions.
+for every test function $`\varphi` on {lean}`V`: it is a weak solution of
+$`-\partial_i(a^{ij} \partial_j d) = \partial_e f + \partial_i((\partial_e a^{ij}) \partial_j u)` in
+{lean}`V`, with both derivatives on the right taken in the sense of distributions.
 
-No regularity of `f` beyond `L²` and no regularity of `∂Ω` is assumed. -/
+No regularity of {lean}`f` beyond $`L^2` and no regularity of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn
     [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -307,16 +333,20 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_su
   exact ⟨d, hd.congr_ae (W1p.value_restrictL_ae hVΩ' u),
     energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_sub_setIntegral hVΩ' ha hu hd⟩
 
-/-- **The derivative of a weak solution with `L²` data.** Let `A` be a constant, uniformly
-elliptic matrix, `f ∈ L²(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(Aⁱʲ ∂ⱼu) = f` in
-`Ω`, in the sense that `∫_Ω ⟨∇v, A ∇u⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. Let `V` be open with
-compact closure contained in `Ω`. Then in every direction `e` the weak derivative `∂ₑu` lies in
-`H¹(V)` and satisfies `∫_V ⟨∇φ, A ∇∂ₑu⟩ = -∫_V f ∂ₑφ` for every test function `φ` on `V`: it is
-a weak solution of `-∂ᵢ(Aⁱʲ ∂ⱼ∂ₑu) = ∂ₑf` in `V`, with the derivative of the data taken in the
-sense of distributions.
+/-- *The derivative of a weak solution with $`L^2` data.* Let {lean}`A` be a constant, uniformly
+elliptic matrix, $`f \in L^2(\Omega)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(A^{ij} \partial_j u) = f` in $`\Omega`, in the sense that
+$`\int_{\Omega} \langle\nabla v, A \nabla u\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`. Let {lean}`V` be open with compact closure contained in $`\Omega`. Then in
+every direction {lean}`e` the weak derivative $`\partial_e u` lies in $`H^1(V)` and satisfies
+$`\int_V \langle\nabla\varphi, A \nabla\partial_e u\rangle = -\int_V f \partial_e\varphi` for every
+test function $`\varphi` on {lean}`V`: it is a weak solution of
+$`-\partial_i(A^{ij} \partial_j\partial_e u) = \partial_e f` in {lean}`V`, with the derivative of
+the data taken in the sense of distributions.
 
-No regularity of `f` beyond `L²` and no regularity of `∂Ω` is assumed. This is the constant case of
-`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`. -/
+No regularity of {lean}`f` beyond $`L^2` and no regularity of $`\partial\Omega` is assumed. This is
+the constant case of
+{name}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_sub_of_contDiffOn`. -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_setIntegral
     {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
@@ -339,14 +369,16 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_energyFormH1_eq_neg_se
 
 /-! ### Differentiating the equation with differentiable coefficients -/
 
-/-- **The derivative of a weak solution with coefficients with bounded derivatives.** Let the
-entries of `a` be of class `C^{k+2}` on `Ω` with derivatives of order at most `k + 2` bounded on
-`Ω`, let `F ∈ W^{k+1,2}(Ω)`, and let `u ∈ H^{k+2}(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = F` against
-`H¹₀(Ω)`. Then along every direction `e` the derivative `∂ₑu ∈ H¹(Ω)` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = G` against `H¹₀(Ω)` for some `G ∈ W^{k,2}(Ω)`. Neither `Ω` nor
-`closure Ω` need be bounded, and no ellipticity and no boundary condition on `u` is used. The
-entries lie in `W^{k+2,∞}(Ω)`, so this is a case of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`. -/
+/-- *The derivative of a weak solution with coefficients with bounded derivatives.* Let the entries
+of {lean}`a` be of class $`C^{k+2}` on $`\Omega` with derivatives of order at most $`k + 2` bounded
+on $`\Omega`, let $`F \in W^{k+1,2}(\Omega)`, and let $`u \in H^{k+2}(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = F` against $`H^1_0(\Omega)`. Then along every direction
+{lean}`e` the derivative $`\partial_e u \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j(\partial_e u)) = G` against $`H^1_0(\Omega)` for some
+$`G \in W^{k,2}(\Omega)`. Neither $`\Omega` nor $`\operatorname{closure}(\Omega)` need be bounded,
+and no ellipticity and no boundary condition on {lean}`u` is used. The entries lie in
+$`W^{k+2,\infty}(\Omega)`, so this is a case of
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`. -/
 theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (k : ℕ)
     (ha : ∀ i j, BddDerivOn ℝ (k + 2) (fun x => a x i j) (Omega : Set (EuclideanSpace ℝ ι)))
@@ -370,8 +402,9 @@ theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_bddDerivOn
 
 /-! ### Moving lower-order terms to the right-hand side -/
 
-/-- The lower-order terms `⟪b, ∇u⟫ + c u` of `u ∈ H^{k+1}(Ω)`, for coefficients of class `Cᵏ` on a
-neighbourhood of the compact set `closure Ω`, lie in `W^{k,2}(Ω)`. -/
+/-- The lower-order terms $`\langle\!\langle b, \nabla u\rangle\!\rangle + c u` of
+$`u \in H^{k+1}(\Omega)`, for coefficients of class $`C^k` on a neighbourhood of the compact set
+$`\operatorname{closure}(\Omega)`, lie in $`W^{k,2}(\Omega)`. -/
 theorem exists_wkp_value_ae_eq_inner_gradient_add_mul
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     {U : Set (EuclideanSpace ℝ ι)} (hU : IsOpen U)
@@ -401,19 +434,22 @@ theorem exists_wkp_value_ae_eq_inner_gradient_add_mul
     Wkp.value_finsetSum_ae k Finset.univ M, hDi, hMi, hN] with x h₁ h₂ h₃ h₄ h₅
   simp only [h₁, Pi.add_apply, h₂, h₅, hval, h₄, h₃, e.sum_inner_mul_inner]
 
-/-- **The forcing of the principal equation inherits the regularity of the solution.** Let the
-drift `b` and the mass `c` be of class `Cᵏ` on an open set `U`, let `Ω` have compact closure
-contained in `U`, let the principal energy density of `a` be essentially bounded on `Ω`, let
-`F ∈ W^{k,2}(Ω)`, and let `u ∈ H^{k+1}(Ω)` be a weak solution of
+/-- *The forcing of the principal equation inherits the regularity of the solution.* Let the drift
+{lean}`b` and the mass {lean}`c` be of class $`C^k` on an open set {lean}`U`, let $`\Omega` have
+compact closure contained in {lean}`U`, let the principal energy density of {lean}`a` be essentially
+bounded on $`\Omega`, let $`F \in W^{k,2}(\Omega)`, and let $`u \in H^{k+1}(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`.
 
-Then `u` is a weak solution of the principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = G` in `Ω` with
-`G = F - ⟪b, ∇u⟫ - c u ∈ W^{k,2}(Ω)`. This is the case of
-`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top` where the coefficients are
-`Cᵏ` up to the boundary of `Ω`, so that they lie in `W^{k,∞}(Ω)`.
+Then {lean}`u` is a weak solution of the principal equation $`-\partial_i(a^{ij} \partial_j u) = G`
+in $`\Omega` with $`G = F - \langle\!\langle b, \nabla u\rangle\!\rangle - c u \in W^{k,2}(\Omega)`.
+This is the case of {name}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`
+where the coefficients are $`C^k` up to the boundary of $`\Omega`, so that they lie in
+$`W^{k,\infty}(\Omega)`.
 
-No ellipticity is needed, and no boundary condition is imposed on `u`. -/
+No ellipticity is needed, and no boundary condition is imposed on {lean}`u`. -/
 theorem exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} {U : Set (EuclideanSpace ℝ ι)} (hU : IsOpen U)
@@ -432,26 +468,29 @@ theorem exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn
       subset_closure hΩU)
     (Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact k hU hc hΩ subset_closure hΩU) hw hu
 
-/-! ### Interior `H^{k+2}` regularity -/
+/-! ### Interior $`H^{k+2}` regularity -/
 
-/-- **Interior `H^{k+2}` regularity with lower-order coefficients in `W^{k,∞}_loc`.** Let `a` be
-uniformly elliptic on `Ω`, with entries of class `C^{k+1}` on `Ω`, let the coordinates `bᵢ` of the
-drift and the mass `c` lie in `W^{k,∞}_loc(Ω)`, in the sense that on every open `W` whose closure
-is compact and contained in `Ω` they represent elements of `W^{k,∞}(W)`, let `F ∈ W^{k,2}(Ω)`, and
-let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^{k+2}` regularity with lower-order coefficients in
+$`W^{k,\infty}_{\mathrm{loc}}`.* Let {lean}`a` be uniformly elliptic on $`\Omega`, with entries of
+class $`C^{k+1}` on $`\Omega`, let the coordinates $`b_i` of the drift and the mass {lean}`c` lie in
+$`W^{k,\infty}_{\mathrm{loc}}(\Omega)`, in the sense that on every open $`W` whose closure is
+compact and contained in $`\Omega` they represent elements of $`W^{k,\infty}(W)`, let
+$`F \in W^{k,2}(\Omega)`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω F v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u ∈ H^{k+2}_loc(Ω)`: on every open `V` whose closure is
-compact and contained in `Ω`, the restriction of `u` is the value of an element of
-`W^{k+2,2}(V)`.
+in the sense that
+$`\int_{\Omega} (\langle\nabla v, a \nabla u\rangle + \langle\!\langle b, \nabla u\rangle\!\rangle v + c u v) = \int_{\Omega} F v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and
+contained in $`\Omega`, the restriction of {lean}`u` is the value of an element of $`W^{k+2,2}(V)`.
 
-At `k = 0` the drift and the mass are only locally essentially bounded. No regularity of `∂Ω`,
-sign of `c` or smallness of `b` is assumed, and the coefficients and their derivatives need not be
-bounded on `Ω`: on an open set between `V` and `Ω` with compact closure in `Ω` the principal
-coefficients lie in `W^{k+1,∞}`, so this is a case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`. -/
+At $`k = 0` the drift and the mass are only locally essentially bounded. No regularity of
+$`\partial\Omega`, sign of {lean}`c` or smallness of {lean}`b` is assumed, and the coefficients and
+their derivatives need not be bounded on $`\Omega`: on an open set between {lean}`V` and $`\Omega`
+with compact closure in $`\Omega` the principal coefficients lie in $`W^{k+1,\infty}`, so this is a
+case of {name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)
@@ -480,21 +519,25 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkp
       (hb W hWc hWΩ₀) (hc W hWc hWΩ₀) huW hV hVW₀
   exact ⟨U, by rw [hU, W1p.restrictL_restrictL]⟩
 
-/-- **Interior `H^{k+2}` regularity for differentiable coefficients.** Let `a` be uniformly
-elliptic on `Ω`, with entries of class `C^{k+1}` on `Ω`, let the drift `b` and the mass `c` be of
-class `Cᵏ` on `Ω`, let `F ∈ W^{k,2}(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^{k+2}` regularity for differentiable coefficients.* Let {lean}`a` be uniformly
+elliptic on $`\Omega`, with entries of class $`C^{k+1}` on $`\Omega`, let the drift {lean}`b` and
+the mass {lean}`c` be of class $`C^k` on $`\Omega`, let $`F \in W^{k,2}(\Omega)`, and let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω F v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u ∈ H^{k+2}_loc(Ω)`: on every open `V` whose closure is
-compact and contained in `Ω`, the restriction of `u` is the value of an element of
-`W^{k+2,2}(V)`. This is the case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top` where
-the drift and the mass are `Cᵏ`, so that they lie in `W^{k,∞}_loc(Ω)`.
+in the sense that
+$`\int_{\Omega} (\langle\nabla v, a \nabla u\rangle + \langle\!\langle b, \nabla u\rangle\!\rangle v + c u v) = \int_{\Omega} F v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and
+contained in $`\Omega`, the restriction of {lean}`u` is the value of an element of $`W^{k+2,2}(V)`.
+This is the case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn_of_wkpLoc_top`
+where the drift and the mass are $`C^k`, so that they lie in $`W^{k,\infty}_{\mathrm{loc}}(\Omega)`.
 
-No regularity of `∂Ω`, sign of `c` or smallness of `b` is assumed, and the coefficients and
-their derivatives need not be bounded on `Ω`. -/
+No regularity of $`\partial\Omega`, sign of {lean}`c` or smallness of {lean}`b` is assumed, and the
+coefficients and their derivatives need not be bounded on $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)
@@ -515,19 +558,23 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn [Decid
     (fun _ hWc hWΩ => Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact k Omega.isOpen hc hWc
       subset_closure hWΩ) hu hV hVΩ
 
-/-- **Interior `H^{k+2}` regularity for a constant principal coefficient.** Let `A` be a
-constant, uniformly elliptic matrix, let the drift `b` and the mass `c` be of class `Cᵏ` on `Ω`,
-let `F ∈ W^{k,2}(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^{k+2}` regularity for a constant principal coefficient.* Let {lean}`A` be a
+constant, uniformly elliptic matrix, let the drift {lean}`b` and the mass {lean}`c` be of class
+$`C^k` on $`\Omega`, let $`F \in W^{k,2}(\Omega)`, and let $`u \in H^1(\Omega)` be a weak solution
+of
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`,
+$`-\partial_i(A^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, A ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω F v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u ∈ H^{k+2}_loc(Ω)`: on every open `V` whose closure is
-compact and contained in `Ω`, the restriction of `u` is the value of an element of
-`W^{k+2,2}(V)`. This is the constant case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`.
+in the sense that
+$`\int_{\Omega} (\langle\nabla v, A \nabla u\rangle + \langle\!\langle b, \nabla u\rangle\!\rangle v + c u v) = \int_{\Omega} F v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and
+contained in $`\Omega`, the restriction of {lean}`u` is the value of an element of $`W^{k+2,2}(V)`.
+This is the constant case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`.
 
-No regularity of `∂Ω` is assumed. -/
+No regularity of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (k : ℕ)
@@ -543,11 +590,11 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL {lam : ℝ} (hlam : 
   exact (uniformlyEllipticOn_const _ hlam hA).exists_value_eq_value_restrictL_of_contDiffOn k
     (fun _ _ => contDiffOn_const) hb hc hu hV hVΩ
 
-/-! ### The interior `H^{k+2}` estimate -/
+/-! ### The interior $`H^{k+2}` estimate -/
 
-/-- For coefficients with an essentially bounded energy density on `W`, the pairs
-`(u, F) ∈ H¹(W) × W^{k,2}(W)` such that `u` is a weak solution on `W` with forcing `F` form a
-closed subspace, since the energy form is continuous on `H¹(W)`. -/
+/-- For coefficients with an essentially bounded energy density on {lean}`W`, the pairs
+$`(u, F) \in H^1(W) \times W^{k,2}(W)` such that $`u` is a weak solution on {lean}`W` with forcing
+$`F` form a closed subspace, since the energy form is continuous on $`H^1(W)`. -/
 private theorem exists_isClosed_and_mem_iff_energyFormH1_eq {W : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ}
@@ -573,13 +620,14 @@ private theorem exists_isClosed_and_mem_iff_energyFormH1_eq {W : Opens (Euclidea
       RCLike.inner_apply, conj_trivial]
   rw [hφ, sub_eq_zero]
 
-/-- **The interior `H^{k+2}` estimate on `W` with the `H¹(W)` norm on the right**, by the closed
-graph theorem. Let the coefficients have an essentially bounded energy density on `W`, so that the
-solution-forcing pairs `(u, F) ∈ H¹(W) × W^{k,2}(W)` form a Banach space, and suppose that the
-restriction to `V ⊆ W` of every weak solution with forcing in `W^{k,2}(W)` is the value of an
-element of `W^{k+2,2}(V)`. Then `‖U‖ ≤ C (‖F‖_{W^{k,2}(W)} + ‖u‖_{H¹(W)})` for every such pair:
-the value map on `W^{k+2,2}(V)` is continuous and injective, so the map from pairs to
-`W^{k+2,2}(V)` has a closed graph (`ContinuousLinearMap.exists_norm_le_of_range_le_range`). -/
+/-- *The interior $`H^{k+2}` estimate on {lean}`W` with the $`H^1(W)` norm on the right*, by the
+closed graph theorem. Let the coefficients have an essentially bounded energy density on {lean}`W`,
+so that the solution-forcing pairs $`(u, F) \in H^1(W) \times W^{k,2}(W)` form a Banach space, and
+suppose that the restriction to $`V \subseteq W` of every weak solution with forcing in
+$`W^{k,2}(W)` is the value of an element of $`W^{k+2,2}(V)`. Then
+$`\|U\| \le C (\|F\|_{W^{k,2}(W)} + \|u\|_{H^1(W)})` for every such pair: the value map on
+$`W^{k+2,2}(V)` is continuous and injective, so the map from pairs to $`W^{k+2,2}(V)` has a closed
+graph ({name}`ContinuousLinearMap.exists_norm_le_of_range_le_range`). -/
 private theorem exists_norm_le_norm_add_norm_of_forall_exists_value_eq
     {W V : Opens (EuclideanSpace ℝ ι)} (hVW : V ≤ W) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
@@ -618,23 +666,25 @@ private theorem exists_norm_le_norm_add_norm_of_forall_exists_value_eq
   rw [← Submodule.norm_coe, Prod.norm_def]
   exact max_le (le_add_of_nonneg_left (norm_nonneg F)) (le_add_of_nonneg_right (norm_nonneg _))
 
-/-- **The interior `H^{k+2}` estimate for coefficients with bounded weak derivatives**
-(Gilbarg–Trudinger, Theorem 8.10; Evans, §6.3.1, Theorem 2). Let `a` be uniformly elliptic on
-`Ω`, with entries in `W^{k+1,∞}(Ω)`, let the components of the drift `b` and the mass `c` lie in
-`W^{k,∞}(Ω)`, all in the sense of agreeing almost everywhere on `Ω` with elements of these spaces,
-and let `V` be an open set whose closure is compact and contained in `Ω`. Then there is a
-constant `C`, depending on `k`, `V`, `Ω` and the coefficients, such that every weak solution
-`u ∈ H¹(Ω)` of
+/-- *The interior $`H^{k+2}` estimate for coefficients with bounded weak derivatives*
+(Gilbarg–Trudinger, Theorem 8.10; Evans, §6.3.1, Theorem 2). Let {lean}`a` be uniformly elliptic on
+$`\Omega`, with entries in $`W^{k+1,\infty}(\Omega)`, let the components of the drift {lean}`b` and
+the mass {lean}`c` lie in $`W^{k,\infty}(\Omega)`, all in the sense of agreeing almost everywhere on
+$`\Omega` with elements of these spaces, and let {lean}`V` be an open set whose closure is compact
+and contained in $`\Omega`. Then there is a constant $`C`, depending on {lean}`k`, {lean}`V`,
+$`\Omega` and the coefficients, such that every weak solution $`u \in H^1(\Omega)` of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`, with `F ∈ W^{k,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`, with $`F \in W^{k,2}(\Omega)`,
 
-satisfies `‖u‖_{W^{k+2,2}(V)} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{L²(Ω)})`. Here the restriction of `u` to
-`V` is identified with the element `U` of `W^{k+2,2}(V)` that has the same value, which exists by
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`.
+satisfies $`\|u\|_{W^{k+2,2}(V)} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{L^2(\Omega)})`. Here the
+restriction of $`u` to {lean}`V` is identified with the element $`U` of $`W^{k+2,2}(V)` that has the
+same value, which exists by
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`.
 
-No regularity of `∂Ω`, sign of `c` or smallness of `b` is assumed. At `k = 0` the principal
-coefficients are in `W^{1,∞}`, so locally Lipschitz, and the lower-order coefficients only
-bounded. -/
+No regularity of $`\partial\Omega`, sign of {lean}`c` or smallness of {lean}`b` is assumed. At
+$`k = 0` the principal coefficients are in $`W^{1,\infty}`, so locally Lipschitz, and the
+lower-order coefficients only bounded. -/
 theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)
@@ -695,22 +745,25 @@ theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_to
         linarith [norm_nonneg (W1p.value u)]
     _ = C₁ * (1 + C₂) * (‖F‖ + ‖W1p.value u‖) := by ring
 
-/-- **The interior `H^{k+2}` estimate** (Evans, §6.3.1, Theorem 2). Let `a` be uniformly elliptic
-on `Ω`, with entries of class `C^{k+1}` on `Ω`, let the drift `b` and the mass `c` be of class `Cᵏ`
-on `Ω`, and let `V` be an open set whose closure is compact and contained in `Ω`. Then there is a
-constant `C`, depending on `k`, `V`, `Ω` and the coefficients, such that every weak solution
-`u ∈ H¹(Ω)` of
+/-- *The interior $`H^{k+2}` estimate* (Evans, §6.3.1, Theorem 2). Let {lean}`a` be uniformly
+elliptic on $`\Omega`, with entries of class $`C^{k+1}` on $`\Omega`, let the drift {lean}`b` and
+the mass {lean}`c` be of class $`C^k` on $`\Omega`, and let {lean}`V` be an open set whose closure
+is compact and contained in $`\Omega`. Then there is a constant $`C`, depending on {lean}`k`,
+{lean}`V`, $`\Omega` and the coefficients, such that every weak solution $`u \in H^1(\Omega)` of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`, with `F ∈ W^{k,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`, with $`F \in W^{k,2}(\Omega)`,
 
-satisfies `‖u‖_{W^{k+2,2}(V)} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{L²(Ω)})`. Here the restriction of `u` to
-`V` is identified with the element `U` of `W^{k+2,2}(V)` that has the same value, which exists by
-`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`.
+satisfies $`\|u\|_{W^{k+2,2}(V)} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{L^2(\Omega)})`. Here the
+restriction of $`u` to {lean}`V` is identified with the element $`U` of $`W^{k+2,2}(V)` that has the
+same value, which exists by
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`.
 
-As for the regularity statement, no regularity of `∂Ω`, sign of `c` or smallness of `b` is
-assumed, and the coefficients need not be bounded on `Ω`: on an open set between `V` and `Ω` with
-compact closure in `Ω` they lie in `W^{k+1,∞}` and `W^{k,∞}`, so this is a case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`. -/
+As for the regularity statement, no regularity of $`\partial\Omega`, sign of {lean}`c` or smallness
+of {lean}`b` is assumed, and the coefficients need not be bounded on $`\Omega`: on an open set
+between {lean}`V` and $`\Omega` with compact closure in $`\Omega` they lie in $`W^{k+1,\infty}` and
+$`W^{k,\infty}`, so this is a case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`. -/
 theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)
@@ -746,15 +799,17 @@ theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDi
   · exact Wkp.norm_restrictL_le hWΩ k F
   · exact W1p.norm_value_restrictL_le hWΩ u
 
-/-- **The interior `H^{k+2}` estimate for a constant principal coefficient.** Let `A` be a
-constant, uniformly elliptic matrix, let the drift `b` and the mass `c` be of class `Cᵏ` on `Ω`,
-and let `V` be an open set whose closure is compact and contained in `Ω`. Then there is a
-constant `C` such that every weak solution `u ∈ H¹(Ω)` of
+/-- *The interior $`H^{k+2}` estimate for a constant principal coefficient.* Let {lean}`A` be a
+constant, uniformly elliptic matrix, let the drift {lean}`b` and the mass {lean}`c` be of class
+$`C^k` on $`\Omega`, and let {lean}`V` be an open set whose closure is compact and contained in
+$`\Omega`. Then there is a constant $`C` such that every weak solution $`u \in H^1(\Omega)` of
 
-`-∂ᵢ(Aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`, with `F ∈ W^{k,2}(Ω)`,
+$`-\partial_i(A^{ij} \partial_j u) + \langle\!\langle b, \nabla u\rangle\!\rangle + c u = F` in
+$`\Omega`, with $`F \in W^{k,2}(\Omega)`,
 
-satisfies `‖u‖_{W^{k+2,2}(V)} ≤ C (‖F‖_{W^{k,2}(Ω)} + ‖u‖_{L²(Ω)})`. This is the constant case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`. -/
+satisfies $`\|u\|_{W^{k+2,2}(V)} \le C (\|F\|_{W^{k,2}(\Omega)} + \|u\|_{L^2(\Omega)})`. This is the
+constant case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_contDiffOn`. -/
 theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ dotProduct ξ (Matrix.mulVec A ξ))
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (k : ℕ)

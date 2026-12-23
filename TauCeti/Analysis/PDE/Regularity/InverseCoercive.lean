@@ -13,127 +13,143 @@ public import TauCeti.Analysis.PDE.Regularity.Inhomogeneous
 import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Basic
 import TauCeti.Analysis.PDE.Regularity.LowerOrder
 import TauCeti.Analysis.PDE.Regularity.Supersolution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi–Nash–Moser and Meyers under inverse-coercive ellipticity
 
-Let `a` be a measurable coefficient field on an open set of `ℝⁿ` which is uniformly elliptic in
-the almost-everywhere inverse-coercive sense (`TauCeti.PDE.IsUniformlyEllipticAE`): for almost
-every `x` and every `ξ`, `ξ · a(x)ξ ≥ λ‖ξ‖²` and `ξ · a(x)⁻¹ξ ≥ Λ⁻¹‖ξ‖²`, with no symmetry. This
-is the ellipticity hypothesis of the divergence-form theory. This file proves the interior
-regularity theorems under it, in every dimension: the De Giorgi–Nash–Moser estimates for weak
-solutions, subsolutions and supersolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, quantitative in a local norm
-of `u`, Meyers' estimate for weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`, quantitative in an
-average of `‖∇u‖²` and a datum term in `‖F‖ / λ`, and De Giorgi's estimates for weak solutions
-of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`. The constants depend only on an upper bound for the ellipticity
-ratio `Λ / λ`, the dimension and the normalization of the Haar measure, and in addition on the
-exponent `p` for the `Lᵖ` bounds, on the Sobolev exponent `q` (and, for the `Lᵖ` forms, the
-Sobolev constant `S`) for the variants under a Sobolev inequality, on `s` for the weak Harnack
-inequality, on `ε` for Meyers' estimate and on the exponents of the data for the equation with a
-right-hand side.
+Let $`a` be a measurable coefficient field on an open set of $`\mathbb{R}^n` which is uniformly
+elliptic in the almost-everywhere inverse-coercive sense
+({name}`TauCeti.PDE.IsUniformlyEllipticAE`): for almost every $`x` and every $`\xi`,
+$`\xi \cdot a(x)\xi \ge \lambda \|\xi\|^2` and $`\xi \cdot a(x)^{-1}\xi \ge \Lambda^{-1} \|\xi\|^2`,
+with no symmetry. This is the ellipticity hypothesis of the divergence-form theory. This file proves
+the interior regularity theorems under it, in every dimension: the De Giorgi–Nash–Moser estimates
+for weak solutions, subsolutions and supersolutions of $`-\partial_i(a^{ij} \partial_j u) = 0`,
+quantitative in a local norm of $`u`, Meyers' estimate for weak solutions of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`, quantitative in an average of
+$`\|\nabla u\|^2` and a datum term in $`\|F\| / \lambda`, and De Giorgi's estimates for weak
+solutions of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`. The constants depend only on
+an upper bound for the ellipticity ratio $`\Lambda / \lambda`, the dimension and the normalization
+of the Haar measure, and in addition on the exponent $`p` for the $`L^p` bounds, on the Sobolev
+exponent $`q` (and, for the $`L^p` forms, the Sobolev constant $`S`) for the variants under a
+Sobolev inequality, on $`s` for the weak Harnack inequality, on $`\varepsilon` for Meyers' estimate
+and on the exponents of the data for the equation with a right-hand side.
 
-* **Local boundedness (De Giorgi).** A weak subsolution satisfies, above every level `k`,
-  `u ≤ k + D R^(-n/2) ‖(u - k)⁺‖_{L²(B(x₀, R))}` on `B(x₀, R/2)`
-  (`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`),
-  and a weak solution satisfies `|u| ≤ D R^(-n/2) ‖u‖_{L²(B(x₀, R))}` there
-  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
-  For `0 < p ≤ 2` the subsolution bound also holds with the `Lᵖ` norm,
-  `u ≤ k + D R^(-n/p) ‖(u - k)⁺‖_{Lᵖ(B(x₀, R))}`
-  (`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE`).
-* **Moser's lower bound.** A weak supersolution with `u ≥ m > 0` satisfies, for every `p > 0`,
-  `u⁻¹ ≤ D R^(-n/p) ‖u⁻¹‖_{Lᵖ(B(x₀, R))}` on `B(x₀, R/2)`, with `D` independent of `m`
-  (`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE`).
-  With the `Lᵖ` subsolution bound, this is the input to Moser's proof of the Harnack inequality.
-* **Variants of these bounds.** In the namespace `TauCeti.PDE.IsUniformlyEllipticAE`, these
-  bounds hold in two further forms, again with constants that see `λ, Λ` only through `ratio`.
-  Under a Sobolev inequality `‖v‖_q ≤ S ‖∇v‖₂`, `q > 2`, on the ball `B(x₀, R)` only, a
-  subsolution satisfies `u ≤ k + D S^(1/α) R^(-1/α) ‖(u - k)⁺‖_{L²(B(x₀, R))}` and a positive
-  supersolution `u⁻¹ ≤ D S^(1/α) R^(-1/α) ‖u⁻¹‖_{L²(B(x₀, R))}`, with `α = 1 - 2/q` and `D`
-  independent of `S`
-  (`exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le` and
-  `exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`); under
-  such an inequality on every ball in `Ω` both hold with an `Lᵖ` norm, `0 < p ≤ 2`, and a
-  constant that may depend on `S`
-  (`exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le` and
-  `exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le`). With the
-  ellipticity, measurability and the weak inequality assumed only on `B(x₀, R)`, the `Lᵖ`
-  subsolution bound and the two-sided `L²` solution bound hold for a function in `H¹(Ω)`
-  (`exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution` and
-  `exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution`).
-* **Oscillation decay (De Giorgi).** A weak solution with values in `[m, M]` on `B(x₀, R)` takes
-  values on `B(x₀, r)`, `0 < r ≤ R`, in an interval of length `C (r/R)^α (M - m)`
-  (`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_of_isUniformlyEllipticAE`), and with
-  no bound on `u`, for `0 < r ≤ R/2`, in one of length `C (r/R)^α R^(-n/2) ‖u‖_{L²(B(x₀, R))}`
-  (in the namespace `TauCeti.PDE`,
-  `exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
-* **De Giorgi's theorem.** A weak solution `u ∈ H¹(B(x₀, 2r))` has a precise representative
-  which is `α`-Hölder on `B(x₀, r)` with constant `C r^(-α) r^(-n/2) ‖u‖_{L²(B(x₀, 2r))}`
-  (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`).
-* **Moser's iteration for small powers.** A nonnegative weak supersolution satisfies, on every
-  ball `B(x₀, R) ⊆ Ω`, `(⨍_{B(x₀, R/2)} u^s)^{1/s} ≤ D (⨍_{B(x₀, R)} u^p)^{1/p}` for
-  `0 < p ≤ 2` and every `s > 0` with `(n - 2) s < n` (in the namespace `TauCeti.PDE`,
-  `exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_of_isUniformlyEllipticAE`).
-* **Moser's weak Harnack inequality.** A nonnegative weak supersolution on `Ω ⊇ B(x₀, 2r)`
-  satisfies `(⨍_{B(x₀, r)} u^s)^{1/s} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`, for every
-  `s > 0` with `(n - 2) s < n`
-  (`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE`).
-* **Moser's Harnack inequality.** A nonnegative weak solution `u ∈ H¹(B(x₀, 4r))` satisfies
-  `u(y) ≤ C u(x)` for almost every `x, y ∈ B(x₀, r)`
-  (`TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE`).
-* **Meyers' higher integrability.** A weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` satisfies
-  `⨍_{B(x₀, R/2)} ‖∇u‖^(2+ε) ≤ C ((⨍_{B(x₀, R)} ‖∇u‖²)^((2+ε)/2) + ⨍_{B(x₀, R)} (‖F‖/λ)^(2+ε))`
-  for small `ε > 0`
-  (`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence_of_isUniformlyEllipticAE`),
-  so `∇u ∈ L^{2+ε}_loc` when `F ∈ L^{2+ε}_loc`
-  (`TauCeti.PDE.exists_memLp_gradient_ball_divergence_of_isUniformlyEllipticAE`).
+* *Local boundedness (De Giorgi).* A weak subsolution satisfies, above every level $`k`,
+  $`u \le k + D R^{-n/2} \|(u - k)^+\|_{L^2(B(x_0, R))}` on $`B(x_0, R/2)`
+  ({forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`),
+  and a weak solution satisfies $`|u| \le D R^{-n/2} \|u\|_{L^2(B(x_0, R))}` there
+  ({forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
+  For $`0 < p \le 2` the subsolution bound also holds with the $`L^p` norm,
+  $`u \le k + D R^{-n/p} \|(u - k)^+\|_{L^p(B(x_0, R))}`
+  ({forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE`).
+* *Moser's lower bound.* A weak supersolution with $`u \ge m > 0` satisfies, for every $`p > 0`,
+  $`u^{-1} \le D R^{-n/p} \|u^{-1}\|_{L^p(B(x_0, R))}` on $`B(x_0, R/2)`, with $`D` independent of
+  $`m`
+  ({forward}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE`).
+  With the $`L^p` subsolution bound, this is the input to Moser's proof of the Harnack inequality.
+* *Variants of these bounds.* In the namespace {name}`TauCeti.PDE.IsUniformlyEllipticAE`, these
+  bounds hold in two further forms, again with constants that see $`\lambda, \Lambda` only through
+  $`\operatorname{ratio}`. Under a Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2`, $`q > 2`, on
+  the ball $`B(x_0, R)` only, a subsolution satisfies
+  $`u \le k + D S^{1/\alpha} R^{-1/\alpha} \|(u - k)^+\|_{L^2(B(x_0, R))}` and a positive
+  supersolution $`u^{-1} \le D S^{1/\alpha} R^{-1/\alpha} \|u^{-1}\|_{L^2(B(x_0, R))}`, with
+  $`\alpha = 1 - 2/q` and $`D` independent of $`S`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le)}`exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`
+  and
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le)}`exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`);
+  under such an inequality on every ball in $`\Omega` both hold with an $`L^p` norm, $`0 < p \le 2`,
+  and a constant that may depend on $`S`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le)}`exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le`
+  and
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le)}`exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le`).
+  With the ellipticity, measurability and the weak inequality assumed only on $`B(x_0, R)`, the
+  $`L^p` subsolution bound and the two-sided $`L^2` solution bound hold for a function in
+  $`H^1(\Omega)`
+  ({forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution)}`exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution`
+  and
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution)}`exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution`).
+* *Oscillation decay (De Giorgi).* A weak solution with values in $`[m, M]` on $`B(x_0, R)` takes
+  values on $`B(x_0, r)`, $`0 < r \le R`, in an interval of length $`C (r/R)^{\alpha} (M - m)`
+  ({forward}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_of_isUniformlyEllipticAE`),
+  and with no bound on $`u`, for $`0 < r \le R/2`, in one of length
+  $`C (r/R)^{\alpha} R^{-n/2} \|u\|_{L^2(B(x_0, R))}` (in the namespace TauCeti.PDE,
+  {forward (full := TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE)}`exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
+* *De Giorgi's theorem.* A weak solution $`u \in H^1(B(x_0, 2r))` has a precise representative which
+  is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+  $`C r^{-\alpha} r^{-n/2} \|u\|_{L^2(B(x_0, 2r))}`
+  ({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE`).
+* *Moser's iteration for small powers.* A nonnegative weak supersolution satisfies, on every ball
+  $`B(x_0, R) \subseteq \Omega`,
+  $`\left(⨍_{B(x_0, R/2)} u^s\right)^{1/s} \le D \left(⨍_{B(x_0, R)} u^p\right)^{1/p}` for
+  $`0 < p \le 2` and every $`s > 0` with $`(n - 2) s < n` (in the namespace TauCeti.PDE,
+  {forward (full := TauCeti.PDE.exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_of_isUniformlyEllipticAE)}`exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_of_isUniformlyEllipticAE`).
+* *Moser's weak Harnack inequality.* A nonnegative weak supersolution on
+  $`\Omega \supseteq B(x_0, 2r)` satisfies $`\left(⨍_{B(x_0, r)} u^s\right)^{1/s} \le C u(x)` for
+  almost every $`x \in B(x_0, r)`, for every $`s > 0` with $`(n - 2) s < n`
+  ({forward}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE`).
+* *Moser's Harnack inequality.* A nonnegative weak solution $`u \in H^1(B(x_0, 4r))` satisfies
+  $`u(y) \le C u(x)` for almost every $`x, y \in B(x_0, r)`
+  ({forward}`TauCeti.PDE.exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE`).
+* *Meyers' higher integrability.* A weak solution of
+  $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` satisfies
+  $`⨍_{B(x_0, R/2)} \|\nabla u\|^{2+\varepsilon} \le C \left(\left(⨍_{B(x_0, R)} \|\nabla u\|^2\right)^{(2+\varepsilon)/2} + ⨍_{B(x_0, R)} (\|F\|/\lambda)^{2+\varepsilon}\right)`
+  for small $`\varepsilon > 0`
+  ({forward}`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence_of_isUniformlyEllipticAE`),
+  so $`\nabla u \in L^{2+\varepsilon}_{\mathrm{loc}}` when $`F \in L^{2+\varepsilon}_{\mathrm{loc}}`
+  ({forward}`TauCeti.PDE.exists_memLp_gradient_ball_divergence_of_isUniformlyEllipticAE`).
 
-For the equation with a right-hand side, `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `f ∈ Lʳ`, `r > 1`,
-`r > n/2`, and `F ∈ L^q`, `q > 2`, `q > n`, the file also proves local boundedness, the interior
-oscillation estimate on `B(x₀, s)`, `s ≤ R/2`, and De Giorgi's Hölder estimate on every set whose
-closed `R`-thickening lies in `Ω`, with constants depending only on `Λ / λ`, `n`, `r`, `q` and the
-normalization of the Haar measure, and with the data entering through `‖f‖_{Lʳ} / λ` and
-`‖F‖_{L^q} / λ` with their Morrey gains `2 - n/r` and `1 - n/q`. The oscillation and Hölder
-exponent may be any `α < α₀` that is at most both gains, where `α₀` depends only on `Λ / λ`, `n`
-and the normalization of the Haar measure. These are, in the namespace `TauCeti.PDE`,
-`exists_ae_abs_value_le_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE`,
-`exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE`
+For the equation with a right-hand side, $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`f \in L^r`, $`r > 1`, $`r > n/2`, and $`F \in L^q`, $`q > 2`, $`q > n`, the file also proves
+local boundedness, the interior oscillation estimate on $`B(x_0, s)`, $`s \le R/2`, and De Giorgi's
+Hölder estimate on every set whose closed $`R`-thickening lies in $`\Omega`, with constants
+depending only on $`\Lambda / \lambda`, $`n`, $`r`, $`q` and the normalization of the Haar measure,
+and with the data entering through $`\|f\|_{L^r} / \lambda` and $`\|F\|_{L^q} / \lambda` with their
+Morrey gains $`2 - n/r` and $`1 - n/q`. The oscillation and Hölder exponent may be any
+$`\alpha < \alpha_0` that is at most both gains, where $`\alpha_0` depends only on
+$`\Lambda / \lambda`, $`n` and the normalization of the Haar measure. These are, in the namespace
+TauCeti.PDE,
+{forward (full := TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE)}`exists_ae_abs_value_le_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE`,
+{forward (full := TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE)}`exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE`
 and
-`exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`.
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE)}`exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE`.
 Either datum may be zero.
 
 All of them reduce to the theorems for the pointwise operator-bound predicate
-(`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`,
-`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow`,
-`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow`,
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub`,
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`,
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`,
-`TauCeti.PDE.exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv`,
-`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value`,
-`TauCeti.PDE.exists_ae_ae_value_le_mul_value` and
-`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`, and with a right-hand side
-`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_memLp_add_divergence`,
-`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence` and
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`). Dividing `a` by
-`λ` does not change the weak solutions, subsolutions and supersolutions, and normalizes the
-constants to `(1, Λ / λ)`; changing `a` on a null set gives a field satisfying the operator bound
-with the same constants everywhere
-(`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq`). For Meyers'
-estimate the divergence datum becomes `F / λ`, which is why `‖F‖ / λ` appears on the right;
-with a right-hand side both data are divided by `λ`
-(`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence`).
-The homogeneous Hölder estimate is applied with the thickening radius `r / 2`.
+({name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`,
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow`,
+{name}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow`,
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_sub`,
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`,
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`,
+{name}`TauCeti.PDE.exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv`,
+{name}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value`,
+{name}`TauCeti.PDE.exists_ae_ae_value_le_mul_value` and
+{name}`TauCeti.PDE.exists_setLAverage_enorm_gradient_rpow_le_divergence`, and with a right-hand side
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_memLp_add_divergence`,
+{name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence` and
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`). Dividing
+$`a` by $`\lambda` does not change the weak solutions, subsolutions and supersolutions, and
+normalizes the constants to $`(1, \Lambda / \lambda)`; changing $`a` on a null set gives a field
+satisfying the operator bound with the same constants everywhere
+({name}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq`). For Meyers'
+estimate the divergence datum becomes $`F / \lambda`, which is why $`\|F\| / \lambda` appears on the
+right; with a right-hand side both data are divided by $`\lambda`
+({name}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence`).
+The homogeneous Hölder estimate is applied with the thickening radius $`r / 2`.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.17, 8.18, 8.20, 8.22 and 8.24.
 -/
 
@@ -147,15 +163,17 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **Local boundedness of weak subsolutions (De Giorgi).** Fix a bound `ratio` for the
-ellipticity ratio. In every dimension `n ≥ 1` there is `D > 0`, depending only on `ratio`, the
-dimension and the normalization of the additive Haar measure `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants
-`λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Then for every
-level `k` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions (De Giorgi).* Fix a bound {lean}`ratio` for the
+ellipticity ratio. In every dimension $`n \ge 1` there is $`D > 0`, depending only on {lean}`ratio`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with
+constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily
+symmetric, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`, that is $`a(u, v) \le 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Then for every level $`k` and every ball $`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^(-n/2) (∫_{B(x₀, R)} ((u - k)⁺)²)^(1/2)` almost everywhere on `B(x₀, R/2)`. -/
+$`u \le k + D R^{-n/2} (\int_{B(x_0, R)} ((u - k)^+)^2)^{1/2}` almost everywhere on $`B(x_0, R/2)`.
+-/
 theorem exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -177,15 +195,16 @@ theorem exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllip
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hR hball
 
-/-- **Local boundedness of weak solutions (De Giorgi).** Fix a bound `ratio` for the ellipticity
-ratio. In every dimension `n ≥ 1` there is `D > 0`, depending only on `ratio`, the dimension and
-the normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`. Then for every ball
-`B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak solutions (De Giorgi).* Fix a bound {lean}`ratio` for the ellipticity
+ratio. In every dimension $`n \ge 1` there is $`D > 0`, depending only on {lean}`ratio`, the
+dimension and the normalization of the additive Haar measure {lean}`mu`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with
+constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily
+symmetric, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`, that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`.
+Then for every ball $`B(x_0, R) \subseteq \Omega`,
 
-`|u| ≤ D R^(-n/2) ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`. -/
+$`|u| \le D R^{-n/2} \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -205,18 +224,21 @@ theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllip
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hR hball
 
-/-- **Local boundedness of weak subsolutions in `Lᵖ` (De Giorgi).** Fix a bound `ratio` for the
-ellipticity ratio and an exponent `0 < p ≤ 2`. In every dimension `n ≥ 1` there is `D > 0`,
-depending only on `ratio`, `p`, the dimension and the normalization of the additive Haar measure
-`mu`, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the
-inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let
-`u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every
-nonnegative `v ∈ H¹₀(Ω)`. Then for every level `k` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions in $`L^p` (De Giorgi).* Fix a bound {lean}`ratio` for
+the ellipticity ratio and an exponent $`0 < p \le 2`. In every dimension $`n \ge 1` there is
+$`D > 0`, depending only on {lean}`ratio`, {lean}`p`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`, that is
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. Then for every level $`k` and every
+ball $`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^(-n/p) (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^(1/p)` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + D R^{-n/p} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-At `p = 2` this is
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`. -/
+At $`p = 2` this is
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`.
+-/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -238,17 +260,19 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllip
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hball
 
-/-- **Moser's lower bound from negative powers.** Fix a bound `ratio` for the ellipticity ratio
-and an exponent `p > 0`. In every dimension `n ≥ 1` there is `D > 0`, depending only on `ratio`,
-`p`, the dimension and the normalization of the additive Haar measure `mu`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense
-with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`,
-with `u ≥ m` almost everywhere for some `m > 0`. Then for every ball `B(x₀, R) ⊆ Ω`,
+/-- *Moser's lower bound from negative powers.* Fix a bound {lean}`ratio` for the ellipticity ratio
+and an exponent $`p > 0`. In every dimension $`n \ge 1` there is $`D > 0`, depending only on
+{lean}`ratio`, {lean}`p`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge m` almost everywhere for
+some $`m > 0`. Then for every ball $`B(x_0, R) \subseteq \Omega`,
 
-`u⁻¹ ≤ D R^(-n/p) (∫_{B(x₀, R)} u⁻ᵖ)^(1/p)` almost everywhere on `B(x₀, R/2)`.
+$`u^{-1} \le D R^{-n/p} (\int_{B(x_0, R)} u^{-p})^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-The constant does not depend on the positive lower bound `m`. -/
+The constant does not depend on the positive lower bound $`m`. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) {p : ℝ} (hp : 0 < p) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -271,14 +295,16 @@ theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_isUniformlyEllip
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hm hum hR hball
 
-/-- **Power-law oscillation decay (De Giorgi).** Fix a bound `ratio` for the ellipticity ratio.
-In every dimension `n ≥ 1` there are `α ∈ (0, 1]` and `C > 0`, depending only on `ratio`, the
-dimension and the normalization of the additive Haar measure `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants
-`λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `B(x₀, R) ⊆ Ω` and `u ∈ [m, M]` almost everywhere on `B(x₀, R)`, then
-for every radius `0 < r ≤ R`, almost everywhere on `B(x₀, r)` the function `u` takes values in
-an interval of length `C (r / R)^α (M - m)`. -/
+/-- *Power-law oscillation decay (De Giorgi).* Fix a bound {lean}`ratio` for the ellipticity ratio.
+In every dimension $`n \ge 1` there are $`\alpha \in (0, 1]` and $`C > 0`, depending only on
+{lean}`ratio`, the dimension and the normalization of the additive Haar measure {lean}`mu`, such
+that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the
+inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If
+$`B(x_0, R) \subseteq \Omega` and $`u \in [m, M]` almost everywhere on $`B(x_0, R)`, then for every
+radius $`0 < r \le R`, almost everywhere on $`B(x_0, r)` the function $`u` takes values in an
+interval of length $`C (r / R)^{\alpha} (M - m)`. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_of_isUniformlyEllipticAE [Nonempty ι]
     (ratio : ℝ) :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -299,15 +325,17 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_sub_of_isUniformlyEllipticAE [N
   rw [smul_zero, smul_zero] at hu'
   exact hpow h' ha' hu' hr hrR hball hmM
 
-/-- **De Giorgi's interior oscillation estimate** (Gilbarg–Trudinger, Theorem 8.22). Fix a bound
-`ratio` for the ellipticity ratio. In every dimension `n ≥ 1` there are `α ∈ (0, 1]` and `C > 0`,
-depending only on `ratio`, the dimension and the normalization of the additive Haar measure `mu`,
-such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the
-inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `B(x₀, R) ⊆ Ω` and `0 < r ≤ R/2`, then
-almost everywhere on `B(x₀, r)` the function `u` takes values in an interval of length
+/-- *De Giorgi's interior oscillation estimate* (Gilbarg–Trudinger, Theorem 8.22). Fix a bound
+{lean}`ratio` for the ellipticity ratio. In every dimension $`n \ge 1` there are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on {lean}`ratio`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+and let $`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`. If
+$`B(x_0, R) \subseteq \Omega` and $`0 < r \le R/2`, then almost everywhere on $`B(x_0, r)` the
+function $`u` takes values in an interval of length
 
-`C (r / R)^α R^(-n/2) ‖u‖_{L²(B(x₀, R))}`. -/
+$`C (r / R)^{\alpha} R^{-n/2} \|u\|_{L^2(B(x_0, R))}`. -/
 theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) :
     ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -328,18 +356,18 @@ theorem exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_is
   rw [smul_zero, smul_zero] at hu'
   exact hosc h' ha' hu' hr hrR hball
 
-/-- **De Giorgi's theorem on a ball.** Fix a bound `ratio` for the ellipticity ratio. There are
-`α ∈ (0, 1]` and `C > 0`, depending only on `ratio`, the dimension `n` and the normalization of
-the additive Haar measure `mu`, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `B(x₀, 2r)` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(B(x₀, 2r))` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(B(x₀, 2r))`. Then the precise
-representative of `u` is `α`-Hölder on `B(x₀, r)` with constant
-`C r^(-α) r^(-n/2) ‖u‖_{L²(B(x₀, 2r))}`.
+/-- *De Giorgi's theorem on a ball.* Fix a bound {lean}`ratio` for the ellipticity ratio. There are
+$`\alpha \in (0, 1]` and $`C > 0`, depending only on {lean}`ratio`, the dimension $`n` and the
+normalization of the additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`B(x_0, 2r)` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+and let $`u \in H^1(B(x_0, 2r))` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0`, that
+is $`a(u, v) = 0` for every $`v \in H^1_0(B(x_0, 2r))`. Then the precise representative of $`u` is
+$`\alpha`-Hölder on $`B(x_0, r)` with constant $`C r^{-\alpha} r^{-n/2} \|u\|_{L^2(B(x_0, 2r))}`.
 
-The precise representative agrees with `u` almost everywhere
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). The estimate is invariant under `u ↦ M u`, under
-`a ↦ t a` for `t > 0`, and under translations and dilations of the ball. -/
+The precise representative agrees with $`u` almost everywhere
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). The estimate is invariant under $`u \mapsto M u`,
+under $`a \mapsto t a` for $`t > 0`, and under translations and dilations of the ball. -/
 theorem exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE (ratio : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧
       ∀ {lam Lam : ℝ} {x₀ : EuclideanSpace ℝ ι} {r : ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -377,16 +405,19 @@ theorem exists_holderOnWith_preciseRepresentative_of_isUniformlyEllipticAE (rati
   rw [hconst]
   exact key
 
-/-- **Moser's iteration for small positive powers.** Fix a bound `ratio` for the ellipticity ratio
-and exponents `0 < p ≤ 2` and `s > 0` with `(n - 2) s < n`, that is `s < n/(n - 2)` when `n ≥ 3`
-and `s` arbitrary when `n ≤ 2`. In every dimension `n ≥ 1` there is `D > 0`, depending only on
-`ratio`, `p`, `s`, the dimension and the normalization of the additive Haar measure `mu`, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive
-sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a
-nonnegative weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`. Then on every ball `B(x₀, R) ⊆ Ω`, `u^s` is integrable on `B(x₀, R/2)` and
+/-- *Moser's iteration for small positive powers.* Fix a bound {lean}`ratio` for the ellipticity
+ratio and exponents $`0 < p \le 2` and $`s > 0` with $`(n - 2) s < n`, that is $`s < n/(n - 2)` when
+$`n \ge 3` and {lean}`s` arbitrary when $`n \le 2`. In every dimension $`n \ge 1` there is $`D > 0`,
+depending only on {lean}`ratio`, {lean}`p`, {lean}`s`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a nonnegative weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Then on every ball $`B(x_0, R) \subseteq \Omega`, $`u^s` is integrable on
+$`B(x_0, R/2)` and
 
-`(⨍_{B(x₀, R/2)} u^s)^(1/s) ≤ D (⨍_{B(x₀, R)} u^p)^(1/p)`. -/
+$`\left(⨍_{B(x_0, R/2)} u^s\right)^{1/s} \le D \left(⨍_{B(x_0, R)} u^p\right)^{1/p}`. -/
 theorem exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) {p s : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) (hs : 0 < s)
     (hsn : ((Fintype.card ι : ℝ) - 2) * s < Fintype.card ι) :
@@ -410,16 +441,19 @@ theorem exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_of_isUni
   rw [smul_zero, smul_zero] at hu'
   exact hmoser h' ha' hu' hu0 hball
 
-/-- **Moser's weak Harnack inequality.** Fix a bound `ratio` for the ellipticity ratio and an
-exponent `s > 0` with `(n - 2) s < n`, that is `s < n/(n - 2)` when `n ≥ 3` and `s` arbitrary
-when `n ≤ 2`. In every dimension `n ≥ 1` there is `C > 0`, depending only on `ratio`, `s`, the
-dimension and the normalization of the additive Haar measure `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants
-`λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a nonnegative weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-Then on every ball with `B(x₀, 2r) ⊆ Ω`, `u^s` is integrable on `B(x₀, r)` and
+/-- *Moser's weak Harnack inequality.* Fix a bound {lean}`ratio` for the ellipticity ratio and an
+exponent $`s > 0` with $`(n - 2) s < n`, that is $`s < n/(n - 2)` when $`n \ge 3` and {lean}`s`
+arbitrary when $`n \le 2`. In every dimension $`n \ge 1` there is $`C > 0`, depending only on
+{lean}`ratio`, {lean}`s`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a nonnegative weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`, $`u^s` is integrable
+on $`B(x_0, r)` and
 
-`(⨍_{B(x₀, r)} u^s)^(1/s) ≤ C u(x)` for almost every `x ∈ B(x₀, r)`. -/
+$`\left(⨍_{B(x_0, r)} u^s\right)^{1/s} \le C u(x)` for almost every $`x \in B(x_0, r)`. -/
 theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE [Nonempty ι]
     (ratio : ℝ) {s : ℝ} (hs : 0 < s) (hsn : ((Fintype.card ι : ℝ) - 2) * s < Fintype.card ι) :
     ∃ C : ℝ, 0 < C ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -441,16 +475,17 @@ theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_of_isUniformlyEllipticAE
   rw [smul_zero, smul_zero] at hu'
   exact hweak h' ha' hu' hu0 hball
 
-/-- **Moser's Harnack inequality on a ball.** Fix a bound `ratio` for the ellipticity ratio.
-There is `C > 0`, depending only on `ratio`, the dimension `n` and the normalization of the
-additive Haar measure `mu`, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `B(x₀, 4r)` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not
-necessarily symmetric, and let `u ∈ H¹(B(x₀, 4r))` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`
-with `u ≥ 0` almost everywhere. Then
+/-- *Moser's Harnack inequality on a ball.* Fix a bound {lean}`ratio` for the ellipticity ratio.
+There is $`C > 0`, depending only on {lean}`ratio`, the dimension $`n` and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`B(x_0, 4r)` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+and let $`u \in H^1(B(x_0, 4r))` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = 0` with
+$`u \ge 0` almost everywhere. Then
 
-`u(y) ≤ C u(x)` for almost every `x, y ∈ B(x₀, r)`,
+$`u(y) \le C u(x)` for almost every $`x, y \in B(x_0, r)`,
 
-that is, `ess sup_{B(x₀, r)} u ≤ C ess inf_{B(x₀, r)} u`. -/
+that is, $`\operatorname{ess\,sup}_{B(x_0, r)} u \le C \operatorname{ess\,inf}_{B(x_0, r)} u`. -/
 theorem exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE (ratio : ℝ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {lam Lam : ℝ} {x₀ : EuclideanSpace ℝ ι} {r : ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -478,17 +513,20 @@ theorem exists_ae_ae_value_le_mul_value_of_isUniformlyEllipticAE (ratio : ℝ) :
   rw [smul_zero, smul_zero] at hu'
   exact hH h' ha' hu' hu0 subset_rfl
 
-/-- **Meyers' higher integrability estimate.** In every dimension `n ≥ 1` there is a constant `A`,
-depending only on the dimension and the normalization of the additive Haar measure `mu`, with the
-following property. Fix a bound `ratio` for the ellipticity ratio and
-`0 < ε ≤ meyersGain n (A (1 + ratio²))`. There is a constant `C`, depending only on the
-dimension, the normalization of `mu`, `ratio` and `ε`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, not necessarily symmetric, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ`, that is
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. Then for every ball `B(x₀, R) ⊆ Ω`,
+/-- *Meyers' higher integrability estimate.* In every dimension $`n \ge 1` there is a constant $`A`,
+depending only on the dimension and the normalization of the additive Haar measure {lean}`mu`, with
+the following property. Fix a bound $`\operatorname{ratio}` for the ellipticity ratio and
+$`0 < \varepsilon \le` {name}`meyersGain` $`(n, A(1 + \operatorname{ratio}^2))`. There is a constant
+$`C`, depending only on the dimension, the normalization of {lean}`mu`, $`\operatorname{ratio}` and
+$`\varepsilon`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, let
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`, that is
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. Then for
+every ball $`B(x_0, R) \subseteq \Omega`,
 
-`⨍_{B(x₀, R/2)} ‖∇u‖^(2+ε) ≤ C ((⨍_{B(x₀, R)} ‖∇u‖²)^((2+ε)/2) + ⨍_{B(x₀, R)} (‖F‖/λ)^(2+ε))`.
+$`⨍_{B(x_0, R/2)} \|\nabla u\|^{2+\varepsilon} \le C \left(\left(⨍_{B(x_0, R)} \|\nabla u\|^2\right)^{(2+\varepsilon)/2} + ⨍_{B(x_0, R)} (\|F\|/\lambda)^{2+\varepsilon}\right)`.
 
 The averages are extended-valued. -/
 theorem exists_setLAverage_enorm_gradient_rpow_le_divergence_of_isUniformlyEllipticAE
@@ -520,13 +558,16 @@ theorem exists_setLAverage_enorm_gradient_rpow_le_divergence_of_isUniformlyEllip
       ENNReal.ofReal_inv_of_pos h.pos, div_eq_mul_inv, mul_comm]
   simpa only [hF'] using key
 
-/-- **Meyers' theorem: higher integrability of the gradient.** In every dimension `n ≥ 1` there is
-a constant `A`, depending only on the dimension and the normalization of `mu`, with the following
-property. Fix a bound `ratio` for the ellipticity ratio. Let `a` be measurable and uniformly
-elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not
-necessarily symmetric, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫`
-for every `v ∈ H¹₀(Ω)`. If `B(x₀, R) ⊆ Ω`, `0 < ε ≤ meyersGain n (A (1 + ratio²))` and `F` lies
-in `L^{2+ε}(B(x₀, R))`, then `∇u` lies in `L^{2+ε}(B(x₀, R/2))`. -/
+/-- *Meyers' theorem: higher integrability of the gradient.* In every dimension $`n \ge 1` there is
+a constant $`A`, depending only on the dimension and the normalization of {lean}`mu`, with the
+following property. Fix a bound $`\operatorname{ratio}` for the ellipticity ratio. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`. If
+$`B(x_0, R) \subseteq \Omega`, $`0 < \varepsilon \le` {name}`meyersGain`
+$`(n, A(1 + \operatorname{ratio}^2))` and $`F` lies in $`L^{2+\varepsilon}(B(x_0, R))`, then
+$`\nabla u` lies in $`L^{2+\varepsilon}(B(x_0, R/2))`. -/
 theorem exists_memLp_gradient_ball_divergence_of_isUniformlyEllipticAE [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ ratio ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + ratio ^ 2)) →
@@ -549,19 +590,21 @@ theorem exists_memLp_gradient_ball_divergence_of_isUniformlyEllipticAE [Nonempty
   exact hM ratio ε hε hεle h' (le_of_eq (mul_one ratio).symm) ha' (hF.const_smul lam⁻¹) hu' hball
     (hFp.const_smul lam⁻¹)
 
-/-! ### A right-hand side `f + ∂ᵢFⁱ` -/
+/-! ### A right-hand side $`f + \partial_i F^i` -/
 
-/-- **Local boundedness with a right-hand side under inverse-coercive ellipticity.** Let `n ≥ 1`
-be the dimension, let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and fix a bound `ratio`
-for the ellipticity ratio. There is `D > 0`, depending only on `ratio`, `n`, `r`, `q` and the
-normalization of `mu`, such that the following holds. Let `a` be measurable and uniformly elliptic
-on `Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily
-symmetric, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with
-`f ∈ Lʳ(B(x₀, R))` and `F ∈ L^q(B(x₀, R); ℝⁿ)`. If `B(x₀, R) ⊆ Ω`, then almost everywhere on
-`B(x₀, R/2)`
+/-- *Local boundedness with a right-hand side under inverse-coercive ellipticity.* Let $`n \ge 1` be
+the dimension, let $`r > 1` with $`r > n/2`, let $`q > 2` with $`q > n`, and fix a bound
+{lean}`ratio` for the ellipticity ratio. There is $`D > 0`, depending only on {lean}`ratio`, $`n`,
+{lean}`r`, {lean}`q` and the normalization of {lean}`mu`, such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with $`f \in L^r(B(x_0, R))` and
+$`F \in L^q(B(x_0, R); \mathbb{R}^n)`. If $`B(x_0, R) \subseteq \Omega`, then almost everywhere on
+$`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} +
-  R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`. -/
+$`|u| \le D \left(R^{-n/2} \|u\|_{L^2(B(x_0, R))} + \left(R^{2 - n/r} \|f\|_{L^r(B(x_0, R))} + R^{1 - n/q} \|F\|_{L^q(B(x_0, R))}\right) / \lambda\right)`.
+-/
 theorem exists_ae_abs_value_le_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE
     [Nonempty ι] {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r)
     (hq : 2 < (q : ℝ)) (hqn : (Fintype.card ι : ℝ) < q) (ratio : ℝ) :
@@ -594,23 +637,25 @@ theorem exists_ae_abs_value_le_mul_add_of_memLp_add_divergence_of_isUniformlyEll
     Real.norm_of_nonneg h.pos.le]
   ring
 
-/-- **De Giorgi's theorem with a right-hand side under inverse-coercive ellipticity.** Let `n ≥ 1`
-be the dimension and fix a bound `ratio` for the ellipticity ratio. There is an exponent
-`α₀ ∈ (0, 1]`, depending only on `ratio`, `n` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let
-`0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`, depending only on these
-quantities, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` in
-the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, let
-`f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. If the
-closed `R`-thickening of a set `K` lies in `Ω`, then the precise representative of `u` is Hölder
-continuous on `K` with exponent `α` and constant
+/-- *De Giorgi's theorem with a right-hand side under inverse-coercive ellipticity.* Let $`n \ge 1`
+be the dimension and fix a bound {lean}`ratio` for the ellipticity ratio. There is an exponent
+$`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the normalization of the additive
+Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let $`q > 2`
+with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the inverse-coercive
+sense with constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not
+necessarily symmetric, let $`f \in L^r(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^n)`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`,
+that is $`a(u, v) = \int_\Omega f v - \int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. If the closed $`R`-thickening of a set $`K` lies in $`\Omega`, then the
+precise representative of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
+$`C R^{-\alpha} \left(R^{-n/2} \|u\|_{L^2(\Omega)} + \left(R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}\right) / \lambda\right)`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). The estimate is invariant under `a ↦ t a` together
-with `(f, F) ↦ t (f, F)` for `t > 0`. -/
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). The estimate is invariant under $`a \mapsto t a`
+together with $`(f, F) \mapsto t (f, F)` for $`t > 0`. -/
 theorem exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -649,21 +694,25 @@ theorem exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence_of_isU
   exact key.mono_const (Real.toNNReal_le_toNNReal (le_of_eq (by ring)))
 
 
-/-- **De Giorgi's interior oscillation estimate with a right-hand side under inverse-coercive
-ellipticity.** Let `n ≥ 1` be the dimension and fix a bound `ratio` for the ellipticity ratio.
-There is an exponent `α₀ ∈ (0, 1]`, depending only on `ratio`, `n` and the normalization of the
-additive Haar measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2`
-with `q > n`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`,
-depending only on these quantities, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`,
-not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`
-with `f ∈ Lʳ(B(x₀, R))` and `F ∈ L^q(B(x₀, R); ℝⁿ)`. If `B(x₀, R) ⊆ Ω` and `0 < s ≤ R/2`, then
-almost everywhere on `B(x₀, s)` the function `u` takes values in an interval of length
+/-- *De Giorgi's interior oscillation estimate with a right-hand side under inverse-coercive
+ellipticity.* Let $`n \ge 1` be the dimension and fix a bound {lean}`ratio` for the ellipticity
+ratio. There is an exponent $`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, let $`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`f \in L^r(B(x_0, R))` and $`F \in L^q(B(x_0, R); \mathbb{R}^n)`. If
+$`B(x_0, R) \subseteq \Omega` and $`0 < s \le R/2`, then almost everywhere on $`B(x_0, s)` the
+function $`u` takes values in an interval of length
 
-`C (s / R)^α (R^(-n/2) ‖u‖_{L²(B(x₀, R))} +`
-`(R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} + R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
+$`C (s / R)^{\alpha} (R^{-n/2} \|u\|_{L^2(B(x_0, R))} +`
+$`(R^{2 - n/r} \|f\|_{L^r(B(x_0, R))} + R^{1 - n/q} \|F\|_{L^q(B(x_0, R))}) / \lambda)`.
 
-The estimate is invariant under `a ↦ t a` together with `(f, F) ↦ t (f, F)` for `t > 0`. -/
+The estimate is invariant under $`a \mapsto t a` together with $`(f, F) \mapsto t (f, F)` for
+$`t > 0`. -/
 theorem
     exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence_of_isUniformlyEllipticAE
     [Nonempty ι] (ratio : ℝ) :
@@ -707,26 +756,28 @@ namespace IsUniformlyEllipticAE
 
 /-! ### Local boundedness under a Sobolev inequality, and on a single ball
 
-The bounds above assume the coefficient hypotheses and the weak inequality on all of `Ω` and
+The bounds above assume the coefficient hypotheses and the weak inequality on all of $`\Omega` and
 derive the Sobolev inequality on balls from the dimension. The forms below either take a Sobolev
-inequality `‖v‖_q ≤ S ‖∇v‖₂`, `q > 2`, on balls as a hypothesis, or ask for the coefficient
-hypotheses and the weak inequality only on the ball `B(x₀, R)` itself. Under the Sobolev
-inequality the constants depend on `q`; the `L²` forms carry the factor `S^(1/α)` explicitly, so
-their constants are independent of `S`, while the constants of the `Lᵖ` forms may depend on `S`. -/
+inequality $`\|v\|_q \le S \|\nabla v\|_2`, $`q > 2`, on balls as a hypothesis, or ask for the
+coefficient hypotheses and the weak inequality only on the ball $`B(x_0, R)` itself. Under the
+Sobolev inequality the constants depend on $`q`; the $`L^2` forms carry the factor $`S^{1/\alpha}`
+explicitly, so their constants are independent of $`S`, while the constants of the $`L^p` forms may
+depend on $`S`. -/
 
-/-- **Local boundedness of weak subsolutions under a Sobolev inequality (De Giorgi).** Fix a
-bound `ratio` for the ellipticity ratio and an exponent `q > 2`, and let `α = 1 - 2/q`. There is
-`D > 0`, depending only on `ratio`, `q` and the additive Haar measure `mu` on `ℝⁿ`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense
-with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. If
-`B(x₀, R) ⊆ Ω` and `‖v‖_q ≤ S ‖∇v‖₂` for every `v ∈ W^{1,2}_0(B(x₀, R))`, then for every level
-`k`,
+/-- *Local boundedness of weak subsolutions under a Sobolev inequality (De Giorgi).* Fix a bound
+{lean}`ratio` for the ellipticity ratio and an exponent $`q > 2`, and let $`\alpha = 1 - 2/q`. There
+is $`D > 0`, depending only on {lean}`ratio`, {lean}`q` and the additive Haar measure {lean}`mu` on
+$`\mathbb{R}^n`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`, that is
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. If $`B(x_0, R) \subseteq \Omega` and
+$`\|v\|_q \le S \|\nabla v\|_2` for every $`v \in W^{1,2}_0(B(x_0, R))`, then for every level $`k`,
 
-`u ≤ k + D S^(1/α) R^(-1/α) (∫_{B(x₀, R)} ((u - k)⁺)²)^(1/2)` almost everywhere on
-`B(x₀, R/2)`.
+$`u \le k + D S^{1/\alpha} R^{-1/\alpha} (\int_{B(x_0, R)} ((u - k)^+)^2)^{1/2}` almost everywhere
+on $`B(x_0, R/2)`.
 
-The constant depends neither on `S` nor on `λ`. -/
+The constant depends neither on $`S` nor on $`\lambda`. -/
 theorem
     exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le
     (ratio : ℝ) {q : ℝ≥0∞} (hq : 2 < q) :
@@ -752,16 +803,20 @@ theorem
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hball hS
 
-/-- **Local boundedness of weak subsolutions in `Lᵖ` under a Sobolev inequality (De Giorgi).**
-Fix a bound `ratio` for the ellipticity ratio, an exponent `q > 2`, a constant `S` and
-`0 < p ≤ 2`, and let `α = 1 - 2/q`. There is `D > 0`, depending only on `ratio`, `q`, `S`, `p`
-and the additive Haar measure `mu` on `ℝⁿ`, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, not necessarily symmetric, suppose that `‖v‖_q ≤ S ‖∇v‖₂` for every
-`v ∈ W^{1,2}_0(B)` and every ball `B ⊆ Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`. Then for every level `k` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions in $`L^p` under a Sobolev inequality (De Giorgi).* Fix a
+bound {lean}`ratio` for the ellipticity ratio, an exponent $`q > 2`, a constant {lean}`S` and
+$`0 < p \le 2`, and let $`\alpha = 1 - 2/q`. There is $`D > 0`, depending only on {lean}`ratio`,
+{lean}`q`, {lean}`S`, {lean}`p` and the additive Haar measure {lean}`mu` on $`\mathbb{R}^n`, such
+that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the
+inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, suppose that
+$`\|v\|_q \le S \|\nabla v\|_2` for every $`v \in W^{1,2}_0(B)` and every ball
+$`B \subseteq \Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`. Then for every level $`k` and every ball
+$`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^(-2/(α p)) (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^(1/p)` almost everywhere on `B(x₀, R/2)`. -/
+$`u \le k + D R^{-2/(\alpha p)} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on
+$`B(x_0, R/2)`. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le
     (ratio : ℝ) {q : ℝ≥0∞} (hq : 2 < q) (S : ℝ≥0) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -787,18 +842,21 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_l
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hS hu' hball
 
-/-- **The lower bound for positive supersolutions under a Sobolev inequality.** Fix a bound
-`ratio` for the ellipticity ratio and an exponent `q > 2`, and let `α = 1 - 2/q`. There is
-`D > 0`, depending only on `ratio`, `q` and the additive Haar measure `mu` on `ℝⁿ`, such that the
-following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the inverse-coercive sense
-with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, and let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`,
-with `u ≥ m > 0` almost everywhere on `Ω`. If `B(x₀, R) ⊆ Ω` and `‖v‖_q ≤ S ‖∇v‖₂` for every
-`v ∈ W^{1,2}_0(B(x₀, R))`, then
+/-- *The lower bound for positive supersolutions under a Sobolev inequality.* Fix a bound
+{lean}`ratio` for the ellipticity ratio and an exponent $`q > 2`, and let $`\alpha = 1 - 2/q`. There
+is $`D > 0`, depending only on {lean}`ratio`, {lean}`q` and the additive Haar measure {lean}`mu` on
+$`\mathbb{R}^n`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` in the inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge m > 0` almost everywhere
+on $`\Omega`. If $`B(x_0, R) \subseteq \Omega` and $`\|v\|_q \le S \|\nabla v\|_2` for every
+$`v \in W^{1,2}_0(B(x_0, R))`, then
 
-`u⁻¹ ≤ D S^(1/α) R^(-1/α) (∫_{B(x₀, R)} u⁻²)^(1/2)` almost everywhere on `B(x₀, R/2)`.
+$`u^{-1} \le D S^{1/\alpha} R^{-1/\alpha} (\int_{B(x_0, R)} u^{-2})^{1/2}` almost everywhere on
+$`B(x_0, R/2)`.
 
-The constant depends neither on `m`, nor on `S`, nor on `λ`. -/
+The constant depends neither on $`m`, nor on $`S`, nor on $`\lambda`. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le
     (ratio : ℝ) {q : ℝ≥0∞} (hq : 2 < q) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {S : ℝ≥0} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -824,18 +882,21 @@ theorem exists_ae_inv_value_le_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hu' hm hum hball hS
 
-/-- **Lower bound from negative powers under a Sobolev inequality.** Fix a bound `ratio` for the
-ellipticity ratio, an exponent `q > 2`, a constant `S` and `0 < p ≤ 2`, and let `α = 1 - 2/q`.
-There is `D > 0`, depending only on `ratio`, `q`, `S`, `p` and the additive Haar measure `mu` on
-`ℝⁿ`, such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` in the
-inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not necessarily symmetric, suppose
-that `‖v‖_q ≤ S ‖∇v‖₂` for every `v ∈ W^{1,2}_0(B)` and every ball `B ⊆ Ω`, and let `u ∈ H¹(Ω)`
-be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` with `u ≥ m > 0` almost everywhere on `Ω`. Then
-for every ball `B(x₀, R) ⊆ Ω`,
+/-- *Lower bound from negative powers under a Sobolev inequality.* Fix a bound {lean}`ratio` for the
+ellipticity ratio, an exponent $`q > 2`, a constant {lean}`S` and $`0 < p \le 2`, and let
+$`\alpha = 1 - 2/q`. There is $`D > 0`, depending only on {lean}`ratio`, {lean}`q`, {lean}`S`,
+{lean}`p` and the additive Haar measure {lean}`mu` on $`\mathbb{R}^n`, such that the following
+holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` in the inverse-coercive sense with
+constants $`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily
+symmetric, suppose that $`\|v\|_q \le S \|\nabla v\|_2` for every $`v \in W^{1,2}_0(B)` and every
+ball $`B \subseteq \Omega`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` with $`u \ge m > 0` almost everywhere on $`\Omega`. Then
+for every ball $`B(x_0, R) \subseteq \Omega`,
 
-`u⁻¹ ≤ D R^(-2/(α p)) (∫_{B(x₀, R)} u⁻ᵖ)^(1/p)` almost everywhere on `B(x₀, R/2)`.
+$`u^{-1} \le D R^{-2/(\alpha p)} (\int_{B(x_0, R)} u^{-p})^{1/p}` almost everywhere on
+$`B(x_0, R/2)`.
 
-The constant does not depend on `m`. -/
+The constant does not depend on $`m`. -/
 theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le
     (ratio : ℝ) {q : ℝ≥0∞} (hq : 2 < q) (S : ℝ≥0) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -862,16 +923,19 @@ theorem exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_l
   rw [smul_zero, smul_zero] at hu'
   exact hbound h' ha' hS hu' hm hum hR hball
 
-/-- **Local boundedness in `Lᵖ` with hypotheses only on the ball (De Giorgi).** Fix a bound
-`ratio` for the ellipticity ratio and `0 < p ≤ 2`. In every dimension `n ≥ 1` there is `D > 0`,
-depending only on `ratio`, `p`, the dimension and the normalization of the additive Haar measure
-`mu`, such that the following holds. Let `u ∈ H¹(Ω)` and `B(x₀, R) ⊆ Ω`, let `a` be measurable
-and uniformly elliptic on `B(x₀, R)` in the inverse-coercive sense with constants `λ, Λ`,
-`Λ ≤ ratio · λ`, not necessarily symmetric, and suppose that the restriction of `u` to
-`B(x₀, R)` is a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` there. Nothing is assumed outside the
-ball. Then for every level `k`,
+/-- *Local boundedness in $`L^p` with hypotheses only on the ball (De Giorgi).* Fix a bound
+{lean}`ratio` for the ellipticity ratio and $`0 < p \le 2`. In every dimension $`n \ge 1` there is
+$`D > 0`, depending only on {lean}`ratio`, {lean}`p`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, such that the following holds. Let $`u \in H^1(\Omega)` and
+$`B(x_0, R) \subseteq \Omega`, let $`a` be measurable and uniformly elliptic on $`B(x_0, R)` in the
+inverse-coercive sense with constants $`\lambda, \Lambda`,
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric, and suppose that the
+restriction of $`u` to $`B(x_0, R)` is a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0` there. Nothing is assumed outside the ball. Then for every
+level $`k`,
 
-`u ≤ k + D R^(-n/p) (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^(1/p)` almost everywhere on `B(x₀, R/2)`. -/
+$`u \le k + D R^{-n/p} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on $`B(x_0, R/2)`.
+-/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution
     [Nonempty ι] (ratio : ℝ) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -898,15 +962,16 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolutio
   rw [smul_zero, smul_zero] at hu'
   exact hbound hball h' ha' hu'
 
-/-- **The two-sided local bound with hypotheses only on the ball (De Giorgi).** Fix a bound
-`ratio` for the ellipticity ratio. In every dimension `n ≥ 1` there is `D > 0`, depending only
-on `ratio`, the dimension and the normalization of the additive Haar measure `mu`, such that the
-following holds. Let `u ∈ H¹(Ω)` and `B(x₀, R) ⊆ Ω`, let `a` be measurable and uniformly
-elliptic on `B(x₀, R)` in the inverse-coercive sense with constants `λ, Λ`, `Λ ≤ ratio · λ`, not
-necessarily symmetric, and suppose that the restriction of `u` to `B(x₀, R)` is a weak solution
-of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` there. Nothing is assumed outside the ball. Then
+/-- *The two-sided local bound with hypotheses only on the ball (De Giorgi).* Fix a bound
+{lean}`ratio` for the ellipticity ratio. In every dimension $`n \ge 1` there is $`D > 0`, depending
+only on {lean}`ratio`, the dimension and the normalization of the additive Haar measure {lean}`mu`,
+such that the following holds. Let $`u \in H^1(\Omega)` and $`B(x_0, R) \subseteq \Omega`, let $`a`
+be measurable and uniformly elliptic on $`B(x_0, R)` in the inverse-coercive sense with constants
+$`\lambda, \Lambda`, $`\Lambda \le \operatorname{ratio} \cdot \lambda`, not necessarily symmetric,
+and suppose that the restriction of $`u` to $`B(x_0, R)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0` there. Nothing is assumed outside the ball. Then
 
-`|u| ≤ D R^(-n/2) ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`. -/
+$`|u| \le D R^{-n/2} \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution
     [Nonempty ι] (ratio : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∀ {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}

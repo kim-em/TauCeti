@@ -13,79 +13,91 @@ import TauCeti.Analysis.PDE.Regularity.Boundary.GraphGradientLp.Coefficients
 import TauCeti.Analysis.PDE.Regularity.Boundary.GraphGradientLp.Flattening
 import TauCeti.Analysis.PDE.Regularity.Boundary.VanishingMeanOscillation
 import TauCeti.Analysis.Sobolev.W1p.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` estimate up to a `C¹` boundary for coefficients of small mean oscillation
+# The $`W^{1,p}` estimate up to a $`C^1` boundary for coefficients of small mean oscillation
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, bounded by `Λ`, neither symmetric nor
-continuous in general, and of small mean oscillation below a radius `r₀`: on every ball `B` of
-radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, has
-mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Uniformly elliptic coefficients of vanishing mean
-oscillation satisfy this for every `δ > 0` once `r₀` is small. Let `ν` be a unit vector and let
-`γ : ℝ^{n+1} → ℝ` be differentiable, invariant under translation along `ν`, with `‖Dγ‖ ≤ K`, and let
-`x₀` lie on its graph. Let `Ω` be open and agree inside `B(x₀, ρ)`, `ρ ≤ r₀`, with the region
-`{γ x < ⟪x, ν⟫}` above the graph, and let `Dγ` be within `δ` of `Dγ(x₀)` on `B(x₀, ρ)`, as it is
-for small `ρ` when `γ` is `C¹`. Let `u ∈ H¹(Ω)` solve
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`, neither
+symmetric nor continuous in general, and of small mean oscillation below a radius $`r_0`: on every
+ball $`B` of radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Uniformly
+elliptic coefficients of vanishing mean oscillation satisfy this for every $`\delta > 0` once $`r_0`
+is small. Let $`\nu` be a unit vector and let $`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be
+differentiable, invariant under translation along $`\nu`, with $`\|D\gamma\| \le K`, and let $`x_0`
+lie on its graph. Let $`\Omega` be open and agree inside $`B(x_0, \rho)`, $`\rho \le r_0`, with the
+region $`\{\gamma(x) < \langle x, \nu \rangle\}` above the graph, and let $`D\gamma` be within
+$`\delta` of $`D\gamma(x_0)` on $`B(x_0, \rho)`, as it is for small $`\rho` when $`\gamma` is
+$`C^1`. Let $`u \in H^1(\Omega)` solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`
 
-and vanish on the curved boundary portion, in the sense that `χ u ∈ H¹₀(Ω)` for every smooth `χ`
-compactly supported in `B(x₀, ρ)`. This file proves the `W^{1,p}` estimate up to the curved boundary
-portion, `2 < p < ∞`: if `u`, `∇u`, `G ∈ Lᵖ(Ω ∩ B(x₀, ρ))`, then
+and vanish on the curved boundary portion, in the sense that $`\chi u \in H^1_0(\Omega)` for every
+smooth $`\chi` compactly supported in $`B(x_0, \rho)`. This file proves the $`W^{1,p}` estimate up
+to the curved boundary portion, $`2 < p < \infty`: if $`u`, $`\nabla u`,
+$`G \in L^p(\Omega \cap B(x_0, \rho))`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(x₀, θρ))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(x₀, ρ))} + |B(x₀, ρ)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(x₀, ρ))})`
+$`\|\nabla u\|_{L^p(\Omega \cap B(x_0, \theta\rho))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(x_0, \rho))} + |B(x_0, \rho)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(x_0, \rho))})`
 
-(`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`), with `C`, `θ` and
-the threshold `δ` depending only on `n`, `p`, `λ`, `Λ` and `K`. It is the curved counterpart of the
-estimate near a flat boundary portion
-`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`. The memberships
-`u`, `∇u ∈ Lᵖ(Ω ∩ B(x₀, ρ))` are a priori assumptions; no norm of `u` itself enters the right-hand
-side. The global `W^{1,p}` estimate on a bounded domain with `C¹` boundary, without a priori
-assumptions, is
-`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`, read from
-the theorem of Byun and Wang on Reifenberg-flat domains.
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`), with $`C`,
+$`\theta` and the threshold $`\delta` depending only on $`n`, $`p`, $`\lambda`, $`\Lambda` and $`K`.
+It is the curved counterpart of the estimate near a flat boundary portion
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`. The memberships $`u`,
+$`\nabla u \in L^p(\Omega \cap B(x_0, \rho))` are a priori assumptions; no norm of $`u` itself
+enters the right-hand side. The global $`W^{1,p}` estimate on a bounded domain with $`C^1` boundary,
+without a priori assumptions, is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.Curved.VanishingMeanOscillation.Regularity")}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_vmoModulus_le_of_contDiff_graph`,
+read from the theorem of Byun and Wang on Reifenberg-flat domains.
 
-Dividing `a` and `G` by `λ` does not change the solutions, turns the ellipticity constants of the
-frozen matrices into `1, Λ / λ` and a mean deviation `δ λ` into `δ`. So the estimate also holds
-with `C`, `θ` and `δ` depending on `λ` and `Λ` only through a bound `ratio` for `Λ / λ`, once the
-mean deviation is measured as `⨍_B ‖a - A‖ ≤ δ λ` and the datum enters as `‖G‖_{Lᵖ} / λ`
-(`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph_of_le_mul`).
+Dividing $`a` and $`G` by $`\lambda` does not change the solutions, turns the ellipticity constants
+of the frozen matrices into $`1, \Lambda / \lambda` and a mean deviation $`\delta \lambda` into
+$`\delta`. So the estimate also holds with $`C`, $`\theta` and $`\delta` depending on $`\lambda` and
+$`\Lambda` only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`, once the mean
+deviation is measured as $`⨍_B \|a - A\| \le \delta \lambda` and the datum enters as
+$`\|G\|_{L^p} / \lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph_of_le_mul`).
 
 ## The argument
 
-The shear `Φ = TauCeti.shearAlong γ ν`, `Φ y = y + γ y ν`, preserves volume, is `(1 + K)`-Lipschitz
-together with its inverse `Ψ`, and carries the half-space `H = {0 < ⟪y, ν⟫}` onto the region above
-the graph. As in the estimate for coefficients close to a constant matrix,
-`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_graph`, the function
-`v = u ∘ Φ` solves the transformed equation `-∂ᵢ(a'ⁱʲ ∂ⱼv) = -div G'` in `U' = Φ⁻¹(Ω ∩ B(x₀, ρ))`,
-which agrees with `H` inside the ball of radius `2R`, `R = ρ / (4 (1 + K))`, about `Ψ x₀`, and it
-vanishes on the flat boundary portion there. Here `a'(y) = DΨ(Φ y) a(Φ y) DΨ(Φ y)ᵀ`.
+The shear $`\Phi = ` {name}`TauCeti.shearAlong` $`(\gamma, \nu)`, $`\Phi y = y + \gamma y \nu`,
+preserves volume, is $`(1 + K)`-Lipschitz together with its inverse $`\Psi`, and carries the
+half-space $`H = \{0 < \langle y, \nu \rangle\}` onto the region above the graph. As in the estimate
+for coefficients close to a constant matrix,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GraphGradientLp")}`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_graph`,
+the function $`v = u \circ \Phi` solves the transformed equation
+$`-\partial_i(a'^{ij} \partial_j v) = -\operatorname{div} G'` in
+$`U' = \Phi^{-1}(\Omega \cap B(x_0, \rho))`, which agrees with $`H` inside the ball of radius $`2R`,
+$`R = \rho / (4 (1 + K))`, about $`\Psi x_0`, and it vanishes on the flat boundary portion there.
+Here $`a'(y) = D\Psi(\Phi(y))\, a(\Phi(y))\, D\Psi(\Phi(y))^T`.
 
 The estimate near a flat boundary portion needs a coefficient of small mean oscillation on every
-ball of the whole space, while `a'` is controlled only where `Dγ` is close to `Dγ(x₀)`. So `a'` is
-kept on `Φ⁻¹(B(x₀, ρ))`, which contains `U'`, and replaced elsewhere by `a ∘ Φ` transformed with
-`DΨ` frozen at `x₀` (`TauCeti.PDE.exists_eqOn_pullbackPrincipal_and_norm_sub_le`). On a ball
-`B(c, r)` this field deviates in mean from `DΨ(x₀) A DΨ(x₀)ᵀ`, for the matrix `A` frozen on
-`B(Φ c, (1 + K) r)`, by a multiple of the tolerance
-(`TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_and_setAverage_le_of_shearAlong`), since
-`Φ` maps `B(c, r)` into `B(Φ c, (1 + K) r)` and preserves volume. Its mean oscillation is therefore
-small below the radius `r₀ / (1 + K)`, which is at least `4R`. The flat estimate on `B(Ψ x₀, R)`
-then applies to `v`, and the norms are carried back by the shear, with `B(x₀, θρ)` mapped into
-`B(Ψ x₀, R / 2)`.
+ball of the whole space, while $`a'` is controlled only where $`D\gamma` is close to
+$`D\gamma(x_0)`. So $`a'` is kept on $`\Phi^{-1}(B(x_0, \rho))`, which contains $`U'`, and replaced
+elsewhere by $`a \circ \Phi` transformed with $`D\Psi` frozen at $`x_0`
+({name}`TauCeti.PDE.exists_eqOn_pullbackPrincipal_and_norm_sub_le`). On a ball $`B(c, r)` this field
+deviates in mean from $`D\Psi(x_0)\, A\, D\Psi(x_0)^T`, for the matrix $`A` frozen on
+$`B(\Phi c, (1 + K) r)`, by a multiple of the tolerance
+({name}`TauCeti.PDE.uniformlyEllipticOn_pullbackPrincipal_and_setAverage_le_of_shearAlong`), since
+$`\Phi` maps $`B(c, r)` into $`B(\Phi c, (1 + K) r)` and preserves volume. Its mean oscillation is
+therefore small below the radius $`r_0 / (1 + K)`, which is at least $`4R`. The flat estimate on
+$`B(\Psi x_0, R)` then applies to $`v`, and the norms are carried back by the shear, with
+$`B(x_0, \theta\rho)` mapped into $`B(\Psi x_0, R / 2)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`: the `W^{1,p}`
-  estimate near a curved boundary portion for coefficients of small mean oscillation.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`: the
+  $`W^{1,p}` estimate near a curved boundary portion for coefficients of small mean oscillation.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* S.-S. Byun, L. Wang, *Elliptic equations with BMO coefficients in Reifenberg domains*, Comm.
-  Pure Appl. Math. **57** (2004), 1283–1310.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* S.-S. Byun, L. Wang, _Elliptic equations with BMO coefficients in Reifenberg domains_, Comm.
+  Pure Appl. Math. *57* (2004), 1283–1310.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (flattening the boundary).
 -/
 
@@ -106,14 +118,16 @@ section Shear
 
 variable {γ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {ν : EuclideanSpace ℝ (Fin (n + 1))} {K : ℝ≥0}
 
-/-- **A flattened coefficient of small mean oscillation.** Let `a` be bounded by `Λ` and have mean
-deviation at most `δ` from a constant matrix, uniformly elliptic with constants `λ, Λ`, on every
-ball of radius at most `r₀`, and let `Dγ` be within `δ` of `Dγ(x₀)` on `B(x₀, ρ)`. Then some
-measurable `b`, equal on `Φ⁻¹(B(x₀, ρ))` to the coefficient `a'` transformed by the shear
-`Φ = shearAlong γ ν`, is bounded by `(1 + K)^(n+3) Λ` and has mean deviation at most
-`(2 (1 + K)^(n+3) + 2 |Λ| (1 + K)) δ` from a constant matrix, uniformly elliptic with constants
-`λ / (1 + K)²` and `(1 + K)^(n+3) Λ`, on every ball of radius at most `r₀ / (1 + K)`. Off
-`Φ⁻¹(B(x₀, ρ))`, `b` is `a ∘ Φ` transformed with the derivative of the chart frozen at `x₀`. -/
+/-- *A flattened coefficient of small mean oscillation.* Let {lean}`a` be bounded by $`\Lambda` and
+have mean deviation at most {lean}`δ` from a constant matrix, uniformly elliptic with constants
+$`\lambda, \Lambda`, on every ball of radius at most {lean}`r₀`, and let $`D\gamma` be within
+{lean}`δ` of $`D\gamma(x_0)` on $`B(x_0, \rho)`. Then some measurable $`b`, equal on
+$`\Phi^{-1}(B(x_0, \rho))` to the coefficient $`a'` transformed by the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)`, is bounded by $`(1 + K)^{n+3} \Lambda` and has
+mean deviation at most $`(2 (1 + K)^{n+3} + 2 |\Lambda| (1 + K)) \delta` from a constant matrix,
+uniformly elliptic with constants $`\lambda / (1 + K)^2` and $`(1 + K)^{n+3} \Lambda`, on every ball
+of radius at most $`r_0 / (1 + K)`. Off $`\Phi^{-1}(B(x_0, \rho))`, $`b` is $`a \circ \Phi`
+transformed with the derivative of the chart frozen at {lean}`x₀`. -/
 private theorem exists_eqOn_pullbackPrincipal_and_forall_setAverage_le (hν : ‖ν‖ = 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -152,9 +166,10 @@ private theorem exists_eqOn_pullbackPrincipal_and_forall_setAverage_le (hν : �
   rw [inter_univ] at havg'
   exact ⟨_, hA', havg'.trans_eq (by ring)⟩
 
-/-- **The flattened local data in `Lᵖ`.** If `v` has value `u ∘ Φ` and gradient `DΦ* (∇u ∘ Φ)` on
-`U' = Φ⁻¹(S)`, for the shear `Φ = shearAlong γ ν` with `‖Dγ‖ ≤ K`, and `u, ∇u ∈ Lᵖ(S)`, then
-`v, ∇v ∈ Lᵖ(t)` for every `t ⊆ U'`. -/
+/-- *The flattened local data in $`L^p`.* If {lean}`v` has value $`u \circ \Phi` and gradient
+$`D\Phi^* (\nabla u \circ \Phi)` on $`U' = \Phi^{-1}(S)`, for the shear
+$`\Phi = \operatorname{shearAlong}(\gamma, \nu)` with $`\|D\gamma\| \le K`, and
+$`u, \nabla u \in L^p(S)`, then $`v, \nabla v \in L^p(t)` for every $`t \subseteq U'`. -/
 private theorem memLp_value_and_memLp_gradient_of_shearAlong (hν : ‖ν‖ = 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U' : Opens E} {S t : Set E} (hS : MeasurableSet S)
@@ -179,13 +194,17 @@ private theorem memLp_value_and_memLp_gradient_of_shearAlong (hν : ‖ν‖ = 1
     hv_grad hgp
   exact ⟨hvp', hgp'⟩
 
-/-- **The flattened local problem.** Let `u ∈ H¹(Ω)` solve `-div(a ∇u) = -div G` weakly in `Ω`,
-with `a` bounded by `Λ`, and let `b` agree on `Φ⁻¹(B(x₀, ρ))` with the coefficient `a'` transformed
-by the shear `Φ = shearAlong γ ν`, `‖Dγ‖ ≤ K`. Some `v ∈ H¹(U')`, `U' = Φ⁻¹(Ω ∩ B(x₀, ρ))`, has
-value `u ∘ Φ` and gradient `DΦ* (∇u ∘ Φ)` and solves `-div(b ∇v) = -div G'` weakly in `U'`, for the
-transformed drift `G'`. If `u`, `∇u`, `G ∈ Lᵖ(Ω ∩ B(x₀, ρ))`, `2 ≤ p`, then `v`, `∇v`, `G' ∈ Lᵖ(t)`
-for every `t ⊆ U'`, with `‖G'‖_{Lᵖ(t)} ≤ (1 + K) ‖G‖_{Lᵖ(Ω ∩ B(x₀, ρ))}` and
-`‖∇v‖_{L²(t)} ≤ (1 + K) ‖∇u‖_{L²(Ω ∩ B(x₀, ρ))}`. -/
+/-- *The flattened local problem.* Let $`u \in H^1(\Omega)` solve
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G)` weakly in {lean}`Ω`, with {lean}`a`
+bounded by $`\Lambda`, and let {lean}`b` agree on $`\Phi^{-1}(B(x_0, \rho))` with the coefficient
+$`a'` transformed by the shear $`\Phi = \operatorname{shearAlong}(\gamma, \nu)`,
+$`\|D\gamma\| \le K`. Some $`v \in H^1(U')`, $`U' = \Phi^{-1}(\Omega \cap B(x_0, \rho))`, has value
+$`u \circ \Phi` and gradient $`D\Phi^* (\nabla u \circ \Phi)` and solves
+$`-\operatorname{div}(b \nabla v) = -\operatorname{div}(G')` weakly in {lean}`U'`, for the
+transformed drift $`G'`. If {lean}`u`, $`\nabla u`, $`G \in L^p(\Omega \cap B(x_0, \rho))`,
+$`2 \le p`, then $`v`, $`\nabla v`, $`G' \in L^p(t)` for every $`t \subseteq U'`, with
+$`\|G'\|_{L^p(t)} \le (1 + K) \|G\|_{L^p(\Omega \cap B(x_0, \rho))}` and
+$`\|\nabla v\|_{L^2(t)} \le (1 + K) \|\nabla u\|_{L^2(\Omega \cap B(x_0, \rho))}`. -/
 private theorem exists_w1p_energyFormH1_eq_and_memLp_of_shearAlong (hν : ‖ν‖ = 1)
     (hγ : Differentiable ℝ γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hK : ∀ x, ‖fderiv ℝ γ x‖ ≤ K) {Ω U' : Opens E} {x₀ : E} {ρ : ℝ}
@@ -226,25 +245,29 @@ private theorem exists_w1p_energyFormH1_eq_and_memLp_of_shearAlong (hν : ‖ν�
 
 end Shear
 
-/-- **The `W^{1,p}` estimate near a curved boundary portion for coefficients of small mean
-oscillation below a radius.** Let `2 < p < ∞`, `0 < λ ≤ Λ` and `K ≥ 0`. There are constants `C`,
-`δ > 0` and `θ > 0`, depending only on `n`, `p`, `λ`, `Λ` and `K`, with the following property. Let
-`a` be a measurable coefficient matrix on `ℝ^{n+1}`, bounded by `Λ`, such that on every ball `B` of
-radius at most `r₀` some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean
-deviation `⨍_B ‖a - A‖ ≤ δ` from `a`. Let `ν` be a unit vector, let `γ` be differentiable, invariant
-under translation along `ν`, with `‖Dγ‖ ≤ K`, and let `x₀` lie on its graph, `γ x₀ = ⟪x₀, ν⟫`. Let
-`Ω` be open and agree inside `B(x₀, ρ)`, `ρ ≤ r₀`, with the region `{γ x < ⟪x, ν⟫}` above the graph,
-and let `Dγ` be within `δ` of `Dγ(x₀)` on `B(x₀, ρ)`. Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested against test functions, and vanish on the curved
-boundary portion: `χ u ∈ H¹₀(Ω)` for every smooth `χ` compactly supported in `B(x₀, ρ)`. If `u`,
-`∇u` and `G` lie in `Lᵖ(Ω ∩ B(x₀, ρ))`, then
+/-- *The $`W^{1,p}` estimate near a curved boundary portion for coefficients of small mean
+oscillation below a radius.* Let $`2 < p < \infty`, $`0 < \lambda \le \Lambda` and $`K \ge 0`. There
+are constants $`C`, $`\delta > 0` and $`\theta > 0`, depending only on {lean}`n`, {lean}`p`,
+$`\lambda`, $`\Lambda` and {lean}`K`, with the following property. Let $`a` be a measurable
+coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by $`\Lambda`, such that on every ball $`B` of
+radius at most $`r_0` some constant matrix $`A`, uniformly elliptic with constants
+$`\lambda, \Lambda`, has mean deviation $`⨍_B \|a - A\| \le \delta` from $`a`. Let $`\nu` be a unit
+vector, let $`\gamma` be differentiable, invariant under translation along $`\nu`, with
+$`\|D\gamma\| \le K`, and let $`x_0` lie on its graph, $`\gamma(x_0) = \langle x_0, \nu \rangle`.
+Let $`\Omega` be open and agree inside $`B(x_0, \rho)`, $`\rho \le r_0`, with the region
+$`\{\gamma(x) < \langle x, \nu \rangle\}` above the graph, and let $`D\gamma` be within $`\delta` of
+$`D\gamma(x_0)` on $`B(x_0, \rho)`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, tested against test
+functions, and vanish on the curved boundary portion: $`\chi u \in H^1_0(\Omega)` for every smooth
+$`\chi` compactly supported in $`B(x_0, \rho)`. If $`u`, $`\nabla u` and $`G` lie in
+$`L^p(\Omega \cap B(x_0, \rho))`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(x₀, θρ))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(x₀, ρ))} + |B(x₀, ρ)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(x₀, ρ))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(x_0, \theta\rho))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(x_0, \rho))} + |B(x_0, \rho)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(x_0, \rho))})`.
 
 The coefficients need be neither symmetric nor continuous. Nothing is assumed about the rest of
-`∂Ω`. This is the curved counterpart of the estimate near a flat boundary portion
-`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`. -/
+$`\partial\Omega`. This is the curved counterpart of the estimate near a flat boundary portion
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le`. -/
 theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ⊤) (lam Lam : ℝ) (K : ℝ≥0) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧
@@ -323,24 +346,28 @@ theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph {p : ℝ
   -- The norms carried back, with the volume factor of `B(y₀, R)`.
   exact Internal.le_mul_add_mul_of_le_ball_div hc₄1 hρ x₀ y₀ hX hmain hG' hgv₂
 
-/-- **The `W^{1,p}` estimate near a curved boundary portion for coefficients of small mean
-oscillation below a radius, normalized by the ellipticity constant.** Let `2 < p < ∞`, fix `ratio`
-and `K ≥ 0`. There are constants `C`, `δ > 0` and `θ > 0`, depending only on `n`, `p`, `ratio` and
-`K`, with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, bounded
-by `Λ ≤ ratio · λ`, such that on every ball `B` of radius at most `r₀` some constant matrix `A`,
-uniformly elliptic with constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let `ν`
-be a unit vector, let `γ` be differentiable, invariant under translation along `ν`, with
-`‖Dγ‖ ≤ K`, and let `x₀` lie on its graph. Let `Ω` be open and agree inside `B(x₀, ρ)`, `ρ ≤ r₀`,
-with the region `{γ x < ⟪x, ν⟫}` above the graph, and let `Dγ` be within `δ` of `Dγ(x₀)` on
-`B(x₀, ρ)`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested against test
-functions, and vanish on the curved boundary portion: `χ u ∈ H¹₀(Ω)` for every smooth `χ`
-compactly supported in `B(x₀, ρ)`. If `u`, `∇u` and `G` lie in `Lᵖ(Ω ∩ B(x₀, ρ))`, then
+/-- *The $`W^{1,p}` estimate near a curved boundary portion for coefficients of small mean
+oscillation below a radius, normalized by the ellipticity constant.* Let $`2 < p < \infty`, fix
+{lean}`ratio` and $`K \ge 0`. There are constants $`C`, $`\delta > 0` and $`\theta > 0`, depending
+only on {lean}`n`, {lean}`p`, {lean}`ratio` and {lean}`K`, with the following property. Let $`a` be
+a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, bounded by
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, such that on every ball $`B` of radius at most
+$`r_0` some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean
+deviation $`⨍_B \|a - A\| \le \delta \lambda` from $`a`. Let $`\nu` be a unit vector, let $`\gamma`
+be differentiable, invariant under translation along $`\nu`, with $`\|D\gamma\| \le K`, and let
+$`x_0` lie on its graph. Let $`\Omega` be open and agree inside $`B(x_0, \rho)`, $`\rho \le r_0`,
+with the region $`\{\gamma(x) < \langle x, \nu \rangle\}` above the graph, and let $`D\gamma` be
+within $`\delta` of $`D\gamma(x_0)` on $`B(x_0, \rho)`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, tested against test
+functions, and vanish on the curved boundary portion: $`\chi u \in H^1_0(\Omega)` for every smooth
+$`\chi` compactly supported in $`B(x_0, \rho)`. If $`u`, $`\nabla u` and $`G` lie in
+$`L^p(\Omega \cap B(x_0, \rho))`, then
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(x₀, θρ))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(x₀, ρ))} / λ + |B(x₀, ρ)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(x₀, ρ))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(x_0, \theta\rho))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(x_0, \rho))} / \lambda + |B(x_0, \rho)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(x_0, \rho))})`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`, whose
-constants depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_inter_ball_le_of_setAverage_le_of_graph_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) (K : ℝ≥0) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧

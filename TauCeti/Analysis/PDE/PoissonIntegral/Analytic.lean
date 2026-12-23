@@ -8,36 +8,41 @@ module
 public import TauCeti.Analysis.PDE.PoissonIntegral.Ball
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of the Poisson integral of the unit ball
 
 This file proves that the Poisson integral
 
-`P[g](x) = ∫_S K(x, y) g(y) dσ(y)`,  `K(x, y) = (1 - ‖x‖²) / (n ωₙ ‖x - y‖ⁿ)`,
+$`P[g](x) = \int_S K(x, y) g(y) \, d\sigma(y)`,
+$`K(x, y) = \frac{1 - \|x\|^2}{n \omega_n \|x - y\|^n}`,
 
-of integrable boundary data `g` on the unit sphere of `ℝⁿ` is real analytic in the open unit ball
-(`TauCeti.analyticOnNhd_ballPoissonIntegral`).
+of integrable boundary data $`g` on the unit sphere of $`\mathbb{R}^n` is real analytic in the open
+unit ball ({forward}`TauCeti.analyticOnNhd_ballPoissonIntegral`).
 
-The kernel extends holomorphically to complex arguments: with `q(w) = ∑ i, w i ^ 2`, the function
+The kernel extends holomorphically to complex arguments: with $`q(w) = \sum_i w_i^2`, the function
 
-`(z, w) ↦ (1 - q z) / (n ωₙ q(z - w) ^ (n / 2))`
+$`(z, w) \mapsto (1 - q z) / (n \omega_n q(z - w)^{n / 2})`
 
-on `ℂⁿ × ℂⁿ` is holomorphic near every pair `(x, y)` of distinct real points, since there
-`q(x - y) = ‖x - y‖²` is a positive real number, at which the principal power is holomorphic. It
-restricts to `K` on real points. Integrating over the sphere preserves holomorphy in `z`
-(`TauCeti.analyticAt_integral_smul`), so `P[g]` is the restriction to `ℝⁿ` of a holomorphic
-function on a neighbourhood of the ball in `ℂⁿ`, hence real analytic there.
+on $`\mathbb{C}^n \times \mathbb{C}^n` is holomorphic near every pair $`(x, y)` of distinct real
+points, since there $`q(x - y) = \|x - y\|^2` is a positive real number, at which the principal
+power is holomorphic. It restricts to $`K` on real points. Integrating over the sphere preserves
+holomorphy in $`z` ({name}`TauCeti.analyticAt_integral_smul`), so $`P[g]` is the restriction to
+$`\mathbb{R}^n` of a holomorphic function on a neighbourhood of the ball in $`\mathbb{C}^n`, hence
+real analytic there.
 
 ## Main declarations
 
-* `TauCeti.analyticOnNhd_ballPoissonIntegral`: the Poisson integral of integrable boundary data is
-  real analytic in the open unit ball.
+* {forward}`TauCeti.analyticOnNhd_ballPoissonIntegral`: the Poisson integral of integrable boundary
+  data is real analytic in the open unit ball.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3, Theorem 10.
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Chapter 1.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3, Theorem 10.
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Chapter 1.
 -/
 
 public section
@@ -52,7 +57,7 @@ variable {n : ℕ}
 
 /-! ### The complexified Poisson kernel -/
 
-/-- The inclusion of `ℝⁿ` into `ℂⁿ`, coordinatewise. -/
+/-- The inclusion of $`\mathbb{R}^n` into $`\mathbb{C}^n`, coordinatewise. -/
 private def complexify (n : ℕ) : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℂ) :=
   (ContinuousLinearMap.piMap fun _ ↦ ofRealCLM).comp
     (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap
@@ -61,8 +66,8 @@ private theorem complexify_apply (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
     complexify n x i = x i := by
   simp [complexify]
 
-/-- The complex quadratic form `q(w) = ∑ i, w i ^ 2` on `ℂⁿ`, which restricts to `‖x‖²` on
-`ℝⁿ`. -/
+/-- The complex quadratic form $`q(w) = \sum_i w_i^2` on $`\mathbb{C}^n`, which restricts to
+$`\|x\|^2` on $`\mathbb{R}^n`. -/
 private def sumSq (w : Fin n → ℂ) : ℂ :=
   ∑ i, w i ^ 2
 
@@ -73,7 +78,8 @@ private theorem sumSq_complexify (x : EuclideanSpace ℝ (Fin n)) :
 private theorem analyticAt_sumSq (w : Fin n → ℂ) : AnalyticAt ℂ sumSq w :=
   Finset.analyticAt_fun_sum _ fun i _ ↦ (analyticAt_pi_iff.1 analyticAt_id i).pow 2
 
-/-- The holomorphic extension of the Poisson kernel of the unit ball to `ℂⁿ × ℂⁿ`. -/
+/-- The holomorphic extension of the Poisson kernel of the unit ball to
+$`\mathbb{C}^n \times \mathbb{C}^n`. -/
 private def complexPoissonKernel (n : ℕ) (p : (Fin n → ℂ) × (Fin n → ℂ)) : ℂ :=
   (1 - sumSq p.1) / ((n : ℂ) * (volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1) : ℂ) *
     sumSq (p.1 - p.2) ^ ((n : ℂ) / 2))
@@ -115,8 +121,8 @@ private theorem analyticAt_complexPoissonKernel (hn : n ≠ 0) {x y : EuclideanS
 
 /-! ### Analyticity of the Poisson integral -/
 
-/-- **The Poisson integral is real analytic.** For integrable boundary data `g` on the unit
-sphere of `ℝⁿ`, the Poisson integral `P[g]` is real analytic in the open unit ball. -/
+/-- *The Poisson integral is real analytic.* For integrable boundary data {lean}`g` on the unit
+sphere of $`\mathbb{R}^n`, the Poisson integral $`P[g]` is real analytic in the open unit ball. -/
 theorem analyticOnNhd_ballPoissonIntegral {g : sphere (0 : EuclideanSpace ℝ (Fin n)) 1 → ℝ}
     (hg : Integrable g volume.toSphere) :
     AnalyticOnNhd ℝ (ballPoissonIntegral g) (ball 0 1) := by

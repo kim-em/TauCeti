@@ -19,137 +19,155 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Meyers' global `W^{1,p}` estimates for the Dirichlet problem
+# Meyers' global $`W^{1,p}` estimates for the Dirichlet problem
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ` with constants
-`0 < λ ≤ Λ ≤ K λ`, and let `u ∈ H¹₀(Ω)` be the weak solution of the Dirichlet problem
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` with
+constants $`0 < \lambda \le \Lambda \le K \lambda`, and let $`u \in H^1_0(\Omega)` be the weak
+solution of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-that is `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, with `F ∈ L²(Ω; ℝⁿ)`. Suppose that the
-complement of `Ω` has density at least `θ > 0` at its points up to a scale `r₀ > 0`:
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`, as for Lipschitz domains. This file
-proves the two global estimates of Meyers' Theorem 1, for exponents near `2` on either side, and
-the existence of solutions in `W^{1,p}_0(Ω)` for data in `Lᵖ(Ω)` below `2`. The range of exponents
-is explicit through Gehring's gain: with a constant `A` depending only on `n` and the normalization
-of the measure, it is `0 < ε ≤ ε₀` for
+that is $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`, with
+$`F \in L^2(\Omega; \mathbb{R}^n)`. Suppose that the complement of $`\Omega` has density at least
+$`\theta > 0` at its points up to a scale $`r_0 > 0`:
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`, as
+for Lipschitz domains. This file proves the two global estimates of Meyers' Theorem 1, for exponents
+near $`2` on either side, and the existence of solutions in $`W^{1,p}_0(\Omega)` for data in
+$`L^p(\Omega)` below $`2`. The range of exponents is explicit through Gehring's gain: with a
+constant $`A` depending only on $`n` and the normalization of the measure, it is
+$`0 < \varepsilon \le \varepsilon_0` for
 
-`ε₀ = meyersGain n (A (1 + K²) (1 + θ⁻¹))`
+$`\varepsilon_0 = \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`
 
-(`TauCeti.PDE.meyersGain`), the gain of Meyers' estimate up to the boundary
-(`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`). It is positive,
-and it decreases as `K ≥ 0` grows and as `θ` decreases (`TauCeti.PDE.meyersGain_antitoneOn`). The
-constants `C` below depend only on `n`, `K`, `θ` and `ε`.
+({name}`TauCeti.PDE.meyersGain`), the gain of Meyers' estimate up to the boundary
+({name}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`). It is
+positive, and it decreases as $`K \ge 0` grows and as $`\theta` decreases
+({name}`TauCeti.PDE.meyersGain_antitoneOn`). The constants $`C` below depend only on $`n`, $`K`,
+$`\theta` and $`\varepsilon`.
 
-* **Above `2`.** For `0 < ε ≤ ε₀`,
+* *Above $`2`.* For $`0 < \varepsilon \le \varepsilon_0`,
 
-  `∫_Ω ‖∇u‖^(2+ε) ≤ C (|B_{r₀}|^(-ε/2) (∫_Ω (‖F‖/λ)²)^((2+ε)/2) + ∫_Ω (‖F‖/λ)^(2+ε))`
+  $`\int_\Omega \|\nabla u\|^{2+\varepsilon} \le C \left(|B_{r_0}|^{-\varepsilon/2} \left(\int_\Omega (\|F\|/\lambda)^2\right)^{(2+\varepsilon)/2} + \int_\Omega (\|F\|/\lambda)^{2+\varepsilon}\right)`
 
-  (`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`). Both sides scale in the
-  same way under dilations of `Ω`. By Jensen's inequality this gives the norm bound
+  ({forward}`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`). Both sides scale in
+  the same way under dilations of $`\Omega`. By Jensen's inequality this gives the norm bound
 
-  `‖∇u‖_{L^{2+ε}(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{L^{2+ε}(Ω)} / λ`
+  $`\|\nabla u\|_{L^{2+\varepsilon}(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^{2+\varepsilon}(\Omega)} / \lambda`
 
-  (`TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`).
-* **Below `2`.** For `0 < ε ≤ ε₀` and the conjugate exponent `p = (2+ε)/(1+ε) < 2`, on an open set
-  of finite measure, every weak solution `u ∈ W^{1,p}_0(Ω)` satisfies
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`).
+* *Below $`2`.* For $`0 < \varepsilon \le \varepsilon_0` and the conjugate exponent
+  $`p = (2+\varepsilon)/(1+\varepsilon) < 2`, on an open set of finite measure, every weak solution
+  $`u \in W^{1,p}_0(\Omega)` satisfies
 
-  `‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`
+  $`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`
 
-  (`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`). Here `u` solves the
-  equation in the sense `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with
-  `∇v ∈ L^{2+ε}(Ω)`, a class of test functions containing `C_c^∞(Ω)`; the `H¹₀(Ω)` solutions of
-  the problem with `F ∈ L²(Ω)` are among these solutions. The right-hand side only involves
-  `‖F‖_{Lᵖ}`, a weaker norm than `‖F‖_{L²}`, so this is not a regularity statement but the a priori
-  estimate of the `W^{1,p}` theory of the Dirichlet problem for `p < 2`.
-* **Existence below `2`, and uniqueness in this solution class.** For the same exponents and
-  every `F ∈ Lᵖ(Ω; ℝⁿ)` the problem has exactly one weak solution `u ∈ W^{1,p}_0(Ω)` in the sense
-  above (`TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`).
-  Approximating `F` in `Lᵖ(Ω)` by simple functions, which lie in `L²(Ω)`, the `H¹₀(Ω)` solutions
-  form a Cauchy sequence in `W^{1,p}_0(Ω)` by the estimate below `2` and the Poincaré inequality,
-  and their limit solves the problem; uniqueness is the estimate applied to the difference of two
-  solutions. As the test functions include `C_c^∞(Ω)`, the solution is also a weak solution in the
-  usual sense. Uniqueness among all solutions tested only against `C_c^∞(Ω)` needs every
-  `v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)` to lie in `W^{1,2+ε}_0(Ω)`; this holds on bounded sets
-  under the density condition above
-  (`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`), where
-  the problem is therefore well posed among all weak solutions
-  (`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`, in the
-  `TauCeti.PDE` namespace). For exponents far below `2` uniqueness fails in general, by
-  Serrin's pathological solutions, so the range near `2` is essential.
-* **Solutions tested against `W^{1,q}_0(Ω)`, with the estimate.** In the same setting, for every
-  `F ∈ Lᵖ(Ω; ℝⁿ)`, which need not be square integrable, the Dirichlet problem has a solution
-  `u ∈ W^{1,p}_0(Ω)` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`,
-  `q = 2 + ε`, with the same bound:
-  `TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`.
+  ({forward}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`). Here $`u` solves the
+  equation in the sense
+  $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+  every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`, a class of test
+  functions containing $`C_c^{\infty}(\Omega)`; the $`H^1_0(\Omega)` solutions of the problem with
+  $`F \in L^2(\Omega)` are among these solutions. The right-hand side only involves $`\|F\|_{L^p}`,
+  a weaker norm than $`\|F\|_{L^2}`, so this is not a regularity statement but the a priori estimate
+  of the $`W^{1,p}` theory of the Dirichlet problem for $`p < 2`.
+* *Existence below $`2`, and uniqueness in this solution class.* For the same exponents and every
+  $`F \in L^p(\Omega; \mathbb{R}^n)` the problem has exactly one weak solution
+  $`u \in W^{1,p}_0(\Omega)` in the sense above
+  ({forward}`TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`).
+  Approximating $`F` in $`L^p(\Omega)` by simple functions, which lie in $`L^2(\Omega)`, the
+  $`H^1_0(\Omega)` solutions form a Cauchy sequence in $`W^{1,p}_0(\Omega)` by the estimate below
+  $`2` and the Poincaré inequality, and their limit solves the problem; uniqueness is the estimate
+  applied to the difference of two solutions. As the test functions include $`C_c^{\infty}(\Omega)`,
+  the solution is also a weak solution in the usual sense. Uniqueness among all solutions tested
+  only against $`C_c^{\infty}(\Omega)` needs every $`v \in H^1_0(\Omega)` with
+  $`\nabla v \in L^{2+\varepsilon}(\Omega)` to lie in $`W^{1,2+\varepsilon}_0(\Omega)`; this holds
+  on bounded sets under the density condition above
+  ({name (scope := "TauCeti.Analysis.Sobolev.W1p.Hardy")}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`),
+  where the problem is therefore well posed among all weak solutions
+  ({name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange")}`TauCeti.PDE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`,
+  in the TauCeti.PDE namespace). For exponents far below $`2` uniqueness fails in general, by
+  Serrin's pathological solutions, so the range near $`2` is essential.
+* *Solutions tested against $`W^{1,q}_0(\Omega)`, with the estimate.* In the same setting, for every
+  $`F \in L^p(\Omega; \mathbb{R}^n)`, which need not be square integrable, the Dirichlet problem has
+  a solution $`u \in W^{1,p}_0(\Omega)` in the sense that
+  $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`,
+  $`q = 2 + \varepsilon`, with the same bound:
+  {forward}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`.
 
 The local estimate up to the boundary
-(`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`) bounds the
-`(2+ε)`-mean of the gradient of the zero extension of `u` on every ball `B(y, r₀/2)` by its
-`L²` mean and the `(2+ε)`-mean of `F` on `B(y, r₀)`. Integrating over all centres `y`
-(`TauCeti.lintegral_rpow_le_of_forall_setLAverage_rpow_le`) turns it into a global bound that
-still involves the `L²` norm of the gradient. The energy estimate `λ ‖∇u‖₂ ≤ ‖F‖₂`, from testing
-the equation with `u`, removes it from the right-hand side.
+({name}`TauCeti.PDE.exists_setLAverage_enorm_indicator_gradient_rpow_le_divergence`) bounds the
+$`(2+\varepsilon)`-mean of the gradient of the zero extension of $`u` on every ball $`B(y, r_0/2)`
+by its $`L^2` mean and the $`(2+\varepsilon)`-mean of $`F` on $`B(y, r_0)`. Integrating over all
+centres $`y` ({name}`TauCeti.lintegral_rpow_le_of_forall_setLAverage_rpow_le`) turns it into a
+global bound that still involves the $`L^2` norm of the gradient. The energy estimate
+$`\lambda \|\nabla u\|_2 \le \|F\|_2`, from testing the equation with $`u`, removes it from the
+right-hand side.
 
-The estimate below `2` follows by duality. For a bounded field `g` vanishing off a set of finite
-measure, let `v ∈ H¹₀(Ω)` solve the adjoint problem `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ`, whose coefficient `aᵀ`
-has the same ellipticity constants. By the estimate above `2`, `∇v ∈ L^{2+ε}(Ω)`, so `v` is an
-admissible test function for `u`, and the equation of `v` extends by density from `C_c^∞(Ω)` to
-test functions in `W^{1,p}_0(Ω)`. Testing the two equations with each other gives
-`∫ ⟪∇u, g⟫ = ∫ ⟪F, ∇v⟫`, which Hölder's inequality and the estimate above `2` for `v` bound by
-`‖F‖_p ‖∇v‖_{2+ε} ≤ C' ‖F‖_p ‖g‖_{2+ε} / λ`. Such fields `g` norm `Lᵖ`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`).
+The estimate below $`2` follows by duality. For a bounded field $`g` vanishing off a set of finite
+measure, let $`v \in H^1_0(\Omega)` solve the adjoint problem
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i`, whose coefficient $`a^T` has the same
+ellipticity constants. By the estimate above $`2`, $`\nabla v \in L^{2+\varepsilon}(\Omega)`, so
+$`v` is an admissible test function for $`u`, and the equation of $`v` extends by density from
+$`C_c^{\infty}(\Omega)` to test functions in $`W^{1,p}_0(\Omega)`. Testing the two equations with
+each other gives $`\int \langle \nabla u, g \rangle = \int \langle F, \nabla v \rangle`, which
+Hölder's inequality and the estimate above $`2` for $`v` bound by
+$`\|F\|_p \|\nabla v\|_{2+\varepsilon} \le C' \|F\|_p \|g\|_{2+\varepsilon} / \lambda`. Such fields
+$`g` norm $`L^p`
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`).
 
-The solutions tested against `W^{1,q}_0(Ω)` are obtained by the same density argument. Simple
-fields `Gₖ → F` in `Lᵖ(Ω)` are square integrable, since `Ω` has finite measure, and their
-solutions `uₖ ∈ H¹₀(Ω) ⊆ W^{1,p}_0(Ω)` satisfy
-`‖∇(uₖ - uₗ)‖_p ≤ C' ‖Gₖ - Gₗ‖_p` by the estimate below `2`. By the Poincaré inequality on
-`W^{1,p}_0(Ω)` (`TauCeti.W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top`) they
-converge in `W^{1,p}_0(Ω)` (`TauCeti.W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient`),
-and the equation passes to the limit since `aᵀ ∇v ∈ L^q` for `v ∈ W^{1,q}_0(Ω)`.
+The solutions tested against $`W^{1,q}_0(\Omega)` are obtained by the same density argument. Simple
+fields $`G_k \to F` in $`L^p(\Omega)` are square integrable, since $`\Omega` has finite measure, and
+their solutions $`u_k \in H^1_0(\Omega) \subseteq W^{1,p}_0(\Omega)` satisfy
+$`\|\nabla(u_k - u_l)\|_p \le C' \|G_k - G_l\|_p` by the estimate below $`2`. By the Poincaré
+inequality on $`W^{1,p}_0(\Omega)`
+({name}`TauCeti.W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top`) they converge in
+$`W^{1,p}_0(\Omega)` ({name}`TauCeti.W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient`),
+and the equation passes to the limit since $`a^T \nabla v \in L^q` for $`v \in W^{1,q}_0(\Omega)`.
 This density argument holds for any such estimate on square integrable data and is
-`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`.
+{name}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`: the global estimate above
-  `2`.
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`: its norm form, with the measure of `Ω` in
-  place of the `L²` norm of `F`.
-* `TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`: the global estimate below
-  `2`, for weak solutions in `W^{1,p}_0(Ω)`.
-* `TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`: the duality argument,
-  an `Lᵖ` gradient estimate from an `L^q` gradient estimate for the adjoint problem.
-* `TauCeti.PDE.memLp_gradient_and_eLpNorm_le_transpose_of_two_le`: that adjoint estimate for
-  `q ≥ 2`, from the energy estimate at `q = 2` and an assumed estimate with an explicit constant
-  above `2`.
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose`: the
-  estimate below `2` on any domain of finite measure from `W^{1,q}` regularity of the adjoint
-  problem above `2`, for coefficients such as continuous or VMO ones.
-* `TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le` and
-  `TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`: existence of
-  solutions tested against `W^{1,q}_0(Ω)`, with the estimate, and their uniqueness, from any
-  estimate below `2`.
-* `existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le`, in
-  the `TauCeti.PDE` namespace: well-posedness in `W^{1,p}_0(Ω)` below `2` on any domain of finite
-  measure, from an estimate below `2` for the solutions tested against every `v ∈ H¹₀(Ω)` with
-  `∇v ∈ L^q(Ω)`.
-* `TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`: existence
-  of a weak solution in `W^{1,p}_0(Ω)` below `2`, unique among the solutions tested against every
-  `v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`.
-* `TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`:
-  solutions in `W^{1,p}_0(Ω)` for data in `Lᵖ(Ω)` below `2`, with the estimate.
+* {forward}`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`: the global estimate
+  above $`2`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_divergence`: its norm form, with the measure of
+  $`\Omega` in place of the $`L^2` norm of $`F`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`: the global estimate
+  below $`2`, for weak solutions in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`: the duality
+  argument, an $`L^p` gradient estimate from an $`L^q` gradient estimate for the adjoint problem.
+* {forward}`TauCeti.PDE.memLp_gradient_and_eLpNorm_le_transpose_of_two_le`: that adjoint estimate
+  for $`q \ge 2`, from the energy estimate at $`q = 2` and an assumed estimate with an explicit
+  constant above $`2`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose`:
+  the estimate below $`2` on any domain of finite measure from $`W^{1,q}` regularity of the adjoint
+  problem above $`2`, for coefficients such as continuous or VMO ones.
+* {forward}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le` and
+  {forward}`TauCeti.PDE.eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`:
+  existence of solutions tested against $`W^{1,q}_0(\Omega)`, with the estimate, and their
+  uniqueness, from any estimate below $`2`.
+* {forward (full := TauCeti.PDE.existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le)}`existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le`,
+  in the TauCeti.PDE namespace: well-posedness in $`W^{1,p}_0(\Omega)` below $`2` on any domain of
+  finite measure, from an estimate below $`2` for the solutions tested against every
+  $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)`.
+* {forward}`TauCeti.PDE.exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence`:
+  existence of a weak solution in $`W^{1,p}_0(\Omega)` below $`2`, unique among the solutions tested
+  against every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le`:
+  solutions in $`W^{1,p}_0(\Omega)` for data in $`L^p(\Omega)` below $`2`, with the estimate.
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 1.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 1.
 * T. Kilpeläinen, P. Koskela, *Global integrability of the gradients of solutions to partial
-  differential equations*, Nonlinear Anal. **23** (1994), 899–909.
-* J. Serrin, *Pathological solutions of elliptic differential equations*, Ann. Scuola Norm. Sup.
-  Pisa **18** (1964), 385–387.
+  differential equations*, Nonlinear Anal. *23* (1994), 899–909.
+* J. Serrin, _Pathological solutions of elliptic differential equations_, Ann. Scuola Norm. Sup.
+  Pisa *18* (1964), 385–387.
 -/
 
 public section
@@ -166,18 +184,21 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **Meyers' global estimate above `2`.** Let `n ≥ 1` be the dimension, let `K` bound the
-ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on `n` and the
-normalization of `mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`,
-depending only on `n`, `K`, `θ` and `ε`, with the following property. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let
-`u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. Suppose that the complement
-of `Ω` has density at least `θ` at its points up to a scale `r₀ > 0`:
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Then
+/-- *Meyers' global estimate above $`2`.* Let $`n \ge 1` be the dimension, let $`K` bound the
+ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on $`n` and the
+normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on $`n`, $`K`, $`\theta` and $`\varepsilon`, with the following property. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let
+$`u \in H^1_0(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`. Suppose that the complement of $`\Omega` has density at least $`\theta` at
+its points up to a scale $`r_0 > 0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0`. Then
 
-`∫_Ω ‖∇u‖^(2+ε) ≤ C (|B_{r₀}|^(-ε/2) (∫_Ω (‖F‖/λ)²)^((2+ε)/2) + ∫_Ω (‖F‖/λ)^(2+ε))`,
+$`\int_\Omega \|\nabla u\|^{2+\varepsilon} \le C \left(|B_{r_0}|^{-\varepsilon/2} \left(\int_\Omega (\|F\|/\lambda)^2\right)^{(2+\varepsilon)/2} + \int_\Omega (\|F\|/\lambda)^{2+\varepsilon}\right)`,
 
-where `B_{r₀}` is a ball of radius `r₀`. No boundedness of `Ω` is assumed. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. No boundedness of $`\Omega` is assumed. -/
 theorem exists_lintegral_enorm_gradient_rpow_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -228,16 +249,17 @@ theorem exists_lintegral_enorm_gradient_rpow_le_divergence [Nonempty ι] :
   have hE := h.lintegral_enorm_gradient_sq_le_of_forall_energyFormH1_eq_divergence ha hF hu
   gcongr
 
-/-- **Meyers' global estimate above `2`, in norm form.** Let `K` bound the ellipticity ratio and
-let `θ > 0`. There is a constant `A`, depending only on the dimension and the normalization of
-`mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`, depending only on
-the dimension, `K`, `θ` and `ε`, with the following property. Under the hypotheses of
-`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
+/-- *Meyers' global estimate above $`2`, in norm form.* Let $`K` bound the ellipticity ratio and let
+$`\theta > 0`. There is a constant $`A`, depending only on the dimension and the normalization of
+{lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property.
+Under the hypotheses of {name}`TauCeti.PDE.exists_lintegral_enorm_gradient_rpow_le_divergence`,
 
-`‖∇u‖_{L^{2+ε}(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{L^{2+ε}(Ω)} / λ`,
+$`\|\nabla u\|_{L^{2+\varepsilon}(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^{2+\varepsilon}(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. The bound is finite when `Ω` has finite measure and
-`F ∈ L^{2+ε}(Ω)`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. The bound is finite when $`\Omega` has finite measure
+and $`F \in L^{2+\varepsilon}(\Omega)`. -/
 theorem exists_eLpNorm_gradient_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -286,12 +308,14 @@ theorem exists_eLpNorm_gradient_le_divergence [Nonempty ι] :
     ← ENNReal.rpow_mul, inv_mul_cancel₀ hq.ne', ENNReal.rpow_one, ← hF']
   exact hint
 
-/-! ### Weak solutions in `W^{1,p}_0(Ω)` below the exponent `2` -/
+/-! ### Weak solutions in $`W^{1,p}_0(\Omega)` below the exponent $`2` -/
 
 section BelowTwo
 
-/-- `u ∈ W^{1,p}_0(Ω)` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` tested against every
-`v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)`: `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫`. -/
+/-- $`u \in W^{1,p}_0(\Omega)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` tested against every $`v \in H^1_0(\Omega)`
+with $`\nabla v \in L^q(\Omega)`:
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle`. -/
 private def IsWeakSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] {Omega : Opens (EuclideanSpace ℝ ι)}
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (q : ℝ≥0∞) (u : W1p0 mu Omega p) : Prop :=
@@ -300,8 +324,9 @@ private def IsWeakSolution {p : ℝ≥0∞} [Fact (1 ≤ p)] {Omega : Opens (Euc
       (W1p.gradient (u : W1p mu Omega p) x) ∂mu =
         -∫ x in Omega, ⟪F x, W1p.gradient (v : W1p mu Omega 2) x⟫_ℝ ∂mu
 
-/-- The field `x ↦ (a x)ᵀ (ξ x)`, defined through the Riesz isomorphism by
-`⟪flux a ξ x, η⟫ = ⟪ξ x, a x η⟫`: its pairing with a gradient is the integrand of the weak form. -/
+/-- The field $`x \mapsto a(x)^T \xi(x)`, defined through the Riesz isomorphism by
+$`\langle \operatorname{flux}(a, \xi, x), \eta \rangle = \langle \xi(x), a(x) \eta \rangle`: its
+pairing with a gradient is the integrand of the weak form. -/
 private noncomputable def flux (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (ξ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι :=
@@ -314,7 +339,7 @@ private theorem inner_flux (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
   InnerProductSpace.toDual_symm_apply
 
 omit [mu.IsAddHaarMeasure] in
-/-- For a uniformly elliptic `a`, the flux of an `Lʳ` field is an `Lʳ` field. -/
+/-- For a uniformly elliptic {lean}`a`, the flux of an $`L^r` field is an $`L^r` field. -/
 private theorem memLp_flux {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -333,7 +358,7 @@ private theorem memLp_flux {Omega : Opens (EuclideanSpace ℝ ι)}
   exact (matrixBilinearForm (a x)).le_of_opNorm_le (h.opNorm_matrixBilinearForm_le hx) (ξ x)
 
 omit [DecidableEq ι] in
-/-- Pairing the flux of `ξ` with the gradient is integrating the weak-form integrand. -/
+/-- Pairing the flux of {lean}`ξ` with the gradient is integrating the weak-form integrand. -/
 private theorem innerLpCLM_flux_comp_gradientL_apply {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [q.HolderConjugate p] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {ξ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -343,10 +368,11 @@ private theorem innerLpCLM_flux_comp_gradientL_apply {p q : ℝ≥0∞} [Fact (1
   simp only [ContinuousLinearMap.comp_apply, MemLp.innerLpCLM_apply,
     inner_flux]
 
-/-- **Testing with a `W^{1,p}_0` function.** Let `v ∈ H¹₀(Ω)` solve the adjoint problem
-`-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` with `g ∈ L^q(Ω)`, and suppose `∇v ∈ L^q(Ω)`. Then its equation also holds
-against every `u ∈ W^{1,p}_0(Ω)`, `p` the conjugate exponent of `q`: both sides are continuous on
-`W^{1,p}(Ω)` and agree on the test functions. -/
+/-- *Testing with a $`W^{1,p}_0` function.* Let $`v \in H^1_0(\Omega)` solve the adjoint problem
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i` with $`g \in L^q(\Omega)`, and suppose
+$`\nabla v \in L^q(\Omega)`. Then its equation also holds against every $`u \in W^{1,p}_0(\Omega)`,
+{lean}`p` the conjugate exponent of {lean}`q`: both sides are continuous on $`W^{1,p}(\Omega)` and
+agree on the test functions. -/
 private theorem setIntegral_matrixBilinearForm_eq_of_forall_energyFormH1_eq
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -387,18 +413,23 @@ private theorem setIntegral_matrixBilinearForm_eq_of_forall_energyFormH1_eq
   have hu := hsub u.property
   rwa [Set.mem_ofPred_eq, innerLpCLM_flux_comp_gradientL_apply, hΨ] at hu
 
-/-- **The duality argument.** Let `a` be measurable and uniformly elliptic on `Ω`, of finite
-measure, let `p` and `q` be conjugate exponents, and suppose the adjoint problem obeys
-an `L^q` gradient estimate: every `v ∈ H¹₀(Ω)` solving `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` with
-`g ∈ L² ∩ L^q` has `∇v ∈ L^q(Ω)` and `‖∇v‖_{L^q} ≤ D ‖g‖_{L^q}`. Then every `u ∈ W^{1,p}_0(Ω)`
-with `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
+/-- *The duality argument.* Let {lean}`a` be measurable and uniformly elliptic on $`\Omega`, of
+finite measure, let {lean}`p` and {lean}`q` be conjugate exponents, and suppose the adjoint problem
+obeys an $`L^q` gradient estimate: every $`v \in H^1_0(\Omega)` solving
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i` with $`g \in L^2 \cap L^q` has
+$`\nabla v \in L^q(\Omega)` and $`\|\nabla v\|_{L^q} \le D \|g\|_{L^q}`. Then every
+$`u \in W^{1,p}_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ D ‖F‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le D \|F\|_{L^p(\Omega)}`.
 
-Testing the equation of `u` with the adjoint solution for a bounded field `g` gives
-`∫_Ω ⟪∇u, g⟫ = ∫_Ω ⟪F, ∇v⟫`, which Hölder's inequality bounds by `D ‖F‖_{Lᵖ} ‖g‖_{L^q}`; such
-fields `g` norm `Lᵖ`. The same argument with the roles of `p` and `q` exchanged, for `H¹₀(Ω)`
-solutions, is `TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`. -/
+Testing the equation of {lean}`u` with the adjoint solution for a bounded field $`g` gives
+$`\int_\Omega \langle \nabla u, g \rangle = \int_\Omega \langle F, \nabla v \rangle`, which Hölder's
+inequality bounds by $`D \|F\|_{L^p} \|g\|_{L^q}`; such fields $`g` norm $`L^p`. The same argument
+with the roles of {lean}`p` and {lean}`q` exchanged, for $`H^1_0(\Omega)` solutions, is
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem.Duality")}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`.
+-/
 theorem eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -444,15 +475,19 @@ theorem eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose [Nonempty ι
       ≤ eLpNorm F p (mu.restrict Omega) * (D * eLpNorm g q (mu.restrict Omega)) := by gcongr
     _ = D * eLpNorm F p (mu.restrict Omega) * eLpNorm g q (mu.restrict Omega) := by ring
 
-/-- **The adjoint estimate for `q ≥ 2`.** Let `2 ≤ q`, and let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`. Suppose that, if `q > 2`, the adjoint problem obeys an `L^q`
-gradient estimate with constant `D`: every `v ∈ H¹₀(Ω)` with
-`∫_Ω ⟪∇v, a ∇w⟫ = ∫_Ω ⟪G, ∇w⟫` for every `w ∈ H¹₀(Ω)`, with `G ∈ L^q(Ω)`, has `∇v ∈ L^q(Ω)` and
-`‖∇v‖_{L^q} ≤ D ‖G‖_{L^q}`. Then every `v ∈ H¹₀(Ω)` solving `-∂ⱼ(aⁱʲ ∂ᵢv) = ∂ᵢgⁱ` with
-`g ∈ L² ∩ L^q` has `∇v ∈ L^q(Ω)` and `‖∇v‖_{L^q} ≤ max (1 / λ) D ‖g‖_{L^q}`.
+/-- *The adjoint estimate for $`q \ge 2`.* Let $`2 \le q`, and let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`. Suppose that, if $`q > 2`, the
+adjoint problem obeys an $`L^q` gradient estimate with constant {lean}`D`: every
+$`v \in H^1_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla w \rangle = \int_\Omega \langle G, \nabla w \rangle` for
+every $`w \in H^1_0(\Omega)`, with $`G \in L^q(\Omega)`, has $`\nabla v \in L^q(\Omega)` and
+$`\|\nabla v\|_{L^q} \le D \|G\|_{L^q}`. Then every $`v \in H^1_0(\Omega)` solving
+$`-\partial_j(a^{ij} \partial_i v) = \partial_i g^i` with $`g \in L^2 \cap L^q` has
+$`\nabla v \in L^q(\Omega)` and $`\|\nabla v\|_{L^q} \le \max(1 / \lambda, D) \|g\|_{L^q}`.
 
-For `q = 2` this is the energy estimate `‖∇v‖_{L²} ≤ ‖g‖_{L²} / λ`. The conclusion is the adjoint
-hypothesis of `TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`. -/
+For $`q = 2` this is the energy estimate $`\|\nabla v\|_{L^2} \le \|g\|_{L^2} / \lambda`. The
+conclusion is the adjoint hypothesis of
+{name}`TauCeti.PDE.eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`. -/
 theorem memLp_gradient_and_eLpNorm_le_transpose_of_two_le {q : ℝ≥0∞} (hq : 2 ≤ q)
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -485,17 +520,20 @@ theorem memLp_gradient_and_eLpNorm_le_transpose_of_two_le {q : ℝ≥0∞} (hq :
     rw [eLpNorm_neg] at hle
     exact ⟨hmem, hle.trans (by gcongr; exact le_max_right _ _)⟩
 
-/-- **The `W^{1,p}` estimate below `2` from regularity of the adjoint problem above `2`.** Let
-`1 < p ≤ 2` with conjugate exponent `q`, let `Ω` have finite measure, and let `a` be measurable and
-uniformly elliptic on `Ω`, not necessarily symmetric. Suppose that, if `q > 2`, the adjoint problem
-is regular in `W^{1,q}`: there is a constant `C` such that every `v ∈ H¹₀(Ω)` solving
-`-∂ⱼ(aⁱʲ ∂ᵢv) = -div G` against test functions, with `G ∈ L^q(Ω)`, has `∇v ∈ L^q(Ω)` and
-`‖∇v‖_{L^q} ≤ C ‖G‖_{L^q}`. Then there is a constant `C'` such that every `u ∈ W^{1,p}_0(Ω)` with
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
+/-- *The $`W^{1,p}` estimate below $`2` from regularity of the adjoint problem above $`2`.* Let
+$`1 < p \le 2` with conjugate exponent {lean}`q`, let $`\Omega` have finite measure, and let
+{lean}`a` be measurable and uniformly elliptic on $`\Omega`, not necessarily symmetric. Suppose
+that, if $`q > 2`, the adjoint problem is regular in $`W^{1,q}`: there is a constant $`C` such that
+every $`v \in H^1_0(\Omega)` solving $`-\partial_j(a^{ij} \partial_i v) = -\operatorname{div} G`
+against test functions, with $`G \in L^q(\Omega)`, has $`\nabla v \in L^q(\Omega)` and
+$`\|\nabla v\|_{L^q} \le C \|G\|_{L^q}`. Then there is a constant $`C'` such that every
+$`u \in W^{1,p}_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C' ‖F‖_{Lᵖ(Ω)}`.
+$`\|\nabla u\|_{L^p(\Omega)} \le C' \|F\|_{L^p(\Omega)}`.
 
-For `q = 2` no regularity is needed: the adjoint estimate is the energy estimate. -/
+For $`q = 2` no regularity is needed: the adjoint estimate is the energy estimate. -/
 theorem exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp2 : p ≤ 2)
     {Omega : Opens (EuclideanSpace ℝ ι)} (hfin : mu Omega ≠ ∞)
@@ -529,16 +567,19 @@ theorem exists_eLpNorm_gradient_le_of_le_two_of_forall_memLp_gradient_transpose 
         simpa using energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0 (f := 0) (F := -G)
           (fun w => by simp [hv w, integral_neg]) φ) hG) hu
 
-/-- **Existence below `2` from the `W^{1,p}` estimate.** Let `p ≤ 2` and `q` be Hölder conjugate,
-let `Ω` have finite measure, and let `a` be measurable and uniformly elliptic on `Ω`. Suppose that
-every `u ∈ W^{1,p}_0(Ω)` with `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with
-`∇v ∈ L^q(Ω)` satisfies `‖∇u‖_{Lᵖ(Ω)} ≤ D ‖F‖_{Lᵖ(Ω)}`, with `D < ∞`. Then for every
-`F ∈ Lᵖ(Ω; ℝⁿ)`, which need not be square integrable, there is `u ∈ W^{1,p}_0(Ω)` with
-`a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` and `‖∇u‖_{Lᵖ(Ω)} ≤ D ‖F‖_{Lᵖ(Ω)}`.
+/-- *Existence below $`2` from the $`W^{1,p}` estimate.* Let $`p \le 2` and {lean}`q` be Hölder
+conjugate, let $`\Omega` have finite measure, and let {lean}`a` be measurable and uniformly elliptic
+on $`\Omega`. Suppose that every $`u \in W^{1,p}_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
+$`\|\nabla u\|_{L^p(\Omega)} \le D \|F\|_{L^p(\Omega)}`, with $`D < \infty`. Then for every
+$`F \in L^p(\Omega; \mathbb{R}^n)`, which need not be square integrable, there is
+$`u \in W^{1,p}_0(\Omega)` with $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in W^{1,q}_0(\Omega)` and $`\|\nabla u\|_{L^p(\Omega)} \le D \|F\|_{L^p(\Omega)}`.
 
-The `H¹₀(Ω)` solutions for square integrable data are such solutions (`TauCeti.W1p0.ofExponentLEL`),
-so they satisfy the estimate, and the solution is their limit
-(`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`). -/
+The $`H^1_0(\Omega)` solutions for square integrable data are such solutions
+({name}`TauCeti.W1p0.ofExponentLEL`), so they satisfy the estimate, and the solution is their limit
+({name}`TauCeti.PDE.exists_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le`). -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp2 : p ≤ 2)
     {Omega : Opens (EuclideanSpace ℝ ι)} (hfin : mu Omega ≠ ∞)
@@ -570,11 +611,12 @@ theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_le [
       energyFormH1_zero_zero_eq_setIntegral]
   rwa [W1p0.coe_ofExponentLEL, W1p.coeFn_gradient_ofExponentLE] at hle
 
-/-- **Uniqueness from the `W^{1,p}` estimate.** Let `p` and `q` be Hölder conjugate with `p < ∞`,
-and let `a` be measurable and uniformly elliptic on `Ω`. Suppose that every `u ∈ W^{1,p}_0(Ω)`
-solving `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ W^{1,q}_0(Ω)` satisfies `‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`. Then two such solutions with the
-same datum `F` are equal. -/
+/-- *Uniqueness from the $`W^{1,p}` estimate.* Let {lean}`p` and {lean}`q` be Hölder conjugate with
+$`p < \infty`, and let {lean}`a` be measurable and uniformly elliptic on $`\Omega`. Suppose that
+every $`u \in W^{1,p}_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the
+sense that $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in W^{1,q}_0(\Omega)` satisfies $`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`. Then
+two such solutions with the same datum {lean}`F` are equal. -/
 theorem eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp_top : p ≠ ∞)
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -603,8 +645,8 @@ theorem eq_of_forall_energyFormIntegral_eq_divergence_of_eLpNorm_gradient_le [No
   exact sub_eq_zero.1 (W1p0.eq_zero_of_gradient_eq_zero hp_top
     (Lp.eq_zero_iff_ae_eq_zero.2 ((eLpNorm_eq_zero_iff (zero_lt_one.trans_le Fact.out).ne').1 h0)))
 
-/-- The weak formulation in `W^{1,p}_0(Ω)` is linear: if `u₁` and `u₂` solve it with data
-`F₁, F₂ ∈ Lᵖ(Ω)`, then `u₁ - u₂` solves it with datum `F₁ - F₂`. -/
+/-- The weak formulation in $`W^{1,p}_0(\Omega)` is linear: if {lean}`u₁` and {lean}`u₂` solve it
+with data $`F_1, F_2 \in L^p(\Omega)`, then $`u_1 - u_2` solves it with datum $`F_1 - F_2`. -/
 private theorem forall_setIntegral_matrixBilinearForm_sub {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [p.HolderConjugate q] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -633,9 +675,10 @@ private theorem coe_mul_one_add_div_rpow_ne_top (C : ℝ≥0) {Omega : Opens (Eu
     ⟨ENNReal.one_ne_top, ENNReal.rpow_ne_top_of_nonneg (by positivity)
       (ENNReal.div_ne_top hfin (measure_ball_pos mu 0 hr₀).ne')⟩)
 
-/-- For `g ∈ L²(Ω)` and `p ≤ 2`, the `H¹₀(Ω)` solution of the Dirichlet problem with datum `g`
-is a weak solution in `W^{1,p}_0(Ω)`: it solves the equation against all of `H¹₀(Ω)`, so against
-the test functions `v` with `∇v ∈ L^q(Ω)` for every `q`. -/
+/-- For $`g \in L^2(\Omega)` and $`p \le 2`, the $`H^1_0(\Omega)` solution of the Dirichlet problem
+with datum {lean}`g` is a weak solution in $`W^{1,p}_0(\Omega)`: it solves the equation against all
+of $`H^1_0(\Omega)`, so against the test functions $`v` with $`\nabla v \in L^q(\Omega)` for every
+$`q`. -/
 private theorem exists_forall_setIntegral_matrixBilinearForm_eq_of_memLp_two [Nonempty ι]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp2 : p ≤ 2) {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -650,8 +693,8 @@ private theorem exists_forall_setIntegral_matrixBilinearForm_eq_of_memLp_two [No
   rw [W1p0.coe_ofExponentLEL, W1p.coeFn_gradient_ofExponentLE, ← hw v,
     energyFormH1_zero_zero_eq_setIntegral]
 
-/-- Uniqueness of weak solutions in `W^{1,p}_0(Ω)` from a stability bound
-`‖w‖_{W^{1,p}} ≤ M ‖F'‖_{Lᵖ}` for the solutions `w` with data `F'`. -/
+/-- Uniqueness of weak solutions in $`W^{1,p}_0(\Omega)` from a stability bound
+$`\|w\|_{W^{1,p}} \le M \|F'\|_{L^p}` for the solutions $`w` with data $`F'`. -/
 private theorem eq_of_forall_setIntegral_matrixBilinearForm_eq {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [p.HolderConjugate q] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -672,9 +715,10 @@ private theorem eq_of_forall_setIntegral_matrixBilinearForm_eq {p q : ℝ≥0∞
   rwa [Submodule.coe_eq_zero, sub_eq_zero] at h0
 
 open Filter Topology in
-/-- **Passing to the limit in the weak formulation.** If `uₙ → u` in `W^{1,p}_0(Ω)`, `gₙ → F` in
-`Lᵖ(Ω)`, and each `uₙ` is a weak solution with datum `gₙ`, then `u` is a weak solution with
-datum `F`: both sides of the equation are continuous in the solution and in the datum. -/
+/-- *Passing to the limit in the weak formulation.* If $`u_n \to u` in $`W^{1,p}_0(\Omega)`,
+$`g_n \to F` in $`L^p(\Omega)`, and each $`u_n` is a weak solution with datum $`g_n`, then {lean}`u`
+is a weak solution with datum {lean}`F`: both sides of the equation are continuous in the solution
+and in the datum. -/
 private theorem forall_setIntegral_matrixBilinearForm_eq_of_tendsto {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [p.HolderConjugate q] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -712,10 +756,10 @@ private theorem forall_setIntegral_matrixBilinearForm_eq_of_tendsto {p q : ℝ�
   simpa only [Function.comp_def, hΦ, hu _ v hvq] using hlim
 
 open Filter Topology in
-/-- Existence of weak solutions in `W^{1,p}_0(Ω)`, `p ≤ 2`, from a stability bound
-`‖w‖_{W^{1,p}} ≤ M ‖F'‖_{Lᵖ}`. Approximate `F` in `Lᵖ(Ω)` by simple functions `gₙ`, which lie in
-`L²(Ω)`; their `H¹₀(Ω)` solutions form a Cauchy sequence in `W^{1,p}_0(Ω)` by the stability bound,
-and the equation passes to the limit. -/
+/-- Existence of weak solutions in $`W^{1,p}_0(\Omega)`, $`p \le 2`, from a stability bound
+$`\|w\|_{W^{1,p}} \le M \|F'\|_{L^p}`. Approximate {lean}`F` in $`L^p(\Omega)` by simple functions
+$`g_n`, which lie in $`L^2(\Omega)`; their $`H^1_0(\Omega)` solutions form a Cauchy sequence in
+$`W^{1,p}_0(\Omega)` by the stability bound, and the equation passes to the limit. -/
 private theorem exists_forall_setIntegral_matrixBilinearForm_eq_of_stability [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp : p ≠ ∞) (hp2 : p ≤ 2)
     {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -758,12 +802,15 @@ private theorem exists_forall_setIntegral_matrixBilinearForm_eq_of_stability [No
       ENNReal.tendsto_inv_nat_nhds_zero (fun _ => zero_le) fun n => (hgF n).le) hu₀
     fun n => hu n q⟩
 
-/-- **Well-posedness below `2` from the `W^{1,p}` estimate.** Let `p ≤ 2` and `q` be Hölder
-conjugate with `p < ∞`, let `Ω` have finite measure, and let `a` be measurable and uniformly
-elliptic on `Ω`, not necessarily symmetric. Suppose that every `u ∈ W^{1,p}_0(Ω)` with
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` satisfies
-`‖∇u‖_{Lᵖ(Ω)} ≤ D ‖F‖_{Lᵖ(Ω)}`, with `D < ∞`. Then for every `F ∈ Lᵖ(Ω; ℝⁿ)`, which need not be
-square integrable, the problem has exactly one such solution `u ∈ W^{1,p}_0(Ω)`. -/
+/-- *Well-posedness below $`2` from the $`W^{1,p}` estimate.* Let $`p \le 2` and {lean}`q` be Hölder
+conjugate with $`p < \infty`, let $`\Omega` have finite measure, and let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega`, not necessarily symmetric. Suppose that every
+$`u \in W^{1,p}_0(\Omega)` with
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` satisfies
+$`\|\nabla u\|_{L^p(\Omega)} \le D \|F\|_{L^p(\Omega)}`, with $`D < \infty`. Then for every
+$`F \in L^p(\Omega; \mathbb{R}^n)`, which need not be square integrable, the problem has exactly one
+such solution $`u \in W^{1,p}_0(\Omega)`. -/
 theorem existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpNorm_gradient_le
     [Nonempty ι] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp : p ≠ ∞) (hp2 : p ≤ 2)
     {Omega : Opens (EuclideanSpace ℝ ι)} (hfin : mu Omega ≠ ∞)
@@ -802,22 +849,27 @@ theorem existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence_of_eLpN
 
 end BelowTwo
 
-/-- **Meyers' global estimate below `2`.** Let `K` bound the ellipticity ratio and let `θ > 0`.
-There is a constant `A`, depending only on the dimension and the normalization of `mu`, and for
-each `0 < ε ≤ ε₀ = meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`, depending only on the
-dimension, `K`, `θ` and `ε`, with the following property for the exponent `p = (2+ε)/(1+ε)`, the
-conjugate of `2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and suppose that its complement has
-density at least `θ` at its points up to a scale `r₀ > 0`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for
-`z ∉ Ω` and `0 < r ≤ r₀`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ ≤ K λ`, and let `u ∈ W^{1,p}_0(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`: `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`. Then
+/-- *Meyers' global estimate below $`2`.* Let $`K` bound the ellipticity ratio and let
+$`\theta > 0`. There is a constant $`A`, depending only on the dimension and the normalization of
+{lean}`mu`, and for each
+$`0 < \varepsilon \le \varepsilon_0 = \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a
+constant $`C`, depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the
+following property for the exponent $`p = (2+\varepsilon)/(1+\varepsilon)`, the conjugate of
+$`2 + \varepsilon`. Let $`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that
+its complement has density at least $`\theta` at its points up to a scale $`r_0 > 0`:
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, and let $`u \in W^{1,p}_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`:
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`. Then
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. The exponents `p` fill `[(2+ε₀)/(1+ε₀), 2)`. The test
-functions include `C_c^∞(Ω)`, and every `u ∈ H¹₀(Ω)` solving the equation against all of `H¹₀(Ω)`
-is such a solution (`TauCeti.W1p0.ofExponentLEL`). -/
+where $`B_{r_0}` is a ball of radius $`r_0`. The exponents $`p` fill
+$`[(2+\varepsilon_0)/(1+\varepsilon_0), 2)`. The test functions include $`C_c^{\infty}(\Omega)`, and
+every $`u \in H^1_0(\Omega)` solving the equation against all of $`H^1_0(\Omega)` is such a solution
+({name}`TauCeti.W1p0.ofExponentLEL`). -/
 theorem exists_eLpNorm_gradient_conjExponent_le_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) → ∃ C : ℝ≥0,
@@ -859,36 +911,40 @@ theorem exists_eLpNorm_gradient_conjExponent_le_divergence [Nonempty ι] :
       (ENNReal.rpow_ne_top_of_nonneg (by positivity) hD) (ENNReal.ofReal_pos.2 h.pos).ne')
       hgq.eLpNorm_lt_top), hvq⟩
 
-/-- **Existence, and uniqueness in a solution class, for the Dirichlet problem in `W^{1,p}_0`
-below the exponent `2`.** Let `K` bound
-the ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the dimension
-and the normalization of `mu`, with the following property for every
-`0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` and the conjugate exponent
-`p = (2+ε)/(1+ε)` of `2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and suppose that its
-complement has density at least `θ` at its points up to a scale `r₀ > 0`, as for Lipschitz
-domains. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ ≤ K λ`. Then for every `F ∈ Lᵖ(Ω; ℝⁿ)` the Dirichlet problem
+/-- *Existence, and uniqueness in a solution class, for the Dirichlet problem in $`W^{1,p}_0` below
+the exponent $`2`.* Let $`K` bound the ellipticity ratio and let $`\theta > 0`. There is a constant
+$`A`, depending only on the dimension and the normalization of {lean}`mu`, with the following
+property for every $`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))`
+and the conjugate exponent $`p = (2+\varepsilon)/(1+\varepsilon)` of $`2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that its complement has
+density at least $`\theta` at its points up to a scale $`r_0 > 0`, as for Lipschitz domains. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`. Then for every $`F \in L^p(\Omega; \mathbb{R}^n)` the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω`
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega`
 
-has exactly one solution `u ∈ W^{1,p}_0(Ω)` in the following sense: `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫`
-for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)`. These test functions include `C_c^∞(Ω)`, so `u` is
-also a weak solution in the usual sense, tested against `C_c^∞(Ω)`. Uniqueness is proved only
-within the solution class above, which is built to contain the adjoint solutions of the duality
-argument. Uniqueness among all solutions tested only against `C_c^∞(Ω)` also needs every
-`v ∈ H¹₀(Ω)` with `∇v ∈ L^{2+ε}(Ω)` to lie in `W^{1,2+ε}_0(Ω)`. This holds on bounded sets under
-the density condition above, where uniqueness among all weak solutions is
-`exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`, in the
-`TauCeti.PDE` namespace.
+has exactly one solution $`u \in W^{1,p}_0(\Omega)` in the following sense:
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^{2+\varepsilon}(\Omega)`. These test functions
+include $`C_c^{\infty}(\Omega)`, so $`u` is also a weak solution in the usual sense, tested against
+$`C_c^{\infty}(\Omega)`. Uniqueness is proved only within the solution class above, which is built
+to contain the adjoint solutions of the duality argument. Uniqueness among all solutions tested only
+against $`C_c^{\infty}(\Omega)` also needs every $`v \in H^1_0(\Omega)` with
+$`\nabla v \in L^{2+\varepsilon}(\Omega)` to lie in $`W^{1,2+\varepsilon}_0(\Omega)`. This holds on
+bounded sets under the density condition above, where uniqueness among all weak solutions is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.LowerRange")}`TauCeti.PDE.exists_existsUnique_forall_testFunction_setIntegral_matrixBilinearForm_eq_divergence`,
+in the TauCeti.PDE namespace.
 
-When `ε` also lies in the range of
-`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`, the gradient of `u` obeys that
-theorem's bound.
+When $`\varepsilon` also lies in the range of
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_conjExponent_le_divergence`, the gradient of $`u` obeys
+that theorem's bound.
 
-For `F ∈ L²(Ω)` the `H¹₀(Ω)` solution, included by `TauCeti.W1p0.ofExponentLEL`, is a weak solution
-in this sense, hence it is the solution. For `F` only in `Lᵖ(Ω)` there is in general no solution
-in `H¹₀(Ω)`. Uniqueness is a property of exponents near `2`: far below `2` it fails in general, by
-Serrin's pathological solutions. -/
+For $`F \in L^2(\Omega)` the $`H^1_0(\Omega)` solution, included by
+{name}`TauCeti.W1p0.ofExponentLEL`, is a weak solution in this sense, hence it is the solution. For
+$`F` only in $`L^p(\Omega)` there is in general no solution in $`H^1_0(\Omega)`. Uniqueness is a
+property of exponents near $`2`: far below $`2` it fails in general, by Serrin's pathological
+solutions. -/
 theorem exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →
       ε ≤ meyersGain (finrank ℝ (EuclideanSpace ℝ ι)) (A * (1 + K ^ 2) * (1 + θ⁻¹)) →
@@ -925,20 +981,25 @@ theorem exists_existsUnique_forall_setIntegral_matrixBilinearForm_eq_divergence 
   simp only [D, div_eq_mul_inv]
   ring
 
-/-- **Meyers' `W^{1,p}` solutions of the Dirichlet problem below `2`.** Let `K` bound the
-ellipticity ratio and let `θ > 0`. There is a constant `A`, depending only on the dimension and the
-normalization of `mu`, and for each `0 < ε ≤ meyersGain n (A (1 + K²) (1 + θ⁻¹))` a constant `C`,
-depending only on the dimension, `K`, `θ` and `ε`, with the following property for the exponent
-`p = (2+ε)/(1+ε)` and its conjugate `q = 2 + ε`. Let `Ω ⊆ ℝⁿ` be open of finite measure, and suppose
-that its complement has density at least `θ` at its points up to a scale `r₀ > 0`:
-`θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ ≤ K λ`, and let `F ∈ Lᵖ(Ω; ℝⁿ)`, which need not be square
-integrable. Then the Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, `u = 0` on `∂Ω` has a solution
-`u ∈ W^{1,p}_0(Ω)`, in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)`, with
+/-- *Meyers' $`W^{1,p}` solutions of the Dirichlet problem below $`2`.* Let $`K` bound the
+ellipticity ratio and let $`\theta > 0`. There is a constant $`A`, depending only on the dimension
+and the normalization of {lean}`mu`, and for each
+$`0 < \varepsilon \le \operatorname{meyersGain}(n, A(1 + K^2, 1 + \theta^{-1}))` a constant $`C`,
+depending only on the dimension, $`K`, $`\theta` and $`\varepsilon`, with the following property for
+the exponent $`p = (2+\varepsilon)/(1+\varepsilon)` and its conjugate $`q = 2 + \varepsilon`. Let
+$`\Omega \subseteq \mathbb{R}^n` be open of finite measure, and suppose that its complement has
+density at least $`\theta` at its points up to a scale $`r_0 > 0`:
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`. Let
+$`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda \le K \lambda`, and let $`F \in L^p(\Omega; \mathbb{R}^n)`, which need not
+be square integrable. Then the Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, $`u = 0` on $`\partial\Omega` has
+a solution $`u \in W^{1,p}_0(\Omega)`, in the sense that
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)`, with
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ (C (1 + (|Ω| / |B_{r₀}|)^(ε/2)))^(1/(2+ε)) ‖F‖_{Lᵖ(Ω)} / λ`,
+$`\|\nabla u\|_{L^p(\Omega)} \le \left(C \left(1 + (|\Omega| / |B_{r_0}|)^{\varepsilon/2}\right)\right)^{1/(2+\varepsilon)} \|F\|_{L^p(\Omega)} / \lambda`,
 
-where `B_{r₀}` is a ball of radius `r₀`. -/
+where $`B_{r_0}` is a ball of radius $`r_0`. -/
 theorem exists_forall_energyFormIntegral_eq_divergence_and_eLpNorm_gradient_conjExponent_le
     [Nonempty ι] :
     ∃ A : ℝ≥0, ∀ (K : ℝ) {θ : ℝ}, 0 < θ → ∀ ε : ℝ, 0 < ε →

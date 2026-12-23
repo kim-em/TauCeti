@@ -18,71 +18,75 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Measure.InterBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates up to a flat boundary for divergence-form equations
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}`, and let `u ∈ H¹(U)` vanish on
-`U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^{n+1}`, and
+let $`u \in H^1(U)` vanish on $`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`,
 
-so that `u` has zero boundary values on the flat part `U ∩ ∂H` of the boundary. This file proves
-the `C^{1,β}` estimate for `u` up to that flat part, for coefficients `a` and a field `G` that are
-`α`-Hölder and a scalar datum `f ∈ L^q`: if `S` is a subset of the closed half-space whose open
-`R`-thickening `S_R` lies in `U`, then the precise representative of `∇u` for the Lebesgue measure
-on `H`, the limit of its averages over the half-balls `B(x, r) ∩ H`, is `β`-Hölder on `S` for every
-`0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, with constant
+so that $`u` has zero boundary values on the flat part $`U \cap \partial H` of the boundary. This
+file proves the $`C^{1,\beta}` estimate for $`u` up to that flat part, for coefficients $`a` and a
+field $`G` that are $`\alpha`-Hölder and a scalar datum $`f \in L^q`: if $`S` is a subset of the
+closed half-space whose open $`R`-thickening $`S_R` lies in $`U`, then the precise representative of
+$`\nabla u` for the Lebesgue measure on $`H`, the limit of its averages over the half-balls
+$`B(x, r) \cap H`, is $`\beta`-Hölder on $`S` for every $`0 < \beta < 1` with $`\beta \le \alpha`
+and $`\beta \le 1 - (n + 1) / q`, with constant
 
-`C (K_G R^{α-β} + R^{1-(n+1)/q-β} ‖f‖_{L^q(S_R ∩ H)} + R^{-(n+1)/2-β} ‖∇u‖_{L²(U)})`
+$`C (K_G R^{\alpha-\beta} + R^{1-(n+1)/q-\beta} \|f\|_{L^q(S_R \cap H)} + R^{-(n+1)/2-\beta} \|\nabla u\|_{L^2(U)})`
 
-(`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`, and its
-case `f = 0`, `β = α`,
-`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm`,
-both in `TauCeti.PDE`). These
-are the boundary counterparts of the interior estimates of
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic`. Unlike the reflection argument of
-`TauCeti.Analysis.PDE.Regularity.Boundary.GradientHolder`, nothing is assumed about `a` or `G` at
-the hyperplane: neither symmetry under the reflection nor a vanishing tangential part. The
-gradient of `u` jumps across `∂H`, since `u` vanishes off `H`, which is why the estimate is stated
-for the averages over half-balls.
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp)}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`,
+and its case $`f = 0`, $`\beta = \alpha`,
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm)}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm`,
+both in the namespace TauCeti.PDE). These are the boundary counterparts of the interior estimates of
+{module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic`. Unlike the reflection
+argument of {module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.GradientHolder`, nothing is
+assumed about $`a` or $`G` at the hyperplane: neither symmetry under the reflection nor a vanishing
+tangential part. The gradient of $`u` jumps across $`\partial H`, since $`u` vanishes off $`H`,
+which is why the estimate is stated for the averages over half-balls.
 
 ## The argument
 
 The estimate combines the decay at boundary centres of
-`TauCeti.Analysis.PDE.Regularity.Boundary.VariableCoefficientDecay` with the interior decay of
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic`, by Campanato's method. Fix
-`x` in the closed half-space, let `d` be its distance to `∂H` and `z` the nearest point of `∂H`.
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.VariableCoefficientDecay` with the interior decay
+of {module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic`, by Campanato's method.
+Fix $`x` in the closed half-space, let $`d` be its distance to $`\partial H` and $`z` the nearest
+point of $`\partial H`.
 
-* **Radii `t ≳ d`.** The half-ball `B(x, t) ∩ H` lies in a half-ball `B(z, s) ∩ H` with
-  `s ≈ t`, centred on the hyperplane, where `∇u` is close in square mean to a normal vector
-  `p_s`, at the rate `s^{n+1+2β}`
-  (`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`
-  in `TauCeti.PDE`).
-* **Radii `t ≲ d`.** The ball `B(x, t)` lies in `H`, and the interior decay is applied on `B(x, d)`
-  to `u - ⟪p, ·⟫` rather than to `u`, where `p = p_{2d}`. This function solves the equation with
-  `G` replaced by `G - (a p)^♯`, which is Hölder with constant `K_G + ‖p‖ K_a`, and its gradient
-  `∇u - p` is small on `B(x, d)` in square mean, by the boundary decay at `z`. Without the
-  subtraction the interior estimate would start from `∫_{B(x, d)} ‖∇u‖² ≈ d^{n+1}`, which is too
-  large by a factor `d^{-2β}`.
+* *Radii $`t \gtrsim d`.* The half-ball $`B(x, t) \cap H` lies in a half-ball $`B(z, s) \cap H` with
+  $`s \approx t`, centred on the hyperplane, where $`\nabla u` is close in square mean to a normal
+  vector $`p_s`, at the rate $`s^{n+1+2\beta}`
+  ({name (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith)}`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`
+  in the namespace TauCeti.PDE).
+* *Radii $`t \lesssim d`.* The ball $`B(x, t)` lies in $`H`, and the interior decay is applied on
+  $`B(x, d)` to $`u - \langle p, \cdot \rangle` rather than to $`u`, where $`p = p_{2d}`. This
+  function solves the equation with $`G` replaced by $`G - (a p)^\sharp`, which is Hölder with
+  constant $`K_G + \|p\| K_a`, and its gradient $`\nabla u - p` is small on $`B(x, d)` in square
+  mean, by the boundary decay at $`z`. Without the subtraction the interior estimate would start
+  from $`\int_{B(x, d)} \|\nabla u\|^2 \approx d^{n+1}`, which is too large by a factor
+  $`d^{-2\beta}`.
 
-Together they bound the square mean oscillation of `∇u` on `B(x, t) ∩ H` by a multiple of
-`t^{n+1+2β}` at every point `x` of `S` and every radius `t` below a fixed fraction of `R`. The
-half-space has density at least `1 / 2` in every ball centred in its closure, so Campanato's
+Together they bound the square mean oscillation of $`\nabla u` on $`B(x, t) \cap H` by a multiple of
+$`t^{n+1+2\beta}` at every point $`x` of $`S` and every radius $`t` below a fixed fraction of $`R`.
+The half-space has density at least $`1 / 2` in every ball centred in its closure, so Campanato's
 theorem on a set with the measure density property
-(`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le` in
-`TauCeti.MeasureTheory`)
-gives the Hölder estimate.
+({name (full := TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le)}`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le`
+in the namespace TauCeti.MeasureTheory) gives the Hölder estimate.
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Sections 5.1 and 5.4 (Schauder estimates up to a
   flat boundary by Campanato's method).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the `C^{1,α}` estimate up to the boundary).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.33 (the $`C^{1,\alpha}` estimate up to the boundary).
 -/
 
 public section
@@ -98,9 +102,10 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The continuous linear map sending a bilinear form `A` to the vector `(A p)^♯` representing
-`η ↦ A η p`. Subtracting the linear function `⟪p, ·⟫` from a solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` replaces `G` by `G - (a p)^♯`. -/
+/-- The continuous linear map sending a bilinear form $`A` to the vector $`(A p)^\sharp`
+representing $`\eta \mapsto A \eta p`. Subtracting the linear function $`\langle p, \cdot \rangle`
+from a solution of $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` replaces $`G` by
+$`G - (a p)^\sharp`. -/
 private def conormalShiftL (p : EuclideanSpace ℝ (Fin (n + 1))) :
     (EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ) →L[ℝ]
       EuclideanSpace ℝ (Fin (n + 1)) :=
@@ -129,7 +134,7 @@ private theorem norm_conormalShiftL_apply_le (p : EuclideanSpace ℝ (Fin (n + 1
   calc _ ≤ ‖ContinuousLinearMap.flipₗᵢ ℝ _ _ ℝ A‖ * ‖p‖ := ContinuousLinearMap.le_opNorm _ _
     _ = ‖p‖ * ‖A‖ := by rw [LinearIsometryEquiv.norm_map, mul_comm]
 
-/-- Postcomposing with `conormalShiftL p` multiplies a Hölder constant by `‖p‖`. -/
+/-- Postcomposing with {lean}`conormalShiftL p` multiplies a Hölder constant by $`\|p\|`. -/
 private theorem holderOnWith_conormalShiftL {p : EuclideanSpace ℝ (Fin (n + 1))}
     {F : EuclideanSpace ℝ (Fin (n + 1)) →
       (EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] ℝ)}
@@ -140,8 +145,9 @@ private theorem holderOnWith_conormalShiftL {p : EuclideanSpace ℝ (Fin (n + 1)
     exact norm_conormalShiftL_apply_le p (A - B)
   exact hL.comp_holderOnWith hF
 
-/-- If `L ∈ H¹(B)` has constant gradient `p`, then the energy form of `L` against a test function
-`φ` is `∫_B ⟪(a p)^♯ - c, ∇φ⟫` for every constant `c`, where `(a p)^♯` represents `η ↦ ηᵀ a p`. -/
+/-- If $`L \in H^1(B)` has constant gradient {lean}`p`, then the energy form of {lean}`L` against a
+test function {lean}`φ` is $`\int_B \langle (a p)^\sharp - c, \nabla \varphi \rangle` for every
+constant {lean}`c`, where $`(a p)^\sharp` represents $`\eta \mapsto \eta^T a p`. -/
 private theorem energyFormH1_eq_inner_toLp_gradient_of_gradient_ae_eq
     {B : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {L : W1p volume B 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -159,11 +165,13 @@ private theorem energyFormH1_eq_inner_toLp_gradient_of_gradient_ae_eq
   rw [hx, jetField_apply, hL, energyIntegrand_apply, inner_conormalShiftL_apply]
   simp
 
-/-- **Subtracting a linear function from a solution.** Let `u ∈ H¹(U)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, let `B = ball x₀ ρ ⊆ U ∩ H`, let `a` be uniformly
-elliptic on `B`, let `a` and `G` be `α`-Hölder on `B`, and let `f ∈ L²(B)`. For every vector `p`,
-the function `w = u - ⟪p, ·⟫` on `B` has gradient `∇u - p` and solves the equation with `G`
-replaced by `G - (a p)^♯`, where `(a p)^♯` represents `η ↦ ηᵀ a p`. -/
+/-- *Subtracting a linear function from a solution.* Let $`u \in H^1(U)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`, let
+$`B = \operatorname{ball}(x_0, \rho) \subseteq U \cap H`, let {lean}`a` be uniformly elliptic on
+$`B`, let {lean}`a` and {lean}`G` be {lean}`α`-Hölder on $`B`, and let $`f \in L^2(B)`. For every
+vector {lean}`p`, the function $`w = u - \langle p, \cdot \rangle` on $`B` has gradient
+$`\nabla u - p` and solves the equation with {lean}`G` replaced by $`G - (a p)^\sharp`, where
+$`(a p)^\sharp` represents $`\eta \mapsto \eta^T a p`. -/
 private theorem exists_gradient_ae_eq_sub_and_forall_energyFormH1_eq
     {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -236,9 +244,9 @@ private theorem exists_gradient_ae_eq_sub_and_forall_energyFormH1_eq
     ← hfφ]
   ring
 
-/-- **The square mean oscillation on a smaller set.** If `B(x, t) ⊆ B(z, s) ⊆ U` and `g ∈ L²(U)`,
-then the square mean oscillation of `g` on `B(x, t) ∩ H` is at most `∫_{B(z, s) ∩ H} ‖g - P‖²`, for
-every vector `P`. -/
+/-- *The square mean oscillation on a smaller set.* If $`B(x, t) \subseteq B(z, s) \subseteq U` and
+$`g \in L^2(U)`, then the square mean oscillation of {lean}`g` on $`B(x, t) \cap H` is at most
+$`\int_{B(z, s) \cap H} \|g - P\|^2`, for every vector {lean}`P`. -/
 private theorem setIntegral_ball_inter_norm_sub_setAverage_sq_le
     {U H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U))
@@ -259,8 +267,8 @@ private theorem setIntegral_ball_inter_norm_sub_setAverage_sq_le
     measure_ball_inter_ne_top P) (ae_of_all _ fun _ => by positivity)
     (Filter.Eventually.of_forall hsub)
 
-/-- If `g ∈ L²(U)` and `B(x, R) ⊆ U`, then `∫_s ‖g‖² ≤ ∫_{B(x, R) ∩ H} ‖g‖²` for every
-`s ⊆ B(x, R) ∩ H`. -/
+/-- If $`g \in L^2(U)` and $`B(x, R) \subseteq U`, then
+$`\int_s \|g\|^2 \le \int_{B(x, R) \cap H} \|g\|^2` for every $`s \subseteq B(x, R) \cap H`. -/
 private theorem setIntegral_norm_sq_le_setIntegral_ball_inter
     {U H s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U))
@@ -271,14 +279,17 @@ private theorem setIntegral_norm_sq_le_setIntegral_ball_inter
       le_rfl)).integrableOn_norm_sub_sq_of_subset subset_rfl measure_ball_inter_ne_top 0)
     (ae_of_all _ fun _ => by positivity) (Filter.Eventually.of_forall hs)
 
-/-- **Decay at an interior centre, after subtracting a linear function.** Let `0 < γ < 1` with
-`γ ≤ α`. There are `θ ∈ (0, 1]` and `C ≥ 0`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`,
-such that the following holds. Let `u ∈ H¹(U)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`,
-let `B(x, d) ⊆ U ∩ H`, let `a` be uniformly elliptic on `B(x, d)`, let `a` and `G` be `α`-Hölder
-there with constants `K_a` and `K_G`, where `K_a d^α ≤ M`, and let `f ∈ L²(B(x, d))`. Let `p` be a
-vector. If `r^{2α} (K_G + ‖p‖ K_a)² r^{n+1} + 4 r² ∫_{B(x, r)} f² ≤ V (r / d)^{n+1+2γ}` for
-`0 < r ≤ d` and `∫_{B(x, d)} ‖∇u - p‖² ≤ V`, then
-`∫_{B(x, t)} ‖∇u - (∇u)_{B(x, t)}‖² ≤ C V (t / d)^{n+1+2γ}` for `0 < t ≤ θ d`. -/
+/-- *Decay at an interior centre, after subtracting a linear function.* Let $`0 < \gamma < 1` with
+$`\gamma \le \alpha`. There are $`\theta \in (0, 1]` and $`C \ge 0`, depending only on {lean}`n`,
+{lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`u \in H^1(U)` solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`U \cap H`, let $`B(x, d) \subseteq U \cap H`, let $`a` be uniformly elliptic on $`B(x, d)`, let
+$`a` and $`G` be {lean}`α`-Hölder there with constants $`K_a` and $`K_G`, where
+$`K_a d^{\alpha} \le M`, and let $`f \in L^2(B(x, d))`. Let $`p` be a vector. If
+$`r^{2\alpha} (K_G + \|p\| K_a)^2 r^{n+1} + 4 r^2 \int_{B(x, r)} f^2 \le V (r / d)^{n+1+2\gamma}`
+for $`0 < r \le d` and $`\int_{B(x, d)} \|\nabla u - p\|^2 \le V`, then
+$`\int_{B(x, t)} \|\nabla u - (\nabla u)_{B(x, t)}\|^2 \le C V (t / d)^{n+1+2\gamma}` for
+$`0 < t \le \theta d`. -/
 private theorem exists_setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_sub
     {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -334,10 +345,10 @@ private theorem exists_setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_su
   filter_upwards [hwg'] with y hy
   rw [hy, sub_add_eq_sub_sub_swap]
 
-/-- The data term after subtracting a linear function `⟪p, ·⟫`: if the data with constant `K_G`
-decay like `V (r / R)^e` and `‖p‖² R^{n+1} ≤ K₂ V`, then the data with the constant
-`K_G + ‖p‖ K_a` decay like `(2 + 2 K₂ M²) V (r / R)^e`, where `M ≥ K_a R^α` and
-`e ≤ n + 1 + 2α`. -/
+/-- The data term after subtracting a linear function $`\langle p, \cdot \rangle`: if the data with
+constant $`K_G` decay like $`V (r / R)^e` and $`\|p\|^2 R^{n+1} \le K_2 V`, then the data with the
+constant $`K_G + \|p\| K_a` decay like $`(2 + 2 K_2 M^2) V (r / R)^e`, where $`M \ge K_a R^{\alpha}`
+and $`e \le n + 1 + 2\alpha`. -/
 private theorem rpow_mul_add_sq_mul_add_le {r R α e Ka KG P I V K₂ M : ℝ} (hr : 0 < r)
     (hrR : r ≤ R) (hKa : 0 ≤ Ka) (he : e ≤ (n : ℝ) + 1 + 2 * α)
     (hD : r ^ (2 * α) * (KG ^ 2 * r ^ ((n : ℝ) + 1)) + 4 * r ^ 2 * I ≤ V * (r / R) ^ e)
@@ -378,11 +389,13 @@ private theorem rpow_mul_add_sq_mul_add_le {r R α e Ka KG P I V K₂ M : ℝ} (
         positivity
     _ = _ := by ring
 
-/-- **The half-ball average at a boundary centre.** Let `H = {y | c₀ < ⟪y, ν⟫}`, let `z` lie in its
-closure, let `d > 0`, and let `g ∈ L²(U)` with `B(z, 2d) ⊆ U`. If
-`∫_{B(z, 2d) ∩ H} ‖g‖² ≤ C_m V (4d / R)^{n+1}`, then the average `A` of `g` over `B(z, 2d) ∩ H`
-satisfies `‖A‖² R^{n+1} ≤ 2^{n+2} C_m V / ω`, where `ω` is the volume of the unit ball: the
-half-ball `B(z, 2d) ∩ H` has at least half the volume of `B(z, 2d)`. -/
+/-- *The half-ball average at a boundary centre.* Let
+$`H = \{y \mid c_0 < \langle y, \nu \rangle\}`, let {lean}`z` lie in its closure, let $`d > 0`, and
+let $`g \in L^2(U)` with $`B(z, 2d) \subseteq U`. If
+$`\int_{B(z, 2d) \cap H} \|g\|^2 \le C_m V (4d / R)^{n+1}`, then the average $`A` of {lean}`g` over
+$`B(z, 2d) \cap H` satisfies $`\|A\|^2 R^{n+1} \le 2^{n+2} C_m V / \omega`, where $`\omega` is the
+volume of the unit ball: the half-ball $`B(z, 2d) \cap H` has at least half the volume of
+$`B(z, 2d)`. -/
 private theorem norm_setAverage_ball_inter_sq_mul_rpow_le
     {U H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U)}
@@ -431,12 +444,15 @@ private theorem norm_setAverage_ball_inter_sq_mul_rpow_le
   rw [h2] at h1
   exact le_of_mul_le_mul_right h1 (by positivity)
 
-/-- **The normal vector at a boundary centre.** Let `H = {y | c₀ < ⟪y, ν⟫}`, let `z` lie on its
-boundary hyperplane, let `d > 0`, and let `g ∈ L²(U)` with `B(z, 2d) ⊆ U`. Let `p₀` be the multiple
-of `ν` closest to `g` in `L²(B(z, 2d) ∩ H)`. If `∫_{B(z, 2d) ∩ H} ‖g‖² ≤ C_m V (4d / R)^{n+1}` and
-`∫_{B(z, 2d) ∩ H} ‖g - p₀‖² ≤ C_b V (4d / R)^e`, then `‖p₀‖² R^{n+1} ≤ 2^{n+2} C_m V / ω`, where `ω`
-is the volume of the unit ball, and `∫_{B(x, d)} ‖g - p₀‖² ≤ C_b 4^e V (d / R)^e` for every ball
-`B(x, d) ⊆ B(z, 2d) ∩ H`. -/
+/-- *The normal vector at a boundary centre.* Let $`H = \{y \mid c_0 < \langle y, \nu \rangle\}`,
+let {lean}`z` lie on its boundary hyperplane, let $`d > 0`, and let $`g \in L^2(U)` with
+$`B(z, 2d) \subseteq U`. Let $`p_0` be the multiple of {lean}`ν` closest to {lean}`g` in
+$`L^2(B(z, 2d) \cap H)`. If $`\int_{B(z, 2d) \cap H} \|g\|^2 \le C_m V (4d / R)^{n+1}` and
+$`\int_{B(z, 2d) \cap H} \|g - p_0\|^2 \le C_b V (4d / R)^e`, then
+$`\|p_0\|^2 R^{n+1} \le 2^{n+2} C_m V / \omega`, where $`\omega` is the volume of the unit ball, and
+$`\int_{B(x, d)} \|g - p_0\|^2 \le C_b 4^e V (d / R)^e` for every ball
+$`B(x, d) \subseteq B(z, 2d) \cap H`.
+-/
 private theorem exists_norm_sq_mul_rpow_le_and_setIntegral_ball_norm_sub_sq_le
     {U H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U)}
@@ -473,12 +489,14 @@ private theorem exists_norm_sq_mul_rpow_le_and_setIntegral_ball_norm_sub_sq_le
           Real.mul_rpow (by positivity) (by positivity)]
         ring
 
-/-- **The square mean oscillation at radii beyond the distance to the boundary.** Let `z` lie at
-distance `d` from `x`, and let `g ∈ L²(U)` with `B(x, R) ⊆ U`. Suppose that at the centre `z`, for
-`0 < ρ ≤ θ' R / 2`, the square distance of `g` from the normal vector `p_ρ` closest to it on
-`B(z, ρ) ∩ H` is at most `C_b V (ρ / (R / 2))^e`. If `d < t / θ` and `t ≤ θ θ' R / 4`, with
-`θ, θ' ≤ 1`, then the square mean oscillation of `g` on `B(x, t) ∩ H` is at most
-`C_b (4 / θ)^e V (t / R)^e`: the half-ball `B(x, t) ∩ H` lies in `B(z, 2t / θ) ∩ H`. -/
+/-- *The square mean oscillation at radii beyond the distance to the boundary.* Let {lean}`z` lie at
+distance {lean}`d` from {lean}`x`, and let $`g \in L^2(U)` with $`B(x, R) \subseteq U`. Suppose that
+at the centre {lean}`z`, for $`0 < \rho \le \theta' R / 2`, the square distance of {lean}`g` from
+the normal vector $`p_{\rho}` closest to it on $`B(z, \rho) \cap H` is at most
+$`C_b V (\rho / (R / 2))^e`. If $`d < t / \theta` and $`t \le \theta \theta' R / 4`, with
+$`\theta, \theta' \le 1`, then the square mean oscillation of {lean}`g` on $`B(x, t) \cap H` is at
+most $`C_b (4 / \theta)^e V (t / R)^e`: the half-ball $`B(x, t) \cap H` lies in
+$`B(z, 2t / \theta) \cap H`. -/
 private theorem setIntegral_ball_inter_norm_sub_setAverage_sq_le_of_dist_lt
     {U H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U)}
@@ -508,12 +526,13 @@ private theorem setIntegral_ball_inter_norm_sub_setAverage_sq_le_of_dist_lt
           Real.mul_rpow (by positivity) (by positivity)]
         ring
 
-/-- **Decay at a nearby boundary centre.** Let `0 < γ < 1` with `γ ≤ α`. There are
-`θ ∈ (0, 1]`, `C_m ≥ 0` and `C_b ≥ 0`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that,
-in the setting of `exists_setIntegral_ball_inter_norm_gradient_sub_setAverage_sq_le` below, at every
-point `z` of the hyperplane `∂H` with `dist x z < R / 2` the gradient satisfies the Morrey and the
-Campanato decay estimates on the half-balls `B(z, ρ) ∩ H`, `0 < ρ ≤ θ R / 2`, relative to the
-radius `R / 2`. -/
+/-- *Decay at a nearby boundary centre.* Let $`0 < \gamma < 1` with $`\gamma \le \alpha`. There are
+$`\theta \in (0, 1]`, $`C_m \ge 0` and $`C_b \ge 0`, depending only on {lean}`n`, {lean}`α`,
+{lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that, in the setting of
+{forward}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_setAverage_sq_le` below, at
+every point $`z` of the hyperplane $`\partial H` with $`\operatorname{dist}(x, z) < R / 2` the
+gradient satisfies the Morrey and the Campanato decay estimates on the half-balls
+$`B(z, \rho) \cap H`, $`0 < \rho \le \theta R / 2`, relative to the radius $`R / 2`. -/
 private theorem exists_decay_ball_inter_of_dist_lt {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α)
     (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ Cm Cb : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ Cm ∧ 0 ≤ Cb ∧
@@ -573,14 +592,16 @@ private theorem exists_decay_ball_inter_of_dist_lt {α : ℝ≥0} {γ : ℝ} (h�
       (hzR.trans hBU) (half_pos hR) hM' hDz hΦz ρ hρ
       (hρθ.trans (by gcongr; exact min_le_right _ _))⟩
 
-/-- **The vector to subtract.** Let `H = {y | c₀ < ⟪y, ν⟫}`, let `z` lie on its boundary
-hyperplane at distance `d` from `x`, with `B(x, d) ⊆ H`, and let `g ∈ L²(U)` with `B(x, R) ⊆ U` and
-`∫_{B(x, R) ∩ H} ‖g‖² ≤ V`. Suppose that, when `d ≤ θ R / 4`, `g` satisfies at `z` the Morrey and
-the Campanato decay estimates with constants `C_m` and `C_b` on the half-balls `B(z, ρ) ∩ H`,
-`0 < ρ ≤ θ R / 2`, relative to the radius `R / 2`. Let `d₁ = min d (θ R / 4) > 0`. Then there is a
-vector `p` with `‖p‖² R^{n+1} ≤ 2^{n+2} C_m V / ω`, where `ω` is the volume of the unit ball, and
-`∫_{B(x, d₁)} ‖g - p‖² ≤ (C_b 4^e + (4 / θ)^e) V (d₁ / R)^e`: the normal vector closest to `g` on
-`B(z, 2d) ∩ H` if `d ≤ θ R / 4`, and `p = 0` otherwise. -/
+/-- *The vector to subtract.* Let $`H = \{y \mid c_0 < \langle y, \nu \rangle\}`, let {lean}`z` lie
+on its boundary hyperplane at distance {lean}`d` from {lean}`x`, with $`B(x, d) \subseteq H`, and
+let $`g \in L^2(U)` with $`B(x, R) \subseteq U` and $`\int_{B(x, R) \cap H} \|g\|^2 \le V`. Suppose
+that, when $`d \le \theta R / 4`, {lean}`g` satisfies at {lean}`z` the Morrey and the Campanato
+decay estimates with constants $`C_m` and $`C_b` on the half-balls $`B(z, \rho) \cap H`,
+$`0 < \rho \le \theta R / 2`, relative to the radius $`R / 2`. Let
+$`d_1 = \min(d, \theta(R) / 4) > 0`. Then there is a vector $`p` with
+$`\|p\|^2 R^{n+1} \le 2^{n+2} C_m V / \omega`, where $`\omega` is the volume of the unit ball, and
+$`\int_{B(x, d_1)} \|g - p\|^2 \le (C_b 4^e + (4 / \theta)^e) V (d_1 / R)^e`: the normal vector
+closest to {lean}`g` on $`B(z, 2d) \cap H` if $`d \le \theta R / 4`, and $`p = 0` otherwise. -/
 private theorem exists_norm_sq_mul_rpow_le_and_setIntegral_ball_min_norm_sub_sq_le
     {U H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : Lp (EuclideanSpace ℝ (Fin (n + 1))) 2 (volume.restrict U)}
@@ -628,11 +649,12 @@ private theorem exists_norm_sq_mul_rpow_le_and_setIntegral_ball_min_norm_sub_sq_
       _ = (4 / θ) ^ e * V * (θ * R / 4 / R) ^ e := by rw [mul_right_comm, h1, one_mul]
       _ ≤ _ := by gcongr; exact le_add_of_nonneg_left (by positivity)
 
-/-- **The data on a ball inside `H`, after subtracting a linear function.** Suppose that the data
-with the constant `K_G` decay like `V (r / R)^e` on the half-balls `B(x, r) ∩ H`, `0 < r ≤ R / 2`.
-If `B(x, d₁) ⊆ H` with `0 < d₁ ≤ R / 2`, `‖p‖² R^{n+1} ≤ K₂ V`, `K_a R^α ≤ M`,
-`e ≤ n + 1 + 2α` and `2 + 2 K₂ M² ≤ K`, then for `0 < r ≤ d₁` the data with the constant
-`K_G + ‖p‖ K_a` on `B(x, r)` are at most `K V (d₁ / R)^e (r / d₁)^e`. -/
+/-- *The data on a ball inside {lean}`H`, after subtracting a linear function.* Suppose that the
+data with the constant $`K_G` decay like $`V (r / R)^e` on the half-balls $`B(x, r) \cap H`,
+$`0 < r \le R / 2`. If $`B(x, d_1) \subseteq H` with $`0 < d_1 \le R / 2`,
+$`\|p\|^2 R^{n+1} \le K_2 V`, $`K_a R^{\alpha} \le M`, $`e \le n + 1 + 2\alpha` and
+$`2 + 2 K_2 M^2 \le K`, then for $`0 < r \le d_1` the data with the constant $`K_G + \|p\| K_a` on
+$`B(x, r)` are at most $`K V (d_1 / R)^e (r / d_1)^e`. -/
 private theorem rpow_mul_add_sq_mul_add_setIntegral_ball_le
     {H : Set (EuclideanSpace ℝ (Fin (n + 1)))} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {x p : EuclideanSpace ℝ (Fin (n + 1))} {α e d₁ R V K K₂ M Ka KG : ℝ} (hd₁ : 0 < d₁)
@@ -653,21 +675,25 @@ private theorem rpow_mul_add_sq_mul_add_setIntegral_ball_le
     show d₁ / R * (r / d₁) = r / R by field_simp]
   gcongr
 
-/-- **Decay of the gradient at a point of the closed half-space.** Let `0 < γ < 1` with `γ ≤ α`.
-There are `θ ∈ (0, 1]` and `C ≥ 0`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that
-the following holds. Let `H = {y | c₀ < ⟪y, ν⟫}` with `ν ≠ 0`, let `u ∈ H¹(U)` vanish on `U ∖ H`
-and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, and let `x` lie in the closure of `H`,
-with `B(x, R) ⊆ U`. Let `a` be uniformly elliptic on `B(x, R)`, let `a` and `G` be `α`-Hölder there
-with constants `K_a` and `K_G`, where `K_a R^α ≤ M`, and let `f ∈ L²(B(x, R) ∩ H)`. If the data
-decay like `r^{2α} K_G² r^{n+1} + 4 r² ∫_{B(y, r) ∩ H} f² ≤ V (r / R)^{n+1+2γ}` at every centre
-`y ∈ B(x, R / 2)` for `0 < r ≤ R / 2`, and `∫_{B(x, R) ∩ H} ‖∇u‖² ≤ V`, then for `0 < t ≤ θ R`
-the square mean oscillation of `∇u` on `B(x, t) ∩ H` is at most `C V (t / R)^{n+1+2γ}`.
+/-- *Decay of the gradient at a point of the closed half-space.* Let $`0 < \gamma < 1` with
+$`\gamma \le \alpha`. There are $`\theta \in (0, 1]` and $`C \ge 0`, depending only on {lean}`n`,
+{lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`H = \{y \mid c_0 < \langle y, \nu \rangle\}` with $`\nu \ne 0`, let $`u \in H^1(U)` vanish on
+$`U \setminus H` and solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`U \cap H`, and let $`x` lie in the closure of $`H`, with $`B(x, R) \subseteq U`. Let $`a` be
+uniformly elliptic on $`B(x, R)`, let $`a` and $`G` be {lean}`α`-Hölder there with constants $`K_a`
+and $`K_G`, where $`K_a R^{\alpha} \le M`, and let $`f \in L^2(B(x, R) \cap H)`. If the data decay
+like $`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B(y, r) \cap H} f^2 \le V (r / R)^{n+1+2\gamma}` at
+every centre $`y \in B(x, R / 2)` for $`0 < r \le R / 2`, and
+$`\int_{B(x, R) \cap H} \|\nabla u\|^2 \le V`, then for $`0 < t \le \theta R` the square mean
+oscillation of $`\nabla u` on $`B(x, t) \cap H` is at most $`C V (t / R)^{n+1+2\gamma}`.
 
-Let `d` be the distance from `x` to `∂H` and `z` the nearest point of `∂H`. At radii `t ≳ d` the
-half-ball `B(z, 2t / θ') ∩ H` contains `B(x, t) ∩ H`, and the decay at the boundary centre `z`
-applies. At radii `t ≲ d` the ball `B(x, t)` lies inside `H`, and the interior decay applies to
-`u - ⟪p, ·⟫` on `B(x, d)`, where `p` is the normal vector closest to `∇u` on `B(z, 2d) ∩ H`: by the
-boundary decay, `∇u - p` is small on `B(x, d)` in square mean, as the interior estimate needs. -/
+Let $`d` be the distance from $`x` to $`\partial H` and $`z` the nearest point of $`\partial H`. At
+radii $`t \gtrsim d` the half-ball $`B(z, 2t / \theta') \cap H` contains $`B(x, t) \cap H`, and the
+decay at the boundary centre $`z` applies. At radii $`t \lesssim d` the ball $`B(x, t)` lies inside
+$`H`, and the interior decay applies to $`u - \langle p, \cdot \rangle` on $`B(x, d)`, where $`p` is
+the normal vector closest to $`\nabla u` on $`B(z, 2d) \cap H`: by the boundary decay,
+$`\nabla u - p` is small on $`B(x, d)` in square mean, as the interior estimate needs. -/
 private theorem exists_setIntegral_ball_inter_norm_gradient_sub_setAverage_sq_le
     {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -780,9 +806,10 @@ private theorem exists_setIntegral_ball_inter_norm_gradient_sub_setAverage_sq_le
         gcongr
         exact le_add_of_nonneg_right (by positivity)
 
-/-- **The data on a small half-ball.** The half-space form of
-`TauCeti.PDE.rpow_mul_add_mul_setIntegral_sq_le`: if `f ∈ L^q(T ∩ H)` and `B(z, r) ⊆ T`, the data
-term on `B(z, r) ∩ H` decays with the exponent `n + 1 + 2β`. -/
+/-- *The data on a small half-ball.* The half-space form of
+{name}`TauCeti.PDE.rpow_mul_add_mul_setIntegral_sq_le`: if $`f \in L^q(T \cap H)` and
+$`B(z, r) \subseteq T`, the data term on $`B(z, r) \cap H` decays with the exponent
+$`n + 1 + 2\beta`. -/
 private theorem rpow_mul_add_mul_setIntegral_ball_inter_sq_le
     {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {T H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hH : MeasurableSet H) {q : ℝ≥0∞} (hq : 2 ≤ q) (hf : MemLp f q (volume.restrict (T ∩ H)))
@@ -810,12 +837,12 @@ private theorem rpow_mul_add_mul_setIntegral_ball_inter_sq_le
   have h := rpow_mul_add_mul_setIntegral_sq_le hq hf' hβα hβq hKG hGQ (hnorm ▸ hfQ) hr hrR hsub
   rwa [hint] at h
 
-/-- **Mean oscillation on a half-ball.** Let `H` have density at least `1 / 2` in
-`closedBall x t`, let `g ∈ L²(B(x, t) ∩ H)`, and let
-`∫_{B(x, t) ∩ H} ‖g - g_t‖² ≤ K R^{n+1} (R^β Q)² (t / R)^{n+1+2β}`, where `g_t` is the average of
-`g` over `B(x, t) ∩ H`, `K, Q ≥ 0` and `t, R > 0`. Then the mean oscillation of `g` on
-`closedBall x t` for the Lebesgue measure on `H` is at most `√(2 K / ω) Q t^β`, where `ω` is the
-volume of the unit ball. -/
+/-- *Mean oscillation on a half-ball.* Let {lean}`H` have density at least $`1 / 2` in
+{lean}`closedBall x t`, let $`g \in L^2(B(x, t) \cap H)`, and let
+$`\int_{B(x, t) \cap H} \|g - g_t\|^2 \le K R^{n+1} (R^{\beta} Q)^2 (t / R)^{n+1+2\beta}`, where
+$`g_t` is the average of {lean}`g` over $`B(x, t) \cap H`, $`K, Q \ge 0` and $`t, R > 0`. Then the
+mean oscillation of {lean}`g` on {lean}`closedBall x t` for the Lebesgue measure on {lean}`H` is at
+most $`\sqrt{2 K / \omega} Q t^{\beta}`, where $`\omega` is the volume of the unit ball. -/
 private theorem setAverage_closedBall_restrict_norm_sub_le_mul_rpow
     {H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -850,11 +877,12 @@ private theorem setAverage_closedBall_restrict_norm_sub_le_mul_rpow
         (R ^ β * R ^ (-β)) := by ring
     _ = _ := by rw [hRβ, mul_one]
 
-/-- **The average over a half-ball.** Let `H` have density at least `1 / 2` in
-`closedBall x (θ R)`, with `θ, R > 0`, and let `g ∈ L²(B(x, θ R) ∩ H)` with
-`∫_{B(x, θ R) ∩ H} ‖g‖² ≤ R^{n+1} Y²`. Then the average of `g` over `closedBall x (θ R)` for the
-Lebesgue measure on `H` has norm at most `√(2 / (ω θ^{n+1})) Y`, where `ω` is the volume of the
-unit ball. -/
+/-- *The average over a half-ball.* Let {lean}`H` have density at least $`1 / 2` in
+$`\operatorname{closedBall}(x, \theta(R))`, with $`\theta, R > 0`, and let
+$`g \in L^2(B(x, \theta R) \cap H)` with $`\int_{B(x, \theta R) \cap H} \|g\|^2 \le R^{n+1} Y^2`.
+Then the average of {lean}`g` over $`\operatorname{closedBall}(x, \theta(R))` for the Lebesgue
+measure on {lean}`H` has norm at most $`\sqrt{2 / (\omega \theta^{n+1})} Y`, where $`\omega` is the
+volume of the unit ball. -/
 private theorem norm_setAverage_closedBall_restrict_le
     {H : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -878,26 +906,29 @@ private theorem norm_setAverage_closedBall_restrict_le
   refine le_of_mul_le_mul_left ?_ (by positivity : (0 : ℝ) < R ^ (n + 1))
   linear_combination 2 * h
 
-/-- **Schauder estimate up to a flat boundary for divergence-form equations with a scalar datum.**
-Let `0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and `β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`.
-There is a constant `C`, depending only on `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`, such that the
-following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `u ∈ H¹(U)` vanish on `U ∖ H`
-and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, that is
-`∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩ + ∫ f φ` for every test function `φ` on `U ∩ H`: so `u` has zero boundary
-values on the flat part `U ∩ ∂H` of the boundary. Let `S` be a subset of the closed half-space
-whose open `R`-thickening `S_R` lies in `U`, let `a` be uniformly elliptic with constants `λ`, `Λ`
-on `S_R`, let `a` and `G` be `α`-Hölder on `S_R` with constants `K_a` and `K_G`, the oscillation of
-`a` measured in the operator norm of the attached bilinear forms, where `K_a R^α ≤ M`, and let
-`f ∈ L^q(S_R ∩ H)`. Then the precise representative of `∇u` with respect to the Lebesgue measure on
-`H` is `β`-Hölder on `S`, with constant
+/-- *Schauder estimate up to a flat boundary for divergence-form equations with a scalar datum.* Let
+$`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and
+$`\beta \le 1 - (n + 1) / q`, where $`(n + 1) / \infty = 0`. There is a constant $`C`, depending
+only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`, such that
+the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let
+$`u \in H^1(U)` vanish on $`U \setminus H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle + \int f \varphi`
+for every test function $`\varphi` on $`U \cap H`: so $`u` has zero boundary values on the flat part
+$`U \cap \partial H` of the boundary. Let $`S` be a subset of the closed half-space whose open
+$`R`-thickening $`S_R` lies in $`U`, let $`a` be uniformly elliptic with constants $`\lambda`,
+$`\Lambda` on $`S_R`, let $`a` and $`G` be {lean}`α`-Hölder on $`S_R` with constants $`K_a` and
+$`K_G`, the oscillation of $`a` measured in the operator norm of the attached bilinear forms, where
+$`K_a R^{\alpha} \le M`, and let $`f \in L^q(S_R \cap H)`. Then the precise representative of
+$`\nabla u` with respect to the Lebesgue measure on $`H` is {lean}`β`-Hölder on $`S`, with constant
 
-`C (K_G R^{α-β} + R^{1-(n+1)/q-β} ‖f‖_{L^q(S_R ∩ H)} + R^{-(n+1)/2-β} ‖∇u‖_{L²(U)})`.
+$`C (K_G R^{\alpha-\beta} + R^{1-(n+1)/q-\beta} \|f\|_{L^q(S_R \cap H)} + R^{-(n+1)/2-\beta} \|\nabla u\|_{L^2(U)})`.
 
-The set `S` may meet the hyperplane `∂H`, so this is the `C^{1,β}` estimate up to the flat part of
-the boundary. The precise representative is the limit of the averages of `∇u` over the half-balls
-`B(x, r) ∩ H`; by the Lebesgue differentiation theorem it agrees with `∇u` almost everywhere on
-`U ∩ H`, where `∇u` is locally integrable. No symmetry of
-`a` and no condition on `a` or `G` at the hyperplane is needed. -/
+The set $`S` may meet the hyperplane $`\partial H`, so this is the $`C^{1,\beta}` estimate up to the
+flat part of the boundary. The precise representative is the limit of the averages of $`\nabla u`
+over the half-balls $`B(x, r) \cap H`; by the Lebesgue differentiation theorem it agrees with
+$`\nabla u` almost everywhere on $`U \cap H`, where $`\nabla u` is locally integrable. No symmetry
+of $`a` and no condition on $`a` or $`G` at the hyperplane is needed. -/
 theorem
     exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
@@ -1015,19 +1046,21 @@ theorem
     field_simp [(Real.rpow_pos_of_pos hR (β : ℝ)).ne']
   rwa [hconst, ← mul_assoc] at hH'
 
-/-- **Schauder estimate up to a flat boundary for divergence-form equations.** Let `0 < α < 1`.
-There is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `M`, such that the following
-holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `u ∈ H¹(U)` vanish on `U ∖ H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `U ∩ H`. Let `S` be a subset of the closed half-space whose open
-`R`-thickening `S_R` lies in `U`, let `a` be uniformly elliptic with constants `λ`, `Λ` on `S_R`,
-and let `a` and `G` be `α`-Hölder on `S_R` with constants `K_a` and `K_G`, where `K_a R^α ≤ M`.
-Then the precise representative of `∇u` with respect to the Lebesgue measure on `H` is `α`-Hölder
-on `S`, with constant `C (K_G + R^{-(n+1)/2-α} ‖∇u‖_{L²(U)})`.
+/-- *Schauder estimate up to a flat boundary for divergence-form equations.* Let $`0 < \alpha < 1`.
+There is a constant $`C`, depending only on {lean}`n`, {lean}`α`, $`\lambda`, $`\Lambda` and
+{lean}`M`, such that the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, and let $`u \in H^1(U)` vanish on $`U \setminus H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly on $`U \cap H`. Let $`S` be a
+subset of the closed half-space whose open $`R`-thickening $`S_R` lies in $`U`, let $`a` be
+uniformly elliptic with constants $`\lambda`, $`\Lambda` on $`S_R`, and let $`a` and $`G` be
+{lean}`α`-Hölder on $`S_R` with constants $`K_a` and $`K_G`, where $`K_a R^{\alpha} \le M`. Then the
+precise representative of $`\nabla u` with respect to the Lebesgue measure on $`H` is
+{lean}`α`-Hölder on $`S`, with constant $`C (K_G + R^{-(n+1)/2-\alpha} \|\nabla u\|_{L^2(U)})`.
 
-This is the case `f = 0`, `q = ∞`, `β = α` of
-`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`; it is the
-boundary counterpart of the interior estimate
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`. -/
+This is the case $`f = 0`, $`q = \infty`, $`\beta = \alpha` of
+{name}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`; it is
+the boundary counterpart of the interior estimate
+{name}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`. -/
 theorem
     exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_matrixBilinearForm
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {lam Lam M : ℝ} :

@@ -21,19 +21,25 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Analysis.PDE.DirichletProblem.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Dirichlet harmonic height at a flat boundary
 
-On the Euclidean half-disc `TauCeti.euclideanHalfDisc R`, whose inward normal is the second
-coordinate, `exists_weak_harmonicHeight` solves the affine Dirichlet problem with boundary values
-of the normal coordinate, for a measurable uniformly elliptic coefficient field.
+On the Euclidean half-disc {forward_lean}`TauCeti.euclideanHalfDisc R`, whose inward normal is the
+second coordinate,
+{forward (full := TauCeti.PDE.exists_weak_harmonicHeight)}`exists_weak_harmonicHeight` solves the
+affine Dirichlet problem with boundary values of the normal coordinate, for a measurable uniformly
+elliptic coefficient field.
 
-For coefficients smooth on an open neighbourhood of the closed disc, `exists_smooth_harmonicHeight`
-gives a smaller half-disc and a height `V` smooth across the flat side. It solves
-`div(a ∇V) = 0` (`TauCeti.PDE.divMatrixGradient`) in the open half, vanishes on the flat
-segment, and has strictly positive inward normal derivative at the centre. These properties allow
-the height to normalize flat-boundary isothermal coordinates.
+For coefficients smooth on an open neighbourhood of the closed disc,
+{forward (full := TauCeti.PDE.exists_smooth_harmonicHeight)}`exists_smooth_harmonicHeight` gives a
+smaller half-disc and a height $`V` smooth across the flat side. It solves
+$`\operatorname{div}(a \nabla V) = 0` ({name}`TauCeti.PDE.divMatrixGradient`) in the open half,
+vanishes on the flat segment, and has strictly positive inward normal derivative at the centre.
+These properties allow the height to normalize flat-boundary isothermal coordinates.
 
 The proof bootstraps the weak solution to a solution smooth up to the flat side, extends it across
 the flat side, and compares it with an exponential lower barrier of the boundary data.
@@ -84,7 +90,7 @@ private theorem harmonicHeight_coercive {lam Lam : ℝ}
     (by simp) (by simp) (by simp) (euclideanHalfDisc_subset_ball R)
     (by simpa using hEll.pos) hcoeff
 
-/-! ### The normal coordinate -/
+/-! ## The normal coordinate -/
 
 private def heightNormal : E₂ := EuclideanSpace.single 1 1
 
@@ -111,11 +117,12 @@ private theorem gradient_normalCoord : ∇ (fun x : E₂ ↦ x 1) = fun _ ↦ he
 private theorem contDiff_normalCoord : ContDiff ℝ ∞ (fun x : E₂ ↦ x 1) :=
   (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
 
-/-- **The weak harmonic height.** For an almost-everywhere strongly measurable uniformly
-elliptic coefficient field `a` on the Euclidean half-disc `Ω`, there are `v, g ∈ W^{1,2}(Ω)` such
-that `g` represents the normal coordinate `x ↦ x 1` (its value is `x 1` and its gradient is `e₁`
-almost everywhere), `v - g ∈ W^{1,2}_0(Ω)`, and `energyFormH1 a 0 0 v w = 0` for every
-`w ∈ W^{1,2}_0(Ω)`. That is, `v` weakly solves `div(a ∇v) = 0` with boundary values `x 1`. -/
+/-- *The weak harmonic height.* For an almost-everywhere strongly measurable uniformly elliptic
+coefficient field {lean}`a` on the Euclidean half-disc $`\Omega`, there are
+$`v, g \in W^{1,2}(\Omega)` such that $`g` represents the normal coordinate $`x \mapsto x 1` (its
+value is $`x(1)` and its gradient is $`e_1` almost everywhere), $`v - g \in W^{1,2}_0(\Omega)`, and
+$`\operatorname{energyFormH1}(a, 0, 0, v, w) = 0` for every $`w \in W^{1,2}_0(\Omega)`. That is,
+$`v` weakly solves $`\operatorname{div}(a \nabla v) = 0` with boundary values $`x(1)`. -/
 theorem exists_weak_harmonicHeight {lam Lam : ℝ}
     (ha : AEStronglyMeasurable a (volume.restrict (euclideanHalfDisc R)))
     (hEll : UniformlyEllipticOn (euclideanHalfDisc R : Set E₂) a lam Lam) :
@@ -283,7 +290,8 @@ private theorem heightBarrierSlope_pos {R k : ℝ} (hR : 0 < R) (hk : 0 < k) (x 
   have hden := sub_pos.2 (Real.one_lt_exp_iff.2 (mul_pos hk hR))
   exact mul_pos (mul_pos (div_pos hR hden) hk) (Real.exp_pos _)
 
-/-- The derivative of `x ↦ exp (k * x 1)`, shared by the barrier and its slope. -/
+/-- The derivative of {lean}`fun x : E₂ ↦ Real.exp (k * x 1)`, shared by the barrier and its slope.
+-/
 private theorem hasFDerivAt_exp_mul_coord (k : ℝ) (x : E₂) :
     HasFDerivAt (fun y : E₂ ↦ Real.exp (k * y 1))
       ((k * Real.exp (k * x 1)) • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)) x := by
@@ -321,7 +329,7 @@ private theorem differentiable_heightBarrierSlope (R k : ℝ) :
   change Differentiable ℝ (fun z ↦ _ * Real.exp (k * EuclideanSpace.proj 1 z))
   fun_prop
 
-/-- By the product rule `divMatrixGradient_eq_sum_fderiv_fderiv_apply_add_sum_fderiv_mul`, the
+/-- By the product rule {name}`divMatrixGradient_eq_sum_fderiv_fderiv_apply_add_sum_fderiv_mul`, the
 divergence of the barrier is its slope times the divergence of the normal coordinate plus the
 rate times the normal coefficient. -/
 private theorem divMatrixGradient_heightBarrier {R k : ℝ} {x : E₂}
@@ -475,10 +483,11 @@ private theorem heightBarrier_slope_le_of_le {R k ρ : ℝ} (hρ : 0 < ρ) {V : 
   simp only [zero_add, h₀, hV0, sub_zero, smul_eq_mul]
   exact mul_le_mul_of_nonneg_left (hle _ hx) (inv_nonneg.2 ht.1.le)
 
-/-- A uniformly elliptic coefficient field, smooth on an open neighbourhood `U` of the closed disc
-of radius `R`, admits a local harmonic height at the flat boundary of the half-disc. The height
-`V` is smooth on a smaller ball, solves `div(a ∇V) = 0` in the smaller half-disc, vanishes on the
-flat side, and has strictly positive inward normal derivative at the centre. -/
+/-- A uniformly elliptic coefficient field, smooth on an open neighbourhood {lean}`U` of the closed
+disc of radius {lean}`R`, admits a local harmonic height at the flat boundary of the half-disc. The
+height $`V` is smooth on a smaller ball, solves $`\operatorname{div}(a \nabla V) = 0` in the smaller
+half-disc, vanishes on the flat side, and has strictly positive inward normal derivative at the
+centre. -/
 theorem exists_smooth_harmonicHeight {lam Lam : ℝ} (hR : 0 < R) (hU : IsOpen U)
     (hRU : closedBall 0 R ⊆ U) (ha : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ a x i j) U)
     (hEll : UniformlyEllipticOn (euclideanHalfDisc R : Set E₂) a lam Lam) :

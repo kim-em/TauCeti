@@ -9,73 +9,78 @@ public import TauCeti.Analysis.PDE.EnergyForm.Restriction
 public import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.DeGiorgiClass
 import TauCeti.Analysis.PDE.Caccioppoli.Truncation
 import TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Iteration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local boundedness of weak subsolutions (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) \le 0` in $`\Omega`,
 
-meaning `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. This file proves De Giorgi's local
-boundedness theorem: on every ball `B(x₀, R) ⊆ Ω` and above every level `k`,
+meaning $`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. This file proves De Giorgi's
+local boundedness theorem: on every ball $`B(x_0, R) \subseteq \Omega` and above every level $`k`,
 
-`u ≤ k + D R^{-n/2} ‖(u - k)⁺‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`,
+$`u \le k + D R^{-n/2} \|(u - k)^+\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`,
 
-with `D` depending on `λ`, `Λ`, the dimension `n ≥ 1` and the normalization of the additive
-Haar measure used for the `L²` norm. No regularity of the coefficients beyond measurability
-is used. This is the first half of the De Giorgi–Nash–Moser theorem; Hölder continuity is the
-second.
+with $`D` depending on $`\lambda`, $`\Lambda`, the dimension $`n \ge 1` and the normalization of the
+additive Haar measure used for the $`L^2` norm. No regularity of the coefficients beyond
+measurability is used. This is the first half of the De Giorgi–Nash–Moser theorem; Hölder continuity
+is the second.
 
 The `_of_local_subsolution` and `_of_local_solution` forms allow an ambient Sobolev function
 while requiring the coefficient hypotheses and the weak equation only on the selected ball,
 with no assumptions on the coefficients or equation outside that ball.
 
-Weak subsolutions belong to De Giorgi's class `TauCeti.PDE.CaccioppoliAbove` at every level with
-`A = (2Λ/λ)²` and `B = 0` (`TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove`). The abstract
-De Giorgi classes and dyadic iteration live in
-`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.DeGiorgiClass` and
-`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Iteration`; the generalization to equations
-with lower-order terms is in `TauCeti.Analysis.PDE.Regularity.LocalBoundedness.LowerOrder`.
+Weak subsolutions belong to De Giorgi's class {name}`TauCeti.PDE.CaccioppoliAbove` at every level
+with $`A = (2\Lambda/\lambda)^2` and $`B = 0`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove`). The abstract De Giorgi classes and
+dyadic iteration live in {module}`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.DeGiorgiClass`
+and {module}`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.Iteration`; the generalization to
+equations with lower-order terms is in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.LocalBoundedness.LowerOrder`.
 
-The `L²` norm on the right can be replaced by any `Lᵖ` norm with `0 < p ≤ 2`, at the cost of
-the scaling exponent `-n/2` becoming `-n/p`:
+The $`L^2` norm on the right can be replaced by any $`L^p` norm with $`0 < p \le 2`, at the cost of
+the scaling exponent $`-n/2` becoming $`-n/p`:
 
-`u ≤ k + D R^{-n/p} ‖(u - k)⁺‖_{Lᵖ(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + D R^{-n/p} \|(u - k)^+\|_{L^p(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
-Small `p` is what Moser's proof of the Harnack inequality needs, where the supremum bound for
+Small $`p` is what Moser's proof of the Harnack inequality needs, where the supremum bound for
 subsolutions is matched with an infimum bound for supersolutions through a small positive power.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`: the energy recursion for
-  weak subsolutions.
-* `TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove`: weak subsolutions belong to De Giorgi's
-  class above every level.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`: the energy recursion
+  for weak subsolutions.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.caccioppoliAbove`: weak subsolutions belong to De
+  Giorgi's class above every level.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`:
   local boundedness of weak subsolutions on a ball, under a Sobolev inequality with exponent
-  `q > 2` and constant `S` on that ball, with a constant homogeneous in `S`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`: the scale-invariant bound
-  `u ≤ k + D R^{-n/2} ‖(u - k)⁺‖_{L²(B(x₀, R))}` in every dimension `n ≥ 1`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`: the two-sided bound
-  `|u| ≤ D R^{-n/2} ‖u‖_{L²(B(x₀, R))}` for weak solutions.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le`: local
-  boundedness of weak subsolutions with the `Lᵖ` norm of `(u - k)⁺`, `0 < p ≤ 2`, on the right,
-  under a Sobolev inequality on every ball inside `Ω`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow`: the bound
-  `u ≤ k + D R^{-n/p} ‖(u - k)⁺‖_{Lᵖ(B(x₀, R))}` in every dimension `n ≥ 1`.
-* `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution`: local
-  boundedness in `Lᵖ` with coefficient and subsolution hypotheses only on `B(x₀, R)`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution`: the
-  two-sided local bound in `L²` with coefficient and solution hypotheses only on `B(x₀, R)`.
+  $`q > 2` and constant $`S` on that ball, with a constant homogeneous in $`S`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`: the scale-invariant
+  bound $`u \le k + D R^{-n/2} \|(u - k)^+\|_{L^2(B(x_0, R))}` in every dimension $`n \ge 1`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`: the two-sided bound
+  $`|u| \le D R^{-n/2} \|u\|_{L^2(B(x_0, R))}` for weak solutions.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le`:
+  local boundedness of weak subsolutions with the $`L^p` norm of $`(u - k)^+`, $`0 < p \le 2`, on
+  the right, under a Sobolev inequality on every ball inside $`\Omega`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow`: the bound
+  $`u \le k + D R^{-n/p} \|(u - k)^+\|_{L^p(B(x_0, R))}` in every dimension $`n \ge 1`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution`:
+  local boundedness in $`L^p` with coefficient and subsolution hypotheses only on $`B(x_0, R)`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution`: the
+  two-sided local bound in $`L^2` with coefficient and solution hypotheses only on $`B(x_0, R)`.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 8.
 -/
 
@@ -92,23 +97,25 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
 
-/-! ### Local boundedness of weak subsolutions and solutions in `L²` -/
+/-! ### Local boundedness of weak subsolutions and solutions in $`L^2` -/
 
 section L2
 
 variable {Omega : Opens (EuclideanSpace ℝ ι)} [DecidableEq ι]
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- **De Giorgi's energy recursion for weak subsolutions.** Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ`, and suppose that `W^{1,2}_0(Ω)` satisfies a Sobolev
-inequality `‖v‖_q ≤ S ‖∇v‖₂` for some exponent `q ≥ 2`. Let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Take levels
-`k < l` with `(u - k)⁺ ∈ L²(Ω)`, and a smooth `ψ` compactly supported in `Ω` with
-`‖∇ψ‖ ≤ G`. Then, writing `I = ∫_{Ω ∩ supp ψ} ((u - k)⁺)²`,
+/-- *De Giorgi's energy recursion for weak subsolutions.* Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and suppose that
+$`W^{1,2}_0(\Omega)` satisfies a Sobolev inequality $`\|v\|_q \le S \|\nabla v\|_2` for some
+exponent $`q \ge 2`. Let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`, that is $`a(u, v) \le 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Take levels $`k < l` with $`(u - k)^+ \in L^2(\Omega)`, and a smooth
+{lean}`ψ` compactly supported in $`\Omega` with $`\|\nabla\psi\| \le G`. Then, writing
+$`I = \int_{\Omega \cap \operatorname{supp} \psi} ((u - k)^+)^2`,
 
-`∫_Ω ψ² ((u - l)⁺)² ≤ 2 (1 + (2Λ/λ)²) S² G² · I · (I / (l - k)²)^{1 - 2/q}`.
+$`\int_\Omega \psi^2 ((u - l)^+)^2 \le 2 (1 + (2\Lambda/\lambda)^2) S^2 G^2 \cdot I \cdot (I / (l - k)^2)^{1 - 2/q}`.
 
-This is `TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli` with the Caccioppoli
+This is {name}`TauCeti.PDE.setIntegral_sq_mul_max_sub_sq_le_of_caccioppoli` with the Caccioppoli
 inequality for truncations of subsolutions. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -136,8 +143,8 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le
     (sq_nonneg (2 * Lam / lam)) (B := 0) ?_).trans_eq (by ring)
   simpa only [zero_mul, add_zero] using hcacc
 
-/-- Weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` belong to De Giorgi's class above every level, with
-`A = (2Λ/λ)²` and `B = 0`. -/
+/-- Weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) \le 0` belong to De Giorgi's class above
+every level, with $`A = (2\Lambda/\lambda)^2` and $`B = 0`. -/
 theorem UniformlyEllipticOn.caccioppoliAbove
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -149,24 +156,25 @@ theorem UniformlyEllipticOn.caccioppoliAbove
   rw [zero_mul, add_zero]
   exact h.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_nonpos ha hu hl hψ hcpt hts
 
-/-- **Local boundedness of weak subsolutions under a Sobolev inequality (De Giorgi).** Fix
-ellipticity constants `λ, Λ` and an exponent `q > 2`, and let `α = 1 - 2/q`. There is `D > 0`,
-depending only on these (and the dimension), such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`.
-If `B(x₀, R) ⊆ Ω` and `‖v‖_q ≤ S ‖∇v‖₂` for every `v ∈ W^{1,2}_0(B(x₀, R))`, then for every
-level `k`,
+/-- *Local boundedness of weak subsolutions under a Sobolev inequality (De Giorgi).* Fix ellipticity
+constants $`\lambda, \Lambda` and an exponent $`q > 2`, and let $`\alpha = 1 - 2/q`. There is
+$`D > 0`, depending only on these (and the dimension), such that the following holds. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`, that is
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`. If $`B(x_0, R) \subseteq \Omega` and
+$`\|v\|_q \le S \|\nabla v\|_2` for every $`v \in W^{1,2}_0(B(x_0, R))`, then for every level $`k`,
 
-`u ≤ k + D S^{1/α} R^{-1/α} (∫_{B(x₀, R)} ((u - k)⁺)²)^{1/2}` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + D S^{1/\alpha} R^{-1/\alpha} (\int_{B(x_0, R)} ((u - k)^+)^2)^{1/2}` almost everywhere
+on $`B(x_0, R/2)`.
 
-The Sobolev inequality is only needed on the ball itself, so `S` may depend on the ball, and `D`
-does not depend on `S`. This is what makes the bound scale-invariant: on `B(x₀, R)` the Sobolev
-inequality for sets of finite measure holds with `S` a multiple of `R ^ (1 - n (1/2 - 1/q))`,
-and `S^{1/α} R^{-1/α}` is then a multiple of `R^{-n/2}`; in every dimension that bound is
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`.
+The Sobolev inequality is only needed on the ball itself, so $`S` may depend on the ball, and $`D`
+does not depend on $`S`. This is what makes the bound scale-invariant: on $`B(x_0, R)` the Sobolev
+inequality for sets of finite measure holds with $`S` a multiple of $`R^{1 - n (1/2 - 1/q)}`, and
+$`S^{1/\alpha} R^{-1/\alpha}` is then a multiple of $`R^{-n/2}`; in every dimension that bound is
+{forward}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`.
 
-No regularity of the coefficients beyond measurability, and no boundary condition on `u`, is
-assumed. Restricting `u` to the ball, which has finite measure, makes `(u - k)⁺` square
+No regularity of the coefficients beyond measurability, and no boundary condition on $`u`, is
+assumed. Restricting $`u` to the ball, which has finite measure, makes $`(u - k)^+` square
 integrable. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le
     {q : ℝ≥0∞} (hq : 2 < q) :
@@ -204,17 +212,19 @@ theorem exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_
   rw [mul_zero, add_zero, zero_mul, add_zero] at hx
   rwa [← hwx, ← hint]
 
-/-- **Local boundedness of weak subsolutions (De Giorgi).** In every dimension `n ≥ 1` there is
-`D > 0`, depending on `λ`, `Λ`, the dimension and the normalization of the additive Haar measure
-`mu`, such that for every measurable, uniformly elliptic `a` on `Ω` with constants `λ, Λ`, every
-weak subsolution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, every level `k` and every ball
-`B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions (De Giorgi).* In every dimension $`n \ge 1` there is
+$`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the normalization of the additive
+Haar measure {lean}`mu`, such that for every measurable, uniformly elliptic $`a` on $`\Omega` with
+constants $`\lambda, \Lambda`, every weak subsolution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`, every level $`k` and every ball
+$`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^{-n/2} (∫_{B(x₀, R)} ((u - k)⁺)²)^{1/2}` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + D R^{-n/2} (\int_{B(x_0, R)} ((u - k)^+)^2)^{1/2}` almost everywhere on $`B(x_0, R/2)`.
 
-This is `TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli`
-with the Caccioppoli inequality for truncations of subsolutions, which holds at every level with
-`A = (2Λ/λ)²` and `B = 0`. -/
+This is
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_pow_mul_rpow_mul_sqrt_setIntegral_of_caccioppoli` with
+the Caccioppoli inequality for truncations of subsolutions, which holds at every level with
+$`A = (2\Lambda/\lambda)^2` and $`B = 0`. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2} {k : ℝ}
@@ -239,16 +249,18 @@ theorem exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral [Nonempty ι] :
       (energyFormH1_restrictL_nonpos hU hu) k)
   rwa [zero_mul, add_zero] at hbound
 
-/-- **Local boundedness of weak solutions (De Giorgi).** In every dimension `n ≥ 1` there is
-`D > 0`, depending on `λ`, `Λ`, the dimension and the normalization of the additive Haar measure
-`mu`, such that for every measurable, uniformly elliptic `a` on `Ω` with constants `λ, Λ`, every
-weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`,
-and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak solutions (De Giorgi).* In every dimension $`n \ge 1` there is
+$`D > 0`, depending on $`\lambda`, $`\Lambda`, the dimension and the normalization of the additive
+Haar measure {lean}`mu`, such that for every measurable, uniformly elliptic $`a` on $`\Omega` with
+constants $`\lambda, \Lambda`, every weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = 0`, that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`,
+and every ball $`B(x_0, R) \subseteq \Omega`,
 
-`|u| ≤ D R^{-n/2} ‖u‖_{L²(B(x₀, R))}` almost everywhere on `B(x₀, R/2)`.
+$`|u| \le D R^{-n/2} \|u\|_{L^2(B(x_0, R))}` almost everywhere on $`B(x_0, R/2)`.
 
-This is the two-sided form of `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`,
-obtained by applying it at the level `0` to the weak subsolutions `u` and `-u`. -/
+This is the two-sided form of
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`, obtained by applying it at
+the level $`0` to the weak subsolutions $`u` and $`-u`. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral [Nonempty ι] :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -274,24 +286,27 @@ theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral [Nonempty ι] :
 
 end L2
 
-/-! ### Local boundedness in terms of `Lᵖ` norms -/
+/-! ### Local boundedness in terms of $`L^p` norms -/
 
 section SubsolutionLp
 
 variable [DecidableEq ι] {lam Lam : ℝ}
 
-/-- **Local boundedness of weak subsolutions in `Lᵖ` under a Sobolev inequality (De Giorgi).**
-Fix ellipticity constants `λ, Λ`, an exponent `q > 2`, a constant `S` and `0 < p ≤ 2`. There is
-`D > 0`, depending only on these (and the dimension), such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, suppose that `‖v‖_q ≤ S ‖∇v‖₂`
-for every `v ∈ W^{1,2}_0(B)` and every ball `B ⊆ Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution
-of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`. Then for every level `k` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions in $`L^p` under a Sobolev inequality (De Giorgi).* Fix
+ellipticity constants $`\lambda, \Lambda`, an exponent $`q > 2`, a constant {lean}`S` and
+$`0 < p \le 2`. There is $`D > 0`, depending only on these (and the dimension), such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, suppose that $`\|v\|_q \le S \|\nabla v\|_2` for every $`v \in W^{1,2}_0(B)`
+and every ball $`B \subseteq \Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`. Then for every level $`k` and every ball
+$`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^{-2/(α p)} (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`,
+$`u \le k + D R^{-2/(\alpha p)} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on
+$`B(x_0, R/2)`,
 
-where `α = 1 - 2/q`. It follows from
-`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`
-on every ball inside `Ω`, which is why the Sobolev inequality is assumed on all of them. -/
+where $`\alpha = 1 - 2/q`. It follows from
+{name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`
+on every ball inside $`\Omega`, which is why the Sobolev inequality is assumed on all of them. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_le {q : ℝ≥0∞}
     (hq : 2 < q) (S : ℝ≥0) {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -321,16 +336,17 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_forall_eLpNorm_l
     hbound h ha hu (hsub.trans hball) (hS y s (hsub.trans hball))
   rwa [mul_neg, neg_div] at this
 
-/-- **Local boundedness of weak subsolutions in `Lᵖ` (De Giorgi).** Let `0 < p ≤ 2`. In every
-dimension `n ≥ 1` there is `D > 0`, depending on `λ`, `Λ`, `p`, the dimension and the
-normalization of the additive Haar measure `mu`, such that for every measurable, uniformly
-elliptic `a` on `Ω` with constants `λ, Λ`, every weak subsolution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, every level `k` and every ball `B(x₀, R) ⊆ Ω`,
+/-- *Local boundedness of weak subsolutions in $`L^p` (De Giorgi).* Let $`0 < p \le 2`. In every
+dimension $`n \ge 1` there is $`D > 0`, depending on $`\lambda`, $`\Lambda`, {lean}`p`, the
+dimension and the normalization of the additive Haar measure {lean}`mu`, such that for every
+measurable, uniformly elliptic $`a` on $`\Omega` with constants $`\lambda, \Lambda`, every weak
+subsolution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) \le 0`, every level $`k` and
+every ball $`B(x_0, R) \subseteq \Omega`,
 
-`u ≤ k + D R^{-n/p} (∫_{B(x₀, R)} ((u - k)⁺)ᵖ)^{1/p}` almost everywhere on `B(x₀, R/2)`.
+$`u \le k + D R^{-n/p} (\int_{B(x_0, R)} ((u - k)^+)^p)^{1/p}` almost everywhere on $`B(x_0, R/2)`.
 
-At `p = 2` this is `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`; small
-`p` is the form in which local boundedness enters Moser's Harnack inequality. -/
+At $`p = 2` this is {name}`TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`; small
+{lean}`p` is the form in which local boundedness enters Moser's Harnack inequality. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow [Nonempty ι] {p : ℝ} (hp : 0 < p)
     (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -354,11 +370,11 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow [Nonempty ι] {p : 
   have := hmain (u := u) (k := k) hball fun y s hs hsub => hbound h ha hu hs (hsub.trans hball)
   rwa [show 2 * (-(Fintype.card ι : ℝ) / 2) / p = -(Fintype.card ι : ℝ) / p by ring] at this
 
-/-- **Local boundedness with hypotheses only on the ball.** For every `0 < p ≤ 2` and every
+/-- *Local boundedness with hypotheses only on the ball.* For every $`0 < p \le 2` and every
 positive dimension,
-the coefficients need be elliptic and measurable only on `B(x₀, R)`, and the restriction of
-`u` to that ball need be a weak subsolution only there. The bound applies to the original
-ambient-domain representative of `u`; its constant is independent of the radius. -/
+the coefficients need be elliptic and measurable only on $`B(x_0, R)`, and the restriction of
+$`u` to that ball need be a weak subsolution only there. The bound applies to the original
+ambient-domain representative of $`u`; its constant is independent of the radius. -/
 theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolution
     [Nonempty ι] {p : ℝ} (hp : 0 < p) (hp2 : p ≤ 2) :
     ∃ D : ℝ, 0 < D ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -389,8 +405,8 @@ theorem exists_ae_value_le_add_mul_rpow_mul_setIntegral_rpow_of_local_subsolutio
   filter_upwards [hbound (u := uU) (k := k) h ha hu Subset.rfl, hw] with x hx hwx
   rwa [← hwx, ← hint]
 
-/-- **The two-sided local bound with hypotheses only on the ball.** A weak solution after
-restriction to `B(x₀, R)` satisfies the scale-invariant absolute-value estimate on its half
+/-- *The two-sided local bound with hypotheses only on the ball.* A weak solution after
+restriction to $`B(x_0, R)` satisfies the scale-invariant absolute-value estimate on its half
 ball, without ellipticity, measurability or the equation being required outside the ball. -/
 theorem exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_local_solution
     [Nonempty ι] :

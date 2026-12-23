@@ -12,95 +12,109 @@ import TauCeti.Analysis.Holder.LipschitzDomain
 import TauCeti.Analysis.PDE.Regularity.Inhomogeneous
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Intrinsic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Hölder estimate for the Dirichlet problem with general data
 
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain and let `a` be measurable and uniformly
-elliptic on `Ω` with constants `0 < λ ≤ Λ`. Consider the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain and let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`. Consider
+the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in `Ω`, `u = G` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in $`\Omega`, $`u = G` on
+$`\partial\Omega`,
 
-with a scalar datum `f ∈ Lʳ(Ω)`, `r > 1`, `r > n/2`, a vector datum `F ∈ L^q(Ω; ℝⁿ)`, `q > 2`,
-`q > n`, and boundary values `G` bounded by `K₀` and `K₁`-Lipschitz on `Ω`. A weak solution is a
-`u ∈ H¹(Ω)` with
+with a scalar datum $`f \in L^r(\Omega)`, $`r > 1`, $`r > n/2`, a vector datum
+$`F \in L^q(\Omega; \mathbb{R}^n)`, $`q > 2`, $`q > n`, and boundary values $`G` bounded by $`K_0`
+and $`K_1`-Lipschitz on $`\Omega`. A weak solution is a $`u \in H^1(\Omega)` with
 
-`a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every `v ∈ H¹₀(Ω)`,
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`,
 
-and `u - g ∈ H¹₀(Ω)` for some `g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. This file
-proves that every such `u` is Hölder continuous up to the boundary: it agrees almost everywhere on
-`Ω` with a function that is `α`-Hölder on `Ω` with constant
+and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere
+on $`\Omega`. This file proves that every such $`u` is Hölder continuous up to the boundary: it
+agrees almost everywhere on $`\Omega` with a function that is $`\alpha`-Hölder on $`\Omega` with
+constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`,
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`,
 
-for every exponent `α` with `0 < α < min α₀ (2 - n/r) (1 - n/q)`, where `α₀ > 0` is a boundary De
-Giorgi exponent depending only on `Ω`, `λ`, `Λ` and the normalization of the Haar measure, not on
-`r` and `q`, and `C` depends on these and on `r`, `q` and `α`
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`). The Morrey gain `2 - n/r`
-cannot be exceeded when `n ≥ 2`, even for the Laplacian on a ball, by
-`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`.
-A function that is Hölder on `Ω` extends uniquely to a Hölder function on the closure of `Ω`, with
-the same exponent and constant. No regularity of the coefficients beyond measurability is assumed,
-and the constants do not depend on `a` beyond `λ` and `Λ`. This is Gilbarg–Trudinger's global
-Hölder estimate, Theorem 8.29, for a uniformly elliptic operator in divergence form without
-lower-order terms, with Lipschitz boundary values. The uniformity in the coefficient is what the
-compact-map existence theory of quasilinear equations consumes.
+for every exponent $`\alpha` with $`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`, where
+$`\alpha_0 > 0` is a boundary De Giorgi exponent depending only on $`\Omega`, $`\lambda`, $`\Lambda`
+and the normalization of the Haar measure, not on $`r` and $`q`, and $`C` depends on these and on
+$`r`, $`q` and $`\alpha`
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`). The Morrey gain
+$`2 - n/r` cannot be exceeded when $`n \ge 2`, even for the Laplacian on a ball, by
+{name (scope := "TauCeti.Analysis.PDE.Regularity.RadialPoisson")}`TauCeti.PDE.exists_memLp_and_mem_w1p0Submodule_forall_energyFormH1_eq_and_not_holderOnWith`.
+A function that is Hölder on $`\Omega` extends uniquely to a Hölder function on the closure of
+$`\Omega`, with the same exponent and constant. No regularity of the coefficients beyond
+measurability is assumed, and the constants do not depend on $`a` beyond $`\lambda` and $`\Lambda`.
+This is Gilbarg–Trudinger's global Hölder estimate, Theorem 8.29, for a uniformly elliptic operator
+in divergence form without lower-order terms, with Lipschitz boundary values. The uniformity in the
+coefficient is what the compact-map existence theory of quasilinear equations consumes.
 
-When `G` is moreover continuous on `closure Ω`, the solution attains it: `u` agrees almost
-everywhere on `Ω` with a function that is `α`-Hölder on `closure Ω`, with the same constant, and
-equals `G` at every point of the frontier
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`).
-The Hölder function extends from `Ω` to its closure by its limits
-(`HolderOnWith.extendFrom_closure`), and on a bounded Lipschitz domain the condition
-`u - g ∈ H¹₀(Ω)` between functions continuous up to the boundary is equality at every frontier
-point
-(`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`).
+When $`G` is moreover continuous on $`\operatorname{closure}(\Omega)`, the solution attains it: $`u`
+agrees almost everywhere on $`\Omega` with a function that is $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)`, with the same constant, and equals $`G` at every point of the
+frontier
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`).
+The Hölder function extends from $`\Omega` to its closure by its limits
+({name}`HolderOnWith.extendFrom_closure`), and on a bounded Lipschitz domain the condition
+$`u - g \in H^1_0(\Omega)` between functions continuous up to the boundary is equality at every
+frontier point ({name}`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`).
 
-The supremum of `|u|` obeys the same bound, so `u` is estimated in the norm of the Hölder space
-`C^{0,α}(Ω)` (`TauCeti.CkHolderSpaceOn`), the supremum on `Ω` plus the `α`-Hölder seminorm on `Ω`:
-`u` agrees almost everywhere on `Ω` with an element `v` of `C^{0,α}(Ω)` with
+The supremum of $`|u|` obeys the same bound, so $`u` is estimated in the norm of the Hölder space
+$`C^{0,\alpha}(\Omega)` ({name}`TauCeti.CkHolderSpaceOn`), the supremum on $`\Omega` plus the
+$`\alpha`-Hölder seminorm on $`\Omega`: $`u` agrees almost everywhere on $`\Omega` with an element
+$`v` of $`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`
 
-(`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`). Every point of `Ω` lies
-within `diam Ω` of a frontier point, where the continuous representative takes boundary values
-bounded by `K₀`, so the Hölder bound on `closure Ω` bounds `|u|` by `K₀` plus the Hölder constant
-times `(diam Ω) ^ α`. The boundary values need not be continuous on `closure Ω`: being Lipschitz on
-`Ω`, they extend to a Lipschitz function on the whole space (`LipschitzOnWith.extend_real`). When
-the boundary values are given by a function `G` differentiable on `Ω` with `|G| ≤ M₀` and
-`‖DG‖ ≤ M₁` there, the estimate reads
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`). Every point of
+$`\Omega` lies within $`\operatorname{diam} \Omega` of a frontier point, where the continuous
+representative takes boundary values bounded by $`K_0`, so the Hölder bound on
+$`\operatorname{closure}(\Omega)` bounds $`|u|` by $`K_0` plus the Hölder constant times
+$`(\operatorname{diam} \Omega)^{\alpha}`. The boundary values need not be continuous on
+$`\operatorname{closure}(\Omega)`: being Lipschitz on $`\Omega`, they extend to a Lipschitz function
+on the whole space ({name}`LipschitzOnWith.extend_real`). When the boundary values are given by a
+function $`G` differentiable on $`\Omega` with $`|G| \le M_0` and $`\|DG\| \le M_1` there, the
+estimate reads
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + M₀ + M₁)`
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + M_0 + M_1)`
 
-(`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`), with
-the `C¹` norm of the boundary values in place of their Lipschitz constant: on a bounded Lipschitz
-domain, convex or not, such a `G` is Lipschitz on `Ω` with constant a multiple of `M₀ + M₁`
-depending only on `Ω` (`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`).
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`),
+with the $`C^1` norm of the boundary values in place of their Lipschitz constant: on a bounded
+Lipschitz domain, convex or not, such a $`G` is Lipschitz on $`\Omega` with constant a multiple of
+$`M_0 + M_1` depending only on $`\Omega`
+({name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`).
 
-Dividing `a`, `f` and `F` by `λ` leaves the weak solutions unchanged and normalizes the ellipticity
-constants to `1` and `Λ / λ`. So the statement on the closure and the estimate with `C¹` boundary
-values also hold with `α₀` and `C` depending on the ellipticity constants only through a bound
-`ratio` for `Λ / λ`, uniformly over all `λ > 0`. In the namespace `Set.IsLipschitzDomain` these
-are `exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence_of_le_mul` and
-`exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le_of_le_mul`.
+Dividing $`a`, $`f` and $`F` by $`\lambda` leaves the weak solutions unchanged and normalizes the
+ellipticity constants to $`1` and $`\Lambda / \lambda`. So the statement on the closure and the
+estimate with $`C^1` boundary values also hold with $`\alpha_0` and $`C` depending on the
+ellipticity constants only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`,
+uniformly over all $`\lambda > 0`. In the namespace {name}`Set.IsLipschitzDomain` these are
+{forward (full := Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence_of_le_mul)}`exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence_of_le_mul`
+and
+{forward (full := Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le_of_le_mul)}`exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le_of_le_mul`.
 
 ## The argument
 
 The two special cases are already proved: a scalar datum with zero boundary values
-(`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`), and a divergence
+({name}`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`), and a divergence
 datum with Lipschitz boundary values
-(`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_divergence`).
-Let `w ∈ H¹₀(Ω)` be the weak solution of `-∂ᵢ(aⁱʲ ∂ⱼw) = f`, given by Lax–Milgram
-(`v ↦ ∫_Ω f v` is continuous on `H¹₀(Ω)` because `r > 2n/(n + 2)`). Then `u - w` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(u - w)) = ∂ᵢFⁱ` with the boundary values `G`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_and_sub_eq_neg_setIntegral_inner`), and
-`u = (u - w) + w`. Both special cases hold
-at every exponent below their own `α₀` and the relevant Morrey gain, so the smaller of the two
-exponents `α₀` serves for the sum, and the two Hölder bounds at the common exponent `α` add.
+({name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_divergence`). Let $`w \in H^1_0(\Omega)`
+be the weak solution of $`-\partial_i(a^{ij} \partial_j w) = f`, given by Lax–Milgram
+($`v \mapsto \int_{\Omega} f v` is continuous on $`H^1_0(\Omega)` because $`r > 2n/(n + 2)`). Then
+$`u - w` solves $`-\partial_i(a^{ij} \partial_j(u - w)) = \partial_i F^i` with the boundary values
+$`G`
+({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_and_sub_eq_neg_setIntegral_inner`),
+and $`u = (u - w) + w`. Both special cases hold at every exponent below their own $`\alpha_0` and
+the relevant Morrey gain, so the smaller of the two exponents $`\alpha_0` serves for the sum, and
+the two Hölder bounds at the common exponent $`\alpha` add.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.3 and 8.29.
 -/
 
@@ -127,22 +141,26 @@ private theorem mul_add_mul_le {C₁ C₂ P Q K₀ K₁ : ℝ} (hC₁ : 0 ≤ C�
   have h₂ : 0 ≤ C₂ * P := by positivity
   nlinarith
 
-/-- **The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence datum
-and Lipschitz boundary values on a bounded Lipschitz domain.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded
-Lipschitz domain. There is an exponent `α₀ > 0`, a boundary De Giorgi exponent depending only on
-`Ω`, `λ`, `Λ` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ, Λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `G` be bounded by `K₀` and
-`K₁`-Lipschitz on `Ω`. Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with
-boundary values `G`: `a(u, v) = ∫_Ω f v - ∫_Ω F · ∇v` for every `v ∈ H¹₀(Ω)`, and `u - g ∈ H¹₀(Ω)`
-for some `g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Then `u` agrees almost everywhere
-on `Ω` with a function that is `α`-Hölder on `Ω` with constant
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+/-- *The global Hölder estimate for the Dirichlet problem with a scalar datum, a divergence datum
+and Lipschitz boundary values on a bounded Lipschitz domain.* Let $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, be a bounded Lipschitz domain. There is an exponent $`\alpha_0 > 0`, a boundary De
+Giorgi exponent depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`f \in L^r(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`G` be bounded by $`K_0` and $`K_1`-Lipschitz on
+$`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` with boundary values $`G`:
+$`a(u, v) = \int_{\Omega} f v - \int_{\Omega} F \cdot \nabla v` for every $`v \in H^1_0(\Omega)`,
+and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost everywhere
+on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with a function that is
+$`\alpha`-Hölder on $`\Omega` with constant
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-No regularity of the coefficients beyond measurability is assumed. The exponent `α₀` does not
-depend on the data exponents `r` and `q`. -/
+No regularity of the coefficients beyond measurability is assumed. The exponent $`\alpha_0` does not
+depend on the data exponents $`r` and $`q`. -/
 theorem exists_ae_eq_and_holderOnWith_add_divergence [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -210,21 +228,24 @@ theorem exists_ae_eq_and_holderOnWith_add_divergence [Nonempty ι]
     Real.coe_toNNReal _ (by positivity), mul_div_assoc]
   exact mul_add_mul_le hC₁.le hC₂.le hP hQ K₀.coe_nonneg K₁.coe_nonneg
 
-/-- **The continuous representative up to the boundary, and its boundary values.** Let `Ω ⊆ ℝⁿ`,
-`n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending only on `Ω`, `λ`,
-`Λ` and the normalization of the additive Haar measure `mu`, with the following property. Let
-`r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a`, `f`, `F`,
-`u`, `g` and `G` be as in `Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, so
-that `u ∈ H¹(Ω)` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `u - g ∈ H¹₀(Ω)`, and let
-the boundary values `G` be moreover continuous on `closure Ω`. Then `u` agrees almost everywhere on
-`Ω` with a function `v` that is `α`-Hölder on `closure Ω` with constant
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)` and equals `G` at every point of the frontier.
+/-- *The continuous representative up to the boundary, and its boundary values.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a`, $`f`, $`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, so that
+$`u \in H^1(\Omega)` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`u - g \in H^1_0(\Omega)`, and let the boundary values $`G` be moreover continuous on
+$`\operatorname{closure}(\Omega)`. Then $`u` agrees almost everywhere on $`\Omega` with a function
+$`v` that is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with constant
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)` and equals $`G` at
+every point of the frontier.
 
-So the weak solution is a function continuous on `closure Ω` attaining its boundary values in the
-classical sense, and its trace on the frontier
-(`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`) is `G`. -/
+So the weak solution is a function continuous on $`\operatorname{closure}(\Omega)` attaining its
+boundary values in the classical sense, and its trace on the frontier
+({name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`) is $`G`. -/
 theorem exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -270,22 +291,24 @@ theorem exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence [
     (W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain ENNReal.ofNat_ne_top hΩ hb
       (hvcl.continuousOn hα) hGc huv' hgG).1 hug⟩
 
-/-- **The continuous representative up to the boundary, normalized by the ellipticity constant.**
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain and fix a bound `ratio` for the ellipticity
-ratio. There is an exponent `α₀ > 0`, depending only on `Ω`, `ratio` and the normalization of the
-additive Haar measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2`
-with `q > n`, and let `α` be any exponent with `0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is
-`C > 0`, depending only on these quantities, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, and let `f`, `F`, `u`, `g` and
-`G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`.
-Then `u` agrees almost everywhere on `Ω` with a function `v` that is `α`-Hölder on `closure Ω` with
-constant `C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)` and equals `G` at every point of the
-frontier.
+/-- *The continuous representative up to the boundary, normalized by the ellipticity constant.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain and fix a bound
+{lean}`ratio` for the ellipticity ratio. There is an exponent $`\alpha_0 > 0`, depending only on
+$`\Omega`, {lean}`ratio` and the normalization of the additive Haar measure {lean}`mu`, with the
+following property. Let $`r > 1` with $`r > n/2`, let $`q > 2` with $`q > n`, and let $`\alpha` be
+any exponent with $`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending
+only on these quantities, such that the following holds. Let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`,
+and let $`f`, $`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`.
+Then $`u` agrees almost everywhere on $`\Omega` with a function $`v` that is $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)` with constant
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)` and equals $`G` at
+every point of the frontier.
 
-The boundary values `G` are not divided by `λ`: they scale like the solution. Compare
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`,
-whose `α₀` and `C` depend on `λ` and `Λ` separately. -/
+The boundary values $`G` are not divided by $`\lambda`: they scale like the solution. Compare
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence_of_le_mul
     [Nonempty ι] {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -331,22 +354,25 @@ theorem exists_ae_eq_and_holderOnWith_closure_and_eqOn_frontier_add_divergence_o
   obtain ⟨v, hv, hvH, hvG⟩ := key
   exact ⟨v, hv, hvH.mono_const (Real.toNNReal_le_toNNReal (le_of_eq (by ring))), hvG⟩
 
-/-- **The global `C^{0,α}` estimate for the Dirichlet problem with Lipschitz boundary values.**
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending
-only on `Ω`, `λ`, `Λ` and the normalization of the additive Haar measure `mu`, with the following
-property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a`, `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, so that `u ∈ H¹(Ω)` is a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `u - g ∈ H¹₀(Ω)`, and the value `G` of `g` is
-bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Then `u` agrees almost everywhere on `Ω` with an
-element `v` of the Hölder space `C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for the Dirichlet problem with Lipschitz boundary values.*
+Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization
+of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`,
+let $`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a`, $`f`, $`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, so that
+$`u \in H^1(\Omega)` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`u - g \in H^1_0(\Omega)`, and the value $`G` of $`g` is bounded by $`K_0` and
+$`K_1`-Lipschitz on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with an element $`v`
+of the Hölder space $`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-The norm of `C^{0,α}(Ω)` is the supremum of `|v|` on `Ω` plus the `α`-Hölder seminorm of `v` on
-`Ω`, and `v` extends uniquely to an `α`-Hölder function on `closure Ω` with the same supremum and
-seminorm, so this is the estimate of `u` in `C^{0,α}(closure Ω)`. -/
+The norm of $`C^{0,\alpha}(\Omega)` is the supremum of $`|v|` on $`\Omega` plus the $`\alpha`-Hölder
+seminorm of $`v` on $`\Omega`, and $`v` extends uniquely to an $`\alpha`-Hölder function on
+$`\operatorname{closure}(\Omega)` with the same supremum and seminorm, so this is the estimate of
+$`u` in $`C^{0,\alpha}(\operatorname{closure}(\Omega))`. -/
 theorem exists_ae_eq_extend_and_norm_le_add_divergence [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -422,23 +448,25 @@ theorem exists_ae_eq_extend_and_norm_le_add_divergence [Nonempty ι]
     rw [hH]
     nlinarith [mul_nonneg (mul_nonneg hC₁.le (K₀.coe_nonneg.trans hK₀S)) hD0]
 
-/-- **The global `C^{0,α}` estimate for the Dirichlet problem with `C¹` boundary values.** Let
-`Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `λ`, `Λ` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a`, `f`, `F`, `u` and `g` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, so that `u ∈ H¹(Ω)` is a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `u - g ∈ H¹₀(Ω)`, and let the value `G` of `g` be
-differentiable on `Ω` with `|G| ≤ M₀` and `‖DG‖ ≤ M₁` there. Then `u` agrees almost everywhere on
-`Ω` with an element `v` of `C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for the Dirichlet problem with $`C^1` boundary values.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a`, $`f`, $`F`, $`u` and $`g` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence`, so that
+$`u \in H^1(\Omega)` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`
+with $`u - g \in H^1_0(\Omega)`, and let the value $`G` of $`g` be differentiable on $`\Omega` with
+$`|G| \le M_0` and $`\|DG\| \le M_1` there. Then $`u` agrees almost everywhere on $`\Omega` with an
+element $`v` of $`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + M₀ + M₁)`.
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + M_0 + M_1)`.
 
-So the `C^{0,α}` norm of `u` is bounded by the data and the `C¹` norm of its boundary values. On a
-bounded Lipschitz domain the bounds on `G` and `DG` make `G` Lipschitz on `Ω`
-(`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), with a constant depending only on
-`Ω`, `M₀` and `M₁`, although `Ω` need not be convex. -/
+So the $`C^{0,\alpha}` norm of $`u` is bounded by the data and the $`C^1` norm of its boundary
+values. On a bounded Lipschitz domain the bounds on $`G` and $`DG` make $`G` Lipschitz on $`\Omega`
+({name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), with a constant depending
+only on $`\Omega`, $`M_0` and $`M_1`, although $`\Omega` need not be convex. -/
 theorem exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
@@ -483,23 +511,25 @@ theorem exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le [Nonemp
   nlinarith [mul_nonneg hC₁.le L.coe_nonneg, mul_nonneg (mul_nonneg hC₁.le L.coe_nonneg)
     (add_nonneg M₀.coe_nonneg M₁.coe_nonneg), M₀.coe_nonneg, M₁.coe_nonneg]
 
-/-- **The global `C^{0,α}` estimate for the Dirichlet problem with `C¹` boundary values,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain and
-fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `ratio` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`, with
-`|G| ≤ M₀` and `‖DG‖ ≤ M₁` on `Ω`. Then `u` agrees almost everywhere on `Ω` with an element `v` of
-`C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for the Dirichlet problem with $`C^1` boundary values,
+normalized by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a
+bounded Lipschitz domain and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega`, {lean}`ratio` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, and let
+$`f`, $`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`, with
+$`|G| \le M_0` and $`\|DG\| \le M_1` on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega`
+with an element $`v` of $`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + M₀ + M₁)`.
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + M_0 + M_1)`.
 
-The boundary values `G` are not divided by `λ`: they scale like the solution. Compare
-`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`, whose
-`α₀` and `C` depend on `λ` and `Λ` separately. -/
+The boundary values $`G` are not divided by $`\lambda`: they scale like the solution. Compare
+{name}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le`,
+whose $`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_extend_and_norm_le_add_divergence_of_norm_fderiv_le_of_le_mul [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)

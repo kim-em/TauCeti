@@ -16,59 +16,67 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Order.Filter.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global Hölder estimate for divergence-form equations on an interval
 
-On a bounded interval `(x₀, x₁)` consider the one-dimensional divergence-form equation
+On a bounded interval $`(x_0, x_1)` consider the one-dimensional divergence-form equation
 
-`-(a u')' = f + F'`
+$`-(a u')' = f + F'`
 
-with a measurable coefficient `λ ≤ a ≤ M`, `λ > 0`, and data `f ∈ L¹` and `F ∈ Lˢ`, `1 ≤ s ≤ ∞`.
-A solution is `u ∈ W^{1,p}(x₀, x₁)` with
+with a measurable coefficient $`\lambda \le a \le M`, $`\lambda > 0`, and data $`f \in L^1` and
+$`F \in L^s`, $`1 \le s \le \infty`. A solution is $`u \in W^{1,p}(x_0, x_1)` with
 
-`∫ a u' φ' = ∫ f φ - ∫ F φ'` for every test function `φ ∈ C_c^∞(x₀, x₁)`.
+$`\int a u' \varphi' = \int f \varphi - \int F \varphi'` for every test function
+$`\varphi \in C_c^{\infty}(x_0, x_1)`.
 
-A weak solution in `H¹(x₀, x₁)`, tested against all of `H¹₀(x₀, x₁)`, is in particular such a
-solution, via the test functions `TauCeti.W1p.ofTestFunctionₗ`.
+A weak solution in $`H^1(x_0, x_1)`, tested against all of $`H^1_0(x_0, x_1)`, is in particular such
+a solution, via the test functions
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Zero")}`TauCeti.W1p.ofTestFunctionₗ`.
 
-In one dimension the equation can be integrated once: the flux `a u' + F` has weak derivative `-f`,
-so it equals `k - ∫_{x₀}^t f` for a constant `k`. Integrating `u' = (k - ∫ f - F) / a` over the
-interval determines `k` from the endpoint values of the continuous representative `ū` of `u`. This
-gives a pointwise bound for `u'` and then a Hölder bound for `ū` up to the boundary with exponent
-`1 - 1 / s`, both controlled by `|ū x₀| + |ū x₁| + ‖f‖₁ + ‖F‖ₛ`. No regularity of `a` beyond
-measurability is used, and the exponent is the best possible: for `a = 1`, `f = 0` the solution
-is a primitive of `-F` plus an affine function, which is in general no better than
-`(1 - 1 / s)`-Hölder.
+In one dimension the equation can be integrated once: the flux $`a u' + F` has weak derivative
+$`-f`, so it equals $`k - \int_{x_0}^t f` for a constant $`k`. Integrating
+$`u' = (k - \int f - F) / a` over the interval determines $`k` from the endpoint values of the
+continuous representative {forward_lean}`ū` of $`u`. This gives a pointwise bound for $`u'` and then
+a Hölder bound for {forward_lean}`ū` up to the boundary with exponent $`1 - 1 / s`, both controlled
+by $`|\bar u(x_0)| + |\bar u(x_1)| + \|f\|_1 + \|F\|_s`. No regularity of $`a` beyond measurability
+is used, and the exponent is the best possible: for $`a = 1`, $`f = 0` the solution is a primitive
+of $`-F` plus an affine function, which is in general no better than $`(1 - 1 / s)`-Hölder.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ae_mul_gradient_add_eq_sub_intervalIntegral`: the first integral
-  `a u' + F = k - ∫_{x₀}^t f`, and its converse
-  `TauCeti.PDE.setIntegral_mul_deriv_eq_sub_of_ae_add_eq_sub_intervalIntegral`.
-* `TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`: for a continuous
-  nonvanishing coefficient and continuous `F`, the first integral holds pointwise and `ū` is `C¹`
-  up to the boundary, with `ū' = (k - ∫_{x₀}^t f - F) / a`.
-* `TauCeti.PDE.abs_add_setIntegral_inv_mul_div_le`: for `λ ≤ a ≤ M`, the bound for the constant
-  `k = (δ + ∫ a⁻¹ G) / ∫ a⁻¹` of a first integral, independent of `a` beyond `λ` and `M`.
-* `TauCeti.PDE.ae_abs_gradient_le_of_forall_integral_eq`: the explicit pointwise bound for `u'`.
-* `TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq`: the explicit bound for
-  the increments of `ū`.
-* `TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`: for the homogeneous equation
-  `-(a u')' = 0`, the two-sided slope bounds `|k| / M (z - y) ≤ |ū z - ū y| ≤ |k| / λ (z - y)`,
-  where `k` is the constant flux.
-* `TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div`: for equal endpoint values `g`,
-  the decay `|ū y - g| ≤ min (y - x₀) (x₁ - y) * N / λ`, where `N` bounds the oscillation of
-  `∫_{x₀}^t f + F`.
-* `TauCeti.PDE.exists_norm_intervalRepresentativeL_le_and_holderWith`: the global estimate
-  `‖ū‖_∞ + [ū]_{1 - 1 / s} ≲ |ū x₀| + |ū x₁| + ‖f‖₁ + ‖F‖ₛ`, with a constant depending only on
-  the interval, `λ`, `M` and `s`.
+* {forward}`TauCeti.PDE.exists_ae_mul_gradient_add_eq_sub_intervalIntegral`: the first integral
+  $`a u' + F = k - \int_{x_0}^t f`, and its converse
+  {forward}`TauCeti.PDE.setIntegral_mul_deriv_eq_sub_of_ae_add_eq_sub_intervalIntegral`.
+* {forward}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq`: for a continuous
+  nonvanishing coefficient and continuous $`F`, the first integral holds pointwise and
+  {forward_lean}`ū` is $`C^1` up to the boundary, with $`\bar u' = (k - \int_{x_0}^t f - F) / a`.
+* {forward}`TauCeti.PDE.abs_add_setIntegral_inv_mul_div_le`: for $`\lambda \le a \le M`, the bound
+  for the constant $`k = (\delta + \int a^{-1} G) / \int a^{-1}` of a first integral, independent of
+  $`a` beyond $`\lambda` and $`M`.
+* {forward}`TauCeti.PDE.ae_abs_gradient_le_of_forall_integral_eq`: the explicit pointwise bound for
+  $`u'`.
+* {forward}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq`: the explicit
+  bound for the increments of {forward_lean}`ū`.
+* {forward}`TauCeti.PDE.exists_abs_intervalRepresentativeL_sub_mem_Icc`: for the homogeneous
+  equation $`-(a u')' = 0`, the two-sided slope bounds
+  $`|k| / M \, (z - y) \le |\bar u(z) - \bar u(y)| \le |k| / \lambda \, (z - y)`, where $`k` is the
+  constant flux.
+* {forward}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_min_mul_div`: for equal endpoint values
+  $`g`, the decay $`|\bar u(y) - g| \le \min(y - x_0, x_1 - y) \cdot N / \lambda`, where $`N` bounds
+  the oscillation of $`\int_{x_0}^t f + F`.
+* {forward}`TauCeti.PDE.exists_norm_intervalRepresentativeL_le_and_holderWith`: the global estimate
+  $`\|\bar u\|_\infty + [\bar u]_{1 - 1 / s} \lesssim |\bar u(x_0)| + |\bar u(x_1)| + \|f\|_1 + \|F\|_s`,
+  with a constant depending only on the interval, $`\lambda`, $`M` and $`s`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Lemma 8.1
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Lemma 8.1
   and Section 8.4 (one-dimensional boundary value problems).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.29 (the global Hölder estimate in every dimension).
 -/
 
@@ -82,10 +90,10 @@ namespace TauCeti.PDE
 variable {x₀ x₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {a f F : ℝ → ℝ}
   {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ p}
 
-/-- **The first integral of a one-dimensional divergence-form equation.** Let `a` be bounded and
-measurable and `f`, `F` integrable on `(x₀, x₁)`, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = f + F'` in the sense of distributions on `(x₀, x₁)`. Then the flux `a u' + F` is
-almost everywhere equal to `k - ∫_{x₀}^t f` for a constant `k`. -/
+/-- *The first integral of a one-dimensional divergence-form equation.* Let {lean}`a` be bounded and
+measurable and {lean}`f`, {lean}`F` integrable on $`(x_0, x_1)`, and let $`u \in W^{1,p}(x_0, x_1)`
+solve $`-(a u')' = f + F'` in the sense of distributions on $`(x_0, x_1)`. Then the flux $`a u' + F`
+is almost everywhere equal to $`k - \int_{x_0}^t f` for a constant $`k`. -/
 theorem exists_ae_mul_gradient_add_eq_sub_intervalIntegral
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁))) {M : ℝ}
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), |a t| ≤ M)
@@ -131,10 +139,11 @@ theorem exists_ae_mul_gradient_add_eq_sub_intervalIntegral
   filter_upwards [hk] with t ht
   rw [ht, Pi.neg_def, intervalIntegral.integral_neg, sub_eq_add_neg]
 
-/-- **The weak equation from a first integral.** Conversely to
-`exists_ae_mul_gradient_add_eq_sub_intervalIntegral`, let `f` be integrable and `F` locally
-integrable on `(x₀, x₁)`, and let the flux `q + F` be almost everywhere equal to `k - ∫_{x₀}^t f`
-there for a constant `k`. Then `-q' = f + F'` in the sense of distributions on `(x₀, x₁)`. -/
+/-- *The weak equation from a first integral.* Conversely to
+{name}`exists_ae_mul_gradient_add_eq_sub_intervalIntegral`, let {lean}`f` be integrable and
+{lean}`F` locally integrable on $`(x_0, x_1)`, and let the flux $`q + F` be almost everywhere equal
+to $`k - \int_{x_0}^t f` there for a constant {lean}`k`. Then $`-q' = f + F'` in the sense of
+distributions on $`(x_0, x_1)`. -/
 theorem setIntegral_mul_deriv_eq_sub_of_ae_add_eq_sub_intervalIntegral
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : LocallyIntegrableOn F (Ioo x₀ x₁)) {q : ℝ → ℝ} {k : ℝ}
     (hq : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), q t + F t = k - ∫ s in x₀..t, f s)
@@ -168,12 +177,13 @@ theorem setIntegral_mul_deriv_eq_sub_of_ae_add_eq_sub_intervalIntegral
     measurableSet_Ioo) (h2.integrableOn.congr_fun (fun t _ => mul_comm _ _) measurableSet_Ioo),
     hkΦ]
 
-/-- **Continuous coefficients give `C¹` solutions.** Let `a` be continuous and nonvanishing on
-`[x₀, x₁]`, let `f` be integrable on `(x₀, x₁)` and `F` continuous on `[x₀, x₁]`, and let
-`u ∈ W^{1,p}(x₀, x₁)` solve `-(a u')' = f + F'` in the sense of distributions. Then the continuous
-representative `ū` of `u` is `C¹` up to the boundary: it agrees on `[x₀, x₁]` with a `C¹` function
-`w` on `ℝ`, and for a constant `k` the first integral holds pointwise on `[x₀, x₁]`,
-`w' t = (k - ∫_{x₀}^t f - F t) / a t`. -/
+/-- *Continuous coefficients give $`C^1` solutions.* Let {lean}`a` be continuous and nonvanishing on
+$`[x_0, x_1]`, let {lean}`f` be integrable on $`(x_0, x_1)` and {lean}`F` continuous on
+$`[x_0, x_1]`, and let $`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = f + F'` in the sense of
+distributions. Then the continuous representative {forward_lean}`ū` of {lean}`u` is $`C^1` up to the
+boundary: it agrees on $`[x_0, x_1]` with a $`C^1` function $`w` on $`\mathbb{R}`, and for a
+constant $`k` the first integral holds pointwise on $`[x_0, x_1]`,
+$`w' t = (k - \int_{x_0}^t f - F t) / a t`. -/
 theorem exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq (hx : x₀ < x₁)
     (ha : ContinuousOn a (Icc x₀ x₁)) (ha0 : ∀ t ∈ Icc x₀ x₁, a t ≠ 0)
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : ContinuousOn F (Icc x₀ x₁))
@@ -220,10 +230,11 @@ theorem exists_contDiff_eq_intervalRepresentativeL_and_deriv_eq (hx : x₀ < x�
   · rw [hdw]
     simp only [g, projIcc_of_mem hx.le ht]
 
-/-- **The constant of a first integral is bounded independently of the coefficient.** If
-`λ ≤ a ≤ M` almost everywhere on `(x₀, x₁)`, with `λ > 0`, and `G` is integrable there, then
-`|(δ + ∫ a⁻¹ G) / ∫ a⁻¹| ≤ M / (x₁ - x₀) * (|δ| + λ⁻¹ ∫ |G|)` for every `δ`, all integrals being
-over `(x₀, x₁)`. -/
+/-- *The constant of a first integral is bounded independently of the coefficient.* If
+$`\lambda \le a \le M` almost everywhere on $`(x_0, x_1)`, with $`\lambda > 0`, and {lean}`G` is
+integrable there, then
+$`|(\delta + \int a^{-1} G) / \int a^{-1}| \le M / (x_1 - x_0) \cdot (|\delta| + \lambda^{-1} \int |G|)`
+for every {lean}`δ`, all integrals being over $`(x_0, x_1)`. -/
 theorem abs_add_setIntegral_inv_mul_div_le (hx : x₀ < x₁) {lam M : ℝ} (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M) {G : ℝ → ℝ}
@@ -249,9 +260,9 @@ theorem abs_add_setIntegral_inv_mul_div_le (hx : x₀ < x₁) {lam M : ℝ} (hla
         field_simp [(sub_pos.2 hx).ne']
     _ ≤ _ := by gcongr
 
-/-- Integrating the first integral `a u' + F = k - Φ` over `(x₀, x₁)`, after dividing by `a`:
-`k ∫ a⁻¹ = ū x₁ - ū x₀ + ∫ a⁻¹ (Φ + F)`. So the constant `k` is determined by the endpoint values
-of `u`. -/
+/-- Integrating the first integral $`a u' + F = k - \Phi` over $`(x_0, x_1)`, after dividing by
+{lean}`a`: $`k \int a^{-1} = \bar u(x_1) - \bar u(x_0) + \int a^{-1} (\Phi + F)`. So the constant
+{lean}`k` is determined by the endpoint values of {lean}`u`. -/
 theorem mul_setIntegral_inv_eq (hx : x₀ < x₁) {lam : ℝ} (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hlama : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t) (hF : IntegrableOn F (Ioo x₀ x₁))
@@ -276,9 +287,10 @@ theorem mul_setIntegral_inv_eq (hx : x₀ < x₁) {lam : ℝ} (hlam : 0 < lam)
       hx.le, integral_congr_ae hgrad, integral_sub h1 h2, integral_const_mul]
   ring
 
-/-- The constant `k` of the first integral `a u' + F = k - Φ`, where `|Φ| ≤ N` on `(x₀, x₁)`, is
-bounded by `M / (x₁ - x₀) * (|ū x₁ - ū x₀| + ((x₁ - x₀) N + ‖F‖₁) / λ)`, since `∫ a⁻¹` is at least
-`(x₁ - x₀) / M`. -/
+/-- The constant {lean}`k` of the first integral $`a u' + F = k - \Phi`, where $`|\Phi| \le N` on
+$`(x_0, x_1)`, is bounded by
+$`M / (x_1 - x_0) \cdot (|\bar u(x_1) - \bar u(x_0)| + ((x_1 - x_0) N + \|F\|_1) / \lambda)`, since
+$`\int a^{-1}` is at least $`(x_1 - x_0) / M`. -/
 private theorem abs_le_of_ae_mul_gradient_add_eq (hx : x₀ < x₁) {lam M : ℝ} (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -309,15 +321,15 @@ private theorem abs_le_of_ae_mul_gradient_add_eq (hx : x₀ < x₁) {lam M : ℝ
   have : 0 ≤ M / (x₁ - x₀) := (div_pos hM (sub_pos.2 hx)).le
   gcongr
 
-/-- **The derivative of a solution is bounded by the data.** Let `λ ≤ a ≤ M` almost everywhere on
-`(x₀, x₁)`, with `λ > 0`, let `f` and `F` be integrable there, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = f + F'` in the sense of distributions. Then, almost everywhere,
-`|u'(t)| ≤ K + |F t| / λ` with
+/-- *The derivative of a solution is bounded by the data.* Let $`\lambda \le a \le M` almost
+everywhere on $`(x_0, x_1)`, with $`\lambda > 0`, let {lean}`f` and {lean}`F` be integrable there,
+and let $`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = f + F'` in the sense of distributions. Then,
+almost everywhere, $`|u'(t)| \le K + |F(t)| / \lambda` with
 
-`K = (M / (x₁ - x₀) * (|u(x₁) - u(x₀)| + ((x₁ - x₀) ‖f‖₁ + ‖F‖₁) / λ) + ‖f‖₁) / λ`,
+$`K = (M / (x_1 - x_0) \cdot (|u(x_1) - u(x_0)| + ((x_1 - x_0) \|f\|_1 + \|F\|_1) / \lambda) + \|f\|_1) / \lambda`,
 
-where `u(x₀)` and `u(x₁)` are the endpoint values of the continuous representative and the `L¹`
-norms are over `(x₀, x₁)`. -/
+where $`u(x_0)` and $`u(x_1)` are the endpoint values of the continuous representative and the
+$`L^1` norms are over $`(x_0, x_1)`. -/
 theorem ae_abs_gradient_le_of_forall_integral_eq (hx : x₀ < x₁) {lam M : ℝ} (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -359,14 +371,16 @@ theorem ae_abs_gradient_le_of_forall_integral_eq (hx : x₀ < x₁) {lam M : ℝ
   rw [hgt, abs_div, abs_of_pos hat0, ← add_div]
   exact div_le_div₀ ((abs_nonneg _).trans hnum) hnum hlam hat.1
 
-/-- **Hölder increments of a solution.** Under the hypotheses of
-`TauCeti.PDE.ae_abs_gradient_le_of_forall_integral_eq`, with now `F ∈ Lˢ(x₀, x₁)` for some
-`1 ≤ s ≤ ∞`, the continuous representative `ū` of `u` satisfies, for all `y, z ∈ [x₀, x₁]`,
+/-- *Hölder increments of a solution.* Under the hypotheses of
+{name}`TauCeti.PDE.ae_abs_gradient_le_of_forall_integral_eq`, with now $`F \in L^s(x_0, x_1)` for
+some $`1 \le s \le \infty`, the continuous representative {forward_lean}`ū` of {lean}`u` satisfies,
+for all $`y, z \in [x_0, x_1]`,
 
-`|ū z - ū y| ≤ K |z - y| + ‖F‖ₛ / λ * |z - y| ^ (1 - 1 / s)`,
+$`|\bar u(z) - \bar u(y)| \le K |z - y| + \|F\|_s / \lambda \cdot |z - y|^{1 - 1 / s}`,
 
-with `K = (M / (x₁ - x₀) * (|ū x₁ - ū x₀| + ((x₁ - x₀) ‖f‖₁ + ‖F‖₁) / λ) + ‖f‖₁) / λ`. At `s = ∞`
-the exponent is `1` (`1 / s.toReal` is then `0`). -/
+with
+$`K = (M / (x_1 - x_0) \cdot (|\bar u(x_1) - \bar u(x_0)| + ((x_1 - x_0) \|f\|_1 + \|F\|_1) / \lambda) + \|f\|_1) / \lambda`.
+At $`s = \infty` the exponent is $`1` ({lean}`1 / s.toReal` is then $`0`). -/
 theorem abs_intervalRepresentativeL_sub_le_of_forall_integral_eq (hx : x₀ < x₁) {lam M : ℝ}
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -428,14 +442,16 @@ theorem abs_intervalRepresentativeL_sub_le_of_forall_integral_eq (hx : x₀ < x�
         rw [div_mul_eq_mul_div, mul_comm (eLpNorm F s _).toReal]
         exact div_le_div_of_nonneg_right hF1 hlam.le
 
-/-- **Slope bounds for a weak solution of `-(a u')' = 0` on an interval.** Let `λ ≤ a ≤ M` almost
-everywhere on `(x₀, x₁)`, with `λ > 0` and `a` measurable, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = 0` in the sense of distributions. Then there is a constant `k`, the flux `a u'`, such
-that the continuous representative `ū` of `u` satisfies
+/-- *Slope bounds for a weak solution of $`-(a u')' = 0` on an interval.* Let $`\lambda \le a \le M`
+almost everywhere on $`(x_0, x_1)`, with $`\lambda > 0` and {lean}`a` measurable, and let
+$`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = 0` in the sense of distributions. Then there is a
+constant $`k`, the flux $`a u'`, such that the continuous representative {forward_lean}`ū` of
+{lean}`u` satisfies
 
-`|k| / M * (z - y) ≤ |ū z - ū y| ≤ |k| / λ * (z - y)`
+$`|k| / M \cdot (z - y) \le |\bar u(z) - \bar u(y)| \le |k| / \lambda \cdot (z - y)`
 
-for all `y ≤ z` in `[x₀, x₁]`. In particular `ū` is Lipschitz with constant `|k| / λ`. -/
+for all $`y \le z` in $`[x_0, x_1]`. In particular {forward_lean}`ū` is Lipschitz with constant
+$`|k| / \lambda`. -/
 theorem exists_abs_intervalRepresentativeL_sub_mem_Icc (hx : x₀ < x₁) {lam M : ℝ}
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -472,9 +488,9 @@ theorem exists_abs_intervalRepresentativeL_sub_mem_Icc (hx : x₀ < x₁) {lam M
   exact ⟨mul_le_mul_of_nonneg_left hlo (abs_nonneg k),
     mul_le_mul_of_nonneg_left hhi (abs_nonneg k)⟩
 
-/-- The constant of `TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq` is at
-most `c (|T₀| + |T₁| + N_f + N)`, with `c` depending only on `L`, `λ`, `M` and `β`, when the `L¹`
-norm `N_F` is at most `L ^ β N`. -/
+/-- The constant of {name}`TauCeti.PDE.abs_intervalRepresentativeL_sub_le_of_forall_integral_eq` is
+at most $`c (|T_0| + |T_1| + N_f + N)`, with $`c` depending only on {lean}`L`, $`\lambda`, {lean}`M`
+and {lean}`β`, when the $`L^1` norm $`N_F` is at most $`L^{\beta} N`. -/
 private theorem div_le_mul_add_add_add {L lam M β T₀ T₁ Nf NF N : ℝ} (hL : 0 < L) (hlam : 0 < lam)
     (hNf : 0 ≤ Nf) (hNF0 : 0 ≤ NF) (hN : 0 ≤ N) (hNF : NF ≤ L ^ β * N) :
     (M / L * (|T₁ - T₀| + (L * Nf + NF) / lam) + Nf) / lam ≤
@@ -494,8 +510,9 @@ private theorem div_le_mul_add_add_add {L lam M β T₀ T₁ Nf NF N : ℝ} (hL 
         div_le_div_of_nonneg_right (add_le_add hMX hNfB) hlam.le
     _ = _ := by field_simp
 
-/-- The increments of `ū` in terms of `B = |ū x₀| + |ū x₁| + ‖f‖₁ + ‖F‖ₛ`, with an explicit
-constant depending only on `x₀`, `x₁`, `λ`, `M` and `s`. -/
+/-- The increments of {forward_lean}`ū` in terms of
+$`B = |\bar u(x_0)| + |\bar u(x_1)| + \|f\|_1 + \|F\|_s`, with an explicit constant depending only
+on {lean}`x₀`, {lean}`x₁`, $`\lambda`, {lean}`M` and {lean}`s`. -/
 private theorem abs_intervalRepresentativeL_sub_le_mul_rpow (hx : x₀ < x₁) {lam M : ℝ}
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -546,10 +563,11 @@ private theorem abs_intervalRepresentativeL_sub_le_mul_rpow (hx : x₀ < x₁) {
         B / lam * |(z : ℝ) - y| ^ (1 - 1 / s.toReal) := by gcongr
     _ = _ := by ring
 
-/-- Let `v a = k - G` almost everywhere on `(x₀, x₁)`, with `λ ≤ a ≤ M` and `G` in `[m, m + N]`,
-and let `v` have integral zero over `(x₀, x₁)`, as the derivative `v = u'` of a solution with equal
-endpoint values does. Then `|v| ≤ N / λ`: the flux constant `k` lies in `[m, m + N]`, since
-otherwise `v` would have a fixed sign and a nonzero integral. -/
+/-- Let $`v a = k - G` almost everywhere on $`(x_0, x_1)`, with $`\lambda \le a \le M` and {lean}`G`
+in $`[m, m + N]`, and let {lean}`v` have integral zero over $`(x_0, x_1)`, as the derivative
+$`v = u'` of a solution with equal endpoint values does. Then $`|v| \le N / \lambda`: the flux
+constant {lean}`k` lies in $`[m, m + N]`, since otherwise {lean}`v` would have a fixed sign and a
+nonzero integral. -/
 private theorem ae_abs_le_div_of_integral_eq_zero (hx : x₀ < x₁) {lam M : ℝ} (hlam : 0 < lam)
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M) {v G : ℝ → ℝ} {k m N : ℝ}
     (hv : IntegrableOn v (Ioo x₀ x₁)) (hint : ∫ t in Ioo x₀ x₁, v t = 0)
@@ -593,16 +611,18 @@ private theorem ae_abs_le_div_of_integral_eq_zero (hx : x₀ < x₁) {lam M : �
   rw [le_div_iff₀ hlam]
   exact (mul_le_mul_of_nonneg_left hat.1 (abs_nonneg _)).trans h1
 
-/-- **Decay towards equal boundary values.** Let `λ ≤ a ≤ M` almost everywhere on `(x₀, x₁)`, with
-`λ > 0`, let `f` and `F` be integrable there, and let `u ∈ W^{1,p}(x₀, x₁)` solve
-`-(a u')' = f + F'` in the sense of distributions, with the same value `g` at both endpoints. If
-`G t = ∫_{x₀}^t f + F t` lies in an interval `[m, m + N]` for almost every `t ∈ (x₀, x₁)`, then
-the continuous representative `ū` satisfies
+/-- *Decay towards equal boundary values.* Let $`\lambda \le a \le M` almost everywhere on
+$`(x_0, x_1)`, with $`\lambda > 0`, let {lean}`f` and {lean}`F` be integrable there, and let
+$`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = f + F'` in the sense of distributions, with the same
+value {lean}`g` at both endpoints. If $`G t = \int_{x_0}^t f + F t` lies in an interval
+$`[m, m + N]` for almost every $`t \in (x_0, x_1)`, then the continuous representative
+{forward_lean}`ū` satisfies
 
-`|ū y - g| ≤ min (y - x₀) (x₁ - y) * N / λ` for every `y ∈ [x₀, x₁]`,
+$`|\bar u(y) - g| \le \min(y - x_0, x_1 - y) \cdot N / \lambda` for every $`y \in [x_0, x_1]`,
 
-so `|ū - g| ≤ (x₁ - x₀) N / (2 λ)`. For instance, for `f ≥ 0` and `F = 0` one may take `m = 0`
-and `N = ‖f‖₁`. The upper bound `M` on `a` does not enter the estimate. -/
+so $`|\bar u - g| \le (x_1 - x_0) N / (2 \lambda)`. For instance, for $`f \ge 0` and $`F = 0` one
+may take $`m = 0` and $`N = \|f\|_1`. The upper bound {lean}`M` on {lean}`a` does not enter the
+estimate. -/
 theorem abs_intervalRepresentativeL_sub_le_min_mul_div (hx : x₀ < x₁) {lam M : ℝ}
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -647,16 +667,18 @@ theorem abs_intervalRepresentativeL_sub_le_min_mul_div (hx : x₀ < x₁) {lam M
   rw [mul_div_assoc, min_mul_of_nonneg _ _ hN]
   exact le_min hl hr
 
-/-- **Global Hölder estimate on an interval.** Let `x₀ < x₁`, `0 < λ` and `1 ≤ s ≤ ∞`. There is a
-constant `C > 0`, depending only on `x₀`, `x₁`, `λ`, `M` and `s`, with the following property. Let
-`a` be measurable with `λ ≤ a ≤ M`, let `f ∈ L¹(x₀, x₁)` and `F ∈ Lˢ(x₀, x₁)`, and let
-`u ∈ W^{1,p}(x₀, x₁)` solve `-(a u')' = f + F'` in the sense of distributions. Then the continuous
-representative `ū ∈ C([x₀, x₁])` of `u` satisfies
+/-- *Global Hölder estimate on an interval.* Let $`x_0 < x_1`, $`0 < \lambda` and
+$`1 \le s \le \infty`. There is a constant $`C > 0`, depending only on {lean}`x₀`, {lean}`x₁`,
+$`\lambda`, {lean}`M` and {lean}`s`, with the following property. Let $`a` be measurable with
+$`\lambda \le a \le M`, let $`f \in L^1(x_0, x_1)` and $`F \in L^s(x_0, x_1)`, and let
+$`u \in W^{1,p}(x_0, x_1)` solve $`-(a u')' = f + F'` in the sense of distributions. Then the
+continuous representative $`\bar u \in C([x_0, x_1])` of $`u` satisfies
 
-`‖ū‖_∞ ≤ C B` and `|ū y - ū z| ≤ C B |y - z| ^ (1 - 1 / s)`,
+$`\|\bar u\|_\infty \le C B` and $`|\bar u(y) - \bar u(z)| \le C B |y - z|^{1 - 1 / s}`,
 
-where `B = |ū x₀| + |ū x₁| + ‖f‖₁ + ‖F‖ₛ`. So the solution is `(1 - 1 / s)`-Hölder up to the
-boundary, with norm controlled by its boundary values and the data; at `s = ∞` it is Lipschitz. -/
+where $`B = |\bar u(x_0)| + |\bar u(x_1)| + \|f\|_1 + \|F\|_s`. So the solution is
+$`(1 - 1 / s)`-Hölder up to the boundary, with norm controlled by its boundary values and the data;
+at $`s = \infty` it is Lipschitz. -/
 theorem exists_norm_intervalRepresentativeL_le_and_holderWith (hx : x₀ < x₁) {lam M : ℝ}
     (hlam : 0 < lam) {s : ℝ≥0∞} (hs : 1 ≤ s) :
     ∃ C : ℝ, 0 < C ∧ ∀ {a f F : ℝ → ℝ} {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ p},

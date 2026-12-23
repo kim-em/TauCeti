@@ -16,61 +16,68 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Freezing
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `W^{2,q}` regularity for coefficients of vanishing mean oscillation
+# Interior $`W^{2,q}` regularity for coefficients of vanishing mean oscillation
 
-Let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `0 < λ ≤ Λ`,
-neither symmetric nor continuous in general, whose operators `a(x)` have vanishing mean
-oscillation, and let `1 < p, q < ∞`. This file proves the interior regularity of strong solutions
-of the non-divergence-form equation: if `Ω ⊆ ℝ^{n+1}` is open and `u ∈ W^{2,p}(Ω)` solves
+Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose operators $`a(x)`
+have vanishing mean oscillation, and let $`1 < p, q < \infty`. This file proves the interior
+regularity of strong solutions of the non-divergence-form equation: if
+$`\Omega \subseteq \mathbb{R}^{n+1}` is open and $`u \in W^{2,p}(\Omega)` solves
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω`,
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere on $`\Omega`,
 
-with `f`, the value of `u` and its weak gradient `∇u` in `L^q(Ω)`, then `u` lies in `W^{2,q}` on
-every open `U` with compact closure in `Ω`: some `v ∈ W^{2,q}(U)` has the value and the weak
-Hessian of `u` there
-(`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset`). The
-exponents `p` and `q` are unrelated, so the statement improves integrability when `q > p`.
-Bounded measurable lower-order terms `⟪b, ∇u⟫ + c u` are covered by moving them into `f`, which
-keeps `f` in `L^q(Ω)` because `u` and `∇u` lie there.
+with $`f`, the value of $`u` and its weak gradient $`\nabla u` in $`L^q(\Omega)`, then $`u` lies in
+$`W^{2,q}` on every open $`U` with compact closure in $`\Omega`: some $`v \in W^{2,q}(U)` has the
+value and the weak Hessian of $`u` there
+({forward}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset`). The
+exponents $`p` and $`q` are unrelated, so the statement improves integrability when $`q > p`.
+Bounded measurable lower-order terms $`\langle b, \nabla u \rangle + c u` are covered by moving them
+into $`f`, which keeps $`f` in $`L^q(\Omega)` because $`u` and $`\nabla u` lie there.
 
-The same holds without coordinates, on any nonzero finite-dimensional real inner product space `F`,
-for a coefficient `A : F → (F →L[ℝ] F)` of vanishing mean oscillation with
-`λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖A(x)‖ ≤ Λ`, and the equation `tr (A ∘ D²u) = f` (in the
-`TauCeti.PDE` namespace,
-`exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset`):
-in the coordinates `e` of an orthonormal basis, `A` becomes the matrix of `e ∘ A ∘ e⁻¹`, which keeps
-the ellipticity constants and the vanishing mean oscillation. This is the form used for domains in
-`ℝ × E`.
+The same holds without coordinates, on any nonzero finite-dimensional real inner product space $`F`,
+for a coefficient $`A`, a map from $`F` to the continuous $`\mathbb{R}`-linear maps from $`F` to
+$`F`, of vanishing mean oscillation with $`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and
+$`\|A(x)\| \le \Lambda`, and the equation $`tr (A \circ D^2u) = f` (in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset)}`exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset`):
+in the coordinates $`e` of an orthonormal basis, $`A` becomes the matrix of
+$`e \circ A \circ e^{-1}`, which keeps the ellipticity constants and the vanishing mean oscillation.
+This is the form used for domains in $`\mathbb{R} \times E`.
 
 This is the interior form of the counterpart of Gilbarg–Trudinger's Lemma 9.16 for coefficients of
-vanishing mean oscillation. For coefficients continuous on `Ω` the interior form is
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`, which only
-gives `W^{2,q}` on small balls, the radius depending on the modulus of continuity of `a`. A
-coefficient of vanishing mean oscillation on all of `ℝ^{n+1}` needs no freezing, and the
-conclusion holds on every `U` compactly contained in `Ω`.
+vanishing mean oscillation. For coefficients continuous on $`\Omega` the interior form is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`,
+which only gives $`W^{2,q}` on small balls, the radius depending on the modulus of continuity of
+$`a`. A coefficient of vanishing mean oscillation on all of $`\mathbb{R}^{n+1}` needs no freezing,
+and the conclusion holds on every $`U` compactly contained in $`\Omega`.
 
 ## The argument
 
-Let `ζ` be a smooth cutoff equal to `1` on the closure of `U`, with compact support `K ⊆ Ω`. The
-cutoff `ζ u`, extended by zero (`TauCeti.Wkp.exists_value_ae_eq_indicator_mul`), is an element `w`
-of `W^{2,p}(ℝ^{n+1})` whose weak Hessian is `ζ D²u + T` on `Ω` and `0` off `Ω`, where
-`T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz remainder. So `w` solves
+Let $`\zeta` be a smooth cutoff equal to $`1` on the closure of $`U`, with compact support
+$`K \subseteq \Omega`. The cutoff $`\zeta u`, extended by zero
+({name}`TauCeti.Wkp.exists_value_ae_eq_indicator_mul`), is an element $`w` of
+$`W^{2,p}(\mathbb{R}^{n+1})` whose weak Hessian is $`\zeta D^2u + T` on $`\Omega` and $`0` off
+$`\Omega`, where $`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is
+the Leibniz remainder. So $`w` solves
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw = 1_{Ω ∩ K} (ζ f + ∑ᵢⱼ aᵢⱼ Tᵢⱼ)` almost everywhere on `ℝ^{n+1}`
+$`\sum_{i,j} a_{ij} \partial_i \partial_j w = 1_{\Omega \cap K} (\zeta f + \sum_{i,j} a_{ij} T_{ij})`
+almost everywhere on $`\mathbb{R}^{n+1}`
 
-(`TauCeti.ae_traceCLM_comp_eq_indicator_of_eqOn`). The right side lies in `L^q(ℝ^{n+1})`, since `a`
-is bounded and `u`, `∇u` lie in `L^q(Ω)`, and so does the value `ζ u` of `w`. The whole-space
-integrability gain for coefficients of vanishing mean oscillation
-(`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`) places `w` in
-`W^{2,q}(ℝ^{n+1})`, and on `U`, where `ζ = 1`, `w` is `u`.
+({name}`TauCeti.ae_traceCLM_comp_eq_indicator_of_eqOn`). The right side lies in
+$`L^q(\mathbb{R}^{n+1})`, since $`a` is bounded and $`u`, $`\nabla u` lie in $`L^q(\Omega)`, and so
+does the value $`\zeta u` of $`w`. The whole-space integrability gain for coefficients of vanishing
+mean oscillation ({name}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`) places
+$`w` in $`W^{2,q}(\mathbb{R}^{n+1})`, and on $`U`, where $`\zeta = 1`, $`w` is $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16, and the proof of Theorem 9.11 (localizing by a cutoff).
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
   Differential Equations 32 (2007), 453–475, Theorem 2.6.
 -/
 
@@ -87,19 +94,20 @@ open scoped ENNReal InnerProductSpace ContDiff
 
 variable {n : ℕ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Interior `W^{2,q}` regularity for coefficients of vanishing mean oscillation.** Let
-`1 < p, q < ∞`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-constants `λ, Λ`, neither symmetric nor continuous in general, whose operators `a(x)` have
-vanishing mean oscillation. Let `Ω ⊆ ℝ^{n+1}` be open, and let `u ∈ W^{2,p}(Ω)` solve
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω`, where `f`, the value of `u` and its weak gradient
-`∇u = TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` lie in `L^q(Ω)`. Then on every
-open `U` whose closure is compact and contained in `Ω`, `u` lies in `W^{2,q}`: some
-`v ∈ W^{2,q}(U)` has the value and the weak Hessian of `u` there.
+/-- *Interior $`W^{2,q}` regularity for coefficients of vanishing mean oscillation.* Let
+$`1 < p, q < \infty`, and let {lean}`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly
+elliptic with constants $`\lambda, \Lambda`, neither symmetric nor continuous in general, whose
+operators $`a(x)` have vanishing mean oscillation. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open,
+and let $`u \in W^{2,p}(\Omega)` solve $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost
+everywhere on $`\Omega`, where {lean}`f`, the value of {lean}`u` and its weak gradient $`\nabla u` =
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` lie in $`L^q(\Omega)`. Then on
+every open {lean}`U` whose closure is compact and contained in $`\Omega`, {lean}`u` lies in
+$`W^{2,q}`: some $`v \in W^{2,q}(U)` has the value and the weak Hessian of {lean}`u` there.
 
-On the whole space this is
-`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`; for coefficients continuous on
-`Ω` the interior statement is
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`. -/
+On the whole space this is {name}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO`;
+for coefficients continuous on $`\Omega` the interior statement is
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.ContinuousCoefficient.Regularity")}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_continuousOn`.
+-/
 theorem exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) {lam Lam : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -171,9 +179,9 @@ section TraceForm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The coefficient matrix of `e ∘ A ∘ e⁻¹`, in the coordinates of a linear isometry
-`e : F ≃ ℝⁿ`, is uniformly elliptic with the constants of `A`, and it has vanishing mean
-oscillation when `A` has. -/
+/-- The coefficient matrix of $`e \circ A \circ e^{-1}`, in the coordinates of a linear isometry
+$`e : F \simeq \mathbb{R}^n`, is uniformly elliptic with the constants of {lean}`A`, and it has
+vanishing mean oscillation when {lean}`A` has. -/
 private theorem uniformlyEllipticOn_and_memVMO_comp_comp [FiniteDimensional ℝ F]
     [MeasurableSpace F] [BorelSpace F] {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
     (e : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ ι) {A : F → F →L[ℝ] F} (hvmo : MemVMO A volume)
@@ -205,9 +213,9 @@ private theorem uniformlyEllipticOn_and_memVMO_comp_comp [FiniteDimensional ℝ 
     LinearIsometryEquiv.preimage_ball, LinearIsometryEquiv.symm_symm,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- Transport back along a linear isometry `e : F ≃ F'`. If `U ⊆ Ω` and some
-`v' ∈ W^{2,q}(e(U))` has the value of `u ∘ e⁻¹` there, then some `v ∈ W^{2,q}(U)` has the value and
-the weak Hessian of `u` on `U`. -/
+/-- Transport back along a linear isometry $`e : F \simeq F'`. If $`U \subseteq \Omega` and some
+$`v' \in W^{2,q}(e(U))` has the value of $`u \circ e^{-1}` there, then some $`v \in W^{2,q}(U)` has
+the value and the weak Hessian of {lean}`u` on {lean}`U`. -/
 private theorem exists_wkp_value_ae_eq_of_value_ae_eq_comp_symm [FiniteDimensional ℝ F]
     [MeasurableSpace F] [BorelSpace F] {F' : Type*} [NormedAddCommGroup F'] [InnerProductSpace ℝ F']
     [FiniteDimensional ℝ F'] [MeasurableSpace F'] [BorelSpace F'] (e : F ≃ₗᵢ[ℝ] F')
@@ -230,17 +238,19 @@ private theorem exists_wkp_value_ae_eq_of_value_ae_eq_comp_symm [FiniteDimension
     (hval.trans (Wkp.value_restrictL_ae hU 2 u).symm)).trans
       (Wkp.iteratedGradient_restrictL_ae hU 1 u)⟩
 
-/-- **Interior `W^{2,q}` regularity for coefficients of vanishing mean oscillation, in trace
-form.** Let `1 < p, q < ∞`, let `F` be a nonzero finite-dimensional real inner product space, and
-let the coefficient `A : F → (F →L[ℝ] F)` have vanishing mean oscillation, with
-`λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖A(x)‖ ≤ Λ` for all `x` and `ξ`, `0 < λ`; `A(x)` need not be
-symmetric. Let `Ω ⊆ F` be open, and let `u ∈ W^{2,p}(Ω)` solve `tr (A ∘ D²u) = f` almost
-everywhere on `Ω`, where `f`, the value of `u` and its weak gradient lie in `L^q(Ω)`. Then on every
-open `U` whose closure is compact and contained in `Ω`, `u` lies in `W^{2,q}`: some
-`v ∈ W^{2,q}(U)` has the value and the weak Hessian of `u` there.
+/-- *Interior $`W^{2,q}` regularity for coefficients of vanishing mean oscillation, in trace form.*
+Let $`1 < p, q < \infty`, let {lean}`F` be a nonzero finite-dimensional real inner product space,
+and let the coefficient {lean}`A : F → (F →L[ℝ] F)` have vanishing mean oscillation, with
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`\|A(x)\| \le \Lambda` for all $`x` and
+$`\xi`, $`0 < \lambda`; $`A(x)` need not be symmetric. Let $`\Omega \subseteq F` be open, and let
+$`u \in W^{2,p}(\Omega)` solve $`tr (A \circ D^2u) = f` almost everywhere on $`\Omega`, where
+{lean}`f`, the value of {lean}`u` and its weak gradient lie in $`L^q(\Omega)`. Then on every open
+{lean}`U` whose closure is compact and contained in $`\Omega`, {lean}`u` lies in $`W^{2,q}`: some
+$`v \in W^{2,q}(U)` has the value and the weak Hessian of {lean}`u` there.
 
-This is `TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset` read in
-the coordinates of an orthonormal basis of `F`, in which `A` becomes the matrix of `e ∘ A ∘ e⁻¹`. -/
+This is {name}`TauCeti.PDE.exists_wkp_value_ae_eq_of_sum_mul_inner_eq_of_memVMO_of_closure_subset`
+read in the coordinates of an orthonormal basis of {lean}`F`, in which {lean}`A` becomes the matrix
+of $`e \circ A \circ e^{-1}`. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset
     [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] [Nontrivial F] (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hq : 1 < q) (hq_top : q ≠ ⊤) {A : F → F →L[ℝ] F}

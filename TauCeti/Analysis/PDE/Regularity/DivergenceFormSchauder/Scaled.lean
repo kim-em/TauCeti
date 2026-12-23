@@ -15,77 +15,88 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Schauder estimate for divergence-form equations in scaled form
 
-Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in an open set
-`Ω ⊆ ℝ^{n+1}`, and let `B(x₀, 2r) ⊆ Ω`. Write `d = n + 1` for the dimension. Suppose that `a` is
-uniformly elliptic with constants `λ`, `Λ` on `B(x₀, 2r)`, that `a` and `G` are `α`-Hölder there
-with constants `K_a` and `K_G`, where `r^α K_a ≤ M`, and that `f ∈ L^q(B(x₀, 2r))` with `q ≥ 2`.
-For `0 < β < 1` with `β ≤ α` and `β ≤ 1 - d/q`, this file proves the interior `C^{1,β}` estimate
-on the concentric ball of half the radius in its scaled form,
+Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in an open set
+$`\Omega \subseteq \mathbb{R}^{n+1}`, and let $`B(x_0, 2r) \subseteq \Omega`. Write $`d = n + 1` for
+the dimension. Suppose that $`a` is uniformly elliptic with constants $`\lambda`, $`\Lambda` on
+$`B(x_0, 2r)`, that $`a` and $`G` are $`\alpha`-Hölder there with constants $`K_a` and $`K_G`, where
+$`r^{\alpha} K_a \le M`, and that $`f \in L^q(B(x_0, 2r))` with $`q \ge 2`. For $`0 < \beta < 1`
+with $`\beta \le \alpha` and $`\beta \le 1 - d/q`, this file proves the interior $`C^{1,\beta}`
+estimate on the concentric ball of half the radius in its scaled form,
 
-`r^{1+β} [∇u]_{β; B(x₀, r)} + r ‖∇u‖_{∞; B(x₀, r)}`
-`  ≤ C (r^{-d/2} ‖u‖_{L²(B(x₀, 2r))} + r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G)`,
+$`r^{1+\beta} [\nabla u]_{\beta; B(x_0, r)} + r \|\nabla u\|_{\infty; B(x_0, r)}`
+$`\le C (r^{-d/2} \|u\|_{L^2(B(x_0, 2r))} + r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G)`,
 
-for the precise representative of `∇u`
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`), with `C`
-depending only on `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`. Every term scales like `u`, so the
-estimate is invariant under `u ↦ u(x₀ + r ·)`, and only `r^α K_a` enters among the coefficient
-parameters. Since `r^{-d/2} ‖u‖_{L²(B(x₀, 2r))}` is at most a dimensional multiple of the
-essential supremum of `|u|` on `B(x₀, 2r)`, the same holds with that supremum in place of the
-`L²` term
-(`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`).
-The field `G` enters through its Hölder seminorm only, not its size: `G` and `G - G x₀` define the
-same equation.
+for the precise representative of $`\nabla u`
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`),
+with $`C` depending only on $`n`, $`\alpha`, $`\beta`, $`q`, $`\lambda`, $`\Lambda` and $`M`. Every
+term scales like $`u`, so the estimate is invariant under $`u \mapsto u(x_0 + r \cdot)`, and only
+$`r^{\alpha} K_a` enters among the coefficient parameters. Since $`r^{-d/2} \|u\|_{L^2(B(x_0, 2r))}`
+is at most a dimensional multiple of the essential supremum of $`|u|` on $`B(x_0, 2r)`, the same
+holds with that supremum in place of the $`L^2` term
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`).
+The field $`G` enters through its Hölder seminorm only, not its size: $`G` and $`G - G x_0` define
+the same equation.
 
-Dividing `a`, `f` and `G` by `λ` does not change the weak solutions and normalizes the ellipticity
-constants to `1` and `Λ / λ`. So the estimate is invariant under `a ↦ a / λ`: it holds with `C`
-depending on the ellipticity constants only through a bound for `Λ / λ`, once the data terms are
-divided by `λ` and `r^α K_a / λ` is bounded instead of `r^α K_a`
-(`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul`, and
-`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul`
-with the supremum of `|u|`).
+Dividing $`a`, $`f` and $`G` by $`\lambda` does not change the weak solutions and normalizes the
+ellipticity constants to $`1` and $`\Lambda / \lambda`. So the estimate is invariant under
+$`a \mapsto a / \lambda`: it holds with $`C` depending on the ellipticity constants only through a
+bound for $`\Lambda / \lambda`, once the data terms are divided by $`\lambda` and
+$`r^{\alpha} K_a / \lambda` is bounded instead of $`r^{\alpha} K_a`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul`,
+and
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul`
+with the supremum of $`|u|`).
 
 ## The argument
 
 The estimate on the thickening
-(`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`),
-applied to the restriction of `u` to `B(x₀, 3r/2)` with `S = B(x₀, r)` and thickening radius
-`r/2`, bounds `[∇u]_{β; B(x₀, r)}` by the data and `r^{-d/2-β} ‖∇u‖_{L²(B(x₀, 3r/2))}`. The
-Caccioppoli inequality for the datum `f + div (G x₀ - G)`
-(`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`) bounds this gradient
-norm by `u` on `B(x₀, 2r)`: with `|G - G x₀| ≤ K_G (2r)^α`, Young's inequality on the term `f u`
-and Hölder's inequality for `f`,
+({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`),
+applied to the restriction of $`u` to $`B(x_0, 3r/2)` with $`S = B(x_0, r)` and thickening radius
+$`r/2`, bounds $`[\nabla u]_{\beta; B(x_0, r)}` by the data and
+$`r^{-d/2-\beta} \|\nabla u\|_{L^2(B(x_0, 3r/2))}`. The Caccioppoli inequality for the datum
+$`f + \operatorname{div}(G(x_0) - G)`
+({name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`) bounds this
+gradient norm by $`u` on $`B(x_0, 2r)`: with $`|G - G x_0| \le K_G (2r)^{\alpha}`, Young's
+inequality on the term $`f u` and Hölder's inequality for $`f`,
 
-`∫_{B(x₀, 3r/2)} ‖∇u‖² ≤ K r^{d-2} (r^{-d/2} ‖u‖_{L²} + r^{2-d/q} ‖f‖_{L^q} + r^{1+α} K_G)²`.
+$`\int_{B(x_0, 3r/2)} \|\nabla u\|^2 \le K r^{d-2} (r^{-d/2} \|u\|_{L^2} + r^{2-d/q} \|f\|_{L^q} + r^{1+\alpha} K_G)^2`.
 
-For the supremum, some point `y ∈ B(x₀, r)` has `‖∇u(y)‖²` at most the mean of `‖∇u‖²` over
-`B(x₀, r)`, which this bound controls, and the Hölder estimate carries the bound from `y` to every
-point of `B(x₀, r)`.
+For the supremum, some point $`y \in B(x_0, r)` has $`\|\nabla u(y)\|^2` at most the mean of
+$`\|\nabla u\|^2` over $`B(x_0, r)`, which this bound controls, and the Hölder estimate carries the
+bound from $`y` to every point of $`B(x_0, r)`.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
-* `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`: the scaled interior
-  `C^{1,β}` estimate with the `L²` norm of `u`.
-* `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`: the
-  same with the essential supremum of `|u|`.
-* `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul` and
-  `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul`:
-  the two estimates normalized by `λ`, with constants depending on `λ` and `Λ` only through
-  `Λ / λ`.
-* `rpow_neg_mul_sqrt_setIntegral_le`: an almost-everywhere bound `M_u` for `|u|` on `B(x₀, 2r)`
-  bounds the scaled `L²` term `r^{-d/2} ‖u‖_{L²(B(x₀, 2r))}` by a dimensional multiple of `M_u`.
-* `holderOnWith_and_mul_norm_le_of_le_mul`: such a bound turns the conclusions of the `L²` form
-  of the estimate into those of the `sup |u|` form.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`:
+  the scaled interior $`C^{1,\beta}` estimate with the $`L^2` norm of $`u`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`:
+  the same with the essential supremum of $`|u|`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul`
+  and
+  {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul`:
+  the two estimates normalized by $`\lambda`, with constants depending on $`\lambda` and $`\Lambda`
+  only through $`\Lambda / \lambda`.
+* {forward (full := TauCeti.PDE.rpow_neg_mul_sqrt_setIntegral_le)}`rpow_neg_mul_sqrt_setIntegral_le`:
+  an almost-everywhere bound $`M_u` for $`|u|` on $`B(x_0, 2r)` bounds the scaled $`L^2` term
+  $`r^{-d/2} \|u\|_{L^2(B(x_0, 2r))}` by a dimensional multiple of $`M_u`.
+* {forward (full := TauCeti.PDE.holderOnWith_and_mul_norm_le_of_le_mul)}`holderOnWith_and_mul_norm_le_of_le_mul`:
+  such a bound turns the conclusions of the $`L^2` form of the estimate into those of the
+  $`\sup |u|` form.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.32 (the interior `C^{1,α}` estimate with `sup |u|` on the right-hand side).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.32 (the interior $`C^{1,\alpha}` estimate with $`\sup |u|` on the right-hand side).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
 -/
@@ -103,8 +114,10 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- The `L²` pairings of the weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `B`, with a constant `c`
-subtracted from `G`, written as integrals: the equation is `L u = f + div (c - G)`. -/
+/-- The $`L^2` pairings of the weak equation
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` on {lean}`B`, with a constant
+{lean}`c` subtracted from {lean}`G`, written as integrals: the equation is
+$`L(u) = f + \operatorname{div}(c - G)`. -/
 private theorem inner_toLp_add_inner_toLp_eq_sub {B : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {c : EuclideanSpace ℝ (Fin (n + 1))}
@@ -123,10 +136,11 @@ private theorem inner_toLp_add_inner_toLp_eq_sub {B : Opens (EuclideanSpace ℝ 
     filter_upwards [hGc.coeFn_toLp] with x hx
     rw [hx, ← inner_neg_left, neg_sub]
 
-/-- On an open `B ⊆ Ω` inside a ball `B(x₀, ρ)` on which `a` and `G` are `α`-Hölder, with `a`
-uniformly elliptic on `B`, the weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `Ω`, tested against
-test functions, holds for the restriction of `u` against all of `H¹₀(B)`, in the form
-`L u = f + div (G x₀ - G)`. -/
+/-- On an open $`B \subseteq \Omega` inside a ball $`B(x_0, \rho)` on which {lean}`a` and {lean}`G`
+are {lean}`α`-Hölder, with {lean}`a` uniformly elliptic on {lean}`B`, the weak equation
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` on $`\Omega`, tested against test
+functions, holds for the restriction of {lean}`u` against all of $`H^1_0(B)`, in the form
+$`L(u) = f + \operatorname{div}(G(x_0) - G)`. -/
 private theorem energyFormH1_restrictL_eq_sub_of_holderOnWith
     {Omega B : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (hB : B ≤ Omega)
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
@@ -151,11 +165,11 @@ private theorem energyFormH1_restrictL_eq_sub_of_holderOnWith
   exact (forall_energyFormH1_restrictL_eq_inner_add_inner hB hcoeff hu hGc hf v).trans
     (inner_toLp_add_inner_toLp_eq_sub hGc hf _)
 
-/-- The scaling of the three terms of the Caccioppoli bound: with `d = n + 1`, `a₁ = r^{-d/2} √U`,
-`a₂ = r^{2-d/t} F` and `a₃ = r^{1+α} K`, the term `U / r²` is `r^{d-2} a₁²`, the term
-`(2r)^d (K (2r)^α)²` is `2^{d+2α} r^{d-2} a₃²`, and `r² F² (2r)^{d(1-2/t)}` is
-`2^{d(1-2/t)} r^{d-2} a₂²`. The sum of multiples of these terms is therefore at most
-`r^{d-2} (a₁ + a₂ + a₃)²` times the sum of the multiples. -/
+/-- The scaling of the three terms of the Caccioppoli bound: with $`d = n + 1`,
+$`a_1 = r^{-d/2} \sqrt{U}`, $`a_2 = r^{2-d/t} F` and $`a_3 = r^{1+\alpha} K`, the term $`U / r^2` is
+$`r^{d-2} a_1^2`, the term $`(2r)^d (K (2r)^{\alpha})^2` is $`2^{d+2\alpha} r^{d-2} a_3^2`, and
+$`r^2 F^2 (2r)^{d(1-2/t)}` is $`2^{d(1-2/t)} r^{d-2} a_2^2`. The sum of multiples of these terms is
+therefore at most $`r^{d-2} (a_1 + a_2 + a_3)^2` times the sum of the multiples. -/
 private theorem add_add_le_mul_rpow_mul_sq {r U F K α t c₁ c₂ c₃ : ℝ} (hr : 0 < r) (hU : 0 ≤ U)
     (hF : 0 ≤ F) (hK : 0 ≤ K) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₃ : 0 ≤ c₃) :
     c₁ * ((r ^ 2)⁻¹ * U) + c₂ * ((2 * r) ^ (n + 1) * (K * (2 * r) ^ α) ^ 2) +
@@ -213,8 +227,8 @@ private theorem add_add_le_mul_rpow_mul_sq {r U F K α t c₁ c₂ c₃ : ℝ} (
     _ = _ := by ring
 
 /-- Young's inequality for the product term of the Caccioppoli inequality, integrated over a set
-`s`: `(4/λ) ∫_s |f g| ≤ (1/r²) ∫_s g² + (4 r²/λ²) ∫_s f²` for square-integrable `f` and `g`, by
-`(4/λ) |f g| = 2 (|g|/r) (2r |f|/λ)`. -/
+{lean}`s`: $`(4/\lambda) \int_s |f g| \le (1/r^2) \int_s g^2 + (4 r^2/\lambda^2) \int_s f^2` for
+square-integrable {lean}`f` and {lean}`g`, by $`(4/\lambda) |f g| = 2 (|g|/r) (2r |f|/\lambda)`. -/
 private theorem four_div_mul_setIntegral_abs_mul_le {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {f g : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {lam r : ℝ} (hlam : 0 < lam) (hr : 0 < r)
     (hf : MemLp f 2 (volume.restrict s)) (hg : MemLp g 2 (volume.restrict s)) :
@@ -235,14 +249,16 @@ private theorem four_div_mul_setIntegral_abs_mul_le {s : Set (EuclideanSpace ℝ
         field_simp
         ring
 
-/-- **The Caccioppoli step.** There is a constant `C₁`, depending only on the dimension, such
-that the following holds. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on
-`Ω ⊆ ℝ^{n+1}`, tested against test functions, let `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic
-on `B(x₀, 2r)`, let `a` and `G` be `α`-Hölder there, and let `f ∈ L²(B(x₀, 2r))`. Then, with
-`A = 2 ((2Λ/λ)² + 1)`,
+/-- *The Caccioppoli step.* There is a constant $`C_1`, depending only on the dimension, such that
+the following holds. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, tested against test functions, let
+$`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly elliptic on $`B(x_0, 2r)`, let $`a` and $`G`
+be {lean}`α`-Hölder there, and let $`f \in L^2(B(x_0, 2r))`. Then, with
+$`A = 2 ((2\Lambda/\lambda)^2 + 1)`,
 
-`∫_{B(x₀, 3r/2)} ‖∇u‖² ≤ 4 A C₁² r^{-2} ∫_{B(x₀, 2r)} u² + (12/λ²) ∫_{B(x₀, 2r)} ‖G x₀ - G‖²`
-`  + (4/λ) ∫_{B(x₀, 2r)} |f u|`. -/
+$`\int_{B(x_0, 3r/2)} \|\nabla u\|^2 \le 4 A C_1^2 r^{-2} \int_{B(x_0, 2r)} u^2 + (12/\lambda^2) \int_{B(x_0, 2r)} \|G(x_0) - G\|^2`
+$`+ (4/\lambda) \int_{B(x_0, 2r)} |f u|`. -/
 private theorem exists_setIntegral_ball_norm_gradient_sq_le_of_holderOnWith {α : ℝ≥0}
     (hα : 0 < α) :
     ∃ C₁ : ℝ, ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
@@ -297,13 +313,15 @@ private theorem exists_setIntegral_ball_norm_gradient_sq_le_of_holderOnWith {α 
   beta_reduce at hc
   exact hc
 
-/-- **The gradient bound from the Caccioppoli inequality.** For `α > 0` and `q ≥ 2` there is a
-constant `K`, depending only on `n`, `α`, `q`, `λ` and `Λ`, such that the following holds. Let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω ⊆ ℝ^{n+1}`, tested against test
-functions, let `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic on `B(x₀, 2r)`, let `a` and `G` be
-`α`-Hölder there, `G` with constant `K_G`, and let `f ∈ L^q(B(x₀, 2r))`. Then, with `d = n + 1`,
-`∫_{B(x₀, 3r/2)} ‖∇u‖² ≤ K r^{d-2} Q²`, where
-`Q = r^{-d/2} ‖u‖_{L²(B(x₀, 2r))} + r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G`. -/
+/-- *The gradient bound from the Caccioppoli inequality.* For $`\alpha > 0` and $`q \ge 2` there is
+a constant $`K`, depending only on {lean}`n`, {lean}`α`, {lean}`q`, $`\lambda` and $`\Lambda`, such
+that the following holds. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega \subseteq \mathbb{R}^{n+1}`, tested against test functions, let
+$`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly elliptic on $`B(x_0, 2r)`, let $`a` and $`G`
+be {lean}`α`-Hölder there, $`G` with constant $`K_G`, and let $`f \in L^q(B(x_0, 2r))`. Then, with
+$`d = n + 1`, $`\int_{B(x_0, 3r/2)} \|\nabla u\|^2 \le K r^{d-2} Q^2`, where
+$`Q = r^{-d/2} \|u\|_{L^2(B(x_0, 2r))} + r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G`. -/
 private theorem exists_setIntegral_ball_norm_gradient_sq_le_mul_rpow_mul_sq {α : ℝ≥0}
     (hα : 0 < α) {q : ℝ≥0∞} (hq : 2 ≤ q) (lam Lam : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -367,14 +385,15 @@ private theorem exists_setIntegral_ball_norm_gradient_sq_le_mul_rpow_mul_sq {α 
   rw [hc₁, hc₂, hc₃]
   ring
 
-/-- A power `(r/2)^e` with `e ≥ 0` is at most `r^e = r^{-(1+β)} r^s`, where `s = e + 1 + β`. -/
+/-- A power $`(r/2)^e` with $`e \ge 0` is at most $`r^e = r^{-(1+\beta)} r^s`, where
+$`s = e + 1 + \beta`. -/
 private theorem half_rpow_mul_le {r e s β c : ℝ} (hr : 0 < r) (he : 0 ≤ e) (hc : 0 ≤ c)
     (hs : s = e + 1 + β) : (r / 2) ^ e * c ≤ r ^ (-(1 + β)) * (r ^ s * c) := by
   rw [← mul_assoc, ← Real.rpow_add hr, hs, show -(1 + β) + (e + 1 + β) = e by ring]
   exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (by positivity) (by linarith) he) hc
 
-/-- If `X² ≤ K r^{n-1} Q²` then `(r/2)^{-(d/2+β)} X ≤ 2^{d/2+β} √K r^{-(1+β)} Q`, where
-`d = n + 1`. -/
+/-- If $`X^2 \le K r^{n-1} Q^2` then
+$`(r/2)^{-(d/2+\beta)} X \le 2^{d/2+\beta} \sqrt{K} r^{-(1+\beta)} Q`, where $`d = n + 1`. -/
 private theorem half_rpow_neg_mul_le {r X K Q β : ℝ} (hr : 0 < r) (hK : 0 ≤ K) (hQ : 0 ≤ Q)
     (hX : 0 ≤ X) (hXsq : X ^ 2 ≤ K * r ^ ((n : ℝ) - 1) * Q ^ 2) :
     (r / 2) ^ (-(((n : ℝ) + 1) / 2 + β)) * X ≤
@@ -397,8 +416,8 @@ private theorem half_rpow_neg_mul_le {r X K Q β : ℝ} (hr : 0 < r) (hK : 0 ≤
         ring
 
 /-- The constant of the Hölder half of the scaled estimate: the three terms of the estimate on the
-thickening, with `R = r/2`, are each at most `r^{-(1+β)}` times a multiple of
-`Q = A + r^{2-d/q} F + r^{1+α} K_G`, where `d = n + 1`. -/
+thickening, with $`R = r/2`, are each at most $`r^{-(1+\beta)}` times a multiple of
+$`Q = A + r^{2-d/q} F + r^{1+\alpha} K_G`, where $`d = n + 1`. -/
 private theorem mul_add_add_le_mul_mul {C₀ K r A F F' X KG α β t : ℝ} (hr : 0 < r) (hC₀ : 0 ≤ C₀)
     (hK : 0 ≤ K) (hA : 0 ≤ A) (hF : 0 ≤ F) (hKG : 0 ≤ KG) (hβα : β ≤ α)
     (hβt : β ≤ 1 - ((n : ℝ) + 1) / t) (hX : 0 ≤ X) (hFle : F' ≤ F)
@@ -429,9 +448,9 @@ private theorem mul_add_add_le_mul_mul {C₀ K r A F F' X KG α β t : ℝ} (hr 
         gcongr
     _ = _ := by ring
 
-/-- **The Hölder half of the scaled estimate.** The constant of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` for the
-Hölder seminorm of `∇u` on `B(x₀, r)`. -/
+/-- *The Hölder half of the scaled estimate.* The constant of
+{forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` for
+the Hölder seminorm of $`\nabla u` on $`B(x_0, r)`. -/
 private theorem exists_holderOnWith_preciseRepresentative_gradient_ball
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
@@ -506,9 +525,10 @@ private theorem exists_holderOnWith_preciseRepresentative_gradient_ball
   exact mul_add_add_le_mul_mul hr hC₀ hK (by positivity) ENNReal.toReal_nonneg KG.coe_nonneg
     (by exact_mod_cast hβα) hβq (norm_nonneg _) hFle hgradB'
 
-/-- Some point `y` of `B(x₀, r) ⊆ Ω` has `r ‖g y‖ ≤ √(K / |B(0, 1)|) Q`, where `g` is the precise
-representative of `∇u` and `∫_{B(x₀, r)} ‖∇u‖² ≤ K r^{n-1} Q²`: the minimum of `‖g‖²` over the
-ball is at most its mean. -/
+/-- Some point $`y` of $`B(x_0, r) \subseteq \Omega` has $`r \|g(y)\| \le \sqrt{K / |B(0, 1)|}\, Q`,
+where $`g` is the precise representative of $`\nabla u` and
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le K r^{n-1} Q^2`: the minimum of $`\|g\|^2` over the ball is at
+most its mean. -/
 private theorem exists_mem_ball_mul_norm_preciseRepresentative_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {r K Q : ℝ} (hr : 0 < r) (hball : ball x₀ r ⊆ Omega)
@@ -563,11 +583,13 @@ private theorem exists_mem_ball_mul_norm_preciseRepresentative_le
     (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 hy'
   exact ⟨y, hy, hry⟩
 
-/-- **The supremum half of the scaled estimate.** If the precise representative `g` of `∇u` is
-Hölder with constant `H` on `B(x₀, r) ⊆ Ω` and `∫_{B(x₀, r)} ‖∇u‖² ≤ K r^{n-1} Q²`, then
-`r ‖g x‖ ≤ r H (2r)^β + √(K / |B(0, 1)|) Q` at every point `x` of `B(x₀, r)`: the Hölder bound
-carries the bound of `exists_mem_ball_mul_norm_preciseRepresentative_le` from some point of the
-ball to every other. -/
+/-- *The supremum half of the scaled estimate.* If the precise representative $`g` of $`\nabla u` is
+Hölder with constant {lean}`H` on $`B(x_0, r) \subseteq \Omega` and
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le K r^{n-1} Q^2`, then
+$`r \|g(x)\| \le r H (2r)^{\beta} + \sqrt{K / |B(0, 1)|}\, Q` at every point {lean}`x` of
+$`B(x_0, r)`: the Hölder bound carries the bound of
+{name}`exists_mem_ball_mul_norm_preciseRepresentative_le` from some point of the ball to every
+other. -/
 private theorem mul_norm_preciseRepresentative_le {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p volume Omega 2} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {r H K Q : ℝ} {β : ℝ≥0}
     (hr : 0 < r) (hball : ball x₀ r ⊆ Omega) (hH0 : 0 ≤ H)
@@ -598,7 +620,7 @@ private theorem mul_norm_preciseRepresentative_le {Omega : Opens (EuclideanSpace
   nlinarith
 
 /-- The assembly of the two halves of the scaled estimate, with the constant
-`(1 + 2^β) C_h + √(K / |B(0, 1)|)`. -/
+$`(1 + 2^{\beta}) C_h + \sqrt{K / |B(0, 1)|}`. -/
 private theorem holderOnWith_and_mul_norm_le_of_holderOnWith
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
     {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {r Ch K Q : ℝ} {β : ℝ≥0}
@@ -644,24 +666,28 @@ private theorem holderOnWith_and_mul_norm_le_of_holderOnWith
         ring
     _ ≤ _ := by nlinarith
 
-/-- **The interior Schauder estimate for divergence-form equations, in scaled form.** Let
-`0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and `β ≤ 1 - d/q`, where `d = n + 1` and `d/∞ = 0`.
-There is a constant `C`, depending only on `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`, such that the
-following holds. Let `Ω ⊆ ℝ^{n+1}` be open and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every
-test function `φ`. Let `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic with constants `λ`, `Λ` on
-`B(x₀, 2r)`, let `a` and `G` be `α`-Hölder on `B(x₀, 2r)` with constants `K_a` and `K_G`, the
-oscillation of `a` measured in the operator norm of the attached bilinear forms, where
-`r^α K_a ≤ M`, and let `f ∈ L^q(B(x₀, 2r))`. Write
+/-- *The interior Schauder estimate for divergence-form equations, in scaled form.* Let
+$`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and $`\beta \le 1 - d/q`, where
+$`d = n + 1` and $`d/\infty = 0`. There is a constant $`C`, depending only on {lean}`n`, {lean}`α`,
+{lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Let $`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly
+elliptic with constants $`\lambda`, $`\Lambda` on $`B(x_0, 2r)`, let $`a` and $`G` be
+{lean}`α`-Hölder on $`B(x_0, 2r)` with constants $`K_a` and $`K_G`, the oscillation of $`a` measured
+in the operator norm of the attached bilinear forms, where $`r^{\alpha} K_a \le M`, and let
+$`f \in L^q(B(x_0, 2r))`. Write
 
-`Q = r^{-d/2} ‖u‖_{L²(B(x₀, 2r))} + r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G`.
+$`Q = r^{-d/2} \|u\|_{L^2(B(x_0, 2r))} + r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G`.
 
-Then the precise representative of `∇u` is `β`-Hölder on `B(x₀, r)` with constant
-`C r^{-(1+β)} Q`, and `r ‖∇u(x)‖ ≤ C Q` for every `x ∈ B(x₀, r)`. In other words
-`r^{1+β} [∇u]_{β; B(x₀, r)} + r ‖∇u‖_{∞; B(x₀, r)} ≤ 2 C Q`. Every term scales like `u` under
-`u ↦ u(x₀ + r ·)`. The largest admissible exponent is `β = min α (1 - d/q)` when this is less than
-`1`, which needs `q > d`. The precise representative agrees with `∇u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+Then the precise representative of $`\nabla u` is {lean}`β`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-(1+\beta)} Q`, and $`r \|\nabla u(x)\| \le C Q` for every $`x \in B(x_0, r)`. In other words
+$`r^{1+\beta} [\nabla u]_{\beta; B(x_0, r)} + r \|\nabla u\|_{\infty; B(x_0, r)} \le 2 C Q`. Every
+term scales like $`u` under $`u \mapsto u(x_0 + r \cdot)`. The largest admissible exponent is
+$`\beta = \min \alpha (1 - d/q)` when this is less than $`1`, which needs $`q > d`. The precise
+representative agrees with $`\nabla u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
@@ -704,8 +730,8 @@ theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le
     ((ball_subset_ball (by linarith)).trans hball) hCh hK (by positivity)
     (hhol h haK hGK hM hf hu hr hball) (hgrad h haK hGK hf hu hr hball)
 
-/-- A bound `|u| ≤ M_u` almost everywhere on `B(x₀, 2r)` bounds the scaled `L²` norm:
-`r^{-d/2} ‖u‖_{L²(B(x₀, 2r))} ≤ 2^{d/2} |B(0, 1)|^{1/2} M_u`, where `d = n + 1`. -/
+/-- A bound $`|u| \le M_u` almost everywhere on $`B(x_0, 2r)` bounds the scaled $`L^2` norm:
+$`r^{-d/2} \|u\|_{L^2(B(x_0, 2r))} \le 2^{d/2} |B(0, 1)|^{1/2} M_u`, where $`d = n + 1`. -/
 theorem rpow_neg_mul_sqrt_setIntegral_le {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p volume Omega 2} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {r Mu : ℝ} (hr : 0 < r)
     (hball : ball x₀ (2 * r) ⊆ Omega)
@@ -736,10 +762,10 @@ theorem rpow_neg_mul_sqrt_setIntegral_le {Omega : Opens (EuclideanSpace ℝ (Fin
   linear_combination (2 ^ (((n : ℝ) + 1) / 2) *
     √(volume.real (ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) * Mu) * h1
 
-/-- Passing from the `L²` form of the scaled estimate to the `sup |u|` form: if the data term
-`L + A + B` of a Hölder bound with constant `C t (L + A + B)` and of a bound
-`r ‖g‖ ≤ C (L + A + B)` has `L ≤ c M_u`, then both bounds hold with `L` replaced by `M_u` and `C`
-by `C (c + 1)`. -/
+/-- Passing from the $`L^2` form of the scaled estimate to the $`\sup |u|` form: if the data term
+$`L + A + B` of a Hölder bound with constant $`C t (L + A + B)` and of a bound
+$`r \|g\| \le C (L + A + B)` has $`L \le c M_u`, then both bounds hold with {lean}`L` replaced by
+$`M_u` and {lean}`C` by $`C(c + 1)`. -/
 theorem holderOnWith_and_mul_norm_le_of_le_mul {E F : Type*} [PseudoEMetricSpace E]
     [SeminormedAddCommGroup F] {g : E → F} {s : Set E} {β : ℝ≥0} {C t r L c Mu A B : ℝ}
     (hC : 0 ≤ C) (ht : 0 ≤ t) (hc : 0 ≤ c) (hMu : 0 ≤ Mu) (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -756,21 +782,24 @@ theorem holderOnWith_and_mul_norm_le_of_le_mul {E F : Type*} [PseudoEMetricSpace
   · exact (mul_le_mul_of_nonneg_left hQ (mul_nonneg hC ht)).trans_eq (by ring)
   · exact (mul_le_mul_of_nonneg_left hQ hC).trans_eq (by ring)
 
-/-- **The interior Schauder estimate for divergence-form equations, in scaled form with the
-supremum of `|u|`.** This is
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` with the
-scaled `L²` norm of `u` replaced by a bound `M_u` for `|u|` almost everywhere on `B(x₀, 2r)`: with
-`d = n + 1` and the hypotheses there, the precise representative of `∇u` is `β`-Hölder on
-`B(x₀, r)` with constant `C r^{-(1+β)} Q`, and `r ‖∇u(x)‖ ≤ C Q` on `B(x₀, r)`, where
+/-- *The interior Schauder estimate for divergence-form equations, in scaled form with the supremum
+of $`|u|`.* This is
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` with the
+scaled $`L^2` norm of $`u` replaced by a bound $`M_u` for $`|u|` almost everywhere on $`B(x_0, 2r)`:
+with $`d = n + 1` and the hypotheses there, the precise representative of $`\nabla u` is
+{lean}`β`-Hölder on $`B(x_0, r)` with constant $`C r^{-(1+\beta)} Q`, and
+$`r \|\nabla u(x)\| \le C Q` on $`B(x_0, r)`, where
 
-`Q = M_u + r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G`,
+$`Q = M_u + r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G`,
 
-and `C` depends only on `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`. This is the form
+and $`C` depends only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda` and
+{lean}`M`. This is the form
 
-`r^{1+β} [∇u]_{β; B_r} + r ‖∇u‖_{∞; B_r}`
-`  ≲ ‖u‖_{∞; B_{2r}} + r^{2-d/q} ‖f‖_{L^q(B_{2r})} + r^{1+α} [G]_{α; B_{2r}}`
+$`r^{1+\beta} [\nabla u]_{\beta; B_r} + r \|\nabla u\|_{\infty; B_r}`
+$`\lesssim \|u\|_{\infty; B_{2r}} + r^{2-d/q} \|f\|_{L^q(B_{2r})} + r^{1+\alpha} [G]_{\alpha; B_{2r}}`
 
-of the interior `C^{1,β}` estimate (Gilbarg–Trudinger, Theorem 8.32, for the `sup |u|` form). -/
+of the interior $`C^{1,\beta}` estimate (Gilbarg–Trudinger, Theorem 8.32, for the $`\sup |u|` form).
+-/
 theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
@@ -820,15 +849,18 @@ theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_
 
 /-! ### Normalizing the ellipticity constants
 
-Dividing the coefficients `a` and the data `f`, `G` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` by `λ > 0` does
-not change the weak solutions, and turns the ellipticity constants `λ`, `Λ` into `1`, `Λ / λ`. The
-scaled estimates therefore hold with constants depending on `λ` and `Λ` only through the ratio
-`Λ / λ`, once the data and the Hölder constant of `a` are measured relative to `λ`. -/
+Dividing the coefficients $`a` and the data $`f`, $`G` of
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` by $`\lambda > 0` does not change the
+weak solutions, and turns the ellipticity constants $`\lambda`, $`\Lambda` into $`1`,
+$`\Lambda / \lambda`. The scaled estimates therefore hold with constants depending on $`\lambda` and
+$`\Lambda` only through the ratio $`\Lambda / \lambda`, once the data and the Hölder constant of
+$`a` are measured relative to $`\lambda`. -/
 
-/-- The hypotheses of the scaled interior Schauder estimate for `(a, f, G)` with ellipticity
-constants `λ ≤ Λ ≤ ratio · λ` give those for `(λ⁻¹ a, λ⁻¹ f, λ⁻¹ G)` with constants `1` and
-`ratio`, and the data terms of the estimate for the normalized equation are those of the original
-one divided by `λ`. -/
+/-- The hypotheses of the scaled interior Schauder estimate for $`(a, f, G)` with ellipticity
+constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` give those for
+$`(\lambda^{-1} a, \lambda^{-1} f, \lambda^{-1} G)` with constants $`1` and {lean}`ratio`, and the
+data terms of the estimate for the normalized equation are those of the original one divided by
+$`\lambda`. -/
 private theorem normalized_hypotheses {α : ℝ≥0} {q : ℝ≥0∞} {ratio M : ℝ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -861,26 +893,30 @@ private theorem normalized_hypotheses {α : ℝ≥0} {q : ℝ≥0∞} {ratio M :
   · rw [eLpNorm_const_smul, ENNReal.toReal_mul, toReal_eNorm, NNReal.coe_mul, coe_nnNorm, hnorm]
     field_simp
 
-/-- **The interior Schauder estimate for divergence-form equations, normalized by the
-ellipticity constant.** Let `0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and `β ≤ 1 - d/q`, where
-`d = n + 1` and `d/∞ = 0`. There is a constant `C`, depending only on `n`, `α`, `β`, `q`, a bound
-`ratio` for the ellipticity ratio `Λ / λ` and a bound `M` for `r^α K_a / λ`, such that the
-following holds. Let `Ω ⊆ ℝ^{n+1}` be open and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` in `Ω`. Let `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic with
-constants `λ ≤ Λ ≤ ratio · λ` on `B(x₀, 2r)`, let `a` and `G` be `α`-Hölder on `B(x₀, 2r)` with
-constants `K_a` and `K_G`, where `r^α K_a ≤ M λ`, and let `f ∈ L^q(B(x₀, 2r))`. Write
+/-- *The interior Schauder estimate for divergence-form equations, normalized by the ellipticity
+constant.* Let $`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and
+$`\beta \le 1 - d/q`, where $`d = n + 1` and $`d/\infty = 0`. There is a constant $`C`, depending
+only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, a bound {lean}`ratio` for the ellipticity ratio
+$`\Lambda / \lambda` and a bound {lean}`M` for $`r^{\alpha} K_a / \lambda`, such that the following
+holds. Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` in $`\Omega`. Let
+$`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` on $`B(x_0, 2r)`, let $`a` and $`G` be
+{lean}`α`-Hölder on $`B(x_0, 2r)` with constants $`K_a` and $`K_G`, where
+$`r^{\alpha} K_a \le M \lambda`, and let $`f \in L^q(B(x_0, 2r))`. Write
 
-`Q = r^{-d/2} ‖u‖_{L²(B(x₀, 2r))} + (r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G) / λ`.
+$`Q = r^{-d/2} \|u\|_{L^2(B(x_0, 2r))} + (r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G) / \lambda`.
 
-Then the precise representative of `∇u` is `β`-Hölder on `B(x₀, r)` with constant
-`C r^{-(1+β)} Q`, and `r ‖∇u(x)‖ ≤ C Q` for every `x ∈ B(x₀, r)`.
+Then the precise representative of $`\nabla u` is {lean}`β`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-(1+\beta)} Q`, and $`r \|\nabla u(x)\| \le C Q` for every $`x \in B(x_0, r)`.
 
-Replacing `(a, f, G)` by `(a / λ, f / λ, G / λ)` changes neither the weak solutions nor `Q`, and
-normalizes the ellipticity constants to `1` and `Λ / λ`: the estimate is invariant under
-`a ↦ a / λ`, so `λ` and `Λ` enter only through `Λ / λ`, while the data and the Hölder constant of
-`a` are measured relative to `λ`. Compare
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`, whose
-constant depends on `λ`, `Λ` and a bound for `r^α K_a` separately. -/
+Replacing $`(a, f, G)` by $`(a / \lambda, f / \lambda, G / \lambda)` changes neither the weak
+solutions nor $`Q`, and normalizes the ellipticity constants to $`1` and $`\Lambda / \lambda`: the
+estimate is invariant under $`a \mapsto a / \lambda`, so $`\lambda` and $`\Lambda` enter only
+through $`\Lambda / \lambda`, while the data and the Hölder constant of $`a` are measured relative
+to $`\lambda`. Compare
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`, whose
+constant depends on $`\lambda`, $`\Lambda` and a bound for $`r^{\alpha} K_a` separately. -/
 theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {ratio M : ℝ} :
@@ -923,17 +959,18 @@ theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_
   rw [add_assoc, hQ] at hH hsup
   exact ⟨hH, hsup⟩
 
-/-- **The interior Schauder estimate for divergence-form equations with the supremum of `|u|`,
-normalized by the ellipticity constant.** This is
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul`
-with the scaled `L²` norm of `u` replaced by a bound `M_u` for `|u|` almost everywhere on
-`B(x₀, 2r)`: with `d = n + 1` and the hypotheses there, the precise representative of `∇u` is
-`β`-Hölder on `B(x₀, r)` with constant `C r^{-(1+β)} Q`, and `r ‖∇u(x)‖ ≤ C Q` on `B(x₀, r)`, where
+/-- *The interior Schauder estimate for divergence-form equations with the supremum of $`|u|`,
+normalized by the ellipticity constant.* This is
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_le_mul`
+with the scaled $`L^2` norm of $`u` replaced by a bound $`M_u` for $`|u|` almost everywhere on
+$`B(x_0, 2r)`: with $`d = n + 1` and the hypotheses there, the precise representative of $`\nabla u`
+is {lean}`β`-Hölder on $`B(x_0, r)` with constant $`C r^{-(1+\beta)} Q`, and
+$`r \|\nabla u(x)\| \le C Q` on $`B(x_0, r)`, where
 
-`Q = M_u + (r^{2-d/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G) / λ`,
+$`Q = M_u + (r^{2-d/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G) / \lambda`,
 
-and `C` depends only on `n`, `α`, `β`, `q`, a bound `ratio` for `Λ / λ` and a bound `M` for
-`r^α K_a / λ`. -/
+and $`C` depends only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, a bound {lean}`ratio` for
+$`\Lambda / \lambda` and a bound {lean}`M` for $`r^{\alpha} K_a / \lambda`. -/
 theorem
     exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_le_mul
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)

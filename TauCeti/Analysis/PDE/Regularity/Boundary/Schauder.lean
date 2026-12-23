@@ -22,72 +22,82 @@ import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates up to a flat boundary for divergence-form equations
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}`, let `z₀` lie on its boundary
-hyperplane, and let `u ∈ H¹(U)`, `B(z₀, R) ⊆ U`, vanish on `U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^{n+1}`, let
+$`z_0` lie on its boundary hyperplane, and let $`u \in H^1(U)`, $`B(z_0, R) \subseteq U`, vanish on
+$`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`,
 
-that is `∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩ + ∫ f φ` for every test function `φ` on `U ∩ H`. So `u` has zero
-boundary values on the flat part `B(z₀, R) ∩ ∂H` of the boundary. Suppose that `a` is uniformly
-elliptic with constants `λ`, `Λ` on `B(z₀, R)`, that `a` and `G` are `α`-Hölder there with
-constants `K_a` and `K_G`, where `K_a R^α ≤ M`, and that `f ∈ L^q(B(z₀, R) ∩ H)` with `q ≥ 2`. This
-file proves the `C^{1,γ}` estimate up to the flat boundary: for `0 < γ < 1` with `γ ≤ α` and
-`γ ≤ 1 - (n + 1) / q`, the precise representative of `∇u` for the Lebesgue measure on `H` is
-`γ`-Hölder on `B(z₀, R / 4) ∩ closure H` with constant
+that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle + \int f \varphi`
+for every test function $`\varphi` on $`U \cap H`. So $`u` has zero boundary values on the flat part
+$`B(z_0, R) \cap \partial H` of the boundary. Suppose that $`a` is uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on $`B(z_0, R)`, that $`a` and $`G` are $`\alpha`-Hölder there with constants
+$`K_a` and $`K_G`, where $`K_a R^{\alpha} \le M`, and that $`f \in L^q(B(z_0, R) \cap H)` with
+$`q \ge 2`. This file proves the $`C^{1,\gamma}` estimate up to the flat boundary: for
+$`0 < \gamma < 1` with $`\gamma \le \alpha` and $`\gamma \le 1 - (n + 1) / q`, the precise
+representative of $`\nabla u` for the Lebesgue measure on $`H` is $`\gamma`-Hölder on
+$`B(z_0, R / 4) \cap \operatorname{closure}(H)` with constant
 
-`C (K_G R^{α-γ} + R^{1-(n+1)/q-γ} ‖f‖_{L^q(B_R⁺)} + R^{-(n+1)/2-γ} ‖∇u‖_{L²(B_R⁺)})`,
+$`C (K_G R^{\alpha-\gamma} + R^{1-(n+1)/q-\gamma} \|f\|_{L^q(B_R^+)} + R^{-(n+1)/2-\gamma} \|\nabla u\|_{L^2(B_R^+)})`,
 
-with `B_R⁺ = B(z₀, R) ∩ H`,
+with $`B_R^+ = B(z_0, R) \cap H`,
 
-where `C` depends only on `n`, `α`, `γ`, `q`, `λ`, `Λ` and `M`
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith`). The
-coefficients need no symmetry and no compatibility with the reflection in `∂H`; compare
-`TauCeti.Analysis.PDE.Regularity.Boundary.GradientHolder`, where `a` is invariant under that
-reflection and the odd reflection of `u` reduces the estimate to the interior one. The Hölder set
-contains the boundary points: the gradient extends `γ`-Hölder continuously to the flat boundary.
-This is the boundary counterpart of the interior estimate
-`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
-in the `TauCeti.PDE` namespace.
+where $`C` depends only on $`n`, $`\alpha`, $`\gamma`, $`q`, $`\lambda`, $`\Lambda` and $`M`
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith`).
+The coefficients need no symmetry and no compatibility with the reflection in $`\partial H`; compare
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.GradientHolder`, where $`a` is invariant
+under that reflection and the odd reflection of $`u` reduces the estimate to the interior one. The
+Hölder set contains the boundary points: the gradient extends $`\gamma`-Hölder continuously to the
+flat boundary. This is the boundary counterpart of the interior estimate
+{name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
+in the TauCeti.PDE namespace.
 
 ## The argument
 
-By Campanato's theorem on the half-space, which has density at least one half in every ball
-centred in its closure (in the `TauCeti.MeasureTheory` namespace,
-`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le`), it suffices
-to show that the mean oscillation of `∇u` on `B(x, t) ∩ H` is `O(t^γ)` for every centre
-`x ∈ B(z₀, R / 4) ∩ closure H` and every small radius `t`. Let `d` be the distance from `x` to
-`∂H` and `z` the foot of the perpendicular. On a half-ball `B(z, s) ∩ H` the gradient lies in
-square mean within `O(s^{(n+1)/2+γ})` of a multiple `p_s` of the normal `ν`, by
-`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`.
+By Campanato's theorem on the half-space, which has density at least one half in every ball centred
+in its closure (in the TauCeti.MeasureTheory namespace,
+{name (full := TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le)}`holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le_of_norm_le`),
+it suffices to show that the mean oscillation of $`\nabla u` on $`B(x, t) \cap H` is
+$`O(t^{\gamma})` for every centre $`x \in B(z_0, R / 4) \cap \operatorname{closure}(H)` and every
+small radius $`t`. Let $`d` be the distance from $`x` to $`\partial H` and $`z` the foot of the
+perpendicular. On a half-ball $`B(z, s) \cap H` the gradient lies in square mean within
+$`O(s^{(n+1)/2+\gamma})` of a multiple $`p_s` of the normal $`\nu`, by
+{name (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith)}`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`.
 
-* If `t` is not small compared with `d`, then `B(x, t) ∩ H` lies in a half-ball `B(z, s) ∩ H` with
-  `s` comparable to `t`, and the boundary decay at `z` bounds the oscillation.
-* If `t` is small compared with `d`, then `B(x, d) ⊆ H` and the interior decay applies. It is
-  applied to `u - ⟪p, ·⟫` with `p = p_{2d}`, which solves the equation with `G` replaced by the
-  field `G - a p`, of Hölder constant `K_G + K_a ‖p‖`. Its energy on `B(x, d)` is the square mean
-  distance of `∇u` from `p`, which the boundary decay at `z` bounds by `O(d^{n+1+2γ})`, so the
-  interior excess decay from scale `d` down to scale `t`
-  (`TauCeti.PDE.exists_setIntegral_norm_gradient_sub_setAverage_sq_le_of_holderOnWith`) gives
-  `O(t^{n+1+2γ})`. The size of `p` is controlled by the Morrey decay at `z`
-  (`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith`). Points far from
-  `∂H` compared with `R` are handled by the interior decay applied to `u` itself.
+* If $`t` is not small compared with $`d`, then $`B(x, t) \cap H` lies in a half-ball
+  $`B(z, s) \cap H` with $`s` comparable to $`t`, and the boundary decay at $`z` bounds the
+  oscillation.
+* If $`t` is small compared with $`d`, then $`B(x, d) \subseteq H` and the interior decay applies.
+  It is applied to $`u - \langle p, \cdot \rangle` with $`p = p_{2d}`, which solves the equation
+  with $`G` replaced by the field $`G - a p`, of Hölder constant $`K_G + K_a \|p\|`. Its energy on
+  $`B(x, d)` is the square mean distance of $`\nabla u` from $`p`, which the boundary decay at $`z`
+  bounds by $`O(d^{n+1+2\gamma})`, so the interior excess decay from scale $`d` down to scale $`t`
+  ({name}`TauCeti.PDE.exists_setIntegral_norm_gradient_sub_setAverage_sq_le_of_holderOnWith`) gives
+  $`O(t^{n+1+2\gamma})`. The size of $`p` is controlled by the Morrey decay at $`z`
+  ({name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith`). Points
+  far from $`\partial H` compared with $`R` are handled by the interior decay applied to $`u`
+  itself.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
-* `exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith`: the `C^{1,γ}`
-  estimate up to a flat boundary.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith)}`exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith`:
+  the $`C^{1,\gamma}` estimate up to a flat boundary.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.33.
 -/
 
@@ -110,10 +120,13 @@ variable {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n 
   {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {z₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} {α Ka KG : ℝ≥0}
 
-/-- **Subtracting a linear function.** Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on
-`Ω`, and let `B ⊆ Ω ∩ B(z₀, R)` be open, with `a` uniformly elliptic on `B` and `a`, `G` Hölder on
-`B(z₀, R)`. For a constant vector `p`, the restriction of `u - ⟪p, ·⟫` to `B` lies in `H¹(B)`, has
-gradient `∇u - p`, and solves `-∂ᵢ(aⁱʲ ∂ⱼv) = f - div (G - a p)` weakly on `B`. -/
+/-- *Subtracting a linear function.* Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`\Omega`, and let
+$`B \subseteq \Omega \cap B(z_0, R)` be open, with {lean}`a` uniformly elliptic on {lean}`B` and
+{lean}`a`, {lean}`G` Hölder on $`B(z_0, R)`. For a constant vector {lean}`p`, the restriction of
+$`u - \langle p, \cdot \rangle` to {lean}`B` lies in $`H^1(B)`, has gradient $`\nabla u - p`, and
+solves $`-\partial_i(a^{ij} \partial_j v) = f - \operatorname{div} (G - a p)` weakly on {lean}`B`.
+-/
 private theorem exists_gradient_ae_eq_sub_and_energyFormH1
     {Omega B : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (hB : B ≤ Omega)
     (hBR : (B : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z₀ R) {lam Lam : ℝ}
@@ -178,14 +191,16 @@ private theorem exists_gradient_ae_eq_sub_and_energyFormH1
     ring
 
 
-/-- **Interior decay of the excess over a constant vector.** Let `0 < γ < 1` with `γ ≤ α`. There are
-`θ ∈ (0, 1]` and `C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that the following
-holds. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `Ω`, with `a` uniformly elliptic
-on `B(z₀, R)`, `a` and `G` `α`-Hölder there with constants `K_a`, `K_G`, `K_a R^α ≤ M`. Let
-`B(x, r) ⊆ Ω ∩ B(z₀, R)` and let `p` be a constant vector. If the data with the field `G - a p`
-decay like `s^{2α} (K_G + K_a ‖p‖)² s^{n+1} + 4 s² ∫_{B(x, s)} f² ≤ W (s / r)^{n+1+2γ}` for
-`0 < s ≤ r`, and `∫_{B(x, r)} ‖∇u - p‖² ≤ W`, then for `0 < t ≤ θ r` some constant vector `c` has
-`∫_{B(x, t)} ‖∇u - c‖² ≤ C W (t / r)^{n+1+2γ}`. -/
+/-- *Interior decay of the excess over a constant vector.* Let $`0 < \gamma < 1` with
+$`\gamma \le \alpha`. There are $`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`,
+{lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`\Omega`, with $`a` uniformly elliptic on $`B(z_0, R)`, $`a` and $`G` {lean}`α`-Hölder there with
+constants $`K_a`, $`K_G`, $`K_a R^{\alpha} \le M`. Let $`B(x, r) \subseteq \Omega \cap B(z_0, R)`
+and let $`p` be a constant vector. If the data with the field $`G - a p` decay like
+$`s^{2\alpha} (K_G + K_a \|p\|)^2 s^{n+1} + 4 s^2 \int_{B(x, s)} f^2 \le W (s / r)^{n+1+2\gamma}`
+for $`0 < s \le r`, and $`\int_{B(x, r)} \|\nabla u - p\|^2 \le W`, then for $`0 < t \le \theta r`
+some constant vector $`c` has $`\int_{B(x, t)} \|\nabla u - c\|^2 \le C W (t / r)^{n+1+2\gamma}`. -/
 private theorem exists_setIntegral_ball_norm_gradient_sub_sq_le_of_sub {α : ℝ≥0} {γ : ℝ}
     (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -241,15 +256,17 @@ end Affine
 
 section Decay
 
-/-- **The data on a ball, for a datum on a half-ball.** Let `f ∈ L^q(B(z₀, R) ∩ H)` with `q ≥ 2`,
-let `γ ≤ α` and `γ ≤ 1 - (n + 1) / q`, and let `Q` bound both `ρ^{α-γ} K` and
-`ρ^{1-(n+1)/q-γ} ‖f‖_{L^q(B(z₀, R) ∩ H)}`. If `B(w, r) ⊆ B(z₀, R)` with `0 < r ≤ ρ`, then
+/-- *The data on a ball, for a datum on a half-ball.* Let $`f \in L^q(B(z_0, R) \cap H)` with
+$`q \ge 2`, let $`\gamma \le \alpha` and $`\gamma \le 1 - (n + 1) / q`, and let {lean}`Q` bound both
+$`\rho^{\alpha-\gamma} K` and $`\rho^{1-(n+1)/q-\gamma} \|f\|_{L^q(B(z_0, R) \cap H)}`. If
+$`B(w, r) \subseteq B(z_0, R)` with $`0 < r \le \rho`, then
 
-`r^{2α} K² r^{n+1} + 4 r² ∫_{B(w, r) ∩ H} f²`
-`  ≤ (1 + 4 ω^{1-2/q}) (ρ^{(n+1)/2+γ} Q)² (r / ρ)^{n+1+2γ}`,
+$`r^{2\alpha} K^2 r^{n+1} + 4 r^2 \int_{B(w, r) \cap H} f^2`
+$`\le (1 + 4 \omega^{1-2/q}) (\rho^{(n+1)/2+\gamma} Q)^2 (r / \rho)^{n+1+2\gamma}`,
 
-where `ω` is the volume of the unit ball. This is
-`TauCeti.PDE.rpow_mul_add_mul_setIntegral_sq_le` for the extension of `f` by zero off `H`. -/
+where $`\omega` is the volume of the unit ball. This is
+{name}`TauCeti.PDE.rpow_mul_add_mul_setIntegral_sq_le` for the extension of {lean}`f` by zero off
+{lean}`H`. -/
 private theorem rpow_mul_add_mul_setIntegral_inter_sq_le
     {H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {z₀ w : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} {q : ℝ≥0∞} (hq : 2 ≤ q)
@@ -281,15 +298,18 @@ private theorem rpow_mul_add_mul_setIntegral_inter_sq_le
   exact rpow_mul_add_mul_setIntegral_sq_le hq hf' hγα hγq hK hKQ (by rwa [hnorm]) hr hrρ hsub
 
 
-/-- **Decay at the boundary points of a half-ball.** In the setting of the main theorem, there are
-`θ ∈ (0, 1]` and `C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that at every point
-`z` of the boundary hyperplane in `B(z₀, R / 2)` and for `0 < s ≤ θ R / 2`, with
-`B_s⁺ = B(z, s) ∩ H` and `p_s` the multiple of `ν` closest to `∇u` in `L²(B_s⁺)`,
+/-- *Decay at the boundary points of a half-ball.* In the setting of the main theorem, there are
+$`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that at every point $`z` of the boundary hyperplane in
+$`B(z_0, R / 2)` and for $`0 < s \le \theta R / 2`, with $`B_s^+ = B(z, s) \cap H` and $`p_s` the
+multiple of $`\nu` closest to $`\nabla u` in $`L^2(B_s^+)`,
 
-`∫_{B_s⁺} ‖∇u - p_s‖² ≤ C V (2 s / R)^{n+1+2γ}` and `∫_{B_s⁺} ‖∇u‖² ≤ C V (2 s / R)^{n+1}`,
+$`\int_{B_s^+} \|\nabla u - p_s\|^2 \le C V (2 s / R)^{n+1+2\gamma}` and
+$`\int_{B_s^+} \|\nabla u\|^2 \le C V (2 s / R)^{n+1}`,
 
-where `V = ∫_{B(z₀, R) ∩ H} ‖∇u‖² + c₁ (R^{(n+1)/2+γ} Q₀)²` with
-`Q₀ = K_G R^{α-γ} + R^{1-(n+1)/q-γ} ‖f‖_{L^q(B(z₀, R) ∩ H)}` and `c₁ = 1 + 4 ω^{1-2/q}`. -/
+where $`V = \int_{B(z_0, R) \cap H} \|\nabla u\|^2 + c_1 (R^{(n+1)/2+\gamma} Q_0)^2` with
+$`Q_0 = K_G R^{\alpha-\gamma} + R^{1-(n+1)/q-\gamma} \|f\|_{L^q(B(z_0, R) \cap H)}` and
+$`c_1 = 1 + 4 \omega^{1-2/q}`. -/
 private theorem exists_boundary_decay {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1)
     {q : ℝ≥0∞} (hq : 2 ≤ q) (hγq : γ ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -397,12 +417,15 @@ private theorem exists_boundary_decay {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (
     exact le_add_of_nonneg_left hC₁
 
 
-/-- **Decay at the interior balls of a half-ball.** In the setting of the main theorem, there are
-`θ ∈ (0, 1]` and `C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that the following
-holds for every ball `B(x, r) ⊆ B(z₀, R) ∩ H` and every constant vector `p`. Let
-`Q₀ = K_G R^{α-γ} + R^{1-(n+1)/q-γ} ‖f‖_{L^q(B(z₀, R) ∩ H)}` and `c₁ = 1 + 4 ω^{1-2/q}`. If
-`c₁ (r^{(n+1)/2+γ} (Q₀ + R^{α-γ} K_a ‖p‖))² ≤ W` and `∫_{B(x, r)} ‖∇u - p‖² ≤ W`, then for
-`0 < t ≤ θ r` some constant vector `c` has `∫_{B(x, t)} ‖∇u - c‖² ≤ C W (t / r)^{n+1+2γ}`. -/
+/-- *Decay at the interior balls of a half-ball.* In the setting of the main theorem, there are
+$`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that the following holds for every ball
+$`B(x, r) \subseteq B(z_0, R) \cap H` and every constant vector $`p`. Let
+$`Q_0 = K_G R^{\alpha-\gamma} + R^{1-(n+1)/q-\gamma} \|f\|_{L^q(B(z_0, R) \cap H)}` and
+$`c_1 = 1 + 4 \omega^{1-2/q}`. If
+$`c_1 (r^{(n+1)/2+\gamma} (Q_0 + R^{\alpha-\gamma} K_a \|p\|))^2 \le W` and
+$`\int_{B(x, r)} \|\nabla u - p\|^2 \le W`, then for $`0 < t \le \theta r` some constant vector $`c`
+has $`\int_{B(x, t)} \|\nabla u - c\|^2 \le C W (t / r)^{n+1+2\gamma}`. -/
 private theorem exists_interior_decay {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1)
     {q : ℝ≥0∞} (hq : 2 ≤ q) (hγq : γ ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -496,9 +519,9 @@ section Oscillation
 variable {g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {H : Set (EuclideanSpace ℝ (Fin (n + 1)))} {x z : EuclideanSpace ℝ (Fin (n + 1))}
 
-/-- **Balls large compared with the distance to the boundary.** If `x` lies at distance `d` from a
-boundary point `z` and `θ' d < t`, then `B(x, t) ∩ H` lies in the half-ball `B(z, 2 t / θ') ∩ H`,
-where the boundary decay at `z` applies. -/
+/-- *Balls large compared with the distance to the boundary.* If {lean}`x` lies at distance
+{lean}`d` from a boundary point {lean}`z` and $`\theta' d < t`, then $`B(x, t) \cap H` lies in the
+half-ball $`B(z, 2 t / \theta') \cap H`, where the boundary decay at {lean}`z` applies. -/
 private theorem exists_setIntegral_sub_sq_le_of_lt {P : ℝ → EuclideanSpace ℝ (Fin (n + 1))}
     {R θ θ' C V t d e : ℝ} (hθ' : 0 < θ') (hθ'1 : θ' ≤ 1) (hR : 0 < R) (ht : 0 < t)
     (hxz : dist x z = d) (hdt : θ' * d < t) (htκ : t ≤ θ' * θ / 4 * R)
@@ -523,13 +546,13 @@ private theorem exists_setIntegral_sub_sq_le_of_lt {P : ℝ → EuclideanSpace �
     ring
 
 
-/-- **The shifted data at a ball of radius `d`.** With `m = n + 1` and `a = m / 2 + γ`, if
-`0 ≤ R^α K ≤ M`, `R^m P² ≤ K_p V` and `c₁ (R^a Q₀)² ≤ V`, then
+/-- *The shifted data at a ball of radius {lean}`d`.* With $`m = n + 1` and $`a = m / 2 + \gamma`,
+if $`0 \le R^{\alpha} K \le M`, $`R^m P^2 \le K_p V` and $`c_1 (R^a Q_0)^2 \le V`, then
 
-`c₁ (d^a (Q₀ + R^{α-γ} K P))² ≤ (2 + 2 c₁ M² K_p) V (d / R)^{m+2γ}`.
+$`c_1 (d^a (Q_0 + R^{\alpha-\gamma} K P))^2 \le (2 + 2 c_1 M^2 K_p) V (d / R)^{m+2\gamma}`.
 
-This is the data term of the equation for `u - ⟪p, ·⟫`, whose field `G - a p` has the Hölder
-constant `K_G + K_a ‖p‖`. -/
+This is the data term of the equation for $`u - \langle p, \cdot \rangle`, whose field $`G - a p`
+has the Hölder constant $`K_G + K_a \|p\|`. -/
 private theorem mul_sq_rpow_mul_add_le {c₁ d R Q₀ K P M V Kp γ α : ℝ} (hd : 0 < d) (hR : 0 < R)
     (hc₁ : 0 ≤ c₁) (hK : 0 ≤ K) (hKM : K * R ^ α ≤ M)
     (hPV : R ^ ((n : ℝ) + 1) * P ^ 2 ≤ Kp * V)
@@ -579,10 +602,10 @@ private theorem mul_sq_rpow_mul_add_le {c₁ d R Q₀ K P M V Kp γ α : ℝ} (h
         gcongr
     _ = (2 + 2 * c₁ * M ^ 2 * Kp) * V := by ring
 
-/-- **The size of the normal part of the average gradient.** If
-`‖p‖ ≤ √(C V (2d / (R / 2))^{n+1} / (ω (2d)^{n+1} / 2))`, the bound that
-`norm_setAverage_closedBall_restrict_le_sqrt` gives for an average over a half-ball of radius `2d`,
-then `R^{n+1} ‖p‖² ≤ 2^{n+2} C V / ω`, here written `w₁`. -/
+/-- *The size of the normal part of the average gradient.* If
+$`\|p\| \le \sqrt{C V (2d / (R / 2))^{n+1} / (\omega (2d)^{n+1} / 2)}`, the bound that
+{name}`norm_setAverage_closedBall_restrict_le_sqrt` gives for an average over a half-ball of radius
+$`2d`, then $`R^{n+1} \|p\|^2 \le 2^{n+2} C V / \omega`, here written {lean}`w₁`. -/
 private theorem rpow_mul_norm_sq_le {p : EuclideanSpace ℝ (Fin (n + 1))} {d R C V w₁ : ℝ}
     (hd : 0 < d) (hR : 0 < R) (hw₁ : 0 < w₁) (hC : 0 ≤ C) (hV : 0 ≤ V)
     (hp : ‖p‖ ≤ √(C * V * (2 * d / (R / 2)) ^ ((n : ℝ) + 1) / (2⁻¹ * ((2 * d) ^ (n + 1) * w₁)))) :
@@ -605,12 +628,13 @@ private theorem rpow_mul_norm_sq_le {p : EuclideanSpace ℝ (Fin (n + 1))} {d R 
     _ = 2 ^ (n + 2) * C * V / w₁ / R ^ ((n : ℝ) + 1) := Real.sq_sqrt (by positivity)
 
 
-/-- **Small balls near the boundary.** Let `x` be at distance `d` from the boundary point `z`, with
-`B(x, d) ⊆ B(z, 2d) ∩ H`, and let `S = B(z, 2d) ∩ H`. Suppose that the boundary decay at `z` bounds
-`∫_S ‖g - p‖²`, that `‖p‖` obeys the bound of `rpow_mul_norm_sq_le`, and that the interior decay
-holds on `B(x, d)` for the excess over `p`, with the shifted data of `mul_sq_rpow_mul_add_le`, at
-the radius `t ≥ 0`. Then some constant vector `c` has
-`∫_{B(x, t)} ‖g - c‖² ≤ C' V (t / R)^{n+1+2γ}`, with `C'` depending only on the constants. -/
+/-- *Small balls near the boundary.* Let {lean}`x` be at distance {lean}`d` from the boundary point
+{lean}`z`, with $`B(x, d) \subseteq B(z, 2d) \cap H`, and let $`S = B(z, 2d) \cap H`. Suppose that
+the boundary decay at {lean}`z` bounds $`\int_S \|g - p\|^2`, that $`\|p\|` obeys the bound of
+{name}`rpow_mul_norm_sq_le`, and that the interior decay holds on $`B(x, d)` for the excess over
+{lean}`p`, with the shifted data of {name}`mul_sq_rpow_mul_add_le`, at the radius $`t \ge 0`. Then
+some constant vector $`c` has $`\int_{B(x, t)} \|g - c\|^2 \le C' V (t / R)^{n+1+2\gamma}`, with
+$`C'` depending only on the constants. -/
 private theorem exists_setIntegral_ball_sub_sq_le_of_near {p : EuclideanSpace ℝ (Fin (n + 1))}
     {R C Ci V d c₁ Q₀ Ka M w₁ γ α t : ℝ} (hd : 0 < d) (hR : 0 < R) (hw₁ : 0 < w₁) (ht : 0 ≤ t)
     (hc₁ : 0 ≤ c₁) (hKa : 0 ≤ Ka) (hKaM : Ka * R ^ α ≤ M) (hC : 0 ≤ C)
@@ -661,9 +685,9 @@ end Oscillation
 
 section Constants
 
-/-- The mean oscillation bound in scaled form: with `a = (n + 1) / 2 + γ`,
-`√(K V (t / R)^{n+1+2γ} / (|B(0, t)| / 2)) = √(2 K / ω) (√V R^{-a}) t^γ`, where
-`|B(0, t)| = t^{n+1} ω`. -/
+/-- The mean oscillation bound in scaled form: with $`a = (n + 1) / 2 + \gamma`,
+$`\sqrt{K V (t / R)^{n+1+2\gamma} / (|B(0, t)| / 2)} = \sqrt{2 K / \omega} (\sqrt{V} R^{-a}) t^{\gamma}`,
+where $`|B(0, t)| = t^{n+1} \omega`. -/
 private theorem sqrt_mul_rpow_div_eq {K V t R w₁ γ : ℝ} (hK : 0 ≤ K) (hV : 0 ≤ V) (ht : 0 < t)
     (hR : 0 < R) (hw₁ : 0 < w₁) :
     √(K * V * (t / R) ^ ((n : ℝ) + 1 + 2 * γ) / (2⁻¹ * (t ^ (n + 1) * w₁))) =
@@ -688,8 +712,9 @@ private theorem sqrt_mul_rpow_div_eq {K V t R w₁ γ : ℝ} (hK : 0 ≤ K) (hV 
   have : 0 < R ^ ((n : ℝ) + 1 + 2 * γ) := Real.rpow_pos_of_pos hR _
   field_simp
 
-/-- The average bound in scaled form: with `ρ = κ R` and `a = (n + 1) / 2 + γ`,
-`√(Φ / (|B(0, ρ)| / 2)) ρ^{-γ} = √(2 / ω) κ^{-a} (R^{-a} √Φ)`, where `|B(0, ρ)| = ρ^{n+1} ω`. -/
+/-- The average bound in scaled form: with $`\rho = \kappa R` and $`a = (n + 1) / 2 + \gamma`,
+$`\sqrt{\Phi / (|B(0, \rho)| / 2)} \rho^{-\gamma} = \sqrt{2 / \omega} \kappa^{-a} (R^{-a} \sqrt{\Phi})`,
+where $`|B(0, \rho)| = \rho^{n+1} \omega`. -/
 private theorem sqrt_div_mul_rpow_neg_eq {Φ κ R w₁ γ : ℝ} (hΦ : 0 ≤ Φ) (hκ : 0 < κ) (hR : 0 < R)
     (hw₁ : 0 < w₁) :
     √(Φ / (2⁻¹ * ((κ * R) ^ (n + 1) * w₁))) * (κ * R) ^ (-γ) =
@@ -717,8 +742,8 @@ private theorem sqrt_div_mul_rpow_neg_eq {Φ κ R w₁ γ : ℝ} (hΦ : 0 ≤ Φ
   have : 0 < (κ * R) ^ (n + 1) := by positivity
   field_simp
 
-/-- `√(Φ + c (R^a Q)²) R^{-a} ≤ (1 + √c) (Q + R^{-a} √Φ)` for `R > 0` and nonnegative `Φ`, `c`,
-`Q`. -/
+/-- $`\sqrt{\Phi + c (R^a Q)^2} R^{-a} \le (1 + \sqrt{c}) (Q + R^{-a} \sqrt{\Phi})` for $`R > 0` and
+nonnegative {lean}`Φ`, {lean}`c`, {lean}`Q`. -/
 private theorem sqrt_add_mul_sq_mul_rpow_neg_le {Φ c R Q a : ℝ} (hΦ : 0 ≤ Φ) (hc : 0 ≤ c)
     (hR : 0 < R) (hQ : 0 ≤ Q) :
     √(Φ + c * (R ^ a * Q) ^ 2) * R ^ (-a) ≤ (1 + √c) * (Q + R ^ (-a) * √Φ) := by
@@ -740,22 +765,24 @@ private theorem sqrt_add_mul_sq_mul_rpow_neg_le {Φ c R Q a : ℝ} (hΦ : 0 ≤ 
 
 end Constants
 
-/-- **Oscillation at the points of a half-ball.** In the setting of the main theorem, there are
-`K ≥ 0` and `κ ∈ (0, 1 / 4]`, depending only on `n`, `α`, `γ`, `q`, `λ`, `Λ` and `M`, such that for
-every `x ∈ B(z₀, R / 4)` in the closed half-space and every `0 < t ≤ κ R` some set
-`D ⊆ B(z₀, R)` containing `B(x, t) ∩ H` and some constant vector `p` have
+/-- *Oscillation at the points of a half-ball.* In the setting of the main theorem, there are
+$`K \ge 0` and $`\kappa \in (0, 1 / 4]`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`,
+{lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`, such that for every $`x \in B(z_0, R / 4)` in the
+closed half-space and every $`0 < t \le \kappa R` some set $`D \subseteq B(z_0, R)` containing
+$`B(x, t) \cap H` and some constant vector $`p` have
 
-`∫_D ‖∇u - p‖² ≤ K V (t / R)^{n+1+2γ}`,
+$`\int_D \|\nabla u - p\|^2 \le K V (t / R)^{n+1+2\gamma}`,
 
-where `V = ∫_{B(z₀, R) ∩ H} ‖∇u‖² + c₁ (R^{(n+1)/2+γ} Q₀)²` with
-`Q₀ = K_G R^{α-γ} + R^{1-(n+1)/q-γ} ‖f‖_{L^q(B(z₀, R) ∩ H)}` and `c₁ = 1 + 4 ω^{1-2/q}`.
+where $`V = \int_{B(z_0, R) \cap H} \|\nabla u\|^2 + c_1 (R^{(n+1)/2+\gamma} Q_0)^2` with
+$`Q_0 = K_G R^{\alpha-\gamma} + R^{1-(n+1)/q-\gamma} \|f\|_{L^q(B(z_0, R) \cap H)}` and
+$`c_1 = 1 + 4 \omega^{1-2/q}`.
 
-Let `d` be the distance from `x` to the boundary hyperplane and `z` the foot of the perpendicular.
-If `t` is large compared with `d`, then `D` is a half-ball around `z`
-(`exists_setIntegral_sub_sq_le_of_lt`). Otherwise `D = B(x, t)`: for `d` small compared with `R`
-the interior decay applies to the excess over the normal vector `p_{2d}` of the boundary decay at
-`z` (`exists_setIntegral_ball_sub_sq_le_of_near`), and for `d` comparable with `R` it applies on a
-ball of radius comparable with `R` to the gradient itself. -/
+Let $`d` be the distance from $`x` to the boundary hyperplane and $`z` the foot of the
+perpendicular. If $`t` is large compared with $`d`, then $`D` is a half-ball around $`z`
+({name}`exists_setIntegral_sub_sq_le_of_lt`). Otherwise $`D = B(x, t)`: for $`d` small compared with
+$`R` the interior decay applies to the excess over the normal vector $`p_{2d}` of the boundary decay
+at $`z` ({name}`exists_setIntegral_ball_sub_sq_le_of_near`), and for $`d` comparable with $`R` it
+applies on a ball of radius comparable with $`R` to the gradient itself. -/
 private theorem exists_setIntegral_norm_gradient_sub_sq_le {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ)
     (hγα : γ ≤ α) (hγ1 : γ < 1) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hγq : γ ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :
@@ -895,28 +922,33 @@ private theorem exists_setIntegral_norm_gradient_sub_sq_le {α : ℝ≥0} {γ : 
     exact ⟨ball x t, c, inter_subset_left, htx,
       hc'.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) hV0) htR)⟩
 
-/-- **The `C^{1,γ}` estimate up to a flat boundary for divergence-form equations.** Let `0 < γ < 1`
-with `γ ≤ α`, let `2 ≤ q ≤ ∞` and `γ ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`. There is a
-constant `C`, depending only on `n`, `α`, `γ`, `q`, `λ`, `Λ` and `M`, such that the following holds.
-Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z₀` lie on its boundary hyperplane, and let
-`u ∈ H¹(U)`, `B(z₀, R) ⊆ U`, vanish on `U ∖ H` and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on
-`U ∩ H`, that is `∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩ + ∫ f φ` for every test function `φ` on `U ∩ H`. Let `a`
-be uniformly elliptic with constants `λ`, `Λ` on `B(z₀, R)`, let `a` and `G` be `α`-Hölder there
-with constants `K_a` and `K_G`, the oscillation of `a` measured in the operator norm of the attached
-bilinear forms, where `K_a R^α ≤ M`, and let `f ∈ L^q(B(z₀, R) ∩ H)`. Then the precise
-representative of `∇u` for the Lebesgue measure on `H` is `γ`-Hölder on
-`B(z₀, R / 4) ∩ closure H`, the part of the ball in the closed half-space, with constant
+/-- *The $`C^{1,\gamma}` estimate up to a flat boundary for divergence-form equations.* Let
+$`0 < \gamma < 1` with $`\gamma \le \alpha`, let $`2 \le q \le \infty` and
+$`\gamma \le 1 - (n + 1) / q`, where $`(n + 1) / \infty = 0`. There is a constant $`C`, depending
+only on {lean}`n`, {lean}`α`, {lean}`γ`, {lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`, such that
+the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let
+$`z_0` lie on its boundary hyperplane, and let $`u \in H^1(U)`, $`B(z_0, R) \subseteq U`, vanish on
+$`U \setminus H` and solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`U \cap H`, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle + \int f \varphi`
+for every test function $`\varphi` on $`U \cap H`. Let $`a` be uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on $`B(z_0, R)`, let $`a` and $`G` be {lean}`α`-Hölder there with constants
+$`K_a` and $`K_G`, the oscillation of $`a` measured in the operator norm of the attached bilinear
+forms, where $`K_a R^{\alpha} \le M`, and let $`f \in L^q(B(z_0, R) \cap H)`. Then the precise
+representative of $`\nabla u` for the Lebesgue measure on $`H` is {lean}`γ`-Hölder on
+$`B(z_0, R / 4) \cap \operatorname{closure}(H)`, the part of the ball in the closed half-space, with
+constant
 
-`C (K_G R^{α-γ} + R^{1-(n+1)/q-γ} ‖f‖_{L^q(B_R⁺)} + R^{-(n+1)/2-γ} ‖∇u‖_{L²(B_R⁺)})`,
+$`C (K_G R^{\alpha-\gamma} + R^{1-(n+1)/q-\gamma} \|f\|_{L^q(B_R^+)} + R^{-(n+1)/2-\gamma} \|\nabla u\|_{L^2(B_R^+)})`,
 
-where `B_R⁺ = B(z₀, R) ∩ H`.
+where $`B_R^+ = B(z_0, R) \cap H`.
 
-Every term scales like `[∇u]_γ`, so the estimate is invariant under dilations. The coefficients
-need no symmetry. At the points of `B(z₀, R) ∩ H` the precise representative is the limit of the
-averages of `∇u` over small balls, which is `∇u` almost everywhere by Lebesgue's differentiation
-theorem, so `∇u` extends `γ`-Hölder continuously up to the flat part of the boundary. The largest
-admissible exponent is `γ = min α (1 - (n + 1) / q)` when this is less
-than `1`, which needs `q > n + 1`. -/
+Every term scales like $`[\nabla u]_{\gamma}`, so the estimate is invariant under dilations. The
+coefficients need no symmetry. At the points of $`B(z_0, R) \cap H` the precise representative is
+the limit of the averages of $`\nabla u` over small balls, which is $`\nabla u` almost everywhere by
+Lebesgue's differentiation theorem, so $`\nabla u` extends {lean}`γ`-Hölder continuously up to the
+flat part of the boundary. The largest admissible exponent is
+$`\gamma = \min \alpha (1 - (n + 1) / q)` when this is less than $`1`, which needs $`q > n + 1`. -/
 theorem exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith
     {α γ : ℝ≥0} (hγ : 0 < γ) (hγ1 : γ < 1) (hγα : γ ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hγq : (γ : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {lam Lam M : ℝ} :

@@ -14,79 +14,89 @@ import TauCeti.Analysis.PDE.Ellipticity.Mollification
 import TauCeti.Analysis.Sobolev.FiniteMeasure
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Sarason
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet estimate with small mean oscillation at one radius
+# The $`W^{2,p}` Dirichlet estimate with small mean oscillation at one radius
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary, let `W` be an open set
-containing `closure Ω`, and let
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,1}` graph boundary, let
+$`W` be an open set containing $`\operatorname{closure}(\Omega)`, and let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$`L u = \operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u`
 
-have a measurable principal coefficient `A`, neither symmetric nor continuous in general, bounded
-by `Λ` on `ℝ^{n+1}` and elliptic with constant `λ > 0` on `W`, and measurable lower-order
-coefficients with `‖b‖ ≤ β`, `|c| ≤ κ` and `c ≤ 0` on `Ω`. This file proves that for every
-`1 < p < ∞` and every radius `r₀ > 0` there are a threshold `δ > 0` and a constant `C` such that
-every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` satisfies
+have a measurable principal coefficient $`A`, neither symmetric nor continuous in general, bounded
+by $`\Lambda` on $`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda > 0` on $`W`, and
+measurable lower-order coefficients with $`\|b\| \le \beta`, $`|c| \le \kappa` and $`c \le 0` on
+$`\Omega`. This file proves that for every $`1 < p < \infty` and every radius $`r_0 > 0` there are a
+threshold $`\delta > 0` and a constant $`C` such that every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` satisfies
 
-`‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}`
+$`\|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}`
 
-for all such coefficients whose VMO modulus at the single radius `r₀` is at most `δ`
-(in the `TauCeti.PDE` namespace,
-`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`).
-Nothing is assumed about the mean oscillation of `A` above the radius `r₀`, and `A` need not have
-vanishing mean oscillation: smallness at the one radius `r₀` suffices.
+for all such coefficients whose VMO modulus at the single radius $`r_0` is at most $`\delta` (in the
+TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le)}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`).
+Nothing is assumed about the mean oscillation of $`A` above the radius $`r_0`, and $`A` need not
+have vanishing mean oscillation: smallness at the one radius $`r_0` suffices.
 
-Dividing `A`, `b`, `c` and `f` by `λ` does not change the solutions, so the estimate also holds in
-the form `λ ‖u‖_{W^{2,p}(Ω)} ≤ C ‖L u‖_{Lᵖ(Ω)}` for all `λ > 0` at once, with `δ` and `C`
-depending on the coefficients only through a bound `K ≥ Λ / λ`, the normalized bounds
-`‖b‖ / λ ≤ β` and `|c| / λ ≤ κ`, and the normalized VMO modulus `η_A(r₀) / λ ≤ δ` (in the
-`TauCeti.PDE` namespace,
-`exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`).
+Dividing $`A`, $`b`, $`c` and $`f` by $`\lambda` does not change the solutions, so the estimate also
+holds in the form $`\lambda \|u\|_{W^{2,p}(\Omega)} \le C \|L u\|_{L^p(\Omega)}` for all
+$`\lambda > 0` at once, with $`\delta` and $`C` depending on the coefficients only through a bound
+$`K \ge \Lambda / \lambda`, the normalized bounds $`\|b\| / \lambda \le \beta` and
+$`|c| / \lambda \le \kappa`, and the normalized VMO modulus $`\eta_A(r_0) / \lambda \le \delta` (in
+the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le)}`exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`).
 
 This complements the two estimates of
-`TauCeti/Analysis/PDE/Regularity/Hessian/Dirichlet/VanishingMeanOscillation.lean`, both in the
-`TauCeti.PDE` namespace. For `p ≥ n + 1` the Aleksandrov–Bakelman–Pucci estimate gives the same
-conclusion with a threshold independent of `r₀`
-(`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`);
-for every `p` the compactness argument gives it with a constant depending on a whole VMO modulus
-`η_A ≤ η`
-(`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`).
-Here the threshold depends on `r₀`, as do all the constants.
+{module}`TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.VanishingMeanOscillation`, both in the
+TauCeti.PDE namespace. For $`p \ge n + 1` the Aleksandrov–Bakelman–Pucci estimate gives the same
+conclusion with a threshold independent of $`r_0`
+({name (full := TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le)}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`);
+for every $`p` the compactness argument gives it with a constant depending on a whole VMO modulus
+$`\eta_A \le \eta`
+({name (full := TauCeti.PDE.exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le)}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_forall_vmoModulus_le`).
+Here the threshold depends on $`r_0`, as do all the constants.
 
 ## The argument
 
-Mollify `A` with a normalized bump of radius `ρ = min (ε / 2) r₀`, where the `ε`-thickening of
-`closure Ω` lies in `W`. The mollification `Ã` is bounded by `Λ`, elliptic with constant `λ` on the
-`ε / 2`-thickening `W'` of `closure Ω` (`ContDiffBump.mul_norm_sq_le_inner_normed_convolution`),
-and its increments are bounded in terms of `Λ`, `ρ` and the kernel only, so all mollified fields
-share one VMO modulus `η` (`ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_le`).
-The estimate uniform in the VMO modulus therefore applies to `Ã` at any exponent `s`, with a
-constant independent of `A`.
+Mollify $`A` with a normalized bump of radius $`\rho = \min (\varepsilon / 2) r_0`, where the
+$`\varepsilon`-thickening of $`\operatorname{closure}(\Omega)` lies in $`W`. The mollification
+{forward_lean}`Ã` is bounded by $`\Lambda`, elliptic with constant $`\lambda` on the
+$`\varepsilon / 2`-thickening $`W'` of $`\operatorname{closure}(\Omega)`
+({name}`ContDiffBump.mul_norm_sq_le_inner_normed_convolution`), and its increments are bounded in
+terms of $`\Lambda`, $`\rho` and the kernel only, so all mollified fields share one VMO modulus
+$`\eta` ({name}`ContDiffBump.exists_tendsto_forall_vmoModulus_normed_convolution_le`). The estimate
+uniform in the VMO modulus therefore applies to {forward_lean}`Ã` at any exponent $`s`, with a
+constant independent of $`A`.
 
-Choose `N` with `1/N < 1/(n + 1)` and `1/N < 1 - 1/p`, and `1 < s < p` with `1/s = 1/N + 1/p`.
-At the exponent `s`, `u` solves `L' u = L u + tr ((Ã - A) ∘ D²u)`, where `L'` has principal
-coefficient `Ã`. By Hölder's inequality the error is bounded in `Lˢ(Ω)` by
-`(n + 1) ‖Ã - A‖_{L^N(Ω)} ‖D²u‖_{Lᵖ(Ω)}`. Since `‖Ã - A‖ ≤ 2 Λ`,
-`‖Ã - A‖_{L^N}^N ≤ (2 Λ)^{N-1} ‖Ã - A‖_{L¹}`, and the `L¹` distance from `A` to its
-mollification is controlled by the VMO modulus of `A` at the radius `ρ ≤ r₀`
-(`TauCeti.setLIntegral_enorm_sub_convolution_le`). So the error is at most `e(δ) ‖u‖` with
-`e(δ) → 0` as `δ → 0` (`ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub_le`).
+Choose $`N` with $`1/N < 1/(n + 1)` and $`1/N < 1 - 1/p`, and $`1 < s < p` with $`1/s = 1/N + 1/p`.
+At the exponent $`s`, $`u` solves $`L' u = L u + \operatorname{tr}((\tilde{A} - A) \circ D^2u)`,
+where $`L'` has principal coefficient {forward_lean}`Ã`. By Hölder's inequality the error is bounded
+in $`L^s(\Omega)` by $`(n + 1) \|\tilde{A} - A\|_{L^N(\Omega)} \|D^2u\|_{L^p(\Omega)}`. Since
+$`\|\tilde{A} - A\| \le 2 \Lambda`,
+$`\|\tilde{A} - A\|_{L^N}^N \le (2 \Lambda)^{N-1} \|\tilde{A} - A\|_{L^1}`, and the $`L^1` distance
+from $`A` to its mollification is controlled by the VMO modulus of $`A` at the radius
+$`\rho \le r_0` ({name}`TauCeti.setLIntegral_enorm_sub_convolution_le`). So the error is at most
+$`e(\delta) \|u\|` with $`e(\delta) \to 0` as $`\delta \to 0`
+({name}`ContDiffBump.exists_tendsto_forall_eLpNorm_normed_convolution_sub_le`).
 
-Since `1/s - 1/p = 1/N < 1/(n + 1)`, the Sobolev inequality on `W^{1,s}_0(Ω)` bounds `‖u‖_{Lᵖ}`
-by a multiple of `‖u‖_{W^{2,s}}` (`TauCeti.Wkp.exists_norm_value_le_mul_norm_ofExponentLEL`),
-and the estimate at the exponent `s` bounds this by `‖L u‖_{Lᵖ} + e(δ) ‖u‖_{W^{2,p}}`. Inserted
-into the estimate `‖u‖_{W^{2,p}} ≤ C₁ (‖L u‖_{Lᵖ} + ‖u‖_{Lᵖ})` with the compact error
-(`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`), whose constant
-depends on `A` only through `η_A(r₀)` below a threshold, this gives the estimate once `δ` is so
-small that the error term is absorbed.
+Since $`1/s - 1/p = 1/N < 1/(n + 1)`, the Sobolev inequality on $`W^{1,s}_0(\Omega)` bounds
+$`\|u\|_{L^p}` by a multiple of $`\|u\|_{W^{2,s}}`
+({name}`TauCeti.Wkp.exists_norm_value_le_mul_norm_ofExponentLEL`), and the estimate at the exponent
+$`s` bounds this by $`\|L u\|_{L^p} + e(\delta) \|u\|_{W^{2,p}}`. Inserted into the estimate
+$`\|u\|_{W^{2,p}} \le C_1 (\|L u\|_{L^p} + \|u\|_{L^p})` with the compact error
+({name}`TauCeti.PDE.exists_norm_le_of_vmoModulus_le_of_lipschitzWith_fderiv_graph`), whose constant
+depends on $`A` only through $`\eta_A(r_0)` below a threshold, this gives the estimate once
+$`\delta` is so small that the error term is absorbed.
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
-  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. **336** (1993),
+* F. Chiarenza, M. Frasca, P. Longo, *$`W^{2,p}`-solvability of the Dirichlet problem for
+  nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. *336* (1993),
   841–853, Theorem 4.4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.10 and Lemma 7.12 (the Sobolev inequality on a set of finite measure).
 -/
 
@@ -110,8 +120,11 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- If `u ∈ W^{2,p}(Ω)` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f`, and its copy in `W^{2,s}(Ω)`,
-`s ≤ p`, satisfies `tr (Ã ∘ D²u) + ⟪b, ∇u⟫ + c u = g`, then `g = f + tr ((Ã - A) ∘ D²u)`. -/
+/-- If $`u \in W^{2,p}(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f`, and its copy in
+$`W^{2,s}(\Omega)`, $`s \le p`, satisfies
+$`\operatorname{tr}(\tilde{A} \circ D^2u) + \langle b, \nabla u \rangle + c u = g`, then
+$`g = f + \operatorname{tr}((\tilde{A} - A) \circ D^2u)`. -/
 private theorem ae_traceCLM_comp_ofExponentLEL_add_inner_add_mul_eq {p s : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ s)] (hsp : s ≤ p) {Omega : Opens E}
     [IsFiniteMeasure (volume.restrict (Omega : Set E))] {A Ã : E → E →L[ℝ] E} {b : E → E}
@@ -132,12 +145,15 @@ private theorem ae_traceCLM_comp_ofExponentLEL_add_inner_add_mul_eq {p s : ℝ�
   rw [← h₁, h₃, h₄, h₅, ← h₂, ContinuousLinearMap.sub_comp, map_sub]
   ring
 
-/-- **Changing the principal coefficient at a lower exponent.** Let `1 ≤ s ≤ p < ∞` with
-`1/s = 1/N + 1/p`, let `Ω` have finite measure, and let `u ∈ W^{2,p}(Ω)` solve
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `Ω`. Then `u`, as an element of
-`W^{2,s}(Ω)`, solves `tr (Ã ∘ D²u) + ⟪b, ∇u⟫ + c u = g` for some `g ∈ Lˢ(Ω)` with
-`‖g‖ ≤ μ(Ω)^{1/s - 1/p} ‖f‖ + (n + 1) ε ‖D²u‖_{Lᵖ(Ω)}` whenever `‖Ã - A‖_{L^N(Ω)} ≤ ε`: the datum
-is `f + tr ((Ã - A) ∘ D²u)`, bounded by Hölder's inequality. -/
+/-- *Changing the principal coefficient at a lower exponent.* Let $`1 \le s \le p < \infty` with
+$`1/s = 1/N + 1/p`, let $`\Omega` have finite measure, and let $`u \in W^{2,p}(\Omega)` solve
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f` almost everywhere on
+$`\Omega`. Then {lean}`u`, as an element of $`W^{2,s}(\Omega)`, solves
+$`\operatorname{tr}(\tilde{A} \circ D^2u) + \langle b, \nabla u \rangle + c u = g` for some
+$`g \in L^s(\Omega)` with
+$`\|g\| \le \mu(\Omega)^{1/s - 1/p} \|f\| + (n + 1) \varepsilon \|D^2u\|_{L^p(\Omega)}` whenever
+$`\|\tilde{A} - A\|_{L^N(\Omega)} \le \varepsilon`: the datum is
+$`f + \operatorname{tr}((\tilde{A} - A) \circ D^2u)`, bounded by Hölder's inequality. -/
 private theorem exists_traceCLM_comp_ofExponentLEL_add_inner_add_mul_eq_and_norm_le
     {p s : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ s)] (hsp : s ≤ p) (hp_top : p ≠ ⊤) {N : ℕ}
     [ENNReal.HolderTriple N p s] {Omega : Opens E}
@@ -206,25 +222,29 @@ private theorem exists_traceCLM_comp_ofExponentLEL_add_inner_add_mul_eq_and_norm
   simp only [ENNReal.coe_toReal, NNReal.coe_natCast, ENNReal.toReal_ofReal hε0]
   ring
 
-/-- **The a priori estimate for the Dirichlet problem with a drift, with small mean oscillation at
-one radius, for every `p`.** Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph
-boundary, let `W` be an open set containing the closure of `Ω`, let `1 < p < ∞`, fix `λ > 0` and
-bounds `Λ`, `β`, `κ`, and let `r₀ > 0`. There are a threshold `δ > 0` and a constant `C` with the
-following property. Let `A` be a measurable field of endomorphisms of `ℝ^{n+1}`, neither symmetric
-nor continuous in general, bounded by `Λ` on `ℝ^{n+1}` and elliptic with constant `λ` on `W`,
-whose VMO modulus satisfies `η_A(r₀) ≤ δ`, and let `b`, `c` be measurable with `‖b‖ ≤ β`,
-`|c| ≤ κ` and `c ≤ 0` almost everywhere on `Ω`. Then every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The a priori estimate for the Dirichlet problem with a drift, with small mean oscillation at
+one radius, for every {lean}`p`.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set
+with $`C^{1,1}` graph boundary, let {lean}`W` be an open set containing the closure of $`\Omega`,
+let $`1 < p < \infty`, fix $`\lambda > 0` and bounds {lean}`Λ`, {lean}`β`, {lean}`κ`, and let
+$`r_0 > 0`. There are a threshold $`\delta > 0` and a constant $`C` with the following property. Let
+$`A` be a measurable field of endomorphisms of $`\mathbb{R}^{n+1}`, neither symmetric nor continuous
+in general, bounded by {lean}`Λ` on $`\mathbb{R}^{n+1}` and elliptic with constant $`\lambda` on
+{lean}`W`, whose VMO modulus satisfies $`\eta_A(r_0) \le \delta`, and let $`b`, $`c` be measurable
+with $`\|b\| \le \beta`, $`|c| \le \kappa` and $`c \le 0` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖u‖_{W^{2,p}(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+$`\|u\|_{W^{2,p}(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 
-The threshold and the constant depend only on `Ω`, `W`, `p`, `λ`, `Λ`, `β`, `κ` and `r₀`: beyond
-its bound and ellipticity, the coefficient field enters only through the size of its mean
-oscillation on balls of radius at most `r₀`. This is the a priori estimate of
-Chiarenza–Frasca–Longo's Theorem 4.4 with their hypothesis of vanishing mean oscillation replaced
-by small mean oscillation at the one scale `r₀`. For `p ≥ n + 1` the threshold can be taken
-independent of `r₀`
-(`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`). -/
+The threshold and the constant depend only on $`\Omega`, {lean}`W`, {lean}`p`, $`\lambda`,
+{lean}`Λ`, {lean}`β`, {lean}`κ` and {lean}`r₀`: beyond its bound and ellipticity, the coefficient
+field enters only through the size of its mean oscillation on balls of radius at most {lean}`r₀`.
+This is the a priori estimate of Chiarenza–Frasca–Longo's Theorem 4.4 with their hypothesis of
+vanishing mean oscillation replaced by small mean oscillation at the one scale {lean}`r₀`. For
+$`p \ge n + 1` the threshold can be taken independent of {lean}`r₀`
+({name}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le_of_le`).
+-/
 theorem
     exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E}
@@ -322,27 +342,31 @@ theorem
   calc max C₁ 0 * (|S| * max Cs 0 * ((n + 1 : ℕ) * e δ)) = D * e δ := by ring
     _ ≤ 1 / 2 := hDe
 
-/-- **The a priori estimate for the Dirichlet problem with a drift, with small mean oscillation at
-one radius, for every `p`, with constants depending on the coefficients only through the
-ellipticity ratio.** Let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{1,1}` graph boundary, let `W`
-be an open set containing the closure of `Ω`, let `1 < p < ∞`, fix a bound `K` on the ellipticity
-ratio and bounds `β`, `κ` on the normalized lower-order coefficients, and let `r₀ > 0`. There are a
-threshold `δ > 0` and a constant `C` with the following property. Let `λ > 0`, let `A` be a
-measurable field of endomorphisms of `ℝ^{n+1}`, bounded by `K λ` on `ℝ^{n+1}` and elliptic with
-constant `λ` on `W`, whose VMO modulus satisfies `η_A(r₀) ≤ λ δ`, and let `b`, `c` be measurable
-with `‖b‖ ≤ β λ`, `|c| ≤ κ λ` and `c ≤ 0` almost everywhere on `Ω`. Then every
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost
-everywhere on `Ω` satisfies
+/-- *The a priori estimate for the Dirichlet problem with a drift, with small mean oscillation at
+one radius, for every {lean}`p`, with constants depending on the coefficients only through the
+ellipticity ratio.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,1}`
+graph boundary, let {lean}`W` be an open set containing the closure of $`\Omega`, let
+$`1 < p < \infty`, fix a bound {lean}`K` on the ellipticity ratio and bounds {lean}`β`, {lean}`κ` on
+the normalized lower-order coefficients, and let $`r_0 > 0`. There are a threshold $`\delta > 0` and
+a constant $`C` with the following property. Let $`\lambda > 0`, let $`A` be a measurable field of
+endomorphisms of $`\mathbb{R}^{n+1}`, bounded by $`K \lambda` on $`\mathbb{R}^{n+1}` and elliptic
+with constant $`\lambda` on {lean}`W`, whose VMO modulus satisfies
+$`\eta_A(r_0) \le \lambda \delta`, and let $`b`, $`c` be measurable with $`\|b\| \le \beta \lambda`,
+$`|c| \le \kappa \lambda` and $`c \le 0` almost everywhere on $`\Omega`. Then every
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u \rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`λ ‖u‖_{W^{2,p}(Ω)} ≤ C ‖f‖_{Lᵖ(Ω)}`.
+$`\lambda \|u\|_{W^{2,p}(\Omega)} \le C \|f\|_{L^p(\Omega)}`.
 
-The threshold and the constant depend only on `Ω`, `W`, `p`, `K`, `β`, `κ` and `r₀`, not on `λ`.
-This is the normalized form of
-`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`: the
-equation is invariant under dividing `A`, `b`, `c` and `f` by `λ`, which turns the coefficients
-into ones with ellipticity constant `1`, bound `K`, VMO modulus `η_A / λ`, `‖b‖ / λ ≤ β` and
-`|c| / λ ≤ κ`. The factor `λ` in the conclusion cannot be dropped: for `A = λ I` and `b = 0`,
-`c = 0` the solution of `λ Δu = f` is `λ⁻¹` times that of `Δu = f`. -/
+The threshold and the constant depend only on $`\Omega`, {lean}`W`, {lean}`p`, {lean}`K`, {lean}`β`,
+{lean}`κ` and {lean}`r₀`, not on $`\lambda`. This is the normalized form of
+{name}`exists_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le`: the
+equation is invariant under dividing $`A`, $`b`, $`c` and $`f` by $`\lambda`, which turns the
+coefficients into ones with ellipticity constant $`1`, bound {lean}`K`, VMO modulus
+$`\eta_A / \lambda`, $`\|b\| / \lambda \le \beta` and $`|c| / \lambda \le \kappa`. The factor
+$`\lambda` in the conclusion cannot be dropped: for $`A = \lambda I` and $`b = 0`, $`c = 0` the
+solution of $`\lambda \Delta u = f` is $`\lambda^{-1}` times that of $`\Delta u = f`. -/
 theorem
     exists_mul_norm_le_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_vmoModulus_le
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens E}

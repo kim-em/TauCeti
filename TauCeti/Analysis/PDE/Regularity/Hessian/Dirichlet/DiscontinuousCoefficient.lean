@@ -11,53 +11,57 @@ import TauCeti.Analysis.Matrix.Contraction
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Kernel
 import TauCeti.Analysis.Sobolev.Wkp.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem is not unique for a discontinuous coefficient
+# The $`W^{2,p}` Dirichlet problem is not unique for a discontinuous coefficient
 
-Let `n ≥ 2` and `1 ≤ p < n`. For the radial coefficient field
-`a = TauCeti.PDE.radialCoefficient 1 b` on `ℝⁿ`,
+Let $`n \ge 2` and $`1 \le p < n`. For the radial coefficient field
+{forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b` on $`\mathbb{R}^n`,
 
-`a(x) = I + b x̂ x̂ᵀ`, where `x̂ = x / ‖x‖`,
+$`a(x) = I + b \hat{x} \hat{x}^T`, where $`\hat{x} = x / \|x\|`,
 
-which is bounded, measurable, symmetric and uniformly elliptic with constants `1` and `1 + b`
-(`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) but not in VMO
-(`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`), the homogeneous Dirichlet problem
+which is bounded, measurable, symmetric and uniformly elliptic with constants $`1` and $`1 + b`
+({name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) but not in VMO
+({name}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`), the homogeneous Dirichlet problem
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere in `B(0, R)`, `u ∈ W^{2,p}(B(0, R)) ∩ W^{1,p}_0(B(0, R))`
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` almost everywhere in $`B(0, R)`,
+$`u \in W^{2,p}(B(0, R)) \cap W^{1,p}_0(B(0, R))`
 
-has a nonzero solution, for a suitable `b > 0` depending only on `n` and `p` and for every radius
-`R > 0` (`TauCeti.PDE.exists_radialCoefficient_ne_zero_firstOrder_mem_w1p0Submodule`). The solution
-is `u(x) = ‖x‖ ^ γ - R ^ γ` with `0 < γ < 1` chosen so that `p < n / (2 - γ)`, and
-`b = (n + γ - 2) / (1 - γ)`: on a bounded set `‖x‖ ^ γ` is a `W^{2,p}` strong solution of the
-homogeneous equation exactly for `p < n / (2 - γ)`
-(`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`),
-subtracting the constant `R ^ γ` does not change its Hessian, and the difference is continuous on
-the closed ball and vanishes on the sphere, so it lies in `W^{1,p}_0`
-(`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`).
+has a nonzero solution, for a suitable $`b > 0` depending only on $`n` and $`p` and for every radius
+$`R > 0` ({forward}`TauCeti.PDE.exists_radialCoefficient_ne_zero_firstOrder_mem_w1p0Submodule`). The
+solution is $`u(x) = \|x\|^{\gamma} - R^{\gamma}` with $`0 < \gamma < 1` chosen so that
+$`p < n / (2 - \gamma)`, and $`b = (n + \gamma - 2) / (1 - \gamma)`: on a bounded set
+$`\|x\|^{\gamma}` is a $`W^{2,p}` strong solution of the homogeneous equation exactly for
+$`p < n / (2 - \gamma)`
+({name}`TauCeti.PDE.exists_wkp_two_value_ae_eq_norm_rpow_and_sum_radialCoefficient_eq_zero_iff`),
+subtracting the constant $`R^{\gamma}` does not change its Hessian, and the difference is continuous
+on the closed ball and vanishes on the sphere, so it lies in $`W^{1,p}_0`
+({name}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`).
 
-So below the dimension, uniqueness for the `W^{2,p}` Dirichlet problem, and with it every a priori
-estimate `‖u‖_{W^{2,p}} ≤ C ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu‖_{Lᵖ}` on `W^{2,p} ∩ W^{1,p}_0`, needs a regularity
-hypothesis on the coefficients. With coefficients of vanishing mean oscillation the problem is
-uniquely solvable for every `1 < p < ∞` by the theorem of Chiarenza, Frasca and Longo
-(in the `TauCeti.PDE` namespace,
-`existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq_of_memVMO`),
-and for `p` at least the dimension uniqueness holds for measurable coefficients by the
-Aleksandrov–Bakelman–Pucci maximum principle
-(in the `TauCeti` namespace,
-`eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`).
-Both theorems are stated for the operator `tr (A ∘ D²u)`, which for the endomorphism `A(x)` with
-matrix `a(x)` is the sum above (`Matrix.contraction_apply_eq_traceCLM`). In that form the example
-shows that the threshold `p ≥ n` of the second cannot be lowered
-(`TauCeti.PDE.exists_ne_zero_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_eq_zero`).
+So below the dimension, uniqueness for the $`W^{2,p}` Dirichlet problem, and with it every a priori
+estimate $`\|u\|_{W^{2,p}} \le C \left\|\sum_{i,j} a_{ij} \partial_i \partial_j u\right\|_{L^p}` on
+$`W^{2,p} \cap W^{1,p}_0`, needs a regularity hypothesis on the coefficients. With coefficients of
+vanishing mean oscillation the problem is uniquely solvable for every $`1 < p < \infty` by the
+theorem of Chiarenza, Frasca and Longo (in the TauCeti.PDE namespace,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.VanishingMeanOscillation")}`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq_of_memVMO`),
+and for $`p` at least the dimension uniqueness holds for measurable coefficients by the
+Aleksandrov–Bakelman–Pucci maximum principle (in the TauCeti namespace,
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Basic")}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`).
+Both theorems are stated for the operator $`tr (A \circ D^2u)`, which for the endomorphism $`A(x)`
+with matrix $`a(x)` is the sum above ({name}`Matrix.contraction_apply_eq_traceCLM`). In that form
+the example shows that the threshold $`p \ge n` of the second cannot be lowered
+({forward}`TauCeti.PDE.exists_ne_zero_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_eq_zero`).
 
 ## References
 
 * D. Gilbarg and J. Serrin, *On isolated singularities of solutions of second order elliptic
   differential equations*, J. Analyse Math. 4 (1955/56), 309–340, for the coefficient field
-  `δᵢⱼ + b xᵢ xⱼ / ‖x‖²` and its power solutions.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9, for uniqueness of `W^{2,n}` strong solutions.
+  $`\delta_{ij} + b x_i x_j / \|x\|^2` and its power solutions.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9, for uniqueness of $`W^{2,n}` strong solutions.
 -/
 
 public section
@@ -73,14 +77,14 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **The `W^{2,p}` Dirichlet problem is not unique for a discontinuous coefficient.** Let
-`1 ≤ p < n`, so that `n ≥ 2`. There are `b > 0` and `0 < γ < 1` such that, for the coefficient field
-`a = TauCeti.PDE.radialCoefficient 1 b`, uniformly elliptic with constants `1` and `1 + b`
-(`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) and not in VMO
-(`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`), and for every ball `B(0, R)`, `R > 0`,
-the function `‖x‖ ^ γ - R ^ γ` represents a nonzero `u ∈ W^{2,p}(B(0, R))` with
-`u ∈ W^{1,p}_0(B(0, R))` that solves `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = 0` almost everywhere on `B(0, R)` with
-its weak Hessian. -/
+/-- *The $`W^{2,p}` Dirichlet problem is not unique for a discontinuous coefficient.* Let
+$`1 \le p < n`, so that $`n \ge 2`. There are $`b > 0` and $`0 < \gamma < 1` such that, for the
+coefficient field {forward_lean}`a = TauCeti.PDE.radialCoefficient 1 b`, uniformly elliptic with
+constants $`1` and $`1 + b` ({name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`) and not in
+VMO ({name}`TauCeti.PDE.not_memVMO_radialCoefficient_apply_self`), and for every ball $`B(0, R)`,
+$`R > 0`, the function $`\|x\|^{\gamma} - R^{\gamma}` represents a nonzero $`u \in W^{2,p}(B(0, R))`
+with $`u \in W^{1,p}_0(B(0, R))` that solves $`\sum_{i,j} a_{ij} \partial_i \partial_j u = 0` almost
+everywhere on $`B(0, R)` with its weak Hessian. -/
 theorem exists_radialCoefficient_ne_zero_firstOrder_mem_w1p0Submodule {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hpn : p < n) :
     ∃ b γ : ℝ, 0 < b ∧ 0 < γ ∧ γ < 1 ∧ ∀ {R : ℝ}, 0 < R →
@@ -134,15 +138,17 @@ theorem exists_radialCoefficient_ne_zero_firstOrder_mem_w1p0Submodule {p : ℝ�
   · rw [hD]
     exact ae_sum_radialCoefficient_mul_inner_iteratedGradient_eq_zero hγ1 (by linarith) W₁ hW₁
 
-/-- **The dimension threshold of uniqueness for measurable coefficients is sharp.** Let
-`1 ≤ p < n`. There is `b > 0` such that the field `A(x)` of endomorphisms of `ℝⁿ` with matrix
-`TauCeti.PDE.radialCoefficient 1 b x`, which satisfies `‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` (and is bounded by
-`1 + b` and measurable, `TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`,
-`TauCeti.PDE.stronglyMeasurable_radialCoefficient`), admits on every ball `B(0, R)`, `R > 0`, a
-nonzero `u ∈ W^{2,p}(B(0, R)) ∩ W^{1,p}_0(B(0, R))` with `tr (A ∘ D²u) = 0` almost everywhere.
-So the hypothesis that `p` is at least the dimension in the uniqueness theorem
-`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`
-cannot be weakened to any `p < n`. -/
+/-- *The dimension threshold of uniqueness for measurable coefficients is sharp.* Let
+$`1 \le p < n`. There is $`b > 0` such that the field $`A(x)` of endomorphisms of $`\mathbb{R}^n`
+with matrix {forward_lean}`TauCeti.PDE.radialCoefficient 1 b x`, which satisfies
+$`\|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` (and is bounded by $`1 + b` and measurable,
+{name}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`,
+{name}`TauCeti.PDE.stronglyMeasurable_radialCoefficient`), admits on every ball $`B(0, R)`,
+$`R > 0`, a nonzero $`u \in W^{2,p}(B(0, R)) \cap W^{1,p}_0(B(0, R))` with $`tr (A \circ D^2u) = 0`
+almost everywhere. So the hypothesis that {lean}`p` is at least the dimension in the uniqueness
+theorem
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Basic")}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_uniformlyElliptic`
+cannot be weakened to any $`p < n`. -/
 theorem exists_ne_zero_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_eq_zero {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hpn : p < n) :
     ∃ b : ℝ, 0 < b ∧ (∀ x ξ : EuclideanSpace ℝ (Fin n),

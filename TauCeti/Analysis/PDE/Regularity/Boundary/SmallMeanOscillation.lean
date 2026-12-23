@@ -14,75 +14,83 @@ import TauCeti.Analysis.PDE.Regularity.Boundary.SharpFunctionMethod
 import TauCeti.Analysis.Sobolev.W1p.HyperplaneReflection
 import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation
+# The $`W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}` and let `u ∈ H¹(ℝ^{n+1})` vanish
-off `H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space in $`\mathbb{R}^{n+1}` and
+let $`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `H`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`H`,
 
-that is `∫_H ⟨a ∇u, ∇φ⟩ = ∫_H ⟨G, ∇φ⟩` for every test function `φ` on `H`, so that `u` has zero
-boundary values on the hyperplane. Suppose that `a` is measurable and bounded by `Λ` on `H` and has
-small mean oscillation on the half-balls: for every ball `B` centred in the closed half-space, some
-constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, not assumed symmetric or
-invariant under the reflection in the hyperplane, has `⨍_{B ∩ H} ‖a - A‖ ≤ δ`, in the operator norm
-of the attached bilinear forms. This file proves the a priori estimate
+that is $`\int_H \langle a \nabla u, \nabla\varphi\rangle = \int_H \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi` on $`H`, so that $`u` has zero boundary values on the hyperplane.
+Suppose that $`a` is measurable and bounded by $`\Lambda` on $`H` and has small mean oscillation on
+the half-balls: for every ball $`B` centred in the closed half-space, some constant matrix $`A`,
+uniformly elliptic with constants $`0 < \lambda \le \Lambda`, not assumed symmetric or invariant
+under the reflection in the hyperplane, has $`⨍_{B \cap H} \|a - A\| \le \delta`, in the operator
+norm of the attached bilinear forms. This file proves the a priori estimate
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)}`, `2 < p < ∞`,
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)}`, $`2 < p < \infty`,
 
-for every such `u` whose gradient lies in `Lᵖ`, with `C` and the threshold `δ` depending only on
-`n`, `p`, `λ` and `Λ` (`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`). It is the
-boundary counterpart of the whole-space estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`.
+for every such $`u` whose gradient lies in $`L^p`, with $`C` and the threshold $`\delta` depending
+only on $`n`, $`p`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`). It is the boundary
+counterpart of the whole-space estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation")}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`.
 
-Dividing `a` and `G` by `λ` does not change the solutions, turns the ellipticity constants of the
-frozen matrices into `1, Λ / λ` and a mean deviation `δ λ` into `δ`. So the estimate also holds with
-`C` and `δ` depending on `λ` and `Λ` only through a bound `ratio` for `Λ / λ`, once the mean
-deviation is measured as `⨍_{B ∩ H} ‖a - A‖ ≤ δ λ` and the datum enters as `‖G‖_{Lᵖ(H)} / λ`
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le_of_le_mul`).
+Dividing $`a` and $`G` by $`\lambda` does not change the solutions, turns the ellipticity constants
+of the frozen matrices into $`1, \Lambda / \lambda` and a mean deviation $`\delta \lambda` into
+$`\delta`. So the estimate also holds with $`C` and $`\delta` depending on $`\lambda` and $`\Lambda`
+only through a bound $`\operatorname{ratio}` for $`\Lambda / \lambda`, once the mean deviation is
+measured as $`⨍_{B \cap H} \|a - A\| \le \delta \lambda` and the datum enters as
+$`\|G\|_{L^p(H)} / \lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le_of_le_mul`).
 
 Asking instead for small mean oscillation of the coefficient reflected across the hyperplane
-(`TauCeti.PDE.reflectPrincipal`) would reduce the problem to the whole space. That hypothesis fails
-for coefficients of vanishing mean oscillation in general: on a ball centred on the hyperplane the
-reflected coefficient is close to `A` above it and to the reflected matrix `R A R` below it, and
-these differ unless the conormal of `A` is normal. Here only `a` on `H` enters, as in the boundary
-mean oscillation estimate
-`TauCeti.PDE.exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`, which
-freezes the coefficients at an arbitrary elliptic matrix.
+({name}`TauCeti.PDE.reflectPrincipal`) would reduce the problem to the whole space. That hypothesis
+fails for coefficients of vanishing mean oscillation in general: on a ball centred on the hyperplane
+the reflected coefficient is close to $`A` above it and to the reflected matrix $`R A R` below it,
+and these differ unless the conormal of $`A` is normal. Here only $`a` on $`H` enters, as in the
+boundary mean oscillation estimate
+{name}`TauCeti.PDE.exists_setAverage_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`,
+which freezes the coefficients at an arbitrary elliptic matrix.
 
 ## The argument
 
-Let `ρ` be the reflection in the hyperplane and `R` its linear part. The field
-`g = ∇u - R (∇u ∘ ρ)`, the gradient of the odd reflection `u - u ∘ ρ`, agrees with `∇u` on `H`,
-satisfies `g ∘ ρ = -R g` and dominates `∇u` in `Lᵖ`. Krylov's sharp function method at a flat
-boundary (`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`) bounds
-`‖g‖_{Lᵖ}` by the `Lᵖ` norm of the reflected datum `G' = 1_H G - 1_H (R G) ∘ ρ` once the square
-mean oscillation of `g` is controlled on balls inside `H` and on half-balls centred on the
-hyperplane.
+Let $`\rho` be the reflection in the hyperplane and $`R` its linear part. The field
+$`g = \nabla u - R (\nabla u \circ \rho)`, the gradient of the odd reflection $`u - u \circ \rho`,
+agrees with $`\nabla u` on $`H`, satisfies $`g \circ \rho = -R g` and dominates $`\nabla u` in
+$`L^p`. Krylov's sharp function method at a flat boundary
+({name}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_ball_inter_norm_sub_rpow_le`) bounds
+$`\|g\|_{L^p}` by the $`L^p` norm of the reflected datum $`G' = 1_H G - 1_H (R G) \circ \rho` once
+the square mean oscillation of $`g` is controlled on balls inside $`H` and on half-balls centred on
+the hyperplane.
 
-* **Interior balls.** On a ball inside `H`, Krylov's interior mean oscillation estimate
-  `TauCeti.PDE.setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`
-  applies to `u` on `H`.
-* **Half-balls centred on the hyperplane.** There the boundary mean oscillation estimate bounds the
-  deviation of `∇u` from a multiple `P` of `ν` on a half-ball, and `R P = -P`.
+* *Interior balls.* On a ball inside $`H`, Krylov's interior mean oscillation estimate
+  {name}`TauCeti.PDE.setAverage_ball_norm_gradient_sub_setAverage_sq_le_of_norm_matrixBilinearForm_sub_le`
+  applies to $`u` on $`H`.
+* *Half-balls centred on the hyperplane.* There the boundary mean oscillation estimate bounds the
+  deviation of $`\nabla u` from a multiple $`P` of $`\nu` on a half-ball, and $`R P = -P`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`: the `W^{1,p}` estimate up to a
-  flat boundary for coefficients of small mean oscillation on the half-balls, `2 < p < ∞`. Its
-  special case for coefficients close to one elliptic matrix is
-  `TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`: the $`W^{1,p}` estimate
+  up to a flat boundary for coefficients of small mean oscillation on the half-balls,
+  $`2 < p < \infty`. Its special case for coefficients close to one elliptic matrix is
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.Boundary.GradientLp")}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics **96**, AMS, 2008 (the sharp function method, and half-space problems).
-* H. Dong, D. Kim, *Elliptic equations in divergence form with partially BMO coefficients*, Arch.
-  Ration. Mech. Anal. **196** (2010), 25–70 (mean oscillation estimates on balls centred on a flat
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics *96*, AMS, 2008 (the sharp function method, and half-space problems).
+* H. Dong, D. Kim, _Elliptic equations in divergence form with partially BMO coefficients_, Arch.
+  Ration. Mech. Anal. *196* (2010), 25–70 (mean oscillation estimates on balls centred on a flat
   boundary, combined with interior ones).
 -/
 
@@ -99,9 +107,9 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The interior step.** On a ball `B(c, t) ⊆ H`, Krylov's mean oscillation estimate for the
-weak solution `u` on `H`, read for any field `g` agreeing with `∇u` on `H` and any field `G'`
-agreeing with `G` there. -/
+/-- *The interior step.* On a ball $`B(c, t) \subseteq H`, Krylov's mean oscillation estimate for
+the weak solution $`u` on $`H`, read for any field $`g` agreeing with $`\nabla u` on $`H` and any
+field $`G'` agreeing with $`G` there. -/
 private theorem exists_interior_step (lam Lam : ℝ) : ∃ C : ℝ, 0 < C ∧
     ∀ {H : Opens E} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
       {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : W1p volume (⊤ : Opens E) 2}
@@ -170,10 +178,10 @@ private theorem exists_interior_step (lam Lam : ℝ) : ∃ C : ℝ, 0 < C ∧
   · linarith [(by positivity : 0 ≤ 2 * (4 * D + 2) / lam ^ 2)]
   · linarith
 
-/-- **The boundary step.** On a half-ball `B(z, s) ∩ H` centred on the boundary hyperplane, the
-boundary mean oscillation estimate for `u`, read for a field `g` agreeing with `∇u` on `H` and a
-field `G'` agreeing with `G` on `H`. The deviation is measured from a multiple `P` of `ν`, which the
-reflection `R` in the hyperplane `ν^⊥` sends to `-P`. -/
+/-- *The boundary step.* On a half-ball $`B(z, s) \cap H` centred on the boundary hyperplane, the
+boundary mean oscillation estimate for $`u`, read for a field $`g` agreeing with $`\nabla u` on $`H`
+and a field $`G'` agreeing with $`G` on $`H`. The deviation is measured from a multiple $`P` of
+$`\nu`, which the reflection $`R` in the hyperplane $`\nu^\perp` sends to $`-P`. -/
 private theorem exists_boundary_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) : ∃ C : ℝ, 0 < C ∧
     ∀ {H : Opens E} {ν : E} {c₀ : ℝ} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
       {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : W1p volume (⊤ : Opens E) 2}
@@ -243,10 +251,11 @@ private theorem exists_boundary_step {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) : 
   gcongr
   exact Real.rpow_nonneg (average_nonneg fun x => by positivity) _
 
-/-- **The odd reflection of the gradient.** If `u ∈ H¹(ℝ^{n+1})` vanishes off
-`H = {c₀ < ⟪x, ν⟫}` and `∇u ∈ Lᵖ`, the field `g = ∇u - R (∇u ∘ ρ)`, the gradient of the odd
-reflection `u - u ∘ ρ`, agrees with `∇u` on `H`, satisfies `g ∘ ρ = -R g`, lies in `Lᵖ` and
-dominates `∇u` in `Lᵖ`. Here `ρ` is the reflection in the boundary hyperplane and `R` its linear
+/-- *The odd reflection of the gradient.* If $`u \in H^1(\mathbb{R}^{n+1})` vanishes off
+$`H = \{c_0 < \langle x, \nu\rangle\}` and $`\nabla u \in L^p`, the field
+$`g = \nabla u - R (\nabla u \circ \rho)`, the gradient of the odd reflection $`u - u \circ \rho`,
+agrees with $`\nabla u` on {lean}`H`, satisfies $`g \circ \rho = -R g`, lies in $`L^p` and dominates
+$`\nabla u` in $`L^p`. Here $`\rho` is the reflection in the boundary hyperplane and $`R` its linear
 part. -/
 private theorem exists_odd_reflection_gradient {H : Opens E} {ν : E} {c₀ : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {u : W1p volume (⊤ : Opens E) 2}
@@ -279,19 +288,23 @@ private theorem exists_odd_reflection_gradient {H : Opens E} {ν : E} {c₀ : �
     exact norm_nonneg _
   · rw [h1 ((hH x).2 hgt)]
 
-/-- **The `W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation.**
-Let `2 < p < ∞` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`,
-`λ` and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `a` be
-a coefficient matrix, measurable on `H` and bounded by `Λ` there, of small mean oscillation on the
-half-balls: for every ball `B` centred in the closed half-space `{c₀ ≤ ⟪x, ν⟫}`, some constant
-matrix `A`, uniformly elliptic with constants `λ, Λ`, has `⨍_{B ∩ H} ‖a - A‖ ≤ δ`. Let
-`u ∈ H¹(ℝ^{n+1})` vanish off `H` and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, that is
-`∫_H ⟨a ∇u, ∇φ⟩ = ∫_H ⟨G, ∇φ⟩` for every test function `φ` on `H`, with `G ∈ Lᵖ(H)`, and let `∇u`
-lie in `Lᵖ`. Then
+/-- *The $`W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation.* Let
+$`2 < p < \infty` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let $`a` be a coefficient
+matrix, measurable on $`H` and bounded by $`\Lambda` there, of small mean oscillation on the
+half-balls: for every ball $`B` centred in the closed half-space
+$`\{c_0 \le \langle x, \nu\rangle\}`, some constant matrix $`A`, uniformly elliptic with constants
+$`\lambda, \Lambda`, has $`⨍_{B \cap H} \|a - A\| \le \delta`. Let $`u \in H^1(\mathbb{R}^{n+1})`
+vanish off $`H` and solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in
+$`H`, that is
+$`\int_H \langle a \nabla u, \nabla\varphi\rangle = \int_H \langle G, \nabla\varphi\rangle` for
+every test function $`\varphi` on $`H`, with $`G \in L^p(H)`, and let $`\nabla u` lie in $`L^p`.
+Then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)}`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)}`.
 
-Only `a` on `H` matters, and the frozen matrices `A` are arbitrary elliptic matrices: neither
+Only $`a` on $`H` matters, and the frozen matrices $`A` are arbitrary elliptic matrices: neither
 continuity, symmetry nor any invariance under the reflection in the boundary hyperplane is
 assumed. -/
 theorem exists_eLpNorm_gradient_le_of_setAverage_inter_le {p : ℝ≥0∞} (hp : 2 < p)
@@ -354,20 +367,23 @@ theorem exists_eLpNorm_gradient_le_of_setAverage_inter_le {p : ℝ≥0∞} (hp :
       push_cast
       ring
 
-/-- **The `W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation,
-normalized by the ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C`
-and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `a` be a coefficient matrix, measurable on `H` and
-bounded by `Λ` there, of small mean oscillation relative to `λ` on the half-balls, where
-`Λ ≤ ratio · λ`: for every ball `B` centred in the closed half-space `{c₀ ≤ ⟪x, ν⟫}`, some constant
-matrix `A`, uniformly elliptic with constants `λ, Λ`, has `⨍_{B ∩ H} ‖a - A‖ ≤ δ λ`. Let
-`u ∈ H¹(ℝ^{n+1})` vanish off `H` and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, with
-`G ∈ Lᵖ(H)`, and let `∇u` lie in `Lᵖ`. Then
+/-- *The $`W^{1,p}` estimate up to a flat boundary for coefficients of small mean oscillation,
+normalized by the ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the
+following property. Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, and let
+$`a` be a coefficient matrix, measurable on $`H` and bounded by $`\Lambda` there, of small mean
+oscillation relative to $`\lambda` on the half-balls, where
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`: for every ball $`B` centred in the closed
+half-space $`\{c_0 \le \langle x, \nu\rangle\}`, some constant matrix $`A`, uniformly elliptic with
+constants $`\lambda, \Lambda`, has $`⨍_{B \cap H} \|a - A\| \le \delta \lambda`. Let
+$`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H` and solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`H`, with $`G \in L^p(H)`,
+and let $`\nabla u` lie in $`L^p`. Then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)} / λ`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`, whose constant and
-threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`, whose constant and
+threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_setAverage_inter_le_of_le_mul {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ∞) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

@@ -16,51 +16,57 @@ import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Linear
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability gain on a half-space
 
-Let `E` be a finite-dimensional real inner product space, `1 < p, r < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of `ℝ × E`. This file proves the half-space form of the core
-step of Gilbarg–Trudinger, Lemma 9.16: a strong solution `u ∈ W^{2,p}(H)` of
+Let $`E` be a finite-dimensional real inner product space, $`1 < p, r < \infty`, and let
+$`H = \{x \mid a < x_1\}` be a half-space of $`\mathbb{R} \times E`. This file proves the half-space
+form of the core step of Gilbarg–Trudinger, Lemma 9.16: a strong solution $`u \in W^{2,p}(H)` of
 
-`tr (b D²u) = f` in `H`, `u = 0` on `∂H`,
+$`\operatorname{tr}(b\, D^2u) = f` in $`H`, $`u = 0` on $`\partial H`,
 
-whose first-order part lies in `W^{1,p}_0(H)`, and with `u, f ∈ Lʳ(H)`, lies in `W^{2,r}(H)`, as
-soon as the coefficient field `b` is uniformly close to a constant elliptic operator `A`: there is
-`δ > 0`, depending only on `E`, `p` and `r`, such that `‖b(x) - A‖ ≤ δ λ` almost everywhere on `H`
-suffices, where `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫`
-(`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`). The
-case `A = 1` is
-`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_id_le_of_normalHalfSpace`. No
-smoothness of `b` is needed, only measurability, and the exponents `p` and `r` are unrelated.
+whose first-order part lies in $`W^{1,p}_0(H)`, and with $`u, f \in L^r(H)`, lies in $`W^{2,r}(H)`,
+as soon as the coefficient field $`b` is uniformly close to a constant elliptic operator $`A`: there
+is $`\delta > 0`, depending only on $`E`, $`p` and $`r`, such that
+$`\|b(x) - A\| \le \delta \lambda` almost everywhere on $`H` suffices, where
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`
+({forward}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
+The case $`A = 1` is
+{forward}`TauCeti.exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_id_le_of_normalHalfSpace`.
+No smoothness of $`b` is needed, only measurability, and the exponents $`p` and $`r` are unrelated.
 This is the boundary counterpart of the whole-space integrability gain
-`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`: after a
+{name}`TauCeti.exists_wkp_value_ae_eq_of_trace_comp_iteratedGradient_eq_of_norm_sub_le`: after a
 cutoff near a point of a flat boundary portion and freezing a continuous coefficient there, it
 upgrades the integrability of strong solutions that vanish on the boundary.
 
 ## The argument
 
-* **Coefficients close to the identity.** The odd reflection `w` of `u` across the boundary
-  hyperplane lies in `W^{2,p}(ℝ × E)`, with weak Hessian `D²u` on `H` and `-R ∘ D²u(ρ x) ∘ R` on the
-  other side, where `ρ` is the reflection in the hyperplane and `R` its linear part
-  (`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). Reflect the coefficient in the
-  same way, `b'(x) = R ∘ b(ρ x) ∘ R` below the hyperplane. Since `R` is an isometric involution,
-  `b'` stays within `δ` of `1`, and since `tr (R ∘ M ∘ R) = tr M`, `w` solves `tr (b' D²w) = f'` for
-  the odd reflection `f'` of `f`. The value of `w` and `f'` lie in `Lʳ(ℝ × E)`, as `ρ` preserves
-  volume. The whole-space integrability gain places `w` in `W^{2,r}(ℝ × E)`, and `w = u` on `H`.
-* **A general frozen coefficient.** Only the symmetric part `S = (A + A†) / 2` of `A` matters,
-  since `D²u` is self-adjoint. Write `S = e e†` for a linear automorphism `e` whose adjoint maps the
-  normal `(1, 0)` to a positive multiple of itself
-  (`TauCeti.exists_continuousLinearEquiv_preimage_normalHalfSpace`). Then `e` maps a half-space
-  `H'` onto `H`, and `v = u ∘ e` solves on `H'` an equation whose coefficient
-  `e⁻¹ ((b + b†) / 2)(e ·) e⁻†` lies within `δ` of the identity
-  (`ContinuousLinearMap.norm_conj_symmPart_sub_id_le`), with zero boundary values. The first case
-  applies to `v`, and composing with `e⁻¹` returns to `u`.
+* *Coefficients close to the identity.* The odd reflection $`w` of $`u` across the boundary
+  hyperplane lies in $`W^{2,p}(\mathbb{R} \times E)`, with weak Hessian $`D^2u` on $`H` and
+  $`-R \circ D^2u(\rho x) \circ R` on the other side, where $`\rho` is the reflection in the
+  hyperplane and $`R` its linear part
+  ({name}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). Reflect the coefficient in the
+  same way, $`b'(x) = R \circ b(\rho x) \circ R` below the hyperplane. Since $`R` is an isometric
+  involution, $`b'` stays within $`\delta` of $`1`, and since $`tr (R \circ M \circ R) = tr M`, $`w`
+  solves $`tr (b' D^2w) = f'` for the odd reflection $`f'` of $`f`. The value of $`w` and $`f'` lie
+  in $`L^r(\mathbb{R} \times E)`, as $`\rho` preserves volume. The whole-space integrability gain
+  places $`w` in $`W^{2,r}(\mathbb{R} \times E)`, and $`w = u` on $`H`.
+* *A general frozen coefficient.* Only the symmetric part $`S = (A + A^\dagger) / 2` of $`A`
+  matters, since $`D^2u` is self-adjoint. Write $`S = e e^\dagger` for a linear automorphism $`e`
+  whose adjoint maps the normal $`(1, 0)` to a positive multiple of itself
+  ({name}`TauCeti.exists_continuousLinearEquiv_preimage_normalHalfSpace`). Then $`e` maps a
+  half-space $`H'` onto $`H`, and $`v = u \circ e` solves on $`H'` an equation whose coefficient
+  $`e^{-1} \left(\frac{b + b^\dagger}{2}\right)(e\, \cdot)\, e^{-\dagger}` lies within $`\delta` of
+  the identity ({name}`ContinuousLinearMap.norm_conj_symmPart_sub_id_le`), with zero boundary
+  values. The first case applies to $`v`, and composing with $`e^{-1}` returns to $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.16, §9.5 (reflection across a flat boundary portion, Lemma 9.12) and Section 6.1
   (reduction of a constant-coefficient operator to the Laplacian by a linear change of variables).
 -/
@@ -81,10 +87,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 section Reflection
 
-/-- The odd reflection of a coefficient field on the half-space `H`: it is `b` on `H`,
-`R ∘ b(ρ x) ∘ R` below the boundary hyperplane, and `1` on it, where `ρ` is the reflection in the
-hyperplane and `R` its linear part. It is written as `1 + c x + R ∘ c(ρ x) ∘ R` with `c` the
-deviation `b - 1` on `H`, extended by zero. -/
+/-- The odd reflection of a coefficient field on the half-space $`H`: it is {lean}`b` on $`H`,
+$`R \circ b(\rho x) \circ R` below the boundary hyperplane, and $`1` on it, where $`\rho` is the
+reflection in the hyperplane and $`R` its linear part. It is written as
+$`1 + c x + R \circ c(\rho x) \circ R` with $`c` the deviation $`b - 1` on $`H`, extended by zero.
+-/
 private def reflectCoeff (a : ℝ)
     (b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)) (x : WithLp 2 (ℝ × E)) :
     WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E) :=
@@ -98,7 +105,7 @@ private def reflectCoeff (a : ℝ)
 
 omit [MeasurableSpace E] [BorelSpace E] in
 /-- The trace pairing is invariant under conjugating both factors by the linear normal
-reflection: `tr ((R ∘ B ∘ R) ∘ (R ∘ D ∘ R)) = tr (B ∘ D)`. -/
+reflection: $`tr ((R \circ B \circ R) \circ (R \circ D \circ R)) = tr (B \circ D)`. -/
 private theorem traceCLM_normalLinearReflection_conj_comp
     (B D : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)) :
     traceCLM ℝ (WithLp 2 (ℝ × E))
@@ -132,7 +139,7 @@ private theorem reflectCoeff_of_mem {a : ℝ}
     ContinuousLinearMap.comp_zero, add_zero, add_sub_cancel]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Below the boundary hyperplane the reflected coefficient is `R ∘ b(ρ x) ∘ R`. -/
+/-- Below the boundary hyperplane the reflected coefficient is $`R \circ b(\rho x) \circ R`. -/
 private theorem reflectCoeff_of_mem_normalReflection {a : ℝ}
     (b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)) {x : WithLp 2 (ℝ × E)}
     (hx : x ∉ (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))))
@@ -155,7 +162,7 @@ private theorem reflectCoeff_of_notMem {a : ℝ}
   rw [reflectCoeff, indicator_of_notMem hx, indicator_of_notMem hρx,
     ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero, add_zero, add_zero]
 
-/-- The reflected coefficient is measurable when `b` is measurable on the half-space. -/
+/-- The reflected coefficient is measurable when {lean}`b` is measurable on the half-space. -/
 private theorem aestronglyMeasurable_reflectCoeff {a : ℝ}
     {b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
     (hb : AEStronglyMeasurable b
@@ -172,8 +179,8 @@ private theorem aestronglyMeasurable_reflectCoeff {a : ℝ}
   exact (aestronglyMeasurable_const.add hc).add (hconj.comp_aestronglyMeasurable
     (hc.comp_measurePreserving (measurePreserving_normalReflection a)))
 
-/-- If `b` is within `δ` of the identity almost everywhere on the half-space, so is its odd
-reflection almost everywhere on the whole space. -/
+/-- If {lean}`b` is within {lean}`δ` of the identity almost everywhere on the half-space, so is its
+odd reflection almost everywhere on the whole space. -/
 private theorem ae_norm_reflectCoeff_sub_id_le {a δ : ℝ} (hδ : 0 ≤ δ)
     {b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
     (hbδ : ∀ᵐ x ∂(volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a),
@@ -194,10 +201,11 @@ private theorem ae_norm_reflectCoeff_sub_id_le {a δ : ℝ} (hδ : 0 ≤ δ)
     · rw [reflectCoeff_of_notMem b hx hρx, sub_self, ContinuousLinearMap.opNorm_zero]
       exact hδ
 
-/-- **The reflected equation.** If `tr (b D²u) = f` almost everywhere on the half-space and `D` is
-the odd reflection `D²u(x) - R ∘ D²u(ρ x) ∘ R` of the weak Hessian of `u`, then
-`tr (b' D) = f'` almost everywhere, where `b'` is the reflected coefficient and `f'` is the odd
-reflection `f(x) - f(ρ x)` of `f`, both extended by zero off the half-space. -/
+/-- *The reflected equation.* If $`\operatorname{tr}(b\, D^2u) = f` almost everywhere on the
+half-space and {lean}`D` is the odd reflection $`D^2u(x) - R \circ D^2u(\rho x) \circ R` of the weak
+Hessian of $`u`, then $`\operatorname{tr}(b'(D)) = f'` almost everywhere, where $`b'` is the
+reflected coefficient and $`f'` is the odd reflection $`f(x) - f(\rho x)` of {lean}`f`, both
+extended by zero off the half-space. -/
 private theorem ae_traceCLM_reflectCoeff_comp_eq {a : ℝ}
     {b D G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {f : WithLp 2 (ℝ × E) → ℝ}
     (htr : ∀ᵐ x ∂(volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a),
@@ -229,13 +237,15 @@ private theorem ae_traceCLM_reflectCoeff_comp_eq {a : ℝ}
     · simp only [reflectCoeff_of_notMem b hx hρx, indicator_of_notMem hx, indicator_of_notMem hρx,
         ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero, sub_zero, map_zero]
 
-/-- **Integrability gain on a half-space for coefficients close to the identity.** Let
-`1 < p, r < ∞`. There is `δ > 0`, depending only on `E`, `p` and `r`, with the following property.
-Let `H = {x | a < x.fst}` be a half-space of `ℝ × E`, and let `b` be a field of endomorphisms of
-`ℝ × E`, measurable on `H`, with `‖b(x) - 1‖ ≤ δ` for almost every `x ∈ H`. Let `u ∈ W^{2,p}(H)`,
-whose first-order part lies in `W^{1,p}_0(H)`, solve `tr (b D²u) = f` almost everywhere on `H`,
-where `u, f ∈ Lʳ(H)`. Then `u ∈ W^{2,r}(H)`: its value is the value of an element `v` of
-`W^{2,r}(H)`, and the weak Hessians of `u` and `v` agree almost everywhere on `H`. -/
+/-- *Integrability gain on a half-space for coefficients close to the identity.* Let
+$`1 < p, r < \infty`. There is $`\delta > 0`, depending only on {lean}`E`, {lean}`p` and {lean}`r`,
+with the following property. Let $`H = \{x \mid a < x_1\}` be a half-space of
+$`\mathbb{R} \times E`, and let $`b` be a field of endomorphisms of $`\mathbb{R} \times E`,
+measurable on $`H`, with $`\|b(x) - 1\| \le \delta` for almost every $`x \in H`. Let
+$`u \in W^{2,p}(H)`, whose first-order part lies in $`W^{1,p}_0(H)`, solve
+$`\operatorname{tr}(b\, D^2u) = f` almost everywhere on $`H`, where $`u, f \in L^r(H)`. Then
+$`u \in W^{2,r}(H)`: its value is the value of an element $`v` of $`W^{2,r}(H)`, and the weak
+Hessians of $`u` and $`v` agree almost everywhere on $`H`. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_id_le_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hr : 1 < r) (hr_top : r ≠ ⊤) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (a : ℝ) {b : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)},
@@ -290,16 +300,18 @@ end Reflection
 
 /-! ### A general frozen coefficient -/
 
-/-- **Integrability gain on a half-space for coefficients close to a frozen elliptic operator.**
-Let `1 < p, r < ∞`. There is `δ > 0`, depending only on `E`, `p` and `r`, with the following
-property. Let `H = {x | a < x.fst}` be a half-space of `ℝ × E`, let `A` be an operator on `ℝ × E`
-with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `0 < λ`, and let `b` be a field of endomorphisms of `ℝ × E`,
-measurable on `H`, with `‖b(x) - A‖ ≤ δ λ` for almost every `x ∈ H`. Let `u ∈ W^{2,p}(H)`, whose
-first-order part lies in `W^{1,p}_0(H)`, solve `tr (b D²u) = f` almost everywhere on `H`, where
-`u, f ∈ Lʳ(H)`. Then `u ∈ W^{2,r}(H)`: its value is the value of an element `v` of `W^{2,r}(H)`,
-and the weak Hessians of `u` and `v` agree almost everywhere on `H`.
+/-- *Integrability gain on a half-space for coefficients close to a frozen elliptic operator.* Let
+$`1 < p, r < \infty`. There is $`\delta > 0`, depending only on {lean}`E`, {lean}`p` and {lean}`r`,
+with the following property. Let $`H = \{x \mid a < x_1\}` be a half-space of
+$`\mathbb{R} \times E`, let $`A` be an operator on $`\mathbb{R} \times E` with
+$`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`0 < \lambda`, and let $`b` be a field of
+endomorphisms of $`\mathbb{R} \times E`, measurable on $`H`, with $`\|b(x) - A\| \le \delta \lambda`
+for almost every $`x \in H`. Let $`u \in W^{2,p}(H)`, whose first-order part lies in
+$`W^{1,p}_0(H)`, solve $`\operatorname{tr}(b\, D^2u) = f` almost everywhere on $`H`, where
+$`u, f \in L^r(H)`. Then $`u \in W^{2,r}(H)`: its value is the value of an element $`v` of
+$`W^{2,r}(H)`, and the weak Hessians of $`u` and $`v` agree almost everywhere on $`H`.
 
-Neither `A` nor `b` need be symmetric. -/
+Neither $`A` nor $`b` need be symmetric. -/
 theorem exists_wkp_value_ae_eq_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hr : 1 < r) (hr_top : r ≠ ⊤) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (a : ℝ) {A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {lam : ℝ},

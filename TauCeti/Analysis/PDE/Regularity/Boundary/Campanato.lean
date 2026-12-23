@@ -16,73 +16,84 @@ import TauCeti.Analysis.SpecificLimits.DecayIteration
 import TauCeti.MeasureTheory.Function.Campanato
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Campanato's method at a flat boundary for `-Δu = -div G`
+# Campanato's method at a flat boundary for $`-\Delta u = -\operatorname{div} G`
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}`, let `ρ` be the reflection in its
-boundary hyperplane, and let `U` be an open set with `ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish on `U ∖ H`
-and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space in $`\mathbb{R}^{n+1}`, let
+$`\rho` be the reflection in its boundary hyperplane, and let $`U` be an open set with
+$`\rho U \subseteq U`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and solve
 
-`-Δu = -div G` in `U ∩ H`,
+$`-\Delta u = -\operatorname{div} G` in $`U \cap H`,
 
-that is `∫ ⟨∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩` for every test function `φ` on `U ∩ H`. So `u` has zero
-boundary values on the flat part `U ∩ ∂H` of the boundary. This file proves the Schauder
-estimate for the gradient up to that flat part: if `G` is `α`-Hölder with constant `K` on
-`S_R ∩ H`, where `S_R` is the open `R`-thickening of a set `S` of the closed half-space and
-`S_R ⊆ U`, then the precise representative of the gradient of the odd reflection
-`w = u - u ∘ ρ` is `α`-Hölder on `S`, with constant `C (K + R^{-(n+1)/2-α} ‖∇w‖_{L²(U)})`:
-`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_divergence`.
-The function `w` agrees with `u` on `U ∩ H`
-(`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`), so this is the `C^{1,α}` estimate for `u`
-up to the flat boundary.
+that is $`\int \langle\nabla u, \nabla\varphi\rangle = \int \langle G, \nabla\varphi\rangle` for
+every test function $`\varphi` on $`U \cap H`. So $`u` has zero boundary values on the flat part
+$`U \cap \partial H` of the boundary. This file proves the Schauder estimate for the gradient up to
+that flat part: if $`G` is $`\alpha`-Hölder with constant $`K` on $`S_R \cap H`, where $`S_R` is the
+open $`R`-thickening of a set $`S` of the closed half-space and $`S_R \subseteq U`, then the precise
+representative of the gradient of the odd reflection $`w = u - u \circ \rho` is $`\alpha`-Hölder on
+$`S`, with constant $`C (K + R^{-(n+1)/2-\alpha} \|\nabla w\|_{L^2(U)})`:
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_divergence)}`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_divergence`.
+The function $`w` agrees with $`u` on $`U \cap H`
+({name}`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`), so this is the $`C^{1,\alpha}`
+estimate for $`u` up to the flat boundary.
 
-The datum is a vector field `G`, whose tangential part need not vanish on the hyperplane. The odd
-reflection of `G` is then discontinuous across the hyperplane, so `w` does not solve an equation
-with a Hölder continuous datum on `U`, and the interior estimate
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient` does not apply to `w`. Such data
-arise for the tangential derivatives `∂ₑu` of a solution of `-Δu = f` vanishing on the hyperplane:
-they vanish there too and solve `-Δ(∂ₑu) = -div (-f e)`, with the tangential field `-f e`.
+The datum is a vector field $`G`, whose tangential part need not vanish on the hyperplane. The odd
+reflection of $`G` is then discontinuous across the hyperplane, so $`w` does not solve an equation
+with a Hölder continuous datum on $`U`, and the interior estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.GradientHolder")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient`
+does not apply to $`w`. Such data arise for the tangential derivatives $`\partial_e u` of a solution
+of $`-\Delta u = f` vanishing on the hyperplane: they vanish there too and solve
+$`-\Delta(\partial_e u) = -\operatorname{div}(-f e)`, with the tangential field $`-f e`.
 
 ## The argument
 
-The proof is Campanato's, with the comparison step carried out by reflection. Fix a centre `z` in
-the closed half-space and a radius `r` with `B_r = ball z r ⊆ U`.
+The proof is Campanato's, with the comparison step carried out by reflection. Fix a centre $`z` in
+the closed half-space and a radius $`r` with $`B_r = \operatorname{ball}(z, r) \subseteq U`.
 
-* **Comparison** (`setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le`).
-  Let `h` be the harmonic function on `B_r` with the boundary values of `w`. On the
-  reflection-invariant set `V = B_r ∪ ρ B_r`, the odd reflection `w` satisfies
-  `∫_V ⟨∇w, ∇φ⟩ = ∫_{V ∩ H} ⟨G, ∇η⟩` for `φ ∈ H¹₀(V)`, where `η = (φ - φ ∘ ρ)|_{V ∩ H}` lies in
-  `H¹₀(V ∩ H)` (`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`). Since
-  `η` has zero boundary values, the constant `G(y)` of any `y ∈ B_r ∩ H` may be subtracted from
-  `G`, and `‖∇η‖ ≤ 2 ‖∇φ‖` (`TauCeti.PDE.abs_energyFormH1_sub_compHyperplaneReflectionL_le`).
-  A point of `H` is closer to `z` than to `ρ z`
-  (`TauCeti.dist_le_dist_hyperplaneReflection`), so `V ∩ H ⊆ B_r ∩ H`, and testing with
-  `φ = w - h` gives `∫_{B_r} ‖∇w - ∇h‖² ≤ 4 ∫_{B_r ∩ H} ‖G - G(y)‖² ≲ K² r^{n+1+2α}`.
-* **Decay**
-  (`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`).
-  The interior Campanato decay of harmonic gradients transfers to `w`: the square mean oscillation
-  `ψ(t) = ∫_{B_t} ‖∇w - (∇w)_{B_t}‖²` satisfies
-  `ψ(s) ≤ A (s / r)^{n+3} ψ(r) + A ∫_{B_r ∩ H} ‖G - G(y)‖²` for `s ≤ r`, with `A` depending only
-  on `n`.
-* **Iteration.** The iteration lemma `TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`
-  turns this into `ψ(t) ≲ (t / R)^{n+1+2α} (‖∇w‖² + K² R^{n+1+2α})` for `t ≤ R`, and Campanato's
-  theorem (`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`)
-  gives the Hölder estimate.
+* *Comparison*
+  ({forward (full := TauCeti.PDE.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le)}`setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le`).
+  Let $`h` be the harmonic function on $`B_r` with the boundary values of $`w`. On the
+  reflection-invariant set $`V = B_r \cup \rho B_r`, the odd reflection $`w` satisfies
+  $`\int_V \langle\nabla w, \nabla\varphi\rangle = \int_{V \cap H} \langle G, \nabla\eta\rangle` for
+  $`\varphi \in H^1_0(V)`, where $`\eta = (\varphi - \varphi \circ \rho)|_{V \cap H}` lies in
+  $`H^1_0(V \cap H)`
+  ({name}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`). Since $`\eta`
+  has zero boundary values, the constant $`G(y)` of any $`y \in B_r \cap H` may be subtracted from
+  $`G`, and $`\|\nabla\eta\| \le 2 \|\nabla\varphi\|`
+  ({name}`TauCeti.PDE.abs_energyFormH1_sub_compHyperplaneReflectionL_le`). A point of $`H` is closer
+  to $`z` than to $`\rho z` ({name}`TauCeti.dist_le_dist_hyperplaneReflection`), so
+  $`V \cap H \subseteq B_r \cap H`, and testing with $`\varphi = w - h` gives
+  $`\int_{B_r} \|\nabla w - \nabla h\|^2 \le 4 \int_{B_r \cap H} \|G - G(y)\|^2 \lesssim K^2 r^{n+1+2\alpha}`.
+* *Decay*
+  ({forward (full := TauCeti.PDE.setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le)}`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`).
+  The interior Campanato decay of harmonic gradients transfers to $`w`: the square mean oscillation
+  $`\psi(t) = \int_{B_t} \|\nabla w - (\nabla w)_{B_t}\|^2` satisfies
+  $`\psi(s) \le A (s / r)^{n+3} \psi(r) + A \int_{B_r \cap H} \|G - G(y)\|^2` for $`s \le r`, with
+  $`A` depending only on $`n`.
+* *Iteration.* The iteration lemma
+  {name}`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add` turns this into
+  $`\psi(t) \lesssim (t / R)^{n+1+2\alpha} (\|\nabla w\|^2 + K^2 R^{n+1+2\alpha})` for $`t \le R`,
+  and Campanato's theorem
+  ({name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`) gives
+  the Hölder estimate.
 
-Centres on the hyperplane and centres inside `H` are treated alike, so no separate combination
-of interior and boundary estimates is needed. The comparison uses only that `G` is Hölder on the
-part of each ball in `H`, which is where the equation holds.
+Centres on the hyperplane and centres inside $`H` are treated alike, so no separate combination
+of interior and boundary estimates is needed. The comparison uses only that $`G` is Hölder on the
+part of each ball in $`H`, which is where the equation holds.
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Sections 5.1 and 5.4 (Schauder estimates up to a
   flat boundary by Campanato's method).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the `C^{1,α}` estimate up to the boundary).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.33 (the $`C^{1,\alpha}` estimate up to the boundary).
 -/
 
 public section
@@ -101,8 +112,9 @@ section Reflection
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {U H V : Opens (EuclideanSpace ℝ ι)} {ν : EuclideanSpace ℝ ι} {c₀ : ℝ}
 
-/-- The weak equation `-Δu = -div G` on `U ∩ H`, tested against test functions, holds for the
-restriction of `u` to `V ∩ H` against all of `H¹₀(V ∩ H)`, with `G` replaced by `G - c`. -/
+/-- The weak equation $`-\Delta u = -\operatorname{div} G` on $`U \cap H`, tested against test
+functions, holds for the restriction of {lean}`u` to $`V \cap H` against all of $`H^1_0(V \cap H)`,
+with {lean}`G` replaced by $`G - c`. -/
 private theorem forall_energyFormH1_restrictL_restrictL_eq_inner (hVU : V ≤ U)
     {u : W1p mu U 2} {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (hu : ∀ φ : 𝓓(U ⊓ H, ℝ), energyFormH1 (fun _ => 1) 0 0
@@ -123,11 +135,12 @@ private theorem forall_energyFormH1_restrictL_restrictL_eq_inner (hVU : V ≤ U)
   exact (congrArg (fun w : W1p mu (V ⊓ H) 2 =>
     energyFormH1 (fun _ => 1) 0 0 w (v : W1p mu (V ⊓ H) 2)) hr).trans h'
 
-/-- **The energy estimate for the replacement of the odd reflection.** Let `V ⊆ U` be open with
-`ρ V ⊆ V`, let `u ∈ H¹(U)` and suppose that `u|_V` vanishes on `V ∖ H` and that its restriction
-to `V ∩ H` solves `-Δu = -div F` against `H¹₀(V ∩ H)`. Let `B ⊆ V` be open and let `h ∈ H¹(B)` be
-harmonic with the boundary values of `w = u - u ∘ ρ` on `B`. Then
-`‖∇(w|_B - h)‖_{L²(B)} ≤ 2 ‖F‖_{L²(V ∩ H)}`. -/
+/-- *The energy estimate for the replacement of the odd reflection.* Let $`V \subseteq U` be open
+with $`\rho V \subseteq V`, let $`u \in H^1(U)` and suppose that $`u|_V` vanishes on
+$`V \setminus H` and that its restriction to $`V \cap H` solves $`-\Delta u = -\operatorname{div} F`
+against $`H^1_0(V \cap H)`. Let $`B \subseteq V` be open and let $`h \in H^1(B)` be harmonic with
+the boundary values of $`w = u - u \circ \rho` on {lean}`B`. Then
+$`\|\nabla(w|_B - h)\|_{L^2(B)} \le 2 \|F\|_{L^2(V \cap H)}`. -/
 private theorem norm_gradient_restrictL_sub_compHyperplaneReflectionL_sub_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hV : MapsTo (hyperplaneReflection ν c₀) V V) (hVU : V ≤ U)
@@ -167,8 +180,9 @@ end Reflection
 variable {n : ℕ} {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {ν : EuclideanSpace ℝ (Fin (n + 1))} {c₀ : ℝ}
 
-/-- The reflection-invariant neighbourhood `V = (B ∪ ρ B) ∩ U` of a ball `B` centred in the closed
-half-space: it lies in `U` when `B` does and `ρ U ⊆ U`, and its part in `H` lies in `B`. -/
+/-- The reflection-invariant neighbourhood $`V = (B \cup \rho B) \cap U` of a ball {lean}`B` centred
+in the closed half-space: it lies in {lean}`U` when {lean}`B` does and $`\rho U \subseteq U`, and
+its part in {lean}`H` lies in {lean}`B`. -/
 private theorem exists_le_and_inf_subset_ball_inter
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     {z : EuclideanSpace ℝ (Fin (n + 1))} (hz : c₀ ≤ ⟪z, ν⟫_ℝ) {r : ℝ}
@@ -185,16 +199,18 @@ private theorem exists_le_and_inf_subset_ball_inter
   rintro x ⟨⟨hxV, -⟩, hxH⟩
   exact ⟨hVH ⟨hxV, (hH x).1 hxH⟩, hxH⟩
 
-/-- **Comparison with a harmonic function on balls centred in the closed half-space.** Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, and let
-`U` be open with `ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and solve `-Δu = -div G` weakly in
-`U ∩ H`. Let `z` lie in the closed half-space, let `B = ball z r ⊆ U`, and let `c` be a constant
-vector with `G - c` square integrable on `B ∩ H`. If `h ∈ H¹(B)` is harmonic
-(`∫ ⟨∇h, ∇v⟩ = 0` for every `v ∈ H¹₀(B)`) with the boundary values of the odd reflection
-`w = u - u ∘ ρ`, that is `w|_B - h ∈ H¹₀(B)`, then
+/-- *Comparison with a harmonic function on balls centred in the closed half-space.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, and let {lean}`U` be open with $`\rho U \subseteq U`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H` and solve $`-\Delta u = -\operatorname{div} G` weakly in
+$`U \cap H`. Let {lean}`z` lie in the closed half-space, let
+$`B = \operatorname{ball}(z, r) \subseteq U`, and let {lean}`c` be a constant vector with $`G - c`
+square integrable on $`B \cap H`. If $`h \in H^1(B)` is harmonic
+($`\int \langle\nabla h, \nabla v\rangle = 0` for every $`v \in H^1_0(B)`) with the boundary values
+of the odd reflection $`w = u - u \circ \rho`, that is $`w|_B - h \in H^1_0(B)`, then
 
-`∫_B ‖∇w - ∇h‖² ≤ 4 ∫_{B ∩ H} ‖G - c‖²`. The ball is given as an open set `B` with
-`↑B = ball z r`. -/
+$`\int_B \|\nabla w - \nabla h\|^2 \le 4 \int_{B \cap H} \|G - c\|^2`. The ball is given as an open
+set {lean}`B` with {lean}`↑B = ball z r`. -/
 theorem setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U) {u : W1p volume U 2}
@@ -241,10 +257,10 @@ theorem setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le
         mul_le_mul_of_nonneg_left (setIntegral_mono_set (hGc.integrable_norm_pow two_ne_zero)
           (ae_of_all _ fun _ => by positivity) hVH.eventuallySubset) (by norm_num)
 
-/-- The interior decay of harmonic gradients transferred to `u`, with the constant of
-`setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen` for the Laplacian:
-`ψ(ρ) ≤ 4 D (ρ / r)^(n + 3) ψ(r) + (4 D + 2) ∫_{B_r} ‖∇u - ∇h‖²` with `D = 2^(3n + 13) (n + 2)²`
-for every harmonic `h ∈ H¹(B_r)`. -/
+/-- The interior decay of harmonic gradients transferred to {lean}`u`, with the constant of
+{name}`setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen` for the Laplacian:
+$`\psi(\rho) \le 4 D (\rho / r)^{n + 3} \psi(r) + (4 D + 2) \int_{B_r} \|\nabla u - \nabla h\|^2`
+with $`D = 2^{3n + 13} (n + 2)^2` for every harmonic $`h \in H^1(B_r)`. -/
 private theorem setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_harmonic
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume Omega 2}
     {z : EuclideanSpace ℝ (Fin (n + 1))} {r ρ : ℝ}
@@ -269,7 +285,7 @@ private theorem setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_harmonic
 
 /-- A harmonic replacement of the odd reflection on a ball centred in the closed half-space,
 with the energy distance of
-`TauCeti.PDE.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le`. -/
+{name}`TauCeti.PDE.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le`. -/
 private theorem exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub_sq_le
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U) {u : W1p volume U 2}
@@ -296,17 +312,19 @@ private theorem exists_forall_energyFormH1_eq_zero_setIntegral_norm_gradient_sub
   exact ⟨h, hh0, setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_sq_le hν hH hU hu0 hu
     hz rfl hB hGc hh0 hwh⟩
 
-/-- **Campanato decay at centres in the closed half-space.** Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, and let `U` be open with `ρ U ⊆ U`. Let
-`u ∈ H¹(U)` vanish on `U ∖ H` and solve `-Δu = -div G` weakly in `U ∩ H`. Let `z` lie in the
-closed half-space, let `ball z r ⊆ U`, and let `c` be a constant vector with `G - c` square
-integrable on `ball z r ∩ H`. Then the square mean oscillation
-`ψ(t) = ∫_{B_t} ‖∇w - (∇w)_{B_t}‖²` of the gradient of the odd reflection `w = u - u ∘ ρ` on the
-balls `B_t = ball z t` satisfies, for `0 < s ≤ r`,
+/-- *Campanato decay at centres in the closed half-space.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, and let {lean}`U` be open with $`\rho U \subseteq U`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H` and solve $`-\Delta u = -\operatorname{div} G` weakly in
+$`U \cap H`. Let {lean}`z` lie in the closed half-space, let {lean}`ball z r ⊆ U`, and let {lean}`c`
+be a constant vector with $`G - c` square integrable on {lean}`ball z r ∩ H`. Then the square mean
+oscillation $`\psi(t) = \int_{B_t} \|\nabla w - (\nabla w)_{B_t}\|^2` of the gradient of the odd
+reflection $`w = u - u \circ \rho` on the balls $`B_t = \operatorname{ball}(z, t)` satisfies, for
+$`0 < s \le r`,
 
-`ψ(s) ≤ 4 D (s / r)^(n + 3) ψ(r) + 4 (4 D + 2) ∫_{B_r ∩ H} ‖G - c‖²`,
+$`\psi(s) \le 4 D (s / r)^{n + 3} \psi(r) + 4 (4 D + 2) \int_{B_r \cap H} \|G - c\|^2`,
 
-with `D = 2^(3n + 13) (n + 2)²`. -/
+with $`D = 2^{3n + 13} (n + 2)^2`. -/
 theorem setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U) {u : W1p volume U 2}
@@ -344,9 +362,10 @@ theorem setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAver
         mul_le_mul_of_nonneg_left hE (by positivity)
     _ = _ := by ring
 
-/-- The data `G` enter the comparison through `∫_{B_r ∩ H} ‖G - c‖²`. If `G` is `α`-Hölder with
-constant `K` on `T ∩ H` and `ball z r ⊆ T` with `z` in the closed half-space, then for the value
-`c` of `G` at a point of `ball z r ∩ H` this is at most `K² (2r)^{2α} |B_r|`. -/
+/-- The data {lean}`G` enter the comparison through $`\int_{B_r \cap H} \|G - c\|^2`. If {lean}`G`
+is {lean}`α`-Hölder with constant {lean}`K` on $`T \cap H` and {lean}`ball z r ⊆ T` with {lean}`z`
+in the closed half-space, then for the value $`c` of {lean}`G` at a point of {lean}`ball z r ∩ H`
+this is at most $`K^2 (2r)^{2\alpha} |B_r|`. -/
 private theorem exists_memLp_setIntegral_norm_sub_sq_le {α K : ℝ≥0} (hα : 0 < α)
     {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {T : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -408,10 +427,12 @@ private theorem exists_memLp_setIntegral_norm_sub_sq_le {α K : ℝ≥0} (hα : 
         ring_nf
 
 /-- One step of the decay at a centre in the closed half-space, with the data term
-`A K² 4^α ω r^γ`, `γ = n + 1 + 2α`, from the Hölder continuity of `G` on `ball z R ∩ H`, where
-`ω` is the volume of the unit ball: `ψ(ρ) ≤ A (ρ / r)^(n + 3) ψ(r) + A K² 4^α ω r^γ` for
-`0 < ρ ≤ r ≤ R`, if `A` dominates the constant `4 (4 D + 2)`, and so also `4 D`, of
-`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`. -/
+$`A K^2 4^{\alpha} \omega r^{\gamma}`, $`\gamma = n + 1 + 2\alpha`, from the Hölder continuity of
+{lean}`G` on {lean}`ball z R ∩ H`, where {lean}`ω` is the volume of the unit ball:
+$`\psi(\rho) \le A (\rho / r)^{n + 3} \psi(r) + A K^2 4^{\alpha} \omega r^{\gamma}` for
+$`0 < \rho \le r \le R`, if {lean}`A` dominates the constant {lean}`4 * (4 * D + 2)`, and so also
+{lean}`4 * D`, of
+{name}`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`. -/
 private theorem le_mul_rpow_mul_add_mul_rpow_of_holderOnWith {α : ℝ≥0} (hα : 0 < α)
     {γ ω D A : ℝ} (hγ : γ = (n : ℝ) + 1 + 2 * α)
     (hω : ω = volume.real (ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
@@ -472,14 +493,15 @@ private theorem le_mul_rpow_mul_add_mul_rpow_of_holderOnWith {α : ℝ≥0} (hα
   rw [← hψ ρ, ← hψ r] at hd
   exact hd.trans (add_le_add (mul_le_mul_of_nonneg_right h1 (hψ0 r)) h2)
 
-/-- **Decay at a centre in the closed half-space, given the iteration lemma.** In the setting of
-`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`, let
-`ball z R ⊆ U` and let `G` be `α`-Hölder with constant `K` on `ball z R ∩ H`. If `A` dominates
-the constants of that decay estimate and `C₁` is the constant of the iteration lemma for `A` and
-the exponent `γ = n + 1 + 2α`, then the square mean oscillation `ψ(t)` of the gradient of the odd
-reflection `w = u - u ∘ ρ` on `ball z t` satisfies
-`ψ(t) ≤ C₁ (1 + 4^α ω A) (K² R^γ + ∫_{B_R} ‖∇w‖²) (t / R)^γ` for `0 < t ≤ R`, where `ω` is the
-volume of the unit ball. -/
+/-- *Decay at a centre in the closed half-space, given the iteration lemma.* In the setting of
+{name}`setIntegral_ball_norm_gradient_sub_compHyperplaneReflectionL_sub_setAverage_sq_le`, let
+{lean}`ball z R ⊆ U` and let {lean}`G` be {lean}`α`-Hölder with constant {lean}`K` on
+{lean}`ball z R ∩ H`. If {lean}`A` dominates the constants of that decay estimate and {lean}`C₁` is
+the constant of the iteration lemma for {lean}`A` and the exponent $`\gamma = n + 1 + 2\alpha`, then
+the square mean oscillation $`\psi(t)` of the gradient of the odd reflection $`w = u - u \circ \rho`
+on {lean}`ball z t` satisfies
+$`\psi(t) \le C_1 (1 + 4^{\alpha} \omega A) (K^2 R^{\gamma} + \int_{B_R} \|\nabla w\|^2) (t / R)^{\gamma}`
+for $`0 < t \le R`, where {lean}`ω` is the volume of the unit ball. -/
 private theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_rpow_of_iteration
     {α : ℝ≥0} (hα : 0 < α)
     {γ ω D A : ℝ} (hγ : γ = (n : ℝ) + 1 + 2 * α)
@@ -546,10 +568,11 @@ private theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_rpow_of_iter
         mul_le_mul_of_nonneg_left (add_le_add e1 e2) hC₁
     _ = _ := by ring
 
-/-- The mean oscillation of the gradient of the odd reflection on `closedBall z t`, at a centre
-`z` of the closed half-space with `ball z R ⊆ U`, is at most `M Q t^α`, where
-`M = √(2 C₁ (1 + 4^α ω A) / ω)`, given the iteration lemma and any `Q ≥ 0` with
-`K² R^γ ≤ (R^{(n+1)/2+α} Q)²` and `∫_{B_R} ‖∇w‖² ≤ (R^{(n+1)/2+α} Q)²`. -/
+/-- The mean oscillation of the gradient of the odd reflection on {lean}`closedBall z t`, at a
+centre {lean}`z` of the closed half-space with {lean}`ball z R ⊆ U`, is at most $`M Q t^{\alpha}`,
+where $`M = \sqrt{2 C_1 (1 + 4^{\alpha} \omega A) / \omega}`, given the iteration lemma and any
+$`Q \ge 0` with $`K^2 R^{\gamma} \le (R^{(n+1)/2+\alpha} Q)^2` and
+$`\int_{B_R} \|\nabla w\|^2 \le (R^{(n+1)/2+\alpha} Q)^2`. -/
 private theorem setAverage_closedBall_norm_gradient_sub_le_of_iteration {α : ℝ≥0} (hα : 0 < α)
     {γ ω D A : ℝ} (hγ : γ = (n : ℝ) + 1 + 2 * α)
     (hω : ω = volume.real (ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
@@ -600,10 +623,12 @@ private theorem setAverage_closedBall_norm_gradient_sub_le_of_iteration {α : �
   exact W1p.setAverage_closedBall_norm_gradient_sub_le_mul_rpow w
     ((ball_subset_ball htR).trans hball) ht hR hQ0 (hdec.trans (key _ hIQ))
 
-/-- The Hölder estimate up to the flat boundary, given the iteration lemma, for the gradient of
-the odd reflection `w = u - u ∘ ρ`: with `Q = K + R^{-(n+1)/2-α} ‖∇w‖` the constant is
-`2 · 2^α (c √(2 C₁ (1 + 4^α ω A) / ω) + 1 / √ω) Q`, where `c = 2^{n+1} / (1 - 2^{-α})` is the
-constant of Campanato's theorem and `ω` the volume of the unit ball. -/
+/-- The Hölder estimate up to the flat boundary, given the iteration lemma, for the gradient of the
+odd reflection $`w = u - u \circ \rho`: with $`Q = K + R^{-(n+1)/2-\alpha} \|\nabla w\|` the
+constant is
+$`2 \cdot 2^{\alpha} (c \sqrt{2 C_1 (1 + 4^{\alpha} \omega A) / \omega} + 1 / \sqrt{\omega}) Q`,
+where $`c = 2^{n+1} / (1 - 2^{-\alpha})` is the constant of Campanato's theorem and {lean}`ω` the
+volume of the unit ball. -/
 private theorem holderOnWith_gradient_of_iteration {α : ℝ≥0} (hα : 0 < α)
     {γ ω D A : ℝ} (hγ : γ = (n : ℝ) + 1 + 2 * α)
     (hω : ω = volume.real (ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
@@ -670,23 +695,27 @@ private theorem holderOnWith_gradient_of_iteration {α : ℝ≥0} (hα : 0 < α)
   rw [one_mul, one_pow, mul_one, Real.rpow_neg hR.le]
   field_simp [(Real.rpow_pos_of_pos hR (α : ℝ)).ne']
 
-/-- **Schauder estimate for the gradient up to a flat boundary for `-Δu = -div G`.** Let
-`0 < α < 1`. There is a constant `C`, depending only on `n` and `α`, such that the following
-holds. Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, let `ρ` be the
-reflection in its boundary hyperplane, and let `U` be open with `ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish
-on `U ∖ H` and solve `-Δu = -div G` weakly in `U ∩ H`, that is
-`∫_{U ∩ H} ⟨∇u, ∇φ⟩ = ∫_{U ∩ H} ⟨G, ∇φ⟩` for every test function `φ` on `U ∩ H`. Let `S` be a set
-in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` whose open `R`-thickening `S_R` lies in `U`, and let
-`G` be `α`-Hölder with constant `K` on `S_R ∩ H`. Then the precise representative of the gradient
-of the odd reflection `w = u - u ∘ ρ` is `α`-Hölder on `S`, with constant
+/-- *Schauder estimate for the gradient up to a flat boundary for
+$`-\Delta u = -\operatorname{div} G`.* Let $`0 < \alpha < 1`. There is a constant $`C`, depending
+only on {lean}`n` and {lean}`α`, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, let $`\rho` be the reflection in its boundary hyperplane, and let $`U` be open with
+$`\rho U \subseteq U`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and solve
+$`-\Delta u = -\operatorname{div} G` weakly in $`U \cap H`, that is
+$`\int_{U \cap H} \langle\nabla u, \nabla\varphi\rangle = \int_{U \cap H} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi` on $`U \cap H`. Let $`S` be a set in the closed half-space
+$`\{x \mid c_0 \le \langle x, \nu\rangle\}` whose open $`R`-thickening $`S_R` lies in $`U`, and let
+$`G` be {lean}`α`-Hölder with constant $`K` on $`S_R \cap H`. Then the precise representative of the
+gradient of the odd reflection $`w = u - u \circ \rho` is {lean}`α`-Hölder on $`S`, with constant
 
-`C (K + R^{-(n+1)/2-α} ‖∇w‖_{L²(U)})`.
+$`C (K + R^{-(n+1)/2-\alpha} \|\nabla w\|_{L^2(U)})`.
 
-The set `S` may meet the hyperplane, where `u` vanishes, so this is the `C^{1,α}` estimate up to
-the flat part of the boundary of `U ∩ H`. The function `w` agrees with `u` on `U ∩ H`
-(`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`), and the precise representative agrees
-with `∇w` almost everywhere on `U` (`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`).
-No condition is imposed on the tangential part of `G` on the hyperplane. -/
+The set $`S` may meet the hyperplane, where $`u` vanishes, so this is the $`C^{1,\alpha}` estimate
+up to the flat part of the boundary of $`U \cap H`. The function $`w` agrees with $`u` on
+$`U \cap H` ({name}`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`), and the precise
+representative agrees with $`\nabla w` almost everywhere on $`U`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). No condition is imposed on the
+tangential part of $`G` on the hyperplane. -/
 theorem
     exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_divergence
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :

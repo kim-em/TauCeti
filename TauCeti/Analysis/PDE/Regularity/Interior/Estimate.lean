@@ -16,69 +16,78 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The interior `H²` estimate in terms of the forcing and the solution
+# The interior $`H^2` estimate in terms of the forcing and the solution
 
-Let `a` be uniformly elliptic and Lipschitz on `B(x₀, 4 r)`, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β`
-and `|c| ≤ γ` on `B(x₀, 4 r)`, and let `u ∈ H¹(Ω)` be a weak solution of
+Let $`a` be uniformly elliptic and Lipschitz on $`B(x_0, 4 r)`, let $`b, c \in L^\infty(\Omega)`
+with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`B(x_0, 4 r)`, and let $`u \in H^1(\Omega)` be a
+weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω ⊇ B(x₀, 4 r)`, with `f ∈ L²(Ω)`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in
+$`\Omega \supseteq B(x_0, 4 r)`, with $`f \in L^2(\Omega)`.
 
 The interior estimate on balls
-(`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`) bounds the
-second weak derivatives of `u` on `B(x₀, r)` by the `L²` norms of `f`, `∇u` and `u` on
-`B(x₀, 2 r)`. This file removes `∇u` from the right-hand side: by Caccioppoli's inequality with
-lower-order terms (`TauCeti.PDE.exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value`), the
-gradient on `B(x₀, 2 r)` is bounded by `f` and `u` on `B(x₀, 4 r)`. The result is the classical
-form of the interior estimate,
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`) bounds the
+second weak derivatives of $`u` on $`B(x_0, r)` by the $`L^2` norms of $`f`, $`\nabla u` and $`u` on
+$`B(x_0, 2 r)`. This file removes $`\nabla u` from the right-hand side: by Caccioppoli's inequality
+with lower-order terms ({name}`TauCeti.PDE.exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value`),
+the gradient on $`B(x_0, 2 r)` is bounded by $`f` and $`u` on $`B(x_0, 4 r)`. The result is the
+classical form of the interior estimate,
 
-`‖D²u‖_{L²(B(x₀, r))} ≤ C (‖f‖_{L²(B(x₀, 4 r))} / λ + ‖u‖_{L²(B(x₀, 4 r))} / r²)`,
+$`\|D^2 u\|_{L^2(B(x_0, r))} \le C (\|f\|_{L^2(B(x_0, 4 r))} / \lambda + \|u\|_{L^2(B(x_0, 4 r))} / r^2)`,
 
-with `C` depending only on the dimension and on a bound `M` for the dimensionless coefficient
-parameters `Λ / λ`, `r β / λ`, `r K / λ` and `r² γ / λ`, where `K` is the Lipschitz constant of
-`a` and `β`, `γ` bound `b`, `c`. It is quantitative in the solution as well as in the data, as it
-must be: the equation with `f = 0` is invariant under `u ↦ t u`. Together with that Caccioppoli
-inequality, which bounds `‖∇u‖_{L²(B(x₀, r))}` in the same terms, it bounds the full
-`H²(B(x₀, r))` norm of `u` by `f` and `u` alone.
+with $`C` depending only on the dimension and on a bound $`M` for the dimensionless coefficient
+parameters $`\Lambda / \lambda`, $`r \beta / \lambda`, $`r K / \lambda` and $`r^2 \gamma / \lambda`,
+where $`K` is the Lipschitz constant of $`a` and $`\beta`, $`\gamma` bound $`b`, $`c`. It is
+quantitative in the solution as well as in the data, as it must be: the equation with $`f = 0` is
+invariant under $`u \mapsto t u`. Together with that Caccioppoli inequality, which bounds
+$`\|\nabla u\|_{L^2(B(x_0, r))}` in the same terms, it bounds the full $`H^2(B(x_0, r))` norm of
+$`u` by $`f` and $`u` alone.
 
-The same bounds hold on every open set `V` at distance at least `δ` from the boundary, in the sense
-that its `δ`-thickening `V_δ`, the points at distance less than `δ` from `V`, lies in `Ω`:
+The same bounds hold on every open set $`V` at distance at least $`\delta` from the boundary, in the
+sense that its $`\delta`-thickening $`V_{\delta}`, the points at distance less than $`\delta` from
+$`V`, lies in $`\Omega`:
 
-`‖D²u‖_{L²(V)} ≤ C (‖f‖ / λ + ‖u‖ / δ²)` and `‖∇u‖_{L²(V)} ≤ C (δ ‖f‖ / λ + ‖u‖ / δ)`,
+$`\|D^2 u\|_{L^2(V)} \le C (\|f\| / \lambda + \|u\| / \delta^2)` and
+$`\|\nabla u\|_{L^2(V)} \le C (\delta \|f\| / \lambda + \|u\| / \delta)`,
 
-with norms on `V_δ` on the right and `C` depending only on the dimension and on a bound for the
-dimensionless parameters `Λ / λ`, `δ β / λ`, `δ K / λ` and `δ² γ / λ`. Together they bound the
-`W^{2,2}(V)` norm of `u`: this is the classical estimate
-`‖u‖_{H²(V)} ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{L²(Ω)})`, with the dependence on `dist(V, ∂Ω)` explicit. `V`
-need not be bounded. The estimates on the balls `B(z, r)` of a fixed radius `r ∼ δ` that meet `V`
-are averaged over their centres (`TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`),
-which replaces a covering of `V` by balls with bounded overlap, and the local second derivatives
-on these balls glue to weak derivatives on `V`
-(`TauCeti.exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty`).
+with norms on $`V_{\delta}` on the right and $`C` depending only on the dimension and on a bound for
+the dimensionless parameters $`\Lambda / \lambda`, $`\delta \beta / \lambda`, $`\delta K / \lambda`
+and $`\delta^2 \gamma / \lambda`. Together they bound the $`W^{2,2}(V)` norm of $`u`: this is the
+classical estimate $`\|u\|_{H^2(V)} \le C (\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)})`, with the
+dependence on $`\operatorname{dist}(V, \partial\Omega)` explicit. $`V` need not be bounded. The
+estimates on the balls $`B(z, r)` of a fixed radius $`r \sim \delta` that meet $`V` are averaged
+over their centres ({name}`TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`), which
+replaces a covering of $`V` by balls with bounded overlap, and the local second derivatives on these
+balls glue to weak derivatives on $`V`
+({name}`TauCeti.exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty`).
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`:
-  **the interior `H²` estimate on balls** in terms of the forcing and the solution.
-* `TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`: the interior gradient
-  estimate on a set at distance `δ` from the boundary.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc`: for locally essentially
-  bounded lower-order coefficients, the `H¹` norm of `u` on a compactly contained open set in terms
-  of the `L²` norms of `f` and `u` on `Ω`.
-* **The interior `H²` estimate on a set at distance `δ` from the boundary**, in the
-  `TauCeti.PDE` namespace:
-  `UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_thickening`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball`:
+  *the interior $`H^2` estimate on balls* in terms of the forcing and the solution.
+* {forward}`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening`: the interior gradient
+  estimate on a set at distance $`\delta` from the boundary.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc`: for locally
+  essentially bounded lower-order coefficients, the $`H^1` norm of $`u` on a compactly contained
+  open set in terms of the $`L^2` norms of $`f` and $`u` on $`\Omega`.
+* *The interior $`H^2` estimate on a set at distance $`\delta` from the boundary*, in the
+  TauCeti.PDE namespace:
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening)}`UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_thickening`:
   the same estimate in scaled form, seminorm by seminorm:
-  `δ ^ l |u|_{l,2; V} ≤ C (δ² ‖f‖ / λ + ‖u‖)` for `l ≤ 2`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`:
-  the same estimate in the norm of `W^{2,2}(V)`.
+  $`\delta^l |u|_{l,2; V} \le C (\delta^2 \|f\| / \lambda + \|u\|)` for $`l \le 2`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`:
+  the same estimate in the norm of $`W^{2,2}(V)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.8.
 -/
 
@@ -93,10 +102,10 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The arithmetic of the interior `H²` estimate in terms of the forcing and the solution: the
-interior estimate on balls with norms `F₂`, `G₂`, `U₂` of `f`, `∇u`, `u` on `B(x₀, 2 r)`, and
-Caccioppoli's inequality bounding `G₂` by the norms `F₄`, `U₄` on `B(x₀, 4 r)`, give a bound by
-`F₄ / λ + U₄ / r²` alone. -/
+/-- The arithmetic of the interior $`H^2` estimate in terms of the forcing and the solution: the
+interior estimate on balls with norms {lean}`F₂`, {lean}`G₂`, {lean}`U₂` of $`f`, $`\nabla u`, $`u`
+on $`B(x_0, 2 r)`, and Caccioppoli's inequality bounding {lean}`G₂` by the norms {lean}`F₄`,
+{lean}`U₄` on $`B(x_0, 4 r)`, give a bound by $`F_4 / \lambda + U_4 / r^2` alone. -/
 private theorem le_mul_div_add_div_of_le {X Y F₂ F₄ G₂ U₂ U₄ Lam lam β γ r K C₁ C₂ M : ℝ}
     (hlam : 0 < lam) (hr : 0 < r) (hΛ0 : 0 ≤ Lam) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hY : 0 ≤ Y)
     (hG₂ : 0 ≤ G₂) (hU₂ : 0 ≤ U₂) (hF₄ : 0 ≤ F₄)
@@ -153,29 +162,32 @@ private theorem le_mul_div_add_div_of_le {X Y F₂ F₄ G₂ U₂ U₄ Lam lam �
         mul_le_mul_of_nonneg_left hsum hY
     _ = _ := by ring
 
-/-- **The interior `H²` estimate on balls, in terms of the forcing and the solution** (Evans,
-§6.3.1, Theorem 1; Gilbarg–Trudinger, Theorem 8.8). Fix `M`. There is a constant `C`, depending
-only on the dimension `n` and on `M`, with the following property. Let `a` be uniformly elliptic
-on `B(x₀, 4 r) ⊆ Ω` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz there in the operator
-norm of its bilinear forms, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on
-`B(x₀, 4 r)`, and suppose that the dimensionless coefficient parameters are bounded:
+/-- *The interior $`H^2` estimate on balls, in terms of the forcing and the solution* (Evans,
+§6.3.1, Theorem 1; Gilbarg–Trudinger, Theorem 8.8). Fix {lean}`M`. There is a constant $`C`,
+depending only on the dimension $`n` and on {lean}`M`, with the following property. Let $`a` be
+uniformly elliptic on $`B(x_0, 4 r) \subseteq \Omega` with constants $`\lambda \le \Lambda`, with
+$`x \mapsto a(x)` $`K`-Lipschitz there in the operator norm of its bilinear forms, let
+$`b, c \in L^\infty(\Omega)` with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on
+$`B(x_0, 4 r)`, and suppose that the dimensionless coefficient parameters are bounded:
 
-`Λ ≤ M λ`, `r β ≤ M λ`, `r K ≤ M λ`, `r² γ ≤ M λ`.
+$`\Lambda \le M \lambda`, $`r \beta \le M \lambda`, $`r K \le M \lambda`,
+$`r^2 \gamma \le M \lambda`.
 
-Let `u ∈ H¹(Ω)` be a weak solution of
+Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then on `B(x₀, r)` every derivative `∂_y u` has a weak derivative in
-every direction `w`, with
+and no boundary condition. Then on $`B(x_0, r)` every derivative $`\partial_y u` has a weak
+derivative in every direction $`w`, with
 
-`‖∂_w ∂_y u‖_{L²(B(x₀, r))} ≤ C ‖y‖ ‖w‖ (‖f‖ / λ + ‖u‖ / r²)`,
+$`\|\partial_w \partial_y u\|_{L^2(B(x_0, r))} \le C \|y\| \|w\| (\|f\| / \lambda + \|u\| / r^2)`,
 
-the norms on the right being those of `L²(B(x₀, 4 r))`. Unlike
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`, the right-hand
-side does not involve `∇u`. The estimate is invariant under the dilations `x ↦ x₀ + r x` and under
-`(a, b, c, f) ↦ (a, b, c, f) / λ`. No sign of `c`, smallness of `b` or regularity of `∂Ω` is
-assumed. -/
+the norms on the right being those of $`L^2(B(x_0, 4 r))`. Unlike
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_ball`, the
+right-hand side does not involve $`\nabla u`. The estimate is invariant under the dilations
+$`x \mapsto x_0 + r x` and under $`(a, b, c, f) \mapsto (a, b, c, f) / \lambda`. No sign of $`c`,
+smallness of $`b` or regularity of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_ball
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
@@ -238,12 +250,14 @@ theorem UniformlyEllipticOn.exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_grad
 
 /-! ### The interior estimates on a set at positive distance from the boundary -/
 
-/-- If `δ t ≤ m` and `0 ≤ m`, then `r t ≤ m` for `0 ≤ r ≤ δ`, whatever the sign of `t`. -/
+/-- If $`\delta t \le m` and $`0 \le m`, then $`r t \le m` for $`0 \le r \le \delta`, whatever the
+sign of {lean}`t`. -/
 private theorem mul_le_of_mul_le_of_le {r δ t m : ℝ} (hr : 0 ≤ r) (hrδ : r ≤ δ)
     (h : δ * t ≤ m) (hm : 0 ≤ m) : r * t ≤ m := by
   rcases le_total 0 t with ht | ht <;> nlinarith
 
-/-- The arithmetic of the averaged gradient estimate on a set, with balls of radius `δ / 3`. -/
+/-- The arithmetic of the averaged gradient estimate on a set, with balls of radius $`\delta / 3`.
+-/
 private theorem two_mul_two_pow_mul_add_le {C₀ U F lam δ : ℝ} (n : ℕ) (hC₀ : 0 ≤ C₀)
     (hF : 0 ≤ F) (hlam : 0 < lam) (hδ : 0 < δ) :
     2 * 2 ^ n * (C₀ / (δ / 3) * U + C₀ * (δ / 3) / lam * F) ≤
@@ -256,7 +270,7 @@ private theorem two_mul_two_pow_mul_add_le {C₀ U F lam δ : ℝ} (n : ℕ) (hC
   nlinarith
 
 /-- The arithmetic of the averaged second-derivative estimate on a set, with balls of radius
-`δ / 5`. -/
+$`\delta / 5`. -/
 private theorem two_mul_four_pow_mul_add_le {c₀ F W lam δ : ℝ} (n : ℕ) (hc₀ : 0 ≤ c₀)
     (hF : 0 ≤ F) (hlam : 0 < lam) (hδ : 0 < δ) :
     2 * 4 ^ n * (c₀ / lam * F + c₀ / (δ / 5) ^ 2 * W) ≤
@@ -268,22 +282,24 @@ private theorem two_mul_four_pow_mul_add_le {c₀ F W lam δ : ℝ} (n : ℕ) (h
   have : 0 ≤ (4 : ℝ) ^ n * (c₀ * (F / lam)) := by positivity
   nlinarith
 
-/-- **The interior gradient estimate on a set at positive distance from the boundary.** Fix `M`.
-There is a constant `C`, depending only on the dimension `n` and on `M`, with the following
-property. Let `V` be open, let `δ > 0`, and let the `δ`-thickening `V_δ` of `V`, the points at
-distance less than `δ` from `V`, lie in `Ω`. Let `a` be measurable and uniformly elliptic on `V_δ`
-with constants `λ ≤ Λ`, let `b`, `c` be measurable on `V_δ` with `‖b‖ ≤ β` and `|c| ≤ γ` almost
-everywhere there, and suppose that `Λ ≤ M λ`, `δ β ≤ M λ` and `δ² γ ≤ M λ`. Let `u ∈ H¹(Ω)` be a
-weak solution of
+/-- *The interior gradient estimate on a set at positive distance from the boundary.* Fix {lean}`M`.
+There is a constant $`C`, depending only on the dimension $`n` and on {lean}`M`, with the following
+property. Let $`V` be open, let $`\delta > 0`, and let the $`\delta`-thickening $`V_{\delta}` of
+$`V`, the points at distance less than $`\delta` from $`V`, lie in $`\Omega`. Let $`a` be measurable
+and uniformly elliptic on $`V_{\delta}` with constants $`\lambda \le \Lambda`, let $`b`, $`c` be
+measurable on $`V_{\delta}` with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere there,
+and suppose that $`\Lambda \le M \lambda`, $`\delta \beta \le M \lambda` and
+$`\delta^2 \gamma \le M \lambda`. Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
 and no boundary condition. Then
 
-`‖∇u‖_{L²(V)} ≤ C (δ ‖f‖ / λ + ‖u‖ / δ)`,
+$`\|\nabla u\|_{L^2(V)} \le C (\delta \|f\| / \lambda + \|u\| / \delta)`,
 
-the norms on the right being those of `L²(V_δ)`. `V` need not be bounded, and the coefficients need
-not be continuous. -/
+the norms on the right being those of $`L^2(V_{\delta})`. $`V` need not be bounded, and the
+coefficients need not be continuous. -/
 theorem exists_toReal_eLpNorm_gradient_le_of_thickening [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega V : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -343,18 +359,20 @@ theorem exists_toReal_eLpNorm_gradient_le_of_thickening [DecidableEq ι] (M : �
       (mul_le_of_mul_le_of_le (by positivity) (pow_le_pow_left₀ hr.le (by linarith) 2) hMγ hM0)
       hu).trans_eq (by ring))
 
-/-- **Caccioppoli's inequality on a compactly contained set.** Let `a` be uniformly elliptic and
-measurable on `Ω`, let the drift `b` and the mass `c` be locally essentially bounded on `Ω`, that
-is, essentially bounded on every compact subset of `Ω` (for instance continuous on `Ω`, by
-`ContinuousOn.memLpLoc`), and let `W` be an open set whose closure is compact and contained in
-`Ω`. Then there is a constant `C`, depending on `W`, `Ω` and the coefficients, such that every weak
-solution `u ∈ H¹(Ω)` of
+/-- *Caccioppoli's inequality on a compactly contained set.* Let {lean}`a` be uniformly elliptic and
+measurable on $`\Omega`, let the drift {lean}`b` and the mass {lean}`c` be locally essentially
+bounded on $`\Omega`, that is, essentially bounded on every compact subset of $`\Omega` (for
+instance continuous on $`\Omega`, by {name}`ContinuousOn.memLpLoc`), and let {lean}`W` be an open
+set whose closure is compact and contained in $`\Omega`. Then there is a constant $`C`, depending on
+{lean}`W`, $`\Omega` and the coefficients, such that every weak solution $`u \in H^1(\Omega)` of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-and no boundary condition satisfies `‖u‖_{H¹(W)} ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{L²(Ω)})`. This is
-`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening` on a thickening of `W` inside a
-compact subset of `Ω`, where `b` and `c` are essentially bounded. -/
+and no boundary condition satisfies
+$`\|u\|_{H^1(W)} \le C (\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)})`. This is
+{name}`TauCeti.PDE.exists_toReal_eLpNorm_gradient_le_of_thickening` on a thickening of {lean}`W`
+inside a compact subset of $`\Omega`, where {lean}`b` and {lean}`c` are essentially bounded. -/
 theorem UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc [DecidableEq ι]
     {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -419,28 +437,32 @@ theorem UniformlyEllipticOn.exists_norm_restrictL_le_of_memLpLoc [DecidableEq ι
 
 namespace UniformlyEllipticOn
 
-/-- **The interior `H²` estimate on a set at positive distance from the boundary** (Evans, §6.3.1,
-Theorem 1; Gilbarg–Trudinger, Theorem 8.8). Fix `M`. There is a constant `C`, depending only on
-the dimension `n` and on `M`, with the following property. Let `V` be open, let `δ > 0`, and let
-the `δ`-thickening `V_δ` of `V`, the points at distance less than `δ` from `V`, lie in `Ω`. Let `a`
-be uniformly elliptic on `V_δ` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz there in the
-operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β` and `|c| ≤ γ` almost
-everywhere on `V_δ`, and suppose that the dimensionless coefficient parameters are bounded:
+/-- *The interior $`H^2` estimate on a set at positive distance from the boundary* (Evans, §6.3.1,
+Theorem 1; Gilbarg–Trudinger, Theorem 8.8). Fix {lean}`M`. There is a constant $`C`, depending only
+on the dimension $`n` and on {lean}`M`, with the following property. Let $`V` be open, let
+$`\delta > 0`, and let the $`\delta`-thickening $`V_{\delta}` of $`V`, the points at distance less
+than $`\delta` from $`V`, lie in $`\Omega`. Let $`a` be uniformly elliptic on $`V_{\delta}` with
+constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)` $`K`-Lipschitz there in the operator norm
+of its bilinear forms, let $`b, c \in L^\infty(\Omega)` with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`V_{\delta}`, and suppose that the dimensionless coefficient
+parameters are bounded:
 
-`Λ ≤ M λ`, `δ β ≤ M λ`, `δ K ≤ M λ`, `δ² γ ≤ M λ`.
+$`\Lambda \le M \lambda`, $`\delta \beta \le M \lambda`, $`\delta K \le M \lambda`,
+$`\delta^2 \gamma \le M \lambda`.
 
-Let `u ∈ H¹(Ω)` be a weak solution of
+Let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then on `V` every derivative `∂_y u` has a weak derivative in every
-direction `w`, with
+and no boundary condition. Then on $`V` every derivative $`\partial_y u` has a weak derivative in
+every direction $`w`, with
 
-`‖∂_w ∂_y u‖_{L²(V)} ≤ C ‖y‖ ‖w‖ (‖f‖ / λ + ‖u‖ / δ²)`,
+$`\|\partial_w \partial_y u\|_{L^2(V)} \le C \|y\| \|w\| (\|f\| / \lambda + \|u\| / \delta^2)`,
 
-the norms on the right being those of `L²(V_δ)`. Every point of `V` is at distance at least `δ`
-from the complement of `Ω`, and the constant depends on `δ` only through the dimensionless
-parameters. `V` need not be bounded. -/
+the norms on the right being those of $`L^2(V_{\delta})`. Every point of $`V` is at distance at
+least $`\delta` from the complement of $`\Omega`, and the constant depends on $`\delta` only through
+the dimensionless parameters. $`V` need not be bounded. -/
 theorem exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
@@ -507,23 +529,26 @@ theorem exists_norm_le_eLpNorm_value_hasWeakLineDerivOn_gradient_of_thickening
 
 end UniformlyEllipticOn
 
-/-- **The scaled interior `H²` estimate on a set at positive distance from the boundary.** Fix
-`M`. There is a constant `C`, depending only on the dimension `n` and on `M`, with the following
-property. Let `V` be open, let `δ > 0`, and let the `δ`-thickening `V_δ` of `V` lie in `Ω`. Let
-`a` be uniformly elliptic on `V_δ` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz there in
-the operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β` and `|c| ≤ γ` almost
-everywhere on `V_δ`, and suppose that `Λ ≤ M λ`, `δ β ≤ M λ`, `δ K ≤ M λ` and `δ² γ ≤ M λ`. Let
-`u ∈ H¹(Ω)` be a weak solution of
+/-- *The scaled interior $`H^2` estimate on a set at positive distance from the boundary.* Fix
+{lean}`M`. There is a constant $`C`, depending only on the dimension $`n` and on {lean}`M`, with the
+following property. Let $`V` be open, let $`\delta > 0`, and let the $`\delta`-thickening
+$`V_{\delta}` of $`V` lie in $`\Omega`. Let $`a` be uniformly elliptic on $`V_{\delta}` with
+constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)` $`K`-Lipschitz there in the operator norm
+of its bilinear forms, let $`b, c \in L^\infty(\Omega)` with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`V_{\delta}`, and suppose that $`\Lambda \le M \lambda`,
+$`\delta \beta \le M \lambda`, $`\delta K \le M \lambda` and $`\delta^2 \gamma \le M \lambda`. Let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then the restriction of `u` to `V` is the first-order part of some
-`U ∈ W^{2,2}(V)` with
+and no boundary condition. Then the restriction of $`u` to $`V` is the first-order part of some
+$`U \in W^{2,2}(V)` with
 
-`δ ^ l |U|_{l,2} ≤ C (δ² ‖f‖ / λ + ‖u‖)` for `l ≤ 2`,
+$`\delta^l |U|_{l,2} \le C (\delta^2 \|f\| / \lambda + \|u\|)` for $`l \le 2`,
 
-the norms on the right being those of `L²(V_δ)`. Every term has the scaling of the dilation
-`x ↦ δ x`, which is why `C` does not depend on `δ`. -/
+the norms on the right being those of $`L^2(V_{\delta})`. Every term has the scaling of the dilation
+$`x \mapsto \delta x`, which is why $`C` does not depend on $`\delta`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_thickening
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
@@ -597,25 +622,30 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_th
       _ = Fintype.card ι ^ 2 * C₁ * P := by rw [hPdef]; field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) hP
 
-/-- **The interior `H²` estimate on a set at positive distance from the boundary, in the norm of
-`W^{2,2}`.** Fix `M`. There is a constant `C`, depending only on the dimension `n` and on `M`, with
-the following property. Let `V` be open, let `δ > 0`, and let the `δ`-thickening `V_δ` of `V` lie
-in `Ω`. Let `a` be uniformly elliptic on `V_δ` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz
-there in the operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)` with `‖b‖ ≤ β` and `|c| ≤ γ`
-almost everywhere on `V_δ`, and suppose that `Λ ≤ M λ`, `δ β ≤ M λ`, `δ K ≤ M λ` and
-`δ² γ ≤ M λ`. Let `u ∈ H¹(Ω)` be a weak solution of
+/-- *The interior $`H^2` estimate on a set at positive distance from the boundary, in the norm of
+$`W^{2,2}`.* Fix {lean}`M`. There is a constant $`C`, depending only on the dimension $`n` and on
+{lean}`M`, with the following property. Let $`V` be open, let $`\delta > 0`, and let the
+$`\delta`-thickening $`V_{\delta}` of $`V` lie in $`\Omega`. Let $`a` be uniformly elliptic on
+$`V_{\delta}` with constants $`\lambda \le \Lambda`, with $`x \mapsto a(x)` $`K`-Lipschitz there in
+the operator norm of its bilinear forms, let $`b, c \in L^\infty(\Omega)` with $`\|b\| \le \beta`
+and $`|c| \le \gamma` almost everywhere on $`V_{\delta}`, and suppose that $`\Lambda \le M \lambda`,
+$`\delta \beta \le M \lambda`, $`\delta K \le M \lambda` and $`\delta^2 \gamma \le M \lambda`. Let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
-and no boundary condition. Then the restriction of `u` to `V` is the first-order part of some
-`U ∈ W^{2,2}(V)` with
+and no boundary condition. Then the restriction of $`u` to $`V` is the first-order part of some
+$`U \in W^{2,2}(V)` with
 
-`‖U‖ ≤ C (1 + δ⁻²) (δ² ‖f‖ / λ + ‖u‖)`,
+$`\|U\| \le C (1 + \delta^{-2}) (\delta^2 \|f\| / \lambda + \|u\|)`,
 
-the norms on the right being those of `L²(V_δ)`. This is the estimate
-`‖u‖_{H²(V)} ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{L²(Ω)})` of Evans, §6.3.1, Theorem 1, with the dependence of
-`C` on `dist(V, ∂Ω) ≥ δ` explicit. It follows from the scaled bounds on the seminorms,
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_thickening`. -/
+the norms on the right being those of $`L^2(V_{\delta})`. This is the estimate
+$`\|u\|_{H^2(V)} \le C (\|f\|_{L^2(\Omega)} + \|u\|_{L^2(\Omega)})` of Evans, §6.3.1, Theorem 1,
+with the dependence of $`C` on $`\operatorname{dist}(V, \partial\Omega) \ge \delta` explicit. It
+follows from the scaled bounds on the seminorms,
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_seminorm_le_of_thickening`.
+-/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]

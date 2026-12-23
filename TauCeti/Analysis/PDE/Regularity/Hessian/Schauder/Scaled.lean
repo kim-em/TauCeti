@@ -14,74 +14,87 @@ import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.LowerOrder
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecificLimits.Absorption
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior Schauder estimate in scaled form
 
-Let `0 < α < 1`, and let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u` be a non-divergence-form operator on
-`ℝ^{n+1}` whose principal part is uniformly elliptic and bounded with constants `0 < λ ≤ Λ` on the
-ball `B_{2r} = B(x₀, 2r)` (`TauCeti.PDE.UniformlyEllipticOn`), with coefficients `α`-Hölder there.
-This file proves the interior `C^{2,α}` estimate in scaled form,
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`:
-for every bound `M` there is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `M`, such that
-whenever the dimensionless coefficient quantities
+Let $`0 < \alpha < 1`, and let
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u` be a non-divergence-form
+operator on $`\mathbb{R}^{n+1}` whose principal part is uniformly elliptic and bounded with
+constants $`0 < \lambda \le \Lambda` on the ball $`B_{2r} = B(x_0, 2r)`
+({name}`TauCeti.PDE.UniformlyEllipticOn`), with coefficients $`\alpha`-Hölder there. This file
+proves the interior $`C^{2,\alpha}` estimate in scaled form,
+{forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`:
+for every bound $`M` there is a constant $`C`, depending only on $`n`, $`\alpha`, $`\lambda`,
+$`\Lambda` and $`M`, such that whenever the dimensionless coefficient quantities
 
-`r^α [a]_α`, `r ‖b‖_∞`, `r^{1+α} [b]_α`, `r² ‖c‖_∞`, `r^{2+α} [c]_α`
+$`r^{\alpha} [a]_{\alpha}`, $`r \|b\|_{\infty}`, $`r^{1+\alpha} [b]_{\alpha}`,
+$`r^2 \|c\|_{\infty}`, $`r^{2+\alpha} [c]_{\alpha}`
 
-are at most `M`, every `u` which is `C²` on `B_{2r}` satisfies
+are at most $`M`, every $`u` which is $`C^2` on $`B_{2r}` satisfies
 
-`[D²u]_{α; closedBall x₀ r} ≤ C (r^{-2-α} sup_{B_{2r}} |u| + [L u]_{α; B_{2r}})`.
+$`[D^2u]_{\alpha; \operatorname{closedBall}(x_0, r)} \le C (r^{-2-\alpha} \sup_{B_{2r}} |u| + [L u]_{\alpha; B_{2r}})`.
 
-Both sides scale in the same way under `u ↦ u(x₀ + r ·)`, and `C` depends neither on `r` nor on
-the centre. Unlike the estimate on small balls
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`), only
-the supremum of `|u|` remains among the lower-order terms: no bounds on `Du` or `D²u` and no
-supremum of `L u` are needed. No Hölder continuity of `D²u` is assumed: a `C²` solution with
-Hölder data has a Hessian which is `α`-Hölder on every closed ball `closedBall x₀ ρ`, `ρ < 2r`
-(in the `TauCeti.PDE` namespace,
-`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`),
-and the estimate bounds its constant on `closedBall x₀ r`.
+Both sides scale in the same way under $`u \mapsto u(x_0 + r \cdot)`, and $`C` depends neither on
+$`r` nor on the centre. Unlike the estimate on small balls
+({name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`),
+only the supremum of $`|u|` remains among the lower-order terms: no bounds on $`Du` or $`D^2u` and
+no supremum of $`L u` are needed. No Hölder continuity of $`D^2u` is assumed: a $`C^2` solution with
+Hölder data has a Hessian which is $`\alpha`-Hölder on every closed ball
+$`\operatorname{closedBall}(x_0, \rho)`, $`\rho < 2r` (in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`),
+and the estimate bounds its constant on $`\operatorname{closedBall}(x_0, r)`.
 
-Dividing `a`, `b` and `c` by `λ` divides `L u` by `λ` and normalizes the ellipticity constants to
-`1` and `Λ / λ`. So the estimate also holds with a constant depending only on `n`, `α`, a bound for
-the ratio `Λ / λ` and a bound `M` for the dimensionless coefficient quantities divided by `λ`, with
-`[L u]_α / λ` in place of `[L u]_α`
-(`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_add_fderiv_add_mul_of_le_mul`).
+Dividing $`a`, $`b` and $`c` by $`\lambda` divides $`L u` by $`\lambda` and normalizes the
+ellipticity constants to $`1` and $`\Lambda / \lambda`. So the estimate also holds with a constant
+depending only on $`n`, $`\alpha`, a bound for the ratio $`\Lambda / \lambda` and a bound $`M` for
+the dimensionless coefficient quantities divided by $`\lambda`, with $`[L u]_{\alpha} / \lambda` in
+place of $`[L u]_{\alpha}`
+({forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_add_fderiv_add_mul_of_le_mul)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_add_fderiv_add_mul_of_le_mul`).
 
 ## The argument
 
-Dilating the estimate on small balls by `y ↦ δ y`
-(`TauCeti.norm_iteratedFDeriv_comp_dilation_le`, `HolderOnWith.iteratedFDeriv_comp_dilation`,
-`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`,
-`HolderOnWith.iteratedFDeriv_of_comp_dilation`) gives it on every ball `B(y, δ)` with
-`[a]_α δ^α` below a threshold depending only on `n`, `α`, `λ` and `Λ`: there `[D²u]_α` on
-`closedBall y (δ / 2)` is at most a constant times
-`[L u]_α + δ^{-2-α} sup |u| + δ^{-1-α} sup ‖Du‖ + δ^{-α} sup ‖D²u‖`. The lower-order part
-`b · ∇u + c u` is moved to the right side. On `B(y, δ)` the functions `u` and `Du` are Hölder with
-constants controlled by `sup ‖Du‖` and `sup ‖D²u‖` (the ball is convex, and Mathlib's
-`HolderOnWith.of_le` lowers the exponent on a bounded set), so once `δ ≤ r` the Hölder constant of
-`b · ∇u + c u`, times `δ^{2+α}`, is at most `3 M` times
-`sup |u| + δ sup ‖Du‖ + δ² sup ‖D²u‖`, the quantity the estimate already carries.
+Dilating the estimate on small balls by $`y \mapsto \delta y`
+({name}`TauCeti.norm_iteratedFDeriv_comp_dilation_le`,
+{name}`HolderOnWith.iteratedFDeriv_comp_dilation`,
+{name}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_add_fderiv_add_mul_comp_dilation`,
+{name}`HolderOnWith.iteratedFDeriv_of_comp_dilation`) gives it on every ball $`B(y, \delta)` with
+$`[a]_{\alpha} \delta^{\alpha}` below a threshold depending only on $`n`, $`\alpha`, $`\lambda` and
+$`\Lambda`: there $`[D^2u]_{\alpha}` on $`\operatorname{closedBall}(y, \delta / 2)` is at most a
+constant times
+$`[L u]_{\alpha} + \delta^{-2-\alpha} \sup |u| + \delta^{-1-\alpha} \sup \|Du\| + \delta^{-\alpha} \sup \|D^2u\|`.
+The lower-order part $`b \cdot \nabla u + c u` is moved to the right side. On $`B(y, \delta)` the
+functions $`u` and $`Du` are Hölder with constants controlled by $`\sup \|Du\|` and $`\sup \|D^2u\|`
+(the ball is convex, and Mathlib's {name}`HolderOnWith.of_le` lowers the exponent on a bounded set),
+so once $`\delta \le r` the Hölder constant of $`b \cdot \nabla u + c u`, times
+$`\delta^{2+\alpha}`, is at most $`3 M` times
+$`\sup |u| + \delta \sup \|Du\| + \delta^2 \sup \|D^2u\|`, the quantity the estimate already
+carries.
 
-For `r ≤ s < t` with `t - s` small compared with `r`, put `δ = (t - s) / 2`. The local
-interpolation inequalities `‖Du‖ ≤ M_u / ε + H ε^{1+α}` and `‖D²u‖ ≤ 2 M_u / ε² + 3 H ε^α`
-(`HolderOnWith.norm_fderiv_le_of_contDiffOn`,
-`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`), at a scale `ε = κ δ`
-with a small fixed `κ`, bound the first and second derivatives on `closedBall x₀ (s + δ)` by
-`sup |u|` and a small multiple of the Hölder constant `Φ(t)` of `D²u` on `closedBall x₀ t`.
-Covering `closedBall x₀ s` by the balls `closedBall y (δ / 2)`
-(`TauCeti.PDE.nnHolderNorm_domRestrict_le_of_schauder_covering`) then gives
+For $`r \le s < t` with $`t - s` small compared with $`r`, put $`\delta = (t - s) / 2`. The local
+interpolation inequalities $`\|Du\| \le M_u / \varepsilon + H \varepsilon^{1+\alpha}` and
+$`\|D^2u\| \le 2 M_u / \varepsilon^2 + 3 H \varepsilon^{\alpha}`
+({name}`HolderOnWith.norm_fderiv_le_of_contDiffOn`,
+{name}`HolderOnWith.norm_iteratedFDeriv_two_le_of_contDiffOn`), at a scale
+$`\varepsilon = \kappa \delta` with a small fixed $`\kappa`, bound the first and second derivatives
+on $`\operatorname{closedBall}(x_0, s + \delta)` by $`\sup |u|` and a small multiple of the Hölder
+constant $`\Phi(t)` of $`D^2u` on $`\operatorname{closedBall}(x_0, t)`. Covering
+$`\operatorname{closedBall}(x_0, s)` by the balls $`\operatorname{closedBall}(y, \delta / 2)`
+({forward}`TauCeti.PDE.nnHolderNorm_domRestrict_le_of_schauder_covering`) then gives
 
-`Φ(s) ≤ Φ(t) / 2 + A (t - s)^{-2-α} + C [L u]_α`
+$`\Phi(s) \le \Phi(t) / 2 + A (t - s)^{-2-\alpha} + C [L u]_{\alpha}`
 
-with `A` a multiple of `sup |u|`, and the absorption lemma
-(`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) bounds `Φ(r)`
-(`TauCeti.PDE.exists_holderOnWith_of_schauder_covering_step`). The estimate at a flat boundary
-shares these two steps.
+with $`A` a multiple of $`\sup |u|`, and the absorption lemma
+({name}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) bounds $`\Phi(r)`
+({forward}`TauCeti.PDE.exists_holderOnWith_of_schauder_covering_step`). The estimate at a flat
+boundary shares these two steps.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 6.2 and Lemma 6.32 (the interior Schauder estimate with lower-order terms, and
   interpolation).
 * M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic
@@ -101,12 +114,14 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The estimate on small balls at every radius.** Dilating
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv` by `y ↦ δ y` gives a
-threshold `c₀` and a constant `C`, depending only on `n`, `α`, `λ` and `Λ`, such that on every ball
-`B(x₀, δ)` with `[a]_α δ^α ≤ c₀` the Hölder constant of `D²u` on `closedBall x₀ (δ / 2)` is at most
-`C (δ^{2+α} K + N₀ + δ N₁ + δ² N₂) δ^{-2-α}`, where `K` bounds `[L u]_α` and `N₀`, `N₁`, `N₂` bound
-`|u|`, `‖Du‖` and `‖D²u‖` on the ball. -/
+/-- *The estimate on small balls at every radius.* Dilating
+{name}`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv` by
+$`y \mapsto \delta y` gives a threshold $`c_0` and a constant $`C`, depending only on {lean}`n`,
+{lean}`α`, $`\lambda` and $`\Lambda`, such that on every ball $`B(x_0, \delta)` with
+$`[a]_{\alpha} \delta^{\alpha} \le c_0` the Hölder constant of $`D^2u` on
+$`\operatorname{closedBall}(x_0, \delta / 2)` is at most
+$`C (\delta^{2+\alpha} K + N_0 + \delta N_1 + \delta^2 N_2) \delta^{-2-\alpha}`, where $`K` bounds
+$`[L u]_{\alpha}` and $`N_0`, $`N_1`, $`N_2` bound $`|u|`, $`\|Du\|` and $`\|D^2u\|` on the ball. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_mul_rpow_le
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) :
     ∃ c₀ : ℝ≥0, 0 < c₀ ∧ ∃ C : ℝ≥0,
@@ -185,11 +200,13 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_mul_rp
   -- Back to `u`: precompose with `e⁻¹`, which costs `δ^{-2-α}`.
   exact HolderOnWith.iteratedFDeriv_of_comp_dilation hδ he (by rw [hpre]; exact hres)
 
-/-- The arithmetic of the lower-order terms on a ball of radius `δ`. If `δ ‖b‖`, `δ^{1+α} [b]_α`,
-`δ² ‖c‖` and `δ^{2+α} [c]_α` are at most `M`, and `u` and `Du` are Lipschitz on the ball with
-constants `N₁` and `N₂`, hence `α`-Hölder with constants `N₁ (2δ)^{1-α}` and `N₂ (2δ)^{1-α}`, then
-the Hölder constant of `b · ∇u + c u` (`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`), times
-`δ^{2+α}`, is at most `3 M (N₀ + δ N₁ + δ² N₂)`, where `N₀` bounds `|u|`. -/
+/-- The arithmetic of the lower-order terms on a ball of radius {lean}`δ`. If $`\delta \|b\|`,
+$`\delta^{1+\alpha} [b]_{\alpha}`, $`\delta^2 \|c\|` and $`\delta^{2+\alpha} [c]_{\alpha}` are at
+most {lean}`M`, and $`u` and $`Du` are Lipschitz on the ball with constants {lean}`N₁` and
+{lean}`N₂`, hence {lean}`α`-Hölder with constants $`N_1 (2\delta)^{1-\alpha}` and
+$`N_2 (2\delta)^{1-\alpha}`, then the Hölder constant of $`b \cdot \nabla u + c u`
+({name}`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`), times $`\delta^{2+\alpha}`, is at most
+$`3 M (N_0 + \delta N_1 + \delta^2 N_2)`, where {lean}`N₀` bounds $`|u|`. -/
 private theorem lowerOrder_holder_le {δ α N₀ N₁ N₂ Kb Mb Kc Mc M : ℝ} (hδ : 0 < δ) (hα0 : 0 ≤ α)
     (hN₀ : 0 ≤ N₀) (hN₁ : 0 ≤ N₁) (hN₂ : 0 ≤ N₂) (hMb : 0 ≤ Mb) (hMc : 0 ≤ Mc)
     (hMbM : Mb * δ ≤ M) (hKbM : Kb * δ ^ (1 + α) ≤ M) (hMcM : Mc * δ ^ 2 ≤ M)
@@ -217,12 +234,14 @@ private theorem lowerOrder_holder_le {δ α N₀ N₁ N₂ Kb Mb Kc Mc M : ℝ} 
   calc _ ≤ N₁ * δ * M + 2 * M * (δ ^ 2 * N₂) + 2 * M * (δ * N₁) + N₀ * M := by gcongr
     _ ≤ _ := by nlinarith [mul_nonneg hM hN₀, mul_nonneg hM (mul_nonneg (sq_nonneg δ) hN₂)]
 
-/-- **The estimate on small balls with lower-order terms.** The threshold `c₀` and the constant
-`C₁` of `exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_mul_rpow_le`, the latter
-multiplied by `1 + 3 M`, give the same estimate for `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u` on every
-ball `B(x₀, δ)` on which `δ ‖b‖`, `δ^{1+α} [b]_α`, `δ² ‖c‖` and `δ^{2+α} [c]_α` are at most `M`:
-the lower-order part is moved to the right side, where its Hölder constant on the ball is
-controlled by the bounds `N₀`, `N₁`, `N₂` of `u`, `Du` and `D²u` at the same scale. -/
+/-- *The estimate on small balls with lower-order terms.* The threshold $`c_0` and the constant
+$`C_1` of {name}`exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_mul_rpow_le`, the latter
+multiplied by {lean}`1 + 3 * M`, give the same estimate for
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u` on every ball
+$`B(x_0, \delta)` on which $`\delta \|b\|`, $`\delta^{1+\alpha} [b]_{\alpha}`, $`\delta^2 \|c\|` and
+$`\delta^{2+\alpha} [c]_{\alpha}` are at most {lean}`M`: the lower-order part is moved to the right
+side, where its Hölder constant on the ball is controlled by the bounds $`N_0`, $`N_1`, $`N_2` of
+$`u`, $`Du` and $`D^2u` at the same scale. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_lowerOrder
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) (M : ℝ≥0) :
     ∃ c₀ : ℝ≥0, 0 < c₀ ∧ ∃ C : ℝ≥0,
@@ -278,13 +297,16 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_half_of_lowerO
     nlinarith [mul_nonneg hM hKδ]
   exact key _ harith
 
-/-- **The arithmetic of one covering step** in the scaled Schauder estimates, interior and up to a
-flat boundary. Let `C₁ (δ^{2+α} K + M_u + δ N₁ + δ² N₂) δ^{-2-α}` be the constant of a local
-estimate on a ball of radius `δ`, where `N₁ = p₁ M_u / ε + p₂ H ε^{1+α}` and
-`N₂ = 2 M_u / ε² + p₃ H ε^α` are interpolation bounds for `‖Du‖` and `‖D²u‖` at the scale
-`ε = κ δ`, `0 < κ ≤ 1`. Adding the contribution `2 N₂ (δ / 2)^{-α}` of points at distance at least
-`δ / 2` gives at most
-`C₁ K + ((p₁ + 3) C₁ + 8) κ⁻² δ^{-2-α} M_u + ((p₂ + p₃) C₁ + 4 p₃) κ^α H`. -/
+/-- *The arithmetic of one covering step* in the scaled Schauder estimates, interior and up to a
+flat boundary. Let $`C_1 (\delta^{2+\alpha} K + M_u + \delta N_1 + \delta^2 N_2) \delta^{-2-\alpha}`
+be the constant of a local estimate on a ball of radius {lean}`δ`, where
+$`N_1 = p_1 M_u / \varepsilon + p_2 H \varepsilon^{1+\alpha}` and
+$`N_2 = 2 M_u / \varepsilon^2 + p_3 H \varepsilon^{\alpha}` are interpolation bounds for $`\|Du\|`
+and $`\|D^2u\|` at the scale $`\varepsilon = \kappa \delta`, $`0 < \kappa \le 1`. Adding the
+contribution $`2 N_2 (\delta / 2)^{-\alpha}` of points at distance at least $`\delta / 2` gives at
+most
+$`C_1 K + ((p_1 + 3) C_1 + 8) \kappa^{-2} \delta^{-2-\alpha} M_u + ((p_2 + p_3) C_1 + 4 p_3) \kappa^{\alpha} H`.
+-/
 private theorem schauder_covering_step_le {C₁ K Mu H δ κ α p₁ p₂ p₃ : ℝ} (hC₁ : 0 ≤ C₁)
     (hMu : 0 ≤ Mu) (hH : 0 ≤ H) (hδ : 0 < δ) (hκ : 0 < κ) (hκ1 : κ ≤ 1) (hα0 : 0 ≤ α)
     (hα1 : α ≤ 1) (hp₁ : 0 ≤ p₁) (hp₂ : 0 ≤ p₂) (hp₃ : 0 ≤ p₃) :
@@ -332,16 +354,20 @@ private theorem schauder_covering_step_le {C₁ K Mu H δ κ α p₁ p₂ p₃ :
     mul_nonneg (mul_nonneg (mul_nonneg hp₂ hC₁) hkH) (sub_nonneg.2 hκ1),
     mul_nonneg (mul_nonneg hp₃ hkH) (sub_nonneg.2 h2α)]
 
-/-- **The covering step** in the scaled Schauder estimates, interior and up to a flat boundary.
-Let `s < t` and `δ = (t - s) / 2`, and let `N₁ = p₁ M_u / ε + p₂ H ε^{1+α}` and
-`N₂ = 2 M_u / ε² + p₃ H ε^α` at the scale `ε = κ δ`, `0 < κ ≤ 1`, with
-`((p₂ + p₃) C₁ + 4 p₃) κ^α ≤ 1 / 2`. Suppose that `‖f‖ ≤ N₂` on `S` and that, for every
-`y ∈ S`, the function `f` is `α`-Hölder on `closedBall y (δ / 2) ∩ S` with the constant
-`C₁ (δ^{2+α} K + M_u + δ N₁ + δ² N₂) δ^{-2-α}` of a local estimate. Then the Hölder constant of
-`f` on `S` is at most `H / 2 + ((p₁ + 3) C₁ + 8) κ⁻² 2^{2+α} M_u (t - s)^{-2-α} + C₁ K`.
+/-- *The covering step* in the scaled Schauder estimates, interior and up to a flat boundary. Let
+$`s < t` and $`\delta = (t - s) / 2`, and let
+$`N_1 = p_1 M_u / \varepsilon + p_2 H \varepsilon^{1+\alpha}` and
+$`N_2 = 2 M_u / \varepsilon^2 + p_3 H \varepsilon^{\alpha}` at the scale
+$`\varepsilon = \kappa \delta`, $`0 < \kappa \le 1`, with
+$`((p_2 + p_3) C_1 + 4 p_3) \kappa^{\alpha} \le 1 / 2`. Suppose that $`\|f\| \le N_2` on {lean}`S`
+and that, for every $`y \in S`, the function {lean}`f` is {lean}`α`-Hölder on
+$`\operatorname{closedBall}(y, \delta / 2) \cap S` with the constant
+$`C_1 (\delta^{2+\alpha} K + M_u + \delta N_1 + \delta^2 N_2) \delta^{-2-\alpha}` of a local
+estimate. Then the Hölder constant of {lean}`f` on {lean}`S` is at most
+$`H / 2 + ((p_1 + 3) C_1 + 8) \kappa^{-2} 2^{2+\alpha} M_u (t - s)^{-2-\alpha} + C_1 K`.
 
-Points of `S` at distance at least `δ / 2` are compared through the bound on `‖f‖`
-(`HolderOnWith.of_dist_lt_of_dist_le`), and the rest is arithmetic. -/
+Points of {lean}`S` at distance at least $`\delta / 2` are compared through the bound on $`\|f\|`
+({name}`HolderOnWith.of_dist_lt_of_dist_le`), and the rest is arithmetic. -/
 theorem nnHolderNorm_domRestrict_le_of_schauder_covering {X Y : Type*} [MetricSpace X]
     [NormedAddCommGroup Y] {f : X → Y} {S : Set X} {α : ℝ≥0} (hα1 : α ≤ 1)
     {C₁ K Mu H δ N₁ N₂ : ℝ≥0} {κ s t p₁ p₂ p₃ : ℝ} (hδ : (δ : ℝ) = (t - s) / 2) (hst : s < t)
@@ -380,20 +406,23 @@ theorem nnHolderNorm_domRestrict_le_of_schauder_covering {X Y : Type*} [MetricSp
         rw [hδp]
         ring
 
-/-- **The absorption step** of the scaled Schauder estimates, interior and up to a flat boundary.
-Let `0 < α` and `c₀ > 0`, and let `M`, `A₀ ≥ 0`, `B ≥ 0` and `C₁ ≥ 0` be given. Then there is a
-constant `C ≥ 0`, depending only on these, with the following property. Let `r > 0`, let
-`S : ℝ → Set X` be a monotone family of sets, and let `r^α Ka`, `r Mb`, `r^{1+α} Kb`, `r² Mc` and
-`r^{2+α} Kc` be at most `M`. Suppose that `f` is `α`-Hölder, with some constant, on every `S s`
-with `s < 2 r`, and that the covering step holds: whenever `0 < κ ≤ 1 / 4` with `B κ^α ≤ 1 / 2`,
-`s < t < 2 r`, and `δ = (t - s) / 2` satisfies `Ka δ^α ≤ c₀` and `Mb δ`, `Kb δ^{1+α}`, `Mc δ²`,
-`Kc δ^{2+α} ≤ M`, every Hölder constant `Ψ` of `f` on `S t` gives
-`[f]_{α; S s} ≤ Ψ / 2 + A₀ κ⁻² 2^{2+α} M_u (t - s)^{-2-α} + C₁ K`. Then `f` is `α`-Hölder on
-`S r` with constant `C (r^{-2-α} M_u + K)`.
+/-- *The absorption step* of the scaled Schauder estimates, interior and up to a flat boundary. Let
+$`0 < \alpha` and $`c_0 > 0`, and let {lean}`M`, $`A_0 \ge 0`, $`B \ge 0` and $`C_1 \ge 0` be given.
+Then there is a constant $`C \ge 0`, depending only on these, with the following property. Let
+$`r > 0`, let $`S \colon \mathbb{R} \to \operatorname{Set}(X)` be a monotone family of sets, and let
+$`r^{\alpha} \mathit{Ka}`, $`r \mathit{Mb}`, $`r^{1+\alpha} \mathit{Kb}`, $`r^2 \mathit{Mc}` and
+$`r^{2+\alpha} \mathit{Kc}` be at most {lean}`M`. Suppose that $`f` is {lean}`α`-Hölder, with some
+constant, on every $`S(s)` with $`s < 2 r`, and that the covering step holds: whenever
+$`0 < \kappa \le 1 / 4` with $`B \kappa^{\alpha} \le 1 / 2`, $`s < t < 2 r`, and
+$`\delta = (t - s) / 2` satisfies $`\mathit{Ka} \delta^{\alpha} \le c_0` and $`\mathit{Mb} \delta`,
+$`\mathit{Kb} \delta^{1+\alpha}`, $`\mathit{Mc} \delta^2`, $`\mathit{Kc} \delta^{2+\alpha} \le M`,
+every Hölder constant $`\Psi` of $`f` on $`S(t)` gives
+$`[f]_{\alpha; S(s)} \le \Psi / 2 + A_0 \kappa^{-2} 2^{2+\alpha} M_u (t - s)^{-2-\alpha} + C_1 K`.
+Then $`f` is {lean}`α`-Hölder on $`S(r)` with constant $`C (r^{-2-\alpha} M_u + K)`.
 
-The step is used for `r ≤ s < t ≤ r + 2 θ r` with a small fixed `θ`, where the conditions at the
-scale `δ` follow from those at the scale `r`, and the absorption lemma
-(`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) bounds `[f]_{α; S r}`. -/
+The step is used for $`r \le s < t \le r + 2 \theta r` with a small fixed $`\theta`, where the
+conditions at the scale $`\delta` follow from those at the scale $`r`, and the absorption lemma
+({name}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`) bounds $`[f]_{\alpha; S(r)}`. -/
 theorem exists_holderOnWith_of_schauder_covering_step {X Y : Type*} [MetricSpace X]
     [EMetricSpace Y] {α : ℝ≥0} (hα : 0 < α) {c₀ : ℝ≥0} (hc₀ : 0 < c₀) (M : ℝ≥0)
     {A₀ B C₁ : ℝ} (hA₀ : 0 ≤ A₀) (hB : 0 ≤ B) (hC₁ : 0 ≤ C₁) :
@@ -478,19 +507,23 @@ theorem exists_holderOnWith_of_schauder_covering_step {X Y : Type*} [MetricSpace
   have h2 : 0 ≤ (C₃ : ℝ) * (C₁ * (r ^ (-(2 + (α : ℝ))) * Mu)) := by positivity
   nlinarith
 
-/-- **One covering step.** There are a threshold `c₀ > 0` and a constant `C₁`, depending only on
-`n`, `α`, `λ`, `Λ` and `M`, with the following property. Let `0 < κ ≤ 1 / 4` with
-`(4 C₁ + 12) κ^α ≤ 1 / 2`, let `a` be uniformly elliptic and bounded on `ball x₀ R` with
-entrywise Hölder constant `[a]_α`, let `b` and `c` be bounded and `α`-Hölder there, and let `u` be
-`C²` on `ball x₀ R` with `|u| ≤ M_u` there and `[L u]_α ≤ K`, where
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `s < t < R` and `δ = (t - s) / 2`, with `[a]_α δ^α ≤ c₀`
-and with `δ ‖b‖`, `δ^{1+α} [b]_α`, `δ² ‖c‖` and `δ^{2+α} [c]_α` at most `M`. If `D²u` is
-`α`-Hölder on `closedBall x₀ t` with constant `H`, then the Hölder constant of `D²u` on
-`closedBall x₀ s` is at most `H / 2 + (4 C₁ + 8) κ⁻² 2^{2+α} M_u (t - s)^{-2-α} + C₁ K`.
+/-- *One covering step.* There are a threshold $`c_0 > 0` and a constant $`C_1`, depending only on
+{lean}`n`, {lean}`α`, $`\lambda`, $`\Lambda` and {lean}`M`, with the following property. Let
+$`0 < \kappa \le 1 / 4` with $`(4 C_1 + 12) \kappa^{\alpha} \le 1 / 2`, let $`a` be uniformly
+elliptic and bounded on $`\operatorname{ball}(x_0, R)` with entrywise Hölder constant
+$`[a]_{\alpha}`, let $`b` and $`c` be bounded and {lean}`α`-Hölder there, and let $`u` be $`C^2` on
+$`\operatorname{ball}(x_0, R)` with $`|u| \le M_u` there and $`[L u]_{\alpha} \le K`, where
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`s < t < R` and
+$`\delta = (t - s) / 2`, with $`[a]_{\alpha} \delta^{\alpha} \le c_0` and with $`\delta \|b\|`,
+$`\delta^{1+\alpha} [b]_{\alpha}`, $`\delta^2 \|c\|` and $`\delta^{2+\alpha} [c]_{\alpha}` at most
+{lean}`M`. If $`D^2u` is {lean}`α`-Hölder on $`\operatorname{closedBall}(x_0, t)` with constant
+$`H`, then the Hölder constant of $`D^2u` on $`\operatorname{closedBall}(x_0, s)` is at most
+$`H / 2 + (4 C_1 + 8) \kappa^{-2} 2^{2+\alpha} M_u (t - s)^{-2-\alpha} + C_1 K`.
 
-The estimate on small balls is applied on the balls `B(y, δ)` centred in `closedBall x₀ s`, with
-`‖Du‖` and `‖D²u‖` interpolated at scale `κ δ`; points at distance at least `δ / 2` are compared
-through the bound on `‖D²u‖`. -/
+The estimate on small balls is applied on the balls $`B(y, \delta)` centred in
+$`\operatorname{closedBall}(x_0, s)`, with $`\|Du\|` and $`\|D^2u\|` interpolated at scale
+$`\kappa \delta`; points at distance at least $`\delta / 2` are compared through the bound on
+$`\|D^2u\|`. -/
 private theorem exists_nnHolderNorm_closedBall_le_of_lt
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {lam : ℝ} (hlam : 0 < lam) (Lam : ℝ) (M : ℝ≥0) :
     ∃ c₀ : ℝ≥0, 0 < c₀ ∧ ∃ C₁ : ℝ≥0, ∀ {κ : ℝ}, 0 < κ → 4 * κ ≤ 1 →
@@ -585,9 +618,9 @@ private theorem exists_nnHolderNorm_closedBall_le_of_lt
     (fun z hz => hN₂ ▸ (hint z (by linarith [mem_closedBall.1 hz])).2)).trans_eq ?_
   ring
 
-/-- A `C²` solution of `L u = f` on `ball x₀ R` with uniformly elliptic principal part and
-`α`-Hölder coefficients and datum has a Hessian which is `α`-Hölder, with some constant, on every
-closed ball `closedBall x₀ ρ` with `ρ < R`. -/
+/-- A $`C^2` solution of $`L u = f` on {lean}`ball x₀ R` with uniformly elliptic principal part and
+{lean}`α`-Hölder coefficients and datum has a Hessian which is {lean}`α`-Hölder, with some constant,
+on every closed ball {lean}`closedBall x₀ ρ` with $`\rho < R`. -/
 private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_of_lt {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c u : E → ℝ}
     {x₀ : E} {R lam Lam : ℝ} {Ka Kb Kc K : ℝ≥0} (hA : UniformlyEllipticOn (ball x₀ R) a lam Lam)
@@ -608,22 +641,27 @@ private theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_of_lt {α : �
       ⟨_, hB, Kb, hKb⟩ ⟨_, hB, Kc, hKc⟩ ⟨_, hB, K, hK⟩
   exact ⟨T, hT, V, hV.mono inter_subset_left⟩
 
-/-- **The interior Schauder estimate in scaled form, with lower-order terms.** Let `0 < α < 1`, and
-let `λ`, `Λ` and `M` be given. Then there is a constant `C ≥ 0`, depending only on `n`, `α`, `λ`,
-`Λ` and `M`, with the following property. Let `r > 0` and `B_{2r} = ball x₀ (2 r)`. Let `a` be a
-matrix-valued coefficient which is uniformly elliptic and bounded with constants `0 < λ ≤ Λ` on
-`B_{2r}` and `α`-Hölder there entrywise with constant `[a]_α`, let `b` be a vector field and `c` a
-function, `α`-Hölder on `B_{2r}` with constants `[b]_α`, `[c]_α` and bounded there by `‖b‖`, `‖c‖`,
-and suppose that the dimensionless quantities
+/-- *The interior Schauder estimate in scaled form, with lower-order terms.* Let $`0 < \alpha < 1`,
+and let $`\lambda`, $`\Lambda` and {lean}`M` be given. Then there is a constant $`C \ge 0`,
+depending only on {lean}`n`, {lean}`α`, $`\lambda`, $`\Lambda` and {lean}`M`, with the following
+property. Let $`r > 0` and $`B_{2r} = \operatorname{ball}(x_0, 2 r)`. Let $`a` be a matrix-valued
+coefficient which is uniformly elliptic and bounded with constants $`0 < \lambda \le \Lambda` on
+$`B_{2r}` and {lean}`α`-Hölder there entrywise with constant $`[a]_{\alpha}`, let $`b` be a vector
+field and $`c` a function, {lean}`α`-Hölder on $`B_{2r}` with constants $`[b]_{\alpha}`,
+$`[c]_{\alpha}` and bounded there by $`\|b\|`, $`\|c\|`, and suppose that the dimensionless
+quantities
 
-`r^α [a]_α`, `r ‖b‖`, `r^{1+α} [b]_α`, `r² ‖c‖`, `r^{2+α} [c]_α`
+$`r^{\alpha} [a]_{\alpha}`, $`r \|b\|`, $`r^{1+\alpha} [b]_{\alpha}`, $`r^2 \|c\|`,
+$`r^{2+\alpha} [c]_{\alpha}`
 
-are at most `M`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `u` be `C²` on `B_{2r}` with
-`|u| ≤ M_u` there. If `L u` is `α`-Hölder on `B_{2r}` with constant `K`, then `D²u` is `α`-Hölder
-on `closedBall x₀ r` with constant `C (r^{-2-α} M_u + K)`.
+are at most {lean}`M`. Put
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`u` be $`C^2` on
+$`B_{2r}` with $`|u| \le M_u` there. If $`L u` is {lean}`α`-Hölder on $`B_{2r}` with constant $`K`,
+then $`D^2u` is {lean}`α`-Hölder on $`\operatorname{closedBall}(x_0, r)` with constant
+$`C (r^{-2-\alpha} M_u + K)`.
 
-The constant is independent of `r`, `x₀` and `u`, no Hölder continuity of `D²u` is assumed, and no
-sign condition on `c` is needed (Gilbarg–Trudinger, Theorem 6.2). -/
+The constant is independent of $`r`, $`x_0` and $`u`, no Hölder continuity of $`D^2u` is assumed,
+and no sign condition on $`c` is needed (Gilbarg–Trudinger, Theorem 6.2). -/
 theorem
     exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (lam Lam : ℝ) (M : ℝ≥0) :
@@ -661,30 +699,37 @@ theorem
 
 /-! ### Normalizing the ellipticity constant
 
-Dividing the coefficients `a`, `b`, `c` of `L` by `λ > 0` divides `L u` by `λ` and turns the
-ellipticity constants `λ`, `Λ` into `1`, `Λ / λ`. The scaled estimate therefore holds with a
-constant depending on `λ` and `Λ` only through the ratio `Λ / λ`, once the Hölder constant of `L u`
-and the dimensionless coefficient quantities are measured relative to `λ`. -/
+Dividing the coefficients $`a`, $`b`, $`c` of $`L` by $`\lambda > 0` divides $`L u` by $`\lambda`
+and turns the ellipticity constants $`\lambda`, $`\Lambda` into $`1`, $`\Lambda / \lambda`. The
+scaled estimate therefore holds with a constant depending on $`\lambda` and $`\Lambda` only through
+the ratio $`\Lambda / \lambda`, once the Hölder constant of $`L u` and the dimensionless coefficient
+quantities are measured relative to $`\lambda`. -/
 
-/-- **The interior Schauder estimate in scaled form, normalized by the ellipticity constant.** Let
-`0 < α < 1`. For every bound `ratio` of the ellipticity ratio `Λ / λ` and every bound `M` there is a
-constant `C`, depending only on `n`, `α`, `ratio` and `M`, with the following property. Let `r > 0`,
-`B_{2r} = ball x₀ (2 r)`, and let `a` be uniformly elliptic and bounded with constants
-`λ ≤ Λ ≤ ratio · λ` on `B_{2r}` and `α`-Hölder there entrywise with constant `[a]_α`; let `b` be a
-vector field and `c` a function, `α`-Hölder on `B_{2r}` with constants `[b]_α`, `[c]_α` and bounded
-there by `‖b‖`, `‖c‖`, and suppose that the dimensionless quantities
+/-- *The interior Schauder estimate in scaled form, normalized by the ellipticity constant.* Let
+$`0 < \alpha < 1`. For every bound {lean}`ratio` of the ellipticity ratio $`\Lambda / \lambda` and
+every bound {lean}`M` there is a constant $`C`, depending only on {lean}`n`, {lean}`α`,
+{lean}`ratio` and {lean}`M`, with the following property. Let $`r > 0`,
+$`B_{2r} = \operatorname{ball}(x_0, 2 r)`, and let $`a` be uniformly elliptic and bounded with
+constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` on $`B_{2r}` and
+{lean}`α`-Hölder there entrywise with constant $`[a]_{\alpha}`; let $`b` be a vector field and $`c`
+a function, {lean}`α`-Hölder on $`B_{2r}` with constants $`[b]_{\alpha}`, $`[c]_{\alpha}` and
+bounded there by $`\|b\|`, $`\|c\|`, and suppose that the dimensionless quantities
 
-`r^α [a]_α`, `r ‖b‖`, `r^{1+α} [b]_α`, `r² ‖c‖`, `r^{2+α} [c]_α`
+$`r^{\alpha} [a]_{\alpha}`, $`r \|b\|`, $`r^{1+\alpha} [b]_{\alpha}`, $`r^2 \|c\|`,
+$`r^{2+\alpha} [c]_{\alpha}`
 
-are at most `M λ`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `u` be `C²` on `B_{2r}` with
-`|u| ≤ M_u` there. If `L u` is `α`-Hölder on `B_{2r}` with constant `K`, then `D²u` is `α`-Hölder
-on `closedBall x₀ r` with constant `C (r^{-2-α} M_u + K / λ)`.
+are at most $`M \lambda`. Put
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`u` be $`C^2` on
+$`B_{2r}` with $`|u| \le M_u` there. If $`L u` is {lean}`α`-Hölder on $`B_{2r}` with constant $`K`,
+then $`D^2u` is {lean}`α`-Hölder on $`\operatorname{closedBall}(x_0, r)` with constant
+$`C (r^{-2-\alpha} M_u + K / \lambda)`.
 
-Replacing `(a, b, c)` by `(a / λ, b / λ, c / λ)` divides `L u` by `λ`, so the estimate is invariant
-under this normalization: `λ` and `Λ` enter only through `Λ / λ`, while the coefficient quantities
-and the Hölder constant of `L u` are measured relative to `λ`. Compare
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
-whose constant depends on `λ`, `Λ` and `M` separately. -/
+Replacing $`(a, b, c)` by $`(a / \lambda, b / \lambda, c / \lambda)` divides $`L u` by $`\lambda`,
+so the estimate is invariant under this normalization: $`\lambda` and $`\Lambda` enter only through
+$`\Lambda / \lambda`, while the coefficient quantities and the Hölder constant of $`L u` are
+measured relative to $`\lambda`. Compare
+{name}`exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`,
+whose constant depends on $`\lambda`, $`\Lambda` and {lean}`M` separately. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_of_add_fderiv_add_mul_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (ratio : ℝ) (M : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {b : E → E} {c : E → ℝ}

@@ -8,32 +8,38 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Interior.Basic
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `H²` regularity for families of weak solutions
+# Interior $`H^2` regularity for families of weak solutions
 
-Let `a` be uniformly elliptic on `Ω` with `x ↦ a(x)` locally Lipschitz on `Ω`, and let
-`b, c ∈ L∞(Ω)`. Interior `H²` regularity
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`) puts the
-restriction to `V` of every weak solution `u ∈ H¹(Ω)` of `L u = f` in `W^{2,2}(V)`, for every open
-`V` whose closure is compact and contained in `Ω`. This file shows that the passage from `(u, f)`
-to that element of `W^{2,2}(V)` is a bounded linear operator, and deduces the statement for
-families of weak solutions in `Lq` over any measure space, including the strong measurability of
-the resulting family. For a time interval this is `u ∈ Lq(t₀, t₁; H²_loc(Ω))`.
+Let $`a` be uniformly elliptic on $`\Omega` with $`x \mapsto a(x)` locally Lipschitz on $`\Omega`,
+and let $`b, c \in L^\infty(\Omega)`. Interior $`H^2` regularity
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`) puts
+the restriction to $`V` of every weak solution $`u \in H^1(\Omega)` of $`L u = f` in $`W^{2,2}(V)`,
+for every open $`V` whose closure is compact and contained in $`\Omega`. This file shows that the
+passage from $`(u, f)` to that element of $`W^{2,2}(V)` is a bounded linear operator, and deduces
+the statement for families of weak solutions in $`L^q` over any measure space, including the strong
+measurability of the resulting family. For a time interval this is
+$`u \in L^q(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`.
 
-On the closed subspace `TauCeti.PDE.weakEquationGraph` of the pairs `(u, f) ∈ H¹(Ω) × L²(Ω)` with
-`L u = f`, the map `(u, f) ↦ U` is the lift of `(u, f) ↦ u|_V` through the injective first-order
-part `W^{2,2}(V) → H¹(V)`, which is continuous by the closed graph theorem
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`).
+On the closed subspace {name}`TauCeti.PDE.weakEquationGraph` of the pairs
+$`(u, f) \in H^1(\Omega) \times L^2(\Omega)` with $`L u = f`, the map $`(u, f) \mapsto U` is the
+lift of $`(u, f) \mapsto u|_V` through the injective first-order part $`W^{2,2}(V) \to H^1(V)`,
+which is continuous by the closed graph theorem
+({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`).
 
 ## Main declarations
 
-* `UniformlyEllipticOn.exists_continuousLinearMap_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
-  the passage from a solution pair `(u, f)` of `TauCeti.PDE.weakEquationGraph` to the element of
-  `W^{2,2}(V)` extending `u|_V` is a bounded linear operator, by the closed graph theorem.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_memLp_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
-  a family `t ↦ u(t)` of weak solutions of `L u(t) = f(t)` in `Lq` over a measure space, with
-  `f ∈ Lq`, has its restrictions to `V` given by a family in `Lq` with values in `W^{2,2}(V)`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_continuousLinearMap_lowerOrder_eq_restrictL_of_locallyLipschitzOn)}`UniformlyEllipticOn.exists_continuousLinearMap_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
+  the passage from a solution pair $`(u, f)` of {name}`TauCeti.PDE.weakEquationGraph` to the element
+  of $`W^{2,2}(V)` extending $`u|_V` is a bounded linear operator, by the closed graph theorem.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_memLp_lowerOrder_eq_restrictL_of_locallyLipschitzOn`:
+  a family $`t \mapsto u(t)` of weak solutions of $`L u(t) = f(t)` in $`L^q` over a measure space,
+  with $`f \in L^q`, has its restrictions to $`V` given by a family in $`L^q` with values in
+  $`W^{2,2}(V)`.
 -/
 
 public section
@@ -60,13 +66,13 @@ attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpac
 -- of `W^{1,2}(Ω) × L²(Ω)` below and of its operators is found by instance search.
 attribute [local instance] instSeminormedAddCommGroupW1p instNormedSpaceW1p
 
-/-- **Interior `H²` regularity as a bounded operator.** Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`, there is a
-continuous linear map from the pairs `(u, f)` with `L u = f`
-(`TauCeti.PDE.weakEquationGraph`) to `W^{2,2}(V)` whose value has first-order part `u|_V`. It is
-linear because the first-order part determines an element of `W^{2,2}(V)`, and continuous by the
-closed graph theorem; its norm bounds the `W^{2,2}(V)` norm by the `H¹(Ω)` norm of `u` and the
-`L²(Ω)` norm of `f`. -/
+/-- *Interior $`H^2` regularity as a bounded operator.* Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`, there
+is a continuous linear map from the pairs $`(u, f)` with $`L u = f`
+({name}`TauCeti.PDE.weakEquationGraph`) to $`W^{2,2}(V)` whose value has first-order part $`u|_V`.
+It is linear because the first-order part determines an element of $`W^{2,2}(V)`, and continuous by
+the closed graph theorem; its norm bounds the $`W^{2,2}(V)` norm by the $`H^1(\Omega)` norm of $`u`
+and the $`L^2(\Omega)` norm of $`f`. -/
 theorem UniformlyEllipticOn.exists_continuousLinearMap_lowerOrder_eq_restrictL_of_locallyLipschitzOn
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hK : LocallyLipschitzOn (Omega : Set (EuclideanSpace ℝ ι)) fun x => matrixBilinearForm (a x))
@@ -95,18 +101,20 @@ theorem UniformlyEllipticOn.exists_continuousLinearMap_lowerOrder_eq_restrictL_o
       exact h) hR
   exact ⟨T, fun p => (Wkp.lowerOrderL_apply 1 (T p)).symm.trans (DFunLike.congr_fun hT p)⟩
 
-/-- **Interior `H²` regularity for families of weak solutions.** Let `a` be uniformly elliptic on
-`Ω`, with `x ↦ a(x)` locally Lipschitz on `Ω` in the operator norm of its bilinear forms, and let
-`b, c ∈ L∞(Ω)`. Let `t ↦ u(t) ∈ H¹(Ω)` and `t ↦ f(t) ∈ L²(Ω)` be families in `Lq`, indexed by a
-measure space, such that for almost every `t`, `u(t)` is a weak solution of
+/-- *Interior $`H^2` regularity for families of weak solutions.* Let {lean}`a` be uniformly elliptic
+on $`\Omega`, with $`x \mapsto a(x)` locally Lipschitz on $`\Omega` in the operator norm of its
+bilinear forms, and let $`b, c \in L^\infty(\Omega)`. Let $`t \mapsto u(t) \in H^1(\Omega)` and
+$`t \mapsto f(t) \in L^2(\Omega)` be families in $`L^q`, indexed by a measure space, such that for
+almost every $`t`, $`u(t)` is a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu(t)) + ⟨b, ∇u(t)⟩ + c u(t) = f(t)` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u(t)) + \langle b, \nabla u(t) \rangle + c\, u(t) = f(t)` in
+$`\Omega`,
 
-tested against `H¹₀(Ω)`, with no boundary condition on `u(t)`. Then on every open `V` whose
-closure is compact and contained in `Ω` there is a family `t ↦ U(t) ∈ W^{2,2}(V)` in `Lq`, in
-particular almost everywhere strongly measurable, whose first-order part is the restriction of
-`u(t)` to `V` for almost every `t`. For a time interval this is the statement
-`u ∈ Lq(t₀, t₁; H²_loc(Ω))`. -/
+tested against $`H^1_0(\Omega)`, with no boundary condition on $`u(t)`. Then on every open {lean}`V`
+whose closure is compact and contained in $`\Omega` there is a family
+$`t \mapsto U(t) \in W^{2,2}(V)` in $`L^q`, in particular almost everywhere strongly measurable,
+whose first-order part is the restriction of $`u(t)` to {lean}`V` for almost every $`t`. For a time
+interval this is the statement $`u \in L^q(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`. -/
 theorem UniformlyEllipticOn.exists_memLp_lowerOrder_eq_restrictL_of_locallyLipschitzOn
     {α : Type*} [MeasurableSpace α] {ν : Measure α} {q : ℝ≥0∞}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

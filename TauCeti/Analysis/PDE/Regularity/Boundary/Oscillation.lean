@@ -13,87 +13,102 @@ import TauCeti.Analysis.PDE.Ellipticity.Extension
 import TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic
 import TauCeti.Analysis.SpecificLimits.DecayIteration
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's oscillation decay at the boundary
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, and let `u ∈ H¹(Ω)` be a
-weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u ≤ 0` on `∂Ω`, in the sense that `u⁺ ∈ H¹₀(Ω)`,
-and with `f ∈ Lʳ`, `r > 1`, `r > n/2`. Nothing is assumed about the regularity of `∂Ω`. This file
-proves De Giorgi's estimate at boundary points: if the complement of `Ω` fills a fixed proportion
-`θ > 0` of the ball `B(x₀, R)`, then the supremum of `u⁺` drops by a fixed factor from
-`Ω ∩ B(x₀, 2R)` to `Ω ∩ B(x₀, R/2)`, up to the datum term `R^(2 - n/r) ‖f‖_{Lʳ} / λ`. If the
-complement fills that proportion of every ball `B(x₀, s)`, `s ≤ R`, the supremum on
-`Ω ∩ B(x₀, ρ)` decays like a power `(ρ / R)^α`, and for `f = 0` geometrically along the balls
-`B(x₀, R / 4ʲ)`.
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`, and
+let $`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le f` with
+$`u \le 0` on $`\partial\Omega`, in the sense that $`u^+ \in H^1_0(\Omega)`, and with $`f \in L^r`,
+$`r > 1`, $`r > n/2`. Nothing is assumed about the regularity of $`\partial\Omega`. This file proves
+De Giorgi's estimate at boundary points: if the complement of $`\Omega` fills a fixed proportion
+$`\theta > 0` of the ball $`B(x_0, R)`, then the supremum of $`u^+` drops by a fixed factor from
+$`\Omega \cap B(x_0, 2R)` to $`\Omega \cap B(x_0, R/2)`, up to the datum term
+$`R^{2 - n/r} \|f\|_{L^r} / \lambda`. If the complement fills that proportion of every ball
+$`B(x_0, s)`, $`s \le R`, the supremum on $`\Omega \cap B(x_0, \rho)` decays like a power
+$`(\rho / R)^{\alpha}`, and for $`f = 0` geometrically along the balls $`B(x_0, R / 4^j)`.
 
 The proof reduces the boundary estimate to the interior one.
 
-* **Testing against functions without boundary values.** For a subsolution with `u⁺ ∈ H¹₀(Ω)`,
-  the inequality `a(u⁺, v) ≤ ∫_Ω f⁺ v` holds for every nonnegative `v ∈ H¹(Ω)` with `f⁺ v`
-  integrable, not only for `v ∈ H¹₀(Ω)` (`TauCeti.PDE.energyFormH1_posPart_left_le_setIntegral`).
-  The test function is `min(u⁺, ε v) = u⁺ - (u⁺ - ε v)⁺`, which lies in `H¹₀(Ω)` because `u⁺`
-  does (`TauCeti.W1p.posPart_sub_mem_w1p0Submodule`), and `f min(u⁺, ε v) ≤ ε f⁺ v`. On
-  `{u⁺ ≤ ε v}` its gradient is `∇u⁺` and contributes the nonnegative energy `⟨a ∇u⁺, ∇u⁺⟩`; on
-  `{u⁺ > ε v}` it is `ε ∇v`. Dividing by `ε` and letting `ε → 0`, dominated convergence turns
-  the indicator of `{u⁺ > ε v}` into that of `{u > 0}`, which is `a(u⁺, v)`.
-* **The zero extension is a subsolution.** Hence the zero extension `ū` of `u⁺` to a larger open
-  set `Ω'` satisfies `a'(ū, v) ≤ ∫_{Ω'} f₀ v` for every nonnegative `v ∈ H¹(Ω')`, for every
-  coefficient field `a'` agreeing with `a` on `Ω`, where `f₀` is the zero extension of `f⁺`
-  (`TauCeti.PDE.energyFormH1_extendByZeroL_posPart_le_setIntegral`).
-* **Splitting off the datum.** Extending `a` by `λ I` off `Ω`, `ū` is a weak subsolution on the
-  whole space. On `U = B(x₀, 2R)` let `w ∈ H¹₀(U)` solve `-∂ᵢ(aⁱʲ ∂ⱼw) = f₀`; Stampacchia's
-  estimate on a ball (`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le`) gives
-  `|w| ≤ E = C R^(2 - n/r) ‖f‖_{Lʳ} / λ`, and `ū - w` is a weak subsolution of the homogeneous
-  equation on `U`. The test functions `v ∈ H¹₀(U)` make `f₀ v` integrable
-  (`TauCeti.W1p0.integrable_mul_value_of_memLp`).
-* **Reduction of the supremum.** `ū - w ≤ M + E` on `U`, and `ū - w ≤ E` on `B(x₀, R) \ Ω`,
-  where `ū` vanishes. De Giorgi's interior reduction of the supremum
-  (`TauCeti.PDE.exists_ae_value_le_sub_mul_sub`) at the level `E` therefore applies with the
-  proportion `θ`, and gives `u ≤ (1 - δ) M + 2 E` on `Ω ∩ B(x₀, R/2)`
-  (`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`).
-* **Iteration.** Along the radii `R / 4ʲ`, the datum term shrinks by the factor `4^(-(2 - n/r))`
-  at each step, so the bound decays like `qʲ` for every `q > max (1 - δ) 4^(-(2 - n/r))`, which is
-  a power `(ρ / R)^α` for every `α < min (log₄ (1 / (1 - δ))) (2 - n/r)`
-  (`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`).
-  The exponent `log₄ (1 / (1 - δ))` does not depend on `r`.
+* *Testing against functions without boundary values.* For a subsolution with
+  $`u^+ \in H^1_0(\Omega)`, the inequality $`a(u^+, v) \le \int_{\Omega} f^+ v` holds for every
+  nonnegative $`v \in H^1(\Omega)` with $`f^+ v` integrable, not only for $`v \in H^1_0(\Omega)`
+  ({forward}`TauCeti.PDE.energyFormH1_posPart_left_le_setIntegral`). The test function is
+  $`\min(u^+, \varepsilon v) = u^+ - (u^+ - \varepsilon v)^+`, which lies in $`H^1_0(\Omega)`
+  because $`u^+` does ({name}`TauCeti.W1p.posPart_sub_mem_w1p0Submodule`), and
+  $`f \min(u^+, \varepsilon v) \le \varepsilon f^+ v`. On $`\{u^+ \le \varepsilon v\}` its gradient
+  is $`\nabla u^+` and contributes the nonnegative energy
+  $`\langle a \nabla u^+, \nabla u^+\rangle`; on $`\{u^+ > \varepsilon v\}` it is
+  $`\varepsilon \nabla v`. Dividing by $`\varepsilon` and letting $`\varepsilon \to 0`, dominated
+  convergence turns the indicator of $`\{u^+ > \varepsilon v\}` into that of $`\{u > 0\}`, which is
+  $`a(u^+, v)`.
+* *The zero extension is a subsolution.* Hence the zero extension {forward_lean}`ū` of $`u^+` to a
+  larger open set $`\Omega'` satisfies $`a'(\bar{u}, v) \le \int_{\Omega'} f_0 v` for every
+  nonnegative $`v \in H^1(\Omega')`, for every coefficient field $`a'` agreeing with $`a` on
+  $`\Omega`, where $`f_0` is the zero extension of $`f^+`
+  ({forward}`TauCeti.PDE.energyFormH1_extendByZeroL_posPart_le_setIntegral`).
+* *Splitting off the datum.* Extending $`a` by $`\lambda I` off $`\Omega`, {forward_lean}`ū` is a
+  weak subsolution on the whole space. On $`U = B(x_0, 2R)` let $`w \in H^1_0(U)` solve
+  $`-\partial_i(a^{ij} \partial_j w) = f_0`; Stampacchia's estimate on a ball
+  ({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le`) gives
+  $`|w| \le E = C R^{2 - n/r} \|f\|_{L^r} / \lambda`, and $`\bar{u} - w` is a weak subsolution of
+  the homogeneous equation on $`U`. The test functions $`v \in H^1_0(U)` make $`f_0 v` integrable
+  ({name}`TauCeti.W1p0.integrable_mul_value_of_memLp`).
+* *Reduction of the supremum.* $`\bar{u} - w \le M + E` on $`U`, and $`\bar{u} - w \le E` on
+  $`B(x_0, R) \setminus \Omega`, where {forward_lean}`ū` vanishes. De Giorgi's interior reduction of
+  the supremum ({name}`TauCeti.PDE.exists_ae_value_le_sub_mul_sub`) at the level $`E` therefore
+  applies with the proportion $`\theta`, and gives $`u \le (1 - \delta) M + 2 E` on
+  $`\Omega \cap B(x_0, R/2)`
+  ({forward}`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`).
+* *Iteration.* Along the radii $`R / 4^j`, the datum term shrinks by the factor $`4^{-(2 - n/r)}` at
+  each step, so the bound decays like $`q^j` for every $`q > \max (1 - \delta) 4^{-(2 - n/r)}`,
+  which is a power $`(\rho / R)^{\alpha}` for every
+  $`\alpha < \min (\log_4 (1 / (1 - \delta))) (2 - n/r)`
+  ({forward}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`).
+  The exponent $`\log_4 (1 / (1 - \delta))` does not depend on $`r`.
 
-The exterior density hypothesis `θ |B(x₀, r)| ≤ |B(x₀, r) \ Ω|` for all small `r` is an
-exterior measure density condition at `x₀`. An exterior cone with vertex `x₀` gives it, with `θ`
-depending only on the aperture of the cone, for every `r` up to the height of the cone. For a
-weak solution `u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, both `u` and `-u` are such subsolutions, so
-`|u|` decays like `(ρ / R)^α` towards boundary points
-(`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`;
-for `f = 0` geometrically,
-`TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`). This
-is the boundary step of the global Hölder estimate for the Dirichlet problem.
+The exterior density hypothesis $`\theta |B(x_0, r)| \le |B(x_0, r) \setminus \Omega|` for all small
+$`r` is an exterior measure density condition at $`x_0`. An exterior cone with vertex $`x_0` gives
+it, with $`\theta` depending only on the aperture of the cone, for every $`r` up to the height of
+the cone. For a weak solution $`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f`,
+both $`u` and $`-u` are such subsolutions, so $`|u|` decays like $`(\rho / R)^{\alpha}` towards
+boundary points
+({forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`;
+for $`f = 0` geometrically,
+{forward}`TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`).
+This is the boundary step of the global Hölder estimate for the Dirichlet problem.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_posPart_left_nonpos_of_forall_pos`: `a(u⁺, v) ≤ 0` as soon as the
-  energy of `u` against every truncation `min(u⁺, ε v)`, `ε > 0`, is nonpositive.
-* `TauCeti.PDE.energyFormH1_posPart_left_le_setIntegral`: `a(u⁺, v) ≤ ∫_Ω f⁺ v` for every
-  nonnegative `v ∈ H¹(Ω)` with `f⁺ v` integrable.
-* `TauCeti.PDE.energyFormH1_extendByZeroL_posPart_le_setIntegral`: the zero extension of `u⁺` is
-  a weak subsolution on every larger open set.
-* `TauCeti.PDE.mul_measureReal_ball_le_measureReal_setOf_le_zero`: the exterior density at `x₀`
-  passes to the sublevel set `{g ≤ 0}` of a function that is nonpositive off `Ω`.
-* `TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`: the
-  reduction of the supremum at the boundary with a right-hand side; the case `f = 0` is
-  `TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`.
-* `TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`:
+* {forward}`TauCeti.PDE.energyFormH1_posPart_left_nonpos_of_forall_pos`: $`a(u^+, v) \le 0` as soon
+  as the energy of $`u` against every truncation $`\min(u^+, \varepsilon v)`, $`\varepsilon > 0`, is
+  nonpositive.
+* {forward}`TauCeti.PDE.energyFormH1_posPart_left_le_setIntegral`:
+  $`a(u^+, v) \le \int_{\Omega} f^+ v` for every nonnegative $`v \in H^1(\Omega)` with $`f^+ v`
+  integrable.
+* {forward}`TauCeti.PDE.energyFormH1_extendByZeroL_posPart_le_setIntegral`: the zero extension of
+  $`u^+` is a weak subsolution on every larger open set.
+* {forward}`TauCeti.PDE.mul_measureReal_ball_le_measureReal_setOf_le_zero`: the exterior density at
+  $`x_0` passes to the sublevel set $`\{g \le 0\}` of a function that is nonpositive off $`\Omega`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`: the
+  reduction of the supremum at the boundary with a right-hand side; the case $`f = 0` is
+  {forward}`TauCeti.PDE.exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`:
   its iteration, power decay of the supremum with a right-hand side.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`:
-  power decay of `|u|` for weak solutions in `H¹₀(Ω)` with a right-hand side.
-* `TauCeti.PDE.exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff` and
-  `TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`:
-  geometric decay for `f = 0`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`:
+  power decay of $`|u|` for weak solutions in $`H^1_0(\Omega)` with a right-hand side.
+* {forward}`TauCeti.PDE.exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff` and
+  {forward}`TauCeti.PDE.exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff`:
+  geometric decay for $`f = 0`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.25, 8.27 and 8.29.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -111,9 +126,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {lam Lam : ℝ} {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
 
-/-- The pointwise step of the test-function argument: for `ε > 0`, the energy density of `u`
-against `min(u⁺, ε v) = u⁺ - (u⁺ - ε v)⁺` dominates `ε` times the density of `u` against `v` cut
-off to `{u⁺ > ε v}`. -/
+/-- The pointwise step of the test-function argument: for $`\varepsilon > 0`, the energy density of
+{lean}`u` against $`\min(u^+, \varepsilon v) = u^+ - (u^+ - \varepsilon v)^+` dominates {lean}`ε`
+times the density of {lean}`u` against {lean}`v` cut off to $`\{u^+ > \varepsilon v\}`. -/
 private theorem mul_indicator_le_matrixBilinearForm_gradient
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (u v : W1p mu Omega 2) {ε : ℝ} :
@@ -162,11 +177,14 @@ private theorem mul_indicator_le_matrixBilinearForm_gradient
       exact h.quadraticForm_nonneg hxO _
     · rw [indicator_of_notMem (s := {y | 0 < W1p.value u y}) hu, map_zero, zero_apply]
 
-/-- The cut-off step of the test-function argument: for `ε > 0`, the density `⟨a ∇u, ∇v⟩` of a
-subsolution `u` of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u⁺ ∈ H¹₀(Ω)` against a nonnegative `v ∈ H¹(Ω)`, cut
-off to `{u⁺ > ε v}`, has integral at most `∫_Ω f⁺ v`. It is `ε⁻¹` times a lower bound for the
-energy of `u` against the test function `min(u⁺, ε v) = u⁺ - (u⁺ - ε v)⁺ ∈ H¹₀(Ω)`, and
-`f min(u⁺, ε v) ≤ ε f⁺ v`. -/
+/-- The cut-off step of the test-function argument: for $`\varepsilon > 0`, the density
+$`\langle a \nabla u, \nabla v\rangle` of a subsolution {lean}`u` of
+$`-\partial_i(a^{ij} \partial_j u) \le f` with $`u^+ \in H^1_0(\Omega)` against a nonnegative
+$`v \in H^1(\Omega)`, cut off to $`\{u^+ > \varepsilon v\}`, has integral at most
+$`\int_{\Omega} f^+ v`. It is $`\varepsilon^{-1}` times a lower bound for the energy of {lean}`u`
+against the test function
+$`\min(u^+, \varepsilon v) = u^+ - (u^+ - \varepsilon v)^+ \in H^1_0(\Omega)`, and
+$`f \min(u^+, \varepsilon v) \le \varepsilon f^+ v`. -/
 private theorem setIntegral_indicator_matrixBilinearForm_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -230,10 +248,10 @@ private theorem setIntegral_indicator_matrixBilinearForm_le
   rw [integral_const_mul] at hle
   exact le_of_mul_le_mul_left hle hε
 
-/-- The cut-off step of the test-function argument: for `ε > 0`, if the energy of `u` against
-the test function `min(u⁺, ε v) = u⁺ - (u⁺ - ε v)⁺` is nonpositive, then so is the integral of
-the density `⟨a ∇u, ∇v⟩` cut off to `{u⁺ > ε v}`, which is `ε⁻¹` times a lower bound for that
-energy. -/
+/-- The cut-off step of the test-function argument: for $`\varepsilon > 0`, if the energy of
+{lean}`u` against the test function $`\min(u^+, \varepsilon v) = u^+ - (u^+ - \varepsilon v)^+` is
+nonpositive, then so is the integral of the density $`\langle a \nabla u, \nabla v\rangle` cut off
+to $`\{u^+ > \varepsilon v\}`, which is $`\varepsilon^{-1}` times a lower bound for that energy. -/
 private theorem setIntegral_indicator_matrixBilinearForm_nonpos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u v : W1p mu Omega 2} {ε : ℝ}
@@ -250,13 +268,15 @@ private theorem setIntegral_indicator_matrixBilinearForm_nonpos
   rw [integral_const_mul] at hle
   exact nonpos_of_mul_nonpos_right hle hε
 
-/-- **Testing against truncations suffices.** Let `a` be measurable and uniformly elliptic on
-`Ω`, let `u, v ∈ H¹(Ω)` with `v ≥ 0`, and suppose that for every `ε > 0` the energy of `u` against
-the truncation `min(u⁺, ε v) = u⁺ - (u⁺ - ε v)⁺` is nonpositive. Then `a(u⁺, v) ≤ 0`.
+/-- *Testing against truncations suffices.* Let {lean}`a` be measurable and uniformly elliptic on
+$`\Omega`, let $`u, v \in H^1(\Omega)` with $`v \ge 0`, and suppose that for every
+$`\varepsilon > 0` the energy of {lean}`u` against the truncation
+$`\min(u^+, \varepsilon v) = u^+ - (u^+ - \varepsilon v)^+` is nonpositive. Then $`a(u^+, v) \le 0`.
 
-The truncations carry the boundary values of `u⁺` and of `v` at once: `min(u⁺, ε v)` lies in
-`H¹₀` of a set as soon as one of `u⁺` and `ε v` does, which is how this lemma is used to test a
-subsolution against functions that do not vanish on the boundary. -/
+The truncations carry the boundary values of $`u^+` and of {lean}`v` at once:
+$`\min(u^+, \varepsilon v)` lies in $`H^1_0` of a set as soon as one of $`u^+` and $`\varepsilon v`
+does, which is how this lemma is used to test a subsolution against functions that do not vanish on
+the boundary. -/
 theorem energyFormH1_posPart_left_nonpos_of_forall_pos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u v : W1p mu Omega 2}
@@ -309,11 +329,12 @@ theorem energyFormH1_posPart_left_nonpos_of_forall_pos
   · rw [indicator_of_notMem (s := {y | 0 < W1p.value u y}) hux,
       indicator_of_notMem (s := {y | 0 < W1p.value u y}) hux, map_zero]
 
-/-- **Subsolutions vanishing on the boundary may be tested against any nonnegative function.**
-Let `a` be measurable and uniformly elliptic on `Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f`, that is `a(u, v) ≤ ∫_Ω f v` for every nonnegative `v ∈ H¹₀(Ω)`, with
-`u ≤ 0` on `∂Ω` in the sense that `u⁺ ∈ H¹₀(Ω)`. Then `a(u⁺, v) ≤ ∫_Ω f⁺ v` for every nonnegative
-`v ∈ H¹(Ω)` with `f⁺ v` integrable, with no boundary condition on `v`. -/
+/-- *Subsolutions vanishing on the boundary may be tested against any nonnegative function.* Let
+{lean}`a` be measurable and uniformly elliptic on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le f`, that is $`a(u, v) \le \int_{\Omega} f v`
+for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \le 0` on $`\partial\Omega` in the sense that
+$`u^+ \in H^1_0(\Omega)`. Then $`a(u^+, v) \le \int_{\Omega} f^+ v` for every nonnegative
+$`v \in H^1(\Omega)` with $`f^+ v` integrable, with no boundary condition on {lean}`v`. -/
 theorem energyFormH1_posPart_left_le_setIntegral
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -373,15 +394,17 @@ theorem energyFormH1_posPart_left_le_setIntegral
   · rw [indicator_of_notMem (s := {y | 0 < W1p.value u y}) hux,
       indicator_of_notMem (s := {y | 0 < W1p.value u y}) hux, map_zero]
 
-/-- **The zero extension of the positive part of a subsolution is a subsolution.** Let `a` be
-measurable and uniformly elliptic on `Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u⁺ ∈ H¹₀(Ω)`. For every larger open set `Ω' ⊇ Ω` and every coefficient
-field `a'` agreeing with `a` on `Ω`, the zero extension `ū ∈ H¹₀(Ω')` of `u⁺` satisfies
-`a'(ū, v) ≤ ∫_{Ω'} f₀ v` for every nonnegative `v ∈ H¹(Ω')` with `f₀ v` integrable, where `f₀` is
-the zero extension of `f⁺`. In particular, when `f₀ v` is integrable for every `v ∈ H¹₀(Ω')`
-(for instance when `Ω'` has finite measure and `f ∈ Lʳ` with `r > max 1 (2n/(n+2))`,
-`TauCeti.W1p0.integrable_mul_value_of_memLp`), `ū` is a weak subsolution of
-`-∂ᵢ(a'ⁱʲ ∂ⱼū) ≤ f₀` on `Ω'`. -/
+/-- *The zero extension of the positive part of a subsolution is a subsolution.* Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution
+of $`-\partial_i(a^{ij} \partial_j u) \le f` with $`u^+ \in H^1_0(\Omega)`. For every larger open
+set $`\Omega' \supseteq \Omega` and every coefficient field {lean}`a'` agreeing with {lean}`a` on
+$`\Omega`, the zero extension $`\bar{u} \in H^1_0(\Omega')` of $`u^+` satisfies
+$`a'(\bar{u}, v) \le \int_{\Omega'} f_0 v` for every nonnegative $`v \in H^1(\Omega')` with $`f_0 v`
+integrable, where $`f_0` is the zero extension of $`f^+`. In particular, when $`f_0 v` is integrable
+for every $`v \in H^1_0(\Omega')` (for instance when $`\Omega'` has finite measure and $`f \in L^r`
+with $`r > \max(1, 2n/(n+2))`, {name}`TauCeti.W1p0.integrable_mul_value_of_memLp`),
+{forward_lean}`ū` is a weak subsolution of $`-\partial_i(a'^{ij} \partial_j \bar{u}) \le f_0` on
+$`\Omega'`. -/
 theorem energyFormH1_extendByZeroL_posPart_le_setIntegral {Omega' : Opens (EuclideanSpace ℝ ι)}
     (hsub : Omega ≤ Omega') {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (haa' : EqOn a' a (Omega : Set (EuclideanSpace ℝ ι)))
@@ -427,10 +450,11 @@ theorem energyFormH1_extendByZeroL_posPart_le_setIntegral {Omega' : Opens (Eucli
   rw [energyFormH1_def, energyFormH1_def]
   exact setIntegral_congr_fun hOm fun x hx => by rw [haa' hx]
 
-/-- The whole-space problem behind the boundary estimate: extending `a` by `λ I` off `Ω` gives a
-uniformly elliptic field on the whole space, for which the zero extension `ū` of `u⁺` is a weak
-subsolution of `-∂ᵢ(a'ⁱʲ ∂ⱼū) ≤ f₀`, with `f₀` the zero extension of `f⁺`; `ū` equals `u⁺` on `Ω`
-and vanishes off `Ω`. -/
+/-- The whole-space problem behind the boundary estimate: extending {lean}`a` by $`\lambda I` off
+$`\Omega` gives a uniformly elliptic field on the whole space, for which the zero extension
+{forward_lean}`ū` of $`u^+` is a weak subsolution of
+$`-\partial_i(a'^{ij} \partial_j \bar{u}) \le f_0`, with $`f_0` the zero extension of $`f^+`;
+{forward_lean}`ū` equals $`u^+` on $`\Omega` and vanishes off $`\Omega`. -/
 private theorem exists_uniformlyEllipticOn_top_extendByZeroL_posPart
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -484,10 +508,12 @@ private theorem exists_uniformlyEllipticOn_top_extendByZeroL_posPart
   exact ⟨a', h', ha', ub, fun v hv hfv => energyFormH1_extendByZeroL_posPart_le_setIntegral le_top
     heq h ha hboundary hu hv hfv, hval⟩
 
-/-- Splitting off the right-hand side of a whole-space subsolution on an open set `U` of finite
-measure. If `ū ∈ H¹(ℝⁿ)` satisfies `a'(ū, v) ≤ ∫ g v` for every nonnegative `v ∈ H¹(ℝⁿ)` with
-`g v` integrable, and `w ∈ H¹₀(U)` solves `-∂ᵢ(a'ⁱʲ ∂ⱼw) = g` in `U` with `g ∈ Lʳ(U)`, then
-`ū|_U - w` is a weak subsolution of the homogeneous equation `-∂ᵢ(a'ⁱʲ ∂ⱼh) ≤ 0` in `U`. -/
+/-- Splitting off the right-hand side of a whole-space subsolution on an open set {lean}`U` of
+finite measure. If $`\bar{u} \in H^1(\mathbb{R}^n)` satisfies $`a'(\bar{u}, v) \le \int g v` for
+every nonnegative $`v \in H^1(\mathbb{R}^n)` with $`g v` integrable, and $`w \in H^1_0(U)` solves
+$`-\partial_i(a'^{ij} \partial_j w) = g` in {lean}`U` with $`g \in L^r(U)`, then $`\bar{u}|_U - w`
+is a weak subsolution of the homogeneous equation $`-\partial_i(a'^{ij} \partial_j h) \le 0` in
+{lean}`U`. -/
 private theorem energyFormH1_restrictL_sub_nonpos [Nonempty ι] {U : Opens (EuclideanSpace ℝ ι)}
     {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (h' : UniformlyEllipticOn (U : Set (EuclideanSpace ℝ ι)) a' lam Lam)
@@ -536,10 +562,11 @@ private theorem energyFormH1_restrictL_sub_nonpos [Nonempty ι] {U : Opens (Eucl
   linarith
 
 /-- The last step of the reduction of the supremum at the boundary with a right-hand side. On
-`U = B(x₀, 2R)`, let `h₀ = ū|_U - w`, where `ū` is the zero extension of `u⁺` and `|w| ≤ E`, be
-a weak subsolution of the homogeneous equation. Since `ū ≤ M` on `B(x₀, 2R)` and `ū` vanishes off
-`Ω`, De Giorgi's interior reduction of the supremum of `h₀` at the level `E` gives
-`u ≤ (1 - δ) M + 2 E` on `Ω ∩ B(x₀, R/2)`. -/
+$`U = B(x_0, 2R)`, let $`h_0 = \bar{u}|_U - w`, where {forward_lean}`ū` is the zero extension of
+$`u^+` and $`|w| \le E`, be a weak subsolution of the homogeneous equation. Since $`\bar{u} \le M`
+on $`B(x_0, 2R)` and {forward_lean}`ū` vanishes off $`\Omega`, De Giorgi's interior reduction of the
+supremum of $`h_0` at the level {lean}`E` gives $`u \le (1 - \delta) M + 2 E` on
+$`\Omega \cap B(x_0, R/2)`. -/
 private theorem ae_value_le_mul_add_of_ae_value_sub_le {θ δ : ℝ}
     (hred : ∀ {V : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
       {u : W1p mu V 2} {x₀ : EuclideanSpace ℝ ι} {R k M : ℝ},
@@ -617,13 +644,15 @@ private theorem ae_value_le_mul_add_of_ae_value_sub_le {θ δ : ℝ}
   have hw' := (abs_le.1 (h3 hxU)).2
   nlinarith [le_max_left (W1p.value u x) 0]
 
-/-- Splitting off the datum on a ball. Let `n ≥ 1` be the dimension and let `r > 1` with
-`r > n/2`. There is `C > 0`, depending only on `n`, `r` and the normalization of `mu`, such that
-the following holds. Let `U = B(x₀, 2R)` and let `a'` be measurable and uniformly elliptic on
-`U`. If `ū ∈ H¹(ℝⁿ)` satisfies `a'(ū, v) ≤ ∫ g v` for every nonnegative `v ∈ H¹(ℝⁿ)` with `g v`
-integrable, and `g ∈ Lʳ(U)`, then there is `w ∈ H¹(U)` with `ū|_U - w` a weak subsolution of the
-homogeneous equation on `U` and `|w| ≤ C R^(2 - n/r) ‖g‖_{Lʳ(U)} / λ`: the weak solution
-`w ∈ H¹₀(U)` of `-∂ᵢ(a'ⁱʲ ∂ⱼw) = g`, bounded by Stampacchia's estimate. -/
+/-- Splitting off the datum on a ball. Let $`n \ge 1` be the dimension and let $`r > 1` with
+$`r > n/2`. There is $`C > 0`, depending only on $`n`, {lean}`r` and the normalization of
+{lean}`mu`, such that the following holds. Let $`U = B(x_0, 2R)` and let $`a'` be measurable and
+uniformly elliptic on $`U`. If $`\bar{u} \in H^1(\mathbb{R}^n)` satisfies
+$`a'(\bar{u}, v) \le \int g v` for every nonnegative $`v \in H^1(\mathbb{R}^n)` with $`g v`
+integrable, and $`g \in L^r(U)`, then there is $`w \in H^1(U)` with $`\bar{u}|_U - w` a weak
+subsolution of the homogeneous equation on $`U` and
+$`|w| \le C R^{2 - n/r} \|g\|_{L^r(U)} / \lambda`: the weak solution $`w \in H^1_0(U)` of
+$`-\partial_i(a'^{ij} \partial_j w) = g`, bounded by Stampacchia's estimate. -/
 private theorem exists_energyFormH1_restrictL_sub_nonpos_and_ae_abs_le [Nonempty ι] {r : ℝ≥0}
     (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U : Opens (EuclideanSpace ℝ ι)} {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -664,9 +693,9 @@ private theorem exists_energyFormH1_restrictL_sub_nonpos_and_ae_abs_le [Nonempty
   ring
 
 omit [DecidableEq ι] in
-/-- The exterior density at `x₀` passes to the sublevel set `{g ≤ 0}` of a function that is
-nonpositive off `Ω`: if `g ≤ 0` almost everywhere on `B(x₀, R) \ Ω` and `Ωᶜ` fills the proportion
-`θ` of `B(x₀, R)`, so does `{g ≤ 0}`. -/
+/-- The exterior density at {lean}`x₀` passes to the sublevel set $`\{g \le 0\}` of a function that
+is nonpositive off $`\Omega`: if $`g \le 0` almost everywhere on $`B(x_0, R) \setminus \Omega` and
+$`\Omega^c` fills the proportion {lean}`θ` of $`B(x_0, R)`, so does $`\{g \le 0\}`. -/
 theorem mul_measureReal_ball_le_measureReal_setOf_le_zero {θ R : ℝ}
     {x₀ : EuclideanSpace ℝ ι} {g : EuclideanSpace ℝ ι → ℝ}
     (hθR : θ * mu.real (ball x₀ R) ≤ mu.real (ball x₀ R \ (Omega : Set (EuclideanSpace ℝ ι))))
@@ -682,21 +711,23 @@ theorem mul_measureReal_ball_le_measureReal_setOf_le_zero {θ R : ℝ}
       with x h1 hxB hxc
     exact h1 hxB hxc
 
-/-- **Reduction of the supremum at the boundary, with a right-hand side (De Giorgi).** Let `n ≥ 1`
-be the dimension and fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`,
-`θ`, the dimension and the normalization of the additive Haar measure `mu`, and for every `r > 1`
-with `r > n/2` there is `K > 0`, depending only on these quantities and on `r`, such that the
-following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f`, that is `a(u, v) ≤ ∫_Ω f v` for every nonnegative
-`v ∈ H¹₀(Ω)`, with `u ≤ 0` on `∂Ω` in the sense that `u⁺ ∈ H¹₀(Ω)`, and with
-`f ∈ Lʳ(Ω ∩ B(x₀, 2R))`. If `u ≤ M` almost everywhere on `Ω ∩ B(x₀, 2R)` and the complement of
-`Ω` fills the proportion `θ` of `B(x₀, R)`, that is `θ |B(x₀, R)| ≤ |B(x₀, R) \ Ω|`, then
+/-- *Reduction of the supremum at the boundary, with a right-hand side (De Giorgi).* Let $`n \ge 1`
+be the dimension and fix a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only
+on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, and for every $`r > 1` with $`r > n/2` there is $`K > 0`, depending only on
+these quantities and on $`r`, such that the following holds. Let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak
+subsolution of $`-\partial_i(a^{ij} \partial_j u) \le f`, that is $`a(u, v) \le \int_{\Omega} f v`
+for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \le 0` on $`\partial\Omega` in the sense that
+$`u^+ \in H^1_0(\Omega)`, and with $`f \in L^r(\Omega \cap B(x_0, 2R))`. If $`u \le M` almost
+everywhere on $`\Omega \cap B(x_0, 2R)` and the complement of $`\Omega` fills the proportion
+{lean}`θ` of $`B(x_0, R)`, that is $`\theta |B(x_0, R)| \le |B(x_0, R) \setminus \Omega|`, then
 
-`u ≤ (1 - δ) M + K R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, 2R))} / λ` almost everywhere on
-`Ω ∩ B(x₀, R/2)`.
+$`u \le (1 - \delta) M + K R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, 2R))} / \lambda` almost
+everywhere on $`\Omega \cap B(x_0, R/2)`.
 
-The ball `B(x₀, 2R)` need not lie in `Ω`, and no regularity of `∂Ω` is assumed. -/
+The ball $`B(x_0, 2R)` need not lie in $`\Omega`, and no regularity of $`\partial\Omega` is assumed.
+-/
 theorem exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff [Nonempty ι]
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -769,18 +800,21 @@ theorem exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff [
     _ ≤ (1 - δ) * M + 2 * (C * R ^ (2 - (Fintype.card ι : ℝ) / r) * F / lam) := by gcongr
     _ = (1 - δ) * M + 2 * C * R ^ (2 - (Fintype.card ι : ℝ) / r) * F / lam := by ring
 
-/-- **Reduction of the supremum at the boundary (De Giorgi).** Let `n ≥ 1` be the dimension and
-fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, `θ`, the dimension
-and the normalization of the additive Haar measure `mu`, such that the following holds. Let `a`
-be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak
-subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` with `u ≤ 0` on `∂Ω`, in the sense that `u⁺ ∈ H¹₀(Ω)`. If
-`u ≤ M` almost everywhere on `Ω ∩ B(x₀, 2R)` and the complement of `Ω` fills the proportion
-`θ` of `B(x₀, R)`, that is `θ |B(x₀, R)| ≤ |B(x₀, R) \ Ω|`, then
+/-- *Reduction of the supremum at the boundary (De Giorgi).* Let $`n \ge 1` be the dimension and fix
+a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on $`\lambda`, $`\Lambda`,
+{lean}`θ`, the dimension and the normalization of the additive Haar measure {lean}`mu`, such that
+the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0` with $`u \le 0` on $`\partial\Omega`, in the sense that
+$`u^+ \in H^1_0(\Omega)`. If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, 2R)` and the
+complement of $`\Omega` fills the proportion {lean}`θ` of $`B(x_0, R)`, that is
+$`\theta |B(x_0, R)| \le |B(x_0, R) \setminus \Omega|`, then
 
-`u ≤ (1 - δ) M` almost everywhere on `Ω ∩ B(x₀, R/2)`.
+$`u \le (1 - \delta) M` almost everywhere on $`\Omega \cap B(x_0, R/2)`.
 
-The ball `B(x₀, 2R)` need not lie in `Ω`, and no regularity of `∂Ω` is assumed. This is the case
-`f = 0` of `TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`. -/
+The ball $`B(x_0, 2R)` need not lie in $`\Omega`, and no regularity of $`\partial\Omega` is assumed.
+This is the case $`f = 0` of
+{name}`TauCeti.PDE.exists_ae_value_le_mul_add_of_mul_measureReal_le_measureReal_ball_diff`. -/
 theorem exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff [Nonempty ι] {θ : ℝ}
     (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -809,15 +843,16 @@ theorem exists_ae_value_le_mul_of_mul_measureReal_le_measureReal_ball_diff [None
   simpa using hred (f := 0) h ha (MemLp.zero' ..) hboundary (fun v hv => by simpa using hu v hv) hR
     hle hθR
 
-/-- **Geometric decay of the supremum at the boundary (De Giorgi).** Let `n ≥ 1` be the dimension
-and fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, `θ`, the
-dimension and the normalization of the additive Haar measure `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be
-a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0` with `u⁺ ∈ H¹₀(Ω)`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball `B(x₀, r)`,
-`0 < r ≤ R`, then for every `j`
+/-- *Geometric decay of the supremum at the boundary (De Giorgi).* Let $`n \ge 1` be the dimension
+and fix a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on $`\lambda`,
+$`\Lambda`, {lean}`θ`, the dimension and the normalization of the additive Haar measure {lean}`mu`,
+such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0` with $`u^+ \in H^1_0(\Omega)`. If $`u \le M` almost
+everywhere on $`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the proportion
+{lean}`θ` of every ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`
 
-`u ≤ (1 - δ)ʲ M` almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`. -/
+$`u \le (1 - \delta)^j M` almost everywhere on $`\Omega \cap B(x_0, R / 4^j)`. -/
 theorem exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff [Nonempty ι]
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -855,15 +890,16 @@ theorem exists_ae_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff [
     rw [hr2, pow_succ, mul_comm ((1 - δ) ^ j) (1 - δ), mul_assoc]
     exact hred h ha hboundary hu hr ih (hext r hr hrR)
 
-/-- **Geometric decay of weak solutions at the boundary (De Giorgi).** Let `n ≥ 1` be the
-dimension and fix a proportion `θ > 0`. There is `δ ∈ (0, 1)`, depending only on `λ`, `Λ`, `θ`,
-the dimension and the normalization of the additive Haar measure `mu`, such that the following
-holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let
-`u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`. If `|u| ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)` and the complement of `Ω` fills the proportion `θ` of every ball `B(x₀, r)`,
-`0 < r ≤ R`, then for every `j`
+/-- *Geometric decay of weak solutions at the boundary (De Giorgi).* Let $`n \ge 1` be the dimension
+and fix a proportion $`\theta > 0`. There is $`\delta \in (0, 1)`, depending only on $`\lambda`,
+$`\Lambda`, {lean}`θ`, the dimension and the normalization of the additive Haar measure {lean}`mu`,
+such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`. If $`|u| \le M` almost everywhere on
+$`\Omega \cap B(x_0, R)` and the complement of $`\Omega` fills the proportion {lean}`θ` of every
+ball $`B(x_0, r)`, $`0 < r \le R`, then for every $`j`
 
-`|u| ≤ (1 - δ)ʲ M` almost everywhere on `Ω ∩ B(x₀, R / 4ʲ)`. -/
+$`|u| \le (1 - \delta)^j M` almost everywhere on $`\Omega \cap B(x_0, R / 4^j)`. -/
 theorem exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_diff
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -893,10 +929,12 @@ theorem exists_ae_abs_value_le_pow_mul_of_mul_measureReal_le_measureReal_ball_di
       ((w1p0Submodule mu Omega 2).toSubmodule.neg_mem hu0))
     (fun v _ => by rw [energyFormH1_neg_left, hu v, neg_zero]) hR hle.2 hext j⟩
 
-/-- The discrete form of the decay at the boundary with a right-hand side: iterating the
-reduction of the supremum `u ≤ (1 - δ) M + K t^γ ‖f‖ / λ` from `B(x₀, 2t)` to `B(x₀, t/2)` along
-the radii `2t = R / 4ʲ` gives `u ≤ qʲ (M + E / (q - q₁))` on `Ω ∩ B(x₀, R / 4ʲ)`, where
-`E = K R^γ ‖f‖_{Lʳ(Ω ∩ B(x₀, R))} / λ`, `q₁ ≥ max (1 - δ) 4^(-γ)` and `q > q₁`. -/
+/-- The discrete form of the decay at the boundary with a right-hand side: iterating the reduction
+of the supremum $`u \le (1 - \delta) M + K t^{\gamma} \|f\| / \lambda` from $`B(x_0, 2t)` to
+$`B(x_0, t/2)` along the radii $`2t = R / 4^j` gives $`u \le q^j (M + E / (q - q_1))` on
+$`\Omega \cap B(x_0, R / 4^j)`, where
+$`E = K R^{\gamma} \|f\|_{L^r(\Omega \cap B(x_0, R))} / \lambda`,
+$`q_1 \ge \max (1 - \delta) 4^{-\gamma}` and $`q > q_1`. -/
 private theorem ae_value_le_pow_mul_add_of_forall_ae_value_le {r : ℝ≥0} {θ δ K q₁ q : ℝ}
     (hK : 0 < K) (hq₁δ : 1 - δ ≤ q₁) (hq₁q : q₁ < q)
     (hsq₁ : ((4 : ℝ) ^ (2 - (Fintype.card ι : ℝ) / r))⁻¹ ≤ q₁)
@@ -977,8 +1015,8 @@ private theorem ae_value_le_pow_mul_add_of_forall_ae_value_le {r : ℝ≥0} {θ 
             _ ≤ R ^ γ * q₁ ^ j := h2t ▸ div_pow_rpow_le_rpow_mul_pow hR.le (by norm_num) hsq₁ j
       _ = q₁ ^ j * (K * R ^ γ * F / lam) := by ring
 
-/-- The bookkeeping at the end of the boundary decay: if `qʲ⁺¹ ≤ t`, then
-`qʲ (M + D K B) ≤ q⁻¹ max 1 (D K) t (M + B)`. -/
+/-- The bookkeeping at the end of the boundary decay: if $`q^{j+1} \le t`, then
+$`q^j (M + D K B) \le q^{-1} \max(1, D K)\, t (M + B)`. -/
 private theorem pow_mul_add_mul_le {q t M D K B : ℝ} {j : ℕ} (hq : 0 < q) (hqt : q ^ (j + 1) ≤ t)
     (hM : 0 ≤ M) (hD : 0 ≤ D) (hK : 0 ≤ K) (hB : 0 ≤ B) :
     q ^ j * (M + D * K * B) ≤ q⁻¹ * max 1 (D * K) * t * (M + B) := by
@@ -991,22 +1029,24 @@ private theorem pow_mul_add_mul_le {q t M D K B : ℝ} {j : ℕ} (hq : 0 < q) (h
           (mul_nonneg (inv_nonneg.2 hq.le) ((pow_nonneg hq.le _).trans hqt))
     _ = _ := by ring
 
-/-- **Hölder decay at the boundary, with a right-hand side (De Giorgi).** Let `n ≥ 1` be the
-dimension and fix a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending only on `λ`, `Λ`,
-`θ`, the dimension and the normalization of the additive Haar measure `mu`, with the following
-property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is `C > 0`,
-depending only on these quantities, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` with `u⁺ ∈ H¹₀(Ω)` and `f ∈ Lʳ(Ω ∩ B(x₀, R))`. If `u ≤ M` almost everywhere on
-`Ω ∩ B(x₀, R)`, with `M ≥ 0`, and the complement of `Ω` fills the proportion `θ` of every ball
-`B(x₀, s)`, `0 < s ≤ R`, then for `0 < ρ ≤ R`
+/-- *Hölder decay at the boundary, with a right-hand side (De Giorgi).* Let $`n \ge 1` be the
+dimension and fix a proportion $`\theta > 0`. There is an exponent $`\alpha_0 > 0`, depending only
+on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the normalization of the additive Haar
+measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le f` with $`u^+ \in H^1_0(\Omega)` and
+$`f \in L^r(\Omega \cap B(x_0, R))`. If $`u \le M` almost everywhere on $`\Omega \cap B(x_0, R)`,
+with $`M \ge 0`, and the complement of $`\Omega` fills the proportion {lean}`θ` of every ball
+$`B(x_0, s)`, $`0 < s \le R`, then for $`0 < \rho \le R`
 
-`u ≤ C (ρ / R)^α (M + R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, R))} / λ)` almost everywhere on
-`Ω ∩ B(x₀, ρ)`.
+$`u \le C (\rho / R)^{\alpha} (M + R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, R))} / \lambda)` almost
+everywhere on $`\Omega \cap B(x_0, \rho)`.
 
-The exponent `α₀ = log₄ (1 / (1 - δ))` is that of the reduction of the supremum by the factor
-`1 - δ`, so the decay holds with every exponent below it and below the Morrey gain `2 - n/r` of
-the datum. Both sides scale in the same way under dilations about `x₀`. -/
+The exponent $`\alpha_0 = \log_4 (1 / (1 - \delta))` is that of the reduction of the supremum by the
+factor $`1 - \delta`, so the decay holds with every exponent below it and below the Morrey gain
+$`2 - n/r` of the datum. Both sides scale in the same way under dilations about $`x_0`. -/
 theorem exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff
     [Nonempty ι] {θ : ℝ} (hθ : 0 < θ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ {r : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r → ∀ {α : ℝ}, 0 < α →
@@ -1069,19 +1109,21 @@ theorem exists_ae_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ba
   exact pow_mul_add_mul_le hq0 (hqα ▸ pow_le_div_rpow_logb (by norm_num) hq0 hq1.le hρ hR hj2.le)
     hM (inv_nonneg.2 (sub_nonneg.2 hq₁q.le)) hK.le (by positivity)
 
-/-- **Hölder decay of weak solutions at the boundary, with a right-hand side (De Giorgi).** Let
-`n ≥ 1` be the dimension and fix a proportion `θ > 0`. There is an exponent `α₀ > 0`, depending
-only on `λ`, `Λ`, `θ`, the dimension and the normalization of the additive Haar measure `mu`, with
-the following property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There
-is `C > 0`, depending only on these quantities, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹₀(Ω)` be a weak
-solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, with
-`f ∈ Lʳ(Ω ∩ B(x₀, R))`. If `|u| ≤ M` almost everywhere on `Ω ∩ B(x₀, R)` and the complement of
-`Ω` fills the proportion `θ` of every ball `B(x₀, s)`, `0 < s ≤ R`, then for `0 < ρ ≤ R`
+/-- *Hölder decay of weak solutions at the boundary, with a right-hand side (De Giorgi).* Let
+$`n \ge 1` be the dimension and fix a proportion $`\theta > 0`. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, the dimension and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, and let $`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`,
+depending only on these quantities, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1_0(\Omega)`
+be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`, that is
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, with
+$`f \in L^r(\Omega \cap B(x_0, R))`. If $`|u| \le M` almost everywhere on $`\Omega \cap B(x_0, R)`
+and the complement of $`\Omega` fills the proportion {lean}`θ` of every ball $`B(x_0, s)`,
+$`0 < s \le R`, then for $`0 < \rho \le R`
 
-`|u| ≤ C (ρ / R)^α (M + R^(2 - n/r) ‖f‖_{Lʳ(Ω ∩ B(x₀, R))} / λ)` almost everywhere on
-`Ω ∩ B(x₀, ρ)`.
+$`|u| \le C (\rho / R)^{\alpha} (M + R^{2 - n/r} \|f\|_{L^r(\Omega \cap B(x_0, R))} / \lambda)`
+almost everywhere on $`\Omega \cap B(x_0, \rho)`.
 
 This is the boundary half of the global Hölder estimate for the Dirichlet problem with zero
 boundary values (Gilbarg–Trudinger, Theorem 8.29). -/

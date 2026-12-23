@@ -16,101 +16,113 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `H²` regularity in space for parabolic equations
+# Interior $`H^2` regularity in space for parabolic equations
 
-Let `Ω ⊆ ℝⁿ` be open and let `L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u`, with
-`a(t, ·)` uniformly elliptic on `Ω` and symmetric for every time `t ∈ [t₀, t₁]`, Lipschitz in
-time (`|ηᵀ (a(t, x) - a(s, x)) ξ| ≤ L |t - s| ‖η‖ ‖ξ‖`, as when `∂ₜa` is bounded), and `b`, `c`
-bounded and jointly measurable. Let `u` be a weak solution of
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`,
+with $`a(t, \cdot)` uniformly elliptic on $`\Omega` and symmetric for every time
+$`t \in [t_0, t_1]`, Lipschitz in time
+($`|\eta^T (a(t, x) - a(s, x)) \xi| \le L |t - s| \|\eta\| \|\xi\|`, as when $`\partial_t a` is
+bounded), and $`b`, $`c` bounded and jointly measurable. Let $`u` be a weak solution of
 
-`∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, `u(t₀) = u₀`,
+$`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, $`u(t_0) = u_0`,
 
-with `F ∈ L²(t₀, t₁; L²(Ω))` and `u₀ ∈ H¹₀(Ω)`. By
-`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`, the time
-derivative `∂ₜu` lies in `L²(t₀, t₁; L²(Ω))`. This file proves that `u` gains one more derivative
-in space where `a` is Lipschitz in space uniformly in time, in two forms:
+with $`F \in L^2(t_0, t_1; L^2(\Omega))` and $`u_0 \in H^1_0(\Omega)`. By
+{name}`TauCeti.PDE.exists_memLp_hasWeakLineDerivOn_valueL_energyFormH1_of_isSymm_of_lipschitz`, the
+time derivative $`\partial_t u` lies in $`L^2(t_0, t_1; L^2(\Omega))`. This file proves that $`u`
+gains one more derivative in space where $`a` is Lipschitz in space uniformly in time, in two forms:
 
-* on every ball `B(x₀, r)` with `B(x₀, 2 r) ⊆ Ω` on which every `a(t, ·)` is `K`-Lipschitz,
-  `u ∈ L²(t₀, t₁; H²(B(x₀, r)))`
-  (`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm_of_lipschitz`), where `a`
-  need not be Lipschitz in space away from the ball;
-* if every point of `Ω` has a neighbourhood on which every `a(t, ·)` is `K`-Lipschitz, for one
-  `K`, then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open `V` whose closure is compact and contained
-  in `Ω`, `u ∈ L²(t₀, t₁; H²(V))`
-  (`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz`). With the time
-  regularity above, this is the interior form of the improved regularity of Evans, §7.1.3,
-  Theorem 5: the solution lies in `L^∞(t₀, t₁; H¹₀(Ω)) ∩ L²(t₀, t₁; H²_loc(Ω))` with
-  `∂ₜu ∈ L²(t₀, t₁; L²(Ω))`.
+* on every ball $`B(x_0, r)` with $`B(x_0, 2 r) \subseteq \Omega` on which every $`a(t, \cdot)` is
+  $`K`-Lipschitz, $`u \in L^2(t_0, t_1; H^2(B(x_0, r)))`
+  ({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm_of_lipschitz`), where
+  $`a` need not be Lipschitz in space away from the ball;
+* if every point of $`\Omega` has a neighbourhood on which every $`a(t, \cdot)` is $`K`-Lipschitz,
+  for one $`K`, then $`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open $`V` whose
+  closure is compact and contained in $`\Omega`, $`u \in L^2(t_0, t_1; H^2(V))`
+  ({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz`). With the
+  time regularity above, this is the interior form of the improved regularity of Evans, §7.1.3,
+  Theorem 5: the solution lies in
+  $`L^\infty(t_0, t_1; H^1_0(\Omega)) \cap L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))` with
+  $`\partial_t u \in L^2(t_0, t_1; L^2(\Omega))`.
 
-Quantitatively, on an open `V` at distance `δ > 0` from `∂Ω` (its `δ`-thickening `V_δ` lies in
-`Ω`), at almost every time
+Quantitatively, on an open $`V` at distance $`\delta > 0` from $`\partial\Omega` (its
+$`\delta`-thickening $`V_{\delta}` lies in $`\Omega`), at almost every time
 
-`‖U(t)‖_{W^{2,2}(V)} ≤ C (1 + δ⁻²) (δ² ‖F(t) - d(t)‖_{L²(Ω)} / λ + ‖u(t)‖_{L²(Ω)})`,
+$`\|U(t)\|_{W^{2,2}(V)} \le C (1 + \delta^{-2}) (\delta^2 \|F(t) - d(t)\|_{L^2(\Omega)} / \lambda + \|u(t)\|_{L^2(\Omega)})`,
 
-and hence `‖U‖_{L²(t₀, t₁; W^{2,2}(V))} ≤ C (1 + δ⁻²) (δ² ‖F - d‖_{L²(L²)} / λ + ‖u‖_{L²(L²)})`,
-with `C` depending only on the dimension and on a bound `M` for the dimensionless coefficient
-parameters `Λ / λ`, `δ β / λ`, `δ K / λ` and `δ² γ / λ`
-(`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_and_norm_le_of_thickening`). This estimate needs
-only some `d` with `F - d ∈ L²(t₀, t₁; L²(Ω))` and `⟪d(t), v⟫ + B_t(u(t), v) = ⟪F(t), v⟫` for
-almost every `t` and every `v ∈ H¹₀(Ω)`, where `B_t` is the energy form of `L(t)` (for a weak
-solution, `d = ∂ₜu`), with no boundary condition, no initial value and no regularity of the
-coefficients in time; `V` need not be bounded.
+and hence
+$`\|U\|_{L^2(t_0, t_1; W^{2,2}(V))} \le C (1 + \delta^{-2}) (\delta^2 \|F - d\|_{L^2(L^2)} / \lambda + \|u\|_{L^2(L^2)})`,
+with $`C` depending only on the dimension and on a bound $`M` for the dimensionless coefficient
+parameters $`\Lambda / \lambda`, $`\delta \beta / \lambda`, $`\delta K / \lambda` and
+$`\delta^2 \gamma / \lambda`
+({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_and_norm_le_of_thickening`). This
+estimate needs only some $`d` with $`F - d \in L^2(t_0, t_1; L^2(\Omega))` and
+$`\langle d(t), v \rangle + B_t(u(t), v) = \langle F(t), v \rangle` for almost every $`t` and every
+$`v \in H^1_0(\Omega)`, where $`B_t` is the energy form of $`L(t)` (for a weak solution,
+$`d = \partial_t u`), with no boundary condition, no initial value and no regularity of the
+coefficients in time; $`V` need not be bounded.
 
 For the weak solution of the parabolic Dirichlet problem above, the time-regularity estimate
-(`exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz`,
-in the `TauCeti.PDE` namespace) bounds `∫ ‖∂ₜu‖²_{L²}` and the energy estimate
-(`TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`) bounds `∫ ‖u‖²_{H¹}`, both by
-`‖u₀‖²_{H¹}` and `∫ ‖F‖²_{L²}`. Substituting them gives the interior `L²(t₀, t₁; H²(V))` estimate
-in terms of the data alone,
+({name (full := TauCeti.PDE.exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz)}`exists_hasWeakLineDerivOn_valueL_and_ae_mul_norm_sq_add_integral_le_of_isSymm_of_lipschitz`,
+in the TauCeti.PDE namespace) bounds $`\int \|\partial_t u\|^2_{L^2}` and the energy estimate
+({name}`TauCeti.PDE.integral_norm_sq_le_of_ae_add_energyFormH1_eq`) bounds $`\int \|u\|^2_{H^1}`,
+both by $`\|u_0\|^2_{H^1}` and $`\int \|F\|^2_{L^2}`. Substituting them gives the interior
+$`L^2(t_0, t_1; H^2(V))` estimate in terms of the data alone,
 
-`∫_{t₀}^{t₁} ‖U‖²_{W^{2,2}(V)} ≤ A ‖u₀‖²_{H¹(Ω)} + B ∫_{t₀}^{t₁} ‖F‖²_{L²(Ω)}`,
+$`\int_{t_0}^{t_1} \|U\|^2_{W^{2,2}(V)} \le A \|u_0\|^2_{H^1(\Omega)} + B \int_{t_0}^{t_1} \|F\|^2_{L^2(\Omega)}`,
 
-with `A` and `B` explicit in `C`, `δ`, `λ`, `Λ`, `β`, `γ`, the Lipschitz constant of `a` in time and
-`t₁ - t₀`
-(`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_and_integral_norm_sq_le_of_isSymm_of_lipschitz`).
+with $`A` and $`B` explicit in $`C`, $`\delta`, $`\lambda`, $`\Lambda`, $`\beta`, $`\gamma`, the
+Lipschitz constant of $`a` in time and $`t_1 - t_0`
+({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_and_integral_norm_sq_le_of_isSymm_of_lipschitz`).
 
-Time-independent coefficients are the case `L = 0`
-(`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm`,
-`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm`), where the hypothesis on `a` is
-local Lipschitz continuity on `Ω`.
+Time-independent coefficients are the case $`L = 0`
+({forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm`,
+{forward}`TauCeti.PDE.exists_memLp_lowerOrder_eq_restrictL_of_isSymm`), where the hypothesis on $`a`
+is local Lipschitz continuity on $`\Omega`.
 
-No regularity of `∂Ω`, no boundedness of `Ω` and no sign condition on `c` is needed.
+No regularity of $`\partial\Omega`, no boundedness of $`\Omega` and no sign condition on $`c` is
+needed.
 
 ## The argument
 
-For almost every `t`, the weak equation says that `u(t)` is a weak solution of the elliptic
+For almost every $`t`, the weak equation says that $`u(t)` is a weak solution of the elliptic
 equation
 
-`-∂ᵢ(aⁱʲ(t, ·) ∂ⱼu(t)) + bⁱ(t, ·) ∂ᵢu(t) + c(t, ·) u(t) = F(t) - ∂ₜu(t)` in `Ω`,
+$`-\partial_i(a^{ij}(t, \cdot) \partial_j u(t)) + b^i(t, \cdot) \partial_i u(t) + c(t, \cdot) u(t) = F(t) - \partial_t u(t)`
+in $`\Omega`,
 
-whose right-hand side lies in `L²(Ω)`.
+whose right-hand side lies in $`L^2(\Omega)`.
 
-On an open `V` whose `δ`-thickening lies in `Ω`, the interior `H²` estimate
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`) then
-puts the restriction of `u(t)` to `V` in `W^{2,2}(V)`, with norm at most a constant times
-`δ² ‖F(t) - ∂ₜu(t)‖ / λ + ‖u(t)‖`. The constant depends on `a(t, ·)` only through `λ`, `Λ` and
-`K`, so it is uniform in `t`, and the bound is square integrable in `t`. These elements are chosen
-measurably in `t`: their values in `L²(V)` are those of the restrictions of `u(t)`, which depend
-measurably on `t`, and an element of `W^{2,2}(V)` is determined by its value
-(`TauCeti.Wkp.aestronglyMeasurable_of_ae_value_eq`). On a ball `B(x₀, r)` with
-`B(x₀, 2 r) ⊆ Ω`, this applies with `δ = r`.
+On an open $`V` whose $`\delta`-thickening lies in $`\Omega`, the interior $`H^2` estimate
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`)
+then puts the restriction of $`u(t)` to $`V` in $`W^{2,2}(V)`, with norm at most a constant times
+$`\delta^2 \|F(t) - \partial_t u(t)\| / \lambda + \|u(t)\|`. The constant depends on $`a(t, \cdot)`
+only through $`\lambda`, $`\Lambda` and $`K`, so it is uniform in $`t`, and the bound is square
+integrable in $`t`. These elements are chosen measurably in $`t`: their values in $`L^2(V)` are
+those of the restrictions of $`u(t)`, which depend measurably on $`t`, and an element of
+$`W^{2,2}(V)` is determined by its value ({name}`TauCeti.Wkp.aestronglyMeasurable_of_ae_value_eq`).
+On a ball $`B(x_0, r)` with $`B(x_0, 2 r) \subseteq \Omega`, this applies with $`\delta = r`.
 
-On a general `V`, finitely many such balls cover the compact set `closure V`, and at almost every
-time the elements of `W^{2,2}` on the balls glue to one on `V` (`TauCeti.Wkp.exists_glue`), with
-norm at most the sum of theirs.
+On a general $`V`, finitely many such balls cover the compact set $`\operatorname{closure}(V)`, and
+at almost every time the elements of $`W^{2,2}` on the balls glue to one on $`V`
+({name}`TauCeti.Wkp.exists_glue`), with norm at most the sum of theirs.
 
-The Lipschitz hypothesis on `a` cannot be dropped: a time-independent weak solution of the
-elliptic equation is a weak solution of the parabolic one with `∂ₜu = 0`, and for the coefficient
-with a jump of `TauCeti.Analysis.PDE.Regularity.JumpCoefficient` such solutions need not lie in
-`H²` near the jump
-(`TauCeti.PDE.not_forall_exists_memLp_lowerOrder_eq_restrictL_jumpCoefficient`).
+The Lipschitz hypothesis on $`a` cannot be dropped: a time-independent weak solution of the elliptic
+equation is a weak solution of the parabolic one with $`\partial_t u = 0`, and for the coefficient
+with a jump of {module -checked}`TauCeti.Analysis.PDE.Regularity.JumpCoefficient` such solutions
+need not lie in $`H^2` near the jump
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.JumpCoefficient")}`TauCeti.PDE.not_forall_exists_memLp_lowerOrder_eq_restrictL_jumpCoefficient`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.3, Theorem 5, which proves global
-  `H²` regularity for smooth time-independent coefficients and a smooth boundary from the same
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.3, Theorem 5, which proves global
+  $`H^2` regularity for smooth time-independent coefficients and a smooth boundary from the same
   elliptic estimate, applied at almost every time.
 -/
 
@@ -130,9 +142,10 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- If `⟪d, v⟫ + B(u, v) = ⟪F, v⟫` for every `v ∈ H¹₀(Ω)`, where `B` is the energy form of `L`
-(as for a weak solution of `∂ₜu + L u = F` at a time where `∂ₜu = d`), then `u` is a weak solution
-of the elliptic equation `L u = F - d`. -/
+/-- If $`\langle d, v \rangle + B(u, v) = \langle F, v \rangle` for every $`v \in H^1_0(\Omega)`,
+where $`B` is the energy form of $`L` (as for a weak solution of $`\partial_t u + L u = F` at a time
+where $`\partial_t u = d`), then {lean}`u` is a weak solution of the elliptic equation
+$`L u = F - d`. -/
 private theorem energyFormH1_eq_integral_sub {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     {F d : Lp ℝ 2 (mu.restrict Omega)} {u : W1p mu Omega 2}
@@ -146,9 +159,9 @@ private theorem energyFormH1_eq_integral_sub {a : EuclideanSpace ℝ ι → Matr
     ring
   rw [h, W1p0.valueL_apply, ← dirichletForcing_apply, dirichletForcing_apply_eq_setIntegral]
 
-/-- If at almost every time some `U ∈ W^{2,2}(V)` extends the restriction of `u(t)` to `V`, with
-norm at most `g(t)` for a square integrable `g`, then such elements can be chosen as a square
-integrable family in time. -/
+/-- If at almost every time some $`U \in W^{2,2}(V)` extends the restriction of $`u(t)` to
+{lean}`V`, with norm at most $`g(t)` for a square integrable {lean}`g`, then such elements can be
+chosen as a square integrable family in time. -/
 private theorem exists_memLp_of_ae_exists_norm_le {V : Opens (EuclideanSpace ℝ ι)}
     (hVΩ : V ≤ Omega) {u : ℝ → W1p mu Omega 2}
     (hu : AEStronglyMeasurable u (volume.restrict (Ioo t₀ t₁)))
@@ -183,34 +196,38 @@ section TimeDependent
 variable {a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : ℝ → EuclideanSpace ℝ ι → ℝ}
 
-/-- **The interior `H²` estimate in space for a parabolic equation** (Evans, §7.1.3, Theorem 5, in
-its interior form). Fix `M`. There is a constant `C`, depending only on the dimension `n` and on
-`M`, with the following property. Let `V` be open, let `δ > 0`, and let the `δ`-thickening `V_δ`
-of `V` lie in `Ω`. Let `L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` have, for almost
-every `t ∈ (t₀, t₁)`, `a(t, ·)` uniformly elliptic on `V_δ` with constants `λ ≤ Λ` and
-`K`-Lipschitz there in the operator norm of its bilinear forms, and `b(t, ·), c(t, ·) ∈ L∞(Ω)`
-with `‖b(t, ·)‖ ≤ β` and `|c(t, ·)| ≤ γ` almost everywhere on `V_δ`, and suppose that
-`Λ ≤ M λ`, `δ β ≤ M λ`, `δ K ≤ M λ` and `δ² γ ≤ M λ`. Let `u ∈ L²(t₀, t₁; H¹(Ω))` and `d`
-satisfy, for almost every `t` and every `v ∈ H¹₀(Ω)`,
+/-- *The interior $`H^2` estimate in space for a parabolic equation* (Evans, §7.1.3, Theorem 5, in
+its interior form). Fix {lean}`M`. There is a constant $`C`, depending only on the dimension $`n`
+and on {lean}`M`, with the following property. Let $`V` be open, let $`\delta > 0`, and let the
+$`\delta`-thickening $`V_{\delta}` of $`V` lie in $`\Omega`. Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+have, for almost every $`t \in (t_0, t_1)`, $`a(t, \cdot)` uniformly elliptic on $`V_{\delta}` with
+constants $`\lambda \le \Lambda` and $`K`-Lipschitz there in the operator norm of its bilinear
+forms, and $`b(t, \cdot), c(t, \cdot) \in L^\infty(\Omega)` with $`\|b(t, \cdot)\| \le \beta` and
+$`|c(t, \cdot)| \le \gamma` almost everywhere on $`V_{\delta}`, and suppose that
+$`\Lambda \le M \lambda`, $`\delta \beta \le M \lambda`, $`\delta K \le M \lambda` and
+$`\delta^2 \gamma \le M \lambda`. Let $`u \in L^2(t_0, t_1; H^1(\Omega))` and $`d` satisfy, for
+almost every $`t` and every $`v \in H^1_0(\Omega)`,
 
-`⟪d(t), v⟫ + B_t(u(t), v) = ⟪F(t), v⟫`,
+$`\langle d(t), v \rangle + B_t(u(t), v) = \langle F(t), v \rangle`,
 
-where `B_t` is the energy form of `L(t)`, with `F - d ∈ L²(t₀, t₁; L²(Ω))`; for example, `u` is a
-weak solution of `∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω` and `d = ∂ₜu`. No boundary condition is
-imposed on `u`. Then there is
-a square integrable curve `U` in `W^{2,2}(V)` whose first-order part at almost every time is the
-restriction of `u(t)` to `V`, with, at almost every time,
+where $`B_t` is the energy form of $`L(t)`, with $`F - d \in L^2(t_0, t_1; L^2(\Omega))`; for
+example, $`u` is a weak solution of $`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega` and
+$`d = \partial_t u`. No boundary condition is imposed on $`u`. Then there is a square integrable
+curve $`U` in $`W^{2,2}(V)` whose first-order part at almost every time is the restriction of
+$`u(t)` to $`V`, with, at almost every time,
 
-`‖U(t)‖ ≤ C (1 + δ⁻²) (δ² ‖F(t) - d(t)‖ / λ + ‖u(t)‖)`,
+$`\|U(t)\| \le C (1 + \delta^{-2}) (\delta^2 \|F(t) - d(t)\| / \lambda + \|u(t)\|)`,
 
-the norms on the right being those of `L²(Ω)`, and hence, in `L²(t₀, t₁)`,
+the norms on the right being those of $`L^2(\Omega)`, and hence, in $`L^2(t_0, t_1)`,
 
-`‖U‖ ≤ C (1 + δ⁻²) (δ² ‖F - d‖ / λ + ‖u‖)`.
+$`\|U\| \le C (1 + \delta^{-2}) (\delta^2 \|F - d\| / \lambda + \|u\|)`.
 
-The constant does not depend on the coefficients beyond the bound `M` on the dimensionless
-parameters, nor on `u`, `t₀`, `t₁` or `V`, which need not be bounded. This is the interior
-estimate `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`
-for `L(t) u(t) = F(t) - d(t)`, applied at almost every time. -/
+The constant does not depend on the coefficients beyond the bound {lean}`M` on the dimensionless
+parameters, nor on $`u`, $`t_0`, $`t_1` or $`V`, which need not be bounded. This is the interior
+estimate
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening` for
+$`L(t) u(t) = F(t) - d(t)`, applied at almost every time. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_and_norm_le_of_thickening [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega V : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -284,18 +301,23 @@ theorem exists_memLp_lowerOrder_eq_restrictL_and_norm_le_of_thickening [Decidabl
       rw [eLpNorm_const_smul, Real.eNorm_of_nonneg (div_nonneg (sq_nonneg δ) hlam.le),
         eLpNorm_norm _ hFd.aestronglyMeasurable, eLpNorm_norm _ hval.aestronglyMeasurable]
 
-/-- **Interior `H²` regularity in space on balls, for time-dependent coefficients.** Let the
-coefficients of `L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` satisfy, for every
-`t ∈ [t₀, t₁]`: `a(t, ·)` is measurable, uniformly elliptic on `Ω` and symmetric almost
-everywhere, and `a` is `L`-Lipschitz in time; and let `b`, `c` be bounded and jointly measurable.
-Let `u` be a weak solution of `∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`,
-with forcing `F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at
-`u₀ ∈ H¹₀(Ω)`. If `B(x₀, 2 r) ⊆ Ω` and every `x ↦ a(t, x)` is `K`-Lipschitz on `B(x₀, 2 r)` in
-the operator norm of its bilinear forms, then `u ∈ L²(t₀, t₁; H²(B(x₀, r)))`: there is a square
-integrable curve `U` in `W^{2,2}(B(x₀, r))` whose first-order part at almost every time `t` is
-the restriction of `u(t)`.
+/-- *Interior $`H^2` regularity in space on balls, for time-dependent coefficients.* Let the
+coefficients of
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+satisfy, for every $`t \in [t_0, t_1]`: $`a(t, \cdot)` is measurable, uniformly elliptic on
+$`\Omega` and symmetric almost everywhere, and {lean}`a` is {lean}`L`-Lipschitz in time; and let
+{lean}`b`, {lean}`c` be bounded and jointly measurable. Let {lean}`u` be a weak solution of
+$`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`, whose
+continuous $`L^2(\Omega)`-valued representative starts at $`u_0 \in H^1_0(\Omega)`. If
+$`B(x_0, 2 r) \subseteq \Omega` and every $`x \mapsto a(t, x)` is {lean}`K`-Lipschitz on
+$`B(x_0, 2 r)` in the operator norm of its bilinear forms, then
+$`u \in L^2(t_0, t_1; H^2(B(x_0, r)))`: there is a square integrable curve $`U` in
+$`W^{2,2}(B(x_0, r))` whose first-order part at almost every time $`t` is the restriction of
+$`u(t)`.
 
-No regularity of `∂Ω`, no boundedness of `Ω` and no sign condition on `c` is assumed. -/
+No regularity of $`\partial\Omega`, no boundedness of $`\Omega` and no sign condition on {lean}`c`
+is assumed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm_of_lipschitz [DecidableEq ι] {L : ℝ}
     (ha : ∀ t ∈ Icc t₀ t₁, AEStronglyMeasurable (a t) (mu.restrict Omega))
     (hell : ∀ t ∈ Icc t₀ t₁, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (a t) lam Lam)
@@ -369,19 +391,22 @@ theorem exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm_of_lipschitz [Decida
         exact ht v)
   exact ⟨U, hUL, hU.mono fun t ht => ht.1⟩
 
-/-- **Interior `H²` regularity in space for the parabolic Dirichlet problem with time-dependent
-coefficients** (Evans, §7.1.3, Theorem 5, in its interior form). Let the coefficients of
-`L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` satisfy, for every `t ∈ [t₀, t₁]`:
-`a(t, ·)` is uniformly elliptic on `Ω` and symmetric almost everywhere, `a` is `L`-Lipschitz in
-time, and `a` is locally Lipschitz in space uniformly in time: every point of `Ω` has a
-neighbourhood on which every `x ↦ a(t, x)` is `K`-Lipschitz, for one `K`, in the operator norm of
-its bilinear forms. Let `b`, `c` be bounded and jointly measurable. Let `u` be a weak solution of
-`∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at
-`u₀ ∈ H¹₀(Ω)`. Then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open `V` whose closure is compact and
-contained in `Ω` there is a family `t ↦ U(t) ∈ W^{2,2}(V)` in `L²(t₀, t₁)` whose first-order part
-is the restriction of `u(t)` to `V` for almost every `t`. No regularity of `∂Ω`, no boundedness
-of `Ω` and no sign condition on `c` is needed. -/
+/-- *Interior $`H^2` regularity in space for the parabolic Dirichlet problem with time-dependent
+coefficients* (Evans, §7.1.3, Theorem 5, in its interior form). Let the coefficients of
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+satisfy, for every $`t \in [t_0, t_1]`: $`a(t, \cdot)` is uniformly elliptic on $`\Omega` and
+symmetric almost everywhere, {lean}`a` is {lean}`L`-Lipschitz in time, and {lean}`a` is locally
+Lipschitz in space uniformly in time: every point of $`\Omega` has a neighbourhood on which every
+$`x \mapsto a(t, x)` is $`K`-Lipschitz, for one $`K`, in the operator norm of its bilinear forms.
+Let {lean}`b`, {lean}`c` be bounded and jointly measurable. Let {lean}`u` be a weak solution of
+$`\partial_t u + L(t) u = F` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`, with forcing $`F \in L^2(t_0, t_1; L^2(\Omega))`, whose
+continuous $`L^2(\Omega)`-valued representative starts at $`u_0 \in H^1_0(\Omega)`. Then
+$`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open {lean}`V` whose closure is compact
+and contained in $`\Omega` there is a family $`t \mapsto U(t) \in W^{2,2}(V)` in $`L^2(t_0, t_1)`
+whose first-order part is the restriction of $`u(t)` to {lean}`V` for almost every $`t`. No
+regularity of $`\partial\Omega`, no boundedness of $`\Omega` and no sign condition on {lean}`c` is
+needed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz [DecidableEq ι] {L : ℝ}
     (hell : ∀ t ∈ Icc t₀ t₁, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (a t) lam Lam)
     (hK : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∃ K : ℝ≥0, ∃ s ∈ 𝓝 x, ∀ t ∈ Icc t₀ t₁,
@@ -463,30 +488,37 @@ theorem exists_memLp_lowerOrder_eq_restrictL_of_isSymm_of_lipschitz [DecidableEq
   rw [Wkp.restrictL_one] at hv
   exact ⟨v, hv, hvn⟩
 
-/-- **The interior `L²(H²)` estimate for the parabolic Dirichlet problem in terms of the data**
-(Evans, §7.1.3, Theorem 5, in its interior form, for time-dependent coefficients). Fix `M`. There
-is a constant `C`, depending only on the dimension `n` and on `M`, with the following property.
-Let `L(t) u = -∂ᵢ(aⁱʲ(t, ·) ∂ⱼu) + bⁱ(t, ·) ∂ᵢu + c(t, ·) u` on `[t₀, t₁]`, `t₀ ≤ t₁`, where for
-every `t ∈ [t₀, t₁]` the principal coefficient `a(t, ·)` is measurable, uniformly elliptic on `Ω`
-with constants `λ, Λ` and symmetric almost everywhere, and `a` is Lipschitz in time with
-constant `L`. Let `b` and `c` be jointly measurable on `(t₀, t₁) × Ω`, with `‖b(t, ·)‖ ≤ β` and
-`|c(t, ·)| ≤ γ` on `Ω` for almost every `t`. Let `V` be open with its `δ`-thickening `V_δ` inside
-`Ω`, let `x ↦ a(t, x)` be `K`-Lipschitz on `V_δ` in the operator norm of its bilinear forms for
-almost every `t`, and suppose that `Λ ≤ M λ`, `δ β ≤ M λ`, `δ K ≤ M λ` and `δ² γ ≤ M λ`. Let
-`u` be a weak solution of `∂ₜu + L(t) u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with
-forcing `F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at
-`u₀ ∈ H¹₀(Ω)`. Then there is a square integrable curve `U` in `W^{2,2}(V)` whose first-order part
-at almost every time is the restriction of `u(t)` to `V`, with
+/-- *The interior $`L^2(H^2)` estimate for the parabolic Dirichlet problem in terms of the data*
+(Evans, §7.1.3, Theorem 5, in its interior form, for time-dependent coefficients). Fix {lean}`M`.
+There is a constant $`C`, depending only on the dimension $`n` and on {lean}`M`, with the following
+property. Let
+$`L(t) u = -\partial_i(a^{ij}(t, \cdot) \partial_j u) + b^i(t, \cdot) \partial_i u + c(t, \cdot) u`
+on $`[t_0, t_1]`, $`t_0 \le t_1`, where for every $`t \in [t_0, t_1]` the principal coefficient
+$`a(t, \cdot)` is measurable, uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda` and
+symmetric almost everywhere, and $`a` is Lipschitz in time with constant $`L`. Let $`b` and $`c` be
+jointly measurable on $`(t_0, t_1) \times \Omega`, with $`\|b(t, \cdot)\| \le \beta` and
+$`|c(t, \cdot)| \le \gamma` on $`\Omega` for almost every $`t`. Let $`V` be open with its
+$`\delta`-thickening $`V_{\delta}` inside $`\Omega`, let $`x \mapsto a(t, x)` be $`K`-Lipschitz on
+$`V_{\delta}` in the operator norm of its bilinear forms for almost every $`t`, and suppose that
+$`\Lambda \le M \lambda`, $`\delta \beta \le M \lambda`, $`\delta K \le M \lambda` and
+$`\delta^2 \gamma \le M \lambda`. Let $`u` be a weak solution of $`\partial_t u + L(t) u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then there is a square integrable curve $`U` in $`W^{2,2}(V)` whose
+first-order part at almost every time is the restriction of $`u(t)` to $`V`, with
 
-`∫_{t₀}^{t₁} ‖U‖²_{W^{2,2}(V)} ≤ 3 C² (1 + δ⁻²)² (δ⁴ λ⁻² (‖F‖² + E) + I)`,
+$`\int_{t_0}^{t_1} \|U\|^2_{W^{2,2}(V)} \le 3 C^2 (1 + \delta^{-2})^2 (\delta^4 \lambda^{-2} (\|F\|^2 + E) + I)`,
 
-where `‖F‖² = ∫_{t₀}^{t₁} ‖F‖²_{L²}`, `I = (λ/2)⁻¹ e^{2κT} (‖u₀‖²_{H¹} + (λ/2)⁻¹ ‖F‖²)` with
-`T = t₁ - t₀` and `κ = λ/2 + |γ| + β²/(2λ)` bounds `∫_{t₀}^{t₁} ‖u‖²_{H¹}` by the energy estimate,
-and `E = 2 e^{2 L₊ T / λ} ((Λ + λ/2) ‖u₀‖²_{H¹} + 2 ‖F‖² + 2 (|β| + |γ| + λ/2)² I)` with
-`L₊ = max L 0` bounds `∫_{t₀}^{t₁} ‖∂ₜu‖²_{L²}` by the time-regularity estimate. So `u` is
-bounded in `L²(t₀, t₁; H²(V))` by `‖u₀‖_{H¹}` and `‖F‖_{L²(L²)}` alone, with a constant that
-depends only on `n`, `M`, `δ`, `λ`, `Λ`, `β`, `γ`, `L` and `T`. No regularity of `∂Ω`, no
-boundedness of `Ω` or `V` and no sign condition on `c` is needed. -/
+where $`\|F\|^2 = \int_{t_0}^{t_1} \|F\|^2_{L^2}`,
+$`I = (\lambda/2)^{-1} e^{2\kappa T} (\|u_0\|^2_{H^1} + (\lambda/2)^{-1} \|F\|^2)` with
+$`T = t_1 - t_0` and $`\kappa = \lambda/2 + |\gamma| + \beta^2/(2\lambda)` bounds
+$`\int_{t_0}^{t_1} \|u\|^2_{H^1}` by the energy estimate, and
+$`E = 2 e^{2 L_+ T / \lambda} ((\Lambda + \lambda/2) \|u_0\|^2_{H^1} + 2 \|F\|^2 + 2 (|\beta| + |\gamma| + \lambda/2)^2 I)`
+with $`L_+ = \max L 0` bounds $`\int_{t_0}^{t_1} \|\partial_t u\|^2_{L^2}` by the time-regularity
+estimate. So $`u` is bounded in $`L^2(t_0, t_1; H^2(V))` by $`\|u_0\|_{H^1}` and $`\|F\|_{L^2(L^2)}`
+alone, with a constant that depends only on $`n`, {lean}`M`, $`\delta`, $`\lambda`, $`\Lambda`,
+$`\beta`, $`\gamma`, $`L` and $`T`. No regularity of $`\partial\Omega`, no boundedness of $`\Omega`
+or $`V` and no sign condition on $`c` is needed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_and_integral_norm_sq_le_of_isSymm_of_lipschitz
     [DecidableEq ι] (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
@@ -596,16 +628,20 @@ section TimeIndependent
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- **Interior `H²` regularity in space on balls for the parabolic Dirichlet problem.** Let the
-coefficients of `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be independent of time, with `a` uniformly
-elliptic on `Ω` and symmetric almost everywhere, and `b`, `c` bounded and measurable. Let `u` be a
-weak solution of `∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with forcing
-`F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at `u₀ ∈ H¹₀(Ω)`.
-If `B(x₀, 2 r) ⊆ Ω` and `x ↦ a(x)` is Lipschitz on `B(x₀, 2 r)` in the operator norm of its
-bilinear forms, then `u ∈ L²(t₀, t₁; H²(B(x₀, r)))`: there is a square integrable curve `U` in
-`W^{2,2}(B(x₀, r))` whose first-order part at almost every time `t` is the restriction of `u(t)`.
+/-- *Interior $`H^2` regularity in space on balls for the parabolic Dirichlet problem.* Let the
+coefficients of $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be independent of
+time, with {lean}`a` uniformly elliptic on $`\Omega` and symmetric almost everywhere, and {lean}`b`,
+{lean}`c` bounded and measurable. Let {lean}`u` be a weak solution of $`\partial_t u + L u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. If $`B(x_0, 2 r) \subseteq \Omega` and $`x \mapsto a(x)` is Lipschitz on
+$`B(x_0, 2 r)` in the operator norm of its bilinear forms, then
+$`u \in L^2(t_0, t_1; H^2(B(x_0, r)))`: there is a square integrable curve $`U` in
+$`W^{2,2}(B(x_0, r))` whose first-order part at almost every time $`t` is the restriction of
+$`u(t)`.
 
-No regularity of `∂Ω`, no boundedness of `Ω` and no sign condition on `c` is assumed. -/
+No regularity of $`\partial\Omega`, no boundedness of $`\Omega` and no sign condition on {lean}`c`
+is assumed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm [DecidableEq ι]
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hb : AEStronglyMeasurable b (mu.restrict Omega))
@@ -642,16 +678,19 @@ theorem exists_memLp_lowerOrder_eq_restrictL_ball_of_isSymm [DecidableEq ι]
     hb.comp_snd hc.comp_snd (ae_of_all _ fun _ => hb_bound) (ae_of_all _ fun _ => hc_bound) hr
     hball (fun _ _ => hK) hF h hu hu' heq hw hae h₀
 
-/-- **Interior `H²` regularity in space for the parabolic Dirichlet problem** (Evans, §7.1.3,
-Theorem 5, in its interior form). Let the coefficients of `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be
-independent of time, with `a` uniformly elliptic on `Ω`, symmetric almost everywhere and locally
-Lipschitz on `Ω` in the operator norm of its bilinear forms, and `b`, `c` bounded and measurable.
-Let `u` be a weak solution of `∂ₜu + L u = F` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, with
-forcing `F ∈ L²(t₀, t₁; L²(Ω))`, whose continuous `L²(Ω)`-valued representative starts at
-`u₀ ∈ H¹₀(Ω)`. Then `u ∈ L²(t₀, t₁; H²_loc(Ω))`: on every open `V` whose closure is compact and
-contained in `Ω` there is a family `t ↦ U(t) ∈ W^{2,2}(V)` in `L²(t₀, t₁)` whose first-order part
-is the restriction of `u(t)` to `V` for almost every `t`. No regularity of `∂Ω`, no boundedness
-of `Ω` and no sign condition on `c` is needed. -/
+/-- *Interior $`H^2` regularity in space for the parabolic Dirichlet problem* (Evans, §7.1.3,
+Theorem 5, in its interior form). Let the coefficients of
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be independent of time, with
+{lean}`a` uniformly elliptic on $`\Omega`, symmetric almost everywhere and locally Lipschitz on
+$`\Omega` in the operator norm of its bilinear forms, and {lean}`b`, {lean}`c` bounded and
+measurable. Let {lean}`u` be a weak solution of $`\partial_t u + L u = F` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, with forcing
+$`F \in L^2(t_0, t_1; L^2(\Omega))`, whose continuous $`L^2(\Omega)`-valued representative starts at
+$`u_0 \in H^1_0(\Omega)`. Then $`u \in L^2(t_0, t_1; H^2_{\mathrm{loc}}(\Omega))`: on every open
+{lean}`V` whose closure is compact and contained in $`\Omega` there is a family
+$`t \mapsto U(t) \in W^{2,2}(V)` in $`L^2(t_0, t_1)` whose first-order part is the restriction of
+$`u(t)` to {lean}`V` for almost every $`t`. No regularity of $`\partial\Omega`, no boundedness of
+$`\Omega` and no sign condition on {lean}`c` is needed. -/
 theorem exists_memLp_lowerOrder_eq_restrictL_of_isSymm [DecidableEq ι]
     (hell : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hK : LocallyLipschitzOn (Omega : Set (EuclideanSpace ℝ ι)) fun x => matrixBilinearForm (a x))

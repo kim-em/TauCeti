@@ -17,91 +17,103 @@ import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Measure.Restrict.Chain
 import TauCeti.MeasureTheory.OuterMeasure.AE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's weak Harnack inequality and the Harnack inequality
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, and let `b`
-and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`. This file proves, in every dimension
-`n ≥ 1`, the two Harnack inequalities of Moser for the full divergence-form equation
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, with no regularity of the coefficients beyond measurability
-and no condition on the sign of `c`. The lower-order terms enter only through the dimensionless
-quantities `βr/λ` and `γr²/λ` on the balls of radius `r` considered, which a parameter `σ`
-bounds.
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, and let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`. This file proves, in every dimension $`n \ge 1`, the two Harnack
+inequalities of Moser for the full divergence-form equation
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`, with no regularity of the
+coefficients beyond measurability and no condition on the sign of $`c`. The lower-order terms enter
+only through the dimensionless quantities $`\beta r/\lambda` and $`\gamma r^2/\lambda` on the balls
+of radius $`r` considered, which a parameter $`\sigma` bounds.
 
-* The **weak Harnack inequality**: if `u ∈ H¹(Ω)` is a weak supersolution, `a(u, v) ≥ 0` for
-  every nonnegative `v ∈ H¹₀(Ω)`, and `u ≥ 0` almost everywhere, then for every exponent `s > 0`
-  with `(n - 2) s < n` (that is `s < n/(n - 2)` when `n ≥ 3`, and any `s > 0` when `n ≤ 2`) and
-  every ball with `B(x₀, 2r) ⊆ Ω`, `βr ≤ σλ` and `γr² ≤ σλ`,
+* The *weak Harnack inequality*: if $`u \in H^1(\Omega)` is a weak supersolution, $`a(u, v) \ge 0`
+  for every nonnegative $`v \in H^1_0(\Omega)`, and $`u \ge 0` almost everywhere, then for every
+  exponent $`s > 0` with $`(n - 2) s < n` (that is $`s < n/(n - 2)` when $`n \ge 3`, and any
+  $`s > 0` when $`n \le 2`) and every ball with $`B(x_0, 2r) \subseteq \Omega`,
+  $`\beta r \le \sigma\lambda` and $`\gamma r^2 \le \sigma\lambda`,
 
-  `(⨍_{B(x₀, r)} u^s)^{1/s} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`,
+  $`\left(\frac{1}{|B(x_0, r)|}\int_{B(x_0, r)} u^s\right)^{1/s} \le C u(x)` for almost every
+  $`x \in B(x_0, r)`,
 
-  that is, the `L^s` average of `u` is controlled by its essential infimum. In particular `u^s`
-  is integrable on `B(x₀, r)`, which is part of the conclusion.
-* The **Harnack inequality**: if `u` is a weak solution, `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`,
-  and `u ≥ 0` almost everywhere, then on every ball with `B(x₀, 4r) ⊆ Ω`, `βr ≤ σλ` and
-  `γr² ≤ σλ`,
+  that is, the $`L^s` average of $`u` is controlled by its essential infimum. In particular $`u^s`
+  is integrable on $`B(x_0, r)`, which is part of the conclusion.
+* The *Harnack inequality*: if $`u` is a weak solution, $`a(u, v) = 0` for every
+  $`v \in H^1_0(\Omega)`, and $`u \ge 0` almost everywhere, then on every ball with
+  $`B(x_0, 4r) \subseteq \Omega`, $`\beta r \le \sigma\lambda` and $`\gamma r^2 \le \sigma\lambda`,
 
-  `u(y) ≤ C u(x)` for almost every `x, y ∈ B(x₀, r)`,
+  $`u(y) \le C u(x)` for almost every $`x, y \in B(x_0, r)`,
 
-  that is, `ess sup_{B(x₀, r)} u ≤ C ess inf_{B(x₀, r)} u`.
+  that is, $`\operatorname{ess\,sup}_{B(x_0, r)} u \le C \operatorname{ess\,inf}_{B(x_0, r)} u`.
 
-In both, `C` depends only on `λ`, `Λ`, `σ`, the dimension, the normalization of the Haar measure
-and, for the weak Harnack inequality, the exponent `s`. It does not depend on `u`, on the ball or
-otherwise on `b` and `c`. For `b = 0` and `c = 0` the conditions on `β` and `γ` are void, and the
-estimates are scale invariant (`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value`,
-`TauCeti.PDE.exists_ae_ae_value_le_mul_value`).
+In both, $`C` depends only on $`\lambda`, $`\Lambda`, $`\sigma`, the dimension, the normalization of
+the Haar measure and, for the weak Harnack inequality, the exponent $`s`. It does not depend on
+$`u`, on the ball or otherwise on $`b` and $`c`. For $`b = 0` and $`c = 0` the conditions on
+$`\beta` and $`\gamma` are void, and the estimates are scale invariant
+({forward}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value`,
+{forward}`TauCeti.PDE.exists_ae_ae_value_le_mul_value`).
 
 The weak Harnack inequality at a small exponent is first proved for supersolutions with
-`u ≥ ε > 0`, with a constant independent of `ε`, as in Moser's proof. On `B = B(x₀, 2r)`, at an
-exponent `p₀ ≤ 2` small enough for the crossover estimate, it combines
+$`u \ge \varepsilon > 0`, with a constant independent of $`\varepsilon`, as in Moser's proof. On
+$`B = B(x_0, 2r)`, at an exponent $`p_0 \le 2` small enough for the crossover estimate, it combines
 
-* the lower bound from negative powers, `u⁻¹ ≤ D |B|^{-1/p₀} ‖u⁻¹‖_{L^{p₀}(B)}` on `B(x₀, r)`
-  (`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`), with
-* the crossover estimate `⨍_B u^{p₀} · ⨍_B u^{-p₀} ≤ K`, from the John–Nirenberg inequality for
-  `log u` (`TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder`).
+* the lower bound from negative powers, $`u^{-1} \le D |B|^{-1/p_0} \|u^{-1}\|_{L^{p_0}(B)}` on
+  $`B(x_0, r)`
+  ({name}`TauCeti.PDE.exists_ae_inv_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`), with
+* the crossover estimate $`\frac{1}{|B|}\int_B u^{p_0} \cdot \frac{1}{|B|}\int_B u^{-p_0} \le K`,
+  from the John–Nirenberg inequality for $`\log u`
+  ({name}`TauCeti.PDE.exists_setAverage_rpow_mul_setAverage_rpow_neg_le_lowerOrder`).
 
-Together they bound `(⨍_B u^{p₀})^{1/p₀}` by `C u(x)` for almost every `x ∈ B(x₀, r)`. Moser's
-iteration for small positive powers
-(`TauCeti.PDE.exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_lowerOrder`) then
-raises the exponent from `p₀` to any `s` with `(n - 2) s < n`. A nonnegative supersolution is
-reduced to the positive case on the bounded ball `U = B(x₀, 8√n r)`, where constants lie in `H¹`:
-`u + δ` is a supersolution on `U` for the mass coefficient `c u / (u + δ)`, which is bounded by
-`|c|` (`TauCeti.PDE.exists_energyFormH1_restrictL_add_const_nonneg`), and then `δ → 0`; this
-step uses no sign condition on `c`. This gives the weak Harnack inequality on balls with
-`B(x₀, 8√n r) ⊆ Ω`. On the balls of radius `2r/N`, `N ≥ 16√n`, centred in
-`closedBall x₀ r`, this condition only asks for `B(x₀, 2r) ⊆ Ω`, and the inequalities on these
-balls chain to one on `B(x₀, r)`
-(`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), with a
-constant that depends on the dimension also through `N`.
+Together they bound $`\left(\frac{1}{|B|}\int_B u^{p_0}\right)^{1/p_0}` by $`C u(x)` for almost
+every $`x \in B(x_0, r)`. Moser's iteration for small positive powers
+({name}`TauCeti.PDE.exists_setAverage_rpow_rpow_inv_le_mul_setAverage_rpow_rpow_inv_lowerOrder`)
+then raises the exponent from $`p_0` to any $`s` with $`(n - 2) s < n`. A nonnegative supersolution
+is reduced to the positive case on the bounded ball $`U = B(x_0, 8\sqrt{n} r)`, where constants lie
+in $`H^1`: $`u + \delta` is a supersolution on $`U` for the mass coefficient $`c u / (u + \delta)`,
+which is bounded by $`|c|` ({name}`TauCeti.PDE.exists_energyFormH1_restrictL_add_const_nonneg`), and
+then $`\delta \to 0`; this step uses no sign condition on $`c`. This gives the weak Harnack
+inequality on balls with $`B(x_0, 8\sqrt{n} r) \subseteq \Omega`. On the balls of radius $`2r/N`,
+$`N \ge 16\sqrt{n}`, centred in $`\operatorname{closedBall}(x_0, r)`, this condition only asks for
+$`B(x_0, 2r) \subseteq \Omega`, and the inequalities on these balls chain to one on $`B(x_0, r)`
+({name}`TauCeti.exists_ae_setAverage_rpow_rpow_inv_le_mul_add_of_forall_mem_closedBall`), with a
+constant that depends on the dimension also through $`N`.
 
-The Harnack inequality combines the weak Harnack inequality at `s = 1`, which is admissible in
-every dimension, with the local boundedness of subsolutions in `L¹`
-(`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`).
-This gives it on the balls with `B(x₀, 16√n r) ⊆ Ω`. Chained along balls of radius `r / (8√n)`
-centred in `closedBall x₀ r` (`TauCeti.ae_ae_le_pow_mul_of_forall_mem_closedBall`), on which the
-lower-order coefficients are smaller, it holds whenever `B(x₀, 4r) ⊆ Ω`, the form of
-Gilbarg–Trudinger, Theorem 8.20.
+The Harnack inequality combines the weak Harnack inequality at $`s = 1`, which is admissible in
+every dimension, with the local boundedness of subsolutions in $`L^1`
+({name}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_setIntegral_rpow_lowerOrder`). This gives it on
+the balls with $`B(x_0, 16\sqrt{n} r) \subseteq \Omega`. Chained along balls of radius
+$`r / (8\sqrt{n})` centred in $`\operatorname{closedBall}(x_0, r)`
+({name}`TauCeti.ae_ae_le_pow_mul_of_forall_mem_closedBall`), on which the lower-order coefficients
+are smaller, it holds whenever $`B(x_0, 4r) \subseteq \Omega`, the form of Gilbarg–Trudinger,
+Theorem 8.20.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`: the weak Harnack
-  inequality at a small exponent `p₀`, for nonnegative supersolutions with lower-order terms;
-  `TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value` is its case `b = 0`, `c = 0`.
-* `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`: Moser's weak Harnack
-  inequality for nonnegative supersolutions with lower-order terms, for every exponent `s > 0`
-  with `(n - 2) s < n`, on every ball with `B(x₀, 2r) ⊆ Ω`, as in Gilbarg–Trudinger's
-  Theorem 8.18; `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value` is its case
-  `b = 0`, `c = 0`.
-* `TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder`: Moser's Harnack inequality for
-  nonnegative solutions with lower-order terms; `TauCeti.PDE.exists_ae_ae_value_le_mul_value` is
-  its case `b = 0`, `c = 0`.
+* {forward}`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`: the weak
+  Harnack inequality at a small exponent $`p_0`, for nonnegative supersolutions with lower-order
+  terms; {forward}`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value` is its case
+  $`b = 0`, $`c = 0`.
+* {forward}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`: Moser's weak
+  Harnack inequality for nonnegative supersolutions with lower-order terms, for every exponent
+  $`s > 0` with $`(n - 2) s < n`, on every ball with $`B(x_0, 2r) \subseteq \Omega`, as in
+  Gilbarg–Trudinger's Theorem 8.18;
+  {forward}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value` is its case $`b = 0`,
+  $`c = 0`.
+* {forward}`TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder`: Moser's Harnack inequality for
+  nonnegative solutions with lower-order terms;
+  {forward}`TauCeti.PDE.exists_ae_ae_value_le_mul_value` is its case $`b = 0`, $`c = 0`.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.17, 8.18 and 8.20.
 -/
 
@@ -119,9 +131,11 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
-/-- On the ball of radius `2 r`, the bounds `β r ≤ σ λ` and `γ r² ≤ σ λ` become
-`β (2 r) ≤ τ λ` and `γ (2 r)² ≤ τ λ` with `τ = 4 max σ 0`, and the dimensionless size
-`(β (2 r) / λ)² + γ (2 r)² / λ` of the lower-order coefficients is at most `τ² + τ`. -/
+/-- On the ball of radius $`2 r`, the bounds $`\beta r \le \sigma \lambda` and
+$`\gamma r^2 \le \sigma \lambda` become $`\beta (2 r) \le \tau \lambda` and
+$`\gamma (2 r)^2 \le \tau \lambda` with $`\tau = 4 \max \sigma 0`, and the dimensionless size
+$`(\beta (2 r) / \lambda)^2 + \gamma (2 r)^2 / \lambda` of the lower-order coefficients is at most
+$`\tau^2 + \tau`. -/
 private lemma lowerOrder_two_mul_le {lam beta gamma σ r : ℝ} (hlam : 0 < lam) (hr : 0 ≤ r)
     (hbeta : 0 ≤ beta) (hβ : beta * r ≤ σ * lam) (hγ : gamma * r ^ 2 ≤ σ * lam) :
     beta * (2 * r) ≤ 4 * max σ 0 * lam ∧ gamma * (2 * r) ^ 2 ≤ 4 * max σ 0 * lam ∧
@@ -136,10 +150,12 @@ private lemma lowerOrder_two_mul_le {lam beta gamma σ r : ℝ} (hlam : 0 < lam)
   · rwa [div_le_iff₀ hlam]
 
 omit [DecidableEq ι] in
-/-- Multiplying the crossover estimate on `B = B(x₀, 2r)` by Moser's lower bound from negative
-powers: if `f > 0` almost everywhere on `B`, `⨍_B f^p · ⨍_B f^{-p} ≤ K` and
-`f⁻¹ ≤ D (2r)^{-n/p} (∫_B f^{-p})^{1/p}` almost everywhere on `B(x₀, r)`, then
-`(⨍_B f^p)^{1/p} ≤ K^{1/p} D |B(0, 1)|^{1/p} f` almost everywhere on `B(x₀, r)`. -/
+/-- Multiplying the crossover estimate on $`B = B(x_0, 2r)` by Moser's lower bound from negative
+powers: if $`f > 0` almost everywhere on $`B`,
+$`\frac{1}{|B|}\int_B f^p \cdot \frac{1}{|B|}\int_B f^{-p} \le K` and
+$`f^{-1} \le D (2r)^{-n/p} (\int_B f^{-p})^{1/p}` almost everywhere on $`B(x_0, r)`, then
+$`\left(\frac{1}{|B|}\int_B f^p\right)^{1/p} \le K^{1/p} D |B(0, 1)|^{1/p} f` almost everywhere on
+$`B(x_0, r)`. -/
 private lemma ae_setAverage_rpow_rpow_inv_le_of_mul_le_of_inv_le {f : EuclideanSpace ℝ ι → ℝ}
     {x₀ : EuclideanSpace ℝ ι} {r p D K : ℝ} (hr : 0 < r) (hp : 0 < p)
     (hf : ∀ᵐ y ∂mu.restrict (ball x₀ (2 * r)), 0 < f y)
@@ -179,7 +195,8 @@ private lemma ae_setAverage_rpow_rpow_inv_le_of_mul_le_of_inv_le {f : EuclideanS
   exact Real.rpow_le_mul_of_mul_le_of_inv_le (inv_nonneg.2 hp.le) hAp hAn hcross hx hux
 
 /-- The weak Harnack inequality at a small exponent for supersolutions with lower-order terms
-bounded below by a positive constant `ε`, with constants independent of `ε`. -/
+bounded below by a positive constant $`\varepsilon`, with constants independent of $`\varepsilon`.
+-/
 private theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_of_pos_lowerOrder
     [Nonempty ι] (σ : ℝ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ p₀ ≤ 2 ∧ ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -249,12 +266,14 @@ private theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_of_pos_lower
   exact ae_setAverage_rpow_rpow_inv_le_of_mul_le_of_inv_le hr hp₀ hpos hcross' h1
 
 omit [DecidableEq ι] in
-/-- **From positive to nonnegative supersolutions.** Let `u ∈ H¹(Ω)` be a nonnegative weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, and let `U ⊆ Ω` be open, of finite measure and
-contain the balls `B(x₀, ρ)` and `B(x₀, r)`. Suppose that every weak supersolution `w ∈ H¹(U)` with
-`w ≥ ε > 0`, for the same `a`, `b` and a measurable mass coefficient `c'` with `|c'| ≤ |c|`, has
-`w^s` integrable on `B(x₀, ρ)` and `(⨍_{B(x₀, ρ)} w^s)^{1/s} ≤ C w(x)` for almost every
-`x ∈ B(x₀, r)`. Then so does `u`. -/
+/-- *From positive to nonnegative supersolutions.* Let $`u \in H^1(\Omega)` be a nonnegative weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, and let
+$`U \subseteq \Omega` be open, of finite measure and contain the balls $`B(x_0, \rho)` and
+$`B(x_0, r)`. Suppose that every weak supersolution $`w \in H^1(U)` with $`w \ge \varepsilon > 0`,
+for the same {lean}`a`, {lean}`b` and a measurable mass coefficient $`c'` with $`|c'| \le |c|`, has
+$`w^s` integrable on $`B(x_0, \rho)` and
+$`\left(\frac{1}{|B(x_0, \rho)|}\int_{B(x_0, \rho)} w^s\right)^{1/s} \le C w(x)` for almost every
+$`x \in B(x_0, r)`. Then so does {lean}`u`. -/
 private theorem integrableOn_and_ae_setAverage_rpow_rpow_inv_le_of_forall_pos
     {Omega U : Opens (EuclideanSpace ℝ ι)} (hU : U ≤ Omega) [IsFiniteMeasure (mu.restrict U)]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -309,18 +328,21 @@ private theorem integrableOn_and_ae_setAverage_rpow_rpow_inv_le_of_forall_pos
   -- Let `δ → 0`.
   exact ⟨(hδ 0).1, ae_le_mul_of_forall_ae_le_mul_add_one_div fun k => (hδ k).2⟩
 
-/-- **Moser's weak Harnack inequality at a small exponent, with lower-order terms.** Let `n ≥ 1`
-be the dimension and `σ` real. There are an exponent `p₀ ∈ (0, 2]` and a constant `C > 0`,
-depending only on `λ`, `Λ`, `σ`, the dimension and the normalization of the additive Haar measure
-`mu`, with the following property. Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let
-`u ∈ H¹(Ω)` be a nonnegative weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is
-`a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Then on every ball with `B(x₀, 8√n r) ⊆ Ω`,
-`βr ≤ σλ` and `γr² ≤ σλ`,
+/-- *Moser's weak Harnack inequality at a small exponent, with lower-order terms.* Let $`n \ge 1` be
+the dimension and {lean}`σ` real. There are an exponent $`p_0 \in (0, 2]` and a constant $`C > 0`,
+depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable with
+$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a nonnegative
+weak supersolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`. Then on every ball with
+$`B(x_0, 8\sqrt{n} r) \subseteq \Omega`, $`\beta r \le \sigma\lambda` and
+$`\gamma r^2 \le \sigma\lambda`,
 
-`(⨍_{B(x₀, 2r)} u^{p₀})^{1/p₀} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`.
+$`\left(\frac{1}{|B(x_0, 2r)|}\int_{B(x_0, 2r)} u^{p_0}\right)^{1/p_0} \le C u(x)` for almost every
+$`x \in B(x_0, r)`.
 
-The constant does not depend on `u`, on the ball or on the sign of `c`. -/
+The constant does not depend on $`u`, on the ball or on the sign of $`c`. -/
 theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder [Nonempty ι] (σ : ℝ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ p₀ ≤ 2 ∧ ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -365,17 +387,19 @@ theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder [Nonempty
       (fun x hx => hb_bound x (hball hx)) (fun x hx => (hc'c x).trans (hc_bound x (hball hx))) hw
       hε hεw subset_rfl hβ hγ
 
-/-- **Moser's weak Harnack inequality at a small exponent.** Let `n ≥ 1` be the dimension. There
-are an exponent `p₀ ∈ (0, 2]` and a constant `C > 0`, depending only on `λ`, `Λ`, the dimension
-and the normalization of the additive Haar measure `mu`, with the following property. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a
-nonnegative weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every
-nonnegative `v ∈ H¹₀(Ω)`. Then on every ball with `B(x₀, 8√n r) ⊆ Ω`,
+/-- *Moser's weak Harnack inequality at a small exponent.* Let $`n \ge 1` be the dimension. There
+are an exponent $`p_0 \in (0, 2]` and a constant $`C > 0`, depending only on $`\lambda`, $`\Lambda`,
+the dimension and the normalization of the additive Haar measure {lean}`mu`, with the following
+property. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a nonnegative weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Then on every ball with $`B(x_0, 8\sqrt{n} r) \subseteq \Omega`,
 
-`(⨍_{B(x₀, 2r)} u^{p₀})^{1/p₀} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`.
+$`\left(\frac{1}{|B(x_0, 2r)|}\int_{B(x_0, 2r)} u^{p_0}\right)^{1/p_0} \le C u(x)` for almost every
+$`x \in B(x_0, r)`.
 
-The constant does not depend on `u` or the ball. This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`. -/
+The constant does not depend on $`u` or the ball. This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`. -/
 theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value [Nonempty ι] :
     ∃ p₀ : ℝ, 0 < p₀ ∧ p₀ ≤ 2 ∧ ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}
@@ -397,9 +421,10 @@ theorem exists_pos_ae_setAverage_rpow_rpow_inv_le_mul_value [Nonempty ι] :
       aestronglyMeasurable_const (fun _ _ => by simp) (fun _ _ => by simp) hu hu0 hball
       (by simp) (by simp)⟩
 
-/-- Moser's weak Harnack inequality with lower-order terms on balls with `B(x₀, 8√n r) ⊆ Ω`, the
-step of `TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder` on balls small
-enough that the reduction to positive supersolutions can work on the ball `B(x₀, 8√n r)`. -/
+/-- Moser's weak Harnack inequality with lower-order terms on balls with
+$`B(x_0, 8\sqrt{n} r) \subseteq \Omega`, the step of
+{forward}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder` on balls small
+enough that the reduction to positive supersolutions can work on the ball $`B(x_0, 8\sqrt{n} r)`. -/
 private theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder_of_ball_mul_sqrt_subset
     [Nonempty ι] (σ : ℝ)
     {s : ℝ} (hs : 0 < s) (hsn : ((Fintype.card ι : ℝ) - 2) * s < Fintype.card ι) :
@@ -470,22 +495,25 @@ private theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder_of_ba
         gcongr
     _ = D * (1 + √((4 * max σ 0) ^ 2 + 4 * max σ 0)) ^ e * C₁ * W1p.value w x := by ring
 
-/-- **Moser's weak Harnack inequality, with lower-order terms** (Gilbarg–Trudinger,
-Theorem 8.18). Let `n ≥ 1` be the dimension and `σ` real. For every exponent `s > 0` with
-`(n - 2) s < n`, that is `s < n/(n - 2)` when `n ≥ 3` and `s` arbitrary when `n ≤ 2`, there is
-`C > 0`, depending only on `λ`, `Λ`, `σ`, `s`, the dimension and the normalization of the additive
-Haar measure `mu`, with the following property. Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let
-`u ∈ H¹(Ω)` be a nonnegative weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is
-`a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Then on every ball with `B(x₀, 2r) ⊆ Ω`,
-`βr ≤ σλ` and `γr² ≤ σλ`,
+/-- *Moser's weak Harnack inequality, with lower-order terms* (Gilbarg–Trudinger, Theorem 8.18). Let
+$`n \ge 1` be the dimension and {lean}`σ` real. For every exponent $`s > 0` with $`(n - 2) s < n`,
+that is $`s < n/(n - 2)` when $`n \ge 3` and {lean}`s` arbitrary when $`n \le 2`, there is $`C > 0`,
+depending only on $`\lambda`, $`\Lambda`, {lean}`σ`, {lean}`s`, the dimension and the normalization
+of the additive Haar measure {lean}`mu`, with the following property. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable
+with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a
+nonnegative weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
+$`\beta r \le \sigma\lambda` and $`\gamma r^2 \le \sigma\lambda`,
 
-`(⨍_{B(x₀, r)} u^s)^{1/s} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`,
+$`\left(\frac{1}{|B(x_0, r)|}\int_{B(x_0, r)} u^s\right)^{1/s} \le C u(x)` for almost every
+$`x \in B(x_0, r)`,
 
-and `u^s` is integrable on `B(x₀, r)`, so the left side is a genuine average even for `s > 2`.
-With `r = 2R` this is Gilbarg–Trudinger's form on `B(x₀, 4R) ⊆ Ω`, with the average over
-`B(x₀, 2R)` bounded by the essential infimum over `B(x₀, 2R)`, hence over `B(x₀, R)`. The
-constant does not depend on `u`, on the ball or on the sign of `c`. -/
+and $`u^s` is integrable on $`B(x_0, r)`, so the left side is a genuine average even for $`s > 2`.
+With $`r = 2R` this is Gilbarg–Trudinger's form on $`B(x_0, 4R) \subseteq \Omega`, with the average
+over $`B(x_0, 2R)` bounded by the essential infimum over $`B(x_0, 2R)`, hence over $`B(x_0, R)`. The
+constant does not depend on $`u`, on the ball or on the sign of $`c`. -/
 theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder [Nonempty ι] (σ : ℝ)
     {s : ℝ} (hs : 0 < s) (hsn : ((Fintype.card ι : ℝ) - 2) * s < Fintype.card ι) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -550,19 +578,21 @@ theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder [Nonempty ι]
     ((mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hρ0 hρr 2) hγ0).trans hγ)
   exact ⟨hint, hae.mono fun x hx => by rwa [add_zero]⟩
 
-/-- **Moser's weak Harnack inequality.** Let `n ≥ 1` be the dimension. For every exponent `s > 0`
-with `(n - 2) s < n`, that is `s < n/(n - 2)` when `n ≥ 3` and `s` arbitrary when `n ≤ 2`, there
-is `C > 0`, depending only on `λ`, `Λ`, `s`, the dimension and the normalization of the additive
-Haar measure `mu`, with the following property. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a nonnegative weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Then on every ball
-with `B(x₀, 2r) ⊆ Ω`,
+/-- *Moser's weak Harnack inequality.* Let $`n \ge 1` be the dimension. For every exponent $`s > 0`
+with $`(n - 2) s < n`, that is $`s < n/(n - 2)` when $`n \ge 3` and {lean}`s` arbitrary when
+$`n \le 2`, there is $`C > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`s`, the dimension
+and the normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`a`
+be measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, and let
+$`u \in H^1(\Omega)` be a nonnegative weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Then on every ball with $`B(x_0, 2r) \subseteq \Omega`,
 
-`(⨍_{B(x₀, r)} u^s)^{1/s} ≤ C u(x)` for almost every `x ∈ B(x₀, r)`,
+$`\left(\frac{1}{|B(x_0, r)|}\int_{B(x_0, r)} u^s\right)^{1/s} \le C u(x)` for almost every
+$`x \in B(x_0, r)`,
 
-and `u^s` is integrable on `B(x₀, r)`, so the left side is a genuine average even for `s > 2`.
-The constant does not depend on `u` or the ball. This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`. -/
+and $`u^s` is integrable on $`B(x_0, r)`, so the left side is a genuine average even for $`s > 2`.
+The constant does not depend on $`u` or the ball. This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_ae_setAverage_rpow_rpow_inv_le_mul_value_lowerOrder`. -/
 theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value [Nonempty ι] {s : ℝ} (hs : 0 < s)
     (hsn : ((Fintype.card ι : ℝ) - 2) * s < Fintype.card ι) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -584,10 +614,11 @@ theorem exists_ae_setAverage_rpow_rpow_inv_le_mul_value [Nonempty ι] {s : ℝ} 
       aestronglyMeasurable_const (fun _ _ => by simp) (fun _ _ => by simp) hu hu0 hball
       (by simp) (by simp)⟩
 
-/-- Moser's Harnack inequality with lower-order terms on the balls with `B(x₀, 16√n r) ⊆ Ω`,
-`βr ≤ σλ` and `γr² ≤ σλ`: for almost every `x, y ∈ B(x₀, r)`, `u(y) ≤ C u(x)`. The factor `16√n`
-comes from the weak Harnack inequality on `B(x₀, 2r)`;
-`TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder` reduces it to `4` by chaining. -/
+/-- Moser's Harnack inequality with lower-order terms on the balls with
+$`B(x_0, 16\sqrt{n} r) \subseteq \Omega`, $`\beta r \le \sigma\lambda` and
+$`\gamma r^2 \le \sigma\lambda`: for almost every $`x, y \in B(x_0, r)`, $`u(y) \le C u(x)`. The
+factor $`16\sqrt{n}` comes from the weak Harnack inequality on $`B(x_0, 2r)`;
+{forward}`TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder` reduces it to $`4` by chaining. -/
 private theorem exists_ae_ae_value_le_mul_value_lowerOrder_of_ball_mul_sqrt_subset [Nonempty ι]
     (σ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -649,18 +680,20 @@ private theorem exists_ae_ae_value_le_mul_value_lowerOrder_of_ball_mul_sqrt_subs
         rw [div_one, Real.rpow_neg (by positivity), Real.rpow_natCast]
         field_simp
 
-/-- **Moser's Harnack inequality, with lower-order terms** (Gilbarg–Trudinger, Theorem 8.20). Let
-`n ≥ 1` be the dimension and `σ` real. There is `C > 0`, depending only on `λ`, `Λ`, `σ`, the
-dimension and the normalization of the additive Haar measure `mu`, with the following property.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be
-measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, with `u ≥ 0`
-almost everywhere. Then on every ball with `B(x₀, 4r) ⊆ Ω`, `βr ≤ σλ` and `γr² ≤ σλ`,
+/-- *Moser's Harnack inequality, with lower-order terms* (Gilbarg–Trudinger, Theorem 8.20). Let
+$`n \ge 1` be the dimension and {lean}`σ` real. There is $`C > 0`, depending only on $`\lambda`,
+$`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar measure {lean}`mu`,
+with the following property. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`, with $`u \ge 0` almost everywhere. Then on every ball with
+$`B(x_0, 4r) \subseteq \Omega`, $`\beta r \le \sigma\lambda` and $`\gamma r^2 \le \sigma\lambda`,
 
-`u(y) ≤ C u(x)` for almost every `x, y ∈ B(x₀, r)`,
+$`u(y) \le C u(x)` for almost every $`x, y \in B(x_0, r)`,
 
-that is, `ess sup_{B(x₀, r)} u ≤ C ess inf_{B(x₀, r)} u`. The constant does not depend on `u`, on
-the ball or on the sign of `c`. -/
+that is, $`\operatorname{ess\,sup}_{B(x_0, r)} u \le C \operatorname{ess\,inf}_{B(x_0, r)} u`. The
+constant does not depend on $`u`, on the ball or on the sign of $`c`. -/
 theorem exists_ae_ae_value_le_mul_value_lowerOrder [Nonempty ι] (σ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -709,17 +742,18 @@ theorem exists_ae_ae_value_le_mul_value_lowerOrder [Nonempty ι] (σ : ℝ) :
     field_simp; ring
   linarith
 
-/-- **Moser's Harnack inequality.** Let `n ≥ 1` be the dimension. There is `C > 0`, depending
-only on `λ`, `Λ`, the dimension and the normalization of the additive Haar measure `mu`, with the
-following property. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, that is `a(u, v) = 0` for every
-`v ∈ H¹₀(Ω)`, with `u ≥ 0` almost everywhere. Then on every ball with `B(x₀, 4r) ⊆ Ω`,
+/-- *Moser's Harnack inequality.* Let $`n \ge 1` be the dimension. There is $`C > 0`, depending only
+on $`\lambda`, $`\Lambda`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, with the following property. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = 0`, that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`,
+with $`u \ge 0` almost everywhere. Then on every ball with $`B(x_0, 4r) \subseteq \Omega`,
 
-`u(y) ≤ C u(x)` for almost every `x, y ∈ B(x₀, r)`,
+$`u(y) \le C u(x)` for almost every $`x, y \in B(x_0, r)`,
 
-that is, `ess sup_{B(x₀, r)} u ≤ C ess inf_{B(x₀, r)} u`. The constant does not depend on `u`
-or the ball. This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder`. -/
+that is, $`\operatorname{ess\,sup}_{B(x_0, r)} u \le C \operatorname{ess\,inf}_{B(x_0, r)} u`. The
+constant does not depend on $`u` or the ball. This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_ae_ae_value_le_mul_value_lowerOrder`. -/
 theorem exists_ae_ae_value_le_mul_value [Nonempty ι] :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u : W1p mu Omega 2}

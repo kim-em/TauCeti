@@ -15,88 +15,99 @@ import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Representative
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The global `C^{2,α}` estimate for quasilinear divergence-form equations
+# The global $`C^{2,\alpha}` estimate for quasilinear divergence-form equations
 
-Let `0 < α < 1` and let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). Consider the quasilinear Dirichlet problem
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). Consider the quasilinear Dirichlet
+problem
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` in $`\Omega`, $`u = \varphi` on
+$`\partial\Omega`,
 
-for `u ∈ H¹(Ω)` and boundary values `φ ∈ C^{2,α}(Ω)` represented by `g ∈ H¹(Ω)`, the boundary
-condition meaning `u - g ∈ H¹₀(Ω)`, whose coefficient matrix depends on the solution. This file
-proves the quantitative form of the global `C^{2,α}` regularity of its weak solutions (in the
-`TauCeti.PDE` namespace,
-`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`).
-Fix a range `[-M, M]`, ellipticity constants `λ, Λ`, constants `K_x, L, K` and a bound `D` on the
-data. Let `A(x, s)`, for `s ∈ [-M, M]` only, be uniformly elliptic with constants `λ, Λ` on
-`closure Ω`, `α`-Hölder in `x ∈ closure Ω` with constant `K_x` and Lipschitz in `s` with constant
-`L`, and let the entries of `A` be `C¹` in `(x, s)` on `Ω × ℝ` with derivatives bounded by `K` and
-`α`-Hölder with constant `K` on `Ω × [-M, M]`. Let `f` and the weak divergence `d` of `G` be bounded
-by `D` and `α`-Hölder with constant `D` on `Ω`, and let `‖φ‖_{C^{2,α}(Ω)} ≤ D`. If
-`‖u - g‖_{H¹(Ω)} ≤ D` and `|u| ≤ M` almost everywhere, then `u` agrees almost everywhere with an
-element `v` of `C^{2,α}(Ω)` such that `v - φ` vanishes on `∂Ω` and `‖v‖_{C^{2,α}(Ω)} ≤ C`, where `C`
-depends only on `Ω`, `α`, `λ`, `Λ`, `M`, `K_x`, `L`, `K` and `D`, and not on `A`, `f`, `G`, `φ`, `g`
-or `u` otherwise. For zero boundary values, `u ∈ H¹₀(Ω)`, the element `v` vanishes on `∂Ω`
-(`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`).
+for $`u \in H^1(\Omega)` and boundary values $`\varphi \in C^{2,\alpha}(\Omega)` represented by
+$`g \in H^1(\Omega)`, the boundary condition meaning $`u - g \in H^1_0(\Omega)`, whose coefficient
+matrix depends on the solution. This file proves the quantitative form of the global $`C^{2,\alpha}`
+regularity of its weak solutions (in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear)}`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`).
+Fix a range $`[-M, M]`, ellipticity constants $`\lambda, \Lambda`, constants $`K_x, L, K` and a
+bound $`D` on the data. Let $`A(x, s)`, for $`s \in [-M, M]` only, be uniformly elliptic with
+constants $`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)`, $`\alpha`-Hölder in
+$`x \in \operatorname{closure}(\Omega)` with constant $`K_x` and Lipschitz in $`s` with constant
+$`L`, and let the entries of $`A` be $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}` with
+derivatives bounded by $`K` and $`\alpha`-Hölder with constant $`K` on $`\Omega \times [-M, M]`. Let
+$`f` and the weak divergence $`d` of $`G` be bounded by $`D` and $`\alpha`-Hölder with constant $`D`
+on $`\Omega`, and let $`\|\varphi\|_{C^{2,\alpha}(\Omega)} \le D`. If
+$`\|u - g\|_{H^1(\Omega)} \le D` and $`|u| \le M` almost everywhere, then $`u` agrees almost
+everywhere with an element $`v` of $`C^{2,\alpha}(\Omega)` such that $`v - \varphi` vanishes on
+$`\partial\Omega` and $`\|v\|_{C^{2,\alpha}(\Omega)} \le C`, where $`C` depends only on $`\Omega`,
+$`\alpha`, $`\lambda`, $`\Lambda`, $`M`, $`K_x`, $`L`, $`K` and $`D`, and not on $`A`, $`f`, $`G`,
+$`\varphi`, $`g` or $`u` otherwise. For zero boundary values, $`u \in H^1_0(\Omega)`, the element
+$`v` vanishes on $`\partial\Omega`
+({forward}`TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`).
 
-The estimate is also stated normalized by the ellipticity constant: if `Λ ≤ ratio · λ`, the
-constants `K_x, L, K` of `A` are replaced by `K_x λ, L λ, K λ` and the bounds and Hölder constants
-of `f` and `d` by `D λ`, then the constant depends on `ratio` in place of `λ, Λ`, and holds for
-every `λ > 0` (in the `TauCeti.PDE` namespace,
-`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`
+The estimate is also stated normalized by the ellipticity constant: if
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, the constants $`K_x, L, K` of $`A` are replaced
+by $`K_x \lambda, L \lambda, K \lambda` and the bounds and Hölder constants of $`f` and $`d` by
+$`D \lambda`, then the constant depends on $`\operatorname{ratio}` in place of $`\lambda, \Lambda`,
+and holds for every $`\lambda > 0` (in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul)}`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`
 and its zero-boundary-value form
-`exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`).
-Dividing `A`, `f` and `G` by `λ` does not change the weak solutions, and reduces these to the
-estimates at the ellipticity constants `1, ratio`.
+{forward (full := TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul)}`exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`).
+Dividing $`A`, $`f` and $`G` by $`\lambda` does not change the weak solutions, and reduces these to
+the estimates at the ellipticity constants $`1, \operatorname{ratio}`.
 
-So only the constants of `A` on the range of the solution enter. This makes the qualitative
-theorem
-`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
-quantitative. As for the global `C^{1,β}` estimate
-`TauCeti.PDE.exists_holderOnWith_gradient_closure_and_norm_le_quasilinear_of_sub_mem_w1p0Submodule`,
-the bound `M` on `u` is an input; in the classical theory it is supplied by a maximum principle.
+So only the constants of $`A` on the range of the solution enter. This makes the qualitative theorem
+{name (scope := "TauCeti.Analysis.PDE.Quasilinear.GlobalSecondDerivatives")}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_quasilinear_eq`
+quantitative. As for the global $`C^{1,\beta}` estimate
+{name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_and_norm_le_quasilinear_of_sub_mem_w1p0Submodule`,
+the bound $`M` on $`u` is an input; in the classical theory it is supplied by a maximum principle.
 
 ## The argument
 
-* **The boundary values.** On the Lipschitz domain `Ω`, `∇g` agrees almost everywhere with a field
-  that is bounded by `‖φ‖_{C^{2,α}(Ω)}` and `α`-Hölder on `closure Ω` with constant a multiple of it
-  (`TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`).
-* **The divergence datum.** If `G` has weak divergence `d`, then `u` is a weak solution with the
-  single datum `f - d` and no divergence term
-  (`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`), and
-  `|f - d| ≤ 2D`.
-* **`C^{1,α}`, with constants.** The global `C^{1,β}` estimate for quasilinear equations with
-  boundary values at `β = α` and with the datum in `L^∞(Ω)`
-  (in the `TauCeti.PDE` namespace,
-  `exists_holderOnWith_gradient_closure_and_norm_le_quasilinear_of_sub_mem_w1p0Submodule`, whose
-  boundary charts a `C^{2,α}` boundary supplies by
-  `Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`) makes `∇u` agree almost everywhere with a
-  field `h` that is `α`-Hölder on `closure Ω` with constant `C₁` and bounded there by `C₁`, with
-  `C₁` fixed before `A`.
-* **A Lipschitz representative.** The difference `u - g ∈ H¹₀(Ω)` has the continuous bounded
-  gradient `h - ∇g`, so it has a continuous representative
-  (`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`), and adding `φ` gives a
-  continuous representative `ū` of `u`, with `|ū| ≤ M` on `Ω` by continuity
-  (`ContinuousOn.le_of_ae_le`). On the Lipschitz domain `Ω` it is `C¹` with `∇ū = h` and Lipschitz
-  with constant a multiple of `C₁ + M`
-  (`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`).
-* **The frozen coefficient.** By the chain rule the derivative of `x ↦ A(x, ū(x))` is
-  `DA(x, ū(x)) ∘ (id, Dū(x))`, so it is bounded by `K max(1, C₁)` and `α`-Hölder on `Ω` with a
-  constant depending only on `K`, `C₁`, the Lipschitz constant of `ū` and `α`
-  (`TauCeti.PDE.holderOnWith_fderiv_comp_and_norm_fderiv_comp_le`).
-* **The linear estimate.** `u` solves the linear problem with the frozen coefficient, and the global
+* *The boundary values.* On the Lipschitz domain $`\Omega`, $`\nabla g` agrees almost everywhere
+  with a field that is bounded by $`\|\varphi\|_{C^{2,\alpha}(\Omega)}` and $`\alpha`-Hölder on
+  $`\operatorname{closure}(\Omega)` with constant a multiple of it
+  ({name}`TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`).
+* *The divergence datum.* If $`G` has weak divergence $`d`, then $`u` is a weak solution with the
+  single datum $`f - d` and no divergence term
+  ({name}`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`), and
+  $`|f - d| \le 2D`.
+* *$`C^{1,\alpha}`, with constants.* The global $`C^{1,\beta}` estimate for quasilinear equations
+  with boundary values at $`\beta = \alpha` and with the datum in $`L^{\infty}(\Omega)` (in the
+  TauCeti.PDE namespace,
+  {name (full := TauCeti.PDE.exists_holderOnWith_gradient_closure_and_norm_le_quasilinear_of_sub_mem_w1p0Submodule)}`exists_holderOnWith_gradient_closure_and_norm_le_quasilinear_of_sub_mem_w1p0Submodule`,
+  whose boundary charts a $`C^{2,\alpha}` boundary supplies by
+  {name}`Set.HasC2HolderBoundary.exists_chart_of_mem_frontier`) makes $`\nabla u` agree almost
+  everywhere with a field $`h` that is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` with
+  constant $`C_1` and bounded there by $`C_1`, with $`C_1` fixed before $`A`.
+* *A Lipschitz representative.* The difference $`u - g \in H^1_0(\Omega)` has the continuous bounded
+  gradient $`h - \nabla g`, so it has a continuous representative
+  ({name}`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`), and adding
+  $`\varphi` gives a continuous representative {forward_lean}`ū` of $`u`, with $`|\bar{u}| \le M` on
+  $`\Omega` by continuity ({name}`ContinuousOn.le_of_ae_le`). On the Lipschitz domain $`\Omega` it
+  is $`C^1` with $`\nabla \bar{u} = h` and Lipschitz with constant a multiple of $`C_1 + M`
+  ({name}`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`).
+* *The frozen coefficient.* By the chain rule the derivative of $`x \mapsto A(x, \bar{u}(x))` is
+  $`DA(x, \bar{u}(x)) \circ (\operatorname{id}, D\bar{u}(x))`, so it is bounded by $`K \max(1, C_1)`
+  and $`\alpha`-Hölder on $`\Omega` with a constant depending only on $`K`, $`C_1`, the Lipschitz
+  constant of {forward_lean}`ū` and $`\alpha`
+  ({name}`TauCeti.PDE.holderOnWith_fderiv_comp_and_norm_fderiv_comp_le`).
+* *The linear estimate.* $`u` solves the linear problem with the frozen coefficient, and the global
   linear Schauder estimate with boundary values, uniform in the coefficients
-  (`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le`), bounds
-  the `C^{2,α}` norm of the solution by its constant times `5D`.
+  ({name}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le`),
+  bounds the $`C^{2,\alpha}` norm of the solution by its constant times $`5D`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 6.6 (the global Schauder estimate) and Chapter 13 (gradient Hölder estimates for
   quasilinear equations, and higher regularity once the gradient is Hölder).
-* O. A. Ladyzhenskaya, N. N. Ural'tseva, *Linear and Quasilinear Elliptic Equations*, Academic
+* O. A. Ladyzhenskaya, N. N. Ural'tseva, _Linear and Quasilinear Elliptic Equations_, Academic
   Press, 1968, Chapter 4, Section 6.
 -/
 
@@ -113,13 +124,13 @@ namespace PDE
 
 variable {n : ℕ} {α : ℝ≥0} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **`C^{1,α}` with boundary values and a divergence datum, with constants.** Under the hypotheses
-of
-`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`
-other than the differentiability of `A`, there is `C₁`, fixed before `A`, `f`, `G`, `φ`, `g` and
-`u`, such that `∇u` agrees almost everywhere on `Ω` with a field that is `α`-Hölder on `Ω` with
-constant `C₁` and bounded there by `C₁`. The divergence datum is absorbed into the bounded datum
-`f - d`. -/
+/-- *$`C^{1,\alpha}` with boundary values and a divergence datum, with constants.* Under the
+hypotheses of
+{forward}`TauCeti.PDE.exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`
+other than the differentiability of $`A`, there is $`C_1`, fixed before $`A`, $`f`, $`G`,
+$`\varphi`, $`g` and $`u`, such that $`\nabla u` agrees almost everywhere on {lean}`Ω` with a field
+that is {lean}`α`-Hölder on {lean}`Ω` with constant $`C_1` and bounded there by $`C_1`. The
+divergence datum is absorbed into the bounded datum $`f - d`. -/
 private theorem exists_holderOnWith_gradient_and_norm_le_of_sub_mem_w1p0Submodule
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -196,12 +207,13 @@ private theorem exists_holderOnWith_gradient_and_norm_le_of_sub_mem_w1p0Submodul
   exact ⟨h, hae, hhK.mono subset_closure, fun y hy =>
     (hhM y (subset_closure hy)).trans (Real.le_coe_toNNReal _)⟩
 
-/-- **A continuous representative with boundary values.** Let `Ω` be bounded, let `g ∈ H¹(Ω)`
-represent `φ ∈ C^{2,α}(Ω)`, and let `u - g ∈ H¹₀(Ω)` with `|u| ≤ M` almost everywhere on `Ω`. If
-`∇u` and `∇g` agree almost everywhere on `Ω` with fields that are continuous and bounded on `Ω`,
-then `u` agrees almost everywhere on `Ω` with a function that is `C¹` on `Ω` and bounded there by
-`M`: the sum of `φ` and a `C¹` representative of `u - g`
-(`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`). -/
+/-- *A continuous representative with boundary values.* Let {lean}`Ω` be bounded, let
+$`g \in H^1(\Omega)` represent $`\varphi \in C^{2,\alpha}(\Omega)`, and let
+$`u - g \in H^1_0(\Omega)` with $`|u| \le M` almost everywhere on {lean}`Ω`. If $`\nabla u` and
+$`\nabla g` agree almost everywhere on {lean}`Ω` with fields that are continuous and bounded on
+{lean}`Ω`, then {lean}`u` agrees almost everywhere on {lean}`Ω` with a function that is $`C^1` on
+{lean}`Ω` and bounded there by {lean}`M`: the sum of {lean}`φ` and a $`C^1` representative of
+$`u - g` ({name}`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`). -/
 private theorem exists_value_ae_eq_and_contDiffOn_and_abs_le
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) {M : ℝ}
     {u g : W1p volume Ω 2} {φ : CkHolderSpaceOn 2 α Ω ℝ}
@@ -227,29 +239,36 @@ private theorem exists_value_ae_eq_and_contDiffOn_and_abs_le
   exact ⟨_, huub, hubC, ContinuousOn.le_of_ae_le Ω.isOpen hubC.continuousOn.abs continuousOn_const
     (by filter_upwards [huub, huM] with y h1 h2; rwa [← h1])⟩
 
-/-- **The global `C^{2,α}` estimate for quasilinear equations with boundary values.** Let
-`0 < α < 1`, let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and fix `λ, Λ`, a range
-bound `M ≥ 0`, constants `K_x, L, K` and a bound `D` on the data. There is a constant `C ≥ 0` such
-that the following holds.
+/-- *The global $`C^{2,\alpha}` estimate for quasilinear equations with boundary values.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary, and fix $`\lambda, \Lambda`, a range bound $`M \ge 0`, constants
+$`K_x, L, K` and a bound {lean}`D` on the data. There is a constant $`C \ge 0` such that the
+following holds.
 
-Let `A(x, s)` be, for `s ∈ [-M, M]`, uniformly elliptic with constants `λ, Λ` on `closure Ω`,
-`α`-Hölder in `x ∈ closure Ω` with constant `K_x` and Lipschitz in `s ∈ [-M, M]` with constant `L`.
-Let the entries of `A` be `C¹` in `(x, s)` on `Ω × ℝ`, with derivatives bounded by `K` and
-`α`-Hölder with constant `K` on `Ω × [-M, M]`. Let `f` be bounded by `D` and `α`-Hölder with
-constant `D` on `Ω`, and let the vector field `G` have a weak divergence `d` on `Ω` bounded by `D`
-and `α`-Hölder with constant `D` there. Let `φ ∈ C^{2,α}(Ω)` with `‖φ‖_{C^{2,α}(Ω)} ≤ D` be
-represented by `g ∈ H¹(Ω)`, and let `u ∈ H¹(Ω)` with `‖u - g‖_{H¹(Ω)} ≤ D` and `|u| ≤ M` almost
-everywhere on `Ω` be a weak solution of
+Let $`A(x, s)` be, for $`s \in [-M, M]`, uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)`, {lean}`α`-Hölder in $`x \in \operatorname{closure}(\Omega)` with
+constant $`K_x` and Lipschitz in $`s \in [-M, M]` with constant {lean}`L`. Let the entries of $`A`
+be $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives bounded by {lean}`K` and
+{lean}`α`-Hölder with constant {lean}`K` on $`\Omega \times [-M, M]`. Let $`f` be bounded by
+{lean}`D` and {lean}`α`-Hölder with constant {lean}`D` on {lean}`Ω`, and let the vector field $`G`
+have a weak divergence $`d` on {lean}`Ω` bounded by {lean}`D` and {lean}`α`-Hölder with constant
+{lean}`D` there. Let $`\varphi \in C^{2,\alpha}(\Omega)` with
+$`\|\varphi\|_{C^{2,\alpha}(\Omega)} \le D` be represented by $`g \in H^1(\Omega)`, and let
+$`u \in H^1(\Omega)` with $`\|u - g\|_{H^1(\Omega)} \le D` and $`|u| \le M` almost everywhere on
+{lean}`Ω` be a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`, $`u = \varphi` on
+$`\partial\Omega`,
 
-that is `u - g ∈ H¹₀(Ω)` and `∫_Ω ⟨A(x, u) ∇u, ∇ψ⟩ = ∫_Ω ⟨G, ∇ψ⟩ + ∫_Ω f ψ` for every test
-function `ψ`. Then `u` agrees almost everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` such that
-`v - φ` vanishes on `∂Ω` and `‖v‖_{C^{2,α}(Ω)} ≤ C`.
+that is $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\psi\rangle = \int_{\Omega} \langle G, \nabla\psi\rangle + \int_{\Omega} f \psi`
+for every test function $`\psi`. Then $`u` agrees almost everywhere on {lean}`Ω` with an element
+$`v` of $`C^{2,\alpha}(\Omega)` such that $`v - \varphi` vanishes on $`\partial\Omega` and
+$`\|v\|_{C^{2,\alpha}(\Omega)} \le C`.
 
-The constant depends only on `Ω`, `α`, `λ`, `Λ`, `M`, `K_x`, `L`, `K` and `D`: only the constants of
-`A` on the range `[-M, M]` of the solution enter, and of the boundary values only their norm in
-`C^{2,α}(Ω)`. -/
+The constant depends only on {lean}`Ω`, {lean}`α`, $`\lambda`, $`\Lambda`, {lean}`M`, $`K_x`,
+{lean}`L`, {lean}`K` and {lean}`D`: only the constants of $`A` on the range $`[-M, M]` of the
+solution enter, and of the boundary values only their norm in $`C^{2,\alpha}(\Omega)`. -/
 theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -334,29 +353,35 @@ theorem exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_
       exact energyFormH1_congr_ae (huub.mono fun x hx => by rw [hx]) .rfl .rfl _ _
   exact ⟨v, hv, huv, hvC.trans (by gcongr)⟩
 
-/-- **The global `C^{2,α}` estimate for quasilinear equations.** Let `0 < α < 1`, let
-`Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and fix `λ, Λ`, a range bound `M ≥ 0`,
-constants `K_x, L, K` and a bound `D` on the data. There is a constant `C ≥ 0` such that the
-following holds.
+/-- *The global $`C^{2,\alpha}` estimate for quasilinear equations.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and fix
+$`\lambda, \Lambda`, a range bound $`M \ge 0`, constants $`K_x, L, K` and a bound {lean}`D` on the
+data. There is a constant $`C \ge 0` such that the following holds.
 
-Let `A(x, s)` be, for `s ∈ [-M, M]`, uniformly elliptic with constants `λ, Λ` on `closure Ω`,
-`α`-Hölder in `x ∈ closure Ω` with constant `K_x` and Lipschitz in `s ∈ [-M, M]` with constant `L`.
-Let the entries of `A` be `C¹` in `(x, s)` on `Ω × ℝ`, with derivatives bounded by `K` and
-`α`-Hölder with constant `K` on `Ω × [-M, M]`. Let `f` be bounded by `D` and `α`-Hölder with
-constant `D` on `Ω`, and let the vector field `G` have a weak divergence `d` on `Ω` bounded by `D`
-and `α`-Hölder with constant `D` there. Let `u ∈ H¹₀(Ω)` with `‖u‖_{H¹(Ω)} ≤ D` and `|u| ≤ M`
-almost everywhere on `Ω` be a weak solution of
+Let $`A(x, s)` be, for $`s \in [-M, M]`, uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)`, {lean}`α`-Hölder in $`x \in \operatorname{closure}(\Omega)` with
+constant $`K_x` and Lipschitz in $`s \in [-M, M]` with constant {lean}`L`. Let the entries of $`A`
+be $`C^1` in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives bounded by {lean}`K` and
+{lean}`α`-Hölder with constant {lean}`K` on $`\Omega \times [-M, M]`. Let $`f` be bounded by
+{lean}`D` and {lean}`α`-Hölder with constant {lean}`D` on {lean}`Ω`, and let the vector field $`G`
+have a weak divergence $`d` on {lean}`Ω` bounded by {lean}`D` and {lean}`α`-Hölder with constant
+{lean}`D` there. Let $`u \in H^1_0(\Omega)` with $`\|u\|_{H^1(\Omega)} \le D` and $`|u| \le M`
+almost everywhere on {lean}`Ω` be a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`, $`u = 0` on
+$`\partial\Omega`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇ψ⟩ = ∫_Ω ⟨G, ∇ψ⟩ + ∫_Ω f ψ` for every test function `ψ`. Then `u`
-agrees almost everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` vanishing on `∂Ω` with
-`‖v‖_{C^{2,α}(Ω)} ≤ C`.
+that is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\psi\rangle = \int_{\Omega} \langle G, \nabla\psi\rangle + \int_{\Omega} f \psi`
+for every test function $`\psi`. Then $`u` agrees almost everywhere on {lean}`Ω` with an element
+$`v` of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` with
+$`\|v\|_{C^{2,\alpha}(\Omega)} \le C`.
 
-The constant depends only on `Ω`, `α`, `λ`, `Λ`, `M`, `K_x`, `L`, `K` and `D`: only the constants of
-`A` on the range `[-M, M]` of the solution enter. This is the case `φ = 0` of the estimate with
-boundary values (in the `TauCeti.PDE` namespace,
-`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`). -/
+The constant depends only on {lean}`Ω`, {lean}`α`, $`\lambda`, $`\Lambda`, {lean}`M`, $`K_x`,
+{lean}`L`, {lean}`K` and {lean}`D`: only the constants of $`A` on the range $`[-M, M]` of the
+solution enter. This is the case $`\varphi = 0` of the estimate with boundary values (in the
+TauCeti.PDE namespace,
+{name}`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`). -/
 theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)
@@ -401,32 +426,38 @@ theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_q
 
 /-! ### The estimates normalized by the ellipticity constant -/
 
-/-- **The global `C^{2,α}` estimate for quasilinear equations with boundary values, normalized by
-the ellipticity constant.** Let `0 < α < 1`, let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}`
-boundary, and fix `ratio`, a range bound `M ≥ 0`, constants `K_x, L, K` and a bound `D`. There is a
-constant `C ≥ 0`, depending only on `Ω`, `α`, `ratio`, `M`, `K_x`, `L`, `K` and `D`, such that the
-following holds for every `λ > 0`.
+/-- *The global $`C^{2,\alpha}` estimate for quasilinear equations with boundary values, normalized
+by the ellipticity constant.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded open set with $`C^{2,\alpha}` boundary, and fix {lean}`ratio`, a range bound $`M \ge 0`,
+constants $`K_x, L, K` and a bound {lean}`D`. There is a constant $`C \ge 0`, depending only on
+{lean}`Ω`, {lean}`α`, {lean}`ratio`, {lean}`M`, $`K_x`, {lean}`L`, {lean}`K` and {lean}`D`, such
+that the following holds for every $`\lambda > 0`.
 
-Let `A(x, s)` be, for `s ∈ [-M, M]`, uniformly elliptic with constants `λ, Λ` on `closure Ω`, where
-`Λ ≤ ratio · λ`, `α`-Hölder in `x ∈ closure Ω` with constant `K_x λ` and Lipschitz in
-`s ∈ [-M, M]` with constant `L λ`. Let the entries of `A` be `C¹` in `(x, s)` on `Ω × ℝ`, with
-derivatives bounded by `K λ` and `α`-Hölder with constant `K λ` on `Ω × [-M, M]`. Let `f` be
-bounded by `D λ` and `α`-Hölder with constant `D λ` on `Ω`, and let the vector field `G` have a weak
-divergence `d` on `Ω` bounded by `D λ` and `α`-Hölder with constant `D λ` there. Let
-`φ ∈ C^{2,α}(Ω)` with `‖φ‖_{C^{2,α}(Ω)} ≤ D` be represented by `g ∈ H¹(Ω)`, and let `u ∈ H¹(Ω)`
-with `‖u - g‖_{H¹(Ω)} ≤ D` and `|u| ≤ M` almost everywhere on `Ω` be a weak solution of
+Let $`A(x, s)` be, for $`s \in [-M, M]`, uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)`, where $`\Lambda \le \operatorname{ratio} \cdot \lambda`,
+{lean}`α`-Hölder in $`x \in \operatorname{closure}(\Omega)` with constant $`K_x \lambda` and
+Lipschitz in $`s \in [-M, M]` with constant $`L \lambda`. Let the entries of $`A` be $`C^1` in
+$`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives bounded by $`K \lambda` and
+{lean}`α`-Hölder with constant $`K \lambda` on $`\Omega \times [-M, M]`. Let $`f` be bounded by
+$`D \lambda` and {lean}`α`-Hölder with constant $`D \lambda` on {lean}`Ω`, and let the vector field
+$`G` have a weak divergence $`d` on {lean}`Ω` bounded by $`D \lambda` and {lean}`α`-Hölder with
+constant $`D \lambda` there. Let $`\varphi \in C^{2,\alpha}(\Omega)` with
+$`\|\varphi\|_{C^{2,\alpha}(\Omega)} \le D` be represented by $`g \in H^1(\Omega)`, and let
+$`u \in H^1(\Omega)` with $`\|u - g\|_{H^1(\Omega)} \le D` and $`|u| \le M` almost everywhere on
+{lean}`Ω` be a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = φ` on `∂Ω`.
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`, $`u = \varphi` on
+$`\partial\Omega`.
 
-Then `u` agrees almost everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` such that `v - φ`
-vanishes on `∂Ω` and `‖v‖_{C^{2,α}(Ω)} ≤ C`.
+Then $`u` agrees almost everywhere on {lean}`Ω` with an element $`v` of $`C^{2,\alpha}(\Omega)` such
+that $`v - \varphi` vanishes on $`\partial\Omega` and $`\|v\|_{C^{2,\alpha}(\Omega)} \le C`.
 
-Dividing `A`, `f` and `G` by `λ` does not change the weak solutions, so the ellipticity constants
-enter only through their ratio, while the constants of `A` and the data are measured relative to
-`λ`. The bounds on `φ` and `u` are not divided, since they concern the solution. Compare the
-estimate for fixed `λ, Λ` (in the `TauCeti.PDE` namespace,
-`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`), whose
-constant depends on `λ` and `Λ` separately. -/
+Dividing $`A`, $`f` and $`G` by $`\lambda` does not change the weak solutions, so the ellipticity
+constants enter only through their ratio, while the constants of $`A` and the data are measured
+relative to $`\lambda`. The bounds on $`\varphi` and $`u` are not divided, since they concern the
+solution. Compare the estimate for fixed $`\lambda, \Lambda` (in the TauCeti.PDE namespace,
+{name}`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear`),
+whose constant depends on $`\lambda` and $`\Lambda` separately. -/
 theorem
 exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -502,20 +533,23 @@ exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasi
     simp only [smul_zero] at hψ
     exact hψ
 
-/-- **The global `C^{2,α}` estimate for quasilinear equations, normalized by the ellipticity
-constant.** Let `0 < α < 1`, let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{2,α}` boundary, and fix
-`ratio`, a range bound `M ≥ 0`, constants `K_x, L, K` and a bound `D`. There is a constant `C ≥ 0`,
-depending only on `Ω`, `α`, `ratio`, `M`, `K_x`, `L`, `K` and `D`, such that the following holds
-for every `λ > 0`.
+/-- *The global $`C^{2,\alpha}` estimate for quasilinear equations, normalized by the ellipticity
+constant.* Let $`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set
+with $`C^{2,\alpha}` boundary, and fix {lean}`ratio`, a range bound $`M \ge 0`, constants
+$`K_x, L, K` and a bound {lean}`D`. There is a constant $`C \ge 0`, depending only on {lean}`Ω`,
+{lean}`α`, {lean}`ratio`, {lean}`M`, $`K_x`, {lean}`L`, {lean}`K` and {lean}`D`, such that the
+following holds for every $`\lambda > 0`.
 
-Let `A`, `f`, `G` and `d` be as in the estimate with boundary values (in the `TauCeti.PDE`
+Let $`A`, $`f`, $`G` and $`d` be as in the estimate with boundary values (in the TauCeti.PDE
 namespace,
-`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`),
-with ellipticity constants `λ, Λ ≤ ratio · λ` and with constants of `A`, `f` and `d` measured
-relative to `λ`. Let `u ∈ H¹₀(Ω)` with `‖u‖_{H¹(Ω)} ≤ D` and `|u| ≤ M` almost everywhere on `Ω` be
-a weak solution of `-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = 0` on `∂Ω`. Then `u` agrees almost
-everywhere on `Ω` with an element `v` of `C^{2,α}(Ω)` vanishing on `∂Ω` with
-`‖v‖_{C^{2,α}(Ω)} ≤ C`. This is the case `φ = 0` of the estimate with boundary values. -/
+{name}`exists_sub_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`),
+with ellipticity constants $`\lambda, \Lambda \le \operatorname{ratio} \cdot \lambda` and with
+constants of $`A`, $`f` and $`d` measured relative to $`\lambda`. Let $`u \in H^1_0(\Omega)` with
+$`\|u\|_{H^1(\Omega)} \le D` and $`|u| \le M` almost everywhere on {lean}`Ω` be a weak solution of
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`, $`u = 0` on
+$`\partial\Omega`. Then $`u` agrees almost everywhere on {lean}`Ω` with an element $`v` of
+$`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` with $`\|v\|_{C^{2,\alpha}(\Omega)} \le C`.
+This is the case $`\varphi = 0` of the estimate with boundary values. -/
 theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_and_norm_le_quasilinear_of_le_mul
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α) (hα : 0 < α)

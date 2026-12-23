@@ -9,59 +9,74 @@ public import TauCeti.Analysis.InnerProductSpace.Harmonic.LogNorm
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.Perron.Basic
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perron's method: barriers and boundary values
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space `E`, and let
-`g` be bounded on `frontier Ω`. Perron's theorem (`TauCeti.harmonicOnNhd_perronSolution`) makes
-the Perron solution `u = TauCeti.perronSolution Ω g` harmonic in `Ω`, but says nothing about its
-boundary values. This file shows that `u` takes the value `g ξ` continuously at every point `ξ`
-where `g` is continuous along `frontier Ω` and a **barrier** exists: a superharmonic function `w`,
-continuous on `closure Ω`, vanishing at `ξ` and positive on the rest of `closure Ω`. A boundary
-point admitting a barrier is called *regular*.
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space $`E`, and
+let $`g` be bounded on $`\operatorname{frontier}(\Omega)`. Perron's theorem
+({name}`TauCeti.harmonicOnNhd_perronSolution`) makes the Perron solution $`u`, given by
+{name}`TauCeti.perronSolution` applied to $`\Omega` and $`g`, harmonic in $`\Omega`, but says
+nothing about its boundary values. This file shows that $`u` takes the value $`g \xi` continuously
+at every point $`\xi` where $`g` is continuous along $`\operatorname{frontier}(\Omega)` and a
+*barrier* exists: a superharmonic function $`w`, continuous on $`\operatorname{closure}(\Omega)`,
+vanishing at $`\xi` and positive on the rest of $`\operatorname{closure}(\Omega)`. A boundary point
+admitting a barrier is called _regular_.
 
-If every boundary point is regular, the Perron solution of continuous boundary data is
-therefore continuous on `closure Ω` and equal to `g` on `frontier Ω`, and so solves the Dirichlet
-problem `Δu = 0` in `Ω`, `u = g` on `frontier Ω`.
+If every boundary point is regular, the Perron solution of continuous boundary data is therefore
+continuous on $`\operatorname{closure}(\Omega)` and equal to $`g` on
+$`\operatorname{frontier}(\Omega)`, and so solves the Dirichlet problem $`\Delta u = 0` in
+$`\Omega`, $`u = g` on $`\operatorname{frontier}(\Omega)`.
 
 ## Exterior sphere condition
 
-If a closed ball `closedBall y R` meets `closure Ω` only at `ξ`, the function
-`G(ξ - y) - G(x - y)`, built from the Newtonian kernel `G = TauCeti.newtonianKernel n` with pole
-at `y`, is a barrier at `ξ` in `ℝⁿ` for `n ≠ 2`. In a two-dimensional space the logarithmic
-function `log ‖x - y‖ - log ‖ξ - y‖` plays the same role. In every dimension `n`, the Dirichlet
-problem in `ℝⁿ` is therefore solvable on every bounded open set satisfying this exterior sphere
-condition at each boundary point.
+If a closed ball $`\operatorname{closedBall}(y, R)` meets $`\operatorname{closure}(\Omega)` only at
+$`\xi`, the function $`G(\xi - y) - G(x - y)`, built from the Newtonian kernel $`G` given by
+{name}`TauCeti.newtonianKernel` $`n` with pole at $`y`, is a barrier at $`\xi` in $`\mathbb{R}^n`
+for $`n \ne 2`. In a two-dimensional space the logarithmic function
+$`\log \|x - y\| - \log \|\xi - y\|` plays the same role. In every dimension $`n`, the Dirichlet
+problem in $`\mathbb{R}^n` is therefore solvable on every bounded open set satisfying this exterior
+sphere condition at each boundary point.
 
-A ball `ball c r` satisfies the exterior sphere condition at each `ξ ∈ sphere c r`, with the pole
-`y = Equiv.pointReflection ξ c = 2 ξ - c`, the reflection of the centre through `ξ`: see
-`TauCeti.dist_lt_dist_pointReflection` in `TauCeti.Analysis.Convex.PointReflection`.
+A ball $`\operatorname{ball}(c, r)` satisfies the exterior sphere condition at each
+$`\xi \in \operatorname{sphere}(c, r)`, with the pole $`y = 2 \xi - c` (that is,
+{name}`Equiv.pointReflection` applied to $`\xi` and $`c`), the reflection of the centre through
+$`\xi`: see
+{name (scope := "TauCeti.Analysis.Convex.PointReflection")}`TauCeti.dist_lt_dist_pointReflection` in
+{module -checked}`TauCeti.Analysis.Convex.PointReflection`.
 
 ## Main declarations
 
-* `TauCeti.IsBarrier`: a barrier at a point relative to `Ω`.
-* `TauCeti.IsBarrier.mono`: a barrier relative to `Ω` is a barrier relative to every subset.
-* `TauCeti.isBarrier_ite_of_notMem_closure`: a point outside `closure Ω` admits a barrier.
-* `TauCeti.tendsto_perronSolution_of_isBarrier`: at a point with a barrier where the boundary
-  data is continuous, the Perron solution tends to the boundary value.
-* `TauCeti.perronSolution_eq_of_isBarrier`: there the Perron solution equals the boundary value.
-* `TauCeti.eqOn_frontier_perronSolution`: if every boundary point admits a barrier, the Perron
-  solution of continuous boundary data equals the data on `frontier Ω`.
-* `TauCeti.continuousOn_perronSolution`: if every boundary point admits a barrier, the Perron
-  solution of continuous boundary data is continuous on `closure Ω`.
-* `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`: **the Dirichlet problem**
-  is solvable when every boundary point admits a barrier.
-* `TauCeti.isBarrier_newtonianKernel_sub`: the exterior sphere barrier in `ℝⁿ`, `n ≠ 2`.
-* `TauCeti.isBarrier_log_norm_sub`: the logarithmic exterior sphere barrier in two dimensions.
-* `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere`: the
-  Dirichlet problem is solvable on bounded open subsets of `ℝⁿ` satisfying the exterior sphere
-  condition.
+* {forward}`TauCeti.IsBarrier`: a barrier at a point relative to $`\Omega`.
+* {forward}`TauCeti.IsBarrier.mono`: a barrier relative to $`\Omega` is a barrier relative to every
+  subset.
+* {forward}`TauCeti.isBarrier_ite_of_notMem_closure`: a point outside
+  $`\operatorname{closure}(\Omega)` admits a barrier.
+* {forward}`TauCeti.tendsto_perronSolution_of_isBarrier`: at a point with a barrier where the
+  boundary data is continuous, the Perron solution tends to the boundary value.
+* {forward}`TauCeti.perronSolution_eq_of_isBarrier`: there the Perron solution equals the boundary
+  value.
+* {forward}`TauCeti.eqOn_frontier_perronSolution`: if every boundary point admits a barrier, the
+  Perron solution of continuous boundary data equals the data on $`\operatorname{frontier}(\Omega)`.
+* {forward}`TauCeti.continuousOn_perronSolution`: if every boundary point admits a barrier, the
+  Perron solution of continuous boundary data is continuous on $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`: *the Dirichlet
+  problem* is solvable when every boundary point admits a barrier.
+* {forward}`TauCeti.isBarrier_newtonianKernel_sub`: the exterior sphere barrier in $`\mathbb{R}^n`,
+  $`n \ne 2`.
+* {forward}`TauCeti.isBarrier_log_norm_sub`: the logarithmic exterior sphere barrier in two
+  dimensions.
+* {forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere`: the
+  Dirichlet problem is solvable on bounded open subsets of $`\mathbb{R}^n` satisfying the exterior
+  sphere condition.
 
 ## References
 
-* O. Perron, *Eine neue Behandlung der ersten Randwertaufgabe für Δu = 0*, Math. Z. 18 (1923).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* O. Perron, _Eine neue Behandlung der ersten Randwertaufgabe für Δu = 0_, Math. Z. 18 (1923).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8, Lemma 2.13 and Theorem 2.14, and the exterior sphere barrier following it.
 -/
 
@@ -76,27 +91,29 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- A **barrier** at the point `ξ` relative to `Ω`: a function `w` that is superharmonic on `Ω`
-(`-w` is subharmonic), continuous on `closure Ω`, zero at `ξ` and positive at every other point
-of `closure Ω`. A point of `frontier Ω` admitting a barrier is a *regular* boundary point. -/
+/-- A *barrier* at the point {lean}`ξ` relative to {lean}`Ω`: a function {lean}`w` that is
+superharmonic on {lean}`Ω` ($`-w` is subharmonic), continuous on {lean}`closure Ω`, zero at
+{lean}`ξ` and positive at every other point of {lean}`closure Ω`. A point of {lean}`frontier Ω`
+admitting a barrier is a _regular_ boundary point. -/
 structure IsBarrier (Ω : Set E) (ξ : E) (w : E → ℝ) : Prop where
-  /-- A barrier is superharmonic on `Ω`. -/
+  /-- A barrier is superharmonic on {lean}`Ω`. -/
   subharmonicOn_neg : SubharmonicOn (-w) Ω
-  /-- A barrier is continuous on `closure Ω`. -/
+  /-- A barrier is continuous on {lean}`closure Ω`. -/
   continuousOn : ContinuousOn w (closure Ω)
   /-- A barrier vanishes at its point. -/
   apply_self : w ξ = 0
-  /-- A barrier is positive on `closure Ω` away from its point. -/
+  /-- A barrier is positive on {lean}`closure Ω` away from its point. -/
   pos : ∀ x ∈ closure Ω, x ≠ ξ → 0 < w x
 
-/-- A barrier relative to `Ω` is a barrier relative to every subset of `Ω`. -/
+/-- A barrier relative to {lean}`Ω` is a barrier relative to every subset of {lean}`Ω`. -/
 theorem IsBarrier.mono {Ω' : Set E} (hw : IsBarrier Ω ξ w) (h : Ω' ⊆ Ω) : IsBarrier Ω' ξ w :=
   ⟨hw.subharmonicOn_neg.mono h, hw.continuousOn.mono (closure_mono h), hw.apply_self,
     fun x hx ↦ hw.pos x (closure_mono h hx)⟩
 
 open scoped Classical in
-/-- **A point away from `closure Ω` admits a barrier.** At a point outside `closure Ω`, the
-function equal to `0` there and to `1` elsewhere is a barrier relative to the open set `Ω`. -/
+/-- *A point away from {lean}`closure Ω` admits a barrier.* At a point outside {lean}`closure Ω`,
+the function equal to $`0` there and to $`1` elsewhere is a barrier relative to the open set
+{lean}`Ω`. -/
 theorem isBarrier_ite_of_notMem_closure (hΩ : IsOpen Ω)
     (hξ : ξ ∉ closure Ω) : IsBarrier Ω ξ fun x ↦ if x = ξ then 0 else 1 := by
   have hne : ∀ x ∈ closure Ω, x ≠ ξ := fun x hx h ↦ hξ (h ▸ hx)
@@ -107,8 +124,8 @@ theorem isBarrier_ite_of_notMem_closure (hΩ : IsOpen Ω)
   · simp [hne x hx]
   · simp [hne x hx]
 
-/-- The function `c + k w`, for `k ≥ 0` and a barrier `w`, is superharmonic on the open set
-`Ω`. -/
+/-- The function {lean}`fun x ↦ c + k * w x`, for $`k \ge 0` and a barrier {lean}`w`, is
+superharmonic on the open set {lean}`Ω`. -/
 private lemma IsBarrier.subharmonicOn_neg_const_add_mul (hΩ : IsOpen Ω) (hw : IsBarrier Ω ξ w)
     (c : ℝ) {k : ℝ} (hk : 0 ≤ k) : SubharmonicOn (-fun x ↦ c + k * w x) Ω := by
   have h := (hw.subharmonicOn_neg.const_smul hk).sub_harmonicOnNhd (harmonicOnNhd_const c) hΩ
@@ -122,8 +139,9 @@ section Nontrivial
 
 variable [Nontrivial E]
 
-/-- Near a point `ξ` with a barrier `w`, where the boundary data `g` is continuous along
-`frontier Ω`, the Perron solution is within `ε + k w` of `g ξ` on `closure Ω`, for some `k`. -/
+/-- Near a point {lean}`ξ` with a barrier {lean}`w`, where the boundary data {lean}`g` is continuous
+along {lean}`frontier Ω`, the Perron solution is within $`\varepsilon + k w` of {lean}`g ξ` on
+{lean}`closure Ω`, for some $`k`. -/
 private lemma exists_abs_perronSolution_sub_le (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hg : Bornology.IsBounded (g '' frontier Ω)) (hw : IsBarrier Ω ξ w)
     (hgξ : ContinuousWithinAt g (frontier Ω) ξ) {ε : ℝ} (hε : 0 < ε) :
@@ -183,9 +201,10 @@ private lemma exists_abs_perronSolution_sub_le (hΩ : IsOpen Ω) (hb : Bornology
         (fun y hy ↦ (hv.2.2 y hy).trans (by linarith [(abs_le.1 (hfr y hy)).2])) x hx
   linarith
 
-/-- **Boundary values of the Perron solution.** Let `Ω` be a bounded open set and `g` bounded on
-`frontier Ω`. At a point `ξ` admitting a barrier, where `g` is continuous along `frontier Ω`, the
-Perron solution tends to `g ξ` as its argument tends to `ξ` within `closure Ω`. -/
+/-- *Boundary values of the Perron solution.* Let {lean}`Ω` be a bounded open set and {lean}`g`
+bounded on {lean}`frontier Ω`. At a point {lean}`ξ` admitting a barrier, where {lean}`g` is
+continuous along {lean}`frontier Ω`, the Perron solution tends to {lean}`g ξ` as its argument tends
+to {lean}`ξ` within {lean}`closure Ω`. -/
 theorem tendsto_perronSolution_of_isBarrier (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hg : Bornology.IsBounded (g '' frontier Ω)) (hw : IsBarrier Ω ξ w)
     (hgξ : ContinuousWithinAt g (frontier Ω) ξ) :
@@ -203,8 +222,9 @@ theorem tendsto_perronSolution_of_isBarrier (hΩ : IsOpen Ω) (hb : Bornology.Is
   rw [Real.dist_eq]
   linarith [hk x hx]
 
-/-- At a point `ξ ∈ closure Ω` admitting a barrier, where the boundary data `g` (bounded on
-`frontier Ω`) is continuous along `frontier Ω`, the Perron solution equals `g ξ`. -/
+/-- At a point {lean}`ξ ∈ closure Ω` admitting a barrier, where the boundary data {lean}`g` (bounded
+on {lean}`frontier Ω`) is continuous along {lean}`frontier Ω`, the Perron solution equals
+{lean}`g ξ`. -/
 theorem perronSolution_eq_of_isBarrier (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hg : Bornology.IsBounded (g '' frontier Ω)) (hw : IsBarrier Ω ξ w)
     (hgξ : ContinuousWithinAt g (frontier Ω) ξ) (hξ : ξ ∈ closure Ω) :
@@ -212,8 +232,9 @@ theorem perronSolution_eq_of_isBarrier (hΩ : IsOpen Ω) (hb : Bornology.IsBound
   tendsto_nhds_unique (tendsto_pure_nhds _ ξ)
     ((tendsto_perronSolution_of_isBarrier hΩ hb hg hw hgξ).mono_left (pure_le_nhdsWithin hξ))
 
-/-- If every boundary point of the bounded open set `Ω` admits a barrier, the Perron solution of
-boundary data `g` continuous on `frontier Ω` equals `g` on `frontier Ω`. -/
+/-- If every boundary point of the bounded open set {lean}`Ω` admits a barrier, the Perron solution
+of boundary data {lean}`g` continuous on {lean}`frontier Ω` equals {lean}`g` on {lean}`frontier Ω`.
+-/
 theorem eqOn_frontier_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hreg : ∀ ξ ∈ frontier Ω, ∃ w, IsBarrier Ω ξ w) (hg : ContinuousOn g (frontier Ω)) :
     EqOn (perronSolution Ω g) g (frontier Ω) := fun ξ hξ ↦ by
@@ -223,8 +244,8 @@ theorem eqOn_frontier_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded
     (frontier_subset_closure hξ)
 
 omit [Nontrivial E] in
-/-- If every boundary point of the bounded open set `Ω` admits a barrier, the Perron solution of
-boundary data `g` continuous on `frontier Ω` is continuous on `closure Ω`. -/
+/-- If every boundary point of the bounded open set {lean}`Ω` admits a barrier, the Perron solution
+of boundary data {lean}`g` continuous on {lean}`frontier Ω` is continuous on {lean}`closure Ω`. -/
 theorem continuousOn_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hreg : ∀ ξ ∈ frontier Ω, ∃ w, IsBarrier Ω ξ w) (hg : ContinuousOn g (frontier Ω)) :
     ContinuousOn (perronSolution Ω g) (closure Ω) := by
@@ -243,10 +264,11 @@ theorem continuousOn_perronSolution (hΩ : IsOpen Ω) (hb : Bornology.IsBounded 
 
 end Nontrivial
 
-/-- **Perron's solution of the Dirichlet problem.** Let `Ω` be a bounded open set every boundary
-point of which admits a barrier. For boundary data `g` continuous on `frontier Ω`, there is a
-function harmonic in `Ω`, continuous on `closure Ω` and equal to `g` on `frontier Ω`. In a
-nontrivial space it is the Perron solution `TauCeti.perronSolution Ω g`. -/
+/-- *Perron's solution of the Dirichlet problem.* Let {lean}`Ω` be a bounded open set every boundary
+point of which admits a barrier. For boundary data {lean}`g` continuous on {lean}`frontier Ω`, there
+is a function harmonic in {lean}`Ω`, continuous on {lean}`closure Ω` and equal to {lean}`g` on
+{lean}`frontier Ω`. In a nontrivial space it is the Perron solution
+{lean}`TauCeti.perronSolution Ω g`. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hreg : ∀ ξ ∈ frontier Ω, ∃ w, IsBarrier Ω ξ w)
     (hg : ContinuousOn g (frontier Ω)) :
@@ -265,10 +287,11 @@ theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier (hΩ : IsOpen Ω
 
 /-! ### The exterior sphere condition -/
 
-/-- **The exterior sphere barrier.** In `ℝⁿ` with `n ≠ 2`, suppose a closed ball centred at
-`y ≠ ξ` meets `closure Ω` only at `ξ`, that is, every other point of `closure Ω` is farther from
-`y` than `ξ`. Then `x ↦ G(ξ - y) - G(x - y)`, with `G = TauCeti.newtonianKernel n`, is a barrier
-at `ξ` relative to `Ω`. -/
+/-- *The exterior sphere barrier.* In $`\mathbb{R}^n` with $`n \ne 2`, suppose a closed ball centred
+at $`y \ne \xi` meets {lean}`closure Ω` only at {lean}`ξ`, that is, every other point of
+{lean}`closure Ω` is farther from {lean}`y` than {lean}`ξ`. Then $`x \mapsto G(\xi - y) - G(x - y)`,
+with $`G` given by {name}`TauCeti.newtonianKernel` $`n`, is a barrier at {lean}`ξ` relative to
+{lean}`Ω`. -/
 theorem isBarrier_newtonianKernel_sub {n : ℕ} (hn : n ≠ 2) {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {ξ y : EuclideanSpace ℝ (Fin n)} (hξy : ξ ≠ y)
     (h : ∀ x ∈ closure Ω, x ≠ ξ → dist ξ y < dist x y) :
@@ -287,10 +310,10 @@ theorem isBarrier_newtonianKernel_sub {n : ℕ} (hn : n ≠ 2) {Ω : Set (Euclid
     rw [dist_eq_norm, dist_eq_norm] at this
     exact newtonianKernel_lt_newtonianKernel_of_norm_lt n hn (sub_ne_zero.2 hξy) this
 
-/-- **The planar exterior sphere barrier.** In a two-dimensional space, suppose a closed ball
-centred at `y ≠ ξ` meets `closure Ω` only at `ξ`, that is, every other point of `closure Ω` is
-farther from `y` than `ξ`. Then `x ↦ log ‖x - y‖ - log ‖ξ - y‖` is a barrier at `ξ` relative to
-`Ω`. -/
+/-- *The planar exterior sphere barrier.* In a two-dimensional space, suppose a closed ball centred
+at $`y \ne \xi` meets {lean}`closure Ω` only at {lean}`ξ`, that is, every other point of
+{lean}`closure Ω` is farther from {lean}`y` than {lean}`ξ`. Then
+$`x \mapsto \log \|x - y\| - \log \|\xi - y\|` is a barrier at {lean}`ξ` relative to {lean}`Ω`. -/
 theorem isBarrier_log_norm_sub (hE : Module.finrank ℝ E = 2) {y : E} (hξy : ξ ≠ y)
     (h : ∀ x ∈ closure Ω, x ≠ ξ → dist ξ y < dist x y) :
     IsBarrier Ω ξ fun x ↦ Real.log ‖x - y‖ - Real.log ‖ξ - y‖ := by
@@ -308,10 +331,11 @@ theorem isBarrier_log_norm_sub (hE : Module.finrank ℝ E = 2) {y : E} (hξy : �
     rw [dist_eq_norm, dist_eq_norm] at this
     exact Real.log_lt_log (norm_pos_iff.2 (sub_ne_zero.2 hξy)) this
 
-/-- **The Dirichlet problem under the exterior sphere condition.** Let `Ω` be a bounded open
-subset of `ℝⁿ` such that at every boundary point `ξ` some closed ball centred at a point `y ≠ ξ`
-meets `closure Ω` only at `ξ`. For boundary data `g` continuous on `frontier Ω`, there is a
-function harmonic in `Ω`, continuous on `closure Ω` and equal to `g` on `frontier Ω`. -/
+/-- *The Dirichlet problem under the exterior sphere condition.* Let {lean}`Ω` be a bounded open
+subset of $`\mathbb{R}^n` such that at every boundary point $`\xi` some closed ball centred at a
+point $`y \ne \xi` meets {lean}`closure Ω` only at $`\xi`. For boundary data {lean}`g` continuous on
+{lean}`frontier Ω`, there is a function harmonic in {lean}`Ω`, continuous on {lean}`closure Ω` and
+equal to {lean}`g` on {lean}`frontier Ω`. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere {n : ℕ}
     {Ω : Set (EuclideanSpace ℝ (Fin n))} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hext : ∀ ξ ∈ frontier Ω, ∃ y ≠ ξ, ∀ x ∈ closure Ω, x ≠ ξ → dist ξ y < dist x y)

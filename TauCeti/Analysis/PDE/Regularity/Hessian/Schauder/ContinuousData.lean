@@ -16,54 +16,62 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous data do not give `C²` solutions of Poisson's equation
+# Continuous data do not give $`C^2` solutions of Poisson's equation
 
-The interior Schauder estimate bounds the `α`-Hölder seminorm of `D²u` by the `α`-Hölder seminorm of
-`Δu`, for `0 < α < 1`. This file shows that the exponent `α > 0` cannot be dropped: there is a
-function `f`, continuous near the origin, such that Poisson's equation `Δv = f` has no `C²` solution
-on any neighbourhood of the origin (Gilbarg–Trudinger, Problem 4.9).
+The interior Schauder estimate bounds the $`\alpha`-Hölder seminorm of $`D^2u` by the
+$`\alpha`-Hölder seminorm of $`\Delta u`, for $`0 < \alpha < 1`. This file shows that the exponent
+$`\alpha > 0` cannot be dropped: there is a function $`f`, continuous near the origin, such that
+Poisson's equation $`\Delta v = f` has no $`C^2` solution on any neighbourhood of the origin
+(Gilbarg–Trudinger, Problem 4.9).
 
-Let `E` be a finite-dimensional real inner product space and let `e₀, e₁` be orthonormal, so that
-`dim E ≥ 2`. The function
+Let $`E` be a finite-dimensional real inner product space and let $`e_0, e_1` be orthonormal, so
+that $`\dim E \ge 2`. The function
 
-`u(x) = (⟪e₀, x⟫² - ⟪e₁, x⟫²) √(-log ‖x‖)` (`TauCeti.PDE.quadraticSqrtNegLog`)
+$`u(x) = (\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2) \sqrt{-\log \|x\|}`
+({forward}`TauCeti.PDE.quadraticSqrtNegLog`)
 
 is smooth on the punctured unit ball, continuous everywhere and vanishes at the origin. With
-`L = -log ‖x‖` and `n = dim E`, its Laplacian on the punctured unit ball is
+$`L = -\log \|x\|` and $`n = \dim E`, its Laplacian on the punctured unit ball is
 
-`Δu(x) = -((⟪e₀, x⟫² - ⟪e₁, x⟫²) / ‖x‖²) ((n + 2) / (2 √L) + 1 / (4 L √L))`
+$`\Delta u(x) = -\left(\frac{\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2}{\|x\|^2}\right) \left(\frac{n + 2}{2 \sqrt{L}} + \frac{1}{4 L \sqrt{L}}\right)`
 
-(`TauCeti.PDE.laplacian_quadraticSqrtNegLog`). The first factor is bounded by `1` and the second
-tends to `0` as `x → 0`, so this formula, which takes the value `0` at the origin, defines a
-function `f = TauCeti.PDE.laplacianQuadraticSqrtNegLog` continuous on the unit ball
-(`TauCeti.PDE.continuousOn_laplacianQuadraticSqrtNegLog`). Its modulus of continuity at the origin
-is only logarithmic: on the line through `e₁`, `f(t e₁)` is of exact order `(-log |t|)^(-1/2)`.
+({forward}`TauCeti.PDE.laplacian_quadraticSqrtNegLog`). The first factor is bounded by $`1` and the
+second tends to $`0` as $`x \to 0`, so this formula, which takes the value $`0` at the origin,
+defines a function $`f` = {forward}`TauCeti.PDE.laplacianQuadraticSqrtNegLog` continuous on the unit
+ball ({forward}`TauCeti.PDE.continuousOn_laplacianQuadraticSqrtNegLog`). Its modulus of continuity
+at the origin is only logarithmic: on the line through $`e_1`, $`f(t e_1)` is of exact order
+$`(-\log |t|)^{-1/2}`.
 
-Yet `u` is not `C²` at the origin (`TauCeti.PDE.not_contDiffAt_quadraticSqrtNegLog`): along the line
-through `e₁`, `u(t e₁) = -t² √(-log |t|)`, which is not `O(t²)`. Moreover `Δu = f` holds in the
-sense of distributions across the origin
-(`TauCeti.PDE.integral_laplacian_smul_quadraticSqrtNegLog`), so any `C²` solution `v` of `Δv = f`
-near the origin would differ from `u` by a weakly harmonic function, which is smooth by Weyl's
-lemma, and `u` would be `C²` at the origin. Hence no such `v` exists
-(`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`).
+Yet $`u` is not $`C^2` at the origin ({forward}`TauCeti.PDE.not_contDiffAt_quadraticSqrtNegLog`):
+along the line through $`e_1`, $`u(t e_1) = -t^2 \sqrt{-\log |t|}`, which is not $`O(t^2)`. Moreover
+$`\Delta u = f` holds in the sense of distributions across the origin
+({forward}`TauCeti.PDE.integral_laplacian_smul_quadraticSqrtNegLog`), so any $`C^2` solution $`v` of
+$`\Delta v = f` near the origin would differ from $`u` by a weakly harmonic function, which is
+smooth by Weyl's lemma, and $`u` would be $`C^2` at the origin. Hence no such $`v` exists
+({forward}`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`).
 
 ## The distributional Laplacian across the origin
 
-The approximants `uₜ(x) = (⟪e₀, x⟫² - ⟪e₁, x⟫²) F(‖x‖² + t)`, `t > 0`, with
-`F(s) = √(-log s / 2)`, are smooth where `‖x‖² + t < 1`, and `u₀ = u`. Writing `h` for the harmonic
-quadratic factor, `Δh = 0` and `⟪∇h, x⟫ = 2h` give
+The approximants $`u_t(x) = (\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2) F(\|x\|^2 + t)`,
+$`t > 0`, with $`F(s) = \sqrt{-\log s / 2}`, are smooth where $`\|x\|^2 + t < 1`, and $`u_0 = u`.
+Writing $`h` for the harmonic quadratic factor, $`\Delta h = 0` and
+$`\langle \nabla h, x\rangle = 2h` give
 
-`Δuₜ(x) = h(x) (4 ‖x‖² F''(s) + (2n + 8) F'(s))`, `s = ‖x‖² + t`,
+$`\Delta u_t(x) = h(x) (4 \|x\|^2 F''(s) + (2n + 8) F'(s))`, $`s = \|x\|^2 + t`,
 
-and since `|h(x)| ≤ ‖x‖² ≤ s`, this is bounded uniformly in `t` on every smaller ball. Green's
-identity for `uₜ` and dominated convergence as `t → 0` give `∫ Δφ u = ∫ φ f` for every test
-function `φ` on an open subset of the unit ball, whose support lies in a smaller ball.
+and since $`|h(x)| \le \|x\|^2 \le s`, this is bounded uniformly in $`t` on every smaller ball.
+Green's identity for $`u_t` and dominated convergence as $`t \to 0` give
+$`\int \Delta\varphi \, u = \int \varphi f` for every test function $`\varphi` on an open subset of
+the unit ball, whose support lies in a smaller ball.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Problem 4.9.
 -/
 
@@ -78,18 +86,18 @@ open scoped Laplacian Distributions
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-! ### The radial profile `F(s) = √(-log s / 2)` -/
+/-! ### The radial profile $`F(s) = \sqrt{-\log s / 2}` -/
 
-/-- The function `-log s / 2`, so that `-log ‖x‖ = M (‖x‖²)`. -/
+/-- The function $`-\log s / 2`, so that $`-\log \|x\| = M(\|x\|^2)`. -/
 private def M (s : ℝ) : ℝ := -Real.log s / 2
 
-/-- The radial profile `F(s) = √(-log s / 2)`. -/
+/-- The radial profile $`F(s) = \sqrt{-\log s / 2}`. -/
 private def F (s : ℝ) : ℝ := √(M s)
 
-/-- The derivative of `F` on `(0, 1)`. -/
+/-- The derivative of {name}`F` on $`(0, 1)`. -/
 private def F' (s : ℝ) : ℝ := -1 / (4 * s * √(M s))
 
-/-- The second derivative of `F` on `(0, 1)`. -/
+/-- The second derivative of {name}`F` on $`(0, 1)`. -/
 private def F'' (s : ℝ) : ℝ := 1 / (4 * s ^ 2 * √(M s)) - 1 / (16 * s ^ 2 * M s * √(M s))
 
 private theorem M_pos {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) : 0 < M s := by
@@ -151,12 +159,12 @@ private theorem continuousAt_F'' {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) : Continu
 
 private theorem F_nonneg (s : ℝ) : 0 ≤ F s := Real.sqrt_nonneg _
 
-/-- `F` is antitone on the positive reals. -/
+/-- {name}`F` is antitone on the positive reals. -/
 private theorem F_le_F {s s' : ℝ} (hs : 0 < s) (hss' : s ≤ s') : F s' ≤ F s := by
   simp only [F, M]
   gcongr
 
-/-- `F(r²) = √(-log r)`. -/
+/-- $`F(r^2) = \sqrt{-\log r}`. -/
 private theorem F_sq (r : ℝ) : F (r ^ 2) = √(-Real.log r) := by
   simp only [F, M, Real.log_pow]
   congr 1
@@ -164,7 +172,7 @@ private theorem F_sq (r : ℝ) : F (r ^ 2) = √(-Real.log r) := by
 
 /-! ### The harmonic quadratic factor -/
 
-/-- The harmonic quadratic polynomial `⟪e₀, x⟫² - ⟪e₁, x⟫²`. -/
+/-- The harmonic quadratic polynomial $`\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2`. -/
 private def quad (e : Fin 2 → E) (x : E) : ℝ := ⟪e 0, x⟫_ℝ ^ 2 - ⟪e 1, x⟫_ℝ ^ 2
 
 private theorem contDiff_quad {n : WithTop ℕ∞} (e : Fin 2 → E) : ContDiff ℝ n (quad e) :=
@@ -179,7 +187,7 @@ private theorem hasFDerivAt_quad (e : Fin 2 → E) (x : E) : HasFDerivAt (quad e
     simp [quad]
   · simp
 
-/-- Euler's identity for the homogeneous quadratic `quad e`. -/
+/-- Euler's identity for the homogeneous quadratic {lean}`quad e`. -/
 private theorem fderiv_quad_self (e : Fin 2 → E) (x : E) :
     fderiv ℝ (quad e) x x = 2 * quad e x := by
   rw [(hasFDerivAt_quad e x).fderiv]
@@ -199,9 +207,9 @@ private theorem quad_zero (e : Fin 2 → E) : quad e 0 = 0 := by
 
 /-! ### The function and its Laplacian -/
 
-/-- The function `u(x) = (⟪e₀, x⟫² - ⟪e₁, x⟫²) √(-log ‖x‖)` of Gilbarg–Trudinger, Problem 4.9.
-For orthonormal `e₀, e₁` it is smooth on the punctured unit ball with a Laplacian that extends
-continuously to the origin, but it is not `C²` at the origin. -/
+/-- The function $`u(x) = (\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2) \sqrt{-\log \|x\|}` of
+Gilbarg–Trudinger, Problem 4.9. For orthonormal $`e_0, e_1` it is smooth on the punctured unit ball
+with a Laplacian that extends continuously to the origin, but it is not $`C^2` at the origin. -/
 def quadraticSqrtNegLog (e : Fin 2 → E) (x : E) : ℝ :=
   (⟪e 0, x⟫_ℝ ^ 2 - ⟪e 1, x⟫_ℝ ^ 2) * √(-Real.log ‖x‖)
 
@@ -213,9 +221,10 @@ theorem quadraticSqrtNegLog_apply (e : Fin 2 → E) (x : E) :
 theorem quadraticSqrtNegLog_zero (e : Fin 2 → E) : quadraticSqrtNegLog e 0 = 0 := by
   simp [quadraticSqrtNegLog]
 
-/-- The Laplacian of `TauCeti.PDE.quadraticSqrtNegLog e` on the punctured unit ball,
-`-((⟪e₀, x⟫² - ⟪e₁, x⟫²) / ‖x‖²) ((n + 2) / (2 √L) + 1 / (4 L √L))` with `L = -log ‖x‖` and
-`n = dim E`. The formula takes the value `0` at the origin, where it is continuous. -/
+/-- The Laplacian of {lean}`TauCeti.PDE.quadraticSqrtNegLog e` on the punctured unit ball,
+$`-\left(\frac{\langle e_0, x\rangle^2 - \langle e_1, x\rangle^2}{\|x\|^2}\right) \left(\frac{n + 2}{2 \sqrt{L}} + \frac{1}{4 L \sqrt{L}}\right)`
+with $`L = -\log \|x\|` and $`n = \dim E`. The formula takes the value $`0` at the origin, where it
+is continuous. -/
 def laplacianQuadraticSqrtNegLog (e : Fin 2 → E) (x : E) : ℝ :=
   -((⟪e 0, x⟫_ℝ ^ 2 - ⟪e 1, x⟫_ℝ ^ 2) / ‖x‖ ^ 2) *
     ((Module.finrank ℝ E + 2) / (2 * √(-Real.log ‖x‖)) +
@@ -232,14 +241,15 @@ theorem laplacianQuadraticSqrtNegLog_zero (e : Fin 2 → E) :
     laplacianQuadraticSqrtNegLog e 0 = 0 := by
   simp [laplacianQuadraticSqrtNegLog]
 
-/-- The approximants `uₜ(x) = h(x) F(‖x‖² + t)`; `u₀` is `TauCeti.PDE.quadraticSqrtNegLog e`. -/
+/-- The approximants $`u_t(x) = h(x) F(\|x\|^2 + t)`; $`u_0` is
+{lean}`TauCeti.PDE.quadraticSqrtNegLog e`. -/
 private def approx (e : Fin 2 → E) (t : ℝ) (x : E) : ℝ := quad e x * F (‖x‖ ^ 2 + t)
 
 private theorem approx_zero (e : Fin 2 → E) : approx e 0 = quadraticSqrtNegLog e := by
   funext x
   simp [approx, quadraticSqrtNegLog, quad, F_sq]
 
-/-- The explicit Laplacian of the approximant `uₜ`. -/
+/-- The explicit Laplacian of the approximant $`u_t`. -/
 private def approxLaplacian (e : Fin 2 → E) (t : ℝ) (x : E) : ℝ :=
   quad e x * (4 * ‖x‖ ^ 2 * F'' (‖x‖ ^ 2 + t) +
     (2 * Module.finrank ℝ E + 8) * F' (‖x‖ ^ 2 + t))
@@ -252,12 +262,14 @@ private theorem contDiffAt_approx {n : WithTop ℕ∞} (e : Fin 2 → E) {t : �
   exact (contDiff_quad e).contDiffAt.mul hG
 
 omit [InnerProductSpace ℝ E] in
-/-- On the punctured unit ball, `-log ‖x‖` is positive. -/
+/-- On the punctured unit ball, $`-\log \|x\|` is positive. -/
 private theorem neg_log_norm_pos {x : E} (hx0 : x ≠ 0) (hx1 : ‖x‖ < 1) : 0 < -Real.log ‖x‖ :=
   neg_pos.2 (Real.log_neg (norm_pos_iff.2 hx0) hx1)
 
 omit [InnerProductSpace ℝ E] in
-/-- On the punctured unit ball, the argument `‖x‖² + 0` of `F` for `u₀` lies in `(0, 1)`. -/
+/-- On the punctured unit ball, the argument $`\|x\|^2 + 0` of {name}`F` for $`u_0` lies in
+$`(0, 1)`.
+-/
 private theorem norm_sq_add_zero_mem_Ioo {x : E} (hx0 : x ≠ 0) (hx1 : ‖x‖ < 1) :
     0 < ‖x‖ ^ 2 + 0 ∧ ‖x‖ ^ 2 + 0 < 1 := by
   have := norm_pos_iff.2 hx0
@@ -274,7 +286,7 @@ private theorem approxLaplacian_zero_eq {e : Fin 2 → E} {x : E} (hx0 : x ≠ 0
   field_simp
   ring
 
-/-- `u` is smooth on the punctured unit ball. -/
+/-- $`u` is smooth on the punctured unit ball. -/
 theorem contDiffAt_quadraticSqrtNegLog {n : WithTop ℕ∞} (e : Fin 2 → E) {x : E} (hx0 : x ≠ 0)
     (hx1 : ‖x‖ < 1) : ContDiffAt ℝ n (quadraticSqrtNegLog e) x := by
   obtain ⟨hs0, hs1⟩ := norm_sq_add_zero_mem_Ioo hx0 hx1
@@ -289,7 +301,7 @@ private theorem sqrt_neg_log_le {r : ℝ} (hr : 0 < r) : √(-Real.log r) ≤ 1 
   rw [Real.sqrt_le_left (by positivity)]
   nlinarith [inv_pos.2 hr]
 
-/-- `u` is small at the origin: `|u(x)| ≤ ‖x‖ + ‖x‖²`. -/
+/-- $`u` is small at the origin: $`|u(x)| \le \|x\| + \|x\|^2`. -/
 theorem abs_quadraticSqrtNegLog_le {e : Fin 2 → E} (he : Orthonormal ℝ e) (x : E) :
     |quadraticSqrtNegLog e x| ≤ ‖x‖ + ‖x‖ ^ 2 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -300,7 +312,7 @@ theorem abs_quadraticSqrtNegLog_le {e : Fin 2 → E} (he : Orthonormal ℝ e) (x
         mul_le_mul (abs_quad_le he x) (sqrt_neg_log_le hr) (Real.sqrt_nonneg _) (by positivity)
     _ = ‖x‖ + ‖x‖ ^ 2 := by field_simp; ring
 
-/-- `u` is continuous, also at the origin, where `|u(x)| ≤ ‖x‖ + ‖x‖²`. -/
+/-- $`u` is continuous, also at the origin, where $`|u(x)| \le \|x\| + \|x\|^2`. -/
 theorem continuous_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e) :
     Continuous (quadraticSqrtNegLog e) := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
@@ -313,7 +325,8 @@ theorem continuous_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e
       (Real.continuousAt_log (norm_ne_zero_iff.2 hx)).comp continuous_norm.continuousAt
     exact ((contDiff_quad (n := 0) e).continuous.continuousAt).mul hlog.neg.sqrt
 
-/-- At the origin, `|f(x)| ≤ (n + 2) / (2 √L) + 1 / (4 L √L)` with `L = -log ‖x‖ → ∞`. -/
+/-- At the origin, $`|f(x)| \le (n + 2) / (2 \sqrt{L}) + 1 / (4 L \sqrt{L})` with
+$`L = -\log \|x\| \to \infty`. -/
 private theorem tendsto_laplacianQuadraticSqrtNegLog_zero {e : Fin 2 → E}
     (he : Orthonormal ℝ e) : Tendsto (laplacianQuadraticSqrtNegLog e) (𝓝[≠] 0) (𝓝 0) := by
   set n : ℝ := (Module.finrank ℝ E : ℝ)
@@ -349,8 +362,8 @@ private theorem tendsto_laplacianQuadraticSqrtNegLog_zero {e : Fin 2 → E}
   rw [abs_of_nonneg hg0]
   exact mul_le_of_le_one_left (by positivity) hq
 
-/-- The Laplacian `TauCeti.PDE.laplacianQuadraticSqrtNegLog e` is continuous on the unit ball,
-also at the origin, where it is `O((-log ‖x‖)^(-1/2))`. -/
+/-- The Laplacian {lean}`TauCeti.PDE.laplacianQuadraticSqrtNegLog e` is continuous on the unit ball,
+also at the origin, where it is $`O((-\log \|x\|)^{-1/2})`. -/
 theorem continuousOn_laplacianQuadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e) :
     ContinuousOn (laplacianQuadraticSqrtNegLog e) (ball 0 1) := by
   intro x hx
@@ -372,10 +385,11 @@ theorem continuousOn_laplacianQuadraticSqrtNegLog {e : Fin 2 → E} (he : Orthon
       (continuousAt_const.div ((continuousAt_const.mul hlog).mul hlog.sqrt)
         (mul_pos (mul_pos four_pos hL) hsq).ne')
 
-/-! ### `u` is not `C²` at the origin -/
+/-! ### $`u` is not $`C^2` at the origin -/
 
-/-- **`u` is not `C²` at the origin**: on the line through `e₁`, `u(t e₁) = -t² √(-log |t|)`,
-whereas a `C²` function vanishing at `0` together with its derivative is `O(t²)`. -/
+/-- *$`u` is not $`C^2` at the origin*: on the line through $`e_1`,
+$`u(t e_1) = -t^2 \sqrt{-\log |t|}`, whereas a $`C^2` function vanishing at $`0` together with its
+derivative is $`O(t^2)`. -/
 theorem not_contDiffAt_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e) :
     ¬ ContDiffAt ℝ 2 (quadraticSqrtNegLog e) 0 := by
   intro hu
@@ -418,7 +432,7 @@ theorem not_contDiffAt_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal �
 
 /-! ### The distributional Laplacian across the origin -/
 
-/-- On the unit ball, the approximants are dominated by `|u|`. -/
+/-- On the unit ball, the approximants are dominated by $`|u|`. -/
 private theorem abs_approx_le (e : Fin 2 → E) {t : ℝ} (ht : 0 ≤ t) (x : E) :
     |approx e t x| ≤ |quadraticSqrtNegLog e x| := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -431,7 +445,7 @@ private theorem abs_approx_le (e : Fin 2 → E) {t : ℝ} (ht : 0 ≤ t) (x : E)
   rw [abs_of_nonneg (F_nonneg _), abs_of_nonneg (F_nonneg _)]
   exact F_le_F (by simpa using hs) (by linarith)
 
-/-- A uniform bound for the Laplacians of the approximants on a ball `‖x‖² + t ≤ s₀ < 1`. -/
+/-- A uniform bound for the Laplacians of the approximants on a ball $`\|x\|^2 + t \le s_0 < 1`. -/
 private theorem abs_approxLaplacian_le (e : Fin 2 → E) (he : Orthonormal ℝ e) {s₀ t : ℝ}
     (hs₀ : s₀ < 1) (ht : 0 ≤ t) {x : E} (hs0 : 0 < ‖x‖ ^ 2 + t) (hs : ‖x‖ ^ 2 + t ≤ s₀) :
     |approxLaplacian e t x| ≤ ((Module.finrank ℝ E + 4) / 2 + 1) / √(M s₀) +
@@ -497,8 +511,9 @@ private theorem laplacian_quad {e : Fin 2 → E} (he : Orthonormal ℝ e) (x : E
   unfold quad
   simp [he.1 0, he.1 1]
 
-/-- **The Laplacian of the approximant** `uₜ(x) = h(x) F(‖x‖² + t)`: since `h` is harmonic and
-homogeneous of degree `2`, `Δuₜ = h (4 ‖x‖² F''(s) + (2n + 8) F'(s))` with `s = ‖x‖² + t`. -/
+/-- *The Laplacian of the approximant* $`u_t(x) = h(x) F(\|x\|^2 + t)`: since $`h` is harmonic and
+homogeneous of degree $`2`, $`\Delta u_t = h (4 \|x\|^2 F''(s) + (2n + 8) F'(s))` with
+$`s = \|x\|^2 + t`. -/
 private theorem laplacian_approx {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : ℝ} {x : E}
     (hs0 : 0 < ‖x‖ ^ 2 + t) (hs1 : ‖x‖ ^ 2 + t < 1) :
     Δ (approx e t) x = approxLaplacian e t x := by
@@ -514,8 +529,8 @@ private theorem laplacian_approx {e : Fin 2 → E} (he : Orthonormal ℝ e) {t :
   simp only [deriv_F hs0 hs1, approxLaplacian]
   ring
 
-/-- **The Laplacian of `u`** on the punctured unit ball is
-`TauCeti.PDE.laplacianQuadraticSqrtNegLog e`. -/
+/-- *The Laplacian of $`u`* on the punctured unit ball is
+{lean}`TauCeti.PDE.laplacianQuadraticSqrtNegLog e`. -/
 theorem laplacian_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e) {x : E} (hx0 : x ≠ 0)
     (hx1 : ‖x‖ < 1) : Δ (quadraticSqrtNegLog e) x = laplacianQuadraticSqrtNegLog e x := by
   obtain ⟨hs0, hs1⟩ := norm_sq_add_zero_mem_Ioo hx0 hx1
@@ -525,7 +540,9 @@ section Distribution
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
 
-/-- Dominated convergence for `∫ Δφ uₜ` as `t → 0⁺`, with the bound `|uₜ| ≤ |u| ≤ ‖x‖ + ‖x‖²`. -/
+/-- Dominated convergence for $`\int \Delta\varphi \, u_t` as $`t \to 0^+`, with the bound
+$`|u_t| \le |u| \le \|x\| + \|x\|^2`.
+-/
 private theorem tendsto_integral_laplacian_smul_approx {e : Fin 2 → E} (he : Orthonormal ℝ e)
     (φ : 𝓓(Ω, ℝ)) : Tendsto (fun t ↦ ∫ x, Δ (φ : E → ℝ) x • approx e t x ∂μ) (𝓝[>] 0)
       (𝓝 (∫ x, Δ (φ : E → ℝ) x • quadraticSqrtNegLog e x ∂μ)) := by
@@ -554,8 +571,9 @@ private theorem tendsto_integral_laplacian_smul_approx {e : Fin 2 → E} (he : O
       exact hcont.tendsto.mono_left nhdsWithin_le_nhds
 
 omit [FiniteDimensional ℝ E] in
-/-- Dominated convergence for `∫ φ Δuₜ` as `t → 0⁺`, with the uniform bound on `Δuₜ` on the
-support of `φ`, where `‖x‖² + t ≤ s₀ < 1` for `0 < t < δ`. -/
+/-- Dominated convergence for $`\int \varphi \, \Delta u_t` as $`t \to 0^+`, with the uniform bound
+on $`\Delta u_t` on the support of {lean}`φ`, where $`\|x\|^2 + t \le s_0 < 1` for
+$`0 < t < \delta`. -/
 private theorem tendsto_integral_smul_approxLaplacian {e : Fin 2 → E} (he : Orthonormal ℝ e)
     {δ s₀ : ℝ} (hδ : 0 < δ) (hs₀ : s₀ < 1)
     (hrange : ∀ t ∈ Ioo 0 δ, ∀ x ∈ (Ω : Set E), 0 < ‖x‖ ^ 2 + t ∧ ‖x‖ ^ 2 + t ≤ s₀)
@@ -595,8 +613,9 @@ private theorem tendsto_integral_smul_approxLaplacian {e : Fin 2 → E} (he : Or
     rw [← approxLaplacian_zero_eq hx0 hx1]
     exact hcont.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- `∫ Δφ u = ∫ φ f` for test functions on an open set `Ω` contained in a ball `B(0, r)` with
-`r < 1`, where the approximants `uₜ` are smooth for all small `t > 0`. -/
+/-- $`\int \Delta\varphi \, u = \int \varphi f` for test functions on an open set {lean}`Ω`
+contained in a ball $`B(0, r)` with $`r < 1`, where the approximants $`u_t` are smooth for all small
+$`t > 0`. -/
 private theorem integral_laplacian_smul_quadraticSqrtNegLog_of_subset_ball {e : Fin 2 → E}
     (he : Orthonormal ℝ e) {r : ℝ} (hr : r < 1) (hΩ : (Ω : Set E) ⊆ ball 0 r) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • quadraticSqrtNegLog e x ∂μ =
@@ -632,9 +651,9 @@ private theorem integral_laplacian_smul_quadraticSqrtNegLog_of_subset_ball {e : 
     (tendsto_integral_smul_approxLaplacian he hδ hs₀ hrange φ)
 
 variable (μ) in
-/-- **`Δu = f` in the sense of distributions**, also across the origin: for every test function
-`φ` on an open subset `Ω` of the unit ball, `∫ Δφ u = ∫ φ f`, where `f` is
-`TauCeti.PDE.laplacianQuadraticSqrtNegLog e`. -/
+/-- *$`\Delta u = f` in the sense of distributions*, also across the origin: for every test function
+{lean}`φ` on an open subset {lean}`Ω` of the unit ball, $`\int \Delta\varphi \, u = \int \varphi f`,
+where $`f` is {lean}`TauCeti.PDE.laplacianQuadraticSqrtNegLog e`. -/
 theorem integral_laplacian_smul_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orthonormal ℝ e)
     (hΩ : (Ω : Set E) ⊆ ball 0 1) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • quadraticSqrtNegLog e x ∂μ =
@@ -649,13 +668,13 @@ theorem integral_laplacian_smul_quadraticSqrtNegLog {e : Fin 2 → E} (he : Orth
 
 end Distribution
 
-/-! ### No `C²` solution -/
+/-! ### No $`C^2` solution -/
 
-/-- **Continuous data do not give `C²` solutions of Poisson's equation** (Gilbarg–Trudinger,
-Problem 4.9). The function `f = TauCeti.PDE.laplacianQuadraticSqrtNegLog e` is continuous on the
-unit ball (`TauCeti.PDE.continuousOn_laplacianQuadraticSqrtNegLog`), but on no neighbourhood `U` of
-the origin is there a function `v`, `C²` on `U`, with `Δv = f` on `U`. Hence the interior Schauder
-estimate has no analogue for the exponent `α = 0`. -/
+/-- *Continuous data do not give $`C^2` solutions of Poisson's equation* (Gilbarg–Trudinger, Problem
+4.9). The function $`f` = {lean}`TauCeti.PDE.laplacianQuadraticSqrtNegLog e` is continuous on the
+unit ball ({name}`TauCeti.PDE.continuousOn_laplacianQuadraticSqrtNegLog`), but on no neighbourhood
+{lean}`U` of the origin is there a function $`v`, $`C^2` on {lean}`U`, with $`\Delta v = f` on
+{lean}`U`. Hence the interior Schauder estimate has no analogue for the exponent $`\alpha = 0`. -/
 theorem not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog {e : Fin 2 → E}
     (he : Orthonormal ℝ e) {U : Set E} (hU : U ∈ 𝓝 (0 : E)) :
     ¬ ∃ v : E → ℝ, ContDiffOn ℝ 2 v U ∧ EqOn (Δ v) (laplacianQuadraticSqrtNegLog e) U := by

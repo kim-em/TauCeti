@@ -19,71 +19,79 @@ import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior regularity for quasilinear divergence-form equations
 
-Let `Ω ⊆ ℝⁿ⁺¹` be open and consider the quasilinear divergence-form equation
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and consider the quasilinear divergence-form
+equation
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div} G` in $`\Omega`,
 
-whose coefficient matrix depends on the solution itself. Suppose that `A(·, s)` is uniformly
-elliptic with constants `λ, Λ` for every `s`, that `A` is `α`-Hölder in `x` uniformly in `s` and
-Lipschitz in `s` uniformly in `x`, with `0 < α`, that `G` is `α`-Hölder, and that
-`f ∈ L^q(Ω)` with `q ≥ 2`. This file proves that the gradient of every weak
-solution `u ∈ H¹(Ω)` is Hölder continuous in the interior of `Ω`, with every exponent
-`0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`; such exponents exist when `q > n + 1`
-(`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`, in
-the `TauCeti.PDE` namespace).
-These are the exponents of the linear theory with `α`-Hölder coefficients, so the dependence of the
-coefficients on `u` costs nothing. Weak solutions exist on every bounded open set
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`).
+whose coefficient matrix depends on the solution itself. Suppose that $`A(\cdot, s)` is uniformly
+elliptic with constants $`\lambda, \Lambda` for every $`s`, that $`A` is $`\alpha`-Hölder in $`x`
+uniformly in $`s` and Lipschitz in $`s` uniformly in $`x`, with $`0 < \alpha`, that $`G` is
+$`\alpha`-Hölder, and that $`f \in L^q(\Omega)` with $`q \ge 2`. This file proves that the gradient
+of every weak solution $`u \in H^1(\Omega)` is Hölder continuous in the interior of $`\Omega`, with
+every exponent $`0 < \beta < 1` with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`; such
+exponents exist when $`q > n + 1`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq)}`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`,
+in the TauCeti.PDE namespace). These are the exponents of the linear theory with $`\alpha`-Hölder
+coefficients, so the dependence of the coefficients on $`u` costs nothing. Weak solutions exist on
+every bounded open set
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Existence")}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`).
 
-One more derivative of the coefficient buys one more derivative of the solution. If `G = 0`, if
-`0 < α < 1`, if `f ∈ L²(Ω)` is `α`-Hölder near every point of `Ω`, and if every entry of `A` is
-`C¹` as a function of `(x, s)` with derivative `α`-Hölder near every point of `Ω × ℝ`, then every
-weak solution agrees almost everywhere with a function that is `C²` on `Ω` and whose second
-derivative is `α`-Hölder on every compact subset of `Ω`
-(`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_energyFormH1_quasilinear_eq`).
-This is interior `C^{2,α}` regularity.
+One more derivative of the coefficient buys one more derivative of the solution. If $`G = 0`, if
+$`0 < \alpha < 1`, if $`f \in L^2(\Omega)` is $`\alpha`-Hölder near every point of $`\Omega`, and if
+every entry of $`A` is $`C^1` as a function of $`(x, s)` with derivative $`\alpha`-Hölder near every
+point of $`\Omega \times \mathbb{R}`, then every weak solution agrees almost everywhere with a
+function that is $`C^2` on $`\Omega` and whose second derivative is $`\alpha`-Hölder on every
+compact subset of $`\Omega`
+({forward (full := TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_energyFormH1_quasilinear_eq)}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_energyFormH1_quasilinear_eq`).
+This is interior $`C^{2,\alpha}` regularity.
 
-Only the values of `A(x, s)` for `s` in the range `[-M, M]` of a solution matter. Truncating the
-coefficient to `A(x, max (-M) (min M s))` keeps its ellipticity, Hölder and Lipschitz constants on
-that range and makes them hold for every `s`
-(`TauCeti.PDE.uniformlyEllipticOn_and_holderOnWith_and_lipschitzWith_max_neg_min`), and when
-`|u| ≤ M` it does not change the equation
-(`TauCeti.PDE.energyFormH1_max_neg_min_eq_of_ae_abs_le`). Dividing the coefficient by its lower
-ellipticity constant `λ` turns the ellipticity constants `λ, Λ ≤ ratio · λ` into `1, ratio`, and
-the constants `K_x λ` and `L λ` of `A` into `K_x` and `L`
-(`TauCeti.PDE.uniformlyEllipticOn_and_holderOnWith_and_lipschitzOnWith_inv_smul_of_le_mul`); the
-global estimates normalized by the ellipticity constant are proved this way.
+Only the values of $`A(x, s)` for $`s` in the range $`[-M, M]` of a solution matter. Truncating the
+coefficient to $`A(x, \max(-M, \min(M, s)))` keeps its ellipticity, Hölder and Lipschitz constants
+on that range and makes them hold for every $`s`
+({forward}`TauCeti.PDE.uniformlyEllipticOn_and_holderOnWith_and_lipschitzWith_max_neg_min`), and
+when $`|u| \le M` it does not change the equation
+({forward}`TauCeti.PDE.energyFormH1_max_neg_min_eq_of_ae_abs_le`). Dividing the coefficient by its
+lower ellipticity constant $`\lambda` turns the ellipticity constants
+$`\lambda, \Lambda \le \operatorname{ratio} \cdot \lambda` into $`1, \operatorname{ratio}`, and the
+constants $`K_x \lambda` and $`L \lambda` of $`A` into $`K_x` and $`L`
+({forward}`TauCeti.PDE.uniformlyEllipticOn_and_holderOnWith_and_lipschitzOnWith_inv_smul_of_le_mul`);
+the global estimates normalized by the ellipticity constant are proved this way.
 
 ## The bootstrap
 
-A weak solution `u` solves the linear equation with the frozen coefficient `a(x) = A(x, u(x))`.
+A weak solution $`u` solves the linear equation with the frozen coefficient $`a(x) = A(x, u(x))`.
 
-* **De Giorgi.** The frozen coefficient is measurable and uniformly elliptic, so De Giorgi's
-  theorem with a right-hand side makes the precise representative `ū` of `u` Hölder continuous
-  inside `Ω`, with some exponent `γ₀ > 0` depending on the ellipticity.
-* **Schauder.** Then `x ↦ A(x, ū(x))` is Hölder continuous with exponent `min γ₀ α`, and the
-  Schauder estimate for divergence-form equations with Hölder coefficients makes `∇u` Hölder
-  continuous with a small positive exponent.
-* **Lipschitz.** A Hölder gradient is locally bounded, so `ū` is locally Lipschitz, hence
-  `β`-Hölder (`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`), and
-  the frozen coefficient is `β`-Hölder.
-* **Schauder again.** A second application of the Schauder estimate gives the exponents above.
-* **Differentiating the equation.** For the `C^{2,α}` statement, the data are bounded near each
-  point, so `∇u` is `α`-Hölder near each point, and `u` has a `C¹` representative `g₁`
-  (`TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`). The frozen
-  coefficient `x ↦ A(x, g₁(x))` is then `C^{1,α}` near each point
-  (`TauCeti.exists_mem_nhds_holderOnWith_fderiv_superposition`), and the linear theorem for
-  `C^{1,α}` coefficients
-  (`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`)
-  applies to `u`.
+* *De Giorgi.* The frozen coefficient is measurable and uniformly elliptic, so De Giorgi's theorem
+  with a right-hand side makes the precise representative {forward_lean}`ū` of $`u` Hölder
+  continuous inside $`\Omega`, with some exponent $`\gamma_0 > 0` depending on the ellipticity.
+* *Schauder.* Then $`x \mapsto A(x, \bar{u}(x))` is Hölder continuous with exponent
+  $`\min \gamma_0 \alpha`, and the Schauder estimate for divergence-form equations with Hölder
+  coefficients makes $`\nabla u` Hölder continuous with a small positive exponent.
+* *Lipschitz.* A Hölder gradient is locally bounded, so {forward_lean}`ū` is locally Lipschitz,
+  hence $`\beta`-Hölder
+  ({name}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`), and the
+  frozen coefficient is $`\beta`-Hölder.
+* *Schauder again.* A second application of the Schauder estimate gives the exponents above.
+* *Differentiating the equation.* For the $`C^{2,\alpha}` statement, the data are bounded near each
+  point, so $`\nabla u` is $`\alpha`-Hölder near each point, and $`u` has a $`C^1` representative
+  $`g_1` ({name}`TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`).
+  The frozen coefficient $`x \mapsto A(x, g_1(x))` is then $`C^{1,\alpha}` near each point
+  ({name}`TauCeti.exists_mem_nhds_holderOnWith_fderiv_superposition`), and the linear theorem for
+  $`C^{1,\alpha}` coefficients
+  ({name}`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`)
+  applies to $`u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.24 and 8.32, and the regularity of quasilinear equations in Chapter 13.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
@@ -104,7 +112,7 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {lam Lam : ℝ} {α : ℝ≥0} {Kx L : ℝ≥0}
 
-/-- A coefficient Hölder in `x` and Lipschitz in `s`, frozen at a measurable function, is
+/-- A coefficient Hölder in $`x` and Lipschitz in $`s`, frozen at a measurable function, is
 measurable. -/
 private theorem aestronglyMeasurable_comp_of_holderOnWith (hα : 0 < α)
     (hAx : ∀ s, HolderOnWith Kx α (fun x => matrixBilinearForm (A x s)) Omega)
@@ -121,9 +129,9 @@ variable {u : W1p volume Omega 2}
   {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {KG : ℝ≥0} {q : ℝ≥0∞}
 
-/-- **The De Giorgi step.** A weak solution of the quasilinear equation solves the linear equation
-with the measurable, uniformly elliptic coefficient `A(·, u)`, so De Giorgi's theorem makes its
-precise representative Hölder continuous inside `Ω`. -/
+/-- *The De Giorgi step.* A weak solution of the quasilinear equation solves the linear equation
+with the measurable, uniformly elliptic coefficient $`A(\cdot, u)`, so De Giorgi's theorem makes its
+precise representative Hölder continuous inside $`\Omega`. -/
 private theorem exists_holderOnWith_preciseRepresentative_value (hα : 0 < α) (hq2 : 2 ≤ q)
     (hqn : (n : ℝ≥0∞) + 1 < q)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -193,8 +201,9 @@ private theorem exists_holderOnWith_preciseRepresentative_value (hα : 0 < α) (
   exact preciseRepresentative_congr_ae_nhds
     (B.isOpen.mem_nhds (hK (self_subset_cthickening _ hx))) (W1p.value_restrictL_ae hB u)
 
-/-- The coefficient `A(x, v(x))` frozen at a `γ`-Hölder function `v` is `γ`-Hölder on a bounded
-set `T`, when `A` is `α`-Hölder in `x ∈ S ⊇ T`, with `γ ≤ α`, and Lipschitz in `s`. -/
+/-- The coefficient $`A(x, v(x))` frozen at a {lean}`γ`-Hölder function {lean}`v` is
+{lean}`γ`-Hölder on a bounded set {lean}`T`, when {lean}`A` is {lean}`α`-Hölder in
+$`x \in S \supseteq T`, with $`\gamma \le \alpha`, and Lipschitz in $`s`. -/
 theorem holderOnWith_matrixBilinearForm_comp {S T : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {D : ℝ≥0} (hD : ∀ x ∈ T, ∀ y ∈ T, edist x y ≤ D) (hTΩ : T ⊆ S)
     (hAx : ∀ s, HolderOnWith Kx α (fun x => matrixBilinearForm (A x s)) S)
@@ -215,10 +224,11 @@ theorem holderOnWith_matrixBilinearForm_comp {S T : Set (EuclideanSpace ℝ (Fin
         add_le_add h1 (h2.trans (mul_le_mul_of_nonneg_left h3 L.coe_nonneg))
     _ = ↑(Kx * D ^ ((α : ℝ) - γ) + L * Cv) * dist x y ^ (γ : ℝ) := by push_cast; ring
 
-/-- **The Schauder step.** If the precise representative `ū` of a weak solution is `γ`-Hölder on
-the `ρ`-thickening of a bounded set `S`, the coefficient `A(x, ū(x))` is `γ`-Hölder there, so the
-Schauder estimate for divergence-form equations makes the precise representative of `∇u`
-`β`-Hölder on `S` for every `0 < β < 1` with `β ≤ γ` and `β ≤ 1 - (n + 1) / q`. -/
+/-- *The Schauder step.* If the precise representative {forward_lean}`ū` of a weak solution is
+{lean}`γ`-Hölder on the {lean}`ρ`-thickening of a bounded set {lean}`S`, the coefficient
+$`A(x, \bar{u}(x))` is {lean}`γ`-Hölder there, so the Schauder estimate for divergence-form
+equations makes the precise representative of $`\nabla u` {lean}`β`-Hölder on {lean}`S` for every
+$`0 < \beta < 1` with $`\beta \le \gamma` and $`\beta \le 1 - (n + 1) / q`. -/
 private theorem exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_value
     (hq2 : 2 ≤ q)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -262,8 +272,8 @@ private theorem exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWi
       (M := ↑(Kx * D ^ ((α : ℝ) - γ) + L * (Cv * D ^ ((γ₀ : ℝ) - γ))) * ρ ^ (γ : ℝ))
   exact ⟨_, h hell haK hGK le_rfl (hf.mono_measure (Measure.restrict_mono hρS le_rfl)) hu' hρ hρS⟩
 
-/-- The exponent conditions `0 < β ≤ 1 - (n + 1) / q` of the `C^{1,β}` estimates force
-`q > n + 1`: the datum `f ∈ L^q` costs `(n + 1) / q < 1` of a derivative. -/
+/-- The exponent conditions $`0 < \beta \le 1 - (n + 1) / q` of the $`C^{1,\beta}` estimates force
+$`q > n + 1`: the datum $`f \in L^q` costs $`(n + 1) / q < 1` of a derivative. -/
 theorem natCast_add_one_lt_of_le_one_sub_div {β : ℝ} (hβ : 0 < β) {q : ℝ≥0∞} (hq : q ≠ 0)
     (hβq : β ≤ 1 - ((n : ℝ) + 1) / q.toReal) : (n : ℝ≥0∞) + 1 < q := by
   rcases eq_or_ne q ⊤ with rfl | hqt
@@ -273,23 +283,25 @@ theorem natCast_add_one_lt_of_le_one_sub_div {β : ℝ} (hβ : 0 < β) {q : ℝ�
     rw [ENNReal.toReal_add (by simp) (by simp), ENNReal.toReal_natCast, ENNReal.toReal_one]
     exact (div_lt_one hq0).1 (by linarith)
 
-/-- **Interior `C^{1,β}` regularity for quasilinear divergence-form equations.** Let `Ω ⊆ ℝⁿ⁺¹`
-be open and let `A(x, s)` be a field of matrices, uniformly elliptic with constants `λ, Λ` in `x`
-for every `s`, `α`-Hölder in `x` with a constant independent of `s`, and Lipschitz in `s` with a
-constant independent of `x`, where `0 < α`. Let `G` be `α`-Hölder on `Ω` and `f ∈ L^q(Ω)`
-with `q ≥ 2`. If `u ∈ H¹(Ω)` is a weak solution of the quasilinear equation
+/-- *Interior $`C^{1,\beta}` regularity for quasilinear divergence-form equations.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`A(x, s)` be a field of matrices, uniformly
+elliptic with constants $`\lambda, \Lambda` in $`x` for every $`s`, {lean}`α`-Hölder in $`x` with a
+constant independent of $`s`, and Lipschitz in $`s` with a constant independent of $`x`, where
+$`0 < \alpha`. Let {lean}`G` be {lean}`α`-Hölder on $`\Omega` and $`f \in L^q(\Omega)` with
+$`q \ge 2`. If $`u \in H^1(\Omega)` is a weak solution of the quasilinear equation
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div} G` in $`\Omega`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, then the
-precise representative of `∇u` is `β`-Hölder on every bounded set `S` with `S_R ⊆ Ω` for some
-`R > 0`, for every `0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, where
-`(n + 1) / ∞ = 0`; such `β` exist exactly when `q > n + 1`. These are the exponents of the
-linear estimate with Hölder coefficients
-(`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
-in `TauCeti.PDE`).
-The precise representative agrees with `∇u` almost everywhere on `Ω`
-(`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
+that is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, then the precise representative of $`\nabla u` is
+{lean}`β`-Hölder on every bounded set {lean}`S` with $`S_R \subseteq \Omega` for some $`R > 0`, for
+every $`0 < \beta < 1` with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, where
+$`(n + 1) / \infty = 0`; such {lean}`β` exist exactly when $`q > n + 1`. These are the exponents of
+the linear estimate with Hölder coefficients
+({name}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`
+in TauCeti.PDE). The precise representative agrees with $`\nabla u` almost everywhere on $`\Omega`
+({name}`TauCeti.MeasureTheory.ae_eq_restrict_preciseRepresentative`). -/
 theorem exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq
     (hq2 : 2 ≤ q)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -343,10 +355,10 @@ theorem exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH
     hAs hG hf hu le_rfl hβα hβ hβ1 le_rfl hβq hS (by positivity)
     ((thickening_mono (by linarith) S).trans hRS) h₂
 
-/-- **The `C^{1,α}` step, near a point.** If the data `f` of the quasilinear equation is
-`α`-Hölder near every point of `Ω`, the precise representative of `∇u` is `α`-Hölder near every
-point of `Ω`. The equation is restricted to a ball on which `f` is bounded, where the interior
-`C^{1,β}` theorem applies with `q = ∞`. -/
+/-- *The $`C^{1,\alpha}` step, near a point.* If the data {lean}`f` of the quasilinear equation is
+{lean}`α`-Hölder near every point of $`\Omega`, the precise representative of $`\nabla u` is
+{lean}`α`-Hölder near every point of $`\Omega`. The equation is restricted to a ball on which
+{lean}`f` is bounded, where the interior $`C^{1,\beta}` theorem applies with $`q = \infty`. -/
 private theorem exists_mem_nhds_holderOnWith_preciseRepresentative_gradient (hα : 0 < α)
     (hα1 : α < 1)
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -392,21 +404,24 @@ private theorem exists_mem_nhds_holderOnWith_preciseRepresentative_gradient (hα
   exact preciseRepresentative_congr_ae_nhds
     (B.isOpen.mem_nhds (ball_subset_ball (half_le_self hR.le) hy)) (W1p.gradient_restrictL_ae hBΩ u)
 
-/-- **Interior `C^{2,α}` regularity for quasilinear divergence-form equations.** Let `Ω ⊆ ℝⁿ⁺¹` be
-open, let `0 < α < 1`, and let `A(x, s)` be a field of matrices satisfying the hypotheses of the
-interior `C^{1,β}` theorem
-(`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`):
-uniformly elliptic with constants `λ, Λ` in `x` for every `s`, `α`-Hölder in `x` with a constant
-independent of `s`, and Lipschitz in `s` with a constant independent of `x`. Suppose moreover that
-every entry of `A`, as a function of `(x, s)`, is `C¹` on `Ω × ℝ` with derivative `α`-Hölder near
-every point of `Ω × ℝ`, and that `f ∈ L²(Ω)` is `α`-Hölder near every point of `Ω`. If
-`u ∈ H¹(Ω)` is a weak solution of
+/-- *Interior $`C^{2,\alpha}` regularity for quasilinear divergence-form equations.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be open, let $`0 < \alpha < 1`, and let $`A(x, s)` be a field
+of matrices satisfying the hypotheses of the interior $`C^{1,\beta}` theorem
+({name}`exists_holderOnWith_preciseRepresentative_gradient_of_forall_energyFormH1_quasilinear_eq`):
+uniformly elliptic with constants $`\lambda, \Lambda` in $`x` for every $`s`, {lean}`α`-Hölder in
+$`x` with a constant independent of $`s`, and Lipschitz in $`s` with a constant independent of $`x`.
+Suppose moreover that every entry of {lean}`A`, as a function of $`(x, s)`, is $`C^1` on
+$`\Omega \times \mathbb{R}` with derivative {lean}`α`-Hölder near every point of
+$`\Omega \times \mathbb{R}`, and that $`f \in L^2(\Omega)` is {lean}`α`-Hölder near every point of
+$`\Omega`. If $`u \in H^1(\Omega)` is a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f` in `Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f` in $`\Omega`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, then `u` agrees almost everywhere
-on `Ω` with a function `g` that is `C²` on `Ω` and whose second derivative is `α`-Hölder on every
-compact subset of `Ω`. No boundary condition is imposed on `u` and nothing is assumed about `∂Ω`.
+that is $`\int_{\Omega} \langle A(x, u) \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, then {lean}`u` agrees almost everywhere on $`\Omega` with a function $`g`
+that is $`C^2` on $`\Omega` and whose second derivative is {lean}`α`-Hölder on every compact subset
+of $`\Omega`. No boundary condition is imposed on {lean}`u` and nothing is assumed about
+$`\partial\Omega`.
 -/
 theorem
     exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_energyFormH1_quasilinear_eq
@@ -475,10 +490,11 @@ namespace TauCeti.PDE
 
 /-! ### Truncating the coefficient outside a bounded range -/
 
-/-- **Truncating the coefficient.** If `A(x, s)` is, for `s ∈ [-M, M]`, uniformly elliptic with
-constants `λ, Λ` on `S`, `α`-Hölder in `x ∈ S` with constant `K_x` and `L`-Lipschitz in
-`s ∈ [-M, M]`, then the truncated coefficient `A(x, max (-M) (min M s))` has these properties for
-every `s`, and is `L`-Lipschitz in `s` on the whole line. -/
+/-- *Truncating the coefficient.* If $`A(x, s)` is, for $`s \in [-M, M]`, uniformly elliptic with
+constants $`\lambda, \Lambda` on {lean}`S`, {lean}`α`-Hölder in $`x \in S` with constant $`K_x` and
+{lean}`L`-Lipschitz in $`s \in [-M, M]`, then the truncated coefficient
+$`A(x, \max(-M, \min(M, s)))` has these properties for every $`s`, and is {lean}`L`-Lipschitz in
+$`s` on the whole line. -/
 theorem uniformlyEllipticOn_and_holderOnWith_and_lipschitzWith_max_neg_min {ι X : Type*}
     [Fintype ι] [DecidableEq ι] [PseudoEMetricSpace X] {S : Set X} {A : X → ℝ → Matrix ι ι ℝ}
     {lam Lam M : ℝ} {α Kx L : ℝ≥0} (hM : 0 ≤ M)
@@ -496,11 +512,12 @@ theorem uniformlyEllipticOn_and_holderOnWith_and_lipschitzWith_max_neg_min {ι X
 
 /-! ### Normalizing the coefficient by its ellipticity constant -/
 
-/-- **Normalizing the coefficient.** If `A(x, s)` is, for `s ∈ T`, uniformly elliptic with
-constants `λ, Λ` on `S`, where `Λ ≤ ratio · λ`, `α`-Hölder in `x ∈ S` with constant `K_x λ` and
-`L λ`-Lipschitz in `s ∈ T`, then `λ⁻¹ A(x, s)` is, for `s ∈ T`, uniformly elliptic with constants
-`1, ratio` on `S`, `α`-Hölder in `x ∈ S` with constant `K_x` and `L`-Lipschitz in `s ∈ T`. The
-quasilinear estimates use this with `T = [-M, M]`. -/
+/-- *Normalizing the coefficient.* If $`A(x, s)` is, for $`s \in T`, uniformly elliptic with
+constants $`\lambda, \Lambda` on {lean}`S`, where $`\Lambda \le \operatorname{ratio} \cdot \lambda`,
+{lean}`α`-Hölder in $`x \in S` with constant $`K_x \lambda` and $`L \lambda`-Lipschitz in
+$`s \in T`, then $`\lambda^{-1} A(x, s)` is, for $`s \in T`, uniformly elliptic with constants
+$`1, \operatorname{ratio}` on {lean}`S`, {lean}`α`-Hölder in $`x \in S` with constant $`K_x` and
+{lean}`L`-Lipschitz in $`s \in T`. The quasilinear estimates use this with $`T = [-M, M]`. -/
 theorem uniformlyEllipticOn_and_holderOnWith_and_lipschitzOnWith_inv_smul_of_le_mul {ι X : Type*}
     [Fintype ι] [DecidableEq ι] [PseudoMetricSpace X] {S : Set X} {T : Set ℝ}
     {A : X → ℝ → Matrix ι ι ℝ} {lam : ℝ≥0} {Lam ratio : ℝ} {α Kx L : ℝ≥0}
@@ -519,9 +536,9 @@ theorem uniformlyEllipticOn_and_holderOnWith_and_lipschitzOnWith_inv_smul_of_le_
   · exact holderOnWith_one.1
       (((hAs x hx).holderOnWith.matrixBilinearForm_const_smul (lam : ℝ)⁻¹).mono_const (hK L))
 
-/-- If `|u| ≤ M` almost everywhere on `Ω`, the energy form of the coefficient `A(x, u)` frozen at
-`u` is unchanged when `A` is truncated to `A(x, max (-M) (min M u))`: a weak solution with one of
-these coefficients is a weak solution with the other. -/
+/-- If $`|u| \le M` almost everywhere on {lean}`Ω`, the energy form of the coefficient $`A(x, u)`
+frozen at {lean}`u` is unchanged when {lean}`A` is truncated to $`A(x, \max(-M, \min(M, u)))`: a
+weak solution with one of these coefficients is a weak solution with the other. -/
 theorem energyFormH1_max_neg_min_eq_of_ae_abs_le {ι : Type*} [Fintype ι]
     {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure] {Ω : Opens (EuclideanSpace ℝ ι)}
     {A : EuclideanSpace ℝ ι → ℝ → Matrix ι ι ℝ} {u : W1p mu Ω 2} {M : ℝ}

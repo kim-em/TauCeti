@@ -21,78 +21,85 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` estimate up to a flat boundary, near an elliptic matrix
+# The $`W^{1,p}` estimate up to a flat boundary, near an elliptic matrix
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}` and let `u ∈ H¹(ℝ^{n+1})` vanish
-off `H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^{n+1}` and
+let $`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `H`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`H`,
 
-that is `∫_H ⟨a ∇u, ∇v⟩ = ∫_H ⟨G, ∇v⟩` for every `v ∈ H¹₀(H)`. So `u` is a weak solution in the
-half-space with zero boundary values on the hyperplane. If `a` is close to a single constant matrix
-`A`, uniformly elliptic and not necessarily symmetric, wherever `∇u` does not vanish, then
+that is $`\int_H \langle a \nabla u, \nabla v\rangle = \int_H \langle G, \nabla v\rangle` for every
+$`v \in H^1_0(H)`. So $`u` is a weak solution in the half-space with zero boundary values on the
+hyperplane. If $`a` is close to a single constant matrix $`A`, uniformly elliptic and not
+necessarily symmetric, wherever $`\nabla u` does not vanish, then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)}`, `2 < p < ∞`,
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)}`, $`2 < p < \infty`,
 
-for every such `u` whose gradient lies in `Lᵖ`, with `C` depending only on `n`, `p` and the
+for every such $`u` whose gradient lies in $`L^p`, with $`C` depending only on $`n`, $`p` and the
 ellipticity constants
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`).
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`).
 This is the form a frozen-coefficient argument at a boundary point uses: for continuous
-coefficients, `a` is close to its value at the point on a small half-ball, and that value can be
+coefficients, $`a` is close to its value at the point on a small half-ball, and that value can be
 
-Near a flat portion `∂Ω ∩ B(y₀, 2R)` of the boundary of any open `Ω`, for local solutions
-`u ∈ H¹(Ω)` vanishing there and coefficients close to an elliptic matrix on `B(y₀, R)`, the
-integrability is a conclusion rather than an assumption: `G ∈ Lᵖ` gives `∇u ∈ Lᵖ` on a smaller
-half-ball, with the local estimate
-(`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`). This is the step
-from frozen coefficients at a boundary point to regularity on domains flattened by charts.
+Near a flat portion $`\partial\Omega \cap B(y_0, 2R)` of the boundary of any open $`\Omega`, for
+local solutions $`u \in H^1(\Omega)` vanishing there and coefficients close to an elliptic matrix on
+$`B(y_0, R)`, the integrability is a conclusion rather than an assumption: $`G \in L^p` gives
+$`\nabla u \in L^p` on a smaller half-ball, with the local estimate
+({forward}`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`). This is the
+step from frozen coefficients at a boundary point to regularity on domains flattened by charts.
 
-Both estimates also hold with constants depending on `λ` and `Λ` only through a bound `ratio` for
-`Λ / λ`: dividing `a`, `A` and `G` by `λ` does not change the solutions, turns the ellipticity
-constants of `A` into `1, Λ / λ` and a deviation `δ λ` of `a` from `A` into `δ`. In these forms the
-deviation is measured as `‖a - A‖ ≤ δ λ` and the datum enters as `‖G‖_{Lᵖ} / λ`
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero_of_le_mul`,
-`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul`).
+Both estimates also hold with constants depending on $`\lambda` and $`\Lambda` only through a bound
+$`\operatorname{ratio}` for $`\Lambda / \lambda`: dividing $`a`, $`A` and $`G` by $`\lambda` does
+not change the solutions, turns the ellipticity constants of $`A` into $`1, \Lambda / \lambda` and a
+deviation $`\delta \lambda` of $`a` from $`A` into $`\delta`. In these forms the deviation is
+measured as $`\|a - A\| \le \delta \lambda` and the datum enters as $`\|G\|_{L^p} / \lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero_of_le_mul`,
+{forward}`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul`).
 
 ## The argument
 
-The field `b` equal to `a` where `∇u` does not vanish and to `A` elsewhere gives the same weak
-equation (`TauCeti.PDE.energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero`) and is within `δ` of `A`
-everywhere on `H`. So its mean deviation from `A` over every half-ball is at most `δ`, and the
-estimate for coefficients of small mean oscillation on the half-balls,
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`, applies to `b` with the frozen
-matrix `A` on every half-ball.
+The field $`b` equal to $`a` where $`\nabla u` does not vanish and to $`A` elsewhere gives the same
+weak equation ({name}`TauCeti.PDE.energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero`) and is within
+$`\delta` of $`A` everywhere on $`H`. So its mean deviation from $`A` over every half-ball is at
+most $`\delta`, and the estimate for coefficients of small mean oscillation on the half-balls,
+{name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_setAverage_inter_le`, applies to $`b` with the
+frozen matrix $`A` on every half-ball.
 
-For the local estimate, a cutoff extends `u` by zero to `w ∈ H¹(B(y₀, R))` vanishing off `H`.
-For a reflection-invariant `A`, `A = R A R` with `R` the linear part of the reflection `ρ` in the
-boundary hyperplane, the odd reflection `w - w ∘ ρ` solves an equation in the whole ball with the
-reflected coefficient (`TauCeti.PDE.reflectPrincipal`) and the reflected datum
-`G' = 1_H G - 1_H (R G) ∘ ρ`; the reflected coefficient is within `δ` of `A` everywhere
-(`TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_sub_le`), and interior regularity
-`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le` applies. A general
-elliptic `A` is reduced to this case in two steps.
+For the local estimate, a cutoff extends $`u` by zero to $`w \in H^1(B(y_0, R))` vanishing off $`H`.
+For a reflection-invariant $`A`, $`A = R A R` with $`R` the linear part of the reflection $`\rho` in
+the boundary hyperplane, the odd reflection $`w - w \circ \rho` solves an equation in the whole ball
+with the reflected coefficient ({name}`TauCeti.PDE.reflectPrincipal`) and the reflected datum
+$`G' = 1_H G - 1_H (R G) \circ \rho`; the reflected coefficient is within $`\delta` of $`A`
+everywhere ({name}`TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_sub_le`), and interior
+regularity {name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le` applies. A
+general elliptic $`A` is reduced to this case in two steps.
 
-* The constant antisymmetric part `K = (A - Aᵀ) / 2` does not change the energy form against
-  `H¹₀` (`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so `a - K` gives the same
-  equation and is close to the symmetric part `Aₛ` of `A`.
-* With the conormal shear vector `s` of `Aₛ` and `ν` (`TauCeti.PDE.conormalShearVector`), which
-  is orthogonal to `ν`, the shear `T x = x - ⟪ν, x⟫ s` maps `H` onto itself, has determinant one
-  and sends `Aₛ ν` to a multiple of `ν`. Its inverse `Φ x = x + ⟪ν, x⟫ s` transforms the equation
-  for `w` into one for `w ∘ Φ` with the coefficient `T (a - K) Tᵀ`
-  (`TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`), close to `T Aₛ Tᵀ`,
-  which is invariant under the reflection
-  (`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`). The shear maps
-  `B(T y₀, R / ‖Φ‖)` into `B(y₀, R)`, so the estimate holds on a smaller ball `B(y₀, θR)`.
+* The constant antisymmetric part $`K = (A - A^T) / 2` does not change the energy form against
+  $`H^1_0` ({name}`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so $`a - K` gives
+  the same equation and is close to the symmetric part $`A_s` of $`A`.
+* With the conormal shear vector $`s` of $`A_s` and $`\nu`
+  ({name}`TauCeti.PDE.conormalShearVector`), which is orthogonal to $`\nu`, the shear
+  $`T(x) = x - \langle \nu, x \rangle s` maps $`H` onto itself, has determinant one and sends
+  $`A_s \nu` to a multiple of $`\nu`. Its inverse $`\Phi(x) = x + \langle \nu, x \rangle s`
+  transforms the equation for $`w` into one for $`w \circ \Phi` with the coefficient
+  $`T (a - K) T^T` ({name}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`),
+  close to $`T A_s T^T`, which is invariant under the reflection
+  ({name}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`). The shear maps
+  $`B(T y_0, R / \|\Phi\|)` into $`B(y_0, R)`, so the estimate holds on a smaller ball
+  $`B(y_0, \theta R)`.
 
 ## References
 
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies
-  in Mathematics 96, American Mathematical Society, 2008 (`Lᵖ` estimates for divergence-form
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate Studies
+  in Mathematics 96, American Mathematical Society, 2008 ($`L^p` estimates for divergence-form
   equations, and half-space problems with zero boundary values reduced to whole-space problems by
   odd extension).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Lemma 9.2 (reflection across a hyperplane).
 -/
 
@@ -111,20 +118,22 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The `W^{1,p}` estimate up to a flat boundary, near an elliptic matrix.** Let `2 < p < ∞`
-and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `λ` and `Λ`,
-with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `A` be a constant
-matrix, uniformly elliptic with constants `λ, Λ` and not necessarily symmetric. Let `a` be a
-coefficient matrix measurable on `H` whose bilinear form is within `δ` of that of `A`, in operator
-norm, on `s ∩ H` for a measurable set `s`. Let `u ∈ H¹(ℝ^{n+1})` vanish off `H`, let `∇u` vanish
-off `s`, and let `u` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, that is
-`∫_H ⟨a ∇u, ∇v⟩ = ∫_H ⟨G, ∇v⟩` for every `v ∈ H¹₀(H)`, with `G ∈ Lᵖ(H)`. If `∇u` lies in `Lᵖ`,
-then
+/-- *The $`W^{1,p}` estimate up to a flat boundary, near an elliptic matrix.* Let $`2 < p < \infty`
+and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`A` be a constant matrix,
+uniformly elliptic with constants $`\lambda, \Lambda` and not necessarily symmetric. Let $`a` be a
+coefficient matrix measurable on $`H` whose bilinear form is within $`\delta` of that of $`A`, in
+operator norm, on $`s \cap H` for a measurable set $`s`. Let $`u \in H^1(\mathbb{R}^{n+1})` vanish
+off $`H`, let $`\nabla u` vanish off $`s`, and let $`u` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`H`, that is
+$`\int_H \langle a \nabla u, \nabla v\rangle = \int_H \langle G, \nabla v\rangle` for every
+$`v \in H^1_0(H)`, with $`G \in L^p(H)`. If $`\nabla u` lies in $`L^p`, then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)}`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)}`.
 
-No continuity of `a` and no bound on `a` off `s` are assumed. For coefficients continuous up to
-the boundary, `A` can be their value at a boundary point and `s` a small ball centred at it. -/
+No continuity of $`a` and no bound on $`a` off $`s` are assumed. For coefficients continuous up to
+the boundary, $`A` can be their value at a boundary point and $`s` a small ball centred at it. -/
 theorem exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -177,19 +186,22 @@ theorem exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero {p : �
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     exact hbA x
 
-/-- **The `W^{1,p}` estimate up to a flat boundary, near an elliptic matrix, normalized by the
-ellipticity constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p` and `ratio`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}`
-with `ν ≠ 0`, and let `A` be a constant matrix, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`. Let `a` be a coefficient matrix measurable on `H` whose bilinear form is
-within `δ λ` of that of `A`, in operator norm, on `s ∩ H` for a measurable set `s`. Let
-`u ∈ H¹(ℝ^{n+1})` vanish off `H`, let `∇u` vanish off `s`, and let `u` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `H`, with `G ∈ Lᵖ(H)`. If `∇u` lies in `Lᵖ`, then
+/-- *The $`W^{1,p}` estimate up to a flat boundary, near an elliptic matrix, normalized by the
+ellipticity constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are constants $`C` and
+$`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following
+property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`A` be a
+constant matrix, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`. Let $`a` be a coefficient matrix
+measurable on $`H` whose bilinear form is within $`\delta \lambda` of that of $`A`, in operator
+norm, on $`s \cap H` for a measurable set $`s`. Let $`u \in H^1(\mathbb{R}^{n+1})` vanish off $`H`,
+let $`\nabla u` vanish off $`s`, and let $`u` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`H`, with $`G \in L^p(H)`. If
+$`\nabla u` lies in $`L^p`, then
 
-`‖∇u‖_{Lᵖ} ≤ C ‖G‖_{Lᵖ(H)} / λ`.
+$`\|\nabla u\|_{L^p} \le C \|G\|_{L^p(H)} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`, whose
-constant and tolerance depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero`, whose
+constant and tolerance depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_gradient_le_of_norm_sub_le_of_ae_gradient_eq_zero_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ∞) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -229,10 +241,11 @@ private theorem mapsTo_hyperplaneReflection_top (ν : E) (c₀ : ℝ) :
     MapsTo (hyperplaneReflection ν c₀) ((⊤ : Opens E) : Set E) ((⊤ : Opens E) : Set E) :=
   fun _ _ => trivial
 
-/-- The odd reflection `u - u ∘ ρ` of a weak solution `u` of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `U ∩ H`
-vanishing on `U ∖ H`, for an open `U` mapped into itself by `ρ`, solves `-∂ᵢ(a'ⁱʲ ∂ⱼw) = -div G'` in
-`U`, tested against test functions, where `a'` is the reflected coefficient and
-`G' = 1_H G - 1_H (R G) ∘ ρ`. -/
+/-- The odd reflection $`u - u \circ \rho` of a weak solution {lean}`u` of
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`U \cap H` vanishing on
+$`U \setminus H`, for an open {lean}`U` mapped into itself by $`\rho`, solves
+$`-\partial_i(a'^{ij} \partial_j w) = -\operatorname{div} G'` in {lean}`U`, tested against test
+functions, where $`a'` is the reflected coefficient and $`G' = 1_H G - 1_H (R G) \circ \rho`. -/
 private theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq {U H : Opens E}
     {ν : E} {c₀ : ℝ} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {Lam : ℝ} (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
@@ -275,9 +288,10 @@ private theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq {
 
 /-! ### Shears along the boundary hyperplane
 
-For `⟪e, w⟫ = 0`, the shear `TauCeti.transvectionL e w`, `x ↦ x + ⟪e, x⟫ w`, has determinant one,
-and its inverse is the shear by `-w`. When moreover `w ⊥ ν`, it maps the half-space
-`{c₀ < ⟪x, ν⟫}` onto itself. -/
+For $`\langle e, w \rangle = 0`, the shear {name}`TauCeti.transvectionL` of $`e` and $`w`,
+$`x \mapsto x + \langle e, x \rangle w`, has determinant one, and its inverse is the shear by $`-w`.
+When moreover $`w \bot \nu`, it maps the half-space $`\{c_0 < \langle x, \nu \rangle\}` onto itself.
+-/
 
 private theorem inner_neg_right_eq_zero {x y : E} (h : ⟪x, y⟫_ℝ = 0) : ⟪x, -y⟫_ℝ = 0 := by
   rw [inner_neg_right, h, neg_zero]
@@ -289,23 +303,26 @@ private theorem transvectionL_mem_iff {H : Opens E} {ν e w : E} {c₀ : ℝ}
 
 /-! ### Transporting the problem along the shear
 
-The lemmas below state once the derivative and determinant hypotheses of `TauCeti.W1p.compL` for
-a shear, and the operator `TauCeti.W1p.compL` of the inverse shear on any pair of open sets. -/
+The lemmas below state once the derivative and determinant hypotheses of {name}`TauCeti.W1p.compL`
+for a shear, and the operator {name}`TauCeti.W1p.compL` of the inverse shear on any pair of open
+sets. -/
 
-/-- The derivative of the shear `transvectionL e w` is the shear itself, so on every set its norm
-is at most that of the shear: the derivative bound of `TauCeti.W1p.compL`. -/
+/-- The derivative of the shear {lean}`transvectionL e w` is the shear itself, so on every set its
+norm is at most that of the shear: the derivative bound of {name}`TauCeti.W1p.compL`. -/
 private theorem norm_fderiv_transvectionL_le (e w : E) {s : Set E} :
     ∀ x ∈ s, ‖fderiv ℝ (transvectionL e w) x‖ ≤ ‖transvectionL e w‖ :=
   fun _ _ => (congrArg norm (transvectionL e w).fderiv).le
 
-/-- For `⟪e, w⟫ = 0`, the derivative of the shear `transvectionL e w` has determinant of absolute
-value one on every set: the determinant bound of `TauCeti.W1p.compL`. -/
+/-- For $`\langle e, w \rangle = 0`, the derivative of the shear {lean}`transvectionL e w` has
+determinant of absolute value one on every set: the determinant bound of {name}`TauCeti.W1p.compL`.
+-/
 private theorem one_le_abs_det_fderiv_transvectionL {e w : E} (hew : ⟪e, w⟫_ℝ = 0) {s : Set E} :
     ∀ x ∈ s, 1 ≤ |(fderiv ℝ (transvectionL e w) x).det| :=
   fun x _ => (abs_det_fderiv_transvectionL hew x).ge
 
-/-- Precomposition with the shear `Φ x = x - ⟪e, x⟫ w`, for `⟪e, w⟫ = 0`, as an operator from
-`H¹(V)` to `H¹(U)` for open sets `U, V` with `Φ(U) ⊆ V`. -/
+/-- Precomposition with the shear $`\Phi(x) = x - \langle e, x \rangle w`, for
+$`\langle e, w \rangle = 0`, as an operator from $`H^1(V)` to $`H^1(U)` for open sets $`U, V` with
+$`\Phi(U) \subseteq V`. -/
 private noncomputable def shearCompOnL {U V : Opens E} (e w : E) (hew : ⟪e, w⟫_ℝ = 0)
     (hmaps : MapsTo (transvectionL e (-w)) U V) : W1p volume V 2 →L[ℝ] W1p volume U 2 :=
   W1p.compL (transvectionL e (-w)) ENNReal.ofNat_ne_top (transvectionL e (-w)).differentiableOn
@@ -313,14 +330,15 @@ private noncomputable def shearCompOnL {U V : Opens E} (e w : E) (hew : ⟪e, w�
     (norm_fderiv_transvectionL_le e (-w)) one_pos
     (one_le_abs_det_fderiv_transvectionL (inner_neg_right_eq_zero hew))
 
-/-- The value of `u ∘ Φ`, for the shear `Φ x = x - ⟪e, x⟫ w`. -/
+/-- The value of $`u \circ \Phi`, for the shear $`\Phi(x) = x - \langle e, x \rangle w`. -/
 private theorem value_shearCompOnL_ae {U V : Opens E} {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     (hmaps : MapsTo (transvectionL e (-w)) U V) (u : W1p volume V 2) :
     W1p.value (shearCompOnL e w hew hmaps u) =ᵐ[volume.restrict U]
       fun x => W1p.value u (transvectionL e (-w) x) :=
   W1p.value_compL_ae _ _ _ _ _ _ _ _ u
 
-/-- The gradient of `u ∘ Φ`, for the shear `Φ x = x - ⟪e, x⟫ w`: `∇(u ∘ Φ) = Φ* (∇u ∘ Φ)`. -/
+/-- The gradient of $`u \circ \Phi`, for the shear $`\Phi(x) = x - \langle e, x \rangle w`:
+$`\nabla(u \circ \Phi) = \Phi^* (\nabla u \circ \Phi)`. -/
 private theorem gradient_shearCompOnL_ae {U V : Opens E} {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     (hmaps : MapsTo (transvectionL e (-w)) U V) (u : W1p volume V 2) :
     W1p.gradient (shearCompOnL e w hew hmaps u) =ᵐ[volume.restrict U]
@@ -329,8 +347,9 @@ private theorem gradient_shearCompOnL_ae {U V : Opens E} {e w : E} (hew : ⟪e, 
     W1p.gradient_compL_ae _ _ _ _ _ _ _ _ u
   simpa only [ContinuousLinearMap.fderiv] using h
 
-/-- Restricting `u ∘ Φ` to `U₁` is composing the restriction of `u` to `V₁` with `Φ`, for the
-shear `Φ` mapping `U` into `V` and `U₁` into `V₁`. -/
+/-- Restricting $`u \circ \Phi` to {lean}`U₁` is composing the restriction of {lean}`u` to
+{lean}`V₁` with $`\Phi`, for the shear $`\Phi` mapping {lean}`U` into {lean}`V` and {lean}`U₁` into
+{lean}`V₁`. -/
 private theorem restrictL_shearCompOnL {U V U₁ V₁ : Opens E} {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     (hU : U₁ ≤ U) (hV : V₁ ≤ V) (hmaps : MapsTo (transvectionL e (-w)) U V)
     (hmaps₁ : MapsTo (transvectionL e (-w)) U₁ V₁) (u : W1p volume V 2) :
@@ -346,9 +365,11 @@ private theorem restrictL_shearCompOnL {U V U₁ V₁ : Opens E} {e w : E} (hew 
   rw [h1, h2, h3]
   exact h4.symm
 
-/-- **The weak equation along the shear.** If `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `V`, tested
-against `H¹₀(V)`, then `u ∘ Φ`, `Φ x = x - ⟪e, x⟫ w`, solves the transformed equation in `U`, for
-open `U`, `V` with `Φ(U) ⊆ V` and `Φ⁻¹(V) ⊆ U`. -/
+/-- *The weak equation along the shear.* If {lean}`u` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in {lean}`V`, tested against
+$`H^1_0(V)`, then $`u \circ \Phi`, $`\Phi(x) = x - \langle e, x \rangle w`, solves the transformed
+equation in {lean}`U`, for open {lean}`U`, {lean}`V` with $`\Phi(U) \subseteq V` and
+$`\Phi^{-1}(V) \subseteq U`. -/
 private theorem energyFormH1_shearCompOnL_eq {U V : Opens E} {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     (hmaps : MapsTo (transvectionL e (-w)) U V) (hmaps' : MapsTo (transvectionL e w) V U)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {G : E → E} {u : W1p volume V 2}
@@ -372,9 +393,9 @@ private theorem energyFormH1_shearCompOnL_eq {U V : Opens E} {e w : E} (hew : �
   rw [shearCompOnL]
   simpa [pullbackDrift_zero, pullbackDensity_zero] using key
 
-/-- The transformed datum `G'(x) = T G(Φ x)` of a field `G ∈ Lᵖ(S')`, for the shear
-`Φ x = x - ⟪e, x⟫ w` mapping `S` into `S'`, lies in `Lᵖ(S)`, with
-`‖G'‖_{Lᵖ(S)} ≤ ‖T‖ ‖G‖_{Lᵖ(S')}`. -/
+/-- The transformed datum $`G'(x) = T G(\Phi x)` of a field $`G \in L^p(S')`, for the shear
+$`\Phi(x) = x - \langle e, x \rangle w` mapping {lean}`S` into {lean}`S'`, lies in $`L^p(S)`, with
+$`\|G'\|_{L^p(S)} \le \|T\| \|G\|_{L^p(S')}`. -/
 private theorem pullbackDrift_shear_memLp {e w : E} (hew : ⟪e, w⟫_ℝ = 0) {S S' : Set E}
     (hS' : MeasurableSet S') (hmaps : MapsTo (transvectionL e (-w)) S S') {p : ℝ≥0∞}
     {G : E → E} (hG : MemLp G p (volume.restrict S')) {κ : ℝ≥0} (hκ : ‖transvectionL e w‖ ≤ κ) :
@@ -401,8 +422,9 @@ private theorem pullbackDrift_shear_memLp {e w : E} (hew : ⟪e, w⟫_ℝ = 0) {
     (Measure.restrict_mono hmaps.subset_preimage le_rfl)).continuousLinearMap_comp
     (transvectionL e w)
 
-/-- The matrix `A` transformed by the shear `Φ x = x - ⟪e, x⟫ w`, with `‖Φ‖, ‖Φ⁻¹‖ ≤ κ`, is
-uniformly elliptic with constants `λ / κ²` and `κⁿ⁺³ Λ`. -/
+/-- The matrix {lean}`A` transformed by the shear $`\Phi(x) = x - \langle e, x \rangle w`, with
+$`\|\Phi\|, \|\Phi^{-1}\| \le \kappa`, is uniformly elliptic with constants $`\lambda / \kappa^2`
+and $`\kappa^{n+3} \Lambda`. -/
 private theorem uniformlyEllipticOn_pullbackPrincipal_shear {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam κ : ℝ}
     (hA : UniformlyEllipticOn univ (fun _ : E => A) lam Lam) (hT : ‖transvectionL e w‖ ≤ κ)
@@ -421,9 +443,9 @@ private theorem uniformlyEllipticOn_pullbackPrincipal_shear {e w : E} (hew : ⟪
   simp only [one_mul, Fintype.card_fin] at h
   exact h.congr fun x _ => by simp [pullbackPrincipal_apply, ContinuousLinearMap.fderiv]
 
-/-- The coefficient `a ∘ Φ` read through the shear `Φ x = x - ⟪e, x⟫ w`, whose inverse `T` has
-norm at most `κ > 0`: its bilinear form is within `δ` of that of the sheared matrix wherever `a` is
-within `δ / κ²` of `A`. -/
+/-- The coefficient $`a \circ \Phi` read through the shear $`\Phi(x) = x - \langle e, x \rangle w`,
+whose inverse $`T` has norm at most $`\kappa > 0`: its bilinear form is within {lean}`δ` of that of
+the sheared matrix wherever {lean}`a` is within $`\delta / \kappa^2` of {lean}`A`. -/
 private theorem norm_matrixBilinearForm_pullbackPrincipal_shear_sub_le {e w : E}
     (hew : ⟪e, w⟫_ℝ = 0) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {δ κ : ℝ} {x : E} (hκ : 0 < κ)
@@ -458,8 +480,9 @@ private theorem norm_matrixBilinearForm_pullbackPrincipal_shear_sub_le {e w : E}
         rw [norm_transvectionL_comm]
         ring
 
-/-- The transformed coefficient `a ∘ Φ`, conjugated by the shear `Φ x = x - ⟪e, x⟫ w`, is
-measurable on `S` when `a` is measurable on a set `S' ⊇ Φ(S)`. -/
+/-- The transformed coefficient $`a \circ \Phi`, conjugated by the shear
+$`\Phi(x) = x - \langle e, x \rangle w`, is measurable on {lean}`S` when {lean}`a` is measurable on
+a set $`S' \supseteq \Phi(S)`. -/
 private theorem aestronglyMeasurable_pullbackPrincipal_shear {e w : E} (hew : ⟪e, w⟫_ℝ = 0)
     {S S' : Set E} (hmaps : MapsTo (transvectionL e (-w)) S S')
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -477,12 +500,13 @@ private theorem aestronglyMeasurable_pullbackPrincipal_shear {e w : E} (hew : �
 
 /-! ### The estimate -/
 
-/-- **The conormal shear of a symmetric elliptic matrix.** Let `A` be symmetric and uniformly
-elliptic with constants `λ, Λ`, let `ν ≠ 0` and let `s` be the conormal shear vector of `A` and
-`ν`. Then `⟪ν, -s⟫ = 0`, the shear `T x = x - ⟪ν, x⟫ s` and its inverse `Φ` have norm at most
-`1 + |Λ / λ|`, and the matrix `A` transformed by `Φ` is invariant under the reflection in `ν⊥`.
-This collects the facts of `TauCeti.Analysis.PDE.Ellipticity.ConormalShear` in the form used
-below. -/
+/-- *The conormal shear of a symmetric elliptic matrix.* Let {lean}`A` be symmetric and uniformly
+elliptic with constants $`\lambda, \Lambda`, let $`\nu \ne 0` and let $`s` be the conormal shear
+vector of {lean}`A` and {lean}`ν`. Then $`\langle \nu, -s \rangle = 0`, the shear
+$`T(x) = x - \langle \nu, x \rangle s` and its inverse $`\Phi` have norm at most
+$`1 + |\Lambda / \lambda|`, and the matrix {lean}`A` transformed by $`\Phi` is invariant under the
+reflection in $`\nu\bot`. This collects the facts of
+{module}`TauCeti.Analysis.PDE.Ellipticity.ConormalShear` in the form used below. -/
 private theorem conormalShearVector_spec {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {lam Lam : ℝ} {ν : E} (hν : ν ≠ 0) (hA : UniformlyEllipticOn univ (fun _ : E => A) lam Lam)
     (hAs : A.IsSymm) :
@@ -507,16 +531,16 @@ private theorem conormalShearVector_spec {A : Matrix (Fin (n + 1)) (Fin (n + 1))
   exact (norm_transvectionL_conormalShearVector_right_le hA.pos hν (hA.lower_bound (mem_univ 0))
     (hA.upper_bound (mem_univ 0))).trans hκ
 
-/-- The open half-ball `B(y₀, R) ∩ H`, as an infimum of open sets, is the intersection of the ball
-with `H`. -/
+/-- The open half-ball $`B(y_0, R) \cap H`, as an infimum of open sets, is the intersection of the
+ball with {lean}`H`. -/
 private theorem coe_ball_inf (y₀ : E) (R : ℝ) (H : Opens E) :
     (((⟨ball y₀ R, isOpen_ball⟩ : Opens E) ⊓ H : Opens E) : Set E) = ball y₀ R ∩ H := by
   rw [Opens.coe_inf, Opens.coe_mk]
 
-/-- `W^{1,p}` regularity on a half-ball centred on the boundary hyperplane, for coefficients close
-to a reflection-invariant elliptic matrix: `w ∈ H¹(B(y₀, R))` vanishes off `H` and solves the
-equation in `B(y₀, R) ∩ H`, tested against `H¹₀(B(y₀, R) ∩ H)`. The bound is finite as soon as
-`G ∈ Lᵖ`, since `∇w ∈ L²`. -/
+/-- $`W^{1,p}` regularity on a half-ball centred on the boundary hyperplane, for coefficients close
+to a reflection-invariant elliptic matrix: $`w \in H^1(B(y_0, R))` vanishes off $`H` and solves the
+equation in $`B(y_0, R) \cap H`, tested against $`H^1_0(B(y_0, R) \cap H)`. The bound is finite as
+soon as $`G \in L^p`, since $`\nabla w \in L^2`. -/
 private theorem exists_eLpNorm_gradient_ball_inter_le_of_reflection {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -614,11 +638,12 @@ private theorem exists_eLpNorm_gradient_ball_inter_le_of_reflection {p : ℝ≥0
 
 /-! ### Transporting a half-ball problem along the shear -/
 
-/-- **A half-ball problem along the shear.** Let `Φ x = x + ⟪ν, x⟫ s` with `⟪ν, s⟫ = 0` and
-`‖Φ‖ ≤ κ`, with inverse `T`, and let `y₀` lie on the boundary hyperplane of `H`. If
-`w ∈ H¹(B(y₀, R))` vanishes off `H` and solves `-∂ᵢ(aⁱʲ ∂ⱼw) = -div G` in `B(y₀, R) ∩ H`, then
-`w ∘ Φ`, on the ball `B(T y₀, R / κ)` that `Φ` maps into `B(y₀, R)`, vanishes off `H` and solves
-the transformed equation in `B(T y₀, R / κ) ∩ H`. -/
+/-- *A half-ball problem along the shear.* Let $`\Phi(x) = x + \langle \nu, x \rangle s` with
+$`\langle \nu, s \rangle = 0` and $`\|\Phi\| \le \kappa`, with inverse $`T`, and let {lean}`y₀` lie
+on the boundary hyperplane of {lean}`H`. If $`w \in H^1(B(y_0, R))` vanishes off {lean}`H` and
+solves $`-\partial_i(a^{ij} \partial_j w) = -\operatorname{div} G` in $`B(y_0, R) \cap H`, then
+$`w \circ \Phi`, on the ball $`B(T y_0, R / \kappa)` that $`\Phi` maps into $`B(y_0, R)`, vanishes
+off {lean}`H` and solves the transformed equation in $`B(T y_0, R / \kappa) \cap H`. -/
 private theorem exists_shear_ball {H : Opens E} {ν y₀ s : E} {c₀ R : ℝ} {κ : ℝ≥0}
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hνs : ⟪ν, -s⟫_ℝ = 0)
     (hΦ : ‖transvectionL ν (-(-s))‖ ≤ κ) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -688,10 +713,11 @@ private theorem exists_shear_ball {H : Opens E} {ν y₀ s : E} {c₀ R : ℝ} {
       (SetLike.coe_subset_coe.mpr hB₁U') (gradient_shearCompOnL_ae hνs hU'B w)] with x h1 h2
     rw [h1, h2]
 
-/-- **Back along the shear.** Let `T x = x - ⟪ν, x⟫ s` with `⟪ν, s⟫ = 0` and `‖T‖ ≤ κ`, with
-inverse `Φ`. If `g₁ = Φ* (g ∘ Φ)` almost everywhere on `B(T y₀, r)`, then `g = T* (g₁ ∘ T)` on
-`B(y₀, r / κ) ∩ H`, which `T` maps into `B(T y₀, r) ∩ H`, so
-`‖g‖_{Lᵖ(B(y₀, r / κ) ∩ H)} ≤ κ ‖g₁‖_{Lᵖ(B(T y₀, r) ∩ H)}`. -/
+/-- *Back along the shear.* Let $`T(x) = x - \langle \nu, x \rangle s` with
+$`\langle \nu, s \rangle = 0` and $`\|T\| \le \kappa`, with inverse $`\Phi`. If
+$`g_1 = \Phi^* (g \circ \Phi)` almost everywhere on $`B(T y_0, r)`, then $`g = T^* (g_1 \circ T)` on
+$`B(y_0, r / \kappa) \cap H`, which $`T` maps into $`B(T y_0, r) \cap H`, so
+$`\|g\|_{L^p(B(y_0, r / \kappa) \cap H)} \le \kappa \|g_1\|_{L^p(B(T y_0, r) \cap H)}`. -/
 private theorem eLpNorm_ball_div_inter_le_of_ae_eq_adjoint {H : Opens E} {ν y₀ s : E} {c₀ r : ℝ}
     {κ : ℝ≥0} (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hνs : ⟪ν, -s⟫_ℝ = 0)
     (hT : ‖transvectionL ν (-s)‖ ≤ κ) {g g₁ : E → E}
@@ -720,9 +746,10 @@ private theorem eLpNorm_ball_div_inter_le_of_ae_eq_adjoint {H : Opens E} {ν y�
   exact (eLpNorm_congr_ae hg).trans_le ((measurePreserving_transvectionL volume hνs)
     |>.eLpNorm_clm_comp_restrict_le_of_mapsTo hBm hmapsT hTa g₁ p)
 
-/-- The `W^{1,p}` estimate on a half-ball for coefficients close to a symmetric elliptic matrix,
+/-- The $`W^{1,p}` estimate on a half-ball for coefficients close to a symmetric elliptic matrix,
 obtained from the reflection-invariant case by the conormal shear: the estimate holds on the
-concentric half-ball of radius `θ R`, with `θ` depending only on `λ` and `Λ`. -/
+concentric half-ball of radius $`\theta R`, with $`\theta` depending only on $`\lambda` and
+$`\Lambda`. -/
 private theorem exists_eLpNorm_gradient_ball_inter_le_of_isSymm {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧
@@ -817,9 +844,10 @@ private theorem exists_eLpNorm_gradient_ball_inter_le_of_isSymm {p : ℝ≥0∞}
         push_cast
         ring
 
-/-- The `W^{1,p}` estimate on a half-ball for coefficients close to an elliptic matrix, not
-necessarily symmetric: the constant antisymmetric part `K` of the matrix does not change the energy
-form against `H¹₀(B(y₀, R) ∩ H)`, so subtracting it reduces the estimate to the symmetric case. -/
+/-- The $`W^{1,p}` estimate on a half-ball for coefficients close to an elliptic matrix, not
+necessarily symmetric: the constant antisymmetric part $`K` of the matrix does not change the energy
+form against $`H^1_0(B(y_0, R) \cap H)`, so subtracting it reduces the estimate to the symmetric
+case. -/
 private theorem exists_eLpNorm_gradient_ball_inter_le {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ∞)
     (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧
@@ -861,13 +889,14 @@ private theorem exists_eLpNorm_gradient_ball_inter_le {p : ℝ≥0∞} (hp : 2 <
     exact (ha y hy hyH).trans (min_le_left _ _)
   · rw [energyFormH1_add_const_eq_of_transpose_eq_neg (b := 0) (c := 0) hcoeff hKt, hweq v]
 
-/-- **Extension across a flat boundary portion.** Let `Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)` and let
-`u ∈ H¹(Ω)` vanish on the flat boundary portion `∂Ω ∩ B(y₀, 2R)`, in the sense that `χ u ∈ H¹₀(Ω)`
-for every smooth `χ` compactly supported in `B(y₀, 2R)`. Then there is `w ∈ H¹(B(y₀, R))` vanishing
-off `H` whose gradient agrees with that of `u` on `B(y₀, R) ∩ H`. If `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested against test functions, with `a` bounded and `G ∈ L²`
-on `B(y₀, R) ∩ H`, then `w` solves the same equation in `B(y₀, R) ∩ H`, tested against
-`H¹₀(B(y₀, R) ∩ H)`. -/
+/-- *Extension across a flat boundary portion.* Let $`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`
+and let $`u \in H^1(\Omega)` vanish on the flat boundary portion $`\partial\Omega \cap B(y_0, 2R)`,
+in the sense that $`\chi u \in H^1_0(\Omega)` for every smooth $`\chi` compactly supported in
+$`B(y_0, 2R)`. Then there is $`w \in H^1(B(y_0, R))` vanishing off {lean}`H` whose gradient agrees
+with that of {lean}`u` on $`B(y_0, R) \cap H`. If {lean}`u` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in {lean}`Ω`, tested against test
+functions, with {lean}`a` bounded and $`G \in L^2` on $`B(y_0, R) \cap H`, then $`w` solves the same
+equation in $`B(y_0, R) \cap H`, tested against $`H^1_0(B(y_0, R) \cap H)`. -/
 private theorem exists_w1p_ball_forall_energyFormH1_eq {Ω H : Opens E} {y₀ : E} {R Lam : ℝ}
     (hR : 0 < R) (hΩ : (Ω : Set E) ∩ ball y₀ (2 * R) = (H : Set E) ∩ ball y₀ (2 * R))
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hLam : 0 ≤ Lam)
@@ -928,8 +957,8 @@ private theorem exists_w1p_ball_forall_energyFormH1_eq {Ω H : Opens E} {y₀ : 
       with x h1 h2
     rw [← h1, hwu, h2]
 
-/-- Local `W^{1,p}` regularity near a flat boundary portion, for `ν ≠ 0` and `0 < R`: the odd
-reflection reduces it to the estimate on a half-ball, applied to the extension of `u` by zero. -/
+/-- Local $`W^{1,p}` regularity near a flat boundary portion, for $`\nu \ne 0` and $`0 < R`: the odd
+reflection reduces it to the estimate on a half-ball, applied to the extension of $`u` by zero. -/
 private theorem exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_pos {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧ θ ≤ 1 ∧
@@ -994,25 +1023,28 @@ private theorem exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_o
     have hGfin := hGp.eLpNorm_ne_top
     finiteness
 
-/-- **Local `W^{1,p}` regularity near a flat boundary portion.** Let `2 < p < ∞` and
-`0 < λ ≤ Λ`. There are constants `C`, `δ > 0` and `0 < θ ≤ 1`, depending only on `n`, `p`, `λ`
-and `Λ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}`, let `y₀` lie on its boundary
-hyperplane, and let `Ω` be open with `Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`, so that inside
-`B(y₀, 2R)` the boundary of `Ω` is flat. Let `A` be a constant matrix, uniformly elliptic with
-constants `λ, Λ` and not necessarily symmetric, and let `a` be measurable on `Ω ∩ B(y₀, R)` with
-bilinear form within `δ` of that of `A`, in operator norm, there. Let `u ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in `Ω`, tested against test functions, and vanish on the flat
-boundary portion: `χ u ∈ H¹₀(Ω)` for every smooth `χ` compactly supported in `B(y₀, 2R)`. If
-`G ∈ Lᵖ(Ω ∩ B(y₀, R))`, then `∇u ∈ Lᵖ(Ω ∩ B(y₀, θR))` and
+/-- *Local $`W^{1,p}` regularity near a flat boundary portion.* Let $`2 < p < \infty` and
+$`0 < \lambda \le \Lambda`. There are constants $`C`, $`\delta > 0` and $`0 < \theta \le 1`,
+depending only on {lean}`n`, {lean}`p`, $`\lambda` and $`\Lambda`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, let $`y_0` lie on its boundary hyperplane, and let
+$`\Omega` be open with $`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`, so that inside $`B(y_0, 2R)`
+the boundary of $`\Omega` is flat. Let $`A` be a constant matrix, uniformly elliptic with constants
+$`\lambda, \Lambda` and not necessarily symmetric, and let $`a` be measurable on
+$`\Omega \cap B(y_0, R)` with bilinear form within $`\delta` of that of $`A`, in operator norm,
+there. Let $`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G`
+weakly in $`\Omega`, tested against test functions, and vanish on the flat boundary portion:
+$`\chi u \in H^1_0(\Omega)` for every smooth $`\chi` compactly supported in $`B(y_0, 2R)`. If
+$`G \in L^p(\Omega \cap B(y_0, R))`, then $`\nabla u \in L^p(\Omega \cap B(y_0, \theta R))` and
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(y₀, θR))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(y₀, R))} + |B(y₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(y₀, R))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(y_0, \theta R))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(y_0, R))} + |B(y_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(y_0, R))})`.
 
-Nothing is assumed about the integrability of `u` or `∇u` beyond `u ∈ H¹(Ω)`, about the rest of
-`∂Ω`, nor about `a` away from `B(y₀, R) ∩ H`. For coefficients continuous up to the flat boundary
-portion, `A` can be their value at `y₀` and `R` small. This is the boundary counterpart of the
-interior statement `TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`. For
-`ν = 0` or `R ≤ 0` the set `Ω ∩ B(y₀, θR)` is empty, so these cases need no hypothesis. -/
+Nothing is assumed about the integrability of $`u` or $`\nabla u` beyond $`u \in H^1(\Omega)`, about
+the rest of $`\partial\Omega`, nor about $`a` away from $`B(y_0, R) \cap H`. For coefficients
+continuous up to the flat boundary portion, $`A` can be their value at $`y_0` and $`R` small. This
+is the boundary counterpart of the interior statement
+{name}`TauCeti.PDE.exists_memLp_gradient_ball_and_eLpNorm_le_of_norm_sub_le`. For $`\nu = 0` or
+$`R \le 0` the set $`\Omega \cap B(y_0, \theta R)` is empty, so these cases need no hypothesis. -/
 theorem exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le {p : ℝ≥0∞} (hp : 2 < p)
     (hp_top : p ≠ ∞) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧ θ ≤ 1 ∧
@@ -1061,22 +1093,25 @@ theorem exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le {p : ℝ�
   rw [hempty, Measure.restrict_empty, eLpNorm_measure_zero]
   exact ⟨memLp_measure_zero, zero_le⟩
 
-/-- **Local `W^{1,p}` regularity near a flat boundary portion, normalized by the ellipticity
-constant.** Let `2 < p < ∞` and fix `ratio`. There are constants `C`, `δ > 0` and `0 < θ ≤ 1`,
-depending only on `n`, `p` and `ratio`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}`,
-let `y₀` lie on its boundary hyperplane, and let `Ω` be open with
-`Ω ∩ B(y₀, 2R) = H ∩ B(y₀, 2R)`. Let `A` be a constant matrix, uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, and let `a` be measurable on `Ω ∩ B(y₀, R)` with bilinear form within `δ λ`
-of that of `A`, in operator norm, there. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly in
-`Ω`, tested against test functions, and vanish on the flat boundary portion: `χ u ∈ H¹₀(Ω)` for
-every smooth `χ` compactly supported in `B(y₀, 2R)`. If `G ∈ Lᵖ(Ω ∩ B(y₀, R))`, then
-`∇u ∈ Lᵖ(Ω ∩ B(y₀, θR))` and
+/-- *Local $`W^{1,p}` regularity near a flat boundary portion, normalized by the ellipticity
+constant.* Let $`2 < p < \infty` and fix {lean}`ratio`. There are constants $`C`, $`\delta > 0` and
+$`0 < \theta \le 1`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following
+property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, let $`y_0` lie on its boundary
+hyperplane, and let $`\Omega` be open with $`\Omega \cap B(y_0, 2R) = H \cap B(y_0, 2R)`. Let $`A`
+be a constant matrix, uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, and let $`a` be measurable on
+$`\Omega \cap B(y_0, R)` with bilinear form within $`\delta \lambda` of that of $`A`, in operator
+norm, there. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly in $`\Omega`, tested against test
+functions, and vanish on the flat boundary portion: $`\chi u \in H^1_0(\Omega)` for every smooth
+$`\chi` compactly supported in $`B(y_0, 2R)`. If $`G \in L^p(\Omega \cap B(y_0, R))`, then
+$`\nabla u \in L^p(\Omega \cap B(y_0, \theta R))` and
 
-`‖∇u‖_{Lᵖ(Ω ∩ B(y₀, θR))} ≤`
-`  C (‖G‖_{Lᵖ(Ω ∩ B(y₀, R))} / λ + |B(y₀, R)|^(1/p - 1/2) ‖∇u‖_{L²(Ω ∩ B(y₀, R))})`.
+$`\|\nabla u\|_{L^p(\Omega \cap B(y_0, \theta R))} \le`
+$`C (\|G\|_{L^p(\Omega \cap B(y_0, R))} / \lambda + |B(y_0, R)|^{1/p - 1/2} \|\nabla u\|_{L^2(\Omega \cap B(y_0, R))})`.
 
-Compare `TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`, whose
-constants depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le`, whose
+constants depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_memLp_gradient_inter_ball_and_eLpNorm_le_of_norm_sub_le_of_le_mul {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ∞) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ θ : ℝ, 0 < δ ∧ 0 < θ ∧ θ ≤ 1 ∧

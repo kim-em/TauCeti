@@ -17,34 +17,38 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Flattening
 import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates near a curved boundary for divergence-form equations
 
-Let `Ω ⊆ ℝ^{n+1}` be open and let `x₀` be a boundary point near which `∂Ω` is a `C^{1,α}`
-hypersurface. Let `u ∈ H¹(W)`, on an open set `W` containing a ball around `x₀`, vanish on
-`W ∖ Ω` and solve
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be open and let $`x_0` be a boundary point near which
+$`\partial\Omega` is a $`C^{1,\alpha}` hypersurface. Let $`u \in H^1(W)`, on an open set $`W`
+containing a ball around $`x_0`, vanish on $`W \setminus \Omega` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `W ∩ Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`W \cap \Omega`,
 
-so that `u` has zero boundary values on `∂Ω` near `x₀`. This file proves the `C^{1,β}` estimate for
-`u` up to the boundary near `x₀`, for coefficients `a` and fields `G` that are `α`-Hölder on
-`closure Ω` and data `f ∈ L^q`: for `0 < β < 1` with `β ≤ α` and `β ≤ 1 - (n + 1) / q`, the gradient
-`∇u` agrees almost everywhere near `x₀` with a function `g` that is `β`-Hölder on `closure Ω` near
-`x₀`, with Hölder constant and supremum at most
+so that $`u` has zero boundary values on $`\partial\Omega` near $`x_0`. This file proves the
+$`C^{1,\beta}` estimate for $`u` up to the boundary near $`x_0`, for coefficients $`a` and fields
+$`G` that are $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)` and data $`f \in L^q`: for
+$`0 < \beta < 1` with $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, the gradient $`\nabla u`
+agrees almost everywhere near $`x_0` with a function $`g` that is $`\beta`-Hölder on
+$`\operatorname{closure}(\Omega)` near $`x_0`, with Hölder constant and supremum at most
 
-`C (K_G + ‖f‖_{L^q} + ‖u‖_{H¹(W)})`,
+$`C (K_G + \|f\|_{L^q} + \|u\|_{H^1(W)})`,
 
-where `K_G` is the Hölder constant of `G` and `C` depends on the boundary chart, `n`, `α`, `β`, `q`,
-the ellipticity constants of `a` and a bound for its Hölder constant, but not on `u`, `a`, `G` or
-`f` otherwise. The estimate is stated in a flattening chart
-(`TauCeti.PDE.exists_holderOnWith_gradient_of_isChangeOfVariables`) and for a boundary that is
-locally the graph of a `C¹` function with `α`-Hölder derivative
-(`TauCeti.PDE.exists_holderOnWith_gradient_of_graph`). This is the boundary version of the
+where $`K_G` is the Hölder constant of $`G` and $`C` depends on the boundary chart, $`n`, $`\alpha`,
+$`\beta`, $`q`, the ellipticity constants of $`a` and a bound for its Hölder constant, but not on
+$`u`, $`a`, $`G` or $`f` otherwise. The estimate is stated in a flattening chart
+({forward}`TauCeti.PDE.exists_holderOnWith_gradient_of_isChangeOfVariables`) and for a boundary that
+is locally the graph of a $`C^1` function with $`\alpha`-Hölder derivative
+({forward}`TauCeti.PDE.exists_holderOnWith_gradient_of_graph`). This is the boundary version of the
 divergence-form Schauder estimate, whose interior and flat-boundary cases are
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm`
 and
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`.
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_restrict_gradient_of_holderOnWith_of_memLp`.
 The uniformity of the constant over the coefficients is what compactness arguments for families of
 operators, such as rescalings at a boundary point, need.
 
@@ -52,43 +56,46 @@ operators, such as rescalings at a boundary point, need.
 
 The boundary is flattened, as in Gilbarg–Trudinger, Section 6.2 and the proof of Theorem 8.33.
 
-* **Flattening.** Let `Φ` map a neighbourhood `U'` of a point `y₀` of the hyperplane
-  `{⟪y, ν⟫ = c₀}` onto a neighbourhood `U` of `x₀ = Φ y₀`, with inverse `Ψ`, carrying the open
-  half-space `H = {c₀ < ⟪y, ν⟫}` onto `Ω`, both with Jacobian determinant one and `DΨ` `α`-Hölder.
-  The flattened function `v = u ∘ Φ` lies in `H¹` of a ball `B` around `y₀`, vanishes on `B ∖ H`,
-  and solves `-∂ᵢ(a'ⁱʲ ∂ⱼv) = f' - div G'` weakly on `B ∩ H`
-  (`TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`), where
-  `a' = DΨ(Φ ·) (a ∘ Φ) DΨ(Φ ·)ᵀ`, `G' = DΨ(Φ ·) (G ∘ Φ - G x₀)` and `f' = f ∘ Φ`. These are
-  uniformly elliptic and `α`-Hölder on the closed half-ball, with explicit constants
-  (`TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`,
-  `TauCeti.PDE.holderOnWith_pullbackDrift`), and `‖f'‖_{L^q} ≤ ‖f‖_{L^q}`
-  (`TauCeti.PDE.eLpNorm_pullbackDensity_le`).
-* **Folding.** The flat estimate asks for the coefficients on a full ball, so `a'` and `G'` are
-  extended across the hyperplane by composing with the fold `y ↦ y` on the closed half-space and
-  `y ↦` its mirror image elsewhere, which is `1`-Lipschitz
-  (`TauCeti.lipschitzWith_one_ite_hyperplaneReflection`). The extension does not change the
-  equation, which only sees `B ∩ H`.
-* **The flat estimate.** The precise representative `P` of `∇v` for the Lebesgue measure on `H`
-  is `β`-Hölder on a closed half-ball by the flat-boundary estimate. Its supremum there follows
-  from the Hölder bound and the `L²` norm of `∇v`, since `H` fills at least half of every ball
-  centred in its closure.
-* **Back to `Ω`.** By the chain rule `∇u(x) = DΨ(x)* P(Ψ x)` for almost every `x ∈ Ω` near `x₀`,
-  and the right-hand side is `β`-Hölder on `closure Ω` near `x₀`, since `Ψ` is Lipschitz and maps
-  `closure Ω` into the closed half-space.
+* *Flattening.* Let $`\Phi` map a neighbourhood $`U'` of a point $`y_0` of the hyperplane
+  $`\{\langle y, \nu \rangle = c_0\}` onto a neighbourhood $`U` of $`x_0 = \Phi y_0`, with inverse
+  $`\Psi`, carrying the open half-space $`H = \{c_0 < \langle y, \nu \rangle\}` onto $`\Omega`, both
+  with Jacobian determinant one and $`D\Psi` $`\alpha`-Hölder. The flattened function
+  $`v = u \circ \Phi` lies in $`H^1` of a ball $`B` around $`y_0`, vanishes on $`B \setminus H`, and
+  solves $`-\partial_i(a'^{ij} \partial_j v) = f' - \operatorname{div} G'` weakly on $`B \cap H`
+  ({name}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`), where
+  $`a' = D\Psi(\Phi(\cdot)) (a \circ \Phi) D\Psi(\Phi(\cdot))^{T}`,
+  $`G' = D\Psi(\Phi(\cdot)) (G \circ \Phi - G(x_0))` and $`f' = f \circ \Phi`. These are uniformly
+  elliptic and $`\alpha`-Hölder on the closed half-ball, with explicit constants
+  ({name}`TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`,
+  {name}`TauCeti.PDE.holderOnWith_pullbackDrift`), and $`\|f'\|_{L^q} \le \|f\|_{L^q}`
+  ({name}`TauCeti.PDE.eLpNorm_pullbackDensity_le`).
+* *Folding.* The flat estimate asks for the coefficients on a full ball, so $`a'` and $`G'` are
+  extended across the hyperplane by composing with the fold $`y \mapsto y` on the closed half-space
+  and $`y \mapsto` its mirror image elsewhere, which is $`1`-Lipschitz
+  ({name}`TauCeti.lipschitzWith_one_ite_hyperplaneReflection`). The extension does not change the
+  equation, which only sees $`B \cap H`.
+* *The flat estimate.* The precise representative $`P` of $`\nabla v` for the Lebesgue measure on
+  $`H` is $`\beta`-Hölder on a closed half-ball by the flat-boundary estimate. Its supremum there
+  follows from the Hölder bound and the $`L^2` norm of $`\nabla v`, since $`H` fills at least half
+  of every ball centred in its closure.
+* *Back to $`\Omega`.* By the chain rule $`\nabla u(x) = D\Psi(x)^* P(\Psi(x))` for almost every
+  $`x \in \Omega` near $`x_0`, and the right-hand side is $`\beta`-Hölder on
+  $`\operatorname{closure}(\Omega)` near $`x_0`, since $`\Psi` is Lipschitz and maps
+  $`\operatorname{closure}(\Omega)` into the closed half-space.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
-* `exists_holderOnWith_gradient_of_isChangeOfVariables`: the `C^{1,β}` estimate up to the boundary
-  in a flattening chart.
-* `exists_holderOnWith_gradient_of_graph`: the same near a boundary that is locally the graph of a
-  `C^{1,α}` function.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_gradient_of_isChangeOfVariables)}`exists_holderOnWith_gradient_of_isChangeOfVariables`:
+  the $`C^{1,\beta}` estimate up to the boundary in a flattening chart.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_gradient_of_graph)}`exists_holderOnWith_gradient_of_graph`:
+  the same near a boundary that is locally the graph of a $`C^{1,\alpha}` function.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 6.2 (flattening the boundary) and Theorem 8.33 (the `C^{1,α}` estimate up to the
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 6.2 (flattening the boundary) and Theorem 8.33 (the $`C^{1,\alpha}` estimate up to the
   boundary).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Section 5.4.
@@ -117,12 +124,15 @@ section Equation
 
 variable {L : ℝ}
 
-/-- **The flattened weak equation.** Let `Φ` map the flat piece `B ⊓ H` onto `D ⊆ W ⊓ Ω`, with
-inverse `Ψ`, both changes of variables with Jacobian determinant one. If `u` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `W ⊓ Ω`, tested against test functions, then the flattened
-function `u ∘ Φ` solves `-∂ᵢ(a'ⁱʲ ∂ⱼu') = f' - div G'` weakly on `B ⊓ H`, tested against test
-functions, with `a' = pullbackPrincipal Φ a`, `f' = pullbackDensity Φ f` and the transformed field
-`G' = pullbackDrift Φ (G - c)` of `G` minus any constant `c`. -/
+/-- *The flattened weak equation.* Let {lean}`Φ` map the flat piece $`B \sqcap H` onto
+$`D \subseteq W \sqcap \Omega`, with inverse {lean}`Ψ`, both changes of variables with Jacobian
+determinant one. If {lean}`u` solves $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G`
+weakly on $`W \sqcap \Omega`, tested against test functions, then the flattened function
+$`u \circ \Phi` solves $`-\partial_i(a'^{ij} \partial_j u') = f' - \operatorname{div} G'` weakly on
+$`B \sqcap H`, tested against test functions, with
+$`a' = \operatorname{pullbackPrincipal}(\Phi, a)`, $`f' = \operatorname{pullbackDensity}(\Phi, f)`
+and the transformed field $`G' = \operatorname{pullbackDrift}(\Phi, G - c)` of {lean}`G` minus any
+constant {lean}`c`. -/
 private theorem energyFormH1_restrictL_w1pCompL_eq
     {W B V D H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (hVW : V ≤ W) (hDWΩ : D ≤ W ⊓ Ω)
     (hΦB : Wkp.IsChangeOfVariables 1 B V Φ L 1) (hΦD : Wkp.IsChangeOfVariables 1 (B ⊓ H) D Φ L 1)
@@ -184,11 +194,12 @@ end Equation
 
 section Flat
 
-/-- **Sup bound for the precise representative of a gradient at a flat boundary.** If the
-precise representative `P` of `∇v` for the Lebesgue measure on the half-space `H` is `β`-Hölder
-with constant `K` on a set `S` containing a point `y` of the closed half-space together with
-`closedBall y R ∩ H`, and `closedBall y R ⊆ B`, then
-`‖P y‖ ≤ K R^β + ‖∇v‖_{L²(B)} √(2 / |B_R|)`, where `|B_R|` is the volume of a ball of radius `R`. -/
+/-- *Sup bound for the precise representative of a gradient at a flat boundary.* If the precise
+representative $`P` of $`\nabla v` for the Lebesgue measure on the half-space {lean}`H` is
+{lean}`β`-Hölder with constant {lean}`K` on a set {lean}`S` containing a point {lean}`y` of the
+closed half-space together with {lean}`closedBall y R ∩ H`, and {lean}`closedBall y R ⊆ B`, then
+$`\|P y\| \le K R^{\beta} + \|\nabla v\|_{L^2(B)} \sqrt{2 / |B_R|}`, where $`|B_R|` is the volume of
+a ball of radius {lean}`R`. -/
 private theorem norm_preciseRepresentative_le_of_holderOnWith {H B : Opens
     (EuclideanSpace ℝ (Fin (n + 1)))} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (v : W1p volume B 2) {S : Set (EuclideanSpace ℝ (Fin (n + 1)))} {K β : ℝ≥0}
@@ -241,13 +252,16 @@ private theorem norm_preciseRepresentative_le_of_holderOnWith {H B : Opens
         rw [show ‖W1p.gradient v‖ ^ 2 / (ω / 2) = ‖W1p.gradient v‖ ^ 2 * (2 / ω) by ring,
           Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (norm_nonneg _)]
 
-/-- **The flat estimate on a ball.** Let `B = B(y₀, r)` and let `H = {c₀ < ⟪y, ν⟫}`. There is a
-constant `C`, depending only on `n`, `α`, `β`, `q`, `λ`, `Λ`, `M` and `r`, such that whenever
-`v ∈ H¹(B)` vanishes on `B ∖ H` and solves `-∂ᵢ(aⁱʲ ∂ⱼv) = f - div G` weakly on `B ∩ H`, with `a`
-uniformly elliptic and `a`, `G` Hölder on `B`, the precise representative `P` of `∇v` for the
-Lebesgue measure on `H` is `β`-Hölder on `closedBall y₀ (r / 2) ∩ closure H` with constant `C Q`,
-and bounded by `C Q` on `closedBall y₀ (r / 4) ∩ closure H`, where
-`Q = K_G + ‖f‖_{L^q(B ∩ H)} + ‖∇v‖_{L²(B)}`. -/
+/-- *The flat estimate on a ball.* Let $`B = B(y_0, r)` and let
+$`H = \{c_0 < \langle y, \nu \rangle\}`. There is a constant $`C`, depending only on {lean}`n`,
+{lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda`, {lean}`M` and {lean}`r`, such that whenever
+$`v \in H^1(B)` vanishes on $`B \setminus H` and solves
+$`-\partial_i(a^{ij} \partial_j v) = f - \operatorname{div} G` weakly on $`B \cap H`, with $`a`
+uniformly elliptic and $`a`, $`G` Hölder on {lean}`B`, the precise representative $`P` of
+$`\nabla v` for the Lebesgue measure on {lean}`H` is {lean}`β`-Hölder on
+{lean}`closedBall y₀ (r / 2) ∩ closure H` with constant $`C Q`, and bounded by $`C Q` on
+{lean}`closedBall y₀ (r / 4) ∩ closure H`, where
+$`Q = K_G + \|f\|_{L^q(B \cap H)} + \|\nabla v\|_{L^2(B)}`. -/
 private theorem exists_holderOnWith_preciseRepresentative_and_norm_le
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal) {H B : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -348,11 +362,13 @@ section Back
 
 variable {L : ℝ} {α : ℝ≥0}
 
-/-- **Hölder and sup bounds for the unflattened gradient.** If `P` is `β`-Hölder with constant
-`K` and bounded by `K` on `S'`, `Ψ` is `L`-Lipschitz on `T ⊆ U` and maps `T` into `S'`, and `DΨ` is
-`α`-Hölder on `U` with constant `K_T` and `‖DΨ‖ ≤ L`, then for `β ≤ α` the field
-`g x = DΨ(x)* P(Ψ x)` is `β`-Hölder on `T` and bounded there, with constants
-`(L c L^β + c K_T D^(α - β) + L c) Q` whenever `K ≤ c Q`, where `D` bounds the distances in `T`. -/
+/-- *Hölder and sup bounds for the unflattened gradient.* If {lean}`P` is {lean}`β`-Hölder with
+constant {lean}`K` and bounded by {lean}`K` on {lean}`S'`, {lean}`Ψ` is {lean}`L`-Lipschitz on
+$`T \subseteq U` and maps {lean}`T` into {lean}`S'`, and $`D\Psi` is {lean}`α`-Hölder on {lean}`U`
+with constant $`K_T` and $`\|D\Psi\| \le L`, then for $`\beta \le \alpha` the field
+$`g(x) = D\Psi(x)^* P(\Psi(x))` is {lean}`β`-Hölder on {lean}`T` and bounded there, with constants
+$`(L c L^{\beta} + c K_T D^{\alpha - \beta} + L c) Q` whenever $`K \le c Q`, where {lean}`D` bounds
+the distances in {lean}`T`. -/
 private theorem holderOnWith_adjoint_fderiv_apply_comp
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1) (hL : 0 ≤ L)
     {T S' : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hTU : T ⊆ U) {D : ℝ≥0}
@@ -396,9 +412,9 @@ private theorem holderOnWith_adjoint_fderiv_apply_comp
     nlinarith [mul_le_mul_of_nonneg_left hKQ' hL, mul_nonneg (mul_nonneg (mul_nonneg hL hc) hLβ) hQ,
       mul_nonneg (mul_nonneg hc hKD) hQ]
 
-/-- **The gradient on the curved side.** If `P` agrees almost everywhere on `B ∩ H` with the
-gradient of the flattened function `v = u ∘ Φ`, then `∇u(x) = DΨ(x)* P(Ψ x)` for almost every
-`x ∈ D = Φ (B ∩ H)`. -/
+/-- *The gradient on the curved side.* If {lean}`P` agrees almost everywhere on $`B \cap H` with the
+gradient of the flattened function $`v = u \circ \Phi`, then $`\nabla u(x) = D\Psi(x)^* P(\Psi(x))`
+for almost every $`x \in D = \Phi (B \cap H)`. -/
 private theorem ae_gradient_eq_adjoint_fderiv_apply
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U)
@@ -434,9 +450,10 @@ section Main
 
 variable {L : ℝ} {α : ℝ≥0}
 
-/-- **Radii for a flattening chart.** Around a point `y₀ ∈ U'` there are a radius `r` with
-`B(y₀, r) ⊆ U'`, on which `Φ` is `L`-Lipschitz and maps into `B(Φ y₀, (L + 1) r)`, and a radius
-`ρ'` with `B(Φ y₀, ρ') ⊆ U`, on which `Ψ` is `L`-Lipschitz and maps into `B(y₀, r / 4)`. -/
+/-- *Radii for a flattening chart.* Around a point $`y_0 \in U'` there are a radius $`r` with
+$`B(y_0, r) \subseteq U'`, on which {lean}`Φ` is {lean}`L`-Lipschitz and maps into
+$`B(\Phi y_0, (L + 1) r)`, and a radius $`\rho'` with $`B(\Phi y_0, \rho') \subseteq U`, on which
+{lean}`Ψ` is {lean}`L`-Lipschitz and maps into $`B(y_0, r / 4)`. -/
 private theorem exists_radii_of_isChangeOfVariables
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
     (hΨΦ : LeftInvOn Ψ Φ U') {y₀ : EuclideanSpace ℝ (Fin (n + 1))} (hy₀ : y₀ ∈ U') :
@@ -473,10 +490,11 @@ private theorem exists_radii_of_isChangeOfVariables
     have h4 : (L + 1) * (r / (4 * (L + 1))) = r / 4 := by field_simp
     nlinarith [dist_nonneg (x := x) (y := Φ y₀)]
 
-/-- **The flattened function vanishes off the half-space.** If `u ∈ H¹(W)` vanishes on `W ∖ Ω`
-and `Φ` maps the part of `U'` in the half-space `H = {c₀ < ⟪y, ν⟫}` onto `Ω ∩ U`, injectively,
-then `u ∘ Φ` vanishes almost everywhere on `B ∖ H`, for every ball `B ⊆ U'` that `Φ` maps into
-`V ⊆ W`. -/
+/-- *The flattened function vanishes off the half-space.* If $`u \in H^1(W)` vanishes on
+$`W \setminus \Omega` and {lean}`Φ` maps the part of {lean}`U'` in the half-space
+$`H = \{c_0 < \langle y, \nu \rangle\}` onto $`\Omega \cap U`, injectively, then $`u \circ \Phi`
+vanishes almost everywhere on $`B \setminus H`, for every ball $`B \subseteq U'` that {lean}`Φ` maps
+into $`V \subseteq W`. -/
 private theorem ae_value_w1pCompL_eq_zero (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨΦ : LeftInvOn Ψ Φ U') (himage : Φ '' ({y | c₀ < ⟪y, ν⟫_ℝ} ∩ U') = (Ω : Set _) ∩ U)
     {W B V H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -499,10 +517,10 @@ private theorem ae_value_w1pCompL_eq_zero (hΦ : Wkp.IsChangeOfVariables 1 U' U 
   have : y' = y := by rw [← hΨΦ hy'.2, hyy', hΨΦ (hrU' hyB)]
   exact (hH y).2 (this ▸ hy'.1)
 
-/-- **The flat data are bounded by the curved data.** For the flattened function `v = u ∘ Φ`,
-the flattened datum `f' = pullbackDensity Φ f` and a constant `c_G`,
-`K_G c_G + ‖f'‖_{L^q(B ∩ H)} + ‖∇v‖_{L²(B)} ≤ max c_G (max 1 L) (K_G + ‖f‖_{L^q(S)} + ‖u‖_{H¹(W)})`
-whenever `Φ` maps `B ∩ H` onto `D ⊆ S`. -/
+/-- *The flat data are bounded by the curved data.* For the flattened function $`v = u \circ \Phi`,
+the flattened datum $`f' = \operatorname{pullbackDensity}(\Phi, f)` and a constant $`c_G`,
+$`K_G c_G + \|f'\|_{L^q(B \cap H)} + \|\nabla v\|_{L^2(B)} \le \max c_G (\max 1 L) (K_G + \|f\|_{L^q(S)} + \|u\|_{H^1(W)})`
+whenever {lean}`Φ` maps $`B \cap H` onto $`D \subseteq S`. -/
 private theorem flat_data_le {W B V D H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΦB : Wkp.IsChangeOfVariables 1 B V Φ L 1) (hΦD : Wkp.IsChangeOfVariables 1 (B ⊓ H) D Φ L 1)
     (hΨD : Wkp.IsChangeOfVariables 1 D (B ⊓ H) Ψ L 1) (hΨΦ : LeftInvOn Ψ Φ (B ⊓ H))
@@ -531,13 +549,14 @@ private theorem flat_data_le {W B V D H : Opens (EuclideanSpace ℝ (Fin (n + 1)
   rw [NNReal.coe_mul]
   nlinarith [KG.coe_nonneg, norm_nonneg u, cG.coe_nonneg]
 
-/-- **The folded flattened coefficients.** Let `Φ` and `Ψ` be mutually inverse changes of
-variables with Jacobian determinant one and `DΨ` `α`-Hölder, let `B(y₀, r) ⊆ U'` be centred on the
-hyperplane `{⟪y, ν⟫ = c₀}`, and let `Φ` be `L`-Lipschitz on `B(y₀, r)` and map its part in the
-closed half-space into `t`. If `a` is uniformly elliptic and `α`-Hölder on `t`, and `G` is
-`α`-Hölder and bounded by `D` on `t`, then the flattened coefficients `pullbackPrincipal Φ a` and
-`pullbackDrift Φ G`, composed with the fold across the hyperplane, are uniformly elliptic and
-`α`-Hölder on all of `B(y₀, r)`, with explicit constants. -/
+/-- *The folded flattened coefficients.* Let {lean}`Φ` and {lean}`Ψ` be mutually inverse changes of
+variables with Jacobian determinant one and $`D\Psi` {lean}`α`-Hölder, let $`B(y_0, r) \subseteq U'`
+be centred on the hyperplane $`\{\langle y, \nu \rangle = c_0\}`, and let {lean}`Φ` be
+{lean}`L`-Lipschitz on $`B(y_0, r)` and map its part in the closed half-space into {lean}`t`. If
+{lean}`a` is uniformly elliptic and {lean}`α`-Hölder on {lean}`t`, and {lean}`G` is {lean}`α`-Hölder
+and bounded by {lean}`D` on {lean}`t`, then the flattened coefficients {lean}`pullbackPrincipal Φ a`
+and {lean}`pullbackDrift Φ G`, composed with the fold across the hyperplane, are uniformly elliptic
+and {lean}`α`-Hölder on all of $`B(y_0, r)`, with explicit constants. -/
 private theorem folded_coefficient_bounds
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U) (hν : ν ≠ 0)
@@ -606,27 +625,31 @@ private theorem folded_coefficient_bounds
       (holderOnWith_pullbackDrift hst hcomp (hΦl.mono inter_subset_left) hTs hTL hJ hJb hG
         hGD).comp hF1.holderOnWith hFs
 
-/-- **Schauder estimate near a curved boundary for divergence-form equations**, in a flattening
-chart. Let `Φ : U' → U` and `Ψ : U → U'` be mutually inverse changes of variables of order one
-with Jacobian determinant one, with `DΨ` `α`-Hölder on `U`, such that `Φ` maps the part of `U'`
-in the half-space `{c₀ < ⟪y, ν⟫}` onto `Ω ∩ U`, and let `y₀ ∈ U'` lie on the boundary
-hyperplane, so that `x₀ = Φ y₀` is a boundary point of `Ω`. Let `0 < β < 1` with `β ≤ α`, let
-`2 ≤ q ≤ ∞` and `β ≤ 1 - (n + 1) / q`, and fix `λ`, `Λ` and `M`. There are radii `ρ, ρ' > 0` and
-a constant `C` such that the following holds for every open `W ⊇ B(x₀, ρ)` and every
-`u ∈ H¹(W)` vanishing on `W ∖ Ω` and solving
+/-- *Schauder estimate near a curved boundary for divergence-form equations*, in a flattening chart.
+Let $`\Phi : U' \to U` and $`\Psi : U \to U'` be mutually inverse changes of variables of order one
+with Jacobian determinant one, with $`D\Psi` {lean}`α`-Hölder on {lean}`U`, such that {lean}`Φ` maps
+the part of {lean}`U'` in the half-space $`\{c_0 < \langle y, \nu \rangle\}` onto $`\Omega \cap U`,
+and let $`y_0 \in U'` lie on the boundary hyperplane, so that $`x_0 = \Phi y_0` is a boundary point
+of {lean}`Ω`. Let $`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and
+$`\beta \le 1 - (n + 1) / q`, and fix $`\lambda`, $`\Lambda` and {lean}`M`. There are radii
+$`\rho, \rho' > 0` and a constant $`C` such that the following holds for every open
+$`W \supseteq B(x_0, \rho)` and every $`u \in H^1(W)` vanishing on $`W \setminus \Omega` and solving
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `W ∩ Ω`
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`W \cap \Omega`
 
-(tested against test functions), where on `closure Ω ∩ B(x₀, ρ)` the coefficient `a` is uniformly
-elliptic with constants `λ, Λ` and `α`-Hölder with constant `K_a ≤ M`, the field `G` is
-`α`-Hölder with constant `K_G`, and `f ∈ L^q(Ω ∩ B(x₀, ρ))`: the gradient `∇u` agrees almost
-everywhere on `Ω ∩ B(x₀, ρ')` with a function `g` that is `β`-Hölder on `closure Ω ∩ B(x₀, ρ')`
-with constant `C Q` and bounded there by `C Q`, where
+(tested against test functions), where on $`\operatorname{closure}(\Omega) \cap B(x_0, \rho)` the
+coefficient $`a` is uniformly elliptic with constants $`\lambda, \Lambda` and {lean}`α`-Hölder with
+constant $`K_a \le M`, the field $`G` is {lean}`α`-Hölder with constant $`K_G`, and
+$`f \in L^q(\Omega \cap B(x_0, \rho))`: the gradient $`\nabla u` agrees almost everywhere on
+$`\Omega \cap B(x_0, \rho')` with a function $`g` that is {lean}`β`-Hölder on
+$`\operatorname{closure}(\Omega) \cap B(x_0, \rho')` with constant $`C Q` and bounded there by
+$`C Q`, where
 
-`Q = K_G + ‖f‖_{L^q(Ω ∩ B(x₀, ρ))} + ‖u‖_{H¹(W)}`.
+$`Q = K_G + \|f\|_{L^q(\Omega \cap B(x_0, \rho))} + \|u\|_{H^1(W)}`.
 
-So `u` is `C^{1,β}` up to the boundary near `x₀`. The constant does not depend on `u`, `a`, `G` or
-`f`, only on the chart, `n`, `α`, `β`, `q`, `λ`, `Λ` and `M`. -/
+So $`u` is $`C^{1,\beta}` up to the boundary near $`x_0`. The constant does not depend on $`u`,
+$`a`, $`G` or $`f`, only on the chart, {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`,
+$`\Lambda` and {lean}`M`. -/
 theorem exists_holderOnWith_gradient_of_isChangeOfVariables
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
@@ -794,18 +817,22 @@ theorem exists_holderOnWith_gradient_of_isChangeOfVariables
     (ae_gradient_eq_adjoint_fderiv_apply hΦ hΨ hΨΦ hΦΨ hVW hD'U hΦB hΨD u
       (W1p.gradient_ae_eq_preciseRepresentative_restrict v B.isOpen inter_subset_left))
 
-/-- **Schauder estimate near a `C^{1,α}` boundary for divergence-form equations.** Suppose that in
-rigid coordinates `e` centred at `x₀ = e⁻¹ 0`, inside the normal cylinder of half-height `h₀` and
-radius `r₀`, the open set `Ω` is the region above the graph of a `C¹` function `γ` with `γ 0 = 0`
-and `α`-Hölder derivative. Let `0 < β < 1` with `β ≤ α`, let `2 ≤ q ≤ ∞` and
-`β ≤ 1 - (n + 1) / q`, and fix `λ`, `Λ` and `M`. There are radii `ρ, ρ' > 0` and a constant `C`
-such that for every open `W ⊇ B(x₀, ρ)` and every `u ∈ H¹(W)` vanishing on `W ∖ Ω` and solving
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `W ∩ Ω`, where on `closure Ω ∩ B(x₀, ρ)` the coefficient `a`
-is uniformly elliptic with constants `λ, Λ` and `α`-Hölder with constant `K_a ≤ M`, the field `G`
-is `α`-Hölder with constant `K_G`, and `f ∈ L^q(Ω ∩ B(x₀, ρ))`, the gradient `∇u` agrees almost
-everywhere on `Ω ∩ B(x₀, ρ')` with a function that is `β`-Hölder on `closure Ω ∩ B(x₀, ρ')` with
-constant `C Q` and bounded there by `C Q`, where
-`Q = K_G + ‖f‖_{L^q(Ω ∩ B(x₀, ρ))} + ‖u‖_{H¹(W)}`. -/
+/-- *Schauder estimate near a $`C^{1,\alpha}` boundary for divergence-form equations.* Suppose that
+in rigid coordinates {lean}`e` centred at $`x_0 = e^{-1} 0`, inside the normal cylinder of
+half-height {lean}`h₀` and radius {lean}`r₀`, the open set {lean}`Ω` is the region above the graph
+of a $`C^1` function {lean}`γ` with {lean}`γ 0 = 0` and {lean}`α`-Hölder derivative. Let
+$`0 < \beta < 1` with $`\beta \le \alpha`, let $`2 \le q \le \infty` and
+$`\beta \le 1 - (n + 1) / q`, and fix $`\lambda`, $`\Lambda` and {lean}`M`. There are radii
+$`\rho, \rho' > 0` and a constant $`C` such that for every open $`W \supseteq B(x_0, \rho)` and
+every $`u \in H^1(W)` vanishing on $`W \setminus \Omega` and solving
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`W \cap \Omega`, where on
+$`\operatorname{closure}(\Omega) \cap B(x_0, \rho)` the coefficient $`a` is uniformly elliptic with
+constants $`\lambda, \Lambda` and {lean}`α`-Hölder with constant $`K_a \le M`, the field $`G` is
+{lean}`α`-Hölder with constant $`K_G`, and $`f \in L^q(\Omega \cap B(x_0, \rho))`, the gradient
+$`\nabla u` agrees almost everywhere on $`\Omega \cap B(x_0, \rho')` with a function that is
+{lean}`β`-Hölder on $`\operatorname{closure}(\Omega) \cap B(x_0, \rho')` with constant $`C Q` and
+bounded there by $`C Q`, where $`Q = K_G + \|f\|_{L^q(\Omega \cap B(x_0, \rho))} + \|u\|_{H^1(W)}`.
+-/
 theorem exists_holderOnWith_gradient_of_graph {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞}
     (hq : 2 ≤ q) (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)

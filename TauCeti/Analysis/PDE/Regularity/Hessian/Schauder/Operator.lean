@@ -14,63 +14,72 @@ public import TauCeti.Analysis.Holder.OpenSet.Zero
 import TauCeti.Analysis.Holder.Coefficient
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Second-order operators in non-divergence form on `C^{2,α}(Ω)`
+# Second-order operators in non-divergence form on $`C^{2,\alpha}(\Omega)`
 
-Let `Ω ⊆ ℝⁿ = EuclideanSpace ℝ ι` be a bounded Lipschitz domain and `α ≤ 1`. For coefficients
-`aⁱʲ`, `bⁱ`, `c` in the bounded `α`-Hölder functions on `Ω`, this file defines the operator
+Let $`\Omega \subseteq \mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` be a bounded
+Lipschitz domain and $`\alpha \le 1`. For coefficients $`a^{ij}`, $`b^i`, $`c` in the bounded
+$`\alpha`-Hölder functions on $`\Omega`, this file defines the operator
 
-`L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u`
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`
 
-as a continuous linear map from the Hölder space `C^{2,α}(Ω)` (`TauCeti.CkHolderSpaceOn 2 α Ω ℝ`)
-to `C^{0,α}(Ω)`, in the form of the bounded `α`-Hölder functions on `Ω`
-(`TauCeti.HolderSpace α Ω ℝ`). These are the spaces and the operator of the method of continuity
-for the Dirichlet problem `L u = f` in `Ω`, `u = 0` on `∂Ω` (Gilbarg–Trudinger, Theorem 6.8, and
-Theorem 6.14 on domains with `C^{2,α}` boundary): it deforms `L` to the Laplacian along the segment
-`t ↦ (1 - t) Δ + t L` and transports solvability from `Δ` to `L`. The sign convention is that of
-Gilbarg–Trudinger and of the maximum principle
-`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`:
-`a` is positive definite, and `c ≤ 0` is the sign condition for uniqueness.
+as a continuous linear map from the Hölder space $`C^{2,\alpha}(\Omega)`
+({name}`TauCeti.CkHolderSpaceOn` 2 α Ω ℝ) to $`C^{0,\alpha}(\Omega)`, in the form of the bounded
+$`\alpha`-Hölder functions on $`\Omega` ({name}`TauCeti.HolderSpace` α Ω ℝ). These are the spaces
+and the operator of the method of continuity for the Dirichlet problem $`L u = f` in $`\Omega`,
+$`u = 0` on $`\partial\Omega` (Gilbarg–Trudinger, Theorem 6.8, and Theorem 6.14 on domains with
+$`C^{2,\alpha}` boundary): it deforms $`L` to the Laplacian along the segment
+$`t \mapsto (1 - t) \Delta + t L` and transports solvability from $`\Delta` to $`L`. The sign
+convention is that of Gilbarg–Trudinger and of the maximum principle
+{name}`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_eq_zero_frontier`:
+$`a` is positive definite, and $`c \le 0` is the sign condition for uniqueness.
 
-The lower-order terms are where the geometry enters. The norm of `C^{2,α}(Ω)` only asks the
-second derivatives to be Hölder on `Ω`; on a bounded Lipschitz domain the first derivatives and the
-values are then Hölder too (`TauCeti.CkHolderSpaceOn.inclusionSuccLOfIsLipschitzDomain`), so that
-`∂ᵢu` and `u` are multiplied by Hölder coefficients within `C^{0,α}(Ω)`. Across a slit this fails.
+The lower-order terms are where the geometry enters. The norm of $`C^{2,\alpha}(\Omega)` only asks
+the second derivatives to be Hölder on $`\Omega`; on a bounded Lipschitz domain the first
+derivatives and the values are then Hölder too
+({name}`TauCeti.CkHolderSpaceOn.inclusionSuccLOfIsLipschitzDomain`), so that $`\partial_i u` and
+$`u` are multiplied by Hölder coefficients within $`C^{0,\alpha}(\Omega)`. Across a slit this fails.
 
-The construction and its API (an `_apply` lemma through `EuclideanSpace.single`, affinity in the
-coefficients, the norm bound in their norms, the maximum-principle bound and uniqueness) follow the
-parabolic operator `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL` in
-`TauCeti/Analysis/PDE/Parabolic/Holder/Operator.lean`. Homogeneity in the coefficients is specific
-to the elliptic operator: the `∂ₜu` term of the parabolic one does not scale with them.
+The construction and its API (an apply lemma,
+{forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_apply`, through
+{name}`EuclideanSpace.single`, affinity in the coefficients, the norm bound in their norms, the
+maximum-principle bound and uniqueness) follow the parabolic operator
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Operator")}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL`
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. Homogeneity in the
+coefficients is specific to the elliptic operator: the $`\partial_t u` term of the parabolic one
+does not scale with them.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`: the operator `L` with coefficients `a`, `b`,
-  `c`, and `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_apply`, its value at a point in terms of
-  Mathlib's derivatives of any function agreeing with `u` on `Ω`.
-* `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_eq_laplacianL`: with `a` the identity matrix and
-  `b = c = 0` it is the Laplacian `TauCeti.CkHolderSpaceOn.laplacianL`.
-* `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_lineMap`,
-  `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_sub_nonDivergenceOperatorL` and
-  `TauCeti.CkHolderSpaceOn.exists_norm_nonDivergenceOperatorL_le`: `L` is affine in its
-  coefficients and bounded by them, with a constant depending only on `Ω` and `α`, hence
+* {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`: the operator $`L` with coefficients
+  $`a`, $`b`, $`c`, and {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_apply`, its value
+  at a point in terms of Mathlib's derivatives of any function agreeing with $`u` on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_eq_laplacianL`: with $`a` the identity
+  matrix and $`b = c = 0` it is the Laplacian {name}`TauCeti.CkHolderSpaceOn.laplacianL`.
+* {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_lineMap`,
+  {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_sub_nonDivergenceOperatorL` and
+  {forward}`TauCeti.CkHolderSpaceOn.exists_norm_nonDivergenceOperatorL_le`: $`L` is affine in its
+  coefficients and bounded by them, with a constant depending only on $`\Omega` and $`\alpha`, hence
   Lipschitz continuous in them in operator norm.
-* `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_smul`: `L` is homogeneous in its coefficients,
-  which is how estimates are normalized by the ellipticity constant.
-* `TauCeti.CkHolderSpaceOn.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le`:
-  the maximum principle with coefficients in `C^{0,α}(Ω)` for functions that are `C²` in `Ω` and
-  tend to `0` at `∂Ω`, with no bound on their derivatives: for elliptic `a` and `c ≤ 0`,
-  `sup |v|` is bounded by a multiple of `sup |L v|`.
-* `TauCeti.CkHolderSpaceOn.abs_apply_le_mul_norm_nonDivergenceOperatorL` and
-  `TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`: for elliptic `a` and `c ≤ 0`, the maximum
-  principle bounds `sup |u|` by a multiple of the `C^{0,α}(Ω)` norm of `L u` on the elements
-  vanishing on `∂Ω`
-  (`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`), so `L` is injective there.
+* {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_smul`: $`L` is homogeneous in its
+  coefficients, which is how estimates are normalized by the ellipticity constant.
+* {forward}`TauCeti.CkHolderSpaceOn.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le`:
+  the maximum principle with coefficients in $`C^{0,\alpha}(\Omega)` for functions that are $`C^2`
+  in $`\Omega` and tend to $`0` at $`\partial\Omega`, with no bound on their derivatives: for
+  elliptic $`a` and $`c \le 0`, $`\sup |v|` is bounded by a multiple of $`\sup |L v|`.
+* {forward}`TauCeti.CkHolderSpaceOn.abs_apply_le_mul_norm_nonDivergenceOperatorL` and
+  {forward}`TauCeti.CkHolderSpaceOn.injOn_nonDivergenceOperatorL`: for elliptic $`a` and $`c \le 0`,
+  the maximum principle bounds $`\sup |u|` by a multiple of the $`C^{0,\alpha}(\Omega)` norm of
+  $`L u` on the elements vanishing on $`\partial\Omega`
+  ({name}`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`), so $`L` is injective there.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 3.7 (the a priori bound by the maximum principle), Theorem 5.2 (the method of continuity)
   and Theorems 6.8 and 6.14 (its application to the Dirichlet problem in Hölder spaces).
 -/
@@ -94,15 +103,16 @@ attribute [local instance high] InnerProductSpace.toNormedSpace
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ℝ≥0}
   {Ω : Opens (EuclideanSpace ℝ ι)} {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- The second-order part `u ↦ ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu` of
-`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
+/-- The second-order part $`u \mapsto \sum_{i,j} a^{ij} \partial_i \partial_j u` of
+{forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
 private def secondOrderL (a : ι → ι → HolderSpace α Ω ℝ) :
     CkHolderSpaceOn 2 α Ω ℝ →L[ℝ] HolderSpace α Ω ℝ :=
   ∑ i, ∑ j, (ContinuousLinearMap.mul ℝ ℝ).compHolder₂ (a i j) ∘L
     HolderSpace.compLeftL (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 ↦ EuclideanSpace ℝ ι) ℝ
       ![EuclideanSpace.single i 1, EuclideanSpace.single j 1]) ∘L iteratedFDerivHolderL
 
-/-- The first-order part `u ↦ ∑ᵢ bⁱ ∂ᵢu` of `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
+/-- The first-order part $`u \mapsto \sum_i b^i \partial_i u` of
+{forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
 private def firstOrderL (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hα : α ≤ 1)
     (b : ι → HolderSpace α Ω ℝ) : CkHolderSpaceOn 2 α Ω ℝ →L[ℝ] HolderSpace α Ω ℝ :=
@@ -111,7 +121,8 @@ private def firstOrderL (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDom
       ![EuclideanSpace.single i 1]) ∘L
     iteratedFDerivHolderL ∘L inclusionSuccLOfIsLipschitzDomain hΩ hb hα
 
-/-- The zeroth-order part `u ↦ c u` of `TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
+/-- The zeroth-order part $`u \mapsto c u` of
+{forward}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL`. -/
 private def zerothOrderL (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hα : α ≤ 1)
     (c : HolderSpace α Ω ℝ) : CkHolderSpaceOn 2 α Ω ℝ →L[ℝ] HolderSpace α Ω ℝ :=
@@ -119,9 +130,11 @@ private def zerothOrderL (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDo
     (zeroEquivHolderSpace (α := α) (Ω := Ω) (F := ℝ)).toContinuousLinearEquiv.toContinuousLinearMap
       ∘L inclusionSuccLOfIsLipschitzDomain hΩ hb hα ∘L inclusionSuccLOfIsLipschitzDomain hΩ hb hα
 
-/-- The second-order operator `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` in non-divergence form on a
-bounded Lipschitz domain `Ω ⊆ ℝⁿ`, with coefficients in the bounded `α`-Hölder functions on `Ω`, as
-a continuous linear map from `C^{2,α}(Ω)` to the bounded `α`-Hölder functions on `Ω`. -/
+/-- The second-order operator
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u` in non-divergence
+form on a bounded Lipschitz domain $`\Omega \subseteq \mathbb{R}^n`, with coefficients in the
+bounded {lean}`α`-Hölder functions on {lean}`Ω`, as a continuous linear map from
+$`C^{2,\alpha}(\Omega)` to the bounded {lean}`α`-Hölder functions on {lean}`Ω`. -/
 def nonDivergenceOperatorL (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hα : α ≤ 1)
     (a : ι → ι → HolderSpace α Ω ℝ) (b : ι → HolderSpace α Ω ℝ) (c : HolderSpace α Ω ℝ) :
@@ -166,8 +179,9 @@ private theorem zerothOrderL_apply (c : HolderSpace α Ω ℝ) (u : CkHolderSpac
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, zeroEquivHolderSpace_apply,
     inclusionSuccLOfIsLipschitzDomain_apply, hg]
 
-/-- The value of `L u` at a point of `Ω`, computed from any function `g` on `ℝⁿ` agreeing with `u`
-on `Ω`: `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼg + ∑ᵢ bⁱ ∂ᵢg + c g`. -/
+/-- The value of $`L u` at a point of {lean}`Ω`, computed from any function {lean}`g` on
+$`\mathbb{R}^n` agreeing with {lean}`u` on {lean}`Ω`:
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j g + \sum_i b^i \partial_i g + c g`. -/
 theorem nonDivergenceOperatorL_apply (u : CkHolderSpaceOn 2 α Ω ℝ)
     {g : EuclideanSpace ℝ ι → ℝ} (hg : ∀ x : Ω, g x = u x) (x : Ω) :
     nonDivergenceOperatorL hΩ hb hα a b c u x =
@@ -189,8 +203,8 @@ theorem nonDivergenceOperatorL_eq_laplacianL :
   simp [Matrix.one_apply, iteratedFDeriv_two_apply, HolderSpace.zero_apply]
 
 /-- The operator is affine in its coefficients: along the segment between two sets of
-coefficients it moves along the segment between the two operators. With `a₀ = I` and
-`b₀ = c₀ = 0` this is the path `t ↦ (1 - t) Δ + t L` of the method of continuity. -/
+coefficients it moves along the segment between the two operators. With $`a_0 = I` and
+$`b_0 = c_0 = 0` this is the path $`t \mapsto (1 - t) \Delta + t L` of the method of continuity. -/
 theorem nonDivergenceOperatorL_lineMap (a₀ a₁ : ι → ι → HolderSpace α Ω ℝ)
     (b₀ b₁ : ι → HolderSpace α Ω ℝ) (c₀ c₁ : HolderSpace α Ω ℝ) (t : ℝ) :
     nonDivergenceOperatorL hΩ hb hα (AffineMap.lineMap a₀ a₁ t) (AffineMap.lineMap b₀ b₁ t)
@@ -214,9 +228,10 @@ theorem nonDivergenceOperatorL_sub_nonDivergenceOperatorL :
     Finset.sum_sub_distrib]
   ring
 
-/-- The operator is homogeneous in its coefficients: scaling `a`, `b` and `c` by `t` scales `L`
-by `t`. In particular dividing the coefficients by the ellipticity constant `λ` divides `L u` by
-`λ` and leaves the solutions of `L u = 0` unchanged. -/
+/-- The operator is homogeneous in its coefficients: scaling {lean}`a`, {lean}`b` and {lean}`c` by
+{lean}`t` scales $`L` by {lean}`t`. In particular dividing the coefficients by the ellipticity
+constant $`\lambda` divides $`L u` by $`\lambda` and leaves the solutions of $`L u = 0` unchanged.
+-/
 theorem nonDivergenceOperatorL_smul (t : ℝ) :
     nonDivergenceOperatorL hΩ hb hα (t • a) (t • b) (t • c) =
       t • nonDivergenceOperatorL hΩ hb hα a b c := by
@@ -270,9 +285,10 @@ private theorem norm_zerothOrderL_le (c : HolderSpace α Ω ℝ) :
         · exact LinearIsometry.norm_toContinuousLinearMap_le zeroEquivHolderSpace.toLinearIsometry
     _ = _ := by ring
 
-/-- **The operator bound.** There is a constant `C`, depending only on `Ω` and `α`, such that
-`‖L‖ ≤ C (∑ᵢⱼ ‖aⁱʲ‖ + ∑ᵢ ‖bⁱ‖ + ‖c‖)` in operator norm from `C^{2,α}(Ω)` to `C^{0,α}(Ω)`. With
-`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_sub_nonDivergenceOperatorL` this makes `L`
+/-- *The operator bound.* There is a constant $`C`, depending only on {lean}`Ω` and {lean}`α`, such
+that $`\|L\| \le C \left(\sum_{i,j} \|a^{ij}\| + \sum_i \|b^i\| + \|c\|\right)` in operator norm
+from $`C^{2,\alpha}(\Omega)` to $`C^{0,\alpha}(\Omega)`. With
+{name}`TauCeti.CkHolderSpaceOn.nonDivergenceOperatorL_sub_nonDivergenceOperatorL` this makes $`L`
 Lipschitz continuous in its coefficients. -/
 theorem exists_norm_nonDivergenceOperatorL_le :
     ∃ C : ℝ, ∀ (a : ι → ι → HolderSpace α Ω ℝ) (b : ι → HolderSpace α Ω ℝ)
@@ -295,13 +311,16 @@ theorem exists_norm_nonDivergenceOperatorL_le :
   nlinarith [mul_nonneg hI₂ hA, mul_nonneg hI₂ hC, mul_nonneg (mul_nonneg hI₁ hI₂) hA,
     mul_nonneg (mul_nonneg hI₁ hI₂) hB]
 
-/-- **The maximum principle with coefficients in `C^{0,α}(Ω)`.** Let `Ω` be bounded with
-`interior (closure Ω) = Ω`, let `a` be uniformly elliptic with constant `λ > 0` on `Ω` and let
-`c ≤ 0` on `Ω`. Let `v` be a function that is `C²` on `Ω` and tends to `0` at every frontier point
-of `Ω` from inside `Ω`. If `|L v| ≤ F` on `Ω`, where `L v = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv + ∑ᵢ bⁱ ∂ᵢv + c v`, then
-`|v| ≤ D F` on `Ω`, where `D = (exp ((β / λ + 1) diam Ω) - 1) / λ` and `β = ∑ᵢ ‖bⁱ‖`. Nothing is
-assumed of `v` outside `Ω`. This is
-`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_tendsto_frontier`
+/-- *The maximum principle with coefficients in $`C^{0,\alpha}(\Omega)`.* Let {lean}`Ω` be bounded
+with $`\operatorname{interior}(\operatorname{closure}(\Omega)) = \Omega`, let {lean}`a` be uniformly
+elliptic with constant $`\lambda > 0` on {lean}`Ω` and let $`c \le 0` on {lean}`Ω`. Let {lean}`v` be
+a function that is $`C^2` on {lean}`Ω` and tends to $`0` at every frontier point of {lean}`Ω` from
+inside {lean}`Ω`. If $`|L v| \le F` on {lean}`Ω`, where
+$`L v = \sum_{i,j} a^{ij} \partial_i \partial_j v + \sum_i b^i \partial_i v + c v`, then
+$`|v| \le D F` on {lean}`Ω`, where
+$`D = (\exp((\beta / \lambda + 1) \operatorname{diam}(\Omega)) - 1) / \lambda` and
+$`\beta = \sum_i \|b^i\|`. Nothing is assumed of {lean}`v` outside {lean}`Ω`. This is
+{name}`TauCeti.PDE.abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_fderiv_add_mul_le_of_tendsto_frontier`
 with the coefficients extended by zero. -/
 theorem abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le [Nonempty ι]
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
@@ -337,10 +356,12 @@ theorem abs_le_mul_of_abs_sum_mul_fderiv_fderiv_add_sum_mul_fderiv_add_mul_le [N
   rw [hA y hy, hB y hy, hC' y hy]
   simpa only [Matrix.of_apply, map_sum, map_smul, smul_eq_mul] using hL ⟨y, hy⟩
 
-/-- **The a priori bound by the maximum principle.** Let `a` be uniformly elliptic with constant
-`λ > 0` on `Ω` and let `c ≤ 0` on `Ω`. Every `u ∈ C^{2,α}(Ω)` vanishing on the frontier of `Ω`
-satisfies `|u| ≤ D ‖L u‖` on `Ω`, where `‖L u‖` is the `C^{0,α}(Ω)` norm (which dominates
-`sup_Ω |L u|`), `D = (exp ((β / λ + 1) diam Ω) - 1) / λ` and `β = ∑ᵢ ‖bⁱ‖`. -/
+/-- *The a priori bound by the maximum principle.* Let {lean}`a` be uniformly elliptic with constant
+$`\lambda > 0` on {lean}`Ω` and let $`c \le 0` on {lean}`Ω`. Every $`u \in C^{2,\alpha}(\Omega)`
+vanishing on the frontier of {lean}`Ω` satisfies $`|u| \le D \|L u\|` on {lean}`Ω`, where $`\|L u\|`
+is the $`C^{0,\alpha}(\Omega)` norm (which dominates $`\sup_{\Omega} |L u|`),
+$`D = (\exp((\beta / \lambda + 1) \operatorname{diam}(\Omega)) - 1) / \lambda` and
+$`\beta = \sum_i \|b^i\|`. -/
 theorem abs_apply_le_mul_norm_nonDivergenceOperatorL [Nonempty ι] {lam : ℝ} (hlam : 0 < lam)
     (ha : ∀ (x : Ω) (ξ : EuclideanSpace ℝ ι),
       lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j x).toQuadraticForm' ξ)
@@ -356,8 +377,9 @@ theorem abs_apply_le_mul_norm_nonDivergenceOperatorL [Nonempty ι] {lam : ℝ} (
   rw [← nonDivergenceOperatorL_apply hΩ hb hα u u.extend_apply]
   exact HolderSpace.abs_apply_le_norm _ y
 
-/-- **Uniqueness for the Dirichlet problem.** For uniformly elliptic `a` and `c ≤ 0` on `Ω`, the
-operator `L` is injective on the elements of `C^{2,α}(Ω)` vanishing on the frontier of `Ω`. -/
+/-- *Uniqueness for the Dirichlet problem.* For uniformly elliptic {lean}`a` and $`c \le 0` on
+{lean}`Ω`, the operator $`L` is injective on the elements of $`C^{2,\alpha}(\Omega)` vanishing on
+the frontier of {lean}`Ω`. -/
 theorem injOn_nonDivergenceOperatorL [Nonempty ι] {lam : ℝ} (hlam : 0 < lam)
     (ha : ∀ (x : Ω) (ξ : EuclideanSpace ℝ ι),
       lam * ‖ξ‖ ^ 2 ≤ (Matrix.of fun i j ↦ a i j x).toQuadraticForm' ξ)

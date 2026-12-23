@@ -13,33 +13,38 @@ import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative second-order regularity at a flat boundary
 
-This file proves the local `H²` estimate at a flat boundary
-(`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`, with the half-space case
-`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace`). Let `Ω` agree inside an
-open `U` with an open set `H` invariant under translations orthogonal to a vector `ν`, such as a
-half-space, and let `V` be compactly contained in `U`. For fixed ellipticity constants and a
-fixed Lipschitz bound, one constant `C` bounds the second-order norm of every weak solution of
-`-div(a ∇u) = f` with zero trace on the flat part on `Ω ∩ V` by `C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`,
-uniformly over the coefficients, forcing and solution. Dividing the coefficient and the forcing
-by `λ` normalizes the estimate: with `Λ ≤ ratio · λ` and `K ≤ M λ`, the bound is
-`C (‖f‖_{L²(Ω)} / λ + ‖u‖_{H¹(Ω)})` with `C` independent of `λ`
-(`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo_of_le_mul` and
-`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace_of_le_mul`).
+This file proves the local $`H^2` estimate at a flat boundary
+({forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`, with the half-space
+case {forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace`). Let $`\Omega`
+agree inside an open $`U` with an open set $`H` invariant under translations orthogonal to a vector
+$`\nu`, such as a half-space, and let $`V` be compactly contained in $`U`. For fixed ellipticity
+constants and a fixed Lipschitz bound, one constant $`C` bounds the second-order norm of every weak
+solution of $`-\operatorname{div}(a \nabla u) = f` with zero trace on the flat part on
+$`\Omega \cap V` by $`C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`, uniformly over the
+coefficients, forcing and solution. Dividing the coefficient and the forcing by $`\lambda`
+normalizes the estimate: with $`\Lambda \le \mathrm{ratio} \cdot \lambda` and $`K \le M \lambda`,
+the bound is $`C (\|f\|_{L^2(\Omega)} / \lambda + \|u\|_{H^1(\Omega)})` with $`C` independent of
+$`\lambda` ({forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo_of_le_mul`
+and {forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace_of_le_mul`).
 
 The input is the whole-domain bound
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo` from
-`Regularity/HalfSpace/Basic.lean`. First extend the coefficients to `H` with a fixed cutoff, by
-`TauCeti.PDE.exists_bounded_lipschitzWith_extension_of_cutoff`. A second fixed cutoff takes the
-solution to `H`, with its forcing bounded by the norms of the original forcing and solution.
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo` from
+{module}`TauCeti.Analysis.PDE.Regularity.HalfSpace.Basic`. First extend the coefficients to $`H`
+with a fixed cutoff, by {name}`TauCeti.PDE.exists_bounded_lipschitzWith_extension_of_cutoff`. A
+second fixed cutoff takes the solution to $`H`, with its forcing bounded by the norms of the
+original forcing and solution.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorem 4.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorem 4.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.12.
 -/
 
@@ -143,15 +148,15 @@ private theorem exists_norm_le_cutoff_restrictL_of_mapsTo (hν : ν ≠ 0)
         have h₂ : 0 ≤ A * N * ‖u‖ := mul_nonneg (mul_nonneg hA hN) (norm_nonneg u)
         linarith
 
-/-- **The local `H²` estimate near a tangentially invariant boundary.** Inside `U`, the
-open set `Ω` agrees with an open set `H` invariant under translations orthogonal to `ν`. Fix
-ellipticity constants `λ, Λ`, a Lipschitz bound `K` for the principal coefficient and a smaller
-open set `V` compactly contained in `U`. One constant applies to all fields with these bounds
-and all solutions of
-`-div(a ∇u) = f` having zero trace on the flat part, expressed by compactly supported cutoffs
-in `U`. The restriction to `Ω ∩ V` has second-order Sobolev norm bounded by
-`C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. For a half-space, concentric balls of radii `r < R` give the
-estimate on the smaller half-ball up to the flat boundary. -/
+/-- *The local $`H^2` estimate near a tangentially invariant boundary.* Inside {lean}`U`, the open
+set $`\Omega` agrees with an open set {lean}`H` invariant under translations orthogonal to
+{lean}`ν`. Fix ellipticity constants $`\lambda, \Lambda`, a Lipschitz bound {lean}`K` for the
+principal coefficient and a smaller open set {lean}`V` compactly contained in {lean}`U`. One
+constant applies to all fields with these bounds and all solutions of
+$`-\operatorname{div}(a \nabla u) = f` having zero trace on the flat part, expressed by compactly
+supported cutoffs in {lean}`U`. The restriction to $`\Omega \cap V` has second-order Sobolev norm
+bounded by $`C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. For a half-space, concentric balls of
+radii $`r < R` give the estimate on the smaller half-ball up to the flat boundary. -/
 theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo {U : Opens (EuclideanSpace ℝ ι)}
     (hν : ν ≠ 0) (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
     (hΩU : (Omega : Set (EuclideanSpace ℝ ι)) ∩ U = (H : Set (EuclideanSpace ℝ ι)) ∩ U)
@@ -203,7 +208,7 @@ theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo {U : Opens (Euclide
   exact ⟨w, hlow, hle.trans (mul_le_mul_of_nonneg_left
     (add_le_add hfle (W1p.norm_restrictL_le hΩW u)) hC)⟩
 
-/-- The quantitative local `H²` estimate when the original domain agrees with a half-space
+/-- The quantitative local $`H^2` estimate when the original domain agrees with a half-space
 on the larger patch. The same constant applies to every coefficient field with the common
 ellipticity and Lipschitz bounds. -/
 theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace {U : Opens (EuclideanSpace ℝ ι)}
@@ -230,20 +235,22 @@ theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace {U : Opens (Eucl
 
 /-! ### The estimates normalized by the ellipticity constant -/
 
-/-- **The local `H²` estimate near a tangentially invariant boundary, normalized by the
-ellipticity constant.** Inside `U`, the open set `Ω` agrees with an open set `H` invariant under
-translations orthogonal to `ν`, and `V` is compactly contained in `U`. Fix `ratio` and `M`. There
-is a constant `C`, depending only on these data, with the following property. Let `a` be uniformly
-elliptic on `Ω ∩ U` with constants `λ ≤ Λ ≤ ratio · λ` and `K`-Lipschitz there in the operator norm
-of its bilinear forms, with `K ≤ M λ`. Then every weak solution of `-div(a ∇u) = f` having zero
-trace on the flat part, expressed by compactly supported cutoffs in `U`, restricts to `Ω ∩ V` with
-second-order Sobolev norm at most `C (‖f‖_{L²(Ω)} / λ + ‖u‖_{H¹(Ω)})`.
+/-- *The local $`H^2` estimate near a tangentially invariant boundary, normalized by the ellipticity
+constant.* Inside {lean}`U`, the open set $`\Omega` agrees with an open set {lean}`H` invariant
+under translations orthogonal to {lean}`ν`, and {lean}`V` is compactly contained in {lean}`U`. Fix
+{lean}`ratio` and {lean}`M`. There is a constant $`C`, depending only on these data, with the
+following property. Let $`a` be uniformly elliptic on $`\Omega \cap U` with constants
+$`\lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda` and $`K`-Lipschitz there in the operator
+norm of its bilinear forms, with $`K \le M \lambda`. Then every weak solution of
+$`-\operatorname{div}(a \nabla u) = f` having zero trace on the flat part, expressed by compactly
+supported cutoffs in {lean}`U`, restricts to $`\Omega \cap V` with second-order Sobolev norm at most
+$`C (\|f\|_{L^2(\Omega)} / \lambda + \|u\|_{H^1(\Omega)})`.
 
-The equation is invariant under dividing `(a, f)` by `λ`, which normalizes the ellipticity
-constants to `1` and `Λ / λ`; so `λ` and `Λ` enter only through `Λ / λ`, while the Lipschitz
-constant and the forcing are measured relative to `λ`. Compare
-`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`, whose constant depends on
-`λ`, `Λ` and `K` separately. -/
+The equation is invariant under dividing $`(a, f)` by $`\lambda`, which normalizes the ellipticity
+constants to $`1` and $`\Lambda / \lambda`; so $`\lambda` and $`\Lambda` enter only through
+$`\Lambda / \lambda`, while the Lipschitz constant and the forcing are measured relative to
+$`\lambda`. Compare {name}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo`, whose
+constant depends on $`\lambda`, $`\Lambda` and $`K` separately. -/
 theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo_of_le_mul
     {U : Opens (EuclideanSpace ℝ ι)} (hν : ν ≠ 0)
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -278,10 +285,11 @@ theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mapsTo_of_le_mul
   refine ⟨W, hW, hle.trans_eq ?_⟩
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div]
 
-/-- The local `H²` estimate normalized by the ellipticity constant when the original domain
-agrees with a half-space on the larger patch: the constant depends on `λ` and `Λ` only through a
-bound `ratio` for `Λ / λ`, the Lipschitz constant `K ≤ M λ` of the coefficient and the forcing
-are measured relative to `λ`, and the bound is `C (‖f‖_{L²(Ω)} / λ + ‖u‖_{H¹(Ω)})`. -/
+/-- The local $`H^2` estimate normalized by the ellipticity constant when the original domain agrees
+with a half-space on the larger patch: the constant depends on $`\lambda` and $`\Lambda` only
+through a bound {lean}`ratio` for $`\Lambda / \lambda`, the Lipschitz constant $`K \le M \lambda` of
+the coefficient and the forcing are measured relative to $`\lambda`, and the bound is
+$`C (\|f\|_{L^2(\Omega)} / \lambda + \|u\|_{H^1(\Omega)})`. -/
 theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace_of_le_mul
     {U : Opens (EuclideanSpace ℝ ι)} (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hΩU : (Omega : Set (EuclideanSpace ℝ ι)) ∩ U = (H : Set (EuclideanSpace ℝ ι)) ∩ U)

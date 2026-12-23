@@ -14,80 +14,92 @@ import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate `‖D²u‖_p ≤ C ‖Δu‖_p`
+# The Calderón–Zygmund estimate $`\|D^2u\|_p \le C \|\Delta u\|_p`
 
-For every dimension `n` and `1 < p < ∞`, this file proves the `Lᵖ` estimate of the second
-derivatives by the Laplacian on `ℝⁿ`: there is a constant `C` with
+For every dimension $`n` and $`1 < p < \infty`, this file proves the $`L^p` estimate of the second
+derivatives by the Laplacian on $`\mathbb{R}^n`: there is a constant $`C` with
 
-`‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}`
+$`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}`
 
-for every Schwartz function `u` with values in a complex Hilbert space
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian`). This is the whole-space
-estimate at the heart of the Calderón–Zygmund `W^{2,p}` theory of strong solutions. For `p = 2` it
-follows from Plancherel's theorem. For `n ≥ 2` and `p ≠ 2` it is a genuine singular integral
-estimate, and it is false at the endpoints `p = 1` and `p = ∞`. In dimension one it is
-elementary: `D²u` and `Δu` have the same pointwise norm `‖u''‖`, so it holds for every `p`. A
-corollary gives the same estimate for real Schwartz functions
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`).
+for every Schwartz function $`u` with values in a complex Hilbert space
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian`). This is the whole-space
+estimate at the heart of the Calderón–Zygmund $`W^{2,p}` theory of strong solutions. For $`p = 2` it
+follows from Plancherel's theorem. For $`n \ge 2` and $`p \ne 2` it is a genuine singular integral
+estimate, and it is false at the endpoints $`p = 1` and $`p = \infty`. In dimension one it is
+elementary: $`D^2u` and $`\Delta u` have the same pointwise norm $`\|u''\|`, so it holds for every
+$`p`. A corollary gives the same estimate for real Schwartz functions
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`).
 
-Both estimates are stated on an arbitrary finite-dimensional real inner product space `V` with its
-volume measure. They are proved on `ℝⁿ` and transported to `V` along a linear isometry
-`V ≃ ℝⁿ`, which preserves volume, the pointwise norm of `D²u`, and the Laplacian
-(`TauCeti.laplacian_comp_linearIsometryEquiv_right`).
+Both estimates are stated on an arbitrary finite-dimensional real inner product space $`V` with its
+volume measure. They are proved on $`\mathbb{R}^n` and transported to $`V` along a linear isometry
+$`V \simeq \mathbb{R}^n`, which preserves volume, the pointwise norm of $`D^2u`, and the Laplacian
+({name}`TauCeti.laplacian_comp_linearIsometryEquiv_right`).
 
-## The argument for `n ≥ 3`
+## The argument for $`n \ge 3`
 
-On Schwartz functions `∂_v ∂_w = T_{m_{v,w}} ∘ Δ`, where `T_{m_{v,w}}` is the `L²` Fourier
-multiplier with symbol `m_{v,w}(ξ) = ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`
-(`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`). So it suffices to bound
-`T_{m_{v,w}}` in the `Lᵖ` norm. It is a Calderón–Zygmund operator with the standard kernel
-`k(x, y) = -D²Gₙ(x - y)(v, w)` built from the Newtonian kernel `Gₙ`
-(`TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`), so the bound is
-`TauCeti.HasStandardKernel.exists_eLpNorm_le`. The three conditions on the kernel are:
+On Schwartz functions $`\partial_v \partial_w = T_{m_{v,w}} \circ \Delta`, where $`T_{m_{v,w}}` is
+the $`L^2` Fourier multiplier with symbol
+$`m_{v,w}(\xi) = \langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`
+({name}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`). So it suffices to bound
+$`T_{m_{v,w}}` in the $`L^p` norm. It is a Calderón–Zygmund operator with the standard kernel
+$`k(x, y) = -D^2G_n(x - y)(v, w)` built from the Newtonian kernel $`G_n`
+({forward}`TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`), so the bound is
+{name}`TauCeti.HasStandardKernel.exists_eLpNorm_le`. The three conditions on the kernel are:
 
-* the kernel representation of `T_{m_{v,w}}` off the support of its argument
-  (`TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`, which needs `n ≥ 3`);
-* the size estimate `‖D²Gₙ(z)‖ ≲ ‖z‖⁻ⁿ` (`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`);
-* the smoothness estimate `‖D²Gₙ(a) - D²Gₙ(b)‖ ≲ ‖a - b‖ ‖b‖⁻ⁿ⁻¹` for `2 ‖a - b‖ ≤ ‖b‖`
-  (`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`), giving exponent `δ = 1`. Since
-  `k(x, y)` depends only on `x - y` and is even, it gives the estimate in both variables.
+* the kernel representation of $`T_{m_{v,w}}` off the support of its argument
+  ({name}`TauCeti.ae_fourierMultiplierCLM_hessianSymbolLp_eq_neg_integral`, which needs $`n \ge 3`);
+* the size estimate $`\|D^2G_n(z)\| \lesssim \|z\|^{-n}`
+  ({name}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_le`);
+* the smoothness estimate $`\|D^2G_n(a) - D^2G_n(b)\| \lesssim \|a - b\| \|b\|^{-n-1}` for
+  $`2 \|a - b\| \le \|b\|` ({name}`TauCeti.norm_iteratedFDeriv_two_newtonianKernel_sub_le`), giving
+  exponent $`\delta = 1`. Since $`k(x, y)` depends only on $`x - y` and is even, it gives the
+  estimate in both variables.
 
 ## Descent to low dimensions
 
-The estimate in `ℝⁿ⁺¹` implies the estimate in `ℝⁿ` with the same constant, by the method of
-descent. Write `ℝⁿ⁺¹ = ℝ × ℝⁿ` (`EuclideanSpace.consEquivL`) and test the estimate in `ℝⁿ⁺¹`
-against the tensor product `U(t, x) = ψ(t / R) u(x)` (`SchwartzMap.prodSMul`) of a fixed nonzero
-profile `ψ` with `u`. For `v, w ∈ ℝⁿ`, `∂_{(0, v)} ∂_{(0, w)} U = ψ(· / R) ⊗ ∂_v ∂_w u` and
-`ΔU = ψ(· / R) ⊗ Δu + R⁻² ψ''(· / R) ⊗ u`. The `Lᵖ` norm of a tensor product is the product of the
-norms (`TauCeti.eLpNorm_prod_smul`), and the dilation `ψ(· / R)` multiplies `‖ψ‖_p` and `‖ψ''‖_p`
-by the same factor (`MeasureTheory.Measure.eLpNorm_comp_inv_smul`). Dividing by it and letting
-`R → ∞` leaves the estimate in `ℝⁿ`. This gives the planar case `n = 2`, where the Newtonian
-kernel is logarithmic and the kernel representation above is not available, and the case `n = 1`.
+The estimate in $`\mathbb{R}^{n+1}` implies the estimate in $`\mathbb{R}^n` with the same constant,
+by the method of descent. Write $`\mathbb{R}^{n+1} = \mathbb{R} \times \mathbb{R}^n`
+({name}`EuclideanSpace.consEquivL`) and test the estimate in $`\mathbb{R}^{n+1}` against the tensor
+product $`U(t, x) = \psi(t / R) u(x)` ({name}`SchwartzMap.prodSMul`) of a fixed nonzero profile
+$`\psi` with $`u`. For $`v, w \in \mathbb{R}^n`,
+$`\partial_{(0, v)} \partial_{(0, w)} U = \psi(\cdot / R) \otimes \partial_v \partial_w u` and
+$`\Delta U = \psi(\cdot / R) \otimes \Delta u + R^{-2} \psi''(\cdot / R) \otimes u`. The $`L^p` norm
+of a tensor product is the product of the norms ({name}`TauCeti.eLpNorm_prod_smul`), and the
+dilation $`\psi(\cdot / R)` multiplies $`\|\psi\|_p` and $`\|\psi''\|_p` by the same factor
+({name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul`). Dividing by it and letting $`R \to \infty`
+leaves the estimate in $`\mathbb{R}^n`. This gives the planar case $`n = 2`, where the Newtonian
+kernel is logarithmic and the kernel representation above is not available, and the case $`n = 1`.
 
-The full Hessian is controlled through an orthonormal basis `(eᵢ)`: the norm of a bilinear map
-`M` is at most `∑ᵢⱼ ‖M(eᵢ, eⱼ)‖`
-(`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`), so
-`‖D²u‖_p ≤ ∑ᵢⱼ ‖∂_{eᵢ} ∂_{eⱼ} u‖_p`.
+The full Hessian is controlled through an orthonormal basis $`(e_i)`: the norm of a bilinear map
+$`M` is at most $`\sum_{i,j} \|M(e_i, e_j)\|`
+({name}`ContinuousMultilinearMap.opNorm_le_sum_norm_apply_orthonormalBasis`), so
+$`\|D^2u\|_p \le \sum_{i,j} \|\partial_{e_i} \partial_{e_j} u\|_p`.
 
 ## Main declarations
 
-* `TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`: for `n ≥ 3`, the multiplier
-  `T_{m_{v,w}}` is a Calderón–Zygmund operator with kernel `-D²Gₙ(x - y)(v, w)`.
-* `TauCeti.exists_eLpNorm_fourierMultiplierCLM_hessianSymbolLp_le`: for `n ≥ 3`, the multiplier
-  `T_{m_{v,w}}`, that is `∂_v ∂_w Δ⁻¹`, is bounded in the `Lᵖ` norm for `1 < p < ∞`.
-* `TauCeti.exists_eLpNorm_lineDerivOp_lineDerivOp_le_eLpNorm_laplacian`:
-  `‖∂_v ∂_w u‖_p ≤ C ‖Δu‖_p` for Schwartz functions `u`, in every dimension.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian`: `‖D²u‖_p ≤ C ‖Δu‖_p` for
-  Schwartz functions `u`, and `TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`
-  for real ones, on every finite-dimensional real inner product space.
+* {forward}`TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`: for $`n \ge 3`, the
+  multiplier $`T_{m_{v,w}}` is a Calderón–Zygmund operator with kernel $`-D^2G_n(x - y)(v, w)`.
+* {forward}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_hessianSymbolLp_le`: for $`n \ge 3`, the
+  multiplier $`T_{m_{v,w}}`, that is $`\partial_v \partial_w \Delta^{-1}`, is bounded in the $`L^p`
+  norm for $`1 < p < \infty`.
+* {forward}`TauCeti.exists_eLpNorm_lineDerivOp_lineDerivOp_le_eLpNorm_laplacian`:
+  $`\|\partial_v \partial_w u\|_p \le C \|\Delta u\|_p` for Schwartz functions $`u`, in every
+  dimension.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian`:
+  $`\|D^2u\|_p \le C \|\Delta u\|_p` for Schwartz functions $`u`, and
+  {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real` for real ones, on
+  every finite-dimensional real inner product space.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9.
 -/
 
@@ -102,8 +114,8 @@ open scoped ENNReal NNReal Laplacian LineDeriv SchwartzMap
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **The size estimate for the kernel of the Hessian multiplier**:
-`|D²Gₙ(z)(v, w)| ≤ C / ‖z‖ⁿ`. -/
+/-- *The size estimate for the kernel of the Hessian multiplier*:
+$`|D^2G_n(z)(v, w)| \le C / \|z\|^n`. -/
 private theorem abs_iteratedFDeriv_two_newtonianKernel_apply_le (v w z : EuclideanSpace ℝ (Fin n)) :
     |iteratedFDeriv ℝ 2 (newtonianKernel n) z ![v, w]| ≤
       ((n : ℝ) + 1) * ((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
@@ -115,8 +127,9 @@ private theorem abs_iteratedFDeriv_two_newtonianKernel_apply_le (v w z : Euclide
   exact hM.trans ((mul_le_mul_of_nonneg_right (norm_iteratedFDeriv_two_newtonianKernel_le _)
     (by positivity)).trans_eq (by ring))
 
-/-- **The smoothness estimate for the kernel of the Hessian multiplier**:
-`|D²Gₙ(a)(v, w) - D²Gₙ(b)(v, w)| ≤ C ‖a - b‖ / ‖b‖ⁿ⁺¹` when `2 ‖a - b‖ ≤ ‖b‖`. -/
+/-- *The smoothness estimate for the kernel of the Hessian multiplier*:
+$`|D^2G_n(a)(v, w) - D^2G_n(b)(v, w)| \le C \|a - b\| / \|b\|^{n+1}` when $`2 \|a - b\| \le \|b\|`.
+-/
 private theorem abs_iteratedFDeriv_two_newtonianKernel_apply_sub_le
     (v w : EuclideanSpace ℝ (Fin n)) {a b : EuclideanSpace ℝ (Fin n)} (hab : 2 * ‖a - b‖ ≤ ‖b‖) :
     |iteratedFDeriv ℝ 2 (newtonianKernel n) a ![v, w] -
@@ -133,11 +146,12 @@ private theorem abs_iteratedFDeriv_two_newtonianKernel_apply_sub_le
 
 section Descent
 
-/-! ### Descent from `ℝⁿ⁺¹` to `ℝⁿ` -/
+/-! ### Descent from $`\mathbb{R}^{n+1}` to $`\mathbb{R}^n` -/
 
 open EuclideanSpace Filter SchwartzMap Topology
 
-/-- Transport of Schwartz functions from `ℝ × ℝⁿ` to `ℝⁿ⁺¹` along `EuclideanSpace.consEquivL`. -/
+/-- Transport of Schwartz functions from $`\mathbb{R} \times \mathbb{R}^n` to $`\mathbb{R}^{n+1}`
+along {name}`EuclideanSpace.consEquivL`. -/
 private noncomputable def consTransport (n : ℕ) :
     𝓢(ℝ × EuclideanSpace ℝ (Fin n), F) →L[ℝ] 𝓢(EuclideanSpace ℝ (Fin (n + 1)), F) :=
   compCLMOfContinuousLinearEquiv ℝ (consEquivL ℝ n).symm
@@ -153,7 +167,8 @@ private theorem lineDerivOp_consTransport (U : 𝓢(ℝ × EuclideanSpace ℝ (F
     ∂_{consEquivL ℝ n (s, a)} (consTransport n U) = consTransport n (∂_{(s, a)} U) := by
   simp [consTransport, lineDerivOp_compCLMOfContinuousLinearEquiv]
 
-/-- The Laplacian of `ψ ⊗ u` on `ℝⁿ⁺¹` is `ψ'' ⊗ u + ψ ⊗ Δu`. -/
+/-- The Laplacian of $`\psi \otimes u` on $`\mathbb{R}^{n+1}` is
+$`\psi'' \otimes u + \psi \otimes \Delta u`. -/
 private theorem laplacian_consTransport_prodSMul (ψ : 𝓢(ℝ, ℝ))
     (u : 𝓢(EuclideanSpace ℝ (Fin n), F)) :
     Δ (consTransport n (prodSMul ψ u)) = consTransport n (prodSMul (∂_{(1 : ℝ)} (∂_{(1 : ℝ)} ψ)) u)
@@ -175,8 +190,10 @@ private theorem laplacian_consTransport_prodSMul (ψ : 𝓢(ℝ, ℝ))
     (consTransport (F := F) n : _ →+ _).comp (AddMonoidHom.mk' (prodSMul ψ) (prodSMul_add ψ))
   exact (map_sum L _ _).symm
 
-/-- The estimate in `ℝⁿ⁺¹` for `∂_{(0, v)} ∂_{(0, w)}`, tested against `ψ ⊗ u`, gives
-`‖ψ‖_p ‖∂_v ∂_w u‖_p ≤ C (‖ψ‖_p ‖Δu‖_p + ‖ψ''‖_p ‖u‖_p)`. -/
+/-- The estimate in $`\mathbb{R}^{n+1}` for $`\partial_{(0, v)} \partial_{(0, w)}`, tested against
+$`\psi \otimes u`, gives
+$`\|\psi\|_p \|\partial_v \partial_w u\|_p \le C (\|\psi\|_p \|\Delta u\|_p + \|\psi''\|_p \|u\|_p)`.
+-/
 private theorem eLpNorm_mul_eLpNorm_lineDerivOp_lineDerivOp_le (v w : EuclideanSpace ℝ (Fin n))
     {p : ℝ≥0∞} (hp : 1 ≤ p) {C : ℝ≥0}
     (hC : ∀ U : 𝓢(EuclideanSpace ℝ (Fin (n + 1)), F),
@@ -198,9 +215,11 @@ private theorem eLpNorm_mul_eLpNorm_lineDerivOp_lineDerivOp_le (v w : EuclideanS
   refine h.trans (mul_le_mul_right ((eLpNorm_add_le hp).trans_eq ?_) _)
   simp only [eLpNorm_consTransport, coe_prodSMul, eLpNorm_prod_smul (hm _) (hm' _), add_comm]
 
-/-- **Descent in the dimension.** If `‖∂_{(0, v)} ∂_{(0, w)} U‖_p ≤ C ‖ΔU‖_p` for all Schwartz
-functions `U` on `ℝ × ℝⁿ = ℝⁿ⁺¹`, then `‖∂_v ∂_w u‖_p ≤ C ‖Δu‖_p` for all Schwartz functions `u` on
-`ℝⁿ`, with the same constant. -/
+/-- *Descent in the dimension.* If
+$`\|\partial_{(0, v)} \partial_{(0, w)} U\|_p \le C \|\Delta U\|_p` for all Schwartz functions $`U`
+on $`\mathbb{R} \times \mathbb{R}^n = \mathbb{R}^{n+1}`, then
+$`\|\partial_v \partial_w u\|_p \le C \|\Delta u\|_p` for all Schwartz functions {lean}`u` on
+$`\mathbb{R}^n`, with the same constant. -/
 private theorem eLpNorm_lineDerivOp_lineDerivOp_le_of_succ (v w : EuclideanSpace ℝ (Fin n))
     {p : ℝ≥0∞} (hp : 1 ≤ p) {C : ℝ≥0}
     (hC : ∀ U : 𝓢(EuclideanSpace ℝ (Fin (n + 1)), F),
@@ -270,9 +289,11 @@ end Descent
 
 variable [CompleteSpace F]
 
-/-- **The Hessian multiplier is a Calderón–Zygmund operator.** Let `n ≥ 3` and `v, w ∈ ℝⁿ`. The
-Fourier multiplier `T_{m_{v,w}}` on `L²(ℝⁿ, F)` with symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`, that is the
-operator `∂_v ∂_w Δ⁻¹`, has the standard kernel `-D²Gₙ(x - y)(v, w)` with exponent `1`. -/
+/-- *The Hessian multiplier is a Calderón–Zygmund operator.* Let $`n \ge 3` and
+$`v, w \in \mathbb{R}^n`. The Fourier multiplier $`T_{m_{v,w}}` on $`L^2(\mathbb{R}^n, F)` with
+symbol $`\langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`, that is the operator
+$`\partial_v \partial_w \Delta^{-1}`, has the standard kernel $`-D^2G_n(x - y)(v, w)` with exponent
+$`1`. -/
 theorem hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp (hn : 3 ≤ n)
     (v w : EuclideanSpace ℝ (Fin n)) :
     HasStandardKernel (Lp.fourierMultiplierCLM F (hessianSymbolLp v w))
@@ -306,13 +327,14 @@ theorem hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp (hn : 3 ≤ n)
       with x hx hxs
     simp only [hx hxs, Complex.coe_smul, neg_smul, integral_neg]
 
-/-- **The Calderón–Zygmund estimate for the Hessian multiplier.** Let `n ≥ 3`, `v, w ∈ ℝⁿ` and
-`1 < p < ∞`. The Fourier multiplier `T_{m_{v,w}}` on `L²(ℝⁿ, F)` with symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`, that is the operator `∂_v ∂_w Δ⁻¹`, is bounded in the `Lᵖ` norm: there is
-a constant `C` with `‖T_{m_{v,w}} f‖_p ≤ C ‖f‖_p` for every `f ∈ L²`.
+/-- *The Calderón–Zygmund estimate for the Hessian multiplier.* Let $`n \ge 3`,
+$`v, w \in \mathbb{R}^n` and $`1 < p < \infty`. The Fourier multiplier $`T_{m_{v,w}}` on
+$`L^2(\mathbb{R}^n, F)` with symbol $`\langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`, that
+is the operator $`\partial_v \partial_w \Delta^{-1}`, is bounded in the $`L^p` norm: there is a
+constant $`C` with $`\|T_{m_{v,w}} f\|_p \le C \|f\|_p` for every $`f \in L^2`.
 
 It is a Calderón–Zygmund operator
-(`TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`). -/
+({name}`TauCeti.hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp`). -/
 theorem exists_eLpNorm_fourierMultiplierCLM_hessianSymbolLp_le (hn : 3 ≤ n)
     (v w : EuclideanSpace ℝ (Fin n)) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure (EuclideanSpace ℝ (Fin n))),
@@ -320,7 +342,7 @@ theorem exists_eLpNorm_fourierMultiplierCLM_hessianSymbolLp_le (hn : 3 ≤ n)
         C * eLpNorm f p volume :=
   (hasStandardKernel_fourierMultiplierCLM_hessianSymbolLp hn v w).exists_eLpNorm_le hp hp_top
 
-/-- The estimate for a second directional derivative in dimension `n ≥ 3`, from the bound on the
+/-- The estimate for a second directional derivative in dimension $`n \ge 3`, from the bound on the
 Hessian multiplier. -/
 private theorem exists_eLpNorm_lineDerivOp_lineDerivOp_le_of_three_le (hn : 3 ≤ n)
     (v w : EuclideanSpace ℝ (Fin n)) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
@@ -334,12 +356,12 @@ private theorem exists_eLpNorm_lineDerivOp_lineDerivOp_le_of_three_le (hn : 3 �
     eLpNorm_congr_ae (SchwartzMap.coeFn_toLp _ two_ne_zero volume),
     eLpNorm_congr_ae (SchwartzMap.coeFn_toLp _ two_ne_zero volume)] at h
 
-/-- **The Calderón–Zygmund estimate for a second directional derivative.** Let `v, w ∈ ℝⁿ` and
-`1 < p < ∞`. There is a constant `C` with
+/-- *The Calderón–Zygmund estimate for a second directional derivative.* Let
+$`v, w \in \mathbb{R}^n` and $`1 < p < \infty`. There is a constant $`C` with
 
-`‖∂_v ∂_w u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}`
+$`\|\partial_v \partial_w u\|_{L^p} \le C \|\Delta u\|_{L^p}`
 
-for every Schwartz function `u` on `ℝⁿ` with values in a complex Hilbert space. -/
+for every Schwartz function $`u` on $`\mathbb{R}^n` with values in a complex Hilbert space. -/
 theorem exists_eLpNorm_lineDerivOp_lineDerivOp_le_eLpNorm_laplacian
     (v w : EuclideanSpace ℝ (Fin n)) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(EuclideanSpace ℝ (Fin n), F),
@@ -362,9 +384,9 @@ theorem exists_eLpNorm_lineDerivOp_lineDerivOp_le_eLpNorm_laplacian
       (EuclideanSpace.consEquivL ℝ m (0, w)) (by omega)
     exact ⟨C, eLpNorm_lineDerivOp_lineDerivOp_le_of_succ v w hp.le hC⟩
 
-/-- The Calderón–Zygmund estimate `‖D²u‖_p ≤ C ‖Δu‖_p` on `ℝⁿ`, the case of
-`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian` from which the general case is
-transported. -/
+/-- The Calderón–Zygmund estimate $`\|D^2u\|_p \le C \|\Delta u\|_p` on $`\mathbb{R}^n`, the case of
+{forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian` from which the general
+case is transported. -/
 private theorem exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_euclideanSpace
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(EuclideanSpace ℝ (Fin n), F), eLpNorm (iteratedFDeriv ℝ 2 ⇑u) p volume ≤
@@ -401,13 +423,14 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **The Calderón–Zygmund estimate `‖D²u‖_p ≤ C ‖Δu‖_p`.** Let `1 < p < ∞`, and let `V` be a
-finite-dimensional real inner product space with its volume measure. There is a constant `C` with
+/-- *The Calderón–Zygmund estimate $`\|D^2u\|_p \le C \|\Delta u\|_p`.* Let $`1 < p < \infty`, and
+let {lean}`V` be a finite-dimensional real inner product space with its volume measure. There is a
+constant $`C` with
 
-`‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}`
+$`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}`
 
-for every Schwartz function `u` on `V` with values in a complex Hilbert space, where `D²u` is the
-second Fréchet derivative of `u`. -/
+for every Schwartz function $`u` on {lean}`V` with values in a complex Hilbert space, where $`D^2u`
+is the second Fréchet derivative of $`u`. -/
 theorem exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(V, F), eLpNorm (iteratedFDeriv ℝ 2 ⇑u) p volume ≤
@@ -439,10 +462,11 @@ theorem exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian {p : ℝ≥0∞}
   rw [← h₁, ← h₂]
   exact hC v
 
-/-- **The Calderón–Zygmund estimate `‖D²u‖_p ≤ C ‖Δu‖_p` for real functions.** Let
-`1 < p < ∞`, and let `V` be a finite-dimensional real inner product space with its volume measure.
-There is a constant `C` with `‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}` for every real Schwartz function `u` on
-`V`. -/
+/-- *The Calderón–Zygmund estimate $`\|D^2u\|_p \le C \|\Delta u\|_p` for real functions.* Let
+$`1 < p < \infty`, and let {lean}`V` be a finite-dimensional real inner product space with its
+volume measure. There is a constant $`C` with $`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}` for every
+real Schwartz function $`u` on {lean}`V`.
+-/
 theorem exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u : 𝓢(V, ℝ), eLpNorm (iteratedFDeriv ℝ 2 ⇑u) p volume ≤

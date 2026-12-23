@@ -16,61 +16,72 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Cutoff
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates on small half-balls at a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, with closure
-`closure H = {x | c₀ ≤ ⟪x, ν⟫}`, let `0 < α < 1`, and let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` be a
-non-divergence-form operator. This file localizes the `C^{2,α}` estimate up to the hyperplane `∂H`
-for coefficients of small oscillation
-(`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace`, in
-the `TauCeti.PDE` namespace) to Hölder continuous coefficients on half-balls, in two steps.
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, with closure $`\operatorname{closure}(H) = \{x \mid c_0 \le \langle x, \nu \rangle\}`,
+let $`0 < \alpha < 1`, and let $`L u = \sum_{ij} a_{ij} \partial_i \partial_j u` be a
+non-divergence-form operator. This file localizes the $`C^{2,\alpha}` estimate up to the hyperplane
+$`\partial H` for coefficients of small oscillation
+({name (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace`)
+to Hölder continuous coefficients on half-balls, in two steps.
 
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_support_subset_closedBall_of_halfSpace`:
-  the estimate for a function whose Hessian vanishes in `H` outside a ball `closedBall x₀ R`
-  centred in `closure H`. The coefficients need only be Hölder on `closedBall x₀ R ∩ closure H`:
-  radial retraction onto the ball maps `closure H` into itself and replaces them by coefficients
-  Hölder on `H` and within `L Rᵅ` of `a x₀`, without changing `L u` where the Hessian is nonzero.
-* **The Schauder estimate on small half-balls**, in the `TauCeti.PDE` namespace,
-  `exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`.
-  If `R` is small compared with the Hölder modulus
-  of the coefficients, then for every `ρ < R` there is `C`, independent of the solution, such that
-  every `u` which is `C²` near `B_R ∩ closure H`, vanishes on `B_R ∩ ∂H` and has `α`-Hölder
-  Hessian on `B_R ∩ closure H` satisfies
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_support_subset_closedBall_of_halfSpace`:
+  the estimate for a function whose Hessian vanishes in $`H` outside a ball
+  $`\operatorname{closedBall}(x_0, R)` centred in $`\operatorname{closure}(H)`. The coefficients
+  need only be Hölder on $`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(H)`: radial
+  retraction onto the ball maps $`\operatorname{closure}(H)` into itself and replaces them by
+  coefficients Hölder on $`H` and within $`L R^\alpha` of $`a x_0`, without changing $`L u` where
+  the Hessian is nonzero.
+* *The Schauder estimate on small half-balls*,
+  {forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`.
+  If $`R` is small compared with the Hölder modulus of the coefficients, then for every $`\rho < R`
+  there is $`C`, independent of the solution, such that every $`u` which is $`C^2` near
+  $`B_R \cap \operatorname{closure}(H)`, vanishes on $`B_R \cap \partial H` and has $`\alpha`-Hölder
+  Hessian on $`B_R \cap \operatorname{closure}(H)` satisfies
 
-  `[D²u]_{α; closedBall x₀ ρ ∩ closure H} ≤ C ([L u]_{α; B_R ∩ H} + N)`,
+  $`[D^2u]_{\alpha; \operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(H)} \le C ([L u]_{\alpha; B_R \cap H} + N)`,
 
-  where `N` bounds `|u|`, `‖Du‖` and `‖D²u‖` on `B_R ∩ closure H`. Only values in the closed
-  half-space enter, and `C` depends on the coefficients only through their ellipticity constants
-  at the centre, their Hölder constant and a bound on their entries.
+  where $`N` bounds $`|u|`, $`\|Du\|` and $`\|D^2u\|` on $`B_R \cap \operatorname{closure}(H)`. Only
+  values in the closed half-space enter, and $`C` depends on the coefficients only through their
+  ellipticity constants at the centre, their Hölder constant and a bound on their entries.
 
 This is the boundary counterpart of the interior estimate on small balls
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`), and
-the local estimate from which the global Schauder estimate on domains with `C^{2,α}` boundary is
-assembled by flattening the boundary and covering.
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Interior")}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`),
+and the local estimate from which the global Schauder estimate on domains with $`C^{2,\alpha}`
+boundary is assembled by flattening the boundary and covering.
 
 ## The argument
 
-Choose a smooth cutoff `ζ` equal to one near `closedBall x₀ ρ` with support in `B_R`, the
-translate of one fixed cutoff about the origin so that its bounds do not depend on `x₀`, and put
-`w = ζ u`. Then `w` is `C²` on the open set `U ∪ (tsupport ζ)ᶜ`, which contains `closure H`, it
-vanishes on `∂H`, and its Hessian vanishes outside `closedBall x₀ R`. On `closure H`,
+Choose a smooth cutoff $`\zeta` equal to one near $`\operatorname{closedBall}(x_0, \rho)` with
+support in $`B_R`, the translate of one fixed cutoff about the origin so that its bounds do not
+depend on $`x_0`, and put $`w = \zeta u`. Then $`w` is $`C^2` on the open set
+$`U \cup (\operatorname{tsupport}(\zeta))^c`, which contains $`\operatorname{closure}(H)`, it
+vanishes on $`\partial H`, and its Hessian vanishes outside $`\operatorname{closedBall}(x_0, R)`. On
+$`\operatorname{closure}(H)`,
 
-`∂ᵢ∂ⱼw = ζ ∂ᵢ∂ⱼu + Tᵢⱼ`, where `Tᵢⱼ = u ∂ᵢ∂ⱼζ + ∂ᵢζ ∂ⱼu + ∂ⱼζ ∂ᵢu`,
+$`\partial_i \partial_j w = \zeta \partial_i \partial_j u + T_{ij}`, where
+$`T_{ij} = u \partial_i \partial_j \zeta + \partial_i \zeta \partial_j u + \partial_j \zeta \partial_i u`,
 
-so `L w = ζ L u + ∑ᵢⱼ aᵢⱼ Tᵢⱼ` on `H`. Each term is the product of a factor built from `ζ`, which
-vanishes off `B_R`, with a factor that is bounded and Hölder on `B_R ∩ closure H`, so it is Hölder
-on the whole of `closure H` (`HolderOnWith.smul_of_eq_zero`, through the cutoff calculus of
-`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul`). On the convex set
-`B_R ∩ closure H` the functions `u` and `Du` are Lipschitz, with constant `N`, hence `α`-Hölder.
-This bounds the Hölder constant of `L w` on `H` by `C (K + N)` and `‖D²w‖_{L²(H)}` by `C N`, and
-the estimate for a Hessian supported in a ball bounds the Hölder constant of `D²w` on
-`closure H`, which is that of `D²u` near `closedBall x₀ ρ ∩ closure H`.
+so $`L w = \zeta L u + \sum_{ij} a_{ij} T_{ij}` on $`H`. Each term is the product of a factor built
+from $`\zeta`, which vanishes off $`B_R`, with a factor that is bounded and Hölder on
+$`B_R \cap \operatorname{closure}(H)`, so it is Hölder on the whole of $`\operatorname{closure}(H)`
+({name (scope := "TauCeti.Analysis.Normed.Operator.Holder")}`HolderOnWith.smul_of_eq_zero`, through
+the cutoff calculus of {name}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul`). On the
+convex set $`B_R \cap \operatorname{closure}(H)` the functions $`u` and $`Du` are Lipschitz, with
+constant $`N`, hence $`\alpha`-Hölder. This bounds the Hölder constant of $`L w` on $`H` by
+$`C(K + N)` and $`\|D^2w\|_{L^2(H)}` by $`C N`, and the estimate for a Hessian supported in a ball
+bounds the Hölder constant of $`D^2w` on $`\operatorname{closure}(H)`, which is that of $`D^2u` near
+$`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(H)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2: Lemma 6.5 (the boundary estimate on half-balls) and the localization by cutoffs in
   the proof of Theorem 6.2.
 -/
@@ -89,7 +100,7 @@ variable {n : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
 /-- A Hessian vanishing in the open half-space off a closed ball is square integrable on the open
-half-space, when the function is `C²` on an open set containing the closed half-space. -/
+half-space, when the function is $`C^2` on an open set containing the closed half-space. -/
 private theorem memLp_iteratedFDeriv_two_of_support_inter_subset_closedBall {ν x₀ : E} {c₀ R : ℝ}
     {U : Set E} {u : E → ℝ} (hU : IsOpen U) (hHU : {x | c₀ ≤ ⟪x, ν⟫_ℝ} ⊆ U)
     (hu : ContDiffOn ℝ 2 u U)
@@ -113,24 +124,25 @@ private theorem memLp_iteratedFDeriv_two_of_support_inter_subset_closedBall {ν 
     by_contra h
     exact hxK ⟨hsupp ⟨Ne.symm h, hx⟩, (mem_ofPred_eq ▸ hx).le⟩
 
-/-- **Schauder estimate up to a flat boundary for a Hessian supported in a ball.** For
-`0 < α < 1` there is `C > 0`, depending only on the dimension and `α`, with the following
-property. Let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, let `x₀` lie in the closed half-space
-`closure H`, and suppose `a x₀` has ellipticity bounds `λ, Λ`, with `λ > 0`, and every
-coefficient entry is `α`-Hölder with constant `L` on `closedBall x₀ R ∩ closure H`. Put
-`κ = C (Λ / λ)^(1 + (n+1)/4 + α/2)`. If
+/-- *Schauder estimate up to a flat boundary for a Hessian supported in a ball.* For
+$`0 < \alpha < 1` there is $`C > 0`, depending only on the dimension and {lean}`α`, with the
+following property. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, let $`x_0` lie
+in the closed half-space $`\operatorname{closure}(H)`, and suppose $`a x_0` has ellipticity bounds
+$`\lambda, \Lambda`, with $`\lambda > 0`, and every coefficient entry is {lean}`α`-Hölder with
+constant $`L` on $`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(H)`. Put
+$`\kappa = C (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`. If
 
-`2 κ (n+1)² (L Rᵅ + 2ᵅ L rᵅ) ≤ λ`,
+$`2 \kappa (n+1)^2 (L R^\alpha + 2^\alpha L r^\alpha) \le \lambda`,
 
-then every `u` that is `C²` on an open set containing `closure H`, vanishes on the hyperplane
-`∂H`, has `D²u` `α`-Hölder on `closure H`, and whose Hessian vanishes at the points of `H`
-outside `closedBall x₀ R`, satisfies
+then every $`u` that is $`C^2` on an open set containing $`\operatorname{closure}(H)`, vanishes on
+the hyperplane $`\partial H`, has $`D^2u` {lean}`α`-Hölder on $`\operatorname{closure}(H)`, and
+whose Hessian vanishes at the points of $`H` outside $`\operatorname{closedBall}(x_0, R)`, satisfies
 
-`[D²u]_{α; closure H} ≤ 2 κ ([L u]_{α; H} / λ + Q ‖D²u‖_{L²(H)})`, where
-`Q = (n+1)² 2ᵅ L / λ |B_{r/2}|^(-1/2) + r^(-(n+1)/2-α)`.
+$`[D^2u]_{\alpha; \operatorname{closure}(H)} \le 2 \kappa ([L u]_{\alpha; H} / \lambda + Q \|D^2u\|_{L^2(H)})`,
+where $`Q = (n+1)^2 2^\alpha L / \lambda |B_{r/2}|^{-1/2} + r^{-(n+1)/2-\alpha}`.
 
-The Hölder hypothesis on `D²u` is an a priori regularity assumption; its constant does not occur
-in the conclusion. No comparison of `a` with one constant matrix is assumed: by the support
+The Hölder hypothesis on $`D^2u` is an a priori regularity assumption; its constant does not occur
+in the conclusion. No comparison of $`a` with one constant matrix is assumed: by the support
 condition the coefficients may be retracted to the ball and frozen at its centre. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_support_subset_closedBall_of_halfSpace
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :
@@ -201,13 +213,15 @@ theorem exists_holderOnWith_iteratedFDeriv_two_of_support_subset_closedBall_of_h
     (fun x hx i j => by simpa only [hε] using ha'_close x hx i j) ha'_holder hU hHU hu hu0 hJ
     (memLp_iteratedFDeriv_two_of_support_inter_subset_closedBall hU hHU hu hsupp) hf'
 
-/-- The cutoff product `w = ζ u` of a cutoff `ζ` supported in the ball `B_R` and a function `u`
-which is `C²` on an open set `U ⊇ B_R ∩ closure H`, vanishes on `B_R ∩ ∂H`, and has bounds `N` on
-`u` and its first two derivatives and a Hölder Hessian on `B_R ∩ closure H`, satisfies the
-hypotheses of the estimate up to the boundary for a Hessian supported in a ball: `w` is `C²` on an
-open set containing `closure H` and vanishes on `∂H`; its Hessian is Hölder on `closure H`,
-supported in `closedBall x₀ R`, and has `L²(H)` norm at most `|closedBall 0 R|^{1/2} (n+1)² 4 Z N`;
-and `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw` is Hölder on `H` with constant `Z K + N B₂`. -/
+/-- The cutoff product $`w = \zeta u` of a cutoff {lean}`ζ` supported in the ball $`B_R` and a
+function {lean}`u` which is $`C^2` on an open set $`U \supseteq B_R \cap \operatorname{closure}(H)`,
+vanishes on $`B_R \cap \partial H`, and has bounds {lean}`N` on {lean}`u` and its first two
+derivatives and a Hölder Hessian on $`B_R \cap \operatorname{closure}(H)`, satisfies the hypotheses
+of the estimate up to the boundary for a Hessian supported in a ball: $`w` is $`C^2` on an open set
+containing $`\operatorname{closure}(H)` and vanishes on $`\partial H`; its Hessian is Hölder on
+$`\operatorname{closure}(H)`, supported in {lean}`closedBall x₀ R`, and has $`L^2(H)` norm at most
+$`|\operatorname{closedBall}(0, R)|^{1/2} (n+1)^2 \cdot 4 Z N`; and
+$`\sum_{ij} a_{ij} \partial_i \partial_j w` is Hölder on $`H` with constant $`Z K + N B_2`. -/
 private theorem cutoff_mul_data_of_halfSpace {ζ u : E → ℝ} {x₀ ν : E} {c₀ R : ℝ} {U : Set E}
     {α Z N K V L M δ B₂ : ℝ≥0} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hα1 : α ≤ 1)
     (hζ : ContDiff ℝ 2 ζ) (hζs : tsupport ζ ⊆ ball x₀ R)
@@ -292,23 +306,29 @@ private theorem cutoff_mul_data_of_halfSpace {ζ u : E → ℝ} {x₀ ν : E} {c
     hK).mono_const (le_of_eq ?_)
   ring
 
-/-- **The Schauder estimate on small half-balls at a flat boundary.** Let `0 < α < 1`. There is
-`C₀ > 0`, depending only on the dimension and `α`, with the following property. Let `0 < λ`, `Λ`,
-`L`, `M` and `R` be given, put `κ = C₀ (Λ / λ)^(1 + (n+1)/4 + α/2)`, and assume the scale condition
+/-- *The Schauder estimate on small half-balls at a flat boundary.* Let $`0 < \alpha < 1`. There is
+$`C_0 > 0`, depending only on the dimension and {lean}`α`, with the following property. Let
+$`0 < \lambda`, $`\Lambda`, $`L`, $`M` and $`R` be given, put
+$`\kappa = C_0 (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`, and assume the scale condition
 
-`2 κ (n+1)² (1 + 2ᵅ) L Rᵅ ≤ λ`.
+$`2 \kappa (n+1)^2 (1 + 2^\alpha) L R^\alpha \le \lambda`.
 
-Then for every `ρ < R` there is `C`, depending only on `n`, `α`, `λ`, `Λ`, `L`, `M`, `R` and `ρ`,
-with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, and let `x₀ ∈ closure H`.
-Let `a` be `α`-Hölder entrywise with constant `L` on `closedBall x₀ R ∩ closure H` and bounded
-entrywise by `M` on `B_R ∩ H`, and suppose `a x₀` has ellipticity bounds `λ, Λ`. Put
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu`. Let `u` be `C²` on an open set containing `B_R ∩ closure H`, vanishing on
-`B_R ∩ ∂H`, with `|u|`, `‖Du‖` and `‖D²u‖` bounded by `N` on `B_R ∩ closure H` and with `D²u`
-`α`-Hölder there (with any constant). If `L u` is `α`-Hölder on `B_R ∩ H` with constant `K`, then
-`D²u` is `α`-Hölder on `closedBall x₀ ρ ∩ closure H` with constant `C (K + N)`.
+Then for every $`\rho < R` there is $`C`, depending only on {lean}`n`, {lean}`α`, $`\lambda`,
+$`\Lambda`, $`L`, $`M`, $`R` and $`\rho`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, and let
+$`x_0 \in \operatorname{closure}(H)`. Let $`a` be {lean}`α`-Hölder entrywise with constant $`L` on
+$`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(H)` and bounded entrywise by $`M` on
+$`B_R \cap H`, and suppose $`a x_0` has ellipticity bounds $`\lambda, \Lambda`. Put
+$`L u = \sum_{ij} a_{ij} \partial_{ij} u`. Let $`u` be $`C^2` on an open set containing
+$`B_R \cap \operatorname{closure}(H)`, vanishing on $`B_R \cap \partial H`, with $`|u|`, $`\|Du\|`
+and $`\|D^2u\|` bounded by $`N` on $`B_R \cap \operatorname{closure}(H)` and with $`D^2u`
+{lean}`α`-Hölder there (with any constant). If $`L u` is {lean}`α`-Hölder on $`B_R \cap H` with
+constant $`K`, then $`D^2u` is {lean}`α`-Hölder on
+$`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(H)` with constant $`C(K + N)`.
 
-Only values of `u` and `a` in the closed half-space enter. The constant `C` does not depend on the
-centre `x₀`, the half-space or the coefficient field `a` beyond the bounds `λ`, `Λ`, `L` and `M`. -/
+Only values of $`u` and $`a` in the closed half-space enter. The constant $`C` does not depend on
+the centre $`x_0`, the half-space or the coefficient field $`a` beyond the bounds $`\lambda`,
+$`\Lambda`, $`L` and $`M`. -/
 theorem
     exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :

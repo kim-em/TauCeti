@@ -15,84 +15,96 @@ import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
 import TauCeti.Analysis.PDE.Regularity.Hessian.VariableCoefficient
 import TauCeti.Analysis.Sobolev.Wkp.Laplacian
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Calderón–Zygmund estimate on a half-space
 
-Let `E` be a finite-dimensional real inner product space, let `1 < p < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of the Euclidean product `ℝ × E`. This file proves the
-`W^{2,p}` estimate of the Hessian on `H` for strong solutions of Poisson's equation that vanish on
-the boundary hyperplane: there is a constant `C`, depending only on `E` and `p`, such that every
-`u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` and which solves `Δu = f` with
-`f ∈ Lᵖ(H)` satisfies
+Let $`E` be a finite-dimensional real inner product space, let $`1 < p < \infty`, and let
+$`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of the Euclidean product
+$`\mathbb{R} \times E`. This file proves the $`W^{2,p}` estimate of the Hessian on $`H` for strong
+solutions of Poisson's equation that vanish on the boundary hyperplane: there is a constant $`C`,
+depending only on $`E` and $`p`, such that every $`u \in W^{2,p}(H)` whose first-order part lies in
+$`W^{1,p}_0(H)` and which solves $`\Delta u = f` with $`f \in L^p(H)` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`.
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`.
 
-Here `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. The equation is taken either
-strongly, the trace of `D²u` being `f`
-(`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq_of_normalHalfSpace`), or
-against test functions on `H`, in
-`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq_of_normalHalfSpace`.
-The constant does not depend on the position `a` of the boundary.
+Here $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`. The
+equation is taken either strongly, the trace of $`D^2u` being $`f`
+({forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq_of_normalHalfSpace`),
+or against test functions on $`H`, in
+{forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq_of_normalHalfSpace`.
+The constant does not depend on the position $`a` of the boundary.
 
-The same estimate holds for constant-coefficient operators: if `A` is an operator on `ℝ × E`
-with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `0 < λ`, every such `u` solving `tr (A D²u) = f` strongly
-satisfies `‖D²u‖_{Lᵖ(H)} ≤ (C / λ) ‖f‖_{Lᵖ(H)}`, with the constant `C` of the Laplacian
-(`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_normalHalfSpace`).
-For an orthonormal basis `eᵢ`, `tr (A D²u) = ∑ᵢⱼ ⟪A eⱼ, eᵢ⟫ ∂ᵢ∂ⱼu`. The constant does not depend
-on `A` beyond `λ`, which is what freezing variable coefficients near the boundary requires.
+The same estimate holds for constant-coefficient operators: if $`A` is an operator on
+$`\mathbb{R} \times E` with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`0 < \lambda`,
+every such $`u` solving $`\operatorname{tr}(A D^2u) = f` strongly satisfies
+$`\|D^2u\|_{L^p(H)} \le (C / \lambda) \|f\|_{L^p(H)}`, with the constant $`C` of the Laplacian
+({forward}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_normalHalfSpace`).
+For an orthonormal basis $`e_i`,
+$`\operatorname{tr}(A D^2u) = \sum_{i,j} \langle A e_j, e_i \rangle \partial_i \partial_j u`. The
+constant does not depend on $`A` beyond $`\lambda`, which is what freezing variable coefficients
+near the boundary requires.
 
-The estimate extends to strong solutions of the non-divergence-form equation `tr (A ∘ D²u) = f`
-whose coefficient field `A` is uniformly close to a constant operator `A₀` with
-`λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫`: if `‖A x - A₀‖ ≤ δ λ`, with `δ` depending only on `E` and `p`, then
-`‖D²u‖ ≤ (C / λ) ‖f‖` (in namespace `TauCeti`,
-`exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
+The estimate extends to strong solutions of the non-divergence-form equation
+$`tr (A \circ D^2u) = f` whose coefficient field $`A` is uniformly close to a constant operator
+$`A_0` with $`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi \rangle`: if
+$`\|A(x) - A_0\| \le \delta \lambda`, with $`\delta` depending only on $`E` and $`p`, then
+$`\|D^2u\| \le (C / \lambda) \|f\|` (in namespace TauCeti,
+{forward (full := TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace)}`exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
 As in the whole-space estimate for coefficients of small oscillation, the coefficients need only be
-controlled on a closed set `s` outside which `u` vanishes, which is the situation after cutting
-`u` off near a boundary point, where `A₀` is the value of a continuous coefficient field at that
+controlled on a closed set $`s` outside which $`u` vanishes, which is the situation after cutting
+$`u` off near a boundary point, where $`A_0` is the value of a continuous coefficient field at that
 point.
 
-This is the flat-boundary model of the global `W^{2,p}` estimates for the Dirichlet problem:
-flattening the boundary of a `C^{1,1}` domain turns the equation near a boundary point into one on
-a half-space. The zero boundary condition enters through the odd reflection of `u`, which lies in
-`W^{2,p}` of the whole space only because `u` vanishes on the boundary hyperplane.
+This is the flat-boundary model of the global $`W^{2,p}` estimates for the Dirichlet problem:
+flattening the boundary of a $`C^{1,1}` domain turns the equation near a boundary point into one on
+a half-space. The zero boundary condition enters through the odd reflection of $`u`, which lies in
+$`W^{2,p}` of the whole space only because $`u` vanishes on the boundary hyperplane.
 
 ## The argument
 
-The odd reflection `v` of `u` across the boundary hyperplane lies in `W^{2,p}(ℝ × E)`, with weak
-Hessian `D²u` on `H` and `-R ∘ D²u(ρ x) ∘ R` on the other side, where `ρ` is the reflection in the
-hyperplane and `R` its linear part
-(`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). Since `R` is an involution, the
-trace of `R ∘ M ∘ R` is the trace of `M`, so `Δv` is the odd reflection of `f`
-(`TauCeti.traceCLM_ae_eq_sub_comp_normalReflection`), whose `Lᵖ` norm is at most
-`2 ‖f‖_{Lᵖ(H)}` because `ρ` preserves volume. The whole-space estimate
-(`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`) bounds `D²v` by
-`Δv`, and `D²v` restricts to `D²u` on `H`.
+The odd reflection $`v` of $`u` across the boundary hyperplane lies in
+$`W^{2,p}(\mathbb{R} \times E)`, with weak Hessian $`D^2u` on $`H` and
+$`-R \circ D^2u(\rho x) \circ R` on the other side, where $`\rho` is the reflection in the
+hyperplane and $`R` its linear part
+({name}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). Since $`R` is an involution, the
+trace of $`R \circ M \circ R` is the trace of $`M`, so $`\Delta v` is the odd reflection of $`f`
+({forward}`TauCeti.traceCLM_ae_eq_sub_comp_normalReflection`), whose $`L^p` norm is at most
+$`2 \|f\|_{L^p(H)}` because $`\rho` preserves volume. The whole-space estimate
+({name}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq`) bounds $`D^2v` by
+$`\Delta v`, and $`D^2v` restricts to $`D^2u` on $`H`.
 
-For constant coefficients, only the symmetric part `S = (A + A†) / 2` of `A` enters
-(`ContinuousLinearMap.traceCLM_symmPart_comp`), because the weak Hessian is self-adjoint almost
-everywhere (`TauCeti.Wkp.adjoint_iteratedGradient_one_ae_eq`). Write `S = e e†` for a linear
-automorphism `e` whose adjoint maps the normal `(1, 0)` to a positive multiple `c (1, 0)`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric`). Then `e`
-maps the half-space `{a / c < x.fst}` onto `H`, and `v = u ∘ e` lies in `W^{2,p}` of that
-half-space, with zero boundary values and weak Hessian `e† ∘ D²u(e ·) ∘ e`
-(`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). Its trace is
-`tr (D²u(e ·) e e†) = tr (S D²u) ∘ e = f ∘ e`, so the estimate for the Laplacian applies to `v`.
-Since `‖e⁻¹‖ ≤ λ^(-1/2)`, `‖D²u ∘ e‖ ≤ λ⁻¹ ‖D²v‖` pointwise, and changing variables multiplies
-the `Lᵖ` norms of `D²u ∘ e` and of `f ∘ e` by the same Jacobian factor
-(`TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`).
+For constant coefficients, only the symmetric part $`S = (A + A^\dagger) / 2` of $`A` enters
+({name}`ContinuousLinearMap.traceCLM_symmPart_comp`), because the weak Hessian is self-adjoint
+almost everywhere ({name}`TauCeti.Wkp.adjoint_iteratedGradient_one_ae_eq`). Write $`S = e e^\dagger`
+for a linear automorphism $`e` whose adjoint maps the normal $`(1, 0)` to a positive multiple
+$`c(1, 0)`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_adjoint_eq_of_isSymmetric`). Then $`e`
+maps the half-space $`\{x \mid a / c < \operatorname{fst}(x)\}` onto $`H`, and $`v = u \circ e` lies
+in $`W^{2,p}` of that half-space, with zero boundary values and weak Hessian
+$`e^\dagger \circ D^2u(e \cdot) \circ e`
+({name}`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). Its trace is
+$`\operatorname{tr}(D^2u(e \cdot) e e^\dagger) = \operatorname{tr}(S D^2u) \circ e = f \circ e`, so
+the estimate for the Laplacian applies to $`v`. Since $`\|e^{-1}\| \le \lambda^{-1/2}`,
+$`\|D^2u \circ e\| \le \lambda^{-1} \|D^2v\|` pointwise, and changing variables multiplies the
+$`L^p` norms of $`D^2u \circ e` and of $`f \circ e` by the same Jacobian factor
+({name}`TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`).
 
-For variable coefficients, freeze them at `A₀`:
-`tr (A₀ ∘ D²u) = f - tr ((A - A₀) ∘ D²u)`. The weak Hessian vanishes where `u` does
-(`TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero_of_isOpen`), and on `s` the error
-term is at most `dim (ℝ × E) · δ λ ‖D²u‖` pointwise (`ContinuousLinearMap.norm_traceCLM_le`). The
-constant-coefficient estimate then gives `‖D²u‖ ≤ (C₀ / λ) (‖f‖ + dim (ℝ × E) δ λ ‖D²u‖)`, and
-the choice of `δ` makes the coefficient of `‖D²u‖` on the right at most `1 / 2`, so it is absorbed
-(`TauCeti.PDE.le_two_mul_div_mul_of_le_div_mul_of_le_add`).
+For variable coefficients, freeze them at $`A_0`:
+$`tr (A_0 \circ D^2u) = f - tr ((A - A_0) \circ D^2u)`. The weak Hessian vanishes where $`u` does
+({name}`TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero_of_isOpen`), and on $`s` the
+error term is at most $`\dim(\mathbb{R} \times E) \cdot \delta \lambda \|D^2u\|` pointwise
+({name}`ContinuousLinearMap.norm_traceCLM_le`). The constant-coefficient estimate then gives
+$`\|D^2u\| \le (C_0 / \lambda) (\|f\| + \dim(\mathbb{R} \times E) \delta \lambda \|D^2u\|)`, and the
+choice of $`\delta` makes the coefficient of $`\|D^2u\|` on the right at most $`1 / 2`, so it is
+absorbed ({name}`TauCeti.PDE.le_two_mul_div_mul_of_le_div_mul_of_le_add`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.9 and §9.5, Lemma 9.12 (the estimate near a flat boundary portion, by reflection),
   and Section 6.1 (reduction of a constant-coefficient operator to the Laplacian by a linear change
   of variables).
@@ -117,10 +129,10 @@ section Reflection
 variable {a : ℝ} {D W : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
 
 omit [BorelSpace E] in
-/-- **The trace of an odd-reflected field.** If `W` is the odd reflection
-`D x - R ∘ D (ρ x) ∘ R` of a field `D` vanishing off the half-space `H`, then the trace of `W` is
-the odd reflection `g - g ∘ ρ` of the trace `g` of `D`, extended by zero off `H`, because
-`tr (R ∘ M ∘ R) = tr M`. -/
+/-- *The trace of an odd-reflected field.* If {lean}`W` is the odd reflection
+$`D(x) - R \circ D(\rho(x)) \circ R` of a field {lean}`D` vanishing off the half-space $`H`, then
+the trace of {lean}`W` is the odd reflection $`g - g \circ \rho` of the trace $`g` of {lean}`D`,
+extended by zero off $`H`, because $`tr (R \circ M \circ R) = tr M`. -/
 theorem traceCLM_ae_eq_sub_comp_normalReflection {μ : Measure (WithLp 2 (ℝ × E))}
     (hW : W =ᵐ[μ] fun x =>
       (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))).indicator D x -
@@ -144,8 +156,9 @@ theorem traceCLM_ae_eq_sub_comp_normalReflection {μ : Measure (WithLp 2 (ℝ ×
   rw [← LinearIsometryEquiv.toContinuousLinearEquiv_symm, normalLinearReflection_symm] at hR
   rw [hx, map_sub, hR, hgD, hgD, Pi.sub_apply, Function.comp_apply]
 
-/-- If `W` is the odd reflection `D x - R ∘ D (ρ x) ∘ R` of a field `D` vanishing off the half-space
-`H`, the `Lᵖ` norm of `tr W` is at most twice that of `tr D` on `H`. -/
+/-- If {lean}`W` is the odd reflection $`D(x) - R \circ D(\rho(x)) \circ R` of a field {lean}`D`
+vanishing off the half-space $`H`, the $`L^p` norm of $`\operatorname{tr} W` is at most twice that
+of $`\operatorname{tr} D` on $`H`. -/
 private theorem eLpNorm_traceCLM_le_of_ae_eq_sub_comp_normalReflection
     (hD : AEStronglyMeasurable D
       ((volume : Measure (WithLp 2 (ℝ × E))).restrict (normalHalfSpace (E := E) a)))
@@ -179,8 +192,9 @@ private theorem eLpNorm_traceCLM_le_of_ae_eq_sub_comp_normalReflection
         rw [eLpNorm_comp_measurePreserving hg_meas (normalReflection E a).measurePreserving]
 
 omit [Fact (1 ≤ p)] in
-/-- If `W` is the odd reflection `D x - R ∘ D (ρ x) ∘ R` of a field `D` vanishing off the half-space
-`H`, then `W = D` on `H`, so the `Lᵖ` norm of `D` on `H` is at most that of `W`. -/
+/-- If {lean}`W` is the odd reflection $`D(x) - R \circ D(\rho(x)) \circ R` of a field {lean}`D`
+vanishing off the half-space $`H`, then $`W = D` on $`H`, so the $`L^p` norm of {lean}`D` on $`H` is
+at most that of {lean}`W`. -/
 private theorem eLpNorm_restrict_le_of_ae_eq_sub_comp_normalReflection
     (hW : W =ᵐ[volume] fun x =>
       (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))).indicator D x -
@@ -202,16 +216,16 @@ private theorem eLpNorm_restrict_le_of_ae_eq_sub_comp_normalReflection
 
 end Reflection
 
-/-- **The Calderón–Zygmund estimate on a half-space, for strong solutions.** Let `1 < p < ∞`.
-There is a constant `C` such that for every half-space `H = {x | a < x.fst}` of `ℝ × E`, every
-`u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` and which solves `Δu = f` with
-`f ∈ Lᵖ(H)` strongly, in the sense that the trace of the weak Hessian of `u` is `f` in `Lᵖ(H)`,
-satisfies
+/-- *The Calderón–Zygmund estimate on a half-space, for strong solutions.* Let $`1 < p < \infty`.
+There is a constant $`C` such that for every half-space $`H = \{x \mid a < \operatorname{fst}(x)\}`
+of $`\mathbb{R} \times E`, every $`u \in W^{2,p}(H)` whose first-order part lies in $`W^{1,p}_0(H)`
+and which solves $`\Delta u = f` with $`f \in L^p(H)` strongly, in the sense that the trace of the
+weak Hessian of $`u` is $`f` in $`L^p(H)`, satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`,
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `ℝ × E`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of $`\mathbb{R} \times E`. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (a : ℝ) (u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2)
@@ -263,15 +277,17 @@ theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_compLpL_eq_of_norma
     _ ≤ C * (2 * ‖f‖) := by gcongr
     _ = (2 * C : ℝ≥0) * ‖f‖ := by push_cast; ring
 
-/-- **The Calderón–Zygmund estimate on a half-space, against test functions.** Let `1 < p < ∞`.
-There is a constant `C` such that for every half-space `H = {x | a < x.fst}` of `ℝ × E`, every
-`u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` and which solves `Δu = f` with
-`f ∈ Lᵖ(H)`, in the sense that `∫ Δφ • u = ∫ φ • f` for every test function `φ` on `H`, satisfies
+/-- *The Calderón–Zygmund estimate on a half-space, against test functions.* Let $`1 < p < \infty`.
+There is a constant $`C` such that for every half-space $`H = \{x \mid a < \operatorname{fst}(x)\}`
+of $`\mathbb{R} \times E`, every $`u \in W^{2,p}(H)` whose first-order part lies in $`W^{1,p}_0(H)`
+and which solves $`\Delta u = f` with $`f \in L^p(H)`, in the sense that
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot f` for every test function $`\varphi` on $`H`,
+satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`,
+$`\|D^2u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `ℝ × E`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of $`\mathbb{R} \times E`. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (a : ℝ) (u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2)
@@ -296,9 +312,11 @@ theorem exists_norm_iteratedGradient_le_mul_norm_of_integral_laplacian_smul_eq_o
 /-! ### Constant coefficients -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `A` on `ℝ × E` with `λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `0 < λ`, there is a linear automorphism `e`
-with `e e† = (A + A†) / 2` and `‖e⁻¹ x‖ ≤ ‖x‖ / √λ` that maps each half-space `{a / c < x.fst}`
-onto `{a < x.fst}`, for a fixed `c`. -/
+/-- For {lean}`A` on $`\mathbb{R} \times E` with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle`
+and $`0 < \lambda`, there is a linear automorphism $`e` with $`e e^\dagger = (A + A^\dagger) / 2`
+and $`\|e^{-1} x\| \le \|x\| / \sqrt{\lambda}` that maps each half-space
+$`\{x \mid a / c < \operatorname{fst}(x)\}` onto $`\{x \mid a < \operatorname{fst}(x)\}`, for a
+fixed $`c`. -/
 theorem exists_continuousLinearEquiv_preimage_normalHalfSpace
     {A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {lam : ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A ξ, ξ⟫_ℝ) :
@@ -326,17 +344,19 @@ theorem exists_continuousLinearEquiv_preimage_normalHalfSpace
   simp only [mem_preimage, SetLike.mem_coe, mem_normalHalfSpace, ← WithLp.ofLp_fst, hfst,
     div_lt_iff₀' hc]
 
-/-- **The Calderón–Zygmund estimate on a half-space, for constant coefficients.** Let
-`1 < p < ∞`. There is a constant `C` such that for every operator `A` on `ℝ × E` with
-`λ ‖ξ‖² ≤ ⟪A ξ, ξ⟫` and `0 < λ`, every half-space `H = {x | a < x.fst}`, and every
-`u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` and which solves `tr (A D²u) = f`
-almost everywhere on `H`, with `f ∈ Lᵖ(H)`,
+/-- *The Calderón–Zygmund estimate on a half-space, for constant coefficients.* Let
+$`1 < p < \infty`. There is a constant $`C` such that for every operator $`A` on
+$`\mathbb{R} \times E` with $`\lambda \|\xi\|^2 \le \langle A \xi, \xi \rangle` and $`0 < \lambda`,
+every half-space $`H = \{x \mid a < \operatorname{fst}(x)\}`, and every $`u \in W^{2,p}(H)` whose
+first-order part lies in $`W^{1,p}_0(H)` and which solves $`\operatorname{tr}(A D^2u) = f` almost
+everywhere on $`H`, with $`f \in L^p(H)`,
 
-`‖D²u‖_{Lᵖ(H)} ≤ (C / λ) ‖f‖_{Lᵖ(H)}`,
+$`\|D^2u\|_{L^p(H)} \le (C / \lambda) \|f\|_{L^p(H)}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `ℝ × E`. The constant depends only on `E` and `p`, not on `A` beyond `λ` and not
-on `a`. Only the symmetric part of `A` enters, since `D²u` is self-adjoint almost everywhere. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of $`\mathbb{R} \times E`. The constant depends only on
+{lean}`E` and {lean}`p`, not on $`A` beyond $`\lambda` and not on $`a`. Only the symmetric part of
+$`A` enters, since $`D^2u` is self-adjoint almost everywhere. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ {A : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)} {lam : ℝ}, 0 < lam →
@@ -361,21 +381,26 @@ theorem exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_normalHa
   filter_upwards [hf, Wkp.adjoint_iteratedGradient_one_ae_eq u] with x h1 h2
   rw [A.traceCLM_symmPart_comp _ h2, h1]
 
-/-- **The Calderón–Zygmund estimate on a half-space for coefficients of small oscillation.** Let
-`1 < p < ∞`. There are constants `C` and `δ > 0`, depending only on `E` and `p`, with the
-following property. Let `H = {x | a < x.fst}` be a half-space of `ℝ × E`, let `s` be a closed set,
-let `A₀` be an operator on `ℝ × E` with `λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫` and `0 < λ`, and let `A` be a field of
-endomorphisms of `ℝ × E` with `‖A x - A₀‖ ≤ ε` for almost every `x ∈ s ∩ H`, where `ε ≤ δ λ`. Then
-every `u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)`, which vanishes almost
-everywhere on `H \ s`, and which solves the non-divergence-form equation `tr (A ∘ D²u) = f` almost
-everywhere on `H`, with `f ∈ Lᵖ(H)`, satisfies
+/-- *The Calderón–Zygmund estimate on a half-space for coefficients of small oscillation.* Let
+$`1 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`E` and
+{lean}`p`, with the following property. Let $`H = \{x \mid a < \operatorname{fst}(x)\}` be a
+half-space of $`\mathbb{R} \times E`, let $`s` be a closed set, let $`A_0` be an operator on
+$`\mathbb{R} \times E` with $`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi \rangle` and
+$`0 < \lambda`, and let $`A` be a field of endomorphisms of $`\mathbb{R} \times E` with
+$`\|A x - A_0\| \le \varepsilon` for almost every $`x \in s \cap H`, where
+$`\varepsilon \le \delta \lambda`. Then every $`u \in W^{2,p}(H)` whose first-order part lies in
+$`W^{1,p}_0(H)`, which vanishes almost everywhere on $`H \setminus s`, and which solves the
+non-divergence-form equation $`tr (A \circ D^2u) = f` almost everywhere on $`H`, with
+$`f \in L^p(H)`, satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ (C / λ) ‖f‖_{Lᵖ(H)}`,
+$`\|D^2u\|_{L^p(H)} \le (C / \lambda) \|f\|_{L^p(H)}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, with the operator norm on
-endomorphisms of `ℝ × E`. Since the weak Hessian is symmetric, in an orthonormal basis
-`tr (A ∘ D²u) = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`, where `aᵢⱼ` are the matrix entries of `A`. Neither `A₀` nor `A`
-need be symmetric, and no measurability or continuity of `A` is assumed. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`,
+with the operator norm on endomorphisms of $`\mathbb{R} \times E`. Since the weak Hessian is
+symmetric, in an orthonormal basis
+$`\operatorname{tr}(A \circ D^2u) = \sum_{i,j} a_{ij} \partial_i \partial_j u`, where $`a_{ij}` are
+the matrix entries of $`A`. Neither $`A_0` nor $`A` need be symmetric, and no measurability or
+continuity of $`A` is assumed. -/
 theorem
     exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ∞) :

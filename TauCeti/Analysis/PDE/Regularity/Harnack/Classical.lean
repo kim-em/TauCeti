@@ -11,6 +11,9 @@ import TauCeti.Analysis.PDE.Regularity.Classical
 import TauCeti.Analysis.PDE.Regularity.InverseCoercive
 import TauCeti.Analysis.PDE.Regularity.InverseCoercive.LowerOrder
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise Harnack inequalities for classical divergence-form solutions
@@ -20,14 +23,14 @@ provides the weak equation on an interior ball. The weak Moser estimates on that
 pointwise bounds for the continuous solution. The lower-order estimate allows measurable drift
 and potential and uses bounds on their rescaled sizes. Both estimates go through the
 inverse-coercive form of the ellipticity hypothesis, so that their constants depend on the
-ellipticity constants `λ, Λ` only through `(Λ/λ)²`.
+ellipticity constants $`\lambda, \Lambda` only through $`(\Lambda/\lambda)^2`.
 
 ## Main statements
 
-* `TauCeti.PDE.exists_pos_forall_le_mul_of_divMatrixGradient_eq_zero`: the pointwise estimate for
-  the principal equation, uniform over coefficient fields with a fixed upper bound on the squared
-  ellipticity ratio.
-* `TauCeti.PDE.exists_pos_forall_le_mul_of_divMatrixGradient_eq_lowerOrder`: the pointwise
+* {forward}`TauCeti.PDE.exists_pos_forall_le_mul_of_divMatrixGradient_eq_zero`: the pointwise
+  estimate for the principal equation, uniform over coefficient fields with a fixed upper bound on
+  the squared ellipticity ratio.
+* {forward}`TauCeti.PDE.exists_pos_forall_le_mul_of_divMatrixGradient_eq_lowerOrder`: the pointwise
   estimate in the presence of drift and potential, uniform over coefficient fields with a fixed
   upper bound on the squared ellipticity ratio and on the rescaled lower-order coefficients.
 
@@ -36,7 +39,7 @@ argument to measurable drift and potential.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.20.
 -/
 
@@ -54,8 +57,8 @@ local notation "E" => EuclideanSpace ℝ ι
 variable [DecidableEq ι]
 
 include μ in
-/-- For a nonnegative classical solution of `div(A ∇g) = 0` on the fourfold ball,
-Moser's pointwise comparison constant on the inner ball depends only on an upper bound for the
+/-- For a nonnegative classical solution of $`\operatorname{div}(A \nabla g) = 0` on the fourfold
+ball, Moser's pointwise comparison constant on the inner ball depends only on an upper bound for the
 squared ellipticity ratio, dimension and normalization of the additive Haar measure. The ambient
 open set contains the closed fourfold ball and carries the differentiability hypotheses. -/
 theorem exists_pos_forall_le_mul_of_divMatrixGradient_eq_zero (ratio : ℝ) :
@@ -88,8 +91,9 @@ theorem exists_pos_forall_le_mul_of_divMatrixGradient_eq_zero (ratio : ℝ) :
 include μ in
 /-- Moser's pointwise Harnack estimate for a nonnegative classical solution with bounded measurable
 drift and potential on the fourfold ball. The comparison constant depends only on an upper bound
-`ratio` for the squared ellipticity ratio, a bound `σ` for the rescaled sizes `βr/λ` and `γr²/λ`
-of the lower-order coefficients, the dimension and the normalization of the Haar measure. -/
+{lean}`ratio` for the squared ellipticity ratio, a bound {lean}`σ` for the rescaled sizes
+$`\beta r/\lambda` and $`\gamma r^2/\lambda` of the lower-order coefficients, the dimension and the
+normalization of the Haar measure. -/
 theorem exists_pos_forall_le_mul_of_divMatrixGradient_eq_lowerOrder (ratio σ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {U : Opens E} {a : E → Matrix ι ι ℝ} {b : E → E} {c g : E → ℝ}
       {lam Lam β γ r : ℝ} {x₀ : E},

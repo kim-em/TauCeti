@@ -18,83 +18,94 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson integral of a Euclidean half-space and the Dirichlet problem
 
-Let `v` be a unit vector of `ℝⁿ`. For boundary data `g` on the hyperplane `H = (ℝ ∙ v)ᗮ`, the
-**Poisson integral**
+Let $`v` be a unit vector of $`\mathbb{R}^n`. For boundary data $`g` on the hyperplane
+$`H = (\mathbb{R} v)^{\perp}`, the *Poisson integral*
 
-`P[g](x) = ∫_H K(x, y) g(y) dy`
+$`P[g](x) = \int_H K(x, y) g(y) dy`
 
-averages `g` against the Poisson kernel `K = TauCeti.halfSpacePoissonKernel` of the half-space
-`0 < ⟪v, x⟫`, with respect to the Lebesgue measure of `H`. It is the candidate solution of the
-Dirichlet problem `Δu = 0` in the half-space, `u = g` on `H`.
+averages $`g` against the Poisson kernel {forward_lean}`K = TauCeti.halfSpacePoissonKernel` of the
+half-space $`0 < \langle v, x \rangle`, with respect to the Lebesgue measure of $`H`. It is the
+candidate solution of the Dirichlet problem $`\Delta u = 0` in the half-space, $`u = g` on $`H`.
 
-The kernel has **mass one**: `∫_H K(x, y) dy = 1` for every pole `x` in the open half-space. For a
-pole at height `t = ⟪v, x⟫` above the foot `p ∈ H`, the kernel restricted to `H` is
-`2 t / (n ωₙ) (‖y - p‖ ^ 2 + t ^ 2) ^ (-n / 2)`, where `ωₙ` is the volume of the unit ball;
-translating by `p` and rescaling by `t` reduce the integral to that of the Japanese bracket
-`(1 + ‖y‖ ^ 2) ^ (-n / 2)` over the `(n - 1)`-dimensional space `H`, which is
-`π ^ (n / 2) / Γ(n / 2) = n ωₙ / 2` (`TauCeti.integral_rpow_neg_one_add_norm_sq`).
+The kernel has *mass one*: $`\int_H K(x, y) dy = 1` for every pole $`x` in the open half-space. For
+a pole at height $`t = \langle v, x \rangle` above the foot $`p \in H`, the kernel restricted to
+$`H` is $`2 t / (n \omega_n) (\|y - p\|^2 + t^2)^{-n / 2}`, where $`\omega_n` is the volume of the
+unit ball; translating by $`p` and rescaling by $`t` reduce the integral to that of the Japanese
+bracket $`(1 + \|y\|^2)^{-n / 2}` over the $`(n - 1)`-dimensional space $`H`, which is
+$`\pi^{n / 2} / \Gamma(n / 2) = n \omega_n / 2` ({name}`TauCeti.integral_rpow_neg_one_add_norm_sq`).
 
 The other estimates all come from one comparison of kernels, proved alongside the kernel
-(`TauCeti.halfSpacePoissonKernel_le_mul`): `K(x, y) = 2 ⟪v, x⟫ / (n ωₙ ‖y - x‖ ⁿ)`, so a lower
-bound `‖y - x₁‖ ≤ A ‖y - x‖` on distances to the hyperplane point `y` bounds `K(x, ·)` by a
-multiple of the integrable `K(x₁, ·)`. Near a pole `x₀` this dominates the integrand uniformly,
-so `P[g]` is continuous and Fubini's theorem moves the mean-value property of each harmonic
-kernel `K(·, y)` onto `P[g]`, which is therefore harmonic by the converse of the mean-value
-property. Far from a boundary point `ξ` it bounds the kernel by `⟪v, x⟫` times a fixed integrable
-function, so mass one makes `K` an approximate identity: `P[g](x) → g ξ` as `x → ξ` whenever `g`
-is bounded, almost everywhere strongly measurable, and continuous at `ξ`. Together these solve the
-Dirichlet problem on the half-space for bounded continuous data.
+({name}`TauCeti.halfSpacePoissonKernel_le_mul`):
+$`K(x, y) = 2 \langle v, x \rangle / (n \omega_n \|y - x\|^n)`, so a lower bound
+$`\|y - x_1\| \le A \|y - x\|` on distances to the hyperplane point $`y` bounds $`K(x, \cdot)` by a
+multiple of the integrable $`K(x_1, \cdot)`. Near a pole $`x_0` this dominates the integrand
+uniformly, so $`P[g]` is continuous and Fubini's theorem moves the mean-value property of each
+harmonic kernel $`K(\cdot, y)` onto $`P[g]`, which is therefore harmonic by the converse of the
+mean-value property. Far from a boundary point $`\xi` it bounds the kernel by
+$`\langle v, x \rangle` times a fixed integrable function, so mass one makes $`K` an approximate
+identity: $`P[g](x) \to g \xi` as $`x \to \xi` whenever $`g` is bounded, almost everywhere strongly
+measurable, and continuous at $`\xi`. Together these solve the Dirichlet problem on the half-space
+for bounded continuous data.
 
 The solution is unique among bounded ones: a function bounded and harmonic in the half-space and
-continuous up to `H` is the Poisson integral of its values on `H`. The difference of two such
-solutions with the same data is bounded, harmonic, and zero on `H`, so its odd reflection across
-`H` is a bounded harmonic function on `ℝⁿ`, which is zero by Liouville's theorem
-(`TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`). Without a growth
-condition uniqueness fails: `x ↦ ⟪v, x⟫` is harmonic in the half-space, continuous up to `H` and
-zero there.
+continuous up to $`H` is the Poisson integral of its values on $`H`. The difference of two such
+solutions with the same data is bounded, harmonic, and zero on $`H`, so its odd reflection across
+$`H` is a bounded harmonic function on $`\mathbb{R}^n`, which is zero by Liouville's theorem
+({name}`TauCeti.eqOn_zero_of_harmonicOnNhd_halfSpace_of_isBounded_of_eq_zero`). Without a growth
+condition uniqueness fails: $`x \mapsto \langle v, x \rangle` is harmonic in the half-space,
+continuous up to $`H` and zero there.
 
-For `α`-Hölder data, `0 < α < 1`, the Poisson integral is `α`-Hölder up to the hyperplane at its
-points: `|P[g](x) - g(p)| ≤ K (A ⟪v, x⟫^α + ‖x - p‖^α)` for `p ∈ H`, because the Hölder moment
-`∫_H K(x, y) ‖y - x'‖^α dy` of the kernel about the foot `x'` of `x` is a constant times
-`⟪v, x⟫^α`, finite since `α < 1`. Its derivatives blow up at the hyperplane at the matching rate,
-`‖D^k P[g](x)‖ ≤ C K ⟪v, x⟫^(α - k)` for `k ≥ 1`: on the ball of radius `⟪v, x⟫ / 2` about `x`
-the harmonic function `P[g] - g(x')` is `O(⟪v, x⟫^α)`, and the interior derivative estimates for
-harmonic functions apply.
+For $`\alpha`-Hölder data, $`0 < \alpha < 1`, the Poisson integral is $`\alpha`-Hölder up to the
+hyperplane at its points:
+$`|P[g](x) - g(p)| \le K (A \langle v, x \rangle^{\alpha} + \|x - p\|^{\alpha})` for $`p \in H`,
+because the Hölder moment $`\int_H K(x, y) \|y - x'\|^{\alpha} dy` of the kernel about the foot
+$`x'` of $`x` is a constant times $`\langle v, x \rangle^{\alpha}`, finite since $`\alpha < 1`. Its
+derivatives blow up at the hyperplane at the matching rate,
+$`\|D^k P[g](x)\| \le C K \langle v, x \rangle^{\alpha - k}` for $`k \ge 1`: on the ball of radius
+$`\langle v, x \rangle / 2` about $`x` the harmonic function $`P[g] - g(x')` is
+$`O(\langle v, x \rangle^{\alpha})`, and the interior derivative estimates for harmonic functions
+apply.
 
 ## Main declarations
 
-* `TauCeti.integral_halfSpacePoissonKernel`: the Poisson kernel of the half-space has mass one.
-* `TauCeti.halfSpacePoissonIntegral`: the Poisson integral of data on the hyperplane.
-* `TauCeti.abs_halfSpacePoissonIntegral_le`: the maximum principle for the Poisson integral.
-* `TauCeti.halfSpacePoissonIntegral_const`, `TauCeti.halfSpacePoissonIntegral_add`,
-  `TauCeti.halfSpacePoissonIntegral_smul`, `TauCeti.halfSpacePoissonIntegral_mono`: in the open
-  half-space the Poisson integral is a positive linear operator preserving constants.
-* `TauCeti.tendsto_halfSpacePoissonIntegral`: the Poisson integral of bounded almost everywhere
-  strongly measurable data attains the boundary value at every point of continuity.
-* `TauCeti.harmonicOnNhd_halfSpacePoissonIntegral`: the Poisson integral of bounded measurable
-  data is harmonic in the open half-space.
-* `TauCeti.exists_harmonicOnNhd_continuousOn_halfSpace_eq`: existence of a solution of the
+* {forward}`TauCeti.integral_halfSpacePoissonKernel`: the Poisson kernel of the half-space has mass
+  one.
+* {forward}`TauCeti.halfSpacePoissonIntegral`: the Poisson integral of data on the hyperplane.
+* {forward}`TauCeti.abs_halfSpacePoissonIntegral_le`: the maximum principle for the Poisson
+  integral.
+* {forward}`TauCeti.halfSpacePoissonIntegral_const`,
+  {forward}`TauCeti.halfSpacePoissonIntegral_add`, {forward}`TauCeti.halfSpacePoissonIntegral_smul`,
+  {forward}`TauCeti.halfSpacePoissonIntegral_mono`: in the open half-space the Poisson integral is a
+  positive linear operator preserving constants.
+* {forward}`TauCeti.tendsto_halfSpacePoissonIntegral`: the Poisson integral of bounded almost
+  everywhere strongly measurable data attains the boundary value at every point of continuity.
+* {forward}`TauCeti.harmonicOnNhd_halfSpacePoissonIntegral`: the Poisson integral of bounded
+  measurable data is harmonic in the open half-space.
+* {forward}`TauCeti.exists_harmonicOnNhd_continuousOn_halfSpace_eq`: existence of a solution of the
   Dirichlet problem on the half-space for bounded continuous data.
-* `TauCeti.eqOn_halfSpacePoissonIntegral_of_harmonicOnNhd`: a bounded harmonic function on the
-  half-space, continuous up to the hyperplane, is the Poisson integral of its boundary values.
-* `TauCeti.exists_abs_halfSpacePoissonIntegral_sub_le`: the Poisson integral of Hölder data is
-  Hölder up to the hyperplane at its points.
-* `TauCeti.exists_norm_iteratedFDeriv_halfSpacePoissonIntegral_le`: the derivatives of the Poisson
-  integral of `α`-Hölder data are `O(⟪v, x⟫^(α - k))`.
+* {forward}`TauCeti.eqOn_halfSpacePoissonIntegral_of_harmonicOnNhd`: a bounded harmonic function on
+  the half-space, continuous up to the hyperplane, is the Poisson integral of its boundary values.
+* {forward}`TauCeti.exists_abs_halfSpacePoissonIntegral_sub_le`: the Poisson integral of Hölder data
+  is Hölder up to the hyperplane at its points.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_halfSpacePoissonIntegral_le`: the derivatives of the
+  Poisson integral of $`\alpha`-Hölder data are $`O(\langle v, x \rangle^{\alpha - k})`.
 
 ## References
 
 The operator API and the boundary argument are adapted from the ball case in
-`TauCeti/Analysis/PDE/PoissonIntegral/Ball.lean`.
+{module}`TauCeti.Analysis.PDE.PoissonIntegral.Ball`.
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4, Theorem 14.
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137,
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4, Theorem 14.
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137,
   Chapter 7 (bounded harmonic functions on a half-space are Poisson integrals).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 2.10 (interior derivative estimates for harmonic functions).
 -/
 
@@ -116,19 +127,20 @@ local notation "U" => {w : EuclideanSpace ℝ (Fin n) // ‖w‖ = 1}
 private theorem unit_ne_zero (v : U) : (v : E) ≠ 0 :=
   ne_of_apply_ne norm (by simp [v.property])
 
-/-- The bounding hyperplane `⟪v, ·⟫ = 0` of the half-space has dimension `n - 1`. -/
+/-- The bounding hyperplane $`\langle v, \cdot \rangle = 0` of the half-space has dimension
+$`n - 1`. -/
 private theorem finrank_orthogonal_unit (v : U) : finrank ℝ (ℝ ∙ (v : E))ᗮ = n - 1 := by
   have : Fact (finrank ℝ E = n - 1 + 1) :=
     ⟨by rw [finrank_euclideanSpace_fin, Nat.sub_add_cancel
       (pos_of_ne_euclideanSpace (unit_ne_zero v))]⟩
   exact Submodule.finrank_orthogonal_span_singleton (unit_ne_zero v)
 
-/-- The foot of `x` on the bounding hyperplane `⟪v, ·⟫ = 0` of the half-space, its orthogonal
-projection onto the hyperplane. -/
+/-- The foot of $`x` on the bounding hyperplane $`\langle v, \cdot \rangle = 0` of the half-space,
+its orthogonal projection onto the hyperplane. -/
 private abbrev foot (v : U) : E →L[ℝ] (ℝ ∙ (v : E))ᗮ := (ℝ ∙ (v : E))ᗮ.orthogonalProjectionOnto
 
-/-- On the hyperplane, the Poisson kernel with a pole `x` at height `t > 0` is a rescaled and
-translated copy of the Japanese bracket `(1 + ‖·‖ ^ 2) ^ (-n / 2)`. -/
+/-- On the hyperplane, the Poisson kernel with a pole {lean}`x` at height $`t > 0` is a rescaled and
+translated copy of the Japanese bracket $`(1 + \|\cdot\|^2)^{-n / 2}`. -/
 private theorem halfSpacePoissonKernel_eq_rpow_one_add (v : U) {x : E}
     (hx : 0 < ⟪(v : E), x⟫) (y : (ℝ ∙ (v : E))ᗮ) :
     halfSpacePoissonKernel n v x y =
@@ -161,8 +173,8 @@ theorem integrable_halfSpacePoissonKernel (v : U) {x : E} (hx : 0 < ⟪(v : E), 
   exact (((integrable_rpow_neg_one_add_norm_sq hn).comp_smul (inv_ne_zero hx.ne')).comp_sub_right
     (foot v x)).const_mul _
 
-/-- The powers of the height `t` of the pole cancel in the rescaled kernel:
-`t (t²)^(-n/2) t^(n-1) = 1`. -/
+/-- The powers of the height {lean}`t` of the pole cancel in the rescaled kernel:
+$`t (t^2)^{-n/2} t^{n-1} = 1`. -/
 private theorem mul_rpow_neg_mul_pow_eq_one (hn : 0 < n) {t : ℝ} (ht : 0 < t) :
     t * (t ^ 2) ^ (-(n : ℝ) / 2) * t ^ (n - 1) = 1 := by
   have h1 : ((n : ℝ) - 1) = ((n - 1 : ℕ) : ℝ) := by rw [Nat.cast_sub hn, Nat.cast_one]
@@ -174,8 +186,9 @@ private theorem mul_rpow_neg_mul_pow_eq_one (hn : 0 < n) {t : ℝ} (ht : 0 < t) 
   ring_nf
   exact Real.rpow_zero t
 
-/-- **The Poisson kernel of the half-space has mass one.** For a pole `x` in the open half-space
-`0 < ⟪v, x⟫`, the integral of `y ↦ K(x, y)` over the bounding hyperplane is `1`. -/
+/-- *The Poisson kernel of the half-space has mass one.* For a pole {lean}`x` in the open half-space
+$`0 < \langle v, x \rangle`, the integral of $`y \mapsto K(x, y)` over the bounding hyperplane is
+$`1`. -/
 theorem integral_halfSpacePoissonKernel (v : U) {x : E} (hx : 0 < ⟪(v : E), x⟫) :
     ∫ y : (ℝ ∙ (v : E))ᗮ, halfSpacePoissonKernel n v x y = 1 := by
   set t := ⟪(v : E), x⟫
@@ -208,9 +221,10 @@ theorem integral_halfSpacePoissonKernel (v : U) {x : E} (hx : 0 < ⟪(v : E), x�
       rw [hπ, htpow]
       field_simp
 
-/-- The **Poisson integral** `P[g](x) = ∫ K(x, y) g(y) dy` of boundary data `g` on the
-hyperplane `⟪v, ·⟫ = 0`, against the Poisson kernel `K = TauCeti.halfSpacePoissonKernel` of the
-half-space `0 < ⟪v, ·⟫` and the Lebesgue measure of the hyperplane. -/
+/-- The *Poisson integral* $`P[g](x) = \int K(x, y) g(y) dy` of boundary data {lean}`g` on the
+hyperplane $`\langle v, \cdot \rangle = 0`, against the Poisson kernel
+{forward_lean}`K = TauCeti.halfSpacePoissonKernel` of the half-space $`0 < \langle v, \cdot \rangle`
+and the Lebesgue measure of the hyperplane. -/
 def halfSpacePoissonIntegral (v : U) (g : (ℝ ∙ (v : E))ᗮ → ℝ) (x : E) : ℝ :=
   ∫ y : (ℝ ∙ (v : E))ᗮ, halfSpacePoissonKernel n v x y * g y
 
@@ -269,8 +283,8 @@ theorem halfSpacePoissonIntegral_nonneg (v : U) {g : (ℝ ∙ (v : E))ᗮ → �
     (hx : 0 < ⟪(v : E), x⟫) : 0 ≤ halfSpacePoissonIntegral v g x :=
   integral_nonneg fun y ↦ mul_nonneg (halfSpacePoissonKernel_pos_on_hyperplane v hx y).le (hg y)
 
-/-- **Maximum principle.** In the open half-space, the Poisson integral of measurable data bounded
-by `M` in absolute value is bounded by `M` in absolute value. -/
+/-- *Maximum principle.* In the open half-space, the Poisson integral of measurable data bounded
+by {lean}`M` in absolute value is bounded by {lean}`M` in absolute value. -/
 theorem abs_halfSpacePoissonIntegral_le (v : U) {g : (ℝ ∙ (v : E))ᗮ → ℝ} {M : ℝ}
     (hg : AEStronglyMeasurable g) (hM : ∀ y, |g y| ≤ M) {x : E} (hx : 0 < ⟪(v : E), x⟫) :
     |halfSpacePoissonIntegral v g x| ≤ M := by
@@ -297,10 +311,11 @@ theorem halfSpacePoissonIntegral_sub_const (v : U) {g : (ℝ ∙ (v : E))ᗮ →
   simp only [halfSpacePoissonIntegral_def, mul_sub]
   exact (integral_sub hg ((integrable_halfSpacePoissonKernel v hx).mul_const c)).symm
 
-/-- The pointwise estimate behind boundary recovery at a point `ξ` of the hyperplane: where the
-data are `ε`-close to `g ξ`, the integrand is at most `ε` times the kernel; elsewhere, at distance
-at least `δ` from `ξ`, it is at most `⟪v, x⟫ (2 (1 + δ⁻¹))ⁿ` times the bound `C'` on the data times
-the kernel with pole `ξ + v`. -/
+/-- The pointwise estimate behind boundary recovery at a point {lean}`ξ` of the hyperplane: where
+the data are {lean}`ε`-close to {lean}`g ξ`, the integrand is at most {lean}`ε` times the kernel;
+elsewhere, at distance at least {lean}`δ` from {lean}`ξ`, it is at most
+$`\langle v, x \rangle (2 (1 + \delta^{-1}))^n` times the bound {lean}`C'` on the data times the
+kernel with pole $`\xi + v`. -/
 private theorem abs_halfSpacePoissonKernel_mul_sub_le (v : U) {g : (ℝ ∙ (v : E))ᗮ → ℝ}
     {ξ y : (ℝ ∙ (v : E))ᗮ} {x : E} {C' ε δ : ℝ} (hδ : 0 < δ) (hε : 0 ≤ ε)
     (hx : 0 < ⟪(v : E), x⟫) (hxξ : ‖x - ξ‖ ≤ δ / 2) (hC' : |g y - g ξ| ≤ C')
@@ -344,9 +359,10 @@ private theorem abs_halfSpacePoissonKernel_mul_sub_le (v : U) {g : (ℝ ∙ (v :
         ring
     _ ≤ _ := le_add_of_nonneg_left (mul_nonneg hε hK)
 
-/-- **The Poisson integral attains the boundary values.** For bounded measurable data `g` on the
-hyperplane `⟪v, ·⟫ = 0` and a point `ξ` of the hyperplane at which `g` is continuous, the Poisson
-integral `P[g](x)` tends to `g ξ` as `x` tends to `ξ` through the open half-space. -/
+/-- *The Poisson integral attains the boundary values.* For bounded measurable data {lean}`g` on the
+hyperplane $`\langle v, \cdot \rangle = 0` and a point {lean}`ξ` of the hyperplane at which
+{lean}`g` is continuous, the Poisson integral $`P[g](x)` tends to {lean}`g ξ` as $`x` tends to
+{lean}`ξ` through the open half-space. -/
 theorem tendsto_halfSpacePoissonIntegral (v : U) {g : (ℝ ∙ (v : E))ᗮ → ℝ} {C : ℝ}
     (hg : AEStronglyMeasurable g) (hC : ∀ y, |g y| ≤ C) {ξ : (ℝ ∙ (v : E))ᗮ}
     (hξ : ContinuousAt g ξ) :
@@ -471,8 +487,9 @@ private theorem setAverage_ball_halfSpacePoissonIntegral (v : U) {g : (ℝ ∙ (
   simp_rw [hmean]
   rw [integral_const_mul, smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul]
 
-/-- **The Poisson integral is harmonic.** For bounded measurable data `g` on the hyperplane
-`⟪v, ·⟫ = 0`, the Poisson integral `P[g]` is harmonic on the open half-space `0 < ⟪v, ·⟫`. -/
+/-- *The Poisson integral is harmonic.* For bounded measurable data {lean}`g` on the hyperplane
+$`\langle v, \cdot \rangle = 0`, the Poisson integral $`P[g]` is harmonic on the open half-space
+$`0 < \langle v, \cdot \rangle`. -/
 theorem harmonicOnNhd_halfSpacePoissonIntegral (v : U) {g : (ℝ ∙ (v : E))ᗮ → ℝ} {C : ℝ}
     (hg : AEStronglyMeasurable g) (hC : ∀ y, |g y| ≤ C) :
     HarmonicOnNhd (halfSpacePoissonIntegral v g) {x | 0 < ⟪(v : E), x⟫} := by
@@ -482,10 +499,11 @@ theorem harmonicOnNhd_halfSpacePoissonIntegral (v : U) {g : (ℝ ∙ (v : E))ᗮ
   exact (eventually_of_mem (Ioo_mem_nhdsGT (half_pos hx₀)) fun r hr ↦
     setAverage_ball_halfSpacePoissonIntegral v hg hC hx₀ hr).frequently
 
-/-- **The Dirichlet problem on a half-space.** For bounded continuous data `g` on the hyperplane
-`⟪v, ·⟫ = 0` there is a function harmonic in the open half-space `0 < ⟪v, ·⟫`, continuous on the
-closed half-space `0 ≤ ⟪v, ·⟫`, and equal to `g` on the hyperplane: the Poisson integral of `g`
-in the open half-space, extended by `g` on the hyperplane. -/
+/-- *The Dirichlet problem on a half-space.* For bounded continuous data {lean}`g` on the hyperplane
+$`\langle v, \cdot \rangle = 0` there is a function harmonic in the open half-space
+$`0 < \langle v, \cdot \rangle`, continuous on the closed half-space
+$`0 \le \langle v, \cdot \rangle`, and equal to {lean}`g` on the hyperplane: the Poisson integral of
+{lean}`g` in the open half-space, extended by {lean}`g` on the hyperplane. -/
 theorem exists_harmonicOnNhd_continuousOn_halfSpace_eq (v : U) {g : (ℝ ∙ (v : E))ᗮ → ℝ}
     {C : ℝ} (hg : Continuous g) (hC : ∀ y, |g y| ≤ C) :
     ∃ u : E → ℝ, HarmonicOnNhd u {x | 0 < ⟪(v : E), x⟫} ∧
@@ -520,11 +538,12 @@ theorem exists_harmonicOnNhd_continuousOn_halfSpace_eq (v : U) {g : (ℝ ∙ (v 
     · have hres : S.domRestrict u = g := funext fun y ↦ dite_eq_left y.property
       exact (continuousOn_iff_continuous_domRestrict.2 (hres ▸ hg)) x hx
 
-/-- **Bounded harmonic functions on a half-space are Poisson integrals.** A function harmonic and
-bounded on the open half-space `0 < ⟪v, ·⟫` and continuous on the closed half-space
-`0 ≤ ⟪v, ·⟫` is, in the open half-space, the Poisson integral of its values on the hyperplane
-`⟪v, ·⟫ = 0`. In particular the solution of the Dirichlet problem of
-`TauCeti.exists_harmonicOnNhd_continuousOn_halfSpace_eq` is unique among bounded solutions. -/
+/-- *Bounded harmonic functions on a half-space are Poisson integrals.* A function harmonic and
+bounded on the open half-space $`0 < \langle v, \cdot \rangle` and continuous on the closed
+half-space $`0 \le \langle v, \cdot \rangle` is, in the open half-space, the Poisson integral of its
+values on the hyperplane $`\langle v, \cdot \rangle = 0`. In particular the solution of the
+Dirichlet problem of {name}`TauCeti.exists_harmonicOnNhd_continuousOn_halfSpace_eq` is unique among
+bounded solutions. -/
 theorem eqOn_halfSpacePoissonIntegral_of_harmonicOnNhd (v : U) {u : E → ℝ} {C : ℝ}
     (hu : HarmonicOnNhd u {x | 0 < ⟪(v : E), x⟫}) (huc : ContinuousOn u {x | 0 ≤ ⟪(v : E), x⟫})
     (hC : ∀ x, 0 < ⟪(v : E), x⟫ → |u x| ≤ C) :
@@ -574,16 +593,16 @@ theorem eqOn_halfSpacePoissonIntegral_of_harmonicOnNhd (v : U) {u : E → ℝ} {
 
 /-! ### Hölder continuous boundary data -/
 
-/-- A point at height `t ≥ 0` above the hyperplane lies at distance `t` from its foot. -/
+/-- A point at height $`t \ge 0` above the hyperplane lies at distance $`t` from its foot. -/
 private theorem norm_sub_foot (v : U) {x : E} (hx : 0 ≤ ⟪(v : E), x⟫) :
     ‖x - foot v x‖ = ⟪(v : E), x⟫ := by
   rw [Submodule.coe_orthogonalProjectionOnto_orthogonal_singleton v.property x, sub_sub_cancel,
     norm_smul, v.property, mul_one, Real.norm_eq_abs, abs_of_nonneg hx]
 
-/-- **Hölder moments of the Poisson kernel.** For `0 ≤ α < 1` there is a constant `A` with
-`∫_H K(x, y) ‖y - x'‖^α dy = A ⟪v, x⟫^α` for every pole `x` in the open half-space, `x'` its foot:
-the substitution `y = x' + ⟪v, x⟫ z` reduces the moment to that of the Japanese bracket, which is
-finite because `α < 1`. -/
+/-- *Hölder moments of the Poisson kernel.* For $`0 \le \alpha < 1` there is a constant $`A` with
+$`\int_H K(x, y) \|y - x'\|^{\alpha} dy = A \langle v, x \rangle^{\alpha}` for every pole $`x` in
+the open half-space, $`x'` its foot: the substitution $`y = x' + \langle v, x \rangle z` reduces the
+moment to that of the Japanese bracket, which is finite because $`\alpha < 1`. -/
 private theorem exists_integral_halfSpacePoissonKernel_mul_rpow (v : U) {α : ℝ} (hα0 : 0 ≤ α)
     (hα1 : α < 1) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ {x : E}, 0 < ⟪(v : E), x⟫ →
@@ -641,13 +660,14 @@ private theorem exists_integral_halfSpacePoissonKernel_mul_rpow (v : U) {α : �
       = c * (∫ z, φ z) * (t * (t ^ 2) ^ (-(n : ℝ) / 2) * t ^ (n - 1)) * t ^ α := by ring
     _ = _ := by rw [mul_rpow_neg_mul_pow_eq_one hn hx, mul_one]
 
-/-- **The Poisson integral of Hölder data.** Let `0 < α < 1`. There is a constant `A`, depending
-only on `n`, `v` and `α`, such that for bounded boundary data `g` that are `α`-Hölder with
-constant `K`, every `x` in the open half-space and every point `p` of the hyperplane,
+/-- *The Poisson integral of Hölder data.* Let $`0 < \alpha < 1`. There is a constant $`A`,
+depending only on {lean}`n`, {lean}`v` and {lean}`α`, such that for bounded boundary data $`g` that
+are {lean}`α`-Hölder with constant $`K`, every $`x` in the open half-space and every point $`p` of
+the hyperplane,
 
-`|P[g](x) - g(p)| ≤ K (A ⟪v, x⟫^α + ‖x - p‖^α)`.
+$`|P[g](x) - g(p)| \le K (A \langle v, x \rangle^{\alpha} + \|x - p\|^{\alpha})`.
 
-So the Poisson integral, extended by `g`, is `α`-Hölder up to the hyperplane at the boundary
+So the Poisson integral, extended by $`g`, is {lean}`α`-Hölder up to the hyperplane at the boundary
 points. -/
 theorem exists_abs_halfSpacePoissonIntegral_sub_le (v : U) {α : ℝ≥0} (hα0 : 0 < α)
     (hα1 : α < 1) :
@@ -706,11 +726,12 @@ theorem exists_abs_halfSpacePoissonIntegral_sub_le (v : U) {α : ℝ≥0} (hα0 
         rw [show d = ‖foot v (x - p)‖ by simp [d]]
         exact Submodule.norm_orthogonalProjectionOnto_apply_le _ _
 
-/-- **Derivative estimates for the Poisson integral of Hölder data.** Let `0 < α < 1` and
-`k ≥ 1`. There is a constant `C`, depending only on `n`, `v`, `α` and `k`, such that for bounded
-boundary data `g` that are `α`-Hölder with constant `K` and every `x` in the open half-space,
+/-- *Derivative estimates for the Poisson integral of Hölder data.* Let $`0 < \alpha < 1` and
+$`k \ge 1`. There is a constant $`C`, depending only on {lean}`n`, {lean}`v`, {lean}`α` and
+{lean}`k`, such that for bounded boundary data $`g` that are {lean}`α`-Hölder with constant $`K` and
+every $`x` in the open half-space,
 
-`‖D^k P[g](x)‖ ≤ C K ⟪v, x⟫^(α - k)`.
+$`\|D^k P[g](x)\| \le C K \langle v, x \rangle^{\alpha - k}`.
 
 The derivatives blow up at the hyperplane at most at the rate allowed by the Hölder exponent of
 the data. -/

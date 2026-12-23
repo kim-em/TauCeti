@@ -23,98 +23,114 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.Analysis.Sobolev.Wkp.InfinityMultiplication
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Classical
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `Hᵏ` regularity for coefficients with bounded weak derivatives
+# Interior $`H^k` regularity for coefficients with bounded weak derivatives
 
-Let `k ≥ 0`, let `a` be a uniformly elliptic coefficient field on `Ω` whose entries lie in
-`W^{k+1,∞}(Ω)`, let the drift `b` and the mass `c` lie in `W^{k,∞}(Ω)`, and let `u ∈ H¹(Ω)` be a
-weak solution of
+Let $`k \ge 0`, let $`a` be a uniformly elliptic coefficient field on $`\Omega` whose entries lie in
+$`W^{k+1,\infty}(\Omega)`, let the drift $`b` and the mass $`c` lie in $`W^{k,\infty}(\Omega)`, and
+let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`, with `F ∈ W^{k,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`, with
+$`F \in W^{k,2}(\Omega)`,
 
-with no boundary condition on `u` and nothing assumed about `∂Ω`. Then `u ∈ H^{k+2}_loc(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`). This is the
-regularity part of Gilbarg–Trudinger's Theorem 8.10, whose coefficients are of class `C^{k,1}`,
-which is `W^{k+1,∞}` locally. The accompanying estimate
-`‖u‖_{W^{k+2,2}(Ω')} ≤ C (‖u‖_{L²(Ω)} + ‖F‖_{W^{k,2}(Ω)})` is deduced from it by the closed graph
-theorem in `TauCeti.Analysis.PDE.Regularity.HigherOrder`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`); the
-divergence-form lower-order term `∂ᵢ(bⁱu)` of that theorem is not treated. A coefficient of class
-`C^{k+1}` on `Ω` lies in `W^{k+1,∞}` on every open set with compact closure in `Ω`, so interior
-`Hᵏ` regularity for coefficients of class `C^{k+1}`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`, Evans, §6.3.1,
-Theorem 2) is a case of this result. At `k = 0` the principal coefficients are in `W^{1,∞}`, so
-locally Lipschitz, and the drift and mass only bounded, which is interior `H²` regularity.
+with no boundary condition on $`u` and nothing assumed about $`\partial\Omega`. Then
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`). This is the
+regularity part of Gilbarg–Trudinger's Theorem 8.10, whose coefficients are of class $`C^{k,1}`,
+which is $`W^{k+1,\infty}` locally. The accompanying estimate
+$`\|u\|_{W^{k+2,2}(\Omega')} \le C (\|u\|_{L^2(\Omega)} + \|F\|_{W^{k,2}(\Omega)})` is deduced from
+it by the closed graph theorem in {module -checked}`TauCeti.Analysis.PDE.Regularity.HigherOrder`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherOrder")}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_of_value_eq_value_restrictL_of_wkp_top`);
+the divergence-form lower-order term $`\partial_i(b^i u)` of that theorem is not treated. A
+coefficient of class $`C^{k+1}` on $`\Omega` lies in $`W^{k+1,\infty}` on every open set with
+compact closure in $`\Omega`, so interior $`H^k` regularity for coefficients of class $`C^{k+1}`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.HigherOrder")}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`,
+Evans, §6.3.1, Theorem 2) is a case of this result. At $`k = 0` the principal coefficients are in
+$`W^{1,\infty}`, so locally Lipschitz, and the drift and mass only bounded, which is interior $`H^2`
+regularity.
 
 ## The argument
 
-The proof is an induction on `k`. A coefficient in `W^{m,∞}(Ω)` multiplies `W^{m,2}(Ω)` into
-itself (`TauCeti.Wkp.exists_value_ae_eq_mul_top`), with the weak Leibniz rule. Two steps use it.
+The proof is an induction on $`k`. A coefficient in $`W^{m,\infty}(\Omega)` multiplies
+$`W^{m,2}(\Omega)` into itself ({name}`TauCeti.Wkp.exists_value_ae_eq_mul_top`), with the weak
+Leibniz rule. Two steps use it.
 
-* **Lower-order terms.** If `u ∈ H^{k+1}(Ω)`, then `F - ⟪b, ∇u⟫ - c u ∈ W^{k,2}(Ω)`, so `u` solves
-  the principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = F - ⟪b, ∇u⟫ - c u` with data in `W^{k,2}(Ω)`
-  (`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`).
-* **Differentiating the equation.** If the entries of `a` lie in `W^{k+2,∞}(Ω)`, `u ∈ H^{k+2}(Ω)`
-  solves the principal equation with data `F ∈ W^{k+1,2}(Ω)`, and `d = ∂ₑu`, then
-  `aⁱʲ ∂ⱼd = ∂ₑ(aⁱʲ ∂ⱼu) - (∂ₑaⁱʲ) ∂ⱼu` by the Leibniz rule. Moving `∂ₑ` onto the test function in
-  the first term and `∂ᵢ` onto the product in the second shows that `d` solves the principal
-  equation with data `∂ₑF + ∑ᵢⱼ ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)`, which lies in `W^{k,2}(Ω)` because
-  `(∂ₑaⁱʲ) ∂ⱼu ∈ W^{k+1,2}(Ω)`. Unlike the computation for `C²` coefficients
-  (`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`), no classical
-  second derivative of `a` appears: the derivative `∂ᵢ` falls on the Sobolev product.
+* *Lower-order terms.* If $`u \in H^{k+1}(\Omega)`, then
+  $`F - \langle b, \nabla u\rangle - c u \in W^{k,2}(\Omega)`, so $`u` solves the principal equation
+  $`-\partial_i(a^{ij} \partial_j u) = F - \langle b, \nabla u\rangle - c u` with data in
+  $`W^{k,2}(\Omega)`
+  ({forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`).
+* *Differentiating the equation.* If the entries of $`a` lie in $`W^{k+2,\infty}(\Omega)`,
+  $`u \in H^{k+2}(\Omega)` solves the principal equation with data $`F \in W^{k+1,2}(\Omega)`, and
+  $`d = \partial_e u`, then
+  $`a^{ij} \partial_j d = \partial_e(a^{ij} \partial_j u) - (\partial_e a^{ij}) \partial_j u` by the
+  Leibniz rule. Moving $`\partial_e` onto the test function in the first term and $`\partial_i` onto
+  the product in the second shows that $`d` solves the principal equation with data
+  $`\partial_e F + \sum_{ij} \partial_i((\partial_e a^{ij}) \partial_j u)`, which lies in
+  $`W^{k,2}(\Omega)` because $`(\partial_e a^{ij}) \partial_j u \in W^{k+1,2}(\Omega)`. Unlike the
+  computation for $`C^2` coefficients
+  ({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`), no
+  classical second derivative of $`a` appears: the derivative $`\partial_i` falls on the Sobolev
+  product.
 
-Both steps come with bounds on the Sobolev seminorms of the new forcing, order by order, in terms
-of bounds on those of the coefficients and of `u`
-(`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top` and
-`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
+Both steps come with bounds on the Sobolev seminorms of the new forcing, order by order, in terms of
+bounds on those of the coefficients and of $`u`
+({forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top` and
+{forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`).
 Their constants depend only on the dimension and the order, through the Leibniz estimate
-`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`, not on `Ω`, so they are
-invariant under dilations when the coefficients carry their natural scaling. These are the inputs
-of an interior `H^{k+2}` estimate whose constant depends on the coefficients only through their
-scaled seminorms.
+{name}`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`, not on $`\Omega`, so they
+are invariant under dilations when the coefficients carry their natural scaling. These are the
+inputs of an interior $`H^{k+2}` estimate whose constant depends on the coefficients only through
+their scaled seminorms.
 
-The case `k = 0` is interior `H²` regularity for locally Lipschitz coefficients
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`). Since the
-energy form only sees `a` almost everywhere, the coefficient field is first replaced by the precise
-representatives of its entries, which are locally Lipschitz; it stays uniformly elliptic
-(`TauCeti.PDE.UniformlyEllipticOn.of_ae_eq_of_continuousOn`). In the step, the equation is first
-restricted to an open set between `V` and `Ω` with compact closure in `Ω`
-(`TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`).
+The case $`k = 0` is interior $`H^2` regularity for locally Lipschitz coefficients
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitzOn`).
+Since the energy form only sees $`a` almost everywhere, the coefficient field is first replaced by
+the precise representatives of its entries, which are locally Lipschitz; it stays uniformly elliptic
+({name}`TauCeti.PDE.UniformlyEllipticOn.of_ae_eq_of_continuousOn`). In the step, the equation is
+first restricted to an open set between $`V` and $`\Omega` with compact closure in $`\Omega`
+({name}`TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`: for
-  principal coefficients in `W^{k+2,∞}(Ω)`, `u ∈ H^{k+2}(Ω)` and data in `W^{k+1,2}(Ω)`, each first
-  derivative of a weak solution of the principal equation solves one with data in `W^{k,2}(Ω)`.
-* `exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`, in the
-  `TauCeti.PDE` namespace: the same, with the bound
-  `|G|_{m,2} ≤ ‖e‖ (|F|_{m+1,2} + n ^ (m + 3) ∑_{l ≤ m + 1} (m + 1 choose l) α (l + 1) γ)`,
-  `γ = β (m + 2 - l)`, on the seminorms of the new data for coefficient and solution seminorms
-  bounded by `α` and `β`.
-* `TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`: for drift and mass in
-  `W^{k,∞}(Ω)`, `u ∈ H^{k+1}(Ω)` and data in `W^{k,2}(Ω)`, the forcing of the principal equation
-  lies in `W^{k,2}(Ω)`.
-* `TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`: the same,
-  with the bound
-  `|G|_{m,2} ≤ |F|_{m,2} + n ^ m ∑_{l ≤ m} (m choose l) (n β l η (m - l + 1) + γ l η (m - l))`
-  on the seminorms of the forcing for drift, mass and solution seminorms bounded by `β`, `γ`
-  and `η`.
-* `TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`: for a fixed smooth compactly
-  supported cutoff `ψ`, the forcing `ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)` of the equation
-  of `ψ u` lies in `W^{k,2}(Ω)` with norm at most `C (‖F‖ + A ‖U‖)`, where `A` bounds the
-  derivatives of order at most `k + 1` of the entries of `a` and `u` is the first-order part of
-  `U ∈ W^{k+1,2}(Ω)`. Its drift `a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)` and mass `div(a ∇ψ)` lie in `W^{k,∞}(Ω)`,
-  so the forcing is bounded like that of the principal equation above.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`: interior
-  `H^{k+2}` regularity for principal coefficients in `W^{k+1,∞}(Ω)`, lower-order coefficients in
-  `W^{k,∞}(Ω)` and data in `W^{k,2}(Ω)`.
+* {forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`: for
+  principal coefficients in $`W^{k+2,\infty}(\Omega)`, $`u \in H^{k+2}(\Omega)` and data in
+  $`W^{k+1,2}(\Omega)`, each first derivative of a weak solution of the principal equation solves
+  one with data in $`W^{k,2}(\Omega)`.
+* {forward (full := TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top)}`exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`,
+  in the TauCeti.PDE namespace: the same, with the bound
+  $`|G|_{m,2} \le \|e\| (|F|_{m+1,2} + n^{m + 3} \sum_{l \le m + 1} \binom{m + 1}{l} \alpha(l + 1) \gamma)`,
+  $`\gamma = \beta (m + 2 - l)`, on the seminorms of the new data for coefficient and solution
+  seminorms bounded by $`\alpha` and $`\beta`.
+* {forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top`: for drift and mass
+  in $`W^{k,\infty}(\Omega)`, $`u \in H^{k+1}(\Omega)` and data in $`W^{k,2}(\Omega)`, the forcing
+  of the principal equation lies in $`W^{k,2}(\Omega)`.
+* {forward}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`:
+  the same, with the bound
+  $`|G|_{m,2} \le |F|_{m,2} + n^m \sum_{l \le m} \binom{m}{l} (n \beta(l) \eta(m - l + 1) + \gamma(l) \eta(m - l))`
+  on the seminorms of the forcing for drift, mass and solution seminorms bounded by $`\beta`,
+  $`\gamma` and $`\eta`.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_localizedForcing_and_norm_le`: for a fixed smooth
+  compactly supported cutoff $`\psi`, the forcing
+  $`\psi F - \langle \nabla u, a \nabla\psi\rangle - \langle \nabla\psi, a \nabla u\rangle - u \operatorname{div}(a \nabla\psi)`
+  of the equation of $`\psi u` lies in $`W^{k,2}(\Omega)` with norm at most $`C (\|F\| + A \|U\|)`,
+  where $`A` bounds the derivatives of order at most $`k + 1` of the entries of $`a` and $`u` is the
+  first-order part of $`U \in W^{k+1,2}(\Omega)`. Its drift
+  $`a(e_i, \nabla\psi) + a(\nabla\psi, e_i)` and mass $`\operatorname{div}(a \nabla\psi)` lie in
+  $`W^{k,\infty}(\Omega)`, so the forcing is bounded like that of the principal equation above.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top`: interior
+  $`H^{k+2}` regularity for principal coefficients in $`W^{k+1,\infty}(\Omega)`, lower-order
+  coefficients in $`W^{k,\infty}(\Omega)` and data in $`W^{k,2}(\Omega)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 2.
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 2.
 -/
 
 public section
@@ -131,8 +147,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- A finite family of elements of `W^{k,p}(Ω)` has seminorms bounded, order by order, by a single
-sequence. -/
+/-- A finite family of elements of $`W^{k,p}(\Omega)` has seminorms bounded, order by order, by a
+single sequence. -/
 private theorem exists_forall_seminorm_le {ι' : Type*} [Finite ι'] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {k : ℕ} (u : ι' → Wkp mu Omega p k) :
     ∃ β : ℕ → ℝ, ∀ i l (hl : l ≤ k), Wkp.seminorm k l hl (u i) ≤ β l := by
@@ -146,12 +162,14 @@ private theorem exists_forall_seminorm_le {ι' : Type*} [Finite ι'] {p : ℝ≥
 
 /-! ### Differentiating the equation -/
 
-/-- One entry of the differentiated equation. Let `A ∈ W^{k+2,∞}(Ω)` represent a coefficient `α`,
-let `P` be the weak derivative of `u` in the direction `w` and `d` that in the direction `e`, let
-`R` represent `P ∂ₑA`, and let `S` be the weak derivative of `R` in the direction `v`. Then for
-every test function `φ`
+/-- One entry of the differentiated equation. Let $`A \in W^{k+2,\infty}(\Omega)` represent a
+coefficient {lean}`α`, let {lean}`P` be the weak derivative of {lean}`u` in the direction {lean}`w`
+and {lean}`d` that in the direction {lean}`e`, let {lean}`R` represent $`P \partial_e A`, and let
+$`S` be the weak derivative of {lean}`R` in the direction {lean}`v`. Then for every test function
+{lean}`φ`
 
-`∫ (∂ᵥφ) α ⟪∇d, w⟫ = -∫ (∂ᵥ∂ₑφ) α ⟪∇u, w⟫ + ∫ φ S`. -/
+$`\int (\partial_v\varphi) \alpha \langle \nabla d, w\rangle = -\int (\partial_v\partial_e\varphi) \alpha \langle \nabla u, w\rangle + \int \varphi S`.
+-/
 private theorem integral_lineDeriv_smul_smul_innerSL_gradient_eq {k : ℕ}
     {α : EuclideanSpace ℝ ι → ℝ} {A : Wkp mu Omega ∞ (k + 2)}
     (hA : (Wkp.value (k + 2) A : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega] α)
@@ -231,9 +249,9 @@ private theorem integral_smul_value_add_sum_sum {k : ℕ} (φ : 𝓓(Omega, ℝ)
     integrable_finsetSum _ fun _ _ => hloc _]
   simp only [integral_finsetSum _ fun _ _ => hloc _]
 
-/-- The precise representatives of the entries of a coefficient field in `W^{m+1,∞}(Ω)` form a
-coefficient field with locally Lipschitz entries, equal almost everywhere on `Ω` to the given one,
-whose entries are again the values of the same elements of `W^{m+1,∞}(Ω)`. -/
+/-- The precise representatives of the entries of a coefficient field in $`W^{m+1,\infty}(\Omega)`
+form a coefficient field with locally Lipschitz entries, equal almost everywhere on $`\Omega` to the
+given one, whose entries are again the values of the same elements of $`W^{m+1,\infty}(\Omega)`. -/
 private theorem exists_locallyLipschitzOn_ae_eq_of_wkp_top {m : ℕ}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (A : ι → ι → Wkp mu Omega ∞ (m + 1))
     (hA : ∀ i j, (Wkp.value (m + 1) (A i j) : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega]
@@ -254,9 +272,10 @@ private theorem exists_locallyLipschitzOn_ae_eq_of_wkp_top {m : ℕ}
   ext i j
   exact hx i j
 
-/-- The bound on the data of the differentiated equation: for `R i j ∈ W^{k+1,2}(Ω)` with value
-`(∂ⱼw) (∂ₑAⁱʲ)`, the seminorms of `∂ₑF + ∑ᵢⱼ ∂ᵢ R i j` are bounded by those of `F`, of the `Aⁱʲ`
-and of `w`. -/
+/-- The bound on the data of the differentiated equation: for $`R i j \in W^{k+1,2}(\Omega)` with
+value $`(\partial_j w) (\partial_e A^{ij})`, the seminorms of
+$`\partial_e F + \sum_{ij} \partial_i R(i, j)` are bounded by those of {lean}`F`, of the $`A^{ij}`
+and of {lean}`w`. -/
 private theorem seminorm_lineDerivL_add_sum_sum_le {k m : ℕ} (hm : m ≤ k)
     (A : ι → ι → Wkp mu Omega ∞ (k + 2)) (w : Wkp mu Omega 2 (k + 2)) (e : EuclideanSpace ℝ ι)
     (F : Wkp mu Omega 2 (k + 1)) (R : ι → ι → Wkp mu Omega 2 (k + 1))
@@ -309,8 +328,8 @@ private theorem seminorm_lineDerivL_add_sum_sum_le {k m : ℕ} (hm : m ≤ k)
       ring
 
 /-- The differentiated equation of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`,
-with its bounds, when the entries of `a` are themselves continuous on `Ω`. -/
+{forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`,
+with its bounds, when the entries of {lean}`a` are themselves continuous on $`\Omega`. -/
 private theorem
     exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_continuousOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (k : ℕ)
@@ -376,21 +395,24 @@ private theorem
     conv_rhs => rw [integral_smul_value_add_sum_sum]
   · exact seminorm_lineDerivL_add_sum_sum_le hm A w e F R hR hα hβ
 
-/-- **The derivative of a weak solution with coefficients in `W^{k+2,∞}`, with the Sobolev
-seminorms of its forcing.** Let the entries of `a` be the values of `Aⁱʲ ∈ W^{k+2,∞}(Ω)`, let
-`F ∈ W^{k+1,2}(Ω)`, and let `u`, the value of `w ∈ W^{k+2,2}(Ω)`, solve `-∂ᵢ(aⁱʲ ∂ⱼu) = F` against
-`H¹₀(Ω)`. Then along every direction `e` the derivative `∂ₑu ∈ H¹(Ω)` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = G` against `H¹₀(Ω)` for some `G ∈ W^{k,2}(Ω)`, namely
-`G = ∂ₑF + ∑ᵢⱼ ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)`. If the seminorms of order `l` of the `Aⁱʲ` and of `w` are bounded
-by `α l` and `β l`, then in dimension `n`, for every `m ≤ k`,
+/-- *The derivative of a weak solution with coefficients in $`W^{k+2,\infty}`, with the Sobolev
+seminorms of its forcing.* Let the entries of {lean}`a` be the values of
+$`A^{ij} \in W^{k+2,\infty}(\Omega)`, let $`F \in W^{k+1,2}(\Omega)`, and let {lean}`u`, the value
+of $`w \in W^{k+2,2}(\Omega)`, solve $`-\partial_i(a^{ij} \partial_j u) = F` against
+$`H^1_0(\Omega)`. Then along every direction {lean}`e` the derivative
+$`\partial_e u \in H^1(\Omega)` solves $`-\partial_i(a^{ij} \partial_j(\partial_e u)) = G` against
+$`H^1_0(\Omega)` for some $`G \in W^{k,2}(\Omega)`, namely
+$`G = \partial_e F + \sum_{ij} \partial_i((\partial_e a^{ij}) \partial_j u)`. If the seminorms of
+order $`l` of the $`A^{ij}` and of {lean}`w` are bounded by $`\alpha l` and $`\beta l`, then in
+dimension $`n`, for every $`m \le k`,
 
-`|G|_{m,2} ≤ ‖e‖ (|F|_{m+1,2} + n ^ (m + 3) ∑_{l ≤ m + 1} (m + 1 choose l) α (l + 1) β (m + 2 - l))`
+$`|G|_{m,2} \le \|e\| (|F|_{m+1,2} + n^{m + 3} \sum_{l \le m + 1} \binom{m + 1}{l} \alpha(l + 1) \beta(m + 2 - l))`
 
-The constant depends only on `n` and `m`, not on `Ω`, and every term has total order `m + 3` in
-`a` and `u`, so the estimate is invariant under dilations; it is the Leibniz estimate
-`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul` applied, one order up, to each
-product `(∂ₑaⁱʲ) ∂ⱼu`, and the factor `n ^ 2` counts the pairs `(i, j)`. No ellipticity and no
-boundary condition on `u` is used. -/
+The constant depends only on $`n` and $`m`, not on $`\Omega`, and every term has total order
+$`m + 3` in {lean}`a` and {lean}`u`, so the estimate is invariant under dilations; it is the Leibniz
+estimate {name}`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul` applied, one
+order up, to each product $`(\partial_e a^{ij}) \partial_j u`, and the factor $`n^2` counts the
+pairs $`(i, j)`. No ellipticity and no boundary condition on {lean}`u` is used. -/
 theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (k : ℕ) (A : ι → ι → Wkp mu Omega ∞ (k + 2))
     (hA : ∀ i j, (Wkp.value (k + 2) (A i j) : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega]
@@ -416,12 +438,16 @@ theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_l
   exact exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_continuousOn k
     (fun i j => (hlip i j).continuousOn) A hA' w hw hu e hα hβ
 
-/-- **The derivative of a weak solution with coefficients in `W^{k+2,∞}`.** Let the entries of `a`
-agree almost everywhere on `Ω` with elements of `W^{k+2,∞}(Ω)`, let `F ∈ W^{k+1,2}(Ω)`, and let
-`u ∈ H^{k+2}(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = F` against `H¹₀(Ω)`. Then along every direction `e` the
-derivative `∂ₑu ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = G` against `H¹₀(Ω)` for some
-`G ∈ W^{k,2}(Ω)`, namely `G = ∂ₑF + ∑ᵢⱼ ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)`. The bounds on the seminorms of `G` are
-`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`.
+/-- *The derivative of a weak solution with coefficients in $`W^{k+2,\infty}`.* Let the entries of
+{lean}`a` agree almost everywhere on $`\Omega` with elements of $`W^{k+2,\infty}(\Omega)`, let
+$`F \in W^{k+1,2}(\Omega)`, and let $`u \in H^{k+2}(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = F` against $`H^1_0(\Omega)`. Then along every direction
+{lean}`e` the derivative $`\partial_e u \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j(\partial_e u)) = G` against $`H^1_0(\Omega)` for some
+$`G \in W^{k,2}(\Omega)`, namely
+$`G = \partial_e F + \sum_{ij} \partial_i((\partial_e a^{ij}) \partial_j u)`. The bounds on the
+seminorms of $`G` are
+{name}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_and_seminorm_le_of_wkp_top`.
 -/
 theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (k : ℕ)
@@ -447,9 +473,9 @@ theorem exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top
 
 /-! ### Moving lower-order terms to the right-hand side -/
 
-/-- The bound on the forcing of the principal equation: for `M i, N ∈ W^{k,2}(Ω)` with values
-`(∂ᵢw) Bᵢ` and `w C`, the seminorms of `F - ∑ᵢ M i - N` are bounded by those of `F`, of the `Bᵢ`,
-of `C` and of `w`. -/
+/-- The bound on the forcing of the principal equation: for $`M i, N \in W^{k,2}(\Omega)` with
+values $`(\partial_i w) B_i` and $`w C`, the seminorms of $`F - \sum_i M(i) - N` are bounded by
+those of {lean}`F`, of the $`B_i`, of {lean}`C` and of {lean}`w`. -/
 private theorem seminorm_sub_sum_sub_le {k m : ℕ} (hm : m ≤ k) (B : ι → Wkp mu Omega ∞ k)
     (C : Wkp mu Omega ∞ k) (w : Wkp mu Omega 2 (k + 1)) {F : Wkp mu Omega 2 k}
     (M : ι → Wkp mu Omega 2 k)
@@ -495,24 +521,27 @@ private theorem seminorm_sub_sum_sub_le {k m : ℕ} (hm : m ≤ k) (B : ι → W
         Finset.mul_sum, ← Finset.sum_add_distrib]
       refine congrArg _ (Finset.sum_congr rfl fun l _ => by ring)
 
-/-- **The forcing of the principal equation, with its Sobolev seminorms.** Let the coordinates `bᵢ`
-of the drift and the mass `c` be the values of `Bᵢ, C ∈ W^{k,∞}(Ω)`, let the principal energy
-density of `a` be essentially bounded on `Ω`, let `F ∈ W^{k,2}(Ω)`, and let `u`, the value of
-`w ∈ W^{k+1,2}(Ω)`, be a weak solution of
+/-- *The forcing of the principal equation, with its Sobolev seminorms.* Let the coordinates $`b_i`
+of the drift and the mass {lean}`c` be the values of $`B_i, C \in W^{k,\infty}(\Omega)`, let the
+principal energy density of {lean}`a` be essentially bounded on $`\Omega`, let
+$`F \in W^{k,2}(\Omega)`, and let {lean}`u`, the value of $`w \in W^{k+1,2}(\Omega)`, be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`.
 
-Then `u` is a weak solution of the principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = G` in `Ω` for some
-`G ∈ W^{k,2}(Ω)`, namely `G = F - ⟪b, ∇u⟫ - c u`, and if the seminorms of order `l` of the `Bᵢ`,
-of `C` and of `w` are bounded by `β l`, `γ l` and `η l`, then in dimension `n`, for every `m ≤ k`,
+Then {lean}`u` is a weak solution of the principal equation $`-\partial_i(a^{ij} \partial_j u) = G`
+in $`\Omega` for some $`G \in W^{k,2}(\Omega)`, namely $`G = F - \langle b, \nabla u\rangle - c u`,
+and if the seminorms of order $`l` of the $`B_i`, of {lean}`C` and of {lean}`w` are bounded by
+$`\beta l`, $`\gamma l` and $`\eta l`, then in dimension $`n`, for every $`m \le k`,
 
-`|G|_{m,2} ≤ |F|_{m,2} + n ^ m ∑_{l ≤ m} (m choose l) (n β l η (m - l + 1) + γ l η (m - l))`.
+$`|G|_{m,2} \le |F|_{m,2} + n^m \sum_{l \le m} \binom{m}{l} (n \beta(l) \eta(m - l + 1) + \gamma(l) \eta(m - l))`.
 
-The constant depends only on `n` and `m`, not on `Ω`, so the estimate is invariant under the
-dilation `x ↦ r x` when `b` and `c` are rescaled to `r b(r ·)` and `r² c(r ·)`, as the equation
-requires; it is the Leibniz estimate
-`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul` applied to each product
-`bᵢ ∂ᵢu` and `c u`. No ellipticity is needed, and no boundary condition is imposed on `u`. -/
+The constant depends only on $`n` and $`m`, not on $`\Omega`, so the estimate is invariant under the
+dilation $`x \mapsto r x` when {lean}`b` and {lean}`c` are rescaled to $`r b(r \cdot)` and
+$`r^2 c(r \cdot)`, as the equation requires; it is the Leibniz estimate
+{name}`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul` applied to each product
+$`b_i \partial_i u` and $`c u`. No ellipticity is needed, and no boundary condition is imposed on
+{lean}`u`. -/
 theorem exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ}
@@ -562,20 +591,21 @@ theorem exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top
     simp only [mul_comm (WithLp.ofLp (b x) _), mul_comm (c x)]
   · exact seminorm_sub_sum_sub_le hm B C w M hM N hN hβ hγ hη
 
-/-- **The forcing of the principal equation inherits the regularity of the solution.** Let the
-coordinates `bᵢ` of the drift and the mass `c` lie in `W^{k,∞}(Ω)`, let the principal energy
-density of `a` be essentially bounded on `Ω`, let `F ∈ W^{k,2}(Ω)`, and let `u ∈ H^{k+1}(Ω)` be a
-weak solution of
+/-- *The forcing of the principal equation inherits the regularity of the solution.* Let the
+coordinates $`b_i` of the drift and the mass {lean}`c` lie in $`W^{k,\infty}(\Omega)`, let the
+principal energy density of {lean}`a` be essentially bounded on $`\Omega`, let
+$`F \in W^{k,2}(\Omega)`, and let $`u \in H^{k+1}(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`.
 
-Then `u` is a weak solution of the principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = G` in `Ω` with
-`G = F - ⟪b, ∇u⟫ - c u ∈ W^{k,2}(Ω)`: multiplication by elements of `W^{k,∞}(Ω)` preserves
-`W^{k,2}(Ω)` (`TauCeti.Wkp.exists_value_ae_eq_mul_top`), and `∇u` and `u` lie in it. The bounds
-on the seminorms of `G` are
-`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`.
+Then {lean}`u` is a weak solution of the principal equation $`-\partial_i(a^{ij} \partial_j u) = G`
+in $`\Omega` with $`G = F - \langle b, \nabla u\rangle - c u \in W^{k,2}(\Omega)`: multiplication by
+elements of $`W^{k,\infty}(\Omega)` preserves $`W^{k,2}(\Omega)`
+({name}`TauCeti.Wkp.exists_value_ae_eq_mul_top`), and $`\nabla u` and {lean}`u` lie in it. The
+bounds on the seminorms of $`G` are
+{name}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_and_seminorm_le_of_wkp_top`.
 
-No ellipticity is needed, and no boundary condition is imposed on `u`. -/
+No ellipticity is needed, and no boundary condition is imposed on {lean}`u`. -/
 theorem exists_wkp_forcing_energyFormH1_principal_eq_of_wkp_top
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ}
@@ -606,8 +636,8 @@ section LocalizedForcing
 
 local notation "E" => EuclideanSpace ℝ ι
 
-/-- A smooth compactly supported function represents an element of `W^{k,∞}(Ω)` whose seminorms
-are bounded by a constant that depends only on the function. -/
+/-- A smooth compactly supported function represents an element of $`W^{k,\infty}(\Omega)` whose
+seminorms are bounded by a constant that depends only on the function. -/
 private theorem exists_wkp_top_of_hasCompactSupport (k : ℕ) {φ : E → ℝ} (hφ : ContDiff ℝ k φ)
     (hφc : HasCompactSupport φ) :
     ∃ N : ℝ, 0 ≤ N ∧ ∃ P : Wkp mu Omega ∞ k,
@@ -619,8 +649,9 @@ private theorem exists_wkp_top_of_hasCompactSupport (k : ℕ) {φ : E → ℝ} (
     fun l hl x _ => hN l hl x
   exact ⟨N, hN0, P, hP, hPs⟩
 
-/-- The first and second derivatives `∂ⱼψ` and `∂ᵢ∂ⱼψ` of a smooth compactly supported `ψ` are
-the values of elements of `W^{k,∞}(Ω)` whose seminorms have a common bound `N`. -/
+/-- The first and second derivatives $`\partial_j\psi` and $`\partial_i\partial_j\psi` of a smooth
+compactly supported {lean}`ψ` are the values of elements of $`W^{k,\infty}(\Omega)` whose seminorms
+have a common bound $`N`. -/
 private theorem exists_wkp_top_fderiv_of_hasCompactSupport (k : ℕ) {ψ : E → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
     ∃ N : ℝ, 0 ≤ N ∧ ∃ P : ι → Wkp mu Omega ∞ k, ∃ Q : ι → ι → Wkp mu Omega ∞ k,
@@ -651,8 +682,8 @@ private theorem exists_wkp_top_fderiv_of_hasCompactSupport (k : ℕ) {ψ : E →
         (Finset.single_le_sum (f := fun i => ∑ j, N₂ i j)
           (fun i _ => Finset.sum_nonneg fun j _ => hN₂ i j) (Finset.mem_univ i))))⟩
 
-/-- The drift coefficient of the localized equation: `a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)` is
-`∑ⱼ (aᵢⱼ + aⱼᵢ) ∂ⱼψ`. -/
+/-- The drift coefficient of the localized equation: $`a(e_i, \nabla\psi) + a(\nabla\psi, e_i)` is
+$`\sum_j (a_{ij} + a_{ji}) \partial_j\psi`. -/
 private theorem matrixBilinearForm_basisFun_gradient_add_eq_sum (A : Matrix ι ι ℝ)
     (ψ : E → ℝ) (x : E) (i : ι) :
     matrixBilinearForm A (EuclideanSpace.basisFun ι ℝ i) (∇ ψ x) +
@@ -664,10 +695,12 @@ private theorem matrixBilinearForm_basisFun_gradient_add_eq_sum (A : Matrix ι �
   rw [inner_gradient_left, Matrix.transpose_apply]
   ring
 
-/-- **The drift of the localized equation in `W^{k,∞}`.** If the entries of `a` and the first
-derivatives `∂ⱼψ` are the values of elements of `W^{k,∞}(Ω)` with seminorms at most `A` and `N`,
-then the drift coefficients `a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)` are the values of elements of `W^{k,∞}(Ω)`
-with seminorms at most `2 n (n + 1) ^ k 2 ^ k N A`. -/
+/-- *The drift of the localized equation in $`W^{k,\infty}`.* If the entries of {lean}`a` and the
+first derivatives $`\partial_j\psi` are the values of elements of $`W^{k,\infty}(\Omega)` with
+seminorms at most {lean}`A` and {lean}`N`, then the drift coefficients
+$`a(e_i, \nabla\psi) + a(\nabla\psi, e_i)` are the values of elements of $`W^{k,\infty}(\Omega)`
+with seminorms at most $`2 n (n + 1)^k 2^k N A`.
+-/
 private theorem exists_wkp_top_drift_localizedForcing {k : ℕ} {a : E → Matrix ι ι ℝ}
     {ψ : E → ℝ} {A N : ℝ} (hA : 0 ≤ A) (hN : 0 ≤ N) (Aw : ι → ι → Wkp mu Omega ∞ k)
     (hAw : ∀ i j, (Wkp.value k (Aw i j) : E → ℝ) =ᵐ[mu.restrict Omega] fun x => a x i j)
@@ -699,11 +732,13 @@ private theorem exists_wkp_top_drift_localizedForcing {k : ℕ} {a : E → Matri
       _ ≤ ∑ _j : ι, c₁ * N * (2 * A) := Finset.sum_le_sum fun j _ => hZs i j l hl
       _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 
-/-- **The mass of the localized equation in `W^{k,∞}`.** If the entries of `a` are of class
-`C^{k+1}` on `Ω` and the values of elements of `W^{k+1,∞}(Ω)` with seminorms at most `A`, and the
-derivatives `∂ⱼψ` and `∂ᵢ∂ⱼψ` are the values of elements of `W^{k,∞}(Ω)` with seminorms at most
-`N`, then `div(a ∇ψ) = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼψ + ∑ᵢⱼ (∂ᵢaᵢⱼ) ∂ⱼψ` is the value of an element of
-`W^{k,∞}(Ω)` with seminorms at most `2 n² (n + 1) ^ k 2 ^ k N A`. -/
+/-- *The mass of the localized equation in $`W^{k,\infty}`.* If the entries of {lean}`a` are of
+class $`C^{k+1}` on $`\Omega` and the values of elements of $`W^{k+1,\infty}(\Omega)` with seminorms
+at most {lean}`A`, and the derivatives $`\partial_j\psi` and $`\partial_i\partial_j\psi` are the
+values of elements of $`W^{k,\infty}(\Omega)` with seminorms at most {lean}`N`, then
+$`\operatorname{div}(a \nabla\psi) = \sum_{ij} a_{ij} \partial_i\partial_j\psi + \sum_{ij} (\partial_i a_{ij}) \partial_j\psi`
+is the value of an element of $`W^{k,\infty}(\Omega)` with seminorms at most
+$`2 n^2 (n + 1)^k 2^k N A`. -/
 private theorem exists_wkp_top_mass_localizedForcing {k : ℕ} {a : E → Matrix ι ι ℝ}
     {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ) {A N : ℝ} (hA : 0 ≤ A) (hN : 0 ≤ N)
     (hsmooth : ∀ i j, ContDiffOn ℝ (k + 1) (fun x => a x i j) Omega)
@@ -764,11 +799,12 @@ private theorem exists_wkp_top_mass_localizedForcing {k : ℕ} {a : E → Matrix
       (map_add_le_add _ _ _).trans (by linarith [hYs i j, hXs i j])).trans_eq ?_
     ring
 
-/-- **The multipliers of the localized equation in `W^{k,∞}`.** Let `ψ` be smooth with compact
-support. There is a constant `C₀` such that for every field `a` whose entries are of class
-`C^{k+1}` on `Ω` with derivatives of order at most `k + 1` bounded by `A` there, the drift
-coefficients `a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)` and the mass `div(a ∇ψ)` of the equation of `ψ u` are the
-values of elements of `W^{k,∞}(Ω)` with seminorms at most `C₀ A`. -/
+/-- *The multipliers of the localized equation in $`W^{k,\infty}`.* Let {lean}`ψ` be smooth with
+compact support. There is a constant $`C_0` such that for every field $`a` whose entries are of
+class $`C^{k+1}` on $`\Omega` with derivatives of order at most $`k + 1` bounded by $`A` there, the
+drift coefficients $`a(e_i, \nabla\psi) + a(\nabla\psi, e_i)` and the mass
+$`\operatorname{div}(a \nabla\psi)` of the equation of $`\psi u` are the values of elements of
+$`W^{k,\infty}(\Omega)` with seminorms at most $`C_0 A`. -/
 private theorem exists_localizedForcing_multipliers (k : ℕ) {ψ : E → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ ⦃a : E → Matrix ι ι ℝ⦄ ⦃A : ℝ⦄, 0 ≤ A →
@@ -801,9 +837,11 @@ private theorem exists_localizedForcing_multipliers (k : ℕ) {ψ : E → ℝ} (
   exact ⟨B, C, hB, hC, fun i l hl => (hBs i l hl).trans (by nlinarith),
     fun l hl => (hCs l hl).trans (by nlinarith)⟩
 
-/-- The localized forcing, written through its multipliers: if `T`, `Mᵢ` and `N` have the values
-`F ψ`, `(∂ᵢu) bᵢ` and `u div(a ∇ψ)`, where `bᵢ = a(eᵢ, ∇ψ) + a(∇ψ, eᵢ)`, then `T - ∑ᵢ Mᵢ - N` has
-the value `ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)`. -/
+/-- The localized forcing, written through its multipliers: if {lean}`T`, $`M_i` and $`N` have the
+values $`F \psi`, $`(\partial_i u) b_i` and $`u \operatorname{div}(a \nabla\psi)`, where
+$`b_i = a(e_i, \nabla\psi) + a(\nabla\psi, e_i)`, then $`T - \sum_i M_i - N` has the value
+$`\psi F - \langle \nabla u, a \nabla\psi\rangle - \langle \nabla\psi, a \nabla u\rangle - u \operatorname{div}(a \nabla\psi)`.
+-/
 private theorem value_sub_sum_sub_ae_eq_localizedForcing {k : ℕ} {a : E → Matrix ι ι ℝ}
     {ψ : E → ℝ} {F : Wkp mu Omega 2 k} {U : Wkp mu Omega 2 (k + 1)} {Ψ Cm : Wkp mu Omega ∞ k}
     {B : ι → Wkp mu Omega ∞ k} {T Nm : Wkp mu Omega 2 k} {M : ι → Wkp mu Omega 2 k}
@@ -842,14 +880,16 @@ private theorem value_sub_sum_sub_ae_eq_localizedForcing {k : ℕ} {a : E → Ma
   simp only [mul_add, Finset.sum_add_distrib]
   ring
 
-/-- **The localized forcing, uniformly in the coefficients.** Let `ψ` be smooth with compact
-support and let `k ≥ 0`. There is a constant `C` with the following property. Let the entries of
-`a` be of class `C^{k+1}` on `Ω` with derivatives of order at most `k + 1` bounded by `A` there,
-let `F ∈ W^{k,2}(Ω)` and let `u` be the first-order part of `U ∈ W^{k+1,2}(Ω)`. Then the forcing
-`ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)` of the equation of `ψ u`
-(`TauCeti.PDE.localizedForcing`) is the value of some `h ∈ W^{k,2}(Ω)` with
-`‖h‖ ≤ C (‖F‖ + A ‖U‖)`. The constant depends only on `ψ`, `k` and the dimension. This is the
-quantitative form of `TauCeti.PDE.exists_value_ae_eq_localizedForcing`. -/
+/-- *The localized forcing, uniformly in the coefficients.* Let {lean}`ψ` be smooth with compact
+support and let $`k \ge 0`. There is a constant $`C` with the following property. Let the entries of
+$`a` be of class $`C^{k+1}` on $`\Omega` with derivatives of order at most $`k + 1` bounded by $`A`
+there, let $`F \in W^{k,2}(\Omega)` and let $`u` be the first-order part of
+$`U \in W^{k+1,2}(\Omega)`. Then the forcing
+$`\psi F - \langle \nabla u, a \nabla\psi\rangle - \langle \nabla\psi, a \nabla u\rangle - u \operatorname{div}(a \nabla\psi)`
+of the equation of $`\psi u` ({name}`TauCeti.PDE.localizedForcing`) is the value of some
+$`h \in W^{k,2}(\Omega)` with $`\|h\| \le C (\|F\| + A \|U\|)`. The constant depends only on
+{lean}`ψ`, {lean}`k` and the dimension. This is the quantitative form of
+{name}`TauCeti.PDE.exists_value_ae_eq_localizedForcing`. -/
 theorem exists_value_ae_eq_localizedForcing_and_norm_le (k : ℕ) {ψ : E → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃a : E → Matrix ι ι ℝ⦄ ⦃A : ℝ⦄, 0 ≤ A →
@@ -910,10 +950,10 @@ theorem exists_value_ae_eq_localizedForcing_and_norm_le (k : ℕ) {ψ : E → �
 
 end LocalizedForcing
 
-/-! ### Interior `H^{k+2}` regularity -/
+/-! ### Interior $`H^{k+2}` regularity -/
 
-/-- Interior `H^{k+2}` regularity when the entries of `a` are themselves locally Lipschitz on `Ω`,
-as the precise representatives of elements of `W^{k+1,∞}(Ω)` are. -/
+/-- Interior $`H^{k+2}` regularity when the entries of {lean}`a` are themselves locally Lipschitz on
+$`\Omega`, as the precise representatives of elements of $`W^{k+1,\infty}(\Omega)` are. -/
 private theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top_of_locallyLipschitzOn
     [DecidableEq ι] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)
@@ -980,20 +1020,23 @@ private theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top_o
         exact (W1p.value_restrictL_ae hVW d).symm
     exact Wkp.exists_value_eq_of_forall_hasWeakLineDerivOn e _ (k + 2) hderiv
 
-/-- **Interior `H^{k+2}` regularity for coefficients with bounded weak derivatives.** Let `a` be
-uniformly elliptic on `Ω`, with entries in `W^{k+1,∞}(Ω)`, let the components of the drift `b`
-and the mass `c` lie in `W^{k,∞}(Ω)`, all in the sense of agreeing almost everywhere on `Ω` with
-elements of these spaces, let `F ∈ W^{k,2}(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Interior $`H^{k+2}` regularity for coefficients with bounded weak derivatives.* Let {lean}`a`
+be uniformly elliptic on $`\Omega`, with entries in $`W^{k+1,\infty}(\Omega)`, let the components of
+the drift {lean}`b` and the mass {lean}`c` lie in $`W^{k,\infty}(\Omega)`, all in the sense of
+agreeing almost everywhere on $`\Omega` with elements of these spaces, let $`F \in W^{k,2}(\Omega)`,
+and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟪b, ∇u⟫ + c u = F` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`,
 
-in the sense that `∫_Ω (⟨∇v, a ∇u⟩ + ⟪b, ∇u⟫ v + c u v) = ∫_Ω F v` for every `v ∈ H¹₀(Ω)`,
-with no boundary condition on `u`. Then `u ∈ H^{k+2}_loc(Ω)`: on every open `V` whose closure is
-compact and contained in `Ω`, the restriction of `u` is the value of an element of
-`W^{k+2,2}(V)`.
+in the sense that
+$`\int_\Omega (\langle \nabla v, a \nabla u\rangle + \langle b, \nabla u\rangle v + c u v) = \int_\Omega F v`
+for every $`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then
+$`u \in H^{k+2}_{\mathrm{loc}}(\Omega)`: on every open {lean}`V` whose closure is compact and
+contained in $`\Omega`, the restriction of {lean}`u` is the value of an element of $`W^{k+2,2}(V)`.
 
-No regularity of `∂Ω`, sign of `c` or smallness of `b` is assumed. At `k = 0` the principal
-coefficients are in `W^{1,∞}`, so locally Lipschitz, and the lower-order coefficients bounded. -/
+No regularity of $`\partial\Omega`, sign of {lean}`c` or smallness of {lean}`b` is assumed. At
+$`k = 0` the principal coefficients are in $`W^{1,\infty}`, so locally Lipschitz, and the
+lower-order coefficients bounded. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_wkp_top [DecidableEq ι]
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) (k : ℕ)

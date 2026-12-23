@@ -21,47 +21,55 @@ import TauCeti.MeasureTheory.Integral.Average.Oscillation
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.Average
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Mean oscillation of the Hessian in `L^γ` on one ball
+# Mean oscillation of the Hessian in $`L^{\gamma}` on one ball
 
-This file collects the local estimates in `L^γ`, `γ > 1`, behind the `W^{2,p}` estimates for
-non-divergence-form equations `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` whose coefficients have small mean oscillation,
-in the whole space and up to a flat boundary. Neither needs the sharp function method.
+This file collects the local estimates in $`L^{\gamma}`, $`\gamma > 1`, behind the $`W^{2,p}`
+estimates for non-divergence-form equations $`\sum_{ij} a_{ij} \partial_i \partial_j u = f` whose
+coefficients have small mean oscillation, in the whole space and up to a flat boundary. Neither
+needs the sharp function method.
 
-* **Freezing the coefficients.** Let `∑ᵢⱼ aᵢⱼ Hᵢⱼ = f` on a measurable set `s` of finite measure,
-  for instance `H = D²u` for a strong solution `u`, and freeze `a` at a constant matrix `A` with
-  `‖a - A‖ ≤ K` on `s`. Hölder's inequality bounds the mean of `|∑ᵢⱼ Aᵢⱼ Hᵢⱼ|^γ` over `s` by those
-  of `|f|^γ` and of `‖H‖^(γq)`, the latter with the factor `δ^(1/q')`, where `δ` bounds the mean
-  deviation `⨍_s ‖a - A‖` and `q, q'` are Hölder conjugate exponents
-  (`TauCeti.PDE.setAverage_norm_contraction_rpow_le`).
-* **One ball for constant coefficients.** Let `A` be uniformly elliptic with constants `λ, Λ`,
-  `κ ≥ 1`, and `u ∈ W^{2,s}(Ω)`, `γ ≤ s`, on an open set `Ω` containing `B_{κρ} = B(c, κ ρ)`.
-  With no equation assumed, there is `C = C(n, γ, λ, Λ)` such that, for every constant
-  endomorphism `M`,
+* *Freezing the coefficients.* Let $`\sum_{ij} a_{ij} H_{ij} = f` on a measurable set $`s` of finite
+  measure, for instance $`H = D^2u` for a strong solution $`u`, and freeze $`a` at a constant matrix
+  $`A` with $`\|a - A\| \le K` on $`s`. Hölder's inequality bounds the mean of
+  $`|\sum_{ij} A_{ij} H_{ij}|^{\gamma}` over $`s` by those of $`|f|^{\gamma}` and of
+  $`\|H\|^{\gamma q}`, the latter with the factor $`\delta^{1/q'}`, where $`\delta` bounds the mean
+  deviation $`\unicode{x2A0D}_s \|a - A\|` and $`q, q'` are Hölder conjugate exponents
+  ({forward}`TauCeti.PDE.setAverage_norm_contraction_rpow_le`).
+* *One ball for constant coefficients.* Let $`A` be uniformly elliptic with constants
+  $`\lambda, \Lambda`, $`\kappa \ge 1`, and $`u \in W^{2,s}(\Omega)`, $`\gamma \le s`, on an open
+  set $`\Omega` containing $`B_{\kappa\rho} = B(c, \kappa \rho)`. With no equation assumed, there is
+  $`C = C(n, \gamma, \lambda, \Lambda)` such that, for every constant endomorphism $`M`,
 
-  `⨍_{B_ρ} ‖D²u - (D²u)_{B_ρ}‖^γ ≤ C κ^(-γ) ⨍_{B_{κρ}} ‖D²u - M‖^γ`
-  `  + C κ^(n + 1) ⨍_{B_{κρ}} |∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu|^γ`
+  $`\unicode{x2A0D}_{B_{\rho}} \|D^2u - (D^2u)_{B_{\rho}}\|^{\gamma} \le C \kappa^{-\gamma} \unicode{x2A0D}_{B_{\kappa\rho}} \|D^2u - M\|^{\gamma}`
+  $`+ C \kappa^{n + 1} \unicode{x2A0D}_{B_{\kappa\rho}} |\sum_{ij} A_{ij} \partial_i \partial_j u|^{\gamma}`
 
-  (`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`).
+  ({forward}`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`).
 
 ## The argument
 
-On `B_r`, `r = κ ρ`, split `u = w + h` (`TauCeti.PDE.exists_iteratedGradient_ae_eq_add`), where
-`w ∈ W^{2,γ}(B_r)` solves the Dirichlet problem `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼw = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` with
-`‖D²w‖_{L^γ(B_r)} ≤ C ‖∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu‖_{L^γ(B_r)}`, `C` uniform in the ball and in `A`
-(`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`), and `h`
-solves the homogeneous constant-coefficient equation, so that the mean oscillation of `D²h` in
-`L^γ` decays like `κ^(-γ)` (in the `TauCeti.PDE` namespace,
-`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
+On $`B_r`, $`r = \kappa \rho`, split $`u = w + h`
+({forward}`TauCeti.PDE.exists_iteratedGradient_ae_eq_add`), where $`w \in W^{2,\gamma}(B_r)` solves
+the Dirichlet problem
+$`\sum_{ij} A_{ij} \partial_i \partial_j w = \sum_{ij} A_{ij} \partial_i \partial_j u` with
+$`\|D^2w\|_{L^{\gamma}(B_r)} \le C \|\sum_{ij} A_{ij} \partial_i \partial_j u\|_{L^{\gamma}(B_r)}`,
+$`C` uniform in the ball and in $`A`
+({name}`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`), and
+$`h` solves the homogeneous constant-coefficient equation, so that the mean oscillation of $`D^2h`
+in $`L^{\gamma}` decays like $`\kappa^{-\gamma}` (in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero)}`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
 
 ## References
 
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
-  BMO coefficients*, Arch. Ration. Mech. Anal. **199** (2011), 889–941 (mean oscillation estimates
-  of the frozen problem in `L^γ`, `γ > 1`, by splitting on balls).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
-  Studies in Mathematics **96**, AMS, 2008.
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
+  BMO coefficients*, Arch. Ration. Mech. Anal. *199* (2011), 889–941 (mean oscillation estimates
+  of the frozen problem in $`L^{\gamma}`, $`\gamma > 1`, by splitting on balls).
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate
+  Studies in Mathematics *96*, AMS, 2008.
 -/
 
 public section
@@ -75,9 +83,10 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **The pointwise freezing bound in `L^γ`.** If `∑ᵢⱼ aᵢⱼ Hᵢⱼ = f` for a matrix `a` and `γ ≥ 1`,
-then freezing `a` at `A` gives
-`|∑ᵢⱼ Aᵢⱼ Hᵢⱼ| ^ γ ≤ 2^(γ - 1) (|f| ^ γ + (n + 1)^γ ‖a - A‖^γ ‖H‖^γ)`. -/
+/-- *The pointwise freezing bound in $`L^{\gamma}`.* If $`\sum_{ij} a_{ij} H_{ij} = f` for a matrix
+{lean}`a` and $`\gamma \ge 1`, then freezing {lean}`a` at {lean}`A` gives
+$`|\sum_{ij} A_{ij} H_{ij}|^{\gamma} \le 2^{\gamma - 1} (|f|^{\gamma} + (n + 1)^{\gamma} \|a - A\|^{\gamma} \|H\|^{\gamma})`.
+-/
 private theorem norm_contraction_rpow_le_of_contraction_eq
     {a A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {H : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 1))} {f γ : ℝ}
@@ -102,16 +111,17 @@ private theorem norm_contraction_rpow_le_of_contraction_eq
         rw [Real.mul_rpow (by positivity) (norm_nonneg _), Real.mul_rpow (by positivity) hθ,
           mul_assoc]
 
-/-- **The frozen right-hand side in `L^γ`.** Let `∑ᵢⱼ aᵢⱼ Hᵢⱼ = f` almost everywhere on a
-measurable set `s` of finite measure, for instance `H = D²u` for a strong solution `u`, with
-`H ∈ L^{γq}(s)` and `f ∈ L^γ(s)` for `γ ≥ 1` and Hölder conjugate exponents `q, q'`, and let
-`‖a - A‖ ≤ K` on `s` with mean `⨍_s ‖a - A‖ ≤ δ`. Then the frozen right-hand side
-`∑ᵢⱼ Aᵢⱼ Hᵢⱼ` satisfies
+/-- *The frozen right-hand side in $`L^{\gamma}`.* Let $`\sum_{ij} a_{ij} H_{ij} = f` almost
+everywhere on a measurable set {lean}`s` of finite measure, for instance $`H = D^2u` for a strong
+solution $`u`, with $`H \in L^{\gamma q}(s)` and $`f \in L^{\gamma}(s)` for $`\gamma \ge 1` and
+Hölder conjugate exponents $`q, q'`, and let $`\|a - A\| \le K` on {lean}`s` with mean
+$`\unicode{x2A0D}_s \|a - A\| \le \delta`. Then the frozen right-hand side
+$`\sum_{ij} A_{ij} H_{ij}` satisfies
 
-`⨍_s |∑ᵢⱼ Aᵢⱼ Hᵢⱼ| ^ γ ≤ 2^(γ - 1) (⨍_s |f| ^ γ`
-`  + (n + 1)^γ (K^(γq' - 1) δ)^(1/q') (⨍_s ‖H‖^(γq))^(1/q))`.
+$`\unicode{x2A0D}_s |\sum_{ij} A_{ij} H_{ij}|^{\gamma} \le 2^{\gamma - 1} (\unicode{x2A0D}_s |f|^{\gamma}`
+$`+ (n + 1)^{\gamma} (K^{\gamma q' - 1} \delta)^{1/q'} (\unicode{x2A0D}_s \|H\|^{\gamma q})^{1/q})`.
 
-The coefficients enter only through their mean deviation `δ` from `A`. -/
+The coefficients enter only through their mean deviation {lean}`δ` from {lean}`A`. -/
 theorem setAverage_norm_contraction_rpow_le {K : ℝ}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -172,11 +182,14 @@ theorem setAverage_norm_contraction_rpow_le {K : ℝ}
     exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
       (mul_le_mul_of_nonneg_left hHo (by positivity))) (by positivity)
 
-/-- **Splitting on one ball.** Let `u ∈ W^{2,s}(Ω)`, `1 < γ ≤ s`, let `C ≥ 0` be a constant of the
-`W^{2,γ}` estimate for constant coefficients on balls, and let `A` be elliptic. On a ball
-`B_r ⊆ Ω` the Hessian of `u` splits as `D²u = D²h + D²w` with `h, w ∈ W^{2,γ}(B_r)`, where `h`
-solves the homogeneous equation `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼh = 0` and `w` solves the Dirichlet problem with
-datum `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`, so that `⨍_{B_r} ‖D²w‖^γ ≤ C^γ ⨍_{B_r} |∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu|^γ`. -/
+/-- *Splitting on one ball.* Let $`u \in W^{2,s}(\Omega)`, $`1 < \gamma \le s`, let $`C \ge 0` be a
+constant of the $`W^{2,\gamma}` estimate for constant coefficients on balls, and let {lean}`A` be
+elliptic. On a ball $`B_r \subseteq \Omega` the Hessian of {lean}`u` splits as $`D^2u = D^2h + D^2w`
+with $`h, w \in W^{2,\gamma}(B_r)`, where $`h` solves the homogeneous equation
+$`\sum_{ij} A_{ij} \partial_i \partial_j h = 0` and $`w` solves the Dirichlet problem with datum
+$`\sum_{ij} A_{ij} \partial_i \partial_j u`, so that
+$`\unicode{x2A0D}_{B_r} \|D^2w\|^{\gamma} \le C^{\gamma} \unicode{x2A0D}_{B_r} |\sum_{ij} A_{ij} \partial_i \partial_j u|^{\gamma}`.
+-/
 theorem exists_iteratedGradient_ae_eq_add {lam Lam C γ : ℝ} (hC0 : 0 ≤ C) (hγ : 1 < γ)
     [Fact (1 ≤ ENNReal.ofReal γ)]
     (hC : ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,
@@ -261,8 +274,9 @@ theorem exists_iteratedGradient_ae_eq_add {lam Lam C γ : ℝ} (hC0 : 0 ≤ C) (
         rw [Real.mul_rpow hC0 (norm_nonneg _)]
         ring
 
-/-- The arithmetic of the one-ball estimate: the decay of the homogeneous part and the `W^{2,γ}`
-estimate combine into one constant, using `κ^(-γ) ≤ 1 ≤ κ^(n + 1)`. -/
+/-- The arithmetic of the one-ball estimate: the decay of the homogeneous part and the
+$`W^{2,\gamma}` estimate combine into one constant, using
+$`\kappa^{-\gamma} \le 1 \le \kappa^{n + 1}`. -/
 private theorem le_div_rpow_mul_add_mul_pow_mul {O C₀ γ κ L P Uh U W G : ℝ} (hγ : 0 < γ)
     (hκ : 1 ≤ κ) (hO : 0 ≤ O) (hC₀ : 0 ≤ C₀) (hU : 0 ≤ U) (hW : 0 ≤ W) (hG : 0 ≤ G)
     (hL : L ≤ 2 ^ γ * (2 ^ (γ - 1) * (P + κ ^ (n + 1) * W)))
@@ -301,21 +315,23 @@ private theorem le_div_rpow_mul_add_mul_pow_mul {O C₀ γ κ L P Uh U W G : ℝ
         nlinarith
     _ = _ := by ring
 
-/-- **The mean oscillation estimate in `L^γ` on one ball, for constant coefficients.** Let
-`1 < γ` and `0 < λ`. There is `C > 0`, depending only on `n`, `γ`, `λ` and `Λ`, with the
-following property. Let `A` be a constant matrix, uniformly elliptic with constants `λ, Λ`, let
-`κ ≥ 1` and `0 < ρ`, and let `u ∈ W^{2,s}(Ω)`, `γ ≤ s`, on an open set `Ω` containing the ball
-`B_{κρ} = B(c, κ ρ)`. Then, for every constant endomorphism `M`,
+/-- *The mean oscillation estimate in $`L^{\gamma}` on one ball, for constant coefficients.* Let
+$`1 < \gamma` and $`0 < \lambda`. There is $`C > 0`, depending only on {lean}`n`, {lean}`γ`,
+$`\lambda` and $`\Lambda`, with the following property. Let $`A` be a constant matrix, uniformly
+elliptic with constants $`\lambda, \Lambda`, let $`\kappa \ge 1` and $`0 < \rho`, and let
+$`u \in W^{2,s}(\Omega)`, $`\gamma \le s`, on an open set $`\Omega` containing the ball
+$`B_{\kappa\rho} = B(c, \kappa \rho)`. Then, for every constant endomorphism $`M`,
 
-`⨍_{B_ρ} ‖D²u - (D²u)_{B_ρ}‖^γ ≤ C κ^(-γ) ⨍_{B_{κρ}} ‖D²u - M‖^γ`
-`  + C κ^(n + 1) ⨍_{B_{κρ}} |∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu|^γ`,
+$`\unicode{x2A0D}_{B_{\rho}} \|D^2u - (D^2u)_{B_{\rho}}\|^{\gamma} \le C \kappa^{-\gamma} \unicode{x2A0D}_{B_{\kappa\rho}} \|D^2u - M\|^{\gamma}`
+$`+ C \kappa^{n + 1} \unicode{x2A0D}_{B_{\kappa\rho}} |\sum_{ij} A_{ij} \partial_i \partial_j u|^{\gamma}`,
 
-where `(D²u)_{B_ρ}` is the average of `D²u` over `B_ρ`. No equation is assumed: the last term
-measures how far `u` is from solving the homogeneous equation `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0`, for which the
-mean oscillation of `D²u` decays like `κ^(-γ)` (in the `TauCeti.PDE` namespace,
-`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
-Freezing variable coefficients at `A` turns it into the mean oscillation estimate behind the
-`W^{2,p}` estimates for coefficients of small mean oscillation. -/
+where $`(D^2u)_{B_{\rho}}` is the average of $`D^2u` over $`B_{\rho}`. No equation is assumed: the
+last term measures how far $`u` is from solving the homogeneous equation
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = 0`, for which the mean oscillation of $`D^2u` decays
+like $`\kappa^{-\gamma}` (in the TauCeti.PDE namespace,
+{name}`setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
+Freezing variable coefficients at $`A` turns it into the mean oscillation estimate behind the
+$`W^{2,p}` estimates for coefficients of small mean oscillation. -/
 theorem exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add {lam Lam γ : ℝ}
     (hlam : 0 < lam) (hγ : 1 < γ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {s : ℝ≥0∞} [Fact (1 ≤ s)]

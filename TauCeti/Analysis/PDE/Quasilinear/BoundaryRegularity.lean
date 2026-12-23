@@ -14,63 +14,73 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.MetricSpace.Bounded
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient regularity up to the boundary for quasilinear divergence-form equations
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{1,α}` boundary: near every frontier point, in rigid
-coordinates, `Ω` is the region above the graph of a `C¹` function with `α`-Hölder derivative.
-Consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: near
+every frontier point, in rigid coordinates, $`\Omega` is the region above the graph of a $`C^1`
+function with $`\alpha`-Hölder derivative. Consider the quasilinear Dirichlet problem
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`, `u = g` on `∂Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div} G` in $`\Omega`, $`u = g` on
+$`\partial\Omega`,
 
 whose coefficient matrix depends on the solution, with the boundary values attained in the sense
-that `u - g ∈ H¹₀(Ω)`. Suppose that `A(·, s)` is uniformly elliptic with constants `λ, Λ` on
-`closure Ω` for every `s`, and that on each bounded range `s ∈ [-M, M]` it is `α`-Hölder in `x` and
-Lipschitz in `s`, with constants depending on `M`; that `G` is `α`-Hölder on `closure Ω`, that `∇g`
-agrees almost everywhere with a field that is `α`-Hölder on `closure Ω`, and that `f ∈ L^q(Ω)`,
-`q ≥ 2`. This file proves that the gradient of a weak solution is Hölder continuous up to the
-boundary.
+that $`u - g \in H^1_0(\Omega)`. Suppose that $`A(\cdot, s)` is uniformly elliptic with constants
+$`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)` for every $`s`, and that on each bounded
+range $`s \in [-M, M]` it is $`\alpha`-Hölder in $`x` and Lipschitz in $`s`, with constants
+depending on $`M`; that $`G` is $`\alpha`-Hölder on $`\operatorname{closure}(\Omega)`, that
+$`\nabla g` agrees almost everywhere with a field that is $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)`, and that $`f \in L^q(\Omega)`, $`q \ge 2`. This file proves that
+the gradient of a weak solution is Hölder continuous up to the boundary.
 
-* If the solution itself is `γ`-Hölder on `Ω`, then `∇u` agrees almost everywhere on `Ω` with a
-  function that is `β`-Hölder on `closure Ω`, for every `0 < β < 1` with `β ≤ α`, `β ≤ γ` and
-  `β ≤ 1 - (n + 1) / q`
-  (`TauCeti.PDE.exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear_of_holderOnWith`).
+* If the solution itself is $`\gamma`-Hölder on $`\Omega`, then $`\nabla u` agrees almost everywhere
+  on $`\Omega` with a function that is $`\beta`-Hölder on $`\operatorname{closure}(\Omega)`, for
+  every $`0 < \beta < 1` with $`\beta \le \alpha`, $`\beta \le \gamma` and
+  $`\beta \le 1 - (n + 1) / q`
+  ({forward}`TauCeti.PDE.exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear_of_holderOnWith`).
 * Every weak solution is Hölder continuous up to the boundary as soon as its boundary values are
-  Lipschitz, at one exponent `α₀ ∈ (0, 1]` that depends only on `Ω`, `λ`, `Λ` and `q`
-  (`Set.IsLipschitzDomain.exists_le_and_ae_eq_and_holderOnWith_quasilinear`, an instance of the
-  estimate `Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, which holds at every
-  exponent below a De Giorgi bound and the Morrey gains). So `∇u` agrees almost
-  everywhere with a function that is `β`-Hölder on `closure Ω` for every such `β` with `β ≤ α₀`
-  (`TauCeti.PDE.exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear`). This applies in
-  particular to the weak solutions constructed by Schauder's fixed-point theorem, in
-  `Set.IsLipschitzDomain`,
-  `exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith`. Like that
-  theorem, it is stated for `-div (A(x, u) ∇u) = f + div F` tested against `H¹₀(Ω)`, that is for
-  `G = -F`.
+  Lipschitz, at one exponent $`\alpha_0 \in (0, 1]` that depends only on $`\Omega`, $`\lambda`,
+  $`\Lambda` and $`q`
+  ({name}`Set.IsLipschitzDomain.exists_le_and_ae_eq_and_holderOnWith_quasilinear`, an instance of
+  the estimate {name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, which holds
+  at every exponent below a De Giorgi bound and the Morrey gains). So $`\nabla u` agrees almost
+  everywhere with a function that is $`\beta`-Hölder on $`\operatorname{closure}(\Omega)` for every
+  such $`\beta` with $`\beta \le \alpha_0`
+  ({forward}`TauCeti.PDE.exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear`). This applies
+  in particular to the weak solutions constructed by Schauder's fixed-point theorem, in
+  {name}`Set.IsLipschitzDomain`,
+  {name (full := Set.IsLipschitzDomain.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith)}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith`.
+  Like that theorem, it is stated for
+  $`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` tested against
+  $`H^1_0(\Omega)`, that is for $`G = -F`.
 
 This is the first step of the bootstrap from the Hölder continuity of weak solutions to their
 regularity up to the boundary: the solution is Hölder, so the frozen coefficient is Hölder, so the
-gradient is Hölder. Only the values of `A` on the range of the solution enter, which is why the
-Hölder and Lipschitz constants of `A` are only needed on bounded ranges of `s`; such coefficients
+gradient is Hölder. Only the values of $`A` on the range of the solution enter, which is why the
+Hölder and Lipschitz constants of $`A` are only needed on bounded ranges of $`s`; such coefficients
 satisfy the measurability and continuity hypotheses of the existence theory
-(`TauCeti.PDE.caratheodory_of_holderOnWith`).
+({name}`TauCeti.PDE.caratheodory_of_holderOnWith`).
 
 ## The argument
 
-A weak solution `u` solves the linear equation with the frozen coefficient `a(x) = A(x, v(x))`,
-where `v` is the Hölder representative of `u`, extended to `closure Ω`. Being Hölder on the bounded
-set `closure Ω`, `v` takes values in some `[-M, M]`. With `α' = min α γ` (and `α' ≤ 1`), the
-coefficient `a` is then `α'`-Hölder on `closure Ω` with the constants of `A` for that range
-(`HolderOnWith.superposition`), so the global Schauder estimate with boundary
-values (`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`) applies at the
-exponent `α'`. It needs a domain with `C^{1,α'}` boundary: the boundary graphs, `C¹` with
-`α`-Hölder derivative, agree near the chart centres with graphs whose derivative is globally
-`α'`-Hölder (`TauCeti.PDE.forall_frontier_chart_of_le`).
+A weak solution $`u` solves the linear equation with the frozen coefficient $`a(x) = A(x, v(x))`,
+where $`v` is the Hölder representative of $`u`, extended to $`\operatorname{closure}(\Omega)`.
+Being Hölder on the bounded set $`\operatorname{closure}(\Omega)`, $`v` takes values in some
+$`[-M, M]`. With $`\alpha' = \min \alpha \gamma` (and $`\alpha' \le 1`), the coefficient $`a` is
+then $`\alpha'`-Hölder on $`\operatorname{closure}(\Omega)` with the constants of $`A` for that
+range ({name}`HolderOnWith.superposition`), so the global Schauder estimate with boundary values
+({name}`TauCeti.PDE.exists_holderOnWith_gradient_closure_of_sub_mem_w1p0Submodule`) applies at the
+exponent $`\alpha'`. It needs a domain with $`C^{1,\alpha'}` boundary: the boundary graphs, $`C^1`
+with $`\alpha`-Hölder derivative, agree near the chart centres with graphs whose derivative is
+globally $`\alpha'`-Hölder ({name}`TauCeti.PDE.forall_frontier_chart_of_le`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.29 and 8.33, and the global regularity of quasilinear equations in Chapter 13.
 -/
 
@@ -93,23 +103,28 @@ variable {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {Dg : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {u g : W1p volume Ω 2} {q : ℝ≥0∞}
 
-/-- **Gradient regularity up to the boundary for quasilinear equations with Hölder solutions.**
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set with `C^{1,α}` boundary: for every frontier point `x` there
-are rigid coordinates `e` with `e x = 0` and a `C¹` function `ψ` with `ψ 0 = 0` and `α`-Hölder
-derivative such that, inside a normal cylinder, `Ω` is the region above the graph of `ψ`. Let
-`A(x, s)` be uniformly elliptic with constants `λ, Λ` on `closure Ω` for every `s` and, for every
-`M`, `α`-Hölder in `x ∈ closure Ω` uniformly in `s ∈ [-M, M]` and Lipschitz in `s ∈ [-M, M]`
-uniformly in `x ∈ closure Ω`. Let `G` be
-`α`-Hölder on `closure Ω`, let `f ∈ L^q(Ω)` with `q ≥ 2`, and let `u, g ∈ H¹(Ω)` with
-`u - g ∈ H¹₀(Ω)` and `∇g` almost everywhere equal to a field `Dg` that is `α`-Hölder on
-`closure Ω`. If `u` is a weak solution of
+/-- *Gradient regularity up to the boundary for quasilinear equations with Hölder solutions.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: for every
+frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` and a $`C^1` function $`\psi`
+with $`\psi 0 = 0` and {lean}`α`-Hölder derivative such that, inside a normal cylinder, {lean}`Ω` is
+the region above the graph of $`\psi`. Let $`A(x, s)` be uniformly elliptic with constants
+$`\lambda, \Lambda` on $`\operatorname{closure}(\Omega)` for every $`s` and, for every $`M`,
+{lean}`α`-Hölder in $`x \in \operatorname{closure}(\Omega)` uniformly in $`s \in [-M, M]` and
+Lipschitz in $`s \in [-M, M]` uniformly in $`x \in \operatorname{closure}(\Omega)`. Let {lean}`G` be
+{lean}`α`-Hölder on $`\operatorname{closure}(\Omega)`, let $`f \in L^q(\Omega)` with $`q \ge 2`, and
+let $`u, g \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and $`\nabla g` almost everywhere equal
+to a field {lean}`Dg` that is {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)`. If {lean}`u` is
+a weak solution of
 
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` in `Ω`,
+$`-\partial_i(A^{ij}(x, u)\, \partial_j u) = f - \operatorname{div} G` in {lean}`Ω`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test function `φ`, and `u` agrees
-almost everywhere on `Ω` with a `γ`-Hölder function, then `∇u` agrees almost everywhere on `Ω` with
-a function that is `β`-Hölder on `closure Ω`, for every `0 < β < 1` with `β ≤ α`, `β ≤ γ` and
-`β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`. -/
+that is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`, and {lean}`u` agrees almost everywhere on {lean}`Ω` with a
+{lean}`γ`-Hölder function, then $`\nabla u` agrees almost everywhere on {lean}`Ω` with a function
+that is {lean}`β`-Hölder on $`\operatorname{closure}(\Omega)`, for every $`0 < \beta < 1` with
+$`\beta \le \alpha`, $`\beta \le \gamma` and $`\beta \le 1 - (n + 1) / q`, where
+$`(n + 1) / \infty = 0`. -/
 theorem exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear_of_holderOnWith
     {α β γ : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) (hβγ : β ≤ γ) (hq : 2 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - ((n : ℝ) + 1) / q.toReal)
@@ -180,25 +195,31 @@ theorem exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear_of_holderOnWi
     (fun y hy => (hMg _ (mem_image_of_mem _ hy)).trans (Real.le_coe_toNNReal _)) hu'
   exact ⟨h, _, hae, hK⟩
 
-/-- **Gradient regularity up to the boundary for quasilinear equations.** Let `Ω ⊆ ℝⁿ⁺¹` be a
-bounded open set with `C^{1,α}` boundary: for every frontier point `x` there are rigid coordinates
-`e` with `e x = 0` and a `C¹` function `ψ` with `ψ 0 = 0` and `α`-Hölder derivative such that,
-inside a normal cylinder, `Ω` is the region above the graph of `ψ`. Let `q ≥ 2` and `λ, Λ` be
-given. There is an exponent `α₀ > 0`, depending on `Ω`, its boundary charts, `α`, `n`, `q`, `λ`
-and `Λ`, with the following property.
+/-- *Gradient regularity up to the boundary for quasilinear equations.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{1,\alpha}` boundary: for every
+frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` and a $`C^1` function $`\psi`
+with $`\psi 0 = 0` and {lean}`α`-Hölder derivative such that, inside a normal cylinder, {lean}`Ω` is
+the region above the graph of $`\psi`. Let $`q \ge 2` and $`\lambda, \Lambda` be given. There is an
+exponent $`\alpha_0 > 0`, depending on {lean}`Ω`, its boundary charts, {lean}`α`, {lean}`n`,
+{lean}`q`, $`\lambda` and $`\Lambda`, with the following property.
 
-Let `A(x, s)` be uniformly elliptic with constants `λ, Λ` on `closure Ω` for every `s` and, for
-every `M`, `α`-Hölder in `x ∈ closure Ω` uniformly in `s ∈ [-M, M]` and Lipschitz in `s ∈ [-M, M]`
-uniformly in `x ∈ closure Ω`. Let `F` be `α`-Hölder on `closure Ω` and `f ∈ L^q(Ω)`. Let `g ∈ H¹(Ω)`
-have a value `G` that is bounded and Lipschitz on `Ω` and a gradient almost everywhere equal to a
-field `Dg` that is `α`-Hölder on `closure Ω`. If `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` is a weak
-solution of
+Let $`A(x, s)` be uniformly elliptic with constants $`\lambda, \Lambda` on
+$`\operatorname{closure}(\Omega)` for every $`s` and, for every $`M`, {lean}`α`-Hölder in
+$`x \in \operatorname{closure}(\Omega)` uniformly in $`s \in [-M, M]` and Lipschitz in
+$`s \in [-M, M]` uniformly in $`x \in \operatorname{closure}(\Omega)`. Let $`F` be {lean}`α`-Hölder
+on $`\operatorname{closure}(\Omega)` and $`f \in L^q(\Omega)`. Let $`g \in H^1(\Omega)` have a value
+$`G` that is bounded and Lipschitz on {lean}`Ω` and a gradient almost everywhere equal to a field
+$`Dg` that is {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)`. If $`u \in H^1(\Omega)` with
+$`u - g \in H^1_0(\Omega)` is a weak solution of
 
-`-div (A(x, u) ∇u) = f + div F` in `Ω`,
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` in {lean}`Ω`,
 
-that is `∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω ⟨F, ∇φ⟩` for every `φ ∈ H¹₀(Ω)`, then `∇u` agrees
-almost everywhere on `Ω` with a function that is `β`-Hölder on `closure Ω`, for every `0 < β < 1`
-with `β ≤ α`, `β ≤ α₀` and `β ≤ 1 - (n + 1) / q`, where `(n + 1) / ∞ = 0`. -/
+that is
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} \langle F, \nabla\varphi\rangle`
+for every $`\varphi \in H^1_0(\Omega)`, then $`\nabla u` agrees almost everywhere on {lean}`Ω` with
+a function that is $`\beta`-Hölder on $`\operatorname{closure}(\Omega)`, for every $`0 < \beta < 1`
+with $`\beta \le \alpha`, $`\beta \le \alpha_0` and $`\beta \le 1 - (n + 1) / q`, where
+$`(n + 1) / \infty = 0`. -/
 theorem exists_gradient_ae_eq_and_holderOnWith_closure_quasilinear {α : ℝ≥0} (hq : 2 ≤ q)
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hchart : ∀ x ∈ frontier (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))),

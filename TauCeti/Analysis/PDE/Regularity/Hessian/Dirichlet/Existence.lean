@@ -16,64 +16,70 @@ import TauCeti.Analysis.PDE.WeakLaplacian
 import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.Sobolev.Wkp.Laplacian
 import TauCeti.Analysis.Sobolev.Wkp.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solvability of the `W^{2,p}` Dirichlet problem
+# Solvability of the $`W^{2,p}` Dirichlet problem
 
-Let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary, whose height functions are
-differentiable with locally Lipschitz derivative, let `1 < p < ∞`, and let
+Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary, whose
+height functions are differentiable with locally Lipschitz derivative, let $`1 < p < \infty`, and
+let
 
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
+$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u`
 
-with `A` continuous up to the boundary and elliptic there, `b` bounded and measurable, and `c`
-bounded, measurable and `c ≤ 0`. This file proves that the Dirichlet problem `L u = f` in `Ω`,
-`u = 0` on `∂Ω`, is uniquely solvable in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` for every `f ∈ Lᵖ(Ω)`
-(`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
+with $`A` continuous up to the boundary and elliptic there, $`b` bounded and measurable, and $`c`
+bounded, measurable and $`c \le 0`. This file proves that the Dirichlet problem $`L u = f` in
+$`\Omega`, $`u = 0` on $`\partial\Omega`, is uniquely solvable in
+$`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` for every $`f \in L^p(\Omega)`
+({forward}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`).
 This is Gilbarg–Trudinger's Theorem 9.15 for zero boundary values. The solution is a strong
-solution: `u` has weak second derivatives in `Lᵖ(Ω)` and the equation holds almost everywhere.
-In particular, on a bounded open set `Ω ⊆ ℝ^{n+1}` with `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`), the Laplacian is onto `Lᵖ(Ω)` from `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`
-(in the `TauCeti` namespace,
-`exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary`),
+solution: $`u` has weak second derivatives in $`L^p(\Omega)` and the equation holds almost
+everywhere. In particular, on a bounded open set $`\Omega \subseteq \mathbb{R}^{n+1}` with
+$`C^{1,1}` graph boundary ({name}`Set.HasC11GraphBoundary`), the Laplacian is onto $`L^p(\Omega)`
+from $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` (in the TauCeti namespace,
+{forward (full := TauCeti.exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary)}`exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary`),
 and injective there
-(`TauCeti.eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`).
+({forward}`TauCeti.eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`).
 
 ## The argument
 
-* **The Laplacian in `W^{2,2}`.** An isometric copy of `Ω` in a Euclidean space carries the weak
-  solution `u ∈ H¹₀` of `-Δu = -f` given by the Poincaré inequality and Lax–Milgram
-  (`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`). It lies in `H²` up
-  to the `C^{1,1}` boundary
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`), and
-  Green's identity turns the weak equation into `tr D²u = f` almost everywhere
-  (`TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`). The trace of the Hessian is
-  invariant under the isometry back to `Ω`.
-* **The Laplacian in `W^{2,p}`.** For `p ≥ 2` the solution gains integrability by Lemma 9.16
-  (in the `TauCeti` namespace,
-  `exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
-  For every `p`, Lemma 9.17 bounds `Δ` below on `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, so its range is
-  closed; it contains the simple functions, which lie in `L^{max p 2}(Ω)`, and these are dense.
-* **The method of continuity.** Along the segment `L_t = (1 - t) Δ + t L`, `t ∈ [0, 1]`, the
-  coefficients `(1 - t) I + t A`, `t b` and `t c` satisfy the same hypotheses, so Lemma 9.17
-  bounds each `L_t` below
-  (`ContinuousLinearMap.min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply`,
-  `TauCeti.ae_traceCLM_comp_add_inner_add_mul_eq_lineMap_apply`). The method of continuity on
-  `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`
-  (`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`)
-  carries the surjectivity of `Δ` to `L`, and the bound for `L` itself gives uniqueness.
-* **Graph boundaries in `ℝ^{n+1}`.** A linear isometry `g` of `ℝ^{n+1}` onto `ℝ × ℝⁿ`
-  (`TauCeti.prodEuclideanIsometry`) carries `Ω` to an open set whose boundary charts
-  (`Set.HasC11GraphBoundary.exists_chart_of_mem_frontier`) are those above, and transporting the
-  solution back along `g` keeps the trace of the Hessian
-  (`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage` at
-  `c = 0`). Uniqueness on the copy passes back to `Ω` in the same way
-  (`TauCeti.Wkp.eq_zero_of_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_zero_of_preimage`).
+* *The Laplacian in $`W^{2,2}`.* An isometric copy of $`\Omega` in a Euclidean space carries the
+  weak solution $`u \in H^1_0` of $`-\Delta u = -f` given by the Poincaré inequality and Lax–Milgram
+  ({name}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`). It lies in
+  $`H^2` up to the $`C^{1,1}` boundary
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`),
+  and Green's identity turns the weak equation into $`tr D^2u = f` almost everywhere
+  ({name}`TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`). The trace of the Hessian is
+  invariant under the isometry back to $`\Omega`.
+* *The Laplacian in $`W^{2,p}`.* For $`p \ge 2` the solution gains integrability by Lemma 9.16 (in
+  the TauCeti namespace,
+  {name (full := TauCeti.exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq)}`exists_firstOrder_mem_w1p0Submodule_and_value_ae_eq_of_traceCLM_comp_add_inner_add_mul_eq`).
+  For every $`p`, Lemma 9.17 bounds $`\Delta` below on $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, so
+  its range is closed; it contains the simple functions, which lie in $`L^{\max p 2}(\Omega)`, and
+  these are dense.
+* *The method of continuity.* Along the segment $`L_t = (1 - t) \Delta + t L`, $`t \in [0, 1]`, the
+  coefficients $`(1 - t) I + t A`, $`t b` and $`t c` satisfy the same hypotheses, so Lemma 9.17
+  bounds each $`L_t` below
+  ({name}`ContinuousLinearMap.min_one_mul_norm_sq_le_inner_one_sub_smul_id_add_smul_apply`,
+  {name}`TauCeti.ae_traceCLM_comp_add_inner_add_mul_eq_lineMap_apply`). The method of continuity on
+  $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+  ({name}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`)
+  carries the surjectivity of $`\Delta` to $`L`, and the bound for $`L` itself gives uniqueness.
+* *Graph boundaries in $`\mathbb{R}^{n+1}`.* A linear isometry $`g` of $`\mathbb{R}^{n+1}` onto
+  $`\mathbb{R} \times \mathbb{R}^n` ({name}`TauCeti.prodEuclideanIsometry`) carries $`\Omega` to an
+  open set whose boundary charts ({name}`Set.HasC11GraphBoundary.exists_chart_of_mem_frontier`) are
+  those above, and transporting the solution back along $`g` keeps the trace of the Hessian
+  ({name}`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage` at
+  $`c = 0`). Uniqueness on the copy passes back to $`\Omega` in the same way
+  ({name}`TauCeti.Wkp.eq_zero_of_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_zero_of_preimage`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity), Theorem 9.15 and Lemmas 9.16 and 9.17.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorem 4 (`H²` regularity up
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorem 4 ($`H^2` regularity up
   to the boundary).
 -/
 
@@ -93,9 +99,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Omega : Opens (WithLp 2 (ℝ × E))}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- On a bounded open set `Ω' ⊆ ℝⁿ⁺¹` with `C^{1,1}` boundary, the Dirichlet problem `Δu = f`,
-`u = 0` on `∂Ω'`, is solvable in `W^{2,2}(Ω') ∩ W^{1,2}_0(Ω')` for every `f ∈ L²(Ω')`: the weak
-solution in `H¹₀(Ω')` lies in `H²(Ω')`, and Green's identity makes it a strong solution. -/
+/-- On a bounded open set $`\Omega' \subseteq \mathbb{R}^{n+1}` with $`C^{1,1}` boundary, the
+Dirichlet problem $`\Delta u = f`, $`u = 0` on $`\partial\Omega'`, is solvable in
+$`W^{2,2}(\Omega') \cap W^{1,2}_0(\Omega')` for every $`f \in L^2(\Omega')`: the weak solution in
+$`H^1_0(\Omega')` lies in $`H^2(\Omega')`, and Green's identity makes it a strong solution. -/
 private theorem exists_lowerOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_euclidean
     {n : ℕ} {Ω' : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ' : Bornology.IsBounded (Ω' : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -144,9 +151,10 @@ private theorem exists_lowerOrder_mem_w1p0Submodule_and_trace_iteratedGradient_a
   rw [hL, hR]
   linarith
 
-/-- The Dirichlet problem `Δu = f`, `u = 0` on `∂Ω`, is solvable in `W^{2,2}(Ω) ∩ W^{1,2}_0(Ω)`
-for every `f ∈ L²(Ω)` on a bounded open set `Ω ⊆ ℝ × E` with `C^{1,1}` boundary, by transport from
-an isometric copy of `Ω` in Euclidean space. -/
+/-- The Dirichlet problem $`\Delta u = f`, $`u = 0` on $`\partial\Omega`, is solvable in
+$`W^{2,2}(\Omega) \cap W^{1,2}_0(\Omega)` for every $`f \in L^2(\Omega)` on a bounded open set
+$`\Omega \subseteq \mathbb{R} \times E` with $`C^{1,1}` boundary, by transport from an isometric
+copy of $`\Omega` in Euclidean space. -/
 private theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_two
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     (hbdry : ∀ x ∈ frontier (Omega : Set (WithLp 2 (ℝ × E))),
@@ -181,9 +189,9 @@ private theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_a
       (fun y hy => exists_affineIsometryEquiv_of_mem_frontier_preimage (g := g.symm) hbdry hy) f'
   exact ⟨w, by rwa [firstOrder_one], hw.mono fun y hy => by rwa [zero_mul, sub_zero]⟩
 
-/-- The Dirichlet problem for the Laplacian in `W^{2,p}`, `2 ≤ p < ∞`: for every `f ∈ Lᵖ(Ω)` the
-solution in `W^{2,2}(Ω) ∩ W^{1,2}_0(Ω)` of `Δu = f` lies in `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, by
-Lemma 9.16. -/
+/-- The Dirichlet problem for the Laplacian in $`W^{2,p}`, $`2 \le p < \infty`: for every
+$`f \in L^p(\Omega)` the solution in $`W^{2,2}(\Omega) \cap W^{1,2}_0(\Omega)` of $`\Delta u = f`
+lies in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, by Lemma 9.16. -/
 private theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq (hp : 2 ≤ p)
     (hp_top : p ≠ ⊤) (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     (hbdry : ∀ x ∈ frontier (Omega : Set (WithLp 2 (ℝ × E))),
@@ -217,10 +225,11 @@ private theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_a
   rw [hx, hux, hfx]
 
 /-- The a priori estimate along the segment from the Laplacian to
-`L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`: if `T₀` and `T₁` realize the two operators on `W^{2,p}(Ω)`,
-then for each `t ∈ [0, 1]` the operator `(1 - t) T₀ + t T₁`, which is the operator of the same
-form with coefficients `(1 - t) I + t A`, `t b` and `t c`, is bounded below on
-`W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` by Lemma 9.17. -/
+$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u`: if {lean}`T₀` and
+{lean}`T₁` realize the two operators on $`W^{2,p}(\Omega)`, then for each $`t \in [0, 1]` the
+operator $`(1 - t) T_0 + t T_1`, which is the operator of the same form with coefficients
+$`(1 - t) I + t A`, $`t b` and $`t c`, is bounded below on $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`
+by Lemma 9.17. -/
 private theorem exists_norm_le_mul_norm_lineMap_apply (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     (hbdry : ∀ x ∈ frontier (Omega : Set (WithLp 2 (ℝ × E))),
@@ -268,10 +277,10 @@ private theorem exists_norm_le_mul_norm_lineMap_apply (hp : 1 < p) (hp_top : p �
   exact ⟨C, fun u hu0 => hC u _ hu0
     (ae_traceCLM_comp_add_inner_add_mul_eq_lineMap_apply hT₀ hT₁ t u)⟩
 
-/-- The Laplacian is onto `Lᵖ(Ω)` from `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` once it is bounded below there.
-Its range is then closed, and it contains the simple functions: they lie in `L^q(Ω)` for
-`q = max p 2`, where the Laplacian is onto, and lowering the exponent of the solution from `q`
-to `p` keeps its boundary values and its Hessian. -/
+/-- The Laplacian is onto $`L^p(\Omega)` from $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` once it is
+bounded below there. Its range is then closed, and it contains the simple functions: they lie in
+$`L^q(\Omega)` for {forward_lean}`q = max p 2`, where the Laplacian is onto, and lowering the
+exponent of the solution from $`q` to {lean}`p` keeps its boundary values and its Hessian. -/
 private theorem surjective_comp_subtypeL_of_forall_norm_le (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
     (hbdry : ∀ x ∈ frontier (Omega : Set (WithLp 2 (ℝ × E))),
@@ -315,14 +324,16 @@ private theorem surjective_comp_subtypeL_of_forall_norm_le (hp_top : p ≠ ⊤)
     (μ := (volume : Measure (WithLp 2 (ℝ × E))).restrict Omega) hp_top).closure_eq
   exact fun g => closure_mono hsimple (hdense ▸ mem_univ g)
 
-/-- **The Dirichlet problem in `W^{2,p}`** (Gilbarg–Trudinger, Theorem 9.15). Let
-`Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary: near each boundary point, in rigid
-coordinates, `Ω` lies above the graph of a differentiable function with locally Lipschitz
-derivative. Let `1 < p < ∞`. Let `A` be continuous within `Ω` and elliptic at every point of
-`closure Ω`, let `b` be measurable and bounded, and let `c` be measurable, bounded and `c ≤ 0`
-almost everywhere. Then for every `f ∈ Lᵖ(Ω)` there is
-exactly one `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost
-everywhere on `Ω`. -/
+/-- *The Dirichlet problem in $`W^{2,p}`* (Gilbarg–Trudinger, Theorem 9.15). Let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded open set with $`C^{1,1}` boundary: near each
+boundary point, in rigid coordinates, $`\Omega` lies above the graph of a differentiable function
+with locally Lipschitz derivative. Let $`1 < p < \infty`. Let {lean}`A` be continuous within
+$`\Omega` and elliptic at every point of $`\operatorname{closure}(\Omega)`, let {lean}`b` be
+measurable and bounded, and let {lean}`c` be measurable, bounded and $`c \le 0` almost everywhere.
+Then for every $`f \in L^p(\Omega)` there is exactly one
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere on
+$`\Omega`. -/
 theorem existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hΩ : Bornology.IsBounded (Omega : Set (WithLp 2 (ℝ × E))))
@@ -375,13 +386,15 @@ theorem existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_ad
   obtain ⟨⟨u, hu0⟩, hu⟩ := hsurj₀ g
   exact ⟨u, mem_firstOrderW1p0Submodule.1 hu0, hu⟩
 
-/-- On a bounded open set `Ω ⊆ ℝ^{n+1}` with `C^{1,1}` graph boundary, the Dirichlet problem for
-the Laplacian is uniquely solvable on the isometric copy `Ω' = g(Ω) ⊆ ℝ × ℝⁿ`, where `g` is the
-inverse of `TauCeti.prodEuclideanIsometry`, in the form `tr D²u' - 0 u' = f'` in which the
-transport along `g`
-(`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage`) takes it.
-This is `TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq`
-for `A = I`, `b = 0`, `c = 0`. -/
+/-- On a bounded open set $`\Omega \subseteq \mathbb{R}^{n+1}` with $`C^{1,1}` graph boundary, the
+Dirichlet problem for the Laplacian is uniquely solvable on the isometric copy
+$`\Omega' = g(\Omega) \subseteq \mathbb{R} \times \mathbb{R}^n`, where $`g` is the inverse of
+{name}`TauCeti.prodEuclideanIsometry`, in the form $`tr D^2u' - 0 u' = f'` in which the transport
+along $`g`
+({name}`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage`) takes
+it. This is
+{name}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq` for
+$`A = I`, $`b = 0`, $`c = 0`. -/
 private theorem exists_preimage_and_existsUnique_trace_sub_mul_ae_eq (hp : 1 < p)
     (hp_top : p ≠ ⊤) {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -416,12 +429,14 @@ private theorem exists_preimage_and_existsUnique_trace_sub_mul_ae_eq (hp : 1 < p
       (ae_of_all _ fun _ => by simp) (ae_of_all _ fun _ => le_rfl) f')
   simp
 
-/-- **The Dirichlet problem for the Laplacian in `W^{2,p}`.** On a bounded open set `Ω ⊆ ℝ^{n+1}`
-with `C^{1,1}` graph boundary, for `1 < p < ∞` every `f ∈ Lᵖ(Ω)` is `tr D²u = Δu` for some
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`. This is
-`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq` for
-`A = I`, `b = 0`, `c = 0`, read on an isometric copy of `Ω` in `ℝ × ℝⁿ`. Such a `u` is unique
-(`TauCeti.eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`). -/
+/-- *The Dirichlet problem for the Laplacian in $`W^{2,p}`.* On a bounded open set
+$`\Omega \subseteq \mathbb{R}^{n+1}` with $`C^{1,1}` graph boundary, for $`1 < p < \infty` every
+$`f \in L^p(\Omega)` is $`\operatorname{tr} D^2 u = \Delta u` for some
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`. This is
+{name}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq` for
+$`A = I`, $`b = 0`, $`c = 0`, read on an isometric copy of $`\Omega` in
+$`\mathbb{R} \times \mathbb{R}^n`. Such a $`u` is unique
+({forward}`TauCeti.eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary`). -/
 theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_hasC11GraphBoundary
     {n : ℕ} (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
@@ -437,12 +452,13 @@ theorem exists_firstOrder_mem_w1p0Submodule_and_trace_iteratedGradient_ae_eq_of_
     (LinearIsometryEquiv.measurePreserving _) hΩΩ' 0 (fun f' => (hsolve f').exists) f).imp
       fun u hu => ⟨hu.1, hu.2.mono fun x hx => by rwa [zero_mul, sub_zero] at hx⟩
 
-/-- **Uniqueness for the Dirichlet problem for the Laplacian in `W^{2,p}`.** On a bounded open set
-`Ω ⊆ ℝ^{n+1}` with `C^{1,1}` graph boundary, for `1 < p < ∞` the only
-`u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with `tr D²u = Δu = 0` almost everywhere is `0`. This is the
-uniqueness half of
-`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq` for
-`A = I`, `b = 0`, `c = 0`, read on an isometric copy of `Ω` in `ℝ × ℝⁿ`. -/
+/-- *Uniqueness for the Dirichlet problem for the Laplacian in $`W^{2,p}`.* On a bounded open set
+$`\Omega \subseteq \mathbb{R}^{n+1}` with $`C^{1,1}` graph boundary, for $`1 < p < \infty` the only
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with $`\operatorname{tr} D^2 u = \Delta u = 0`
+almost everywhere is $`0`. This is the uniqueness half of
+{name}`TauCeti.existsUnique_firstOrder_mem_w1p0Submodule_and_traceCLM_comp_add_inner_add_mul_eq` for
+$`A = I`, $`b = 0`, $`c = 0`, read on an isometric copy of $`\Omega` in
+$`\mathbb{R} \times \mathbb{R}^n`. -/
 theorem eq_zero_of_trace_iteratedGradient_eq_zero_of_hasC11GraphBoundary
     {n : ℕ} (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))

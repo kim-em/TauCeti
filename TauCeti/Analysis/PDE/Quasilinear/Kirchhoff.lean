@@ -14,45 +14,51 @@ import TauCeti.Analysis.PDE.Regularity.Interval
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasilinear equations on an interval with a coefficient depending on the solution alone
 
-On a bounded interval `(x₀, x₁)` consider the quasilinear Dirichlet problem
+On a bounded interval $`(x_0, x_1)` consider the quasilinear Dirichlet problem
 
-`-(A(u) u')' = f + F'` in `(x₀, x₁)`, `u(x₀) = g₀`, `u(x₁) = g₁`,
+$`-(A(u)\, u')' = f + F'` in $`(x_0, x_1)`, $`u(x_0) = g_0`, $`u(x_1) = g_1`,
 
-whose coefficient `A` is a continuous function of the value of `u` alone, with data `f ∈ L¹` and
-`F ∈ Lᵖ`, `1 ≤ p ≤ ∞`. As for general coefficients `A(x, u)`
-(`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`), a solution is
-`u ∈ W^{1,p}(x₀, x₁)` whose continuous representative `ū` takes the boundary values and satisfies
+whose coefficient $`A` is a continuous function of the value of $`u` alone, with data $`f \in L^1`
+and $`F \in L^p`, $`1 \le p \le \infty`. As for general coefficients $`A(x, u)`
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Interval")}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`),
+a solution is $`u \in W^{1,p}(x_0, x_1)` whose continuous representative {forward_lean}`ū` takes the
+boundary values and satisfies
 
-`∫ A(ū t) u' φ' = ∫ f φ - ∫ F φ'` for every test function `φ ∈ C_c^∞(x₀, x₁)`.
+$`\int A(\bar{u}(t))\, u'\, \varphi' = \int f \varphi - \int F \varphi'` for every test function
+$`\varphi \in C_c^{\infty}(x_0, x_1)`.
 
-For such coefficients **Kirchhoff's transformation** `Ψ(y) = ∫_0^y A` linearizes the problem:
-`(Ψ ∘ ū)' = A(ū) ū'` is the flux, so `w = Ψ ∘ ū` solves the linear equation `-w'' = f + F'`. In
-one dimension that equation integrates to `w(t) = w(x₀) + k (t - x₀) - ∫_{x₀}^t G` with
-`G(r) = ∫_{x₀}^r f + F(r)` and a constant `k`
-(`TauCeti.PDE.exists_forall_intervalIntegral_intervalRepresentativeL_eq`). This has two
-consequences.
+For such coefficients *Kirchhoff's transformation* $`\Psi(y) = \int_0^y A` linearizes the problem:
+$`(\Psi \circ \bar{u})' = A(\bar{u})\, \bar{u}'` is the flux, so {forward_lean}`w = Ψ ∘ ū` solves
+the linear equation $`-w'' = f + F'`. In one dimension that equation integrates to
+$`w(t) = w(x_0) + k (t - x_0) - \int_{x_0}^t G` with $`G(r) = \int_{x_0}^r f + F(r)` and a constant
+$`k` ({forward}`TauCeti.PDE.exists_forall_intervalIntegral_intervalRepresentativeL_eq`). This has
+two consequences.
 
-* **Uniqueness.** If `A > 0`, then `Ψ` is strictly increasing. The boundary values of `ū` fix
-  those of `w`, hence `k`, hence `w` and `ū`: the problem has at most one solution
-  (`TauCeti.PDE.eq_of_intervalTraceL_eq_of_forall_setIntegral_eq`).
-* **Existence without an upper bound on `A`.** If `A ≥ λ > 0`, then `Ψ` is a bijection of `ℝ`
-  whose inverse is `λ⁻¹`-Lipschitz. For the solution `w` of the linear problem with boundary values
-  `Ψ(g₀)` and `Ψ(g₁)`, the function `Ψ⁻¹ ∘ w` is absolutely continuous with derivative
-  `(k - G) / A(Ψ⁻¹ ∘ w)`, so it represents a solution. Hence the problem has exactly one solution
-  (`TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq`). Coefficients such as
-  `A(y) = 1 + y²`, which are not bounded above, are allowed; Schauder's fixed-point argument for
-  coefficients `A(x, u)` needs a bound `A ≤ M`.
+* *Uniqueness.* If $`A > 0`, then $`\Psi` is strictly increasing. The boundary values of
+  {forward_lean}`ū` fix those of $`w`, hence $`k`, hence $`w` and {forward_lean}`ū`: the problem has
+  at most one solution ({forward}`TauCeti.PDE.eq_of_intervalTraceL_eq_of_forall_setIntegral_eq`).
+* *Existence without an upper bound on $`A`.* If $`A \ge \lambda > 0`, then $`\Psi` is a bijection
+  of $`\mathbb{R}` whose inverse is $`\lambda^{-1}`-Lipschitz. For the solution $`w` of the linear
+  problem with boundary values $`\Psi(g_0)` and $`\Psi(g_1)`, the function $`\Psi^{-1} \circ w` is
+  absolutely continuous with derivative $`(k - G) / A(\Psi^{-1} \circ w)`, so it represents a
+  solution. Hence the problem has exactly one solution
+  ({forward}`TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq`). Coefficients
+  such as $`A(y) = 1 + y^2`, which are not bounded above, are allowed; Schauder's fixed-point
+  argument for coefficients $`A(x, u)` needs a bound $`A \le M`.
 
-Uniqueness rests on the transformation, which has no analogue for coefficients `A(x, u)` that
+Uniqueness rests on the transformation, which has no analogue for coefficients $`A(x, u)` that
 depend on both variables; for those no uniqueness is claimed.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4 (one-dimensional boundary value problems).
 -/
 
@@ -67,12 +73,14 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ : ℝ} {p : ENNReal} [Fact (1 ≤ p)] {A f F : ℝ → ℝ}
 
-/-- **Kirchhoff's transformation of a solution.** Let `A` be continuous and let `f` and `F` be
-integrable on `(x₀, x₁)`. If `u ∈ W^{1,p}(x₀, x₁)` solves `-(A(u) u')' = f + F'` against test
-functions, then `Ψ(y) = ∫_0^y A` turns its continuous representative `ū` into a solution of the
-linear equation `-w'' = f + F'`: there is a constant `k` with
+/-- *Kirchhoff's transformation of a solution.* Let {lean}`A` be continuous and let {lean}`f` and
+{lean}`F` be integrable on $`(x_0, x_1)`. If $`u \in W^{1,p}(x_0, x_1)` solves
+$`-(A(u)\, u')' = f + F'` against test functions, then $`\Psi(y) = \int_0^y A` turns its continuous
+representative {forward_lean}`ū` into a solution of the linear equation $`-w'' = f + F'`: there is a
+constant $`k` with
 
-`Ψ(ū t) = Ψ(ū x₀) + k (t - x₀) - ∫_{x₀}^t (∫_{x₀}^r f + F r) dr` for every `t ∈ [x₀, x₁]`. -/
+$`\Psi(\bar{u}(t)) = \Psi(\bar{u}(x_0)) + k (t - x_0) - \int_{x_0}^t \left(\int_{x_0}^r f + F(r)\right) dr`
+for every $`t \in [x_0, x_1]`. -/
 theorem exists_forall_intervalIntegral_intervalRepresentativeL_eq (hx : x₀ < x₁)
     (hA : Continuous A) (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : IntegrableOn F (Ioo x₀ x₁))
     {u : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ p}
@@ -124,9 +132,10 @@ theorem exists_forall_intervalIntegral_intervalRepresentativeL_eq (hx : x₀ < x
   simp only [Function.comp_apply, hvt, hv₀] at h
   linarith
 
-/-- **Uniqueness for the quasilinear Dirichlet problem with a coefficient `A(u)`.** Let `A` be
-continuous and positive, and let `f` and `F` be integrable on `(x₀, x₁)`. Two solutions
-`u₁, u₂ ∈ W^{1,p}(x₀, x₁)` of `-(A(u) u')' = f + F'` with the same boundary values are equal. -/
+/-- *Uniqueness for the quasilinear Dirichlet problem with a coefficient $`A(u)`.* Let {lean}`A` be
+continuous and positive, and let {lean}`f` and {lean}`F` be integrable on $`(x_0, x_1)`. Two
+solutions $`u_1, u_2 \in W^{1,p}(x_0, x_1)` of $`-(A(u)\, u')' = f + F'` with the same boundary
+values are equal. -/
 theorem eq_of_intervalTraceL_eq_of_forall_setIntegral_eq (hx : x₀ < x₁) (hA : Continuous A)
     (hA₀ : ∀ y, 0 < A y) (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : IntegrableOn F (Ioo x₀ x₁))
     {u₁ u₂ : W1p volume ⟨Ioo x₀ x₁, isOpen_Ioo⟩ p}
@@ -157,11 +166,11 @@ theorem eq_of_intervalTraceL_eq_of_forall_setIntegral_eq (hx : x₀ < x₁) (hA 
   apply hΨ.injective
   simp only [h₁ t, h₂ t, htr.1, hk]
 
-/-- **The candidate solution.** For a continuous coefficient `A ≥ λ > 0`, let `w` solve the linear
-problem `-w'' = f + F'` with boundary values `Ψ(g₀)` and `Ψ(g₁)`, where `Ψ(y) = ∫_0^y A`. Then
-`v = Ψ⁻¹ ∘ w` is absolutely continuous on `[x₀, x₁]`, takes the boundary values `g₀` and `g₁`, and
-for a constant `k` has derivative `(k - G) / A(v)` almost everywhere, where
-`G(r) = ∫_{x₀}^r f + F(r)`. -/
+/-- *The candidate solution.* For a continuous coefficient $`A \ge \lambda > 0`, let $`w` solve the
+linear problem $`-w'' = f + F'` with boundary values $`\Psi(g_0)` and $`\Psi(g_1)`, where
+$`\Psi(y) = \int_0^y A`. Then $`v = \Psi^{-1} \circ w` is absolutely continuous on $`[x_0, x_1]`,
+takes the boundary values {lean}`g₀` and {lean}`g₁`, and for a constant $`k` has derivative
+$`(k - G) / A(v)` almost everywhere, where $`G(r) = \int_{x_0}^r f + F(r)`. -/
 private theorem exists_absolutelyContinuousOnInterval_and_ae_hasDerivAt (hx : x₀ < x₁)
     {lam : ℝ} (hlam : 0 < lam) (hA : Continuous A) (hAlam : ∀ y, lam ≤ A y)
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : IntegrableOn F (Ioo x₀ x₁)) (g₀ g₁ : ℝ) :
@@ -195,9 +204,11 @@ private theorem exists_absolutelyContinuousOnInterval_and_ae_hasDerivAt (hx : x�
   filter_upwards [hwd] with r hr hrI
   exact (hgd (w r)).comp r (hr (Icc_subset_uIcc (Ioo_subset_Icc_self hrI)))
 
-/-- **Existence for the quasilinear Dirichlet problem with a coefficient `A(u) ≥ λ`.** The
-solution is represented by the function `Ψ⁻¹ ∘ w` of
-`exists_absolutelyContinuousOnInterval_and_ae_hasDerivAt`, whose flux `A(v) v'` is `k - G`. -/
+/-- *Existence for the quasilinear Dirichlet problem with a coefficient $`A(u) \ge \lambda`.* The
+solution is represented by the function $`\Psi^{-1} \circ w` of
+{name}`exists_absolutelyContinuousOnInterval_and_ae_hasDerivAt`, whose flux $`A(v)\, v'` is
+$`k - G`.
+-/
 private theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq_of_le (hx : x₀ < x₁)
     {lam : ℝ} (hlam : 0 < lam) (hA : Continuous A) (hAlam : ∀ y, lam ≤ A y)
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : MemLp F p (volume.restrict (Ioo x₀ x₁)))
@@ -239,15 +250,17 @@ private theorem exists_intervalTraceL_eq_and_forall_setIntegral_eq_of_le (hx : x
     ← mul_assoc, mul_inv_cancel₀ (hlam.trans_le (hAlam _)).ne', one_mul]
   ring
 
-/-- **Existence and uniqueness for the quasilinear Dirichlet problem with a coefficient `A(u)`.**
-Let `x₀ < x₁`, let `A` be continuous with `λ ≤ A` for some `λ > 0`, let `f ∈ L¹(x₀, x₁)` and
-`F ∈ Lᵖ(x₀, x₁)` with `1 ≤ p ≤ ∞`, and let `g₀, g₁ ∈ ℝ`. Then there is exactly one
-`u ∈ W^{1,p}(x₀, x₁)` whose continuous representative `ū` takes the boundary values `ū x₀ = g₀`,
-`ū x₁ = g₁`, and which solves `-(A(u) u')' = f + F'` weakly:
+/-- *Existence and uniqueness for the quasilinear Dirichlet problem with a coefficient $`A(u)`.* Let
+$`x_0 < x_1`, let {lean}`A` be continuous with $`\lambda \le A` for some $`\lambda > 0`, let
+$`f \in L^1(x_0, x_1)` and $`F \in L^p(x_0, x_1)` with $`1 \le p \le \infty`, and let
+$`g_0, g_1 \in \mathbb{R}`. Then there is exactly one $`u \in W^{1,p}(x_0, x_1)` whose continuous
+representative {forward_lean}`ū` takes the boundary values $`\bar{u}(x_0) = g_0`,
+$`\bar{u}(x_1) = g_1`, and which solves $`-(A(u)\, u')' = f + F'` weakly:
 
-`∫ A(ū t) u' φ' = ∫ f φ - ∫ F φ'` for every `φ ∈ C_c^∞(x₀, x₁)`.
+$`\int A(\bar{u}(t))\, u'\, \varphi' = \int f \varphi - \int F \varphi'` for every
+$`\varphi \in C_c^{\infty}(x_0, x_1)`.
 
-No upper bound on `A` is assumed. -/
+No upper bound on {lean}`A` is assumed. -/
 theorem existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq (hx : x₀ < x₁) {lam : ℝ}
     (hlam : 0 < lam) (hA : Continuous A) (hAlam : ∀ y, lam ≤ A y)
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hF : MemLp F p (volume.restrict (Ioo x₀ x₁)))

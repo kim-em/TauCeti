@@ -20,52 +20,61 @@ import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local maximum principle for non-divergence-form operators
 
-Let the coefficient matrix `a` satisfy `λ ‖ξ‖² ≤ ξᵀ a ξ` and `|ηᵀ a ξ| ≤ Λ ‖η‖ ‖ξ‖` on the ball
-`B = B(c, R) ⊆ ℝⁿ`, `n ≥ 1`, with `Λ ≤ κ λ`, and let `u` be continuous on `closedBall c R` and
-`C²` in `B` with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` there. The **local maximum principle** bounds the supremum
-of `u` on the concentric half ball by an integral norm of `u⁺` and the `Lⁿ` norm of `f⁻`: for every
-`p > 0` there is a constant `C`, depending only on `n`, `κ` and `p`, with
+Let the coefficient matrix $`a` satisfy $`\lambda \|\xi\|^2 \le \xi^T a \xi` and
+$`|\eta^T a \xi| \le \Lambda \|\eta\| \|\xi\|` on the ball $`B = B(c, R) \subseteq \mathbb{R}^n`,
+$`n \ge 1`, with $`\Lambda \le \kappa \lambda`, and let $`u` be continuous on
+$`\operatorname{closedBall}(c, R)` and $`C^2` in $`B` with
+$`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f` there. The *local maximum principle* bounds the
+supremum of $`u` on the concentric half ball by an integral norm of $`u^+` and the $`L^n` norm of
+$`f^-`: for every $`p > 0` there is a constant $`C`, depending only on $`n`, $`\kappa` and $`p`,
+with
 
-`u x ≤ C (R^(-n/p) ‖u⁺‖_{Lᵖ(B)} + R ‖f⁻‖_{Lⁿ(B)} / λ)` for `x ∈ B(c, R / 2)`
+$`u(x) \le C (R^{-n/p} \|u^+\|_{L^p(B)} + R \|f^-\|_{L^n(B)} / \lambda)` for $`x \in B(c, R / 2)`
 
-(`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`). No regularity of `a` beyond the
-pointwise bounds is used, and `a` need not be symmetric. The estimate is invariant under the
-scaling `u ↦ u(c + R ·)` and under `a ↦ a / λ`, and it is quantitative in `u`, as it must be: no
-bound by the data alone holds for the homogeneous equation. Together with the weak Harnack
-inequality it gives the Harnack inequality and the interior Hölder estimate of Krylov and Safonov.
+({forward}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`). No regularity of $`a` beyond
+the pointwise bounds is used, and $`a` need not be symmetric. The estimate is invariant under the
+scaling $`u \mapsto u(c + R \cdot)` and under $`a \mapsto a / \lambda`, and it is quantitative in
+$`u`, as it must be: no bound by the data alone holds for the homogeneous equation. Together with
+the weak Harnack inequality it gives the Harnack inequality and the interior Hölder estimate of
+Krylov and Safonov.
 
 ## The argument
 
-This is the proof of Gilbarg–Trudinger, Theorem 9.20. Let `s = 1 - ‖· - c‖² / R²` and apply the
-Aleksandrov–Bakelman–Pucci estimate on `B` to `v = η u`, where `η = s^(m + 2)` vanishes on the
-sphere. At the points of the upper contact set of `v` where its gradient is smaller than
-`M / diam B`, `M = max v`, the supporting affine functions are nonnegative on `B`
-(`TauCeti.PDE.norm_mul_le_sub_of_forall_le_add_inner`), which bounds the gradient of `v` by
-`v / (R - ‖· - c‖)`; that part of the contact set suffices for the Aleksandrov measure estimate
-(`TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`). Expanding
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼ(η u)` (`TauCeti.PDE.sum_mul_fderiv_fderiv_mul`) then gives, there,
+This is the proof of Gilbarg–Trudinger, Theorem 9.20. Let $`s = 1 - \|\cdot - c\|^2 / R^2` and apply
+the Aleksandrov–Bakelman–Pucci estimate on $`B` to $`v = \eta u`, where $`\eta = s^{m + 2}` vanishes
+on the sphere. At the points of the upper contact set of $`v` where its gradient is smaller than
+$`M / \operatorname{diam} B`, $`M = \max v`, the supporting affine functions are nonnegative on $`B`
+({name}`TauCeti.PDE.norm_mul_le_sub_of_forall_le_add_inner`), which bounds the gradient of $`v` by
+$`v / (R - \|\cdot - c\|)`; that part of the contact set suffices for the Aleksandrov measure
+estimate ({name}`TauCeti.PDE.addHaar_ball_le_lintegral_inter_preimage_abs_det_hessianOperator`).
+Expanding $`\sum_{ij} a^{ij} \partial_i \partial_j (\eta u)`
+({name}`TauCeti.PDE.sum_mul_fderiv_fderiv_mul`) then gives, there,
 
-`-∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv ≤ f⁻ + K Λ R⁻² s^m u ≤ f⁻ + K Λ R⁻² M^(m / (m + 2)) (u⁺)^(2 / (m + 2))`,
+$`-\sum_{ij} a^{ij} \partial_i \partial_j v \le f^- + K \Lambda R^{-2} s^m u \le f^- + K \Lambda R^{-2} M^{m / (m + 2)} (u^+)^{2 / (m + 2)}`,
 
 and the Aleksandrov–Bakelman–Pucci estimate yields
-`M ≤ C (R ‖f⁻‖ₙ / λ + κ R⁻¹ M^(m / (m + 2)) ‖u⁺‖_q^(2 / (m + 2)))` with `q = 2 n / (m + 2)`. Young's
-inequality absorbs the power of `M`, and `η ≥ (3 / 4)^(m + 2)` on `B(c, R / 2)` returns from `v` to
-`u`. For a general exponent `p`, choose `m` with `q < p` and apply Hölder's inequality.
+$`M \le C (R \|f^-\|_n / \lambda + \kappa R^{-1} M^{m / (m + 2)} \|u^+\|_q^{2 / (m + 2)})` with
+$`q = 2 n / (m + 2)`. Young's inequality absorbs the power of $`M`, and $`\eta \ge (3 / 4)^{m + 2}`
+on $`B(c, R / 2)` returns from $`v` to $`u`. For a general exponent $`p`, choose $`m` with $`q < p`
+and apply Hölder's inequality.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`: **the local maximum principle**.
+* {forward}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`: *the local maximum principle*.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7, Theorem 9.20.
 * N. V. Krylov and M. V. Safonov, *A certain property of solutions of parabolic equations with
-  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. **44** (1980), 161–175.
+  measurable coefficients*, Izv. Akad. Nauk SSSR Ser. Mat. *44* (1980), 161–175.
 -/
 
 public section
@@ -83,10 +92,11 @@ section Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {c : E} {R : ℝ}
 
-/-- **The cross term on the contact set.** Let `η` be the cutoff `(1 - ‖· - c‖² / R²)^(m + 2)` and
-`s = 1 - ‖y - c‖² / R²` at `y ∈ B(c, R)`. If `u y ≥ 0` and the gradient of `v = η u` is controlled
-by the distance to the sphere, `‖Dv(y)‖ (R - ‖y - c‖) ≤ v y`, then
-`‖Dη(y)‖ ‖Du(y)‖ ≤ 4 (m + 2) (m + 3) R⁻² s^m u(y)`. -/
+/-- *The cross term on the contact set.* Let $`\eta` be the cutoff
+$`(1 - \|\cdot - c\|^2 / R^2)^{m + 2}` and $`s = 1 - \|y - c\|^2 / R^2` at $`y \in B(c, R)`. If
+{lean}`u y ≥ 0` and the gradient of $`v = \eta u` is controlled by the distance to the sphere,
+$`\|Dv(y)\| (R - \|y - c\|) \le v(y)`, then
+$`\|D\eta(y)\| \|Du(y)\| \le 4 (m + 2) (m + 3) R^{-2} s^m u(y)`. -/
 private theorem norm_fderiv_cutoff_mul_norm_fderiv_le {u : E → ℝ} {y : E} (m : ℕ)
     (hy : y ∈ ball c R) (hu : DifferentiableAt ℝ u y) (hu0 : 0 ≤ u y)
     (hgrad : ‖fderiv ℝ ((fun z ↦ (1 - ‖z - c‖ ^ 2 / R ^ 2) ^ (m + 2)) * u) y‖ *
@@ -152,9 +162,10 @@ end Cutoff
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The operator applied to the cutoff.** If the matrix `A` has nonnegative quadratic form, then
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ (1 - ‖· - c‖² / R²)^(m + 2) ≥ -(m + 2) s^(m + 1) (2 / R²) tr A` wherever
-`s = 1 - ‖x - c‖² / R² ≥ 0`. -/
+/-- *The operator applied to the cutoff.* If the matrix {lean}`A` has nonnegative quadratic form,
+then
+$`\sum_{ij} A_{ij} \partial_i \partial_j (1 - \|\cdot - c\|^2 / R^2)^{m + 2} \ge -(m + 2) s^{m + 1} (2 / R^2) \operatorname{tr} A`
+wherever $`s = 1 - \|x - c\|^2 / R^2 \ge 0`. -/
 private theorem neg_le_sum_mul_fderiv_fderiv_cutoff {A : Matrix ι ι ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ ι, 0 ≤ A.toQuadraticForm' ξ) (c x : EuclideanSpace ℝ ι) (R : ℝ)
     (m : ℕ) (hs : 0 ≤ 1 - ‖x - c‖ ^ 2 / R ^ 2) :
@@ -185,11 +196,13 @@ private theorem neg_le_sum_mul_fderiv_fderiv_cutoff {A : Matrix ι ι ℝ}
   rw [neg_le_sub_iff_le_add, le_add_iff_nonneg_left]
   exact mul_nonneg (by positivity) (hA (x - c))
 
-/-- **The equation for the localized function on the contact set.** Let `η` be the cutoff
-`(1 - ‖· - c‖² / R²)^(m + 2)`, `s = 1 - ‖y - c‖² / R²` its base at `y ∈ B(c, R)`, and let
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` at `y` with `u y ≥ 0`. If the gradient of `v = η u` at `y` is controlled by the
-distance to the sphere, `‖Dv(y)‖ (R - ‖y - c‖) ≤ v y`, then
-`-∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv(y) ≤ f⁻(y) + 2 (m + 2) (4 m + 12 + n) Λ R⁻² s^m u(y)`. -/
+/-- *The equation for the localized function on the contact set.* Let $`\eta` be the cutoff
+$`(1 - \|\cdot - c\|^2 / R^2)^{m + 2}`, $`s = 1 - \|y - c\|^2 / R^2` its base at $`y \in B(c, R)`,
+and let $`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f` at {lean}`y` with {lean}`u y ≥ 0`. If the
+gradient of $`v = \eta u` at {lean}`y` is controlled by the distance to the sphere,
+$`\|Dv(y)\| (R - \|y - c\|) \le v(y)`, then
+$`-\sum_{ij} a^{ij} \partial_i \partial_j v(y) \le f^-(y) + 2 (m + 2) (4 m + 12 + n) \Lambda R^{-2} s^m u(y)`.
+-/
 private theorem neg_sum_mul_fderiv_fderiv_cutoff_mul_le {lam Lam R : ℝ}
     {c y : EuclideanSpace ℝ ι} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {u f : EuclideanSpace ℝ ι → ℝ} (m : ℕ) (ha : UniformlyEllipticOn (ball c R) a lam Lam)
@@ -260,12 +273,12 @@ private theorem neg_sum_mul_fderiv_fderiv_cutoff_mul_le {lam Lam R : ℝ}
         2 * (Lam * (4 * (m + 2) * (m + 3) / R ^ 2 * s ^ m * u y)) := by ring
   linarith [neg_abs_le A₁, neg_abs_le A₂]
 
-/-- **The determinant bound on the contact set.** Let `u` be `C²` in `B = B(c, R)` with
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` there, and let `v = (1 - ‖· - c‖² / R²)^(m + 2) u` be at most
-`M = v x₀` on `B`. At a point `y` of the upper contact set of `v` on `B` where
-`‖∇v(y)‖ diam B ≤ M`, with `θ = m / (m + 2)`, `q = 2 / (m + 2)` and
-`K = 2 (m + 2) (4 m + 12 + n)`,
-`|det D²v(y)| ≤ ((f⁻(y) + K Λ R⁻² M^θ u⁺(y)^q) / n)ⁿ / λⁿ`. -/
+/-- *The determinant bound on the contact set.* Let {lean}`u` be $`C^2` in $`B = B(c, R)` with
+$`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f` there, and let
+$`v = (1 - \|\cdot - c\|^2 / R^2)^{m + 2} u` be at most $`M = v x_0` on $`B`. At a point {lean}`y`
+of the upper contact set of $`v` on $`B` where $`\|\nabla v(y)\| \operatorname{diam} B \le M`, with
+$`\theta = m / (m + 2)`, $`q = 2 / (m + 2)` and $`K = 2 (m + 2) (4 m + 12 + n)`,
+$`|\det D^2 v(y)| \le ((f^-(y) + K \Lambda R^{-2} M^\theta u^+(y)^q) / n)^n / \lambda^n`. -/
 private theorem abs_det_hessianOperator_cutoff_mul_le {lam Lam R M : ℝ}
     {c x₀ y : EuclideanSpace ℝ ι} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {u f : EuclideanSpace ℝ ι → ℝ} (m : ℕ) (ha : UniformlyEllipticOn (ball c R) a lam Lam)
@@ -341,12 +354,13 @@ private theorem abs_det_hessianOperator_cutoff_mul_le {lam Lam R M : ℝ}
 
 variable [Nonempty ι]
 
-/-- **The Aleksandrov–Bakelman–Pucci step for the localized function.** Let `u` be continuous on
-`closedBall c R`, `C²` in `B = B(c, R)`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` there, and let
-`v = (1 - ‖· - c‖² / R²)^(m + 2) u` be at most `M = v x₀ > 0` on `B`. With `θ = m / (m + 2)` and
-`q = 2 n / (m + 2)`,
-`M ≤ 2 R / (n ωₙ^(1/n) λ) (‖f⁻‖_{Lⁿ(B)} + K Λ R⁻² M^θ ‖u⁺‖_{L^q(B)}^(1 - θ))`,
-`K = 2 (m + 2) (4 m + 12 + n)`. -/
+/-- *The Aleksandrov–Bakelman–Pucci step for the localized function.* Let {lean}`u` be continuous on
+{lean}`closedBall c R`, $`C^2` in $`B = B(c, R)`, with
+$`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f` there, and let
+$`v = (1 - \|\cdot - c\|^2 / R^2)^{m + 2} u` be at most $`M = v x_0 > 0` on $`B`. With
+$`\theta = m / (m + 2)` and $`q = 2 n / (m + 2)`,
+$`M \le 2 R / (n \omega_n^{1/n} \lambda) (\|f^-\|_{L^n(B)} + K \Lambda R^{-2} M^\theta \|u^+\|_{L^q(B)}^{1 - \theta})`,
+$`K = 2 (m + 2) (4 m + 12 + n)`. -/
 private theorem le_mul_add_of_cutoff_mul_le {lam Lam R M : ℝ} {c x₀ : EuclideanSpace ℝ ι}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {u f : EuclideanSpace ℝ ι → ℝ} (m : ℕ)
     (ha : UniformlyEllipticOn (ball c R) a lam Lam) (hcont : ContinuousOn u (closedBall c R))
@@ -459,10 +473,10 @@ private theorem le_mul_add_of_cutoff_mul_le {lam Lam R M : ℝ} {c x₀ : Euclid
         rw [div_eq_mul_inv _ lam, mul_assoc]
         gcongr
 
-/-- **The local maximum principle at the exponents `q = 2 n / (m + 2)`.** With
-`C₀ = 2 / (n ωₙ^(1/n))` and `K = 2 (m + 2) (4 m + 12 + n)`, for `x ∈ B(c, R / 2)`,
-`u x ≤ (4 / 3)^(m + 2) ((m + 2) / 2 C₀ R ‖f⁻‖_{Lⁿ(B)} / λ +
-(C₀ K κ)^((m + 2) / 2) R^(-(m + 2) / 2) ‖u⁺‖_{L^q(B)})`. -/
+/-- *The local maximum principle at the exponents $`q = 2 n / (m + 2)`.* With
+$`C_0 = 2 / (n \omega_n^{1/n})` and $`K = 2 (m + 2) (4 m + 12 + n)`, for $`x \in B(c, R / 2)`,
+$`u(x) \le (4 / 3)^{m + 2} ((m + 2) / 2 \, C_0 R \|f^-\|_{L^n(B)} / \lambda + (C_0 K \kappa)^{(m + 2) / 2} R^{-(m + 2) / 2} \|u^+\|_{L^q(B)})`.
+-/
 private theorem le_mul_add_mul_of_two_mul_card_div {κ lam Lam R : ℝ}
     {c x : EuclideanSpace ℝ ι} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {u f : EuclideanSpace ℝ ι → ℝ} (m : ℕ) (ha : UniformlyEllipticOn (ball c R) a lam Lam)
@@ -557,14 +571,16 @@ private theorem le_mul_add_mul_of_two_mul_card_div {κ lam Lam R : ℝ}
   rw [Real.rpow_neg hR.le]
   ring
 
-/-- **The local maximum principle** (Gilbarg–Trudinger, Theorem 9.20, for classical
-subsolutions without lower-order terms). Let `p > 0` and `κ` be given. There is a constant `C`,
-depending only on the dimension `n`, on `κ` and on `p`, with the following property. Let the
-coefficient matrix `a` be uniformly elliptic on `B = B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let
-`u` be continuous on `closedBall c R` and `C²` in `B`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` in `B` and
-`f⁻ ∈ Lⁿ(B)`. Then for every `x ∈ B(c, R / 2)`,
+/-- *The local maximum principle* (Gilbarg–Trudinger, Theorem 9.20, for classical subsolutions
+without lower-order terms). Let $`p > 0` and {lean}`κ` be given. There is a constant $`C`, depending
+only on the dimension $`n`, on {lean}`κ` and on {lean}`p`, with the following property. Let the
+coefficient matrix $`a` be uniformly elliptic on $`B = B(c, R)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u` be continuous on
+$`\operatorname{closedBall}(c, R)` and $`C^2` in $`B`, with
+$`\sum_{ij} a^{ij} \partial_i \partial_j u \ge f` in $`B` and $`f^- \in L^n(B)`. Then for every
+$`x \in B(c, R / 2)`,
 
-`u x ≤ C (R^(-n/p) ‖u⁺‖_{Lᵖ(B)} + R ‖f⁻‖_{Lⁿ(B)} / λ)`. -/
+$`u(x) \le C (R^{-n/p} \|u^+\|_{L^p(B)} + R \|f^-\|_{L^n(B)} / \lambda)`. -/
 theorem exists_le_mul_rpow_mul_eLpNorm_posPart_add {κ p : ℝ} (hp : 0 < p) :
     ∃ C : ℝ, 0 < C ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄

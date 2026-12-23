@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.PDE.HeatKernel.CauchyPotential
 public import TauCeti.Analysis.PDE.Parabolic.GaussianBlowUp
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representation of heat solutions in Tychonoff's class
 
-On the line a solution with `|u(t, x)| ≤ C exp(a x²)` is the heat flow of each earlier
-slice over steps of length `τ` with `4aτ < 1` (`TauCeti.PDE.eq_heatCauchyPotential_of_growth`).
-The one-sided version `TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_neg_le_mul_exp`
-gives both convergence of the integral and a lower bound for a supersolution.
-In particular, a nonnegative supersolution dominates the heat flow of any earlier slice,
-with no restriction on the length of the step
-(`TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_nonneg`).
+On the line a solution with $`|u(t, x)| \le C \exp(a x^2)` is the heat flow of each earlier slice
+over steps of length $`\tau` with $`4a\tau < 1`
+({forward}`TauCeti.PDE.eq_heatCauchyPotential_of_growth`). The one-sided version
+{forward}`TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_neg_le_mul_exp` gives both
+convergence of the integral and a lower bound for a supersolution. In particular, a nonnegative
+supersolution dominates the heat flow of any earlier slice, with no restriction on the length of the
+step ({forward}`TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_nonneg`).
 
 The argument uses Tychonoff's comparison principle
-(`TauCeti.PDE.le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp`) for bounded
+({name}`TauCeti.PDE.le_of_deriv_sub_iteratedDeriv_two_le_of_sub_le_mul_exp`) for bounded
 truncations of nonnegative initial values. Fatou's lemma then removes the truncation.
-For signed data, adding a multiple of `TauCeti.PDE.gaussianHeatSolution` makes the
+For signed data, adding a multiple of {name}`TauCeti.PDE.gaussianHeatSolution` makes the
 supersolution nonnegative. The exact integral of this correction lets us subtract it again.
 
 ## References
 
-* A. Tychonoff, *Théorèmes d'unicité pour l'équation de la chaleur*, Mat. Sb. 42 (1935),
+* A. Tychonoff, _Théorèmes d'unicité pour l'équation de la chaleur_, Mat. Sb. 42 (1935),
   199–216.
-* D. V. Widder, *Positive temperatures on an infinite rod*, Trans. Amer. Math. Soc. 55
+* D. V. Widder, _Positive temperatures on an infinite rod_, Trans. Amer. Math. Soc. 55
   (1944), 85–95.
 -/
 
@@ -45,7 +48,7 @@ open scoped ContDiff Convolution
 
 variable {u : ℝ → ℝ → ℝ} {a C s t T : ℝ}
 
-/-- The heat integral of `exp(a y²)` is the explicit Gaussian solution up to its blow-up
+/-- The heat integral of $`\exp(a y^2)` is the explicit Gaussian solution up to its blow-up
 time. The formula also covers decaying Gaussians, for which every positive time is allowed. -/
 theorem integral_heatKernel_sub_mul_exp_mul_sq (ht : 0 < t) (hat : 4 * a * t < 1) (x : ℝ) :
     ∫ y, heatKernel t (x - y) * exp (a * y ^ 2) = gaussianHeatSolution a t x := by
@@ -177,10 +180,10 @@ private theorem integrable_and_integral_le_of_neg_le_gaussianHeatSolution
   rw [integral_add hu hGi, integral_const_mul, heq] at hle
   exact ⟨hu, le_of_add_le_add_right hle⟩
 
-/-- **Heat flow below a supersolution.** If `∂ₓ²u ≤ ∂ₜu` and `-u(r,y) ≤ C exp(a y²)`, then
-the heat integral of the slice at `s` converges and is bounded by the value at `t` whenever
-`0 ≤ s < t < T` and `4a(t - s) < 1`. For a nonnegative supersolution see
-`integrable_and_heatCauchyPotential_le_of_nonneg`. -/
+/-- *Heat flow below a supersolution.* If $`\partial_x^2 u \le \partial_t u` and
+$`-u(r,y) \le C \exp(a y^2)`, then the heat integral of the slice at {lean}`s` converges and is
+bounded by the value at {lean}`t` whenever $`0 \le s < t < T` and $`4a(t - s) < 1`. For a
+nonnegative supersolution see {forward}`integrable_and_heatCauchyPotential_le_of_nonneg`. -/
 theorem integrable_and_heatCauchyPotential_le_of_neg_le_mul_exp
     (hgrowth : ∀ ⦃r⦄, r ∈ Ioo 0 T → ∀ y, -u r y ≤ C * exp (a * y ^ 2))
     (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (hshort : 4 * a * (t - s) < 1) (x : ℝ) :
@@ -227,9 +230,10 @@ theorem integrable_and_heatCauchyPotential_le_of_neg_le_mul_exp
   simpa only [add_zero, add_sub_cancel, heatCauchyPotential_eq_convolution _ hτ,
     convolution_lsmul_swap, smul_eq_mul] using h
 
-/-- **Heat flow below a nonnegative supersolution.** If `∂ₓ²u ≤ ∂ₜu` and `u ≥ 0` on
-`(0, T) × ℝ`, then the heat integral of the slice at `s` converges and is bounded by the value at
-`t` whenever `0 ≤ s < t < T`, with no restriction on the length of the step. -/
+/-- *Heat flow below a nonnegative supersolution.* If $`\partial_x^2 u \le \partial_t u` and
+$`u \ge 0` on $`(0, T) \times \mathbb{R}`, then the heat integral of the slice at {lean}`s`
+converges and is bounded by the value at {lean}`t` whenever $`0 \le s < t < T`, with no restriction
+on the length of the step. -/
 theorem integrable_and_heatCauchyPotential_le_of_nonneg
     (hnn : ∀ ⦃r⦄, r ∈ Ioo 0 T → ∀ y, 0 ≤ u r y)
     (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x : ℝ) :
@@ -240,10 +244,11 @@ theorem integrable_and_heatCauchyPotential_le_of_nonneg
 
 end Supersolution
 
-/-- **Representation in Tychonoff's class.** Let `u` be continuous on `[0,T) × ℝ`, twice
-continuously differentiable in space and a solution of `∂ₜu = ∂ₓ²u` on `(0,T) × ℝ`.
-If `|u(r,y)| ≤ C exp(a y²)` there, then `u(t,·)` is the heat flow of `u(s,·)` whenever
-`0 ≤ s < t < T` and `4a(t - s) < 1`. For `a ≤ 0` this allows all positive steps. -/
+/-- *Representation in Tychonoff's class.* Let {lean}`u` be continuous on
+$`[0,T) \times \mathbb{R}`, twice continuously differentiable in space and a solution of
+$`\partial_t u = \partial_x^2 u` on $`(0,T) \times \mathbb{R}`. If $`|u(r,y)| \le C \exp(a y^2)`
+there, then $`u(t,\cdot)` is the heat flow of $`u(s,\cdot)` whenever $`0 \le s < t < T` and
+$`4a(t - s) < 1`. For $`a \le 0` this allows all positive steps. -/
 theorem eq_heatCauchyPotential_of_growth
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃r⦄, r ∈ Ioo 0 T → ∀ y, ContDiffAt ℝ 2 (u r) y)

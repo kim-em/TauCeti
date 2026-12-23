@@ -10,68 +10,81 @@ public import TauCeti.Analysis.PDE.Quasilinear.ContinuousFrozenSolution
 import TauCeti.Analysis.PDE.Quasilinear.Stability
 import TauCeti.Topology.Semicontinuity.Hemicontinuity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter families of quasilinear problems
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set and let `η` range over a topological space `P` of
-parameters. For each `η` consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set and let $`\eta` range over a
+topological space $`P` of parameters. For each $`\eta` consider the quasilinear Dirichlet problem
 
-`-div (A_η(x, u) ∇u) = ℓ_η` in `Ω`, `u - g_η ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A_{\eta}(x, u) \nabla u) = \mathcal{l}_{\eta}` in $`\Omega`,
+$`u - g_{\eta} \in H^1_0(\Omega)`,
 
-with Carathéodory coefficients `A_η`, uniformly elliptic and bounded with constants `λ, Λ` common
-to all the parameters, boundary values `g_η ∈ H¹(Ω)` and forcings `ℓ_η ∈ H⁻¹(Ω)`. Each problem has
-a weak solution (`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`),
-but uniqueness is not assumed, so there need be no solution map `η ↦ u_η` to be continuous. What
-depends continuously on the parameter is the set `S(η)` of the solutions of the `η`-th problem.
-This file proves, for data depending continuously on the parameter:
+with Carathéodory coefficients $`A_{\eta}`, uniformly elliptic and bounded with constants
+$`\lambda, \Lambda` common to all the parameters, boundary values $`g_{\eta} \in H^1(\Omega)` and
+forcings $`\mathcal{l}_{\eta} \in H^{-1}(\Omega)`. Each problem has a weak solution
+({name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), but
+uniqueness is not assumed, so there need be no solution map $`\eta \mapsto u_{\eta}` to be
+continuous. What depends continuously on the parameter is the set $`S(\eta)` of the solutions of the
+$`\eta`-th problem. This file proves, for data depending continuously on the parameter:
 
-* **Upper hemicontinuity** (in the `TauCeti.PDE` namespace,
-  `upperHemicontinuousWithinAt_setOf_forall_energyFormH1_quasilinear_eq`). Suppose that `A_η → A_η₀`
-  locally uniformly in the second variable for almost every `x ∈ Ω`, and that `g_η → g_η₀` in
-  `H¹(Ω)` and `ℓ_η → ℓ_η₀` in `H⁻¹(Ω)`, as `η → η₀` within `s`. Then `S` is upper hemicontinuous at
-  `η₀` within `s`: every open subset of `H¹(Ω)` containing `S(η₀)` contains `S(η)` for all `η ∈ s`
-  near `η₀`.
-* **Compactness** (`TauCeti.PDE.isCompact_biUnion_setOf_forall_energyFormH1_quasilinear_eq`). For a
-  compact set `K` of parameters, the solutions of all the problems with parameters in `K`,
-  `⋃ η ∈ K, S(η)`, form a compact subset of `H¹(Ω)`.
+* *Upper hemicontinuity* (in the $`\mathrm{TauCeti.PDE}` namespace,
+  {forward (full := TauCeti.PDE.upperHemicontinuousWithinAt_setOf_forall_energyFormH1_quasilinear_eq)}`upperHemicontinuousWithinAt_setOf_forall_energyFormH1_quasilinear_eq`).
+  Suppose that $`A_{\eta} \to A_{\eta_0}` locally uniformly in the second variable for almost every
+  $`x \in \Omega`, and that $`g_{\eta} \to g_{\eta_0}` in $`H^1(\Omega)` and
+  $`\mathcal{l}_{\eta} \to \mathcal{l}_{\eta_0}` in $`H^{-1}(\Omega)`, as $`\eta \to \eta_0` within
+  $`s`. Then $`S` is upper hemicontinuous at $`\eta_0` within $`s`: every open subset of
+  $`H^1(\Omega)` containing $`S(\eta_0)` contains $`S(\eta)` for all $`\eta \in s` near $`\eta_0`.
+* *Compactness* ({forward}`TauCeti.PDE.isCompact_biUnion_setOf_forall_energyFormH1_quasilinear_eq`).
+  For a compact set $`K` of parameters, the solutions of all the problems with parameters in $`K`,
+  $`\bigcup \eta \in K, S(\eta)`, form a compact subset of $`H^1(\Omega)`.
 
-On a bounded Lipschitz domain, with forcings `ℓ_η φ = ∫_Ω f_η φ - ∫_Ω F_η · ∇φ` whose data
-`f_η ∈ Lʳ(Ω)` and `F_η ∈ L^q(Ω; ℝⁿ⁺¹)` are bounded in norm by one constant, `r > (n + 1)/2`,
-`q > n + 1`, and with boundary values bounded and Lipschitz with common constants, every solution
-has a representative continuous on `closure Ω`. The same two statements hold for the sets of these
-representatives in `C(closure Ω)`, with its uniform norm
-(`upperHemicontinuousWithinAt_setOf_exists_forall_energyFormH1_quasilinear_eq` and
-`isCompact_biUnion_setOf_exists_forall_energyFormH1_quasilinear_eq`, in the `TauCeti.PDE`
-namespace). There the common bounds on the data give one Hölder bound for all the solutions, by
-the global Hölder estimate, and with it convergence in the uniform norm.
+On a bounded Lipschitz domain, with forcings
+$`\mathcal{l}_{\eta} \varphi = \int_{\Omega} f_{\eta} \varphi - \int_{\Omega} F_{\eta} \cdot \nabla\varphi`
+whose data $`f_{\eta} \in L^r(\Omega)` and $`F_{\eta} \in L^q(\Omega; \mathbb{R}^{n+1})` are bounded
+in norm by one constant, $`r > (n + 1)/2`, $`q > n + 1`, and with boundary values bounded and
+Lipschitz with common constants, every solution has a representative continuous on
+$`\operatorname{closure}(\Omega)`. The same two statements hold for the sets of these
+representatives in $`C(\operatorname{closure}(\Omega))`, with its uniform norm
+({forward (full := TauCeti.PDE.upperHemicontinuousWithinAt_setOf_exists_forall_energyFormH1_quasilinear_eq)}`upperHemicontinuousWithinAt_setOf_exists_forall_energyFormH1_quasilinear_eq`
+and
+{forward (full := TauCeti.PDE.isCompact_biUnion_setOf_exists_forall_energyFormH1_quasilinear_eq)}`isCompact_biUnion_setOf_exists_forall_energyFormH1_quasilinear_eq`,
+in the $`\mathrm{TauCeti.PDE}` namespace). There the common bounds on the data give one Hölder bound
+for all the solutions, by the global Hölder estimate, and with it convergence in the uniform norm.
 
 When the coefficients are moreover Lipschitz in the second variable, each problem has exactly one
-solution (`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`), and upper
-hemicontinuity of `η ↦ {u_η}` is continuity of `η ↦ u_η`
-(`upperHemicontinuousWithinAt_singleton_iff`).
+solution
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Comparison")}`TauCeti.PDE.eq_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`),
+and upper hemicontinuity of $`\eta \mapsto \{u_{\eta}\}` is continuity of $`\eta \mapsto u_{\eta}`
+({name}`upperHemicontinuousWithinAt_singleton_iff`).
 
 ## The argument
 
 Upper hemicontinuity is checked along sequences of parameters
-(`UpperHemicontinuousWithinAt.of_seq_forall_isOpen`): for parameters `ηₖ → η₀` in `s`, every open
-`U ⊇ S(η₀)` eventually contains `S(ηₖ)` by the stability theorem for sequences of problems
-(`TauCeti.PDE.eventually_setOf_forall_energyFormH1_quasilinear_eq_subset`, and
-`TauCeti.PDE.eventually_setOf_exists_forall_energyFormH1_quasilinear_eq_subset` in
-`C(closure Ω)`). The parameter space need not be metrizable: it suffices that the neighbourhood
-filter of `η₀` within `s` is countably generated, as it is in a first-countable space.
+({name}`UpperHemicontinuousWithinAt.of_seq_forall_isOpen`): for parameters $`\eta_k \to \eta_0` in
+$`s`, every open $`U \supseteq S(\eta_0)` eventually contains $`S(\eta_k)` by the stability theorem
+for sequences of problems
+({name}`TauCeti.PDE.eventually_setOf_forall_energyFormH1_quasilinear_eq_subset`, and
+{name}`TauCeti.PDE.eventually_setOf_exists_forall_energyFormH1_quasilinear_eq_subset` in
+$`C(\operatorname{closure}(\Omega))`). The parameter space need not be metrizable: it suffices that
+the neighbourhood filter of $`\eta_0` within $`s` is countably generated, as it is in a
+first-countable space.
 
-Each `S(η)` is compact (`TauCeti.PDE.isCompact_setOf_forall_energyFormH1_quasilinear_eq`; in
-`C(closure Ω)`, `TauCeti.PDE.isCompact_fixedPoints_continuousFrozenSolution` with
-`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`), and an upper hemicontinuous correspondence
-with compact values maps compact sets to compact sets
-(`IsCompact.biUnion_of_upperHemicontinuousOn`).
+Each $`S(\eta)` is compact ({name}`TauCeti.PDE.isCompact_setOf_forall_energyFormH1_quasilinear_eq`;
+in $`C(\operatorname{closure}(\Omega))`,
+{name}`TauCeti.PDE.isCompact_fixedPoints_continuousFrozenSolution` with
+{name}`TauCeti.PDE.isFixedPt_continuousFrozenSolution_iff`), and an upper hemicontinuous
+correspondence with compact values maps compact sets to compact sets
+({name}`IsCompact.biUnion_of_upperHemicontinuousOn`).
 
 ## References
 
-* M. Chipot, *Elliptic Equations: An Introductory Course*, Birkhäuser, 2009, Section 11.2 (the
+* M. Chipot, _Elliptic Equations: An Introductory Course_, Birkhäuser, 2009, Section 11.2 (the
   compactness argument for quasilinear equations).
-* C. D. Aliprantis, K. C. Border, *Infinite Dimensional Analysis*, 3rd ed., Springer, 2006,
+* C. D. Aliprantis, K. C. Border, _Infinite Dimensional Analysis_, 3rd ed., Springer, 2006,
   Lemma 17.8 (compact images under upper hemicontinuous correspondences).
 -/
 
@@ -93,19 +106,23 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {P : Type*
   {g : P → W1p volume Omega 2} {ℓ : P → StrongDual ℝ (W1p0 volume Omega 2)} {lam Lam : ℝ}
   {s K : Set P} {η₀ : P}
 
-/-! ### Solution sets in `H¹(Ω)` -/
+/-! ### Solution sets in $`H^1(\Omega)` -/
 
-/-- **Upper hemicontinuity of the solution set in the parameter.** Let `Ω ⊆ ℝⁿ⁺¹` be a bounded
-open set. Let `A_η`, `η ∈ s`, be Carathéodory coefficients on `Ω`, uniformly elliptic and bounded
-with common constants `λ, Λ`, converging as `η → η₀` within `s`, for almost every `x ∈ Ω`, locally
-uniformly in the second variable to a coefficient `A_η₀` with the same bounds. Let the boundary
-values `g_η ∈ H¹(Ω)` and the forcings `ℓ_η ∈ H⁻¹(Ω)` be continuous at `η₀` within `s`. Then the
-set of the weak solutions `u ∈ H¹(Ω)` of
+/-- *Upper hemicontinuity of the solution set in the parameter.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set. Let $`A_{\eta}`, $`\eta \in s`, be
+Carathéodory coefficients on $`\Omega`, uniformly elliptic and bounded with common constants
+$`\lambda, \Lambda`, converging as $`\eta \to \eta_0` within {lean}`s`, for almost every
+$`x \in \Omega`, locally uniformly in the second variable to a coefficient $`A_{\eta_0}` with the
+same bounds. Let the boundary values $`g_{\eta} \in H^1(\Omega)` and the forcings
+$`\mathcal{l}_{\eta} \in H^{-1}(\Omega)` be continuous at {lean}`η₀` within {lean}`s`. Then the set
+of the weak solutions $`u \in H^1(\Omega)` of
 
-`-div (A_η(x, u) ∇u) = ℓ_η` in `Ω`, `u - g_η ∈ H¹₀(Ω)`
+$`-\operatorname{div}(A_{\eta}(x, u) \nabla u) = \mathcal{l}_{\eta}` in $`\Omega`,
+$`u - g_{\eta} \in H^1_0(\Omega)`
 
-is upper hemicontinuous in `η` at `η₀` within `s`: every open subset of `H¹(Ω)` containing the
-solutions for `η₀` contains those for every `η ∈ s` near `η₀`. -/
+is upper hemicontinuous in $`\eta` at {lean}`η₀` within {lean}`s`: every open subset of
+$`H^1(\Omega)` containing the solutions for {lean}`η₀` contains those for every $`\eta \in s` near
+{lean}`η₀`. -/
 theorem upperHemicontinuousWithinAt_setOf_forall_energyFormH1_quasilinear_eq
     [(𝓝[s] η₀).IsCountablyGenerated]
     (hA₀ : ∀ t, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -130,17 +147,20 @@ theorem upperHemicontinuousWithinAt_setOf_forall_energyFormH1_quasilinear_eq
       (hAlim.mono fun _ hx => hx.comp_tendsto hη) hΩ (hg.tendsto.comp hη) (hℓ.tendsto.comp hη) hU
       hSU
 
-/-- **Compactness of the solutions over a compact set of parameters.** Let `Ω ⊆ ℝⁿ⁺¹` be a
-bounded open set, let `K` be a compact subset of a first-countable space of parameters, and let
-`A_η`, `η ∈ K`, be Carathéodory coefficients on `Ω`, uniformly elliptic and bounded with common
-constants `λ, Λ`, depending continuously on `η ∈ K` in the sense that `A_η → A_η₀` as `η → η₀`
-within `K`, for almost every `x ∈ Ω`, locally uniformly in the second variable. Let the boundary
-values `g_η ∈ H¹(Ω)` and the forcings `ℓ_η ∈ H⁻¹(Ω)` be continuous on `K`. Then the weak solutions
-`u ∈ H¹(Ω)` of the problems
+/-- *Compactness of the solutions over a compact set of parameters.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set, let {lean}`K` be a compact subset of a
+first-countable space of parameters, and let $`A_{\eta}`, $`\eta \in K`, be Carathéodory
+coefficients on $`\Omega`, uniformly elliptic and bounded with common constants $`\lambda, \Lambda`,
+depending continuously on $`\eta \in K` in the sense that $`A_{\eta} \to A_{\eta_0}` as
+$`\eta \to \eta_0` within {lean}`K`, for almost every $`x \in \Omega`, locally uniformly in the
+second variable. Let the boundary values $`g_{\eta} \in H^1(\Omega)` and the forcings
+$`\mathcal{l}_{\eta} \in H^{-1}(\Omega)` be continuous on {lean}`K`. Then the weak solutions
+$`u \in H^1(\Omega)` of the problems
 
-`-div (A_η(x, u) ∇u) = ℓ_η` in `Ω`, `u - g_η ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A_{\eta}(x, u) \nabla u) = \mathcal{l}_{\eta}` in $`\Omega`,
+$`u - g_{\eta} \in H^1_0(\Omega)`,
 
-with `η ∈ K` form a compact subset of `H¹(Ω)`. -/
+with $`\eta \in K` form a compact subset of $`H^1(\Omega)`. -/
 theorem isCompact_biUnion_setOf_forall_energyFormH1_quasilinear_eq [FirstCountableTopology P]
     (hK : IsCompact K)
     (hA : ∀ η ∈ K, ∀ t, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
@@ -161,29 +181,36 @@ theorem isCompact_biUnion_setOf_forall_energyFormH1_quasilinear_eq [FirstCountab
     fun η hη => isCompact_setOf_forall_energyFormH1_quasilinear_eq (hA η hη) (hAm η hη) (hAc η hη)
       hΩ (g η) (ℓ η)
 
-/-! ### Continuous solutions in `C(closure Ω)` -/
+/-! ### Continuous solutions in $`C(\operatorname{closure}(\Omega))` -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : P → EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
   {F : P → EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
   {G : P → EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {r q M K₀ K₁ : ℝ≥0}
 
-/-- **Upper hemicontinuity in `C(closure Ω)` of the continuous solutions.** Let `Ω ⊆ ℝⁿ⁺¹` be a
-bounded Lipschitz domain, let `r > 1` with `r > (n + 1)/2`, and let `q > 2` with `q > n + 1`. Let
-`A_η`, `η ∈ s`, be Carathéodory coefficients on `Ω`, uniformly elliptic and bounded with common
-constants `λ, Λ`, converging as `η → η₀` within `s`, for almost every `x ∈ Ω`, locally uniformly in
-the second variable to a coefficient `A_η₀` with the same bounds. Let the forcings
-`ℓ_η φ = ∫_Ω f_η φ - ∫_Ω F_η · ∇φ` be continuous at `η₀` within `s` in `H⁻¹(Ω)`, with
-`‖f_η‖_{Lʳ(Ω)}` and `‖F_η‖_{L^q(Ω)}` bounded by one constant `M`, and let the boundary values
-`g_η` be continuous at `η₀` within `s` in `H¹(Ω)`, with values `G_η` bounded by one constant `K₀`
-and Lipschitz on `Ω` with one constant `K₁`.
+/-- *Upper hemicontinuity in $`C(\operatorname{closure}(\Omega))` of the continuous solutions.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain, let $`r > 1` with
+$`r > (n + 1)/2`, and let $`q > 2` with $`q > n + 1`. Let $`A_{\eta}`, $`\eta \in s`, be
+Carathéodory coefficients on $`\Omega`, uniformly elliptic and bounded with common constants
+$`\lambda, \Lambda`, converging as $`\eta \to \eta_0` within {lean}`s`, for almost every
+$`x \in \Omega`, locally uniformly in the second variable to a coefficient $`A_{\eta_0}` with the
+same bounds. Let the forcings
+$`\mathcal{l}_{\eta} \varphi = \int_{\Omega} f_{\eta} \varphi - \int_{\Omega} F_{\eta} \cdot \nabla\varphi`
+be continuous at {lean}`η₀` within {lean}`s` in $`H^{-1}(\Omega)`, with
+$`\|f_{\eta}\|_{L^r(\Omega)}` and $`\|F_{\eta}\|_{L^q(\Omega)}` bounded by one constant {lean}`M`,
+and let the boundary values $`g_{\eta}` be continuous at {lean}`η₀` within {lean}`s` in
+$`H^1(\Omega)`, with values $`G_{\eta}` bounded by one constant {lean}`K₀` and Lipschitz on
+$`\Omega` with one constant {lean}`K₁`.
 
-Then the set of the continuous representatives `v ∈ C(closure Ω)` of the weak solutions of
+Then the set of the continuous representatives $`v \in C(\operatorname{closure}(\Omega))` of the
+weak solutions of
 
-`-div (A_η(x, u) ∇u) = ℓ_η` in `Ω`, `u - g_η ∈ H¹₀(Ω)`
+$`-\operatorname{div}(A_{\eta}(x, u) \nabla u) = \mathcal{l}_{\eta}` in $`\Omega`,
+$`u - g_{\eta} \in H^1_0(\Omega)`
 
-is upper hemicontinuous in `η` at `η₀` within `s`: every open subset of `C(closure Ω)` containing
-those for `η₀` contains those for every `η ∈ s` near `η₀`. -/
+is upper hemicontinuous in $`\eta` at {lean}`η₀` within {lean}`s`: every open subset of
+$`C(\operatorname{closure}(\Omega))` containing those for {lean}`η₀` contains those for every
+$`\eta \in s` near {lean}`η₀`. -/
 theorem upperHemicontinuousWithinAt_setOf_exists_forall_energyFormH1_quasilinear_eq
     [(𝓝[s] η₀).IsCountablyGenerated]
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
@@ -228,21 +255,26 @@ theorem upperHemicontinuousWithinAt_setOf_exists_forall_energyFormH1_quasilinear
       (hℓ.tendsto.comp hη) (fun k => hgG _ (hηs k)) (fun k => hG _ (hηs k))
       (fun k => hG0 _ (hηs k)) (hg.tendsto.comp hη) hU hSU
 
-/-- **Compactness in `C(closure Ω)` of the continuous solutions over a compact set of
-parameters.** Let `Ω ⊆ ℝⁿ⁺¹` be a bounded Lipschitz domain, let `r > 1` with `r > (n + 1)/2`, let
-`q > 2` with `q > n + 1`, and let `K` be a compact subset of a first-countable space of parameters.
-Let `A_η`, `η ∈ K`, be Carathéodory coefficients on `Ω`, uniformly elliptic and bounded with common
-constants `λ, Λ`, such that `A_η → A_η₀` as `η → η₀` within `K`, for almost every `x ∈ Ω`, locally
-uniformly in the second variable. Let the forcings `ℓ_η φ = ∫_Ω f_η φ - ∫_Ω F_η · ∇φ` be continuous
-on `K` in `H⁻¹(Ω)`, with `‖f_η‖_{Lʳ(Ω)}` and `‖F_η‖_{L^q(Ω)}` bounded by one constant `M`, and let
-the boundary values `g_η` be continuous on `K` in `H¹(Ω)`, with values `G_η` bounded by one constant
-`K₀` and Lipschitz on `Ω` with one constant `K₁`.
+/-- *Compactness in $`C(\operatorname{closure}(\Omega))` of the continuous solutions over a compact
+set of parameters.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain, let
+$`r > 1` with $`r > (n + 1)/2`, let $`q > 2` with $`q > n + 1`, and let {lean}`K` be a compact
+subset of a first-countable space of parameters. Let $`A_{\eta}`, $`\eta \in K`, be Carathéodory
+coefficients on $`\Omega`, uniformly elliptic and bounded with common constants $`\lambda, \Lambda`,
+such that $`A_{\eta} \to A_{\eta_0}` as $`\eta \to \eta_0` within {lean}`K`, for almost every
+$`x \in \Omega`, locally uniformly in the second variable. Let the forcings
+$`\mathcal{l}_{\eta} \varphi = \int_{\Omega} f_{\eta} \varphi - \int_{\Omega} F_{\eta} \cdot \nabla\varphi`
+be continuous on {lean}`K` in $`H^{-1}(\Omega)`, with $`\|f_{\eta}\|_{L^r(\Omega)}` and
+$`\|F_{\eta}\|_{L^q(\Omega)}` bounded by one constant {lean}`M`, and let the boundary values
+$`g_{\eta}` be continuous on {lean}`K` in $`H^1(\Omega)`, with values $`G_{\eta}` bounded by one
+constant {lean}`K₀` and Lipschitz on $`\Omega` with one constant {lean}`K₁`.
 
-Then the continuous representatives `v ∈ C(closure Ω)` of the weak solutions of the problems
+Then the continuous representatives $`v \in C(\operatorname{closure}(\Omega))` of the weak solutions
+of the problems
 
-`-div (A_η(x, u) ∇u) = ℓ_η` in `Ω`, `u - g_η ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A_{\eta}(x, u) \nabla u) = \mathcal{l}_{\eta}` in $`\Omega`,
+$`u - g_{\eta} \in H^1_0(\Omega)`,
 
-with `η ∈ K` form a compact subset of `C(closure Ω)`. -/
+with $`\eta \in K` form a compact subset of $`C(\operatorname{closure}(\Omega))`. -/
 theorem isCompact_biUnion_setOf_exists_forall_energyFormH1_quasilinear_eq
     [FirstCountableTopology P] (hK : IsCompact K)
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)

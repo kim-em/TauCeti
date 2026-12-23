@@ -8,54 +8,62 @@ module
 public import TauCeti.Analysis.PDE.Regularity.KrylovSafonov.WeakHarnack
 import TauCeti.Analysis.Convex.HarnackChain
 import TauCeti.Analysis.PDE.Regularity.KrylovSafonov.LocalMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harnack inequality of Krylov and Safonov
 
-Let `a` be uniformly elliptic on a ball `B(x₀, 2 r) ⊆ ℝⁿ` with constants `λ ≤ Λ ≤ κ λ`, and let
-`u ≥ 0` be a `C²` solution of the non-divergence-form equation
+Let $`a` be uniformly elliptic on a ball $`B(x_0, 2 r) \subseteq \mathbb{R}^n` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \ge 0` be a $`C^2` solution of the
+non-divergence-form equation
 
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`
+$`\sum_{ij} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`
 
-with `f ∈ Lⁿ(B(x₀, 2 r))`. The **Harnack inequality** of Krylov and Safonov compares the values of
-`u` at any two points of the concentric ball of half the radius:
+with $`f \in L^n(B(x_0, 2 r))`. The *Harnack inequality* of Krylov and Safonov compares the values
+of $`u` at any two points of the concentric ball of half the radius:
 
-`u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for all `x, y ∈ B(x₀, r)`,
+$`u(x) \le C (u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)` for all $`x, y \in B(x_0, r)`,
 
-with `C` depending only on the dimension and on `κ`
-(`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`). In particular
-`sup_{B(x₀, r)} u ≤ C (inf_{B(x₀, r)} u + r ‖f‖ / λ)`. The coefficients need no regularity, not
-even measurability, and need not be symmetric. More generally, the same bound holds when only
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` (`TauCeti.PDE.exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le`;
-Caffarelli–Cabré, Theorem 4.3).
+with $`C` depending only on the dimension and on $`\kappa`
+({forward}`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`). In particular
+$`\sup_{B(x_0, r)} u \le C (\inf_{B(x_0, r)} u + r \|f\| / \lambda)`. The coefficients need no
+regularity, not even measurability, and need not be symmetric. More generally, the same bound holds
+when only $`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f`
+({forward}`TauCeti.PDE.exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le`; Caffarelli–Cabré, Theorem
+4.3).
 
 ## The argument
 
-* **At the centre of a ball.** Let `u ≥ 0` solve the equation in `B(c, R)` and put
-  `δ = R / (16 √n)`. The local maximum principle on `B(c, δ)`, at the exponent `p` of the weak
-  Harnack inequality, bounds `u(c)` by `δ^(-n/p) ‖u‖_{Lᵖ(B(c, δ))}` and `δ ‖f‖ₙ / λ`. The weak
-  Harnack inequality on `B(c, R)` bounds `‖u‖_{Lᵖ(B(c, δ))}` by `R^(n/p) (u(y) + R ‖f‖ₙ / λ)` for
-  every `y ∈ B(c, R / 4)`. Since `δ^(-n/p) R^(n/p) = (16 √n)^(n/p)`, this gives
-  `u(c) ≤ C₀ (u(y) + R ‖f‖ₙ / λ)` whenever `‖y - c‖ < R / 4`.
-* **Chaining.** For `z ∈ B(x₀, r)`, the closed ball `closedBall z r` lies in `B(x₀, 2 r)`, so the
-  previous step applies with `R = r` and gives `u(z) ≤ C₀ (u(w) + r ‖f‖ₙ / λ)` for points `z, w`
-  of `B(x₀, r)` at distance at most `r / 5`. Two points of `B(x₀, r)` are at distance less than
-  `2 r = 10 (r / 5)`, and the Harnack chain along the segment joining them
-  (`Convex.le_pow_mul_add_mul_of_dist_le_mul`) gives the estimate with `C = 10 C₀¹⁰`.
+* *At the centre of a ball.* Let $`u \ge 0` solve the equation in $`B(c, R)` and put
+  $`\delta = R / (16 \sqrt{n})`. The local maximum principle on $`B(c, \delta)`, at the exponent
+  $`p` of the weak Harnack inequality, bounds $`u(c)` by $`\delta^{-n/p} \|u\|_{L^p(B(c, \delta))}`
+  and $`\delta \|f\|_n / \lambda`. The weak Harnack inequality on $`B(c, R)` bounds
+  $`\|u\|_{L^p(B(c, \delta))}` by $`R^{n/p} (u(y) + R \|f\|_n / \lambda)` for every
+  $`y \in B(c, R / 4)`. Since $`\delta^{-n/p} R^{n/p} = (16 \sqrt{n})^{n/p}`, this gives
+  $`u(c) \le C_0 (u(y) + R \|f\|_n / \lambda)` whenever $`\|y - c\| < R / 4`.
+* *Chaining.* For $`z \in B(x_0, r)`, the closed ball $`\operatorname{closedBall}(z, r)` lies in
+  $`B(x_0, 2 r)`, so the previous step applies with $`R = r` and gives
+  $`u(z) \le C_0 (u(w) + r \|f\|_n / \lambda)` for points $`z, w` of $`B(x_0, r)` at distance at
+  most $`r / 5`. Two points of $`B(x_0, r)` are at distance less than $`2 r = 10 (r / 5)`, and the
+  Harnack chain along the segment joining them ({name}`Convex.le_pow_mul_add_mul_of_dist_le_mul`)
+  gives the estimate with $`C = 10 C_0^{10}`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le`: **the Harnack inequality of
-  Krylov and Safonov** for nonnegative `C²` functions with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`.
-* `TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`: the same for nonnegative `C²`
-  solutions of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`.
+* {forward}`TauCeti.PDE.exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le`: *the Harnack inequality
+  of Krylov and Safonov* for nonnegative $`C^2` functions with
+  $`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f`.
+* {forward}`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`: the same for nonnegative
+  $`C^2` solutions of $`\sum_{ij} a^{ij} \partial_i \partial_j u = f`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Corollary 9.25.
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Theorem 4.3.
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Theorem 4.3.
 -/
 
 public section
@@ -70,8 +78,8 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The weak Harnack inequality, in real form, for nonnegative `C²` functions with
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` in `B(c, R)`. -/
+/-- The weak Harnack inequality, in real form, for nonnegative $`C^2` functions with
+$`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f` in $`B(c, R)`. -/
 private theorem exists_toReal_eLpNorm_le_mul_rpow_mul_add {κ : ℝ} (hκ : 0 < κ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -102,8 +110,8 @@ private theorem exists_toReal_eLpNorm_le_mul_rpow_mul_add {κ : ℝ} (hκ : 0 < 
     ← ENNReal.ofReal_mul (by positivity)] at hweak
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hweak
 
-/-- The local maximum principle at the centre of `B(c, R)`, in real form, for nonnegative `C²`
-functions with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` in `B(c, R)`. -/
+/-- The local maximum principle at the centre of $`B(c, R)`, in real form, for nonnegative $`C^2`
+functions with $`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f` in $`B(c, R)`. -/
 private theorem exists_le_mul_rpow_mul_toReal_eLpNorm_add [Nonempty ι] {κ p : ℝ} (hp : 0 < p) :
     ∃ C : ℝ, 0 < C ∧
       ∀ ⦃lam Lam R : ℝ⦄ ⦃c : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -130,10 +138,11 @@ private theorem exists_le_mul_rpow_mul_toReal_eLpNorm_add [Nonempty ι] {κ p : 
     (hf.ae_eq hfneg.symm) c (mem_ball_self (half_pos hR))
   rwa [hupos, eLpNorm_congr_ae hfneg] at h
 
-/-- **The Harnack inequality at a fixed scale.** There is `C ≥ 1`, depending only on the
-dimension and on `κ`, such that a nonnegative `C²` function `u` with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` in
-`B(x₀, 2 r)` satisfies `u(z) ≤ C (u(w) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for all `z, w ∈ B(x₀, r)` at
-distance at most `r / 5`. -/
+/-- *The Harnack inequality at a fixed scale.* There is $`C \ge 1`, depending only on the dimension
+and on {lean}`κ`, such that a nonnegative $`C^2` function $`u` with
+$`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f` in $`B(x_0, 2 r)` satisfies
+$`u(z) \le C (u(w) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)` for all $`z, w \in B(x_0, r)` at
+distance at most $`r / 5`. -/
 private theorem exists_le_mul_add_of_dist_le_div_five [Nonempty ι] {κ : ℝ} (hκ : 0 < κ) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ ⦃lam Lam r : ℝ⦄ ⦃x₀ : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -196,13 +205,14 @@ private theorem exists_le_mul_add_of_dist_le_div_five [Nonempty ι] {κ : ℝ} (
     _ ≤ max 1 (Cl * (s ^ (n / p) * Cw + 1)) * (u w + r * F / lam) :=
         mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-/-- **The Harnack inequality of Krylov and Safonov** (Caffarelli–Cabré, Theorem 4.3, for
-classical functions). For every `κ` there is `C > 0`, depending only on the dimension and on `κ`,
-with the following property. Let `a` be uniformly elliptic on `B(x₀, 2 r)` with constants
-`λ ≤ Λ ≤ κ λ`, and let `u ≥ 0` be `C²` in `B(x₀, 2 r)` with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` there, where
-`f ∈ Lⁿ(B(x₀, 2 r))`. Then for all `x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov* (Caffarelli–Cabré, Theorem 4.3, for classical
+functions). For every {lean}`κ` there is $`C > 0`, depending only on the dimension and on {lean}`κ`,
+with the following property. Let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \ge 0` be $`C^2` in $`B(x_0, 2 r)` with
+$`|\sum_{ij} a^{ij} \partial_i \partial_j u| \le f` there, where $`f \in L^n(B(x_0, 2 r))`. Then for
+all $`x, y \in B(x_0, r)`,
 
-`u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`u(x) \le C (u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le (κ : ℝ) :
@@ -252,13 +262,14 @@ theorem exists_le_mul_add_of_abs_sum_mul_fderiv_fderiv_le (κ : ℝ) :
       push_cast
       nlinarith [mul_nonneg hC10 huy]
 
-/-- **The Harnack inequality of Krylov and Safonov** (Gilbarg–Trudinger, Corollary 9.25, for
-classical solutions). For every `κ` there is `C > 0`, depending only on the dimension and on `κ`,
-with the following property. Let `a` be uniformly elliptic on `B(x₀, 2 r)` with constants
-`λ ≤ Λ ≤ κ λ`, and let `u ≥ 0` be `C²` in `B(x₀, 2 r)` with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` there, where
-`f ∈ Lⁿ(B(x₀, 2 r))`. Then for all `x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov* (Gilbarg–Trudinger, Corollary 9.25, for classical
+solutions). For every {lean}`κ` there is $`C > 0`, depending only on the dimension and on {lean}`κ`,
+with the following property. Let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \ge 0` be $`C^2` in $`B(x_0, 2 r)` with
+$`\sum_{ij} a^{ij} \partial_i \partial_j u = f` there, where $`f \in L^n(B(x_0, 2 r))`. Then for all
+$`x, y \in B(x_0, r)`,
 
-`u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`u(x) \le C (u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq (κ : ℝ) :

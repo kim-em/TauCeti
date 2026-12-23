@@ -6,53 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorption of lower-order parabolic Hölder seminorms
 
 Schauder estimates for parabolic equations bound the top-order part of the norm of
-`C^{2+α, 1+α/2}`: the parabolic `α`-seminorms of the Hessian `D_x² u` and of the time derivative
-`∂ₜ u`. The lower-order terms, the parabolic `α`-seminorms of `u` and of `D_x u`, must then be
-absorbed: they are at most a small multiple of the top-order part plus a large multiple of the
-supremum of `u`. This file proves that absorption on a slab `E × [a, b]`.
+$`C^{2+\alpha, 1+\alpha/2}`: the parabolic $`\alpha`-seminorms of the Hessian $`D_x^2 u` and of the
+time derivative $`\partial_t u`. The lower-order terms, the parabolic $`\alpha`-seminorms of $`u`
+and of $`D_x u`, must then be absorbed: they are at most a small multiple of the top-order part plus
+a large multiple of the supremum of $`u`. This file proves that absorption on a slab
+$`E \times [a, b]`.
 
 The parabolic seminorm is bounded by the sum of the separate spatial and temporal seminorms. A
-function with bounded oscillation which is `β`-Hölder is `γ`-Hölder for every `γ ≤ β`, with
-constant `K δ^(β - γ) + D δ^(-γ)` at every scale `δ > 0`; on a slab we use the spatial scale `ε`
-and the temporal scale `ε²`. For `u` the higher exponents are Lipschitz in space and in time,
-from the bounds on `D_x u` and `∂ₜ u`. For `D_x u` they are Lipschitz in space, from the bound on
-`D_x² u`, and `(1 + α) / 2`-Hölder in time, with constant controlled by the parabolic seminorms
-of `D_x² u` and `∂ₜ u`. The supremum of `D_x u` is in turn controlled by the Landau-type
-inequality `‖D_x u‖ ≤ 2 ε⁻¹ ‖u‖_∞ + ε ‖D_x² u‖_∞`.
+function with bounded oscillation which is $`\beta`-Hölder is $`\gamma`-Hölder for every
+$`\gamma \le \beta`, with constant $`K \delta^{\beta - \gamma} + D \delta^{-\gamma}` at every scale
+$`\delta > 0`; on a slab we use the spatial scale $`\varepsilon` and the temporal scale
+$`\varepsilon^2`. For $`u` the higher exponents are Lipschitz in space and in time, from the bounds
+on $`D_x u` and $`\partial_t u`. For $`D_x u` they are Lipschitz in space, from the bound on
+$`D_x^2 u`, and $`(1 + \alpha) / 2`-Hölder in time, with constant controlled by the parabolic
+seminorms of $`D_x^2 u` and $`\partial_t u`. The supremum of $`D_x u` is in turn controlled by the
+Landau-type inequality
+$`\|D_x u\| \le 2 \varepsilon^{-1} \|u\|_{\infty} + \varepsilon \|D_x^2 u\|_{\infty}`.
 
-The resulting estimate, for `α ≤ 1` and `0 < ε ≤ 1`, is
+The resulting estimate, for $`\alpha \le 1` and $`0 < \varepsilon \le 1`, is
 
-`[u]_{α,par} + [D_x u]_{α,par} ≤ 6 ε^(1 - α) N + 14 ε^(-(1 + α)) ‖u‖_∞`,
+$`[u]_{\alpha,\mathrm{par}} + [D_x u]_{\alpha,\mathrm{par}} \le 6 \varepsilon^{1 - \alpha} N + 14 \varepsilon^{-(1 + \alpha)} \|u\|_{\infty}`,
 
-where `N = ‖D_x² u‖_∞ + ‖∂ₜ u‖_∞ + [D_x² u]_{α,par} + [∂ₜ u]_{α,par}` is the top-order part.
+where
+$`N = \|D_x^2 u\|_{\infty} + \|\partial_t u\|_{\infty} + [D_x^2 u]_{\alpha,\mathrm{par}} + [\partial_t u]_{\alpha,\mathrm{par}}`
+is the top-order part.
 
-Its constants depend neither on the dimension nor on the slab. For `α < 1` the coefficient
-`6 ε^(1 - α)` of the top-order terms is as small as desired.
+Its constants depend neither on the dimension nor on the slab. For $`\alpha < 1` the coefficient
+$`6 \varepsilon^{1 - \alpha}` of the top-order terms is as small as desired.
 
 ## Main declarations
 
-* `TauCeti.ParabolicSpaceTime.spaceEHolderNorm_one_le_of_hasFDerivAt` and
-  `TauCeti.ParabolicSpaceTime.timeEHolderNorm_one_le_of_hasDerivWithinAt`: bounded derivatives
-  give Lipschitz bounds in space and in time.
-* `TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_timeEHolderNorm_le`: the temporal seminorm
-  with a smaller exponent, from a temporal seminorm and an oscillation bound.
-* `TauCeti.ParabolicSpaceTime.eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le`:
+* {forward}`TauCeti.ParabolicSpaceTime.spaceEHolderNorm_one_le_of_hasFDerivAt` and
+  {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_one_le_of_hasDerivWithinAt`: bounded
+  derivatives give Lipschitz bounds in space and in time.
+* {forward}`TauCeti.ParabolicSpaceTime.timeEHolderNorm_le_of_timeEHolderNorm_le`: the temporal
+  seminorm with a smaller exponent, from a temporal seminorm and an oscillation bound.
+* {forward}`TauCeti.ParabolicSpaceTime.eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le`:
   the parabolic seminorm with a smaller exponent, from separate seminorms and an oscillation
   bound.
-* `TauCeti.ParabolicSpaceTime.eHolderNorm_add_eHolderNorm_le`: the absorption of the
-  lower-order parabolic seminorms of `u` and `D_x u`.
-* `TauCeti.ParabolicSpaceTime.holderWith_comp_time`: a function of time alone with bounded
+* {forward}`TauCeti.ParabolicSpaceTime.eHolderNorm_add_eHolderNorm_le`: the absorption of the
+  lower-order parabolic seminorms of $`u` and $`D_x u`.
+* {forward}`TauCeti.ParabolicSpaceTime.holderWith_comp_time`: a function of time alone with bounded
   derivative is parabolically Hölder, with a constant depending on a chosen time scale.
 
 ## References
 
-* N. V. Krylov, *Lectures on elliptic and parabolic equations in Hölder spaces*, AMS, 1996.
-* A. Lunardi, *Linear and nonlinear diffusion problems*, lecture notes, Cortona, 2004.
+* N. V. Krylov, _Lectures on elliptic and parabolic equations in Hölder spaces_, AMS, 1996.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, lecture notes, Cortona, 2004.
 -/
 
 public section
@@ -65,10 +73,11 @@ namespace TauCeti.ParabolicSpaceTime
 
 variable {E F : Type*} {a b : ℝ}
 
-/-- **The temporal seminorm at a smaller exponent.** Let `v` be a function on the slab
-`E × [a, b]` whose values lie within distance `D` of each other, with temporal `β`-seminorm at
-most `K`. If `γ ≤ β`, then for every scale `δ > 0` the temporal `γ`-seminorm of `v` is at most
-`K δ^(β - γ) + D δ^(-γ)`. -/
+/-- *The temporal seminorm at a smaller exponent.* Let {lean}`v` be a function on the slab
+$`E \times [a, b]` whose values lie within distance {lean}`D` of each other, with temporal
+{lean}`β`-seminorm at most {lean}`K`. If $`\gamma \le \beta`, then for every scale $`\delta > 0` the
+temporal {lean}`γ`-seminorm of {lean}`v` is at most
+$`K \delta^{\beta - \gamma} + D \delta^{-\gamma}`. -/
 theorem timeEHolderNorm_le_of_timeEHolderNorm_le [PseudoMetricSpace F]
     {v : slab (E := E) a b → F} {β γ K D δ : ℝ≥0} (h : timeEHolderNorm β v ≤ K)
     (hD : ∀ p q, dist (v p) (v q) ≤ D) (hγ : γ ≤ β) (hδ : 0 < δ) :
@@ -79,11 +88,13 @@ theorem timeEHolderNorm_le_of_timeEHolderNorm_le [PseudoMetricSpace F]
   exact fun t s => HolderOnWith.of_le_of_dist_le (fun _ ht _ hs _ => hx.dist_le ht hs)
     (fun _ _ _ _ => hD _ _) hγ hδ t (mem_univ t) s (mem_univ s)
 
-/-- **The parabolic seminorm at a smaller exponent.** Let `v` be a function on the slab
-`E × [a, b]` whose values lie within distance `D` of each other, with spatial `β₁`-seminorm at most
-`K₁` and temporal `β₂`-seminorm at most `K₂`. If `α ≤ β₁` and `α / 2 ≤ β₂`, then for all spatial
-and temporal scales `δ₁, δ₂ > 0` the parabolic `α`-seminorm of `v` is at most
-`K₁ δ₁^(β₁ - α) + D δ₁^(-α) + K₂ δ₂^(β₂ - α / 2) + D δ₂^(-α / 2)`. -/
+/-- *The parabolic seminorm at a smaller exponent.* Let {lean}`v` be a function on the slab
+$`E \times [a, b]` whose values lie within distance {lean}`D` of each other, with spatial
+{lean}`β₁`-seminorm at most {lean}`K₁` and temporal {lean}`β₂`-seminorm at most {lean}`K₂`. If
+$`\alpha \le \beta_1` and $`\alpha / 2 \le \beta_2`, then for all spatial and temporal scales
+$`\delta_1, \delta_2 > 0` the parabolic {lean}`α`-seminorm of {lean}`v` is at most
+$`K_1 \delta_1^{\beta_1 - \alpha} + D \delta_1^{-\alpha} + K_2 \delta_2^{\beta_2 - \alpha / 2} + D \delta_2^{-\alpha / 2}`.
+-/
 theorem eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le [MetricSpace E]
     [PseudoMetricSpace F] {v : slab (E := E) a b → F} {α β₁ β₂ K₁ K₂ D δ₁ δ₂ : ℝ≥0}
     (h₁ : spaceEHolderNorm β₁ v ≤ K₁) (h₂ : timeEHolderNorm β₂ v ≤ K₂)
@@ -101,7 +112,8 @@ theorem eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le [MetricSpace
       (fun _ _ _ _ => hD _ _) hα₁ hδ₁ x (mem_univ x) y (mem_univ y)
   · exact timeEHolderNorm_le_of_timeEHolderNorm_le h₂ hD hα₂ hδ₂
 
-/-- Values bounded in norm by `C` on the slab lie within distance `2 C` of each other. -/
+/-- Values bounded in norm by {lean}`C` on the slab lie within distance {lean}`2 * C` of each other.
+-/
 private theorem dist_le_two_mul_of_norm_le [SeminormedAddCommGroup F] {w : E → ℝ → F} {C : ℝ≥0}
     (hC : ∀ y, ∀ t ∈ Icc a b, ‖w y t‖ ≤ C) (p q : slab (E := E) a b) :
     dist (w (p : ParabolicSpaceTime E).space (slabTime p))
@@ -114,9 +126,9 @@ private theorem dist_le_two_mul_of_norm_le [SeminormedAddCommGroup F] {w : E →
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Bounded time derivatives give a temporal Lipschitz bound.** If `w (x, ·)` has derivative
-`wₜ (x, ·)` within `[a, b]`, and `‖wₜ (x, t)‖ ≤ C` on the slab `E × [a, b]`, then the temporal
-Lipschitz seminorm of `w` on the slab is at most `C`. -/
+/-- *Bounded time derivatives give a temporal Lipschitz bound.* If $`w (x, \cdot)` has derivative
+$`w_t (x, \cdot)` within $`[a, b]`, and $`\|w_t (x, t)\| \le C` on the slab $`E \times [a, b]`, then
+the temporal Lipschitz seminorm of {lean}`w` on the slab is at most {lean}`C`. -/
 theorem timeEHolderNorm_one_le_of_hasDerivWithinAt {w wₜ : E → ℝ → F} {C : ℝ≥0}
     (hw : ∀ y, ∀ t ∈ Icc a b, HasDerivWithinAt (w y) (wₜ y t) (Icc a b) t)
     (hC : ∀ y, ∀ t ∈ Icc a b, ‖wₜ y t‖ ≤ C) :
@@ -129,9 +141,10 @@ theorem timeEHolderNorm_one_le_of_hasDerivWithinAt {w wₜ : E → ℝ → F} {C
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Bounded spatial derivatives give a spatial Lipschitz bound.** If `w (·, t)` has derivative
-`w' (·, t)` for every `t ∈ [a, b]`, and `‖w' (x, t)‖ ≤ C` on the slab `E × [a, b]`, then the
-spatial Lipschitz seminorm of `w` on the slab is at most `C`. -/
+/-- *Bounded spatial derivatives give a spatial Lipschitz bound.* If $`w (\cdot, t)` has derivative
+$`w' (\cdot, t)` for every $`t \in [a, b]`, and $`\|w' (x, t)\| \le C` on the slab
+$`E \times [a, b]`, then the spatial Lipschitz seminorm of {lean}`w` on the slab is at most
+{lean}`C`. -/
 theorem spaceEHolderNorm_one_le_of_hasFDerivAt {w : E → ℝ → F} {w' : E → ℝ → E →L[ℝ] F}
     {C : ℝ≥0} (hw : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (w · t) (w' y t) y)
     (hC : ∀ y, ∀ t ∈ Icc a b, ‖w' y t‖ ≤ C) :
@@ -144,9 +157,10 @@ theorem spaceEHolderNorm_one_le_of_hasFDerivAt {w : E → ℝ → F} {w' : E →
   simpa only [space_slabMk, slabTime_slabMk] using holderWith_one.2 hlip x y
 
 omit [NormedSpace ℝ E] in
-/-- **Functions of time alone.** If `g` has derivative `g'` on the line, with `‖g‖ ≤ A` and
-`‖g'‖ ≤ A'`, then for `α ≤ 2` the map `(x, t) ↦ g t` on the slab `E × [a, b]` is parabolically
-`α`-Hölder with constant `A' δ^(1 - α/2) + 2 A δ^(-α/2)`, for every time scale `δ > 0`. -/
+/-- *Functions of time alone.* If {lean}`g` has derivative {lean}`g'` on the line, with
+$`\|g\| \le A` and $`\|g'\| \le A'`, then for $`\alpha \le 2` the map $`(x, t) \mapsto g t` on the
+slab $`E \times [a, b]` is parabolically {lean}`α`-Hölder with constant
+$`A' \delta^{1 - \alpha/2} + 2 A \delta^{-\alpha/2}`, for every time scale $`\delta > 0`. -/
 theorem holderWith_comp_time {g g' : ℝ → F} {α A A' δ : ℝ≥0}
     (hg : ∀ t, HasDerivAt g (g' t) t) (hA : ∀ t, ‖g t‖ ≤ A) (hA' : ∀ t, ‖g' t‖ ≤ A')
     (hα : α ≤ 2) (hδ : 0 < δ) :
@@ -175,11 +189,11 @@ theorem holderWith_comp_time {g g' : ℝ → F} {α A A' δ : ℝ≥0}
   refine fun p q => (eHolderNorm_le_iff.1 h' p q).trans_eq ?_
   simp only [NNReal.coe_one, NNReal.coe_div, NNReal.coe_ofNat]
 
-/-- The comparison of constants in `eHolderNorm_add_eHolderNorm_le`: with `M₁ = 2 M₀ / ε + M₂ ε`
-and `K = H₂ + Hₜ`, the constants produced by
-`eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le` for `u` and for its spatial gradient,
-at the spatial scale `ε` and the temporal scale `ε²`, add up to at most
-`6 ε^(1 - α) (M₂ + Mₜ + H₂ + Hₜ) + 14 ε^(-(1 + α)) M₀`. -/
+/-- The comparison of constants in {forward}`eHolderNorm_add_eHolderNorm_le`: with
+$`M_1 = 2 M_0 / \varepsilon + M_2 \varepsilon` and $`K = H_2 + H_t`, the constants produced by
+{name}`eHolderNorm_le_of_spaceEHolderNorm_le_of_timeEHolderNorm_le` for $`u` and for its spatial
+gradient, at the spatial scale {lean}`ε` and the temporal scale $`\varepsilon^2`, add up to at most
+$`6 \varepsilon^{1 - \alpha} (M_2 + M_t + H_2 + H_t) + 14 \varepsilon^{-(1 + \alpha)} M_0`. -/
 private theorem absorption_constant_le {α ε M₀ M₂ Mₜ H₂ Hₜ : ℝ≥0} (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     (2 * M₀ / ε + M₂ * ε) * ε ^ (((1 : ℝ≥0) : ℝ) - α) + 2 * M₀ * ε ^ (-(α : ℝ)) +
         (Mₜ * (ε ^ 2) ^ (((1 : ℝ≥0) : ℝ) - (α / 2 : ℝ≥0)) +
@@ -230,17 +244,19 @@ private theorem absorption_constant_le {α ε M₀ M₂ Mₜ H₂ Hₜ : ℝ≥0
 variable {u : E → ℝ → F} {u' : E → ℝ → E →L[ℝ] F} {u'' : E → ℝ → E →L[ℝ] E →L[ℝ] F}
   {uₜ : E → ℝ → F}
 
-/-- **Absorption of the lower-order parabolic seminorms.** Let `u (x, t)` be twice
-differentiable in `x ∈ E` and differentiable in `t` within `[a, b]`, with spatial derivatives
-`u'`, `u''` and time derivative `uₜ`, bounded on the slab `E × [a, b]` by `‖u‖ ≤ M₀`,
-`‖u''‖ ≤ M₂` and `‖uₜ‖ ≤ Mₜ`, and with parabolic `α`-seminorms `[u'']_{α,par} ≤ H₂` and
-`[uₜ]_{α,par} ≤ Hₜ`. If `α ≤ 1` and `0 < ε ≤ 1`, then on the slab
+/-- *Absorption of the lower-order parabolic seminorms.* Let $`u(x, t)` be twice differentiable in
+$`x \in E` and differentiable in $`t` within $`[a, b]`, with spatial derivatives {lean}`u'`,
+{lean}`u''` and time derivative {lean}`uₜ`, bounded on the slab $`E \times [a, b]` by
+$`\|u\| \le M_0`, $`\|u''\| \le M_2` and $`\|u_t\| \le M_t`, and with parabolic {lean}`α`-seminorms
+$`[u'']_{\alpha,\mathrm{par}} \le H_2` and $`[u_t]_{\alpha,\mathrm{par}} \le H_t`. If
+$`\alpha \le 1` and $`0 < \varepsilon \le 1`, then on the slab
 
-`[u]_{α,par} + [u']_{α,par} ≤ 6 ε^(1 - α) (M₂ + Mₜ + H₂ + Hₜ) + 14 ε^(-(1 + α)) M₀`.
+$`[u]_{\alpha,\mathrm{par}} + [u']_{\alpha,\mathrm{par}} \le 6 \varepsilon^{1 - \alpha} (M_2 + M_t + H_2 + H_t) + 14 \varepsilon^{-(1 + \alpha)} M_0`.
 
-For `α < 1` the coefficient of the top-order quantities tends to zero with `ε`, so the parabolic
-`α`-seminorms of `u` and of its spatial gradient are absorbed into the top-order part of the
-`C^{2+α, 1+α/2}` norm, at the cost of a multiple of the supremum of `u`. -/
+For $`\alpha < 1` the coefficient of the top-order quantities tends to zero with {lean}`ε`, so the
+parabolic {lean}`α`-seminorms of {lean}`u` and of its spatial gradient are absorbed into the
+top-order part of the $`C^{2+\alpha, 1+\alpha/2}` norm, at the cost of a multiple of the supremum of
+{lean}`u`. -/
 theorem eHolderNorm_add_eHolderNorm_le {α ε M₀ M₂ Mₜ H₂ Hₜ : ℝ≥0} (hα : α ≤ 1) (hε : 0 < ε)
     (hε₁ : ε ≤ 1) (hu' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u · t) (u' y t) y)
     (hu'' : ∀ t ∈ Icc a b, ∀ y, HasFDerivAt (u' · t) (u'' y t) y)

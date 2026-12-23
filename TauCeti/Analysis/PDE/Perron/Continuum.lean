@@ -15,56 +15,63 @@ import TauCeti.Analysis.Convex.Topology
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Isometry
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry.ApplyEq
 import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity at the points of a continuum in the plane
 
 In the plane a single boundary point is too small to be seen by harmonic functions: an isolated
-boundary point is irregular (`TauCeti.not_isBarrier_of_mem_nhdsNE`). This file proves that any
-nondegenerate connected set is large enough. In a two-dimensional real inner product space `E`,
-let `K` be a bounded preconnected set missing the open set `Ω`, and let `ξ ∈ K` with some other
-point `η ∈ K`. Then `ξ` admits a barrier relative to `Ω`
-(`TauCeti.exists_isBarrier_of_isPreconnected`): every boundary point that is the end of a
-nondegenerate continuum outside `Ω` is regular. For a segment there is also an explicit barrier
-(`TauCeti.isBarrier_neg_inv_log_re`); a general continuum need contain no arc at all.
+boundary point is irregular ({name}`TauCeti.not_isBarrier_of_mem_nhdsNE`). This file proves that any
+nondegenerate connected set is large enough. In a two-dimensional real inner product space $`E`, let
+$`K` be a bounded preconnected set missing the open set $`\Omega`, and let $`\xi \in K` with some
+other point $`\eta \in K`. Then $`\xi` admits a barrier relative to $`\Omega`
+({forward}`TauCeti.exists_isBarrier_of_isPreconnected`): every boundary point that is the end of a
+nondegenerate continuum outside $`\Omega` is regular. For a segment there is also an explicit
+barrier ({name (scope := "TauCeti.Analysis.PDE.Perron.Slit")}`TauCeti.isBarrier_neg_inv_log_re`); a
+general continuum need contain no arc at all.
 
 Consequently the Dirichlet problem for harmonic functions is solvable for continuous data on
 every bounded open subset of the plane each of whose boundary points lies on a nondegenerate
 connected set outside it
-(`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isPreconnected`), for
+({forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isPreconnected`), for
 instance on a disc with a nondegenerate segment removed, such as a slit disc
-(`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_ball_sdiff_segment`).
+({forward}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_ball_sdiff_segment`).
 
 ## The argument
 
-Identify `E` with `ℂ`. Let `p ∈ closure K` and let `k ∈ K` be another point. Continue `K` by the
-half-open segment from `k` to a point `q` beyond `K`, far from `p`, so that `C = K ∪ [k, q)` is a
-bounded preconnected set with `q ∈ closure C \ C`. The Borsuk map `f z = (z - p) / (z - q)` then
-has a continuous logarithm `L` on the complement of `closure C`
-(`TauCeti.hasContinuousLogOn_sub_div_sub_compl_closure`), which is holomorphic there
-(`TauCeti.differentiableAt_of_continuousOn_exp_comp`). On the disc `ball p ρ`, `ρ = ‖k - p‖ / 2`,
-the segment is absent and `‖f‖ < 1`, so `Re L = log ‖f‖ < 0`, and
+Identify $`E` with $`\mathbb{C}`. Let $`p \in \operatorname{closure}(K)` and let $`k \in K` be
+another point. Continue $`K` by the half-open segment from $`k` to a point $`q` beyond $`K`, far
+from $`p`, so that $`C = K \cup [k, q)` is a bounded preconnected set with
+$`q \in \operatorname{closure}(C) \setminus C`. The Borsuk map $`f(z) = (z - p) / (z - q)` then has
+a continuous logarithm $`L` on the complement of $`\operatorname{closure}(C)`
+({name}`TauCeti.hasContinuousLogOn_sub_div_sub_compl_closure`), which is holomorphic there
+({name}`TauCeti.differentiableAt_of_continuousOn_exp_comp`). On the disc
+$`\operatorname{ball}(p, \rho)`, $`\rho = \|k - p\| / 2`, the segment is absent and $`\|f\| < 1`, so
+$`\operatorname{Re} L = \log \|f\| < 0`, and
 
-`s = -Re (1 / L) = -Re L / ‖L‖²`
+$`s = -\operatorname{Re}(1 / L) = -\operatorname{Re} L / \|L\|^2`
 
-is harmonic and positive on `ball p ρ \ closure K`, with `0 < s ≤ 1 / |log ‖f‖|`, which tends to
-`0` at `p`. It is a weak barrier at `p` (`TauCeti.IsWeakBarrier`). Unlike the barrier on a slit,
-it need not extend continuously to `K`: across `K` the imaginary part of `L` may jump by any
-multiple of `2π`.
+is harmonic and positive on $`\operatorname{ball}(p, \rho) \setminus \operatorname{closure}(K)`,
+with $`0 < s \le 1 / |\log \|f\||`, which tends to $`0` at $`p`. It is a weak barrier at $`p`
+({name}`TauCeti.IsWeakBarrier`). Unlike the barrier on a slit, it need not extend continuously to
+$`K`: across $`K` the imaginary part of $`L` may jump by any multiple of $`2\pi`.
 
 Bouligand's lemma turns weak barriers into barriers
-(`TauCeti.exists_isBarrier_of_forall_isWeakBarrier`). It is applied on the auxiliary domain
-`D = ball ξ 1 \ closure K`, each of whose boundary points has a weak barrier: the points of
-`closure K` by the construction above, and the points of the unit sphere since the ball is
-regular. The barrier at `ξ` relative to `D` restricts to `Ω ∩ ball ξ 1 ⊆ D`, and regularity is
-local (`TauCeti.IsBarrier.exists_isBarrier_of_inter`).
+({name}`TauCeti.exists_isBarrier_of_forall_isWeakBarrier`). It is applied on the auxiliary domain
+$`D = \operatorname{ball}(\xi, 1) \setminus \operatorname{closure}(K)`, each of whose boundary
+points has a weak barrier: the points of $`\operatorname{closure}(K)` by the construction above, and
+the points of the unit sphere since the ball is regular. The barrier at $`\xi` relative to $`D`
+restricts to $`\Omega \cap \operatorname{ball}(\xi, 1) \subseteq D`, and regularity is local
+({name}`TauCeti.IsBarrier.exists_isBarrier_of_inter`).
 
 ## References
 
-* T. Ransford, *Potential Theory in the Complex Plane*, London Mathematical Society Student
-  Texts 28, Cambridge University Press, 1995, Theorem 4.2.2 (a point of a nondegenerate component
-  of the complement is regular, by the barrier `Re (1 / log ((z - ξ) / (z - q)))`).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* T. Ransford, _Potential Theory in the Complex Plane_, London Mathematical Society Student Texts
+  28, Cambridge University Press, 1995, Theorem 4.2.2 (a point of a nondegenerate component of the
+  complement is regular, by the barrier $`\operatorname{Re} (1 / \log ((z - \xi) / (z - q)))`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8 (barriers and regular boundary points).
 -/
 
@@ -74,10 +81,11 @@ namespace TauCeti
 
 open InnerProductSpace Metric Set Filter Topology
 
-/-- **A logarithm off a continuum continued by a segment.** Let `K ⊆ ℂ` be bounded and
-preconnected, `p ∈ closure K`, `k ∈ K`, and `q ∉ closure K`. Then `z ↦ (z - p) / (z - q)` has a
-continuous logarithm off `closure K ∪ [k, q]`: the set `K ∪ [k, q)` is preconnected and
-accumulates at `q` without containing it. -/
+/-- *A logarithm off a continuum continued by a segment.* Let $`K \subseteq \mathbb{C}` be bounded
+and preconnected, {lean}`p ∈ closure K`, $`k \in K`, and {lean}`q ∉ closure K`. Then
+$`z \mapsto (z - p) / (z - q)` has a continuous logarithm off
+$`\operatorname{closure}(K) \cup [k, q]`: the set $`K \cup [k, q)` is preconnected and accumulates
+at {lean}`q` without containing it. -/
 private lemma hasContinuousLogOn_compl_union_segment {K : Set ℂ} (hK : IsPreconnected K)
     (hKb : Bornology.IsBounded K) {p k q : ℂ} (hp : p ∈ closure K) (hk : k ∈ K)
     (hqK : q ∉ closure K) :
@@ -113,10 +121,11 @@ private lemma hasContinuousLogOn_compl_union_segment {K : Set ℂ} (hK : IsPreco
   rw [segment_eq_image']
   exact image_mono Ico_subset_Icc_self
 
-/-- **The far point.** Let `K ⊆ ℂ` be bounded and preconnected, `p ∈ closure K`, and `k ∈ K`
-another point; put `ρ = ‖k - p‖ / 2`. There is a point `q` with `3 ρ ≤ ‖q - p‖` and an open set
-containing `(closure K)ᶜ ∩ ball p ρ` but not `q`, on which `z ↦ (z - p) / (z - q)` has a continuous
-logarithm. -/
+/-- *The far point.* Let $`K \subseteq \mathbb{C}` be bounded and preconnected,
+{lean}`p ∈ closure K`, and $`k \in K` another point; put $`\rho = \|k - p\| / 2`. There is a point
+$`q` with $`3 \rho \le \|q - p\|` and an open set containing
+$`\operatorname{closure}(K)^c \cap \operatorname{ball}(p, \rho)` but not $`q`, on which
+$`z \mapsto (z - p) / (z - q)` has a continuous logarithm. -/
 private lemma exists_hasContinuousLogOn_sub_div_sub {K : Set ℂ} (hK : IsPreconnected K)
     (hKb : Bornology.IsBounded K) {p k : ℂ} (hp : p ∈ closure K) (hk : k ∈ K) (hkp : k ≠ p) :
     ∃ q : ℂ, 3 * (‖k - p‖ / 2) ≤ ‖q - p‖ ∧ ∃ V : Set ℂ, IsOpen V ∧ q ∉ V ∧
@@ -156,8 +165,8 @@ private lemma exists_hasContinuousLogOn_sub_div_sub {K : Set ℂ} (hK : IsPrecon
     rw [mem_ball, dist_eq_norm, hseg θ hθ.1] at hzρ
     nlinarith [mul_nonneg (mul_nonneg hθ.1 ha.le) hd.le]
 
-/-- On `ball p ρ`, with `3 ρ ≤ ‖q - p‖`, the Borsuk map `z ↦ (z - p) / (z - q)` has norm less
-than `1`. -/
+/-- On {lean}`ball p ρ`, with $`3 \rho \le \|q - p\|`, the Borsuk map $`z \mapsto (z - p) / (z - q)`
+has norm less than $`1`. -/
 private lemma norm_sub_div_sub_lt_one {p q z : ℂ} {ρ : ℝ} (hqp : 3 * ρ ≤ ‖q - p‖)
     (hz : z ∈ ball p ρ) : ‖(z - p) / (z - q)‖ < 1 := by
   rw [mem_ball, dist_eq_norm] at hz
@@ -169,10 +178,10 @@ private lemma norm_sub_div_sub_lt_one {p q z : ℂ} {ρ : ℝ} (hqp : 3 * ρ ≤
   rw [norm_div, div_lt_one hzq']
   linarith [norm_nonneg (z - p)]
 
-/-- **The logarithmic weak barrier.** For `K ⊆ ℂ`, let `L` be a continuous logarithm of
-`f z = (z - p) / (z - q)` on an open set `V ∌ q` containing `(closure K)ᶜ ∩ ball p ρ`, where
-`3 ρ ≤ ‖q - p‖`. There `‖f‖ < 1`, and `-Re (1 / L)` is harmonic and positive, tending to `0` at
-`p`. -/
+/-- *The logarithmic weak barrier.* For $`K \subseteq \mathbb{C}`, let $`L` be a continuous
+logarithm of $`f(z) = (z - p) / (z - q)` on an open set {lean}`q ∉ V` containing
+{lean}`(closure K)ᶜ ∩ ball p ρ`, where $`3 \rho \le \|q - p\|`. There $`\|f\| < 1`, and
+$`-\operatorname{Re} (1 / L)` is harmonic and positive, tending to $`0` at {lean}`p`. -/
 private lemma exists_harmonicOnNhd_pos_tendsto_of_hasContinuousLogOn {K : Set ℂ} {p q : ℂ}
     {ρ : ℝ} (hρ : 0 < ρ) (hqp : 3 * ρ ≤ ‖q - p‖) {V : Set ℂ}
     (hV : IsOpen V) (hqV : q ∉ V) (hUV : (closure K)ᶜ ∩ ball p ρ ⊆ V)
@@ -224,9 +233,10 @@ private lemma exists_harmonicOnNhd_pos_tendsto_of_hasContinuousLogOn {K : Set �
     rw [Real.norm_eq_abs, abs_neg, ← hre z (hUV hz)]
     exact Complex.abs_inv_re_le _
 
-/-- **The logarithmic weak barrier at a point of a continuum.** Let `K ⊆ ℂ` be bounded and
-preconnected, `p ∈ closure K`, and `k ∈ K` another point. Then for some `ρ > 0` there is a
-function harmonic and positive on `(closure K)ᶜ ∩ ball p ρ` tending to `0` at `p`. -/
+/-- *The logarithmic weak barrier at a point of a continuum.* Let $`K \subseteq \mathbb{C}` be
+bounded and preconnected, {lean}`p ∈ closure K`, and $`k \in K` another point. Then for some
+$`\rho > 0` there is a function harmonic and positive on
+$`\operatorname{closure}(K)^c \cap \operatorname{ball}(p, \rho)` tending to $`0` at {lean}`p`. -/
 private lemma exists_harmonicOnNhd_pos_tendsto {K : Set ℂ} (hK : IsPreconnected K)
     (hKb : Bornology.IsBounded K) {p k : ℂ} (hp : p ∈ closure K) (hk : k ∈ K) (hkp : k ≠ p) :
     ∃ ρ > 0, ∃ s : ℂ → ℝ, HarmonicOnNhd s ((closure K)ᶜ ∩ ball p ρ) ∧
@@ -239,9 +249,10 @@ private lemma exists_harmonicOnNhd_pos_tendsto {K : Set ℂ} (hK : IsPreconnecte
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Set E} {ξ : E}
 
-/-- **A weak barrier at every point of the closure of a continuum.** In a two-dimensional real
-inner product space, let `K` be bounded and preconnected, `y ∈ closure K`, and `k ∈ K` another
-point. Then `y` admits a weak barrier relative to the complement of `closure K`. -/
+/-- *A weak barrier at every point of the closure of a continuum.* In a two-dimensional real inner
+product space, let {lean}`K` be bounded and preconnected, {lean}`y ∈ closure K`, and $`k \in K`
+another point. Then {lean}`y` admits a weak barrier relative to the complement of {lean}`closure K`.
+-/
 theorem exists_isWeakBarrier_compl_closure (hE : Module.finrank ℝ E = 2) {K : Set E}
     (hK : IsPreconnected K) (hKb : Bornology.IsBounded K) {y k : E} (hy : y ∈ closure K)
     (hk : k ∈ K) (hky : k ≠ y) : ∃ s, IsWeakBarrier (closure K)ᶜ y s := by
@@ -264,10 +275,10 @@ theorem exists_isWeakBarrier_compl_closure (hE : Module.finrank ℝ E = 2) {K : 
       rw [hcl]
       exact fun h ↦ hx (L.injective.mem_set_image.1 h)
 
-/-- **A point of a nondegenerate continuum outside `Ω` admits a barrier.** In a
-two-dimensional real inner product space, let `Ω` be open, and let `K` be a bounded preconnected
-set missing `Ω` that contains `ξ` and another point `η`. Then `ξ` admits a barrier relative to
-`Ω`. -/
+/-- *A point of a nondegenerate continuum outside {lean}`Ω` admits a barrier.* In a two-dimensional
+real inner product space, let {lean}`Ω` be open, and let {lean}`K` be a bounded preconnected set
+missing {lean}`Ω` that contains {lean}`ξ` and another point {lean}`η`. Then {lean}`ξ` admits a
+barrier relative to {lean}`Ω`. -/
 theorem exists_isBarrier_of_isPreconnected (hE : Module.finrank ℝ E = 2) (hΩ : IsOpen Ω)
     {K : Set E} (hK : IsPreconnected K) (hKb : Bornology.IsBounded K) (hξK : ξ ∈ K) {η : E}
     (hηK : η ∈ K) (hηξ : η ≠ ξ) (hKΩ : Disjoint K Ω) : ∃ w, IsBarrier Ω ξ w := by
@@ -307,11 +318,12 @@ theorem exists_isBarrier_of_isPreconnected (hE : Module.finrank ℝ E = 2) (hΩ 
       exact ⟨_, isBarrier_ite_of_notMem_closure (hΩ.inter isOpen_ball) hξcl⟩
   exact hw.exists_isBarrier_of_inter hΩ (ball_mem_nhds ξ one_pos)
 
-/-- **The Dirichlet problem when every boundary point lies on a continuum outside the domain.** In
-a two-dimensional real inner product space, let `Ω` be a bounded open set such that every
-`ξ ∈ frontier Ω` lies in a bounded preconnected set missing `Ω` with at least one other point.
-For boundary data `g` continuous on `frontier Ω`, there is a function harmonic in `Ω`, continuous
-on `closure Ω` and equal to `g` on `frontier Ω`. -/
+/-- *The Dirichlet problem when every boundary point lies on a continuum outside the domain.* In a
+two-dimensional real inner product space, let {lean}`Ω` be a bounded open set such that every
+$`\xi \in \operatorname{frontier}(\Omega)` lies in a bounded preconnected set missing {lean}`Ω` with
+at least one other point. For boundary data {lean}`g` continuous on {lean}`frontier Ω`, there is a
+function harmonic in {lean}`Ω`, continuous on {lean}`closure Ω` and equal to {lean}`g` on
+{lean}`frontier Ω`. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isPreconnected
     (hE : Module.finrank ℝ E = 2) (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hK : ∀ ξ ∈ frontier Ω, ∃ K : Set E, IsPreconnected K ∧ Bornology.IsBounded K ∧ ξ ∈ K ∧
@@ -322,11 +334,11 @@ theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_isPreconnecte
   obtain ⟨K, hKc, hKb, hξK, ⟨η, hηK, hηξ⟩, hKΩ⟩ := hK ξ hξ
   exact exists_isBarrier_of_isPreconnected hE hΩ hKc hKb hξK hηK hηξ hKΩ
 
-/-- **The Dirichlet problem on a disc with a segment removed.** In a two-dimensional real inner
-product space, let `[a, b]`, `a ≠ b`, be a nondegenerate segment, for instance a radius of the
-disc, which gives the slit disc. For boundary data `g` continuous on the frontier of
-`ball c R \ [a, b]`, there is a function harmonic there, continuous on the closure and equal to
-`g` on the frontier. -/
+/-- *The Dirichlet problem on a disc with a segment removed.* In a two-dimensional real inner
+product space, let $`[a, b]`, $`a \ne b`, be a nondegenerate segment, for instance a radius of the
+disc, which gives the slit disc. For boundary data {lean}`g` continuous on the frontier of
+$`\operatorname{ball}(c, R) \setminus [a, b]`, there is a function harmonic there, continuous on the
+closure and equal to {lean}`g` on the frontier. -/
 theorem exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_ball_sdiff_segment
     (hE : Module.finrank ℝ E = 2) {c a b : E} {R : ℝ} (hab : a ≠ b) {g : E → ℝ}
     (hg : ContinuousOn g (frontier (ball c R \ segment ℝ a b))) :

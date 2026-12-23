@@ -14,57 +14,66 @@ import TauCeti.Analysis.PDE.Regularity.Hessian.Sobolev
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Analysis.Sobolev.Wkp.FirstOrderZero
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The segment from `Δ - μ` to Krylov's shifted operator
+# The segment from $`\Delta - \mu` to Krylov's shifted operator
 
-Let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with constants `0 < λ ≤ Λ`,
-neither symmetric nor continuous in general, whose operators `a(x)` have vanishing mean
-oscillation. The method of continuity for the shifted equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` deforms
-`Δ - μ` into this operator along the coefficients `aₜ = t a + (1 - t) I`, `t ∈ [0, 1]`. This file
-builds that segment of operators on `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, for the open sets `Ω` of any
-family on which the shifted a priori estimate holds with one constant and one threshold, and
-bounds all of them below with one constant above one threshold for `μ`
-(`TauCeti.PDE.exists_forall_norm_le_lineMap_of_memVMO`). When the estimate holds with one
-constant `C` and one threshold for all fields whose VMO modulus at a radius `r` is at most `η`, the
-threshold carries over unchanged to the whole segment of a field `a` with `η_a(r) ≤ η`, and the
-segment is bounded below with the constant `(1 + μ⁻¹) C`
-(`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`), so the threshold is explicit in the
-VMO modulus of `a`. The whole space and the half-spaces are the two families used for Krylov's
-theorem (`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le` and
-`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le_of_inner_lt`).
+Let $`a` be a coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, neither symmetric nor continuous in general, whose operators $`a(x)`
+have vanishing mean oscillation. The method of continuity for the shifted equation
+$`\sum_{ij} a_{ij} \partial_i\partial_j u - \mu u = f` deforms $`\Delta - \mu` into this operator
+along the coefficients $`a_t = t a + (1 - t) I`, $`t \in [0, 1]`. This file builds that segment of
+operators on $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, for the open sets $`\Omega` of any family on
+which the shifted a priori estimate holds with one constant and one threshold, and bounds all of
+them below with one constant above one threshold for $`\mu`
+({forward}`TauCeti.PDE.exists_forall_norm_le_lineMap_of_memVMO`). When the estimate holds with one
+constant $`C` and one threshold for all fields whose VMO modulus at a radius $`r` is at most
+$`\eta`, the threshold carries over unchanged to the whole segment of a field $`a` with
+$`\eta_a(r) \le \eta`, and the segment is bounded below with the constant $`(1 + \mu^{-1}) C`
+({forward}`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`), so the threshold is
+explicit in the VMO modulus of $`a`. The whole space and the half-spaces are the two families used
+for Krylov's theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Shifted.Solvability")}`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`
+and
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.HalfSpace.ShiftedSolvability")}`TauCeti.PDE.exists_forall_existsUnique_sum_mul_inner_sub_mul_eq_of_vmoModulus_le_of_inner_lt`).
 
 ## The argument
 
-The coefficients `aₜ` are uniformly elliptic with the constants `min λ 1` and `max Λ 1`
-(`TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_one`) and have vanishing mean oscillation,
-so the estimate `μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖f‖` holds for each of them above a threshold `λ₀(t)`.
-The operators at `t` and at `s` differ by `(t - s) ∑ᵢⱼ (aᵢⱼ - δᵢⱼ) ∂ᵢ∂ⱼu`, of norm at most
-`K |t - s| ‖D²u‖`, and the estimate controls `‖D²u‖` with no factor of `μ`. So for
-`C K |t - s| ≤ 1 / 2` the estimate passes from `t` to `s` with the constant `2 C` at every
-`μ ≥ λ₀(t)`, and by compactness of `[0, 1]` one threshold serves the whole segment
-(`IsCompact.mem_prod_nhdsSet_of_forall`). For `μ ≥ 1` the left side of the estimate bounds the
-`W^{2,p}` norm (`TauCeti.Wkp.norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm`).
+The coefficients $`a_t` are uniformly elliptic with the constants $`\min \lambda 1` and
+$`\max \Lambda 1` ({name}`TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_one`) and have
+vanishing mean oscillation, so the estimate
+$`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|f\|` holds for each of them above a
+threshold $`\lambda_0(t)`. The operators at $`t` and at $`s` differ by
+$`(t - s) \sum_{ij} (a_{ij} - \delta_{ij}) \partial_i\partial_j u`, of norm at most
+$`K |t - s| \|D^2u\|`, and the estimate controls $`\|D^2u\|` with no factor of $`\mu`. So for
+$`C K |t - s| \le 1 / 2` the estimate passes from $`t` to $`s` with the constant $`2 C` at every
+$`\mu \ge \lambda_0(t)`, and by compactness of $`[0, 1]` one threshold serves the whole segment
+({name}`IsCompact.mem_prod_nhdsSet_of_forall`). For $`\mu \ge 1` the left side of the estimate
+bounds the $`W^{2,p}` norm ({name}`TauCeti.Wkp.norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm`).
 
 No compactness is needed when the estimate is stated in terms of the VMO modulus. For
-`t ∈ [0, 1]` the field `aₜ` differs from `t a` by a constant, so its VMO modulus is `t η_a ≤ η_a`
-(`TauCeti.vmoModulus_add_const`, `TauCeti.vmoModulus_const_smul`), and an estimate holding for all
-fields with the constants `min λ 1`, `max Λ 1` and VMO modulus at most `η` at the radius `r` holds
-for every `aₜ` at once, with its own constant and threshold. For every `μ > 0` the left side of the
-estimate bounds `(1 + μ⁻¹)⁻¹` times the `W^{2,p}` norm
-(`TauCeti.Wkp.norm_le_one_add_inv_mul_mul_norm_value_add_sqrt_mul_norm_add_norm`), which is what
-the method of continuity needs at thresholds below `1`.
+$`t \in [0, 1]` the field $`a_t` differs from $`t a` by a constant, so its VMO modulus is
+$`t \eta_a \le \eta_a` ({name}`TauCeti.vmoModulus_add_const`,
+{name}`TauCeti.vmoModulus_const_smul`), and an estimate holding for all fields with the constants
+$`\min \lambda 1`, $`\max \Lambda 1` and VMO modulus at most $`\eta` at the radius $`r` holds for
+every $`a_t` at once, with its own constant and threshold. For every $`\mu > 0` the left side of the
+estimate bounds $`(1 + \mu^{-1})^{-1}` times the $`W^{2,p}` norm
+({name}`TauCeti.Wkp.norm_le_one_add_inv_mul_mul_norm_value_add_sqrt_mul_norm_add_norm`), which is
+what the method of continuity needs at thresholds below $`1`.
 
-Two such segments, in `W^{2,p}(Ω)` and in `W^{2,r}(Ω)`, carry agreement of solutions across
-exponents from `Δ - μ` to `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ - μ`
-(`TauCeti.PDE.value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_forall_norm_le_lineMap`), since equal
-values have equal weak Hessians and so the perturbations `L₁ - L₀` agree on them.
+Two such segments, in $`W^{2,p}(\Omega)` and in $`W^{2,r}(\Omega)`, carry agreement of solutions
+across exponents from $`\Delta - \mu` to $`\sum_{ij} a_{ij} \partial_i\partial_j - \mu`
+({forward}`TauCeti.PDE.value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_forall_norm_le_lineMap`), since
+equal values have equal weak Hessians and so the perturbations $`L_1 - L_0` agree on them.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, proof of Theorem 2.6.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, proof of Theorem 2.6.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity).
 -/
 
@@ -86,8 +95,8 @@ variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-! ### The coefficients and operators of the segment -/
 
-/-- As a field of operators, the coefficients `t a + (1 - t) I` are `t` times the field of `a`
-plus a constant. -/
+/-- As a field of operators, the coefficients $`t a + (1 - t) I` are {lean}`t` times the field of
+{lean}`a` plus a constant. -/
 private theorem toEuclideanCLM_smul_add_one_sub_smul_one (t : ℝ) :
     (fun x => toEuclideanCLM (𝕜 := ℝ)
       (t • a x + (1 - t) • 1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)) =
@@ -96,7 +105,7 @@ private theorem toEuclideanCLM_smul_add_one_sub_smul_one (t : ℝ) :
   funext x
   simp only [map_add, map_smul, Pi.smul_apply]
 
-/-- The coefficients `t a + (1 - t) I` have vanishing mean oscillation when `a` has. -/
+/-- The coefficients $`t a + (1 - t) I` have vanishing mean oscillation when {lean}`a` has. -/
 private theorem memVMO_smul_add_one_sub_smul_one
     (hvmo : MemVMO (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) (t : ℝ) :
     MemVMO (fun x => toEuclideanCLM (𝕜 := ℝ)
@@ -104,7 +113,7 @@ private theorem memVMO_smul_add_one_sub_smul_one
   rw [toEuclideanCLM_smul_add_one_sub_smul_one]
   exact (hvmo.const_smul t).add (memVMO_const _)
 
-/-- The coefficients `t a + (1 - t) I` are locally integrable when `a` is. -/
+/-- The coefficients $`t a + (1 - t) I` are locally integrable when {lean}`a` is. -/
 private theorem locallyIntegrable_smul_add_one_sub_smul_one
     (hloc : LocallyIntegrable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) (t : ℝ) :
     LocallyIntegrable (fun x => toEuclideanCLM (𝕜 := ℝ)
@@ -112,8 +121,8 @@ private theorem locallyIntegrable_smul_add_one_sub_smul_one
   rw [toEuclideanCLM_smul_add_one_sub_smul_one]
   exact (hloc.smul t).add (locallyIntegrable_const _)
 
-/-- For `t ∈ [0, 1]`, the coefficients `t a + (1 - t) I` oscillate in mean no more than `a`: their
-VMO modulus is `t η_a`. -/
+/-- For $`t \in [0, 1]`, the coefficients $`t a + (1 - t) I` oscillate in mean no more than
+{lean}`a`: their VMO modulus is $`t \eta_a`. -/
 private theorem vmoModulus_smul_add_one_sub_smul_one_le
     (ha : AEStronglyMeasurable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (r : ℝ) :
@@ -126,9 +135,10 @@ private theorem vmoModulus_smul_add_one_sub_smul_one_le
   rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ht.1]
   exact ENNReal.ofReal_le_one.2 ht.2
 
-/-- **The shifted operator is bounded.** For a uniformly elliptic, almost everywhere strongly
-measurable coefficient field `a`, an open set `Ω` and `μ ∈ ℝ`,
-`u ↦ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` is a bounded operator from `W^{2,p}(Ω)` to `Lᵖ(Ω)`. -/
+/-- *The shifted operator is bounded.* For a uniformly elliptic, almost everywhere strongly
+measurable coefficient field {lean}`a`, an open set {lean}`Ω` and $`\mu \in \mathbb{R}`,
+$`u \mapsto \sum_{ij} a_{ij} \partial_i\partial_j u - \mu u` is a bounded operator from
+$`W^{2,p}(\Omega)` to $`L^p(\Omega)`. -/
 private theorem exists_continuousLinearMap_contraction_sub_mul {lam Lam : ℝ}
     (ha : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam)
     (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))) (μ : ℝ) :
@@ -148,9 +158,9 @@ private theorem exists_continuousLinearMap_contraction_sub_mul {lam Lam : ℝ}
   rw [hx, contraction_apply_eq_traceCLM, Pi.zero_apply, inner_zero_left]
   ring
 
-/-- **The perturbation of the segment.** For a uniformly elliptic coefficient field `a` with upper
-constant `Λ`, the contraction of the weak Hessian of `u ∈ W^{2,p}(Ω)` with `a - I` is an `Lᵖ(Ω)`
-function of norm at most `(n + 1)² (Λ + 1) ‖D²u‖`. -/
+/-- *The perturbation of the segment.* For a uniformly elliptic coefficient field {lean}`a` with
+upper constant $`\Lambda`, the contraction of the weak Hessian of $`u \in W^{2,p}(\Omega)` with
+$`a - I` is an $`L^p(\Omega)` function of norm at most $`(n + 1)^2 (\Lambda + 1) \|D^2u\|`. -/
 private theorem exists_lp_contraction_sub_one {lam Lam : ℝ} (ha : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam) {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Ω p 2) :
@@ -175,8 +185,8 @@ private theorem exists_lp_contraction_sub_one {lam Lam : ℝ} (ha : AEStronglyMe
     Lp.norm_eq_lpNorm_of_ae_eq EventuallyEq.rfl]
   exact hle
 
-/-- `(L₁ - L₀) z` is the contraction of `D²z` with `a - I`, for `L₀ = Δ - μ` and
-`L₁ = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ - μ` on `W^{2,p}(Ω)`. -/
+/-- $`(L_1 - L_0) z` is the contraction of $`D^2z` with $`a - I`, for $`L_0 = \Delta - \mu` and
+$`L_1 = \sum_{ij} a_{ij} \partial_i\partial_j - \mu` on $`W^{2,p}(\Omega)`. -/
 private theorem coeFn_sub_ae_eq_contraction_sub_one {μ : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {L₀ L₁ : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Ω p 2 →L[ℝ]
@@ -195,8 +205,9 @@ private theorem coeFn_sub_ae_eq_contraction_sub_one {μ : ℝ}
     contraction_one, traceCLM_apply]
   ring
 
-/-- The equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f` holds almost everywhere on `Ω` exactly when `L₁ u = f`
-almost everywhere on `Ω`, for an operator `L₁` given by the left-hand side. -/
+/-- The equation $`\sum_{ij} a_{ij} \partial_i\partial_j u - \mu u = f` holds almost everywhere on
+{lean}`Ω` exactly when {lean}`L₁ u = f` almost everywhere on {lean}`Ω`, for an operator {lean}`L₁`
+given by the left-hand side. -/
 theorem ae_sum_mul_inner_sub_mul_eq_iff_coeFn_ae_eq {μ : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {L₁ : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Ω p 2 →L[ℝ]
@@ -216,7 +227,7 @@ theorem ae_sum_mul_inner_sub_mul_eq_iff_coeFn_ae_eq {μ : ℝ}
 
 /-! ### One threshold for the whole segment -/
 
-/-- Along the segment, `t a + (1 - t) I = (s a + (1 - s) I) + (t - s) (a - I)`. -/
+/-- Along the segment, $`t a + (1 - t) I = (s a + (1 - s) I) + (t - s) (a - I)`. -/
 private theorem contraction_smul_add_one_sub_smul_one (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (s t : ℝ) (G : EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (n + 1))) :
     contraction (t • A + (1 - t) • 1) G =
@@ -226,9 +237,10 @@ private theorem contraction_smul_add_one_sub_smul_one (A : Matrix (Fin (n + 1)) 
     abel
   rw [h, contraction_add, contraction_smul, _root_.add_apply, _root_.smul_apply, smul_eq_mul]
 
-/-- The shifted estimate `μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖f‖` with the coefficients `b`, for every
-`Ω` of the family `𝒪`, every `u ∈ W^{2,p}(Ω)` whose first-order part lies in `W^{1,p}_0(Ω)` and
-every `f ∈ Lᵖ(Ω)` with `∑ᵢⱼ bᵢⱼ ∂ᵢ∂ⱼu - μ u = f`. -/
+/-- The shifted estimate $`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|f\|` with the
+coefficients {lean}`b`, for every $`\Omega` of the family {lean}`𝒪`, every $`u \in W^{2,p}(\Omega)`
+whose first-order part lies in $`W^{1,p}_0(\Omega)` and every $`f \in L^p(\Omega)` with
+$`\sum_{ij} b_{ij} \partial_i\partial_j u - \mu u = f`. -/
 private abbrev ShiftedEstimate (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (𝒪 : Opens (EuclideanSpace ℝ (Fin (n + 1))) → Prop)
     (b : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (μ C : ℝ) : Prop :=
@@ -240,10 +252,11 @@ private abbrev ShiftedEstimate (p : ℝ≥0∞) [Fact (1 ≤ p)]
       μ * ‖Wkp.value 2 u‖ + √μ * ‖Wkp.iteratedGradient 0 (Wkp.lowerOrder 1 u)‖ +
         ‖Wkp.iteratedGradient 1 u‖ ≤ C * ‖f‖
 
-/-- **The estimate passes along the segment.** Suppose that `u ∈ W^{2,p}(Ω)` satisfies the shifted
-estimate `μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖f'‖` whenever `∑ᵢⱼ (aₜ)ᵢⱼ ∂ᵢ∂ⱼu - μ u = f'`, for the
-coefficients `aₜ = t a + (1 - t) I`. If the contraction of `D²u` with `a - I` has norm at most
-`K ‖D²u‖` and `C K |t - s| ≤ 1 / 2`, then the estimate holds for `aₛ` with the constant `2 C`: the
+/-- *The estimate passes along the segment.* Suppose that $`u \in W^{2,p}(\Omega)` satisfies the
+shifted estimate $`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|f'\|` whenever
+$`\sum_{ij} (a_t)_{ij} \partial_i\partial_j u - \mu u = f'`, for the coefficients
+$`a_t = t a + (1 - t) I`. If the contraction of $`D^2u` with $`a - I` has norm at most $`K \|D^2u\|`
+and $`C K |t - s| \le 1 / 2`, then the estimate holds for $`a_s` with the constant $`2 C`: the
 change of coefficients is absorbed by the Hessian term. -/
 private theorem mul_norm_add_le_two_mul_of_abs_sub_le {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : Wkp (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))) Ω p 2} {μ C K s t : ℝ}
@@ -291,9 +304,9 @@ private theorem mul_norm_add_le_two_mul_of_abs_sub_le {Ω : Opens (EuclideanSpac
   have := hX.trans (mul_le_mul_of_nonneg_left htri hC)
   linarith
 
-/-- **One threshold for the whole segment.** If for each `t ∈ [0, 1]` the shifted estimate with the
-coefficients `t a + (1 - t) I` and the constant `C` holds for every `μ` above a threshold, then one
-threshold serves every `t ∈ [0, 1]`, with the constant `2 C`. -/
+/-- *One threshold for the whole segment.* If for each $`t \in [0, 1]` the shifted estimate with the
+coefficients $`t a + (1 - t) I` and the constant {lean}`C` holds for every $`\mu` above a threshold,
+then one threshold serves every $`t \in [0, 1]`, with the constant $`2 C`. -/
 private theorem exists_forall_shiftedEstimate {lam Lam : ℝ} (ha : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam) {𝒪 : Opens (EuclideanSpace ℝ (Fin (n + 1))) → Prop}
     {C : ℝ} (hC : 0 ≤ C) (h : ∀ t ∈ Icc (0 : ℝ) 1, ∃ lam₀ : ℝ, ∀ μ : ℝ, lam₀ ≤ μ →
@@ -326,12 +339,13 @@ private theorem exists_forall_shiftedEstimate {lam Lam : ℝ} (ha : AEStronglyMe
     isCompact_Icc.mem_prod_nhdsSet_of_forall hloc
   exact eventually_atTop.1 (hall.curry.mono fun _ h => h.self_of_nhdsSet)
 
-/-- **The segment from `Δ - μ` under one estimate.** Let `a` be uniformly elliptic with constants
-`λ, Λ` and let `𝒪` be a family of open sets of `ℝ^{n+1}`. If for every `μ ≥ λ₁` and `t ∈ [0, 1]`
-the shifted estimate with the coefficients `t a + (1 - t) I` holds with the constant `C` on every
-`Ω` of `𝒪`, then for such `μ` the operators `L₀ u = tr D²u - μ u` and
-`L₁ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` satisfy `‖(L₁ - L₀) u‖ ≤ K ‖u‖` and
-`μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖(1 - t) L₀ u + t L₁ u‖`. -/
+/-- *The segment from $`\Delta - \mu` under one estimate.* Let {lean}`a` be uniformly elliptic with
+constants $`\lambda, \Lambda` and let {lean}`𝒪` be a family of open sets of $`\mathbb{R}^{n+1}`. If
+for every $`\mu \ge \lambda_1` and $`t \in [0, 1]` the shifted estimate with the coefficients
+$`t a + (1 - t) I` holds with the constant {lean}`C` on every $`\Omega` of {lean}`𝒪`, then for such
+$`\mu` the operators $`L_0 u = tr D^2u - \mu u` and
+$`L_1 u = \sum_{ij} a_{ij} \partial_i\partial_j u - \mu u` satisfy $`\|(L_1 - L_0) u\| \le K \|u\|`
+and $`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|(1 - t) L_0 u + t L_1 u\|`. -/
 private theorem exists_forall_mul_norm_add_le_lineMap {lam Lam : ℝ}
     (ha : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam)
     {𝒪 : Opens (EuclideanSpace ℝ (Fin (n + 1))) → Prop} {C lam₁ : ℝ}
@@ -378,21 +392,25 @@ private theorem exists_forall_mul_norm_add_le_lineMap {lam Lam : ℝ}
       contraction_smul, _root_.add_apply, _root_.smul_apply]
     ring
 
-/-- **The segment from `Δ - μ` with one bound.** Let `a` be uniformly elliptic with constants
-`λ, Λ` and have vanishing mean oscillation, and let `𝒪` be a family of open sets of `ℝ^{n+1}`.
-Suppose that for every coefficient field `b` uniformly elliptic with the constants `min λ 1` and
-`max Λ 1` and of vanishing mean oscillation, the shifted estimate
+/-- *The segment from $`\Delta - \mu` with one bound.* Let {lean}`a` be uniformly elliptic with
+constants $`\lambda, \Lambda` and have vanishing mean oscillation, and let {lean}`𝒪` be a family of
+open sets of $`\mathbb{R}^{n+1}`. Suppose that for every coefficient field $`b` uniformly elliptic
+with the constants $`\min \lambda 1` and $`\max \Lambda 1` and of vanishing mean oscillation, the
+shifted estimate
 
-`μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖f‖` whenever `∑ᵢⱼ bᵢⱼ ∂ᵢ∂ⱼu - μ u = f`
+$`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|f\|` whenever
+$`\sum_{ij} b_{ij} \partial_i\partial_j u - \mu u = f`
 
-holds for every `u ∈ W^{2,p}(Ω)` whose first-order part lies in `W^{1,p}_0(Ω)`, for every `Ω` of
-`𝒪` and every `μ` above a threshold depending on `b` but not on `Ω`. Then there are constants
-`K, C' ≥ 0` and `λ₀ ≥ 1` such that for every `μ ≥ λ₀` and `Ω` of `𝒪` the operators
-`L₀ u = tr D²u - μ u` and `L₁ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` from `W^{2,p}(Ω)` to `Lᵖ(Ω)` satisfy
-`‖(L₁ - L₀) u‖ ≤ K ‖u‖`, and `‖u‖ ≤ C' ‖(1 - t) L₀ u + t L₁ u‖` for every `t ∈ [0, 1]` and every
-`u` whose first-order part lies in `W^{1,p}_0(Ω)`. When the estimate is stated in terms of the
-VMO modulus, the threshold is that of the estimate and the constant is `(1 + μ⁻¹) C`, where `C`
-is the estimate's constant (`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`). -/
+holds for every $`u \in W^{2,p}(\Omega)` whose first-order part lies in $`W^{1,p}_0(\Omega)`, for
+every $`\Omega` of {lean}`𝒪` and every $`\mu` above a threshold depending on $`b` but not on
+$`\Omega`. Then there are constants $`K, C' \ge 0` and $`\lambda_0 \ge 1` such that for every
+$`\mu \ge \lambda_0` and $`\Omega` of {lean}`𝒪` the operators $`L_0 u = tr D^2u - \mu u` and
+$`L_1 u = \sum_{ij} a_{ij} \partial_i\partial_j u - \mu u` from $`W^{2,p}(\Omega)` to $`L^p(\Omega)`
+satisfy $`\|(L_1 - L_0) u\| \le K \|u\|`, and $`\|u\| \le C' \|(1 - t) L_0 u + t L_1 u\|` for every
+$`t \in [0, 1]` and every $`u` whose first-order part lies in $`W^{1,p}_0(\Omega)`. When the
+estimate is stated in terms of the VMO modulus, the threshold is that of the estimate and the
+constant is $`(1 + \mu^{-1}) C`, where {lean}`C` is the estimate's constant
+({forward}`TauCeti.PDE.exists_forall_norm_le_lineMap_of_vmoModulus_le`). -/
 theorem exists_forall_norm_le_lineMap_of_memVMO {lam Lam : ℝ}
     (hvmo : MemVMO (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume)
     (hell : UniformlyEllipticOn univ a lam Lam)
@@ -437,27 +455,30 @@ theorem exists_forall_norm_le_lineMap_of_memVMO {lam Lam : ℝ}
     (Wkp.norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm ((le_max_right _ _).trans hμ)
       u).trans (hest' t ht u hu)⟩
 
-/-- **The segment from `Δ - μ`, explicit in the VMO modulus.** Let `a` be locally integrable and
-uniformly elliptic with constants `λ, Λ`, let `r` be a radius at which its VMO modulus satisfies
-`η_a(r) ≤ η`, and let `𝒪` be a family of open sets of `ℝ^{n+1}`. Suppose that for every locally
-integrable coefficient field `b` uniformly elliptic with the constants `min λ 1` and `max Λ 1` and
-with `η_b(r) ≤ η`, the shifted estimate
+/-- *The segment from $`\Delta - \mu`, explicit in the VMO modulus.* Let {lean}`a` be locally
+integrable and uniformly elliptic with constants $`\lambda, \Lambda`, let {lean}`r` be a radius at
+which its VMO modulus satisfies $`\eta_a(r) \le \eta`, and let {lean}`𝒪` be a family of open sets of
+$`\mathbb{R}^{n+1}`. Suppose that for every locally integrable coefficient field $`b` uniformly
+elliptic with the constants $`\min \lambda 1` and $`\max \Lambda 1` and with $`\eta_b(r) \le \eta`,
+the shifted estimate
 
-`μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖ ≤ C ‖f‖` whenever `∑ᵢⱼ bᵢⱼ ∂ᵢ∂ⱼu - μ u = f`
+$`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\| \le C \|f\|` whenever
+$`\sum_{ij} b_{ij} \partial_i\partial_j u - \mu u = f`
 
-holds for every `u ∈ W^{2,p}(Ω)` whose first-order part lies in `W^{1,p}_0(Ω)`, for every `Ω` of
-`𝒪` and every `μ ≥ λ₁`. Then there is `K ≥ 0` such that for every `μ ≥ λ₁` with `μ > 0` and every
-`Ω` of `𝒪` the operators `L₀ u = tr D²u - μ u` and `L₁ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u` from
-`W^{2,p}(Ω)` to `Lᵖ(Ω)` satisfy `‖(L₁ - L₀) u‖ ≤ K ‖u‖`, and
+holds for every $`u \in W^{2,p}(\Omega)` whose first-order part lies in $`W^{1,p}_0(\Omega)`, for
+every $`\Omega` of {lean}`𝒪` and every $`\mu \ge \lambda_1`. Then there is $`K \ge 0` such that for
+every $`\mu \ge \lambda_1` with $`\mu > 0` and every $`\Omega` of {lean}`𝒪` the operators
+$`L_0 u = tr D^2u - \mu u` and $`L_1 u = \sum_{ij} a_{ij} \partial_i\partial_j u - \mu u` from
+$`W^{2,p}(\Omega)` to $`L^p(\Omega)` satisfy $`\|(L_1 - L_0) u\| \le K \|u\|`, and
 
-`‖u‖ ≤ (1 + μ⁻¹) C ‖(1 - t) L₀ u + t L₁ u‖`
+$`\|u\| \le (1 + \mu^{-1}) C \|(1 - t) L_0 u + t L_1 u\|`
 
-for every `t ∈ [0, 1]` and every `u` whose first-order part lies in `W^{1,p}_0(Ω)`.
+for every $`t \in [0, 1]` and every $`u` whose first-order part lies in $`W^{1,p}_0(\Omega)`.
 
-The threshold is the `λ₁` of the hypothesis: the coefficients `t a + (1 - t) I` have VMO modulus
-`t η_a ≤ η`, so the hypothesis covers the whole segment at once. For coefficients of vanishing mean
-oscillation with a threshold depending on each field, see
-`TauCeti.PDE.exists_forall_norm_le_lineMap_of_memVMO`. -/
+The threshold is the $`\lambda_1` of the hypothesis: the coefficients $`t a + (1 - t) I` have VMO
+modulus $`t \eta_a \le \eta`, so the hypothesis covers the whole segment at once. For coefficients
+of vanishing mean oscillation with a threshold depending on each field, see
+{name}`TauCeti.PDE.exists_forall_norm_le_lineMap_of_memVMO`. -/
 theorem exists_forall_norm_le_lineMap_of_vmoModulus_le {lam Lam : ℝ}
     (hloc : LocallyIntegrable (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume)
     (hell : UniformlyEllipticOn univ a lam Lam) {r : ℝ} {η : ℝ≥0∞}
@@ -507,15 +528,18 @@ theorem exists_forall_norm_le_lineMap_of_vmoModulus_le {lam Lam : ℝ}
 
 /-! ### Agreement across exponents along the segment -/
 
-/-- **Agreement across exponents along the segment.** On an open set `Ω`, let `L₀ = Δ - μ` and
-`L₁ = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ - μ` on `W^{2,p}(Ω)`, and `L₀'`, `L₁'` the same operators on `W^{2,r}(Ω)`.
-Suppose that both segments are bounded below on the functions vanishing on `∂Ω`, that `L₀` and `L₀'`
-map these functions onto `Lᵖ(Ω)` and `Lʳ(Ω)`, and that solutions of `L₀ v = L₀' w` vanishing on `∂Ω`
-agree. Then solutions `u ∈ W^{2,p}(Ω)` and `w ∈ W^{2,r}(Ω)`, both vanishing on `∂Ω`, of
+/-- *Agreement across exponents along the segment.* On an open set {lean}`Ω`, let
+$`L_0 = \Delta - \mu` and $`L_1 = \sum_{ij} a_{ij} \partial_i\partial_j - \mu` on
+$`W^{2,p}(\Omega)`, and {lean}`L₀'`, {lean}`L₁'` the same operators on $`W^{2,r}(\Omega)`. Suppose
+that both segments are bounded below on the functions vanishing on $`\partial\Omega`, that
+{lean}`L₀` and {lean}`L₀'` map these functions onto $`L^p(\Omega)` and $`L^r(\Omega)`, and that
+solutions of $`L_0 v = L_0' w` vanishing on $`\partial\Omega` agree. Then solutions
+$`u \in W^{2,p}(\Omega)` and $`w \in W^{2,r}(\Omega)`, both vanishing on $`\partial\Omega`, of
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` almost everywhere on `Ω`
+$`\sum_{ij} a_{ij} \partial_i\partial_j u - \mu u = \sum_{ij} a_{ij} \partial_i\partial_j w - \mu w`
+almost everywhere on {lean}`Ω`
 
-agree almost everywhere on `Ω`. -/
+agree almost everywhere on {lean}`Ω`. -/
 theorem value_ae_eq_of_sum_mul_inner_sub_mul_ae_eq_of_forall_norm_le_lineMap {r : ℝ≥0∞}
     [Fact (1 ≤ r)] {μ K K' C C' : ℝ} (hK : 0 ≤ K) (hK' : 0 ≤ K') (hC : 0 ≤ C) (hC' : 0 ≤ C')
     {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}

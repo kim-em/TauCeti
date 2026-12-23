@@ -8,40 +8,48 @@ module
 public import TauCeti.Analysis.PDE.Regularity.HolderContinuity
 import TauCeti.Analysis.PDE.Regularity.Classical
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scaling of De Giorgi's Hölder estimate is forced
 
-De Giorgi's theorem (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`) bounds the Hölder
-constant of a weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` on a set `K` whose closed
-`R`-thickening lies in `Ω` by
+De Giorgi's theorem ({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`) bounds the
+Hölder constant of a weak solution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = 0`
+on a set $`K` whose closed $`R`-thickening lies in $`\Omega` by
 
-`C R^(-α - n/2) ‖u‖_{L²(Ω)}`,
+$`C R^{-\alpha - n/2} \|u\|_{L^2(\Omega)}`,
 
-with `α` and `C` depending only on `λ`, `Λ`, the dimension `n` and the normalization of the
-additive Haar measure `mu`. This file shows that the power `R^(-α - n/2)` of the distance to the
-boundary cannot be changed, and in particular cannot be dropped.
+with $`\alpha` and $`C` depending only on $`\lambda`, $`\Lambda`, the dimension $`n` and the
+normalization of the additive Haar measure $`\mu`. This file shows that the power
+$`R^{-\alpha - n/2}` of the distance to the boundary cannot be changed, and in particular cannot be
+dropped.
 
-* On the balls `B(0, r)` with `K` the closed ball of radius `r/2` about `0`, for every exponent
-  `α ≥ 0` and every power `β ≠ α + n/2` there is no constant `C` such that every weak solution on
-  `B(0, r)` is `α`-Hölder on that closed ball with constant `C r^(-β) ‖u‖_{L²(B(0, r))}`
-  (`TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_closedBall`). This holds for
-  every pair of ellipticity constants `0 < λ ≤ Λ`, in every dimension `n ≥ 1`.
+* On the balls $`B(0, r)` with $`K` the closed ball of radius $`r/2` about $`0`, for every exponent
+  $`\alpha \ge 0` and every power $`\beta \ne \alpha + n/2` there is no constant $`C` such that
+  every weak solution on $`B(0, r)` is $`\alpha`-Hölder on that closed ball with constant
+  $`C r^{-\beta} \|u\|_{L^2(B(0, r))}`
+  ({forward}`TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_closedBall`). This
+  holds for every pair of ellipticity constants $`0 < \lambda \le \Lambda`, in every dimension
+  $`n \ge 1`.
 * Consequently De Giorgi's theorem on compact sets
-  (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact`) cannot carry a constant
-  of the form `C ‖u‖_{L²(Ω)}` with `C` independent of `Ω` and `K`
-  (`TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_of_isCompact`): its constant
-  must depend on the distance from `K` to `∂Ω`.
+  ({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact`) cannot carry a
+  constant of the form $`C \|u\|_{L^2(\Omega)}` with $`C` independent of $`\Omega` and $`K`
+  ({forward}`TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_of_isCompact`): its
+  constant must depend on the distance from $`K` to $`\partial\Omega`.
 
-The witness is the coordinate function `u(x) = xᵢ`, a weak solution of `-λ Δu = 0`. On `B(0, r)` its
-`L²` norm is at most `r^(1 + n/2) |B(0, 1)|^(1/2)`, while its values at `± (r/2) eᵢ`, at distance
-`r`, differ by `r`. A Hölder bound with constant `C r^(-β) ‖u‖_{L²}` would therefore force
-`1 ≤ C |B(0, 1)|^(1/2) r^(α + n/2 - β)`, which fails as `r → 0` when `β < α + n/2` and as `r → ∞`
-when `β > α + n/2`. With `β = α + n/2` the two sides scale alike, as in De Giorgi's theorem.
+The witness is the coordinate function $`u(x) = x_i`, a weak solution of $`-\lambda \Delta u = 0`.
+On $`B(0, r)` its $`L^2` norm is at most $`r^{1 + n/2} |B(0, 1)|^{1/2}`, while its values at
+$`\pm (r/2) e_i`, at distance $`r`, differ by $`r`. A Hölder bound with constant
+$`C r^{-\beta} \|u\|_{L^2}` would therefore force
+$`1 \le C |B(0, 1)|^{1/2} r^{\alpha + n/2 - \beta}`, which fails as $`r \to 0` when
+$`\beta < \alpha + n/2` and as $`r \to \infty` when $`\beta > \alpha + n/2`. With
+$`\beta = \alpha + n/2` the two sides scale alike, as in De Giorgi's theorem.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.22.
 -/
 
@@ -60,8 +68,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {lam Lam : ℝ}
 
 omit [DecidableEq ι] in
-/-- The `L²` norm of the coordinate function `x ↦ xᵢ` on the ball `B(0, r)` is at most
-`r ^ (1 + n/2) |B(0, 1)|^(1/2)`, since `|xᵢ| ≤ r` there and `|B(0, r)| = r ^ n |B(0, 1)|`. -/
+/-- The $`L^2` norm of the coordinate function $`x \mapsto x_i` on the ball $`B(0, r)` is at most
+$`r^{1 + n/2} |B(0, 1)|^{1/2}`, since $`|x_i| \le r` there and $`|B(0, r)| = r^n |B(0, 1)|`. -/
 private theorem sqrt_setIntegral_ball_apply_sq_le {r : ℝ} (hr : 0 < r) (i : ι) :
     √(∫ x in ball (0 : EuclideanSpace ℝ ι) r, x i ^ 2 ∂mu) ≤
       r ^ (1 + (Fintype.card ι : ℝ) / 2) * √(mu.real (ball 0 1)) := by
@@ -81,10 +89,11 @@ private theorem sqrt_setIntegral_ball_apply_sq_le {r : ℝ} (hr : 0 < r) (i : ι
     _ = r ^ (1 + (Fintype.card ι : ℝ) / 2) * √(mu.real (ball 0 1)) := by
       rw [Real.rpow_one_add' hr.le (by positivity), mul_assoc]
 
-/-- **The coordinate function as a weak solution.** On the ball `B(0, r)`, `r > 0`, the coordinate
-function `x ↦ xᵢ` is a weak solution `u ∈ H¹(B(0, r))` of `-∂ⱼ(c ∂ⱼu) = 0` for the constant
-coefficient field `c I`. Its precise representative is `xᵢ` on `B(0, r)`, and its `L²` norm is at
-most `r ^ (1 + n/2) |B(0, 1)|^(1/2)`. -/
+/-- *The coordinate function as a weak solution.* On the ball $`B(0, r)`, $`r > 0`, the coordinate
+function $`x \mapsto x_i` is a weak solution $`u \in H^1(B(0, r))` of
+$`-\partial_j(c \partial_j u) = 0` for the constant coefficient field $`c I`. Its precise
+representative is $`x_i` on $`B(0, r)`, and its $`L^2` norm is at most
+$`r^{1 + n/2} |B(0, 1)|^{1/2}`. -/
 private theorem exists_w1p_eqOn_preciseRepresentative_apply {r : ℝ} (hr : 0 < r) (c : ℝ)
     (i : ι) :
     ∃ u : W1p mu ⟨ball 0 r, isOpen_ball⟩ 2,
@@ -125,16 +134,17 @@ private theorem exists_w1p_eqOn_preciseRepresentative_apply {r : ℝ} (hr : 0 < 
   rw [integral_congr_ae hsq]
   exact sqrt_setIntegral_ball_apply_sq_le hr i
 
-/-- **The scaling of De Giorgi's estimate on balls is forced.** Let `n ≥ 1` be the dimension, let
-`0 < λ ≤ Λ`, let `α ≥ 0` and let `β ≠ α + n/2`. There is no constant `C` such that for every
-`r > 0`, every measurable coefficient field `a` uniformly elliptic on `B(0, r)` with constants
-`λ, Λ` and every weak solution `u ∈ H¹(B(0, r))` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0`, the precise representative
-of `u` is `α`-Hölder on the closed ball of radius `r/2` about `0` with constant
-`C r^(-β) ‖u‖_{L²(B(0, r))}`.
+/-- *The scaling of De Giorgi's estimate on balls is forced.* Let $`n \ge 1` be the dimension, let
+$`0 < \lambda \le \Lambda`, let $`\alpha \ge 0` and let $`\beta \ne \alpha + n/2`. There is no
+constant $`C` such that for every $`r > 0`, every measurable coefficient field $`a` uniformly
+elliptic on $`B(0, r)` with constants $`\lambda, \Lambda` and every weak solution
+$`u \in H^1(B(0, r))` of $`-\partial_i(a^{ij} \partial_j u) = 0`, the precise representative of $`u`
+is {lean}`α`-Hölder on the closed ball of radius $`r/2` about $`0` with constant
+$`C r^{-\beta} \|u\|_{L^2(B(0, r))}`.
 
-The coordinate function `xᵢ`, a weak solution for `a = λ I`, violates every such bound for a
-suitable radius. For the De Giorgi exponent `α` and `β = α + n/2` such a bound holds, by
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative` with `R = r/4`. -/
+The coordinate function $`x_i`, a weak solution for $`a = \lambda I`, violates every such bound for
+a suitable radius. For the De Giorgi exponent {lean}`α` and $`\beta = \alpha + n/2` such a bound
+holds, by {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative` with $`R = r/4`. -/
 theorem not_exists_forall_holderOnWith_preciseRepresentative_closedBall [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) {α : ℝ≥0} {β : ℝ}
     (hβ : β ≠ α + (Fintype.card ι : ℝ) / 2) :
@@ -194,17 +204,19 @@ theorem not_exists_forall_holderOnWith_preciseRepresentative_closedBall [Nonempt
       (by rw [hK, mul_assoc _ (r ^ γ), ← hpow]; ring))
   nlinarith
 
-/-- **De Giorgi's estimate on compact sets needs the distance to the boundary.** Let `n ≥ 1` be
-the dimension, let `0 < λ ≤ Λ` and let `α ≥ 0`. There is no constant `C` such that for every open
-`Ω`, every measurable coefficient field `a` uniformly elliptic on `Ω` with constants `λ, Λ`, every
-weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = 0` and every compact `K ⊆ Ω`, the precise
-representative of `u` is `α`-Hölder on `K` with constant `C ‖u‖_{L²(Ω)}`.
+/-- *De Giorgi's estimate on compact sets needs the distance to the boundary.* Let $`n \ge 1` be the
+dimension, let $`0 < \lambda \le \Lambda` and let $`\alpha \ge 0`. There is no constant $`C` such
+that for every open $`\Omega`, every measurable coefficient field $`a` uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, every weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = 0` and every compact $`K \subseteq \Omega`, the precise
+representative of $`u` is {lean}`α`-Hölder on $`K` with constant $`C \|u\|_{L^2(\Omega)}`.
 
 So the Hölder constant on compact sets in
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact` necessarily depends on `K`
-and `Ω`; through `TauCeti.PDE.exists_holderOnWith_preciseRepresentative` it is
-`C R^(-α - n/2) ‖u‖_{L²(Ω)}` when the closed `R`-thickening of `K` lies in `Ω`. This is the case
-`β = 0` of `TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_closedBall`. -/
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_isCompact` necessarily depends on
+$`K` and $`\Omega`; through {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative` it is
+$`C R^{-\alpha - n/2} \|u\|_{L^2(\Omega)}` when the closed $`R`-thickening of $`K` lies in
+$`\Omega`. This is the case $`\beta = 0` of
+{name}`TauCeti.PDE.not_exists_forall_holderOnWith_preciseRepresentative_closedBall`. -/
 theorem not_exists_forall_holderOnWith_preciseRepresentative_of_isCompact [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (α : ℝ≥0) :
     ¬ ∃ C : ℝ, ∀ {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

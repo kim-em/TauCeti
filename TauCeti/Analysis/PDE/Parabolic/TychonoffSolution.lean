@@ -21,59 +21,76 @@ import TauCeti.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Analysis.SpecificLimits.SqrtFactorial
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tychonoff's example of non-uniqueness for the heat equation
 
-Functions `u : ℝ → ℝ → ℝ` take the time first, so `u t` is the spatial slice at time `t`, and the
-heat equation `∂ₜu = ∂ₓ²u` reads `deriv (fun s ↦ u s x) t = iteratedDeriv 2 (u t) x`.
+Functions $`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, so $`u(t)` is the
+spatial slice at time $`t`, and the heat equation $`\partial_t u = \partial_x^2 u` reads
+{lean}`∀ (u : ℝ → ℝ → ℝ) (t x : ℝ), deriv (fun s ↦ u s x) t = iteratedDeriv 2 (u t) x`.
 
 Tychonoff's comparison principle
-(`TauCeti.PDE.nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp`) shows that a solution of the
-Cauchy problem bounded by `C exp (a x²)` is determined by its initial values. This file proves that
-the growth condition cannot be dropped: Tychonoff's series
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.Tychonoff")}`TauCeti.PDE.nonpos_of_deriv_le_iteratedDeriv_two_of_le_mul_exp`)
+shows that a solution of the Cauchy problem bounded by $`C \exp(a x^2)` is determined by its initial
+values. This file proves that the growth condition cannot be dropped: Tychonoff's series
 
-`u(t, x) = ∑ₖ φ⁽ᵏ⁾(t) x²ᵏ / (2k)!`,  `φ(t) = exp (-1 / t²)` for `t > 0`, `φ(t) = 0` for `t ≤ 0`,
+$`u(t, x) = \sum_k \varphi^{(k)}(t) x^{2k} / (2k)!`, $`\varphi(t) = \exp (-1 / t^2)` for $`t > 0`,
+$`\varphi(t) = 0` for $`t \le 0`,
 
-is a smooth solution of the heat equation on all of `ℝ²` which vanishes for `t ≤ 0`, while
-`u(t, 0) = exp (-1 / t²) > 0` for `t > 0`. Formally `∂ₓ²` maps the term `φ⁽ᵏ⁺¹⁾ x²⁽ᵏ⁺¹⁾ / (2k + 2)!`
-to `φ⁽ᵏ⁺¹⁾ x²ᵏ / (2k)!`, which is `∂ₜ` of the term `φ⁽ᵏ⁾ x²ᵏ / (2k)!`.
+is a smooth solution of the heat equation on all of $`\mathbb{R}^2` which vanishes for $`t \le 0`,
+while $`u(t, 0) = \exp (-1 / t^2) > 0` for $`t > 0`. Formally $`\partial_x^2` maps the term
+$`\varphi^{(k+1)} x^{2(k+1)} / (2k + 2)!` to $`\varphi^{(k+1)} x^{2k} / (2k)!`, which is
+$`\partial_t` of the term $`\varphi^{(k)} x^{2k} / (2k)!`.
 
 ## The argument
 
-For `t > 0` the function `ζ ↦ exp (-1 / ζ²)` is holomorphic on the disc of radius `t / 2` about
-`t`, and on its boundary `Re ζ⁻² ≥ 2 / (9 t²)`. Cauchy's estimate gives
-`|φ⁽ⁿ⁾(t)| ≤ n! (2/t)ⁿ exp (-2 / (9 t²))`, and maximising over `t` the Gevrey bound
-`|φ⁽ⁿ⁾(t)| ≤ 3ⁿ n! √(n!)` for all `t`. The first bound also shows that every derivative vanishes to
-second order as `t → 0⁺`, which proves that `φ` is smooth with `φ⁽ⁿ⁾ = 0` on `(-∞, 0]`.
+For $`t > 0` the function $`\zeta \mapsto \exp (-1 / \zeta^2)` is holomorphic on the disc of radius
+$`t / 2` about $`t`, and on its boundary $`\operatorname{Re} \zeta^{-2} \ge 2 / (9 t^2)`. Cauchy's
+estimate gives $`|\varphi^{(n)}(t)| \le n! (2/t)^n \exp (-2 / (9 t^2))`, and maximising over $`t`
+the Gevrey bound $`|\varphi^{(n)}(t)| \le 3^n n! \sqrt{n!}` for all $`t`. The first bound also shows
+that every derivative vanishes to second order as $`t \to 0^+`, which proves that $`\varphi` is
+smooth with $`\varphi^{(n)} = 0` on $`(-\infty, 0]`.
 
-Since `(2k)! ≥ (k!)²`, the Gevrey bound makes the series of every termwise derivative `∂ₜʲ∂ₓᵐ`
-converge uniformly for `x` in a bounded set, with terms of size `ρᵏ / √(k!)`. The termwise
-derivatives in `t` and in `x` (`hasDerivAt_tsum`) give the heat equation, and these locally
-summable bounds give joint smoothness (`TauCeti.contDiff_tsum_of_locally_summable`).
+Since $`(2k)! \ge (k!)^2`, the Gevrey bound makes the series of every termwise derivative
+$`\partial_t^j \partial_x^m` converge uniformly for $`x` in a bounded set, with terms of size
+$`\rho^k / \sqrt{k!}`. The termwise derivatives in $`t` and in $`x` ({name}`hasDerivAt_tsum`) give
+the heat equation, and these locally summable bounds give joint smoothness
+({name}`TauCeti.contDiff_tsum_of_locally_summable`).
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `tychonoffProfile`: the profile `φ`.
-* `contDiff_tychonoffProfile`, `iteratedDeriv_tychonoffProfile_of_nonpos`: `φ` is smooth and flat
-  on `(-∞, 0]`.
-* `abs_iteratedDeriv_tychonoffProfile_le_of_pos`, `abs_iteratedDeriv_tychonoffProfile_le`: the
-  Cauchy and Gevrey bounds for the derivatives of `φ`.
-* `tychonoffSolution`: Tychonoff's series, with its defining formula `tychonoffSolution_eq_tsum`,
-  and `summable_tychonoffSolution`, its convergence.
-* `contDiff_uncurry_tychonoffSolution`: Tychonoff's solution is smooth on `ℝ²`.
-* `hasDerivAt_tychonoffSolution`: it solves the heat equation everywhere.
-* `tychonoffSolution_of_nonpos`, `tychonoffSolution_zero_right`: it vanishes for `t ≤ 0`, and
-  `u(t, 0) = φ(t)`.
-* `tychonoff_nonuniqueness`: these facts together.
+* {forward (full := TauCeti.PDE.tychonoffProfile)}`tychonoffProfile`: the profile $`\varphi`.
+* {forward (full := TauCeti.PDE.contDiff_tychonoffProfile)}`contDiff_tychonoffProfile`,
+  {forward (full := TauCeti.PDE.iteratedDeriv_tychonoffProfile_of_nonpos)}`iteratedDeriv_tychonoffProfile_of_nonpos`:
+  $`\varphi` is smooth and flat on $`(-\infty, 0]`.
+* {forward (full := TauCeti.PDE.abs_iteratedDeriv_tychonoffProfile_le_of_pos)}`abs_iteratedDeriv_tychonoffProfile_le_of_pos`,
+  {forward (full := TauCeti.PDE.abs_iteratedDeriv_tychonoffProfile_le)}`abs_iteratedDeriv_tychonoffProfile_le`:
+  the Cauchy and Gevrey bounds for the derivatives of $`\varphi`.
+* {forward (full := TauCeti.PDE.tychonoffSolution)}`tychonoffSolution`: Tychonoff's series, with its
+  defining formula
+  {forward (full := TauCeti.PDE.tychonoffSolution_eq_tsum)}`tychonoffSolution_eq_tsum`, and
+  {forward (full := TauCeti.PDE.summable_tychonoffSolution)}`summable_tychonoffSolution`, its
+  convergence.
+* {forward (full := TauCeti.PDE.contDiff_uncurry_tychonoffSolution)}`contDiff_uncurry_tychonoffSolution`:
+  Tychonoff's solution is smooth on $`\mathbb{R}^2`.
+* {forward (full := TauCeti.PDE.hasDerivAt_tychonoffSolution)}`hasDerivAt_tychonoffSolution`: it
+  solves the heat equation everywhere.
+* {forward (full := TauCeti.PDE.tychonoffSolution_of_nonpos)}`tychonoffSolution_of_nonpos`,
+  {forward (full := TauCeti.PDE.tychonoffSolution_zero_right)}`tychonoffSolution_zero_right`: it
+  vanishes for $`t \le 0`, and $`u(t, 0) = \varphi(t)`.
+* {forward (full := TauCeti.PDE.tychonoff_nonuniqueness)}`tychonoff_nonuniqueness`: these facts
+  together.
 
 ## References
 
-* A. Tychonoff, *Théorèmes d'unicité pour l'équation de la chaleur*, Mat. Sb. 42 (1935),
+* A. Tychonoff, _Théorèmes d'unicité pour l'équation de la chaleur_, Mat. Sb. 42 (1935),
   199–216.
-* S. Angenent, *The heat equation — Tychonov's solution*, lecture notes for Math 819,
+* S. Angenent, _The heat equation — Tychonov's solution_, lecture notes for Math 819,
   University of Wisconsin, 2016,
   https://people.math.wisc.edu/~angenent/819.2016f/heatequationTychonov.html
 -/
@@ -91,28 +108,29 @@ open scoped ContDiff
 
 /-! ### The profile -/
 
-/-- **Tychonoff's profile** `φ(t) = exp (-1 / t²)` for `t > 0` and `φ(t) = 0` for `t ≤ 0`. It is
-smooth on `ℝ`, vanishes with all its derivatives on `(-∞, 0]`, and its derivatives satisfy the
-Gevrey bound `|φ⁽ⁿ⁾(t)| ≤ 3ⁿ n! √(n!)` (`abs_iteratedDeriv_tychonoffProfile_le`). -/
+/-- *Tychonoff's profile* $`\varphi(t) = \exp (-1 / t^2)` for $`t > 0` and $`\varphi(t) = 0` for
+$`t \le 0`. It is smooth on $`\mathbb{R}`, vanishes with all its derivatives on $`(-\infty, 0]`, and
+its derivatives satisfy the Gevrey bound $`|\varphi^{(n)}(t)| \le 3^n n! \sqrt{n!}`
+({forward}`abs_iteratedDeriv_tychonoffProfile_le`). -/
 def tychonoffProfile (t : ℝ) : ℝ :=
   if 0 < t then Real.exp (-1 / t ^ 2) else 0
 
-/-- For `t > 0`, Tychonoff's profile is `exp (-1 / t²)`. -/
+/-- For $`t > 0`, Tychonoff's profile is $`\exp (-1 / t^2)`. -/
 theorem tychonoffProfile_of_pos {t : ℝ} (ht : 0 < t) :
     tychonoffProfile t = Real.exp (-1 / t ^ 2) := by
   simp [tychonoffProfile, ht]
 
-/-- Tychonoff's profile vanishes for `t ≤ 0`. -/
+/-- Tychonoff's profile vanishes for $`t \le 0`. -/
 theorem tychonoffProfile_of_nonpos {t : ℝ} (ht : t ≤ 0) : tychonoffProfile t = 0 := by
   simp [tychonoffProfile, ht.not_gt]
 
-/-- Tychonoff's profile is positive for `t > 0`. -/
+/-- Tychonoff's profile is positive for $`t > 0`. -/
 theorem tychonoffProfile_pos {t : ℝ} (ht : 0 < t) : 0 < tychonoffProfile t := by
   rw [tychonoffProfile_of_pos ht]
   exact Real.exp_pos _
 
-/-- The holomorphic function `ζ ↦ exp (-1 / ζ²)` on `ℂ \ {0}`, which extends the profile from
-`(0, ∞)`. -/
+/-- The holomorphic function $`\zeta \mapsto \exp (-1 / \zeta^2)` on $`\mathbb{C} \setminus \{0\}`,
+which extends the profile from $`(0, \infty)`. -/
 private def cprofile (z : ℂ) : ℂ :=
   Complex.exp (-1 / z ^ 2)
 
@@ -127,7 +145,8 @@ private theorem differentiableAt_iteratedDeriv_cprofile (n : ℕ) {z : ℂ} (hz 
   rw [iteratedDeriv_eq_iterate]
   exact (analyticOnNhd_cprofile.iterated_deriv n z hz).differentiableAt
 
-/-- On the circle `|ζ - t| = t / 2`, the real part of `ζ⁻²` is at least `2 / (9 t²)`. -/
+/-- On the circle $`|\zeta - t| = t / 2`, the real part of $`\zeta^{-2}` is at least $`2 / (9 t^2)`.
+-/
 private theorem le_re_inv_sq {t : ℝ} (ht : 0 < t) {z : ℂ} (hz : ‖z - t‖ = t / 2) :
     2 / (9 * t ^ 2) ≤ ((z ^ 2)⁻¹).re := by
   have hsq : (z.re - t) ^ 2 + z.im ^ 2 = t ^ 2 / 4 := by
@@ -141,8 +160,8 @@ private theorem le_re_inv_sq {t : ℝ} (ht : 0 < t) {z : ℂ} (hz : ‖z - t‖ 
   rw [div_le_div_iff₀ (by positivity) (by nlinarith [mul_pos hpos hpos])]
   nlinarith [sq_nonneg (z.re - 3 / 5 * t), mul_pos ht ht]
 
-/-- **Cauchy's estimate** for the holomorphic extension of the profile, on the disc of radius
-`t / 2` about `t > 0`. -/
+/-- *Cauchy's estimate* for the holomorphic extension of the profile, on the disc of radius
+$`t / 2` about $`t > 0`. -/
 private theorem norm_iteratedDeriv_cprofile_le (n : ℕ) {t : ℝ} (ht : 0 < t) :
     ‖iteratedDeriv n cprofile t‖ ≤ n ! * Real.exp (-2 / (9 * t ^ 2)) / (t / 2) ^ n := by
   have ht2 : 0 < t / 2 := by positivity
@@ -159,8 +178,8 @@ private theorem norm_iteratedDeriv_cprofile_le (n : ℕ) {t : ℝ} (ht : 0 < t) 
       neg_le_neg_iff]
     exact le_re_inv_sq ht (mem_sphere_iff_norm.1 hz)
 
-/-- The candidate for the `n`-th derivative of the profile: the real part of the `n`-th complex
-derivative of `ζ ↦ exp (-1 / ζ²)` for `t > 0`, and `0` for `t ≤ 0`. -/
+/-- The candidate for the {lean}`n`-th derivative of the profile: the real part of the {lean}`n`-th
+complex derivative of $`\zeta \mapsto \exp (-1 / \zeta^2)` for $`t > 0`, and $`0` for $`t \le 0`. -/
 private def profileDeriv (n : ℕ) (t : ℝ) : ℝ :=
   if 0 < t then (iteratedDeriv n cprofile t).re else 0
 
@@ -173,8 +192,8 @@ private theorem profileDeriv_zero : profileDeriv 0 = tychonoffProfile := by
   · rfl
 
 /-- The Gaussian factor of the Cauchy estimate absorbs powers:
-`(2 |y|)ⁿ exp (-(2/9) y²) ≤ 3ⁿ √(n!)`, the case `a = 2 / 9` of
-`TauCeti.abs_pow_mul_exp_neg_mul_sq_le`. -/
+$`(2 |y|)^n \exp (-(2/9) y^2) \le 3^n \sqrt{n!}`, the case $`a = 2 / 9` of
+{name}`TauCeti.abs_pow_mul_exp_neg_mul_sq_le`. -/
 private theorem two_mul_abs_pow_mul_exp_le (n : ℕ) (y : ℝ) :
     (2 * |y|) ^ n * Real.exp (-(2 / 9 * y ^ 2)) ≤ 3 ^ n * √(n ! : ℝ) := by
   have h4 : (2 * (2 / 9) : ℝ) ^ n = ((2 / 3) ^ n) ^ 2 := by
@@ -217,7 +236,7 @@ private theorem abs_profileDeriv_le_gevrey (n : ℕ) (t : ℝ) :
         mul_le_mul_of_nonneg_left (two_mul_abs_pow_mul_exp_le n t⁻¹) (by positivity)
     _ = 3 ^ n * n ! * √(n ! : ℝ) := by ring
 
-/-- The candidate derivatives vanish to second order at `0`. -/
+/-- The candidate derivatives vanish to second order at $`0`. -/
 private theorem abs_profileDeriv_le_mul_sq (n : ℕ) (t : ℝ) :
     |profileDeriv n t| ≤ n ! * 3 ^ (n + 2) * √((n + 2) ! : ℝ) / 4 * t ^ 2 := by
   rcases le_or_gt t 0 with ht | ht
@@ -262,13 +281,13 @@ private theorem iteratedDeriv_tychonoffProfile_eq (n : ℕ) :
 theorem contDiff_tychonoffProfile : ContDiff ℝ ∞ tychonoffProfile :=
   profileDeriv_zero ▸ contDiff_of_derivative_tower profileDeriv hasDerivAt_profileDeriv
 
-/-- All derivatives of Tychonoff's profile vanish on `(-∞, 0]`. -/
+/-- All derivatives of Tychonoff's profile vanish on $`(-\infty, 0]`. -/
 theorem iteratedDeriv_tychonoffProfile_of_nonpos (n : ℕ) {t : ℝ} (ht : t ≤ 0) :
     iteratedDeriv n tychonoffProfile t = 0 := by
   rw [iteratedDeriv_tychonoffProfile_eq, profileDeriv_of_nonpos n ht]
 
-/-- **Cauchy's estimate for Tychonoff's profile**: for `t > 0`,
-`|φ⁽ⁿ⁾(t)| ≤ n! (2/t)ⁿ exp (-2 / (9 t²))`. -/
+/-- *Cauchy's estimate for Tychonoff's profile*: for $`t > 0`,
+$`|\varphi^{(n)}(t)| \le n! (2/t)^n \exp (-2 / (9 t^2))`. -/
 theorem abs_iteratedDeriv_tychonoffProfile_le_of_pos (n : ℕ) {t : ℝ} (ht : 0 < t) :
     |iteratedDeriv n tychonoffProfile t| ≤ n ! * (2 / t) ^ n * Real.exp (-2 / (9 * t ^ 2)) := by
   rw [iteratedDeriv_tychonoffProfile_eq]
@@ -276,7 +295,8 @@ theorem abs_iteratedDeriv_tychonoffProfile_le_of_pos (n : ℕ) {t : ℝ} (ht : 0
   rw [abs_of_pos (inv_pos.2 ht), ← div_eq_mul_inv,
     show -(2 / 9 * t⁻¹ ^ 2) = -2 / (9 * t ^ 2) by ring]
 
-/-- **The Gevrey bound for Tychonoff's profile**: `|φ⁽ⁿ⁾(t)| ≤ 3ⁿ n! √(n!)` for all `t`. -/
+/-- *The Gevrey bound for Tychonoff's profile*: $`|\varphi^{(n)}(t)| \le 3^n n! \sqrt{n!}` for all
+{lean}`t`. -/
 theorem abs_iteratedDeriv_tychonoffProfile_le (n : ℕ) (t : ℝ) :
     |iteratedDeriv n tychonoffProfile t| ≤ 3 ^ n * n ! * √(n ! : ℝ) := by
   rw [iteratedDeriv_tychonoffProfile_eq]
@@ -284,7 +304,7 @@ theorem abs_iteratedDeriv_tychonoffProfile_le (n : ℕ) (t : ℝ) :
 
 /-! ### Summability -/
 
-/-- The Gevrey bound `3ⁿ n! √(n!)` of the derivatives of the profile. -/
+/-- The Gevrey bound $`3^n n! \sqrt{n!}` of the derivatives of the profile. -/
 private def gevreyBound (n : ℕ) : ℝ :=
   3 ^ n * n ! * √(n ! : ℝ)
 
@@ -299,7 +319,7 @@ private theorem gevreyBound_mono {m n : ℕ} (h : m ≤ n) : gevreyBound m ≤ g
     (by positivity) (by positivity)
 
 /-- The terms bounding the termwise derivatives of Tychonoff's series are at most
-`C ρᵏ / √(k!)`. -/
+$`C \rho^k / \sqrt{k!}`. -/
 private theorem gevreyBound_mul_le (n k : ℕ) (R : ℝ) :
     gevreyBound (k + n) * (2 * k + 1) ^ n * R ^ (2 * k) / (2 * k)! ≤
       (2 ^ 2 * 3) ^ n * n ! * √(n ! : ℝ) * (n ! * Real.exp 1) *
@@ -350,8 +370,9 @@ private theorem summable_gevreyBound (n : ℕ) (R : ℝ) :
 
 /-! ### Tychonoff's series -/
 
-/-- **Tychonoff's solution** `u(t, x) = ∑ₖ φ⁽ᵏ⁾(t) x²ᵏ / (2k)!` of the heat equation, where `φ` is
-`tychonoffProfile`. The series converges for all `t`, `x` (`summable_tychonoffSolution`). -/
+/-- *Tychonoff's solution* $`u(t, x) = \sum_k \varphi^{(k)}(t) x^{2k} / (2k)!` of the heat equation,
+where $`\varphi` is {name}`tychonoffProfile`. The series converges for all {lean}`t`, {lean}`x`
+({forward}`summable_tychonoffSolution`). -/
 def tychonoffSolution (t x : ℝ) : ℝ :=
   ∑' k : ℕ, iteratedDeriv k tychonoffProfile t * (x ^ (2 * k) / (2 * k)!)
 
@@ -366,8 +387,8 @@ private theorem contDiff_iteratedDeriv_tychonoffProfile (k : ℕ) :
   rw [iteratedDeriv_eq_iterate]
   exact contDiff_tychonoffProfile.iterate_deriv k
 
-/-- The terms of Tychonoff's series with `j` further time derivatives and `l` spatial
-derivatives, on `‖y‖ ≤ R`. -/
+/-- The terms of Tychonoff's series with {lean}`j` further time derivatives and {lean}`l` spatial
+derivatives, on $`\|y\| \le R`. -/
 private theorem norm_term_le (j l k : ℕ) (t : ℝ) {R y : ℝ} (hR : 1 ≤ R) (hy : ‖y‖ ≤ R) :
     ‖iteratedDeriv (k + j) tychonoffProfile t *
         iteratedDeriv l (fun x : ℝ => x ^ (2 * k) / (2 * k)!) y‖ ≤
@@ -390,12 +411,12 @@ private theorem summable_term (l : ℕ) (t y : ℝ) :
     simpa only [add_zero, zero_add] using
       norm_term_le 0 l k t (by linarith [norm_nonneg y]) (by linarith)
 
-/-- Tychonoff's series converges for all `t` and `x`. -/
+/-- Tychonoff's series converges for all {lean}`t` and {lean}`x`. -/
 theorem summable_tychonoffSolution (t x : ℝ) :
     Summable fun k : ℕ => iteratedDeriv k tychonoffProfile t * (x ^ (2 * k) / (2 * k)!) := by
   simpa only [iteratedDeriv_zero] using summable_term 0 t x
 
-/-- The series of the `l`-th spatial derivatives of the terms of Tychonoff's series. -/
+/-- The series of the {lean}`l`-th spatial derivatives of the terms of Tychonoff's series. -/
 private def spaceSeries (l : ℕ) (t y : ℝ) : ℝ :=
   ∑' k : ℕ, iteratedDeriv k tychonoffProfile t *
     iteratedDeriv l (fun x : ℝ => x ^ (2 * k) / (2 * k)!) y
@@ -438,7 +459,8 @@ private theorem hasDerivAt_tychonoffSolution_time (t x : ℝ) :
       (by simp)).differentiableAt.hasDerivAt.mul_const _
   · simpa only [add_zero, iteratedDeriv_zero] using norm_term_le 1 0 k s hR (by linarith)
 
-/-- **Tychonoff's series solves the heat equation** `∂ₜu = ∂ₓ²u` on all of `ℝ²`. -/
+/-- *Tychonoff's series solves the heat equation* $`\partial_t u = \partial_x^2 u` on all of
+$`\mathbb{R}^2`. -/
 theorem hasDerivAt_tychonoffSolution (t x : ℝ) :
     HasDerivAt (fun s => tychonoffSolution s x) (iteratedDeriv 2 (tychonoffSolution t) x) t := by
   have h1 : deriv (tychonoffSolution t) = spaceSeries 1 t := by
@@ -458,11 +480,11 @@ theorem hasDerivAt_tychonoffSolution (t x : ℝ) :
   simp_rw [hs]
   exact hasDerivAt_tychonoffSolution_time t x
 
-/-- Tychonoff's solution vanishes for `t ≤ 0`. -/
+/-- Tychonoff's solution vanishes for $`t \le 0`. -/
 theorem tychonoffSolution_of_nonpos {t : ℝ} (ht : t ≤ 0) (x : ℝ) : tychonoffSolution t x = 0 := by
   simp [tychonoffSolution, iteratedDeriv_tychonoffProfile_of_nonpos _ ht]
 
-/-- At `x = 0` Tychonoff's solution is the profile: `u(t, 0) = φ(t)`. -/
+/-- At $`x = 0` Tychonoff's solution is the profile: $`u(t, 0) = \varphi(t)`. -/
 @[simp]
 theorem tychonoffSolution_zero_right (t : ℝ) : tychonoffSolution t 0 = tychonoffProfile t := by
   rw [tychonoffSolution, tsum_eq_single 0]
@@ -472,8 +494,8 @@ theorem tychonoffSolution_zero_right (t : ℝ) : tychonoffSolution t 0 = tychono
 
 /-! ### Smoothness -/
 
-/-- The derivatives of the terms `φ⁽ᵏ⁾(t) x²ᵏ / (2k)!` of Tychonoff's series, as functions on `ℝ²`,
-on the strip `|x| ≤ R`. -/
+/-- The derivatives of the terms $`\varphi^{(k)}(t) x^{2k} / (2k)!` of Tychonoff's series, as
+functions on $`\mathbb{R}^2`, on the strip $`|x| \le R`. -/
 private theorem norm_iteratedFDeriv_term_le (m k : ℕ) {R : ℝ} (hR : 1 ≤ R) {q : ℝ × ℝ}
     (hq : |q.2| ≤ R) :
     ‖iteratedFDeriv ℝ m (fun q => (iteratedDeriv k tychonoffProfile ∘ Prod.fst) q *
@@ -499,7 +521,7 @@ private theorem norm_iteratedFDeriv_term_le (m k : ℕ) {R : ℝ} (hR : 1 ≤ R)
         rw [← Finset.sum_mul, hsum]
         ring
 
-/-- **Tychonoff's solution is smooth** on `ℝ²`. -/
+/-- *Tychonoff's solution is smooth* on $`\mathbb{R}^2`. -/
 theorem contDiff_uncurry_tychonoffSolution : ContDiff ℝ ∞ (Function.uncurry tychonoffSolution) := by
   have h : Function.uncurry tychonoffSolution = fun q : ℝ × ℝ =>
       ∑' k, (iteratedDeriv k tychonoffProfile ∘ Prod.fst) q *
@@ -516,11 +538,12 @@ theorem contDiff_uncurry_tychonoffSolution : ContDiff ℝ ∞ (Function.uncurry 
     rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq] at h2
     linarith [abs_sub_abs_le_abs_sub q.2 p.2, h2.2]
 
-/-- **Tychonoff's example.** For all `t`, `x` the series `∑ₖ φ⁽ᵏ⁾(t) x²ᵏ / (2k)!`, with `φ`
-Tychonoff's profile, converges; its sum `tychonoffSolution` is smooth on `ℝ²` and solves the heat
-equation `∂ₜu = ∂ₓ²u` everywhere; it vanishes for `t ≤ 0`; and
-`tychonoffSolution t 0 = exp (-1 / t²)` for `t > 0`. So the Cauchy problem for the heat equation
-on the line with zero initial values has a solution other than `0`. -/
+/-- *Tychonoff's example.* For all $`t`, $`x` the series $`\sum_k \varphi^{(k)}(t) x^{2k} / (2k)!`,
+with $`\varphi` Tychonoff's profile, converges; its sum {name}`tychonoffSolution` is smooth on
+$`\mathbb{R}^2` and solves the heat equation $`\partial_t u = \partial_x^2 u` everywhere; it
+vanishes for $`t \le 0`; and $`\operatorname{tychonoffSolution}(t, 0) = \exp(-1 / t^2)` for
+$`t > 0`. So the Cauchy problem for the heat equation on the line with zero initial values has a
+solution other than $`0`. -/
 theorem tychonoff_nonuniqueness :
     (∀ t x : ℝ,
       Summable fun k : ℕ => iteratedDeriv k tychonoffProfile t * (x ^ (2 * k) / (2 * k)!)) ∧

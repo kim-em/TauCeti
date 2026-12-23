@@ -13,85 +13,97 @@ import TauCeti.Analysis.PDE.Ellipticity.Perturbation
 import TauCeti.Analysis.PDE.Regularity.Hessian.OneBall
 import TauCeti.Analysis.PDE.Regularity.SharpFunctionMethod
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` estimate for coefficients of small mean oscillation
+# The $`W^{2,p}` estimate for coefficients of small mean oscillation
 
-Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`, neither symmetric nor continuous in
-general, and let `u ∈ W^{2,s}(ℝ^{n+1})`, `1 < s`, be a strong solution of the non-divergence-form
-equation
+Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous
+in general, and let $`u \in W^{2,s}(\mathbb{R}^{n+1})`, $`1 < s`, be a strong solution of the
+non-divergence-form equation
 
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere.
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere.
 
-Suppose that `a` is bounded by `Λ` and has small mean oscillation at every scale: on every ball `B`
-there is a constant matrix `A`, uniformly elliptic with constants `0 < λ ≤ Λ`, whose mean deviation
-`⨍_B ‖a - A‖` from `a` is at most `δ`. Both norms are operator norms of the attached bilinear forms
-`TauCeti.PDE.matrixBilinearForm`, as in the divergence-form estimate
-`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`. This file
-proves the a priori estimate
+Suppose that $`a` is bounded by $`\Lambda` and has small mean oscillation at every scale: on every
+ball $`B` there is a constant matrix $`A`, uniformly elliptic with constants
+$`0 < \lambda \le \Lambda`, whose mean deviation $`\frac{1}{|B|}\int_B \|a - A\|` from $`a` is at
+most $`\delta`. Both norms are operator norms of the attached bilinear forms
+{name}`TauCeti.PDE.matrixBilinearForm`, as in the divergence-form estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation")}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_energyFormH1_eq_of_setAverage_le`.
+This file proves the a priori estimate
 
-`‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`, `1 < p < ∞`,
+$`\|D^2u\|_{L^p} \le C \|f\|_{L^p}`, $`1 < p < \infty`,
 
-for every such `u` whose weak Hessian `D²u` lies in `Lᵖ`, with `C` and the threshold `δ` depending
-only on `n`, `p`, `s`, `λ` and `Λ`
-(`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`). For
-`u ∈ W^{2,p}(ℝ^{n+1})` take `s = p`. Only the mean oscillation of `a` is controlled, not its
-modulus of continuity, so coefficients with jumps are allowed as long as the jumps are small in
-mean. Coefficients of vanishing mean oscillation have small mean oscillation on small balls only;
-the passage from small balls to all scales, by localization, is not treated here. The membership
-`D²u ∈ Lᵖ` is the a priori integrability that the Fefferman–Stein inequality requires.
+for every such $`u` whose weak Hessian $`D^2u` lies in $`L^p`, with $`C` and the threshold $`\delta`
+depending only on $`n`, $`p`, $`s`, $`\lambda` and $`\Lambda`
+({forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`).
+For $`u \in W^{2,p}(\mathbb{R}^{n+1})` take $`s = p`. Only the mean oscillation of $`a` is
+controlled, not its modulus of continuity, so coefficients with jumps are allowed as long as the
+jumps are small in mean. Coefficients of vanishing mean oscillation have small mean oscillation on
+small balls only; the passage from small balls to all scales, by localization, is not treated here.
+The membership $`D^2u \in L^p` is the a priori integrability that the Fefferman–Stein inequality
+requires.
 
 ## The argument
 
-The proof is Krylov's sharp function method with mean oscillation in `L^γ` for an exponent
-`1 < γ < p` with `γ ≤ s` (`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`),
-applied to the operator-valued field `D²u`. Taking `γ` close to `1` is what reaches `p ≤ 2`.
+The proof is Krylov's sharp function method with mean oscillation in $`L^{\gamma}` for an exponent
+$`1 < \gamma < p` with $`\gamma \le s`
+({name}`TauCeti.PDE.exists_eLpNorm_le_of_forall_setAverage_norm_sub_rpow_le`), applied to the
+operator-valued field $`D^2u`. Taking $`\gamma` close to $`1` is what reaches $`p \le 2`.
 
-* **One ball.** Let `x ∈ B_ρ = ball c ρ` and `r = κ ρ` with `κ ≥ 1`, and freeze the coefficients on
-  `B_r` at the matrix `A` given by the hypothesis, so that `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = F` on `B_r` with
-  `|F| ≤ |f| + (n + 1) ‖a - A‖ ‖D²u‖`. Split `u = w + h` on `B_r`, where `w ∈ W^{2,γ}(B_r)` solves
-  the Dirichlet problem `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼw = F` with `‖D²w‖_{L^γ(B_r)} ≤ C ‖F‖_{L^γ(B_r)}`, `C`
-  uniform in the ball and in `A`
-  (`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`), and `h`
-  solves the homogeneous constant-coefficient equation, so that the mean oscillation of `D²h` in
-  `L^γ` decays like `κ^(-γ)` (in the `TauCeti.PDE` namespace,
-  `setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`). This
-  is the estimate on one ball for constant coefficients
-  (`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`, in
-  `TauCeti.Analysis.PDE.Regularity.Hessian.OneBall`). With Hölder's inequality for the
-  coefficient term (`TauCeti.PDE.setAverage_norm_contraction_rpow_le`) this bounds the `L^γ`
-  mean oscillation of `D²u` on `B_ρ` by `κ^(-γ) ⨍_{B_r} ‖D²u‖^γ + κ^(n + 1) (⨍_{B_r} |f|^γ +
-  δ^(1/q') (⨍_{B_r} ‖D²u‖^(γq))^(1/q))`, up to constants, for Hölder conjugate exponents `q, q'`.
-* **Sharp function and absorption.** These bounds on all balls give the estimate: the
-  Fefferman–Stein inequality and the maximal inequality bound `∫ ‖D²u‖^p` by
-  `(c₁ κ^(-p) + c₃ δ^(p/(γq'))) ∫ ‖D²u‖^p + c₂ ∫ |f|^p`. Choosing first `κ` large and then `δ`
-  small, the first term is absorbed, since `∫ ‖D²u‖^p` is finite.
+* *One ball.* Let $`x \in B_{\rho} = \operatorname{ball}(c, \rho)` and $`r = \kappa \rho` with
+  $`\kappa \ge 1`, and freeze the coefficients on $`B_r` at the matrix $`A` given by the hypothesis,
+  so that $`\sum_{i,j} A_{ij} \partial_i \partial_j u = F` on $`B_r` with
+  $`|F| \le |f| + (n + 1) \|a - A\| \|D^2u\|`. Split $`u = w + h` on $`B_r`, where
+  $`w \in W^{2,\gamma}(B_r)` solves the Dirichlet problem
+  $`\sum_{i,j} A_{ij} \partial_i \partial_j w = F` with
+  $`\|D^2w\|_{L^{\gamma}(B_r)} \le C \|F\|_{L^{\gamma}(B_r)}`, $`C` uniform in the ball and in $`A`
+  ({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Ball")}`TauCeti.exists_forall_exists_sum_mul_inner_iteratedGradient_eq_and_norm_le_of_ball`),
+  and $`h` solves the homogeneous constant-coefficient equation, so that the mean oscillation of
+  $`D^2h` in $`L^{\gamma}` decays like $`\kappa^{-\gamma}` (in the TauCeti.PDE namespace,
+  {name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Oscillation.Decay")}`TauCeti.PDE.setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_of_sum_mul_inner_eq_zero`).
+  This is the estimate on one ball for constant coefficients
+  ({name}`TauCeti.PDE.exists_setAverage_ball_norm_iteratedGradient_sub_setAverage_rpow_le_add`, in
+  {module}`TauCeti.Analysis.PDE.Regularity.Hessian.OneBall`). With Hölder's inequality for the
+  coefficient term ({name}`TauCeti.PDE.setAverage_norm_contraction_rpow_le`) this bounds the
+  $`L^{\gamma}` mean oscillation of $`D^2u` on $`B_{\rho}` by
+  $`\kappa^{-\gamma} \frac{1}{|B_r|}\int_{B_r} \|D^2u\|^{\gamma} + \kappa^{n + 1} \left(\frac{1}{|B_r|}\int_{B_r} |f|^{\gamma} + \delta^{1/q'} \left(\frac{1}{|B_r|}\int_{B_r} \|D^2u\|^{\gamma q}\right)^{1/q}\right)`,
+  up to constants, for Hölder conjugate exponents $`q, q'`.
+* *Sharp function and absorption.* These bounds on all balls give the estimate: the Fefferman–Stein
+  inequality and the maximal inequality bound $`\int \|D^2u\|^p` by
+  $`(c_1 \kappa^{-p} + c_3 \delta^{p/(\gamma q')}) \int \|D^2u\|^p + c_2 \int |f|^p`. Choosing first
+  $`\kappa` large and then $`\delta` small, the first term is absorbed, since $`\int \|D^2u\|^p` is
+  finite.
 
 The argument is the same as for the divergence-form estimate in
-`TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation`, with the Hessian in place of the gradient
-and a Dirichlet problem on balls in place of the energy comparison, which only works in `L²`.
+{module -checked}`TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation`, with the Hessian in place
+of the gradient and a Dirichlet problem on balls in place of the energy comparison, which only works
+in $`L^2`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`: the
-  `W^{2,p}` estimate for coefficients of small mean oscillation, `1 < p < ∞`.
-* `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le_of_le_mul`:
-  the same estimate normalized by the ellipticity constant, `‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ} / λ`, with
-  `C` and `δ` depending on `λ` and `Λ` only through a bound for `Λ / λ`, and the mean deviation
-  measured relative to `λ`. Dividing `a` and `f` by `λ` changes no solution, so it is the estimate
-  at the ellipticity constants `1` and `Λ / λ`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`:
+  the $`W^{2,p}` estimate for coefficients of small mean oscillation, $`1 < p < \infty`.
+* {forward}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le_of_le_mul`:
+  the same estimate normalized by the ellipticity constant,
+  $`\|D^2u\|_{L^p} \le C \|f\|_{L^p} / \lambda`, with $`C` and $`\delta` depending on $`\lambda` and
+  $`\Lambda` only through a bound for $`\Lambda / \lambda`, and the mean deviation measured relative
+  to $`\lambda`. Dividing $`a` and $`f` by $`\lambda` changes no solution, so it is the estimate at
+  the ellipticity constants $`1` and $`\Lambda / \lambda`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.6 (the `W^{2,p}` estimate for
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.6 (the $`W^{2,p}` estimate for
   non-divergence-form equations with coefficients of vanishing mean oscillation).
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
-  Studies in Mathematics **96**, AMS, 2008 (the sharp function method).
-* H. Dong, D. Kim, *On the `Lₚ`-solvability of higher order parabolic and elliptic systems with
-  BMO coefficients*, Arch. Ration. Mech. Anal. **199** (2011), 889–941 (mean oscillation estimates
-  of the frozen problem in `L^γ`, `γ > 1`, by splitting on balls).
-* C. Fefferman, E. M. Stein, *`H^p` spaces of several variables*, Acta Math. **129** (1972),
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Sobolev Spaces_, Graduate
+  Studies in Mathematics *96*, AMS, 2008 (the sharp function method).
+* H. Dong, D. Kim, *On the $`L_p`-solvability of higher order parabolic and elliptic systems with
+  BMO coefficients*, Arch. Ration. Mech. Anal. *199* (2011), 889–941 (mean oscillation estimates
+  of the frozen problem in $`L^{\gamma}`, $`\gamma > 1`, by splitting on balls).
+* C. Fefferman, E. M. Stein, _$`H^p` spaces of several variables_, Acta Math. *129* (1972),
   137–193.
 -/
 
@@ -106,17 +118,20 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **The `W^{2,p}` estimate for coefficients of small mean oscillation.** Let `1 < p < ∞`,
-`1 < s` and `0 < λ ≤ Λ`. There are constants `C` and `δ > 0`, depending only on `n`, `p`, `s`,
-`λ` and `Λ`, with the following property. Let `a` be a measurable coefficient matrix on `ℝ^{n+1}`
-bounded by `Λ`, such that on every ball `B` some constant matrix `A`, uniformly elliptic with
-constants `λ, Λ`, has mean deviation `⨍_B ‖a - A‖ ≤ δ` from `a`; both norms are operator norms of
-the attached bilinear forms. Let `u ∈ W^{2,s}(ℝ^{n+1})` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost
-everywhere, with `f ∈ Lᵖ`, and let the weak Hessian `D²u` lie in `Lᵖ`. Then
+/-- *The $`W^{2,p}` estimate for coefficients of small mean oscillation.* Let $`1 < p < \infty`,
+$`1 < s` and $`0 < \lambda \le \Lambda`. There are constants $`C` and $`\delta > 0`, depending only
+on {lean}`n`, {lean}`p`, {lean}`s`, $`\lambda` and $`\Lambda`, with the following property. Let $`a`
+be a measurable coefficient matrix on $`\mathbb{R}^{n+1}` bounded by $`\Lambda`, such that on every
+ball $`B` some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean
+deviation $`\frac{1}{|B|}\int_B \|a - A\| \le \delta` from $`a`; both norms are operator norms of
+the attached bilinear forms. Let $`u \in W^{2,s}(\mathbb{R}^{n+1})` solve
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere, with $`f \in L^p`, and let the
+weak Hessian $`D^2u` lie in $`L^p`. Then
 
-`‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`.
+$`\|D^2u\|_{L^p} \le C \|f\|_{L^p}`.
 
-Neither continuity nor symmetry of `a` is assumed. For `u ∈ W^{2,p}(ℝ^{n+1})` take `s = p`. -/
+Neither continuity nor symmetry of $`a` is assumed. For $`u \in W^{2,p}(\mathbb{R}^{n+1})` take
+$`s = p`. -/
 theorem exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le {p s : ℝ≥0∞}
     [Fact (1 ≤ s)] (hp : 1 < p) (hp_top : p ≠ ∞) (hs : 1 < s) (lam Lam : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -181,18 +196,20 @@ theorem exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le 
         gcongr
     _ = _ := by ring
 
-/-- **The `W^{2,p}` estimate for coefficients of small mean oscillation, normalized by the
-ellipticity constant.** Let `1 < p < ∞`, `1 < s` and fix `ratio`. There are constants `C` and
-`δ > 0`, depending only on `n`, `p`, `s` and `ratio`, with the following property. Let `a` be a
-measurable coefficient matrix on `ℝ^{n+1}` bounded by `Λ`, with `Λ ≤ ratio · λ`, such that on
-every ball `B` some constant matrix `A`, uniformly elliptic with constants `λ, Λ`, has mean
-deviation `⨍_B ‖a - A‖ ≤ δ λ` from `a`. Let `u ∈ W^{2,s}(ℝ^{n+1})` solve `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f`
-almost everywhere, with the weak Hessian `D²u` in `Lᵖ` (so `f ∈ Lᵖ`, as `a` is bounded). Then
+/-- *The $`W^{2,p}` estimate for coefficients of small mean oscillation, normalized by the
+ellipticity constant.* Let $`1 < p < \infty`, $`1 < s` and fix {lean}`ratio`. There are constants
+$`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p`, {lean}`s` and {lean}`ratio`, with
+the following property. Let $`a` be a measurable coefficient matrix on $`\mathbb{R}^{n+1}` bounded
+by $`\Lambda`, with $`\Lambda \le \operatorname{ratio} \cdot \lambda`, such that on every ball $`B`
+some constant matrix $`A`, uniformly elliptic with constants $`\lambda, \Lambda`, has mean deviation
+$`\frac{1}{|B|}\int_B \|a - A\| \le \delta \lambda` from $`a`. Let
+$`u \in W^{2,s}(\mathbb{R}^{n+1})` solve $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost
+everywhere, with the weak Hessian $`D^2u` in $`L^p` (so $`f \in L^p`, as $`a` is bounded). Then
 
-`‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ} / λ`.
+$`\|D^2u\|_{L^p} \le C \|f\|_{L^p} / \lambda`.
 
-Compare `TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`,
-whose constant and threshold depend on `λ` and `Λ` separately. -/
+Compare {name}`TauCeti.PDE.exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le`,
+whose constant and threshold depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_eLpNorm_iteratedGradient_le_of_sum_mul_inner_eq_of_setAverage_le_of_le_mul
     {p s : ℝ≥0∞} [Fact (1 ≤ s)] (hp : 1 < p) (hp_top : p ≠ ∞) (hs : 1 < s) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧

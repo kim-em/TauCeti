@@ -9,50 +9,57 @@ public import TauCeti.Analysis.PDE.Quasilinear.Kirchhoff
 public import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficient `1 + u²` on an interval: no strong monotonicity, yet a unique solution
+# The coefficient $`1 + u^2` on an interval: no strong monotonicity, yet a unique solution
 
-On `(0, 1)` consider the quasilinear operator `Q u = -((1 + u²) u')'` with zero boundary values,
-whose weak form on `H¹₀(0, 1)` is `⟨Q u, φ⟩ = ∫_0^1 (1 + ū²) u' φ'`, `ū` the continuous
-representative of `u`. Its flux `(1 + s²) ξ` is monotone in the gradient variable `ξ` for each
-fixed value `s`, since `(1 + s²) (ξ - η) (ξ - η) ≥ 0`. The operator itself is not monotone: there
-are `u, v ∈ H¹₀(0, 1)` with
+On $`(0, 1)` consider the quasilinear operator $`Q u = -((1 + u^2) u')'` with zero boundary values,
+whose weak form on $`H^1_0(0, 1)` is
+$`\langle Q u, \varphi\rangle = \int_0^1 (1 + \bar{u}^2) u' \varphi'`, {forward_lean}`ū` the
+continuous representative of $`u`. Its flux $`(1 + s^2) \xi` is monotone in the gradient variable
+$`\xi` for each fixed value $`s`, since $`(1 + s^2) (\xi - \eta) (\xi - \eta) \ge 0`. The operator
+itself is not monotone: there are $`u, v \in H^1_0(0, 1)` with
 
-`⟨Q u - Q v, u - v⟩ = ∫_0^1 ((1 + u²) u' - (1 + v²) v') (u' - v') < 0`
+$`\langle Q u - Q v, u - v\rangle = \int_0^1 ((1 + u^2) u' - (1 + v^2) v') (u' - v') < 0`
 
-(`TauCeti.PDE.exists_intervalTraceL_eq_zero_and_setIntegral_one_add_sq_mul_gradient_sub_lt_zero`).
-So no strong monotonicity estimate `c ‖(u - v)'‖²_{L²} ≤ ⟨Q u - Q v, u - v⟩` holds on `H¹₀(0, 1)`,
-for any `c ≥ 0`
-(`TauCeti.PDE.not_exists_nonneg_forall_mul_norm_gradient_sub_sq_le_setIntegral_one_add_sq`), and
-the uniqueness and Lipschitz dependence on the data that such an estimate provides are not
+({forward}`TauCeti.PDE.exists_intervalTraceL_eq_zero_and_setIntegral_one_add_sq_mul_gradient_sub_lt_zero`).
+So no strong monotonicity estimate $`c \|(u - v)'\|^2_{L^2} \le \langle Q u - Q v, u - v\rangle`
+holds on $`H^1_0(0, 1)`, for any $`c \ge 0`
+({forward}`TauCeti.PDE.not_exists_nonneg_forall_mul_norm_gradient_sub_sq_le_setIntegral_one_add_sq`),
+and the uniqueness and Lipschitz dependence on the data that such an estimate provides are not
 available for this operator. (The strong monotonicity estimate
-`TauCeti.PDE.mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub` is stated for coefficients
-that are bounded and Lipschitz in `u`, which `1 + u²` is not.)
+{name (scope := "TauCeti.Analysis.PDE.Quasilinear.Monotonicity")}`TauCeti.PDE.mul_norm_gradient_sub_sq_le_energyFormH1_quasilinear_sub`
+is stated for coefficients that are bounded and Lipschitz in $`u`, which $`1 + u^2` is not.)
 
 Uniqueness holds nonetheless, for a different reason. Kirchhoff's transformation
-`Φ(s) = ∫_0^s (1 + y²) dy = s + s³ / 3` turns `Q u = 1` into the linear equation `-(Φ ∘ ū)'' = 1`,
-so by `TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq` the problem
-`-((1 + u²) u')' = 1`, `u(0) = u(1) = 0` has exactly one weak solution, and it is determined by
-`ū + ū³ / 3 = x (1 - x) / 2`
-(`TauCeti.PDE.intervalRepresentativeL_add_pow_three_div_three_eq_of_forall_setIntegral_one_add_sq`).
+$`\Phi(s) = \int_0^s (1 + y^2) dy = s + s^3 / 3` turns $`Q u = 1` into the linear equation
+$`-(\Phi \circ \bar{u})'' = 1`, so by
+{name}`TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq` the problem
+$`-((1 + u^2) u')' = 1`, $`u(0) = u(1) = 0` has exactly one weak solution, and it is determined by
+$`\bar{u} + \bar{u}^3 / 3 = x (1 - x) / 2`
+({forward}`TauCeti.PDE.intervalRepresentativeL_add_pow_three_div_three_eq_of_forall_setIntegral_one_add_sq`).
 
 ## The witness
 
-Both functions are piecewise affine with nodes `0, 1/3, 2/3, 1`: `u` takes the values
-`0, 1, 6, 0` there and `v` the values `0, -2, 5, 0`. On a piece where `u` and `v` have slopes `α`
-and `β`, the integrand is `(α - β) ((Φ ∘ u)' - (Φ ∘ v)')`, so the integral over the piece is
-`(α - β)` times the increment of `Φ ∘ u - Φ ∘ v`. The three pieces contribute `54`, `-152` and
-`94`, and the integral is `-4`. Summing by parts instead, the integral is the sum over the
-interior nodes of `Φ(u) - Φ(v)` times the downward jump of `(u - v)'`. The difference `u - v`
-takes the values `0, 3, 1, 0`. Its concave kink at `1/3`, where `u` and `v` are small and
-`Φ(u) - Φ(v) = 6`, contributes `6 · 15 = 90`; its convex kink at `2/3`, where `u` and `v` are large
-and `Φ(u) - Φ(v) = 94 / 3`, contributes `-(94 / 3) · 3 = -94`. The factor
-`1 + (u² + u v + v²) / 3` relating `Φ(u) - Φ(v)` to `u - v` is what lets the convex kink win.
+Both functions are piecewise affine with nodes $`0, 1/3, 2/3, 1`: $`u` takes the values
+$`0, 1, 6, 0` there and $`v` the values $`0, -2, 5, 0`. On a piece where $`u` and $`v` have slopes
+$`\alpha` and $`\beta`, the integrand is $`(\alpha - \beta) ((\Phi \circ u)' - (\Phi \circ v)')`, so
+the integral over the piece is $`(\alpha - \beta)` times the increment of
+$`\Phi \circ u - \Phi \circ v`. The three pieces contribute $`54`, $`-152` and $`94`, and the
+integral is $`-4`. Summing by parts instead, the integral is the sum over the interior nodes of
+$`\Phi(u) - \Phi(v)` times the downward jump of $`(u - v)'`. The difference $`u - v` takes the
+values $`0, 3, 1, 0`. Its concave kink at $`1/3`, where $`u` and $`v` are small and
+$`\Phi(u) - \Phi(v) = 6`, contributes $`6 \cdot 15 = 90`; its convex kink at $`2/3`, where $`u` and
+$`v` are large and $`\Phi(u) - \Phi(v) = 94 / 3`, contributes $`-(94 / 3) \cdot 3 = -94`. The factor
+$`1 + (u^2 + u v + v^2) / 3` relating $`\Phi(u) - \Phi(v)` to $`u - v` is what lets the convex kink
+win.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4 (one-dimensional boundary value problems).
 -/
 
@@ -67,9 +74,9 @@ namespace TauCeti.PDE
 
 variable {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- On an interval `[x, y]` where `U` and `V` are affine with slopes `α` and `β`, the integrand
-`((1 + U²) U' - (1 + V²) V') (U' - V')` is integrable, and its integral is the increment of
-`(α - β) (Φ ∘ U - Φ ∘ V)`, `Φ(s) = s + s³ / 3`. -/
+/-- On an interval $`[x, y]` where {lean}`U` and {lean}`V` are affine with slopes {lean}`α` and
+{lean}`β`, the integrand $`((1 + U^2) U' - (1 + V^2) V') (U' - V')` is integrable, and its integral
+is the increment of $`(\alpha - \beta) (\Phi \circ U - \Phi \circ V)`, $`\Phi(s) = s + s^3 / 3`. -/
 private theorem intervalIntegrable_and_integral_one_add_sq_mul_deriv_sub_eq {U V : ℝ → ℝ}
     {x y a α b β : ℝ} (hxy : x ≤ y) (hU : EqOn U (fun t ↦ a + α * t) (Icc x y))
     (hV : EqOn V (fun t ↦ b + β * t) (Icc x y)) :
@@ -115,14 +122,14 @@ private theorem intervalIntegrable_and_integral_one_add_sq_mul_deriv_sub_eq {U V
     (hg.intervalIntegrable x y), hU (right_mem_Icc.2 hxy), hU (left_mem_Icc.2 hxy),
     hV (right_mem_Icc.2 hxy), hV (left_mem_Icc.2 hxy)]
 
-/-- The first witness: piecewise affine, with values `0, 1, 6, 0` at `0, 1/3, 2/3, 1`. -/
+/-- The first witness: piecewise affine, with values $`0, 1, 6, 0` at $`0, 1/3, 2/3, 1`. -/
 private def oneAddSqWitnessFst (t : ℝ) : ℝ := min (max (3 * t + 0) (15 * t + -4)) (-18 * t + 18)
 
-/-- The second witness: piecewise affine, with values `0, -2, 5, 0` at `0, 1/3, 2/3, 1`. -/
+/-- The second witness: piecewise affine, with values $`0, -2, 5, 0` at $`0, 1/3, 2/3, 1`. -/
 private def oneAddSqWitnessSnd (t : ℝ) : ℝ := min (max (-6 * t + 0) (21 * t + -9)) (-15 * t + 15)
 
-/-- For the two witnesses `U` and `V`, `∫_0^1 ((1 + U²) U' - (1 + V²) V') (U' - V') = -4`: the
-three thirds contribute `54`, `-152` and `94`. -/
+/-- For the two witnesses $`U` and $`V`, $`\int_0^1 ((1 + U^2) U' - (1 + V^2) V') (U' - V') = -4`:
+the three thirds contribute $`54`, $`-152` and $`94`. -/
 private theorem integral_one_add_sq_mul_deriv_sub_oneAddSqWitness :
     ∫ t in (0 : ℝ)..1,
       ((1 + oneAddSqWitnessFst t ^ 2) * deriv oneAddSqWitnessFst t -
@@ -161,13 +168,14 @@ private theorem integral_one_add_sq_mul_deriv_sub_oneAddSqWitness :
     ← intervalIntegral.integral_add_adjacent_intervals h₁.1 h₂.1, h₁.2, h₂.2, h₃.2]
   norm_num [oneAddSqWitnessFst, oneAddSqWitnessSnd]
 
-/-- **The operator `-((1 + u²) u')'` is not monotone on `H¹₀(0, 1)`.** There are
-`u, v ∈ H¹(0, 1)` vanishing at both endpoints with
+/-- *The operator $`-((1 + u^2) u')'` is not monotone on $`H^1_0(0, 1)`.* There are
+$`u, v \in H^1(0, 1)` vanishing at both endpoints with
 
-`∫_0^1 ((1 + u²) u' - (1 + v²) v') (u' - v') < 0`,
+$`\int_0^1 ((1 + u^2) u' - (1 + v^2) v') (u' - v') < 0`,
 
-with `u` and `v` evaluated through their continuous representatives: the pairing
-`⟨Q u - Q v, u - v⟩` of the weak operator `⟨Q u, φ⟩ = ∫_0^1 (1 + ū²) u' φ'` is negative. -/
+with $`u` and $`v` evaluated through their continuous representatives: the pairing
+$`\langle Q u - Q v, u - v\rangle` of the weak operator
+$`\langle Q u, \varphi\rangle = \int_0^1 (1 + \bar{u}^2) u' \varphi'` is negative. -/
 theorem exists_intervalTraceL_eq_zero_and_setIntegral_one_add_sq_mul_gradient_sub_lt_zero :
     ∃ u v : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2,
       W1p.intervalTraceL zero_lt_one u = (0, 0) ∧ W1p.intervalTraceL zero_lt_one v = (0, 0) ∧
@@ -205,14 +213,14 @@ theorem exists_intervalTraceL_eq_zero_and_setIntegral_one_add_sq_mul_gradient_su
         rw [integral_one_add_sq_mul_deriv_sub_oneAddSqWitness]
         norm_num
 
-/-- **No strong monotonicity for `-((1 + u²) u')'` on `H¹₀(0, 1)`.** There is no constant
-`c ≥ 0` with
+/-- *No strong monotonicity for $`-((1 + u^2) u')'` on $`H^1_0(0, 1)`.* There is no constant
+$`c \ge 0` with
 
-`c ‖(u - v)'‖²_{L²} ≤ ∫_0^1 ((1 + u²) u' - (1 + v²) v') (u' - v')`
+$`c \|(u - v)'\|^2_{L^2} \le \int_0^1 ((1 + u^2) u' - (1 + v^2) v') (u' - v')`
 
-with `u` and `v` evaluated through their continuous representatives, for all `u, v ∈ H¹(0, 1)`
-vanishing at both endpoints: the operator is neither strongly monotone (`c > 0`) nor monotone
-(`c = 0`). -/
+with $`u` and $`v` evaluated through their continuous representatives, for all $`u, v \in H^1(0, 1)`
+vanishing at both endpoints: the operator is neither strongly monotone ($`c > 0`) nor monotone
+($`c = 0`). -/
 theorem not_exists_nonneg_forall_mul_norm_gradient_sub_sq_le_setIntegral_one_add_sq :
     ¬ ∃ c : ℝ, 0 ≤ c ∧ ∀ u v : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2,
       W1p.intervalTraceL zero_lt_one u = (0, 0) → W1p.intervalTraceL zero_lt_one v = (0, 0) →
@@ -227,14 +235,16 @@ theorem not_exists_nonneg_forall_mul_norm_gradient_sub_sq_le_setIntegral_one_add
     exists_intervalTraceL_eq_zero_and_setIntegral_one_add_sq_mul_gradient_sub_lt_zero
   exact (hlt.trans_le' (h u v hu hv)).not_ge (by positivity)
 
-/-- **The solution of `-((1 + u²) u')' = 1` on `(0, 1)` with zero boundary values.** If
-`u ∈ W^{1,p}(0, 1)` vanishes at both endpoints and solves the equation weakly,
+/-- *The solution of $`-((1 + u^2) u')' = 1` on $`(0, 1)` with zero boundary values.* If
+$`u \in W^{1,p}(0, 1)` vanishes at both endpoints and solves the equation weakly,
 
-`∫_0^1 (1 + ū²) u' φ' = ∫_0^1 φ` for every `φ ∈ C_c^∞(0, 1)`,
+$`\int_0^1 (1 + \bar{u}^2) u' \varphi' = \int_0^1 \varphi` for every
+$`\varphi \in C_c^{\infty}(0, 1)`,
 
-then its continuous representative satisfies `ū x + ū x³ / 3 = x (1 - x) / 2` on `[0, 1]`. Since
-`s ↦ s + s³ / 3` is injective, this determines `ū`; a solution exists and is unique by
-`TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq`. -/
+then its continuous representative satisfies $`\bar{u}(x) + \bar{u}(x)^3 / 3 = x (1 - x) / 2` on
+$`[0, 1]`. Since $`s \mapsto s + s^3 / 3` is injective, this determines {forward_lean}`ū`; a
+solution exists and is unique by
+{name}`TauCeti.PDE.existsUnique_intervalTraceL_eq_and_forall_setIntegral_eq`. -/
 theorem intervalRepresentativeL_add_pow_three_div_three_eq_of_forall_setIntegral_one_add_sq
     {u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p}
     (htr : W1p.intervalTraceL zero_lt_one u = (0, 0))

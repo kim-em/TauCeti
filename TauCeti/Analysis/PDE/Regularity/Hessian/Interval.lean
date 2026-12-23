@@ -8,62 +8,70 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Sobolev.Wkp.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{2,p}` Dirichlet problem on an interval
+# The $`W^{2,p}` Dirichlet problem on an interval
 
-Let `a < b`, `1 ≤ p < ∞`, and let `σ` be a measurable coefficient on `(a, b)` with `λ ≤ σ` almost
-everywhere for some `λ > 0`. This file proves that for every `f ∈ Lᵖ(a, b)` the Dirichlet problem
+Let $`a < b`, $`1 \le p < \infty`, and let $`\sigma` be a measurable coefficient on $`(a, b)` with
+$`\lambda \le \sigma` almost everywhere for some $`\lambda > 0`. This file proves that for every
+$`f \in L^p(a, b)` the Dirichlet problem
 
-`-σ u'' = f` on `(a, b)`, `u ∈ W^{2,p}(a, b) ∩ W^{1,p}_0(a, b)`,
+$`-\sigma u'' = f` on $`(a, b)`, $`u \in W^{2,p}(a, b) \cap W^{1,p}_0(a, b)`,
 
 has exactly one strong solution
-(`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`),
+({forward}`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`),
 and that every strong solution satisfies the global estimate
 
-`‖u‖_{W^{2,p}(a, b)} ≤ (1 + 2 (b - a) + 2 (b - a)²) / λ · ‖f‖_{Lᵖ(a, b)}`
+$`\|u\|_{W^{2,p}(a, b)} \le \frac{1 + 2 (b - a) + 2 (b - a)^2}{\lambda} \cdot \|f\|_{L^p(a, b)}`
 
-(`TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo`), which holds for `p = ∞` as well.
-Here `u''` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` evaluated in the direction `1`.
+({forward}`TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo`), which holds for
+$`p = \infty` as well. Here $`u''` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied
+to $`1` and $`u` evaluated in the direction $`1`.
 
-This is the one-dimensional case of the global `W^{2,p}` theory of non-divergence-form equations
-`-aⁱʲ ∂ᵢ∂ⱼ u = f` on bounded domains. In higher dimensions that theory needs a regularity
-hypothesis on the coefficients, such as continuity or vanishing mean oscillation, and a
+This is the one-dimensional case of the global $`W^{2,p}` theory of non-divergence-form equations
+$`-a^{ij} \partial_i \partial_j u = f` on bounded domains. In higher dimensions that theory needs a
+regularity hypothesis on the coefficients, such as continuity or vanishing mean oscillation, and a
 Calderón–Zygmund estimate. On an interval it needs neither: the coefficient need only be bounded
-below, not bounded above or continuous, and the constant depends on `σ` only through `λ`. The
-reason is that the equation is the ordinary differential equation `u'' = -f / σ`, and
-`|f / σ| ≤ |f| / λ`.
+below, not bounded above or continuous, and the constant depends on $`\sigma` only through
+$`\lambda`. The reason is that the equation is the ordinary differential equation
+$`u'' = -f / \sigma`, and $`|f / \sigma| \le |f| / \lambda`.
 
-A step coefficient shows that no continuity or vanishing mean oscillation is needed. Let `σ = 1`
-on `(0, 1/2]` and `σ = 2` on `(1/2, 1)`; it does not have vanishing mean oscillation
-(`TauCeti.not_memVMO_ite_lt`). Every strong solution of `-σ u'' = 1` on `(0, 1)` has
-`u'' = -1/σ`, so `‖u''‖_{Lᵖ(0, 1)} = ((1 + (1/2)ᵖ) / 2)^{1/p}` for `1 ≤ p < ∞`
-(`TauCeti.PDE.norm_iteratedGradient_eq_of_neg_ite_mul_iteratedGradient_eq_one`), and in particular
-`‖u''‖²_{L²(0, 1)} = 5/8`
-(`TauCeti.PDE.norm_iteratedGradient_sq_eq_of_neg_ite_mul_iteratedGradient_eq_one`), within the
-bound `‖u''‖ ≤ ‖f‖ / λ = 1`.
+A step coefficient shows that no continuity or vanishing mean oscillation is needed. Let
+$`\sigma = 1` on $`(0, 1/2]` and $`\sigma = 2` on $`(1/2, 1)`; it does not have vanishing mean
+oscillation
+({name (scope := "TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Jump")}`TauCeti.not_memVMO_ite_lt`).
+Every strong solution of $`-\sigma u'' = 1` on $`(0, 1)` has $`u'' = -1/\sigma`, so
+$`\|u''\|_{L^p(0, 1)} = ((1 + (1/2)^p) / 2)^{1/p}` for $`1 \le p < \infty`
+({forward}`TauCeti.PDE.norm_iteratedGradient_eq_of_neg_ite_mul_iteratedGradient_eq_one`), and in
+particular $`\|u''\|^2_{L^2(0, 1)} = 5/8`
+({forward}`TauCeti.PDE.norm_iteratedGradient_sq_eq_of_neg_ite_mul_iteratedGradient_eq_one`), within
+the bound $`\|u''\| \le \|f\| / \lambda = 1`.
 
 ## The argument
 
-The solution is written down by integrating twice: with `g = -f / σ ∈ Lᵖ(a, b)`, the function
-`w t = ∫ s in a..t, g s - k` has weak derivative `g`, where the constant `k` makes the integral
-of `w` over `(a, b)` vanish, and `u t = ∫ s in a..t, w s` then vanishes at both endpoints. So it
-lies in `W^{1,p}_0(a, b)`, and uniqueness of weak derivatives identifies `u'' = g`
-(`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq`).
+The solution is written down by integrating twice: with $`g = -f / \sigma \in L^p(a, b)`, the
+function $`w(t) = \int_a^t (g(s) - k)\,ds` has weak derivative $`g`, where the constant $`k` makes
+the integral of $`w` over $`(a, b)` vanish, and $`u(t) = \int_a^t w(s)\,ds` then vanishes at both
+endpoints. So it lies in $`W^{1,p}_0(a, b)`, and uniqueness of weak derivatives identifies
+$`u'' = g` ({name}`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq`).
 
-For the estimate, a solution `u` has `|u''| ≤ |f| / λ`. Its weak derivative `u'` is a constant
-`k` plus the primitive of `u''`, and has integral zero because `u ∈ W^{1,p}_0(a, b)`, which bounds
-`|k|` and hence `|u'| ≤ 2 ‖u''‖_{L¹}`. Since `u` is the primitive of `u'` from `a`,
-`|u| ≤ 2 (b - a) ‖u''‖_{L¹}`. Hölder's inequality `‖u''‖_{L¹} ≤ (b - a)^{1 - 1/p} ‖u''‖_{Lᵖ}`
-turns these pointwise bounds into the `Lᵖ` bounds `‖u'‖ ≤ 2 (b - a) ‖u''‖` and
-`‖u‖ ≤ 2 (b - a)² ‖u''‖` (`TauCeti.Wkp.norm_lowerOrder_le_of_mem_w1p0Submodule`). Uniqueness
-follows from the estimate applied to the difference of two solutions.
+For the estimate, a solution $`u` has $`|u''| \le |f| / \lambda`. Its weak derivative $`u'` is a
+constant $`k` plus the primitive of $`u''`, and has integral zero because $`u \in W^{1,p}_0(a, b)`,
+which bounds $`|k|` and hence $`|u'| \le 2 \|u''\|_{L^1}`. Since $`u` is the primitive of $`u'` from
+$`a`, $`|u| \le 2 (b - a) \|u''\|_{L^1}`. Hölder's inequality
+$`\|u''\|_{L^1} \le (b - a)^{1 - 1/p} \|u''\|_{L^p}` turns these pointwise bounds into the $`L^p`
+bounds $`\|u'\| \le 2 (b - a) \|u''\|` and $`\|u\| \le 2 (b - a)^2 \|u''\|`
+({name}`TauCeti.Wkp.norm_lowerOrder_le_of_mem_w1p0Submodule`). Uniqueness follows from the estimate
+applied to the difference of two solutions.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9, for the `W^{2,p}` theory of strong solutions in higher dimensions.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9, for the $`W^{2,p}` theory of strong solutions in higher dimensions.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4, for the one-dimensional boundary value problem.
 -/
 
@@ -77,14 +85,15 @@ namespace PDE
 
 variable {a b : ℝ} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **The global `W^{2,p}` estimate for the Dirichlet problem on an interval.** Let `a < b`,
-`1 ≤ p ≤ ∞` and `λ > 0`, and let `σ ≥ λ` almost everywhere on `(a, b)`. If
-`u ∈ W^{2,p}(a, b)` has first-order part in `W^{1,p}_0(a, b)` and solves `-σ u'' = f` almost
-everywhere, with `f ∈ Lᵖ(a, b)` and `u''` the weak Hessian in the direction `1`, then
+/-- *The global $`W^{2,p}` estimate for the Dirichlet problem on an interval.* Let $`a < b`,
+$`1 \le p \le \infty` and $`\lambda > 0`, and let $`\sigma \ge \lambda` almost everywhere on
+$`(a, b)`. If $`u \in W^{2,p}(a, b)` has first-order part in $`W^{1,p}_0(a, b)` and solves
+$`-\sigma u'' = f` almost everywhere, with $`f \in L^p(a, b)` and $`u''` the weak Hessian in the
+direction $`1`, then
 
-`‖u‖_{W^{2,p}(a, b)} ≤ (1 + 2 (b - a) + 2 (b - a)²) / λ · ‖f‖_{Lᵖ(a, b)}`.
+$`\|u\|_{W^{2,p}(a, b)} \le \frac{1 + 2 (b - a) + 2 (b - a)^2}{\lambda} \cdot \|f\|_{L^p(a, b)}`.
 
-No upper bound, continuity or measurability of `σ` is needed. -/
+No upper bound, continuity or measurability of {lean}`σ` is needed. -/
 theorem norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo (hab : a < b) {σ : ℝ → ℝ} {lam : ℝ}
     (hlam : 0 < lam) (hσ : ∀ᵐ x ∂volume.restrict (Ioo a b), lam ≤ σ x)
     {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2} {f : Lp ℝ p (volume.restrict (Ioo a b))}
@@ -111,11 +120,12 @@ theorem norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo (hab : a < b) {σ : ℝ �
         mul_le_mul_of_nonneg_left hD (by nlinarith)
     _ = (1 + 2 * (b - a) + 2 * (b - a) ^ 2) / lam * ‖f‖ := by ring
 
-/-- **The Dirichlet problem on an interval.** Let `a < b`, `1 ≤ p < ∞` and `λ > 0`, and let `σ`
-be measurable on `(a, b)` with `σ ≥ λ` almost everywhere. For every `f ∈ Lᵖ(a, b)` there is
-exactly one `u ∈ W^{2,p}(a, b)` whose first-order part lies in `W^{1,p}_0(a, b)` and which solves
-`-σ u'' = f` almost everywhere on `(a, b)`, where `u''` is the weak Hessian in the direction `1`.
-It satisfies the bound of `TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo`. -/
+/-- *The Dirichlet problem on an interval.* Let $`a < b`, $`1 \le p < \infty` and $`\lambda > 0`,
+and let {lean}`σ` be measurable on $`(a, b)` with $`\sigma \ge \lambda` almost everywhere. For every
+$`f \in L^p(a, b)` there is exactly one $`u \in W^{2,p}(a, b)` whose first-order part lies in
+$`W^{1,p}_0(a, b)` and which solves $`-\sigma u'' = f` almost everywhere on $`(a, b)`, where $`u''`
+is the weak Hessian in the direction $`1`. It satisfies the bound of
+{name}`TauCeti.PDE.norm_le_of_neg_mul_iteratedGradient_eq_of_Ioo`. -/
 theorem existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo
     (hp : p ≠ ⊤) (hab : a < b) {σ : ℝ → ℝ}
     (hσm : AEStronglyMeasurable σ (volume.restrict (Ioo a b))) {lam : ℝ} (hlam : 0 < lam)
@@ -154,8 +164,8 @@ theorem existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_e
 
 /-! ### A coefficient with a jump -/
 
-/-- The integral of `σ^{-q}` over `(0, 1)` for the step coefficient `σ = 1` on `(0, 1/2]` and
-`σ = 2` on `(1/2, 1)`: it is `(1 + (1/2)^q) / 2`. -/
+/-- The integral of $`\sigma^{-q}` over $`(0, 1)` for the step coefficient $`\sigma = 1` on
+$`(0, 1/2]` and $`\sigma = 2` on $`(1/2, 1)`: it is $`(1 + (1/2)^q) / 2`. -/
 private theorem setLIntegral_ofReal_inv_ite_rpow {q : ℝ} (hq : 0 ≤ q) :
     ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (if 1 / 2 < x then 2 else 1 : ℝ)⁻¹ ^ q =
       ENNReal.ofReal ((1 + (1 / 2) ^ q) / 2) := by
@@ -180,16 +190,18 @@ private theorem setLIntegral_ofReal_inv_ite_rpow {q : ℝ} (hq : 0 ≤ q) :
   congr 1
   ring
 
-/-- **The second derivative for a coefficient with a jump.** Let `1 ≤ p < ∞` and let `σ = 1` on
-`(0, 1/2]` and `σ = 2` on `(1/2, 1)`. Every strong solution `u ∈ W^{2,p}(0, 1)` of `-σ u'' = 1`
-has `u'' = -1/σ`, so
+/-- *The second derivative for a coefficient with a jump.* Let $`1 \le p < \infty` and let
+$`\sigma = 1` on $`(0, 1/2]` and $`\sigma = 2` on $`(1/2, 1)`. Every strong solution
+$`u \in W^{2,p}(0, 1)` of $`-\sigma u'' = 1` has $`u'' = -1/\sigma`, so
 
-`‖u''‖_{Lᵖ(0, 1)} = ((1 + (1/2)ᵖ) / 2)^{1/p}`.
+$`\|u''\|_{L^p(0, 1)} = ((1 + (1/2)^p) / 2)^{1/p}`.
 
-The coefficient `σ` is not of vanishing mean oscillation (`TauCeti.not_memVMO_ite_lt`), and a
-solution with zero boundary values exists by
-`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`.
-Since `‖1‖_{Lᵖ(0, 1)} = 1` and `σ ≥ 1`, the value is below the bound `‖u''‖ ≤ ‖f‖ / λ = 1`. -/
+The coefficient $`\sigma` is not of vanishing mean oscillation
+({name (scope := "TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Jump")}`TauCeti.not_memVMO_ite_lt`),
+and a solution with zero boundary values exists by
+{name}`TauCeti.PDE.existsUnique_firstOrder_mem_w1p0Submodule_and_neg_mul_iteratedGradient_eq_of_Ioo`.
+Since $`\|1\|_{L^p(0, 1)} = 1` and $`\sigma \ge 1`, the value is below the bound
+$`\|u''\| \le \|f\| / \lambda = 1`. -/
 theorem norm_iteratedGradient_eq_of_neg_ite_mul_iteratedGradient_eq_one (hp : p ≠ ⊤)
     {u : Wkp volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p 2}
     (hu : ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),
@@ -218,9 +230,9 @@ theorem norm_iteratedGradient_eq_of_neg_ite_mul_iteratedGradient_eq_one (hp : p 
     hlint, ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity),
     ENNReal.toReal_ofReal (by positivity)]
 
-/-- **The `L²` norm of the second derivative for a coefficient with a jump.** For `σ = 1` on
-`(0, 1/2]` and `σ = 2` on `(1/2, 1)`, every strong solution `u ∈ W^{2,2}(0, 1)` of `-σ u'' = 1` has
-`‖u''‖²_{L²(0, 1)} = 1/2 + 1/8 = 5/8`. -/
+/-- *The $`L^2` norm of the second derivative for a coefficient with a jump.* For $`\sigma = 1` on
+$`(0, 1/2]` and $`\sigma = 2` on $`(1/2, 1)`, every strong solution $`u \in W^{2,2}(0, 1)` of
+$`-\sigma u'' = 1` has $`\|u''\|^2_{L^2(0, 1)} = 1/2 + 1/8 = 5/8`. -/
 theorem norm_iteratedGradient_sq_eq_of_neg_ite_mul_iteratedGradient_eq_one
     {u : Wkp volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ 2 2}
     (hu : ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),

@@ -10,73 +10,80 @@ public import TauCeti.Analysis.Holder.Algebra
 public import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import TauCeti.Analysis.Calculus.FDeriv.ExpSmul
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating parabolic operators by a spatial weight
 
-Let `w = exp ∘ ℓ` be a positive time-independent weight on space. Its logarithm `ℓ` need not be
-bounded, so `w` may grow or decay at infinity; only the derivatives of `ℓ` are controlled. For a
-map `v` in the bounded order-two parabolic Hölder space `C_b^{2+α,1+α/2}` on the slab
-`E × [t₀, t₁]`, the weighted map `u = w v` is in general unbounded, and solving parabolic
-equations for such `u` reduces to solving a conjugated equation for `v`. This file supplies that
-reduction at order two.
+Let $`w = \exp \circ \mathcal{l}` be a positive time-independent weight on space. Its logarithm
+$`\mathcal{l}` need not be bounded, so $`w` may grow or decay at infinity; only the derivatives of
+$`\mathcal{l}` are controlled. For a map $`v` in the bounded order-two parabolic Hölder space
+$`C_b^{2+\alpha,1+\alpha/2}` on the slab $`E \times [t_0, t_1]`, the weighted map $`u = w v` is in
+general unbounded, and solving parabolic equations for such $`u` reduces to solving a conjugated
+equation for $`v`. This file supplies that reduction at order two.
 
-For the weighted map `u(x, t) = exp (ℓ x) • v(x, t)`, the time derivative is `w ∂ₜv` and the
-spatial derivatives are
+For the weighted map $`u(x, t) = \exp(\mathcal{l}(x)) \cdot v(x, t)`, the time derivative is
+$`w \partial_t v` and the spatial derivatives are
 
-* `D_x u = w (D_x v + Dℓ ⊗ v)`;
-* `D_x² u (h, k) = w (D_x² v (h, k) + Dℓ h D_x v k + Dℓ k D_x v h +
-  (D²ℓ (h, k) + Dℓ h Dℓ k) v)`.
+* $`D_x u = w (D_x v + D\mathcal{l} \otimes v)`;
+* $`D_x^2 u(h, k) = w (D_x^2 v(h, k) + D\mathcal{l}(h) D_x v(k) + D\mathcal{l}(k) D_x v(h) + (D^2\mathcal{l}(h, k) + D\mathcal{l}(h) D\mathcal{l}(k)) v)`.
 
-On `ℝⁿ = EuclideanSpace ℝ ι`, let `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` have scalar coefficients in
-`C_b^{α,α/2}` (`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL`). Then
+On $`\mathbb{R}^n = ` {forward_lean (ns := TauCeti)}`EuclideanSpace ℝ ι`, let
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` have scalar
+coefficients in $`C_b^{\alpha,\alpha/2}`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL`). Then
 
-`P u = w P_w v`,
+$`P u = w P_w v`,
 
-where `P_w` has the same second-order coefficients `aⁱʲ` and the coefficients
+where $`P_w` has the same second-order coefficients $`a^{ij}` and the coefficients
 
-* `b_wⁱ = bⁱ + ∑ⱼ (aⁱʲ + aʲⁱ) ∂ⱼℓ`;
-* `c_w = c + ∑ᵢⱼ aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∑ᵢ bⁱ ∂ᵢℓ`.
+* $`b_w^i = b^i + \sum_j (a^{ij} + a^{ji}) \partial_j \mathcal{l}`;
+* $`c_w = c + \sum_{i,j} a^{ij} (\partial_i \partial_j \mathcal{l} + \partial_i \mathcal{l} \, \partial_j \mathcal{l}) + \sum_i b^i \partial_i \mathcal{l}`.
 
-No symmetry of `a` is assumed; for symmetric `a` the first-order coefficient is
-`bⁱ + 2 aⁱʲ ∂ⱼℓ`. When the first and second derivatives of `ℓ` are bounded and `α`-Hölder, the
-new coefficients again lie in `C_b^{α,α/2}`: time-independent Hölder fields on space are
-parabolically Hölder on the slab (`TauCeti.HolderSpace.compSlabSpaceL`), and bounded Hölder
-functions form an algebra. Thus `P u = f` with `u = w v` is equivalent to `P_w v = f / w`, an
-equation of the same type in the bounded space, and the initial or terminal trace of `u` is `w`
-times that of `v`. A typical weight is `w(x) = 1 + exp x` on the line, whose logarithm has bounded
-Hölder derivatives of every positive order (`Real.iteratedDeriv_succ_log_one_add_exp`,
-`Real.memHolder_iteratedDeriv_sigmoid`).
+No symmetry of $`a` is assumed; for symmetric $`a` the first-order coefficient is
+$`b^i + 2 a^{ij} \partial_j \mathcal{l}`. When the first and second derivatives of $`\mathcal{l}`
+are bounded and $`\alpha`-Hölder, the new coefficients again lie in $`C_b^{\alpha,\alpha/2}`:
+time-independent Hölder fields on space are parabolically Hölder on the slab
+({name}`TauCeti.HolderSpace.compSlabSpaceL`), and bounded Hölder functions form an algebra. Thus
+$`P u = f` with $`u = w v` is equivalent to $`P_w v = f / w`, an equation of the same type in the
+bounded space, and the initial or terminal trace of $`u` is $`w` times that of $`v`. A typical
+weight is $`w(x) = 1 + \exp x` on the line, whose logarithm has bounded Hölder derivatives of every
+positive order ({name}`Real.iteratedDeriv_succ_log_one_add_exp`,
+{name}`Real.memHolder_iteratedDeriv_sigmoid`).
 
 ## Main declarations
 
-* `TauCeti.ParabolicC2HolderSpace.hasFDerivAt_exp_smul`,
-  `TauCeti.ParabolicC2HolderSpace.fderiv_fderiv_exp_smul_apply`,
-  `TauCeti.ParabolicC2HolderSpace.hasDerivWithinAt_exp_smul` and
-  `TauCeti.ParabolicC2HolderSpace.derivWithin_eq_exp_smul_timeDerivL`: the derivatives of the
-  weighted map `exp (ℓ x) • v(x, t)`.
-* `TauCeti.ParabolicC2HolderSpace.euclideanWeightedFirstOrderCoeff` and
-  `TauCeti.ParabolicC2HolderSpace.euclideanWeightedZerothOrderCoeff`: the coefficients `b_w` and
-  `c_w` of the conjugated operator, linear in `a`, `b`, `c`, with the norm bounds
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le` and
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le` and their uniform
-  forms `TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le_of_le` and
-  `TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le_of_le`.
-* `TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`: the conjugation
-  identity `w P_w v = P (w v)`, and
-  `TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_weightedCoeff_eq_iff`: `P_w v = g`
-  exactly when `w v` is a classical solution of `P u = w g`.
-* `TauCeti.fderiv_log_one_add_exp_apply` and `TauCeti.fderiv_fderiv_log_one_add_exp_apply`: the
-  first and second derivatives of `log (1 + exp x)` on the line are the sigmoid and its derivative.
-* `TauCeti.contDiff_log_one_add_exp_and_exists_fderiv_eq`: the weight `1 + exp x` on the line
-  satisfies the hypotheses of the conjugation identity.
+* {forward}`TauCeti.ParabolicC2HolderSpace.hasFDerivAt_exp_smul`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.fderiv_fderiv_exp_smul_apply`,
+  {forward}`TauCeti.ParabolicC2HolderSpace.hasDerivWithinAt_exp_smul` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.derivWithin_eq_exp_smul_timeDerivL`: the derivatives of
+  the weighted map $`\exp(\mathcal{l}(x)) \cdot v(x, t)`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.euclideanWeightedFirstOrderCoeff` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.euclideanWeightedZerothOrderCoeff`: the coefficients
+  $`b_w` and $`c_w` of the conjugated operator, linear in $`a`, $`b`, $`c`, with the norm bounds
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le` and their
+  uniform forms
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedFirstOrderCoeff_le_of_le` and
+  {forward}`TauCeti.ParabolicC2HolderSpace.norm_euclideanWeightedZerothOrderCoeff_le_of_le`.
+* {forward}`TauCeti.ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq`: the conjugation
+  identity $`w P_w v = P(w v)`, and
+  {forward}`TauCeti.ParabolicC2HolderSpace.euclideanParabolicOperatorL_weightedCoeff_eq_iff`:
+  $`P_w v = g` exactly when $`w v` is a classical solution of $`P u = w g`.
+* {forward}`TauCeti.fderiv_log_one_add_exp_apply` and
+  {forward}`TauCeti.fderiv_fderiv_log_one_add_exp_apply`: the first and second derivatives of
+  $`\log(1 + \exp x)` on the line are the sigmoid and its derivative.
+* {forward}`TauCeti.contDiff_log_one_add_exp_and_exists_fderiv_eq`: the weight $`1 + \exp x` on the
+  line satisfies the hypotheses of the conjugation identity.
 
 ## References
 
-* A. Friedman, *Partial Differential Equations of Parabolic Type*, Chapter 2 (the
-  substitution `u = w v` by a positive weight, transforming a parabolic equation into one of the
+* A. Friedman, _Partial Differential Equations of Parabolic Type_, Chapter 2 (the
+  substitution $`u = w v` by a positive weight, transforming a parabolic equation into one of the
   same type).
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4.
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4.
 -/
 
 public section
@@ -98,8 +105,10 @@ section WeightedMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {t₀ t₁ : ℝ} {ht : t₀ < t₁} {ℓ : E → ℝ}
 
-/-- **The spatial gradient of a weighted map.** If `ℓ` is differentiable at `x`, the weighted map
-`y ↦ exp (ℓ y) • v(y, t)` has derivative `exp (ℓ x) • (D_x v + Dℓ ⊗ v)` at `x`. -/
+/-- *The spatial gradient of a weighted map.* If {lean}`ℓ` is differentiable at {lean}`x`, the
+weighted map $`y \mapsto \exp(\mathcal{l}(y)) \cdot v(y, t)` has derivative
+$`\exp(\mathcal{l}(x)) \cdot (D_x v + D\mathcal{l} \otimes v)` at {lean}`x`.
+-/
 theorem hasFDerivAt_exp_smul {x : E} (hℓ : DifferentiableAt ℝ ℓ x)
     (v : ParabolicC2HolderSpace α E F ht) (t : Icc t₀ t₁) :
     HasFDerivAt (fun y ↦ exp (ℓ y) • v (slabMk y t))
@@ -114,9 +123,11 @@ theorem fderiv_exp_smul (hℓ : Differentiable ℝ ℓ) (v : ParabolicC2HolderSp
       exp (ℓ x) • (spatialFDerivL v (slabMk x t) + (fderiv ℝ ℓ x).smulRight (v (slabMk x t))) :=
   funext fun x ↦ (hasFDerivAt_exp_smul (hℓ x) v t).fderiv
 
-/-- **The spatial Hessian of a weighted map.** For a `C²` function `ℓ`, the second derivative of
-the weighted map `y ↦ exp (ℓ y) • v(y, t)` at `x`, applied to `h` and `k`, is
-`exp (ℓ x) • (D_x² v (h, k) + Dℓ h D_x v k + Dℓ k D_x v h + (D²ℓ (h, k) + Dℓ h Dℓ k) v)`. -/
+/-- *The spatial Hessian of a weighted map.* For a $`C^2` function {lean}`ℓ`, the second derivative
+of the weighted map $`y \mapsto \exp(\mathcal{l}(y)) \cdot v(y, t)` at {lean}`x`, applied to
+{lean}`h` and {lean}`k`, is
+$`\exp(\mathcal{l}(x)) \cdot (D_x^2 v(h, k) + D\mathcal{l}(h) D_x v(k) + D\mathcal{l}(k) D_x v(h) + (D^2\mathcal{l}(h, k) + D\mathcal{l}(h) D\mathcal{l}(k)) v)`.
+-/
 theorem fderiv_fderiv_exp_smul_apply (hℓ : ContDiff ℝ 2 ℓ)
     (v : ParabolicC2HolderSpace α E F ht) (t : Icc t₀ t₁) (x h k : E) :
     fderiv ℝ (fderiv ℝ fun y ↦ exp (ℓ y) • v (slabMk y t)) x h k =
@@ -144,17 +155,19 @@ theorem fderiv_fderiv_exp_smul_apply (hℓ : ContDiff ℝ 2 ℓ)
     ContinuousLinearMap.smulRight_apply, smul_eq_mul]
   module
 
-/-- **The time derivative of a weighted map.** Since the weight does not depend on time, the
-time derivative within the slab of `s ↦ exp (ℓ x) • v(x, s)` is `exp (ℓ x) • ∂ₜv`. -/
+/-- *The time derivative of a weighted map.* Since the weight does not depend on time, the time
+derivative within the slab of $`s \mapsto \exp(\mathcal{l}(x)) \cdot v(x, s)` is
+$`\exp(\mathcal{l}(x)) \cdot \partial_t v`. -/
 theorem hasDerivWithinAt_exp_smul (v : ParabolicC2HolderSpace α E F ht) (x : E)
     (t : Icc t₀ t₁) :
     HasDerivWithinAt (fun s ↦ exp (ℓ x) • timeExtension ht.le v x s)
       (exp (ℓ x) • timeDerivL v (slabMk x t)) (Icc t₀ t₁) t :=
   (v.hasTimeDerivWithinAt x t).const_smul _
 
-/-- **The time derivative of a weighted map**, as a derivative within the closed time interval:
-if `u (y, s) = exp (ℓ y) • v(y, s)` on the slab, then `∂ₜu (x, t) = exp (ℓ x) • ∂ₜv (x, t)`, also
-at the initial and terminal times. -/
+/-- *The time derivative of a weighted map*, as a derivative within the closed time interval: if
+$`u(y, s) = \exp(\mathcal{l}(y)) \cdot v(y, s)` on the slab, then
+$`\partial_t u(x, t) = \exp(\mathcal{l}(x)) \cdot \partial_t v(x, t)`, also at the initial and
+terminal times. -/
 theorem derivWithin_eq_exp_smul_timeDerivL (v : ParabolicC2HolderSpace α E F ht)
     {u : E → ℝ → F} (hu : ∀ y (s : Icc t₀ t₁), u y s = exp (ℓ y) • v (slabMk y s)) (x : E)
     (t : Icc t₀ t₁) :
@@ -174,9 +187,10 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
-/-- The first-order coefficients `b_wⁱ = bⁱ + ∑ⱼ (aⁱʲ + aʲⁱ) ∂ⱼℓ` of the parabolic operator
-with coefficients `aⁱʲ`, `bⁱ` conjugated by the weight `exp ℓ`, where `dℓ j` is the partial
-derivative `∂ⱼℓ`, a bounded `α`-Hölder function on space. -/
+/-- The first-order coefficients $`b_w^i = b^i + \sum_j (a^{ij} + a^{ji}) \partial_j \mathcal{l}` of
+the parabolic operator with coefficients $`a^{ij}`, $`b^i` conjugated by the weight
+$`\exp \mathcal{l}`, where {lean}`dℓ` applied to $`j` is the partial derivative
+$`\partial_j \mathcal{l}`, a bounded {lean}`α`-Hölder function on space. -/
 def euclideanWeightedFirstOrderCoeff
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -184,10 +198,12 @@ def euclideanWeightedFirstOrderCoeff
     HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ :=
   b i + ∑ j, (a i j + a j i) * HolderSpace.compSlabSpaceL (dℓ j)
 
-/-- The zeroth-order coefficient `c_w = c + ∑ᵢⱼ aⁱʲ (∂ᵢ∂ⱼℓ + ∂ᵢℓ ∂ⱼℓ) + ∑ᵢ bⁱ ∂ᵢℓ` of the
-parabolic operator with coefficients `aⁱʲ`, `bⁱ`, `c` conjugated by the weight `exp ℓ`, where
-`dℓ i` is the partial derivative `∂ᵢℓ` and `d2ℓ i j` is `∂ᵢ∂ⱼℓ`, bounded `α`-Hölder functions on
-space. -/
+/-- The zeroth-order coefficient
+$`c_w = c + \sum_{i,j} a^{ij} (\partial_i \partial_j \mathcal{l} + \partial_i \mathcal{l} \, \partial_j \mathcal{l}) + \sum_i b^i \partial_i \mathcal{l}`
+of the parabolic operator with coefficients $`a^{ij}`, $`b^i`, {lean}`c` conjugated by the weight
+$`\exp \mathcal{l}`, where {lean}`dℓ` applied to $`i` is the partial derivative
+$`\partial_i \mathcal{l}` and $`d2\mathcal{l}(i, j)` is $`\partial_i \partial_j \mathcal{l}`,
+bounded {lean}`α`-Hölder functions on space. -/
 def euclideanWeightedZerothOrderCoeff
     (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -219,7 +235,7 @@ theorem euclideanWeightedZerothOrderCoeff_apply (p : slab (E := EuclideanSpace �
         ∑ i, b i p * dℓ i (p : ParabolicSpaceTime _).space := by
   simp [euclideanWeightedZerothOrderCoeff]
 
-/-- Linearity of the conjugated first-order coefficient in the coefficients `aⁱʲ`, `bⁱ`, for a
+/-- Linearity of the conjugated first-order coefficient in the coefficients $`a^{ij}`, $`b^i`, for a
 fixed weight. -/
 @[simp]
 theorem euclideanWeightedFirstOrderCoeff_sub
@@ -232,8 +248,8 @@ theorem euclideanWeightedFirstOrderCoeff_sub
       sub_mul, add_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib]
     ring
 
-/-- Linearity of the conjugated zeroth-order coefficient in the coefficients `aⁱʲ`, `bⁱ`, `c`,
-for a fixed weight. -/
+/-- Linearity of the conjugated zeroth-order coefficient in the coefficients $`a^{ij}`, $`b^i`,
+{lean}`c`, for a fixed weight. -/
 @[simp]
 theorem euclideanWeightedZerothOrderCoeff_sub
     (a' : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) t₀ t₁) ℝ)
@@ -247,9 +263,10 @@ theorem euclideanWeightedZerothOrderCoeff_sub
       sub_mul, Finset.sum_sub_distrib]
     ring
 
-/-- **Conjugating constant coefficients by `exp ⟪ν, x⟫`: the drift.** For constant coefficients
-`aⁱʲ = A i j`, `bⁱ = B i` and the linear exponent with gradient `ν`, the conjugated first-order
-coefficient is the constant `bⁱ + ∑ⱼ (aⁱʲ + aʲⁱ) νⱼ`. On the line with `ν = 1` it is `b + 2a`. -/
+/-- *Conjugating constant coefficients by $`\exp \langle \nu, x \rangle`: the drift.* For constant
+coefficients $`a^{ij} = A i j`, $`b^i = B i` and the linear exponent with gradient {lean}`ν`, the
+conjugated first-order coefficient is the constant $`b^i + \sum_j (a^{ij} + a^{ji}) \nu_j`. On the
+line with $`\nu = 1` it is $`b + 2a`. -/
 @[simp]
 theorem euclideanWeightedFirstOrderCoeff_const (A : Matrix ι ι ℝ) (B ν : EuclideanSpace ℝ ι)
     (i : ι) :
@@ -259,10 +276,11 @@ theorem euclideanWeightedFirstOrderCoeff_const (A : Matrix ι ι ℝ) (B ν : Eu
       HolderSpace.const (B i + ∑ j, (A i j + A j i) * ν j) :=
   HolderSpace.ext fun p ↦ by simp
 
-/-- **Conjugating constant coefficients by `exp ⟪ν, x⟫`: the potential.** For constant
-coefficients `aⁱʲ = A i j`, `bⁱ = B i`, `c = C` and the linear exponent with gradient `ν`, whose
-second derivatives vanish, the conjugated zeroth-order coefficient is the constant
-`c + ∑ᵢⱼ aⁱʲ νᵢ νⱼ + ∑ᵢ bⁱ νᵢ`. On the line with `ν = 1` it is `c + a + b`. -/
+/-- *Conjugating constant coefficients by $`\exp \langle \nu, x \rangle`: the potential.* For
+constant coefficients $`a^{ij} = A i j`, $`b^i = B i`, $`c = C` and the linear exponent with
+gradient {lean}`ν`, whose second derivatives vanish, the conjugated zeroth-order coefficient is the
+constant $`c + \sum_{i,j} a^{ij} \nu_i \nu_j + \sum_i b^i \nu_i`. On the line with $`\nu = 1` it is
+$`c + a + b`. -/
 @[simp]
 theorem euclideanWeightedZerothOrderCoeff_const (A : Matrix ι ι ℝ) (B ν : EuclideanSpace ℝ ι)
     (C : ℝ) :
@@ -274,8 +292,8 @@ theorem euclideanWeightedZerothOrderCoeff_const (A : Matrix ι ι ℝ) (B ν : E
   HolderSpace.ext fun p ↦ by simp
 
 variable (a b c dℓ d2ℓ) in
-/-- **Bound on the conjugated first-order coefficient.**
-`‖b_wⁱ‖ ≤ ‖bⁱ‖ + ∑ⱼ (‖aⁱʲ‖ + ‖aʲⁱ‖) ‖∂ⱼℓ‖`. -/
+/-- *Bound on the conjugated first-order coefficient.*
+$`\|b_w^i\| \le \|b^i\| + \sum_j (\|a^{ij}\| + \|a^{ji}\|) \|\partial_j \mathcal{l}\|`. -/
 theorem norm_euclideanWeightedFirstOrderCoeff_le (i : ι) :
     ‖euclideanWeightedFirstOrderCoeff a b dℓ i‖ ≤
       ‖b i‖ + ∑ j, (‖a i j‖ + ‖a j i‖) * ‖dℓ j‖ := by
@@ -286,8 +304,9 @@ theorem norm_euclideanWeightedFirstOrderCoeff_le (i : ι) :
   · exact HolderSpace.norm_compSlabSpaceL_apply_le _
 
 variable (a b c dℓ d2ℓ) in
-/-- **Bound on the conjugated zeroth-order coefficient.**
-`‖c_w‖ ≤ ‖c‖ + ∑ᵢⱼ ‖aⁱʲ‖ (‖∂ᵢ∂ⱼℓ‖ + ‖∂ᵢℓ‖ ‖∂ⱼℓ‖) + ∑ᵢ ‖bⁱ‖ ‖∂ᵢℓ‖`. -/
+/-- *Bound on the conjugated zeroth-order coefficient.*
+$`\|c_w\| \le \|c\| + \sum_{i,j} \|a^{ij}\| (\|\partial_i \partial_j \mathcal{l}\| + \|\partial_i \mathcal{l}\| \|\partial_j \mathcal{l}\|) + \sum_i \|b^i\| \|\partial_i \mathcal{l}\|`.
+-/
 theorem norm_euclideanWeightedZerothOrderCoeff_le :
     ‖euclideanWeightedZerothOrderCoeff a b c dℓ d2ℓ‖ ≤
       ‖c‖ + ∑ i, ∑ j, ‖a i j‖ * (‖d2ℓ i j‖ + ‖dℓ i‖ * ‖dℓ j‖) + ∑ i, ‖b i‖ * ‖dℓ i‖ := by
@@ -301,9 +320,9 @@ theorem norm_euclideanWeightedZerothOrderCoeff_le :
   · gcongr
     exact HolderSpace.norm_compSlabSpaceL_apply_le _
 
-/-- **Uniform bound on the conjugated first-order coefficients.** If the coefficients have norms
-at most `K` and the partial derivatives `∂ⱼℓ` have norms at most `L`, then
-`‖b_wⁱ‖ ≤ K + n (2 K L)` on `ℝⁿ`. -/
+/-- *Uniform bound on the conjugated first-order coefficients.* If the coefficients have norms at
+most {lean}`K` and the partial derivatives $`\partial_j \mathcal{l}` have norms at most {lean}`L`,
+then $`\|b_w^i\| \le K + n (2 K L)` on $`\mathbb{R}^n`. -/
 theorem norm_euclideanWeightedFirstOrderCoeff_le_of_le {K L : ℝ} (hak : ∀ i j, ‖a i j‖ ≤ K)
     (hbk : ∀ i, ‖b i‖ ≤ K) (hdk : ∀ j, ‖dℓ j‖ ≤ L) (i : ι) :
     ‖euclideanWeightedFirstOrderCoeff a b dℓ i‖ ≤ K + Fintype.card ι * (2 * K * L) := by
@@ -315,9 +334,10 @@ theorem norm_euclideanWeightedFirstOrderCoeff_le_of_le {K L : ℝ} (hak : ∀ i 
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum
   linarith [norm_euclideanWeightedFirstOrderCoeff_le (a := a) (b := b) (dℓ := dℓ) i, hbk i]
 
-/-- **Uniform bound on the conjugated zeroth-order coefficient.** If the coefficients have norms
-at most `K` and the partial derivatives `∂ᵢℓ`, `∂ᵢ∂ⱼℓ` have norms at most `L`, then
-`‖c_w‖ ≤ K + n (n K (L + L²)) + n K L` on `ℝⁿ`. -/
+/-- *Uniform bound on the conjugated zeroth-order coefficient.* If the coefficients have norms at
+most {lean}`K` and the partial derivatives $`\partial_i \mathcal{l}`,
+$`\partial_i \partial_j \mathcal{l}` have norms at most {lean}`L`, then
+$`\|c_w\| \le K + n (n K (L + L^2)) + n K L` on $`\mathbb{R}^n`. -/
 theorem norm_euclideanWeightedZerothOrderCoeff_le_of_le {K L : ℝ} (hak : ∀ i j, ‖a i j‖ ≤ K)
     (hbk : ∀ i, ‖b i‖ ≤ K) (hck : ‖c‖ ≤ K) (hdk : ∀ i, ‖dℓ i‖ ≤ L)
     (hd2k : ∀ i j, ‖d2ℓ i j‖ ≤ L) :
@@ -336,13 +356,16 @@ theorem norm_euclideanWeightedZerothOrderCoeff_le_of_le {K L : ℝ} (hak : ∀ i
   linarith [norm_euclideanWeightedZerothOrderCoeff_le (a := a) (b := b) (c := c) (dℓ := dℓ)
     (d2ℓ := d2ℓ)]
 
-/-- **Conjugation by a spatial weight.** Let `ℓ` be `C²` on `ℝⁿ`, with partial derivatives
-`∂ᵢℓ = dℓ i` and `∂ᵢ∂ⱼℓ = d2ℓ i j` bounded and `α`-Hölder, and let `u = exp ℓ • v` on the slab
-for some `v ∈ C_b^{2+α,1+α/2}`. Then the classical parabolic operator
-`P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u` is `exp ℓ` times the operator `P_w v` with coefficients
-`aⁱʲ`, `b_wⁱ` (`euclideanWeightedFirstOrderCoeff`) and `c_w`
-(`euclideanWeightedZerothOrderCoeff`) applied to `v`. The time derivative of `u` is taken within
-the closed time interval, so the identity also holds at the initial and terminal times. -/
+/-- *Conjugation by a spatial weight.* Let {lean}`ℓ` be $`C^2` on $`\mathbb{R}^n`, with partial
+derivatives $`\partial_i \mathcal{l}` given by {lean}`dℓ` at $`i` and
+$`\partial_i \partial_j \mathcal{l} = d2\mathcal{l}(i, j)` bounded and {lean}`α`-Hölder, and let
+$`u = \exp \mathcal{l} \cdot v` on the slab for some $`v \in C_b^{2+\alpha,1+\alpha/2}`. Then the
+classical parabolic operator
+$`P u = \partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u` is
+$`\exp \mathcal{l}` times the operator $`P_w v` with coefficients $`a^{ij}`, $`b_w^i`
+({name}`euclideanWeightedFirstOrderCoeff`) and $`c_w` ({name}`euclideanWeightedZerothOrderCoeff`)
+applied to {lean}`v`. The time derivative of {lean}`u` is taken within the closed time interval, so
+the identity also holds at the initial and terminal times. -/
 theorem exp_mul_euclideanParabolicOperatorL_eq [DecidableEq ι] (hα : α ≤ 1)
     {ℓ : EuclideanSpace ℝ ι → ℝ} (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
@@ -373,10 +396,11 @@ theorem exp_mul_euclideanParabolicOperatorL_eq [DecidableEq ι] (hα : α ≤ 1)
     Finset.sum_add_distrib] at hspace ⊢
   linear_combination -hspace
 
-/-- **Weighted solutions on Euclidean space.** For `u = exp ℓ * v` with `v ∈ C_b^{2+α,1+α/2}`,
-`v` solves the conjugated equation `P_w v = g` if and only if `u` is a classical solution of
-`P u = exp ℓ * g`, with the time derivative of `u` taken within the closed time interval: forcing
-terms transform by division by the weight. -/
+/-- *Weighted solutions on Euclidean space.* For $`u = \exp \mathcal{l} \cdot v` with
+$`v \in C_b^{2+\alpha,1+\alpha/2}`, {lean}`v` solves the conjugated equation $`P_w v = g` if and
+only if {lean}`u` is a classical solution of $`P(u) = \exp \mathcal{l} \cdot g`, with the time
+derivative of {lean}`u` taken within the closed time interval: forcing terms transform by division
+by the weight. -/
 theorem euclideanParabolicOperatorL_weightedCoeff_eq_iff [DecidableEq ι] (hα : α ≤ 1)
     {ℓ : EuclideanSpace ℝ ι → ℝ} (hℓ : ContDiff ℝ 2 ℓ)
     (hdℓ : ∀ i x, fderiv ℝ ℓ x (EuclideanSpace.single i 1) = dℓ i x)
@@ -407,14 +431,14 @@ end Euclidean
 
 end ParabolicC2HolderSpace
 
-/-! ### The weight `1 + exp x` on the line -/
+/-! ### The weight $`1 + \exp x` on the line -/
 
 section Line
 
 variable {ι : Type*} [Unique ι]
 
-/-- On the line `ℝ¹ = EuclideanSpace ℝ ι`, the gradient of the logarithm `x ↦ log (1 + exp x)` of
-the weight `1 + exp x` is the sigmoid. -/
+/-- On the line $`\mathbb{R}^1 = ` {lean}`EuclideanSpace ℝ ι`, the gradient of the logarithm
+$`x \mapsto \log(1 + \exp x)` of the weight $`1 + \exp x` is the sigmoid. -/
 theorem fderiv_log_one_add_exp_apply (x : EuclideanSpace ℝ ι) (i : ι) :
     fderiv ℝ (fun x : EuclideanSpace ℝ ι ↦ log (1 + exp (x default))) x
       (EuclideanSpace.single i 1) = sigmoid (x default) := by
@@ -425,8 +449,8 @@ theorem fderiv_log_one_add_exp_apply (x : EuclideanSpace ℝ ι) (i : ι) :
   rw [hℓ.fderiv, Subsingleton.elim i default]
   simp [P]
 
-/-- On the line `ℝ¹ = EuclideanSpace ℝ ι`, the Hessian of the logarithm `x ↦ log (1 + exp x)` of
-the weight `1 + exp x` is the derivative of the sigmoid. -/
+/-- On the line $`\mathbb{R}^1 = ` {lean}`EuclideanSpace ℝ ι`, the Hessian of the logarithm
+$`x \mapsto \log(1 + \exp x)` of the weight $`1 + \exp x` is the derivative of the sigmoid. -/
 theorem fderiv_fderiv_log_one_add_exp_apply (x : EuclideanSpace ℝ ι) (i j : ι) :
     fderiv ℝ (fderiv ℝ fun x : EuclideanSpace ℝ ι ↦ log (1 + exp (x default))) x
       (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) = deriv sigmoid (x default) := by
@@ -441,12 +465,12 @@ theorem fderiv_fderiv_log_one_add_exp_apply (x : EuclideanSpace ℝ ι) (i j : �
     (hasDerivAt_sigmoid _).deriv]
   simp [P]
 
-/-- **The weight `1 + exp x` satisfies the hypotheses of the conjugation identity.** On the line
-`ℝ¹ = EuclideanSpace ℝ ι`, the logarithm `ℓ x = log (1 + exp x)` of the weight `1 + exp x` is
-smooth, and for every `α ≤ 1` its first and second derivatives are bounded `α`-Hölder functions,
-namely the sigmoid and its derivative. Thus
-`ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq` applies to the unbounded weight
-`exp ℓ = 1 + exp x`. -/
+/-- *The weight $`1 + \exp x` satisfies the hypotheses of the conjugation identity.* On the line
+$`\mathbb{R}^1 = ` {lean}`EuclideanSpace ℝ ι`, the logarithm $`\mathcal{l}(x) = \log(1 + \exp x)` of
+the weight $`1 + \exp x` is smooth, and for every $`\alpha \le 1` its first and second derivatives
+are bounded {lean}`α`-Hölder functions, namely the sigmoid and its derivative. Thus
+{name}`ParabolicC2HolderSpace.exp_mul_euclideanParabolicOperatorL_eq` applies to the unbounded
+weight $`\exp \mathcal{l} = 1 + \exp x`. -/
 theorem contDiff_log_one_add_exp_and_exists_fderiv_eq (hα : α ≤ 1) :
     ContDiff ℝ ⊤ (fun x : EuclideanSpace ℝ ι ↦ log (1 + exp (x default))) ∧
     ∃ (dℓ : ι → HolderSpace α (EuclideanSpace ℝ ι) ℝ)
@@ -491,8 +515,8 @@ variable {α : ℝ≥0} {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {t₀ t₁ : ℝ} {ht : t₀ < t₁}
 
 /-- A local shortcut for the norm on Hessians, needed for the operator norm on the coefficient
-space `(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F` for the reason explained in
-`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
+space {lean}`(E →L[ℝ] E →L[ℝ] F) →L[ℝ] F` for the reason explained in
+{Lean.Doc.module}`TauCeti.Analysis.PDE.Parabolic.Holder.Operator`. -/
 local instance weightNormedAddCommGroupHessian :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on Hessians. -/
@@ -531,7 +555,9 @@ local instance weightNormedAddCommGroupZerothCoeff : NormedAddCommGroup (F →L[
 local instance weightNormedSpaceZerothCoeff : NormedSpace ℝ (F →L[ℝ] F) := inferInstance
 
 
-/-- The bilinear map `(A, ℓ) ↦ (H ↦ A (ℓ ⊗ H + H ⊗ ℓ))` giving the correction to `B`. -/
+/-- The bilinear map
+$`(A, \mathcal{l}) \mapsto (H \mapsto A (\mathcal{l} \otimes H + H \otimes \mathcal{l}))` giving the
+correction to $`B`. -/
 private def firstOrderCorrL :
     ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ((E →L[ℝ] F) →L[ℝ] F) :=
   ((compL ℝ (E →L[ℝ] F) (E →L[ℝ] E →L[ℝ] F) F).flip ∘L
@@ -560,8 +586,8 @@ private theorem norm_firstOrderCorrL_le : ‖firstOrderCorrL (E := E) (F := F)�
   nlinarith [norm_compL_le ℝ (E →L[ℝ] F) (E →L[ℝ] E →L[ℝ] F) F,
     norm_nonneg (smulRightL ℝ ℝ ℝ E (E →L[ℝ] F) + compL ℝ E F (E →L[ℝ] F) ∘L smulRightL ℝ ℝ ℝ E F)]
 
-/-- The bilinear map `(A, Q) ↦ (y ↦ A (Q ⊗ y))` giving the second-order part of the correction
-to `C`. -/
+/-- The bilinear map $`(A, Q) \mapsto (y \mapsto A (Q \otimes y))` giving the second-order part of
+the correction to $`C`. -/
 private def zerothOrderCorrL :
     ((E →L[ℝ] E →L[ℝ] F) →L[ℝ] F) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] (F →L[ℝ] F) :=
   ((compL ℝ F (E →L[ℝ] E →L[ℝ] F) F).flip ∘L precompL E (smulRightL ℝ ℝ ℝ E F)).flip
@@ -579,8 +605,8 @@ private theorem norm_zerothOrderCorrL_le : ‖zerothOrderCorrL (E := E) (F := F)
     (norm_precompL_le E (smulRightL ℝ ℝ ℝ E F)).trans norm_smulRightL_le,
     norm_nonneg (precompL E (smulRightL ℝ ℝ ℝ E F))]
 
-/-- The bilinear map `(B, ℓ) ↦ (y ↦ B (ℓ ⊗ y))` giving the first-order part of the correction
-to `C`. -/
+/-- The bilinear map $`(B, \mathcal{l}) \mapsto (y \mapsto B (\mathcal{l} \otimes y))` giving the
+first-order part of the correction to $`C`. -/
 private def gradCorrL : ((E →L[ℝ] F) →L[ℝ] F) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] (F →L[ℝ] F) :=
   ((compL ℝ F (E →L[ℝ] F) F).flip ∘L smulRightL ℝ ℝ ℝ E F).flip
 
@@ -604,14 +630,16 @@ variable (A : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] E →L[ℝ]
   (C : HolderSpace α (slab (E := E) t₀ t₁) (F →L[ℝ] F))
   (ℓ : HolderSpace α E (E →L[ℝ] ℝ)) (M : HolderSpace α E (E →L[ℝ] E →L[ℝ] ℝ))
 
-/-- The first-order coefficient `B_w H = B H + A (ℓ ⊗ H + H ⊗ ℓ)` of the operator conjugated by
-the weight `exp φ` with gradient `ℓ = Dφ`, as a field in `C_b^{α,α/2}`. -/
+/-- The first-order coefficient $`B_w H = B H + A (\mathcal{l} \otimes H + H \otimes \mathcal{l})`
+of the operator conjugated by the weight $`\exp \varphi` with gradient $`\mathcal{l} = D\varphi`, as
+a field in $`C_b^{\alpha,\alpha/2}`. -/
 def weightFirstOrderCoeff : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] F) →L[ℝ] F) :=
   B + firstOrderCorrL.compHolder₂ A (HolderSpace.compLipschitzL _ lipschitzWith_slabSpace ℓ)
 
-/-- The zeroth-order coefficient `C_w y = C y + A ((M + ℓ ⊗ ℓ) ⊗ y) + B (ℓ ⊗ y)` of the operator
-conjugated by the weight `exp φ` with gradient `ℓ = Dφ` and Hessian `M = D²φ`, as a field in
-`C_b^{α,α/2}`. -/
+/-- The zeroth-order coefficient
+$`C_w y = C y + A ((M + \mathcal{l} \otimes \mathcal{l}) \otimes y) + B (\mathcal{l} \otimes y)` of
+the operator conjugated by the weight $`\exp \varphi` with gradient $`\mathcal{l} = D\varphi` and
+Hessian $`M = D^2\varphi`, as a field in $`C_b^{\alpha,\alpha/2}`. -/
 def weightZerothOrderCoeff : HolderSpace α (slab (E := E) t₀ t₁) (F →L[ℝ] F) :=
   C + zerothOrderCorrL.compHolder₂ A (HolderSpace.compLipschitzL _ lipschitzWith_slabSpace
       (M + (smulRightL ℝ ℝ ℝ E (E →L[ℝ] ℝ)).compHolder₂ ℓ ℓ)) +
@@ -624,8 +652,10 @@ theorem weightFirstOrderCoeff_apply (p : slab (E := E) t₀ t₁) (H : E →L[�
         ((ℓ (p : ParabolicSpaceTime E).space).smulRight H).flip) := by
   simp [weightFirstOrderCoeff, firstOrderCorrL_apply]
 
-/-- The zeroth-order coefficient, evaluated: the bilinear form `M + ℓ ⊗ ℓ` is tensored with `y`
-through `Q ↦ ((smulRightL ℝ ℝ ℝ E F).flip y).comp Q`, that is `(h, k) ↦ Q h k • y`. -/
+/-- The zeroth-order coefficient, evaluated: the bilinear form
+$`M + \mathcal{l} \otimes \mathcal{l}` is tensored with {lean}`y` through
+{lean}`fun Q : E →L[ℝ] E →L[ℝ] ℝ ↦ ((smulRightL ℝ ℝ ℝ E F).flip y).comp Q`, that is
+$`(h, k) \mapsto Q h k \cdot y`. -/
 @[simp]
 theorem weightZerothOrderCoeff_apply (p : slab (E := E) t₀ t₁) (y : F) :
     weightZerothOrderCoeff A B C ℓ M p y = C p y +
@@ -638,7 +668,8 @@ theorem weightZerothOrderCoeff_apply (p : slab (E := E) t₀ t₁) (y : F) :
     simp
   simp [weightZerothOrderCoeff, zerothOrderCorrL_apply, gradCorrL_apply, hQ]
 
-/-- **Bound on the conjugated first-order coefficient.** `‖B_w‖ ≤ ‖B‖ + 2 ‖A‖ ‖ℓ‖`. -/
+/-- *Bound on the conjugated first-order coefficient.*
+$`\|B_w\| \le \|B\| + 2 \|A\| \|\mathcal{l}\|`. -/
 theorem norm_weightFirstOrderCoeff_le :
     ‖weightFirstOrderCoeff A B ℓ‖ ≤ ‖B‖ + 2 * ‖A‖ * ‖ℓ‖ := by
   refine (norm_add_le _ _).trans ?_
@@ -648,8 +679,8 @@ theorem norm_weightFirstOrderCoeff_le :
   · exact norm_firstOrderCorrL_le
   · exact HolderSpace.norm_compLipschitzL_apply_le _ _
 
-/-- **Bound on the conjugated zeroth-order coefficient.**
-`‖C_w‖ ≤ ‖C‖ + ‖A‖ (‖M‖ + ‖ℓ‖²) + ‖B‖ ‖ℓ‖`. -/
+/-- *Bound on the conjugated zeroth-order coefficient.*
+$`\|C_w\| \le \|C\| + \|A\| (\|M\| + \|\mathcal{l}\|^2) + \|B\| \|\mathcal{l}\|`. -/
 theorem norm_weightZerothOrderCoeff_le :
     ‖weightZerothOrderCoeff A B C ℓ M‖ ≤ ‖C‖ + ‖A‖ * (‖M‖ + ‖ℓ‖ * ‖ℓ‖) + ‖B‖ * ‖ℓ‖ := by
   have hQ : ‖M + (smulRightL ℝ ℝ ℝ E (E →L[ℝ] ℝ)).compHolder₂ ℓ ℓ‖ ≤ ‖M‖ + ‖ℓ‖ * ‖ℓ‖ := by
@@ -690,18 +721,20 @@ variable {A : HolderSpace α (slab (E := E) t₀ t₁) ((E →L[ℝ] E →L[ℝ]
   {C : HolderSpace α (slab (E := E) t₀ t₁) (F →L[ℝ] F)}
   {ℓ : HolderSpace α E (E →L[ℝ] ℝ)} {M : HolderSpace α E (E →L[ℝ] E →L[ℝ] ℝ)} {φ : E → ℝ}
 
-/-- **The gradient of a weighted slice.** For `v ∈ C_b^{2+α,1+α/2}` and `ℓ = Dφ`, the slice
-`y ↦ exp (φ y) • v (y, t)` has gradient `exp (φ x) • (D_x v + ℓ ⊗ v)` at `x`. -/
+/-- *The gradient of a weighted slice.* For $`v \in C_b^{2+\alpha,1+\alpha/2}` and
+$`\mathcal{l} = D\varphi`, the slice $`y \mapsto \exp(\varphi(y)) \cdot v(y, t)` has gradient
+$`\exp(\varphi(x)) \cdot (D_x v + \mathcal{l} \otimes v)` at {lean}`x`. -/
 theorem hasFDerivAt_exp_smul_slice (hφ : ∀ x, HasFDerivAt φ (ℓ x) x)
     (v : ParabolicC2HolderSpace α E F ht) (t : Icc t₀ t₁) (x : E) :
     HasFDerivAt (fun y ↦ Real.exp (φ y) • v (slabMk y t))
       (Real.exp (φ x) • (spatialFDerivL v (slabMk x t) + (ℓ x).smulRight (v (slabMk x t)))) x :=
   TauCeti.hasFDerivAt_exp_smul (hφ x) (v.hasSpatialFDerivAt t x)
 
-/-- **The Hessian of a weighted slice.** For `v ∈ C_b^{2+α,1+α/2}`, `ℓ = Dφ` and `M = D²φ`, the
-gradient of `y ↦ exp (φ y) • v (y, t)` has derivative
-`exp (φ x) • (D_x²v + ℓ ⊗ D_xv + (ℓ ⊗ D_xv)ᵀ + (M + ℓ ⊗ ℓ) ⊗ v)` at `x`, where `Q ⊗ y` is
-`(h, k) ↦ Q h k • y`. -/
+/-- *The Hessian of a weighted slice.* For $`v \in C_b^{2+\alpha,1+\alpha/2}`,
+$`\mathcal{l} = D\varphi` and $`M = D^2\varphi`, the gradient of
+$`y \mapsto \exp(\varphi(y)) \cdot v(y, t)` has derivative
+$`\exp(\varphi(x)) \cdot (D_x^2 v + \mathcal{l} \otimes D_x v + (\mathcal{l} \otimes D_x v)^T + (M + \mathcal{l} \otimes \mathcal{l}) \otimes v)`
+at {lean}`x`, where $`Q \otimes y` is $`(h, k) \mapsto Q h k \cdot y`. -/
 theorem hasFDerivAt_fderiv_exp_smul_slice (hφ : ∀ x, HasFDerivAt φ (ℓ x) x)
     (hℓ : ∀ x, HasFDerivAt (fun y ↦ ℓ y) (M x) x) (v : ParabolicC2HolderSpace α E F ht)
     (t : Icc t₀ t₁) (x : E) :
@@ -720,11 +753,12 @@ theorem hasFDerivAt_fderiv_exp_smul_slice (hφ : ∀ x, HasFDerivAt φ (ℓ x) x
 
 variable (hα : α ≤ 1)
 
-/-- **The conjugation identity** `w P_w v = P (w v)` for the weight `w = exp φ`. Let `ℓ` and `M`
-be the gradient and Hessian of `φ`, and let `u = w v` with `v ∈ C_b^{2+α,1+α/2}`. Then at every
-point of the slab, `w` times the conjugated operator applied to `v` is the operator
-`P u = ∂ₜu - A·D_x²u - B·D_xu - C·u`, computed from the classical derivatives of `u`. The
-function `u` need not be bounded. -/
+/-- *The conjugation identity* $`w P_w v = P(w v)` for the weight $`w = \exp \varphi`. Let {lean}`ℓ`
+and {lean}`M` be the gradient and Hessian of {lean}`φ`, and let $`u = w v` with
+$`v \in C_b^{2+\alpha,1+\alpha/2}`. Then at every point of the slab, $`w` times the conjugated
+operator applied to {lean}`v` is the operator
+$`P u = \partial_t u - A \cdot D_x^2 u - B \cdot D_x u - C \cdot u`, computed from the classical
+derivatives of {lean}`u`. The function {lean}`u` need not be bounded. -/
 theorem exp_smul_parabolicOperatorL_weightCoeff (hφ : ∀ x, HasFDerivAt φ (ℓ x) x)
     (hℓ : ∀ x, HasFDerivAt (fun y ↦ ℓ y) (M x) x) (v : ParabolicC2HolderSpace α E F ht)
     {u : slab (E := E) t₀ t₁ → F}
@@ -748,9 +782,9 @@ theorem exp_smul_parabolicOperatorL_weightCoeff (hφ : ∀ x, HasFDerivAt φ (�
     weightZerothOrderCoeff_apply, space_slabMk, map_smul, map_add, smul_sub, smul_add]
   abel
 
-/-- **Weighted solutions.** `v ∈ C_b^{2+α,1+α/2}` solves the conjugated equation `P_w v = g` if
-and only if `u = exp φ • v` is a classical solution of `P u = exp φ • g`: forcing terms transform
-by division by the weight. -/
+/-- *Weighted solutions.* $`v \in C_b^{2+\alpha,1+\alpha/2}` solves the conjugated equation
+$`P_w v = g` if and only if $`u = \exp \varphi \cdot v` is a classical solution of
+$`P u = \exp \varphi \cdot g`: forcing terms transform by division by the weight. -/
 theorem parabolicOperatorL_weightCoeff_eq_iff (hφ : ∀ x, HasFDerivAt φ (ℓ x) x)
     (hℓ : ∀ x, HasFDerivAt (fun y ↦ ℓ y) (M x) x) (v : ParabolicC2HolderSpace α E F ht)
     {u : slab (E := E) t₀ t₁ → F}
@@ -777,7 +811,7 @@ end Conjugation
 
 end TauCeti.ParabolicC2HolderSpace
 
-/-! ### The weight `1 + exp x` on the line -/
+/-! ### The weight $`1 + \exp x` on the line -/
 
 namespace TauCeti
 
@@ -788,14 +822,14 @@ variable {α : ℝ≥0} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {
   {ht : t₀ < t₁} (hα : α ≤ 1)
 
 /-- A local shortcut for the norm on Hessians on the line, needed for the operator norm on the
-coefficient space `(ℝ →L[ℝ] ℝ →L[ℝ] F) →L[ℝ] F`. -/
+coefficient space {lean}`(ℝ →L[ℝ] ℝ →L[ℝ] F) →L[ℝ] F`. -/
 local instance lineNormedAddCommGroupHessian :
     NormedAddCommGroup (ℝ →L[ℝ] ℝ →L[ℝ] F) := inferInstance
 /-- A local shortcut for scalar operations on Hessians on the line. -/
 local instance lineNormedSpaceHessian : NormedSpace ℝ (ℝ →L[ℝ] ℝ →L[ℝ] F) := inferInstance
 
-/-- The gradient `x ↦ sigmoid x` of `log (1 + exp x)`, as a bounded `α`-Hölder field of covectors
-on `ℝ`. -/
+/-- The gradient $`x \mapsto \operatorname{sigmoid}(x)` of $`\log(1 + \exp x)`, as a bounded
+{lean}`α`-Hölder field of covectors on $`\mathbb{R}`. -/
 def logOneAddExpGrad : HolderSpace α ℝ (ℝ →L[ℝ] ℝ) :=
   (smulRightL ℝ ℝ ℝ ℝ ℝ).compHolder₂ (.const 1) <| HolderSpace.ofBoundedContinuousFunction
     (BoundedContinuousFunction.ofNormedAddCommGroup sigmoid continuous_sigmoid 1 fun x ↦ by
@@ -803,8 +837,8 @@ def logOneAddExpGrad : HolderSpace α ℝ (ℝ →L[ℝ] ℝ) :=
       exact sigmoid_le_one x)
     (by simpa using memHolder_iteratedDeriv_sigmoid 0 hα)
 
-/-- The Hessian `x ↦ sigmoid x (1 - sigmoid x)` of `log (1 + exp x)`, as a bounded `α`-Hölder
-field of bilinear forms on `ℝ`. -/
+/-- The Hessian $`x \mapsto \operatorname{sigmoid}(x) (1 - \operatorname{sigmoid}(x))` of
+$`\log(1 + \exp x)`, as a bounded {lean}`α`-Hölder field of bilinear forms on $`\mathbb{R}`. -/
 def logOneAddExpHess : HolderSpace α ℝ (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) :=
   (smulRightL ℝ ℝ ℝ ℝ (ℝ →L[ℝ] ℝ)).compHolder₂ (HolderSpace.const 1) <|
     (smulRightL ℝ ℝ ℝ ℝ ℝ).compHolder₂ (.const 1) <| HolderSpace.ofBoundedContinuousFunction
@@ -821,7 +855,7 @@ theorem logOneAddExpGrad_apply (x : ℝ) :
   ext
   simp [logOneAddExpGrad]
 
-/-- The `α`-Hölder norm (`α ≤ 1`) of `logOneAddExpGrad` is at most `2`. -/
+/-- The {lean}`α`-Hölder norm ($`\alpha \le 1`) of {name}`logOneAddExpGrad` is at most $`2`. -/
 theorem norm_logOneAddExpGrad_le : ‖logOneAddExpGrad hα‖ ≤ 2 := by
   refine (HolderSpace.norm_le_of_norm_le_of_holderWith (K := 1) zero_le_one (fun x ↦ ?_) ?_).trans
     (by norm_num)
@@ -839,12 +873,12 @@ theorem logOneAddExpHess_apply (x : ℝ) :
   ext
   simp [logOneAddExpHess]
 
-/-- `logOneAddExpGrad` is the gradient of `x ↦ log (1 + exp x)`. -/
+/-- {name}`logOneAddExpGrad` is the gradient of $`x \mapsto \log(1 + \exp x)`. -/
 theorem hasFDerivAt_log_one_add_exp (x : ℝ) :
     HasFDerivAt (fun x ↦ log (1 + exp x)) (logOneAddExpGrad hα x) x := by
   simpa using (hasDerivAt_log_one_add_exp x).hasFDerivAt
 
-/-- `logOneAddExpHess` is the derivative of `logOneAddExpGrad`. -/
+/-- {name}`logOneAddExpHess` is the derivative of {name}`logOneAddExpGrad`. -/
 theorem hasFDerivAt_logOneAddExpGrad (x : ℝ) :
     HasFDerivAt (fun y ↦ logOneAddExpGrad hα y) (logOneAddExpHess hα x) x := by
   have h := ((toSpanSingletonLIE (𝕜 := ℝ) (E := ℝ)).toContinuousLinearEquiv.hasFDerivAt
@@ -852,10 +886,11 @@ theorem hasFDerivAt_logOneAddExpGrad (x : ℝ) :
   simp only [logOneAddExpGrad_apply, logOneAddExpHess_apply]
   exact h.hasFDerivAt
 
-/-- **The conjugation identity for the weight `1 + exp x` on `ℝ`.** For `u = (1 + exp x) • v`
-with `v ∈ C_b^{2+α,1+α/2}`, the operator `P u` computed from the classical derivatives of `u` is
-`(1 + exp x)` times the conjugated operator, whose coefficients are bounded parabolic Hölder fields
-built from `sigmoid` and its derivative. -/
+/-- *The conjugation identity for the weight $`1 + \exp x` on $`\mathbb{R}`.* For
+$`u = (1 + \exp x) \cdot v` with $`v \in C_b^{2+\alpha,1+\alpha/2}`, the operator $`P u` computed
+from the classical derivatives of {lean}`u` is $`(1 + \exp x)` times the conjugated operator, whose
+coefficients are bounded parabolic Hölder fields built from {name (full := Real.sigmoid)}`sigmoid`
+and its derivative. -/
 theorem ParabolicC2HolderSpace.one_add_exp_smul_parabolicOperatorL_weightCoeff
     {A : HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] ℝ →L[ℝ] F) →L[ℝ] F)}
     {B : HolderSpace α (slab (E := ℝ) t₀ t₁) ((ℝ →L[ℝ] F) →L[ℝ] F)}

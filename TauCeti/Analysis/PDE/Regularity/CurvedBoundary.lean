@@ -26,151 +26,162 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` and `H^{m+2}` regularity up to a curved boundary
+# $`H^2` and $`H^{m+2}` regularity up to a curved boundary
 
-Let `Ω ⊆ ℝⁿ` be open, let `a` be uniformly elliptic and Lipschitz, let `b, c ∈ L∞(Ω)` and
-`f ∈ L²(Ω)`, and let `u ∈ H¹(Ω)` be a weak solution of
+Let $`\Omega \subseteq \mathbb{R}^n` be open, let $`a` be uniformly elliptic and Lipschitz, let
+$`b, c \in L^\infty(\Omega)` and $`f \in L^2(\Omega)`, and let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`.
 
-This file proves that `u` is `H²` up to every part of `∂Ω` that is a `C^{1,1}` graph and on which
-`u` vanishes
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`),
-and hence that the weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem on a bounded open set with
-`C^{1,1}` boundary lies in `H²(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`). A
-`C^{1,1}` boundary is described as in Evans, Appendix C.1, with a weaker height: near each
-boundary point, in rigid coordinates `e : ℝⁿ ≃ ℝ × E` centred there, `Ω` is the region above the
-graph of a differentiable function `γ : E → ℝ` with locally Lipschitz derivative and `γ 0 = 0`,
-inside a normal cylinder. Every `C²` boundary is of this kind. The regularity comes with the global
-estimate `‖u‖_{H²(Ω)} ≤ C (‖u‖_{L²(Ω)} + ‖f‖_{L²(Ω)})`
-(`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph`), whose
-constant `C` depends only on `Ω`, on the ellipticity constants `λ ≤ Λ` of `a`, on a Lipschitz
-constant `K` of `a` and on bounds `β`, `γ` for `‖b‖` and `|c|`: one constant serves every
-coefficient with these bounds. Evans and Gilbarg–Trudinger assume a `C²` boundary; Grisvard proves
-the `C^{1,1}` case for the Dirichlet problem.
+This file proves that $`u` is $`H^2` up to every part of $`\partial\Omega` that is a $`C^{1,1}`
+graph and on which $`u` vanishes
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`),
+and hence that the weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem on a bounded open
+set with $`C^{1,1}` boundary lies in $`H^2(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`).
+A $`C^{1,1}` boundary is described as in Evans, Appendix C.1, with a weaker height: near each
+boundary point, in rigid coordinates $`e : \mathbb{R}^n \simeq \mathbb{R} \times E` centred there,
+$`\Omega` is the region above the graph of a differentiable function $`\gamma : E \to \mathbb{R}`
+with locally Lipschitz derivative and $`\gamma 0 = 0`, inside a normal cylinder. Every $`C^2`
+boundary is of this kind. The regularity comes with the global estimate
+$`\|u\|_{H^2(\Omega)} \le C (\|u\|_{L^2(\Omega)} + \|f\|_{L^2(\Omega)})`
+({forward}`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph`),
+whose constant $`C` depends only on $`\Omega`, on the ellipticity constants $`\lambda \le \Lambda`
+of $`a`, on a Lipschitz constant $`K` of $`a` and on bounds $`\beta`, $`\gamma` for $`\|b\|` and
+$`|c|`: one constant serves every coefficient with these bounds. Evans and Gilbarg–Trudinger assume
+a $`C^2` boundary; Grisvard proves the $`C^{1,1}` case for the Dirichlet problem.
 
-Each derivative of the data buys one more derivative of the solution when the boundary allows
-it. Let `m ≥ 0`. If the boundary portion is the graph of a `C^{m+2}` function, the entries of `a`
-are of class `C^{m+1}` up to it and `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = F` with `F ∈ W^{m,2}(Ω)`, then `u`
-is `H^{m+2}` up to that portion
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`). On a
-bounded open set with `C^{m+2}` boundary, with `a` of class `C^{m+1}` and `b`, `c` of class `Cᵐ`
-up to the boundary, the weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem for
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = F` with `F ∈ W^{m,2}(Ω)` lies in `H^{m+2}(Ω)`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`), with the global
-estimate `‖u‖_{H^{m+2}(Ω)} ≤ C (‖u‖_{L²(Ω)} + ‖F‖_{W^{m,2}(Ω)})`
-(`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_norm_value_of_value_eq_value_of_contDiff_graph`).
-This is Evans, §6.3.2, Theorem 5, whose hypotheses are a `C^{m+2}` boundary and coefficients of
-class `C^{m+1}` up to it; here `b` and `c` need only be `Cᵐ`. The case `m = 0` is the `H²` theorem
-above.
+Each derivative of the data buys one more derivative of the solution when the boundary allows it.
+Let $`m \ge 0`. If the boundary portion is the graph of a $`C^{m+2}` function, the entries of $`a`
+are of class $`C^{m+1}` up to it and $`u` solves $`-\partial_i(a^{ij} \partial_j u) = F` with
+$`F \in W^{m,2}(\Omega)`, then $`u` is $`H^{m+2}` up to that portion
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`). On a
+bounded open set with $`C^{m+2}` boundary, with $`a` of class $`C^{m+1}` and $`b`, $`c` of class
+$`C^m` up to the boundary, the weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem for
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` with
+$`F \in W^{m,2}(\Omega)` lies in $`H^{m+2}(\Omega)`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`), with the
+global estimate $`\|u\|_{H^{m+2}(\Omega)} \le C (\|u\|_{L^2(\Omega)} + \|F\|_{W^{m,2}(\Omega)})`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_norm_value_of_value_eq_value_of_contDiff_graph`).
+This is Evans, §6.3.2, Theorem 5, whose hypotheses are a $`C^{m+2}` boundary and coefficients of
+class $`C^{m+1}` up to it; here $`b` and $`c` need only be $`C^m`. The case $`m = 0` is the $`H^2`
+theorem above.
 
 ## The argument
 
 The classical proof (Evans, §6.3.2, Theorem 4) flattens the boundary. Only first derivatives of
 the flattening enter the weak form of the equation, and only Lipschitz bounds on its second
-derivatives enter the rest of the argument, which is why a `C^{1,1}` boundary suffices.
+derivatives enter the rest of the argument, which is why a $`C^{1,1}` boundary suffices.
 
-* **Flattening.** The shear `Ψ(t, y) = (t - γ y, y)` and its inverse `Φ`, conjugated by `e`, are
-  changes of variables of order one with Jacobian one
-  (`TauCeti.exists_isChangeOfVariables_of_contDiff`), `Φ` maps the half-space
-  `{0 < (e x).fst}` near the boundary point onto `Ω` near it, fixing the boundary point
-  (`TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`), and the derivative of `Ψ` is
-  locally Lipschitz (`TauCeti.locallyLipschitz_fderiv_graphFlattening_conj`).
-* **The transformed equation.** The function `u ∘ Φ` is a weak solution of an equation of the same
-  form on the flat side (`TauCeti.PDE.energyFormH1_compL_eq_setIntegral`), whose principal
-  coefficient is again uniformly elliptic (`TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`) and
-  Lipschitz (`TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`), since
-  `Φ` and `DΨ ∘ Φ` are Lipschitz on compact convex sets, and whose lower-order terms and right-hand
-  side stay bounded and square integrable. Zero boundary values are carried along by cutting off
-  near the image of the support and pulling back.
-* **The flat case.** Near the flat boundary, `u ∘ Φ` is `H²`
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace`), and
-  precomposing with `Ψ`, whose derivative is Lipschitz on compact sets
-  (`TauCeti.Wkp.compOfLipschitzFDerivL`), carries this back to `u` near the boundary point. For a
-  `C^{m+2}` boundary the same step is precomposition with a change of variables of order `m + 2`
-  (`TauCeti.Wkp.compL`).
-* **Gluing.** On a bounded domain finitely many such neighbourhoods, together with balls inside
-  `Ω` where interior regularity applies, cover the compact closure, and the local second
+* *Flattening.* The shear $`\Psi(t, y) = (t - \gamma y, y)` and its inverse $`\Phi`, conjugated by
+  $`e`, are changes of variables of order one with Jacobian one
+  ({name}`TauCeti.exists_isChangeOfVariables_of_contDiff`), $`\Phi` maps the half-space
+  $`\{x \mid 0 < (e(x))_1\}` near the boundary point onto $`\Omega` near it, fixing the boundary
+  point ({name}`TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`), and the derivative
+  of $`\Psi` is locally Lipschitz ({name}`TauCeti.locallyLipschitz_fderiv_graphFlattening_conj`).
+* *The transformed equation.* The function $`u \circ \Phi` is a weak solution of an equation of the
+  same form on the flat side ({name}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral`), whose
+  principal coefficient is again uniformly elliptic
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`) and Lipschitz
+  ({name}`TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`), since
+  $`\Phi` and $`D\Psi \circ \Phi` are Lipschitz on compact convex sets, and whose lower-order terms
+  and right-hand side stay bounded and square integrable. Zero boundary values are carried along by
+  cutting off near the image of the support and pulling back.
+* *The flat case.* Near the flat boundary, $`u \circ \Phi` is $`H^2`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_halfSpace`), and
+  precomposing with $`\Psi`, whose derivative is Lipschitz on compact sets
+  ({name}`TauCeti.Wkp.compOfLipschitzFDerivL`), carries this back to $`u` near the boundary point.
+  For a $`C^{m+2}` boundary the same step is precomposition with a change of variables of order
+  $`m + 2` ({name}`TauCeti.Wkp.compL`).
+* *Gluing.* On a bounded domain finitely many such neighbourhoods, together with balls inside
+  $`\Omega` where interior regularity applies, cover the compact closure, and the local second
   derivatives glue, with the sum of the local norms as a bound
-  (`TauCeti.Wkp.exists_lowerOrder_eq_restrictL_of_forall_lowerOrder_eq_restrictL`). The `H²`
+  ({name}`TauCeti.Wkp.exists_lowerOrder_eq_restrictL_of_forall_lowerOrder_eq_restrictL`). The $`H^2`
   regularity of the Dirichlet problem is read off from the estimate below.
-* **The estimate.** Each step above is quantitative, with constants that do not depend on the
-  coefficient. After flattening, the transformed principal coefficient has ellipticity and
-  Lipschitz constants determined by `λ`, `Λ`, `K` and the chart
-  (`TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`), the transformed
-  datum is no larger in `L²`, and precomposition with `Φ` and with `Ψ` are bounded operators fixed
-  by the chart. The flat estimate
-  (`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace`) is uniform over all
+* *The estimate.* Each step above is quantitative, with constants that do not depend on the
+  coefficient. After flattening, the transformed principal coefficient has ellipticity and Lipschitz
+  constants determined by $`\lambda`, $`\Lambda`, $`K` and the chart
+  ({name}`TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`), the
+  transformed datum is no larger in $`L^2`, and precomposition with $`\Phi` and with $`\Psi` are
+  bounded operators fixed by the chart. The flat estimate
+  ({name}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_halfSpace`) is uniform over all
   coefficients with the same constants, so near each boundary point
-  `‖u‖_{H²(Ω ∩ V)} ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})` with `C` independent of `a`
-  (`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_graph`). The
-  interior estimate on a ball at a fixed distance from `∂Ω` is uniform in the same way
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`).
-  The cover is chosen from `Ω` alone, so gluing gives one constant for all coefficients. The
-  lower-order terms join the datum, `f - ⟨b, ∇u⟩ - c u`, at the cost of
-  `(β + γ) ‖u‖_{H¹}` (`TauCeti.PDE.exists_forcing_energyFormH1_principal_eq`), and Gårding's
-  inequality applied to the equation tested against `u` bounds `‖u‖_{H¹}` by `‖u‖_{L²}` and
-  `‖f‖_{L²}` (`TauCeti.PDE.UniformlyEllipticOn.norm_le_of_isWeakSolutionDirichlet_of_norm_le`).
-* **Higher derivatives.** For a `C^{m+2}` boundary the flattening and its inverse are `C^{m+2}`
-  and are changes of variables of order `m + 2`. The transformed principal coefficient, built from
-  `a ∘ Φ` and `DΨ ∘ Φ`, is then `C^{m+1}`
-  (`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`), which is what the flat model
-  `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_halfSpace` asks of it; the
-  transformed right-hand side is
-  `F ∘ Φ ∈ W^{m,2}` (`TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral`), and the flat
-  `H^{m+2}` theorem applies to `u ∘ Φ`; precomposing with `Ψ` in `W^{m+2,2}` carries this back.
-  Interior points are covered by interior `H^{m+2}` regularity
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`), and the local
-  pieces glue. Lower-order terms are moved to the right-hand side by induction on `m`: once
-  `u ∈ H^{m+2}(Ω)`, the forcing `F - ⟨b, ∇u⟩ - c u` of the principal equation lies in
-  `W^{m+1,2}(Ω)` when `F` does
-  (`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`), so
-  `u ∈ H^{m+3}(Ω)`. The global `H^{m+2}` estimate follows from regularity by the closed graph
-  theorem (`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`), which bounds
-  `‖u‖_{H^{m+2}}` by `‖u‖_{H¹} + ‖F‖_{W^{m,2}}`, and Gårding's inequality removes the gradient of
-  `u`. Its constant depends on the coefficients themselves, not only on bounds for them. For the
-principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = F`, the estimate with a constant depending only on `λ`, `Λ`
-and bounds on the derivatives of `a` is in
-`TauCeti.Analysis.PDE.Regularity.CurvedBoundary.HigherOrderEstimate`, built on the two chart steps
-below.
+  $`\|u\|_{H^2(\Omega \cap V)} \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})` with $`C`
+  independent of $`a`
+  ({forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_graph`).
+  The interior estimate on a ball at a fixed distance from $`\partial\Omega` is uniform in the same
+  way
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_and_norm_le_of_thickening`).
+  The cover is chosen from $`\Omega` alone, so gluing gives one constant for all coefficients. The
+  lower-order terms join the datum, $`f - \langle b, \nabla u\rangle - c u`, at the cost of
+  $`(\beta + \gamma) \|u\|_{H^1}` ({name}`TauCeti.PDE.exists_forcing_energyFormH1_principal_eq`),
+  and Gårding's inequality applied to the equation tested against $`u` bounds $`\|u\|_{H^1}` by
+  $`\|u\|_{L^2}` and $`\|f\|_{L^2}`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.norm_le_of_isWeakSolutionDirichlet_of_norm_le`).
+* *Higher derivatives.* For a $`C^{m+2}` boundary the flattening and its inverse are $`C^{m+2}` and
+  are changes of variables of order $`m + 2`. The transformed principal coefficient, built from
+  $`a \circ \Phi` and $`D\Psi \circ \Phi`, is then $`C^{m+1}`
+  ({name}`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`), which is what the flat model
+  {name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_halfSpace` asks of it;
+  the transformed right-hand side is $`F \circ \Phi \in W^{m,2}`
+  ({name}`TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral`), and the flat $`H^{m+2}`
+  theorem applies to $`u \circ \Phi`; precomposing with $`\Psi` in $`W^{m+2,2}` carries this back.
+  Interior points are covered by interior $`H^{m+2}` regularity
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`), and the
+  local pieces glue. Lower-order terms are moved to the right-hand side by induction on $`m`: once
+  $`u \in H^{m+2}(\Omega)`, the forcing $`F - \langle b, \nabla u\rangle - c u` of the principal
+  equation lies in $`W^{m+1,2}(\Omega)` when $`F` does
+  ({name}`TauCeti.PDE.exists_wkp_forcing_energyFormH1_principal_eq_of_contDiffOn`), so
+  $`u \in H^{m+3}(\Omega)`. The global $`H^{m+2}` estimate follows from regularity by the closed
+  graph theorem ({name}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`), which bounds
+  $`\|u\|_{H^{m+2}}` by $`\|u\|_{H^1} + \|F\|_{W^{m,2}}`, and Gårding's inequality removes the
+  gradient of $`u`. Its constant depends on the coefficients themselves, not only on bounds for
+  them. For the principal equation $`-\partial_i(a^{ij} \partial_j u) = F`, the estimate with a
+  constant depending only on $`\lambda`, $`\Lambda` and bounds on the derivatives of $`a` is in
+  {module -checked}`TauCeti.Analysis.PDE.Regularity.CurvedBoundary.HigherOrderEstimate`, built on
+  the two chart steps below.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_ball_and_isChangeOfVariables_inf_ball`: a straightening chart cut down to a
-  ball about a point of the closed flat side.
-* `TauCeti.PDE.exists_value_eq_value_restrictL_of_push`: a bounded operator carrying `W^{k,2}`
-  regularity on the flat side of a chart back to a neighbourhood of a boundary point.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`:
-  local `H²` regularity near a `C^{1,1}` boundary portion on which the solution vanishes.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`: `H²`
-  regularity of the Dirichlet problem on a bounded open set with `C^{1,1}` boundary.
-* `TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_graph`: the
-  local `H²` estimate near a `C^{1,1}` boundary portion, with one constant for all coefficients
-  with the same ellipticity and Lipschitz constants.
-* `TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph`: the global `H²`
-  estimate in terms of `‖u‖_{H¹}` and `‖f‖_{L²}`, uniformly in the coefficients.
-* `TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph`: the
-  global `H²` estimate in terms of `‖u‖_{L²}` and `‖f‖_{L²}` (Evans, §6.3.2, Theorem 4, for a `C²`
-  boundary), uniformly in the coefficients.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`: local
-  `H^{m+2}` regularity near a `C^{m+2}` boundary portion on which the solution vanishes.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`: `H^{m+2}` regularity
-  of the Dirichlet problem on a bounded open set with `C^{m+2}` boundary (Evans, §6.3.2,
+* {forward}`TauCeti.PDE.exists_ball_and_isChangeOfVariables_inf_ball`: a straightening chart cut
+  down to a ball about a point of the closed flat side.
+* {forward}`TauCeti.PDE.exists_value_eq_value_restrictL_of_push`: a bounded operator carrying
+  $`W^{k,2}` regularity on the flat side of a chart back to a neighbourhood of a boundary point.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`:
+  local $`H^2` regularity near a $`C^{1,1}` boundary portion on which the solution vanishes.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`:
+  $`H^2` regularity of the Dirichlet problem on a bounded open set with $`C^{1,1}` boundary.
+* {forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_graph`:
+  the local $`H^2` estimate near a $`C^{1,1}` boundary portion, with one constant for all
+  coefficients with the same ellipticity and Lipschitz constants.
+* {forward}`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph`: the
+  global $`H^2` estimate in terms of $`\|u\|_{H^1}` and $`\|f\|_{L^2}`, uniformly in the
+  coefficients.
+* {forward}`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph`:
+  the global $`H^2` estimate in terms of $`\|u\|_{L^2}` and $`\|f\|_{L^2}` (Evans, §6.3.2, Theorem
+  4, for a $`C^2` boundary), uniformly in the coefficients.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`:
+  local $`H^{m+2}` regularity near a $`C^{m+2}` boundary portion on which the solution vanishes.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`: $`H^{m+2}`
+  regularity of the Dirichlet problem on a bounded open set with $`C^{m+2}` boundary (Evans, §6.3.2,
   Theorem 5).
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_norm_value_of_value_eq_value_of_contDiff_graph`:
-  the global `H^{m+2}` estimate in terms of `‖u‖_{L²}` and `‖F‖_{W^{m,2}}`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_norm_value_of_value_eq_value_of_contDiff_graph`:
+  the global $`H^{m+2}` estimate in terms of $`\|u\|_{L^2}` and $`\|F\|_{W^{m,2}}`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorems 4 and 5, and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorems 4 and 5, and
   Appendix C.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.12.
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, §2.2.2, Theorem 2.2.2.3 (`H²` regularity
-  of the Dirichlet problem on domains with `C^{1,1}` boundary).
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, §2.2.2, Theorem 2.2.2.3 ($`H^2` regularity
+  of the Dirichlet problem on domains with $`C^{1,1}` boundary).
 -/
 
 public section
@@ -194,14 +205,15 @@ variable [DecidableEq ι] {Omega W : Opens (EuclideanSpace ℝ ι)}
   {c : EuclideanSpace ℝ ι → ℝ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [DecidableEq ι] in
-/-- **Pushing local regularity forward along a straightening chart.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one between open sets `U'` and `U`, with Jacobian
-determinants at least one in absolute value, such that precomposition with `Ψ` is a bounded
-operator from `W^{k,2}` to `W^{k,2}` on every open set lying in a compact subset of `U`. Let
-`closedBall y₀ r ⊆ U'`, let `O = U ∩ Ψ⁻¹ B(y₀, r)`, and let `Φ` map `Ω'` into `Ω ∩ O`, with `Ψ`
-mapping `Ω ∩ O` back into `Ω'`. On the open neighbourhood `V = U ∩ Ψ⁻¹ B(y₀, r / 2)` of `Φ y₀`
-there is a bounded operator `T` from `W^{k,2}(Ω' ∩ B(y₀, r / 2))` to `W^{k,2}(Ω ∩ V)` such that
-whenever `w''` has the value `u ∘ Φ`, `T w''` has the value of `u`. -/
+/-- *Pushing local regularity forward along a straightening chart.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one between open sets {lean}`U'` and {lean}`U`, with
+Jacobian determinants at least one in absolute value, such that precomposition with {lean}`Ψ` is a
+bounded operator from $`W^{k,2}` to $`W^{k,2}` on every open set lying in a compact subset of
+{lean}`U`. Let {lean}`closedBall y₀ r ⊆ U'`, let $`O = U \cap \Psi^{-1} B(y_0, r)`, and let
+{lean}`Φ` map {lean}`Ω'` into $`\Omega \cap O`, with {lean}`Ψ` mapping $`\Omega \cap O` back into
+{lean}`Ω'`. On the open neighbourhood $`V = U \cap \Psi^{-1} B(y_0, r / 2)` of {lean}`Φ y₀` there is
+a bounded operator $`T` from $`W^{k,2}(\Omega' \cap B(y_0, r / 2))` to $`W^{k,2}(\Omega \cap V)`
+such that whenever $`w''` has the value $`u \circ \Phi`, $`T(w'')` has the value of $`u`. -/
 theorem exists_value_eq_value_restrictL_of_push {k : ℕ}
     {U' U O Ω' : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {L : ℝ} (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
@@ -238,8 +250,9 @@ theorem exists_value_eq_value_restrictL_of_push {k : ℕ}
       (fun y _ => hΦΨ y) hw'' (hT _)⟩
 
 omit [DecidableEq ι] in
-/-- Precomposition with a change of variables of order one whose derivative is locally Lipschitz
-on `U` is a bounded operator on `W^{2,2}` of every open set lying in a compact subset of `U`. -/
+/-- Precomposition with a change of variables of order one whose derivative is locally Lipschitz on
+{lean}`U` is a bounded operator on $`W^{2,2}` of every open set lying in a compact subset of
+{lean}`U`. -/
 private theorem exists_value_compOfLipschitzFDerivL_ae {U U' : Opens (EuclideanSpace ℝ ι)}
     {Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1) (hΨM : LocallyLipschitzOn U (fderiv ℝ Ψ))
@@ -254,12 +267,14 @@ private theorem exists_value_compOfLipschitzFDerivL_ae {U U' : Opens (EuclideanS
     Wkp.value_compOfLipschitzFDerivL_ae hΨA (hM.mono hAK) ENNReal.ofNat_ne_top⟩
 
 omit [DecidableEq ι] in
-/-- **A straightening chart cut down to a ball.** Let `Φ` and `Ψ` be mutually inverse changes of
-variables of order one between open sets `U'` and `U`, with `Φ` continuous, such that `Φ` maps the
-part of `U'` in an open set `H` onto `Ω ∩ U`. Let `y₀ ∈ U'` lie in the closure of `H`, with
-`Φ y₀ ∈ W`. Then there is a closed ball `closedBall y₀ r ⊆ U' ∩ Φ⁻¹ W` whose open ball meets `H`,
-and on `O = U ∩ Ψ⁻¹ B(y₀, r) ⊆ W`, into which `Φ` maps `B(y₀, r)`, the maps `Φ` and `Ψ` restrict to
-mutually inverse changes of variables between `H ∩ B(y₀, r)` and `Ω ∩ O`. -/
+/-- *A straightening chart cut down to a ball.* Let {lean}`Φ` and {lean}`Ψ` be mutually inverse
+changes of variables of order one between open sets {lean}`U'` and {lean}`U`, with {lean}`Φ`
+continuous, such that {lean}`Φ` maps the part of {lean}`U'` in an open set {lean}`H` onto
+$`\Omega \cap U`. Let $`y_0 \in U'` lie in the closure of {lean}`H`, with {lean}`Φ y₀ ∈ W`. Then
+there is a closed ball $`\operatorname{closedBall}(y_0, r) \subseteq U' \cap \Phi^{-1}(W)` whose
+open ball meets {lean}`H`, and on $`O = U \cap \Psi^{-1} B(y_0, r) \subseteq W`, into which
+{lean}`Φ` maps $`B(y_0, r)`, the maps {lean}`Φ` and {lean}`Ψ` restrict to mutually inverse changes
+of variables between $`H \cap B(y_0, r)` and $`\Omega \cap O`. -/
 theorem exists_ball_and_isChangeOfVariables_inf_ball
     {U' U H : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
@@ -286,16 +301,18 @@ theorem exists_ball_and_isChangeOfVariables_inf_ball
   rwa [mem_preimage, hΦΨ] at h
 
 omit [DecidableEq ι] in
-/-- **Transferring local regularity across a straightened boundary portion.** Let `Φ` and `Ψ` be
-mutually inverse continuous maps which are changes of variables of order one between open sets
-`U'` and `U`, with Jacobian determinants at least one in absolute value, such that `Φ` maps the
-part of `U'` in the half-space `H = {c₀ < ⟪x, ν⟫}` onto `Ω ∩ U`, and such that precomposition
-with `Ψ` carries `W^{k,2}` into `W^{k,2}` on every open set lying in a compact subset of `U`. Let
-`y₀ ∈ U'` lie in the closure of `H`, with `Φ y₀ ∈ W`, and let `u ∈ H¹(Ω)` vanish on `∂Ω ∩ W`.
-Suppose that for every small ball `B = B(y₀, r)` and open `Ω' ⊆ B` with `Ω' ∩ B = H ∩ B`
-nonempty, the function `u ∘ Φ`, which vanishes on `∂Ω' ∩ B`, is `W^{k,2}` on `Ω' ∩ V''` for every
-open `V''` with compact closure in `B`. Then `u` is `W^{k,2}` on `Ω ∩ V` for an open neighbourhood
-`V` of `Φ y₀`. -/
+/-- *Transferring local regularity across a straightened boundary portion.* Let {lean}`Φ` and
+{lean}`Ψ` be mutually inverse continuous maps which are changes of variables of order one between
+open sets {lean}`U'` and {lean}`U`, with Jacobian determinants at least one in absolute value, such
+that {lean}`Φ` maps the part of {lean}`U'` in the half-space $`H = \{c_0 < \langle x, \nu\rangle\}`
+onto $`\Omega \cap U`, and such that precomposition with {lean}`Ψ` carries $`W^{k,2}` into
+$`W^{k,2}` on every open set lying in a compact subset of {lean}`U`. Let $`y_0 \in U'` lie in the
+closure of $`H`, with {lean}`Φ y₀ ∈ W`, and let $`u \in H^1(\Omega)` vanish on
+$`\partial\Omega \cap W`. Suppose that for every small ball $`B = B(y_0, r)` and open
+$`\Omega' \subseteq B` with $`\Omega' \cap B = H \cap B` nonempty, the function $`u \circ \Phi`,
+which vanishes on $`\partial\Omega' \cap B`, is $`W^{k,2}` on $`\Omega' \cap V''` for every open
+$`V''` with compact closure in $`B`. Then {lean}`u` is $`W^{k,2}` on $`\Omega \cap V` for an open
+neighbourhood $`V` of {lean}`Φ y₀`. -/
 private theorem exists_value_eq_value_restrictL_of_isChangeOfVariables_of_flat {k : ℕ}
     {U' U : Opens (EuclideanSpace ℝ ι)}
     {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
@@ -360,13 +377,14 @@ private theorem exists_value_eq_value_restrictL_of_isChangeOfVariables_of_flat {
     (hrB.trans inter_subset_left) hO hΦ' hΨmaps
   exact ⟨V, hV, T w'', hT hw''⟩
 
-/-- **Local `H²` regularity near a straightened boundary portion.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one between open sets `U'` and `U`, with Jacobian
-determinants at least one in absolute value, such that the derivative of `Ψ` is locally Lipschitz
-on `U` and `Φ` maps the part of `U'` in the half-space `H = {c₀ < ⟪x, ν⟫}` onto `Ω ∩ U`. Let
-`y₀ ∈ U'` lie in the closure of `H`, with `Φ y₀ ∈ W`. Under the hypotheses of
-`UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`, `u` is
-`H²` on `Ω ∩ V` for an open neighbourhood `V` of `Φ y₀`. -/
+/-- *Local $`H^2` regularity near a straightened boundary portion.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one between open sets {lean}`U'` and {lean}`U`, with
+Jacobian determinants at least one in absolute value, such that the derivative of {lean}`Ψ` is
+locally Lipschitz on {lean}`U` and {lean}`Φ` maps the part of {lean}`U'` in the half-space
+$`H = \{c_0 < \langle x, \nu\rangle\}` onto $`\Omega \cap U`. Let $`y_0 \in U'` lie in the closure
+of $`H`, with {lean}`Φ y₀ ∈ W`. Under the hypotheses of
+{forward}`UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph`,
+{lean}`u` is $`H^2` on $`\Omega \cap V` for an open neighbourhood $`V` of {lean}`Φ y₀`. -/
 private theorem exists_lowerOrder_eq_restrictL_of_isChangeOfVariables
     {U' U : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
@@ -412,19 +430,22 @@ private theorem exists_lowerOrder_eq_restrictL_of_isChangeOfVariables
       exact ⟨w'', by rw [← Wkp.value_lowerOrder_one, hw'']⟩
   exact ⟨V, hV, w, W1p.ext_value (by rw [Wkp.value_lowerOrder_one, hw])⟩
 
-/-- **Local `H²` regularity near a `C^{1,1}` boundary portion.** Let `Ω` be open, and suppose that
-in rigid coordinates `e` centred at `x₀ = e⁻¹ 0`, inside the normal cylinder of half-height `h₀` and
-radius `r₀`, `Ω` is the region above the graph of a differentiable function `γ` with locally
-Lipschitz derivative and `γ 0 = 0`; a `C²` function is an instance. Let `W` be
-an open neighbourhood of `x₀`, let `a` be uniformly elliptic on `Ω ∩ W`, with `x ↦ a(x)` Lipschitz
-on `Ω ∩ W` in the operator norm of its bilinear forms, let `b, c ∈ L∞(Ω)`, and let `u ∈ H¹(Ω)` be
-a weak solution of
+/-- *Local $`H^2` regularity near a $`C^{1,1}` boundary portion.* Let $`\Omega` be open, and suppose
+that in rigid coordinates {lean}`e` centred at $`x_0 = e^{-1} 0`, inside the normal cylinder of
+half-height {lean}`h₀` and radius {lean}`r₀`, $`\Omega` is the region above the graph of a
+differentiable function {lean}`γ` with locally Lipschitz derivative and {lean}`γ 0 = 0`; a $`C^2`
+function is an instance. Let {lean}`W` be an open neighbourhood of $`x_0`, let {lean}`a` be
+uniformly elliptic on $`\Omega \cap W`, with $`x \mapsto a(x)` Lipschitz on $`\Omega \cap W` in the
+operator norm of its bilinear forms, let $`b, c \in L^\infty(\Omega)`, and let $`u \in H^1(\Omega)`
+be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `W`: `u` vanishes on
-`∂Ω ∩ W`. Then there is an open neighbourhood `V` of `x₀` such that the restriction of `u` to
-`Ω ∩ V` is the first-order part of an element of `W^{2,2}(Ω ∩ V)`. -/
+such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`W`:
+{lean}`u` vanishes on $`\partial\Omega \cap W`. Then there is an open neighbourhood $`V` of $`x_0`
+such that the restriction of {lean}`u` to $`\Omega \cap V` is the first-order part of an element of
+$`W^{2,2}(\Omega \cap V)`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_fderiv_graph
     {e : EuclideanSpace ℝ ι ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {h₀ r₀ : ℝ} (hh₀ : 0 < h₀)
     (hr₀ : 0 < r₀) (hγ0 : γ 0 = 0) (hγ : Differentiable ℝ γ) (hDγ : LocallyLipschitz (fderiv ℝ γ))
@@ -455,14 +476,18 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_restrictL_of_locallyLipschitz_f
     (by rwa [hΦx₀]) ha hK hb hc hu hu0
   rwa [hΦx₀] at h
 
-/-- **The flat side of a straightening chart, uniformly in the coefficient.** Let `Φ` and `Ψ` be
-as in `exists_lowerOrder_eq_restrictL_and_norm_le_of_isChangeOfVariables`, let
-`H = {c₀ < ⟪x, ν⟫}`, and let `closedBall y₀ r ⊆ U'` meet `H`. Let `Φ` be a change of variables from
-`Ω' = H ∩ B(y₀, r)` into `Ω ∩ O`, with inverse `Ψ`, and map `B(y₀, r)` into `O ⊆ W`. Given `λ`, `Λ`
-and `K`, there is a constant `C` such that for every `a` uniformly elliptic on `Ω ∩ W` with
-constants `λ`, `Λ` and `K`-Lipschitz there, and every weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` vanishing on `∂Ω ∩ W`, the restriction of `u ∘ Φ` to `Ω' ∩ B(y₀, r / 2)` is the
-value of some `w ∈ W^{2,2}(Ω' ∩ B(y₀, r / 2))` with `‖w‖ ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. -/
+/-- *The flat side of a straightening chart, uniformly in the coefficient.* Let {lean}`Φ` and
+{lean}`Ψ` be as in
+{forward}`TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_norm_le_of_isChangeOfVariables`, let
+$`H = \{c_0 < \langle x, \nu\rangle\}`, and let {lean}`closedBall y₀ r ⊆ U'` meet {lean}`H`. Let
+{lean}`Φ` be a change of variables from $`\Omega' = H \cap B(y_0, r)` into $`\Omega \cap O`, with
+inverse {lean}`Ψ`, and map $`B(y_0, r)` into $`O \subseteq W`. Given $`\lambda`, $`\Lambda` and
+{lean}`K`, there is a constant $`C` such that for every $`a` uniformly elliptic on $`\Omega \cap W`
+with constants $`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz there, and every weak solution
+$`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f` vanishing on
+$`\partial\Omega \cap W`, the restriction of $`u \circ \Phi` to $`\Omega' \cap B(y_0, r / 2)` is the
+value of some $`w \in W^{2,2}(\Omega' \cap B(y_0, r / 2))` with
+$`\|w\| \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. -/
 private theorem exists_value_eq_and_norm_le_of_halfSpace_inter_ball
     {U' U O H : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
@@ -540,16 +565,18 @@ private theorem exists_value_eq_and_norm_le_of_halfSpace_inter_ball
       gcongr
       nlinarith [norm_nonneg f, norm_nonneg u, norm_nonneg Q]
 
-/-- **The local `H²` estimate near a straightened boundary portion, uniformly in the
-coefficient.** Let `Φ` and `Ψ` be mutually inverse changes of variables of order one between open
-sets `U'` and `U`, with Jacobian determinants at least one in absolute value, such that the
-derivative of `Ψ` is locally Lipschitz on `U` and `Φ` maps the part of `U'` in the half-space
-`H = {c₀ < ⟪x, ν⟫}` onto `Ω ∩ U`. Let `y₀ ∈ U'` lie in the closure of `H`, with `Φ y₀ ∈ W`. Given
-`λ`, `Λ` and `K`, there are an open neighbourhood `V` of `Φ y₀` and a constant `C` such that for
-every `a` uniformly elliptic on `Ω ∩ W` with constants `λ`, `Λ` and `K`-Lipschitz there, and every
-weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` that vanishes on `∂Ω ∩ W`, the restriction of `u`
-to `Ω ∩ V` is the first-order part of some `w ∈ W^{2,2}(Ω ∩ V)` with
-`‖w‖ ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. -/
+/-- *The local $`H^2` estimate near a straightened boundary portion, uniformly in the coefficient.*
+Let {lean}`Φ` and {lean}`Ψ` be mutually inverse changes of variables of order one between open sets
+{lean}`U'` and {lean}`U`, with Jacobian determinants at least one in absolute value, such that the
+derivative of {lean}`Ψ` is locally Lipschitz on {lean}`U` and {lean}`Φ` maps the part of {lean}`U'`
+in the half-space $`H = \{c_0 < \langle x, \nu\rangle\}` onto $`\Omega \cap U`. Let $`y_0 \in U'`
+lie in the closure of $`H`, with {lean}`Φ y₀ ∈ W`. Given $`\lambda`, $`\Lambda` and {lean}`K`, there
+are an open neighbourhood $`V` of {lean}`Φ y₀` and a constant $`C` such that for every $`a`
+uniformly elliptic on $`\Omega \cap W` with constants $`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz
+there, and every weak solution $`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f` that
+vanishes on $`\partial\Omega \cap W`, the restriction of $`u` to $`\Omega \cap V` is the first-order
+part of some $`w \in W^{2,2}(\Omega \cap V)` with
+$`\|w\| \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. -/
 private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_isChangeOfVariables
     {U' U : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L 1)
@@ -595,21 +622,23 @@ private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_isChangeOfVariable
     _ ≤ ‖P‖ * (C₁ * (‖f‖ + ‖u‖)) := by gcongr
     _ = ‖P‖ * C₁ * (‖f‖ + ‖u‖) := by ring
 
-/-- **The local `H²` estimate near a `C^{1,1}` boundary portion, uniformly in the coefficient.**
-Let `Ω` be open, and suppose that in rigid coordinates `e` centred at `x₀ = e⁻¹ 0`, inside the
-normal cylinder of half-height `h₀` and radius `r₀`, `Ω` is the region above the graph of a
-differentiable function `γ` with locally Lipschitz derivative and `γ 0 = 0`. Let `W` be an open
-neighbourhood of `x₀`, and fix `λ`, `Λ` and `K`. There are an open neighbourhood `V` of `x₀` and a
-constant `C`, depending only on these data, such that for every `a` uniformly elliptic on `Ω ∩ W`
-with constants `λ`, `Λ` and `K`-Lipschitz on `Ω ∩ W` in the operator norm of its bilinear forms,
-and every weak solution `u ∈ H¹(Ω)` of
+/-- *The local $`H^2` estimate near a $`C^{1,1}` boundary portion, uniformly in the coefficient.*
+Let $`\Omega` be open, and suppose that in rigid coordinates {lean}`e` centred at $`x_0 = e^{-1} 0`,
+inside the normal cylinder of half-height {lean}`h₀` and radius {lean}`r₀`, $`\Omega` is the region
+above the graph of a differentiable function {lean}`γ` with locally Lipschitz derivative and
+{lean}`γ 0 = 0`. Let {lean}`W` be an open neighbourhood of $`x_0`, and fix $`\lambda`, $`\Lambda`
+and {lean}`K`. There are an open neighbourhood $`V` of $`x_0` and a constant $`C`, depending only on
+these data, such that for every $`a` uniformly elliptic on $`\Omega \cap W` with constants
+$`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz on $`\Omega \cap W` in the operator norm of its
+bilinear forms, and every weak solution $`u \in H^1(\Omega)` of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, with $`f \in L^2(\Omega)`,
 
-such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `W`, the restriction of `u`
-to `Ω ∩ V` is the first-order part of some `w ∈ W^{2,2}(Ω ∩ V)` with
+such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`W`, the
+restriction of $`u` to $`\Omega \cap V` is the first-order part of some
+$`w \in W^{2,2}(\Omega \cap V)` with
 
-`‖w‖_{W^{2,2}(Ω ∩ V)} ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. -/
+$`\|w\|_{W^{2,2}(\Omega \cap V)} \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. -/
 theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_graph
     {e : EuclideanSpace ℝ ι ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {h₀ r₀ : ℝ} (hh₀ : 0 < h₀)
     (hr₀ : 0 < r₀) (hγ0 : γ 0 = 0) (hγ : Differentiable ℝ γ) (hDγ : LocallyLipschitz (fderiv ℝ γ))
@@ -645,11 +674,12 @@ theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_locallyLipschitz_fderiv_gr
 
 end Local
 
-/-! ### The global `H²` estimate -/
+/-! ### The global $`H^2` estimate -/
 
-/-- The arithmetic step of the global estimates: a bound `X ≤ C (U + A)` by the `H¹` norm `U` of a
-solution and the norm `A` of its forcing, together with Gårding's bound `U ≤ 2 / λ (A + κ B)` by its
-`L²` norm `B`, gives the bound `X ≤ C (1 + 2 / λ + 2 κ / λ) (B + A)`. -/
+/-- The arithmetic step of the global estimates: a bound $`X \le C (U + A)` by the $`H^1` norm
+{lean}`U` of a solution and the norm {lean}`A` of its forcing, together with Gårding's bound
+$`U \le \frac{2}{\lambda} (A + \kappa B)` by its $`L^2` norm {lean}`B`, gives the bound
+$`X \le C (1 + \frac{2}{\lambda} + \frac{2 \kappa}{\lambda}) (B + A)`. -/
 theorem le_mul_add_of_le_mul_add_of_le_div_mul {X U A B C lam κ : ℝ} (hC : 0 ≤ C)
     (hlam : 0 < lam) (hκ : 0 ≤ κ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hX : X ≤ C * (U + A))
     (hU : U ≤ 2 / lam * (A + κ * B)) : X ≤ C * (1 + 2 / lam + 2 * κ / lam) * (B + A) :=
@@ -663,11 +693,12 @@ section Estimate
 variable {Omega : Opens (EuclideanSpace ℝ ι)} {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [DecidableEq ι]
 
-/-- **The interior piece of the global `H²` estimate.** For `x ∈ Ω` there are a ball `B` about `x`
-and a constant `C` such that for every `a` uniformly elliptic on `Ω` with constants `λ`, `Λ` and
-`K`-Lipschitz there, and every weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, the restriction of
-`u` to `Ω ∩ B` is the first-order part of some `w ∈ W^{2,2}(Ω ∩ B)` with
-`‖w‖ ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. -/
+/-- *The interior piece of the global $`H^2` estimate.* For $`x \in \Omega` there are a ball $`B`
+about {lean}`x` and a constant $`C` such that for every $`a` uniformly elliptic on $`\Omega` with
+constants $`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz there, and every weak solution
+$`u \in H^1(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f`, the restriction of $`u` to
+$`\Omega \cap B` is the first-order part of some $`w \in W^{2,2}(\Omega \cap B)` with
+$`\|w\| \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. -/
 private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mem {x : EuclideanSpace ℝ ι}
     (hx : x ∈ (Omega : Set (EuclideanSpace ℝ ι))) (lam Lam : ℝ) (K : ℝ≥0) :
     ∃ V : Opens (EuclideanSpace ℝ ι), x ∈ V ∧ ∃ C : ℝ, 0 ≤ C ∧
@@ -718,12 +749,14 @@ private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mem {x : Euclidean
       · exact le_max_right _ _
     _ = C₀ * (1 + δ⁻¹ ^ 2) * max (δ ^ 2 / lam) 1 * (‖f‖ + ‖u‖) := by ring
 
-/-- **The local pieces of the global `H²` estimate.** Under the boundary hypothesis of
-`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, every point `x` of
-`closure Ω` has an open neighbourhood `V` with a constant `C` such that for every `a` uniformly
-elliptic on `Ω` with constants `λ`, `Λ` and `K`-Lipschitz there, and every weak solution
-`u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, the restriction of `u` to `Ω ∩ V` is the first-order part of
-some `w ∈ W^{2,2}(Ω ∩ V)` with `‖w‖ ≤ C (‖f‖_{L²(Ω)} + ‖u‖_{H¹(Ω)})`. -/
+/-- *The local pieces of the global $`H^2` estimate.* Under the boundary hypothesis of
+{forward}`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, every point
+{lean}`x` of $`\operatorname{closure}(\Omega)` has an open neighbourhood $`V` with a constant $`C`
+such that for every $`a` uniformly elliptic on $`\Omega` with constants $`\lambda`, $`\Lambda` and
+{lean}`K`-Lipschitz there, and every weak solution $`u \in H^1_0(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = f`, the restriction of $`u` to $`\Omega \cap V` is the
+first-order part of some $`w \in W^{2,2}(\Omega \cap V)` with
+$`\|w\| \le C (\|f\|_{L^2(\Omega)} + \|u\|_{H^1(\Omega)})`. -/
 private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mem_closure
     (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
       ∃ (e : EuclideanSpace ℝ ι ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (γ : E → ℝ) (h₀ r₀ : ℝ),
@@ -757,11 +790,11 @@ private theorem exists_lowerOrder_eq_restrictL_and_norm_le_of_mem_closure
     hest (ha.mono_set inter_subset_left) (hK.mono inter_subset_left) hu
       fun ψ hψ hψc _ => W1p.exists_w1p0_value_ae_eq_mul_of_mem_w1p0Submodule hψ hψc hu0⟩
 
-/-- **The global `H²` estimate for the principal equation.** Under the hypotheses of
-`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph`, without
-lower-order terms: one constant `C` gives `‖w‖ ≤ C (‖f‖ + ‖u‖_{H¹})`. Finitely many of the
-neighbourhoods of `exists_lowerOrder_eq_restrictL_and_norm_le_of_mem_closure` cover the compact
-closure of `Ω`, and the local pieces glue with the sum of their norms as a bound. -/
+/-- *The global $`H^2` estimate for the principal equation.* Under the hypotheses of
+{forward}`TauCeti.PDE.exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph`, without
+lower-order terms: one constant $`C` gives $`\|w\| \le C (\|f\| + \|u\|_{H^1})`. Finitely many of
+the neighbourhoods of {name}`exists_lowerOrder_eq_restrictL_and_norm_le_of_mem_closure` cover the
+compact closure of $`\Omega`, and the local pieces glue with the sum of their norms as a bound. -/
 private theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph_principal
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -793,19 +826,20 @@ private theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_grap
   rw [Wkp.value_lowerOrder_one]
   exact Lp.ext hv
 
-/-- **The global `H²` estimate up to a `C^{1,1}` boundary, in terms of the `H¹` norm.** Let `Ω` be
-a bounded open set with `C^{1,1}` boundary, described as in
-`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, and fix `λ`, `Λ`, `K`,
-`β` and `γ`. There is a constant `C`, depending only on `Ω` and these numbers, with the following
-property. Let `a` be uniformly elliptic on `Ω` with constants `λ`, `Λ` and `K`-Lipschitz on `Ω` in
-the operator norm of its bilinear forms, and let `b, c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ`
-almost everywhere on `Ω`. Then every weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem for
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` with `f ∈ L²(Ω)` is the first-order part of some
-`w ∈ W^{2,2}(Ω)` with
+/-- *The global $`H^2` estimate up to a $`C^{1,1}` boundary, in terms of the $`H^1` norm.* Let
+$`\Omega` be a bounded open set with $`C^{1,1}` boundary, described as in
+{forward}`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, and fix
+$`\lambda`, $`\Lambda`, {lean}`K`, $`\beta` and $`\gamma`. There is a constant $`C`, depending only
+on $`\Omega` and these numbers, with the following property. Let $`a` be uniformly elliptic on
+$`\Omega` with constants $`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz on $`\Omega` in the operator
+norm of its bilinear forms, and let $`b, c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`\Omega`. Then every weak solution $`u \in H^1_0(\Omega)` of
+the Dirichlet problem for $`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f`
+with $`f \in L^2(\Omega)` is the first-order part of some $`w \in W^{2,2}(\Omega)` with
 
-`‖w‖_{W^{2,2}(Ω)} ≤ C (‖u‖_{H¹(Ω)} + ‖f‖_{L²(Ω)})`.
+$`\|w\|_{W^{2,2}(\Omega)} \le C (\|u\|_{H^1(\Omega)} + \|f\|_{L^2(\Omega)})`.
 
-The element `w` is unique (`TauCeti.Wkp.ext_lowerOrder`). -/
+The element $`w` is unique ({name}`TauCeti.Wkp.ext_lowerOrder`). -/
 theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -852,16 +886,18 @@ theorem exists_lowerOrder_eq_and_norm_le_of_locallyLipschitz_fderiv_graph
       gcongr
       nlinarith [norm_nonneg f, norm_nonneg u, le_max_right beta 0, le_max_right gamma 0]
 
-/-- **`H²` regularity up to a `C^{1,1}` boundary.** Let `Ω` be a bounded open set with `C^{1,1}`
-boundary: at every boundary point `x`, in rigid coordinates `e` with `e x = 0`, inside a normal
-cylinder, `Ω` is the region above the graph of a differentiable function `γ` with locally Lipschitz
-derivative and `γ 0 = 0`; a `C²` boundary is an instance. Let `a` be uniformly
-elliptic on `Ω` and Lipschitz on `Ω` in the operator norm of its bilinear forms, let
-`b, c ∈ L∞(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak solution of the Dirichlet problem
+/-- *$`H^2` regularity up to a $`C^{1,1}` boundary.* Let $`\Omega` be a bounded open set with
+$`C^{1,1}` boundary: at every boundary point $`x`, in rigid coordinates $`e` with $`e(x) = 0`,
+inside a normal cylinder, $`\Omega` is the region above the graph of a differentiable function
+$`\gamma` with locally Lipschitz derivative and $`\gamma 0 = 0`; a $`C^2` boundary is an instance.
+Let {lean}`a` be uniformly elliptic on $`\Omega` and Lipschitz on $`\Omega` in the operator norm of
+its bilinear forms, let $`b, c \in L^\infty(\Omega)`, and let $`u \in H^1_0(\Omega)` be a weak
+solution of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, `u = 0` on `∂Ω`, with `f ∈ L²(Ω)`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, with $`f \in L^2(\Omega)`.
 
-Then `u ∈ H²(Ω)`: it is the first-order part of an element of `W^{2,2}(Ω)`. -/
+Then $`u \in H^2(\Omega)`: it is the first-order part of an element of $`W^{2,2}(\Omega)`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} {lam Lam : ℝ} {K : ℝ≥0}
@@ -886,22 +922,25 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_grap
     ((ae_le_lpNorm_exponent_top hc).mono fun _ hx => by rwa [← Real.norm_eq_abs]) hu0 hu
   exact ⟨w, hw⟩
 
-/-- **The global `H²` estimate up to a `C^{1,1}` boundary** (Evans, §6.3.2, Theorem 4, for a `C²`
-boundary). Let `Ω` be a bounded open set with `C^{1,1}` boundary, described as in
-`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, and fix `λ`, `Λ`, `K`,
-`β` and `γ`. There is a constant `C`, depending only on `Ω` and these numbers, with the following
-property. Let `a` be uniformly elliptic on `Ω` with constants `λ`, `Λ` and `K`-Lipschitz on `Ω` in
-the operator norm of its bilinear forms, and let `b, c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ`
-almost everywhere on `Ω`. Then every weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The global $`H^2` estimate up to a $`C^{1,1}` boundary* (Evans, §6.3.2, Theorem 4, for a $`C^2`
+boundary). Let $`\Omega` be a bounded open set with $`C^{1,1}` boundary, described as in
+{name}`UniformlyEllipticOn.exists_lowerOrder_eq_of_locallyLipschitz_fderiv_graph`, and fix
+$`\lambda`, $`\Lambda`, {lean}`K`, $`\beta` and $`\gamma`. There is a constant $`C`, depending only
+on $`\Omega` and these numbers, with the following property. Let $`a` be uniformly elliptic on
+$`\Omega` with constants $`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz on $`\Omega` in the operator
+norm of its bilinear forms, and let $`b, c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`\Omega`. Then every weak solution $`u \in H^1_0(\Omega)` of
+the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, `u = 0` on `∂Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, with $`f \in L^2(\Omega)`,
 
-is the first-order part of some `w ∈ W^{2,2}(Ω)` with
+is the first-order part of some $`w \in W^{2,2}(\Omega)` with
 
-`‖w‖_{W^{2,2}(Ω)} ≤ C (‖u‖_{L²(Ω)} + ‖f‖_{L²(Ω)})`.
+$`\|w\|_{W^{2,2}(\Omega)} \le C (\|u\|_{L^2(\Omega)} + \|f\|_{L^2(\Omega)})`.
 
-No sign condition on `c` and no smallness of `b` is assumed, so `u` need not be unique, and the
-`L²` norm of `u` cannot be dropped from the right-hand side. -/
+No sign condition on $`c` and no smallness of $`b` is assumed, so $`u` need not be unique, and the
+$`L^2` norm of $`u` cannot be dropped from the right-hand side. -/
 theorem exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_graph
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -942,17 +981,17 @@ theorem exists_lowerOrder_eq_and_norm_le_norm_value_of_locallyLipschitz_fderiv_g
 
 end Estimate
 
-/-- Shortcut normed group instance on `W^{1,2}(Ω)`. Without it, the normed structure of a subspace
-of `W^{1,2}(Ω) × L²(Ω)` or of `W^{1,2}(Ω) × W^{1,2}(Ω)` and its module structure are found along
-paths that do not unify. -/
+/-- Shortcut normed group instance on $`W^{1,2}(\Omega)`. Without it, the normed structure of a
+subspace of $`W^{1,2}(\Omega) \times L^2(\Omega)` or of $`W^{1,2}(\Omega) \times W^{1,2}(\Omega)`
+and its module structure are found along paths that do not unify. -/
 private noncomputable local instance instNormedAddCommGroupW1pTwo
     {Omega : Opens (EuclideanSpace ℝ ι)} : NormedAddCommGroup (W1p mu Omega 2) := inferInstance
 
-/-- Shortcut normed space instance on `W^{1,2}(Ω)`, for the same reason. -/
+/-- Shortcut normed space instance on $`W^{1,2}(\Omega)`, for the same reason. -/
 private noncomputable local instance instNormedSpaceW1pTwo {Omega : Opens (EuclideanSpace ℝ ι)} :
     NormedSpace ℝ (W1p mu Omega 2) := inferInstance
 
-/-! ### `H^{m+2}` regularity up to a `C^{m+2}` boundary -/
+/-! ### $`H^{m+2}` regularity up to a $`C^{m+2}` boundary -/
 
 section HigherOrder
 
@@ -960,13 +999,13 @@ variable [DecidableEq ι] {Omega W : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ} {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 
-/-- **Local `H^{m+2}` regularity near a straightened boundary portion.** Let `Φ` and `Ψ` be
-mutually inverse continuous maps which are changes of variables of order `m + 2` between open sets
-`U'` and `U`, with Jacobian determinants at least one in absolute value, such that `Φ` maps the
-part of `U'` in the half-space `H = {c₀ < ⟪x, ν⟫}` onto `Ω ∩ U`. Let `y₀ ∈ U'` lie in the closure
-of `H`, with `Φ y₀ ∈ W`. Under the hypotheses of
-`UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`, `u` is `H^{m+2}` on
-`Ω ∩ V` for an open neighbourhood `V` of `Φ y₀`. -/
+/-- *Local $`H^{m+2}` regularity near a straightened boundary portion.* Let {lean}`Φ` and {lean}`Ψ`
+be mutually inverse continuous maps which are changes of variables of order $`m + 2` between open
+sets {lean}`U'` and {lean}`U`, with Jacobian determinants at least one in absolute value, such that
+{lean}`Φ` maps the part of {lean}`U'` in the half-space $`H = \{c_0 < \langle x, \nu\rangle\}` onto
+$`\Omega \cap U`. Let $`y_0 \in U'` lie in the closure of $`H`, with {lean}`Φ y₀ ∈ W`. Under the
+hypotheses of {forward}`UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph`,
+{lean}`u` is $`H^{m+2}` on $`\Omega \cap V` for an open neighbourhood $`V` of {lean}`Φ y₀`. -/
 private theorem exists_value_eq_value_restrictL_of_isChangeOfVariables (m : ℕ)
     {U' U : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L : ℝ}
     (hΦ : Wkp.IsChangeOfVariables (m + 2) U' U Φ L 1)
@@ -1018,18 +1057,20 @@ private theorem exists_value_eq_value_restrictL_of_isChangeOfVariables (m : ℕ)
     (energyFormH1_w1pCompL_restrictL_eq_setIntegral hD hΦm (by omega) (by omega) hΨ'
       (fun x _ => hΨΦ x) (fun y _ => hΦΨ y) hu) hu0' hV hVU
 
-/-- **Local `H^{m+2}` regularity near a `C^{m+2}` boundary portion.** Let `m ≥ 0` and let `Ω` be
-open, and suppose that in rigid coordinates `e` centred at `x₀ = e⁻¹ 0`, inside the normal cylinder
-of half-height `h₀` and radius `r₀`, `Ω` is the region above the graph of a `C^{m+2}` function `γ`
-with `γ 0 = 0`. Let `W` be an open neighbourhood of `x₀`, let `a` be uniformly elliptic on `Ω ∩ W`
-with entries of class `C^{m+1}` on `W`, up to the boundary, let `F ∈ W^{m,2}(Ω)`, and let
-`u ∈ H¹(Ω)` be a weak solution of
+/-- *Local $`H^{m+2}` regularity near a $`C^{m+2}` boundary portion.* Let $`m \ge 0` and let
+$`\Omega` be open, and suppose that in rigid coordinates {lean}`e` centred at $`x_0 = e^{-1} 0`,
+inside the normal cylinder of half-height {lean}`h₀` and radius {lean}`r₀`, $`\Omega` is the region
+above the graph of a $`C^{m+2}` function {lean}`γ` with {lean}`γ 0 = 0`. Let {lean}`W` be an open
+neighbourhood of $`x_0`, let {lean}`a` be uniformly elliptic on $`\Omega \cap W` with entries of
+class $`C^{m+1}` on {lean}`W`, up to the boundary, let $`F \in W^{m,2}(\Omega)`, and let
+$`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = F` in $`\Omega`
 
-such that `ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `W`: `u` vanishes on
-`∂Ω ∩ W`. Then there is an open neighbourhood `V` of `x₀` such that the restriction of `u` to
-`Ω ∩ V` is the value of an element of `W^{m+2,2}(Ω ∩ V)`. -/
+such that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi` compactly supported in {lean}`W`:
+{lean}`u` vanishes on $`\partial\Omega \cap W`. Then there is an open neighbourhood $`V` of $`x_0`
+such that the restriction of {lean}`u` to $`\Omega \cap V` is the value of an element of
+$`W^{m+2,2}(\Omega \cap V)`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph (m : ℕ)
     {e : EuclideanSpace ℝ ι ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {h₀ r₀ : ℝ} (hh₀ : 0 < h₀)
     (hr₀ : 0 < r₀) (hγ0 : γ 0 = 0) (hγ : ContDiff ℝ (m + 2) γ)
@@ -1057,10 +1098,11 @@ theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiff_graph (m
     (by rwa [hΦx₀]) ha hdiff hu hu0
   rwa [hΦx₀] at h
 
-/-- `H^{m+2}` regularity up to a `C^{m+2}` boundary for the principal equation `-∂ᵢ(aⁱʲ ∂ⱼu) = F`,
-the case `b = c = 0` of `UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`: interior and
-boundary points of the compact closure have neighbourhoods on which `u` is `H^{m+2}`, and these
-local pieces glue. -/
+/-- $`H^{m+2}` regularity up to a $`C^{m+2}` boundary for the principal equation
+$`-\partial_i(a^{ij} \partial_j u) = F`, the case $`b = c = 0` of
+{forward}`UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`: interior and boundary points
+of the compact closure have neighbourhoods on which {lean}`u` is $`H^{m+2}`, and these local pieces
+glue. -/
 private theorem UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph_principal
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (m : ℕ) (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -1108,17 +1150,20 @@ private theorem UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph_prin
 
 variable {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- **`H^{m+2}` regularity up to a `C^{m+2}` boundary** (Evans, §6.3.2, Theorem 5). Let `m ≥ 0`
-and let `Ω` be a bounded open set with `C^{m+2}` boundary: at every boundary point `x`, in rigid
-coordinates `e` with `e x = 0`, inside a normal cylinder, `Ω` is the region above the graph of a
-`C^{m+2}` function `γ` with `γ 0 = 0`. Let `a` be uniformly elliptic on `Ω`, with entries of class
-`C^{m+1}` on an open set `W` containing `closure Ω`, let the drift `b` and the mass `c` be `Cᵐ` on
-`W`, let `F ∈ W^{m,2}(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak solution of the Dirichlet problem
+/-- *$`H^{m+2}` regularity up to a $`C^{m+2}` boundary* (Evans, §6.3.2, Theorem 5). Let $`m \ge 0`
+and let $`\Omega` be a bounded open set with $`C^{m+2}` boundary: at every boundary point $`x`, in
+rigid coordinates $`e` with $`e(x) = 0`, inside a normal cylinder, $`\Omega` is the region above the
+graph of a $`C^{m+2}` function $`\gamma` with $`\gamma 0 = 0`. Let {lean}`a` be uniformly elliptic
+on $`\Omega`, with entries of class $`C^{m+1}` on an open set {lean}`W` containing
+$`\operatorname{closure}(\Omega)`, let the drift {lean}`b` and the mass {lean}`c` be $`C^m` on
+{lean}`W`, let $`F \in W^{m,2}(\Omega)`, and let $`u \in H^1_0(\Omega)` be a weak solution of the
+Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = F` in `Ω`, `u = 0` on `∂Ω`.
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`.
 
-Then `u ∈ H^{m+2}(Ω)`: it is the value of an element of `W^{m+2,2}(Ω)`. No sign condition on `c`
-and no smallness of `b` is assumed. -/
+Then $`u \in H^{m+2}(\Omega)`: it is the value of an element of $`W^{m+2,2}(\Omega)`. No sign
+condition on {lean}`c` and no smallness of {lean}`b` is assumed. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (m : ℕ) (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -1168,10 +1213,11 @@ theorem UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph
         continuousOn_const continuousOn_const) hΩc hW (m + 1) hb hc ⟨w, hw⟩ hu
     exact ha.exists_value_eq_value_of_contDiff_graph_principal hΩ (m + 1) hbdry hW hdiff hu0 hG
 
-/-- The global `H^{m+2}` estimate in terms of `‖u‖_{H¹(Ω)}`: the pairs
-`(u, F) ∈ H¹(Ω) × W^{m,2}(Ω)` of a weak solution `u ∈ H¹₀(Ω)` and its forcing form a closed
-subspace, the preimage of the graph of the Dirichlet problem, and `H^{m+2}` regularity factors the
-value of `u` through `W^{m+2,2}(Ω)`, boundedly by the closed graph theorem. -/
+/-- The global $`H^{m+2}` estimate in terms of $`\|u\|_{H^1(\Omega)}`: the pairs
+$`(u, F) \in H^1(\Omega) \times W^{m,2}(\Omega)` of a weak solution $`u \in H^1_0(\Omega)` and its
+forcing form a closed subspace, the preimage of the graph of the Dirichlet problem, and $`H^{m+2}`
+regularity factors the value of $`u` through $`W^{m+2,2}(\Omega)`, boundedly by the closed graph
+theorem. -/
 private theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_of_contDiff_graph
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (m : ℕ) (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),
@@ -1220,19 +1266,20 @@ private theorem UniformlyEllipticOn.exists_norm_le_of_value_eq_value_of_contDiff
   rw [← Submodule.norm_coe, Prod.norm_def]
   exact max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)
 
-/-- **The global `H^{m+2}` estimate up to a `C^{m+2}` boundary** (Evans, §6.3.2, Theorem 5). Under
-the hypotheses of `UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`, there is a
-constant `C` such that for every weak solution `u ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The global $`H^{m+2}` estimate up to a $`C^{m+2}` boundary* (Evans, §6.3.2, Theorem 5). Under
+the hypotheses of {name}`UniformlyEllipticOn.exists_value_eq_value_of_contDiff_graph`, there is a
+constant $`C` such that for every weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = F` in `Ω`, `u = 0` on `∂Ω`, with `F ∈ W^{m,2}(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = F` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, with $`F \in W^{m,2}(\Omega)`,
 
-the element `w ∈ W^{m+2,2}(Ω)` with the value of `u` satisfies
+the element $`w \in W^{m+2,2}(\Omega)` with the value of $`u` satisfies
 
-`‖w‖_{W^{m+2,2}(Ω)} ≤ C (‖u‖_{L²(Ω)} + ‖F‖_{W^{m,2}(Ω)})`.
+$`\|w\|_{W^{m+2,2}(\Omega)} \le C (\|u\|_{L^2(\Omega)} + \|F\|_{W^{m,2}(\Omega)})`.
 
-The constant depends on `Ω`, on the coefficients and on `m`, but not on `u` or `F`. No sign
-condition on `c` and no smallness of `b` is assumed, so `u` need not be unique, and the `L²` norm
-of `u` cannot be dropped from the right-hand side. -/
+The constant depends on $`\Omega`, on the coefficients and on {lean}`m`, but not on $`u` or $`F`. No
+sign condition on {lean}`c` and no smallness of {lean}`b` is assumed, so $`u` need not be unique,
+and the $`L^2` norm of $`u` cannot be dropped from the right-hand side. -/
 theorem UniformlyEllipticOn.exists_norm_le_norm_value_of_value_eq_value_of_contDiff_graph
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (m : ℕ) (hbdry : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)),

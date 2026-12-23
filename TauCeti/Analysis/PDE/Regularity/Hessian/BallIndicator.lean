@@ -14,40 +14,48 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.Radial.Rescale
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson's equation with the indicator of a ball as datum
 
-Let `E` be a real inner product space of dimension `d ≥ 1` with an additive Haar measure `μ`, and
-let `B` be its open unit ball. This file shows that the solutions of Poisson's equation
-`Δu = 1_B` have **bounded second derivatives**, which however **jump across the unit sphere**:
-the jump of the datum `1_B` across the unit sphere gives `W^{2,∞}_loc`, not `C²`.
+Let $`E` be a real inner product space of dimension $`d \ge 1` with an additive Haar measure $`\mu`,
+and let $`B` be its open unit ball. This file shows that the solutions of Poisson's equation
+$`\Delta u = 1_B` have *bounded second derivatives*, which however *jump across the unit sphere*:
+the jump of the datum $`1_B` across the unit sphere gives $`W^{2,\infty}_{\mathrm{loc}}`, not
+$`C^2`.
 
-* The radial function `u` with gradient `∇u(x) = x / (d max(1, ‖x‖)ᵈ)`, that is `‖x‖² / (2d)`
-  inside the ball and a constant plus a multiple of the Newtonian kernel outside it, is `C¹`, solves
-  `Δu = 1_B` in the sense of distributions on every open set, and its gradient is `1`-Lipschitz
-  (`TauCeti.PDE.exists_lipschitzWith_gradient_integral_laplacian_smul_eq_setIntegral_ball`). Its
-  Hessian is `I / d` inside the ball and `(I - d x̂ ⊗ x̂) / (d ‖x‖ᵈ)` outside it, where
-  `x̂ = x / ‖x‖`.
-* By Weyl's lemma every locally integrable distributional solution `v` of `Δv = 1_B` on an open set
-  `Ω` differs from `u` by a harmonic function, so after modification on a null set it is `C¹` on
-  `Ω` with locally Lipschitz derivative, that is `v ∈ C^{1,1}_loc(Ω) = W^{2,∞}_loc(Ω)`; see
-`TauCeti.PDE.exists_ae_eq_locallyLipschitzOn_fderiv_of_integral_laplacian_smul_eq_setIntegral_ball`.
-* At a point `x₀` of the unit sphere the radial derivative of `∇u` jumps from `1 / d` to
-  `(1 - d) / d`, so no function equal to `v` almost everywhere on `Ω` is `C²` at `x₀`
-  (`TauCeti.PDE.not_contDiffAt_two_of_integral_laplacian_smul_eq_setIntegral_ball`).
+* The radial function $`u` with gradient $`\nabla u(x) = x / (d \max(1, \|x\|)^d)`, that is
+  $`\|x\|^2 / (2d)` inside the ball and a constant plus a multiple of the Newtonian kernel outside
+  it, is $`C^1`, solves $`\Delta u = 1_B` in the sense of distributions on every open set, and its
+  gradient is $`1`-Lipschitz
+  ({forward}`TauCeti.PDE.exists_lipschitzWith_gradient_integral_laplacian_smul_eq_setIntegral_ball`).
+  Its Hessian is $`I / d` inside the ball and $`(I - d\, \hat{x} \otimes \hat{x}) / (d \|x\|^d)`
+  outside it, where $`\hat{x} = x / \|x\|`.
+* By Weyl's lemma every locally integrable distributional solution $`v` of $`\Delta v = 1_B` on an
+  open set $`\Omega` differs from $`u` by a harmonic function, so after modification on a null set
+  it is $`C^1` on $`\Omega` with locally Lipschitz derivative, that is
+  $`v \in C^{1,1}_{\mathrm{loc}}(\Omega) = W^{2,\infty}_{\mathrm{loc}}(\Omega)`; see
+  {forward}`TauCeti.PDE.exists_ae_eq_locallyLipschitzOn_fderiv_of_integral_laplacian_smul_eq_setIntegral_ball`.
+* At a point $`x_0` of the unit sphere the radial derivative of $`\nabla u` jumps from $`1 / d` to
+  $`(1 - d) / d`, so no function equal to $`v` almost everywhere on $`\Omega` is $`C^2` at $`x_0`
+  ({forward}`TauCeti.PDE.not_contDiffAt_two_of_integral_laplacian_smul_eq_setIntegral_ball`).
 
-So the failure of the Calderón–Zygmund estimate `‖D²u‖_{L^∞} ≲ ‖Δu‖_{L^∞}` at the endpoint, proved
-in `TauCeti.Analysis.PDE.Regularity.Hessian.BoundedLaplacian` with data oscillating at every scale
-near a point, is not witnessed by the indicator of a ball: a jump of the datum across the sphere
-only makes the Hessian discontinuous there, and keeps it bounded.
+So the failure of the Calderón–Zygmund estimate
+$`\|D^2 u\|_{L^\infty} \lesssim \|\Delta u\|_{L^\infty}` at the endpoint, proved in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.BoundedLaplacian` with data oscillating at
+every scale near a point, is not witnessed by the indicator of a ball: a jump of the datum across
+the sphere only makes the Hessian discontinuous there, and keeps it bounded.
 
-The values of the Newtonian potential of a ball are computed, for `n ≠ 2` on `ℝⁿ`, in
-`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.BallPotential`. In the plane,
-`TauCeti.Analysis.PDE.FundamentalSolution.Planar.BallPotential` shows that the Newtonian potential
-of a disc has a Lipschitz gradient
-(`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`) and is not `C²` on the
-circle (`TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`).
+The values of the Newtonian potential of a ball are computed, for $`n \ne 2` on $`\mathbb{R}^n`, in
+{module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.BallPotential`. In the plane,
+{module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Planar.BallPotential` shows that the
+Newtonian potential of a disc has a Lipschitz gradient
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.BallPotential")}`TauCeti.lipschitzWith_fderiv_setIntegral_ball_planarNewtonianKernel_sub`)
+and is not $`C^2` on the circle
+({name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Planar.BallPotential")}`TauCeti.not_contDiffAt_setIntegral_ball_planarNewtonianKernel_sub`).
 For the unit ball, this file extends these two facts to every dimension, and from that particular
 potential to every distributional solution. Here the potential is given through its gradient, on
 every finite-dimensional inner product space, which is the form in which its first and second
@@ -55,10 +63,10 @@ derivatives are read off.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 4 (the Newtonian potential, and Hölder continuity of the datum for `C²` solutions) and
-  Chapter 9 (the `Lᵖ` theory and its failure at `p = ∞`).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.1 (the Newtonian potential of a
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 4 (the Newtonian potential, and Hölder continuity of the datum for $`C^2` solutions) and
+  Chapter 9 (the $`L^p` theory and its failure at $`p = \infty`).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.1 (the Newtonian potential of a
   bounded datum).
 -/
 
@@ -77,8 +85,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The radial profile of the gradient -/
 
-/-- The radial profile `ψ(r) = d⁻¹ max(1, r)⁻ᵈ`: the gradient of the potential is
-`x ↦ ψ(‖x‖) • x`. -/
+/-- The radial profile $`\psi(r) = d^{-1} \max(1, r)^{-d}`: the gradient of the potential is
+$`x \mapsto \psi(\|x\|) \cdot x`. -/
 private def ballProfile (d : ℕ) (r : ℝ) : ℝ := (d : ℝ)⁻¹ * max 1 r ^ (-(d : ℝ))
 
 private theorem ballProfile_of_le_one {d : ℕ} {r : ℝ} (hr : r ≤ 1) :
@@ -89,8 +97,8 @@ private theorem ballProfile_of_one_le {d : ℕ} {r : ℝ} (hr : 1 ≤ r) :
     ballProfile d r = (d : ℝ)⁻¹ * r ^ (-(d : ℝ)) := by
   simp [ballProfile, max_eq_right hr]
 
-/-- Outside the unit ball the radial part `r ψ(r) = r ^ (1 - d) / d` has derivative
-`(1 - d) r⁻ᵈ / d`. -/
+/-- Outside the unit ball the radial part $`r \psi(r) = r^{1 - d} / d` has derivative
+$`(1 - d) r^{-d} / d`. -/
 private theorem hasDerivAt_mul_rpow {d : ℕ} {r : ℝ} (hr : r ≠ 0) :
     HasDerivAt (fun t : ℝ => t * ((d : ℝ)⁻¹ * t ^ (-(d : ℝ))))
       ((d : ℝ)⁻¹ * (1 - d) * r ^ (-(d : ℝ))) r := by
@@ -100,13 +108,14 @@ private theorem hasDerivAt_mul_rpow {d : ℕ} {r : ℝ} (hr : r ≠ 0) :
   field_simp
   ring
 
-/-- On `(-∞, 1]` the radial part `r ψ(r) = r / d` has derivative `1 / d`. -/
+/-- On $`(-\infty, 1]` the radial part $`r \psi(r) = r / d` has derivative $`1 / d`. -/
 private theorem hasDerivWithinAt_mul_ballProfile_Iic {d : ℕ} {r : ℝ} (hr : r ≤ 1) :
     HasDerivWithinAt (fun t => t * ballProfile d t) (d : ℝ)⁻¹ (Iic 1) r :=
   (hasDerivAt_mul_const _).hasDerivWithinAt.congr_of_mem
     (fun t ht => by rw [ballProfile_of_le_one ht]) hr
 
-/-- On `[1, ∞)` the radial part `r ψ(r) = r ^ (1 - d) / d` has derivative `(1 - d) r⁻ᵈ / d`. -/
+/-- On $`[1, \infty)` the radial part $`r \psi(r) = r^{1 - d} / d` has derivative
+$`(1 - d) r^{-d} / d`. -/
 private theorem hasDerivWithinAt_mul_ballProfile_Ici {d : ℕ} {r : ℝ} (hr : 1 ≤ r) :
     HasDerivWithinAt (fun t => t * ballProfile d t) ((d : ℝ)⁻¹ * (1 - d) * r ^ (-(d : ℝ)))
       (Ici 1) r :=
@@ -117,8 +126,8 @@ private theorem continuous_max_one_rpow (p : ℝ) : Continuous fun r : ℝ => ma
   (continuous_const.max continuous_id).rpow_const fun _ =>
     Or.inl (zero_lt_one.trans_le (le_max_left _ _)).ne'
 
-/-- The radial part `r ↦ r ψ(r)` of the gradient is `1`-Lipschitz on `[0, ∞)`: its derivative is
-`1 / d` inside the unit ball and `(1 - d) r⁻ᵈ / d ∈ [-1, 0]` outside it. -/
+/-- The radial part $`r \mapsto r \psi(r)` of the gradient is $`1`-Lipschitz on $`[0, \infty)`: its
+derivative is $`1 / d` inside the unit ball and $`(1 - d) r^{-d} / d \in [-1, 0]` outside it. -/
 private theorem lipschitzOnWith_mul_ballProfile (d : ℕ) :
     LipschitzOnWith 1 (fun r => r * ballProfile d r) (Ici 0) := by
   set f' : ℝ → ℝ := fun r => if r < 1 then (d : ℝ)⁻¹ else (d : ℝ)⁻¹ * (1 - d) * r ^ (-(d : ℝ))
@@ -163,8 +172,8 @@ private theorem lipschitzOnWith_mul_ballProfile (d : ℕ) :
 
 /-! ### The potential -/
 
-/-- The radial potential `u(x) = (2d)⁻¹ ∫₀^{‖x‖²} max(1, √t)⁻ᵈ dt`, whose gradient is
-`x / (d max(1, ‖x‖)ᵈ)`. Inside the unit ball it is `‖x‖² / (2d)`. -/
+/-- The radial potential $`u(x) = (2d)^{-1} \int_0^{\|x\|^2} \max(1, \sqrt{t})^{-d} \, dt`, whose
+gradient is $`x / (d \max(1, \|x\|)^d)`. Inside the unit ball it is $`\|x\|^2 / (2d)`. -/
 private def ballPotential (x : E) : ℝ :=
   (2 * finrank ℝ E : ℝ)⁻¹ * ∫ t in (0 : ℝ)..‖x‖ ^ 2, max 1 √t ^ (-(finrank ℝ E : ℝ))
 
@@ -190,7 +199,7 @@ private theorem lipschitzWith_radialRescale_ballProfile :
     LipschitzWith 1 (radialRescale (E := E) (ballProfile (finrank ℝ E))) :=
   lipschitzWith_radialRescale (lipschitzOnWith_mul_ballProfile _)
 
-/-- The derivative of the potential is `1`-Lipschitz. -/
+/-- The derivative of the potential is $`1`-Lipschitz. -/
 private theorem lipschitzWith_fderiv_ballPotential :
     LipschitzWith 1 (fderiv ℝ (ballPotential (E := E))) := by
   rw [fderiv_ballPotential]
@@ -204,8 +213,8 @@ private theorem contDiff_ballPotential : ContDiff ℝ 1 (ballPotential (E := E))
 
 /-! ### The Hessian off the unit sphere -/
 
-/-- The derivative of the gradient off the unit sphere: `I / d` inside the ball and
-`(‖x‖⁻ᵈ I - d ‖x‖⁻ᵈ⁻² x ⊗ x) / d` outside it. -/
+/-- The derivative of the gradient off the unit sphere: $`I / d` inside the ball and
+$`(\|x\|^{-d} I - d \|x\|^{-d-2} x \otimes x) / d` outside it. -/
 private def ballHessian (x : E) : E →L[ℝ] E :=
   if ‖x‖ < 1 then (finrank ℝ E : ℝ)⁻¹ • ContinuousLinearMap.id ℝ E
   else (finrank ℝ E : ℝ)⁻¹ • (‖x‖ ^ (-(finrank ℝ E : ℝ)) • ContinuousLinearMap.id ℝ E +
@@ -247,9 +256,9 @@ private theorem trace_ballHessian [Nontrivial E] {x : E} (hx : ‖x‖ ≠ 1) :
       trace_rpow_smul_id_add_smulRight]
     simp
 
-/-- At a point `x₀` of the unit sphere, the derivative of the potential is not differentiable: along
-the ray through `x₀`, the radial derivative of the gradient is `1 / d` inside the ball and
-`(1 - d) / d` outside it. -/
+/-- At a point {lean}`x₀` of the unit sphere, the derivative of the potential is not differentiable:
+along the ray through {lean}`x₀`, the radial derivative of the gradient is $`1 / d` inside the ball
+and $`(1 - d) / d` outside it. -/
 private theorem not_differentiableAt_fderiv_ballPotential [Nontrivial E] {x₀ : E}
     (hx₀ : ‖x₀‖ = 1) : ¬ DifferentiableAt ℝ (fderiv ℝ (ballPotential (E := E))) x₀ := by
   intro hD
@@ -279,7 +288,7 @@ private theorem not_differentiableAt_fderiv_ballPotential [Nontrivial E] {x₀ :
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The potential solves `Δu = 1_B` in the sense of distributions on every open set. -/
+/-- The potential solves $`\Delta u = 1_B` in the sense of distributions on every open set. -/
 private theorem integral_laplacian_smul_ballPotential [Nontrivial E] (Ω : Opens E)
     (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • ballPotential x ∂μ = ∫ x in ball 0 1, (φ : E → ℝ) x ∂μ := by
@@ -301,12 +310,13 @@ private theorem integral_laplacian_smul_ballPotential [Nontrivial E] (Ω : Opens
   rw [trace_ballHessian hx]
   by_cases hxB : x ∈ ball (0 : E) 1 <;> simp [hxB]
 
-/-- **A solution of `Δu = 1_B` with bounded Hessian.** On a real inner product space of dimension
-`d ≥ 1` with an additive Haar measure `μ`, there is a `C¹` function `u` with gradient
-`∇u(x) = x / (d max(1, ‖x‖)ᵈ)`, which is `1`-Lipschitz, solving Poisson's equation `Δu = 1_B` for
-the indicator of the open unit ball `B` in the sense of distributions on every open set:
-`∫ Δφ u dμ = ∫_B φ dμ` for every test function `φ`. In particular the second derivatives of `u`,
-which exist almost everywhere by Rademacher's theorem, are bounded by `1`. -/
+/-- *A solution of $`\Delta u = 1_B` with bounded Hessian.* On a real inner product space of
+dimension $`d \ge 1` with an additive Haar measure {lean}`μ`, there is a $`C^1` function $`u` with
+gradient $`\nabla u(x) = x / (d \max(1, \|x\|)^d)`, which is $`1`-Lipschitz, solving Poisson's
+equation $`\Delta u = 1_B` for the indicator of the open unit ball $`B` in the sense of
+distributions on every open set: $`\int \Delta\varphi \, u \, d\mu = \int_B \varphi \, d\mu` for
+every test function $`\varphi`. In particular the second derivatives of $`u`, which exist almost
+everywhere by Rademacher's theorem, are bounded by $`1`. -/
 theorem exists_lipschitzWith_gradient_integral_laplacian_smul_eq_setIntegral_ball
     [Nontrivial E] :
     ∃ u : E → ℝ, ContDiff ℝ 1 u ∧
@@ -322,8 +332,8 @@ theorem exists_lipschitzWith_gradient_integral_laplacian_smul_eq_setIntegral_bal
   · rw [hgrad]
     exact lipschitzWith_radialRescale_ballProfile
 
-/-- Every locally integrable distributional solution of `Δv = 1_B` on `Ω` differs from the
-potential by a harmonic function, by Weyl's lemma. -/
+/-- Every locally integrable distributional solution of $`\Delta v = 1_B` on {lean}`Ω` differs from
+the potential by a harmonic function, by Weyl's lemma. -/
 private theorem exists_harmonicOnNhd_ae_eq_sub_ballPotential [Nontrivial E] {Ω : Opens E}
     {v : E → ℝ} (hv : LocallyIntegrableOn v Ω μ)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • v x ∂μ = ∫ x in ball 0 1, (φ : E → ℝ) x ∂μ) :
@@ -333,12 +343,13 @@ private theorem exists_harmonicOnNhd_ae_eq_sub_ballPotential [Nontrivial E] {Ω 
     (contDiff_ballPotential.continuous.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet)
     fun φ => (h φ).trans (integral_laplacian_smul_ballPotential Ω φ).symm
 
-/-- **Solutions of `Δv = 1_B` lie in `W^{2,∞}_loc`.** On a real inner product space of dimension
-`d ≥ 1` with an additive Haar measure `μ`, let `v` be locally integrable on an open set `Ω` and
-solve Poisson's equation `Δv = 1_B` for the indicator of the open unit ball `B` in the sense of
-distributions on `Ω`. Then `v` agrees almost everywhere on `Ω` with a function `w` that is `C¹` on
-`Ω` and whose derivative is locally Lipschitz on `Ω`; so the second derivatives of `w`, which exist
-almost everywhere by Rademacher's theorem, are locally bounded. -/
+/-- *Solutions of $`\Delta v = 1_B` lie in $`W^{2,\infty}_{\mathrm{loc}}`.* On a real inner product
+space of dimension $`d \ge 1` with an additive Haar measure {lean}`μ`, let {lean}`v` be locally
+integrable on an open set {lean}`Ω` and solve Poisson's equation $`\Delta v = 1_B` for the indicator
+of the open unit ball $`B` in the sense of distributions on {lean}`Ω`. Then {lean}`v` agrees almost
+everywhere on {lean}`Ω` with a function $`w` that is $`C^1` on {lean}`Ω` and whose derivative is
+locally Lipschitz on {lean}`Ω`; so the second derivatives of $`w`, which exist almost everywhere by
+Rademacher's theorem, are locally bounded. -/
 theorem exists_ae_eq_locallyLipschitzOn_fderiv_of_integral_laplacian_smul_eq_setIntegral_ball
     [Nontrivial E] {Ω : Opens E} {v : E → ℝ} (hv : LocallyIntegrableOn v Ω μ)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • v x ∂μ = ∫ x in ball 0 1, (φ : E → ℝ) x ∂μ) :
@@ -365,11 +376,12 @@ theorem exists_ae_eq_locallyLipschitzOn_fderiv_of_integral_laplacian_smul_eq_set
   rw [heq y hy, heq z hz]
   exact hsum hy hz
 
-/-- **Solutions of `Δv = 1_B` are not `C²` across the unit sphere.** On a real inner product space
-of dimension `d ≥ 1` with an additive Haar measure `μ`, let `v` be locally integrable on an open set
-`Ω` and solve Poisson's equation `Δv = 1_B` for the indicator of the open unit ball `B` in the sense
-of distributions on `Ω`. Then no function equal to `v` almost everywhere on `Ω` is `C²` at a point
-of `Ω` on the unit sphere: the Hessian of `v` is bounded but jumps across the sphere. -/
+/-- *Solutions of $`\Delta v = 1_B` are not $`C^2` across the unit sphere.* On a real inner product
+space of dimension $`d \ge 1` with an additive Haar measure {lean}`μ`, let {lean}`v` be locally
+integrable on an open set {lean}`Ω` and solve Poisson's equation $`\Delta v = 1_B` for the indicator
+of the open unit ball $`B` in the sense of distributions on {lean}`Ω`. Then no function equal to
+{lean}`v` almost everywhere on {lean}`Ω` is $`C^2` at a point of {lean}`Ω` on the unit sphere: the
+Hessian of {lean}`v` is bounded but jumps across the sphere. -/
 theorem not_contDiffAt_two_of_integral_laplacian_smul_eq_setIntegral_ball [Nontrivial E]
     {Ω : Opens E} {v : E → ℝ} (hv : LocallyIntegrableOn v Ω μ)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • v x ∂μ = ∫ x in ball 0 1, (φ : E → ℝ) x ∂μ)

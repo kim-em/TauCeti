@@ -14,63 +14,72 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded data do not give `C^{1,1}` solutions of Poisson's equation
+# Bounded data do not give $`C^{1,1}` solutions of Poisson's equation
 
-The Calderón–Zygmund estimate bounds `D²u` in `Lᵖ` by `Δu` for `1 < p < ∞`, and a bounded
-Laplacian gives `W^{2,p}` regularity for every finite `p`, but not `p = ∞`: a bounded `Δu` does not
-make `D²u` bounded. This file exhibits one bounded function `f` such that Poisson's equation
-`Δv = f` has no solution with Lipschitz gradient on any neighbourhood of the origin.
+The Calderón–Zygmund estimate bounds $`D^2u` in $`L^p` by $`\Delta u` for $`1 < p < \infty`, and a
+bounded Laplacian gives $`W^{2,p}` regularity for every finite $`p`, but not $`p = \infty`: a
+bounded $`\Delta u` does not make $`D^2u` bounded. This file exhibits one bounded function $`f` such
+that Poisson's equation $`\Delta v = f` has no solution with Lipschitz gradient on any neighbourhood
+of the origin.
 
-Let `E` be a finite-dimensional real inner product space and let `e₀, e₁` be orthonormal, so that
-`n = dim E ≥ 2`. The function
+Let $`E` be a finite-dimensional real inner product space and let $`e_0, e_1` be orthonormal, so
+that $`n = \dim E \ge 2`. The function
 
-`u(x) = ⟪e₀, x⟫ ⟪e₁, x⟫ log ‖x‖` (`TauCeti.PDE.productLogNorm`)
+$`u(x) = \langle e_0, x\rangle \langle e_1, x\rangle \log \|x\|`
+({forward}`TauCeti.PDE.productLogNorm`)
 
-is smooth away from the origin (`TauCeti.PDE.contDiffAt_productLogNorm`) and continuous everywhere,
-with `|u(x)| ≤ ‖x‖ + ‖x‖³` (`TauCeti.PDE.abs_productLogNorm_le`). Since the quadratic factor
-`h(x) = ⟪e₀, x⟫ ⟪e₁, x⟫` is harmonic and homogeneous of degree `2`, and
-`Δ log ‖x‖ = (n - 2) / ‖x‖²`, its Laplacian away from the origin is
+is smooth away from the origin ({forward}`TauCeti.PDE.contDiffAt_productLogNorm`) and continuous
+everywhere, with $`|u(x)| \le \|x\| + \|x\|^3` ({forward}`TauCeti.PDE.abs_productLogNorm_le`). Since
+the quadratic factor $`h(x) = \langle e_0, x\rangle \langle e_1, x\rangle` is harmonic and
+homogeneous of degree $`2`, and $`\Delta \log \|x\| = (n - 2) / \|x\|^2`, its Laplacian away from
+the origin is
 
-`Δu(x) = (n + 2) ⟪e₀, x⟫ ⟪e₁, x⟫ / ‖x‖²` (`TauCeti.PDE.laplacian_productLogNorm`).
+$`\Delta u(x) = (n + 2) \langle e_0, x\rangle \langle e_1, x\rangle / \|x\|^2`
+({forward}`TauCeti.PDE.laplacian_productLogNorm`).
 
-This is the function `f = TauCeti.PDE.laplacianProductLogNorm e`, with the value `0` at the origin.
-It is bounded, `|f| ≤ (n + 2) / 2` (`TauCeti.PDE.abs_laplacianProductLogNorm_le`); being
-homogeneous of degree `0` and not constant, it is discontinuous at the origin. The equation
-`Δu = f` also holds across the origin, in the sense of distributions
-(`TauCeti.PDE.integral_laplacian_smul_productLogNorm`).
+This is the function $`f` =
+{forward_lean (ns := TauCeti.PDE)}`TauCeti.PDE.laplacianProductLogNorm e`, with the value $`0` at
+the origin. It is bounded, $`|f| \le (n + 2) / 2`
+({forward}`TauCeti.PDE.abs_laplacianProductLogNorm_le`); being homogeneous of degree $`0` and not
+constant, it is discontinuous at the origin. The equation $`\Delta u = f` also holds across the
+origin, in the sense of distributions
+({forward}`TauCeti.PDE.integral_laplacian_smul_productLogNorm`).
 
-The gradient of `u` is not Lipschitz near the origin
-(`TauCeti.PDE.not_lipschitzOnWith_fderiv_productLogNorm`): `∂u/∂e₀ (t e₁) = t log |t|`, so the
-gradients at `t e₁` and `-t e₁` differ by `2 t |log t|` in the direction `e₀`, while the points are
-`2 t` apart. Any distributional solution `v` of `Δv = f` near the origin differs from
-`u` by a weakly harmonic function, which is smooth by Weyl's lemma, so `v` cannot have a Lipschitz
-gradient near the origin either
-(`not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm`).
+The gradient of $`u` is not Lipschitz near the origin
+({forward}`TauCeti.PDE.not_lipschitzOnWith_fderiv_productLogNorm`):
+$`\partial u/\partial e_0 (t e_1) = t \log |t|`, so the gradients at $`t e_1` and $`-t e_1` differ
+by $`2 t |\log t|` in the direction $`e_0`, while the points are $`2 t` apart. Any distributional
+solution $`v` of $`\Delta v = f` near the origin differs from $`u` by a weakly harmonic function,
+which is smooth by Weyl's lemma, so $`v` cannot have a Lipschitz gradient near the origin either
+({forward (full := TauCeti.PDE.not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm)}`not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm`).
 
-So the `W^{2,p}` theory of strong solutions stops short of `p = ∞` for a single datum, not only in
-the failure of a uniform estimate
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_top`). It is the
-counterpart one derivative lower of the failure of the Schauder theory for continuous data
-(`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`).
+So the $`W^{2,p}` theory of strong solutions stops short of $`p = \infty` for a single datum, not
+only in the failure of a uniform estimate
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.BoundedLaplacian")}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_add_eLpNorm_top`).
+It is the counterpart one derivative lower of the failure of the Schauder theory for continuous data
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.ContinuousData")}`TauCeti.PDE.not_exists_contDiffOn_laplacian_eq_laplacianQuadraticSqrtNegLog`).
 
 ## The distributional Laplacian across the origin
 
-The approximants `uₜ(x) = h(x) G(‖x‖² + t)`, `t > 0`, with `G(s) = log s / 2`, are smooth on all of
-`E`, and `u₀ = u`. Since `Δh = 0` and `⟪∇h, x⟫ = 2h`,
+The approximants $`u_t(x) = h(x) G(\|x\|^2 + t)`, $`t > 0`, with $`G(s) = \log s / 2`, are smooth on
+all of $`E`, and $`u_0 = u`. Since $`\Delta h = 0` and $`\langle \nabla h, x\rangle = 2h`,
 
-`Δuₜ(x) = h(x) (4 ‖x‖² G''(s) + (2n + 8) G'(s)) = h(x) ((n + 4) / s - 2 ‖x‖² / s²)`,
-`s = ‖x‖² + t`,
+$`\Delta u_t(x) = h(x) (4 \|x\|^2 G''(s) + (2n + 8) G'(s)) = h(x) ((n + 4) / s - 2 \|x\|^2 / s^2)`,
+$`s = \|x\|^2 + t`,
 
-and since `|h(x)| ≤ ‖x‖² / 2 ≤ s / 2`, this is bounded by `(n + 6) / 2` uniformly in `t` and `x`.
-Green's identity for `uₜ` and dominated convergence as `t → 0` give `∫ Δφ u = ∫ φ f` for every test
-function `φ`.
+and since $`|h(x)| \le \|x\|^2 / 2 \le s / 2`, this is bounded by $`(n + 6) / 2` uniformly in $`t`
+and $`x`. Green's identity for $`u_t` and dominated convergence as $`t \to 0` give
+$`\int \Delta\varphi \, u = \int \varphi f` for every test function $`\varphi`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Chapter 9 (the `Lᵖ` theory of strong solutions and its endpoints).
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Chapter 9 (the $`L^p` theory of strong solutions and its endpoints).
 -/
 
 public section
@@ -84,9 +93,9 @@ open scoped Laplacian Distributions NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-! ### The radial profile `G(s) = log s / 2` -/
+/-! ### The radial profile $`G(s) = \log s / 2` -/
 
-/-- The radial profile `G(s) = log s / 2`, so that `log ‖x‖ = G (‖x‖²)`. -/
+/-- The radial profile $`G(s) = \log s / 2`, so that $`\log \|x\| = G(\|x\|^2)`. -/
 private def G (s : ℝ) : ℝ := Real.log s / 2
 
 private theorem G_sq (r : ℝ) : G (r ^ 2) = Real.log r := by
@@ -112,7 +121,7 @@ private theorem contDiffAt_G {n : WithTop ℕ∞} {s : ℝ} (hs : s ≠ 0) : Con
 
 /-! ### The harmonic quadratic factor -/
 
-/-- The harmonic quadratic polynomial `⟪e₀, x⟫ ⟪e₁, x⟫`. -/
+/-- The harmonic quadratic polynomial $`\langle e_0, x\rangle \langle e_1, x\rangle`. -/
 private def cross (e : Fin 2 → E) (x : E) : ℝ := ⟪e 0, x⟫_ℝ * ⟪e 1, x⟫_ℝ
 
 private theorem contDiff_cross {n : WithTop ℕ∞} (e : Fin 2 → E) : ContDiff ℝ n (cross e) :=
@@ -122,7 +131,7 @@ private theorem hasFDerivAt_cross (e : Fin 2 → E) (x : E) : HasFDerivAt (cross
     (⟪e 0, x⟫_ℝ • innerSL ℝ (e 1) + ⟪e 1, x⟫_ℝ • innerSL ℝ (e 0)) x :=
   (innerSL ℝ (e 0)).hasFDerivAt.mul (innerSL ℝ (e 1)).hasFDerivAt
 
-/-- Euler's identity for the homogeneous quadratic `cross e`. -/
+/-- Euler's identity for the homogeneous quadratic {lean}`cross e`. -/
 private theorem fderiv_cross_self (e : Fin 2 → E) (x : E) :
     fderiv ℝ (cross e) x x = 2 * cross e x := by
   rw [(hasFDerivAt_cross e x).fderiv]
@@ -144,9 +153,10 @@ private theorem cross_zero (e : Fin 2 → E) : cross e 0 = 0 := by
 
 /-! ### The function and its Laplacian -/
 
-/-- The function `u(x) = ⟪e₀, x⟫ ⟪e₁, x⟫ log ‖x‖`. For orthonormal `e₀, e₁` it is smooth away from
-the origin and continuous everywhere, its Laplacian `TauCeti.PDE.laplacianProductLogNorm e` is
-bounded, but its gradient is not Lipschitz near the origin. -/
+/-- The function $`u(x) = \langle e_0, x\rangle \langle e_1, x\rangle \log \|x\|`. For orthonormal
+$`e_0, e_1` it is smooth away from the origin and continuous everywhere, its Laplacian
+{lean}`TauCeti.PDE.laplacianProductLogNorm e` is bounded, but its gradient is not Lipschitz near the
+origin. -/
 def productLogNorm (e : Fin 2 → E) (x : E) : ℝ :=
   ⟪e 0, x⟫_ℝ * ⟪e 1, x⟫_ℝ * Real.log ‖x‖
 
@@ -158,8 +168,10 @@ theorem productLogNorm_apply (e : Fin 2 → E) (x : E) :
 theorem productLogNorm_zero (e : Fin 2 → E) : productLogNorm e 0 = 0 := by
   simp [productLogNorm]
 
-/-- The Laplacian of `TauCeti.PDE.productLogNorm e` away from the origin,
-`(n + 2) ⟪e₀, x⟫ ⟪e₁, x⟫ / ‖x‖²` with `n = dim E`. The formula takes the value `0` at the origin. -/
+/-- The Laplacian of {lean}`TauCeti.PDE.productLogNorm e` away from the origin,
+$`(n + 2) \langle e_0, x\rangle \langle e_1, x\rangle / \|x\|^2` with $`n = \dim E`. The formula
+takes the value $`0` at the origin.
+-/
 def laplacianProductLogNorm (e : Fin 2 → E) (x : E) : ℝ :=
   (Module.finrank ℝ E + 2) * (⟪e 0, x⟫_ℝ * ⟪e 1, x⟫_ℝ) / ‖x‖ ^ 2
 
@@ -172,7 +184,8 @@ theorem laplacianProductLogNorm_apply (e : Fin 2 → E) (x : E) :
 theorem laplacianProductLogNorm_zero (e : Fin 2 → E) : laplacianProductLogNorm e 0 = 0 := by
   simp [laplacianProductLogNorm]
 
-/-- The datum `f = TauCeti.PDE.laplacianProductLogNorm e` is bounded: `|f| ≤ (n + 2) / 2`. -/
+/-- The datum $`f` = {lean}`TauCeti.PDE.laplacianProductLogNorm e` is bounded:
+$`|f| \le (n + 2) / 2`. -/
 theorem abs_laplacianProductLogNorm_le {e : Fin 2 → E} (he : Orthonormal ℝ e) (x : E) :
     |laplacianProductLogNorm e x| ≤ (Module.finrank ℝ E + 2) / 2 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -189,14 +202,15 @@ theorem abs_laplacianProductLogNorm_le {e : Fin 2 → E} (he : Orthonormal ℝ e
       ≤ (Module.finrank ℝ E + 2) * (‖x‖ ^ 2 / 2) := by gcongr
     _ = _ := by ring
 
-/-- The approximants `uₜ(x) = h(x) G(‖x‖² + t)`; `u₀` is `TauCeti.PDE.productLogNorm e`. -/
+/-- The approximants $`u_t(x) = h(x) G(\|x\|^2 + t)`; $`u_0` is
+{lean}`TauCeti.PDE.productLogNorm e`. -/
 private def approx (e : Fin 2 → E) (t : ℝ) (x : E) : ℝ := cross e x * G (‖x‖ ^ 2 + t)
 
 private theorem approx_zero (e : Fin 2 → E) : approx e 0 = productLogNorm e := by
   funext x
   simp [approx, productLogNorm, cross, G_sq]
 
-/-- The explicit Laplacian of the approximant `uₜ`. -/
+/-- The explicit Laplacian of the approximant $`u_t`. -/
 private def approxLaplacian (e : Fin 2 → E) (t : ℝ) (x : E) : ℝ :=
   cross e x * ((Module.finrank ℝ E + 4) / (‖x‖ ^ 2 + t) - 2 * ‖x‖ ^ 2 / (‖x‖ ^ 2 + t) ^ 2)
 
@@ -221,7 +235,7 @@ private theorem contDiff_approx {n : WithTop ℕ∞} (e : Fin 2 → E) {t : ℝ}
     ContDiff ℝ n (approx e t) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_approx e (by positivity)
 
-/-- `u` is smooth away from the origin. -/
+/-- $`u` is smooth away from the origin. -/
 theorem contDiffAt_productLogNorm {n : WithTop ℕ∞} (e : Fin 2 → E) {x : E} (hx0 : x ≠ 0) :
     ContDiffAt ℝ n (productLogNorm e) x := by
   rw [← approx_zero]
@@ -230,7 +244,7 @@ theorem contDiffAt_productLogNorm {n : WithTop ℕ∞} (e : Fin 2 → E) {x : E}
 
 /-! ### Continuity -/
 
-/-- `u` is small at the origin: `|u(x)| ≤ ‖e₀‖ ‖e₁‖ (‖x‖ + ‖x‖³)`. -/
+/-- $`u` is small at the origin: $`|u(x)| \le \|e_0\| \|e_1\| (\|x\| + \|x\|^3)`. -/
 theorem abs_productLogNorm_le (e : Fin 2 → E) (x : E) :
     |productLogNorm e x| ≤ ‖e 0‖ * ‖e 1‖ * (‖x‖ + ‖x‖ ^ 3) := by
   have h0 := abs_real_inner_le_norm (e 0) x
@@ -245,7 +259,8 @@ theorem abs_productLogNorm_le (e : Fin 2 → E) (x : E) :
     _ ≤ ‖e 0‖ * ‖e 1‖ * ‖x‖ * (1 + ‖x‖ ^ 2) := by gcongr
     _ = ‖e 0‖ * ‖e 1‖ * (‖x‖ + ‖x‖ ^ 3) := by ring
 
-/-- `u` is continuous, also at the origin, where `|u(x)| ≤ ‖e₀‖ ‖e₁‖ (‖x‖ + ‖x‖³)`. -/
+/-- $`u` is continuous, also at the origin, where $`|u(x)| \le \|e_0\| \|e_1\| (\|x\| + \|x\|^3)`.
+-/
 theorem continuous_productLogNorm (e : Fin 2 → E) : Continuous (productLogNorm e) := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
   rcases eq_or_ne x 0 with rfl | hx
@@ -257,8 +272,8 @@ theorem continuous_productLogNorm (e : Fin 2 → E) : Continuous (productLogNorm
 
 /-! ### The gradient is not Lipschitz at the origin -/
 
-/-- On the line through `e₁`, the derivative of `u` in the direction `e₀` is
-`∂u/∂e₀ (t e₁) = t log |t|`. -/
+/-- On the line through $`e_1`, the derivative of $`u` in the direction $`e_0` is
+$`\partial u/\partial e_0 (t e_1) = t \log |t|`. -/
 private theorem fderiv_productLogNorm_smul_apply {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : ℝ}
     (ht : t ≠ 0) : fderiv ℝ (productLogNorm e) (t • e 1) (e 0) = t * Real.log |t| := by
   have h01 : ⟪e 0, e 1⟫_ℝ = 0 := he.2 (by decide)
@@ -279,10 +294,10 @@ private theorem fderiv_productLogNorm_smul_apply {e : Fin 2 → E} (he : Orthono
     hnorm, add_zero, G_sq]
   ring
 
-/-- **The gradient of `u` is not Lipschitz near the origin**: on no neighbourhood `U` of the
-origin is `fderiv ℝ (TauCeti.PDE.productLogNorm e)` Lipschitz. Indeed `∂u/∂e₀ (±t e₁) = ±t log t`
-for `t > 0`, so the gradients at the points `±t e₁`, which are `2t` apart, differ by at least
-`2 t |log t|`. -/
+/-- *The gradient of $`u` is not Lipschitz near the origin*: on no neighbourhood {lean}`U` of the
+origin is {lean}`fderiv ℝ (TauCeti.PDE.productLogNorm e)` Lipschitz. Indeed
+$`\partial u/\partial e_0 (\pm t e_1) = \pm t \log t` for $`t > 0`, so the gradients at the points
+$`\pm t e_1`, which are $`2t` apart, differ by at least $`2 t |\log t|`. -/
 theorem not_lipschitzOnWith_fderiv_productLogNorm {e : Fin 2 → E} (he : Orthonormal ℝ e)
     {U : Set E} (hU : U ∈ 𝓝 (0 : E)) (K : ℝ≥0) :
     ¬ LipschitzOnWith K (fderiv ℝ (productLogNorm e)) U := by
@@ -315,7 +330,7 @@ theorem not_lipschitzOnWith_fderiv_productLogNorm {e : Fin 2 → E} (he : Orthon
 
 /-! ### Bounds on the approximants -/
 
-/-- The approximants are dominated, for `0 ≤ t ≤ 1`, by `(1 + (‖x‖² + 1)²) / 4`. -/
+/-- The approximants are dominated, for $`0 \le t \le 1`, by $`(1 + (\|x\|^2 + 1)^2) / 4`. -/
 private theorem abs_approx_le {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : ℝ} (ht0 : 0 ≤ t)
     (ht1 : t ≤ 1) (x : E) : |approx e t x| ≤ (1 + (‖x‖ ^ 2 + 1) ^ 2) / 4 := by
   set s := ‖x‖ ^ 2 + t
@@ -331,7 +346,7 @@ private theorem abs_approx_le {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : �
     _ ≤ (1 + s ^ 2) / 4 := by gcongr
     _ ≤ (1 + (‖x‖ ^ 2 + 1) ^ 2) / 4 := by gcongr
 
-/-- The Laplacians of the approximants are bounded by `(n + 6) / 2`, uniformly in `t ≥ 0`. -/
+/-- The Laplacians of the approximants are bounded by $`(n + 6) / 2`, uniformly in $`t \ge 0`. -/
 private theorem abs_approxLaplacian_le {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : ℝ}
     (ht : 0 ≤ t) (x : E) : |approxLaplacian e t x| ≤ (Module.finrank ℝ E + 6) / 2 := by
   set s := ‖x‖ ^ 2 + t with hs_def
@@ -361,8 +376,8 @@ private theorem abs_approxLaplacian_le {e : Fin 2 → E} (he : Orthonormal ℝ e
         mul_le_mul hA hinner (abs_nonneg _) (by norm_num)
     _ = (n + 6) / 2 := by ring
 
-/-- At a point `x ≠ 0` the approximants and their Laplacians are continuous in `t` at `t = 0`; at
-the origin they vanish. -/
+/-- At a point $`x \ne 0` the approximants and their Laplacians are continuous in $`t` at $`t = 0`;
+at the origin they vanish. -/
 private theorem tendsto_approx {e : Fin 2 → E} (x : E) :
     Tendsto (fun t ↦ approx e t x) (𝓝 0) (𝓝 (approx e 0 x)) ∧
       Tendsto (fun t ↦ approxLaplacian e t x) (𝓝 0) (𝓝 (approxLaplacian e 0 x)) := by
@@ -404,8 +419,9 @@ private theorem laplacian_cross {e : Fin 2 → E} (he : Orthonormal ℝ e) (x : 
   unfold cross
   rw [laplacian_inner_mul_inner, he.2 (by decide : (0 : Fin 2) ≠ 1), mul_zero]
 
-/-- **The Laplacian of the approximant** `uₜ(x) = h(x) G(‖x‖² + t)`: since `h` is harmonic and
-homogeneous of degree `2`, `Δuₜ = h (4 ‖x‖² G''(s) + (2n + 8) G'(s))` with `s = ‖x‖² + t`. -/
+/-- *The Laplacian of the approximant* $`u_t(x) = h(x) G(\|x\|^2 + t)`: since $`h` is harmonic and
+homogeneous of degree $`2`, $`\Delta u_t = h (4 \|x\|^2 G''(s) + (2n + 8) G'(s))` with
+$`s = \|x\|^2 + t`. -/
 private theorem laplacian_approx {e : Fin 2 → E} (he : Orthonormal ℝ e) {t : ℝ} {x : E}
     (hs : 0 < ‖x‖ ^ 2 + t) : Δ (approx e t) x = approxLaplacian e t x := by
   -- The radial factor is `ρ (‖y‖²)` with `ρ (r) = G (r + t)`.
@@ -420,7 +436,8 @@ private theorem laplacian_approx {e : Fin 2 → E} (he : Orthonormal ℝ e) {t :
   field_simp
   ring
 
-/-- **The Laplacian of `u`** away from the origin is `TauCeti.PDE.laplacianProductLogNorm e`. -/
+/-- *The Laplacian of $`u`* away from the origin is {lean}`TauCeti.PDE.laplacianProductLogNorm e`.
+-/
 theorem laplacian_productLogNorm {e : Fin 2 → E} (he : Orthonormal ℝ e) {x : E} (hx0 : x ≠ 0) :
     Δ (productLogNorm e) x = laplacianProductLogNorm e x := by
   have := norm_pos_iff.2 hx0
@@ -432,7 +449,7 @@ section Distribution
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
 
-/-- Dominated convergence for `∫ Δφ uₜ` as `t → 0⁺`. -/
+/-- Dominated convergence for $`\int \Delta\varphi \, u_t` as $`t \to 0^+`. -/
 private theorem tendsto_integral_laplacian_smul_approx {e : Fin 2 → E} (he : Orthonormal ℝ e)
     (φ : 𝓓(Ω, ℝ)) : Tendsto (fun t ↦ ∫ x, Δ (φ : E → ℝ) x • approx e t x ∂μ) (𝓝[>] 0)
       (𝓝 (∫ x, Δ (φ : E → ℝ) x • productLogNorm e x ∂μ)) := by
@@ -453,7 +470,7 @@ private theorem tendsto_integral_laplacian_smul_approx {e : Fin 2 → E} (he : O
     exact ((tendsto_approx x).1.mono_left nhdsWithin_le_nhds).const_smul _
 
 omit [FiniteDimensional ℝ E] in
-/-- Dominated convergence for `∫ φ Δuₜ` as `t → 0⁺`. -/
+/-- Dominated convergence for $`\int \varphi \, \Delta u_t` as $`t \to 0^+`. -/
 private theorem tendsto_integral_smul_approxLaplacian {e : Fin 2 → E} (he : Orthonormal ℝ e)
     (φ : 𝓓(Ω, ℝ)) : Tendsto (fun t ↦ ∫ x, (φ : E → ℝ) x • approxLaplacian e t x ∂μ) (𝓝[>] 0)
       (𝓝 (∫ x, (φ : E → ℝ) x • laplacianProductLogNorm e x ∂μ)) := by
@@ -474,8 +491,9 @@ private theorem tendsto_integral_smul_approxLaplacian {e : Fin 2 → E} (he : Or
     exact ((tendsto_approx x).2.mono_left nhdsWithin_le_nhds).const_smul _
 
 variable (μ) in
-/-- **`Δu = f` in the sense of distributions**, also across the origin: for every test function
-`φ` on an open set `Ω`, `∫ Δφ u = ∫ φ f`, where `f` is `TauCeti.PDE.laplacianProductLogNorm e`. -/
+/-- *$`\Delta u = f` in the sense of distributions*, also across the origin: for every test function
+{lean}`φ` on an open set {lean}`Ω`, $`\int \Delta\varphi \, u = \int \varphi f`, where $`f` is
+{lean}`TauCeti.PDE.laplacianProductLogNorm e`. -/
 theorem integral_laplacian_smul_productLogNorm {e : Fin 2 → E} (he : Orthonormal ℝ e)
     (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • productLogNorm e x ∂μ =
@@ -496,11 +514,12 @@ end Distribution
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Bounded data do not give `C^{1,1}` solutions of Poisson's equation.** The function
-`f = TauCeti.PDE.laplacianProductLogNorm e` is bounded
-(`TauCeti.PDE.abs_laplacianProductLogNorm_le`), but if `Ω` is an open set containing the origin,
-no distributional solution `v` of `Δv = f` on `Ω` is differentiable with Lipschitz derivative on a
-neighbourhood of the origin. Hence a bounded Laplacian does not give `W^{2,∞}` regularity. -/
+/-- *Bounded data do not give $`C^{1,1}` solutions of Poisson's equation.* The function $`f` =
+{lean}`TauCeti.PDE.laplacianProductLogNorm e` is bounded
+({name}`TauCeti.PDE.abs_laplacianProductLogNorm_le`), but if {lean}`Ω` is an open set containing the
+origin, no distributional solution $`v` of $`\Delta v = f` on {lean}`Ω` is differentiable with
+Lipschitz derivative on a neighbourhood of the origin. Hence a bounded Laplacian does not give
+$`W^{2,\infty}` regularity. -/
 theorem not_exists_lipschitzOnWith_fderiv_integral_laplacian_smul_eq_laplacianProductLogNorm
     {e : Fin 2 → E} (he : Orthonormal ℝ e) {Ω : Opens E} (h0 : (0 : E) ∈ Ω) :
     ¬ ∃ v : E → ℝ, (∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • v x ∂μ =

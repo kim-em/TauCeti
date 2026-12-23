@@ -10,59 +10,70 @@ public import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 import TauCeti.Analysis.Sobolev.Wkp.Extension
 import TauCeti.MeasureTheory.Function.Lp.Trace
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localized Calderón–Zygmund estimate near a flat boundary
 
-Let `E` be a finite-dimensional real inner product space, `1 < p < ∞`, and let
-`H = {x | a < x.fst}` be a half-space of `ℝ × E`. This file localizes the half-space `W^{2,p}`
-estimate for coefficients of small oscillation (in namespace `TauCeti`,
-`exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`)
-to a strong solution on a domain `Ω` near a flat part of its boundary (in namespace `TauCeti`,
-`exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
+Let $`E` be a finite-dimensional real inner product space, $`1 < p < \infty`, and let
+$`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of $`\mathbb{R} \times E`. This file
+localizes the half-space $`W^{2,p}` estimate for coefficients of small oscillation (in namespace
+TauCeti,
+{name (full := TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace)}`exists_norm_iteratedGradient_le_mul_norm_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`)
+to a strong solution on a domain $`\Omega` near a flat part of its boundary (in namespace TauCeti,
+{forward (full := TauCeti.exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace)}`exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace`).
 
-There are `C` and `δ > 0`, depending only on `E` and `p`, with the following property. Let `U` be
-open with `Ω ∩ U = H ∩ U`, so that inside `U` the domain is the half-space and its boundary is the
-hyperplane `∂H`. Let `A₀` be an operator with `λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫` and `0 < λ`, and let `ζ` be
-smooth with compact support in `U`, `‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`. Let `A` be a measurable field of
-endomorphisms with `‖A x - A₀‖ ≤ ε ≤ δ λ` and `‖A x‖ ≤ Λ` almost everywhere on the support of `ζ`.
-Then every `u ∈ W^{2,p}(Ω)` that vanishes on the flat boundary portion in the sense that
-`ζ u ∈ W^{1,p}_0(Ω)`, and solves `tr (A ∘ D²u) = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`, satisfies
+There are $`C` and $`\delta > 0`, depending only on $`E` and $`p`, with the following property. Let
+$`U` be open with $`\Omega \cap U = H \cap U`, so that inside $`U` the domain is the half-space and
+its boundary is the hyperplane $`\partial H`. Let $`A_0` be an operator with
+$`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi \rangle` and $`0 < \lambda`, and let $`\zeta` be smooth
+with compact support in $`U`, $`\|\nabla\zeta\| \le M_1` and $`\|D^2\zeta\| \le M_2`. Let $`A` be a
+measurable field of endomorphisms with $`\|A(x) - A_0\| \le \varepsilon \le \delta \lambda` and
+$`\|A x\| \le \Lambda` almost everywhere on the support of $`\zeta`. Then every
+$`u \in W^{2,p}(\Omega)` that vanishes on the flat boundary portion in the sense that
+$`\zeta u \in W^{1,p}_0(\Omega)`, and solves $`tr (A \circ D^2u) = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`, satisfies
 
-`‖ζ D²u‖_{Lᵖ(Ω)} ≤ (C / λ) ‖ζ f‖_{Lᵖ(Ω)} + (C N Λ / λ + 1) (2 M₁ ‖∇u‖_{Lᵖ(Ω)} + M₂ ‖u‖_{Lᵖ(Ω)})`,
+$`\|\zeta D^2u\|_{L^p(\Omega)} \le (C / \lambda) \|\zeta f\|_{L^p(\Omega)} + (C N \Lambda / \lambda + 1) (2 M_1 \|\nabla u\|_{L^p(\Omega)} + M_2 \|u\|_{L^p(\Omega)})`,
 
-where `N` is the dimension of `ℝ × E`. The support of `ζ` may meet the boundary hyperplane:
-this is the boundary counterpart of the interior localized estimate
-`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`. Nothing is
-assumed about `∂Ω` outside `U`. When the coefficients are continuous up to the flat boundary, `A₀`
-is their value at a boundary point and `ζ` a cutoff near it; after flattening the boundary of a
-`C^{1,1}` domain in a chart, this is the local estimate near the boundary behind the global
-`W^{2,p}` estimate for the Dirichlet problem.
+where $`N` is the dimension of $`\mathbb{R} \times E`. The support of $`\zeta` may meet the boundary
+hyperplane: this is the boundary counterpart of the interior localized estimate
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Localization")}`TauCeti.PDE.exists_lpNorm_smul_iteratedGradient_le_of_sum_mul_inner_eq_of_abs_sub_le`.
+Nothing is assumed about $`\partial\Omega` outside $`U`. When the coefficients are continuous up to
+the flat boundary, $`A_0` is their value at a boundary point and $`\zeta` a cutoff near it; after
+flattening the boundary of a $`C^{1,1}` domain in a chart, this is the local estimate near the
+boundary behind the global $`W^{2,p}` estimate for the Dirichlet problem.
 
 ## The argument
 
-Multiplying by `ζ` preserves `W^{2,p}(Ω)`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_of_hasCompactSupport`), and by the Leibniz rule
-(`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`) `D²(ζ u) = ζ D²u + T` with
-`T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`, so
+Multiplying by $`\zeta` preserves $`W^{2,p}(\Omega)`
+({name}`TauCeti.Wkp.exists_value_ae_eq_mul_of_hasCompactSupport`), and by the Leibniz rule
+({name}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`) $`D^2(\zeta u) = \zeta D^2u + T`
+with $`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`, so
 
-`tr (A ∘ D²(ζ u)) = ζ f + tr (A ∘ T)`,
+$`tr (A \circ D^2(\zeta u)) = \zeta f + tr (A \circ T)`,
 
-where `|tr (A ∘ T)| ≤ N Λ ‖T‖` on the support `K` of `ζ` (`TauCeti.exists_lp_traceCLM_comp_le`)
-and `‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ |u|` pointwise.
+where $`|tr (A \circ T)| \le N \Lambda \|T\|` on the support $`K` of $`\zeta`
+({name}`TauCeti.exists_lp_traceCLM_comp_le`) and $`\|T\| \le 2 M_1 \|\nabla u\| + M_2 |u|`
+pointwise.
 
-Since `ζ u` vanishes off `K` and `H ∩ K ⊆ Ω`, its extension by zero lies in `W^{2,p}(H)`
-(`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`), with weak Hessian the extension by zero
-of `D²(ζ u)` (`TauCeti.Wkp.iteratedGradient_ae_eq_indicator_of_isClosed`). Its first-order part
-lies in `W^{1,p}_0(H)` (`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`, since `Ω` and
-`H` agree on `U ⊇ K`), and it vanishes off `K`, where the coefficients are close to `A₀`
-(`TauCeti.Wkp.exists_value_ae_eq_indicator_of_inter_eq_of_isCompact`).
-The half-space estimate therefore bounds `‖D²(ζ u)‖` by `(C / λ)` times the `Lᵖ` norm of
-`ζ f + tr (A ∘ T)`, and `ζ D²u = D²(ζ u) - T`.
+Since $`\zeta u` vanishes off $`K` and $`H \cap K \subseteq \Omega`, its extension by zero lies in
+$`W^{2,p}(H)` ({name}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`), with weak Hessian the
+extension by zero of $`D^2(\zeta u)`
+({name}`TauCeti.Wkp.iteratedGradient_ae_eq_indicator_of_isClosed`). Its first-order part lies in
+$`W^{1,p}_0(H)`
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.Localization")}`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`,
+since $`\Omega` and $`H` agree on $`U \supseteq K`), and it vanishes off $`K`, where the
+coefficients are close to $`A_0`
+({name}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_inter_eq_of_isCompact`). The half-space estimate
+therefore bounds $`\|D^2(\zeta u)\|` by $`(C / \lambda)` times the $`L^p` norm of
+$`\zeta f + tr (A \circ T)`, and $`\zeta D^2u = D^2(\zeta u) - T`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.12 and the proof of Theorem 9.13 (the estimate near a flat boundary portion).
 -/
 
@@ -78,11 +89,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The half-space estimate near a flat boundary portion.** Let `Ω ∩ U = H ∩ U` for the half-space
-`H`, and let `w ∈ W^{2,p}(Ω)`, with first-order part in `W^{1,p}_0(Ω)`, vanish off a compact set
-`K ⊆ U` and solve `tr (A ∘ D²w) = g` on `Ω`, where `‖A x - A₀‖ ≤ ε ≤ δ λ` on `K`. Then
-`‖D²w‖_{Lᵖ(Ω)} ≤ (C / λ) ‖g‖_{Lᵖ(Ω)}`, with the constants of the half-space estimate: extended by
-zero, `w` is a function on `H` to which that estimate applies. -/
+/-- *The half-space estimate near a flat boundary portion.* Let $`\Omega \cap U = H \cap U` for the
+half-space $`H`, and let $`w \in W^{2,p}(\Omega)`, with first-order part in $`W^{1,p}_0(\Omega)`,
+vanish off a compact set $`K \subseteq U` and solve $`tr (A \circ D^2w) = g` on $`\Omega`, where
+$`\|A(x) - A_0\| \le \varepsilon \le \delta \lambda` on $`K`. Then
+$`\|D^2w\|_{L^p(\Omega)} \le (C / \lambda) \|g\|_{L^p(\Omega)}`, with the constants of the
+half-space estimate: extended by zero, $`w` is a function on $`H` to which that estimate applies. -/
 private theorem exists_norm_iteratedGradient_le_of_inter_eq_normalHalfSpace_inter
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ (a : ℝ) {A₀ : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -160,21 +172,25 @@ private theorem exists_norm_iteratedGradient_le_of_inter_eq_normalHalfSpace_inte
   rw [hD]
   exact hkey.trans (by gcongr)
 
-/-- **The localized Calderón–Zygmund estimate near a flat boundary.** Let `1 < p < ∞`. There are
-constants `C` and `δ > 0`, depending only on `E` and `p`, with the following property. Let
-`H = {x | a < x.fst}` be a half-space of `ℝ × E`, and let `Ω` and `U` be open with `Ω ∩ U = H ∩ U`.
-Let `A₀` be an operator on `ℝ × E` with `λ ‖ξ‖² ≤ ⟪A₀ ξ, ξ⟫` and `0 < λ`, and let `ζ` be smooth with
-compact support in `U`, `‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`. Let `A` be a field of endomorphisms of
-`ℝ × E`, measurable on `Ω`, with `‖A x - A₀‖ ≤ ε` and `‖A x‖ ≤ Λ` for almost every `x ∈ Ω` in the
-support of `ζ`, where `ε ≤ δ λ` and `0 ≤ Λ`. Then every `u ∈ W^{2,p}(Ω)` with `ζ u ∈ W^{1,p}_0(Ω)`
-which solves `tr (A ∘ D²u) = f` almost everywhere on `Ω`, with `f ∈ Lᵖ(Ω)`, satisfies
+/-- *The localized Calderón–Zygmund estimate near a flat boundary.* Let $`1 < p < \infty`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`E` and {lean}`p`, with the following
+property. Let $`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of $`\mathbb{R} \times E`,
+and let $`\Omega` and $`U` be open with $`\Omega \cap U = H \cap U`. Let $`A_0` be an operator on
+$`\mathbb{R} \times E` with $`\lambda \|\xi\|^2 \le \langle A_0 \xi, \xi \rangle` and
+$`0 < \lambda`, and let $`\zeta` be smooth with compact support in $`U`, $`\|\nabla\zeta\| \le M_1`
+and $`\|D^2\zeta\| \le M_2`. Let $`A` be a field of endomorphisms of $`\mathbb{R} \times E`,
+measurable on $`\Omega`, with $`\|A x - A_0\| \le \varepsilon` and $`\|A x\| \le \Lambda` for almost
+every $`x \in \Omega` in the support of $`\zeta`, where $`\varepsilon \le \delta \lambda` and
+$`0 \le \Lambda`. Then every $`u \in W^{2,p}(\Omega)` with $`\zeta u \in W^{1,p}_0(\Omega)` which
+solves $`tr (A \circ D^2u) = f` almost everywhere on $`\Omega`, with $`f \in L^p(\Omega)`, satisfies
 
-`‖ζ D²u‖_{Lᵖ(Ω)} ≤ (C / λ) ‖ζ f‖_{Lᵖ(Ω)} + (C N Λ / λ + 1) (2 M₁ ‖∇u‖_{Lᵖ(Ω)} + M₂ ‖u‖_{Lᵖ(Ω)})`,
+$`\|\zeta D^2u\|_{L^p(\Omega)} \le (C / \lambda) \|\zeta f\|_{L^p(\Omega)} + (C N \Lambda / \lambda + 1) (2 M_1 \|\nabla u\|_{L^p(\Omega)} + M_2 \|u\|_{L^p(\Omega)})`,
 
-where `N` is the dimension of `ℝ × E`, `D²u` is the weak Hessian
-`TauCeti.Wkp.iteratedGradient 1 u` and `∇u` is the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`. The support of `ζ` may meet the
-boundary hyperplane, and nothing is assumed about `∂Ω` outside `U`. -/
+where $`N` is the dimension of $`\mathbb{R} \times E`, $`D^2u` is the weak Hessian
+{name}`TauCeti.Wkp.iteratedGradient` of order $`1` applied to $`u` and $`\nabla u` is the weak
+gradient {name}`TauCeti.Wkp.iteratedGradient` of order $`0` applied to
+{name}`TauCeti.Wkp.lowerOrder` of order $`1` of $`u`. The support of $`\zeta` may meet the boundary
+hyperplane, and nothing is assumed about $`\partial\Omega` outside $`U`. -/
 theorem exists_lpNorm_smul_iteratedGradient_le_of_traceCLM_comp_eq_of_norm_sub_le_of_normalHalfSpace
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ (a : ℝ) {A₀ : WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}

@@ -23,75 +23,82 @@ import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.HolderOnWith
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scaled divergence-form Schauder estimate on the Euclidean line
 
-Let `u ∈ H¹(Ω)` be a weak solution of `-(a u')' = f - G'` in an open set `Ω` of the Euclidean line
-`EuclideanSpace ℝ (Fin 1)`, with a `1 × 1` coefficient matrix `a`, and let `B(x₀, 2r) ⊆ Ω`.
-Suppose that `a` is uniformly elliptic with constants `λ`, `Λ` on `B(x₀, 2r)`, that `a` and `G` are
-`α`-Hölder there with constants `K_a` and `K_G`, where `r^α K_a ≤ M` and `α > 0`, that
-`f ∈ L^q(B(x₀, 2r))` with `1 ≤ q ≤ ∞`, and that `|u| ≤ M_u` almost everywhere on `B(x₀, 2r)`. For
-every `β ≤ α` with `β ≤ 1 - 1/q`, this file proves the interior `C^{1,β}` estimate on
-`B(x₀, r)` in its scaled form,
+Let $`u \in H^1(\Omega)` be a weak solution of $`-(a u')' = f - G'` in an open set $`\Omega` of the
+Euclidean line {lean}`EuclideanSpace ℝ (Fin 1)`, with a $`1 \times 1` coefficient matrix $`a`, and
+let $`B(x_0, 2r) \subseteq \Omega`. Suppose that $`a` is uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on $`B(x_0, 2r)`, that $`a` and $`G` are $`\alpha`-Hölder there with
+constants $`K_a` and $`K_G`, where $`r^{\alpha} K_a \le M` and $`\alpha > 0`, that
+$`f \in L^q(B(x_0, 2r))` with $`1 \le q \le \infty`, and that $`|u| \le M_u` almost everywhere on
+$`B(x_0, 2r)`. For every $`\beta \le \alpha` with $`\beta \le 1 - 1/q`, this file proves the
+interior $`C^{1,\beta}` estimate on $`B(x_0, r)` in its scaled form,
 
-`r^{1+β} [∇u]_{β; B(x₀, r)} + r ‖∇u‖_{∞; B(x₀, r)}`
-`  ≤ C (M_u + r^{2-1/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G)`,
+$`r^{1+\beta} [\nabla u]_{\beta; B(x_0, r)} + r \|\nabla u\|_{\infty; B(x_0, r)}`
+$`\le C (M_u + r^{2-1/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G)`,
 
-for the precise representative of `∇u`
-(`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le`
-in the `TauCeti.PDE` namespace),
-with `C` depending only on `α`, `β`, `q`, `λ`, `Λ` and `M`. For `0 < β < 1` it also proves the
-same estimate with the scaled `L²` norm `r^{-1/2} ‖u‖_{L²(B(x₀, 2r))}` in place of `M_u`
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le`),
-the form of `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`.
+for the precise representative of $`\nabla u`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le`
+in the TauCeti.PDE namespace), with $`C` depending only on $`\alpha`, $`\beta`, $`q`, $`\lambda`,
+$`\Lambda` and $`M`. For $`0 < \beta < 1` it also proves the same estimate with the scaled $`L^2`
+norm $`r^{-1/2} \|u\|_{L^2(B(x_0, 2r))}` in place of $`M_u`
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le`),
+the form of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le`.
 
-The estimates of `TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` hold in every
-dimension `d` for `q ≥ 2`, where `L^q` data are locally in `H⁻¹`. In dimension one the
-divergence-form estimate needs only `q > 1 = d`, and this file covers the remaining range
-`1 < q < 2` (and `q = 1`, with the exponent `β = 0`), with the exponent `min α (1 - 1/q)`.
+The estimates of {module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` hold in
+every dimension $`d` for $`q \ge 2`, where $`L^q` data are locally in $`H^{-1}`. In dimension one
+the divergence-form estimate needs only $`q > 1 = d`, and this file covers the remaining range
+$`1 < q < 2` (and $`q = 1`, with the exponent $`\beta = 0`), with the exponent
+$`\min \alpha (1 - 1/q)`.
 
 ## The argument
 
-For the form with `M_u`: the ball `B(x₀, r)` is the interval domain `(c - r, c + r)` with
-`c = x₀ 0` (`TauCeti.PDE.coe_intervalDomain_eq_ball`). Testing the equation with `x ↦ φ (x 0)` for
-test functions `φ` on the real interval `(c - r, c + r)` shows that the transfer of `u` to that
-interval (`TauCeti.PDE.intervalDomainEquivL`) solves `-(a₀₀ v')' = f + F'` with `F = -G₀` there.
-The estimate on an interval
-(`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`), applied on
-`[c - r, c + r] ⊆ B(x₀, 2r)`, bounds a `C¹` representative of `v` by its endpoint values, which are
-at most `M_u`, and by the data. The precise representative of `∇u` is that representative's
-derivative, carried back to the line.
+For the form with $`M_u`: the ball $`B(x_0, r)` is the interval domain $`(c - r, c + r)` with
+$`c = x_0 0` ({name}`TauCeti.PDE.coe_intervalDomain_eq_ball`). Testing the equation with
+$`x \mapsto \varphi (x 0)` for test functions $`\varphi` on the real interval $`(c - r, c + r)`
+shows that the transfer of $`u` to that interval ({name}`TauCeti.PDE.intervalDomainEquivL`) solves
+$`-(a_{00} v')' = f + F'` with $`F = -G_0` there. The estimate on an interval
+({name}`TauCeti.PDE.exists_contDiff_eq_intervalRepresentativeL_and_holderOnWith_deriv`), applied on
+$`[c - r, c + r] \subseteq B(x_0, 2r)`, bounds a $`C^1` representative of $`v` by its endpoint
+values, which are at most $`M_u`, and by the data. The precise representative of $`\nabla u` is that
+representative's derivative, carried back to the line.
 
-For the form with the `L²` norm, a datum `f ∈ L^q` is the derivative of its primitive. Write
-`B(x₀, 2r) = (s₀, s₁)` and `Φ(x) = ∫_{s₀}^{x} f`, regarded as a vector field on the line.
-Integration by parts (`TauCeti.PDE.setIntegral_mul_eq_neg_setIntegral_inner_primitive`) gives
-`∫ f φ = -∫ ⟨Φ, ∇φ⟩` for every test function `φ` on `B(x₀, 2r)`, so the restriction of `u` to
-`B(x₀, 2r)` solves `-(a u')' = -(G - Φ)'` with no zeroth-order datum. By Hölder's inequality
-`Φ` is `(1 - 1/q)`-Hölder with constant `‖f‖_q`
-(`TauCeti.PDE.holderOnWith_lineEquiv_primitive`). On the ball of diameter `4r` the
-Hölder exponents of `a`, `G` and `Φ` can all be lowered to `β` (`HolderOnWith.of_le`), at the cost
-of the factors `(4r)^{α-β}` and `(4r)^{1-1/q-β}`, and the estimate of
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` with a bounded datum, `q = ∞`,
-applies. The lowered constants scale back exactly: `r^{1+β} (4r)^{α-β} K_G = 4^{α-β} r^{1+α} K_G`
-and `r^{1+β} (4r)^{1-1/q-β} ‖f‖_q = 4^{1-1/q-β} r^{2-1/q} ‖f‖_q`.
+For the form with the $`L^2` norm, a datum $`f \in L^q` is the derivative of its primitive. Write
+$`B(x_0, 2r) = (s_0, s_1)` and $`\Phi(x) = \int_{s_0}^x f`, regarded as a vector field on the line.
+Integration by parts ({name}`TauCeti.PDE.setIntegral_mul_eq_neg_setIntegral_inner_primitive`) gives
+$`\int f \varphi = -\int \langle \Phi, \nabla\varphi\rangle` for every test function $`\varphi` on
+$`B(x_0, 2r)`, so the restriction of $`u` to $`B(x_0, 2r)` solves $`-(a u')' = -(G - \Phi)'` with no
+zeroth-order datum. By Hölder's inequality $`\Phi` is $`(1 - 1/q)`-Hölder with constant $`\|f\|_q`
+({name}`TauCeti.PDE.holderOnWith_lineEquiv_primitive`). On the ball of diameter $`4r` the Hölder
+exponents of $`a`, $`G` and $`\Phi` can all be lowered to $`\beta` ({name}`HolderOnWith.of_le`), at
+the cost of the factors $`(4r)^{\alpha-\beta}` and $`(4r)^{1-1/q-\beta}`, and the estimate of
+{module}`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Scaled` with a bounded datum,
+$`q = \infty`, applies. The lowered constants scale back exactly:
+$`r^{1+\beta} (4r)^{\alpha-\beta} K_G = 4^{\alpha-\beta} r^{1+\alpha} K_G` and
+$`r^{1+\beta} (4r)^{1-1/q-\beta} \|f\|_q = 4^{1-1/q-\beta} r^{2-1/q} \|f\|_q`.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace.
+All in the TauCeti.PDE namespace.
 
-* `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le`:
-  the scaled interior `C^{1,β}` estimate on the line, for data in `L^q`, `q ≥ 1`.
-* `exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le`: the same
-  with the scaled `L²` norm of `u`, for `0 < β < 1`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le`:
+  the scaled interior $`C^{1,\beta}` estimate on the line, for data in $`L^q`, $`q \ge 1`.
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le)}`exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le`:
+  the same with the scaled $`L^2` norm of $`u`, for $`0 < \beta < 1`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.32 (the interior `C^{1,α}` estimate for divergence-form equations).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.32 (the interior $`C^{1,\alpha}` estimate for divergence-form equations).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
-  Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (data in `L^q` and the exponent
-  `1 - n / q`).
+  Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5 (data in $`L^q` and the exponent
+  $`1 - n / q`).
 -/
 public section
 
@@ -104,10 +111,11 @@ namespace TauCeti
 
 namespace PDE
 
-/-- Read along `TauCeti.PDE.lineEquiv` on a set `t` that it maps into `s`, the entry `a₀₀` of a
-`1 × 1` coefficient matrix that is uniformly elliptic with constants `λ`, `Λ` on `s`, and whose
-bilinear forms are `α`-Hölder on `s` with constant `K_a`, lies between `λ` and `Λ` and is `α`-Hölder
-with constant `K_a`. -/
+/-- Read along {name}`TauCeti.PDE.lineEquiv` on a set {lean}`t` that it maps into {lean}`s`, the
+entry $`a_{00}` of a $`1 \times 1` coefficient matrix that is uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on {lean}`s`, and whose bilinear forms are {lean}`α`-Hölder on {lean}`s` with
+constant $`K_a`, lies between $`\lambda` and $`\Lambda` and is {lean}`α`-Hölder with constant
+$`K_a`. -/
 private theorem forall_le_apply_zero_zero_and_holderOnWith
     {a : EuclideanSpace ℝ (Fin 1) → Matrix (Fin 1) (Fin 1) ℝ} {s : Set (EuclideanSpace ℝ (Fin 1))}
     {lam Lam : ℝ} (h : UniformlyEllipticOn s a lam Lam) {Ka α : ℝ≥0}
@@ -121,9 +129,9 @@ private theorem forall_le_apply_zero_zero_and_holderOnWith
   simpa [Matrix.toQuadraticForm'_apply, Matrix.mulVec_single] using
     h.lower_bound (hts hτ) (EuclideanSpace.single 0 1)
 
-/-- Read along `TauCeti.PDE.lineEquiv` on a set `t` that it maps into `s`, the negated coordinate
-`-G₀` of a field `G` that is `α`-Hölder on `s` with constant `K_G` is `α`-Hölder with constant
-`K_G`. -/
+/-- Read along {name}`TauCeti.PDE.lineEquiv` on a set {lean}`t` that it maps into {lean}`s`, the
+negated coordinate $`-G_0` of a field {lean}`G` that is {lean}`α`-Hölder on {lean}`s` with constant
+$`K_G` is {lean}`α`-Hölder with constant $`K_G`. -/
 private theorem holderOnWith_neg_apply_zero_comp_lineEquiv
     {G : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)} {s : Set (EuclideanSpace ℝ (Fin 1))}
     {KG α : ℝ≥0} (hGK : HolderOnWith KG α G s) {t : Set ℝ} (hts : MapsTo lineEquiv t s) :
@@ -132,10 +140,10 @@ private theorem holderOnWith_neg_apply_zero_comp_lineEquiv
     rw [dist_neg_neg, Real.dist_eq, dist_eq_norm, ← PiLp.sub_apply]
     exact PiLp.norm_apply_le (G (lineEquiv τ) - G (lineEquiv σ)) (0 : Fin 1)
 
-/-- An almost-everywhere bound `|u| ≤ M_u` on the interval domain `(c₀, c₁)` bounds the endpoint
-values of the transfer of `u ∈ H¹(Ω)` to the real interval `(c₀, c₁)`, read off a continuous
-function `w` agreeing with its continuous representative on `[c₀, c₁]`: their absolute values sum
-to at most `2 M_u`, and `M_u ≥ 0`. -/
+/-- An almost-everywhere bound $`|u| \le M_u` on the interval domain $`(c_0, c_1)` bounds the
+endpoint values of the transfer of $`u \in H^1(\Omega)` to the real interval $`(c_0, c_1)`, read off
+a continuous function {lean}`w` agreeing with its continuous representative on $`[c_0, c_1]`: their
+absolute values sum to at most $`2 M_u`, and $`M_u \ge 0`. -/
 private theorem abs_intervalTraceL_add_abs_le_and_nonneg
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {c₀ c₁ : ℝ} (hc : c₀ < c₁)
     (hB : intervalDomain c₀ c₁ ≤ Omega) {u : W1p volume Omega 2} {w : ℝ → ℝ} (hw : Continuous w)
@@ -160,9 +168,10 @@ private theorem abs_intervalTraceL_add_abs_le_and_nonneg
   have h₀ := hend _ (left_mem_Icc.2 hc.le)
   exact ⟨by linarith [hend _ (right_mem_Icc.2 hc.le)], (abs_nonneg _).trans h₀⟩
 
-/-- The precise representative of the gradient of `u ∈ H¹(Ω)` on an interval domain inside `Ω` is
-the derivative, carried to the line by `TauCeti.PDE.lineEquiv`, of a `C¹` function `w` agreeing on
-`[c₀, c₁]` with the continuous representative of the transfer of `u` to `(c₀, c₁)`. -/
+/-- The precise representative of the gradient of $`u \in H^1(\Omega)` on an interval domain inside
+$`\Omega` is the derivative, carried to the line by {name}`TauCeti.PDE.lineEquiv`, of a $`C^1`
+function {lean}`w` agreeing on $`[c_0, c_1]` with the continuous representative of the transfer of
+{lean}`u` to $`(c_0, c_1)`. -/
 private theorem eqOn_preciseRepresentative_gradient_intervalDomain
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {c₀ c₁ : ℝ} (hc : c₀ < c₁)
     (hB : intervalDomain c₀ c₁ ≤ Omega) {u : W1p volume Omega 2} {w : ℝ → ℝ}
@@ -192,9 +201,10 @@ private theorem eqOn_preciseRepresentative_gradient_intervalDomain
     rw [← h1, hv, h2]
     simpa using congrArg lineEquiv h3
 
-/-- The arithmetic of the constants: the data term `X + (2r)^e N' + (2r)^{1+α} K` of the estimate
-on the interval `[x₀ 0 - r, x₀ 0 + r]` of length `2r`, with `X ≤ 2 M_u`, `N' ≤ N` and `e ≤ 2`, is
-at most `(4 + 2^{1+α})` times the data term `M_u + r^e N + r^{1+α} K` on the ball. -/
+/-- The arithmetic of the constants: the data term $`X + (2r)^e N' + (2r)^{1+\alpha} K` of the
+estimate on the interval $`[x_0 0 - r, x_0 0 + r]` of length $`2r`, with $`X \le 2 M_u`, $`N' \le N`
+and $`e \le 2`, is at most $`(4 + 2^{1+\alpha})` times the data term $`M_u + r^e N + r^{1+\alpha} K`
+on the ball. -/
 private theorem add_add_le_mul_add_add {X Mu N N' K r e α : ℝ} (hX : X ≤ 2 * Mu) (hMu : 0 ≤ Mu)
     (hN' : 0 ≤ N') (hN : N' ≤ N) (hK : 0 ≤ K) (hr : 0 < r) (he : e ≤ 2) :
     X + (2 * r) ^ e * N' + (2 * r) ^ (1 + α) * K ≤
@@ -212,9 +222,10 @@ private theorem add_add_le_mul_add_add {X Mu N N' K r e α : ℝ} (hX : X ≤ 2 
   nlinarith [mul_nonneg h2α hMu, mul_nonneg h2α (mul_nonneg hre (hN'.trans hN)),
     mul_nonneg (mul_nonneg hrα hK) (show (0 : ℝ) ≤ 4 by norm_num)]
 
-/-- The interval estimate on `[x₀ 0 - r, x₀ 0 + r]`, of length `2r`, for a `C¹` function `w` gives
-the scaled estimate on `B(x₀, r)` for a function `P` equal there to `x ↦ lineEquiv (w' (x 0))`,
-once the data term `Q'` on the interval is at most `K Q`. -/
+/-- The interval estimate on {lean}`[x₀ 0 - r, x₀ 0 + r]`, of length $`2r`, for a $`C^1` function
+{lean}`w` gives the scaled estimate on $`B(x_0, r)` for a function {lean}`P` equal there to
+$`x \mapsto \operatorname{lineEquiv}(w'(x(0)))`, once the data term {lean}`Q'` on the interval is at
+most {lean}`K * Q`. -/
 private theorem holderOnWith_and_mul_norm_le_of_eqOn {P : EuclideanSpace ℝ (Fin 1) →
     EuclideanSpace ℝ (Fin 1)} {w : ℝ → ℝ} {x₀ : EuclideanSpace ℝ (Fin 1)} {r C₀ K Q Q' : ℝ}
     {β : ℝ≥0} (hr : 0 < r) (hC₀ : 0 ≤ C₀) (hQ' : 0 ≤ Q') (hQ : Q' ≤ K * Q)
@@ -244,25 +255,28 @@ private theorem holderOnWith_and_mul_norm_le_of_eqOn {P : EuclideanSpace ℝ (Fi
       _ ≤ C₀ * (K * Q) := mul_le_mul_of_nonneg_left hQ hC₀
       _ = _ := by ring
 
-/-- **The interior Schauder estimate for divergence-form equations on the line, in scaled form.**
-Let `0 < α`, `1 ≤ q ≤ ∞` and `β ≤ α` with `β ≤ 1 - 1/q`, where `1/∞ = 0`. There is a constant
-`C`, depending only on `α`, `β`, `q`, `λ`, `Λ` and `M`, such that the following holds. Let `Ω` be
-an open subset of the Euclidean line and let `u ∈ H¹(Ω)` be a weak solution of
-`-(a u')' = f - G'` in `Ω`, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for every test
-function `φ`. Let `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic with constants `λ`, `Λ` on
-`B(x₀, 2r)`, let `a` and `G` be `α`-Hölder on `B(x₀, 2r)` with constants `K_a` and `K_G`, the
-oscillation of `a` measured in the operator norm of the attached bilinear forms, where
-`r^α K_a ≤ M`, let `f ∈ L^q(B(x₀, 2r))`, and let `|u| ≤ M_u` almost everywhere on `B(x₀, 2r)`.
-Write
+/-- *The interior Schauder estimate for divergence-form equations on the line, in scaled form.* Let
+$`0 < \alpha`, $`1 \le q \le \infty` and $`\beta \le \alpha` with $`\beta \le 1 - 1/q`, where
+$`1/\infty = 0`. There is a constant $`C`, depending only on {lean}`α`, {lean}`β`, {lean}`q`,
+$`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let $`\Omega` be an open subset
+of the Euclidean line and let $`u \in H^1(\Omega)` be a weak solution of $`-(a u')' = f - G'` in
+$`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi`
+for every test function $`\varphi`. Let $`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly
+elliptic with constants $`\lambda`, $`\Lambda` on $`B(x_0, 2r)`, let $`a` and $`G` be
+{lean}`α`-Hölder on $`B(x_0, 2r)` with constants $`K_a` and $`K_G`, the oscillation of $`a` measured
+in the operator norm of the attached bilinear forms, where $`r^{\alpha} K_a \le M`, let
+$`f \in L^q(B(x_0, 2r))`, and let $`|u| \le M_u` almost everywhere on $`B(x_0, 2r)`. Write
 
-`Q = M_u + r^{2-1/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G`.
+$`Q = M_u + r^{2-1/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G`.
 
-Then the precise representative of `∇u` is `β`-Hölder on `B(x₀, r)` with constant
-`C r^{-(1+β)} Q`, and `r ‖∇u(x)‖ ≤ C Q` for every `x ∈ B(x₀, r)`. In other words
-`r^{1+β} [∇u]_{β; B(x₀, r)} + r ‖∇u‖_{∞; B(x₀, r)} ≤ 2 C Q`. This is the one-dimensional case of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`
-for every `q ≥ 1` instead of `q ≥ 2`; the largest admissible exponent is `β = min α (1 - 1/q)`,
-which is positive for every `q > 1`. -/
+Then the precise representative of $`\nabla u` is {lean}`β`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-(1+\beta)} Q`, and $`r \|\nabla u(x)\| \le C Q` for every $`x \in B(x_0, r)`. In other words
+$`r^{1+\beta} [\nabla u]_{\beta; B(x_0, r)} + r \|\nabla u\|_{\infty; B(x_0, r)} \le 2 C Q`. This is
+the one-dimensional case of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le`
+for every $`q \ge 1` instead of $`q \ge 2`; the largest admissible exponent is
+$`\beta = \min \alpha (1 - 1/q)`, which is positive for every $`q > 1`. -/
 theorem
     exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_ae_abs_le_of_one_le
     {α β : ℝ≥0} (hα : 0 < α) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 1 ≤ q)
@@ -329,9 +343,9 @@ theorem
   rw [hBr] at hgrad
   exact holderOnWith_and_mul_norm_le_of_eqOn hr hC₀ (by positivity) hQ hgrad hH hS
 
-/-- For `f ∈ L^q(S)`, `q ≥ 1`, where `S` is the interval domain `(s₀, s₁)`, `f` is integrable
-along `(s₀, s₁)` and its primitive `Φ(x) = ∫_{s₀}^{x} f` along the unit vector of the line is
-`(1 - 1/q)`-Hölder on `S` with constant `‖f‖_{L^q(S)}`. -/
+/-- For $`f \in L^q(S)`, $`q \ge 1`, where {lean}`S` is the interval domain $`(s_0, s_1)`, {lean}`f`
+is integrable along $`(s_0, s_1)` and its primitive $`\Phi(x) = \int_{s_0}^x f` along the unit
+vector of the line is $`(1 - 1/q)`-Hölder on {lean}`S` with constant $`\|f\|_{L^q(S)}`. -/
 private theorem intervalIntegrable_and_holderOnWith_primitive {s₀ s₁ : ℝ} (hs : s₀ < s₁)
     {S : Set (EuclideanSpace ℝ (Fin 1))} (hS : (intervalDomain s₀ s₁ : Set _) = S)
     {f : EuclideanSpace ℝ (Fin 1) → ℝ} {q : ℝ≥0∞} (hq : 1 ≤ q)
@@ -348,11 +362,11 @@ private theorem intervalIntegrable_and_holderOnWith_primitive {s₀ s₁ : ℝ} 
     measurePreserving_lineEquiv_restrict]
   exact holderOnWith_lineEquiv_primitive hs hq hg
 
-/-- The weak equation `-(a u')' = f - G'` on `Ω`, tested against test functions, holds for the
-restriction of `u` to an interval domain `(s₀, s₁) ⊆ Ω`, tested against test functions there, in
-the form `-(a u')' = -(G - Φ)'` with `Φ(x) = ∫_{s₀}^{x} f`, provided `f` is integrable along
-`(s₀, s₁)`, the coefficient is essentially bounded and `G` and `Φ` are square integrable up to
-constants on `(s₀, s₁)`. -/
+/-- The weak equation $`-(a u')' = f - G'` on $`\Omega`, tested against test functions, holds for
+the restriction of {lean}`u` to an interval domain $`(s_0, s_1) \subseteq \Omega`, tested against
+test functions there, in the form $`-(a u')' = -(G - \Phi)'` with $`\Phi(x) = \int_{s_0}^x f`,
+provided {lean}`f` is integrable along $`(s_0, s_1)`, the coefficient is essentially bounded and
+{lean}`G` and $`\Phi` are square integrable up to constants on $`(s_0, s_1)`. -/
 private theorem energyFormH1_restrictL_eq_setIntegral_inner_sub_primitive
     {Omega : Opens (EuclideanSpace ℝ (Fin 1))} {s₀ s₁ : ℝ} (hs : s₀ ≤ s₁)
     (hB : intervalDomain s₀ s₁ ≤ Omega)
@@ -425,8 +439,9 @@ private theorem energyFormH1_restrictL_eq_setIntegral_inner_sub_primitive
   rw [inner_toLp_gradient_ofTestFunctionₗ hGΦ φ]
   simp [Φ]
 
-/-- The scaling of the lowered Hölder constants: with `γ = 1 - 1/q`,
-`r^{1+β} (K (4r)^{α-β} + N (4r)^{γ-β}) = 4^{α-β} r^{1+α} K + 4^{γ-β} r^{1+γ} N`. -/
+/-- The scaling of the lowered Hölder constants: with $`\gamma = 1 - 1/q`,
+$`r^{1+\beta} (K (4r)^{\alpha-\beta} + N (4r)^{\gamma-\beta}) = 4^{\alpha-\beta} r^{1+\alpha} K + 4^{\gamma-\beta} r^{1+\gamma} N`.
+-/
 private theorem rpow_mul_mul_rpow_add_mul_rpow {r : ℝ} (hr : 0 < r) (α β γ K N : ℝ) :
     r ^ (1 + β) * (K * (4 * r) ^ (α - β) + N * (4 * r) ^ (γ - β)) =
       4 ^ (α - β) * (r ^ (1 + α) * K) + 4 ^ (γ - β) * (r ^ (1 + γ) * N) := by
@@ -439,8 +454,8 @@ private theorem rpow_mul_mul_rpow_add_mul_rpow {r : ℝ} (hr : 0 < r) (α β γ 
     ring_nf
   linear_combination (4 ^ (α - β) * K) * h₁ + (4 ^ (γ - β) * N) * h₂
 
-/-- The scaling of the lowered Hölder constant of the coefficient: if `K r^α ≤ M`, then
-`K (4r)^{α-β} r^β = 4^{α-β} K r^α ≤ 4^{α-β} M`. -/
+/-- The scaling of the lowered Hölder constant of the coefficient: if $`K r^{\alpha} \le M`, then
+$`K (4r)^{\alpha-\beta} r^{\beta} = 4^{\alpha-\beta} K r^{\alpha} \le 4^{\alpha-\beta} M`. -/
 private theorem mul_mul_rpow_sub_mul_rpow_le {r K M α β : ℝ} (hr : 0 < r)
     (hM : K * r ^ α ≤ M) : K * (4 * r) ^ (α - β) * r ^ β ≤ 4 ^ (α - β) * M := by
   have h₁ : r ^ (α - β) * r ^ β = r ^ α := by rw [← Real.rpow_add hr, sub_add_cancel]
@@ -449,11 +464,11 @@ private theorem mul_mul_rpow_sub_mul_rpow_le {r K M α β : ℝ} (hr : 0 < r)
         ring
     _ ≤ 4 ^ (α - β) * M := mul_le_mul_of_nonneg_left hM (by positivity)
 
-/-- **The reduction to a bounded datum.** Under the hypotheses of the scaled estimate on the
-line, with `(s₀, s₁) = B(x₀, 2r)`, the restriction of `u` to `(s₀, s₁)` solves an equation
-`-(a u')' = -G₁'` with no zeroth-order datum, where `a` and `G₁` are `β`-Hölder on `B(x₀, 2r)`
-with constants `K₁`, `K₂` satisfying `r^β K₁ ≤ 4^{α-β} M` and
-`r^{1+β} K₂ = 4^{α-β} r^{1+α} K_G + 4^{1-1/q-β} r^{2-1/q} ‖f‖_q`. -/
+/-- *The reduction to a bounded datum.* Under the hypotheses of the scaled estimate on the line,
+with $`(s_0, s_1) = B(x_0, 2r)`, the restriction of {lean}`u` to $`(s_0, s_1)` solves an equation
+$`-(a u')' = -G_1'` with no zeroth-order datum, where {lean}`a` and $`G_1` are {lean}`β`-Hölder on
+$`B(x_0, 2r)` with constants $`K_1`, $`K_2` satisfying $`r^{\beta} K_1 \le 4^{\alpha-\beta} M` and
+$`r^{1+\beta} K_2 = 4^{\alpha-\beta} r^{1+\alpha} K_G + 4^{1-1/q-\beta} r^{2-1/q} \|f\|_q`. -/
 private theorem exists_forall_energyFormH1_restrictL_eq_and_holderOnWith
     {α β : ℝ≥0} (hβ : 0 < β) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 1 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - 1 / q.toReal) {lam Lam M : ℝ}
@@ -524,27 +539,30 @@ private theorem exists_forall_energyFormH1_restrictL_eq_and_holderOnWith
       (memLp_energyIntegrand_of_holderOnWith (mu := volume) hID.le (h.mono_set hID.le) hα haK)
       hu hgi hGc hΦc φ
 
-/-- The data term of the reduced estimate is at most `1 + 4^{α-β} + 4^{γ-β}` times the original
-one: `U + (A Y + B X) ≤ (1 + A + B) (U + X + Y)` for nonnegative `U, X, Y, A, B`. -/
+/-- The data term of the reduced estimate is at most $`1 + 4^{\alpha-\beta} + 4^{\gamma-\beta}`
+times the original one: $`U + (A Y + B X) \le (1 + A + B) (U + X + Y)` for nonnegative
+$`U, X, Y, A, B`. -/
 private theorem add_mul_add_mul_le {U X Y A B : ℝ} (hU : 0 ≤ U) (hX : 0 ≤ X) (hY : 0 ≤ Y)
     (hA : 0 ≤ A) (hB : 0 ≤ B) : U + (A * Y + B * X) ≤ (1 + A + B) * (U + X + Y) := by
   nlinarith [mul_nonneg hA hU, mul_nonneg hA hX, mul_nonneg hB hU, mul_nonneg hB hY]
 
-/-- **The interior Schauder estimate for divergence-form equations on the line, in scaled
-form, for every `q ≥ 1`.** Let `0 < β < 1`, `β ≤ α`, `1 ≤ q ≤ ∞` and `β ≤ 1 - 1/q`. There is a
-constant `C`, depending only on `α`, `β`, `q`, `λ`, `Λ` and `M`, with the following property. Let
-`u ∈ H¹(Ω)` solve `-(a u')' = f - G'` weakly in an open set `Ω` of the line, tested against test
-functions, let `r > 0` with `B(x₀, 2r) ⊆ Ω`, let `a` be uniformly elliptic with constants `λ`,
-`Λ` on `B(x₀, 2r)`, let `a` and `G` be `α`-Hölder there with constants `K_a` and `K_G`, where
-`r^α K_a ≤ M`, and let `f ∈ L^q(B(x₀, 2r))`. Write
+/-- *The interior Schauder estimate for divergence-form equations on the line, in scaled form, for
+every $`q \ge 1`.* Let $`0 < \beta < 1`, $`\beta \le \alpha`, $`1 \le q \le \infty` and
+$`\beta \le 1 - 1/q`. There is a constant $`C`, depending only on {lean}`α`, {lean}`β`, {lean}`q`,
+$`\lambda`, $`\Lambda` and {lean}`M`, with the following property. Let $`u \in H^1(\Omega)` solve
+$`-(a u')' = f - G'` weakly in an open set $`\Omega` of the line, tested against test functions, let
+$`r > 0` with $`B(x_0, 2r) \subseteq \Omega`, let $`a` be uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on $`B(x_0, 2r)`, let $`a` and $`G` be {lean}`α`-Hölder there with constants
+$`K_a` and $`K_G`, where $`r^{\alpha} K_a \le M`, and let $`f \in L^q(B(x_0, 2r))`. Write
 
-`Q = r^{-1/2} ‖u‖_{L²(B(x₀, 2r))} + r^{2-1/q} ‖f‖_{L^q(B(x₀, 2r))} + r^{1+α} K_G`.
+$`Q = r^{-1/2} \|u\|_{L^2(B(x_0, 2r))} + r^{2-1/q} \|f\|_{L^q(B(x_0, 2r))} + r^{1+\alpha} K_G`.
 
-Then the precise representative of `u'` is `β`-Hölder on `B(x₀, r)` with constant
-`C r^{-(1+β)} Q`, and `r ‖u'(x)‖ ≤ C Q` for every `x ∈ B(x₀, r)`. This is
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` in dimension
-one without the restriction `q ≥ 2`; the largest admissible exponent is `β = min α (1 - 1/q)`
-when this is less than `1`, which is positive for every `q > 1`. -/
+Then the precise representative of $`u'` is {lean}`β`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-(1+\beta)} Q`, and $`r \|u'(x)\| \le C Q` for every $`x \in B(x_0, r)`. This is
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le` in
+dimension one without the restriction $`q \ge 2`; the largest admissible exponent is
+$`\beta = \min \alpha (1 - 1/q)` when this is less than $`1`, which is positive for every $`q > 1`.
+-/
 theorem exists_holderOnWith_preciseRepresentative_gradient_ball_and_mul_norm_le_of_one_le
     {α β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) (hβα : β ≤ α) {q : ℝ≥0∞} (hq : 1 ≤ q)
     (hβq : (β : ℝ) ≤ 1 - 1 / q.toReal) {lam Lam M : ℝ} :

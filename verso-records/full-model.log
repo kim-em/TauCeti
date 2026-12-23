@@ -3559,3 +3559,5 @@
 2026-12-23 19:24:57 chunk 21: 500 files from TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Isometry.lean to TauCeti/Analysis/PDE/MaximumPrinciple/ContactSet.lean
 2026-12-23 20:02:19 chunk 21 done in 2241s: 500 files, chunk cost $38.45, escalated 63, errors 0; total 23607 files, $1534.64
 2026-12-23 20:02:19 chunk 22: 299 files from TauCeti/Analysis/PDE/MaximumPrinciple/DivergenceFormHopf.lean to TauCeti/Analysis/PDE/Regularity/Hessian/Interval.lean
+2026-12-23 20:32:36 chunk 22 done in 1816s: 299 files, chunk cost $32.59, escalated 48, errors 0; total 23906 files, $1567.23
+2026-12-23 20:32:36 chunk 23: 137 files from TauCeti/Analysis/PDE/Regularity/Hessian/HalfSpace/VanishingMeanOscillation.lean to TauCeti/Analysis/PDE/Schrodinger/Dispersive.lean

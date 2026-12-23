@@ -6,38 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Sobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate in `W^{2,p}(ℝⁿ)` for coefficients of small oscillation
+# The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^n)` for coefficients of small oscillation
 
-Let `1 < p < ∞`. For `u ∈ W^{2,p}(ℝⁿ)` write `D²u` for its weak Hessian
-`TauCeti.Wkp.iteratedGradient 1 u`, an `Lᵖ` field of endomorphisms of `ℝⁿ`, so that
-`⟪D²u(x) eᵢ, eⱼ⟫` is the weak second derivative `∂ᵢ∂ⱼu`. This file proves the strong-solution
-estimate for the non-divergence-form operator `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` with coefficients of small
+Let $`1 < p < \infty`. For $`u \in W^{2,p}(\mathbb{R}^n)` write $`D^2u` for its weak Hessian
+{name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`, an $`L^p` field of endomorphisms of
+$`\mathbb{R}^n`, so that $`\langle D^2u(x)\, e_i, e_j \rangle` is the weak second derivative
+$`\partial_i \partial_j u`. This file proves the strong-solution estimate for the
+non-divergence-form operator $`\sum_{i,j} a_{ij} \partial_i \partial_j u` with coefficients of small
 oscillation
-(`TauCeti.PDE.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq_of_abs_sub_le`).
-There are `C` and `δ > 0`, depending only on `n` and `p`, with the following property. Let `A` be a
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, let `s` be closed, and let `a` be a matrix-valued
-coefficient with `|aᵢⱼ(x) - Aᵢⱼ| ≤ ε ≤ δ λ` for almost every `x ∈ s`. Then every
-`u ∈ W^{2,p}(ℝⁿ)` vanishing outside `s` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere satisfies
-`‖D²u‖_{Lᵖ} ≤ (C / λ) ‖f‖_{Lᵖ}`. No regularity of `a` is assumed.
+({forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq_of_abs_sub_le`).
+There are $`C` and $`\delta > 0`, depending only on $`n` and $`p`, with the following property. Let
+$`A` be a matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`0 < \lambda`, let $`s` be closed,
+and let $`a` be a matrix-valued coefficient with
+$`|a_{ij}(x) - A_{ij}| \le \varepsilon \le \delta \lambda` for almost every $`x \in s`. Then every
+$`u \in W^{2,p}(\mathbb{R}^n)` vanishing outside $`s` with
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost everywhere satisfies
+$`\|D^2u\|_{L^p} \le (C / \lambda) \|f\|_{L^p}`. No regularity of $`a` is assumed.
 
 ## The argument
 
-Freeze the coefficients at `A`:
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f + ∑ᵢⱼ (Aᵢⱼ - aᵢⱼ) ∂ᵢ∂ⱼu`. Outside `s` the weak Hessian vanishes
-(`TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero`), and on `s` the error term is at
-most `n² ε ‖D²u‖` pointwise (`Matrix.abs_contraction_le`). The constant-coefficient
-estimate (`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq`) gives
-`‖D²u‖ ≤ (C₀ / λ) (‖f‖ + n² ε ‖D²u‖)`, and the choice of `δ` makes the coefficient of `‖D²u‖`
-on the right at most `1 / 2`, so it is absorbed on the left
-(`TauCeti.PDE.le_two_mul_div_mul_of_le_div_mul_of_le_add`). This is the step of the `W^{2,p}`
-theory for continuous coefficients that is applied, after a partition of unity, on each ball small
-enough that the oscillation of the coefficients is below `δ λ`.
+Freeze the coefficients at $`A`:
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = f + \sum_{i,j} (A_{ij} - a_{ij}) \partial_i \partial_j u`.
+Outside $`s` the weak Hessian vanishes
+({name}`TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero`), and on $`s` the error term is
+at most $`n^2 \varepsilon \|D^2u\|` pointwise ({name}`Matrix.abs_contraction_le`). The
+constant-coefficient estimate
+({name}`TauCeti.exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq`) gives
+$`\|D^2u\| \le (C_0 / \lambda) (\|f\| + n^2 \varepsilon \|D^2u\|)`, and the choice of $`\delta`
+makes the coefficient of $`\|D^2u\|` on the right at most $`1 / 2`, so it is absorbed on the left
+({forward}`TauCeti.PDE.le_two_mul_div_mul_of_le_div_mul_of_le_add`). This is the step of the
+$`W^{2,p}` theory for continuous coefficients that is applied, after a partition of unity, on each
+ball small enough that the oscillation of the coefficients is below $`\delta \lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.11 and its proof (freezing the coefficients and absorbing the error).
 -/
 
@@ -55,8 +63,9 @@ open scoped ENNReal NNReal InnerProductSpace
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- The absorption step of the perturbation argument for coefficients of small oscillation: if
-`d ≤ (C / μ) g` and `g ≤ f + N ε d`, where `0 ≤ d` and `ε ≤ μ / (2 (C + 1) N)`, then
-`d ≤ (2 C / μ) f`. The choice of `ε` makes the error coefficient `C N ε / μ` at most `1 / 2`. -/
+$`d \le (C / \mu) g` and $`g \le f + N \varepsilon d`, where $`0 \le d` and
+$`\varepsilon \le \mu / (2 (C + 1) N)`, then $`d \le (2 C / \mu) f`. The choice of {lean}`ε` makes
+the error coefficient $`C N \varepsilon / \mu` at most $`1 / 2`. -/
 theorem le_two_mul_div_mul_of_le_div_mul_of_le_add {C N ε μ d g f : ℝ} (hμ : 0 < μ)
     (hC : 0 ≤ C) (hN : 0 < N) (hε : ε ≤ 1 / (2 * (C + 1) * N) * μ) (hd : 0 ≤ d)
     (hdg : d ≤ C / μ * g) (hg : g ≤ f + N * ε * d) : d ≤ 2 * C / μ * f := by
@@ -74,17 +83,19 @@ theorem le_two_mul_div_mul_of_le_div_mul_of_le_add {C N ε μ d g f : ℝ} (hμ 
   have h2 : 2 * C / μ * f = 2 * (C / μ * f) := by ring
   linarith
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝⁿ)` for coefficients of small oscillation.**
-Let `1 < p < ∞`. There are constants `C` and `δ > 0`, depending only on `n` and `p`,
-with the following property. Let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ` and `0 < λ`, let `s` be a
-closed set, and let `a` be a matrix-valued coefficient with `|aᵢⱼ(x) - Aᵢⱼ| ≤ ε` for almost every
-`x ∈ s`, where `ε ≤ δ λ`. Then every `u ∈ W^{2,p}(ℝⁿ)` vanishing almost everywhere outside `s`
-and solving `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere, with `f ∈ Lᵖ(ℝⁿ)`, satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^n)` for coefficients of small
+oscillation.* Let $`1 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n` and {lean}`p`, with the following property. Let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`0 < \lambda`, let $`s` be a closed set, and let $`a` be a
+matrix-valued coefficient with $`|a_{ij}(x) - A_{ij}| \le \varepsilon` for almost every $`x \in s`,
+where $`\varepsilon \le \delta \lambda`. Then every $`u \in W^{2,p}(\mathbb{R}^n)` vanishing almost
+everywhere outside $`s` and solving $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` almost
+everywhere, with $`f \in L^p(\mathbb{R}^n)`, satisfies
 
-`‖D²u‖_{Lᵖ} ≤ (C / λ) ‖f‖_{Lᵖ}`,
+$`\|D^2u\|_{L^p} \le (C / \lambda) \|f\|_{L^p}`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. No measurability or continuity
-of `a` is assumed. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`. No
+measurability or continuity of $`a` is assumed. -/
 theorem exists_norm_iteratedGradient_le_mul_norm_of_sum_mul_inner_eq_of_abs_sub_le
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {A : Matrix (Fin n) (Fin n) ℝ} {lam : ℝ}, 0 < lam →

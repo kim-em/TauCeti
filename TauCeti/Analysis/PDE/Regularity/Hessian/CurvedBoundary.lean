@@ -15,94 +15,105 @@ import TauCeti.Analysis.Sobolev.Wkp.Gluing
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate up to a `C^{1,1}` boundary for continuous coefficients
+# The Calderón–Zygmund estimate up to a $`C^{1,1}` boundary for continuous coefficients
 
-Let `E` be a finite-dimensional real inner product space, `1 < p < ∞`, and let `Ω ⊆ ℝ × E` be open.
-This file proves the `W^{2,p}` estimate up to the boundary for strong solutions of the
-non-divergence-form equation
+Let $`E` be a finite-dimensional real inner product space, $`1 < p < \infty`, and let
+$`\Omega \subseteq \mathbb{R} \times E` be open. This file proves the $`W^{2,p}` estimate up to the
+boundary for strong solutions of the non-divergence-form equation
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` in `Ω`, `u = 0` on `∂Ω`,
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
 whose principal coefficients are continuous up to the boundary and elliptic there, and whose
 lower-order coefficients are bounded:
 
-* `TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`:
-  the estimate `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)` for a compact `K` inside an open set
-  `U` on which a change of variables of class `C^{1,1}`, of order one with Lipschitz derivative,
-  straightens `Ω` to a half-space, for solutions vanishing on `∂Ω ∩ U`; it is the curved
-  counterpart of the estimate near a flat boundary portion
-  (`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`), and such
-  charts flatten the boundary of a domain of class `C^{1,1}`;
-* `TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`: the step
-  shared with other classes of coefficients, which transports an estimate for the equation
-  satisfied by `u ∘ Φ` on the flat side back to `Ω`, together with the measurability and bounds of
-  the lower-order coefficients of that equation
-  (`TauCeti.aestronglyMeasurable_comp_and_ae_norm_apply_sub_sum_le`);
-* `TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_isChangeOfVariables`: the
-  same estimate for a change of variables of order two, whose derivative is Lipschitz on compact
+* {forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`:
+  the estimate $`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\| + \|\nabla u\| + \|u\|)` for a compact
+  $`K` inside an open set $`U` on which a change of variables of class $`C^{1,1}`, of order one with
+  Lipschitz derivative, straightens $`\Omega` to a half-space, for solutions vanishing on
+  $`\partial\Omega \cap U`; it is the curved counterpart of the estimate near a flat boundary
+  portion
+  ({name}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_normalHalfSpace`), and
+  such charts flatten the boundary of a domain of class $`C^{1,1}`;
+* {forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`: the
+  step shared with other classes of coefficients, which transports an estimate for the equation
+  satisfied by $`u \circ \Phi` on the flat side back to $`\Omega`, together with the measurability
+  and bounds of the lower-order coefficients of that equation
+  ({forward}`TauCeti.aestronglyMeasurable_comp_and_ae_norm_apply_sub_sum_le`);
+* {forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_isChangeOfVariables`:
+  the same estimate for a change of variables of order two, whose derivative is Lipschitz on compact
   subsets of its domain;
 * near a boundary portion which, in rigid coordinates, is the graph of a differentiable function
-  with locally Lipschitz derivative, the estimate `‖D²u‖_{Lᵖ(Ω ∩ V)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)` holds
-  on a neighbourhood `V` of each of its points
-  (`exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`,
-  in the `TauCeti` namespace);
-* on a bounded open set with `C^{1,1}` boundary, `‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)` for every
-  `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solving the equation
-  (`exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`, in
-  the `TauCeti` namespace).
+  with locally Lipschitz derivative, the estimate
+  $`\|D^2u\|_{L^p(\Omega \cap V)} \le C (\|f\| + \|\nabla u\| + \|u\|)` holds on a neighbourhood
+  $`V` of each of its points
+  ({forward (full := TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph)}`exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`,
+  in the TauCeti namespace);
+* on a bounded open set with $`C^{1,1}` boundary,
+  $`\|D^2u\|_{L^p(\Omega)} \le C (\|f\| + \|\nabla u\| + \|u\|)` for every
+  $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solving the equation
+  ({forward (full := TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph)}`exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`,
+  in the TauCeti namespace).
 
-Norms without a subscript are those of `Lᵖ(Ω)`. As in the flat case, the principal coefficients
-`A` need only be measurable on `Ω`, continuous within `Ω` at the points where the estimate is taken
-and elliptic there, and need not be symmetric. The constants depend on the domain, the
-coefficients and `p`, not on `u` or `f`. The global estimate is Gilbarg–Trudinger's
-Theorem 9.13 with the gradient term still on the right; an interpolation inequality for `‖∇u‖`
-removes it, and it is the a priori estimate behind the solvability of the Dirichlet problem in
-`W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` (Gilbarg–Trudinger, Theorem 9.15). The boundary of `Ω` is described
-as in Evans, Appendix C.1, by height functions, here differentiable with locally Lipschitz
-derivative, which is the class `C^{1,1}` of Gilbarg–Trudinger's Theorem 9.13; a `C²` height
-function is one. The flattening chart and its inverse are then of class `C^{1,1}` too.
+Norms without a subscript are those of $`L^p(\Omega)`. As in the flat case, the principal
+coefficients $`A` need only be measurable on $`\Omega`, continuous within $`\Omega` at the points
+where the estimate is taken and elliptic there, and need not be symmetric. The constants depend on
+the domain, the coefficients and $`p`, not on $`u` or $`f`. The global estimate is
+Gilbarg–Trudinger's Theorem 9.13 with the gradient term still on the right; an interpolation
+inequality for $`\|\nabla u\|` removes it, and it is the a priori estimate behind the solvability of
+the Dirichlet problem in $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` (Gilbarg–Trudinger, Theorem
+9.15). The boundary of $`\Omega` is described as in Evans, Appendix C.1, by height functions, here
+differentiable with locally Lipschitz derivative, which is the class $`C^{1,1}` of
+Gilbarg–Trudinger's Theorem 9.13; a $`C^2` height function is one. The flattening chart and its
+inverse are then of class $`C^{1,1}` too.
 
 ## The argument
 
 This is the proof of Gilbarg–Trudinger, Theorem 9.13, by flattening the boundary.
 
-* **Flattening.** Let `Φ` map the part of `U'` in the half-space `H = {a < x.fst}` onto `Ω ∩ U`,
-  with inverse `Ψ`, both of class `C^{1,1}`. Then `v = u ∘ Φ` solves an equation of the same form
-  on `H ∩ U'`
-  (`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`,
-  with the right inverse `DΨ(Φ x)` of `DΦ(x)`), with principal part `DΨ ∘ A ∘ DΨ†` and a
-  first-order coefficient involving `A`, `DΨ` and the almost everywhere defined, bounded `D²Φ`
-  (`OrthonormalBasis.norm_apply_sub_sum_le`). The principal part is again continuous and elliptic at
-  the points of `Ψ(K)`. The new first-order coefficient is bounded once `A` is: since `A` is
-  continuous within `Ω` at the points of `K`, it is bounded near `K`, and the chart is first
-  restricted there. Zero boundary values are carried along by cutting off
-  (`TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_of_ae_eq`).
-* **The flat estimate.** The flat estimate on `H ∩ U'`, for the compact set `Ψ(K)`, bounds
-  `‖D²v‖_{Lᵖ(H ∩ Ψ(K))}` by the `Lᵖ` norms of `f ∘ Φ`, `∇v` and `v`.
-* **Back to `Ω`.** Since `u = v ∘ Ψ`, the chain rule bounds `‖D²u‖` by `‖D²v ∘ Ψ‖` and
-  `‖∇v ∘ Ψ‖` (`TauCeti.Wkp.norm_iteratedGradient_compOfLipschitzFDerivL_le_ae`), and precomposition
-  with a change of variables is bounded on `Lᵖ` (`TauCeti.Wkp.IsChangeOfVariables.lpNorm_comp_le`),
-  as are `∇v` and `v` by `∇u` and `u`.
-* **Charts of order two.** The derivatives of a change of variables of order two are `C¹`, hence
-  Lipschitz on compact sets. Restricting the chart to `U ∩ W` for an open `W ⊇ K` with compact
-  closure in `U` gives a chart of class `C^{1,1}`.
-* **Graphs.** In rigid coordinates `e` the map `Φ = e⁻¹ ∘ G⁻¹`, with `G` graph flattening by
-  the height function, carries a neighbourhood of `0` in the half-space `{0 < x.fst}` onto `Ω`
-  near the boundary point; `Φ` and its inverse `Ψ = G ∘ e` are changes of variables of order one
-  with Lipschitz derivatives
-  (`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`).
-* **Covering.** Interior points are handled by the same flat estimate on a ball inside `Ω` and
-  inside a half-space. Finitely many of the neighbourhoods cover the compact closure of `Ω`, and
-  the `Lᵖ` norm on `Ω` is at most the sum of those on the pieces
-  (`TauCeti.Wkp.exists_norm_iteratedGradient_le_of_forall_mem_closure`).
+* *Flattening.* Let $`\Phi` map the part of $`U'` in the half-space
+  $`H = \{a < \operatorname{fst}(x)\}` onto $`\Omega \cap U`, with inverse $`\Psi`, both of class
+  $`C^{1,1}`. Then $`v = u \circ \Phi` solves an equation of the same form on $`H \cap U'`
+  ({name}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`,
+  with the right inverse $`D\Psi(\Phi(x))` of $`D\Phi(x)`), with principal part
+  $`D\Psi \circ A \circ D\Psi^\dagger` and a first-order coefficient involving $`A`, $`D\Psi` and
+  the almost everywhere defined, bounded $`D^2\Phi`
+  ({name}`OrthonormalBasis.norm_apply_sub_sum_le`). The principal part is again continuous and
+  elliptic at the points of $`\Psi(K)`. The new first-order coefficient is bounded once $`A` is:
+  since $`A` is continuous within $`\Omega` at the points of $`K`, it is bounded near $`K`, and the
+  chart is first restricted there. Zero boundary values are carried along by cutting off
+  ({name}`TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_of_ae_eq`).
+* *The flat estimate.* The flat estimate on $`H \cap U'`, for the compact set $`\Psi(K)`, bounds
+  $`\|D^2v\|_{L^p(H \cap \Psi(K))}` by the $`L^p` norms of $`f \circ \Phi`, $`\nabla v` and $`v`.
+* *Back to $`\Omega`.* Since $`u = v \circ \Psi`, the chain rule bounds $`\|D^2u\|` by
+  $`\|D^2v \circ \Psi\|` and $`\|\nabla v \circ \Psi\|`
+  ({name}`TauCeti.Wkp.norm_iteratedGradient_compOfLipschitzFDerivL_le_ae`), and precomposition with
+  a change of variables is bounded on $`L^p`
+  ({name}`TauCeti.Wkp.IsChangeOfVariables.lpNorm_comp_le`), as are $`\nabla v` and $`v` by
+  $`\nabla u` and $`u`.
+* *Charts of order two.* The derivatives of a change of variables of order two are $`C^1`, hence
+  Lipschitz on compact sets. Restricting the chart to $`U \cap W` for an open $`W \supseteq K` with
+  compact closure in $`U` gives a chart of class $`C^{1,1}`.
+* *Graphs.* In rigid coordinates $`e` the map $`\Phi = e^{-1} \circ G^{-1}`, with $`G` graph
+  flattening by the height function, carries a neighbourhood of $`0` in the half-space
+  $`\{0 < \operatorname{fst}(x)\}` onto $`\Omega` near the boundary point; $`\Phi` and its inverse
+  $`\Psi = G \circ e` are changes of variables of order one with Lipschitz derivatives
+  ({name}`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`).
+* *Covering.* Interior points are handled by the same flat estimate on a ball inside $`\Omega` and
+  inside a half-space. Finitely many of the neighbourhoods cover the compact closure of $`\Omega`,
+  and the $`L^p` norm on $`\Omega` is at most the sum of those on the pieces
+  ({name}`TauCeti.Wkp.exists_norm_iteratedGradient_le_of_forall_mem_closure`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 (straightening the boundary) and Theorem 9.13 with its proof.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix C.1 (`Cᵏ` boundaries).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix C.1 ($`C^k` boundaries).
 -/
 
 public section
@@ -122,11 +133,12 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {p : ℝ≥0∞}
   [Fact (1 ≤ p)] {Omega U U' Ω' : Opens F} {Φ Ψ : F → F} {L L' c c' : ℝ} {M M' : ℝ≥0}
 
-/-- **The equation along a straightening chart.** If `u` solves
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c₀ u = f` on `Ω`, then `u ∘ Φ` solves the transformed equation of
-`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq` on
-`Ω'`, for a change of variables `Φ` of class `C^{1,1}` from `Ω'` into `Ω ∩ U` and right inverses
-`N(x)` of `DΦ(x)`. -/
+/-- *The equation along a straightening chart.* If {lean}`u` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c_0 u = f` on $`\Omega`, then
+$`u \circ \Phi` solves the transformed equation of
+{name}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq` on
+{lean}`Ω'`, for a change of variables {lean}`Φ` of class $`C^{1,1}` from {lean}`Ω'` into
+$`\Omega \cap U` and right inverses $`N(x)` of $`D\Phi(x)`. -/
 theorem ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq {ι : Type*}
     [Fintype ι] (e : OrthonormalBasis ι ℝ F) (hΦ : IsChangeOfVariables 1 Ω' (Omega ⊓ U) Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) Ω') {N : F → F →L[ℝ] F}
@@ -153,10 +165,12 @@ theorem ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq {�
   rw [lowerOrder_restrictL, h2, h3, h4]
   exact h1
 
-/-- **The Hessian back along a straightening chart.** Let `Ψ` be a change of variables of order one
-from `Ω ∩ U` into `Ω'` with constants `L'` and `c'`, whose derivative is `M'`-Lipschitz, and
-let `u` restrict on `Ω ∩ U` to `v ∘ Ψ`. Then for every compact `K ⊆ U`,
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ L'² c'^(-1/p) ‖D²v‖_{Lᵖ(Ω' ∩ Ψ(K))} + M' c'^(-1/p) ‖∇v‖_{Lᵖ(Ω')}`. -/
+/-- *The Hessian back along a straightening chart.* Let {lean}`Ψ` be a change of variables of order
+one from $`\Omega \cap U` into {lean}`Ω'` with constants {lean}`L'` and {lean}`c'`, whose derivative
+is {lean}`M'`-Lipschitz, and let {lean}`u` restrict on $`\Omega \cap U` to $`v \circ \Psi`. Then for
+every compact $`K \subseteq U`,
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le L'^2 c'^{-1/p} \|D^2v\|_{L^p(\Omega' \cap \Psi(K))} + M' c'^{-1/p} \|\nabla v\|_{L^p(\Omega')}`.
+-/
 private theorem lpNorm_iteratedGradient_inter_le
     (hΨ : IsChangeOfVariables 1 (Omega ⊓ U) Ω' Ψ L' c')
     (hM' : LipschitzOnWith M' (fderiv ℝ Ψ) (Omega ⊓ U : Opens F)) (hp : p ≠ ⊤) {K : Set F}
@@ -211,10 +225,10 @@ private theorem lpNorm_iteratedGradient_inter_le
           hm2.aestronglyMeasurable (Lp.memLp _)
           (ae_of_all _ fun y => by rw [norm_mul, norm_norm, Real.norm_of_nonneg M'.coe_nonneg])
 
-/-- **The lower-order terms along a straightening chart.** For a change of variables `Φ` of class
-`C^{1,1}` from `Ω'` into `Ω ∩ U` with constants `L ≥ 0` and `c`, the gradient and the value of
-`v = u ∘ Φ` are bounded on `Ω'` by `L c^(-1/p)` times the gradient and by `c^(-1/p)` times the value
-of `u` on `Ω`. -/
+/-- *The lower-order terms along a straightening chart.* For a change of variables {lean}`Φ` of
+class $`C^{1,1}` from {lean}`Ω'` into $`\Omega \cap U` with constants $`L \ge 0` and {lean}`c`, the
+gradient and the value of $`v = u \circ \Phi` are bounded on {lean}`Ω'` by $`L c^{-1/p}` times the
+gradient and by $`c^{-1/p}` times the value of {lean}`u` on $`\Omega`. -/
 private theorem norm_lowerOrder_compOfLipschitzFDerivL_restrictL_le
     (hΦ : IsChangeOfVariables 1 Ω' (Omega ⊓ U) Φ L c) (hM : LipschitzOnWith M (fderiv ℝ Φ) Ω')
     (hp : p ≠ ⊤) (hL : 0 ≤ L) (u : Wkp mu Omega p 2) :
@@ -239,7 +253,7 @@ private theorem norm_lowerOrder_compOfLipschitzFDerivL_restrictL_le
       (value_restrictL_ae inf_le_left 2 u))
 
 /-- The arithmetic combining the estimates in
-`TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`. -/
+{forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le`. -/
 private theorem le_mul_add_add_of_le_add {Y X F G V f g w κ κ' L L' M' C₀ : ℝ} (hκ : 0 ≤ κ)
     (hκ' : 0 ≤ κ') (hL : 0 ≤ L) (hM' : 0 ≤ M') (hF0 : 0 ≤ F) (hG0 : 0 ≤ G)
     (hV0 : 0 ≤ V) (hf : 0 ≤ f) (hg : 0 ≤ g) (hw : 0 ≤ w) (hX : X ≤ C₀ * (F + G + V))
@@ -263,19 +277,23 @@ private theorem le_mul_add_add_of_le_add {Y X F G V f g w κ κ' L L' M' C₀ : 
       exact mul_le_mul_of_nonneg_left hsum (add_nonneg (mul_nonneg (mul_nonneg (sq_nonneg L') hκ')
         (le_max_right C₀ 0)) (mul_nonneg hM' hκ'))
 
-/-- **A flat estimate transported along a straightening chart.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one between `U'` and `U`, with Lipschitz derivatives and
-`L ≥ 0`, such that `Φ` maps the part of `U'` in an open set `S` onto `Ω ∩ U`, and let `K ⊆ U` be
-compact. Suppose that, with a constant `C₀`, the estimate
-`‖D²v‖_{Lᵖ(S ∩ U' ∩ Ψ(K))} ≤ C₀ (‖g‖ + ‖∇v‖ + ‖v‖)` holds for every `v ∈ W^{2,p}(S ∩ U')` with
-`ψ v ∈ W^{1,p}_0(S ∩ U')` for every smooth `ψ` compactly supported in `U'` that solves the
-equation of `TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq`, the
-equation satisfied by `u ∘ Φ`, with right-hand side `g ∈ Lᵖ(S ∩ U')` and the right inverses
-`DΨ(Φ x)` of `DΦ(x)`. Then there is a constant `C`, depending only on `C₀`, the chart, `K` and
-`p`, and not on the coefficients `A`, `b` and `c₀`, such that every `u ∈ W^{2,p}(Ω)` with
-`ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` and solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c₀ u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
-`‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖ + ‖∇u‖ + ‖u‖)`. -/
+/-- *A flat estimate transported along a straightening chart.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one between {lean}`U'` and {lean}`U`, with Lipschitz
+derivatives and $`L \ge 0`, such that {lean}`Φ` maps the part of {lean}`U'` in an open set {lean}`S`
+onto $`\Omega \cap U`, and let $`K \subseteq U` be compact. Suppose that, with a constant
+{lean}`C₀`, the estimate
+$`\|D^2v\|_{L^p(S \cap U' \cap \Psi(K))} \le C_0 (\|g\| + \|\nabla v\| + \|v\|)` holds for every
+$`v \in W^{2,p}(S \cap U')` with $`\psi v \in W^{1,p}_0(S \cap U')` for every smooth $`\psi`
+compactly supported in {lean}`U'` that solves the equation of
+{name}`TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq`, the equation
+satisfied by $`u \circ \Phi`, with right-hand side $`g \in L^p(S \cap U')` and the right inverses
+$`D\Psi(\Phi(x))` of $`D\Phi(x)`. Then there is a constant $`C`, depending only on {lean}`C₀`, the
+chart, {lean}`K` and {lean}`p`, and not on the coefficients $`A`, $`b` and $`c_0`, such that every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in {lean}`U` and solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c_0 u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\| + \|\nabla u\| + \|u\|)`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le {ι : Type*}
     [Fintype ι] (e : OrthonormalBasis ι ℝ F) (hp_top : p ≠ ⊤) {S : Opens F} (hL : 0 ≤ L)
     (hΦ : IsChangeOfVariables 1 U' U Φ L c) (hΦM : LipschitzOnWith M (fderiv ℝ Φ) U')
@@ -348,15 +366,17 @@ theorem exists_lpNorm_iteratedGradient_le_of_forall_lpNorm_iteratedGradient_le {
   exact le_mul_add_add_of_le_add hκ hκ' hL M'.coe_nonneg (norm_nonneg _) (norm_nonneg _)
     (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) hest hF hG hV hlhs
 
-/-- **The coefficients along a straightening chart.** Let `Φ` and `Ψ` be mutually inverse changes
-of variables of order one between `U'` and `U`, with `‖DΨ‖ ≤ L'` on `U` and `DΦ` Lipschitz with
-constant `M` on `U'`, such that `Φ` maps the part of `U'` in an open set `S` onto `Ω ∩ U`. Let `A`,
-`b` and `c₀` be measurable on `Ω`, with `‖A‖ ≤ Λ` on `Ω ∩ U` and `‖b‖ ≤ β`, `|c₀| ≤ γ` almost
-everywhere on `Ω`. Then on `S ∩ U'` the composition `A ∘ Φ` is measurable, the first-order
-coefficient of the equation of
-`TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq` for `u ∘ Φ` is
-measurable and bounded by `L' (β + n M L'² Λ)` almost everywhere, with `n` the size of the basis
-`e`, and `c₀ ∘ Φ` is measurable and bounded by `γ` almost everywhere. -/
+/-- *The coefficients along a straightening chart.* Let {lean}`Φ` and {lean}`Ψ` be mutually inverse
+changes of variables of order one between {lean}`U'` and {lean}`U`, with $`\|D\Psi\| \le L'` on
+{lean}`U` and $`D\Phi` Lipschitz with constant {lean}`M` on {lean}`U'`, such that {lean}`Φ` maps the
+part of {lean}`U'` in an open set {lean}`S` onto $`\Omega \cap U`. Let {lean}`A`, {lean}`b` and
+{lean}`c₀` be measurable on $`\Omega`, with $`\|A\| \le \Lambda` on $`\Omega \cap U` and
+$`\|b\| \le \beta`, $`|c_0| \le \gamma` almost everywhere on $`\Omega`. Then on $`S \cap U'` the
+composition $`A \circ \Phi` is measurable, the first-order coefficient of the equation of
+{name}`TauCeti.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_restrictL_eq` for
+$`u \circ \Phi` is measurable and bounded by $`L' (\beta + n M L'^2 \Lambda)` almost everywhere,
+with $`n` the size of the basis {lean}`e`, and $`c_0 \circ \Phi` is measurable and bounded by
+{lean}`γ` almost everywhere. -/
 theorem aestronglyMeasurable_comp_and_ae_norm_apply_sub_sum_le {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ F) {S : Opens F} (hΦ : IsChangeOfVariables 1 U' U Φ L c)
     (hΦM : LipschitzOnWith M (fderiv ℝ Φ) U') (hΨ : IsChangeOfVariables 1 U U' Ψ L' c')
@@ -404,11 +424,11 @@ end Transport
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The flat estimate for the pulled-back equation.** In the setting of
-`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`, with
-`A` bounded by `Λ` on `Ω ∩ U`, the coefficients of the equation for `u ∘ Φ` on `H ∩ U'`, written
-with the right inverses `DΨ(Φ x)` of `DΦ(x)`, satisfy the hypotheses of the flat estimate on the
-compact set `Ψ(K)`. -/
+/-- *The flat estimate for the pulled-back equation.* In the setting of
+{forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`,
+with {lean}`A` bounded by {lean}`Λ` on $`\Omega \cap U`, the coefficients of the equation for
+$`u \circ \Phi` on $`H \cap U'`, written with the right inverses $`D\Psi(\Phi(x))` of $`D\Phi(x)`,
+satisfy the hypotheses of the flat estimate on the compact set $`\Psi(K)`. -/
 private theorem exists_lpNorm_iteratedGradient_le_of_pullback (hp : 1 < p) (hp_top : p ≠ ⊤)
     {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ (WithLp 2 (ℝ × E))) (a : ℝ)
     {Omega U U' : Opens (WithLp 2 (ℝ × E))} {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
@@ -478,10 +498,10 @@ private theorem exists_lpNorm_iteratedGradient_le_of_pullback (hp : 1 < p) (hp_t
     simp only [PDE.nondivPullbackPrincipal_apply] at h
     exact ⟨_, h⟩
 
-/-- **The estimate for bounded principal coefficients.** The statement of
-`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`, under
-the additional hypotheses that `A` is bounded on `Ω ∩ U` and that the constant `L` is
-nonnegative. -/
+/-- *The estimate for bounded principal coefficients.* The statement of
+{forward}`TauCeti.exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv`,
+under the additional hypotheses that {lean}`A` is bounded on $`\Omega \cap U` and that the constant
+{lean}`L` is nonnegative. -/
 private theorem exists_lpNorm_iteratedGradient_le_of_norm_le (hp : 1 < p) (hp_top : p ≠ ⊤)
     (a : ℝ) {Omega U U' : Opens (WithLp 2 (ℝ × E))}
     {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {L L' c c' : ℝ} {M M' : ℝ≥0} (hL : 0 ≤ L)
@@ -523,21 +543,25 @@ private theorem exists_lpNorm_iteratedGradient_le_of_norm_le (hp : 1 < p) (hp_to
     himage hK hKU C₀
   exact ⟨C, hC hC₀⟩
 
-/-- **The Calderón–Zygmund estimate near a boundary portion straightened by a `C^{1,1}` chart.** Let
-`1 < p < ∞`, let `Ω, U, U' ⊆ ℝ × E` be open, and let `Φ` and `Ψ` be mutually inverse changes of
-variables of order one between `U'` and `U`, with Lipschitz derivatives, such that `Φ` maps the part
-of `U'` in the half-space `H = {a < x.fst}` onto `Ω ∩ U`. Let `K ⊆ U` be compact, let `A` be a
-measurable field of endomorphisms of `ℝ × E`, continuous within `Ω` at every point of `K` and
-elliptic at every point of `K` in the closure of `Ω`, and let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then there is a constant `C` such that every
-`u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported in `U` (zero
-boundary values on `∂Ω ∩ U`) and solving
+/-- *The Calderón–Zygmund estimate near a boundary portion straightened by a $`C^{1,1}` chart.* Let
+$`1 < p < \infty`, let $`\Omega, U, U' \subseteq \mathbb{R} \times E` be open, and let {lean}`Φ` and
+{lean}`Ψ` be mutually inverse changes of variables of order one between {lean}`U'` and {lean}`U`,
+with Lipschitz derivatives, such that {lean}`Φ` maps the part of {lean}`U'` in the half-space
+$`H = \{a < \operatorname{fst}(x)\}` onto $`\Omega \cap U`. Let $`K \subseteq U` be compact, let
+{lean}`A` be a measurable field of endomorphisms of $`\mathbb{R} \times E`, continuous within
+$`\Omega` at every point of {lean}`K` and elliptic at every point of {lean}`K` in the closure of
+$`\Omega`, and let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere on $`\Omega`. Then there is a constant $`C` such that every
+$`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for every smooth $`\psi` compactly
+supported in {lean}`U` (zero boundary values on $`\partial\Omega \cap U`) and solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The set `K` may meet
-`∂Ω`, and nothing is assumed about `∂Ω` outside `U`. Such charts flatten the boundary of a domain
-of class `C^{1,1}`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The set {lean}`K` may meet $`\partial\Omega`, and nothing is assumed about $`\partial\Omega` outside
+{lean}`U`. Such charts flatten the boundary of a domain of class $`C^{1,1}`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWith_fderiv
     (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ) {Omega U U' : Opens (WithLp 2 (ℝ × E))}
     {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {L L' c c' : ℝ} {M M' : ℝ≥0}
@@ -599,19 +623,25 @@ theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_lipschitzOnWi
   exact ⟨C, fun u f hu0 heq => hC u f (fun ψ hψ hψc hψs => hu0 ψ hψ hψc fun x hx => (hψs hx).1)
     heq⟩
 
-/-- **The Calderón–Zygmund estimate near a straightened boundary portion.** Let `1 < p < ∞`, let
-`Ω, U, U' ⊆ ℝ × E` be open, and let `Φ` and `Ψ` be mutually inverse changes of variables of order
-two between `U'` and `U` such that `Φ` maps the part of `U'` in the half-space `H = {a < x.fst}`
-onto `Ω ∩ U`. Let `K ⊆ U` be compact, let `A` be a measurable field of endomorphisms of `ℝ × E`,
-continuous within `Ω` at every point of `K` and elliptic at every point of `K` in the closure of
-`Ω`, and let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`. Then
-there is a constant `C` such that every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth
-`ψ` compactly supported in `U` (zero boundary values on `∂Ω ∩ U`) and solving
+/-- *The Calderón–Zygmund estimate near a straightened boundary portion.* Let $`1 < p < \infty`, let
+$`\Omega, U, U' \subseteq \mathbb{R} \times E` be open, and let {lean}`Φ` and {lean}`Ψ` be mutually
+inverse changes of variables of order two between {lean}`U'` and {lean}`U` such that {lean}`Φ` maps
+the part of {lean}`U'` in the half-space $`H = \{a < \operatorname{fst}(x)\}` onto $`\Omega \cap U`.
+Let $`K \subseteq U` be compact, let {lean}`A` be a measurable field of endomorphisms of
+$`\mathbb{R} \times E`, continuous within $`\Omega` at every point of {lean}`K` and elliptic at
+every point of {lean}`K` in the closure of $`\Omega`, and let {lean}`b` and {lean}`c` be measurable
+with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`. Then there is a
+constant $`C` such that every $`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for
+every smooth $`\psi` compactly supported in {lean}`U` (zero boundary values on
+$`\partial\Omega \cap U`) and solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ K)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. The set `K` may meet
-`∂Ω`, and nothing is assumed about `∂Ω` outside `U`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap K)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+The set {lean}`K` may meet $`\partial\Omega`, and nothing is assumed about $`\partial\Omega` outside
+{lean}`U`. -/
 theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_isChangeOfVariables
     (hp : 1 < p) (hp_top : p ≠ ⊤) (a : ℝ) {Omega U U' : Opens (WithLp 2 (ℝ × E))}
     {Φ Ψ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {L L' c c' : ℝ}
@@ -666,20 +696,26 @@ theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_isChangeOfVar
   exact ⟨C, fun u f hu0 heq => hC u f (fun ψ hψ hψc hψs => hu0 ψ hψ hψc fun x hx => (hψs hx).1)
     heq⟩
 
-/-- **The Calderón–Zygmund estimate near a `C^{1,1}` boundary graph.** Let `1 < p < ∞` and let
-`Ω ⊆ ℝ × E` be open. Suppose that inside the normal cylinder of half-height `h₀` and radius `r₀`,
-in rigid coordinates `e` centred at `e⁻¹ 0`, `Ω` is the region `{φ(y) < t}` above the graph of a
-differentiable function `φ : E → ℝ` with locally Lipschitz derivative and `φ 0 = 0`, so that
-`e⁻¹ 0` is a boundary point. Let `W` be an open neighbourhood of `e⁻¹ 0`, let `A` be a measurable
-field of endomorphisms of `ℝ × E`, continuous within `Ω` at every point of `W` and elliptic at every
-point of `W` in the closure of `Ω`, and let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ`
-almost everywhere on `Ω`. Then there are an open neighbourhood `V` of `e⁻¹ 0` and a constant `C`
-such that every `u ∈ W^{2,p}(Ω)` with `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` compactly supported
-in `W` (zero boundary values on `∂Ω ∩ W`) and solving
+/-- *The Calderón–Zygmund estimate near a $`C^{1,1}` boundary graph.* Let $`1 < p < \infty` and let
+$`\Omega \subseteq \mathbb{R} \times E` be open. Suppose that inside the normal cylinder of
+half-height {lean}`h₀` and radius {lean}`r₀`, in rigid coordinates {lean}`e` centred at
+{lean}`e⁻¹ 0`, $`\Omega` is the region $`\{\varphi(y) < t\}` above the graph of a differentiable
+function $`\varphi : E \to \mathbb{R}` with locally Lipschitz derivative and {lean}`φ 0 = 0`, so
+that {lean}`e⁻¹ 0` is a boundary point. Let {lean}`W` be an open neighbourhood of {lean}`e⁻¹ 0`, let
+{lean}`A` be a measurable field of endomorphisms of $`\mathbb{R} \times E`, continuous within
+$`\Omega` at every point of {lean}`W` and elliptic at every point of {lean}`W` in the closure of
+$`\Omega`, and let {lean}`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma`
+almost everywhere on $`\Omega`. Then there are an open neighbourhood $`V` of {lean}`e⁻¹ 0` and a
+constant $`C` such that every $`u \in W^{2,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)` for
+every smooth $`\psi` compactly supported in {lean}`W` (zero boundary values on
+$`\partial\Omega \cap W`) and solving
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega`
 
-satisfies `‖D²u‖_{Lᵖ(Ω ∩ V)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`. -/
+satisfies
+$`\|D^2u\|_{L^p(\Omega \cap V)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
+-/
 theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph
     (hp : 1 < p) (hp_top : p ≠ ⊤) {Omega W : Opens (WithLp 2 (ℝ × E))}
     {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ}
@@ -737,9 +773,9 @@ theorem exists_lpNorm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipsch
     (Measure.restrict_mono (inter_subset_inter_right _ ball_subset_closedBall) le_rfl)).trans
     (hC u f (fun ψ hψ hψc hψs => hu0 ψ hψ hψc fun x hx => (hψs hx).2) heq)
 
-/-- **The estimate near an interior point.** For `x ∈ Ω`, the `W^{2,p}` estimate holds on `Ω ∩ V`
-for a ball `V` about `x`. This is the half-space estimate on a ball inside `Ω` and inside a
-half-space, where no boundary condition is needed. -/
+/-- *The estimate near an interior point.* For $`x \in \Omega`, the $`W^{2,p}` estimate holds on
+$`\Omega \cap V` for a ball $`V` about {lean}`x`. This is the half-space estimate on a ball inside
+$`\Omega` and inside a half-space, where no boundary condition is needed. -/
 private theorem exists_lpNorm_iteratedGradient_le_of_mem (hp : 1 < p) (hp_top : p ≠ ⊤)
     {Omega : Opens (WithLp 2 (ℝ × E))} {x : WithLp 2 (ℝ × E)}
     (hx : x ∈ (Omega : Set (WithLp 2 (ℝ × E))))
@@ -791,12 +827,12 @@ private theorem exists_lpNorm_iteratedGradient_le_of_mem (hp : 1 < p) (hp_top : 
     (Measure.restrict_mono (inter_subset_inter_right _ ball_subset_closedBall) le_rfl)).trans
       (hC u f (fun ψ hψ hψc _ => hu0 ψ hψ hψc) heq)
 
-/-- **The estimate near a point of the closure.** Under the hypotheses of
-`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`,
-with `A` continuous within `Ω` everywhere, every point `x` of the closure of `Ω` has an open
-neighbourhood `V` on whose part in `Ω` the `W^{2,p}` estimate holds for solutions in
-`W^{1,p}_0(Ω)`: by the interior estimate at points of `Ω`, by flattening the boundary at points of
-`∂Ω`. -/
+/-- *The estimate near a point of the closure.* Under the hypotheses of
+{forward}`TauCeti.exists_norm_iteratedGradient_le_of_continuousWithinAt_of_locallyLipschitz_fderiv_graph`,
+with {lean}`A` continuous within $`\Omega` everywhere, every point {lean}`x` of the closure of
+$`\Omega` has an open neighbourhood $`V` on whose part in $`\Omega` the $`W^{2,p}` estimate holds
+for solutions in $`W^{1,p}_0(\Omega)`: by the interior estimate at points of $`\Omega`, by
+flattening the boundary at points of $`\partial\Omega`. -/
 private theorem exists_lpNorm_iteratedGradient_le_of_mem_closure (hp : 1 < p) (hp_top : p ≠ ⊤)
     {Omega : Opens (WithLp 2 (ℝ × E))}
     (hbdry : ∀ x ∈ frontier (Omega : Set (WithLp 2 (ℝ × E))),
@@ -848,18 +884,21 @@ private theorem exists_lpNorm_iteratedGradient_le_of_mem_closure (hp : 1 < p) (h
         (fun y _ hy => hell y hy) hb hbβ hc hcγ
     exact ⟨V, hx₀ ▸ hV, C, fun u f hu heq => hC u f (fun ψ hψ hψc _ => hu0 u hu ψ hψ hψc) heq⟩
 
-/-- **The global Calderón–Zygmund estimate on a bounded `C^{1,1}` domain for continuous
-coefficients.** Let `1 < p < ∞` and let `Ω ⊆ ℝ × E` be a bounded open set with `C^{1,1}` boundary:
-at every boundary point `x`, in rigid coordinates `e` with `e x = 0`, inside a normal cylinder, `Ω`
-is the region above the graph of a differentiable function `φ` with locally Lipschitz derivative and
-`φ 0 = 0`. A `C²` height function is one. Let `A` be a field of endomorphisms of
-`ℝ × E`, measurable on `Ω` and continuous within `Ω` at every point of the closure of `Ω`, with
-`A x` elliptic at every such point: `λₓ ‖ξ‖² ≤ ⟪A x ξ, ξ⟫` for some `λₓ > 0`. Let `b` and `c` be
-measurable with `‖b x‖ ≤ β` and `|c x| ≤ γ` for almost every `x ∈ Ω`. Then there is a constant `C`,
-independent of `u` and `f`, such that every `u ∈ W^{2,p}(Ω)` with `u ∈ W^{1,p}_0(Ω)` solving
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(Ω)` almost everywhere on `Ω` satisfies
+/-- *The global Calderón–Zygmund estimate on a bounded $`C^{1,1}` domain for continuous
+coefficients.* Let $`1 < p < \infty` and let $`\Omega \subseteq \mathbb{R} \times E` be a bounded
+open set with $`C^{1,1}` boundary: at every boundary point $`x`, in rigid coordinates $`e` with
+$`e(x) = 0`, inside a normal cylinder, $`\Omega` is the region above the graph of a differentiable
+function $`\varphi` with locally Lipschitz derivative and $`\varphi 0 = 0`. A $`C^2` height function
+is one. Let {lean}`A` be a field of endomorphisms of $`\mathbb{R} \times E`, measurable on $`\Omega`
+and continuous within $`\Omega` at every point of the closure of $`\Omega`, with $`A(x)` elliptic at
+every such point: $`\lambda_x \|\xi\|^2 \le \langle A(x) \xi, \xi\rangle` for some $`\lambda_x > 0`.
+Let {lean}`b` and {lean}`c` be measurable with $`\|b x\| \le \beta` and $`|c x| \le \gamma` for
+almost every $`x \in \Omega`. Then there is a constant $`C`, independent of $`u` and $`f`, such that
+every $`u \in W^{2,p}(\Omega)` with $`u \in W^{1,p}_0(\Omega)` solving
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c u = f \in L^p(\Omega)` almost
+everywhere on $`\Omega` satisfies
 
-`‖D²u‖_{Lᵖ(Ω)} ≤ C (‖f‖_{Lᵖ(Ω)} + ‖∇u‖_{Lᵖ(Ω)} + ‖u‖_{Lᵖ(Ω)})`.
+$`\|D^2u\|_{L^p(\Omega)} \le C (\|f\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} + \|u\|_{L^p(\Omega)})`.
 
 This is Gilbarg–Trudinger's Theorem 9.13 with the gradient term still on the right; an
 interpolation inequality removes it. -/

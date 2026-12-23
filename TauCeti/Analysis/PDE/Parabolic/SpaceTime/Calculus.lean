@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.SpaceTime.Basic
 public import TauCeti.Analysis.Calculus.UniformLimitsDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial derivative graphs on a parabolic slab
 
-At a fixed time `t`, the spatial Fréchet derivative identity between a bounded continuous value
-field and a bounded continuous gradient field on the closed slab `E × [a, b]` is closed under
+At a fixed time $`t`, the spatial Fréchet derivative identity between a bounded continuous value
+field and a bounded continuous gradient field on the closed slab $`E \times [a, b]` is closed under
 uniform convergence. This is the closed graph from which complete spaces of spatially
 differentiable maps on the slab are built.
 
-The proof restricts both fields to the spatial slice at time `t` and applies
-`TauCeti.isClosed_setOf_hasFDerivAt`.
+The proof restricts both fields to the spatial slice at time $`t` and applies
+{name}`TauCeti.isClosed_setOf_hasFDerivAt`.
 
 ## Main declarations
 
-* `TauCeti.ParabolicSpaceTime.isClosed_setOf_hasFDerivAt_spatialSlice`: the fixed-time spatial
-  derivative graph is closed.
+* {forward}`TauCeti.ParabolicSpaceTime.isClosed_setOf_hasFDerivAt_spatialSlice`: the fixed-time
+  spatial derivative graph is closed.
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace ParabolicSpaceTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
 
-/-- At a fixed time `t`, the spatial derivative identity between a bounded continuous value
+/-- At a fixed time {lean}`t`, the spatial derivative identity between a bounded continuous value
 field and a bounded continuous gradient field on the slab is a closed condition. -/
 theorem isClosed_setOf_hasFDerivAt_spatialSlice {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] (t : Icc a b) :

@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hölder exponent of the Schauder estimate is sharp
 
-The interior Schauder estimate for `-aⁱʲ ∂ᵢ∂ⱼu = f` bounds the `α`-Hölder seminorm of `D²u` by the
-`α`-Hölder seminorm of `f` (see
-`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`):
+The interior Schauder estimate for $`-a^{ij} \partial_i \partial_j u = f` bounds the
+$`\alpha`-Hölder seminorm of $`D^2u` by the $`\alpha`-Hölder seminorm of $`f` (see
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.HolderCoefficient")}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`):
 the Hessian is exactly as regular as the data. This file shows that the exponent on the left cannot
-be raised, already for the Laplacian, `a = 1`. On a nontrivial finite-dimensional real inner
-product space `E` of dimension `n` and for `0 < α ≤ 1`, the radial function
+be raised, already for the Laplacian, $`a = 1`. On a nontrivial finite-dimensional real inner
+product space $`E` of dimension $`n` and for $`0 < \alpha \le 1`, the radial function
 
-`u(x) = -‖x‖ ^ (2 + α) / ((2 + α) (n + α))`
+$`u(x) = -\|x\|^{2 + \alpha} / ((2 + \alpha) (n + \alpha))`
 
-is `C²` and solves `-Δu = ‖x‖ ^ α` at every point, including the origin. Its datum `‖x‖ ^ α` is
-`α`-Hölder with constant one (`TauCeti.holderWith_norm_rpow`), and its Hessian is `α`-Hölder on
-the whole space (`TauCeti.holderWith_iteratedFDeriv_two_norm_rpow_two_add`). But for every
-`β > α` the Hessian is not `β`-Hölder on any neighbourhood of the origin, with any constant
-(`TauCeti.not_holderOnWith_iteratedFDeriv_two_norm_rpow`): it vanishes at the origin and grows like
-`‖x‖ ^ α` along every ray. So `u ∈ C^{2,α}` exactly, and an estimate of `[D²u]_β` by `[f]_α` fails
-for every `β > α`
-(`TauCeti.PDE.exists_contDiff_neg_laplacian_eq_and_holderWith_and_not_holderOnWith`).
-In dimension one this is the example `-u'' = |x| ^ α`.
+is $`C^2` and solves $`-\Delta u = \|x\|^{\alpha}` at every point, including the origin. Its datum
+$`\|x\|^{\alpha}` is $`\alpha`-Hölder with constant one ({name}`TauCeti.holderWith_norm_rpow`), and
+its Hessian is $`\alpha`-Hölder on the whole space
+({name}`TauCeti.holderWith_iteratedFDeriv_two_norm_rpow_two_add`). But for every $`\beta > \alpha`
+the Hessian is not $`\beta`-Hölder on any neighbourhood of the origin, with any constant
+({name}`TauCeti.not_holderOnWith_iteratedFDeriv_two_norm_rpow`): it vanishes at the origin and grows
+like $`\|x\|^{\alpha}` along every ray. So $`u \in C^{2,\alpha}` exactly, and an estimate of
+$`[D^2u]_{\beta}` by $`[f]_{\alpha}` fails for every $`\beta > \alpha`
+({forward}`TauCeti.PDE.exists_contDiff_neg_laplacian_eq_and_holderWith_and_not_holderOnWith`). In
+dimension one this is the example $`-u'' = |x|^{\alpha}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 4 and Theorem 6.2 (the interior Schauder estimate).
 -/
 
@@ -45,11 +49,13 @@ namespace TauCeti.PDE
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The Hölder exponent of the Schauder estimate is sharp.** On a nontrivial finite-dimensional
-real inner product space and for `0 < α ≤ 1`, there is a `C²` solution `u` of Poisson's equation
-`-Δu = ‖x‖ ^ α`, whose datum is `α`-Hölder (`TauCeti.holderWith_norm_rpow`), such that the Hessian
-of `u` is `α`-Hölder on the whole space but, for every `β > α`, not `β`-Hölder with any constant
-on any neighbourhood of the origin. The solution is `-‖x‖ ^ (2 + α) / ((2 + α) (dim E + α))`. -/
+/-- *The Hölder exponent of the Schauder estimate is sharp.* On a nontrivial finite-dimensional real
+inner product space and for $`0 < \alpha \le 1`, there is a $`C^2` solution $`u` of Poisson's
+equation $`-\Delta u = \|x\|^{\alpha}`, whose datum is {lean}`α`-Hölder
+({name}`TauCeti.holderWith_norm_rpow`), such that the Hessian of $`u` is {lean}`α`-Hölder on the
+whole space but, for every $`\beta > \alpha`, not $`\beta`-Hölder with any constant on any
+neighbourhood of the origin. The solution is
+$`-\|x\|^{2 + \alpha} / ((2 + \alpha) (\dim E + \alpha))`. -/
 theorem exists_contDiff_neg_laplacian_eq_and_holderWith_and_not_holderOnWith [Nontrivial E]
     {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α ≤ 1) :
     ∃ u : E → ℝ, ContDiff ℝ 2 u ∧ (∀ x, -Δ u x = ‖x‖ ^ (α : ℝ)) ∧

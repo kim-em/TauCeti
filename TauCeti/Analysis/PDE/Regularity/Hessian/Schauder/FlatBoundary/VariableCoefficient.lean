@@ -9,53 +9,60 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.FlatBoundary
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.VariableCoefficient
 import TauCeti.Analysis.Holder.Lp
 import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates up to a flat boundary for coefficients of small oscillation
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, with closure
-`closure H = {x | c₀ ≤ ⟪x, ν⟫}`, and let `0 < α < 1`. This file proves an a priori `C^{2,α}`
-estimate up to the boundary hyperplane for the non-divergence-form operator
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` whose coefficients are `α`-Hölder in `H` with constant `L` and within `ε` of
-a constant elliptic matrix `A` there
-(`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace`, in
-the `TauCeti.PDE` namespace). Let `u` be `C²` on an open set containing `closure H`, vanishing on
-the hyperplane `∂H`, with `D²u` `α`-Hölder on `closure H` and square integrable on `H`. With
-`κ = C (Λ / λ)^(1 + (n+1)/4 + α/2)`, if
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, with closure $`\operatorname{closure}(H) = \{x \mid c_0 \le \langle x, \nu \rangle\}`,
+and let $`0 < \alpha < 1`. This file proves an a priori $`C^{2,\alpha}` estimate up to the boundary
+hyperplane for the non-divergence-form operator $`L u = \sum_{ij} a_{ij} \partial_i \partial_j u`
+whose coefficients are $`\alpha`-Hölder in $`H` with constant $`L` and within $`\varepsilon` of a
+constant elliptic matrix $`A` there
+({forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace`,
+in the TauCeti.PDE namespace). Let $`u` be $`C^2` on an open set containing
+$`\operatorname{closure}(H)`, vanishing on the hyperplane $`\partial H`, with $`D^2u`
+$`\alpha`-Hölder on $`\operatorname{closure}(H)` and square integrable on $`H`. With
+$`\kappa = C (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`, if
 
-`2 κ (n+1)² (ε + L r^α) ≤ λ`,
+$`2 \kappa (n+1)^2 (\varepsilon + L r^{\alpha}) \le \lambda`,
 
 then
 
-`[D²u]_{α; closure H} ≤ 2 κ ([L u]_{α; H} / λ + Q ‖D²u‖_{L²(H)})`, where
-`Q = (n+1)² L / λ |B_{r/2}|^(-1/2) + r^(-(n+1)/2-α)`.
+$`[D^2u]_{\alpha; \operatorname{closure}(H)} \le 2 \kappa ([L u]_{\alpha; H} / \lambda + Q \|D^2u\|_{L^2(H)})`,
+where $`Q = (n+1)^2 L / \lambda |B_{r/2}|^{-1/2} + r^{-(n+1)/2-\alpha}`.
 
-The Hölder constant of `D²u` on `closure H` enters only qualitatively. This is the boundary
-counterpart of the interior estimate
-`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le`,
-and the estimate that a cutoff near a flat boundary portion reduces the boundary Schauder
-estimate to.
+The Hölder constant of $`D^2u` on $`\operatorname{closure}(H)` enters only qualitatively. This is
+the boundary counterpart of the interior estimate
+{name}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le`,
+and the estimate that a cutoff near a flat boundary portion reduces the boundary Schauder estimate
+to.
 
 ## The argument
 
 The proof is that of the interior estimate, with the constant-coefficient estimate up to the flat
 boundary
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`)
-in place of the interior one. Freezing the coefficients at `A`, the frozen operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu`
-is `α`-Hölder in `H` with constant `[L u]_α + (n+1)² (ε J + B L)`, where `J` is the Hölder constant
-of `D²u` on `closure H` and `B` bounds `D²u` there
-(`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le`). The bound
-`B ≤ J r^α + |B_{r/2}|^(-1/2) ‖D²u‖_{L²(H)}` comes from comparing `D²u` at a point
-`x ∈ closure H` with its values on the ball of radius `r / 2` inside `H` whose centre is
-`x + (r / (2 ‖ν‖)) ν` (`HolderOnWith.norm_le_add_eLpNorm_toReal_of_halfSpace`). The
-constant-coefficient estimate applied to each two-point set `{x, y} ⊆ closure H` at the radius
-`r` bounds `J` by a multiple of these quantities, and the smallness condition absorbs the terms
-in `J` (`TauCeti.PDE.holderOnWith_of_forall_holderOnWith_dist_le`, shared with the interior
+({name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_halfSpace`)
+in place of the interior one. Freezing the coefficients at $`A`, the frozen operator
+$`\sum_{ij} A_{ij} \partial_i \partial_j u` is $`\alpha`-Hölder in $`H` with constant
+$`[L u]_{\alpha} + (n+1)^2 (\varepsilon J + B L)`, where $`J` is the Hölder constant of $`D^2u` on
+$`\operatorname{closure}(H)` and $`B` bounds $`D^2u` there
+({name}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_of_abs_sub_le`). The bound
+$`B \le J r^{\alpha} + |B_{r/2}|^{-1/2} \|D^2u\|_{L^2(H)}` comes from comparing $`D^2u` at a point
+$`x \in \operatorname{closure}(H)` with its values on the ball of radius $`r / 2` inside $`H` whose
+centre is $`x + (r / (2 \|\nu\|)) \nu`
+({name}`HolderOnWith.norm_le_add_eLpNorm_toReal_of_halfSpace`). The constant-coefficient estimate
+applied to each two-point set $`\{x, y\} \subseteq \operatorname{closure}(H)` at the radius $`r`
+bounds $`J` by a multiple of these quantities, and the smallness condition absorbs the terms in $`J`
+({name}`TauCeti.PDE.holderOnWith_of_forall_holderOnWith_dist_le`, shared with the interior
 estimate).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2, the boundary estimate by freezing coefficients (Lemma 6.5).
 -/
 
@@ -72,21 +79,24 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Schauder estimate up to a flat boundary for coefficients of small oscillation.**
-For `0 < α < 1` there is `C > 0`, depending only on the dimension and `α`, with the following
-property. Put `κ = C (Λ / λ)^(1 + (n+1)/4 + α/2)`. Let `A` have ellipticity bounds `λ, Λ`, with
-`λ > 0`, let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, and assume every coefficient entry is `α`-Hölder in
-`H` with constant `L` and within `ε` of the corresponding entry of `A` there. If
+/-- *Schauder estimate up to a flat boundary for coefficients of small oscillation.* For
+$`0 < \alpha < 1` there is $`C > 0`, depending only on the dimension and {lean}`α`, with the
+following property. Put $`\kappa = C (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`. Let $`A` have
+ellipticity bounds $`\lambda, \Lambda`, with $`\lambda > 0`, let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, and assume every coefficient entry is
+{lean}`α`-Hölder in $`H` with constant $`L` and within $`\varepsilon` of the corresponding entry of
+$`A` there. If
 
-`2 κ (n+1)² (ε + L r^α) ≤ λ`,
+$`2 \kappa (n+1)^2 (\varepsilon + L r^{\alpha}) \le \lambda`,
 
-then every `u` that is `C²` on an open set containing the closed half-space `closure H`, vanishes
-on the hyperplane `∂H`, and has `D²u` `α`-Hölder on `closure H` and in `L²(H)`, satisfies
+then every $`u` that is $`C^2` on an open set containing the closed half-space
+$`\operatorname{closure}(H)`, vanishes on the hyperplane $`\partial H`, and has $`D^2u`
+{lean}`α`-Hölder on $`\operatorname{closure}(H)` and in $`L^2(H)`, satisfies
 
-`[D²u]_{α; closure H} ≤ 2 κ ([L u]_{α; H} / λ + Q ‖D²u‖_{L²(H)})`, where
-`Q = (n+1)² L / λ |B_{r/2}|^(-1/2) + r^(-(n+1)/2-α)`.
+$`[D^2u]_{\alpha; \operatorname{closure}(H)} \le 2 \kappa ([L u]_{\alpha; H} / \lambda + Q \|D^2u\|_{L^2(H)})`,
+where $`Q = (n+1)^2 L / \lambda |B_{r/2}|^{-1/2} + r^{-(n+1)/2-\alpha}`.
 
-The Hölder hypothesis on `D²u` is an a priori regularity assumption; its constant does not occur
+The Hölder hypothesis on $`D^2u` is an a priori regularity assumption; its constant does not occur
 in the conclusion. -/
 theorem
     exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_abs_sub_le_of_halfSpace

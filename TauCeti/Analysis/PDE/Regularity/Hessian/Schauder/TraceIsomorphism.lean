@@ -10,36 +10,42 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.QuotientRange
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Solvability
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet problem in `C^{2,α}(Ω)` as an isomorphism onto the data
+# The Dirichlet problem in $`C^{2,\alpha}(\Omega)` as an isomorphism onto the data
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary. Write `X₀`
-for the closed subspace of the elements of `C^{2,α}(Ω)` vanishing on `∂Ω`
-(`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`). Two elements of `C^{2,α}(Ω)` have the
-same boundary values exactly when their difference lies in `X₀`, so the quotient
-`C^{2,α}(Ω) ⧸ X₀` is the space of the boundary values of the elements of `C^{2,α}(Ω)`, and the
-quotient map is the trace.
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary. Write $`X_0` for the closed subspace of the elements of
+$`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega`
+({name}`TauCeti.CkHolderSpaceOn.vanishingOnFrontierSubmodule`). Two elements of
+$`C^{2,\alpha}(\Omega)` have the same boundary values exactly when their difference lies in $`X_0`,
+so the quotient $`C^{2,\alpha}(\Omega) / X_0` is the space of the boundary values of the elements of
+$`C^{2,\alpha}(\Omega)`, and the quotient map is the trace.
 
-For an operator `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` with coefficients in `C^{0,α}(Ω)`, `a`
-uniformly elliptic and `c ≤ 0`, the Dirichlet problem `L u = f` in `Ω`, `u = φ` on `∂Ω` is uniquely
-solvable in `C^{2,α}(Ω)`, with the solution depending continuously on the data. In other words
+For an operator $`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u`
+with coefficients in $`C^{0,\alpha}(\Omega)`, $`a` uniformly elliptic and $`c \le 0`, the Dirichlet
+problem $`L u = f` in $`\Omega`, $`u = \varphi` on $`\partial\Omega` is uniquely solvable in
+$`C^{2,\alpha}(\Omega)`, with the solution depending continuously on the data. In other words
 
-`u ↦ (L u, [u])`, `C^{2,α}(Ω) → C^{0,α}(Ω) × C^{2,α}(Ω) ⧸ X₀`
+$`u \mapsto (L u, [u])`,
+$`C^{2,\alpha}(\Omega) \to C^{0,\alpha}(\Omega) \times C^{2,\alpha}(\Omega) / X_0`
 
 is an isomorphism of Banach spaces. For the Laplacian this is the linearized problem of the
 implicit-function argument for quasilinear equations with small data.
 
 ## Main declarations
 
-* `TauCeti.CkHolderSpaceOn.nonDivergenceDirichletEquiv`: the isomorphism for `L`.
-* `TauCeti.CkHolderSpaceOn.laplacianDirichletEquiv`: the isomorphism for the Laplacian.
-* `TauCeti.CkHolderSpaceOn.laplacianDirichletEquiv_symm_const`: the harmonic function with
-  constant boundary values `c` is the constant `c`.
+* {forward}`TauCeti.CkHolderSpaceOn.nonDivergenceDirichletEquiv`: the isomorphism for $`L`.
+* {forward}`TauCeti.CkHolderSpaceOn.laplacianDirichletEquiv`: the isomorphism for the Laplacian.
+* {forward}`TauCeti.CkHolderSpaceOn.laplacianDirichletEquiv_symm_const`: the harmonic function with
+  constant boundary values $`c` is the constant $`c`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 6.6 and 6.14.
 -/
 
@@ -54,11 +60,13 @@ open scoped NNReal
 
 variable {n : ℕ} {α : ℝ≥0} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **The Dirichlet problem as an isomorphism.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a bounded
-open set with `C^{2,α}` boundary, and let `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + ∑ᵢ bⁱ ∂ᵢu + c u` have coefficients
-in `C^{0,α}(Ω)` with `a` uniformly elliptic and `c ≤ 0`. Then `u ↦ (L u, [u])` is an isomorphism of
-Banach spaces from `C^{2,α}(Ω)` onto the product of `C^{0,α}(Ω)` with the space of boundary values,
-the quotient of `C^{2,α}(Ω)` by the elements vanishing on `∂Ω`. -/
+/-- *The Dirichlet problem as an isomorphism.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary, and let
+$`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + \sum_i b^i \partial_i u + c u` have coefficients
+in $`C^{0,\alpha}(\Omega)` with {lean}`a` uniformly elliptic and $`c \le 0`. Then
+$`u \mapsto (L u, [u])` is an isomorphism of Banach spaces from $`C^{2,\alpha}(\Omega)` onto the
+product of $`C^{0,\alpha}(\Omega)` with the space of boundary values, the quotient of
+$`C^{2,\alpha}(\Omega)` by the elements vanishing on $`\partial\Omega`. -/
 def nonDivergenceDirichletEquiv
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) (hα₀ : 0 < α)
     (hα₁ : α < 1) (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
@@ -93,10 +101,11 @@ theorem nonDivergenceDirichletEquiv_apply
     ContinuousLinearMap.IsInvertible.toContinuousLinearEquiv_apply,
     ContinuousLinearMap.prod_apply]
 
-/-- **The Dirichlet problem for the Laplacian as an isomorphism.** Let `0 < α < 1` and let
-`Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary. Then `u ↦ (Δu, [u])` is an isomorphism
-of Banach spaces from `C^{2,α}(Ω)` onto the product of `C^{0,α}(Ω)` with the space of boundary
-values, the quotient of `C^{2,α}(Ω)` by the elements vanishing on `∂Ω`. -/
+/-- *The Dirichlet problem for the Laplacian as an isomorphism.* Let $`0 < \alpha < 1` and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary. Then
+$`u \mapsto (\Delta u, [u])` is an isomorphism of Banach spaces from $`C^{2,\alpha}(\Omega)` onto
+the product of $`C^{0,\alpha}(\Omega)` with the space of boundary values, the quotient of
+$`C^{2,\alpha}(\Omega)` by the elements vanishing on $`\partial\Omega`. -/
 def laplacianDirichletEquiv (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
@@ -117,7 +126,8 @@ theorem laplacianDirichletEquiv_apply (hα₀ : 0 < α) (hα₁ : α < 1)
     ContinuousLinearMap.IsInvertible.toContinuousLinearEquiv_apply,
     ContinuousLinearMap.prod_apply]
 
-/-- The solution of `Δu = 0` in `Ω` with the constant boundary values `c` is the constant `c`. -/
+/-- The solution of $`\Delta u = 0` in {lean}`Ω` with the constant boundary values {lean}`c` is the
+constant {lean}`c`. -/
 theorem laplacianDirichletEquiv_symm_const (hα₀ : 0 < α) (hα₁ : α < 1)
     (hbdry : (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))).HasC2HolderBoundary α)
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))) (c : ℝ) :

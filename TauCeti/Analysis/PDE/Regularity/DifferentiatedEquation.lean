@@ -16,60 +16,73 @@ import TauCeti.Analysis.PDE.ClassicalSolution
 import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a divergence-form equation with differentiable coefficients
 
-Let `a` be a matrix-valued coefficient field whose entries are `C²` on an open `Ω ⊆ ℝⁿ`, and let
-`u ∈ H¹(Ω)` be a weak solution of
+Let $`a` be a matrix-valued coefficient field whose entries are $`C^2` on an open
+$`\Omega \subseteq \mathbb{R}^n`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`,
 
-meaning `∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ` for every test function `φ`. When the coefficients are
-constant, a weak derivative `∂ₑu ∈ H¹(Ω)` solves the same equation with data `∂ₑf`. For variable
-coefficients the derivative also falls on `a`, and `∂ₑu` solves
+meaning $`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi` for every
+test function $`\varphi`. When the coefficients are constant, a weak derivative
+$`\partial_e u \in H^1(\Omega)` solves the same equation with data $`\partial_e f`. For variable
+coefficients the derivative also falls on $`a`, and $`\partial_e u` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼ(∂ₑu)) = ∂ₑf + ∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j(\partial_e u)) = \partial_e f + \partial_i((\partial_e a^{ij}) \partial_j u)`
+in $`\Omega`.
 
-The commutator `∂ᵢ((∂ₑaⁱʲ) ∂ⱼu)` is a distribution in general. Once `u` has second weak
-derivatives it is the function `∑ᵢⱼ (∂ᵢ∂ₑaⁱʲ ∂ⱼu + ∂ₑaⁱʲ ∂ᵢ∂ⱼu)`, which lies in `L²_loc(Ω)` when
-`u ∈ H²_loc(Ω)`. This computation serves the tangential step of half-space regularity
-(`TauCeti.Analysis.PDE.Regularity.HalfSpace.Basic`). Interior `Hᵏ` regularity is proved in
-`TauCeti.Analysis.PDE.Regularity.Interior.SobolevCoefficients` for coefficients in
-`W^{k+1,∞}`, where the derivative `∂ᵢ` falls on the Sobolev product `(∂ₑaⁱʲ) ∂ⱼu` instead
-(`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`).
+The commutator $`\partial_i((\partial_e a^{ij}) \partial_j u)` is a distribution in general. Once
+$`u` has second weak derivatives it is the function
+$`\sum_{ij} (\partial_i\partial_e a^{ij} \partial_j u + \partial_e a^{ij} \partial_i\partial_j u)`,
+which lies in $`L^2_{\mathrm{loc}}(\Omega)` when $`u \in H^2_{\mathrm{loc}}(\Omega)`. This
+computation serves the tangential step of half-space regularity
+({module -checked}`TauCeti.Analysis.PDE.Regularity.HalfSpace.Basic`). Interior $`H^k` regularity is
+proved in {module -checked}`TauCeti.Analysis.PDE.Regularity.Interior.SobolevCoefficients` for
+coefficients in $`W^{k+1,\infty}`, where the derivative $`\partial_i` falls on the Sobolev product
+$`(\partial_e a^{ij}) \partial_j u` instead
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Interior.SobolevCoefficients")}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_energyFormH1_eq_setIntegral_of_wkp_top`).
 
 All three statements are identities against test functions and need neither ellipticity, nor
-boundedness of the coefficients, nor a boundary condition on `u`. Moving a derivative across the
-energy form needs the coefficients to be `C¹` on `Ω`, and the differentiated equation, whose
-right-hand side contains `∂ᵢ∂ₑaⁱʲ`, needs them to be `C²`; the Leibniz rule for a `C¹` factor
-`TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero` supplies the products.
+boundedness of the coefficients, nor a boundary condition on $`u`. Moving a derivative across the
+energy form needs the coefficients to be $`C^1` on $`\Omega`, and the differentiated equation, whose
+right-hand side contains $`\partial_i\partial_e a^{ij}`, needs them to be $`C^2`; the Leibniz rule
+for a $`C^1` factor {name}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero` supplies the
+products.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_sum_sum`: the energy form of a continuous
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_sum_sum`: the energy form of a continuous
   coefficient field against a test function, entry by entry.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`: a weak derivative
-  `∂ₑ` moves from the solution onto the test function across the energy form of a `C¹`
-  coefficient field, at the cost of the energy form of the coefficient field `∂ₑa`.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn`: for `u`
-  with second weak derivatives, the energy form of a `C¹` coefficient field against a test
-  function is integration against the function `-∂ᵢ(Bⁱʲ ∂ⱼu)`.
-* `TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`: a weak solution of
-  `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with second weak derivatives satisfies the equation almost everywhere.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_contDiff`: conversely, a `C²`
-  function satisfying the equation pointwise is a weak solution.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`: the weak
-  derivative `∂ₑu` of a weak solution with second weak derivatives solves the differentiated
-  equation with the data `∂ₑf + ∑ᵢⱼ (∂ᵢ∂ₑaⁱʲ ∂ⱼu + ∂ₑaⁱʲ ∂ᵢ∂ⱼu)`.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_laplacian_smul`: for a `C²`
-  function `u`, a representative of `∂ₑu` solves `-Δ(∂ₑu) = -div ((Δu) e)` weakly.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn`: a weak
+  derivative $`\partial_e` moves from the solution onto the test function across the energy form of
+  a $`C^1` coefficient field, at the cost of the energy form of the coefficient field
+  $`\partial_e a`.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn`: for
+  $`u` with second weak derivatives, the energy form of a $`C^1` coefficient field against a test
+  function is integration against the function $`-\partial_i(B^{ij} \partial_j u)`.
+* {forward}`TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`: a weak solution of
+  $`-\partial_i(a^{ij} \partial_j u) = f` with second weak derivatives satisfies the equation almost
+  everywhere.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_contDiff`: conversely, a
+  $`C^2` function satisfying the equation pointwise is a weak solution.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`: the weak
+  derivative $`\partial_e u` of a weak solution with second weak derivatives solves the
+  differentiated equation with the data
+  $`\partial_e f + \sum_{ij} (\partial_i\partial_e a^{ij} \partial_j u + \partial_e a^{ij} \partial_i\partial_j u)`.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_laplacian_smul`: for a
+  $`C^2` function $`u`, a representative of $`\partial_e u` solves
+  $`-\Delta(\partial_e u) = -\operatorname{div}((\Delta u) e)` weakly.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 2 (higher interior regularity),
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 2 (higher interior regularity),
   where the differentiated equation is derived in the proof.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.10.
 -/
 
@@ -87,8 +100,9 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- The drift- and mass-free energy form of `w ∈ H¹(Ω)` against a test function `φ`, entry by
-entry: `a(w, φ) = ∑ᵢ ∑ⱼ ∫ (∂ᵢφ) (aⁱʲ ∂ⱼw)`, each integral taken over the whole space. -/
+/-- The drift- and mass-free energy form of $`w \in H^1(\Omega)` against a test function {lean}`φ`,
+entry by entry: $`a(w, \varphi) = \sum_i \sum_j \int (\partial_i\varphi) (a^{ij} \partial_j w)`,
+each integral taken over the whole space. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_sum_sum {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : ∀ i j, ContinuousOn (fun x => a x i j) Omega) (w : W1p mu Omega 2)
     (φ : 𝓓(Omega, ℝ)) :
@@ -124,15 +138,16 @@ theorem energyFormH1_ofTestFunctionₗ_eq_sum_sum {a : EuclideanSpace ℝ ι →
     _ = _ := Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
         setIntegral_lineDeriv_smul_eq_integral_lineDeriv_smul φ (b i)
 
-/-- **A derivative moves across a `C¹`-coefficient energy form.** Let the entries of `a` be `C¹`
-on `Ω` and `a(u, v) = ∫_Ω ⟨∇v, a ∇u⟩`. If `u, d ∈ H¹(Ω)` and `d` is the weak derivative of
-`u` in a direction `e`, then for every test function `φ` on `Ω`
+/-- *A derivative moves across a $`C^1`-coefficient energy form.* Let the entries of {lean}`a` be
+$`C^1` on $`\Omega` and $`a(u, v) = \int_{\Omega} \langle\nabla v, a \nabla u\rangle`. If
+$`u, d \in H^1(\Omega)` and {lean}`d` is the weak derivative of {lean}`u` in a direction {lean}`e`,
+then for every test function {lean}`φ` on $`\Omega`
 
-`a(d, φ) = -a(u, ∂ₑφ) - ∫_Ω ⟨∇φ, (∂ₑa) ∇u⟩`,
+$`a(d, \varphi) = -a(u, \partial_e\varphi) - \int_{\Omega} \langle\nabla\varphi, (\partial_e a) \nabla u\rangle`,
 
-the last term being the energy form of the coefficient field `∂ₑa`.
+the last term being the energy form of the coefficient field $`\partial_e a`.
 
-No ellipticity or boundedness of `a` is needed. -/
+No ellipticity or boundedness of {lean}`a` is needed. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (ha : ∀ i j, ContDiffOn ℝ 1 (fun x => a x i j) Omega)
     {u d : W1p mu Omega 2} {e : EuclideanSpace ℝ ι}
@@ -168,8 +183,9 @@ theorem energyFormH1_ofTestFunctionₗ_eq_neg_sub_of_hasWeakLineDerivOn
     TestFunction.lineDeriv_lineDerivOp_comm φ (b i) e] at h ⊢
   linear_combination h
 
-/-- The function `∂ᵢ(Bⁱʲ ∂ⱼu) = ∑ᵢⱼ (∂ᵢBⁱʲ ∂ⱼu + Bⁱʲ ∂ᵢ∂ⱼu)`, times a test function, is
-integrable. -/
+/-- The function
+$`\partial_i(B^{ij} \partial_j u) = \sum_{ij} (\partial_i B^{ij} \partial_j u + B^{ij} \partial_i\partial_j u)`,
+times a test function, is integrable. -/
 private theorem integrable_smul_sum_sum {B : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hB : ∀ i j, ContDiffOn ℝ 1 (fun x => B x i j) Omega) {u : W1p mu Omega 2}
     {D : ι → W1p mu Omega 2}
@@ -187,14 +203,15 @@ private theorem integrable_smul_sum_sum {B : EuclideanSpace ℝ ι → Matrix ι
   simp only [smul_eq_mul, innerSL_apply_apply, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **The energy form of a `C¹` coefficient field on an `H²` function.** Let the entries of `B`
-be `C¹` on `Ω`, and let `u ∈ H¹(Ω)` have its first weak derivatives `∂ⱼu` in `H¹(Ω)`, given as
-`D j ∈ H¹(Ω)`. Then for every test function `φ` on `Ω`
+/-- *The energy form of a $`C^1` coefficient field on an $`H^2` function.* Let the entries of
+{lean}`B` be $`C^1` on $`\Omega`, and let $`u \in H^1(\Omega)` have its first weak derivatives
+$`\partial_j u` in $`H^1(\Omega)`, given as $`D j \in H^1(\Omega)`. Then for every test function
+{lean}`φ` on $`\Omega`
 
-`∫_Ω ⟨∇φ, B ∇u⟩ = -∫_Ω (∑ᵢⱼ (∂ᵢBⁱʲ ∂ⱼu + Bⁱʲ ∂ᵢ∂ⱼu)) φ`,
+$`\int_{\Omega} \langle\nabla\varphi, B \nabla u\rangle = -\int_{\Omega} \left(\sum_{ij} (\partial_i B^{ij} \partial_j u + B^{ij} \partial_i\partial_j u)\right) \varphi`,
 
-where `∂ᵢ∂ⱼu = ⟪∇(D j), bᵢ⟫` and `(bᵢ)` is the standard basis: the energy form of `B` is
-integration against `-∂ᵢ(Bⁱʲ ∂ⱼu)`. -/
+where $`\partial_i\partial_j u = \langle\nabla(D j), b_i\rangle` and $`(b_i)` is the standard basis:
+the energy form of {lean}`B` is integration against $`-\partial_i(B^{ij} \partial_j u)`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn
     {B : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (hB : ∀ i j, ContDiffOn ℝ 1 (fun x => B x i j) Omega)
     {u : W1p mu Omega 2} {D : ι → W1p mu Omega 2}
@@ -225,14 +242,18 @@ theorem energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_of_hasWeakLineDerivOn
   simp only [smul_eq_mul, innerSL_apply_apply, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **A weak solution with second weak derivatives is a strong solution.** Let the entries of `a`
-be `C¹` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, in the sense
-that `∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ` for every test function `φ`, with `f` locally integrable on `Ω`.
-If the first weak derivatives `∂ⱼu` lie in `H¹(Ω)`, given as `D j`, then
+/-- *A weak solution with second weak derivatives is a strong solution.* Let the entries of
+{lean}`a` be $`C^1` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, in the sense that
+$`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi` for every test
+function $`\varphi`, with {lean}`f` locally integrable on $`\Omega`. If the first weak derivatives
+$`\partial_j u` lie in $`H^1(\Omega)`, given as $`D j`, then
 
-`∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼu + aⁱʲ ∂ᵢ∂ⱼu) = -f` almost everywhere on `Ω`,
+$`\sum_{ij} (\partial_i a^{ij} \partial_j u + a^{ij} \partial_i\partial_j u) = -f` almost everywhere
+on $`\Omega`,
 
-where `∂ᵢ∂ⱼu = ⟪∇(D j), bᵢ⟫` and `(bᵢ)` is the standard basis. -/
+where $`\partial_i\partial_j u = \langle\nabla(D j), b_i\rangle` and $`(b_i)` is the standard basis.
+-/
 theorem ae_sum_sum_eq_neg_of_hasWeakLineDerivOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (ha : ∀ i j, ContDiffOn ℝ 1 (fun x => a x i j) Omega)
     {f : EuclideanSpace ℝ ι → ℝ} (hf : LocallyIntegrableOn f Omega mu) {u : W1p mu Omega 2}
@@ -272,17 +293,20 @@ theorem ae_sum_sum_eq_neg_of_hasWeakLineDerivOn
   simp only [neg_mul, integral_neg]
   linarith
 
-/-- **A classical solution is a weak solution.** Let `Ω` be bounded, let the entries of `a` be
-`C¹` on `Ω`, and let `u ∈ H¹(Ω)` agree almost everywhere on `Ω` with a `C²` function `w` on the
-whole space which satisfies
+/-- *A classical solution is a weak solution.* Let $`\Omega` be bounded, let the entries of
+{lean}`a` be $`C^1` on $`\Omega`, and let $`u \in H^1(\Omega)` agree almost everywhere on $`\Omega`
+with a $`C^2` function {lean}`w` on the whole space which satisfies
 
-`∑ᵢⱼ (∂ᵢaⁱʲ ∂ⱼw + aⁱʲ ∂ᵢ∂ⱼw) = -f` at every point of `Ω`,
+$`\sum_{ij} (\partial_i a^{ij} \partial_j w + a^{ij} \partial_i\partial_j w) = -f` at every point of
+$`\Omega`,
 
-where `∂ᵢ` is the derivative along the `i`-th standard basis vector `bᵢ` and
-`∂ᵢ∂ⱼw = D²w(bᵢ, bⱼ)`. Then `u` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`:
-`∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ` for every test function `φ`. This is the converse of
-`TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`. No ellipticity or boundedness of `a` is
-needed, and no boundary condition is imposed on `u`. -/
+where $`\partial_i` is the derivative along the $`i`-th standard basis vector $`b_i` and
+$`\partial_i\partial_j w = D^2 w(b_i, b_j)`. Then {lean}`u` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`:
+$`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi` for every test
+function {lean}`φ`. This is the converse of
+{name}`TauCeti.PDE.ae_sum_sum_eq_neg_of_hasWeakLineDerivOn`. No ellipticity or boundedness of
+{lean}`a` is needed, and no boundary condition is imposed on {lean}`u`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_contDiff
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (ha : ∀ i j, ContDiffOn ℝ 1 (fun x => a x i j) Omega)
@@ -321,17 +345,23 @@ theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_contDiff
   rw [hwf x hx]
   ring
 
-/-- **The differentiated equation for `C²` coefficients.** Let the entries of `a` be `C²` on
-`Ω`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, in the sense that
-`∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ` for every test function `φ`. Suppose that the first weak derivatives
-`∂ⱼu` lie in `H¹(Ω)`, given as `D j`, that `d ∈ H¹(Ω)` is the weak derivative of `u` in a
-direction `e`, and that `g` is the weak derivative of `f` in the direction `e`. Then `d` solves
+/-- *The differentiated equation for $`C^2` coefficients.* Let the entries of {lean}`a` be $`C^2` on
+$`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, in the sense that
+$`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi` for every test
+function {lean}`φ`. Suppose that the first weak derivatives $`\partial_j u` lie in $`H^1(\Omega)`,
+given as $`D j`, that $`d \in H^1(\Omega)` is the weak derivative of {lean}`u` in a direction
+{lean}`e`, and that {lean}`g` is the weak derivative of {lean}`f` in the direction {lean}`e`. Then
+{lean}`d` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼd) = g + ∑ᵢⱼ (∂ᵢ∂ₑaⁱʲ ∂ⱼu + ∂ₑaⁱʲ ∂ᵢ∂ⱼu)` in `Ω`
+$`-\partial_i(a^{ij} \partial_j d) = g + \sum_{ij} (\partial_i\partial_e a^{ij} \partial_j u + \partial_e a^{ij} \partial_i\partial_j u)`
+in $`\Omega`
 
-against every test function, where `∂ᵢ∂ⱼu = ⟪∇(D j), bᵢ⟫` and `(bᵢ)` is the standard basis.
+against every test function, where $`\partial_i\partial_j u = \langle\nabla(D j), b_i\rangle` and
+$`(b_i)` is the standard basis.
 
-No ellipticity or boundedness of `a` is needed, and no boundary condition is imposed on `u`. -/
+No ellipticity or boundedness of {lean}`a` is needed, and no boundary condition is imposed on
+{lean}`u`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (ha : ∀ i j, ContDiffOn ℝ 2 (fun x => a x i j) Omega)
     {f g : EuclideanSpace ℝ ι → ℝ} {u d : W1p mu Omega 2} {D : ι → W1p mu Omega 2}
@@ -372,10 +402,12 @@ theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn
   simp only [add_mul]
 
 open InnerProductSpace Laplacian in
-/-- **The equation of a directional derivative.** Let `u` be `C²` on an open set `U₀`, let `Ω` be
-bounded with `closure Ω ⊆ U₀`, and let `d ∈ H¹(Ω)` represent `∂ₑu` on `Ω`. Then `d` solves
-`-Δd = -div ((Δu) e)` weakly in `Ω`: `∫_Ω ⟨∇d, ∇φ⟩ = ∫_Ω ⟨(Δu) e, ∇φ⟩` for every test function
-`φ`. -/
+/-- *The equation of a directional derivative.* Let {lean}`u` be $`C^2` on an open set {lean}`U₀`,
+let $`\Omega` be bounded with $`\operatorname{closure}(\Omega) \subseteq U_0`, and let
+$`d \in H^1(\Omega)` represent $`\partial_e u` on $`\Omega`. Then {lean}`d` solves
+$`-\Delta d = -\operatorname{div}((\Delta u) e)` weakly in $`\Omega`:
+$`\int_{\Omega} \langle\nabla d, \nabla\varphi\rangle = \int_{\Omega} \langle(\Delta u) e, \nabla\varphi\rangle`
+for every test function {lean}`φ`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_laplacian_smul [DecidableEq ι]
     {U₀ : Set (EuclideanSpace ℝ ι)} {u : EuclideanSpace ℝ ι → ℝ} {e : EuclideanSpace ℝ ι}
     (hU₀ : IsOpen U₀) (hu : ContDiffOn ℝ 2 u U₀)

@@ -14,26 +14,32 @@ import TauCeti.Analysis.Matrix.Contraction.LpNorm
 import TauCeti.Analysis.Sobolev.Wkp.Density
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import TauCeti.Analysis.Sobolev.Trace.OddReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density for the shifted operator
 
-Let `a` be a bounded measurable coefficient matrix on `ℝ^m` and `μ` real. The shifted operator
-`w ↦ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` maps `W^{2,p}(Ω)` into `Lᵖ(Ω)`, and the `Lᵖ` norm of its value is
-Lipschitz in `w`. So, for `p < ∞`, a bound `μ ‖φ‖ ≤ K ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ‖` proved for `C²`
-functions with compact support extends to all of `W^{2,p}(ℝ^m)`
-(`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff`), in which the test functions are dense.
+Let $`a` be a bounded measurable coefficient matrix on $`\mathbb{R}^m` and $`\mu` real. The shifted
+operator $`w \mapsto \sum_{ij} a_{ij} \partial_i \partial_j w - \mu w` maps $`W^{2,p}(\Omega)` into
+$`L^p(\Omega)`, and the $`L^p` norm of its value is Lipschitz in $`w`. So, for $`p < \infty`, a
+bound $`\mu \|\varphi\| \le K \|\sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi\|`
+proved for $`C^2` functions with compact support extends to all of $`W^{2,p}(\mathbb{R}^m)`
+({forward}`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff`), in which the test functions are
+dense.
 
-On a half-space `H = {x | c₀ < ⟪x, ν⟫}`, a bound proved for the `C²` functions with compact
-support that are odd with respect to the reflection `ρ` in `∂H` extends to every
-`u ∈ W^{2,p}(H)` vanishing on `∂H`
-(`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff_of_inner_lt`): `T w = (w - w ∘ ρ)|_H`
-(`TauCeti.Wkp.restrictSubCompHyperplaneReflectionL`) is continuous from `W^{2,p}(ℝ^m)` to
-`W^{2,p}(H)` and maps test functions to odd smooth functions, and every such `u` is some `T w`
-(`TauCeti.Wkp.exists_restrictSubCompHyperplaneReflectionL_eq`).
+On a half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, a bound proved for the $`C^2`
+functions with compact support that are odd with respect to the reflection $`\rho` in $`\partial H`
+extends to every $`u \in W^{2,p}(H)` vanishing on $`\partial H`
+({forward}`TauCeti.PDE.mul_norm_value_le_of_forall_contDiff_of_inner_lt`):
+$`T w = (w - w \circ \rho)|_H` ({name}`TauCeti.Wkp.restrictSubCompHyperplaneReflectionL`) is
+continuous from $`W^{2,p}(\mathbb{R}^m)` to $`W^{2,p}(H)` and maps test functions to odd smooth
+functions, and every such $`u` is some $`T w`
+({name}`TauCeti.Wkp.exists_restrictSubCompHyperplaneReflectionL_eq`).
 
-These are the density steps of the `W^{2,p}` estimate with a zero-order shift in
-`TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift`.
+These are the density steps of the $`W^{2,p}` estimate with a zero-order shift in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Hessian.ZeroOrderShift`.
 -/
 public section
 
@@ -54,8 +60,9 @@ section Density
 
 variable {m : ℕ}
 
-/-- The shifted operator `w ↦ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` with bounded measurable coefficients maps
-`W^{2,p}(Ω)` into `Lᵖ(Ω)`, with norm at most `m² Λ + |μ|`. -/
+/-- The shifted operator $`w \mapsto \sum_{ij} a_{ij} \partial_i \partial_j w - \mu w` with bounded
+measurable coefficients maps $`W^{2,p}(\Omega)` into $`L^p(\Omega)`, with norm at most
+$`m^2 \Lambda + |\mu|`. -/
 private theorem memLp_contraction_sub_mul_and_lpNorm_le
     {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m))}
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} (ha : AEStronglyMeasurable a volume)
@@ -79,8 +86,9 @@ private theorem memLp_contraction_sub_mul_and_lpNorm_le
         add_le_add (hcn.trans (mul_le_mul_of_nonneg_left h1 (by positivity))) h2
     _ = _ := by ring
 
-/-- The `Lᵖ(Ω)` norm of `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼw - μ w` is continuous, indeed Lipschitz, in
-`w ∈ W^{2,p}(Ω)`, since the shifted operator is linear up to null sets. -/
+/-- The $`L^p(\Omega)` norm of $`\sum_{ij} a_{ij} \partial_i \partial_j w - \mu w` is continuous,
+indeed Lipschitz, in $`w \in W^{2,p}(\Omega)`, since the shifted operator is linear up to null sets.
+-/
 private theorem continuous_lpNorm_contraction_sub_mul
     {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m))}
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} (ha : AEStronglyMeasurable a volume)
@@ -105,9 +113,10 @@ private theorem continuous_lpNorm_contraction_sub_mul
       (add_le_add_right ((lpNorm_congr_ae hsub).trans_le (hF (w - w')).2) _)
   exact (LipschitzWith.of_le_add_mul' _ hlip).continuous
 
-/-- **Density.** For `a` a.e. strongly measurable with `|aᵢⱼ| ≤ Λ` and `p < ∞`, a bound
-`μ ‖φ‖ ≤ K ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ‖` for `C²` functions with compact support extends to all of
-`W^{2,p}(ℝ^m)`. -/
+/-- *Density.* For {lean}`a` a.e. strongly measurable with $`|a_{ij}| \le \Lambda` and
+$`p < \infty`, a bound
+$`\mu \|\varphi\| \le K \|\sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi\|` for $`C^2`
+functions with compact support extends to all of $`W^{2,p}(\mathbb{R}^m)`. -/
 theorem mul_norm_value_le_of_forall_contDiff (hp_top : p ≠ ⊤)
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} (ha : AEStronglyMeasurable a volume)
     {Λ : ℝ} (hΛ : ∀ x i j, |a x i j| ≤ Λ) {μ K : ℝ}
@@ -151,10 +160,12 @@ theorem mul_norm_value_le_of_forall_contDiff (hp_top : p ≠ ⊤)
   rw [hnorm, lpNorm_congr_ae hFg]
   exact hsmooth hψ ψ.hasCompactSupport (hFm.ae_eq hFg) fun x => rfl
 
-/-- **Density on a half-space.** Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, `p < ∞`, and let `a`
-be a.e. strongly measurable with `|aᵢⱼ| ≤ Λ`. A bound `μ ‖φ‖ ≤ K ‖∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼφ - μ φ‖` on `H`
-for the `C²` functions `φ` with compact support that are odd with respect to the reflection `ρ`
-in `∂H` extends to every `u ∈ W^{2,p}(H)` vanishing on `∂H`. -/
+/-- *Density on a half-space.* Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`,
+$`p < \infty`, and let {lean}`a` be a.e. strongly measurable with $`|a_{ij}| \le \Lambda`. A bound
+$`\mu \|\varphi\| \le K \|\sum_{ij} a_{ij} \partial_i \partial_j \varphi - \mu \varphi\|` on
+{lean}`H` for the $`C^2` functions $`\varphi` with compact support that are odd with respect to the
+reflection $`\rho` in $`\partial H` extends to every $`u \in W^{2,p}(H)` vanishing on $`\partial H`.
+-/
 theorem mul_norm_value_le_of_forall_contDiff_of_inner_lt (hp_top : p ≠ ⊤)
     {a : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ} (ha : AEStronglyMeasurable a volume)
     {Λ : ℝ} (hΛ : ∀ x i j, |a x i j| ≤ Λ) {μ K : ℝ}

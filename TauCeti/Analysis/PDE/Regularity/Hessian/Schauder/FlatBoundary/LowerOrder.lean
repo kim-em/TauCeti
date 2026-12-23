@@ -10,36 +10,43 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.LowerOrder
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates on small half-balls at a flat boundary with lower-order terms
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space of `ℝ^{n+1}`, `ν ≠ 0`, with closure
-`closure H = {x | c₀ ≤ ⟪x, ν⟫}`, and let `0 < α < 1`. This file extends the Schauder estimate on
-small half-balls at the flat boundary `∂H`, in the `TauCeti.PDE` namespace
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`,
-from `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` to the general second-order operator in non-divergence form
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space of $`\mathbb{R}^{n+1}`,
+$`\nu \ne 0`, with closure $`\operatorname{closure}(H) = \{x \mid c_0 \le \langle x, \nu \rangle\}`,
+and let $`0 < \alpha < 1`. This file extends the Schauder estimate on small half-balls at the flat
+boundary $`\partial H`, in the TauCeti.PDE namespace
+{name (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`,
+from $`\sum_{ij} a_{ij} \partial_i \partial_j u` to the general second-order operator in
+non-divergence form
 
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`,
+$`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`,
 
-with a drift `b` and a potential `c` that are `α`-Hölder and bounded on `B_R ∩ H`, where
-`B_R = ball x₀ R`. The drift term is written `fderiv ℝ u x (b x)`, as in the interior estimate with
-lower-order terms, in the `TauCeti.PDE` namespace
-`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`.
-No sign condition on `c` is needed.
+with a drift $`b` and a potential $`c` that are $`\alpha`-Hölder and bounded on $`B_R \cap H`, where
+$`B_R = \operatorname{ball}(x_0, R)`. The drift term is written
+$`\operatorname{fderiv}(\mathbb{R}, u, x, b(x))`, as in the interior estimate with lower-order
+terms, in the TauCeti.PDE namespace
+{name (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul`.
+No sign condition on $`c` is needed.
 
-**The estimate** is, in the `TauCeti.PDE` namespace,
-`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul_of_halfSpace`.
-If `R` is small compared with the Hölder modulus of the principal coefficients, then for every
-`ρ < R` and every bound `B` on the Hölder constants and the sizes of `b` and `c` there is `C`,
-independent of the solution, such that every `u` which is `C²` near `B_R ∩ closure H`, vanishes on
-`B_R ∩ ∂H` and has `α`-Hölder Hessian on `B_R ∩ closure H` satisfies
+*The estimate* is, in the TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul_of_halfSpace`.
+If $`R` is small compared with the Hölder modulus of the principal coefficients, then for every
+$`\rho < R` and every bound $`B` on the Hölder constants and the sizes of $`b` and $`c` there is
+$`C`, independent of the solution, such that every $`u` which is $`C^2` near
+$`B_R \cap \operatorname{closure}(H)`, vanishes on $`B_R \cap \partial H` and has $`\alpha`-Hölder
+Hessian on $`B_R \cap \operatorname{closure}(H)` satisfies
 
-`[D²u]_{α; closedBall x₀ ρ ∩ closure H} ≤ C ([L u]_{α; B_R ∩ H} + N)`,
+$`[D^2u]_{\alpha; \operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(H)} \le C ([L u]_{\alpha; B_R \cap H} + N)`,
 
-where `N` bounds `|u|`, `‖Du‖` and `‖D²u‖` on `B_R ∩ closure H`. The smallness condition on `R`
-involves only the principal part, and `C` does not depend on the centre `x₀`, the half-space or
-the coefficients beyond their bounds.
+where $`N` bounds $`|u|`, $`\|Du\|` and $`\|D^2u\|` on $`B_R \cap \operatorname{closure}(H)`. The
+smallness condition on $`R` involves only the principal part, and $`C` does not depend on the centre
+$`x_0`, the half-space or the coefficients beyond their bounds.
 
 Flattening a curved boundary portion by a change of variables of order two turns an operator
 without lower-order terms into one with a drift, built from the second derivatives of the chart,
@@ -47,18 +54,19 @@ so this is the form of the half-ball estimate that the boundary estimate on curv
 
 ## The argument
 
-As in the interior, the lower-order part is moved to the right side: `u` solves
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = L u - b · ∇u - c u` on `B_R ∩ H`. The set `B_R ∩ closure H` is convex and lies
-in `B_R`, so the bounds `N` on `‖Du‖` and `‖D²u‖` make `u` and `Du` Lipschitz there, hence
-`α`-Hölder with constant `N (2R)^{1-α}` (`Convex.holderOnWith_of_norm_fderiv_le`,
-`Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`). The Hölder constant of
-`b · ∇u + c u` on `B_R ∩ H` is then a multiple of `N`
-(`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`), and the half-ball estimate for the principal
-part applies.
+As in the interior, the lower-order part is moved to the right side: $`u` solves
+$`\sum_{ij} a_{ij} \partial_i \partial_j u = L u - b \cdot \nabla u - c u` on $`B_R \cap H`. The set
+$`B_R \cap \operatorname{closure}(H)` is convex and lies in $`B_R`, so the bounds $`N` on $`\|Du\|`
+and $`\|D^2u\|` make $`u` and $`Du` Lipschitz there, hence $`\alpha`-Hölder with constant
+$`N (2R)^{1-\alpha}` ({name}`Convex.holderOnWith_of_norm_fderiv_le`,
+{name}`Convex.holderOnWith_fderiv_of_norm_iteratedFDeriv_two_le`). The Hölder constant of
+$`b \cdot \nabla u + c u` on $`B_R \cap H` is then a multiple of $`N`
+({name}`TauCeti.PDE.holderOnWith_fderiv_apply_add_mul`), and the half-ball estimate for the
+principal part applies.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2, Lemma 6.5 (the boundary estimate for operators with lower-order terms on
   half-balls).
 -/
@@ -76,26 +84,29 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The Schauder estimate on small half-balls at a flat boundary, with lower-order terms.** Let
-`0 < α < 1`. There is `C₀ > 0`, depending only on the dimension and `α`, with the following
-property. Let `0 < λ`, `Λ`, `L`, `M` and `R` be given, put `κ = C₀ (Λ / λ)^(1 + (n+1)/4 + α/2)`,
-and assume the scale condition
+/-- *The Schauder estimate on small half-balls at a flat boundary, with lower-order terms.* Let
+$`0 < \alpha < 1`. There is $`C_0 > 0`, depending only on the dimension and {lean}`α`, with the
+following property. Let $`0 < \lambda`, $`\Lambda`, $`L`, $`M` and $`R` be given, put
+$`\kappa = C_0 (\Lambda / \lambda)^{1 + (n+1)/4 + \alpha/2}`, and assume the scale condition
 
-`2 κ (n+1)² (1 + 2ᵅ) L Rᵅ ≤ λ`.
+$`2 \kappa (n+1)^2 (1 + 2^\alpha) L R^\alpha \le \lambda`.
 
-Then for every `ρ < R` and every `B` there is `C`, depending only on `n`, `α`, `λ`, `Λ`, `L`, `M`,
-`B`, `R` and `ρ`, with the following property. Let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, and let
-`x₀ ∈ closure H`. Let `a` be `α`-Hölder entrywise with constant `L` on `closedBall x₀ R ∩ closure H`
-and bounded entrywise by `M` on `B_R ∩ H`, and suppose `a x₀` has ellipticity bounds `λ, Λ`. Let
-the drift `b` and the potential `c` be `α`-Hölder with constant `B` and bounded by `B` on
-`B_R ∩ H`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + b · ∇u + c u`. Let `u` be `C²` on an open set containing
-`B_R ∩ closure H`, vanishing on `B_R ∩ ∂H`, with `|u|`, `‖Du‖` and `‖D²u‖` bounded by `N` on
-`B_R ∩ closure H` and with `D²u` `α`-Hölder there (with any constant). If `L u` is `α`-Hölder on
-`B_R ∩ H` with constant `K`, then `D²u` is `α`-Hölder on `closedBall x₀ ρ ∩ closure H` with
-constant `C (K + N)`.
+Then for every $`\rho < R` and every $`B` there is $`C`, depending only on {lean}`n`, {lean}`α`,
+$`\lambda`, $`\Lambda`, $`L`, $`M`, $`B`, $`R` and $`\rho`, with the following property. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, and let
+$`x_0 \in \operatorname{closure}(H)`. Let $`a` be {lean}`α`-Hölder entrywise with constant $`L` on
+$`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(H)` and bounded entrywise by $`M` on
+$`B_R \cap H`, and suppose $`a x_0` has ellipticity bounds $`\lambda, \Lambda`. Let the drift $`b`
+and the potential $`c` be {lean}`α`-Hölder with constant $`B` and bounded by $`B` on $`B_R \cap H`.
+Put $`L u = \sum_{ij} a_{ij} \partial_i \partial_j u + b \cdot \nabla u + c u`. Let $`u` be $`C^2`
+on an open set containing $`B_R \cap \operatorname{closure}(H)`, vanishing on
+$`B_R \cap \partial H`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|` bounded by $`N` on
+$`B_R \cap \operatorname{closure}(H)` and with $`D^2u` {lean}`α`-Hölder there (with any constant).
+If $`L u` is {lean}`α`-Hölder on $`B_R \cap H` with constant $`K`, then $`D^2u` is {lean}`α`-Hölder
+on $`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(H)` with constant $`C(K + N)`.
 
-The scale condition does not involve `b` or `c`, and `C` does not depend on the centre `x₀`, the
-half-space or the coefficients beyond the bounds `λ`, `Λ`, `L`, `M` and `B`. -/
+The scale condition does not involve $`b` or $`c`, and $`C` does not depend on the centre $`x_0`,
+the half-space or the coefficients beyond the bounds $`\lambda`, $`\Lambda`, $`L`, $`M` and $`B`. -/
 theorem
     exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_add_fderiv_add_mul_of_halfSpace
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) :

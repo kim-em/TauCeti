@@ -7,49 +7,60 @@ module
 
 public import TauCeti.Analysis.PDE.Regularity.Hessian.Dirichlet.Basic
 public import TauCeti.Analysis.PDE.Regularity.Hessian.VanishingMeanOscillation.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness for the `W^{2,p}` Dirichlet problem with coefficients of vanishing mean oscillation
+# Uniqueness for the $`W^{2,p}` Dirichlet problem with coefficients of vanishing mean oscillation
 
-Let `Ω` be a bounded Lipschitz domain of dimension `n` in a finite-dimensional real inner product
-space (`Set.IsLipschitzDomain`), and let
+Let $`\Omega` be a bounded Lipschitz domain of dimension $`n` in a finite-dimensional real inner
+product space ({name}`Set.IsLipschitzDomain`), and let
 
-`L u = tr (A ∘ D²u) + c u`
+$`L u = tr (A \circ D^2u) + c u`
 
-have a principal coefficient `A` of vanishing mean oscillation, uniformly elliptic and bounded,
-neither symmetric nor continuous in general, and a bounded measurable `c ≤ 0`. This file proves
-that for `1 < p < ∞` with `n < 2p` a strong solution `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` of `L u = 0`
-vanishes (`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_memVMO`). This is
-the uniqueness half of the `W^{2,p}` theory of the Dirichlet problem for coefficients of vanishing
-mean oscillation (Chiarenza–Frasca–Longo, Theorem 4.4) in the range `n / 2 < p`, where `W^{2,p}(Ω)`
-functions are continuous up to the boundary. For `p ≥ n` uniqueness needs no regularity of `A`
-(`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`); below `n` the solution need
-not lie in `W^{2,n}(Ω)`, which the Aleksandrov–Bakelman–Pucci maximum principle asks for.
+have a principal coefficient $`A` of vanishing mean oscillation, uniformly elliptic and bounded,
+neither symmetric nor continuous in general, and a bounded measurable $`c \le 0`. This file proves
+that for $`1 < p < \infty` with $`n < 2p` a strong solution
+$`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` of $`L u = 0` vanishes
+({forward}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_memVMO`). This is
+the uniqueness half of the $`W^{2,p}` theory of the Dirichlet problem for coefficients of vanishing
+mean oscillation (Chiarenza–Frasca–Longo, Theorem 4.4) in the range $`n / 2 < p`, where
+$`W^{2,p}(\Omega)` functions are continuous up to the boundary. For $`p \ge n` uniqueness needs no
+regularity of $`A` ({name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero`);
+below $`n` the solution need not lie in $`W^{2,n}(\Omega)`, which the Aleksandrov–Bakelman–Pucci
+maximum principle asks for.
 
-The same holds with a bounded measurable drift `b`, for `L u = tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u`
-(`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`), in the
-same range `n < 2p`; the theorem without drift is its case `b = 0`. For `p ≥ n` this needs no
-regularity of `A` (`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero`).
+The same holds with a bounded measurable drift $`b`, for
+$`L u = \operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u`
+({forward}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`),
+in the same range $`n < 2p`; the theorem without drift is its case $`b = 0`. For $`p \ge n` this
+needs no regularity of $`A`
+({name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero`).
 
 ## The argument
 
-By Morrey's embedding `u` has a representative continuous on `closure Ω` and zero on `∂Ω`, and the
-weak maximum principle needs `u ∈ W^{2,n}` only near each compact subset of `Ω`
-(`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc`). The
-Sobolev embedding `W^{2,p}(Ω) → W^{1,2p}(Ω)` on the Lipschitz domain `Ω` (in the `TauCeti.Wkp`
-namespace, `exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain`) puts the value of `u` and its
-weak gradient in `L^{2p}(Ω)`, and so the datum `-(⟪b, ∇u⟫ + c u)` as well. The interior `W^{2,q}`
-regularity for coefficients of vanishing mean oscillation (in the `TauCeti.PDE` namespace,
-`exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset`),
-applied with `q = 2p` to `tr (A ∘ D²u) = -(⟪b, ∇u⟫ + c u)`, then places `u` in `W^{2,2p}` near each
-compact subset of `Ω`, hence in `W^{2,n}` there, since `2p > n`.
+By Morrey's embedding $`u` has a representative continuous on $`\operatorname{closure}(\Omega)` and
+zero on $`\partial\Omega`, and the weak maximum principle needs $`u \in W^{2,n}` only near each
+compact subset of $`\Omega`
+({name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_wkpLoc`). The
+Sobolev embedding $`W^{2,p}(\Omega) \to W^{1,2p}(\Omega)` on the Lipschitz domain $`\Omega` (in the
+{name}`TauCeti.Wkp` namespace,
+{name (full := TauCeti.Wkp.exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain)}`exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain`)
+puts the value of $`u` and its weak gradient in $`L^{2p}(\Omega)`, and so the datum
+$`-(\langle b, \nabla u \rangle + c u)` as well. The interior $`W^{2,q}` regularity for coefficients
+of vanishing mean oscillation (in the TauCeti PDE namespace,
+{name (full := TauCeti.PDE.exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset)}`exists_wkp_value_ae_eq_of_traceCLM_comp_iteratedGradient_eq_of_memVMO_of_closure_subset`),
+applied with $`q = 2p` to
+$`\operatorname{tr}(A \circ D^2 u) = -(\langle b, \nabla u \rangle + c u)`, then places $`u` in
+$`W^{2,2p}` near each compact subset of $`\Omega`, hence in $`W^{2,n}` there, since $`2p > n`.
 
 ## References
 
-* F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
+* F. Chiarenza, M. Frasca, P. Longo, *$`W^{2,p}`-solvability of the Dirichlet problem for
   nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. 336 (1993),
   841–853, Theorem 4.4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.1 and Lemma 9.16.
 -/
 
@@ -68,13 +79,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedA
   [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] [Nontrivial F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Uniqueness for the Dirichlet problem with coefficients of vanishing mean oscillation and a
-drift.** Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product
-space `F` of dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), and let `1 < p < ∞` with
-`n < 2p`. Let `A` have vanishing mean oscillation, with `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖A(x)‖ ≤ Λ` for
-all `x` and `ξ`, `0 < λ`; `A(x)` need not be symmetric. Let `b` and `c` be measurable and bounded on
-`Ω`, with `c ≤ 0`. If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = 0`
-almost everywhere on `Ω`, then `u = 0`. -/
+/-- *Uniqueness for the Dirichlet problem with coefficients of vanishing mean oscillation and a
+drift.* Let $`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
+product space {lean}`F` of dimension $`n`, modelled on {lean}`E` ({name}`Set.IsLipschitzDomain`),
+and let $`1 < p < \infty` with $`n < 2p`. Let {lean}`A` have vanishing mean oscillation, with
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`\|A(x)\| \le \Lambda` for all $`x` and
+$`\xi`, $`0 < \lambda`; $`A(x)` need not be symmetric. Let {lean}`b` and {lean}`c` be measurable and
+bounded on $`\Omega`, with $`c \le 0`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = 0` almost everywhere on
+$`\Omega`, then $`u = 0`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) {Omega : Opens F}
     (hΩ : (Omega : Set F).IsLipschitzDomain E) (hb : Bornology.IsBounded (Omega : Set F))
@@ -128,14 +141,16 @@ theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_m
       hgq (heq.mono fun x hx => by linarith) (U := ⟨U, hU⟩) hUc hUΩ
   exact ⟨⟨U, hU⟩, hKU, fun x hx => hUΩ (subset_closure hx), v, hv⟩
 
-/-- **Uniqueness for the Dirichlet problem with coefficients of vanishing mean oscillation.** Let
-`Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space `F` of
-dimension `n`, modelled on `E` (`Set.IsLipschitzDomain`), and let `1 < p < ∞` with `n < 2p`. Let
-`A` have vanishing mean oscillation, with `λ ‖ξ‖² ≤ ⟪A(x) ξ, ξ⟫` and `‖A(x)‖ ≤ Λ` for all `x` and
-`ξ`, `0 < λ`; `A(x)` need not be symmetric. Let `c` be measurable and bounded on `Ω`, with `c ≤ 0`.
-If `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` solves `tr (A ∘ D²u) + c u = 0` almost everywhere on `Ω`, then
-`u = 0`. This is the case `b = 0` of
-`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`. -/
+/-- *Uniqueness for the Dirichlet problem with coefficients of vanishing mean oscillation.* Let
+$`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space
+{lean}`F` of dimension $`n`, modelled on {lean}`E` ({name}`Set.IsLipschitzDomain`), and let
+$`1 < p < \infty` with $`n < 2p`. Let {lean}`A` have vanishing mean oscillation, with
+$`\lambda \|\xi\|^2 \le \langle A(x) \xi, \xi \rangle` and $`\|A(x)\| \le \Lambda` for all $`x` and
+$`\xi`, $`0 < \lambda`; $`A(x)` need not be symmetric. Let {lean}`c` be measurable and bounded on
+$`\Omega`, with $`c \le 0`. If $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` solves
+$`tr (A \circ D^2u) + c u = 0` almost everywhere on $`\Omega`, then $`u = 0`. This is the case
+$`b = 0` of
+{name}`TauCeti.eq_zero_of_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_zero_of_memVMO`. -/
 theorem eq_zero_of_traceCLM_comp_iteratedGradient_add_mul_eq_zero_of_memVMO (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) {Omega : Opens F}
     (hΩ : (Omega : Set F).IsLipschitzDomain E) (hb : Bornology.IsBounded (Omega : Set F))

@@ -16,45 +16,59 @@ import TauCeti.Analysis.Sobolev.W1p.IntegrationByParts
 import TauCeti.Analysis.Sobolev.Wkp.BoundedMultiplication
 import TauCeti.Analysis.Sobolev.Wkp.Extension.Estimate
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of a weak elliptic equation by a smooth cutoff
 
-For a Lipschitz principal coefficient field `a` and a weak solution `u ∈ H¹(Ω)` of
-`-div(a ∇u) = f` in `Ω ⊆ H` with `f ∈ L²(Ω)`, multiplying `u` by a smooth compactly supported
-cutoff `ψ` with `tsupport ψ ∩ H ⊆ Ω` and `ψ u ∈ H¹₀(Ω)` and extending by zero produces a weak
-solution `w ∈ H¹₀(H)` of
+For a Lipschitz principal coefficient field $`a` and a weak solution $`u \in H^1(\Omega)` of
+$`-\operatorname{div}(a \nabla u) = f` in $`\Omega \subseteq H` with $`f \in L^2(\Omega)`,
+multiplying $`u` by a smooth compactly supported cutoff $`\psi` with
+$`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega` and $`\psi u \in H^1_0(\Omega)` and
+extending by zero produces a weak solution $`w \in H^1_0(H)` of
 
-`-div(a ∇w) = ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)` on `H`,
+$`-\operatorname{div}(a \nabla w) = \psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`
+on $`H`,
 
-extended by zero (`TauCeti.PDE.localizedForcing`). No ellipticity and no regularity of `∂Ω` is
-needed. When `ψ` is compactly supported in `Ω`, this yields a whole-space weak solution agreeing
-with `u` and `f` near a compact subset of `Ω`.
+extended by zero ({forward}`TauCeti.PDE.localizedForcing`). No ellipticity and no regularity of
+$`\partial\Omega` is needed. When $`\psi` is compactly supported in $`\Omega`, this yields a
+whole-space weak solution agreeing with $`u` and $`f` near a compact subset of $`\Omega`.
 
-The file also proves quantitative `L²` bounds for `localizedForcing`, shows that for `Cᵏ⁺¹`
-coefficients, `f ∈ W^{k,2}(Ω)` and `u ∈ W^{k+1,2}(Ω)` the localized forcing lies in `W^{k,2}(Ω)`,
-and extends that higher-order forcing by zero to `H` when `ψ u ∈ H¹₀(Ω)`.
+The file also proves quantitative $`L^2` bounds for
+{forward (full := TauCeti.PDE.localizedForcing)}`localizedForcing`, shows that for $`C^{k+1}`
+coefficients, $`f \in W^{k,2}(\Omega)` and $`u \in W^{k+1,2}(\Omega)` the localized forcing lies in
+$`W^{k,2}(\Omega)`, and extends that higher-order forcing by zero to $`H` when
+$`\psi u \in H^1_0(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.localizedForcing`: the forcing term in the localized equation.
-* `TauCeti.PDE.exists_value_ae_eq_localizedForcing`: for `Cᵏ⁺¹` coefficients, `f ∈ W^{k,2}(Ω)`
-  and `u ∈ W^{k+1,2}(Ω)`, the localized forcing lies in `W^{k,2}(Ω)`.
-* `TauCeti.PDE.norm_localizedForcing_le`, `TauCeti.PDE.eLpNorm_localizedForcing_le` and
-  `TauCeti.PDE.norm_le_of_ae_eq_indicator_localizedForcing`: pointwise and `L²` bounds for the
-  localized forcing.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`: a cutoff `ψ u`
-  of a weak solution on `Ω ⊆ H`, with `tsupport ψ ∩ H ⊆ Ω` and `ψ u ∈ H¹₀(Ω)`, extended by zero,
-  is a weak solution on `H` with an explicit `L²` forcing term.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul`: its case `H = ℝⁿ`, for
-  a cutoff compactly supported in `Ω`.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact`: near a compact subset
-  of `Ω`, a weak solution and its forcing agree with a whole-space weak solution and its forcing.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_value_ae_eq_indicator_and_norm_eq`: refinement of
-  `exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem` to a given representative of
-  the localized forcing in `W^{k,2}(Ω)`, whose extension by zero has the same norm.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_value_ae_eq_indicator`: refinement of
-  `exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem` to `W^{k,2}` forcing.
+* {forward}`TauCeti.PDE.localizedForcing`: the forcing term in the localized equation.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_localizedForcing`: for $`C^{k+1}` coefficients,
+  $`f \in W^{k,2}(\Omega)` and $`u \in W^{k+1,2}(\Omega)`, the localized forcing lies in
+  $`W^{k,2}(\Omega)`.
+* {forward}`TauCeti.PDE.norm_localizedForcing_le`,
+  {forward}`TauCeti.PDE.eLpNorm_localizedForcing_le` and
+  {forward}`TauCeti.PDE.norm_le_of_ae_eq_indicator_localizedForcing`: pointwise and $`L^2` bounds
+  for the localized forcing.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`: a cutoff
+  $`\psi u` of a weak solution on $`\Omega \subseteq H`, with
+  $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega` and $`\psi u \in H^1_0(\Omega)`, extended
+  by zero, is a weak solution on $`H` with an explicit $`L^2` forcing term.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul`: its case
+  $`H = \mathbb{R}^n`, for a cutoff compactly supported in $`\Omega`.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact`: near a compact
+  subset of $`\Omega`, a weak solution and its forcing agree with a whole-space weak solution and
+  its forcing.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_value_ae_eq_indicator_and_norm_eq`:
+  refinement of
+  {forward (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem)}`exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`
+  to a given representative of the localized forcing in $`W^{k,2}(\Omega)`, whose extension by zero
+  has the same norm.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_value_ae_eq_indicator`: refinement of
+  {forward (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem)}`exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`
+  to $`W^{k,2}` forcing.
 -/
 
 public section
@@ -75,8 +89,10 @@ section LocalizedEquation
 variable {H : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {K : ℝ≥0}
   {M : ℝ}
 
-/-- The test function `φ ⟨v, a ∇ψ⟩`, for a test function `φ` on `H` and a smooth cutoff `ψ` with
-`tsupport ψ ∩ H ⊆ Ω`, is Lipschitz with compact support in `Ω`. -/
+/-- The test function $`\varphi \langle v, a \nabla\psi\rangle`, for a test function {lean}`φ` on
+{lean}`H` and a smooth cutoff {lean}`ψ` with
+$`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega`, is Lipschitz with compact support in
+$`\Omega`. -/
 private theorem exists_lipschitzWith_mul_matrixBilinearForm_gradient
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x))
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
@@ -103,14 +119,14 @@ private theorem exists_lipschitzWith_mul_matrixBilinearForm_gradient
     (closure_minimal hsupp ((isClosed_tsupport ψ).inter (isClosed_tsupport _))).trans
       fun x hx => hts ⟨hx.1, φ.tsupport_subset hx.2⟩⟩
 
-/-- **Integration by parts against the conormal field of a cutoff.** For `u ∈ H¹(Ω)`, a test
-function `φ` on an open set `H`, and a smooth compactly supported `ψ` with
-`tsupport ψ ∩ H ⊆ Ω`,
+/-- *Integration by parts against the conormal field of a cutoff.* For $`u \in H^1(\Omega)`, a test
+function {lean}`φ` on an open set {lean}`H`, and a smooth compactly supported {lean}`ψ` with
+$`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega`,
 
-`∫_Ω u (⟨∇φ, a ∇ψ⟩ + φ div(a ∇ψ)) = -∫_Ω φ ⟨∇u, a ∇ψ⟩`,
+$`\int_\Omega u (\langle \nabla\varphi, a \nabla\psi \rangle + \varphi \operatorname{div}(a \nabla\psi)) = -\int_\Omega \varphi \langle \nabla u, a \nabla\psi \rangle`,
 
-the integration by parts of `u` against the Lipschitz components of `φ a ∇ψ`, which are compactly
-supported in `Ω`. -/
+the integration by parts of {lean}`u` against the Lipschitz components of $`\varphi a \nabla\psi`,
+which are compactly supported in $`\Omega`. -/
 private theorem setIntegral_value_mul_eq_neg
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) (u : W1p mu Omega 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
@@ -168,16 +184,17 @@ private theorem setIntegral_value_mul_eq_neg
 
 /-! ### The localized equation -/
 
-/-- The right-hand side of the equation satisfied by a cutoff `ψ u` of a weak solution `u` of
-`-div(a ∇u) = f`:
+/-- The right-hand side of the equation satisfied by a cutoff $`\psi u` of a weak solution {lean}`u`
+of $`-\operatorname{div}(a \nabla u) = f`:
 
-`-div(a ∇(ψ u)) = ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)`. -/
+$`-\operatorname{div}(a \nabla(\psi u)) = \psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`.
+-/
 def localizedForcing (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (ψ : EuclideanSpace ℝ ι → ℝ)
     (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p mu Omega 2) (x : EuclideanSpace ℝ ι) : ℝ :=
   ψ x * f x - matrixBilinearForm (a x) (W1p.gradient u x) (∇ ψ x)
     - matrixBilinearForm (a x) (∇ ψ x) (W1p.gradient u x) - W1p.value u x * divMatrixGradient a ψ x
 
-/-- The defining formula for `localizedForcing`. -/
+/-- The defining formula for {name}`localizedForcing`. -/
 theorem localizedForcing_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (ψ : EuclideanSpace ℝ ι → ℝ)
     (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p mu Omega 2) (x : EuclideanSpace ℝ ι) :
     localizedForcing a ψ f u x =
@@ -186,8 +203,9 @@ theorem localizedForcing_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (�
         - W1p.value u x * divMatrixGradient a ψ x := by
   rw [localizedForcing]
 
-/-- Where the cutoff `ψ` is identically one near `x`, the localized forcing is `f` itself at `x`:
-its other terms carry `∇ψ` or `div(a ∇ψ)`, which vanish there. -/
+/-- Where the cutoff {lean}`ψ` is identically one near {lean}`x`, the localized forcing is {lean}`f`
+itself at {lean}`x`: its other terms carry $`\nabla\psi` or $`\operatorname{div}(a \nabla\psi)`,
+which vanish there. -/
 theorem localizedForcing_eq_of_eventuallyEq_one {ψ : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hψ : ψ =ᶠ[𝓝 x] fun _ => (1 : ℝ)) (f : Lp ℝ 2 (mu.restrict Omega))
     (u : W1p mu Omega 2) : localizedForcing a ψ f u x = f x := by
@@ -195,7 +213,7 @@ theorem localizedForcing_eq_of_eventuallyEq_one {ψ : EuclideanSpace ℝ ι → 
     divMatrixGradient_eq_zero_of_eventuallyEq_const hψ]
   simp
 
-/-- The localized forcing term is square integrable, since each of its terms is an `L²(Ω)`
+/-- The localized forcing term is square integrable, since each of its terms is an $`L^2(\Omega)`
 function times a bounded one. -/
 theorem memLp_localizedForcing
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
@@ -242,12 +260,14 @@ theorem memLp_localizedForcing
         exact mul_le_mul_of_nonneg_right (hC x) (norm_nonneg _))
   exact ((h1.sub h2).sub h3).sub h4
 
-/-- **The localized forcing gains the regularity of the data for `Cᵏ⁺¹` coefficients.** Let the
-entries of `a` be of class `Cᵏ⁺¹`, let `ψ` be smooth with compact support, let `F ∈ W^{k,2}(Ω)`
-and let `u ∈ W^{k+1,2}(Ω)`. Then the forcing `ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)` of
-the equation satisfied by `ψ u`, when `u` solves `-div(a ∇u) = F`, lies in `W^{k,2}(Ω)`: it
-combines `F`, the first derivatives of `u` and `u` itself with compactly supported `Cᵏ`
-multipliers; that of `u` is `div(a ∇ψ)`, which costs one derivative of `a`. -/
+/-- *The localized forcing gains the regularity of the data for $`C^{k+1}` coefficients.* Let the
+entries of {lean}`a` be of class $`C^{k+1}`, let {lean}`ψ` be smooth with compact support, let
+$`F \in W^{k,2}(\Omega)` and let $`u \in W^{k+1,2}(\Omega)`. Then the forcing
+$`\psi F - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`
+of the equation satisfied by $`\psi u`, when $`u` solves $`-\operatorname{div}(a \nabla u) = F`,
+lies in $`W^{k,2}(\Omega)`: it combines {lean}`F`, the first derivatives of $`u` and $`u` itself
+with compactly supported $`C^k` multipliers; that of $`u` is $`\operatorname{div}(a \nabla\psi)`,
+which costs one derivative of {lean}`a`. -/
 theorem exists_value_ae_eq_localizedForcing (k : ℕ)
     (hsmooth : ∀ i j, ContDiff ℝ (k + 1) fun x => a x i j) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (F : Wkp mu Omega 2 k)
@@ -302,10 +322,11 @@ theorem exists_value_ae_eq_localizedForcing (k : ℕ)
   simp only [mul_comm _ ⟪W1p.gradient u x, _⟫_ℝ]
   ring
 
-/-- **A pointwise bound for the localized forcing term.** If `|ψ| ≤ P`, `‖∇ψ‖ ≤ N`,
-`|div(a ∇ψ)| ≤ D` and `‖a(x)‖ ≤ M` everywhere, then at every point
+/-- *A pointwise bound for the localized forcing term.* If $`|\psi| \le P`, $`\|\nabla\psi\| \le N`,
+$`|\operatorname{div}(a \nabla\psi)| \le D` and $`\|a(x)\| \le M` everywhere, then at every point
 
-`|ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)| ≤ P |f| + 2 M N ‖∇u‖ + D |u|`. -/
+$`|\psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)| \le P |f| + 2 M N \|\nabla u\| + D |u|`.
+-/
 theorem norm_localizedForcing_le {M N P D : ℝ} (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hP : ∀ x, |ψ x| ≤ P) (hN : ∀ x, ‖∇ ψ x‖ ≤ N)
     (hD : ∀ x, ‖divMatrixGradient a ψ x‖ ≤ D) (f : Lp ℝ 2 (mu.restrict Omega))
@@ -325,11 +346,12 @@ theorem norm_localizedForcing_le {M N P D : ℝ} (hM : ∀ x, ‖matrixBilinearF
     mul_le_mul_of_nonneg_right hMN (norm_nonneg (W1p.gradient u x)),
     mul_le_mul_of_nonneg_left (hD x) (norm_nonneg (W1p.value u x))]
 
-/-- **An `L²` bound for the localized forcing term.** If `|ψ| ≤ P`, `‖∇ψ‖ ≤ N`,
-`|div(a ∇ψ)| ≤ D` and `‖a(x)‖ ≤ M` everywhere, then the forcing term of the localized equation
-satisfies
+/-- *An $`L^2` bound for the localized forcing term.* If $`|\psi| \le P`, $`\|\nabla\psi\| \le N`,
+$`|\operatorname{div}(a \nabla\psi)| \le D` and $`\|a(x)\| \le M` everywhere, then the forcing term
+of the localized equation satisfies
 
-`‖ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)‖_{L²(Ω)} ≤ P ‖f‖ + 2 M N ‖∇u‖ + D ‖u‖`. -/
+$`\|\psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)\|_{L^2(\Omega)} \le P \|f\| + 2 M N \|\nabla u\| + D \|u\|`.
+-/
 theorem eLpNorm_localizedForcing_le {M N P D : ℝ} (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (ha : Continuous fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hP : ∀ x, |ψ x| ≤ P) (hN : ∀ x, ‖∇ ψ x‖ ≤ N)
@@ -378,9 +400,10 @@ theorem eLpNorm_localizedForcing_le {M N P D : ℝ} (hM : ∀ x, ‖matrixBiline
           ENNReal.ofReal_add (by positivity) (by positivity)]
         exact add_le_add (add_le_add h₁ h₂) h₃
 
-/-- **The `L²` norm of the zero extension of the localized forcing term.** If `Ω ⊆ H` and
-`g ∈ L²(H)` agrees almost everywhere with the extension by zero of the localized forcing term of
-`eLpNorm_localizedForcing_le`, then `‖g‖ ≤ P ‖f‖ + 2 M N ‖∇u‖ + D ‖u‖` under the same bounds. -/
+/-- *The $`L^2` norm of the zero extension of the localized forcing term.* If $`\Omega \subseteq H`
+and $`g \in L^2(H)` agrees almost everywhere with the extension by zero of the localized forcing
+term of {name}`eLpNorm_localizedForcing_le`, then
+$`\|g\| \le P \|f\| + 2 M N \|\nabla u\| + D \|u\|` under the same bounds. -/
 theorem norm_le_of_ae_eq_indicator_localizedForcing {M N P D : ℝ} (hΩH : Omega ≤ H)
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (ha : Continuous fun x => matrixBilinearForm (a x)) {ψ : EuclideanSpace ℝ ι → ℝ}
@@ -401,9 +424,11 @@ theorem norm_le_of_ae_eq_indicator_localizedForcing {M N P D : ℝ} (hΩH : Omeg
   exact ENNReal.toReal_le_of_le_ofReal (by positivity)
     (eLpNorm_localizedForcing_le hM ha hψ hP hN hD f u)
 
-/-- **The weak equation tested against `ψ φ`.** For a weak solution `u` of `-div(a ∇u) = f` in
-`Ω ⊆ H`, a smooth compactly supported `ψ` with `tsupport ψ ∩ H ⊆ Ω`, and a test function `φ` on
-`H`, the product `ψ φ` is an admissible test function, and its gradient is `ψ ∇φ + φ ∇ψ`. -/
+/-- *The weak equation tested against $`\psi \varphi`.* For a weak solution {lean}`u` of
+$`-\operatorname{div}(a \nabla u) = f` in $`\Omega \subseteq H`, a smooth compactly supported
+{lean}`ψ` with $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega`, and a test function
+{lean}`φ` on {lean}`H`, the product $`\psi \varphi` is an admissible test function, and its gradient
+is $`\psi \nabla\varphi + \varphi \nabla\psi`. -/
 private theorem setIntegral_matrixBilinearForm_smul_add_eq (hΩH : Omega ≤ H)
     {f : Lp ℝ 2 (mu.restrict Omega)} {u : W1p mu Omega 2}
     (hu : ∀ v : W1p0 mu Omega 2, energyFormH1 a 0 0 u (v : W1p mu Omega 2) =
@@ -451,8 +476,8 @@ private theorem setIntegral_matrixBilinearForm_smul_add_eq (hΩH : Omega ≤ H)
         rw [h1, h2, smul_eq_mul]
         ring
 
-/-- A function vanishing wherever the cutoff `ψ`, its gradient, and `div(a ∇ψ)` vanish has compact
-support if `ψ` does. -/
+/-- A function vanishing wherever the cutoff {lean}`ψ`, its gradient, and
+$`\operatorname{div}(a \nabla\psi)` vanish has compact support if {lean}`ψ` does. -/
 private theorem hasCompactSupport_of_forall_eq_zero_cutoff {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψc : HasCompactSupport ψ) (W : EuclideanSpace ℝ ι → ℝ)
     (hW : ∀ x, ψ x = 0 → ∇ ψ x = 0 → divMatrixGradient a ψ x = 0 → W x = 0) :
@@ -460,14 +485,14 @@ private theorem hasCompactSupport_of_forall_eq_zero_cutoff {ψ : EuclideanSpace 
   hψc.mono' fun x hx => by_contra fun hxψ => hx (hW x (image_eq_zero_of_notMem_tsupport hxψ)
     (gradient_of_notMem_tsupport hxψ) (divMatrixGradient_eq_zero_of_notMem_tsupport hxψ))
 
-/-- An `L²` function times a square-integrable weight is integrable. -/
+/-- An $`L^2` function times a square-integrable weight is integrable. -/
 private theorem integrable_of_norm_le_mul_memLp {X : Type*} [MeasurableSpace X] {ν : Measure X}
     {F W g : X → ℝ} (hF : MemLp F 2 ν) (hW : MemLp W 2 ν) (hg : AEStronglyMeasurable g ν)
     (hle : ∀ x, ‖g x‖ ≤ W x * F x) : Integrable g ν :=
   (hW.integrable_mul hF).mono' hg (Filter.Eventually.of_forall hle)
 
-/-- The terms of the cutoff computation that pair the weak gradient of `u ∈ H¹(Ω)` with a bounded
-weight supported in `tsupport ψ` are integrable on `Ω`. -/
+/-- The terms of the cutoff computation that pair the weak gradient of $`u \in H^1(\Omega)` with a
+bounded weight supported in {lean}`tsupport ψ` are integrable on $`\Omega`. -/
 private theorem integrable_matrixBilinearForm_gradient_terms
     (hBc : Continuous fun x => matrixBilinearForm (a x)) (u : W1p mu Omega 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
@@ -522,8 +547,8 @@ private theorem integrable_matrixBilinearForm_gradient_terms
         exact ((matrixBilinearForm (a x)).le_opNorm₂ _ _).trans_eq (by ring))
   exact ⟨hT1, hT2, hQ⟩
 
-/-- The terms of the cutoff computation that pair `u ∈ H¹(Ω)` or the right-hand side `f` with a
-weight supported in `tsupport ψ` are integrable on `Ω`. -/
+/-- The terms of the cutoff computation that pair $`u \in H^1(\Omega)` or the right-hand side
+{lean}`f` with a weight supported in {lean}`tsupport ψ` are integrable on $`\Omega`. -/
 private theorem integrable_value_terms
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) {f : Lp ℝ 2 (mu.restrict Omega)}
     (u : W1p mu Omega 2) {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ)
@@ -574,10 +599,12 @@ private theorem integrable_value_terms
         exact le_of_eq (by ring))
   exact ⟨hT3, hT4, hP⟩
 
-/-- **The localized weak equation, tested against a test function on `H`.** If `u` is a weak
-solution of `-div(a ∇u) = f` in `Ω ⊆ H` and `ψ` is a smooth compactly supported cutoff with
-`tsupport ψ ∩ H ⊆ Ω`, then `ψ u`, whose weak gradient is `ψ ∇u + u ∇ψ`, satisfies the weak form
-of `-div(a ∇(ψ u)) = localizedForcing a ψ f u` against every test function `φ` on `H`. -/
+/-- *The localized weak equation, tested against a test function on {lean}`H`.* If {lean}`u` is a
+weak solution of $`-\operatorname{div}(a \nabla u) = f` in $`\Omega \subseteq H` and {lean}`ψ` is a
+smooth compactly supported cutoff with $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega`,
+then $`\psi u`, whose weak gradient is $`\psi \nabla u + u \nabla\psi`, satisfies the weak form of
+$`-\operatorname{div}(a \nabla(\psi(u))) = \operatorname{localizedForcing}(a, \psi, f, u)` against
+every test function {lean}`φ` on {lean}`H`. -/
 private theorem setIntegral_matrixBilinearForm_cutoff_eq
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) (hΩH : Omega ≤ H)
     {f : Lp ℝ 2 (mu.restrict Omega)} {u : W1p mu Omega 2}
@@ -626,7 +653,7 @@ private theorem setIntegral_matrixBilinearForm_cutoff_eq
         simp only [localizedForcing_def]
         ring
 
-/-- The weak equation on `H` for an extended cutoff product, against a test function. -/
+/-- The weak equation on {lean}`H` for an extended cutoff product, against a test function. -/
 private theorem energyFormH1_ofTestFunctionₗ_eq_of_ae_eq_indicator
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) (hΩH : Omega ≤ H)
     {f : Lp ℝ 2 (mu.restrict Omega)} {u : W1p mu Omega 2}
@@ -668,19 +695,21 @@ private theorem energyFormH1_ofTestFunctionₗ_eq_of_ae_eq_indicator
         · rw [indicator_of_mem hxΩ, indicator_of_mem hxΩ]
         · rw [indicator_of_notMem hxΩ, indicator_of_notMem hxΩ, zero_mul]
 
-/-- **A cutoff of a weak solution with zero boundary values solves an equation on a larger
-domain.** Let `a` be a coefficient field on the whole space with `‖a(x)‖ ≤ M` and `x ↦ a(x)`
-Lipschitz, both measured in the operator norm of its bilinear forms. Let `Ω ⊆ H` be open, let
-`u ∈ H¹(Ω)` be a weak solution of `-div(a ∇u) = f` in `Ω`, with `f ∈ L²(Ω)`, and let `ψ` be smooth
-and compactly supported with `tsupport ψ ∩ H ⊆ Ω` and `ψ u ∈ H¹₀(Ω)`. Then `ψ u`, extended by
-zero, lies in `H¹₀(H)` and is a weak solution of `-div(a ∇w) = g` on `H` for `g ∈ L²(H)` given
-almost everywhere by
+/-- *A cutoff of a weak solution with zero boundary values solves an equation on a larger domain.*
+Let {lean}`a` be a coefficient field on the whole space with $`\|a(x)\| \le M` and $`x \mapsto a(x)`
+Lipschitz, both measured in the operator norm of its bilinear forms. Let $`\Omega \subseteq H` be
+open, let $`u \in H^1(\Omega)` be a weak solution of $`-\operatorname{div}(a \nabla u) = f` in
+$`\Omega`, with $`f \in L^2(\Omega)`, and let {lean}`ψ` be smooth and compactly supported with
+$`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega` and $`\psi u \in H^1_0(\Omega)`. Then
+$`\psi u`, extended by zero, lies in $`H^1_0(H)` and is a weak solution of
+$`-\operatorname{div}(a \nabla w) = g` on {lean}`H` for $`g \in L^2(H)` given almost everywhere by
 
-`g = ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)`, extended by zero.
+$`g = \psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`,
+extended by zero.
 
-The support of `ψ` may meet `∂Ω`, but only where `∂Ω` is part of `∂H`; there the hypothesis
-`ψ u ∈ H¹₀(Ω)` expresses that `u` vanishes on that part of the boundary. No ellipticity and no
-regularity of `∂Ω` is needed. -/
+The support of {lean}`ψ` may meet $`\partial\Omega`, but only where $`\partial\Omega` is part of
+$`\partial H`; there the hypothesis $`\psi u \in H^1_0(\Omega)` expresses that {lean}`u` vanishes on
+that part of the boundary. No ellipticity and no regularity of $`\partial\Omega` is needed. -/
 theorem exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x)) (hΩH : Omega ≤ H)
@@ -722,17 +751,20 @@ theorem exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem
     (energyFormH1_ofTestFunctionₗ_eq_of_ae_eq_indicator hK hΩH hu hψ hψc hts hwg hg), hg,
     W1p.value_extendByZeroL_contDiffSMul_ae hΩH hψ hN hψN hgradN u hmem, hwg⟩
 
-/-- **A cutoff of a weak solution solves an equation on the whole space.** Let `a` be a
-coefficient field on the whole space with `‖a(x)‖ ≤ M` and `x ↦ a(x)` Lipschitz, both measured in
-the operator norm of its bilinear forms. Let `u ∈ H¹(Ω)` be a weak solution of
-`-div(a ∇u) = f` in `Ω`, with `f ∈ L²(Ω)` and no boundary condition, and let `ψ` be smooth and
-compactly supported in `Ω`. Then `ψ u`, extended by zero, is a weak solution of
-`-div(a ∇w) = g` on the whole space for `g ∈ L²(ℝⁿ)` given almost everywhere by
+/-- *A cutoff of a weak solution solves an equation on the whole space.* Let {lean}`a` be a
+coefficient field on the whole space with $`\|a(x)\| \le M` and $`x \mapsto a(x)` Lipschitz, both
+measured in the operator norm of its bilinear forms. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\operatorname{div}(a \nabla u) = f` in $`\Omega`, with $`f \in L^2(\Omega)` and no boundary
+condition, and let {lean}`ψ` be smooth and compactly supported in $`\Omega`. Then $`\psi u`,
+extended by zero, is a weak solution of $`-\operatorname{div}(a \nabla w) = g` on the whole space
+for $`g \in L^2(\mathbb{R}^n)` given almost everywhere by
 
-`g = ψ f - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)`, extended by zero.
+$`g = \psi f - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`,
+extended by zero.
 
-No ellipticity and no regularity of `∂Ω` is needed. This is the case `H = ℝⁿ` of
-`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`. -/
+No ellipticity and no regularity of $`\partial\Omega` is needed. This is the case
+$`H = \mathbb{R}^n` of
+{name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul_of_mem`. -/
 theorem exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hK : LipschitzWith K fun x => matrixBilinearForm (a x))
@@ -760,16 +792,17 @@ theorem exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul
     hψc (inter_subset_left.trans hts) hN _ _ hmem
   simpa only [Opens.coe_top, Measure.restrict_univ] using h
 
-/-- **Localizing a weak solution to the whole space.** Let `a` be a coefficient field on the
-whole space with `‖a(x)‖ ≤ M` and `x ↦ a(x)` Lipschitz, both measured in the operator norm of its
-bilinear forms. Let `u ∈ H¹(Ω)` be a weak solution of `-div(a ∇u) = f` in `Ω`, with
-`f ∈ L²(Ω)` and no boundary condition. Near any compact `S ⊆ Ω`, `u` agrees, in value and in
-gradient, with a weak solution `w ∈ H¹(ℝⁿ)` of an equation `-div(a ∇w) = g` on the whole space,
-with `g ∈ L²(ℝⁿ)` and `g = f` almost everywhere on `S`.
+/-- *Localizing a weak solution to the whole space.* Let {lean}`a` be a coefficient field on the
+whole space with $`\|a(x)\| \le M` and $`x \mapsto a(x)` Lipschitz, both measured in the operator
+norm of its bilinear forms. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\operatorname{div}(a \nabla u) = f` in $`\Omega`, with $`f \in L^2(\Omega)` and no boundary
+condition. Near any compact $`S \subseteq \Omega`, {lean}`u` agrees, in value and in gradient, with
+a weak solution $`w \in H^1(\mathbb{R}^n)` of an equation $`-\operatorname{div}(a \nabla w) = g` on
+the whole space, with $`g \in L^2(\mathbb{R}^n)` and $`g = f` almost everywhere on {lean}`S`.
 
-One may take for `w` the product of `u` with a smooth cutoff equal to one near `S` and compactly
-supported in `Ω`, extended by zero
-(`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul`). This is the device
+One may take for $`w` the product of {lean}`u` with a smooth cutoff equal to one near {lean}`S` and
+compactly supported in $`\Omega`, extended by zero
+({name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_extendByZeroL_contDiffSMul`). This is the device
 that reduces interior regularity to regularity on the whole space. -/
 theorem exists_isWeakSolutionDirichlet_top_ae_eq_on_of_isCompact
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
@@ -808,14 +841,17 @@ section HigherOrderExtension
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
 local notation "E" => EuclideanSpace ℝ ι
 
-/-- **The localized equation with a given forcing in `W^{k,2}`.** Let `a` be a coefficient field on
-the whole space whose bilinear form is bounded and Lipschitz, let `Ω ⊆ H`, and let the first-order
-part `u` of `U ∈ W^{k+1,2}(Ω)` solve `-div(a ∇u) = F` in `Ω` with `F ∈ W^{k,2}(Ω)`. Let `ψ` be a
-smooth compactly supported cutoff with `tsupport ψ ∩ H ⊆ Ω` and `ψ u ∈ H¹₀(Ω)`, and let
-`q ∈ W^{k,2}(Ω)` have the value of the localized forcing
-`ψ F - ⟨∇u, a ∇ψ⟩ - ⟨∇ψ, a ∇u⟩ - u div(a ∇ψ)`. Then the zero extension of `ψ u` belongs to
-`H¹₀(H)` and solves a Dirichlet problem on `H` whose forcing, the zero extension of `q`, lies in
-`W^{k,2}(H)` with the norm of `q`. -/
+/-- *The localized equation with a given forcing in $`W^{k,2}`.* Let {lean}`a` be a coefficient
+field on the whole space whose bilinear form is bounded and Lipschitz, let $`\Omega \subseteq H`,
+and let the first-order part $`u` of $`U \in W^{k+1,2}(\Omega)` solve
+$`-\operatorname{div}(a \nabla u) = F` in $`\Omega` with $`F \in W^{k,2}(\Omega)`. Let {lean}`ψ` be
+a smooth compactly supported cutoff with $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega`
+and $`\psi u \in H^1_0(\Omega)`, and let $`q \in W^{k,2}(\Omega)` have the value of the localized
+forcing
+$`\psi F - \langle \nabla u, a \nabla\psi \rangle - \langle \nabla\psi, a \nabla u \rangle - u \operatorname{div}(a \nabla\psi)`.
+Then the zero extension of $`\psi u` belongs to $`H^1_0(H)` and solves a Dirichlet problem on
+{lean}`H` whose forcing, the zero extension of {lean}`q`, lies in $`W^{k,2}(H)` with the norm of
+{lean}`q`. -/
 theorem exists_isWeakSolutionDirichlet_value_ae_eq_indicator_and_norm_eq {H : Opens E} {M : ℝ}
     {L : ℝ≥0} (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hL : LipschitzWith L (fun x ↦ matrixBilinearForm (a x))) (hΩH : Omega ≤ H) {k : ℕ}
@@ -853,12 +889,12 @@ theorem exists_isWeakSolutionDirichlet_value_ae_eq_indicator_and_norm_eq {H : Op
     · rw [indicator_of_notMem hx, indicator_of_notMem hx]
   exact ⟨w, G, hval ▸ hw, hwv, hGn⟩
 
-/-- Let `u ∈ H^{k+1}(Ω)` solve `-div(a ∇u) = F` in `Ω` with `F ∈ H^k(Ω)`,
-where `a` has entries of class `Cᵏ⁺¹` and its associated bilinear form is bounded and Lipschitz,
-and let `Ω ⊆ H`. If `ψ` is a smooth compactly supported cutoff with
-`tsupport ψ ∩ H ⊆ Ω` and `ψ u ∈ H¹₀(Ω)`, then the zero extension of `ψ u` belongs to
-`H¹₀(H)`, solves a Dirichlet problem on `H` with forcing in `H^k(H)`, and agrees with
-`ψ u` on `Ω`. -/
+/-- Let $`u \in H^{k+1}(\Omega)` solve $`-\operatorname{div}(a \nabla u) = F` in $`\Omega` with
+$`F \in H^k(\Omega)`, where {lean}`a` has entries of class $`C^{k+1}` and its associated bilinear
+form is bounded and Lipschitz, and let $`\Omega \subseteq H`. If {lean}`ψ` is a smooth compactly
+supported cutoff with $`\operatorname{tsupport}(\psi) \cap H \subseteq \Omega` and
+$`\psi u \in H^1_0(\Omega)`, then the zero extension of $`\psi u` belongs to $`H^1_0(H)`, solves a
+Dirichlet problem on {lean}`H` with forcing in $`H^k(H)`, and agrees with $`\psi u` on $`\Omega`. -/
 theorem exists_isWeakSolutionDirichlet_value_ae_eq_indicator {H : Opens E} {M : ℝ} {L : ℝ≥0}
     (hM : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ M)
     (hL : LipschitzWith L (fun x ↦ matrixBilinearForm (a x)))

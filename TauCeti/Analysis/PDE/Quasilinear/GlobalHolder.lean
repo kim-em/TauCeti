@@ -12,83 +12,97 @@ import TauCeti.Analysis.PDE.Regularity.Inhomogeneous
 import TauCeti.Analysis.Sobolev.FiniteMeasure
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuous solutions of quasilinear Dirichlet problems
 
-Let `Ω ⊆ ℝⁿ` be a bounded Lipschitz domain, `n ≥ 1`, and let `A : Ω × ℝ → Mat(n, ℝ)` be a
-Carathéodory coefficient: `x ↦ A(x, s)` is measurable for every `s`, and `s ↦ A(x, s)` is
-continuous for almost every `x`. Suppose that every `A(·, s)` is uniformly elliptic and bounded
-with the same constants `0 < λ ≤ Λ`. Consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded Lipschitz domain, $`n \ge 1`, and let
+$`A : \Omega \times \mathbb{R} \to \operatorname{Mat}(n, \mathbb{R})` be a Carathéodory coefficient:
+$`x \mapsto A(x, s)` is measurable for every $`s`, and $`s \mapsto A(x, s)` is continuous for almost
+every $`x`. Suppose that every $`A(\cdot, s)` is uniformly elliptic and bounded with the same
+constants $`0 < \lambda \le \Lambda`. Consider the quasilinear Dirichlet problem
 
-`-div (A(x, u) ∇u) = f + div F` in `Ω`, `u = G` on `∂Ω`,
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` in $`\Omega`, $`u = G` on
+$`\partial\Omega`,
 
-with `f ∈ Lʳ(Ω)`, `r > 1`, `r > n/2`, `F ∈ L^q(Ω; ℝⁿ)`, `q > 2`, `q > n`, and boundary values `G`
-bounded by `K₀` and `K₁`-Lipschitz on `Ω`, attained in the sense that `u - g ∈ H¹₀(Ω)` for some
-`g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Its weak form is
+with $`f \in L^r(\Omega)`, $`r > 1`, $`r > n/2`, $`F \in L^q(\Omega; \mathbb{R}^n)`, $`q > 2`,
+$`q > n`, and boundary values $`G` bounded by $`K_0` and $`K_1`-Lipschitz on $`\Omega`, attained in
+the sense that $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)` whose value is $`G` almost
+everywhere on $`\Omega`. Its weak form is
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω ⟨F, ∇φ⟩` for every `φ ∈ H¹₀(Ω)`.
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} \langle F, \nabla\varphi\rangle`
+for every $`\varphi \in H^1_0(\Omega)`.
 
-This file proves that every weak solution agrees almost everywhere on `Ω` with a function that is
-`α`-Hölder on `Ω` with constant
+This file proves that every weak solution agrees almost everywhere on $`\Omega` with a function that
+is $`\alpha`-Hölder on $`\Omega` with constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`,
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`,
 
-for every exponent `α` with `0 < α < min α₀ (2 - n/r) (1 - n/q)`, where `α₀ > 0` is a boundary De
-Giorgi exponent depending only on `Ω`, `λ` and `Λ`, not on `r` and `q`, and `C` depends on these
-and on `r`, `q` and `α` (`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`). This
-is the range of exponents of the linear estimate. In particular the estimate does not depend on `A`
-beyond its ellipticity constants, and it holds for every weak solution, whether or not the problem
-has only one. The supremum of `|u|` obeys the same bound, so `u` agrees
-almost everywhere with an element of the Hölder space `C^{0,α}(Ω)` whose norm is at most
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`
-(`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_quasilinear`). Weak solutions exist in
-every dimension, so the problem has a weak solution with such a Hölder representative, in the
-`Set.IsLipschitzDomain` namespace
-(`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith`). Such a
-function extends uniquely to a Hölder function on the closure of `Ω`. A coefficient that is
-uniformly elliptic on `closure Ω`, and on each bounded range of `s` Hölder in `x` and Lipschitz in
-`s`, is a Carathéodory coefficient satisfying these hypotheses
-(`TauCeti.PDE.caratheodory_of_holderOnWith`).
+for every exponent $`\alpha` with $`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`, where
+$`\alpha_0 > 0` is a boundary De Giorgi exponent depending only on $`\Omega`, $`\lambda` and
+$`\Lambda`, not on $`r` and $`q`, and $`C` depends on these and on $`r`, $`q` and $`\alpha`
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`). This is the range of
+exponents of the linear estimate. In particular the estimate does not depend on $`A` beyond its
+ellipticity constants, and it holds for every weak solution, whether or not the problem has only
+one. The supremum of $`|u|` obeys the same bound, so $`u` agrees almost everywhere with an element
+of the Hölder space $`C^{0,\alpha}(\Omega)` whose norm is at most
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`
+({forward}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_quasilinear`). Weak solutions exist
+in every dimension, so the problem has a weak solution with such a Hölder representative, in the
+{name}`Set.IsLipschitzDomain` namespace
+({forward (full := Set.IsLipschitzDomain.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith)}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith`).
+Such a function extends uniquely to a Hölder function on the closure of $`\Omega`. A coefficient
+that is uniformly elliptic on $`\operatorname{closure}(\Omega)`, and on each bounded range of $`s`
+Hölder in $`x` and Lipschitz in $`s`, is a Carathéodory coefficient satisfying these hypotheses
+({forward}`TauCeti.PDE.caratheodory_of_holderOnWith`).
 
-The estimates are also stated normalized by the ellipticity constant: if `Λ ≤ ratio · λ`, then
-`α₀` and `C` depend on `ratio` in place of `λ` and `Λ`, and the bounds hold for every `λ > 0`,
-with the data `f` and `F` still entering divided by `λ`. In the `Set.IsLipschitzDomain` namespace
-these are `exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul`,
-`exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul`,
-`exists_ae_eq_extend_and_norm_le_quasilinear_of_le_mul` and
-`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith_of_le_mul`. The
-forms for fixed `λ, Λ` are the cases `ratio = Λ / λ`.
+The estimates are also stated normalized by the ellipticity constant: if
+$`\Lambda \le \operatorname{ratio} \cdot \lambda`, then $`\alpha_0` and $`C` depend on
+$`\operatorname{ratio}` in place of $`\lambda` and $`\Lambda`, and the bounds hold for every
+$`\lambda > 0`, with the data $`f` and $`F` still entering divided by $`\lambda`. In the
+{name}`Set.IsLipschitzDomain` namespace these are
+{forward (full := Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul)}`exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul`,
+{forward (full := Set.IsLipschitzDomain.exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul)}`exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul`,
+{forward (full := Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_quasilinear_of_le_mul)}`exists_ae_eq_extend_and_norm_le_quasilinear_of_le_mul`
+and
+{forward (full := Set.IsLipschitzDomain.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith_of_le_mul)}`exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith_of_le_mul`.
+The forms for fixed $`\lambda, \Lambda` are the cases $`\operatorname{ratio} = \Lambda / \lambda`.
 
-Two adapters feed the estimate. On `ℝⁿ`, for `f ∈ L^q(Ω)` with `q > n`, it applies with an
-exponent `r ≤ q` (`Set.IsLipschitzDomain.exists_le_and_ae_eq_and_holderOnWith_quasilinear`). A
-weak solution tested against test functions solves the equation against all of `H¹₀(Ω)`, in the
-form the estimate uses
-(`TauCeti.PDE.energyFormH1_quasilinear_eq_setIntegral_sub_setIntegral_neg_inner`).
+Two adapters feed the estimate. On $`\mathbb{R}^n`, for $`f \in L^q(\Omega)` with $`q > n`, it
+applies with an exponent $`r \le q`
+({forward}`Set.IsLipschitzDomain.exists_le_and_ae_eq_and_holderOnWith_quasilinear`). A weak solution
+tested against test functions solves the equation against all of $`H^1_0(\Omega)`, in the form the
+estimate uses
+({forward}`TauCeti.PDE.energyFormH1_quasilinear_eq_setIntegral_sub_setIntegral_neg_inner`).
 
 ## The argument
 
-A weak solution `u` solves the linear problem with the frozen coefficient `a(x) = A(x, u(x))`,
-which is measurable (`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`) and
-uniformly elliptic with the constants `λ, Λ`, so the global Hölder estimate for linear equations
-with measurable coefficients (`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`)
-applies to it. Its exponent and constant were chosen before the coefficient, which is why the
-bound is uniform in `A`. The normalized forms apply in the same way the linear estimate normalized
-by the ellipticity constant,
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`.
+A weak solution $`u` solves the linear problem with the frozen coefficient $`a(x) = A(x, u(x))`,
+which is measurable ({name}`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`) and
+uniformly elliptic with the constants $`\lambda, \Lambda`, so the global Hölder estimate for linear
+equations with measurable coefficients
+({name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`) applies to it. Its
+exponent and constant were chosen before the coefficient, which is why the bound is uniform in $`A`.
+The normalized forms apply in the same way the linear estimate normalized by the ellipticity
+constant, {name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence_of_le_mul`.
 
-For existence, the data define the functional `φ ↦ ∫_Ω f φ - ∫_Ω ⟨F, ∇φ⟩` on `H¹₀(Ω)`, continuous
-because `r > 2n/(n + 2)` (`TauCeti.W1p0.exists_strongDual_apply_eq_setIntegral_of_memLp`) and
-`q ≥ 2` (`TauCeti.PDE.divergenceForcing`). Schauder's theorem gives a weak solution
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), to which the
+For existence, the data define the functional
+$`\varphi \mapsto \int_{\Omega} f \varphi - \int_{\Omega} \langle F, \nabla\varphi\rangle` on
+$`H^1_0(\Omega)`, continuous because $`r > 2n/(n + 2)`
+({name}`TauCeti.W1p0.exists_strongDual_apply_eq_setIntegral_of_memLp`) and $`q \ge 2`
+({name}`TauCeti.PDE.divergenceForcing`). Schauder's theorem gives a weak solution
+({name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), to which the
 estimate applies.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.29 (the global Hölder estimate) and Section 11.3 (quasilinear equations by
   Schauder's theorem, with Hölder estimates uniform in the frozen coefficient).
-* M. Chipot, *Elliptic Equations: An Introductory Course*, Birkhäuser, 2009, Section 11.2.
+* M. Chipot, _Elliptic Equations: An Introductory Course_, Birkhäuser, 2009, Section 11.2.
 -/
 
 public section
@@ -104,25 +118,29 @@ open TauCeti TauCeti.PDE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Hölder continuity up to the boundary of weak solutions of quasilinear Dirichlet problems,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain,
-and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only
-on `Ω`, `ratio` and the normalization of the additive Haar measure `mu`, with the following
-property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `A` be a Carathéodory coefficient on `Ω` with every `A(·, s)`
-uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ`, and let `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, so that `u ∈ H¹(Ω)` is a weak
-solution of `-div (A(x, u) ∇u) = f + div F` with `u - g ∈ H¹₀(Ω)`, and the value `G` of `g` is
-bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Then `u` agrees almost everywhere on `Ω` with a
-function that is `α`-Hölder on `Ω` with constant
+/-- *Hölder continuity up to the boundary of weak solutions of quasilinear Dirichlet problems,
+normalized by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a
+bounded Lipschitz domain, and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega`, {lean}`ratio` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`A` be a Carathéodory coefficient on $`\Omega` with
+every $`A(\cdot, s)` uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, and let $`f`, $`F`, $`u`, $`g` and
+$`G` be as in {forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, so that
+$`u \in H^1(\Omega)` is a weak solution of
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` with
+$`u - g \in H^1_0(\Omega)`, and the value $`G` of $`g` is bounded by $`K_0` and $`K_1`-Lipschitz on
+$`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with a function that is $`\alpha`-Hölder
+on $`\Omega` with constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
 So the exponent and the constant are uniform over all coefficients whose ellipticity ratio is at
-most `ratio`, whatever their ellipticity constant `λ`. Compare
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, whose `α₀` and `C` depend on
-`λ` and `Λ` separately. -/
+most {lean}`ratio`, whatever their ellipticity constant $`\lambda`. Compare
+{forward}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, whose $`\alpha_0` and
+$`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul {ι : Type*} [Fintype ι]
     [DecidableEq ι] [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -163,24 +181,27 @@ theorem exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul {ι : Type*} [Fintyp
     ((Lp.aestronglyMeasurable _).apply_of_forall_of_continuousAt hAm
       (hAc.mono fun _ hx => hx.continuousAt)) hf hF hug hu hgG hG hG0
 
-/-- **Hölder continuity up to the boundary of weak solutions of quasilinear Dirichlet problems.**
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, a boundary De
-Giorgi exponent depending only on `Ω`, `λ`, `Λ` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α`
-be any exponent with `0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these
-quantities, such that the following holds. Let `A` be a
-Carathéodory coefficient on `Ω` with every `A(·, s)` uniformly elliptic with constants `λ, Λ`, let
-`f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `G` be bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Let
-`u ∈ H¹(Ω)` be a weak solution of `-div (A(x, u) ∇u) = f + div F` with boundary values `G`:
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω F · ∇φ` for every `φ ∈ H¹₀(Ω)`, and `u - g ∈ H¹₀(Ω)` for some
-`g ∈ H¹(Ω)` whose value is `G` almost everywhere on `Ω`. Then `u` agrees almost everywhere on `Ω`
-with a function that is `α`-Hölder on `Ω` with constant
+/-- *Hölder continuity up to the boundary of weak solutions of quasilinear Dirichlet problems.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, a boundary De Giorgi exponent depending only on $`\Omega`, $`\lambda`, $`\Lambda`
+and the normalization of the additive Haar measure {lean}`mu`, with the following property. Let
+$`r > 1` with $`r > n/2`, let $`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`A` be a Carathéodory coefficient on $`\Omega` with
+every $`A(\cdot, s)` uniformly elliptic with constants $`\lambda, \Lambda`, let $`f \in L^r(\Omega)`
+and $`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`G` be bounded by $`K_0` and $`K_1`-Lipschitz on
+$`\Omega`. Let $`u \in H^1(\Omega)` be a weak solution of
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` with boundary values $`G`:
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} F \cdot \nabla\varphi`
+for every $`\varphi \in H^1_0(\Omega)`, and $`u - g \in H^1_0(\Omega)` for some $`g \in H^1(\Omega)`
+whose value is $`G` almost everywhere on $`\Omega`. Then $`u` agrees almost everywhere on $`\Omega`
+with a function that is $`\alpha`-Hölder on $`\Omega` with constant
 
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
 The exponents are those of the linear estimate
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, and `α₀` does not depend on
-the data exponents `r` and `q`. -/
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_add_divergence`, and $`\alpha_0` does not
+depend on the data exponents $`r` and $`q`. -/
 theorem exists_ae_eq_and_holderOnWith_quasilinear {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -217,14 +238,15 @@ theorem exists_ae_eq_and_holderOnWith_quasilinear {ι : Type*} [Fintype ι] [Dec
   obtain ⟨C, hC, H⟩ := H hr hrn hq hqn hα hαα₀ hαr hαq
   exact ⟨C, hC, fun hA => H hA (div_mul_cancel₀ Lam (hA 0).pos.ne').ge⟩
 
-/-- **The global Hölder estimate for `f ∈ L^q(Ω)` with `q > n`, normalized by the ellipticity
-constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain, `n < q ≤ ∞`, and fix a bound
-`ratio` for the ellipticity ratio. Then the estimate of
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul` holds with an exponent
-`r ≤ q` for the right-hand side `f`, so that it applies to every `f ∈ L^q(Ω)`, and with the exponent
-`n + 2` for the divergence datum `F`, at one exponent `α ∈ (0, 1]` and with one constant `C > 0`
-depending only on `Ω`, `ratio`, `q` and the normalization of `mu`, for coefficients with
-ellipticity constants `λ ≤ Λ ≤ ratio · λ`, whatever `λ`. -/
+/-- *The global Hölder estimate for $`f \in L^q(\Omega)` with $`q > n`, normalized by the
+ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz
+domain, $`n < q \le \infty`, and fix a bound {lean}`ratio` for the ellipticity ratio. Then the
+estimate of {name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear_of_le_mul` holds
+with an exponent $`r \le q` for the right-hand side $`f`, so that it applies to every
+$`f \in L^q(\Omega)`, and with the exponent $`n + 2` for the divergence datum $`F`, at one exponent
+$`\alpha \in (0, 1]` and with one constant $`C > 0` depending only on $`\Omega`, {lean}`ratio`,
+{lean}`q` and the normalization of {lean}`mu`, for coefficients with ellipticity constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, whatever $`\lambda`. -/
 theorem exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul {ι : Type*} [Fintype ι]
     [DecidableEq ι] [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -267,12 +289,13 @@ theorem exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul {ι : Type*} 
   obtain ⟨C, hC, H⟩ := H hr hrn (by push_cast; linarith) hqn' hα hαα₀ hαr hαq
   exact ⟨r, α, C, hrq.le, hα, hαq.le.trans (sub_le_self _ (by positivity)), hC, H⟩
 
-/-- **The global Hölder estimate for `f ∈ L^q(Ω)` with `q > n`.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a
-bounded Lipschitz domain and `n < q ≤ ∞`. Then the estimate of
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear` holds with an exponent `r ≤ q` for
-the right-hand side `f`, so that it applies to every `f ∈ L^q(Ω)`, and with the exponent `n + 2`
-for the divergence datum `F`, at one exponent `α ∈ (0, 1]` and with one constant `C > 0` depending
-only on `Ω`, `λ`, `Λ`, `q` and the normalization of `mu`. -/
+/-- *The global Hölder estimate for $`f \in L^q(\Omega)` with $`q > n`.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain and $`n < q \le \infty`.
+Then the estimate of {name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear` holds
+with an exponent $`r \le q` for the right-hand side $`f`, so that it applies to every
+$`f \in L^q(\Omega)`, and with the exponent $`n + 2` for the divergence datum $`F`, at one exponent
+$`\alpha \in (0, 1]` and with one constant $`C > 0` depending only on $`\Omega`, $`\lambda`,
+$`\Lambda`, {lean}`q` and the normalization of {lean}`mu`. -/
 theorem exists_le_and_ae_eq_and_holderOnWith_quasilinear {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -305,21 +328,24 @@ theorem exists_le_and_ae_eq_and_holderOnWith_quasilinear {ι : Type*} [Fintype �
     hΩ.exists_le_and_ae_eq_and_holderOnWith_quasilinear_of_le_mul (mu := mu) hb (Lam / lam) hqn
   exact ⟨r, α, C, hrq, hα, hα1, hC, fun hA => H hA (div_mul_cancel₀ Lam (hA 0).pos.ne').ge⟩
 
-/-- **The global `C^{0,α}` estimate for weak solutions of quasilinear Dirichlet problems,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain,
-and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only
-on `Ω`, `ratio` and the normalization of the additive Haar measure `mu`, with the following
-property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `A` be a Carathéodory coefficient on `Ω` with every `A(·, s)`
-uniformly elliptic with constants `λ ≤ Λ ≤ ratio · λ`, and let `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`. Then `u` agrees almost
-everywhere on `Ω` with an element `v` of the Hölder space `C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for weak solutions of quasilinear Dirichlet problems,
+normalized by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a
+bounded Lipschitz domain, and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega`, {lean}`ratio` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`A` be a Carathéodory coefficient on $`\Omega` with
+every $`A(\cdot, s)` uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, and let $`f`, $`F`, $`u`, $`g` and
+$`G` be as in {name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`. Then $`u`
+agrees almost everywhere on $`\Omega` with an element $`v` of the Hölder space
+$`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`.
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`.
 
-Compare `Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_quasilinear`, whose `α₀` and `C`
-depend on `λ` and `Λ` separately. -/
+Compare {forward}`Set.IsLipschitzDomain.exists_ae_eq_extend_and_norm_le_quasilinear`, whose
+$`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_ae_eq_extend_and_norm_le_quasilinear_of_le_mul {ι : Type*} [Fintype ι]
     [DecidableEq ι] [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -359,21 +385,24 @@ theorem exists_ae_eq_extend_and_norm_le_quasilinear_of_le_mul {ι : Type*} [Fint
     ((Lp.aestronglyMeasurable _).apply_of_forall_of_continuousAt hAm
       (hAc.mono fun _ hx => hx.continuousAt)) hf hF hug hu hgG hG hG0
 
-/-- **The global `C^{0,α}` estimate for weak solutions of quasilinear Dirichlet problems.** Let
-`Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `λ`, `Λ` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, and let `α` be any exponent with
-`0 < α < min α₀ (2 - n/r) (1 - n/q)`. There is `C > 0`, depending only on these quantities, such
-that the following holds. Let `A`, `f`, `F`, `u`, `g` and `G` be as in
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, so that `u ∈ H¹(Ω)` is a weak
-solution of `-div (A(x, u) ∇u) = f + div F` with `u - g ∈ H¹₀(Ω)`, and the value `G` of `g` is
-bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Then `u` agrees almost everywhere on `Ω` with an
-element `v` of the Hölder space `C^{0,α}(Ω)` with
+/-- *The global $`C^{0,\alpha}` estimate for weak solutions of quasilinear Dirichlet problems.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`\alpha` be any exponent with
+$`0 < \alpha < \min \alpha_0 (2 - n/r) (1 - n/q)`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`A`, $`f`, $`F`, $`u`, $`g` and $`G` be as in
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`, so that
+$`u \in H^1(\Omega)` is a weak solution of
+$`-\operatorname{div}(A(x, u) \nabla u) = f + \operatorname{div}(F)` with
+$`u - g \in H^1_0(\Omega)`, and the value $`G` of $`g` is bounded by $`K_0` and $`K_1`-Lipschitz on
+$`\Omega`. Then $`u` agrees almost everywhere on $`\Omega` with an element $`v` of the Hölder space
+$`C^{0,\alpha}(\Omega)` with
 
-`‖v‖_{C^{0,α}(Ω)} ≤ C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`,
+$`\|v\|_{C^{0,\alpha}(\Omega)} \le C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`,
 
-a bound on the supremum of `|v|` as well as on its `α`-Hölder seminorm. It does not depend on `A`
-beyond its ellipticity constants, and it holds for every weak solution. -/
+a bound on the supremum of $`|v|` as well as on its $`\alpha`-Hölder seminorm. It does not depend on
+$`A` beyond its ellipticity constants, and it holds for every weak solution. -/
 theorem exists_ae_eq_extend_and_norm_le_quasilinear {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)}
@@ -409,21 +438,25 @@ theorem exists_ae_eq_extend_and_norm_le_quasilinear {ι : Type*} [Fintype ι] [D
   obtain ⟨C, hC, H⟩ := H hr hrn hq hqn hα hαα₀ hαr hαq
   exact ⟨C, hC, fun hA => H hA (div_mul_cancel₀ Lam (hA 0).pos.ne').ge⟩
 
-/-- **Existence of Hölder continuous weak solutions of quasilinear Dirichlet problems, with the
-estimate normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ⁺¹` be a bounded Lipschitz domain,
-and fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only on
-`Ω` and `ratio`, with the following property. Let `r > 1` with `r > (n + 1)/2`, let `q > 2` with
-`q > n + 1`, and let `α` be any exponent with `0 < α < min α₀ (2 - (n + 1)/r) (1 - (n + 1)/q)`.
-There is `C > 0`, depending only on these quantities, such that the following holds. Let `A` be a
-Carathéodory coefficient on `Ω` with every `A(·, s)` uniformly elliptic with constants
-`λ ≤ Λ ≤ ratio · λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ⁺¹)`, and let `g ∈ H¹(Ω)` have a value `G`
-that is bounded by `K₀` and `K₁`-Lipschitz on `Ω`. Then there is `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)`
-and
+/-- *Existence of Hölder continuous weak solutions of quasilinear Dirichlet problems, with the
+estimate normalized by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded Lipschitz domain, and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 > 0`, depending only on $`\Omega` and {lean}`ratio`, with the following
+property. Let $`r > 1` with $`r > (n + 1)/2`, let $`q > 2` with $`q > n + 1`, and let $`\alpha` be
+any exponent with $`0 < \alpha < \min \alpha_0 (2 - (n + 1)/r) (1 - (n + 1)/q)`. There is $`C > 0`,
+depending only on these quantities, such that the following holds. Let $`A` be a Carathéodory
+coefficient on $`\Omega` with every $`A(\cdot, s)` uniformly elliptic with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, let $`f \in L^r(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^{n+1})`, and let $`g \in H^1(\Omega)` have a value $`G` that is
+bounded by $`K_0` and $`K_1`-Lipschitz on $`\Omega`. Then there is $`u \in H^1(\Omega)` with
+$`u - g \in H^1_0(\Omega)` and
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω F · ∇φ` for every `φ ∈ H¹₀(Ω)`,
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} F \cdot \nabla\varphi`
+for every $`\varphi \in H^1_0(\Omega)`,
 
-which agrees almost everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with constant
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`. No uniqueness is claimed. -/
+which agrees almost everywhere on $`\Omega` with a function that is $`\alpha`-Hölder on $`\Omega`
+with constant $`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`. No
+uniqueness is claimed. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith_of_le_mul
     {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
@@ -487,19 +520,23 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_hold
     fun φ => (hu φ).trans (hℓ φ)
   exact ⟨u, hug, hu', hreg hA hratio hAm hAc hf hF hug hu' hgG hG hG0⟩
 
-/-- **Existence of Hölder continuous weak solutions of quasilinear Dirichlet problems.** Let
-`Ω ⊆ ℝⁿ⁺¹` be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending only on `Ω`, `λ`
-and `Λ`, with the following property. Let `r > 1` with `r > (n + 1)/2`, let `q > 2` with
-`q > n + 1`, and let `α` be any exponent with `0 < α < min α₀ (2 - (n + 1)/r) (1 - (n + 1)/q)`.
-There is `C > 0`, depending only on these quantities, such that the following holds. Let `A` be a
-Carathéodory coefficient on `Ω` with every `A(·, s)` uniformly elliptic with constants `λ, Λ`, let
-`f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ⁺¹)`, and let `g ∈ H¹(Ω)` have a value `G` that is bounded by `K₀`
-and `K₁`-Lipschitz on `Ω`. Then there is `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and
+/-- *Existence of Hölder continuous weak solutions of quasilinear Dirichlet problems.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda` and $`\Lambda`, with the following
+property. Let $`r > 1` with $`r > (n + 1)/2`, let $`q > 2` with $`q > n + 1`, and let $`\alpha` be
+any exponent with $`0 < \alpha < \min \alpha_0 (2 - (n + 1)/r) (1 - (n + 1)/q)`. There is $`C > 0`,
+depending only on these quantities, such that the following holds. Let $`A` be a Carathéodory
+coefficient on $`\Omega` with every $`A(\cdot, s)` uniformly elliptic with constants
+$`\lambda, \Lambda`, let $`f \in L^r(\Omega)` and $`F \in L^q(\Omega; \mathbb{R}^{n+1})`, and let
+$`g \in H^1(\Omega)` have a value $`G` that is bounded by $`K_0` and $`K_1`-Lipschitz on $`\Omega`.
+Then there is $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
 
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω F · ∇φ` for every `φ ∈ H¹₀(Ω)`,
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} F \cdot \nabla\varphi`
+for every $`\varphi \in H^1_0(\Omega)`,
 
-which agrees almost everywhere on `Ω` with a function that is `α`-Hölder on `Ω` with constant
-`C (‖f‖_{Lʳ(Ω)} / λ + ‖F‖_{L^q(Ω)} / λ + K₀ + K₁)`. No uniqueness is claimed. -/
+which agrees almost everywhere on $`\Omega` with a function that is $`\alpha`-Hölder on $`\Omega`
+with constant $`C (\|f\|_{L^r(\Omega)} / \lambda + \|F\|_{L^q(\Omega)} / \lambda + K_0 + K_1)`. No
+uniqueness is claimed. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_holderOnWith {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).IsLipschitzDomain E)
@@ -543,11 +580,11 @@ end Set.IsLipschitzDomain
 
 namespace TauCeti.PDE
 
-/-- **Carathéodory coefficients.** A coefficient field `A(x, s)` which is uniformly elliptic on
-`closure Ω` for every `s` and, on each range `s ∈ [-M, M]`, `α`-Hölder in `x ∈ closure Ω` and
-Lipschitz in `s`, satisfies on `Ω` the hypotheses of the existence and the global Hölder theorems
-for quasilinear equations: ellipticity, measurability in `x` for every `s` and continuity in `s` for
-almost every `x`. -/
+/-- *Carathéodory coefficients.* A coefficient field $`A(x, s)` which is uniformly elliptic on
+$`\operatorname{closure}(\Omega)` for every $`s` and, on each range $`s \in [-M, M]`,
+{lean}`α`-Hölder in $`x \in \operatorname{closure}(\Omega)` and Lipschitz in $`s`, satisfies on
+{lean}`Ω` the hypotheses of the existence and the global Hölder theorems for quasilinear equations:
+ellipticity, measurability in $`x` for every $`s` and continuity in $`s` for almost every $`x`. -/
 theorem caratheodory_of_holderOnWith {n : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {A : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {lam Lam : ℝ} {α : ℝ≥0} (hα : 0 < α)
@@ -573,15 +610,18 @@ theorem caratheodory_of_holderOnWith {n : ℕ} {Ω : Opens (EuclideanSpace ℝ (
   exact (hL x (subset_closure hx)).continuousOn.continuousAt
     (Icc_mem_nhds (by linarith [neg_abs_le s]) (by linarith [le_abs_self s]))
 
-/-- **The weak form against `H¹₀(Ω)`.** Let `A(x, s)` be a Carathéodory coefficient on `Ω` with
-every `A(·, s)` uniformly elliptic with constants `λ, Λ`, let `f ∈ L²(Ω)`, and let `c` be a constant
-with `G - c ∈ L²(Ω)`. If `u ∈ H¹(Ω)` solves `-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` against test
-functions, then it solves it against every `φ ∈ H¹₀(Ω)` with `G` replaced by `G - c`, in the form
-`∫_Ω ⟨A(x, u) ∇u, ∇φ⟩ = ∫_Ω f φ - ∫_Ω ⟨-(G - c), ∇φ⟩` of the global Hölder estimate
-`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`: constants have zero
+/-- *The weak form against $`H^1_0(\Omega)`.* Let $`A(x, s)` be a Carathéodory coefficient on
+{lean}`Ω` with every $`A(\cdot, s)` uniformly elliptic with constants $`\lambda, \Lambda`, let
+$`f \in L^2(\Omega)`, and let {lean}`c` be a constant with $`G - c \in L^2(\Omega)`. If
+$`u \in H^1(\Omega)` solves $`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div}(G)`
+against test functions, then it solves it against every $`\varphi \in H^1_0(\Omega)` with {lean}`G`
+replaced by $`G - c`, in the form
+$`\int_{\Omega} \langle A(x, u) \nabla u, \nabla\varphi\rangle = \int_{\Omega} f \varphi - \int_{\Omega} \langle-(G - c), \nabla\varphi\rangle`
+of the global Hölder estimate
+{name}`Set.IsLipschitzDomain.exists_ae_eq_and_holderOnWith_quasilinear`: constants have zero
 divergence. This is
-`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner` on `B = Ω`,
-for the coefficient frozen at `u`. -/
+{name}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner` on
+$`B = \Omega`, for the coefficient frozen at {lean}`u`. -/
 theorem energyFormH1_quasilinear_eq_setIntegral_sub_setIntegral_neg_inner {ι : Type*}
     [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Ω : Opens (EuclideanSpace ℝ ι)} {A : EuclideanSpace ℝ ι → ℝ → Matrix ι ι ℝ} {lam Lam : ℝ}

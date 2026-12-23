@@ -17,68 +17,75 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.InterBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay estimates at a flat boundary for Hölder coefficients
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on its boundary hyperplane, and write
-`B_t⁺ = B(z, t) ∩ H`. Let `u ∈ H¹(U)`, `B(z, R) ⊆ U`, vanish on `U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in H^1(U)`, $`B(z, R) \subseteq U`, vanish
+on $`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`,
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`,
 
-with coefficients `a` and a field `G` that are `α`-Hölder on `B(z, R)`, `a(z)` uniformly elliptic,
-and a scalar datum `f`: so `u` has zero boundary values on the flat part of the boundary. This file
-proves the decay estimates of Campanato's method at such boundary centres. If the data decay like
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r⁺} f² ≤ V (r / R)^{n+1+2γ}` and `∫_{B_R⁺} ‖∇u‖² ≤ V`, then for
-`ρ ≤ θ R`:
+with coefficients $`a` and a field $`G` that are $`\alpha`-Hölder on $`B(z, R)`, $`a(z)` uniformly
+elliptic, and a scalar datum $`f`: so $`u` has zero boundary values on the flat part of the
+boundary. This file proves the decay estimates of Campanato's method at such boundary centres. If
+the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r^+} f^2 \le V (r / R)^{n+1+2\gamma}` and
+$`\int_{B_R^+} \|\nabla u\|^2 \le V`, then for $`\rho \le \theta R`:
 
-* `∫_{B_ρ⁺} ‖∇u‖² ≤ C V (ρ / R)^{n+1}`
-  (`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith`), for all
-  `α > 0` and `γ > 0`;
-* `∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C V (ρ / R)^{n+1+2γ}`, where `p_ρ` is the multiple of `ν` closest to
-  `∇u` in `L²(B_ρ⁺)`, for every `0 < γ < 1` with `γ ≤ α`, in the `TauCeti.PDE` namespace:
-  `exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`.
+* $`\int_{B_{\rho}^+} \|\nabla u\|^2 \le C V (\rho / R)^{n+1}`
+  ({forward}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith`), for
+  all $`\alpha > 0` and $`\gamma > 0`;
+* $`\int_{B_{\rho}^+} \|\nabla u - p_{\rho}\|^2 \le C V (\rho / R)^{n+1+2\gamma}`, where $`p_{\rho}`
+  is the multiple of $`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`, for every
+  $`0 < \gamma < 1` with $`\gamma \le \alpha`, in the TauCeti.PDE namespace:
+  {forward (full := TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith)}`exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith`.
 
-Here `θ ∈ (0, 1]` and `C` depend only on `n`, `α`, `γ`, the ellipticity constants `λ`, `Λ` and a
-bound `M ≥ R^α [a]_α`. These are the variable-coefficient versions of the estimates for constant
-coefficients in `TauCeti.Analysis.PDE.Regularity.Boundary.ConstantCoefficientDecay`, and the
-boundary counterparts of the interior decay behind the Schauder estimate of
-`TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder`. Combined with the interior estimate,
-they are the input of the `C^{1,γ}` estimate up to a flat boundary.
+Here $`\theta \in (0, 1]` and $`C` depend only on $`n`, $`\alpha`, $`\gamma`, the ellipticity
+constants $`\lambda`, $`\Lambda` and a bound $`M \ge R^{\alpha} [a]_{\alpha}`. These are the
+variable-coefficient versions of the estimates for constant coefficients in
+{module}`TauCeti.Analysis.PDE.Regularity.Boundary.ConstantCoefficientDecay`, and the boundary
+counterparts of the interior decay behind the Schauder estimate of
+TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder. Combined with the interior estimate, they
+are the input of the $`C^{1,\gamma}` estimate up to a flat boundary.
 
 ## The argument
 
 The proof is Campanato's, by comparison with the problem frozen at the boundary centre.
 
-* **Comparison.** On `B_r⁺`, let `w` solve `-∂ᵢ(a(z)ⁱʲ ∂ⱼw) = 0` with the boundary values of `u`,
-  so that `u - w ∈ H¹₀(B_r⁺)`
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`).
-  Subtracting the zero extension of `u - w` from `u` extends `w` to `B(z, r)`, vanishing off `H`.
-  So the decay estimates for constant coefficients at a flat boundary
-  (`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` and
-  `TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`)
-  apply to it, and transfer to `u` up to `∫_{B_r⁺} ‖∇u - ∇w‖²`
-  (`TauCeti.PDE.setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le`, by
-  `TauCeti.MeasureTheory.setIntegral_norm_sub_sq_le_add_of_le`), which is of order
-  `r^{2α} K_a² ∫_{B_r⁺} ‖∇u‖²` plus the data term.
-* **Iteration.** As in the interior, four steps of Campanato's perturbation argument
-  (`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add` and
-  `TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`) raise
-  the decay: Morrey decay with exponent `n + 1 - γ`, Campanato decay with exponent `n + 1 + γ`,
-  Morrey decay with the full exponent `n + 1`, and Campanato decay with exponent `n + 1 + 2γ`.
-  The third step bounds the averages of `∇u` over the half-balls, by Campanato's estimate on the
-  half-space, which has density one half in the balls centred on its boundary
-  (`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`).
+* *Comparison.* On $`B_r^+`, let $`w` solve $`-\partial_i(a(z)^{ij} \partial_j w) = 0` with the
+  boundary values of $`u`, so that $`u - w \in H^1_0(B_r^+)`
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_sub_mem_w1p0Submodule_mul_norm_gradient_sub_le`).
+  Subtracting the zero extension of $`u - w` from $`u` extends $`w` to $`B(z, r)`, vanishing off
+  $`H`. So the decay estimates for constant coefficients at a flat boundary
+  ({name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sq_le` and
+  {name}`TauCeti.PDE.exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le`)
+  apply to it, and transfer to $`u` up to $`\int_{B_r^+} \|\nabla u - \nabla w\|^2`
+  ({forward}`TauCeti.PDE.setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le`, by
+  {name}`TauCeti.MeasureTheory.setIntegral_norm_sub_sq_le_add_of_le`), which is of order
+  $`r^{2\alpha} K_a^2 \int_{B_r^+} \|\nabla u\|^2` plus the data term.
+* *Iteration.* As in the interior, four steps of Campanato's perturbation argument
+  ({name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add` and
+  {name}`TauCeti.exists_le_mul_mul_div_rpow_of_le_mul_div_rpow_mul_add_of_le_mul_mul_div_rpow`)
+  raise the decay: Morrey decay with exponent $`n + 1 - \gamma`, Campanato decay with exponent
+  $`n + 1 + \gamma`, Morrey decay with the full exponent $`n + 1`, and Campanato decay with exponent
+  $`n + 1 + 2\gamma`. The third step bounds the averages of $`\nabla u` over the half-balls, by
+  Campanato's estimate on the half-space, which has density one half in the balls centred on its
+  boundary ({name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`).
 
 ## References
 
-* S. Campanato, *Equazioni ellittiche del II ordine e spazi `𝓛^{(2,λ)}`*, Ann. Mat. Pura Appl.
-  69 (1965), 321–381.
+* S. Campanato, _Equazioni ellittiche del II ordine e spazi $`\mathcal{L}^{(2,\lambda)}`_, Ann. Mat.
+  Pura Appl. 69 (1965), 321–381.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Sections 5.1 and 5.4 (Schauder estimates up to the
   boundary by Campanato's method).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 8.33 (the `C^{1,α}` estimate up to the boundary).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 8.33 (the $`C^{1,\alpha}` estimate up to the boundary).
 -/
 
 public section
@@ -96,18 +103,19 @@ variable {n : ℕ}
 
 section Comparison
 
-/-- **The frozen replacement on a half-ball.** Let `u ∈ H¹(U)` vanish on `U ∖ H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, let `ball z r ⊆ U`, let `a(z)` be uniformly elliptic
-with lower constant `λ`, let `a` and `G` be `α`-Hölder on `ball z r` with constants `K_a` and
-`K_G`, and let `f ∈ L²(B_r ∩ H)`. Then there is `W ∈ H¹(B_r)` vanishing on `B_r ∖ H` and solving
-the problem `-∂ᵢ(a(z)ⁱʲ ∂ⱼW) = 0` frozen at `z` weakly on `B_r ∩ H`, with
+/-- *The frozen replacement on a half-ball.* Let $`u \in H^1(U)` vanish on $`U \setminus H` and
+solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`, let
+{lean}`ball z r ⊆ U`, let $`a(z)` be uniformly elliptic with lower constant $`\lambda`, let
+{lean}`a` and {lean}`G` be {lean}`α`-Hölder on {lean}`ball z r` with constants $`K_a` and $`K_G`,
+and let $`f \in L^2(B_r \cap H)`. Then there is $`W \in H^1(B_r)` vanishing on $`B_r \setminus H`
+and solving the problem $`-\partial_i(a(z)^{ij} \partial_j W) = 0` frozen at {lean}`z` weakly on
+$`B_r \cap H`, with
 
-`∫_{B_r ∩ H} ‖∇u - ∇W‖² ≤
-  3 (1 + ω) (r^{2α} (K_a² ∫_{B_r ∩ H} ‖∇u‖² + K_G² r^{n+1}) + 4 r² ∫_{B_r ∩ H} f²) / λ²`,
+$`\int_{B_r \cap H} \|\nabla u - \nabla W\|^2 \le 3 (1 + \omega) (r^{2\alpha} (K_a^2 \int_{B_r \cap H} \|\nabla u\|^2 + K_G^2 r^{n+1}) + 4 r^2 \int_{B_r \cap H} f^2) / \lambda^2`,
 
-where `ω` is the volume of the unit ball. On `B_r ∩ H`, `W` is the frozen replacement with the
-boundary values of `u`; it is extended to `B_r` by subtracting from `u` the zero extension of the
-difference, which lies in `H¹₀(B_r ∩ H)`. -/
+where $`\omega` is the volume of the unit ball. On $`B_r \cap H`, $`W` is the frozen replacement
+with the boundary values of {lean}`u`; it is extended to $`B_r` by subtracting from {lean}`u` the
+zero extension of the difference, which lies in $`H^1_0(B_r \cap H)`. -/
 private theorem exists_frozen_ball_inter {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p volume U 2}
     {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -188,12 +196,14 @@ private theorem exists_frozen_ball_inter {U H : Opens (EuclideanSpace ℝ (Fin (
     exact sq_le_of_mul_le_mul_add_mul_add h.pos (norm_nonneg _) measureReal_nonneg
       (by positivity) hest hX hY hF
 
-/-- **Transferring decay from a comparison function on half-balls.** Let `u ∈ H¹(U)`,
-`ball z r ⊆ U`, `W ∈ H¹(B(z, r))` and `ρ ≤ r`, and write `B_t⁺ = B(z, t) ∩ H`. Suppose that `b`
-is at least as close to `∇u` in `L²(B_ρ⁺)` as `k`, and that `W` decays like
-`∫_{B_ρ⁺} ‖∇W - k‖² ≤ D q ∫_{B_r⁺} ‖∇W - c‖²` with `0 ≤ D` and `0 ≤ q ≤ 1`. Then `u` decays in the
-same way up to the distance `E = ∫_{B_r⁺} ‖∇u - ∇W‖²`:
-`∫_{B_ρ⁺} ‖∇u - b‖² ≤ 4 D q ∫_{B_r⁺} ‖∇u - c‖² + (4 D + 2) E`. -/
+/-- *Transferring decay from a comparison function on half-balls.* Let $`u \in H^1(U)`,
+{lean}`ball z r ⊆ U`, $`W \in H^1(B(z, r))` and $`\rho \le r`, and write $`B_t^+ = B(z, t) \cap H`.
+Suppose that {lean}`b` is at least as close to $`\nabla u` in $`L^2(B_{\rho}^+)` as {lean}`k`, and
+that {lean}`W` decays like
+$`\int_{B_{\rho}^+} \|\nabla W - k\|^2 \le D q \int_{B_r^+} \|\nabla W - c\|^2` with $`0 \le D` and
+$`0 \le q \le 1`. Then {lean}`u` decays in the same way up to the distance
+$`E = \int_{B_r^+} \|\nabla u - \nabla W\|^2`:
+$`\int_{B_{\rho}^+} \|\nabla u - b\|^2 \le 4 D q \int_{B_r^+} \|\nabla u - c\|^2 + (4 D + 2) E`. -/
 theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le
     {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
     {z b k c : EuclideanSpace ℝ (Fin (n + 1))} {r ρ D q : ℝ}
@@ -222,14 +232,17 @@ theorem setIntegral_ball_inter_norm_gradient_sub_sq_le_add_of_le
     (hWm.integrableOn_norm_sub_sq_of_subset hsS (ne_top_of_le_ne_top hS (measure_mono hsS)) k)
     ((hfm.sub hWm).integrable_norm_pow two_ne_zero) hbest hdecay
 
-/-- **Transferring both decay estimates from a comparison function on half-balls.** Let
-`u ∈ H¹(U)`, `ball z r ⊆ U` and `W ∈ H¹(B_r)`, write `B_t⁺ = B(z, t) ∩ H`, and suppose that `W`
-decays like `∫_{B_ρ⁺} ‖∇W‖² ≤ C₁ (ρ / r)^{n+1} ∫_{B_r⁺} ‖∇W‖²` and
-`∫_{B_ρ⁺} ‖∇W - p_ρ‖² ≤ C₂ (ρ / r)^{n+3} ∫_{B_r⁺} ‖∇W - t ν‖²` for every real `t`, where `p_ρ` is
-the multiple of `ν` closest to `∇W` in `L²(B_ρ⁺)`. Then `u` decays in the same way up to the
-distance `E = ∫_{B_r⁺} ‖∇u - ∇W‖²`:
-`∫_{B_ρ⁺} ‖∇u‖² ≤ 4 C₁ (ρ / r)^{n+1} ∫_{B_r⁺} ‖∇u‖² + (4 C₁ + 2) E`, and the same with `C₂`, the
-exponent `n + 3` and the distances to the multiples of `ν`. -/
+/-- *Transferring both decay estimates from a comparison function on half-balls.* Let
+$`u \in H^1(U)`, {lean}`ball z r ⊆ U` and $`W \in H^1(B_r)`, write $`B_t^+ = B(z, t) \cap H`, and
+suppose that {lean}`W` decays like
+$`\int_{B_{\rho}^+} \|\nabla W\|^2 \le C_1 (\rho / r)^{n+1} \int_{B_r^+} \|\nabla W\|^2` and
+$`\int_{B_{\rho}^+} \|\nabla W - p_{\rho}\|^2 \le C_2 (\rho / r)^{n+3} \int_{B_r^+} \|\nabla W - t \nu\|^2`
+for every real $`t`, where $`p_{\rho}` is the multiple of {lean}`ν` closest to $`\nabla W` in
+$`L^2(B_{\rho}^+)`. Then {lean}`u` decays in the same way up to the distance
+$`E = \int_{B_r^+} \|\nabla u - \nabla W\|^2`:
+$`\int_{B_{\rho}^+} \|\nabla u\|^2 \le 4 C_1 (\rho / r)^{n+1} \int_{B_r^+} \|\nabla u\|^2 + (4 C_1 + 2) E`,
+and the same with {lean}`C₂`, the exponent $`n + 3` and the distances to the multiples of {lean}`ν`.
+-/
 private theorem setIntegral_ball_inter_le_add_of_le {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {u : W1p volume U 2} {ν z : EuclideanSpace ℝ (Fin (n + 1))} {r ρ C₁ C₂ : ℝ}
     {W : W1p volume (⟨ball z r, isOpen_ball⟩ : Opens (EuclideanSpace ℝ (Fin (n + 1)))) 2}
@@ -261,15 +274,19 @@ private theorem setIntegral_ball_inter_le_add_of_le {U H : Opens (EuclideanSpace
     (k := 0) (c := 0) hball hρr hC₁ (pow_nonneg hq0 _) (pow_le_one₀ hq0 hq1) le_rfl
     (by simpa only [sub_zero] using hd₁)
 
-/-- **Comparison with the frozen problem on half-balls.** There is `A`, depending only on `n`,
-`λ` and `Λ`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie
-on its boundary hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and
-solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, let `ball z r ⊆ U`, let `a(z)` be uniformly
-elliptic with constants `λ`, `Λ`, let `a` and `G` be `α`-Hölder on `ball z r` with constants
-`K_a` and `K_G`, and let `f ∈ L²(B_r⁺)`. Write `Φ(t) = ∫_{B_t⁺} ‖∇u‖²` and
-`ψ(t) = ∫_{B_t⁺} ‖∇u - p_t‖²`, where `p_t` is the multiple of `ν` closest to `∇u` in `L²(B_t⁺)`, and
-`e = r^{2α} (K_a / λ)² Φ(r) + r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r⁺} f²`. Then for `0 < ρ ≤ r`,
-`Φ(ρ) ≤ A (ρ / r)^{n+1} Φ(r) + A e` and `ψ(ρ) ≤ A (ρ / r)^{n+3} ψ(r) + A e`. -/
+/-- *Comparison with the frozen problem on half-balls.* There is $`A`, depending only on {lean}`n`,
+$`\lambda` and $`\Lambda`, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and
+solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`, let
+$`\operatorname{ball}(z, r) \subseteq U`, let $`a(z)` be uniformly elliptic with constants
+$`\lambda`, $`\Lambda`, let $`a` and $`G` be $`\alpha`-Hölder on $`\operatorname{ball}(z, r)` with
+constants $`K_a` and $`K_G`, and let $`f \in L^2(B_r^+)`. Write
+$`\Phi(t) = \int_{B_t^+} \|\nabla u\|^2` and $`\psi(t) = \int_{B_t^+} \|\nabla u - p_t\|^2`, where
+$`p_t` is the multiple of $`\nu` closest to $`\nabla u` in $`L^2(B_t^+)`, and
+$`e = r^{2\alpha} (K_a / \lambda)^2 \Phi(r) + r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r^+} f^2`.
+Then for $`0 < \rho \le r`, $`\Phi(\rho) \le A (\rho / r)^{n+1} \Phi(r) + A e` and
+$`\psi(\rho) \le A (\rho / r)^{n+3} \psi(r) + A e`. -/
 private theorem exists_comparison_ball_inter (n : ℕ) (lam Lam : ℝ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {u : W1p volume U 2}
       {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -349,16 +366,18 @@ end Comparison
 
 section HalfBall
 
-/-- **Morrey decay with the full exponent from Campanato decay, at a flat boundary.** Let `κ > 0`
-and `θ ∈ (0, 1]`. There is `C₃`, depending only on `n`, `κ`, `θ` and `C₂`, such that the following
-holds. Let `z` lie on the boundary hyperplane of `H = {x | c₀ < ⟪x, ν⟫}`, let `g` be square
-integrable on `U ⊇ ball z R`, let `∫_{B_R ∩ H} ‖g‖² ≤ V`, and let
-`∫_{B_t ∩ H} ‖g - p_t‖² ≤ C₂ V (t / R)^{n+1+2κ}` for `0 < t ≤ θ R`, where `p_t` is the multiple of
-`ν` closest to `g` in `L²(B_t ∩ H)`. Then `∫_{B_t ∩ H} ‖g‖² ≤ C₃ V (t / R)^{n+1}` for
-`0 < t ≤ θ R`: the averages of `g` over the half-balls stay bounded. This is the case of the
-half-space, which has density one half in the balls centred on its boundary, of
-`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`, since the distance
-to the multiples of `ν` bounds the square mean oscillation. -/
+/-- *Morrey decay with the full exponent from Campanato decay, at a flat boundary.* Let
+$`\kappa > 0` and $`\theta \in (0, 1]`. There is $`C_3`, depending only on {lean}`n`, {lean}`κ`,
+{lean}`θ` and {lean}`C₂`, such that the following holds. Let $`z` lie on the boundary hyperplane of
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, let $`g` be square integrable on
+$`U \supseteq \operatorname{ball}(z, R)`, let $`\int_{B_R \cap H} \|g\|^2 \le V`, and let
+$`\int_{B_t \cap H} \|g - p_t\|^2 \le C_2 V (t / R)^{n+1+2\kappa}` for $`0 < t \le \theta R`, where
+$`p_t` is the multiple of $`\nu` closest to $`g` in $`L^2(B_t \cap H)`. Then
+$`\int_{B_t \cap H} \|g\|^2 \le C_3 V (t / R)^{n+1}` for $`0 < t \le \theta R`: the averages of $`g`
+over the half-balls stay bounded. This is the case of the half-space, which has density one half in
+the balls centred on its boundary, of
+{name}`TauCeti.MeasureTheory.exists_setIntegral_ball_inter_norm_sq_le_mul_div_pow`, since the
+distance to the multiples of $`\nu` bounds the square mean oscillation. -/
 private theorem exists_setIntegral_ball_inter_norm_sq_le_rpow {κ θ C₂ : ℝ} (hκ : 0 < κ)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC₂ : 0 ≤ C₂) :
     ∃ C₃ : ℝ, 0 ≤ C₃ ∧ ∀ {U : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -403,9 +422,10 @@ end HalfBall
 
 section Decay
 
-/-- **Morrey decay at a boundary centre.** For `α > 0` and `γ > 0` there are `θ ∈ (0, 1]` and
-`C`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and `M`, such that, in the setting of the main
-theorems, `∫_{B_ρ⁺} ‖∇u‖² ≤ C V (ρ / R)^{n+1-γ}` for `0 < ρ ≤ θ R`. -/
+/-- *Morrey decay at a boundary centre.* For $`\alpha > 0` and $`\gamma > 0` there are
+$`\theta \in (0, 1]` and $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`,
+$`\Lambda` and {lean}`M`, such that, in the setting of the main theorems,
+$`\int_{B_{\rho}^+} \|\nabla u\|^2 \le C V (\rho / R)^{n+1-\gamma}` for $`0 < \rho \le \theta R`. -/
 private theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_rpow {α : ℝ≥0} (hα : 0 < α)
     {γ : ℝ} (hγ : 0 < γ) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -452,11 +472,13 @@ private theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_rpow {α : ℝ
         (inter_subset_inter_left _ (ball_subset_ball hrR)) le_rfl))
       ((ball_subset_ball hrR).trans hball) hρ hρr).1
 
-/-- **Campanato decay at a boundary centre from a Morrey bound.** Let `α > 0`, `θ ∈ (0, 1]` and
-`L ≥ 0`, and let `τ < n + 3` with `τ ≤ 2α + β` and `τ ≤ n + 1 + 2γ`. There is `C`, depending only on
-`n`, `α`, `τ`, `λ`, `Λ`, `M`, `θ` and `L`, such that, in the setting of the main theorems, if
-`∫_{B_t⁺} ‖∇u‖² ≤ L V (t / R)^β` for `0 < t ≤ θ R`, then `∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C V (ρ / R)^τ` for
-`0 < ρ ≤ θ R`. -/
+/-- *Campanato decay at a boundary centre from a Morrey bound.* Let $`\alpha > 0`,
+$`\theta \in (0, 1]` and $`L \ge 0`, and let $`\tau < n + 3` with $`\tau \le 2\alpha + \beta` and
+$`\tau \le n + 1 + 2\gamma`. There is $`C`, depending only on {lean}`n`, {lean}`α`, {lean}`τ`,
+$`\lambda`, $`\Lambda`, {lean}`M`, {lean}`θ` and {lean}`L`, such that, in the setting of the main
+theorems, if $`\int_{B_t^+} \|\nabla u\|^2 \le L V (t / R)^{\beta}` for $`0 < t \le \theta R`, then
+$`\int_{B_{\rho}^+} \|\nabla u - p_{\rho}\|^2 \le C V (\rho / R)^{\tau}` for
+$`0 < \rho \le \theta R`. -/
 private theorem exists_setIntegral_ball_inter_norm_gradient_sub_le_rpow {α : ℝ≥0} (hα : 0 < α)
     {β γ τ : ℝ} (hτβ : τ ≤ 2 * (α : ℝ) + β) (hτγ : τ ≤ (n : ℝ) + 1 + 2 * γ)
     (hτ : τ < (n : ℝ) + 3) {lam Lam M θ L : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hL : 0 ≤ L) :
@@ -518,9 +540,10 @@ private theorem exists_setIntegral_ball_inter_norm_gradient_sub_le_rpow {α : �
         (Measure.restrict_mono (inter_subset_inter_left _ (ball_subset_ball (hrθ.trans hθR)))
           le_rfl)) ((ball_subset_ball (hrθ.trans hθR)).trans hball) hρ hρr).2
 
-/-- **Decay at a boundary centre.** Both decay estimates of the main theorems, with one `θ` and
-one `C`: the Morrey bound `∫_{B_ρ⁺} ‖∇u‖² ≤ C V (ρ / R)^{n+1}` and the Campanato bound
-`∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C V (ρ / R)^{n+1+2γ}` for `0 < ρ ≤ θ R`. -/
+/-- *Decay at a boundary centre.* Both decay estimates of the main theorems, with one $`\theta` and
+one $`C`: the Morrey bound $`\int_{B_{\rho}^+} \|\nabla u\|^2 \le C V (\rho / R)^{n+1}` and the
+Campanato bound $`\int_{B_{\rho}^+} \|\nabla u - p_{\rho}\|^2 \le C V (\rho / R)^{n+1+2\gamma}` for
+$`0 < \rho \le \theta R`. -/
 private theorem exists_decay_ball_inter_of_holderOnWith {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ)
     (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -579,22 +602,26 @@ private theorem exists_decay_ball_inter_of_holderOnWith {α : ℝ≥0} {γ : ℝ
   · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_left hC₃) hV0) (by positivity)
 
-/-- **Morrey decay of the gradient at a flat boundary, for Hölder coefficients.** Let `α > 0`
-and `γ > 0`. There are `θ ∈ (0, 1]` and `C ≥ 0`, depending only on `n`, `α`, `γ`, `λ`, `Λ` and
-`M`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z` lie on its
-boundary hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, that is
-`∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩ + ∫ f φ` for every test function `φ` on `U ∩ H`. Let `ball z R ⊆ U`, let
-`a(z)` be uniformly elliptic with constants `λ`, `Λ`, let `a` and `G` be `α`-Hölder on `ball z R`
-with constants `K_a` and `K_G`, the oscillation of `a` measured in the operator norm of the
-attached bilinear forms, where `K_a R^α ≤ M`, and let `f ∈ L²(B_R⁺)`. If the data decay like
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r⁺} f² ≤ V (r / R)^{n+1+2γ}` for `0 < r ≤ R` and
-`∫_{B_R⁺} ‖∇u‖² ≤ V`, then
+/-- *Morrey decay of the gradient at a flat boundary, for Hölder coefficients.* Let $`\alpha > 0`
+and $`\gamma > 0`. There are $`\theta \in (0, 1]` and $`C \ge 0`, depending only on {lean}`n`,
+{lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z` lie on its boundary
+hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and
+solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on $`U \cap H`, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle + \int f \varphi`
+for every test function $`\varphi` on $`U \cap H`. Let $`\operatorname{ball}(z, R) \subseteq U`, let
+$`a(z)` be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be
+{lean}`α`-Hölder on $`\operatorname{ball}(z, R)` with constants $`K_a` and $`K_G`, the oscillation
+of $`a` measured in the operator norm of the attached bilinear forms, where $`K_a R^{\alpha} \le M`,
+and let $`f \in L^2(B_R^+)`. If the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r^+} f^2 \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R`
+and $`\int_{B_R^+} \|\nabla u\|^2 \le V`, then
 
-`∫_{B_ρ⁺} ‖∇u‖² ≤ C V (ρ / R)^{n+1}` for `0 < ρ ≤ θ R`.
+$`\int_{B_{\rho}^+} \|\nabla u\|^2 \le C V (\rho / R)^{n+1}` for $`0 < \rho \le \theta R`.
 
-So the gradient stays bounded in `L²` mean up to the flat boundary. A datum `f ∈ L^q`, `q > n + 1`,
-decays as required with `γ = min α (1 - (n + 1) / q)`, by Hölder's inequality. -/
+So the gradient stays bounded in $`L^2` mean up to the flat boundary. A datum $`f \in L^q`,
+$`q > n + 1`, decays as required with $`\gamma = \min \alpha (1 - (n + 1) / q)`, by Hölder's
+inequality. -/
 theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith {α : ℝ≥0}
     (hα : 0 < α) {γ : ℝ} (hγ : 0 < γ) {lam Lam M : ℝ} :
     ∃ θ C : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 ≤ C ∧ ∀ {U H : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -634,24 +661,29 @@ theorem exists_setIntegral_ball_inter_norm_gradient_sq_le_of_holderOnWith {α : 
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge (by positivity)
     ((div_le_one hR).2 hrR) (by linarith [min_le_left γ (min (α : ℝ) (1 / 2))])) hV0
 
-/-- **Campanato decay of the gradient at a flat boundary, for Hölder coefficients.** Let
-`0 < γ < 1` with `γ ≤ α`. There are `θ ∈ (0, 1]` and `C ≥ 0`, depending only on `n`, `α`, `γ`,
-`λ`, `Λ` and `M`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `z`
-lie on its boundary hyperplane, and write `B_t⁺ = B(z, t) ∩ H`. Let `u ∈ H¹(U)` vanish on `U ∖ H`
-and solve `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` weakly on `U ∩ H`, that is
-`∫ ⟨a ∇u, ∇φ⟩ = ∫ ⟨G, ∇φ⟩ + ∫ f φ` for every test function `φ` on `U ∩ H`. Let `ball z R ⊆ U`, let
-`a(z)` be uniformly elliptic with constants `λ`, `Λ`, let `a` and `G` be `α`-Hölder on `ball z R`
-with constants `K_a` and `K_G`, the oscillation of `a` measured in the operator norm of the
-attached bilinear forms, where `K_a R^α ≤ M`, and let `f ∈ L²(B_R⁺)`. If the data decay like
-`r^{2α} K_G² r^{n+1} + 4 r² ∫_{B_r⁺} f² ≤ V (r / R)^{n+1+2γ}` for `0 < r ≤ R` and
-`∫_{B_R⁺} ‖∇u‖² ≤ V`, then for `0 < ρ ≤ θ R`
+/-- *Campanato decay of the gradient at a flat boundary, for Hölder coefficients.* Let
+$`0 < \gamma < 1` with $`\gamma \le \alpha`. There are $`\theta \in (0, 1]` and $`C \ge 0`,
+depending only on {lean}`n`, {lean}`α`, {lean}`γ`, $`\lambda`, $`\Lambda` and {lean}`M`, such that
+the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`z`
+lie on its boundary hyperplane, and write $`B_t^+ = B(z, t) \cap H`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and solve $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div} G` weakly on
+$`U \cap H`, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle = \int \langle G, \nabla \varphi \rangle + \int f \varphi`
+for every test function $`\varphi` on $`U \cap H`. Let $`\operatorname{ball}(z, R) \subseteq U`, let
+$`a(z)` be uniformly elliptic with constants $`\lambda`, $`\Lambda`, let $`a` and $`G` be
+{lean}`α`-Hölder on $`\operatorname{ball}(z, R)` with constants $`K_a` and $`K_G`, the oscillation
+of $`a` measured in the operator norm of the attached bilinear forms, where $`K_a R^{\alpha} \le M`,
+and let $`f \in L^2(B_R^+)`. If the data decay like
+$`r^{2\alpha} K_G^2 r^{n+1} + 4 r^2 \int_{B_r^+} f^2 \le V (r / R)^{n+1+2\gamma}` for $`0 < r \le R`
+and $`\int_{B_R^+} \|\nabla u\|^2 \le V`, then for $`0 < \rho \le \theta R`
 
-`∫_{B_ρ⁺} ‖∇u - p_ρ‖² ≤ C V (ρ / R)^{n+1+2γ}`,
+$`\int_{B_{\rho}^+} \|\nabla u - p_{\rho}\|^2 \le C V (\rho / R)^{n+1+2\gamma}`,
 
-where `p_ρ = (⟪(∇u)_{B_ρ⁺}, ν⟫ / ‖ν‖²) ν` is the multiple of `ν` closest to `∇u` in `L²(B_ρ⁺)`.
-This is the decay of the boundary excess behind the `C^{1,γ}` estimate up to a flat boundary on
-which `u` vanishes: in square mean, the gradient approaches a normal vector at the rate `ρ^γ`.
-For `f = 0` and `G` `α`-Hölder the exponent is `γ = α` for every `α < 1`. -/
+where $`p_{\rho} = (\langle (\nabla u)_{B_{\rho}^+}, \nu \rangle / \|\nu\|^2) \nu` is the multiple
+of $`\nu` closest to $`\nabla u` in $`L^2(B_{\rho}^+)`. This is the decay of the boundary excess
+behind the $`C^{1,\gamma}` estimate up to a flat boundary on which $`u` vanishes: in square mean,
+the gradient approaches a normal vector at the rate $`\rho^{\gamma}`. For $`f = 0` and $`G`
+{lean}`α`-Hölder the exponent is $`\gamma = \alpha` for every $`\alpha < 1`. -/
 theorem
     exists_setIntegral_ball_inter_norm_gradient_sub_inner_setAverage_div_smul_sq_le_of_holderOnWith
     {α : ℝ≥0} {γ : ℝ} (hγ : 0 < γ) (hγα : γ ≤ α) (hγ1 : γ < 1) {lam Lam M : ℝ} :

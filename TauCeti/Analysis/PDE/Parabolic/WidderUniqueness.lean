@@ -18,60 +18,65 @@ import TauCeti.Analysis.PDE.HeatKernel.GaussianGrowth
 import TauCeti.Analysis.PDE.Parabolic.TychonoffRepresentation
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Widder's uniqueness theorem for nonnegative solutions of the heat equation
 
-Functions `u : ℝ → ℝ → ℝ` take the time first, and the heat equation `∂ₜu = ∂ₓ²u` on the line
-reads `HasDerivAt (fun s ↦ u s x) (iteratedDeriv 2 (u t) x) t`.
+Functions $`u : \mathbb{R} \to \mathbb{R} \to \mathbb{R}` take the time first, and the heat equation
+$`\partial_t u = \partial_x^2 u` on the line reads
+$`\operatorname{HasDerivAt}(s \mapsto u(s, x), \operatorname{iteratedDeriv}(2, u(t), x), t)`.
 
 The Cauchy problem for the heat equation on the line has many solutions with the same initial
-values. Tychonoff's theorem singles out one of them by a growth condition. Widder's theorem does
-so by a sign condition: a nonnegative solution on `(0, T) × ℝ` with `∂ₓ²u` continuous there, which
-is itself continuous on `[0, T) × ℝ`, is determined by its initial values. Precisely,
-`y ↦ exp(-c y²) u(0, y)` is integrable for every `c > 1 / (4T)`, and
-`u(t, x) = ∫ K_t(x - y) u(0, y) dy` for `0 < t < T`. No growth condition on `u` is assumed.
-Nonnegativity cannot be dropped: Tychonoff's solution has zero initial values and is not zero, so
-it takes negative values in every strip `(0, T) × ℝ`.
+values. Tychonoff's theorem singles out one of them by a growth condition. Widder's theorem does so
+by a sign condition: a nonnegative solution on $`(0, T) \times \mathbb{R}` with $`\partial_x^2 u`
+continuous there, which is itself continuous on $`[0, T) \times \mathbb{R}`, is determined by its
+initial values. Precisely, $`y \mapsto \exp(-c y^2) u(0, y)` is integrable for every
+$`c > 1 / (4T)`, and $`u(t, x) = \int K_t(x - y) u(0, y) \, dy` for $`0 < t < T`. No growth
+condition on $`u` is assumed. Nonnegativity cannot be dropped: Tychonoff's solution has zero initial
+values and is not zero, so it takes negative values in every strip $`(0, T) \times \mathbb{R}`.
 
 ## The argument
 
 A nonnegative supersolution dominates the heat flow of its initial values
-(`TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_nonneg`). This gives the
-integrability, and shows that the difference `h` of `u` and the heat flow of `u(0, ·)` is a
-nonnegative solution with zero initial values. To see that `h = 0`, consider its time primitive
-`U(t, x) = ∫₀ᵗ h(r, x) dr`.
+({name}`TauCeti.PDE.integrable_and_heatCauchyPotential_le_of_nonneg`). This gives the
+integrability, and shows that the difference $`h` of $`u` and the heat flow of $`u(0, \cdot)` is a
+nonnegative solution with zero initial values. To see that $`h = 0`, consider its time primitive
+$`U(t, x) = \int_0^t h(r, x) \, dr`.
 
-* `U` is again a solution, with `∂ₜU = ∂ₓ²U = h`. For the space derivatives, put
-  `J(t, x) = ∫₀ˣ (x - y) h(t, y) dy`. By Taylor's formula
-  `∂ₜJ(t, x) = h(t, x) - h(t, 0) - x ∂ₓh(t, 0)`. In `J(t, x) - x J(t, 1)` the slope `∂ₓh(t, 0)`
-  cancels, so the fundamental theorem of calculus on `[0, t]` shows that `U(t, x) - J(t, x)` is an
-  affine function of `x`.
-* `U` lies in Tychonoff's class. Since `∂ₓ²U = h ≥ 0`, the function `U(t, ·)` is convex, so
-  `U(t, x)` is at most the average of `U(t, ·)` over `[x - 1, x + 1]`; and the integrals of
-  `h(r, ·)` over this interval are controlled by `∫ K_{t' - r}(y) h(r, y) dy ≤ h(t', 0)` for a fixed
-  later time `t'`.
+* $`U` is again a solution, with $`\partial_t U = \partial_x^2 U = h`. For the space derivatives,
+  put $`J(t, x) = \int_0^x (x - y) h(t, y) \, dy`. By Taylor's formula
+  $`\partial_t J(t, x) = h(t, x) - h(t, 0) - x \partial_x h(t, 0)`. In $`J(t, x) - x J(t, 1)` the
+  slope $`\partial_x h(t, 0)` cancels, so the fundamental theorem of calculus on $`[0, t]` shows
+  that $`U(t, x) - J(t, x)` is an affine function of $`x`.
+* $`U` lies in Tychonoff's class. Since $`\partial_x^2 U = h \ge 0`, the function $`U(t, \cdot)` is
+  convex, so $`U(t, x)` is at most the average of $`U(t, \cdot)` over $`[x - 1, x + 1]`; and the
+  integrals of $`h(r, \cdot)` over this interval are controlled by
+  $`\int K_{t' - r}(y) h(r, y) \, dy \le h(t', 0)` for a fixed later time $`t'`.
 
-Tychonoff's comparison principle now gives `U ≤ 0`, hence `U = 0` and `h = ∂ₜU = 0`.
+Tychonoff's comparison principle now gives $`U \le 0`, hence $`U = 0` and $`h = \partial_t U = 0`.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `integrable_exp_neg_mul_sq_mul_of_nonneg`: the initial values of a nonnegative supersolution on
-  `[0, T) × ℝ` are integrable against `exp(-c y²)` when `4cT > 1`.
-* `eq_zero_of_hasDerivAt_iteratedDeriv_two_of_nonneg`: a nonnegative solution with zero initial
-  values vanishes.
-* `eq_heatCauchyPotential_of_nonneg`: **Widder's uniqueness theorem**, a nonnegative solution is
-  the heat flow of its initial values.
-* `eq_of_hasDerivAt_iteratedDeriv_two_of_nonneg`: two nonnegative solutions with the same initial
-  values agree.
-* `exists_tychonoffSolution_neg`: Tychonoff's solution takes negative values in every strip
-  `(0, T) × ℝ`.
+* {forward (full := TauCeti.PDE.integrable_exp_neg_mul_sq_mul_of_nonneg)}`integrable_exp_neg_mul_sq_mul_of_nonneg`:
+  the initial values of a nonnegative supersolution on $`[0, T) \times \mathbb{R}` are integrable
+  against $`\exp(-c y^2)` when $`4cT > 1`.
+* {forward (full := TauCeti.PDE.eq_zero_of_hasDerivAt_iteratedDeriv_two_of_nonneg)}`eq_zero_of_hasDerivAt_iteratedDeriv_two_of_nonneg`:
+  a nonnegative solution with zero initial values vanishes.
+* {forward (full := TauCeti.PDE.eq_heatCauchyPotential_of_nonneg)}`eq_heatCauchyPotential_of_nonneg`:
+  *Widder's uniqueness theorem*, a nonnegative solution is the heat flow of its initial values.
+* {forward (full := TauCeti.PDE.eq_of_hasDerivAt_iteratedDeriv_two_of_nonneg)}`eq_of_hasDerivAt_iteratedDeriv_two_of_nonneg`:
+  two nonnegative solutions with the same initial values agree.
+* {forward (full := TauCeti.PDE.exists_tychonoffSolution_neg)}`exists_tychonoffSolution_neg`:
+  Tychonoff's solution takes negative values in every strip $`(0, T) \times \mathbb{R}`.
 
 ## References
 
-* D. V. Widder, *Positive temperatures on an infinite rod*, Trans. Amer. Math. Soc. 55
+* D. V. Widder, _Positive temperatures on an infinite rod_, Trans. Amer. Math. Soc. 55
   (1944), 85–95.
 * N. Eldredge and L. Saloff-Coste, *Widder's representation theorem for symmetric local Dirichlet
   spaces*, arXiv:1204.1926, introduction.
@@ -87,9 +92,10 @@ open MeasureTheory Real Set
 
 variable {u v : ℝ → ℝ → ℝ} {c s t T : ℝ}
 
-/-- **Gaussian growth of the initial values.** Let `T > 0`. If `u` is a nonnegative supersolution
-of the heat equation on `(0, T) × ℝ`, continuous on `[0, T) × ℝ`, then `y ↦ exp(-c y²) u(0, y)` is
-integrable for every `c` with `4cT > 1`. -/
+/-- *Gaussian growth of the initial values.* Let $`T > 0`. If {lean}`u` is a nonnegative
+supersolution of the heat equation on $`(0, T) \times \mathbb{R}`, continuous on
+$`[0, T) \times \mathbb{R}`, then $`y \mapsto \exp(-c y^2) u(0, y)` is integrable for every
+{lean}`c` with $`4cT > 1`. -/
 theorem integrable_exp_neg_mul_sq_mul_of_nonneg
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃r⦄, r ∈ Ioo 0 T → ∀ y, ContDiffAt ℝ 2 (u r) y)
@@ -128,8 +134,8 @@ include hcont
 
 include hcd hheat hreg
 
-/-- The time derivative of the second primitive `∫₀ˣ (x - y) u(t, y) dy` of a solution is the
-Taylor remainder `u(t, x) - u(t, 0) - x ∂ₓu(t, 0)`. -/
+/-- The time derivative of the second primitive $`\int_0^x (x - y) u(t, y) \, dy` of a solution is
+the Taylor remainder $`u(t, x) - u(t, 0) - x \partial_x u(t, 0)`. -/
 private theorem hasDerivAt_integral_sub_smul (ht : t ∈ Ioo 0 T) (x : ℝ) :
     HasDerivAt (fun r ↦ ∫ y in 0..x, (x - y) • u r y)
       (u t x - u t 0 - x * deriv (u t) 0) t := by
@@ -152,9 +158,9 @@ private theorem hasDerivAt_integral_sub_smul (ht : t ∈ Ioo 0 T) (x : ℝ) :
   simp only [sub_zero, smul_eq_mul] at hT ⊢
   linear_combination -hT
 
-/-- **Spatial representation of the time primitive.** For a solution with zero initial values,
-`U(t, x) = ∫₀ᵗ u(r, x) dr` is an affine function of `x` plus the second primitive
-`∫₀ˣ (x - y) u(t, y) dy`. -/
+/-- *Spatial representation of the time primitive.* For a solution with zero initial values,
+$`U(t, x) = \int_0^t u(r, x) \, dr` is an affine function of {lean}`x` plus the second primitive
+$`\int_0^x (x - y) u(t, y) \, dy`. -/
 private theorem timePrimitive_eq (hinit : ∀ y, u 0 y = 0) (ht : t ∈ Ico 0 T) (x : ℝ) :
     ∫ r in 0..t, u r x =
       (∫ r in 0..t, u r 0) + x * ((∫ r in 0..t, u r 1) - (∫ r in 0..t, u r 0) -
@@ -183,8 +189,8 @@ private theorem timePrimitive_eq (hinit : ∀ y, u 0 y = 0) (ht : t ∈ Ico 0 T)
   simp only [hinit, smul_zero, intervalIntegral.integral_zero, mul_zero, sub_zero] at h
   linear_combination h
 
-/-- The time primitive of a solution with zero initial values is `C²` in space, with second
-derivative `∂ₓ²U(t, x) = u(t, x)`. -/
+/-- The time primitive of a solution with zero initial values is $`C^2` in space, with second
+derivative $`\partial_x^2 U(t, x) = u(t, x)`. -/
 private theorem contDiff_and_iteratedDeriv_two_timePrimitive (hinit : ∀ y, u 0 y = 0)
     (ht : t ∈ Ico 0 T) :
     ContDiff ℝ 2 (fun x ↦ ∫ r in 0..t, u r x) ∧
@@ -222,9 +228,9 @@ variable
 
 include hcont hcd hheat hnn
 
-/-- **Unit-interval averages of a nonnegative solution.** If `0 < s < t < T`, then the integrals
-of `u(r, ·)` over `[x - 1, x + 1]` for `0 < r ≤ s` are at most a fixed multiple of
-`exp(x² / (2(t - s)))`. -/
+/-- *Unit-interval averages of a nonnegative solution.* If $`0 < s < t < T`, then the integrals
+of $`u(r, \cdot)` over $`[x - 1, x + 1]` for $`0 < r \le s` are at most a fixed multiple of
+$`\exp(x^2 / (2(t - s)))`. -/
 private theorem integral_slice_le {r : ℝ} (hr : r ∈ Ioc 0 s) (hst : s < t) (ht : t < T) (x : ℝ) :
     ∫ y in (x - 1)..(x + 1), u r y ≤
       (4 * π * t) ^ ((1 : ℝ) / 2) * exp ((4 * (t - s))⁻¹ * (2 * x ^ 2 + 2)) * u t 0 := by
@@ -275,9 +281,9 @@ private theorem integral_slice_le {r : ℝ} (hr : r ∈ Ioc 0 s) (hst : s < t) (
 
 include hreg
 
-/-- **The mean value bound for the time primitive.** The time primitive `U(s, ·)` of a nonnegative
-solution with zero initial values is convex, so `2 U(s, x)` is at most the integral of `U(s, ·)`
-over `[x - 1, x + 1]`. -/
+/-- *The mean value bound for the time primitive.* The time primitive $`U(s, \cdot)` of a
+nonnegative solution with zero initial values is convex, so $`2 U(s, x)` is at most the integral of
+$`U(s, \cdot)` over $`[x - 1, x + 1]`. -/
 private theorem two_mul_timePrimitive_le (hinit : ∀ y, u 0 y = 0) (hs : s ∈ Ioo 0 T) (x : ℝ) :
     2 * ∫ q in 0..s, u q x ≤ ∫ q in 0..s, ∫ y in (x - 1)..(x + 1), u q y := by
   obtain ⟨hU, hU₂⟩ := contDiff_and_iteratedDeriv_two_timePrimitive hcont hcd hheat hreg hinit
@@ -304,7 +310,7 @@ private theorem two_mul_timePrimitive_le (hinit : ∀ y, u 0 y = 0) (hs : s ∈ 
       (prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self)
   linarith
 
-/-- **Tychonoff's bound for the time primitive** of a nonnegative solution with zero initial
+/-- *Tychonoff's bound for the time primitive* of a nonnegative solution with zero initial
 values. -/
 private theorem exists_timePrimitive_le (hinit : ∀ y, u 0 y = 0) (hs : 0 < s) (hsT : s < T) :
     ∃ C a, ∀ r ∈ Icc 0 s, ∀ x, ∫ q in 0..r, u q x ≤ C * exp (a * x ^ 2) := by
@@ -341,9 +347,10 @@ private theorem exists_timePrimitive_le (hinit : ∀ y, u 0 y = 0) (hs : 0 < s) 
         rw [hb, exp_add]
         ring
 
-/-- **Widder's uniqueness theorem for zero initial values.** Let `u` be continuous on
-`[0, T) × ℝ` and, on `(0, T) × ℝ`, a nonnegative solution of `∂ₜu = ∂ₓ²u` which is `C²` in space
-with `∂ₓ²u` jointly continuous. If `u(0, ·) = 0`, then `u = 0` on `[0, T) × ℝ`. -/
+/-- *Widder's uniqueness theorem for zero initial values.* Let {lean}`u` be continuous on
+$`[0, T) \times \mathbb{R}` and, on $`(0, T) \times \mathbb{R}`, a nonnegative solution of
+$`\partial_t u = \partial_x^2 u` which is $`C^2` in space with $`\partial_x^2 u` jointly continuous.
+If $`u(0, \cdot) = 0`, then $`u = 0` on $`[0, T) \times \mathbb{R}`. -/
 theorem eq_zero_of_hasDerivAt_iteratedDeriv_two_of_nonneg (hinit : ∀ y, u 0 y = 0) :
     ∀ ⦃t⦄, t ∈ Ico 0 T → ∀ x, u t x = 0 := by
   intro t ht x
@@ -381,11 +388,12 @@ theorem eq_zero_of_hasDerivAt_iteratedDeriv_two_of_nonneg (hinit : ∀ y, u 0 y 
 
 end Nonneg
 
-/-- **Widder's uniqueness theorem.** Let `u` be continuous on `[0, T) × ℝ` and, on `(0, T) × ℝ`, a
-nonnegative solution of `∂ₜu = ∂ₓ²u` which is `C²` in space with `∂ₓ²u` jointly continuous. Then
-`u(t, ·)` is the heat flow of `u(0, ·)` for every `t ∈ [0, T)`. If `u` is jointly `C²` on
-`(0, T) × ℝ`, the continuity of `∂ₓ²u` is
-`ContDiffOn.continuousOn_iteratedDerivWithin_prod_right`. -/
+/-- *Widder's uniqueness theorem.* Let {lean}`u` be continuous on $`[0, T) \times \mathbb{R}` and,
+on $`(0, T) \times \mathbb{R}`, a nonnegative solution of $`\partial_t u = \partial_x^2 u` which is
+$`C^2` in space with $`\partial_x^2 u` jointly continuous. Then $`u(t, \cdot)` is the heat flow of
+$`u(0, \cdot)` for every $`t \in [0, T)`. If {lean}`u` is jointly $`C^2` on
+$`(0, T) \times \mathbb{R}`, the continuity of $`\partial_x^2 u` is
+{name}`ContDiffOn.continuousOn_iteratedDerivWithin_prod_right`. -/
 theorem eq_heatCauchyPotential_of_nonneg
     (hcont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hcd : ∀ ⦃r⦄, r ∈ Ioo 0 T → ∀ y, ContDiffAt ℝ 2 (u r) y)
@@ -442,9 +450,10 @@ theorem eq_heatCauchyPotential_of_nonneg
     rw [sub_zero] at h
     exact sub_nonneg.mpr h
 
-/-- **Nonnegative solutions are determined by their initial values.** Two nonnegative solutions
-of `∂ₜu = ∂ₓ²u` on `(0, T) × ℝ`, continuous on `[0, T) × ℝ` and `C²` in space with jointly
-continuous second derivative on `(0, T) × ℝ`, which agree at time `0`, agree on `[0, T) × ℝ`. -/
+/-- *Nonnegative solutions are determined by their initial values.* Two nonnegative solutions of
+$`\partial_t u = \partial_x^2 u` on $`(0, T) \times \mathbb{R}`, continuous on
+$`[0, T) \times \mathbb{R}` and $`C^2` in space with jointly continuous second derivative on
+$`(0, T) \times \mathbb{R}`, which agree at time $`0`, agree on $`[0, T) \times \mathbb{R}`. -/
 theorem eq_of_hasDerivAt_iteratedDeriv_two_of_nonneg
     (hucont : ContinuousOn (Function.uncurry u) (Ico 0 T ×ˢ univ))
     (hvcont : ContinuousOn (Function.uncurry v) (Ico 0 T ×ˢ univ))
@@ -462,8 +471,8 @@ theorem eq_of_hasDerivAt_iteratedDeriv_two_of_nonneg
   rw [eq_heatCauchyPotential_of_nonneg hucont hucd huheat hureg hunn ht x, funext hinit,
     ← eq_heatCauchyPotential_of_nonneg hvcont hvcd hvheat hvreg hvnn ht x]
 
-/-- **Nonnegativity cannot be dropped in Widder's theorem.** Tychonoff's solution, which has zero
-initial values and is not zero, takes negative values in every strip `(0, T) × ℝ`. -/
+/-- *Nonnegativity cannot be dropped in Widder's theorem.* Tychonoff's solution, which has zero
+initial values and is not zero, takes negative values in every strip $`(0, T) \times \mathbb{R}`. -/
 theorem exists_tychonoffSolution_neg (hT : 0 < T) :
     ∃ t ∈ Ioo 0 T, ∃ x, tychonoffSolution t x < 0 := by
   by_contra! hnn

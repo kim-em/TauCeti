@@ -20,57 +20,66 @@ import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Sobolev.WeakDeriv.Chain
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kellogg's theorem on a domain with `C^{2,α}` boundary
+# Kellogg's theorem on a domain with $`C^{2,\alpha}` boundary
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). This file proves Kellogg's theorem on `Ω`: for every `α`-Hölder `f`
-on `Ω`, the Dirichlet problem `Δu = f` in `Ω`, `u = 0` on `∂Ω`, has a solution in `C^{2,α}(Ω)`.
-In the language of the method of continuity, the Laplacian maps the elements of `C^{2,α}(Ω)`
-vanishing on `∂Ω` onto `C^{0,α}(Ω)` (`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`).
-This is the input from which the method of continuity solves the Dirichlet problem in `C^{2,α}`
-for every uniformly elliptic operator with Hölder coefficients and `c ≤ 0`
-(Gilbarg–Trudinger, Theorems 6.8 and 6.14).
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). This file proves Kellogg's theorem on
+$`\Omega`: for every $`\alpha`-Hölder $`f` on $`\Omega`, the Dirichlet problem $`\Delta u = f` in
+$`\Omega`, $`u = 0` on $`\partial\Omega`, has a solution in $`C^{2,\alpha}(\Omega)`. In the language
+of the method of continuity, the Laplacian maps the elements of $`C^{2,\alpha}(\Omega)` vanishing on
+$`\partial\Omega` onto $`C^{0,\alpha}(\Omega)`
+({forward}`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`). This is the input from
+which the method of continuity solves the Dirichlet problem in $`C^{2,\alpha}` for every uniformly
+elliptic operator with Hölder coefficients and $`c \le 0` (Gilbarg–Trudinger, Theorems 6.8 and
+6.14).
 
 ## The argument
 
-* **A classical solution.** A domain with `C^{2,α}` boundary is a Lipschitz domain, so every
-  boundary point admits a barrier (`Set.IsLipschitzDomain.exists_isBarrier`) and Perron's method
-  gives `v`, `C²` in `Ω`, continuous on `closure Ω`, zero on `∂Ω`, with `Δv = f` in `Ω`
-  (`TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`).
-* **A weak solution.** Such a `v` represents a weak solution `u ∈ H¹₀(Ω)` of `-Δu = -f`
-  (`TauCeti.PDE.exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn`).
-* **Regularity up to the boundary.** Near a frontier point, the classical `C^{2,α}` regularity up
-  to a `C^{2,α}` boundary of `TauCeti.Analysis.PDE.Regularity.Boundary.Curved.Classical` (in the
-  `TauCeti.PDE` namespace,
-  `exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary`), for
-  the divergence-form operator with `a = 1`, makes `Dv` and `D²v` `α`-Hölder on `Ω` near the
-  point. In the interior this is the interior Schauder regularity of `Δv = f`.
-* **Assembly.** These local Hölder bounds near the points of the compact set `closure Ω` patch to
-  Hölder bounds on `Ω` (`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`), which also bound
-  `Dv` and `D²v`; so `v` is an element of `C^{2,α}(Ω)` vanishing on `∂Ω`.
+* *A classical solution.* A domain with $`C^{2,\alpha}` boundary is a Lipschitz domain, so every
+  boundary point admits a barrier ({name}`Set.IsLipschitzDomain.exists_isBarrier`) and Perron's
+  method gives $`v`, $`C^2` in $`\Omega`, continuous on $`\operatorname{closure}(\Omega)`, zero on
+  $`\partial\Omega`, with $`\Delta v = f` in $`\Omega`
+  ({name}`TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`).
+* *A weak solution.* Such a $`v` represents a weak solution $`u \in H^1_0(\Omega)` of
+  $`-\Delta u = -f` ({name}`TauCeti.PDE.exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn`).
+* *Regularity up to the boundary.* Near a frontier point, the classical $`C^{2,\alpha}` regularity
+  up to a $`C^{2,\alpha}` boundary of
+  {module}`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.Classical` (in the TauCeti.PDE namespace,
+  {name (full := TauCeti.PDE.exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary)}`exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary`),
+  for the divergence-form operator with $`a = 1`, makes $`Dv` and $`D^2v` $`\alpha`-Hölder on
+  $`\Omega` near the point. In the interior this is the interior Schauder regularity of
+  $`\Delta v = f`.
+* *Assembly.* These local Hölder bounds near the points of the compact set
+  $`\operatorname{closure}(\Omega)` patch to Hölder bounds on $`\Omega`
+  ({name}`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`), which also bound $`Dv` and
+  $`D^2v`; so $`v` is an element of $`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega`.
 
 The Sobolev regularity theory supplies the boundary regularity here, where the classical proof
 transports Hölder estimates at a flat boundary to the domain (Gilbarg–Trudinger, Lemma 6.18).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_laplacian_of_continuousOn`:
-  `C^{2,α}` regularity up to `∂Ω` for `v` which is `C²` in `Ω`, continuous on `closure Ω` and zero
-  on `∂Ω`, with `Δv` locally `α`-Hölder: near each point of `closure Ω`, `Dv` and `D²v` are
-  `α`-Hölder on `Ω`.
-* `TauCeti.PDE.exists_contDiffOn_laplacian_eq_and_holderOnWith_iteratedFDeriv_two`: for `α`-Hölder
-  `f` on `Ω`, the solution of `Δv = f` in `Ω` vanishing on `∂Ω` has `α`-Hölder first and second
-  derivatives on `Ω`.
-* `TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`: Kellogg's theorem on `Ω`, in
-  `C^{2,α}(Ω)`.
+* {forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_laplacian_of_continuousOn`:
+  $`C^{2,\alpha}` regularity up to $`\partial\Omega` for $`v` which is $`C^2` in $`\Omega`,
+  continuous on $`\operatorname{closure}(\Omega)` and zero on $`\partial\Omega`, with $`\Delta v`
+  locally $`\alpha`-Hölder: near each point of $`\operatorname{closure}(\Omega)`, $`Dv` and $`D^2v`
+  are $`\alpha`-Hölder on $`\Omega`.
+* {forward}`TauCeti.PDE.exists_contDiffOn_laplacian_eq_and_holderOnWith_iteratedFDeriv_two`: for
+  $`\alpha`-Hölder $`f` on $`\Omega`, the solution of $`\Delta v = f` in $`\Omega` vanishing on
+  $`\partial\Omega` has $`\alpha`-Hölder first and second derivatives on $`\Omega`.
+* {forward}`TauCeti.CkHolderSpaceOn.surjective_laplacianL_comp_subtypeL`: Kellogg's theorem on
+  $`\Omega`, in $`C^{2,\alpha}(\Omega)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 6.14 and Lemma 6.18 (the Dirichlet problem in `C^{2,α}` on a `C^{2,α}` domain).
-* O. D. Kellogg, *On the derivatives of harmonic functions on the boundary*, Trans. Amer. Math.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Theorem
+  6.14 and Lemma 6.18 (the Dirichlet problem in $`C^{2,\alpha}` on a $`C^{2,\alpha}` domain).
+* O. D. Kellogg, _On the derivatives of harmonic functions on the boundary_, Trans. Amer. Math.
   Soc. 33 (1931), 486–510.
 -/
 
@@ -89,11 +98,12 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **First and second derivatives near a boundary point.** Let `Ω` have `C^{2,α}` boundary, let
-`f ∈ L²(Ω)` be `α`-Hölder on `closure Ω` near each of its points, and let `u ∈ H¹₀(Ω)` solve
-`-Δu = f` weakly. If `u` agrees almost everywhere on `Ω` with a function `v` that is `C²` on `Ω`,
-then near each frontier point `z` the first and second derivatives of `v` are `α`-Hölder on
-`Ω`. -/
+/-- *First and second derivatives near a boundary point.* Let {lean}`Ω` have $`C^{2,\alpha}`
+boundary, let $`f \in L^2(\Omega)` be {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` near
+each of its points, and let $`u \in H^1_0(\Omega)` solve $`-\Delta u = f` weakly. If {lean}`u`
+agrees almost everywhere on {lean}`Ω` with a function {lean}`v` that is $`C^2` on {lean}`Ω`, then
+near each frontier point {lean}`z` the first and second derivatives of {lean}`v` are
+{lean}`α`-Hölder on {lean}`Ω`. -/
 private theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_mem_frontier
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Opens E}
     (hbdry : (Ω : Set E).HasC2HolderBoundary α) {f : E → ℝ}
@@ -122,12 +132,14 @@ private theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_mem_frontie
   · exact ⟨C, holderOnWith_iteratedFDeriv_one_iff.2 h1⟩
   · exact ⟨C, h2⟩
 
-/-- **`C^{2,α}` regularity up to the boundary for solutions continuous up to it.** Let `0 < α < 1`,
-let `Ω ⊆ ℝ^{n+1}` be bounded with `C^{2,α}` boundary, and let `v` be `C²` in `Ω`, continuous on
-`closure Ω` and zero on `∂Ω`, such that `Δv` is `α`-Hölder in `Ω` near each point of `closure Ω`.
-Then so are the first and second derivatives of `v`: every point `x` of `closure Ω` has a
-neighbourhood `T` such that `D^{k+1}v` is `α`-Hölder on `T ∩ Ω` for `k ≤ 1`. Nothing is assumed of
-the derivatives of `v` at `∂Ω` (Gilbarg–Trudinger, Lemma 6.18). -/
+/-- *$`C^{2,\alpha}` regularity up to the boundary for solutions continuous up to it.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be bounded with $`C^{2,\alpha}`
+boundary, and let {lean}`v` be $`C^2` in {lean}`Ω`, continuous on {lean}`closure Ω` and zero on
+$`\partial\Omega`, such that $`\Delta v` is {lean}`α`-Hölder in {lean}`Ω` near each point of
+{lean}`closure Ω`. Then so are the first and second derivatives of {lean}`v`: every point {lean}`x`
+of {lean}`closure Ω` has a neighbourhood $`T` such that $`D^{k+1}v` is {lean}`α`-Hölder on
+$`T \cap \Omega` for $`k \le 1`. Nothing is assumed of the derivatives of {lean}`v` at
+$`\partial\Omega` (Gilbarg–Trudinger, Lemma 6.18). -/
 theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_laplacian_of_continuousOn
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hbdry : Ω.HasC2HolderBoundary α)
     (hb : Bornology.IsBounded Ω) {v : E → ℝ} (hv : ContDiffOn ℝ 2 v Ω)
@@ -176,10 +188,12 @@ theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_inter_of_laplacian_of_contin
     ⟨hx, by rwa [O.isOpen.interior_eq]⟩
   exact ⟨T, hT, hTC k hk⟩
 
-/-- **Kellogg's theorem on a domain with `C^{2,α}` boundary, for functions.** Let `0 < α < 1`, let
-`Ω ⊆ ℝ^{n+1}` be bounded with `C^{2,α}` boundary, and let `f` be `α`-Hölder on `Ω`. Then the
-Dirichlet problem `Δv = f` in `Ω`, `v = 0` on `∂Ω`, has a solution `v` which is `C²` in `Ω` and
-continuous on its closure, and whose first and second derivatives are `α`-Hölder on all of `Ω`. -/
+/-- *Kellogg's theorem on a domain with $`C^{2,\alpha}` boundary, for functions.* Let
+$`0 < \alpha < 1`, let $`\Omega \subseteq \mathbb{R}^{n+1}` be bounded with $`C^{2,\alpha}`
+boundary, and let {lean}`f` be {lean}`α`-Hölder on {lean}`Ω`. Then the Dirichlet problem
+$`\Delta v = f` in {lean}`Ω`, $`v = 0` on $`\partial\Omega`, has a solution $`v` which is $`C^2` in
+{lean}`Ω` and continuous on its closure, and whose first and second derivatives are {lean}`α`-Hölder
+on all of {lean}`Ω`. -/
 theorem exists_contDiffOn_laplacian_eq_and_holderOnWith_iteratedFDeriv_two {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hbdry : Ω.HasC2HolderBoundary α)
     (hb : Bornology.IsBounded Ω) {f : E → ℝ} {K : ℝ≥0} (hf : HolderOnWith K α f Ω) :
@@ -221,10 +235,11 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 -- the same instance for the submodule of `C^{2,α}(Ω)` so that the statement does not mix two
 -- instance paths, whose comparison unfolds the Hölder space and exceeds the heartbeat budget.
 attribute [local instance high] InnerProductSpace.toNormedSpace in
-/-- **Kellogg's theorem.** Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with
-`C^{2,α}` boundary. Then the Laplacian maps the elements of `C^{2,α}(Ω)` vanishing on `∂Ω` onto
-`C^{0,α}(Ω)`: the Dirichlet problem `Δu = f` in `Ω`, `u = 0` on `∂Ω`, has a solution
-`u ∈ C^{2,α}(Ω)` for every `f ∈ C^{0,α}(Ω)`. -/
+/-- *Kellogg's theorem.* Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a
+bounded open set with $`C^{2,\alpha}` boundary. Then the Laplacian maps the elements of
+$`C^{2,\alpha}(\Omega)` vanishing on $`\partial\Omega` onto $`C^{0,\alpha}(\Omega)`: the Dirichlet
+problem $`\Delta u = f` in {lean}`Ω`, $`u = 0` on $`\partial\Omega`, has a solution
+$`u \in C^{2,\alpha}(\Omega)` for every $`f \in C^{0,\alpha}(\Omega)`. -/
 theorem surjective_laplacianL_comp_subtypeL {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {Ω : Opens E} (hbdry : (Ω : Set E).HasC2HolderBoundary α)
     (hb : Bornology.IsBounded (Ω : Set E)) :

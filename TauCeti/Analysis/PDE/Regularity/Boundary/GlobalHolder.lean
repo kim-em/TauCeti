@@ -8,59 +8,66 @@ module
 public import TauCeti.Analysis.PDE.Regularity.Inhomogeneous
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Hölder estimate from decay at the boundary
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, `n ≥ 1`, and let
-`u ∈ H¹(Ω)` be a weak solution of
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in `Ω`
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in $`\Omega`
 
-with `f ∈ Lʳ(Ω)`, `r > 1`, `r > n/2`, and `F ∈ L^q(Ω; ℝⁿ)`, `q > 2`, `q > n`. De Giorgi's
-interior theorem (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`)
-makes `u` locally Hölder continuous in `Ω`, with a constant that blows up at `∂Ω`. This file
-proves that `u` is Hölder continuous up to the boundary, with one constant on all of `Ω`, as soon
-as `u` is bounded and decays like a power of the distance at the points of the complement:
-`|u| ≤ N (ρ / R)^α` on `Ω ∩ B(z, ρ)` for every `z ∉ Ω` and `0 < ρ ≤ R`. More precisely, the
-precise representative of the extension of `u` by zero is then `α`-Hölder on all of `ℝⁿ`
-(`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`), with
-a constant controlled by the bound of `u`, the constant `N` and the norms of the data, for every
-exponent `α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. Here `α₀` is De Giorgi's interior
-exponent, which depends only on `λ`, `Λ`, `n` and the Haar measure, not on `r` and `q`.
+with $`f \in L^r(\Omega)`, $`r > 1`, $`r > n/2`, and $`F \in L^q(\Omega; \mathbb{R}^n)`, $`q > 2`,
+$`q > n`. De Giorgi's interior theorem
+({name (scope := "TauCeti.Analysis.PDE.Regularity.LowerOrder")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`)
+makes $`u` locally Hölder continuous in $`\Omega`, with a constant that blows up at
+$`\partial\Omega`. This file proves that $`u` is Hölder continuous up to the boundary, with one
+constant on all of $`\Omega`, as soon as $`u` is bounded and decays like a power of the distance at
+the points of the complement: $`|u| \le N (\rho / R)^{\alpha}` on $`\Omega \cap B(z, \rho)` for
+every $`z \notin \Omega` and $`0 < \rho \le R`. More precisely, the precise representative of the
+extension of $`u` by zero is then $`\alpha`-Hölder on all of $`\mathbb{R}^n`
+({forward}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`),
+with a constant controlled by the bound of $`u`, the constant $`N` and the norms of the data, for
+every exponent $`\alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. Here
+$`\alpha_0` is De Giorgi's interior exponent, which depends only on $`\lambda`, $`\Lambda`, $`n` and
+the Haar measure, not on $`r` and $`q`.
 
-No regularity of `∂Ω` is assumed: the geometry of the domain enters only through the decay
-hypothesis. For a weak solution vanishing on `∂Ω`, the decay at a point `z ∉ Ω` is De Giorgi's
-boundary estimate, which needs the complement of `Ω` to have positive density in the balls
-`B(z, ρ)` (Gilbarg–Trudinger, Theorem 8.27); such an exterior density holds on every bounded
-Lipschitz domain. The bound on `u` is the global maximum principle (Gilbarg–Trudinger,
-Theorem 8.16). Together they give the case of zero boundary values of Gilbarg–Trudinger's global
-Hölder estimate, Theorem 8.29.
+No regularity of $`\partial\Omega` is assumed: the geometry of the domain enters only through the
+decay hypothesis. For a weak solution vanishing on $`\partial\Omega`, the decay at a point
+$`z \notin \Omega` is De Giorgi's boundary estimate, which needs the complement of $`\Omega` to have
+positive density in the balls $`B(z, \rho)` (Gilbarg–Trudinger, Theorem 8.27); such an exterior
+density holds on every bounded Lipschitz domain. The bound on $`u` is the global maximum principle
+(Gilbarg–Trudinger, Theorem 8.16). Together they give the case of zero boundary values of
+Gilbarg–Trudinger's global Hölder estimate, Theorem 8.29.
 
 ## The argument
 
 The proof combines the two estimates with
-`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem`. Its interior
+{name}`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem`. Its interior
 hypothesis is De Giorgi's interior oscillation estimate
-(`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence`) with the
-supremum of `|u|` on the ball in place of its scaled `L²` norm. The data terms of that estimate
-on a ball of radius `ρ ≤ R` carry the factors `ρ^(2 - n/r)` and `ρ^(1 - n/q)`; since the
-exponent `α` is at most both Morrey gains, they move to the outer scale `R`, where they enter
-through `K (s / R)^α`.
+({name}`TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_add_of_memLp_add_divergence`) with the
+supremum of $`|u|` on the ball in place of its scaled $`L^2` norm. The data terms of that estimate
+on a ball of radius $`\rho \le R` carry the factors $`\rho^{2 - n/r}` and $`\rho^{1 - n/q}`; since
+the exponent $`\alpha` is at most both Morrey gains, they move to the outer scale $`R`, where they
+enter through $`K (s / R)^{\alpha}`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`: the
-  global Hölder estimate for a bounded weak solution that decays at the points of the
-  complement of `Ω`.
-* `TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence_of_le_mul`:
-  the same estimate with `α₀` and `C` depending on the ellipticity constants only through a bound
-  `ratio` for `Λ / λ`. Dividing `a`, `f` and `F` by `λ` leaves the weak solutions unchanged and
-  normalizes the ellipticity constants to `1` and `ratio`.
+* {forward}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`:
+  the global Hölder estimate for a bounded weak solution that decays at the points of the complement
+  of $`\Omega`.
+* {forward}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence_of_le_mul`:
+  the same estimate with $`\alpha_0` and $`C` depending on the ellipticity constants only through a
+  bound $`\operatorname{ratio}` for $`\Lambda / \lambda`. Dividing $`a`, $`f` and $`F` by $`\lambda`
+  leaves the weak solutions unchanged and normalizes the ellipticity constants to $`1` and
+  $`\operatorname{ratio}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.16, 8.24, 8.27 and 8.29.
 -/
 
@@ -78,10 +85,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 namespace PDE
 
-/-- De Giorgi's interior oscillation estimate with the supremum in place of the `L²` norm: for
-every exponent `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`, if `|u| ≤ L` on
-`B(x₀, ρ) ⊆ Ω`, then on `B(x₀, s)`, `0 < s ≤ ρ/2`, the values of `u` lie in a closed ball of
-radius `C (s / ρ)^α (L + (ρ^(2 - n/r) ‖f‖_{Lʳ} + ρ^(1 - n/q) ‖F‖_{L^q}) / λ)`. -/
+/-- De Giorgi's interior oscillation estimate with the supremum in place of the $`L^2` norm: for
+every exponent $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`, if
+$`|u| \le L` on $`B(x_0, \rho) \subseteq \Omega`, then on $`B(x_0, s)`, $`0 < s \le \rho/2`, the
+values of $`u` lie in a closed ball of radius
+$`C (s / \rho)^{\alpha} \bigl(L + (\rho^{2 - n/r} \|f\|_{L^r} + \rho^{1 - n/q} \|F\|_{L^q}) / \lambda\bigr)`.
+-/
 private theorem exists_ae_mem_closedBall_of_ae_abs_value_le [Nonempty ι] {lam Lam : ℝ} :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
     2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ}, 0 < α → α < α₀ →
@@ -144,10 +153,11 @@ private theorem exists_ae_mem_closedBall_of_ae_abs_value_le [Nonempty ι] {lam L
   rw [Real.closedBall_eq_Icc]
   constructor <;> linarith [hx.1, hx.2]
 
-/-- Moving the data terms of De Giorgi's estimate on a ball of radius `ρ` to the outer scale
-`R ≥ ρ`: for `0 < s ≤ ρ ≤ R`, an exponent `α` below both powers `γ₁, γ₂`, and data
-`0 ≤ aᵢ ≤ Aᵢ`,
-`(s / ρ)^α (ρ^γ₁ a₁ + ρ^γ₂ a₂) / λ ≤ (s / R)^α (R^γ₁ A₁ + R^γ₂ A₂) / λ`. -/
+/-- Moving the data terms of De Giorgi's estimate on a ball of radius {lean}`ρ` to the outer scale
+$`R \ge \rho`: for $`0 < s \le \rho \le R`, an exponent {lean}`α` below both powers
+$`\gamma_1, \gamma_2`, and data $`0 \le a_i \le A_i`,
+$`(s / \rho)^{\alpha} (\rho^{\gamma_1} a_1 + \rho^{\gamma_2} a_2) / \lambda \le (s / R)^{\alpha} (R^{\gamma_1} A_1 + R^{\gamma_2} A_2) / \lambda`.
+-/
 private theorem div_rpow_mul_add_div_le {s ρ R α γ₁ γ₂ a₁ a₂ A₁ A₂ lam : ℝ} (hs : 0 < s)
     (hsρ : s ≤ ρ) (hρR : ρ ≤ R) (hαγ₁ : α ≤ γ₁) (hαγ₂ : α ≤ γ₂) (ha₁ : 0 ≤ a₁)
     (ha₂ : 0 ≤ a₂) (hA₁ : a₁ ≤ A₁) (hA₂ : a₂ ≤ A₂) (hlam : 0 ≤ lam) :
@@ -172,10 +182,12 @@ private theorem div_rpow_mul_add_div_le {s ρ R α γ₁ γ₂ a₁ a₂ A₁ A�
     _ = _ := by ring
 
 /-- The interior estimate in the form consumed by
-`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem`: for every exponent
-`0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`, if `|u| ≤ L` on `B(x₀, ρ) ⊆ Ω` with `ρ ≤ R`,
-then on `B(x₀, s)`, `0 < s ≤ ρ/2`, the values of `u` lie in a closed ball of radius
-`C (s / ρ)^α L + C ((R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ) (s / R)^α`. -/
+{name}`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem`: for every exponent
+$`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`, if $`|u| \le L` on
+$`B(x_0, \rho) \subseteq \Omega` with $`\rho \le R`, then on $`B(x_0, s)`, $`0 < s \le \rho/2`, the
+values of $`u` lie in a closed ball of radius
+$`C (s / \rho)^{\alpha} L + C \bigl((R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}) / \lambda\bigr) (s / R)^{\alpha}`.
+-/
 private theorem exists_ae_mem_closedBall_add_of_ae_abs_value_le [Nonempty ι] {lam Lam : ℝ} :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
     2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ}, 0 < α → α < α₀ →
@@ -214,10 +226,10 @@ private theorem exists_ae_mem_closedBall_add_of_ae_abs_value_le [Nonempty ι] {l
     (ENNReal.toReal_mono hF.eLpNorm_ne_top (eLpNorm_mono_measure F hmono)) h.pos.le
   nlinarith [mul_le_mul_of_nonneg_left hdat hC.le]
 
-/-- The constant of the global Hölder estimate: for `0 < α ≤ 1`, `R > 0` and nonnegative
-`C, M, N, D`, the constant `2 (5^α (N + C (N + M)) + C D + 8^α M) / R^α` of
-`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem` is at most
-`2 (13 + 6 C) R^(-α) (M + N + D)`. -/
+/-- The constant of the global Hölder estimate: for $`0 < \alpha \le 1`, $`R > 0` and nonnegative
+$`C, M, N, D`, the constant $`2 (5^{\alpha} (N + C (N + M)) + C D + 8^{\alpha} M) / R^{\alpha}` of
+{name}`TauCeti.MeasureTheory.holderWith_preciseRepresentative_of_forall_notMem` is at most
+$`2 (13 + 6 C) R^{-\alpha} (M + N + D)`. -/
 private theorem two_mul_rpow_add_div_le {α C R D : ℝ} {M N : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1)
     (hC : 0 ≤ C) (hR : 0 < R) (hD : 0 ≤ D) :
     2 * (5 ^ (α.toNNReal : ℝ) * (N + C.toNNReal * (N + M)) + (C * D).toNNReal +
@@ -240,10 +252,11 @@ private theorem two_mul_rpow_add_div_le {α C R D : ℝ} {M N : ℝ≥0} (hα : 
     mul_nonneg hC (add_nonneg hM hN), Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 5) α]
 
 /-- The bookkeeping of the constant in the global Hölder estimates under an exterior density
-condition: for nonnegative scales `K` and `T`, nonnegative `Cb`, `P` and `Q`, and `Cd ≥ -1`, if
-`M = Cb * T * P` and `N = Cd * (M + Q * T)`, then the constant `K * (M + N + Q * T)` of the
-covering step is at most `K * (1 + Cd) * (1 + Cb) * (P + Q) * T`. In the applications
-`K = C * R ^ (-α)` and `T` is the norm of the datum divided by the ellipticity constant. -/
+condition: for nonnegative scales {lean}`K` and {lean}`T`, nonnegative {lean}`Cb`, {lean}`P` and
+{lean}`Q`, and {lean}`Cd ≥ -1`, if {lean}`M = Cb * T * P` and {lean}`N = Cd * (M + Q * T)`, then the
+constant $`K \cdot (M + N + Q \cdot T)` of the covering step is at most
+{lean}`K * (1 + Cd) * (1 + Cb) * (P + Q) * T`. In the applications $`K = C \cdot R^{-\alpha}` and
+{lean}`T` is the norm of the datum divided by the ellipticity constant. -/
 theorem mul_add_add_le_mul_one_add_mul_one_add {K T Cb Cd P Q M N : ℝ} (hK : 0 ≤ K) (hT : 0 ≤ T)
     (hCb : 0 ≤ Cb) (hCd : -1 ≤ Cd) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hM : M = Cb * T * P)
     (hN : N = Cd * (M + Q * T)) :
@@ -256,25 +269,28 @@ theorem mul_add_add_le_mul_one_add_mul_one_add {K T Cb Cd P Q M N : ℝ} (hK : 0
       mul_le_mul_of_nonneg_left (by gcongr) (mul_nonneg hK (by linarith))
     _ = K * (1 + Cd) * (1 + Cb) * (P + Q) * T := by ring
 
-/-- **The global Hölder estimate from decay at the boundary.** Let `n ≥ 1` be the dimension. There
-is an exponent `α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and the normalization of the
-additive Haar measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2`
-with `q > n`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`,
-depending only on these quantities, such that the following holds. Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `λ, Λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, bounded by `M` on `Ω`. Suppose that
-`u` decays at the points of the complement of `Ω` with exponent `α`: for `z ∉ Ω` and
-`0 < ρ ≤ R`, `|u| ≤ N (ρ / R)^α` almost everywhere on `Ω ∩ B(z, ρ)`. Then the precise
-representative of the extension of `u` by zero is Hölder continuous on the whole space with
-exponent `α` and constant
+/-- *The global Hölder estimate from decay at the boundary.* Let $`n \ge 1` be the dimension. There
+is an exponent $`\alpha_0 \in (0, 1]`, depending only on $`\lambda`, $`\Lambda`, $`n` and the
+normalization of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1`
+with $`r > n/2`, let $`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`f \in L^r(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`, bounded by $`M` on $`\Omega`. Suppose that
+$`u` decays at the points of the complement of $`\Omega` with exponent $`\alpha`: for
+$`z \notin \Omega` and $`0 < \rho \le R`, $`|u| \le N (\rho / R)^{\alpha}` almost everywhere on
+$`\Omega \cap B(z, \rho)`. Then the precise representative of the extension of $`u` by zero is
+Hölder continuous on the whole space with exponent $`\alpha` and constant
 
-`C R^(-α) (M + N + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
+$`C R^{-\alpha} \bigl(M + N + (R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}) / \lambda\bigr)`.
 
-No regularity of `∂Ω` and of the coefficients beyond measurability is assumed: the geometry of
-the domain enters only through the decay hypothesis. De Giorgi's boundary estimate supplies that
-hypothesis for weak solutions vanishing on `∂Ω` when the complement of `Ω` has positive density at
-its points, and on a bounded domain the global maximum principle supplies the bound `M`. The
-exponent `α₀` is De Giorgi's interior exponent, the same for all data exponents `r` and `q`. -/
+No regularity of $`\partial\Omega` and of the coefficients beyond measurability is assumed: the
+geometry of the domain enters only through the decay hypothesis. De Giorgi's boundary estimate
+supplies that hypothesis for weak solutions vanishing on $`\partial\Omega` when the complement of
+$`\Omega` has positive density at its points, and on a bounded domain the global maximum principle
+supplies the bound $`M`. The exponent $`\alpha_0` is De Giorgi's interior exponent, the same for all
+data exponents $`r` and $`q`. -/
 theorem exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence [Nonempty ι]
     {lam Lam : ℝ} :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -350,24 +366,28 @@ theorem exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergenc
     rwa [hy', hDdef]
   · exact two_mul_rpow_add_div_le (M := M) (N := N) hα (hαα₀.le.trans hα₀1) hC.le hR hD
 
-/-- **The global Hölder estimate from decay at the boundary, normalized by the ellipticity
-constant.** Let `n ≥ 1` be the dimension and fix a bound `ratio` for the ellipticity ratio. There
-is an exponent `α₀ ∈ (0, 1]`, depending only on `ratio`, `n` and the normalization of the additive
-Haar measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with
-`q > n`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`, depending
-only on these quantities, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, bounded by `M` on `Ω`, that decays at
-the points of the complement of `Ω` with exponent `α`: for `z ∉ Ω` and `0 < ρ ≤ R`,
-`|u| ≤ N (ρ / R)^α` almost everywhere on `Ω ∩ B(z, ρ)`. Then the precise representative of the
-extension of `u` by zero is Hölder continuous on the whole space with exponent `α` and constant
+/-- *The global Hölder estimate from decay at the boundary, normalized by the ellipticity constant.*
+Let $`n \ge 1` be the dimension and fix a bound {lean}`ratio` for the ellipticity ratio. There is an
+exponent $`\alpha_0 \in (0, 1]`, depending only on {lean}`ratio`, $`n` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, let $`f \in L^r(\Omega)` and
+$`F \in L^q(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`, bounded by $`M` on $`\Omega`, that decays
+at the points of the complement of $`\Omega` with exponent $`\alpha`: for $`z \notin \Omega` and
+$`0 < \rho \le R`, $`|u| \le N (\rho / R)^{\alpha}` almost everywhere on $`\Omega \cap B(z, \rho)`.
+Then the precise representative of the extension of $`u` by zero is Hölder continuous on the whole
+space with exponent $`\alpha` and constant
 
-`C R^(-α) (M + N + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
+$`C R^{-\alpha} \bigl(M + N + (R^{2 - n/r} \|f\|_{L^r(\Omega)} + R^{1 - n/q} \|F\|_{L^q(\Omega)}) / \lambda\bigr)`.
 
-Dividing `a`, `f` and `F` by `λ` leaves the weak solutions unchanged and turns the ellipticity
-constants into `1` and `ratio`, so `α₀` and `C` are uniform over all `λ > 0`. Compare
-`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`, whose
-`α₀` and `C` depend on `λ` and `Λ` separately. -/
+Dividing $`a`, $`f` and $`F` by $`\lambda` leaves the weak solutions unchanged and turns the
+ellipticity constants into $`1` and {lean}`ratio`, so $`\alpha_0` and $`C` are uniform over all
+$`\lambda > 0`. Compare
+{name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`, whose
+$`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence_of_le_mul
     [Nonempty ι] (ratio : ℝ) :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →

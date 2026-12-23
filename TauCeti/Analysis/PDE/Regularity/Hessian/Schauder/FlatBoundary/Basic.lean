@@ -11,50 +11,57 @@ import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Reflection
 import TauCeti.Analysis.PDE.Perron.Poisson
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Schauder regularity up to a flat boundary for Poisson's equation
 
-Let `0 < α < 1`, and let `u` be a function on an open set `U ⊆ ℝ^{n+1}` that is `C²` above the
-hyperplane `y 0 = 0`, continuous up to the hyperplane from above, and zero on it, and whose
-Laplacian is `α`-Hölder above the hyperplane near each point of `U` on or above it. This file
-proves that the second derivatives of `u` are then `α`-Hölder above the hyperplane near each such
-point, so that they extend continuously to the hyperplane
-(`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_continuousOn`).
-Nothing is assumed of `u` below the hyperplane, nor of its derivatives at the hyperplane. This is
+Let $`0 < \alpha < 1`, and let $`u` be a function on an open set $`U \subseteq \mathbb{R}^{n+1}`
+that is $`C^2` above the hyperplane $`y_0 = 0`, continuous up to the hyperplane from above, and zero
+on it, and whose Laplacian is $`\alpha`-Hölder above the hyperplane near each point of $`U` on or
+above it. This file proves that the second derivatives of $`u` are then $`\alpha`-Hölder above the
+hyperplane near each such point, so that they extend continuously to the hyperplane
+({forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_continuousOn`).
+Nothing is assumed of $`u` below the hyperplane, nor of its derivatives at the hyperplane. This is
 the regularity up to a flat boundary portion of classical solutions of Poisson's equation with zero
-Dirichlet data, which Perron's method produces only in `C²(Ω) ∩ C⁰(closure Ω)`
-(`TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`): it is the flat
-model of the boundary regularity in Kellogg's theorem, that such solutions are `C^{2,α}` up to a
-`C^{2,α}` boundary. For `u` that is `C²` across the hyperplane the conclusion holds on the closed
-half-space (`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`).
-Away from the hyperplane both are the interior Schauder regularity
-`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`.
+Dirichlet data, which Perron's method produces only in
+$`C^2(\Omega) \cap C^0(\operatorname{closure}(\Omega))`
+({name}`TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`): it is the
+flat model of the boundary regularity in Kellogg's theorem, that such solutions are $`C^{2,\alpha}`
+up to a $`C^{2,\alpha}` boundary. For $`u` that is $`C^2` across the hyperplane the conclusion holds
+on the closed half-space
+({forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`). Away
+from the hyperplane both are the interior Schauder regularity
+{name}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`.
 
 ## The argument
 
-At a point `x` of the hyperplane, the proof removes the jump that the odd reflection of `u` would
+At a point $`x` of the hyperplane, the proof removes the jump that the odd reflection of $`u` would
 have in its second normal derivative, and then reflects.
 
-* **The corrector.** Let `f` be `Δu` extended to the hyperplane, which is possible since it is
-  Hölder, let `g` be its restriction to the hyperplane, extended to a bounded `α`-Hölder function on
-  the whole hyperplane, and let `P = (y₀² / 2) P[g]` be the corrector
-  (`TauCeti.PDE.FlatBoundary.corrector`), `P[g]` the Poisson integral of `g` in the half-space. The
-  second derivative of `P`, extended to the hyperplane by `g e₀* ⊗ e₀*`, is `α`-Hölder up to the
-  hyperplane (`TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`), so `ΔP` tends to `g`
-  there. Hence `f - ΔP` vanishes on the hyperplane, and its odd extension `h` is `α`-Hölder on a
-  ball centred at `x` (`TauCeti.holderOnWith_ite_neg_comp_hyperplaneReflection`).
-* **An odd particular solution.** Poisson's equation `ΔW = h` has a solution `C²` on the ball
-  (`TauCeti.PDE.exists_contDiffOn_continuousOn_closure_laplacian_eq`), and since `h` is odd, so is
-  the odd part of that solution, which therefore vanishes on the hyperplane.
-* **The reflection.** Now `u - P - W` is harmonic above the hyperplane, continuous up to it and
-  zero on it, so by the Schwarz reflection principle
-  (`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`) it agrees above the hyperplane with a
-  function `H` harmonic on the whole ball.
-* **Conclusion.** Above the hyperplane `u = P + (W + H)`. The interior Schauder regularity applies
-  to `W + H`, whose Laplacian `h` is Hölder on the whole ball, and `D²P` is Hölder up to the
+* *The corrector.* Let $`f` be $`\Delta u` extended to the hyperplane, which is possible since it is
+  Hölder, let $`g` be its restriction to the hyperplane, extended to a bounded $`\alpha`-Hölder
+  function on the whole hyperplane, and let $`P = (y_0^2 / 2) P[g]` be the corrector
+  ({name}`TauCeti.PDE.FlatBoundary.corrector`), $`P[g]` the Poisson integral of $`g` in the
+  half-space. The second derivative of $`P`, extended to the hyperplane by $`g e_0^* \otimes e_0^*`,
+  is $`\alpha`-Hölder up to the hyperplane
+  ({name}`TauCeti.PDE.FlatBoundary.exists_holderOnWith_correctorHessian`), so $`\Delta P` tends to
+  $`g` there. Hence $`f - \Delta P` vanishes on the hyperplane, and its odd extension $`h` is
+  $`\alpha`-Hölder on a ball centred at $`x`
+  ({name}`TauCeti.holderOnWith_ite_neg_comp_hyperplaneReflection`).
+* *An odd particular solution.* Poisson's equation $`\Delta W = h` has a solution $`C^2` on the ball
+  ({name}`TauCeti.PDE.exists_contDiffOn_continuousOn_closure_laplacian_eq`), and since $`h` is odd,
+  so is the odd part of that solution, which therefore vanishes on the hyperplane.
+* *The reflection.* Now $`u - P - W` is harmonic above the hyperplane, continuous up to it and zero
+  on it, so by the Schwarz reflection principle
+  ({name}`TauCeti.harmonicOnNhd_ite_neg_comp_hyperplaneReflection`) it agrees above the hyperplane
+  with a function $`H` harmonic on the whole ball.
+* *Conclusion.* Above the hyperplane $`u = P + (W + H)`. The interior Schauder regularity applies
+  to $`W + H`, whose Laplacian $`h` is Hölder on the whole ball, and $`D^2P` is Hölder up to the
   hyperplane.
 
-When `u` is `C²` across the hyperplane, `D²u` is continuous, so the Hölder bound above the
+When $`u` is $`C^2` across the hyperplane, $`D^2u` is continuous, so the Hölder bound above the
 hyperplane passes to the hyperplane. This replaces the potential-theoretic estimates of the
 Newtonian potential in a half-ball of the classical proof by the Poisson integral of the
 half-space, Perron's method and the reflection principle. Only the Laplacian on the coordinate
@@ -62,19 +69,19 @@ half-space is treated.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_continuousOn`:
-  `C^{2,α}` regularity up to the hyperplane for functions `C²` above it, continuous up to it and
-  zero on it, with `α`-Hölder Laplacian.
-* `TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`: the same for
-  `C²` functions on an open set, with the Hölder bound on the closed half-space.
+* {forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_continuousOn`:
+  $`C^{2,\alpha}` regularity up to the hyperplane for functions $`C^2` above it, continuous up to it
+  and zero on it, with $`\alpha`-Hölder Laplacian.
+* {forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`: the
+  same for $`C^2` functions on an open set, with the Hölder bound on the closed half-space.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 4.4 (Hölder estimates at the boundary) and Lemma 6.4.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4 (the Poisson integral of the
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4 (the Poisson integral of the
   half-space).
-* S. Axler, P. Bourdon, W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137 (the
+* S. Axler, P. Bourdon, W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137 (the
   Schwarz reflection principle).
 -/
 
@@ -99,7 +106,7 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 /-- The first coordinate vector `e₀`, the inner normal of the half-space `0 < x 0`. -/
 local notation "e₀" => (EuclideanSpace.single (0 : Fin (n + 1)) (1 : ℝ) : E)
 
-/-- The inner product with `e₀` is the first coordinate. -/
+/-- The inner product with $`e_0` is the first coordinate. -/
 private theorem inner_e₀ (y : E) : ⟪y, e₀⟫ = y 0 :=
   EuclideanSpace.real_inner_single_one_right y 0
 
@@ -123,9 +130,9 @@ private theorem tendsto_nhdsWithin_of_norm_le {G : Type*} [NormedAddCommGroup G]
   rw [Function.comp_apply, hp0, hb0] at this
   exact this.mono_left nhdsWithin_le_nhds
 
-/-- **The corrector vanishes continuously at the hyperplane.** At a point `p` of the hyperplane,
+/-- *The corrector vanishes continuously at the hyperplane.* At a point {lean}`p` of the hyperplane,
 the corrector is continuous within the closed upper half-space, since it vanishes on the hyperplane
-and `|P y| ≤ C (y 0)²` above it. -/
+and $`|P y| \le C (y 0)^2` above it. -/
 private theorem continuousWithinAt_corrector {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {g : V → ℝ}
     {Mg : ℝ} {Kg : ℝ≥0} (hgb : ∀ y, |g y| ≤ Mg) (hgH : HolderWith Kg α g) {p : E}
     (hp0 : p 0 = 0) : ContinuousWithinAt (corrector g) {z : E | 0 ≤ z 0} p := by
@@ -138,8 +145,8 @@ private theorem continuousWithinAt_corrector {α : ℝ≥0} (hα : 0 < α) (hα1
   · exact (hP z hz).2.1
   · simp [corrector_eq_zero g hz.symm, ← hz]
 
-/-- Boundary data on the hyperplane: a function `φ`, Hölder up to the hyperplane near `x`, extended
-from the ball `B(x, r)` of the hyperplane by the radial retraction onto it. -/
+/-- Boundary data on the hyperplane: a function {lean}`φ`, Hölder up to the hyperplane near
+{lean}`x`, extended from the ball $`B(x, r)` of the hyperplane by the radial retraction onto it. -/
 private theorem exists_boundaryData {α : ℝ≥0} {φ : E → ℝ} {x : E} (hx : x 0 = 0) {r : ℝ}
     (hr : 0 < r) {T : Set E} (hrT : closedBall x r ⊆ T) {K₀ : ℝ≥0}
     (hK₀ : HolderOnWith K₀ α φ (T ∩ {y | 0 ≤ y 0})) :
@@ -178,7 +185,7 @@ private theorem exists_boundaryData {α : ℝ≥0} {φ : E → ℝ} {x : E} (hx 
     rw [radialRetraction_of_norm_le hyx, add_sub_cancel,
       coe_orthogonalProjectionOnto_hyperplane_of_apply_eq_zero hy0]
 
-/-- The trace of a bilinear form on `E` in the standard orthonormal basis, through which the
+/-- The trace of a bilinear form on $`E` in the standard orthonormal basis, through which the
 Laplacian is read off the second derivative. -/
 private def traceHessian : ContinuousMultilinearMap ℝ (fun _ : Fin 2 ↦ E) ℝ →L[ℝ] ℝ :=
   ∑ i, ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 ↦ E) ℝ
@@ -188,18 +195,19 @@ private theorem laplacian_eq_traceHessian (f : E → ℝ) (y : E) :
     Δ f y = traceHessian (iteratedFDeriv ℝ 2 f y) :=
   laplacian_eq_traceL_iteratedFDeriv f y
 
-/-- The odd extension across the hyperplane of `φ - tr Ψ`, where `Ψ = correctorHessian g` is the
-second derivative of the corrector extended to the hyperplane, so that `tr Ψ` is the Laplacian of
-the corrector above the hyperplane and `g` on it. -/
+/-- The odd extension across the hyperplane of $`\varphi - tr \Psi`, where
+{forward_lean}`Ψ = correctorHessian g` is the second derivative of the corrector extended to the
+hyperplane, so that $`tr \Psi` is the Laplacian of the corrector above the hyperplane and {lean}`g`
+on it. -/
 private def oddExtension (φ : E → ℝ) (g : V → ℝ) (y : E) : ℝ :=
   if 0 ≤ ⟪y, e₀⟫ then φ y - traceHessian (correctorHessian g y)
   else -(φ (hyperplaneReflection e₀ 0 y) -
     traceHessian (correctorHessian g (hyperplaneReflection e₀ 0 y)))
 
-/-- **The odd extension of `φ - tr Ψ` is Hölder.** Let `φ` be `α`-Hölder on a closed half-ball
-centred on the hyperplane and equal on the hyperplane to the boundary data `g` of the corrector.
-Then `φ - tr Ψ` vanishes on the hyperplane, so its odd extension is `α`-Hölder on the closed ball;
-it is odd under the reflection. -/
+/-- *The odd extension of $`\varphi - tr \Psi` is Hölder.* Let {lean}`φ` be {lean}`α`-Hölder on a
+closed half-ball centred on the hyperplane and equal on the hyperplane to the boundary data
+{lean}`g` of the corrector. Then $`\varphi - tr \Psi` vanishes on the hyperplane, so its odd
+extension is {lean}`α`-Hölder on the closed ball; it is odd under the reflection. -/
 private theorem exists_holderOnWith_oddExtension {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1)
     {g : V → ℝ} {Mg : ℝ} {Kg : ℝ≥0} (hgb : ∀ y, |g y| ≤ Mg) (hgH : HolderWith Kg α g)
     {φ : E → ℝ} {x : E} (hx : x 0 = 0) {r : ℝ} {K₀ : ℝ≥0}
@@ -230,8 +238,8 @@ private theorem exists_holderOnWith_oddExtension {α : ℝ≥0} (hα : 0 < α) (
 
 /-! ### Solutions continuous up to the hyperplane -/
 
-/-- A point on or above the hyperplane in an open set `O` is a limit of points of `O` above the
-hyperplane. -/
+/-- A point on or above the hyperplane in an open set {lean}`O` is a limit of points of {lean}`O`
+above the hyperplane. -/
 private theorem mem_closure_inter_pos {O : Set E} (hO : IsOpen O) {y : E} (hyO : y ∈ O)
     (hy : 0 ≤ y 0) : y ∈ closure (O ∩ {z | 0 < z 0}) := by
   have h := mem_closure_setOf_lt_inner_inter (ν := e₀) (c := 0) (by simp) (by rwa [inner_e₀]) hO
@@ -239,9 +247,9 @@ private theorem mem_closure_inter_pos {O : Set E} (hO : IsOpen O) {y : E} (hyO :
   simp_rw [inner_e₀] at h
   rwa [inter_comm] at h
 
-/-- **Extension to the hyperplane.** A function `α`-Hölder on the part of a ball above the
-hyperplane agrees there with a function `α`-Hölder, with the same constant, on the part of the ball
-on or above the hyperplane. -/
+/-- *Extension to the hyperplane.* A function {lean}`α`-Hölder on the part of a ball above the
+hyperplane agrees there with a function {lean}`α`-Hölder, with the same constant, on the part of the
+ball on or above the hyperplane. -/
 private theorem exists_holderOnWith_eqOn_of_holderOnWith_inter_pos {α : ℝ≥0} (hα : 0 < α)
     {φ : E → ℝ} {x : E} {r : ℝ} {K₀ : ℝ≥0}
     (hφ : HolderOnWith K₀ α φ (ball x r ∩ {y | 0 < y 0})) :
@@ -250,9 +258,9 @@ private theorem exists_holderOnWith_eqOn_of_holderOnWith_inter_pos {α : ℝ≥0
   obtain ⟨f, heq, hH⟩ := hφ.exists_eqOn_holderOnWith_closure hα
   exact ⟨f, heq, hH.mono fun y hy ↦ mem_closure_inter_pos isOpen_ball hy.1 hy.2⟩
 
-/-- **An odd solution of Poisson's equation.** If `h` is `α`-Hölder on a closed ball centred on
-the hyperplane and odd under the reflection in it, then `ΔW = h` has a solution `W` that is `C²` on
-the open ball and vanishes on the hyperplane. -/
+/-- *An odd solution of Poisson's equation.* If {lean}`h` is {lean}`α`-Hölder on a closed ball
+centred on the hyperplane and odd under the reflection in it, then $`\Delta W = h` has a solution
+$`W` that is $`C^2` on the open ball and vanishes on the hyperplane. -/
 private theorem exists_laplacian_eq_of_odd {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {x : E}
     (hx : x 0 = 0) {s : ℝ} {h : E → ℝ} {K : ℝ≥0} (hh : HolderOnWith K α h (closedBall x s))
     (hodd : ∀ y ∈ ball x s, h (hyperplaneReflection e₀ 0 y) = -h y) :
@@ -284,11 +292,11 @@ private theorem exists_laplacian_eq_of_odd {α : ℝ≥0} (hα : 0 < α) (hα1 :
         (by rw [inner_e₀, hy0])
     simp [hRy]
 
-/-- **The harmonic remainder.** Let `u` be `C²` on the part of `B(x, s)` above the hyperplane,
-`x` on the hyperplane, continuous up to the hyperplane and zero on it, and let `W` be `C²` on
-`B(x, s)` and zero on the hyperplane. If `Δu = ΔP + ΔW` above the hyperplane, `P` the corrector,
-then above the hyperplane `u - P - W` agrees with a function harmonic on `B(x, s)`, its odd
-reflection. -/
+/-- *The harmonic remainder.* Let {lean}`u` be $`C^2` on the part of $`B(x, s)` above the
+hyperplane, {lean}`x` on the hyperplane, continuous up to the hyperplane and zero on it, and let
+{lean}`W` be $`C^2` on $`B(x, s)` and zero on the hyperplane. If $`\Delta u = \Delta P + \Delta W`
+above the hyperplane, $`P` the corrector, then above the hyperplane $`u - P - W` agrees with a
+function harmonic on $`B(x, s)`, its odd reflection. -/
 private theorem exists_harmonicOnNhd_eq_sub_corrector_sub {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {g : V → ℝ} {Mg : ℝ} {Kg : ℝ≥0} (hgb : ∀ y, |g y| ≤ Mg)
     (hgH : HolderWith Kg α g) {x : E} (hx : x 0 = 0) {s : ℝ} {u W : E → ℝ}
@@ -330,10 +338,10 @@ private theorem exists_harmonicOnNhd_eq_sub_corrector_sub {α : ℝ≥0} (hα : 
     (fun y hy ↦ (hyperplaneReflection_mem_ball_iff hx').2 hy) hv hvc hv0, fun y _ hy0 ↦ ?_⟩
   simp [inner_e₀, hy0.le, hv_def]
 
-/-- **The boundary case for solutions continuous up to the hyperplane.** At a point `x` of the
-hyperplane, a function `C²` above the hyperplane, continuous up to it and zero on it, whose
-Laplacian is `α`-Hölder above the hyperplane near `x`, has `α`-Hölder second derivatives above the
-hyperplane near `x`. -/
+/-- *The boundary case for solutions continuous up to the hyperplane.* At a point {lean}`x` of the
+hyperplane, a function $`C^2` above the hyperplane, continuous up to it and zero on it, whose
+Laplacian is {lean}`α`-Hölder above the hyperplane near {lean}`x`, has {lean}`α`-Hölder second
+derivatives above the hyperplane near {lean}`x`. -/
 private theorem exists_mem_nhds_holderOnWith_inter_pos_of_apply_zero_eq_zero {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {U : Set E} {u : E → ℝ} (hU : IsOpen U)
     (hu : ContDiffOn ℝ 2 u (U ∩ {y | 0 < y 0})) (huc : ContinuousOn u (U ∩ {y | 0 ≤ y 0}))
@@ -386,14 +394,16 @@ private theorem exists_mem_nhds_holderOnWith_inter_pos_of_apply_zero_eq_zero {α
     iteratedFDeriv_add_apply ((hP y hy0).1.of_le le_top)
       (hZ.contDiffAt (isOpen_ball.mem_nhds hy.1.2))]
 
-/-- **`C^{2,α}` regularity up to a flat boundary for solutions continuous up to it.** Let
-`0 < α < 1`, let `U ⊆ ℝ^{n+1}` be open, and let `u` be `C²` on the part of `U` above the hyperplane
-`y 0 = 0`, continuous on the part on or above it, and zero on the part in it. Suppose that `Δu` is
-`α`-Hölder above the hyperplane near each point of `U` on or above it. Then so is `D²u`: every point
-of `U` on or above the hyperplane has a neighbourhood `T` such that `D²u` is `α`-Hölder on
-`T ∩ {y | 0 < y 0}`, so that `D²u` extends continuously to the hyperplane. Nothing is assumed of `u`
-below the hyperplane, nor of its derivatives at the hyperplane; for `u` that is `C²` across the
-hyperplane this is `TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`.
+/-- *$`C^{2,\alpha}` regularity up to a flat boundary for solutions continuous up to it.* Let
+$`0 < \alpha < 1`, let $`U \subseteq \mathbb{R}^{n+1}` be open, and let {lean}`u` be $`C^2` on the
+part of {lean}`U` above the hyperplane $`y_0 = 0`, continuous on the part on or above it, and zero
+on the part in it. Suppose that $`\Delta u` is {lean}`α`-Hölder above the hyperplane near each point
+of {lean}`U` on or above it. Then so is $`D^2u`: every point of {lean}`U` on or above the hyperplane
+has a neighbourhood $`T` such that $`D^2u` is {lean}`α`-Hölder on $`T \cap \{y \mid 0 < y_0\}`, so
+that $`D^2u` extends continuously to the hyperplane. Nothing is assumed of {lean}`u` below the
+hyperplane, nor of its derivatives at the hyperplane; for {lean}`u` that is $`C^2` across the
+hyperplane this is
+{forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian`.
 -/
 theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_continuousOn
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {U : Set E} {u : E → ℝ} (hU : IsOpen U)
@@ -415,12 +425,13 @@ theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian_of_co
     exact exists_mem_nhds_holderOnWith_inter_pos_of_apply_zero_eq_zero hα hα1 hU hu huc h0 hx
       hx0.symm hT hK
 
-/-- **`C^{2,α}` regularity up to a flat boundary for Poisson's equation.** Let `0 ≤ α < 1`, let
-`u` be `C²` on an open set `U ⊆ ℝ^{n+1}` and vanish on the hyperplane `y 0 = 0`, and suppose that
-`Δu` is `α`-Hölder up to the hyperplane near each point of `U` in the closed half-space
-`0 ≤ y 0`. Then so is `D²u`: every point of `U` in the closed half-space has a neighbourhood `T`
-such that `D²u` is `α`-Hölder on `T ∩ {y | 0 ≤ y 0}`. Only the values of `u` on the closed
-half-space enter the hypotheses on `Δu` and the conclusion. -/
+/-- *$`C^{2,\alpha}` regularity up to a flat boundary for Poisson's equation.* Let
+$`0 \le \alpha < 1`, let {lean}`u` be $`C^2` on an open set $`U \subseteq \mathbb{R}^{n+1}` and
+vanish on the hyperplane $`y_0 = 0`, and suppose that $`\Delta u` is {lean}`α`-Hölder up to the
+hyperplane near each point of {lean}`U` in the closed half-space $`0 \le y 0`. Then so is $`D^2u`:
+every point of {lean}`U` in the closed half-space has a neighbourhood $`T` such that $`D^2u` is
+{lean}`α`-Hölder on $`T \cap \{y \mid 0 \le y_0\}`. Only the values of {lean}`u` on the closed
+half-space enter the hypotheses on $`\Delta u` and the conclusion. -/
 theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_of_laplacian {α : ℝ≥0}
     (hα1 : α < 1) {U : Set E} {u : E → ℝ} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
     (h0 : ∀ y ∈ U, y 0 = 0 → u y = 0)

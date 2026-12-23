@@ -10,53 +10,62 @@ public import TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.Basic
 import TauCeti.Analysis.PDE.Regularity.Hessian.Classical
 import TauCeti.Analysis.PDE.Regularity.Inhomogeneous
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet problem for Poisson's equation
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded open set every boundary point of which admits a barrier, let
-`0 < α < 1`, let `f` be bounded and locally `α`-Hölder in `Ω`, and let `g` be continuous on
-`frontier Ω`. This file proves that the Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set every boundary point of which admits
+a barrier, let $`0 < \alpha < 1`, let $`f` be bounded and locally $`\alpha`-Hölder in $`\Omega`, and
+let $`g` be continuous on $`\operatorname{frontier}(\Omega)`. This file proves that the Dirichlet
+problem
 
-`Δu = f` in `Ω`, `u = g` on `frontier Ω`
+$`\Delta u = f` in $`\Omega`, $`u = g` on $`\operatorname{frontier}(\Omega)`
 
-has a classical solution: a function `u` of class `C²` in `Ω` and continuous on `closure Ω`. Its
-second derivatives are locally `α`-Hölder in `Ω`, so `u ∈ C^{2,α}(Ω) ∩ C⁰(closure Ω)`. No
-continuity of `f` up to the boundary is assumed. The solution is unique on `closure Ω`, by the
-comparison principle (`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`). Barriers exist,
-for instance, at every boundary point satisfying an exterior sphere condition
-(`TauCeti.isBarrier_newtonianKernel_sub`, `TauCeti.isBarrier_log_norm_sub`), in particular on balls.
+has a classical solution: a function $`u` of class $`C^2` in $`\Omega` and continuous on
+$`\operatorname{closure}(\Omega)`. Its second derivatives are locally $`\alpha`-Hölder in $`\Omega`,
+so $`u \in C^{2,\alpha}(\Omega) \cap C^0(\operatorname{closure}(\Omega))`. No continuity of $`f` up
+to the boundary is assumed. The solution is unique on $`\operatorname{closure}(\Omega)`, by the
+comparison principle ({name}`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`). Barriers
+exist, for instance, at every boundary point satisfying an exterior sphere condition
+({name}`TauCeti.isBarrier_newtonianKernel_sub`, {name}`TauCeti.isBarrier_log_norm_sub`), in
+particular on balls.
 
 ## The argument
 
-The problem splits into a particular solution of `Δw = f` and a harmonic correction. For the
-first, extend `f` by zero outside `Ω` and let `w` be the weak solution in `H¹₀(B)` of `Δw = f`
-on a ball `B` containing `closure Ω`, given by Lax–Milgram
-(`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`). The extended
+The problem splits into a particular solution of $`\Delta w = f` and a harmonic correction. For the
+first, extend $`f` by zero outside $`\Omega` and let $`w` be the weak solution in $`H^1_0(B)` of
+$`\Delta w = f` on a ball $`B` containing $`\operatorname{closure}(\Omega)`, given by Lax–Milgram
+({name}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`). The extended
 right-hand side is bounded, so De Giorgi's theorem
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp`) makes the precise
-representative of `w` Hölder continuous on `closure Ω`. In `Ω` the right-hand side is locally
-Hölder, so the same precise representative is of class `C²` there and solves `Δw = f` pointwise
-(`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`). This replaces the
-Newtonian potential of `f` in the classical proof.
+({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp`) makes the precise
+representative of $`w` Hölder continuous on $`\operatorname{closure}(\Omega)`. In $`\Omega` the
+right-hand side is locally Hölder, so the same precise representative is of class $`C^2` there and
+solves $`\Delta w = f` pointwise
+({name}`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`). This replaces the
+Newtonian potential of $`f` in the classical proof.
 
-Perron's method (`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`) then gives a
-function `v`, harmonic in `Ω` and continuous on `closure Ω`, with boundary values `g - w`, and
-`u = w + v` solves the problem. The local Hölder continuity of `D²u` is the interior Schauder
-estimate (`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`).
+Perron's method ({name}`TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier`) then gives
+a function $`v`, harmonic in $`\Omega` and continuous on $`\operatorname{closure}(\Omega)`, with
+boundary values $`g - w`, and $`u = w + v` solves the problem. The local Hölder continuity of
+$`D^2u` is the interior Schauder estimate
+({name}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_contDiffOn_continuousOn_closure_laplacian_eq`: a particular solution of
-  `Δw = f`, of class `C²` in `Ω` and continuous on `closure Ω`.
-* `TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`: the classical
-  solvability of the Dirichlet problem for Poisson's equation.
+* {forward}`TauCeti.PDE.exists_contDiffOn_continuousOn_closure_laplacian_eq`: a particular solution
+  of $`\Delta w = f`, of class $`C^2` in $`\Omega` and continuous on
+  $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.PDE.exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier`: the
+  classical solvability of the Dirichlet problem for Poisson's equation.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.2, Theorem 4.3 and the remark following it (solvability on domains where the Dirichlet
-  problem for Laplace's equation is solvable), and Theorem 6.13 (the case `L = Δ`).
+  problem for Laplace's equation is solvable), and Theorem 6.13 (the case $`L = \Delta`).
 -/
 
 public section
@@ -74,9 +83,10 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **A particular solution of Poisson's equation.** Let `0 < α < 1`, let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set, and let `f` be bounded and locally `α`-Hölder in `Ω`. Then there is a function
-`w` of class `C²` in `Ω` and continuous on `closure Ω` with `Δw = f` in `Ω`. -/
+/-- *A particular solution of Poisson's equation.* Let $`0 < \alpha < 1`, let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set, and let {lean}`f` be bounded and locally
+{lean}`α`-Hölder in {lean}`Ω`. Then there is a function $`w` of class $`C^2` in {lean}`Ω` and
+continuous on {lean}`closure Ω` with $`\Delta w = f` in {lean}`Ω`. -/
 theorem exists_contDiffOn_continuousOn_closure_laplacian_eq {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) {Ω : Set E} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) {f : E → ℝ}
     (hfb : Bornology.IsBounded (f '' Ω))
@@ -130,15 +140,16 @@ theorem exists_contDiffOn_continuousOn_closure_laplacian_eq {α : ℝ≥0} (hα 
   rw [hh, indicator_of_mem hx] at this
   linarith
 
-/-- **The Dirichlet problem for Poisson's equation.** Let `0 < α < 1`, and let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set every boundary point of which admits a barrier. Let `f` be bounded and locally
-`α`-Hölder in `Ω`, and let `g` be continuous on `frontier Ω`. Then there is a function `u`, of
-class `C²` in `Ω` and continuous on `closure Ω`, with
+/-- *The Dirichlet problem for Poisson's equation.* Let $`0 < \alpha < 1`, and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set every boundary point of which admits a
+barrier. Let {lean}`f` be bounded and locally {lean}`α`-Hölder in {lean}`Ω`, and let {lean}`g` be
+continuous on {lean}`frontier Ω`. Then there is a function $`u`, of class $`C^2` in {lean}`Ω` and
+continuous on {lean}`closure Ω`, with
 
-`Δu = f` in `Ω`, `u = g` on `frontier Ω`,
+$`\Delta u = f` in {lean}`Ω`, $`u = g` on {lean}`frontier Ω`,
 
-whose second derivatives are locally `α`-Hölder in `Ω`. It is unique on `closure Ω`
-(`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`). -/
+whose second derivatives are locally {lean}`α`-Hölder in {lean}`Ω`. It is unique on
+{lean}`closure Ω` ({name}`TauCeti.eqOn_closure_of_laplacian_eq_of_eqOn_frontier`). -/
 theorem exists_contDiffOn_laplacian_eq_continuousOn_closure_eqOn_frontier {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) {Ω : Set E} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)
     (hreg : ∀ ξ ∈ frontier Ω, ∃ w, IsBarrier Ω ξ w) {f g : E → ℝ}

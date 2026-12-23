@@ -11,42 +11,46 @@ import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.PDE.Regularity.HigherOrder
 import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.Analysis.Sobolev.Wkp.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All-order local regularity at a flat Dirichlet boundary
 
-Let `Ω ∩ U = H ∩ U` for an open half-space `H`, allowing the empty and whole-space
-degeneracies. A scalar weak solution on `Ω ∩ U` of
-`-div(a ∇u) = f`, with smooth coefficients and forcing on `U` and a uniform positive
-lower bound on the quadratic form of `a` on `Ω ∩ U`, is in every Sobolev order on `Ω ∩ V`
-whenever `closure V` is compact and contained in `U`. The homogeneous
-boundary condition is imposed by requiring every cutoff supported in `U` times the
-solution to lie in `H¹₀(Ω)` when the half-space has a nonzero normal.
+Let $`\Omega \cap U = H \cap U` for an open half-space $`H`, allowing the empty and whole-space
+degeneracies. A scalar weak solution on $`\Omega \cap U` of $`-\operatorname{div}(a \nabla u) = f`,
+with smooth coefficients and forcing on $`U` and a uniform positive lower bound on the quadratic
+form of $`a` on $`\Omega \cap U`, is in every Sobolev order on $`\Omega \cap V` whenever
+$`\operatorname{closure}(V)` is compact and contained in $`U`. The homogeneous boundary condition is
+imposed by requiring every cutoff supported in $`U` times the solution to lie in $`H^1_0(\Omega)`
+when the half-space has a nonzero normal.
 
 For each Sobolev order, an intermediate open set supplies the derivatives used in the
-localized forcing. The cutoff one on `closure V` then gives the same solution there
+localized forcing. The cutoff one on $`\operatorname{closure}(V)` then gives the same solution there
 as the global half-space problem, where tangential differentiation and the conormal
 flux recover all derivatives.
 
-The global theorem in `Regularity/HalfSpace/HigherOrder/Basic.lean` gives `H^{k+2}` regularity
-for `H^k` forcing and coefficients with bounded derivatives. The finite-order local theorem
-accepts `H^k` forcing on the chart patch; the smooth-forcing theorem gives every Sobolev
-order on a fixed patch.
+The global theorem in {module}`TauCeti.Analysis.PDE.Regularity.HalfSpace.HigherOrder.Basic` gives
+$`H^{k+2}` regularity for $`H^k` forcing and coefficients with bounded derivatives. The finite-order
+local theorem accepts $`H^k` forcing on the chart patch; the smooth-forcing theorem gives every
+Sobolev order on a fixed patch.
 
 The finite-order statement applies the local theorem
-`UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo` from
-`Regularity/FlatBoundary.lean` to the restricted domain `Ω ∩ U`. Its cutoff localization
-uses `exists_isWeakSolutionDirichlet_value_ae_eq_indicator` from
-`Regularity/Interior/Localization.lean`.
+{name (full := TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo)}`UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo`
+from {module}`TauCeti.Analysis.PDE.Regularity.FlatBoundary` to the restricted domain
+$`\Omega \cap U`. Its cutoff localization uses
+{name (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_value_ae_eq_indicator)}`exists_isWeakSolutionDirichlet_value_ae_eq_indicator`
+from {module}`TauCeti.Analysis.PDE.Regularity.Interior.Localization`.
 
 ## Main results
 
-* `UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo_of_inf`:
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo_of_inf)}`UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo_of_inf`:
   finite-order regularity with Sobolev forcing on a chart patch.
-* `forall_exists_value_eq_value_restrictL_of_halfSpace`:
+* {forward (full := TauCeti.PDE.forall_exists_value_eq_value_restrictL_of_halfSpace)}`forall_exists_value_eq_value_restrictL_of_halfSpace`:
   every finite Sobolev order on a fixed patch with smooth local data.
 
-Reference: L. C. Evans, *Partial Differential Equations*, §6.3.2, Theorem 5.
+Reference: L. C. Evans, _Partial Differential Equations_, §6.3.2, Theorem 5.
 -/
 
 public section
@@ -81,10 +85,10 @@ private theorem energyFormH1_restrictL_eq_setIntegral_value {D : Opens E}
   exact integral_congr_ae (hF.mono fun x hx ↦
     congrArg (· * W1p.value (v : W1p mu D 2) x) hx.symm)
 
-/-- Local `H^{k+2}` regularity for `H^k` forcing near a flat homogeneous Dirichlet boundary.
+/-- Local $`H^{k+2}` regularity for $`H^k` forcing near a flat homogeneous Dirichlet boundary.
 The model domain is convex and invariant under translations orthogonal to a nonzero normal;
 in particular it may be a half-space or a slab. The equation and coefficient assumptions
-are local to `Ω ∩ U`, and the forcing need only belong to `H^k(Ω ∩ U)`. -/
+are local to $`\Omega \cap U`, and the forcing need only belong to $`H^k(\Omega \cap U)`. -/
 theorem UniformlyEllipticOn.exists_value_eq_value_restrictL_of_mapsTo_of_inf
     (hν : ν ≠ 0) (hHc : Convex ℝ (H : Set E))
     (hH : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) H H)
@@ -210,7 +214,7 @@ order locally up to a flat homogeneous Dirichlet boundary.
 
 The weak equation and the uniform positive lower bound for the coefficient field are required
 only on the chart patch. The equation is tested against smooth compactly supported functions.
-No upper bound on the coefficients is assumed; smoothness on `U` suffices.
+No upper bound on the coefficients is assumed; smoothness on {lean}`U` suffices.
 A zero normal gives an interior or empty patch, for which there is no trace condition. -/
 theorem forall_exists_value_eq_value_restrictL_of_halfSpace
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)

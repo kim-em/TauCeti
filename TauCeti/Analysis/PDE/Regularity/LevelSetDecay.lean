@@ -10,64 +10,73 @@ import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.DeGiorgi
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Order.SuccPred.IntervalSucc
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of upper level sets of weak subsolutions (De Giorgi)
 
-Let `u ∈ H¹(Ω)`, let `B_R = B(x₀, R) ⊆ Ω` and let `k < M` be levels such that the sublevel set
-`{u ≤ k}` occupies at least a fixed proportion `θ > 0` of `B_R`. Along the levels
-`kⱼ = M - (M - k)/2ʲ`, which rise from `k` to `M`, this file proves De Giorgi's **decay estimate
-for upper level sets**
+Let $`u \in H^1(\Omega)`, let $`B_R = B(x_0, R) \subseteq \Omega` and let $`k < M` be levels such
+that the sublevel set $`\{u \le k\}` occupies at least a fixed proportion $`\theta > 0` of $`B_R`.
+Along the levels $`k_j = M - (M - k)/2^j`, which rise from $`k` to $`M`, this file proves De
+Giorgi's *decay estimate for upper level sets*
 
-`√j · |{u ≥ kⱼ} ∩ B_R| ≤ C |B_R|`.
+$`\sqrt{j} \cdot |\{u \ge k_j\} \cap B_R| \le C |B_R|`.
 
-In particular `{u ≥ kⱼ}` occupies an arbitrarily small proportion of `B_R` once `j` is large.
+In particular $`\{u \ge k_j\}` occupies an arbitrarily small proportion of $`B_R` once $`j` is
+large.
 
-The only property of `u` that enters is an energy bound for its truncations: for every level
-`l ∈ [k, M)`,
+The only property of $`u` that enters is an energy bound for its truncations: for every level
+$`l \in [k, M)`,
 
-`∫_{B_R} |∇(u - l)⁺|² ≤ Q R⁻² (M - l)² |B_R|`.
+$`\int_{B_R} |\nabla(u - l)^+|^2 \le Q R^{-2} (M - l)^2 |B_R|`.
 
-Under this hypothesis the estimate holds with the explicit constant `C = 2^{n+2} √Q / θ`
-(`TauCeti.PDE.sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le`). The bound
-is scale invariant, and no equation appears in it. The proof combines it with De Giorgi's
-isoperimetric inequality on `B_R` between the levels `kⱼ` and `kⱼ₊₁`, followed by the
-Cauchy–Schwarz inequality on the strip `{kⱼ < u < kⱼ₊₁}`
-(`TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`). Together they give
-`|{u ≥ kⱼ₊₁} ∩ B_R|² ≤ C² |B_R| |{kⱼ < u < kⱼ₊₁} ∩ B_R|`, and the strips are disjoint.
+Under this hypothesis the estimate holds with the explicit constant $`C = 2^{n+2} \sqrt{Q} / \theta`
+({forward}`TauCeti.PDE.sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le`). The
+bound is scale invariant, and no equation appears in it. The proof combines it with De Giorgi's
+isoperimetric inequality on $`B_R` between the levels $`k_j` and $`k_{j+1}`, followed by the
+Cauchy–Schwarz inequality on the strip $`\{k_j < u < k_{j+1}\}`
+({name}`TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`). Together they give
+$`|\{u \ge k_{j+1}\} \cap B_R|^2 \le C^2 |B_R| |\{k_j < u < k_{j+1}\} \cap B_R|`, and the strips are
+disjoint.
 
-The energy bound holds for weak subsolutions with `u ≤ M` on `B(x₀, 2R)`: the Caccioppoli
-inequality on the pair of balls `B_R ⊆ B_{2R}` bounds `∫_{B_R} |∇(u - l)⁺|²` by a multiple of
-`R⁻² ∫_{B_{2R}} ((u - l)⁺)² ≤ R⁻² (M - l)² |B_{2R}|`. This gives the estimate
+The energy bound holds for weak subsolutions with $`u \le M` on $`B(x_0, 2R)`: the Caccioppoli
+inequality on the pair of balls $`B_R \subseteq B_{2R}` bounds $`\int_{B_R} |\nabla(u - l)^+|^2` by
+a multiple of $`R^{-2} \int_{B_{2R}} ((u - l)^+)^2 \le R^{-2} (M - l)^2 |B_{2R}|`. This gives the
+estimate
 
-* for subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, with `C` depending only on `λ`, `Λ`, `θ` and the
-  dimension (`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball`);
-* for subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` with `‖b‖ ≤ β` and `c ≥ 0`, at levels
-  `k ≥ 0`, with `C √(1 + (βR/λ)²)` in place of `C`
-  (`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`). The drift term
-  of the Caccioppoli inequality is not invariant under dilations, which is why the constant
-  depends on `βR/λ`; the sign condition on `c` and on the levels is what lets the mass term be
-  dropped from it.
+* for subsolutions of $`-\partial_i(a^{ij} \partial_j u) \le 0`, with $`C` depending only on
+  $`\lambda`, $`\Lambda`, $`\theta` and the dimension
+  ({forward}`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball`);
+* for subsolutions of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` with
+  $`\|b\| \le \beta` and $`c \ge 0`, at levels $`k \ge 0`, with $`C \sqrt{1 + (\beta R/\lambda)^2}`
+  in place of $`C`
+  ({forward}`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`). The drift
+  term of the Caccioppoli inequality is not invariant under dilations, which is why the constant
+  depends on $`\beta R/\lambda`; the sign condition on $`c` and on the levels is what lets the mass
+  term be dropped from it.
 
 Combined with local boundedness
-(`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_sqrt_setIntegral`), which turns smallness of
-`{u ≥ kⱼ}` into a pointwise bound on a smaller ball, this is the step of De Giorgi's proof of
+({forward}`TauCeti.PDE.exists_ae_value_le_mul_rpow_mul_sqrt_setIntegral`), which turns smallness of
+$`\{u \ge k_j\}` into a pointwise bound on a smaller ball, this is the step of De Giorgi's proof of
 Hölder continuity that makes the oscillation of a weak solution decay from one ball to the next.
 
 ## Main declarations
 
-* `TauCeti.PDE.sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le`: the decay
-  estimate for any `u ∈ H¹(Ω)` whose truncations satisfy the energy bound.
-* `TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball`: the decay estimate for weak
-  subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`.
-* `TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`: the decay
-  estimate for weak subsolutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0` with `c ≥ 0`.
+* {forward}`TauCeti.PDE.sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le`: the
+  decay estimate for any $`u \in H^1(\Omega)` whose truncations satisfy the energy bound.
+* {forward}`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball`: the decay estimate for
+  weak subsolutions of $`-\partial_i(a^{ij} \partial_j u) \le 0`.
+* {forward}`TauCeti.PDE.exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder`: the decay
+  estimate for weak subsolutions of
+  $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0` with $`c \ge 0`.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 * L. Caffarelli, A. Vasseur, *The De Giorgi method for regularity of solutions of elliptic
   equations and its applications to fluid dynamics*, Discrete Contin. Dyn. Syst. Ser. S (2010).
 -/
@@ -88,9 +97,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
 /-- One step of De Giorgi's iteration: the De Giorgi isoperimetric inequality between the levels
-`l < l'`, together with the energy bound at `l` and a lower density bound for `{u ≤ l}`, controls
-the square of `|{u ≥ l'}|` by the measure of the strip `u ⁻¹' Ioo l l'`, when
-`M - l = 2 (l' - l)`. -/
+$`l < l'`, together with the energy bound at {lean}`l` and a lower density bound for $`\{u \le l\}`,
+controls the square of $`|\{u \ge l'\}|` by the measure of the strip $`u^{-1}((l, l'))`, when
+{lean}`M - l = 2 * (l' - l)`. -/
 private theorem sq_measureReal_le_of_setIntegral_le
     {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι} {R M Q θ l l' : ℝ} (hR : 0 < R)
     (hball : ball x₀ R ⊆ (Omega : Set (EuclideanSpace ℝ ι))) (hθ : 0 < θ) (hQ : 0 ≤ Q)
@@ -130,21 +139,21 @@ private theorem sq_measureReal_le_of_setIntegral_le
         ring
 
 
-/-- **De Giorgi's decay of upper level sets.** Let `u ∈ H¹(Ω)`, let `B(x₀, R) ⊆ Ω` with `R > 0`,
-let `k < M` with `(u - k)⁺ ∈ L²(Ω)`, and let `θ > 0` with
-`|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`. Suppose that for every level `l ∈ [k, M)` the truncation
-`(u - l)⁺` satisfies the energy bound
+/-- *De Giorgi's decay of upper level sets.* Let $`u \in H^1(\Omega)`, let
+$`B(x_0, R) \subseteq \Omega` with $`R > 0`, let $`k < M` with $`(u - k)^+ \in L^2(\Omega)`, and let
+$`\theta > 0` with $`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Suppose that for every
+level $`l \in [k, M)` the truncation $`(u - l)^+` satisfies the energy bound
 
-`∫_{B(x₀, R)} |∇(u - l)⁺|² ≤ Q R⁻² (M - l)² |B(x₀, R)|`.
+$`\int_{B(x_0, R)} |\nabla(u - l)^+|^2 \le Q R^{-2} (M - l)^2 |B(x_0, R)|`.
 
-Then for every `j`, with `n` the dimension,
+Then for every $`j`, with $`n` the dimension,
 
-`√j · |{u ≥ M - (M - k)/2ʲ} ∩ B(x₀, R)| ≤ 2^{n+2} √Q / θ · |B(x₀, R)|`.
+$`\sqrt{j} \cdot |\{u \ge M - (M - k)/2^j\} \cap B(x_0, R)| \le 2^{n+2} \sqrt{Q} / \theta \cdot |B(x_0, R)|`.
 
 The energy bound holds for weak subsolutions of elliptic equations in divergence form that are
-bounded above by `M` on a larger ball, by the Caccioppoli inequality; it is the only property of
-`u` used. The truncations are supplied through `TauCeti.W1p.posPartAboveOfMemLp`, which does not
-depend on the `L²` proof passed to it. -/
+bounded above by {lean}`M` on a larger ball, by the Caccioppoli inequality; it is the only property
+of {lean}`u` used. The truncations are supplied through {name}`TauCeti.W1p.posPartAboveOfMemLp`,
+which does not depend on the $`L^2` proof passed to it. -/
 theorem sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le
     {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι} {R k M Q θ : ℝ} (hR : 0 < R)
     (hball : ball x₀ R ⊆ (Omega : Set (EuclideanSpace ℝ ι))) (hkM : k < M) (hθ : 0 < θ)
@@ -212,9 +221,10 @@ theorem sqrt_mul_measureReal_le_mul_measureReal_ball_of_forall_setIntegral_le
     _ = 2 ^ (n + 2) * √Q / θ * V := by
         rw [← mul_pow, Real.sqrt_sq (by positivity)]
 
-/-- If `u ≤ M` almost everywhere on `B(x₀, 2R)`, a bound of `E` by `K` times the `L²` mass of
-`(u - l)⁺` on `B(x₀, 2R)`, which is the form the Caccioppoli inequality on
-`B(x₀, R) ⊆ B(x₀, 2R)` takes, gives the bound `Q R⁻² (M - l)² |B(x₀, R)|` with `Q = 2ⁿ K R²`. -/
+/-- If $`u \le M` almost everywhere on $`B(x_0, 2R)`, a bound of {lean}`E` by {lean}`K` times the
+$`L^2` mass of $`(u - l)^+` on $`B(x_0, 2R)`, which is the form the Caccioppoli inequality on
+$`B(x_0, R) \subseteq B(x_0, 2R)` takes, gives the bound $`Q R^{-2} (M - l)^2 |B(x_0, R)|` with
+$`Q = 2^n K R^2`. -/
 private theorem le_mul_sq_div_sq_mul_measureReal_ball_of_le_mul_setIntegral
     {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι} {R l M K E : ℝ} (hR : 0 < R) (hK : 0 ≤ K)
     (hlM : l ≤ M) (hM : ∀ᵐ x ∂mu.restrict (ball x₀ (2 * R)), W1p.value u x ≤ M)
@@ -234,17 +244,18 @@ private theorem le_mul_sq_div_sq_mul_measureReal_ball_of_le_mul_setIntegral
 
 variable [DecidableEq ι]
 
-/-- **Decay of upper level sets of weak subsolutions (De Giorgi).** Fix ellipticity constants
-`λ, Λ` and a proportion `θ > 0`. There is `C > 0`, depending only on these and the dimension,
-such that the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`λ, Λ`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`, that is `a(u, v) ≤ 0`
-for every nonnegative `v ∈ H¹₀(Ω)`. Let `B(x₀, 2R) ⊆ Ω` and levels `k < M` be such that
-`(u - k)⁺ ∈ L²(Ω)`, `u ≤ M` almost everywhere on `B(x₀, 2R)`, and
-`|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`. Then for every `j`,
+/-- *Decay of upper level sets of weak subsolutions (De Giorgi).* Fix ellipticity constants
+$`\lambda, \Lambda` and a proportion $`\theta > 0`. There is $`C > 0`, depending only on these and
+the dimension, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, and let $`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) \le 0`, that is $`a(u, v) \le 0` for every nonnegative
+$`v \in H^1_0(\Omega)`. Let $`B(x_0, 2R) \subseteq \Omega` and levels $`k < M` be such that
+$`(u - k)^+ \in L^2(\Omega)`, $`u \le M` almost everywhere on $`B(x_0, 2R)`, and
+$`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Then for every $`j`,
 
-`√j · |{u ≥ M - (M - k)/2ʲ} ∩ B(x₀, R)| ≤ C |B(x₀, R)|`.
+$`\sqrt{j} \cdot |\{u \ge M - (M - k)/2^j\} \cap B(x_0, R)| \le C |B(x_0, R)|`.
 
-The constant is independent of `R` and of the additive Haar measure `μ`. No regularity of the
+The constant is independent of $`R` and of the additive Haar measure $`\mu`. No regularity of the
 coefficients beyond measurability is assumed. -/
 theorem exists_sqrt_mul_measureReal_le_mul_measureReal_ball {θ : ℝ} (hθ : 0 < θ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
@@ -278,20 +289,23 @@ theorem exists_sqrt_mul_measureReal_le_mul_measureReal_ball {θ : ℝ} (hθ : 0 
   · gcongr
     nlinarith [sq_nonneg (2 * Lam / lam)]
 
-/-- **Decay of upper level sets of weak subsolutions with lower-order terms (De Giorgi).** Fix
-ellipticity constants `λ, Λ` and a proportion `θ > 0`. There is `C > 0`, depending only on these
-and the dimension, such that the following holds. Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`, `‖c‖ ≤ γ` and `c ≥ 0` on
-`Ω`, and let `u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is
-`a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift
-`b` and mass coefficient `c`. Let `B(x₀, 2R) ⊆ Ω` and levels `0 ≤ k < M` be such that `u ≤ M`
-almost everywhere on `B(x₀, 2R)` and `|{u ≤ k} ∩ B(x₀, R)| ≥ θ |B(x₀, R)|`. Then for every `j`,
+/-- *Decay of upper level sets of weak subsolutions with lower-order terms (De Giorgi).* Fix
+ellipticity constants $`\lambda, \Lambda` and a proportion $`\theta > 0`. There is $`C > 0`,
+depending only on these and the dimension, such that the following holds. Let $`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let $`b` and $`c` be measurable
+with $`\|b\| \le \beta`, $`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that is $`a(u, v) \le 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift
+$`b` and mass coefficient $`c`. Let $`B(x_0, 2R) \subseteq \Omega` and levels $`0 \le k < M` be such
+that $`u \le M` almost everywhere on $`B(x_0, 2R)` and
+$`|\{u \le k\} \cap B(x_0, R)| \ge \theta |B(x_0, R)|`. Then for every $`j`,
 
-`√j · |{u ≥ M - (M - k)/2ʲ} ∩ B(x₀, R)| ≤ C √(1 + (βR/λ)²) |B(x₀, R)|`.
+$`\sqrt{j} \cdot |\{u \ge M - (M - k)/2^j\} \cap B(x_0, R)| \le C \sqrt{1 + (\beta R/\lambda)^2} |B(x_0, R)|`.
 
-The constant is independent of `R`, `β`, `γ` and the additive Haar measure `μ`; the radius enters
-only through `βR/λ`. The sign conditions `c ≥ 0` and `k ≥ 0` make the mass term `c u (u - l)⁺`
-nonnegative at every level `l ≥ k`. -/
+The constant is independent of $`R`, $`\beta`, $`\gamma` and the additive Haar measure $`\mu`; the
+radius enters only through $`\beta R/\lambda`. The sign conditions $`c \ge 0` and $`k \ge 0` make
+the mass term $`c u (u - l)^+` nonnegative at every level $`l \ge k`. -/
 theorem exists_sqrt_mul_measureReal_le_mul_measureReal_ball_lowerOrder {θ : ℝ} (hθ : 0 < θ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

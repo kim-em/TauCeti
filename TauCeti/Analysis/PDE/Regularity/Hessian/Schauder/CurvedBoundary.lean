@@ -19,62 +19,75 @@ import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder estimates near a curved boundary
 
-Let `ν` be a unit vector of `ℝ^{n+1}` and let `γ : ℝ^{n+1} → ℝ` be `C²`, invariant under translation
-along `ν`, with `Dγ` and `D²γ` bounded by `G` and `D²γ` `α`-Hölder with constant `G`, `0 < α < 1`.
-Then `D = {x | γ x < ⟪x, ν⟫}` is the region above the graph of a `C^{2,α}` function over the
-hyperplane `ν^⊥`, and its boundary `∂D = {x | ⟪x, ν⟫ = γ x}` is that graph. This file proves the
-`C^{2,α}` estimate up to `∂D` for the non-divergence-form operator `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` with
-Hölder coefficients (in the `TauCeti.PDE` namespace,
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph`):
-for `R` small and `2 (1 + G)² ρ < R`, every `u` which is `C²` near `ball x₀ R ∩ closure D`, vanishes
-on `∂D` and has `|u|`, `‖Du‖`, `‖D²u‖` bounded by `N` there satisfies
+Let $`\nu` be a unit vector of $`\mathbb{R}^{n+1}` and let
+$`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be $`C^2`, invariant under translation along $`\nu`,
+with $`D\gamma` and $`D^2\gamma` bounded by $`G` and $`D^2\gamma` $`\alpha`-Hölder with constant
+$`G`, $`0 < \alpha < 1`. Then $`D = \{x \mid \gamma(x) < \langle x, \nu\rangle\}` is the region
+above the graph of a $`C^{2,\alpha}` function over the hyperplane $`\nu^\perp`, and its boundary
+$`\partial D = \{x \mid \langle x, \nu\rangle = \gamma(x)\}` is that graph. This file proves the
+$`C^{2,\alpha}` estimate up to $`\partial D` for the non-divergence-form operator
+$`L u = \sum_{i,j} a_{ij} \partial_i\partial_j u` with Hölder coefficients (in the TauCeti.PDE
+namespace,
+{forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph`):
+for $`R` small and $`2 (1 + G)^2 \rho < R`, every $`u` which is $`C^2` near
+$`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)`, vanishes on $`\partial D` and has
+$`|u|`, $`\|Du\|`, $`\|D^2u\|` bounded by $`N` there satisfies
 
-`[D²u]_{α; closedBall x₀ ρ ∩ closure D} ≤ C ([L u]_{α; ball x₀ R ∩ D} + N)`,
+$`[D^2u]_{\alpha; \operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(D)} \le C ([L u]_{\alpha; \operatorname{ball}(x_0, R) \cap D} + N)`,
 
-with `C` depending on the dimension, `α`, `G`, the ellipticity constants of `a` at `x₀`, the
-Hölder constant and bound of `a`, `R` and `ρ`, but not on `u`, `x₀` or `a` otherwise. Dividing `a`
-by its lower ellipticity constant `λ` gives the same estimate with `C` depending on the ellipticity
-constants only through the ratio `Λ / λ`, the Hölder constant and bound of `a` and the Hölder
-constant of `L u` being measured relative to `λ`
-(`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_graph_of_le_mul`). This is the
-curved counterpart of the estimate on half-balls at a flat boundary
-(`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`),
-and, together with the interior estimate, the local estimate from which the global Schauder
-estimate on a domain with `C^{2,α}` boundary is assembled by covering the boundary with such
-graph patches.
+with $`C` depending on the dimension, $`\alpha`, $`G`, the ellipticity constants of $`a` at $`x_0`,
+the Hölder constant and bound of $`a`, $`R` and $`\rho`, but not on $`u`, $`x_0` or $`a` otherwise.
+Dividing $`a` by its lower ellipticity constant $`\lambda` gives the same estimate with $`C`
+depending on the ellipticity constants only through the ratio $`\Lambda / \lambda`, the Hölder
+constant and bound of $`a` and the Hölder constant of $`L u` being measured relative to $`\lambda`
+({forward (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_graph_of_le_mul)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_graph_of_le_mul`).
+This is the curved counterpart of the estimate on half-balls at a flat boundary
+({name (full := TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace)}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_halfSpace`),
+and, together with the interior estimate, the local estimate from which the global Schauder estimate
+on a domain with $`C^{2,\alpha}` boundary is assembled by covering the boundary with such graph
+patches.
 
 ## The argument
 
-* **Flattening.** The shear `φ = TauCeti.shearAlong γ ν`, `φ y = y + γ y ν`, maps the half-space
-  `{0 < ⟪y, ν⟫}` onto `D` and the hyperplane `{⟪y, ν⟫ = 0}` onto `∂D`, since
-  `⟪φ y, ν⟫ - γ (φ y) = ⟪y, ν⟫`; its inverse is the shear `ψ = TauCeti.shearAlong (-γ) ν`,
-  `ψ x = x - γ x ν`. Both are `(1 + G)`-Lipschitz.
-* **The transformed equation.** For `v = u ∘ φ` the second-order chain rule reads
-  `D²v(y)(h, k) = D²u(φ y)(S h, S k) + D²γ(y)(h, k) Du(φ y) ν` with `S = Dφ(y)`. Let `W` be the
-  matrix whose rows `eᵢ - ∂ᵢγ ν` are the images of the basis vectors under `Dψ`, so that `S` maps
-  them back to `eᵢ`. The coefficients `ã = Wᵀ (a ∘ φ) W` then satisfy
-  `∑ₖₗ ãₖₗ ∂ₖ∂ₗv = (L u) ∘ φ + c Du(φ ·) ν` with `c = ∑ₖₗ ãₖₗ ∂ₖ∂ₗγ`. The quadratic form of `ã` at
-  `ξ` is that of `a ∘ φ` at `W ξ = ξ - ⟪ν, ξ⟫ ∇γ`, and since `∂_ν γ = 0` the two vectors have norms
-  within a factor `1 + G` of each other, so `ã` has ellipticity bounds `λ / (1 + G)²` and
-  `Λ (1 + G)²`.
-* **Hölder bounds.** The entries of `ã` and `c` are Hölder and bounded with constants depending
-  only on `n`, `α`, `G`, `L` and `M`, and `Du ∘ φ` is Lipschitz on the convex half-ball, so the
-  first-order term is Hölder. The second derivative of a composition with a shear is Hölder by
-  `TauCeti.holderOnWith_fderiv_fderiv_comp_shearAlong`.
-* **The flat estimate.** Since the Hölder constant of `ã` does not depend on the radius, the
-  smallness condition of the half-ball estimate holds for `v` on the half-ball of radius
-  `R / (2 (1 + G))` about `ψ x₀` once `R` is small.
-* **Back to `u`.** Since `u = v ∘ ψ` and `ψ` is the shear by `-γ`, the same chain rule bounds the
-  Hölder constant of `D²u` on `closedBall x₀ ρ ∩ closure D`, which `ψ` maps into the smaller
-  half-ball.
+* *Flattening.* The shear $`\varphi` = {name}`TauCeti.shearAlong` of $`\gamma` and $`\nu`,
+  $`\varphi y = y + \gamma y \nu`, maps the half-space $`\{0 < \langle y, \nu\rangle\}` onto $`D`
+  and the hyperplane $`\{\langle y, \nu\rangle = 0\}` onto $`\partial D`, since
+  $`\langle \varphi(y), \nu\rangle - \gamma(\varphi(y)) = \langle y, \nu\rangle`; its inverse is the
+  shear $`\psi` = {name}`TauCeti.shearAlong` of $`-\gamma` and $`\nu`, $`\psi x = x - \gamma x \nu`.
+  Both are $`(1 + G)`-Lipschitz.
+* *The transformed equation.* For $`v = u \circ \varphi` the second-order chain rule reads
+  $`D^2v(y)(h, k) = D^2u(\varphi(y))(S h, S k) + D^2\gamma(y)(h, k)\, Du(\varphi(y))\, \nu` with
+  $`S = D\varphi(y)`. Let $`W` be the matrix whose rows $`e_i - \partial_i\gamma\, \nu` are the
+  images of the basis vectors under $`D\psi`, so that $`S` maps them back to $`e_i`. The
+  coefficients $`\tilde a = W^T (a \circ \varphi) W` then satisfy
+  $`\sum_{k,l} \tilde a_{kl} \partial_k\partial_l v = (L u) \circ \varphi + c\, Du(\varphi(\cdot))\, \nu`
+  with $`c = \sum_{k,l} \tilde a_{kl} \partial_k\partial_l\gamma`. The quadratic form of
+  {forward_lean}`ã` at $`\xi` is that of $`a \circ \varphi` at
+  $`W \xi = \xi - \langle \nu, \xi\rangle \nabla\gamma`, and since $`\partial_\nu \gamma = 0` the
+  two vectors have norms within a factor $`1 + G` of each other, so {forward_lean}`ã` has
+  ellipticity bounds $`\lambda / (1 + G)^2` and $`\Lambda (1 + G)^2`.
+* *Hölder bounds.* The entries of {forward_lean}`ã` and $`c` are Hölder and bounded with constants
+  depending only on $`n`, $`\alpha`, $`G`, $`L` and $`M`, and $`Du \circ \varphi` is Lipschitz on
+  the convex half-ball, so the first-order term is Hölder. The second derivative of a composition
+  with a shear is Hölder by {name}`TauCeti.holderOnWith_fderiv_fderiv_comp_shearAlong`.
+* *The flat estimate.* Since the Hölder constant of {forward_lean}`ã` does not depend on the radius,
+  the smallness condition of the half-ball estimate holds for $`v` on the half-ball of radius
+  $`R / (2 (1 + G))` about $`\psi x_0` once $`R` is small.
+* *Back to $`u`.* Since $`u = v \circ \psi` and $`\psi` is the shear by $`-\gamma`, the same chain
+  rule bounds the Hölder constant of $`D^2u` on
+  $`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(D)`, which $`\psi` maps into
+  the smaller half-ball.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2: the boundary estimate after flattening the boundary (Lemma 6.5) and its use in the
   global estimate (Theorem 6.6).
 -/
@@ -96,8 +109,8 @@ section Graph
 
 variable {γ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} {ν : EuclideanSpace ℝ (Fin (n + 1))}
 
-/-- The matrix whose `i`-th row is the vector `eᵢ - Dγ(y) eᵢ ν`, the image of `eᵢ` under the
-derivative of the inverse shear `x ↦ x - γ x ν`. -/
+/-- The matrix whose $`i`-th row is the vector $`e_i - D\gamma(y) e_i\, \nu`, the image of $`e_i`
+under the derivative of the inverse shear $`x \mapsto x - \gamma x \nu`. -/
 private noncomputable def shearRows (γ : E → ℝ) (ν y : E) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   Matrix.of fun i k =>
     (EuclideanSpace.single i (1 : ℝ) - fderiv ℝ γ y (EuclideanSpace.single i 1) • ν : E) k
@@ -107,7 +120,7 @@ private theorem shearRows_apply (y : E) (i k : Fin (n + 1)) :
       (if k = i then 1 else 0) - fderiv ℝ γ y (EuclideanSpace.single i 1) * ν k := by
   simp [shearRows, PiLp.single_apply]
 
-/-- The rows of `shearRows γ ν y`, as vectors. -/
+/-- The rows of {lean}`shearRows γ ν y`, as vectors. -/
 private theorem sum_shearRows_smul_single (y : E) (i : Fin (n + 1)) :
     ∑ k, shearRows γ ν y i k • EuclideanSpace.single k (1 : ℝ) =
       EuclideanSpace.single i (1 : ℝ) - fderiv ℝ γ y (EuclideanSpace.single i 1) • ν := by
@@ -115,11 +128,12 @@ private theorem sum_shearRows_smul_single (y : E) (i : Fin (n + 1)) :
     (EuclideanSpace.basisFun (Fin (n + 1)) ℝ).sum_repr
       (EuclideanSpace.single i (1 : ℝ) - fderiv ℝ γ y (EuclideanSpace.single i 1) • ν)
 
-/-- **The non-divergence operator under the shear.** If `γ` is invariant along `ν` and
-`v = u ∘ φ` for the shear `φ y = y + γ y ν`, then the operator with the coefficients
-`Wᵀ A W`, `W = shearRows γ ν y`, applied to `v` at `y` is the operator with the coefficients `A`
-applied to `u` at `φ y`, plus the first-order term `c(y) Du(φ y) ν` with
-`c = ∑ₖₗ (Wᵀ A W)ₖₗ ∂ₖ∂ₗγ`. -/
+/-- *The non-divergence operator under the shear.* If {lean}`γ` is invariant along {lean}`ν` and
+$`v = u \circ \varphi` for the shear $`\varphi y = y + \gamma y \nu`, then the operator with the
+coefficients $`W^T A W`, $`W = \operatorname{shearRows}(\gamma, \nu, y)`, applied to $`v` at
+{lean}`y` is the operator with the coefficients {lean}`A` applied to {lean}`u` at $`\varphi y`, plus
+the first-order term $`c(y)\, Du(\varphi(y))\, \nu` with
+$`c = \sum_{k,l} (W^T A W)_{kl} \partial_k\partial_l\gamma`. -/
 private theorem sum_sum_smul_fderiv_fderiv_comp_shearAlong (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     {u : E → ℝ} {y : E} (hu : ContDiffAt ℝ 2 u (shearAlong γ ν y)) (hγ : ContDiffAt ℝ 2 γ y)
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
@@ -148,8 +162,8 @@ private theorem sum_sum_smul_fderiv_fderiv_comp_shearAlong (hγν : ∀ x (t : �
     ContinuousLinearMap.bilinearComp_apply, hrow, Matrix.mul_assoc, smul_eq_mul] at h
   exact h
 
-/-- The vector `W ξ`, for the matrix `W = shearRows γ ν y` with rows `eᵢ - Dγ(y) eᵢ ν`, is
-`ξ - ⟪ν, ξ⟫ ∇γ(y)`. -/
+/-- The vector $`W \xi`, for the matrix $`W = \operatorname{shearRows}(\gamma, \nu, y)` with rows
+$`e_i - D\gamma(y) e_i\, \nu`, is $`\xi - \langle \nu, \xi\rangle \nabla\gamma(y)`. -/
 private theorem shearRows_mulVec (y ξ : E) :
     shearRows γ ν y *ᵥ ⇑ξ =
       ⇑(ξ - ⟪ν, ξ⟫_ℝ • (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ γ y)) := by
@@ -163,8 +177,8 @@ private theorem shearRows_mulVec (y ξ : E) :
     ← Finset.mul_sum]
   simp [mul_comm]
 
-/-- The vectors `ξ` and `η = ξ - ⟪ν, ξ⟫ ∇γ(y)` have comparable norms when `‖ν‖ = 1`,
-`Dγ(y) ν = 0` and `‖Dγ(y)‖ ≤ G`. -/
+/-- The vectors {lean}`ξ` and $`\eta = \xi - \langle \nu, \xi\rangle \nabla\gamma(y)` have
+comparable norms when $`\|\nu\| = 1`, $`D\gamma(y) \nu = 0` and $`\|D\gamma(y)\| \le G`. -/
 private theorem norm_le_mul_norm_sub_inner_smul (hν : ‖ν‖ = 1) {y : E} {G : ℝ≥0}
     (hγν : fderiv ℝ γ y ν = 0) (hG : ‖fderiv ℝ γ y‖ ≤ G) (ξ : E) :
     ‖ξ - ⟪ν, ξ⟫_ℝ • (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ γ y)‖ ≤ (1 + G) * ‖ξ‖ ∧
@@ -184,8 +198,9 @@ private theorem norm_le_mul_norm_sub_inner_smul (hν : ‖ν‖ = 1) {y : E} {G 
   conv_lhs => rw [← transvectionL_transvectionL_neg hνg ξ]
   exact ((transvectionL ν g).le_opNorm _).trans (by gcongr; exact hT g hg)
 
-/-- **Ellipticity of the sheared coefficients.** If `A` has ellipticity bounds `λ, Λ`, then
-`Wᵀ A W`, `W = shearRows γ ν y`, has ellipticity bounds `λ / (1 + G)²` and `Λ (1 + G)²`. -/
+/-- *Ellipticity of the sheared coefficients.* If {lean}`A` has ellipticity bounds
+$`\lambda, \Lambda`, then $`W^T A W`, $`W = \operatorname{shearRows}(\gamma, \nu, y)`, has
+ellipticity bounds $`\lambda / (1 + G)^2` and $`\Lambda (1 + G)^2`. -/
 private theorem toQuadraticForm'_transpose_shearRows_mul_mul (hν : ‖ν‖ = 1) {y : E} {G : ℝ≥0}
     (hγν : fderiv ℝ γ y ν = 0) (hG : ‖fderiv ℝ γ y‖ ≤ G)
     {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ} (hlam : 0 ≤ lam)
@@ -222,8 +237,8 @@ end Graph
 
 section Coefficients
 
-/-- The entries of `shearRows γ ν` are Hölder with the Hölder constant of `Dγ` and bounded by
-`1 + G`. -/
+/-- The entries of {lean}`shearRows γ ν` are Hölder with the Hölder constant of $`D\gamma` and
+bounded by $`1 + G`. -/
 private theorem holderOnWith_shearRows_apply {γ : E → ℝ} {ν : E} (hν : ‖ν‖ ≤ 1) {s : Set E}
     {α G G₁ : ℝ≥0} (hG : ∀ y ∈ s, ‖fderiv ℝ γ y‖ ≤ G) (hH : HolderOnWith G₁ α (fderiv ℝ γ) s)
     (i k : Fin (n + 1)) :
@@ -253,7 +268,7 @@ end Coefficients
 
 /-! ### The estimate near a graph -/
 
-/-- A product of `N` with `(1 + G)²` or with `1 + G` is at most `N (1 + G)² + N G`. -/
+/-- A product of {lean}`N` with $`(1 + G)^2` or with $`1 + G` is at most $`N (1 + G)^2 + N G`. -/
 private theorem le_mul_one_add_mul_one_add_add_mul (N G : ℝ≥0) :
     N ≤ N * (1 + G) * (1 + G) + N * G ∧ N * (1 + G) ≤ N * (1 + G) * (1 + G) + N * G := by
   have h1 : N * (1 + G) ≤ N * (1 + G) * (1 + G) :=
@@ -264,8 +279,8 @@ private theorem le_mul_one_add_mul_one_add_add_mul (N G : ℝ≥0) :
       _ ≤ _ := by gcongr; exact le_self_add
   exact ⟨h0.trans (h1.trans le_self_add), h1.trans le_self_add⟩
 
-/-- The facts about `γ` used by the estimate: `γ` and `-γ` are `G`-Lipschitz, and `Dγ` and `D(-γ)`
-are `α`-Hölder with constant `3 G`. -/
+/-- The facts about {lean}`γ` used by the estimate: {lean}`γ` and $`-\gamma` are
+{lean}`G`-Lipschitz, and $`D\gamma` and $`D(-\gamma)` are {lean}`α`-Hölder with constant $`3 G`. -/
 private theorem graph_facts {α : ℝ≥0} (hα1 : α ≤ 1) {γ : E → ℝ} {G : ℝ≥0}
     (hγ : ContDiff ℝ 2 γ) (hG1 : ∀ x, ‖fderiv ℝ γ x‖ ≤ G)
     (hG2 : ∀ x, ‖fderiv ℝ (fderiv ℝ γ) x‖ ≤ G) :
@@ -287,9 +302,10 @@ private theorem graph_facts {α : ℝ≥0} (hα1 : α ≤ 1) {γ : E → ℝ} {G
   · rw [hneg]
     exact HolderWith.neg hH
 
-/-- The shear `φ y = y + γ y ν` maps the part of the ball `closedBall y₀ r` above the hyperplane
-`⟪·, ν⟫ = 0` into the part of `ball x₀ R` above the graph of `γ`, where `x₀ = φ y₀` and
-`(1 + G) r < R`, and the part strictly above the hyperplane strictly above the graph. -/
+/-- The shear $`\varphi y = y + \gamma y \nu` maps the part of the ball {lean}`closedBall y₀ r`
+above the hyperplane $`\langle \cdot, \nu\rangle = 0` into the part of {lean}`ball x₀ R` above the
+graph of {lean}`γ`, where $`x_0 = \varphi y_0` and $`(1 + G) r < R`, and the part strictly above the
+hyperplane strictly above the graph. -/
 private theorem shearAlong_mem_ball_inter {ν : E} (hν : ‖ν‖ = 1) {γ : E → ℝ}
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) {G : ℝ≥0} (hγ : LipschitzWith G γ) {x₀ y₀ : E}
     (hy₀ : shearAlong γ ν y₀ = x₀) {r R : ℝ} (hr : (1 + G) * r < R) {y : E}
@@ -303,11 +319,12 @@ private theorem shearAlong_mem_ball_inter {ν : E} (hν : ‖ν‖ = 1) {γ : E 
   exact ⟨fun h => ⟨hd, by simp only [mem_ofPred_eq]; linarith⟩,
     fun h => ⟨hd, by simp only [mem_ofPred_eq]; linarith⟩⟩
 
-/-- **The sheared coefficients are Hölder.** With `x₀ = φ y₀` for the shear `φ y = y + γ y ν` and
-`(1 + G) r < R`, if the coefficients `a` are Hölder with constant `L` and bounded by `M` above the
-graph of `γ` near `x₀`, then the entries of `Wᵀ (a ∘ φ) W`, `W = shearRows γ ν`, are Hölder and
-bounded on the part of `closedBall y₀ r` above the hyperplane, with constants depending only on
-`n`, `α`, `G`, `L` and `M`. -/
+/-- *The sheared coefficients are Hölder.* With $`x_0 = \varphi y_0` for the shear
+$`\varphi y = y + \gamma y \nu` and $`(1 + G) r < R`, if the coefficients {lean}`a` are Hölder with
+constant {lean}`L` and bounded by {lean}`M` above the graph of {lean}`γ` near {lean}`x₀`, then the
+entries of $`W^T (a \circ \varphi) W`, $`W = \operatorname{shearRows}(\gamma, \nu)`, are Hölder and
+bounded on the part of {lean}`closedBall y₀ r` above the hyperplane, with constants depending only
+on {lean}`n`, {lean}`α`, {lean}`G`, {lean}`L` and {lean}`M`. -/
 private theorem holderOnWith_transpose_shearRows_mul_mul_apply {α : ℝ≥0} (hα1 : α ≤ 1) {ν : E}
     (hν : ‖ν‖ = 1) {γ : E → ℝ} {G : ℝ≥0} (hγ : ContDiff ℝ 2 γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) (hG1 : ∀ x, ‖fderiv ℝ γ x‖ ≤ G)
@@ -339,11 +356,12 @@ private theorem holderOnWith_transpose_shearRows_mul_mul_apply {α : ℝ≥0} (h
   simp only [Fintype.card_fin, Nat.cast_add, Nat.cast_one] at h
   exact h
 
-/-- **Bounds for `u ∘ φ`.** With `x₀ = φ y₀` for the shear `φ y = y + γ y ν` and
-`(1 + G) r < R`, if `u` is `C²` near the part of `ball x₀ R` above the graph of `γ`, with `‖Du‖`
-and `‖D²u‖` bounded by `N` and `D²u` Hölder there, then on the part of `ball y₀ r` above the
-hyperplane `⟪·, ν⟫ = 0` the derivatives of `u ∘ φ` are bounded, `Du ∘ φ` is Hölder, and
-`D²(u ∘ φ)` is Hölder. -/
+/-- *Bounds for $`u \circ \varphi`.* With $`x_0 = \varphi y_0` for the shear
+$`\varphi y = y + \gamma y \nu` and $`(1 + G) r < R`, if {lean}`u` is $`C^2` near the part of
+{lean}`ball x₀ R` above the graph of {lean}`γ`, with $`\|Du\|` and $`\|D^2u\|` bounded by {lean}`N`
+and $`D^2u` Hölder there, then on the part of {lean}`ball y₀ r` above the hyperplane
+$`\langle \cdot, \nu\rangle = 0` the derivatives of $`u \circ \varphi` are bounded,
+$`Du \circ \varphi` is Hölder, and $`D^2(u \circ \varphi)` is Hölder. -/
 private theorem comp_shearAlong_bounds {α : ℝ≥0} (hα1 : α ≤ 1) {ν : E} (hν : ‖ν‖ = 1) {γ : E → ℝ}
     {G : ℝ≥0} (hγ : ContDiff ℝ 2 γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hG1 : ∀ x, ‖fderiv ℝ γ x‖ ≤ G) (hG2 : ∀ x, ‖fderiv ℝ (fderiv ℝ γ) x‖ ≤ G)
@@ -405,10 +423,12 @@ private theorem comp_shearAlong_bounds {α : ℝ≥0} (hα1 : α ≤ 1) {ν : E}
     push_cast
     exact h
 
-/-- **The sheared operator is Hölder.** Let `φ y = y + γ y ν` and `v = u ∘ φ`. On a set `t` that
-`φ` maps into the region where `u` is `C²` with `‖Du‖ ≤ N` and the operator
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` is Hölder with constant `K`, the operator `∑ₖₗ ãₖₗ ∂ₖ∂ₗv` with the sheared
-coefficients `ã = Wᵀ (a ∘ φ) W` is Hölder, given Hölder bounds for `ã` and for `Du ∘ φ` on `t`. -/
+/-- *The sheared operator is Hölder.* Let $`\varphi y = y + \gamma y \nu` and
+$`v = u \circ \varphi`. On a set {lean}`t` that $`\varphi` maps into the region where {lean}`u` is
+$`C^2` with $`\|Du\| \le N` and the operator $`\sum_{i,j} a_{ij} \partial_i\partial_j u` is Hölder
+with constant {lean}`K`, the operator $`\sum_{k,l} \tilde a_{kl} \partial_k\partial_l v` with the
+sheared coefficients $`\tilde a = W^T (a \circ \varphi) W` is Hölder, given Hölder bounds for
+{forward_lean}`ã` and for $`Du \circ \varphi` on {lean}`t`. -/
 private theorem holderOnWith_sum_sum_smul_fderiv_fderiv_comp_shearAlong {α : ℝ≥0} {ν : E}
     {γ : E → ℝ} {G : ℝ≥0} (hν : ‖ν‖ ≤ 1) (hγ : ContDiff ℝ 2 γ)
     (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x) (hLγ : LipschitzWith G γ)
@@ -458,11 +478,11 @@ private theorem holderOnWith_sum_sum_smul_fderiv_fderiv_comp_shearAlong {α : �
   refine ((holderOnWith_comp_shearAlong hν hLγ hK hmaps).add hprod).congr fun y hy => ?_
   exact (sum_sum_smul_fderiv_fderiv_comp_shearAlong hγν (hcd y hy) hγ.contDiffAt _).symm
 
-/-- **Back through the inverse shear.** If `v` is `C²` near the part of `ball y₀ r` above the
-hyperplane `⟪·, ν⟫ = 0`, with `‖Dv‖` and `‖D²v‖` bounded by `N` there and `D²v` Hölder with
-constant `W` on the smaller closed half-ball of radius `ρ < r`, then for the inverse shear
-`ψ x = x - γ x ν` the second derivative of `v ∘ ψ` is Hölder on every set that `ψ` maps into that
-closed half-ball. -/
+/-- *Back through the inverse shear.* If {lean}`v` is $`C^2` near the part of {lean}`ball y₀ r`
+above the hyperplane $`\langle \cdot, \nu\rangle = 0`, with $`\|Dv\|` and $`\|D^2v\|` bounded by
+{lean}`N` there and $`D^2v` Hölder with constant {lean}`W` on the smaller closed half-ball of radius
+$`\rho < r`, then for the inverse shear $`\psi x = x - \gamma x \nu` the second derivative of
+$`v \circ \psi` is Hölder on every set that $`\psi` maps into that closed half-ball. -/
 private theorem holderOnWith_iteratedFDeriv_two_comp_shearAlong_neg {α : ℝ≥0} (hα1 : α ≤ 1) {ν : E}
     (hν : ‖ν‖ ≤ 1) {γ : E → ℝ} {G : ℝ≥0} (hγ : ContDiff ℝ 2 γ) (hG1 : ∀ x, ‖fderiv ℝ γ x‖ ≤ G)
     (hG2 : ∀ x, ‖fderiv ℝ (fderiv ℝ γ) x‖ ≤ G) (hG3 : HolderWith G α (fderiv ℝ (fderiv ℝ γ)))
@@ -502,11 +522,11 @@ private theorem holderOnWith_iteratedFDeriv_two_comp_shearAlong_neg {α : ℝ≥
     (holderOnWith_comp_shearAlong hν hLγ' hDv hs)
   exact (holderOnWith_fderiv_fderiv_iff_iteratedFDeriv_two _).1 h
 
-/-- **The choice of the radius.** For the shear by a function with `‖Dγ‖ ≤ G`, there is `R₀ > 0`
-such that for `0 < R ≤ R₀` and `2 (1 + G)² ρ < R`, the radius `r = R / (2 (1 + G))` satisfies
-`(1 + G) r < R` and `(1 + G) ρ < r`, and the smallness condition of the half-ball estimate holds
-at `r` for coefficients with Hölder constant `K` and ellipticity bounds `λ / (1 + G)²`,
-`Λ (1 + G)²`. -/
+/-- *The choice of the radius.* For the shear by a function with $`\|D\gamma\| \le G`, there is
+$`R_0 > 0` such that for $`0 < R \le R_0` and $`2 (1 + G)^2 \rho < R`, the radius
+$`r = R / (2 (1 + G))` satisfies $`(1 + G) r < R` and $`(1 + G) \rho < r`, and the smallness
+condition of the half-ball estimate holds at $`r` for coefficients with Hölder constant {lean}`K`
+and ellipticity bounds $`\lambda / (1 + G)^2`, $`\Lambda (1 + G)^2`. -/
 private theorem exists_radius_of_graph (C₀ : ℝ) {α : ℝ≥0} (hα : 0 < α) (G K : ℝ≥0) {lam : ℝ}
     (Lam : ℝ) (hlam : 0 < lam) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ {R ρ : ℝ}, 0 < R → R ≤ R₀ → 2 * (1 + G) ^ 2 * ρ < R →
@@ -533,21 +553,28 @@ private theorem exists_radius_of_graph (C₀ : ℝ) {α : ℝ≥0} (hα : 0 < α
       _ ≤ _ := (mul_le_mul (le_max_left _ _) (Real.rpow_le_rpow (by positivity) hrr₀ α.coe_nonneg)
           (by positivity) (le_max_right _ _)).trans hsmall₀
 
-/-- **The Schauder estimate near a curved boundary.** Let `0 < α < 1`, let `ν` be a unit vector
-and let `γ : ℝ^{n+1} → ℝ` be `C²`, invariant under translation along `ν`, with `‖Dγ‖ ≤ G`,
-`‖D²γ‖ ≤ G` and `D²γ` `α`-Hölder with constant `G`, so that `D = {x | γ x < ⟪x, ν⟫}` is the region
-above the graph of a `C^{2,α}` function over the hyperplane `ν^⊥`. Let `0 < λ`, `Λ`, `L` and `M` be
-given. Then there is `R₀ > 0` such that for all `R ≤ R₀` and `ρ` with `2 (1 + G)² ρ < R` there is
-`C`, independent of the solution, with the following property. Let `x₀ ∈ closure D`, let `a` be
-`α`-Hölder entrywise with constant `L` on `closedBall x₀ R ∩ closure D` and bounded entrywise by
-`M` on `ball x₀ R ∩ closure D`, and suppose `a x₀` has ellipticity bounds `λ, Λ`. Put
-`L u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu`. Let `u` be `C²` on an open set containing `ball x₀ R ∩ closure D`, vanishing
-on `ball x₀ R ∩ ∂D`, with `|u|`, `‖Du‖` and `‖D²u‖` bounded by `N` on `ball x₀ R ∩ closure D` and
-with `D²u` `α`-Hölder there (with any constant). If `L u` is `α`-Hölder on `ball x₀ R ∩ D` with
-constant `K`, then `D²u` is `α`-Hölder on `closedBall x₀ ρ ∩ closure D` with constant `C (K + N)`.
+/-- *The Schauder estimate near a curved boundary.* Let $`0 < \alpha < 1`, let {lean}`ν` be a unit
+vector and let $`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be $`C^2`, invariant under translation
+along {lean}`ν`, with $`\|D\gamma\| \le G`, $`\|D^2\gamma\| \le G` and $`D^2\gamma` {lean}`α`-Hölder
+with constant {lean}`G`, so that $`D = \{x \mid \gamma(x) < \langle x, \nu\rangle\}` is the region
+above the graph of a $`C^{2,\alpha}` function over the hyperplane $`\nu^\perp`. Let $`0 < \lambda`,
+$`\Lambda`, {lean}`L` and {lean}`M` be given. Then there is $`R_0 > 0` such that for all
+$`R \le R_0` and $`\rho` with $`2 (1 + G)^2 \rho < R` there is $`C`, independent of the solution,
+with the following property. Let $`x_0 \in \operatorname{closure}(D)`, let $`a` be {lean}`α`-Hölder
+entrywise with constant {lean}`L` on
+$`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(D)` and bounded entrywise by
+{lean}`M` on $`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)`, and suppose $`a x_0` has
+ellipticity bounds $`\lambda, \Lambda`. Put $`L u = \sum_{i,j} a_{ij} \partial_{ij} u`. Let $`u` be
+$`C^2` on an open set containing $`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)`,
+vanishing on $`\operatorname{ball}(x_0, R) \cap \partial D`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|`
+bounded by $`N` on $`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)` and with $`D^2u`
+{lean}`α`-Hölder there (with any constant). If $`L u` is {lean}`α`-Hölder on
+$`\operatorname{ball}(x_0, R) \cap D` with constant $`K`, then $`D^2u` is {lean}`α`-Hölder on
+$`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(D)` with constant $`C(K + N)`.
 
-The constants depend only on the dimension, `α`, `G`, `λ`, `Λ`, `L`, `M`, `R` and `ρ`: not on the
-centre `x₀`, the coefficients `a` beyond the stated bounds, or `u`. -/
+The constants depend only on the dimension, {lean}`α`, {lean}`G`, $`\lambda`, $`\Lambda`, {lean}`L`,
+{lean}`M`, $`R` and $`\rho`: not on the centre $`x_0`, the coefficients $`a` beyond the stated
+bounds, or $`u`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {ν : E} (hν : ‖ν‖ = 1) {γ : E → ℝ} {G : ℝ≥0}
     (hγ : ContDiff ℝ 2 γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
@@ -680,29 +707,36 @@ theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fder
 
 /-! ### Normalization by the ellipticity constant
 
-Dividing the coefficients `a` by `λ > 0` divides `L u` by `λ` and leaves `u` unchanged, so the
-estimate near a curved boundary holds with constants depending on the ellipticity constants only
-through the ratio `Λ / λ`, once the Hölder constant and bound of `a` and the Hölder constant of
-`L u` are measured relative to `λ`. -/
+Dividing the coefficients $`a` by $`\lambda > 0` divides $`L u` by $`\lambda` and leaves $`u`
+unchanged, so the estimate near a curved boundary holds with constants depending on the ellipticity
+constants only through the ratio $`\Lambda / \lambda`, once the Hölder constant and bound of $`a`
+and the Hölder constant of $`L u` are measured relative to $`\lambda`. -/
 
-/-- **The Schauder estimate near a curved boundary, normalized by the ellipticity constant.** Let
-`0 < α < 1`, let `ν` be a unit vector and let `γ : ℝ^{n+1} → ℝ` be `C²`, invariant under
-translation along `ν`, with `‖Dγ‖ ≤ G`, `‖D²γ‖ ≤ G` and `D²γ` `α`-Hölder with constant `G`, so that
-`D = {x | γ x < ⟪x, ν⟫}` is the region above the graph of a `C^{2,α}` function over the hyperplane
-`ν^⊥`. Let `ratio`, `L` and `M` be given. Then there is `R₀ > 0` such that for all `R ≤ R₀` and `ρ`
-with `2 (1 + G)² ρ < R` there is `C`, independent of the solution, with the following property.
-Let `x₀ ∈ closure D` and `λ > 0`, let `a x₀` have ellipticity bounds `λ, ratio · λ`, and let `a` be
-`α`-Hölder entrywise with constant `L λ` on `closedBall x₀ R ∩ closure D` and bounded entrywise by
-`M λ` on `ball x₀ R ∩ closure D`. Put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢⱼu`. Let `u` be `C²` on an open set
-containing `ball x₀ R ∩ closure D`, vanishing on `ball x₀ R ∩ ∂D`, with `|u|`, `‖Du‖` and `‖D²u‖`
-bounded by `N` on `ball x₀ R ∩ closure D` and with `D²u` `α`-Hölder there (with any constant). If
-`L u` is `α`-Hölder on `ball x₀ R ∩ D` with constant `K`, then `D²u` is `α`-Hölder on
-`closedBall x₀ ρ ∩ closure D` with constant `C (K / λ + N)`.
+/-- *The Schauder estimate near a curved boundary, normalized by the ellipticity constant.* Let
+$`0 < \alpha < 1`, let {lean}`ν` be a unit vector and let
+$`\gamma : \mathbb{R}^{n+1} \to \mathbb{R}` be $`C^2`, invariant under translation along {lean}`ν`,
+with $`\|D\gamma\| \le G`, $`\|D^2\gamma\| \le G` and $`D^2\gamma` {lean}`α`-Hölder with constant
+{lean}`G`, so that $`D = \{x \mid \gamma(x) < \langle x, \nu\rangle\}` is the region above the graph
+of a $`C^{2,\alpha}` function over the hyperplane $`\nu^\perp`. Let {lean}`ratio`, {lean}`L` and
+{lean}`M` be given. Then there is $`R_0 > 0` such that for all $`R \le R_0` and $`\rho` with
+$`2 (1 + G)^2 \rho < R` there is $`C`, independent of the solution, with the following property. Let
+$`x_0 \in \operatorname{closure}(D)` and $`\lambda > 0`, let $`a x_0` have ellipticity bounds
+$`\lambda`, {lean}`ratio` · $`\lambda`, and let $`a` be {lean}`α`-Hölder entrywise with constant
+$`L \lambda` on $`\operatorname{closedBall}(x_0, R) \cap \operatorname{closure}(D)` and bounded
+entrywise by $`M \lambda` on $`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)`. Put
+$`L u = \sum_{i,j} a_{ij} \partial_{ij} u`. Let $`u` be $`C^2` on an open set containing
+$`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)`, vanishing on
+$`\operatorname{ball}(x_0, R) \cap \partial D`, with $`|u|`, $`\|Du\|` and $`\|D^2u\|` bounded by
+$`N` on $`\operatorname{ball}(x_0, R) \cap \operatorname{closure}(D)` and with $`D^2u`
+{lean}`α`-Hölder there (with any constant). If $`L u` is {lean}`α`-Hölder on
+$`\operatorname{ball}(x_0, R) \cap D` with constant $`K`, then $`D^2u` is {lean}`α`-Hölder on
+$`\operatorname{closedBall}(x_0, \rho) \cap \operatorname{closure}(D)` with constant
+$`C (K / \lambda + N)`.
 
-The radius `R₀` and the constant `C` depend only on the dimension, `α`, `G`, `ratio`, `L`, `M`, `R`
-and `ρ`, and not on `λ`. Compare
-`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph`, whose
-constants depend on `λ`, `Λ`, `L` and `M` separately. -/
+The radius $`R_0` and the constant $`C` depend only on the dimension, {lean}`α`, {lean}`G`,
+{lean}`ratio`, {lean}`L`, {lean}`M`, $`R` and $`\rho`, and not on $`\lambda`. Compare
+{name}`exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_sum_smul_fderiv_fderiv_of_graph`,
+whose constants depend on $`\lambda`, $`\Lambda`, {lean}`L` and {lean}`M` separately. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_closedBall_inter_of_graph_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {ν : E} (hν : ‖ν‖ = 1) {γ : E → ℝ} {G : ℝ≥0}
     (hγ : ContDiff ℝ 2 γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)

@@ -14,98 +14,112 @@ import TauCeti.Analysis.InnerProductSpace.Trace.Free
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Bilinear
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-divergence-form equations under a change of variables
 
-Let `Φ` be a change of variables of order two from an open set `U` onto an open set `V`, with
-inverse `Ψ`, also of order two, and let `u ∈ W^{2,p}(V)`, `1 ≤ p < ∞`, be a strong solution of the
-non-divergence-form equation
+Let $`\Phi` be a change of variables of order two from an open set $`U` onto an open set $`V`, with
+inverse $`\Psi`, also of order two, and let $`u \in W^{2,p}(V)`, $`1 \le p < \infty`, be a strong
+solution of the non-divergence-form equation
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere on `V`.
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c\,u = f` almost everywhere on
+$`V`.
 
-This file shows that `v = u ∘ Φ ∈ W^{2,p}(U)` is a strong solution of an equation of the same form
-on `U` (`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq`):
+This file shows that $`v = u \circ \Phi \in W^{2,p}(U)` is a strong solution of an equation of the
+same form on $`U`
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq`):
 
-`tr (A' ∘ D²v) + ⟪b', ∇v⟫ + (c ∘ Φ) v = f ∘ Φ`,
+$`\operatorname{tr}(A' \circ D^2v) + \langle b', \nabla v\rangle + (c \circ \Phi)\,v = f \circ \Phi`,
 
-with, at `x ∈ U`, `y = Φ x` and `M = DΨ(y)`,
+with, at $`x \in U`, $`y = \Phi x` and $`M = D\Psi(y)`,
 
-* `A'(x) = M ∘ A(y) ∘ M†`, where `M†` is the adjoint of `M`;
-* `b'(x) = M b(y) + ∑ᵢ D²Ψ(y) eᵢ (A(y)† eᵢ)` for any orthonormal basis `(eᵢ)`.
+* $`A'(x) = M \circ A(y) \circ M^\dagger`, where $`M^\dagger` is the adjoint of $`M`;
+* $`b'(x) = M\,b(y) + \sum_i D^2\Psi(y)(e_i, A(y)^\dagger e_i)` for any orthonormal basis $`(e_i)`.
 
 The second-order part transforms by conjugation, as for a linear change of variables, while the
-curvature of `Ψ` contributes the first-order term `∑ᵢ D²Ψ(y) eᵢ (A(y)† eᵢ)`. Flattening the
-boundary of a domain of class `C²` by such a change of variables turns an equation near a curved
-boundary portion into one near a flat boundary portion, where the half-space estimates apply.
+curvature of $`\Psi` contributes the first-order term $`\sum_i D^2\Psi(y)(e_i, A(y)^\dagger e_i)`.
+Flattening the boundary of a domain of class $`C^2` by such a change of variables turns an equation
+near a curved boundary portion into one near a flat boundary portion, where the half-space estimates
+apply.
 
-The new coefficients keep the properties those estimates ask of the old ones: `A'` is elliptic
-where `A` is (`ContinuousLinearMap.mul_norm_sq_le_inner_comp_comp_adjoint`, with `M = DΨ(Φ x)` and
-its right inverse `N = DΦ(x)`) and continuous where `A` is
-(`TauCeti.PDE.continuousWithinAt_comp_comp_adjoint`), `A'` is measurable when `A` is
-(`TauCeti.PDE.aestronglyMeasurable_comp_comp_adjoint`), and `b'` is measurable when `A` and `b`
-are (`TauCeti.PDE.aestronglyMeasurable_fderiv_apply_add_sum`) and bounded when they are
-(`TauCeti.PDE.norm_fderiv_apply_add_sum_le`).
+The new coefficients keep the properties those estimates ask of the old ones: $`A'` is elliptic
+where $`A` is
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Coercive")}`ContinuousLinearMap.mul_norm_sq_le_inner_comp_comp_adjoint`,
+with $`M = D\Psi(\Phi(x))` and its right inverse $`N = D\Phi(x)`) and continuous where $`A` is
+({forward}`TauCeti.PDE.continuousWithinAt_comp_comp_adjoint`), $`A'` is measurable when $`A` is
+({forward}`TauCeti.PDE.aestronglyMeasurable_comp_comp_adjoint`), and $`b'` is measurable when $`A`
+and $`b` are ({forward}`TauCeti.PDE.aestronglyMeasurable_fderiv_apply_add_sum`) and bounded when
+they are ({forward}`TauCeti.PDE.norm_fderiv_apply_add_sum_le`).
 
-The inverse change of variables is not needed: if `N(x)` is any right inverse of `DΦ(x)` on `U`,
-then `v` solves
-(`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_comp_eq_id`)
+The inverse change of variables is not needed: if $`N(x)` is any right inverse of $`D\Phi(x)` on
+$`U`, then $`v` solves
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_comp_eq_id`)
 
-`tr (A' ∘ D²v) + ⟪b', ∇v⟫ + (c ∘ Φ) v = f ∘ Φ`
+$`\operatorname{tr}(A' \circ D^2v) + \langle b', \nabla v\rangle + (c \circ \Phi)\,v = f \circ \Phi`
 
-with `A'(x) = N(x) A(Φ x) N(x)†` and `b'(x) = N(x) (b(Φ x) - ∑ᵢ D²Φ(x) eᵢ (A'(x)† eᵢ))`, where the
-second derivatives of `Φ` itself produce the first-order correction. This form needs only a
-locally Lipschitz derivative of `Φ`, whose derivative `D²Φ` exists almost everywhere by
+with $`A'(x) = N(x)\,A(\Phi(x))\,N(x)^\dagger` and
+$`b'(x) = N(x)\bigl(b(\Phi(x)) - \sum_i D^2\Phi(x)(e_i, A'(x)^\dagger e_i)\bigr)`, where the second
+derivatives of $`\Phi` itself produce the first-order correction. This form needs only a locally
+Lipschitz derivative of $`\Phi`, whose derivative $`D^2\Phi` exists almost everywhere by
 Rademacher's theorem
-(`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL`), so
-it holds along changes of variables of class `C^{1,1}`
-(`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`), the
-ones that flatten the boundary of a domain of class `C^{1,1}`. Its first-order coefficient is
-bounded when `N`, `A`, `b` and `D²Φ` are (`OrthonormalBasis.norm_apply_sub_sum_le`) and
-measurable when `N`, `A ∘ Φ` and `b ∘ Φ` are
-(`OrthonormalBasis.aestronglyMeasurable_apply_sub_sum`).
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL`),
+so it holds along changes of variables of class $`C^{1,1}`
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`),
+the ones that flatten the boundary of a domain of class $`C^{1,1}`. Its first-order coefficient is
+bounded when $`N`, $`A`, $`b` and $`D^2\Phi` are ({forward}`OrthonormalBasis.norm_apply_sub_sum_le`)
+and measurable when $`N`, $`A \circ \Phi` and $`b \circ \Phi` are
+({forward}`OrthonormalBasis.aestronglyMeasurable_apply_sub_sum`).
 
-For the standard orthonormal basis, the coefficients `A'` and `b'` of the first equation are
-`TauCeti.PDE.nondivPullbackPrincipal` and `TauCeti.PDE.nondivPullbackDrift`, and the transformed
-equation in these terms is
-`TauCeti.PDE.ae_traceCLM_nondivPullbackPrincipal_comp_add_inner_nondivPullbackDrift_add_mul_eq`.
-The structure the estimates need survives the change of variables: `A'` is elliptic
-(`TauCeti.PDE.nondivPullbackPrincipal_elliptic`) and continuous
-(`TauCeti.PDE.continuousWithinAt_nondivPullbackPrincipal`) wherever `A` is, `A'` and `b'` are
-bounded where `A` and `b` are (`TauCeti.PDE.norm_nondivPullbackPrincipal_le`,
-`TauCeti.PDE.norm_nondivPullbackDrift_le`), and both are measurable
-(`TauCeti.PDE.aestronglyMeasurable_nondivPullbackPrincipal_and_nondivPullbackDrift`). For a change
-of variables `Φ` of the whole space that is Lipschitz with `Φ_* μ ≤ K μ`, such as the shear
-flattening a graph, the VMO modulus of `A'` is controlled by that of `A`:
-`η_{A'}(r) ≤ 8 N² K L₁ⁿ η_A(L₁ r) + 3 Λ N ε` for `L₁ = max L 1`, when `‖DΨ ∘ Φ‖ ≤ N`, `‖A‖ ≤ Λ`
-and `DΨ ∘ Φ` varies by at most `ε` at scale `2 r`
-(`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`), as the `W^{2,p}` estimates for coefficients
-of vanishing mean oscillation require; this keeps their constants dependent on `A` only through
-its VMO modulus.
+For the standard orthonormal basis, the coefficients $`A'` and $`b'` of the first equation are
+{forward}`TauCeti.PDE.nondivPullbackPrincipal` and {forward}`TauCeti.PDE.nondivPullbackDrift`, and
+the transformed equation in these terms is
+{forward}`TauCeti.PDE.ae_traceCLM_nondivPullbackPrincipal_comp_add_inner_nondivPullbackDrift_add_mul_eq`.
+The structure the estimates need survives the change of variables: $`A'` is elliptic
+({forward}`TauCeti.PDE.nondivPullbackPrincipal_elliptic`) and continuous
+({forward}`TauCeti.PDE.continuousWithinAt_nondivPullbackPrincipal`) wherever $`A` is, $`A'` and
+$`b'` are bounded where $`A` and $`b` are ({forward}`TauCeti.PDE.norm_nondivPullbackPrincipal_le`,
+{forward}`TauCeti.PDE.norm_nondivPullbackDrift_le`), and both are measurable
+({forward}`TauCeti.PDE.aestronglyMeasurable_nondivPullbackPrincipal_and_nondivPullbackDrift`). For a
+change of variables $`\Phi` of the whole space that is Lipschitz with $`\Phi_* \mu \le K \mu`, such
+as the shear flattening a graph, the VMO modulus of $`A'` is controlled by that of $`A`:
+$`\eta_{A'}(r) \le 8 N^2 K L_1^n \eta_A(L_1 r) + 3 \Lambda N \varepsilon` for $`L_1 = \max L 1`,
+when $`\|D\Psi \circ \Phi\| \le N`, $`\|A\| \le \Lambda` and $`D\Psi \circ \Phi` varies by at most
+$`\varepsilon` at scale $`2 r` ({forward}`TauCeti.PDE.vmoModulus_nondivPullbackPrincipal_le`), as
+the $`W^{2,p}` estimates for coefficients of vanishing mean oscillation require; this keeps their
+constants dependent on $`A` only through its VMO modulus.
 
 ## The argument
 
-Since `Φ ∘ Ψ` is the identity on `V`, `u = v ∘ Ψ`, and the chain rule for the weak Hessian
-(`TauCeti.Wkp.inner_iteratedGradient_compL_ae`) gives
+Since $`\Phi \circ \Psi` is the identity on $`V`, $`u = v \circ \Psi`, and the chain rule for the
+weak Hessian ({name}`TauCeti.Wkp.inner_iteratedGradient_compL_ae`) gives
 
-`⟪D²u(y) f, g⟫ = ⟪D²v(Ψ y) (M f), M g⟫ + ⟪∇v(Ψ y), D²Ψ(y) f g⟫`,
+$`\langle D^2u(y) f, g\rangle = \langle D^2v(\Psi(y))(M f), M g\rangle + \langle \nabla v(\Psi(y)), D^2\Psi(y)(f, g)\rangle`,
 
-with `∇u(y) = M† ∇v(Ψ y)` and `u(y) = v(Ψ y)`. Computing the trace in the basis `(eᵢ)`,
-`tr (A ∘ D²u) = ∑ᵢ ⟪D²u(y) eᵢ, A† eᵢ⟫`, and the cyclicity of the trace,
-`tr (A ∘ M† ∘ D²v ∘ M) = tr (M ∘ A ∘ M† ∘ D²v)`, rewrite the equation at `y` in terms of `v` at
-`Ψ y`. Pulling it back along `Φ` gives the equation for `v` at almost every `x ∈ U`.
+with $`\nabla u(y) = M^\dagger \nabla v(\Psi(y))` and $`u(y) = v(\Psi y)`. Computing the trace in
+the basis $`(e_i)`,
+$`\operatorname{tr}(A \circ D^2u) = \sum_i \langle D^2u(y) e_i, A^\dagger e_i\rangle`, and the
+cyclicity of the trace,
+$`\operatorname{tr}(A \circ M^\dagger \circ D^2v \circ M) = \operatorname{tr}(M \circ A \circ M^\dagger \circ D^2v)`,
+rewrite the equation at $`y` in terms of $`v` at $`\Psi y`. Pulling it back along $`\Phi` gives the
+equation for $`v` at almost every $`x \in U`.
 
-For the variant with a right inverse `N(x)` of `M(x) = DΦ(x)`, the chain rule along `Φ` writes
-`D²v(x) = M† ∘ D²u(Φ x) ∘ M + H` with `H f = (D²Φ(x) f)† ∇u(Φ x)`. Since `M N = 1`, the first part
-contributes `tr (A' ∘ M† ∘ D²u(Φ x) ∘ M) = tr (A(Φ x) ∘ D²u(Φ x))`, while `tr (A' ∘ H)` is the
-first-order term `⟪∑ᵢ D²Φ(x) eᵢ (A'† eᵢ), ∇u(Φ x)⟫`, and `⟪N z, ∇v⟫ = ⟪z, ∇u(Φ x)⟫`.
+For the variant with a right inverse $`N(x)` of $`M(x) = D\Phi(x)`, the chain rule along $`\Phi`
+writes $`D^2v(x) = M^\dagger \circ D^2u(\Phi(x)) \circ M + H` with
+$`H f = (D^2\Phi(x) f)^\dagger \nabla u(\Phi(x))`. Since $`M N = 1`, the first part contributes
+$`\operatorname{tr}(A' \circ M^\dagger \circ D^2u(\Phi(x)) \circ M) = \operatorname{tr}(A(\Phi(x)) \circ D^2u(\Phi(x)))`,
+while $`tr (A' \circ H)` is the first-order term
+$`\langle \sum_i D^2\Phi(x)(e_i, A'^\dagger e_i), \nabla u(\Phi(x))\rangle`, and
+$`\langle N z, \nabla v\rangle = \langle z, \nabla u(\Phi(x))\rangle`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.2 and the proof of Theorem 9.13 (flattening the boundary transforms the operator into
   one of the same form).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2 (flattening the boundary).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2 (flattening the boundary).
 -/
 
 public section
@@ -122,9 +136,10 @@ section Coefficients
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   {U U' : Opens F} {Φ Ψ : F → F} {L L' c c' : ℝ}
 
-/-- Conjugating coefficients continuous within `Ω` at `Φ x` by `DΨ ∘ Φ`, for a change of
-variables `Ψ` of order at least one on `U ∋ Φ x` and `Φ` continuous within `Ω'` at `x` mapping
-`Ω'` into `Ω`, gives coefficients continuous within `Ω'` at `x`. -/
+/-- Conjugating coefficients continuous within {lean}`Ω` at {lean}`Φ x` by $`D\Psi \circ \Phi`, for
+a change of variables {lean}`Ψ` of order at least one on $`U \ni \Phi x` and {lean}`Φ` continuous
+within {lean}`Ω'` at {lean}`x` mapping {lean}`Ω'` into {lean}`Ω`, gives coefficients continuous
+within {lean}`Ω'` at {lean}`x`. -/
 theorem continuousWithinAt_comp_comp_adjoint {Ω Ω' : Set F} {k : ℕ}
     (hΨ : IsChangeOfVariables (k + 1) U U' Ψ L' c') {A : F → F →L[ℝ] F} {x : F}
     (hΦx : ContinuousWithinAt Φ Ω' x) (hΦxU : Φ x ∈ (U : Set F)) (hmaps : MapsTo Φ Ω' Ω)
@@ -137,11 +152,11 @@ theorem continuousWithinAt_comp_comp_adjoint {Ω Ω' : Set F} {k : ℕ}
   exact hM.clm_comp ((hA.comp hΦx hmaps).clm_comp
     (ContinuousLinearMap.adjoint.continuous.continuousAt.comp_continuousWithinAt hM))
 
-/-- **The transformed principal part is measurable.** For a change of variables `Ψ` of order at
-least one from `U`, a map `Φ` continuous on a measurable set `s` and mapping it into `U`, and
-coefficients `A ∘ Φ` almost everywhere strongly measurable on `s`, the principal part
-`DΨ ∘ A ∘ DΨ†` of the transformed equation, evaluated at `Φ x`, is almost everywhere strongly
-measurable on `s`. -/
+/-- *The transformed principal part is measurable.* For a change of variables {lean}`Ψ` of order at
+least one from {lean}`U`, a map {lean}`Φ` continuous on a measurable set {lean}`s` and mapping it
+into {lean}`U`, and coefficients $`A \circ \Phi` almost everywhere strongly measurable on {lean}`s`,
+the principal part $`D\Psi \circ A \circ D\Psi^\dagger` of the transformed equation, evaluated at
+$`\Phi x`, is almost everywhere strongly measurable on {lean}`s`. -/
 theorem aestronglyMeasurable_comp_comp_adjoint {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] {μ : Measure F} {U U' : Opens F} {Ψ : F → F} {k : ℕ} {L' c' : ℝ}
@@ -157,11 +172,12 @@ theorem aestronglyMeasurable_comp_comp_adjoint {F : Type*}
     (hcomp.comp_aestronglyMeasurable₂ hA
       ((ContinuousLinearMap.adjoint.continuous.comp_continuousOn hM).aestronglyMeasurable hs))
 
-/-- **The transformed first-order coefficient is measurable.** For a change of variables `Ψ` of
-order at least two from `U`, a map `Φ` continuous on a measurable set `s` and mapping it into `U`,
-coefficients `A ∘ Φ` and `b ∘ Φ` almost everywhere strongly measurable on `s`, and an orthonormal
-basis `(eᵢ)`, the first-order coefficient `DΨ b + ∑ᵢ D²Ψ eᵢ (A† eᵢ)` of the transformed equation,
-evaluated at `Φ x`, is almost everywhere strongly measurable on `s`. -/
+/-- *The transformed first-order coefficient is measurable.* For a change of variables {lean}`Ψ` of
+order at least two from {lean}`U`, a map {lean}`Φ` continuous on a measurable set {lean}`s` and
+mapping it into {lean}`U`, coefficients $`A \circ \Phi` and $`b \circ \Phi` almost everywhere
+strongly measurable on {lean}`s`, and an orthonormal basis $`(e_i)`, the first-order coefficient
+$`D\Psi\, b + \sum_i D^2\Psi(e_i, A^\dagger e_i)` of the transformed equation, evaluated at
+$`\Phi x`, is almost everywhere strongly measurable on {lean}`s`. -/
 theorem aestronglyMeasurable_fderiv_apply_add_sum {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] {μ : Measure F} {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ F)
@@ -187,10 +203,11 @@ theorem aestronglyMeasurable_fderiv_apply_add_sum {F : Type*}
     ((ContinuousLinearMap.apply ℝ F (e i)).continuous.comp_aestronglyMeasurable
       (ContinuousLinearMap.adjoint.continuous.comp_aestronglyMeasurable hA))
 
-/-- **The pulled-back drift is bounded.** For a change of variables `Ψ` of order at least two from
-`U` with constant `L'`, coefficients `‖A‖ ≤ Λ` and `‖b‖ ≤ β`, and an orthonormal basis `(eᵢ)`, the
-first-order coefficient `DΨ b + ∑ᵢ D²Ψ eᵢ (A† eᵢ)` of the transformed equation has norm at most
-`L' β + n L' Λ`. -/
+/-- *The pulled-back drift is bounded.* For a change of variables {lean}`Ψ` of order at least two
+from {lean}`U` with constant {lean}`L'`, coefficients $`\|A\| \le \Lambda` and $`\|b\| \le \beta`,
+and an orthonormal basis $`(e_i)`, the first-order coefficient
+$`D\Psi\, b + \sum_i D^2\Psi(e_i, A^\dagger e_i)` of the transformed equation has norm at most
+$`L' \beta + n L' \Lambda`. -/
 theorem norm_fderiv_apply_add_sum_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [CompleteSpace F] {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ F) {U U' : Opens F}
     {Ψ : F → F} {k : ℕ} {L' c' : ℝ} (hΨ : IsChangeOfVariables (k + 2) U U' Ψ L' c') {y : F}
@@ -220,11 +237,13 @@ namespace OrthonormalBasis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **The drift of the equation transformed with a right inverse is bounded.** For an orthonormal
-basis `(eᵢ)`, operators with `‖N‖ ≤ L'` and `‖A₀‖ ≤ Λ`, a bilinear map with `‖S‖ ≤ M` and a vector
-with `‖b₀‖ ≤ β`, the first-order coefficient `N (b₀ - ∑ᵢ S eᵢ (N A₀† N† eᵢ))` of
-`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL`,
-where `S = D²Φ(x)`, has norm at most `L' (β + n M L'² Λ)`, with `n` the size of the basis. -/
+/-- *The drift of the equation transformed with a right inverse is bounded.* For an orthonormal
+basis $`(e_i)`, operators with $`\|N\| \le L'` and $`\|A_0\| \le \Lambda`, a bilinear map with
+$`\|S\| \le M` and a vector with $`\|b_0\| \le \beta`, the first-order coefficient
+$`N\bigl(b_0 - \sum_i S(e_i, N A_0^\dagger N^\dagger e_i)\bigr)` of
+{forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL`,
+where $`S = D^2\Phi(x)`, has norm at most $`L' (\beta + n M L'^2 \Lambda)`, with $`n` the size of
+the basis. -/
 theorem norm_apply_sub_sum_le {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ F)
     {N A₀ : F →L[ℝ] F} {S : F →L[ℝ] F →L[ℝ] F} {b₀ : F} {L' M Λ β : ℝ} (hN : ‖N‖ ≤ L')
     (hS : ‖S‖ ≤ M) (hA₀ : ‖A₀‖ ≤ Λ) (hb₀ : ‖b₀‖ ≤ β) :
@@ -253,11 +272,13 @@ theorem norm_apply_sub_sum_le {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι
   refine (norm_sum_le _ _).trans ?_
   simpa using Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hterm i
 
-/-- **The drift of the equation transformed with a right inverse is measurable.** For an
-orthonormal basis `(eᵢ)`, a map `Φ`, and almost everywhere strongly measurable fields `N`,
-`A ∘ Φ` and `b ∘ Φ`, the first-order coefficient `N (b ∘ Φ - ∑ᵢ D²Φ eᵢ (N (A ∘ Φ)† N† eᵢ))` of
-`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL` is
-almost everywhere strongly measurable. No regularity of `Φ` is needed: `D²Φ` is measurable. -/
+/-- *The drift of the equation transformed with a right inverse is measurable.* For an orthonormal
+basis $`(e_i)`, a map {lean}`Φ`, and almost everywhere strongly measurable fields {lean}`N`,
+$`A \circ \Phi` and $`b \circ \Phi`, the first-order coefficient
+$`N\bigl(b \circ \Phi - \sum_i D^2\Phi(e_i, N (A \circ \Phi)^\dagger N^\dagger e_i)\bigr)` of
+{forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL`
+is almost everywhere strongly measurable. No regularity of {lean}`Φ` is needed: $`D^2\Phi` is
+measurable. -/
 theorem aestronglyMeasurable_apply_sub_sum {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
     {μ : Measure F} {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι ℝ F) {Φ : F → F}
@@ -286,9 +307,10 @@ open Wkp
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The trace of `A ∘ D²u` for `D²u` given by the chain rule
-`⟪D²u f, g⟫ = ⟪D (M f), M g⟫ + ⟪w, S f g⟫`: it is `tr ((M ∘ A ∘ M†) ∘ D) + ∑ᵢ ⟪S eᵢ (A† eᵢ), w⟫`
-for any orthonormal basis `(eᵢ)`. -/
+/-- The trace of $`A \circ D^2u` for $`D^2u` given by the chain rule
+$`\langle D^2u\, f, g\rangle = \langle D(M f), M g\rangle + \langle w, S(f, g)\rangle`: it is
+$`\operatorname{tr}((M \circ A \circ M^\dagger) \circ D) + \sum_i \langle S(e_i, A^\dagger e_i), w\rangle`
+for any orthonormal basis $`(e_i)`. -/
 private theorem traceCLM_comp_eq_of_forall_inner_eq {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ E) {A H M D : E →L[ℝ] E} {S : E →L[ℝ] E →L[ℝ] E} {w : E}
     (hH : ∀ f g : E, ⟪H f, g⟫_ℝ = ⟪D (M f), M g⟫_ℝ + ⟪w, S f g⟫_ℝ) :
@@ -307,32 +329,38 @@ private theorem traceCLM_comp_eq_of_forall_inner_eq {ι : Type*} [Fintype ι]
 
 variable {U V : Opens E} {Φ Ψ : E → E} {L L' c c' : ℝ}
 
-/-- The principal coefficient `x ↦ DΨ(Φ x) ∘ A(Φ x) ∘ DΨ(Φ x)†` of the equation satisfied by `u ∘ Φ`
-when `u` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` and `Ψ` is the inverse of `Φ`. -/
+/-- The principal coefficient
+$`x \mapsto D\Psi(\Phi(x)) \circ A(\Phi(x)) \circ D\Psi(\Phi(x))^\dagger` of the equation satisfied
+by $`u \circ \Phi` when $`u` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c\,u = f` and {lean}`Ψ` is the
+inverse of {lean}`Φ`. -/
 noncomputable def nondivPullbackPrincipal (Φ Ψ : E → E) (A : E → E →L[ℝ] E) (x : E) :
     E →L[ℝ] E :=
   fderiv ℝ Ψ (Φ x) ∘L A (Φ x) ∘L (fderiv ℝ Ψ (Φ x)).adjoint
 
-/-- The drift `x ↦ DΨ(Φ x) b(Φ x) + ∑ᵢ D²Ψ(Φ x) (eᵢ, A(Φ x)† eᵢ)` of the equation satisfied by
-`u ∘ Φ`, for the standard orthonormal basis `(eᵢ)`. -/
+/-- The drift
+$`x \mapsto D\Psi(\Phi(x))\,b(\Phi(x)) + \sum_i D^2\Psi(\Phi(x))(e_i, A(\Phi(x))^\dagger e_i)` of
+the equation satisfied by $`u \circ \Phi`, for the standard orthonormal basis $`(e_i)`. -/
 noncomputable def nondivPullbackDrift (Φ Ψ : E → E) (A : E → E →L[ℝ] E) (b : E → E) (x : E) : E :=
   fderiv ℝ Ψ (Φ x) (b (Φ x)) + ∑ i, iteratedFDeriv ℝ 2 Ψ (Φ x)
     ![stdOrthonormalBasis ℝ E i, (A (Φ x)).adjoint (stdOrthonormalBasis ℝ E i)]
 
-/-- The value of the pulled-back principal coefficient: `A'(x) = DΨ(Φ x) ∘ A(Φ x) ∘ DΨ(Φ x)†`. -/
+/-- The value of the pulled-back principal coefficient:
+$`A'(x) = D\Psi(\Phi(x)) \circ A(\Phi(x)) \circ D\Psi(\Phi(x))^\dagger`. -/
 theorem nondivPullbackPrincipal_apply (Φ Ψ : E → E) (A : E → E →L[ℝ] E) (x : E) :
     nondivPullbackPrincipal Φ Ψ A x =
       fderiv ℝ Ψ (Φ x) ∘L A (Φ x) ∘L (fderiv ℝ Ψ (Φ x)).adjoint :=
   (rfl)
 
 /-- The value of the pulled-back drift:
-`b'(x) = DΨ(Φ x) b(Φ x) + ∑ᵢ D²Ψ(Φ x) (eᵢ, A(Φ x)† eᵢ)` for the standard orthonormal basis. -/
+$`b'(x) = D\Psi(\Phi(x))\,b(\Phi(x)) + \sum_i D^2\Psi(\Phi(x))(e_i, A(\Phi(x))^\dagger e_i)` for the
+standard orthonormal basis. -/
 theorem nondivPullbackDrift_apply (Φ Ψ : E → E) (A : E → E →L[ℝ] E) (b : E → E) (x : E) :
     nondivPullbackDrift Φ Ψ A b x = fderiv ℝ Ψ (Φ x) (b (Φ x)) + ∑ i, iteratedFDeriv ℝ 2 Ψ (Φ x)
       ![stdOrthonormalBasis ℝ E i, (A (Φ x)).adjoint (stdOrthonormalBasis ℝ E i)] :=
   (rfl)
 
-/-- The pulled-back principal coefficient is bounded by `‖DΨ(Φ x)‖² ‖A(Φ x)‖`. -/
+/-- The pulled-back principal coefficient is bounded by $`\|D\Psi(\Phi(x))\|^2 \|A(\Phi(x))\|`. -/
 theorem norm_nondivPullbackPrincipal_le (Φ Ψ : E → E) (A : E → E →L[ℝ] E) (x : E) :
     ‖nondivPullbackPrincipal Φ Ψ A x‖ ≤ ‖fderiv ℝ Ψ (Φ x)‖ ^ 2 * ‖A (Φ x)‖ := by
   rw [nondivPullbackPrincipal_apply]
@@ -343,8 +371,9 @@ theorem norm_nondivPullbackPrincipal_le (Φ Ψ : E → E) (A : E → E →L[ℝ]
         rw [LinearIsometryEquiv.norm_map]
         ring
 
-/-- The pulled-back principal coefficient `A'` is elliptic wherever `A` is: if
-`λ ‖η‖² ≤ ⟪A(Φ x) η, η⟫` and `‖DΦ(x)‖ ≤ L`, then `λ / max L 1 ^ 2 ‖ξ‖² ≤ ⟪A'(x) ξ, ξ⟫`. -/
+/-- The pulled-back principal coefficient $`A'` is elliptic wherever {lean}`A` is: if
+$`\lambda \|\eta\|^2 \le \langle A(\Phi(x)) \eta, \eta\rangle` and $`\|D\Phi(x)\| \le L`, then
+$`\frac{\lambda}{\max(L, 1)^2} \|\xi\|^2 \le \langle A'(x) \xi, \xi\rangle`. -/
 theorem nondivPullbackPrincipal_elliptic {k k' : ℕ}
     (hΦ : IsChangeOfVariables (k + 1) U V Φ L c) (hΨ : IsChangeOfVariables k' V U Ψ L' c')
     (hΨΦ : LeftInvOn Ψ Φ U) (hΦΨ : RightInvOn Ψ Φ V) {A : E → E →L[ℝ] E} {x : E} (hx : x ∈ U)
@@ -376,8 +405,9 @@ theorem nondivPullbackPrincipal_elliptic {k k' : ℕ}
     _ = lam * ‖N.adjoint ξ‖ ^ 2 := by field_simp
     _ ≤ _ := hA _
 
-/-- The pulled-back principal coefficient is continuous within `s` at `x` when `Φ` maps `s` into
-`t`, `Φ x ∈ V` and `A` is continuous within `t` at `Φ x`. -/
+/-- The pulled-back principal coefficient is continuous within {lean}`s` at {lean}`x` when {lean}`Φ`
+maps {lean}`s` into {lean}`t`, {lean}`Φ x ∈ V` and {lean}`A` is continuous within {lean}`t` at
+{lean}`Φ x`. -/
 theorem continuousWithinAt_nondivPullbackPrincipal {k : ℕ}
     (hΨ : IsChangeOfVariables (k + 1) V U Ψ L' c')
     {x : E} (hΦc : ContinuousAt Φ x) {s t : Set E} (hst : MapsTo Φ s t) {A : E → E →L[ℝ] E}
@@ -391,8 +421,8 @@ theorem continuousWithinAt_nondivPullbackPrincipal {k : ℕ}
   exact hconj.continuousAt.comp_continuousWithinAt
     (hM.continuousWithinAt.prodMk (hA.comp hΦc.continuousWithinAt hst))
 
-/-- The drift of the pulled-back equation is bounded by `L' β + n L' Λ`, `n = dim E`, at points
-where `‖b(Φ x)‖ ≤ β` and `‖A(Φ x)‖ ≤ Λ`. -/
+/-- The drift of the pulled-back equation is bounded by $`L' \beta + n L' \Lambda`, $`n = \dim E`,
+at points where $`\|b(\Phi x)\| \le \beta` and $`\|A(\Phi x)\| \le \Lambda`. -/
 theorem norm_nondivPullbackDrift_le (hΨ : IsChangeOfVariables 2 V U Ψ L' c')
     {A : E → E →L[ℝ] E} {b : E → E} {x : E} (hxV : Φ x ∈ V) {β Λ : ℝ} (hb : ‖b (Φ x)‖ ≤ β)
     (hA : ‖A (Φ x)‖ ≤ Λ) :
@@ -426,7 +456,8 @@ variable [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasur
 
 omit [mu.IsAddHaarMeasure] in
 /-- The coefficients of the pulled-back equation are almost everywhere strongly measurable on an
-open set `s` that `Φ` maps into `V`, when `A ∘ Φ` and `b ∘ Φ` are. -/
+open set {lean}`s` that {lean}`Φ` maps into {lean}`V`, when $`A \circ \Phi` and $`b \circ \Phi` are.
+-/
 theorem aestronglyMeasurable_nondivPullbackPrincipal_and_nondivPullbackDrift
     (hΨ : IsChangeOfVariables 2 V U Ψ L' c') {s : Set E} (hΦc : ContinuousOn Φ s)
     (hs : MeasurableSet s) (hsV : MapsTo Φ s V) {A : E → E →L[ℝ] E} {b : E → E}
@@ -453,15 +484,16 @@ theorem aestronglyMeasurable_nondivPullbackPrincipal_and_nondivPullbackDrift
   exact hev.comp_aestronglyMeasurable₂
     (g := fun T A => T ![stdOrthonormalBasis ℝ E i, A.adjoint (stdOrthonormalBasis ℝ E i)]) hD2 hA
 
-/-- **The VMO modulus of the pulled-back principal coefficient.** Let `Φ : E → E` be `L`-Lipschitz
-with `Φ_* μ ≤ K μ`, let `M(x) = DΨ(Φ x)` be continuous and bounded by `N` on `E`, and let `A` be
-essentially bounded by `Λ`. If `M` varies by at most `ε` between points at distance less than
-`2 r`, then the VMO modulus of the pulled-back coefficient `A'(x) = M(x) ∘ A(Φ x) ∘ M(x)†` satisfies
+/-- *The VMO modulus of the pulled-back principal coefficient.* Let $`\Phi : E \to E` be
+{lean}`L`-Lipschitz with $`\Phi_* \mu \le K \mu`, let $`M(x) = D\Psi(\Phi(x))` be continuous and
+bounded by {lean}`N` on {lean}`E`, and let {lean}`A` be essentially bounded by {lean}`Λ`. If $`M`
+varies by at most {lean}`ε` between points at distance less than $`2 r`, then the VMO modulus of the
+pulled-back coefficient $`A'(x) = M(x) \circ A(\Phi(x)) \circ M(x)^\dagger` satisfies
 
-`η_{A'}(r) ≤ 8 N² K L₁ⁿ η_A(L₁ r) + 3 Λ N ε`,
+$`\eta_{A'}(r) \le 8 N^2 K L_1^n \eta_A(L_1 r) + 3 \Lambda N \varepsilon`,
 
-where `L₁ = max L 1` and `n = dim E`. A threshold on the modulus of `A` at one radius thus gives
-a threshold on that of `A'` at a radius depending only on the chart. -/
+where $`L_1 = \max L 1` and $`n = \dim E`. A threshold on the modulus of {lean}`A` at one radius
+thus gives a threshold on that of $`A'` at a radius depending only on the chart. -/
 theorem vmoModulus_nondivPullbackPrincipal_le {A : E → E →L[ℝ] E} {Λ N L K : ℝ≥0}
     (hAm : AEStronglyMeasurable A mu) (hAΛ : ∀ᵐ y ∂mu, ‖A y‖ ≤ Λ) (hΦ : LipschitzWith L Φ)
     (hmap : mu.map Φ ≤ K • mu) (hM : Continuous fun x => fderiv ℝ Ψ (Φ x))
@@ -491,10 +523,11 @@ theorem vmoModulus_nondivPullbackPrincipal_le {A : E → E →L[ℝ] E} {Λ N L 
         push_cast
         ring
 
-/-- **The pulled-back principal coefficient is locally integrable.** Let `Φ : E → E` be Lipschitz
-with `Φ_* μ ≤ K μ`, let `x ↦ DΨ(Φ x)` be continuous and bounded by `N` on `E`, and let `A` be
-measurable and essentially bounded by `Λ`. Then `A'(x) = DΨ(Φ x) ∘ A(Φ x) ∘ DΨ(Φ x)†` is
-measurable and essentially bounded by `N² Λ`, hence locally integrable. -/
+/-- *The pulled-back principal coefficient is locally integrable.* Let $`\Phi : E \to E` be
+Lipschitz with $`\Phi_* \mu \le K \mu`, let $`x \mapsto D\Psi(\Phi(x))` be continuous and bounded by
+{lean}`N` on {lean}`E`, and let {lean}`A` be measurable and essentially bounded by {lean}`Λ`. Then
+$`A'(x) = D\Psi(\Phi(x)) \circ A(\Phi(x)) \circ D\Psi(\Phi(x))^\dagger` is measurable and
+essentially bounded by $`N^2 \Lambda`, hence locally integrable. -/
 theorem locallyIntegrable_nondivPullbackPrincipal {A : E → E →L[ℝ] E} {Λ N L K : ℝ≥0}
     (hAm : AEStronglyMeasurable A mu) (hAΛ : ∀ᵐ y ∂mu, ‖A y‖ ≤ Λ) (hΦ : LipschitzWith L Φ)
     (hmap : mu.map Φ ≤ K • mu) (hM : Continuous fun x => fderiv ℝ Ψ (Φ x))
@@ -512,20 +545,22 @@ theorem locallyIntegrable_nondivPullbackPrincipal {A : E → E →L[ℝ] E} {Λ 
   exact (norm_nondivPullbackPrincipal_le Φ Ψ A x).trans
     (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hMN x) 2) hx (norm_nonneg _) (by positivity))
 
-/-- **A non-divergence-form equation under a change of variables of order two.** Let `Φ` be a
-change of variables of order two from `U` into `V` with inverse `Ψ`, a change of variables of order
-two from `V` into `U`, and let `1 ≤ p < ∞`. If `u ∈ W^{2,p}(V)` solves
+/-- *A non-divergence-form equation under a change of variables of order two.* Let {lean}`Φ` be a
+change of variables of order two from {lean}`U` into {lean}`V` with inverse {lean}`Ψ`, a change of
+variables of order two from {lean}`V` into {lean}`U`, and let $`1 \le p < \infty`. If
+$`u \in W^{2,p}(V)` solves
 
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c₀ u = f`
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c_0\,u = f`
 
-almost everywhere on `V`, then `v = u ∘ Φ ∈ W^{2,p}(U)` solves
+almost everywhere on {lean}`V`, then $`v = u \circ \Phi \in W^{2,p}(U)` solves
 
-`tr (A' ∘ D²v) + ⟪b', ∇v⟫ + (c₀ ∘ Φ) v = f ∘ Φ`
+$`\operatorname{tr}(A' \circ D^2v) + \langle b', \nabla v\rangle + (c_0 \circ \Phi)\,v = f \circ \Phi`
 
-almost everywhere on `U`, where, at `x ∈ U` with `y = Φ x` and `M = DΨ(y)`, `A'(x) = M ∘ A(y) ∘ M†`
-and `b'(x) = M b(y) + ∑ᵢ D²Ψ(y) eᵢ (A(y)† eᵢ)` for an orthonormal basis `(eᵢ)`. The sum does not
-depend on the basis, and the coefficient fields `A`, `b`, `c₀` and the right-hand side `f` are
-arbitrary functions. -/
+almost everywhere on {lean}`U`, where, at $`x \in U` with $`y = \Phi x` and $`M = D\Psi(y)`,
+$`A'(x) = M \circ A(y) \circ M^\dagger` and
+$`b'(x) = M\,b(y) + \sum_i D^2\Psi(y)(e_i, A(y)^\dagger e_i)` for an orthonormal basis $`(e_i)`. The
+sum does not depend on the basis, and the coefficient fields {lean}`A`, {lean}`b`, {lean}`c₀` and
+the right-hand side {lean}`f` are arbitrary functions. -/
 theorem ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ E) (hΦ : IsChangeOfVariables 2 U V Φ L c)
     (hΨ : IsChangeOfVariables 2 V U Ψ L' c') (hΦΨ : RightInvOn Ψ Φ V) (hp : p ≠ ⊤)
@@ -564,23 +599,27 @@ theorem ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq {ι : Type*
   filter_upwards [hΦ.ae_comp hkey, ae_restrict_mem U.isOpen.measurableSet] with x hx hxU
   rwa [hΦ.injOn (hΨ.mapsTo (hΦ.mapsTo hxU)) hxU (hΦΨ (hΦ.mapsTo hxU))] at hx
 
-/-- **A non-divergence-form equation under a change of variables with locally Lipschitz
-derivative.** Let `Φ` be a change of variables of order one from `U` into `V` whose derivative is
-locally Lipschitz on `U`, let `N(x)` be a right inverse of `DΦ(x)` for `x ∈ U`, and let
-`1 ≤ p < ∞`. If `u ∈ W^{2,p}(V)` is a strong solution of `tr (A ∘ D²u) + ⟪b, ∇u⟫ + γ u = f`
-almost everywhere in `V`, and `w ∈ W^{2,p}(U)` has the value `u ∘ Φ`, in the sense that its
-first-order part is the first-order change of variables of that of `u`, then `w` is a strong
+/-- *A non-divergence-form equation under a change of variables with locally Lipschitz derivative.*
+Let {lean}`Φ` be a change of variables of order one from {lean}`U` into {lean}`V` whose derivative
+is locally Lipschitz on {lean}`U`, let $`N(x)` be a right inverse of $`D\Phi(x)` for $`x \in U`, and
+let $`1 \le p < \infty`. If $`u \in W^{2,p}(V)` is a strong solution of
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + \gamma\,u = f` almost everywhere in
+{lean}`V`, and $`w \in W^{2,p}(U)` has the value $`u \circ \Phi`, in the sense that its first-order
+part is the first-order change of variables of that of {lean}`u`, then {lean}`w` is a strong
 solution of
 
-`tr (A' ∘ D²w) + ⟪b', ∇w⟫ + γ(Φ x) w = f(Φ x)` almost everywhere in `U`,
+$`\operatorname{tr}(A' \circ D^2w) + \langle b', \nabla w\rangle + \gamma(\Phi(x))\,w = f(\Phi(x))`
+almost everywhere in {lean}`U`,
 
-where `A'(x) = N(x) A(Φ x) N(x)†` and, for any orthonormal basis `(eᵢ)` of `E`,
-`b'(x) = N(x) (b(Φ x) - ∑ᵢ D²Φ(x) eᵢ (N(x) A(Φ x)† N(x)† eᵢ))`. Here `D²Φ(x)` is the derivative
-of `DΦ`, which exists almost everywhere on `U` by Rademacher's theorem. This covers changes of
-variables of order two
-(`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_comp_eq_id`)
-and of class `C^{1,1}`
-(`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`). -/
+where $`A'(x) = N(x)\,A(\Phi(x))\,N(x)^\dagger` and, for any orthonormal basis $`(e_i)` of
+{lean}`E`,
+$`b'(x) = N(x)\bigl(b(\Phi(x)) - \sum_i D^2\Phi(x)(e_i, N(x) A(\Phi(x))^\dagger N(x)^\dagger e_i)\bigr)`.
+Here $`D^2\Phi(x)` is the derivative of $`D\Phi`, which exists almost everywhere on {lean}`U` by
+Rademacher's theorem. This covers changes of variables of order two
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_comp_eq_id`)
+and of class $`C^{1,1}`
+({forward}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq`).
+-/
 theorem ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL
     (h : IsChangeOfVariables 1 U V Φ L c) (hΦ : LocallyLipschitzOn (U : Set E) (fderiv ℝ Φ))
     (hp : p ≠ ⊤) {N : E → E →L[ℝ] E}
@@ -637,18 +676,22 @@ theorem ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_
   simp only [hA', inner_sub_left]
   ring
 
-/-- **A non-divergence-form equation under a change of variables, with a right inverse of the
-derivative.** Let `Φ` be a change of variables of order two from `U` into `V`, let `N(x)` be a
-right inverse of `DΦ(x)` for `x ∈ U`, and let `1 ≤ p < ∞`. If `u ∈ W^{2,p}(V)` is a strong solution
-of `tr (A ∘ D²u) + ⟪b, ∇u⟫ + γ u = f` almost everywhere in `V`, then `w = u ∘ Φ`
-(`TauCeti.Wkp.compL`) is a strong solution of
+/-- *A non-divergence-form equation under a change of variables, with a right inverse of the
+derivative.* Let {lean}`Φ` be a change of variables of order two from {lean}`U` into {lean}`V`, let
+$`N(x)` be a right inverse of $`D\Phi(x)` for $`x \in U`, and let $`1 \le p < \infty`. If
+$`u \in W^{2,p}(V)` is a strong solution of
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + \gamma\,u = f` almost everywhere in
+{lean}`V`, then $`w = u \circ \Phi` ({name}`TauCeti.Wkp.compL`) is a strong solution of
 
-`tr (A' ∘ D²w) + ⟪b', ∇w⟫ + γ(Φ x) w = f(Φ x)` almost everywhere in `U`,
+$`\operatorname{tr}(A' \circ D^2w) + \langle b', \nabla w\rangle + \gamma(\Phi(x))\,w = f(\Phi(x))`
+almost everywhere in {lean}`U`,
 
-where `A'(x) = N(x) A(Φ x) N(x)†` and, for any orthonormal basis `(eᵢ)` of `E`,
-`b'(x) = N(x) (b(Φ x) - ∑ᵢ D²Φ(x) eᵢ (N(x) A(Φ x)† N(x)† eᵢ))`; note `A'(x)† = N(x) A(Φ x)† N(x)†`.
-Unlike `TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq`, no inverse
-change of variables is needed. -/
+where $`A'(x) = N(x)\,A(\Phi(x))\,N(x)^\dagger` and, for any orthonormal basis $`(e_i)` of
+{lean}`E`,
+$`b'(x) = N(x)\bigl(b(\Phi(x)) - \sum_i D^2\Phi(x)(e_i, N(x) A(\Phi(x))^\dagger N(x)^\dagger e_i)\bigr)`;
+note $`A'(x)^\dagger = N(x)\,A(\Phi(x))^\dagger N(x)^\dagger`. Unlike
+{name}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq`, no inverse change
+of variables is needed. -/
 theorem ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_comp_eq_id
     (h : IsChangeOfVariables 2 U V Φ L c) (hp : p ≠ ⊤) {N : E → E →L[ℝ] E}
     (hN : ∀ x ∈ (U : Set E), fderiv ℝ Φ x ∘L N x = ContinuousLinearMap.id ℝ E)
@@ -667,17 +710,21 @@ theorem ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq_of_fderiv_c
     (h.mono one_le_two) (h.contDiffOn_fderiv.locallyLipschitzOn_of_isOpen U.isOpen) hp hN e
     (firstOrder_compL h hp u) hu
 
-/-- **A non-divergence-form equation under a change of variables of class `C^{1,1}`.** Let `Φ` be a
-change of variables of order one from `U` into `V` whose derivative is `M`-Lipschitz on `U`, let
-`N(x)` be a right inverse of `DΦ(x)` for `x ∈ U`, and let `1 ≤ p < ∞`. If `u ∈ W^{2,p}(V)` is a
-strong solution of `tr (A ∘ D²u) + ⟪b, ∇u⟫ + γ u = f` almost everywhere in `V`, then
-`w = u ∘ Φ` (`TauCeti.Wkp.compOfLipschitzFDerivL`) is a strong solution of
+/-- *A non-divergence-form equation under a change of variables of class $`C^{1,1}`.* Let {lean}`Φ`
+be a change of variables of order one from {lean}`U` into {lean}`V` whose derivative is
+{lean}`M`-Lipschitz on {lean}`U`, let $`N(x)` be a right inverse of $`D\Phi(x)` for $`x \in U`, and
+let $`1 \le p < \infty`. If $`u \in W^{2,p}(V)` is a strong solution of
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + \gamma\,u = f` almost everywhere in
+{lean}`V`, then $`w = u \circ \Phi` ({name}`TauCeti.Wkp.compOfLipschitzFDerivL`) is a strong
+solution of
 
-`tr (A' ∘ D²w) + ⟪b', ∇w⟫ + γ(Φ x) w = f(Φ x)` almost everywhere in `U`,
+$`\operatorname{tr}(A' \circ D^2w) + \langle b', \nabla w\rangle + \gamma(\Phi(x))\,w = f(\Phi(x))`
+almost everywhere in {lean}`U`,
 
-where `A'(x) = N(x) A(Φ x) N(x)†` and, for any orthonormal basis `(eᵢ)` of `E`,
-`b'(x) = N(x) (b(Φ x) - ∑ᵢ D²Φ(x) eᵢ (N(x) A(Φ x)† N(x)† eᵢ))`, with `‖D²Φ(x)‖ ≤ M` almost
-everywhere. -/
+where $`A'(x) = N(x)\,A(\Phi(x))\,N(x)^\dagger` and, for any orthonormal basis $`(e_i)` of
+{lean}`E`,
+$`b'(x) = N(x)\bigl(b(\Phi(x)) - \sum_i D^2\Phi(x)(e_i, N(x) A(\Phi(x))^\dagger N(x)^\dagger e_i)\bigr)`,
+with $`\|D^2\Phi(x)\| \le M` almost everywhere. -/
 theorem ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_mul_eq
     (h : IsChangeOfVariables 1 U V Φ L c) {M : NNReal} (hM : LipschitzOnWith M (fderiv ℝ Φ) U)
     (hp : p ≠ ⊤) {N : E → E →L[ℝ] E}
@@ -696,12 +743,14 @@ theorem ae_traceCLM_comp_iteratedGradient_compOfLipschitzFDerivL_add_inner_add_m
   ae_traceCLM_comp_iteratedGradient_add_inner_add_mul_eq_of_firstOrder_eq_w1pCompL h
     hM.locallyLipschitzOn hp hN e (firstOrder_compOfLipschitzFDerivL h hM hp u) hu
 
-/-- **The pulled-back equation in terms of `nondivPullbackPrincipal` and `nondivPullbackDrift`.**
-If `u ∈ W^{2,p}(V)` solves `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c₀ u = f` almost everywhere on `V`, then
-`u ∘ Φ` solves the equation with coefficients `nondivPullbackPrincipal Φ Ψ A`,
-`nondivPullbackDrift Φ Ψ A b` and `c₀ ∘ Φ` and right-hand side `f ∘ Φ` almost everywhere on `U`.
-This is `TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq` for the
-standard orthonormal basis. -/
+/-- *The pulled-back equation in terms of {name}`nondivPullbackPrincipal` and
+{name}`nondivPullbackDrift`.* If $`u \in W^{2,p}(V)` solves
+$`\operatorname{tr}(A \circ D^2u) + \langle b, \nabla u\rangle + c_0\,u = f` almost everywhere on
+{lean}`V`, then $`u \circ \Phi` solves the equation with coefficients
+{lean}`nondivPullbackPrincipal Φ Ψ A`, {lean}`nondivPullbackDrift Φ Ψ A b` and $`c_0 \circ \Phi` and
+right-hand side $`f \circ \Phi` almost everywhere on {lean}`U`. This is
+{name}`TauCeti.PDE.ae_traceCLM_comp_iteratedGradient_compL_add_inner_add_mul_eq` for the standard
+orthonormal basis. -/
 theorem ae_traceCLM_nondivPullbackPrincipal_comp_add_inner_nondivPullbackDrift_add_mul_eq
     (hΦ : IsChangeOfVariables 2 U V Φ L c) (hΨ : IsChangeOfVariables 2 V U Ψ L' c')
     (hΦΨ : RightInvOn Ψ Φ V) (hp : p ≠ ⊤) (u : Wkp mu V p 2) {A : E → E →L[ℝ] E} {b : E → E}

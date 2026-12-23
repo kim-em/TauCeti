@@ -16,62 +16,74 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior Schauder estimates for classical solutions
 
-Let `0 < α < 1`, and let `A` be a constant `(n + 1) × (n + 1)` matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`. This file proves the interior `C^{2,α}` estimate for
-classical solutions of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f`: if `u` is `C²` on an open set containing the closed
-`R`-thickening of a bounded set `S ⊆ ℝ^{n+1}`, and `f` is `α`-Hölder with constant `K` on the open
-`R`-thickening `S_R`, then `D²u` is `α`-Hölder on `S`, with constant
+Let $`0 < \alpha < 1`, and let $`A` be a constant $`(n + 1) \times (n + 1)` matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`. This file proves the
+interior $`C^{2,\alpha}` estimate for classical solutions of
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = f`: if $`u` is $`C^2` on an open set containing the
+closed $`R`-thickening of a bounded set $`S \subseteq \mathbb{R}^{n+1}`, and $`f` is
+$`\alpha`-Hölder with constant $`K` on the open $`R`-thickening $`S_R`, then $`D^2u` is
+$`\alpha`-Hölder on $`S`, with constant
 
-`C (Λ / λ)^(1 + (n + 1) / 4 + α / 2) (K / λ + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R)})`,
+$`C (\Lambda / \lambda)^{1 + (n + 1) / 4 + \alpha / 2} (K / \lambda + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R)})`,
 
-where `C` depends only on `n` and `α`. The matrix enters only through `λ` and `Λ`, uniformly over
-all matrices with these ellipticity constants. This is the estimate for the frozen operator in the
-perturbation argument for equations with Hölder continuous coefficients, where the coefficients
-are frozen at a point of each small ball. The lower-order term is the `L²` norm of `D²u` on the
-thickening, as in Campanato's approach, rather than the supremum of `u`.
+where $`C` depends only on $`n` and $`\alpha`. The matrix enters only through $`\lambda` and
+$`\Lambda`, uniformly over all matrices with these ellipticity constants. This is the estimate for
+the frozen operator in the perturbation argument for equations with Hölder continuous coefficients,
+where the coefficients are frozen at a point of each small ball. The lower-order term is the $`L^2`
+norm of $`D^2u` on the thickening, as in Campanato's approach, rather than the supremum of $`u`.
 
 ## The argument
 
-For the Laplacian, `u` lies in `H¹(W)` for an open `W ⊇ closure S_R` with compact closure in the
-domain, and Green's identity
-(`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul`) makes it a weak
-solution of `-Δu = -Δu` against `H¹₀(W)`. The interior Hölder estimate for weak solutions
-(`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`) then
-bounds the precise representative of the weak gradient of each weak derivative `∂ᵢu`. For a `C²`
-function the weak derivative is the classical one and the precise representative of a continuous
-function is the function itself, so `∇∂ᵢu` is `α`-Hölder on `S`. Summing over the coordinate
-directions (`TauCeti.norm_iteratedFDeriv_two_sub_le_sum`) gives the estimate for `D²u`.
+For the Laplacian, $`u` lies in $`H^1(W)` for an open $`W \supseteq \operatorname{closure}(S_R)`
+with compact closure in the domain, and Green's identity
+({name}`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul`) makes it a weak
+solution of $`-\Delta u = -\Delta u` against $`H^1_0(W)`. The interior Hölder estimate for weak
+solutions
+({name}`TauCeti.PDE.exists_hasWeakLineDerivOn_and_holderOnWith_preciseRepresentative_gradient`) then
+bounds the precise representative of the weak gradient of each weak derivative $`\partial_i u`. For
+a $`C^2` function the weak derivative is the classical one and the precise representative of a
+continuous function is the function itself, so $`\nabla \partial_i u` is $`\alpha`-Hölder on $`S`.
+Summing over the coordinate directions ({name}`TauCeti.norm_iteratedFDeriv_two_sub_le_sum`) gives
+the estimate for $`D^2u`.
 
-For a general `A`, there is a linear automorphism `e` with `‖e‖ ≤ √Λ`, `‖e⁻¹‖ ≤ 1 / √λ` and
-`Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e` (`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`).
-The estimate for the Laplacian applies to `v = u ∘ e` on the `(R / √Λ)`-thickening of `e⁻¹ S`,
-where `Δv` is `α`-Hölder with constant `K Λ^(α/2)`. Changing variables,
-`‖D²v‖_{L²} ≤ Λ |det e|^(-1/2) ‖D²u‖_{L²(S_R)}`, and `|det e⁻¹| ≤ ‖e⁻¹‖^(n+1)`
-(`ContinuousLinearMap.norm_det_le_opNorm_pow`). Finally `D²u = D²v ∘ e⁻¹` precomposed with `e⁻¹` in
-both slots, which costs the factor `‖e⁻¹‖^(2+α) ≤ λ^(-1-α/2)`
-(`ContinuousLinearEquiv.holderOnWith_iteratedFDeriv_of_comp_right`).
+For a general $`A`, there is a linear automorphism $`e` with $`\|e\| \le \sqrt{\Lambda}`,
+$`\|e^{-1}\| \le 1 / \sqrt{\lambda}` and
+$`\Delta (u \circ e) = (\sum_{ij} A_{ij} \partial_i \partial_j u) \circ e`
+({name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`). The estimate for the Laplacian
+applies to $`v = u \circ e` on the $`(R / \sqrt{\Lambda})`-thickening of $`e^{-1} S`, where
+$`\Delta v` is $`\alpha`-Hölder with constant $`K \Lambda^{\alpha/2}`. Changing variables,
+$`\|D^2v\|_{L^2} \le \Lambda |\det e|^{-1/2} \|D^2u\|_{L^2(S_R)}`, and
+$`|\det e^{-1}| \le \|e^{-1}\|^{n+1}`
+({name (scope := "TauCeti.Analysis.Normed.Module.FiniteDimension")}`ContinuousLinearMap.norm_det_le_opNorm_pow`).
+Finally $`D^2u = D^2v \circ e^{-1}` precomposed with $`e^{-1}` in both slots, which costs the factor
+$`\|e^{-1}\|^{2+\alpha} \le \lambda^{-1-\alpha/2}`
+({name}`ContinuousLinearEquiv.holderOnWith_iteratedFDeriv_of_comp_right`).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian`: the interior Schauder
-  estimate for `C²` solutions of Poisson's equation.
-* `TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`: a `C²` function
-  with locally `α`-Hölder Laplacian has locally `α`-Hölder second derivatives.
-* `TauCeti.PDE.holderOnWith_laplacian_comp` and
-  `TauCeti.PDE.holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp`: the change of variables
-  `u ↦ u ∘ e` that straightens a constant-coefficient operator to the Laplacian, on the datum and
-  on the Hessian bound, on arbitrary sets.
-* `TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv`: the interior
-  Schauder estimate for `C²` solutions of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = f`, with explicit dependence on `λ`
-  and `Λ`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_laplacian`: the interior Schauder
+  estimate for $`C^2` solutions of Poisson's equation.
+* {forward}`TauCeti.PDE.exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian`: a $`C^2`
+  function with locally $`\alpha`-Hölder Laplacian has locally $`\alpha`-Hölder second derivatives.
+* {forward}`TauCeti.PDE.holderOnWith_laplacian_comp` and
+  {forward}`TauCeti.PDE.holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp`: the change of
+  variables $`u \mapsto u \circ e` that straightens a constant-coefficient operator to the
+  Laplacian, on the datum and on the Hessian bound, on arbitrary sets.
+* {forward}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv`: the
+  interior Schauder estimate for $`C^2` solutions of
+  $`\sum_{ij} A_{ij} \partial_i \partial_j u = f`, with explicit dependence on $`\lambda` and
+  $`\Lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 4.6 and Lemma 6.1 (reduction of a constant-coefficient operator to the Laplacian by a
   linear change of variables).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
@@ -93,9 +105,9 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The weak derivative of a `C²` function along `e`, with values in `H¹(V)`, has the classical
-gradient of `∂ₑu` as its weak gradient, and the precise representative of that weak gradient is
-the classical gradient at every point of `V`. -/
+/-- The weak derivative of a $`C^2` function along {lean}`e`, with values in $`H^1(V)`, has the
+classical gradient of $`\partial_e u` as its weak gradient, and the precise representative of that
+weak gradient is the classical gradient at every point of {lean}`V`. -/
 private theorem eqOn_preciseRepresentative_gradient {U : Set E} {V : Opens E} {u g : E → ℝ}
     {e : E} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U) (hVU : (V : Set E) ⊆ U)
     (hg : g =ᵐ[volume.restrict V] u) {d : W1p volume V 2}
@@ -119,8 +131,9 @@ private theorem eqOn_preciseRepresentative_gradient {U : Set E} {V : Opens E} {u
   · exact ((InnerProductSpace.toDual ℝ E).symm.continuous.comp_continuousOn
       (hu1.continuousOn_fderiv_of_isOpen hU le_rfl)).mono hVU
 
-/-- If the weak gradient of `d` agrees a.e. on `V` with `∇ (∂ₑu)` for a unit vector `e`, and
-`fderiv u` is differentiable on a set `U ⊇ V`, then `‖∇d‖_{L²} ≤ ‖D²u‖_{L²(V)}`. -/
+/-- If the weak gradient of {lean}`d` agrees a.e. on {lean}`V` with $`\nabla (\partial_e u)` for a
+unit vector {lean}`e`, and $`\operatorname{fderiv}(u)` is differentiable on a set $`U \supseteq V`,
+then $`\|\nabla d\|_{L^2} \le \|D^2u\|_{L^2(V)}`. -/
 theorem norm_gradient_le_toReal_eLpNorm_iteratedFDeriv_two {U : Set E} {V : Opens E}
     {u : E → ℝ} {e : E} {d : W1p volume V 2} (he : ‖e‖ = 1)
     (hVU : (V : Set E) ⊆ U) (hdiff : ∀ x ∈ U, DifferentiableAt ℝ (fderiv ℝ u) x)
@@ -133,13 +146,14 @@ theorem norm_gradient_le_toReal_eLpNorm_iteratedFDeriv_two {U : Set E} {V : Open
   filter_upwards [self_mem_ae_restrict V.isOpen.measurableSet] with z hz
   simpa [he] using norm_gradient_fderiv_apply_le (hdiff z (hVU hz)) e
 
-/-- **Interior Schauder estimate for Poisson's equation, classical form.** Let `0 < α < 1`. There
-is a constant `C`, depending only on `n` and `α`, such that the following holds. Let `u` be of
-class `C²` on an open set `U ⊆ ℝ^{n+1}`, let `S` be bounded, `R > 0`, and suppose that the closed
-`R`-thickening of `S` lies in `U` and that `Δu` is `α`-Hölder with constant `K` on the open
-`R`-thickening `S_R`. Then the second derivative `D²u` is `α`-Hölder on `S`, with constant
+/-- *Interior Schauder estimate for Poisson's equation, classical form.* Let $`0 < \alpha < 1`.
+There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that the following holds.
+Let $`u` be of class $`C^2` on an open set $`U \subseteq \mathbb{R}^{n+1}`, let $`S` be bounded,
+$`R > 0`, and suppose that the closed $`R`-thickening of $`S` lies in $`U` and that $`\Delta u` is
+{lean}`α`-Hölder with constant $`K` on the open $`R`-thickening $`S_R`. Then the second derivative
+$`D^2u` is {lean}`α`-Hölder on $`S`, with constant
 
-`C (K + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R)})`. -/
+$`C (K + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R)})`. -/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_laplacian {α : ℝ≥0} (hα : 0 < α)
     (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {U S : Set E} {u : E → ℝ} {K : ℝ≥0} {R : ℝ},
@@ -204,9 +218,10 @@ theorem exists_holderOnWith_iteratedFDeriv_two_of_laplacian {α : ℝ≥0} (hα 
     (fun x hx => hdiff x (hVU (hSV hx))) hdir
   rwa [Fintype.card_fin, Nat.cast_add, Nat.cast_one] at hHol
 
-/-- **Local `C^{2,α}` regularity for Poisson's equation.** Let `0 ≤ α < 1`, and let `u` be of class
-`C²` on an open set `U ⊆ ℝ^{n+1}` whose Laplacian is locally `α`-Hölder on `U`. Then `D²u` is
-locally `α`-Hölder on `U`: every point of `U` has a neighbourhood on which `D²u` is `α`-Hölder. -/
+/-- *Local $`C^{2,\alpha}` regularity for Poisson's equation.* Let $`0 \le \alpha < 1`, and let
+{lean}`u` be of class $`C^2` on an open set $`U \subseteq \mathbb{R}^{n+1}` whose Laplacian is
+locally {lean}`α`-Hölder on {lean}`U`. Then $`D^2u` is locally {lean}`α`-Hölder on {lean}`U`: every
+point of {lean}`U` has a neighbourhood on which $`D^2u` is {lean}`α`-Hölder. -/
 theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian {α : ℝ≥0}
     (hα1 : α < 1) {U : Set E} {u : E → ℝ} (hU : IsOpen U) (hu : ContDiffOn ℝ 2 u U)
     (hΔ : ∀ x ∈ U, ∃ T ∈ 𝓝 x, ∃ K : ℝ≥0, HolderOnWith K α (Δ u) T) {x : E} (hx : x ∈ U) :
@@ -238,11 +253,13 @@ theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_of_laplacian {α : ℝ�
     rw [add_halves]
     exact ball_subset_closedBall.trans (hrUT.trans inter_subset_right)
 
-/-- The bookkeeping of the powers of `λ`, `Λ` and `R` in the transfer of a Schauder estimate from
-the Laplacian to an operator with ellipticity constants `λ ≤ Λ`: an estimate with constant
-`C (K Λ^(α/2) + (R / √Λ)^(-β) Λ λ^(-(n+1)/4) M)` for the transformed function, multiplied by the
-cost `λ^(-1-α/2)` of the change of variables, is at most `C (Λ / λ)^γ (K / λ + R^(-β) M)`, where
-`β = (n + 1) / 2 + α` and `γ = 1 + (n + 1) / 4 + α / 2`. -/
+/-- The bookkeeping of the powers of $`\lambda`, $`\Lambda` and {lean}`R` in the transfer of a
+Schauder estimate from the Laplacian to an operator with ellipticity constants
+$`\lambda \le \Lambda`: an estimate with constant
+$`C (K \Lambda^{\alpha/2} + (R / \sqrt{\Lambda})^{-\beta} \Lambda \lambda^{-(n+1)/4} M)` for the
+transformed function, multiplied by the cost $`\lambda^{-1-\alpha/2}` of the change of variables, is
+at most $`C (\Lambda / \lambda)^{\gamma} (K / \lambda + R^{-\beta} M)`, where
+$`\beta = (n + 1) / 2 + \alpha` and $`\gamma = 1 + (n + 1) / 4 + \alpha / 2`. -/
 private theorem schauder_constant_le {lam Lam R K M C : ℝ} {α : ℝ≥0} (hlam : 0 < lam)
     (hlamLam : lam ≤ Lam) (hR : 0 < R) (hK : 0 ≤ K) (hC : 0 ≤ C) :
     C * (K * Lam ^ ((α : ℝ) / 2) + (R / √Lam) ^ (-(((n : ℝ) + 1) / 2 + α)) *
@@ -288,9 +305,11 @@ private theorem schauder_constant_le {lam Lam R K M C : ℝ} {α : ℝ≥0} (hla
         gcongr
     _ = C * (Lam / lam) ^ γ * (K / lam + R ^ (-β) * M) := by ring
 
-/-- If `Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e` and `‖e ξ‖ ≤ √Λ ‖ξ‖`, then `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` being
-`α`-Hölder with constant `K` on a set `T` makes `Δ (u ∘ e)` `α`-Hölder with constant `K Λ^(α/2)`
-on every set `T'` that `e` maps into `T` and into the open set `U` on which `u` is `C²`. -/
+/-- If $`\Delta (u \circ e) = (\sum_{ij} A_{ij} \partial_i \partial_j u) \circ e` and
+$`\|e \xi\| \le \sqrt{\Lambda} \|\xi\|`, then $`\sum_{ij} A_{ij} \partial_i \partial_j u` being
+{lean}`α`-Hölder with constant {lean}`K` on a set {lean}`T` makes {lean}`Δ (u ∘ e)` {lean}`α`-Hölder
+with constant $`K \Lambda^{\alpha/2}` on every set {lean}`T'` that {lean}`e` maps into {lean}`T` and
+into the open set {lean}`U` on which {lean}`u` is $`C^2`. -/
 theorem holderOnWith_laplacian_comp {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
     {e : E ≃L[ℝ] E} {Lam : ℝ} {α : ℝ≥0} {U T T' : Set E} {u : E → ℝ} {K : ℝ≥0} (hLam : 0 < Lam)
     (hlip : LipschitzWith (√Lam).toNNReal e)
@@ -313,13 +332,16 @@ theorem holderOnWith_laplacian_comp {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   rw [mul_one, hc] at hcomp
   exact hcomp.dist_le hy hy'
 
-/-- **Transfer of a Schauder estimate through a linear change of variables.** Let `0 < λ ≤ Λ` and
-let `e` be a linear automorphism with `‖e⁻¹‖ ≤ 1 / √λ`. If `D²(u ∘ e)` is `α`-Hölder on `e ⁻¹' S`
-with constant `C (K Λ^(α/2) + (R / √Λ)^(-β) M')`, where `0 ≤ M' ≤ Λ λ^(-(n+1)/4) M`, then `D²u` is
-`α`-Hölder on `S` with constant `C (Λ / λ)^γ (K / λ + R^(-β) M)`, where `β = (n + 1) / 2 + α` and
-`γ = 1 + (n + 1) / 4 + α / 2`. These are the constants in which a Schauder estimate for the
-Laplacian, applied to `u ∘ e` with `Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e`, gives one for an operator
-with ellipticity constants `λ ≤ Λ`. -/
+/-- *Transfer of a Schauder estimate through a linear change of variables.* Let
+$`0 < \lambda \le \Lambda` and let {lean}`e` be a linear automorphism with
+$`\|e^{-1}\| \le 1 / \sqrt{\lambda}`. If $`D^2(u \circ e)` is {lean}`α`-Hölder on {lean}`e ⁻¹' S`
+with constant $`C (K \Lambda^{\alpha/2} + (R / \sqrt{\Lambda})^{-\beta} M')`, where
+$`0 \le M' \le \Lambda \lambda^{-(n+1)/4} M`, then $`D^2u` is {lean}`α`-Hölder on {lean}`S` with
+constant $`C (\Lambda / \lambda)^{\gamma} (K / \lambda + R^{-\beta} M)`, where
+$`\beta = (n + 1) / 2 + \alpha` and $`\gamma = 1 + (n + 1) / 4 + \alpha / 2`. These are the
+constants in which a Schauder estimate for the Laplacian, applied to $`u \circ e` with
+$`\Delta (u \circ e) = (\sum_{ij} A_{ij} \partial_i \partial_j u) \circ e`, gives one for an
+operator with ellipticity constants $`\lambda \le \Lambda`. -/
 theorem holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp {e : E ≃L[ℝ] E}
     {lam Lam R C M M' : ℝ} {α K : ℝ≥0} {S : Set E} {u : E → ℝ} (hlam : 0 < lam)
     (hlamLam : lam ≤ Lam) (hR : 0 < R) (hC : 0 ≤ C) (hesn : ‖(e.symm : E →L[ℝ] E)‖ ≤ (√lam)⁻¹)
@@ -350,14 +372,17 @@ theorem holderOnWith_iteratedFDeriv_two_of_holderOnWith_comp {e : E ≃L[ℝ] E}
         gcongr
     _ ≤ _ := schauder_constant_le hlam hlamLam hR K.coe_nonneg hC
 
-/-- **Interior Schauder estimate for constant-coefficient operators, classical form.** Let
-`0 < α < 1`. There is a constant `C`, depending only on `n` and `α`, such that the following
-holds. Let `A` be a matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, let `u` be of class `C²`
-on an open set `U ⊆ ℝ^{n+1}`, let `S` be bounded, `R > 0`, and suppose that the closed
-`R`-thickening of `S` lies in `U` and that `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` is `α`-Hölder with constant `K` on the
-open `R`-thickening `S_R`. Then `D²u` is `α`-Hölder on `S`, with constant
+/-- *Interior Schauder estimate for constant-coefficient operators, classical form.* Let
+$`0 < \alpha < 1`. There is a constant $`C`, depending only on {lean}`n` and {lean}`α`, such that
+the following holds. Let $`A` be a matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, let $`u` be of class
+$`C^2` on an open set $`U \subseteq \mathbb{R}^{n+1}`, let $`S` be bounded, $`R > 0`, and suppose
+that the closed $`R`-thickening of $`S` lies in $`U` and that
+$`\sum_{ij} A_{ij} \partial_i \partial_j u` is {lean}`α`-Hölder with constant $`K` on the open
+$`R`-thickening $`S_R`. Then $`D^2u` is {lean}`α`-Hölder on $`S`, with constant
 
-`C (Λ / λ)^(1 + (n + 1) / 4 + α / 2) (K / λ + R^{-(n+1)/2-α} ‖D²u‖_{L²(S_R)})`. -/
+$`C (\Lambda / \lambda)^{1 + (n + 1) / 4 + \alpha / 2} (K / \lambda + R^{-(n+1)/2-\alpha} \|D^2u\|_{L^2(S_R)})`.
+-/
 theorem exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv {α : ℝ≥0}
     (hα : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}, 0 < lam →

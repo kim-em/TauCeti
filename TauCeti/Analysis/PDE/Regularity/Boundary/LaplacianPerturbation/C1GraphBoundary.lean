@@ -13,44 +13,52 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity
 import TauCeti.Analysis.Sobolev.W1p.Hardy
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplacian is `W^{1,q}`-regular on a bounded `C¹` domain
+# The Laplacian is $`W^{1,q}`-regular on a bounded $`C^1` domain
 
 Meyers' perturbation argument
-(`TauCeti.Analysis.PDE.Regularity.Boundary.LaplacianPerturbation`) proves the `W^{1,p}` theory of
-`-div (a ∇u) = div F` near `p = 2`, for measurable uniformly elliptic `a`, on every domain `Ω` of
-finite measure on which the Laplacian is `W^{1,q}`-regular for some `q > 2`: every `w ∈ H¹₀(Ω)`
-solving `-Δw = -div H` with `H ∈ L^q(Ω)` has `‖∇w‖_q ≤ K ‖H‖_q`
-(`TauCeti.PDE.LaplacianW1qRegular`). The range of exponents and the constants are explicit in `K`
-and the ellipticity ratio. For the solutions of the Dirichlet problem below `2` in the usual weak
-sense, the argument also asks that such a `w` have the gradient of an element of `W^{1,q}_0(Ω)`
-(`TauCeti.PDE.LaplacianW1q0Regular`).
+({module}`TauCeti.Analysis.PDE.Regularity.Boundary.LaplacianPerturbation`) proves the $`W^{1,p}`
+theory of $`-\operatorname{div}(a \nabla u) = \operatorname{div}(F)` near $`p = 2`, for measurable
+uniformly elliptic $`a`, on every domain $`\Omega` of finite measure on which the Laplacian is
+$`W^{1,q}`-regular for some $`q > 2`: every $`w \in H^1_0(\Omega)` solving
+$`-\Delta w = -\operatorname{div} H` with $`H \in L^q(\Omega)` has $`\|\nabla w\|_q \le K \|H\|_q`
+({name}`TauCeti.PDE.LaplacianW1qRegular`). The range of exponents and the constants are explicit in
+$`K` and the ellipticity ratio. For the solutions of the Dirichlet problem below $`2` in the usual
+weak sense, the argument also asks that such a $`w` have the gradient of an element of
+$`W^{1,q}_0(\Omega)` ({name}`TauCeti.PDE.LaplacianW1q0Regular`).
 
-This file proves that both hypotheses hold on every bounded open set `Ω ⊆ ℝ^{n+1}` with `C¹` graph
-boundary (`Set.HasC1GraphBoundary`), for every finite `q > 2`:
+This file proves that both hypotheses hold on every bounded open set
+$`\Omega \subseteq \mathbb{R}^{n+1}` with $`C^1` graph boundary ({name}`Set.HasC1GraphBoundary`),
+for every finite $`q > 2`:
 
-* `TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`: there is `K` with
-  `LaplacianW1qRegular volume Ω q K`. This is the global `W^{1,q}` estimate up to a `C¹` boundary
-  (`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_continuousWithinAt_of_contDiff_graph`) for
-  the identity coefficient field.
-* `TauCeti.PDE.exists_laplacianW1q0Regular_of_hasC1GraphBoundary`: there is `K` with
-  `LaplacianW1q0Regular volume Ω q K`. A bounded `C¹` domain is a Lipschitz domain, and on a
-  bounded Lipschitz domain `W^{1,q}`-regularity implies `W^{1,q}_0`-regularity with the same
-  constant (`TauCeti.PDE.laplacianW1q0Regular_of_isLipschitzDomain`): the complement has positive
+* {forward}`TauCeti.PDE.exists_laplacianW1qRegular_of_hasC1GraphBoundary`: there is $`K` with
+  {name}`TauCeti.PDE.LaplacianW1qRegular` for Lebesgue measure, $`\Omega`, $`q` and $`K`. This is
+  the global $`W^{1,q}` estimate up to a $`C^1` boundary
+  ({name}`TauCeti.PDE.exists_memLp_gradient_and_eLpNorm_le_of_continuousWithinAt_of_contDiff_graph`)
+  for the identity coefficient field.
+* {forward}`TauCeti.PDE.exists_laplacianW1q0Regular_of_hasC1GraphBoundary`: there is $`K` with
+  {name}`TauCeti.PDE.LaplacianW1q0Regular` for Lebesgue measure, $`\Omega`, $`q` and $`K`. A
+  bounded $`C^1` domain is a Lipschitz domain, and on a bounded Lipschitz domain
+  $`W^{1,q}`-regularity implies $`W^{1,q}_0`-regularity with the same constant
+  ({forward}`TauCeti.PDE.laplacianW1q0Regular_of_isLipschitzDomain`): the complement has positive
   density at its points up to a fixed scale
-  (`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`), and on such a
-  set an element of `H¹₀(Ω)` whose gradient lies in `L^q(Ω)` lies in `W^{1,q}_0(Ω)`
-  (`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`).
+  ({name}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`), and on
+  such a set an element of $`H^1_0(\Omega)` whose gradient lies in $`L^q(\Omega)` lies in
+  $`W^{1,q}_0(\Omega)`
+  ({name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`).
 
-So the explicit-constant form of Meyers' Theorem 1 applies on bounded `C¹` domains. Some regularity
-of the boundary is needed for the second hypothesis: on the punctured disc it fails (see
-`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular`).
+So the explicit-constant form of Meyers' Theorem 1 applies on bounded $`C^1` domains. Some
+regularity of the boundary is needed for the second hypothesis: on the punctured disc it fails (see
+{name}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_laplacianW1q0Regular`).
 
 ## References
 
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206, Theorem 1.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206, Theorem 1.
 -/
 
 public section
@@ -62,14 +70,15 @@ namespace TauCeti
 
 namespace PDE
 
-/-- **`W^{1,q}`-regularity implies `W^{1,q}_0`-regularity on a bounded Lipschitz domain.** Let
-`Ω` be a bounded Lipschitz domain and `1 ≤ q < ∞`. If the Laplacian is `W^{1,q}`-regular on `Ω`
-with constant `K` (`TauCeti.PDE.LaplacianW1qRegular`), it is `W^{1,q}_0`-regular on `Ω` with the
-same constant (`TauCeti.PDE.LaplacianW1q0Regular`). The complement of `Ω` has positive density at
-its points up to a fixed scale
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`), so an element
-of `H¹₀(Ω)` whose gradient lies in `L^q(Ω)` lies in `W^{1,q}_0(Ω)`
-(`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). -/
+/-- *$`W^{1,q}`-regularity implies $`W^{1,q}_0`-regularity on a bounded Lipschitz domain.* Let
+{lean}`Ω` be a bounded Lipschitz domain and $`1 \le q < \infty`. If the Laplacian is
+$`W^{1,q}`-regular on {lean}`Ω` with constant {lean}`K` ({name}`TauCeti.PDE.LaplacianW1qRegular`),
+it is $`W^{1,q}_0`-regular on {lean}`Ω` with the same constant
+({name}`TauCeti.PDE.LaplacianW1q0Regular`). The complement of {lean}`Ω` has positive density at its
+points up to a fixed scale
+({name}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`), so an
+element of $`H^1_0(\Omega)` whose gradient lies in $`L^q(\Omega)` lies in $`W^{1,q}_0(\Omega)`
+({name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). -/
 theorem laplacianW1q0Regular_of_isLipschitzDomain {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure] {Ω : Opens (EuclideanSpace ℝ ι)}
@@ -94,12 +103,14 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The Laplacian is `W^{1,q}`-regular on a bounded `C¹` domain.** Let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`) and let `2 < q < ∞`. There
-is a constant `K` such that every `w ∈ H¹₀(Ω)` solving `-Δw = -div H` against test functions, with
-`H ∈ L^q(Ω; ℝ^{n+1})`, has `‖∇w‖_{L^q(Ω)} ≤ K ‖H‖_{L^q(Ω)}`
-(`TauCeti.PDE.LaplacianW1qRegular`). So Meyers' perturbation theorems, such as
-`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`, hold on `Ω`. -/
+/-- *The Laplacian is $`W^{1,q}`-regular on a bounded $`C^1` domain.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`) and let $`2 < q < \infty`. There is a constant $`K` such that every
+$`w \in H^1_0(\Omega)` solving $`-\Delta w = -\operatorname{div} H` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^{n+1})`, has $`\|\nabla w\|_{L^q(\Omega)} \le K \|H\|_{L^q(\Omega)}`
+({name}`TauCeti.PDE.LaplacianW1qRegular`). So Meyers' perturbation theorems, such as
+{name}`TauCeti.PDE.memLp_gradient_and_eLpNorm_gradient_le_of_laplacianW1qRegular`, hold on
+{lean}`Ω`. -/
 theorem exists_laplacianW1qRegular_of_hasC1GraphBoundary {q : ℝ≥0∞} (hq : 2 < q)
     (hq_top : q ≠ ⊤) {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E))
     (hbdry : (Ω : Set E).HasC1GraphBoundary) :
@@ -111,14 +122,15 @@ theorem exists_laplacianW1qRegular_of_hasC1GraphBoundary {q : ℝ≥0∞} (hq : 
       (uniformlyEllipticOn_const_one_one _)
   exact ⟨K, laplacianW1qRegular_iff.2 fun w hw H hwH hH => (hK w H hw hwH hH).2⟩
 
-/-- **The Laplacian is `W^{1,q}_0`-regular on a bounded `C¹` domain.** Let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set with `C¹` graph boundary (`Set.HasC1GraphBoundary`) and let `2 < q < ∞`. There
-is a constant `K` such that every `w ∈ H¹₀(Ω)` solving `-Δw = -div H` against test functions,
-with `H ∈ L^q(Ω; ℝ^{n+1})`, has `‖∇w‖_{L^q(Ω)} ≤ K ‖H‖_{L^q(Ω)}` and the gradient of an element of
-`W^{1,q}_0(Ω)` (`TauCeti.PDE.LaplacianW1q0Regular`). So Meyers' well-posedness below `2` for the
-usual weak solutions,
-`existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular` in the
-`TauCeti.PDE` namespace, holds on `Ω`. -/
+/-- *The Laplacian is $`W^{1,q}_0`-regular on a bounded $`C^1` domain.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^1` graph boundary
+({name}`Set.HasC1GraphBoundary`) and let $`2 < q < \infty`. There is a constant $`K` such that every
+$`w \in H^1_0(\Omega)` solving $`-\Delta w = -\operatorname{div} H` against test functions, with
+$`H \in L^q(\Omega; \mathbb{R}^{n+1})`, has $`\|\nabla w\|_{L^q(\Omega)} \le K \|H\|_{L^q(\Omega)}`
+and the gradient of an element of $`W^{1,q}_0(\Omega)` ({name}`TauCeti.PDE.LaplacianW1q0Regular`).
+So Meyers' well-posedness below $`2` for the usual weak solutions,
+{name}`existsUnique_forall_energyFormIntegral_eq_divergence_of_laplacianW1q0Regular` in the
+TauCeti.PDE namespace, holds on {lean}`Ω`. -/
 theorem exists_laplacianW1q0Regular_of_hasC1GraphBoundary {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : 2 < q) (hq_top : q ≠ ⊤) {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E))
     (hbdry : (Ω : Set E).HasC1GraphBoundary) :

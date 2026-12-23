@@ -9,29 +9,34 @@ public import TauCeti.Analysis.Holder.LipschitzDomain
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending quasilinear coefficients from `Ω` to `closure Ω`
+# Extending quasilinear coefficients from $`\Omega` to $`\operatorname{closure}(\Omega)`
 
 The global Hölder and Schauder theorems for quasilinear divergence-form equations
-`-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = f - div G` take their coefficients on `closure Ω`: uniform ellipticity
-there, and on each bounded range `s ∈ [-M, M]` a bound in `x` uniform in `s` and a Lipschitz bound
-in `s` uniform in `x`. This file derives these hypotheses from hypotheses on `Ω` alone.
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = f - \operatorname{div} G` take their coefficients on
+$`\operatorname{closure}(\Omega)`: uniform ellipticity there, and on each bounded range
+$`s \in [-M, M]` a bound in $`x` uniform in $`s` and a Lipschitz bound in $`s` uniform in $`x`. This
+file derives these hypotheses from hypotheses on $`\Omega` alone.
 
-Let `Ω` be a bounded Lipschitz domain and let `A(x, s)` be uniformly elliptic on `Ω` for every
-`s`, with entries differentiable in `(x, s)` on `Ω × ℝ` and derivatives bounded on each
-`Ω × [-M, M]`. The entries of `A(·, s)` are bounded by `Λ`, so on the Lipschitz domain `Ω` they
-are Lipschitz uniformly in `s ∈ [-M, M]`
-(`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), and by the mean value
-inequality they are Lipschitz in `s ∈ [-M, M]` uniformly in `x ∈ Ω`.
-Extending each entry to `closure Ω` by its limit along `Ω` (`HolderOnWith.extendFrom_closure`)
-gives a field `A'` that agrees with `A` on `Ω`, is uniformly elliptic on `closure Ω`, since
-ellipticity is a closed condition, and keeps both Lipschitz bounds there.
+Let $`\Omega` be a bounded Lipschitz domain and let $`A(x, s)` be uniformly elliptic on $`\Omega`
+for every $`s`, with entries differentiable in $`(x, s)` on $`\Omega \times \mathbb{R}` and
+derivatives bounded on each $`\Omega \times [-M, M]`. The entries of $`A(\cdot, s)` are bounded by
+$`\Lambda`, so on the Lipschitz domain $`\Omega` they are Lipschitz uniformly in $`s \in [-M, M]`
+({name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`), and by the mean value
+inequality they are Lipschitz in $`s \in [-M, M]` uniformly in $`x \in \Omega`. Extending each entry
+to $`\operatorname{closure}(\Omega)` by its limit along $`\Omega`
+({name}`HolderOnWith.extendFrom_closure`) gives a field $`A'` that agrees with $`A` on $`\Omega`, is
+uniformly elliptic on $`\operatorname{closure}(\Omega)`, since ellipticity is a closed condition,
+and keeps both Lipschitz bounds there.
 
 ## Main results
 
-* `TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`:
-  the extension `A'` and its properties on `closure Ω`.
+* {forward}`TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`:
+  the extension $`A'` and its properties on $`\operatorname{closure}(\Omega)`.
 -/
 
 public section
@@ -51,10 +56,11 @@ variable {E E' ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Fintype ι] [DecidableEq ι] {Ω : Set E}
   {A : E → ℝ → Matrix ι ι ℝ}
 
-/-- **The entries on `Ω`.** Under the hypotheses of
-`TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`,
-for every `M` each entry of `A` is Lipschitz in `x ∈ Ω`, with a constant independent of
-`s ∈ [-M, M]`, and Lipschitz in `s ∈ [-M, M]`, with a constant independent of `x ∈ Ω`. -/
+/-- *The entries on {lean}`Ω`.* Under the hypotheses of
+{forward}`TauCeti.PDE.exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn`,
+for every {lean}`M` each entry of {lean}`A` is Lipschitz in $`x \in \Omega`, with a constant
+independent of $`s \in [-M, M]`, and Lipschitz in $`s \in [-M, M]`, with a constant independent of
+$`x \in \Omega`. -/
 private theorem exists_lipschitzOnWith_apply_apply_of_differentiableOn [ProperSpace E]
     (hb : Bornology.IsBounded Ω) (hLip : Ω.IsLipschitzDomain E') {lam Lam : ℝ}
     (hA : ∀ s, UniformlyEllipticOn Ω (fun x => A x s) lam Lam)
@@ -96,15 +102,17 @@ private theorem exists_lipschitzOnWith_apply_apply_of_differentiableOn [ProperSp
           (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ E ℝ)).trans
             ((hL _ ⟨hx, hs⟩).trans (Real.le_coe_toNNReal _))⟩
 
-/-- **Coefficients of class `C¹` on `Ω × ℝ` extend to `closure Ω`.** Let `Ω` be a bounded
-Lipschitz domain and let `A(x, s)` be a field of matrices which, for every `s`, is uniformly
-elliptic on `Ω` with constants `λ, Λ`, whose entries are differentiable in `(x, s)` on `Ω × ℝ`, with
-derivatives bounded on `Ω × [-M, M]` for every `M`. Then `A` agrees on `Ω` with a field `A'` which,
-on `closure Ω`, is uniformly elliptic with the same constants and, for every `M`, Lipschitz in `x`
-with a constant independent of `s ∈ [-M, M]` and Lipschitz in `s ∈ [-M, M]` with a constant
-independent of `x`. Nothing is assumed of `A` outside `Ω`, and only the values of `A` on `Ω`
-enter a weak formulation on `Ω`, so this supplies the coefficient hypotheses on `closure Ω` of the
-global Hölder and Schauder theorems for quasilinear equations from hypotheses on `Ω` alone. -/
+/-- *Coefficients of class $`C^1` on $`\Omega \times \mathbb{R}` extend to {lean}`closure Ω`.* Let
+{lean}`Ω` be a bounded Lipschitz domain and let $`A(x, s)` be a field of matrices which, for every
+$`s`, is uniformly elliptic on {lean}`Ω` with constants $`\lambda, \Lambda`, whose entries are
+differentiable in $`(x, s)` on $`\Omega \times \mathbb{R}`, with derivatives bounded on
+$`\Omega \times [-M, M]` for every $`M`. Then {lean}`A` agrees on {lean}`Ω` with a field $`A'`
+which, on {lean}`closure Ω`, is uniformly elliptic with the same constants and, for every $`M`,
+Lipschitz in $`x` with a constant independent of $`s \in [-M, M]` and Lipschitz in $`s \in [-M, M]`
+with a constant independent of $`x`. Nothing is assumed of {lean}`A` outside {lean}`Ω`, and only the
+values of {lean}`A` on {lean}`Ω` enter a weak formulation on {lean}`Ω`, so this supplies the
+coefficient hypotheses on {lean}`closure Ω` of the global Hölder and Schauder theorems for
+quasilinear equations from hypotheses on {lean}`Ω` alone. -/
 theorem exists_eq_and_uniformlyEllipticOn_closure_and_lipschitzOnWith_of_differentiableOn
     [ProperSpace E] (hb : Bornology.IsBounded Ω) (hLip : Ω.IsLipschitzDomain E') {lam Lam : ℝ}
     (hA : ∀ s, UniformlyEllipticOn Ω (fun x => A x s) lam Lam)

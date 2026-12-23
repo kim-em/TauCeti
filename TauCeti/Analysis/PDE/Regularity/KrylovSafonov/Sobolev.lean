@@ -21,156 +21,183 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompactExhaustion
 import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Euclidean
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov–Safonov estimates for strong solutions
 
-The Krylov–Safonov power decay `TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`,
-the local maximum principle `TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add` and the
-interior Hölder estimate `TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le` are
-proved for classical functions: functions `C²` in a ball satisfying `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f`, `≥ f`,
-respectively `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`, at every point. Equations with measurable coefficients have,
-in general, only strong solutions: functions `u ∈ W^{2,n}`, `n` the dimension, satisfying the
-inequality almost everywhere with the weak Hessian `D²u`; they are continuous
-(`TauCeti.Wkp.continuousOn_preciseRepresentative`). This file proves these estimates for them, by
-approximation with the smooth functions of
-`TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`,
-`TauCeti.PDE.exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp` and
-`TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`, which need no
-regularity or measurability of the coefficients.
+The Krylov–Safonov power decay
+{name}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul`, the local maximum principle
+{name}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add` and the interior Hölder estimate
+{name}`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le` are proved for classical
+functions: functions $`C^2` in a ball satisfying $`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f`,
+$`\ge f`, respectively $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f`, at every
+point. Equations with measurable coefficients have, in general, only strong solutions: functions
+$`u \in W^{2,n}`, $`n` the dimension, satisfying the inequality almost everywhere with the weak
+Hessian $`D^2u`; they are continuous ({name}`TauCeti.Wkp.continuousOn_preciseRepresentative`). This
+file proves these estimates for them, by approximation with the smooth functions of
+{name}`TauCeti.PDE.exists_contDiff_div_le_and_sum_mul_fderiv_fderiv_le_of_wkp`,
+{name}`TauCeti.PDE.exists_contDiff_sub_le_and_le_sum_mul_fderiv_fderiv_of_wkp` and
+{name}`TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`, which need
+no regularity or measurability of the coefficients.
 
-The power decay reads: if `u ≥ 0` is a strong supersolution near the closed ball `B(c, R)`,
-centred at the centre of a dyadic cube `Q₀` of side `ℓ` with `R ≥ 4 ℓ √n`, with `ū ≤ 1` somewhere
-in `B(c, 2 ℓ √n)` and `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`, then
+The power decay reads: if $`u \ge 0` is a strong supersolution near the closed ball $`B(c, R)`,
+centred at the centre of a dyadic cube $`Q_0` of side $`\mathcal{l}` with
+$`R \ge 4 \mathcal{l} \sqrt{n}`, with {forward_lean}`ū ≤ 1` somewhere in
+$`B(c, 2 \mathcal{l} \sqrt{n})` and $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`, then
 
-`|{ū ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|` for every `t > 0`
+$`|\{\bar{u} \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|` for every $`t > 0`
 
-(`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp`), for coefficients with
-ellipticity constants `λ ≤ Λ ≤ κ λ` and with `C`, `ε` and `ε₀` depending only on `n` and `κ`. It is
-the step from the measure estimate to the weak Harnack inequality.
+({forward}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp`), for
+coefficients with ellipticity constants $`\lambda \le \Lambda \le \kappa \lambda` and with $`C`,
+$`\varepsilon` and $`\varepsilon_0` depending only on $`n` and $`\kappa`. It is the step from the
+measure estimate to the weak Harnack inequality.
 
-The Hölder estimate reads: if `|u| ≤ M` and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in
-`B(x₀, 2 r)`, with `f ∈ Lⁿ`, then the precise representative `ū` of `u` satisfies
+The Hölder estimate reads: if $`|u| \le M` and
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`B(x_0, 2 r)`,
+with $`f \in L^n`, then the precise representative {forward_lean}`ū` of $`u` satisfies
 
-`|ū x - ū y| ≤ C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ) ‖x - y‖^α` for `x, y ∈ B(x₀, r)`
+$`|\bar{u}(x) - \bar{u}(y)| \le C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda) \|x - y\|^\alpha`
+for $`x, y \in B(x_0, r)`
 
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`), with
-`0 < α ≤ 1` and `C` depending only on `n` and `κ`. This is the interior Hölder estimate of Krylov
-and Safonov for strong solutions.
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`),
+with $`0 < \alpha \le 1` and $`C` depending only on $`n` and $`\kappa`. This is the interior Hölder
+estimate of Krylov and Safonov for strong solutions.
 
-The local maximum principle reads: if `u` is a strong subsolution, `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f`, near the
-closed ball `closedBall c R`, then for every `p > 0`, with `B = B(c, R)`,
+The local maximum principle reads: if $`u` is a strong subsolution,
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \ge f`, near the closed ball
+$`\operatorname{closedBall}(c, R)`, then for every $`p > 0`, with $`B = B(c, R)`,
 
-`ū x ≤ C (R^(-n/p) ‖ū⁺‖_{Lᵖ(B)} + R ‖f⁻‖_{Lⁿ(B)} / λ)` for `x ∈ B(c, R / 2)`
+$`\bar{u}(x) \le C (R^{-n/p} \|\bar{u}^+\|_{L^p(B)} + R \|f^-\|_{L^n(B)} / \lambda)` for
+$`x \in B(c, R / 2)`
 
-(`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp`), with `C` depending only on `n`,
-`κ` and `p`.
+({forward}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp`), with $`C` depending only
+on $`n`, $`\kappa` and $`p`.
 
 Together with the weak Harnack inequality for strong supersolutions
-(`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`) it gives the **Harnack
-inequality** for strong solutions. Let `Ω ⊇ B(x₀, 2 r)` be open, let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` be nonnegative almost
-everywhere in `B(x₀, 2 r)`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` (or only `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`) almost
-everywhere there and `f ∈ Lⁿ(B(x₀, 2 r))`. No continuity of `u` is assumed: its precise
-representative `ū` is continuous on `Ω` (`TauCeti.Wkp.continuousOn_preciseRepresentative`). Then
+({name}`TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp`) it gives the
+*Harnack inequality* for strong solutions. Let $`\Omega \supseteq B(x_0, 2 r)` be open, let $`a` be
+uniformly elliptic on $`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and
+let $`u \in W^{2,n}(\Omega)` be nonnegative almost everywhere in $`B(x_0, 2 r)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` (or only
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f`) almost everywhere there and
+$`f \in L^n(B(x_0, 2 r))`. No continuity of $`u` is assumed: its precise representative
+{forward_lean}`ū` is continuous on $`\Omega`
+({name}`TauCeti.Wkp.continuousOn_preciseRepresentative`). Then
 
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for all `x, y ∈ B(x₀, r)`
+$`\bar{u}(x) \le C (\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)` for all
+$`x, y \in B(x_0, r)`
 
-(`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq`), with `C`
-depending only on `n` and `κ`. In particular `sup_{B(x₀, r)} ū ≤ C (inf_{B(x₀, r)} ū + r ‖f‖ / λ)`.
-Without naming a representative, `u` itself satisfies `u(x) ≤ C (u(y) + r ‖f‖ / λ)` for almost
-every `x` and almost every `y` in `B(x₀, r)`
-(`TauCeti.PDE.exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq`).
+({forward}`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq`),
+with $`C` depending only on $`n` and $`\kappa`. In particular
+$`\sup_{B(x_0, r)} \bar{u} \le C (\inf_{B(x_0, r)} \bar{u} + r \|f\| / \lambda)`. Without naming a
+representative, $`u` itself satisfies $`u(x) \le C (u(y) + r \|f\| / \lambda)` for almost every $`x`
+and almost every $`y` in $`B(x_0, r)`
+({forward}`TauCeti.PDE.exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq`).
 
 The Hölder estimate and the Harnack inequality also hold for local strong solutions,
-`u ∈ W^{2,n}_loc(B(x₀, 2 r))`, whose second derivatives need only be `n`-th power integrable on the
-compact subsets of `B(x₀, 2 r)`: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V` carrying
-some `v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V` and satisfying the equation almost
-everywhere on `V ∩ B(x₀, 2 r)`, with the same constants
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc`
-and `TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc`).
-Such a `u` need not lie in `W^{2,n}(B(x₀, 2 r))`. The estimates on the balls `B(x₀, 2 s)`, `s < r`,
-whose closures are compact in `B(x₀, 2 r)`, give these; for the Hölder estimate the constant
-`C s^(-α) (M + r ‖f‖ / λ)` tends to the claimed one as `s → r`.
+$`u \in W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))`, whose second derivatives need only be $`n`-th power
+integrable on the compact subsets of $`B(x_0, 2 r)`: every compact $`K \subseteq B(x_0, 2 r)` lies
+in an open set $`V` carrying some $`v \in W^{2,n}(V)` with value $`u` almost everywhere on $`V` and
+satisfying the equation almost everywhere on $`V \cap B(x_0, 2 r)`, with the same constants
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc`
+and
+{forward}`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc`).
+Such a $`u` need not lie in $`W^{2,n}(B(x_0, 2 r))`. The estimates on the balls $`B(x_0, 2 s)`,
+$`s < r`, whose closures are compact in $`B(x_0, 2 r)`, give these; for the Hölder estimate the
+constant $`C s^{-\alpha} (M + r \|f\| / \lambda)` tends to the claimed one as $`s \to r`.
 
-So does the weak Harnack inequality on concentric balls: if `u ∈ W^{2,n}_loc(B(c, 2 R))` is
-nonnegative, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere in `B(c, 2 R)`, then for every
-`y ∈ closedBall c R`
+So does the weak Harnack inequality on concentric balls: if
+$`u \in W^{2,n}_{\mathrm{loc}}(B(c, 2 R))` is nonnegative, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in $`B(c, 2 R)`, then for every
+$`y \in \operatorname{closedBall}(c, R)`
 
-`‖ū‖_{Lᵖ(B(c, R))} ≤ C R^(n / p) (ū(y) + R ‖f⁺‖_{Lⁿ(B(c, 2 R))} / λ)`
+$`\|\bar{u}\|_{L^p(B(c, R))} \le C R^{n / p} (\bar{u}(y) + R \|f^+\|_{L^n(B(c, 2 R))} / \lambda)`
 
-(`TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc`), with `p` and
-`C` depending only on `n` and `κ`. The estimate on `B(c, s)`, `s < R`, bounds the `Lᵖ` seminorm
-of `ū` over every compact subset of `B(c, R)`, hence over `B(c, R)`, for `y ∈ B(c, R)`; the
-continuity of `ū` on `closedBall c R` gives the points of the sphere.
+({forward}`TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc`), with
+$`p` and $`C` depending only on $`n` and $`\kappa`. The estimate on $`B(c, s)`, $`s < R`, bounds the
+$`L^p` seminorm of {forward_lean}`ū` over every compact subset of $`B(c, R)`, hence over $`B(c, R)`,
+for $`y \in B(c, R)`; the continuity of {forward_lean}`ū` on $`\operatorname{closedBall}(c, R)`
+gives the points of the sphere.
 
 ## The argument
 
-Given `ζ > 0`, take a smooth `w` with `ū / (1 + 3 ζ) ≤ w ≤ (ū + 2 ζ) / (1 + 3 ζ)` on
-`closedBall c R`, a classical supersolution with right-hand side small enough for the classical
-power decay. It is nonnegative on the closed ball and at most `1` where `ū ≤ 1`. On
-`Q₀ ⊆ closedBall c R`, `w ≥ ū / (1 + 3 ζ)`, so `{ū ≥ t} ∩ Q₀` lies in the superlevel set of `w` at
-`t / (1 + 3 ζ)`. Letting `ζ → 0` gives the bound at `t`.
+Given $`\zeta > 0`, take a smooth $`w` with
+$`\bar{u} / (1 + 3 \zeta) \le w \le (\bar{u} + 2 \zeta) / (1 + 3 \zeta)` on
+$`\operatorname{closedBall}(c, R)`, a classical supersolution with right-hand side small enough for
+the classical power decay. It is nonnegative on the closed ball and at most $`1` where
+{forward_lean}`ū ≤ 1`. On $`Q_0 \subseteq \operatorname{closedBall}(c, R)`,
+$`w \ge \bar{u} / (1 + 3 \zeta)`, so $`\{\bar{u} \ge t\} \cap Q_0` lies in the superlevel set of
+$`w` at $`t / (1 + 3 \zeta)`. Letting $`\zeta \to 0` gives the bound at $`t`.
 
-For the Hölder estimate, an almost-everywhere bound `|u| ≤ M` holds everywhere for the continuous
-representative `ū`. Let `x, y ∈ B(x₀, r)`. When `‖x - y‖ ≥ r / 4`, the bound `|ū| ≤ M` suffices.
-Otherwise take, for `η > 0`, a smooth `v` within `η` of `ū` on `closedBall x (r / 2)` whose
-principal part is within `e` of that of `u` almost everywhere on `B(x, r / 2)`, with
-`‖e‖_{Lⁿ} ≤ η`. Then `|v| ≤ M + η` there, and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv|` is bounded at every point by a
-function equal to `f + e` almost everywhere. So the classical estimate on `B(x, r / 2)` bounds
-`|v x - v y|`, and `|ū x - ū y|` up to `2 η`. Letting `η → 0` gives the bound.
+For the Hölder estimate, an almost-everywhere bound $`|u| \le M` holds everywhere for the continuous
+representative {forward_lean}`ū`. Let $`x, y \in B(x_0, r)`. When $`\|x - y\| \ge r / 4`, the bound
+$`|\bar{u}| \le M` suffices. Otherwise take, for $`\eta > 0`, a smooth $`v` within $`\eta` of
+{forward_lean}`ū` on $`\operatorname{closedBall}(x, r / 2)` whose principal part is within $`e` of
+that of $`u` almost everywhere on $`B(x, r / 2)`, with $`\|e\|_{L^n} \le \eta`. Then
+$`|v| \le M + \eta` there, and $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j v\right|` is bounded
+at every point by a function equal to $`f + e` almost everywhere. So the classical estimate on
+$`B(x, r / 2)` bounds $`|v(x) - v(y)|`, and $`|\bar{u}(x) - \bar{u}(y)|` up to $`2 \eta`. Letting
+$`\eta \to 0` gives the bound.
 
-For the local maximum principle, given `ε > 0` take a smooth classical subsolution `w` with
-`ū - ε ≤ w ≤ ū` on `closedBall c R` and right-hand side within `ε` of `f⁻` in `Lⁿ(B)`. Then
-`w⁺ ≤ ū⁺`, so the classical estimate for `w` bounds `ū x ≤ w x + ε` by the claimed right-hand side
-up to a multiple of `ε`.
+For the local maximum principle, given $`\varepsilon > 0` take a smooth classical subsolution $`w`
+with $`\bar{u} - \varepsilon \le w \le \bar{u}` on $`\operatorname{closedBall}(c, R)` and right-hand
+side within $`\varepsilon` of $`f^-` in $`L^n(B)`. Then $`w^+ \le \bar{u}^+`, so the classical
+estimate for $`w` bounds $`\bar{u}(x) \le w(x) + \varepsilon` by the claimed right-hand side up to a
+multiple of $`\varepsilon`.
 
-For the Harnack inequality, `ū ≥ 0` holds at every point of `B(x₀, 2 r)`, since there `ū` is
-continuous and nonnegative almost everywhere. Let `z ∈ B(x₀, r)`, so that
-`closedBall z r ⊆ B(x₀, 2 r)`, and put `δ = r / (16 √n)`. The local maximum principle on `B(z, δ)`,
-at the exponent `p` of the weak Harnack inequality, bounds `ū(z)` by `δ^(-n/p) ‖ū‖_{Lᵖ(B(z, δ))}`
-and `δ ‖f‖ₙ / λ`, and the weak Harnack inequality on `B(z, r)` bounds `‖ū‖_{Lᵖ(B(z, δ))}` by
-`r^(n/p) (ū(w) + r ‖f‖ₙ / λ)` for every `w ∈ B(z, r / 4)`. Since `δ^(-n/p) r^(n/p) = (16 √n)^(n/p)`,
-this gives `ū(z) ≤ C₀ (ū(w) + r ‖f‖ₙ / λ)` for `z, w ∈ B(x₀, r)` at distance at most `r / 5`. Two
-points of `B(x₀, r)` are at distance less than `10 (r / 5)`, and a Harnack chain of ten steps along
-the segment joining them (`Convex.le_pow_mul_add_mul_of_dist_le_mul`) gives the estimate with
-`C = 10 C₀¹⁰`.
+For the Harnack inequality, {forward_lean}`ū ≥ 0` holds at every point of $`B(x_0, 2 r)`, since
+there {forward_lean}`ū` is continuous and nonnegative almost everywhere. Let $`z \in B(x_0, r)`, so
+that $`\operatorname{closedBall}(z, r) \subseteq B(x_0, 2 r)`, and put
+$`\delta = r / (16 \sqrt{n})`. The local maximum principle on $`B(z, \delta)`, at the exponent $`p`
+of the weak Harnack inequality, bounds $`\bar{u}(z)` by
+$`\delta^{-n/p} \|\bar{u}\|_{L^p(B(z, \delta))}` and $`\delta \|f\|_n / \lambda`, and the weak
+Harnack inequality on $`B(z, r)` bounds $`\|\bar{u}\|_{L^p(B(z, \delta))}` by
+$`r^{n/p} (\bar{u}(w) + r \|f\|_n / \lambda)` for every $`w \in B(z, r / 4)`. Since
+$`\delta^{-n/p} r^{n/p} = (16 \sqrt{n})^{n/p}`, this gives
+$`\bar{u}(z) \le C_0 (\bar{u}(w) + r \|f\|_n / \lambda)` for $`z, w \in B(x_0, r)` at distance at
+most $`r / 5`. Two points of $`B(x_0, r)` are at distance less than $`10 (r / 5)`, and a Harnack
+chain of ten steps along the segment joining them ({name}`Convex.le_pow_mul_add_mul_of_dist_le_mul`)
+gives the estimate with $`C = 10 C_0^{10}`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp`: the power decay
-  `|{ū ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|` for strong supersolutions.
-* `TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp`: the local maximum principle for
-  strong subsolutions.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`:
-  the interior Hölder estimate of Krylov and Safonov for `W^{2,n}` functions with
-  `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq`: the
-  same estimate for strong solutions of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`.
-* `TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq`: the Harnack
-  inequality for nonnegative strong solutions, and
-  `TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le` under
-  the bound `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`.
-* `TauCeti.PDE.exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq` and
-  `TauCeti.PDE.exists_ae_value_le_mul_add_of_abs_sum_mul_iteratedGradient_le`: the same Harnack
-  inequalities for `u` itself, at almost every pair of points.
+* {forward}`TauCeti.PDE.exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp`: the power decay
+  $`|\{\bar{u} \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|` for strong supersolutions.
+* {forward}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp`: the local maximum
+  principle for strong subsolutions.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le`:
+  the interior Hölder estimate of Krylov and Safonov for $`W^{2,n}` functions with
+  $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq`:
+  the same estimate for strong solutions of $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f`.
+* {forward}`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq`: the
+  Harnack inequality for nonnegative strong solutions, and
+  {forward}`TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le`
+  under the bound $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f`.
+* {forward}`TauCeti.PDE.exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq` and
+  {forward}`TauCeti.PDE.exists_ae_value_le_mul_add_of_abs_sum_mul_iteratedGradient_le`: the same
+  Harnack inequalities for $`u` itself, at almost every pair of points.
 * The weak Harnack inequality, the Hölder estimate and the Harnack inequality for local strong
-  solutions in `W^{2,n}_loc(B(x₀, 2 r))`, in the `TauCeti.PDE` namespace:
-  `exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc`,
-  `exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`,
-  `exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc`,
-  `exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc` and
-  `exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc`.
+  solutions in $`W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))`, in the TauCeti.PDE namespace:
+  {forward (full := TauCeti.PDE.exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc)}`exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc`,
+  {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc)}`exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`,
+  {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc)}`exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc`,
+  {forward (full := TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc)}`exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc`
+  and
+  {forward (full := TauCeti.PDE.exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc)}`exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 9.7 (the Krylov–Safonov estimates for `W^{2,n}` solutions), Corollary 9.24.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 9.7 (the Krylov–Safonov estimates for $`W^{2,n}` solutions), Corollary 9.24.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.20 (the local maximum principle), Theorem 9.22 (the weak Harnack inequality) and
   Corollary 9.25 (the Harnack inequality).
-* L. A. Caffarelli and X. Cabré, *Fully Nonlinear Elliptic Equations*, AMS Colloquium
-  Publications **43** (1995), Lemma 4.6, Theorem 4.3 and Proposition 4.10.
+* L. A. Caffarelli and X. Cabré, _Fully Nonlinear Elliptic Equations_, AMS Colloquium
+  Publications *43* (1995), Lemma 4.6, Theorem 4.3 and Proposition 4.10.
 -/
 
 public section
@@ -186,8 +213,8 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If a quantity is bounded by `C (t / (1 + 3 ζ))^(-ε) V` for every `ζ > 0`, with `V` finite, then
-it is bounded by `C t^(-ε) V`. -/
+/-- If a quantity is bounded by $`C (t / (1 + 3 \zeta))^{-\varepsilon} V` for every $`\zeta > 0`,
+with {lean}`V` finite, then it is bounded by $`C t^{-\varepsilon} V`. -/
 private theorem le_ofReal_mul_rpow_neg_mul_of_forall_div {C ε t : ℝ} (ht : 0 < t)
     {m V : ℝ≥0∞} (hV : V ≠ ∞)
     (h : ∀ ζ : ℝ, 0 < ζ → m ≤ ENNReal.ofReal (C * (t / (1 + 3 * ζ)) ^ (-ε)) * V) :
@@ -199,16 +226,20 @@ private theorem le_ofReal_mul_rpow_neg_mul_of_forall_div {C ε t : ℝ} (ht : 0 
     (ENNReal.continuous_ofReal.continuousAt.comp hφ)
   simpa using hg.continuousWithinAt.le_of_forall_gt_le h
 
-/-- **Power decay of the superlevel sets of a strong supersolution** (Gilbarg–Trudinger,
-Section 9.7; Caffarelli–Cabré, Lemma 4.6). Let `κ > 0`. There are constants `C > 0`, `ε > 0` and
-`ε₀ > 0`, depending only on the dimension `n ≥ 1` and on `κ`, with the following property. Let
-`Q₀` be a dyadic cube of level `k`, so of side `2ᵏ`, with centre `c`, let `R ≥ 4 · 2ᵏ √n`, and let
-`Ω` be an open set containing `closedBall c R`. Let the coefficient matrix `a` be uniformly
-elliptic on `B(c, R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` have a representative
-`ū` continuous on `Ω` and nonnegative on `closedBall c R`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost
-everywhere in `B(c, R)` for the weak Hessian and `R ‖f⁺‖_{Lⁿ(B(c, R))} ≤ ε₀ λ`. If `ū ≤ 1`
-somewhere in `B(c, 2 · 2ᵏ √n)`, then `|{ū ≥ t} ∩ Q₀| ≤ C t^(-ε) |Q₀|` for every `t > 0`. The
-coefficients need not be measurable or symmetric. -/
+/-- *Power decay of the superlevel sets of a strong supersolution* (Gilbarg–Trudinger, Section 9.7;
+Caffarelli–Cabré, Lemma 4.6). Let $`\kappa > 0`. There are constants $`C > 0`, $`\varepsilon > 0`
+and $`\varepsilon_0 > 0`, depending only on the dimension $`n \ge 1` and on {lean}`κ`, with the
+following property. Let $`Q_0` be a dyadic cube of level $`k`, so of side $`2^k`, with centre $`c`,
+let $`R \ge 4 \cdot 2^k \sqrt{n}`, and let $`\Omega` be an open set containing
+$`\operatorname{closedBall}(c, R)`. Let the coefficient matrix $`a` be uniformly elliptic on
+$`B(c, R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let
+$`u \in W^{2,n}(\Omega)` have a representative {forward_lean}`ū` continuous on $`\Omega` and
+nonnegative on $`\operatorname{closedBall}(c, R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere in $`B(c, R)` for the weak
+Hessian and $`R \|f^+\|_{L^n(B(c, R))} \le \varepsilon_0 \lambda`. If {forward_lean}`ū ≤ 1`
+somewhere in $`B(c, 2 \cdot 2^k \sqrt{n})`, then
+$`|\{\bar{u} \ge t\} \cap Q_0| \le C t^{-\varepsilon} |Q_0|` for every $`t > 0`. The coefficients
+need not be measurable or symmetric. -/
 theorem exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ} (hκ : 0 < κ) :
     ∃ C ε ε₀ : ℝ, 0 < C ∧ 0 < ε ∧ 0 < ε₀ ∧
@@ -281,19 +312,20 @@ theorem exists_volume_setOf_le_inter_dyadicCube_le_rpow_mul_of_wkp
   rintro y ⟨hy1, hy2⟩
   exact ⟨(div_le_div_of_nonneg_right hy1 hσ.le).trans (hwū y (hQ hy2)).1, hy2⟩
 
-/-- **The local maximum principle for strong subsolutions** (Gilbarg–Trudinger, Theorem 9.20,
-without lower-order terms). Let `p > 0` and `κ` be given. There is a constant `C`, depending only
-on the dimension `n ≥ 1`, on `κ` and on `p`, with the following property. Let `Ω` be an open set
-containing `closedBall c R`, let the coefficient matrix `a` be uniformly elliptic on `B = B(c, R)`
-with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` have a representative `ū` continuous on
-`Ω`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≥ f` almost everywhere in `B` for the weak Hessian and `f⁻ ∈ Lⁿ(B)`. Then
-for every `x ∈ B(c, R / 2)`,
+/-- *The local maximum principle for strong subsolutions* (Gilbarg–Trudinger, Theorem 9.20, without
+lower-order terms). Let $`p > 0` and {lean}`κ` be given. There is a constant $`C`, depending only on
+the dimension $`n \ge 1`, on {lean}`κ` and on {lean}`p`, with the following property. Let $`\Omega`
+be an open set containing $`\operatorname{closedBall}(c, R)`, let the coefficient matrix $`a` be
+uniformly elliptic on $`B = B(c, R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and
+let $`u \in W^{2,n}(\Omega)` have a representative {forward_lean}`ū` continuous on $`\Omega`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \ge f` almost everywhere in $`B` for the weak Hessian
+and $`f^- \in L^n(B)`. Then for every $`x \in B(c, R / 2)`,
 
-`ū x ≤ C (R^(-n/p) ‖ū⁺‖_{Lᵖ(B)} + R ‖f⁻‖_{Lⁿ(B)} / λ)`.
+$`\bar{u}(x) \le C (R^{-n/p} \|\bar{u}^+\|_{L^p(B)} + R \|f^-\|_{L^n(B)} / \lambda)`.
 
 The constant is that of the classical estimate
-`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`. The coefficients need not be measurable
-or symmetric. -/
+{name}`TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add`. The coefficients need not be
+measurable or symmetric. -/
 theorem exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ p : ℝ} (hp : 0 < p) :
     ∃ C : ℝ, 0 < C ∧
@@ -363,12 +395,13 @@ theorem exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp
         have hBε : B * (ε / B) = ε := mul_div_cancel₀ _ hB.ne'
         linear_combination hBε - ε / B * hBdef
 
-/-- The interior Hölder estimate of Krylov and Safonov for a `W^{2,n}(Ω)` function with a
-continuous representative `ū`, on a ball whose closure lies in `Ω`, with `|ū| ≤ M` on the doubled
-ball. This is the classical estimate
-`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`, applied to the smooth
-approximations of `TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`,
-in the limit. -/
+/-- The interior Hölder estimate of Krylov and Safonov for a $`W^{2,n}(\Omega)` function with a
+continuous representative {forward_lean}`ū`, on a ball whose closure lies in $`\Omega`, with
+$`|\bar{u}| \le M` on the doubled ball. This is the classical estimate
+{name}`TauCeti.PDE.exists_holderOnWith_of_abs_sum_mul_fderiv_fderiv_le`, applied to the smooth
+approximations of
+{name}`TauCeti.PDE.exists_contDiff_abs_sub_le_and_abs_sum_mul_fderiv_fderiv_le_of_wkp`, in the
+limit. -/
 private theorem exists_holderOnWith_of_closedBall_subset [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))]
     {κ : ℝ} (hκ : 0 < κ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧
@@ -429,14 +462,16 @@ private theorem exists_holderOnWith_of_closedBall_subset [Fact (1 ≤ (Fintype.c
           exact hxy y hy
     _ = _ := by ring
 
-/-- **The interior Hölder estimate of Krylov and Safonov for strong solutions**
-(Gilbarg–Trudinger, Corollary 9.24; Caffarelli–Cabré, Proposition 4.10). Let `κ > 0`. There are
-`0 < α ≤ 1` and `C > 0`, depending only on the dimension `n ≥ 1` and on `κ`, with the following
-property. Let `a` be uniformly elliptic on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, let `Ω` be an
-open set containing `B(x₀, 2 r)`, and let `u ∈ W^{2,n}(Ω)` satisfy `|u| ≤ M` and
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `B(x₀, 2 r)`, for the weak Hessian and some
-`f ∈ Lⁿ(B(x₀, 2 r))`. Then the precise representative `ū` of `u` is `α`-Hölder on `B(x₀, r)` with
-constant `C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov for strong solutions* (Gilbarg–Trudinger,
+Corollary 9.24; Caffarelli–Cabré, Proposition 4.10). Let $`\kappa > 0`. There are
+$`0 < \alpha \le 1` and $`C > 0`, depending only on the dimension $`n \ge 1` and on {lean}`κ`, with
+the following property. Let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with constants
+$`\lambda \le \Lambda \le \kappa \lambda`, let $`\Omega` be an open set containing $`B(x_0, 2 r)`,
+and let $`u \in W^{2,n}(\Omega)` satisfy $`|u| \le M` and
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`B(x_0, 2 r)`,
+for the weak Hessian and some $`f \in L^n(B(x_0, 2 r))`. Then the precise representative
+{forward_lean}`ū` of $`u` is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le
@@ -505,14 +540,15 @@ theorem exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradien
     rw [Real.dist_eq]
     nlinarith [abs_sub (ū x) (ū y), mul_nonneg hC.le hQd]
 
-/-- **The interior Hölder estimate of Krylov and Safonov for strong solutions**
-(Gilbarg–Trudinger, Corollary 9.24). Let `κ > 0`. There are `0 < α ≤ 1` and `C > 0`, depending
-only on the dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly
-elliptic on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, let `Ω` be an open set containing
-`B(x₀, 2 r)`, and let `u ∈ W^{2,n}(Ω)` be a strong solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in
-`B(x₀, 2 r)`, with `f ∈ Lⁿ(B(x₀, 2 r))` and `|u| ≤ M` almost everywhere there. Then the precise
-representative `ū` of `u` is `α`-Hölder on `B(x₀, r)` with constant
-`C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov for strong solutions* (Gilbarg–Trudinger,
+Corollary 9.24). Let $`\kappa > 0`. There are $`0 < \alpha \le 1` and $`C > 0`, depending only on
+the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let $`a` be uniformly
+elliptic on $`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, let $`\Omega`
+be an open set containing $`B(x_0, 2 r)`, and let $`u \in W^{2,n}(\Omega)` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, with $`f \in L^n(B(x_0, 2 r))`
+and $`|u| \le M` almost everywhere there. Then the precise representative {forward_lean}`ū` of $`u`
+is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq
@@ -537,11 +573,11 @@ theorem exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq
 
 /-! ### The Harnack inequality -/
 
-/-- The arithmetic of the fixed-scale Harnack step. Let `s ≥ 16`, and suppose that the local
-maximum principle on `B(c, r / s)` bounds `u(c)` by an `Lᵖ` norm `L` of `u` on that ball and a
-norm `F₁ ≤ F` of the right-hand side, and that the weak Harnack inequality on `B(c, r)` bounds `L`
-by `u(w)` and a norm `F₂ ≤ F`. Then `u(c) ≤ C (u(w) + r F / λ)` with `C` depending only on the
-constants of the two estimates, on `s` and on `n / p`. -/
+/-- The arithmetic of the fixed-scale Harnack step. Let $`s \ge 16`, and suppose that the local
+maximum principle on $`B(c, r / s)` bounds $`u(c)` by an $`L^p` norm {lean}`L` of $`u` on that ball
+and a norm $`F_1 \le F` of the right-hand side, and that the weak Harnack inequality on $`B(c, r)`
+bounds {lean}`L` by $`u(w)` and a norm $`F_2 \le F`. Then $`u(c) \le C (u(w) + r F / \lambda)` with
+$`C` depending only on the constants of the two estimates, on {lean}`s` and on $`n / p`. -/
 private theorem le_max_mul_add_of_le_of_le {Cl Cw s n p r lam uc uw L F₁ F₂ F : ℝ} (hCl : 0 < Cl)
     (hCw : 0 ≤ Cw) (hs : 16 ≤ s) (hr : 0 < r) (hlam : 0 < lam) (huw : 0 ≤ uw) (hF₁ : 0 ≤ F₁)
     (hloc : uc ≤ Cl * ((r / s) ^ (-n / p) * L + r / s / lam * F₁))
@@ -569,9 +605,10 @@ private theorem le_max_mul_add_of_le_of_le {Cl Cw s n p r lam uc uw L F₁ F₂ 
     _ ≤ max 1 (Cl * (s ^ (n / p) * Cw + 1)) * (uw + r * F / lam) :=
         mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-/-- The weak Harnack inequality, in real form, for `u ∈ W^{2,n}(Ω)` with a representative `ū`
-continuous on `Ω ⊇ closedBall c R` and nonnegative on `closedBall c R`, and with
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `B(c, R)`. -/
+/-- The weak Harnack inequality, in real form, for $`u \in W^{2,n}(\Omega)` with a representative
+{forward_lean}`ū` continuous on $`\Omega \supseteq \operatorname{closedBall}(c, R)` and nonnegative
+on $`\operatorname{closedBall}(c, R)`, and with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`B(c, R)`. -/
 private theorem exists_toReal_eLpNorm_le_mul_rpow_mul_add_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ} (hκ : 0 < κ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧
@@ -605,9 +642,10 @@ private theorem exists_toReal_eLpNorm_le_mul_rpow_mul_add_of_wkp
     ← ENNReal.ofReal_mul (by positivity)] at hweak
   exact ENNReal.toReal_le_of_le_ofReal (by positivity) hweak
 
-/-- The local maximum principle at the centre of `B(c, R)`, in real form, for `u ∈ W^{2,n}(Ω)`
-with a representative `ū` continuous on `Ω ⊇ closedBall c R` and nonnegative on `B(c, R)`, and
-with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `B(c, R)`. -/
+/-- The local maximum principle at the centre of $`B(c, R)`, in real form, for
+$`u \in W^{2,n}(\Omega)` with a representative {forward_lean}`ū` continuous on
+$`\Omega \supseteq \operatorname{closedBall}(c, R)` and nonnegative on $`B(c, R)`, and with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`B(c, R)`. -/
 private theorem exists_le_mul_rpow_mul_toReal_eLpNorm_add_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ p : ℝ} (hp : 0 < p) :
     ∃ C : ℝ, 0 < C ∧
@@ -639,11 +677,12 @@ private theorem exists_le_mul_rpow_mul_toReal_eLpNorm_add_of_wkp
     (mem_ball_self (half_pos hR))
   rwa [hupos, eLpNorm_congr_ae hfneg] at h
 
-/-- **The Harnack inequality at a fixed scale, for strong solutions.** There is `C ≥ 1`,
-depending only on the dimension and on `κ`, such that if `u ∈ W^{2,n}(Ω)` has a representative
-`ū` continuous on `Ω ⊇ B(x₀, 2 r)` and nonnegative on `B(x₀, 2 r)`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f`
-almost everywhere in `B(x₀, 2 r)`, then `ū(z) ≤ C (ū(w) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for all
-`z, w ∈ B(x₀, r)` at distance at most `r / 5`. -/
+/-- *The Harnack inequality at a fixed scale, for strong solutions.* There is $`C \ge 1`, depending
+only on the dimension and on {lean}`κ`, such that if $`u \in W^{2,n}(\Omega)` has a representative
+{forward_lean}`ū` continuous on $`\Omega \supseteq B(x_0, 2 r)` and nonnegative on $`B(x_0, 2 r)`,
+with $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in
+$`B(x_0, 2 r)`, then $`\bar{u}(z) \le C (\bar{u}(w) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)` for all
+$`z, w \in B(x_0, r)` at distance at most $`r / 5`. -/
 private theorem exists_le_mul_add_of_dist_le_div_five_of_wkp
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ} (hκ : 0 < κ) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -693,15 +732,18 @@ private theorem exists_le_mul_add_of_dist_le_div_five_of_wkp
   exact le_max_mul_add_of_le_of_le hCl hCw.le hs hr hlam huw ENNReal.toReal_nonneg hloc hweak
     (hF hbδ) (hF hb)
 
-/-- **The Harnack inequality of Krylov and Safonov for strong solutions** (Gilbarg–Trudinger,
-Corollary 9.25; Caffarelli–Cabré, Theorem 4.3). For every `κ` there is `C > 0`, depending only on
-the dimension `n ≥ 1` and on `κ`, with the following property. Let `Ω ⊇ B(x₀, 2 r)` be open, let
-`a` be uniformly elliptic on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` be
-nonnegative almost everywhere in `B(x₀, 2 r)`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere there
-for the weak Hessian, where `f ∈ Lⁿ(B(x₀, 2 r))`. Then the precise representative `ū` of `u`, which
-is continuous on `Ω` and agrees with `u` almost everywhere, satisfies, for all `x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov for strong solutions* (Gilbarg–Trudinger,
+Corollary 9.25; Caffarelli–Cabré, Theorem 4.3). For every {lean}`κ` there is $`C > 0`, depending
+only on the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let
+$`\Omega \supseteq B(x_0, 2 r)` be open, let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(\Omega)` be nonnegative
+almost everywhere in $`B(x_0, 2 r)`, with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere there for the weak
+Hessian, where $`f \in L^n(B(x_0, 2 r))`. Then the precise representative {forward_lean}`ū` of $`u`,
+which is continuous on $`\Omega` and agrees with $`u` almost everywhere, satisfies, for all
+$`x, y \in B(x_0, r)`,
 
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`\bar{u}(x) \le C (\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le
@@ -754,15 +796,16 @@ theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_
       push_cast
       nlinarith [mul_nonneg hC10 huy]
 
-/-- **The Harnack inequality of Krylov and Safonov for strong solutions** (Gilbarg–Trudinger,
-Corollary 9.25). For every `κ` there is `C > 0`, depending only on the dimension `n ≥ 1` and on
-`κ`, with the following property. Let `Ω ⊇ B(x₀, 2 r)` be open, let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` be a strong solution of
-`∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`, nonnegative almost everywhere there, where
-`f ∈ Lⁿ(B(x₀, 2 r))`. Then the precise representative `ū` of `u` satisfies, for all
-`x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov for strong solutions* (Gilbarg–Trudinger,
+Corollary 9.25). For every {lean}`κ` there is $`C > 0`, depending only on the dimension $`n \ge 1`
+and on {lean}`κ`, with the following property. Let $`\Omega \supseteq B(x_0, 2 r)` be open, let $`a`
+be uniformly elliptic on $`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`,
+and let $`u \in W^{2,n}(\Omega)` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, nonnegative almost everywhere
+there, where $`f \in L^n(B(x_0, 2 r))`. Then the precise representative {forward_lean}`ū` of $`u`
+satisfies, for all $`x, y \in B(x_0, r)`,
 
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`\bar{u}(x) \le C (\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq
@@ -785,15 +828,17 @@ theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq
   rw [← eLpNorm_norm f hf.aestronglyMeasurable]
   exact H u hΩ ha hLam hnonneg (heq.mono fun x hx ↦ hx ▸ (Real.norm_eq_abs _).ge) hf.norm
 
-/-- **The Harnack inequality of Krylov and Safonov, almost everywhere** (Gilbarg–Trudinger,
-Corollary 9.25; Caffarelli–Cabré, Theorem 4.3). For every `κ` there is `C > 0`, depending only on
-the dimension `n ≥ 1` and on `κ`, with the following property. Let `Ω ⊇ B(x₀, 2 r)` be open, let
-`a` be uniformly elliptic on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` be
-nonnegative almost everywhere in `B(x₀, 2 r)`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere there
-for the weak Hessian, where `f ∈ Lⁿ(B(x₀, 2 r))`. Then for almost every `x` and almost every `y`
-in `B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov, almost everywhere* (Gilbarg–Trudinger, Corollary
+9.25; Caffarelli–Cabré, Theorem 4.3). For every {lean}`κ` there is $`C > 0`, depending only on the
+dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let
+$`\Omega \supseteq B(x_0, 2 r)` be open, let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(\Omega)` be nonnegative
+almost everywhere in $`B(x_0, 2 r)`, with
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere there for the weak
+Hessian, where $`f \in L^n(B(x_0, 2 r))`. Then for almost every $`x` and almost every $`y` in
+$`B(x_0, r)`,
 
-`u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`u(x) \le C (u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_ae_value_le_mul_add_of_abs_sum_mul_iteratedGradient_le
@@ -828,14 +873,16 @@ theorem exists_ae_value_le_mul_add_of_abs_sum_mul_iteratedGradient_le
   rw [hx.2, hy.2]
   exact H u hΩ ha hLam hnonneg habs hf x hx.1 y hy.1
 
-/-- **The Harnack inequality of Krylov and Safonov for strong solutions, almost everywhere**
-(Gilbarg–Trudinger, Corollary 9.25). For every `κ` there is `C > 0`, depending only on the
-dimension `n ≥ 1` and on `κ`, with the following property. Let `Ω ⊇ B(x₀, 2 r)` be open, let `a` be
-uniformly elliptic on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}(Ω)` be a
-strong solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`, nonnegative almost everywhere there, where
-`f ∈ Lⁿ(B(x₀, 2 r))`. Then for almost every `x` and almost every `y` in `B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov for strong solutions, almost everywhere*
+(Gilbarg–Trudinger, Corollary 9.25). For every {lean}`κ` there is $`C > 0`, depending only on the
+dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let
+$`\Omega \supseteq B(x_0, 2 r)` be open, let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let $`u \in W^{2,n}(\Omega)` be a strong
+solution of $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, nonnegative almost
+everywhere there, where $`f \in L^n(B(x_0, 2 r))`. Then for almost every $`x` and almost every $`y`
+in $`B(x_0, r)`,
 
-`u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`u(x) \le C (u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq
@@ -859,21 +906,23 @@ theorem exists_ae_value_le_mul_add_of_sum_mul_iteratedGradient_eq
 
 /-! ### Local strong solutions
 
-The estimates above take `u ∈ W^{2,n}(Ω)` on an open set `Ω ⊇ B(x₀, 2 r)`. A strong solution in
-`W^{2,n}_loc(B(x₀, 2 r))` need not lie in `W^{2,n}(B(x₀, 2 r))`: its second derivatives need only
-be `n`-th power integrable on the compact subsets of the ball. Such a function `u` is described
-below by its restrictions: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V` carrying some
-`v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V`, whose weak Hessian satisfies the equation
-almost everywhere on `V ∩ B(x₀, 2 r)`. The estimates follow by applying the ones above on the balls
-`B(x₀, 2 s)`, `s < r`, whose closures are compact subsets of `B(x₀, 2 r)`, and letting `s → r`. The
-precise representative of `u` is that of each `v` on `V`, since it only depends on `u` near each
-point. -/
+The estimates above take $`u \in W^{2,n}(\Omega)` on an open set $`\Omega \supseteq B(x_0, 2 r)`. A
+strong solution in $`W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))` need not lie in $`W^{2,n}(B(x_0, 2 r))`:
+its second derivatives need only be $`n`-th power integrable on the compact subsets of the ball.
+Such a function $`u` is described below by its restrictions: every compact
+$`K \subseteq B(x_0, 2 r)` lies in an open set $`V` carrying some $`v \in W^{2,n}(V)` with value
+$`u` almost everywhere on $`V`, whose weak Hessian satisfies the equation almost everywhere on
+$`V \cap B(x_0, 2 r)`. The estimates follow by applying the ones above on the balls $`B(x_0, 2 s)`,
+$`s < r`, whose closures are compact subsets of $`B(x_0, 2 r)`, and letting $`s \to r`. The precise
+representative of $`u` is that of each $`v` on $`V`, since it only depends on $`u` near each point.
+-/
 
-/-- For `s < r`, a local strong solution on `B(x₀, 2 r)` is, near `closedBall x₀ (2 s)`, a strong
-solution in some `W^{2,n}(V)` with `B(x₀, 2 s) ⊆ V`, satisfying the hypotheses of the estimates
-above on `B(x₀, 2 s)`, and its precise representative is that of `u` on `B(x₀, 2 s)`. The relation
-`P x t` between the point `x` and the value `t` of the principal part, such as `|t| ≤ f x` or
-`t ≤ f x`, is arbitrary. -/
+/-- For $`s < r`, a local strong solution on $`B(x_0, 2 r)` is, near
+$`\operatorname{closedBall}(x_0, 2 s)`, a strong solution in some $`W^{2,n}(V)` with
+$`B(x_0, 2 s) \subseteq V`, satisfying the hypotheses of the estimates above on $`B(x_0, 2 s)`, and
+its precise representative is that of {lean}`u` on $`B(x_0, 2 s)`. The relation $`P(x, t)` between
+the point $`x` and the value $`t` of the principal part, such as $`|t| \le f x` or $`t \le f x`, is
+arbitrary. -/
 private theorem exists_wkp_of_wkpLoc [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {r s : ℝ}
     {x₀ : EuclideanSpace ℝ ι} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {u : EuclideanSpace ℝ ι → ℝ} (P : EuclideanSpace ℝ ι → ℝ → Prop) (hsr : s < r)
@@ -897,10 +946,10 @@ private theorem exists_wkp_of_wkpLoc [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞)
     ae_restrict_of_ae_restrict_of_subset (subset_inter hBV hBB) hv,
     fun x hx ↦ preciseRepresentative_congr_ae_nhds (V.isOpen.mem_nhds (hBV hx)) hvu⟩
 
-/-- The weak Harnack inequality on `B(c, s)`, `0 < s < R`, for a local strong supersolution on
-`B(c, 2 R)`, with the constants of `B(c, R)`. Near `closedBall c (2 s)` it is a strong supersolution
-in some `v ∈ W^{2,n}(V)` with `B(c, 2 s) ⊆ V`, whose precise representative is that of `u` on
-`B(c, 2 s)`. -/
+/-- The weak Harnack inequality on $`B(c, s)`, $`0 < s < R`, for a local strong supersolution on
+$`B(c, 2 R)`, with the constants of $`B(c, R)`. Near $`\operatorname{closedBall}(c, 2 s)` it is a
+strong supersolution in some $`v \in W^{2,n}(V)` with $`B(c, 2 s) \subseteq V`, whose precise
+representative is that of $`u` on $`B(c, 2 s)`. -/
 private theorem exists_eLpNorm_ball_le_of_lt_of_wkpLoc
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] {κ : ℝ} (hκ : 0 < κ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧
@@ -947,19 +996,21 @@ private theorem exists_eLpNorm_ball_le_of_lt_of_wkpLoc
   refine h.trans ?_
   gcongr
 
-/-- **The weak Harnack inequality of Krylov and Safonov for local strong supersolutions**
-(Gilbarg–Trudinger, Theorem 9.22). For every `κ` there are `p > 0` and `C > 0`, depending only on
-the dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(c, 2 R)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}_loc(B(c, 2 R))` be nonnegative almost
-everywhere in `B(c, 2 R)`, with `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu ≤ f` almost everywhere there for the weak Hessian:
-every compact `K ⊆ B(c, 2 R)` lies in an open set `V` carrying some `v ∈ W^{2,n}(V)` with value `u`
-almost everywhere on `V`, and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv ≤ f` almost everywhere on `V ∩ B(c, 2 R)`. Then the
-precise representative `ū` of `u` satisfies, for every `y ∈ closedBall c R`,
+/-- *The weak Harnack inequality of Krylov and Safonov for local strong supersolutions*
+(Gilbarg–Trudinger, Theorem 9.22). For every {lean}`κ` there are $`p > 0` and $`C > 0`, depending
+only on the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let $`a` be
+uniformly elliptic on $`B(c, 2 R)` with constants $`\lambda \le \Lambda \le \kappa \lambda`, and let
+$`u \in W^{2,n}_{\mathrm{loc}}(B(c, 2 R))` be nonnegative almost everywhere in $`B(c, 2 R)`, with
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u \le f` almost everywhere there for the weak Hessian:
+every compact $`K \subseteq B(c, 2 R)` lies in an open set $`V` carrying some $`v \in W^{2,n}(V)`
+with value $`u` almost everywhere on $`V`, and $`\sum_{i,j} a^{ij} \partial_i \partial_j v \le f`
+almost everywhere on $`V \cap B(c, 2 R)`. Then the precise representative {forward_lean}`ū` of $`u`
+satisfies, for every $`y \in \operatorname{closedBall}(c, R)`,
 
-`‖ū‖_{Lᵖ(B(c, R))} ≤ C R^(n / p) (ū(y) + R ‖f⁺‖_{Lⁿ(B(c, 2 R))} / λ)`.
+$`\|\bar{u}\|_{L^p(B(c, R))} \le C R^{n / p} (\bar{u}(y) + R \|f^+\|_{L^n(B(c, 2 R))} / \lambda)`.
 
-No integrability of `f` is assumed: the right-hand side is infinite when `f⁺ ∉ Lⁿ(B(c, 2 R))`. The
-coefficients need be neither measurable nor symmetric. -/
+No integrability of $`f` is assumed: the right-hand side is infinite when
+$`f^+ \notin L^n(B(c, 2 R))`. The coefficients need be neither measurable nor symmetric. -/
 theorem exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] (κ : ℝ) :
     ∃ p C : ℝ, 0 < p ∧ 0 < C ∧
@@ -1024,15 +1075,17 @@ theorem exists_eLpNorm_ball_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkpLoc
   rw [← closure_ball c hR.ne'] at hg hy
   exact le_on_closure hball continuousOn_const hg hy
 
-/-- **The interior Hölder estimate of Krylov and Safonov for local strong solutions**
-(Gilbarg–Trudinger, Corollary 9.24). For every `κ` there are `0 < α ≤ 1` and `C > 0`, depending
-only on the dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic
-on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}_loc(B(x₀, 2 r))` satisfy
-`|u| ≤ M` and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere in `B(x₀, 2 r)`, for the weak Hessian and some
-`f ∈ Lⁿ(B(x₀, 2 r))`: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V` carrying some
-`v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V`, and `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv| ≤ f` almost
-everywhere on `V ∩ B(x₀, 2 r)`. Then the precise representative `ū` of `u` is `α`-Hölder on
-`B(x₀, r)` with constant `C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov for local strong solutions*
+(Gilbarg–Trudinger, Corollary 9.24). For every {lean}`κ` there are $`0 < \alpha \le 1` and $`C > 0`,
+depending only on the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let $`a`
+be uniformly elliptic on $`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`,
+and let $`u \in W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))` satisfy $`|u| \le M` and
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere in $`B(x_0, 2 r)`,
+for the weak Hessian and some $`f \in L^n(B(x_0, 2 r))`: every compact $`K \subseteq B(x_0, 2 r)`
+lies in an open set $`V` carrying some $`v \in W^{2,n}(V)` with value $`u` almost everywhere on
+$`V`, and $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j v\right| \le f` almost everywhere on
+$`V \cap B(x_0, 2 r)`. Then the precise representative {forward_lean}`ū` of $`u` is $`\alpha`-Hölder
+on $`B(x_0, r)` with constant $`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc
@@ -1102,15 +1155,17 @@ theorem exists_holderOnWith_preciseRepresentative_of_abs_sum_mul_iteratedGradien
     (mem_ball.2 ((le_max_left _ _).trans_lt hs'.1)) y
     (mem_ball.2 ((le_max_right _ _).trans_lt hs'.1))
 
-/-- **The interior Hölder estimate of Krylov and Safonov for local strong solutions**
-(Gilbarg–Trudinger, Corollary 9.24). For every `κ` there are `0 < α ≤ 1` and `C > 0`, depending
-only on the dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic
-on `B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}_loc(B(x₀, 2 r))` be a strong
-solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`, with `f ∈ Lⁿ(B(x₀, 2 r))` and `|u| ≤ M` almost
-everywhere there: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V` carrying some
-`v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V`, and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv = f` almost
-everywhere on `V ∩ B(x₀, 2 r)`. Then the precise representative `ū` of `u` is `α`-Hölder on
-`B(x₀, r)` with constant `C r^(-α) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The interior Hölder estimate of Krylov and Safonov for local strong solutions*
+(Gilbarg–Trudinger, Corollary 9.24). For every {lean}`κ` there are $`0 < \alpha \le 1` and $`C > 0`,
+depending only on the dimension $`n \ge 1` and on {lean}`κ`, with the following property. Let $`a`
+be uniformly elliptic on $`B(x_0, 2 r)` with constants $`\lambda \le \Lambda \le \kappa \lambda`,
+and let $`u \in W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, with $`f \in L^n(B(x_0, 2 r))`
+and $`|u| \le M` almost everywhere there: every compact $`K \subseteq B(x_0, 2 r)` lies in an open
+set $`V` carrying some $`v \in W^{2,n}(V)` with value $`u` almost everywhere on $`V`, and
+$`\sum_{i,j} a^{ij} \partial_i \partial_j v = f` almost everywhere on $`V \cap B(x_0, 2 r)`. Then
+the precise representative {forward_lean}`ū` of $`u` is $`\alpha`-Hölder on $`B(x_0, r)` with
+constant $`C r^{-\alpha} (M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq_of_wkpLoc
@@ -1139,17 +1194,19 @@ theorem exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq
   obtain ⟨V, v, hKV, hvu, hv⟩ := hloc K hK hKc
   exact ⟨V, v, hKV, hvu, hv.mono fun x hx ↦ hx ▸ (Real.norm_eq_abs _).ge⟩
 
-/-- **The Harnack inequality of Krylov and Safonov for local strong solutions**
-(Gilbarg–Trudinger, Corollary 9.25). For every `κ` there is `C > 0`, depending only on the
-dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}_loc(B(x₀, 2 r))` be nonnegative
-almost everywhere in `B(x₀, 2 r)`, with `|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu| ≤ f` almost everywhere there for the weak
-Hessian, where `f ∈ Lⁿ(B(x₀, 2 r))`: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V`
-carrying some `v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V`, and
-`|∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv| ≤ f` almost everywhere on `V ∩ B(x₀, 2 r)`. Then the precise representative `ū`
-of `u` satisfies, for all `x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov for local strong solutions* (Gilbarg–Trudinger,
+Corollary 9.25). For every {lean}`κ` there is $`C > 0`, depending only on the dimension $`n \ge 1`
+and on {lean}`κ`, with the following property. Let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let
+$`u \in W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))` be nonnegative almost everywhere in $`B(x_0, 2 r)`,
+with $`\left|\sum_{i,j} a^{ij} \partial_i \partial_j u\right| \le f` almost everywhere there for the
+weak Hessian, where $`f \in L^n(B(x_0, 2 r))`: every compact $`K \subseteq B(x_0, 2 r)` lies in an
+open set $`V` carrying some $`v \in W^{2,n}(V)` with value $`u` almost everywhere on $`V`, and
+$`\left|\sum_{i,j} a^{ij} \partial_i \partial_j v\right| \le f` almost everywhere on
+$`V \cap B(x_0, 2 r)`. Then the precise representative {forward_lean}`ū` of $`u` satisfies, for all
+$`x, y \in B(x_0, r)`,
 
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`\bar{u}(x) \le C (\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_le_of_wkpLoc
@@ -1193,17 +1250,18 @@ theorem exists_preciseRepresentative_le_mul_add_of_abs_sum_mul_iteratedGradient_
   exact div_le_div_of_nonneg_right
     (mul_le_mul hsr.le hF ENNReal.toReal_nonneg (by linarith)) hlam.le
 
-/-- **The Harnack inequality of Krylov and Safonov for local strong solutions**
-(Gilbarg–Trudinger, Corollary 9.25). For every `κ` there is `C > 0`, depending only on the
-dimension `n ≥ 1` and on `κ`, with the following property. Let `a` be uniformly elliptic on
-`B(x₀, 2 r)` with constants `λ ≤ Λ ≤ κ λ`, and let `u ∈ W^{2,n}_loc(B(x₀, 2 r))` be a strong
-solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`, nonnegative almost everywhere there, where
-`f ∈ Lⁿ(B(x₀, 2 r))`: every compact `K ⊆ B(x₀, 2 r)` lies in an open set `V` carrying some
-`v ∈ W^{2,n}(V)` with value `u` almost everywhere on `V`, and `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼv = f` almost
-everywhere on `V ∩ B(x₀, 2 r)`. Then the precise representative `ū` of `u` satisfies, for all
-`x, y ∈ B(x₀, r)`,
+/-- *The Harnack inequality of Krylov and Safonov for local strong solutions* (Gilbarg–Trudinger,
+Corollary 9.25). For every {lean}`κ` there is $`C > 0`, depending only on the dimension $`n \ge 1`
+and on {lean}`κ`, with the following property. Let $`a` be uniformly elliptic on $`B(x_0, 2 r)` with
+constants $`\lambda \le \Lambda \le \kappa \lambda`, and let
+$`u \in W^{2,n}_{\mathrm{loc}}(B(x_0, 2 r))` be a strong solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, nonnegative almost everywhere
+there, where $`f \in L^n(B(x_0, 2 r))`: every compact $`K \subseteq B(x_0, 2 r)` lies in an open set
+$`V` carrying some $`v \in W^{2,n}(V)` with value $`u` almost everywhere on $`V`, and
+$`\sum_{i,j} a^{ij} \partial_i \partial_j v = f` almost everywhere on $`V \cap B(x_0, 2 r)`. Then
+the precise representative {forward_lean}`ū` of $`u` satisfies, for all $`x, y \in B(x_0, r)`,
 
-`ū(x) ≤ C (ū(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+$`\bar{u}(x) \le C (\bar{u}(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda)`.
 
 The coefficients need no regularity, not even measurability, and need not be symmetric. -/
 theorem exists_preciseRepresentative_le_mul_add_of_sum_mul_iteratedGradient_eq_of_wkpLoc

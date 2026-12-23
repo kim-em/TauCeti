@@ -8,46 +8,53 @@ module
 public import TauCeti.Analysis.PDE.Perron.Barrier
 public import TauCeti.Analysis.SpecialFunctions.Complex.Log.Reciprocal
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic barrier at the end of a slit in the plane
 
 In the plane a single boundary point is too small to be seen by harmonic functions: an isolated
-boundary point is irregular (`TauCeti.not_isBarrier_of_mem_nhdsNE`). A segment is not. This file
-gives an explicit barrier at a point `ξ` that is an endpoint of a slit outside a set in the plane
-(`TauCeti.isBarrier_neg_inv_log_re`). No exterior cone need touch `ξ`: on the disc slit along a
-radius, the slit has empty interior, and the exterior cone condition
-(`TauCeti.exists_isBarrier_of_exterior_cone`) fails at every point of the slit inside the disc.
-That every point of a nondegenerate continuum outside an open set, and in particular every point
-of a segment, admits a barrier is `TauCeti.exists_isBarrier_of_isPreconnected` in
-`TauCeti.Analysis.PDE.Perron.Continuum`.
+boundary point is irregular
+({name (scope := "TauCeti.Analysis.PDE.Perron.Regular")}`TauCeti.not_isBarrier_of_mem_nhdsNE`). A
+segment is not. This file gives an explicit barrier at a point $`\xi` that is an endpoint of a slit
+outside a set in the plane ({forward}`TauCeti.isBarrier_neg_inv_log_re`). No exterior cone need
+touch $`\xi`: on the disc slit along a radius, the slit has empty interior, and the exterior cone
+condition
+({name (scope := "TauCeti.Analysis.PDE.Perron.ExteriorCone")}`TauCeti.exists_isBarrier_of_exterior_cone`)
+fails at every point of the slit inside the disc. That every point of a nondegenerate continuum
+outside an open set, and in particular every point of a segment, admits a barrier is
+{name (scope := "TauCeti.Analysis.PDE.Perron.Continuum")}`TauCeti.exists_isBarrier_of_isPreconnected`
+in {module -checked}`TauCeti.Analysis.PDE.Perron.Continuum`.
 
 ## The barrier
 
-Let `L` be a linear isometry of a two-dimensional real inner product space `E` onto `ℂ`, and put
-`z = L (x - ξ)`. On a set whose image under `x ↦ L (x - ξ)` lies in the slit plane, where the
-principal logarithm is holomorphic, the barrier is
+Let $`L` be a linear isometry of a two-dimensional real inner product space $`E` onto $`\mathbb{C}`,
+and put $`z = L (x - \xi)`. On a set whose image under $`x \mapsto L (x - \xi)` lies in the slit
+plane, where the principal logarithm is holomorphic, the barrier is
 
-`w x = -Re (1 / log z) = -log ‖z‖ / ((log ‖z‖)² + (arg z)²)`.
+$`w x = -\operatorname{Re} (1 / \log z) = -\log \|z\| / ((\log \|z\|)^2 + (\arg z)^2)`.
 
-It is a barrier relative to any set inside a ball of radius less than `1` about `ξ` whose image
-under `x ↦ L (x - ξ)` lies in the slit plane (`TauCeti.isBarrier_neg_inv_log_re`). It is harmonic
-there, being the real part of the holomorphic function `-1 / log z`. It is positive on the
-punctured disc `0 < ‖z‖ < 1`, and it is continuous on the whole closure of the set, including the
-points of the slit, because it depends on the argument only through `(arg z)²`, which does not jump
-across the negative real axis, and it tends to `0` at `ξ`, where `log ‖z‖ → -∞`.
+It is a barrier relative to any set inside a ball of radius less than $`1` about $`\xi` whose image
+under $`x \mapsto L (x - \xi)` lies in the slit plane ({forward}`TauCeti.isBarrier_neg_inv_log_re`).
+It is harmonic there, being the real part of the holomorphic function $`-1 / \log z`. It is positive
+on the punctured disc $`0 < \|z\| < 1`, and it is continuous on the whole closure of the set,
+including the points of the slit, because it depends on the argument only through $`(\arg z)^2`,
+which does not jump across the negative real axis, and it tends to $`0` at $`\xi`, where
+$`\log \|z\| \to -\infty`.
 
 ## Main declarations
 
-* `TauCeti.isBarrier_neg_inv_log_re`: the logarithmic barrier relative to a set inside a ball of
-  radius less than `1` about `ξ` that misses the slit.
+* {forward}`TauCeti.isBarrier_neg_inv_log_re`: the logarithmic barrier relative to a set inside a
+  ball of radius less than $`1` about $`\xi` that misses the slit.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8 (barriers and regular boundary points).
-* T. Ransford, *Potential Theory in the Complex Plane*, London Mathematical Society Student
-  Texts 28, Cambridge University Press, 1995, Section 4.2 (barriers built from `1 / log`, and
+* T. Ransford, _Potential Theory in the Complex Plane_, London Mathematical Society Student
+  Texts 28, Cambridge University Press, 1995, Section 4.2 (barriers built from $`1 / \log`, and
   regularity at points of nondegenerate components of the complement).
 -/
 
@@ -60,10 +67,11 @@ open InnerProductSpace Metric Set
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Set E} {ξ : E}
 
-/-- **The logarithmic barrier at the end of a slit.** Let `L` be a linear isometry of `E` onto
-`ℂ`, and let `Ω` lie in a ball of radius `r < 1` about `ξ`, with `L (x - ξ)` in the slit plane for
-every `x ∈ Ω`. Then `x ↦ -Re (1 / log (L (x - ξ)))` is a barrier at `ξ` relative to `Ω`. Points of
-`closure Ω` on the slit are allowed. -/
+/-- *The logarithmic barrier at the end of a slit.* Let {lean}`L` be a linear isometry of {lean}`E`
+onto $`\mathbb{C}`, and let {lean}`Ω` lie in a ball of radius $`r < 1` about {lean}`ξ`, with
+$`L (x - \xi)` in the slit plane for every $`x \in \Omega`. Then
+$`x \mapsto -\operatorname{Re} (1 / \log (L (x - \xi)))` is a barrier at {lean}`ξ` relative to
+{lean}`Ω`. Points of {lean}`closure Ω` on the slit are allowed. -/
 theorem isBarrier_neg_inv_log_re (L : E ≃ₗᵢ[ℝ] ℂ) {r : ℝ} (hr : r < 1) (hΩ : Ω ⊆ ball ξ r)
     (hslit : ∀ x ∈ Ω, L (x - ξ) ∈ Complex.slitPlane) :
     IsBarrier Ω ξ fun x ↦ -(Complex.log (L (x - ξ)))⁻¹.re := by

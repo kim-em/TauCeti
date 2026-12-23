@@ -14,39 +14,44 @@ import TauCeti.Analysis.Holder.C2HolderBoundary.Flattening
 import TauCeti.Analysis.PDE.Regularity.Boundary.Curved.SecondDerivatives
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classical `C^{2,α}` regularity up to a `C^{2,α}` boundary
+# Classical $`C^{2,\alpha}` regularity up to a $`C^{2,\alpha}` boundary
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be an open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). Let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`
-vanishing on the boundary near a frontier point `z`, with `a` uniformly elliptic and of class
-`C^{1,α}` and `f` locally `α`-Hölder up to the boundary. If `g` is `C²` in `Ω` and represents `u`,
-then `Dg` and `D²g` are `α`-Hölder on `T ∩ Ω` for a neighbourhood `T` of `z`
-(in the `TauCeti.PDE` namespace,
-`exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary`).
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be an open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). Let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega` vanishing on the boundary near a
+frontier point $`z`, with $`a` uniformly elliptic and of class $`C^{1,\alpha}` and $`f` locally
+$`\alpha`-Hölder up to the boundary. If $`g` is $`C^2` in $`\Omega` and represents $`u`, then $`Dg`
+and $`D^2g` are $`\alpha`-Hölder on $`T \cap \Omega` for a neighbourhood $`T` of $`z` (in the
+TauCeti.PDE namespace,
+{forward (full := TauCeti.PDE.exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary)}`exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary`).
 
-This is the curved counterpart of `TauCeti.Analysis.PDE.Regularity.Boundary.Classical`, and the
-classical form of the Sobolev statement of
-`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.SecondDerivatives`.
+This is the curved counterpart of
+{module -checked}`TauCeti.Analysis.PDE.Regularity.Boundary.Classical`, and the classical form of the
+Sobolev statement of {module}`TauCeti.Analysis.PDE.Regularity.Boundary.Curved.SecondDerivatives`.
 
 ## The argument
 
-The boundary is straightened near `z` by a shear of Jacobian determinant one
-(`Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`), and the Sobolev form of
-`C^{2,α}` regularity up to a curved boundary (in the `TauCeti.PDE` namespace,
-`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`) makes
-the weak gradient and the weak Hessian of `u` agree almost everywhere near `z` with fields that are
-`α`-Hölder up to the boundary. Since `g` is `C²` and represents `u`, its classical gradient and
-Hessian agree with these fields almost everywhere (`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`,
-`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`), hence everywhere by continuity. The isometry
-`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ` turns the Hessian field into
-`iteratedFDeriv ℝ 2 g`.
+The boundary is straightened near $`z` by a shear of Jacobian determinant one
+({name}`Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`), and the Sobolev form of
+$`C^{2,\alpha}` regularity up to a curved boundary (in the TauCeti.PDE namespace,
+{name (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`)
+makes the weak gradient and the weak Hessian of $`u` agree almost everywhere near $`z` with fields
+that are $`\alpha`-Hölder up to the boundary. Since $`g` is $`C^2` and represents $`u`, its
+classical gradient and Hessian agree with these fields almost everywhere
+({name}`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`,
+{name}`TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn`), hence everywhere by continuity. The
+isometry {name}`TauCeti.IteratedGradient.toContinuousMultilinearMapₗᵢ` turns the Hessian field into
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, 2, g)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Lemma 6.18 (regularity up to a `C^{2,α}` boundary portion).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Lemma 6.18 (regularity up to a $`C^{2,\alpha}` boundary portion).
 -/
 
 public section
@@ -64,14 +69,16 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **Classical `C^{2,α}` regularity up to a `C^{2,α}` boundary.** Let `0 < α < 1` and let `Ω` be an
-open set with `C^{2,α}` boundary. Suppose that, on an open set `W`, `a` is uniformly elliptic with
-entries of class `C¹` whose first derivatives are `α`-Hölder near each point, and that
-`f ∈ L²(Ω)` is `α`-Hölder up to the boundary near each point of `W ∩ closure Ω`. Let `u ∈ H¹(Ω)`
-be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω` that vanishes on `∂Ω ∩ W`, in the sense that
-`ψ u ∈ H¹₀(Ω)` for every smooth `ψ` compactly supported in `W`, and let `g` be `C²` in `Ω` with
-`u = g` almost everywhere. Then every frontier point `z ∈ W` has a neighbourhood `T` such that `Dg`
-and `D²g` are `α`-Hölder on `T ∩ Ω`. -/
+/-- *Classical $`C^{2,\alpha}` regularity up to a $`C^{2,\alpha}` boundary.* Let $`0 < \alpha < 1`
+and let {lean}`Ω` be an open set with $`C^{2,\alpha}` boundary. Suppose that, on an open set
+{lean}`W`, {lean}`a` is uniformly elliptic with entries of class $`C^1` whose first derivatives are
+{lean}`α`-Hölder near each point, and that $`f \in L^2(\Omega)` is {lean}`α`-Hölder up to the
+boundary near each point of $`W \cap \operatorname{closure}(\Omega)`. Let $`u \in H^1(\Omega)` be a
+weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`Ω` that vanishes on
+$`\partial\Omega \cap W`, in the sense that $`\psi u \in H^1_0(\Omega)` for every smooth $`\psi`
+compactly supported in {lean}`W`, and let {lean}`g` be $`C^2` in {lean}`Ω` with $`u = g` almost
+everywhere. Then every frontier point $`z \in W` has a neighbourhood $`T` such that $`Dg` and
+$`D^2g` are {lean}`α`-Hölder on $`T \cap \Omega`. -/
 theorem exists_mem_nhds_holderOnWith_fderiv_and_iteratedFDeriv_two_inter_of_hasC2HolderBoundary
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {Ω W : Opens E}
     (hbdry : (Ω : Set E).HasC2HolderBoundary α)

@@ -8,97 +8,107 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Duhamel
 public import TauCeti.Analysis.PDE.Spectrum.Operator.Basic
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet semigroup of a divergence-form operator
 
-For a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on an open set `Ω ⊆ ℝⁿ` whose
-energy form is bounded and coercive on `H¹₀(Ω)`, this file constructs the **Dirichlet semigroup**
-`e^{-tL}` on `L²(Ω)` (`TauCeti.PDE.dirichletSemigroup`): the strongly continuous contraction
-semigroup whose generator is `-L` with the Dirichlet boundary condition, that is, minus the
-Dirichlet realization `TauCeti.PDE.dirichletOperator` of `L`. The motivating example is
-`L = -Δ` on a domain where the Dirichlet energy form is coercive on `H¹₀(Ω)` (for instance a bounded
-`Ω`): there `e^{-tL}` is meant to be the heat semigroup of `Ω` with zero boundary values, with
-`t ↦ e^{-tL} u₀` the solution of
+For a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on
+an open set $`\Omega \subseteq \mathbb{R}^n` whose energy form is bounded and coercive on
+$`H^1_0(\Omega)`, this file constructs the *Dirichlet semigroup* $`e^{-tL}` on $`L^2(\Omega)`
+({forward}`TauCeti.PDE.dirichletSemigroup`): the strongly continuous contraction semigroup whose
+generator is $`-L` with the Dirichlet boundary condition, that is, minus the Dirichlet realization
+{name}`TauCeti.PDE.dirichletOperator` of $`L`. The motivating example is $`L = -\Delta` on a domain
+where the Dirichlet energy form is coercive on $`H^1_0(\Omega)` (for instance a bounded $`\Omega`):
+there $`e^{-tL}` is meant to be the heat semigroup of $`\Omega` with zero boundary values, with
+$`t \mapsto e^{-tL} u_0` the solution of
 
-`∂ₜu + L u = 0` in `Ω`, `u = 0` on `∂Ω`, `u(0) = u₀`.
+$`\partial_t u + L u = 0` in $`\Omega`, $`u = 0` on $`\partial\Omega`, $`u(0) = u_0`.
 
 Weak solutions of this problem, in the sense of
-`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`, are given by the semigroup, and
-with a forcing term `g` by Duhamel's formula: if `u`, with values in `H¹₀(Ω)`, is a weak solution
-of `∂ₜu + L u = g` on `(t₀, t₁)` with `g` integrable with values in `L²(Ω)`, then its continuous
-`L²(Ω)`-valued representative `w` satisfies
+{name (scope := "TauCeti.Analysis.PDE.Parabolic.DirichletProblem")}`TauCeti.PDE.exists_hasWeakLineDerivOn_gelfandDual_energyFormH1`,
+are given by the semigroup, and with a forcing term $`g` by Duhamel's formula: if $`u`, with values
+in $`H^1_0(\Omega)`, is a weak solution of $`\partial_t u + L u = g` on $`(t_0, t_1)` with $`g`
+integrable with values in $`L^2(\Omega)`, then its continuous $`L^2(\Omega)`-valued representative
+$`w` satisfies
 
-`w t = e^{-(t - t₀)L} (w t₀) + ∫_{(t₀,t]} e^{-(t - s)L} g(s) ds` for `t ∈ [t₀, t₁]`
+$`w t = e^{-(t - t_0)L} (w t_0) + \int_{(t_0,t]} e^{-(t - s)L} g(s) ds` for $`t \in [t_0, t_1]`
 
-(`TauCeti.PDE.eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`). For
-`g = 0` it says that every weak solution with initial value `u₀` is the orbit
-`t ↦ e^{-(t - t₀)L} u₀`. Conversely, every orbit of the semigroup of a bounded coercive form on a
-Gelfand triple with separable `V` is the continuous representative of a weak solution
-(`IsCoercive.exists_hasWeakLineDerivOn_gelfandDual_ae_eq_realOperator_formSemigroup` in
-`TauCeti.Analysis.PDE.Parabolic.Autonomous`).
+({forward}`TauCeti.PDE.eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`).
+For $`g = 0` it says that every weak solution with initial value $`u_0` is the orbit
+$`t \mapsto e^{-(t - t_0)L} u_0`. Conversely, every orbit of the semigroup of a bounded coercive
+form on a Gelfand triple with separable $`V` is the continuous representative of a weak solution
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Autonomous")}`IsCoercive.exists_hasWeakLineDerivOn_gelfandDual_ae_eq_realOperator_formSemigroup`
+in {module -checked}`TauCeti.Analysis.PDE.Parabolic.Autonomous`).
 
-Coercivity of the energy form of `L` itself is not needed for Duhamel's formula: Gårding's
-inequality suffices. If the energy form of `L - κ`, the operator with mass coefficient `c - κ`, is
-coercive on `H¹₀(Ω)` for some `κ ∈ ℝ` (for `κ = -β` this is Gårding's inequality with constant
-`β`), then weak solutions of `∂ₜu + L u = g` satisfy
+Coercivity of the energy form of $`L` itself is not needed for Duhamel's formula: Gårding's
+inequality suffices. If the energy form of $`L - \kappa`, the operator with mass coefficient
+$`c - \kappa`, is coercive on $`H^1_0(\Omega)` for some $`\kappa \in \mathbb{R}` (for
+$`\kappa = -\beta` this is Gårding's inequality with constant $`\beta`), then weak solutions of
+$`\partial_t u + L u = g` satisfy
 
-`w t = S(t - t₀) (w t₀) + ∫_{(t₀,t]} S(t - s) g(s) ds`, `S(τ) = e^{-κτ} e^{-τ(L - κ)}`,
+$`w t = S(t - t_0) (w t_0) + \int_{(t_0,t]} S(t - s) g(s) ds`,
+$`S(\tau) = e^{-\kappa\tau} e^{-\tau(L - \kappa)}`,
 
-with `e^{-τ(L - κ)}` the Dirichlet semigroup of `L - κ`
-(`TauCeti.PDE.eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`).
-For instance `L u = -u'' - 2u` on `(0, π)` is not coercive on `H¹₀`, since its energy form is
-negative at `sin`, but its shift `L + 2 = -d²/dx²` is.
+with $`e^{-\tau(L - \kappa)}` the Dirichlet semigroup of $`L - \kappa`
+({forward}`TauCeti.PDE.eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`).
+For instance $`L u = -u'' - 2u` on $`(0, \pi)` is not coercive on $`H^1_0`, since its energy form is
+negative at $`\sin`, but its shift $`L + 2 = -d^2/dx^2` is.
 
-The generator is `-TauCeti.PDE.dirichletOperator` (`TauCeti.PDE.dirichletSemigroup_generator`),
-so the description of the Dirichlet realization in `TauCeti.Analysis.PDE.Spectrum.Operator.Basic`
-applies to it: an element `x ∈ L²(Ω)` lies in the domain exactly when it is the value of a weak
-solution `u ∈ H¹₀(Ω)` of a Dirichlet problem `L u = f` with `f ∈ L²(Ω)`
-(`TauCeti.PDE.mem_domain_dirichletOperator_iff`), and the generator sends such an `x` to `-f`
-(`TauCeti.PDE.mem_graph_dirichletOperator_iff`). As everywhere in the weak theory, the boundary
-condition is membership in `H¹₀(Ω)`, so no regularity of `∂Ω` enters, and the domain `Ω` need not
-be bounded as long as the energy form is coercive. Neither symmetry of `L` nor any sign condition
-beyond coercivity is needed: the semigroup is the one generated by minus the operator associated
-with the coercive energy form (`IsCoercive.formSemigroup`).
+The generator is minus {name}`TauCeti.PDE.dirichletOperator`
+({forward}`TauCeti.PDE.dirichletSemigroup_generator`), so the description of the Dirichlet
+realization in {module}`TauCeti.Analysis.PDE.Spectrum.Operator.Basic` applies to it: an element
+$`x \in L^2(\Omega)` lies in the domain exactly when it is the value of a weak solution
+$`u \in H^1_0(\Omega)` of a Dirichlet problem $`L u = f` with $`f \in L^2(\Omega)`
+({name}`TauCeti.PDE.mem_domain_dirichletOperator_iff`), and the generator sends such an $`x` to
+$`-f` ({name}`TauCeti.PDE.mem_graph_dirichletOperator_iff`). As everywhere in the weak theory, the
+boundary condition is membership in $`H^1_0(\Omega)`, so no regularity of $`\partial\Omega` enters,
+and the domain $`\Omega` need not be bounded as long as the energy form is coercive. Neither
+symmetry of $`L` nor any sign condition beyond coercivity is needed: the semigroup is the one
+generated by minus the operator associated with the coercive energy form
+({name}`IsCoercive.formSemigroup`).
 
-On a Dirichlet eigenfunction `u` with eigenvalue `κ`, the semigroup acts by multiplication by
-`exp (-κ t)` (`TauCeti.PDE.dirichletSemigroup_apply_value_of_forall_eq_mul_inner`). Along any
-orthonormal basis `(eₖ)` of `L²(Ω)` made of the values of Dirichlet eigenfunctions, the semigroup is
-the eigenfunction expansion
+On a Dirichlet eigenfunction $`u` with eigenvalue $`\kappa`, the semigroup acts by multiplication by
+$`\exp(-\kappa(t))` ({forward}`TauCeti.PDE.dirichletSemigroup_apply_value_of_forall_eq_mul_inner`).
+Along any orthonormal basis $`(e_k)` of $`L^2(\Omega)` made of the values of Dirichlet
+eigenfunctions, the semigroup is the eigenfunction expansion
 
-`e^{-tL} f = ∑ₖ exp (-κₖ t) ⟪eₖ, f⟫ eₖ`
+$`e^{-tL} f = \sum_k \exp(-\kappa_k t) \langle e_k, f \rangle e_k`
 
-(`TauCeti.PDE.hasSum_dirichletSemigroup_apply`), the semigroup form of Fourier's
+({forward}`TauCeti.PDE.hasSum_dirichletSemigroup_apply`), the semigroup form of Fourier's
 separation-of-variables expansion. For a bounded domain and a symmetric energy form such a basis
-exists (`TauCeti.PDE.exists_hilbertBasis_hasSum_dirichletSemigroup_apply`).
+exists ({forward}`TauCeti.PDE.exists_hilbertBasis_hasSum_dirichletSemigroup_apply`).
 
 ## Main declarations
 
-* `TauCeti.PDE.dirichletSemigroup`: the Dirichlet semigroup `e^{-tL}` on `L²(Ω)`.
-* `TauCeti.PDE.dirichletSemigroup_generator`, `TauCeti.PDE.dirichletSemigroup_domain`: its
-  generator is `-TauCeti.PDE.dirichletOperator`, with the same domain.
-* `TauCeti.PDE.dirichletSemigroup_apply_value_of_forall_eq_mul_inner`: the action on an
+* {forward}`TauCeti.PDE.dirichletSemigroup`: the Dirichlet semigroup $`e^{-tL}` on $`L^2(\Omega)`.
+* {forward}`TauCeti.PDE.dirichletSemigroup_generator`,
+  {forward}`TauCeti.PDE.dirichletSemigroup_domain`: its generator is
+  minus {name}`TauCeti.PDE.dirichletOperator`, with the same domain.
+* {forward}`TauCeti.PDE.dirichletSemigroup_apply_value_of_forall_eq_mul_inner`: the action on an
   eigenfunction.
-* `TauCeti.PDE.hasSum_dirichletSemigroup_apply`: the eigenfunction expansion along an orthonormal
-  basis of eigenfunctions, which exists on a bounded domain for a symmetric energy form
-  (`TauCeti.PDE.exists_hilbertBasis_hasSum_dirichletSemigroup_apply`).
-* `TauCeti.PDE.eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`:
+* {forward}`TauCeti.PDE.hasSum_dirichletSemigroup_apply`: the eigenfunction expansion along an
+  orthonormal basis of eigenfunctions, which exists on a bounded domain for a symmetric energy form
+  ({forward}`TauCeti.PDE.exists_hilbertBasis_hasSum_dirichletSemigroup_apply`).
+* {forward}`TauCeti.PDE.eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`:
   weak solutions of the parabolic Dirichlet problem with time-independent coefficients are given
   by Duhamel's formula with the Dirichlet semigroup.
-* `TauCeti.PDE.eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`:
-  the same under Gårding's inequality, with the rescaled Dirichlet semigroup `e^{-κt} e^{-t(L - κ)}`
-  of a coercive shift `L - κ`.
-* `TauCeti.PDE.inner_eq_exp_mul_of_hasWeakLineDerivOn_gelfandDual`: in an orthonormal basis of
-  eigenfunctions, each coefficient of a weak solution of `∂ₜu + L u = 0` decays like
-  `exp (-κ t)`.
+* {forward}`TauCeti.PDE.eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual`:
+  the same under Gårding's inequality, with the rescaled Dirichlet semigroup
+  $`e^{-\kappa t} e^{-t(L - \kappa)}` of a coercive shift $`L - \kappa`.
+* {forward}`TauCeti.PDE.inner_eq_exp_mul_of_hasWeakLineDerivOn_gelfandDual`: in an orthonormal basis
+  of eigenfunctions, each coefficient of a weak solution of $`\partial_t u + L u = 0` decays like
+  $`\exp(-\kappa(t))`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 7.4.3 (semigroup theory for second-order
+* L. C. Evans, _Partial Differential Equations_, Section 7.4.3 (semigroup theory for second-order
   parabolic equations).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 10.1 (the heat equation by the Hille–Yosida theorem).
-* W. Arendt, *Heat kernels*, ISEM lecture notes 2005/06, Chapter 1 (the Dirichlet Laplacian as
+* W. Arendt, _Heat kernels_, ISEM lecture notes 2005/06, Chapter 1 (the Dirichlet Laplacian as
   the operator associated with a coercive form).
 -/
 
@@ -119,10 +129,10 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- **The Dirichlet semigroup** `e^{-tL}` on `L²(Ω)` of a divergence-form operator `L` whose
-energy form is bounded and coercive on `H¹₀(Ω)`: the contraction semigroup generated by `-L` with
-the Dirichlet boundary condition. Its generator is `-TauCeti.PDE.dirichletOperator`
-(`TauCeti.PDE.dirichletSemigroup_generator`). -/
+/-- *The Dirichlet semigroup* $`e^{-tL}` on $`L^2(\Omega)` of a divergence-form operator $`L` whose
+energy form is bounded and coercive on $`H^1_0(\Omega)`: the contraction semigroup generated by
+$`-L` with the Dirichlet boundary condition. Its generator is minus
+{name}`TauCeti.PDE.dirichletOperator` ({forward}`TauCeti.PDE.dirichletSemigroup_generator`). -/
 def dirichletSemigroup
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -133,13 +143,13 @@ variable (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.r
   (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
 
 /-- The Dirichlet semigroup is the semigroup of the energy form along the inclusion
-`H¹₀(Ω) → L²(Ω)`. -/
+$`H^1_0(\Omega) \to L^2(\Omega)`. -/
 theorem dirichletSemigroup_def :
     dirichletSemigroup hcoeff hcoercive = hcoercive.formSemigroup W1p0.denseRange_valueL_two :=
   (rfl)
 
-/-- **The generator of the Dirichlet semigroup** is minus the Dirichlet realization
-`TauCeti.PDE.dirichletOperator` of `L`. -/
+/-- *The generator of the Dirichlet semigroup* is minus the Dirichlet realization
+{name}`TauCeti.PDE.dirichletOperator` of $`L`. -/
 @[simp]
 theorem dirichletSemigroup_generator :
     (dirichletSemigroup hcoeff hcoercive).toStronglyContinuousSemigroup.generator =
@@ -148,7 +158,7 @@ theorem dirichletSemigroup_generator :
     dirichletOperator_def, dirichletSolutionOperator_def]
 
 /-- The domain of the Dirichlet semigroup is the domain of the Dirichlet realization
-`TauCeti.PDE.dirichletOperator`. -/
+{name}`TauCeti.PDE.dirichletOperator`. -/
 @[simp]
 theorem dirichletSemigroup_domain :
     (dirichletSemigroup hcoeff hcoercive).toStronglyContinuousSemigroup.domain =
@@ -156,8 +166,9 @@ theorem dirichletSemigroup_domain :
   rw [← StronglyContinuousSemigroup.generator_domain, dirichletSemigroup_generator,
     LinearPMap.neg_domain]
 
-/-- **The Dirichlet semigroup on an eigenfunction.** If `u ∈ H¹₀(Ω)` solves the Dirichlet
-eigenvalue problem `L u = κ u` weakly, then `e^{-tL}` multiplies its value by `exp (-κ t)`. -/
+/-- *The Dirichlet semigroup on an eigenfunction.* If $`u \in H^1_0(\Omega)` solves the Dirichlet
+eigenvalue problem $`L u = \kappa u` weakly, then $`e^{-tL}` multiplies its value by
+$`\exp(-\kappa(t))`. -/
 theorem dirichletSemigroup_apply_value_of_forall_eq_mul_inner {u : W1p0 mu Omega 2} {κ : ℝ}
     (hu : ∀ v : W1p0 mu Omega 2,
       energyFormH1 a b c (u : W1p mu Omega 2) (v : W1p mu Omega 2) =
@@ -170,13 +181,13 @@ theorem dirichletSemigroup_apply_value_of_forall_eq_mul_inner {u : W1p0 mu Omega
     hcoercive.formSemigroup_apply_of_forall_apply_eq_smul_inner W1p0.denseRange_valueL_two
       (u := u) (fun v => by simpa only [energyFormH1L0_apply, W1p0.valueL_apply] using hu v) t
 
-/-- **The eigenfunction expansion of the Dirichlet semigroup.** Let `(eᵢ)` be an orthonormal basis
-of `L²(Ω)` with `eᵢ` the value of a weak Dirichlet eigenfunction `uᵢ ∈ H¹₀(Ω)` of eigenvalue `κᵢ`.
-Then
+/-- *The eigenfunction expansion of the Dirichlet semigroup.* Let $`(e_i)` be an orthonormal basis
+of $`L^2(\Omega)` with $`e_i` the value of a weak Dirichlet eigenfunction $`u_i \in H^1_0(\Omega)`
+of eigenvalue $`\kappa_i`. Then
 
-`e^{-tL} f = ∑ᵢ exp (-κᵢ t) ⟪eᵢ, f⟫ eᵢ`
+$`e^{-tL} f = \sum_i \exp(-\kappa_i t) \langle e_i, f \rangle e_i`
 
-for every `f ∈ L²(Ω)` and every `t ≥ 0`. -/
+for every $`f \in L^2(\Omega)` and every $`t \ge 0`. -/
 theorem hasSum_dirichletSemigroup_apply {α : Type*}
     (basis : HilbertBasis α ℝ (Lp ℝ 2 (mu.restrict Omega))) {kappa : α → ℝ}
     {u : α → W1p0 mu Omega 2} (hvalue : ∀ i, W1p.value (u i : W1p mu Omega 2) = basis i)
@@ -191,14 +202,14 @@ theorem hasSum_dirichletSemigroup_apply {α : Type*}
     (fun i => by rw [W1p0.valueL_apply, hvalue]) (fun i v => ?_) t f
   simpa only [energyFormH1L0_apply, W1p0.valueL_apply] using hu i v
 
-/-- **The eigenfunction expansion of the Dirichlet semigroup on a bounded domain.** On a bounded
-domain with a symmetric energy form there is an orthonormal basis `(eₖ)` of `L²(Ω)` whose members
-are the values of weak Dirichlet eigenfunctions `uₖ ∈ H¹₀(Ω)` with positive eigenvalues `κₖ`, in
-which
+/-- *The eigenfunction expansion of the Dirichlet semigroup on a bounded domain.* On a bounded
+domain with a symmetric energy form there is an orthonormal basis $`(e_k)` of $`L^2(\Omega)` whose
+members are the values of weak Dirichlet eigenfunctions $`u_k \in H^1_0(\Omega)` with positive
+eigenvalues $`\kappa_k`, in which
 
-`e^{-tL} f = ∑ₖ exp (-κₖ t) ⟪eₖ, f⟫ eₖ`
+$`e^{-tL} f = \sum_k \exp(-\kappa_k t) \langle e_k, f \rangle e_k`
 
-for every `f ∈ L²(Ω)` and every `t ≥ 0`. -/
+for every $`f \in L^2(\Omega)` and every $`t \ge 0`. -/
 theorem exists_hilbertBasis_hasSum_dirichletSemigroup_apply
     (hOmega : IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (hsymm : ∀ u v : W1p0 mu Omega 2,
@@ -222,18 +233,21 @@ theorem exists_hilbertBasis_hasSum_dirichletSemigroup_apply
   exact hasSum_dirichletSemigroup_apply hcoeff hcoercive basis
     (fun e => by rw [hvalue, hbasis]) heq t f
 
-/-- **Duhamel's formula for the parabolic Dirichlet problem.** Let `L` have time-independent
-coefficients whose energy form is bounded and coercive on `H¹₀(Ω)`, and let `g` be integrable on
-`(t₀, t₁)` with values in `L²(Ω)`. Let `u` be a weak solution of `∂ₜu + L u = g` in
-`(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`: `u` is integrable on `(t₀, t₁)`, the image of `u`
-in `H⁻¹(Ω)` has weak time derivative `u'`, and
+/-- *Duhamel's formula for the parabolic Dirichlet problem.* Let $`L` have time-independent
+coefficients whose energy form is bounded and coercive on $`H^1_0(\Omega)`, and let {lean}`g` be
+integrable on $`(t_0, t_1)` with values in $`L^2(\Omega)`. Let {lean}`u` be a weak solution of
+$`\partial_t u + L u = g` in $`(t_0, t_1) \times \Omega`, $`u = 0` on
+$`(t_0, t_1) \times \partial\Omega`: {lean}`u` is integrable on $`(t_0, t_1)`, the image of
+{lean}`u` in $`H^{-1}(\Omega)` has weak time derivative {lean}`u'`, and
 
-`u'(t)(v) + a(u(t), v) = ⟪g(t), v⟫_{L²(Ω)}` for all `v ∈ H¹₀(Ω)` and almost every `t`,
+$`u'(t)(v) + a(u(t), v) = \langle g(t), v \rangle_{L^2(\Omega)}` for all $`v \in H^1_0(\Omega)` and
+almost every $`t`,
 
-where `a` is the energy form of `L`. If `w` is continuous on `[t₀, t₁]` and agrees with
-`t ↦ u(t) ∈ L²(Ω)` almost everywhere on `(t₀, t₁)`, then for every `t ∈ [t₀, t₁]`
+where {lean}`a` is the energy form of $`L`. If {lean}`w` is continuous on $`[t_0, t_1]` and agrees
+with $`t \mapsto u(t) \in L^2(\Omega)` almost everywhere on $`(t_0, t_1)`, then for every
+$`t \in [t_0, t_1]`
 
-`w t = e^{-(t - t₀)L} (w t₀) + ∫_{(t₀,t]} e^{-(t - s)L} g(s) ds`. -/
+$`w t = e^{-(t - t_0)L} (w t_0) + \int_{(t_0,t]} e^{-(t - s)L} g(s) ds`. -/
 theorem eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual {t₀ t₁ : ℝ}
     {u : ℝ → W1p0 mu Omega 2} {u' : ℝ → StrongDual ℝ (W1p0 mu Omega 2)}
     {g w : ℝ → Lp ℝ 2 (mu.restrict Omega)}
@@ -255,23 +269,28 @@ theorem eqOn_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDua
   ext v
   simpa only [add_apply, energyFormH1L0_apply, ContinuousLinearMap.gelfandDual_apply] using ht v
 
-/-- **Duhamel's formula for the parabolic Dirichlet problem under Gårding's inequality.** Let `L`
-have time-independent coefficients, and let `κ ∈ ℝ` be such that the energy form of `L - κ`, the
-operator with mass coefficient `c - κ`, is coercive on `H¹₀(Ω)`; for `κ = -β` this is Gårding's
-inequality `α ‖v‖²_{H¹} - β ‖v‖²_{L²} ≤ a(v, v)` for the energy form `a` of `L`, and `L` itself
-need not be coercive. Let `g` be integrable on `(t₀, t₁)` with values in `L²(Ω)`, and let `u` be a
-weak solution of `∂ₜu + L u = g` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`: `u` is integrable
-on `(t₀, t₁)`, the image of `u` in `H⁻¹(Ω)` has weak time derivative `u'`, and
+/-- *Duhamel's formula for the parabolic Dirichlet problem under Gårding's inequality.* Let $`L`
+have time-independent coefficients, and let $`\kappa \in \mathbb{R}` be such that the energy form of
+$`L - \kappa`, the operator with mass coefficient $`c - \kappa`, is coercive on $`H^1_0(\Omega)`;
+for $`\kappa = -\beta` this is Gårding's inequality
+$`\alpha \|v\|^2_{H^1} - \beta \|v\|^2_{L^2} \le a(v, v)` for the energy form {lean}`a` of $`L`, and
+$`L` itself need not be coercive. Let {lean}`g` be integrable on $`(t_0, t_1)` with values in
+$`L^2(\Omega)`, and let {lean}`u` be a weak solution of $`\partial_t u + L u = g` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`: {lean}`u` is
+integrable on $`(t_0, t_1)`, the image of {lean}`u` in $`H^{-1}(\Omega)` has weak time derivative
+{lean}`u'`, and
 
-`u'(t)(v) + a(u(t), v) = ⟪g(t), v⟫_{L²(Ω)}` for all `v ∈ H¹₀(Ω)` and almost every `t`.
+$`u'(t)(v) + a(u(t), v) = \langle g(t), v \rangle_{L^2(\Omega)}` for all $`v \in H^1_0(\Omega)` and
+almost every $`t`.
 
-If `w` is continuous on `[t₀, t₁]` and agrees with `t ↦ u(t) ∈ L²(Ω)` almost everywhere on
-`(t₀, t₁)`, then for every `t ∈ [t₀, t₁]`
+If {lean}`w` is continuous on $`[t_0, t_1]` and agrees with $`t \mapsto u(t) \in L^2(\Omega)` almost
+everywhere on $`(t_0, t_1)`, then for every $`t \in [t_0, t_1]`
 
-`w t = S(t - t₀) (w t₀) + ∫_{(t₀,t]} S(t - s) g(s) ds`, `S(τ) = e^{-κτ} e^{-τ(L - κ)}`,
+$`w t = S(t - t_0) (w t_0) + \int_{(t_0,t]} S(t - s) g(s) ds`,
+$`S(\tau) = e^{-\kappa\tau} e^{-\tau(L - \kappa)}`,
 
-where `e^{-τ(L - κ)}` is the Dirichlet semigroup of `L - κ`. So the solution is given by Duhamel's
-formula with the semigroup `S(τ) = e^{-τL}`. -/
+where $`e^{-\tau(L - \kappa)}` is the Dirichlet semigroup of $`L - \kappa`. So the solution is given
+by Duhamel's formula with the semigroup $`S(\tau) = e^{-\tau L}`. -/
 theorem eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_gelfandDual
     {kappa : ℝ}
     (hshift : IsCoercive (energyFormH1L0 (memLp_energyIntegrand_mass_sub_const hcoeff kappa)))
@@ -309,12 +328,15 @@ theorem eqOn_exp_smul_dirichletSemigroup_add_setIntegral_of_hasWeakLineDerivOn_g
   simpa only [add_apply, energyFormH1L0_apply, ContinuousLinearMap.gelfandDual_apply] using ht v
 
 include hcoeff hcoercive in
-/-- **Weak solutions in an eigenbasis.** Let `L` have time-independent coefficients whose energy
-form is bounded and coercive on `H¹₀(Ω)`, and let `(eᵢ)` be an orthonormal basis of `L²(Ω)` with
-`eᵢ` the value of a weak Dirichlet eigenfunction of `L` of eigenvalue `κᵢ`. Let `u` be a weak
-solution of `∂ₜu + L u = 0` in `(t₀, t₁) × Ω`, `u = 0` on `(t₀, t₁) × ∂Ω`, and `w` a continuous
-`L²(Ω)`-valued representative of `u` on `[t₀, t₁]`. Then each coefficient of `w` decays at the
-rate of its eigenvalue: `⟪eᵢ, w t⟫ = exp (-κᵢ (t - t₀)) ⟪eᵢ, w t₀⟫` for `t ∈ [t₀, t₁]`. -/
+/-- *Weak solutions in an eigenbasis.* Let $`L` have time-independent coefficients whose energy form
+is bounded and coercive on $`H^1_0(\Omega)`, and let $`(e_i)` be an orthonormal basis of
+$`L^2(\Omega)` with $`e_i` the value of a weak Dirichlet eigenfunction of $`L` of eigenvalue
+$`\kappa_i`. Let {lean}`u` be a weak solution of $`\partial_t u + L u = 0` in
+$`(t_0, t_1) \times \Omega`, $`u = 0` on $`(t_0, t_1) \times \partial\Omega`, and {lean}`w` a
+continuous $`L^2(\Omega)`-valued representative of {lean}`u` on $`[t_0, t_1]`. Then each coefficient
+of {lean}`w` decays at the rate of its eigenvalue:
+$`\langle e_i, w(t) \rangle = \exp(-\kappa_i (t - t_0)) \langle e_i, w(t_0) \rangle` for
+$`t \in [t_0, t_1]`. -/
 theorem inner_eq_exp_mul_of_hasWeakLineDerivOn_gelfandDual {α : Type*}
     (basis : HilbertBasis α ℝ (Lp ℝ 2 (mu.restrict Omega))) {kappa : α → ℝ}
     {v : α → W1p0 mu Omega 2} (hvalue : ∀ i, W1p.value (v i : W1p mu Omega 2) = basis i)

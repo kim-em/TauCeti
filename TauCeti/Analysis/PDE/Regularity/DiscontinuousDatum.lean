@@ -13,46 +13,50 @@ import TauCeti.Analysis.PDE.DirichletProblem.Interval
 import TauCeti.Analysis.PDE.Regularity.Hessian.Interval
 import TauCeti.Analysis.PDE.Regularity.Interval
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A jump in the datum stops elliptic regularity
 
-Interior elliptic regularity gains two derivatives over the datum: for `-Δu = f` with
-`f ∈ H^{k-1}` the solution lies in `H^{k+1}`, while a datum `div F` with `F ∈ L²` only lies in
-`H⁻¹` and gives no second derivatives. This file shows, on an interval, that neither gain can be
-improved when the datum has a jump. Let `x₀ < c < x₁`, and let a function on `(x₀, x₁)` be almost
-everywhere equal to a constant `y₀` on `(x₀, c)` and to a different constant `y₁` on `(c, x₁)`.
+Interior elliptic regularity gains two derivatives over the datum: for $`-\Delta u = f` with
+$`f \in H^{k-1}` the solution lies in $`H^{k+1}`, while a datum $`\operatorname{div}(F)` with
+$`F \in L^2` only lies in $`H^{-1}` and gives no second derivatives. This file shows, on an
+interval, that neither gain can be improved when the datum has a jump. Let $`x_0 < c < x_1`, and let
+a function on $`(x_0, x_1)` be almost everywhere equal to a constant $`y_0` on $`(x_0, c)` and to a
+different constant $`y_1` on $`(c, x_1)`.
 
-* If `f` is such a function and `u ∈ W^{2,p}(x₀, x₁)` solves `-u'' = f`, then `u` is not in
-  `W^{3,p}(x₀, x₁)`
-  (`TauCeti.PDE.not_exists_wkp_three_lowerOrder_eq_of_neg_iteratedGradient_eq`).
-* If `F` is such a function and `u ∈ W^{1,p}(x₀, x₁)` solves `-u'' = F'` in the sense of
-  distributions, then `u` is not in `W^{2,p}(x₀, x₁)`
-  (`TauCeti.PDE.not_exists_wkp_two_firstOrder_eq_of_forall_integral_gradient_mul_deriv_eq`).
+* If $`f` is such a function and $`u \in W^{2,p}(x_0, x_1)` solves $`-u'' = f`, then $`u` is not in
+  $`W^{3,p}(x_0, x_1)`
+  ({forward}`TauCeti.PDE.not_exists_wkp_three_lowerOrder_eq_of_neg_iteratedGradient_eq`).
+* If $`F` is such a function and $`u \in W^{1,p}(x_0, x_1)` solves $`-u'' = F'` in the sense of
+  distributions, then $`u` is not in $`W^{2,p}(x_0, x_1)`
+  ({forward}`TauCeti.PDE.not_exists_wkp_two_firstOrder_eq_of_forall_integral_gradient_mul_deriv_eq`).
 
-Both hold for every `1 ≤ p ≤ ∞` and need no boundary condition. In the first case `u''` is `-f`,
-and in the second the first integral of the equation makes `u'` equal to a constant minus `F`. In
-both cases a derivative of `u` would inherit the jump, and a weakly differentiable function has
-no jump (`TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo`).
+Both hold for every $`1 \le p \le \infty` and need no boundary condition. In the first case $`u''`
+is $`-f`, and in the second the first integral of the equation makes $`u'` equal to a constant minus
+$`F`. In both cases a derivative of $`u` would inherit the jump, and a weakly differentiable
+function has no jump ({name}`TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo`).
 
-The two statements are applied to the indicator function `1_{(0, 1/2)}` on `(0, 1)`, with zero
+The two statements are applied to the indicator function $`1_{(0, 1/2)}` on $`(0, 1)`, with zero
 boundary values:
 
-* the Dirichlet problem `-u'' = 1_{(0, 1/2)}` has a solution in `W^{2,p}(0, 1)` for every
-  `1 ≤ p < ∞`, and it does not lie in `W^{3,p}(0, 1)`
-  (`TauCeti.PDE.exists_neg_iteratedGradient_eq_indicator_Ioo_and_not_exists_wkp_three`);
-* the Dirichlet problem `-u'' = (1_{(0, 1/2)})'` has a solution in `W^{1,p}(0, 1)` for every
-  `1 ≤ p ≤ ∞`, and it does not lie in `W^{2,p}(0, 1)`
-  (`TauCeti.PDE.exists_forall_integral_gradient_mul_deriv_eq_indicator_Ioo_and_not_exists_wkp_two`).
+* the Dirichlet problem $`-u'' = 1_{(0, 1/2)}` has a solution in $`W^{2,p}(0, 1)` for every
+  $`1 \le p < \infty`, and it does not lie in $`W^{3,p}(0, 1)`
+  ({forward}`TauCeti.PDE.exists_neg_iteratedGradient_eq_indicator_Ioo_and_not_exists_wkp_three`);
+* the Dirichlet problem $`-u'' = (1_{(0, 1/2)})'` has a solution in $`W^{1,p}(0, 1)` for every
+  $`1 \le p \le \infty`, and it does not lie in $`W^{2,p}(0, 1)`
+  ({forward}`TauCeti.PDE.exists_forall_integral_gradient_mul_deriv_eq_indicator_Ioo_and_not_exists_wkp_two`).
 
-So the `Hᵏ` bootstrap with a datum in `H^{k-1}` stops exactly at `H²` for this datum, and a
-divergence datum `F'` with `F ∈ L²` gives no `H²` regularity.
+So the $`H^k` bootstrap with a datum in $`H^{k-1}` stops exactly at $`H^2` for this datum, and a
+divergence datum $`F'` with $`F \in L^2` gives no $`H^2` regularity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorems 1 and 2 (interior `H²` and
-  `Hᵏ` regularity).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorems 1 and 2 (interior $`H^2` and
+  $`H^k` regularity).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4 (one-dimensional boundary value problems).
 -/
 
@@ -65,11 +69,11 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ c : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **A jump in the datum stops the regularity of `-u'' = f` at `W^{2,p}`.** Let
-`x₀ < c < x₁`, and let `f` be almost everywhere equal to `y₀` on `(x₀, c)` and to `y₁ ≠ y₀` on
-`(c, x₁)`. If `u ∈ W^{2,p}(x₀, x₁)` solves `-u'' = f` almost everywhere, where `u''` is the weak
-Hessian in the direction `1`, then `u` is not the second-order part of any element of
-`W^{3,p}(x₀, x₁)`. -/
+/-- *A jump in the datum stops the regularity of $`-u'' = f` at $`W^{2,p}`.* Let $`x_0 < c < x_1`,
+and let {lean}`f` be almost everywhere equal to {lean}`y₀` on $`(x_0, c)` and to $`y_1 \ne y_0` on
+$`(c, x_1)`. If $`u \in W^{2,p}(x_0, x_1)` solves $`-u'' = f` almost everywhere, where $`u''` is the
+weak Hessian in the direction $`1`, then {lean}`u` is not the second-order part of any element of
+$`W^{3,p}(x_0, x_1)`. -/
 theorem not_exists_wkp_three_lowerOrder_eq_of_neg_iteratedGradient_eq (hc₀ : x₀ < c)
     (hc₁ : c < x₁) {f : ℝ → ℝ} {y₀ y₁ : ℝ} (hy : y₀ ≠ y₁)
     (hf₀ : ∀ᵐ t ∂volume.restrict (Ioo x₀ c), f t = y₀)
@@ -89,11 +93,11 @@ theorem not_exists_wkp_three_lowerOrder_eq_of_neg_iteratedGradient_eq (hc₀ : x
       hf₁] with t ht hft
     rw [← hft, ← ht, neg_neg, ContinuousLinearMap.apply_apply]
 
-/-- **A jump in a divergence datum prevents `W^{2,p}` regularity.** Let `x₀ < c < x₁`, and let
-`F` be almost everywhere equal to `y₀` on `(x₀, c)` and to `y₁ ≠ y₀` on `(c, x₁)`. If
-`u ∈ W^{1,p}(x₀, x₁)` solves `-u'' = F'` in the sense of distributions, that is
-`∫ u' φ' = -∫ F φ'` for every test function `φ` on `(x₀, x₁)`, then `u` is not the first-order
-part of any element of `W^{2,p}(x₀, x₁)`. -/
+/-- *A jump in a divergence datum prevents $`W^{2,p}` regularity.* Let $`x_0 < c < x_1`, and let
+{lean}`F` be almost everywhere equal to {lean}`y₀` on $`(x_0, c)` and to $`y_1 \ne y_0` on
+$`(c, x_1)`. If $`u \in W^{1,p}(x_0, x_1)` solves $`-u'' = F'` in the sense of distributions, that
+is $`\int u' \varphi' = -\int F \varphi'` for every test function $`\varphi` on $`(x_0, x_1)`, then
+{lean}`u` is not the first-order part of any element of $`W^{2,p}(x_0, x_1)`. -/
 theorem not_exists_wkp_two_firstOrder_eq_of_forall_integral_gradient_mul_deriv_eq (hc₀ : x₀ < c)
     (hc₁ : c < x₁) {F : ℝ → ℝ} {y₀ y₁ : ℝ} (hy : y₀ ≠ y₁)
     (hF₀ : ∀ᵐ t ∂volume.restrict (Ioo x₀ c), F t = y₀)
@@ -127,7 +131,7 @@ theorem not_exists_wkp_two_firstOrder_eq_of_forall_integral_gradient_mul_deriv_e
     simp only [one_mul, Pi.zero_apply, intervalIntegral.integral_zero, sub_zero] at ht
     rw [← hFt, ← ht, add_sub_cancel_right]
 
-/-- The indicator of `(0, 1/2)` is `0` almost everywhere on `(1/2, 1)`. -/
+/-- The indicator of $`(0, 1/2)` is $`0` almost everywhere on $`(1/2, 1)`. -/
 private theorem ae_indicator_Ioo_eq_zero :
     ∀ᵐ t ∂volume.restrict (Ioo (1 / 2 : ℝ) 1), (Ioo (0 : ℝ) (1 / 2)).indicator 1 t = (0 : ℝ) :=
   ae_restrict_of_ae_restrict_of_subset
@@ -135,17 +139,17 @@ private theorem ae_indicator_Ioo_eq_zero :
     (indicator_ae_eq_restrict_compl (f := (1 : ℝ → ℝ)) measurableSet_Ioo.nullMeasurableSet)
 
 omit [Fact (1 ≤ p)] in
-/-- The indicator of `(0, 1/2)` lies in `Lᵖ(0, 1)`. -/
+/-- The indicator of $`(0, 1/2)` lies in $`L^p(0, 1)`. -/
 private theorem memLp_indicator_Ioo_one_half :
     MemLp ((Ioo (0 : ℝ) (1 / 2)).indicator (1 : ℝ → ℝ)) p (volume.restrict (Ioo (0 : ℝ) 1)) :=
   memLp_indicator_const (μ := volume.restrict (Ioo (0 : ℝ) 1)) p
     (measurableSet_Ioo (a := (0 : ℝ)) (b := 1 / 2)).nullMeasurableSet (1 : ℝ)
     (Or.inr (measure_ne_top _ _))
 
-/-- **The `Hᵏ` bootstrap stops at `H²` for a datum with a jump.** For `1 ≤ p < ∞`, the Dirichlet
-problem `-u'' = 1_{(0, 1/2)}` on `(0, 1)` with zero boundary values has a solution
-`u ∈ W^{2,p}(0, 1)`, and `u` does not lie in `W^{3,p}(0, 1)`: its second derivative jumps at
-`1/2`. -/
+/-- *The $`H^k` bootstrap stops at $`H^2` for a datum with a jump.* For $`1 \le p < \infty`, the
+Dirichlet problem $`-u'' = 1_{(0, 1/2)}` on $`(0, 1)` with zero boundary values has a solution
+$`u \in W^{2,p}(0, 1)`, and $`u` does not lie in $`W^{3,p}(0, 1)`: its second derivative jumps at
+$`1/2`. -/
 theorem exists_neg_iteratedGradient_eq_indicator_Ioo_and_not_exists_wkp_three (hp : p ≠ ⊤) :
     ∃ u : Wkp volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p 2,
       Wkp.firstOrder 1 u ∈ w1p0Submodule volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p ∧
@@ -166,10 +170,11 @@ theorem exists_neg_iteratedGradient_eq_indicator_Ioo_and_not_exists_wkp_three (h
     (indicator_ae_eq_restrict (f := (1 : ℝ → ℝ)) measurableSet_Ioo.nullMeasurableSet)
     ae_indicator_Ioo_eq_zero hu'⟩
 
-/-- **A divergence datum with a jump gives no `H²` regularity.** For `1 ≤ p ≤ ∞`, the Dirichlet
-problem `-u'' = (1_{(0, 1/2)})'` on `(0, 1)` with zero boundary values has a solution
-`u ∈ W^{1,p}(0, 1)`, a weak solution in the sense `∫ u' φ' = -∫ 1_{(0, 1/2)} φ'` for every test
-function `φ`, and `u` does not lie in `W^{2,p}(0, 1)`: its derivative jumps at `1/2`. -/
+/-- *A divergence datum with a jump gives no $`H^2` regularity.* For $`1 \le p \le \infty`, the
+Dirichlet problem $`-u'' = (1_{(0, 1/2)})'` on $`(0, 1)` with zero boundary values has a solution
+$`u \in W^{1,p}(0, 1)`, a weak solution in the sense
+$`\int u' \varphi' = -\int 1_{(0, 1/2)} \varphi'` for every test function $`\varphi`, and $`u` does
+not lie in $`W^{2,p}(0, 1)`: its derivative jumps at $`1/2`. -/
 theorem exists_forall_integral_gradient_mul_deriv_eq_indicator_Ioo_and_not_exists_wkp_two :
     ∃ u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p,
       W1p.intervalTraceL zero_lt_one u = (0, 0) ∧

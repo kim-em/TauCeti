@@ -12,6 +12,8 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Measure.Restrict
 
+set_option doc.verso true
+
 /-!
 # Normalized `W^{2,p}` estimates for coefficients of vanishing mean oscillation
 
@@ -74,10 +76,10 @@ In the `TauCeti.PDE` namespace:
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475, Theorem 2.6.
-* F. Chiarenza, M. Frasca, P. Longo, *Interior W^{2,p} estimates for non divergence elliptic
-  equations with discontinuous coefficients*, Ricerche Mat. **40** (1991), 149–168.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475, Theorem 2.6.
+* F. Chiarenza, M. Frasca, P. Longo, _Interior $`W^{2,p}` estimates for non divergence elliptic
+  equations with discontinuous coefficients_, Ricerche Mat. *40* (1991), 149–168.
 -/
 
 public section
@@ -99,7 +101,7 @@ section Rescaling
 
 variable {X ι : Type*} [Fintype ι]
 
-/-- Dividing the principal part of the non-divergence operator by `λ`. -/
+/-- Dividing the principal part of the non-divergence operator by $`\lambda`. -/
 private theorem sum_inv_smul_mul_eq (lam : ℝ) (a : X → Matrix ι ι ℝ) (x : X)
     (g : ι → ι → ℝ) :
     ∑ i, ∑ j, (lam⁻¹ • a) x i j * g i j = lam⁻¹ * ∑ i, ∑ j, a x i j * g i j := by
@@ -107,8 +109,9 @@ private theorem sum_inv_smul_mul_eq (lam : ℝ) (a : X → Matrix ι ι ℝ) (x 
 
 end Rescaling
 
-/-- From the normalized shifted estimate for `λ⁻¹ μ`, `λ⁻¹ • f` and `λ > 0`, the estimate
-`μ ‖u‖ + √(λ μ) ‖∇u‖ + λ ‖D²u‖ ≤ C ‖f‖`. -/
+/-- From the normalized shifted estimate for $`\lambda^{-1} \mu`, $`\lambda^{-1} \cdot f` and
+$`\lambda > 0`, the estimate
+$`\mu \|u\| + \sqrt{\lambda \mu} \|\nabla u\| + \lambda \|D^2 u\| \le C \|f\|`. -/
 private theorem mul_add_sqrt_mul_add_mul_le_of_le {lam μ U V D C F : ℝ} (hlam : 0 < lam)
     (h : lam⁻¹ * μ * U + √(lam⁻¹ * μ) * V + D ≤ C * (lam⁻¹ * F)) :
     μ * U + √(lam * μ) * V + lam * D ≤ C * F := by
@@ -123,8 +126,8 @@ private theorem mul_add_sqrt_mul_add_mul_le_of_le {lam μ U V D C F : ℝ} (hlam
     _ ≤ lam * (C * (lam⁻¹ * F)) := h'
     _ = C * F := by field_simp
 
-/-- On the whole space, the representative of `λ⁻¹ • f` for an `Lᵖ` class `f` is almost
-everywhere `λ⁻¹` times that of `f`. -/
+/-- On the whole space, the representative of $`\lambda^{-1} \cdot f` for an $`L^p` class {lean}`f`
+is almost everywhere $`\lambda^{-1}` times that of {lean}`f`. -/
 private theorem ae_coeFn_inv_smul {X : Type*} [MeasurableSpace X] [TopologicalSpace X]
     {μ : Measure X} {q : ℝ≥0∞} (lam : ℝ) (f : Lp ℝ q (μ.restrict (⊤ : Opens X))) :
     ∀ᵐ x ∂μ, (lam⁻¹ • f) x = lam⁻¹ * f x :=
@@ -136,24 +139,26 @@ section LowerOrder
 variable {X E : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- A drift bound `r ‖b‖ ≤ B λ` becomes `r ‖λ⁻¹ • b‖ ≤ B` once `b` is divided by `λ > 0`. -/
+/-- A drift bound $`r \|b\| \le B \lambda` becomes $`r \|\lambda^{-1} \cdot b\| \le B` once
+{lean}`b` is divided by $`\lambda > 0`. -/
 private theorem ae_mul_norm_inv_smul_le {b : X → E} {lam r B : ℝ} (hlam : 0 < lam)
     (h : ∀ᵐ x ∂μ, r * ‖b x‖ ≤ B * lam) : ∀ᵐ x ∂μ, r * ‖(lam⁻¹ • b) x‖ ≤ B :=
   h.mono fun _ hx => (mul_norm_inv_smul_le_iff hlam).2 hx
 
-/-- A potential bound `r |c| ≤ G λ` becomes `r |λ⁻¹ c| ≤ G` once `c` is divided by `λ > 0`. -/
+/-- A potential bound $`r |c| \le G \lambda` becomes $`r |\lambda^{-1} c| \le G` once {lean}`c` is
+divided by $`\lambda > 0`. -/
 private theorem ae_mul_abs_inv_mul_le {c : X → ℝ} {lam r G : ℝ} (hlam : 0 < lam)
     (h : ∀ᵐ x ∂μ, r * |c x| ≤ G * lam) : ∀ᵐ x ∂μ, r * |lam⁻¹ * c x| ≤ G :=
   ae_mul_norm_inv_smul_le (b := c) hlam h
 
-/-- A drift bound `‖b‖ ≤ B λ` on `s` becomes `‖λ⁻¹ • b‖ ≤ B` on `s` once `b` is divided by
-`λ > 0`. -/
+/-- A drift bound $`\|b\| \le B \lambda` on {lean}`s` becomes $`\|\lambda^{-1} \cdot b\| \le B` on
+{lean}`s` once {lean}`b` is divided by $`\lambda > 0`. -/
 private theorem ae_norm_inv_smul_le_of_mem {b : X → E} {s : Set X} {lam B : ℝ} (hlam : 0 < lam)
     (h : ∀ᵐ x ∂μ, x ∈ s → ‖b x‖ ≤ B * lam) : ∀ᵐ x ∂μ, x ∈ s → ‖(lam⁻¹ • b) x‖ ≤ B :=
   h.mono fun _ hx hxs => (norm_inv_smul_le_iff hlam).2 ((hx hxs).trans_eq (mul_comm _ _))
 
-/-- A potential bound `|c| ≤ G λ` on `s` becomes `|λ⁻¹ c| ≤ G` on `s` once `c` is divided by
-`λ > 0`. -/
+/-- A potential bound $`|c| \le G \lambda` on {lean}`s` becomes $`|\lambda^{-1} c| \le G` on
+{lean}`s` once {lean}`c` is divided by $`\lambda > 0`. -/
 private theorem ae_abs_inv_mul_le_of_mem {c : X → ℝ} {s : Set X} {lam G : ℝ} (hlam : 0 < lam)
     (h : ∀ᵐ x ∂μ, x ∈ s → |c x| ≤ G * lam) : ∀ᵐ x ∂μ, x ∈ s → |lam⁻¹ * c x| ≤ G :=
   ae_norm_inv_smul_le_of_mem (b := c) hlam h
@@ -162,23 +167,27 @@ end LowerOrder
 
 section Interior
 
-/-- **The interior Calderón–Zygmund estimate with lower-order terms for coefficients of vanishing
-mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There
-are constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor
-continuous in general, whose operators `a(x)` are locally integrable, uniformly elliptic with the
-constants `λ, Λ` on `B(x₀, 2 R)`, and of VMO modulus `η_a(16 R) ≤ λ δ`, and let `b` and `c` be
-measurable lower-order coefficients with `‖b(x)‖ ≤ β λ` and `|c(x)| ≤ γ λ` for almost every
-`x ∈ B_R = B(x₀, R)`. Let `r < R` with `B_R ⊆ Ω`. Then every `u ∈ W^{2,p}(Ω)` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f` almost everywhere on `B_R` satisfies
+/-- *The interior Calderón–Zygmund estimate with lower-order terms for coefficients of vanishing
+mean oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p` and {lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable, uniformly elliptic with the constants $`\lambda, \Lambda` on $`B(x_0, 2 R)`, and
+of VMO modulus $`\eta_a(16 R) \le \lambda \delta`, and let $`b` and $`c` be measurable lower-order
+coefficients with $`\|b(x)\| \le \beta \lambda` and $`|c(x)| \le \gamma \lambda` for almost every
+$`x \in B_R = B(x_0, R)`. Let $`r < R` with $`B_R \subseteq \Omega`. Then every
+$`u \in W^{2,p}(\Omega)` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f` almost
+everywhere on $`B_R` satisfies
 
-`(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C (R² ‖f‖_{Lᵖ(B_R)} / λ + (1 + β R + γ R²)² ‖u‖_{Lᵖ(B_R)})`.
+$`(R - r)^2 \|D^2 u\|_{L^p(B_r)} \le C \left(R^2 \|f\|_{L^p(B_R)} / \lambda + (1 + \beta R + \gamma R^2)^2 \|u\|_{L^p(B_R)}\right)`.
 
-In the `TauCeti.PDE` namespace this is
-`exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq_of_vmoModulus_le`
-with constants uniform in `λ`: the coefficients enter only through `Λ / λ`, the normalized VMO
-modulus `η_a / λ` and the dimensionless bounds `β R` for `R ‖b‖_∞ / λ` and `γ R²` for
-`R² ‖c‖_∞ / λ`. -/
+In the TauCeti.PDE namespace this is
+{name}`exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq_of_vmoModulus_le`
+with constants uniform in $`\lambda`: the coefficients enter only through $`\Lambda / \lambda`, the
+normalized VMO modulus $`\eta_a / \lambda` and the dimensionless bounds $`\beta R` for
+$`R \|b\|_\infty / \lambda` and $`\gamma R^2` for $`R^2 \|c\|_\infty / \lambda`. -/
 theorem
   exists_mul_lpNorm_iteratedGradient_ball_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
@@ -225,19 +234,20 @@ theorem
           ring) hrR
       rwa [lpNorm_const_smul_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div] at h⟩
 
-/-- **The interior Calderón–Zygmund estimate for coefficients of vanishing mean oscillation,
-normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are constants
-`C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor
-continuous in general, whose operators `a(x)` are locally integrable, uniformly elliptic with the
-constants `λ, Λ` on `B(x₀, 2 R)`, and of VMO modulus `η_a(16 R) ≤ λ δ`. Let `r < R` with
-`B(x₀, R) ⊆ Ω`. Then every `u ∈ W^{2,p}(Ω)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on
-`B_R = B(x₀, R)` satisfies
+/-- *The interior Calderón–Zygmund estimate for coefficients of vanishing mean oscillation,
+normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the
+following property. Let $`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be
+a coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose
+operators $`a(x)` are locally integrable, uniformly elliptic with the constants $`\lambda, \Lambda`
+on $`B(x_0, 2 R)`, and of VMO modulus $`\eta_a(16 R) \le \lambda \delta`. Let $`r < R` with
+$`B(x_0, R) \subseteq \Omega`. Then every $`u \in W^{2,p}(\Omega)` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f` almost everywhere on $`B_R = B(x_0, R)` satisfies
 
-`(R - r)² ‖D²u‖_{Lᵖ(B_r)} ≤ C (R² ‖f‖_{Lᵖ(B_R)} / λ + ‖u‖_{Lᵖ(B_R)})`.
+$`(R - r)^2 \|D^2 u\|_{L^p(B_r)} \le C \left(R^2 \|f\|_{L^p(B_R)} / \lambda + \|u\|_{L^p(B_R)}\right)`.
 
-This is `TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le` with constants
-uniform in `λ`. -/
+This is {name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le` with
+constants uniform in $`\lambda`. -/
 theorem exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -265,18 +275,20 @@ theorem exists_mul_lpNorm_iteratedGradient_ball_le_of_vmoModulus_le_of_le_mul (h
         aestronglyMeasurable_const (ae_of_all _ fun _ _ => by simp) aestronglyMeasurable_const
         (ae_of_all _ fun _ _ => by simp) hR u f (heq.mono fun x hx => by simpa using hx) hrR⟩
 
-/-- **The interior Calderón–Zygmund estimate for coefficients of vanishing mean oscillation, below
-a radius `r₀`, normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There is
-a constant `C`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-the constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there is a
-radius `r₀ > 0` such that for every ball `B_R = B(x₀, R) ⊆ Ω` with `R ≤ r₀`, every
-`u ∈ W^{2,p}(Ω)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `B_R` satisfies
+/-- *The interior Calderón–Zygmund estimate for coefficients of vanishing mean oscillation, below a
+radius $`r_0`, normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There is a constant $`C`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with the constants $`\lambda, \Lambda`, whose operators
+$`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such that for every ball
+$`B_R = B(x_0, R) \subseteq \Omega` with $`R \le r_0`, every $`u \in W^{2,p}(\Omega)` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f` almost everywhere on $`B_R` satisfies
 
-`‖D²u‖_{Lᵖ(B_{R/2})} ≤ C (‖f‖_{Lᵖ(B_R)} / λ + R⁻² ‖u‖_{Lᵖ(B_R)})`.
+$`\|D^2 u\|_{L^p(B_{R/2})} \le C \left(\|f\|_{L^p(B_R)} / \lambda + R^{-2} \|u\|_{L^p(B_R)}\right)`.
 
-This is `TauCeti.PDE.exists_lpNorm_iteratedGradient_ball_le_of_memVMO` with a constant uniform in
-`λ`; the radius `r₀` depends on `a`. -/
+This is {name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_ball_le_of_memVMO` with a constant uniform
+in $`\lambda`; the radius $`r_0` depends on $`a`. -/
 theorem exists_lpNorm_iteratedGradient_ball_le_of_memVMO_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ}
@@ -307,18 +319,21 @@ end Interior
 
 section WholeSpace
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝ^{n+1})`, explicit in the VMO modulus and
-normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are constants `C`
-and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor
-continuous in general, whose operators `a(x)` are locally integrable and uniformly elliptic with
-the constants `λ, Λ`, and let `r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`. Then every
-`u ∈ W^{2,p}(ℝ^{n+1})` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝ^{n+1})` almost everywhere satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^{n+1})`, explicit in the VMO modulus and
+normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`. There are
+constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the
+following property. Let $`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a
+coefficient matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose
+operators $`a(x)` are locally integrable and uniformly elliptic with the constants
+$`\lambda, \Lambda`, and let $`r_0 > 0` be a radius with $`\eta_a(16 r_0) \le \lambda \delta`. Then
+every $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f \in L^p(\mathbb{R}^{n+1})` almost everywhere
+satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + r₀⁻² ‖u‖_{Lᵖ})`.
+$`\|D^2 u\|_{L^p} \le C \left(\|f\|_{L^p} / \lambda + r_0^{-2} \|u\|_{L^p}\right)`.
 
-This is `TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le` with
-constants uniform in `λ`. -/
+This is {name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le`
+with constants uniform in $`\lambda`. -/
 theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -345,18 +360,22 @@ theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_
       rw [h, ← hx, sum_inv_smul_mul_eq])
   rwa [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div] at h
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝ^{n+1})` for coefficients of vanishing mean
-oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There is a
-constant `C`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-the constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there is a
-radius `r₀ > 0` such that every `u ∈ W^{2,p}(ℝ^{n+1})` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝ^{n+1})` almost everywhere satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^{n+1})` for coefficients of vanishing
+mean oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There is a constant $`C`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with the constants $`\lambda, \Lambda`, whose operators
+$`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such that every
+$`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f \in L^p(\mathbb{R}^{n+1})` almost everywhere
+satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + r₀⁻² ‖u‖_{Lᵖ})`.
+$`\|D^2 u\|_{L^p} \le C \left(\|f\|_{L^p} / \lambda + r_0^{-2} \|u\|_{L^p}\right)`.
 
-The radius `r₀` depends on `a`; any radius with `η_a(16 r₀) ≤ λ δ` works in
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul`. -/
+The radius $`r_0` depends on $`a`; any radius with $`\eta_a(16 r_0) \le \lambda \delta` works in
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul`.
+-/
 theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ}
@@ -378,23 +397,27 @@ theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_memVMO_of_le_mul 
     (ENNReal.ofReal_pos.2 (mul_pos hell.pos hδ)) (by norm_num : (0 : ℝ) < 16)
   exact ⟨r₀, hr₀, H hvmo.memBMO.locallyIntegrable hell hratio hr₀ hη⟩
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝ^{n+1})` with lower-order terms, explicit in the
-VMO modulus and normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There
-is `δ > 0`, depending only on `n`, `p` and `ratio`, and for all bounds `B, G ≥ 0` a constant `C`,
-depending only on `n`, `p`, `ratio`, `B` and `G`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor
-continuous in general, whose operators `a(x)` are locally integrable and uniformly elliptic with
-the constants `λ, Λ`, let `r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`, and let `b`, `c` be
-measurable with `r₀ ‖b‖ ≤ B λ` and `r₀² |c| ≤ G λ` almost everywhere. Then every
-`u ∈ W^{2,p}(ℝ^{n+1})` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(ℝ^{n+1})` almost everywhere
-satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^{n+1})` with lower-order terms, explicit
+in the VMO modulus and normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There is $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, and for all bounds $`B, G \ge 0` a constant $`C`, depending only on {lean}`n`,
+{lean}`p`, {lean}`ratio`, $`B` and $`G`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable and uniformly elliptic with the constants $`\lambda, \Lambda`, let $`r_0 > 0` be
+a radius with $`\eta_a(16 r_0) \le \lambda \delta`, and let $`b`, $`c` be measurable with
+$`r_0 \|b\| \le B \lambda` and $`r_0^2 |c| \le G \lambda` almost everywhere. Then every
+$`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f \in L^p(\mathbb{R}^{n+1})`
+almost everywhere satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + r₀⁻² ‖u‖_{Lᵖ})`.
+$`\|D^2 u\|_{L^p} \le C \left(\|f\|_{L^p} / \lambda + r_0^{-2} \|u\|_{L^p}\right)`.
 
-In the `TauCeti.PDE` namespace this is
-`exists_norm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_vmoModulus_le` with
-constants uniform in `λ`: the coefficients enter only through `Λ / λ`, the normalized VMO modulus
-`η_a / λ` and the dimensionless bounds `r₀ ‖b‖_∞ / λ` and `r₀² ‖c‖_∞ / λ`. -/
+In the TauCeti.PDE namespace this is
+{name}`exists_norm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_vmoModulus_le` with
+constants uniform in $`\lambda`: the coefficients enter only through $`\Lambda / \lambda`, the
+normalized VMO modulus $`\eta_a / \lambda` and the dimensionless bounds
+$`r_0 \|b\|_\infty / \lambda` and $`r_0^2 \|c\|_\infty / \lambda`. -/
 theorem exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ B G : ℝ≥0, ∃ C : ℝ≥0,
@@ -433,23 +456,26 @@ theorem exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le
       ring)
   rwa [norm_smul, Real.norm_of_nonneg hlam', inv_mul_eq_div] at h
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝ^{n+1})` with lower-order terms, for coefficients
-of vanishing mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞`,
-`ratio ∈ ℝ` and `B, G ≥ 0`. There is a constant `C`, depending only on `n`, `p`, `ratio`, `B` and
-`G`, with the following property. Let `0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix
-on `ℝ^{n+1}`, uniformly elliptic with the constants `λ, Λ`, whose operators `a(x)` have vanishing
-mean oscillation. Then there is a radius `r₀ > 0` such that for every `0 < r ≤ r₀` and all
-measurable `b`, `c` with `r ‖b‖ ≤ B λ` and `r² |c| ≤ G λ` almost everywhere, every
-`u ∈ W^{2,p}(ℝ^{n+1})` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u = f ∈ Lᵖ(ℝ^{n+1})` almost everywhere
-satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^{n+1})` with lower-order terms, for
+coefficients of vanishing mean oscillation, normalized by the ellipticity constant.* Let
+$`1 < p < \infty`, {lean}`(ratio : ℝ)` and $`B, G \ge 0`. There is a constant $`C`, depending only
+on {lean}`n`, {lean}`p`, {lean}`ratio`, {lean}`B` and {lean}`G`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with the constants $`\lambda, \Lambda`, whose operators
+$`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such that for every
+$`0 < r \le r_0` and all measurable $`b`, $`c` with $`r \|b\| \le B \lambda` and
+$`r^2 |c| \le G \lambda` almost everywhere, every $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u = f \in L^p(\mathbb{R}^{n+1})`
+almost everywhere satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + r⁻² ‖u‖_{Lᵖ})`.
+$`\|D^2 u\|_{L^p} \le C \left(\|f\|_{L^p} / \lambda + r^{-2} \|u\|_{L^p}\right)`.
 
-The radius `r₀` depends on `a`. Allowing every `r ≤ r₀` lets bounded `b` and `c` meet the bounds
-`r ‖b‖ ≤ B λ` and `r² |c| ≤ G λ` by shrinking `r`, as in
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_memVMO`.
-Any radius with `η_a(16 r) ≤ λ δ` works in
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`. -/
+The radius $`r_0` depends on $`a`. Allowing every $`r \le r_0` lets bounded $`b` and $`c` meet the
+bounds $`r \|b\| \le B \lambda` and $`r^2 |c| \le G \lambda` by shrinking $`r`, as in
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_add_inner_add_mul_eq_of_memVMO`.
+Any radius with $`\eta_a(16 r) \le \lambda \delta` works in
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_vmoModulus_le_of_le_mul`.
+-/
 theorem exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_memVMO_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) (B G : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ}
@@ -478,21 +504,24 @@ theorem exists_norm_iteratedGradient_le_of_add_inner_add_mul_eq_of_memVMO_of_le_
   exact ⟨r₀, hr₀, fun {r b c} hr hrr₀ => hC hvmo.memBMO.locallyIntegrable hell hratio hr
     ((monotone_vmoModulus _ _ (by linarith)).trans hη)⟩
 
-/-- **Krylov's whole-space `W^{2,p}` estimate with a zero-order shift, explicit in the VMO
-modulus and normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are
-constants `C`, `K > 0` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither
-symmetric nor continuous in general, whose operators `a(x)` are locally integrable and uniformly
-elliptic with constants `λ, Λ`, and let `r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`. Then for
-every `μ ≥ K λ r₀⁻²`, every `u ∈ W^{2,p}(ℝ^{n+1})` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f ∈ Lᵖ` almost
-everywhere satisfies
+/-- *Krylov's whole-space $`W^{2,p}` estimate with a zero-order shift, explicit in the VMO modulus
+and normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`. There
+are constants $`C`, $`K > 0` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, and let $`r_0 > 0` be
+a radius with $`\eta_a(16 r_0) \le \lambda \delta`. Then for every $`\mu \ge K \lambda r_0^{-2}`,
+every $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u - \mu u = f \in L^p` almost everywhere satisfies
 
-`μ ‖u‖_{Lᵖ} + √(λ μ) ‖∇u‖_{Lᵖ} + λ ‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`.
+$`\mu \|u\|_{L^p} + \sqrt{\lambda \mu} \|\nabla u\|_{L^p} + \lambda \|D^2 u\|_{L^p} \le C \|f\|_{L^p}`.
 
-In the `TauCeti.PDE` namespace this is
-`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le` with
-constants uniform in `λ`. The factors `λ` cannot be dropped: for `a = λ I` the solution of
-`λ Δu - μ u = f` is `λ⁻¹` times that of `Δu - (μ / λ) u = f`. -/
+In the TauCeti.PDE namespace this is
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`
+with constants uniform in $`\lambda`. The factors $`\lambda` cannot be dropped: for $`a = \lambda I`
+the solution of $`\lambda \Delta u - \mu u = f` is $`\lambda^{-1}` times that of
+$`\Delta u - (\mu / \lambda) u = f`. -/
 theorem
     exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
@@ -527,22 +556,25 @@ theorem
   rw [norm_smul, Real.norm_of_nonneg hlam'] at h
   exact mul_add_sqrt_mul_add_mul_le_of_le hlam h
 
-/-- **Krylov's whole-space `W^{2,p}` estimate with a zero-order shift and lower-order terms,
-explicit in the VMO modulus and normalized by the ellipticity constant.** Let `1 < p < ∞` and
-`ratio ∈ ℝ`. There are constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, and for
-all bounds `B, G ≥ 0` a constant `K > 0`, depending moreover on `B` and `G`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither
-symmetric nor continuous in general, whose operators `a(x)` are locally integrable and uniformly
-elliptic with constants `λ, Λ`, let `r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`, and let `b`, `c`
-be measurable with `r₀ ‖b‖ ≤ B λ` and `r₀² |c| ≤ G λ` almost everywhere. Then for every
-`μ ≥ K λ r₀⁻²`, every `u ∈ W^{2,p}(ℝ^{n+1})` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ⟪b, ∇u⟫ + c u - μ u = f ∈ Lᵖ` almost everywhere satisfies
+/-- *Krylov's whole-space $`W^{2,p}` estimate with a zero-order shift and lower-order terms,
+explicit in the VMO modulus and normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`,
+{lean}`p` and {lean}`ratio`, and for all bounds $`B, G \ge 0` a constant $`K > 0`, depending
+moreover on $`B` and $`G`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, let $`r_0 > 0` be a
+radius with $`\eta_a(16 r_0) \le \lambda \delta`, and let $`b`, $`c` be measurable with
+$`r_0 \|b\| \le B \lambda` and $`r_0^2 |c| \le G \lambda` almost everywhere. Then for every
+$`\mu \ge K \lambda r_0^{-2}`, every $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u + \langle b, \nabla u \rangle + c u - \mu u = f \in L^p`
+almost everywhere satisfies
 
-`μ ‖u‖_{Lᵖ} + √(λ μ) ‖∇u‖_{Lᵖ} + λ ‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`.
+$`\mu \|u\|_{L^p} + \sqrt{\lambda \mu} \|\nabla u\|_{L^p} + \lambda \|D^2 u\|_{L^p} \le C \|f\|_{L^p}`.
 
-In the `TauCeti.PDE` namespace this is
-`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_add_inner_add_mul_sub_mul_eq_of_vmoModulus_le`
-with constants uniform in `λ`. -/
+In the TauCeti.PDE namespace this is
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_add_inner_add_mul_sub_mul_eq_of_vmoModulus_le`
+with constants uniform in $`\lambda`. -/
 theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_add_inner_add_mul_sub_mul_eq
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ B G : ℝ≥0, ∃ K : ℝ, 0 < K ∧
@@ -586,19 +618,22 @@ theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_add_inner_add_mul_s
   rw [norm_smul, Real.norm_of_nonneg hlam'] at h
   exact mul_add_sqrt_mul_add_mul_le_of_le hlam h
 
-/-- **Krylov's whole-space `W^{2,p}` estimate with a zero-order shift, for coefficients of
-vanishing mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and
-`ratio ∈ ℝ`. There is a constant `C`, depending only on `n`, `p` and `ratio`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly
-elliptic with constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there
-is `λ₀ > 0` such that for every `μ ≥ λ₀`, every `u ∈ W^{2,p}(ℝ^{n+1})` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f ∈ Lᵖ` almost everywhere satisfies
+/-- *Krylov's whole-space $`W^{2,p}` estimate with a zero-order shift, for coefficients of vanishing
+mean oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There is a constant $`C`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`, whose operators $`a(x)`
+have vanishing mean oscillation. Then there is $`\lambda_0 > 0` such that for every
+$`\mu \ge \lambda_0`, every $`u \in W^{2,p}(\mathbb{R}^{n+1})` with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u - \mu u = f \in L^p` almost everywhere satisfies
 
-`μ ‖u‖_{Lᵖ} + √(λ μ) ‖∇u‖_{Lᵖ} + λ ‖D²u‖_{Lᵖ} ≤ C ‖f‖_{Lᵖ}`.
+$`\mu \|u\|_{L^p} + \sqrt{\lambda \mu} \|\nabla u\|_{L^p} + \lambda \|D^2 u\|_{L^p} \le C \|f\|_{L^p}`.
 
-The threshold `λ₀` depends on `a`. The estimate in terms of the VMO modulus is, in the
-`TauCeti.PDE` namespace,
-`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`. -/
+The threshold $`\lambda_0` depends on $`a`. The estimate in terms of the VMO modulus is, in the
+TauCeti.PDE namespace,
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`.
+-/
 theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_memVMO
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ}
@@ -629,22 +664,24 @@ section HalfSpace
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
-oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are
-constants `C` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following property.
-Let `0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric
-nor continuous in general, whose operators `a(x)` are locally integrable, uniformly elliptic with
-the constants `λ, Λ` on `B(x₀, 2 R)`, and of VMO modulus `η_a(16 R) ≤ λ δ`. Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and let `Ω` be open with `Ω ∩ B_R = H ∩ B_R`, where
-`B_R = B(x₀, R)`. Then every `u ∈ W^{2,p}(Ω)` vanishing on this flat boundary portion, in the
-sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth `ψ` with compact support in `B_R`, with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω ∩ B_R` satisfies
+/-- *The $`W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
+oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`.
+There are constants $`C` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable, uniformly elliptic with the constants $`\lambda, \Lambda` on $`B(x_0, 2 R)`, and
+of VMO modulus $`\eta_a(16 R) \le \lambda \delta`. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and let $`\Omega` be open with
+$`\Omega \cap B_R = H \cap B_R`, where $`B_R = B(x_0, R)`. Then every $`u \in W^{2,p}(\Omega)`
+vanishing on this flat boundary portion, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every
+smooth $`\psi` with compact support in $`B_R`, with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f` almost everywhere on $`\Omega \cap B_R` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤
-  C (‖f‖_{Lᵖ(Ω ∩ B_R)} / λ + R⁻¹ ‖∇u‖_{Lᵖ(Ω ∩ B_R)} + R⁻² ‖u‖_{Lᵖ(Ω ∩ B_R)})`.
+$`\|D^2 u\|_{L^p(\Omega \cap B_{R/2})} \le C \left(\|f\|_{L^p(\Omega \cap B_R)} / \lambda + R^{-1} \|\nabla u\|_{L^p(\Omega \cap B_R)} + R^{-2} \|u\|_{L^p(\Omega \cap B_R)}\right)`.
 
-This is `TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le` with constants
-uniform in `λ`. -/
+This is {name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le` with
+constants uniform in $`\lambda`. -/
 theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -681,22 +718,23 @@ theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_vmoModulus_le_of_le_mul 
       rw [sum_inv_smul_mul_eq, hx, Pi.smul_apply, smul_eq_mul])
   rwa [lpNorm_const_smul_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div] at h
 
-/-- **The `W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
-oscillation, below a radius `r₀`, normalized by the ellipticity constant.** Let `1 < p < ∞` and
-`ratio ∈ ℝ`. There is a constant `C`, depending only on `n`, `p` and `ratio`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly
-elliptic with the constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then
-there is a radius `r₀ > 0` such that for every ball `B_R = B(x₀, R)` with `R ≤ r₀` and every open
-`Ω` with `Ω ∩ B_R = H ∩ B_R` for a half-space `H = {x | c₀ < ⟪x, ν⟫}`, every `u ∈ W^{2,p}(Ω)`
-vanishing on the flat boundary portion, in the sense that `ψ u ∈ W^{1,p}_0(Ω)` for every smooth
-`ψ` with compact support in `B_R`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` almost everywhere on `Ω ∩ B_R`
-satisfies
+/-- *The $`W^{2,p}` estimate near a flat boundary portion for coefficients of vanishing mean
+oscillation, below a radius $`r_0`, normalized by the ellipticity constant.* Let $`1 < p < \infty`
+and {lean}`(ratio : ℝ)`. There is a constant $`C`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with the constants $`\lambda, \Lambda`, whose operators
+$`a(x)` have vanishing mean oscillation. Then there is a radius $`r_0 > 0` such that for every ball
+$`B_R = B(x_0, R)` with $`R \le r_0` and every open $`\Omega` with $`\Omega \cap B_R = H \cap B_R`
+for a half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, every $`u \in W^{2,p}(\Omega)`
+vanishing on the flat boundary portion, in the sense that $`\psi u \in W^{1,p}_0(\Omega)` for every
+smooth $`\psi` with compact support in $`B_R`, with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f` almost everywhere on $`\Omega \cap B_R` satisfies
 
-`‖D²u‖_{Lᵖ(Ω ∩ B_{R/2})} ≤
-  C (‖f‖_{Lᵖ(Ω ∩ B_R)} / λ + R⁻¹ ‖∇u‖_{Lᵖ(Ω ∩ B_R)} + R⁻² ‖u‖_{Lᵖ(Ω ∩ B_R)})`.
+$`\|D^2 u\|_{L^p(\Omega \cap B_{R/2})} \le C \left(\|f\|_{L^p(\Omega \cap B_R)} / \lambda + R^{-1} \|\nabla u\|_{L^p(\Omega \cap B_R)} + R^{-2} \|u\|_{L^p(\Omega \cap B_R)}\right)`.
 
-This is `TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO` with a constant
-uniform in `λ`; the radius `r₀` depends on `a`. -/
+This is {name}`TauCeti.PDE.exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO` with a constant
+uniform in $`\lambda`; the radius $`r_0` depends on $`a`. -/
 theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -731,21 +769,24 @@ theorem exists_lpNorm_iteratedGradient_inter_ball_le_of_memVMO_of_le_mul (hp : 1
     rw [sum_inv_smul_mul_eq, hx, Pi.smul_apply, smul_eq_mul])
   rwa [lpNorm_const_smul_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div] at h
 
-/-- **The Calderón–Zygmund estimate on a half-space, explicit in the VMO modulus and normalized by
-the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are constants `C` and `δ > 0`,
-depending only on `n`, `p` and `ratio`, with the following property. Let `0 < λ ≤ Λ ≤ ratio · λ`,
-let `a` be a coefficient matrix on `ℝ^{n+1}`, neither symmetric nor continuous in general, whose
-operators `a(x)` are locally integrable and uniformly elliptic with the constants `λ, Λ`, and let
-`r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`. Then for every half-space `H = {x | c₀ < ⟪x, ν⟫}`
-with `ν ≠ 0`, every `u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its
-first-order part lies in `W^{1,p}_0(H)`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(H)` almost everywhere on `H`
-satisfies
+/-- *The Calderón–Zygmund estimate on a half-space, explicit in the VMO modulus and normalized by
+the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`. There are constants $`C`
+and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following
+property. Let $`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient
+matrix on $`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)`
+are locally integrable and uniformly elliptic with the constants $`\lambda, \Lambda`, and let
+$`r_0 > 0` be a radius with $`\eta_a(16 r_0) \le \lambda \delta`. Then for every half-space
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, every $`u \in W^{2,p}(H)`
+vanishing on the boundary hyperplane, in the sense that its first-order part lies in
+$`W^{1,p}_0(H)`, with $`\sum_{i j} a_{i j} \partial_i \partial_j u = f \in L^p(H)` almost everywhere
+on $`H` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} / λ + r₀⁻² ‖u‖_{Lᵖ(H)})`.
+$`\|D^2 u\|_{L^p(H)} \le C \left(\|f\|_{L^p(H)} / \lambda + r_0^{-2} \|u\|_{L^p(H)}\right)`.
 
-This is `TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt` with constants
-uniform in `λ`, and the half-space counterpart of
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul`. -/
+This is {name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt` with
+constants uniform in $`\lambda`, and the half-space counterpart of
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_vmoModulus_le_of_le_mul`.
+-/
 theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧
@@ -772,19 +813,22 @@ theorem exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul (
       rw [h, sum_inv_smul_mul_eq, Pi.smul_apply, smul_eq_mul, ← hx])
   rwa [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hlam.le), inv_mul_eq_div] at h
 
-/-- **The Calderón–Zygmund estimate on a half-space for coefficients of vanishing mean
-oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There is
-a constant `C`, depending only on `n`, `p` and `ratio`, with the following property. Let
-`0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly elliptic with
-the constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there is a
-radius `r₀ > 0` such that for every half-space `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, every
-`u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its first-order part lies
-in `W^{1,p}_0(H)`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(H)` almost everywhere on `H` satisfies
+/-- *The Calderón–Zygmund estimate on a half-space for coefficients of vanishing mean oscillation,
+normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`. There is a
+constant $`C`, depending only on {lean}`n`, {lean}`p` and {lean}`ratio`, with the following
+property. Let $`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a
+coefficient matrix on $`\mathbb{R}^{n+1}`, uniformly elliptic with the constants
+$`\lambda, \Lambda`, whose operators $`a(x)` have vanishing mean oscillation. Then there is a radius
+$`r_0 > 0` such that for every half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, every $`u \in W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its
+first-order part lies in $`W^{1,p}_0(H)`, with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u = f \in L^p(H)` almost everywhere on $`H` satisfies
 
-`‖D²u‖_{Lᵖ(H)} ≤ C (‖f‖_{Lᵖ(H)} / λ + r₀⁻² ‖u‖_{Lᵖ(H)})`.
+$`\|D^2 u\|_{L^p(H)} \le C \left(\|f\|_{L^p(H)} / \lambda + r_0^{-2} \|u\|_{L^p(H)}\right)`.
 
-The radius `r₀` depends on `a` and not on `H`; any radius with `η_a(16 r₀) ≤ λ δ` works in
-`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul`. -/
+The radius $`r_0` depends on $`a` and not on $`H`; any radius with
+$`\eta_a(16 r_0) \le \lambda \delta` works in
+{name}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_vmoModulus_le_of_inner_lt_of_le_mul`. -/
 theorem exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt_of_le_mul (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -806,22 +850,26 @@ theorem exists_norm_iteratedGradient_le_of_memVMO_of_inner_lt_of_le_mul (hp : 1 
     (ENNReal.ofReal_pos.2 (mul_pos hell.pos hδ)) (by norm_num : (0 : ℝ) < 16)
   exact ⟨r₀, hr₀, hC hvmo.memBMO.locallyIntegrable hell hratio hr₀ hη⟩
 
-/-- **Krylov's `W^{2,p}` estimate on a half-space with a zero-order shift, explicit in the VMO
-modulus and normalized by the ellipticity constant.** Let `1 < p < ∞` and `ratio ∈ ℝ`. There are
-constants `C`, `K > 0` and `δ > 0`, depending only on `n`, `p` and `ratio`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, let `a` be a coefficient matrix on `ℝ^{n+1}`, neither
-symmetric nor continuous in general, whose operators `a(x)` are locally integrable and uniformly
-elliptic with constants `λ, Λ`, and let `r₀ > 0` be a radius with `η_a(16 r₀) ≤ λ δ`. Then for
-every `μ ≥ K λ r₀⁻²`, every half-space `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, and every
-`u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its first-order part lies
-in `W^{1,p}_0(H)`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f ∈ Lᵖ(H)` almost everywhere on `H`,
+/-- *Krylov's $`W^{2,p}` estimate on a half-space with a zero-order shift, explicit in the VMO
+modulus and normalized by the ellipticity constant.* Let $`1 < p < \infty` and {lean}`(ratio : ℝ)`.
+There are constants $`C`, $`K > 0` and $`\delta > 0`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, neither symmetric nor continuous in general, whose operators $`a(x)` are
+locally integrable and uniformly elliptic with constants $`\lambda, \Lambda`, and let $`r_0 > 0` be
+a radius with $`\eta_a(16 r_0) \le \lambda \delta`. Then for every $`\mu \ge K \lambda r_0^{-2}`,
+every half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, and every
+$`u \in W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its first-order part
+lies in $`W^{1,p}_0(H)`, with $`\sum_{i j} a_{i j} \partial_i \partial_j u - \mu u = f \in L^p(H)`
+almost everywhere on $`H`,
 
-`μ ‖u‖_{Lᵖ(H)} + √(λ μ) ‖∇u‖_{Lᵖ(H)} + λ ‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`.
+$`\mu \|u\|_{L^p(H)} + \sqrt{\lambda \mu} \|\nabla u\|_{L^p(H)} + \lambda \|D^2 u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`.
 
-In the `TauCeti.PDE` namespace this is
-`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_vmoModulus_le_of_inner_lt` with constants uniform
-in `λ`, and the half-space counterpart of
-`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`. -/
+In the TauCeti.PDE namespace this is
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_norm_le_of_vmoModulus_le_of_inner_lt` with constants
+uniform in $`\lambda`, and the half-space counterpart of
+{name}`exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_sum_mul_inner_sub_mul_eq_of_vmoModulus_le`.
+-/
 theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_inner_lt
     (hp : 1 < p) (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧
@@ -854,19 +902,24 @@ theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_in
   rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hlam.le)] at h
   exact mul_add_sqrt_mul_add_mul_le_of_le hlam h
 
-/-- **Krylov's `W^{2,p}` estimate on a half-space with a zero-order shift, for coefficients of
-vanishing mean oscillation, normalized by the ellipticity constant.** Let `1 < p < ∞` and
-`ratio ∈ ℝ`. There is a constant `C`, depending only on `n`, `p` and `ratio`, with the following
-property. Let `0 < λ ≤ Λ ≤ ratio · λ`, and let `a` be a coefficient matrix on `ℝ^{n+1}`, uniformly
-elliptic with constants `λ, Λ`, whose operators `a(x)` have vanishing mean oscillation. Then there
-is `λ₀ > 0` such that for every `μ ≥ λ₀`, every half-space `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`,
-and every `u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that its first-order
-part lies in `W^{1,p}_0(H)`, with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu - μ u = f ∈ Lᵖ(H)` almost everywhere on `H`,
+/-- *Krylov's $`W^{2,p}` estimate on a half-space with a zero-order shift, for coefficients of
+vanishing mean oscillation, normalized by the ellipticity constant.* Let $`1 < p < \infty` and
+{lean}`(ratio : ℝ)`. There is a constant $`C`, depending only on {lean}`n`, {lean}`p` and
+{lean}`ratio`, with the following property. Let
+$`0 < \lambda \le \Lambda \le \mathrm{ratio} \cdot \lambda`, and let $`a` be a coefficient matrix on
+$`\mathbb{R}^{n+1}`, uniformly elliptic with constants $`\lambda, \Lambda`, whose operators $`a(x)`
+have vanishing mean oscillation. Then there is $`\lambda_0 > 0` such that for every
+$`\mu \ge \lambda_0`, every half-space $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`, and every $`u \in W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense that
+its first-order part lies in $`W^{1,p}_0(H)`, with
+$`\sum_{i j} a_{i j} \partial_i \partial_j u - \mu u = f \in L^p(H)` almost everywhere on $`H`,
 
-`μ ‖u‖_{Lᵖ(H)} + √(λ μ) ‖∇u‖_{Lᵖ(H)} + λ ‖D²u‖_{Lᵖ(H)} ≤ C ‖f‖_{Lᵖ(H)}`.
+$`\mu \|u\|_{L^p(H)} + \sqrt{\lambda \mu} \|\nabla u\|_{L^p(H)} + \lambda \|D^2 u\|_{L^p(H)} \le C \|f\|_{L^p(H)}`.
 
-The threshold `λ₀` depends on `a` and not on `H`. The estimate in terms of the VMO modulus is
-`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_inner_lt`. -/
+The threshold $`\lambda_0` depends on $`a` and not on $`H`. The estimate in terms of the VMO modulus
+is
+{name}`TauCeti.PDE.exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_vmoModulus_le_of_inner_lt`.
+-/
 theorem exists_mul_norm_add_sqrt_mul_norm_add_mul_norm_le_of_memVMO_of_inner_lt (hp : 1 < p)
     (hp_top : p ≠ ⊤) (ratio : ℝ) :
     ∃ C : ℝ≥0, ∀ {lam Lam : ℝ} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},

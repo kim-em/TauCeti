@@ -7,61 +7,65 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.HyperplaneReflection
 public import TauCeti.Analysis.PDE.Regularity.DivergenceFormSchauder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of the gradient up to a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝ^{n+1}`, let `ρ` be the reflection in its
-boundary hyperplane, with linear part `T`, and let `U` be an open set with `ρ U ⊆ U`, such as a
-ball centred on the hyperplane. Let `u ∈ H¹(U)` vanish on `U ∖ H` and solve
+Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^{n+1}`, let
+$`\rho` be the reflection in its boundary hyperplane, with linear part $`T`, and let $`U` be an open
+set with $`\rho U \subseteq U`, such as a ball centred on the hyperplane. Let $`u \in H^1(U)` vanish
+on $`U \setminus H` and solve
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `U ∩ H`
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`U \cap H`
 
-weakly, with `f ∈ L^q(U ∩ H)`. So `u` is a weak solution on `U ∩ H` with zero boundary values on
-the flat part `U ∩ ∂H` of the boundary. This file proves that `∇u` is Hölder continuous up to that
-flat part, with every exponent `β < 1` allowed by the interior estimate, `β ≤ α` and
-`β ≤ 1 - (n + 1) / q`, when the coefficients are `α`-Hölder and **invariant under the
-reflection**, `a(ρ x) = T a(x) T`
-(`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith`,
-in the `TauCeti.PDE` namespace, as are the other declarations of this file). The main case is
-Poisson's equation `-Δu = f`, `a = 1`
-(`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL`). This is the
-`C^{1,β}` estimate up to a flat boundary on which the solution vanishes.
+weakly, with $`f \in L^q(U \cap H)`. So $`u` is a weak solution on $`U \cap H` with zero boundary
+values on the flat part $`U \cap \partial H` of the boundary. This file proves that $`\nabla u` is
+Hölder continuous up to that flat part, with every exponent $`\beta < 1` allowed by the interior
+estimate, $`\beta \le \alpha` and $`\beta \le 1 - (n + 1) / q`, when the coefficients are
+$`\alpha`-Hölder and *invariant under the reflection*, $`a(\rho x) = T a(x) T`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith)}`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith`,
+in the namespace TauCeti.PDE, as are the other declarations of this file). The main case is
+Poisson's equation $`-\Delta u = f`, $`a = 1`
+({forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL)}`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL`).
+This is the $`C^{1,\beta}` estimate up to a flat boundary on which the solution vanishes.
 
 More precisely, the precise representative of the gradient of the odd reflection
-`w = u - u ∘ ρ` is `β`-Hölder on every set `S` whose open `R`-thickening lies in `U`, with
-constant
+$`w = u - u \circ \rho` is $`\beta`-Hölder on every set $`S` whose open $`R`-thickening lies in
+$`U`, with constant
 
-`C (R^(1 - (n + 1)/q - β) ‖f‖_{L^q(U ∩ H)} + R^(-(n + 1)/2 - β) ‖∇w‖_{L²(U)})`,
+$`C (R^{1 - (n + 1)/q - \beta} \|f\|_{L^q(U \cap H)} + R^{-(n + 1)/2 - \beta} \|\nabla w\|_{L^2(U)})`,
 
-and `∇w` agrees with `∇u` almost everywhere on `U ∩ H`
-(`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`). The set `S` may
-meet the hyperplane, so this is a boundary estimate, not an interior one.
+and $`\nabla w` agrees with $`\nabla u` almost everywhere on $`U \cap H`
+({name}`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`). The set $`S`
+may meet the hyperplane, so this is a boundary estimate, not an interior one.
 
 ## The argument
 
-By the reflection principle for divergence-form equations, `w` is a weak solution on all of `U`
-of the equation with the reflected coefficient and the odd reflection
-`x ↦ 1_H f x - 1_H f (ρ x)` of `f` as right-hand side, whose `L^q(U)` norm is at most
-`2 ‖f‖_{L^q(U ∩ H)}`. The reflected coefficient is `a` itself when `a` is invariant under the
-reflection, so `w` solves the original equation on `U`
-(`TauCeti.PDE.energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral`), and the interior
+By the reflection principle for divergence-form equations, $`w` is a weak solution on all of $`U` of
+the equation with the reflected coefficient and the odd reflection
+$`x \mapsto (1_H f)(x) - (1_H f)(\rho x)` of $`f` as right-hand side, whose $`L^q(U)` norm is at
+most $`2 \|f\|_{L^q(U \cap H)}`. The reflected coefficient is $`a` itself when $`a` is invariant
+under the reflection, so $`w` solves the original equation on $`U`
+({name}`TauCeti.PDE.energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral`), and the interior
 Schauder estimate for divergence-form equations
-(`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`)
-applies to `w` on `U`.
+({name (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp)}`exists_holderOnWith_preciseRepresentative_gradient_of_holderOnWith_matrixBilinearForm_of_memLp`)
+applies to $`w` on $`U`.
 
 The invariance is what the reflection needs. For coefficients given on the closed half-space, it
-defines `a` on the other side, and the extended field is continuous across the hyperplane exactly
-when `a(x)` commutes with `T` at the points `x` of the hyperplane; for symmetric `a(x)` this says
-that the conormal `a(x) ν` is normal there. Otherwise the reflected coefficient jumps across the
-hyperplane. The datum must be
-a scalar `f`: the odd reflection of a vector field `G` in a datum `-div G` is Hölder continuous
-across the hyperplane only when the tangential part of `G` vanishes there.
+defines $`a` on the other side, and the extended field is continuous across the hyperplane exactly
+when $`a(x)` commutes with $`T` at the points $`x` of the hyperplane; for symmetric $`a(x)` this
+says that the conormal $`a(x) \nu` is normal there. Otherwise the reflected coefficient jumps across
+the hyperplane. The datum must be a scalar $`f`: the odd reflection of a vector field $`G` in a
+datum $`-\operatorname{div}(G)` is Hölder continuous across the hyperplane only when the tangential
+part of $`G` vanishes there.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorems 8.32 and 8.33 (interior and global `C^{1,α}` estimates for weak solutions).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorems 8.32 and 8.33 (interior and global $`C^{1,\alpha}` estimates for weak solutions).
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Chapter 5.
 -/
@@ -79,24 +83,27 @@ namespace PDE
 
 variable {n : ℕ}
 
-/-- **Hölder continuity of the gradient up to a flat boundary.** Let `0 < β < 1` with `β ≤ α`,
-`2 ≤ q` and `β ≤ 1 - (n + 1) / q`. There is a constant `C`, depending only on `n`, `α`, `β`, `q`,
-`λ`, `Λ` and `M`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ`
-be the reflection in the hyperplane `∂H`, with linear part `T`, and let `U` be open with
-`ρ U ⊆ U`. Let `a` be measurable on `U ∩ H`, uniformly elliptic with constants `λ, Λ` on `U` and
-invariant under the reflection, `a(ρ x) = T a(x) T` on `U`, and let `f ∈ L²(U ∩ H) ∩ L^q(U ∩ H)`.
-Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is `a(u, v) = ∫_{U ∩ H} f v` for every `v ∈ H¹₀(U ∩ H)`. If the open
-`R`-thickening of a set `S` lies in `U` and `a` is `α`-Hölder there with constant `K_a`, where
-`K_a R^α ≤ M`, then the precise representative of the gradient of the odd reflection
-`w = u - u ∘ ρ` is `β`-Hölder on `S`, with constant
+/-- *Hölder continuity of the gradient up to a flat boundary.* Let $`0 < \beta < 1` with
+$`\beta \le \alpha`, $`2 \le q` and $`\beta \le 1 - (n + 1) / q`. There is a constant $`C`,
+depending only on {lean}`n`, {lean}`α`, {lean}`β`, {lean}`q`, $`\lambda`, $`\Lambda` and {lean}`M`,
+such that the following holds. Let $`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`,
+let $`\rho` be the reflection in the hyperplane $`\partial H`, with linear part $`T`, and let $`U`
+be open with $`\rho U \subseteq U`. Let $`a` be measurable on $`U \cap H`, uniformly elliptic with
+constants $`\lambda, \Lambda` on $`U` and invariant under the reflection, $`a(\rho x) = T a(x) T` on
+$`U`, and let $`f \in L^2(U \cap H) \cap L^q(U \cap H)`. Let $`u \in H^1(U)` vanish on
+$`U \setminus H` and let its restriction to $`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f`, that is $`a(u, v) = \int_{U \cap H} f v` for every
+$`v \in H^1_0(U \cap H)`. If the open $`R`-thickening of a set $`S` lies in $`U` and $`a` is
+{lean}`α`-Hölder there with constant $`K_a`, where $`K_a R^{\alpha} \le M`, then the precise
+representative of the gradient of the odd reflection $`w = u - u \circ \rho` is {lean}`β`-Hölder on
+$`S`, with constant
 
-`C (R^(1 - (n + 1)/q - β) ‖f‖_{L^q(U ∩ H)} + R^(-(n + 1)/2 - β) ‖∇w‖_{L²(U)})`.
+$`C (R^{1 - (n + 1)/q - \beta} \|f\|_{L^q(U \cap H)} + R^{-(n + 1)/2 - \beta} \|\nabla w\|_{L^2(U)})`.
 
-The gradient `∇w` agrees with `∇u` almost everywhere on `U ∩ H`
-(`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`), and `S` may meet
-the hyperplane: this is the `C^{1,β}` estimate up to the flat part of the boundary of `U ∩ H`, on
-which `u` vanishes.
+The gradient $`\nabla w` agrees with $`\nabla u` almost everywhere on $`U \cap H`
+({name}`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`), and $`S` may
+meet the hyperplane: this is the $`C^{1,\beta}` estimate up to the flat part of the boundary of
+$`U \cap H`, on which $`u` vanishes.
 -/
 theorem
     exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith
@@ -180,19 +187,21 @@ theorem
   rw [mul_left_comm]
   gcongr
 
-/-- **Hölder continuity of the gradient up to a flat boundary for Poisson's equation.** Let
-`0 < β < 1`, `2 ≤ q` and `β ≤ 1 - (n + 1) / q`. There is a constant `C`, depending only on `n`,
-`β` and `q`, such that the following holds. Let `H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be
-the reflection in the hyperplane `∂H` and let `U` be open with `ρ U ⊆ U`. Let
-`f ∈ L²(U ∩ H) ∩ L^q(U ∩ H)`, and let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to
-`U ∩ H` be a weak solution of `-Δu = f`. If the open `R`-thickening of a set `S` lies in `U`, then
-the precise representative of the gradient of the odd reflection `w = u - u ∘ ρ`, which agrees
-with `∇u` almost everywhere on `U ∩ H`, is `β`-Hölder on `S`, with constant
+/-- *Hölder continuity of the gradient up to a flat boundary for Poisson's equation.* Let
+$`0 < \beta < 1`, $`2 \le q` and $`\beta \le 1 - (n + 1) / q`. There is a constant $`C`, depending
+only on {lean}`n`, {lean}`β` and {lean}`q`, such that the following holds. Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H` and let $`U` be open with $`\rho U \subseteq U`. Let
+$`f \in L^2(U \cap H) \cap L^q(U \cap H)`, and let $`u \in H^1(U)` vanish on $`U \setminus H` and
+let its restriction to $`U \cap H` be a weak solution of $`-\Delta u = f`. If the open
+$`R`-thickening of a set $`S` lies in $`U`, then the precise representative of the gradient of the
+odd reflection $`w = u - u \circ \rho`, which agrees with $`\nabla u` almost everywhere on
+$`U \cap H`, is {lean}`β`-Hölder on $`S`, with constant
 
-`C (R^(1 - (n + 1)/q - β) ‖f‖_{L^q(U ∩ H)} + R^(-(n + 1)/2 - β) ‖∇w‖_{L²(U)})`.
+$`C (R^{1 - (n + 1)/q - \beta} \|f\|_{L^q(U \cap H)} + R^{-(n + 1)/2 - \beta} \|\nabla w\|_{L^2(U)})`.
 
-This is the case `a = 1` of
-`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith`:
+This is the case $`a = 1` of
+{name}`exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL_of_holderOnWith`:
 the identity matrix is invariant under every reflection. -/
 theorem exists_holderOnWith_preciseRepresentative_gradient_sub_compHyperplaneReflectionL
     {β : ℝ≥0} (hβ : 0 < β) (hβ1 : β < 1) {q : ℝ≥0∞} (hq : 2 ≤ q)

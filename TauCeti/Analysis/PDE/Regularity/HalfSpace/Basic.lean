@@ -16,102 +16,122 @@ import TauCeti.Analysis.Sobolev.W1p.Symmetry
 import TauCeti.Analysis.Sobolev.W1p.TangentialDerivative
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` regularity and the global `H²` estimate up to the boundary of a half-space
+# $`H^2` regularity and the global $`H^2` estimate up to the boundary of a half-space
 
-Let `Ω = {x | c < ⟪x, ν⟫}` be an open half-space in `ℝⁿ`, let `a` be a coefficient field that is
-uniformly elliptic and bounded on `Ω` and Lipschitz there, and let `u ∈ H¹₀(Ω)` be the weak
-solution of the Dirichlet problem
+Let $`\Omega = \{x \mid c < \langle x, \nu \rangle\}` be an open half-space in $`\mathbb{R}^n`, let
+$`a` be a coefficient field that is uniformly elliptic and bounded on $`\Omega` and Lipschitz there,
+and let $`u \in H^1_0(\Omega)` be the weak solution of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, `u = 0` on `∂Ω`, with `f ∈ L²(Ω)`.
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`, with
+$`f \in L^2(\Omega)`.
 
-This file proves that `u ∈ H²(Ω)`: every second weak derivative of `u` exists and lies in
-`L²(Ω)`, globally on `Ω` and not only on compactly contained subsets, with the global estimate
+This file proves that $`u \in H^2(\Omega)`: every second weak derivative of $`u` exists and lies in
+$`L^2(\Omega)`, globally on $`\Omega` and not only on compactly contained subsets, with the global
+estimate
 
-`‖∂_w ∂_y u‖_{L²(Ω)} ≤ C ‖y‖ ‖w‖ (‖f‖_{L²(Ω)} + K ‖∇u‖_{L²(Ω)}) / λ`, `C = (n + 2)² (1 + Λ / λ)`,
+$`\|\partial_w \partial_y u\|_{L^2(\Omega)} \le C \|y\| \|w\| (\|f\|_{L^2(\Omega)} + K \|\nabla u\|_{L^2(\Omega)}) / \lambda`,
+$`C = (n + 2)^2 (1 + \Lambda / \lambda)`,
 
-where `λ ≤ Λ` are the ellipticity constants, `K` is the Lipschitz constant of `a` and `n` is the
-dimension. The proof uses only that every translation parallel to the hyperplane `⟪x, ν⟫ = 0`
-maps `Ω` into itself, so it also covers slabs and the whole space.
+where $`\lambda \le \Lambda` are the ellipticity constants, $`K` is the Lipschitz constant of $`a`
+and $`n` is the dimension. The proof uses only that every translation parallel to the hyperplane
+$`\langle x, \nu \rangle = 0` maps $`\Omega` into itself, so it also covers slabs and the whole
+space.
 
-This is the model of global `H²` regularity: flattening the boundary of a `C²` domain turns the
+This is the model of global $`H^2` regularity: flattening the boundary of a $`C^2` domain turns the
 equation in each chart into one on a half-space with Lipschitz coefficients.
 
-The file also takes the first step of higher regularity up to the boundary. When the
-coefficients are smooth on a convex such domain, with Lipschitz first derivatives, and `f` has a
-weak derivative in `L²(Ω)` along a direction `τ` parallel to the hyperplane, the derivative
-`∂_τ u` again has zero boundary values and solves a Dirichlet problem with forcing in `L²(Ω)`, so
-the `H²` result applies to it: the third derivatives of `u` with at least one tangential direction
-lie in `L²(Ω)`. The induction on the order, `H^{m+2}` regularity for data in `H^m(Ω)` and
-coefficients of class `C^{m+1}` with bounded derivatives, including `u ∈ H³(Ω)` for
-`f ∈ H¹(Ω)`, is in `TauCeti.Analysis.PDE.Regularity.HalfSpace.HigherOrder.Basic`.
+The file also takes the first step of higher regularity up to the boundary. When the coefficients
+are smooth on a convex such domain, with Lipschitz first derivatives, and $`f` has a weak derivative
+in $`L^2(\Omega)` along a direction $`\tau` parallel to the hyperplane, the derivative
+$`\partial_\tau u` again has zero boundary values and solves a Dirichlet problem with forcing in
+$`L^2(\Omega)`, so the $`H^2` result applies to it: the third derivatives of $`u` with at least one
+tangential direction lie in $`L^2(\Omega)`. The induction on the order, $`H^{m+2}` regularity for
+data in $`H^m(\Omega)` and coefficients of class $`C^{m+1}` with bounded derivatives, including
+$`u \in H^3(\Omega)` for $`f \in H^1(\Omega)`, is in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.HalfSpace.HigherOrder.Basic`.
 
 ## The argument
 
 The proof is the classical one (Evans, §6.3.2, Theorems 4 and 5).
 
-* **Tangential directions.** Translations parallel to `∂Ω` map `Ω` onto itself, so the
-  difference quotients of `u` in such a direction stay in `H¹₀(Ω)` and are admissible test
-  functions. The difference-quotient argument then bounds `∂_τ ∇u` in `L²(Ω)` for every tangential
-  `τ`
-  (`UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`).
-  Since weak derivatives commute, this gives every second derivative except `∂_ν ∂_ν u`.
-* **The normal direction.** Write `Pz = z - (⟪z, ν⟫ / ‖ν‖²) ν` for the projection onto the
-  hyperplane and `ν' = ν / ‖ν‖²`. Against a test function `φ`, splitting
-  `∇φ = ⟪∇φ, ν⟫ ν' + ∑ᵢ ⟪∇φ, P eᵢ⟫ eᵢ` turns the equation into
-  `∫ (∂_ν φ) W + ∑ᵢⱼ ∫ (∂_{P eᵢ} φ) aⁱʲ ∂ⱼu = ∫ f φ`, where `W = ∑ⱼ ⟪ν', a eⱼ⟫ ∂ⱼu`. By the Leibniz
-  rule for Lipschitz factors (`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`) each `aⁱʲ ∂ⱼu`
-  has an `L²` weak derivative in the tangential direction `P eᵢ`, so `W` has an `L²` weak
-  derivative in the direction `ν`. Now `W - ∑ⱼ ⟪ν', a eⱼ⟫ ∂_{P eⱼ}u = ⟪ν', a ν'⟫ ∂_ν u`, and
-  ellipticity gives `⟪ν', a ν'⟫ ≥ λ ‖ν'‖² > 0`. Multiplying by the Lipschitz function
-  `⟪ν', a ν'⟫⁻¹` shows that `∂_ν ∂_ν u` exists in `L²(Ω)`.
-* **Tangential derivatives.** Since `u ∈ H²(Ω)`, the difference quotients of `u` along a tangential
-  `τ` converge to `∂_τ u` in `H¹(Ω)`, so `∂_τ u ∈ H¹₀(Ω)`
-  (`TauCeti.W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn`). Differentiating the equation
-  (`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`) shows that it
-  solves `-∂ᵢ(aⁱʲ ∂ⱼ(∂_τ u)) = ∂_τ f + ∑ᵢⱼ (∂ᵢ∂_τaⁱʲ ∂ⱼu + ∂_τaⁱʲ ∂ᵢ∂ⱼu)`, whose right side lies
-  in `L²(Ω)` because the first two derivatives of the coefficients are bounded on `Ω`.
+* *Tangential directions.* Translations parallel to $`\partial\Omega` map $`\Omega` onto itself, so
+  the difference quotients of $`u` in such a direction stay in $`H^1_0(\Omega)` and are admissible
+  test functions. The difference-quotient argument then bounds $`\partial_\tau \nabla u` in
+  $`L^2(\Omega)` for every tangential $`\tau`
+  ({name (full := TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo)}`UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzOnWith_of_mapsTo`).
+  Since weak derivatives commute, this gives every second derivative except
+  $`\partial_\nu \partial_\nu u`.
+* *The normal direction.* Write $`Pz = z - (\langle z, \nu \rangle / \|\nu\|^2) \nu` for the
+  projection onto the hyperplane and $`\nu' = \nu / \|\nu\|^2`. Against a test function $`\varphi`,
+  splitting
+  $`\nabla\varphi = \langle \nabla\varphi, \nu \rangle \nu' + \sum_i \langle \nabla\varphi, P e_i \rangle e_i`
+  turns the equation into
+  $`\int (\partial_\nu \varphi) W + \sum_{ij} \int (\partial_{P e_i} \varphi) a^{ij} \partial_j u = \int f \varphi`,
+  where $`W = \sum_j \langle \nu', a e_j \rangle \partial_j u`. By the Leibniz rule for Lipschitz
+  factors ({name}`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`) each $`a^{ij} \partial_j u` has
+  an $`L^2` weak derivative in the tangential direction $`P e_i`, so $`W` has an $`L^2` weak
+  derivative in the direction $`\nu`. Now
+  $`W - \sum_j \langle \nu', a e_j \rangle \partial_{P e_j} u = \langle \nu', a \nu' \rangle \partial_\nu u`,
+  and ellipticity gives $`\langle \nu', a \nu' \rangle \ge \lambda \|\nu'\|^2 > 0`. Multiplying by
+  the Lipschitz function $`\langle \nu', a \nu' \rangle^{-1}` shows that
+  $`\partial_\nu \partial_\nu u` exists in $`L^2(\Omega)`.
+* *Tangential derivatives.* Since $`u \in H^2(\Omega)`, the difference quotients of $`u` along a
+  tangential $`\tau` converge to $`\partial_\tau u` in $`H^1(\Omega)`, so
+  $`\partial_\tau u \in H^1_0(\Omega)`
+  ({name}`TauCeti.W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn`). Differentiating the equation
+  ({name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_of_hasWeakLineDerivOn`) shows that
+  it solves
+  $`-\partial_i(a^{ij} \partial_j(\partial_\tau u)) = \partial_\tau f + \sum_{ij} (\partial_i \partial_\tau a^{ij} \partial_j u + \partial_\tau a^{ij} \partial_i \partial_j u)`,
+  whose right side lies in $`L^2(\Omega)` because the first two derivatives of the coefficients are
+  bounded on $`\Omega`.
 
-Every step comes with a bound. The Leibniz rule for a bounded Lipschitz factor bounds the
-derivative of a product (`TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`), and
-for a unit normal the reciprocal `⟪ν, a ν⟫⁻¹` is bounded by `λ⁻¹` and `K / λ²`-Lipschitz. The
-tangential bounds then control `∂_ν ∂_ν u`, and a general pair of directions splits into normal
-and tangential parts.
+Every step comes with a bound. The Leibniz rule for a bounded Lipschitz factor bounds the derivative
+of a product ({name}`TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`), and for a
+unit normal the reciprocal $`\langle \nu, a \nu \rangle^{-1}` is bounded by $`\lambda^{-1}` and
+$`K / \lambda^2`-Lipschitz. The tangential bounds then control $`\partial_\nu \partial_\nu u`, and a
+general pair of directions splits into normal and tangential parts.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo`: on a
-  domain mapped into itself by the translations parallel to a hyperplane, every first derivative
-  of the solution has an `L²(Ω)` weak derivative in every direction, with the global estimate.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`: on such a domain the solution
-  lies in `W^{2,2}(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_halfSpace` and
-  `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_halfSpace`: the half-space case.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo` and
-  `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_halfSpace`: the corresponding
-  second-order graph norm bounds.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo` and its half-space
-  case `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_halfSpace`: every first
-  derivative of the solution lies in `H¹(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo` and its half-space case
-  `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace`: for Lipschitz
-  coefficients, a tangential derivative of the solution lies in `H¹₀(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo`:
+  on a domain mapped into itself by the translations parallel to a hyperplane, every first
+  derivative of the solution has an $`L^2(\Omega)` weak derivative in every direction, with the
+  global estimate.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`: on such a domain the
+  solution lies in $`W^{2,2}(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_halfSpace`
+  and {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_halfSpace`: the half-space
+  case.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_halfSpace`: the
+  corresponding second-order graph norm bounds.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo` and its
+  half-space case
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_halfSpace`: every first
+  derivative of the solution lies in $`H^1(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo` and its half-space
+  case {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace`: for
+  Lipschitz coefficients, a tangential derivative of the solution lies in $`H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`
   and its half-space case
-  `UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_halfSpace`: a
-  tangential derivative of the solution lies in `H¹₀(Ω)` and solves a Dirichlet problem with
-  `L²` forcing.
-* `UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo` and
-  its half-space case
-  `UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_halfSpace`,
-  both in `TauCeti.PDE`: the third derivatives of the solution with a tangential direction lie in
-  `L²(Ω)`.
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_halfSpace)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_halfSpace`:
+  a tangential derivative of the solution lies in $`H^1_0(\Omega)` and solves a Dirichlet problem
+  with $`L^2` forcing.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo`
+  and its half-space case
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_halfSpace)}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_halfSpace`:
+  the third derivatives of the solution with a tangential direction lie in
+  $`L^2(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, Theorems 4 and 5.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, Theorems 4 and 5.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.12.
 -/
 
@@ -131,10 +151,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam c : ℝ} {K : ℝ≥0} {ν : EuclideanSpace ℝ ι}
 
 omit [DecidableEq ι] in
-/-- Splitting the gradient of a test function `φ` along `ν` and the subspace orthogonal to `ν`
-(with `P` the orthogonal projection onto `(ℝ ∙ ν)ᗮ`) turns the energy form `a(u, φ)` into the
-sum of the normal term `∫ (∂_ν φ) ∑ⱼ ⟪ν', a eⱼ⟫ ∂ⱼu` and the tangential terms
-`∑ᵢⱼ ∫ (∂_{P eᵢ} φ) aⁱʲ ∂ⱼu`. -/
+/-- Splitting the gradient of a test function {lean}`φ` along {lean}`ν` and the subspace orthogonal
+to {lean}`ν` (with $`P` the orthogonal projection onto {lean}`(ℝ ∙ ν)ᗮ`) turns the energy form
+$`a(u, \varphi)` into the sum of the normal term
+$`\int (\partial_\nu \varphi) \sum_j \langle \nu', a e_j \rangle \partial_j u` and the tangential
+terms $`\sum_{ij} \int (\partial_{P e_i} \varphi) a^{ij} \partial_j u`. -/
 private theorem setIntegral_energyFormH1_split
     {U : W1p mu Omega 2} {f : Lp ℝ 2 (mu.restrict Omega)}
     (hloc : ∀ p j, LocallyIntegrableOn (fun x => matrixBilinearForm (a x) p
@@ -190,12 +211,13 @@ private theorem setIntegral_energyFormH1_split
     (setIntegral_lineDeriv_smul_eq_integral_lineDeriv_smul φ (P (b i))).symm
 
 omit [DecidableEq ι] in
-/-- **The equation gives a normal derivative.** Let `u ∈ H¹(Ω)` satisfy `a(u, φ) = ∫_Ω f φ` for
-every test function `φ`, where `a` is the energy form of the coefficient field.
-Let `ν' = ν / ‖ν‖²` and let `P` be the orthogonal projection onto the subspace `(ℝ ∙ ν)ᗮ`
-orthogonal to `ν`. If each product `aⁱʲ ∂ⱼu` has a weak derivative `Gᵢⱼ` in the tangential
-direction `P eᵢ`, then `∑ⱼ ⟪ν', a eⱼ⟫ ∂ⱼu` has the weak derivative `-(f + ∑ᵢⱼ Gᵢⱼ)` in the
-direction `ν`. -/
+/-- *The equation gives a normal derivative.* Let $`u \in H^1(\Omega)` satisfy
+$`a(u, \varphi) = \int_{\Omega} f \varphi` for every test function $`\varphi`, where {lean}`a` is
+the energy form of the coefficient field. Let $`\nu' = \nu / \|\nu\|^2` and let $`P` be the
+orthogonal projection onto the subspace {lean}`(ℝ ∙ ν)ᗮ` orthogonal to {lean}`ν`. If each product
+$`a^{ij} \partial_j u` has a weak derivative $`G_{ij}` in the tangential direction $`P e_i`, then
+$`\sum_j \langle \nu', a e_j \rangle \partial_j u` has the weak derivative
+$`-(f + \sum_{ij} G_{ij})` in the direction {lean}`ν`. -/
 private theorem hasWeakLineDerivOn_sum_smul_inner_gradient
     {f : Lp ℝ 2 (mu.restrict Omega)} {U : W1p mu Omega 2}
     (hU : ∀ φ : 𝓓(Omega, ℝ), energyFormH1 a 0 0 U (W1p.ofTestFunctionₗ mu Omega 2 φ) =
@@ -249,10 +271,11 @@ private theorem hasWeakLineDerivOn_sum_smul_inner_gradient
   simp only [htan, Finset.sum_neg_distrib]
   ring
 
-/-- **A coefficient times a first derivative, with a bound.** Let `a` be uniformly elliptic and
-bounded on `Ω` with upper constant `Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω` as a bilinear form.
-If `∂_z u` has a weak derivative of `L²(Ω)` norm at most `C` in the direction `v`, then so does
-`⟪p, a q⟫ ∂_z u`, with norm at most `Λ ‖p‖ ‖q‖ C + K ‖p‖ ‖q‖ ‖v‖ ‖z‖ ‖∇u‖`. -/
+/-- *A coefficient times a first derivative, with a bound.* Let {lean}`a` be uniformly elliptic and
+bounded on $`\Omega` with upper constant $`\Lambda`, with $`x \mapsto a(x)` {lean}`K`-Lipschitz on
+$`\Omega` as a bilinear form. If $`\partial_z u` has a weak derivative of $`L^2(\Omega)` norm at
+most {lean}`C` in the direction {lean}`v`, then so does $`\langle p, a q \rangle \partial_z u`, with
+norm at most $`\Lambda \|p\| \|q\| C + K \|p\| \|q\| \|v\| \|z\| \|\nabla u\|`. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_matrixBilinearForm_smul
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hK : LipschitzOnWith K (fun x => matrixBilinearForm (a x)) Omega) {U : W1p mu Omega 2}
@@ -279,11 +302,12 @@ private theorem exists_norm_le_hasWeakLineDerivOn_matrixBilinearForm_smul
       (eLpNorm_inner_const_le (𝕜 := ℝ) (μ := mu.restrict Omega) (W1p.gradient U) z 2)
   exact add_le_add (mul_le_mul_of_nonneg_left hG₀n hc) (mul_le_mul_of_nonneg_left hz hK')
 
-/-- **Dividing by the normal coefficient.** Let `‖e‖ = 1` and let `a` be uniformly elliptic and
-bounded on `Ω` with constants `λ` and `Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω` as a bilinear
-form. If `⟪e, a e⟫ ∂_e u` has the weak derivative `R ∈ L²(Ω)` in the direction `e`, then `∂_e u`
-has a weak derivative in the direction `e` of `L²(Ω)` norm at most
-`‖R‖ / λ + Λ K ‖∇u‖ / λ²`. -/
+/-- *Dividing by the normal coefficient.* Let $`\|e\| = 1` and let {lean}`a` be uniformly elliptic
+and bounded on $`\Omega` with constants $`\lambda` and $`\Lambda`, with $`x \mapsto a(x)`
+{lean}`K`-Lipschitz on $`\Omega` as a bilinear form. If $`\langle e, a e \rangle \partial_e u` has
+the weak derivative $`R \in L^2(\Omega)` in the direction {lean}`e`, then $`\partial_e u` has a weak
+derivative in the direction {lean}`e` of $`L^2(\Omega)` norm at most
+$`\|R\| / \lambda + \Lambda K \|\nabla u\| / \lambda^2`. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_of_matrixBilinearForm_mul
     {e : EuclideanSpace ℝ ι} (he : ‖e‖ = 1)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -335,9 +359,9 @@ private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_of_matrixBiline
     simp only [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hne, one_mul]
 
 omit [DecidableEq ι] [mu.IsAddHaarMeasure] in
-/-- The combination `-(f + ∑ᵢ ∑ⱼ Gᵢⱼ) - ∑ⱼ Tⱼ` of elements of `L²(Ω)` with `‖Gᵢⱼ‖ ≤ D` and
-`‖Tⱼ‖ ≤ D` has norm at most `‖f‖ + n (n + 1) D`, and is represented by the pointwise
-combination. -/
+/-- The combination $`-(f + \sum_i \sum_j G_{ij}) - \sum_j T_j` of elements of $`L^2(\Omega)` with
+$`\|G_{ij}\| \le D` and $`\|T_j\| \le D` has norm at most $`\|f\| + n (n + 1) D`, and is represented
+by the pointwise combination. -/
 private theorem exists_norm_le_ae_eq_neg_add_sum_sub_sum (f : Lp ℝ 2 (mu.restrict Omega))
     (G : ι → ι → Lp ℝ 2 (mu.restrict Omega)) (T : ι → Lp ℝ 2 (mu.restrict Omega)) {D : ℝ}
     (hG : ∀ i j, ‖G i j‖ ≤ D) (hT : ∀ j, ‖T j‖ ≤ D) :
@@ -365,16 +389,17 @@ private theorem exists_norm_le_ae_eq_neg_add_sum_sub_sum (f : Lp ℝ 2 (mu.restr
       Lp.coeFn_fun_finsetSum Finset.univ T, ae_all_iff.2 hGs] with x h1 h2 h3 h4 h5 h6
     simp only [h1, Pi.sub_apply, h2, Pi.neg_apply, h3, Pi.add_apply, h4, h5, h6]
 
-/-- **The normal second derivative, with a bound.** Let `‖e‖ = 1`, let `a` be uniformly elliptic
-and bounded on `Ω` with constants `λ` and `Λ`, with `x ↦ a(x)` `K`-Lipschitz on `Ω` as a bilinear
-form, and let `u ∈ H¹(Ω)` satisfy `a(u, φ) = ∫_Ω f φ` for every test function `φ`. Suppose that
-for all `y` and every `τ` orthogonal to `e`, the derivative `∂_y u` has a weak derivative in the
-direction `τ` of `L²(Ω)` norm at most `‖y‖ ‖τ‖ M`. Then `∂_e u` has a weak derivative in the
-direction `e` of `L²(Ω)` norm at most
+/-- *The normal second derivative, with a bound.* Let $`\|e\| = 1`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega` with constants $`\lambda` and $`\Lambda`, with $`x \mapsto a(x)`
+{lean}`K`-Lipschitz on $`\Omega` as a bilinear form, and let $`u \in H^1(\Omega)` satisfy
+$`a(u, \varphi) = \int_{\Omega} f \varphi` for every test function $`\varphi`. Suppose that for all
+$`y` and every $`\tau` orthogonal to {lean}`e`, the derivative $`\partial_y u` has a weak derivative
+in the direction $`\tau` of $`L^2(\Omega)` norm at most $`\|y\| \|\tau\| M`. Then $`\partial_e u`
+has a weak derivative in the direction {lean}`e` of $`L^2(\Omega)` norm at most
 
-`(‖f‖ + n (n + 1) (Λ M + K ‖∇u‖)) / λ + Λ K ‖∇u‖ / λ²`,
+$`(\|f\| + n (n + 1) (\Lambda M + K \|\nabla u\|)) / \lambda + \Lambda K \|\nabla u\| / \lambda^2`,
 
-where `n` is the dimension. -/
+where $`n` is the dimension. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal
     {e : EuclideanSpace ℝ ι} (he : ‖e‖ = 1)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -440,8 +465,8 @@ private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal
   exact ⟨G', hG'n.trans (add_le_add_left (div_le_div_of_nonneg_right hRn ha.pos.le) _), hG'⟩
 
 omit [Fintype ι] [DecidableEq ι] [mu.IsAddHaarMeasure] in
-/-- The combination `t • G₁ + G₂` of elements of `L²(Ω)` has norm at most `‖t‖ ‖G₁‖ + ‖G₂‖`, and is
-represented by the pointwise combination. -/
+/-- The combination $`t \cdot G_1 + G_2` of elements of $`L^2(\Omega)` has norm at most
+$`\|t\| \|G_1\| + \|G_2\|`, and is represented by the pointwise combination. -/
 private theorem exists_norm_le_ae_eq_smul_add (t : ℝ) (G₁ G₂ : Lp ℝ 2 (mu.restrict Omega)) :
     ∃ G : Lp ℝ 2 (mu.restrict Omega), ‖G‖ ≤ ‖t‖ * ‖G₁‖ + ‖G₂‖ ∧
       (G : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega] fun x => t • G₁ x + G₂ x := by
@@ -450,11 +475,12 @@ private theorem exists_norm_le_ae_eq_smul_add (t : ℝ) (G₁ G₂ : Lp ℝ 2 (m
   rw [h1, Pi.add_apply, h2, Pi.smul_apply]
 
 omit [DecidableEq ι] in
-/-- **Second derivatives from the normal and the tangential ones.** Let `‖e‖ = 1` and `0 ≤ M`.
-Suppose that `∂_e u` has a weak derivative of `L²(Ω)` norm at most `C` in the direction `e`, and
-that for all `y` and every `τ` orthogonal to `e` the derivative `∂_y u` has a weak derivative of
-`L²(Ω)` norm at most `‖y‖ ‖τ‖ M` in the direction `τ`. Then for every `y` the derivative `∂_y u`
-has a weak derivative of `L²(Ω)` norm at most `‖y‖ (C + M)` in the direction `e`. -/
+/-- *Second derivatives from the normal and the tangential ones.* Let $`\|e\| = 1` and $`0 \le M`.
+Suppose that $`\partial_e u` has a weak derivative of $`L^2(\Omega)` norm at most {lean}`C` in the
+direction {lean}`e`, and that for all {lean}`y` and every $`\tau` orthogonal to {lean}`e` the
+derivative $`\partial_y u` has a weak derivative of $`L^2(\Omega)` norm at most $`\|y\| \|\tau\| M`
+in the direction $`\tau`. Then for every {lean}`y` the derivative $`\partial_y u` has a weak
+derivative of $`L^2(\Omega)` norm at most $`\|y\| (C + M)` in the direction {lean}`e`. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal_of_tangential
     {e : EuclideanSpace ℝ ι} (he : ‖e‖ = 1) {U : W1p mu Omega 2} {C M : ℝ} (hM : 0 ≤ M)
     {Gee : Lp ℝ 2 (mu.restrict Omega)} (hGeen : ‖Gee‖ ≤ C)
@@ -488,10 +514,11 @@ private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal_of_tange
     _ = _ := by ring
 
 omit [DecidableEq ι] in
-/-- **Second derivatives in every pair of directions.** Under the hypotheses of
-`exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal_of_tangential`, for all `y` and `w` the
-derivative `∂_y u` has a weak derivative of `L²(Ω)` norm at most `‖y‖ ‖w‖ (C + 2 M)` in the
-direction `w`: split `w` into its components along `e` and orthogonal to `e`. -/
+/-- *Second derivatives in every pair of directions.* Under the hypotheses of
+{name}`exists_norm_le_hasWeakLineDerivOn_inner_gradient_normal_of_tangential`, for all {lean}`y` and
+{lean}`w` the derivative $`\partial_y u` has a weak derivative of $`L^2(\Omega)` norm at most
+$`\|y\| \|w\| (C + 2 M)` in the direction {lean}`w`: split {lean}`w` into its components along
+{lean}`e` and orthogonal to {lean}`e`. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_of_normal_of_tangential
     {e : EuclideanSpace ℝ ι} (he : ‖e‖ = 1) {U : W1p mu Omega 2} {C M : ℝ} (hM : 0 ≤ M)
     {Gee : Lp ℝ 2 (mu.restrict Omega)} (hGeen : ‖Gee‖ ≤ C)
@@ -521,8 +548,8 @@ private theorem exists_norm_le_hasWeakLineDerivOn_inner_gradient_of_normal_of_ta
   calc ‖⟪w, e⟫_ℝ‖ * ‖G₁‖ + ‖G₂‖ ≤ ‖w‖ * (‖y‖ * (C + M)) + ‖y‖ * ‖w‖ * M := by gcongr
     _ = _ := by ring
 
-/-- The constant of the global `H²` estimate: with `M = (F + Kg) / λ`, the bound of the normal
-second derivative plus `2 M` is at most `(n + 2)² (1 + Λ / λ) M`. -/
+/-- The constant of the global $`H^2` estimate: with $`M = (F + \mathit{Kg}) / \lambda`, the bound
+of the normal second derivative plus $`2 M` is at most $`(n + 2)^2 (1 + \Lambda / \lambda) M`. -/
 private theorem add_two_mul_le_sq_mul {N lam Lam F Kg : ℝ} (hN : 0 ≤ N) (hlam : 0 < lam)
     (hLam : 0 ≤ Lam) (hF : 0 ≤ F) (hKg : 0 ≤ Kg) :
     (F + N * (N + 1) * (Lam * ((F + Kg) / lam) + Kg)) / lam + Lam * Kg / lam ^ 2 +
@@ -550,18 +577,21 @@ private theorem add_two_mul_le_sq_mul {N lam Lam F Kg : ℝ} (hN : 0 ≤ N) (hla
       _ = L * M * lam ^ 2 := by rw [← hLl]; ring
   nlinarith [mul_nonneg (mul_nonneg hN hM) (_root_.add_nonneg hL zero_le_one)]
 
-/-- **The global `H²` estimate up to the boundary.** Let `ν ≠ 0` and let `Ω` be mapped into
-itself by every translation orthogonal to `ν`, as a half-space `{x | c < ⟪x, ν⟫}` or a slab is.
-Let `a` be uniformly elliptic and bounded on `Ω` with constants `λ` and `Λ`, with `x ↦ a(x)`
-`K`-Lipschitz on `Ω` as a bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`. Then for all `y` and `w` the derivative `∂_y u = ⟪∇u, y⟫` has
-a weak derivative `∂_w ∂_y u` in the direction `w` that lies in `L²(Ω)`, with
+/-- *The global $`H^2` estimate up to the boundary.* Let $`\nu \ne 0` and let $`\Omega` be mapped
+into itself by every translation orthogonal to {lean}`ν`, as a half-space
+$`\{x \mid c < \langle x, \nu \rangle\}` or a slab is. Let {lean}`a` be uniformly elliptic and
+bounded on $`\Omega` with constants $`\lambda` and $`\Lambda`, with $`x \mapsto a(x)`
+{lean}`K`-Lipschitz on $`\Omega` as a bilinear form, and let $`u \in H^1_0(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f` with $`f \in L^2(\Omega)`. Then for all
+{lean}`y` and {lean}`w` the derivative $`\partial_y u = \langle \nabla u, y \rangle` has a weak
+derivative $`\partial_w \partial_y u` in the direction {lean}`w` that lies in $`L^2(\Omega)`, with
 
-`‖∂_w ∂_y u‖_{L²(Ω)} ≤ (n + 2)² (1 + Λ / λ) ‖y‖ ‖w‖ (‖f‖_{L²(Ω)} + K ‖∇u‖_{L²(Ω)}) / λ`,
+$`\|\partial_w \partial_y u\|_{L^2(\Omega)} \le (n + 2)^2 (1 + \Lambda / \lambda) \|y\| \|w\| (\|f\|_{L^2(\Omega)} + K \|\nabla u\|_{L^2(\Omega)}) / \lambda`,
 
-where `n` is the dimension. The estimate is global on `Ω`, up to the boundary, and its constant
-depends only on `n`, `λ` and `Λ`; no regularity of `∂Ω` is assumed. On the whole space it is
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`,
+where $`n` is the dimension. The estimate is global on $`\Omega`, up to the boundary, and its
+constant depends only on $`n`, $`\lambda` and $`\Lambda`; no regularity of $`\partial\Omega` is
+assumed. On the whole space it is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_lipschitzWith`,
 with a better constant. -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo (hν : ν ≠ 0)
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
@@ -644,13 +674,15 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo (hν : ν
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       ring
 
-/-- **`H²` regularity up to the boundary.** Let `ν ≠ 0` and let `Ω` be mapped into itself by every
-translation orthogonal to `ν`, as a half-space `{x | c < ⟪x, ν⟫}` or a slab is. Let `a` be
-uniformly elliptic and bounded on `Ω`, with `x ↦ a(x)` Lipschitz on `Ω` as a bilinear form, and
-let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`, that is, of the
-Dirichlet problem with zero boundary values. Then `u` is the first-order part of an element of
-`W^{2,2}(Ω)`: its second weak derivatives lie in `L²(Ω)` up to the boundary. The quantitative
-form is `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo`. -/
+/-- *$`H^2` regularity up to the boundary.* Let $`\nu \ne 0` and let $`\Omega` be mapped into itself
+by every translation orthogonal to {lean}`ν`, as a half-space
+$`\{x \mid c < \langle x, \nu \rangle\}` or a slab is. Let {lean}`a` be uniformly elliptic and
+bounded on $`\Omega`, with $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form, and let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(\Omega)`, that is, of the Dirichlet problem with zero boundary values. Then {lean}`u` is
+the first-order part of an element of $`W^{2,2}(\Omega)`: its second weak derivatives lie in
+$`L^2(\Omega)` up to the boundary. The quantitative form is
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_mapsTo`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo (hν : ν ≠ 0)
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -660,16 +692,18 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo (hν : ν ≠ 0)
     ∃ U : Wkp mu Omega 2 2, Wkp.lowerOrder 1 U = (u : W1p mu Omega 2) :=
   (ha.exists_lowerOrder_eq_and_norm_le_of_mapsTo hν hΩ hK hu).imp fun _ h => h.1
 
-/-- **The global `H²` estimate up to the boundary of a half-space.** Let `Ω = {x | c < ⟪x, ν⟫}`
-with `ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω` with constants `λ` and `Λ`, with
-`x ↦ a(x)` `K`-Lipschitz on `Ω` as a bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`. Then for all `y` and `w` the derivative `∂_y u = ⟪∇u, y⟫` has
-a weak derivative `∂_w ∂_y u` in the direction `w` that lies in `L²(Ω)`, with
+/-- *The global $`H^2` estimate up to the boundary of a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega` with constants $`\lambda` and $`\Lambda`, with $`x \mapsto a(x)`
+{lean}`K`-Lipschitz on $`\Omega` as a bilinear form, and let $`u \in H^1_0(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f` with $`f \in L^2(\Omega)`. Then for all
+{lean}`y` and {lean}`w` the derivative $`\partial_y u = \langle \nabla u, y \rangle` has a weak
+derivative $`\partial_w \partial_y u` in the direction {lean}`w` that lies in $`L^2(\Omega)`, with
 
-`‖∂_w ∂_y u‖_{L²(Ω)} ≤ (n + 2)² (1 + Λ / λ) ‖y‖ ‖w‖ (‖f‖_{L²(Ω)} + K ‖∇u‖_{L²(Ω)}) / λ`,
+$`\|\partial_w \partial_y u\|_{L^2(\Omega)} \le (n + 2)^2 (1 + \Lambda / \lambda) \|y\| \|w\| (\|f\|_{L^2(\Omega)} + K \|\nabla u\|_{L^2(\Omega)}) / \lambda`,
 
-where `n` is the dimension. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo`. -/
+where $`n` is the dimension. This is the half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo`. -/
 theorem UniformlyEllipticOn.exists_norm_le_hasWeakLineDerivOn_gradient_of_halfSpace (hν : ν ≠ 0)
     (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -697,13 +731,14 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_and_norm_le_of_halfSpace (hν :
   ha.exists_lowerOrder_eq_and_norm_le_of_mapsTo hν
     (fun _ hτ => TauCeti.mapsTo_add_smul_of_halfSpace hΩ hτ) hK hu
 
-/-- **`H²` regularity up to the boundary of a half-space.** Let `Ω = {x | c < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω`, with `x ↦ a(x)` Lipschitz on `Ω` as a
-bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with
-`f ∈ L²(Ω)`, that is, of the Dirichlet problem with zero boundary values. Then `u` is the
-first-order part of an element of `W^{2,2}(Ω)`: its second weak derivatives lie in `L²(Ω)` up to
-the boundary. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`. -/
+/-- *$`H^2` regularity up to the boundary of a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form,
+and let $`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(\Omega)`, that is, of the Dirichlet problem with zero boundary values. Then {lean}`u` is
+the first-order part of an element of $`W^{2,2}(\Omega)`: its second weak derivatives lie in
+$`L^2(\Omega)` up to the boundary. This is the half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`. -/
 theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_halfSpace (hν : ν ≠ 0)
     (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -714,10 +749,12 @@ theorem UniformlyEllipticOn.exists_lowerOrder_eq_of_halfSpace (hν : ν ≠ 0)
   (ha.exists_lowerOrder_eq_and_norm_le_of_halfSpace hν hΩ hK hu).imp fun _ h => h.1
 
 omit [DecidableEq ι] in
-/-- The forcing term `g + ∑ᵢⱼ (∂ᵢ∂_τaⁱʲ ∂ⱼu + ∂_τaⁱʲ ∂ᵢ∂ⱼu)` of the equation differentiated along
-`τ` lies in `L²(Ω)` when the first two derivatives of the coefficients are bounded on `Ω`, given
-by the Lipschitz bounds on `a` and on the first derivatives of its entries. Here `∂ᵢ∂ⱼu` is
-`⟪∇(D j), eᵢ⟫` for given `D j ∈ H¹(Ω)`. -/
+/-- The forcing term
+$`g + \sum_{ij} (\partial_i \partial_\tau a^{ij} \partial_j u + \partial_\tau a^{ij} \partial_i \partial_j u)`
+of the equation differentiated along {lean}`τ` lies in $`L^2(\Omega)` when the first two derivatives
+of the coefficients are bounded on $`\Omega`, given by the Lipschitz bounds on {lean}`a` and on the
+first derivatives of its entries. Here $`\partial_i \partial_j u` is
+$`\langle \nabla(D(j)), e_i \rangle` for given $`D j \in H^1(\Omega)`. -/
 private theorem memLp_add_sum_sum_fderiv_mul_inner_gradient
     (hK : LipschitzOnWith K (fun x => matrixBilinearForm (a x)) Omega)
     (hsmooth : ∀ i j, ContDiffOn ℝ ∞ (fun x => a x i j) Omega) {K' : ℝ≥0}
@@ -768,13 +805,14 @@ private theorem memLp_add_sum_sum_fderiv_mul_inner_gradient
       (hmul _ (hc1 i j) (hd1 i j) ((Lp.memLp _).inner_const _)))
 
 omit [DecidableEq ι] in
-/-- **The differentiated equation has forcing in `L²(Ω)`.** Let `a` have entries smooth on `Ω`,
-`x ↦ a(x)` Lipschitz on `Ω` as a bilinear form and the first derivatives of its entries Lipschitz
-on `Ω`, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`. Suppose that the first
-derivatives `∂ⱼu = D j` lie in `H¹(Ω)`, and that along a direction `e` the derivative `∂_e u = d`
-lies in `H¹(Ω)` and `f ∈ L²(Ω)` has a weak derivative `g ∈ L²(Ω)`. Then `d` solves
-`-∂ᵢ(aⁱʲ ∂ⱼd) = F` against test functions, for some `F ∈ L²(Ω)`. No boundary condition on `d` is
-needed. -/
+/-- *The differentiated equation has forcing in $`L^2(\Omega)`.* Let {lean}`a` have entries smooth
+on $`\Omega`, $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form and the first derivatives
+of its entries Lipschitz on $`\Omega`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f`. Suppose that the first derivatives $`\partial_j u = D(j)`
+lie in $`H^1(\Omega)`, and that along a direction {lean}`e` the derivative $`\partial_e u = d` lies
+in $`H^1(\Omega)` and $`f \in L^2(\Omega)` has a weak derivative $`g \in L^2(\Omega)`. Then
+{lean}`d` solves $`-\partial_i(a^{ij} \partial_j d) = F` against test functions, for some
+$`F \in L^2(\Omega)`. No boundary condition on {lean}`d` is needed. -/
 private theorem exists_forall_energyFormH1_ofTestFunctionₗ_eq_of_hasWeakLineDerivOn
     (hK : LipschitzOnWith K (fun x => matrixBilinearForm (a x)) Omega)
     (hsmooth : ∀ i j, ContDiffOn ℝ ∞ (fun x => a x i j) Omega) {K' : ℝ≥0}
@@ -794,9 +832,10 @@ private theorem exists_forall_energyFormH1_ofTestFunctionₗ_eq_of_hasWeakLineDe
     (fun i j => (hsmooth i j).of_le (by simp)) hu.energyFormH1_ofTestFunctionₗ hd hD hf φ]
   exact integral_congr_ae (hF.coeFn_toLp.mono fun x hx => congrArg (· * φ x) hx.symm)
 
-/-- **First derivatives lie in `H¹(Ω)`.** Under the hypotheses of
-`UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`, for every direction `v` the weak derivative
-`∂ᵥu` of the solution `u ∈ H¹₀(Ω)` exists and lies in `H¹(Ω)`, since `u ∈ H²(Ω)`. -/
+/-- *First derivatives lie in $`H^1(\Omega)`.* Under the hypotheses of
+{name}`UniformlyEllipticOn.exists_lowerOrder_eq_of_mapsTo`, for every direction {lean}`v` the weak
+derivative $`\partial_v u` of the solution $`u \in H^1_0(\Omega)` exists and lies in $`H^1(\Omega)`,
+since $`u \in H^2(\Omega)`. -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo (hν : ν ≠ 0)
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -810,12 +849,14 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo (hν : ν �
   rw [Wkp.value_succ, hU, Wkp.value_one, Wkp.value_one (u : W1p mu Omega 2)] at hd
   exact ⟨d, hd⟩
 
-/-- **First derivatives lie in `H¹` up to the boundary of a half-space.** Let
-`Ω = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω`, with
-`x ↦ a(x)` Lipschitz on `Ω` as a bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`. Then for every direction `v`, normal ones included, the weak
-derivative `∂ᵥu` exists and lies in `H¹(Ω)`. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo`. -/
+/-- *First derivatives lie in $`H^1` up to the boundary of a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form,
+and let $`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(\Omega)`. Then for every direction {lean}`v`, normal ones included, the weak derivative
+$`\partial_v u` exists and lies in $`H^1(\Omega)`. This is the half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_mapsTo`.
+-/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_halfSpace (hν : ν ≠ 0)
     (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -827,12 +868,14 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_w1p_of_halfSpace (hν : ν
   ha.exists_hasWeakLineDerivOn_w1p_of_mapsTo hν
     (fun _ hτ => TauCeti.mapsTo_add_smul_of_halfSpace hΩ hτ) hK hu v
 
-/-- **Tangential derivatives have zero boundary values.** Let `ν ≠ 0` and let `Ω` be convex and
-mapped into itself by every translation orthogonal to `ν`, as a half-space `{x | c < ⟪x, ν⟫}` or a
-slab is. Let `a` be uniformly elliptic and bounded on `Ω`, with `x ↦ a(x)` Lipschitz on `Ω` as a
-bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`.
-Then for every tangential direction `τ`, orthogonal to `ν`, the weak derivative `∂_τ u` exists and
-lies in `H¹₀(Ω)`. -/
+/-- *Tangential derivatives have zero boundary values.* Let $`\nu \ne 0` and let $`\Omega` be convex
+and mapped into itself by every translation orthogonal to {lean}`ν`, as a half-space
+$`\{x \mid c < \langle x, \nu \rangle\}` or a slab is. Let {lean}`a` be uniformly elliptic and
+bounded on $`\Omega`, with $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form, and let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(\Omega)`. Then for every tangential direction {lean}`τ`, orthogonal to {lean}`ν`, the
+weak derivative $`\partial_\tau u` exists and lies in $`H^1_0(\Omega)`.
+-/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo (hν : ν ≠ 0)
     (hΩc : Convex ℝ (Omega : Set (EuclideanSpace ℝ ι)))
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
@@ -851,12 +894,14 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo (hν : ν ≠ 0)
   exact ⟨⟨d, W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn (by simp) hΩc (hΩ τ hτ) b u.property
     hD hd⟩, hd⟩
 
-/-- **Tangential derivatives have zero boundary values on a half-space.** Let
-`Ω = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω`, with
-`x ↦ a(x)` Lipschitz on `Ω` as a bilinear form, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(Ω)`. Then for every `τ` parallel to the boundary hyperplane, the
-weak derivative `∂_τ u` exists and lies in `H¹₀(Ω)`. This is the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo`. -/
+/-- *Tangential derivatives have zero boundary values on a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with $`x \mapsto a(x)` Lipschitz on $`\Omega` as a bilinear form,
+and let $`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(\Omega)`. Then for every {lean}`τ` parallel to the boundary hyperplane, the weak
+derivative $`\partial_\tau u` exists and lies in $`H^1_0(\Omega)`. This is the half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_mapsTo`.
+-/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace (hν : ν ≠ 0)
     (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -868,15 +913,17 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_of_halfSpace (hν : ν ≠
   ha.exists_hasWeakLineDerivOn_of_mapsTo hν (TauCeti.convex_of_halfSpace hΩ)
     (fun _ hτ => TauCeti.mapsTo_add_smul_of_halfSpace hΩ hτ) hK hu hτ
 
-/-- **The tangential derivative solves the differentiated Dirichlet problem.** Let `ν ≠ 0` and let
-`Ω` be convex and mapped into itself by every translation orthogonal to `ν`, as a half-space
-`{x | c < ⟪x, ν⟫}` or a slab is. Let `a` be uniformly elliptic and bounded on `Ω`, with entries
-smooth on `Ω`, `x ↦ a(x)` Lipschitz on `Ω` as a bilinear form and the first derivatives of its
-entries Lipschitz on `Ω`. Let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, and let `τ`
-be orthogonal to `ν`, a tangential direction, along which `f ∈ L²(Ω)` has a weak derivative in
-`L²(Ω)`. Then the weak derivative `∂_τ u` lies in `H¹₀(Ω)` and is itself a weak solution of a
-Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼ(∂_τ u)) = F` for some `F ∈ L²(Ω)`. No regularity of `∂Ω` is
-assumed. -/
+/-- *The tangential derivative solves the differentiated Dirichlet problem.* Let $`\nu \ne 0` and
+let $`\Omega` be convex and mapped into itself by every translation orthogonal to {lean}`ν`, as a
+half-space $`\{x \mid c < \langle x, \nu \rangle\}` or a slab is. Let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with entries smooth on $`\Omega`, $`x \mapsto a(x)` Lipschitz on
+$`\Omega` as a bilinear form and the first derivatives of its entries Lipschitz on $`\Omega`. Let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`, and let
+{lean}`τ` be orthogonal to {lean}`ν`, a tangential direction, along which $`f \in L^2(\Omega)` has a
+weak derivative in $`L^2(\Omega)`. Then the weak derivative $`\partial_\tau u` lies in
+$`H^1_0(\Omega)` and is itself a weak solution of a Dirichlet problem
+$`-\partial_i(a^{ij} \partial_j(\partial_\tau u)) = F` for some $`F \in L^2(\Omega)`. No regularity
+of $`\partial\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo
     (hν : ν ≠ 0) (hΩc : Convex ℝ (Omega : Set (EuclideanSpace ℝ ι)))
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
@@ -911,14 +958,16 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichle
     (fun x hx => ha.upper_bound hx) (fun _ _ => by simp) (fun _ _ => by simp)
   exact (isWeakSolutionDirichlet_iff_forall_testFunction hcoeff _ _).2 hF
 
-/-- **The tangential derivative solves the differentiated Dirichlet problem on a half-space.** Let
-`Ω = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω`, with entries
-smooth on `Ω`, `x ↦ a(x)` Lipschitz on `Ω` as a bilinear form and the first derivatives of its
-entries Lipschitz on `Ω`, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`. If `τ` is
-parallel to the boundary hyperplane and `f ∈ L²(Ω)` has a weak derivative in `L²(Ω)` along `τ`,
-then `∂_τ u ∈ H¹₀(Ω)` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼ(∂_τ u)) = F` for some `F ∈ L²(Ω)`. This is
-the half-space case of
-`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`.
+/-- *The tangential derivative solves the differentiated Dirichlet problem on a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with entries smooth on $`\Omega`, $`x \mapsto a(x)` Lipschitz on
+$`\Omega` as a bilinear form and the first derivatives of its entries Lipschitz on $`\Omega`, and
+let $`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`. If
+{lean}`τ` is parallel to the boundary hyperplane and $`f \in L^2(\Omega)` has a weak derivative in
+$`L^2(\Omega)` along {lean}`τ`, then $`\partial_\tau u \in H^1_0(\Omega)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j(\partial_\tau u)) = F` for some $`F \in L^2(\Omega)`. This is the
+half-space case of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`.
 -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_halfSpace
     (hν : ν ≠ 0) (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)
@@ -936,12 +985,13 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichle
     (TauCeti.convex_of_halfSpace hΩ) (fun _ hτ => TauCeti.mapsTo_add_smul_of_halfSpace hΩ hτ) hK
     hsmooth hK' hu hτ hf
 
-/-- **Third derivatives with a tangential direction.** Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`,
-the weak derivative `∂_τ u ∈ H¹₀(Ω)` of the solution along a tangential direction `τ` has second
-weak derivatives in `L²(Ω)` up to the boundary: for all `y` and `z`, `∂_y ∂_τ u = ⟪∇(∂_τ u), y⟫`
-has a weak derivative in the direction `z` that lies in `L²(Ω)`. These are the third derivatives
-of `u` with at least one tangential direction. -/
+/-- *Third derivatives with a tangential direction.* Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_isWeakSolutionDirichlet_of_mapsTo`,
+the weak derivative $`\partial_\tau u \in H^1_0(\Omega)` of the solution along a tangential
+direction {lean}`τ` has second weak derivatives in $`L^2(\Omega)` up to the boundary: for all $`y`
+and $`z`, $`\partial_y \partial_\tau u = \langle \nabla(\partial_\tau u), y \rangle` has a weak
+derivative in the direction $`z` that lies in $`L^2(\Omega)`. These are the third derivatives of
+{lean}`u` with at least one tangential direction. -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo
     (hν : ν ≠ 0) (hΩc : Convex ℝ (Omega : Set (EuclideanSpace ℝ ι)))
     (hΩ : ∀ τ, ⟪τ, ν⟫_ℝ = 0 → ∀ t : ℝ, MapsTo (· + t • τ) Omega Omega)
@@ -963,13 +1013,15 @@ theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gra
     (ha.exists_norm_le_hasWeakLineDerivOn_gradient_of_mapsTo hν hΩ hK hwsol y z).imp
       fun _ h => h.2⟩
 
-/-- **Third derivatives with a tangential direction up to the boundary of a half-space.** Let
-`Ω = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`, let `a` be uniformly elliptic and bounded on `Ω`, with entries
-smooth on `Ω`, `x ↦ a(x)` Lipschitz on `Ω` as a bilinear form and the first derivatives of its
-entries Lipschitz on `Ω`, and let `u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`. If `τ` is
-parallel to the boundary hyperplane and `f ∈ L²(Ω)` has a weak derivative `g ∈ L²(Ω)` along `τ`,
-then `∂_τ u ∈ H¹₀(Ω)` and its second weak derivatives lie in `L²(Ω)`. This is the half-space
-case of `UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo`.
+/-- *Third derivatives with a tangential direction up to the boundary of a half-space.* Let
+$`\Omega = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let {lean}`a` be uniformly
+elliptic and bounded on $`\Omega`, with entries smooth on $`\Omega`, $`x \mapsto a(x)` Lipschitz on
+$`\Omega` as a bilinear form and the first derivatives of its entries Lipschitz on $`\Omega`, and
+let $`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`. If
+{lean}`τ` is parallel to the boundary hyperplane and $`f \in L^2(\Omega)` has a weak derivative
+$`g \in L^2(\Omega)` along {lean}`τ`, then $`\partial_\tau u \in H^1_0(\Omega)` and its second weak
+derivatives lie in $`L^2(\Omega)`. This is the half-space case of
+{name}`UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_mapsTo`.
 -/
 theorem UniformlyEllipticOn.exists_hasWeakLineDerivOn_and_hasWeakLineDerivOn_gradient_of_halfSpace
     (hν : ν ≠ 0) (hΩ : ∀ x, x ∈ Omega ↔ c < ⟪x, ν⟫_ℝ)

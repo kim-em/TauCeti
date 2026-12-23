@@ -10,46 +10,51 @@ public import TauCeti.Topology.Instances.Matrix
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Calderón–Zygmund estimate in `W^{2,p}(ℝⁿ)` for uniformly continuous coefficients
+# The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^n)` for uniformly continuous coefficients
 
-Let `1 < p < ∞`. This file proves the global `W^{2,p}` estimate on the whole space for
-strong solutions of a non-divergence-form equation `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f` whose coefficients are
-uniformly elliptic, bounded and uniformly continuous: there is a constant `C` such that every
-`u ∈ W^{2,p}(ℝⁿ)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝⁿ)` almost everywhere satisfies
+Let $`1 < p < \infty`. This file proves the global $`W^{2,p}` estimate on the whole space for strong
+solutions of a non-divergence-form equation $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f` whose
+coefficients are uniformly elliptic, bounded and uniformly continuous: there is a constant $`C` such
+that every $`u \in W^{2,p}(\mathbb{R}^n)` with
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f \in L^p(\mathbb{R}^n)` almost everywhere satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} + ‖u‖_{Lᵖ})`,
+$`\|D^2u\|_{L^p} \le C (\|f\|_{L^p} + \|u\|_{L^p})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`.
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`.
 
-The dependence of `C` on the coefficients is explicit
-(`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_dist_lt_abs_sub_le`). There
-are `C₀` and `δ > 0`, depending only on `n` and `p`, such that if `λ ‖ξ‖² ≤ ξᵀ a(x) ξ` with
-`0 < λ`, `|aᵢⱼ(x)| ≤ Λ`, and the entries of `a` vary by at most `δ λ` between points at distance
-less than `ρ`, then
+The dependence of $`C` on the coefficients is explicit
+({forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_dist_lt_abs_sub_le`).
+There are $`C_0` and $`\delta > 0`, depending only on $`n` and $`p`, such that if
+$`\lambda \|\xi\|^2 \le \xi^T a(x) \xi` with $`0 < \lambda`, $`|a_{ij}(x)| \le \Lambda`, and the
+entries of $`a` vary by at most $`\delta \lambda` between points at distance less than $`\rho`, then
 
-`‖D²u‖_{Lᵖ} ≤ C₀ (‖f‖_{Lᵖ} / λ + (1 + Λ / λ)² / ρ² ‖u‖_{Lᵖ})`.
+$`\|D^2u\|_{L^p} \le C_0 \left(\|f\|_{L^p} / \lambda + (1 + \Lambda / \lambda)^2 / \rho^2 \|u\|_{L^p}\right)`.
 
-Uniformly continuous coefficients admit such a `ρ` for every `δ`, which gives the qualitative
-form (`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_uniformContinuous`).
-No condition at infinity is imposed on `a` beyond these uniform bounds. This is the a priori
-estimate behind strong solvability in `W^{2,p}(ℝⁿ)` by the method of continuity.
+Uniformly continuous coefficients admit such a $`\rho` for every $`\delta`, which gives the
+qualitative form
+({forward}`TauCeti.PDE.exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_uniformContinuous`).
+No condition at infinity is imposed on $`a` beyond these uniform bounds. This is the a priori
+estimate behind strong solvability in $`W^{2,p}(\mathbb{R}^n)` by the method of continuity.
 
 ## The argument
 
 The interior estimate on balls
-(`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`),
-with the coefficients frozen at `a(y)`, bounds `‖D²u‖_{Lᵖ(B(y, ρ/2))}` by the `Lᵖ(B(y, ρ))` norms of
-`f` and `u`, with constants independent of the centre `y`. Averaging the `p`-th powers of these
-local estimates over all centres `y ∈ ℝⁿ` turns them into the global estimate, at the cost of
-the volume ratio `|B(0, ρ)| / |B(0, ρ/2)| = 2ⁿ`
-(`TauCeti.lpNorm_le_of_ae_lpNorm_restrict_ball_le_add`). This replaces a covering of `ℝⁿ` by balls
-with bounded overlap.
+({name}`TauCeti.PDE.exists_mul_lpNorm_iteratedGradient_ball_le_of_sum_mul_inner_add_inner_add_mul_eq`),
+with the coefficients frozen at $`a(y)`, bounds $`\|D^2u\|_{L^p(B(y, \rho/2))}` by the
+$`L^p(B(y, \rho))` norms of $`f` and $`u`, with constants independent of the centre $`y`. Averaging
+the $`p`-th powers of these local estimates over all centres $`y \in \mathbb{R}^n` turns them into
+the global estimate, at the cost of the volume ratio $`|B(0, \rho)| / |B(0, \rho/2)| = 2^n`
+({name}`TauCeti.lpNorm_le_of_ae_lpNorm_restrict_ball_le_add`). This replaces a covering of
+$`\mathbb{R}^n` by balls with bounded overlap.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 9.11 and its proof (local estimates on balls of small oscillation).
 -/
 
@@ -66,16 +71,18 @@ open scoped ENNReal NNReal InnerProductSpace
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝⁿ)` for coefficients of small local
-oscillation.** Let `1 < p < ∞`. There are constants `C` and `δ > 0`, depending only on
-`n` and `p`, with the following property. Let `a` be a measurable matrix-valued coefficient with
-`λ ‖ξ‖² ≤ ξᵀ a(x) ξ`, `0 < λ`, and `|aᵢⱼ(x)| ≤ Λ` for every `x`, whose entries vary by at most
-`δ λ` between points at distance less than `ρ`, where `0 < ρ`. Then every `u ∈ W^{2,p}(ℝⁿ)` with
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝⁿ)` almost everywhere satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^n)` for coefficients of small local
+oscillation.* Let $`1 < p < \infty`. There are constants $`C` and $`\delta > 0`, depending only on
+{lean}`n` and {lean}`p`, with the following property. Let $`a` be a measurable matrix-valued
+coefficient with $`\lambda \|\xi\|^2 \le \xi^T a(x) \xi`, $`0 < \lambda`, and
+$`|a_{ij}(x)| \le \Lambda` for every $`x`, whose entries vary by at most $`\delta \lambda` between
+points at distance less than $`\rho`, where $`0 < \rho`. Then every $`u \in W^{2,p}(\mathbb{R}^n)`
+with $`\sum_{i,j} a_{ij} \partial_i \partial_j u = f \in L^p(\mathbb{R}^n)` almost everywhere
+satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} / λ + (1 + Λ / λ)² / ρ² ‖u‖_{Lᵖ})`,
+$`\|D^2u\|_{L^p} \le C \left(\|f\|_{L^p} / \lambda + (1 + \Lambda / \lambda)^2 / \rho^2 \|u\|_{L^p}\right)`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`. -/
 theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_dist_lt_abs_sub_le
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∃ δ : ℝ, 0 < δ ∧ ∀ {lam Λ ρ : ℝ}, 0 < lam → 0 < ρ →
@@ -131,15 +138,17 @@ theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_dist_lt_abs_sub_l
   push_cast
   ring
 
-/-- **The Calderón–Zygmund estimate in `W^{2,p}(ℝⁿ)` for uniformly continuous coefficients.**
-Let `1 < p < ∞`, and let `a` be a uniformly continuous matrix-valued coefficient with
-`λ ‖ξ‖² ≤ ξᵀ a(x) ξ`, `0 < λ`, and `|aᵢⱼ(x)| ≤ Λ` for every `x`. Then there is a constant `C`,
-depending on `n`, `p`, `λ`, `Λ` and the modulus of continuity of `a`, such that every
-`u ∈ W^{2,p}(ℝⁿ)` with `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu = f ∈ Lᵖ(ℝⁿ)` almost everywhere satisfies
+/-- *The Calderón–Zygmund estimate in $`W^{2,p}(\mathbb{R}^n)` for uniformly continuous
+coefficients.* Let $`1 < p < \infty`, and let {lean}`a` be a uniformly continuous matrix-valued
+coefficient with $`\lambda \|\xi\|^2 \le \xi^T a(x) \xi`, $`0 < \lambda`, and
+$`|a_{ij}(x)| \le \Lambda` for every $`x`. Then there is a constant $`C`, depending on {lean}`n`,
+{lean}`p`, $`\lambda`, {lean}`Λ` and the modulus of continuity of {lean}`a`, such that every
+$`u \in W^{2,p}(\mathbb{R}^n)` with
+$`\sum_{i,j} a_{ij} \partial_i \partial_j u = f \in L^p(\mathbb{R}^n)` almost everywhere satisfies
 
-`‖D²u‖_{Lᵖ} ≤ C (‖f‖_{Lᵖ} + ‖u‖_{Lᵖ})`,
+$`\|D^2u\|_{L^p} \le C (\|f\|_{L^p} + \|u\|_{L^p})`,
 
-where `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. -/
+where $`D^2u` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u`. -/
 theorem exists_norm_iteratedGradient_le_of_sum_mul_inner_eq_of_uniformContinuous
     (hp : 1 < p) (hp_top : p ≠ ∞) {a : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ}
     (ha : UniformContinuous a) {lam Λ : ℝ} (hlam : 0 < lam)

@@ -19,67 +19,76 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.Dilation
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The estimate `‖D²u‖₁ ≤ C ‖Δu‖₁` fails
+# The estimate $`\|D^2u\|_1 \le C \|\Delta u\|_1` fails
 
-For `1 < p < ∞` the second derivatives of a Schwartz function on `ℝⁿ` are controlled by its
-Laplacian, `‖D²u‖_{Lᵖ} ≤ C ‖Δu‖_{Lᵖ}`
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`). This file proves that the
-estimate fails at the endpoint `p = 1` in every dimension `n ≥ 2`: for every `C` there is a smooth
-compactly supported real function `u` with `C ‖Δu‖_{L¹} < ‖D²u‖_{L¹}`
-(`TauCeti.exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_iteratedFDeriv_two`),
+For $`1 < p < \infty` the second derivatives of a Schwartz function on $`\mathbb{R}^n` are
+controlled by its Laplacian, $`\|D^2u\|_{L^p} \le C \|\Delta u\|_{L^p}`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Lp")}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`).
+This file proves that the estimate fails at the endpoint $`p = 1` in every dimension $`n \ge 2`: for
+every $`C` there is a smooth compactly supported real function $`u` with
+$`C \|\Delta u\|_{L^1} < \|D^2u\|_{L^1}`
+({forward}`TauCeti.exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_iteratedFDeriv_two`),
 so no constant works for all real Schwartz functions
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one`). In dimension one the
-estimate holds with `C = 1`, since there `D²u` and `Δu = u''` have the same pointwise norm. The
-failure matches the endpoint behaviour of Calderón–Zygmund operators, which are not bounded on
-`L¹`: on Schwartz functions `∂ᵢ∂ⱼ = -Rᵢ Rⱼ Δ` with the Riesz transforms `Rᵢ`.
+({forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one`). In dimension
+one the estimate holds with $`C = 1`, since there $`D^2u` and $`\Delta u = u''` have the same
+pointwise norm. The failure matches the endpoint behaviour of Calderón–Zygmund operators, which are
+not bounded on $`L^1`: on Schwartz functions $`\partial_i\partial_j = -R_i R_j \Delta` with the
+Riesz transforms $`R_i`.
 
-Adding `‖u‖_{L¹}` to the right side does not help: no constant gives
-`‖D²u‖_{L¹} ≤ C (‖u‖_{L¹} + ‖Δu‖_{L¹})` for all smooth compactly supported `u`
-(`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`), since the
-dilates `u (t⁻¹ • ·)` make `‖u‖_{L¹}` negligible against the other two norms as `t → 0`. This is the
-graph-norm estimate on the domain of the Laplacian in `L¹`, so that domain is not contained in
-`W^{2,1}`.
+Adding $`\|u\|_{L^1}` to the right side does not help: no constant gives
+$`\|D^2u\|_{L^1} \le C (\|u\|_{L^1} + \|\Delta u\|_{L^1})` for all smooth compactly supported $`u`
+({forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`),
+since the dilates $`u (t^{-1} \cdot \cdot)` make $`\|u\|_{L^1}` negligible against the other two
+norms as $`t \to 0`. This is the graph-norm estimate on the domain of the Laplacian in $`L^1`, so
+that domain is not contained in $`W^{2,1}`.
 
 ## The construction
 
-The second derivatives of the fundamental solution `Φ` of the Laplacian are homogeneous of degree
-`-n`, so they are not integrable near the origin, while `ΔΦ = 0` away from it. The test functions
-are smoothed and cut-off versions of `Φ`. Write `σ = ‖x‖²` and, for `ε > 0`, `s = σ + ε²`. Let
-`ψ` be a smooth cutoff equal to `1` for `σ ≤ 1/4` and to `0` for `σ ≥ 1`, and let `u_ε` be the
-radial function `x ↦ F(‖x‖²)` whose profile `F` has `F(σ) = 0` for `σ ≥ 1` and
+The second derivatives of the fundamental solution $`\Phi` of the Laplacian are homogeneous of
+degree $`-n`, so they are not integrable near the origin, while $`\Delta\Phi = 0` away from it. The
+test functions are smoothed and cut-off versions of $`\Phi`. Write $`\sigma = \|x\|^2` and, for
+$`\varepsilon > 0`, $`s = \sigma + \varepsilon^2`. Let $`\psi` be a smooth cutoff equal to $`1` for
+$`\sigma \le 1/4` and to $`0` for $`\sigma \ge 1`, and let $`u_{\varepsilon}` be the radial function
+$`x \mapsto F(\|x\|^2)` whose profile $`F` has $`F(\sigma) = 0` for $`\sigma \ge 1` and
 
-`F'(σ) = k(σ) = s^(-n/2) ψ(σ)`.
+$`F'(\sigma) = k(\sigma) = s^{-n/2} \psi(\sigma)`.
 
-So `u_ε` is smooth and supported in the closed unit ball. Its derivatives are those of a radial
-function: `D²u_ε(x)(h, h) = 4 k'(σ) ⟪x, h⟫² + 2 k(σ) ‖h‖²` and `Δu_ε(x) = 4 σ k'(σ) + 2 n k(σ)`,
-that is
+So $`u_{\varepsilon}` is smooth and supported in the closed unit ball. Its derivatives are those of
+a radial function:
+$`D^2u_{\varepsilon}(x)(h, h) = 4 k'(\sigma) \langle x, h\rangle^2 + 2 k(\sigma) \|h\|^2` and
+$`\Delta u_{\varepsilon}(x) = 4 \sigma k'(\sigma) + 2 n k(\sigma)`, that is
 
-`Δu_ε(x) = 2 n ε² s^(-n/2 - 1) ψ(σ) + 4 σ s^(-n/2) ψ'(σ)`.
+$`\Delta u_{\varepsilon}(x) = 2 n \varepsilon^2 s^{-n/2 - 1} \psi(\sigma) + 4 \sigma s^{-n/2} \psi'(\sigma)`.
 
-* **The Laplacian stays bounded in `L¹`.** The first term is `2 n ε^(-n) G(x / ε)` up to the
-  factor `ψ ≤ 1`, with `G(y) = (1 + ‖y‖²)^(-(n + 2)/2)` integrable, so its integral is at most
-  `2 n ∫ G`, whatever `ε`. The second term vanishes unless `1/4 ≤ σ ≤ 1`, where it is bounded
-  independently of `ε`.
-* **The Hessian does not.** For `‖x‖ < 1/2` and a unit vector `h` orthogonal to `x`, which exists
-  since `n ≥ 2`, `D²u_ε(x)(h, h) = 2 s^(-n/2)`. As `ε → 0` these functions increase to
-  `2 ‖x‖^(-n)`, whose integral over the ball of radius `1/2` is infinite
-  (`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`), so by monotone convergence
-  `‖D²u_ε‖_{L¹} → ∞`.
+* *The Laplacian stays bounded in $`L^1`.* The first term is
+  $`2 n \varepsilon^{-n} G(x / \varepsilon)` up to the factor $`\psi \le 1`, with
+  $`G(y) = (1 + \|y\|^2)^{-(n + 2)/2}` integrable, so its integral is at most $`2 n \int G`,
+  whatever $`\varepsilon`. The second term vanishes unless $`1/4 \le \sigma \le 1`, where it is
+  bounded independently of $`\varepsilon`.
+* *The Hessian does not.* For $`\|x\| < 1/2` and a unit vector $`h` orthogonal to $`x`, which exists
+  since $`n \ge 2`, $`D^2u_{\varepsilon}(x)(h, h) = 2 s^{-n/2}`. As $`\varepsilon \to 0` these
+  functions increase to $`2 \|x\|^{-n}`, whose integral over the ball of radius $`1/2` is infinite
+  ({name}`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`), so by monotone convergence
+  $`\|D^2u_{\varepsilon}\|_{L^1} \to \infty`.
 
 ## Main declarations
 
-* `TauCeti.exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_iteratedFDeriv_two`:
-  for every `C` a smooth compactly supported real function with `C ‖Δu‖₁ < ‖D²u‖₁`.
-* `TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one`: no constant gives
-  `‖D²u‖₁ ≤ C ‖Δu‖₁` for all real Schwartz functions.
-* `TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`: no
-  constant gives `‖D²u‖₁ ≤ C (‖u‖₁ + ‖Δu‖₁)` for all smooth compactly supported real functions.
+* {forward}`TauCeti.exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_iteratedFDeriv_two`:
+  for every $`C` a smooth compactly supported real function with $`C \|\Delta u\|_1 < \|D^2u\|_1`.
+* {forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one`: no constant
+  gives $`\|D^2u\|_1 \le C \|\Delta u\|_1` for all real Schwartz functions.
+* {forward}`TauCeti.not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one`: no
+  constant gives $`\|D^2u\|_1 \le C (\|u\|_1 + \|\Delta u\|_1)` for all smooth compactly supported
+  real functions.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Princeton
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Princeton
   University Press, 1970, Chapter III, §1 (the second derivatives of the Newtonian potential as
   compositions of Riesz transforms).
 -/
@@ -95,7 +104,7 @@ open scoped ENNReal NNReal ContDiff SchwartzMap
 
 /-! ### The radial profile -/
 
-/-- The cutoff `ψ`, equal to `1` on `(-∞, 1/4]` and to `0` on `[1, ∞)`. -/
+/-- The cutoff $`\psi`, equal to $`1` on $`(-\infty, 1/4]` and to $`0` on $`[1, \infty)`. -/
 private def cutoff (σ : ℝ) : ℝ :=
   Real.smoothTransition (4 * (1 - σ) / 3)
 
@@ -136,11 +145,12 @@ private theorem exists_abs_deriv_cutoff_le : ∃ K : ℝ, ∀ σ, |deriv cutoff 
 
 variable {n : ℕ} {ε : ℝ}
 
-/-- The derivative `k(σ) = (σ + ε²)^(-n/2) ψ(σ)` of the radial profile. -/
+/-- The derivative $`k(\sigma) = (\sigma + \varepsilon^2)^{-n/2} \psi(\sigma)` of the radial
+profile. -/
 private def kernel (n : ℕ) (ε σ : ℝ) : ℝ :=
   (σ + ε ^ 2) ^ (-(n : ℝ) / 2) * cutoff σ
 
-/-- The radial profile `F(σ) = ∫_1^σ k`. -/
+/-- The radial profile $`F(\sigma) = \int_1^{\sigma} k`. -/
 private def profile (n : ℕ) (ε σ : ℝ) : ℝ :=
   ∫ τ in (1 : ℝ)..σ, kernel n ε τ
 
@@ -202,7 +212,7 @@ private theorem profile_eq_zero {σ : ℝ} (h : 1 ≤ σ) : profile n ε σ = 0 
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The test function `u_ε(x) = F(‖x‖²)`. -/
+/-- The test function $`u_{\varepsilon}(x) = F(\|x\|^2)`. -/
 private def testFunction (n : ℕ) (ε : ℝ) (x : V) : ℝ :=
   profile n ε (‖x‖ ^ 2)
 
@@ -270,8 +280,8 @@ private theorem laplacian_testFunction (hε : 0 < ε) (x : V) :
   rw [hsplit]
   ring
 
-/-- **A pointwise bound for the Laplacian of the test function**, by its main term and a cutoff
-term that is bounded independently of `ε` and supported in the closed unit ball. -/
+/-- *A pointwise bound for the Laplacian of the test function*, by its main term and a cutoff
+term that is bounded independently of {lean}`ε` and supported in the closed unit ball. -/
 private theorem abs_laplacian_testFunction_le (hε : 0 < ε) {K : ℝ}
     (hK : ∀ σ, |deriv cutoff σ| ≤ K) (x : V) :
     |Δ (testFunction (V := V) (finrank ℝ V) ε) x| ≤
@@ -322,8 +332,8 @@ private theorem abs_laplacian_testFunction_le (hε : 0 < ε) {K : ℝ}
   exact (abs_add_le _ _).trans (add_le_add hmain hcut)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- At every `x ≠ 0`, the regularised kernels `(‖x‖² + (m + 1)⁻²)^(-n/2)` tend to `‖x‖^(-n)` as
-`m → ∞`, so their supremum is at least `‖x‖^(-n)`. -/
+/-- At every $`x \ne 0`, the regularised kernels $`(\|x\|^2 + (m + 1)^{-2})^{-n/2}` tend to
+$`\|x\|^{-n}` as $`m \to \infty`, so their supremum is at least $`\|x\|^{-n}`. -/
 private theorem enorm_rpow_le_iSup_ofReal_rpow {x : V} (hx : x ≠ 0) (n : ℕ) :
     ‖x‖ₑ ^ (-(n : ℝ)) ≤
       ⨆ m : ℕ, ENNReal.ofReal ((‖x‖ ^ 2 + (1 / ((m : ℝ) + 1)) ^ 2) ^ (-(n : ℝ) / 2)) := by
@@ -345,8 +355,9 @@ private theorem enorm_rpow_le_iSup_ofReal_rpow {x : V} (hx : x ≠ 0) (n : ℕ) 
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- Up to the factor `2 n`, the main term `ε² (‖x‖² + ε²)^(-(n + 2)/2)` of the Laplacian has the
-integral of `G(y) = (1 + ‖y‖²)^(-(n + 2)/2)`, whatever `ε > 0`, by the dilation `x ↦ ε⁻¹ x`. -/
+/-- Up to the factor $`2 n`, the main term $`\varepsilon^2 (\|x\|^2 + \varepsilon^2)^{-(n + 2)/2}`
+of the Laplacian has the integral of $`G(y) = (1 + \|y\|^2)^{-(n + 2)/2}`, whatever
+$`\varepsilon > 0`, by the dilation $`x \mapsto \varepsilon^{-1} x`. -/
 private theorem lintegral_mul_rpow_eq (hε : 0 < ε) :
     ∫⁻ x : V, ENNReal.ofReal (ε ^ 2 * (‖x‖ ^ 2 + ε ^ 2) ^ (-((finrank ℝ V : ℝ) + 2) / 2)) =
       ∫⁻ y : V, ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ (-((finrank ℝ V : ℝ) + 2) / 2)) := by
@@ -374,7 +385,7 @@ private theorem lintegral_mul_rpow_eq (hε : 0 < ε) :
     ← ENNReal.ofReal_mul (inv_nonneg.2 (pow_nonneg hε.le n)),
     inv_mul_cancel₀ (pow_pos hε n).ne', ENNReal.ofReal_one, one_mul]
 
-/-- **The Laplacians of the test functions are bounded in `L¹`.** -/
+/-- *The Laplacians of the test functions are bounded in $`L^1`.* -/
 private theorem exists_eLpNorm_laplacian_testFunction_le :
     ∃ A : ℝ≥0∞, A < ⊤ ∧ ∀ ε : ℝ, 0 < ε →
       eLpNorm (Δ (testFunction (V := V) (finrank ℝ V) ε)) 1 volume ≤ A := by
@@ -408,8 +419,8 @@ private theorem exists_eLpNorm_laplacian_testFunction_le :
   rw [lintegral_add_left (by fun_prop), lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
     lintegral_mul_rpow_eq hε, lintegral_indicator_const measurableSet_closedBall]
 
-/-- **The Hessians of the test functions dominate the regularised kernel.** On the ball of
-radius `1/2`, `‖D²u_ε(x)‖ ≥ (‖x‖² + ε²)^(-n/2)`. -/
+/-- *The Hessians of the test functions dominate the regularised kernel.* On the ball of
+radius $`1/2`, $`\|D^2u_{\varepsilon}(x)\| \ge (\|x\|^2 + \varepsilon^2)^{-n/2}`. -/
 private theorem setLIntegral_le_eLpNorm_iteratedFDeriv_two_testFunction
     (hV : 2 ≤ finrank ℝ V) (hε : 0 < ε) :
     ∫⁻ x in ball (0 : V) (1 / 2), ENNReal.ofReal ((‖x‖ ^ 2 + ε ^ 2) ^ (-(finrank ℝ V : ℝ) / 2)) ≤
@@ -437,7 +448,7 @@ private theorem setLIntegral_le_eLpNorm_iteratedFDeriv_two_testFunction
   rw [abs_of_nonneg (by positivity)] at hle
   linarith
 
-/-- **The regularised kernel has unbounded integral near the origin.** -/
+/-- *The regularised kernel has unbounded integral near the origin.* -/
 private theorem exists_lt_setLIntegral_rpow (hV : 2 ≤ finrank ℝ V) {B : ℝ≥0∞} (hB : B < ⊤) :
     ∃ ε : ℝ, 0 < ε ∧ B < ∫⁻ x in ball (0 : V) (1 / 2),
       ENNReal.ofReal ((‖x‖ ^ 2 + ε ^ 2) ^ (-(finrank ℝ V : ℝ) / 2)) := by
@@ -479,9 +490,10 @@ private theorem exists_lt_setLIntegral_rpow (hV : 2 ≤ finrank ℝ V) {B : ℝ�
 
 /-! ### The failure of the estimate -/
 
-/-- **The estimate `‖D²u‖₁ ≤ C ‖Δu‖₁` fails.** Let `V` be a real inner product space of finite
-dimension at least two, with its volume measure. For every constant `C` there is a smooth compactly
-supported real function `u` on `V` with `C ‖Δu‖_{L¹} < ‖D²u‖_{L¹}`. -/
+/-- *The estimate $`\|D^2u\|_1 \le C \|\Delta u\|_1` fails.* Let {lean}`V` be a real inner product
+space of finite dimension at least two, with its volume measure. For every constant {lean}`C` there
+is a smooth compactly supported real function $`u` on {lean}`V` with
+$`C \|\Delta u\|_{L^1} < \|D^2u\|_{L^1}`. -/
 theorem exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_iteratedFDeriv_two
     (hV : 2 ≤ finrank ℝ V) (C : ℝ≥0) :
     ∃ u : V → ℝ, ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧
@@ -496,10 +508,12 @@ theorem exists_contDiff_hasCompactSupport_mul_eLpNorm_laplacian_lt_eLpNorm_itera
     _ < _ := hlt
     _ ≤ _ := setLIntegral_le_eLpNorm_iteratedFDeriv_two_testFunction hV hε
 
-/-- **The Calderón–Zygmund estimate fails at `p = 1`.** Let `V` be a real inner product space of
-finite dimension at least two, with its volume measure. No constant `C` gives
-`‖D²u‖_{L¹} ≤ C ‖Δu‖_{L¹}` for every real Schwartz function `u` on `V`. This is the negation at
-`p = 1` of `TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`. -/
+/-- *The Calderón–Zygmund estimate fails at $`p = 1`.* Let {lean}`V` be a real inner product space
+of finite dimension at least two, with its volume measure. No constant $`C` gives
+$`\|D^2u\|_{L^1} \le C \|\Delta u\|_{L^1}` for every real Schwartz function $`u` on {lean}`V`. This
+is the negation at $`p = 1` of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Lp")}`TauCeti.exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_real`.
+-/
 theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one
     (hV : 2 ≤ finrank ℝ V) :
     ¬ ∃ C : ℝ≥0, ∀ u : 𝓢(V, ℝ), eLpNorm (iteratedFDeriv ℝ 2 ⇑u) 1 volume ≤
@@ -515,8 +529,10 @@ theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_laplacian_one
   rw [hψ, hΔ] at this
   exact (not_le.2 hlt) this
 
-/-- The estimate `‖D²v‖₁ ≤ C (‖v‖₁ + ‖Δv‖₁)` for the dilate `v = u (t⁻¹ • ·)`, `t ≠ 0`, reads
-`‖D²u‖₁ ≤ C (t² ‖u‖₁ + ‖Δu‖₁)` after division by the common factor `|t| ^ (n - 2)`. -/
+/-- The estimate $`\|D^2v\|_1 \le C (\|v\|_1 + \|\Delta v\|_1)` for the dilate
+$`v = u (t^{-1} \cdot \cdot)`, $`t \ne 0`, reads $`\|D^2u\|_1 \le C (t^2 \|u\|_1 + \|\Delta u\|_1)`
+after division by the common factor $`|t|^{n - 2}`.
+-/
 private theorem eLpNorm_iteratedFDeriv_two_le_of_comp_inv_smul {C : ℝ≥0} {u : V → ℝ}
     (hu : ContDiff ℝ 2 u) {t : ℝ} (ht : t ≠ 0)
     (h : eLpNorm (iteratedFDeriv ℝ 2 fun x ↦ u (t⁻¹ • x)) 1 volume ≤
@@ -552,10 +568,10 @@ private theorem eLpNorm_iteratedFDeriv_two_le_of_comp_inv_smul {C : ℝ≥0} {u 
         rw [ha, one_mul]]
       ring
 
-/-- **The graph-norm estimate `‖D²u‖₁ ≤ C (‖u‖₁ + ‖Δu‖₁)` fails.** Let `V` be a real inner product
-space of finite dimension at least two, with its volume measure. No constant `C` gives
-`‖D²u‖_{L¹} ≤ C (‖u‖_{L¹} + ‖Δu‖_{L¹})` for every smooth compactly supported real function `u` on
-`V`. -/
+/-- *The graph-norm estimate $`\|D^2u\|_1 \le C (\|u\|_1 + \|\Delta u\|_1)` fails.* Let {lean}`V` be
+a real inner product space of finite dimension at least two, with its volume measure. No constant
+$`C` gives $`\|D^2u\|_{L^1} \le C (\|u\|_{L^1} + \|\Delta u\|_{L^1})` for every smooth compactly
+supported real function $`u` on {lean}`V`. -/
 theorem not_exists_eLpNorm_iteratedFDeriv_two_le_eLpNorm_add_eLpNorm_laplacian_one
     (hV : 2 ≤ finrank ℝ V) :
     ¬ ∃ C : ℝ≥0, ∀ u : V → ℝ, ContDiff ℝ ∞ u → HasCompactSupport u →

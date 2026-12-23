@@ -15,107 +15,114 @@ import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of weak solutions with lower-order terms (De Giorgi)
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, with constants
-`0 < λ ≤ Λ`, let `b` be a measurable drift with `‖b‖ ≤ β` and let `c` be a measurable mass
-coefficient with `|c| ≤ γ` on `Ω`. This file extends De Giorgi's theorem
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative` to weak solutions `u ∈ H¹(Ω)` of the
-full divergence-form equation
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`, with
+constants `0 < λ ≤ Λ`, let $`b` be a measurable drift with $`\|b\| \le \beta` and let $`c` be a
+measurable mass coefficient with $`|c| \le \gamma` on $`\Omega`. This file extends De Giorgi's
+theorem {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative` to weak solutions
+$`u \in H^1(\Omega)` of the full divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` in `Ω`,
+`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` in $`\Omega`,
 
-that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift `b`
-and mass `c`. The drift is not invariant under dilations, so the constants depend on a bound `σ`
-for `βR/λ`. The mass term enters the Hölder constant only through the dimensionless quantity
-`γR²/λ`, and the Hölder exponent does not depend on `γ`: it depends only on `λ`, `Λ`, `σ`, the
-dimension and the normalization of the Haar measure.
+that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form
+with drift $`b` and mass $`c`. The drift is not invariant under dilations, so the constants depend
+on a bound $`\sigma` for `βR/λ`. The mass term enters the Hölder constant only through the
+dimensionless quantity `γR²/λ`, and the Hölder exponent does not depend on $`\gamma`: it depends
+only on `λ`, $`\Lambda`, $`\sigma`, the dimension and the normalization of the Haar measure.
 
-* For a solution with `|u| ≤ M` on the balls `B(x, R)`, `x ∈ K`, and `c` of either sign, the
-  precise representative of `u` is `α`-Hölder on `K` with constant
+* For a solution with $`|u| \le M` on the balls $`B(x, R)`, $`x \in K`, and $`c` of either sign, the
+  precise representative of $`u` is $`\alpha`-Hölder on $`K` with constant
   `C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + γ R² M / λ)`
-  (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`).
-* For `c ≥ 0`, De Giorgi's local boundedness supplies `M`, and the constant becomes
+  ({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`).
+* For $`c \ge 0`, De Giorgi's local boundedness supplies $`M`, and the constant becomes
   `C R^(-α) (1 + γR²/λ) R^(-n/2) ‖u‖_{L²(Ω)}`
-  (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`).
+  ({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`).
 
-Without a drift, `b = 0` and `σ = 0`; without a mass term, `c = 0` and `γ = 0`, which is
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`.
+Without a drift, $`b = 0` and $`\sigma = 0`; without a mass term, $`c = 0` and $`\gamma = 0`, which
+is {name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_drift`.
 
-The same holds with a right-hand side `f + ∂ᵢFⁱ`, `f ∈ Lʳ(Ω)` with `r > 1`, `r > n/2`, and
-`F ∈ L^q(Ω; ℝⁿ)` with `q > 2`, `q > n`, as in Gilbarg–Trudinger, Theorem 8.24: for weak solutions of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`, each datum enters the Hölder constant with its Morrey
-gain, `R^(2 - n/r) ‖f‖_{Lʳ(Ω)} / λ` and `R^(1 - n/q) ‖F‖_{L^q(Ω)} / λ`, for bounded solutions and
-`c` of either sign (in the namespace `TauCeti.PDE`,
-`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`) and,
-through local boundedness with data
-(`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`), for `c ≥ 0`
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`). In
-both, the Hölder exponent may be any `α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`, where De
-Giorgi's exponent `α₀` depends only on `λ`, `Λ`, the dimension and the normalization of the Haar
-measure, and not on `σ`, `r` or `q`. The results for `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` above are the
-case `f = 0`, `F = 0`. Local boundedness and the Hölder estimate for `c` of either sign, and the
-continuity of weak solutions that follows, are in
-`TauCeti.Analysis.PDE.Regularity.LowerOrder.SignChangingMass`.
+The same holds with a right-hand side `f + ∂ᵢFⁱ`, $`f \in L^r(\Omega)` with $`r > 1`, $`r > n/2`,
+and `F ∈ L^q(Ω; ℝⁿ)` with $`q > 2`, $`q > n`, as in Gilbarg–Trudinger, Theorem 8.24: for weak
+solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`, each datum enters the Hölder constant with
+its Morrey gain, `R^(2 - n/r) ‖f‖_{Lʳ(Ω)} / λ` and `R^(1 - n/q) ‖F‖_{L^q(Ω)} / λ`, for bounded
+solutions and $`c` of either sign (in the namespace `TauCeti.PDE`,
+{forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le)}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`)
+and, through local boundedness with data
+({forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`), for
+$`c \ge 0`
+({forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`).
+In both, the Hölder exponent may be any $`\alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`, where De Giorgi's exponent $`\alpha_0` depends only on `λ`, $`\Lambda`, the
+dimension and the normalization of the Haar measure, and not on $`\sigma`, $`r` or $`q`. The results
+for `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` above are the case $`f = 0`, $`F = 0`. Local boundedness and
+the Hölder estimate for $`c` of either sign, and the continuity of weak solutions that follows, are
+in {module -checked}`TauCeti.Analysis.PDE.Regularity.LowerOrder.SignChangingMass`.
 
 ## The argument
 
-The mass term is moved to the right-hand side: on a ball `B = B(x, ρ)` on which `|u| ≤ M`, `u` is
-a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = (f - c u) + ∂ᵢFⁱ`, and `‖c u‖_{Lʳ(B)} ≤ γ M |B|^(1/r)`.
-If `2βρ ≤ λ`, the energy form of the drift operator is coercive on `H¹₀(B)`, and solving the
-Dirichlet problem on `B` with the datum `f - c u`
-(`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`) and with the datum
-`∂ᵢFⁱ` (`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder`) leaves a
-solution of `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` within
-`K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ² γ M + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ` of `u`. The smallness
-`2βρ ≤ λ` holds on the balls of radius at most `R / (2σ + 1)`. On those balls the Hölder theorem
-near solutions of the homogeneous equation
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`) applies
-with the smallest Morrey gain `min (2 - n/r) (1 - n/q)`, and passing from the radius
-`R / (2σ + 1)` back to `R` costs a factor depending only on `σ` and the dimension. The sign
-condition `c ≥ 0` is used only through local boundedness, which bounds `|u|` on the balls of half
-that radius. Local boundedness on `B(x₀, R/2)` holds for every drift: with `N = 2 max σ 0 + 1`,
-the drift is small on the balls of radius `R / (2N)` centred in `B(x₀, R/2)`, and the bound holds
-on the balls of radius `R / (4N)` centred in `B(x₀, R/2)`, countably many of which cover it.
+The mass term is moved to the right-hand side: on a ball $`B = B(x, \rho)` on which $`|u| \le M`,
+$`u` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = (f - c u) + ∂ᵢFⁱ`, and
+$`\|c u\|_{L^r(B)} \le \gamma M |B|^{1/r}`. If `2βρ ≤ λ`, the energy form of the drift operator is
+coercive on $`H^1_0(B)`, and solving the Dirichlet problem on $`B` with the datum `f - c u`
+({name}`TauCeti.PDE.exists_forall_energyFormH1_eq_setIntegral_ae_abs_le_lowerOrder`) and with the
+datum `∂ᵢFⁱ`
+({name (scope := "TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.DirichletBall")}`TauCeti.PDE.exists_forall_energyFormH1_eq_ae_abs_le_divergence_lowerOrder`)
+leaves a solution of `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` within
+`K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ² γ M + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ` of $`u`. The smallness
+`2βρ ≤ λ` holds on the balls of radius at most $`R / (2\sigma + 1)`. On those balls the Hölder
+theorem near solutions of the homogeneous equation
+({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`)
+applies with the smallest Morrey gain {forward_lean}`min (2 - n/r) (1 - n/q)`, and passing from the
+radius $`R / (2\sigma + 1)` back to $`R` costs a factor depending only on $`\sigma` and the
+dimension. The sign condition $`c \ge 0` is used only through local boundedness, which bounds $`|u|`
+on the balls of half that radius. Local boundedness on $`B(x_0, R/2)` holds for every drift: with
+$`N = 2 \max \sigma 0 + 1`, the drift is small on the balls of radius $`R / (2N)` centred in
+$`B(x_0, R/2)`, and the bound holds on the balls of radius $`R / (4N)` centred in $`B(x_0, R/2)`,
+countably many of which cover it.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`: on a
-  ball with `2βρ ≤ λ`, a bounded weak solution with datum `f + ∂ᵢFⁱ` and `c` of either sign lies
-  within `K (ρ^(2 - n/r) ‖f‖_{Lʳ} + ρ² γ M + ρ^(1 - n/q) ‖F‖_{L^q}) / λ` of a solution of the
-  homogeneous equation without mass term. For `c ≥ 0`,
-  `TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`:
+  on a ball with `2βρ ≤ λ`, a bounded weak solution with datum `f + ∂ᵢFⁱ` and $`c` of either sign
+  lies within `K (ρ^(2 - n/r) ‖f‖_{Lʳ} + ρ² γ M + ρ^(1 - n/q) ‖F‖_{L^q}) / λ` of a solution of the
+  homogeneous equation without mass term. For $`c \ge 0`,
+  {name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
   keeps the mass term in the homogeneous equation.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`: local
-  boundedness with lower-order terms and data (Gilbarg–Trudinger, Theorem 8.17), for `c ≥ 0` and
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`: local
+  boundedness with lower-order terms and data (Gilbarg–Trudinger, Theorem 8.17), for $`c \ge 0` and
   `βR ≤ σλ`.
-* `exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le` and
-  `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`:
-  **De Giorgi's theorem with lower-order terms and a right-hand side** (Gilbarg–Trudinger,
-  Theorem 8.24), for bounded solutions and `c` of either sign, and for `c ≥ 0`.
-* `TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder`: on a ball on which
-  `|u| ≤ M` and `2βρ ≤ λ`, a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` lies within
+* {forward (full := TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le)}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`
+  and
+  {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`:
+  *De Giorgi's theorem with lower-order terms and a right-hand side* (Gilbarg–Trudinger, Theorem
+  8.24), for bounded solutions and $`c` of either sign, and for $`c \ge 0`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder`: on a ball on
+  which $`|u| \le M` and `2βρ ≤ λ`, a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` lies within
   `K ρ² γ M / λ` of a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0`.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`: Hölder
-  continuity of bounded weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, for `c` of either
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`: Hölder
+  continuity of bounded weak solutions of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, for $`c` of either
   sign.
-* `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`: **De Giorgi's theorem with
-  lower-order terms**, for `c ≥ 0`.
-* `TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_memLp_add_divergence` and
-  `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`: local
-  boundedness and De Giorgi's theorem for `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, the case `b = 0`, `c = 0`.
-* `TauCeti.PDE.mul_rpow_mul_sqrt_add_div_le_mul` and
-  `TauCeti.PDE.mul_div_rpow_mul_add_le_mul_one_add`: the rescalings shared by these proofs, from a
-  local bound at the radius `R / κ` on a smaller set to one at the radius `R`, and for the constant
-  of the Hölder estimate at the radius `R / (2N)`.
+* {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`: *De Giorgi's theorem
+  with lower-order terms*, for $`c \ge 0`.
+* {forward}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_of_memLp_add_divergence` and
+  {forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence`: local
+  boundedness and De Giorgi's theorem for `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, the case $`b = 0`, $`c = 0`.
+* {forward}`TauCeti.PDE.mul_rpow_mul_sqrt_add_div_le_mul` and
+  {forward}`TauCeti.PDE.mul_div_rpow_mul_add_le_mul_one_add`: the rescalings shared by these proofs,
+  from a local bound at the radius $`R / \kappa` on a smaller set to one at the radius $`R`, and for
+  the constant of the Hölder estimate at the radius $`R / (2N)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.17, 8.22 and 8.24.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -134,17 +141,17 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 /-! ### Arithmetic of the rescalings -/
 
-/-- `(R / N)^(-n/2) = N^(n/2) R^(-n/2)`. -/
+/-- $`(R / N)^{-n/2} = N^{n/2} R^{-n/2}`. -/
 private theorem div_rpow_neg_div_two {R N n : ℝ} (hR : 0 ≤ R) (hN : 0 < N) :
     (R / N) ^ (-n / 2) = N ^ (n / 2) * R ^ (-n / 2) := by
   rw [Real.div_rpow_eq_rpow_neg_mul_rpow hR hN, neg_div, neg_neg]
 
-/-- The factor `N = 2 max σ 0 + 1` by which the radius shrinks is at least `1`. -/
+/-- The factor $`N = 2 \max \sigma 0 + 1` by which the radius shrinks is at least $`1`. -/
 private theorem one_le_two_mul_max_add_one (σ : ℝ) : 1 ≤ 2 * max σ 0 + 1 := by
   have := le_max_right σ 0
   linarith
 
-/-- If `βR ≤ σλ`, the drift is small on the balls of radius `R / N`, `N = 2 max σ 0 + 1`:
+/-- If `βR ≤ σλ`, the drift is small on the balls of radius $`R / N`, $`N = 2 \max \sigma 0 + 1`:
 `2β (R / N) ≤ λ`. -/
 private theorem two_mul_mul_div_two_mul_max_add_one_le {σ beta R lam : ℝ} (hlam : 0 < lam)
     (hβR : beta * R ≤ σ * lam) : 2 * beta * (R / (2 * max σ 0 + 1)) ≤ lam := by
@@ -152,7 +159,7 @@ private theorem two_mul_mul_div_two_mul_max_add_one_le {σ beta R lam : ℝ} (hl
   have := hβR.trans (mul_le_mul_of_nonneg_right (le_max_left σ 0) hlam.le)
   linarith
 
-/-- The exponents `r = q = n + 3` satisfy `r > 1`, `r > n/2`, `q > 2` and `q > n`, the
+/-- The exponents $`r = q = n + 3` satisfy $`r > 1`, $`r > n/2`, $`q > 2` and $`q > n`, the
 hypotheses of the results with a right-hand side. -/
 private theorem one_lt_add_three_and_lt_two_mul_add_three (n : ℕ) :
     (1 : ℝ≥0) < n + 3 ∧ (n : ℝ) < 2 * ((n + 3 : ℝ≥0) : ℝ) ∧ (2 : ℝ) < ((n + 3 : ℝ≥0) : ℝ) ∧
@@ -167,9 +174,10 @@ private theorem one_lt_add_three_and_lt_two_mul_add_three (n : ℕ) :
 /-! ### Lower-order terms and a right-hand side `f + ∂ᵢFⁱ` -/
 
 omit [DecidableEq ι] in
-/-- On a ball `B ⊆ Ω`, a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with bounded
-`c` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = (f - c u) + ∂ᵢFⁱ` on `B`, when `f` and `c u`
-lie in `Lʳ(B)` with `r > 1` and `n (2 - r) < 2 r`, so that both pair with `H¹₀(B)`. -/
+/-- On a ball $`B \subseteq \Omega`, a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`
+with bounded {lean}`c` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu = (f - c u) + ∂ᵢFⁱ` on $`B`,
+when {lean}`f` and `c u` lie in $`L^r(B)` with $`r > 1` and `n (2 - r) < 2 r`, so that both pair
+with $`H^1_0(B)`. -/
 private theorem energyFormH1_restrictL_zero_mass_eq_setIntegral_sub_setIntegral_inner
     [Nonempty ι] {Omega U : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ}
@@ -201,9 +209,10 @@ private theorem energyFormH1_restrictL_zero_mass_eq_setIntegral_sub_setIntegral_
   linarith
 
 omit [DecidableEq ι] in
-/-- The datum `f - c g` on the ball `B = B(x₀, ρ)` when `‖c‖ ≤ γ` on `B` and `|g| ≤ M` almost
-everywhere there: `c g ∈ Lʳ(B)`, and
-`ρ^(2 - n/r) ‖f - c g‖_{Lʳ(B)} ≤ ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + |B(0, 1)|^(1/r) ρ² γ M`. -/
+/-- The datum `f - c g` on the ball $`B = B(x_0, \rho)` when $`\|c\| \le \gamma` on $`B` and
+$`|g| \le M` almost everywhere there: $`c g \in L^r(B)`, and
+$`\rho^{2 - n/r} \|f - c g\|_{L^r(B)} \le \rho^{2 - n/r} \|f\|_{L^r(B)} + |B(0, 1)|^{1/r} \rho^2 \gamma M`.
+-/
 private theorem memLp_mul_and_rpow_mul_toReal_eLpNorm_sub_le
     {c f g : EuclideanSpace ℝ ι → ℝ} {x₀ : EuclideanSpace ℝ ι} {ρ gamma M : ℝ} {r : ℝ≥0}
     (hρ : 0 < ρ) (hr : 1 ≤ r) (hf : MemLp f r (mu.restrict (ball x₀ ρ)))
@@ -240,7 +249,8 @@ private theorem memLp_mul_and_rpow_mul_toReal_eLpNorm_sub_le
         gcongr
     _ ≤ _ := add_le_add le_rfl hmass
 
-/-- For `x ≤ X + ω y` and nonnegative `X, y, z, K`: `K (x + z) / λ ≤ K max 1 ω (X + y + z) / λ`. -/
+/-- For $`x \le X + \omega y` and nonnegative $`X, y, z, K`:
+`K (x + z) / λ ≤ K max 1 ω (X + y + z) / λ`. -/
 private theorem mul_add_div_le_mul_max_mul_add {K ω lam x X y z : ℝ} (hK : 0 ≤ K)
     (hlam : 0 ≤ lam) (hX : 0 ≤ X) (hy : 0 ≤ y) (hz : 0 ≤ z) (h : x ≤ X + ω * y) :
     K * (x + z) / lam ≤ K * max 1 ω * (X + y + z) / lam := by
@@ -250,21 +260,24 @@ private theorem mul_add_div_le_mul_max_mul_add {K ω lam x X y z : ℝ} (hK : 0 
   gcongr
   linarith
 
-/-- **Splitting off a right-hand side `f + ∂ᵢFⁱ` and the mass term on a ball.** Let `n ≥ 1` be
-the dimension, let `r > 1` with `r > n/2`, and let `q > 2` with `q > n`. There is `K > 0`,
-depending only on `n`, `r`, `q` and the normalization of `mu`, such that the following holds. Let
-`a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be measurable
-with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, `c` of either sign, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with `f ∈ Lʳ(B(x₀, ρ))` and `F ∈ L^q(B(x₀, ρ); ℝⁿ)`. If
-`B(x₀, ρ) ⊆ Ω`, `2βρ ≤ λ` and `|u| ≤ M` almost everywhere on `B = B(x₀, ρ)`, then there is a weak
-solution `h ∈ H¹(B)` of `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` with
+/-- *Splitting off a right-hand side `f + ∂ᵢFⁱ` and the mass term on a ball.* Let $`n \ge 1` be the
+dimension, let $`r > 1` with $`r > n/2`, and let $`q > 2` with $`q > n`. There is $`K > 0`,
+depending only on $`n`, {lean}`r`, {lean}`q` and the normalization of {lean}`mu`, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants `λ, Λ`,
+let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, $`c` of
+either sign, and let $`u \in H^1(\Omega)` be a weak solution of
+`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with $`f \in L^r(B(x_0, \rho))` and
+`F ∈ L^q(B(x₀, ρ); ℝⁿ)`. If $`B(x_0, \rho) \subseteq \Omega`, `2βρ ≤ λ` and $`|u| \le M` almost
+everywhere on $`B = B(x_0, \rho)`, then there is a weak solution $`h \in H^1(B)` of
+`-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` with
 
 `|u - h| ≤ K (ρ^(2 - n/r) ‖f‖_{Lʳ(B)} + ρ² γ M + ρ^(1 - n/q) ‖F‖_{L^q(B)}) / λ`
 
-almost everywhere on `B`. The mass term moves to the right-hand side as the datum `f - c u`, and
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
-splits it off; `‖c u‖_{Lʳ(B)} ≤ γ M |B|^(1/r)` gives the term `ρ² γ M`. For `f = 0` and `F = 0`
-this is `TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder`. -/
+almost everywhere on $`B`. The mass term moves to the right-hand side as the datum `f - c u`, and
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
+splits it off; $`\|c u\|_{L^r(B)} \le \gamma M |B|^{1/r}` gives the term $`\rho^2 \gamma M`. For
+$`f = 0` and $`F = 0` this is
+{forward}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder`. -/
 theorem exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence [Nonempty ι]
     {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
@@ -332,13 +345,12 @@ theorem exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergen
     (by positivity) (by positivity) hdatum)
 
 /-- Local boundedness with lower-order terms and a right-hand side `f + ∂ᵢFⁱ` on a ball with a
-small drift, `2βR ≤ λ`: almost everywhere on `B(x₀, R/2)`,
+small drift, `2βR ≤ λ`: almost everywhere on $`B(x_0, R/2)`,
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} +
-  R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
+`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} + R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
 
 The right-hand side is split off by
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`,
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`,
 and the homogeneous part is bounded by De Giorgi's theorem with lower-order terms. -/
 private theorem exists_ae_abs_value_le_mul_add_lowerOrder_add_divergence_of_two_mul_mul_le
     [Nonempty ι]
@@ -389,8 +401,8 @@ private theorem exists_ae_abs_value_le_mul_add_lowerOrder_add_divergence_of_two_
     _ ≤ D * (max 1 K * (Q + P)) := by gcongr
     _ = _ := by ring
 
-/-- On `0 < ρ ≤ R`, each power `ρ^δᵢ` with `δᵢ ≥ γ₀` is at most `R^(δᵢ - γ₀) ρ^γ₀`, so for
-nonnegative `A₁, A₂, A₃` and `K`
+/-- On $`0 < \rho \le R`, each power $`\rho^{\delta}_i` with $`\delta_i \ge \gamma_0` is at most
+$`R^{\delta_i - \gamma_0} \rho^{\gamma}_0`, so for nonnegative $`A_1, A_2, A_3` and {lean}`K`
 
 `K (ρ^δ₁ A₁ + ρ^δ₂ A₂ + ρ^δ₃ A₃) / λ`
 `  ≤ ρ^γ₀ K (R^(δ₁ - γ₀) A₁ + R^(δ₂ - γ₀) A₂ + R^(δ₃ - γ₀) A₃) / λ`. -/
@@ -408,13 +420,13 @@ private theorem mul_add_add_div_le_rpow_mul {K lam ρ R γ₀ δ₁ δ₂ δ₃ 
         exacts [hpow _ h₁, hpow _ h₂, hpow _ h₃]
     _ = _ := by ring
 
-/-- On every ball `B(x₀, ρ)`, `ρ ≤ R`, a bounded weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` lies within `ρ^γ₀ A` of a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0`, for the smallest Morrey gain `γ₀ = min (2 - n/r) (1 - n/q)` and
+/-- On every ball $`B(x_0, \rho)`, $`\rho \le R`, a bounded weak solution of
+`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` lies within $`\rho^{\gamma}_0 A` of a weak solution of
+`-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0`, for the smallest Morrey gain $`\gamma_0 = \min (2 - n/r) (1 - n/q)` and
 `A = K (R^(2 - n/r - γ₀) ‖f‖_{Lʳ(Ω)} + R^(2 - γ₀) γ M + R^(1 - n/q - γ₀) ‖F‖_{L^q(Ω)}) / λ`: the
 comparison hypothesis of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, from
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`. -/
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, from
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`. -/
 private theorem exists_forall_exists_ae_abs_sub_le_lowerOrder_add_divergence [Nonempty ι]
     {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
@@ -476,11 +488,11 @@ private theorem exists_forall_exists_ae_abs_sub_le_lowerOrder_add_divergence [No
     (Real.rpow_nonneg hρ.le (1 - (Fintype.card ι : ℝ) / q))
   exact mul_le_mul_of_nonneg_left (add_le_add (add_le_add i₁ le_rfl) i₂) hK.le
 
-/-- Shrinking the radius from `R` to `R / N`, `N ≥ 1`, in the constant of the Hölder estimate for
-bounded solutions with data: for `α ≤ 1`, `n ≥ 0`, `0 ≤ γ₀ ≤ e₁, e₃` and nonnegative
-`C, K, Q₀, A₁, A₃, γ, M`,
+/-- Shrinking the radius from {lean}`R` to $`R / N`, $`N \ge 1`, in the constant of the Hölder
+estimate for bounded solutions with data: for $`\alpha \le 1`, $`n \ge 0`,
+$`0 \le \gamma_0 \le e_1, e_3` and nonnegative $`C, K, Q_0, A_1, A_3, \gamma, M`,
 
-`C (R/N)^(-α) ((R/N)^(-n/2) Q₀ +`
+$`C (R/N)^{-\alpha} ((R/N)^{-n/2} Q_0 +`
 `  (R/N)^γ₀ K ((R/N)^(e₁ - γ₀) A₁ + (R/N)^(2 - γ₀) γ M + (R/N)^(e₃ - γ₀) A₃) / λ)`
 
 is at most `C N^(1 + n/2) max 1 K R^(-α) (R^(-n/2) Q₀ + (γ R² M + R^e₁ A₁ + R^e₃ A₃) / λ)`. -/
@@ -533,32 +545,35 @@ private theorem mul_div_rpow_mul_add_rpow_mul_le {C K N R Q₀ A₁ A₃ gamma M
         exact (add_le_add le_rfl hdata).trans hinner
     _ = _ := by rw [hNpow]; ring
 
-/-- **De Giorgi's theorem for bounded solutions with lower-order terms and a right-hand side
-`f + ∂ᵢFⁱ`** (Gilbarg–Trudinger, Theorem 8.24). Let `n ≥ 1` be the dimension. There is an
-exponent `α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and the normalization of the additive Haar
-measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`,
-fix a bound `σ` for `βR/λ`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is
-`C > 0`, depending only on these quantities, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`
-and `|c| ≤ γ` on `Ω`, `c` of either sign, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let
-`u ∈ H¹(Ω)` be a weak solution of
+/-- *De Giorgi's theorem for bounded solutions with lower-order terms and a right-hand side
+`f + ∂ᵢFⁱ`* (Gilbarg–Trudinger, Theorem 8.24). Let $`n \ge 1` be the dimension. There is an exponent
+$`\alpha_0 \in (0, 1]`, depending only on `λ`, $`\Lambda`, $`n` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, fix a bound $`\sigma` for `βR/λ`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, $`c` of either sign, let $`f \in L^r(\Omega)` and `F ∈ L^q(Ω; ℝⁿ)`,
+and let $`u \in H^1(\Omega)` be a weak solution of
 
 `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`,
 
-that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. If the closed `R`-thickening of
-a set `K` lies in `Ω`, `βR ≤ σλ` and `|u| ≤ M` almost everywhere on every ball `B(x, R)`, `x ∈ K`,
-then the precise representative of `u` is Hölder continuous on `K` with exponent `α` and constant
+that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every $`v \in H^1_0(\Omega)`. If the closed
+$`R`-thickening of a set $`K` lies in $`\Omega`, `βR ≤ σλ` and $`|u| \le M` almost everywhere on
+every ball $`B(x, R)`, $`x \in K`, then the precise representative of $`u` is Hölder continuous on
+$`K` with exponent $`\alpha` and constant
 
-`C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} +`
+$`C R^{-\alpha} (R^{-n/2} \|u\|_{L^2(\Omega)} +`
 `  (γ R² M + R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
 
-Neither `α` nor `C` depends on `γ`, and `α₀` depends neither on `σ` nor on the exponents `r` and
-`q` of the data. On the balls of radius at most `R / N`, `N = 2 max σ 0 + 1`, on which `2βρ ≤ λ`,
-the data and the mass term are split off by
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`, and the
-Hölder estimate near solutions of the homogeneous equation with a drift,
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, applies with
-the smallest Morrey gain `min (2 - n/r) (1 - n/q)` and the bound `1/2` for the drift. -/
+Neither $`\alpha` nor $`C` depends on $`\gamma`, and $`\alpha_0` depends neither on $`\sigma` nor on
+the exponents $`r` and $`q` of the data. On the balls of radius at most $`R / N`,
+$`N = 2 \max \sigma 0 + 1`, on which `2βρ ≤ λ`, the data and the mass term are split off by
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`, and
+the Hölder estimate near solutions of the homogeneous equation with a drift,
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_forall_ae_abs_sub_le_drift`, applies
+with the smallest Morrey gain {forward_lean}`min (2 - n/r) (1 - n/q)` and the bound $`1/2` for the
+drift. -/
 theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le
     [Nonempty ι] :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -625,8 +640,8 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_diverg
     (nonneg_of_ae_restrict_abs_le (measure_ball_pos mu x₁ hR).ne' (hM x₁ hx₁)) hlam hγ₀.le
     (min_le_left _ _) (min_le_right _ _)
 
-/-- The constant of the Hölder estimate for bounded solutions at the radius `R / (2N)`, `N ≥ 1`,
-with the bound `M = D N^(n/2) (R^(-n/2) Q₀ + P)` supplied by local boundedness, where
+/-- The constant of the Hölder estimate for bounded solutions at the radius $`R / (2N)`, $`N \ge 1`,
+with the bound $`M = D N^{n/2} (R^{-n/2} Q_0 + P)` supplied by local boundedness, where
 `P = (R^e₁ A₁ + R^e₂ A₂) / λ`, is at most
 `C₁ 2N max ((2N)^(n/2)) (D N^(n/2)) R^(-α) (1 + γR²/λ) (R^(-n/2) Q₀ + P)`. -/
 theorem mul_div_rpow_mul_add_le_mul_one_add
@@ -681,13 +696,14 @@ theorem mul_div_rpow_mul_add_le_mul_one_add
     _ = _ := by ring
 
 omit [DecidableEq ι] in
-/-- Passing to a larger set and a larger radius in a local bound: if `T ⊆ S ⊆ Ω` and `κ ≥ 1`, then,
-with the nonnegative Morrey gains `2 - n/r` and `1 - n/q`, the norms of `u`, `f` and `F` on `T`
-scaled at the radius `R / κ` are at most `κ^(n/2)` times those on `S` scaled at `R`:
+/-- Passing to a larger set and a larger radius in a local bound: if
+$`T \subseteq S \subseteq \Omega` and $`\kappa \ge 1`, then, with the nonnegative Morrey gains
+$`2 - n/r` and $`1 - n/q`, the norms of {lean}`u`, {lean}`f` and {lean}`F` on {lean}`T` scaled at
+the radius $`R / \kappa` are at most $`\kappa^{n/2}` times those on {lean}`S` scaled at {lean}`R`:
 
-`D ((R/κ)^(-n/2) ‖u‖_{L²(T)} +`
+$`D ((R/\kappa)^{-n/2} \|u\|_{L^2(T)} +`
 `  ((R/κ)^(2 - n/r) ‖f‖_{Lʳ(T)} + (R/κ)^(1 - n/q) ‖F‖_{L^q(T)}) / λ)`
-`  ≤ D κ^(n/2) (R^(-n/2) ‖u‖_{L²(S)} +`
+$`\le D \kappa^{n/2} (R^{-n/2} \|u\|_{L^2(S)} +`
 `    (R^(2 - n/r) ‖f‖_{Lʳ(S)} + R^(1 - n/q) ‖F‖_{L^q(S)}) / λ)`. -/
 theorem mul_rpow_mul_sqrt_add_div_le_mul {Omega : Opens (EuclideanSpace ℝ ι)}
     {u : W1p mu Omega 2} {f : EuclideanSpace ℝ ι → ℝ}
@@ -735,12 +751,12 @@ theorem mul_rpow_mul_sqrt_add_div_le_mul {Omega : Opens (EuclideanSpace ℝ ι)}
         exact hP.trans (le_mul_of_one_le_left (by positivity) hκn)
     _ = _ := by ring
 
-/-- Local boundedness at the radius `R / (2N)`, `N ≥ 1`, from local boundedness with a small drift
-on the ball of radius `R / N`, with the norms on `B(x₀, R / N)` bounded by those on a set
-`S ⊇ B(x₀, R)` at the scale `R`:
+/-- Local boundedness at the radius $`R / (2N)`, $`N \ge 1`, from local boundedness with a small
+drift on the ball of radius $`R / N`, with the norms on $`B(x_0, R / N)` bounded by those on a set
+$`S \supseteq B(x_0, R)` at the scale $`R`:
 
 `|u| ≤ D N^(n/2) (R^(-n/2) ‖u‖_{L²(S)} + (R^(2 - n/r) ‖f‖_{Lʳ(S)} + R^(1 - n/q) ‖F‖_{L^q(S)}) / λ)`
-almost everywhere on `B(x₀, R / (2N))`. -/
+almost everywhere on $`B(x_0, R / (2N))`. -/
 private theorem exists_ae_abs_value_le_mul_rpow_mul_add_lowerOrder_add_divergence [Nonempty ι]
     {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
@@ -786,24 +802,24 @@ private theorem exists_ae_abs_value_le_mul_rpow_mul_add_lowerOrder_add_divergenc
   obtain ⟨he₁, he₂⟩ := lt_min_iff.1 (min_sub_div_pos (Nat.cast_nonneg _) hrn hqn)
   exact hy.trans (mul_rpow_mul_sqrt_add_div_le_mul hR hN hlam hD.le he₁.le he₂.le hB hS hf hF)
 
-/-- **Local boundedness of weak solutions with lower-order terms and a right-hand side
-`f + ∂ᵢFⁱ`** (Gilbarg–Trudinger, Theorem 8.17). Let `n ≥ 1` be the dimension, let `r > 1` with
-`r > n/2`, let `q > 2` with `q > n`, and fix a bound `σ` for `βR/λ`. There is `D > 0`, depending
-only on `λ`, `Λ`, `n`, `r`, `q`, `σ` and the normalization of `mu`, such that the following holds.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` be measurable
-with `‖b‖ ≤ β` on `Ω`, let `c` be measurable, bounded and nonnegative on `Ω`, and let `u ∈ H¹(Ω)` be
-a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with `f ∈ Lʳ(B(x₀, R))` and
-`F ∈ L^q(B(x₀, R); ℝⁿ)`. If `B(x₀, R) ⊆ Ω` and `βR ≤ σλ`, then almost everywhere on `B(x₀, R/2)`
+/-- *Local boundedness of weak solutions with lower-order terms and a right-hand side `f + ∂ᵢFⁱ`*
+(Gilbarg–Trudinger, Theorem 8.17). Let $`n \ge 1` be the dimension, let $`r > 1` with $`r > n/2`,
+let $`q > 2` with $`q > n`, and fix a bound {lean}`σ` for `βR/λ`. There is $`D > 0`, depending only
+on `λ`, $`\Lambda`, $`n`, {lean}`r`, {lean}`q`, {lean}`σ` and the normalization of {lean}`mu`, such
+that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+`λ, Λ`, let $`b` be measurable with $`\|b\| \le \beta` on $`\Omega`, let $`c` be measurable, bounded
+and nonnegative on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
+`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with $`f \in L^r(B(x_0, R))` and `F ∈ L^q(B(x₀, R); ℝⁿ)`.
+If $`B(x_0, R) \subseteq \Omega` and `βR ≤ σλ`, then almost everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} +
-  R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
+`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} + R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
 
-The constant does not depend on the bound of `c`. On the balls of radius `R / (2N)` centred in
-`B(x₀, R/2)`, `N = 2 max σ 0 + 1`, the drift is small, `2βρ ≤ λ`: there the right-hand side is split
-off by
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
+The constant does not depend on the bound of $`c`. On the balls of radius $`R / (2N)` centred in
+$`B(x_0, R/2)`, $`N = 2 \max \sigma 0 + 1`, the drift is small, `2βρ ≤ λ`: there the right-hand side
+is split off by
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence_of_nonneg`
 and the homogeneous part is bounded by De Giorgi's theorem with lower-order terms, on the balls of
-radius `R / (4N)`. Countably many of these cover `B(x₀, R/2)`. -/
+radius $`R / (4N)`. Countably many of these cover $`B(x_0, R/2)`. -/
 theorem exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence [Nonempty ι]
     {r q : ℝ≥0} (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) (σ : ℝ) :
@@ -857,32 +873,34 @@ theorem exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence [Nonem
   exact hy.trans (mul_rpow_mul_sqrt_add_div_le_mul hR one_le_two hlam (by positivity) he₁.le
     he₂.le subset_rfl hball hf hF)
 
-/-- **De Giorgi's theorem with lower-order terms and a right-hand side `f + ∂ᵢFⁱ`**
-(Gilbarg–Trudinger, Theorem 8.24). Let `n ≥ 1` be the dimension. There is an exponent
-`α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and the normalization of the additive Haar measure
-`mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with `q > n`, fix a
-bound `σ` for `βR/λ`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is
-`C > 0`, depending only on these quantities, such that the following holds. Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`
-and `0 ≤ c ≤ γ` on `Ω`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` be a weak
-solution of
+/-- *De Giorgi's theorem with lower-order terms and a right-hand side `f + ∂ᵢFⁱ`*
+(Gilbarg–Trudinger, Theorem 8.24). Let $`n \ge 1` be the dimension. There is an exponent
+$`\alpha_0 \in (0, 1]`, depending only on `λ`, $`\Lambda`, $`n` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, let
+$`q > 2` with $`q > n`, fix a bound $`\sigma` for `βR/λ`, and let $`0 < \alpha < \alpha_0` with
+$`\alpha \le 2 - n/r` and $`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`0 \le c \le \gamma` on $`\Omega`, let $`f \in L^r(\Omega)` and `F ∈ L^q(Ω; ℝⁿ)`, and let
+$`u \in H^1(\Omega)` be a weak solution of
 
 `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`,
 
-that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. If the closed `R`-thickening of
-a set `K` lies in `Ω` and `βR ≤ σλ`, then the precise representative of `u` is Hölder continuous on
-`K` with exponent `α` and constant
+that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every $`v \in H^1_0(\Omega)`. If the closed
+$`R`-thickening of a set $`K` lies in $`\Omega` and `βR ≤ σλ`, then the precise representative of
+$`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
 `C R^(-α) (1 + γR²/λ) (R^(-n/2) ‖u‖_{L²(Ω)} + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} +`
 `  R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). The sign condition enters only through the local
-boundedness `TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`, which
-supplies the bound `M` of the form for bounded solutions,
-`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`, on the
-balls of radius `R / (2N)`, `N = 2 max σ 0 + 1`. For `f = 0` and `F = 0` the estimate has the
-form of `TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`. -/
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). The sign condition enters only through the local
+boundedness {name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`,
+which supplies the bound $`M` of the form for bounded solutions,
+{name}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`,
+on the balls of radius $`R / (2N)`, $`N = 2 \max \sigma 0 + 1`. For $`f = 0` and $`F = 0` the
+estimate has the form of
+{forward}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder`. -/
 theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence
     [Nonempty ι] :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
@@ -948,18 +966,18 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_diverg
 
 /-! ### The homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` -/
 
-/-- **Splitting off a mass term on a ball.** Let `n ≥ 1` be the dimension. There is `K > 0`,
-depending only on `n` and the normalization of `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` with `|u| ≤ M` almost everywhere on `B = B(x₀, ρ) ⊆ Ω`, where
-`2βρ ≤ λ`. Then there is a weak solution `h ∈ H¹(B)` of the homogeneous equation
-`-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` with
+/-- *Splitting off a mass term on a ball.* Let $`n \ge 1` be the dimension. There is $`K > 0`,
+depending only on $`n` and the normalization of {lean}`mu`, such that the following holds. Let $`a`
+be measurable and uniformly elliptic on $`\Omega` with constants `λ, Λ`, let $`b` and $`c` be
+measurable with $`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and let $`u \in H^1(\Omega)`
+be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` with $`|u| \le M` almost everywhere on
+$`B = B(x_0, \rho) \subseteq \Omega`, where `2βρ ≤ λ`. Then there is a weak solution $`h \in H^1(B)`
+of the homogeneous equation `-∂ᵢ(aⁱʲ ∂ⱼh) + bⁱ ∂ᵢh = 0` with
 
-`|u - h| ≤ K ρ² γ M / λ` almost everywhere on `B`.
+`|u - h| ≤ K ρ² γ M / λ` almost everywhere on $`B`.
 
-This is the case `f = 0`, `F = 0` of
-`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`. -/
+This is the case $`f = 0`, $`F = 0` of
+{name}`TauCeti.PDE.exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder_add_divergence`. -/
 theorem exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder [Nonempty ι] :
     ∃ K : ℝ, 0 < K ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -991,23 +1009,25 @@ theorem exists_forall_energyFormH1_eq_zero_ae_abs_sub_le_lowerOrder [Nonempty ι
   refine ⟨g, hg, hug.mono fun x hx => hx.trans_eq ?_⟩
   simp only [eLpNorm_zero, ENNReal.toReal_zero, mul_zero, zero_add, add_zero, mul_assoc]
 
-/-- **De Giorgi's theorem for bounded solutions with lower-order terms.** Let `n` be the
-dimension, and fix a bound `σ` for `βR/λ`. There are `α ∈ (0, 1]` and `C > 0`, depending only on
-`λ`, `Λ`, `σ`, the dimension and the normalization of the additive Haar measure `mu`, such that
-the following holds. Let `a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`,
-let `b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, `c` of either sign, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for
-every `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift `b` and mass `c`. If the closed
-`R`-thickening of a set `K` lies in `Ω`, `βR ≤ σλ` and `|u| ≤ M` almost everywhere on every ball
-`B(x, R)`, `x ∈ K`, then the precise representative of `u` is Hölder continuous on `K` with
-exponent `α` and constant
+/-- *De Giorgi's theorem for bounded solutions with lower-order terms.* Let $`n` be the dimension,
+and fix a bound {lean}`σ` for `βR/λ`. There are $`\alpha \in (0, 1]` and $`C > 0`, depending only on
+`λ`, $`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar measure
+{lean}`mu`, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants `λ, Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`|c| \le \gamma` on $`\Omega`, $`c` of either sign, and let $`u \in H^1(\Omega)` be a weak solution
+of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`, where
+$`a(\cdot, \cdot)` is the energy form with drift $`b` and mass $`c`. If the closed $`R`-thickening
+of a set $`K` lies in $`\Omega`, `βR ≤ σλ` and $`|u| \le M` almost everywhere on every ball
+$`B(x, R)`, $`x \in K`, then the precise representative of $`u` is Hölder continuous on $`K` with
+exponent $`\alpha` and constant
 
 `C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + γ R² M / λ)`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). Neither `α` nor `C` depends on `γ`. This is the case
-`f = 0`, `F = 0` of
-`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`. -/
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). Neither $`\alpha` nor $`C` depends on $`\gamma`.
+This is the case $`f = 0`, $`F = 0` of
+{name}`exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence_of_ae_abs_le`.
+-/
 theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le (σ : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -1044,24 +1064,25 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le (σ : 
   simp only [eLpNorm_zero, ENNReal.toReal_zero, mul_zero, add_zero] at hhol₀
   exact hhol₀
 
-/-- **De Giorgi's theorem with lower-order terms.** Let `n` be the dimension, and fix a bound `σ`
-for `βR/λ`. There are `α ∈ (0, 1]` and `C > 0`, depending only on `λ`, `Λ`, `σ`, the dimension
-and the normalization of the additive Haar measure `mu`, such that the following holds. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `b` and `c` be measurable with
-`‖b‖ ≤ β` and `0 ≤ c ≤ γ` on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, where `a(·, ·)` is
-the energy form with drift `b` and mass `c`. If the closed `R`-thickening of a set `K` lies in `Ω`
-and `βR ≤ σλ`, then the precise representative of `u` is Hölder continuous on `K` with exponent
-`α` and constant
+/-- *De Giorgi's theorem with lower-order terms.* Let $`n` be the dimension, and fix a bound
+{lean}`σ` for `βR/λ`. There are $`\alpha \in (0, 1]` and $`C > 0`, depending only on `λ`,
+$`\Lambda`, {lean}`σ`, the dimension and the normalization of the additive Haar measure {lean}`mu`,
+such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants `λ, Λ`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and $`0 \le c \le \gamma`
+on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`,
+that is $`a(u, v) = 0` for every $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form
+with drift $`b` and mass $`c`. If the closed $`R`-thickening of a set $`K` lies in $`\Omega` and
+`βR ≤ σλ`, then the precise representative of $`u` is Hölder continuous on $`K` with exponent
+$`\alpha` and constant
 
 `C R^(-α) (1 + γR²/λ) R^(-n/2) ‖u‖_{L²(Ω)}`.
 
-The precise representative agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). The sign condition enters only through De Giorgi's
-local boundedness theorem; for bounded solutions and `c` of either sign, see
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`. This is the case
-`f = 0`, `F = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. -/
+The precise representative agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). The sign condition enters only through De
+Giorgi's local boundedness theorem; for bounded solutions and $`c` of either sign, see
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_ae_abs_le`. This is the
+case $`f = 0`, $`F = 0` of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. -/
 theorem exists_holderOnWith_preciseRepresentative_lowerOrder (σ : ℝ) :
     ∃ (α : ℝ≥0) (C : ℝ), 0 < α ∧ α ≤ 1 ∧ 0 < C ∧ ∀ {Omega : Opens (EuclideanSpace ℝ ι)}
       {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -1100,18 +1121,18 @@ theorem exists_holderOnWith_preciseRepresentative_lowerOrder (σ : ℝ) :
 
 /-! ### The equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` without lower-order terms -/
 
-/-- **Local boundedness of weak solutions with a right-hand side `f + ∂ᵢFⁱ`.** Let `n ≥ 1` be the
-dimension, let `r > 1` with `r > n/2`, and let `q > 2` with `q > n`. There is `D > 0`, depending
-only on `λ`, `Λ`, `n`, `r`, `q` and the normalization of `mu`, such that the following holds. Let
-`a` be measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, and let `u ∈ H¹(Ω)` be a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with `f ∈ Lʳ(B(x₀, R))` and
-`F ∈ L^q(B(x₀, R); ℝⁿ)`. If `B(x₀, R) ⊆ Ω`, then almost everywhere on `B(x₀, R/2)`
+/-- *Local boundedness of weak solutions with a right-hand side `f + ∂ᵢFⁱ`.* Let $`n \ge 1` be the
+dimension, let $`r > 1` with $`r > n/2`, and let $`q > 2` with $`q > n`. There is $`D > 0`,
+depending only on `λ`, $`\Lambda`, $`n`, {lean}`r`, {lean}`q` and the normalization of {lean}`mu`,
+such that the following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants `λ, Λ`, and let $`u \in H^1(\Omega)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` with
+$`f \in L^r(B(x_0, R))` and `F ∈ L^q(B(x₀, R); ℝⁿ)`. If $`B(x_0, R) \subseteq \Omega`, then almost
+everywhere on $`B(x_0, R/2)`
 
-`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} +
-  R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
+`|u| ≤ D (R^(-n/2) ‖u‖_{L²(B(x₀, R))} + (R^(2 - n/r) ‖f‖_{Lʳ(B(x₀, R))} + R^(1 - n/q) ‖F‖_{L^q(B(x₀, R))}) / λ)`.
 
-This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`. -/
+This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_ae_abs_value_le_mul_add_lowerOrder_of_memLp_add_divergence`. -/
 theorem exists_ae_abs_value_le_mul_add_of_memLp_add_divergence [Nonempty ι] {r q : ℝ≥0}
     (hr : 1 < r) (hrn : (Fintype.card ι : ℝ) < 2 * r) (hq : 2 < (q : ℝ))
     (hqn : (Fintype.card ι : ℝ) < q) :
@@ -1138,25 +1159,25 @@ theorem exists_ae_abs_value_le_mul_add_of_memLp_add_divergence [Nonempty ι] {r 
     ha aestronglyMeasurable_const aestronglyMeasurable_const (fun _ _ => by simp)
     (fun _ _ => by simp) (fun _ _ => le_rfl) hf hF hu hR hball (by simp)⟩
 
-/-- **De Giorgi's theorem with a right-hand side `f + ∂ᵢFⁱ`.** Let `n ≥ 1` be the dimension. There
-is an exponent `α₀ ∈ (0, 1]`, depending only on `λ`, `Λ`, `n` and the normalization of the additive
-Haar measure `mu`, with the following property. Let `r > 1` with `r > n/2`, let `q > 2` with
-`q > n`, and let `0 < α < α₀` with `α ≤ 2 - n/r` and `α ≤ 1 - n/q`. There is `C > 0`, depending
-only on these quantities, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, let `f ∈ Lʳ(Ω)` and `F ∈ L^q(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)`
-be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for
-every `v ∈ H¹₀(Ω)`. If the closed `R`-thickening of a set `K` lies in `Ω`, then the precise
-representative of `u` is Hölder continuous on `K` with exponent `α` and constant
+/-- *De Giorgi's theorem with a right-hand side `f + ∂ᵢFⁱ`.* Let $`n \ge 1` be the dimension. There
+is an exponent $`\alpha_0 \in (0, 1]`, depending only on `λ`, $`\Lambda`, $`n` and the normalization
+of the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`,
+let $`q > 2` with $`q > n`, and let $`0 < \alpha < \alpha_0` with $`\alpha \le 2 - n/r` and
+$`\alpha \le 1 - n/q`. There is $`C > 0`, depending only on these quantities, such that the
+following holds. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants `λ, Λ`,
+let $`f \in L^r(\Omega)` and `F ∈ L^q(Ω; ℝⁿ)`, and let $`u \in H^1(\Omega)` be a weak solution of
+`-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, that is `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every
+$`v \in H^1_0(\Omega)`. If the closed $`R`-thickening of a set $`K` lies in $`\Omega`, then the
+precise representative of $`u` is Hölder continuous on $`K` with exponent $`\alpha` and constant
 
 `C R^(-α) (R^(-n/2) ‖u‖_{L²(Ω)} + (R^(2 - n/r) ‖f‖_{Lʳ(Ω)} + R^(1 - n/q) ‖F‖_{L^q(Ω)}) / λ)`.
 
-Each datum enters with its own Morrey gain, `2 - n/r` and `1 - n/q`, and these and De Giorgi's
-exponent `α₀` of the homogeneous equation are the only limits on the Hölder exponent: `α₀` does not
-depend on `r` and `q`. The precise representative
-agrees with `u` almost everywhere on `Ω`
-(`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the coefficients beyond
-measurability is assumed. This is the case `b = 0`, `c = 0` of
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. -/
+Each datum enters with its own Morrey gain, $`2 - n/r` and $`1 - n/q`, and these and De Giorgi's
+exponent $`\alpha_0` of the homogeneous equation are the only limits on the Hölder exponent:
+$`\alpha_0` does not depend on $`r` and $`q`. The precise representative agrees with $`u` almost
+everywhere on $`\Omega` ({name}`TauCeti.W1p.ae_eq_preciseRepresentative`). No regularity of the
+coefficients beyond measurability is assumed. This is the case $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_lowerOrder_of_memLp_add_divergence`. -/
 theorem exists_holderOnWith_preciseRepresentative_of_memLp_add_divergence [Nonempty ι] :
     ∃ α₀ : ℝ, 0 < α₀ ∧ α₀ ≤ 1 ∧ ∀ {r q : ℝ≥0}, 1 < r → (Fintype.card ι : ℝ) < 2 * r →
     2 < (q : ℝ) → (Fintype.card ι : ℝ) < q → ∀ {α : ℝ≥0}, 0 < α → (α : ℝ) < α₀ →

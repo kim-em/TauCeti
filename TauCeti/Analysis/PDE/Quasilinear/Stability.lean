@@ -9,54 +9,61 @@ public import TauCeti.Analysis.PDE.Quasilinear.Existence
 import TauCeti.Analysis.Sobolev.RellichKondrachov
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability and compactness of quasilinear solution sets
 
-Let `Ω ⊆ ℝⁿ⁺¹` be a bounded open set and consider the quasilinear Dirichlet problem
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set and consider the quasilinear
+Dirichlet problem
 
-`-div (A(x, u) ∇u) = ℓ` in `Ω`, `u - g ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` in $`\Omega`, $`u - g \in H^1_0(\Omega)`,
 
-with a Carathéodory coefficient `A`, uniformly elliptic and bounded with constants `λ, Λ`,
-boundary values `g ∈ H¹(Ω)` and forcing `ℓ ∈ H⁻¹(Ω)`. A weak solution exists
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), but it need not
-be unique, so the solutions are described as a set. This file shows that this set is compact in
-`H¹(Ω)` and depends upper semicontinuously on the data. No regularity of `∂Ω` is assumed.
+with a Carathéodory coefficient $`A`, uniformly elliptic and bounded with constants
+$`\lambda, \Lambda`, boundary values $`g \in H^1(\Omega)` and forcing
+$`\mathcal{l} \in H^{-1}(\Omega)`. A weak solution exists
+({name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`), but it need
+not be unique, so the solutions are described as a set. This file shows that this set is compact in
+$`H^1(\Omega)` and depends upper semicontinuously on the data. No regularity of $`\partial\Omega` is
+assumed.
 
-* **Stability**. Let `Aₖ → A` locally uniformly in the second variable for almost every `x ∈ Ω`,
-  with common constants `λ, Λ`, let `gₖ → g` in `H¹(Ω)` and `ℓₖ → ℓ` in `H⁻¹(Ω)`. Then
-  every sequence of solutions `uₖ` of the problems with data `(Aₖ, gₖ, ℓₖ)` has a subsequence
-  converging in `H¹(Ω)` to a solution of the limit problem. This is
-  `TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`
-* **Compactness** (`TauCeti.PDE.isCompact_setOf_forall_energyFormH1_quasilinear_eq`). The
-  solutions of one problem form a compact subset of `H¹(Ω)`, nonempty by the existence theorem.
-* **Upper semicontinuity**
-  (`TauCeti.PDE.eventually_setOf_forall_energyFormH1_quasilinear_eq_subset`). Every open subset
-  of `H¹(Ω)` containing the solutions of the limit problem contains those of the `k`-th problem
-  for all large `k`.
+* *Stability*. Let $`A_k \to A` locally uniformly in the second variable for almost every
+  $`x \in \Omega`, with common constants $`\lambda, \Lambda`, let $`g_k \to g` in $`H^1(\Omega)` and
+  $`\mathcal{l}_k \to \mathcal{l}` in $`H^{-1}(\Omega)`. Then every sequence of solutions $`u_k` of
+  the problems with data $`(A_k, g_k, \mathcal{l}_k)` has a subsequence converging in $`H^1(\Omega)`
+  to a solution of the limit problem. This is
+  {forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`
+* *Compactness* ({forward}`TauCeti.PDE.isCompact_setOf_forall_energyFormH1_quasilinear_eq`). The
+  solutions of one problem form a compact subset of $`H^1(\Omega)`, nonempty by the existence
+  theorem.
+* *Upper semicontinuity*
+  ({forward}`TauCeti.PDE.eventually_setOf_forall_energyFormH1_quasilinear_eq_subset`). Every open
+  subset of $`H^1(\Omega)` containing the solutions of the limit problem contains those of the
+  $`k`-th problem for all large $`k`.
 
 ## The argument
 
 By the energy bound
-(`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`)
-the functions
-`uₖ - gₖ` are bounded in `H¹₀(Ω)`, so by the Rellich–Kondrachov theorem
-(`TauCeti.W1p0.isCompactOperator_valueL`) a subsequence of the values `uₖ` converges in `L²(Ω)`,
-to `v` say, and a further subsequence converges almost everywhere. Along it the frozen
-coefficients `Aₖ(x, uₖ(x))` converge to `A(x, v(x))` almost everywhere. Each `uₖ` is the solution
-of the linear problem with its own frozen coefficient and data, and these linear solutions
-converge in `H¹(Ω)` to the solution `u` of the linear problem with coefficient `A(·, v)` and data
-`(g, ℓ)` (`TauCeti.PDE.tendsto_frozenSolution`). The values of `u` are then the `L²` limit `v`,
-so `u` solves the quasilinear limit problem.
+({name (full := TauCeti.PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball)}`PDE.norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball`)
+the functions $`u_k - g_k` are bounded in $`H^1_0(\Omega)`, so by the Rellich–Kondrachov theorem
+({name}`TauCeti.W1p0.isCompactOperator_valueL`) a subsequence of the values $`u_k` converges in
+$`L^2(\Omega)`, to $`v` say, and a further subsequence converges almost everywhere. Along it the
+frozen coefficients $`A_k(x, u_k(x))` converge to $`A(x, v(x))` almost everywhere. Each $`u_k` is
+the solution of the linear problem with its own frozen coefficient and data, and these linear
+solutions converge in $`H^1(\Omega)` to the solution $`u` of the linear problem with coefficient
+$`A(\cdot, v)` and data $`(g, \mathcal{l})` ({name}`TauCeti.PDE.tendsto_frozenSolution`). The values
+of $`u` are then the $`L^2` limit $`v`, so $`u` solves the quasilinear limit problem.
 
-The convergence is in the norm of `H¹(Ω)`, not merely weak: the frozen coefficients converge
+The convergence is in the norm of $`H^1(\Omega)`, not merely weak: the frozen coefficients converge
 almost everywhere and are uniformly bounded, so the gradients converge by dominated convergence.
 
 ## References
 
-* M. Chipot, *Elliptic Equations: An Introductory Course*, Birkhäuser, 2009, Section 11.2 (the
-  `L²` compactness argument for quasilinear equations).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* M. Chipot, _Elliptic Equations: An Introductory Course_, Birkhäuser, 2009, Section 11.2 (the
+  $`L^2` compactness argument for quasilinear equations).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.22 (the Rellich–Kondrachov theorem).
 -/
 
@@ -76,8 +83,8 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
   {An : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {lam Lam : ℝ}
 
-/-- The solutions `uₖ` of problems whose boundary values `gₖ` and forcings `ℓₖ` converge have
-`uₖ - gₖ` bounded in `H¹(Ω)`, by the energy bound. -/
+/-- The solutions $`u_k` of problems whose boundary values $`g_k` and forcings $`\mathcal{l}_k`
+converge have $`u_k - g_k` bounded in $`H^1(\Omega)`, by the energy bound. -/
 private theorem bddAbove_range_norm_sub
     (hAn : ∀ k s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => An k x s) lam Lam)
@@ -102,21 +109,23 @@ private theorem bddAbove_range_norm_sub
     norm_sub_le_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_quasilinear_eq_of_subset_ball
       (hAn k) (hAnm k) (hAnc k) hball (hun k).1 (hun k).2
 
-/-- **Stability of the quasilinear Dirichlet problem under perturbation of the data.** Let
-`Ω ⊆ ℝⁿ⁺¹` be a bounded open set. Let `Aₖ` be Carathéodory coefficients on `Ω`, uniformly elliptic
-and bounded with common constants `λ, Λ`, converging for almost every `x ∈ Ω` locally uniformly in
-the second variable to a coefficient `A` with the same bounds. Let the boundary values converge,
-`gₖ → g` in `H¹(Ω)`, and the forcings converge, `ℓₖ → ℓ` in `H⁻¹(Ω)`. If each
-`uₖ ∈ H¹(Ω)` solves the problem with data `(Aₖ, gₖ, ℓₖ)`,
+/-- *Stability of the quasilinear Dirichlet problem under perturbation of the data.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set. Let $`A_k` be Carathéodory coefficients
+on $`\Omega`, uniformly elliptic and bounded with common constants $`\lambda, \Lambda`, converging
+for almost every $`x \in \Omega` locally uniformly in the second variable to a coefficient {lean}`A`
+with the same bounds. Let the boundary values converge, $`g_k \to g` in $`H^1(\Omega)`, and the
+forcings converge, $`\mathcal{l}_k \to \mathcal{l}` in $`H^{-1}(\Omega)`. If each
+$`u_k \in H^1(\Omega)` solves the problem with data $`(A_k, g_k, \mathcal{l}_k)`,
 
-`-div (Aₖ(x, uₖ) ∇uₖ) = ℓₖ` in `Ω`, `uₖ - gₖ ∈ H¹₀(Ω)`,
+$`-\operatorname{div}(A_k(x, u_k) \nabla u_k) = \mathcal{l}_k` in $`\Omega`,
+$`u_k - g_k \in H^1_0(\Omega)`,
 
-then a subsequence of `uₖ` converges in `H¹(Ω)` to a solution `u` of the problem with data
-`(A, g, ℓ)`.
+then a subsequence of $`u_k` converges in $`H^1(\Omega)` to a solution $`u` of the problem with data
+$`(A, g, \mathcal{l})`.
 
 The measurability and the continuity of the limit coefficient are not assumed: they are inherited
-from the `Aₖ`. The bounds on `A` are assumed on all of `Ω`, since the convergence is only almost
-everywhere. -/
+from the $`A_k`. The bounds on {lean}`A` are assumed on all of $`\Omega`, since the convergence is
+only almost everywhere. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -179,13 +188,14 @@ theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tend
     (fun a => energyFormH1 a 0 0 (frozenSolution A g ℓ v) (φ : W1p volume Omega 2)) hcoef).trans
       (hU₂ φ)⟩, ψ, hψ, hu⟩
 
-/-- **The solution set of the quasilinear Dirichlet problem is compact.** Under the hypotheses of
-the existence theorem `TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`,
-the weak solutions `u ∈ H¹(Ω)` of
+/-- *The solution set of the quasilinear Dirichlet problem is compact.* Under the hypotheses of the
+existence theorem
+{name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq`, the weak
+solutions $`u \in H^1(\Omega)` of
 
-`-div (A(x, u) ∇u) = ℓ` in `Ω`, `u - g ∈ H¹₀(Ω)`
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` in $`\Omega`, $`u - g \in H^1_0(\Omega)`
 
-form a compact subset of `H¹(Ω)`. It is nonempty by that theorem. -/
+form a compact subset of $`H^1(\Omega)`. It is nonempty by that theorem. -/
 theorem isCompact_setOf_forall_energyFormH1_quasilinear_eq
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)
@@ -205,11 +215,11 @@ theorem isCompact_setOf_forall_energyFormH1_quasilinear_eq
   obtain ⟨u, hu, ψ, hψ, hlim⟩ := hsub
   exact ⟨u, hu, ψ, hψ, hlim⟩
 
-/-- **Upper semicontinuity of the solution set.** Under the hypotheses of
-`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`,
-let `U` be an open subset of `H¹(Ω)` containing every solution of the limit problem with data
-`(A, g, ℓ)`. Then for all large `k`, `U` contains every solution of the problem with data
-`(Aₖ, gₖ, ℓₖ)`. -/
+/-- *Upper semicontinuity of the solution set.* Under the hypotheses of
+{name}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_quasilinear_eq_and_tendsto_subseq`,
+let {lean}`U` be an open subset of $`H^1(\Omega)` containing every solution of the limit problem
+with data $`(A, g, \mathcal{l})`. Then for all large $`k`, {lean}`U` contains every solution of the
+problem with data $`(A_k, g_k, \mathcal{l}_k)`. -/
 theorem eventually_setOf_forall_energyFormH1_quasilinear_eq_subset
     (hA : ∀ s, UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))
       (fun x => A x s) lam Lam)

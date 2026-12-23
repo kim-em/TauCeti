@@ -14,38 +14,44 @@ import TauCeti.Analysis.Holder.MeanValue
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff products in the Schauder estimates
 
-Let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` be a non-divergence-form operator on `ℝ^{n+1}`, let `ζ` be a smooth
-cutoff and `u` a `C²` function. The localized Schauder estimates apply an estimate for functions
-with Hessian supported in a ball to the cutoff product `w = ζ u`, whose Hessian entries are
+Let $`L u = \sum_{ij} a_{ij} \partial_i \partial_j u` be a non-divergence-form operator on
+$`\mathbb{R}^{n+1}`, let $`\zeta` be a smooth cutoff and $`u` a $`C^2` function. The localized
+Schauder estimates apply an estimate for functions with Hessian supported in a ball to the cutoff
+product $`w = \zeta u`, whose Hessian entries are
 
-`∂ᵢ∂ⱼw = ζ ∂ᵢ∂ⱼu + Tᵢⱼ`, where `Tᵢⱼ = u ∂ᵢ∂ⱼζ + ∂ᵢζ ∂ⱼu + ∂ⱼζ ∂ᵢu`,
+$`\partial_i \partial_j w = \zeta \partial_i \partial_j u + T_{ij}`, where
+$`T_{ij} = u \partial_i \partial_j \zeta + \partial_i \zeta \partial_j u + \partial_j \zeta \partial_i u`,
 
-so that `L w = ζ L u + ∑ᵢⱼ aᵢⱼ Tᵢⱼ`. Every term is the product of a factor built from `ζ`, which
-vanishes at the points of a set `t` outside a set `s`, with a factor that is bounded and Hölder on
-`s`; such products are Hölder on `t` (`HolderOnWith.smul_of_eq_zero`). This file proves these
-bounds relative to `t`. The interior estimate takes `t` to be the whole space and the estimate at
-a flat boundary takes `t` to be a half-space.
+so that $`L w = \zeta L u + \sum_{ij} a_{ij} T_{ij}`. Every term is the product of a factor built
+from $`\zeta`, which vanishes at the points of a set $`t` outside a set $`s`, with a factor that is
+bounded and Hölder on $`s`; such products are Hölder on $`t` ({name}`HolderOnWith.smul_of_eq_zero`).
+This file proves these bounds relative to $`t`. The interior estimate takes $`t` to be the whole
+space and the estimate at a flat boundary takes $`t` to be a half-space.
 
 ## Main declarations
 
-* `TauCeti.PDE.holderOnWith_cutoff_remainder`: the lower-order part `Tᵢⱼ` is Hölder and bounded
-  on `t` and vanishes at the points of `t` outside `s`.
-* `TauCeti.PDE.holderOnWith_fderiv_fderiv_cutoff_mul`: the Hessian entries of `ζ u` are Hölder
-  and bounded on `t`.
-* `TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul`: the operator applied to `ζ u` is
-  Hölder on `t`.
-* `TauCeti.PDE.holderOnWith_coordinates_of_convex_of_norm_le`: on a convex set inside a ball, the
-  bounds on `Du` and `D²u` give the coordinate bounds and Hölder constants of `u` and its first
-  two derivatives which the previous lemmas take.
-* `TauCeti.PDE.cutoff_constant_le`: the comparison of constants which closes the cutoff argument.
+* {forward}`TauCeti.PDE.holderOnWith_cutoff_remainder`: the lower-order part $`T_{ij}` is Hölder and
+  bounded on $`t` and vanishes at the points of $`t` outside $`s`.
+* {forward}`TauCeti.PDE.holderOnWith_fderiv_fderiv_cutoff_mul`: the Hessian entries of $`\zeta u`
+  are Hölder and bounded on $`t`.
+* {forward}`TauCeti.PDE.holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul`: the operator applied to
+  $`\zeta u` is Hölder on $`t`.
+* {forward}`TauCeti.PDE.holderOnWith_coordinates_of_convex_of_norm_le`: on a convex set inside a
+  ball, the bounds on $`Du` and $`D^2u` give the coordinate bounds and Hölder constants of $`u` and
+  its first two derivatives which the previous lemmas take.
+* {forward}`TauCeti.PDE.cutoff_constant_le`: the comparison of constants which closes the cutoff
+  argument.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, proof of Theorem 6.2 (localization of the Schauder estimate by cutoffs).
 -/
 
@@ -62,11 +68,13 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The lower-order part `Tᵢⱼ = ∂ᵢ∂ⱼζ u + ∂ᵢζ ∂ⱼu + ∂ⱼζ ∂ᵢu` of the Hessian entry `∂ᵢ∂ⱼ(ζ u)` is
-Hölder and bounded on `t` and vanishes at the points of `t` outside `s`, when the first and second
-derivatives of `ζ` are globally Hölder and bounded with constant `Z`, the points of `t` outside
-`s` lie outside the topological support of `ζ`, and `u` and its first derivatives are bounded by
-`N` and Hölder with constant `H` on `s`. -/
+/-- The lower-order part
+$`T_{ij} = \partial_i \partial_j \zeta u + \partial_i \zeta \partial_j u + \partial_j \zeta \partial_i u`
+of the Hessian entry $`\partial_i \partial_j (\zeta u)` is Hölder and bounded on {lean}`t` and
+vanishes at the points of {lean}`t` outside {lean}`s`, when the first and second derivatives of
+{lean}`ζ` are globally Hölder and bounded with constant {lean}`Z`, the points of {lean}`t` outside
+{lean}`s` lie outside the topological support of {lean}`ζ`, and {lean}`u` and its first derivatives
+are bounded by {lean}`N` and Hölder with constant {lean}`H` on {lean}`s`. -/
 theorem holderOnWith_cutoff_remainder {s t : Set E} {ζ u : E → ℝ} {α Z N H : ℝ≥0}
     (hZ1 : HolderWith Z α (fderiv ℝ ζ)) (hZ2 : HolderWith Z α (fderiv ℝ (fderiv ℝ ζ)))
     (hB1 : ∀ x, ‖fderiv ℝ ζ x‖ ≤ Z) (hB2 : ∀ x, ‖fderiv ℝ (fderiv ℝ ζ) x‖ ≤ Z)
@@ -127,12 +135,13 @@ theorem holderOnWith_cutoff_remainder {s t : Set E} {ζ u : E → ℝ} {α Z N H
   · rw [hT0 x hx hxs, abs_zero]
     positivity
 
-/-- The Hessian entries `∂ᵢ∂ⱼ(ζ u) = ζ ∂ᵢ∂ⱼu + Tᵢⱼ` of a cutoff product are Hölder and bounded on
-`t`, when each point of `t` lies in the open set `U` on which `u` is `C²` or outside the
-topological support of `ζ`, the points of `t` outside `s` lie outside that support, `ζ` and its
-first two derivatives are globally Hölder and bounded with constant `Z`, and `u` and its first
-and second derivatives are bounded by `N` on `s` and Hölder there with constants `H`, `H` and
-`V`. -/
+/-- The Hessian entries $`\partial_i \partial_j (\zeta u) = \zeta \partial_i \partial_j u + T_{ij}`
+of a cutoff product are Hölder and bounded on {lean}`t`, when each point of {lean}`t` lies in the
+open set {lean}`U` on which {lean}`u` is $`C^2` or outside the topological support of {lean}`ζ`, the
+points of {lean}`t` outside {lean}`s` lie outside that support, {lean}`ζ` and its first two
+derivatives are globally Hölder and bounded with constant {lean}`Z`, and {lean}`u` and its first and
+second derivatives are bounded by {lean}`N` on {lean}`s` and Hölder there with constants {lean}`H`,
+{lean}`H` and {lean}`V`. -/
 theorem holderOnWith_fderiv_fderiv_cutoff_mul {s t U : Set E} (hU : IsOpen U)
     {ζ u : E → ℝ} {α Z N H V : ℝ≥0} (hζ : ContDiff ℝ 2 ζ) (hZ0 : HolderWith Z α ζ)
     (hZ1 : HolderWith Z α (fderiv ℝ ζ)) (hZ2 : HolderWith Z α (fderiv ℝ (fderiv ℝ ζ)))
@@ -178,10 +187,12 @@ theorem holderOnWith_fderiv_fderiv_cutoff_mul {s t U : Set E} (hU : IsOpen U)
   calc _ ≤ (Z * N : ℝ) + 3 * Z * N := (abs_add_le _ _).trans (add_le_add b1 (bT x hx))
     _ = _ := by ring
 
-/-- For a cutoff product `ζ u` as in `holderOnWith_fderiv_fderiv_cutoff_mul`, the operator
-`∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ(ζ u) = ζ ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu + ∑ᵢⱼ aᵢⱼ Tᵢⱼ` is Hölder on `t`, when the coefficients are
-bounded by `M` and Hölder with constant `L` on `s`, and `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` is Hölder with constant
-`K` on `s`. The Hessian of `u` need not be Hölder. -/
+/-- For a cutoff product $`\zeta u` as in {name}`holderOnWith_fderiv_fderiv_cutoff_mul`, the
+operator
+$`\sum_{ij} a_{ij} \partial_i \partial_j (\zeta u) = \zeta \sum_{ij} a_{ij} \partial_i \partial_j u + \sum_{ij} a_{ij} T_{ij}`
+is Hölder on {lean}`t`, when the coefficients are bounded by {lean}`M` and Hölder with constant
+{lean}`L` on {lean}`s`, and $`\sum_{ij} a_{ij} \partial_i \partial_j u` is Hölder with constant
+{lean}`K` on {lean}`s`. The Hessian of {lean}`u` need not be Hölder. -/
 theorem holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul {s t U : Set E} (hU : IsOpen U)
     {ζ u : E → ℝ} {α Z N H : ℝ≥0} (hζ : ContDiff ℝ 2 ζ) (hZ0 : HolderWith Z α ζ)
     (hZ1 : HolderWith Z α (fderiv ℝ ζ)) (hZ2 : HolderWith Z α (fderiv ℝ (fderiv ℝ ζ)))
@@ -241,11 +252,12 @@ theorem holderOnWith_sum_smul_fderiv_fderiv_cutoff_mul {s t U : Set E} (hU : IsO
   push_cast
   ring
 
-/-- The coordinate bounds and Hölder constants of a function `u` which is `C²` at the points of a
-convex set `s` inside the ball `B_R` on which `‖Du‖` and `‖D²u‖` are bounded by `N` and `D²u` is
-Hölder with constant `V`: `u` and the partial derivatives `∂ᵢu` are Hölder on `s` with constant
-`N (2R)^(1 - α)`, the `∂ᵢu` and `∂ᵢ∂ⱼu` are bounded by `N`, and the `∂ᵢ∂ⱼu` are Hölder with
-constant `V`. -/
+/-- The coordinate bounds and Hölder constants of a function {lean}`u` which is $`C^2` at the points
+of a convex set {lean}`s` inside the ball $`B_R` on which $`\|Du\|` and $`\|D^2u\|` are bounded by
+{lean}`N` and $`D^2u` is Hölder with constant {lean}`V`: {lean}`u` and the partial derivatives
+$`\partial_i u` are Hölder on {lean}`s` with constant $`N (2R)^{1 - \alpha}`, the $`\partial_i u`
+and $`\partial_i \partial_j u` are bounded by {lean}`N`, and the $`\partial_i \partial_j u` are
+Hölder with constant {lean}`V`. -/
 theorem holderOnWith_coordinates_of_convex_of_norm_le {u : E → ℝ} {s : Set E} {x₀ : E} {R : ℝ}
     {N V α : ℝ≥0} (hα : α ≤ 1) (hs : Convex ℝ s) (hsR : s ⊆ ball x₀ R)
     (hu : ∀ x ∈ s, ContDiffAt ℝ 2 u x) (hN1 : ∀ x ∈ s, ‖fderiv ℝ u x‖ ≤ N)
@@ -272,8 +284,9 @@ theorem holderOnWith_coordinates_of_convex_of_norm_le {u : E → ℝ} {s : Set E
       hV.apply_orthonormalBasis (fun _ => EuclideanSpace.basisFun _ ℝ) ![i, j]
 
 /-- The comparison of constants closing the cutoff argument of the Schauder estimates: if
-`0 ≤ X ≤ A N`, then `2 κ ((Z K + N B) / λ + Q X) ≤ 2 κ (Z / λ + B / λ + Q A) (K + N)` after
-truncation to `ℝ≥0`. -/
+$`0 \le X \le A N`, then
+$`2 \kappa ((Z K + N B) / \lambda + Q X) \le 2 \kappa (Z / \lambda + B / \lambda + Q A) (K + N)`
+after truncation to $`\mathbb{R}\ge0`. -/
 theorem cutoff_constant_le {κ lam Q A X : ℝ} {Z B K N : ℝ≥0} (hlam : 0 < lam) (hQ : 0 ≤ Q)
     (hA : 0 ≤ A) (hX₀ : 0 ≤ X) (hX : X ≤ A * N) :
     (2 * κ * (((Z * K + N * B : ℝ≥0) : ℝ) / lam + Q * X)).toNNReal ≤

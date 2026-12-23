@@ -11,51 +11,58 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.PDE.MaximumPrinciple.NonDivergence.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The form of the Krylov–Safonov estimates is forced
 
-Let `a` be uniformly elliptic on `B(x₀, 2 r) ⊆ ℝⁿ` with constants `λ ≤ Λ`, and let `u` be a `C²`
-solution of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` there, with `f ∈ Lⁿ(B(x₀, 2 r))`. The interior Hölder estimate of
-Krylov and Safonov (`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`) says that
-`u` is `α`-Hölder on `B(x₀, r)` with constant
+Let $`a` be uniformly elliptic on $`B(x_0, 2 r) \subseteq \mathbb{R}^n` with constants
+$`\lambda \le \Lambda`, and let $`u` be a $`C^2` solution of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` there, with $`f \in L^n(B(x_0, 2 r))`. The interior
+Hölder estimate of Krylov and Safonov
+({name}`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`) says that $`u` is
+$`\alpha`-Hölder on $`B(x_0, r)` with constant
 
-`C r^(-α) (sup_{B(x₀, 2 r)} |u| + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`,
+$`C r^{-\alpha} \left(\sup_{B(x_0, 2 r)} |u| + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda\right)`,
 
-and their Harnack inequality (`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`) says
-that a nonnegative solution satisfies `u(x) ≤ C (u(y) + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for
-`x, y ∈ B(x₀, r)`. This file shows that the shape of both bounds is forced, in every dimension
-`n ≥ 1` and for every pair of ellipticity constants `0 < λ ≤ Λ`.
+and their Harnack inequality ({name}`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`)
+says that a nonnegative solution satisfies
+$`u(x) \le C \left(u(y) + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda\right)` for $`x, y \in B(x_0, r)`.
+This file shows that the shape of both bounds is forced, in every dimension $`n \ge 1` and for every
+pair of ellipticity constants $`0 < \lambda \le \Lambda`.
 
-* **The Hölder estimate is quantitative in `sup |u|`.** On a fixed ball, no bound on the Hölder
-  constant of the bounded solutions of the homogeneous equation `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = 0` holds
-  (`TauCeti.PDE.not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq_zero`). So the Hölder
-  constant cannot be bounded in terms of the data `f`, `λ` and `r` alone. The witnesses are the
-  multiples `t xᵢ` of a coordinate function: the map `u ↦ t u` scales both the Hölder constant
-  and `sup |u|` by `|t|`, and leaves the homogeneous equation unchanged.
-* **The power of `r` in the Hölder estimate is forced.** For `β ≠ α` there is no constant `C`
-  such that every such solution is `α`-Hölder on `B(x₀, r)` with constant
-  `C r^(-β) (sup |u| + r ‖f‖ₙ / λ)`
-  (`TauCeti.PDE.not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq`). The witness is the
-  coordinate function `xᵢ` on balls about `0`, for which the Hölder bound reads
-  `1 ≤ 2 C r^(α - β)`.
-* **The Harnack inequality needs the datum.** On a fixed ball, no constant `C` gives
-  `u(x) ≤ C u(y)` for all nonnegative solutions
-  (`TauCeti.PDE.not_exists_forall_le_mul_of_sum_mul_fderiv_fderiv_eq`). The witness is
-  `‖x - x₀‖²`, which vanishes at `x₀` and solves the equation for `a = λ I` and the constant
-  datum `f = 2 n λ`.
-* **The power of `r` in the Harnack inequality is forced.** For `γ ≠ 1` there is no constant `C`
-  with `u(x) ≤ C (u(y) + r^γ ‖f‖ₙ / λ)` for all nonnegative solutions
-  (`TauCeti.PDE.not_exists_forall_le_mul_add_of_sum_mul_fderiv_fderiv_eq`). For `‖x‖²` on balls
-  about `0` its `Lⁿ` datum norm is `4 n λ r |B(0, 1)|^(1/n)`, and comparing the values `r²/4` and
-  `0` gives `1 ≤ 16 n |B(0, 1)|^(1/n) C r^(γ - 1)`.
+* *The Hölder estimate is quantitative in $`\sup |u|`.* On a fixed ball, no bound on the Hölder
+  constant of the bounded solutions of the homogeneous equation
+  $`\sum_{i,j} a^{ij} \partial_i \partial_j u = 0` holds
+  ({forward}`TauCeti.PDE.not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq_zero`). So the
+  Hölder constant cannot be bounded in terms of the data $`f`, $`\lambda` and $`r` alone. The
+  witnesses are the multiples $`t x_i` of a coordinate function: the map $`u \mapsto t u` scales
+  both the Hölder constant and $`\sup |u|` by $`|t|`, and leaves the homogeneous equation unchanged.
+* *The power of $`r` in the Hölder estimate is forced.* For $`\beta \ne \alpha` there is no constant
+  $`C` such that every such solution is $`\alpha`-Hölder on $`B(x_0, r)` with constant
+  $`C r^{-\beta} \left(\sup |u| + r \|f\|_n / \lambda\right)`
+  ({forward}`TauCeti.PDE.not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq`). The witness
+  is the coordinate function $`x_i` on balls about $`0`, for which the Hölder bound reads
+  $`1 \le 2 C r^{\alpha - \beta}`.
+* *The Harnack inequality needs the datum.* On a fixed ball, no constant $`C` gives
+  $`u(x) \le C u(y)` for all nonnegative solutions
+  ({forward}`TauCeti.PDE.not_exists_forall_le_mul_of_sum_mul_fderiv_fderiv_eq`). The witness is
+  $`\|x - x_0\|^2`, which vanishes at $`x_0` and solves the equation for $`a = \lambda I` and the
+  constant datum $`f = 2 n \lambda`.
+* *The power of $`r` in the Harnack inequality is forced.* For $`\gamma \ne 1` there is no constant
+  $`C` with $`u(x) \le C \left(u(y) + r^{\gamma} \|f\|_n / \lambda\right)` for all nonnegative
+  solutions ({forward}`TauCeti.PDE.not_exists_forall_le_mul_add_of_sum_mul_fderiv_fderiv_eq`). For
+  $`\|x\|^2` on balls about $`0` its $`L^n` datum norm is $`4 n \lambda r |B(0, 1)|^{1/n}`, and
+  comparing the values $`r^2/4` and $`0` gives $`1 \le 16 n |B(0, 1)|^{1/n} C r^{\gamma - 1}`.
 
 All witnesses are smooth solutions with constant coefficients, so the same obstructions apply to
 every class of solutions containing them.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.7, Corollaries 9.24 and 9.25.
 -/
 
@@ -72,8 +79,8 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {lam Lam : ℝ}
 
-/-- For the isotropic coefficients `c I`, the operator `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼ` applied to `‖x - x₀‖²` is
-the constant `2 n c`. -/
+/-- For the isotropic coefficients $`c I`, the operator $`\sum_{i,j} a^{ij} \partial_i \partial_j`
+applied to $`\|x - x_0\|^2` is the constant $`2 n c`. -/
 private theorem sum_smul_one_mul_fderiv_fderiv_norm_sub_sq (c : ℝ) (x₀ x : EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, (c • (1 : Matrix ι ι ℝ)) i j *
         fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ ι ↦ ‖y - x₀‖ ^ 2) x
@@ -88,12 +95,13 @@ private theorem sum_smul_one_mul_fderiv_fderiv_norm_sub_sq (c : ℝ) (x₀ x : E
   rw [h]
   ring
 
-/-- The vector `(r/2) eᵢ` has norm `r/2`. -/
+/-- The vector $`(r/2) e_i` has norm $`r/2`. -/
 private theorem norm_single_half {r : ℝ} (hr : 0 < r) (i : ι) :
     ‖EuclideanSpace.single i (r / 2)‖ = r / 2 := by
   rw [PiLp.norm_single, Real.norm_of_nonneg (by positivity)]
 
-/-- The test points `x₀ ± (r/2) eᵢ` lie in `B(x₀, r)`, at distance `r` from each other. -/
+/-- The test points $`x_0 \pm (r/2) e_i` lie in $`B(x_0, r)`, at distance {lean}`r` from each other.
+-/
 private theorem add_sub_single_half_mem_ball (x₀ : EuclideanSpace ℝ ι) {r : ℝ} (hr : 0 < r)
     (i : ι) :
     x₀ + EuclideanSpace.single i (r / 2) ∈ ball x₀ r ∧
@@ -108,16 +116,17 @@ private theorem add_sub_single_half_mem_ball (x₀ : EuclideanSpace ℝ ι) {r :
   · rw [dist_eq_norm, add_sub_sub_cancel, ← two_smul ℝ, norm_smul, he, Real.norm_two]
     ring
 
-/-- **The Krylov–Safonov Hölder estimate is quantitative in `sup |u|`.** Let `n ≥ 1` be the
-dimension, `0 < λ ≤ Λ`, `r > 0` and `α ≥ 0`. There is no constant `K` such that every bounded
-`C²` solution `u` of the homogeneous equation `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = 0` in `B(x₀, 2 r)`, for any
-coefficient field `a` uniformly elliptic there with constants `λ, Λ`, is `α`-Hölder on
-`B(x₀, r)` with constant `K`.
+/-- *The Krylov–Safonov Hölder estimate is quantitative in $`\sup |u|`.* Let $`n \ge 1` be the
+dimension, $`0 < \lambda \le \Lambda`, $`r > 0` and $`\alpha \ge 0`. There is no constant $`K` such
+that every bounded $`C^2` solution $`u` of the homogeneous equation
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = 0` in $`B(x_0, 2 r)`, for any coefficient field $`a`
+uniformly elliptic there with constants $`\lambda, \Lambda`, is {lean}`α`-Hölder on $`B(x_0, r)`
+with constant $`K`.
 
-So the Hölder constant in `TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq` cannot be
-bounded by the data `f`, `λ` and `r` alone: for `f = 0` any such bound is a fixed `K`. The
-multiples `t xᵢ` of a coordinate function, solutions for `a = λ I`, have Hölder constants on
-`B(x₀, r)` that grow with `|t|`. -/
+So the Hölder constant in {name}`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq` cannot
+be bounded by the data $`f`, $`\lambda` and {lean}`r` alone: for $`f = 0` any such bound is a fixed
+$`K`. The multiples $`t x_i` of a coordinate function, solutions for $`a = \lambda I`, have Hölder
+constants on $`B(x_0, r)` that grow with $`|t|`. -/
 theorem not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq_zero [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (x₀ : EuclideanSpace ℝ ι) {r : ℝ} (hr : 0 < r)
     (α : ℝ≥0) :
@@ -160,17 +169,18 @@ theorem not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq_zero [Nonempt
     field_simp
   linarith
 
-/-- **The power of `r` in the Krylov–Safonov Hölder estimate is forced.** Let `n ≥ 1` be the
-dimension, `0 < λ ≤ Λ`, `α ≥ 0` and `β ≠ α`. There is no constant `C` such that for every
-`r > 0`, every coefficient field `a` uniformly elliptic on `B(x₀, 2 r)` with constants `λ, Λ` and
-every `C²` solution `u` of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` there with `|u| ≤ M` and `f ∈ Lⁿ(B(x₀, 2 r))`,
-the function `u` is `α`-Hölder on `B(x₀, r)` with constant
-`C r^(-β) (M + r ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)`.
+/-- *The power of $`r` in the Krylov–Safonov Hölder estimate is forced.* Let $`n \ge 1` be the
+dimension, $`0 < \lambda \le \Lambda`, $`\alpha \ge 0` and $`\beta \ne \alpha`. There is no constant
+$`C` such that for every $`r > 0`, every coefficient field $`a` uniformly elliptic on $`B(x_0, 2 r)`
+with constants $`\lambda, \Lambda` and every $`C^2` solution $`u` of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` there with $`|u| \le M` and
+$`f \in L^n(B(x_0, 2 r))`, the function $`u` is {lean}`α`-Hölder on $`B(x_0, r)` with constant
+$`C r^{-\beta} \left(M + r \|f\|_{L^n(B(x_0, 2 r))} / \lambda\right)`.
 
-With `β = α` such a constant exists for the Krylov–Safonov exponent `α`, by
-`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`. The coordinate function `xᵢ`, a
-solution of the homogeneous equation for `a = λ I`, violates every bound with `β ≠ α` for a
-suitable radius. -/
+With $`\beta = \alpha` such a constant exists for the Krylov–Safonov exponent {lean}`α`, by
+{name}`TauCeti.PDE.exists_holderOnWith_of_sum_mul_fderiv_fderiv_eq`. The coordinate function $`x_i`,
+a solution of the homogeneous equation for $`a = \lambda I`, violates every bound with
+$`\beta \ne \alpha` for a suitable radius. -/
 theorem not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) {α : ℝ≥0} {β : ℝ} (hβ : β ≠ α) :
     ¬ ∃ C : ℝ, ∀ ⦃r M : ℝ⦄ ⦃x₀ : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -218,15 +228,16 @@ theorem not_exists_forall_holderOnWith_of_sum_mul_fderiv_fderiv_eq [Nonempty ι]
       exact le_of_eq (by ring)
   nlinarith [h.trans hbound, mul_lt_mul_of_pos_right hlt hr]
 
-/-- **The Krylov–Safonov Harnack inequality needs the datum.** Let `n ≥ 1` be the dimension,
-`0 < λ ≤ Λ` and `r > 0`. There is no constant `C` such that every nonnegative `C²` solution `u`
-of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` in `B(x₀, 2 r)`, for any coefficient field `a` uniformly elliptic there
-with constants `λ, Λ` and any `f ∈ Lⁿ(B(x₀, 2 r))`, satisfies `u(x) ≤ C u(y)` for all
-`x, y ∈ B(x₀, r)`.
+/-- *The Krylov–Safonov Harnack inequality needs the datum.* Let $`n \ge 1` be the dimension,
+$`0 < \lambda \le \Lambda` and $`r > 0`. There is no constant $`C` such that every nonnegative
+$`C^2` solution $`u` of $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` in $`B(x_0, 2 r)`, for any
+coefficient field $`a` uniformly elliptic there with constants $`\lambda, \Lambda` and any
+$`f \in L^n(B(x_0, 2 r))`, satisfies $`u(x) \le C u(y)` for all $`x, y \in B(x_0, r)`.
 
-So the term `r ‖f‖ₙ / λ` in `TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq` cannot be
-dropped. The witness is `‖x - x₀‖²`, a solution for `a = λ I` and `f = 2 n λ`, which vanishes at
-`x₀` and nowhere else. -/
+So the term $`r \|f\|_n / \lambda` in
+{name}`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq` cannot be dropped. The witness is
+$`\|x - x_0\|^2`, a solution for $`a = \lambda I` and $`f = 2 n \lambda`, which vanishes at
+{lean}`x₀` and nowhere else. -/
 theorem not_exists_forall_le_mul_of_sum_mul_fderiv_fderiv_eq [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) (x₀ : EuclideanSpace ℝ ι) {r : ℝ} (hr : 0 < r) :
     ¬ ∃ C : ℝ, ∀ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄ ⦃u f : EuclideanSpace ℝ ι → ℝ⦄,
@@ -253,15 +264,18 @@ theorem not_exists_forall_le_mul_of_sum_mul_fderiv_fderiv_eq [Nonempty ι]
   rw [add_sub_cancel_left, he, sub_self, norm_zero] at h
   nlinarith
 
-/-- **The power of `r` in the Krylov–Safonov Harnack inequality is forced.** Let `n ≥ 1` be the
-dimension, `0 < λ ≤ Λ` and `γ ≠ 1`. There is no constant `C` such that for every `r > 0`, every
-coefficient field `a` uniformly elliptic on `B(x₀, 2 r)` with constants `λ, Λ` and every
-nonnegative `C²` solution `u` of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` there with `f ∈ Lⁿ(B(x₀, 2 r))`,
-`u(x) ≤ C (u(y) + r^γ ‖f‖_{Lⁿ(B(x₀, 2 r))} / λ)` for all `x, y ∈ B(x₀, r)`.
+/-- *The power of $`r` in the Krylov–Safonov Harnack inequality is forced.* Let $`n \ge 1` be the
+dimension, $`0 < \lambda \le \Lambda` and $`\gamma \ne 1`. There is no constant $`C` such that for
+every $`r > 0`, every coefficient field $`a` uniformly elliptic on $`B(x_0, 2 r)` with constants
+$`\lambda, \Lambda` and every nonnegative $`C^2` solution $`u` of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` there with $`f \in L^n(B(x_0, 2 r))`,
+$`u(x) \le C \left(u(y) + r^{\gamma} \|f\|_{L^n(B(x_0, 2 r))} / \lambda\right)` for all
+$`x, y \in B(x_0, r)`.
 
-With `γ = 1` such a constant exists, by `TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`.
-The function `‖x‖²`, a solution for `a = λ I` and `f = 2 n λ`, violates every bound with `γ ≠ 1`
-for a suitable radius. -/
+With $`\gamma = 1` such a constant exists, by
+{name}`TauCeti.PDE.exists_le_mul_add_of_sum_mul_fderiv_fderiv_eq`. The function $`\|x\|^2`, a
+solution for $`a = \lambda I` and $`f = 2 n \lambda`, violates every bound with $`\gamma \ne 1` for
+a suitable radius. -/
 theorem not_exists_forall_le_mul_add_of_sum_mul_fderiv_fderiv_eq [Nonempty ι]
     (hlam : 0 < lam) (hlamLam : lam ≤ Lam) {γ : ℝ} (hγ : γ ≠ 1) :
     ¬ ∃ C : ℝ, ∀ ⦃r : ℝ⦄ ⦃x₀ : EuclideanSpace ℝ ι⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄

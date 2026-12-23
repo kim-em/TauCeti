@@ -9,67 +9,73 @@ public import TauCeti.Analysis.PDE.Regularity.Boundary.GlobalHolder
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity
 import TauCeti.Analysis.PDE.MaximumPrinciple.GlobalBoundedness.Basic
 import TauCeti.Analysis.PDE.Regularity.Boundary.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Hölder estimate for the Dirichlet problem with zero boundary values
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, `n ≥ 1`, with constants
-`0 < λ ≤ Λ`, let `f ∈ Lʳ(Ω)` with `r > 1` and `r > n/2`, and let `u ∈ H¹₀(Ω)` be the weak solution
-of the Dirichlet problem
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, with constants $`0 < \lambda \le \Lambda`, let $`f \in L^r(\Omega)` with $`r > 1` and
+$`r > n/2`, and let $`u \in H^1_0(\Omega)` be the weak solution of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-that is `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. This file proves that `u` is Hölder continuous
-up to the boundary, with a Hölder constant controlled by `‖f‖_{Lʳ(Ω)} / λ` alone, as soon as `Ω` has
-finite measure and its complement has uniform positive density at its own points: for some
-`θ > 0` and `R > 0`,
+that is $`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. This file proves that $`u`
+is Hölder continuous up to the boundary, with a Hölder constant controlled by
+$`\|f\|_{L^r(\Omega)} / \lambda` alone, as soon as $`\Omega` has finite measure and its complement
+has uniform positive density at its own points: for some $`\theta > 0` and $`R > 0`,
 
-`θ |B(z, s)| ≤ |B(z, s) \ Ω|` for every `z ∉ Ω` and `0 < s ≤ R`.
+$`\theta |B(z, s)| \le |B(z, s) \setminus \Omega|` for every $`z \notin \Omega` and $`0 < s \le R`.
 
-More precisely, the precise representative of the extension of `u` by zero is `α`-Hölder on all of
-`ℝⁿ` with constant
+More precisely, the precise representative of the extension of $`u` by zero is $`\alpha`-Hölder on
+all of $`\mathbb{R}^n` with constant
 
-`C R^(-α) (|Ω|^(2/n - 1/r) + R^(2 - n/r)) ‖f‖_{Lʳ(Ω)} / λ`,
+$`C R^{-\alpha} (|\Omega|^{2/n - 1/r} + R^{2 - n/r}) \|f\|_{L^r(\Omega)} / \lambda`,
 
-for every exponent `0 < α < min α₀ (2 - n/r)`, where `α₀ > 0` depends only on `λ`, `Λ`, `θ`, `n`
-and the normalization of the Haar measure, not on `r`, and `C` depends on these and on `r` and `α`
-(`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`).
+for every exponent $`0 < \alpha < \min \alpha_0 (2 - n/r)`, where $`\alpha_0 > 0` depends only on
+$`\lambda`, $`\Lambda`, $`\theta`, $`n` and the normalization of the Haar measure, not on $`r`, and
+$`C` depends on these and on $`r` and $`\alpha`
+({forward}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`).
 Every bounded Lipschitz domain has such an exterior density, so on a bounded Lipschitz domain the
-Hölder constant is `C ‖f‖_{Lʳ(Ω)} / λ`, with `α₀` depending on `Ω`, `λ` and `Λ`
-(`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`). No regularity of the
-coefficients beyond measurability is used. This is the case of zero boundary values and a scalar
-right-hand side of the global Hölder estimate of Gilbarg–Trudinger, Theorem 8.29.
+Hölder constant is $`C \|f\|_{L^r(\Omega)} / \lambda`, with $`\alpha_0` depending on $`\Omega`,
+$`\lambda` and $`\Lambda`
+({forward}`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`). No regularity
+of the coefficients beyond measurability is used. This is the case of zero boundary values and a
+scalar right-hand side of the global Hölder estimate of Gilbarg–Trudinger, Theorem 8.29.
 
 ## The argument
 
 Three estimates already proved are combined.
 
-* **The global bound.** Stampacchia's maximum principle
-  (`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`, with no drift) bounds `|u|` on
-  `Ω` by
-  `M = C ‖f‖_{Lʳ(Ω)} / λ · |Ω|^(2/n - 1/r)`.
-* **Decay at the boundary.** At a point `z ∉ Ω`, De Giorgi's boundary estimate
-  (`exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`)
-  turns the bound `M` on `Ω ∩ B(z, R)` and the exterior density into the power decay
-  `|u| ≤ N (ρ / R)^β` on `Ω ∩ B(z, ρ)`, with `N = C (M + R^(2 - n/r) ‖f‖_{Lʳ(Ω)} / λ)`.
-* **Covering.** The bound `M`, the decay at the complement and De Giorgi's interior estimate give
-  the Hölder estimate on the whole space
-  (`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`, with
-  no divergence datum).
+* *The global bound.* Stampacchia's maximum principle
+  ({name}`TauCeti.PDE.exists_ae_abs_value_le_mul_div_mul_rpow_drift`, with no drift) bounds $`|u|`
+  on $`\Omega` by $`M = C \|f\|_{L^r(\Omega)} / \lambda \cdot |\Omega|^{2/n - 1/r}`.
+* *Decay at the boundary.* At a point $`z \notin \Omega`, De Giorgi's boundary estimate
+  ({name (full := TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff)}`exists_ae_abs_value_le_mul_rpow_mul_add_of_mul_measureReal_le_measureReal_ball_diff`)
+  turns the bound $`M` on $`\Omega \cap B(z, R)` and the exterior density into the power decay
+  $`|u| \le N (\rho / R)^{\beta}` on $`\Omega \cap B(z, \rho)`, with
+  $`N = C (M + R^{2 - n/r} \|f\|_{L^r(\Omega)} / \lambda)`.
+* *Covering.* The bound $`M`, the decay at the complement and De Giorgi's interior estimate give the
+  Hölder estimate on the whole space
+  ({name}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_memLp_add_divergence`,
+  with no divergence datum).
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`:
+* {forward}`TauCeti.PDE.exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff`:
   the global Hölder estimate on an open set of finite measure with uniform exterior density.
-* `Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`: the global Hölder
-  estimate on a bounded Lipschitz domain.
-* `Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator_of_le_mul`: the same
-  estimate with `α₀` and `C` depending on the ellipticity constants only through a bound `ratio`
-  for `Λ / λ`, obtained by dividing `a` and `f` by `λ`.
+* {forward}`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`: the global
+  Hölder estimate on a bounded Lipschitz domain.
+* {forward}`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator_of_le_mul`: the
+  same estimate with $`\alpha_0` and $`C` depending on the ellipticity constants only through a
+  bound $`\operatorname{ratio}` for $`\Lambda / \lambda`, obtained by dividing $`a` and $`f` by
+  $`\lambda`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 8.16, 8.27 and 8.29.
 -/
 
@@ -85,21 +91,23 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **The global Hölder estimate for the Dirichlet problem under an exterior density condition.**
-Let `n ≥ 1` be the dimension and fix a proportion `θ > 0`. There is an exponent `α₀ > 0`,
-depending only on `λ`, `Λ`, `θ`, `n` and the normalization of the additive Haar measure `mu`, with
-the following property. Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There
-is `C > 0`, depending only on these quantities, such that the following holds. Let `Ω` be open
-with finite measure, let `a` be
-measurable and uniformly elliptic on `Ω` with constants `λ, Λ`, let `f ∈ Lʳ(Ω)`, and let
-`u ∈ H¹₀(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is `a(u, v) = ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`. Suppose that the complement of `Ω` fills the proportion `θ` of every ball `B(z, s)`
-with `z ∉ Ω` and `0 < s ≤ R`. Then the precise representative of the extension of `u` by zero is
-Hölder continuous on the whole space with exponent `α` and constant
+/-- *The global Hölder estimate for the Dirichlet problem under an exterior density condition.* Let
+$`n \ge 1` be the dimension and fix a proportion $`\theta > 0`. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\lambda`, $`\Lambda`, {lean}`θ`, $`n` and the normalization of
+the additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and
+let $`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`\Omega` be open with finite measure, let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, let
+$`f \in L^r(\Omega)`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f`, that is $`a(u, v) = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`. Suppose that the complement of $`\Omega` fills the proportion {lean}`θ` of
+every ball $`B(z, s)` with $`z \notin \Omega` and $`0 < s \le R`. Then the precise representative of
+the extension of $`u` by zero is Hölder continuous on the whole space with exponent $`\alpha` and
+constant
 
-`C R^(-α) (|Ω|^(2/n - 1/r) + R^(2 - n/r)) ‖f‖_{Lʳ(Ω)} / λ`.
+$`C R^{-\alpha} (|\Omega|^{2/n - 1/r} + R^{2 - n/r}) \|f\|_{L^r(\Omega)} / \lambda`.
 
-No regularity of `∂Ω` beyond the exterior density condition, and no regularity of the
+No regularity of $`\partial\Omega` beyond the exterior density condition, and no regularity of the
 coefficients beyond measurability, is assumed. -/
 theorem exists_holderWith_preciseRepresentative_indicator_of_measureReal_ball_diff
     [Nonempty ι] {lam Lam : ℝ} {θ : ℝ} (hθ : 0 < θ) :
@@ -186,15 +194,17 @@ open TauCeti TauCeti.PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain.** Let
-`Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `λ`, `Λ` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is `C > 0`, depending
-only on these quantities, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ, Λ`, let `f ∈ Lʳ(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f`, that is `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. Then the precise
-representative of the extension of `u` by zero is Hölder continuous on the whole space with
-exponent `α` and constant `C ‖f‖_{Lʳ(Ω)} / λ`.
+/-- *The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain.* Let
+$`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded Lipschitz domain. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, $`\lambda`, $`\Lambda` and the normalization of the
+additive Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda, \Lambda`, let $`f \in L^r(\Omega)`, and let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f`, that is
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. Then the precise representative of
+the extension of $`u` by zero is Hölder continuous on the whole space with exponent $`\alpha` and
+constant $`C \|f\|_{L^r(\Omega)} / \lambda`.
 
 No regularity of the coefficients beyond measurability is assumed. -/
 theorem exists_holderWith_preciseRepresentative_indicator [Nonempty ι]
@@ -240,18 +250,21 @@ theorem exists_holderWith_preciseRepresentative_indicator [Nonempty ι]
   have := hmain hb.measure_lt_top.ne h ha hf hu0 hu one_pos hext
   simpa only [Real.one_rpow, mul_one] using this
 
-/-- **The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain,
-normalized by the ellipticity constant.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded Lipschitz domain and
-fix a bound `ratio` for the ellipticity ratio. There is an exponent `α₀ > 0`, depending only on
-`Ω`, `ratio` and the normalization of the additive Haar measure `mu`, with the following property.
-Let `r > 1` with `r > n/2`, and let `0 < α < α₀` with `α < 2 - n/r`. There is `C > 0`, depending
-only on these quantities, such that the following holds. Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ ≤ Λ ≤ ratio · λ`, let `f ∈ Lʳ(Ω)`, and let `u ∈ H¹₀(Ω)` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f`. Then the precise representative of the extension of `u` by zero is
-Hölder continuous on the whole space with exponent `α` and constant `C ‖f‖_{Lʳ(Ω)} / λ`.
+/-- *The global Hölder estimate for the Dirichlet problem on a bounded Lipschitz domain, normalized
+by the ellipticity constant.* Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded
+Lipschitz domain and fix a bound {lean}`ratio` for the ellipticity ratio. There is an exponent
+$`\alpha_0 > 0`, depending only on $`\Omega`, {lean}`ratio` and the normalization of the additive
+Haar measure {lean}`mu`, with the following property. Let $`r > 1` with $`r > n/2`, and let
+$`0 < \alpha < \alpha_0` with $`\alpha < 2 - n/r`. There is $`C > 0`, depending only on these
+quantities, such that the following holds. Let $`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda`, let
+$`f \in L^r(\Omega)`, and let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f`. Then the precise representative of the extension of $`u` by
+zero is Hölder continuous on the whole space with exponent $`\alpha` and constant
+$`C \|f\|_{L^r(\Omega)} / \lambda`.
 
-Compare `Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`, whose `α₀` and
-`C` depend on `λ` and `Λ` separately. -/
+Compare {name}`Set.IsLipschitzDomain.exists_holderWith_preciseRepresentative_indicator`, whose
+$`\alpha_0` and $`C` depend on $`\lambda` and $`\Lambda` separately. -/
 theorem exists_holderWith_preciseRepresentative_indicator_of_le_mul [Nonempty ι]
     {Omega : Opens (EuclideanSpace ℝ ι)}
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)

@@ -20,65 +20,73 @@ import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^{2,α}` regularity of the Dirichlet problem on a domain with `C^{2,α}` boundary
+# $`C^{2,\alpha}` regularity of the Dirichlet problem on a domain with $`C^{2,\alpha}` boundary
 
-Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a bounded open set with `C^{2,α}` boundary
-(`Set.HasC2HolderBoundary`). Let `a` be uniformly elliptic on an open set `W ⊇ closure Ω`, with
-entries of class `C¹` on `W` whose first derivatives are `α`-Hölder near each point of `W`, and let
-`f` be `α`-Hölder on `Ω`. This file proves that the weak solution `u ∈ H¹₀(Ω)` of the Dirichlet
-problem
+Let $`0 < \alpha < 1` and let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with
+$`C^{2,\alpha}` boundary ({name}`Set.HasC2HolderBoundary`). Let $`a` be uniformly elliptic on an
+open set $`W \supseteq \operatorname{closure}(\Omega)`, with entries of class $`C^1` on $`W` whose
+first derivatives are $`\alpha`-Hölder near each point of $`W`, and let $`f` be $`\alpha`-Hölder on
+$`\Omega`. This file proves that the weak solution $`u \in H^1_0(\Omega)` of the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`,
 
-that is `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, lies in `C^{2,α}(Ω)` (in the
-`TauCeti.PDE` namespace,
-`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`): `u`
-agrees almost everywhere with a function `g` which is `C²` in `Ω`, tends to `0` at every point of
-`∂Ω`, whose value and first and second derivatives are bounded on `Ω`, and whose second derivative
-is `α`-Hölder on `Ω`. In the language of the Hölder spaces of `Ω`, `u` is represented by an element
-of `C^{2,α}(Ω)` vanishing on `∂Ω`
-(`exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary`). This is the
-divergence-form counterpart of Gilbarg–Trudinger's Theorem 6.19: up to a `C^{2,α}` boundary, weak
-solutions of divergence-form equations with `C^{1,α}` coefficients are classical solutions in
-`C^{2,α}(Ω)`.
+that is $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`, lies in $`C^{2,\alpha}(\Omega)` (in the namespace TauCeti.PDE,
+{forward (full := TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary)}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`):
+$`u` agrees almost everywhere with a function $`g` which is $`C^2` in $`\Omega`, tends to $`0` at
+every point of $`\partial\Omega`, whose value and first and second derivatives are bounded on
+$`\Omega`, and whose second derivative is $`\alpha`-Hölder on $`\Omega`. In the language of the
+Hölder spaces of $`\Omega`, $`u` is represented by an element of $`C^{2,\alpha}(\Omega)` vanishing
+on $`\partial\Omega`
+({forward (full := TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary)}`exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary`).
+This is the divergence-form counterpart of Gilbarg–Trudinger's Theorem 6.19: up to a $`C^{2,\alpha}`
+boundary, weak solutions of divergence-form equations with $`C^{1,\alpha}` coefficients are
+classical solutions in $`C^{2,\alpha}(\Omega)`.
 
 ## The argument
 
-* **Interior.** The weak solution agrees almost everywhere on `Ω` with a function `g` that is `C²`
-  in `Ω`, with `D²g` `α`-Hölder on every compact subset of `Ω`
-  (`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`).
-* **At the boundary.** Near a frontier point `z`, a shear flattening the boundary
-  (`Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`) brings the Sobolev form of
-  `C^{2,α}` regularity up to a curved boundary
-  (`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`, in
-  the `TauCeti.PDE` namespace):
-  near `z` the weak gradient and the weak Hessian of `u` agree almost everywhere on `Ω` with fields
-  `Q` and `G` that are `α`-Hölder on `closure Ω`. Weak derivatives of the `C²` function `g` are its
-  classical derivatives, so `∇g = Q` and `D²g = G` on `Ω` near `z`, almost everywhere and hence
-  everywhere by continuity.
-* **Boundary values.** Since `u ∈ H¹₀(Ω)` has bounded gradient near `z`, and `z` is a limit of
-  points outside `closure Ω` because a `C^{2,α}` domain is a Lipschitz domain, `u` has a Lipschitz
-  representative near `z` vanishing at `z`. It is `g` on `Ω` near `z`, so `g` is bounded there and
-  tends to `0` at `z` (`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`).
-* **Gluing.** The local Hölder bounds near the points of the compact set `closure Ω` patch to one
-  Hölder bound on `Ω` (`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`), and the local
-  bounds on `g`, `Dg` and `D²g` patch in the same way.
+* *Interior.* The weak solution agrees almost everywhere on $`\Omega` with a function $`g` that is
+  $`C^2` in $`\Omega`, with $`D^2g` $`\alpha`-Hölder on every compact subset of $`\Omega`
+  ({name}`TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_contDiffOn`).
+* *At the boundary.* Near a frontier point $`z`, a shear flattening the boundary
+  ({name}`Set.HasC2HolderBoundary.exists_isChangeOfVariables_halfSpace`) brings the Sobolev form of
+  $`C^{2,\alpha}` regularity up to a curved boundary
+  ({name (full := TauCeti.PDE.exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables)}`exists_lowerOrder_eq_restrictL_and_holderOnWith_iteratedGradient_of_isChangeOfVariables`,
+  in the namespace TauCeti.PDE): near $`z` the weak gradient and the weak Hessian of $`u`
+  agree almost everywhere on $`\Omega` with fields $`Q` and $`G` that are $`\alpha`-Hölder on
+  $`\operatorname{closure}(\Omega)`. Weak derivatives of the $`C^2` function $`g` are its classical
+  derivatives, so $`\nabla g = Q` and $`D^2g = G` on $`\Omega` near $`z`, almost everywhere and
+  hence everywhere by continuity.
+* *Boundary values.* Since $`u \in H^1_0(\Omega)` has bounded gradient near $`z`, and $`z` is a
+  limit of points outside $`\operatorname{closure}(\Omega)` because a $`C^{2,\alpha}` domain is a
+  Lipschitz domain, $`u` has a Lipschitz representative near $`z` vanishing at $`z`. It is $`g` on
+  $`\Omega` near $`z`, so $`g` is bounded there and tends to $`0` at $`z`
+  ({name}`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`).
+* *Gluing.* The local Hölder bounds near the points of the compact set
+  $`\operatorname{closure}(\Omega)` patch to one Hölder bound on $`\Omega`
+  ({name}`IsCompact.exists_holderOnWith_of_forall_mem_nhds_inter`), and the local bounds on $`g`,
+  $`Dg` and $`D^2g` patch in the same way.
 
 ## Main declarations
 
-* `exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`, in the
-  `TauCeti.PDE` namespace: the classical `C^{2,α}` representative of the weak solution.
-* `exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary`, in the same
-  namespace: the weak solution is an element of `C^{2,α}(Ω)` vanishing on `∂Ω`.
+* {forward (full := TauCeti.PDE.exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary)}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`,
+  in the namespace TauCeti.PDE: the classical $`C^{2,\alpha}` representative of the weak
+  solution.
+* {forward (full := TauCeti.PDE.exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary)}`exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary`,
+  in the same namespace: the weak solution is an element of $`C^{2,\alpha}(\Omega)` vanishing on
+  $`\partial\Omega`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Lemma 6.18 and Theorem 6.19 (regularity up to a `C^{2,α}` boundary), Theorem 8.34 (the weak
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Lemma 6.18 and Theorem 6.19 (regularity up to a $`C^{2,\alpha}` boundary), Theorem 8.34 (the weak
   formulation of the Dirichlet problem).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2 (regularity up to the boundary by
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2 (regularity up to the boundary by
   flattening).
 -/
 
@@ -95,11 +103,13 @@ variable {n : ℕ} {α : ℝ≥0} {Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The derivatives at a boundary point.** Let `Ω` have `C^{2,α}` boundary, let `u ∈ H¹₀(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` weakly, with `a` of class `C^{1,α}` and uniformly elliptic on an open set `W` and
-`f` `α`-Hölder on `closure Ω`, and let `g` be a `C²` representative of `u` in `Ω`. Each frontier
-point `z ∈ W` has an open neighbourhood `V` such that `∇g` and `D²g` agree on `Ω ∩ V` with fields
-that are `α`-Hölder on `closure Ω ∩ V`. -/
+/-- *The derivatives at a boundary point.* Let {lean}`Ω` have $`C^{2,\alpha}` boundary, let
+$`u \in H^1_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = f` weakly, with {lean}`a` of class
+$`C^{1,\alpha}` and uniformly elliptic on an open set {lean}`W` and {lean}`f` {lean}`α`-Hölder on
+$`\operatorname{closure}(\Omega)`, and let {lean}`g` be a $`C^2` representative of {lean}`u` in
+{lean}`Ω`. Each frontier point $`z \in W` has an open neighbourhood $`V` such that $`\nabla g` and
+$`D^2g` agree on $`\Omega \cap V` with fields that are {lean}`α`-Hölder on
+$`\operatorname{closure}(\Omega) \cap V`. -/
 private theorem exists_eqOn_gradient_and_eqOn_iteratedFDeriv_two_of_mem_frontier
     (hα : 0 < α) (hα1 : α < 1) (hbdry : (Ω : Set E).HasC2HolderBoundary α) {W : Opens E}
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -150,8 +160,8 @@ private theorem exists_eqOn_gradient_and_eqOn_iteratedFDeriv_two_of_mem_frontier
     ((Wkp.value_lowerOrder_one w).symm ▸ hwg), hGae] with y h1 h2
   rw [← IteratedGradient.toContinuousMultilinearMapₗᵢ_iteratedGradientChain, ← h1, h2]
 
-/-- Every frontier point of a domain with `C^{2,α}` boundary, a Lipschitz domain, is a limit of
-points outside its closure. -/
+/-- Every frontier point of a domain with $`C^{2,\alpha}` boundary, a Lipschitz domain, is a limit
+of points outside its closure. -/
 private theorem mem_closure_compl_closure_of_mem_frontier
     (hbdry : (Ω : Set E).HasC2HolderBoundary α) {z : E} (hz : z ∈ frontier (Ω : Set E)) :
     z ∈ closure (closure (Ω : Set E))ᶜ := by
@@ -159,11 +169,12 @@ private theorem mem_closure_compl_closure_of_mem_frontier
     (by simp)).closure_compl_closure]
   exact fun hzΩ => (Ω.isOpen.frontier_eq ▸ hz).2 hzΩ
 
-/-- **Regularity near each point of the closure.** In the setting of
-`exists_eqOn_gradient_and_eqOn_iteratedFDeriv_two_of_mem_frontier`, with `closure Ω ⊆ W`, let `g`
-be a `C²` representative of `u` in `Ω` whose second derivative is `α`-Hölder on every compact subset
-of `Ω`. Every point of `closure Ω` has a neighbourhood `T` such that `D²g` is `α`-Hölder on `T ∩ Ω`
-and `g`, `Dg` and `D²g` are bounded there. -/
+/-- *Regularity near each point of the closure.* In the setting of
+{name}`exists_eqOn_gradient_and_eqOn_iteratedFDeriv_two_of_mem_frontier`, with
+$`\operatorname{closure}(\Omega) \subseteq W`, let {lean}`g` be a $`C^2` representative of {lean}`u`
+in {lean}`Ω` whose second derivative is {lean}`α`-Hölder on every compact subset of {lean}`Ω`. Every
+point of $`\operatorname{closure}(\Omega)` has a neighbourhood $`T` such that $`D^2g` is
+{lean}`α`-Hölder on $`T \cap \Omega` and {lean}`g`, $`Dg` and $`D^2g` are bounded there. -/
 private theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_and_norm_le
     (hα : 0 < α) (hα1 : α < 1) (hbdry : (Ω : Set E).HasC2HolderBoundary α) {W : Opens E}
     (hΩW : closure (Ω : Set E) ⊆ W) {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ}
@@ -231,13 +242,15 @@ private theorem exists_mem_nhds_holderOnWith_iteratedFDeriv_two_inter_and_norm_l
     exact (hMG _ (mem_image_of_mem _ (hTc x hx))).trans
       ((le_max_right _ _).trans (le_max_right _ _))
 
-/-- **`C^{2,α}` regularity of the Dirichlet problem.** Let `0 < α < 1` and let `Ω ⊆ ℝ^{n+1}` be a
-bounded open set with `C^{2,α}` boundary. Let `a` be uniformly elliptic on an open set
-`W ⊇ closure Ω`, with entries of class `C¹` on `W` whose first derivatives are `α`-Hölder near each
-point of `W`, and let `f` be `α`-Hölder on `Ω`. If `u ∈ H¹₀(Ω)` is a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, then `u` agrees almost everywhere on `Ω` with a function `g` which is
-`C²` in `Ω` and tends to `0` at every point of `∂Ω`, whose value and first and second derivatives
-are bounded on `Ω`, and whose second derivative is `α`-Hölder on `Ω`. -/
+/-- *$`C^{2,\alpha}` regularity of the Dirichlet problem.* Let $`0 < \alpha < 1` and let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded open set with $`C^{2,\alpha}` boundary. Let
+{lean}`a` be uniformly elliptic on an open set $`W \supseteq \operatorname{closure}(\Omega)`, with
+entries of class $`C^1` on {lean}`W` whose first derivatives are {lean}`α`-Hölder near each point of
+{lean}`W`, and let {lean}`f` be {lean}`α`-Hölder on {lean}`Ω`. If $`u \in H^1_0(\Omega)` is a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f` in {lean}`Ω`, then {lean}`u` agrees almost
+everywhere on {lean}`Ω` with a function $`g` which is $`C^2` in {lean}`Ω` and tends to $`0` at every
+point of $`\partial\Omega`, whose value and first and second derivatives are bounded on {lean}`Ω`,
+and whose second derivative is {lean}`α`-Hölder on {lean}`Ω`. -/
 theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary
     (hα : 0 < α) (hα1 : α < 1) (hb : Bornology.IsBounded (Ω : Set E))
     (hbdry : (Ω : Set E).HasC2HolderBoundary α) {W : Opens E} (hΩW : closure (Ω : Set E) ⊆ W)
@@ -301,10 +314,11 @@ theorem exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2
   · obtain ⟨T, hT, hL, -⟩ := hloc y hy
     exact ⟨T, hT, hL⟩
 
-/-- **The weak solution of the Dirichlet problem lies in `C^{2,α}(Ω)`.** In the setting of
-`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`, the weak
-solution `u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` agrees almost everywhere on `Ω` with an element of
-`C^{2,α}(Ω)` that vanishes on `∂Ω`. -/
+/-- *The weak solution of the Dirichlet problem lies in $`C^{2,\alpha}(\Omega)`.* In the setting of
+{name}`exists_contDiffOn_two_ae_eq_and_holderOnWith_iteratedFDeriv_two_of_hasC2HolderBoundary`, the
+weak solution $`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f` agrees almost
+everywhere on {lean}`Ω` with an element of $`C^{2,\alpha}(\Omega)` that vanishes on
+$`\partial\Omega`. -/
 theorem exists_mem_vanishingOnFrontierSubmodule_value_ae_eq_extend_of_hasC2HolderBoundary
     (hα : 0 < α) (hα1 : α < 1) (hb : Bornology.IsBounded (Ω : Set E))
     (hbdry : (Ω : Set E).HasC2HolderBoundary α) {W : Opens E} (hΩW : closure (Ω : Set E) ⊆ W)

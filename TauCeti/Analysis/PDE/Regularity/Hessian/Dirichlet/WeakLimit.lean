@@ -18,6 +18,9 @@ import TauCeti.MeasureTheory.Function.Lp.Dual
 import TauCeti.MeasureTheory.Function.Lp.WeakConvergence
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.BoundedLimit
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak limits of strong solutions of non-divergence-form equations
@@ -34,7 +37,7 @@ limits: if `uₙ → u` weakly in `W^{2,p}(Ω)` and `fₙ → f` weakly in `Lᵖ
 (`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace`). No ellipticity and no
 regularity of the coefficients is used. The zero-order coefficients need not converge almost
 everywhere when the values `uₙ` converge in norm in `Lᵖ(Ω)`: it is then enough that `cₙ → c`
-weak-* in `L^∞(Ω)`
+weak-\* in `L^∞(Ω)`
 (`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace_of_tendsto_value`).
 
 For `p < ∞`, `W^{2,p}(Ω)` is reflexive (`TauCeti.Wkp.surjective_inclusionInDoubleDual`), so
@@ -50,9 +53,9 @@ where the constant depends on the coefficients only through their ellipticity, b
 modulus). If such an estimate failed, there would be normalized solutions `uₙ` whose data `fₙ` tend
 to zero. Principal coefficients with a common bound and VMO modulus are precompact in `L¹_loc`, so
 after passing to a subsequence they converge almost everywhere; lower-order coefficients that are
-merely bounded need not, and only have weak-* limits. On a bounded `Ω` a compact embedding
+merely bounded need not, and only have weak-\* limits. On a bounded `Ω` a compact embedding
 (Rellich) upgrades the convergence of the values `uₙ` to convergence in norm, which is what the
-weak-* form of the closure step needs. The theorems give a weak limit solving the homogeneous
+weak-\* form of the closure step needs. The theorems give a weak limit solving the homogeneous
 problem with limit coefficients, which vanishes by uniqueness for that problem. The contradiction
 then comes from the estimate with the compact error `‖u‖_{Lᵖ}` together with the norm convergence
 of the values, and is derived in
@@ -66,8 +69,8 @@ components are bounded linear images of `uₙ`, so they converge weakly in `Lᵖ
 coefficients converge almost everywhere and are bounded, so
 `∫_S B (aₙ x) (gₙ x) → ∫_S B (a x) (g x)` on every set `S` of finite measure
 (`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`).
-When instead `cₙ → c` only weak-* and the values `uₙ` converge in norm, the zero-order term
-converges by pairing weak-* against norm convergence
+When instead `cₙ → c` only weak-\* and the values `uₙ` converge in norm, the zero-order term
+converges by pairing weak-\* against norm convergence
 (`MeasureTheory.Lp.tendsto_setIntegral_mul_of_tendsto_eLpNorm_sub`). Integrating the equation
 over `S` and passing to the limit shows that both sides of the limit equation have the same
 integral over every measurable set of finite measure, so, the measure being σ-finite, they agree
@@ -78,7 +81,7 @@ almost everywhere.
 * F. Chiarenza, M. Frasca, P. Longo, *`W^{2,p}`-solvability of the Dirichlet problem for
   nondivergence elliptic equations with VMO coefficients*, Trans. Amer. Math. Soc. 336 (1993),
   841–853, Theorem 4.4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 9.17 (the compactness argument with fixed coefficients).
 -/
 
@@ -95,8 +98,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure] {Omega : Opens E}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Weak convergence in `W^{2,p}(Ω)` gives weak convergence in `Lᵖ(Ω)` of the Hessian, the gradient
-and the value. -/
+/-- Weak convergence in $`W^{2,p}(\Omega)` gives weak convergence in $`L^p(\Omega)` of the Hessian,
+the gradient and the value. -/
 private theorem tendsto_toWeakSpace_iteratedGradient_and_value {u : ℕ → Wkp mu Omega p 2}
     {u₀ : Wkp mu Omega p 2}
     (hu : Tendsto (fun n ↦ toWeakSpace ℝ _ (u n)) atTop (𝓝 (toWeakSpace ℝ _ u₀))) :
@@ -119,7 +122,7 @@ private theorem tendsto_toWeakSpace_iteratedGradient_and_value {u : ℕ → Wkp 
     by simpa only [e₃] using (valueL 2).tendsto_toWeakSpace_comp hu⟩
 
 /-- With bounded measurable coefficients, the three terms of the operator applied to
-`v ∈ W^{2,p}(Ω)` are integrable on every set `S` of finite measure. -/
+$`v \in W^{2,p}(\Omega)` are integrable on every set {lean}`S` of finite measure. -/
 private theorem integrableOn_traceCLM_comp_and_inner_and_mul (v : Wkp mu Omega p 2)
     {A : E → E →L[ℝ] E} {b : E → E} {c : E → ℝ} {Λ β κ : ℝ}
     (hA : AEStronglyMeasurable A (mu.restrict (Omega : Set E)))
@@ -144,8 +147,8 @@ private theorem integrableOn_traceCLM_comp_and_inner_and_mul (v : Wkp mu Omega p
     (ContinuousLinearMap.mul ℝ ℝ).integrable_of_bilin_of_bdd_left κ hc.restrict
       (ae_restrict_of_ae hcκ) (((Lp.memLp _).restrict S).integrable hp1)⟩
 
-/-- With bounded measurable coefficients, the integral over a set `S` of finite measure of the
-operator applied to `v ∈ W^{2,p}(Ω)` is the sum of the integrals of its three terms. -/
+/-- With bounded measurable coefficients, the integral over a set {lean}`S` of finite measure of the
+operator applied to $`v \in W^{2,p}(\Omega)` is the sum of the integrals of its three terms. -/
 private theorem setIntegral_traceCLM_comp_add_inner_add_mul (v : Wkp mu Omega p 2)
     {A : E → E →L[ℝ] E} {b : E → E} {c : E → ℝ} {Λ β κ : ℝ}
     (hA : AEStronglyMeasurable A (mu.restrict (Omega : Set E)))
@@ -166,10 +169,10 @@ private theorem setIntegral_traceCLM_comp_add_inner_add_mul (v : Wkp mu Omega p 
       ⟪b x, iteratedGradient 0 (lowerOrder 1 v) x⟫_ℝ) S (mu.restrict (Omega : Set E)) := i₁.add i₂
   rw [integral_add j i₃, integral_add i₁ i₂]
 
-/-- The closure step, given the convergence of the zero-order term: with `Aₙ`, `bₙ` as in
-`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace`, bounded measurable
-`cₙ`, `c`, and `∫_S cₙ uₙ → ∫_S c u` on every set `S` of finite measure, the equation passes to the
-limit. -/
+/-- The closure step, given the convergence of the zero-order term: with $`A_n`, $`b_n` as in
+{forward}`TauCeti.PDE.ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace`, bounded
+measurable $`c_n`, {lean}`c`, and $`\int_S c_n u_n \to \int_S c u` on every set $`S` of finite
+measure, the equation passes to the limit. -/
 private theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_setIntegral_mul (hp : 1 < p)
     {u : ℕ → Wkp mu Omega p 2} {u₀ : Wkp mu Omega p 2}
     (hu : Tendsto (fun n ↦ toWeakSpace ℝ _ (u n)) atTop (𝓝 (toWeakSpace ℝ _ u₀)))
@@ -234,11 +237,14 @@ private theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_setIntegral_mul
     (hcκ n) hS'.ne]
   exact integral_congr_ae ((ae_restrict_of_ae (heq n)).mono fun x hx ↦ hx.symm)
 
-/-- **Strong solutions pass to weak limits.** Let `1 < p ≤ ∞`. Let
-`uₙ → u` weakly in `W^{2,p}(Ω)` and `fₙ → f` weakly in `Lᵖ(Ω)`, and let the coefficients `Aₙ`, `bₙ`,
-`cₙ` be measurable, bounded uniformly in `n` and convergent almost everywhere in `Ω` to `A`, `b`,
-`c`. If `tr (Aₙ ∘ D²uₙ) + ⟪bₙ, ∇uₙ⟫ + cₙ uₙ = fₙ` almost everywhere in `Ω` for every `n`, then
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere in `Ω`. -/
+/-- *Strong solutions pass to weak limits.* Let $`1 < p \le \infty`. Let $`u_n \to u` weakly in
+$`W^{2,p}(\Omega)` and $`f_n \to f` weakly in $`L^p(\Omega)`, and let the coefficients $`A_n`,
+$`b_n`, $`c_n` be measurable, bounded uniformly in $`n` and convergent almost everywhere in
+$`\Omega` to {lean}`A`, {lean}`b`, {lean}`c`. If
+$`\operatorname{tr}(A_n \circ D^2 u_n) + \langle b_n, \nabla u_n \rangle + c_n u_n = f_n` almost
+everywhere in $`\Omega` for every $`n`, then
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere in
+$`\Omega`. -/
 theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace (hp : 1 < p)
     {u : ℕ → Wkp mu Omega p 2} {u₀ : Wkp mu Omega p 2}
     (hu : Tendsto (fun n ↦ toWeakSpace ℝ _ (u n)) atTop (𝓝 (toWeakSpace ℝ _ u₀)))
@@ -274,11 +280,11 @@ theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace (hp : 1 < p
     ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace
       (ContinuousLinearMap.mul ℝ ℝ) hp hc hcκ' hclim hV hS.ne
 
-/-- **Strong solutions pass to limits with weak-* convergent zero-order coefficients.** Let
+/-- *Strong solutions pass to limits with weak-\* convergent zero-order coefficients.* Let
 `1 < p ≤ ∞`. Let `uₙ → u` weakly in `W^{2,p}(Ω)`, with values `uₙ → u` in norm in `Lᵖ(Ω)`, and
 `fₙ → f` weakly in `Lᵖ(Ω)`. Let `Aₙ`, `bₙ` be measurable, bounded uniformly in `n` and convergent
 almost everywhere in `Ω` to `A`, `b`, and let `cₙ` be measurable with `|cₙ| ≤ κ` and converge
-weak-* in `L^∞(Ω)` to a measurable `c` with `|c| ≤ κ`: `∫ cₙ ψ → ∫ c ψ` for every `ψ ∈ L¹(Ω)`. If
+weak-\* in `L^∞(Ω)` to a measurable `c` with `|c| ≤ κ`: `∫ cₙ ψ → ∫ c ψ` for every `ψ ∈ L¹(Ω)`. If
 `tr (Aₙ ∘ D²uₙ) + ⟪bₙ, ∇uₙ⟫ + cₙ uₙ = fₙ` almost everywhere in `Ω` for every `n`, then
 `tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere in `Ω`. -/
 theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace_of_tendsto_value
@@ -323,13 +329,16 @@ theorem ae_traceCLM_comp_add_inner_add_mul_eq_of_tendsto_toWeakSpace_of_tendsto_
       exact hx.trans κ.le_coe_toNNReal) hclim hp.le (fun n ↦ Lp.memLp _)
     (Lp.memLp _) ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).1 hval) hS hS'.ne
 
-/-- **Bounded sequences of strong solutions of the Dirichlet problem have convergent
-subsequences.** Let `1 < p < ∞`. Let `uₙ ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`
-be bounded in `W^{2,p}(Ω)` and solve `tr (Aₙ ∘ D²uₙ) + ⟪bₙ, ∇uₙ⟫ + cₙ uₙ = fₙ` almost everywhere in
-`Ω`, where `fₙ → f` weakly in `Lᵖ(Ω)` and the coefficients `Aₙ`, `bₙ`, `cₙ` are measurable, bounded
-uniformly in `n` and convergent almost everywhere in `Ω` to `A`, `b`, `c`. Then a subsequence of
-`uₙ` converges weakly in `W^{2,p}(Ω)` to some `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` with
-`tr (A ∘ D²u) + ⟪b, ∇u⟫ + c u = f` almost everywhere in `Ω`. -/
+/-- *Bounded sequences of strong solutions of the Dirichlet problem have convergent subsequences.*
+Let $`1 < p < \infty`. Let $`u_n \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` be bounded in
+$`W^{2,p}(\Omega)` and solve
+$`\operatorname{tr}(A_n \circ D^2 u_n) + \langle b_n, \nabla u_n \rangle + c_n u_n = f_n` almost
+everywhere in $`\Omega`, where $`f_n \to f` weakly in $`L^p(\Omega)` and the coefficients $`A_n`,
+$`b_n`, $`c_n` are measurable, bounded uniformly in $`n` and convergent almost everywhere in
+$`\Omega` to {lean}`A`, {lean}`b`, {lean}`c`. Then a subsequence of $`u_n` converges weakly in
+$`W^{2,p}(\Omega)` to some $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` with
+$`\operatorname{tr}(A \circ D^2 u) + \langle b, \nabla u \rangle + c u = f` almost everywhere in
+$`\Omega`. -/
 theorem exists_subseq_tendsto_toWeakSpace_and_firstOrder_mem_w1p0Submodule_and_ae_eq (hp : 1 < p)
     (hp_top : p ≠ ∞) {u : ℕ → Wkp mu Omega p 2} (hbdd : IsBounded (range u))
     (hu0 : ∀ n, firstOrder 1 (u n) ∈ w1p0Submodule mu Omega p)

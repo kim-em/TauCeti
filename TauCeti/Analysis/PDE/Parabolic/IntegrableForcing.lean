@@ -18,55 +18,61 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pettis
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linear parabolic equations with a forcing in `L²(a, b; V*) + L¹(a, b; H)`
+# Linear parabolic equations with a forcing in $`L^2(a, b; V^*) + L^1(a, b; H)`
 
-Let `V ↪ H ↪ V*` be a Gelfand triple, given by a continuous linear map `ι : V →L[ℝ] H`
-(`ContinuousLinearMap.gelfandDual`). Consider on a time interval `(a, b)` the abstract linear
-parabolic problem
+Let $`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by a continuous linear map
+$`\iota` from $`V` to $`H` ({name}`ContinuousLinearMap.gelfandDual`). Consider on a time interval
+$`(a, b)` the abstract linear parabolic problem
 
-`u' + A(t) u = f + g`, `u(a) = u₀`,
+$`u' + A(t) u = f + g`, $`u(a) = u_0`,
 
-in which part of the forcing, `f ∈ L²(a, b; V*)`, is square integrable with values in `V*`, and the
-other part, `g ∈ L¹(a, b; H)`, is only integrable in time but takes values in `H`. Since `g` need
-not lie in `L²(a, b; V*)`, the theory for a time derivative in `L²(a, b; V*)` does not apply to
-it directly. This is the natural class of forces in the energy estimate: `f` is paired with `u` in
-`L²(a, b; V)` and `g` with `u` in `L^∞(a, b; H)`.
+in which part of the forcing, $`f \in L^2(a, b; V^*)`, is square integrable with values in $`V^*`,
+and the other part, $`g \in L^1(a, b; H)`, is only integrable in time but takes values in $`H`.
+Since $`g` need not lie in $`L^2(a, b; V^*)`, the theory for a time derivative in $`L^2(a, b; V^*)`
+does not apply to it directly. This is the natural class of forces in the energy estimate: $`f` is
+paired with $`u` in $`L^2(a, b; V)` and $`g` with $`u` in $`L^\infty(a, b; H)`.
 
-A function `u ∈ L²(a, b; V)` whose weak time derivative is `d + g`, with `d ∈ L²(a, b; V*)`, has a
-representative `w` continuous on `[a, b]` with values in `H`, which satisfies the energy identity
-(`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add` and
-`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add`). For operators `A(t)` with
-Gårding's inequality `α ‖v‖² - β ‖ι v‖² ≤ A(t) v v`, this file proves:
+A function $`u \in L^2(a, b; V)` whose weak time derivative is $`d + g`, with
+$`d \in L^2(a, b; V^*)`, has a representative $`w` continuous on $`[a, b]` with values in $`H`,
+which satisfies the energy identity
+({name}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add` and
+{name}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add`). For operators $`A(t)`
+with Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)`, this file proves:
 
-* the **energy estimate**
-  `‖w t‖² + α ∫ₐᵗ ‖u‖² ≤ 2 E (‖w a‖² + α⁻¹ ∫ₐᵗ ‖f‖²) + 4 (E ∫ₐᵗ ‖g‖)²`, `E = e^{2 β (t - a)}`
-  (`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual_add`);
-* **uniqueness** of the solution with a given initial value
-  (`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add`);
-* **existence** of a solution for every `u₀ ∈ H`, if `V` is separable and `ι` has dense range
-  (`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_add`).
+* the *energy estimate*
+  $`\|w(t)\|^2 + \alpha \int_a^t \|u\|^2 \le 2 E \left(\|w(a)\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right) + 4 \left(E \int_a^t \|g\|\right)^2`,
+  $`E = e^{2 \beta (t - a)}`
+  ({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual_add`);
+* *uniqueness* of the solution with a given initial value
+  ({forward}`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add`);
+* *existence* of a solution for every $`u_0 \in H`, if $`V` is separable and $`\iota` has dense
+  range ({forward}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual_add`).
 
-The space `V` is a Banach space. It need not have an inner product.
+The space $`V` is a Banach space. It need not have an inner product.
 
 ## The argument
 
-The energy estimate follows from the energy identity, Young's inequality for `f` and a quadratic
-Grönwall inequality (`TauCeti.sq_add_le_of_sq_add_le_add_integral`). Only the `L¹` norm of `g`
-enters.
+The energy estimate follows from the energy identity, Young's inequality for $`f` and a quadratic
+Grönwall inequality ({name}`TauCeti.sq_add_le_of_sq_add_le_add_integral`). Only the $`L^1` norm of
+$`g` enters.
 
-For existence, let `gₙ` be square integrable with `gₙ → g` in `L¹(a, b; H)`. The functional of `gₙ`
-lies in `L²(a, b; V*)`, so there is a solution `uₙ` for the forcing `f + gₙ`. The energy estimate
-for `uₙ - uₘ` bounds the difference in `L²(a, b; V)` and in `C([a, b]; H)` by a multiple of
-`∫ ‖gₙ - gₘ‖`. So `uₙ` converges in both spaces, and the equation passes to the limit.
+For existence, let $`g_n` be square integrable with $`g_n \to g` in $`L^1(a, b; H)`. The functional
+of $`g_n` lies in $`L^2(a, b; V^*)`, so there is a solution $`u_n` for the forcing $`f + g_n`. The
+energy estimate for $`u_n - u_m` bounds the difference in $`L^2(a, b; V)` and in $`C([a, b]; H)` by
+a multiple of $`\int \|g_n - g_m\|`. So $`u_n` converges in both spaces, and the equation passes to
+the limit.
 
 ## References
 
-* T. Tao, *254A, Notes 1: Local well-posedness of the Navier–Stokes equations*, Exercise 27, which
-  has the energy estimate for the heat equation with a force in `L¹L²` plus the divergence of a
-  field in `L²L²`.
-* J.-L. Lions, E. Magenes, *Non-Homogeneous Boundary Value Problems and Applications*, Vol. I,
+* T. Tao, _254A, Notes 1: Local well-posedness of the Navier–Stokes equations_, Exercise 27, which
+  has the energy estimate for the heat equation with a force in $`L^1L^2` plus the divergence of a
+  field in $`L^2L^2`.
+* J.-L. Lions, E. Magenes, _Non-Homogeneous Boundary Value Problems and Applications_, Vol. I,
   Springer, 1972, Chapter 3.
 -/
 
@@ -81,15 +87,16 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {a b : ℝ}
   {A : ℝ → V →L[ℝ] StrongDual ℝ V} {α β Λ : ℝ} {f : ℝ → StrongDual ℝ V} {g : ℝ → H}
 
-/-- **The energy estimate with a forcing in `L²(a, b; V*) + L¹(a, b; H)`.** Let `V` be a Banach
-space, let `ι : V →L[ℝ] H` with `H` a Hilbert space, and let `A(t)` satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0` and `β ≥ 0` for almost every `t ∈ (a, b)`. Let
-`u ∈ L²(a, b; V)` be a weak solution of `u' + A(t) u = f + ι* g`, where `f ∈ L²(a, b; V*)` and
-`g ∈ L¹(a, b; H)`: its weak derivative is `d + ι* g`, where `d ∈ L²(a, b; V*)` and `d + A(t) u = f`
-almost everywhere. Let `w` be its continuous representative. Then for every `t ∈ [a, b]`, with
-`E = exp (2 β (t - a))`,
-`‖w t‖² + α ∫ₐᵗ ‖u‖² ≤ 2 E (‖w a‖² + α⁻¹ ∫ₐᵗ ‖f‖²) + 4 (E ∫ₐᵗ ‖g‖)²`.
-Only the `L¹` norm of `g` enters. -/
+/-- *The energy estimate with a forcing in $`L^2(a, b; V^*) + L^1(a, b; H)`.* Let {lean}`V` be a
+Banach space, let {lean}`ι : V →L[ℝ] H` with {lean}`H` a Hilbert space, and let $`A(t)` satisfy
+Gårding's inequality $`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0` and
+$`\beta \ge 0` for almost every $`t \in (a, b)`. Let $`u \in L^2(a, b; V)` be a weak solution of
+$`u' + A(t) u = f + \iota^* g`, where $`f \in L^2(a, b; V^*)` and $`g \in L^1(a, b; H)`: its weak
+derivative is $`d + \iota^* g`, where $`d \in L^2(a, b; V^*)` and $`d + A(t) u = f` almost
+everywhere. Let {lean}`w` be its continuous representative. Then for every $`t \in [a, b]`, with
+$`E = \exp (2 \beta (t - a))`,
+$`\|w(t)\|^2 + \alpha \int_a^t \|u\|^2 \le 2 E \left(\|w(a)\|^2 + \alpha^{-1} \int_a^t \|f\|^2\right) + 4 \left(E \int_a^t \|g\|\right)^2`.
+Only the $`L^1` norm of {lean}`g` enters. -/
 theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual_add
     [CompleteSpace H] {u : ℝ → V} {d : ℝ → StrongDual ℝ V} {w : ℝ → H}
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t)))
@@ -153,11 +160,11 @@ theorem HasWeakLineDerivOn.norm_sq_add_mul_integral_le_of_gelfandDual_add
   rw [intervalIntegral.integral_const_mul _ (fun r ↦ ‖f r‖ ^ 2) (a := a) (b := t)] at hfs
   linarith
 
-/-- **Uniqueness for a forcing in `L²(a, b; V*) + L¹(a, b; H)`.** Let `A(t)` satisfy Gårding's
-inequality. Let `u₁` and `u₂` be weak solutions of `u' + A(t) u = f + ι* g` in `L²(a, b; V)`, with
-weak derivatives `dᵢ + ι* g` such that `dᵢ ∈ L²(a, b; V*)` and `dᵢ + A(t) uᵢ = f`. If their
-continuous representatives agree at `a`, then these agree on `[a, b]`, and `u₁ = u₂` almost
-everywhere on `(a, b)`. -/
+/-- *Uniqueness for a forcing in $`L^2(a, b; V^*) + L^1(a, b; H)`.* Let $`A(t)` satisfy Gårding's
+inequality. Let {lean}`u₁` and {lean}`u₂` be weak solutions of $`u' + A(t) u = f + \iota^* g` in
+$`L^2(a, b; V)`, with weak derivatives $`d_i + \iota^* g` such that $`d_i \in L^2(a, b; V^*)` and
+$`d_i + A(t) u_i = f`. If their continuous representatives agree at {lean}`a`, then these agree on
+$`[a, b]`, and $`u_1 = u_2` almost everywhere on $`(a, b)`. -/
 theorem HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add {u₁ u₂ : ℝ → V}
     {d₁ d₂ : ℝ → StrongDual ℝ V} {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t)))
@@ -205,8 +212,8 @@ theorem HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add {u₁ u₂ : ℝ �
 
 variable [CompleteSpace H]
 
-/-- Two solutions with the same initial value and the same `f` differ in `L²(a, b; V)` and in
-`C([a, b]; H)` by at most a multiple of the `L¹` distance of their forcings in `H`. -/
+/-- Two solutions with the same initial value and the same {lean}`f` differ in $`L^2(a, b; V)` and
+in $`C([a, b]; H)` by at most a multiple of the $`L^1` distance of their forcings in {lean}`H`. -/
 private theorem norm_sq_sub_add_mul_integral_le {u₁ u₂ : ℝ → V}
     {g₁ g₂ : Lp H 1 (volume.restrict (Ioo a b))} {w₁ w₂ : ℝ → H}
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u₁ t)))
@@ -259,7 +266,8 @@ private theorem norm_sq_sub_add_mul_integral_le {u₁ u₂ : ℝ → V}
         exact ht.2
 
 omit [CompleteSpace V] [CompleteSpace H] in
-/-- The equation `u' + A u = f + ι* g` passes to limits in `L²(a, b; V)` and `L¹(a, b; H)`. -/
+/-- The equation $`u' + A u = f + \iota^* g` passes to limits in $`L^2(a, b; V)` and
+$`L^1(a, b; H)`. -/
 private theorem hasWeakLineDerivOn_of_tendsto
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ)
     (hAv : ∀ v : Lp V 2 (volume.restrict (Ioo a b)),
@@ -304,8 +312,8 @@ private theorem hasWeakLineDerivOn_of_tendsto
 
 variable [TopologicalSpace.SeparableSpace V]
 
-/-- Existence for a square-integrable forcing `x`, with the solution given as a class in
-`L²(a, b; V)`. -/
+/-- Existence for a square-integrable forcing {lean}`x`, with the solution given as a class in
+$`L^2(a, b; V)`. -/
 private theorem exists_Lp_solution (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α)
@@ -325,9 +333,10 @@ private theorem exists_Lp_solution (hι : DenseRange ι) (hab : a ≤ b)
     abel
   · exact (hu.coeFn_toLp.fun_comp ι).trans hae
 
-/-- **Approximation.** For `β ≥ 0` there are square-integrable `xₙ → g` in `L¹(a, b; H)` such that
-the solutions `vₙ` for the forcing `f + ι* xₙ` with initial value `u₀` converge in `L²(a, b; V)`,
-and their continuous representatives converge uniformly on `[a, b]`. -/
+/-- *Approximation.* For $`\beta \ge 0` there are square-integrable $`x_n \to g` in $`L^1(a, b; H)`
+such that the solutions $`v_n` for the forcing $`f + \iota^* x_n` with initial value {lean}`u₀`
+converge in $`L^2(a, b; V)`, and their continuous representatives converge uniformly on $`[a, b]`.
+-/
 private theorem exists_tendsto_solution (hι : DenseRange ι) (hab : a ≤ b) (hβ : 0 ≤ β)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α)
@@ -385,15 +394,17 @@ private theorem exists_tendsto_solution (hι : DenseRange ι) (hab : a ≤ b) (h
   exact ⟨x, v, v₀, w, w₀, hxt, hv₀, hwc.tendstoUniformlyOn_of_tendsto hw₀',
     fun n ↦ ⟨h n, hw n, hae n, hw₀ n⟩⟩
 
-/-- **Existence for a forcing in `L²(a, b; V*) + L¹(a, b; H)`.** Let `V` be a separable Banach
-space, `H` a Hilbert space and `ι : V →L[ℝ] H` with dense range. Let `A(t) : V →L[ℝ] V*` be weakly
-measurable and essentially bounded by `Λ`, and let it satisfy Gårding's inequality
-`α ‖v‖² - β ‖ι v‖² ≤ A(t) v v` with `α > 0`. Then for all `f ∈ L²(a, b; V*)`, `g ∈ L¹(a, b; H)` and
-`u₀ ∈ H` there is a weak solution `u ∈ L²(a, b; V)` of `u' + A(t) u = f + ι* g`, `u(a) = u₀`. Its
-weak derivative is `(f - A u) + ι* g` with `f - A u ∈ L²(a, b; V*)`, and the initial value is taken
-by a representative `w` of `ι ∘ u` continuous on `[a, b]`. For `β ≥ 0` it is unique, by
-`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add`. For `g = 0` see
-`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`. -/
+/-- *Existence for a forcing in $`L^2(a, b; V^*) + L^1(a, b; H)`.* Let {lean}`V` be a separable
+Banach space, {lean}`H` a Hilbert space and {lean}`ι : V →L[ℝ] H` with dense range. Let $`A(t)`, a
+continuous linear map from $`V` to $`V^*`, be weakly measurable and essentially bounded by
+{lean}`Λ`, and let it satisfy Gårding's inequality
+$`\alpha \|v\|^2 - \beta \|\iota(v)\|^2 \le A(t)(v, v)` with $`\alpha > 0`. Then for all
+$`f \in L^2(a, b; V^*)`, $`g \in L^1(a, b; H)` and $`u_0 \in H` there is a weak solution
+$`u \in L^2(a, b; V)` of $`u' + A(t) u = f + \iota^* g`, $`u(a) = u_0`. Its weak derivative is
+$`(f - A u) + \iota^* g` with $`f - A u \in L^2(a, b; V^*)`, and the initial value is taken by a
+representative $`w` of $`\iota \circ u` continuous on $`[a, b]`. For $`\beta \ge 0` it is unique, by
+{name}`TauCeti.HasWeakLineDerivOn.eqOn_and_ae_eq_of_gelfandDual_add`. For $`g = 0` see
+{name}`TauCeti.exists_hasWeakLineDerivOn_gelfandDual`. -/
 theorem exists_hasWeakLineDerivOn_gelfandDual_add (hι : DenseRange ι) (hab : a ≤ b)
     (hA : ∀ u v, AEStronglyMeasurable (fun t ↦ A t u v) (volume.restrict (Ioo a b)))
     (hA_bound : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖A t‖ ≤ Λ) (hα : 0 < α)

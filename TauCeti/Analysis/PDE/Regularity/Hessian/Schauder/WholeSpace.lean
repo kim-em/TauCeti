@@ -11,83 +11,95 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Holder.Interpolation
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global Schauder estimate on the whole space
 
-Let `0 < α < 1`, and let `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` be a non-divergence-form operator on `ℝ^{n+1}`
-whose coefficients are uniformly elliptic and bounded with constants `0 < λ ≤ Λ` on the whole
-space (`TauCeti.PDE.UniformlyEllipticOn univ a λ Λ`) and globally `α`-Hölder with constant `L`.
-This file proves the global Schauder estimate on the whole space: there is a constant `C`,
-depending only on `n`, `α`, `λ`, `Λ` and `L`, such that every bounded `C²` function `u` with
-globally `α`-Hölder Hessian satisfies
+Let $`0 < \alpha < 1`, and let $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u` be a
+non-divergence-form operator on $`\mathbb{R}^{n+1}` whose coefficients are uniformly elliptic and
+bounded with constants $`0 < \lambda \le \Lambda` on the whole space
+({name}`TauCeti.PDE.UniformlyEllipticOn` on univ for a, λ, Λ) and globally $`\alpha`-Hölder with
+constant $`L`. This file proves the global Schauder estimate on the whole space: there is a constant
+$`C`, depending only on $`n`, $`\alpha`, $`\lambda`, $`\Lambda` and $`L`, such that every bounded
+$`C^2` function $`u` with globally $`\alpha`-Hölder Hessian satisfies
 
-`‖Du‖_∞ + ‖D²u‖_∞ + [D²u]_α ≤ C ([L u]_α + ‖u‖_∞)`,
+$`\|Du\|_{\infty} + \|D^2u\|_{\infty} + [D^2u]_{\alpha} \le C ([L u]_{\alpha} + \|u\|_{\infty})`,
 
-where `[·]_α` is the global `α`-Hölder constant
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`), or in
-terms of the norm of the bounded space `C_b^{2,α}(ℝ^{n+1})`,
-`‖u‖_{C^{2,α}} ≤ C ([L u]_α + ‖u‖_∞)` (`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`).
-The Hölder constant of the Hessian enters only qualitatively: the estimate does not depend on it.
-Unlike the interior estimate on compact sets
-(`PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`),
-the constant is uniform over the whole space, and only `‖u‖_∞` remains among the lower-order
-terms.
+where $`[\cdot]_{\alpha}` is the global $`\alpha`-Hölder constant
+({forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`),
+or in terms of the norm of the bounded space $`C_b^{2,\alpha}(\mathbb{R}^{n+1})`,
+$`\|u\|_{C^{2,\alpha}} \le C ([L u]_{\alpha} + \|u\|_{\infty})`
+({forward}`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`). The Hölder constant of the
+Hessian enters only qualitatively: the estimate does not depend on it. Unlike the interior estimate
+on compact sets
+({name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.Schauder.HolderCoefficient")}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderOnWith`),
+the constant is uniform over the whole space, and only $`\|u\|_{\infty}` remains among the
+lower-order terms.
 
-Dividing `a` by `λ` divides `L u` by `λ` and normalizes the ellipticity constants to `1` and
-`Λ / λ`. So both estimates also hold with a constant depending only on `n`, `α`, a bound for the
-ratio `Λ / λ` and a bound `M ≥ L / λ`, with `[L u]_α / λ` in place of `[L u]_α`
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`,
-`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`).
+Dividing $`a` by $`\lambda` divides $`L u` by $`\lambda` and normalizes the ellipticity constants to
+$`1` and $`\Lambda / \lambda`. So both estimates also hold with a constant depending only on $`n`,
+$`\alpha`, a bound for the ratio $`\Lambda / \lambda` and a bound $`M \ge L / \lambda`, with
+$`[L u]_{\alpha} / \lambda` in place of $`[L u]_{\alpha}`
+({forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`,
+{forward}`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`).
 
 ## The argument
 
 The interior estimate on small balls
-(`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`) has a
-constant that depends on the coefficients only through `λ`, `Λ`, `L` and a bound for their
-entries, which uniform ellipticity bounds by `Λ`
-(`TauCeti.PDE.UniformlyEllipticOn.abs_apply_le`). The global bounds therefore give one radius `R`,
-satisfying the scale condition, with `R ≤ 1`, and one constant `C₁` for balls of radius `R` about
-every point. Two points at distance less than `R / 2` lie in the half ball about one of them, where
-the interior estimate is applied to `u` minus its first-order Taylor polynomial at the centre: this
-has the same second derivatives, and by the mean value inequality it and its gradient are bounded
-on the ball by the bound `N` of `‖D²u‖`, since `R ≤ 1`. At larger distances
-`‖D²u(x) - D²u(y)‖ ≤ 2N ≤ 2N (R / 2)^(-α) ‖x - y‖^α`
-(`HolderOnWith.of_dist_lt_of_dist_le`). This is the first estimate,
-`[D²u]_α ≤ C (K + N)`
-(`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderWith`), where
-`K` is the Hölder constant of `L u`.
+({name}`TauCeti.PDE.exists_holderOnWith_iteratedFDeriv_two_closedBall_of_sum_smul_fderiv_fderiv`)
+has a constant that depends on the coefficients only through $`\lambda`, $`\Lambda`, $`L` and a
+bound for their entries, which uniform ellipticity bounds by $`\Lambda`
+({name}`TauCeti.PDE.UniformlyEllipticOn.abs_apply_le`). The global bounds therefore give one radius
+$`R`, satisfying the scale condition, with $`R \le 1`, and one constant $`C_1` for balls of radius
+$`R` about every point. Two points at distance less than $`R / 2` lie in the half ball about one of
+them, where the interior estimate is applied to $`u` minus its first-order Taylor polynomial at the
+centre: this has the same second derivatives, and by the mean value inequality it and its gradient
+are bounded on the ball by the bound $`N` of $`\|D^2u\|`, since $`R \le 1`. At larger distances
+$`\|D^2u(x) - D^2u(y)\| \le 2N \le 2N (R / 2)^{-\alpha} \|x - y\|^{\alpha}`
+({name}`HolderOnWith.of_dist_lt_of_dist_le`). This is the first estimate,
+$`[D^2u]_{\alpha} \le C (K + N)`
+({forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderWith`),
+where $`K` is the Hölder constant of $`L u`.
 
-The bound of `‖D²u‖_∞` on the right side is then removed by interpolation. The inequalities
-`‖D²u‖_∞ ≤ 32 ε⁻² ‖u‖_∞ + 2 ε^α [D²u]_α` and `‖Du‖_∞ ≤ 34 ε⁻¹ ‖u‖_∞ + 2 ε^(1+α) [D²u]_α`
-(`HolderWith.norm_iteratedFDeriv_add_two_le_of_norm_le`,
-`HolderWith.norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le`) give, for `ε ≤ 1`, the common bound
-`(34 ε⁻¹ + 32 ε⁻²) ‖u‖_∞ + 2 ε^α [D²u]_α` of both
-(`HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`); it bounds `‖D²u‖_∞` in the first
-estimate and is also the bound on `‖Du‖_∞` in the conclusion. The finiteness of `‖D²u‖_∞` that
-these inequalities need follows from `|u| ≤ N` and the Hölder bound
-(`HolderWith.bddAbove_norm_iteratedFDeriv_add_two`). Taking for `[D²u]_α` the Hölder norm
-`nnHolderNorm`, which is finite, and `ε` so small that `2 C ε^α ≤ 1 / 2`, the resulting multiple of
-`[D²u]_α` is absorbed into the left side.
+The bound of $`\|D^2u\|_{\infty}` on the right side is then removed by interpolation. The
+inequalities
+$`\|D^2u\|_{\infty} \le 32 \varepsilon^{-2} \|u\|_{\infty} + 2 \varepsilon^{\alpha} [D^2u]_{\alpha}`
+and
+$`\|Du\|_{\infty} \le 34 \varepsilon^{-1} \|u\|_{\infty} + 2 \varepsilon^{1+\alpha} [D^2u]_{\alpha}`
+({name}`HolderWith.norm_iteratedFDeriv_add_two_le_of_norm_le`,
+{name}`HolderWith.norm_iteratedFDeriv_succ_le_of_contDiff_of_norm_le`) give, for
+$`\varepsilon \le 1`, the common bound
+$`(34 \varepsilon^{-1} + 32 \varepsilon^{-2}) \|u\|_{\infty} + 2 \varepsilon^{\alpha} [D^2u]_{\alpha}`
+of both ({name}`HolderWith.norm_fderiv_le_and_norm_iteratedFDeriv_two_le`); it bounds
+$`\|D^2u\|_{\infty}` in the first estimate and is also the bound on $`\|Du\|_{\infty}` in the
+conclusion. The finiteness of $`\|D^2u\|_{\infty}` that these inequalities need follows from
+$`|u| \le N` and the Hölder bound ({name}`HolderWith.bddAbove_norm_iteratedFDeriv_add_two`). Taking
+for $`[D^2u]_{\alpha}` the Hölder norm {name}`nnHolderNorm`, which is finite, and $`\varepsilon` so
+small that $`2 C \varepsilon^{\alpha} \le 1 / 2`, the resulting multiple of $`[D^2u]_{\alpha}` is
+absorbed into the left side.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderWith`: the
-  global Hölder bound for the Hessian in terms of `[L u]_α` and a bound on `D²u`.
-* `TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`: the
-  global Schauder estimate in terms of `[L u]_α` and `‖u‖_∞` alone.
-* `TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`: the same estimate for the norm of
-  `CkHolderSpace 2 α`.
-* `TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`
-  and `TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`: the two estimates with
-  constants depending on `λ` and `Λ` only through a bound for `Λ / λ`.
+* {forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderWith`:
+  the global Hölder bound for the Hessian in terms of $`[L u]_{\alpha}` and a bound on $`D^2u`.
+* {forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`:
+  the global Schauder estimate in terms of $`[L u]_{\alpha}` and $`\|u\|_{\infty}` alone.
+* {forward}`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv`: the same estimate for the norm of
+  {forward_lean (ns := TauCeti.PDE)}`CkHolderSpace 2 α`.
+* {forward}`TauCeti.PDE.exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`
+  and {forward}`TauCeti.PDE.exists_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul`: the two estimates
+  with constants depending on $`\lambda` and $`\Lambda` only through a bound for
+  $`\Lambda / \lambda`.
 
 ## References
 
-* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Hölder Spaces*, Graduate Studies
+* N. V. Krylov, _Lectures on Elliptic and Parabolic Equations in Hölder Spaces_, Graduate Studies
   in Mathematics 12, AMS, 1996 (a priori estimates in the whole space for equations with variable
   Hölder coefficients).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 6, Theorem 6.2 and Lemma 6.32 (interior estimates and interpolation).
 -/
 
@@ -104,10 +116,11 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- **The interior estimate on a small ball from a bound on `D²u` alone.** Let `C₁` be a constant
-for the interior estimate for `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu` from `ball x₀ R` to `closedBall x₀ ρ`, stated
-with a common bound on `|u|`, `‖Du‖` and `‖D²u‖` on the ball. If `R ≤ 1` and `u` is globally `C²`
-(`ContDiff ℝ 2 u`), the same estimate holds with `N` bounding `‖D²u‖` alone on the ball. -/
+/-- *The interior estimate on a small ball from a bound on $`D^2u` alone.* Let {lean}`C₁` be a
+constant for the interior estimate for $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u` from
+{lean}`ball x₀ R` to {lean}`closedBall x₀ ρ`, stated with a common bound on $`|u|`, $`\|Du\|` and
+$`\|D^2u\|` on the ball. If $`R \le 1` and {lean}`u` is globally $`C^2` ({lean}`ContDiff ℝ 2 u`),
+the same estimate holds with {lean}`N` bounding $`\|D^2u\|` alone on the ball. -/
 private theorem holderOnWith_iteratedFDeriv_two_closedBall_of_norm_iteratedFDeriv_two_le
     {α C₁ : ℝ≥0} {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {x₀ : E} {R ρ : ℝ} (hR1 : R ≤ 1)
     (hC₁ : ∀ {u : E → ℝ} {N K V : ℝ≥0}, ContDiffOn ℝ 2 u (ball x₀ R) →
@@ -157,15 +170,17 @@ private theorem holderOnWith_iteratedFDeriv_two_closedBall_of_norm_iteratedFDeri
     (fun x hx => by rw [hDv]; exact hDuN x hx) (fun x hx => by rw [hv2]; exact hN x hx)
     (by rwa [hv2]) (by rwa [hD2v])
 
-/-- **The global Schauder estimate with a Hessian bound.** Let `α < 1`, and let `λ`, `Λ`
-and `L` be given. Then there is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `L`, with
-the following property. Let `a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly
-elliptic and bounded with constants `0 < λ ≤ Λ` (`UniformlyEllipticOn univ a λ Λ`) and globally
-`α`-Hölder entrywise with constant `L`, and put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Let `u` be `C²`, with
-`‖D²u‖` bounded by `N` and with `D²u` `α`-Hölder on every compact set (with any constants). If
-`L u` is globally `α`-Hölder with constant `K`, then `D²u` is globally `α`-Hölder with constant
-`C (K + N)`. No bound on `u` or `Du` is needed, since subtracting an affine function changes
-neither `D²u` nor `L u`. -/
+/-- *The global Schauder estimate with a Hessian bound.* Let $`\alpha < 1`, and let $`\lambda`,
+$`\Lambda` and {lean}`L` be given. Then there is a constant $`C`, depending only on {lean}`n`,
+{lean}`α`, $`\lambda`, $`\Lambda` and {lean}`L`, with the following property. Let $`a` be a
+matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with
+constants $`0 < \lambda \le \Lambda` ({name}`UniformlyEllipticOn` on univ for a, λ, Λ) and globally
+{lean}`α`-Hölder entrywise with constant {lean}`L`, and put
+$`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Let $`u` be $`C^2`, with $`\|D^2u\|` bounded by
+$`N` and with $`D^2u` {lean}`α`-Hölder on every compact set (with any constants). If $`L u` is
+globally {lean}`α`-Hölder with constant $`K`, then $`D^2u` is globally {lean}`α`-Hölder with
+constant $`C(K + N)`. No bound on $`u` or $`Du` is needed, since subtracting an affine function
+changes neither $`D^2u` nor $`L u`. -/
 theorem exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holderWith
     {α : ℝ≥0} (hα1 : α < 1) (lam Lam : ℝ) (L : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -222,14 +237,16 @@ theorem exists_holderWith_iteratedFDeriv_two_of_sum_smul_fderiv_fderiv_of_holder
         exact le_add_self
     _ = (C₁ + 2 * δ ^ (-(α : ℝ))) * (K + N) := by ring
 
-/-- **The global Schauder estimate on the whole space.** Let `0 < α < 1`, and let `λ`, `Λ` and
-`L` be given. Then there is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `L`, with the
-following property. Let `a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly
-elliptic and bounded with constants `0 < λ ≤ Λ` (`UniformlyEllipticOn univ a λ Λ`) and globally
-`α`-Hölder entrywise with constant `L`, and put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Let `u` be `C²` with
-`|u| ≤ N`, and with `D²u` globally `α`-Hölder (with any constant). If `L u` is globally
-`α`-Hölder with constant `K`, then `D²u` is globally `α`-Hölder with constant `C (K + N)`, and
-`‖Du‖` and `‖D²u‖` are bounded by `C (K + N)`. -/
+/-- *The global Schauder estimate on the whole space.* Let $`0 < \alpha < 1`, and let $`\lambda`,
+$`\Lambda` and {lean}`L` be given. Then there is a constant $`C`, depending only on {lean}`n`,
+{lean}`α`, $`\lambda`, $`\Lambda` and {lean}`L`, with the following property. Let $`a` be a
+matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with
+constants $`0 < \lambda \le \Lambda` ({name}`UniformlyEllipticOn` on univ for a, λ, Λ) and globally
+{lean}`α`-Hölder entrywise with constant {lean}`L`, and put
+$`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Let $`u` be $`C^2` with $`|u| \le N`, and with
+$`D^2u` globally {lean}`α`-Hölder (with any constant). If $`L u` is globally {lean}`α`-Hölder with
+constant $`K`, then $`D^2u` is globally {lean}`α`-Hölder with constant $`C(K + N)`, and $`\|Du\|`
+and $`\|D^2u\|` are bounded by $`C(K + N)`. -/
 theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (lam Lam : ℝ) (L : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -287,13 +304,15 @@ theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fder
   · nlinarith
   · nlinarith
 
-/-- **The global Schauder estimate in the `C_b^{2,α}` norm.** Let `0 < α < 1`, and let `λ`, `Λ`
-and `L` be given. Then there is a constant `C`, depending only on `n`, `α`, `λ`, `Λ` and `L`, with
-the following property. Let `a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly
-elliptic and bounded with constants `0 < λ ≤ Λ` (`UniformlyEllipticOn univ a λ Λ`) and globally
-`α`-Hölder entrywise with constant `L`, and put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Then every
-`u ∈ C_b^{2,α}(ℝ^{n+1})` with `|u| ≤ N`, for which `L u` is globally `α`-Hölder with constant `K`,
-satisfies `‖u‖_{C^{2,α}} ≤ C (K + N)`. -/
+/-- *The global Schauder estimate in the $`C_b^{2,\alpha}` norm.* Let $`0 < \alpha < 1`, and let
+$`\lambda`, $`\Lambda` and {lean}`L` be given. Then there is a constant $`C`, depending only on
+{lean}`n`, {lean}`α`, $`\lambda`, $`\Lambda` and {lean}`L`, with the following property. Let $`a` be
+a matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with
+constants $`0 < \lambda \le \Lambda` ({name}`UniformlyEllipticOn` on univ for a, λ, Λ) and globally
+{lean}`α`-Hölder entrywise with constant {lean}`L`, and put
+$`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Then every
+$`u \in C_b^{2,\alpha}(\mathbb{R}^{n+1})` with $`|u| \le N`, for which $`L u` is globally
+{lean}`α`-Hölder with constant $`K`, satisfies $`\|u\|_{C^{2,\alpha}} \le C (K + N)`. -/
 theorem exists_norm_le_of_sum_smul_fderiv_fderiv
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (lam Lam : ℝ) (L : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ},
@@ -328,15 +347,17 @@ theorem exists_norm_le_of_sum_smul_fderiv_fderiv
 
 /-! ### Normalizing the ellipticity constant
 
-Dividing the coefficients `a` by `λ > 0` divides `L u` by `λ` and turns the ellipticity constants
-`λ`, `Λ` into `1`, `Λ / λ`. The global estimates therefore hold with a constant depending on `λ` and
-`Λ` only through the ratio `Λ / λ`, once the Hölder constants of `a` and of `L u` are measured
-relative to `λ`. -/
+Dividing the coefficients $`a` by $`\lambda > 0` divides $`L u` by $`\lambda` and turns the
+ellipticity constants $`\lambda`, $`\Lambda` into $`1`, $`\Lambda / \lambda`. The global estimates
+therefore hold with a constant depending on $`\lambda` and $`\Lambda` only through the ratio
+$`\Lambda / \lambda`, once the Hölder constants of $`a` and of $`L u` are measured relative to
+$`\lambda`. -/
 
-/-- The hypotheses of the global estimates for `a / λ`: if the entries of `a` are `α`-Hölder with
-constant `L ≤ M λ` and `L u` is `α`-Hölder with constant `K`, then the entries of `λ⁻¹ • a` are
-`α`-Hölder with constant `M`, and the operator of `λ⁻¹ • a` applied to `u` is `α`-Hölder with
-constant `K ‖λ⁻¹‖₊`. -/
+/-- The hypotheses of the global estimates for $`a / \lambda`: if the entries of {lean}`a` are
+{lean}`α`-Hölder with constant $`L \le M \lambda` and $`L u` is {lean}`α`-Hölder with constant
+{lean}`K`, then the entries of $`\lambda^{-1} \cdot a` are {lean}`α`-Hölder with constant {lean}`M`,
+and the operator of $`\lambda^{-1} \cdot a` applied to {lean}`u` is {lean}`α`-Hölder with constant
+$`K \, \|\lambda^{-1}\|_{+}`. -/
 private theorem holderWith_inv_smul_coefficients {α L M K : ℝ≥0} {lam : ℝ} (hlam : 0 < lam)
     {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {u : E → ℝ}
     (hL : ∀ i j, HolderWith L α (fun x => a x i j)) (hLM : (L : ℝ) ≤ M * lam)
@@ -349,19 +370,22 @@ private theorem holderWith_inv_smul_coefficients {α L M K : ℝ≥0} {lam : ℝ
   rw [sum_smul_fderiv_fderiv_smul_coefficients]
   exact hK.smul lam⁻¹
 
-/-- **The global Schauder estimate on the whole space, normalized by the ellipticity constant.**
-Let `0 < α < 1`. For every bound `ratio` of the ellipticity ratio `Λ / λ` and every bound `M` there
-is a constant `C`, depending only on `n`, `α`, `ratio` and `M`, with the following property. Let
-`a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly elliptic and bounded with
-constants `λ ≤ Λ ≤ ratio · λ` (`UniformlyEllipticOn univ a λ Λ`) and globally `α`-Hölder entrywise
-with constant `L ≤ M λ`, and put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Let `u` be `C²` with `|u| ≤ N`, and with
-`D²u` globally `α`-Hölder (with any constant). If `L u` is globally `α`-Hölder with constant `K`,
-then `D²u` is globally `α`-Hölder with constant `C (K / λ + N)`, and `‖Du‖` and `‖D²u‖` are bounded
-by `C (K / λ + N)`.
+/-- *The global Schauder estimate on the whole space, normalized by the ellipticity constant.* Let
+$`0 < \alpha < 1`. For every bound {lean}`ratio` of the ellipticity ratio $`\Lambda / \lambda` and
+every bound {lean}`M` there is a constant $`C`, depending only on {lean}`n`, {lean}`α`,
+{lean}`ratio` and {lean}`M`, with the following property. Let $`a` be a matrix-valued coefficient on
+$`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with constants
+$`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` ({name}`UniformlyEllipticOn` on univ
+for a, λ, Λ) and globally {lean}`α`-Hölder entrywise with constant $`L \le M \lambda`, and put
+$`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Let $`u` be $`C^2` with $`|u| \le N`, and with
+$`D^2u` globally {lean}`α`-Hölder (with any constant). If $`L u` is globally {lean}`α`-Hölder with
+constant $`K`, then $`D^2u` is globally {lean}`α`-Hölder with constant $`C (K / \lambda + N)`, and
+$`\|Du\|` and $`\|D^2u\|` are bounded by $`C (K / \lambda + N)`.
 
-Replacing `a` by `a / λ` divides `L u` by `λ`, so the estimate is invariant under this
-normalization. Compare `exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`,
-whose constant depends on `λ`, `Λ` and `L` separately. -/
+Replacing $`a` by $`a / \lambda` divides $`L u` by $`\lambda`, so the estimate is invariant under
+this normalization. Compare
+{name}`exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv`, whose constant
+depends on $`\lambda`, $`\Lambda` and $`L` separately. -/
 theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (ratio : ℝ) (M : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ} {L : ℝ≥0},
@@ -384,15 +408,18 @@ theorem exists_holderWith_iteratedFDeriv_two_and_norm_le_of_sum_smul_fderiv_fder
     Real.toNNReal_coe]
   exact hC (hA.inv_smul_of_le_mul hratio) hL' hu hN hmem hK'
 
-/-- **The global Schauder estimate in the `C_b^{2,α}` norm, normalized by the ellipticity
-constant.** Let `0 < α < 1`. For every bound `ratio` of the ellipticity ratio `Λ / λ` and every
-bound `M` there is a constant `C`, depending only on `n`, `α`, `ratio` and `M`, with the following
-property. Let `a` be a matrix-valued coefficient on `ℝ^{n+1}` which is uniformly elliptic and
-bounded with constants `λ ≤ Λ ≤ ratio · λ` (`UniformlyEllipticOn univ a λ Λ`) and globally
-`α`-Hölder entrywise with constant `L ≤ M λ`, and put `L u = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼu`. Then every
-`u ∈ C_b^{2,α}(ℝ^{n+1})` with `|u| ≤ N`, for which `L u` is globally `α`-Hölder with constant `K`,
-satisfies `‖u‖_{C^{2,α}} ≤ C (K / λ + N)`. Compare `exists_norm_le_of_sum_smul_fderiv_fderiv`,
-whose constant depends on `λ`, `Λ` and `L` separately. -/
+/-- *The global Schauder estimate in the $`C_b^{2,\alpha}` norm, normalized by the ellipticity
+constant.* Let $`0 < \alpha < 1`. For every bound {lean}`ratio` of the ellipticity ratio
+$`\Lambda / \lambda` and every bound {lean}`M` there is a constant $`C`, depending only on
+{lean}`n`, {lean}`α`, {lean}`ratio` and {lean}`M`, with the following property. Let $`a` be a
+matrix-valued coefficient on $`\mathbb{R}^{n+1}` which is uniformly elliptic and bounded with
+constants $`\lambda \le \Lambda \le \operatorname{ratio} \cdot \lambda` ({name}`UniformlyEllipticOn`
+on univ for a, λ, Λ) and globally {lean}`α`-Hölder entrywise with constant $`L \le M \lambda`, and
+put $`L u = \sum_{i,j} a_{ij} \partial_i \partial_j u`. Then every
+$`u \in C_b^{2,\alpha}(\mathbb{R}^{n+1})` with $`|u| \le N`, for which $`L u` is globally
+{lean}`α`-Hölder with constant $`K`, satisfies $`\|u\|_{C^{2,\alpha}} \le C (K / \lambda + N)`.
+Compare {name}`exists_norm_le_of_sum_smul_fderiv_fderiv`, whose constant depends on $`\lambda`,
+$`\Lambda` and $`L` separately. -/
 theorem exists_norm_le_of_sum_smul_fderiv_fderiv_of_le_mul
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) (ratio : ℝ) (M : ℝ≥0) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {a : E → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} {lam Lam : ℝ} {L : ℝ≥0},

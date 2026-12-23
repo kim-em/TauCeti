@@ -13,32 +13,35 @@ import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Analysis.PDE.EnergyForm.LowerOrder
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Classical and weak divergence-form solutions
 
 For variable coefficients, Green's identity turns an almost-everywhere equation with measurable
 drift and potential into the weak equation against smooth compactly supported tests. It requires a
-`C¹` representative with `C¹` conormal components. On an interior ball, `C²` solutions with `C¹`
-principal coefficients admit Sobolev representatives satisfying the equation against every `H¹₀`
-test. When `div(a ∇g)` is in `L²`, Green's identity itself extends to every `H¹₀` test.
+$`C^1` representative with $`C^1` conormal components. On an interior ball, $`C^2` solutions with
+$`C^1` principal coefficients admit Sobolev representatives satisfying the equation against every
+$`H^1_0` test. When $`\operatorname{div}(a \nabla g)` is in $`L^2`, Green's identity itself extends
+to every $`H^1_0` test.
 
-A `C¹` representative of a weak solution of `-div(a ∇u) = f`, with `C¹` conormal components and
-continuous `f`, satisfies this equation at every point of the open domain; in particular so does a
-`C²` representative for a constant matrix `A`. No boundary condition
-or symmetry of `A` is needed. For uniformly elliptic `A`, a weak solution of the homogeneous
-equation has a smooth representative whose classical gradient agrees almost everywhere with its
-weak gradient. This allows classical interior estimates to be applied to weak solutions of the
-frozen coefficient equation.
+A $`C^1` representative of a weak solution of $`-\operatorname{div}(a \nabla u) = f`, with $`C^1`
+conormal components and continuous $`f`, satisfies this equation at every point of the open domain;
+in particular so does a $`C^2` representative for a constant matrix $`A`. No boundary condition or
+symmetry of $`A` is needed. For uniformly elliptic $`A`, a weak solution of the homogeneous equation
+has a smooth representative whose classical gradient agrees almost everywhere with its weak
+gradient. This allows classical interior estimates to be applied to weak solutions of the frozen
+coefficient equation.
 
-The operator is the existing `TauCeti.PDE.divMatrixGradient`, with the sign convention
-`-divMatrixGradient (fun _ => A) u = f`. The coordinate formula
-`divMatrixGradient_eq_sum_fderiv_fderiv_apply` identifies it with the contraction of `A` against the
-Hessian, including nonsymmetric matrices.
+The operator is the existing {name}`TauCeti.PDE.divMatrixGradient`, with the sign convention
+$`-\operatorname{divMatrixGradient}(x \mapsto A, u) = f`. The coordinate formula
+{name (full := TauCeti.PDE.divMatrixGradient_eq_sum_fderiv_fderiv_apply)}`divMatrixGradient_eq_sum_fderiv_fderiv_apply`
+identifies it with the contraction of $`A` against the Hessian, including nonsymmetric matrices.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §6.1 (freezing coefficients) and §8.1 (weak solutions).
 -/
 
@@ -53,7 +56,7 @@ variable {ι : Type*} [Fintype ι] {Omega : Opens (EuclideanSpace ℝ ι)}
   {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {A : Matrix ι ι ℝ} {g f : EuclideanSpace ℝ ι → ℝ}
 
-/-- Green's identity for a `C¹` representative of a Sobolev function with `C¹` conormal
+/-- Green's identity for a $`C^1` representative of a Sobolev function with $`C^1` conormal
 components, tested against a compactly supported smooth function. No ellipticity or boundary
 condition is used. -/
 theorem _root_.ContDiffOn.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_divMatrixGradient
@@ -82,8 +85,8 @@ theorem _root_.ContDiffOn.energyFormH1_ofTestFunctionₗ_eq_neg_setIntegral_divM
       rw [setIntegral_eq_integral_of_forall_compl_eq_zero
         (fun x hx ↦ by simp [φ.zero_on_compl hx])]
 
-/-- If the divergence of the conormal field of `g` is in `L²`, Green's identity extends from
-compactly supported smooth tests to every `H¹₀` test. -/
+/-- If the divergence of the conormal field of {lean}`g` is in $`L^2`, Green's identity extends from
+compactly supported smooth tests to every $`H^1_0` test. -/
 theorem _root_.ContDiffOn.energyFormH1_eq_neg_setIntegral_divMatrixGradient
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (hg : ContDiffOn ℝ 1 g Omega)
     (hq : ∀ i, ContDiffOn ℝ 1
@@ -108,9 +111,10 @@ theorem _root_.ContDiffOn.energyFormH1_eq_neg_setIntegral_divMatrixGradient
       (hforce φ).symm
   exact (h w).trans (hforce _)
 
-/-- A `C¹` representative of a weak solution with `C¹` conormal components and continuous
-forcing satisfies `-div(a ∇g) = f` pointwise. Only compactly supported test functions are
-required in the weak formulation, and the matrix field need not be elliptic or symmetric. -/
+/-- A $`C^1` representative of a weak solution with $`C^1` conormal components and continuous
+forcing satisfies $`-\operatorname{div}(a \nabla g) = f` pointwise. Only compactly supported test
+functions are required in the weak formulation, and the matrix field need not be elliptic or
+symmetric. -/
 theorem _root_.ContDiffOn.divMatrixGradient_eq_neg_of_forall_energyFormH1_eq
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (hg : ContDiffOn ℝ 1 g Omega)
     (hq : ∀ i, ContDiffOn ℝ 1
@@ -151,9 +155,9 @@ theorem _root_.ContDiffOn.divMatrixGradient_eq_neg_of_forall_energyFormH1_eq
   intro x hx
   exact eq_neg_iff_add_eq_zero.mpr (hpoint hx)
 
-/-- A `C²` representative of a weak solution with continuous forcing satisfies
-`-div(A ∇g) = f` pointwise. Only compactly supported test functions are required in the weak
-formulation, and the matrix need not be elliptic or symmetric. -/
+/-- A $`C^2` representative of a weak solution with continuous forcing satisfies
+$`-\operatorname{div}(A \nabla g) = f` pointwise. Only compactly supported test functions are
+required in the weak formulation, and the matrix need not be elliptic or symmetric. -/
 theorem divMatrixGradient_eq_neg_of_forall_energyFormH1_eq
     (hg : ContDiffOn ℝ 2 g Omega) (hf : ContinuousOn f Omega) {u : W1p mu Omega 2}
     (hug : W1p.value u =ᵐ[mu.restrict Omega] g)
@@ -197,8 +201,8 @@ theorem UniformlyEllipticOn.exists_contDiffOn_ae_eq_and_divMatrixGradient_eq_zer
 variable {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- Green's identity gives the weak equation against smooth test functions for a `C¹` solution
-with `C¹` conormal components of the full homogeneous divergence equation holding almost
+/-- Green's identity gives the weak equation against smooth test functions for a $`C^1` solution
+with $`C^1` conormal components of the full homogeneous divergence equation holding almost
 everywhere, with essentially bounded lower-order coefficients. -/
 theorem _root_.ContDiffOn.energyFormH1_ofTestFunctionₗ_eq_zero_of_divMatrixGradient_eq_lowerOrder
     (hg : ContDiffOn ℝ 1 g Omega)
@@ -217,9 +221,9 @@ theorem _root_.ContDiffOn.energyFormH1_ofTestFunctionₗ_eq_zero_of_divMatrixGra
     W1p.value_ofTestFunctionₗ_ae (mu := mu) (p := 2) φ] with x hx hux hgrad hφ
   rw [hx, hux, hgrad, hφ, mul_comm]
 
-/-- A `C²` solution with `C¹` principal coefficients and essentially bounded drift and potential
+/-- A $`C^2` solution with $`C^1` principal coefficients and essentially bounded drift and potential
 on an interior ball has a Sobolev representative satisfying the weak equation against every
-`H¹₀` test. No sign or ellipticity assumption is imposed. -/
+$`H^1_0` test. No sign or ellipticity assumption is imposed. -/
 theorem exists_w1p_weak_ball {U : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c g : EuclideanSpace ℝ ι → ℝ}

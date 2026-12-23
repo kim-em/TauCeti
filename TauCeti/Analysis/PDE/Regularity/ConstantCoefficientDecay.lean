@@ -20,97 +20,108 @@ import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay estimates for elliptic equations with constant coefficients
 
-Let `A` be a constant `n × n` coefficient matrix whose quadratic form satisfies
-`λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` with `0 < λ`, and let `u` be a `C²` solution of
+Let $`A` be a constant $`n \times n` coefficient matrix whose quadratic form satisfies
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` with $`0 < \lambda`, and let $`u` be a
+$`C^2` solution of
 
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0`
+$`\sum_{i,j} A_{ij} \partial_i \partial_j u = 0`
 
-on a ball `B_R = ball x₀ R ⊆ ℝⁿ`, with values in a Banach space. This file proves the two decay
-estimates on concentric balls `B_ρ ⊆ B_R` that harmonic functions satisfy
-(`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le` and
-`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`), now with constants
-depending only on `n` and the ellipticity ratio `Λ / λ`:
+on a ball $`B_R = \operatorname{ball}(x_0, R) \subseteq \mathbb{R}^n`, with values in a Banach
+space. This file proves the two decay estimates on concentric balls $`B_{\rho} \subseteq B_R` that
+harmonic functions satisfy ({name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sq_le` and
+{name}`InnerProductSpace.HarmonicOnNhd.setIntegral_ball_norm_sub_setAverage_sq_le`), now with
+constants depending only on $`n` and the ellipticity ratio $`\Lambda / \lambda`:
 
-`∫_{B_ρ} ‖u‖² ≤ C (ρ / R)ⁿ ∫_{B_R} ‖u‖²`,
+$`\int_{B_{\rho}} \|u\|^2 \le C (\rho / R)^n \int_{B_R} \|u\|^2`,
 
-`∫_{B_ρ} ‖u - u_ρ‖² ≤ C (ρ / R)^(n + 2) ∫_{B_R} ‖u - c‖²`
+$`\int_{B_{\rho}} \|u - u_{\rho}\|^2 \le C (\rho / R)^{n + 2} \int_{B_R} \|u - c\|^2`
 
-for every constant `c`, where `u_ρ` is the average of `u` over `B_ρ`. For a scalar solution the
-gradient `∇u` satisfies the same two estimates, and so does the weak gradient of a weak solution
-`u ∈ H¹(Ω)` of `-div(A ∇u) = 0` on every ball `B_R ⊆ Ω`.
+for every constant $`c`, where $`u_{\rho}` is the average of $`u` over $`B_{\rho}`. For a scalar
+solution the gradient $`\nabla u` satisfies the same two estimates, and so does the weak gradient of
+a weak solution $`u \in H^1(\Omega)` of $`-\operatorname{div}(A \nabla u) = 0` on every ball
+$`B_R \subseteq \Omega`.
 
 These are the decay estimates of the frozen problem in the Campanato approach to Schauder
 estimates for equations with variable coefficients: on each ball the coefficients are frozen at
 the centre, and the solution is compared with a solution of the resulting constant-coefficient
-equation. The Laplacian, the case `A = 1`, is not enough there, since the frozen coefficient
+equation. The Laplacian, the case $`A = 1`, is not enough there, since the frozen coefficient
 matrix is an arbitrary elliptic matrix.
 
-The comparison itself is carried out here for a weak solution in `H¹(Ω)` of
-`-div(A ∇u) = -div G` with `G` merely square integrable: the `A`-harmonic replacement `w` of `u`
-on `B_r` has the decay above, and the energy estimate `λ ‖∇(u - w)‖_{L²(B_r)} ≤ ‖G - c‖_{L²(B_r)}`
-measures the distance between them. For `0 < ρ ≤ r` this gives
+The comparison itself is carried out here for a weak solution in $`H^1(\Omega)` of
+$`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` with $`G` merely square integrable: the
+$`A`-harmonic replacement $`w` of $`u` on $`B_r` has the decay above, and the energy estimate
+$`\lambda \|\nabla(u - w)\|_{L^2(B_r)} \le \|G - c\|_{L^2(B_r)}` measures the distance between them.
+For $`0 < \rho \le r` this gives
 
-`ψ(ρ) ≤ 4 D (ρ / r)^(n + 2) ψ(r) + ((4 D + 2) / λ²) ∫_{B_r} ‖G - c‖²`
+$`\psi(\rho) \le 4 D (\rho / r)^{n + 2} \psi(r) + ((4 D + 2) / \lambda^2) \int_{B_r} \|G - c\|^2`
 
-in dimension `n`, where `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_t‖²` and `D` is the constant of the decay
-estimate for the gradient.
+in dimension $`n`, where $`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_t\|^2` and $`D` is the
+constant of the decay estimate for the gradient.
 
 ## The argument
 
-Only the symmetric part `S` of `A` enters the operator, because the second derivative of `u` is
-symmetric. Let `T = √S`, the positive square root of the positive definite matrix `S`. By the
-chain rule `Δ (u ∘ T) = (∑ᵢⱼ (T Tᵀ)ᵢⱼ ∂ᵢ∂ⱼu) ∘ T`
-(`TauCeti.laplacian_comp_toEuclideanCLE_apply`), and `T Tᵀ = S`, so `u` solves the equation
-exactly when `u ∘ T` is harmonic (`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`
-and `TauCeti.PDE.harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero`, in
-`TauCeti/Analysis/PDE/Ellipticity/ConstantCoefficient.lean`). Since
-`‖T y‖² = yᵀ A y`, the map `T` stretches lengths by at most `√Λ` and its inverse by at most
-`1 / √λ`, and the decay estimates for harmonic functions after a linear change of variables
-(`TauCeti.setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp`) give the result with the bound
-`√(Λ / λ)` on the condition number of `T` in the constant. The coordinates of `∇u ∘ T` are
-directional derivatives of the harmonic `u ∘ T`, so `∇u ∘ T` is harmonic too
-(`TauCeti.PDE.harmonicOnNhd_gradient_comp_of_sum_smul_fderiv_fderiv_eq_zero`), and the same
-estimates apply to `∇u`. A weak solution has a smooth representative solving the equation
+Only the symmetric part $`S` of $`A` enters the operator, because the second derivative of $`u` is
+symmetric. Let $`T = \sqrt{S}`, the positive square root of the positive definite matrix $`S`. By
+the chain rule
+$`\Delta (u \circ T) = \left(\sum_{i,j} (T T^T)_{ij} \partial_i \partial_j u\right) \circ T`
+({name}`TauCeti.laplacian_comp_toEuclideanCLE_apply`), and $`T T^T = S`, so $`u` solves the equation
+exactly when $`u \circ T` is harmonic
+({name}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq` and
+{name}`TauCeti.PDE.harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero`, in
+{module}`TauCeti.Analysis.PDE.Ellipticity.ConstantCoefficient`). Since $`\|T y\|^2 = y^T A y`, the
+map $`T` stretches lengths by at most $`\sqrt{\Lambda}` and its inverse by at most
+$`1 / \sqrt{\lambda}`, and the decay estimates for harmonic functions after a linear change of
+variables ({name}`TauCeti.setIntegral_ball_norm_sq_le_of_harmonicOnNhd_comp`) give the result with
+the bound $`\sqrt{\Lambda / \lambda}` on the condition number of $`T` in the constant. The
+coordinates of $`\nabla u \circ T` are directional derivatives of the harmonic $`u \circ T`, so
+$`\nabla u \circ T` is harmonic too
+({name}`TauCeti.PDE.harmonicOnNhd_gradient_comp_of_sum_smul_fderiv_fderiv_eq_zero`), and the same
+estimates apply to $`\nabla u`. A weak solution has a smooth representative solving the equation
 classically, whose gradient is the weak gradient almost everywhere
-(`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_and_divMatrixGradient_eq_zero`).
+({name}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_and_divMatrixGradient_eq_zero`).
 
 ## Main declarations
 
-* `TauCeti.PDE.setIntegral_ball_norm_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`: decay of the `L²`
-  mass with exponent `n`.
-* `TauCeti.PDE.setIntegral_ball_norm_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`:
-  decay of the `L²` mean oscillation with exponent `n + 2`.
-* `TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`: decay of
-  the `L²` mass of the gradient of a scalar classical solution, with exponent `n`.
-* `PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`:
-  decay of the `L²` mean oscillation of the gradient of a scalar classical solution, with
-  exponent `n + 2`.
-* `TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: decay of the
-  `L²` mass of the weak gradient of a weak solution in `H¹(Ω)`, with exponent `n`.
-* `TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: the same decay
-  of the `L²` mass in averaged form, `⨍_{B_ρ} ‖∇u‖² ≤ C ⨍_{B_R} ‖∇u‖²` for `ρ ≤ R`.
-* `TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`:
-  decay of the `L²` mean oscillation of the weak gradient of a weak solution in `H¹(Ω)`, with
-  exponent `n + 2`.
-* `TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`
-  and `TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_add_of_forall_energyFormH1_eq`: the
-  comparison with the frozen problem for `-div(A ∇u) = -div G` with `G ∈ L²`, for the mean
-  oscillation and for the `L²` mass of the gradient.
-* `TauCeti.PDE.setIntegral_norm_gradient_sq_le_add_of_frozen` and
-  `TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`: decay of the `L²`
-  mass and of the `L²` mean oscillation of the weak gradient of any `u ∈ H¹(Ω)`, up to its
-  energy distance from a weak solution `w` of the constant-coefficient problem on `B_r`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`: decay of the
+  $`L^2` mass with exponent $`n`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`:
+  decay of the $`L^2` mean oscillation with exponent $`n + 2`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`:
+  decay of the $`L^2` mass of the gradient of a scalar classical solution, with exponent $`n`.
+* {forward (full := TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero)}`PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero`:
+  decay of the $`L^2` mean oscillation of the gradient of a scalar classical solution, with exponent
+  $`n + 2`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: decay
+  of the $`L^2` mass of the weak gradient of a weak solution in $`H^1(\Omega)`, with exponent $`n`.
+* {forward}`TauCeti.PDE.setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero`: the
+  same decay of the $`L^2` mass in averaged form,
+  $`\frac{1}{|B_{\rho}|} \int_{B_{\rho}} \|\nabla u\|^2 \le C \frac{1}{|B_R|} \int_{B_R} \|\nabla u\|^2`
+  for $`\rho \le R`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero`:
+  decay of the $`L^2` mean oscillation of the weak gradient of a weak solution in $`H^1(\Omega)`,
+  with exponent $`n + 2`.
+* {forward}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`
+  and {forward}`TauCeti.PDE.setIntegral_ball_norm_gradient_sq_le_add_of_forall_energyFormH1_eq`: the
+  comparison with the frozen problem for $`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)`
+  with $`G \in L^2`, for the mean oscillation and for the $`L^2` mass of the gradient.
+* {forward}`TauCeti.PDE.setIntegral_norm_gradient_sq_le_add_of_frozen` and
+  {forward}`TauCeti.PDE.setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen`: decay of the
+  $`L^2` mass and of the $`L^2` mean oscillation of the weak gradient of any $`u \in H^1(\Omega)`,
+  up to its energy distance from a weak solution $`w` of the constant-coefficient problem on $`B_r`.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Chapter 5 (decay estimates for constant coefficients and
   Schauder estimates by Campanato's method).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (reduction of a constant-coefficient operator to the Laplacian by a linear change
   of variables).
 -/
@@ -131,14 +142,15 @@ variable [CompleteSpace F] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarM
   {u : EuclideanSpace ℝ ι → F} {x₀ : EuclideanSpace ℝ ι} {ρ R : ℝ}
 
 omit [CompleteSpace F] in
-/-- **Decay of the `L²` mass for constant coefficients.** Let `A` be a square matrix with
-`λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u` be a `C²` solution of
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` on the ball `ball x₀ R ⊆ ℝⁿ`, with `‖u‖²` integrable there. Then for every
-`0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mass for constant coefficients.* Let {lean}`A` be a square matrix with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, and let {lean}`u` be
+a $`C^2` solution of $`\sum_{i,j} A_{ij} \partial_i \partial_j u = 0` on the ball
+$`\operatorname{ball}(x_0, R) \subseteq \mathbb{R}^n`, with $`\|u\|^2` integrable there. Then for
+every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u‖² ≤ 2ⁿ (Λ / λ)^(n / 2) (ρ / R)ⁿ ∫_{ball x₀ R} ‖u‖²`.
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u\|^2 \le 2^n (\Lambda / \lambda)^{n / 2} (\rho / R)^n \int_{\operatorname{ball}(x_0, R)} \|u\|^2`.
 
-The constant depends only on `n` and the ellipticity ratio `Λ / λ`. -/
+The constant depends only on $`n` and the ellipticity ratio $`\Lambda / \lambda`. -/
 theorem setIntegral_ball_norm_sq_le_of_sum_smul_fderiv_fderiv_eq_zero (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2)
@@ -160,17 +172,18 @@ theorem setIntegral_ball_norm_sq_le_of_sum_smul_fderiv_fderiv_eq_zero (hlam : 0 
   simp only [Function.comp_apply, hL] at h
   rwa [finrank_euclideanSpace, inv_mul_eq_div, ← Real.sqrt_div' _ hlam.le] at h
 
-/-- **Decay of the `L²` mean oscillation for constant coefficients.** Let `A` be a square matrix
-with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u` be a `C²` solution of
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` on the ball `ball x₀ R ⊆ ℝⁿ`, with `‖u - c‖²` integrable there for some
-constant `c`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the $`L^2` mean oscillation for constant coefficients.* Let {lean}`A` be a square
+matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, and let
+{lean}`u` be a $`C^2` solution of $`\sum_{i,j} A_{ij} \partial_i \partial_j u = 0` on the ball
+$`\operatorname{ball}(x_0, R) \subseteq \mathbb{R}^n`, with $`\|u - c\|^2` integrable there for some
+constant {lean}`c`. Then for every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖u - u_ρ‖² ≤ C (Λ / λ)^((n + 2) / 2) (ρ / R)^(n + 2) ∫_{ball x₀ R} ‖u - c‖²`
-with `C = 2^(3n + 10) (n + 1)²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|u - u_{\rho}\|^2 \le C (\Lambda / \lambda)^{(n + 2) / 2} (\rho / R)^{n + 2} \int_{\operatorname{ball}(x_0, R)} \|u - c\|^2`
+with $`C = 2^{3n + 10} (n + 1)^2`,
 
-where `u_ρ` is the average of `u` over `ball x₀ ρ`. The constant depends only on `n` and the
-ellipticity ratio `Λ / λ`. This is the decay estimate of the frozen problem in the Campanato
-approach to Schauder estimates for equations with variable coefficients. -/
+where $`u_{\rho}` is the average of {lean}`u` over {lean}`ball x₀ ρ`. The constant depends only on
+$`n` and the ellipticity ratio $`\Lambda / \lambda`. This is the decay estimate of the frozen
+problem in the Campanato approach to Schauder estimates for equations with variable coefficients. -/
 theorem setIntegral_ball_norm_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -193,12 +206,14 @@ section Gradient
 
 variable {g : EuclideanSpace ℝ ι → ℝ}
 
-/-- **Decay of the gradient's `L²` mass for constant coefficients.** Let `A` be a square matrix
-with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `g` be a scalar `C²` solution of
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg = 0` on the ball `ball x₀ R ⊆ ℝⁿ`, with `‖∇g‖²` integrable there. Then for every
-`0 ≤ ρ ≤ R`,
+/-- *Decay of the gradient's $`L^2` mass for constant coefficients.* Let {lean}`A` be a square
+matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, and let
+{lean}`g` be a scalar $`C^2` solution of $`\sum_{i,j} A_{ij} \partial_i \partial_j g = 0` on the
+ball $`\operatorname{ball}(x_0, R) \subseteq \mathbb{R}^n`, with $`\|\nabla g\|^2` integrable there.
+Then for every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖∇g‖² ≤ 2ⁿ (Λ / λ)^(n / 2) (ρ / R)ⁿ ∫_{ball x₀ R} ‖∇g‖²`. -/
+$`\int_{\operatorname{ball}(x_0, \rho)} \|\nabla g\|^2 \le 2^n (\Lambda / \lambda)^{n / 2} (\rho / R)^n \int_{\operatorname{ball}(x_0, R)} \|\nabla g\|^2`.
+-/
 theorem setIntegral_ball_norm_gradient_sq_le_of_sum_smul_fderiv_fderiv_eq_zero (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2)
@@ -215,15 +230,16 @@ theorem setIntegral_ball_norm_gradient_sq_le_of_sum_smul_fderiv_fderiv_eq_zero (
     hρR
   rwa [finrank_euclideanSpace, inv_mul_eq_div, ← Real.sqrt_div' _ hlam.le] at h
 
-/-- **Decay of the gradient's `L²` mean oscillation for constant coefficients.** Let `A` be a
-square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `g` be a scalar `C²` solution
-of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg = 0` on the ball `ball x₀ R ⊆ ℝⁿ`, with `‖∇g - c‖²` integrable there for some
-constant vector `c`. Then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the gradient's $`L^2` mean oscillation for constant coefficients.* Let {lean}`A` be a
+square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`,
+and let {lean}`g` be a scalar $`C^2` solution of $`\sum_{i,j} A_{ij} \partial_i \partial_j g = 0` on
+the ball $`\operatorname{ball}(x_0, R) \subseteq \mathbb{R}^n`, with $`\|\nabla g - c\|^2`
+integrable there for some constant vector {lean}`c`. Then for every $`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖∇g - (∇g)_ρ‖² ≤ C (Λ / λ)^((n + 2) / 2) (ρ / R)^(n + 2) ∫_{ball x₀ R} ‖∇g - c‖²`
-with `C = 2^(3n + 10) (n + 1)²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|\nabla g - (\nabla g)_{\rho}\|^2 \le C (\Lambda / \lambda)^{(n + 2) / 2} (\rho / R)^{n + 2} \int_{\operatorname{ball}(x_0, R)} \|\nabla g - c\|^2`
+with $`C = 2^{3n + 10} (n + 1)^2`,
 
-where `(∇g)_ρ` is the average of `∇g` over `ball x₀ ρ`. -/
+where $`(\nabla g)_{\rho}` is the average of $`\nabla g` over {lean}`ball x₀ ρ`. -/
 theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_sum_smul_fderiv_fderiv_eq_zero
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -249,9 +265,10 @@ section Weak
 
 variable {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- A weak solution of `-div(A ∇u) = 0` with constant elliptic `A` has a smooth representative
-`g` on a ball `B ⊆ Ω` that solves `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼg = 0` there classically, and whose gradient is the
-weak gradient of `u` almost everywhere on `B`. -/
+/-- A weak solution of $`-\operatorname{div}(A \nabla u) = 0` with constant elliptic {lean}`A` has a
+smooth representative $`g` on a ball $`B \subseteq \Omega` that solves
+$`\sum_{i,j} A_{ij} \partial_i \partial_j g = 0` there classically, and whose gradient is the weak
+gradient of {lean}`u` almost everywhere on $`B`. -/
 private theorem exists_contDiffOn_ball_and_gradient_ae_eq (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     {u : W1p volume Omega 2}
@@ -275,14 +292,16 @@ private theorem exists_contDiffOn_ball_and_gradient_ae_eq (hlam : 0 < lam)
   rw [← hdiv x (hball hx), divMatrixGradient_eq_sum_fderiv_fderiv_apply hg2 (hball hx)]
   simp only [fderiv_clm_apply_const_apply hd, EuclideanSpace.basisFun_apply, smul_eq_mul]
 
-/-- **Decay of the weak gradient's `L²` mass for constant coefficients.** Let `A` be a square
-matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-div(A ∇u) = 0` on an open set `Ω ⊆ ℝⁿ`, that is `∫_Ω ⟨A ∇u, ∇v⟩ = 0` for every `v ∈ H¹₀(Ω)`. If
-`ball x₀ R ⊆ Ω`, then for every `0 ≤ ρ ≤ R`,
+/-- *Decay of the weak gradient's $`L^2` mass for constant coefficients.* Let {lean}`A` be a square
+matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\operatorname{div}(A \nabla u) = 0` on an open set
+$`\Omega \subseteq \mathbb{R}^n`, that is $`\int_{\Omega} \langle A \nabla u, \nabla v\rangle = 0`
+for every $`v \in H^1_0(\Omega)`. If $`\operatorname{ball}(x_0, R) \subseteq \Omega`, then for every
+$`0 \le \rho \le R`,
 
-`∫_{ball x₀ ρ} ‖∇u‖² ≤ 2ⁿ (Λ / λ)^(n / 2) (ρ / R)ⁿ ∫_{ball x₀ R} ‖∇u‖²`.
+$`\int_{\operatorname{ball}(x_0, \rho)} \|\nabla u\|^2 \le 2^n (\Lambda / \lambda)^{n / 2} (\rho / R)^n \int_{\operatorname{ball}(x_0, R)} \|\nabla u\|^2`.
 
-No boundary condition on `u` is assumed. -/
+No boundary condition on {lean}`u` is assumed. -/
 theorem setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2)
@@ -303,14 +322,17 @@ theorem setIntegral_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero (hla
   exact setIntegral_ball_norm_gradient_sq_le_of_sum_smul_fderiv_fderiv_eq_zero hlam hA hA' hg hLg
     hint hρ hρR
 
-/-- **The weak gradient's `L²` averages for constant coefficients.** Let `A` be a square matrix
-with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-div(A ∇u) = 0` on an open set `Ω ⊆ ℝⁿ`. If `ball x₀ R ⊆ Ω`, then for every `0 < ρ ≤ R`,
+/-- *The weak gradient's $`L^2` averages for constant coefficients.* Let {lean}`A` be a square
+matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`0 < \lambda`, and let
+$`u \in H^1(\Omega)` be a weak solution of $`-\operatorname{div}(A \nabla u) = 0` on an open set
+$`\Omega \subseteq \mathbb{R}^n`. If $`\operatorname{ball}(x_0, R) \subseteq \Omega`, then for every
+$`0 < \rho \le R`,
 
-`⨍_{ball x₀ ρ} ‖∇u‖² ≤ 2ⁿ (Λ / λ)^(n / 2) ⨍_{ball x₀ R} ‖∇u‖²`.
+$`\frac{1}{|\operatorname{ball}(x_0, \rho)|} \int_{\operatorname{ball}(x_0, \rho)} \|\nabla u\|^2 \le 2^n (\Lambda / \lambda)^{n / 2} \frac{1}{|\operatorname{ball}(x_0, R)|} \int_{\operatorname{ball}(x_0, R)} \|\nabla u\|^2`.
 
-So the averages of `‖∇u‖²` over the balls about a point are bounded by a fixed multiple of the
-average over the largest one, with a constant depending only on `n` and `Λ / λ`. -/
+So the averages of $`\|\nabla u\|^2` over the balls about a point are bounded by a fixed multiple of
+the average over the largest one, with a constant depending only on $`n` and $`\Lambda / \lambda`.
+-/
 theorem setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2)
@@ -337,17 +359,21 @@ theorem setAverage_ball_norm_gradient_sq_le_of_forall_energyFormH1_eq_zero (hlam
         rw [← hvol]
         field_simp
 
-/-- **Decay of the weak gradient's `L²` mean oscillation for constant coefficients.** Let `A` be
-a square matrix with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `0 < λ`, and let `u ∈ H¹(Ω)` be a weak solution
-of `-div(A ∇u) = 0` on an open set `Ω ⊆ ℝⁿ`, that is `∫_Ω ⟨A ∇u, ∇v⟩ = 0` for every
-`v ∈ H¹₀(Ω)`. If `ball x₀ R ⊆ Ω`, then for every `0 ≤ ρ ≤ R` and every constant vector `c`,
+/-- *Decay of the weak gradient's $`L^2` mean oscillation for constant coefficients.* Let {lean}`A`
+be a square matrix with $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and
+$`0 < \lambda`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\operatorname{div}(A \nabla u) = 0` on an open set $`\Omega \subseteq \mathbb{R}^n`, that is
+$`\int_{\Omega} \langle A \nabla u, \nabla v\rangle = 0` for every $`v \in H^1_0(\Omega)`. If
+$`\operatorname{ball}(x_0, R) \subseteq \Omega`, then for every $`0 \le \rho \le R` and every
+constant vector {lean}`c`,
 
-`∫_{ball x₀ ρ} ‖∇u - (∇u)_ρ‖² ≤ C (Λ / λ)^((n + 2) / 2) (ρ / R)^(n + 2) ∫_{ball x₀ R} ‖∇u - c‖²`
-with `C = 2^(3n + 10) (n + 1)²`,
+$`\int_{\operatorname{ball}(x_0, \rho)} \|\nabla u - (\nabla u)_{\rho}\|^2 \le C (\Lambda / \lambda)^{(n + 2) / 2} (\rho / R)^{n + 2} \int_{\operatorname{ball}(x_0, R)} \|\nabla u - c\|^2`
+with $`C = 2^{3n + 10} (n + 1)^2`,
 
-where `(∇u)_ρ` is the average of `∇u` over `ball x₀ ρ`. No boundary condition on `u` is assumed.
-This is the decay estimate of the frozen problem in Campanato's proof of the Schauder estimates
-for divergence-form equations with Hölder continuous coefficients. -/
+where $`(\nabla u)_{\rho}` is the average of $`\nabla u` over {lean}`ball x₀ ρ`. No boundary
+condition on {lean}`u` is assumed. This is the decay estimate of the frozen problem in Campanato's
+proof of the Schauder estimates for divergence-form equations with Hölder continuous coefficients.
+-/
 theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_of_forall_energyFormH1_eq_zero
     (hlam : 0 < lam)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -381,17 +407,20 @@ open scoped Distributions InnerProductSpace
 variable {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
   {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {x₀ : EuclideanSpace ℝ (Fin (n + 1))} {ρ r : ℝ}
 
-/-- **Comparison with the frozen problem for constant coefficients.** Let `A` be a constant
-coefficient matrix, uniformly elliptic with constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` solve
-`-div(A ∇u) = -div G` weakly on an open set `Ω ⊆ ℝ^{n+1}`, that is
-`∫_Ω ⟨A ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`. Let `ball x₀ r ⊆ Ω` and let `c` be a
-constant vector with `G - c` square integrable on `ball x₀ r`. Then for `0 < ρ ≤ r` the square mean
-oscillation `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` of the gradient satisfies
+/-- *Comparison with the frozen problem for constant coefficients.* Let {lean}`A` be a constant
+coefficient matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` solve $`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` weakly on an
+open set $`\Omega \subseteq \mathbb{R}^{n+1}`, that is
+$`\int_{\Omega} \langle A \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. Let $`\operatorname{ball}(x_0, r) \subseteq \Omega` and let
+{lean}`c` be a constant vector with $`G - c` square integrable on {lean}`ball x₀ r`. Then for
+$`0 < \rho \le r` the square mean oscillation
+$`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` of the gradient satisfies
 
-`ψ(ρ) ≤ 4 D (ρ / r)^(n + 3) ψ(r) + ((4 D + 2) / λ²) ∫_{B_r} ‖G - c‖²`,
+$`\psi(\rho) \le 4 D (\rho / r)^{n + 3} \psi(r) + ((4 D + 2) / \lambda^2) \int_{B_r} \|G - c\|^2`,
 
-with `D = 2^(3n + 13) (n + 2)² (Λ / λ)^((n + 3) / 2)`. No regularity of `G` and no boundary
-condition on `u` is assumed. -/
+with $`D = 2^{3n + 13} (n + 2)^2 (\Lambda / \lambda)^{(n + 3) / 2}`. No regularity of {lean}`G` and
+no boundary condition on {lean}`u` is assumed. -/
 theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     {u : W1p volume Omega 2}
@@ -452,11 +481,13 @@ theorem setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energy
   ring
 
 
-/-- **Decay of the `L²` mass of the gradient, by comparison.** Let `u ∈ H¹(Ω)`, let
-`ball x₀ r ⊆ Ω`, and let `w ∈ H¹(B_r)` solve `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly on `B_r` for a constant
-matrix `A` with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²`, `λ > 0`. Then for `0 < ρ ≤ r`
-`∫_{B_ρ} ‖∇u‖² ≤ 4 D (ρ / r)^{n+1} ∫_{B_r} ‖∇u‖² + (4 D + 2) ∫_{B_r} ‖∇u - ∇w‖²`, with
-`D = 2^{n+1} (Λ / λ)^{(n+1)/2}`. -/
+/-- *Decay of the $`L^2` mass of the gradient, by comparison.* Let $`u \in H^1(\Omega)`, let
+$`\operatorname{ball}(x_0, r) \subseteq \Omega`, and let $`w \in H^1(B_r)` solve
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly on $`B_r` for a constant matrix {lean}`A` with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2`, $`\lambda > 0`. Then for
+$`0 < \rho \le r`
+$`\int_{B_{\rho}} \|\nabla u\|^2 \le 4 D (\rho / r)^{n+1} \int_{B_r} \|\nabla u\|^2 + (4 D + 2) \int_{B_r} \|\nabla u - \nabla w\|^2`,
+with $`D = 2^{n+1} (\Lambda / \lambda)^{(n+1)/2}`. -/
 theorem setIntegral_norm_gradient_sq_le_add_of_frozen
     {u : W1p volume Omega 2} {lam Lam : ℝ} (hlam : 0 < lam)
     (hAl : ∀ ξ : EuclideanSpace ℝ (Fin (n + 1)), lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -495,12 +526,14 @@ theorem setIntegral_norm_gradient_sq_le_add_of_frozen
     (by simpa only [sub_zero] using hdec)
   simpa only [sub_zero] using hcomp
 
-/-- **Decay of the mean oscillation of the gradient, by comparison.** Let `u ∈ H¹(Ω)`, let
-`ball x₀ r ⊆ Ω`, and let `w ∈ H¹(B_r)` solve `-∂ᵢ(Aⁱʲ ∂ⱼw) = 0` weakly on `B_r` for a constant
-matrix `A` with `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²`, `λ > 0`. Then for `0 < ρ ≤ r` the square mean
-oscillation `ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` satisfies
-`ψ(ρ) ≤ 4 D (ρ / r)^{n+3} ψ(r) + (4 D + 2) ∫_{B_r} ‖∇u - ∇w‖²`, with
-`D = 2^{3n+13} (n + 2)² (Λ / λ)^{(n+3)/2}`. -/
+/-- *Decay of the mean oscillation of the gradient, by comparison.* Let $`u \in H^1(\Omega)`, let
+$`\operatorname{ball}(x_0, r) \subseteq \Omega`, and let $`w \in H^1(B_r)` solve
+$`-\partial_i(A^{ij} \partial_j w) = 0` weakly on $`B_r` for a constant matrix {lean}`A` with
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2`, $`\lambda > 0`. Then for
+$`0 < \rho \le r` the square mean oscillation
+$`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` satisfies
+$`\psi(\rho) \le 4 D (\rho / r)^{n+3} \psi(r) + (4 D + 2) \int_{B_r} \|\nabla u - \nabla w\|^2`,
+with $`D = 2^{3n+13} (n + 2)^2 (\Lambda / \lambda)^{(n+3)/2}`. -/
 theorem setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen
     {u : W1p volume Omega 2} {lam Lam : ℝ} (hlam : 0 < lam)
     (hAl : ∀ ξ : EuclideanSpace ℝ (Fin (n + 1)), lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -539,17 +572,20 @@ theorem setIntegral_norm_gradient_sub_setAverage_sq_le_add_of_frozen
       (hfm.integrableOn_of_subset one_le_two hρs measure_ball_lt_top.ne)
       (hfm.integrableOn_norm_sub_sq_of_subset hρs measure_ball_lt_top.ne _)) hdec
 
-/-- **Comparison with the frozen problem for constant coefficients, `L²` mass.** Let `A` be a
-constant coefficient matrix, uniformly elliptic with constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)`
-solve `-div(A ∇u) = -div G` weakly on an open set `Ω ⊆ ℝ^{n+1}`, that is
-`∫_Ω ⟨A ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`. Let `ball x₀ r ⊆ Ω` and let `c` be a
-constant vector with `G - c` square integrable on `ball x₀ r`. Then for `0 < ρ ≤ r`
+/-- *Comparison with the frozen problem for constant coefficients, $`L^2` mass.* Let {lean}`A` be a
+constant coefficient matrix, uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` solve $`-\operatorname{div}(A \nabla u) = -\operatorname{div}(G)` weakly on an
+open set $`\Omega \subseteq \mathbb{R}^{n+1}`, that is
+$`\int_{\Omega} \langle A \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. Let $`\operatorname{ball}(x_0, r) \subseteq \Omega` and let
+{lean}`c` be a constant vector with $`G - c` square integrable on {lean}`ball x₀ r`. Then for
+$`0 < \rho \le r`
 
-`∫_{B_ρ} ‖∇u‖² ≤ 4 D (ρ / r)^(n + 1) ∫_{B_r} ‖∇u‖² + ((4 D + 2) / λ²) ∫_{B_r} ‖G - c‖²`,
+$`\int_{B_{\rho}} \|\nabla u\|^2 \le 4 D (\rho / r)^{n + 1} \int_{B_r} \|\nabla u\|^2 + ((4 D + 2) / \lambda^2) \int_{B_r} \|G - c\|^2`,
 
-with `D = 2^(n + 1) (Λ / λ)^((n + 1) / 2)`. This is the companion of
-`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`
-for the `L²` mass of the gradient in place of its mean oscillation. -/
+with $`D = 2^{n + 1} (\Lambda / \lambda)^{(n + 1) / 2}`. This is the companion of
+{name}`TauCeti.PDE.setIntegral_ball_norm_gradient_sub_setAverage_sq_le_add_of_forall_energyFormH1_eq`
+for the $`L^2` mass of the gradient in place of its mean oscillation. -/
 theorem setIntegral_ball_norm_gradient_sq_le_add_of_forall_energyFormH1_eq
     {lam Lam : ℝ} (hA : UniformlyEllipticOn (ball x₀ r) (fun _ => A) lam Lam)
     {u : W1p volume Omega 2}
