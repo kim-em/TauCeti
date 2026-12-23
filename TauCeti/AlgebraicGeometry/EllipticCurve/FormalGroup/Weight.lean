@@ -10,69 +10,79 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.VariableChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.ModularForm
 public import TauCeti.RingTheory.FormalGroup.LazardRing.Basic
 public import TauCeti.RingTheory.FormalGroup.Rescale.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the formal group of a Weierstrass curve
 
-Give the coefficient `aᵢ` of a Weierstrass equation the weight `i`
-(`WeierstrassCurve.coefficientWeight`). The scaling `(x, y) ↦ (u²x, u³y)`, the change of variables
-`C = (u, 0, 0, 0)`, multiplies `aᵢ` by `u⁻ⁱ`, and in the formal parameter `z = -x / y` it is the
-homothety `z ↦ u⁻¹ z` (`WeierstrassCurve.VariableChange.formalCoordinate_mk`). So the formal group
-law of `C • W` is the rescaling `u Ê_W(u⁻¹ X, u⁻¹ Y)` of that of `W`
-(`WeierstrassCurve.formalGroup_mk_smul`), whose coefficient of `X^(d 0) Y^(d 1)` is that of `Ê_W`
-times `u^-(d 0 + d 1 - 1)`. Testing this on the universal curve shows that the formal group law of
-the universal Weierstrass curve over `ℤ[a₁, a₂, a₃, a₄, a₆]` is graded:
+Give the coefficient $`a_i` of a Weierstrass equation the weight $`i`
+({name}`WeierstrassCurve.coefficientWeight`). The scaling $`(x, y) \mapsto (u^2x, u^3y)`, the change
+of variables $`C = (u, 0, 0, 0)`, multiplies $`a_i` by $`u^{-i}`, and in the formal parameter
+$`z = -x / y` it is the homothety $`z \mapsto u^{-1} z`
+({name}`WeierstrassCurve.VariableChange.formalCoordinate_mk`). So the formal group law of
+$`C \cdot W` is the rescaling $`u \hat{E}_W(u^{-1} X, u^{-1} Y)` of that of $`W`
+({forward}`WeierstrassCurve.formalGroup_mk_smul`), whose coefficient of $`X^{d 0} Y^{d 1}` is that
+of $`\hat{E}_W` times $`u^{-(d 0 + d 1 - 1)}`. Testing this on the universal curve shows that the
+formal group law of the universal Weierstrass curve over $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` is
+graded:
 
-* its coefficient of `X^(d 0) Y^(d 1)` is weighted homogeneous of weight `d 0 + d 1 - 1`
-  (`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_formalGroup`);
-* the coefficient of `Tⁿ` in its invariant differential has weight `n`
-  (`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_invariantDifferential`), so the lift
-  `coeff (p - 1) ω` of the Hasse invariant has weight `p - 1`;
-* the coefficient of `Tᵐ` in its `k`-series has weight `m - 1`
-  (`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_nsmulSeries`), so Landweber's
-  `vⱼ`, the coefficient of `T^(pʲ)` in the `p`-series, has weight `pʲ - 1`.
+* its coefficient of $`X^{d 0} Y^{d 1}` is weighted homogeneous of weight $`d 0 + d 1 - 1`
+  ({forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_formalGroup`);
+* the coefficient of $`T^n` in its invariant differential has weight $`n`
+  ({forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_invariantDifferential`), so the
+  lift $`\operatorname{coeff}(p - 1, \omega)` of the Hasse invariant has weight $`p - 1`;
+* the coefficient of $`T^m` in its $`k`-series has weight $`m - 1`
+  ({forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_nsmulSeries`), so Landweber's
+  $`v_j`, the coefficient of $`T^{p^j}` in the $`p`-series, has weight $`p^j - 1`.
 
-Consequently, for a Weierstrass curve over a ring graded by an additive commutative monoid `ι`
-(such as `ℕ` or `ℤ`) whose coefficient `aᵢ` has degree `i • w`, the coefficients of the formal
-group law, its invariant differential and its `k`-series are homogeneous of the corresponding
-degrees (`WeierstrassCurve.coeff_formalGroup_mem` and its companions). With `aᵢ` in degree
-`2i`, the topological degree of `aᵢ` in a ring of graded modular forms, the homomorphism from the
-Lazard ring classifying the formal group law is graded (`WeierstrassCurve.lift_formalGroup_mem`).
-For the universal curve this makes `ℤ[a₁, a₂, a₃, a₄, a₆]`, with `aᵢ` in degree `2i`, a graded
-algebra over the Lazard ring, with `v₁` homogeneous of degree `2 (p - 1)`.
+Consequently, for a Weierstrass curve over a ring graded by an additive commutative monoid $`\iota`
+(such as $`\mathbb{N}` or $`\mathbb{Z}`) whose coefficient $`a_i` has degree $`i \cdot w`, the
+coefficients of the formal group law, its invariant differential and its $`k`-series are homogeneous
+of the corresponding degrees ({forward}`WeierstrassCurve.coeff_formalGroup_mem` and its companions).
+With $`a_i` in degree $`2i`, the topological degree of $`a_i` in a ring of graded modular forms, the
+homomorphism from the Lazard ring classifying the formal group law is graded
+({forward}`WeierstrassCurve.lift_formalGroup_mem`). For the universal curve this makes
+$`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]`, with $`a_i` in degree $`2i`, a graded algebra over the
+Lazard ring, with $`v_1` homogeneous of degree $`2 (p - 1)`.
 
-Modulo `p` the Hasse invariant moreover transforms with weight `p - 1` under the whole
+Modulo $`p` the Hasse invariant moreover transforms with weight $`p - 1` under the whole
 coordinate-change group, not only under the scalings: for every change of variables
-`C = (u, r, s, t)` over every commutative ring, `A(C • W) ≡ u^-(p - 1) A(W)` modulo `p`, by
-`WeierstrassCurve.VariableChange.natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub`.
-In characteristic `p` this is an equality: the Hasse invariant transforms like a modular form of
-weight `p - 1`. The proof compares the `p`-series of the isomorphic formal group laws of `C • W` and
-`W`, whose coefficients of `Tᵖ` are `v₁` and are congruent to the Hasse invariant modulo `p`.
+$`C = (u, r, s, t)` over every commutative ring, $`A(C \cdot W) \equiv u^{-(p - 1)} A(W)` modulo
+$`p`, by
+{forward}`WeierstrassCurve.VariableChange.natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub`.
+In characteristic $`p` this is an equality: the Hasse invariant transforms like a modular form of
+weight $`p - 1`. The proof compares the $`p`-series of the isomorphic formal group laws of
+$`C \cdot W` and $`W`, whose coefficients of $`T^p` are $`v_1` and are congruent to the Hasse
+invariant modulo $`p`.
 
 ## Main results
 
-* `WeierstrassCurve.formalGroup_mk_smul`: the formal group law of `(u, 0, 0, 0) • W` is the
-  rescaling of that of `W` by `u⁻¹`.
-* `WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_formalGroup`,
-  `WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_invariantDifferential` and
-  `WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_nsmulSeries`: the weights of the
-  coefficients of the universal formal group law, invariant differential and `k`-series.
-* `WeierstrassCurve.coeff_formalGroup_mem`, `WeierstrassCurve.coeff_invariantDifferential_mem` and
-  `WeierstrassCurve.coeff_nsmulSeries_mem`: the same over a graded coefficient ring.
-* `WeierstrassCurve.lift_formalGroup_mem`: the classifying homomorphism from the Lazard ring is
-  graded when `aᵢ` has degree `2i`, along any `e : ℕ →+ ι`.
-* `WeierstrassCurve.VariableChange.natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub`
-  and `WeierstrassCurve.VariableChange.coeff_invariantDifferential_formalGroup_smul`: the
-  Hasse invariant transforms with weight `p - 1` modulo `p`, and exactly in characteristic `p`.
+* {forward}`WeierstrassCurve.formalGroup_mk_smul`: the formal group law of $`(u, 0, 0, 0) \cdot W`
+  is the rescaling of that of $`W` by $`u^{-1}`.
+* {forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_formalGroup`,
+  {forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_invariantDifferential` and
+  {forward}`WeierstrassCurve.Universal.isWeightedHomogeneous_coeff_nsmulSeries`: the weights of the
+  coefficients of the universal formal group law, invariant differential and $`k`-series.
+* {forward}`WeierstrassCurve.coeff_formalGroup_mem`,
+  {forward}`WeierstrassCurve.coeff_invariantDifferential_mem` and
+  {forward}`WeierstrassCurve.coeff_nsmulSeries_mem`: the same over a graded coefficient ring.
+* {forward}`WeierstrassCurve.lift_formalGroup_mem`: the classifying homomorphism from the Lazard
+  ring is graded when $`a_i` has degree $`2i`, along any an additive monoid homomorphism $`e` from
+  $`\mathbb{N}` to $`\iota`.
+* {forward}`WeierstrassCurve.VariableChange.natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub`
+  and {forward}`WeierstrassCurve.VariableChange.coeff_invariantDifferential_formalGroup_smul`: the
+  Hasse invariant transforms with weight $`p - 1` modulo $`p`, and exactly in characteristic $`p`.
 
 ## References
 
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer, 1973, §2.0 (the Hasse invariant as a
-  modular form of weight `p - 1` modulo `p`).
-* P. G. Goerss, *Topological modular forms [after Hopkins, Miller and Lurie]*, Séminaire Bourbaki
+  modular form of weight $`p - 1` modulo $`p`).
+* P. G. Goerss, _Topological modular forms \[after Hopkins, Miller and Lurie\]_, Séminaire Bourbaki
   1005 (2009), §3.2.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and IV.4.
 -/
 
 public section
@@ -85,8 +95,9 @@ open TauCeti
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
-/-- **The formal group law under a scaling.** The formal group law of `(u, 0, 0, 0) • W`, whose
-coefficients are `u⁻ⁱ aᵢ`, is the rescaling `u Ê_W(u⁻¹ X, u⁻¹ Y)` of that of `W`. -/
+/-- *The formal group law under a scaling.* The formal group law of $`(u, 0, 0, 0) \cdot W`, whose
+coefficients are $`u^{-i} a_i`, is the rescaling $`u \hat{E}_W(u^{-1} X, u^{-1} Y)` of that of
+{lean}`W`. -/
 @[simp]
 theorem formalGroup_mk_smul (u : Rˣ) :
     formalGroup ((⟨u, 0, 0, 0⟩ : VariableChange R) • W) = (formalGroup W).rescale ↑u⁻¹ := by
@@ -97,9 +108,9 @@ theorem formalGroup_mk_smul (u : Rˣ) :
 
 namespace Universal
 
-/-- **The universal formal group law is graded.** The coefficient of `X^(d 0) Y^(d 1)` in the
+/-- *The universal formal group law is graded.* The coefficient of $`X^{d 0} Y^{d 1}` in the
 formal group law of the universal Weierstrass curve is weighted homogeneous of weight
-`d 0 + d 1 - 1`, for the weight `i` of `aᵢ`. -/
+$`d 0 + d 1 - 1`, for the weight $`i` of $`a_i`. -/
 theorem isWeightedHomogeneous_coeff_formalGroup (d : Fin 2 →₀ ℕ) :
     (MvPowerSeries.coeff d (formalGroup curve).toPowerSeries).IsWeightedHomogeneous
       coefficientWeight (d.degree - 1) :=
@@ -107,8 +118,8 @@ theorem isWeightedHomogeneous_coeff_formalGroup (d : Fin 2 →₀ ℕ) :
     simp only [← MvPowerSeries.coeff_map, ← FormalGroup.map_toPowerSeries,
       map_specialize_formalGroup, formalGroup_mk_smul, FormalGroup.coeff_rescale]
 
-/-- The coefficient of `Tⁿ` in the invariant differential of the universal Weierstrass curve is
-weighted homogeneous of weight `n`. For `n = p - 1` this is the weight `p - 1` of the Hasse
+/-- The coefficient of $`T^n` in the invariant differential of the universal Weierstrass curve is
+weighted homogeneous of weight {lean}`n`. For $`n = p - 1` this is the weight $`p - 1` of the Hasse
 invariant. -/
 theorem isWeightedHomogeneous_coeff_invariantDifferential (n : ℕ) :
     (PowerSeries.coeff n (formalGroup curve).invariantDifferential).IsWeightedHomogeneous
@@ -118,9 +129,9 @@ theorem isWeightedHomogeneous_coeff_invariantDifferential (n : ℕ) :
       map_specialize_formalGroup, formalGroup_mk_smul, FormalGroup.invariantDifferential_rescale,
       PowerSeries.coeff_rescale]
 
-/-- The coefficient of `Tᵐ` in the `k`-series of the universal Weierstrass curve is weighted
-homogeneous of weight `m - 1`. In particular Landweber's `vⱼ`, the coefficient of `T^(pʲ)` in the
-`p`-series, has weight `pʲ - 1`. -/
+/-- The coefficient of $`T^m` in the {lean}`k`-series of the universal Weierstrass curve is weighted
+homogeneous of weight $`m - 1`. In particular Landweber's $`v_j`, the coefficient of $`T^{p^j}` in
+the $`p`-series, has weight $`p^j - 1`. -/
 theorem isWeightedHomogeneous_coeff_nsmulSeries (k m : ℕ) :
     (PowerSeries.coeff m ((formalGroup curve).nsmulSeries k)).IsWeightedHomogeneous
       coefficientWeight (m - 1) := by
@@ -139,8 +150,8 @@ section Graded
 variable {A ι σ : Type*} [CommRing A] [AddCommMonoid ι] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ι → σ} [SetLike.GradedMonoid 𝒜] {W : WeierstrassCurve A} {w : ι}
 
-/-- Specializing a polynomial of weight `k` at a Weierstrass curve whose coefficient `aᵢ` has
-degree `i • w` gives an element of degree `k • w`. -/
+/-- Specializing a polynomial of weight {lean}`k` at a Weierstrass curve whose coefficient $`a_i`
+has degree $`i \cdot w` gives an element of degree $`k \cdot w`. -/
 private theorem specialize_mem {f : MvPolynomial Coeff ℤ} {k : ℕ}
     (hf : f.IsWeightedHomogeneous coefficientWeight k)
     (hW : ∀ i, W.specialize (MvPolynomial.X i) ∈ 𝒜 (coefficientWeight i • w)) :
@@ -161,17 +172,17 @@ private theorem specialize_X_mem (i : Coeff) :
     W.specialize (MvPolynomial.X i) ∈ 𝒜 (coefficientWeight i • w) := by
   cases i <;> simpa [specialize_X]
 
-/-- **A Weierstrass curve over a graded ring has a graded formal group law.** If the coefficient
-`aᵢ` of `W` has degree `i • w`, then the coefficient of `X^(d 0) Y^(d 1)` in the formal group law
-of `W` has degree `(d 0 + d 1 - 1) • w`. -/
+/-- *A Weierstrass curve over a graded ring has a graded formal group law.* If the coefficient
+$`a_i` of {lean}`W` has degree $`i \cdot w`, then the coefficient of $`X^{d 0} Y^{d 1}` in the
+formal group law of {lean}`W` has degree {lean}`(d 0 + d 1 - 1) • w`. -/
 theorem coeff_formalGroup_mem (d : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff d (formalGroup W).toPowerSeries ∈ 𝒜 ((d.degree - 1) • w) := by
   rw [← map_specialize_formalGroup, FormalGroup.map_toPowerSeries, MvPowerSeries.coeff_map]
   exact specialize_mem (Universal.isWeightedHomogeneous_coeff_formalGroup d)
     (specialize_X_mem h₁ h₂ h₃ h₄ h₆)
 
-/-- If the coefficient `aᵢ` of `W` has degree `i • w`, then the coefficient of `Tⁿ` in the
-invariant differential of the formal group law of `W` has degree `n • w`. -/
+/-- If the coefficient $`a_i` of {lean}`W` has degree $`i \cdot w`, then the coefficient of $`T^n`
+in the invariant differential of the formal group law of {lean}`W` has degree $`n \cdot w`. -/
 theorem coeff_invariantDifferential_mem (n : ℕ) :
     PowerSeries.coeff n (formalGroup W).invariantDifferential ∈ 𝒜 (n • w) := by
   rw [← map_specialize_formalGroup, ← FormalGroup.map_invariantDifferential,
@@ -179,8 +190,8 @@ theorem coeff_invariantDifferential_mem (n : ℕ) :
   exact specialize_mem (Universal.isWeightedHomogeneous_coeff_invariantDifferential n)
     (specialize_X_mem h₁ h₂ h₃ h₄ h₆)
 
-/-- If the coefficient `aᵢ` of `W` has degree `i • w`, then the coefficient of `Tᵐ` in the
-`k`-series of the formal group law of `W` has degree `(m - 1) • w`. -/
+/-- If the coefficient $`a_i` of {lean}`W` has degree $`i \cdot w`, then the coefficient of $`T^m`
+in the {lean}`k`-series of the formal group law of {lean}`W` has degree $`(m - 1) \cdot w`. -/
 theorem coeff_nsmulSeries_mem (k m : ℕ) :
     PowerSeries.coeff m ((formalGroup W).nsmulSeries k) ∈ 𝒜 ((m - 1) • w) := by
   rw [← map_specialize_formalGroup, ← FormalGroup.map_nsmulSeries, PowerSeries.coeff_map]
@@ -189,13 +200,14 @@ theorem coeff_nsmulSeries_mem (k m : ℕ) :
 
 end Graded
 
-/-- **The classifying homomorphism of a graded Weierstrass curve is graded.** Let `A` be graded by
-`𝒜` over an additive monoid `ι` receiving the degrees along `e : ℕ →+ ι` (for instance `ι = ℕ` with
-`e = id`, or `ι = ℤ` with `e` the inclusion). If the coefficient `aᵢ` of `W` has degree `e (2i)`,
-then the homomorphism from the Lazard ring classifying the formal group law of `W` maps the piece
-`Lₙ` of degree `n` into degree `e n`. For the universal curve over `ℤ[a₁, a₂, a₃, a₄, a₆]` with
-`aᵢ` in degree `2i`, this makes the Weierstrass coefficient ring a graded algebra over the Lazard
-ring. -/
+/-- *The classifying homomorphism of a graded Weierstrass curve is graded.* Let {lean}`A` be graded
+by {lean}`𝒜` over an additive monoid {lean}`ι` receiving the degrees along {lean}`e : ℕ →+ ι` (for
+instance $`\iota = \mathbb{N}` with $`e = \operatorname{id}`, or $`\iota = \mathbb{Z}` with
+{lean}`e` the inclusion). If the coefficient $`a_i` of {lean}`W` has degree $`e(2i)`, then the
+homomorphism from the Lazard ring classifying the formal group law of {lean}`W` maps the piece
+$`L_n` of degree {lean}`n` into degree {lean}`e n`. For the universal curve over
+$`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` with $`a_i` in degree $`2i`, this makes the Weierstrass
+coefficient ring a graded algebra over the Lazard ring. -/
 theorem lift_formalGroup_mem {A ι σ : Type*} [CommRing A] [AddCommMonoid ι] [SetLike σ A]
     [AddSubgroupClass σ A] {𝒜 : ι → σ} [SetLike.GradedMonoid 𝒜] (e : ℕ →+ ι)
     {W : WeierstrassCurve A} (h₁ : W.a₁ ∈ 𝒜 (e 2)) (h₂ : W.a₂ ∈ 𝒜 (e 4)) (h₃ : W.a₃ ∈ 𝒜 (e 6))
@@ -207,15 +219,15 @@ theorem lift_formalGroup_mem {A ι σ : Type*} [CommRing A] [AddCommMonoid ι] [
   rw [he]
   exact coeff_formalGroup_mem h₁ (by rwa [← he]) (by rwa [← he]) (by rwa [← he]) (by rwa [← he]) d
 
-/-! ### The Hasse invariant modulo `p` -/
+/-! ### The Hasse invariant modulo $`p` -/
 
 namespace VariableChange
 
 variable {p : ℕ}
 
-/-- **Landweber's `v₁` has weight `p - 1` modulo `p`.** For every change of variables
-`C = (u, r, s, t)`, the coefficient of `Tᵖ` in the `p`-series of the formal group law of `C • W` is
-`u^-(p - 1)` times that of `W`, modulo `p`. -/
+/-- *Landweber's $`v_1` has weight $`p - 1` modulo {lean}`p`.* For every change of variables
+$`C = (u, r, s, t)`, the coefficient of $`T^p` in the {lean}`p`-series of the formal group law of
+$`C \cdot W` is $`u^{-(p - 1)}` times that of {lean}`W`, modulo {lean}`p`. -/
 theorem natCast_dvd_coeff_nsmulSeries_formalGroup_smul_sub (C : VariableChange R)
     (hp : p.Prime) :
     (p : R) ∣ PowerSeries.coeff p ((formalGroup (C • W)).nsmulSeries p) -
@@ -235,9 +247,10 @@ theorem natCast_dvd_coeff_nsmulSeries_formalGroup_smul_sub (C : VariableChange R
     ↑C.u⁻¹ ^ q - PowerSeries.coeff (q + 1) ((formalGroup (C • W)).nsmulSeries (q + 1))) *
     C.u.inv_mul
 
-/-- **The Hasse invariant has weight `p - 1` modulo `p`.** For every change of variables
-`C = (u, r, s, t)` over every commutative ring, the coefficient `A` of `Tᵖ⁻¹` in the invariant
-differential, a lift of the Hasse invariant, satisfies `A(C • W) ≡ u^-(p - 1) A(W)` modulo `p`. -/
+/-- *The Hasse invariant has weight $`p - 1` modulo {lean}`p`.* For every change of variables
+$`C = (u, r, s, t)` over every commutative ring, the coefficient $`A` of $`T^{p-1}` in the invariant
+differential, a lift of the Hasse invariant, satisfies $`A(C \cdot W) \equiv u^{-(p - 1)} A(W)`
+modulo {lean}`p`. -/
 theorem natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub
     (C : VariableChange R) (hp : p.Prime) :
     (p : R) ∣ PowerSeries.coeff (p - 1) (formalGroup (C • W)).invariantDifferential -
@@ -248,9 +261,9 @@ theorem natCast_dvd_coeff_invariantDifferential_formalGroup_smul_sub
   convert (h.sub h₁).add (dvd_mul_of_dvd_right h₂ (↑C.u⁻¹ ^ (p - 1))) using 1
   ring
 
-/-- **The Hasse invariant transforms like a modular form of weight `p - 1`.** In characteristic
-`p`, for every change of variables `C = (u, r, s, t)`, the coefficient of `Tᵖ⁻¹` in the invariant
-differential of `C • W` is `u^-(p - 1)` times that of `W`. -/
+/-- *The Hasse invariant transforms like a modular form of weight $`p - 1`.* In characteristic
+{lean}`p`, for every change of variables $`C = (u, r, s, t)`, the coefficient of $`T^{p-1}` in the
+invariant differential of $`C \cdot W` is $`u^{-(p - 1)}` times that of {lean}`W`. -/
 theorem coeff_invariantDifferential_formalGroup_smul [CharP R p] (C : VariableChange R)
     (hp : p.Prime) :
     PowerSeries.coeff (p - 1) (formalGroup (C • W)).invariantDifferential =

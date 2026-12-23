@@ -8,32 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius isogeny kills the differentials
 
 Over a finite field, the Frobenius isogeny of a Weierstrass curve pulls every differential of the
 function field back to zero. This is the differential-level form of its inseparability: the
-invariant differential in particular is pulled back to `0`. The base-changed Frobenius over any
+invariant differential in particular is pulled back to $`0`. The base-changed Frobenius over any
 field extension also kills the invariant differential.
 
 ## Main results
 
-* `TauCeti.Isogeny.pullbackDifferential_frobeniusIsogeny`: `π^*` is the zero map on differentials.
-* `TauCeti.Isogeny.pullbackDifferential_baseChangeFrobenius_invariantDifferential`: the
+* {forward}`TauCeti.Isogeny.pullbackDifferential_frobeniusIsogeny`: $`\pi^*` is the zero map on
+  differentials.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_baseChangeFrobenius_invariantDifferential`: the
   base-changed Frobenius kills the invariant differential over any field extension.
 
 ## Provenance
 
-The AINTLIB `HasseWeil` project (Chris Birkbeck, Apache 2.0, commit
-`513e83879e2f8cbc626eb9e04d660e92be16ccba`) has the corresponding statements for the invariant
-differential only, `omegaPullbackCoeff_frobenius` and
-`frobenius_pullbackKaehler_invariantDifferential` in `BridgeFrobenius.lean`; the first statement
-here is for every differential of the function field.
+The AINTLIB HasseWeil project (Chris Birkbeck, Apache 2.0, commit
+513e83879e2f8cbc626eb9e04d660e92be16ccba) has the corresponding statements for the invariant
+differential only, the source's lemma on the pullback coefficient of the invariant differential
+under Frobenius and the source's lemma on the Kähler pullback of the invariant differential under
+Frobenius in [BridgeFrobenius.lean][HasseWeil-BridgeFrobenius]; the first statement here is for
+every differential of the function field.
+
+[HasseWeil-BridgeFrobenius]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/BridgeFrobenius.lean
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.4.2, III.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.4.2, III.5.
 -/
 
 public section
@@ -44,7 +51,7 @@ namespace TauCeti.Isogeny
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve.Affine F)
 
-/-- **The Frobenius isogeny pulls every differential back to zero.** -/
+/-- *The Frobenius isogeny pulls every differential back to zero.* -/
 @[simp]
 theorem pullbackDifferential_frobeniusIsogeny : (frobeniusIsogeny W).pullbackDifferential = 0 := by
   -- `π^*(d f) = d (f ^ q) = q • f ^ (q - 1) • d f`, and `q = 0` in `K(W)`; the `d f` span.

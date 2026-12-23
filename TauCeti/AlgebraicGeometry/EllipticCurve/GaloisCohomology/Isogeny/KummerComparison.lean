@@ -9,23 +9,26 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.T
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 import TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNaturality
 
+set_option doc.verso true
+
 /-!
 # Comparing isogeny and multiplication Kummer maps
 
-For an isogeny `φ : E₁ → E₂` of degree `n` invertible in the base field, write `ι` for
-`E₁[φ] → E₁[n]` and `π` for `E₁[n] → E₂[φ̂]`. The two morphisms of Kummer sequences give
+For an isogeny $`\varphi : E_1 \to E_2` of degree $`n` invertible in the base field, write $`\iota`
+for $`E_1[\varphi] \to E_1[n]` and $`\pi` for $`E_1[n] \to E_2[\hat{\varphi}]`. The two morphisms of
+Kummer sequences give
 
-* `ι_* δ_φ(Q) = δ_n(φ̂ Q)`;
-* `π_* δ_n(P) = δ_φ̂(P)`.
+* $`\iota_* \delta_\varphi(Q) = \delta_n(\hat{\varphi}(Q))`;
+* $`\pi_* \delta_n(P) = \delta_{\hat{\varphi}}(P)`.
 
-In particular, `π_*` maps the multiplication Kummer image onto the dual-isogeny Kummer image.
+In particular, $`\pi_*` maps the multiplication Kummer image onto the dual-isogeny Kummer image.
 Together with compatibility of the Weil cup products, these identities reduce orthogonality
-of the two isogeny Kummer images to orthogonality for multiplication by `n`.
+of the two isogeny Kummer images to orthogonality for multiplication by $`n`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §2.
 -/
 
 public section
@@ -40,8 +43,8 @@ variable {K : Type*} [Field K] [DecidableEq K]
   {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine) (hn : IsUnit (φ.degree : K))
 
-/-- Inclusion of the isogeny kernel into the degree-torsion sends `δ_φ(Q)` to
-`δ_n(φ̂ Q)`, where `n = deg φ`. -/
+/-- Inclusion of the isogeny kernel into the degree-torsion sends $`\delta_{\varphi}(Q)` to
+$`\delta_n(\hat{\varphi} Q)`, where $`n = \deg \varphi`. -/
 theorem explicitCoeff1_kerCoeffToTorsionCoeff_kummerMap (Q : W₂.toAffine.Point) :
     letI := (φ.isSeparable_dual_and_self_iff.mpr hn.ne_zero).2
     explicitCoeff1 _ _ φ.kerCoeffToTorsionCoeff continuous_of_discreteTopology
@@ -61,7 +64,7 @@ theorem explicitCoeff1_kerCoeffToTorsionCoeff_kummerMap (Q : W₂.toAffine.Point
   simpa only [← kummerMap_apply, ← WeierstrassCurve.kummerMap_apply, hQ] using h
 
 /-- Projection from degree-torsion to the dual kernel sends the multiplication Kummer
-class `δ_n(P)` to `δ_φ̂(P)`. -/
+class $`\delta_n(P)` to $`\delta_{\hat{\varphi}}(P)`. -/
 theorem explicitCoeff1_torsionCoeffToDualKerCoeff_kummerMap (P : W₁.toAffine.Point) :
     letI := (φ.isSeparable_dual_and_self_iff.mpr hn.ne_zero).1
     explicitCoeff1 _ _ φ.torsionCoeffToDualKerCoeff continuous_of_discreteTopology
@@ -75,8 +78,8 @@ theorem explicitCoeff1_torsionCoeffToDualKerCoeff_kummerMap (P : W₁.toAffine.P
   simpa only [explicitCoeff0_id, AddMonoidHom.id_apply, ← kummerMap_apply,
     ← WeierstrassCurve.kummerMap_apply] using h
 
-/-- The image of the multiplication Kummer subgroup under `E₁[n] → E₂[φ̂]` is exactly
-the dual-isogeny Kummer subgroup, with no rational surjectivity assumption on `φ`. -/
+/-- The image of the multiplication Kummer subgroup under $`E_1[n] \to E_2[\hat{\varphi}]` is
+exactly the dual-isogeny Kummer subgroup, with no rational surjectivity assumption on {lean}`φ`. -/
 theorem map_range_kummerMap_torsionCoeffToDualKerCoeff :
     letI := (φ.isSeparable_dual_and_self_iff.mpr hn.ne_zero).1
     (W₁.kummerMap φ.degree hn).range.map

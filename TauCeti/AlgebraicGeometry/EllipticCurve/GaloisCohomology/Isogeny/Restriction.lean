@@ -8,54 +8,68 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Map
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the Galois cohomology of the kernel of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `K`, let `L/K` be a field
-extension, and let `τ : Kˢ →ₐ[K] Lˢ` be a `K`-embedding of separable closures. Applying `τ` to
-coordinates (`WeierstrassCurve.pointCoeffBaseChange`) carries the kernel `E₁(Kˢ)[φ]` into the
-kernel `E₁(Lˢ)[φ]` of the base change of `φ` to `L`, equivariantly along
-`TauCeti.absoluteGaloisGroupMap τ : G_L → G_K`, and so induces a restriction map
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`K`, let $`L/K` be a
+field extension, and let $`\tau`, a $`K`-algebra map from $`K^s` to $`L^s`, be a $`K`-embedding of
+separable closures. Applying $`\tau` to coordinates ({name}`WeierstrassCurve.pointCoeffBaseChange`)
+carries the kernel $`E_1(K^s)[\varphi]` into the kernel $`E_1(L^s)[\varphi]` of the base change of
+$`\varphi` to $`L`, equivariantly along $`\operatorname{absoluteGaloisGroupMap}(\tau) : G_L \to G_K`
+({name}`TauCeti.absoluteGaloisGroupMap`), and so induces a restriction map
 
-```text
+```
 φ.kerRes τ : H¹(G_K, E₁(Kˢ)[φ]) → H¹(G_L, E₁(Lˢ)[φ]).
 ```
 
-This is the isogeny analogue of `WeierstrassCurve.torsionRes` in
-`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Restriction.lean`, and like it,
-restriction commutes with the map induced by the inclusion `E₁[φ] → E₁` and, for separable `φ`,
-with the Kummer maps of `φ` of
-`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Isogeny/Descent.lean`. This is what lets
-the image of a local Kummer map of `φ` serve as the local condition of the `φ`-Selmer group.
+This is the isogeny analogue of {name}`WeierstrassCurve.torsionRes` in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction`, and like it,
+restriction commutes with the map induced by the inclusion $`E_1[\varphi] \to E_1` and, for
+separable $`\varphi`, with the Kummer maps of $`\varphi` of
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent`. This is what
+lets the image of a local Kummer map of $`\varphi` serve as the local condition of the
+$`\varphi`-Selmer group.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.kerCoeffBaseChange`: the equivariant map `E₁(Kˢ)[φ] → E₁(Lˢ)[φ]` along `τ`.
-* `TauCeti.Isogeny.kerRes`: restriction `H¹(G_K, E₁[φ]) → H¹(G_L, E₁[φ])`.
-* `TauCeti.Isogeny.dualKerRes`: restriction `H¹(G_K, E₂[φ̂]) → H¹(G_L, E₂[(φ_L)^])` into the
-  kernel of the dual of the base change `φ_L` of `φ`, which agrees with the base change of `φ̂`
-  only propositionally.
+* {forward}`TauCeti.Isogeny.kerCoeffBaseChange`: the equivariant map
+  $`E_1(K^s)[\varphi] \to E_1(L^s)[\varphi]` along $`\tau`.
+* {forward}`TauCeti.Isogeny.kerRes`: restriction
+  $`H^1(G_K, E_1[\varphi]) \to H^1(G_L, E_1[\varphi])`.
+* {forward}`TauCeti.Isogeny.dualKerRes`: restriction
+  $`H^1(G_K, E_2[\hat{\varphi}]) \to H^1(G_L, E_2[\widehat{\varphi_L}])` into the kernel of the dual
+  of the base change $`\varphi_L` of $`\varphi`, which agrees with the base change of
+  $`\hat{\varphi}` only propositionally.
 
 ## Main results
 
-* `TauCeti.Isogeny.pointCoeffMap_baseChange_pointCoeffBaseChange`: the action of an isogeny over
-  `K` on the points over the separable closures commutes with restriction along `τ`.
-* `TauCeti.Isogeny.pointRes_kerCoeffIncl`, `TauCeti.Isogeny.pointRes_dualKerCoeffIncl`:
-  restriction commutes with `H¹(G, E₁[φ]) → H¹(G, E₁)` and `H¹(G, E₂[φ̂]) → H¹(G, E₂)`.
-* `TauCeti.Isogeny.dualKerRes_eq_explicitMap1`: `dualKerRes` is the pullback along `τ` and
-  `dualKerCoeffBaseChange`.
-* `TauCeti.Isogeny.kerRes_kummerMap`: restriction commutes with the Kummer maps of `φ`.
-* `TauCeti.Isogeny.explicitCoeff1_kerCoeffIncl_dualKerRes`: `dualKerRes` and the restriction
-  `TauCeti.Isogeny.kerRes` of `φ̂` agree after inclusion into `H¹(G_L, E₂)`.
-* `TauCeti.Isogeny.dualKerRes_eq_zero_iff`: `dualKerRes` and the restriction of `φ̂` have the
-  same kernel.
-* `TauCeti.Isogeny.dualKerRes_kummerMap`: `dualKerRes` carries Kummer classes of `φ̂` to Kummer
-  classes of the dual of `φ_L`.
+* {forward}`TauCeti.Isogeny.pointCoeffMap_baseChange_pointCoeffBaseChange`: the action of an isogeny
+  over $`K` on the points over the separable closures commutes with restriction along $`\tau`.
+* {forward}`TauCeti.Isogeny.pointRes_kerCoeffIncl`,
+  {forward}`TauCeti.Isogeny.pointRes_dualKerCoeffIncl`: restriction commutes with
+  $`H^1(G, E_1[\varphi]) \to H^1(G, E_1)` and $`H^1(G, E_2[\hat{\varphi}]) \to H^1(G, E_2)`.
+* {forward}`TauCeti.Isogeny.dualKerRes_eq_explicitMap1`:
+  {forward (full := TauCeti.Isogeny.dualKerRes)}`dualKerRes` is the pullback along $`\tau` and
+  {forward (full := TauCeti.Isogeny.dualKerCoeffBaseChange)}`dualKerCoeffBaseChange`.
+* {forward}`TauCeti.Isogeny.kerRes_kummerMap`: restriction commutes with the Kummer maps of
+  $`\varphi`.
+* {forward}`TauCeti.Isogeny.explicitCoeff1_kerCoeffIncl_dualKerRes`:
+  {forward (full := TauCeti.Isogeny.dualKerRes)}`dualKerRes` and the restriction
+  {forward}`TauCeti.Isogeny.kerRes` of $`\hat{\varphi}` agree after inclusion into $`H^1(G_L, E_2)`.
+* {forward}`TauCeti.Isogeny.dualKerRes_eq_zero_iff`:
+  {forward (full := TauCeti.Isogeny.dualKerRes)}`dualKerRes` and the restriction of $`\hat{\varphi}`
+  have the same kernel.
+* {forward}`TauCeti.Isogeny.dualKerRes_kummerMap`:
+  {forward (full := TauCeti.Isogeny.dualKerRes)}`dualKerRes` carries Kummer classes of
+  $`\hat{\varphi}` to Kummer classes of the dual of $`\varphi_L`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 -/
 
 public section
@@ -75,16 +89,16 @@ variable {L : Type*} [Field L] [Algebra K L]
 
 variable (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **The isogeny over `K` commutes with restriction along `τ`**, as
-`TauCeti.Isogeny.Hom.pointCoeffBaseChange_pointCoeffMap`, with the base change of `φ` read as an
-isogeny. -/
+/-- *The isogeny over {lean}`K` commutes with restriction along {lean}`τ`*, as
+{name}`TauCeti.Isogeny.Hom.pointCoeffBaseChange_pointCoeffMap`, with the base change of {lean}`φ`
+read as an isogeny. -/
 theorem pointCoeffMap_baseChange_pointCoeffBaseChange (P : W₁.PointCoeff) :
     (ofIsogeny (φ.baseChange L)).pointCoeffMap (W₁.pointCoeffBaseChange τ P) =
       W₂.pointCoeffBaseChange τ ((ofIsogeny φ).pointCoeffMap P) := by
   rw [Hom.pointCoeffBaseChange_pointCoeffMap τ, Hom.ofIsogeny_map]
   rfl
 
-/-- **The coordinate map along `τ` carries `E₁(Kˢ)[φ]` into `E₁(Lˢ)[φ]`.** -/
+/-- *The coordinate map along {lean}`τ` carries $`E_1(K^s)[\varphi]` into $`E_1(L^s)[\varphi]`.* -/
 theorem pointCoeffBaseChange_mem_kerCoeff {P : W₁.PointCoeff}
     (hP : P ∈ ((ofIsogeny φ).pointCoeffMap : W₁.PointCoeff →+ W₂.PointCoeff).ker) :
     W₁.pointCoeffBaseChange τ P ∈
@@ -93,8 +107,8 @@ theorem pointCoeffBaseChange_mem_kerCoeff {P : W₁.PointCoeff}
   rw [AddMonoidHom.mem_ker, AddMonoidHom.coe_ofClass] at hP ⊢
   rw [pointCoeffMap_baseChange_pointCoeffBaseChange, hP, map_zero]
 
-/-- **The map `E₁(Kˢ)[φ] → E₁(Lˢ)[φ]`** along `τ`, the restriction of `pointCoeffBaseChange τ` to
-the kernel of `φ`. -/
+/-- *The map $`E_1(K^s)[\varphi] \to E_1(L^s)[\varphi]`* along {lean}`τ`, the restriction of
+$`\operatorname{pointCoeffBaseChange}(\tau)` to the kernel of {lean}`φ`. -/
 def kerCoeffBaseChange :
     (ofIsogeny φ).KerCoeff →+ (ofIsogeny (φ.baseChange L)).KerCoeff :=
   ((W₁.pointCoeffBaseChange τ).comp
@@ -106,7 +120,8 @@ theorem coe_kerCoeffBaseChange (P : (ofIsogeny φ).KerCoeff) :
     (φ.kerCoeffBaseChange τ P : (W₁⁄L).PointCoeff) = W₁.pointCoeffBaseChange τ P :=
   (rfl)
 
-/-- **`kerCoeffBaseChange τ` is equivariant** along `absoluteGaloisGroupMap τ : G_L → G_K`. -/
+/-- *{lean}`φ.kerCoeffBaseChange τ` is equivariant* along
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_L \to G_K`. -/
 @[simp]
 theorem kerCoeffBaseChange_smul (g : AbsoluteGaloisGroup L) (P : (ofIsogeny φ).KerCoeff) :
     φ.kerCoeffBaseChange τ (absoluteGaloisGroupMap τ g • P) = g • φ.kerCoeffBaseChange τ P :=
@@ -114,22 +129,24 @@ theorem kerCoeffBaseChange_smul (g : AbsoluteGaloisGroup L) (P : (ofIsogeny φ).
     rw [coe_kerCoeffBaseChange, Hom.coe_smul_kerCoeff, Hom.coe_smul_kerCoeff,
       coe_kerCoeffBaseChange, pointCoeffBaseChange_smul]
 
-/-- **Restriction `H¹(G_K, E₁[φ]) → H¹(G_L, E₁[φ])`** along `τ`: pullback along the compatible
-pair `(absoluteGaloisGroupMap τ, kerCoeffBaseChange τ)`. -/
+/-- *Restriction $`H^1(G_K, E_1[\varphi]) \to H^1(G_L, E_1[\varphi])`* along {lean}`τ`: pullback
+along the compatible pair
+$`(\operatorname{absoluteGaloisGroupMap}(\tau), \operatorname{kerCoeffBaseChange}(\tau))`. -/
 def kerRes :
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff →+
       H1 (AbsoluteGaloisGroup L) (ofIsogeny (φ.baseChange L)).KerCoeff :=
   explicitMap1 _ _ _ _ (absoluteGaloisGroupMap τ) (φ.kerCoeffBaseChange τ)
     continuous_of_discreteTopology (φ.kerCoeffBaseChange_smul τ)
 
-/-- `kerRes τ` is the pullback along `(absoluteGaloisGroupMap τ, kerCoeffBaseChange τ)`. -/
+/-- {name}`kerRes` {lean}`τ` is the pullback along
+$`(\operatorname{absoluteGaloisGroupMap}(\tau), \operatorname{kerCoeffBaseChange}(\tau))`. -/
 theorem kerRes_eq_explicitMap1 :
     φ.kerRes τ = explicitMap1 _ _ _ _ (absoluteGaloisGroupMap τ) (φ.kerCoeffBaseChange τ)
       continuous_of_discreteTopology (φ.kerCoeffBaseChange_smul τ) :=
   (rfl)
 
-/-- **Restriction commutes with `H¹(G, E₁[φ]) → H¹(G, E₁)`**, the map induced by the inclusion
-`E₁[φ] → E₁`. -/
+/-- *Restriction commutes with $`H^1(G, E_1[\varphi]) \to H^1(G, E_1)`*, the map induced by the
+inclusion $`E_1[\varphi] \to E_1`. -/
 @[simp]
 theorem pointRes_kerCoeffIncl (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) :
     W₁.pointRes τ
@@ -143,8 +160,10 @@ theorem pointRes_kerCoeffIncl (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).Ker
 
 /-! ### Restriction to the kernel of the dual of the base change -/
 
-/-- **The kernels of `φ̂_L` and `(φ_L)^` agree** as subgroups of `E₂(Lˢ)`: the base change of the
-dual of `φ` is the dual of its base change, by `TauCeti.Isogeny.dual_map`. -/
+/-- *The kernels of $`\hat{\varphi}_L` and $`\widehat{\varphi_L}` agree* as subgroups of
+$`E_2(L^s)`: the base change of the dual of {lean}`φ` is the dual of its base change, by
+{name}`TauCeti.Isogeny.dual_map`.
+-/
 theorem ker_pointCoeffMap_dual_baseChange :
     ((ofIsogeny (φ.dual.baseChange L)).pointCoeffMap :
         (W₂⁄L).PointCoeff →+ (W₁⁄L).PointCoeff).ker =
@@ -156,8 +175,8 @@ theorem ker_pointCoeffMap_dual_baseChange :
   -- types, so they are identified definitionally rather than by rewriting.
   rfl
 
-/-- **The coordinate map along `τ` carries `E₂(Kˢ)[φ̂]` into `E₂(Lˢ)[(φ_L)^]`**, the kernel of the
-dual of the base change of `φ`. -/
+/-- *The coordinate map along {lean}`τ` carries $`E_2(K^s)[\hat{\varphi}]` into
+$`E_2(L^s)[\widehat{\varphi_L}]`*, the kernel of the dual of the base change of {lean}`φ`. -/
 theorem pointCoeffBaseChange_mem_kerCoeff_dual {Q : W₂.PointCoeff}
     (hQ : Q ∈ ((ofIsogeny φ.dual).pointCoeffMap : W₂.PointCoeff →+ W₁.PointCoeff).ker) :
     W₂.pointCoeffBaseChange τ Q ∈
@@ -166,8 +185,8 @@ theorem pointCoeffBaseChange_mem_kerCoeff_dual {Q : W₂.PointCoeff}
   rw [← ker_pointCoeffMap_dual_baseChange]
   exact φ.dual.pointCoeffBaseChange_mem_kerCoeff τ hQ
 
-/-- **The map `E₂(Kˢ)[φ̂] → E₂(Lˢ)[(φ_L)^]`** along `τ`, the restriction of
-`pointCoeffBaseChange τ` to the kernel of `φ̂`. -/
+/-- *The map $`E_2(K^s)[\hat{\varphi}] \to E_2(L^s)[\widehat{\varphi_L}]`* along {lean}`τ`, the
+restriction of $`\operatorname{pointCoeffBaseChange}(\tau)` to the kernel of $`\hat{\varphi}`. -/
 def dualKerCoeffBaseChange :
     (ofIsogeny φ.dual).KerCoeff →+ (ofIsogeny (φ.baseChange L).dual).KerCoeff :=
   ((W₂.pointCoeffBaseChange τ).comp
@@ -179,7 +198,8 @@ theorem coe_dualKerCoeffBaseChange (Q : (ofIsogeny φ.dual).KerCoeff) :
     (φ.dualKerCoeffBaseChange τ Q : (W₂⁄L).PointCoeff) = W₂.pointCoeffBaseChange τ Q :=
   (rfl)
 
-/-- **`dualKerCoeffBaseChange τ` is equivariant** along `absoluteGaloisGroupMap τ : G_L → G_K`. -/
+/-- *{lean}`φ.dualKerCoeffBaseChange τ` is equivariant* along
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_L \to G_K`. -/
 @[simp]
 theorem dualKerCoeffBaseChange_smul (g : AbsoluteGaloisGroup L)
     (Q : (ofIsogeny φ.dual).KerCoeff) :
@@ -189,28 +209,31 @@ theorem dualKerCoeffBaseChange_smul (g : AbsoluteGaloisGroup L)
     rw [coe_dualKerCoeffBaseChange, Hom.coe_smul_kerCoeff, Hom.coe_smul_kerCoeff,
       coe_dualKerCoeffBaseChange, pointCoeffBaseChange_smul]
 
-/-- **Restriction `H¹(G_K, E₂[φ̂]) → H¹(G_L, E₂[(φ_L)^])`** along `τ`: pullback along the
-compatible pair `(absoluteGaloisGroupMap τ, dualKerCoeffBaseChange τ)`. Its target is the first
-cohomology of the kernel of the dual of `φ_L`, on which the local Tate pairings of `φ_L` are
-defined. -/
+/-- *Restriction $`H^1(G_K, E_2[\hat{\varphi}]) \to H^1(G_L, E_2[\widehat{\varphi_L}])`* along
+{lean}`τ`: pullback along the compatible pair
+$`(\operatorname{absoluteGaloisGroupMap}(\tau), \operatorname{dualKerCoeffBaseChange}(\tau))`. Its
+target is the first cohomology of the kernel of the dual of $`\varphi_L`, on which the local Tate
+pairings of $`\varphi_L` are defined. -/
 def dualKerRes :
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff →+
       H1 (AbsoluteGaloisGroup L) (ofIsogeny (φ.baseChange L).dual).KerCoeff :=
   explicitMap1 _ _ _ _ (absoluteGaloisGroupMap τ) (φ.dualKerCoeffBaseChange τ)
     continuous_of_discreteTopology (φ.dualKerCoeffBaseChange_smul τ)
 
-/-- `dualKerRes τ` is the pullback along `(absoluteGaloisGroupMap τ, dualKerCoeffBaseChange τ)`. -/
+/-- {lean}`φ.dualKerRes τ` is the pullback along
+$`(\operatorname{absoluteGaloisGroupMap}(\tau), \operatorname{dualKerCoeffBaseChange}(\tau))`. -/
 theorem dualKerRes_eq_explicitMap1 :
     φ.dualKerRes τ = explicitMap1 _ _ _ _ (absoluteGaloisGroupMap τ)
       (φ.dualKerCoeffBaseChange τ) continuous_of_discreteTopology
       (φ.dualKerCoeffBaseChange_smul τ) :=
   (rfl)
 
-/-- **`dualKerRes τ` agrees with the restriction of `φ̂` in `H¹(G_L, E₂)`**: after inclusion of the
-kernels into the points, the restriction `dualKerRes τ c` into `E₂(Lˢ)[(φ_L)^]` and the
-restriction `kerRes τ c` of `φ̂` into `E₂(Lˢ)[φ̂_L]` have the same image. In particular
-`dualKerRes τ` carries a class satisfying the local condition of the `φ̂`-Selmer structure at `L`
-to a class that is trivial in `H¹(G_L, E₂)`. -/
+/-- *{lean}`φ.dualKerRes τ` agrees with the restriction of $`\hat{\varphi}` in $`H^1(G_L, E_2)`*:
+after inclusion of the kernels into the points, the restriction {lean}`φ.dualKerRes τ c` into
+$`E_2(L^s)[\widehat{\varphi_L}]` and the restriction {lean}`φ.dual.kerRes τ c` of $`\hat{\varphi}`
+into $`E_2(L^s)[\hat{\varphi}_L]` have the same image. In particular {lean}`φ.dualKerRes τ` carries
+a class satisfying the local condition of the $`\hat{\varphi}`-Selmer structure at {lean}`L` to a
+class that is trivial in $`H^1(G_L, E_2)`. -/
 @[simp]
 theorem explicitCoeff1_kerCoeffIncl_dualKerRes
     (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :
@@ -223,10 +246,11 @@ theorem explicitCoeff1_kerCoeffIncl_dualKerRes
   exact explicitMap1_explicitMap1_of_comp_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by ext; rfl) (by ext; simp) c
 
-/-- **Restriction of the dual kernel commutes with `H¹(G, E₂[φ̂]) → H¹(G, E₂)`**, by
-`pointRes_kerCoeffIncl` for `φ̂`. This identifies the local Selmer conditions of `φ̂` with the
-kernel conditions of the dual of the base change of `φ`. Not `@[simp]`: `pointRes_kerCoeffIncl`
-already rewrites its left-hand side, into the kernel of the base change of `φ̂`. -/
+/-- *Restriction of the dual kernel commutes with $`H^1(G, E_2[\hat{\varphi}]) \to H^1(G, E_2)`*, by
+{name}`pointRes_kerCoeffIncl` for $`\hat{\varphi}`. This identifies the local Selmer conditions of
+$`\hat{\varphi}` with the kernel conditions of the dual of the base change of {lean}`φ`. Not
+{attr}`@[simp]`: {name}`pointRes_kerCoeffIncl` already rewrites its left-hand side, into the kernel
+of the base change of $`\hat{\varphi}`. -/
 theorem pointRes_dualKerCoeffIncl (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :
     W₂.pointRes τ
         (explicitCoeff1 _ _ (ofIsogeny φ.dual).kerCoeffIncl continuous_of_discreteTopology c) =
@@ -234,10 +258,12 @@ theorem pointRes_dualKerCoeffIncl (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.
         continuous_of_discreteTopology (φ.dualKerRes τ c) := by
   rw [pointRes_kerCoeffIncl, explicitCoeff1_kerCoeffIncl_dualKerRes]
 
-/-- **`dualKerRes τ` and the restriction of `φ̂` have the same kernel.** The kernels
-`E₂(Lˢ)[φ̂_L]` and `E₂(Lˢ)[(φ_L)^]` are the same subgroup of `E₂(Lˢ)`, and `dualKerRes τ` is the
-restriction `kerRes τ` of `φ̂` followed by the isomorphism this equality induces on `H¹`. So a
-class satisfies the strict local condition of `φ̂` at `L` exactly when `dualKerRes τ` kills it. -/
+/-- *{lean}`φ.dualKerRes τ` and the restriction of $`\hat{\varphi}` have the same kernel.* The
+kernels $`E_2(L^s)[\hat{\varphi}_L]` and $`E_2(L^s)[\widehat{\varphi_L}]` are the same subgroup of
+$`E_2(L^s)`, and {lean}`φ.dualKerRes τ` is the restriction {name}`kerRes` {lean}`τ` of
+$`\hat{\varphi}` followed by the isomorphism this equality induces on $`H^1`. So a class satisfies
+the strict local condition of $`\hat{\varphi}` at {lean}`L` exactly when {lean}`φ.dualKerRes τ`
+kills it. -/
 theorem dualKerRes_eq_zero_iff {c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff} :
     φ.dualKerRes τ c = 0 ↔ φ.dual.kerRes τ c = 0 := by
   have h := φ.ker_pointCoeffMap_dual_baseChange (L := L)
@@ -271,9 +297,9 @@ theorem dualKerRes_eq_zero_iff {c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dua
 variable [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.toAffine.FunctionField]
   [DecidableEq K] [DecidableEq L]
 
-/-- **Restriction carries Kummer classes to Kummer classes**: the restriction to `L` of the Kummer
-class of `P ∈ E₂(K)` is the Kummer class of the image of `P` in `E₂(L)` under the base change of
-`φ`. -/
+/-- *Restriction carries Kummer classes to Kummer classes*: the restriction to {lean}`L` of the
+Kummer class of $`P \in E_2(K)` is the Kummer class of the image of {lean}`P` in $`E_2(L)` under the
+base change of {lean}`φ`. -/
 theorem kerRes_kummerMap (P : W₂.toAffine.Point) :
     φ.kerRes τ (φ.kummerMap P) = (φ.baseChange L).kummerMap (W₂.toAffine.pointMap L P) := by
   obtain ⟨Q, hQ⟩ := φ.pointCoeffMap_ofIsogeny_surjective (W₂.basePointCoeff P)
@@ -288,9 +314,9 @@ theorem kerRes_kummerMap (P : W₂.toAffine.Point) :
     _root_.map_sub, pointCoeffBaseChange_smul]
 
 omit [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.toAffine.FunctionField] in
-/-- **`dualKerRes` carries Kummer classes to Kummer classes**: the restriction to `L` of the
-Kummer class of `P ∈ E₁(K)` under `φ̂` is the Kummer class of the image of `P` in `E₁(L)` under
-the dual of the base change of `φ`. -/
+/-- *{name}`dualKerRes` carries Kummer classes to Kummer classes*: the restriction to {lean}`L` of
+the Kummer class of $`P \in E_1(K)` under $`\hat{\varphi}` is the Kummer class of the image of
+{lean}`P` in $`E_1(L)` under the dual of the base change of {lean}`φ`. -/
 theorem dualKerRes_kummerMap
     [Algebra.IsSeparable φ.dual.fieldPullback.fieldRange W₂.toAffine.FunctionField]
     [Algebra.IsSeparable (φ.baseChange L).dual.fieldPullback.fieldRange

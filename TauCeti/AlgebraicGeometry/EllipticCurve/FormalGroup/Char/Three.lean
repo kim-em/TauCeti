@@ -9,20 +9,23 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Basic
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic.ReduceModChar
 
+set_option doc.verso true
+
 /-!
 # Height two in characteristic three
 
-For an elliptic Weierstrass curve over a field of characteristic three, the formal group has
-height two exactly when `b₂ = 0` (the classification at every prime, including singular curves, is
-in `TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Classification`). The computation
-uses the tangent in the coordinates `T = -x/y`, `w = -1/y`: when `b₂ = 0`, its third intersection
-parameter differs from `T` first in degree nine. This works for a general Weierstrass equation,
-without completing the square or changing its coordinates. Over any commutative ring of
-characteristic three, the coefficient computation gives `[3](T) = -b₄² T⁹ + ⋯` when `b₂ = 0`.
+For an elliptic Weierstrass curve over a field of characteristic three, the formal group has height
+two exactly when $`b_2 = 0` (the classification at every prime, including singular curves, is in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Classification`). The
+computation uses the tangent in the coordinates $`T = -x/y`, $`w = -1/y`: when $`b_2 = 0`, its third
+intersection parameter differs from $`T` first in degree nine. This works for a general Weierstrass
+equation, without completing the square or changing its coordinates. Over any commutative ring of
+characteristic three, the coefficient computation gives $`[3](T) = -b_4^2 T^9 + \cdots` when
+$`b_2 = 0`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1, IV.7 and V.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1, IV.7 and V.3.
 -/
 
 public section
@@ -149,8 +152,8 @@ private theorem exists_nsmulSeries_two_sub_formalInverse (hb : W.b₂ = 0) :
   · rw [← W.formalGroup_addInvX, (formalGroup W).coeff_one_addInvX, hr] at hsc
     simpa only [Algebra.algebraMap_self, RingHom.id_apply, neg_one_mul] using hsc
 
-/-- When `b₂ = 0` in characteristic three, the tripling series vanishes below degree nine,
-with degree-nine coefficient `-b₄²`. Smoothness is unnecessary for this computation. -/
+/-- When $`b_2 = 0` in characteristic three, the tripling series vanishes below degree nine,
+with degree-nine coefficient $`-b_4^2`. Smoothness is unnecessary for this computation. -/
 theorem coeff_nsmulSeries_three_formalGroup_of_char_three (hb : W.b₂ = 0) {n : ℕ}
     (hn : n ≤ 9) :
     PowerSeries.coeff n ((formalGroup W).nsmulSeries 3) =
@@ -168,7 +171,7 @@ section Field
 variable {K : Type*} [Field K] [CharP K 3] (W : WeierstrassCurve K) [W.IsElliptic]
 
 /-- In characteristic three, an elliptic curve has formal-group height two exactly when
-`b₂ = 0`. -/
+$`b_2 = 0`. -/
 theorem height_formalGroup_eq_two_iff_b₂_eq_zero_of_char_three :
     (formalGroup W).height 3 = 2 ↔ W.b₂ = 0 := by
   constructor

@@ -13,56 +13,63 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finiteness.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Cardinality
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact local annihilation of the Kummer images of an isogeny and its dual
 
-Let `K` be a finite extension of `ℚ_p` and `φ : E₁ → E₂` an isogeny of elliptic curves over `K`,
-with dual `φ̂`. The images of the local Kummer maps
+Let $`K` be a finite extension of $`\mathbb{Q}_p` and $`\varphi : E_1 \to E_2` an isogeny of
+elliptic curves over $`K`, with dual $`\hat{\varphi}`. The images of the local Kummer maps
 
-`E₂(K) → H¹(K, E₁[φ])`,   `E₁(K) → H¹(K, E₂[φ̂])`
+$`E_2(K) \to H^1(K, E_1[\varphi])`,   $`E_1(K) \to H^1(K, E_2[\hat{\varphi}])`
 
-are the local conditions of the Selmer groups `Sel_φ` and `Sel_φ̂`. Under the perfect local Tate
-pairing `H¹(K, E₁[φ]) × H¹(K, E₂[φ̂]) → ℤ/deg φ` (`TauCeti.Isogeny.localTateKerWeilPairing`) they
-are orthogonal (`TauCeti.Isogeny.localTateKerWeilPairing_eq_zero_of_mem_range_kummerMap`). This file
-shows that each is the **exact annihilator** of the other: the Kummer image of `φ` is the set of
-classes pairing to zero with the Kummer image of `φ̂`. This holds at every place of residue
-characteristic `p`, including when `p` divides `deg φ`.
+are the local conditions of the Selmer groups $`\operatorname{Sel}_{\varphi}` and
+$`\operatorname{Sel}_{\hat{\varphi}}`. Under the perfect local Tate pairing
+$`H^1(K, E_1[\varphi]) \times H^1(K, E_2[\hat{\varphi}]) \to \mathbb{Z}/\deg \varphi`
+({name}`TauCeti.Isogeny.localTateKerWeilPairing`) they are orthogonal
+({name}`TauCeti.Isogeny.localTateKerWeilPairing_eq_zero_of_mem_range_kummerMap`). This file shows
+that each is the *exact annihilator* of the other: the Kummer image of $`\varphi` is the set of
+classes pairing to zero with the Kummer image of $`\hat{\varphi}`. This holds at every place of
+residue characteristic $`p`, including when $`p` divides $`\deg \varphi`.
 
-By the counting criterion for perfect pairings into `ℤ/n`
-(`AddMonoidHom.eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_zmod`), orthogonality
-upgrades to exact annihilation once the orders of the two Kummer images multiply to the order of
-`H¹(K, E₁[φ])`. With `n = deg φ`, the image of the Kummer map of `φ` has order
-`[E₂(K) : φ E₁(K)]`, and over a nonarchimedean local field
+By the counting criterion for perfect pairings into $`\mathbb{Z}/n`
+({name}`AddMonoidHom.eq_ker_compl₂_subtype_iff_forall_eq_zero_and_natCard_mul_eq_zmod`),
+orthogonality upgrades to exact annihilation once the orders of the two Kummer images multiply to
+the order of $`H^1(K, E_1[\varphi])`. With $`n = \deg \varphi`, the image of the Kummer map of
+$`\varphi` has order $`[E_2(K) : \varphi E_1(K)]`, and over a nonarchimedean local field
 
-`[E₂(K) : φ E₁(K)] · [E₁(K) : φ̂ E₂(K)] = #E₁(K)[φ] · #E₂(K)[φ̂] · #(𝒪[K] ⧸ n 𝒪[K])`
+$`[E_2(K) : \varphi E_1(K)] \cdot [E_1(K) : \hat{\varphi} E_2(K)] = \#E_1(K)[\varphi] \cdot \#E_2(K)[\hat{\varphi}] \cdot \#(\mathcal{O}[K] / n \mathcal{O}[K])`
 
-(`index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField` in the
-namespace `TauCeti.Isogeny.Hom`), where the last factor is `p ^ ([K : ℚ_p] · v_p(n))`. Tate's
-local Euler characteristic formula and local duality give the same value for `#H¹(K, E₁[φ])`
-(`TauCeti.Isogeny.natCard_H1_kerCoeff`).
+({name (full := TauCeti.Isogeny.Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField)}`index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul_of_localField`
+in the namespace {name}`TauCeti.Isogeny.Hom`), where the last factor is
+$`p^{[K : \mathbb{Q}_p] \cdot v_p(n)}`. Tate's local Euler characteristic formula and local duality
+give the same value for $`\#H^1(K, E_1[\varphi])` ({name}`TauCeti.Isogeny.natCard_H1_kerCoeff`).
 
-Together with the archimedean case (`WeilPairing.Archimedean`) and global reciprocity
-(`WeilPairing.Reciprocity`), these are the local inputs of Cassels' formula for the ratio of the
-orders of `Sel_φ` and `Sel_φ̂`.
+Together with the archimedean case (the archimedean Weil pairing file) and global reciprocity
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Reciprocity`),
+these are the local inputs of Cassels' formula for the ratio of the orders of
+$`\operatorname{Sel}_{\varphi}` and $`\operatorname{Sel}_{\hat{\varphi}}`.
 
 ## Main results
 
-All in the namespace `TauCeti.Isogeny`:
+All in the namespace {name}`TauCeti.Isogeny`:
 
-* `natCard_localKummerCondition_mul_dual_eq_natCard_H1`: the local conditions of `φ`
-  and `φ̂` have orders multiplying to `#H¹(K, E₁[φ])`.
-* `localKummerCondition_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype`: the local
-  condition of `φ` is the exact annihilator of that of `φ̂`.
-* `range_kummerMap_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype`: the same for the Kummer
-  images.
+* {forward (full := TauCeti.Isogeny.natCard_localKummerCondition_mul_dual_eq_natCard_H1)}`natCard_localKummerCondition_mul_dual_eq_natCard_H1`:
+  the local conditions of $`\varphi` and $`\hat{\varphi}` have orders multiplying to
+  $`\#H^1(K, E_1[\varphi])`.
+* {forward (full := TauCeti.Isogeny.localKummerCondition_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype)}`localKummerCondition_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype`:
+  the local condition of $`\varphi` is the exact annihilator of that of $`\hat{\varphi}`.
+* {forward (full := TauCeti.Isogeny.range_kummerMap_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype)}`range_kummerMap_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype`:
+  the same for the Kummer images.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Theorems 2.1 and 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Theorems 2.1 and 2.8.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 -/
 
 public section
@@ -80,13 +87,15 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 include p
 
-/-- **The local conditions of an isogeny and of its dual have complementary orders**: over a
-finite extension `K` of `ℚ_p`, the local conditions `H¹_φ(K) ⊆ H¹(K, E₁[φ])` and
-`H¹_φ̂(K) ⊆ H¹(K, E₂[φ̂])`, the kernels of the maps to `H¹(K, E₁)` and `H¹(K, E₂)`, satisfy
+/-- *The local conditions of an isogeny and of its dual have complementary orders*: over a finite
+extension {lean}`K` of $`\mathbb{Q}_p`, the local conditions
+$`H^1_{\varphi}(K) \subseteq H^1(K, E_1[\varphi])` and
+$`H^1_{\hat{\varphi}}(K) \subseteq H^1(K, E_2[\hat{\varphi}])`, the kernels of the maps to
+$`H^1(K, E_1)` and $`H^1(K, E_2)`, satisfy
 
-`#H¹_φ(K) · #H¹_φ̂(K) = #H¹(K, E₁[φ])`.
+$`\#H^1_{\varphi}(K) \cdot \#H^1_{\hat{\varphi}}(K) = \#H^1(K, E_1[\varphi])`.
 
-The residue characteristic `p` may divide `deg φ`. -/
+The residue characteristic {lean}`p` may divide $`\deg \varphi`. -/
 theorem natCard_localKummerCondition_mul_dual_eq_natCard_H1 :
     Nat.card φ.localKummerCondition *
       Nat.card φ.dual.localKummerCondition =
@@ -104,10 +113,11 @@ theorem natCard_localKummerCondition_mul_dual_eq_natCard_H1 :
     ← φ.dual.range_kummerMap, natCard_range_kummerMap,
     natCard_range_kummerMap, h, φ.natCard_H1_kerCoeff p]
 
-/-- **The local condition of an isogeny is the exact annihilator of that of its dual**: over a
-finite extension `K` of `ℚ_p`, a class in `H¹(K, E₁[φ])` lies in the local condition of `φ`, the
-kernel of the map to `H¹(K, E₁)`, exactly when its local Tate pairing with every class in the local
-condition of `φ̂` vanishes. The residue characteristic `p` may divide `deg φ`. -/
+/-- *The local condition of an isogeny is the exact annihilator of that of its dual*: over a finite
+extension {lean}`K` of $`\mathbb{Q}_p`, a class in $`H^1(K, E_1[\varphi])` lies in the local
+condition of {lean}`φ`, the kernel of the map to $`H^1(K, E_1)`, exactly when its local Tate pairing
+with every class in the local condition of $`\hat{\varphi}` vanishes. The residue characteristic
+{lean}`p` may divide $`\deg \varphi`. -/
 theorem localKummerCondition_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype :
     haveI := FinitePadicExtension.charZero K p
     φ.localKummerCondition =
@@ -131,10 +141,10 @@ theorem localKummerCondition_eq_ker_compl₂_localTateKerWeilPairing_dual_subtyp
   rw [← φ.dual.range_kummerMap] at hb
   exact φ.localTateKerWeilPairing_eq_zero_of_mem_range_kummerMap hn ha hb
 
-/-- **The Kummer image of an isogeny is the exact annihilator of that of its dual**: over a finite
-extension `K` of `ℚ_p`, the image of `E₂(K)` in `H¹(K, E₁[φ])` consists of the classes whose local
-Tate pairing with the image of `E₁(K)` in `H¹(K, E₂[φ̂])` vanishes. The residue characteristic `p`
-may divide `deg φ`. -/
+/-- *The Kummer image of an isogeny is the exact annihilator of that of its dual*: over a finite
+extension {lean}`K` of $`\mathbb{Q}_p`, the image of $`E_2(K)` in $`H^1(K, E_1[\varphi])` consists
+of the classes whose local Tate pairing with the image of $`E_1(K)` in $`H^1(K, E_2[\hat{\varphi}])`
+vanishes. The residue characteristic {lean}`p` may divide $`\deg \varphi`. -/
 theorem range_kummerMap_eq_ker_compl₂_localTateKerWeilPairing_dual_subtype [DecidableEq K] :
     haveI := FinitePadicExtension.charZero K p
     letI := (φ.isSeparable_dual_and_self_iff.mpr (Nat.cast_ne_zero.mpr φ.degree_ne_zero)).2

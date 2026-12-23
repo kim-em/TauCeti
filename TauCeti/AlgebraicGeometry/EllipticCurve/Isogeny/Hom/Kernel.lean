@@ -8,25 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Kernel
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point kernels of isogenies
 
 For an isogeny of elliptic curves over any field, translation by a rational point fixes
 every pulled-back function exactly when the isogeny sends the point to zero
-(`TauCeti.Isogeny.mem_ker_iff_pointMap_eq_zero`). Indeed, over the function field of the
+({forward}`TauCeti.Isogeny.mem_ker_iff_pointMap_eq_zero`). Indeed, over the function field of the
 source, the image of the translated generic point is the sum of the image of the generic
 point and the image of the rational point
-(`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_translatedGenericPoint`). Equivalently,
+({forward}`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_translatedGenericPoint`). Equivalently,
 translation by the rational point adds its base-changed image to the tautological point
-(`TauCeti.Isogeny.Hom.map_translation_tautologicalPoint`).
+({forward}`TauCeti.Isogeny.Hom.map_translation_tautologicalPoint`).
 
 The translation kernel is therefore the kernel on rational points transported to the
-trivial base change (`TauCeti.Isogeny.ker_eq_map_ker_pointMapHom`).
+trivial base change ({forward}`TauCeti.Isogeny.ker_eq_map_ker_pointMapHom`).
 
-For a separable isogeny over a separably closed field, the action on rational points
-agrees with the class-group map `Isogeny.toPointHom`. Under these hypotheses the two
-kernel comparisons give `mem_ker_iff_toPointHom_eq_zero` and `ker_eq_map_ker_toPointHom`.
+For a separable isogeny over a separably closed field, the action on rational points agrees with the
+class-group map {name (full := TauCeti.Isogeny.toPointHom)}`Isogeny.toPointHom`. Under these
+hypotheses the two kernel comparisons give
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel")}`TauCeti.Isogeny.mem_ker_iff_toPointHom_eq_zero`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel")}`TauCeti.Isogeny.ker_eq_map_ker_toPointHom`.
 -/
 
 public section
@@ -39,7 +45,7 @@ variable {F : Type*} [Field F] [DecidableEq F]
   {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
 
 /-- Over the source function field, a morphism sends the generic point translated by
-`P` to its tautological point translated by the image of `P`. -/
+{lean}`P` to its tautological point translated by the image of {lean}`P`. -/
 theorem Hom.pointMap_map_algebraMap_translatedGenericPoint (f : Hom W₁ W₂) (P : W₁.Point) :
     (f.map (algebraMap F W₁.FunctionField)).pointMap
         (translatedGenericPoint W₁ (Point.equivBaseChangeSelf W₁ P)) =
@@ -50,7 +56,8 @@ theorem Hom.pointMap_map_algebraMap_translatedGenericPoint (f : Hom W₁ W₂) (
   -- The sum on the base change is the point sum on the curve mapped along the algebra map.
   exact (f.map (algebraMap F W₁.FunctionField)).pointMap_add _ _
 
-/-- Translation by `P` adds the base change of `f(P)` to the tautological point of `f`. -/
+/-- Translation by {lean}`P` adds the base change of $`f(P)` to the tautological point of {lean}`f`.
+-/
 theorem Hom.map_translation_tautologicalPoint (f : Hom W₁ W₂) (P : W₁.Point) :
     Point.map (translation W₁ (Point.equivBaseChangeSelf W₁ P)).toAlgHom f.tautologicalPoint =
       f.tautologicalPoint + Point.baseChange F W₁.FunctionField

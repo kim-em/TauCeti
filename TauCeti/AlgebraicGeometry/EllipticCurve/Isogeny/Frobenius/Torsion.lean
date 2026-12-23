@@ -9,33 +9,36 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Reduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Determinant
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius on torsion
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements, and `K` an extension of
-`F`. The base-changed `q`-power Frobenius `π` of `W⁄K` (`TauCeti.Isogeny.baseChangeFrobenius`)
-acts on the points of `W` over `K` as the `q`-power map on coordinates. When `K` is algebraic over
-`F`, that map is the Frobenius automorphism `σ` of `K` over `F`, so on `N`-torsion `π` acts as the
-Galois automorphism `σ`.
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements, and $`K` an extension of
+$`F`. The base-changed $`q`-power Frobenius $`\pi` of $`W/K`
+({name}`TauCeti.Isogeny.baseChangeFrobenius`) acts on the points of $`W` over $`K` as the $`q`-power
+map on coordinates. When $`K` is algebraic over $`F`, that map is the Frobenius automorphism
+$`\sigma` of $`K` over $`F`, so on $`N`-torsion $`\pi` acts as the Galois automorphism $`\sigma`.
 
-When `K` is separably closed and `N` is invertible in `K`, the determinant of the action of `π` on
-`E[N]` is `q = deg π` modulo `N` (Silverman III.8.6): base change preserves the degree, so this is a
-case of `TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny`. It is the determinant of the
-Frobenius matrix in the Weil-pairing proof of the Hasse bound.
+When $`K` is separably closed and $`N` is invertible in $`K`, the determinant of the action of
+$`\pi` on $`E[N]` is $`q = \deg \pi` modulo $`N` (Silverman III.8.6): base change preserves the
+degree, so this is a case of {name}`TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny`. It is the
+determinant of the Frobenius matrix in the Weil-pairing proof of the Hasse bound.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.pointMap_ofIsogeny_baseChangeFrobenius`: `π` acts on points as the
-  `q`-power map on coordinates.
-* `TauCeti.Isogeny.Hom.torsionLinearMap_ofIsogeny_baseChangeFrobenius_apply`: over an algebraic
-  extension, `π` acts on `N`-torsion as the Frobenius automorphism.
-* `TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny_baseChangeFrobenius`: the determinant of
-  the action of `π` on `E[N]` is `q` modulo `N`.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_baseChangeFrobenius`: $`\pi` acts on points as
+  the $`q`-power map on coordinates.
+* {forward}`TauCeti.Isogeny.Hom.torsionLinearMap_ofIsogeny_baseChangeFrobenius_apply`: over an
+  algebraic extension, $`\pi` acts on $`N`-torsion as the Frobenius automorphism.
+* {forward}`TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny_baseChangeFrobenius`: the determinant
+  of the action of $`\pi` on $`E[N]` is $`q` modulo $`N`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1 and III.8.6.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1 and III.8.6.
 -/
 
 public section
@@ -51,8 +54,8 @@ section Fintype
 
 variable [Fintype F]
 
-/-- **The Frobenius acts on points as the `q`-power map on coordinates**:
-`π (x, y) = (x ^ q, y ^ q)`. -/
+/-- *The Frobenius acts on points as the $`q`-power map on coordinates*:
+$`\pi (x, y) = (x^q, y^q)`. -/
 @[simp]
 theorem pointMap_ofIsogeny_baseChangeFrobenius (P : (W⁄K).toAffine.Point) :
     (ofIsogeny (baseChangeFrobenius K W)).pointMap P =
@@ -63,8 +66,8 @@ theorem pointMap_ofIsogeny_baseChangeFrobenius (P : (W⁄K).toAffine.Point) :
 
 variable [Algebra.IsAlgebraic F K]
 
-/-- **Over an algebraic extension, the Frobenius acts on `N`-torsion as the Frobenius
-automorphism** `FiniteField.frobeniusAlgEquivOfAlgebraic F K`. -/
+/-- *Over an algebraic extension, the Frobenius acts on {lean}`N`-torsion as the Frobenius
+automorphism* {lean}`FiniteField.frobeniusAlgEquivOfAlgebraic F K`. -/
 @[simp]
 theorem torsionLinearMap_ofIsogeny_baseChangeFrobenius_apply (N : ℕ)
     (P : AddSubgroup.torsionBy (W⁄K).toAffine.Point (N : ℤ)) :
@@ -80,8 +83,10 @@ end Fintype
 
 variable [Finite F] [IsSepClosed K] {N : ℕ}
 
-/-- **The determinant of the action of the Frobenius on `E[N]` is `q = #F` modulo `N`**, over a
-separably closed extension `K` of the finite base `F` in which `N` is invertible. -/
+/-- *The determinant of the action of the Frobenius on $`E[N]` is $`q = \#F` modulo {lean}`N`*, over
+a separably closed extension {lean}`K` of the finite base {lean}`F` in which {lean}`N` is
+invertible.
+-/
 theorem det_torsionLinearMap_ofIsogeny_baseChangeFrobenius (hN : (N : K) ≠ 0) :
     LinearMap.det ((ofIsogeny (baseChangeFrobenius K W)).torsionLinearMap N) = Nat.card F := by
   have : NeZero N := ⟨by rintro rfl; exact hN Nat.cast_zero⟩

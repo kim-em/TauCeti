@@ -17,40 +17,48 @@ import TauCeti.FieldTheory.FunctionField.AffineModel.Prime
 import Mathlib.RingTheory.Valuation.Integral
 -- Proof-only: `Valuation.IsTrivialOn.comap`, triviality on `F` restricted along the pullback.
 import TauCeti.RingTheory.Valuation.IsTrivialOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal of a point in the intermediate ring of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny, and `P = (x, y)` an affine point of `W₁`, with ideal
-`⟨X - x, Y - y⟩` of `W₁.CoordinateRing`. The intermediate ring of `φ` sits between that coordinate
-ring and `W₁.FunctionField`; geometrically it is the ring of functions regular away from the fibre
-`φ⁻¹(O₂)`. Extending the ideal of `P` into it therefore depends only on whether `P` lies in that
-fibre:
+Let $`\varphi : W_1 \to W_2` be an isogeny, and $`P = (x, y)` an affine point of $`W_1`, with ideal
+$`\langle X - x, Y - y\rangle` of the coordinate ring
+{name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_1`. The intermediate
+ring of $`\varphi` sits between that coordinate ring and the function field of $`W_1`;
+geometrically it is the ring of
+functions regular away from the fibre $`\varphi^{-1}(O_2)`. Extending the ideal of $`P` into it
+therefore depends only on whether $`P` lies in that fibre:
 
-* if `P` lies over `O₂` — the pulled-back coordinate `φ^* x₂` has a pole at `P` — the extended
-  ideal is the unit ideal, since the intermediate ring contains `φ^* x₂`;
-* otherwise the whole intermediate ring lies in the valuation ring of `P`, so the valuation of `P`
+* if $`P` lies over $`O_2` — the pulled-back coordinate $`\varphi^* x_2` has a pole at $`P` — the
+  extended ideal is the unit ideal, since the intermediate ring contains $`\varphi^* x_2`;
+* otherwise the whole intermediate ring lies in the valuation ring of $`P`, so the valuation of $`P`
   is that of a height one prime of the intermediate ring, and the extended ideal is that prime.
 
-These are the two cases of the ideal extension that `TauCeti.Isogeny.pushClass` performs before
-taking the relative norm down to `W₂.CoordinateRing`, which is how the class-group point map
-`TauCeti.Isogeny.toPointHom` evaluates at `P`.
+These are the two cases of the ideal extension that
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PushClass")}`TauCeti.Isogeny.pushClass`
+performs before taking the relative norm down to the coordinate ring of $`W_2`, which is how the
+class-group point map
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Basic")}`TauCeti.Isogeny.toPointHom`
+evaluates at $`P`.
 
 ## Main results
 
-* `TauCeti.Isogeny.map_XYIdeal_eq_top_of_one_lt_valuation`: the ideal of a point over `O₂` extends
-  to the unit ideal.
-* `TauCeti.Isogeny.valuation_pullback_le_one_of_isEquiv_comap_pointPlace`: if the place of a point
-  restricts along `φ^*` to the place of a point of the target, then `φ^*` of any regular function
-  has no pole there.
-* `TauCeti.Isogeny.valuation_le_one_of_valuation_pullback_X_le_one`: the intermediate ring lies in
-  the valuation ring of any other point.
-* `TauCeti.Isogeny.map_XYIdeal_eq_asIdeal_of_valuation_eq`: the ideal of such a point extends to the
-  prime of the intermediate ring carrying its valuation.
+* {forward}`TauCeti.Isogeny.map_XYIdeal_eq_top_of_one_lt_valuation`: the ideal of a point over
+  $`O_2` extends to the unit ideal.
+* {forward}`TauCeti.Isogeny.valuation_pullback_le_one_of_isEquiv_comap_pointPlace`: if the place of
+  a point restricts along $`\varphi^*` to the place of a point of the target, then $`\varphi^*` of
+  any regular function has no pole there.
+* {forward}`TauCeti.Isogeny.valuation_le_one_of_valuation_pullback_X_le_one`: the intermediate ring
+  lies in the valuation ring of any other point.
+* {forward}`TauCeti.Isogeny.map_XYIdeal_eq_asIdeal_of_valuation_eq`: the ideal of such a point
+  extends to the prime of the intermediate ring carrying its valuation.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.3.
 -/
 
 public section
@@ -64,7 +72,7 @@ namespace Isogeny
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂)
 
 /-- The source coordinate ring, the intermediate ring and the source function field form a scalar
-tower, for the algebra structure `toIntermediateRing` induces. -/
+tower, for the algebra structure {name}`toIntermediateRing` induces. -/
 private theorem isScalarTower_toIntermediateRing :
     letI := φ.toIntermediateRing.toAlgebra
     IsScalarTower W₁.CoordinateRing φ.intermediateRing W₁.FunctionField :=
@@ -76,10 +84,12 @@ variable [IsIntegrallyClosed W₁.CoordinateRing]
 local instance : IsDedekindDomain W₁.CoordinateRing :=
   W₁.isDedekindDomain_coordinateRing_of_isIntegrallyClosed
 
-/-- **The ideal of a point over `O₂` extends to the unit ideal of the intermediate ring.** If the
-pulled-back coordinate `φ^* x₂` has a pole at the affine point `(x, y)` of `W₁`, that is, if the
-point lies in the fibre of `φ` over the point at infinity of `W₂`, then `⟨X - x, Y - y⟩` generates
-the unit ideal, the intermediate ring containing `φ^* x₂`. -/
+/-- *The ideal of a point over $`O_2` extends to the unit ideal of the intermediate ring.* If the
+pulled-back coordinate $`\varphi^* x_2` has a pole at the affine point $`(x, y)` of {lean}`W₁`, that
+is, if the point lies in the fibre of {lean}`φ` over the point at infinity of {lean}`W₂`, then
+$`\langle X - x, Y - y\rangle` generates the unit ideal, the intermediate ring containing
+$`\varphi^* x_2`.
+-/
 theorem map_XYIdeal_eq_top_of_one_lt_valuation {x y : F} (h : W₁.Equation x y)
     (hP : 1 < (CoordinateRing.pointPlace h).valuation W₁.FunctionField
       (φ.pullback (algebraMap F[X] W₂.CoordinateRing X))) :
@@ -93,9 +103,10 @@ theorem map_XYIdeal_eq_top_of_one_lt_valuation {x y : F} (h : W₁.Equation x y)
   have key := (CoordinateRing.pointPlace h).map_asIdeal_eq_top_of_one_lt_valuation hb
   rwa [CoordinateRing.pointPlace_asIdeal, RingHom.algebraMap_toAlgebra] at key
 
-/-- If the place of the affine point `P = (x, y)` of `W₁` restricts along `φ^*` to the place of the
-affine point `Q = (x', y')` of `W₂`, then `φ^* r` has no pole at `P` for every regular function `r`
-on the affine part of `W₂`, because `r` has none at `Q`. -/
+/-- If the place of the affine point $`P = (x, y)` of {lean}`W₁` restricts along $`\varphi^*` to the
+place of the affine point $`Q = (x', y')` of {lean}`W₂`, then $`\varphi^* r` has no pole at $`P` for
+every regular function {lean}`r` on the affine part of {lean}`W₂`, because {lean}`r` has none at
+$`Q`. -/
 theorem valuation_pullback_le_one_of_isEquiv_comap_pointPlace [W₂.IsElliptic] {x y : F}
     (h : W₁.Equation x y) {x' y' : F} (h' : W₂.Equation x' y')
     (hP : (((CoordinateRing.pointPlace h).valuation W₁.FunctionField).comap
@@ -108,10 +119,10 @@ theorem valuation_pullback_le_one_of_isEquiv_comap_pointPlace [W₂.IsElliptic] 
     fieldPullback_algebraMap] at hQ
   exact hQ
 
-/-- **The intermediate ring lies in the valuation ring of a point off the fibre over `O₂`.** If
-`φ^* x₂` has no pole at the affine point `(x, y)` of `W₁`, then neither has any function pulled
-back from `W₂`, the coordinate ring of `W₂` being integral over `F[x₂]`; nor, by integrality, has
-any element of the intermediate ring. -/
+/-- *The intermediate ring lies in the valuation ring of a point off the fibre over $`O_2`.* If
+$`\varphi^* x_2` has no pole at the affine point $`(x, y)` of {lean}`W₁`, then neither has any
+function pulled back from {lean}`W₂`, the coordinate ring of {lean}`W₂` being integral over
+$`F[x_2]`; nor, by integrality, has any element of the intermediate ring. -/
 theorem valuation_le_one_of_valuation_pullback_X_le_one {x y : F} (h : W₁.Equation x y)
     (hP : (CoordinateRing.pointPlace h).valuation W₁.FunctionField
       (φ.pullback (algebraMap F[X] W₂.CoordinateRing X)) ≤ 1) (b : φ.intermediateRing) :
@@ -141,12 +152,12 @@ theorem valuation_le_one_of_valuation_pullback_X_le_one {x y : F} (h : W₁.Equa
     ((φ.mem_intermediateRing_iff _).mp b.property).tower_top
   exact (Valuation.Integers.isIntegral_iff_v_le_one (Valuation.integer.integers w)).mp hint
 
-/-- **The ideal of a point extends to the prime of the intermediate ring at that point.** If the
-height one prime `𝔓` of the intermediate ring has the valuation of the affine point `(x, y)` of
-`W₁` — so the point does not lie over `O₂` — then `⟨X - x, Y - y⟩` extends to `𝔓` exactly, with
-no ramification. Every point off the fibre over `O₂` has such a prime, by
-`valuation_le_one_of_valuation_pullback_X_le_one` and
-`Valuation.existsUnique_heightOneSpectrum_valuation_eq`. -/
+/-- *The ideal of a point extends to the prime of the intermediate ring at that point.* If the
+height one prime {lean}`𝔓` of the intermediate ring has the valuation of the affine point $`(x, y)`
+of {lean}`W₁` — so the point does not lie over $`O_2` — then $`\langle X - x, Y - y\rangle` extends
+to {lean}`𝔓` exactly, with no ramification. Every point off the fibre over $`O_2` has such a prime,
+by {name}`valuation_le_one_of_valuation_pullback_X_le_one` and
+{name}`Valuation.existsUnique_heightOneSpectrum_valuation_eq`. -/
 theorem map_XYIdeal_eq_asIdeal_of_valuation_eq [IsDedekindDomain φ.intermediateRing] {x y : F}
     (h : W₁.Equation x y) (𝔓 : HeightOneSpectrum φ.intermediateRing)
     (h𝔓 : 𝔓.valuation W₁.FunctionField =

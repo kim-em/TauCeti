@@ -13,6 +13,9 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function-field pullbacks of isogenies
@@ -24,48 +27,63 @@ source coordinate algebraic as well, against its transcendence. Injectivity is t
 observation that a nonzero element of the kernel has a nonzero norm over the target's polynomial
 subring, and that norm is a polynomial relation killing the pulled-back coordinate.
 
-That extension is what lets isogenies be composed: a coordinate pullback lands in a *function*
-field, so composing two of them needs the outer one extended across the inner one's fraction
-field. `TauCeti.Isogeny.comp` therefore lives here rather than beside `TauCeti.Isogeny.id` in
-`Isogeny/Basic.lean` — this is the first file where it can be stated.
+That extension is what lets isogenies be composed: a coordinate pullback lands in a _function_
+field, so composing two of them needs the outer one extended across the inner one's fraction field.
+{forward}`TauCeti.Isogeny.comp` therefore lives here rather than beside {name}`TauCeti.Isogeny.id`
+in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic` — this is the first file where it
+can be stated.
 
 ## Main results
 
-* `TauCeti.Isogeny.transcendental_pullback_X`: the pullback of the affine coordinate `x` is
-  transcendental over the base field. This is the nonconstancy step, and the source of a
+* {forward}`TauCeti.Isogeny.transcendental_pullback_X`: the pullback of the affine coordinate $`x`
+  is transcendental over the base field. This is the nonconstancy step, and the source of a
   transcendental element inside the pulled-back function field.
-* `TauCeti.Isogeny.pullback_injective`: a coordinate pullback satisfying `MapsInfinity` is
-  injective.
-* `TauCeti.Isogeny.fieldPullback`: the induced embedding of function fields.
-* `TauCeti.Isogeny.comap_fieldPullback_apply_algebraMap`: a valuation restricted along the
+* {forward}`TauCeti.Isogeny.pullback_injective`: a coordinate pullback satisfying
+  {name}`TauCeti.CoordinatePullback.MapsInfinity` is injective.
+* {forward}`TauCeti.Isogeny.fieldPullback`: the induced embedding of function fields.
+* {forward}`TauCeti.Isogeny.comap_fieldPullback_apply_algebraMap`: a valuation restricted along the
   pullback, evaluated on an affine function of the target, is the valuation of its coordinate
   pullback.
-* `TauCeti.Isogeny.comp`: composition of isogenies, with `TauCeti.Isogeny.comp_fieldPullback`
-  its function-field law and `TauCeti.Isogeny.id_comp`, `TauCeti.Isogeny.comp_id`,
-  `TauCeti.Isogeny.comp_assoc` the unit and associativity laws. The pointedness obligation is
-  discharged privately when `comp` is defined.
-* `TauCeti.Isogeny.isScalarTower_fieldPullback`: the three pullbacks of a composite make
-  `F(W₃) ⊆ F(W₂) ⊆ F(W₁)` a scalar tower — the shared opening of the multiplicativity-under-
-  composition proofs in `Isogeny/Degree.lean` and `Isogeny/Separability.lean`.
-* `TauCeti.Isogeny.comp_right_injective` and `TauCeti.Isogeny.comp_right_inj`: precomposition
-  by a fixed isogeny is injective. Equivalently, a factorisation `ψ = λ.comp φ` through a fixed
-  `φ` determines its factor `λ` uniquely — the uniqueness half of factoring an isogeny, reached
-  without the group structure on `Hom` that Silverman's subtraction argument uses.
+* {forward}`TauCeti.Isogeny.comp`: composition of isogenies, with
+  {forward}`TauCeti.Isogeny.comp_fieldPullback` its function-field law and
+  {forward}`TauCeti.Isogeny.id_comp`, {forward}`TauCeti.Isogeny.comp_id`,
+  {forward}`TauCeti.Isogeny.comp_assoc` the unit and associativity laws. The pointedness obligation
+  is discharged privately when {forward (full := TauCeti.Isogeny.comp)}`comp` is defined.
+* {forward}`TauCeti.Isogeny.isScalarTower_fieldPullback`: the three pullbacks of a composite make
+  $`F(W_3) \subseteq F(W_2) \subseteq F(W_1)` a scalar tower — the shared opening of the
+  multiplicativity-under- composition proofs in
+  {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree` and
+  {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Separability`.
+* {forward}`TauCeti.Isogeny.comp_right_injective` and {forward}`TauCeti.Isogeny.comp_right_inj`:
+  precomposition by a fixed isogeny is injective. Equivalently, a factorisation
+  $`\psi = \lambda \circ \varphi` through a fixed $`\varphi` determines its factor $`\lambda`
+  uniquely — the uniqueness half of factoring an isogeny, reached without the group structure on
+  $`\operatorname{Hom}` that Silverman's subtraction argument uses.
 
-Adapted from the AINTLIB project (`github.com/CBirkbeck/AINTLIB`, at revision
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache 2.0 per the source file's header, by Chris
-Birkbeck): `projects/HasseWeil/HasseWeil/EC/IsogenyAG/CanonicalDual.lean`, declaration
-`Isogeny.compose_right_cancel`. The source states it for an isogeny structure that carries the
-point map as an independent field, so its proof passes through `ext_toCurveMap`; here an isogeny
-is determined by its pullback, so pullback extensionality suffices.
+Adapted from the AINTLIB project ([github.com/CBirkbeck/AINTLIB][AINTLIB], at revision
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache 2.0 per the source file's
+header, by Chris Birkbeck):
+[projects/HasseWeil/HasseWeil/EC/IsogenyAG/CanonicalDual.lean][CanonicalDual], declaration
+[Isogeny.compose_right_cancel][CanonicalDual-102]. The source states it for an isogeny structure
+that carries the point map as an independent field, so its proof passes through the source's
+extensionality lemma for the point map; here an isogeny is determined by its pullback, so pullback
+extensionality suffices.
 
-The degree of an isogeny — the dimension of `W₁.FunctionField` over the image of `fieldPullback`
-— is `TauCeti.Isogeny.degree`, in `Isogeny/Degree.lean`; it is stated there rather than here
-because the finiteness that makes it honest is proved from `transcendental_pullback_X` together
+The degree of an isogeny — the dimension of $`F(W_1)` over the image of
+{forward (full := TauCeti.Isogeny.fieldPullback)}`fieldPullback` — is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree")}`TauCeti.Isogeny.degree`,
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree`; it is stated there
+rather than here because the finiteness that makes it honest is proved from
+{forward (full := TauCeti.Isogeny.transcendental_pullback_X)}`transcendental_pullback_X` together
 with the degree of the function field over the rational function field.
 
 The construction is the coordinate-ring form of D. Angdinata's function-field definition of an
-isogeny. The geometric interpretation is Silverman, *The Arithmetic of Elliptic Curves*, II.2.4.
+isogeny. The geometric interpretation is Silverman, _The Arithmetic of Elliptic Curves_, II.2.4.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[CanonicalDual]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/HasseWeil/HasseWeil/EC/IsogenyAG/CanonicalDual.lean
+[CanonicalDual-102]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/HasseWeil/HasseWeil/EC/IsogenyAG/CanonicalDual.lean#L102
 -/
 
 public section
@@ -117,10 +135,10 @@ private theorem isIntegral_pullback_of_isIntegral_X (φ : Isogeny W₁ W₂)
       (Polynomial.hom_eval₂ P (algebraMap F[X] W₂.CoordinateRing)
         φ.pullback.toRingHom a).symm.trans (by rw [hPa, map_zero])
 
-/-- **The pullback of the affine coordinate is transcendental.** If `φ^*x₂` were algebraic over
-`F`, then every pullback would be integral over `F`, because the target coordinate ring is
-integral over `F[x₂]`; pointedness would carry that to the source coordinate `x₁`, which is
-transcendental.
+/-- *The pullback of the affine coordinate is transcendental.* If $`\varphi^*x_2` were algebraic
+over {lean}`F`, then every pullback would be integral over {lean}`F`, because the target coordinate
+ring is integral over $`F[x_2]`; pointedness would carry that to the source coordinate $`x_1`, which
+is transcendental.
 
 This is the nonconstancy of an isogeny, in the form later files consume: it exhibits a
 transcendental element of the pulled-back function field, which is what makes the extension it
@@ -149,8 +167,8 @@ theorem transcendental_pullback_X (φ : Isogeny W₁ W₂) :
   exact hx₁_transcendental hx₁.isAlgebraic
 
 /-- The coordinate pullback of any isogeny of affine Weierstrass curves over a field is
-injective, by the general criterion `CoordinateRing.algHom_injective`: the pullback of the
-coordinate `x` is transcendental. -/
+injective, by the general criterion {name}`CoordinateRing.algHom_injective`: the pullback of the
+coordinate $`x` is transcendental. -/
 theorem pullback_injective (φ : Isogeny W₁ W₂) : Function.Injective φ.pullback :=
   WeierstrassCurve.Affine.CoordinateRing.algHom_injective φ.pullback <| by
     rw [WeierstrassCurve.Affine.CoordinateRing.mk_C_eq_algebraMap]
@@ -168,7 +186,7 @@ theorem fieldPullback_algebraMap (φ : Isogeny W₁ W₂) (x : W₂.CoordinateRi
     φ.fieldPullback (algebraMap W₂.CoordinateRing W₂.FunctionField x) = φ.pullback x := by
   simp [fieldPullback, IsFractionRing.liftAlgHom_apply]
 
-/-- **A restricted valuation, evaluated on an affine function of the target**: it is the value of
+/-- *A restricted valuation, evaluated on an affine function of the target*: it is the value of
 the pullback of that function. -/
 theorem comap_fieldPullback_apply_algebraMap (φ : Isogeny W₁ W₂) {Γ : Type*}
     [LinearOrderedCommGroupWithZero Γ] (v : Valuation W₁.FunctionField Γ)
@@ -177,13 +195,14 @@ theorem comap_fieldPullback_apply_algebraMap (φ : Isogeny W₁ W₂) {Γ : Type
       v (φ.pullback c) := by
   rw [Valuation.comap_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, fieldPullback_algebraMap]
 
-/-- **A ring homomorphism agreeing with an isogeny's coordinate pullback is its function-field
-pullback.** `W₂.FunctionField` is a fraction field of `W₂.CoordinateRing`, so a map out of it is
-determined by its restriction.
+/-- *A ring homomorphism agreeing with an isogeny's coordinate pullback is its function-field
+pullback.* {lean}`W₂.FunctionField` is a fraction field of {lean}`W₂.CoordinateRing`, so a map out
+of it is determined by its restriction.
 
-Stated for a bare `RingHom` rather than an `F`-algebra homomorphism, because that is the form a
-caller holds: the `algebraMap` of an `Algebra W₂.FunctionField W₁.FunctionField` instance carries
-no `F`-structure of its own. `fieldPullback_unique` is the `AlgHom` corollary. -/
+Stated for a bare {name}`RingHom` rather than an {lean}`F`-algebra homomorphism, because that is the
+form a caller holds: the {name}`algebraMap` of an {lean}`Algebra W₂.FunctionField W₁.FunctionField`
+instance carries no {lean}`F`-structure of its own. {forward}`fieldPullback_unique` is the
+{name}`AlgHom` corollary. -/
 theorem ringHom_eq_fieldPullback (φ : Isogeny W₁ W₂)
     (f : W₂.FunctionField →+* W₁.FunctionField)
     (hf : ∀ x : W₂.CoordinateRing,
@@ -193,7 +212,7 @@ theorem ringHom_eq_fieldPullback (φ : Isogeny W₁ W₂)
     (L := W₁.FunctionField) fun x ↦ (hf x).trans (fieldPullback_algebraMap φ x).symm
 
 /-- A function-field algebra homomorphism agreeing with an isogeny's coordinate pullback is its
-function-field pullback, the `AlgHom` corollary of `ringHom_eq_fieldPullback`. -/
+function-field pullback, the {name}`AlgHom` corollary of {name}`ringHom_eq_fieldPullback`. -/
 theorem fieldPullback_unique (φ : Isogeny W₁ W₂)
     (f : W₂.FunctionField →ₐ[F] W₁.FunctionField)
     (hf : ∀ x : W₂.CoordinateRing,
@@ -201,15 +220,15 @@ theorem fieldPullback_unique (φ : Isogeny W₁ W₂)
     f = φ.fieldPullback :=
   AlgHom.toRingHom_injective <| ringHom_eq_fieldPullback φ f.toRingHom hf
 
-/-- **A coordinate-level structure map forces the field-level one.** If an
-`Algebra W₂.CoordinateRing W₁.FunctionField` structure is the coordinate pullback, then any
-`Algebra W₂.FunctionField W₁.FunctionField` structure sitting in a tower over it is the
+/-- *A coordinate-level structure map forces the field-level one.* If an
+{lean}`Algebra W₂.CoordinateRing W₁.FunctionField` structure is the coordinate pullback, then any
+{lean}`Algebra W₂.FunctionField W₁.FunctionField` structure sitting in a tower over it is the
 function-field pullback.
 
 This is the bridge every consumer needs that holds a coordinate-level witness but must transport a
-property of the *extension* across it — finite-dimensionality, separability, or integrality of an
-element over `W₂.FunctionField`. Properties intrinsic to a ring, `IsIntegrallyClosed` among them,
-do not depend on this structure map and are not what it carries. -/
+property of the _extension_ across it — finite-dimensionality, separability, or integrality of an
+element over {lean}`W₂.FunctionField`. Properties intrinsic to a ring, {name}`IsIntegrallyClosed`
+among them, do not depend on this structure map and are not what it carries. -/
 theorem algebraMap_functionField_eq_fieldPullback (φ : Isogeny W₁ W₂)
     [Algebra W₂.CoordinateRing W₁.FunctionField] [Algebra W₂.FunctionField W₁.FunctionField]
     [IsScalarTower W₂.CoordinateRing W₂.FunctionField W₁.FunctionField]
@@ -218,12 +237,13 @@ theorem algebraMap_functionField_eq_fieldPullback (φ : Isogeny W₁ W₂)
   congrFun (congrArg DFunLike.coe (ringHom_eq_fieldPullback φ _ fun x ↦ by
     rw [← IsScalarTower.algebraMap_apply]; exact h x)) z
 
-/-- **The pullback-induced function-field algebra sits in a tower over the coordinate ring.** If
-`W₁.FunctionField` is a `W₂.CoordinateRing`-algebra through the coordinate pullback, then with the
-`W₂.FunctionField`-algebra structure induced by `fieldPullback` it is a tower over it.
+/-- *The pullback-induced function-field algebra sits in a tower over the coordinate ring.* If
+{lean}`W₁.FunctionField` is a {lean}`W₂.CoordinateRing`-algebra through the coordinate pullback,
+then with the {lean}`W₂.FunctionField`-algebra structure induced by {name}`fieldPullback` it is a
+tower over it.
 
-Not an instance, since both structures depend on `φ`: a consumer installs the function-field
-structure locally with `let _ := φ.fieldPullback.toRingHom.toAlgebra`. -/
+Not an instance, since both structures depend on {lean}`φ`: a consumer installs the function-field
+structure locally with {tactic}`let _ := φ.fieldPullback.toRingHom.toAlgebra`. -/
 theorem isScalarTower_coordinateRing_of_algebraMap_eq_pullback (φ : Isogeny W₁ W₂)
     [Algebra W₂.CoordinateRing W₁.FunctionField]
     (h : ∀ x, algebraMap W₂.CoordinateRing W₁.FunctionField x = φ.pullback x) :
@@ -248,13 +268,13 @@ variable (φ : Isogeny W₁ W₂) [Algebra W₂.FunctionField W₁.FunctionField
   (h : ∀ z, algebraMap W₂.FunctionField W₁.FunctionField z = φ.fieldPullback z)
 
 include h in
-/-- **The pullback is a tower map over the base field**: `fieldPullback` is an `F`-algebra map, so
-`F(W₁)` is an `F(W₂)`-algebra over `F`.
+/-- *The pullback is a tower map over the base field*: {name}`fieldPullback` is an {lean}`F`-algebra
+map, so $`F(W_1)` is an $`F(W_2)`-algebra over {lean}`F`.
 
-Not an instance — like the algebra structure it refines, it depends on `φ` — so a consumer installs
-it with `haveI := φ.isScalarTower_of_algebraMap_eq_fieldPullback h`. That is the opening of every
-argument that reads an invariant of `F(W₁)/F(W₂)` against the base field: the differential
-criterion for separability and the divisor pullback both begin with it. -/
+Not an instance — like the algebra structure it refines, it depends on {lean}`φ` — so a consumer
+installs it with {tactic}`haveI := φ.isScalarTower_of_algebraMap_eq_fieldPullback h`. That is the
+opening of every argument that reads an invariant of $`F(W_1)/F(W_2)` against the base field: the
+differential criterion for separability and the divisor pullback both begin with it. -/
 theorem isScalarTower_of_algebraMap_eq_fieldPullback :
     IsScalarTower F W₂.FunctionField W₁.FunctionField :=
   IsScalarTower.of_algebraMap_eq fun c ↦
@@ -264,9 +284,9 @@ end BaseFieldTower
 
 variable {W₃ : WeierstrassCurve.Affine F}
 
-/-- **Composition maps infinity to infinity**: the composite pullback of two isogenies again
-satisfies `CoordinatePullback.MapsInfinity`. Private: it exists to fill `comp`'s `mapsInfinity`
-field, and consumers read the same fact off `(ψ.comp φ).mapsInfinity`. -/
+/-- *Composition maps infinity to infinity*: the composite pullback of two isogenies again satisfies
+{name}`CoordinatePullback.MapsInfinity`. Private: it exists to fill {forward}`comp`'s
+{name}`mapsInfinity` field, and consumers read the same fact off {lean}`(ψ.comp φ).mapsInfinity`. -/
 private theorem mapsInfinity_comp (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W₂) :
     CoordinatePullback.MapsInfinity (φ.fieldPullback.comp ψ.pullback) := by
   rw [CoordinatePullback.mapsInfinity_iff]
@@ -282,13 +302,13 @@ private theorem mapsInfinity_comp (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W�
   simpa using ((CoordinatePullback.mapsInfinity_iff ψ.pullback).1 ψ.mapsInfinity a).map_of_comp_eq
     (RingHom.id W₃.CoordinateRing) φ.fieldPullback.toRingHom rfl
 
-/-- **Composition of isogenies**: pull back along `ψ` into `W₂.FunctionField`, then carry that
-across to `W₁.FunctionField` by `φ.fieldPullback`. -/
+/-- *Composition of isogenies*: pull back along {lean}`ψ` into {lean}`W₂.FunctionField`, then carry
+that across to {lean}`W₁.FunctionField` by {lean}`φ.fieldPullback`. -/
 noncomputable def comp (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W₂) : Isogeny W₁ W₃ where
   pullback := φ.fieldPullback.comp ψ.pullback
   mapsInfinity := mapsInfinity_comp ψ φ
 
-/-- The equation lemma for `comp`'s coordinate pullback: the definition's body is not exposed
+/-- The equation lemma for {name}`comp`'s coordinate pullback: the definition's body is not exposed
 across the module boundary, so this is how downstream modules compute with it. -/
 @[simp]
 theorem comp_pullback (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W₂) :
@@ -301,15 +321,20 @@ theorem comp_fieldPullback (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W₂) :
     (ψ.comp φ).fieldPullback = φ.fieldPullback.comp ψ.fieldPullback :=
   ((ψ.comp φ).fieldPullback_unique _ fun x ↦ by simp).symm
 
-/-- **The pullbacks of a composite isogeny form a scalar tower**: `F(W₃) ⊆ F(W₂) ⊆ F(W₁)`, the
-inclusions being the three function-field pullbacks. This is `comp_fieldPullback` read as a
-statement about algebra structures — the composite's pullback *is* the composite of the two, which
-is exactly the compatibility `IsScalarTower` asks for.
+/-- *The pullbacks of a composite isogeny form a scalar tower*:
+$`F(W_3) \subseteq F(W_2) \subseteq F(W_1)`, the inclusions being the three function-field
+pullbacks. This is {name}`comp_fieldPullback` read as a statement about algebra structures — the
+composite's pullback _is_ the composite of the two, which is exactly the compatibility
+{name}`IsScalarTower` asks for.
 
-The three `letI`s are part of the statement, because these algebra structures come from `AlgHom`s
-rather than from instances: a consumer installs the same three `let`s and this lemma then applies.
-It is the shared opening of every proof that an invariant is multiplicative under composition —
-`degree_comp`, `separableDegree_comp` and `inseparableDegree_comp` each begin with it. -/
+The three {tactic}`letI`s are part of the statement, because these algebra structures come from
+{name}`AlgHom`s rather than from instances: a consumer installs the same three {tactic}`let`s and
+this lemma then applies. It is the shared opening of every proof that an invariant is multiplicative
+under composition — {name}`degree_comp`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Separability")}`TauCeti.Isogeny.separableDegree_comp`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Separability")}`TauCeti.Isogeny.inseparableDegree_comp`
+each begin with it. -/
 theorem isScalarTower_fieldPullback (ψ : Isogeny W₂ W₃) (φ : Isogeny W₁ W₂) :
     letI := φ.fieldPullback.toRingHom.toAlgebra
     letI := ψ.fieldPullback.toRingHom.toAlgebra
@@ -334,7 +359,7 @@ theorem comp_id (φ : Isogeny W₁ W₂) : φ.comp (id W₁) = φ :=
   Isogeny.ext <| by simp
 
 /-- Composition of isogenies is associative; the right-associated form is the simp-normal one,
-as for `CategoryTheory.Category.assoc`. -/
+as for {name}`CategoryTheory.Category.assoc`. -/
 @[simp]
 theorem comp_assoc {W₄ : WeierstrassCurve.Affine F} (χ : Isogeny W₃ W₄) (ψ : Isogeny W₂ W₃)
     (φ : Isogeny W₁ W₂) : (χ.comp ψ).comp φ = χ.comp (ψ.comp φ) :=
@@ -349,7 +374,7 @@ theorem comp_right_injective (φ : Isogeny W₁ W₂) :
     simpa using congrArg Isogeny.pullback h
 
 /-- Two isogenies agree exactly when they agree after precomposition by a fixed isogeny. So a
-factorisation through a fixed `φ` determines its factor uniquely. -/
+factorisation through a fixed {lean}`φ` determines its factor uniquely. -/
 @[simp]
 theorem comp_right_inj {φ : Isogeny W₁ W₂} {ψ₁ ψ₂ : Isogeny W₂ W₃} :
     ψ₁.comp φ = ψ₂.comp φ ↔ ψ₁ = ψ₂ :=

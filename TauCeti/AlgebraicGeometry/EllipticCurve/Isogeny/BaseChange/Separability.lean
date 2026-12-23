@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Differential
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of isogenies under base change
@@ -17,21 +20,24 @@ This file proves that compatibility without first comparing the degrees of the o
 base-changed function-field extensions. Instead it uses the differential criterion: an isogeny is
 separable exactly when the pullback of the invariant differential is nonzero.
 
-For a field homomorphism `f : F →+* K`, the semilinear map on Kähler differentials
-`WeierstrassCurve.Affine.FunctionField.mapDifferential : Ω[F(W)/F] → Ω[K(W.map f)/K]` sends the
-invariant differential to the invariant differential and reflects zero. The commuting square
-`Isogeny.map_fieldPullback_map` then shows that it intertwines pullback by an isogeny with pullback
-by its base change.
+For a field homomorphism $`f` from $`F` to $`K`, the semilinear map on Kähler differentials
+$`\operatorname{mapDifferential} : \Omega[F(W)/F] \to \Omega[K(\operatorname{map}(W, f))/K]` sends
+the invariant differential to the invariant differential and reflects zero. The commuting square
+{name (full := TauCeti.Isogeny.map_fieldPullback_map)}`Isogeny.map_fieldPullback_map` then shows
+that it intertwines pullback by an isogeny with pullback by its base change.
 
 ## Main results
 
-* `TauCeti.Isogeny.mapDifferential_pullback_invariantDifferential`: base change commutes with the
-  pullback of the invariant differential.
-* `TauCeti.Isogeny.map_pullbackDifferential_invariantDifferential_eq_smul`: if `φ^*ω₂ = c ω₁`, the
-  base change of `φ` along `f` pulls the invariant differential back to `f c` times it.
-* `TauCeti.Isogeny.isSeparable_map_iff`: an isogeny is separable if and only if its base change is.
-* `TauCeti.Isogeny.isSeparable_baseChange`: the base change `φ.baseChange K` of a separable
-  isogeny is separable, as an instance.
+* {forward}`TauCeti.Isogeny.mapDifferential_pullback_invariantDifferential`: base change commutes
+  with the pullback of the invariant differential.
+* {forward}`TauCeti.Isogeny.map_pullbackDifferential_invariantDifferential_eq_smul`: if
+  $`\varphi^*\omega_2 = c\,\omega_1`, the base change of $`\varphi` along $`f` pulls the invariant
+  differential back to $`f(c)` times it.
+* {forward}`TauCeti.Isogeny.isSeparable_map_iff`: an isogeny is separable if and only if its base
+  change is.
+* {forward}`TauCeti.Isogeny.isSeparable_baseChange`: the base change $`\varphi_K` (that is,
+  {name}`TauCeti.Isogeny.baseChange` applied to $`\varphi` and $`K`) of a separable isogeny is
+  separable, as an instance.
 
 No material is copied from an external formalisation.
 -/
@@ -47,8 +53,8 @@ namespace Isogeny
 variable {F K : Type*} [Field F] [Field K]
 variable {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **Pulling back the invariant differential commutes with field base change.** This is the
-differential counterpart of `map_fieldPullback_map`. -/
+/-- *Pulling back the invariant differential commutes with field base change.* This is the
+differential counterpart of {name}`map_fieldPullback_map`. -/
 theorem mapDifferential_pullback_invariantDifferential (φ : Isogeny W₁ W₂)
     (f : F →+* K) :
     WeierstrassCurve.Affine.FunctionField.mapDifferential W₁ f
@@ -62,9 +68,9 @@ theorem mapDifferential_pullback_invariantDifferential (φ : Isogeny W₁ W₂)
     ← WeierstrassCurve.Affine.FunctionField.map_genericX W₂ f,
     map_fieldPullback_map, map_fieldPullback_map]
 
-/-- **The constant of an isogeny under field base change**: if `φ^*ω₂ = c ω₁` for a constant
-`c ∈ F`, then the base change of `φ` along `f : F →+* K` pulls the invariant differential back to
-`f c` times the invariant differential. -/
+/-- *The constant of an isogeny under field base change*: if $`\varphi^*\omega_2 = c\,\omega_1` for
+a constant $`c \in F`, then the base change of {lean}`φ` along {lean}`f : F →+* K` pulls the
+invariant differential back to {lean}`f c` times the invariant differential. -/
 theorem map_pullbackDifferential_invariantDifferential_eq_smul (φ : Isogeny W₁ W₂)
     (f : F →+* K) {c : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
@@ -75,8 +81,8 @@ theorem map_pullbackDifferential_invariantDifferential_eq_smul (φ : Isogeny W�
     FunctionField.mapDifferential_invariantDifferential, FunctionField.map_algebraMap,
     algebraMap_smul]
 
-/-- **Separability is invariant under arbitrary field base change.** An isogeny is separable if
-and only if the isogeny obtained by carrying its coefficients along `f : F →+* K` is separable. -/
+/-- *Separability is invariant under arbitrary field base change.* An isogeny is separable if and
+only if the isogeny obtained by carrying its coefficients along {lean}`f : F →+* K` is separable. -/
 theorem isSeparable_map_iff [W₁.IsElliptic] [W₂.IsElliptic] (φ : Isogeny W₁ W₂)
     (f : F →+* K) :
     Algebra.IsSeparable (φ.map f).fieldPullback.fieldRange (W₁.map f).FunctionField ↔

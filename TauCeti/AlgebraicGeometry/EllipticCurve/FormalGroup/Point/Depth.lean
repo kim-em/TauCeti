@@ -8,43 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Filtration
 import TauCeti.Algebra.Group.Equiv.Pow
 import TauCeti.Algebra.Order.GroupWithZero.WithZeroInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal filtration of `E(F_u)` and the valuation of `x`
+# The formal filtration of $`E(F_u)` and the valuation of $`x`
 
-Let `C` be a Weierstrass curve over the ring of integers `O_u` of the completion `F_u` of the
-fraction field of a Dedekind domain at a height-one prime `u`, elliptic over `F_u`. The formal
-parametrisation `Ê(𝔪_u) → E(F_u)` (`WeierstrassCurve.formalPointHomAdicCompletion`) carries the
-level `Ê(𝔪_u ^ k)` of the formal group, the parameters in `𝔪_u ^ k`, to the subgroup
-`C.formalPointFiltration u k`, written `E_k(F_u)`, of the points over `F_u`; for `k = 1` it is
-the kernel of reduction. This file describes `E_k(F_u)` by the valuation of the `x`-coordinate:
-for `k ≥ 1`,
+Let $`C` be a Weierstrass curve over the ring of integers $`O_u` of the completion $`F_u` of the
+fraction field of a Dedekind domain at a height-one prime $`u`, elliptic over $`F_u`. The formal
+parametrisation $`\hat{E}(\mathfrak{m}_u) \to E(F_u)`
+({name}`WeierstrassCurve.formalPointHomAdicCompletion`) carries the level
+$`\hat{E}(\mathfrak{m}_u^k)` of the formal group, the parameters in $`\mathfrak{m}_u^k`, to the
+subgroup {name}`WeierstrassCurve.formalPointFiltration` of $`C` at $`u` and level $`k`, written
+$`E_k(F_u)`, of the points over $`F_u`; for $`k = 1` it is the kernel of reduction. This file
+describes $`E_k(F_u)` by the valuation of the $`x`-coordinate: for $`k \ge 1`,
 
-`P ∈ E_k(F_u) ↔ P = 0 ∨ exp k ^ 2 ≤ v(x(P))`.
+$`P \in E_k(F_u) \leftrightarrow P = 0 \lor \exp k^2 \le v(x(P))`.
 
-Indeed a nonzero parameter `t` has `v(x) · v(t) ^ 2 = 1`
-(`WeierstrassCurve.valuation_xCoord_formalPoint_mul_sq`), and `t ∈ 𝔪_u ^ k` exactly when
-`v(t) ≤ exp (-k)`. This makes the levels accessible to maps that are only known through their
-effect on `x`, such as an isogeny near the point at infinity
-(`TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`).
+Indeed a nonzero parameter $`t` has $`v(x) \cdot v(t)^2 = 1`
+({name}`WeierstrassCurve.valuation_xCoord_formalPoint_mul_sq`), and $`t \in \mathfrak{m}_u^k`
+exactly when $`v(t) \le \exp (-k)`. This makes the levels accessible to maps that are only known
+through their effect on $`x`, such as an isogeny near the point at infinity
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.LeadingTerm")}`TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`).
 
-The formal-group statements on multiplication by `n` carry over to these levels: if
-`n O_u = 𝔪_u ^ e` with `e < k`, then `n E_k(F_u) = E_(k+e)(F_u)` and `E_k(F_u)` has no nonzero
-`n`-torsion (`WeierstrassCurve.FormalGroupPoint.map_nsmul_filtration` and
-`WeierstrassCurve.FormalGroupPoint.nsmul_filtration_injective`).
+The formal-group statements on multiplication by $`n` carry over to these levels: if
+$`n O_u = \mathfrak{m}_u^e` with $`e < k`, then $`n E_k(F_u) = E_{k+e}(F_u)` and $`E_k(F_u)` has no
+nonzero $`n`-torsion ({name}`WeierstrassCurve.FormalGroupPoint.map_nsmul_filtration` and
+{name}`WeierstrassCurve.FormalGroupPoint.nsmul_filtration_injective`).
 
 ## Main results
 
-* `WeierstrassCurve.mem_formalPointFiltration_iff_valuation_xCoord`: the description of
-  `E_k(F_u)` above.
-* `WeierstrassCurve.map_nsmul_formalPointFiltration`: `n E_k(F_u) = E_(k+e)(F_u)`.
-* `WeierstrassCurve.nsmul_formalPointFiltration_injective`: `E_k(F_u)` has no nonzero `n`-torsion.
-* `WeierstrassCurve.eventually_formalPointFiltration_inf_eq_bot`: a finite subgroup of `E(F_u)`
-  meets `E_k(F_u)` trivially for all large `k`.
+* {forward}`WeierstrassCurve.mem_formalPointFiltration_iff_valuation_xCoord`: the description of
+  $`E_k(F_u)` above.
+* {forward}`WeierstrassCurve.map_nsmul_formalPointFiltration`: $`n E_k(F_u) = E_{k+e}(F_u)`.
+* {forward}`WeierstrassCurve.nsmul_formalPointFiltration_injective`: $`E_k(F_u)` has no nonzero
+  $`n`-torsion.
+* {forward}`WeierstrassCurve.eventually_formalPointFiltration_inf_eq_bot`: a finite subgroup of
+  $`E(F_u)` meets $`E_k(F_u)` trivially for all large $`k`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.3 and VII.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.3 and VII.2.
 -/
 
 public section
@@ -65,8 +70,8 @@ variable (C : WeierstrassCurve (u.adicCompletionIntegers F))
   [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 open scoped Classical in
-/-- The image in the local point group of formal parameters in `𝔪_u ^ k`. For `k ≥ 1` this
-is the usual `E_k(F_u)`. Levels zero and one both equal the kernel of reduction. -/
+/-- The image in the local point group of formal parameters in $`\mathfrak{m}_u^k`. For $`k \ge 1`
+this is the usual $`E_k(F_u)`. Levels zero and one both equal the kernel of reduction. -/
 noncomputable def formalPointFiltration (k : ℕ) : AddSubgroup (C.baseChange F_u).toAffine.Point :=
   (FormalGroupPoint.filtration C m_u k).map (C.formalPointHomAdicCompletion u)
 
@@ -118,10 +123,10 @@ theorem formalPointFiltration_le_kerReduction (k : ℕ) :
   exact C.formalPointFiltration_antitone u (Nat.zero_le k)
 
 open scoped Classical in
-/-- **The level `k` of the formal group in `E(F_u)`, by the valuation of `x`**: for `k ≥ 1`, a
-point of `C` over `F_u` comes from a parameter in `𝔪_u ^ k` exactly when it is the point at
-infinity or its `x`-coordinate has valuation at least `exp k ^ 2`, a pole of order at least
-`2 k`. -/
+/-- *The level {lean}`k` of the formal group in $`E(F_u)`, by the valuation of $`x`*: for
+$`k \ge 1`, a point of {lean}`C` over $`F_u` comes from a parameter in $`\mathfrak{m}_u^k` exactly
+when it is the point at infinity or its $`x`-coordinate has valuation at least {lean}`exp k ^ 2`, a
+pole of order at least $`2k`. -/
 theorem mem_formalPointFiltration_iff_valuation_xCoord {k : ℕ} (hk : k ≠ 0)
     {P : (C.baseChange F_u).toAffine.Point} :
     P ∈ C.formalPointFiltration u k ↔
@@ -169,8 +174,9 @@ theorem mem_formalPointFiltration_iff_valuation_xCoord {k : ℕ} (hk : k ≠ 0)
       ((pow_le_pow_iff_left₀ zero_le zero_le two_ne_zero).mp hsq))
 
 open scoped Classical in
-/-- **Multiplication by `n` on the levels of `E(F_u)`**: if `n O_u = 𝔪_u ^ e` with `e < k`, then
-`n E_k(F_u) = E_(k+e)(F_u)`, the image of `n Ê(𝔪_u ^ k) = Ê(𝔪_u ^ (k + e))`. -/
+/-- *Multiplication by {lean}`n` on the levels of $`E(F_u)`*: if $`n O_u = \mathfrak{m}_u^e` with
+$`e < k`, then $`n E_k(F_u) = E_{k+e}(F_u)`, the image of
+$`n \hat{E}(\mathfrak{m}_u^k) = \hat{E}(\mathfrak{m}_u^{k+e})`. -/
 theorem map_nsmul_formalPointFiltration {n e k : ℕ}
     (hn : Ideal.span {(n : O_u)} = m_u ^ e) (hek : e < k) :
     (C.formalPointFiltration u k).map (nsmulAddMonoidHom n) =
@@ -184,8 +190,9 @@ theorem map_nsmul_formalPointFiltration {n e k : ℕ}
     FormalGroupPoint.map_nsmul_filtration hn hek]
 
 open scoped Classical in
-/-- **The levels of `E(F_u)` below `n` have no `n`-torsion**: if `n O_u = 𝔪_u ^ e` with `e < k`,
-then multiplication by `n` is injective on `E_k(F_u)`. -/
+/-- *The levels of $`E(F_u)` below {lean}`n` have no {lean}`n`-torsion*: if
+$`n O_u = \mathfrak{m}_u^e` with $`e < k`, then multiplication by {lean}`n` is injective on
+$`E_k(F_u)`. -/
 theorem nsmul_formalPointFiltration_injective {n e k : ℕ}
     (hn : Ideal.span {(n : O_u)} = m_u ^ e) (hek : e < k) :
     Function.Injective (fun P : C.formalPointFiltration u k ↦ n • P) := by
@@ -195,9 +202,9 @@ theorem nsmul_formalPointFiltration_injective {n e k : ℕ}
       (FormalGroupPoint.nsmul_filtration_injective hn hek)
 
 open scoped Classical in
-/-- **A finite subgroup meets the deep levels trivially**: if `H` is a finite subgroup of
-`E(F_u)`, then `E_k(F_u) ∩ H = 0` for all large `k`, since a nonzero point of `H` leaves
-`E_k(F_u)` once `exp k ^ 2` exceeds the valuation of its `x`-coordinate. -/
+/-- *A finite subgroup meets the deep levels trivially*: if {lean}`H` is a finite subgroup of
+$`E(F_u)`, then $`E_k(F_u) \cap H = 0` for all large $`k`, since a nonzero point of {lean}`H` leaves
+$`E_k(F_u)` once $`\exp k^2` exceeds the valuation of its $`x`-coordinate. -/
 theorem eventually_formalPointFiltration_inf_eq_bot
     (H : AddSubgroup (C.baseChange F_u).toAffine.Point) [Finite H] :
     ∀ᶠ k : ℕ in Filter.atTop, C.formalPointFiltration u k ⊓ H = ⊥ := by

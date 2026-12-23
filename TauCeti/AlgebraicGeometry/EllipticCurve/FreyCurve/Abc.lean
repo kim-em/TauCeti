@@ -11,48 +11,54 @@ public import TauCeti.NumberTheory.AbcConjecture
 import Mathlib.RingTheory.Radical.NatInt
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.Radical.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Szpiro's conjecture implies the abc conjecture with exponent `3 / 2`
+# Szpiro's conjecture implies the abc conjecture with exponent $`3 / 2`
 
-Let `a + b = c` be coprime integers. The Frey curve `y² = x (x - a) (x + b)` has discriminant
-`16 (a b c)²`, and away from `2` its reduction is good or multiplicative, bad exactly at the primes
-dividing `a b c`. So its minimal discriminant is about `(a b c)²` and its conductor about
-`rad (a b c)`, and Szpiro's conjecture `|Δ_min| ≪_ε N ^ (6 + ε)` gives
-`(a b c)² ≪_ε rad (a b c) ^ (6 + ε)`. As the largest of `|a|`, `|b|`, `|c|` is the sum of the other
-two, its square is at most `2 |a b c|`, and this is the abc conjecture with exponent `3 / 2`:
-`max (|a|, |b|, |c|) ≪_ε rad (a b c) ^ (3 / 2 + ε)`. The exponent `3 / 2` is the one this argument
-gives; it is not claimed to be optimal.
+Let $`a + b = c` be coprime integers. The Frey curve $`y^2 = x (x - a) (x + b)` has discriminant
+$`16 (a b c)^2`, and away from $`2` its reduction is good or multiplicative, bad exactly at the
+primes dividing $`a b c`. So its minimal discriminant is about $`(a b c)^2` and its conductor about
+$`\operatorname{rad}(a(b, c))`, and Szpiro's conjecture
+$`|\Delta_{\min}| \ll_\varepsilon N^{6 + \varepsilon}` gives
+$`(a b c)^2 \ll_\varepsilon \operatorname{rad}(a b c)^{6 + \varepsilon}`. As the largest of $`|a|`,
+$`|b|`, $`|c|` is the sum of the other two, its square is at most $`2 |a b c|`, and this is the abc
+conjecture with exponent $`3 / 2`:
+$`\max(|a|, |b|, |c|) \ll_\varepsilon \operatorname{rad}(a b c)^{3 / 2 + \varepsilon}`. The exponent
+$`3 / 2` is the one this argument gives; it is not claimed to be optimal.
 
-Only the prime `2` needs care. Exactly one of `a`, `b`, `c` is even.
+Only the prime $`2` needs care. Exactly one of $`a`, $`b`, $`c` is even.
 
-* If `16` divides it, the triple can be reordered and its signs changed so that the Frey curve is
-  semistable, with minimal discriminant `(a b c)² / 2⁸` and algorithmic conductor dividing
-  `rad (a b c)` (`TauCeti.isSemistable_freyCurve`, `TauCeti.minimalDiscriminantIdeal_freyCurve`).
-* Otherwise the Frey equation is globally minimal, with minimal discriminant `16 (a b c)²`
-  (`TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`). Its reduction at `2` may be additive,
-  but its algorithmic conductor still divides `2¹¹ rad (a b c)`
-  (`TauCeti.algorithmicConductor_freyCurve_dvd`).
+* If $`16` divides it, the triple can be reordered and its signs changed so that the Frey curve is
+  semistable, with minimal discriminant $`(a b c)^2 / 2^8` and algorithmic conductor dividing
+  $`\operatorname{rad}(a(b, c))` ({name}`TauCeti.isSemistable_freyCurve`,
+  {name}`TauCeti.minimalDiscriminantIdeal_freyCurve`).
+* Otherwise the Frey equation is globally minimal, with minimal discriminant $`16 (a b c)^2`
+  ({name}`TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`). Its reduction at $`2` may be
+  additive, but its algorithmic conductor still divides $`2^{11} \operatorname{rad}(a b c)`
+  ({name}`TauCeti.algorithmicConductor_freyCurve_dvd`).
 
-Either way some elliptic curve over `ℚ` has `(a b c)² ≤ 2⁸ |Δ_min|` and `N ≤ 2¹¹ rad (a b c)`,
-which is all that Szpiro's conjecture needs.
+Either way some elliptic curve over $`\mathbb{Q}` has $`(a b c)^2 \le 2^8 |\Delta_{\min}|` and
+$`N \le 2^{11} \operatorname{rad}(a b c)`, which is all that Szpiro's conjecture needs.
 
 The conjectures are stated against the algorithmic conductor of Tate's algorithm, as in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Szpiro.lean`, and neither is proved here.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro`, and neither is proved here.
 
 ## Main results
 
-* `TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`: under Szpiro's conjecture,
-  `(A B (A + B))² ≪_ε rad (A B (A + B)) ^ (6 + ε)` for all coprime `A` and `B` with
-  `A B (A + B) ≠ 0`.
-* `TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`: Szpiro's conjecture implies the
-  abc conjecture with exponent `3 / 2`.
+* {forward}`TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`: under Szpiro's conjecture,
+  $`(A B (A + B))^2 \ll_\varepsilon \operatorname{rad}(A B (A + B))^{6 + \varepsilon}` for all
+  coprime $`A` and $`B` with $`A B (A + B) \ne 0`.
+* {forward}`TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`: Szpiro's conjecture
+  implies the abc conjecture with exponent $`3 / 2`.
 
 ## References
 
-* J. Oesterlé, *Nouvelles approches du « théorème » de Fermat*, Séminaire Bourbaki 694 (1988),
+* J. Oesterlé, _Nouvelles approches du « théorème » de Fermat_, Séminaire Bourbaki 694 (1988),
   Astérisque 161–162 (1988), 165–186.
-* G. Frey, *Links between stable elliptic curves and certain Diophantine equations*, Ann. Univ.
+* G. Frey, _Links between stable elliptic curves and certain Diophantine equations_, Ann. Univ.
   Sarav. Ser. Math. 1 (1986), 1–40.
 -/
 
@@ -64,9 +70,9 @@ open WeierstrassCurve UniqueFactorizationMonoid
 
 /-! ### Szpiro's conjecture for all Frey curves -/
 
-/-- A coprime pair `A`, `B` with `16 ∣ A B (A + B)` can be replaced by a coprime pair `A'`, `B'`
-with `A' ≡ -1 (mod 4)`, `16 ∣ B'` and `A' B' (A' + B') = A B (A + B)`. The new pair is the old one
-reordered, with signs changed. -/
+/-- A coprime pair {lean}`A`, {lean}`B` with $`16 \mid A B (A + B)` can be replaced by a coprime
+pair $`A'`, $`B'` with $`A' \equiv -1 (\operatorname{mod}(4))`, $`16 \mid B'` and
+$`A' B' (A' + B') = A B (A + B)`. The new pair is the old one reordered, with signs changed. -/
 private theorem exists_pair_of_sixteen_dvd {A B : ℤ} (hAB : IsCoprime A B)
     (h16 : 16 ∣ A * B * (A + B)) :
     ∃ A' B' : ℤ, IsCoprime A' B' ∧ 4 ∣ A' + 1 ∧ 16 ∣ B' ∧
@@ -108,8 +114,9 @@ private theorem exists_pair_of_sixteen_dvd {A B : ℤ} (hAB : IsCoprime A B)
     obtain ⟨A', B', h₁, h₂, h₃, h₄⟩ := key hcop this
     exact ⟨A', B', h₁, h₂, h₃, by rw [h₄]; ring⟩
 
-/-- The Frey curve of a coprime pair with `16 ∣ B` and `A ≡ -1 (mod 4)` has
-`|Δ_min| = (A B (A + B))² / 2⁸` and algorithmic conductor dividing `rad (A B (A + B))`. -/
+/-- The Frey curve of a coprime pair with $`16 \mid B` and $`A \equiv -1 (\operatorname{mod}(4))`
+has $`|\Delta_{\min}| = (A B (A + B))^2 / 2^8` and algorithmic conductor dividing
+$`\operatorname{rad}(A(B, A + B))`. -/
 private theorem natAbs_sq_eq_and_absNorm_algorithmicConductor_le {A B : ℤ}
     (hAB : IsCoprime A B) (hA : 4 ∣ A + 1) (hB : 16 ∣ B) (hP : A * B * (A + B) ≠ 0)
     [((freyCurve A B).baseChange ℚ).IsElliptic] :
@@ -137,13 +144,14 @@ private theorem natAbs_sq_eq_and_absNorm_algorithmicConductor_le {A B : ℤ}
   have := Int.absNorm_le_natAbs_of_dvd_span_singleton radical_ne_zero hN
   rwa [← Int.radical_natAbs_eq_radical, Int.natAbs_natCast] at this
 
-/-- **Some Frey curve of a coprime triple has small conductor against its discriminant.** For
-coprime integers `A` and `B` with `A B (A + B) ≠ 0` there is an elliptic curve `E` over `ℚ`, the
-Frey curve of `A`, `B` and `-(A + B)` in a suitable order and with suitable signs, with
-`(A B (A + B))² ≤ 2⁸ |Δ_min|` and algorithmic conductor of norm at most `2¹¹ rad (A B (A + B))`.
-If `16 ∣ A B (A + B)` the curve can be chosen semistable; otherwise the Frey equation of `A` and
-`B` is globally minimal (`TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`,
-`TauCeti.algorithmicConductor_freyCurve_dvd`). -/
+/-- *Some Frey curve of a coprime triple has small conductor against its discriminant.* For coprime
+integers {lean}`A` and {lean}`B` with $`A B (A + B) \ne 0` there is an elliptic curve $`E` over
+$`\mathbb{Q}`, the Frey curve of {lean}`A`, {lean}`B` and $`-(A + B)` in a suitable order and with
+suitable signs, with $`(A B (A + B))^2 \le 2^8 |\Delta_{\min}|` and algorithmic conductor of norm at
+most $`2^{11} \operatorname{rad} (A B (A + B))`. If $`16 \mid A B (A + B)` the curve can be chosen
+semistable; otherwise the Frey equation of {lean}`A` and {lean}`B` is globally minimal
+({name}`TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`,
+{name}`TauCeti.algorithmicConductor_freyCurve_dvd`). -/
 theorem exists_natAbs_sq_le_absNorm_minimalDiscriminantIdeal {A B : ℤ} (hAB : IsCoprime A B)
     (hP : A * B * (A + B) ≠ 0) :
     ∃ (E : WeierstrassCurve ℚ) (_ : E.IsElliptic),
@@ -168,10 +176,11 @@ theorem exists_natAbs_sq_le_absNorm_minimalDiscriminantIdeal {A B : ℤ} (hAB : 
         (algorithmicConductor_freyCurve_dvd hAB h16)
       rwa [Int.natAbs_mul, ← Int.radical_natAbs_eq_radical, Int.natAbs_natCast] at this
 
-/-- **Szpiro's conjecture for Frey curves.** Under `TauCeti.AlgorithmicSzpiroConjecture`, for every
-`ε > 0` there is a constant `C` such that `(A B (A + B))² ≤ C rad (A B (A + B)) ^ (6 + ε)` for all
-coprime integers `A` and `B` with `A B (A + B) ≠ 0`. This applies Szpiro's conjecture to the curve
-of `TauCeti.exists_natAbs_sq_le_absNorm_minimalDiscriminantIdeal`. -/
+/-- *Szpiro's conjecture for Frey curves.* Under {name}`TauCeti.AlgorithmicSzpiroConjecture`, for
+every $`\varepsilon > 0` there is a constant $`C` such that
+$`(A B (A + B))^2 \le C \operatorname{rad} (A B (A + B))^{6 + \varepsilon}` for all coprime integers
+$`A` and $`B` with $`A B (A + B) \ne 0`. This applies Szpiro's conjecture to the curve of
+{name}`TauCeti.exists_natAbs_sq_le_absNorm_minimalDiscriminantIdeal`. -/
 theorem AlgorithmicSzpiroConjecture.exists_sq_le (h : AlgorithmicSzpiroConjecture) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ C : ℝ, ∀ A B : ℤ, IsCoprime A B → A * B * (A + B) ≠ 0 →
@@ -197,12 +206,13 @@ theorem AlgorithmicSzpiroConjecture.exists_sq_le (h : AlgorithmicSzpiroConjectur
         rw [Real.mul_rpow (by norm_num) (Nat.cast_nonneg _)]
         ring
 
-/-- **Szpiro's conjecture implies the abc conjecture with exponent `3 / 2`**: under
-`TauCeti.AlgorithmicSzpiroConjecture`, for every `ε > 0` there is a constant `C` with
-`max (|a|, |b|, |c|) ≤ C rad (a b c) ^ (3 / 2 + ε)` for all coprime `a + b = c`. For coprime
-positive integers `a + b = c`, Szpiro's bound for Frey curves gives
-`(a b c)² ≪_ε rad (a b c) ^ (6 + 4 ε)` (`TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`), and
-`c² ≤ 2 a b c` because `a + b ≤ 2 a b`. -/
+/-- *Szpiro's conjecture implies the abc conjecture with exponent $`3 / 2`*: under
+{name}`TauCeti.AlgorithmicSzpiroConjecture`, for every $`\varepsilon > 0` there is a constant $`C`
+with $`\max (|a|, |b|, |c|) \le C \operatorname{rad} (a b c)^{3 / 2 + \varepsilon}` for all coprime
+$`a + b = c`. For coprime positive integers $`a + b = c`, Szpiro's bound for Frey curves gives
+$`(a b c)^2 \ll_\varepsilon \operatorname{rad}(a b c)^{6 + 4 \varepsilon}`
+({name}`TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`), and $`c^2 \le 2 a b c` because
+$`a + b \le 2 a b`. -/
 theorem AlgorithmicSzpiroConjecture.abcConjectureWithExponent (h : AlgorithmicSzpiroConjecture) :
     AbcConjectureWithExponent (3 / 2) := by
   refine (abcConjectureWithExponent_iff_nat _).2 fun ε hε ↦ ?_

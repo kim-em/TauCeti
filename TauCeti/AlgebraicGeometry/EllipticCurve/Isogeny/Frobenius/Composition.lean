@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius and composition of isogenies
@@ -19,15 +22,15 @@ Composition with Frobenius is also injective on morphisms.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.frobenius_comp`: Frobenius is central in the endomorphism carrier.
-* `TauCeti.Isogeny.Hom.frobenius_pow_comp`: so is every power of Frobenius.
-* `TauCeti.Isogeny.Hom.frobenius_comp_add`: composition by Frobenius preserves addition.
-* `TauCeti.Isogeny.Hom.frobenius_comp_injective` and
-  `TauCeti.Isogeny.Hom.frobenius_comp_inj`: composition with Frobenius cancels.
+* {forward}`TauCeti.Isogeny.Hom.frobenius_comp`: Frobenius is central in the endomorphism carrier.
+* {forward}`TauCeti.Isogeny.Hom.frobenius_pow_comp`: so is every power of Frobenius.
+* {forward}`TauCeti.Isogeny.Hom.frobenius_comp_add`: composition by Frobenius preserves addition.
+* {forward}`TauCeti.Isogeny.Hom.frobenius_comp_injective` and
+  {forward}`TauCeti.Isogeny.Hom.frobenius_comp_inj`: composition with Frobenius cancels.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.1–2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.1–2.
 -/
 
 public section
@@ -72,7 +75,7 @@ theorem frobenius_comp_add (f g : Hom W₁ W₂) :
   rw [frobenius_comp, add_comp, ← frobenius_comp, ← frobenius_comp]
 
 omit [W.IsElliptic] in
-/-- **Composition with Frobenius cancels**: `f ↦ π ∘ f` is injective on morphisms. -/
+/-- *Composition with Frobenius cancels*: $`f \mapsto \pi \circ f` is injective on morphisms. -/
 theorem frobenius_comp_injective :
     Function.Injective fun f : Hom W₁ W ↦ (ofIsogeny (frobeniusIsogeny W)).comp f := by
   intro f g h
@@ -91,7 +94,7 @@ theorem frobenius_comp_injective :
   exact Isogeny.comp_right_injective (frobeniusIsogeny W₁) h'
 
 omit [W.IsElliptic] in
-/-- **Two morphisms agree exactly when they agree after composition with Frobenius.** -/
+/-- *Two morphisms agree exactly when they agree after composition with Frobenius.* -/
 @[simp]
 theorem frobenius_comp_inj {f g : Hom W₁ W} :
     (ofIsogeny (frobeniusIsogeny W)).comp f = (ofIsogeny (frobeniusIsogeny W)).comp g ↔ f = g :=

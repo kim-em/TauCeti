@@ -8,23 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
 
+set_option doc.verso true
+
 /-!
 # A finite ramification set for Selmer classes
 
-Let `R` be a Dedekind domain with fraction field `K` and finite residue fields. For an elliptic
-curve over `K` and an invertible multiplier `m`, there is a single finite set of primes outside
-which every `m`-Selmer class is unramified. The Selmer group here uses the completions at the
-height-one primes of `R`.
+Let $`R` be a Dedekind domain with fraction field $`K` and finite residue fields. For an elliptic
+curve over $`K` and an invertible multiplier $`m`, there is a single finite set of primes outside
+which every $`m`-Selmer class is unramified. The Selmer group here uses the completions at the
+height-one primes of $`R`.
 
 The exceptional set excludes the denominators of the equation, the divisors of its discriminant,
-and the primes dividing `m`. At every remaining prime the integral model is elliptic, and the
+and the primes dividing $`m`. At every remaining prime the integral model is elliptic, and the
 local Kummer condition is unramified. This supplies the finite ramification set used in the
 arithmetic finiteness argument for Selmer groups; finiteness of the Selmer group itself is a
 separate assertion.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1.5 and X.4.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1.5 and X.4.2.
 -/
 
 public section

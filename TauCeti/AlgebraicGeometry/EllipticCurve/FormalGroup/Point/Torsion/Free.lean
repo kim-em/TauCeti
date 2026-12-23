@@ -11,44 +11,50 @@ public import TauCeti.RingTheory.FormalGroup.NSMul.Basic
 -- Proof-only: evaluating a power series at a point, and evaluating a renamed series.
 import TauCeti.RingTheory.MvPowerSeries.Rename
 import TauCeti.RingTheory.PowerSeries.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion in the formal group when ramification is small relative to `p`
+# Torsion in the formal group when ramification is small relative to $`p`
 
-Let `I` be an adic ideal of a complete Hausdorff linearly topologised integral domain `O`. On the
-group `Ê(I)` of formal-group parameters of a Weierstrass curve, multiplication by `n` is
-evaluation of the multiplication-by-`n` series `[n](T)` of the elliptic formal group law. For a
-prime `p` that series has the shape `[p](T) = p T u(T) + Tᵖ h(T)` with `u(0) = 1`
-(`FormalGroup.exists_nsmulSeries_eq_of_prime`). So if `t ∈ I` is a nonzero parameter with
-`[p] t = 0`, then `p u(t) = -t ^ (p - 1) h(t)`, and `u(t)` is a unit: `p` lies in `I ^ (p - 1)`.
-Contrapositively, `Ê(I)` has no nonzero `p`-torsion when `p ∉ I ^ (p - 1)`. This is the case
-`n = 1` of Silverman AEC IV.6.1, which over a discrete valuation ring bounds the valuation of a
-point of exact order `pⁿ` by `v(p) / (pⁿ - pⁿ⁻¹)`.
+Let $`I` be an adic ideal of a complete Hausdorff linearly topologised integral domain $`O`. On the
+group $`\hat{E}(I)` of formal-group parameters of a Weierstrass curve, multiplication by $`n` is
+evaluation of the multiplication-by-$`n` series $`[n](T)` of the elliptic formal group law. For a
+prime $`p` that series has the shape $`[p](T) = p T u(T) + T^p h(T)` with $`u(0) = 1`
+({name}`FormalGroup.exists_nsmulSeries_eq_of_prime`). So if $`t \in I` is a nonzero parameter with
+$`[p](t) = 0`, then $`p u(t) = -t^{p - 1} h(t)`, and $`u(t)` is a unit: $`p` lies in $`I^{p - 1}`.
+Contrapositively, $`\hat{E}(I)` has no nonzero $`p`-torsion when $`p \notin I^{p - 1}`. This is the
+case $`n = 1` of Silverman AEC IV.6.1, which over a discrete valuation ring bounds the valuation of
+a point of exact order $`p^n` by $`v(p) / (p^n - p^{n-1})`.
 
-A prime `ℓ` that is a unit of `O` never lies in `I ^ (ℓ - 1)` for a proper ideal `I`, so the
-condition only matters for the residue characteristic. Over the completion of a Dedekind domain at
-a height-one prime `u` of residue characteristic `p`, it says that the ramification index of `p`
-at `u` is less than `p - 1`. Then the kernel of reduction `E₁(F_u)` is torsion-free; over `ℚ` this
-holds at every odd prime. This extends the prime-to-`p` case
-(`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`, Silverman AEC VII.3.1) to all of
-the torsion, which is what makes reduction injective on the whole torsion subgroup at such a
-prime.
+A prime $`\mathcal{l}` that is a unit of $`O` never lies in $`I^{\mathcal{l} - 1}` for a proper
+ideal $`I`, so the condition only matters for the residue characteristic. Over the completion of a
+Dedekind domain at a height-one prime $`u` of residue characteristic $`p`, it says that the
+ramification index of $`p` at $`u` is less than $`p - 1`. Then the kernel of reduction $`E_1(F_u)`
+is torsion-free; over $`\mathbb{Q}` this holds at every odd prime. This extends the prime-to-$`p`
+case
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Basic")}`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`,
+Silverman AEC VII.3.1) to all of the torsion, which is what makes reduction injective on the whole
+torsion subgroup at such a prime.
 
 ## Main results
 
-* `WeierstrassCurve.FormalGroupPoint.coe_nsmul`: the parameter of `n • P` is `[n]` evaluated at
-  the parameter of `P`.
-* `WeierstrassCurve.FormalGroupPoint.eq_zero_of_prime_nsmul_eq_zero`: `Ê(I)` has no nonzero
-  `p`-torsion when `p ∉ I ^ (p - 1)`.
-* `WeierstrassCurve.FormalGroupPoint.eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd`: `Ê(I)` has no
-  nonzero `n`-torsion when every prime factor `p` of `n` satisfies `p ∉ I ^ (p - 1)`.
-* `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`: the kernel
-  of reduction `E₁(F_u)` has no nonzero `n`-torsion when every prime factor `p` of `n` satisfies
-  `p ∉ u ^ (p - 1)`.
+* {forward}`WeierstrassCurve.FormalGroupPoint.coe_nsmul`: the parameter of $`n \cdot P` is $`[n]`
+  evaluated at the parameter of $`P`.
+* {forward}`WeierstrassCurve.FormalGroupPoint.eq_zero_of_prime_nsmul_eq_zero`: $`\hat{E}(I)` has no
+  nonzero $`p`-torsion when $`p \notin I^{p - 1}`.
+* {forward}`WeierstrassCurve.FormalGroupPoint.eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd`:
+  $`\hat{E}(I)` has no nonzero $`n`-torsion when every prime factor $`p` of $`n` satisfies
+  $`p \notin I^{p - 1}`.
+* {forward}`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`: the
+  kernel of reduction $`E_1(F_u)` has no nonzero $`n`-torsion when every prime factor $`p` of $`n`
+  satisfies $`p \notin u^{p - 1}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.4.4, IV.6.1 and VII.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.4.4, IV.6.1 and
+  VII.3.1.
 -/
 
 public section
@@ -61,14 +67,16 @@ variable {O : Type*} [CommRing O] [UniformSpace O] [IsUniformAddGroup O] [Comple
   [T2Space O] [IsTopologicalRing O] [IsLinearTopology O O]
   {W : WeierstrassCurve O} {I : Ideal O} [Fact (IsAdic I)]
 
-/-- Evaluation at a parameter, through the identity ring hom, is the algebra map `aeval`. -/
+/-- Evaluation at a parameter, through the identity ring hom, is the algebra map
+{name (full := PowerSeries.aeval)}`aeval`. -/
 private theorem eval₂_eq_aeval (P : FormalGroupPoint W I) :
     PowerSeries.eval₂ (RingHom.id O) (P : O) = PowerSeries.aeval (R := O) P.hasEval := by
   rw [PowerSeries.coe_aeval, Algebra.algebraMap_self]
 
 open MvPowerSeries.WithPiTopology in
-/-- **Multiplication by `n` on `Ê(I)` is evaluation of `[n]`**: the parameter of `n • P` is the
-multiplication-by-`n` series of the elliptic formal group law evaluated at the parameter of `P`. -/
+/-- *Multiplication by {lean}`n` on $`\hat{E}(I)` is evaluation of $`[n]`*: the parameter of
+$`n \cdot P` is the multiplication-by-{lean}`n` series of the elliptic formal group law evaluated at
+the parameter of {lean}`P`. -/
 @[simp]
 theorem coe_nsmul (n : ℕ) (P : FormalGroupPoint W I) :
     ((n • P : FormalGroupPoint W I) : O) =
@@ -100,9 +108,9 @@ theorem coe_nsmul (n : ℕ) (P : FormalGroupPoint W I) :
       Algebra.algebraMap_self,
       formalAddEval_def]
 
-/-- **`Ê(I)` has no `p`-torsion when `p ∉ I ^ (p - 1)`** (Silverman AEC IV.6.1, for points of
-order `p`): over an integral domain, if the prime `p` does not lie in `I ^ (p - 1)`, the only
-parameter `t ∈ I` with `p • t = 0` in `Ê(I)` is `t = 0`. -/
+/-- *$`\hat{E}(I)` has no {lean}`p`-torsion when $`p \notin I^{p - 1}`* (Silverman AEC IV.6.1, for
+points of order {lean}`p`): over an integral domain, if the prime {lean}`p` does not lie in
+$`I^{p - 1}`, the only parameter $`t \in I` with $`p \cdot t = 0` in $`\hat{E}(I)` is $`t = 0`. -/
 theorem eq_zero_of_prime_nsmul_eq_zero [IsDomain O] {p : ℕ} (hp : p.Prime)
     (hpI : (p : O) ∉ I ^ (p - 1)) {P : FormalGroupPoint W I} (h : p • P = 0) : P = 0 := by
   have hI : IsAdic I := Fact.out
@@ -137,9 +145,10 @@ theorem eq_zero_of_prime_nsmul_eq_zero [IsDomain O] {p : ℕ} (hp : p.Prime)
   obtain ⟨v, hv⟩ := hunit.exists_right_inv
   simpa [mul_assoc, hv] using Ideal.mul_mem_right v _ hmem
 
-/-- **`Ê(I)` has no `n`-torsion when every prime factor `p` of `n` satisfies `p ∉ I ^ (p - 1)`**:
-over an integral domain, if every prime factor `p` of `n ≠ 0` satisfies `p ∉ I ^ (p - 1)`, the
-only parameter `t ∈ I` with `n • t = 0` in `Ê(I)` is `t = 0`. -/
+/-- *$`\hat{E}(I)` has no {lean}`n`-torsion when every prime factor $`p` of {lean}`n` satisfies
+$`p \notin I^{p - 1}`*: over an integral domain, if every prime factor $`p` of $`n \ne 0` satisfies
+$`p \notin I^{p - 1}`, the only parameter $`t \in I` with $`n \cdot t = 0` in $`\hat{E}(I)` is
+$`t = 0`. -/
 theorem eq_zero_of_nsmul_eq_zero_of_forall_prime_dvd [IsDomain O] {n : ℕ} (hn : n ≠ 0)
     (hnI : ∀ p : ℕ, p.Prime → p ∣ n → (p : O) ∉ I ^ (p - 1)) {P : FormalGroupPoint W I}
     (h : n • P = 0) : P = 0 := by
@@ -169,11 +178,12 @@ variable (C : WeierstrassCurve (u.adicCompletionIntegers F))
   [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 open scoped Classical in
-/-- **The kernel of reduction has no `n`-torsion when ramification is small relative to the prime
-factors of `n`** (Silverman AEC IV.6.1 and VII.3.1): a point of `E₁(F_u)` killed by an integer
-`n ≠ 0` whose prime factors `p` all satisfy `p ∉ u ^ (p - 1)` is the point at infinity. When the
-residue characteristic `p` has ramification index less than `p - 1` at `u`, as at every odd prime
-of `ℤ`, this holds for every `n ≠ 0`, and `E₁(F_u)` is torsion-free. -/
+/-- *The kernel of reduction has no {lean}`n`-torsion when ramification is small relative to the
+prime factors of {lean}`n`* (Silverman AEC IV.6.1 and VII.3.1): a point of $`E_1(F_u)` killed by an
+integer $`n \ne 0` whose prime factors $`p` all satisfy $`p \notin u^{p - 1}` is the point at
+infinity. When the residue characteristic $`p` has ramification index less than $`p - 1` at
+{lean}`u`, as at every odd prime of $`\mathbb{Z}`, this holds for every $`n \ne 0`, and $`E_1(F_u)`
+is torsion-free. -/
 theorem eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd {n : ℕ} (hn : n ≠ 0)
     (hnu : ∀ p : ℕ, p.Prime → p ∣ n → (p : A) ∉ u.asIdeal ^ (p - 1))
     {P : (C.baseChange F_u).toAffine.Point} (hP : P ∈ C.kerReduction u) (h : n • P = 0) :

@@ -14,64 +14,72 @@ public import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
 -- Proof-only: the absolute value of a root of `X² - t X + q` when `t² ≤ 4q`.
 import TauCeti.NumberTheory.WeilNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeta function of an elliptic curve over a finite field
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements, `π` its `q`-power
-Frobenius endomorphism and `a_q = q + 1 - #W(F)` its Frobenius trace. The zeta function of `W` is
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements, $`\pi` its $`q`-power
+Frobenius endomorphism and $`a_q = q + 1 - \#W(F)` its Frobenius trace. The zeta function of $`W` is
 the formal power series
 
-`Z(W/F, T) = exp (∑_{n ≥ 1} Nₙ Tⁿ / n) ∈ ℚ⟦T⟧`,
+$`Z(W/F, T) = \exp\left(\sum_{n \ge 1} N_n T^n / n\right) \in \mathbb{Q}[[T]]`,
 
-where `Nₙ = #W(𝔽_{qⁿ})` counts the points over an extension of degree `n`, the point at infinity
-included. Here `Nₙ` is taken to be `deg (1 - π ^ n)`, which is the number of points of `W` fixed
-by `π ^ n` over a separable closure, and the number of points over any extension of `F` of degree
-`n` (`coeff_finrank_logOf_zetaFunction`). The definition therefore depends on no chosen field with
-`q ^ n` elements.
+where $`N_n = \#W(\mathbb{F}_{q^n})` counts the points over an extension of degree $`n`, the point
+at infinity included. Here $`N_n` is taken to be $`\deg (1 - \pi^n)`, which is the number of points
+of $`W` fixed by $`\pi^n` over a separable closure, and the number of points over any extension of
+$`F` of degree $`n`
+({forward (full := WeierstrassCurve.coeff_finrank_logOf_zetaFunction)}`coeff_finrank_logOf_zetaFunction`).
+The definition therefore depends on no chosen field with $`q^n` elements.
 
 The zeta function is rational (Silverman V.2.4):
 
-`Z(W/F, T) = (1 - a_q T + q T²) / ((1 - T) (1 - q T))`.
+$`Z(W/F, T) = (1 - a_q T + q T^2) / ((1 - T) (1 - q T))`.
 
-The traces `tₙ = q ^ n + 1 - Nₙ` of the powers of Frobenius satisfy `t₀ = 2`, `t₁ = a_q` and
-`tₙ₊₂ = a_q tₙ₊₁ - q tₙ` (`WeierstrassCurve.frobeniusPowTrace_add_two`), and an exponential of
-power sums `∑ (1 + qⁿ - tₙ) Tⁿ / n` with such a sequence `t` is this rational function
-(`PowerSeries.subst_exp_mul_one_sub_X_mul_one_sub_C_mul_X`). No roots of `T² - a_q T + q` are
-introduced.
+The traces $`t_n = q^n + 1 - N_n` of the powers of Frobenius satisfy $`t_0 = 2`, $`t_1 = a_q` and
+$`t_{n+2} = a_q t_{n+1} - q t_n` ({name}`WeierstrassCurve.frobeniusPowTrace_add_two`), and an
+exponential of power sums $`\sum (1 + q^n - t_n) T^n / n` with such a sequence $`t` is this rational
+function ({name}`PowerSeries.subst_exp_mul_one_sub_X_mul_one_sub_C_mul_X`). No roots of
+$`T^2 - a_q T + q` are introduced.
 
-The closed form is an element `zetaRatFunc` of the rational function field `ℚ(T)`, whose Laurent
-expansion is `Z(W/F, T)`. The functional equation `Z(W/F, 1 / (q T)) = Z(W/F, T)` is an identity
-in `ℚ(T)`, for the substitution `T ↦ 1 / (q T)` is the linear fractional transformation of `ℚ(T)`
-with coefficient matrix `!![0, 1; q, 0]` but is not an operation on power series.
+The closed form is an element {forward (full := WeierstrassCurve.zetaRatFunc)}`zetaRatFunc` of the
+rational function field $`\mathbb{Q}(T)`, whose Laurent expansion is $`Z(W/F, T)`. The functional
+equation $`Z(W/F, 1 / (q T)) = Z(W/F, T)` is an identity in $`\mathbb{Q}(T)`, for the substitution
+$`T \mapsto 1 / (q T)` is the linear fractional transformation of $`\mathbb{Q}(T)` with coefficient
+matrix {forward_lean}`!![0, 1; q, 0]` but is not an operation on power series.
 
-The Hasse bound `a_q² ≤ 4q` then gives the Riemann hypothesis for `W`: every complex zero of the
-numerator `1 - a_q T + q T²` has absolute value `q^{-1/2}`.
+The Hasse bound $`a_q^2 \le 4q` then gives the Riemann hypothesis for $`W`: every complex zero of
+the numerator $`1 - a_q T + q T^2` has absolute value $`q^{-1/2}`.
 
 ## Main definitions
 
-* `WeierstrassCurve.zetaFunction`: the zeta function `Z(W/F, T) ∈ ℚ⟦T⟧`.
-* `WeierstrassCurve.zetaRatFunc`: the rational function `(1 - a_q T + q T²) / ((1 - T) (1 - q T))`
-  in `ℚ(T)`.
+* {forward}`WeierstrassCurve.zetaFunction`: the zeta function $`Z(W/F, T) \in \mathbb{Q}[[T]]`.
+* {forward}`WeierstrassCurve.zetaRatFunc`: the rational function
+  $`(1 - a_q T + q T^2) / ((1 - T) (1 - q T))` in $`\mathbb{Q}(T)`.
 
 ## Main results
 
-* `WeierstrassCurve.logOf_zetaFunction`: the logarithm of `Z(W/F, T)` is
-  `∑ deg (1 - π ^ n) Tⁿ / n`.
-* `WeierstrassCurve.coeff_finrank_logOf_zetaFunction`: for a finite extension `E/F` of degree `n`,
-  the `n`th coefficient of the logarithm is `#W(E) / n`.
-* `WeierstrassCurve.zetaFunction_mul_one_sub_X_mul_one_sub_C_mul_X` and
-  `WeierstrassCurve.zetaFunction_eq_mul_inv`: rationality,
-  `Z(W/F, T) = (1 - a_q T + q T²) / ((1 - T) (1 - q T))`.
-* `WeierstrassCurve.coe_zetaRatFunc`: the Laurent expansion of `zetaRatFunc` is `Z(W/F, T)`.
-* `WeierstrassCurve.mobiusAutOf_zetaRatFunc`: `zetaRatFunc` is invariant under `T ↦ 1 / (q T)`;
-  for an elliptic curve this is the functional equation `Z(W/F, 1 / (q T)) = Z(W/F, T)` in `ℚ(T)`.
-* `WeierstrassCurve.norm_eq_inv_sqrt_card_of_one_sub_frobeniusTrace_mul_add_card_mul_sq_eq_zero`:
-  the Riemann hypothesis, the zeros of `1 - a_q T + q T²` have absolute value `q^{-1/2}`.
+* {forward}`WeierstrassCurve.logOf_zetaFunction`: the logarithm of $`Z(W/F, T)` is
+  $`\sum \deg (1 - \pi^n) T^n / n`.
+* {forward}`WeierstrassCurve.coeff_finrank_logOf_zetaFunction`: for a finite extension $`E/F` of
+  degree $`n`, the $`n`th coefficient of the logarithm is $`\#W(E) / n`.
+* {forward}`WeierstrassCurve.zetaFunction_mul_one_sub_X_mul_one_sub_C_mul_X` and
+  {forward}`WeierstrassCurve.zetaFunction_eq_mul_inv`: rationality,
+  $`Z(W/F, T) = (1 - a_q T + q T^2) / ((1 - T) (1 - q T))`.
+* {forward}`WeierstrassCurve.coe_zetaRatFunc`: the Laurent expansion of
+  {forward (full := WeierstrassCurve.zetaRatFunc)}`zetaRatFunc` is $`Z(W/F, T)`.
+* {forward}`WeierstrassCurve.mobiusAutOf_zetaRatFunc`:
+  {forward (full := WeierstrassCurve.zetaRatFunc)}`zetaRatFunc` is invariant under
+  $`T \mapsto 1 / (q T)`; for an elliptic curve this is the functional equation
+  $`Z(W/F, 1 / (q T)) = Z(W/F, T)` in $`\mathbb{Q}(T)`.
+* {forward}`WeierstrassCurve.norm_eq_inv_sqrt_card_of_one_sub_frobeniusTrace_mul_add_card_mul_sq_eq_zero`:
+  the Riemann hypothesis, the zeros of $`1 - a_q T + q T^2` have absolute value $`q^{-1/2}`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], V.2.
 -/
 
 public section
@@ -85,31 +93,32 @@ section RatFunc
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F)
 
-/-- **The zeta function as a rational function**: the element
-`(1 - a_q T + q T²) / ((1 - T) (1 - q T))` of `ℚ(T)`, where `q` is the number of elements of `F`
-and `a_q` the Frobenius trace of `W`.
+/-- *The zeta function as a rational function*: the element
+$`(1 - a_q T + q T^2) / ((1 - T) (1 - q T))` of $`\mathbb{Q}(T)`, where $`q` is the number of
+elements of {lean}`F` and $`a_q` the Frobenius trace of {lean}`W`.
 
-For an elliptic curve its Laurent expansion is the zeta function `Z(W/F, T)` (`coe_zetaRatFunc`).
-Like the Frobenius trace, the formula is defined at every Weierstrass model, but only at an
-elliptic one is it a zeta function. -/
+For an elliptic curve its Laurent expansion is the zeta function $`Z(W/F, T)`
+({forward}`coe_zetaRatFunc`). Like the Frobenius trace, the formula is defined at every Weierstrass
+model, but only at an elliptic one is it a zeta function. -/
 noncomputable def zetaRatFunc : RatFunc ℚ :=
   (1 - RatFunc.C (W.frobeniusTrace : ℚ) * RatFunc.X + RatFunc.C (Nat.card F : ℚ) * RatFunc.X ^ 2) /
     ((1 - RatFunc.X) * (1 - RatFunc.C (Nat.card F : ℚ) * RatFunc.X))
 
-/-- The defining equation of `zetaRatFunc`. -/
+/-- The defining equation of {name}`zetaRatFunc`. -/
 theorem zetaRatFunc_def : W.zetaRatFunc =
     (1 - RatFunc.C (W.frobeniusTrace : ℚ) * RatFunc.X +
         RatFunc.C (Nat.card F : ℚ) * RatFunc.X ^ 2) /
       ((1 - RatFunc.X) * (1 - RatFunc.C (Nat.card F : ℚ) * RatFunc.X)) :=
   (rfl)
 
-/-- The rational function `zetaRatFunc` is invariant under the substitution `T ↦ 1 / (q T)`,
-where `q` is the number of elements of `F`. This substitution is the linear fractional
-transformation with coefficient matrix `!![0, 1; q, 0]`.
+/-- The rational function {name}`zetaRatFunc` is invariant under the substitution
+$`T \mapsto 1 / (q T)`, where $`q` is the number of elements of {lean}`F`. This substitution is the
+linear fractional transformation with coefficient matrix {forward_lean}`!![0, 1; q, 0]`.
 
 The identity is algebraic and holds at every Weierstrass model. For an elliptic curve, where
-`zetaRatFunc` is the zeta function (`coe_zetaRatFunc`), it is **the functional equation of the zeta
-function** (Silverman V.2.4): `Z(W/F, 1 / (q T)) = Z(W/F, T)` in `ℚ(T)`. -/
+{name}`zetaRatFunc` is the zeta function ({forward}`coe_zetaRatFunc`), it is *the functional
+equation of the zeta function* (Silverman V.2.4): $`Z(W/F, 1 / (q T)) = Z(W/F, T)` in
+$`\mathbb{Q}(T)`. -/
 @[simp]
 theorem mobiusAutOf_zetaRatFunc :
     RatFunc.mobiusAutOf (a := 0) (b := 1) (c := (Nat.card F : ℚ)) (d := 0)
@@ -145,18 +154,19 @@ end RatFunc
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **The zeta function** of an elliptic curve `W` over a finite field `F` with `q` elements:
-`Z(W/F, T) = exp (∑_{n ≥ 1} Nₙ Tⁿ / n)`, where `Nₙ = deg (1 - π ^ n)` for the `q`-power Frobenius
-endomorphism `π`.
+/-- *The zeta function* of an elliptic curve {lean}`W` over a finite field {lean}`F` with $`q`
+elements: $`Z(W/F, T) = \exp\left(\sum_{n \ge 1} N_n T^n / n\right)`, where
+$`N_n = \deg (1 - \pi^n)` for the $`q`-power Frobenius endomorphism $`\pi`.
 
-`Nₙ` is the number of points of `W`, the point at infinity included, over an extension of `F` of
-degree `n` (`coeff_finrank_logOf_zetaFunction`). The zeta function is the rational function
-`(1 - a_q T + q T²) / ((1 - T) (1 - q T))` (`zetaFunction_eq_mul_inv`). -/
+$`N_n` is the number of points of {lean}`W`, the point at infinity included, over an extension of
+{lean}`F` of degree $`n` ({forward}`coeff_finrank_logOf_zetaFunction`). The zeta function is the
+rational function $`(1 - a_q T + q T^2) / ((1 - T) (1 - q T))` ({forward}`zetaFunction_eq_mul_inv`).
+-/
 noncomputable def zetaFunction : ℚ⟦X⟧ :=
   (exp ℚ).subst (PowerSeries.mk fun n ↦
     ((1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree : ℚ) / n : ℚ⟦X⟧)
 
-/-- The defining equation of `zetaFunction`. -/
+/-- The defining equation of {name}`zetaFunction`. -/
 theorem zetaFunction_def :
     W.zetaFunction = (exp ℚ).subst (PowerSeries.mk fun n ↦
       ((1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree : ℚ) / n : ℚ⟦X⟧) :=
@@ -168,21 +178,21 @@ private theorem constantCoeff_mk_degree_div :
       ((1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree : ℚ) / n : ℚ⟦X⟧) = 0 := by
   simp
 
-/-- The zeta function has constant coefficient `1`. -/
+/-- The zeta function has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_zetaFunction : constantCoeff W.zetaFunction = 1 := by
   rw [zetaFunction_def, constantCoeff_subst_exp (constantCoeff_mk_degree_div W)]
 
-/-- **The logarithm of the zeta function** is `∑_{n ≥ 1} deg (1 - π ^ n) Tⁿ / n`. -/
+/-- *The logarithm of the zeta function* is $`\sum_{n \ge 1} \deg (1 - \pi^n) T^n / n`. -/
 @[simp]
 theorem logOf_zetaFunction :
     logOf W.zetaFunction =
       PowerSeries.mk fun n ↦ ((1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree : ℚ) / n := by
   rw [zetaFunction_def, logOf_subst_exp (constantCoeff_mk_degree_div W)]
 
-/-- **The zeta function counts points over finite extensions**: for a finite extension `E/F` of
-degree `n`, the `n`th coefficient of the logarithm of `Z(W/F, T)` is `#W(E) / n`, where the count
-includes the point at infinity. -/
+/-- *The zeta function counts points over finite extensions*: for a finite extension $`E/F` of
+degree $`n`, the $`n`th coefficient of the logarithm of $`Z(W/F, T)` is $`\#W(E) / n`, where the
+count includes the point at infinity. -/
 theorem coeff_finrank_logOf_zetaFunction (E : Type*) [Field E] [Finite E] [Algebra F E] :
     coeff (Module.finrank F E) (logOf W.zetaFunction) =
       ((W⁄E).pointCount : ℚ) / Module.finrank F E := by
@@ -197,9 +207,9 @@ theorem coeff_finrank_logOf_zetaFunction (E : Type*) [Field E] [Finite E] [Algeb
     linarith
   exact_mod_cast hdeg
 
-/-- **Rationality of the zeta function** (Silverman V.2.4), without inverses:
-`Z(W/F, T) (1 - T) (1 - q T) = 1 - a_q T + q T²`, where `q` is the number of elements of `F` and
-`a_q` the Frobenius trace of `W`. -/
+/-- *Rationality of the zeta function* (Silverman V.2.4), without inverses:
+$`Z(W/F, T) (1 - T) (1 - q T) = 1 - a_q T + q T^2`, where $`q` is the number of elements of
+{lean}`F` and $`a_q` the Frobenius trace of {lean}`W`. -/
 theorem zetaFunction_mul_one_sub_X_mul_one_sub_C_mul_X :
     W.zetaFunction * ((1 - X) * (1 - C (Nat.card F : ℚ) * X)) =
       1 - C (W.frobeniusTrace : ℚ) * X + C (Nat.card F : ℚ) * X ^ 2 := by
@@ -216,9 +226,9 @@ theorem zetaFunction_mul_one_sub_X_mul_one_sub_C_mul_X :
     ring
   rwa [hL, ← zetaFunction_def] at h
 
-/-- **Rationality of the zeta function** (Silverman V.2.4):
-`Z(W/F, T) = (1 - a_q T + q T²) / ((1 - T) (1 - q T))`, where `q` is the number of elements of `F`
-and `a_q` the Frobenius trace of `W`. -/
+/-- *Rationality of the zeta function* (Silverman V.2.4):
+$`Z(W/F, T) = (1 - a_q T + q T^2) / ((1 - T) (1 - q T))`, where $`q` is the number of elements of
+{lean}`F` and $`a_q` the Frobenius trace of {lean}`W`. -/
 theorem zetaFunction_eq_mul_inv :
     W.zetaFunction = (1 - C (W.frobeniusTrace : ℚ) * X + C (Nat.card F : ℚ) * X ^ 2) *
       ((1 - X) * (1 - C (Nat.card F : ℚ) * X))⁻¹ := by
@@ -226,10 +236,10 @@ theorem zetaFunction_eq_mul_inv :
   rw [← W.zetaFunction_mul_one_sub_X_mul_one_sub_C_mul_X, mul_assoc,
     PowerSeries.mul_inv_cancel _ hP, mul_one]
 
-/-- **The zeta function is the Laurent expansion of `zetaRatFunc`**: the rational function
-`(1 - a_q T + q T²) / ((1 - T) (1 - q T))` in `ℚ(T)` expands to `Z(W/F, T)` in `ℚ⸨T⸩`. Since the
-expansion map `ℚ(T) → ℚ⸨T⸩` is injective, `zetaRatFunc` is the only rational function with this
-expansion. -/
+/-- *The zeta function is the Laurent expansion of {name}`zetaRatFunc`*: the rational function
+$`(1 - a_q T + q T^2) / ((1 - T) (1 - q T))` in $`\mathbb{Q}(T)` expands to $`Z(W/F, T)` in
+$`\mathbb{Q}((T))`. Since the expansion map $`\mathbb{Q}(T) \to \mathbb{Q}((T))` is injective,
+{name}`zetaRatFunc` is the only rational function with this expansion. -/
 @[simp]
 theorem coe_zetaRatFunc : (W.zetaRatFunc : ℚ⸨X⸩) = (W.zetaFunction : ℚ⸨X⸩) := by
   have hP : constantCoeff ((1 - X) * (1 - C (Nat.card F : ℚ) * X) : ℚ⟦X⟧) ≠ 0 := by simp
@@ -241,9 +251,10 @@ theorem coe_zetaRatFunc : (W.zetaRatFunc : ℚ⸨X⸩) = (W.zetaFunction : ℚ�
   simp
 
 omit [W.IsElliptic] in
-/-- **The Riemann hypothesis for an elliptic curve over a finite field** (Silverman V.2.4): every
-complex zero `z` of the numerator `1 - a_q T + q T²` of the zeta function has `|z| = q^{-1/2}`,
-where `q` is the number of elements of `F` and `a_q` the Frobenius trace of `W`. -/
+/-- *The Riemann hypothesis for an elliptic curve over a finite field* (Silverman V.2.4): every
+complex zero {lean}`z` of the numerator $`1 - a_q T + q T^2` of the zeta function has
+$`|z| = q^{-1/2}`, where $`q` is the number of elements of {lean}`F` and $`a_q` the Frobenius trace
+of {lean}`W`. -/
 theorem norm_eq_inv_sqrt_card_of_one_sub_frobeniusTrace_mul_add_card_mul_sq_eq_zero {z : ℂ}
     (hz : 1 - W.frobeniusTrace * z + Nat.card F * z ^ 2 = 0) :
     ‖z‖ = (√(Nat.card F : ℝ))⁻¹ := by

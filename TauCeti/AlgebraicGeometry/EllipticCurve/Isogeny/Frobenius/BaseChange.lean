@@ -7,38 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius over an extension of the finite base
 
-Let `W` be a Weierstrass curve over a finite field `F` with `q` elements, and `K` an extension of
-`F`. The `q`-power Frobenius isogeny of `W` base-changes along `F → K` to an isogeny `π` of `W⁄K`,
-`TauCeti.Isogeny.baseChangeFrobenius`. Its pullback raises the functions defined over `F`, the
-generic coordinates in particular, to the `q`-th power. Over `K` itself the `q`-power map is not
-the identity, and it is this base change that acts on the points of `W` over `K`.
+Let $`W` be a Weierstrass curve over a finite field $`F` with $`q` elements, and $`K` an extension
+of $`F`. The $`q`-power Frobenius isogeny of $`W` base-changes along $`F \to K` to an isogeny $`\pi`
+of $`W/K`, {forward}`TauCeti.Isogeny.baseChangeFrobenius`. Its pullback raises the functions defined
+over $`F`, the generic coordinates in particular, to the $`q`-th power. Over $`K` itself the
+$`q`-power map is not the identity, and it is this base change that acts on the points of $`W` over
+$`K`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.baseChangeFrobenius`: the `q`-power Frobenius of `W`, as an isogeny of `W⁄K`.
+* {forward}`TauCeti.Isogeny.baseChangeFrobenius`: the $`q`-power Frobenius of $`W`, as an isogeny of
+  $`W/K`.
 
 ## Main results
 
-* `TauCeti.Isogeny.baseChangeFrobenius_pullback`: its coordinate pullback is the base change of the
-  `q`-power Frobenius pullback of `W`.
-* `TauCeti.Isogeny.baseChangeFrobenius_def`: identifies the base-changed Frobenius with
-  `Isogeny.map`, allowing scalar-extension results to transfer to `W⁄K`.
-* `TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_map`: its pullback raises the functions
-  defined over `F` to the `q`-th power.
-* `TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_genericX` and
-  `TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_genericY`: in particular the generic
+* {forward}`TauCeti.Isogeny.baseChangeFrobenius_pullback`: its coordinate pullback is the base
+  change of the $`q`-power Frobenius pullback of $`W`.
+* {forward}`TauCeti.Isogeny.baseChangeFrobenius_def`: identifies the base-changed Frobenius with
+  {name (full := TauCeti.Isogeny.map)}`Isogeny.map`, allowing scalar-extension results to transfer
+  to $`W/K`.
+* {forward}`TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_map`: its pullback raises the
+  functions defined over $`F` to the $`q`-th power.
+* {forward}`TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_genericX` and
+  {forward}`TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_genericY`: in particular the generic
   coordinates.
-* `TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_mapBaseChange`: following coefficient
-  Frobenius by pullback raises every function to the `#F`-th power, by extensionality on the
+* {forward}`TauCeti.Isogeny.fieldPullback_baseChangeFrobenius_mapBaseChange`: following coefficient
+  Frobenius by pullback raises every function to the $`\#F`-th power, by extensionality on the
   constants and generic coordinates.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.11.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.11.
 -/
 
 public section
@@ -52,26 +58,26 @@ section
 variable {F K : Type*} [Field F] [Finite F] [Field K] [Algebra F K] (W : WeierstrassCurve.Affine F)
 
 variable (K) in
-/-- **The Frobenius of `W` over an extension `K` of its finite base**: the base change of the
-`q`-power Frobenius isogeny, read as an isogeny of `W⁄K`. -/
+/-- *The Frobenius of {lean}`W` over an extension {lean}`K` of its finite base*: the base change of
+the $`q`-power Frobenius isogeny, read as an isogeny of {lean}`W⁄K`. -/
 noncomputable def baseChangeFrobenius : Isogeny (W⁄K).toAffine (W⁄K).toAffine :=
   (frobeniusIsogeny W).map (algebraMap F K)
 
-/-- Identify `baseChangeFrobenius K W` with the `Isogeny.map` presentation over
-`W.map (algebraMap F K)`, so scalar-extension results transfer to `W⁄K` without unfolding
-the definition in an importing module. -/
+/-- Identify {lean}`baseChangeFrobenius K W` with the {name}`Isogeny.map` presentation over
+{lean}`W.map (algebraMap F K)`, so scalar-extension results transfer to {lean}`W⁄K` without
+unfolding the definition in an importing module. -/
 theorem baseChangeFrobenius_def :
     baseChangeFrobenius K W = (frobeniusIsogeny W).map (algebraMap F K) := (rfl)
 
-/-- **The coordinate pullback of `baseChangeFrobenius`** is the base change along `F → K` of the
-`q`-power Frobenius pullback of `W`. -/
+/-- *The coordinate pullback of {name}`baseChangeFrobenius`* is the base change along $`F \to K` of
+the $`q`-power Frobenius pullback of {lean}`W`. -/
 @[simp]
 theorem baseChangeFrobenius_pullback :
     (baseChangeFrobenius K W).pullback = (frobeniusPullback W).map (algebraMap F K) := by
   rw [baseChangeFrobenius, map_pullback, frobeniusIsogeny_pullback]
 
-/-- **The pullback of `baseChangeFrobenius` raises the functions defined over `F` to the `q`-th
-power.** -/
+/-- *The pullback of {name}`baseChangeFrobenius` raises the functions defined over {lean}`F` to the
+$`q`-th power.* -/
 -- Not `@[simp]`: `FunctionField.map W (algebraMap F K) z` lives in the function field of
 -- `W.map (algebraMap F K)`, which is `W⁄K` only after unfolding `WeierstrassCurve.baseChange`, so
 -- the rewritten goal `a ^ q = a ^ q` compares powers in two syntactically different fields and
@@ -82,16 +88,16 @@ theorem fieldPullback_baseChangeFrobenius_map (z : W.FunctionField) :
   refine (map_fieldPullback_map (frobeniusIsogeny W) (algebraMap F K) z).trans ?_
   rw [fieldPullback_frobeniusIsogeny_apply, map_pow]
 
-/-- **The pullback of `baseChangeFrobenius` raises the generic `x`-coordinate to the `q`-th
-power.** -/
+/-- *The pullback of {name}`baseChangeFrobenius` raises the generic $`x`-coordinate to the $`q`-th
+power.* -/
 @[simp]
 theorem fieldPullback_baseChangeFrobenius_genericX :
     (baseChangeFrobenius K W).fieldPullback (genericX (W⁄K).toAffine) =
       genericX (W⁄K).toAffine ^ Nat.card F :=
   FunctionField.map_genericX W (algebraMap F K) ▸ fieldPullback_baseChangeFrobenius_map W _
 
-/-- **The pullback of `baseChangeFrobenius` raises the generic `y`-coordinate to the `q`-th
-power.** -/
+/-- *The pullback of {name}`baseChangeFrobenius` raises the generic $`y`-coordinate to the $`q`-th
+power.* -/
 @[simp]
 theorem fieldPullback_baseChangeFrobenius_genericY :
     (baseChangeFrobenius K W).fieldPullback (genericY (W⁄K).toAffine) =
@@ -106,7 +112,7 @@ variable {F K : Type*} [Field F] [Fintype F] [Field K] [Algebra F K]
   (W : WeierstrassCurve.Affine F)
 
 /-- The pullback of base-field Frobenius after Frobenius on coefficients is the
-`#F`-power map on the entire function field, for any extension field `K`. -/
+$`\#F`-power map on the entire function field, for any extension field {lean}`K`. -/
 theorem fieldPullback_baseChangeFrobenius_mapBaseChange
     (z : (W⁄K).toAffine.FunctionField) :
     (baseChangeFrobenius K W).fieldPullback

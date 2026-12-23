@@ -7,73 +7,92 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit laws and the linear part of the chord group law
 
-`FormalGroup/Add/Series.lean` produces `formalAdd`, the series `F(z₁, z₂) = ι(z₃(z₁, z₂))` of the
-chord construction. This file records what `F` does at the origin and in lowest degree: the two
-unit laws `F(z, 0) = z` and `F(0, z) = z`, and the fact that `F(z₁, z₂) = z₁ + z₂` up to terms of
-total degree at least two.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series` produces
+{name (full := WeierstrassCurve.formalAdd)}`formalAdd`, the series
+$`F(z_1, z_2) = \iota(z_3(z_1, z_2))` of the chord construction. This file records what $`F` does at
+the origin and in lowest degree: the two unit laws $`F(z, 0) = z` and $`F(0, z) = z`, and the fact
+that $`F(z_1, z_2) = z_1 + z_2` up to terms of total degree at least two.
 
-Together with `rename_swap_formalAdd`, already in `Add/Series.lean`, the two unit laws are the
-formal-group-law axioms for `formalAdd` apart from associativity. `constantCoeff_formalAdd` is not
-one of those axioms: it supplies the `HasSubst` prerequisite that substituting `F` into a series
-requires in the first place.
+Together with {name (full := WeierstrassCurve.rename_swap_formalAdd)}`rename_swap_formalAdd`,
+already in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series`, the two unit
+laws are the formal-group-law axioms for {name (full := WeierstrassCurve.formalAdd)}`formalAdd`
+apart from associativity.
+{name (full := WeierstrassCurve.constantCoeff_formalAdd)}`constantCoeff_formalAdd` is not one of
+those axioms: it supplies the {name}`MvPowerSeries.HasSubst` prerequisite that substituting $`F`
+into a series requires in the first place.
 
 ## Main results
 
-* `WeierstrassCurve.subst_unitR_formalThirdRoot`: setting the second parameter to zero sends the
-  third root of the chord to the formal inverse, `z₃(z, 0) = ι(z)`. Geometrically the chord
-  through `P` and `O` meets the curve again at `-P`.
-* `WeierstrassCurve.subst_unitR_formalAdd` and `WeierstrassCurve.subst_unitL_formalAdd`: the two
-  **unit laws** `F(z, 0) = z` and `F(0, z) = z`.
-* `WeierstrassCurve.coeff_single_inl_formalAdd` and
-  `WeierstrassCurve.coeff_single_inr_formalAdd`: both linear coefficients of `F` are `1`.
-* `WeierstrassCurve.coeff_formalAdd_sub_eq_zero_of_degree_lt`: below total degree two, `F` agrees
-  with `z₁ + z₂`.
+* {forward}`WeierstrassCurve.subst_unitR_formalThirdRoot`: setting the second parameter to zero
+  sends the third root of the chord to the formal inverse, $`z_3(z, 0) = \iota(z)`. Geometrically
+  the chord through $`P` and $`O` meets the curve again at $`-P`.
+* {forward}`WeierstrassCurve.subst_unitR_formalAdd` and
+  {forward}`WeierstrassCurve.subst_unitL_formalAdd`: the two *unit laws* $`F(z, 0) = z` and
+  $`F(0, z) = z`.
+* {forward}`WeierstrassCurve.coeff_single_inl_formalAdd` and
+  {forward}`WeierstrassCurve.coeff_single_inr_formalAdd`: both linear coefficients of $`F` are $`1`.
+* {forward}`WeierstrassCurve.coeff_formalAdd_sub_eq_zero_of_degree_lt`: below total degree two, $`F`
+  agrees with $`z_1 + z_2`.
 
 ## Implementation notes
 
-The two specializations are substitutions of the families `Sum.elim X (fun _ ↦ 0)` and
-`Sum.elim (fun _ ↦ 0) X`, written inline throughout rather than named: they appear only in this
-file, and naming them would add a definition whose unfolding lemma every proof would then have to
-carry.
+The two specializations are substitutions of the families {forward_lean}`Sum.elim X (fun _ ↦ 0)` and
+{forward_lean}`Sum.elim (fun _ ↦ 0) X`, written inline throughout rather than named: they appear
+only in this file, and naming them would add a definition whose unfolding lemma every proof would
+then have to carry.
 
 Only the right-hand unit law is proved directly. The left-hand one follows from it and the
-swap-invariance `rename_swap_formalAdd`, which is why this file needs no separate analysis of the
-chord in the second variable.
+swap-invariance {name (full := WeierstrassCurve.rename_swap_formalAdd)}`rename_swap_formalAdd`,
+which is why this file needs no separate analysis of the chord in the second variable.
 
 One-variable series are viewed in a single parameter of the pair through
-`PowerSeries.toMvPowerSeries`, the spelling `Chord.lean` and `TauCeti/RingTheory/MvPowerSeries/`
-`Equiv.lean` already use, rather than through `MvPowerSeries.rename (fun _ ↦ s)`. The two are
-definitionally equal (`PowerSeries.toMvPowerSeries_apply`), and the proofs below cross between
-them where the `rename` API is the more convenient of the two.
+{name}`PowerSeries.toMvPowerSeries`, the spelling the chord file and
+the file the multivariate power series equivalence file already use, rather than through
+{name}`MvPowerSeries.rename` along the constant map $`\_ \mapsto s`. The two are definitionally
+equal ({name}`PowerSeries.toMvPowerSeries_apply`), and the proofs below cross between them where the
+{tactic}`rename` API is the more convenient of the two.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at `66889eada51a`),
-`EllipticCurves/WeierstrassFormalGroup/Chord.lean` lines 576-870, the section `AddZero` —
-declarations `hasSubst_unitR`, `subst_unitR_renameL`, `subst_unitR_renameR`,
-`X_mul_subst_unitR_slopeSeries`, `subst_unitR_interceptSeries`, `ringHom_invOfUnit`,
-`subst_unitR_thirdRootSeries`, `subst_unitR_addSeries`, `hasSubst_unitL`,
-`subst_unitL_addSeries`, `coeff_single_eq_one_of_subst_eq_X`, `coeff_single_inl_addSeries`,
-`coeff_single_inr_addSeries`, `degree_two_var` and `coeff_addSeries_sub_of_degree_lt`.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/WeierstrassFormalGroup/Chord.lean][Chord]
+lines 576-870, the section {name}`AddZero` — declarations hasSubst\_unitR, subst\_unitR\_renameL,
+subst\_unitR\_renameR, X\_mul\_subst\_unitR\_slopeSeries, subst\_unitR\_interceptSeries,
+ringHom\_invOfUnit, subst\_unitR\_thirdRootSeries, subst\_unitR\_addSeries, hasSubst\_unitL,
+subst\_unitL\_addSeries, coeff\_single\_eq\_one\_of\_subst\_eq\_X, coeff\_single\_inl\_addSeries,
+coeff\_single\_inr\_addSeries, degree\_two\_var and coeff\_addSeries\_sub\_of\_degree\_lt.
 
-The source's `addSeries`, `thirdRootSeries`, `slopeSeries`, `interceptSeries`, `inverseSeries`,
-`uSeries` and `wSeries` are `formalAdd`, `formalThirdRoot`, `formalSlope`, `formalIntercept`,
-`formalInverse`, `formalInverseDenom` and `formalW` here, continuing the renaming this repository
-applies to the rest of that file. The source's `rename (fun _ ↦ s)` spelling is replaced by
-`PowerSeries.toMvPowerSeries s` throughout, as elsewhere in `FormalGroup/`.
+The source's addSeries, thirdRootSeries, slopeSeries, interceptSeries, inverseSeries, uSeries and
+wSeries are {name (full := WeierstrassCurve.formalAdd)}`formalAdd`,
+{name (full := WeierstrassCurve.formalThirdRoot)}`formalThirdRoot`,
+{name (full := WeierstrassCurve.formalSlope)}`formalSlope`,
+{name (full := WeierstrassCurve.formalIntercept)}`formalIntercept`,
+{name (full := WeierstrassCurve.formalInverse)}`formalInverse`,
+{name (full := WeierstrassCurve.formalInverseDenom)}`formalInverseDenom` and
+{name (full := WeierstrassCurve.formalW)}`formalW` here, continuing the renaming this repository
+applies to the rest of that file. The source's {name}`MvPowerSeries.rename` along the constant map
+$`\_ \mapsto s` spelling is replaced by {name}`PowerSeries.toMvPowerSeries` applied to $`s`
+throughout, as elsewhere in the formal group files.
 
-The source's private `ringHom_invOfUnit` is not ported. It carries no elliptic content, and the
-general statement now lives in a general file as `MvPowerSeries.map_invOfUnit`, which this file
-uses directly.
+The source's private ringHom\_invOfUnit is not ported. It carries no elliptic content, and the
+general statement now lives in a general file as {name}`MvPowerSeries.map_invOfUnit`, which this
+file uses directly.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Chord]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Chord.lean
 -/
 
 public section
@@ -86,13 +105,13 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
 /-! ### Setting the second parameter to zero -/
 
-/-- Substituting `X` for the first parameter and `0` for the second is a legitimate
+/-- Substituting {name}`X` for the first parameter and $`0` for the second is a legitimate
 substitution: both series have zero constant coefficient. -/
 private theorem hasSubst_unitR :
     HasSubst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R) :=
   hasSubst_of_constantCoeff_zero (by rintro (_ | _) <;> simp)
 
-/-- The `w`-expansion in the first parameter survives the specialization. -/
+/-- The $`w`-expansion in the first parameter survives the specialization. -/
 private theorem subst_unitR_toMvPowerSeries_inl :
     subst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R)
       ((formalW W).toMvPowerSeries (Sum.inl ())) = formalW W := by
@@ -101,7 +120,7 @@ private theorem subst_unitR_toMvPowerSeries_inl :
   -- syntactically equal, so this closes by `exact` rather than by another `rw`.
   exact PowerSeries.X_subst (formalW W)
 
-/-- The `w`-expansion in the second parameter is killed by the specialization. -/
+/-- The $`w`-expansion in the second parameter is killed by the specialization. -/
 private theorem subst_unitR_toMvPowerSeries_inr :
     subst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R)
       ((formalW W).toMvPowerSeries (Sum.inr ())) = 0 := by
@@ -111,7 +130,7 @@ private theorem subst_unitR_toMvPowerSeries_inr :
   exact PowerSeries.subst_zero_of_constantCoeff_zero (constantCoeff_formalW W)
 
 /-- The specialized slope still satisfies the defining relation of the slope, in the form
-`z * λ(z, 0) = w(z)`. -/
+$`z \cdot \lambda(z, 0) = w(z)`. -/
 private theorem X_mul_subst_unitR_formalSlope :
     (PowerSeries.X : PowerSeries R) *
       subst (Sum.elim X (fun _ ↦ 0)) (formalSlope W) = formalW W := by
@@ -128,7 +147,7 @@ private theorem X_mul_subst_unitR_formalSlope :
   linear_combination -h
 
 /-- The chord through a point and the origin has vanishing intercept: its equation in the
-`(z, w)` chart is `w = λz`, so it passes through the origin. -/
+$`(z, w)` chart is $`w = \lambda z`, so it passes through the origin. -/
 private theorem subst_unitR_formalIntercept :
     subst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R)
       (formalIntercept W) = 0 := by
@@ -142,9 +161,9 @@ private theorem subst_unitR_formalIntercept :
 
 /-! ### The third point of a chord through the origin -/
 
-/-- **The `z`-cancelled `w`-equation.** If `z · L = w(z)` then `L` satisfies the equation obtained
-from the `w`-equation by cancelling one factor of `z`. This is the coefficient identity the
-third-root comparison runs on, and the only place the `w`-equation enters this file. -/
+/-- *The $`z`-cancelled $`w`-equation.* If $`z \cdot L = w(z)` then {lean}`L` satisfies the equation
+obtained from the $`w`-equation by cancelling one factor of $`z`. This is the coefficient identity
+the third-root comparison runs on, and the only place the $`w`-equation enters this file. -/
 private theorem wEquation_of_X_mul {L : PowerSeries R}
     (hXL : PowerSeries.X * L = formalW W) :
     L = PowerSeries.X ^ 2 + PowerSeries.C W.a₁ * PowerSeries.X * L +
@@ -157,10 +176,10 @@ private theorem wEquation_of_X_mul {L : PowerSeries R}
   rw [← hXL]
   ring
 
-/-- **The substituted third root, expanded.** Setting the second parameter to zero sends
-`formalThirdRoot` to `-z` minus the `a₁`/`a₃` numerator over the specialized denominator: every
-term of the numerator carrying `formalIntercept` vanishes, because the intercept of a chord through
-the origin is zero. `L` is the specialized slope. -/
+/-- *The substituted third root, expanded.* Setting the second parameter to zero sends
+{name}`formalThirdRoot` to $`-z` minus the {name}`a₁`/{name}`a₃` numerator over the specialized
+denominator: every term of the numerator carrying {name}`formalIntercept` vanishes, because the
+intercept of a chord through the origin is zero. {lean}`L` is the specialized slope. -/
 private theorem subst_unitR_formalThirdRoot_eq {L : PowerSeries R}
     (hL : subst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R)
       (formalSlope W) = L)
@@ -200,9 +219,9 @@ private theorem subst_unitR_formalThirdRoot_eq {L : PowerSeries R}
   rw [h1, h2]
   ring
 
-/-- **Specializing the third root at the origin gives the formal inverse**: substituting `z` for
-the first parameter and `0` for the second sends `formalThirdRoot` to `formalInverse`, that is
-`z₃(z, 0) = ι(z)`.
+/-- *Specializing the third root at the origin gives the formal inverse*: substituting $`z` for the
+first parameter and $`0` for the second sends {name}`formalThirdRoot` to {name}`formalInverse`, that
+is $`z_3(z, 0) = \iota(z)`.
 
 The identity is motivated by the chord through a point and the origin meeting the curve again at
 the negative of that point, but nothing about points of the curve is proved here — only the
@@ -246,7 +265,7 @@ theorem subst_unitR_formalThirdRoot :
 
 /-! ### The unit laws -/
 
-/-- **The right unit law**: `F(z, 0) = z`. Adding the origin does nothing. -/
+/-- *The right unit law*: $`F(z, 0) = z`. Adding the origin does nothing. -/
 @[simp]
 theorem subst_unitR_formalAdd :
     subst (Sum.elim X (fun _ ↦ 0) : Unit ⊕ Unit → MvPowerSeries Unit R)
@@ -260,13 +279,13 @@ theorem subst_unitR_formalAdd :
   rw [h]
   exact subst_formalInverse_self W
 
-/-- Substituting `0` for the first parameter and `X` for the second is a legitimate
+/-- Substituting $`0` for the first parameter and {name}`X` for the second is a legitimate
 substitution. -/
 private theorem hasSubst_unitL :
     HasSubst (Sum.elim (fun _ ↦ 0) X : Unit ⊕ Unit → MvPowerSeries Unit R) :=
   hasSubst_of_constantCoeff_zero (by rintro (_ | _) <;> simp)
 
-/-- **The left unit law**: `F(0, z) = z`, by the right unit law and commutativity. -/
+/-- *The left unit law*: $`F(0, z) = z`, by the right unit law and commutativity. -/
 @[simp]
 theorem subst_unitL_formalAdd :
     subst (Sum.elim (fun _ ↦ 0) X : Unit ⊕ Unit → MvPowerSeries Unit R)
@@ -284,8 +303,9 @@ theorem subst_unitL_formalAdd :
 
 /-! ### The linear coefficients -/
 
-/-- Extract a linear coefficient from an axis substitution: if substituting `X` at `s₀` and `0`
-at the other variable turns `f` into `X`, then the coefficient of `f` at `s₀` is `1`. -/
+/-- Extract a linear coefficient from an axis substitution: if substituting {name}`X` at {lean}`s₀`
+and $`0` at the other variable turns {lean}`f` into {name}`X`, then the coefficient of {lean}`f` at
+{lean}`s₀` is $`1`. -/
 private theorem coeff_single_eq_one_of_subst_eq_X {f : MvPowerSeries (Unit ⊕ Unit) R}
     {s₀ : Unit ⊕ Unit} {fam : Unit ⊕ Unit → MvPowerSeries Unit R}
     (hfam₀ : fam s₀ = X ()) (hfam : ∀ s ≠ s₀, fam s = 0)
@@ -315,7 +335,7 @@ private theorem coeff_single_eq_one_of_subst_eq_X {f : MvPowerSeries (Unit ⊕ U
         X_pow_eq () (d s₀), coeff_monomial,
         ite_eq_right (by simpa using fun h ↦ absurd h.symm hne1), smul_zero]
 
-/-- The linear coefficient of the addition series in the first parameter is `1`. -/
+/-- The linear coefficient of the addition series in the first parameter is $`1`. -/
 @[simp]
 theorem coeff_single_inl_formalAdd :
     coeff (Finsupp.single (Sum.inl ()) 1) (formalAdd W) = 1 :=
@@ -326,7 +346,7 @@ theorem coeff_single_inl_formalAdd :
       · rfl)
     (subst_unitR_formalAdd W)
 
-/-- The linear coefficient of the addition series in the second parameter is `1`. -/
+/-- The linear coefficient of the addition series in the second parameter is $`1`. -/
 @[simp]
 theorem coeff_single_inr_formalAdd :
     coeff (Finsupp.single (Sum.inr ()) 1) (formalAdd W) = 1 :=
@@ -338,14 +358,15 @@ theorem coeff_single_inr_formalAdd :
     (subst_unitL_formalAdd W)
 
 /-- The total degree of a two-variable exponent is the sum of its two entries. Both variables
-range over `Unit`, so the degree is a sum over a two-element type. -/
+range over {name}`Unit`, so the degree is a sum over a two-element type. -/
 private theorem degree_two_var (d : Unit ⊕ Unit →₀ ℕ) :
     d.degree = d (Sum.inl ()) + d (Sum.inr ()) := by
   rw [Finsupp.degree_eq_sum]
   simp [Fintype.sum_sum_type]
 
-/-- **Below total degree two the group law is addition**: the coefficients of
-`formalAdd W - X (Sum.inl ()) - X (Sum.inr ())` vanish on every exponent of total degree `< 2`. -/
+/-- *Below total degree two the group law is addition*: the coefficients of
+{lean}`formalAdd W - X (Sum.inl ()) - X (Sum.inr ())` vanish on every exponent of total degree
+$`< 2`. -/
 theorem coeff_formalAdd_sub_eq_zero_of_degree_lt {d : Unit ⊕ Unit →₀ ℕ} (hd : d.degree < 2) :
     coeff d (formalAdd W - X (Sum.inl ()) - X (Sum.inr ())) = 0 := by
   rw [degree_two_var] at hd

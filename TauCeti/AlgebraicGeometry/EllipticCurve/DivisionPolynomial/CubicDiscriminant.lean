@@ -16,11 +16,13 @@ set_option doc.verso true
 
 For a Weierstrass model with $`a_1 = a_3 = 0` — so the equation is the cubic
 $`y^2 = x^3 + a_2x^2 + a_4x + a_6` — a point whose $`y^2` divides $`\Psi_3(x)` has $`y^2` dividing
-the *discriminant of that cubic*, Mathlib's `Cubic.discr ⟨1, a₂, a₄, a₆⟩`.
+the *discriminant of that cubic*, Mathlib's {name}`Cubic.discr` of
+$`\langle 1, a_2, a_4, a_6\rangle`.
 
 This is sharper than dividing $`\Delta`. Mathlib's
 {name (full := WeierstrassCurve.twoTorsionPolynomial_discr)}`twoTorsionPolynomial_discr` records
-`Cubic.discr ⟨4, b₂, 2b₄, b₆⟩ = 16Δ`, and for these models `Δ = 16 · Cubic.discr ⟨1, a₂, a₄, a₆⟩`,
+$`\operatorname{discr}\langle 4, b_2, 2b_4, b_6\rangle = 16\Delta`, and for these models
+$`\Delta = 16 \cdot \operatorname{discr}\langle 1, a_2, a_4, a_6\rangle`,
 so the cubic discriminant is the invariant with the factors of $`16` divided out. It is the
 $`\Delta` of the classical statement of Nagell–Lutz for a short model, where $`a_2 = 0` too and the
 conclusion reads $`y^2 \mid 4a_4^3 + 27a_6^2` up to sign.
@@ -32,8 +34,8 @@ $`f'(x)^2 + Q(x) = (12x + 4a_2) \cdot f(x)`,
 $`Q(x) = 3x^4 + 4a_2x^3 + 6a_4x^2 + 12a_6x + (4a_2a_6 - a_4^2)`,
 
 so anything dividing $`f(x)` and $`Q(x)` divides $`f'(x)^2`; the second expresses
-`Cubic.discr ⟨1, a₂, a₄, a₆⟩` as a combination of $`f(x)` and $`f'(x)^2`. Both are stated for an
-arbitrary divisor $`d`. Both are pure cubic algebra and live in
+$`\operatorname{discr}\langle 1, a_2, a_4, a_6\rangle` as a combination of $`f(x)` and
+$`f'(x)^2`. Both are stated for an arbitrary divisor $`d`. Both are pure cubic algebra and live in
 {module}`TauCeti.Algebra.CubicDiscriminant` ({name}`TauCeti.Cubic.dvd_derivative_sq_iff` and
 {name}`TauCeti.Cubic.dvd_discr`), which this file imports. $`\Psi_3` enters only here: for
 $`a_1 = a_3 = 0` it evaluates to exactly that $`Q(x)`, and the curve equation makes $`y^2` a divisor
@@ -43,8 +45,8 @@ of $`f(x)`.
 
 * {forward}`WeierstrassCurve.eval_Ψ₃_of_a₁_eq_zero_of_a₃_eq_zero`: for $`a_1 = a_3 = 0`, $`\Psi_3`
   is $`Q`.
-* {forward}`WeierstrassCurve.sq_dvd_cubic_discr`: `y² ∣ Cubic.discr ⟨1, a₂, a₄, a₆⟩`, the three
-  composed.
+* {forward}`WeierstrassCurve.sq_dvd_cubic_discr`:
+  $`y^2 \mid \operatorname{discr}\langle 1, a_2, a_4, a_6\rangle`, the three composed.
 
 Both are over an arbitrary commutative ring, for an arbitrary point of the curve — no domain,
 torsion, integrality or ellipticity hypothesis.
@@ -68,15 +70,16 @@ On the short model it gives the classical $`y^2 \mid 4A^3 + 27B^2` of
 Ported from the AINTLIB NagellLutz project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0),
 at [dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb]:
 [LutzNagell/LutzNagellTheorem/PIDMain.lean][PIDMain], the algebraic core of
-`lutz_nagell_cubicDisc_discriminant` (:438). The source states the conclusion as the raw polynomial
-$`4a_4^3 + 27a_6^2 + 4a_2^3a_6 - a_2^2a_4^2 - 18a_2a_4a_6` and reaches it inside a torsion argument;
-here it is the negative of Mathlib's {name}`Cubic.discr`, and the torsion-dependent part — which
-needs the point-level $`[n]`-multiplication material — is left out, with $`y^2 \mid \Psi_3(x)` as a
-hypothesis instead.
+[lutz\_nagell\_cubicDisc\_discriminant][PIDMain-438] (:438). The source states the conclusion as
+the raw polynomial $`4a_4^3 + 27a_6^2 + 4a_2^3a_6 - a_2^2a_4^2 - 18a_2a_4a_6` and reaches it
+inside a torsion argument; here it is the negative of Mathlib's {name}`Cubic.discr`, and the
+torsion-dependent part — which needs the point-level $`[n]`-multiplication material — is left
+out, with $`y^2 \mid \Psi_3(x)` as a hypothesis instead.
 
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 [AINTLIB-9fec8eb]: https://github.com/CBirkbeck/AINTLIB/tree/9fec8eba76523ac2fdd532b11bb34eec367a43e1
 [PIDMain]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean
+[PIDMain-438]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L438
 -/
 
 public section

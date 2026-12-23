@@ -8,25 +8,30 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.LaurentExpansion.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal power series of an isogeny
 
-For an isogeny `φ : W₁ → W₂`, expand `φ*(-x₂/y₂)` at infinity on `W₁` in the
-parameter `z₁ = -x₁/y₁`. Pointedness implies that this Laurent series is a power series
-with zero constant coefficient. It is nonzero, including for inseparable isogenies.
+For an isogeny $`\varphi : W_1 \to W_2`, expand $`\varphi\cdot(-x_2/y_2)` at infinity on $`W_1` in
+the parameter $`z_1 = -x_1/y_1`. Pointedness implies that this Laurent series is a power series with
+zero constant coefficient. It is nonzero, including for inseparable isogenies.
 
-`Isogeny.formalSeries` is this actual expansion, characterized by
-`Isogeny.coe_formalSeries`. Pullback of every rational function is Laurent substitution
-by this series (`Isogeny.functionFieldLaurentExpansion_fieldPullback`), so an isogeny is
-uniquely determined by its formal series (`Isogeny.formalSeries_injective`), and identity and
-composition induce identity and composition of series. This supplies the local action
-from the actual function-field map, without assuming a formal-group homomorphism or a
-convergence theorem.
+{forward (full := TauCeti.Isogeny.formalSeries)}`Isogeny.formalSeries` is this actual expansion,
+characterized by {forward (full := TauCeti.Isogeny.coe_formalSeries)}`Isogeny.coe_formalSeries`.
+Pullback of every rational function is Laurent substitution by this series
+({forward (full := TauCeti.Isogeny.functionFieldLaurentExpansion_fieldPullback)}`Isogeny.functionFieldLaurentExpansion_fieldPullback`),
+so an isogeny is uniquely determined by its formal series
+({forward (full := TauCeti.Isogeny.formalSeries_injective)}`Isogeny.formalSeries_injective`), and
+identity and composition induce identity and composition of series. This supplies the local action
+from the actual function-field map, without assuming a formal-group homomorphism or a convergence
+theorem.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and IV.7.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and IV.7.
 -/
 
 public section
@@ -56,7 +61,8 @@ private theorem exists_powerSeries_parameter :
   rw [Affine.infinityPlace_neg_genericX_div_genericY, ← WithZero.exp_zero]
   exact WithZero.exp_lt_exp.mpr (by norm_num)
 
-/-- The expansion of the pulled-back target parameter `-x₂/y₂`, as a power series in `-x₁/y₁`. -/
+/-- The expansion of the pulled-back target parameter $`-x_2/y_2`, as a power series in $`-x_1/y_1`.
+-/
 noncomputable def formalSeries : K⟦X⟧ :=
   PowerSeries.mk fun n ↦ (W₁.functionFieldLaurentExpansion
     (φ.fieldPullback (-W₂.toAffine.genericX / W₂.toAffine.genericY))).coeff n
@@ -109,7 +115,7 @@ theorem formalSeries_id (W : WeierstrassCurve K) :
   rw [id_fieldPullback, AlgHom.id_apply,
     functionFieldLaurentExpansion_neg_genericX_div_genericY]
 
-/-- Expanding the pulled-back function `-1/y₂` gives `w₂` evaluated at the formal series. -/
+/-- Expanding the pulled-back function $`-1/y_2` gives $`w_2` evaluated at the formal series. -/
 theorem coe_subst_formalW_formalSeries :
     ((PowerSeries.subst φ.formalSeries (formalW W₂) : K⟦X⟧) : K⸨X⸩) =
       W₁.functionFieldLaurentExpansion (φ.fieldPullback (-W₂.toAffine.genericY⁻¹)) := by
@@ -172,7 +178,7 @@ theorem formalSeries_comp {W₃ : WeierstrassCurve K}
 
 end
 
-/-- **An isogeny is uniquely determined by its formal power series.** -/
+/-- *An isogeny is uniquely determined by its formal power series.* -/
 theorem formalSeries_injective {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} :
     Function.Injective (formalSeries (W₁ := W₁) (W₂ := W₂)) := by
   intro φ ψ h

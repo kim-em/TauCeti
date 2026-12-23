@@ -13,82 +13,106 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 -- Proof-only: of two coprime elements of a local ring, one is a unit.
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global and semi-global minimal Weierstrass equations over a Dedekind domain
 
-Mathlib's `WeierstrassCurve.IsMinimal R W` minimises a Weierstrass equation over one discrete
-valuation ring `R` at a time. Over the fraction field `K` of a Dedekind domain `O` — a number field
-and its ring of integers being the case that matters — the local rings are the localisations
-`Oᵥ := Localization.AtPrime v.asIdeal` at the height-one primes `v` of `O`, and a **globally
-minimal** equation is one that is minimal at every `v` simultaneously (Silverman, *The Arithmetic
-of Elliptic Curves*, VIII.8). This file defines that predicate and its semi-global relaxation,
-proves that a globally minimal equation has coefficients in `O`, and describes the changes of
-variables between globally minimal equations: they are exactly those defined over `O`.
+Mathlib's {name}`WeierstrassCurve.IsMinimal` (for $`R` and $`W`) minimises a Weierstrass equation
+over one discrete valuation ring $`R` at a time. Over the fraction field $`K` of a Dedekind domain
+$`O` — a number field and its ring of integers being the case that matters — the local rings are the
+localisations $`O_v`, the localisation {name}`Localization.AtPrime` of
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` $`v`, at the height-one primes $`v` of $`O`, and
+a *globally minimal* equation is one that is minimal at every $`v` simultaneously (Silverman, *The
+Arithmetic of Elliptic Curves*, VIII.8). This file defines that predicate and its semi-global
+relaxation, proves that a globally minimal equation has coefficients in $`O`, and describes the
+changes of variables between globally minimal equations: they are exactly those defined over $`O`.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsGlobalMinimal O W`: `W` is minimal over `Oᵥ` for every height-one prime `v`
-  of `O`.
-* `WeierstrassCurve.IsSemiGlobalMinimal O W`: `W` is globally minimal, or there is one height-one
-  prime `v₀` at which `W` is merely integral while it is minimal at every other height-one prime.
+* {forward}`WeierstrassCurve.IsGlobalMinimal` (for $`O` and $`W`): $`W` is minimal over $`O_v` for
+  every height-one prime $`v` of $`O`.
+* {forward}`WeierstrassCurve.IsSemiGlobalMinimal` (for $`O` and $`W`): $`W` is globally minimal, or
+  there is one height-one prime $`v_0` at which $`W` is merely integral while it is minimal at every
+  other height-one prime.
 
 ## Main results
 
-* `WeierstrassCurve.isIntegral_of_forall_isIntegral_localizationAtPrime`: an equation integral
-  over every `Oᵥ` is integral over `O`. This is `O = ⋂ᵥ Oᵥ`
-  (`IsDedekindDomain.HeightOneSpectrum.isInteger_of_forall_isInteger_localizationAtPrime`)
+* {forward}`WeierstrassCurve.isIntegral_of_forall_isIntegral_localizationAtPrime`: an equation
+  integral over every $`O_v` is integral over $`O`. This is $`O = \bigcap_v O_v`
+  ({name}`IsDedekindDomain.HeightOneSpectrum.isInteger_of_forall_isInteger_localizationAtPrime`)
   applied to each coefficient.
-* `WeierstrassCurve.IsGlobalMinimal.isIntegral` and
-  `WeierstrassCurve.IsSemiGlobalMinimal.isIntegral`: both predicates imply integrality over `O`,
-  through Mathlib's `[IsMinimal R W] : IsIntegral R W` at each prime and the descent.
-* `WeierstrassCurve.isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem`: an equation over `O` is
-  minimal at every height-one prime not containing both its discriminant and its `c₄`.
-* `WeierstrassCurve.isMinimal_baseChange_of_not_pow_twelve_dvd_span_Δ`: an equation over `O` is
-  minimal at every height-one prime `v` with `v¹² ∤ (Δ)`.
-* `WeierstrassCurve.isGlobalMinimal_baseChange_of_isCoprime`: an equation over `O` whose
-  discriminant and `c₄` are coprime is globally minimal.
-* `WeierstrassCurve.IsGlobalMinimal.baseChange_smul`: a change of variables defined over `O`
-  carries a globally minimal equation to a globally minimal equation.
-* `WeierstrassCurve.IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`: conversely, a change of
-  variables between two globally minimal equations of an elliptic curve is defined over `O`, its
-  scaling factor being a unit of `O` (Silverman, *AEC*, VIII.8).
-* `WeierstrassCurve.not_isGlobalMinimal_of_smul_eq`: hence an equation carried to a globally
-  minimal one by a change of variables whose scaling factor is not a unit of `O` is not globally
-  minimal.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.isIntegral` and
+  {forward}`WeierstrassCurve.IsSemiGlobalMinimal.isIntegral`: both predicates imply integrality over
+  $`O`, through Mathlib's the instance {name}`WeierstrassCurve.IsMinimal` $`R` $`W` implying
+  {name}`WeierstrassCurve.IsIntegral` $`R` $`W` at each prime and the descent.
+* {forward}`WeierstrassCurve.isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem`: an equation over $`O`
+  is minimal at every height-one prime not containing both its discriminant and its $`c_4`.
+* {forward}`WeierstrassCurve.isMinimal_baseChange_of_not_pow_twelve_dvd_span_Δ`: an equation over
+  $`O` is minimal at every height-one prime $`v` with $`v^{12} \nmid (\Delta)`.
+* {forward}`WeierstrassCurve.isGlobalMinimal_baseChange_of_isCoprime`: an equation over $`O` whose
+  discriminant and $`c_4` are coprime is globally minimal.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.baseChange_smul`: a change of variables defined over
+  $`O` carries a globally minimal equation to a globally minimal equation.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`: conversely, a change
+  of variables between two globally minimal equations of an elliptic curve is defined over $`O`, its
+  scaling factor being a unit of $`O` (Silverman, _AEC_, VIII.8).
+* {forward}`WeierstrassCurve.not_isGlobalMinimal_of_smul_eq`: hence an equation carried to a
+  globally minimal one by a change of variables whose scaling factor is not a unit of $`O` is not
+  globally minimal.
 
-The predicates are unexposed. Their interface is the `simp` lemmas `isGlobalMinimal_iff` and
-`isSemiGlobalMinimal_iff` together with the introduction and elimination lemmas
-`IsGlobalMinimal.isMinimal`, `IsGlobalMinimal.of_forall_isMinimal`,
-`IsGlobalMinimal.isSemiGlobalMinimal` and `IsSemiGlobalMinimal.of_isIntegral_of_isMinimal`.
+The predicates are unexposed. Their interface is the {tactic}`simp` lemmas
+{forward (full := WeierstrassCurve.isGlobalMinimal_iff)}`isGlobalMinimal_iff` and
+{forward (full := WeierstrassCurve.isSemiGlobalMinimal_iff)}`isSemiGlobalMinimal_iff` together with
+the introduction and elimination lemmas
+{forward (full := WeierstrassCurve.IsGlobalMinimal.isMinimal)}`IsGlobalMinimal.isMinimal`,
+{forward (full := WeierstrassCurve.IsGlobalMinimal.of_forall_isMinimal)}`IsGlobalMinimal.of_forall_isMinimal`,
+{forward (full := WeierstrassCurve.IsGlobalMinimal.isSemiGlobalMinimal)}`IsGlobalMinimal.isSemiGlobalMinimal`
+and
+{forward (full := WeierstrassCurve.IsSemiGlobalMinimal.of_isIntegral_of_isMinimal)}`IsSemiGlobalMinimal.of_isIntegral_of_isMinimal`.
 
 ## Design
 
-* **Integrality over `O` is a theorem, not a conjunct.** Mathlib's instance gives integrality over
-  each `Oᵥ` only, so `inferInstance` does not reach `IsIntegral O W`, and adding it as a hypothesis
-  to the definition would hide the descent.
-* **The semi-global predicate is a disjunction.** A field is a Dedekind domain whose height-one
-  spectrum is empty; there `IsGlobalMinimal` is vacuously true while the bare existential
-  `∃ v₀, …` is false. The disjunct is what makes `IsGlobalMinimal.isSemiGlobalMinimal` hold at
-  that degenerate base. The integrality clause at `v₀` cannot be dropped either: minimality away
-  from `v₀` says nothing about the denominators at `v₀`.
-* **Both predicates carry `[W.IsElliptic]`.** Minimal models are a notion for elliptic curves: the
-  invariants built on these predicates — the minimal discriminant ideal, the obstruction exponents,
-  semistability — need `Δ ≠ 0`, and for a singular cubic the products defining them lose their
-  finite support. `IsGlobalMinimal` does not itself consume the instance, which its binder name
-  records.
-The localisation instances that make `IsMinimal Oᵥ W` and `IsIntegral Oᵥ W` typecheck for an
-abstract fraction field `K` are in `TauCeti/RingTheory/Localization/AtPrime/FractionRing.lean` and
-`TauCeti/RingTheory/DedekindDomain/Localization/AtPrime.lean`.
+* *Integrality over $`O` is a theorem, not a conjunct.* Mathlib's instance gives integrality over
+  each $`O_v` only, so {name}`inferInstance` does not reach $`\operatorname{IsIntegral}(O, W)`, and
+  adding it as a hypothesis to the definition would hide the descent.
+* *The semi-global predicate is a disjunction.* A field is a Dedekind domain whose height-one
+  spectrum is empty; there {forward (full := WeierstrassCurve.IsGlobalMinimal)}`IsGlobalMinimal` is
+  vacuously true while the bare existential $`\exists v_0, \ldots` is false. The disjunct is what
+  makes
+  {forward (full := WeierstrassCurve.IsGlobalMinimal.isSemiGlobalMinimal)}`IsGlobalMinimal.isSemiGlobalMinimal`
+  hold at that degenerate base. The integrality clause at $`v_0` cannot be dropped either:
+  minimality away from $`v_0` says nothing about the denominators at $`v_0`.
+* *Both predicates carry the instance {name}`WeierstrassCurve.IsElliptic` on $`W`.* Minimal models
+  are a notion for elliptic curves: the invariants built on these predicates — the minimal
+  discriminant ideal, the obstruction exponents, semistability — need $`\Delta \ne 0`, and for a
+  singular cubic the products defining them lose their finite support.
+  {forward (full := WeierstrassCurve.IsGlobalMinimal)}`IsGlobalMinimal` does not itself consume the
+  instance, which its binder name records. The localisation instances that make
+  $`\operatorname{IsMinimal}(O_v, W)` ({name}`WeierstrassCurve.IsMinimal`) and
+  $`\operatorname{IsIntegral}(O_v, W)` ({name}`WeierstrassCurve.IsIntegral`) typecheck for an
+  abstract fraction field $`K` are in {module}`TauCeti.RingTheory.Localization.AtPrime.FractionRing`
+  and {module}`TauCeti.RingTheory.DedekindDomain.Localization.AtPrime`.
 
 ## Provenance
 
-The two definitions are adapted from LeanBridge (`github.com/CBirkbeck/LeanBridge`, Apache-2.0),
-file `LeanBridge/ForMathlib/4-EC.lean` at `JaneShi99/LeanBridge@d84dd305` (branch
-`formalize/ec-defs`), by Jane Shi, where they formalise the LMFDB knowls `ec.global_minimal_model`
-and `ec.semi_global_minimal_model`. Two departures: the semi-global predicate acquires the
-`IsGlobalMinimal` disjunct, and both predicates carry `[W.IsElliptic]`. The descent theorem is
-proved afresh here; LeanBridge records only that it had been proved and then removed.
+The two definitions are adapted from LeanBridge ([github.com/CBirkbeck/LeanBridge][LeanBridge],
+Apache-2.0), file [LeanBridge/ForMathlib/4-EC.lean][4EC] at
+[JaneShi99/LeanBridge@d84dd305][LeanBridge-d84dd30] (branch
+[formalize/ec-defs](https://github.com/JaneShi99/LeanBridge/tree/formalize/ec-defs)), by Jane Shi,
+where they formalise the LMFDB knowls
+[ec.global_minimal_model](https://www.lmfdb.org/knowledge/show/ec.global_minimal_model) and
+[ec.semi\_global\_minimal\_model](https://www.lmfdb.org/knowledge/show/ec.semi_global_minimal_model).
+Two departures: the semi-global predicate acquires the
+{forward (full := WeierstrassCurve.IsGlobalMinimal)}`IsGlobalMinimal` disjunct, and both predicates
+carry an ellipticity instance on $`W`. The descent theorem is proved afresh here; LeanBridge records
+only that it had been proved and then removed.
+
+[LeanBridge]: https://github.com/CBirkbeck/LeanBridge
+[4EC]: https://github.com/CBirkbeck/LeanBridge/blob/d84dd305b5f36a27dde49d07110cc1e7266e0fff/LeanBridge/ForMathlib/4-EC.lean
+[LeanBridge-d84dd30]: https://github.com/CBirkbeck/LeanBridge/tree/d84dd305b5f36a27dde49d07110cc1e7266e0fff
 -/
 
 public section
@@ -100,10 +124,12 @@ open IsDedekindDomain
 variable (O : Type*) [CommRing O] [IsDedekindDomain O]
 variable {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **A globally minimal Weierstrass equation** (LMFDB `ec.global_minimal_model`): `W` is minimal
-over the discrete valuation ring `Localization.AtPrime v.asIdeal` at every height-one prime `v` of
-`O`. Integrality over `O` is not assumed; it is the theorem `IsGlobalMinimal.isIntegral`. The
-ellipticity instance keeps the predicate to elliptic curves, the setting in which the invariants
+/-- *A globally minimal Weierstrass equation* (LMFDB
+[ec.global_minimal_model](https://www.lmfdb.org/knowledge/show/ec.global_minimal_model)):
+{lean}`W` is minimal over the discrete valuation ring {name}`Localization.AtPrime` of
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` $`v` at every height-one prime $`v` of {lean}`O`.
+Integrality over {lean}`O` is not assumed; it is the theorem {forward}`IsGlobalMinimal.isIntegral`.
+The ellipticity instance keeps the predicate to elliptic curves, the setting in which the invariants
 derived from it make sense; the definition itself does not consume it, which its binder name
 records. -/
 def IsGlobalMinimal (W : WeierstrassCurve K) [_hE : W.IsElliptic] : Prop :=
@@ -111,7 +137,7 @@ def IsGlobalMinimal (W : WeierstrassCurve K) [_hE : W.IsElliptic] : Prop :=
 
 variable {O} in
 /-- Global minimality is minimality at every height-one prime. This is the interface to
-`WeierstrassCurve.IsGlobalMinimal` outside its defining module. -/
+{name}`WeierstrassCurve.IsGlobalMinimal` outside its defining module. -/
 @[simp]
 theorem isGlobalMinimal_iff {W : WeierstrassCurve K} [W.IsElliptic] :
     IsGlobalMinimal O W ↔
@@ -132,12 +158,13 @@ theorem IsGlobalMinimal.of_forall_isMinimal {W : WeierstrassCurve K} [W.IsEllipt
     IsGlobalMinimal O W :=
   h
 
-/-- **A semi-globally minimal Weierstrass equation** (LMFDB `ec.semi_global_minimal_model`): either
-`W` is globally minimal, or there is a height-one prime `v₀` of `O` at which `W` is integral and
-away from which it is minimal. Over a number field of class number greater than one a curve need
-not admit a globally minimal equation, but it always admits a semi-globally minimal one; that
-existence theorem is not proved here. The disjunct is load-bearing: over a field, whose
-height-one spectrum is empty, the existential alone is false while global minimality holds. -/
+/-- *A semi-globally minimal Weierstrass equation* (LMFDB
+[ec.semi\_global\_minimal\_model](https://www.lmfdb.org/knowledge/show/ec.semi_global_minimal_model)):
+either {lean}`W` is globally minimal, or there is a height-one prime $`v_0` of {lean}`O` at which
+{lean}`W` is integral and away from which it is minimal. Over a number field of class number greater
+than one a curve need not admit a globally minimal equation, but it always admits a semi-globally
+minimal one; that existence theorem is not proved here. The disjunct is load-bearing: over a field,
+whose height-one spectrum is empty, the existential alone is false while global minimality holds. -/
 def IsSemiGlobalMinimal (W : WeierstrassCurve K) [W.IsElliptic] : Prop :=
   IsGlobalMinimal O W ∨
     ∃ v₀ : HeightOneSpectrum O, IsIntegral (Localization.AtPrime v₀.asIdeal) W ∧
@@ -146,7 +173,7 @@ def IsSemiGlobalMinimal (W : WeierstrassCurve K) [W.IsElliptic] : Prop :=
 variable {O}
 
 /-- Semi-global minimality, unfolded. This is the interface to
-`WeierstrassCurve.IsSemiGlobalMinimal` outside its defining module. -/
+{name}`WeierstrassCurve.IsSemiGlobalMinimal` outside its defining module. -/
 @[simp]
 theorem isSemiGlobalMinimal_iff {W : WeierstrassCurve K} [W.IsElliptic] :
     IsSemiGlobalMinimal O W ↔ IsGlobalMinimal O W ∨
@@ -159,19 +186,19 @@ theorem IsGlobalMinimal.isSemiGlobalMinimal {W : WeierstrassCurve K} [W.IsEllipt
     (h : IsGlobalMinimal O W) : IsSemiGlobalMinimal O W :=
   Or.inl h
 
-/-- An equation integral at a height-one prime `v₀` and minimal at every other height-one prime is
-semi-globally minimal. -/
+/-- An equation integral at a height-one prime {lean}`v₀` and minimal at every other height-one
+prime is semi-globally minimal. -/
 theorem IsSemiGlobalMinimal.of_isIntegral_of_isMinimal {W : WeierstrassCurve K} [W.IsElliptic]
     {v₀ : HeightOneSpectrum O} (h₀ : IsIntegral (Localization.AtPrime v₀.asIdeal) W)
     (h : ∀ v : HeightOneSpectrum O, v ≠ v₀ → IsMinimal (Localization.AtPrime v.asIdeal) W) :
     IsSemiGlobalMinimal O W :=
   Or.inr ⟨v₀, h₀, h⟩
 
-/-! ### Descent of integrality from the localisations to `O` -/
+/-! ### Descent of integrality from the localisations to $`O` -/
 
-/-- **A Weierstrass equation integral over every localisation of `O` at a height-one prime is
-integral over `O`**: `O = ⋂ᵥ Oᵥ`, applied to the coefficients. This is how integrality over `O` is
-obtained from local data, as in `IsGlobalMinimal.isIntegral`. -/
+/-- *A Weierstrass equation integral over every localisation of {lean}`O` at a height-one prime is
+integral over {lean}`O`*: $`O = \bigcap_v O_v`, applied to the coefficients. This is how integrality
+over {lean}`O` is obtained from local data, as in {forward}`IsGlobalMinimal.isIntegral`. -/
 theorem isIntegral_of_forall_isIntegral_localizationAtPrime {W : WeierstrassCurve K}
     (h : ∀ v : HeightOneSpectrum O, IsIntegral (Localization.AtPrime v.asIdeal) W) :
     IsIntegral O W :=
@@ -189,15 +216,17 @@ theorem isIntegral_of_forall_isIntegral_localizationAtPrime {W : WeierstrassCurv
     (HeightOneSpectrum.isInteger_of_forall_isInteger_localizationAtPrime W.a₆ fun v =>
       have := h v; ⟨_, integralModel_a₆_eq _ W⟩)
 
-/-- **A globally minimal equation is integral over `O`.** Integrality is thus a consequence of
-`IsGlobalMinimal`, not a hypothesis of it, and `integralModel O W` is available for such `W`. -/
+/-- *A globally minimal equation is integral over {lean}`O`.* Integrality is thus a consequence of
+{name}`IsGlobalMinimal`, not a hypothesis of it, and $`\operatorname{integralModel}(O, W)` is
+available for such {lean}`W`. -/
 theorem IsGlobalMinimal.isIntegral {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) : IsIntegral O W :=
   isIntegral_of_forall_isIntegral_localizationAtPrime fun v =>
     have := h.isMinimal v; inferInstance
 
-/-- **A semi-globally minimal equation is integral over `O`**, so `integralModel O W` is available
-for such `W` just as for a globally minimal one. -/
+/-- *A semi-globally minimal equation is integral over {lean}`O`*, so
+$`\operatorname{integralModel}(O, W)` is available for such {lean}`W` just as for a globally minimal
+one. -/
 theorem IsSemiGlobalMinimal.isIntegral {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsSemiGlobalMinimal O W) : IsIntegral O W := by
   rcases h with hg | ⟨v₀, h₀, hmin⟩
@@ -210,10 +239,10 @@ theorem IsSemiGlobalMinimal.isIntegral {W : WeierstrassCurve K} [W.IsElliptic]
     · have := hmin v hv
       infer_instance
 
-/-- **An equation over `O` is minimal at every height-one prime not containing both its
-discriminant and its `c₄`.** Read over the localisation at such a prime, one of the two is a unit,
-and an integral equation with a unit discriminant or a unit `c₄` is minimal there
-(`isMinimal_baseChange_of_isUnit_Δ_or_isUnit_c₄`). -/
+/-- *An equation over {lean}`O` is minimal at every height-one prime not containing both its
+discriminant and its {name}`c₄`.* Read over the localisation at such a prime, one of the two is a
+unit, and an integral equation with a unit discriminant or a unit {name}`c₄` is minimal there
+({name}`isMinimal_baseChange_of_isUnit_Δ_or_isUnit_c₄`). -/
 theorem isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem (W : WeierstrassCurve O)
     {v : HeightOneSpectrum O} (hv : W.Δ ∉ v.asIdeal ∨ W.c₄ ∉ v.asIdeal) :
     IsMinimal (Localization.AtPrime v.asIdeal) (W.baseChange K) := by
@@ -225,9 +254,9 @@ theorem isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem (W : WeierstrassCurve O
   simpa only [map_Δ, map_c₄, IsLocalization.AtPrime.isUnit_to_map_iff _ v.asIdeal,
     Ideal.mem_primeCompl_iff] using hv
 
-/-- **An equation over `O` is minimal at every height-one prime `v` with `v¹² ∤ (Δ)`.** Its
-discriminant then has `v`-adic valuation less than `12`
-(`isMinimal_of_exp_neg_twelve_lt_valuation_Δ`). -/
+/-- *An equation over {lean}`O` is minimal at every height-one prime {lean}`v` with
+$`v^{12} \nmid (\Delta)`.* Its discriminant then has {lean}`v`-adic valuation less than $`12`
+({name}`isMinimal_of_exp_neg_twelve_lt_valuation_Δ`). -/
 theorem isMinimal_baseChange_of_not_pow_twelve_dvd_span_Δ (W : WeierstrassCurve O)
     {v : HeightOneSpectrum O} (h : ¬ v.asIdeal ^ 12 ∣ Ideal.span {W.Δ}) :
     IsMinimal (Localization.AtPrime v.asIdeal) (W.baseChange K) := by
@@ -236,9 +265,9 @@ theorem isMinimal_baseChange_of_not_pow_twelve_dvd_span_Δ (W : WeierstrassCurve
     HeightOneSpectrum.valuation_of_algebraMap, ← not_le,
     show (-12 : ℤ) = -((12 : ℕ) : ℤ) by norm_num, HeightOneSpectrum.intValuation_le_pow_iff_dvd]
 
-/-- **An equation over `O` whose discriminant and `c₄` are coprime is globally minimal.** At each
-height-one prime one of the two is a unit of the local ring
-(`isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem`). -/
+/-- *An equation over {lean}`O` whose discriminant and {name}`c₄` are coprime is globally minimal.*
+At each height-one prime one of the two is a unit of the local ring
+({name}`isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem`). -/
 theorem isGlobalMinimal_baseChange_of_isCoprime (W : WeierstrassCurve O)
     [(W.baseChange K).IsElliptic] (h : IsCoprime W.Δ W.c₄) : IsGlobalMinimal O (W.baseChange K) :=
   IsGlobalMinimal.of_forall_isMinimal fun v => isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem W <| by
@@ -248,7 +277,7 @@ theorem isGlobalMinimal_baseChange_of_isCoprime (W : WeierstrassCurve O)
 
 /-! ### Changes of variables between globally minimal equations -/
 
-/-- **A change of variables defined over `O` preserves global minimality.** -/
+/-- *A change of variables defined over {lean}`O` preserves global minimality.* -/
 theorem IsGlobalMinimal.baseChange_smul {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) (C : VariableChange O) :
     IsGlobalMinimal O (C.baseChange K • W) := by
@@ -263,9 +292,9 @@ theorem IsGlobalMinimal.baseChange_smul {W : WeierstrassCurve K} [W.IsElliptic]
   rw [hmap] at hC
   exact hC
 
-/-- **A change of variables between two globally minimal equations of an elliptic curve is defined
-over `O`** (Silverman, *AEC*, VIII.8). Together with `IsGlobalMinimal.baseChange_smul`, this
-characterises the changes of variables between globally minimal equations. -/
+/-- *A change of variables between two globally minimal equations of an elliptic curve is defined
+over {lean}`O`* (Silverman, _AEC_, VIII.8). Together with {name}`IsGlobalMinimal.baseChange_smul`,
+this characterises the changes of variables between globally minimal equations. -/
 theorem IsGlobalMinimal.exists_baseChange_eq_of_smul_eq {W₁ W₂ : WeierstrassCurve K}
     [W₁.IsElliptic] [W₂.IsElliptic] (h₁ : IsGlobalMinimal O W₁) (h₂ : IsGlobalMinimal O W₂)
     (D : VariableChange K) (hD : D • W₁ = W₂) :
@@ -284,10 +313,10 @@ theorem IsGlobalMinimal.exists_baseChange_eq_of_smul_eq {W₁ W₂ : Weierstrass
   have := (isIntegrallyClosed_iff_isIntegrallyClosedIn K).mp (inferInstance : IsIntegrallyClosed O)
   exact VariableChange.exists_baseChange_eq_of_smul_eq O D hD u₀ hu₀
 
-/-- **An equation carried to a globally minimal equation by a change of variables whose scaling
-factor does not come from a unit of `O` is not globally minimal**: between globally minimal
-equations every change of variables is defined over `O`
-(`IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`). -/
+/-- *An equation carried to a globally minimal equation by a change of variables whose scaling
+factor does not come from a unit of {lean}`O` is not globally minimal*: between globally minimal
+equations every change of variables is defined over {lean}`O`
+({name}`IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`). -/
 theorem not_isGlobalMinimal_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic]
     [W₂.IsElliptic] (h₂ : IsGlobalMinimal O W₂) (D : VariableChange K) (hD : D • W₁ = W₂)
     (hu : ∀ u : Oˣ, algebraMap O K u ≠ D.u) : ¬ IsGlobalMinimal O W₁ := fun h₁ ↦ by

@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ordinary
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Geometric
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius descent of ordinary elliptic endomorphisms
 
-`WeierstrassCurve.baseChangeEndEquivOfIsOrdinary` identifies endomorphism rings by base change
-along arbitrary extensions of finite fields. It uses `WeierstrassCurve.mul_comm_of_isOrdinary`
-and `TauCeti.Isogeny.existsUnique_map_eq_iff_baseChangeFrobenius_comp_eq`. Its specialization
-`WeierstrassCurve.geometricEndEquivOfIsOrdinary` compares with the separable closure. See
-[J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.3.
+{forward}`WeierstrassCurve.baseChangeEndEquivOfIsOrdinary` identifies endomorphism rings by base
+change along arbitrary extensions of finite fields. It uses
+{name}`WeierstrassCurve.mul_comm_of_isOrdinary` and
+{name}`TauCeti.Isogeny.existsUnique_map_eq_iff_baseChangeFrobenius_comp_eq`. Its specialization
+{forward}`WeierstrassCurve.geometricEndEquivOfIsOrdinary` compares with the separable closure. See
+{cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.3.
 -/
 
 public section

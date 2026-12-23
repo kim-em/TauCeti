@@ -10,25 +10,30 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
 -- Proof-only: a torsion point is a root of `ψₙ`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A torsion point's `x`-coordinate is integral over the base field
+# A torsion point's $`x`-coordinate is integral over the base field
 
-`ΨSqₙ` is a nonzero polynomial over the base field whenever `n ≠ 0` and the curve is nonsingular,
-and a torsion point is a root of it. So the `x`-coordinate of an affine point killed by a nonzero
-`n` is integral over the base, with no hypothesis on the extension.
+$`\Psi^{\mathrm{Sq}}_n` ({name}`WeierstrassCurve.ΨSq`) is a nonzero polynomial over the base field
+whenever $`n \ne 0` and the curve is nonsingular, and a torsion point is a root of it. So the
+$`x`-coordinate of an affine point killed by a nonzero $`n` is integral over the base, with no
+hypothesis on the extension.
 
 Over an algebraically closed base that integrality becomes rationality; that is
-`Torsion/AlgClosed.lean`, which is the only place algebraic closedness is used.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed`,
+which is the only place algebraic closedness is used.
 
 ## Main results
 
-* `WeierstrassCurve.isIntegral_x_of_zsmul_eq_zero`: the `x`-coordinate of an affine point killed
-  by a nonzero `n` is integral over the base field.
+* {forward}`WeierstrassCurve.isIntegral_x_of_zsmul_eq_zero`: the $`x`-coordinate of an affine point
+  killed by a nonzero $`n` is integral over the base field.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.
 -/
 
 public section
@@ -40,9 +45,9 @@ namespace WeierstrassCurve
 variable {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic]
   {Ω : Type*} [Field Ω] [Algebra F Ω]
 
-/-- **The `x`-coordinate of a point killed by a nonzero `n` is integral over the base field**: it
-is a root of `ΨSqₙ`, which is a nonzero polynomial there. The nonvanishing hypothesis is on `n`,
-not on the point. -/
+/-- *The {lean}`x`-coordinate of a point killed by a nonzero {lean}`n` is integral over the base
+field*: it is a root of $`\Psi^{\mathrm{Sq}}_n` ({name}`WeierstrassCurve.ΨSq`), which is a nonzero
+polynomial there. The nonvanishing hypothesis is on {lean}`n`, not on the point. -/
 theorem isIntegral_x_of_zsmul_eq_zero {n : ℤ} (hn : n ≠ 0) {x y : Ω}
     (hns : (W.baseChange Ω).toAffine.Nonsingular x y)
     (htors : n • Jacobian.Point.fromAffine (Affine.Point.some _ _ hns) = 0) :

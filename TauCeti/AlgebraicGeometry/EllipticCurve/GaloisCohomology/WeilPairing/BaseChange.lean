@@ -9,37 +9,41 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.R
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Brauer
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of the Weil cup product
 
-The cup product on `H¹(K, E[m])` along the Weil pairing commutes with extension of fields.
-Composing with `H²(K, μ_m) → Br K` gives a bilinear Brauer-valued pairing, whose base change
-is the same pairing on the restricted classes. In particular, its local invariants can be
-computed using the torsion and Weil pairing of the curve over each completion, without choosing
-a rational torsion basis or roots of unity in the ground field.
+The cup product on $`H^1(K, E[m])` along the Weil pairing commutes with extension of fields.
+Composing with $`H^2(K, \mu_m) \to \operatorname{Br} K` gives a bilinear Brauer-valued pairing,
+whose base change is the same pairing on the restricted classes. In particular, its local invariants
+can be computed using the torsion and Weil pairing of the curve over each completion, without
+choosing a rational torsion basis or roots of unity in the ground field.
 
-The same holds for an isogeny `φ : E₁ → E₂` of degree `n` invertible in `K` and the cup product
-`H¹(K, E₁[φ]) × H¹(K, E₂[φ̂]) → H²(K, μ_n)` along the isogeny Weil pairing. Here the second
-factor is restricted into the kernel of the dual of the base change `φ_L` of `φ`
-(`TauCeti.Isogeny.dualKerRes`): the dual of `φ_L` is the base change of `φ̂`, but only
-propositionally, and the local Tate pairing of `φ_L` is stated on the kernel of the dual of
-`φ_L`. At the level of `H²` the restriction uses the coefficient map from `μ_n` to the roots of
-unity indexed by the degree of `φ_L`. In the induced Brauer-valued pairing the level of the roots
-of unity no longer appears.
+The same holds for an isogeny $`\varphi : E_1 \to E_2` of degree $`n` invertible in $`K` and the cup
+product $`H^1(K, E_1[\varphi]) \times H^1(K, E_2[\hat{\varphi}]) \to H^2(K, \mu_n)` along the
+isogeny Weil pairing. Here the second factor is restricted into the kernel of the dual of the base
+change $`\varphi_L` of $`\varphi` ({name}`TauCeti.Isogeny.dualKerRes`): the dual of $`\varphi_L` is
+the base change of $`\hat{\varphi}`, but only propositionally, and the local Tate pairing of
+$`\varphi_L` is stated on the kernel of the dual of $`\varphi_L`. At the level of $`H^2` the
+restriction uses the coefficient map from $`\mu_n` to the roots of unity indexed by the degree of
+$`\varphi_L`. In the induced Brauer-valued pairing the level of the roots of unity no longer
+appears.
 
 ## Main results
 
-* `WeierstrassCurve.brBaseChange_torsionWeilBrauerPairing`: the Brauer class of the Weil cup
-  product on `H¹(K, E[m])` localizes to the Weil cup product of the restricted classes.
-* `TauCeti.Isogeny.kerH1WeilPairing_kerRes`: the isogeny Weil cup product itself commutes with
-  restriction, before passing to the Brauer group.
-* `TauCeti.Isogeny.brBaseChange_kerWeilBrauerPairing`: the Brauer class of the isogeny Weil cup
-  product localizes to the isogeny Weil cup product of `φ_L` on the restricted classes.
+* {forward}`WeierstrassCurve.brBaseChange_torsionWeilBrauerPairing`: the Brauer class of the Weil
+  cup product on $`H^1(K, E[m])` localizes to the Weil cup product of the restricted classes.
+* {forward}`TauCeti.Isogeny.kerH1WeilPairing_kerRes`: the isogeny Weil cup product itself commutes
+  with restriction, before passing to the Brauer group.
+* {forward}`TauCeti.Isogeny.brBaseChange_kerWeilBrauerPairing`: the Brauer class of the isogeny Weil
+  cup product localizes to the isogeny Weil cup product of $`\varphi_L` on the restricted classes.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, §§2 and 4.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, §§2 and 4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -156,11 +160,11 @@ theorem kerH1WeilPairing_kerRes
     (kummerCoeffBaseChangeOfDvd_smul τ _)
     (φ.kummerCoeffBaseChangeOfDvd_kerCoeffWeilPairing τ hn _) a b).symm
 
-/-- **The Brauer class of the isogeny Weil cup product localizes to the isogeny Weil cup product
-of the base change**: for classes `a ∈ H¹(K, E₁[φ])` and `b ∈ H¹(K, E₂[φ̂])`, the base change to
-`L` of the Brauer class of their cup product is the Brauer class of the cup product of their
-restrictions, along the base change `φ_L` of `φ`. This applies to every extension, including
-archimedean and nonarchimedean completions. -/
+/-- *The Brauer class of the isogeny Weil cup product localizes to the isogeny Weil cup product of
+the base change*: for classes $`a \in H^1(K, E_1[\varphi])` and $`b \in H^1(K, E_2[\hat{\varphi}])`,
+the base change to {lean}`L` of the Brauer class of their cup product is the Brauer class of the cup
+product of their restrictions, along the base change $`\varphi_L` of {lean}`φ`. This applies to
+every extension, including archimedean and nonarchimedean completions. -/
 theorem brBaseChange_kerWeilBrauerPairing (hnL : IsUnit ((φ.baseChange L).degree : L))
     (a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff)
     (b : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :

@@ -9,23 +9,25 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Basic
 import Mathlib.Algebra.CharP.Two
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 
+set_option doc.verso true
+
 /-!
 # Height two in characteristic two
 
 For an elliptic Weierstrass curve over a field of characteristic two, the formal group has height
-two exactly when `a₁ = 0` (the classification at every prime, including singular curves, is in
-`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Classification`). The ellipticity
-hypothesis matters: the formal group of a singular cubic can have infinite height.
+two exactly when $`a_1 = 0` (the classification at every prime, including singular curves, is in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Classification`). The
+ellipticity hypothesis matters: the formal group of a singular cubic can have infinite height.
 
-Over any commutative ring of characteristic two, when `a₁ = 0`, the doubling series begins
-`[2](T) = a₃ T⁴ + ⋯`. Indeed, the inverse parameter is `T / (1 - a₃ w(T))` with
-`w(T) = T³ + ⋯`. Comparing addition at the pairs `(T, T)` and `(ι(T), T)` gives the asserted
-leading term, using `PowerSeries.coeff_subst_update_add_X_pow_mul`. For an elliptic curve,
-`a₁ = 0` forces `a₃ ≠ 0`, so this term gives height exactly two.
+Over any commutative ring of characteristic two, when $`a_1 = 0`, the doubling series begins
+$`[2](T) = a_3 T^4 + \cdots`. Indeed, the inverse parameter is $`T / (1 - a_3 w(T))` with
+$`w(T) = T^3 + \cdots`. Comparing addition at the pairs $`(T, T)` and $`(\iota(T), T)` gives the
+asserted leading term, using {name}`PowerSeries.coeff_subst_update_add_X_pow_mul`. For an elliptic
+curve, $`a_1 = 0` forces $`a_3 \ne 0`, so this term gives height exactly two.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1, IV.7 and V.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1, IV.7 and V.3.
 -/
 
 public section
@@ -36,8 +38,8 @@ section Ring
 
 variable {R : Type*} [CommRing R] [CharP R 2] (W : WeierstrassCurve R)
 
-/-- If `a₁ = 0` in characteristic two, the doubling series has no terms below degree four,
-and its coefficient in degree four is `a₃`. No smoothness or field hypothesis is needed. -/
+/-- If $`a_1 = 0` in characteristic two, the doubling series has no terms below degree four,
+and its coefficient in degree four is {name}`a₃`. No smoothness or field hypothesis is needed. -/
 theorem coeff_nsmulSeries_two_formalGroup_of_char_two (h₁ : W.a₁ = 0) {n : ℕ} (hn : n ≤ 4) :
     PowerSeries.coeff n ((formalGroup W).nsmulSeries 2) = if n = 4 then W.a₃ else 0 := by
   let d := PowerSeries.invOfUnit W.formalInverseDenom 1
@@ -64,7 +66,7 @@ section Field
 
 variable {K : Type*} [Field K] [CharP K 2] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- In characteristic two, an elliptic curve has formal-group height two exactly when `a₁ = 0`.
+/-- In characteristic two, an elliptic curve has formal-group height two exactly when $`a_1 = 0`.
 -/
 theorem height_formalGroup_eq_two_iff_a₁_eq_zero_of_char_two :
     (formalGroup W).height 2 = 2 ↔ W.a₁ = 0 := by

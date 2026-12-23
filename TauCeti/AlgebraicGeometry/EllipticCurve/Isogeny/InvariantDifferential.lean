@@ -13,42 +13,49 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IsElliptic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Unramified
 -- Proof-only: the Kähler pullback is the cotrace of Weil differentials.
 import TauCeti.FieldTheory.FunctionField.Differential.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An isogeny pulls the invariant differential back to a constant multiple
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `F`, with invariant differentials
-`ω₁` and `ω₂`. The differentials of `F(W₁)` form a one-dimensional `F(W₁)`-vector space spanned by
-`ω₁`, so `φ^*ω₂ = a ω₁` for a unique function `a ∈ F(W₁)`. This file proves that `a` is a
-**constant**: `φ^*ω₂ = c ω₁` with a unique `c ∈ F` (Silverman, III.5). The same holds for every
-morphism `W₁ → W₂`, the zero morphism pulling `ω₂` back to `0`.
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`F`, with invariant
+differentials $`\omega_1` and $`\omega_2`. The differentials of $`F(W_1)` form a one-dimensional
+$`F(W_1)`-vector space spanned by $`\omega_1`, so $`\varphi^*\omega_2 = a \omega_1` for a unique
+function $`a \in F(W_1)`. This file proves that $`a` is a *constant*:
+$`\varphi^*\omega_2 = c \omega_1` with a unique $`c \in F` (Silverman, III.5). The same holds for
+every morphism $`W_1 \to W_2`, the zero morphism pulling $`\omega_2` back to $`0`.
 
 This constant compares the invariant differentials of isogenous curves; it is the input for
 comparing their real periods.
 
-If `φ` is inseparable then `φ^*ω₂ = 0`
-(`TauCeti.Isogeny.isSeparable_iff_pullbackDifferential_ne_zero`), so `c = 0`. If `φ` is separable,
-compare divisors through the Kähler–Weil comparison, which carries the pullback `φ^*` to the cotrace
-of Weil differentials (`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_map`). The
-divisor of the cotrace of `ω₂` is `Con (ω₂) + Diff(F(W₁)/F(W₂))`. Here `(ω₂) = 0` (Silverman,
-Proposition III.1.5) and the different of a separable isogeny vanishes
-(`TauCeti.Isogeny.different_eq_zero`), so `φ^*ω₂` has divisor zero, like `ω₁`. Hence `a` has no
-zeros or poles, and since `F` is the exact constant field of `F(W₁)`, `a` is a constant.
+If $`\varphi` is inseparable then $`\varphi^*\omega_2 = 0`
+({name}`TauCeti.Isogeny.isSeparable_iff_pullbackDifferential_ne_zero`), so $`c = 0`. If $`\varphi`
+is separable, compare divisors through the Kähler–Weil comparison, which carries the pullback
+$`\varphi^*` to the cotrace of Weil differentials
+({name}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_map`). The divisor of the
+cotrace of $`\omega_2` is $`\operatorname{Con}(\omega_2) + \operatorname{Diff}(F(W_1)/F(W_2))`. Here
+$`(\omega_2) = 0` (Silverman, Proposition III.1.5) and the different of a separable isogeny vanishes
+({name}`TauCeti.Isogeny.different_eq_zero`), so $`\varphi^*\omega_2` has divisor zero, like
+$`\omega_1`. Hence $`a` has no zeros or poles, and since $`F` is the exact constant field of
+$`F(W_1)`, $`a` is a constant.
 
 ## Main results
 
-* `TauCeti.Isogeny.existsUnique_pullbackDifferential_invariantDifferential_eq_smul`:
-  `φ^*ω₂ = c ω₁` for a unique `c ∈ F`.
-* `TauCeti.Isogeny.isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul`: this constant is
-  nonzero exactly when `φ` is separable, and `ne_zero_of_pullbackDifferential_eq_smul`: in
-  characteristic zero it is always nonzero.
-* `TauCeti.Isogeny.Hom.existsUnique_pullbackDifferential_invariantDifferential_eq_smul`: the same
-  for every morphism `W₁ → W₂`.
+* {forward}`TauCeti.Isogeny.existsUnique_pullbackDifferential_invariantDifferential_eq_smul`:
+  $`\varphi^*\omega_2 = c \omega_1` for a unique $`c \in F`.
+* {forward}`TauCeti.Isogeny.isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul`: this constant
+  is nonzero exactly when $`\varphi` is separable, and
+  {forward (full := TauCeti.Isogeny.ne_zero_of_pullbackDifferential_eq_smul)}`ne_zero_of_pullbackDifferential_eq_smul`:
+  in characteristic zero it is always nonzero.
+* {forward}`TauCeti.Isogeny.Hom.existsUnique_pullbackDifferential_invariantDifferential_eq_smul`:
+  the same for every morphism $`W_1 \to W_2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.5 and III.5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.5 and III.5.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.4.6 and Theorem 4.3.2.
 -/
 
@@ -65,7 +72,8 @@ section Separable
 variable [W₁.IsElliptic] (φ : Isogeny W₁ W₂)
   [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
 
-/-- The Weil differential attached to the pullback of `ω₂` along a separable isogeny is nonzero. -/
+/-- The Weil differential attached to the pullback of $`\omega_2` along a separable isogeny is
+nonzero. -/
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_pullbackDifferential_ne_zero :
     letI := weilDifferentialSpaceModule W₁.isFunctionField
     ((kaehlerDifferentialEquivWeilDifferentialOfSeparating W₁.isFunctionField
@@ -77,9 +85,9 @@ theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_pullbackDifferentia
   rw [ne_eq, ZeroMemClass.coe_eq_zero, LinearEquiv.map_eq_zero_iff]
   exact (isSeparable_iff_pullbackDifferential_ne_zero φ).mp ‹_›
 
-/-- **A separable isogeny pulls the invariant differential back to a differential with divisor
-zero**: under the Kähler–Weil comparison determined by `x`, `φ^*ω₂` is a Weil differential of
-`F(W₁) / F` with neither zeros nor poles. -/
+/-- *A separable isogeny pulls the invariant differential back to a differential with divisor zero*:
+under the Kähler–Weil comparison determined by $`x`, $`\varphi^*\omega_2` is a Weil differential of
+$`F(W_1) / F` with neither zeros nor poles. -/
 @[simp]
 theorem weilDifferentialDivisor_pullbackDifferential_invariantDifferential :
     letI := weilDifferentialSpaceModule W₁.isFunctionField
@@ -116,10 +124,11 @@ theorem weilDifferentialDivisor_pullbackDifferential_invariantDifferential :
 
 end Separable
 
-/-- **An isogeny pulls the invariant differential back to a constant multiple** (Silverman, III.5):
-`φ^*ω₂ = c ω₁` for a unique constant `c ∈ F`, where `ω₁` and `ω₂` are the invariant differentials.
-By `TauCeti.Isogeny.isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul`, the constant is
-nonzero exactly when `φ` is separable. -/
+/-- *An isogeny pulls the invariant differential back to a constant multiple* (Silverman, III.5):
+$`\varphi^*\omega_2 = c \omega_1` for a unique constant $`c \in F`, where $`\omega_1` and
+$`\omega_2` are the invariant differentials. By
+{forward}`TauCeti.Isogeny.isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul`, the constant is
+nonzero exactly when {lean}`φ` is separable. -/
 theorem existsUnique_pullbackDifferential_invariantDifferential_eq_smul (φ : Isogeny W₁ W₂) :
     ∃! c : F, φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁ := by
   have := φ.isElliptic
@@ -158,8 +167,9 @@ theorem existsUnique_pullbackDifferential_invariantDifferential_eq_smul (φ : Is
   rw [Units.val_mk0] at hc
   exact ⟨c, by rw [← ha, ← hc, algebraMap_smul]⟩
 
-/-- **The constant is nonzero exactly when the isogeny is separable**: if `φ^*ω₂ = c ω₁` for a
-constant `c ∈ F`, then `φ` is separable if and only if `c ≠ 0`. -/
+/-- *The constant is nonzero exactly when the isogeny is separable*: if
+$`\varphi^*\omega_2 = c \omega_1` for a constant $`c \in F`, then {lean}`φ` is separable if and only
+if $`c \ne 0`. -/
 theorem isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul (φ : Isogeny W₁ W₂) {c : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField ↔ c ≠ 0 := by
@@ -167,17 +177,17 @@ theorem isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul (φ : Isogeny W�
   rw [isSeparable_iff_pullbackDifferential_ne_zero, hc,
     smul_ne_zero_iff_left (invariantDifferential_ne_zero W₁)]
 
-/-- **In characteristic zero the constant is nonzero**: every isogeny is separable, so if
-`φ^*ω₂ = c ω₁` then `c ≠ 0`. -/
+/-- *In characteristic zero the constant is nonzero*: every isogeny is separable, so if
+$`\varphi^*\omega_2 = c \omega_1` then $`c \ne 0`. -/
 theorem ne_zero_of_pullbackDifferential_eq_smul [CharZero F] (φ : Isogeny W₁ W₂) {c : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     c ≠ 0 :=
   (isSeparable_iff_ne_zero_of_pullbackDifferential_eq_smul φ hc).mp inferInstance
 
 variable [W₁.IsElliptic] in
-/-- **A morphism pulls the invariant differential back to a constant multiple**: for every
-morphism `f : W₁ → W₂`, `f^*ω₂ = c ω₁` for a unique constant `c ∈ F`, with `c = 0` for the zero
-morphism. -/
+/-- *A morphism pulls the invariant differential back to a constant multiple*: for every morphism
+$`f : W_1 \to W_2`, $`f^*\omega_2 = c \omega_1` for a unique constant $`c \in F`, with $`c = 0` for
+the zero morphism. -/
 theorem Hom.existsUnique_pullbackDifferential_invariantDifferential_eq_smul (f : Hom W₁ W₂) :
     ∃! c : F, f.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁ := by
   refine existsUnique_of_exists_of_unique ?_ fun c c' hc hc' ↦

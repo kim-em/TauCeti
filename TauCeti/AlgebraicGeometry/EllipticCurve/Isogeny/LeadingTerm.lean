@@ -12,53 +12,61 @@ public import TauCeti.RingTheory.Valuation.Root.Monic
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.RingTheory.Polynomial.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The leading term of the `x`-coordinate of an isogeny
+# The leading term of the $`x`-coordinate of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `F`, with `x ∘ φ = N(x) / D(x)`
-for `N / D = φ.xRatFunc` in lowest terms, `D` monic. The degree of `φ` is the degree of `N`, which
-exceeds that of `D`. Suppose that `φ` pulls the invariant differential back as `φ^*ω₂ = c ω₁`
-with `c ≠ 0`, that is, `φ` is separable, and that `2 ≠ 0` in `F`. Then
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`F`, with
+$`x \circ \varphi = N(x) / D(x)` for $`N / D = \varphi.xRatFunc` in lowest terms, $`D` monic. The
+degree of $`\varphi` is the degree of $`N`, which exceeds that of $`D`. Suppose that $`\varphi`
+pulls the invariant differential back as $`\varphi^*\omega_2 = c\,\omega_1` with $`c \ne 0`, that
+is, $`\varphi` is separable, and that $`2 \ne 0` in $`F`. Then
 
-  `deg N = deg D + 1`  and  `leadingCoeff N · c² = 1`,
+  $`\deg N = \deg D + 1`  and  $`\operatorname{leadingCoeff}(N) \cdot c^2 = 1`,
 
-so that `x ∘ φ = c⁻² x + O(1)` near the point at infinity. In terms of the parameter `z = -x / y`
-at infinity, `z ∘ φ = c z + O(z²)`, which is the expansion of `φ` on formal groups to first order
-(Silverman IV.4); the statement here is about `x` alone and needs no formal group.
+so that $`x \circ \varphi = c^{-2} x + O(1)` near the point at infinity. In terms of the parameter
+$`z = -x / y` at infinity, $`z \circ \varphi = c z + O(z^2)`, which is the expansion of $`\varphi`
+on formal groups to first order (Silverman IV.4); the statement here is about $`x` alone and needs
+no formal group.
 
 Both identities are read off the top coefficient of the Wronskian identity
-`w² Ψ₂Sq₁ = c² D (4N³ + b₂'N²D + 2b₄'ND² + b₆'D³)` of
-`TauCeti.Isogeny.wronskian_xRatFunc_sq_mul_Ψ₂Sq`, where `w = D N' - D' N`. Its right-hand side has
-degree `3 deg N + deg D`, and its left-hand side has degree at most `2 (deg N + deg D - 1) + 3`,
-which forces `deg N = deg D + 1`; the top coefficient of `w` is then `leadingCoeff N`.
+$`w^2 \Psi_{2,1}^2 = c^2 D (4N^3 + b_2' N^2 D + 2 b_4' N D^2 + b_6' D^3)` of
+{name}`TauCeti.Isogeny.wronskian_xRatFunc_sq_mul_Ψ₂Sq`, where $`w = D N' - D' N`. Its right-hand
+side has degree $`3 \deg N + \deg D`, and its left-hand side has degree at most
+$`2 (\deg N + \deg D - 1) + 3`, which forces $`\deg N = \deg D + 1`; the top coefficient of $`w` is
+then $`\operatorname{leadingCoeff}(N)`.
 
-Consequently, over a field with a valuation `v`, an isogeny scales the value of the
-`x`-coordinate of a point close to the point at infinity by `v c⁻²`: there is a bound `R` such
-that every affine point `P = (x₀, y₀)` of `W₁` with `R < v x₀` has an affine image with
-`v (x(φ P)) · v c ² = v x₀`. Over a complete discretely valued field with uniformizer `π`, and for
-integral models of `W₁` and `W₂`, this says that `φ` carries the points of `W₁` at depth `k` in the
-kernel of reduction, for `k` large, to points of `W₂` at depth `k + ord(c)`, where
-`v c = v π ^ ord(c)`. This is the step at which the differential constant `|c|` enters the local
-factor `[E₂(K_v) : φ E₁(K_v)] / #E₁(K_v)[φ]` of Cassels' isogeny invariance of the
-Birch–Swinnerton-Dyer quotient at a place dividing `deg φ`.
+Consequently, over a field with a valuation $`v`, an isogeny scales the value of the $`x`-coordinate
+of a point close to the point at infinity by $`v c^{-2}`: there is a bound $`R` such that every
+affine point $`P = (x_0, y_0)` of $`W_1` with $`R < v x_0` has an affine image with
+$`v(x(\varphi(P))) \cdot v(c)^2 = v(x_0)`. Over a complete discretely valued field with uniformizer
+$`\pi`, and for integral models of $`W_1` and $`W_2`, this says that $`\varphi` carries the points
+of $`W_1` at depth $`k` in the kernel of reduction, for $`k` large, to points of $`W_2` at depth
+$`k + \operatorname{ord}(c)`, where $`v(c) = v(\pi)^{\operatorname{ord}(c)}`. This is the step at
+which the differential constant $`|c|` enters the local factor
+$`[E_2(K_v) : \varphi E_1(K_v)] / \#E_1(K_v)[\varphi]` of Cassels' isogeny invariance of the
+Birch–Swinnerton-Dyer quotient at a place dividing $`\deg \varphi`.
 
 ## Main results
 
-* `TauCeti.Isogeny.natDegree_num_xRatFunc_eq_succ_of_eq_smul`: if `φ^*ω₂ = c ω₁` with `c ≠ 0`
-  and `2 ≠ 0`, then `deg N = deg D + 1`; `TauCeti.Isogeny.natDegree_num_xRatFunc_eq_succ` is the
-  same statement for separable `φ`.
-* `TauCeti.Isogeny.leadingCoeff_num_xRatFunc_mul_sq`: under the same hypotheses,
-  `leadingCoeff N · c² = 1`.
-* `TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`: near the point at infinity, `φ`
-  multiplies the value of the `x`-coordinate by `v c⁻²`.
+* {forward}`TauCeti.Isogeny.natDegree_num_xRatFunc_eq_succ_of_eq_smul`: if
+  $`\varphi^*\omega_2 = c\,\omega_1` with $`c \ne 0` and $`2 \ne 0`, then $`\deg N = \deg D + 1`;
+  {forward}`TauCeti.Isogeny.natDegree_num_xRatFunc_eq_succ` is the same statement for separable
+  $`\varphi`.
+* {forward}`TauCeti.Isogeny.leadingCoeff_num_xRatFunc_mul_sq`: under the same hypotheses,
+  $`\operatorname{leadingCoeff}(N) \cdot c^2 = 1`.
+* {forward}`TauCeti.Isogeny.exists_valuation_xCoord_pointMap_mul_sq`: near the point at infinity,
+  $`\varphi` multiplies the value of the $`x`-coordinate by $`v c^{-2}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4, III.5 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4, III.5 and IV.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), 79–114,
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), 79–114,
   Lemma 3.8.
 -/
 
@@ -79,8 +87,8 @@ variable {φ : Isogeny W₁ W₂} {c : F}
 include hc hc0 h2
 
 omit hc in
-/-- The right-hand side of the Wronskian identity has degree `deg D + 3 deg N` and leading
-coefficient `4 c² · leadingCoeff N ³`: its term `4 c² D N³` dominates. -/
+/-- The right-hand side of the Wronskian identity has degree $`\deg D + 3 \deg N` and leading
+coefficient $`4 c^2 \cdot \operatorname{leadingCoeff}(N)^3`: its term $`4 c^2 D N^3` dominates. -/
 private theorem natDegree_and_leadingCoeff_rhs :
     (C (c ^ 2) * φ.xRatFunc.denom *
         (C 4 * φ.xRatFunc.num ^ 3 + C W₂.b₂ * φ.xRatFunc.num ^ 2 * φ.xRatFunc.denom +
@@ -130,8 +138,8 @@ private theorem natDegree_and_leadingCoeff_rhs :
     leadingCoeff_add_of_degree_lt' (degree_lt_degree hE), hPlc]
   exact ⟨rfl, rfl⟩
 
-/-- The numerator of `φ.xRatFunc` has degree one more than its denominator, when
-`φ^*ω₂ = c ω₁` with `c ≠ 0` and `2 ≠ 0` in `F`. -/
+/-- The numerator of {lean}`φ.xRatFunc` has degree one more than its denominator, when
+$`\varphi^*\omega_2 = c\,\omega_1` with $`c \ne 0` and $`2 \ne 0` in {lean}`F`. -/
 theorem natDegree_num_xRatFunc_eq_succ_of_eq_smul :
     φ.xRatFunc.num.natDegree = φ.xRatFunc.denom.natDegree + 1 := by
   have had : φ.xRatFunc.denom.natDegree < φ.xRatFunc.num.natDegree :=
@@ -144,10 +152,11 @@ theorem natDegree_num_xRatFunc_eq_succ_of_eq_smul :
   rw [wronskian_xRatFunc_sq_mul_Ψ₂Sq hc, (natDegree_and_leadingCoeff_rhs (φ := φ) hc0 h2).1] at hlhs
   omega
 
-/-- **The leading coefficient of the `x`-coordinate of a separable isogeny is `c⁻²`**: if
-`φ^*ω₂ = c ω₁` with `c ≠ 0` and `2 ≠ 0` in `F`, then the leading coefficient of the numerator of
-`φ.xRatFunc`, whose denominator is monic, is `c⁻²`. So `x ∘ φ = c⁻² x + O(1)` near the point at
-infinity, the first-order form of `z ∘ φ = c z + O(z²)` (Silverman IV.4). -/
+/-- *The leading coefficient of the $`x`-coordinate of a separable isogeny is $`c^{-2}`*: if
+$`\varphi^*\omega_2 = c\,\omega_1` with $`c \ne 0` and $`2 \ne 0` in {lean}`F`, then the leading
+coefficient of the numerator of {lean}`φ.xRatFunc`, whose denominator is monic, is $`c^{-2}`. So
+$`x \circ \varphi = c^{-2} x + O(1)` near the point at infinity, the first-order form of
+$`z \circ \varphi = c z + O(z^2)` (Silverman IV.4). -/
 theorem leadingCoeff_num_xRatFunc_mul_sq : φ.xRatFunc.num.leadingCoeff * c ^ 2 = 1 := by
   set N := φ.xRatFunc.num
   set D := φ.xRatFunc.denom
@@ -180,10 +189,12 @@ theorem leadingCoeff_num_xRatFunc_mul_sq : φ.xRatFunc.num.leadingCoeff * c ^ 2 
   apply mul_left_cancel₀ h4
   linear_combination -h
 
-/-- **Near the point at infinity, a separable isogeny divides the value of `x` by `v c ²`**: for a
-valuation `v` on `F`, if `φ^*ω₂ = c ω₁` with `c ≠ 0` and `2 ≠ 0` in `F`, there is a bound `R` such
-that every affine point `(x₀, y₀)` of `W₁` with `R < v x₀` is sent by `φ` to an affine point whose
-`x`-coordinate `x₁` satisfies `v x₁ · v c ² = v x₀`. -/
+/-- *Near the point at infinity, a separable isogeny divides the value of $`x` by $`v(c)^2`*: for a
+valuation {lean}`v` on {lean}`F`, if $`\varphi^*\omega_2 = c\,\omega_1` with $`c \ne 0` and
+$`2 \ne 0` in {lean}`F`, there is a bound $`R` such that every affine point $`(x_0, y_0)` of
+{lean}`W₁` with $`R < v x_0` is sent by {lean}`φ` to an affine point whose $`x`-coordinate $`x_1`
+satisfies $`v(x_1) \cdot v(c)^2 = v(x_0)`.
+-/
 theorem exists_valuation_xCoord_pointMap_mul_sq [DecidableEq F] {Γ₀ : Type*}
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation F Γ₀) :
     ∃ R : Γ₀, ∀ (x y : F) (h : W₁.Nonsingular x y), R < v x →
@@ -218,9 +229,9 @@ theorem exists_valuation_xCoord_pointMap_mul_sq [DecidableEq F] {Γ₀ : Type*}
 
 end Separable
 
-/-- **The numerator of `φ.xRatFunc` has degree one more than its denominator** for a separable
-isogeny `φ`, when `2 ≠ 0` in `F`. So `deg φ = deg D + 1` for the denominator `D`, and `x ∘ φ`, as a
-rational function of `x`, has a simple pole at infinity. -/
+/-- *The numerator of {lean}`φ.xRatFunc` has degree one more than its denominator* for a separable
+isogeny {lean}`φ`, when $`2 \ne 0` in {lean}`F`. So $`\deg \varphi = \deg D + 1` for the denominator
+$`D`, and $`x \circ \varphi`, as a rational function of $`x`, has a simple pole at infinity. -/
 theorem natDegree_num_xRatFunc_eq_succ (φ : Isogeny W₁ W₂)
     [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField] (h2 : (2 : F) ≠ 0) :
     φ.xRatFunc.num.natDegree = φ.xRatFunc.denom.natDegree + 1 := by

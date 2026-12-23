@@ -16,27 +16,31 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Annihilator
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Orthogonality
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Tate pairing of an isogeny at a place of a number field
 
-Let `φ : E₁ → E₂` be an isogeny of elliptic curves over a number field `K`, of degree `n`, with
-dual `φ̂`. At every place `v` of `K`, finite or infinite, the local Tate pairing of the base change
-of `φ` to the completion `K_v`,
+Let $`\varphi : E_1 \to E_2` be an isogeny of elliptic curves over a number field $`K`, of degree
+$`n`, with dual $`\hat{\varphi}`. At every place $`v` of $`K`, finite or infinite, the local Tate
+pairing of the base change of $`\varphi` to the completion $`K_v`,
 
-`H¹(K_v, E₁[φ]) × H¹(K_v, E₂[φ̂]) → ℤ/n`
+$`H^1(K_v, E_1[\varphi]) \times H^1(K_v, E_2[\hat{\varphi}]) \to \mathbb{Z}/n`
 
-(`TauCeti.Isogeny.placeTateKerWeilPairing`), is the nonarchimedean pairing
-`localTateKerWeilPairing` at a finite place and the archimedean one `infiniteTateKerWeilPairing`
-at an infinite place, with values transported to `ℤ/deg φ` so that the pairings at different
-places can be added. This file collects, uniformly over all places, the facts proved separately
-for the two kinds of place:
+({forward}`TauCeti.Isogeny.placeTateKerWeilPairing`), is the nonarchimedean pairing
+{name}`TauCeti.Isogeny.localTateKerWeilPairing` at a finite place and the archimedean one
+{name}`TauCeti.Isogeny.infiniteTateKerWeilPairing` at an infinite place, with values transported to
+$`\mathbb{Z}/\deg \varphi` so that the pairings at different places can be added. This file
+collects, uniformly over all places, the facts proved separately for the two kinds of place:
 
 * the pairing is perfect, and nondegenerate on both sides;
-* the local Kummer condition `H¹_φ(K_v)` is the exact annihilator of `H¹_φ̂(K_v)`;
-* **global reciprocity over a finite set of places**: for global classes satisfying the local
-  conditions outside a finite set `S` of places, the local pairings of their restrictions sum to
-  zero over `S`.
+* the local Kummer condition $`H^1_{\varphi}(K_v)` is the exact annihilator of
+  $`H^1_{\hat{\varphi}}(K_v)`;
+* *global reciprocity over a finite set of places*: for global classes satisfying the local
+  conditions outside a finite set $`S` of places, the local pairings of their restrictions sum to
+  zero over $`S`.
 
 These are the local inputs of global duality: summed over a finite set of places they give the
 orthogonality bound for Selmer groups, and summed over all places they give the global pairing on
@@ -44,20 +48,20 @@ restricted products.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.placeTateKerWeilPairing`: the local Tate pairing at a place `v`, valued in
-  `ℤ/deg φ`.
+* {forward}`TauCeti.Isogeny.placeTateKerWeilPairing`: the local Tate pairing at a place $`v`, valued
+  in $`\mathbb{Z}/\deg \varphi`.
 
 ## Main results
 
-* `TauCeti.Isogeny.placeTateKerWeilPairing_bijective`: local Tate duality at every place.
-* `TauCeti.Isogeny.localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_dual_subtype`:
+* {forward}`TauCeti.Isogeny.placeTateKerWeilPairing_bijective`: local Tate duality at every place.
+* {forward}`TauCeti.Isogeny.localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_dual_subtype`:
   exact local annihilation at every place, finite or infinite.
-* `TauCeti.Isogeny.sum_placeTateKerWeilPairing_eq_zero`: global reciprocity, summed over a finite
-  set of places outside which both classes satisfy the local conditions.
+* {forward}`TauCeti.Isogeny.sum_placeTateKerWeilPairing_eq_zero`: global reciprocity, summed over a
+  finite set of places outside which both classes satisfy the local conditions.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §2 and §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §2 and §4.
 -/
 
 public section
@@ -73,8 +77,8 @@ variable {K : Type} [Field K] [NumberField K] {W₁ W₂ : WeierstrassCurve K} [
   [W₂.IsElliptic] (φ : Isogeny W₁.toAffine W₂.toAffine)
 
 
-/-- The local Tate pairing of the base change of `φ` to `K_v`: the nonarchimedean pairing at a
-finite place, the archimedean one at an infinite place. -/
+/-- The local Tate pairing of the base change of {lean}`φ` to $`K_v`: the nonarchimedean pairing at
+a finite place, the archimedean one at an infinite place. -/
 private def basePairing : (v : GlobalNumberFields.Place K) →
     H1 (AbsoluteGaloisGroup v.Completion) (ofIsogeny (φ.baseChange v.Completion)).KerCoeff →+
       H1 (AbsoluteGaloisGroup v.Completion) (ofIsogeny (φ.baseChange v.Completion).dual).KerCoeff →+
@@ -83,12 +87,13 @@ private def basePairing : (v : GlobalNumberFields.Place K) →
       (isUnit_natCast_of_ne_zero ℚ (φ.baseChange (v.adicCompletion K)).degree_ne_zero)
   | .inr w => (φ.baseChange w.Completion).infiniteTateKerWeilPairing
 
-/-- **The local Tate pairing at a place.** At a place `v` of `K`, finite or infinite, the local
-Tate pairing `H¹(K_v, E₁[φ]) × H¹(K_v, E₂[φ̂]) → ℤ/n` of the base change of `φ` to the completion
-`K_v`, where `n = deg φ`: the nonarchimedean pairing `localTateKerWeilPairing` at a finite place
-and the archimedean one `infiniteTateKerWeilPairing` at an infinite place. Its values in
-`ℤ/deg φ_{K_v}` are transported to `ℤ/deg φ`, so that the pairings at different places can be
-added. -/
+/-- *The local Tate pairing at a place.* At a place {lean}`v` of {lean}`K`, finite or infinite, the
+local Tate pairing $`H^1(K_v, E_1[\varphi]) \times H^1(K_v, E_2[\hat{\varphi}]) \to \mathbb{Z}/n` of
+the base change of {lean}`φ` to the completion $`K_v`, where $`n = \deg \varphi`: the nonarchimedean
+pairing {name}`localTateKerWeilPairing` at a finite place and the archimedean one
+{name}`infiniteTateKerWeilPairing` at an infinite place. Its values in
+$`\mathbb{Z}/\deg \varphi_{K_v}` are transported to $`\mathbb{Z}/\deg \varphi`, so that the pairings
+at different places can be added. -/
 def placeTateKerWeilPairing (v : GlobalNumberFields.Place K) :
     H1 (AbsoluteGaloisGroup v.Completion) (ofIsogeny (φ.baseChange v.Completion)).KerCoeff →+
       H1 (AbsoluteGaloisGroup v.Completion) (ofIsogeny (φ.baseChange v.Completion).dual).KerCoeff →+
@@ -96,8 +101,8 @@ def placeTateKerWeilPairing (v : GlobalNumberFields.Place K) :
   (basePairing φ v).compr₂ (ZMod.ringEquivCongr (degree_baseChange (K := v.Completion) φ) :
     ZMod (φ.baseChange v.Completion).degree →+ ZMod φ.degree)
 
-/-- At a finite place, `placeTateKerWeilPairing` is the local Tate pairing of the base change of
-`φ` to the completion, with values transported to `ℤ/deg φ`. -/
+/-- At a finite place, {name}`placeTateKerWeilPairing` is the local Tate pairing of the base change
+of {lean}`φ` to the completion, with values transported to $`\mathbb{Z}/\deg \varphi`. -/
 theorem placeTateKerWeilPairing_inl (v : HeightOneSpectrum (𝓞 K)) :
     φ.placeTateKerWeilPairing (.inl v) =
       ((φ.baseChange (v.adicCompletion K)).localTateKerWeilPairing
@@ -106,8 +111,9 @@ theorem placeTateKerWeilPairing_inl (v : HeightOneSpectrum (𝓞 K)) :
           ZMod (φ.baseChange (v.adicCompletion K)).degree →+ ZMod φ.degree) :=
   (rfl)
 
-/-- At an infinite place, `placeTateKerWeilPairing` is the archimedean local Tate pairing of the
-base change of `φ` to the completion, with values transported to `ℤ/deg φ`. -/
+/-- At an infinite place, {name}`placeTateKerWeilPairing` is the archimedean local Tate pairing of
+the base change of {lean}`φ` to the completion, with values transported to
+$`\mathbb{Z}/\deg \varphi`. -/
 theorem placeTateKerWeilPairing_inr (w : InfinitePlace K) :
     φ.placeTateKerWeilPairing (.inr w) =
       (φ.baseChange w.Completion).infiniteTateKerWeilPairing.compr₂
@@ -121,8 +127,9 @@ private theorem basePairing_bijective (v : GlobalNumberFields.Place K) :
   | inl v => exact (φ.baseChange (v.adicCompletion K)).localTateKerWeilPairing_bijective _
   | inr w => exact (φ.baseChange w.Completion).infiniteTateKerWeilPairing_bijective
 
-/-- **Local Tate duality at every place**: the local pairing at `v` identifies
-`H¹(K_v, E₁[φ])` with the group of homomorphisms `H¹(K_v, E₂[φ̂]) → ℤ/deg φ`. -/
+/-- *Local Tate duality at every place*: the local pairing at {lean}`v` identifies
+$`H^1(K_v, E_1[\varphi])` with the group of homomorphisms
+$`H^1(K_v, E_2[\hat{\varphi}]) \to \mathbb{Z}/\deg \varphi`. -/
 theorem placeTateKerWeilPairing_bijective (v : GlobalNumberFields.Place K) :
     Function.Bijective (φ.placeTateKerWeilPairing v) := by
   let e := (ZMod.ringEquivCongr (degree_baseChange (K := v.Completion) φ)).toAddEquiv
@@ -132,8 +139,8 @@ theorem placeTateKerWeilPairing_bijective (v : GlobalNumberFields.Place K) :
   rw [h]
   exact e.addMonoidHomCongrRight.bijective.comp (basePairing_bijective φ v)
 
-/-- The local pairing at `v` is also nondegenerate on the right: a class of `H¹(K_v, E₂[φ̂])`
-pairing to zero with all of `H¹(K_v, E₁[φ])` is zero. -/
+/-- The local pairing at {lean}`v` is also nondegenerate on the right: a class of
+$`H^1(K_v, E_2[\hat{\varphi}])` pairing to zero with all of $`H^1(K_v, E_1[\varphi])` is zero. -/
 theorem placeTateKerWeilPairing_flip_injective (v : GlobalNumberFields.Place K) :
     Function.Injective (φ.placeTateKerWeilPairing v).flip := by
   have : NeZero φ.degree := ⟨φ.degree_ne_zero⟩
@@ -146,8 +153,9 @@ theorem placeTateKerWeilPairing_flip_injective (v : GlobalNumberFields.Place K) 
   exact (injective_iff_map_eq_zero _).mpr fun y hy ↦ hsep y fun x ↦ by
     rw [hy, AddMonoidHom.zero_apply]
 
-/-- The local pairing at `v` is perfect on the right as well: every homomorphism
-`H¹(K_v, E₁[φ]) → ℤ/deg φ` is pairing with a class of `H¹(K_v, E₂[φ̂])`. -/
+/-- The local pairing at {lean}`v` is perfect on the right as well: every homomorphism
+$`H^1(K_v, E_1[\varphi]) \to \mathbb{Z}/\deg \varphi` is pairing with a class of
+$`H^1(K_v, E_2[\hat{\varphi}])`. -/
 theorem placeTateKerWeilPairing_flip_surjective (v : GlobalNumberFields.Place K) :
     Function.Surjective (φ.placeTateKerWeilPairing v).flip := by
   have : NeZero φ.degree := ⟨φ.degree_ne_zero⟩
@@ -160,7 +168,8 @@ theorem placeTateKerWeilPairing_flip_surjective (v : GlobalNumberFields.Place K)
     (φ.placeTateKerWeilPairing v).flip hbij).2 χ
   exact ⟨y, AddMonoidHom.ext hy⟩
 
-/-- The local conditions of `φ` and `φ̂` are orthogonal under the local pairing at every place. -/
+/-- The local conditions of {lean}`φ` and $`\hat{\varphi}` are orthogonal under the local pairing at
+every place. -/
 theorem placeTateKerWeilPairing_eq_zero_of_mem_localKummerCondition
     (v : GlobalNumberFields.Place K)
     {a : H1 (AbsoluteGaloisGroup v.Completion) (ofIsogeny (φ.baseChange v.Completion)).KerCoeff}
@@ -192,8 +201,8 @@ private theorem localKummerCondition_eq_ker_compl₂_basePairing_dual_subtype
     exact localKummerCondition_eq_ker_compl₂_infiniteTateKerWeilPairing_dual_subtype
       (φ.baseChange w.Completion)
 
-/-- **Exact local annihilation at every place**: the local condition of `φ` at `v` is the set of
-classes whose local pairing with the local condition of `φ̂` vanishes. -/
+/-- *Exact local annihilation at every place*: the local condition of {lean}`φ` at {lean}`v` is the
+set of classes whose local pairing with the local condition of $`\hat{\varphi}` vanishes. -/
 theorem localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_dual_subtype
     (v : GlobalNumberFields.Place K) :
     (φ.baseChange v.Completion).localKummerCondition =
@@ -203,8 +212,9 @@ theorem localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_dual_subtyp
     (ZMod.ringEquivCongr (degree_baseChange (K := v.Completion) φ)).injective]
   exact localKummerCondition_eq_ker_compl₂_basePairing_dual_subtype φ v
 
-/-- **Exact local annihilation at every place, dual form**: the local condition of `φ̂` at `v` is
-the set of classes whose local pairing with the local condition of `φ` vanishes. -/
+/-- *Exact local annihilation at every place, dual form*: the local condition of $`\hat{\varphi}` at
+{lean}`v` is the set of classes whose local pairing with the local condition of {lean}`φ` vanishes.
+-/
 theorem dual_localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_flip_subtype
     (v : GlobalNumberFields.Place K) :
     (φ.baseChange v.Completion).dual.localKummerCondition =
@@ -216,10 +226,11 @@ theorem dual_localKummerCondition_eq_ker_compl₂_placeTateKerWeilPairing_flip_s
       (φ.placeTateKerWeilPairing_bijective v)
       (φ.degree_nsmul_H1_kerCoeff_baseChange_dual_eq_zero (L := v.Completion))]
 
-/-- **Global reciprocity over a finite set of places.** Let `S` be a finite set of places of `K`,
-finite or infinite, and let `c ∈ H¹(K, E₁[φ])` and `d ∈ H¹(K, E₂[φ̂])` be global classes whose
-restrictions satisfy the local conditions of `φ` and of `φ̂` at every place outside `S`. Then the
-local pairings of their restrictions at the places of `S` sum to zero. -/
+/-- *Global reciprocity over a finite set of places.* Let {lean}`S` be a finite set of places of
+{lean}`K`, finite or infinite, and let $`c \in H^1(K, E_1[\varphi])` and
+$`d \in H^1(K, E_2[\hat{\varphi}])` be global classes whose restrictions satisfy the local
+conditions of {lean}`φ` and of $`\hat{\varphi}` at every place outside {lean}`S`. Then the local
+pairings of their restrictions at the places of {lean}`S` sum to zero. -/
 theorem sum_placeTateKerWeilPairing_eq_zero
     (τ : ∀ v : GlobalNumberFields.Place K, SeparableClosure K →ₐ[K] SeparableClosure v.Completion)
     (S : Finset (GlobalNumberFields.Place K))

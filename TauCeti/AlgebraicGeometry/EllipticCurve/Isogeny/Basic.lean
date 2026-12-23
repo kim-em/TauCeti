@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of Weierstrass curves
@@ -22,27 +25,32 @@ a typeclass diamond.
 
 ## Main definitions
 
-* `TauCeti.CoordinatePullback`: the contravariant coordinate-ring map of a morphism.
-* `TauCeti.CoordinatePullback.MapsInfinity`: the integrality condition expressing pointedness.
-* `TauCeti.Isogeny`: a coordinate pullback satisfying `MapsInfinity`.
-* `TauCeti.Isogeny.id`: the identity isogeny.
+* {forward}`TauCeti.CoordinatePullback`: the contravariant coordinate-ring map of a morphism.
+* {forward}`TauCeti.CoordinatePullback.MapsInfinity`: the integrality condition expressing
+  pointedness.
+* {forward}`TauCeti.Isogeny`: a coordinate pullback satisfying
+  {forward (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity`.
+* {forward}`TauCeti.Isogeny.id`: the identity isogeny.
 
 ## Main results
 
-* `TauCeti.CoordinatePullback.mapsInfinity_iff`: pointedness says exactly that the source
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_iff`: pointedness says exactly that the source
   coordinate ring is integral over the target acting through the pullback.
-* `TauCeti.CoordinatePullback.mapsInfinity_id`: the integrality witness for the identity pullback,
-  which with `mapsInfinity_iff` is what makes `TauCeti.Isogeny.id` an isogeny.
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_id`: the integrality witness for the identity
+  pullback, which with
+  {forward (full := TauCeti.CoordinatePullback.mapsInfinity_iff)}`mapsInfinity_iff` is what makes
+  {forward}`TauCeti.Isogeny.id` an isogeny.
 
 The coordinate-ring universal property used to build and move pullbacks is stated at its natural
-generality in `Affine/Eval.lean`, as `WeierstrassCurve.Affine.CoordinateRing.algHom_ext`.
-`Isogeny/MulByInt/Basic.lean` makes `[n]` from the
-division-polynomial point, and `Isogeny/BaseChange.lean` carries a pullback along a change of base
-field by carrying its point. The identity and Frobenius pullbacks instead come directly from their
-underlying ring maps.
+generality in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval`, as
+{name}`WeierstrassCurve.Affine.CoordinateRing.algHom_ext`.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Basic` makes $`[n]` from
+the division-polynomial point, and the isogeny base-change file carries a pullback along a change of
+base field by carrying its point. The identity and Frobenius pullbacks instead come directly from
+their underlying ring maps.
 
 The definition is the coordinate-ring form of D. Angdinata's function-field definition of an
-isogeny. The geometric interpretation follows Silverman, *The Arithmetic of Elliptic Curves*,
+isogeny. The geometric interpretation follows Silverman, _The Arithmetic of Elliptic Curves_,
 II.2.4. No ellipticity or normality assumption is needed to state the data.
 -/
 
@@ -65,9 +73,9 @@ abbrev CoordinatePullback (W₁ W₂ : WeierstrassCurve.Affine F) : Type _ :=
 namespace CoordinatePullback
 
 /-- The source point at infinity maps to the target point at infinity: every element of the
-source coordinate ring is integral over the target coordinate ring acting through `pullback`.
+source coordinate ring is integral over the target coordinate ring acting through {lean}`pullback`.
 
-The algebra structure induced by `pullback` is deliberately local to the definition. -/
+The algebra structure induced by {lean}`pullback` is deliberately local to the definition. -/
 def MapsInfinity {W₁ W₂ : WeierstrassCurve.Affine F}
     (pullback : CoordinatePullback W₁ W₂) : Prop :=
   letI := pullback.toRingHom.toAlgebra
@@ -131,9 +139,9 @@ end CoordinatePullback
 
 /-- The pullback data of a nonzero isogeny between affine Weierstrass curves.
 
-The `mapsInfinity` field is the algebraic form of pointedness. Injectivity and finiteness of the
-induced extension are the next results in the isogeny development; they are consequences of this
-condition rather than additional structure fields. -/
+The {forward (full := TauCeti.Isogeny.mapsInfinity)}`mapsInfinity` field is the algebraic form of
+pointedness. Injectivity and finiteness of the induced extension are the next results in the isogeny
+development; they are consequences of this condition rather than additional structure fields. -/
 @[ext]
 structure Isogeny (W₁ W₂ : WeierstrassCurve.Affine F) where
   /-- The contravariant map out of the target coordinate ring. -/

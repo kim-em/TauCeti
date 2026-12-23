@@ -9,130 +9,165 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 public import Mathlib.RingTheory.PowerSeries.Substitution
 public import TauCeti.RingTheory.PowerSeries.SelfConvolution
 import Mathlib.RingTheory.MvPowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `w`-expansion of a Weierstrass curve
+# The $`w`-expansion of a Weierstrass curve
 
-Substituting `x = z / w` and `y = -1 / w` into the Weierstrass equation of `W` and clearing
+Substituting $`x = z / w` and $`y = -1 / w` into the Weierstrass equation of $`W` and clearing
 denominators turns it into
 
-`w = z ^ 3 + a₁ z w + a₂ z ^ 2 w + a₃ w ^ 2 + a₄ z w ^ 2 + a₆ w ^ 3`,
+$`w = z^3 + a_1 z w + a_2 z^2 w + a_3 w^2 + a_4 z w^2 + a_6 w^3`,
 
-which determines a unique power series `w(z) ∈ R⟦z⟧` with no terms below `z ^ 3`. This file
+which determines a unique power series $`w(z) \in R[\![z]\!]` with no terms below $`z^3`. This file
 constructs that series, proves it satisfies the equation, and proves it is the only series with
 vanishing constant coefficient that does.
 
-The equation is also recorded with its parameter left free, as `WeierstrassCurve.wEquationRHS`,
-and its solution shown unique at every parameter with vanishing constant coefficient: the formal
-group obtains the inverse and the group law by substitution, and a substituted series solves the
-equation at the substituted parameter rather than at `z`.
+The equation is also recorded with its parameter left free, as
+{forward}`WeierstrassCurve.wEquationRHS`, and its solution shown unique at every parameter with
+vanishing constant coefficient: the formal group obtains the inverse and the group law by
+substitution, and a substituted series solves the equation at the substituted parameter rather than
+at $`z`.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalWCoeff`: the coefficients of `w(z)`, by strong recursion.
-* `WeierstrassCurve.formalW`: the series `w(z)` itself.
-* `WeierstrassCurve.formalUCoeff`, `WeierstrassCurve.formalU`: the coefficients, and the series
-  itself, of `u(z) = w(z) / z ^ 3`.
-* `WeierstrassCurve.wEquationRHS`: the right-hand side of the displayed equation, with both the
-  parameter and the unknown left free.
+* {forward}`WeierstrassCurve.formalWCoeff`: the coefficients of $`w(z)`, by strong recursion.
+* {forward}`WeierstrassCurve.formalW`: the series $`w(z)` itself.
+* {forward}`WeierstrassCurve.formalUCoeff`, {forward}`WeierstrassCurve.formalU`: the coefficients,
+  and the series itself, of $`u(z) = w(z) / z^3`.
+* {forward}`WeierstrassCurve.wEquationRHS`: the right-hand side of the displayed equation, with both
+  the parameter and the unknown left free.
 
 ## Main results
 
-* `WeierstrassCurve.formalW_wEquation`: **Silverman AEC IV.1.1(a), existence** — `w(z)`
+* {forward}`WeierstrassCurve.formalW_wEquation`: *Silverman AEC IV.1.1(a), existence* — $`w(z)`
   satisfies the displayed equation, as an identity of power series.
-* `WeierstrassCurve.Projective.equation_neg_one_iff_wEquation`: the projective Weierstrass
-  equation at `[q : -1 : v]` is the `w`-equation at the parameter `q`.
-* `WeierstrassCurve.equation_formalW_point`: over a commutative ring, the `w`-expansion
-  gives the projective point `[z : -1 : w(z)]` on the Weierstrass equation.
-* `WeierstrassCurve.eq_formalW_of_wEquation`: **Silverman AEC IV.1.1(a), uniqueness** — any
-  power series with vanishing constant coefficient satisfying that equation equals `w(z)`. The
-  two together are the full statement, that `w(z)` is *the* such series.
-* `WeierstrassCurve.eq_of_wEquation`: uniqueness at any parameter that itself has vanishing
+* {forward}`WeierstrassCurve.Projective.equation_neg_one_iff_wEquation`: the projective Weierstrass
+  equation at $`[q : -1 : v]` is the $`w`-equation at the parameter $`q`.
+* {forward}`WeierstrassCurve.equation_formalW_point`: over a commutative ring, the $`w`-expansion
+  gives the projective point $`[z : -1 : w(z)]` on the Weierstrass equation.
+* {forward}`WeierstrassCurve.eq_formalW_of_wEquation`: *Silverman AEC IV.1.1(a), uniqueness* — any
+  power series with vanishing constant coefficient satisfying that equation equals $`w(z)`. The
+  two together are the full statement, that $`w(z)` is _the_ such series.
+* {forward}`WeierstrassCurve.eq_of_wEquation`: uniqueness at any parameter that itself has vanishing
   constant coefficient — two series with vanishing constant coefficient solving the equation at
   that parameter are equal.
-* `WeierstrassCurve.eq_of_wEquation_mvPowerSeries`: that same uniqueness one index type up, for
-  series in `MvPowerSeries σ S` over any `R`-algebra `S` — so it survives scalar extension. It is
-  a sibling of `eq_of_wEquation` and not a generalisation of it: its proof needs subtraction, so
-  this one asks for `[CommRing S]` on the *coefficient algebra*, but nothing of the parameter,
-  whose constant coefficient the equation forces to be nilpotent. The curve's base ring `R` is a
-  `CommSemiring` for both.
-* `WeierstrassCurve.algebraMap_wEquationRHS`: the equation's right-hand side commutes with an
-  algebra map, so a solution over a ring is a solution over any algebra over it.
-* `WeierstrassCurve.wEquation_of_equation`: the `w`-equation is the Weierstrass equation in the
-  coordinates `z = -x / y`, `w = -1 / y`.
-* `WeierstrassCurve.subst_wEquationRHS` and `WeierstrassCurve.subst_formalW_wEquation`:
-  substituting a series `q` into the equation gives the equation at `q`, so `w(q)` solves it
-  there. When moreover `constantCoeff q = 0`, `eq_subst_formalW_of_wEquation` combines this with
-  `eq_of_wEquation` to identify `w(q)` as the only such solution.
-* `WeierstrassCurve.formalWCoeff_recurrence`: the coefficientwise recurrence — each coefficient
-  of `w(z)` above the leading one, from the strictly earlier ones. This is the form to compute
-  with; the strong recursion behind `formalWCoeff` is an implementation detail.
-* `WeierstrassCurve.formalWCoeff_zero`, `_one`, `_two`, `_three` and
-  `WeierstrassCurve.formalWCoeff_eq_zero_of_lt`: the series begins `w(z) = z ^ 3 + ⋯`.
-* `WeierstrassCurve.formalW_eq_X_pow_mul_formalU`: `w(z) = z ^ 3 * u(z)`, where
-  `WeierstrassCurve.constantCoeff_formalU` gives `u(0) = 1`. Over a `CommRing` that makes `u(z)`
-  a unit; at the `CommSemiring` generality of that section it does not.
+* {forward}`WeierstrassCurve.eq_of_wEquation_mvPowerSeries`: that same uniqueness one index type up,
+  for series in {forward_lean}`MvPowerSeries σ S` over any $`R`-algebra $`S` — so it survives scalar
+  extension. It is a sibling of
+  {forward (full := WeierstrassCurve.eq_of_wEquation)}`eq_of_wEquation` and not a generalisation of
+  it: its proof needs subtraction, so this one asks for {forward_lean}`[CommRing S]` on the
+  _coefficient algebra_, but nothing of the parameter, whose constant coefficient the equation
+  forces to be nilpotent. The curve's base ring $`R` is a {name}`CommSemiring` for both.
+* {forward}`WeierstrassCurve.algebraMap_wEquationRHS`: the equation's right-hand side commutes with
+  an algebra map, so a solution over a ring is a solution over any algebra over it.
+* {forward}`WeierstrassCurve.wEquation_of_equation`: the $`w`-equation is the Weierstrass equation
+  in the coordinates $`z = -x / y`, $`w = -1 / y`.
+* {forward}`WeierstrassCurve.subst_wEquationRHS` and
+  {forward}`WeierstrassCurve.subst_formalW_wEquation`: substituting a series $`q` into the equation
+  gives the equation at $`q`, so $`w(q)` solves it there. When moreover
+  $`\operatorname{constantCoeff}(q) = 0`,
+  {forward (full := WeierstrassCurve.eq_subst_formalW_of_wEquation)}`eq_subst_formalW_of_wEquation`
+  combines this with {forward (full := WeierstrassCurve.eq_of_wEquation)}`eq_of_wEquation` to
+  identify $`w(q)` as the only such solution.
+* {forward}`WeierstrassCurve.formalWCoeff_recurrence`: the coefficientwise recurrence — each
+  coefficient of $`w(z)` above the leading one, from the strictly earlier ones. This is the form to
+  compute with; the strong recursion behind
+  {forward (full := WeierstrassCurve.formalWCoeff)}`formalWCoeff` is an implementation detail.
+* {forward}`WeierstrassCurve.formalWCoeff_zero`,
+  {forward}`WeierstrassCurve.formalWCoeff_one`,
+  {forward}`WeierstrassCurve.formalWCoeff_two`,
+  {forward}`WeierstrassCurve.formalWCoeff_three` and
+  {forward}`WeierstrassCurve.formalWCoeff_eq_zero_of_lt`: the series begins $`w(z) = z^3 + \cdots`.
+* {forward}`WeierstrassCurve.formalW_eq_X_pow_mul_formalU`: $`w(z) = z^3 \cdot u(z)`, where
+  {forward}`WeierstrassCurve.constantCoeff_formalU` gives $`u(0) = 1`. Over a {name}`CommRing` that
+  makes $`u(z)` a unit; at the {name}`CommSemiring` generality of that section it does not.
 
 ## Scope
 
-This is the `w`-expansion only, the foundation of the formal group of `W`; the group law
-`F(z₁, z₂)` is not here. Mathlib's `FormalGroup` (`Mathlib/RingTheory/FormalGroup/Basic.lean`)
-bundles an associativity proof, and associativity of the Weierstrass group law is a separate
-theorem of real depth, so a `FormalGroup` term cannot be produced from the `w`-expansion alone.
-The directory anticipates that later work.
+This is the $`w`-expansion only, the foundation of the formal group of $`W`; the group law
+$`F(z_1, z_2)` is not here. Mathlib's
+{name (scope := "Mathlib.RingTheory.FormalGroup.Basic")}`FormalGroup`
+({module -checked}`Mathlib.RingTheory.FormalGroup.Basic`) bundles an associativity proof, and
+associativity of the Weierstrass group law is a separate theorem of real depth, so a
+{name (scope := "Mathlib.RingTheory.FormalGroup.Basic")}`FormalGroup` term cannot be produced from
+the $`w`-expansion alone. The directory anticipates that later work.
 
 ## Provenance
 
-Adapted from the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0, at
-`dev/hasse-weil @ 513e83879e2f`), `HasseWeil/FormalGroup.lean`, declarations `formalW_step`,
-`formalW_coeff`, `formalW`, `formalU_coeff`, the `formalW_coeff_*` lemmas and `formalW_recurrence`.
+Adapted from the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0,
+at [dev/hasse-weil @ 513e83879e2f][AINTLIB-513e838]), [HasseWeil/FormalGroup.lean][FormalGroup],
+declarations [formalW\_step][FormalGroup-25], [formalW\_coeff][FormalGroup-31],
+{forward (full := WeierstrassCurve.formalW)}`formalW`, [formalU\_coeff][FormalGroup-37], the
+coefficient lemmas and the recurrence lemma.
 
-The statement of uniqueness at an arbitrary parameter is adapted from Michael Stoll's
-`EllipticCurves` project (`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at
-`66889eada51a`), `EllipticCurves/WeierstrassFormalGroup/Chord.lean`, declarations `wStepAt` and
-`eq_of_wStepAt_fixed`. There the equation is a `def` used only internally; here it is the public
-`wEquationRHS`, so the existing statements in this file are phrased through it too. The univariate
-proof is not Stoll's: that argues by contraction for the `z`-adic filtration, which needs
-subtraction, whereas the coefficient induction used for `eq_of_wEquation` works at the
-`CommSemiring` generality of everything in this file except the substitution lemmas, which are
-`CommRing` for the projective-point identity and because Mathlib's `PowerSeries.subst` is.
+The statement of uniqueness at an arbitrary parameter is adapted from Michael Stoll's EllipticCurves
+project ([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/WeierstrassFormalGroup/Chord.lean][Chord],
+declarations wStepAt and its fixed-point uniqueness lemma. There the equation is a definition used
+only internally; here it is the public
+{forward (full := WeierstrassCurve.wEquationRHS)}`wEquationRHS`, so the existing statements in this
+file are phrased through it too. The univariate proof is not Stoll's: that argues by contraction for
+the $`z`-adic filtration, which needs subtraction, whereas the coefficient induction used for
+{forward (full := WeierstrassCurve.eq_of_wEquation)}`eq_of_wEquation` works at the
+{name}`CommSemiring` generality of everything in this file except the substitution lemmas, which are
+{name}`CommRing` for the projective-point identity and because Mathlib's {name}`PowerSeries.subst`
+is.
 
-The multivariate uniqueness statement `eq_of_wEquation_mvPowerSeries` is adapted from the same
-project's `EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean`, declarations `mvWStepAt` and
-`eq_of_mvWStepAt_fixed`. Two things there are deliberately not ported. Stoll's `mvWStepAt` is a
-second copy of the equation; `wEquationRHS` is stated over an arbitrary `R`-algebra, so reading it
-in `MvPowerSeries σ R` already *is* that definition. And Stoll's contraction argument for the
-filtration by total degree, with its private predicate `LowVanish k f` and the lemmas around it,
-is replaced by a unit argument that also drops the hypothesis on the parameter: the difference of
-two solutions is killed by `1 - M`, for a series `M` with nilpotent constant coefficient.
+The multivariate uniqueness statement
+{forward (full := WeierstrassCurve.eq_of_wEquation_mvPowerSeries)}`eq_of_wEquation_mvPowerSeries` is
+adapted from the same project's [EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean][ThirdPoint],
+declarations mvWStepAt and its multivariate fixed-point uniqueness lemma. Two things there are
+deliberately not ported. Stoll's mvWStepAt is a second copy of the equation;
+{forward (full := WeierstrassCurve.wEquationRHS)}`wEquationRHS` is stated over an arbitrary
+$`R`-algebra, so reading it in {forward_lean}`MvPowerSeries σ R` already _is_ that definition. And
+Stoll's contraction argument for the filtration by total degree, with its private predicate
+LowVanish $`k` $`f` and the lemmas around it, is replaced by a unit argument that also drops the
+hypothesis on the parameter: the difference of two solutions is killed by $`1 - M`, for a series
+$`M` with nilpotent constant coefficient.
 
-Changes from the AINTLIB source. Its convolution helpers `conv₂` and `conv₃`, and its
-coefficient and truncation lemmas for them, are stated only for `formalW`, although none of
-those proofs uses anything about that series. Generalised to an arbitrary series — and to a
-`Semiring`, which is all they need — they are not elliptic-curve material at all, and live in
-`TauCeti.RingTheory.PowerSeries.SelfConvolution`, which this file imports and which carries
+Changes from the AINTLIB source. Its convolution helpers conv₂ and conv₃, and its coefficient
+and truncation lemmas for them, are stated only for
+{forward (full := WeierstrassCurve.formalW)}`formalW`, although none of those proofs uses anything
+about that series. Generalised to an arbitrary series — and to a {name}`Semiring`, which is all they
+need — they are not elliptic-curve material at all, and live in
+{module}`TauCeti.RingTheory.PowerSeries.SelfConvolution`, which this file imports and which carries
 their attribution.
 
 The AINTLIB source works over a commutative ring. Nothing there needs additive inverses — the
 equation, the recursion and both halves of IV.1.1(a) use only sums and products — so everything
-here is stated over a `CommSemiring`, except the projective-point identity (which uses `-1`)
-and the substitution lemmas (which need Mathlib's `PowerSeries.subst`), which require a
-`CommRing`.
+here is stated over a {name}`CommSemiring`, except the projective-point identity (which uses $`-1`)
+and the substitution lemmas (which need Mathlib's {name}`PowerSeries.subst`), which require a
+{name}`CommRing`.
 
-The AINTLIB source does **not** prove uniqueness: its closing note records that the factoring
-step is blocked by a `PowerSeries` typeclass gap (`RightDistribClass` and `IsRightCancelAdd`
-failing to synthesize), and names coefficient induction as the untried alternative. That is the
-route `eq_formalW_of_wEquation` takes here. Stoll's project does prove uniqueness, by the
-contraction route recorded above rather than by the coefficient induction used here for the
-univariate statement.
+The AINTLIB source does *not* prove uniqueness: its closing note records that the factoring step is
+blocked by a {name}`PowerSeries` typeclass gap ({name}`RightDistribClass` and
+{name}`IsRightCancelAdd` failing to synthesize), and names coefficient induction as the untried
+alternative. That is the route
+{forward (full := WeierstrassCurve.eq_formalW_of_wEquation)}`eq_formalW_of_wEquation` takes here.
+Stoll's project does prove uniqueness, by the contraction route recorded above rather than by the
+coefficient induction used here for the univariate statement.
 
-The AINTLIB source's own generic formal-group scaffolding (`FormalGroupLaw`,
-`bmul`, `binv`, `bpow`, `bcomp`) is deliberately not ported: it predates and duplicates Mathlib's
-`Mathlib/RingTheory/FormalGroup/Basic.lean`.
+The AINTLIB source's own generic formal-group scaffolding (FormalGroupLaw,
+bmul, binv, bpow, bcomp) is deliberately not ported: it predates and duplicates Mathlib's
+{module -checked}`Mathlib.RingTheory.FormalGroup.Basic`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[FormalGroup]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/FormalGroup.lean
+[FormalGroup-25]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/FormalGroup.lean#L25
+[FormalGroup-31]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/FormalGroup.lean#L31
+[FormalGroup-37]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/FormalGroup.lean#L37
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Chord]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Chord.lean
+[ThirdPoint]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean
 -/
 
 public section
@@ -141,39 +176,39 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommSemiring R]
 
-/-! ### The series `w(z)` -/
+/-! ### The series $`w(z)` -/
 
-/-- One step of the recursion defining `formalWCoeff`: the coefficient of `z ^ n` in
-`z ^ 3 + a₁ z w + a₂ z ^ 2 w + a₃ w ^ 2 + a₄ z w ^ 2 + a₆ w ^ 3`, given the earlier
-coefficients `ih` of `w`.
+/-- One step of the recursion defining {forward}`formalWCoeff`: the coefficient of $`z^n` in
+$`z^3 + a_1 z w + a_2 z^2 w + a_3 w^2 + a_4 z w^2 + a_6 w^3`, given the earlier
+coefficients {lean}`ih` of $`w`.
 
 This is the implementation of the strong recursion and is deliberately not part of the API;
-`formalWCoeff_recurrence` is the recurrence to use downstream. -/
+{forward}`formalWCoeff_recurrence` is the recurrence to use downstream. -/
 private def formalWStep (W : WeierstrassCurve R) (n : ℕ) (ih : ∀ m, m < n → R) : R :=
   if n < 3 then 0 else if n = 3 then 1 else
   let w : ℕ → R := fun m => if h : m < n then ih m h else 0
   W.a₁ * w (n - 1) + W.a₂ * w (n - 2) + W.a₃ * PowerSeries.selfConvTwo w n +
     W.a₄ * PowerSeries.selfConvTwo w (n - 1) + W.a₆ * PowerSeries.selfConvThree w n
 
-/-- The coefficients of the `w`-expansion of `W`. -/
+/-- The coefficients of the $`w`-expansion of {lean}`W`. -/
 noncomputable def formalWCoeff (W : WeierstrassCurve R) : ℕ → R :=
   WellFoundedRelation.wf.fix (formalWStep W)
 
-/-- The `w`-expansion `w(z)` of `W`, as a power series. -/
+/-- The $`w`-expansion $`w(z)` of {lean}`W`, as a power series. -/
 noncomputable def formalW (W : WeierstrassCurve R) : PowerSeries R :=
   PowerSeries.mk (formalWCoeff W)
 
-/-- The coefficients of the unit part `u(z) = w(z) / z ^ 3` of the `w`-expansion. -/
+/-- The coefficients of the unit part $`u(z) = w(z) / z^3` of the $`w`-expansion. -/
 noncomputable def formalUCoeff (W : WeierstrassCurve R) : ℕ → R :=
   fun n => formalWCoeff W (n + 3)
 
-/-- The unit part `u(z) = w(z) / z ^ 3` of the `w`-expansion, as a power series. -/
+/-- The unit part $`u(z) = w(z) / z^3` of the $`w`-expansion, as a power series. -/
 noncomputable def formalU (W : WeierstrassCurve R) : PowerSeries R :=
   PowerSeries.mk (formalUCoeff W)
 
 variable (W : WeierstrassCurve R)
 
-/-- Unfolding `formalWCoeff` through its defining recursion. -/
+/-- Unfolding {name}`formalWCoeff` through its defining recursion. -/
 private theorem formalWCoeff_eq_step (n : ℕ) :
     formalWCoeff W n = formalWStep W n fun m _ => formalWCoeff W m := by
   unfold formalWCoeff
@@ -196,14 +231,14 @@ theorem formalWCoeff_two : formalWCoeff W 2 = 0 := by
 theorem formalWCoeff_three : formalWCoeff W 3 = 1 := by
   rw [formalWCoeff_eq_step]; rfl
 
-/-- The `w`-expansion has no terms below degree `3`. -/
+/-- The $`w`-expansion has no terms below degree $`3`. -/
 theorem formalWCoeff_eq_zero_of_lt {n : ℕ} (hn : n < 3) : formalWCoeff W n = 0 := by
   interval_cases n
   exacts [formalWCoeff_zero W, formalWCoeff_one W, formalWCoeff_two W]
 
-/-- The recurrence characterising the coefficients of `w(z)` above the leading term: each is
+/-- The recurrence characterising the coefficients of $`w(z)` above the leading term: each is
 determined by the strictly earlier ones. This is the coefficientwise form of
-`formalW_wEquation`, and the intended way to compute with `formalWCoeff`. -/
+{forward}`formalW_wEquation`, and the intended way to compute with {name}`formalWCoeff`. -/
 theorem formalWCoeff_recurrence {n : ℕ} (hn : 3 < n) :
     formalWCoeff W n =
       W.a₁ * formalWCoeff W (n - 1) + W.a₂ * formalWCoeff W (n - 2) +
@@ -222,7 +257,7 @@ theorem formalWCoeff_recurrence {n : ℕ} (hn : 3 < n) :
     PowerSeries.selfConvTwo_truncate_of_lt _ h5,
     PowerSeries.selfConvThree_truncate _ (formalWCoeff_zero W) n]
 
-/-- The unit-part coefficients are the coefficients of `w(z)` shifted down by three. -/
+/-- The unit-part coefficients are the coefficients of $`w(z)` shifted down by three. -/
 @[simp]
 theorem formalUCoeff_apply (n : ℕ) : formalUCoeff W n = formalWCoeff W (n + 3) := (rfl)
 
@@ -243,8 +278,8 @@ theorem constantCoeff_formalU : PowerSeries.constantCoeff (formalU W) = 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_formalU]
   exact formalWCoeff_three W
 
-/-- The `w`-expansion factors through its unit part: `w(z) = z ^ 3 * u(z)`, where
-`constantCoeff_formalU` gives `u(0) = 1`. -/
+/-- The $`w`-expansion factors through its unit part: $`w(z) = z^3 \cdot u(z)`, where
+{name}`constantCoeff_formalU` gives $`u(0) = 1`. -/
 theorem formalW_eq_X_pow_mul_formalU : formalW W = PowerSeries.X ^ 3 * formalU W := by
   ext n
   rw [coeff_formalW, PowerSeries.coeff_X_pow_mul']
@@ -252,7 +287,7 @@ theorem formalW_eq_X_pow_mul_formalU : formalW W = PowerSeries.X ^ 3 * formalU W
   · rw [coeff_formalU, formalUCoeff_apply, Nat.sub_add_cancel h]
   · exact formalWCoeff_eq_zero_of_lt W (by omega)
 
-/-- The `w`-expansion is nonzero over any nontrivial ring, since its `z ^ 3` coefficient is `1`. -/
+/-- The $`w`-expansion is nonzero over any nontrivial ring, since its $`z^3` coefficient is $`1`. -/
 @[simp]
 theorem formalW_ne_zero [Nontrivial R] : formalW W ≠ 0 := by
   intro h
@@ -260,25 +295,25 @@ theorem formalW_ne_zero [Nontrivial R] : formalW W ≠ 0 := by
   rw [coeff_formalW, formalWCoeff_three, map_zero] at h3
   exact one_ne_zero h3
 
-/-! ### The `w`-equation -/
+/-! ### The $`w`-equation -/
 
-/-- The right-hand side of the `w`-equation, with the parameter series `q` in place of `z` and
-the unknown `v` in place of `w`:
+/-- The right-hand side of the $`w`-equation, with the parameter series {lean}`q` in place of $`z`
+and the unknown {lean}`v` in place of $`w`:
 
-`q ^ 3 + a₁ q v + a₂ q ^ 2 v + a₃ v ^ 2 + a₄ q v ^ 2 + a₆ v ^ 3`.
+$`q^3 + a_1 q v + a_2 q^2 v + a_3 v^2 + a_4 q v^2 + a_6 v^3`.
 
-The `w`-expansion is the solution at the parameter `q = z`, but the formal group needs solutions
-at other parameters — substituting a series into `w(z)` solves the equation at that series — so
-the parameter is left free. Every occurrence of the unknown is multiplied by `q` or sits in a
-square or a cube, which is what makes the solution unique (`eq_of_wEquation`).
+The $`w`-expansion is the solution at the parameter $`q = z`, but the formal group needs solutions
+at other parameters — substituting a series into $`w(z)` solves the equation at that series — so
+the parameter is left free. Every occurrence of the unknown is multiplied by {lean}`q` or sits in a
+square or a cube, which is what makes the solution unique ({forward}`eq_of_wEquation`).
 
-Rewrite with `wEquationRHS_def` rather than unfolding this definition. -/
+Rewrite with {forward}`wEquationRHS_def` rather than unfolding this definition. -/
 noncomputable def wEquationRHS {A : Type*} [CommSemiring A] [Algebra R A]
     (W : WeierstrassCurve R) (q v : A) : A :=
   q ^ 3 + algebraMap R A W.a₁ * q * v + algebraMap R A W.a₂ * q ^ 2 * v +
     algebraMap R A W.a₃ * v ^ 2 + algebraMap R A W.a₄ * q * v ^ 2 + algebraMap R A W.a₆ * v ^ 3
 
-/-- The defining formula for `wEquationRHS`. -/
+/-- The defining formula for {name}`wEquationRHS`. -/
 theorem wEquationRHS_def {A : Type*} [CommSemiring A] [Algebra R A] (W : WeierstrassCurve R)
     (q v : A) :
     wEquationRHS W q v =
@@ -287,7 +322,7 @@ theorem wEquationRHS_def {A : Type*} [CommSemiring A] [Algebra R A] (W : Weierst
         algebraMap R A W.a₆ * v ^ 3 :=
   (rfl)
 
-/-- An algebra homomorphism carries the right-hand side of the `w`-equation to the same
+/-- An algebra homomorphism carries the right-hand side of the $`w`-equation to the same
 expression at the images of its parameter and unknown. -/
 @[simp]
 theorem _root_.AlgHom.map_wEquationRHS {A B : Type*} [CommSemiring A] [CommSemiring B]
@@ -295,9 +330,9 @@ theorem _root_.AlgHom.map_wEquationRHS {A B : Type*} [CommSemiring A] [CommSemir
     f (wEquationRHS W q v) = wEquationRHS W (f q) (f v) := by
   simp only [wEquationRHS_def, map_add, map_mul, map_pow, AlgHom.commutes]
 
-/-- The right-hand side of the `w`-equation commutes with an algebra map, both the parameter and
-the unknown being carried along. This is the element-level companion of `map_wEquationRHS`, which
-transports series along a ring homomorphism; here the coefficients stay put and only the two
+/-- The right-hand side of the $`w`-equation commutes with an algebra map, both the parameter and
+the unknown being carried along. This is the element-level companion of {forward}`map_wEquationRHS`,
+which transports series along a ring homomorphism; here the coefficients stay put and only the two
 arguments move up the tower. -/
 @[simp]
 theorem algebraMap_wEquationRHS {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra R A]
@@ -310,13 +345,15 @@ section Equation
 
 variable {O : Type*} [CommRing O] {K : Type*} [Field K] [Algebra O K]
 
-/-- **The `w`-equation is the Weierstrass equation read in the coordinates `z = -x / y`,
-`w = -1 / y`.** Clearing the denominators of `y ^ 2 + a₁ x y + a₃ y = x ^ 3 + a₂ x ^ 2 + a₄ x + a₆`
-at `x = z / w`, `y = -1 / w` is what produces that equation in the first place; this is the
-converse reading, from a point of the curve to a solution of the equation. For `y = 0` both sides
-are `0`, by the convention `y⁻¹ = 0`.
+/-- *The $`w`-equation is the Weierstrass equation read in the coordinates $`z = -x / y`,
+$`w = -1 / y`.* Clearing the denominators of $`y^2 + a_1 x y + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6`
+at $`x = z / w`, $`y = -1 / w` is what produces that equation in the first place; this is the
+converse reading, from a point of the curve to a solution of the equation. For $`y = 0` both sides
+are $`0`, by the convention $`y^{-1} = 0`.
 
-The hypothesis is `Equation`, not `Nonsingular`: nothing here needs the point to be smooth. -/
+The hypothesis is {name (full := WeierstrassCurve.Affine.Equation)}`Equation`, not
+{name (full := WeierstrassCurve.Affine.Nonsingular)}`Nonsingular`: nothing here needs the point to
+be smooth. -/
 theorem wEquation_of_equation (W : WeierstrassCurve O) {x y : K}
     (hxy : (W.baseChange K).toAffine.Equation x y) :
     -y⁻¹ = wEquationRHS W (-(x / y)) (-y⁻¹) := by
@@ -330,8 +367,8 @@ theorem wEquation_of_equation (W : WeierstrassCurve O) {x y : K}
 
 end Equation
 
-/-- The `w`-equation in `R⟦z⟧` itself, where the structure map is `PowerSeries.C`. This is the
-spelling the coefficient lemmas below match against. -/
+/-- The $`w`-equation in $`R[\![z]\!]` itself, where the structure map is {name}`PowerSeries.C`.
+This is the spelling the coefficient lemmas below match against. -/
 theorem wEquationRHS_powerSeries (W : WeierstrassCurve R) (q v : PowerSeries R) :
     wEquationRHS W q v =
       q ^ 3 + PowerSeries.C W.a₁ * q * v + PowerSeries.C W.a₂ * q ^ 2 * v +
@@ -339,9 +376,9 @@ theorem wEquationRHS_powerSeries (W : WeierstrassCurve R) (q v : PowerSeries R) 
         PowerSeries.C W.a₆ * v ^ 3 :=
   (rfl)
 
-/-- The `n`-th coefficient of the right-hand side of the `w`-equation, for an arbitrary series
-`w`, expressed through the coefficients of `w` itself. Every occurrence of `w` on the right is
-multiplied by `X` or appears in a square or a cube. -/
+/-- The {lean}`n`-th coefficient of the right-hand side of the {lean}`w`-equation, for an arbitrary
+series {lean}`w`, expressed through the coefficients of {lean}`w` itself. Every occurrence of
+{lean}`w` on the right is multiplied by $`X` or appears in a square or a cube. -/
 private theorem coeff_wEquationRHS (w : PowerSeries R) (n : ℕ) :
     PowerSeries.coeff n (wEquationRHS W PowerSeries.X w) =
       (if n = 3 then 1 else 0) +
@@ -372,8 +409,8 @@ private theorem coeff_wEquationRHS (w : PowerSeries R) (n : ℕ) :
   simp only [PowerSeries.coeff_pow_two_eq_selfConvTwo,
     PowerSeries.coeff_pow_three_eq_selfConvThree]
 
-/-- **Silverman AEC IV.1.1(a), existence.** The `w`-expansion satisfies the equation obtained
-from the Weierstrass equation of `W` by the substitution `x = z / w`, `y = -1 / w`. -/
+/-- *Silverman AEC IV.1.1(a), existence.* The $`w`-expansion satisfies the equation obtained
+from the Weierstrass equation of {lean}`W` by the substitution $`x = z / w`, $`y = -1 / w`. -/
 theorem formalW_wEquation :
     formalW W =
       wEquationRHS W PowerSeries.X (formalW W) := by
@@ -398,16 +435,16 @@ theorem formalW_wEquation :
 
 /-! ### Uniqueness at a parameter with vanishing constant coefficient
 
-The formal group needs uniqueness not only at the parameter `z` but at any parameter series
+The formal group needs uniqueness not only at the parameter $`z` but at any parameter series
 with vanishing constant coefficient, because the inverse and the group law are obtained by
 substituting one series into another, and such a substitution solves the equation at the
-substituted parameter rather than at `z`. Vanishing of the constant coefficient is exactly what
-makes the equation determine its solution: it is what forces the `n`-th coefficient of the
+substituted parameter rather than at $`z`. Vanishing of the constant coefficient is exactly what
+makes the equation determine its solution: it is what forces the $`n`-th coefficient of the
 right-hand side to depend only on the earlier coefficients of the unknown.
 -/
 
-/-- The `n`-th coefficient of the right-hand side of the `w`-equation depends only on the
-coefficients of the unknown strictly below `n`. This is the whole content of uniqueness: every
+/-- The {lean}`n`-th coefficient of the right-hand side of the $`w`-equation depends only on the
+coefficients of the unknown strictly below {lean}`n`. This is the whole content of uniqueness: every
 occurrence of the unknown is multiplied by the parameter, which has vanishing constant
 coefficient, or sits in a square or a cube of a series with vanishing constant coefficient. -/
 private theorem coeff_wEquationRHS_congr {q v v' : PowerSeries R}
@@ -435,16 +472,16 @@ private theorem coeff_wEquationRHS_congr {q v v' : PowerSeries R}
   rw [PowerSeries.coeff_mul_congr hq h, PowerSeries.coeff_mul_congr hq2 h, hsq n le_rfl,
     PowerSeries.coeff_mul_congr hq fun m hm => hsq m hm.le, hcb]
 
-/-- **Uniqueness of the solution of the `w`-equation.** Two power series with vanishing constant
-coefficient that satisfy the `w`-equation at the same parameter series `q` are equal, provided
-`q` too has vanishing constant coefficient.
+/-- *Uniqueness of the solution of the $`w`-equation.* Two power series with vanishing constant
+coefficient that satisfy the $`w`-equation at the same parameter series {lean}`q` are equal,
+provided {lean}`q` too has vanishing constant coefficient.
 
-The hypothesis on `q` is what drives the induction: it is exactly what makes the `n`-th
+The hypothesis on {lean}`q` is what drives the induction: it is exactly what makes the $`n`-th
 coefficient of the right-hand side depend only on the coefficients of the unknown strictly below
-`n`, so that the equation determines its solution one coefficient at a time.
+$`n`, so that the equation determines its solution one coefficient at a time.
 
-`eq_formalW_of_wEquation` is the case `q = z`, where the solution is moreover identified as
-`formalW W`. -/
+{forward}`eq_formalW_of_wEquation` is the case $`q = z`, where the solution is moreover identified
+as {lean}`formalW W`. -/
 theorem eq_of_wEquation {q v v' : PowerSeries R} (hq : PowerSeries.constantCoeff q = 0)
     (hv : PowerSeries.constantCoeff v = 0) (hv' : PowerSeries.constantCoeff v' = 0)
     (h : v = wEquationRHS W q v) (h' : v' = wEquationRHS W q v') : v = v' := by
@@ -457,13 +494,13 @@ theorem eq_of_wEquation {q v v' : PowerSeries R} (hq : PowerSeries.constantCoeff
     rw [hL, hR]
     exact coeff_wEquationRHS_congr W hq hv hv' ih
 
-/-- **Silverman AEC IV.1.1(a), uniqueness.** A power series with vanishing constant coefficient
-that satisfies the `w`-equation is `formalW W`. Together with `formalW_wEquation` this is the
-full statement of Silverman AEC IV.1.1(a): `formalW W` is *the* such series.
+/-- *Silverman AEC IV.1.1(a), uniqueness.* A power series with vanishing constant coefficient that
+satisfies the {lean}`w`-equation is {lean}`formalW W`. Together with {name}`formalW_wEquation` this
+is the full statement of Silverman AEC IV.1.1(a): {lean}`formalW W` is _the_ such series.
 
-Only `constantCoeff w = 0` is assumed: the equation at degrees `1` and `2` then forces those two
-coefficients to vanish as well, because every occurrence of `w` on its right-hand side is
-multiplied by `X` or sits in a square or a cube. -/
+Only $`\operatorname{constantCoeff}(w) = 0` is assumed: the equation at degrees $`1` and $`2` then
+forces those two coefficients to vanish as well, because every occurrence of {lean}`w` on its
+right-hand side is multiplied by $`X` or sits in a square or a cube. -/
 theorem eq_formalW_of_wEquation (w : PowerSeries R)
     (h0 : PowerSeries.constantCoeff w = 0)
     (hw : w = wEquationRHS W PowerSeries.X w) :
@@ -472,30 +509,31 @@ theorem eq_formalW_of_wEquation (w : PowerSeries R)
 
 /-! ### Uniqueness over a multivariate power series ring
 
-`eq_of_wEquation` argues by strong induction on the coefficient index, which needs that index to be
-linearly ordered. Over `MvPowerSeries σ S` no such order is available, so the argument is a unit
-argument instead: the difference of two solutions is killed by `1 - M`, where `M` has nilpotent
-constant coefficient, hence `1 - M` is a unit. That argument needs additive inverses in the
-*coefficient algebra* `S`, and only there, which is why `[CommRing S]` appears below while the
-curve's base ring `R` stays a `CommSemiring`; the two uniqueness statements are siblings and
-neither subsumes the other.
+{forward}`eq_of_wEquation` argues by strong induction on the coefficient index, which needs that
+index to be linearly ordered. Over {forward_lean}`MvPowerSeries σ S` no such order is available, so
+the argument is a unit argument instead: the difference of two solutions is killed by $`1 - M`,
+where $`M` has nilpotent constant coefficient, hence $`1 - M` is a unit. That argument needs
+additive inverses in the _coefficient algebra_ $`S`, and only there, which is why
+{forward_lean}`[CommRing S]` appears below while the curve's base ring $`R` stays a
+{name}`CommSemiring`; the two uniqueness statements are siblings and neither subsumes the other.
 -/
 
-/-- **Uniqueness of the solution of the `w`-equation over a multivariate power series ring.** Two
-series with vanishing constant coefficient that satisfy the `w`-equation at the same parameter `q`
-are equal.
+/-- *Uniqueness of the solution of the $`w`-equation over a multivariate power series ring.* Two
+series with vanishing constant coefficient that satisfy the $`w`-equation at the same parameter
+{lean}`q` are equal.
 
-No hypothesis on `q` is needed: the constant coefficient of the equation at a series `v` with
-vanishing constant coefficient reads `q₀ ^ 3 = 0`, so `q` has nilpotent constant coefficient. The
-difference of two solutions is then killed by `1 - M`, where `M` has nilpotent constant
-coefficient, and `1 - M` is a unit.
+No hypothesis on {lean}`q` is needed: the constant coefficient of the equation at a series {lean}`v`
+with vanishing constant coefficient reads $`q_0^3 = 0`, so {lean}`q` has nilpotent constant
+coefficient. The difference of two solutions is then killed by $`1 - M`, where $`M` has nilpotent
+constant coefficient, and $`1 - M` is a unit.
 
-The coefficients are taken in an arbitrary `R`-algebra `S`, matching `wEquationRHS` itself and the
-substitution lemmas, so the statement survives scalar extension of the curve's base ring.
+The coefficients are taken in an arbitrary {lean}`R`-algebra {lean}`S`, matching
+{name}`wEquationRHS` itself and the substitution lemmas, so the statement survives scalar extension
+of the curve's base ring.
 
-This is `eq_of_wEquation` one index type up. It is not a generalisation of it: the argument here
-subtracts, so it needs `[CommRing S]` on the coefficient algebra, whereas the univariate statement
-needs no inverses at all. The base ring `R` is a `CommSemiring` in both.
+This is {name}`eq_of_wEquation` one index type up. It is not a generalisation of it: the argument
+here subtracts, so it needs {lean}`[CommRing S]` on the coefficient algebra, whereas the univariate
+statement needs no inverses at all. The base ring {lean}`R` is a {name}`CommSemiring` in both.
 -/
 theorem eq_of_wEquation_mvPowerSeries {σ S : Type*} [CommRing S] [Algebra R S]
     {q v v' : MvPowerSeries σ S} (hv : MvPowerSeries.constantCoeff v = 0)
@@ -533,29 +571,32 @@ theorem eq_of_wEquation_mvPowerSeries {σ S : Type*} [CommRing S] [Algebra R S]
 
 /-! ### Substituting into the equation
 
-Substituting a series into the `w`-equation gives the equation at the substituted parameters. The
-`w`-equation makes sense in any commutative `R`-algebra, and substitution is an `R`-algebra map, so
-this is just the statement that `wEquationRHS` is built from `+`, `*`, `^` and the structure map.
+Substituting a series into the $`w`-equation gives the equation at the substituted parameters. The
+$`w`-equation makes sense in any commutative $`R`-algebra, and substitution is an $`R`-algebra map,
+so this is just the statement that {forward}`wEquationRHS` is built from $`+`, $`*`, powers and the
+structure map.
 
-With `constantCoeff q = 0` — strictly stronger than `PowerSeries.HasSubst q`, which asks only that
-the constant coefficient be nilpotent — this combines with `eq_of_wEquation` to identify the
-substituted solution, which is `eq_subst_formalW_of_wEquation`.
+With $`\operatorname{constantCoeff}(q) = 0` — strictly stronger than {name}`PowerSeries.HasSubst` of
+$`q`, which asks only that the constant coefficient be nilpotent — this combines with
+{forward}`eq_of_wEquation` to identify the substituted solution, which is
+{forward}`eq_subst_formalW_of_wEquation`.
 
-Mathlib's `PowerSeries.subst` is defined only over a `CommRing`, so this section is stated there;
-everything above needs no such hypothesis and keeps the `CommSemiring` of the rest of this file.
+Mathlib's {name}`PowerSeries.subst` is defined only over a {name}`CommRing`, so this section is
+stated there; everything above needs no such hypothesis and keeps the {name}`CommSemiring` of the
+rest of this file.
 -/
 
 section CommRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
-/-- For `q` and `v` in a commutative `R`-algebra, the projective Weierstrass equation at
-`[q : -1 : v]` is equivalent to the `w`-equation
-`v = q ^ 3 + a₁ q v + a₂ q ^ 2 v + a₃ v ^ 2 + a₄ q v ^ 2 + a₆ v ^ 3` (`wEquationRHS`).
-`wEquation_of_equation` is the implication from left to right for a solution `(x, y)` of the
-affine Weierstrass equation over a field, where for `y ≠ 0` we have
-`[x : y : 1] = [-x / y : -1 : -1 / y]`; for `y = 0` the implication holds only because
-`q = v = 0` under `y⁻¹ = 0`. -/
+/-- For {lean}`q` and {lean}`v` in a commutative {lean}`R`-algebra, the projective Weierstrass
+equation at $`[q : -1 : v]` is equivalent to the $`w`-equation
+$`v = q^3 + a_1 q v + a_2 q^2 v + a_3 v^2 + a_4 q v^2 + a_6 v^3` ({name}`wEquationRHS`).
+{name}`wEquation_of_equation` is the implication from left to right for a solution $`(x, y)` of the
+affine Weierstrass equation over a field, where for $`y \ne 0` we have
+$`[x : y : 1] = [-x / y : -1 : -1 / y]`; for $`y = 0` the implication holds only because
+$`q = v = 0` under $`y^{-1} = 0`. -/
 theorem Projective.equation_neg_one_iff_wEquation (W' : Projective R) {S : Type*} [CommRing S]
     [Algebra R S] (q v : S) :
     (W'.map (algebraMap R S)).Equation ![q, -1, v] ↔ v = wEquationRHS W' q v := by
@@ -563,17 +604,18 @@ theorem Projective.equation_neg_one_iff_wEquation (W' : Projective R) {S : Type*
   simp only [Matrix.cons_val, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩ <;> linear_combination h
 
-/-- The `w`-expansion gives a point of the projective Weierstrass equation
-in the chart with second coordinate `-1`. -/
+/-- The $`w`-expansion gives a point of the projective Weierstrass equation
+in the chart with second coordinate $`-1`. -/
 theorem equation_formalW_point :
     (W.map (PowerSeries.C : R →+* PowerSeries R)).toProjective.Equation
       ![PowerSeries.X, -1, formalW W] :=
   (W.toProjective.equation_neg_one_iff_wEquation PowerSeries.X (formalW W)).mpr
     (formalW_wEquation W)
 
-/-- Substitution passes through the `w`-equation, carrying both the parameter and the unknown with
-it. Both sides are read in the target algebra, which is why `wEquationRHS` is stated for an
-arbitrary `R`-algebra: substituting a one-variable series into it lands in `MvPowerSeries τ S`. -/
+/-- Substitution passes through the $`w`-equation, carrying both the parameter and the unknown with
+it. Both sides are read in the target algebra, which is why {name}`wEquationRHS` is stated for an
+arbitrary {lean}`R`-algebra: substituting a one-variable series into it lands in
+{lean}`MvPowerSeries τ S`. -/
 theorem subst_wEquationRHS {τ S : Type*} [CommRing S] [Algebra R S] {a : MvPowerSeries τ S}
     (ha : PowerSeries.HasSubst a) (q v : PowerSeries R) :
     PowerSeries.subst a (wEquationRHS W q v) =
@@ -581,21 +623,22 @@ theorem subst_wEquationRHS {τ S : Type*} [CommRing S] [Algebra R S] {a : MvPowe
   rw [wEquationRHS_def, wEquationRHS_def, ← PowerSeries.coe_substAlgHom ha]
   simp only [map_add, map_mul, map_pow, AlgHom.commutes]
 
-/-- The `w`-expansion composed with a substitutable series `a` solves the `w`-equation at `a`. -/
+/-- The $`w`-expansion composed with a substitutable series {lean}`a` solves the $`w`-equation at
+{lean}`a`. -/
 theorem subst_formalW_wEquation {τ S : Type*} [CommRing S] [Algebra R S] {a : MvPowerSeries τ S}
     (ha : PowerSeries.HasSubst a) :
     PowerSeries.subst a (formalW W) = wEquationRHS W a (PowerSeries.subst a (formalW W)) := by
   conv_lhs => rw [formalW_wEquation W]
   rw [subst_wEquationRHS W ha, PowerSeries.subst_X ha]
 
-/-- **The substituted `w`-expansion is the unique solution at the substituted parameter.** For a
-parameter `q` with vanishing constant coefficient, any series with vanishing constant coefficient
-solving the `w`-equation at `q` is `w(q)`.
+/-- *The substituted $`w`-expansion is the unique solution at the substituted parameter.* For a
+parameter {lean}`q` with vanishing constant coefficient, any series with vanishing constant
+coefficient solving the $`w`-equation at {lean}`q` is $`w(q)`.
 
-This is the composite the formal group consumes: `subst_formalW_wEquation` supplies a solution and
-`eq_of_wEquation` says there is only one. Note the hypothesis is `constantCoeff q = 0` rather than
-`PowerSeries.HasSubst q`; the latter asks only for a nilpotent constant coefficient, which is not
-enough for uniqueness. -/
+This is the composite the formal group consumes: {name}`subst_formalW_wEquation` supplies a solution
+and {name}`eq_of_wEquation` says there is only one. Note the hypothesis is
+$`\operatorname{constantCoeff}(q) = 0` rather than {lean}`PowerSeries.HasSubst q`; the latter asks
+only for a nilpotent constant coefficient, which is not enough for uniqueness. -/
 theorem eq_subst_formalW_of_wEquation {q v : PowerSeries R}
     (hq : PowerSeries.constantCoeff q = 0) (hv : PowerSeries.constantCoeff v = 0)
     (h : v = wEquationRHS W q v) : v = PowerSeries.subst q (formalW W) := by
@@ -605,16 +648,16 @@ theorem eq_subst_formalW_of_wEquation {q v : PowerSeries R}
 
 /-! ### Base change
 
-Every coefficient of the `w`-expansion is a polynomial in `a₁, …, a₆`, so it commutes with base
-change along a ring homomorphism. This is what lets an identity between `w`-expansions be proved
-once over the universal Weierstrass curve and specialised to any curve.
+Every coefficient of the $`w`-expansion is a polynomial in $`a_1, \ldots, a_6`, so it commutes with
+base change along a ring homomorphism. This is what lets an identity between $`w`-expansions be
+proved once over the universal Weierstrass curve and specialised to any curve.
 -/
 
 section BaseChange
 
 variable {S : Type*} [CommRing S] (φ : R →+* S)
 
-/-- Base change passes through the right-hand side of the `w`-equation, carrying the parameter
+/-- Base change passes through the right-hand side of the $`w`-equation, carrying the parameter
 and the unknown with it. -/
 @[simp]
 theorem map_wEquationRHS (q v : PowerSeries R) :
@@ -624,8 +667,8 @@ theorem map_wEquationRHS (q v : PowerSeries R) :
     WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
     WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆]
 
-/-- **The `w`-expansion commutes with base change.** Both sides have vanishing constant
-coefficient and solve the `w`-equation of `W.map φ`, and that solution is unique. -/
+/-- *The $`w`-expansion commutes with base change.* Both sides have vanishing constant
+coefficient and solve the $`w`-equation of {lean}`W.map φ`, and that solution is unique. -/
 @[simp]
 theorem map_formalW : formalW (W.map φ) = PowerSeries.map φ (formalW W) := by
   refine (eq_formalW_of_wEquation (W.map φ) _ ?_ ?_).symm
@@ -634,7 +677,7 @@ theorem map_formalW : formalW (W.map φ) = PowerSeries.map φ (formalW W) := by
   · conv_lhs => rw [formalW_wEquation W]
     rw [← map_wEquationRHS W φ, PowerSeries.map_X]
 
-/-- **The series `u(z) = w(z) / z³` commutes with base change.** -/
+/-- *The series $`u(z) = w(z) / z^3` commutes with base change.* -/
 @[simp]
 theorem map_formalU : formalU (W.map φ) = PowerSeries.map φ (formalU W) := by
   have h := map_formalW W φ

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Endomorphism.Descent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Endomorphism.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric endomorphism order of an ordinary curve
 
-`WeierstrassCurve.geometricEndOrderEquivOfIsOrdinary` identifies the geometric endomorphism
-ring with the rational endomorphism order in `ℚ(π_q)`. It composes inverse geometric base
-change, the inverse of `TauCeti.OrdinaryEnd.ringEquiv`, and `TauCeti.OrdinaryEnd.orderEquiv`.
-See [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.3.
+{forward}`WeierstrassCurve.geometricEndOrderEquivOfIsOrdinary` identifies the geometric endomorphism
+ring with the rational endomorphism order in $`\mathbb{Q}(\pi_q)`. It composes inverse geometric
+base change, the inverse of {name}`TauCeti.OrdinaryEnd.ringEquiv`, and
+{name}`TauCeti.OrdinaryEnd.orderEquiv`. See {cite "silverman2009"}[J. Silverman, _The Arithmetic of
+Elliptic Curves_], V.3.
 -/
 
 public section
@@ -27,7 +31,7 @@ variable {F : Type*} [Field F] [Finite F] {p : ℕ} [ExpChar F p]
   (W : WeierstrassCurve F) [W.IsElliptic]
 
 /-- The geometric endomorphism ring of an ordinary elliptic curve over a finite field is
-the same order in `ℚ(π_q)` as the rational endomorphism ring. -/
+the same order in $`\mathbb{Q}(\pi_q)` as the rational endomorphism ring. -/
 noncomputable def geometricEndOrderEquivOfIsOrdinary (hW : W.IsOrdinary p) :
     W.GeometricEnd ≃+* (TauCeti.OrdinaryEnd.order hW).toSubalgebra :=
   (W.geometricEndEquivOfIsOrdinary hW).symm.trans

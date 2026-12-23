@@ -10,50 +10,59 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairi
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Unramified
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.GroupTheory.OrderOfElement.Cauchy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified local Tate duality for elliptic torsion and isogeny kernels
 
-Let `K` be a finite extension of `ℚ_p` (`TauCeti.FinitePadicExtension K p`). Transporting Milne's
-unramified local duality theorem (`TauCeti.ClassFieldTheory.unramifiedH1_eq_ker_compl₂_dualityMap1`)
-along the Galois module isomorphisms given by the Weil pairing
-(`WeierstrassCurve.torsionCoeffWeilDual_bijective`) and the isogeny Weil pairing
-(`TauCeti.Isogeny.kerCoeffWeilDual_bijective`) yields exact unramified duality for elliptic
-curves and isogenies when `p ∤ m` (respectively `p ∤ deg φ`): `H¹_ur(G_K, E[m])` is its own
-exact annihilator under `W.localTateWeilPairing`, and `H¹_ur(G_K, E₁[φ])` and
-`H¹_ur(G_K, E₂[φ̂])` are exact mutual annihilators under `φ.localTateKerWeilPairing`. (Over any
-nonarchimedean local field, the general isotropy/orthogonality statements live in
-`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/WeilPairing/Orthogonality.lean`.)
+Let $`K` be a finite extension of $`\mathbb{Q}_p` ($`\operatorname{FinitePadicExtension}(K, p)`).
+Transporting Milne's unramified local duality theorem
+({name}`TauCeti.ClassFieldTheory.unramifiedH1_eq_ker_compl₂_dualityMap1`) along the Galois module
+isomorphisms given by the Weil pairing ({name}`WeierstrassCurve.torsionCoeffWeilDual_bijective`) and
+the isogeny Weil pairing ({name}`TauCeti.Isogeny.kerCoeffWeilDual_bijective`) yields exact
+unramified duality for elliptic curves and isogenies when $`p \nmid m` (respectively
+$`p \nmid \deg \varphi`): $`H^1_{\mathrm{ur}}(G_K, E[m])` is its own exact annihilator under
+{name}`WeierstrassCurve.localTateWeilPairing` of $`W`, and $`H^1_{\mathrm{ur}}(G_K, E_1[\varphi])`
+and $`H^1_{\mathrm{ur}}(G_K, E_2[\hat{\varphi}])` are exact mutual annihilators under the local Tate
+kernel Weil pairing of $`\varphi`. (Over any nonarchimedean local field, the general
+isotropy/orthogonality statements live in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Orthogonality`.)
 
-Over a number field, combined with `TauCeti.Isogeny.range_kummerMap_eq_unramifiedKerCohomology`,
-this identifies the local conditions of `Sel_φ` and `Sel_φ̂` at finite places away from `deg φ`
-where the base-changed equations of both curves are integral over `𝒪[K_v]` with elliptic integral
-models (unit discriminant) with a pair of exact mutual annihilators in
-`H¹(G_{K_v}, E₁[φ]) × H¹(G_{K_v}, E₂[φ̂])`, as required by the Poitou–Tate / Greenberg–Wiles
-comparison of Selmer groups in Cassels' theorem.
+Over a number field, combined with
+{name}`TauCeti.Isogeny.range_kummerMap_eq_unramifiedKerCohomology`, this identifies the local
+conditions of $`\operatorname{Sel}_{\varphi}` and $`\operatorname{Sel}_{\hat{\varphi}}` at finite
+places away from $`\deg \varphi` where the base-changed equations of both curves are integral over
+$`\mathcal{O}[K_v]` with elliptic integral models (unit discriminant) with a pair of exact mutual
+annihilators in $`H^1(G_{K_v}, E_1[\varphi]) \times H^1(G_{K_v}, E_2[\hat{\varphi}])`, as required
+by the Poitou–Tate / Greenberg–Wiles comparison of Selmer groups in Cassels' theorem.
 
 ## Main results
 
-* `WeierstrassCurve.unramifiedTorsionCohomology_eq_ker_compl₂_localTateWeilPairing` and
-  `mem_unramifiedTorsionCohomology_iff_forall_localTateWeilPairing_eq_zero`: `H¹_ur(G_K, E[m])` is
-  its own exact annihilator over a finite extension of `ℚ_p` when `p ∤ m`.
-* `TauCeti.Isogeny.unramifiedKerCohomology_eq_ker_compl₂_localTateKerWeilPairing`,
-  `unramifiedKerCohomology_dual_eq_ker_flip_compl₂_localTateKerWeilPairing`,
-  `mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero`, and
-  `mem_unramifiedKerCohomology_dual_iff_forall_localTateKerWeilPairing_eq_zero`: exact mutual
-  annihilation of `H¹_ur(G_K, E₁[φ])` and `H¹_ur(G_K, E₂[φ̂])` over a finite extension of `ℚ_p`
-  when `p ∤ deg φ`.
+* {forward}`WeierstrassCurve.unramifiedTorsionCohomology_eq_ker_compl₂_localTateWeilPairing` and
+  {forward (full := WeierstrassCurve.mem_unramifiedTorsionCohomology_iff_forall_localTateWeilPairing_eq_zero)}`mem_unramifiedTorsionCohomology_iff_forall_localTateWeilPairing_eq_zero`:
+  $`H^1_{\mathrm{ur}}(G_K, E[m])` is its own exact annihilator over a finite extension of
+  $`\mathbb{Q}_p` when $`p \nmid m`.
+* {forward}`TauCeti.Isogeny.unramifiedKerCohomology_eq_ker_compl₂_localTateKerWeilPairing`,
+  {forward (full := TauCeti.Isogeny.unramifiedKerCohomology_dual_eq_ker_flip_compl₂_localTateKerWeilPairing)}`unramifiedKerCohomology_dual_eq_ker_flip_compl₂_localTateKerWeilPairing`,
+  {forward (full := TauCeti.Isogeny.mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero)}`mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero`,
+  and
+  {forward (full := TauCeti.Isogeny.mem_unramifiedKerCohomology_dual_iff_forall_localTateKerWeilPairing_eq_zero)}`mem_unramifiedKerCohomology_dual_iff_forall_localTateKerWeilPairing_eq_zero`:
+  exact mutual annihilation of $`H^1_{\mathrm{ur}}(G_K, E_1[\varphi])` and
+  $`H^1_{\mathrm{ur}}(G_K, E_2[\hat{\varphi}])` over a finite extension of $`\mathbb{Q}_p` when
+  $`p \nmid \deg \varphi`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Theorem 2.6 and Proposition 3.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Theorem 2.6 and Proposition 3.8.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 -/
 
 public noncomputable section
 
-/-! ### Unramified self-duality for `E[m]` -/
+/-! ### Unramified self-duality for $`E[m]` -/
 
 namespace WeierstrassCurve
 
@@ -66,9 +75,9 @@ variable (p : ℕ) [Fact p.Prime]
   [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
   (W : WeierstrassCurve K) [W.IsElliptic] {m : ℕ}
 
-/-- **Pointwise unramified self-duality for `E[m]`.** Over a finite extension `K` of `ℚ_p` with
-`p ∤ m`, a class in `H¹(G_K, E[m])` is unramified if and only if its local Tate pairing with every
-unramified class in `H¹(G_K, E[m])` vanishes. -/
+/-- *Pointwise unramified self-duality for $`E[m]`.* Over a finite extension {lean}`K` of
+$`\mathbb{Q}_p` with $`p \nmid m`, a class in $`H^1(G_K, E[m])` is unramified if and only if its
+local Tate pairing with every unramified class in $`H^1(G_K, E[m])` vanishes. -/
 theorem mem_unramifiedTorsionCohomology_iff_forall_localTateWeilPairing_eq_zero
     (hpm : ¬ p ∣ m) (a : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)) :
     a ∈ W.unramifiedTorsionCohomology m ↔
@@ -87,8 +96,9 @@ theorem mem_unramifiedTorsionCohomology_iff_forall_localTateWeilPairing_eq_zero
     (W.localTateWeilPairing m hm)
     (W.localTateWeilPairing_eq_dualityMap1 m hm) a
 
-/-- **`H¹_ur(G_K, E[m])` is its own exact annihilator under `localTateWeilPairing`** over a finite
-extension `K` of `ℚ_p` when `p ∤ m`. -/
+/-- *$`H^1_{\mathrm{ur}}(G_K, E[m])` is its own exact annihilator under
+{name}`localTateWeilPairing`* over a finite extension {lean}`K` of $`\mathbb{Q}_p` when
+$`p \nmid m`. -/
 theorem unramifiedTorsionCohomology_eq_ker_compl₂_localTateWeilPairing (hpm : ¬ p ∣ m) :
     W.unramifiedTorsionCohomology m =
       ((W.localTateWeilPairing m
@@ -102,7 +112,7 @@ end Padic
 
 end WeierstrassCurve
 
-/-! ### Unramified mutual duality for `E₁[φ]` and `E₂[φ̂]` -/
+/-! ### Unramified mutual duality for $`E_1[\varphi]` and $`E_2[\hat{\varphi}]` -/
 
 namespace TauCeti.Isogeny
 
@@ -116,9 +126,10 @@ variable (p : ℕ) [Fact p.Prime]
   {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **Pointwise unramified duality for `E₁[φ]`.** Over a finite extension `K` of `ℚ_p` with
-`p ∤ deg φ`, a class in `H¹(G_K, E₁[φ])` is unramified if and only if its local Tate pairing with
-every unramified class in `H¹(G_K, E₂[φ̂])` vanishes. -/
+/-- *Pointwise unramified duality for $`E_1[\varphi]`.* Over a finite extension {lean}`K` of
+$`\mathbb{Q}_p` with $`p \nmid \deg \varphi`, a class in $`H^1(G_K, E_1[\varphi])` is unramified if
+and only if its local Tate pairing with every unramified class in $`H^1(G_K, E_2[\hat{\varphi}])`
+vanishes. -/
 theorem mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero
     (hpn : ¬ p ∣ φ.degree) (a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) :
     a ∈ φ.unramifiedKerCohomology ↔
@@ -137,8 +148,9 @@ theorem mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero
     (φ.localTateKerWeilPairing hn)
     (φ.localTateKerWeilPairing_eq_dualityMap1 hn) a
 
-/-- **`H¹_ur(G_K, E₁[φ])` is the exact left annihilator of `H¹_ur(G_K, E₂[φ̂])`** under
-`localTateKerWeilPairing` over a finite extension `K` of `ℚ_p` when `p ∤ deg φ`. -/
+/-- *$`H^1_{\mathrm{ur}}(G_K, E_1[\varphi])` is the exact left annihilator of
+$`H^1_{\mathrm{ur}}(G_K, E_2[\hat{\varphi}])`* under {name}`localTateKerWeilPairing` over a finite
+extension {lean}`K` of $`\mathbb{Q}_p` when $`p \nmid \deg \varphi`. -/
 theorem unramifiedKerCohomology_eq_ker_compl₂_localTateKerWeilPairing (hpn : ¬ p ∣ φ.degree) :
     φ.unramifiedKerCohomology =
       ((φ.localTateKerWeilPairing
@@ -148,9 +160,10 @@ theorem unramifiedKerCohomology_eq_ker_compl₂_localTateKerWeilPairing (hpn : �
   rw [AddMonoidHom.mem_ker_compl₂_subtype_iff]
   exact φ.mem_unramifiedKerCohomology_iff_forall_localTateKerWeilPairing_eq_zero p hpn a
 
-/-- **Pointwise unramified duality for `E₂[φ̂]`.** Over a finite extension `K` of `ℚ_p` with
-`p ∤ deg φ`, a class in `H¹(G_K, E₂[φ̂])` is unramified if and only if every unramified class in
-`H¹(G_K, E₁[φ])` pairs to zero with it under `localTateKerWeilPairing`. -/
+/-- *Pointwise unramified duality for $`E_2[\hat{\varphi}]`.* Over a finite extension {lean}`K` of
+$`\mathbb{Q}_p` with $`p \nmid \deg \varphi`, a class in $`H^1(G_K, E_2[\hat{\varphi}])` is
+unramified if and only if every unramified class in $`H^1(G_K, E_1[\varphi])` pairs to zero with it
+under {name}`localTateKerWeilPairing`. -/
 theorem mem_unramifiedKerCohomology_dual_iff_forall_localTateKerWeilPairing_eq_zero
     (hpn : ¬ p ∣ φ.degree) (b : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :
     b ∈ φ.dual.unramifiedKerCohomology ↔
@@ -169,8 +182,9 @@ theorem mem_unramifiedKerCohomology_dual_iff_forall_localTateKerWeilPairing_eq_z
     (φ.localTateKerWeilPairing hn)
     (φ.localTateKerWeilPairing_eq_dualityMap1 hn) b
 
-/-- **`H¹_ur(G_K, E₂[φ̂])` is the exact right annihilator of `H¹_ur(G_K, E₁[φ])`** under
-`localTateKerWeilPairing` over a finite extension `K` of `ℚ_p` when `p ∤ deg φ`. -/
+/-- *$`H^1_{\mathrm{ur}}(G_K, E_2[\hat{\varphi}])` is the exact right annihilator of
+$`H^1_{\mathrm{ur}}(G_K, E_1[\varphi])`* under {name}`localTateKerWeilPairing` over a finite
+extension {lean}`K` of $`\mathbb{Q}_p` when $`p \nmid \deg \varphi`. -/
 theorem unramifiedKerCohomology_dual_eq_ker_flip_compl₂_localTateKerWeilPairing
     (hpn : ¬ p ∣ φ.degree) :
     φ.dual.unramifiedKerCohomology =

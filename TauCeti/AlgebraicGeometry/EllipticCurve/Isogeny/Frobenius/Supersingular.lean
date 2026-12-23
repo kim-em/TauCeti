@@ -21,46 +21,51 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Comp
 -- Proof-only: supersingularity and ordinarity read off the separable degree of `[p ^ k]`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Supersingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supersingularity over a finite field
 
-Let `W` be an elliptic curve over a finite field `F` with `q = p ^ f` elements, `π = π_q` its
-Frobenius endomorphism, `π̂` the dual of `π` and `a_q = q + 1 - #W(F)` the trace of Frobenius. This
-file proves that `W` is supersingular exactly when `π̂` is purely inseparable, and ordinary exactly
-when `π̂` is separable (Silverman V.3.1(b), for the `q`-power Frobenius). It then proves the trace
-criterion: `W` is supersingular exactly when `p ∣ a_q`, equivalently `#W(F) ≡ 1 (mod p)`
-(Silverman V.4.1(a)). Over a prime field `𝔽_p` with `p ≥ 5`, the Hasse bound `a_p² ≤ 4p` sharpens
-this to `a_p = 0`, that is `#W(𝔽_p) = p + 1` (Silverman V.4.1(b)). The sharpening fails for
-`p = 2, 3` and over non-prime fields, where supersingular curves with `a_q ≠ 0` exist, so the
-divisibility is the criterion in general.
+Let $`W` be an elliptic curve over a finite field $`F` with $`q = p^f` elements, $`\pi = \pi_q` its
+Frobenius endomorphism, $`\hat{\pi}` the dual of $`\pi` and $`a_q = q + 1 - \#W(F)` the trace of
+Frobenius. This file proves that $`W` is supersingular exactly when $`\hat{\pi}` is purely
+inseparable, and ordinary exactly when $`\hat{\pi}` is separable (Silverman V.3.1(b), for the
+$`q`-power Frobenius). It then proves the trace criterion: $`W` is supersingular exactly when
+$`p \mid a_q`, equivalently $`\#W(F) \equiv 1 \pmod{p}` (Silverman V.4.1(a)). Over a prime field
+$`\mathbb{F}_p` with $`p \ge 5`, the Hasse bound $`a_p^2 \le 4p` sharpens this to $`a_p = 0`, that
+is $`\#W(\mathbb{F}_p) = p + 1` (Silverman V.4.1(b)). The sharpening fails for $`p = 2, 3` and over
+non-prime fields, where supersingular curves with $`a_q \ne 0` exist, so the divisibility is the
+criterion in general.
 
-Since `π̂ ∘ π = [q]` and `π` is purely inseparable, `π̂` carries the whole separable degree of
-`[q] = [p ^ f]`. That separable degree is `1` on a supersingular curve and `q` on an ordinary one,
-while `deg π̂ = q`. The identity `π + π̂ = [a_q]` and `π^*ω = 0` give `π̂^*ω = a_q ω` for the
-invariant differential `ω`, so `π̂` is separable exactly when `a_q` is nonzero in `F`.
+Since $`\hat{\pi} \circ \pi = [q]` and $`\pi` is purely inseparable, $`\hat{\pi}` carries the whole
+separable degree of $`[q] = [p^f]`. That separable degree is $`1` on a supersingular curve and $`q`
+on an ordinary one, while $`\deg \hat{\pi} = q`. The identity $`\pi + \hat{\pi} = [a_q]` and
+$`\pi^*\omega = 0` give $`\hat{\pi}^*\omega = a_q \omega` for the invariant differential $`\omega`,
+so $`\hat{\pi}` is separable exactly when $`a_q` is nonzero in $`F`.
 
 ## Main results
 
-* `WeierstrassCurve.isSupersingular_iff_isPurelyInseparable_dualFrobeniusIsogeny`: `W` is
-  supersingular exactly when `π̂` is purely inseparable.
-* `WeierstrassCurve.isOrdinary_iff_isSeparable_dualFrobeniusIsogeny`: `W` is ordinary exactly
-  when `π̂` is separable.
-* `TauCeti.Isogeny.pullbackDifferential_dualFrobeniusIsogeny_invariantDifferential`:
-  `π̂^*ω = a_q ω`.
-* `WeierstrassCurve.isSupersingular_iff_dvd_frobeniusTrace` and
-  `WeierstrassCurve.isOrdinary_iff_not_dvd_frobeniusTrace`: `W` is supersingular exactly when
-  `p ∣ a_q`.
-* `WeierstrassCurve.isSupersingular_iff_card_point_modEq_one`: `W` is supersingular exactly when
-  `#W(F) ≡ 1 (mod p)`.
-* `WeierstrassCurve.isSupersingular_iff_frobeniusTrace_eq_zero` and
-  `WeierstrassCurve.isSupersingular_iff_card_point_eq`: over `𝔽_p` with `p ≥ 5`, `W` is
-  supersingular exactly when `a_p = 0`, that is `#W(𝔽_p) = p + 1`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_isPurelyInseparable_dualFrobeniusIsogeny`: $`W` is
+  supersingular exactly when $`\hat{\pi}` is purely inseparable.
+* {forward}`WeierstrassCurve.isOrdinary_iff_isSeparable_dualFrobeniusIsogeny`: $`W` is ordinary
+  exactly when $`\hat{\pi}` is separable.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_dualFrobeniusIsogeny_invariantDifferential`:
+  $`\hat{\pi}^*\omega = a_q \omega`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_dvd_frobeniusTrace` and
+  {forward}`WeierstrassCurve.isOrdinary_iff_not_dvd_frobeniusTrace`: $`W` is supersingular exactly
+  when $`p \mid a_q`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_card_point_modEq_one`: $`W` is supersingular
+  exactly when $`\#W(F) \equiv 1 \pmod{p}`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_frobeniusTrace_eq_zero` and
+  {forward}`WeierstrassCurve.isSupersingular_iff_card_point_eq`: over $`\mathbb{F}_p` with
+  $`p \ge 5`, $`W` is supersingular exactly when $`a_p = 0`, that is $`\#W(\mathbb{F}_p) = p + 1`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5.2, III.6.1, V.3.1 and
-  V.4.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.5.2, III.6.1, V.3.1
+  and V.4.1.
 -/
 
 public section
@@ -73,8 +78,9 @@ open WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **The dual of Frobenius pulls the invariant differential back to `a_q ω`**, where `a_q` is the
-trace of Frobenius. In particular `π̂` is separable exactly when `a_q` is nonzero in `F`. -/
+/-- *The dual of Frobenius pulls the invariant differential back to $`a_q \omega`*, where $`a_q` is
+the trace of Frobenius. In particular $`\hat{\pi}` is separable exactly when $`a_q` is nonzero in
+{lean}`F`. -/
 @[simp]
 theorem pullbackDifferential_dualFrobeniusIsogeny_invariantDifferential :
     (dualFrobeniusIsogeny W).pullbackDifferential (invariantDifferential W) =
@@ -92,8 +98,9 @@ namespace WeierstrassCurve
 variable {F : Type*} [Field F] [Finite F] (p : ℕ) [ExpChar F p] (W : WeierstrassCurve F)
   [W.IsElliptic]
 
-/-- Over a finite field of exponential characteristic `p`, the characteristic `p` is prime,
-`#F = p ^ f` with `f ≠ 0`, and the dual of Frobenius has the separable degree of `[p ^ f]`. -/
+/-- Over a finite field of exponential characteristic {lean}`p`, the characteristic {lean}`p` is
+prime, $`\#F = p^f` with $`f \ne 0`, and the dual of Frobenius has the separable degree of $`[p^f]`.
+-/
 private theorem exists_separableDegree_dualFrobeniusIsogeny_eq :
     p.Prime ∧ ∃ f : ℕ, f ≠ 0 ∧ Nat.card F = p ^ f ∧
       (dualFrobeniusIsogeny W.toAffine).separableDegree = (mulByIntIsogenyOfNeZero W.toAffine
@@ -112,9 +119,9 @@ private theorem exists_separableDegree_dualFrobeniusIsogeny_eq :
     have : Infinite F := .of_injective _ (Nat.cast_injective (R := F))
     exact (not_finite F).elim
 
-/-- **Supersingularity is pure inseparability of the dual of Frobenius**: an elliptic curve over a
-finite field of characteristic `p` is supersingular exactly when `π̂ = π̂_q` is purely inseparable
-(Silverman V.3.1(b)). -/
+/-- *Supersingularity is pure inseparability of the dual of Frobenius*: an elliptic curve over a
+finite field of characteristic {lean}`p` is supersingular exactly when $`\hat{\pi} = \hat{\pi}_q` is
+purely inseparable (Silverman V.3.1(b)). -/
 theorem isSupersingular_iff_isPurelyInseparable_dualFrobeniusIsogeny :
     W.IsSupersingular p ↔ IsPurelyInseparable
       (dualFrobeniusIsogeny W.toAffine).fieldPullback.fieldRange W.toAffine.FunctionField := by
@@ -122,8 +129,8 @@ theorem isSupersingular_iff_isPurelyInseparable_dualFrobeniusIsogeny :
   rw [← separableDegree_eq_one_iff_isPurelyInseparable, h,
     isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq_one p W hf]
 
-/-- **Ordinarity is separability of the dual of Frobenius**: an elliptic curve over a finite
-field of characteristic `p` is ordinary exactly when `π̂ = π̂_q` is separable
+/-- *Ordinarity is separability of the dual of Frobenius*: an elliptic curve over a finite
+field of characteristic {lean}`p` is ordinary exactly when $`\hat{\pi} = \hat{\pi}_q` is separable
 (Silverman V.3.1(b)). -/
 theorem isOrdinary_iff_isSeparable_dualFrobeniusIsogeny :
     W.IsOrdinary p ↔ Algebra.IsSeparable
@@ -132,8 +139,8 @@ theorem isOrdinary_iff_isSeparable_dualFrobeniusIsogeny :
   rw [← separableDegree_eq_degree_iff_isSeparable, h, degree_dualFrobeniusIsogeny, hq,
     isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq p W hp hf]
 
-/-- **The trace criterion for ordinarity**: an elliptic curve over a finite field of
-characteristic `p` is ordinary exactly when `p` does not divide its trace of Frobenius `a_q`
+/-- *The trace criterion for ordinarity*: an elliptic curve over a finite field of characteristic
+{lean}`p` is ordinary exactly when {lean}`p` does not divide its trace of Frobenius $`a_q`
 (Silverman V.4.1(a)). -/
 theorem isOrdinary_iff_not_dvd_frobeniusTrace :
     W.IsOrdinary p ↔ ¬(p : ℤ) ∣ W.frobeniusTrace := by
@@ -144,16 +151,16 @@ theorem isOrdinary_iff_not_dvd_frobeniusTrace :
   simp [Affine.zsmul_invariantDifferential_eq_zero_iff, CharP.intCast_eq_zero_iff F p,
     -frobeniusTrace_def]
 
-/-- **The trace criterion for supersingularity**: an elliptic curve over a finite field of
-characteristic `p` is supersingular exactly when `p` divides its trace of Frobenius `a_q`
-(Silverman V.4.1(a)). -/
+/-- *The trace criterion for supersingularity*: an elliptic curve over a finite field of
+characteristic {lean}`p` is supersingular exactly when {lean}`p` divides its trace of Frobenius
+$`a_q` (Silverman V.4.1(a)). -/
 theorem isSupersingular_iff_dvd_frobeniusTrace :
     W.IsSupersingular p ↔ (p : ℤ) ∣ W.frobeniusTrace := by
   rw [← not_isOrdinary, isOrdinary_iff_not_dvd_frobeniusTrace, not_not]
 
-/-- **Supersingularity by point count**: an elliptic curve over a finite field of characteristic
-`p` is supersingular exactly when its number of points, the point at infinity included, is
-`1` modulo `p` (Silverman V.4.1(a)). -/
+/-- *Supersingularity by point count*: an elliptic curve over a finite field of characteristic
+{lean}`p` is supersingular exactly when its number of points, the point at infinity included, is
+$`1` modulo {lean}`p` (Silverman V.4.1(a)). -/
 theorem isSupersingular_iff_card_point_modEq_one :
     W.IsSupersingular p ↔ Nat.card W.toAffine.Point ≡ 1 [MOD p] := by
   obtain ⟨-, f, hf, hq, -⟩ := exists_separableDegree_dualFrobeniusIsogeny_eq p W
@@ -165,10 +172,10 @@ theorem isSupersingular_iff_card_point_modEq_one :
     dvd_add_right hpq]
   simp [Nat.modEq_iff_dvd]
 
-/-- **Over `𝔽_p` with `p ≥ 5`, supersingularity is the vanishing of the trace**: an elliptic curve
-over a field with `p ≥ 5` elements, `p` its characteristic, is supersingular exactly when its trace
-of Frobenius `a_p` is `0` (Silverman V.4.1(b)). For `p = 2, 3`, and over fields that are not prime,
-`isSupersingular_iff_dvd_frobeniusTrace` is the criterion. -/
+/-- *Over $`\mathbb{F}_p` with $`p \ge 5`, supersingularity is the vanishing of the trace*: an
+elliptic curve over a field with $`p \ge 5` elements, {lean}`p` its characteristic, is supersingular
+exactly when its trace of Frobenius $`a_p` is $`0` (Silverman V.4.1(b)). For $`p = 2, 3`, and over
+fields that are not prime, {name}`isSupersingular_iff_dvd_frobeniusTrace` is the criterion. -/
 theorem isSupersingular_iff_frobeniusTrace_eq_zero (hq : Nat.card F = p) (hp : 5 ≤ p) :
     W.IsSupersingular p ↔ W.frobeniusTrace = 0 := by
   refine (isSupersingular_iff_dvd_frobeniusTrace p W).trans
@@ -183,8 +190,8 @@ theorem isSupersingular_iff_frobeniusTrace_eq_zero (hq : Nat.card F = p) (hp : 5
   nlinarith [sq_abs k, Int.one_le_abs hk0]
 
 omit [Finite F] in
-/-- **Over `𝔽_p` with `p ≥ 5`, a curve is supersingular exactly when it has `p + 1` points**, the
-point at infinity included (Silverman V.4.1(b)). -/
+/-- *Over $`\mathbb{F}_p` with $`p \ge 5`, a curve is supersingular exactly when it has $`p + 1`
+points*, the point at infinity included (Silverman V.4.1(b)). -/
 theorem isSupersingular_iff_card_point_eq (hq : Nat.card F = p) (hp : 5 ≤ p) :
     W.IsSupersingular p ↔ Nat.card W.toAffine.Point = p + 1 := by
   have : Finite F := Nat.finite_of_card_ne_zero (by omega)

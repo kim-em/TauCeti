@@ -12,14 +12,16 @@ import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 
+set_option doc.verso true
+
 /-!
 # Orders of local isogeny cohomology groups
 
-For an isogeny `φ` of degree invertible in a nonarchimedean local field `K`, local Tate
-duality identifies the order of `H²(K, E₁[φ])` with the order of the rational dual kernel
-`E₂(K)[φ̂]`. Over a finite compatible extension of `ℚ_p`, the local Euler characteristic
-then computes the order of `H¹(K, E₁[φ])` from the two rational kernel orders and the degree,
-including when `p` divides the degree.
+For an isogeny $`\varphi` of degree invertible in a nonarchimedean local field $`K`, local Tate
+duality identifies the order of $`H^2(K, E_1[\varphi])` with the order of the rational dual kernel
+$`E_2(K)[\hat{\varphi}]`. Over a finite compatible extension of $`\mathbb{Q}_p`, the local Euler
+characteristic then computes the order of $`H^1(K, E_1[\varphi])` from the two rational kernel
+orders and the degree, including when $`p` divides the degree.
 
 This is a cohomology order needed when comparing the local Kummer images of
 an isogeny and its dual with their annihilators. No rationality assumption is imposed on
@@ -27,7 +29,7 @@ the geometric kernels or on the roots of unity.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, Theorems 2.1 and 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, Theorems 2.1 and 2.8.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -43,8 +45,8 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   (φ : Isogeny W₁.toAffine W₂.toAffine) (hn : IsUnit (φ.degree : K))
 
 include hn in
-/-- For an isogeny `φ` of degree invertible in a nonarchimedean local field `K`,
-`#H²(K, E₁[φ]) = #E₂(K)[φ̂]`. -/
+/-- For an isogeny {lean}`φ` of degree invertible in a nonarchimedean local field {lean}`K`,
+$`\#H^2(K, E_1[\varphi]) = \#E_2(K)[\hat{\varphi}]`. -/
 theorem natCard_H2_kerCoeff [DecidableEq K] :
     Nat.card (H2 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) =
       Nat.card (ofIsogeny φ.dual).pointMapHom.ker := by
@@ -55,9 +57,9 @@ theorem natCard_H2_kerCoeff [DecidableEq K] :
   exact Nat.card_congr (Equiv.ofBijective _
     (explicitCoeff0_bijective _ _ (φ.kerCoeffWeilDual_bijective hn))).symm
 
-/-- Over a finite extension of `ℚ_p`, the order of first isogeny cohomology is the product of
-the two rational kernel orders and the inverse normalized absolute value of the degree.
-The prime `p` is allowed to divide the isogeny degree. -/
+/-- Over a finite extension of $`\mathbb{Q}_p`, the order of first isogeny cohomology is the product
+of the two rational kernel orders and the inverse normalized absolute value of the degree. The prime
+{lean}`p` is allowed to divide the isogeny degree. -/
 theorem natCard_H1_kerCoeff [DecidableEq K] (p : ℕ) [Fact p.Prime]
     [FinitePadicExtension K p] :
     Nat.card (H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) =

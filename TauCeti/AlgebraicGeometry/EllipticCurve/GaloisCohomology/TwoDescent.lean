@@ -13,68 +13,74 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClos
 public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Kummer map of multiplication by two is `x - e`
+# The Kummer map of multiplication by two is $`x - e`
 
-Let `W` be an elliptic curve over a field `K` in which `2` is invertible, and let `T = (e, t)` be a
-point of `W(K)` of order two. The Kummer map of `[2]` sends `P ∈ E(K)` to a class in
-`H¹(G_K, E[2])`, and the character `E[2] → μ₂` which is trivial exactly on `{O, T}` carries it to
-`H¹(G_K, μ₂) = Kˣ ⧸ (Kˣ)²`. This file proves that the result is the square class of `x(P) - e`
-(Silverman X.1.4):
+Let $`W` be an elliptic curve over a field $`K` in which $`2` is invertible, and let $`T = (e, t)`
+be a point of $`W(K)` of order two. The Kummer map of $`[2]` sends $`P \in E(K)` to a class in
+$`H^1(G_K, E[2])`, and the character $`E[2] \to \mu_2` which is trivial exactly on $`\{O, T\}`
+carries it to $`H^1(G_K, \mu_2) = K^x / (K^x)^2`. This file proves that the result is the square
+class of $`x(P) - e` (Silverman X.1.4):
 
-```text
+```
 H¹(G_K, E[2]) ⟶ H¹(G_K, μ₂),      δ(P) ↦ class of x(P) - e,
 ```
 
-with the conventions that `O` goes to `1` and `T` itself, where `x - e` vanishes, goes to
-`c_T = -W_X(e, t) = 3e² + 2a₂e + a₄ - a₁t`, which is `(e - e')(e - e'')` when the equation is
-`y² = (x - e)(x - e')(x - e'')`. The character `E[2] → μ₂` is the Weil pairing `e₂(·, T)`
-(`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`): the `2`-torsion of `E(Kˢ)` has four
-points, and `e₂(S, T) = 1` exactly for `S ∈ {O, T}`.
+with the conventions that $`O` goes to $`1` and $`T` itself, where $`x - e` vanishes, goes to
+$`c_T = -W_X(e, t) = 3e^2 + 2a_2e + a_4 - a_1t`, which is $`(e - e')(e - e'')` when the equation is
+$`y^2 = (x - e)(x - e')(x - e'')`. The character $`E[2] \to \mu_2` is the Weil pairing
+$`e_2(\cdot, T)` ({forward}`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`): the $`2`-torsion
+of $`E(K^s)` has four points, and $`e_2(S, T) = 1` exactly for $`S \in \{O, T\}`.
 
-This identifies the explicit `x - e` map of the `2`-descent with the cohomological Kummer map,
-read through `T`. Applied over an extension `L` of `K` containing a root `e` of the `2`-division
-polynomial, together with the compatibility of the Kummer map with restriction to `L`
-(`WeierstrassCurve.torsionRes_kummerMap`), it computes the component at `e` of the comparison
-between the cohomological Kummer map and the explicit `x - θ` map into the square classes of the
-étale algebra of that polynomial; it is one ingredient of the comparison of the two `2`-Selmer
+This identifies the explicit $`x - e` map of the $`2`-descent with the cohomological Kummer map,
+read through $`T`. Applied over an extension $`L` of $`K` containing a root $`e` of the
+$`2`-division polynomial, together with the compatibility of the Kummer map with restriction to $`L`
+({name}`WeierstrassCurve.torsionRes_kummerMap`), it computes the component at $`e` of the comparison
+between the cohomological Kummer map and the explicit $`x - \theta` map into the square classes of
+the étale algebra of that polynomial; it is one ingredient of the comparison of the two $`2`-Selmer
 groups, not that comparison itself.
 
-The computation is the classical one. Choose `Q ∈ E(Kˢ)` with `2Q = P`. If `P ∉ {O, T}`, then
-`ψ₂(Q) ≠ 0` and `x(P) - e = α²` with `α = ((x(Q) - e)² - c_T) / ψ₂(Q)`
-(`WeierstrassCurve.Affine.Point.xCoord_add_self_sub_mul_sq`). If `P = T`, then `c_T = α²` with
-`α = x(Q) - e`. In both cases `σ α = α` when `σ Q - Q ∈ {O, T}` and `σ α = -α` otherwise, by the
-formulas for translation by a point of order two
-(`WeierstrassCurve.Affine.Point.sq_xCoord_add_sub_add_evalEval_polynomialX_div` and
-`WeierstrassCurve.Affine.Point.xCoord_add_sub`). So the Kummer cocycle `σ ↦ σ α / α` of the
-unit is the image of the Kummer cocycle `σ ↦ σ Q - Q` of `P`.
+The computation is the classical one. Choose $`Q \in E(K^s)` with $`2Q = P`. If
+$`P \notin \{O, T\}`, then $`\psi_2(Q) \ne 0` and $`x(P) - e = \alpha^2` with
+$`\alpha = ((x(Q) - e)^2 - c_T) / \psi_2(Q)`
+({name}`WeierstrassCurve.Affine.Point.xCoord_add_self_sub_mul_sq`). If $`P = T`, then
+$`c_T = \alpha^2` with $`\alpha = x(Q) - e`. In both cases $`\sigma \alpha = \alpha` when
+$`\sigma Q - Q \in \{O, T\}` and $`\sigma \alpha = -\alpha` otherwise, by the formulas for
+translation by a point of order two
+({name}`WeierstrassCurve.Affine.Point.sq_xCoord_add_sub_add_evalEval_polynomialX_div` and
+{name}`WeierstrassCurve.Affine.Point.xCoord_add_sub`). So the Kummer cocycle
+$`\sigma \mapsto \sigma \alpha / \alpha` of the unit is the image of the Kummer cocycle
+$`\sigma \mapsto \sigma Q - Q` of $`P`.
 
 ## Main definitions
 
-* `WeierstrassCurve.twoTorsionCoeff`: the point `T`, as an element of `E(Kˢ)[2]`.
-* `WeierstrassCurve.twoTorsionCharacter`: the character `E(Kˢ)[2] → μ₂`, trivial exactly on
-  `{O, T}`, as a homomorphism of `G_K`-modules.
-* `WeierstrassCurve.twoDescentUnit`: the map `E(K) → Kˣ` sending `P` to `x(P) - e`, with `O ↦ 1`
-  and `T ↦ c_T`.
+* {forward}`WeierstrassCurve.twoTorsionCoeff`: the point $`T`, as an element of $`E(K^s)[2]`.
+* {forward}`WeierstrassCurve.twoTorsionCharacter`: the character $`E(K^s)[2] \to \mu_2`, trivial
+  exactly on $`\{O, T\}`, as a homomorphism of $`G_K`-modules.
+* {forward}`WeierstrassCurve.twoDescentUnit`: the map $`E(K) \to K^x` sending $`P` to $`x(P) - e`,
+  with $`O \mapsto 1` and $`T \mapsto c_T`.
 
 ## Main results
 
-* `WeierstrassCurve.coe_toMul_twoTorsionCharacter`: the character is `1` on `{O, T}` and `-1` off
-  it.
-* `WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`: the character is `e₂(·, T)`.
-* `WeierstrassCurve.twoTorsionCharacter_eq_weilPairingCoeff`: the same, as an equality with the
-  coefficient map `WeierstrassCurve.weilPairingCoeff` of `T`.
-* `WeierstrassCurve.explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes`: the character
-  is natural under change of field.
-* `WeierstrassCurve.kummerIso_powerClassMap_of_kummerIso_eq`: the same naturality, read through
-  the Kummer isomorphism on power classes.
-* `WeierstrassCurve.explicitCoeff1_twoTorsionCharacter_kummerMap`: the image of the Kummer class of
-  `P` under the character is the Kummer class of `x(P) - e`.
+* {forward}`WeierstrassCurve.coe_toMul_twoTorsionCharacter`: the character is $`1` on $`\{O, T\}`
+  and $`-1` off it.
+* {forward}`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`: the character is $`e_2(\cdot, T)`.
+* {forward}`WeierstrassCurve.twoTorsionCharacter_eq_weilPairingCoeff`: the same, as an equality with
+  the coefficient map {name}`WeierstrassCurve.weilPairingCoeff` of $`T`.
+* {forward}`WeierstrassCurve.explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes`: the
+  character is natural under change of field.
+* {forward}`WeierstrassCurve.kummerIso_powerClassMap_of_kummerIso_eq`: the same naturality, read
+  through the Kummer isomorphism on power classes.
+* {forward}`WeierstrassCurve.explicitCoeff1_twoTorsionCharacter_kummerMap`: the image of the Kummer
+  class of $`P` under the character is the Kummer class of $`x(P) - e`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.1.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.1.4.
 -/
 
 public section
@@ -85,7 +91,7 @@ open TauCeti TauCeti.ContCohomology
 
 namespace WeierstrassCurve
 
-/-! ### The character `E(Kˢ)[2] → μ₂` attached to `T` -/
+/-! ### The character $`E(K^s)[2] \to \mu_2` attached to $`T` -/
 
 section Character
 
@@ -94,30 +100,30 @@ open WeierstrassCurve.Affine.Point
 variable {K : Type*} [Field K] [DecidableEq K] (W : WeierstrassCurve K) {e t : K}
   (hT : W.toAffine.Nonsingular e t) (hψ : W.toAffine.polynomialY.evalEval e t = 0)
 
-/-- **The point `T` of order two, as an element of `E(Kˢ)[2]`**: its image under
-`WeierstrassCurve.baseTorsionCoeff`. -/
+/-- *The point $`T` of order two, as an element of $`E(K^s)[2]`*: its image under
+{name}`WeierstrassCurve.baseTorsionCoeff`. -/
 def twoTorsionCoeff : W.TorsionCoeff 2 :=
   W.baseTorsionCoeff 2 ⟨some e t hT, Affine.Point.some_mem_torsionBy_two hT hψ⟩
 
-/-- `twoTorsionCoeff` is the image of `T` in `E(Kˢ)`. -/
+/-- {name}`twoTorsionCoeff` is the image of $`T` in $`E(K^s)`. -/
 @[simp]
 theorem coe_twoTorsionCoeff :
     (W.twoTorsionCoeff hT hψ : W.PointCoeff) = W.basePointCoeff (some e t hT) :=
   W.coe_baseTorsionCoeff _
 
-/-- `T` is a nonzero element of `E(Kˢ)[2]`. -/
+/-- $`T` is a nonzero element of $`E(K^s)[2]`. -/
 theorem twoTorsionCoeff_ne_zero : W.twoTorsionCoeff hT hψ ≠ 0 := fun h ↦
   some_ne_zero hT <| W.basePointCoeff_injective <| by
     rw [← coe_twoTorsionCoeff W hT hψ, h, _root_.map_zero, ZeroMemClass.coe_zero]
 
-/-- `T` has order two in `E(Kˢ)[2]`. -/
+/-- $`T` has order two in $`E(K^s)[2]`. -/
 theorem addOrderOf_twoTorsionCoeff : addOrderOf (W.twoTorsionCoeff hT hψ) = 2 :=
   addOrderOf_eq_prime (Subtype.ext <| by
     rw [AddSubgroup.coe_nsmul, coe_twoTorsionCoeff, ← map_nsmul, two_nsmul,
       (Affine.Point.some_add_self_eq_zero_iff hT).2 hψ, _root_.map_zero, ZeroMemClass.coe_zero])
     (twoTorsionCoeff_ne_zero W hT hψ)
 
-/-- The multiples of `T` in `E(Kˢ)[2]` are `O` and `T`. -/
+/-- The multiples of $`T` in $`E(K^s)[2]` are $`O` and $`T`. -/
 theorem mem_zmultiples_twoTorsionCoeff_iff {S : W.TorsionCoeff 2} :
     S ∈ AddSubgroup.zmultiples (W.twoTorsionCoeff hT hψ) ↔
       (S : W.PointCoeff) = 0 ∨ (S : W.PointCoeff) = W.basePointCoeff (some e t hT) := by
@@ -137,17 +143,17 @@ theorem mem_zmultiples_twoTorsionCoeff_iff {S : W.TorsionCoeff 2} :
     · exact zero_mem _
     · exact AddSubgroup.mem_zmultiples _
 
-/-- `{O, T}` has index two in `E(Kˢ)[2]`. -/
+/-- $`\{O, T\}` has index two in $`E(K^s)[2]`. -/
 theorem index_zmultiples_twoTorsionCoeff [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K)) :
     (AddSubgroup.zmultiples (W.twoTorsionCoeff hT hψ)).index = 2 := by
   have h := (AddSubgroup.zmultiples (W.twoTorsionCoeff hT hψ)).card_mul_index
   rw [Nat.card_zmultiples, addOrderOf_twoTorsionCoeff, natCard_torsionCoeff W h2] at h
   omega
 
-/-- **The character `E(Kˢ)[2] → μ₂` attached to a point `T` of order two**, trivial exactly on
-`{O, T}`: a homomorphism of discrete `G_K`-modules, for `2` invertible in `K`, since `{O, T}` has
-index two in `E(Kˢ)[2]` and is stable under `G_K`. It is the Weil pairing `e₂(·, T)`
-(`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`). -/
+/-- *The character $`E(K^s)[2] \to \mu_2` attached to a point $`T` of order two*, trivial exactly on
+$`\{O, T\}`: a homomorphism of discrete $`G_K`-modules, for $`2` invertible in {lean}`K`, since
+$`\{O, T\}` has index two in $`E(K^s)[2]` and is stable under $`G_K`. It is the Weil pairing
+$`e_2(\cdot, T)` ({forward}`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`). -/
 def twoTorsionCharacter [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K)) :
     W.TorsionCoeff 2 →+[AbsoluteGaloisGroup K] KummerCoeff K 2 where
   toFun S := if S ∈ AddSubgroup.zmultiples (W.twoTorsionCoeff hT hψ) then 0 else mu2NegOne
@@ -170,7 +176,8 @@ def twoTorsionCharacter [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K)) :
     simp only [hσ, MonoidHom.id_apply]
     exact (mu2_smul_eq_self K σ _).symm
 
-/-- The definition of `twoTorsionCharacter`, through the subgroup `{O, T}` of `E(Kˢ)[2]`. -/
+/-- The definition of {name}`twoTorsionCharacter`, through the subgroup $`\{O, T\}` of $`E(K^s)[2]`.
+-/
 private theorem twoTorsionCharacter_apply [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K))
     (S : W.TorsionCoeff 2) :
     W.twoTorsionCharacter hT hψ h2 S =
@@ -178,8 +185,8 @@ private theorem twoTorsionCharacter_apply [W.IsElliptic] (h2 : IsUnit ((2 : ℕ)
   (rfl)
 
 open scoped Classical in
-/-- **The values of `twoTorsionCharacter`**: `1` on `O` and `T`, and `-1` on the other two points
-of `E(Kˢ)[2]`. -/
+/-- *The values of {name}`twoTorsionCharacter`*: $`1` on $`O` and $`T`, and $`-1` on the other two
+points of $`E(K^s)[2]`. -/
 theorem coe_toMul_twoTorsionCharacter [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K))
     (S : W.TorsionCoeff 2) :
     (((W.twoTorsionCharacter hT hψ h2 S).toMul : rootsOfUnity 2 (SeparableClosure K)) :
@@ -193,7 +200,7 @@ theorem coe_toMul_twoTorsionCharacter [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K
   · rw [ite_eq_right h, ite_eq_right (mt (mem_zmultiples_twoTorsionCoeff_iff W hT hψ).2 h),
       toMul_mu2NegOne]
 
-/-- **`twoTorsionCharacter` is trivial exactly on `{O, T}`.** -/
+/-- *{name}`twoTorsionCharacter` is trivial exactly on $`\{O, T\}`.* -/
 theorem twoTorsionCharacter_eq_zero_iff [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K))
     {S : W.TorsionCoeff 2} :
     W.twoTorsionCharacter hT hψ h2 S = 0 ↔
@@ -205,9 +212,9 @@ theorem twoTorsionCharacter_eq_zero_iff [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) :
   · exact iff_of_false mu2NegOne_ne_zero h
 
 open scoped Classical in
-/-- **`twoTorsionCharacter` is the Weil pairing with `T`**: `χ_T(S) = e₂(S, T)`, the form in which
-it appears in Silverman X.1.4. The right-hand side is `WeierstrassCurve.weilPairingCoeff` of `T`
-applied to `S`. -/
+/-- *{name}`twoTorsionCharacter` is the Weil pairing with $`T`*: $`\chi_T(S) = e_2(S, T)`, the form
+in which it appears in Silverman X.1.4. The right-hand side is
+{name}`WeierstrassCurve.weilPairingCoeff` of $`T` applied to {lean}`S`. -/
 theorem twoTorsionCharacter_eq_weilPairing [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K))
     (S : W.TorsionCoeff 2) :
     W.twoTorsionCharacter hT hψ h2 S =
@@ -249,8 +256,8 @@ theorem twoTorsionCharacter_eq_weilPairing [W.IsElliptic] (h2 : IsUnit ((2 : ℕ
   rw [twoTorsionCharacter_apply, ite_eq_right hS,
     (eq_zero_or_eq_mu2NegOne (e (φ S))).resolve_left he]
 
-/-- **`twoTorsionCharacter` is the coefficient map `WeierstrassCurve.weilPairingCoeff` of `T`**,
-the bundled form of `WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`. -/
+/-- *{name}`twoTorsionCharacter` is the coefficient map {name}`WeierstrassCurve.weilPairingCoeff` of
+$`T`*, the bundled form of {name}`WeierstrassCurve.twoTorsionCharacter_eq_weilPairing`. -/
 theorem twoTorsionCharacter_eq_weilPairingCoeff [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K)) :
     W.twoTorsionCharacter hT hψ h2 =
       W.weilPairingCoeff 2 h2 ⟨some e t hT, Affine.Point.some_mem_torsionBy_two hT hψ⟩ := by
@@ -285,9 +292,10 @@ private theorem explicitCoeff1_twoTorsionCharacter_cast {M : Type*} [Field M] [D
     exact congrArg (explicitCoeff1 _ _ _ _) (congrArg _ (Subtype.ext (funext fun g ↦
       (cocyclesMap1_apply _ _ _ _ _ _ _ _ z g).trans rfl)))
 
-/-- **The character in a tower**: restriction along a tower `K → F → M`, followed by the transport
-of `E[2]` from `(W⁄F)⁄M` to `W⁄M`, carries the character `e₂(·, (e, 0))` of `(W⁄F)⁄M` to the
-character at the same point of `W⁄M`, after restriction from `K` to `M`. -/
+/-- *The character in a tower*: restriction along a tower $`K \to F \to M`, followed by the
+transport of $`E[2]` from {lean}`(W⁄F)⁄M` to {lean}`W⁄M`, carries the character
+$`e_2(\cdot, (e, 0))` of {lean}`(W⁄F)⁄M` to the character at the same point of {lean}`W⁄M`, after
+restriction from {lean}`K` to {lean}`M`. -/
 theorem explicitCoeff1_twoTorsionCharacter_torsionRes_torsionRes [W.IsElliptic]
     {F : Type*} [Field F] [Algebra K F]
     {M : Type*} [Field M] [Algebra K M] [Algebra F M] [IsScalarTower K F M] [DecidableEq M]
@@ -306,9 +314,9 @@ theorem explicitCoeff1_twoTorsionCharacter_torsionRes_torsionRes [W.IsElliptic]
   rw [W.torsionRes_torsionRes τ₁ τ' τ]
   exact explicitCoeff1_twoTorsionCharacter_cast _ hT' hψ' hT hψ h2M _
 
-/-- **Naturality of the character under change of field**: restriction from `F` to `M` carries
-the image of a class under the character `e₂(·, (e, 0))` over `F` to the image under the
-character at `(e, 0)` over `M`, both after restriction from `K`. -/
+/-- *Naturality of the character under change of field*: restriction from {lean}`F` to {lean}`M`
+carries the image of a class under the character $`e_2(\cdot, (e, 0))` over {lean}`F` to the image
+under the character at $`(e, 0)` over {lean}`M`, both after restriction from {lean}`K`. -/
 theorem explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes [W.IsElliptic]
     {F : Type*} [Field F] [Algebra K F] [DecidableEq F]
     {M : Type*} [Field M] [Algebra K M] [Algebra F M] [IsScalarTower K F M] [DecidableEq M]
@@ -346,11 +354,11 @@ theorem explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes [W.IsElliptic
     ← twoTorsionCharacter_eq_weilPairingCoeff _ hTM hψM]
   exact explicitCoeff1_twoTorsionCharacter_torsionRes_torsionRes W τ₁ τ' τ hTM hψM hT' hψ' h2M c
 
-/-- **Naturality of the character, on power classes**: if the Kummer isomorphism over `F` sends a
-power class `x` to the image of a class under `e₂(·, (e, 0))` over `F`, then the Kummer
-isomorphism over `M` sends the image of `x` in `M` to the image under the character at `(e, 0)`
-over `M`, both after restriction from `K`. This is
-`WeierstrassCurve.explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes` read through the
+/-- *Naturality of the character, on power classes*: if the Kummer isomorphism over {lean}`F` sends
+a power class {lean}`x` to the image of a class under $`e_2(\cdot, (e, 0))` over {lean}`F`, then the
+Kummer isomorphism over {lean}`M` sends the image of {lean}`x` in {lean}`M` to the image under the
+character at $`(e, 0)` over {lean}`M`, both after restriction from {lean}`K`. This is
+{name}`WeierstrassCurve.explicitMap1_explicitCoeff1_twoTorsionCharacter_torsionRes` read through the
 Kummer isomorphism. -/
 theorem kummerIso_powerClassMap_of_kummerIso_eq [W.IsElliptic]
     {F : Type*} [Field F] [Algebra K F] [DecidableEq F]
@@ -376,7 +384,7 @@ theorem kummerIso_powerClassMap_of_kummerIso_eq [W.IsElliptic]
 
 end ChangeOfField
 
-/-! ### The map `P ↦ x(P) - e` and the Kummer map -/
+/-! ### The map $`P \mapsto x(P) - e` and the Kummer map -/
 
 section Descent
 
@@ -385,11 +393,11 @@ open WeierstrassCurve.Affine.Point
 variable {K : Type*} [Field K] [DecidableEq K] (W : WeierstrassCurve K) {e t : K}
   (hT : W.toAffine.Nonsingular e t) (hψ : W.toAffine.polynomialY.evalEval e t = 0)
 
-/-- **The `2`-descent map attached to a point `T = (e, t)` of order two**: `P ↦ x(P) - e`, as a
-unit of `K`, with `O ↦ 1` and `T ↦ c_T = -W_X(e, t)`, the value at `T` of the derivative of the
-Weierstrass equation in `x`. Its square class is the image of the Kummer class of `P` under the
-character `E[2] → μ₂` attached to `T`
-(`WeierstrassCurve.explicitCoeff1_twoTorsionCharacter_kummerMap`). -/
+/-- *The $`2`-descent map attached to a point $`T = (e, t)` of order two*: $`P \mapsto x(P) - e`, as
+a unit of {lean}`K`, with $`O \mapsto 1` and $`T \mapsto c_T = -W_X(e, t)`, the value at $`T` of the
+derivative of the Weierstrass equation in $`x`. Its square class is the image of the Kummer class of
+$`P` under the character $`E[2] \to \mu_2` attached to $`T`
+({forward}`WeierstrassCurve.explicitCoeff1_twoTorsionCharacter_kummerMap`). -/
 def twoDescentUnit : W.toAffine.Point → Kˣ
   | .zero => 1
   | .some x _ _ =>
@@ -398,17 +406,17 @@ def twoDescentUnit : W.toAffine.Point → Kˣ
         (neg_ne_zero.2 (hT.2.resolve_right (not_not.2 hψ)))
     else Units.mk0 (x - e) (sub_ne_zero.2 hx)
 
-/-- The `2`-descent map sends `O` to `1`. -/
+/-- The $`2`-descent map sends $`O` to $`1`. -/
 @[simp]
 theorem twoDescentUnit_zero : W.twoDescentUnit hT hψ 0 = 1 :=
   (rfl)
 
-/-- Away from `T`, the `2`-descent map is `x - e`. -/
+/-- Away from $`T`, the $`2`-descent map is $`x - e`. -/
 theorem coe_twoDescentUnit_some_of_ne {x y : K} (h : W.toAffine.Nonsingular x y) (hx : x ≠ e) :
     (W.twoDescentUnit hT hψ (some x y h) : K) = x - e := by
   rw [twoDescentUnit, dite_eq_right hx, Units.val_mk0]
 
-/-- At `T`, the `2`-descent map is `c_T = -W_X(e, t)`. -/
+/-- At $`T`, the $`2`-descent map is $`c_T = -W_X(e, t)`. -/
 theorem coe_twoDescentUnit_some_of_eq {x y : K} (h : W.toAffine.Nonsingular x y) (hx : x = e) :
     (W.twoDescentUnit hT hψ (some x y h) : K) = -W.toAffine.polynomialX.evalEval e t := by
   rw [twoDescentUnit, dite_eq_left hx, Units.val_mk0]
@@ -416,7 +424,7 @@ theorem coe_twoDescentUnit_some_of_eq {x y : K} (h : W.toAffine.Nonsingular x y)
 variable {W}
 
 omit [DecidableEq K] in
-/-- The Galois group acts on `ψ₂` of the base change through the coordinates. -/
+/-- The Galois group acts on {name}`ψ₂` of the base change through the coordinates. -/
 private theorem evalEval_polynomialY_galois (σ : AbsoluteGaloisGroup K)
     (x y : SeparableClosure K) :
     σ ((W⁄(SeparableClosure K)).toAffine.polynomialY.evalEval x y) =
@@ -424,15 +432,15 @@ private theorem evalEval_polynomialY_galois (σ : AbsoluteGaloisGroup K)
   simp [Affine.evalEval_polynomialY, WeierstrassCurve.baseChange, map_ofNat]
 
 omit [DecidableEq K] in
-/-- The Galois group acts on a unit `Units.mk0 a _` of `Kˢ` through `a`. -/
+/-- The Galois group acts on a unit {lean}`Units.mk0 a _` of $`K^s` through {lean}`a`. -/
 private theorem val_smul_mk0 (σ : AbsoluteGaloisGroup K) {a : SeparableClosure K} (ha : a ≠ 0) :
     ((σ • Units.mk0 a ha : (SeparableClosure K)ˣ) : SeparableClosure K) = σ a := by
   rw [AlgEquiv.smul_units_def, Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0]
 
 open scoped Classical in
-/-- **The Galois action on a half of a point of `E(K)`**: if `2Q` lies in `E(K)`, then the
-coordinates of `σ Q` are those of `Q + S`, for the point `S = σ Q - Q`, which has `2S = O`, and `S`
-is `O` or `T` exactly when `σ Q - Q` is. -/
+/-- *The Galois action on a half of a point of $`E(K)`*: if $`2Q` lies in $`E(K)`, then the
+coordinates of $`\sigma Q` are those of $`Q + S`, for the point $`S = \sigma Q - Q`, which has
+$`2S = O`, and $`S` is $`O` or $`T` exactly when $`\sigma Q - Q` is. -/
 private theorem coords_smul_eq_and_add_self_eq_zero {P : W.toAffine.Point}
     {x y : SeparableClosure K} {hQ : (W⁄(SeparableClosure K)).toAffine.Nonsingular x y}
     (h2Q : 2 • W.pointCoeffEquiv (some x y hQ) = W.basePointCoeff P) (σ : AbsoluteGaloisGroup K) :
@@ -460,8 +468,9 @@ private theorem coords_smul_eq_and_add_self_eq_zero {P : W.toAffine.Point}
       _root_.map_zero, basePointCoeff_some, AddEquiv.symm_apply_apply]
 
 open scoped Classical in
-/-- **A Kummer root of `x(P) - e` for an affine halving point**: the case of
-`exists_sq_eq_and_smul_eq` where `Q = (x, y)` is an affine point with `ψ₂(Q) ≠ 0`. -/
+/-- *A Kummer root of $`x(P) - e` for an affine halving point*: the case of
+{forward}`WeierstrassCurve.exists_sq_eq_and_smul_eq` where $`Q = (x, y)` is an affine point with
+$`\psi_2(Q) \ne 0`. -/
 private theorem exists_sq_eq_and_smul_eq_some {xP yP : K} (hP : W.toAffine.Nonsingular xP yP)
     {x y : SeparableClosure K} (hQ' : (W⁄(SeparableClosure K)).toAffine.Nonsingular x y)
     (hP' : (W⁄(SeparableClosure K)).toAffine.Nonsingular
@@ -524,9 +533,9 @@ private theorem exists_sq_eq_and_smul_eq_some {xP yP : K} (hP : W.toAffine.Nonsi
       simp only [hiff, apply_ite Units.val, Units.val_one, Units.val_neg, ι, ψ]
 
 open scoped Classical in
-/-- **A Kummer root of `x(P) - e`**: if `2Q = P ≠ O`, the unit `x(P) - e` (or `c_T` at `P = T`)
-has a square root `α` in `Kˢ` on which `σ` acts by `1` when `σ Q - Q ∈ {O, T}` and by `-1`
-otherwise. -/
+/-- *A Kummer root of $`x(P) - e`*: if $`2Q = P \ne O`, the unit $`x(P) - e` (or $`c_T` at $`P = T`)
+has a square root $`\alpha` in $`K^s` on which $`\sigma` acts by $`1` when
+$`\sigma Q - Q \in \{O, T\}` and by $`-1` otherwise. -/
 private theorem exists_sq_eq_and_smul_eq {xP yP : K} (hP : W.toAffine.Nonsingular xP yP)
     {Q : W.PointCoeff} (hQ : 2 • Q = W.basePointCoeff (some xP yP hP)) :
     ∃ α : (SeparableClosure K)ˣ,
@@ -548,11 +557,11 @@ private theorem exists_sq_eq_and_smul_eq {xP yP : K} (hP : W.toAffine.Nonsingula
     some_ne_zero hP' <| hQQ ▸ (Affine.Point.some_add_self_eq_zero_iff hQ').2 hy
   exact exists_sq_eq_and_smul_eq_some hT hψ hP hQ' hP' hQ hQQ hy
 
-/-- **The Kummer map of `[2]`, read through a point of order two, is `x - e`** (Silverman X.1.4).
-Let `T = (e, t)` be a point of `W(K)` of order two, with `2` invertible in `K`. The character
-`E(Kˢ)[2] → μ₂` trivial exactly on `{O, T}` carries the Kummer class of `P ∈ E(K)` in
-`H¹(G_K, E[2])` to the Kummer class in `H¹(G_K, μ₂)` of `x(P) - e`, where `O ↦ 1` and
-`T ↦ c_T = -W_X(e, t)`. -/
+/-- *The Kummer map of $`[2]`, read through a point of order two, is $`x - e`* (Silverman X.1.4).
+Let $`T = (e, t)` be a point of $`W(K)` of order two, with $`2` invertible in {lean}`K`. The
+character $`E(K^s)[2] \to \mu_2` trivial exactly on $`\{O, T\}` carries the Kummer class of
+$`P \in E(K)` in $`H^1(G_K, E[2])` to the Kummer class in $`H^1(G_K, \mu_2)` of $`x(P) - e`, where
+$`O \mapsto 1` and $`T \mapsto c_T = -W_X(e, t)`. -/
 theorem explicitCoeff1_twoTorsionCharacter_kummerMap [W.IsElliptic] (h2 : IsUnit ((2 : ℕ) : K))
     (P : W.toAffine.Point) :
     explicitCoeff1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2) (W.twoTorsionCharacter hT hψ h2)

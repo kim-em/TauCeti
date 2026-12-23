@@ -12,45 +12,55 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 -- Proof-only: base change preserves the degree of an isogeny.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful additive base change of morphisms of elliptic curves
 
-Base change of isogenies extends to `Isogeny.Hom`, sending the zero morphism to zero.
-It preserves identity and composition and is injective along every homomorphism of fields.
-For an elliptic target it also preserves addition: the tautological point of a transported
-morphism is the transported tautological point, and field embeddings preserve the point-group
-law. Thus identities between sums and composites can be checked after extending the ground
-field, for example to a separable closure. Base change also commutes with the action on points,
-the place of a transported point restricting to the place of the point; so statements about the
-action on points, too, can be checked after extending the ground field.
+Base change of isogenies extends to {name (full := TauCeti.Isogeny.Hom)}`Isogeny.Hom`, sending the
+zero morphism to zero. It preserves identity and composition and is injective along every
+homomorphism of fields. For an elliptic target it also preserves addition: the tautological point of
+a transported morphism is the transported tautological point, and field embeddings preserve the
+point-group law. Thus identities between sums and composites can be checked after extending the
+ground field, for example to a separable closure. Base change also commutes with the action on
+points, the place of a transported point restricting to the place of the point; so statements about
+the action on points, too, can be checked after extending the ground field.
 
-The construction reuses `Isogeny.map`, Mathlib's additive map on points `Affine.Point.map`,
-and the identification of morphisms with their tautological points in `Isogeny.Hom.Add`.
+The construction reuses {name (full := TauCeti.Isogeny.map)}`Isogeny.map`, Mathlib's additive map on
+points {name (full := WeierstrassCurve.Affine.Point.map)}`Affine.Point.map`, and the identification
+of morphisms with their tautological points in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add`.
 
 ## Main definitions and results
 
-* `TauCeti.Isogeny.Hom.map`: transport along a homomorphism of fields.
-* `TauCeti.Isogeny.Hom.map_injective`: transport reflects equality.
-* `TauCeti.Isogeny.Hom.tautologicalPoint_map`: compatibility with tautological points.
-* `TauCeti.Isogeny.Hom.mapAddHom`: additive base change.
-* `TauCeti.Isogeny.Hom.comp_map` and `TauCeti.Isogeny.Hom.map_add`: preservation of
-  composition and addition.
-* `TauCeti.Isogeny.Hom.degree_map`: preservation of the degree.
-* `TauCeti.Isogeny.Hom.pointMap_map`: compatibility with the action on points.
-* `TauCeti.Isogeny.Hom.pointMap_map_algebraMap_baseChange`: evaluation on rational points
-  commutes with `Point.baseChange`.
-* `TauCeti.Isogeny.Hom.pointMap_map_algebraMap_map`: compatibility of the action on points of the
-  base changes `W⁄L` and `W⁄M` with Mathlib's point map along an algebra homomorphism `L →ₐ[F] M`;
-  for an automorphism of `L` over `F` this is Galois equivariance.
-* `TauCeti.Isogeny.Hom.pointMap_map_algebraMap_genericPoint` and
-  `TauCeti.Isogeny.Hom.pointMap_map_algebraMap_map_genericPoint`: the base change of `f` to `F(W₁)`
-  sends `W₁.genericPoint` to `f.tautologicalPoint`, and along `σ : F(W₁) →ₐ[F] M` sends
-  `Point.map σ W₁.genericPoint` to `Point.map σ f.tautologicalPoint`.
+* {forward}`TauCeti.Isogeny.Hom.map`: transport along a homomorphism of fields.
+* {forward}`TauCeti.Isogeny.Hom.map_injective`: transport reflects equality.
+* {forward}`TauCeti.Isogeny.Hom.tautologicalPoint_map`: compatibility with tautological points.
+* {forward}`TauCeti.Isogeny.Hom.mapAddHom`: additive base change.
+* {forward}`TauCeti.Isogeny.Hom.comp_map` and {forward}`TauCeti.Isogeny.Hom.map_add`: preservation
+  of composition and addition.
+* {forward}`TauCeti.Isogeny.Hom.degree_map`: preservation of the degree.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_map`: compatibility with the action on points.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_baseChange`: evaluation on rational points
+  commutes with {name (full := WeierstrassCurve.Affine.Point.baseChange)}`Point.baseChange`.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_map`: compatibility of the action on points
+  of the base changes $`W/L` and $`W/M` with Mathlib's point map along an algebra homomorphism
+  from $`L` to $`M` over $`F`; for an automorphism of $`L` over $`F` this is Galois equivariance.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_genericPoint` and
+  {forward}`TauCeti.Isogeny.Hom.pointMap_map_algebraMap_map_genericPoint`: the base change of $`f`
+  to $`F(W_1)` sends the generic point of $`W_1` to the point
+  {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add")}`TauCeti.Isogeny.Hom.tautologicalPoint`
+  of $`f`, and along an $`F`-algebra homomorphism $`\sigma` from $`F(W_1)` to $`M` sends the image
+  of the generic point of $`W_1` under {name (full := WeierstrassCurve.Affine.Point.map)}`Point.map`
+  along $`\sigma` to the image of the point
+  {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add")}`TauCeti.Isogeny.Hom.tautologicalPoint`
+  of $`f` under {name (full := WeierstrassCurve.Affine.Point.map)}`Point.map` along $`\sigma`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.4.
 -/
 
 public section
@@ -116,7 +126,7 @@ theorem comp_map (g : Hom W₂ W₃) (h : Hom W₁ W₂) (f : F →+* K) :
   · simp
   rcases eq_zero_or_exists_ofIsogeny h with rfl | ⟨φ, rfl⟩ <;> simp
 
-/-- **Base change preserves the degree**, the zero morphism included. -/
+/-- *Base change preserves the degree*, the zero morphism included. -/
 @[simp]
 theorem degree_map (h : Hom W₁ W₂) (f : F →+* K) : (h.map f).degree = h.degree := by
   rcases eq_zero_or_exists_ofIsogeny h with rfl | ⟨φ, rfl⟩ <;> simp
@@ -231,8 +241,8 @@ section PointMap
 
 variable [DecidableEq F] [DecidableEq K] [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **Base change commutes with the action on points**: the transported morphism sends the
-transported point `P` to the transport of the image of `P`. -/
+/-- *Base change commutes with the action on points*: the transported morphism sends the
+transported point {lean}`P` to the transport of the image of {lean}`P`. -/
 @[simp]
 theorem pointMap_map (h : Hom W₁ W₂) (f : F →+* K) (P : W₁.Point) :
     (h.map f).pointMap (P.mapAlong f f.injective) = (h.pointMap P).mapAlong f f.injective := by
@@ -270,7 +280,8 @@ theorem pointMap_map (h : Hom W₁ W₂) (f : F →+* K) (P : W₁.Point) :
     rw [Valuation.comap_apply, _root_.map_sub, FunctionField.map_algebraMap] at h₁ h₂
     exact ⟨h₁, h₂⟩
 
-/-- Extending scalars from `F` to `K` commutes with evaluating a morphism at an `F`-point. -/
+/-- Extending scalars from {lean}`F` to {lean}`K` commutes with evaluating a morphism at an
+{lean}`F`-point. -/
 @[simp]
 theorem pointMap_map_algebraMap_baseChange [Algebra F K] (h : Hom W₁ W₂) (P : W₁.Point) :
     (h.map (algebraMap F K)).pointMap (Point.baseChange F K (Point.equivBaseChangeSelf W₁ P)) =
@@ -292,11 +303,12 @@ theorem pointMap_cast {V₁ V₁' V₂ V₂' : WeierstrassCurve K} [V₁.IsEllip
   rfl
 
 omit [DecidableEq F] in
-/-- **Base change commutes with the point maps along algebra homomorphisms**: for an
-`F`-algebra homomorphism `σ : L →ₐ[F] M` of fields, the base change of `h` to `M` sends the image
-under `σ` of a point `P` of `W₁⁄L` to the image under `σ` of the image of `P` under the base change
-of `h` to `L`. For an automorphism `σ` of `L` over `F` this says that the action of `h` on the
-points over `L` is equivariant for the Galois action. -/
+/-- *Base change commutes with the point maps along algebra homomorphisms*: for an {lean}`F`-algebra
+homomorphism {lean}`σ : L →ₐ[F] M` of fields, the base change of {lean}`h` to {lean}`M` sends the
+image under {lean}`σ` of a point {lean}`P` of {lean}`W₁⁄L` to the image under {lean}`σ` of the image
+of {lean}`P` under the base change of {lean}`h` to {lean}`L`. For an automorphism {lean}`σ` of
+{lean}`L` over {lean}`F` this says that the action of {lean}`h` on the points over {lean}`L` is
+equivariant for the Galois action. -/
 theorem pointMap_map_algebraMap_map {L M : Type*} [Field L] [Field M] [Algebra F L] [Algebra F M]
     [DecidableEq L] [DecidableEq M] (h : Hom W₁ W₂) (σ : L →ₐ[F] M)
     (P : (W₁⁄L).toAffine.Point) :
@@ -317,8 +329,8 @@ section GenericPoint
 
 variable [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The base change of a morphism to `F(W₁)` sends the generic point of `W₁` to the tautological
-point of the morphism.** -/
+/-- *The base change of a morphism to $`F(W_1)` sends the generic point of {lean}`W₁` to the
+tautological point of the morphism.* -/
 theorem pointMap_map_algebraMap_genericPoint [DecidableEq W₁.FunctionField] (f : Hom W₁ W₂) :
     (f.map (algebraMap F W₁.FunctionField)).pointMap W₁.genericPoint = f.tautologicalPoint := by
   -- `erw` unfolds the `WeierstrassCurve.baseChange` spelling `(W⁄F(W₁)).toAffine` vs `W.map ι`.
@@ -337,8 +349,8 @@ theorem pointMap_map_algebraMap_genericPoint [DecidableEq W₁.FunctionField] (f
   exact ⟨W₁.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one _,
     W₁.valuation_pointPlace_genericX_genericY_map_sub_algebraMap_lt_one _⟩
 
-/-- **Evaluating a base-changed morphism at an `F`-algebra image of the generic point pushes the
-tautological point forward along that `F`-algebra map.** -/
+/-- *Evaluating a base-changed morphism at an {lean}`F`-algebra image of the generic point pushes
+the tautological point forward along that {lean}`F`-algebra map.* -/
 theorem pointMap_map_algebraMap_map_genericPoint {M : Type*} [Field M] [Algebra F M]
     [DecidableEq M] (f : Hom W₁ W₂) (σ : W₁.FunctionField →ₐ[F] M) :
     (f.map (algebraMap F M)).pointMap (Point.map σ W₁.genericPoint) =

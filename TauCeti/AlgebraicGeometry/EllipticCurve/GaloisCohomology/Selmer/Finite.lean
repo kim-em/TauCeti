@@ -16,30 +16,33 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FixingSubgroup
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
 -- Proof-only: the canonical scalar towers between completions of number fields.
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of Selmer groups of elliptic curves
 
-For an elliptic curve `W` over a number field `K` and a nonzero natural number `m`, the
-`m`-Selmer group of `W` is finite (Silverman X.4.2). Here the local conditions are taken at the
-completions of `K` at its finite places. Imposing the conditions at fewer places gives a larger
-group (`WeierstrassCurve.selmerGroup_le_comp`), so this group contains the one with conditions at
-every place, including the infinite ones, and its finiteness implies that of the latter
-(`WeierstrassCurve.finite_selmerGroup_place`).
+For an elliptic curve $`W` over a number field $`K` and a nonzero natural number $`m`, the
+$`m`-Selmer group of $`W` is finite (Silverman X.4.2). Here the local conditions are taken at the
+completions of $`K` at its finite places. Imposing the conditions at fewer places gives a larger
+group ({name}`WeierstrassCurve.selmerGroup_le_comp`), so this group contains the one with conditions
+at every place, including the infinite ones, and its finiteness implies that of the latter
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField")}`WeierstrassCurve.finite_selmerGroup_place`).
 
-The proof passes to the division field `L = K(E[m])`. Restriction to `L` has finite kernel, and
-the local condition over each completion `L_w` lies over the condition at the completion `K_v`
-below it. Over `L`, every `m`-torsion point is rational, so the Weil pairing embeds the classes
-unramified outside a finite set into finitely many copies of the finite Kummer group `L(S, m)`.
+The proof passes to the division field $`L = K(E[m])`. Restriction to $`L` has finite kernel, and
+the local condition over each completion $`L_w` lies over the condition at the completion $`K_v`
+below it. Over $`L`, every $`m`-torsion point is rational, so the Weil pairing embeds the classes
+unramified outside a finite set into finitely many copies of the finite Kummer group $`L(S, m)`.
 
 ## Main result
 
-* `WeierstrassCurve.finite_selmerGroup`: the `m`-Selmer group of an elliptic curve over a number
-  field is finite for `m ≠ 0`.
+* {forward}`WeierstrassCurve.finite_selmerGroup`: the $`m`-Selmer group of an elliptic curve over a
+  number field is finite for $`m \ne 0`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1 and X.4.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1 and X.4.2.
 -/
 
 public section
@@ -59,11 +62,11 @@ private def completionSeparableClosureEmbeddings (F : Type*) [Field F] [NumberFi
       SeparableClosure F →ₐ[F] SeparableClosure (v.adicCompletion F) :=
   fun _ ↦ IsSepClosed.lift
 
-/-- **The `m`-Selmer group of an elliptic curve over a number field is finite** (Silverman
+/-- *The {lean}`m`-Selmer group of an elliptic curve over a number field is finite* (Silverman
 X.4.2). The local conditions are the images of the Kummer maps over the completions at all finite
 places, so this group contains the one with conditions at every place
-(`WeierstrassCurve.selmerGroup_le_comp`). The conclusion holds for every nonzero natural number
-`m`. -/
+({name}`WeierstrassCurve.selmerGroup_le_comp`). The conclusion holds for every nonzero natural
+number {lean}`m`. -/
 theorem finite_selmerGroup [W.IsElliptic] (m : ℕ) [NeZero m]
     (τ : ∀ v : HeightOneSpectrum (𝓞 K),
       SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K)) :

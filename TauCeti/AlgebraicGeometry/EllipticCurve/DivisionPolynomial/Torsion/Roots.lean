@@ -13,35 +13,40 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
 -- Proof-only: over an algebraically closed field every `x` is the abscissa of a point.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The roots of `ΨSqₙ` are the abscissae of the nonzero `n`-torsion
+# The roots of $`\Psi\mathrm{Sq}_n` are the abscissae of the nonzero $`n`-torsion
 
-`ΨSqₙ` is the square of the `n`-division polynomial, pushed down to a polynomial in `x` alone. Its
-roots are exactly the `x`-coordinates of the affine points killed by `n`: one direction holds over
-any field, the other needs the base field algebraically closed, so that the `y` completing a root
-to a point exists.
+$`\Psi\mathrm{Sq}_n` is the square of the $`n`-division polynomial, pushed down to a polynomial in
+$`x` alone. Its roots are exactly the $`x`-coordinates of the affine points killed by $`n`: one
+direction holds over any field, the other needs the base field algebraically closed, so that the
+$`y` completing a root to a point exists.
 
-This is the dictionary the `n`-torsion is counted through — the kernel of `[n]` maps to the roots
-of `ΨSqₙ` two-to-one away from the `2`-torsion, which is what matches `#ker [n] = n ²` against
-`deg preΨₙ`.
+This is the dictionary the $`n`-torsion is counted through — the kernel of $`[n]` maps to the roots
+of $`\Psi\mathrm{Sq}_n` two-to-one away from the $`2`-torsion, which is what matches
+$`\#\ker [n] = n^2` against $`\deg \operatorname{pre}\Psi_n`.
 
 ## Main results
 
-* `WeierstrassCurve.eval_ΨSq_eq_zero_iff_exists_zsmul_eq_zero`: over an algebraically closed
-  field, the roots of `ΨSqₙ` are exactly the abscissae of the `n`-torsion points. The pointwise
-  form, for a supplied `y`, is `eval_ΨSq_eq_zero_iff_zsmul_eq_zero` in
-  `DivisionPolynomial/ZSMul.lean`; only the existence of `y` needs the closure assumption.
-* `WeierstrassCurve.torsionBy_eq_bot_iff_forall_eval_ΨSq_ne_zero`: over an algebraically closed
-  field, the `n`-torsion subgroup is trivial exactly when `ΨSqₙ` has no root.
-* `WeierstrassCurve.torsionBy_two_eq_bot_iff_of_char_two` and
-  `WeierstrassCurve.torsionBy_three_eq_bot_iff_of_char_three`: over an algebraically closed field
-  of characteristic `2`, respectively `3`, the `2`-torsion is trivial exactly when `a₁ = 0`, and
-  the `3`-torsion exactly when `b₂ = 0`.
+* {forward}`WeierstrassCurve.eval_ΨSq_eq_zero_iff_exists_zsmul_eq_zero`: over an algebraically
+  closed field, the roots of $`\Psi\mathrm{Sq}_n` are exactly the abscissae of the $`n`-torsion
+  points. The pointwise form, for a supplied $`y`, is
+  {name (full := WeierstrassCurve.eval_ΨSq_eq_zero_iff_zsmul_eq_zero)}`eval_ΨSq_eq_zero_iff_zsmul_eq_zero`
+  in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul`; only the existence
+  of $`y` needs the closure assumption.
+* {forward}`WeierstrassCurve.torsionBy_eq_bot_iff_forall_eval_ΨSq_ne_zero`: over an algebraically
+  closed field, the $`n`-torsion subgroup is trivial exactly when $`\Psi\mathrm{Sq}_n` has no root.
+* {forward}`WeierstrassCurve.torsionBy_two_eq_bot_iff_of_char_two` and
+  {forward}`WeierstrassCurve.torsionBy_three_eq_bot_iff_of_char_three`: over an algebraically closed
+  field of characteristic $`2`, respectively $`3`, the $`2`-torsion is trivial exactly when
+  $`a_1 = 0`, and the $`3`-torsion exactly when $`b_2 = 0`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b).
 -/
 
 public section
@@ -52,10 +57,10 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)
 
-/-- **Over an algebraically closed field the roots of `ΨSqₙ` are exactly the abscissae of the
-`n`-torsion points.** Solving the Weierstrass equation for `y` gives a point over a root, and
-`ΨSqₙ(x) = 0` makes `ψₙ` vanish there, which annihilates it; the converse needs no closure, since
-the `y` is supplied. -/
+/-- *Over an algebraically closed field the roots of $`\Psi\mathrm{Sq}_n` are exactly the abscissae
+of the {lean}`n`-torsion points.* Solving the Weierstrass equation for $`y` gives a point over a
+root, and $`\Psi\mathrm{Sq}_n(x) = 0` makes $`\psi_n` vanish there, which annihilates it; the
+converse needs no closure, since the $`y` is supplied. -/
 theorem eval_ΨSq_eq_zero_iff_exists_zsmul_eq_zero [IsAlgClosed F] [W.IsElliptic] {n : ℤ} {x : F} :
     (W.ΨSq n).eval x = 0 ↔ ∃ y, ∃ hns : W.toAffine.Nonsingular x y,
       n • Jacobian.Point.fromAffine (Affine.Point.some _ _ hns) = 0 := by
@@ -64,9 +69,9 @@ theorem eval_ΨSq_eq_zero_iff_exists_zsmul_eq_zero [IsAlgClosed F] [W.IsElliptic
   have hns : W.toAffine.Nonsingular x y := Affine.equation_iff_nonsingular.mp hy
   exact ⟨y, hns, (eval_ΨSq_eq_zero_iff_zsmul_eq_zero W hns n).mp hx⟩
 
-/-- **Over an algebraically closed field the `n`-torsion is trivial exactly when `ΨSqₙ` has no
-root**: a root is the abscissa of a nonzero affine `n`-torsion point, and the point at infinity is
-the only point with no abscissa. -/
+/-- *Over an algebraically closed field the {lean}`n`-torsion is trivial exactly when
+$`\Psi\mathrm{Sq}_n` has no root*: a root is the abscissa of a nonzero affine {lean}`n`-torsion
+point, and the point at infinity is the only point with no abscissa. -/
 theorem torsionBy_eq_bot_iff_forall_eval_ΨSq_ne_zero [IsAlgClosed F] [W.IsElliptic] [DecidableEq F]
     {n : ℤ} : AddSubgroup.torsionBy W.toAffine.Point n = ⊥ ↔ ∀ x, (W.ΨSq n).eval x ≠ 0 := by
   simp only [AddSubgroup.eq_bot_iff_forall, Submodule.mem_toAddSubgroup,
@@ -81,9 +86,9 @@ theorem torsionBy_eq_bot_iff_forall_eval_ΨSq_ne_zero [IsAlgClosed F] [W.IsEllip
 
 /-! ### Characteristic two and three -/
 
-/-- In characteristic `2` the `2`-torsion of an elliptic curve over an algebraically closed field
-is trivial exactly when `a₁ = 0`: then `ΨSq₂ = a₃²` is a nonzero constant, and otherwise
-`x = a₃ / a₁` is a root of `ΨSq₂ = a₁² x² + a₃²`. -/
+/-- In characteristic $`2` the $`2`-torsion of an elliptic curve over an algebraically closed field
+is trivial exactly when $`a_1 = 0`: then $`\Psi\mathrm{Sq}_2 = a_3^2` is a nonzero constant, and
+otherwise $`x = a_3 / a_1` is a root of $`\Psi\mathrm{Sq}_2 = a_1^2 x^2 + a_3^2`. -/
 theorem torsionBy_two_eq_bot_iff_of_char_two [IsAlgClosed F] [W.IsElliptic] [DecidableEq F]
     [CharP F 2] :
     AddSubgroup.torsionBy W.toAffine.Point 2 = ⊥ ↔ W.a₁ = 0 := by
@@ -101,9 +106,9 @@ theorem torsionBy_two_eq_bot_iff_of_char_two [IsAlgClosed F] [W.IsElliptic] [Dec
     rw [Δ_of_char_two, ha] at hΔ
     simpa [ha] using hΔ
 
-/-- In characteristic `3` the `3`-torsion of an elliptic curve over an algebraically closed field
-is trivial exactly when `b₂ = 0`: there `ψ₃ = b₂ x³ + b₈`, whose constant term `b₈` cannot vanish
-together with `b₂`, and which has a root as soon as `b₂ ≠ 0`. -/
+/-- In characteristic $`3` the $`3`-torsion of an elliptic curve over an algebraically closed field
+is trivial exactly when $`b_2 = 0`: there $`\psi_3 = b_2 x^3 + b_8`, whose constant term {name}`b₈`
+cannot vanish together with {name}`b₂`, and which has a root as soon as $`b_2 \ne 0`. -/
 theorem torsionBy_three_eq_bot_iff_of_char_three [IsAlgClosed F] [W.IsElliptic] [DecidableEq F]
     [CharP F 3] :
     AddSubgroup.torsionBy W.toAffine.Point 3 = ⊥ ↔ W.b₂ = 0 := by

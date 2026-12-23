@@ -8,32 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RealPeriod
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real period of an elliptic curve over `ℚ` under an isogeny
+# The real period of an elliptic curve over $`\mathbb{Q}` under an isogeny
 
-Let `φ : E₁ → E₂` be an isogeny of elliptic curves over `ℚ`, pulling the invariant differential
-back as `φ^*ω₂ = c ω₁` with `c ∈ ℚ`. The real period `Ω(E)` that enters the Birch–Swinnerton-Dyer
-quotient is the real period of a global minimal equation (`WeierstrassCurve.minimalRealPeriod`),
-while `E₁` and `E₂` are arbitrary equations. If `C₁` and `C₂` carry them to globally minimal
-equations, with scaling factors `u₁` and `u₂`, then
-`|c u₂ / u₁| Ω(E₁) · [E₂(ℝ) : φ(E₁(ℝ))] = #ker φ(ℝ) · Ω(E₂)`.
-A change of variables with scaling factor `u` pulls the invariant differential back to `u` times
+Let $`\varphi : E_1 \to E_2` be an isogeny of elliptic curves over $`\mathbb{Q}`, pulling the
+invariant differential back as $`\varphi^*\omega_2 = c\,\omega_1` with $`c \in \mathbb{Q}`. The real
+period $`\Omega(E)` that enters the Birch–Swinnerton-Dyer quotient is the real period of a global
+minimal equation ({name}`WeierstrassCurve.minimalRealPeriod`), while $`E_1` and $`E_2` are arbitrary
+equations. If $`C_1` and $`C_2` carry them to globally minimal equations, with scaling factors
+$`u_1` and $`u_2`, then
+$`|c u_2 / u_1| \, \Omega(E_1) \cdot [E_2(\mathbb{R}) : \varphi(E_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(E_2)`.
+A change of variables with scaling factor $`u` pulls the invariant differential back to $`u` times
 the invariant differential
-(`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential`), so
-`c u₂ / u₁` is the constant of `φ` read between the global minimal equations of `E₁` and `E₂`.
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange")}`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential`),
+so $`c u_2 / u_1` is the constant of $`\varphi` read between the global minimal equations of $`E_1`
+and $`E_2`.
 
 ## Main results
 
-* `TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul`: **the real period of an
-  elliptic curve over `ℚ` under an isogeny**,
-  `|c u₂ / u₁| Ω(E₁) · [E₂(ℝ) : φ(E₁(ℝ))] = #ker φ(ℝ) · Ω(E₂)`.
-* `TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul_of_isGlobalMinimal`: the
-  same between globally minimal equations, `|c| Ω(E₁) · [E₂(ℝ) : φ(E₁(ℝ))] = #ker φ(ℝ) · Ω(E₂)`.
+* {forward}`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul`: *the real period
+  of an elliptic curve over $`\mathbb{Q}` under an isogeny*,
+  $`|c u_2 / u_1| \, \Omega(E_1) \cdot [E_2(\mathbb{R}) : \varphi(E_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(E_2)`.
+* {forward}`TauCeti.Isogeny.abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul_of_isGlobalMinimal`:
+  the same between globally minimal equations,
+  $`|c| \, \Omega(E_1) \cdot [E_2(\mathbb{R}) : \varphi(E_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(E_2)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, III.5 and VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1, III.5 and
+  VIII.8.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199: the transformation of the real
   period under an isogeny, used in the isogeny invariance of the Birch–Swinnerton-Dyer quotient.
@@ -47,12 +54,13 @@ namespace TauCeti.Isogeny
 
 variable {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic]
 
-/-- **The real period of an elliptic curve over `ℚ` under an isogeny.** Let `φ : E₁ → E₂` be an
-isogeny over `ℚ` with `φ^*ω₂ = c ω₁`, and let `C₁`, `C₂` be changes of variables carrying `E₁`,
-`E₂` to globally minimal equations, with scaling factors `u₁`, `u₂`. Then
-`|c u₂ / u₁| Ω(E₁) · [E₂(ℝ) : φ(E₁(ℝ))] = #ker φ(ℝ) · Ω(E₂)`, where `Ω` is the real period of a
-global minimal equation and the index and the kernel are those of the base change of `φ` on real
-points. -/
+/-- *The real period of an elliptic curve over $`\mathbb{Q}` under an isogeny.* Let
+$`\varphi : E_1 \to E_2` be an isogeny over $`\mathbb{Q}` with $`\varphi^*\omega_2 = c\,\omega_1`,
+and let {lean}`C₁`, {lean}`C₂` be changes of variables carrying {lean}`E₁`, {lean}`E₂` to globally
+minimal equations, with scaling factors $`u_1`, $`u_2`. Then
+$`|c u_2 / u_1| \, \Omega(E_1) \cdot [E_2(\mathbb{R}) : \varphi(E_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(E_2)`,
+where $`\Omega` is the real period of a global minimal equation and the index and the kernel are
+those of the base change of {lean}`φ` on real points. -/
 theorem abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul (φ : Isogeny E₁.toAffine E₂.toAffine)
     {c : ℚ} (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =
       c • invariantDifferential E₁.toAffine)
@@ -74,9 +82,11 @@ theorem abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul (φ : Isogeny E₁.t
         field_simp [abs_ne_zero.mpr hu₁]
     _ = _ := by rw [h]; ring
 
-/-- **The real period of an elliptic curve over `ℚ` under an isogeny between global minimal
-equations.** If `φ : E₁ → E₂` is an isogeny over `ℚ` between globally minimal equations with
-`φ^*ω₂ = c ω₁`, then `|c| Ω(E₁) · [E₂(ℝ) : φ(E₁(ℝ))] = #ker φ(ℝ) · Ω(E₂)`. -/
+/-- *The real period of an elliptic curve over $`\mathbb{Q}` under an isogeny between global minimal
+equations.* If $`\varphi : E_1 \to E_2` is an isogeny over $`\mathbb{Q}` between globally minimal
+equations with $`\varphi^*\omega_2 = c\,\omega_1`, then
+$`|c| \, \Omega(E_1) \cdot [E_2(\mathbb{R}) : \varphi(E_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(E_2)`.
+-/
 theorem abs_mul_minimalRealPeriod_mul_index_eq_card_ker_mul_of_isGlobalMinimal
     (φ : Isogeny E₁.toAffine E₂.toAffine) {c : ℚ}
     (hc : φ.pullbackDifferential (invariantDifferential E₂.toAffine) =

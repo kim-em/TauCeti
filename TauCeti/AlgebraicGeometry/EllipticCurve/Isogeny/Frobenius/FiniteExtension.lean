@@ -8,31 +8,35 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Iteration
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius fixed points and finite extensions
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements, and let `E/F` be a finite
-extension of degree `n` embedded in a field `K`. The points of `W` over `E` map bijectively onto
-the points over `K` fixed by the `n`th iterate of the `q`-power Frobenius. Thus the fixed-point
-model for points over `𝔽_{qⁿ}` has the same count as base change to any chosen such extension.
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements, and let $`E/F` be a
+finite extension of degree $`n` embedded in a field $`K`. The points of $`W` over $`E` map
+bijectively onto the points over $`K` fixed by the $`n`th iterate of the $`q`-power Frobenius. Thus
+the fixed-point model for points over $`\mathbb{F}_{q^n}` has the same count as base change to any
+chosen such extension.
 
-If `K` is separably closed, this identifies `#W(E)` with `deg (1 - π ^ n)`. No algebraicity
-assumption on `K/F` is needed. The extension degree is automatically positive, so the zero
+If $`K` is separably closed, this identifies $`\#W(E)` with $`\deg (1 - \pi^n)`. No algebraicity
+assumption on $`K/F` is needed. The extension degree is automatically positive, so the zero
 iterate, whose fixed locus need not be finite, never occurs.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.pow_ofIsogeny_baseChangeFrobenius_pointMap_eq_self_iff_mem_range_map`:
+* {forward}`TauCeti.Isogeny.Hom.pow_ofIsogeny_baseChangeFrobenius_pointMap_eq_self_iff_mem_range_map`:
   the fixed points are precisely the images of the points over the finite extension.
-* `TauCeti.Isogeny.Hom.ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount`:
+* {forward}`TauCeti.Isogeny.Hom.ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount`:
   the fixed-point count agrees with the chosen-extension count.
-* `TauCeti.Isogeny.Hom.degree_one_sub_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount`:
+* {forward}`TauCeti.Isogeny.Hom.degree_one_sub_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount`:
   over separably closed constants the degree is the chosen-extension count.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.3.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], V.2.3.
 -/
 
 public section
@@ -75,7 +79,7 @@ theorem ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount :
     WeierstrassCurve.pointCount_eq_card_point]
 
 omit [DecidableEq E] [DecidableEq K] in
-/-- Over a separably closed ambient field, the degree of `1 - π ^ [E:F]` is `#W(E)`.
+/-- Over a separably closed ambient field, the degree of $`1 - \pi^{[E:F]}` is $`\#W(E)`.
 This compares the intrinsic isogeny degree with a chosen finite-extension model. -/
 theorem degree_one_sub_pow_ofIsogeny_baseChangeFrobenius_eq_pointCount [IsSepClosed K] :
     (1 - (ofIsogeny (baseChangeFrobenius K W)) ^ Module.finrank F E).degree =

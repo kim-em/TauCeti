@@ -14,69 +14,75 @@ import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 import TauCeti.RingTheory.Ideal.Radical
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height-ideal bounds and Landweber unit conditions for Weierstrass families
 
-Let `W` be a Weierstrass curve over an arbitrary commutative ring `R`. This file determines when
-the height ideals `I_n(Ê)` of the formal group `Ê` of `W` equal the unit ideal, with no
-characteristic, Noetherian, or reducedness assumptions on `R` (including rings with nilpotents and
-the zero ring):
+Let $`W` be a Weierstrass curve over an arbitrary commutative ring $`R`. This file determines when
+the height ideals $`I_n(\hat{E})` of the formal group {forward_lean}`Ê` of $`W` equal the unit
+ideal, with no characteristic, Noetherian, or reducedness assumptions on $`R` (including rings with
+nilpotents and the zero ring):
 
-* For every `p > 1` and `n ≥ 3`, `I_n(Ê) = R` if and only if `(p, c₄, Δ) = R`
-  (`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff`).
-* For every `p ≠ 0`, the coefficient of `T ^ (p ^ 2)` in `[p]_Ê(T)` (Landweber's `v₂` when `p`
-  is prime) is a unit modulo `I₂(Ê)` if and only if `(p, c₄, Δ) = R`
-  (`WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_iff`); for `p > 1`, this is
-  equivalent to `I_n(Ê) = R` for `n ≥ 3`.
-* In particular, for any smooth-or-nodal Weierstrass family (`(c₄, Δ) = R`) — and hence for every
-  elliptic Weierstrass curve (`IsUnit Δ`) — every height ideal `I_n(Ê)` with `n ≥ 3` is the unit
-  ideal for all `p > 1`, and the `T ^ (p ^ 2)` coefficient of `[p]_Ê` is a unit modulo `I₂(Ê)`
-  for all `p ≠ 0` (so Landweber's `v₂` is a unit modulo `(p, v₁)` at every prime `p`).
-* For any Weierstrass family whose discriminant is nilpotent modulo `p`
-  (`W.Δ ∈ (Ideal.span {(p : R)}).radical`, including singular families `Δ = 0`, nilpotent
-  thickenings `IsNilpotent Δ`, and families singular over all primes dividing `p`), every `p > 1`,
-  and every `n ≥ 2`, `I_n(Ê) = R` if and only if `(p, c₄) = R`
-  (`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical`). When `p` is prime,
-  equivalently the Hasse invariant `coeff (p - 1) ω` is a unit modulo `p` if and only if `c₄` is a
-  unit modulo `p`
-  (`WeierstrassCurve.isUnit_mk_coeff_invariantDifferential_formalGroup_iff_of_Δ_mem_radical`). In
-  particular, on any family singular modulo `p` with `c₄` a unit modulo `p`, the Hasse invariant
-  is a unit modulo `p`.
+* For every $`p > 1` and $`n \ge 3`, $`I_n(\hat{E}) = R` if and only if $`(p, c_4, \Delta) = R`
+  ({forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff`).
+* For every $`p \ne 0`, the coefficient of $`T^{p^2}` in $`[p]_{\hat{E}}(T)` (Landweber's $`v_2`
+  when $`p` is prime) is a unit modulo $`I_2(\hat{E})` if and only if $`(p, c_4, \Delta) = R`
+  ({forward}`WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_iff`); for $`p > 1`, this is
+  equivalent to $`I_n(\hat{E}) = R` for $`n \ge 3`.
+* In particular, for any smooth-or-nodal Weierstrass family ($`(c_4, \Delta) = R`) — and hence for
+  every elliptic Weierstrass curve ($`\Delta` a unit) — every height ideal $`I_n(\hat{E})` with
+  $`n \ge 3` is the unit ideal for all $`p > 1`, and the $`T^{p^2}` coefficient of $`[p]_{\hat{E}}`
+  is a unit modulo $`I_2(\hat{E})` for all $`p \ne 0` (so Landweber's $`v_2` is a unit modulo
+  $`(p, v_1)` at every prime $`p`).
+* For any Weierstrass family whose discriminant is nilpotent modulo $`p` ($`\Delta \in \sqrt{(p)}`,
+  including singular families $`\Delta = 0`, nilpotent thickenings $`\Delta` nilpotent, and families
+  singular over all primes dividing $`p`), every $`p > 1`, and every $`n \ge 2`, $`I_n(\hat{E}) = R`
+  if and only if $`(p, c_4) = R`
+  ({forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical`). When $`p` is
+  prime, equivalently the Hasse invariant $`\operatorname{coeff}(p - 1, \omega)` is a unit modulo
+  $`p` if and only if $`c_4` is a unit modulo $`p`
+  ({forward}`WeierstrassCurve.isUnit_mk_coeff_invariantDifferential_formalGroup_iff_of_Δ_mem_radical`).
+  In particular, on any family singular modulo $`p` with $`c_4` a unit modulo $`p`, the Hasse
+  invariant is a unit modulo $`p`.
 
-The proofs test properness on maximal-ideal quotients `R ⧸ m`, combining the order bound
-`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq` (and the sharper nodal bound
-`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero`) with cuspidal
-vanishing `WeierstrassCurve.nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero`. This
+The proofs test properness on maximal-ideal quotients $`R / m`, combining the order bound
+{name}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq` (and the sharper nodal bound
+{name}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero`) with cuspidal
+vanishing {name}`WeierstrassCurve.nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero`. This
 supplies the height-two unit condition and the nodal Hasse-invariant unit condition for Landweber
-exactness at every prime; it does not assert the separate regularity of `p` and `v₁` for an
+exactness at every prime; it does not assert the separate regularity of $`p` and $`v_1` for an
 arbitrary family.
 
 ## Main results
 
-* `WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff`: for `1 < p` and `n ≥ 3`, `I_n(Ê) = ⊤`
-  iff `(p, c₄, Δ) = ⊤`.
-* `WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_iff`: for `p ≠ 0`, the `T ^ (p ^ 2)`
-  coefficient of `[p]_Ê` is a unit modulo `I₂(Ê)` iff `(p, c₄, Δ) = ⊤`.
-* `WeierstrassCurve.heightIdeal_formalGroup_eq_top_of_span_c₄_Δ_eq_top` and
-  `WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_of_span_c₄_Δ_eq_top`: the height-two
-  bound (`1 < p`, `n ≥ 3`) and unit condition (`p ≠ 0`) for smooth-or-nodal Weierstrass families
-  (`(c₄, Δ) = ⊤`).
-* `WeierstrassCurve.heightIdeal_formalGroup_eq_top` and
-  `WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup`: the height-two bound (`1 < p`,
-  `n ≥ 3`) and unit condition (`p ≠ 0`) for elliptic Weierstrass curves.
-* `WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical`: for
-  `W.Δ ∈ (Ideal.span {(p : R)}).radical`, `1 < p`, and `n ≥ 2`, `I_n(Ê) = ⊤` iff `(p, c₄) = ⊤`.
-* `WeierstrassCurve.isUnit_mk_coeff_invariantDifferential_formalGroup_iff_of_Δ_mem_radical`: for
-  `W.Δ ∈ (Ideal.span {(p : R)}).radical` and prime `p`, the Hasse invariant is a unit modulo `p`
-  iff `c₄` is a unit modulo `p`.
+* {forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff`: for $`1 < p` and $`n \ge 3`,
+  $`I_n(\hat{E}) = \top` iff $`(p, c_4, \Delta) = \top`.
+* {forward}`WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_iff`: for $`p \ne 0`, the
+  $`T^{p^2}` coefficient of $`[p]_{\hat{E}}` is a unit modulo $`I_2(\hat{E})` iff
+  $`(p, c_4, \Delta) = \top`.
+* {forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top_of_span_c₄_Δ_eq_top` and
+  {forward}`WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup_of_span_c₄_Δ_eq_top`: the
+  height-two bound ($`1 < p`, $`n \ge 3`) and unit condition ($`p \ne 0`) for smooth-or-nodal
+  Weierstrass families ($`(c_4, \Delta) = \top`).
+* {forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top` and
+  {forward}`WeierstrassCurve.isUnit_mk_coeff_nsmulSeries_formalGroup`: the height-two bound
+  ($`1 < p`, $`n \ge 3`) and unit condition ($`p \ne 0`) for elliptic Weierstrass curves.
+* {forward}`WeierstrassCurve.heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical`: for
+  $`\Delta \in \sqrt{(p)}`, $`1 < p`, and $`n \ge 2`, $`I_n(\hat{E}) = \top` iff
+  $`(p, c_4) = \top`.
+* {forward}`WeierstrassCurve.isUnit_mk_coeff_invariantDifferential_formalGroup_iff_of_Δ_mem_radical`:
+  for $`\Delta \in \sqrt{(p)}` and prime $`p`, the Hasse invariant is a unit modulo $`p` iff $`c_4`
+  is a unit modulo $`p`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, IV.7 and V.3.
-* P. S. Landweber, *Homological properties of comodules over `MU_*(MU)` and `BP_*(BP)`*,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1, IV.7 and V.3.
+* P. S. Landweber, _Homological properties of comodules over $`MU_*(MU)` and $`BP_*(BP)`_,
   Amer. J. Math. 98 (1976), 591–610.
-* P. G. Goerss, *Topological modular forms [after Hopkins, Miller and Lurie]*, Séminaire
+* P. G. Goerss, _Topological modular forms \[after Hopkins, Miller and Lurie\]_, Séminaire
   Bourbaki 1005 (2009), §3.2.
 -/
 
@@ -112,9 +118,9 @@ private theorem nat_le_order_nsmulSeries_formalGroup_iff {K : Type*} [Field K]
       PowerSeries.order_zero]
     exact le_top
 
-/-- The coefficients of `[p]_Ê` in degrees below `N` (with `p ≠ 0`, and either `p² < N` or
-`W.Δ ∈ (Ideal.span {(p : R)}).radical ∧ p < N`) generate the unit ideal exactly when `p`, `c₄`,
-and `Δ` do. -/
+/-- The coefficients of $`[p]_{\hat{E}}` in degrees below {lean}`N` (with $`p \ne 0`, and either
+$`p^2 < N` or {lean}`W.Δ ∈ (Ideal.span {(p : R)}).radical ∧ p < N`) generate the unit ideal exactly
+when {lean}`p`, {name}`c₄`, and {name}`Δ` do. -/
 private theorem span_coeff_nsmulSeries_eq_top_iff {N : ℕ} (hp : p ≠ 0)
     (hN : p ^ 2 < N ∨ W.Δ ∈ (Ideal.span {(p : R)}).radical ∧ p < N) :
     Ideal.span ((fun k ↦ PowerSeries.coeff k ((formalGroup W).nsmulSeries p)) '' Set.Iio N) = ⊤ ↔
@@ -148,19 +154,19 @@ private theorem span_coeff_nsmulSeries_eq_top_iff {N : ℕ} (hp : p ≠ 0)
   simp_rw [← ne_eq, Ideal.ne_top_iff_exists_maximal]
   exact exists_congr fun m ↦ and_congr_right fun hm ↦ hmax m
 
-/-- **Exact characterization of `I_n(Ê) = ⊤` for `n ≥ 3`.** Over an arbitrary commutative ring `R`
-and for any `p > 1`, every height ideal `I_n` (`n ≥ 3`) of the formal group of a Weierstrass curve
-`W` is the unit ideal if and only if `(p, c₄, Δ) = R` (equivalently, `W` has no cuspidal fiber in
-residue characteristics dividing `p`). -/
+/-- *Exact characterization of $`I_n(\hat{E}) = \top` for $`n \ge 3`.* Over an arbitrary commutative
+ring {lean}`R` and for any $`p > 1`, every height ideal $`I_n` ($`n \ge 3`) of the formal group of a
+Weierstrass curve {lean}`W` is the unit ideal if and only if $`(p, c_4, \Delta) = R` (equivalently,
+{lean}`W` has no cuspidal fiber in residue characteristics dividing {lean}`p`). -/
 theorem heightIdeal_formalGroup_eq_top_iff (hp : 1 < p) (hn : 3 ≤ n) :
     (formalGroup W).heightIdeal p n = ⊤ ↔ Ideal.span {(p : R), W.c₄, W.Δ} = ⊤ := by
   rw [FormalGroup.heightIdeal_def]
   exact W.span_coeff_nsmulSeries_eq_top_iff (by omega)
     (Or.inl (Nat.pow_lt_pow_right hp (by omega : 2 < n)))
 
-/-- **Exact characterization of the height-two unit condition.** For any `p ≠ 0`, the
-`T ^ (p ^ 2)` coefficient of `[p]_Ê` (Landweber's `v₂` when `p` is prime) is a unit modulo
-`I₂(Ê)` if and only if `(p, c₄, Δ) = R`. -/
+/-- *Exact characterization of the height-two unit condition.* For any $`p \ne 0`, the $`T^{p^2}`
+coefficient of $`[p]_{\hat{E}}` (Landweber's $`v_2` when {lean}`p` is prime) is a unit modulo
+$`I_2(\hat{E})` if and only if $`(p, c_4, \Delta) = R`. -/
 theorem isUnit_mk_coeff_nsmulSeries_formalGroup_iff (hp : p ≠ 0) :
     IsUnit (Ideal.Quotient.mk ((formalGroup W).heightIdeal p 2)
       (PowerSeries.coeff (p ^ 2) ((formalGroup W).nsmulSeries p))) ↔
@@ -169,17 +175,19 @@ theorem isUnit_mk_coeff_nsmulSeries_formalGroup_iff (hp : p ≠ 0) :
   rw [← Ideal.submodule_span_eq, Submodule.span_image_Iio_succ, sup_comm] at h
   simpa [Ideal.Quotient.isUnit_mk_iff, FormalGroup.heightIdeal_def, Ideal.submodule_span_eq] using h
 
-/-- **Height-two bound for smooth-or-nodal Weierstrass families.** If `(c₄, Δ) = R`, then for
-every `p > 1` every height ideal from `I₃` onward of the formal group of `W` is the unit ideal. -/
+/-- *Height-two bound for smooth-or-nodal Weierstrass families.* If $`(c_4, \Delta) = R`, then for
+every $`p > 1` every height ideal from $`I_3` onward of the formal group of {lean}`W` is the unit
+ideal. -/
 theorem heightIdeal_formalGroup_eq_top_of_span_c₄_Δ_eq_top (h : Ideal.span {W.c₄, W.Δ} = ⊤)
     (hp : 1 < p) (hn : 3 ≤ n) : (formalGroup W).heightIdeal p n = ⊤ := by
   refine (W.heightIdeal_formalGroup_eq_top_iff hp hn).mpr (top_unique ?_)
   rw [← h]
   exact Ideal.span_mono (Set.subset_insert _ _)
 
-/-- **Landweber's `v₂`-unit condition for smooth-or-nodal Weierstrass families.** If
-`(c₄, Δ) = R`, then for every `p ≠ 0` the `T ^ (p ^ 2)` coefficient of `[p]_Ê` (Landweber's `v₂`
-when `p` is prime) is a unit modulo `I₂(Ê)`, with no regularity assumption on the coefficient ring.
+/-- *Landweber's $`v_2`-unit condition for smooth-or-nodal Weierstrass families.* If
+$`(c_4, \Delta) = R`, then for every $`p \ne 0` the $`T^{p^2}` coefficient of $`[p]_{\hat{E}}`
+(Landweber's $`v_2` when {lean}`p` is prime) is a unit modulo $`I_2(\hat{E})`, with no regularity
+assumption on the coefficient ring.
 -/
 theorem isUnit_mk_coeff_nsmulSeries_formalGroup_of_span_c₄_Δ_eq_top
     (h : Ideal.span {W.c₄, W.Δ} = ⊤) (hp : p ≠ 0) :
@@ -189,17 +197,18 @@ theorem isUnit_mk_coeff_nsmulSeries_formalGroup_of_span_c₄_Δ_eq_top
   rw [← h]
   exact Ideal.span_mono (Set.subset_insert _ _)
 
-/-- **Height-two bound for elliptic Weierstrass curves.** For every `p > 1`, every height ideal
-from `I₃` onward of the formal group of an elliptic Weierstrass curve is the unit ideal. This holds
+/-- *Height-two bound for elliptic Weierstrass curves.* For every $`p > 1`, every height ideal from
+$`I_3` onward of the formal group of an elliptic Weierstrass curve is the unit ideal. This holds
 over arbitrary commutative coefficient rings. -/
 theorem heightIdeal_formalGroup_eq_top [W.IsElliptic] (hp : 1 < p) (hn : 3 ≤ n) :
     (formalGroup W).heightIdeal p n = ⊤ :=
   W.heightIdeal_formalGroup_eq_top_of_span_c₄_Δ_eq_top
     (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) W.isUnit_Δ) hp hn
 
-/-- **Landweber's height-two unit condition for elliptic Weierstrass curves.** For every `p ≠ 0`
-(in particular, every prime `p`), the `T ^ (p ^ 2)` coefficient of `[p]_Ê` on an elliptic
-Weierstrass curve is a unit modulo `I₂(Ê)`, with no regularity assumption on the coefficient ring.
+/-- *Landweber's height-two unit condition for elliptic Weierstrass curves.* For every $`p \ne 0`
+(in particular, every prime {lean}`p`), the $`T^{p^2}` coefficient of $`[p]_{\hat{E}}` on an
+elliptic Weierstrass curve is a unit modulo $`I_2(\hat{E})`, with no regularity assumption on the
+coefficient ring.
 -/
 theorem isUnit_mk_coeff_nsmulSeries_formalGroup [W.IsElliptic] (hp : p ≠ 0) :
     IsUnit (Ideal.Quotient.mk ((formalGroup W).heightIdeal p 2)
@@ -207,9 +216,10 @@ theorem isUnit_mk_coeff_nsmulSeries_formalGroup [W.IsElliptic] (hp : p ≠ 0) :
   W.isUnit_mk_coeff_nsmulSeries_formalGroup_of_span_c₄_Δ_eq_top
     (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) W.isUnit_Δ) hp
 
-/-- **Exact characterization of `I_n(Ê) = ⊤` (`n ≥ 2`) for families singular over primes dividing
-`p`.** When `W.Δ ∈ (Ideal.span {(p : R)}).radical` (in particular, when `IsNilpotent W.Δ` or
-`W.Δ = 0`), for every `p > 1` and every `n ≥ 2`, `I_n(Ê) = ⊤` if and only if `(p, c₄) = R`. -/
+/-- *Exact characterization of $`I_n(\hat{E}) = \top` ($`n \ge 2`) for families singular over primes
+dividing {lean}`p`.* When {lean}`W.Δ ∈ (Ideal.span {(p : R)}).radical` (in particular, when
+{lean}`IsNilpotent W.Δ` or {lean}`W.Δ = 0`), for every $`p > 1` and every $`n \ge 2`,
+$`I_n(\hat{E}) = \top` if and only if $`(p, c_4) = R`. -/
 theorem heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical
     (hΔ : W.Δ ∈ (Ideal.span {(p : R)}).radical) (hp : 1 < p) (hn : 2 ≤ n) :
     (formalGroup W).heightIdeal p n = ⊤ ↔ Ideal.span {(p : R), W.c₄} = ⊤ := by
@@ -222,10 +232,12 @@ theorem heightIdeal_formalGroup_eq_top_iff_of_Δ_mem_radical
     Ideal.span_insert, Ideal.span_insert, ← sup_assoc, ← Ideal.span_insert,
     Ideal.sup_span_singleton_eq_top_iff_of_mem_radical hΔ']
 
-/-- **The Hasse invariant on families singular over primes dividing `p`.** When
-`W.Δ ∈ (Ideal.span {(p : R)}).radical` (in particular, when `IsNilpotent W.Δ` or `W.Δ = 0`), for
-every prime `p` the Hasse invariant `coeff (p - 1) ω` of the formal group of `W` is a unit modulo
-`p` if and only if `c₄` is a unit modulo `p`. -/
+/-- *The Hasse invariant on families singular over primes dividing {lean}`p`.* When
+{lean}`W.Δ ∈ (Ideal.span {(p : R)}).radical` (in particular, when {lean}`IsNilpotent W.Δ` or
+{lean}`W.Δ = 0`), for every prime {lean}`p` the Hasse invariant
+$`\operatorname{coeff}(p - 1, \omega)` of the formal group of {lean}`W` is a unit modulo {lean}`p`
+if and only if {name}`c₄` is a unit modulo {lean}`p`.
+-/
 theorem isUnit_mk_coeff_invariantDifferential_formalGroup_iff_of_Δ_mem_radical
     (hΔ : W.Δ ∈ (Ideal.span {(p : R)}).radical) (hp : p.Prime) :
     IsUnit (Ideal.Quotient.mk (Ideal.span {(p : R)})

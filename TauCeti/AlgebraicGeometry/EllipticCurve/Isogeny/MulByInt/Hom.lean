@@ -9,32 +9,38 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.GenericPoint
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.MapsInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `n` is `n` times the identity
+# Multiplication by $`n` is $`n` times the identity
 
-`[n]` is built from the division polynomials, while the additive group of morphisms is built from
+$`[n]` is built from the division polynomials, while the additive group of morphisms is built from
 tautological points; this file says the two agree, so that results about the additive structure
-apply to `[n]` and results about `[n]` are available additively.
+apply to $`[n]` and results about $`[n]` are available additively.
 
-Read additively, the degree of `[n]` says that the degree **scales quadratically**,
-`deg (n • f) = n² · deg f`, for every morphism and not just for a multiplication: that is the
-homogeneity half of the statement that the degree is a quadratic form on `Hom W₁ W₂`, the form
-whose non-negativity gives the Hasse bound. The other half, that the associated pairing is
-additive, is not proved here.
+Read additively, the degree of $`[n]` says that the degree *scales quadratically*,
+$`\deg (n \cdot f) = n^2 \cdot \deg f`, for every morphism and not just for a multiplication: that
+is the homogeneity half of the statement that the degree is a quadratic form on
+$`\operatorname{Hom} W_1 W_2`, the form whose non-negativity gives the Hasse bound. The other half,
+that the associated pairing is additive, is not proved here.
 
 ## Main results
 
-* `TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny`: `[n] = n • id` in `Hom W W`.
-* `TauCeti.Isogeny.Hom.degree_zsmul` and `TauCeti.Isogeny.Hom.degree_nsmul`:
-  `deg (n • f) = n² · deg f`, the degree's homogeneity, for an integer and a natural scalar.
-* The `HasUniqueDiv (Hom W₁ W₂)` instance: the group of morphisms is torsion-free.
+* {forward}`TauCeti.Isogeny.ofIsogeny_mulByIntIsogeny`: $`[n] = n \cdot id` in
+  $`\operatorname{Hom}(W, W)`.
+* {forward}`TauCeti.Isogeny.Hom.degree_zsmul` and {forward}`TauCeti.Isogeny.Hom.degree_nsmul`:
+  $`\deg (n \cdot f) = n^2 \cdot \deg f`, the degree's homogeneity, for an integer and a natural
+  scalar.
+* {forward}`TauCeti.Isogeny.instHasUniqueDivHom`, the {name}`HasUniqueDiv` instance on
+  {name}`TauCeti.Isogeny.Hom`: the group of morphisms is torsion-free.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 for the identification
-  of `[n]` with `n • id`, III.6 for the degree as a quadratic form, of which `Hom.degree_zsmul` is
-  the homogeneity.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 for the
+  identification of $`[n]` with $`n \cdot id`, III.6 for the degree as a quadratic form, of which
+  {forward (full := TauCeti.Isogeny.Hom.degree_zsmul)}`Hom.degree_zsmul` is the homogeneity.
 -/
 
 public section
@@ -45,8 +51,9 @@ open WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **`[n]` is `n` times the identity** in the additive group of morphisms. The division-polynomial
-construction of `[n]` and the additive structure on `Hom` therefore describe the same map. -/
+/-- *$`[n]` is {lean}`n` times the identity* in the additive group of morphisms. The
+division-polynomial construction of $`[n]` and the additive structure on {name}`Hom` therefore
+describe the same map. -/
 @[simp]
 theorem ofIsogeny_mulByIntIsogeny [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     Hom.ofIsogeny (mulByIntIsogeny W hn) = n • Hom.id W := by
@@ -55,11 +62,11 @@ theorem ofIsogeny_mulByIntIsogeny [W.IsElliptic] {n : ℤ} (hn : psiFunctionFiel
 
 variable {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **The degree scales quadratically**: `deg (n • f) = n² · deg f`.
+/-- *The degree scales quadratically*: $`\deg (n \cdot f) = n^2 \cdot \deg f`.
 
-This is the homogeneity half of the degree being a quadratic form on `Hom W₁ W₂`. It holds with no
-hypothesis on `n` or `f`: at `n = 0` and at `f = 0` both sides are `0`, which is what the value
-`Hom.degree 0 = 0` is stipulated for. -/
+This is the homogeneity half of the degree being a quadratic form on {lean}`Hom W₁ W₂`. It holds
+with no hypothesis on {lean}`n` or {lean}`f`: at $`n = 0` and at $`f = 0` both sides are $`0`, which
+is what the value {lean}`Hom.degree (0 : Hom W₁ W₂) = 0` is stipulated for. -/
 @[simp]
 theorem Hom.degree_zsmul [W₂.IsElliptic] (n : ℤ) (f : Hom W₁ W₂) :
     (n • f).degree = n.natAbs ^ 2 * f.degree := by
@@ -72,14 +79,15 @@ theorem Hom.degree_zsmul [W₂.IsElliptic] (n : ℤ) (f : Hom W₁ W₂) :
         Hom.degree_ofIsogeny, degree_mulByIntIsogeny]
   rw [hcomp, Hom.degree_comp, hid]
 
-/-- **The degree scales quadratically for a natural multiple**: `deg (n • f) = n² · deg f`. -/
+/-- *The degree scales quadratically for a natural multiple*:
+$`\deg (n \cdot f) = n^2 \cdot \deg f`. -/
 @[simp]
 theorem Hom.degree_nsmul [W₂.IsElliptic] (n : ℕ) (f : Hom W₁ W₂) :
     (n • f).degree = n ^ 2 * f.degree := by
   rw [← natCast_zsmul f n, Hom.degree_zsmul, Int.natAbs_natCast]
 
-/-- **The morphisms between elliptic curves form a torsion-free group**: `n • f = 0` with `n ≠ 0`
-forces `n² · deg f = 0`, so `f = 0`. -/
+/-- *The morphisms between elliptic curves form a torsion-free group*: $`n \cdot f = 0` with
+$`n \ne 0` forces $`n^2 \cdot \deg f = 0`, so $`f = 0`. -/
 instance [W₂.IsElliptic] : HasUniqueDiv (Hom W₁ W₂) where
   nsmul_right_injective n hn f g (h : n • f = n • g) := by
     have hd := congrArg Hom.degree (show n • (f - g) = 0 by rw [nsmul_sub, h, sub_self])
@@ -87,7 +95,7 @@ instance [W₂.IsElliptic] : HasUniqueDiv (Hom W₁ W₂) where
     rw [← sub_eq_zero, ← Hom.degree_eq_zero_iff]
     exact hd.resolve_left (pow_ne_zero 2 hn)
 
-/-- **Integer multiples of the identity endomorphism are distinct.** In particular, the
+/-- *Integer multiples of the identity endomorphism are distinct.* In particular, the
 endomorphism ring of an elliptic curve has characteristic zero, independently of the
 characteristic of its base field. -/
 theorem Hom.zsmul_id_injective [W₁.IsElliptic] :

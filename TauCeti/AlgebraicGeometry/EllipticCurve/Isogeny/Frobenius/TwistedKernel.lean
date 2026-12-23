@@ -9,37 +9,40 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Twi
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 import TauCeti.Algebra.CharP.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the twisted Frobenius kernel
 
-Let `W` be an elliptic curve over a finite field `k` with `q` elements and characteristic `p`, let
-`a_q = q + 1 - #W(k)` be its Frobenius trace, and let `L` be a separably closed extension of `k`.
-For `i ≥ 1` the twisted Frobenius kernel `B_i(W, L)` (`WeierstrassCurve.twistedFrobeniusKernel`)
-has order
+Let $`W` be an elliptic curve over a finite field $`k` with $`q` elements and characteristic $`p`,
+let $`a_q = q + 1 - \#W(k)` be its Frobenius trace, and let $`L` be a separably closed extension of
+$`k`. For $`i \ge 1` the twisted Frobenius kernel $`B_i(W, L)`
+({name}`WeierstrassCurve.twistedFrobeniusKernel`) has order
 
-`#B_i(W, L) = 1 - a_q q ^ i + q ^ (2 i + 1)`.
+$`\#B_i(W, L) = 1 - a_q q^i + q^{2i + 1}`.
 
-This is the order of the even K-group `K_{2i}` of the elliptic curve, by the computation of the
+This is the order of the even K-group $`K_{2i}` of the elliptic curve, by the computation of the
 K-theory of curves over finite fields (Weibel, Theorem VI.6.7).
 
-The count runs through the endomorphism `r π - 1` of `W` over `L`, for an integer `r`, where `π`
-is the base-changed Frobenius. It pulls the invariant differential back to its negative, so it is
-nonzero and separable; over the separably closed field `L` its kernel, the points with
-`r • π P = P`, therefore has `deg (r π - 1) = q r² - a_q r + 1` elements
-(`TauCeti.Isogeny.Hom.ncard_fixedPoints_zsmul_ofIsogeny_baseChangeFrobenius`). For `r = q ^ i` with
-`i ≥ 1` this degree is `1` modulo `p`, and every kernel point is killed by the degree through the
-dual isogeny, so the kernel is prime-to-`p` torsion and coincides with `B_i(W, L)`.
+The count runs through the endomorphism $`r \pi - 1` of $`W` over $`L`, for an integer $`r`, where
+$`\pi` is the base-changed Frobenius. It pulls the invariant differential back to its negative, so
+it is nonzero and separable; over the separably closed field $`L` its kernel, the points with
+$`r \cdot \pi P = P`, therefore has $`\operatorname{deg}(r \pi - 1) = q r^2 - a_q r + 1` elements
+({name}`TauCeti.Isogeny.Hom.ncard_fixedPoints_zsmul_ofIsogeny_baseChangeFrobenius`). For $`r = q^i`
+with $`i \ge 1` this degree is $`1` modulo $`p`, and every kernel point is killed by the degree
+through the dual isogeny, so the kernel is prime-to-$`p` torsion and coincides with $`B_i(W, L)`.
 
 ## Main results
 
-* `WeierstrassCurve.card_twistedFrobeniusKernel`: `#B_i(W, L) = 1 - a_q q ^ i + q ^ (2 i + 1)` for
-  `i ≥ 1`.
+* {forward}`WeierstrassCurve.card_twistedFrobeniusKernel`:
+  $`\#B_i(W, L) = 1 - a_q q^i + q^{2i + 1}` for $`i \ge 1`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, VI.6.4 and Theorem VI.6.7.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5 and V.2.
+* C. A. Weibel, _The K-book_, VI.6.4 and Theorem VI.6.7.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.5 and V.2.
 -/
 
 public section
@@ -50,10 +53,10 @@ namespace TauCeti.Isogeny.Hom
 
 variable {F : Type*} [Field F] [Fintype F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **The order of the twisted Frobenius kernel**: over a separably closed extension of a finite
-field with `q` elements, for `i ≥ 1`, the twisted Frobenius kernel `B_i` of an elliptic curve with
-Frobenius trace `a_q` has `1 - a_q q ^ i + q ^ (2 i + 1)` elements. For `i = 0` the group is the
-prime-to-`p` part of the rational points instead, so the hypothesis `1 ≤ i` is needed. -/
+/-- *The order of the twisted Frobenius kernel*: over a separably closed extension of a finite field
+with $`q` elements, for $`i \ge 1`, the twisted Frobenius kernel $`B_i` of an elliptic curve with
+Frobenius trace $`a_q` has $`1 - a_q q^i + q^{2 i + 1}` elements. For $`i = 0` the group is the
+prime-to-$`p` part of the rational points instead, so the hypothesis $`1 \le i` is needed. -/
 theorem _root_.WeierstrassCurve.card_twistedFrobeniusKernel (L : Type*) [Field L] [DecidableEq L]
     [Algebra F L] [IsSepClosed L] {i : ℕ} (hi : 1 ≤ i) :
     (Nat.card (W.twistedFrobeniusKernel L i) : ℤ) =

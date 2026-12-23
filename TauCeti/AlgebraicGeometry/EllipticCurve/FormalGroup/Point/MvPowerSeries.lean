@@ -13,50 +13,73 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.FormalPoint
 import TauCeti.RingTheory.MvPowerSeries.NonZeroDivisors
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal-point homomorphism over multivariate power series
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, with `w`-expansion `w = formalW W` and
-formal group law `formalGroup W`. Over any field `KK` equipped with a compatible
-`MvPowerSeries σ R`-algebra structure such that `W.baseChange KK` is elliptic, sending a
-formal-group point `q : (formalGroup W).Point σ` to the affine point represented by the homogeneous
-triple `[q : -1 : w(q)]` defines a group homomorphism `WeierstrassCurve.mvPowerSeriesPointHom :
-(formalGroup W).Point σ →+ (W.baseChange KK).toAffine.Point`.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, with $`w`-expansion
+$`w = \operatorname{formalW}(W)` and formal group law $`\operatorname{formalGroup}(W)`. Over any
+field $`KK` equipped with a compatible {forward_lean}`MvPowerSeries σ R`-algebra structure such that
+the base change {name}`WeierstrassCurve.baseChange` of $`W` to $`KK` is elliptic, sending a
+formal-group point $`q` in {forward_lean (ns := WeierstrassCurve)}`(formalGroup W).Point σ` to the
+affine point represented by the homogeneous triple $`[q : -1 : w(q)]` defines a group homomorphism
+{forward}`WeierstrassCurve.mvPowerSeriesPointHom` from
+{forward_lean (ns := WeierstrassCurve)}`(formalGroup W).Point σ` to
+{name}`WeierstrassCurve.Affine.Point` of {name}`WeierstrassCurve.toAffine` of the base change
+{name}`WeierstrassCurve.baseChange` of $`W` to $`KK`.
 
-Unlike `WeierstrassCurve.formalPointHom` for adic ideals, additivity holds without auxiliary-point
-or distinctness hypotheses: specializing the universal Bosma–Lenstra formal-point identities
-`WeierstrassCurve.isUnit_dblAddY_formalW` and `WeierstrassCurve.dblAddXYZ_formalW_eq_smul` along
-`MvPowerSeries.pairSubstitution q₁ q₂` shows that `dblAddXYZ` has invertible `Y`-coordinate at every
-pair of formal-group points and represents `(formalGroup W)(q₁, q₂)` up to that unit scalar. When
-`MvPowerSeries σ R` embeds faithfully into `KK`, `mvPowerSeriesPointHom` is injective
-(`WeierstrassCurve.mvPowerSeriesPointHom_injective`) and exposes explicit affine coordinates at
-nonzero formal points (`WeierstrassCurve.xCoord_mvPowerSeriesPointHom`,
-`WeierstrassCurve.yCoord_mvPowerSeriesPointHom`). Over a ground field `K`, any `K`-algebra map
-`K(W) →ₐ[K] KK` expanding `-x / y` to `q` and `-1 / y` to `w(q)` carries `W.toAffine.genericPoint`
-to `mvPowerSeriesPointHom q` (`WeierstrassCurve.map_genericPoint_eq_mvPowerSeriesPointHom`).
+Unlike
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom")}`WeierstrassCurve.formalPointHom`
+for adic ideals, additivity holds without auxiliary-point or distinctness hypotheses: specializing
+the universal Bosma–Lenstra formal-point identities {name}`WeierstrassCurve.isUnit_dblAddY_formalW`
+and {name}`WeierstrassCurve.dblAddXYZ_formalW_eq_smul` along
+{forward_lean}`MvPowerSeries.pairSubstitution q₁ q₂` shows that
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` has invertible $`Y`-coordinate at
+every pair of formal-group points and represents $`(\operatorname{formalGroup}(W))(q_1, q_2)` up to
+that unit scalar. When {forward_lean}`MvPowerSeries σ R` embeds faithfully into $`KK`,
+{forward (full := WeierstrassCurve.mvPowerSeriesPointHom)}`mvPowerSeriesPointHom` is injective
+({forward}`WeierstrassCurve.mvPowerSeriesPointHom_injective`) and exposes explicit affine
+coordinates at nonzero formal points ({forward}`WeierstrassCurve.xCoord_mvPowerSeriesPointHom`,
+{forward}`WeierstrassCurve.yCoord_mvPowerSeriesPointHom`). Over a ground field $`K`, any
+$`K`-algebra map from $`K(W)` to $`KK` over $`K` expanding $`-x / y` to $`q` and $`-1 / y` to
+$`w(q)` carries the generic point
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic")}`WeierstrassCurve.Affine.genericPoint`
+of $`W` to the image of $`q` under
+{forward (full := WeierstrassCurve.mvPowerSeriesPointHom)}`mvPowerSeriesPointHom`
+({forward}`WeierstrassCurve.map_genericPoint_eq_mvPowerSeriesPointHom`).
 
 ## Main definitions
 
-* `WeierstrassCurve.mvPowerSeriesPointHom`: the additive homomorphism
-  `(formalGroup W).Point σ →+ (W.baseChange KK).toAffine.Point` sending `q` to `[q : -1 : w(q)]`.
+* {forward}`WeierstrassCurve.mvPowerSeriesPointHom`: the additive homomorphism from
+  {forward_lean (ns := WeierstrassCurve)}`(formalGroup W).Point σ` to the affine points of the base
+  change of $`W` to $`KK` sending $`q` to $`[q : -1 : w(q)]`.
 
 ## Main results
 
-* `WeierstrassCurve.isUnit_dblAddY_subst_formalW` and
-  `WeierstrassCurve.dblAddXYZ_subst_formalW_eq_smul`: the Bosma–Lenstra addition law `dblAddXYZ`
-  evaluated at `[q₁ : -1 : w(q₁)]` and `[q₂ : -1 : w(q₂)]` over `MvPowerSeries σ R`.
-* `WeierstrassCurve.xCoord_mvPowerSeriesPointHom`, `WeierstrassCurve.yCoord_mvPowerSeriesPointHom`,
-  and `WeierstrassCurve.mvPowerSeriesPointHom_injective`: coordinates at nonzero formal points and
-  injectivity of `mvPowerSeriesPointHom` when `[FaithfulSMul (MvPowerSeries σ R) KK]`.
-* `WeierstrassCurve.map_genericPoint_eq_mvPowerSeriesPointHom`: evaluating `W.toAffine.genericPoint`
-  along an expansion `K(W) →ₐ[K] KK` at a formal point `q` gives `W.mvPowerSeriesPointHom σ KK q`.
+* {forward}`WeierstrassCurve.isUnit_dblAddY_subst_formalW` and
+  {forward}`WeierstrassCurve.dblAddXYZ_subst_formalW_eq_smul`: the Bosma–Lenstra addition law
+  {name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` evaluated at
+  $`[q_1 : -1 : w(q_1)]` and $`[q_2 : -1 : w(q_2)]` over {forward_lean}`MvPowerSeries σ R`.
+* {forward}`WeierstrassCurve.xCoord_mvPowerSeriesPointHom`,
+  {forward}`WeierstrassCurve.yCoord_mvPowerSeriesPointHom`, and
+  {forward}`WeierstrassCurve.mvPowerSeriesPointHom_injective`: coordinates at nonzero formal points
+  and injectivity of
+  {forward (full := WeierstrassCurve.mvPowerSeriesPointHom)}`mvPowerSeriesPointHom` when
+  {name}`FaithfulSMul` holds for {forward_lean}`MvPowerSeries σ R` acting on $`KK`.
+* {forward}`WeierstrassCurve.map_genericPoint_eq_mvPowerSeriesPointHom`: evaluating the generic
+  point
+  {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic")}`WeierstrassCurve.Affine.genericPoint`
+  of $`W` along an expansion from $`K(W)` to $`KK` over $`K` at a formal point $`q` gives the image
+  of $`q` under {forward}`WeierstrassCurve.mvPowerSeriesPointHom` for $`W`, $`\sigma` and $`KK`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and IV.4.
 -/
 
 public section
@@ -113,9 +136,10 @@ private theorem substAlgHom_pair_dblAddY (hq₁ : PowerSeries.HasSubst q₁)
   simp only [subst_X hpair, pairSubstitution, Sum.elim_inl, Sum.elim_inr] at hv₁ hv₂
   rw [← Projective.map_dblAddY, W.map_substAlgHom_pair hq₁ hq₂, hv₁, hv₂]
 
-/-- **The `Y`-coordinate of `dblAddXYZ` at `[q₁ : -1 : w(q₁)]` and `[q₂ : -1 : w(q₂)]` is a unit**
-in `MvPowerSeries σ R` for any substitutable parameters `q₁, q₂`, without smoothness or domain
-hypotheses on `W` or `R`. -/
+/-- *The $`Y`-coordinate of {name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` at
+$`[q_1 : -1 : w(q_1)]` and $`[q_2 : -1 : w(q_2)]` is a unit* in {lean}`MvPowerSeries σ R` for any
+substitutable parameters $`q_1, q_2`, without smoothness or domain hypotheses on {lean}`W` or
+{lean}`R`. -/
 theorem isUnit_dblAddY_subst_formalW (hq₁ : PowerSeries.HasSubst q₁)
     (hq₂ : PowerSeries.HasSubst q₂) :
     IsUnit (Projective.dblAddY (W.toProjective.map (algebraMap R (MvPowerSeries σ R)))
@@ -124,9 +148,13 @@ theorem isUnit_dblAddY_subst_formalW (hq₁ : PowerSeries.HasSubst q₁)
   rw [← W.substAlgHom_pair_dblAddY hq₁ hq₂]
   exact W.isUnit_dblAddY_formalW.map _
 
-/-- **The Bosma–Lenstra addition law `dblAddXYZ` at `[q₁ : -1 : w(q₁)]` and `[q₂ : -1 : w(q₂)]`** is
-`-dblAddY` times `[(formalGroup W)(q₁, q₂) : -1 : w((formalGroup W)(q₁, q₂))]` for any substitutable
-parameters `q₁, q₂ : MvPowerSeries σ R`, without smoothness or domain hypotheses on `W` or `R`. -/
+/-- *The Bosma–Lenstra addition law
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` at $`[q_1 : -1 : w(q_1)]` and
+$`[q_2 : -1 : w(q_2)]`* is the negative of
+{name (full := WeierstrassCurve.Projective.dblAddY)}`dblAddY` times
+$`[(\operatorname{formalGroup}(W))(q_1, q_2) : -1 : w((\operatorname{formalGroup}(W))(q_1, q_2))]`
+for any substitutable parameters {lean}`q₁` and {lean}`q₂` in {lean}`MvPowerSeries σ R`, without
+smoothness or domain hypotheses on {lean}`W` or {lean}`R`. -/
 theorem dblAddXYZ_subst_formalW_eq_smul (hq₁ : PowerSeries.HasSubst q₁)
     (hq₂ : PowerSeries.HasSubst q₂) :
     Projective.dblAddXYZ (W.toProjective.map (algebraMap R (MvPowerSeries σ R)))
@@ -187,9 +215,10 @@ private theorem nonsingular_formalPointVec [(W.baseChange KK).IsElliptic]
 
 variable [DecidableEq KK] [(W.baseChange KK).IsElliptic]
 
-/-- **Sending a formal-group point `q : (formalGroup W).Point σ` to the affine point with
-homogeneous coordinates `[q : -1 : w(q)]` in `(W.baseChange KK).toAffine.Point` is an additive
-homomorphism**, whenever `W.baseChange KK` is elliptic. -/
+/-- *Sending a formal-group point $`q` in
+{forward_lean (ns := WeierstrassCurve)}`(formalGroup W).Point σ` to the affine point with
+homogeneous coordinates $`[q : -1 : w(q)]` in {lean}`(W.baseChange KK).toAffine.Point` is an
+additive homomorphism*, whenever {lean}`W.baseChange KK` is elliptic. -/
 noncomputable def mvPowerSeriesPointHom :
     (formalGroup W).Point σ →+ (W.baseChange KK).toAffine.Point where
   toFun q := Projective.Point.toAffine (W.baseChange KK).toProjective
@@ -228,14 +257,14 @@ noncomputable def mvPowerSeriesPointHom :
     exact Projective.Point.toAffine_of_equiv
       ⟨hu.unit, by simp only [Units.smul_def, IsUnit.unit_spec]⟩
 
-/-- The defining projective-to-affine formula for `mvPowerSeriesPointHom`. -/
+/-- The defining projective-to-affine formula for {name}`mvPowerSeriesPointHom`. -/
 theorem mvPowerSeriesPointHom_apply (q : (formalGroup W).Point σ) :
     W.mvPowerSeriesPointHom σ KK q = Projective.Point.toAffine (W.baseChange KK).toProjective
       (algebraMap (MvPowerSeries σ R) KK ∘ ![q.val, -1, PowerSeries.subst q.val W.formalW]) :=
   (rfl)
 
-/-- **The `x`-coordinate of `W.mvPowerSeriesPointHom σ KK q`** at a nonzero formal point `q` is
-`q / w(q)` in `KK`. -/
+/-- *The $`x`-coordinate of {lean}`W.mvPowerSeriesPointHom σ KK q`* at a nonzero formal point
+{lean}`q` is $`q / w(q)` in {lean}`KK`. -/
 @[simp]
 theorem xCoord_mvPowerSeriesPointHom [FaithfulSMul (MvPowerSeries σ R) KK]
     {q : (formalGroup W).Point σ} (hq : q.val ≠ 0) :
@@ -252,8 +281,8 @@ theorem xCoord_mvPowerSeriesPointHom [FaithfulSMul (MvPowerSeries σ R) KK]
     Affine.Point.xCoord_some]
   rfl
 
-/-- **The `y`-coordinate of `W.mvPowerSeriesPointHom σ KK q`** at a nonzero formal point `q` is
-`-w(q)⁻¹` in `KK`. -/
+/-- *The $`y`-coordinate of {lean}`W.mvPowerSeriesPointHom σ KK q`* at a nonzero formal point
+{lean}`q` is $`-w(q)^{-1}` in {lean}`KK`. -/
 @[simp]
 theorem yCoord_mvPowerSeriesPointHom [FaithfulSMul (MvPowerSeries σ R) KK]
     {q : (formalGroup W).Point σ} (hq : q.val ≠ 0) :
@@ -269,8 +298,8 @@ theorem yCoord_mvPowerSeriesPointHom [FaithfulSMul (MvPowerSeries σ R) KK]
     Affine.Point.yCoord_some]
   simp [neg_div, one_div]
 
-/-- **When `MvPowerSeries σ R` embeds faithfully into `KK` and `W.baseChange KK` is elliptic,
-`mvPowerSeriesPointHom` is injective.** -/
+/-- *When {lean}`MvPowerSeries σ R` embeds faithfully into {lean}`KK` and {lean}`W.baseChange KK` is
+elliptic, {name}`mvPowerSeriesPointHom` is injective.* -/
 theorem mvPowerSeriesPointHom_injective [FaithfulSMul (MvPowerSeries σ R) KK] :
     Function.Injective (W.mvPowerSeriesPointHom σ KK) := by
   -- At any nonzero `q` the `y`-coordinate is `-w(q)⁻¹ ≠ 0`, so the point is nonzero.
@@ -284,15 +313,16 @@ theorem mvPowerSeriesPointHom_injective [FaithfulSMul (MvPowerSeries σ R) KK] :
     inv_eq_zero] at hy
   exact W.algebraMap_subst_formalW_ne_zero (KK := KK) q.prop.eq_zero hval hy
 
-/-- Under `[FaithfulSMul (MvPowerSeries σ R) KK]`, two formal points have the same image under
-`mvPowerSeriesPointHom` if and only if they are equal. -/
+/-- Under {lean}`[FaithfulSMul (MvPowerSeries σ R) KK]`, two formal points have the same image under
+{name}`mvPowerSeriesPointHom` if and only if they are equal. -/
 @[simp]
 theorem mvPowerSeriesPointHom_inj [FaithfulSMul (MvPowerSeries σ R) KK]
     {q₁ q₂ : (formalGroup W).Point σ} :
     W.mvPowerSeriesPointHom σ KK q₁ = W.mvPowerSeriesPointHom σ KK q₂ ↔ q₁ = q₂ :=
   (W.mvPowerSeriesPointHom_injective σ KK).eq_iff
 
-/-- Under `[FaithfulSMul (MvPowerSeries σ R) KK]`, `mvPowerSeriesPointHom` vanishes only at `0`. -/
+/-- Under {lean}`[FaithfulSMul (MvPowerSeries σ R) KK]`, {name}`mvPowerSeriesPointHom` vanishes only
+at $`0`. -/
 @[simp]
 theorem mvPowerSeriesPointHom_eq_zero_iff [FaithfulSMul (MvPowerSeries σ R) KK]
     {q : (formalGroup W).Point σ} :
@@ -307,9 +337,9 @@ variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] (σ : Typ
   [Field KK] [DecidableEq KK] [Algebra K KK] [Algebra (MvPowerSeries σ K) KK]
   [IsScalarTower K (MvPowerSeries σ K) KK]
 
-/-- **Any `K`-algebra homomorphism `A : K(W) →ₐ[K] KK` sending `-x / y` to `q` and `-1 / y` to
-`w(q)` at a formal point `q` carries `W.toAffine.genericPoint` to
-`W.mvPowerSeriesPointHom σ KK q`** for an elliptic curve `W`. -/
+/-- *Any {lean}`K`-algebra homomorphism $`A` from $`K(W)` to $`KK` sending $`-x / y` to {lean}`q`
+and $`-1 / y` to $`w(q)` at a formal point {lean}`q` carries {lean}`W.toAffine.genericPoint` to
+{lean}`W.mvPowerSeriesPointHom σ KK q`* for an elliptic curve {lean}`W`. -/
 theorem map_genericPoint_eq_mvPowerSeriesPointHom
     (A : W.toAffine.FunctionField →ₐ[K] KK) {q : (formalGroup W).Point σ}
     (hparam : A (-W.toAffine.genericX / W.toAffine.genericY) =

@@ -22,66 +22,75 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Subring
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree
 -- Proof-only: the endomorphism ring of an ordinary curve over a finite field has rank `2`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Ordinary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex multiplication
 
-An elliptic curve `W` over a field `F` has the integers among its endomorphisms, `n` acting as
-multiplication by `n`. It has *complex multiplication* when it has more. This file sets up the
+An elliptic curve $`W` over a field $`F` has the integers among its endomorphisms, $`n` acting as
+multiplication by $`n`. It has _complex multiplication_ when it has more. This file sets up the
 vocabulary at two strengths, keeping the rational and the geometric endomorphisms apart: the
-endomorphisms defined over `F` form the ring `TauCeti.Isogeny.Hom W W`, while the geometric
-endomorphism ring `WeierstrassCurve.GeometricEnd W` consists of the endomorphisms defined over a
-separable closure of `F`.
+endomorphisms defined over $`F` form the ring {name}`TauCeti.Isogeny.Hom` $`W` $`W`, while the
+geometric endomorphism ring {forward}`WeierstrassCurve.GeometricEnd` $`W` consists of the
+endomorphisms defined over a separable closure of $`F`.
 
-* A **complex-multiplication action** `TauCeti.CMAction R W` is data: a ring `R`, typically an
-  order in an imaginary quadratic field, acting faithfully on `W` by endomorphisms defined over
-  `F`, that is an injective ring homomorphism `R →+* Hom W W`.
-* **Geometric complex multiplication** `WeierstrassCurve.HasGeometricCM W` is a property: the
-  geometric endomorphism ring of `W` is strictly larger than `ℤ`.
+* A *complex-multiplication action* {forward}`TauCeti.CMAction` $`R` $`W` is data: a ring $`R`,
+  typically an order in an imaginary quadratic field, acting faithfully on $`W` by endomorphisms
+  defined over $`F`, that is an injective ring homomorphism from $`R` to {name}`TauCeti.Isogeny.Hom`
+  $`W` $`W`.
+* *Geometric complex multiplication* {forward}`WeierstrassCurve.HasGeometricCM` $`W` is a property:
+  the geometric endomorphism ring of $`W` is strictly larger than $`\mathbb{Z}`.
 
-The two differ. The curve `y² = x³ + a₄x` has the automorphism `(x, y) ↦ (-x, iy)` whenever the
-base field contains a square root `i` of `-1`, and with it an action of the Gaussian integers
-`ℤ[i]`: over `ℚ(i)`, the curve `y² = x³ + x` has complex multiplication by `ℤ[i]`. The automorphism
-is only defined once `i` is, but geometric complex multiplication sees it over every base field, `ℚ`
-included: an elliptic curve `y² = x³ + a₄x` is nonsingular only away from characteristic `2`, so
-`-1` has a square root in a separable closure of the base field. Over a finite field, every
-ordinary curve has geometric complex multiplication through its Frobenius endomorphism.
+The two differ. The curve $`y^2 = x^3 + a_4x` has the automorphism $`(x, y) \mapsto (-x, iy)`
+whenever the base field contains a square root $`i` of $`-1`, and with it an action of the Gaussian
+integers $`\mathbb{Z}[i]`: over $`\mathbb{Q}(i)`, the curve $`y^2 = x^3 + x` has complex
+multiplication by $`\mathbb{Z}[i]`. The automorphism is only defined once $`i` is, but geometric
+complex multiplication sees it over every base field, $`\mathbb{Q}` included: an elliptic curve
+$`y^2 = x^3 + a_4x` is nonsingular only away from characteristic $`2`, so $`-1` has a square root in
+a separable closure of the base field. Over a finite field, every ordinary curve has geometric
+complex multiplication through its Frobenius endomorphism.
 
 ## Main definitions
 
-* `WeierstrassCurve.GeometricEnd W`: the endomorphisms of `W` over `SeparableClosure F`.
-* `WeierstrassCurve.HasGeometricCM W`: some geometric endomorphism is not an integer.
-* `WeierstrassCurve.GeometricEndIsomorphicTo W R`: the entire geometric endomorphism ring is
-  isomorphic to `R`, with transport by `WeierstrassCurve.geometricEndIsomorphicTo_iff_of_ringEquiv`.
-* `TauCeti.CMAction R W`: a faithful action of a ring `R` on `W` by endomorphisms over `F`,
-  with its base change `TauCeti.CMAction.map`.
-* `WeierstrassCurve.gaussianIntCMAction`: the action of `ℤ[i]` on `y² = x³ + a₄x` over a field
-  containing a square root `i` of `-1`, with `i` acting by `(x, y) ↦ (-x, iy)`.
+* {forward}`WeierstrassCurve.GeometricEnd` $`W`: the endomorphisms of $`W` over
+  {name}`SeparableClosure` $`F`.
+* {forward}`WeierstrassCurve.HasGeometricCM` $`W`: some geometric endomorphism is not an integer.
+* {forward}`WeierstrassCurve.GeometricEndIsomorphicTo` $`W` $`R`: the entire geometric endomorphism
+  ring is isomorphic to $`R`, with transport by
+  {name}`WeierstrassCurve.geometricEndIsomorphicTo_iff_of_ringEquiv`.
+* {forward}`TauCeti.CMAction` $`R` $`W`: a faithful action of a ring $`R` on $`W` by endomorphisms
+  over $`F`, with its base change {forward}`TauCeti.CMAction.map`.
+* {forward}`WeierstrassCurve.gaussianIntCMAction`: the action of $`\mathbb{Z}[i]` on
+  $`y^2 = x^3 + a_4x` over a field containing a square root $`i` of $`-1`, with $`i` acting by
+  $`(x, y) \mapsto (-x, iy)`.
 
 ## Main results
 
-* `TauCeti.CMAction.hasGeometricCM`: an action of a ring larger than `ℤ` gives geometric complex
-  multiplication.
-* `TauCeti.CMAction.surjective_of_finrank_le` and `TauCeti.CMAction.surjective_of_isOrdinary`: an
-  action of an integrally closed ring whose rank is that of the endomorphism ring is onto it; in
-  particular on an ordinary curve over a finite field.
-* `WeierstrassCurve.hasGeometricCM_of_notMem_range_intCast`: so does an endomorphism over `F`
-  that is not an integer.
-* `WeierstrassCurve.hasGeometricCM_of_isOrdinary`: an ordinary curve over a finite field has
+* {forward}`TauCeti.CMAction.hasGeometricCM`: an action of a ring larger than $`\mathbb{Z}` gives
   geometric complex multiplication.
-* `WeierstrassCurve.hasGeometricCM_of_a₆_eq_zero`: the curve `y² = x³ + a₄x` has geometric complex
-  multiplication over every field.
-* `WeierstrassCurve.pullbackDifferential_gaussianIntCMAction_invariantDifferential`: the Gaussian
-  integer `a + bi` pulls the invariant differential `ω` back to `(a + bi) ω`.
-* `WeierstrassCurve.not_isAddCyclic_hom_of_a₆_eq_zero`: over a field containing a square root of
-  `-1`, the endomorphisms of `y² = x³ + a₄x` do not form a cyclic group, since `ℤ√d` is never
-  additively cyclic (`Zsqrtd.not_isAddCyclic`).
+* {forward}`TauCeti.CMAction.surjective_of_finrank_le` and
+  {forward}`TauCeti.CMAction.surjective_of_isOrdinary`: an action of an integrally closed ring whose
+  rank is that of the endomorphism ring is onto it; in particular on an ordinary curve over a finite
+  field.
+* {forward}`WeierstrassCurve.hasGeometricCM_of_notMem_range_intCast`: so does an endomorphism over
+  $`F` that is not an integer.
+* {forward}`WeierstrassCurve.hasGeometricCM_of_isOrdinary`: an ordinary curve over a finite field
+  has geometric complex multiplication.
+* {forward}`WeierstrassCurve.hasGeometricCM_of_a₆_eq_zero`: the curve $`y^2 = x^3 + a_4x` has
+  geometric complex multiplication over every field.
+* {forward}`WeierstrassCurve.pullbackDifferential_gaussianIntCMAction_invariantDifferential`: the
+  Gaussian integer $`a + bi` pulls the invariant differential $`\omega` back to $`(a + bi) \omega`.
+* {forward}`WeierstrassCurve.not_isAddCyclic_hom_of_a₆_eq_zero`: over a field containing a square
+  root of $`-1`, the endomorphisms of $`y^2 = x^3 + a_4x` do not form a cyclic group, since
+  $`\mathbb{Z}\sqrt{d}` is never additively cyclic ({name}`Zsqrtd.not_isAddCyclic`).
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4, III.9, III.10.1
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4, III.9, III.10.1
   and V.3.1.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, II.1.1.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, II.1.1.
 -/
 
 public section
@@ -93,9 +102,9 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **Geometric complex multiplication**: some endomorphism of `W` over a separable closure of `F`
-is not multiplication by an integer, so that the geometric endomorphism ring `W.GeometricEnd` is
-strictly larger than `ℤ`. -/
+/-- *Geometric complex multiplication*: some endomorphism of {lean}`W` over a separable closure of
+{lean}`F` is not multiplication by an integer, so that the geometric endomorphism ring
+{lean}`W.GeometricEnd` is strictly larger than $`\mathbb{Z}`. -/
 def HasGeometricCM : Prop :=
   ∃ f : W.GeometricEnd, f ∉ Set.range ((↑) : ℤ → W.GeometricEnd)
 
@@ -107,7 +116,7 @@ theorem hasGeometricCM_iff :
     W.HasGeometricCM ↔ ∃ f : W.GeometricEnd, f ∉ Set.range ((↑) : ℤ → W.GeometricEnd) :=
   Iff.rfl
 
-/-- **An endomorphism over `F` which is not an integer gives geometric complex multiplication**:
+/-- *An endomorphism over {lean}`F` which is not an integer gives geometric complex multiplication*:
 base change to a separable closure is an injective ring homomorphism on endomorphism rings, so it
 does not make the endomorphism an integer. -/
 theorem hasGeometricCM_of_notMem_range_intCast {f : Hom W.toAffine W.toAffine}
@@ -118,7 +127,7 @@ theorem hasGeometricCM_of_notMem_range_intCast {f : Hom W.toAffine W.toAffine}
   rw [← Hom.mapRingHom_apply, ← Hom.mapRingHom_apply, map_intCast]
   exact hn
 
-/-- **An ordinary curve over a finite field has geometric complex multiplication**: its Frobenius
+/-- *An ordinary curve over a finite field has geometric complex multiplication*: its Frobenius
 endomorphism is not an integer, as an integer Frobenius forces supersingularity. -/
 theorem hasGeometricCM_of_isOrdinary [Finite F] {p : ℕ} [ExpChar F p] (hW : W.IsOrdinary p) :
     W.HasGeometricCM :=
@@ -132,15 +141,16 @@ namespace TauCeti
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- **A complex-multiplication action** of a ring `R` on an elliptic curve `W` over `F`: a faithful
-action of `R` by endomorphisms of `W` defined over `F`, that is an injective ring homomorphism
-`R →+* Hom W W`. This is the datum "`W` has complex multiplication by `R`" for an order `R` in an
-imaginary quadratic field; it is data rather than a property, since `R` may act in more than one
-way (by an embedding and by its complex conjugate, for example). The integers act on every
-elliptic curve, and an action of a ring strictly larger than `ℤ` gives geometric complex
-multiplication (`TauCeti.CMAction.hasGeometricCM`). -/
+/-- *A complex-multiplication action* of a ring {lean}`R` on an elliptic curve {lean}`W` over
+{lean}`F`: a faithful action of {lean}`R` by endomorphisms of {lean}`W` defined over {lean}`F`, that
+is an injective ring homomorphism {lean}`R →+* Hom W W`. This is the datum "{lean}`W` has complex
+multiplication by {lean}`R`" for an order {lean}`R` in an imaginary quadratic field; it is data
+rather than a property, since {lean}`R` may act in more than one way (by an embedding and by its
+complex conjugate, for example). The integers act on every elliptic curve, and an action of a ring
+strictly larger than $`\mathbb{Z}` gives geometric complex multiplication
+({forward}`TauCeti.CMAction.hasGeometricCM`). -/
 structure CMAction (R : Type*) [Ring R] (W : WeierstrassCurve.Affine F) [W.IsElliptic] where
-  /-- The action of `R` by endomorphisms. -/
+  /-- The action of {lean}`R` by endomorphisms. -/
   toRingHom : R →+* Hom W W
   /-- The action is faithful. -/
   injective' : Function.Injective toRingHom
@@ -179,14 +189,14 @@ theorem ext {ι ι' : CMAction R W} (h : ∀ r, ι r = ι' r) : ι = ι' :=
 theorem injective (ι : CMAction R W) : Function.Injective ι :=
   ι.injective'
 
-/-- **An element acts by an integer exactly when it is an integer**, the action being a faithful
+/-- *An element acts by an integer exactly when it is an integer*, the action being a faithful
 ring homomorphism. -/
 theorem apply_mem_range_intCast_iff (ι : CMAction R W) {r : R} :
     ι r ∈ Set.range ((↑) : ℤ → Hom W W) ↔ r ∈ Set.range ((↑) : ℤ → R) :=
   ⟨fun ⟨n, hn⟩ => ⟨n, ι.injective (by rw [map_intCast, hn])⟩,
     fun ⟨n, hn⟩ => ⟨n, by rw [← hn, map_intCast]⟩⟩
 
-/-- **Base change of a complex-multiplication action** along a homomorphism of fields: each
+/-- *Base change of a complex-multiplication action* along a homomorphism of fields: each
 element acts by the base change of its endomorphism. -/
 noncomputable def map (ι : CMAction R W) (f : F →+* K) : CMAction R (W.map f) where
   toRingHom := (Hom.mapRingHom f).comp ι.toRingHom
@@ -198,8 +208,8 @@ theorem map_apply (ι : CMAction R W) (f : F →+* K) (r : R) : ι.map f r = (ι
   rw [← Hom.mapRingHom_apply]
   rfl
 
-/-- **An action of a ring strictly larger than `ℤ` gives geometric complex multiplication**: an
-element of `R` which is not an integer acts by an endomorphism which is not an integer. -/
+/-- *An action of a ring strictly larger than $`\mathbb{Z}` gives geometric complex multiplication*:
+an element of {lean}`R` which is not an integer acts by an endomorphism which is not an integer. -/
 theorem hasGeometricCM (ι : CMAction R W) {r : R} (hr : r ∉ Set.range ((↑) : ℤ → R)) :
     W.HasGeometricCM :=
   WeierstrassCurve.hasGeometricCM_of_notMem_range_intCast <|
@@ -209,11 +219,11 @@ section IntegrallyClosed
 
 variable {R : Type*} [CommRing R] [IsIntegrallyClosed R]
 
-/-- **An action of an integrally closed ring of full rank is onto the endomorphism ring**: if the
-endomorphism ring of `W` is a finitely generated `ℤ`-module of rank at most that of an integrally
-closed ring `R` acting on `W`, then every endomorphism of `W` comes from `R`. So when the
-endomorphism ring has rank `2`, an action of the ring of integers of an imaginary quadratic field
-is onto it. -/
+/-- *An action of an integrally closed ring of full rank is onto the endomorphism ring*: if the
+endomorphism ring of {lean}`W` is a finitely generated $`\mathbb{Z}`-module of rank at most that of
+an integrally closed ring {lean}`R` acting on {lean}`W`, then every endomorphism of {lean}`W` comes
+from {lean}`R`. So when the endomorphism ring has rank $`2`, an action of the ring of integers of an
+imaginary quadratic field is onto it. -/
 theorem surjective_of_finrank_le [Module.Finite ℤ (Hom W W)] (ι : CMAction R W)
     (h : Module.finrank ℤ (Hom W W) ≤ Module.finrank ℤ R) : Function.Surjective ι := by
   set g := ι.toRingHom.toAddMonoidHom.toIntLinearMap
@@ -228,8 +238,8 @@ theorem surjective_of_finrank_le [Module.Finite ℤ (Hom W W)] (ι : CMAction R 
   obtain ⟨z, hz⟩ := hNf
   exact Hom.mem_range_of_zsmul_mem_range (ι := ι.toRingHom) ι.injective hN ⟨z, hz⟩
 
-/-- **An ordinary curve over a finite field with complex multiplication by an integrally closed
-ring of rank `2` has exactly that endomorphism ring** (Silverman V.3.1, III.9.4): for instance an
+/-- *An ordinary curve over a finite field with complex multiplication by an integrally closed
+ring of rank $`2` has exactly that endomorphism ring* (Silverman V.3.1, III.9.4): for instance an
 action of the ring of integers of an imaginary quadratic field is onto the endomorphism ring. -/
 theorem surjective_of_isOrdinary [Finite F] {p : ℕ} [ExpChar F p] {W : WeierstrassCurve F}
     [W.IsElliptic] (hW : W.IsOrdinary p) (ι : CMAction R W.toAffine)
@@ -249,11 +259,12 @@ open scoped IsMulCommutative
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve.Affine K) [W.IsShortNF]
 
-/-- A square root `i` of `-1`, as a unit with inverse `-i`. -/
+/-- A square root {lean}`i` of $`-1`, as a unit with inverse $`-i`. -/
 private def sqrtNegOneUnit {i : K} (hi : i ^ 2 = -1) : Kˣ :=
   ⟨i, -i, by linear_combination -hi, by linear_combination -hi⟩
 
-/-- The change of variables `(u, r, s, t) = (i, 0, 0, 0)` fixes `y² = x³ + a₄x` when `i² = -1`. -/
+/-- The change of variables $`(u, r, s, t) = (i, 0, 0, 0)` fixes $`y^2 = x^3 + a_4x` when
+$`i^2 = -1`. -/
 private theorem smul_eq_self_of_sq_eq_neg_one (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     (⟨sqrtNegOneUnit hi, 0, 0, 0⟩ : VariableChange K) • W = W := by
   have hi4 : (-i) ^ 4 = 1 := by linear_combination (i ^ 2 - 1) * hi
@@ -262,12 +273,12 @@ private theorem smul_eq_self_of_sq_eq_neg_one (ha₆ : W.a₆ = 0) {i : K} (hi :
 
 variable [W.IsElliptic]
 
-/-- The automorphism `(x, y) ↦ (-x, iy)` of `y² = x³ + a₄x`, as an endomorphism. -/
+/-- The automorphism $`(x, y) \mapsto (-x, iy)` of $`y^2 = x^3 + a_4x`, as an endomorphism. -/
 private noncomputable def sqrtNegOneHom (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     Hom W W :=
   Hom.ofIsogeny (variableChangeIsogeny _ (W.smul_eq_self_of_sq_eq_neg_one ha₆ hi))
 
-/-- The automorphism `(x, y) ↦ (-x, iy)` squares to `[-1]`. -/
+/-- The automorphism $`(x, y) \mapsto (-x, iy)` squares to $`[-1]`. -/
 private theorem sqrtNegOneHom_mul_self (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     W.sqrtNegOneHom ha₆ hi * W.sqrtNegOneHom ha₆ hi = -1 := by
   have hC : (⟨sqrtNegOneUnit hi, 0, 0, 0⟩ * ⟨sqrtNegOneUnit hi, 0, 0, 0⟩ : VariableChange K) =
@@ -279,8 +290,8 @@ private theorem sqrtNegOneHom_mul_self (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 
   simp only [sqrtNegOneHom, Hom.mul_def, Hom.ofIsogeny_comp_ofIsogeny, variableChangeIsogeny_comp,
     hC, variableChangeIsogeny_negVariableChange, Hom.ofIsogeny_negIsogeny]
 
-/-- The ring homomorphism `ℤ[i] →+* End(W)` sending `i` to `(x, y) ↦ (-x, iy)`, through the
-commutative subring generated by that endomorphism. -/
+/-- The ring homomorphism from $`\mathbb{Z}[i]` to $`\operatorname{End}(W)` sending {lean}`i` to
+$`(x, y) \mapsto (-x, iy)`, through the commutative subring generated by that endomorphism. -/
 private noncomputable def gaussianIntHom (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     GaussianInt →+* Hom W W :=
   have := Subring.isMulCommutative_closure (Set.pairwise_singleton (W.sqrtNegOneHom ha₆ hi) Commute)
@@ -292,29 +303,30 @@ private theorem gaussianIntHom_apply (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = 
     (z : GaussianInt) : W.gaussianIntHom ha₆ hi z = z.re + z.im * W.sqrtNegOneHom ha₆ hi := by
   simp [gaussianIntHom]
 
-/-- `ℤ[i]` acts faithfully: `a + bi` acting by zero forces `a² + b² = 0` in the endomorphism ring,
-which has characteristic zero. -/
+/-- $`\mathbb{Z}[i]` acts faithfully: $`a + bi` acting by zero forces $`a^2 + b^2 = 0` in the
+endomorphism ring, which has characteristic zero. -/
 private theorem gaussianIntHom_injective (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     Function.Injective (W.gaussianIntHom ha₆ hi) :=
   have := Subring.isMulCommutative_closure (Set.pairwise_singleton (W.sqrtNegOneHom ha₆ hi) Commute)
   Subtype.val_injective.comp (Zsqrtd.lift_injective _ fun n h => by nlinarith)
 
-/-- **Complex multiplication by the Gaussian integers** on `y² = x³ + a₄x` (Silverman III.4 and
-III.10.1), over a field `K` containing a square root `i` of `-1`: the Gaussian integer `i` acts by
-the automorphism `(x, y) ↦ (-x, iy)` (`WeierstrassCurve.gaussianIntCMAction_sqrtd_mk_C_X` and
-`WeierstrassCurve.gaussianIntCMAction_sqrtd_mk_Y`), whose square is `[-1]`. -/
+/-- *Complex multiplication by the Gaussian integers* on $`y^2 = x^3 + a_4x` (Silverman III.4 and
+III.10.1), over a field {lean}`K` containing a square root {lean}`i` of $`-1`: the Gaussian integer
+{lean}`i` acts by the automorphism $`(x, y) \mapsto (-x, iy)`
+({forward}`WeierstrassCurve.gaussianIntCMAction_sqrtd_mk_C_X` and
+{forward}`WeierstrassCurve.gaussianIntCMAction_sqrtd_mk_Y`), whose square is $`[-1]`. -/
 noncomputable def gaussianIntCMAction (ha₆ : W.a₆ = 0) (i : K) (hi : i ^ 2 = -1) :
     TauCeti.CMAction GaussianInt W :=
   ⟨W.gaussianIntHom ha₆ hi, W.gaussianIntHom_injective ha₆ hi⟩
 
-/-- The Gaussian integer `i` acts by the automorphism `(x, y) ↦ (-x, iy)`. -/
+/-- The Gaussian integer {lean}`i` acts by the automorphism $`(x, y) \mapsto (-x, iy)`. -/
 private theorem gaussianIntCMAction_sqrtd (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     W.gaussianIntCMAction ha₆ i hi Zsqrtd.sqrtd = W.sqrtNegOneHom ha₆ hi := by
   rw [gaussianIntCMAction, TauCeti.CMAction.coe_mk, gaussianIntHom_apply]
   simp
 
 omit [W.IsElliptic] in
-/-- The automorphism `(x, y) ↦ (-x, iy)` pulls `x` back to `-x`. -/
+/-- The automorphism $`(x, y) \mapsto (-x, iy)` pulls $`x` back to $`-x`. -/
 private theorem sqrtNegOneHom_mk_C_X (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     (W.sqrtNegOneHom ha₆ hi).toNonUnitalAlgHom (Affine.CoordinateRing.mk W (C X)) =
       -Affine.genericX W := by
@@ -322,7 +334,7 @@ private theorem sqrtNegOneHom_mk_C_X (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = 
     hi, Affine.genericX_def]
 
 omit [W.IsElliptic] in
-/-- The automorphism `(x, y) ↦ (-x, iy)` pulls `y` back to `iy`. -/
+/-- The automorphism $`(x, y) \mapsto (-x, iy)` pulls $`y` back to $`iy`. -/
 private theorem sqrtNegOneHom_mk_Y (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     (W.sqrtNegOneHom ha₆ hi).toNonUnitalAlgHom (Affine.CoordinateRing.mk W Y) =
       algebraMap K W.FunctionField i * Affine.genericY W := by
@@ -331,20 +343,21 @@ private theorem sqrtNegOneHom_mk_Y (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1
     Odd.neg_pow (n := 3) ⟨1, rfl⟩, ← map_pow, hi3, Affine.genericY_def,
     ← IsScalarTower.algebraMap_apply K W.CoordinateRing W.FunctionField]
 
-/-- **The Gaussian integer `i` pulls `x` back to `-x`.** -/
+/-- *The Gaussian integer {lean}`i` pulls $`x` back to $`-x`.* -/
 theorem gaussianIntCMAction_sqrtd_mk_C_X (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     (W.gaussianIntCMAction ha₆ i hi Zsqrtd.sqrtd).toNonUnitalAlgHom
       (Affine.CoordinateRing.mk W (C X)) = -Affine.genericX W := by
   rw [gaussianIntCMAction_sqrtd, sqrtNegOneHom_mk_C_X]
 
-/-- **The Gaussian integer `i` pulls `y` back to `iy`.** -/
+/-- *The Gaussian integer {lean}`i` pulls $`y` back to $`iy`.* -/
 theorem gaussianIntCMAction_sqrtd_mk_Y (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     (W.gaussianIntCMAction ha₆ i hi Zsqrtd.sqrtd).toNonUnitalAlgHom
       (Affine.CoordinateRing.mk W Y) = algebraMap K W.FunctionField i * Affine.genericY W := by
   rw [gaussianIntCMAction_sqrtd, sqrtNegOneHom_mk_Y]
 
 omit [W.IsElliptic] in
-/-- The automorphism `(x, y) ↦ (-x, iy)` pulls the invariant differential back to `i` times it. -/
+/-- The automorphism $`(x, y) \mapsto (-x, iy)` pulls the invariant differential back to {lean}`i`
+times it. -/
 private theorem pullbackDifferential_sqrtNegOneHom_invariantDifferential (ha₆ : W.a₆ = 0) {i : K}
     (hi : i ^ 2 = -1) :
     (W.sqrtNegOneHom ha₆ hi).pullbackDifferential (Affine.invariantDifferential W) =
@@ -353,10 +366,11 @@ private theorem pullbackDifferential_sqrtNegOneHom_invariantDifferential (ha₆ 
     pullbackDifferential_variableChangeIsogeny_invariantDifferential, sqrtNegOneUnit,
     Units.val_mk]
 
-/-- **`ℤ[i]` acts on the invariant differential through `ℤ[i] → K`, `i ↦ i`**: the Gaussian
-integer `a + bi` pulls the invariant differential `ω` back to `(a + bi) ω`, so the action of
-`ℤ[i]` is normalised with respect to the chosen square root `i` of `-1`, in the sense of
-Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, II.1.1. -/
+/-- *$`\mathbb{Z}[i]` acts on the invariant differential through $`\mathbb{Z}[i] \to K`,
+$`i \mapsto i`*: the Gaussian integer $`a + bi` pulls the invariant differential $`\omega` back to
+$`(a + bi) \omega`, so the action of $`\mathbb{Z}[i]` is normalised with respect to the chosen
+square root {lean}`i` of $`-1`, in the sense of Silverman, _Advanced Topics in the Arithmetic of
+Elliptic Curves_, II.1.1. -/
 theorem pullbackDifferential_gaussianIntCMAction_invariantDifferential (ha₆ : W.a₆ = 0) {i : K}
     (hi : i ^ 2 = -1) (z : GaussianInt) :
     (W.gaussianIntCMAction ha₆ i hi z).pullbackDifferential (Affine.invariantDifferential W) =
@@ -373,9 +387,10 @@ theorem pullbackDifferential_gaussianIntCMAction_invariantDifferential (ha₆ : 
     pullbackDifferential_sqrtNegOneHom_invariantDifferential]
   simp [add_smul, mul_smul, Int.cast_smul_eq_zsmul]
 
-/-- **The curve `y² = x³ + a₄x` has geometric complex multiplication**, over every field `K`
+/-- *The curve $`y^2 = x^3 + a_4x` has geometric complex multiplication*, over every field {lean}`K`
 (Silverman III.10.1): the action of the Gaussian integers is defined over a separable closure of
-`K`, which contains a square root of `-1` since the curve, being elliptic, forces `2 ≠ 0` in `K`. -/
+{lean}`K`, which contains a square root of $`-1` since the curve, being elliptic, forces $`2 \ne 0`
+in {lean}`K`. -/
 theorem hasGeometricCM_of_a₆_eq_zero (ha₆ : W.a₆ = 0) : W.HasGeometricCM := by
   set L := SeparableClosure K
   have h2 : (2 : K) ≠ 0 := fun h2 => by
@@ -391,11 +406,12 @@ theorem hasGeometricCM_of_a₆_eq_zero (ha₆ : W.a₆ = 0) : W.HasGeometricCM :
   rintro ⟨n, hn⟩
   simpa using congrArg Zsqrtd.im hn
 
-/-- **Complex multiplication by `ℤ[i]` makes the endomorphisms non-cyclic.** Over a field `K`
-containing a square root `i` of `-1`, the endomorphisms of `y² = x³ + a₄x` over `K` do not form a
-cyclic group: they contain the faithful image of the Gaussian integers, a free abelian group of
-rank two. So the hypothesis of `TauCeti.Isogeny.Hom.isAddCyclic_of_surjective_intCast` cannot be
-dropped. -/
+/-- *Complex multiplication by $`\mathbb{Z}[i]` makes the endomorphisms non-cyclic.* Over a field
+{lean}`K` containing a square root {lean}`i` of $`-1`, the endomorphisms of $`y^2 = x^3 + a_4x` over
+{lean}`K` do not form a cyclic group: they contain the faithful image of the Gaussian integers, a
+free abelian group of rank two. So the hypothesis of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cyclic")}`TauCeti.Isogeny.Hom.isAddCyclic_of_surjective_intCast`
+cannot be dropped. -/
 theorem not_isAddCyclic_hom_of_a₆_eq_zero (ha₆ : W.a₆ = 0) {i : K} (hi : i ^ 2 = -1) :
     ¬IsAddCyclic (TauCeti.Isogeny.Hom W W) := fun _ ↦
   Zsqrtd.not_isAddCyclic <| isAddCyclic_of_injective

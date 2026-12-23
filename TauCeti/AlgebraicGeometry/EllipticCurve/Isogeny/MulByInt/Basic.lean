@@ -13,101 +13,150 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.TautologicalPoint
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate pullback of multiplication by `n`, for every nonzero `n`
+# The coordinate pullback of multiplication by $`n`, for every nonzero $`n`
 
-`Isogeny/Basic.lean` gives the identity coordinate pullback and `Isogeny/Frobenius/Basic.lean` gives
-the Frobenius one. This file gives `[n]`: multiplication by `n` pulls back to a map
-`W.CoordinateRing →ₐ[F] W.FunctionField` wherever `ψₙ` does not vanish at the generic point.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic` gives the identity coordinate
+pullback and {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Basic`
+gives the Frobenius one. This file gives $`[n]`: multiplication by $`n` pulls back to a map
+{forward_lean (ns := TauCeti.Isogeny)}`W.CoordinateRing →ₐ[F] W.FunctionField`
+wherever $`\psi_n` does not vanish at the generic point.
 
-**That non-vanishing is available for every `n ≠ 0` once the curve is nonsingular**, so this
-file constructs `[n]` in every characteristic, `[p]` in characteristic `p` included. Two lemmas
-discharge it and neither subsumes the other: `psiFunctionField_ne_zero` from `(n : F) ≠ 0`,
-which needs no nonsingularity, and `psiFunctionField_ne_zero_of_Δ_ne_zero` from `W.Δ ≠ 0` and
-`n ≠ 0`, which needs no hypothesis on the characteristic. `mulByIntPullback` itself, and
-everything it is built from, carry neither: they ask for `psiFunctionField W n ≠ 0` directly.
+*That non-vanishing is available for every $`n \ne 0` once the curve is nonsingular*, so this file
+constructs $`[n]` in every characteristic, $`[p]` in characteristic $`p` included. Two lemmas
+discharge it and neither subsumes the other:
+{forward (full := TauCeti.Isogeny.psiFunctionField_ne_zero)}`psiFunctionField_ne_zero` from
+$`(n : F) \ne 0`, which needs no nonsingularity, and
+{forward (full := TauCeti.Isogeny.psiFunctionField_ne_zero_of_Δ_ne_zero)}`psiFunctionField_ne_zero_of_Δ_ne_zero`
+from $`\Delta(W) \ne 0` and $`n \ne 0`, which needs no hypothesis on the characteristic.
+{forward (full := TauCeti.Isogeny.mulByIntPullback)}`mulByIntPullback` itself, and everything it is
+built from, carry neither: they ask for {forward}`TauCeti.Isogeny.psiFunctionField` of $`W` and $`n`
+to be nonzero directly.
 
-The construction is the division-polynomial formula read at the *generic* point. The coordinate
-ring `W.CoordinateRing` is `F[X][Y]` modulo the Weierstrass relation, so the pair `(X, Y)` is
-itself a point of `W` over the function field `W.FunctionField` — the generic point. `n` times
-it has coordinates `φₙ / ψₙ²` and `ωₙ / ψₙ³` by the division-polynomial formulas, and sending
-`X` and `Y` there is exactly a coordinate pullback.
+The construction is the division-polynomial formula read at the _generic_ point. The coordinate ring
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W` is $`F[X][Y]` modulo the Weierstrass
+relation, so the pair $`(X, Y)` is itself a point of $`W` over the function field
+{name}`WeierstrassCurve.Affine.FunctionField` of $`W` — the generic point. $`n` times it has
+coordinates $`\varphi_n / \psi_n^2` and $`\omega_n / \psi_n^3` by the division-polynomial formulas,
+and sending $`X` and $`Y` there is exactly a coordinate pullback.
 
 ## What is not here
 
-The `MapsInfinity` condition, and so `[n]` as an `Isogeny W W`, are not proved here. Neither
-criterion `Isogeny/Basic.lean` offers applies directly: `mapsInfinity_of_pow` wants a fixed
-power of every coordinate function to be pulled back, which is the Frobenius shape and not this
-one, and `mapsInfinity_iff_isEquiv_comap_infinityPlace` wants the induced map of *function
-fields*, which is available only after the pullback below is known injective. That chain —
-injectivity, the function-field map, then the place comparison — is its own topic and its own
-file. Note the order of dependence: `Isogeny/FunctionField.lean` proves transcendence,
-injectivity and the field pullback for *any* isogeny, but each of those consumes
-`mapsInfinity`, so none of them can be used to establish it.
+The {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` condition, and so $`[n]`
+as an {name}`TauCeti.Isogeny` from $`W` to $`W`, are not proved here. Neither criterion
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic` offers applies directly:
+{name (full := TauCeti.CoordinatePullback.mapsInfinity_of_pow)}`mapsInfinity_of_pow` wants a fixed
+power of every coordinate function to be pulled back, which is the Frobenius shape and not this one,
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic")}`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`
+wants the induced map of *function fields*, which is available only after the pullback below is
+known injective. That chain — injectivity, the function-field map, then the place comparison — is
+its own topic and its own file. Note the order of dependence:
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField` proves
+transcendence, injectivity and the field pullback for _any_ isogeny, but each of those consumes
+{name (full := TauCeti.Isogeny.mapsInfinity)}`mapsInfinity`, so none of them can be used to
+establish it.
 
-Every definition here is paired with a `_def` equation lemma, because a `def`'s body is not
-exposed across the module boundary even inside a `public section`: a downstream
-`simp only [mulByIntX]` is rejected with *Expected a definition with an exposed body*. Without
-them the file cannot be computed with from outside at all.
+Every definition here is paired with an equation lemma
+({forward}`TauCeti.Isogeny.psiFunctionField_def`, {forward}`TauCeti.Isogeny.omegaFunctionField_def`,
+{forward}`TauCeti.Isogeny.phiFunctionField_def`, {forward}`TauCeti.Isogeny.psicFunctionField_def`,
+{forward}`TauCeti.Isogeny.mulByIntX_def` and {forward}`TauCeti.Isogeny.mulByIntY_def`), because the
+body of a definition is not exposed across the module boundary even inside a
+{syntax command}`public section`: a downstream
+{tactic}`simp only [mulByIntX]` is rejected with _Expected a definition with an exposed body_.
+Without them the file cannot be computed with from outside at all.
 
-One fact is the whole content here: `equation_mulByInt`, that the pair `(φₙ/ψₙ², ωₙ/ψₙ³)`
-satisfies the equation of the base-changed curve. It is *not* a polynomial identity to be
-checked; it holds because `n • P` is a point of the curve whenever `P` is, which is
-`WeierstrassCurve.zsmul_point_eq_smulEval` at the generic point.
+One fact is the whole content here:
+{forward (full := TauCeti.Isogeny.equation_mulByInt)}`equation_mulByInt`, that the pair
+$`(\varphi_n/\psi_n^2, \omega_n/\psi_n^3)` satisfies the equation of the base-changed curve. It is
+_not_ a polynomial identity to be checked; it holds because $`n \cdot P` is a point of the curve
+whenever $`P` is, which is {name}`WeierstrassCurve.zsmul_point_eq_smulEval` at the generic point.
 
 That the generic point is itself a point of the curve — the other half of the argument — lives
-in `Affine/FunctionField/GenericPoint/Basic.lean` as
-`WeierstrassCurve.Affine.equation_genericX_genericY`,
-since it is about `W` and not about `[n]`.
+in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic` as
+{name}`WeierstrassCurve.Affine.equation_genericX_genericY`,
+since it is about $`W` and not about $`[n]`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.mulByIntX`, `TauCeti.Isogeny.mulByIntY`: the rational expressions
-  `φₙ/ψₙ²` and `ωₙ/ψₙ³`, the coordinates of `[n]` at the generic point where `ψₙ ≠ 0`.
-* `TauCeti.Isogeny.mulByIntPullback`: the coordinate pullback of `[n]`, given `ψₙ ≠ 0`.
-* `TauCeti.Isogeny.mulByIntPullbackOfNeZero`: its specialisation to `n ≠ 0` on an elliptic
-  curve, where the non-vanishing is discharged.
+* {forward}`TauCeti.Isogeny.mulByIntX`, {forward}`TauCeti.Isogeny.mulByIntY`: the rational
+  expressions $`\varphi_n/\psi_n^2` and $`\omega_n/\psi_n^3`, the coordinates of $`[n]` at the
+  generic point where $`\psi_n \ne 0`.
+* {forward}`TauCeti.Isogeny.mulByIntPullback`: the coordinate pullback of $`[n]`, given
+  $`\psi_n \ne 0`.
+* {forward}`TauCeti.Isogeny.mulByIntPullbackOfNeZero`: its specialisation to $`n \ne 0` on an
+  elliptic curve, where the non-vanishing is discharged.
 
-The generic point itself (`genericX`, `genericY`) is not defined here; it
-is `WeierstrassCurve.Affine`'s, in `Affine/FunctionField/GenericPoint/Basic.lean`.
+The generic point itself ({name (full := WeierstrassCurve.Affine.genericX)}`genericX`,
+{name (full := WeierstrassCurve.Affine.genericY)}`genericY`) is not defined here; it is
+{name}`WeierstrassCurve.Affine`'s, in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic`.
 
 ## Main results
 
-* `TauCeti.Isogeny.equation_mulByInt`: the coordinates of `[n]` satisfy the equation of `W` over
-  its function field.
-* `TauCeti.Isogeny.psiFunctionField_two_mul`: `ψ_{2n} = preΨ_{2n} · ψ₂` at the generic point.
-* `TauCeti.Isogeny.psiFunctionField_ne_zero`: `ψₙ` does not vanish at the generic point when
-  `(n : F) ≠ 0`, needing no nonsingularity.
-* `TauCeti.Isogeny.psiFunctionField_ne_zero_of_Δ_ne_zero`: the same conclusion from `W.Δ ≠ 0`
-  and `n ≠ 0`, with no hypothesis on the characteristic. These are the two discharges of
-  `mulByIntPullback`'s hypothesis; neither subsumes the other.
-* `TauCeti.Isogeny.phiFunctionField_eq_algebraMap`: `Φₙ` at the generic point is the image of
-  the univariate `Φₙ`, the companion of `psiFunctionField_sq` for the numerator.
-* `TauCeti.Isogeny.mulByIntX_mul_aeval_ΨSq`: the coordinate identity `[n]*x · ΨSqₙ(x) = Φₙ(x)`
-  at the generic point, where `ψₙ` does not vanish.
-* `TauCeti.Isogeny.mulByIntPullback_mk`: the pullback of an arbitrary class, as evaluation of a
-  bivariate polynomial at `(φₙ/ψₙ², ωₙ/ψₙ³)`, with `TauCeti.Isogeny.mulByIntPullback_X` and
-  `TauCeti.Isogeny.mulByIntPullback_Y` its values on the two coordinates.
-* `TauCeti.Isogeny.tautologicalPoint_mulByIntPullback`: the tautological point of `[n]` is
-  `n • ` the generic point. It lives here, next to the Jacobian-coordinate lemmas it is proved
+* {forward}`TauCeti.Isogeny.equation_mulByInt`: the coordinates of $`[n]` satisfy the equation of
+  $`W` over its function field.
+* {forward}`TauCeti.Isogeny.psiFunctionField_two_mul`:
+  $`\psi_{2n} = \mathrm{pre}\Psi_{2n} \cdot \psi_2` at the generic point.
+* {forward}`TauCeti.Isogeny.psiFunctionField_ne_zero`: $`\psi_n` does not vanish at the generic
+  point when $`(n : F) \ne 0`, needing no nonsingularity.
+* {forward}`TauCeti.Isogeny.psiFunctionField_ne_zero_of_Δ_ne_zero`: the same conclusion from
+  $`\Delta(W) \ne 0` and $`n \ne 0`, with no hypothesis on the characteristic. These are the two
+  discharges of {forward (full := TauCeti.Isogeny.mulByIntPullback)}`mulByIntPullback`'s hypothesis;
+  neither subsumes the other.
+* {forward}`TauCeti.Isogeny.phiFunctionField_eq_algebraMap`: $`\Phi_n` at the generic point is the
+  image of the univariate $`\Phi_n`, the companion of
+  {forward (full := TauCeti.Isogeny.psiFunctionField_sq)}`psiFunctionField_sq` for the numerator.
+* {forward}`TauCeti.Isogeny.mulByIntX_mul_aeval_ΨSq`: the coordinate identity
+  $`[n]^*x \cdot \Psi\mathrm{Sq}_n(x) = \Phi_n(x)` at the generic point, where $`\psi_n` does not
+  vanish.
+* {forward}`TauCeti.Isogeny.mulByIntPullback_mk`: the pullback of an arbitrary class, as evaluation
+  of a bivariate polynomial at $`(\varphi_n/\psi_n^2, \omega_n/\psi_n^3)`, with
+  {forward}`TauCeti.Isogeny.mulByIntPullback_X` and {forward}`TauCeti.Isogeny.mulByIntPullback_Y`
+  its values on the two coordinates.
+* {forward}`TauCeti.Isogeny.tautologicalPoint_mulByIntPullback`: the tautological point of $`[n]` is
+  $`n \cdot` the generic point. It lives here, next to the Jacobian-coordinate lemmas it is proved
   from, which stay private.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 and the
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 and the
   division-polynomial formulas of Exercise 3.7.
-* Adapted from the AINTLIB `HasseWeil` project (Chris Birkbeck),
-  [`HasseWeil/MulByIntPullback.lean`](https://github.com/CBirkbeck/AINTLIB), Apache-2.0, at commit
-  `513e83879e2f8cbc626eb9e04d660e92be16ccba`, declarations `x_gen`, `y_gen`, `W_KE`,
-  `generic_equation`, `Φ_ff`, `ΨSq_ff`, `ψ_ff`, `ω_ff`, `mulByInt_x`, `mulByInt_y`,
-  `mulByInt_xHom`, `mulByInt_weierstrass` and `mulByInt_coordHom`. The source stops at a
-  `RingHom` out of the coordinate ring and then builds its own function-field pullback,
+* Adapted from the AINTLIB HasseWeil project (Chris Birkbeck),
+  [HasseWeil/MulByIntPullback.lean](https://github.com/CBirkbeck/AINTLIB), Apache-2.0, at commit
+  [513e83879e2f8cbc626eb9e04d660e92be16ccba][AINTLIB-513e838], declarations
+  [x\_gen][AINTLIB-42], [y\_gen][AINTLIB-46], [W\_KE][AINTLIB-51],
+  [generic\_equation][AINTLIB-81], [Φ\_ff][AINTLIB-57], [ΨSq\_ff][AINTLIB-60],
+  [ψ\_ff][AINTLIB-63], [ω\_ff][AINTLIB-66], [mulByInt\_x][AINTLIB-70],
+  [mulByInt\_y][AINTLIB-73], [mulByInt\_xHom][AINTLIB-76],
+  [mulByInt\_weierstrass][AINTLIB-276] and [mulByInt\_coordHom][AINTLIB-304]. The source stops
+  at a {name}`RingHom` out of the coordinate ring and then builds its own function-field pullback,
   injectivity and transcendence statements by hand; here the ring hom is upgraded to the
-  `AlgHom` that `TauCeti.CoordinatePullback` already asks for. The source's function-field
-  pullback, injectivity and transcendence are **not** ported and **not** reproved here: they are
-  deferred until `MapsInfinity` is available, because each of the corresponding general results
-  in `Isogeny/FunctionField.lean` consumes it. See "What is not here".
+  {name}`AlgHom` that {name}`TauCeti.CoordinatePullback` already asks for. The source's
+  function-field pullback, injectivity and transcendence are *not* ported and *not* reproved here:
+  they are deferred until {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` is available, because each
+  of the corresponding general results in
+  {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField` consumes it. See
+  "What is not here".
+
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[AINTLIB-42]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L42
+[AINTLIB-46]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L46
+[AINTLIB-51]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L51
+[AINTLIB-57]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L57
+[AINTLIB-60]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L60
+[AINTLIB-63]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L63
+[AINTLIB-66]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L66
+[AINTLIB-70]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L70
+[AINTLIB-73]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L73
+[AINTLIB-76]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L76
+[AINTLIB-81]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L81
+[AINTLIB-276]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L276
+[AINTLIB-304]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean#L304
 -/
 
 public section
@@ -122,74 +171,79 @@ variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
 namespace Isogeny
 
-/-- The image of the division polynomial `ψₙ` in the function field, i.e. `ψₙ` evaluated at the
-generic point. Its non-vanishing is the hypothesis every construction below carries. -/
+/-- The image of the division polynomial $`\psi_n` in the function field, i.e. $`\psi_n` evaluated
+at the generic point. Its non-vanishing is the hypothesis every construction below carries. -/
 noncomputable def psiFunctionField (n : ℤ) : W.FunctionField :=
   algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ψ n))
 
-/-- The image of the division polynomial `ωₙ` in the function field. -/
+/-- The image of the division polynomial $`\omega_n` in the function field. -/
 noncomputable def omegaFunctionField (n : ℤ) : W.FunctionField :=
   algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ω n))
 
-/-- The image of the division polynomial `φₙ` in the function field. -/
+/-- The image of the division polynomial $`\varphi_n` in the function field. -/
 noncomputable def phiFunctionField (n : ℤ) : W.FunctionField :=
   algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.φ n))
 
-/-- The image of the complementary division polynomial `ψcₙ` in the function field. It is the
-numerator of the pullback of `2y + a₁x + a₃` along `[n]`, by the defining identity `ω_spec`. -/
+/-- The image of the complementary division polynomial $`\psi c_n` in the function field. It is the
+numerator of the pullback of $`2y + a_1x + a_3` along $`[n]`, by the defining identity
+{name}`ω_spec`. -/
 noncomputable def psicFunctionField (n : ℤ) : W.FunctionField :=
   algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ψc n))
 
-/-- The rational division-polynomial expression `φₙ / ψₙ²`.
+/-- The rational division-polynomial expression $`\varphi_n / \psi_n^2`.
 
-This is the `x`-coordinate of `[n]` at the generic point exactly when `ψₙ` does not vanish
-there; at a zero of `ψₙ` the quotient is junk, since `[n]` sends that point to infinity, which
-has no affine coordinate. Every result about it below therefore carries `ψₙ ≠ 0`. -/
+This is the $`x`-coordinate of $`[n]` at the generic point exactly when $`\psi_n` does not vanish
+there; at a zero of $`\psi_n` the quotient is junk, since $`[n]` sends that point to infinity, which
+has no affine coordinate. Every result about it below therefore carries $`\psi_n \ne 0`. -/
 noncomputable def mulByIntX (n : ℤ) : W.FunctionField :=
   phiFunctionField W n / psiFunctionField W n ^ 2
 
-/-- The rational division-polynomial expression `ωₙ / ψₙ³`, the `y`-coordinate of `[n]` at the
-generic point under the same proviso as `mulByIntX`: exactly when `ψₙ` does not vanish there. -/
+/-- The rational division-polynomial expression $`\omega_n / \psi_n^3`, the $`y`-coordinate of
+$`[n]` at the generic point under the same proviso as {name}`mulByIntX`: exactly when $`\psi_n` does
+not vanish there. -/
 noncomputable def mulByIntY (n : ℤ) : W.FunctionField :=
   omegaFunctionField W n / psiFunctionField W n ^ 3
 
-/-- **The defining equation of `psiFunctionField`.** -/
+/-- *The defining equation of {name}`psiFunctionField`.* -/
 theorem psiFunctionField_def (n : ℤ) : psiFunctionField W n =
     algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ψ n)) := (rfl)
 
-/-- **The defining equation of `omegaFunctionField`.** -/
+/-- *The defining equation of {name}`omegaFunctionField`.* -/
 theorem omegaFunctionField_def (n : ℤ) : omegaFunctionField W n =
     algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ω n)) := (rfl)
 
-/-- **The defining equation of `phiFunctionField`.** -/
+/-- *The defining equation of {name}`phiFunctionField`.* -/
 theorem phiFunctionField_def (n : ℤ) : phiFunctionField W n =
     algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.φ n)) := (rfl)
 
-/-- **The defining equation of `psicFunctionField`.** -/
+/-- *The defining equation of {name}`psicFunctionField`.* -/
 theorem psicFunctionField_def (n : ℤ) : psicFunctionField W n =
     algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (W.ψc n)) := (rfl)
 
-/-- **`Φₙ` at the generic point is the image of the univariate `Φₙ`.** -/
+/-- *$`\Phi_n` at the generic point is the image of the univariate $`\Phi_n`.* -/
 theorem phiFunctionField_eq_algebraMap (n : ℤ) :
     phiFunctionField W n = algebraMap F[X] W.FunctionField (W.Φ n) := by
   rw [phiFunctionField_def, Affine.CoordinateRing.mk_φ,
     WeierstrassCurve.Affine.CoordinateRing.mk_C_eq_algebraMap,
     ← IsScalarTower.algebraMap_apply]
 
-/-- **The defining equation of `mulByIntX`**: the `x`-coordinate of `[n]` is `φₙ / ψₙ²`. -/
+/-- *The defining equation of {name}`mulByIntX`*: the $`x`-coordinate of $`[n]` is
+$`\varphi_n / \psi_n^2`. -/
 theorem mulByIntX_def (n : ℤ) :
     mulByIntX W n = phiFunctionField W n / psiFunctionField W n ^ 2 := (rfl)
 
-/-- **The defining equation of `mulByIntY`**: the `y`-coordinate of `[n]` is `ωₙ / ψₙ³`. -/
+/-- *The defining equation of {name}`mulByIntY`*: the $`y`-coordinate of $`[n]` is
+$`\omega_n / \psi_n^3`. -/
 theorem mulByIntY_def (n : ℤ) :
     mulByIntY W n = omegaFunctionField W n / psiFunctionField W n ^ 3 := (rfl)
 
-/-- The `Z`-coordinate of the Jacobian triple of `[n]` at the generic point is `ψₙ`.
+/-- The $`Z`-coordinate of the Jacobian triple of $`[n]` at the generic point is $`\psi_n`.
 
-Private, like the two below: all three are `rw`-lemmas for `equation_mulByInt` and
-`tautologicalPoint_mulByIntPullback`, which are the public statements of what they add up to.
-They are not `@[simp]` either — `smulEval` is an `abbrev`, so `simp` unfolds the left-hand side
-through `Function.comp_apply` and `map_ψ` before these could fire, and `simpNF` rejects them. -/
+Private, like the two below: all three are {tactic}`rw`-lemmas for {forward}`equation_mulByInt` and
+{forward}`tautologicalPoint_mulByIntPullback`, which are the public statements of what they add up
+to. They are not {attr}`@[simp]` either — {name}`smulEval` is an {kw}`abbrev`, so {tactic}`simp`
+unfolds the left-hand side through {name}`Function.comp_apply` and {name}`map_ψ` before these could
+fire, and the {name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects them. -/
 private theorem smulEval_genericPoint_Z (n : ℤ) :
   smulEval (W⁄W.FunctionField).toAffine W.genericX W.genericY n 2 =
       psiFunctionField W n := by
@@ -199,7 +253,8 @@ private theorem smulEval_genericPoint_Z (n : ℤ) :
   rw [map_ψ, psiFunctionField]
   exact Affine.evalEval_genericX_genericY W (W.ψ n)
 
-/-- The `X`-coordinate of the Jacobian triple of `[n]` at the generic point is `φₙ`. -/
+/-- The {name}`X`-coordinate of the Jacobian triple of $`[n]` at the generic point is $`\varphi_n`.
+-/
 private theorem smulEval_genericPoint_X (n : ℤ) :
     smulEval (W⁄W.FunctionField).toAffine W.genericX W.genericY n 0 =
       phiFunctionField W n := by
@@ -209,7 +264,7 @@ private theorem smulEval_genericPoint_X (n : ℤ) :
   rw [map_φ, phiFunctionField]
   exact Affine.evalEval_genericX_genericY W (W.φ n)
 
-/-- The `Y`-coordinate of the Jacobian triple of `[n]` at the generic point is `ωₙ`. -/
+/-- The $`Y`-coordinate of the Jacobian triple of $`[n]` at the generic point is $`\omega_n`. -/
 private theorem smulEval_genericPoint_Y (n : ℤ) :
     smulEval (W⁄W.FunctionField).toAffine W.genericX W.genericY n 1 =
       omegaFunctionField W n := by
@@ -219,16 +274,18 @@ private theorem smulEval_genericPoint_Y (n : ℤ) :
   rw [map_ω, omegaFunctionField]
   exact Affine.evalEval_genericX_genericY W (W.ω n)
 
-/-- `ψₙ² = ΨSqₙ` in the function field: the division polynomial's square is the univariate
-`ΨSq`, already known in the coordinate ring as `mk_ψ` followed by `mk_Ψ_sq`. -/
+/-- $`\psi_n^2 = \Psi\mathrm{Sq}_n` in the function field: the division polynomial's square is the
+univariate {name}`ΨSq`, already known in the coordinate ring as
+{name (full := WeierstrassCurve.Affine.CoordinateRing.mk_ψ)}`mk_ψ` followed by
+{name (full := WeierstrassCurve.Affine.CoordinateRing.mk_Ψ_sq)}`mk_Ψ_sq`. -/
 @[simp]
 theorem psiFunctionField_sq (n : ℤ) : psiFunctionField W n ^ 2 =
       algebraMap W.CoordinateRing W.FunctionField (Affine.CoordinateRing.mk W (C (W.ΨSq n))) := by
   rw [psiFunctionField, ← map_pow, Affine.CoordinateRing.mk_ψ, Affine.CoordinateRing.mk_Ψ_sq]
 
-/-- **`ψ_{2n} = preΨ_{2n} · ψ₂` at the generic point.** `Ψ` at an even argument is
-`C (preΨ) * ψ₂`, and `ψ` and `Ψ` agree in the coordinate ring, so an even-indexed
-`psiFunctionField` splits off its `preΨ` factor. -/
+/-- *$`\psi_{2n} = \mathrm{pre}\Psi_{2n} \cdot \psi_2` at the generic point.* $`\Psi` at an even
+argument is {lean}`C (W.preΨ (2 * n)) * W.ψ₂`, and $`\psi` and $`\Psi` agree in the coordinate ring,
+so an even-indexed {name}`psiFunctionField` splits off its {name}`preΨ` factor. -/
 theorem psiFunctionField_two_mul (n : ℤ) :
     psiFunctionField W (2 * n) =
       algebraMap F[X] W.FunctionField (W.preΨ (2 * n)) * psiFunctionField W 2 := by
@@ -239,32 +296,33 @@ theorem psiFunctionField_two_mul (n : ℤ) :
   simp only [even_two_mul, ite_true, map_mul, Affine.CoordinateRing.mk_C_eq_algebraMap,
     ← IsScalarTower.algebraMap_apply]
 
-/-- **`Φₙ` at the generic point is `φₙ`**: the univariate division polynomial evaluated at the
-generic coordinate is its image in the function field. -/
+/-- *$`\Phi_n` at the generic point is $`\varphi_n`*: the univariate division polynomial evaluated
+at the generic coordinate is its image in the function field. -/
 @[simp]
 theorem aeval_genericX_Φ (n : ℤ) : aeval W.genericX (W.Φ n) = phiFunctionField W n := by
   rw [phiFunctionField_eq_algebraMap, W.algebraMap_eq_aeval_genericX]
 
-/-- **`ΨSqₙ` at the generic point is `ψₙ²`.** -/
+/-- *$`\Psi\mathrm{Sq}_n` at the generic point is $`\psi_n^2`.* -/
 @[simp]
 theorem aeval_genericX_ΨSq (n : ℤ) : aeval W.genericX (W.ΨSq n) = psiFunctionField W n ^ 2 := by
   rw [psiFunctionField_sq, WeierstrassCurve.Affine.CoordinateRing.mk_C_eq_algebraMap,
     ← IsScalarTower.algebraMap_apply F[X] W.CoordinateRing W.FunctionField,
     W.algebraMap_eq_aeval_genericX]
 
-/-- **The coordinate identity at the generic point**: `[n]*x · ΨSqₙ(x) = Φₙ(x)`. -/
+/-- *The coordinate identity at the generic point*:
+$`[n]^*x \cdot \Psi\mathrm{Sq}_n(x) = \Phi_n(x)`. -/
 theorem mulByIntX_mul_aeval_ΨSq (n : ℤ) (hn : psiFunctionField W n ≠ 0) :
     mulByIntX W n * aeval W.genericX (W.ΨSq n) = aeval W.genericX (W.Φ n) := by
   rw [aeval_genericX_Φ, aeval_genericX_ΨSq, mulByIntX_def]
   exact div_mul_cancel₀ _ (pow_ne_zero 2 hn)
 
-/-- **The coordinates of `[n]` satisfy the equation of `W` over its function field.**
+/-- *The coordinates of $`[n]` satisfy the equation of {lean}`W` over its function field.*
 
-This is the fact that makes `[n]` a coordinate pullback at all, and it is *not* a polynomial
-identity: it holds because `n • P` is again a point of the curve whenever `P` is. Concretely,
-`zsmul_point_eq_smulEval` identifies `n • (generic point)` with the Jacobian class of
-`(φₙ : ωₙ : ψₙ)`, that class is nonsingular because it is a point, and `ψₙ ≠ 0` lets it be read
-in affine coordinates — where it becomes exactly this equation. -/
+This is the fact that makes $`[n]` a coordinate pullback at all, and it is _not_ a polynomial
+identity: it holds because $`n \cdot P` is again a point of the curve whenever $`P` is. Concretely,
+{name}`zsmul_point_eq_smulEval` identifies $`n \cdot (\text{generic point})` with the Jacobian class
+of $`(\varphi_n : \omega_n : \psi_n)`, that class is nonsingular because it is a point, and
+$`\psi_n \ne 0` lets it be read in affine coordinates — where it becomes exactly this equation. -/
 theorem equation_mulByInt [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     (W⁄W.FunctionField).toAffine.Equation (mulByIntX W n) (mulByIntY W n) := by
   have hns := W.nonsingular_genericX_genericY
@@ -277,9 +335,9 @@ theorem equation_mulByInt [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n �
   rwa [smulEval_genericPoint_X, smulEval_genericPoint_Y, smulEval_genericPoint_Z,
     ← mulByIntX_def, ← mulByIntY_def] at hJ
 
-/-- If `ψₙ` vanishes at the generic point then `ΨSqₙ` is the zero polynomial. Both discharge
-lemmas below reduce to this and then cite a non-vanishing of `ΨSqₙ`; they differ only in which
-one, so the transport through the coordinate ring lives here once. -/
+/-- If $`\psi_n` vanishes at the generic point then $`\Psi\mathrm{Sq}_n` is the zero polynomial.
+Both discharge lemmas below reduce to this and then cite a non-vanishing of $`\Psi\mathrm{Sq}_n`;
+they differ only in which one, so the transport through the coordinate ring lives here once. -/
 private theorem ΨSq_eq_zero_of_psiFunctionField_eq_zero {n : ℤ}
     (h : psiFunctionField W n = 0) : W.ΨSq n = 0 := by
   have hzero : algebraMap W.CoordinateRing W.FunctionField
@@ -290,59 +348,63 @@ private theorem ΨSq_eq_zero_of_psiFunctionField_eq_zero {n : ℤ}
     ((FaithfulSMul.algebraMap_injective W.CoordinateRing W.FunctionField
       (hzero.trans (map_zero _).symm)).trans (map_zero _).symm)
 
-/-- **`ψₙ` does not vanish at the generic point** when the image of `n` in `F` is nonzero.
+/-- *$`\psi_n` does not vanish at the generic point* when the image of {lean}`n` in {lean}`F` is
+nonzero.
 
-The hypothesis is on `n` in `F`, not on `n` in `ℤ`: in characteristic `p` it excludes `n = p`.
-It asks nothing about nonsingularity, which is what keeps it useful where
-`psiFunctionField_ne_zero_of_Δ_ne_zero` does not apply; neither of the two subsumes the other.
-The restriction is inherited from `Mathlib.ΨSq_ne_zero`, and every non-vanishing lemma in
-Mathlib's division-polynomial development is conditional the same way — `preΨ_ne_zero`,
-`ΨSq_ne_zero`, `Ψ₃_ne_zero`, `preΨ₄_ne_zero` — because each is proved from a leading coefficient
-(`(W.ΨSq n).coeff (n.natAbs ^ 2 - 1) = n ^ 2`), exactly what vanishes when `p ∣ n`. -/
+The hypothesis is on {lean}`n` in {lean}`F`, not on {lean}`n` in $`\mathbb{Z}`: in characteristic
+$`p` it excludes $`n = p`. It asks nothing about nonsingularity, which is what keeps it useful where
+{forward}`psiFunctionField_ne_zero_of_Δ_ne_zero` does not apply; neither of the two subsumes the
+other. The restriction is inherited from Mathlib's {name}`WeierstrassCurve.ΨSq_ne_zero`, and every
+non-vanishing lemma in Mathlib's division-polynomial development is conditional the same way —
+{name}`preΨ_ne_zero`, {name}`ΨSq_ne_zero`, {name}`Ψ₃_ne_zero`, {name}`preΨ₄_ne_zero` — because each
+is proved from a leading coefficient ({lean}`(W.ΨSq n).coeff (n.natAbs ^ 2 - 1) = n ^ 2`), exactly
+what vanishes when $`p \mid n`. -/
 theorem psiFunctionField_ne_zero {n : ℤ} (hn : (n : F) ≠ 0) : psiFunctionField W n ≠ 0 :=
   fun h ↦ WeierstrassCurve.ΨSq_ne_zero W hn (ΨSq_eq_zero_of_psiFunctionField_eq_zero W h)
 
-/-- **`ψₙ` does not vanish at the generic point of a nonsingular curve, for every `n ≠ 0`** — in
-every characteristic, `p ∣ n` included.
+/-- *$`\psi_n` does not vanish at the generic point of a nonsingular curve, for every $`n \ne 0`* —
+in every characteristic, $`p \mid n` included.
 
-This is the characteristic-free discharge of `mulByIntPullback`'s hypothesis, and it is what lets
-this file construct `[p]` in characteristic `p`. It trades the condition on the characteristic for
-nonsingularity: `ΨSq_ne_zero_of_Δ_ne_zero` gets `ΨSqₙ ≠ 0` from `W.Δ ≠ 0` by way of
-`IsCoprime (W.Φ n) (W.ΨSq n)` (Silverman, Exercise III.3.7), which reads the non-vanishing off
-coprimality rather than off a leading coefficient. `Δ ≠ 0` is stated as a hypothesis rather than
-taken as `[W.IsElliptic]` so that the lemma matches its supplier; `mulByIntPullbackOfNeZero`
-supplies it from the instance. -/
+This is the characteristic-free discharge of {forward}`mulByIntPullback`'s hypothesis, and it is
+what lets this file construct $`[p]` in characteristic $`p`. It trades the condition on the
+characteristic for nonsingularity: {name}`ΨSq_ne_zero_of_Δ_ne_zero` gets $`\Psi\mathrm{Sq}_n \ne 0`
+from {lean}`W.Δ ≠ 0` by way of {lean}`IsCoprime (W.Φ n) (W.ΨSq n)` (Silverman, Exercise III.3.7),
+which reads the non-vanishing off coprimality rather than off a leading coefficient. $`\Delta \ne 0`
+is stated as a hypothesis rather than taken as {lean}`[W.IsElliptic]` so that the lemma matches its
+supplier; {forward}`mulByIntPullbackOfNeZero` supplies it from the instance. -/
 theorem psiFunctionField_ne_zero_of_Δ_ne_zero (hΔ : W.Δ ≠ 0) {n : ℤ} (hn : n ≠ 0) :
     psiFunctionField W n ≠ 0 :=
   fun h ↦ WeierstrassCurve.ΨSq_ne_zero_of_Δ_ne_zero W hΔ hn
     (ΨSq_eq_zero_of_psiFunctionField_eq_zero W h)
 
-/-- **The coordinate pullback of `[n]`.** The point `(φₙ/ψₙ², ωₙ/ψₙ³)` over `W.FunctionField`,
-which `equation_mulByInt` says lies on `W`, defines a pullback through
-`WeierstrassCurve.Affine.CoordinateRing.evalAlgHom`.
+/-- *The coordinate pullback of $`[n]`.* The point $`(\varphi_n/\psi_n^2, \omega_n/\psi_n^3)` over
+{lean}`W.FunctionField`, which {name}`equation_mulByInt` says lies on {lean}`W`, defines a pullback
+through {name}`WeierstrassCurve.Affine.CoordinateRing.evalAlgHom`.
 
-The hypothesis is the weakest one the construction uses: `ψₙ` must not vanish at the generic
-point, which is what makes `φₙ/ψₙ²` and `ωₙ/ψₙ³` defined. Two lemmas discharge it —
-`psiFunctionField_ne_zero` and `psiFunctionField_ne_zero_of_Δ_ne_zero` — and
-`mulByIntPullbackOfNeZero` is the packaged form. -/
+The hypothesis is the weakest one the construction uses: $`\psi_n` must not vanish at the generic
+point, which is what makes $`\varphi_n/\psi_n^2` and $`\omega_n/\psi_n^3` defined. Two lemmas
+discharge it — {name}`psiFunctionField_ne_zero` and {name}`psiFunctionField_ne_zero_of_Δ_ne_zero` —
+and {forward}`mulByIntPullbackOfNeZero` is the packaged form. -/
 noncomputable def mulByIntPullback [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     CoordinatePullback W W :=
   Affine.CoordinateRing.evalAlgHom (equation_mulByInt W hn)
 
-/-- **The coordinate pullback of `[n]` for every `n ≠ 0`**, the non-vanishing hypothesis of
-`mulByIntPullback` being discharged by `psiFunctionField_ne_zero_of_Δ_ne_zero`. This is the
-specialisation to use unless you can supply `ψₙ ≠ 0` yourself.
+/-- *The coordinate pullback of $`[n]` for every $`n \ne 0`*, the non-vanishing hypothesis of
+{name}`mulByIntPullback` being discharged by {name}`psiFunctionField_ne_zero_of_Δ_ne_zero`. This is
+the specialisation to use unless you can supply $`\psi_n \ne 0` yourself.
 
-The hypothesis is on `n` in `ℤ`, so this does give `[p]` in characteristic `p`. Nonsingularity
-comes from the `[W.IsElliptic]` instance the definition already carried, which is why taking
-`n ≠ 0` here is a strict weakening of the earlier `(n : F) ≠ 0` and costs nothing. -/
+The hypothesis is on {lean}`n` in $`\mathbb{Z}`, so this does give $`[p]` in characteristic $`p`.
+Nonsingularity comes from the {lean}`[W.IsElliptic]` instance the definition already carried, which
+is why taking $`n \ne 0` here is a strict weakening of the earlier $`(n : F) \ne 0` and costs
+nothing. -/
 noncomputable abbrev mulByIntPullbackOfNeZero [W.IsElliptic] {n : ℤ} (hn : n ≠ 0) :
     CoordinatePullback W W :=
   mulByIntPullback W (psiFunctionField_ne_zero_of_Δ_ne_zero W W.isUnit_Δ.ne_zero hn)
 
-/-- **The pullback of `[n]` on an arbitrary class**: the class of a bivariate polynomial `p` goes
-to `p` evaluated at `(φₙ/ψₙ², ωₙ/ψₙ³)` over the function field. This is the general evaluation
-rule; `mulByIntPullback_X` and `mulByIntPullback_Y` are its two special cases. -/
+/-- *The pullback of $`[n]` on an arbitrary class*: the class of a bivariate polynomial {lean}`p`
+goes to {lean}`p` evaluated at $`(\varphi_n/\psi_n^2, \omega_n/\psi_n^3)` over the function field.
+This is the general evaluation rule; {forward}`mulByIntPullback_X` and {forward}`mulByIntPullback_Y`
+are its two special cases. -/
 @[simp]
 theorem mulByIntPullback_mk [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) (p : F[X][Y]) :
     mulByIntPullback W hn (Affine.CoordinateRing.mk W p) =
@@ -350,17 +412,17 @@ theorem mulByIntPullback_mk [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n 
         (mulByIntY W n) :=
   Affine.CoordinateRing.evalAlgHom_mk _ p
 
-/-- The pullback of `[n]` sends the class of `X` to `φₙ/ψₙ²`.
+/-- The pullback of $`[n]` sends the class of {name}`X` to $`\varphi_n/\psi_n^2`.
 
-Stated with `AdjoinRoot.of`, not `algebraMap F[X] W.CoordinateRing`, because
-`AdjoinRoot.algebraMap_eq` is itself a `simp` lemma: a goal mentioning the class of `X` is
-already normalised this way by the time this fires. -/
+Stated with {name}`AdjoinRoot.of`, not {lean}`algebraMap F[X] W.CoordinateRing`, because
+{name}`AdjoinRoot.algebraMap_eq` is itself a {tactic}`simp` lemma: a goal mentioning the class of
+{name}`X` is already normalised this way by the time this fires. -/
 @[simp]
 theorem mulByIntPullback_X [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     mulByIntPullback W hn (AdjoinRoot.of W.polynomial X) = mulByIntX W n := by
   simp [mulByIntPullback]
 
-/-- The pullback of `[n]` sends the class of `Y` to `ωₙ/ψₙ³`. -/
+/-- The pullback of $`[n]` sends the class of $`Y` to $`\omega_n/\psi_n^3`. -/
 @[simp]
 theorem mulByIntPullback_Y [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     mulByIntPullback W hn (AdjoinRoot.root W.polynomial) = mulByIntY W n := by
@@ -370,7 +432,7 @@ section TautologicalPoint
 
 open _root_.WeierstrassCurve.Affine
 
-/-- **The tautological point of `[n]` is `n` times the generic point.** -/
+/-- *The tautological point of $`[n]` is {lean}`n` times the generic point.* -/
 @[simp]
 theorem tautologicalPoint_mulByIntPullback [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) :

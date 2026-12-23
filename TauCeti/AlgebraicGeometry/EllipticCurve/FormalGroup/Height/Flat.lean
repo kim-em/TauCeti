@@ -12,67 +12,78 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Smooth
 import TauCeti.RingTheory.Regular.Flat
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landweber regularity of Weierstrass curves with flat classifying map
 
-Let `A = ℤ[a₁, a₂, a₃, a₄, a₆]` and let `M_cub = [Spec A / G]` be the stack of Weierstrass cubics,
-the quotient of `Spec A` by the group scheme `G = Spec ℤ[u, u⁻¹, r, s, t]` of changes of variables.
-A Weierstrass curve `W` over a commutative ring `R` classifies a map `Spec R → M_cub`. Its pullback
-along the atlas `Spec A → M_cub` is `Spec R × G = Spec R[u, u⁻¹, r, s, t]`, the scheme of changes
-of variables `C` of `W`, and the projection to `Spec A` sends `C` to the target `C • W`. On rings
-it is the specialization `A → R[u, u⁻¹, r, s, t]` of the universal curve to `C • W` for the
-universal change `C` (`TauCeti.WeierstrassChange.ChangeRing.universalChange`). Since the atlas is
-faithfully flat, `Spec R → M_cub` is flat exactly when this ring homomorphism is flat. For a curve
-over which `(c₄, Δ)` generates the unit ideal, the map lands in the open substack `Mbar_ell`, and
-this is flatness of `Spec R → Mbar_ell`.
+Let $`A = \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` and let
+$`M_{\mathrm{cub}} = [\operatorname{Spec} A / G]` be the stack of Weierstrass cubics, the quotient
+of $`\operatorname{Spec} A` by the group scheme
+$`G = \operatorname{Spec} \mathbb{Z}[u, u^{-1}, r, s, t]` of changes of variables. A Weierstrass
+curve $`W` over a commutative ring $`R` classifies a map
+$`\operatorname{Spec} R \to M_{\mathrm{cub}}`. Its pullback along the atlas
+$`\operatorname{Spec} A \to M_{\mathrm{cub}}` is
+$`\operatorname{Spec} R \times G = \operatorname{Spec} R[u, u^{-1}, r, s, t]`, the scheme of changes
+of variables $`C` of $`W`, and the projection to $`\operatorname{Spec} A` sends $`C` to the target
+$`C \cdot W`. On rings it is the specialization $`A \to R[u, u^{-1}, r, s, t]` of the universal
+curve to $`C \cdot W` for the universal change $`C`
+({name}`TauCeti.WeierstrassChange.ChangeRing.universalChange`). Since the atlas is faithfully flat,
+$`\operatorname{Spec} R \to M_{\mathrm{cub}}` is flat exactly when this ring homomorphism is flat.
+For a curve over which $`(c_4, \Delta)` generates the unit ideal, the map lands in the open substack
+$`\overline{M}_{\mathrm{ell}}`, and this is flatness of
+$`\operatorname{Spec} R \to \overline{M}_{\mathrm{ell}}`.
 
-This file proves Landweber's regularity conditions in heights `0` and `1` for such a curve: `p` is
-a non-zero-divisor on `R` and `v₁` is a non-zero-divisor on `R ⧸ p`, for every prime `p`. Here
-`v₁` is the coefficient of `Tᵖ` in the `p`-series of the formal group of `W`; equivalently, the
-same holds for the Hasse invariant `A_W`, the coefficient of `Tᵖ⁻¹` in its invariant differential.
+This file proves Landweber's regularity conditions in heights $`0` and $`1` for such a curve: $`p`
+is a non-zero-divisor on $`R` and $`v_1` is a non-zero-divisor on $`R / p`, for every prime $`p`.
+Here $`v_1` is the coefficient of $`T^p` in the $`p`-series of the formal group of $`W`;
+equivalently, the same holds for the Hasse invariant $`A_W`, the coefficient of $`T^{p-1}` in its
+invariant differential.
 
-The proof transports the regularity of `(p, A)` for the universal curve
-(`WeierstrassCurve.Universal.isRegular_natCast_coeff_invariantDifferential`) in three steps.
-* Flat base change along `A → R[u, u⁻¹, r, s, t]` makes `(p, A_{C • W})` weakly regular on
-  `R[u, u⁻¹, r, s, t]`. This step holds for any curve whose specialization map from `A` is flat
-  (`WeierstrassCurve.isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat`).
-* The second height ideal `(p, A_W)` does not depend on the Weierstrass equation
-  (`WeierstrassCurve.VariableChange.heightIdeal_formalGroup_variableChange`), so `(p, A_W)` is
-  weakly regular on `R[u, u⁻¹, r, s, t]` as well
-  (`RingTheory.Sequence.isWeaklyRegular_append_singleton_iff_of_ofList_eq`).
-* The ring `R[u, u⁻¹, r, s, t]` is faithfully flat over `R`, so `(p, A_W)` is weakly regular on `R`
-  (`RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff_of_faithfullyFlat`).
+The proof transports the regularity of $`(p, A)` for the universal curve
+({name}`WeierstrassCurve.Universal.isRegular_natCast_coeff_invariantDifferential`) in three steps.
+* Flat base change along $`A \to R[u, u^{-1}, r, s, t]` makes $`(p, A_{C \cdot W})` weakly regular
+  on $`R[u, u^{-1}, r, s, t]`. This step holds for any curve whose specialization map from $`A` is
+  flat ({name}`WeierstrassCurve.isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat`).
+* The second height ideal $`(p, A_W)` does not depend on the Weierstrass equation
+  ({name}`WeierstrassCurve.VariableChange.heightIdeal_formalGroup_variableChange`), so $`(p, A_W)`
+  is weakly regular on $`R[u, u^{-1}, r, s, t]` as well
+  ({name}`RingTheory.Sequence.isWeaklyRegular_append_singleton_iff_of_ofList_eq`).
+* The ring $`R[u, u^{-1}, r, s, t]` is faithfully flat over $`R`, so $`(p, A_W)` is weakly regular
+  on $`R` ({name}`RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff_of_faithfullyFlat`).
 
-Regularity of a characteristic-`p` curve fails, since `p = 0` on `R`, even for an ordinary elliptic
-curve; the hypothesis is flatness of the classifying map, not smoothness of the curve. For the
-universal curve, the projection from the atlas pullback `Spec A[u, u⁻¹, r, s, t]` to `Spec A` is
-induced by the right unit of the Weierstrass Hopf algebroid. The right unit is flat
-(`TauCeti.WeierstrassHopfAlgebroid.flat_rightUnit`), so the classifying map of the universal curve
-is flat.
+Regularity of a characteristic-$`p` curve fails, since $`p = 0` on $`R`, even for an ordinary
+elliptic curve; the hypothesis is flatness of the classifying map, not smoothness of the curve. For
+the universal curve, the projection from the atlas pullback
+$`\operatorname{Spec} A[u, u^{-1}, r, s, t]` to $`\operatorname{Spec} A` is induced by the right
+unit of the Weierstrass Hopf algebroid. The right unit is flat
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Groupoid")}`TauCeti.WeierstrassHopfAlgebroid.flat_rightUnit`),
+so the classifying map of the universal curve is flat.
 
-When the third height ideal `I₃` is the unit ideal at every prime, for instance for an elliptic
+When the third height ideal $`I_3` is the unit ideal at every prime, for instance for an elliptic
 curve, the full Landweber condition, in all heights, is
-`isLandweberRegular_formalGroup_of_heightIdeal_three_eq_top_of_flat_universalChange` in
-`WeierstrassCurve`, in `TauCeti/AlgebraicGeometry/EllipticCurve/FormalGroup/Height/Landweber.lean`.
-The results here do not assume that the discriminant is a unit, so they apply over the base `R` of
-a flatly classified family of Weierstrass curves that may have nodal fibres, not over the
-individual fibres.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Landweber")}`WeierstrassCurve.isLandweberRegular_formalGroup_of_heightIdeal_three_eq_top_of_flat_universalChange`
+in {name}`WeierstrassCurve`, in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Landweber`. The results
+here do not assume that the discriminant is a unit, so they apply over the base $`R` of a flatly
+classified family of Weierstrass curves that may have nodal fibres, not over the individual fibres.
 
 ## Main results
 
-* `WeierstrassCurve.isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat_universalChange`:
-  if the classifying map of `W` is flat, then `(p, A_W)` is a weakly regular sequence on `R`.
-* `WeierstrassCurve.isWeaklyRegular_natCast_coeff_nsmulSeries_of_flat_universalChange`: if the
-  classifying map of `W` is flat, then `(p, v₁)` is a weakly regular sequence on `R`.
+* {forward}`WeierstrassCurve.isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat_universalChange`:
+  if the classifying map of $`W` is flat, then $`(p, A_W)` is a weakly regular sequence on $`R`.
+* {forward}`WeierstrassCurve.isWeaklyRegular_natCast_coeff_nsmulSeries_of_flat_universalChange`: if
+  the classifying map of $`W` is flat, then $`(p, v_1)` is a weakly regular sequence on $`R`.
 
 ## References
 
-* P. S. Landweber, *Homological properties of comodules over `MU_*(MU)` and `BP_*(BP)`*,
+* P. S. Landweber, _Homological properties of comodules over $`MU_*(MU)` and $`BP_*(BP)`_,
   Amer. J. Math. 98 (1976), 591–610.
-* P. G. Goerss, *Topological modular forms [after Hopkins, Miller and Lurie]*, Séminaire
+* P. G. Goerss, _Topological modular forms \[after Hopkins, Miller and Lurie\]_, Séminaire
   Bourbaki 1005 (2009), §3.2.
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3.
 -/
 
@@ -84,11 +95,11 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) {p : ℕ}
 
-/-- **Landweber regularity of the Hasse invariant for a flat classifying map.** Suppose the map
-`Spec R → M_cub` classified by `W` is flat: the specialization of the universal curve to `C • W`,
-for the universal change of variables `C` over `R[u, u⁻¹, r, s, t]`, is a flat ring homomorphism.
-Then for every prime `p`, the sequence of `p` and the Hasse invariant of `W` is weakly regular on
-`R`. -/
+/-- *Landweber regularity of the Hasse invariant for a flat classifying map.* Suppose the map
+$`\operatorname{Spec} R \to M_{\mathrm{cub}}` classified by {lean}`W` is flat: the specialization of
+the universal curve to $`C \cdot W`, for the universal change of variables $`C` over
+$`R[u, u^{-1}, r, s, t]`, is a flat ring homomorphism. Then for every prime {lean}`p`, the sequence
+of {lean}`p` and the Hasse invariant of {lean}`W` is weakly regular on {lean}`R`. -/
 theorem isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat_universalChange (hp : p.Prime)
     (hW : (ChangeRing.universalChange R • W.baseChange (ChangeRing R)).specialize.Flat) :
     IsWeaklyRegular R
@@ -109,10 +120,11 @@ theorem isWeaklyRegular_natCast_coeff_invariantDifferential_of_flat_universalCha
   simpa only [List.map_cons, List.map_nil, map_natCast, W', baseChange, map_formalGroup,
     ← FormalGroup.map_invariantDifferential, PowerSeries.coeff_map] using hV
 
-/-- **Landweber's conditions in heights `0` and `1` for a flat classifying map.** If the map
-`Spec R → M_cub` classified by `W` is flat, then for every prime `p`, the sequence `(p, v₁)` formed
-by `p` and the coefficient of `Tᵖ` in the `p`-series of the formal group of `W` is weakly regular
-on `R`: `p` is a non-zero-divisor on `R` and `v₁` is a non-zero-divisor on `R ⧸ p`. -/
+/-- *Landweber's conditions in heights $`0` and $`1` for a flat classifying map.* If the map
+$`\operatorname{Spec} R \to M_{\mathrm{cub}}` classified by {lean}`W` is flat, then for every prime
+{lean}`p`, the sequence $`(p, v_1)` formed by {lean}`p` and the coefficient of $`T^p` in the
+{lean}`p`-series of the formal group of {lean}`W` is weakly regular on {lean}`R`: {lean}`p` is a
+non-zero-divisor on {lean}`R` and $`v_1` is a non-zero-divisor on $`R / p`. -/
 theorem isWeaklyRegular_natCast_coeff_nsmulSeries_of_flat_universalChange (hp : p.Prime)
     (hW : (ChangeRing.universalChange R • W.baseChange (ChangeRing R)).specialize.Flat) :
     IsWeaklyRegular R [(p : R), PowerSeries.coeff p ((formalGroup W).nsmulSeries p)] :=

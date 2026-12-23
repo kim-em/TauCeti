@@ -9,33 +9,38 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularRe
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range
 -- Proof-only: `O_u` is Henselian.
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal group is the kernel of reduction
 
-Let `A` be a Dedekind domain with fraction field `F`, let `u` be a height-one prime of `A`, and let
-`C` be a Weierstrass curve over the completed valuation ring `O_u` which is elliptic over the
-completion `F_u`. The points of `C` over `F_u` reduce modulo `u` (`Point.reduction`), and the
-points reducing to `(0 : 1 : 0)` form the kernel of reduction `E₁(F_u)`. This file makes that set a
-subgroup and identifies it with the group `Ê(𝔪_u)` of formal-group parameters in the maximal
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`u` be a height-one prime of $`A`, and
+let $`C` be a Weierstrass curve over the completed valuation ring $`O_u` which is elliptic over the
+completion $`F_u`. The points of $`C` over $`F_u` reduce modulo $`u`
+({name (full := WeierstrassCurve.Affine.Point.reduction)}`Point.reduction`), and the points reducing
+to $`(0 : 1 : 0)` form the kernel of reduction $`E_1(F_u)`. This file makes that set a subgroup and
+identifies it with the group $`\hat{E}(\mathfrak{m}_u)` of formal-group parameters in the maximal
 ideal: Silverman AEC VII.2.2.
 
 ## Main definitions
 
-* `WeierstrassCurve.kerReduction`: the kernel of reduction `E₁(F_u)`, as a subgroup of the points
-  of `C` over `F_u`.
-* `WeierstrassCurve.formalPointAddEquivKerReduction`: the isomorphism `Ê(𝔪_u) ≃+ E₁(F_u)`.
+* {forward}`WeierstrassCurve.kerReduction`: the kernel of reduction $`E_1(F_u)`, as a subgroup of
+  the points of $`C` over $`F_u`.
+* {forward}`WeierstrassCurve.formalPointAddEquivKerReduction`: the isomorphism
+  $`\hat{E}(\mathfrak{m}_u) \simeq_{+} E_1(F_u)`.
 
 ## Main results
 
-* `WeierstrassCurve.range_formalPointHomAdicCompletion_eq_kerReduction`: the image of the formal
-  parametrisation is the kernel of reduction.
-* `WeierstrassCurve.index_kerReduction`: the reduction exact sequence computes the index of
-  `E₁(F_u)` as the nonsingular reduction count times the index of `E₀(F_u)`.
+* {forward}`WeierstrassCurve.range_formalPointHomAdicCompletion_eq_kerReduction`: the image of the
+  formal parametrisation is the kernel of reduction.
+* {forward}`WeierstrassCurve.index_kerReduction`: the reduction exact sequence computes the index of
+  $`E_1(F_u)` as the nonsingular reduction count times the index of $`E_0(F_u)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.2.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.2.2.
 -/
 
 public section
@@ -64,8 +69,8 @@ variable (C : WeierstrassCurve (u.adicCompletionIntegers F))
 variable [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 open scoped Classical in
-/-- **The kernel of reduction** `E₁(F_u)`: the points of `C` over the completion `F_u` that reduce
-to `(0 : 1 : 0)` modulo `u`. -/
+/-- *The kernel of reduction* $`E_1(F_u)`: the points of {lean}`C` over the completion $`F_u` that
+reduce to $`(0 : 1 : 0)` modulo {lean}`u`. -/
 noncomputable def kerReduction : AddSubgroup (C.baseChange F_u).toAffine.Point :=
   (C.formalPointHomAdicCompletion u).range.copy
     {P | Affine.Point.reduction Valued.v P = ⟦![0, 1, 0]⟧} <| by
@@ -80,15 +85,15 @@ theorem mem_kerReduction_iff {P : (C.baseChange F_u).toAffine.Point} :
   Iff.rfl
 
 open scoped Classical in
-/-- **The image of the formal parametrisation is the kernel of reduction.** -/
+/-- *The image of the formal parametrisation is the kernel of reduction.* -/
 theorem range_formalPointHomAdicCompletion_eq_kerReduction :
     (C.formalPointHomAdicCompletion u).range = C.kerReduction u :=
   (AddSubgroup.copy_eq _ _ _).symm
 
 open scoped Classical in
-/-- **The formal group is the kernel of reduction**, Silverman AEC VII.2.2: the formal
-parametrisation `t ↦ (t / w(t), -1 / w(t))` is an isomorphism from the group `Ê(𝔪_u)` of
-formal-group parameters in the maximal ideal onto the kernel of reduction `E₁(F_u)`. -/
+/-- *The formal group is the kernel of reduction*, Silverman AEC VII.2.2: the formal parametrisation
+$`t \mapsto (t / w(t), -1 / w(t))` is an isomorphism from the group $`\hat{E}(\mathfrak{m}_u)` of
+formal-group parameters in the maximal ideal onto the kernel of reduction $`E_1(F_u)`. -/
 noncomputable def formalPointAddEquivKerReduction :
     FormalGroupPoint C m_u ≃+ C.kerReduction u :=
   ((C.formalPointHomAdicCompletion u).ofInjective
@@ -103,7 +108,7 @@ theorem coe_formalPointAddEquivKerReduction_apply (P : FormalGroupPoint C m_u) :
   (rfl)
 
 open scoped Classical in
-/-- The reduction exact sequence computes the index of `E₁` in the whole point group. This
+/-- The reduction exact sequence computes the index of $`E_1` in the whole point group. This
 holds for any integral equation, including one with bad or nonminimal reduction. -/
 theorem index_kerReduction :
     (C.kerReduction u).index =

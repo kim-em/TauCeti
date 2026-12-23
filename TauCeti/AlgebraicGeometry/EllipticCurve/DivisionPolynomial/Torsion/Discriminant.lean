@@ -15,101 +15,157 @@ import TauCeti.Algebra.Squarefree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant companion of Nagell–Lutz
 
-Over `ℤ`, a torsion point with integral coordinates either has `ψ₂ = 0` there or has `ψ₂²` dividing
-`4Δ`. Writing `κ = ψ₂(x₀, y₀) = 2y₀ + a₁x₀ + a₃`, that is the discriminant form `y = 0 ∨ y² ∣ Δ`
-of the Nagell–Lutz disjunct, in the form a long Weierstrass model supports. On a short model
-`y² = x³ + Ax + B`, where `Δ = -16(4A³ + 27B²)`, the discriminant form is weaker by the factor `16`
-than the classical `y² ∣ 4A³ + 27B²`.
+Over $`\mathbb{Z}`, a torsion point with integral coordinates either has $`\psi_2 = 0` there or has
+$`\psi_2^2` dividing $`4\Delta`. Writing $`\kappa = \psi_2(x_0, y_0) = 2y_0 + a_1x_0 + a_3`, that is
+the discriminant form $`y = 0 \lor y^2 \mid \Delta` of the Nagell–Lutz disjunct, in the form a long
+Weierstrass model supports. On a short model $`y^2 = x^3 + Ax + B`, where
+$`\Delta = -16(4A^3 + 27B^2)`, the discriminant form is weaker by the factor $`16` than the
+classical $`y^2 \mid 4A^3 + 27B^2`.
 
-Over the fraction field of a general unique factorisation domain the same holds **given a
-squarefreeness hypothesis**, exactly as in `NagellLutz.lean`: this route applies integrality at
-`2 • P`, so what it needs is squarefreeness at the primes dividing that point's order. Over `ℤ`
-that discharges for free, which is why the specialisation carries no arithmetic hypothesis.
+Over the fraction field of a general unique factorisation domain the same holds *given a
+squarefreeness hypothesis*, exactly as in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.NagellLutz`: this route applies
+integrality at $`2 \cdot P`, so what it needs is squarefreeness at the primes dividing that point's
+order. Over $`\mathbb{Z}` that discharges for free, which is why the specialisation carries no
+arithmetic hypothesis.
 
-The arithmetic is already in `Discriminant.lean`, which proves — for any commutative ring, any `x`
-and **any** divisor `d` — that `d ∣ Ψ₂Sq(x)` and `d ∣ 4·Ψ₃(x)` together give `d ∣ 4Δ`, by an
-explicit Bézout certificate in the `b`-invariants. What this file adds is the torsion input that
-discharges the second premise, `κ² ∣ 4·Ψ₃(x)`, which that file takes as a hypothesis.
+The arithmetic is already in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant`, which
+proves — for any commutative ring, any $`x`
+and *any* divisor $`d` — that $`d \mid \Psi_2\mathrm{Sq}(x)` and $`d \mid 4\cdot\Psi_3(x)` together
+give $`d \mid 4\Delta`, by an explicit Bézout certificate in the $`b`-invariants. What this file
+adds is the torsion input that discharges the second premise, $`\kappa^2 \mid 4\cdot\Psi_3(x)`,
+which that file takes as a hypothesis.
 
-The route is doubling. `κ ≠ 0` forces `2 • P ≠ 0`, so `2 • P` has an affine representative
-`(x', y')`, and the cleared doubling relation `x' · ΨSq₂(x₀) = Φ₂(x₀)` turns `Ψ₃(x₀)` into
-`(x₀ - x') · Ψ₂Sq(x₀)`, which on the curve is `(x₀ - x') · κ²`. Nagell–Lutz integrality applied at
-`2 • P` makes `x'` integral — or, in its order-two case, makes `4x'` integral — and either way the
-`4` already present on the left absorbs the difference.
+The route is doubling. $`\kappa \ne 0` forces $`2 \cdot P \ne 0`, so $`2 \cdot P` has an affine
+representative $`(x', y')`, and the cleared doubling relation
+$`x' \cdot \Psi\mathrm{Sq}_2(x_0) = \Phi_2(x_0)` turns $`\Psi_3(x_0)` into
+$`(x_0 - x') \cdot \Psi_2\mathrm{Sq}(x_0)`, which on the curve is $`(x_0 - x') \cdot \kappa^2`.
+Nagell–Lutz integrality applied at $`2 \cdot P` makes $`x'` integral — or, in its order-two case,
+makes $`4x'` integral — and either way the $`4` already present on the left absorbs the difference.
 
-For a model with `a₁ = a₃ = 0` the torsion input gives more: there `κ = 2y₀`, so it reads
-`y₀² ∣ Ψ₃(x₀)`, which `CubicDiscriminant.lean`'s `sq_dvd_cubic_discr` turns into divisibility of
-the cubic's discriminant, `Δ / 16`. That sharp form is `ShortNagellLutz.lean`'s
-`y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`.
+For a model with $`a_1 = a_3 = 0` the torsion input gives more: there $`\kappa = 2y_0`, so it reads
+$`y_0^2 \mid \Psi_3(x_0)`, which
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.CubicDiscriminant`'s
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.CubicDiscriminant")}`WeierstrassCurve.sq_dvd_cubic_discr`
+turns into divisibility of the cubic's discriminant, $`\Delta / 16`. That sharp form is
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz`'s
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz")}`WeierstrassCurve.y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`.
 
 ## Main results
 
-* `WeierstrassCurve.sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃`: the torsion input, `κ² ∣ 4·Ψ₃(x₀)` when
-  `ψ₂` does not vanish at the point, under the same hypothesis as the companion.
-* `WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ`: the companion over a UFD `R`,
-  taking the same sharp disjunction as `isInteger_or_order_two_of_torsion` but read at `2 • P`,
-  guarded by `2 < addOrderOf (2 • P)`.
-* `WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_of_squarefree`: the same conclusion
-  from a *uniform* hypothesis — squarefreeness at every prime dividing `addOrderOf (2 • P)` —
-  which is strictly stronger but is the form a caller usually has.
-* `WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat`: the `ℤ`/`ℚ` specialisation,
-  assuming only that the point is torsion with integral coordinates.
-* `WeierstrassCurve.sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃_rat`: the `ℤ`/`ℚ` form of the torsion
-  input, with no arithmetic hypothesis.
+* {forward}`WeierstrassCurve.sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃`: the torsion input,
+  $`\kappa^2 \mid 4\cdot\Psi_3(x_0)` when $`\psi_2` does not vanish at the point, under the same
+  hypothesis as the companion.
+* {forward}`WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ`: the companion over a UFD
+  $`R`, taking the same sharp disjunction as
+  {name (full := WeierstrassCurve.isInteger_or_order_two_of_torsion)}`isInteger_or_order_two_of_torsion`
+  but read at $`2 \cdot P`, guarded by $`2 < \operatorname{addOrderOf}(2 \cdot P)`.
+* {forward}`WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_of_squarefree`: the same
+  conclusion from a _uniform_ hypothesis — squarefreeness at every prime dividing
+  $`\operatorname{addOrderOf}(2 \cdot P)` — which is strictly stronger but is the form a caller
+  usually has.
+* {forward}`WeierstrassCurve.evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat`: the
+  $`\mathbb{Z}`/$`\mathbb{Q}` specialisation, assuming only that the point is torsion with integral
+  coordinates.
+* {forward}`WeierstrassCurve.sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃_rat`: the
+  $`\mathbb{Z}`/$`\mathbb{Q}` form of the torsion input, with no arithmetic hypothesis.
 
-## Why the hypothesis sits at `2 • P`, and why its guard is `2 <` rather than `≠ 2`
+## Why the hypothesis sits at $`2 \cdot P`, and why its guard is $`2 <` rather than $`\ne 2`
 
-Integrality is applied at `2 • P`, not at `P`, and the sharp disjunction does **not** transfer
-along `addOrderOf (2 • P) ∣ addOrderOf P`: at `addOrderOf P = 12` it is satisfied by its left
-disjunct, supplying only `Squarefree (2 : R)`, whereas `addOrderOf (2 • P) = 6` has `4 ∤ 6` and so
-forces the right disjunct, needing `Squarefree (3 : R)`, which nothing provided. Asking it at
-`2 • P` instead removes the transfer, and is what the proof genuinely consumes.
+Integrality is applied at $`2 \cdot P`, not at $`P`, and the sharp disjunction does *not* transfer
+along $`\operatorname{addOrderOf}(2 \cdot P) \mid \operatorname{addOrderOf}(P)`: at
+$`\operatorname{addOrderOf}(P) = 12` it is satisfied by its left disjunct, supplying only
+squarefreeness of $`2` in $`R`, whereas $`\operatorname{addOrderOf}(2 \cdot P) = 6` has $`4 \nmid 6`
+and so forces the right disjunct, needing squarefreeness of $`3` in $`R`, which nothing provided.
+Asking it at $`2 \cdot P` instead removes the transfer, and is what the proof genuinely consumes.
 
-The guard is then `2 < addOrderOf (2 • P)` rather than the `≠ 2` used one file down, and the
-difference is not cosmetic: it is what keeps the hypothesis **satisfiable**. If `P` has order two
-then `2 • P = 0` and `addOrderOf (2 • P) = 1`, where `≠ 2` holds but neither `4 ∣ 1` nor
-`∃ p prime, p ∣ 1` does — a caller would be asked for a false disjunction. Order `1` cannot arise
-in `isInteger_or_order_two_of_torsion`, whose point is a `.some`, which is why `≠ 2` suffices
-there; here the point is a double and may vanish, so the guard must exclude `1` as well.
+The guard is then $`2 < \operatorname{addOrderOf}(2 \cdot P)` rather than the $`\ne 2` used one file
+down, and the difference is not cosmetic: it is what keeps the hypothesis *satisfiable*. If $`P` has
+order two then $`2 \cdot P = 0` and $`\operatorname{addOrderOf}(2 \cdot P) = 1`, where $`\ne 2`
+holds but neither $`4 \mid 1` nor {lean}`∃ p prime, p ∣ 1` does — a caller would be asked for a
+false disjunction. Order $`1` cannot arise in
+{name (full := WeierstrassCurve.isInteger_or_order_two_of_torsion)}`isInteger_or_order_two_of_torsion`,
+whose point is a {name}`WeierstrassCurve.Affine.Point.some`, which is why $`\ne 2` suffices there;
+here the point is a double and may vanish, so the guard must exclude $`1` as well.
 
 ## Provenance
 
 Ported from C. Birkbeck and D. K. Angdinata's
-`projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean` in AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0, `main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b`):
-`kappa_sq_dvd_four_Psi3_of_torsion` (`:356`) and `lutz_nagell_pid_discriminant_of_torsion`
-(`:415`). That file is byte-identical at `dev/modular-curves @ 9fec8eba7652`, verified by blob
-hash, so the citations hold at either.
+[projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean)
+in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0, [main @
+1c1c74664e40071c2c2165bc55ca2616a67ccd6b][AINTLIB-1c1c746]): the source's torsion divisibility
+$`\kappa^2 \mid 4\Psi_3(x)` ([line
+356](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L356))
+and the source's torsion form of its discriminant theorem
+([line
+415](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L415)).
+That file is byte-identical at [dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb], verified by
+blob hash, so the citations hold at either.
 
-Two further declarations of that source file land elsewhere. `addOrderOf_ne_two_of_kappa_ne_zero`
-(`:279`) is ported **into `ZSMul.lean`**, beside `evalEval_ψ_eq_zero_of_zsmul_eq_zero`, and
-strengthened twice on the way. It is **generalised**: the source states it
-over the fraction field of a PID at integral coordinates, but nothing in the argument sees the base
-ring, so it is stated over the point's own field and the transport across `algebraMap` happens
-here, at the call site. And it is **an equivalence**,
-`addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero`: a vanishing `ψₙ` annihilates the point, which at
-`n = 2` is the converse direction, and this file uses the `.mp` direction contrapositively.
-`curveR_equation_of_isInteger` (`:266`) is not ported at all: it is Mathlib's
-`Affine.map_equation` with the coordinates substituted, so this file applies that lemma directly.
+Two further declarations of that source file land elsewhere. the source's lemma that $`\kappa \ne 0`
+excludes order two ([line
+279](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L279))
+is ported *into the ZSMul file*, beside
+{name (full := WeierstrassCurve.evalEval_ψ_eq_zero_of_zsmul_eq_zero)}`evalEval_ψ_eq_zero_of_zsmul_eq_zero`,
+and strengthened twice on the way. It is *generalised*: the source states it over the fraction field
+of a PID at integral coordinates, but nothing in the argument sees the base ring, so it is stated
+over the point's own field and the transport across {name}`algebraMap` happens here, at the call
+site. And it is *an equivalence*,
+{name (full := WeierstrassCurve.addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero)}`addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero`:
+a vanishing $`\psi_n` annihilates the point, which at $`n = 2` is the converse direction, and this
+file uses the {name}`Iff.mp` direction contrapositively. the source's on-curve lemma for integral
+coordinates ([line
+266](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L266))
+is not ported at all: it is Mathlib's
+{name (full := WeierstrassCurve.Affine.map_equation)}`Affine.map_equation` with the coordinates
+substituted, so this file applies that lemma directly.
 
-**Most of the source's discriminant section is not ported, because this repository already carries
-it.** `kappa_sq_eq_Psi2Sq` (`:183`), `bezout_identity` (`:192`) and `kappa_sq_dvd_four_delta`
-(`:202`) are `Discriminant.lean`'s `evalEval_ψ₂_sq`, `bezout_four_mul_Δ` and
-`dvd_four_mul_Δ_of_dvd_Ψ₂Sq_of_dvd_four_mul_Ψ₃` — the last of which is *more general*, taking an
-arbitrary `d` where the source fixes `κ²`. The four `eval`-level wrappers (`:300`–`:352`) collapse
-into `Basic.lean`'s `eval_Ψ₃_eq_sub_mul_eval_Ψ₂Sq_iff`, and `isInteger_mul_of_den_dvd` (`:338`) is
-`NumDen.lean`'s `den_dvd_iff_isInteger_mul`. The source's `lutz_nagell_pid_discriminant` (`:242`)
-is likewise declined: it is the on-curve specialisation of the general divisibility, and stating
-it separately would add a name for what the headline below already does with the point in hand.
+*Most of the source's discriminant section is not ported, because this repository already carries
+it.* the source's identity $`\kappa^2 = \Psi_2\mathrm{Sq}` ([line
+183](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L183)),
+its Bézout identity ([line
+192](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L192))
+and its divisibility $`\kappa^2 \mid 4\Delta` ([line
+202](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L202))
+are {module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant`'s
+{name (full := WeierstrassCurve.evalEval_ψ₂_sq)}`evalEval_ψ₂_sq`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant")}`WeierstrassCurve.bezout_four_mul_Δ`
+and
+{name (full := WeierstrassCurve.dvd_four_mul_Δ_of_dvd_Ψ₂Sq_of_dvd_four_mul_Ψ₃)}`dvd_four_mul_Δ_of_dvd_Ψ₂Sq_of_dvd_four_mul_Ψ₃`
+— the last of which is _more general_, taking an arbitrary $`d` where the source fixes $`\kappa^2`.
+The four {name}`Polynomial.eval`-level wrappers ([line
+300](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L300)–[line
+352](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L352))
+collapse into {module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Basic`'s
+{name (full := WeierstrassCurve.eval_Ψ₃_eq_sub_mul_eval_Ψ₂Sq_iff)}`eval_Ψ₃_eq_sub_mul_eval_Ψ₂Sq_iff`,
+and the source's integrality lemma for multiplying by a multiple of the denominator ([line
+338](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L338))
+is {module}`TauCeti.RingTheory.Localization.NumDen`'s
+{name (full := IsFractionRing.den_dvd_iff_isInteger_mul)}`den_dvd_iff_isInteger_mul`. The source's
+discriminant theorem itself ([line
+242](https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/LutzNagellTheorem/PIDMain.lean#L242))
+is likewise declined: it is the on-curve specialisation of the general divisibility, and stating it
+separately would add a name for what the headline below already does with the point in hand.
 
-Two adaptations. The base ring is a **UFD**, matching `Torsion/Basic.lean` and
-`isInteger_or_order_two_of_torsion`, rather than the source's principal ideal domain of
-characteristic zero. And `κ` is written as `W.ψ₂.evalEval x₀ y₀` rather than the raw
-`2y₀ + a₁x₀ + a₃`, so that `evalEval_ψ₂_sq` applies without a normalisation step.
+Two adaptations. The base ring is a *UFD*, matching
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Basic` and
+{name (full := WeierstrassCurve.isInteger_or_order_two_of_torsion)}`isInteger_or_order_two_of_torsion`,
+rather than the source's principal ideal domain of characteristic zero. And $`\kappa` is written as
+{lean}`fun (W : WeierstrassCurve ℤ) (x₀ y₀ : ℤ) => W.ψ₂.evalEval x₀ y₀` rather than the raw
+$`2y_0 + a_1x_0 + a_3`, so that {name (full := WeierstrassCurve.evalEval_ψ₂_sq)}`evalEval_ψ₂_sq`
+applies without a normalisation step.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-1c1c746]: https://github.com/CBirkbeck/AINTLIB/tree/1c1c74664e40071c2c2165bc55ca2616a67ccd6b
+[AINTLIB-9fec8eb]: https://github.com/CBirkbeck/AINTLIB/tree/9fec8eba76523ac2fdd532b11bb34eec367a43e1
 -/
 
 public section
@@ -124,13 +180,17 @@ variable {R : Type*} [CommRing R] [UniqueFactorizationMonoid R]
 variable {K : Type*} [Field K] [DecidableEq K] [Algebra R K] [IsFractionRing R K]
 variable (W : WeierstrassCurve R)
 
-/-- **The `Ψ₃` divisibility, from torsion.** Let `P = (x, y)` be a torsion point over `K` at which
-`ψ₂` does not vanish, and let `(x₀, y₀)` be a point of the integral model with `x₀` over `x`. Then
-`κ = ψ₂(x₀, y₀)` has `κ²` dividing `4·Ψ₃(x₀)`.
+/-- *The {name}`Ψ₃` divisibility, from torsion.* Let $`P = (x, y)` be a torsion point over {lean}`K`
+at which {name}`ψ₂` does not vanish, and let $`(x_0, y_0)` be a point of the integral model with
+{lean}`x₀` over {lean}`x`. Then $`\kappa = \psi_2(x_0, y_0)` has $`\kappa^2` dividing
+$`4\cdot\Psi_3(x_0)`.
 
-The arithmetic hypothesis is the one `evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ` takes, and this is
-that theorem's torsion input. For a model with `a₁ = a₃ = 0` it is also the input of
-`sq_dvd_cubic_discr`, which gives the sharp form `y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`. -/
+The arithmetic hypothesis is the one {forward}`evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ` takes, and
+this is that theorem's torsion input. For a model with $`a_1 = a_3 = 0` it is also the input of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.CubicDiscriminant")}`WeierstrassCurve.sq_dvd_cubic_discr`,
+which gives the sharp form
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz")}`WeierstrassCurve.y_eq_zero_or_sq_dvd_cubic_discr_of_torsion`.
+-/
 theorem sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃ {x y : K}
     (hns : (W.baseChange K).toAffine.Nonsingular x y)
     (htor : IsOfFinAddOrder (Affine.Point.some _ _ hns))
@@ -188,15 +248,16 @@ theorem sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃ {x y : K}
   · exact key (4 * x'₀) (by rw [map_mul, map_ofNat, hx'₀])
   · exact key n₀ hn₀
 
-/-- **The discriminant companion of Nagell–Lutz.** For a torsion point with integral coordinates,
-either `ψ₂` vanishes there — equivalently the point is two-torsion — or its square divides `4Δ`.
+/-- *The discriminant companion of Nagell–Lutz.* For a torsion point with integral coordinates,
+either {name}`ψ₂` vanishes there — equivalently the point is two-torsion — or its square divides
+$`4\Delta`.
 
-This is the second disjunct in its discriminant form: on a short model, where `κ = 2y` and
-`Δ = -16(4A³ + 27B²)`, it reads `y² ∣ Δ`, weaker by the factor `16` than the classical
-`y² ∣ 4A³ + 27B²`. The arithmetic hypothesis is exactly the
-sharp disjunction `isInteger_or_order_two_of_torsion` takes, transposed to `2 • P` — the point at
-which the proof applies it — and guarded by `2 < addOrderOf (2 • P)`. Nothing weaker is available
-along this route, and nothing stronger is asked. -/
+This is the second disjunct in its discriminant form: on a short model, where $`\kappa = 2y` and
+$`\Delta = -16(4A^3 + 27B^2)`, it reads $`y^2 \mid \Delta`, weaker by the factor $`16` than the
+classical $`y^2 \mid 4A^3 + 27B^2`. The arithmetic hypothesis is exactly the sharp disjunction
+{name}`isInteger_or_order_two_of_torsion` takes, transposed to $`2 \cdot P` — the point at which the
+proof applies it — and guarded by $`2 < \operatorname{addOrderOf}(2 \cdot P)`. Nothing weaker is
+available along this route, and nothing stronger is asked. -/
 theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ {x y : K}
     (hns : (W.baseChange K).toAffine.Nonsingular x y)
     (htor : IsOfFinAddOrder (Affine.Point.some _ _ hns))
@@ -221,17 +282,18 @@ theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ {x y : K}
   refine Or.inr (dvd_four_mul_Δ_of_dvd_Ψ₂Sq_of_dvd_four_mul_Ψ₃ W (evalEval_ψ₂_sq W hEq).dvd ?_)
   exact sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃ W hns htor hsf hx hEq hκK
 
-/-- **The discriminant companion from a uniform hypothesis.** The same conclusion, asking
-squarefreeness at *every* prime dividing `addOrderOf (2 • P)` rather than at the one branch the
-proof lands in.
+/-- *The discriminant companion from a uniform hypothesis.* The same conclusion, asking
+squarefreeness at _every_ prime dividing $`\operatorname{addOrderOf}(2 \cdot P)` rather than at the
+one branch the proof lands in.
 
-That is strictly stronger, and it is the form a caller usually has, because it needs no knowledge
-of which branch the order falls into. The bridge between the two is
-`Algebra/Squarefree.lean`'s `Nat.four_dvd_or_exists_odd_prime_and_dvd_of_squarefree`, shared
-with
-`isInteger_or_order_two_of_torsion_of_squarefree` one file down, which this mirrors — including
-its guard: the branch that `2 < addOrderOf (2 • P)` excludes consumes no squarefreeness, so
-requiring it there would exclude order-four points over a base in which `2` ramifies. -/
+That is strictly stronger, and it is the form a caller usually has, because it needs no knowledge of
+which branch the order falls into. The bridge between the two is
+{module}`TauCeti.Algebra.Squarefree`'s
+{name}`Nat.four_dvd_or_exists_odd_prime_and_dvd_of_squarefree`, shared with
+{name}`isInteger_or_order_two_of_torsion_of_squarefree` one file down, which this mirrors —
+including its guard: the branch that $`2 < \operatorname{addOrderOf}(2 \cdot P)` excludes consumes
+no squarefreeness, so requiring it there would exclude order-four points over a base in which $`2`
+ramifies. -/
 theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_of_squarefree {x y : K}
     (hns : (W.baseChange K).toAffine.Nonsingular x y)
     (htor : IsOfFinAddOrder (Affine.Point.some _ _ hns))
@@ -243,12 +305,13 @@ theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_of_squarefree {x y : K}
   evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ W hns htor
     (fun h2 ↦ Nat.four_dvd_or_exists_odd_prime_and_dvd_of_squarefree h2 (hsf h2)) hx hy
 
-/-- **The discriminant companion over `ℚ`**: for an integral long Weierstrass model, a torsion
-point with integral coordinates has `ψ₂ = 0` there, or `ψ₂²` divides `4Δ`. For a short model
-(`a₁ = a₃ = 0`) `ψ₂` is `2y`, so this reads `y = 0` or `4y² ∣ 4Δ`.
+/-- *The discriminant companion over $`\mathbb{Q}`*: for an integral long Weierstrass model, a
+torsion point with integral coordinates has $`\psi_2 = 0` there, or $`\psi_2^2` divides $`4\Delta`.
+For a short model ($`a_1 = a_3 = 0`) {name}`ψ₂` is $`2y`, so this reads $`y = 0` or
+$`4y^2 \mid 4\Delta`.
 
-As with `isInteger_or_order_two_of_torsion_rat`, no arithmetic hypothesis survives: over `ℤ` every
-rational prime is squarefree, so the uniform hypothesis discharges outright. -/
+As with {name}`isInteger_or_order_two_of_torsion_rat`, no arithmetic hypothesis survives: over
+$`\mathbb{Z}` every rational prime is squarefree, so the uniform hypothesis discharges outright. -/
 theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat {W : WeierstrassCurve ℤ} {x y : ℚ}
     (hns : (W.baseChange ℚ).toAffine.Nonsingular x y)
     (htor : IsOfFinAddOrder (Affine.Point.some _ _ hns))
@@ -257,12 +320,13 @@ theorem evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat {W : WeierstrassCurve �
   evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_of_squarefree W hns htor
     (fun _ p hp _ ↦ by simpa using (Nat.prime_iff_prime_int.mp hp).squarefree) hx hy
 
-/-- **The `Ψ₃` divisibility over `ℚ`**: for an integral long Weierstrass model, a torsion point
-over `ℚ` at which `ψ₂` does not vanish, and a point `(x₀, y₀)` of the integral model with `x₀`
-over `x`, the square of `κ = ψ₂(x₀, y₀)` divides `4·Ψ₃(x₀)`.
+/-- *The {name}`Ψ₃` divisibility over $`\mathbb{Q}`*: for an integral long Weierstrass model, a
+torsion point over $`\mathbb{Q}` at which {name}`ψ₂` does not vanish, and a point $`(x_0, y_0)` of
+the integral model with {lean}`x₀` over {lean}`x`, the square of $`\kappa = \psi_2(x_0, y_0)`
+divides $`4\cdot\Psi_3(x_0)`.
 
-As with `evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat`, no arithmetic hypothesis survives: over `ℤ`
-every rational prime is squarefree. -/
+As with {name}`evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat`, no arithmetic hypothesis survives:
+over $`\mathbb{Z}` every rational prime is squarefree. -/
 theorem sq_evalEval_ψ₂_dvd_four_mul_eval_Ψ₃_rat {W : WeierstrassCurve ℤ} {x y : ℚ}
     (hns : (W.baseChange ℚ).toAffine.Nonsingular x y)
     (htor : IsOfFinAddOrder (Affine.Point.some _ _ hns))

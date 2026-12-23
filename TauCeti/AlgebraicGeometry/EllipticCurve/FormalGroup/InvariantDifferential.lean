@@ -11,77 +11,88 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.PairSubst
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.ThirdPoint
 import TauCeti.RingTheory.Derivation.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant differential and the logarithm of the formal group of a Weierstrass curve
 
-In the coordinates `z = -x / y`, `w = -1 / y` at the point at infinity, the invariant differential
-`ω = dx / (2y + a₁x + a₃)` of a Weierstrass curve becomes
+In the coordinates $`z = -x / y`, $`w = -1 / y` at the point at infinity, the invariant differential
+$`\omega = dx / (2y + a_1x + a_3)` of a Weierstrass curve becomes
 
-`ω = dz / (1 - a₁z - a₂z² - 2a₃w - 2a₄zw - 3a₆w²)`,
+$`\omega = dz / (1 - a_1z - a_2z^2 - 2a_3w - 2a_4zw - 3a_6w^2)`,
 
-where `w = w(z)` is the `w`-expansion. The denominator is `formalInvariantDifferentialDenom`; it
-is minus the partial derivative in `w` of the `w`-equation, and it has constant coefficient `1`.
+where $`w = w(z)` is the $`w`-expansion. The denominator is
+{forward (full := WeierstrassCurve.formalInvariantDifferentialDenom)}`formalInvariantDifferentialDenom`;
+it is minus the partial derivative in $`w` of the $`w`-equation, and it has constant coefficient
+$`1`.
 
-The main result is that this expansion of `ω` is the normalised invariant differential of the
-formal group law `Ê` of the curve
-(`invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`):
+The main result is that this expansion of $`\omega` is the normalised invariant differential of the
+formal group law {forward_lean}`Ê` of the curve
+({forward (full := WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom)}`invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`):
 
-`P(z) · (1 - a₁z - a₂z² - 2a₃w - 2a₄zw - 3a₆w²) = 1`,
+$`P(z) \cdot (1 - a_1z - a_2z^2 - 2a_3w - 2a_4zw - 3a_6w^2) = 1`,
 
-where `P(T) dT` is the invariant differential of `Ê`, so `P(T) = F_X(0, T)⁻¹`. Equivalently, the
-partial derivative of the group law in its first variable at `X = 0` is the denominator
-(`subst_pderiv_formalGroup`). The expansion begins `ω = (1 + a₁z + (a₁² + a₂)z² + ⋯) dz`.
+where $`P(T)\,dT` is the invariant differential of {forward_lean}`Ê`, so $`P(T) = F_X(0, T)^{-1}`.
+Equivalently, the partial derivative of the group law in its first variable at $`X = 0` is the
+denominator
+({forward (full := WeierstrassCurve.subst_pderiv_formalGroup)}`subst_pderiv_formalGroup`). The
+expansion begins $`\omega = (1 + a_1z + (a_1^2 + a_2)z^2 + \cdots) dz`.
 
-Over a `ℚ`-algebra the formal logarithm of `Ê` is therefore the integral of the expansion of `ω`
-(`derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`), and it begins
-`log(z) = z + (a₁ / 2) z² + ((a₁² + a₂) / 3) z³ + ⋯`. Over a `ℚ`-algebra this logarithm is the
-strict isomorphism `FormalGroup.logIso` from `Ê` to the additive formal group law.
+Over a $`\mathbb{Q}`-algebra the formal logarithm of {forward_lean}`Ê` is therefore the integral of
+the expansion of $`\omega`
+({forward (full := WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom)}`derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`),
+and it begins $`\log(z) = z + (a_1 / 2) z^2 + ((a_1^2 + a_2) / 3) z^3 + \cdots`. Over a
+$`\mathbb{Q}`-algebra this logarithm is the strict isomorphism {name}`FormalGroup.logIso` from
+{forward_lean}`Ê` to the additive formal group law.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalInvariantDifferentialDenom`: the series
-  `1 - a₁z - a₂z² - 2a₃w(z) - 2a₄zw(z) - 3a₆w(z)²`.
+* {forward}`WeierstrassCurve.formalInvariantDifferentialDenom`: the series
+  $`1 - a_1z - a_2z^2 - 2a_3w(z) - 2a_4zw(z) - 3a_6w(z)^2`.
 
 ## Main results
 
-* `WeierstrassCurve.derivative_formalW_mul_formalInvariantDifferentialDenom`: the differentiated
-  `w`-equation identifies the tangent slope through the same denominator.
-* `WeierstrassCurve.inv_evalEval_polynomialY_smul_derivation_div`: for any derivation `D` on a
-  field and any solution `(q, w)` of the `w`-equation, `(2y + a₁x + a₃)⁻¹ • D x` at the point
-  `(x, y) = (q / w, -1 / w)` is `D q` scaled by the inverse of the denominator at `(q, w)`. Division
-  is the totalized division of a field, so this is an identity for every `(q, w)`, including
-  `w = 0`; for `w ≠ 0` it is the change of coordinates from `(x, y)` to `(z, w)` in `ω`.
-* `WeierstrassCurve.inv_smul_derivation_div_subst_formalW_of_neg_two_add_ne_zero` and
-  `WeierstrassCurve.inv_mul_derivation_div_subst_formalW`: the same identity with a series parameter
-  `q` (totalized division, so also for `q = 0`) under `-2 + a₁q + a₃w(q) ≠ 0`, and in particular
-  over a ring with `2 ≠ 0` in a fraction field of the series ring.
-* `WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`: the
-  invariant differential of `Ê` times the denominator is `1`.
-* `WeierstrassCurve.subst_pderiv_formalGroup`: `F_X(0, T)` is the denominator.
-* `WeierstrassCurve.coeff_one_invariantDifferential_formalGroup` and
-  `WeierstrassCurve.coeff_two_invariantDifferential_formalGroup`: the invariant differential
-  begins `1 + a₁T + (a₁² + a₂)T²`.
-* `WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`: over a
-  `ℚ`-algebra, the derivative of the formal logarithm of `Ê` times the denominator is `1`.
-* `WeierstrassCurve.coeff_two_log_formalGroup` and `WeierstrassCurve.coeff_three_log_formalGroup`:
-  the logarithm begins `T + (a₁ / 2)T² + ((a₁² + a₂) / 3)T³`.
+* {forward}`WeierstrassCurve.derivative_formalW_mul_formalInvariantDifferentialDenom`: the
+  differentiated $`w`-equation identifies the tangent slope through the same denominator.
+* {forward}`WeierstrassCurve.inv_evalEval_polynomialY_smul_derivation_div`: for any derivation $`D`
+  on a field and any solution $`(q, w)` of the $`w`-equation, $`(2y + a_1x + a_3)^{-1} \cdot D x` at
+  the point $`(x, y) = (q / w, -1 / w)` is $`D(q)` scaled by the inverse of the denominator at
+  $`(q, w)`. Division is the totalized division of a field, so this is an identity for every
+  $`(q, w)`, including $`w = 0`; for $`w \ne 0` it is the change of coordinates from $`(x, y)` to
+  $`(z, w)` in $`\omega`.
+* {forward}`WeierstrassCurve.inv_smul_derivation_div_subst_formalW_of_neg_two_add_ne_zero` and
+  {forward}`WeierstrassCurve.inv_mul_derivation_div_subst_formalW`: the same identity with a series
+  parameter $`q` (totalized division, so also for $`q = 0`) under $`-2 + a_1q + a_3w(q) \ne 0`, and
+  in particular over a ring with $`2 \ne 0` in a fraction field of the series ring.
+* {forward}`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`:
+  the invariant differential of {forward_lean}`Ê` times the denominator is $`1`.
+* {forward}`WeierstrassCurve.subst_pderiv_formalGroup`: $`F_X(0, T)` is the denominator.
+* {forward}`WeierstrassCurve.coeff_one_invariantDifferential_formalGroup` and
+  {forward}`WeierstrassCurve.coeff_two_invariantDifferential_formalGroup`: the invariant
+  differential begins $`1 + a_1T + (a_1^2 + a_2)T^2`.
+* {forward}`WeierstrassCurve.derivative_log_formalGroup_mul_formalInvariantDifferentialDenom`: over
+  a $`\mathbb{Q}`-algebra, the derivative of the formal logarithm of {forward_lean}`Ê` times the
+  denominator is $`1`.
+* {forward}`WeierstrassCurve.coeff_two_log_formalGroup` and
+  {forward}`WeierstrassCurve.coeff_three_log_formalGroup`: the logarithm begins
+  $`T + (a_1 / 2)T^2 + ((a_1^2 + a_2) / 3)T^3`.
 
 ## Implementation notes
 
-The invariance of `ω` is the additivity of `dx / (2y + a₁x + a₃)` along the addition law, for an
-arbitrary derivation (`WeierstrassCurve.Affine.Point.inv_smul_derivation_xCoord_add`). It is
-applied to the partial derivative in the first variable, extended to the fraction field of the
-two-variable series ring, at the points with parameters `X 0`, `X 1` and `F(X 0, X 1)` of the
-universal curve over that field. Their sum relation is the one the associativity proof of the
-group law uses. This gives `F_X(X, Y) · G(X) = G(F(X, Y))` for the denominator `G`, and setting
-`X = 0` gives `F_X(0, Y) = G(Y)`. The universal curve is used because the argument needs a field
-of fractions; the identity is carried to every curve over every commutative ring by
-specialisation.
+The invariance of $`\omega` is the additivity of $`dx / (2y + a_1x + a_3)` along the addition law,
+for an arbitrary derivation ({name}`WeierstrassCurve.Affine.Point.inv_smul_derivation_xCoord_add`).
+It is applied to the partial derivative in the first variable, extended to the fraction field of the
+two-variable series ring, at the points with parameters $`X_0`, $`X_1` and $`F(X_0, X_1)` of the
+universal curve over that field. Their sum relation is the one the associativity proof of the group
+law uses. This gives $`F_X(X, Y) \cdot G(X) = G(F(X, Y))` for the denominator $`G`, and setting
+$`X = 0` gives $`F_X(0, Y) = G(Y)`. The universal curve is used because the argument needs a field
+of fractions; the identity is carried to every curve over every commutative ring by specialisation.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1, IV.4 and IV.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1, IV.4 and IV.5.
 -/
 
 public section
@@ -94,21 +105,22 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
 /-! ### The denominator of the invariant differential -/
 
-/-- The series `1 - a₁z - a₂z² - 2a₃w(z) - 2a₄zw(z) - 3a₆w(z)²`, the denominator of the invariant
-differential `ω = dz / (1 - a₁z - ⋯)` in the coordinate `z = -x / y` at the point at infinity. It
-is minus the partial derivative in `w` of the `w`-equation, evaluated at `w = w(z)`. -/
+/-- The series $`1 - a_1z - a_2z^2 - 2a_3w(z) - 2a_4zw(z) - 3a_6w(z)^2`, the denominator of the
+invariant differential $`\omega = dz / (1 - a_1z - \cdots)` in the coordinate $`z = -x / y` at the
+point at infinity. It is minus the partial derivative in $`w` of the $`w`-equation, evaluated at
+$`w = w(z)`. -/
 noncomputable def formalInvariantDifferentialDenom : PowerSeries R :=
   1 - W.a₁ • PowerSeries.X - W.a₂ • PowerSeries.X ^ 2 - (2 * W.a₃) • formalW W -
     (2 * W.a₄) • (PowerSeries.X * formalW W) - (3 * W.a₆) • formalW W ^ 2
 
-/-- The defining formula for `formalInvariantDifferentialDenom`. -/
+/-- The defining formula for {name}`formalInvariantDifferentialDenom`. -/
 theorem formalInvariantDifferentialDenom_def :
     W.formalInvariantDifferentialDenom =
       1 - W.a₁ • PowerSeries.X - W.a₂ • PowerSeries.X ^ 2 - (2 * W.a₃) • formalW W -
         (2 * W.a₄) • (PowerSeries.X * formalW W) - (3 * W.a₆) • formalW W ^ 2 :=
   (rfl)
 
-/-- The derivative of the `w`-expansion satisfies the differentiated Weierstrass equation,
+/-- The derivative of the $`w`-expansion satisfies the differentiated Weierstrass equation,
 with the invariant-differential denominator as its coefficient. -/
 theorem derivative_formalW_mul_formalInvariantDifferentialDenom :
     PowerSeries.derivative W.formalW * W.formalInvariantDifferentialDenom =
@@ -122,7 +134,8 @@ theorem derivative_formalW_mul_formalInvariantDifferentialDenom :
   simp only [PowerSeries.smul_eq_C_mul, map_mul, map_ofNat]
   linear_combination h
 
-/-- The denominator read at a substitutable series `a`: the same expression in `a` and `w(a)`. -/
+/-- The denominator read at a substitutable series {lean}`a`: the same expression in {lean}`a` and
+$`w(a)`. -/
 theorem subst_formalInvariantDifferentialDenom {τ S : Type*} [CommRing S] [Algebra R S]
     {a : MvPowerSeries τ S} (ha : PowerSeries.HasSubst a) :
     PowerSeries.subst a W.formalInvariantDifferentialDenom =
@@ -140,8 +153,8 @@ theorem map_formalInvariantDifferentialDenom {S : Type*} [CommRing S] (φ : R �
       PowerSeries.map φ W.formalInvariantDifferentialDenom := by
   simp [formalInvariantDifferentialDenom, map_formalW, PowerSeries.smul_eq_C_mul, map_ofNat]
 
-/-- The denominator below degree three: `w(z)` starts in degree three, so only
-`1 - a₁z - a₂z²` contributes there. -/
+/-- The denominator below degree three: $`w(z)` starts in degree three, so only
+$`1 - a_1z - a_2z^2` contributes there. -/
 private theorem coeff_formalInvariantDifferentialDenom_of_lt {n : ℕ} (hn : n < 3) :
     PowerSeries.coeff n W.formalInvariantDifferentialDenom =
       PowerSeries.coeff n
@@ -154,7 +167,7 @@ private theorem coeff_formalInvariantDifferentialDenom_of_lt {n : ℕ} (hn : n <
   rw [formalInvariantDifferentialDenom, hzw, hww, hw]
   simp [PowerSeries.coeff_X_pow_mul', show ¬3 ≤ n by omega]
 
-/-- The denominator has constant coefficient `1`. -/
+/-- The denominator has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_formalInvariantDifferentialDenom :
     PowerSeries.constantCoeff W.formalInvariantDifferentialDenom = 1 := by
@@ -162,23 +175,24 @@ theorem constantCoeff_formalInvariantDifferentialDenom :
     coeff_formalInvariantDifferentialDenom_of_lt W (by norm_num)]
   simp
 
-/-- The linear coefficient of the denominator is `-a₁`. -/
+/-- The linear coefficient of the denominator is $`-a_1`. -/
 @[simp]
 theorem coeff_one_formalInvariantDifferentialDenom :
     PowerSeries.coeff 1 W.formalInvariantDifferentialDenom = -W.a₁ := by
   rw [coeff_formalInvariantDifferentialDenom_of_lt W (by norm_num)]
   simp [PowerSeries.coeff_X_pow]
 
-/-- The quadratic coefficient of the denominator is `-a₂`. -/
+/-- The quadratic coefficient of the denominator is $`-a_2`. -/
 @[simp]
 theorem coeff_two_formalInvariantDifferentialDenom :
     PowerSeries.coeff 2 W.formalInvariantDifferentialDenom = -W.a₂ := by
   rw [coeff_formalInvariantDifferentialDenom_of_lt W (by norm_num)]
   simp [PowerSeries.coeff_X_pow, PowerSeries.coeff_X]
 
-/-! ### The invariant differential in the coordinates `(z, w)` -/
+/-! ### The invariant differential in the coordinates $`(z, w)` -/
 
-/-- Evaluating `2y + a₁x + a₃` at `(q / w, -1 / w)` clears the denominator `w` when `w ≠ 0`. -/
+/-- Evaluating $`2y + a_1x + a_3` at $`(q / w, -1 / w)` clears the denominator {lean}`w` when
+$`w \ne 0`. -/
 theorem evalEval_polynomialY_div {K : Type*} [Field K] [Algebra R K] (W : WeierstrassCurve R)
     (q : K) {w : K} (hw : w ≠ 0) :
     (W⁄K).toAffine.polynomialY.evalEval (q / w) (-1 / w) =
@@ -187,13 +201,14 @@ theorem evalEval_polynomialY_div {K : Type*} [Field K] [Algebra R K] (W : Weiers
   simp only [WeierstrassCurve.baseChange, map_a₁, map_a₃]
   field_simp
 
-/-- **The invariant differential in the coordinates `z = -x / y`, `w = -1 / y`.** Let `D` be a
-derivation over `R` on a field `K`, and let `(q, w)` solve the `w`-equation of `W`, so that
-`(x, y) = (q / w, -1 / w)` is a point of `W⁄K` when `w ≠ 0`. If `2y + a₁x + a₃` and the denominator
-`1 - a₁q - a₂q² - 2a₃w - 2a₄qw - 3a₆w²` do not vanish, then
-`(2y + a₁x + a₃)⁻¹ • D x = (1 - a₁q - a₂q² - 2a₃w - 2a₄qw - 3a₆w²)⁻¹ • D q`. The hypothesis on
-`2y + a₁x + a₃` is stated in the cleared form `-2 + a₁q + a₃w ≠ 0`, which is equivalent to it
-when `w ≠ 0`. -/
+/-- *The invariant differential in the coordinates $`z = -x / y`, $`w = -1 / y`.* Let {lean}`D` be a
+derivation over {lean}`R` on a field {lean}`K`, and let $`(q, w)` solve the {lean}`w`-equation of
+{lean}`W`, so that $`(x, y) = (q / w, -1 / w)` is a point of {lean}`W⁄K` when $`w \ne 0`. If
+$`2y + a_1x + a_3` and the denominator $`1 - a_1q - a_2q^2 - 2a_3w - 2a_4qw - 3a_6w^2` do not
+vanish, then
+$`(2y + a_1x + a_3)^{-1} \cdot D x = (1 - a_1q - a_2q^2 - 2a_3w - 2a_4qw - 3a_6w^2)^{-1} \cdot D q`.
+The hypothesis on $`2y + a_1x + a_3` is stated in the cleared form $`-2 + a_1q + a_3w \ne 0`, which
+is equivalent to it when $`w \ne 0`. -/
 theorem inv_evalEval_polynomialY_smul_derivation_div {K M : Type*} [Field K] [Algebra R K]
     [AddCommGroup M] [Module R M] [Module K M]
     (D : Derivation R K M) {q w : K} (heq : w = wEquationRHS W q w)
@@ -235,9 +250,10 @@ theorem inv_evalEval_polynomialY_smul_derivation_div {K M : Type*} [Field K] [Al
 
 /-! ### Points with series parameters
 
-Over a domain `R`, a series `q` in `R⟦σ⟧` with vanishing constant coefficient is the parameter of
-the point `(q / w(q), -1 / w(q))` of `W` over a fraction field `KK` of `R⟦σ⟧`. At such a point the
-invariant differential is `D q / G(q)` for every derivation `D`, where `G` is the denominator. -/
+Over a domain $`R`, a series $`q` in $`R[[\sigma]]` with vanishing constant coefficient is the
+parameter of the point $`(q / w(q), -1 / w(q))` of $`W` over a fraction field $`KK` of
+$`R[[\sigma]]`. At such a point the invariant differential is $`D(q) / G(q)` for every derivation
+$`D`, where $`G` is the denominator. -/
 
 section SeriesParameter
 
@@ -245,8 +261,8 @@ variable {σ KK : Type*} [Field KK] [Algebra R KK] [Algebra (MvPowerSeries σ R)
   [IsScalarTower R (MvPowerSeries σ R) KK]
 
 omit [Algebra R KK] [IsScalarTower R (MvPowerSeries σ R) KK] in
-/-- The denominator at a parameter `q` has constant coefficient `1`, so it is a unit and its image
-in `KK` does not vanish. -/
+/-- The denominator at a parameter {lean}`q` has constant coefficient $`1`, so it is a unit and its
+image in {lean}`KK` does not vanish. -/
 private theorem algebraMap_subst_formalInvariantDifferentialDenom_ne_zero
     {q : MvPowerSeries σ R} (hq : constantCoeff q = 0) :
     algebraMap (MvPowerSeries σ R) KK
@@ -259,7 +275,7 @@ private theorem algebraMap_subst_formalInvariantDifferentialDenom_ne_zero
   exact left_ne_zero_of_mul_eq_one
     (by simpa only [map_mul, map_one] using congrArg (algebraMap (MvPowerSeries σ R) KK) hmul)
 
-/-- The denominator at a parameter `q`, written out in `KK`. -/
+/-- The denominator at a parameter {lean}`q`, written out in {lean}`KK`. -/
 private theorem algebraMap_subst_formalInvariantDifferentialDenom {q : MvPowerSeries σ R}
     (hq : constantCoeff q = 0) :
     algebraMap (MvPowerSeries σ R) KK (PowerSeries.subst q W.formalInvariantDifferentialDenom) =
@@ -275,8 +291,8 @@ private theorem algebraMap_subst_formalInvariantDifferentialDenom {q : MvPowerSe
   simp only [Algebra.smul_def, map_sub, map_one, map_mul, map_pow, map_ofNat,
     ← IsScalarTower.algebraMap_apply R (MvPowerSeries σ R) KK]
 
-/-- When `2 ≠ 0` in `R`, `-2 + a₁q + a₃w(q)` has constant coefficient `-2`, so it does not
-vanish. -/
+/-- When $`2 \ne 0` in {lean}`R`, $`-2 + a_1q + a_3w(q)` has constant coefficient $`-2`, so it does
+not vanish. -/
 private theorem neg_two_add_ne_zero [IsFractionRing (MvPowerSeries σ R) KK] (h2 : (2 : R) ≠ 0)
     {q : MvPowerSeries σ R} (hq : constantCoeff q = 0) :
     -2 + algebraMap R KK W.a₁ * algebraMap (MvPowerSeries σ R) KK q +
@@ -290,7 +306,7 @@ private theorem neg_two_add_ne_zero [IsFractionRing (MvPowerSeries σ R) KK] (h2
     map_ofNat] using
     (map_ne_zero_iff _ (IsFractionRing.injective (MvPowerSeries σ R) KK)).2 h
 
-/-- `(q, w(q))` solves the `w`-equation in `KK`. -/
+/-- $`(q, w(q))` solves the $`w`-equation in {lean}`KK`. -/
 private theorem algebraMap_subst_formalW_eq_wEquationRHS {q : MvPowerSeries σ R}
     (hq : constantCoeff q = 0) :
     algebraMap (MvPowerSeries σ R) KK (PowerSeries.subst q (formalW W)) =
@@ -299,10 +315,11 @@ private theorem algebraMap_subst_formalW_eq_wEquationRHS {q : MvPowerSeries σ R
   rw [← algebraMap_wEquationRHS,
     ← subst_formalW_wEquation _ (PowerSeries.HasSubst.of_constantCoeff_zero hq)]
 
-/-- **The invariant differential at a point with a series parameter** under explicit non-vanishing
-of `-2 + a₁q + a₃w(q)` (covering characteristic `2` as well). Put `(x, y) = (q / w(q), -1 / w(q))`
-in `KK` with totalized division; every `R`-derivation `D : Derivation R KK M` satisfies
-`(2y + a₁x + a₃)⁻¹ • D x = G(q)⁻¹ • D q`, where `G` is `formalInvariantDifferentialDenom`. -/
+/-- *The invariant differential at a point with a series parameter* under explicit non-vanishing of
+$`-2 + a_1q + a_3w(q)` (covering characteristic $`2` as well). Put $`(x, y) = (q / w(q), -1 / w(q))`
+in {lean}`KK` with totalized division; every {lean}`R`-derivation {lean}`D : Derivation R KK M`
+satisfies $`(2y + a_1x + a_3)^{-1} \cdot D x = G(q)^{-1} \cdot D q`, where $`G` is
+{name}`formalInvariantDifferentialDenom`. -/
 theorem inv_smul_derivation_div_subst_formalW_of_neg_two_add_ne_zero
     {M : Type*} [AddCommGroup M] [Module R M] [Module KK M]
     (D : Derivation R KK M) {q : MvPowerSeries σ R} (hq : constantCoeff q = 0)
@@ -323,11 +340,12 @@ theorem inv_smul_derivation_div_subst_formalW_of_neg_two_add_ne_zero
   exact W.inv_evalEval_polynomialY_smul_derivation_div D
     (W.algebraMap_subst_formalW_eq_wEquationRHS hq) hG0 hu
 
-/-- **The invariant differential at a point with a series parameter.** Over a ring `R` in which
-`2 ≠ 0`, put `(x, y) = (q / w(q), -1 / w(q))` for the parameter `q`, with totalized division
-(this is an affine point exactly when `q ≠ 0`; the identity also holds for `q = 0`). Every
-derivation `D` satisfies `(2y + a₁x + a₃)⁻¹ · D x = G(q)⁻¹ · D q`, where
-`G = 1 - a₁z - a₂z² - 2a₃w - 2a₄zw - 3a₆w²` is `formalInvariantDifferentialDenom`. -/
+/-- *The invariant differential at a point with a series parameter.* Over a ring {lean}`R` in which
+$`2 \ne 0`, put $`(x, y) = (q / w(q), -1 / w(q))` for the parameter {lean}`q`, with totalized
+division (this is an affine point exactly when $`q \ne 0`; the identity also holds for $`q = 0`).
+Every derivation {lean}`D` satisfies $`(2y + a_1x + a_3)^{-1} \cdot D x = G(q)^{-1} \cdot D q`,
+where $`G = 1 - a_1z - a_2z^2 - 2a_3w - 2a_4zw - 3a_6w^2` is
+{name}`formalInvariantDifferentialDenom`. -/
 theorem inv_mul_derivation_div_subst_formalW [IsFractionRing (MvPowerSeries σ R) KK]
     (h2 : (2 : R) ≠ 0) (D : Derivation R KK KK)
     {q : MvPowerSeries σ R} (hq : constantCoeff q = 0) :
@@ -348,25 +366,27 @@ end SeriesParameter
 
 /-! ### The universal curve
 
-The comparison is made for the universal curve over `ℤ[A₁, ⋯, A₆]`, where the two-variable series
-ring is a domain with a fraction field on which the points with series parameters live. -/
+The comparison is made for the universal curve over $`\mathbb{Z}[A_1, \cdots, A_6]`, where the
+two-variable series ring is a domain with a fraction field on which the points with series
+parameters live. -/
 
 section Universal
 
-/-- The two-variable series ring over the universal coefficient ring `ℤ[A₁, ⋯, A₆]`. -/
+/-- The two-variable series ring over the universal coefficient ring
+$`\mathbb{Z}[A_1, \cdots, A_6]`. -/
 private abbrev UnivSeries := MvPowerSeries (Fin 2) (MvPolynomial Coeff ℤ)
 
-/-- The fraction field of `UnivSeries`. -/
+/-- The fraction field of {name}`UnivSeries`. -/
 private abbrev UnivField := FractionRing UnivSeries
 
 /-- The curve on which the points with series parameters live is the base change of the universal
-curve to `UnivField`. -/
+curve to {name}`UnivField`. -/
 private theorem fracCurve_eq_baseChange :
     fracCurve Universal.curve (Fin 2) UnivField = Universal.curve⁄UnivField := by
   rw [fracCurve_def, ← IsScalarTower.algebraMap_eq]
   rfl
 
-/-- The point with series parameter `q` is the affine point `(q / w(q), -1 / w(q))`. -/
+/-- The point with series parameter {lean}`q` is the affine point $`(q / w(q), -1 / w(q))`. -/
 private theorem coords_thetaPoint (hΔ : (fracCurve Universal.curve (Fin 2) UnivField).Δ ≠ 0)
     {q : UnivSeries} (hq : constantCoeff q = 0) (hq0 : q ≠ 0) :
     Universal.curve.thetaPoint hΔ hq hq0 ≠ 0 ∧
@@ -388,7 +408,7 @@ private theorem coords_thetaPoint (hΔ : (fracCurve Universal.curve (Fin 2) Univ
   rw [thetaPoint_eq_some Universal.curve hΔ hq hq0 h]
   exact ⟨Affine.Point.some_ne_zero h, Affine.Point.xCoord_some h, Affine.Point.yCoord_some h⟩
 
-/-- `2y + a₁x + a₃` does not vanish at the point `(q / w(q), -1 / w(q))`. -/
+/-- $`2y + a_1x + a_3` does not vanish at the point $`(q / w(q), -1 / w(q))`. -/
 private theorem evalEval_polynomialY_div_ne_zero {q : UnivSeries} (hq : constantCoeff q = 0)
     (hq0 : q ≠ 0) :
     (Universal.curve⁄UnivField).toAffine.polynomialY.evalEval
@@ -400,7 +420,7 @@ private theorem evalEval_polynomialY_div_ne_zero {q : UnivSeries} (hq : constant
   rw [Universal.curve.evalEval_polynomialY_div _ hw]
   exact div_ne_zero (Universal.curve.neg_two_add_ne_zero two_ne_zero hq) hw
 
-/-- **The invariance of `ω` for the universal curve**: `F_X(X, Y) · G(X) = G(F(X, Y))`. -/
+/-- *The invariance of $`\omega` for the universal curve*: $`F_X(X, Y) \cdot G(X) = G(F(X, Y))`. -/
 private theorem pderiv_mul_subst_formalInvariantDifferentialDenom_universal :
     pderiv 0 (formalGroup Universal.curve).toPowerSeries *
         PowerSeries.subst (X 0 : UnivSeries) Universal.curve.formalInvariantDifferentialDenom =
@@ -463,7 +483,7 @@ private theorem pderiv_mul_subst_formalInvariantDifferentialDenom_universal :
   field_simp [Universal.curve.algebraMap_subst_formalInvariantDifferentialDenom_ne_zero
     (KK := UnivField) hc₀]
 
-/-- For the universal curve, `F_X(0, T)` is the denominator: set `X = 0` in the invariance. -/
+/-- For the universal curve, $`F_X(0, T)` is the denominator: set $`X = 0` in the invariance. -/
 private theorem subst_pderiv_formalGroup_universal :
     subst ![0, PowerSeries.X] (pderiv 0 (formalGroup Universal.curve).toPowerSeries) =
       Universal.curve.formalInvariantDifferentialDenom := by
@@ -481,10 +501,11 @@ end Universal
 
 /-! ### The invariant differential of the formal group -/
 
-/-- **The invariant differential of the formal group of a Weierstrass curve is the expansion of
-`ω = dx / (2y + a₁x + a₃)`** in the coordinate `z` at the point at infinity:
-`P(z) · (1 - a₁z - a₂z² - 2a₃w - 2a₄zw - 3a₆w²) = 1`, where `P(T) dT` is the normalised invariant
-differential of `Ê` (Silverman IV.4). No ellipticity is needed. -/
+/-- *The invariant differential of the formal group of a Weierstrass curve is the expansion of
+$`\omega = dx / (2y + a_1x + a_3)`* in the coordinate $`z` at the point at infinity:
+$`P(z) \cdot (1 - a_1z - a_2z^2 - 2a_3w - 2a_4zw - 3a_6w^2) = 1`, where $`P(T)\,dT` is the
+normalised invariant differential of {forward_lean}`Ê` (Silverman IV.4). No ellipticity is needed.
+-/
 theorem invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom :
     (formalGroup W).invariantDifferential * W.formalInvariantDifferentialDenom = 1 := by
   have h := (formalGroup Universal.curve).invariantDifferential_mul_subst_pderiv
@@ -494,8 +515,8 @@ theorem invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom :
     ← map_formalInvariantDifferentialDenom] at this
   simpa using this
 
-/-- **The partial derivative of the group law at `X = 0`**: `F_X(0, T)` is the denominator
-`1 - a₁T - a₂T² - 2a₃w(T) - 2a₄Tw(T) - 3a₆w(T)²`. -/
+/-- *The partial derivative of the group law at $`X = 0`*: $`F_X(0, T)` is the denominator
+$`1 - a_1T - a_2T^2 - 2a_3w(T) - 2a_4Tw(T) - 3a_6w(T)^2`. -/
 theorem subst_pderiv_formalGroup :
     subst ![0, PowerSeries.X] (pderiv 0 (formalGroup W).toPowerSeries) =
       W.formalInvariantDifferentialDenom := by
@@ -504,7 +525,7 @@ theorem subst_pderiv_formalGroup :
   linear_combination W.formalInvariantDifferentialDenom * h₁ -
     subst ![0, PowerSeries.X] (pderiv 0 (formalGroup W).toPowerSeries) * h₂
 
-/-- The invariant differential of `Ê` has linear coefficient `a₁`. -/
+/-- The invariant differential of {forward_lean}`Ê` has linear coefficient {name}`a₁`. -/
 @[simp]
 theorem coeff_one_invariantDifferential_formalGroup :
     PowerSeries.coeff 1 (formalGroup W).invariantDifferential = W.a₁ := by
@@ -513,7 +534,7 @@ theorem coeff_one_invariantDifferential_formalGroup :
   simp [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ] at h
   linear_combination h
 
-/-- The invariant differential of `Ê` has quadratic coefficient `a₁² + a₂`. -/
+/-- The invariant differential of {forward_lean}`Ê` has quadratic coefficient $`a_1^2 + a_2`. -/
 @[simp]
 theorem coeff_two_invariantDifferential_formalGroup :
     PowerSeries.coeff 2 (formalGroup W).invariantDifferential = W.a₁ ^ 2 + W.a₂ := by
@@ -528,21 +549,22 @@ section Logarithm
 
 variable [Algebra ℚ R]
 
-/-- **The formal logarithm of `Ê` is the integral of `ω`**: over a `ℚ`-algebra its derivative times
-the denominator `1 - a₁z - a₂z² - 2a₃w - 2a₄zw - 3a₆w²` is `1` (Silverman IV.5). -/
+/-- *The formal logarithm of {forward_lean}`Ê` is the integral of $`\omega`*: over a
+$`\mathbb{Q}`-algebra its derivative times the denominator
+$`1 - a_1z - a_2z^2 - 2a_3w - 2a_4zw - 3a_6w^2` is $`1` (Silverman IV.5). -/
 theorem derivative_log_formalGroup_mul_formalInvariantDifferentialDenom :
     PowerSeries.derivative (formalGroup W).log * W.formalInvariantDifferentialDenom = 1 := by
   rw [FormalGroup.derivative_log]
   exact W.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom
 
-/-- The quadratic coefficient of the formal logarithm of `Ê` is `a₁ / 2`. -/
+/-- The quadratic coefficient of the formal logarithm of {forward_lean}`Ê` is $`a_1 / 2`. -/
 @[simp]
 theorem coeff_two_log_formalGroup :
     PowerSeries.coeff 2 (formalGroup W).log = (2 : ℚ)⁻¹ • W.a₁ := by
   rw [FormalGroup.coeff_log]
   simp
 
-/-- The cubic coefficient of the formal logarithm of `Ê` is `(a₁² + a₂) / 3`. -/
+/-- The cubic coefficient of the formal logarithm of {forward_lean}`Ê` is $`(a_1^2 + a_2) / 3`. -/
 @[simp]
 theorem coeff_three_log_formalGroup :
     PowerSeries.coeff 3 (formalGroup W).log = (3 : ℚ)⁻¹ • (W.a₁ ^ 2 + W.a₂) := by

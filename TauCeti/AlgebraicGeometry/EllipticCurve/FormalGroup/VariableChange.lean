@@ -15,71 +15,81 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Representable
 import TauCeti.RingTheory.Derivation.Localization
 import TauCeti.RingTheory.FormalGroup.Logarithm.Naturality
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass changes of variables on the formal parameter
 
-In the chart `z = -x/y`, `w = -1/y`, an admissible change `C = (u,r,s,t)`
-from `C • W` to `W` induces the parameter transition
+In the chart $`z = -x/y`, $`w = -1/y`, an admissible change $`C = (u,r,s,t)`
+from $`C \cdot W` to $`W` induces the parameter transition
 
-`z ↦ (u²z + r w(z)) / (u³ - su²z - t w(z))`.
+$`z \mapsto (u^2z + r w(z)) / (u^3 - su^2z - t w(z))`.
 
-The denominator has unit constant coefficient `u³`, so this formula defines an
+The denominator has unit constant coefficient $`u^3`, so this formula defines an
 invertible formal coordinate over every commutative ring, including singular
-Weierstrass equations. Its linear coefficient is `u⁻¹`. Substituting the transition
-into the old `w`-expansion gives `w(z)` divided by the same denominator. Thus the
+Weierstrass equations. Its linear coefficient is $`u^{-1}`. Substituting the transition
+into the old $`w`-expansion gives $`w(z)` divided by the same denominator. Thus the
 transition identifies the two formal neighbourhoods, not just their tangent spaces.
 These are the coordinate transitions used to descend the formal neighbourhood of
 the marked identity in families of Weierstrass equations.
 
-The transition also respects the invariant differential and the group law. The curve
-morphism `(x,y) ↦ (u²x+r, u³y+su²x+t)` pulls back `ω = dx / (2y + a₁x + a₃)` on `W` (where the
-denominator is nonzero; the formal statements below do not need this) to `u⁻¹` times the
-invariant differential of `C • W`. In the formal parameter, with `ψ` the transition, this reads
-`P_W(ψ(z)) ψ'(z) = u⁻¹ P_{C • W}(z)` for the normalised invariant differentials `P` of the formal
-groups. Over a field, the corresponding statement on function
-fields, for the inverse morphism, is
-`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential`;
-here it is read in the formal neighbourhood of the identity, over every ring. Consequently
-`ψ` is an isomorphism of formal group laws from `Ê_{C • W}` to `Ê_W`: `ψ • Ê_{C • W} = Ê_W`.
-So the height ideals, and over a field the height, of the formal group of a Weierstrass equation
-do not depend on the chosen equation, and over a `ℚ`-algebra `log_W(ψ(z)) = u⁻¹ log_{C • W}(z)`.
-All statements hold over every commutative ring, including singular equations,
-characteristics two and three and rings with nilpotents.
+The transition also respects the invariant differential and the group law. The curve morphism
+$`(x,y) \mapsto (u^2x+r, u^3y+su^2x+t)` pulls back $`\omega = dx / (2y + a_1x + a_3)` on $`W` (where
+the denominator is nonzero; the formal statements below do not need this) to $`u^{-1}` times the
+invariant differential of $`C \cdot W`. In the formal parameter, with $`\psi` the transition, this
+reads $`P_W(\psi(z)) \psi'(z) = u^{-1} P_{C \cdot W}(z)` for the normalised invariant differentials
+$`P` of the formal groups. Over a field, the corresponding statement on function fields, for the
+inverse morphism, is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange")}`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential`;
+here it is read in the formal neighbourhood of the identity, over every ring. Consequently $`\psi`
+is an isomorphism of formal group laws from $`\hat{E}_{C \cdot W}` to $`\hat{E}_W`:
+$`\psi \cdot \hat{E}_{C \cdot W} = \hat{E}_W`. So the height ideals, and over a field the height, of
+the formal group of a Weierstrass equation do not depend on the chosen equation, and over a
+$`\mathbb{Q}`-algebra $`\log_W(\psi(z)) = u^{-1} \log_{C \cdot W}(z)`. All statements hold over
+every commutative ring, including singular equations, characteristics two and three and rings with
+nilpotents.
 
 ## Main results
 
-* `WeierstrassCurve.VariableChange.formalCoordinate`: the transition `ψ`, with
-  `formalCoordinate_mul` (the cocycle identity) and `map_formalCoordinate` (base change).
-* `WeierstrassCurve.VariableChange.formalCoordinate_mk`: for the scaling `(u, 0, 0, 0)` the
-  transition is the homothety `z ↦ u⁻¹ z`.
-* `WeierstrassCurve.VariableChange.subst_formalCoordinate_formalInvariantDifferentialDenom`:
-  `G_W(ψ(z)) = u ψ'(z) G_{C • W}(z)` for the denominators `G` of the invariant differentials.
-* `WeierstrassCurve.VariableChange.subst_formalCoordinate_invariantDifferential_formalGroup`:
-  `ψ*ω_W = u⁻¹ ω_{C • W}`.
-* `WeierstrassCurve.VariableChange.formalGroup_smul` and
-  `WeierstrassCurve.VariableChange.formalCoordinate_smul_formalGroup`: the formal group law of
-  `C • W` is the transport of that of `W` along `ψ⁻¹`.
-* `WeierstrassCurve.VariableChange.subst_formalCoordinate_log_formalGroup`: over a `ℚ`-algebra,
-  `log_W ∘ ψ = u⁻¹ log_{C • W}`.
-* `WeierstrassCurve.VariableChange.heightIdeal_formalGroup_variableChange`,
-  `WeierstrassCurve.VariableChange.height_formalGroup_variableChange`, and
-  `WeierstrassCurve.VariableChange.order_nsmulSeries_formalGroup_variableChange`: the height
-  ideals, over a field the height, and the orders of `[m]_Ê` are unchanged by a change of
-  variables.
+* {forward}`WeierstrassCurve.VariableChange.formalCoordinate`: the transition $`\psi`, with
+  {forward (full := WeierstrassCurve.VariableChange.formalCoordinate_mul)}`formalCoordinate_mul`
+  (the cocycle identity) and
+  {forward (full := WeierstrassCurve.VariableChange.map_formalCoordinate)}`map_formalCoordinate`
+  (base change).
+* {forward}`WeierstrassCurve.VariableChange.formalCoordinate_mk`: for the scaling $`(u, 0, 0, 0)`
+  the transition is the homothety $`z \mapsto u^{-1} z`.
+* {forward}`WeierstrassCurve.VariableChange.subst_formalCoordinate_formalInvariantDifferentialDenom`:
+  $`G_W(\psi(z)) = u \psi'(z) G_{C \cdot W}(z)` for the denominators $`G` of the invariant
+  differentials.
+* {forward}`WeierstrassCurve.VariableChange.subst_formalCoordinate_invariantDifferential_formalGroup`:
+  $`\psi\cdot\omega_W = u^{-1}(\omega_{C \cdot W})`.
+* {forward}`WeierstrassCurve.VariableChange.formalGroup_smul` and
+  {forward}`WeierstrassCurve.VariableChange.formalCoordinate_smul_formalGroup`: the formal group law
+  of $`C \cdot W` is the transport of that of $`W` along $`\psi^{-1}`.
+* {forward}`WeierstrassCurve.VariableChange.subst_formalCoordinate_log_formalGroup`: over a
+  $`\mathbb{Q}`-algebra, $`\log_W \circ \psi = u^{-1} \log_{C \cdot W}`.
+* {forward}`WeierstrassCurve.VariableChange.heightIdeal_formalGroup_variableChange`,
+  {forward}`WeierstrassCurve.VariableChange.height_formalGroup_variableChange`, and
+  {forward}`WeierstrassCurve.VariableChange.order_nsmulSeries_formalGroup_variableChange`: the
+  height ideals, over a field the height, and the orders of $`[m]_{\hat{E}}` are unchanged by a
+  change of variables.
 
 ## Implementation notes
 
-The differential identity is first proved over a domain in which `2 ≠ 0`, by comparing the two
-expressions of `ω` at the points with parameters `ψ(z)` and `z` over the fraction field of
-the series ring (`WeierstrassCurve.inv_mul_derivation_div_subst_formalW`). It is then carried
-to every commutative ring by specialising the universal pair of a Weierstrass equation and a
-change of variables over `ℤ[a₁, a₂, a₃, a₄, a₆][u, u⁻¹, r, s, t]`. The comparison of formal
-group laws is the uniqueness of the logarithm over a `ℚ`-algebra, transported in the same way.
+The differential identity is first proved over a domain in which $`2 \ne 0`, by comparing the two
+expressions of $`\omega` at the points with parameters $`\psi(z)` and $`z` over the fraction field
+of the series ring ({name}`WeierstrassCurve.inv_mul_derivation_div_subst_formalW`). It is then
+carried to every commutative ring by specialising the universal pair of a Weierstrass equation and a
+change of variables over $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][u, u^{-1}, r, s, t]`. The comparison
+of formal group laws is the uniqueness of the logarithm over a $`\mathbb{Q}`-algebra, transported in
+the same way.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, IV.1, IV.4 and IV.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1, IV.1, IV.4 and
+  IV.5.
 -/
 
 public section
@@ -92,8 +102,8 @@ open PowerSeries Matrix
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The denominator `u³ - su²z - t w(z)` of the formal parameter transition
-from `C • W` to `W`; here `w` is the expansion of `C • W`. -/
+/-- The denominator $`u^3 - su^2z - t w(z)` of the formal parameter transition
+from $`C \cdot W` to {lean}`W`; here $`w` is the expansion of $`C \cdot W`. -/
 def formalDenom (C : VariableChange R) (W : WeierstrassCurve R) : PowerSeries R :=
   PowerSeries.C (C.u : R) ^ 3 - PowerSeries.C (C.s * (C.u : R) ^ 2) * X -
     PowerSeries.C C.t * formalW (C • W)
@@ -104,7 +114,7 @@ theorem formalDenom_def (C : VariableChange R) (W : WeierstrassCurve R) :
       PowerSeries.C (C.s * (C.u : R) ^ 2) * X - PowerSeries.C C.t * formalW (C • W) :=
   (rfl)
 
-/-- The constant coefficient of the denominator of the transition is `u³`. -/
+/-- The constant coefficient of the denominator of the transition is $`u^3`. -/
 @[simp]
 theorem constantCoeff_formalDenom (C : VariableChange R) (W : WeierstrassCurve R) :
     constantCoeff (C.formalDenom W) = (C.u : R) ^ 3 := by
@@ -140,8 +150,8 @@ private theorem coeff_one_formalNum_mul_inverseDenom (C : VariableChange R)
   congr 1
   group
 
-/-- The formal coordinate from the parameter of `C • W` to that of `W`, induced
-by `(x,y) ↦ (u²x+r, u³y+su²x+t)`. It is not in general strict. -/
+/-- The formal coordinate from the parameter of $`C \cdot W` to that of {lean}`W`, induced
+by $`(x,y) \mapsto (u^2x+r, u^3y+su^2x+t)`. It is not in general strict. -/
 def formalCoordinate (C : VariableChange R) (W : WeierstrassCurve R) :
     TauCeti.FormalCoordinate R where
   toPowerSeries :=
@@ -159,14 +169,14 @@ theorem formalCoordinate_toPowerSeries (C : VariableChange R) (W : WeierstrassCu
         invOfUnit (C.formalDenom W) (C.u ^ 3) := by
   rfl
 
-/-- The induced parameter has linear coefficient `u⁻¹`, in the direction from
-`C • W` to `W`. -/
+/-- The induced parameter has linear coefficient $`u^{-1}`, in the direction from
+$`C \cdot W` to {lean}`W`. -/
 @[simp]
 theorem coeff_one_formalCoordinate (C : VariableChange R) (W : WeierstrassCurve R) :
     coeff 1 (C.formalCoordinate W).toPowerSeries = ↑C.u⁻¹ :=
   coeff_one_formalNum_mul_inverseDenom C W
 
-/-- The unit character of the formal coordinate transition is `u⁻¹`. -/
+/-- The unit character of the formal coordinate transition is $`u^{-1}`. -/
 @[simp]
 theorem linearCoeff_formalCoordinate (C : VariableChange R) (W : WeierstrassCurve R) :
     TauCeti.FormalCoordinate.linearCoeff (C.formalCoordinate W) = C.u⁻¹ := by
@@ -182,8 +192,8 @@ theorem formalCoordinate_one (W : WeierstrassCurve R) :
   apply TauCeti.FormalCoordinate.ext
   simp [formalCoordinate_toPowerSeries, formalDenom_def, one_def, h]
 
-/-- The formal parameter transition of the scaling `(x, y) ↦ (u²x, u³y)`, the change of variables
-`(u, 0, 0, 0)`, is the homothety `z ↦ u⁻¹ z`. -/
+/-- The formal parameter transition of the scaling $`(x, y) \mapsto (u^2x, u^3y)`, the change of
+variables $`(u, 0, 0, 0)`, is the homothety $`z \mapsto u^{-1} z`. -/
 @[simp]
 theorem formalCoordinate_mk (W : WeierstrassCurve R) (u : Rˣ) :
     (⟨u, 0, 0, 0⟩ : VariableChange R).formalCoordinate W =
@@ -199,8 +209,8 @@ theorem formalCoordinate_mk (W : WeierstrassCurve R) (u : Rˣ) :
     sub_zero, hinv, TauCeti.FormalCoordinate.toPowerSeries_homothety, smul_eq_C_mul]
   simp [mul_right_comm _ X, ← map_pow, ← map_mul, hu]
 
-/-- Substitution into the old `w`-expansion gives the new `w`-expansion divided
-by `u³ - su²z - t w(z)`. This identifies the formal neighbourhoods in the two
+/-- Substitution into the old $`w`-expansion gives the new $`w`-expansion divided
+by $`u^3 - su^2z - t w(z)`. This identifies the formal neighbourhoods in the two
 Weierstrass charts. -/
 theorem subst_formalCoordinate_formalW (C : VariableChange R) (W : WeierstrassCurve R) :
     subst (C.formalCoordinate W).toPowerSeries (formalW W) =
@@ -251,7 +261,7 @@ theorem subst_formalCoordinate_formalDenom_mul (C C' : VariableChange R)
   grind
 
 /-- The formal coordinate times the transition denominator is the numerator
-`u² X + r W(C • W)` of the projective change of variables. -/
+$`u^2 X + r W(C \cdot W)` of the projective change of variables. -/
 private theorem formalCoordinate_mul_formalDenom (C : VariableChange R) (W : WeierstrassCurve R) :
     (C.formalCoordinate W).toPowerSeries * C.formalDenom W =
       PowerSeries.C (C.u : R) ^ 2 * X + PowerSeries.C C.r * formalW (C • W) := by
@@ -259,8 +269,8 @@ private theorem formalCoordinate_mul_formalDenom (C : VariableChange R) (W : Wei
   simp only [formalCoordinate_toPowerSeries, inverseDenom_def] at h ⊢
   linear_combination (PowerSeries.C (C.u : R) ^ 2 * X + PowerSeries.C C.r * formalW (C • W)) * h
 
-/-- Substituting the formal coordinate of `C` into the numerator of `C'` gives the numerator of
-`C * C'` divided by the denominator of `C`. -/
+/-- Substituting the formal coordinate of {name}`C` into the numerator of {lean}`C'` gives the
+numerator of $`C \cdot C'` divided by the denominator of {name}`C`. -/
 private theorem subst_formalCoordinate_numerator (C C' : VariableChange R)
     (W : WeierstrassCurve R) :
     subst (C.formalCoordinate (C' • W)).toPowerSeries
@@ -279,8 +289,8 @@ private theorem subst_formalCoordinate_numerator (C C' : VariableChange R)
   ring
 
 /-- Formal parameter transitions reverse the native product, just like the
-maps of Weierstrass curves: first apply `C` to go to `C' • W`, then `C'` to go
-to `W`. This is the cocycle identity for the formal neighbourhood charts. -/
+maps of Weierstrass curves: first apply {name}`C` to go to $`C' \cdot W`, then {lean}`C'` to go
+to {lean}`W`. This is the cocycle identity for the formal neighbourhood charts. -/
 theorem formalCoordinate_mul (C C' : VariableChange R) (W : WeierstrassCurve R) :
     (C * C').formalCoordinate W = C'.formalCoordinate W * C.formalCoordinate (C' • W) := by
   let P := (C.formalCoordinate (C' • W)).toPowerSeries
@@ -344,9 +354,10 @@ open PowerSeries TauCeti.WeierstrassChange
 
 variable {R : Type*} [CommRing R]
 
-/-- The field identity behind the transformation of the invariant differential. If `δ` is the
-derivative of `x'`, the curve morphism scales `dx` by `U²` and `2y + a₁x + a₃` by `U³`, and
-`G₁⁻¹Ψ`, `G₂⁻¹` are the two expressions of the invariant differential, then `G₁ = UΨG₂`. -/
+/-- The field identity behind the transformation of the invariant differential. If {lean}`δ` is the
+derivative of $`x'`, the curve morphism scales $`dx` by $`U^2` and $`2y + a_1x + a_3` by $`U^3`, and
+$`G_1^{-1}\Psi`, $`G_2^{-1}` are the two expressions of the invariant differential, then
+$`G_1 = U \Psi G_2`. -/
 private theorem eq_mul_mul_of_inv_mul_eq {F : Type*} [Field F] {δ P G₁ G₂ Ψ U : F} (hU : U ≠ 0)
     (hG₂ : G₂ ≠ 0) (e₁ : (U ^ 3 * P)⁻¹ * (U ^ 2 * δ) = G₁⁻¹ * Ψ)
     (e₂ : P⁻¹ * δ = G₂⁻¹) :
@@ -369,10 +380,11 @@ because `inv_mul_derivation_div_subst_formalW` is stated for multivariable serie
 local notation "K" => FractionRing (MvPowerSeries Unit R)
 local notation "ι" => algebraMap (MvPowerSeries Unit R) (FractionRing (MvPowerSeries Unit R))
 
-/-- The curve morphism `(x, y) ↦ (u²x + r, u³y + su²x + t)` maps the point with parameter `z` on
-`C • W` to the point with parameter `ψ(z)` on `W`: in the fraction field `K` of the series ring,
-the coordinates `(ψ / w_W(ψ), -1 / w_W(ψ))` are `(u²x' + r, u³y' + su²x' + t)` for
-`(x', y') = (z / w_{C • W}(z), -1 / w_{C • W}(z))`. -/
+/-- The curve morphism $`(x, y) \mapsto (u^2x + r, u^3y + su^2x + t)` maps the point with parameter
+$`z` on $`C \cdot W` to the point with parameter $`\psi(z)` on {lean}`W`: in the fraction field $`K`
+of the series ring, the coordinates $`(\psi / w_W(\psi), -1 / w_W(\psi))` are
+$`(u^2x' + r, u^3y' + su^2x' + t)` for $`(x', y') = (z / w_{C \cdot W}(z), -1 / w_{C \cdot W}(z))`.
+-/
 private theorem coords_subst_formalCoordinate_formalW (C : VariableChange R)
     (W : WeierstrassCurve R) :
     ι (C.formalCoordinate W).toPowerSeries /
@@ -397,9 +409,10 @@ private theorem coords_subst_formalCoordinate_formalW (C : VariableChange R)
   · field_simp
     linear_combination hDe
 
-/-- Over a domain in which `2 ≠ 0`, the transition transforms the denominator of the invariant
-differential by `G_W(ψ(z)) = u ψ'(z) G_{C • W}(z)`. Both sides are read at the points with
-parameters `ψ(z)` on `W` and `z` on `C • W`, which correspond under the curve morphism. -/
+/-- Over a domain in which $`2 \ne 0`, the transition transforms the denominator of the invariant
+differential by $`G_W(\psi(z)) = u \psi'(z) G_{C \cdot W}(z)`. Both sides are read at the points
+with parameters $`\psi(z)` on {lean}`W` and $`z` on $`C \cdot W`, which correspond under the curve
+morphism. -/
 private theorem subst_formalCoordinate_formalInvariantDifferentialDenom_of_isDomain
     (h2 : (2 : R) ≠ 0) (C : VariableChange R) (W : WeierstrassCurve R) :
     subst (C.formalCoordinate W).toPowerSeries W.formalInvariantDifferentialDenom =
@@ -440,12 +453,12 @@ private theorem subst_formalCoordinate_formalInvariantDifferentialDenom_of_isDom
 
 end Domain
 
-/-- The ring `ℤ[a₁, a₂, a₃, a₄, a₆][u, u⁻¹, r, s, t]` of the universal pair of a Weierstrass
-equation and a change of variables. -/
+/-- The ring $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][u, u^{-1}, r, s, t]` of the universal pair of a
+Weierstrass equation and a change of variables. -/
 private abbrev UnivRing := ChangeRing (MvPolynomial Coeff ℤ)
 
 /-- Every pair of a Weierstrass equation and a change of variables is a specialization of the
-universal pair over `UnivRing`. -/
+universal pair over {name}`UnivRing`. -/
 private theorem exists_map_universal (C : VariableChange R) (W : WeierstrassCurve R) :
     ∃ k : UnivRing →+* R,
       (WeierstrassCurve.map Universal.curve (algebraMap _ UnivRing)).map k = W ∧
@@ -453,9 +466,10 @@ private theorem exists_map_universal (C : VariableChange R) (W : WeierstrassCurv
   ⟨ChangeRing.lift (W.specialize, C), by rw [WeierstrassCurve.map_map]; simp,
     ChangeRing.map_lift _⟩
 
-/-- **The transition transforms the denominator of the invariant differential** by
-`G_W(ψ(z)) = u ψ'(z) G_{C • W}(z)`, where `G` is `formalInvariantDifferentialDenom` and `ψ` is
-the formal parameter transition from `C • W` to `W`. -/
+/-- *The transition transforms the denominator of the invariant differential* by
+$`G_W(\psi(z)) = u \psi'(z) G_{C \cdot W}(z)`, where $`G` is
+{name}`formalInvariantDifferentialDenom` and $`\psi` is the formal parameter transition from
+$`C \cdot W` to {lean}`W`. -/
 theorem subst_formalCoordinate_formalInvariantDifferentialDenom
     (C : VariableChange R) (W : WeierstrassCurve R) :
     subst (C.formalCoordinate W).toPowerSeries W.formalInvariantDifferentialDenom =
@@ -479,9 +493,10 @@ theorem subst_formalCoordinate_formalInvariantDifferentialDenom
   rw [← hs, h]
   simp
 
-/-- **The transition pulls back the invariant differential `ω_W` to `u⁻¹ ω_{C • W}`**: in the
-formal parameter, `P_W(ψ(z)) ψ'(z) = u⁻¹ P_{C • W}(z)`, where `P` is the normalised invariant
-differential of the formal group and `ψ` is the transition from `C • W` to `W`. -/
+/-- *The transition pulls back the invariant differential $`\omega_W` to
+$`u^{-1} \omega_{C \cdot W}`*: in the formal parameter,
+$`P_W(\psi(z)) \psi'(z) = u^{-1} P_{C \cdot W}(z)`, where $`P` is the normalised invariant
+differential of the formal group and $`\psi` is the transition from $`C \cdot W` to {lean}`W`. -/
 theorem subst_formalCoordinate_invariantDifferential_formalGroup
     (C : VariableChange R) (W : WeierstrassCurve R) :
     subst (C.formalCoordinate W).toPowerSeries (formalGroup W).invariantDifferential *
@@ -501,9 +516,9 @@ theorem subst_formalCoordinate_invariantDifferential_formalGroup
       (formalGroup (C • W)).invariantDifferential) * hs -
     (Q * PowerSeries.C (C.u : R) * PowerSeries.C ((C.u⁻¹ : Rˣ) : R)) * hP - Q * hu
 
-/-- Over a `ℚ`-algebra, the formal group laws are compared through their logarithms: the
-logarithm of `ψ⁻¹ • Ê_W` is `u log_W(ψ(z))`, whose derivative is the invariant differential
-of `Ê_{C • W}`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the formal group laws are compared through their logarithms: the
+logarithm of $`\psi^{-1} \cdot \hat{E}_W` is $`u \log_W(\psi(z))`, whose derivative is the invariant
+differential of $`\hat{E}_{C \cdot W}`. -/
 private theorem formalGroup_smul_of_algebra [Algebra ℚ R] (C : VariableChange R)
     (W : WeierstrassCurve R) :
     formalGroup (C • W) = (C.formalCoordinate W)⁻¹ • formalGroup W := by
@@ -519,7 +534,7 @@ private theorem formalGroup_smul_of_algebra [Algebra ℚ R] (C : VariableChange 
     Derivation.map_smul, hd, smul_eq_C_mul, ← mul_assoc, ← map_mul]
   simp
 
-/-- The transport of the formal group law of `W` along the inverse transition commutes with
+/-- The transport of the formal group law of {lean}`W` along the inverse transition commutes with
 base change. -/
 private theorem map_inv_formalCoordinate_smul_formalGroup {S : Type*} [CommRing S] (f : R →+* S)
     (C : VariableChange R) (W : WeierstrassCurve R) :
@@ -527,8 +542,8 @@ private theorem map_inv_formalCoordinate_smul_formalGroup {S : Type*} [CommRing 
       ((C.formalCoordinate W)⁻¹ • formalGroup W).map f := by
   rw [FormalGroup.map_smul, map_inv, map_formalCoordinate, map_formalGroup]
 
-/-- **The formal group law of `C • W` is the transport of that of `W`** along the inverse of the
-formal parameter transition `ψ` from `C • W` to `W`. -/
+/-- *The formal group law of $`C \cdot W` is the transport of that of {lean}`W`* along the inverse
+of the formal parameter transition $`\psi` from $`C \cdot W` to {lean}`W`. -/
 theorem formalGroup_smul (C : VariableChange R) (W : WeierstrassCurve R) :
     formalGroup (C • W) = (C.formalCoordinate W)⁻¹ • formalGroup W := by
   -- prove it for the universal pair after embedding `UnivRing` in its fraction field, a
@@ -545,17 +560,18 @@ theorem formalGroup_smul (C : VariableChange R) (W : WeierstrassCurve R) :
   rw [← hW, ← hC, map_inv_formalCoordinate_smul_formalGroup, ← h₀, ← map_formalGroup,
     map_variableChange]
 
-/-- **The formal parameter transition is an isomorphism of formal group laws**: transporting the
-formal group law of `C • W` along the transition `ψ` to `W` gives that of `W`, so
-`FormalGroup.smulIso` makes `ψ` an isomorphism from `Ê_{C • W}` to `Ê_W`. -/
+/-- *The formal parameter transition is an isomorphism of formal group laws*: transporting the
+formal group law of $`C \cdot W` along the transition $`\psi` to {lean}`W` gives that of {lean}`W`,
+so {name}`FormalGroup.smulIso` makes $`\psi` an isomorphism from $`\hat{E}_{C \cdot W}` to
+$`\hat{E}_W`. -/
 @[simp]
 theorem formalCoordinate_smul_formalGroup (C : VariableChange R) (W : WeierstrassCurve R) :
     C.formalCoordinate W • formalGroup (C • W) = formalGroup W := by
   rw [formalGroup_smul, smul_inv_smul]
 
-/-- **The logarithm under a change of variables**: over a `ℚ`-algebra, the logarithm of the
-formal group of `W` composed with the transition `ψ` is `u⁻¹` times the logarithm of the formal
-group of `C • W`. -/
+/-- *The logarithm under a change of variables*: over a $`\mathbb{Q}`-algebra, the logarithm of the
+formal group of {lean}`W` composed with the transition $`\psi` is $`u^{-1}` times the logarithm of
+the formal group of $`C \cdot W`. -/
 theorem subst_formalCoordinate_log_formalGroup [Algebra ℚ R] (C : VariableChange R)
     (W : WeierstrassCurve R) :
     subst (C.formalCoordinate W).toPowerSeries (formalGroup W).log =
@@ -579,7 +595,7 @@ theorem height_formalGroup_variableChange {K : Type*} [Field K] (C : VariableCha
     (formalGroup (C • W)).height p = (formalGroup W).height p := by
   rw [formalGroup_smul, FormalGroup.height_smul]
 
-/-- The order of `[m]_Ê` for the formal group of a Weierstrass curve does not depend on the
+/-- The order of $`[m]_{\hat{E}}` for the formal group of a Weierstrass curve does not depend on the
 chosen Weierstrass equation. -/
 @[simp]
 theorem order_nsmulSeries_formalGroup_variableChange (C : VariableChange R)

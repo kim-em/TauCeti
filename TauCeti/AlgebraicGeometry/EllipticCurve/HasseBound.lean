@@ -9,29 +9,37 @@ public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
 import TauCeti.AlgebraicGeometry.EllipticCurve.SingularPointCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse bound
 
-For an elliptic curve `E` over a finite field `𝔽_q`, the number of rational points is within `2√q`
-of `q + 1`. In integer form, the Frobenius trace `a_q = q + 1 - #E(𝔽_q)` satisfies `a_q² ≤ 4q`.
+For an elliptic curve $`E` over a finite field $`\mathbb{F}_q`, the number of rational points is
+within $`2\sqrt{q}` of $`q + 1`. In integer form, the Frobenius trace
+$`a_q = q + 1 - \#E(\mathbb{F}_q)` satisfies $`a_q^2 \le 4q`.
 
 ## Main results
 
-* `WeierstrassCurve.frobeniusTrace_sq_le_four_mul_card`: `a_q² ≤ 4q`.
-* `WeierstrassCurve.hasse_bound`: the same bound, stated for the point count.
+* {forward}`WeierstrassCurve.frobeniusTrace_sq_le_four_mul_card`: $`a_q^2 \le 4q`.
+* {forward}`WeierstrassCurve.hasse_bound`: the same bound, stated for the point count.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.1.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], V.1.1.
 
 ## Provenance
 
-The AINTLIB `HasseWeil` project (Chris Birkbeck, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a` proves the real form `|#E(𝔽_q) - q - 1| ≤ 2√q` as
-`HasseWeil.WeilPairing.hasse_bound` in `HasseWeil/HasseBound.lean`, assembled from Weil-pairing
-scalings of individual isogenies. Nothing is taken from the source: the statements here are the
-integer form, for TauCeti's elliptic curves and their Frobenius trace.
+The AINTLIB HasseWeil project (Chris Birkbeck, Apache-2.0) at commit
+c3415f32a313e19ace43e05479aeaa0d56ca287a proves the real form
+$`|\#E(\mathbb{F}_q) - q - 1| \le 2\sqrt{q}` as
+[`HasseWeil.WeilPairing.hasse_bound`][HasseBound-92] in the source file HasseWeil/HasseBound.lean,
+assembled from Weil-pairing scalings of individual isogenies.
+Nothing is taken from the source: the statements here are the integer form, for TauCeti's elliptic
+curves and their Frobenius trace.
+
+[HasseBound-92]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/HasseWeil/HasseWeil/HasseBound.lean#L92
 -/
 
 public section
@@ -41,10 +49,10 @@ namespace WeierstrassCurve
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F) [W.IsElliptic]
 
 omit [W.IsElliptic] in
-/-- **The Hasse bound**, in trace form: over a finite field with `q` elements, the Frobenius trace
-`a_q` of a Weierstrass curve satisfies `a_q² ≤ 4q`. For an elliptic curve this is the Hasse bound;
-for a singular curve the trace is `0` or `±1`. `hasse_bound` states the same inequality in terms
-of the number of points of an elliptic curve. -/
+/-- *The Hasse bound*, in trace form: over a finite field with $`q` elements, the Frobenius trace
+$`a_q` of a Weierstrass curve satisfies $`a_q^2 \le 4q`. For an elliptic curve this is the Hasse
+bound; for a singular curve the trace is $`0` or $`\pm1`. {forward}`hasse_bound` states the same
+inequality in terms of the number of points of an elliptic curve. -/
 theorem frobeniusTrace_sq_le_four_mul_card : W.frobeniusTrace ^ 2 ≤ 4 * Nat.card F := by
   by_cases hΔ : W.Δ = 0
   · have hq : 1 < Nat.card F := Finite.one_lt_card
@@ -76,10 +84,10 @@ theorem abs_frobeniusTrace_le_two_mul_sqrt_card :
   apply (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp
   simpa only [sq_abs, mul_pow, Real.sq_sqrt hq, show (2 : ℝ) ^ 2 = 4 by norm_num] using h
 
-/-- **The Hasse bound** (Silverman V.1.1): an elliptic curve `E` over a field with `q` elements
-satisfies `(#E(𝔽_q) - (q + 1))² ≤ 4q`, that is `|#E(𝔽_q) - (q + 1)| ≤ 2√q`, where the count
-includes the point at infinity. `frobeniusTrace_sq_le_four_mul_card` is the same bound for the
-trace `a_q`. -/
+/-- *The Hasse bound* (Silverman V.1.1): an elliptic curve $`E` over a field with $`q` elements
+satisfies $`(\#E(\mathbb{F}_q) - (q + 1))^2 \le 4q`, that is
+$`|\#E(\mathbb{F}_q) - (q + 1)| \le 2\sqrt{q}`, where the count includes the point at infinity.
+{name}`frobeniusTrace_sq_le_four_mul_card` is the same bound for the trace $`a_q`. -/
 theorem hasse_bound :
     ((Nat.card W.toAffine.Point : ℤ) - ((Nat.card F : ℤ) + 1)) ^ 2 ≤ 4 * (Nat.card F : ℤ) := by
   rw [sub_sq_comm, ← frobeniusTrace_eq_card_point]

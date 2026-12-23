@@ -8,24 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Free
 import TauCeti.RingTheory.PowerSeries.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division by a unit in the elliptic formal group
 
-Multiplication by an integer invertible in the coefficient ring is an automorphism of the
-elliptic formal group evaluated on an adic ideal. Its inverse is obtained by evaluating the
-compositional inverse of the multiplication series, whose linear coefficient is that integer.
-Mathlib's `PowerSeries.substInvOfIsUnit` supplies this inverse; the existing
-`FormalGroupPoint.coe_nsmul` identifies the evaluated multiplication series with scalar
-multiplication on formal parameters.
-Consequently the kernel of reduction over a completed discretely valued field is uniquely
-divisible by integers prime to the residue characteristic. This supplies torsion lifts under
-good reduction. The point-level theorem `WeierstrassCurve.exists_nsmul_eq_of_pole` gives division
-inside the points reducing to infinity for any integral elliptic equation over the completion.
+Multiplication by an integer invertible in the coefficient ring is an automorphism of the elliptic
+formal group evaluated on an adic ideal. Its inverse is obtained by evaluating the compositional
+inverse of the multiplication series, whose linear coefficient is that integer. Mathlib's
+{name}`PowerSeries.substInvOfIsUnit` supplies this inverse; the existing
+{name (full := WeierstrassCurve.FormalGroupPoint.coe_nsmul)}`FormalGroupPoint.coe_nsmul` identifies
+the evaluated multiplication series with scalar multiplication on formal parameters. Consequently
+the kernel of reduction over a completed discretely valued field is uniquely divisible by integers
+prime to the residue characteristic. This supplies torsion lifts under good reduction. The
+point-level theorem {forward}`WeierstrassCurve.exists_nsmul_eq_of_pole` gives division inside the
+points reducing to infinity for any integral elliptic equation over the completion.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.3.2 and VII.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.3.2 and VII.3.1.
 -/
 
 public section

@@ -12,73 +12,115 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 -- Proof-only: the two evaluation bridges `ψₙ = Ψₙ` and `Ψₙ ² = ΨSqₙ` on the curve, which turn the
 -- `ψ`-vanishing criterion below into one on `ΨSqₙ`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of scalar multiplication through the division polynomials
 
-`DivisionPolynomial/ZSMul/Universal.lean` proves two kinds of statement on the universal curve.
-Over `Universal.Field`, `Universal.Jacobian.zsmul_point_eq_smulField` identifies the point class
-of `n • (X, Y)` with the class of the triple `(φₙ : ωₙ : ψₙ)` of division polynomials. Over
-`Universal.Ring`, `dblXYZ_smulRing` and `addXYZ_smulRing` are equalities of triples: Mathlib's
-Jacobian doubling formula carries the triple at `n` to the triple at `2n`, and its addition
-formula carries the triples at `m` and `n` to the triple at `n + m` scaled by `ψₙ₋ₘ`. This file
-specializes those two ring identities to a point of a concrete curve.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul.Universal` proves two
+kinds of statement on the universal curve. Over
+{name (full := WeierstrassCurve.Universal.Field)}`Universal.Field`,
+{name (full := WeierstrassCurve.Universal.Jacobian.zsmul_point_eq_smulField)}`Universal.Jacobian.zsmul_point_eq_smulField`
+identifies the point class of $`n \cdot (X, Y)` with the class of the triple
+$`(\varphi_n : \omega_n : \psi_n)` of division polynomials. Over
+{name (full := WeierstrassCurve.Universal.Ring)}`Universal.Ring`,
+{name (full := WeierstrassCurve.Universal.Jacobian.dblXYZ_smulRing)}`dblXYZ_smulRing` and
+{name (full := WeierstrassCurve.Universal.Jacobian.addXYZ_smulRing)}`addXYZ_smulRing` are equalities
+of triples: Mathlib's Jacobian doubling formula carries the triple at $`n` to the triple at $`2n`,
+and its addition formula carries the triples at $`m` and $`n` to the triple at $`n + m` scaled by
+$`\psi_{n-m}`. This file specializes those two ring identities to a point of a concrete curve.
 
-A point `(x, y)` on a curve `W` over any commutative ring induces
-`Universal.ringEval`, and `ringEval_comp_smulRing` says it carries the universal triple to
-`smulEval W x y n`, the division polynomials of `W` evaluated at `(x, y)`. The doubling and
-addition identities therefore hold for `W` at `(x, y)`, the negation rule `smulEval_neg` holds by
-direct computation, and feeding them to an even-odd induction proves
-**`zsmul_point_eq_smulEval`**: over a field, `n • (x, y)` has Jacobian coordinates
-`(φₙ(x,y) : ωₙ(x,y) : ψₙ(x,y))`, for every `n` and with no hypothesis on the characteristic. That
-is the statement the Nagell–Lutz layer consumes.
+A point $`(x, y)` on a curve $`W` over any commutative ring induces
+{name (full := WeierstrassCurve.Universal.ringEval)}`Universal.ringEval`, and
+{forward (full := WeierstrassCurve.Universal.ringEval_comp_smulRing)}`ringEval_comp_smulRing` says
+it carries the universal triple to {forward}`WeierstrassCurve.smulEval` at $`W`, $`x`, $`y`, $`n`,
+the division polynomials of $`W` evaluated at $`(x, y)`. The doubling and addition identities
+therefore hold for $`W` at $`(x, y)`, the negation rule
+{forward (full := WeierstrassCurve.smulEval_neg)}`smulEval_neg` holds by direct computation, and
+feeding them to an even-odd induction proves
+*{forward (full := WeierstrassCurve.zsmul_point_eq_smulEval)}`zsmul_point_eq_smulEval`*: over a
+field, $`n \cdot (x, y)` has Jacobian coordinates $`(\varphi_n(x,y) : \omega_n(x,y) : \psi_n(x,y))`,
+for every $`n` and with no hypothesis on the characteristic. That is the statement the Nagell–Lutz
+layer consumes.
 
 ## Main definitions
 
-* `WeierstrassCurve.smulEval`: the triple `(φₙ, ωₙ, ψₙ)` for a concrete curve `W`, evaluated at a
-  point `(x, y)` of the affine plane over any commutative ring.
+* {forward}`WeierstrassCurve.smulEval`: the triple $`(\varphi_n, \omega_n, \psi_n)` for a concrete
+  curve $`W`, evaluated at a point $`(x, y)` of the affine plane over any commutative ring.
 
 ## Main results
 
-* `WeierstrassCurve.Universal.ringEval_comp_smulRing`: `smulEval` is the specialization of
-  `smulRing` along the homomorphism a point of `W` induces — the bridge from the universal
-  identities to a concrete curve, and what `dblXYZ_smulEval` and `addXYZ_smulEval` are proved
-  through.
-* `WeierstrassCurve.zsmul_point_eq_smulEval`: **the headline**. Over a field, `n • (x, y)`
-  in Jacobian
-  coordinates is `(φₙ(x,y) : ωₙ(x,y) : ψₙ(x,y))`, for every nonsingular `(x, y)` and every `n`.
-* `WeierstrassCurve.zsmul_eq_zero_of_evalEval_ψ_eq_zero`: **the converse** — a vanishing `ψₙ` at
-  a nonsingular point forces `n • P = 0`. Unrestricted in `n`, and so an annihilation statement
-  rather than a torsion one: at `n = 0` both sides hold of every point.
-* `WeierstrassCurve.eval_preΨ_eq_zero_of_zsmul_eq_zero` and
-  `WeierstrassCurve.eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd`: the same criterion on `preΨₙ`,
-  the univariate factor of `ψₙ`. A point killed by `n` but not by `2` has `preΨₙ` vanishing at its
-  abscissa; at odd `n` this is an equivalence and the `2`-torsion exclusion is not needed.
-* `WeierstrassCurve.addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero`: the characterisation of
-  two-torsion, `addOrderOf P = 2 ↔ ψ₂(x, y) = 0`, read off from the doubling formula through
-  `Affine.Point.some_add_self_eq_zero_iff`. Its contrapositive is what discharges the
-  `addOrderOf ≠ 2` guard the Nagell–Lutz theorems carry.
-* `WeierstrassCurve.evalEval_ψ₂_eq_zero_iff_nsmul_eq_zero`,
-  `WeierstrassCurve.eval_Ψ₃_eq_zero_iff_nsmul_eq_zero`: `ψ₂` and `Ψ₃` vanish at a nonsingular
-  affine point exactly when `2 • P = 0`, respectively `3 • P = 0`.
+* {forward}`WeierstrassCurve.Universal.ringEval_comp_smulRing`:
+  {forward (full := WeierstrassCurve.smulEval)}`smulEval` is the specialization of
+  {name (full := WeierstrassCurve.Universal.Jacobian.smulRing)}`smulRing` along the homomorphism a
+  point of $`W` induces — the bridge from the universal identities to a concrete curve, and what
+  {forward (full := WeierstrassCurve.dblXYZ_smulEval)}`dblXYZ_smulEval` and
+  {forward (full := WeierstrassCurve.addXYZ_smulEval)}`addXYZ_smulEval` are proved through.
+* {forward}`WeierstrassCurve.zsmul_point_eq_smulEval`: *the headline*. Over a field,
+  $`n \cdot (x, y)` in Jacobian coordinates is $`(\varphi_n(x,y) : \omega_n(x,y) : \psi_n(x,y))`,
+  for every nonsingular $`(x, y)` and every $`n`.
+* {forward}`WeierstrassCurve.zsmul_eq_zero_of_evalEval_ψ_eq_zero`: *the converse* — a vanishing
+  $`\psi_n` at a nonsingular point forces $`n \cdot P = 0`. Unrestricted in $`n`, and so an
+  annihilation statement rather than a torsion one: at $`n = 0` both sides hold of every point.
+* {forward}`WeierstrassCurve.eval_preΨ_eq_zero_of_zsmul_eq_zero` and
+  {forward}`WeierstrassCurve.eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd`: the same criterion on
+  $`\operatorname{pre\Psi}_n`, the univariate factor of $`\psi_n`. A point killed by $`n` but not by
+  $`2` has $`\operatorname{pre\Psi}_n` vanishing at its abscissa; at odd $`n` this is an equivalence
+  and the $`2`-torsion exclusion is not needed.
+* {forward}`WeierstrassCurve.addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero`: the characterisation of
+  two-torsion, $`\operatorname{addOrderOf}(P) = 2 \leftrightarrow \psi_2(x, y) = 0`, read off from
+  the doubling formula through
+  {name (full := WeierstrassCurve.Affine.Point.some_add_self_eq_zero_iff)}`Affine.Point.some_add_self_eq_zero_iff`.
+  Its contrapositive is what discharges the {name}`addOrderOf` $`\ne 2` guard the Nagell–Lutz
+  theorems carry.
+* {forward}`WeierstrassCurve.evalEval_ψ₂_eq_zero_iff_nsmul_eq_zero`,
+  {forward}`WeierstrassCurve.eval_Ψ₃_eq_zero_iff_nsmul_eq_zero`: $`\psi_2` and $`\Psi_3` vanish at a
+  nonsingular affine point exactly when $`2 \cdot P = 0`, respectively $`3 \cdot P = 0`.
 
 ## Provenance
 
-Ported from J. Xu and D. K. Angdinata's `projects/NagellLutz/LutzNagell/ZSMul.lean` in AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0, `main @
-1c1c74664e40071c2c2165bc55ca2616a67ccd6b`), whose earlier part is ported in
-`DivisionPolynomial/ZSMul/Universal.lean`. This file ports `smulEval` (`:560`),
-`ringEval_comp_smulRing` (`:566`), `dblXYZ_smulEval` (`:577`), `addXYZ_smulEval` (`:581`) and
-`zsmul_eq_smulEval` (`:599`), the last under the name `zsmul_point_eq_smulEval` because its
-conclusion is about the `.point` projection. `ringEval_comp_smulRing` is placed in the
-`Universal` namespace rather than at `WeierstrassCurve` level as upstream, beside the rest of the
-`ringEval` API in `EllipticCurve/Universal.lean`. The source's `curveRing_map_ringEval` is this
-repository's `map_ringEval`.
+Ported from J. Xu and D. K. Angdinata's [projects/NagellLutz/LutzNagell/ZSMul.lean][ZSMul] in
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0,
+branch main at commit 1c1c74664e40071c2c2165bc55ca2616a67ccd6b), whose earlier part is ported in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul.Universal`. This file
+ports {forward (full := WeierstrassCurve.smulEval)}`smulEval` ([:560][ZSMul-560]),
+{forward (full := WeierstrassCurve.Universal.ringEval_comp_smulRing)}`ringEval_comp_smulRing`
+([:566][ZSMul-566]), {forward (full := WeierstrassCurve.dblXYZ_smulEval)}`dblXYZ_smulEval`
+([:577][ZSMul-577]), {forward (full := WeierstrassCurve.addXYZ_smulEval)}`addXYZ_smulEval`
+([:581][ZSMul-581]) and the source's headline theorem ([:599][ZSMul-599]), the last under the name
+{forward (full := WeierstrassCurve.zsmul_point_eq_smulEval)}`zsmul_point_eq_smulEval` because its
+conclusion is about the {name (full := WeierstrassCurve.Jacobian.Point.point)}`point` projection.
+{forward (full := WeierstrassCurve.Universal.ringEval_comp_smulRing)}`ringEval_comp_smulRing` is
+placed in the Universal namespace rather than at {name}`WeierstrassCurve` level as upstream, beside
+the rest of the {name (full := WeierstrassCurve.Universal.ringEval)}`ringEval` API in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Universal`. The source's counterpart lemma about
+the curve ring is this repository's
+{name (full := WeierstrassCurve.Universal.map_ringEval)}`map_ringEval`.
 
-Not ported: the source's `ringEval_ψ` (`:572`), the third coordinate of `ringEval_comp_smulRing`,
-which is a local `have` in its one use in `addXYZ_smulEval`; and the three `₁`-suffixed
-adjacent-index lemmas (`:539`, `:546`, `:589`), each its `addXYZ_smul{Field,Ring,Eval}` parent
-at `n = m + 1`, where the scaling factor is `ψ₁ = 1`.
+Not ported: the source's evaluation lemma for $`\psi` ([:572][ZSMul-572]), the third coordinate of
+{forward (full := WeierstrassCurve.Universal.ringEval_comp_smulRing)}`ringEval_comp_smulRing`, which
+is a local {tactic}`have` in its one use in
+{forward (full := WeierstrassCurve.addXYZ_smulEval)}`addXYZ_smulEval`; and the three
+$`{}_1`-suffixed adjacent-index lemmas ([:539][ZSMul-539], [:546][ZSMul-546], [:589][ZSMul-589]),
+each its parent at $`n = m + 1` (respectively
+{name (full := WeierstrassCurve.Universal.Jacobian.addXYZ_smulField)}`addXYZ_smulField`,
+{name (full := WeierstrassCurve.Universal.Jacobian.addXYZ_smulRing)}`addXYZ_smulRing` and
+{forward (full := WeierstrassCurve.addXYZ_smulEval)}`addXYZ_smulEval`), where the scaling factor is
+$`\psi_1 = 1`.
+
+[ZSMul]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[ZSMul-560]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L560
+[ZSMul-566]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L566
+[ZSMul-577]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L577
+[ZSMul-581]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L581
+[ZSMul-599]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L599
+[ZSMul-572]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L572
+[ZSMul-539]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L539
+[ZSMul-546]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L546
+[ZSMul-589]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/ZSMul.lean#L589
 -/
 
 public section
@@ -95,18 +137,19 @@ open Universal WeierstrassCurve.Jacobian
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x y : R}
 
 variable (x y) in
-/-- The division polynomials of `W` evaluated at a point `(x, y)`, as a Jacobian triple
-`(φₙ(x,y), ωₙ(x,y), ψₙ(x,y))`. The definition needs only a commutative ring. **Over a field**, and
-for a nonsingular `(x, y)`, these are the Jacobian coordinates of `n • (x, y)` — that reading is
-`zsmul_point_eq_smulEval` below, which assumes `[Field F]`, and it is not claimed over a
-general `R`. -/
+/-- The division polynomials of {lean}`W` evaluated at a point $`(x, y)`, as a Jacobian triple
+$`(\varphi_n(x,y), \omega_n(x,y), \psi_n(x,y))`. The definition needs only a commutative ring. *Over
+a field*, and for a nonsingular $`(x, y)`, these are the Jacobian coordinates of $`n \cdot (x, y)` —
+that reading is {forward}`zsmul_point_eq_smulEval` below, which assumes {forward_lean}`[Field F]`,
+and it is not claimed over a general {lean}`R`. -/
 abbrev smulEval (n : ℤ) : Fin 3 → R := evalEval x y ∘ ![W.φ n, W.ω n, W.ψ n]
 
-/-- `smulEval` at `0` is `(1, 1, 0)`, the Jacobian triple of the point at infinity. -/
+/-- {name}`smulEval` at $`0` is $`(1, 1, 0)`, the Jacobian triple of the point at infinity. -/
 @[simp] lemma smulEval_zero : smulEval W x y 0 = ![1, 1, 0] := by
   simp [smulEval, comp_fin3, evalEval]
 
-/-- `smulEval` at `1` is `(x, y, 1)`: the point `(x, y)` itself, in Jacobian coordinates. -/
+/-- {name}`smulEval` at $`1` is $`(x, y, 1)`: the point $`(x, y)` itself, in Jacobian coordinates.
+-/
 @[simp] lemma smulEval_one : smulEval W x y 1 = ![x, y, 1] := by
   simp [smulEval, comp_fin3, evalEval]
 
@@ -114,9 +157,11 @@ variable {W} (eqn : Affine.Equation W x y)
 
 namespace Universal
 
-/-- **`smulEval` is the specialization of `smulRing`**: the universal triple `(φₙ, ωₙ, ψₙ)`,
-pushed along the homomorphism a point of `W` induces, is that point's evaluated triple. This is
-what turns each identity over `curveRing` into the same identity for `W` at `(x, y)`. -/
+/-- *{name}`smulEval` is the specialization of
+{name (full := WeierstrassCurve.Universal.Jacobian.smulRing)}`smulRing`*: the universal triple
+$`(\varphi_n, \omega_n, \psi_n)`, pushed along the homomorphism a point of {lean}`W` induces, is
+that point's evaluated triple. This is what turns each identity over {name}`curveRing` into the same
+identity for {lean}`W` at $`(x, y)`. -/
 @[simp] lemma ringEval_comp_smulRing (n : ℤ) :
     ringEval eqn ∘ Jacobian.smulRing n = smulEval W x y n := by
   -- Coordinatewise, each coordinate being `ringEval_mk` followed by the matching `evalEval_*`.
@@ -128,24 +173,29 @@ what turns each identity over `curveRing` into the same identity for `W` at `(x,
 
 end Universal
 
-/-- **`smulEval` at `-n`**: negating the index negates the triple, in the same `(-1) • neg` form
-as `smulPoly_neg`, `smulRing_neg` and `smulField_neg`. This is an identity of polynomial
-evaluations and needs no equation on `(x, y)`. -/
+/-- *{name}`smulEval` at $`-n`*: negating the index negates the triple, in the same
+$`(-1) \cdot \operatorname{neg}` form as
+{name (full := WeierstrassCurve.Universal.Jacobian.smulPoly_neg)}`smulPoly_neg`,
+{name (full := WeierstrassCurve.Universal.Jacobian.smulRing_neg)}`smulRing_neg` and
+{name (full := WeierstrassCurve.Universal.Jacobian.smulField_neg)}`smulField_neg`. This is an
+identity of polynomial evaluations and needs no equation on $`(x, y)`. -/
 @[simp] lemma smulEval_neg (n : ℤ) :
     smulEval W x y (-n) = (-1 : R) • Jacobian.neg W (smulEval W x y n) := by
   funext i
   fin_cases i <;> simp [smulEval, smul_fin3, Jacobian.neg, Jacobian.negY]; ring
 
 include eqn in
-/-- **The doubling formula for a concrete curve**: `dblXYZ_smulRing` specialized along the point
-`(x, y)` of `W`. -/
+/-- *The doubling formula for a concrete curve*:
+{name (full := WeierstrassCurve.Universal.Jacobian.dblXYZ_smulRing)}`dblXYZ_smulRing` specialized
+along the point $`(x, y)` of {lean}`W`. -/
 lemma dblXYZ_smulEval (n : ℤ) : dblXYZ W (smulEval W x y n) = smulEval W x y (2 * n) := by
   simp_rw [← Universal.ringEval_comp_smulRing eqn, ← Jacobian.dblXYZ_smulRing, ← map_dblXYZ,
     map_ringEval]
 
 include eqn in
-/-- **The addition formula for a concrete curve**: `addXYZ_smulRing` specialized along `(x, y)`,
-scaling factor and all. -/
+/-- *The addition formula for a concrete curve*:
+{name (full := WeierstrassCurve.Universal.Jacobian.addXYZ_smulRing)}`addXYZ_smulRing` specialized
+along $`(x, y)`, scaling factor and all. -/
 lemma addXYZ_smulEval (m n : ℤ) :
     addXYZ W (smulEval W x y m) (smulEval W x y n) =
       evalEval x y (W.ψ (n - m)) • smulEval W x y (n + m) := by
@@ -166,12 +216,12 @@ open Universal WeierstrassCurve.Jacobian
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)
 
-/-- **The integer multiples of a nonsingular rational point are given by the division
-polynomials.** For every `n`, the Jacobian coordinates of `n • (x, y)` on a Weierstrass curve over
-a field are `(φₙ(x,y) : ωₙ(x,y) : ψₙ(x,y))`.
+/-- *The integer multiples of a nonsingular rational point are given by the division polynomials.*
+For every {lean}`n`, the Jacobian coordinates of $`n \cdot (x, y)` on a Weierstrass curve over a
+field are $`(\varphi_n(x,y) : \omega_n(x,y) : \psi_n(x,y))`.
 
-Stated for a nonsingular `(x, y)` on a curve over a field, with no hypothesis on `n` and none on
-the characteristic. -/
+Stated for a nonsingular $`(x, y)` on a curve over a field, with no hypothesis on {lean}`n` and none
+on the characteristic. -/
 -- This is the theorem the whole universal development exists to prove, and it holds that
 -- generally because its ingredients do: the doubling, addition and negation identities the
 -- induction consumes are equalities in the universal coordinate ring `Universal.Ring` —
@@ -226,21 +276,21 @@ theorem zsmul_point_eq_smulEval {x y : F} (h : Affine.Nonsingular W x y) (n : �
     simp_rw [smulEval_neg]
     rfl
 
-/-- The coordinate triple `(φₙ : ωₙ : ψₙ)` evaluated at a nonsingular affine point is a
-nonsingular Jacobian point. It is `n • P` written in coordinates, and a point of the curve is
-nonsingular by construction. -/
+/-- The coordinate triple $`(\varphi_n : \omega_n : \psi_n)` evaluated at a nonsingular affine point
+is a nonsingular Jacobian point. It is $`n \cdot P` written in coordinates, and a point of the curve
+is nonsingular by construction. -/
 theorem nonsingular_smulEval {x y : F} (h : Affine.Nonsingular W x y) (n : ℤ) :
     Jacobian.Nonsingular W.toAffine.toJacobian (smulEval W x y n) := by
   rw [← Jacobian.nonsingularLift_iff, ← zsmul_point_eq_smulEval W h n]
   exact (n • Jacobian.Point.fromAffine (Affine.Point.some _ _ h)).nonsingular
 
-/-- **A root of `ψₙ` is annihilated by `n`**, the converse of
-`evalEval_ψ_eq_zero_of_zsmul_eq_zero`. If `ψₙ` vanishes at `P` then `n • P = 0`.
+/-- *A root of $`\psi_n` is annihilated by {lean}`n`*, the converse of
+{forward}`evalEval_ψ_eq_zero_of_zsmul_eq_zero`. If $`\psi_n` vanishes at $`P` then $`n \cdot P = 0`.
 
-Stated as annihilation rather than torsion, and deliberately left unrestricted in `n`. At `n = 0`
-it is tautological on both sides — `ψ₀ = 0` vanishes at every point and `0 • P = 0` for every `P` —
-so that case exhibits no torsion and the equation carries no content there. Genuine torsion at
-an index needs `n ≠ 0` in addition. -/
+Stated as annihilation rather than torsion, and deliberately left unrestricted in {lean}`n`. At
+$`n = 0` it is tautological on both sides — $`\psi_0 = 0` vanishes at every point and
+$`0 \cdot P = 0` for every $`P` — so that case exhibits no torsion and the equation carries no
+content there. Genuine torsion at an index needs $`n \ne 0` in addition. -/
 -- Same mechanism as the forward direction, read the other way: `zsmul_point_eq_smulEval` presents
 -- `n • P` as the Jacobian class of `(φₙ(x,y) : ωₙ(x,y) : ψₙ(x,y))`, and a nonsingular class whose
 -- `Z`-coordinate vanishes is the point at infinity.
@@ -251,12 +301,12 @@ theorem zsmul_eq_zero_of_evalEval_ψ_eq_zero {x y : F}
   rw [Jacobian.Point.ext_iff, heval, Jacobian.Point.zero_point]
   exact Quotient.sound (Jacobian.equiv_zero_of_Z_eq_zero (nonsingular_smulEval W hns n) hψ)
 
-/-- **A torsion point is a root of its division polynomial.** If `n • P = 0` in the Jacobian
-point group, then `ψₙ` vanishes at `P`.
+/-- *A torsion point is a root of its division polynomial.* If $`n \cdot P = 0` in the Jacobian
+point group, then $`\psi_n` vanishes at $`P`.
 
-This is where `zsmul_point_eq_smulEval` is consumed: it identifies `n • P` with the class of
-`(φₙ(x,y) : ωₙ(x,y) : ψₙ(x,y))`, and a Jacobian class is the point at infinity exactly when its
-`Z`-coordinate vanishes. -/
+This is where {name}`zsmul_point_eq_smulEval` is consumed: it identifies $`n \cdot P` with the class
+of $`(\varphi_n(x,y) : \omega_n(x,y) : \psi_n(x,y))`, and a Jacobian class is the point at infinity
+exactly when its $`Z`-coordinate vanishes. -/
 theorem evalEval_ψ_eq_zero_of_zsmul_eq_zero {x y : F}
     (hns : W.toAffine.Nonsingular x y) (n : ℤ)
     (htors : n • (Jacobian.Point.fromAffine (Affine.Point.some _ _ hns)) = 0) :
@@ -267,12 +317,13 @@ theorem evalEval_ψ_eq_zero_of_zsmul_eq_zero {x y : F}
   rw [heval, hzero] at htors
   exact (Jacobian.Z_eq_zero_of_equiv (Quotient.exact htors)).mpr rfl
 
-/-- **A point is `n`-torsion exactly when `ΨSqₙ` vanishes at its abscissa.**
+/-- *A point is {lean}`n`-torsion exactly when $`\operatorname{\Psi Sq}_n` vanishes at its
+abscissa.*
 
-`ΨSqₙ` is the square of `Ψₙ`, which on the curve is `ψₙ`, so this is the `ψ`-criterion above read
-through the two evaluation bridges. Both directions hold pointwise, for a supplied `y` completing
-`x` to a point: no closure assumption is needed, because the point is given rather than produced,
-and no ellipticity, because neither bridge uses it. -/
+$`\operatorname{\Psi Sq}_n` is the square of $`\Psi_n`, which on the curve is $`\psi_n`, so this is
+the $`\psi`-criterion above read through the two evaluation bridges. Both directions hold pointwise,
+for a supplied {lean}`y` completing {lean}`x` to a point: no closure assumption is needed, because
+the point is given rather than produced, and no ellipticity, because neither bridge uses it. -/
 -- Not `@[simp]`: the left-hand side determines `x` but not `y`, which the right-hand side needs
 -- to name the point, so `simpNF` rejects the attribute as one `simp` could never apply.
 theorem eval_ΨSq_eq_zero_iff_zsmul_eq_zero {x y : F} (hns : W.toAffine.Nonsingular x y) (n : ℤ) :
@@ -282,9 +333,11 @@ theorem eval_ΨSq_eq_zero_iff_zsmul_eq_zero {x y : F} (hns : W.toAffine.Nonsingu
   exact ⟨zsmul_eq_zero_of_evalEval_ψ_eq_zero W hns n,
     evalEval_ψ_eq_zero_of_zsmul_eq_zero W hns n⟩
 
-/-- **At odd `n`, a point is `n`-torsion exactly when `preΨₙ` vanishes at its abscissa.** At odd
-`n` the factor `Ψ₂Sq` is absent from `ΨSqₙ = preΨₙ ² * Ψ₂Sq`, so `preΨₙ` carries the whole
-criterion `eval_ΨSq_eq_zero_iff_zsmul_eq_zero`. -/
+/-- *At odd {lean}`n`, a point is {lean}`n`-torsion exactly when $`\operatorname{pre\Psi}_n`
+vanishes at its abscissa.* At odd {lean}`n` the factor {name}`Ψ₂Sq` is absent from
+$`\operatorname{\Psi Sq}_n = \operatorname{pre\Psi}_n^2 \cdot \Psi_2\mathrm{Sq}`, so
+$`\operatorname{pre\Psi}_n` carries the whole criterion {name}`eval_ΨSq_eq_zero_iff_zsmul_eq_zero`.
+-/
 -- Not `@[simp]`, for the same reason as `eval_ΨSq_eq_zero_iff_zsmul_eq_zero`.
 theorem eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd {n : ℤ} (hodd : ¬Even n) {x y : F}
     (hns : W.toAffine.Nonsingular x y) :
@@ -292,9 +345,10 @@ theorem eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd {n : ℤ} (hodd : ¬Even n) 
   rw [← eval_ΨSq_eq_zero_iff_zsmul_eq_zero W hns n, ΨSq, ite_eq_right hodd, mul_one, eval_pow,
     pow_eq_zero_iff two_ne_zero]
 
-/-- **A point killed by `n` but not by `2` has `preΨₙ` vanishing at its abscissa.** At odd `n` this
-is `eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd`; at even `n`, `ψₙ = preΨₙ * ψ₂` on the curve, and
-`ψ₂` vanishes only on the `2`-torsion. -/
+/-- *A point killed by {lean}`n` but not by $`2` has $`\operatorname{pre\Psi}_n` vanishing at its
+abscissa.* At odd {lean}`n` this is {name}`eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd`; at even
+{lean}`n`, $`\psi_n = \operatorname{pre\Psi}_n \cdot \psi_2` on the curve, and {name}`ψ₂` vanishes
+only on the $`2`-torsion. -/
 theorem eval_preΨ_eq_zero_of_zsmul_eq_zero {n : ℤ} {x y : F} (hns : W.toAffine.Nonsingular x y)
     (htors : n • (Jacobian.Point.fromAffine (Affine.Point.some _ _ hns)) = 0)
     (h2ne : (2 : ℤ) • Jacobian.Point.fromAffine (Affine.Point.some _ _ hns) ≠ 0) :
@@ -307,22 +361,25 @@ theorem eval_preΨ_eq_zero_of_zsmul_eq_zero {n : ℤ} {x y : F} (hns : W.toAffin
       h2ne (zsmul_eq_zero_of_evalEval_ψ_eq_zero W hns 2 (by rwa [ψ_two]))
   · exact (eval_preΨ_eq_zero_iff_zsmul_eq_zero_of_odd W heven hns).mpr htors
 
-/-- **Torsion transports between the affine and Jacobian point groups.** `n • P = 0` affinely,
-with `n : ℕ`, is the same statement as `(n : ℤ) • P = 0` on the Jacobian side.
+/-- *Torsion transports between the affine and Jacobian point groups.* $`n \cdot P = 0` affinely,
+with $`n : \mathbb{N}`, is the same statement as $`(n : \mathbb{Z}) \cdot P = 0` on the Jacobian
+side.
 
-Stated as an **iff** because both directions are wanted: `addOrderOf` is `ℕ`-valued and affine
-while the theorems above take their torsion hypothesis on `Jacobian.Point.fromAffine`, so a
-vanishing statement travels forwards and a non-vanishing one backwards. The proof is the additive
-equivalence alone, so `P` ranges over every affine point, the point at infinity included.
+Stated as an *iff* because both directions are wanted: {name}`addOrderOf` is $`\mathbb{N}`-valued
+and affine while the theorems above take their torsion hypothesis on
+{name}`Jacobian.Point.fromAffine`, so a vanishing statement travels forwards and a non-vanishing one
+backwards. The proof is the additive equivalence alone, so {lean}`P` ranges over every affine point,
+the point at infinity included.
 
-The integer-scalar form `zsmul_fromAffine_eq_zero_iff_zsmul_eq_zero` is the one this rests on;
-the `ℕ`-cast reading below is its specialisation, and is what a consumer holding an `ℕ`-torsion
-hypothesis wants.
+The integer-scalar form {name}`zsmul_fromAffine_eq_zero_iff_zsmul_eq_zero` is the one this rests on;
+the $`\mathbb{N}`-cast reading below is its specialisation, and is what a consumer holding an
+$`\mathbb{N}`-torsion hypothesis wants.
 
-**Not a `simp` lemma.** Its left-hand side is not in simp normal form: `natCast_zsmul` rewrites
-`(n : ℤ) • Q` to `n • Q`, so tagging it `@[simp]` fails `simpNF`. The `ℤ`-cast orientation is
-nevertheless the useful one, because every consumer's torsion hypothesis is a `ℤ`-scalar
-multiple; stating it in `ℕ`-normal form would only move the cast to each call site. -/
+*Not a {tactic}`simp` lemma.* Its left-hand side is not in simp normal form: {name}`natCast_zsmul`
+rewrites $`(n : \mathbb{Z}) \cdot Q` to $`n \cdot Q`, so tagging it {attr}`@[simp]` fails
+{name}`Batteries.Linter.simpNF`. The $`\mathbb{Z}`-cast orientation is nevertheless the useful one,
+because every consumer's torsion hypothesis is a $`\mathbb{Z}`-scalar multiple; stating it in
+$`\mathbb{N}`-normal form would only move the cast to each call site. -/
 lemma zsmul_fromAffine_eq_zero_iff_zsmul_eq_zero [DecidableEq F] {E : WeierstrassCurve F}
     {P : Affine.Point E.toAffine} {n : ℤ} :
     n • Jacobian.Point.fromAffine P = 0 ↔ n • P = 0 := by
@@ -337,17 +394,19 @@ lemma zsmul_fromAffine_eq_zero_iff [DecidableEq F] {E : WeierstrassCurve F}
     (n : ℤ) • Jacobian.Point.fromAffine P = 0 ↔ n • P = 0 := by
   rw [zsmul_fromAffine_eq_zero_iff_zsmul_eq_zero, natCast_zsmul]
 
-/-- **Two-torsion is exactly the vanishing of `ψ₂`.** For a nonsingular affine point, having order
-two and `ψ₂` vanishing there are the same condition. This is
-`Affine.Point.some_add_self_eq_zero_iff` (`P + P = 0 ↔ ψ₂(x, y) = 0`, from the doubling formula)
-read through `addOrderOf`: a `.some` point is never `0`, so `2 • P = 0` means order exactly `2`.
+/-- *Two-torsion is exactly the vanishing of {name}`ψ₂`.* For a nonsingular affine point, having
+order two and {name}`ψ₂` vanishing there are the same condition. This is
+{name}`Affine.Point.some_add_self_eq_zero_iff` ($`P + P = 0 \leftrightarrow \psi_2(x, y) = 0`, from
+the doubling formula) read through {name}`addOrderOf`: a
+{name (full := WeierstrassCurve.Affine.Point.some)}`some` point is never $`0`, so $`2 \cdot P = 0`
+means order exactly $`2`.
 
 Stated over the point's own field, with no arithmetic on the coefficients: consumers working over
-a fraction field transport their hypothesis across `algebraMap` at the call site.
+a fraction field transport their hypothesis across {name}`algebraMap` at the call site.
 
-**Not a `simp` lemma.** Neither side is a normal form the other should rewrite towards, and both
-directions are wanted — the `≠`-form below is what discharges Nagell–Lutz's guard, while the
-`= 2` direction is what an order computation wants. -/
+*Not a {tactic}`simp` lemma.* Neither side is a normal form the other should rewrite towards, and
+both directions are wanted — the $`\ne`-form below is what discharges Nagell–Lutz's guard, while the
+$`= 2` direction is what an order computation wants. -/
 theorem addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero [DecidableEq F] {x y : F}
     (hns : W.toAffine.Nonsingular x y) :
     addOrderOf (Affine.Point.some _ _ hns) = 2 ↔ W.ψ₂.evalEval x y = 0 := by
@@ -355,15 +414,16 @@ theorem addOrderOf_eq_two_iff_evalEval_ψ₂_eq_zero [DecidableEq F] {x y : F}
   exact ⟨fun h ↦ h ▸ addOrderOf_nsmul_eq_zero _,
     fun h ↦ addOrderOf_eq_prime h (Affine.Point.some_ne_zero hns)⟩
 
-/-- **`ψ₂` vanishes exactly at the points killed by `2`.** This is
-`Affine.Point.some_add_self_eq_zero_iff` with `P + P` read as `2 • P`. -/
+/-- *{name}`ψ₂` vanishes exactly at the points killed by $`2`.* This is
+{name}`Affine.Point.some_add_self_eq_zero_iff` with $`P + P` read as $`2 \cdot P`. -/
 theorem evalEval_ψ₂_eq_zero_iff_nsmul_eq_zero [DecidableEq F] {x y : F}
     (hns : W.toAffine.Nonsingular x y) :
     W.ψ₂.evalEval x y = 0 ↔ 2 • Affine.Point.some _ _ hns = 0 := by
   rw [ψ₂, ← Affine.Point.some_add_self_eq_zero_iff hns, two_nsmul]
 
-/-- **`Ψ₃` vanishes exactly at the abscissae of the points killed by `3`.** This is
-`eval_ΨSq_eq_zero_iff_zsmul_eq_zero` at `n = 3`, where `ΨSq₃ = Ψ₃²`. -/
+/-- *{name}`Ψ₃` vanishes exactly at the abscissae of the points killed by $`3`.* This is
+{name}`eval_ΨSq_eq_zero_iff_zsmul_eq_zero` at $`n = 3`, where
+$`\operatorname{\Psi Sq}_3 = \Psi_3^2`. -/
 theorem eval_Ψ₃_eq_zero_iff_nsmul_eq_zero [DecidableEq F] {x y : F}
     (hns : W.toAffine.Nonsingular x y) :
     W.Ψ₃.eval x = 0 ↔ 3 • Affine.Point.some _ _ hns = 0 := by

@@ -10,60 +10,64 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCar
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 import Mathlib.FieldTheory.Galois.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `m`-division field of an elliptic curve
+# The $`m`-division field of an elliptic curve
 
-Let `W` be a Weierstrass curve over a field `K`, with separable closure `Kˢ` and absolute Galois
-group `G_K`. The **`m`-division field** `K(E[m]) ⊆ Kˢ` is the field generated over `K` by the
-coordinates of the points of `E(Kˢ)[m]` (Silverman VIII.1). An automorphism of `Kˢ` fixes it exactly
-when it fixes every point of `E(Kˢ)[m]`, so its Galois group `G_{K(E[m])}` is the kernel of the
-action of `G_K` on the coefficient module `E(Kˢ)[m]` (`WeierstrassCurve.TorsionCoeff`). That kernel
-is normal, so `K(E[m])` is Galois over `K`, and for `W` elliptic and `m ≠ 0` the group `E(Kˢ)[m]`
-is finite, so `K(E[m])` is a finite extension of `K`.
+Let $`W` be a Weierstrass curve over a field $`K`, with separable closure $`K^s` and absolute Galois
+group $`G_K`. The *$`m`-division field* $`K(E[m]) \subseteq K^s` is the field generated over $`K` by
+the coordinates of the points of $`E(K^s)[m]` (Silverman VIII.1). An automorphism of $`K^s` fixes it
+exactly when it fixes every point of $`E(K^s)[m]`, so its Galois group $`G_{K(E[m])}` is the kernel
+of the action of $`G_K` on the coefficient module $`E(K^s)[m]`
+({name}`WeierstrassCurve.TorsionCoeff`). That kernel is normal, so $`K(E[m])` is Galois over $`K`,
+and for $`W` elliptic and $`m \ne 0` the group $`E(K^s)[m]` is finite, so $`K(E[m])` is a finite
+extension of $`K`.
 
-Over `K(E[m])` the Galois module `E[m]` becomes trivial, and Galois cohomology with coefficients
-in `E[m]` is cohomology with constant coefficients. The inflation-restriction sequence
+Over $`K(E[m])` the Galois module $`E[m]` becomes trivial, and Galois cohomology with coefficients
+in $`E[m]` is cohomology with constant coefficients. The inflation-restriction sequence
 
-```text
+```
 0 ⟶ H¹(Gal(K(E[m])/K), E[m]) ⟶ H¹(G_K, E[m]) ⟶ H¹(G_{K(E[m])}, E[m])
 ```
 
-has a finite group on the left, so restriction to `G_{K(E[m])}` has finite kernel
-(`WeierstrassCurve.finite_ker_explicitRes1_divisionField`). This is how the finiteness of the
-`m`-Selmer group of an elliptic curve over a number field (Silverman X.4.2) is reduced to the
-finiteness of a group of homomorphisms out of `G_{K(E[m])}` unramified outside a finite set of
+has a finite group on the left, so restriction to $`G_{K(E[m])}` has finite kernel
+({forward}`WeierstrassCurve.finite_ker_explicitRes1_divisionField`). This is how the finiteness of
+the $`m`-Selmer group of an elliptic curve over a number field (Silverman X.4.2) is reduced to the
+finiteness of a group of homomorphisms out of $`G_{K(E[m])}` unramified outside a finite set of
 places.
 
 ## Main definitions
 
-* `WeierstrassCurve.divisionField`: the `m`-division field `K(E[m])` inside `Kˢ`.
+* {forward}`WeierstrassCurve.divisionField`: the $`m`-division field $`K(E[m])` inside $`K^s`.
 
 ## Main results
 
-* `WeierstrassCurve.divisionField_le_iff`: `K(E[m])` is the smallest intermediate field containing
-  the coordinates of every point of `E(Kˢ)[m]`.
-* `WeierstrassCurve.divisionField_le_iff_forall_exists_map_eq`: equivalently, the smallest
-  intermediate field over which every point of `E(Kˢ)[m]` is defined.
-* `WeierstrassCurve.natCard_torsionBy_of_divisionField_le`: for `W` elliptic and `m` invertible in
-  `K`, the curve has `m²` points of order dividing `m` over every intermediate field containing
-  `K(E[m])`.
-* `WeierstrassCurve.mem_fixingSubgroup_divisionField_iff`: an element of `G_K` fixes `K(E[m])`
-  exactly when it fixes every point of `E(Kˢ)[m]`.
-* `WeierstrassCurve.exists_map_separableClosure_eq_of_nsmul_eq_zero`: for `W` elliptic and `m`
-  invertible in `K`, every point of `E(K^{alg})[m]` is defined over `Kˢ`.
-* `WeierstrassCurve.forall_smul_torsionCoeff_eq_self_iff`: for `W` elliptic and `m` invertible in
-  `K`, an automorphism of `K^{alg}` fixes `E(K^{alg})[m]` exactly when its restriction to `Kˢ`
-  fixes `E(Kˢ)[m]`.
-* `WeierstrassCurve.isGalois_divisionField`: `K(E[m])` is Galois over `K`.
-* `WeierstrassCurve.finiteDimensional_divisionField`: for `W` elliptic and `m ≠ 0`, `K(E[m])` is
-  finite over `K`.
-* `WeierstrassCurve.finite_ker_explicitRes1_divisionField`: for `W` elliptic and `m ≠ 0`, the kernel
-  of restriction `H¹(G_K, E[m]) → H¹(G_{K(E[m])}, E[m])` is finite.
+* {forward}`WeierstrassCurve.divisionField_le_iff`: $`K(E[m])` is the smallest intermediate field
+  containing the coordinates of every point of $`E(K^s)[m]`.
+* {forward}`WeierstrassCurve.divisionField_le_iff_forall_exists_map_eq`: equivalently, the smallest
+  intermediate field over which every point of $`E(K^s)[m]` is defined.
+* {forward}`WeierstrassCurve.natCard_torsionBy_of_divisionField_le`: for $`W` elliptic and $`m`
+  invertible in $`K`, the curve has $`m^2` points of order dividing $`m` over every intermediate
+  field containing $`K(E[m])`.
+* {forward}`WeierstrassCurve.mem_fixingSubgroup_divisionField_iff`: an element of $`G_K` fixes
+  $`K(E[m])` exactly when it fixes every point of $`E(K^s)[m]`.
+* {forward}`WeierstrassCurve.exists_map_separableClosure_eq_of_nsmul_eq_zero`: for $`W` elliptic and
+  $`m` invertible in $`K`, every point of $`E(K^{\mathrm{alg}})[m]` is defined over $`K^s`.
+* {forward}`WeierstrassCurve.forall_smul_torsionCoeff_eq_self_iff`: for $`W` elliptic and $`m`
+  invertible in $`K`, an automorphism of $`K^{\mathrm{alg}}` fixes $`E(K^{\mathrm{alg}})[m]` exactly
+  when its restriction to $`K^s` fixes $`E(K^s)[m]`.
+* {forward}`WeierstrassCurve.isGalois_divisionField`: $`K(E[m])` is Galois over $`K`.
+* {forward}`WeierstrassCurve.finiteDimensional_divisionField`: for $`W` elliptic and $`m \ne 0`,
+  $`K(E[m])` is finite over $`K`.
+* {forward}`WeierstrassCurve.finite_ker_explicitRes1_divisionField`: for $`W` elliptic and
+  $`m \ne 0`, the kernel of restriction $`H^1(G_K, E[m]) \to H^1(G_{K(E[m])}, E[m])` is finite.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1 and X.4.
 -/
 
 public section
@@ -77,8 +81,9 @@ open TauCeti TauCeti.ContCohomology
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) (m : ℕ)
 
 open scoped Classical in
-/-- **The `m`-division field `K(E[m])`** of `W`: the subfield of the separable closure `Kˢ`
-generated over `K` by the coordinates of the points of `W` over `Kˢ` killed by `m`. -/
+/-- *The {lean}`m`-division field $`K(E[m])`* of {lean}`W`: the subfield of the separable closure
+$`K^s` generated over {lean}`K` by the coordinates of the points of {lean}`W` over $`K^s` killed by
+{lean}`m`. -/
 def divisionField : IntermediateField K (SeparableClosure K) :=
   IntermediateField.adjoin K
     (Affine.Point.xCoord '' (AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m :
@@ -87,7 +92,7 @@ def divisionField : IntermediateField K (SeparableClosure K) :=
       Set (W⁄(SeparableClosure K)).toAffine.Point))
 
 open scoped Classical in
-/-- `K(E[m])` is generated over `K` by the coordinates of the points of `E(Kˢ)[m]`. -/
+/-- $`K(E[m])` is generated over {lean}`K` by the coordinates of the points of $`E(K^s)[m]`. -/
 theorem divisionField_def : W.divisionField m =
     IntermediateField.adjoin K
       (Affine.Point.xCoord '' (AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m :
@@ -99,8 +104,8 @@ theorem divisionField_def : W.divisionField m =
 variable {W m}
 
 open scoped Classical in
-/-- **The universal property of `K(E[m])`**: it lies in an intermediate field `L` exactly when `L`
-contains the coordinates of every point of `E(Kˢ)[m]`. -/
+/-- *The universal property of $`K(E[m])`*: it lies in an intermediate field {lean}`L` exactly when
+{lean}`L` contains the coordinates of every point of $`E(K^s)[m]`. -/
 theorem divisionField_le_iff {L : IntermediateField K (SeparableClosure K)} :
     W.divisionField m ≤ L ↔
       ∀ P ∈ AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m,
@@ -110,23 +115,23 @@ theorem divisionField_le_iff {L : IntermediateField K (SeparableClosure K)} :
   exact ⟨fun h P hP => ⟨h.1 hP, h.2 hP⟩, fun h => ⟨fun P hP => (h P hP).1, fun P hP => (h P hP).2⟩⟩
 
 open scoped Classical in
-/-- The `x`-coordinate of a point of `E(Kˢ)[m]` lies in `K(E[m])`. -/
+/-- The $`x`-coordinate of a point of $`E(K^s)[m]` lies in $`K(E[m])`. -/
 theorem xCoord_mem_divisionField {P : (W⁄(SeparableClosure K)).toAffine.Point}
     (hP : P ∈ AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m) :
     Affine.Point.xCoord P ∈ W.divisionField m :=
   (divisionField_le_iff.1 le_rfl P hP).1
 
 open scoped Classical in
-/-- The `y`-coordinate of a point of `E(Kˢ)[m]` lies in `K(E[m])`. -/
+/-- The $`y`-coordinate of a point of $`E(K^s)[m]` lies in $`K(E[m])`. -/
 theorem yCoord_mem_divisionField {P : (W⁄(SeparableClosure K)).toAffine.Point}
     (hP : P ∈ AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m) :
     Affine.Point.yCoord P ∈ W.divisionField m :=
   (divisionField_le_iff.1 le_rfl P hP).2
 
 open scoped Classical in
-/-- **`E[m]` is defined over `L` exactly when `L` contains `K(E[m])`**: an intermediate field `L`
-of `Kˢ/K` contains `K(E[m])` exactly when every point of `E(Kˢ)[m]` comes from a point of `W`
-over `L`. -/
+/-- *$`E[m]` is defined over {lean}`L` exactly when {lean}`L` contains $`K(E[m])`*: an intermediate
+field {lean}`L` of $`K^s/K` contains $`K(E[m])` exactly when every point of $`E(K^s)[m]` comes from
+a point of {lean}`W` over {lean}`L`. -/
 theorem divisionField_le_iff_forall_exists_map_eq {L : IntermediateField K (SeparableClosure K)} :
     W.divisionField m ≤ L ↔
       ∀ P ∈ AddSubgroup.torsionBy (W⁄(SeparableClosure K)).toAffine.Point m,
@@ -134,9 +139,9 @@ theorem divisionField_le_iff_forall_exists_map_eq {L : IntermediateField K (Sepa
   simp [divisionField_le_iff]
 
 open scoped Classical in
-/-- **An elliptic curve has full `m`-torsion over every field containing `K(E[m])`.** For `m`
-invertible in `K` and an intermediate field `L` of `Kˢ/K` containing `K(E[m])`, the group
-`E(L)[m]` has `m²` elements: it maps bijectively onto `E(Kˢ)[m]`. -/
+/-- *An elliptic curve has full {lean}`m`-torsion over every field containing $`K(E[m])`.* For
+{lean}`m` invertible in {lean}`K` and an intermediate field {lean}`L` of $`K^s/K` containing
+$`K(E[m])`, the group $`E(L)[m]` has $`m^2` elements: it maps bijectively onto $`E(K^s)[m]`. -/
 theorem natCard_torsionBy_of_divisionField_le [W.IsElliptic] (hm : (m : K) ≠ 0)
     {L : IntermediateField K (SeparableClosure K)} (hL : W.divisionField m ≤ L) :
     Nat.card (AddSubgroup.torsionBy (W⁄L).toAffine.Point m) = m ^ 2 := by
@@ -160,11 +165,11 @@ theorem natCard_torsionBy_of_divisionField_le [W.IsElliptic] (hm : (m : K) ≠ 0
   simp only [AddSubgroup.torsionBy.nsmul_iff]
   convert Iff.rfl
 
-/-! ### The Galois group of `K(E[m])` -/
+/-! ### The Galois group of $`K(E[m])` -/
 
 open scoped Classical in
-/-- **The Galois group of `K(E[m])` is the kernel of the action on `E[m]`**: an element of `G_K`
-fixes `K(E[m])` pointwise exactly when it fixes every point of `E(Kˢ)[m]`. -/
+/-- *The Galois group of $`K(E[m])` is the kernel of the action on $`E[m]`*: an element of $`G_K`
+fixes $`K(E[m])` pointwise exactly when it fixes every point of $`E(K^s)[m]`. -/
 theorem mem_fixingSubgroup_divisionField_iff {σ : AbsoluteGaloisGroup K} :
     σ ∈ (W.divisionField m).fixingSubgroup ↔ ∀ P : W.TorsionCoeff m, σ • P = P := by
   rw [IntermediateField.mem_fixingSubgroup_iff]
@@ -187,8 +192,10 @@ theorem mem_fixingSubgroup_divisionField_iff {σ : AbsoluteGaloisGroup K} :
   · exact hσ.2
 
 open scoped Classical in
-/-- **Every point of `E(K^{alg})[m]` is defined over `Kˢ`** for `W` elliptic and `m` invertible in
-`K`: it is the image of a point of `E(Kˢ)` under the inclusion `Kˢ → K^{alg}`. -/
+/-- *Every point of $`E(K^{\mathrm{alg}})[m]` is defined over $`K^s`* for {lean}`W` elliptic and
+{lean}`m` invertible in {lean}`K`: it is the image of a point of $`E(K^s)` under the inclusion
+$`K^s \to K^{\mathrm{alg}}`.
+-/
 theorem exists_map_separableClosure_eq_of_nsmul_eq_zero [W.IsElliptic] (hm : (m : K) ≠ 0)
     {P : (W⁄(AlgebraicClosure K)).toAffine.Point} (hP : m • P = 0) :
     ∃ Q : (W⁄(SeparableClosure K)).toAffine.Point,
@@ -212,10 +219,10 @@ theorem exists_map_separableClosure_eq_of_nsmul_eq_zero [W.IsElliptic] (hm : (m 
   rcases Q with _ | _ <;> rfl
 
 open scoped Classical in
-/-- **The action on `E[m]` over `Kˢ` and over `K^{alg}`.** For `W` elliptic and `m` invertible in
-`K`, an automorphism `σ` of `K^{alg}` fixes every point of `E(K^{alg})[m]` exactly when its
-restriction to `Kˢ` fixes every point of `E(Kˢ)[m]`, since every point of `E(K^{alg})[m]` is
-already defined over `Kˢ`. -/
+/-- *The action on $`E[m]` over $`K^s` and over $`K^{\mathrm{alg}}`.* For {lean}`W` elliptic and
+{lean}`m` invertible in {lean}`K`, an automorphism {lean}`σ` of $`K^{\mathrm{alg}}` fixes every
+point of $`E(K^{\mathrm{alg}})[m]` exactly when its restriction to $`K^s` fixes every point of
+$`E(K^s)[m]`, since every point of $`E(K^{\mathrm{alg}})[m]` is already defined over $`K^s`. -/
 theorem forall_smul_torsionCoeff_eq_self_iff [W.IsElliptic] (hm : (m : K) ≠ 0)
     (σ : Gal(AlgebraicClosure K/K)) :
     (∀ P : W.TorsionCoeff m, absoluteGaloisGroupRestrictEquiv K σ • P = P) ↔
@@ -243,21 +250,22 @@ theorem forall_smul_torsionCoeff_eq_self_iff [W.IsElliptic] (hm : (m : K) ≠ 0)
 
 variable (W m)
 
-/-- **The Galois group of `K(E[m])` is normal in `G_K`**, being the kernel of the action of `G_K`
-on `E(Kˢ)[m]`. -/
+/-- *The Galois group of $`K(E[m])` is normal in $`G_K`*, being the kernel of the action of $`G_K`
+on $`E(K^s)[m]`. -/
 instance fixingSubgroup_divisionField_normal : (W.divisionField m).fixingSubgroup.Normal where
   conj_mem τ hτ σ := by
     rw [mem_fixingSubgroup_divisionField_iff] at hτ ⊢
     intro P
     rw [mul_smul, mul_smul, hτ, smul_inv_smul]
 
-/-- **`K(E[m])` is Galois over `K`.** -/
+/-- *$`K(E[m])` is Galois over {lean}`K`.* -/
 instance isGalois_divisionField : IsGalois K (W.divisionField m) :=
   (InfiniteGalois.normal_iff_isGalois _).1 inferInstance
 
 open scoped Classical in
-/-- **`K(E[m])` is a finite extension of `K`** for `W` elliptic and `m ≠ 0`: it is generated by
-the coordinates of the finitely many points of `E(Kˢ)[m]`, each algebraic over `K`. -/
+/-- *$`K(E[m])` is a finite extension of {lean}`K`* for {lean}`W` elliptic and $`m \ne 0`: it is
+generated by the coordinates of the finitely many points of $`E(K^s)[m]`, each algebraic over
+{lean}`K`. -/
 instance finiteDimensional_divisionField [W.IsElliptic] [NeZero m] :
     FiniteDimensional K (W.divisionField m) := by
   have hfin := Set.finite_coe_iff.1
@@ -265,11 +273,12 @@ instance finiteDimensional_divisionField [W.IsElliptic] [NeZero m] :
   have := ((hfin.image Affine.Point.xCoord).union (hfin.image Affine.Point.yCoord)).to_subtype
   exact IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
 
-/-! ### Restriction to the Galois group of `K(E[m])` -/
+/-! ### Restriction to the Galois group of $`K(E[m])` -/
 
-/-- **Restriction of `H¹(G_K, E[m])` to `G_{K(E[m])}` has finite kernel**, for `W` elliptic and
-`m ≠ 0`. By inflation-restriction the kernel is the image of `H¹(Gal(K(E[m])/K), E[m])`, and both
-the Galois group of the finite extension `K(E[m]) / K` and `E(Kˢ)[m]` are finite. -/
+/-- *Restriction of $`H^1(G_K, E[m])` to $`G_{K(E[m])}` has finite kernel*, for {lean}`W` elliptic
+and $`m \ne 0`. By inflation-restriction the kernel is the image of
+$`H^1(\operatorname{Gal}(K(E[m])/K), E[m])`, and both the Galois group of the finite extension
+$`K(E[m]) / K` and $`E(K^s)[m]` are finite. -/
 theorem finite_ker_explicitRes1_divisionField [W.IsElliptic] [NeZero m] :
     Finite (explicitRes1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)
       (W.divisionField m).fixingSubgroup).ker :=

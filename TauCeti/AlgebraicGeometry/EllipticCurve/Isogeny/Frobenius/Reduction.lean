@@ -12,38 +12,44 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.TautologicalPoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
 -- Proof-only: the `q`-power map is additive.
 import TauCeti.FieldTheory.Finite.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius acts on points as the `q`-power map
+# The Frobenius acts on points as the $`q`-power map
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements, and `K` an extension of
-`F`. The `q`-power Frobenius isogeny of `W` base-changes to an isogeny `π` of `W⁄K`, whose
-pullback raises the functions defined over `F` to the `q`-th power. Every point `P` of `W` over
-`K` has a place of degree one of the function field of `W⁄K`
-(`WeierstrassCurve.Affine.pointEquivDegreeOnePlace`). The tautological point of `π` is `π`
-evaluated at the generic point, and its reduction at the place of `P`
-(`WeierstrassCurve.Affine.reductionOfDegreeEqOne`) is `π` evaluated at `P`. This file computes
-that reduction: it is
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements, and $`K` an extension of
+$`F`. The $`q`-power Frobenius isogeny of $`W` base-changes to an isogeny $`\pi` of $`W/K`, whose
+pullback raises the functions defined over $`F` to the $`q`-th power. Every point $`P` of $`W` over
+$`K` has a place of degree one of the function field of $`W/K`
+({name}`WeierstrassCurve.Affine.pointEquivDegreeOnePlace`). The tautological point of $`\pi` is
+$`\pi` evaluated at the generic point, and its reduction at the place of $`P`
+({name}`WeierstrassCurve.Affine.reductionOfDegreeEqOne`) is $`\pi` evaluated at $`P`. This file
+computes that reduction: it is
 
     π (x, y) = (x ^ q, y ^ q),
 
-the image of `P` under the point map induced by the `q`-power Frobenius of `K` over `F`. So the
-points of `W` over `K` fixed by `π` are those with coordinates in `F`, and `π` commutes with every
-point map induced by a field map over `F`. On the torsion of `W` over a separable closure of `F`,
-`π` is therefore the Galois Frobenius of `F`, which is the form in which it enters the count of
-the points of `W` over `F` and the Hasse bound. The comparison with the class-group point map
-`TauCeti.Isogeny.toPointHom` is not made here.
+the image of $`P` under the point map induced by the $`q`-power Frobenius of $`K` over $`F`. So the
+points of $`W` over $`K` fixed by $`\pi` are those with coordinates in $`F`, and $`\pi` commutes
+with every point map induced by a field map over $`F`. On the torsion of $`W` over a separable
+closure of $`F`, $`\pi` is therefore the Galois Frobenius of $`F`, which is the form in which it
+enters the count of the points of $`W` over $`F` and the Hasse bound. The comparison with the
+class-group point map
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Basic")}`TauCeti.Isogeny.toPointHom`
+is not made here.
 
 ## Main results
 
-* `TauCeti.Isogeny.reductionOfDegreeEqOne_tautologicalPoint_baseChangeFrobenius`: at the place of
-  `P`, the tautological point of the base-changed Frobenius
-  `TauCeti.Isogeny.baseChangeFrobenius` reduces to the image of `P` under
-  `Point.map (FiniteField.frobeniusAlgHom F K)`, the `q`-power map on coordinates.
+* {forward}`TauCeti.Isogeny.reductionOfDegreeEqOne_tautologicalPoint_baseChangeFrobenius`: at the
+  place of $`P`, the tautological point of the base-changed Frobenius
+  {name}`TauCeti.Isogeny.baseChangeFrobenius` reduces to the image of $`P` under
+  {name (full := WeierstrassCurve.Affine.Point.map)}`Point.map` applied to
+  {name}`FiniteField.frobeniusAlgHom` of $`F` and $`K`, the $`q`-power map on coordinates.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.11, V.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.11, V.1.
 -/
 
 public section
@@ -55,9 +61,10 @@ namespace TauCeti.Isogeny
 variable {F K : Type*} [Field F] [Fintype F] [Field K] [Algebra F K] [DecidableEq K]
   (W : WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **The Frobenius acts on points as the `q`-power map on coordinates**: at the place of a point
-`P` of `W` over `K`, the tautological point of the base-changed Frobenius `π` reduces to
-`π (x, y) = (x ^ q, y ^ q)`, the image of `P` under the `q`-power Frobenius of `K` over `F`. -/
+/-- *The Frobenius acts on points as the $`q`-power map on coordinates*: at the place of a point
+{lean}`P` of {lean}`W` over {lean}`K`, the tautological point of the base-changed Frobenius $`\pi`
+reduces to $`\pi (x, y) = (x^q, y^q)`, the image of {lean}`P` under the $`q`-power Frobenius of
+{lean}`K` over {lean}`F`. -/
 -- Not `@[simp]`: its left-hand side is not simp-normal, since
 -- `tautologicalPoint_eq_map_genericPoint` rewrites the tautological point.
 theorem reductionOfDegreeEqOne_tautologicalPoint_baseChangeFrobenius

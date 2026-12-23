@@ -6,36 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chord construction computes the group law
 
-Over a field, a point of a Weierstrass curve `W` away from the origin can be written in the
-`(z, w)`-chart of `WeierstrassCurve.formalW` as `(z / w, -1 / w)`, coming from the substitution
-`x = z / w`, `y = -1 / w`. This file proves that such a point is nonsingular, and that the chord
-construction in that chart computes the group law: the third intersection point of the chord
-through two of them is, after negation, their sum in `WeierstrassCurve.Affine.Point`.
+Over a field, a point of a Weierstrass curve $`W` away from the origin can be written in the
+$`(z, w)`-chart of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion")}`WeierstrassCurve.formalW`
+as $`(z / w, -1 / w)`, coming from the substitution $`x = z / w`, $`y = -1 / w`. This file proves
+that such a point is nonsingular, and that the chord construction in that chart computes the group
+law: the third intersection point of the chord through two of them is, after negation, their sum in
+{name}`WeierstrassCurve.Affine.Point`.
 
-Everything here is an identity between field elements. The parameters `Λ`, `N` and `z₃` of the
-chord enter as hypotheses saying they satisfy the defining relations — the same relations that
-`formalSlope`, `formalIntercept` and `formalThirdRoot` satisfy as power series — so that this
-file is independent of the power-series development and can be applied to it later.
+Everything here is an identity between field elements. The parameters $`\Lambda`, $`N` and $`z_3` of
+the chord enter as hypotheses saying they satisfy the defining relations — the same relations that
+the formal slope, the formal intercept and the formal third root satisfy as power series — so that
+this file is independent of the power-series development and can be applied to it later.
 
 ## Main results
 
-* `WeierstrassCurve.chord_point_nonsingular`: a point of the `(z, w)`-chart is nonsingular.
-* `WeierstrassCurve.chord_point_add`: the third point of the chord computes the group law.
+* {forward}`WeierstrassCurve.chord_point_nonsingular`: a point of the $`(z, w)`-chart is
+  nonsingular.
+* {forward}`WeierstrassCurve.chord_point_add`: the third point of the chord computes the group law.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at `66889eada51a`),
-`EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean`, its `FieldChord` section —
-declarations `chord_x_ne`, `chord_point_nonsingular`, `chord_addX_addY` and `chord_point_add`.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]),
+[EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean][ThirdPoint], its FieldChord section —
+declarations the source's lemma on distinct $`x`-coordinates,
+{forward (full := WeierstrassCurve.chord_point_nonsingular)}`chord_point_nonsingular`, the source's
+lemma computing the sum's coordinates and
+{forward (full := WeierstrassCurve.chord_point_add)}`chord_point_add`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[ThirdPoint]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean
 -/
 
 public section
@@ -44,8 +58,8 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)
 
-/-- The parametrized point `(q/w, -1/w)` is nonsingular whenever `(q, w)` satisfies the
-Weierstrass equation in the `(z, w)`-chart and the discriminant does not vanish. -/
+/-- The parametrized point $`(q/w, -1/w)` is nonsingular whenever $`(q, w)` satisfies the
+Weierstrass equation in the $`(z, w)`-chart and the discriminant does not vanish. -/
 lemma chord_point_nonsingular {q w : F}
     (hw : w = q ^ 3 + W.a₁ * q * w + W.a₂ * q ^ 2 * w + W.a₃ * w ^ 2 +
       W.a₄ * q * w ^ 2 + W.a₆ * w ^ 3)
@@ -56,14 +70,15 @@ lemma chord_point_nonsingular {q w : F}
   field_simp
   linear_combination hw
 
-/-- The cubic in the chord parameter left by substituting the line `w = Λ z + N` into the
-`(z, w)`-form of the Weierstrass equation, with its leading coefficient carried as the parameter
-`AA`.
+/-- The cubic in the chord parameter left by substituting the line $`w = \Lambda z + N` into the
+$`(z, w)`-form of the Weierstrass equation, with its leading coefficient carried as the parameter
+{lean}`AA`.
 
-The geometric reading needs `AA` pinned: **when** `AA = 1 + a₂Λ + a₄Λ² + a₆Λ³`, which is what
-`hAA2` supplies at every use below, this is the cubic whose roots are the parameters of the points
-where the chord meets the curve. For an unconstrained `AA` it is just the substituted expression
-and carries no such meaning. -/
+The geometric reading needs {lean}`AA` pinned: *when*
+$`AA = 1 + a_2\Lambda + a_4\Lambda^2 + a_6\Lambda^3`, which is what the hypothesis hAA2 supplies at
+every use below, this is the cubic whose roots are the parameters of the points where the chord
+meets the curve. For an unconstrained {lean}`AA` it is just the substituted expression and carries
+no such meaning. -/
 -- `AA` is carried as a parameter rather than inlined because the `linear_combination` certificates
 -- below are written against it as a single atom: substituting the expansion here makes `ring` fail
 -- in `chordCubic_eq_zero`, `chord_addX` and `chord_addY` alike.
@@ -73,8 +88,9 @@ private def chordCubic (AA Λ N q : F) : F :=
     2 * Λ * N * W.a₃ * q + 2 * Λ * N * W.a₄ * q ^ 2 + 3 * Λ * W.a₆ * q * N ^ 2 +
     3 * N * W.a₆ * Λ ^ 2 * q ^ 2
 
-/-- Each chord parameter is a root of `chordCubic`: a point of the `(z, w)`-chart lying on the
-line `w = Λ z + N` has its parameter annihilate the cubic. Applied at each of `z₁`, `z₂`. -/
+/-- Each chord parameter is a root of {name}`chordCubic`: a point of the $`(z, w)`-chart lying on
+the line $`w = \Lambda z + N` has its parameter annihilate the cubic. Applied at each of $`z_1`,
+$`z_2`. -/
 private lemma chordCubic_eq_zero {AA Λ N q w : F}
     (hAA2 : AA = 1 + W.a₂ * Λ + W.a₄ * Λ ^ 2 + W.a₆ * Λ ^ 3)
     (hw : w = q ^ 3 + W.a₁ * q * w + W.a₂ * q ^ 2 * w + W.a₃ * w ^ 2 +
@@ -86,7 +102,8 @@ private lemma chordCubic_eq_zero {AA Λ N q w : F}
     - W.a₁*q - W.a₂*q^2 - W.a₆*N^2 - W.a₆*w^2 - Λ*W.a₃*q - Λ*W.a₄*q^2 - N*W.a₄*q
     - W.a₆*Λ^2*q^2 - 2*Λ*N*W.a₆*q) * hline + (q^3) * hAA2
 
-/-- The `x`-coordinate half of the chord identity: the third parameter gives Mathlib's `addX`. -/
+/-- The $`x`-coordinate half of the chord identity: the third parameter gives Mathlib's
+{name (full := WeierstrassCurve.Affine.addX)}`addX`. -/
 private lemma chord_addX {AA Λ N q₁ q₂ w₁ w₂ T₃ wT : F}
     (hAA2 : AA = 1 + W.a₂ * Λ + W.a₄ * Λ ^ 2 + W.a₆ * Λ ^ 3)
     (hline₁ : w₁ = Λ * q₁ + N) (hline₂ : w₂ = Λ * q₂ + N)
@@ -127,7 +144,8 @@ private lemma chord_addX {AA Λ N q₁ q₂ w₁ w₂ T₃ wT : F}
   (AA^2*(W.a₂*q₁*N^5 + q₂*Λ^2*N^3 - W.a₂*q₂*N^5 - q₁*Λ^2*N^3 + Λ*W.a₁*q₂*N^4
     - Λ*W.a₁*q₁*N^4)) * hAA2
 
-/-- The `y`-coordinate half of the chord identity: the third parameter gives Mathlib's `addY`. -/
+/-- The $`y`-coordinate half of the chord identity: the third parameter gives Mathlib's
+{name (full := WeierstrassCurve.Affine.addY)}`addY`. -/
 private lemma chord_addY {AA Λ N q₁ q₂ w₁ w₂ T₃ wT : F}
     (hAA2 : AA = 1 + W.a₂ * Λ + W.a₄ * Λ ^ 2 + W.a₆ * Λ ^ 3)
     (hline₁ : w₁ = Λ * q₁ + N) (hline₂ : w₂ = Λ * q₂ + N)
@@ -148,12 +166,12 @@ variable [DecidableEq F]
 
 /-- The chord construction computes the group law, at the level of nonsingular points.
 
-Let `(q₁, w₁)` and `(q₂, w₂)` be points of the `(z, w)`-chart whose affine points
-`(qᵢ / wᵢ, -1 / wᵢ)` are nonsingular with distinct `x`-coordinates, let `w = Λ z + N` be the
-chord through them, and let `T₃` be the third root of the cubic cut out by the chord (given by
-Vieta's formula `hT₃`), with `wT = Λ T₃ + N`. Then the sum of the two affine points is the point
-`(T₃ / wT, (1 - a₁ T₃ - a₃ wT) / wT)`, the negation of the third intersection point, and that
-point is nonsingular. -/
+Let $`(q_1, w_1)` and $`(q_2, w_2)` be points of the $`(z, w)`-chart whose affine points
+$`(q_i / w_i, -1 / w_i)` are nonsingular with distinct $`x`-coordinates, let $`w = \Lambda z + N` be
+the chord through them, and let {lean}`T₃` be the third root of the cubic cut out by the chord
+(given by Vieta's formula {lean}`hT₃`), with {lean}`wT = Λ * T₃ + N`. Then the sum of the two affine
+points is the point {lean}`(T₃ / wT, (1 - W.a₁ * T₃ - W.a₃ * wT) / wT)`, the negation of the third
+intersection point, and that point is nonsingular. -/
 lemma chord_point_add {q₁ q₂ w₁ w₂ Λ N T₃ wT : F}
     (hw₁ : w₁ = q₁ ^ 3 + W.a₁ * q₁ * w₁ + W.a₂ * q₁ ^ 2 * w₁ + W.a₃ * w₁ ^ 2 +
       W.a₄ * q₁ * w₁ ^ 2 + W.a₆ * w₁ ^ 3)

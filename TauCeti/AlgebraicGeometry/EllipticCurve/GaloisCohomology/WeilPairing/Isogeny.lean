@@ -16,29 +16,36 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Kernel.WeilPairing
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 import TauCeti.Topology.Algebra.GroupAction.InternalHom.DoubleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing of an isogeny on Galois coefficient modules
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `K`, of degree `n` invertible in
-`K`, with dual `φ̂ : W₂ → W₁`. Its kernels over a separable closure `Kˢ` are the discrete
-`G_K`-modules `E₁(Kˢ)[φ]` and `E₂(Kˢ)[φ̂]` (`TauCeti.Isogeny.Hom.KerCoeff`), and the Weil pairing
-`e_n` of `W₁` induces the **isogeny Weil pairing**
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`K`, of degree $`n`
+invertible in $`K`, with dual $`\hat{\varphi} : W_2 \to W_1`. Its kernels over a separable closure
+$`K^s` are the discrete $`G_K`-modules $`E_1(K^s)[\varphi]` and $`E_2(K^s)[\hat{\varphi}]`
+({name}`TauCeti.Isogeny.Hom.KerCoeff`), and the Weil pairing $`e_n` of $`W_1` induces the *isogeny
+Weil pairing*
 
-`e_φ : E₁(Kˢ)[φ] × E₂(Kˢ)[φ̂] → μ_n`,
+$`e_{\varphi} : E_1(K^s)[\varphi] \times E_2(K^s)[\hat{\varphi}] \to \mu_n`,
 
-characterized by `e_φ(P, φ R) = e_n(P, R)` for `R ∈ E₁(Kˢ)[n]`. Every point of `E₂(Kˢ)[φ̂]` is of
-the form `φ R` (`TauCeti.Isogeny.torsionCoeffToDualKerCoeff_surjective`), and the value does not
-depend on the choice of `R` because `E₁(Kˢ)[φ]` is isotropic for `e_n`. The pairing is
-`G_K`-equivariant and nondegenerate on both sides, so it identifies `E₂(Kˢ)[φ̂]` with the internal
-dual `Hom(E₁(Kˢ)[φ], μ_n)` as discrete Galois modules (convention `Q ↦ (P ↦ e_φ(P, Q))`). In
-particular the two kernels have the same order.
+characterized by $`e_{\varphi}(P, \varphi R) = e_n(P, R)` for $`R \in E_1(K^s)[n]`. Every point of
+$`E_2(K^s)[\hat{\varphi}]` is of the form $`\varphi R`
+({name}`TauCeti.Isogeny.torsionCoeffToDualKerCoeff_surjective`), and the value does not depend on
+the choice of $`R` because $`E_1(K^s)[\varphi]` is isotropic for $`e_n`. The pairing is
+$`G_K`-equivariant and nondegenerate on both sides, so it identifies $`E_2(K^s)[\hat{\varphi}]` with
+the internal dual $`\operatorname{Hom}(E_1(K^s)[\varphi], \mu_n)` as discrete Galois modules
+(convention $`Q \mapsto (P \mapsto e_{\varphi}(P, Q))`). In particular the two kernels have the same
+order.
 
-The resulting cup product pairs `H¹(K, E₁[φ])` with `H¹(K, E₂[φ̂])` into `H²(K, μ_n)`; on cocycles
-it is `(g, h) ↦ e_φ(a(g), g • b(h))`. This is the pairing under which the local conditions of the
-Selmer groups `Sel_φ` and `Sel_φ̂` are compared in Cassels' proof of the isogeny invariance of the
-Birch–Swinnerton-Dyer quotient; local Tate duality for it is
-`TauCeti.Isogeny.localTateKerWeilPairing_bijective`.
+The resulting cup product pairs $`H^1(K, E_1[\varphi])` with $`H^1(K, E_2[\hat{\varphi}])` into
+$`H^2(K, \mu_n)`; on cocycles it is $`(g, h) \mapsto e_{\varphi}(a(g), g \cdot b(h))`. This is the
+pairing under which the local conditions of the Selmer groups $`\operatorname{Sel}_{\varphi}` and
+$`\operatorname{Sel}_{\hat{\varphi}}` are compared in Cassels' proof of the isogeny invariance of
+the Birch–Swinnerton-Dyer quotient; local Tate duality for it is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local")}`TauCeti.Isogeny.localTateKerWeilPairing_bijective`.
 
 The coefficient pairing commutes with every field extension. Its values are compared in the
 ambient separable closure, with the images of the two kernel points specified explicitly to
@@ -47,39 +54,47 @@ coefficient-level localization identity for cup products along the isogeny Weil 
 
 ## Main definitions
 
-* `TauCeti.Isogeny.kerCoeffWeilPairing`: the pairing `e_φ : E₁(Kˢ)[φ] × E₂(Kˢ)[φ̂] → μ_n`.
-* `TauCeti.Isogeny.kerCoeffWeilDual`: the equivariant map `E₂(Kˢ)[φ̂] → Hom(E₁(Kˢ)[φ], μ_n)`.
-* `TauCeti.Isogeny.kerH1WeilPairing`: the cup product
-  `H¹(K, E₁[φ]) × H¹(K, E₂[φ̂]) → H²(K, μ_n)` along `e_φ`.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilPairing`: the pairing
+  $`e_{\varphi} : E_1(K^s)[\varphi] \times E_2(K^s)[\hat{\varphi}] \to \mu_n`.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilDual`: the equivariant map
+  $`E_2(K^s)[\hat{\varphi}] \to \operatorname{Hom}(E_1(K^s)[\varphi], \mu_n)`.
+* {forward}`TauCeti.Isogeny.kerH1WeilPairing`: the cup product
+  $`H^1(K, E_1[\varphi]) \times H^1(K, E_2[\hat{\varphi}]) \to H^2(K, \mu_n)` along $`e_{\varphi}`.
 
 ## Main results
 
-* `TauCeti.Isogeny.torsionCoeffWeilPairing_eq_zero_of_pointCoeffMap_eq_zero`: `E₁(Kˢ)[φ]` is
-  isotropic for `e_n`.
-* `TauCeti.Isogeny.kerCoeffWeilPairing_torsionCoeffToDualKerCoeff`: `e_φ(P, φ R) = e_n(P, R)`, and
-  `TauCeti.Isogeny.kerCoeffWeilPairing_unique`: this determines `e_φ`.
-* `TauCeti.Isogeny.kerCoeffWeilPairing_smul`: `e_φ` is Galois-equivariant.
-* `TauCeti.Isogeny.coe_kerCoeffWeilPairing_baseChange`: `e_φ` commutes with field extension.
-* `TauCeti.Isogeny.kerCoeffWeilPairing_nondegenerate_left` and
-  `TauCeti.Isogeny.kerCoeffWeilPairing_nondegenerate_right`: `e_φ` is nondegenerate.
-* `TauCeti.Isogeny.natCard_kerCoeff_dual`: `E₂(Kˢ)[φ̂]` and `E₁(Kˢ)[φ]` have the same order.
-* `TauCeti.Isogeny.kerCoeffWeilDual_bijective`: `E₂(Kˢ)[φ̂] ≅ Hom(E₁(Kˢ)[φ], μ_n)`.
-* `TauCeti.Isogeny.kerH1WeilPairing_eq_explicitCup11`: the cup product on cocycles.
+* {forward}`TauCeti.Isogeny.torsionCoeffWeilPairing_eq_zero_of_pointCoeffMap_eq_zero`:
+  $`E_1(K^s)[\varphi]` is isotropic for $`e_n`.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilPairing_torsionCoeffToDualKerCoeff`:
+  $`e_{\varphi}(P, \varphi R) = e_n(P, R)`, and
+  {forward}`TauCeti.Isogeny.kerCoeffWeilPairing_unique`: this determines $`e_{\varphi}`.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilPairing_smul`: $`e_{\varphi}` is Galois-equivariant.
+* {forward}`TauCeti.Isogeny.coe_kerCoeffWeilPairing_baseChange`: $`e_{\varphi}` commutes with field
+  extension.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilPairing_nondegenerate_left` and
+  {forward}`TauCeti.Isogeny.kerCoeffWeilPairing_nondegenerate_right`: $`e_{\varphi}` is
+  nondegenerate.
+* {forward}`TauCeti.Isogeny.natCard_kerCoeff_dual`: $`E_2(K^s)[\hat{\varphi}]` and
+  $`E_1(K^s)[\varphi]` have the same order.
+* {forward}`TauCeti.Isogeny.kerCoeffWeilDual_bijective`:
+  $`E_2(K^s)[\hat{\varphi}] \cong \operatorname{Hom}(E_1(K^s)[\varphi], \mu_n)`.
+* {forward}`TauCeti.Isogeny.kerH1WeilPairing_eq_explicitCup11`: the cup product on cocycles.
 
 ## Implementation notes
 
 Over a separably closed field the corresponding pairing on points is
-`TauCeti.Isogeny.kerWeilPairing`. Only its isotropy input is transported to `Kˢ`; the coefficient
-pairing is constructed directly from `WeierstrassCurve.torsionCoeffWeilPairing`, which supplies its
-Galois equivariance. Nondegeneracy in the second argument is obtained by counting: nondegeneracy in
-the first argument, for `φ` and for `φ̂`, bounds the order of each kernel by that of the other.
+{name}`TauCeti.Isogeny.kerWeilPairing`. Only its isotropy input is transported to $`K^s`; the
+coefficient pairing is constructed directly from {name}`WeierstrassCurve.torsionCoeffWeilPairing`,
+which supplies its Galois equivariance. Nondegeneracy in the second argument is obtained by
+counting: nondegeneracy in the first argument, for $`\varphi` and for $`\hat{\varphi}`, bounds the
+order of each kernel by that of the other.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8 and X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §§2 and 4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §§2 and 4.
 -/
 
 public section
@@ -92,10 +107,10 @@ namespace TauCeti.Isogeny
 
 open Hom
 
-/-- The kernel of an isogeny over a separably closed field is isotropic for the Weil pairing at
-any `N` equal to its degree. This is `TauCeti.Isogeny.weilPairing_eq_zero_of_pointMap_eq_zero`
-with the degree generalised, for use after a base change, which changes the degree only up to
-propositional equality. -/
+/-- The kernel of an isogeny over a separably closed field is isotropic for the Weil pairing at any
+{lean}`N` equal to its degree. This is
+{name}`TauCeti.Isogeny.weilPairing_eq_zero_of_pointMap_eq_zero` with the degree generalised, for use
+after a base change, which changes the degree only up to propositional equality. -/
 private theorem weilPairing_eq_zero_of_degree_eq {F : Type*} [Field F] [DecidableEq F]
     [IsSepClosed F] {V₁ V₂ : WeierstrassCurve.Affine F} [V₁.IsElliptic] [V₂.IsElliptic]
     (ψ : Isogeny V₁ V₂) {N : ℕ} [NeZero N] (hN : ψ.degree = N) (hd : (N : F) ≠ 0)
@@ -113,8 +128,9 @@ variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic
 variable (hn : IsUnit (φ.degree : K))
 
 include hn in
-/-- **The kernel of an isogeny is isotropic for the Weil pairing at its degree**: if
-`φ P = φ R = 0` for `P, R ∈ E₁(Kˢ)[n]`, `n = deg φ`, then `e_n(P, R) = 0`. -/
+/-- *The kernel of an isogeny is isotropic for the Weil pairing at its degree*: if
+$`\varphi P = \varphi R = 0` for $`P, R \in E_1(K^s)[n]`, $`n = \deg \varphi`, then
+$`e_n(P, R) = 0`. -/
 theorem torsionCoeffWeilPairing_eq_zero_of_pointCoeffMap_eq_zero
     {P R : W₁.TorsionCoeff φ.degree}
     (hP : (ofIsogeny φ).pointCoeffMap P = 0) (hR : (ofIsogeny φ).pointCoeffMap R = 0) :
@@ -136,10 +152,10 @@ theorem torsionCoeffWeilPairing_eq_zero_of_pointCoeffMap_eq_zero
 
 /-! ### The isogeny Weil pairing -/
 
-/-- **The isogeny Weil pairing on the Galois coefficient modules**, the pairing
-`e_φ : E₁(Kˢ)[φ] × E₂(Kˢ)[φ̂] → μ_n` for `n = deg φ` invertible in `K`. It is characterized by
-`e_φ(P, φ R) = e_n(P, R)` for `R ∈ E₁(Kˢ)[n]`
-(`TauCeti.Isogeny.kerCoeffWeilPairing_torsionCoeffToDualKerCoeff`). -/
+/-- *The isogeny Weil pairing on the Galois coefficient modules*, the pairing
+$`e_{\varphi} : E_1(K^s)[\varphi] \times E_2(K^s)[\hat{\varphi}] \to \mu_n` for $`n = \deg \varphi`
+invertible in {lean}`K`. It is characterized by $`e_{\varphi}(P, \varphi R) = e_n(P, R)` for
+$`R \in E_1(K^s)[n]` ({forward}`TauCeti.Isogeny.kerCoeffWeilPairing_torsionCoeffToDualKerCoeff`). -/
 def kerCoeffWeilPairing : (ofIsogeny φ).KerCoeff →+ (ofIsogeny φ.dual).KerCoeff →+
     KummerCoeff K φ.degree := by
   have := (φ.isSeparable_dual_and_self_iff.mpr hn.ne_zero).2
@@ -167,8 +183,9 @@ def kerCoeffWeilPairing : (ofIsogeny φ).KerCoeff →+ (ofIsogeny φ.dual).KerCo
     simp only [lift, AddMonoidHom.liftOfSurjective, AddMonoidHom.liftOfRightInverse_comp_apply,
       _root_.map_add, AddMonoidHom.add_apply]
 
-/-- **The characteristic formula of the isogeny Weil pairing**: `e_φ(P, φ R) = e_n(P, R)` for
-`P ∈ E₁(Kˢ)[φ]` and `R ∈ E₁(Kˢ)[n]`, `n = deg φ`. -/
+/-- *The characteristic formula of the isogeny Weil pairing*:
+$`e_{\varphi}(P, \varphi R) = e_n(P, R)` for $`P \in E_1(K^s)[\varphi]` and $`R \in E_1(K^s)[n]`,
+$`n = \deg \varphi`. -/
 @[simp]
 theorem kerCoeffWeilPairing_torsionCoeffToDualKerCoeff (P : (ofIsogeny φ).KerCoeff)
     (R : W₁.TorsionCoeff φ.degree) :
@@ -223,8 +240,8 @@ theorem coe_kerCoeffWeilPairing_baseChange {L : Type*} [Field L] [Algebra K L]
     ((φ.baseChange L).kerCoeffToTorsionCoeff P') R'
     (by simpa only [coe_kerCoeffToTorsionCoeff] using hP) hR'
 
-/-- **The isogeny Weil pairing is Galois-equivariant**: `e_φ(σ P, σ Q) = σ (e_φ(P, Q))` for every
-`σ ∈ G_K`. -/
+/-- *The isogeny Weil pairing is Galois-equivariant*:
+$`e_{\varphi}(\sigma P, \sigma Q) = \sigma (e_{\varphi}(P, Q))` for every $`\sigma \in G_K`. -/
 @[simp]
 theorem kerCoeffWeilPairing_smul (σ : AbsoluteGaloisGroup K) (P : (ofIsogeny φ).KerCoeff)
     (Q : (ofIsogeny φ.dual).KerCoeff) :
@@ -235,8 +252,8 @@ theorem kerCoeffWeilPairing_smul (σ : AbsoluteGaloisGroup K) (P : (ofIsogeny φ
     kerCoeffWeilPairing_torsionCoeffToDualKerCoeff, map_smul φ.kerCoeffToTorsionCoeff,
     torsionCoeffWeilPairing_smul]
 
-/-- **The isogeny Weil pairing is nondegenerate in its first argument**: if `e_φ(P, Q) = 0` for
-every `Q ∈ E₂(Kˢ)[φ̂]`, then `P = 0`. -/
+/-- *The isogeny Weil pairing is nondegenerate in its first argument*: if $`e_{\varphi}(P, Q) = 0`
+for every $`Q \in E_2(K^s)[\hat{\varphi}]`, then $`P = 0`. -/
 theorem kerCoeffWeilPairing_nondegenerate_left {P : (ofIsogeny φ).KerCoeff}
     (hP : ∀ Q, φ.kerCoeffWeilPairing hn P Q = 0) : P = 0 := by
   have h := W₁.torsionCoeffWeilPairing_nondegenerate φ.degree hn fun R ↦
@@ -249,8 +266,9 @@ private theorem kerCoeffWeilPairing_injective : Function.Injective (φ.kerCoeffW
     φ.kerCoeffWeilPairing_nondegenerate_left hn fun Q ↦ by rw [hP, AddMonoidHom.zero_apply]
 
 include hn in
-/-- `E₁(Kˢ)[φ]` is at most as large as `E₂(Kˢ)[φ̂]`: it embeds into the characters of
-`E₂(Kˢ)[φ̂]` with values in `μ_n`, which are as many as the points of `E₂(Kˢ)[φ̂]`. -/
+/-- $`E_1(K^s)[\varphi]` is at most as large as $`E_2(K^s)[\hat{\varphi}]`: it embeds into the
+characters of $`E_2(K^s)[\hat{\varphi}]` with values in $`\mu_n`, which are as many as the points of
+$`E_2(K^s)[\hat{\varphi}]`. -/
 private theorem natCard_kerCoeff_le_natCard_kerCoeff_dual :
     Nat.card (ofIsogeny φ).KerCoeff ≤ Nat.card (ofIsogeny φ.dual).KerCoeff := by
   have := hn.neZero_natCast
@@ -263,16 +281,16 @@ private theorem natCard_kerCoeff_le_natCard_kerCoeff_dual :
   simpa [degree_dual] using φ.dual.degree_nsmul_kerCoeff_eq_zero Q
 
 include hn in
-/-- **The kernels of an isogeny and of its dual have the same order** over `Kˢ`, for a degree
-invertible in `K`. -/
+/-- *The kernels of an isogeny and of its dual have the same order* over $`K^s`, for a degree
+invertible in {lean}`K`. -/
 theorem natCard_kerCoeff_dual :
     Nat.card (ofIsogeny φ.dual).KerCoeff = Nat.card (ofIsogeny φ).KerCoeff := by
   have h := φ.dual.natCard_kerCoeff_le_natCard_kerCoeff_dual (by rwa [degree_dual])
   rw [dual_dual] at h
   exact h.antisymm (φ.natCard_kerCoeff_le_natCard_kerCoeff_dual hn)
 
-/-- **The isogeny Weil pairing is nondegenerate in its second argument**: if `e_φ(P, Q) = 0` for
-every `P ∈ E₁(Kˢ)[φ]`, then `Q = 0`. -/
+/-- *The isogeny Weil pairing is nondegenerate in its second argument*: if $`e_{\varphi}(P, Q) = 0`
+for every $`P \in E_1(K^s)[\varphi]`, then $`Q = 0`. -/
 theorem kerCoeffWeilPairing_nondegenerate_right {Q : (ofIsogeny φ.dual).KerCoeff}
     (hQ : ∀ P, φ.kerCoeffWeilPairing hn P Q = 0) : Q = 0 := by
   have := hn.neZero_natCast
@@ -296,9 +314,9 @@ theorem kerCoeffWeilPairing_nondegenerate_right {Q : (ofIsogeny φ.dual).KerCoef
 
 /-! ### Duality of the kernels as Galois modules -/
 
-/-- The isogeny Weil pairing identifies a point `Q ∈ E₂(Kˢ)[φ̂]` with the character
-`P ↦ e_φ(P, Q)` of `E₁(Kˢ)[φ]`. The internal hom carries the conjugation action, so this is an
-equivariant map even when `Q` is not rational. -/
+/-- The isogeny Weil pairing identifies a point $`Q \in E_2(K^s)[\hat{\varphi}]` with the character
+$`P \mapsto e_{\varphi}(P, Q)` of $`E_1(K^s)[\varphi]`. The internal hom carries the conjugation
+action, so this is an equivariant map even when $`Q` is not rational. -/
 def kerCoeffWeilDual : (ofIsogeny φ.dual).KerCoeff →+[AbsoluteGaloisGroup K]
     InternalHom (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff (KummerCoeff K φ.degree) where
   toFun Q := InternalHom.of _ ((φ.kerCoeffWeilPairing hn).flip Q)
@@ -312,13 +330,13 @@ def kerCoeffWeilDual : (ofIsogeny φ.dual).KerCoeff →+[AbsoluteGaloisGroup K]
     simpa only [smul_inv_smul, MonoidHom.id_apply] using
       φ.kerCoeffWeilPairing_smul hn g (g⁻¹ • P) Q
 
-/-- Evaluation of the character attached to `Q` is the isogeny Weil pairing with `Q`. -/
+/-- Evaluation of the character attached to {lean}`Q` is the isogeny Weil pairing with {lean}`Q`. -/
 @[simp]
 theorem toAddMonoidHom_kerCoeffWeilDual (Q : (ofIsogeny φ.dual).KerCoeff) :
     (φ.kerCoeffWeilDual hn Q).toAddMonoidHom = (φ.kerCoeffWeilPairing hn).flip Q := (rfl)
 
-/-- The Weil dual of the projection `E₁[n] → E₂[φ̂]` is restriction of characters along
-`E₁[φ] → E₁[n]`. -/
+/-- The Weil dual of the projection $`E_1[n] \to E_2[\hat{\varphi}]` is restriction of characters
+along $`E_1[\varphi] \to E_1[n]`. -/
 theorem kerCoeffWeilDual_comp_torsionCoeffToDualKerCoeff :
     (φ.kerCoeffWeilDual hn).comp φ.torsionCoeffToDualKerCoeff =
       (InternalHom.precomp (AbsoluteGaloisGroup K) φ.kerCoeffToTorsionCoeff).comp
@@ -326,8 +344,9 @@ theorem kerCoeffWeilDual_comp_torsionCoeffToDualKerCoeff :
   ext R P
   simp [InternalHom.toAddMonoidHom_precomp]
 
-/-- **Duality of the kernels of an isogeny and of its dual as Galois modules**: every character
-`E₁(Kˢ)[φ] → μ_n` is `P ↦ e_φ(P, Q)` for a unique `Q ∈ E₂(Kˢ)[φ̂]`. -/
+/-- *Duality of the kernels of an isogeny and of its dual as Galois modules*: every character
+$`E_1(K^s)[\varphi] \to \mu_n` is $`P \mapsto e_{\varphi}(P, Q)` for a unique
+$`Q \in E_2(K^s)[\hat{\varphi}]`. -/
 theorem kerCoeffWeilDual_bijective : Function.Bijective (φ.kerCoeffWeilDual hn) := by
   have := hn.neZero_natCast
   have : Finite (KummerCoeff K φ.degree) :=
@@ -343,9 +362,10 @@ theorem kerCoeffWeilDual_bijective : Function.Bijective (φ.kerCoeffWeilDual hn)
 
 /-! ### The cup product -/
 
-/-- **The cup product along the isogeny Weil pairing**,
-`H¹(K, E₁[φ]) × H¹(K, E₂[φ̂]) → H²(K, μ_n)`. It is obtained from the evaluation duality map by the
-identification of `E₂(Kˢ)[φ̂]` with the dual of `E₁(Kˢ)[φ]`. -/
+/-- *The cup product along the isogeny Weil pairing*,
+$`H^1(K, E_1[\varphi]) \times H^1(K, E_2[\hat{\varphi}]) \to H^2(K, \mu_n)`. It is obtained from the
+evaluation duality map by the identification of $`E_2(K^s)[\hat{\varphi}]` with the dual of
+$`E_1(K^s)[\varphi]`. -/
 def kerH1WeilPairing : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff →+
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff →+
       H2 (AbsoluteGaloisGroup K) (KummerCoeff K φ.degree) :=
@@ -363,7 +383,8 @@ theorem kerH1WeilPairing_eq_dualityMap1 (a : H1 (AbsoluteGaloisGroup K) (ofIsoge
   have := hn.neZero_natCast
   rfl
 
-/-- The pairing is the usual cup product along `e_φ`, in the order `e_φ(a(g), g • b(h))`. -/
+/-- The pairing is the usual cup product along $`e_{\varphi}`, in the order
+$`e_{\varphi}(a(g), g \cdot b(h))`. -/
 theorem kerH1WeilPairing_eq_explicitCup11
     (a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff)
     (b : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :

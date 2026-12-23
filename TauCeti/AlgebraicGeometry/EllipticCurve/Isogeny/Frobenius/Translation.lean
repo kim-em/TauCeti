@@ -8,19 +8,22 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation moves the tautological point of Frobenius by the translating point
 
-Translating by a rational point `P` sends the generic point `g` to `g + P`. The tautological point
-of the Frobenius isogeny is `g` pushed along the `q`-power map, and that map commutes with
-translation and fixes `P`, whose coordinates lie in the base field. So the tautological point of
-Frobenius moves by `P` as well.
+Translating by a rational point $`P` sends the generic point $`g` to $`g + P`. The tautological
+point of the Frobenius isogeny is $`g` pushed along the $`q`-power map, and that map commutes with
+translation and fixes $`P`, whose coordinates lie in the base field. So the tautological point of
+Frobenius moves by $`P` as well.
 
 ## Main results
 
-* `TauCeti.Isogeny.map_translation_tautologicalPoint_frobeniusIsogeny`: translation by `P` adds
-  `P` to the tautological point of Frobenius.
+* {forward}`TauCeti.Isogeny.map_translation_tautologicalPoint_frobeniusIsogeny`: translation by $`P`
+  adds $`P` to the tautological point of Frobenius.
 -/
 
 public section
@@ -32,7 +35,7 @@ open WeierstrassCurve.Affine
 variable {F : Type*} [Field F] [Finite F] [DecidableEq F] (W : WeierstrassCurve.Affine F)
   [W.IsElliptic]
 
-/-- **Translation by a rational point adds that point to the tautological point of Frobenius**,
+/-- *Translation by a rational point adds that point to the tautological point of Frobenius*,
 exactly as it does to the generic point. -/
 theorem map_translation_tautologicalPoint_frobeniusIsogeny (P : (W⁄F).toAffine.Point) :
     Point.map (translation W P).toAlgHom (frobeniusIsogeny W).pullback.tautologicalPoint =

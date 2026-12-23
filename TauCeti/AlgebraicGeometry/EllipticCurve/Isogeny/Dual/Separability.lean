@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Separability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of an isogeny and its dual
@@ -17,21 +20,23 @@ admit the separable Kummer sequences. For a separable isogeny, this also charact
 separability of its dual; separability of the original alone does not suffice in positive
 characteristic.
 
-Quantitatively, if `φ^*ω₂ = c ω₁` and `φ̂^*ω₁ = c' ω₂` for the invariant differentials `ω₁` and
-`ω₂`, then `c c' = deg φ`, since `φ̂ ∘ φ = [deg φ]` pulls `ω₁` back to `deg φ · ω₁`. Over a
-valued field this splits the valuation of `deg φ` between `φ` and its dual.
+Quantitatively, if $`\varphi^*\omega_2 = c\,\omega_1` and $`\hat{\varphi}^*\omega_1 = c'\,\omega_2`
+for the invariant differentials $`\omega_1` and $`\omega_2`, then $`c c' = \deg \varphi`, since
+$`\hat{\varphi} \circ \varphi = [\deg \varphi]` pulls $`\omega_1` back to
+$`\deg \varphi \cdot \omega_1`. Over a valued field this splits the valuation of $`\deg \varphi`
+between $`\varphi` and its dual.
 
 ## Main results
 
-* `TauCeti.Isogeny.isSeparable_dual_and_self_iff`: `φ` and `φ̂` are both separable exactly when
-  `deg φ ≠ 0` in the base field.
-* `TauCeti.Isogeny.mul_eq_degree_of_pullbackDifferential_eq_smul`: `c c' = deg φ`.
-* `TauCeti.Isogeny.ne_zero_of_pullbackDifferential_eq_smul_of_degree_ne_zero`: if `φ^*ω₂ = c ω₁`
-  and `deg φ ≠ 0` in the base field, then `c ≠ 0`.
+* {forward}`TauCeti.Isogeny.isSeparable_dual_and_self_iff`: $`\varphi` and $`\hat{\varphi}` are both
+  separable exactly when $`\deg \varphi \ne 0` in the base field.
+* {forward}`TauCeti.Isogeny.mul_eq_degree_of_pullbackDifferential_eq_smul`: $`c c' = \deg \varphi`.
+* {forward}`TauCeti.Isogeny.ne_zero_of_pullbackDifferential_eq_smul_of_degree_ne_zero`: if
+  $`\varphi^*\omega_2 = c\,\omega_1` and $`\deg \varphi \ne 0` in the base field, then $`c \ne 0`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.2 and III.6.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.2 and III.6.4.
 -/
 
 public section
@@ -70,9 +75,9 @@ theorem isSeparable_dual_iff
   ⟨fun h ↦ φ.isSeparable_dual_and_self_iff.mp ⟨h, inferInstance⟩,
     φ.isSeparable_dual_of_degree_ne_zero⟩
 
-/-- **The differential constants of an isogeny and its dual multiply to the degree**: if
-`φ^*ω₂ = c ω₁` and `φ̂^*ω₁ = c' ω₂` for the invariant differentials `ω₁` and `ω₂`, then
-`c c' = deg φ`. -/
+/-- *The differential constants of an isogeny and its dual multiply to the degree*: if
+$`\varphi^*\omega_2 = c\,\omega_1` and $`\hat{\varphi}^*\omega_1 = c'\,\omega_2` for the invariant
+differentials $`\omega_1` and $`\omega_2`, then $`c c' = \deg \varphi`. -/
 theorem mul_eq_degree_of_pullbackDifferential_eq_smul {c c' : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     (hc' : φ.dual.pullbackDifferential (invariantDifferential W₁) =
@@ -88,8 +93,8 @@ theorem mul_eq_degree_of_pullbackDifferential_eq_smul {c c' : F}
   rw [mul_comm]
   exact smul_left_injective F (invariantDifferential_ne_zero (E := W₁)) h
 
-/-- **Invertible degree implies a nonzero differential scalar**: if `φ^*ω₂ = c ω₁` and `deg φ ≠ 0`
-in the base field `F`, then `c ≠ 0`. -/
+/-- *Invertible degree implies a nonzero differential scalar*: if $`\varphi^*\omega_2 = c\,\omega_1`
+and $`\deg \varphi \ne 0` in the base field {lean}`F`, then $`c \ne 0`. -/
 theorem ne_zero_of_pullbackDifferential_eq_smul_of_degree_ne_zero {c : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     (h : (φ.degree : F) ≠ 0) :

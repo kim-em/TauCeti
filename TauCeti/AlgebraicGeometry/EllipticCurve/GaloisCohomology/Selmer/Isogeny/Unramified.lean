@@ -11,85 +11,101 @@ public import TauCeti.NumberTheory.NumberField.Global.Places.Completion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
 import TauCeti.NumberTheory.NumberField.GaloisCohomology.FiniteRamification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unramified local conditions of the `φ`-Selmer structure
+# Unramified local conditions of the $`\varphi`-Selmer structure
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `K`, and fix a family `(L i)` of
-field extensions of `K` with embeddings `τ i : Kˢ →ₐ[K] (L i)ˢ` of separable closures. This file
-connects the local conditions of `φ.selmerStructure τ` and the global Selmer group `φ.selmerGroup τ`
-(`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Selmer/Isogeny/Basic.lean`) to the
-unramified kernel cohomology `unramifiedKerCohomology` and `unramifiedOutsideKerCohomology`
-(`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Isogeny/Unramified.lean`).
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`K`, and fix a family
+$`(L(i))` of field extensions of $`K` with embeddings $`\tau(i)`, a $`K`-algebra map from $`K^s` to
+$`L(i)^s` of separable closures. This file connects the local conditions of
+$`\operatorname{selmerStructure}(\varphi, \tau)` and the global Selmer group
+{name}`TauCeti.Isogeny.selmerGroup` of φ and τ
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic`) to the
+unramified kernel cohomology {name}`TauCeti.Isogeny.unramifiedKerCohomology` and
+{name}`TauCeti.Isogeny.unramifiedOutsideKerCohomology`
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified`).
 
 Downstream, these results supply two essential global inputs for Selmer-group arithmetic:
 
-* **Finite-support ramification control**: over a Dedekind domain `R` with finite residue fields
-  and an isogeny with `(φ.degree : K) ≠ 0`, every `φ`-Selmer class is unramified outside a finite
-  set of primes containing those where the displayed base-changed source equation `W₁⁄K_v` fails
-  to be integral over `𝒪[K_v]` with unit discriminant or where `v ∣ deg φ`, reducing finiteness
-  and Poitou–Tate exact sequences for `Sel_φ` to a finite set `S` of places.
-* **Almost-everywhere coincidence with the unramified condition**: over a Dedekind domain `R` with
-  finite residue fields and an isogeny with `(φ.degree : K) ≠ 0`, for all but finitely many
-  height-one primes `v`, both displayed base-changed equations `W₁⁄K_v` and `W₂⁄K_v` are integral
-  over `𝒪[K_v]` with unit discriminant and `deg φ ∉ v`, so the local condition of
-  `φ.selmerStructure τ` equals `(φ.baseChange K_v).unramifiedKerCohomology`, which is needed for
-  local Tate duality comparisons between `Sel_φ` and `Sel_φ̂` (such as Cassels' isogeny-invariance
-  formula for the Birch–Swinnerton-Dyer quotient).
+* *Finite-support ramification control*: over a Dedekind domain $`R` with finite residue fields and
+  an isogeny with $`\deg \varphi \ne 0` in $`K`, every $`\varphi`-Selmer class is unramified outside
+  a finite set of primes containing those where the displayed base-changed source equation
+  $`W_1/K_v` fails to be integral over $`\mathcal{O}[K_v]` with unit discriminant or where
+  $`v \mid \deg \varphi`, reducing finiteness and Poitou–Tate exact sequences for
+  $`\operatorname{Sel}_\varphi` to a finite set $`S` of places.
+* *Almost-everywhere coincidence with the unramified condition*: over a Dedekind domain $`R` with
+  finite residue fields and an isogeny with $`\deg \varphi \ne 0` in $`K`, for all but finitely many
+  height-one primes $`v`, both displayed base-changed equations $`W_1/K_v` and $`W_2/K_v` are
+  integral over $`\mathcal{O}[K_v]` with unit discriminant and $`\deg \varphi \notin v`, so the
+  local condition of $`\operatorname{selmerStructure}(\varphi, \tau)` equals the group
+  {name}`TauCeti.Isogeny.unramifiedKerCohomology` of the base change of $`\varphi` to $`K_v`, which
+  is needed for local Tate duality comparisons between $`\operatorname{Sel}_\varphi` and
+  $`\operatorname{Sel}_{\hat\varphi}` (such as Cassels' isogeny-invariance formula for the
+  Birch–Swinnerton-Dyer quotient).
 
-The statements and organization adapt the `[m]`-torsion and local-Selmer analogues:
+The statements and organization adapt the $`[m]`-torsion and local-Selmer analogues:
 
-* `WeierstrassCurve.unramifiedTorsionCohomology`,
-  `WeierstrassCurve.torsionRes_mem_unramifiedTorsionCohomology_of_mem_selmerGroup`, and
-  `WeierstrassCurve.unramifiedOutsideTorsionCohomology`
-  (`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Unramified.lean`);
-* `TauCeti.exists_finset_torsionRes_mem_unramifiedTorsionCohomology`
-  (`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/FiniteRamification.lean`);
-* `TauCeti.Isogeny.eventually_natCard_localCondition_selmerStructure_eq`
-  (`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/Selmer/Isogeny/Local.lean`).
+* {name}`WeierstrassCurve.unramifiedTorsionCohomology`,
+  {name}`WeierstrassCurve.torsionRes_mem_unramifiedTorsionCohomology_of_mem_selmerGroup`, and
+  {name}`WeierstrassCurve.unramifiedOutsideTorsionCohomology`
+  ({module}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified`);
+* {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FiniteRamification")}`TauCeti.exists_finset_torsionRes_mem_unramifiedTorsionCohomology`
+  ({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FiniteRamification`);
+* {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Local")}`TauCeti.Isogeny.eventually_natCard_localCondition_selmerStructure_eq`
+  ({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Local`).
 
 ## Main results
 
-* `TauCeti.Isogeny.localCondition_selmerStructure_le_unramifiedKerCohomology`,
-  `TauCeti.Isogeny.kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup`: for an arbitrary
-  localization family `τ`, at any nonarchimedean local field `L i` where the displayed base-changed
-  source equation `W₁⁄(L i)` is integral over `𝒪[L i]` with unit discriminant (an elliptic integral
-  model) and `deg φ ≠ 0` in `𝓀[L i]`, the local condition of `φ.selmerStructure τ` lies in
-  `(φ.baseChange (L i)).unramifiedKerCohomology` and every `φ`-Selmer class restricts into it.
-* `TauCeti.Isogeny.localCondition_selmerStructure_eq_unramifiedKerCohomology`: for an arbitrary
-  localization family `τ`, at any nonarchimedean local field `L i` where both displayed
-  base-changed equations `W₁⁄(L i)` and `W₂⁄(L i)` are integral over `𝒪[L i]` with unit
-  discriminant (elliptic integral models) and `(φ.degree : 𝓀[L i]) ≠ 0`, the local condition of
-  `φ.selmerStructure τ` at `i` equals `(φ.baseChange (L i)).unramifiedKerCohomology`.
-* `TauCeti.Isogeny.selmerGroup_le_unramifiedOutsideKerCohomology`,
-  `TauCeti.Isogeny.exists_finset_selmerGroup_le_unramifiedOutsideKerCohomology`: over a Dedekind
-  domain `R` whose height-one primes outside `S` have finite residue fields, every `φ`-Selmer
-  class is unramified outside `S` whenever the displayed base-changed source equation `W₁⁄K_v` is
-  integral over `𝒪[K_v]` with unit discriminant and `deg φ ∉ v` for all `v ∉ S`; when all residue
-  fields are finite and `(φ.degree : K) ≠ 0`, any prescribed finite set `S` can be enlarged to a
-  finite set `T ⊇ S` satisfying these hypotheses outside `T`.
-* `mem_selmerGroup_iff_mem_unramifiedOutsideKerCohomology_and_forall_kerRes_mem_localCondition`
-  (in `TauCeti.Isogeny`): over a Dedekind domain `R` whose height-one primes outside `S` have
-  finite residue fields, if both displayed base-changed equations `W₁⁄K_v` and `W₂⁄K_v` are
-  integral over `𝒪[K_v]` with unit discriminant (elliptic integral models) and `deg φ ∉ v` for
-  all `v ∉ S`, then `Sel_φ` consists precisely of the classes unramified outside `S` that satisfy
-  the local condition at each `v ∈ S`.
-* `TauCeti.Isogeny.eventually_localCondition_selmerStructure_eq_unramifiedKerCohomology`: over a
-  Dedekind domain with finite residue fields, whenever `(φ.degree : K) ≠ 0`, the local condition
-  of `φ.selmerStructure τ` equals `(φ.baseChange K_v).unramifiedKerCohomology` for all but
-  finitely many height-one primes `v`.
-* `TauCeti.Isogeny.eventually_kerRes_mem_localKummerCondition`: over a number field, every global
-  kernel cohomology class satisfies the local Kummer condition at almost every place.
+* {forward}`TauCeti.Isogeny.localCondition_selmerStructure_le_unramifiedKerCohomology`,
+  {forward}`TauCeti.Isogeny.kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup`: for an arbitrary
+  localization family $`\tau`, at any nonarchimedean local field $`L(i)` where the displayed
+  base-changed source equation $`W_1/L(i)` is integral over $`\mathcal{O}[L i]` with unit
+  discriminant (an elliptic integral model) and $`\deg \varphi \ne 0` in $`\mathcal{k}[L i]`, the
+  local condition of $`\operatorname{selmerStructure}(\varphi, \tau)` lies in the group
+  {name}`TauCeti.Isogeny.unramifiedKerCohomology` of the base change of $`\varphi` to $`L(i)` and
+  every $`\varphi`-Selmer class restricts into it.
+* {forward}`TauCeti.Isogeny.localCondition_selmerStructure_eq_unramifiedKerCohomology`: for an
+  arbitrary localization family $`\tau`, at any nonarchimedean local field $`L(i)` where both
+  displayed base-changed equations $`W_1/L(i)` and $`W_2/L(i)` are integral over $`\mathcal{O}[L i]`
+  with unit discriminant (elliptic integral models) and $`\deg \varphi \ne 0` in
+  $`\mathcal{k}[L(i)]`, the local condition of $`\operatorname{selmerStructure}(\varphi, \tau)` at
+  $`i` equals the group {name}`TauCeti.Isogeny.unramifiedKerCohomology` of the base change of
+  $`\varphi` to $`L(i)`.
+* {forward}`TauCeti.Isogeny.selmerGroup_le_unramifiedOutsideKerCohomology`,
+  {forward}`TauCeti.Isogeny.exists_finset_selmerGroup_le_unramifiedOutsideKerCohomology`: over a
+  Dedekind domain $`R` whose height-one primes outside $`S` have finite residue fields, every
+  $`\varphi`-Selmer class is unramified outside $`S` whenever the displayed base-changed source
+  equation $`W_1/K_v` is integral over $`\mathcal{O}[K_v]` with unit discriminant and
+  $`\deg \varphi \notin v` for all $`v \notin S`; when all residue fields are finite and
+  $`\deg \varphi \ne 0` in $`K`, any prescribed finite set $`S` can be enlarged to a finite set
+  $`T \supseteq S` satisfying these hypotheses outside $`T`.
+* {forward (full := TauCeti.Isogeny.mem_selmerGroup_iff_mem_unramifiedOutsideKerCohomology_and_forall_kerRes_mem_localCondition)}`mem_selmerGroup_iff_mem_unramifiedOutsideKerCohomology_and_forall_kerRes_mem_localCondition`
+  (in {name}`TauCeti.Isogeny`): over a Dedekind domain $`R` whose height-one primes outside $`S`
+  have finite residue fields, if both displayed base-changed equations $`W_1/K_v` and $`W_2/K_v` are
+  integral over $`\mathcal{O}[K_v]` with unit discriminant (elliptic integral models) and
+  $`\deg \varphi \notin v` for all $`v \notin S`, then $`\operatorname{Sel}_\varphi` consists
+  precisely of the classes unramified outside $`S` that satisfy the local condition at each
+  $`v \in S`.
+* {forward}`TauCeti.Isogeny.eventually_localCondition_selmerStructure_eq_unramifiedKerCohomology`:
+  over a Dedekind domain with finite residue fields, whenever $`\deg \varphi \ne 0` in $`K`, the
+  local condition of $`\operatorname{selmerStructure}(\varphi, \tau)` equals the group
+  {name}`TauCeti.Isogeny.unramifiedKerCohomology` of the base change of $`\varphi` to $`K_v` for all
+  but finitely many height-one primes $`v`.
+* {forward}`TauCeti.Isogeny.eventually_kerRes_mem_localKummerCondition`: over a number field, every
+  global kernel cohomology class satisfies the local Kummer condition at almost every place.
 
 ## References
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Lemma 3.2 and §6.
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press, 2000,
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Lemma 3.2 and §6.
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press, 2000,
   I.5 and I.6.
-* E. F. Schaefer, *Class groups and Selmer groups*, J. Number Theory 56 (1996), 79–114, §3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1.5 and X.4.
+* E. F. Schaefer, _Class groups and Selmer groups_, J. Number Theory 56 (1996), 79–114, §3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1.5 and X.4.
 -/
 
 public noncomputable section
@@ -110,11 +126,12 @@ variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic
   [ValuativeRel (L i)] [TopologicalSpace (L i)] [IsNonarchimedeanLocalField (L i)]
   [IsIntegral 𝒪[L i] (W₁⁄(L i))] [(integralModel 𝒪[L i] (W₁⁄(L i))).IsElliptic]
 
-/-- For an arbitrary localization family `τ`, at any nonarchimedean local field `L i` where the
-displayed base-changed source equation `W₁⁄(L i)` is integral over `𝒪[L i]` with unit discriminant
-(an elliptic integral model) and `deg φ` is nonzero in `𝓀[L i]`, the local condition of
-`φ.selmerStructure τ` at `i` is contained in `(φ.baseChange (L i)).unramifiedKerCohomology`.
-No valuation or integral-model assumption is made at indices `j ≠ i`. -/
+/-- For an arbitrary localization family {lean}`τ`, at any nonarchimedean local field {lean}`L i`
+where the displayed base-changed source equation {lean}`W₁⁄(L i)` is integral over {lean}`𝒪[L i]`
+with unit discriminant (an elliptic integral model) and $`\deg \varphi` is nonzero in
+{lean}`𝓀[L i]`, the local condition of {lean}`φ.selmerStructure τ` at {lean}`i` is contained in
+{lean}`(φ.baseChange (L i)).unramifiedKerCohomology`. No valuation or integral-model assumption is
+made at indices $`j \ne i`. -/
 theorem localCondition_selmerStructure_le_unramifiedKerCohomology
     (hdeg : (φ.degree : 𝓀[L i]) ≠ 0) :
     (φ.selmerStructure τ).localCondition i ≤ (φ.baseChange (L i)).unramifiedKerCohomology := by
@@ -123,11 +140,11 @@ theorem localCondition_selmerStructure_le_unramifiedKerCohomology
   exact (φ.baseChange (L i)).localKummerCondition_le_unramifiedKerCohomology
     (by rwa [hd])
 
-/-- For an arbitrary localization family `τ`, every `φ`-Selmer class restricts into the unramified
-kernel cohomology at any nonarchimedean local field `L i` where the displayed base-changed source
-equation `W₁⁄(L i)` is integral over `𝒪[L i]` with unit discriminant (an elliptic integral model)
-and `deg φ` is nonzero in `𝓀[L i]`. No valuation or integral-model assumption is made at indices
-`j ≠ i`. -/
+/-- For an arbitrary localization family {lean}`τ`, every {lean}`φ`-Selmer class restricts into the
+unramified kernel cohomology at any nonarchimedean local field {lean}`L i` where the displayed
+base-changed source equation {lean}`W₁⁄(L i)` is integral over {lean}`𝒪[L i]` with unit discriminant
+(an elliptic integral model) and $`\deg \varphi` is nonzero in {lean}`𝓀[L i]`. No valuation or
+integral-model assumption is made at indices $`j \ne i`. -/
 theorem kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup
     (hdeg : (φ.degree : 𝓀[L i]) ≠ 0)
     {c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff} (hc : c ∈ φ.selmerGroup τ) :
@@ -137,11 +154,12 @@ theorem kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup
       simpa only [selmerStructure_localCondition] using
         (φ.mem_selmerGroup_iff_forall_kerRes_mem_localKummerCondition τ).1 hc i)
 
-/-- For an arbitrary localization family `τ`, at any nonarchimedean local field `L i` where both
-displayed base-changed equations `W₁⁄(L i)` and `W₂⁄(L i)` are integral over `𝒪[L i]` with unit
-discriminant (elliptic integral models) and `(φ.degree : 𝓀[L i]) ≠ 0`, the local condition of
-`φ.selmerStructure τ` at `i` equals `(φ.baseChange (L i)).unramifiedKerCohomology`. No valuation or
-integral-model assumption is made at indices `j ≠ i`. -/
+/-- For an arbitrary localization family {lean}`τ`, at any nonarchimedean local field {lean}`L i`
+where both displayed base-changed equations {lean}`W₁⁄(L i)` and {lean}`W₂⁄(L i)` are integral over
+{lean}`𝒪[L i]` with unit discriminant (elliptic integral models) and
+{lean}`(φ.degree : 𝓀[L i]) ≠ 0`, the local condition of {lean}`φ.selmerStructure τ` at {lean}`i`
+equals {lean}`(φ.baseChange (L i)).unramifiedKerCohomology`. No valuation or integral-model
+assumption is made at indices $`j \ne i`. -/
 theorem localCondition_selmerStructure_eq_unramifiedKerCohomology
     [IsIntegral 𝒪[L i] (W₂⁄(L i))] [(integralModel 𝒪[L i] (W₂⁄(L i))).IsElliptic]
     (hdeg : (φ.degree : 𝓀[L i]) ≠ 0) :
@@ -165,9 +183,10 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
   (τ : ∀ v : HeightOneSpectrum R,
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
 
-/-- **`φ`-Selmer classes are unramified outside `S`** when at every height-one prime `v ∉ S`,
-the residue field `R ⧸ v.asIdeal` is finite, the displayed base-changed source equation `W₁⁄K_v` is
-integral over `𝒪[K_v]` with unit discriminant (an elliptic integral model), and `deg φ ∉ v`. -/
+/-- *{lean}`φ`-Selmer classes are unramified outside {lean}`S`* when at every height-one prime
+$`v \notin S`, the residue field the quotient of {lean}`R` by the ideal of $`v` is finite, the
+displayed base-changed source equation $`W_1/K_v` is integral over $`\mathcal{O}[K_v]` with unit
+discriminant (an elliptic integral model), and $`\deg \varphi \notin v`. -/
 theorem selmerGroup_le_unramifiedOutsideKerCohomology {S : Set (HeightOneSpectrum R)}
     (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal))
     (hgood : ∀ v ∉ S, ∃ _ : IsIntegral 𝒪[v.adicCompletion K] (W₁⁄(v.adicCompletion K)),
@@ -182,13 +201,15 @@ theorem selmerGroup_le_unramifiedOutsideKerCohomology {S : Set (HeightOneSpectru
   exact φ.kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup τ v
     (v.natCast_residueField_adicCompletion_eq_zero_iff.not.mpr (hS v hv)) hc
 
-/-- **Presentation of `Sel_φ` relative to an exceptional set `S` over a Dedekind domain whose
-height-one primes outside `S` have finite residue fields.** If both displayed base-changed
-equations `W₁⁄K_v` and `W₂⁄K_v` are integral over `𝒪[K_v]` with elliptic integral models (unit
-discriminant) for every `v ∉ S` and no prime outside `S` divides `deg φ`, then a class in
-`H¹(G_K, E₁[φ])` belongs to `Sel_φ` (relative to all height-one completions) if and only if it is
-unramified outside `S` and satisfies the local condition at the primes in `S`. When `S` is finite,
-this reduces `Sel_φ` to finitely many local conditions outside the unramified locus. -/
+/-- *Presentation of $`\operatorname{Sel}_\varphi` relative to an exceptional set {lean}`S` over a
+Dedekind domain whose height-one primes outside {lean}`S` have finite residue fields.* If both
+displayed base-changed equations $`W_1/K_v` and $`W_2/K_v` are integral over $`\mathcal{O}[K_v]`
+with elliptic integral models (unit discriminant) for every $`v \notin S` and no prime outside
+{lean}`S` divides $`\deg \varphi`, then a class in $`H^1(G_K, E_1[\varphi])` belongs to
+$`\operatorname{Sel}_\varphi` (relative to all height-one completions) if and only if it is
+unramified outside {lean}`S` and satisfies the local condition at the primes in {lean}`S`. When
+{lean}`S` is finite, this reduces $`\operatorname{Sel}_\varphi` to finitely many local conditions
+outside the unramified locus. -/
 theorem mem_selmerGroup_iff_mem_unramifiedOutsideKerCohomology_and_forall_kerRes_mem_localCondition
     {S : Set (HeightOneSpectrum R)}
     (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal))
@@ -233,8 +254,8 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
 
 variable (R) in
-/-- **There is a finite set of primes containing `S` outside which every `φ`-Selmer class is
-unramified**, whenever `deg φ` is nonzero in `K`. -/
+/-- *There is a finite set of primes containing {lean}`S` outside which every {lean}`φ`-Selmer class
+is unramified*, whenever $`\deg \varphi` is nonzero in {lean}`K`. -/
 theorem exists_finset_selmerGroup_le_unramifiedOutsideKerCohomology
     (hφ : (φ.degree : K) ≠ 0) (S : Finset (HeightOneSpectrum R)) :
     ∃ T : Finset (HeightOneSpectrum R), S ⊆ T ∧
@@ -243,9 +264,9 @@ theorem exists_finset_selmerGroup_le_unramifiedOutsideKerCohomology
   exact ⟨T, hST, φ.selmerGroup_le_unramifiedOutsideKerCohomology τ _ hgood hprime⟩
 
 variable (R) in
-/-- **At all but finitely many places `v`, the local condition of `φ.selmerStructure τ` equals the
-unramified kernel cohomology `(φ.baseChange K_v).unramifiedKerCohomology`**, whenever `deg φ` is
-nonzero in `K`. -/
+/-- *At all but finitely many places $`v`, the local condition of {lean}`φ.selmerStructure τ` equals
+the unramified kernel cohomology the group {name}`TauCeti.Isogeny.unramifiedKerCohomology` of the
+base change of $`\varphi` to $`K_v`*, whenever $`\deg \varphi` is nonzero in {lean}`K`. -/
 theorem eventually_localCondition_selmerStructure_eq_unramifiedKerCohomology
     (hφ : (φ.degree : K) ≠ 0) :
     ∀ᶠ v in Filter.cofinite, (φ.selmerStructure τ).localCondition v =

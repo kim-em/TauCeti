@@ -10,40 +10,48 @@ public import Mathlib.LinearAlgebra.Basis.Fin
 import TauCeti.GroupTheory.FiniteAbelian.InvariantFactors
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-level torsion structure of an elliptic curve
 
-Over a separably closed field, the `N`-torsion of an elliptic curve is a product of two cyclic
-groups of order `N`, provided that `N` is invertible in the field. This identifies the finite
+Over a separably closed field, the $`N`-torsion of an elliptic curve is a product of two cyclic
+groups of order $`N`, provided that $`N` is invertible in the field. This identifies the finite
 torsion available for studying isogenies and the Weil pairing. Upgrading this along the canonical
-`ZMod N`-module structure on `E[N]`, the `N`-torsion has a basis of two points over `ZMod N`.
+{forward_lean}`ZMod N`-module structure on $`E[N]`, the $`N`-torsion has a basis of two points over
+{forward_lean}`ZMod N`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.pointTorsionModule`: the canonical `ZMod N`-module structure on `N`-torsion
-  points.
+* {forward}`TauCeti.Isogeny.pointTorsionModule`: the canonical {forward_lean}`ZMod N`-module
+  structure on $`N`-torsion points.
 
 ## Main results
 
-* `WeierstrassCurve.torsion_addEquiv_prod`: `E[N] ≃+ ZMod N × ZMod N`.
-* `WeierstrassCurve.nonempty_basis_torsionBy`: `E[N]` has a basis of two points over `ZMod N`.
-* `WeierstrassCurve.finrank_torsionBy`: for `N ≠ 1`, `E[N]` has rank two over `ZMod N`.
+* {forward}`WeierstrassCurve.torsion_addEquiv_prod`:
+  $`E[N] \simeq_{+} \operatorname{ZMod}(N) \times \operatorname{ZMod}(N)`.
+* {forward}`WeierstrassCurve.nonempty_basis_torsionBy`: $`E[N]` has a basis of two points over
+  {forward_lean}`ZMod N`.
+* {forward}`WeierstrassCurve.finrank_torsionBy`: for $`N \ne 1`, $`E[N]` has rank two over
+  {forward_lean}`ZMod N`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b).
 -/
 
 public section
 
 namespace TauCeti.Isogeny
 
-/-- **The canonical `ZMod N`-module structure on the `N`-torsion points** of a Weierstrass curve.
-Mathlib supplies it only as the opt-in definition `AddSubgroup.torsionBy.zmodModule`; it is a
-global instance here, restricted to curve points, so that consumers of the torsion (bases,
-`LinearMap.toMatrix`, `Module.finrank`, and the action `Hom.torsionLinearMap` of morphisms)
-synthesize it. -/
+/-- *The canonical {lean}`ZMod N`-module structure on the {lean}`N`-torsion points* of a Weierstrass
+curve. Mathlib supplies it only as the opt-in definition {name}`AddSubgroup.torsionBy.zmodModule`;
+it is a global instance here, restricted to curve points, so that consumers of the torsion (bases,
+{name}`LinearMap.toMatrix`, {name}`Module.finrank`, and the action
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Torsion")}`TauCeti.Isogeny.Hom.torsionLinearMap`
+of morphisms) synthesize it. -/
 noncomputable instance pointTorsionModule {F : Type*} [Field F] [DecidableEq F]
     (W : WeierstrassCurve.Affine F) (N : ℕ) :
     Module (ZMod N) (AddSubgroup.torsionBy W.Point (N : ℤ)) :=
@@ -56,7 +64,8 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] [IsSepClosed K]
 
 open scoped Classical in
-/-- **`E[N] ≃+ (ℤ/N)²`** over a separably closed field in which `N` is invertible.
+/-- *$`E[N] \simeq_{+} (\mathbb{Z}/N)^2`* over a separably closed field in which {lean}`N` is
+invertible.
 
 The equivalence is noncanonical, so the result asserts its existence. -/
 theorem torsion_addEquiv_prod (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
@@ -70,10 +79,11 @@ theorem torsion_addEquiv_prod (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
   obtain ⟨e⟩ := (TauCeti.AddCommGroup.nonempty_torsionBy_addEquiv_pi_zmod_iff hN0).mpr hcard
   exact ⟨e.trans (LinearEquiv.finTwoArrow ℕ (ZMod N)).toAddEquiv⟩
 
-/-- **`E[N]` has a basis of two points over `ZMod N`**, over a separably closed field in which `N`
-is invertible. It identifies `E[N]` with the rank-two free module `ZMod N × ZMod N`, so that the
-action of an endomorphism on `E[N]` is a `2 × 2` matrix over `ZMod N` and has a determinant and
-trace. The basis is noncanonical, so the result asserts its existence. -/
+/-- *$`E[N]` has a basis of two points over {lean}`ZMod N`*, over a separably closed field in which
+{lean}`N` is invertible. It identifies $`E[N]` with the rank-two free module
+{lean}`ZMod N × ZMod N`, so that the action of an endomorphism on $`E[N]` is a $`2 \times 2` matrix
+over {lean}`ZMod N` and has a determinant and trace. The basis is noncanonical, so the result
+asserts its existence. -/
 theorem nonempty_basis_torsionBy [DecidableEq K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
     (hN : (N : K) ≠ 0) :
     Nonempty (Module.Basis (Fin 2) (ZMod N) (AddSubgroup.torsionBy W.toAffine.Point (N : ℤ))) := by
@@ -84,9 +94,9 @@ theorem nonempty_basis_torsionBy [DecidableEq K] (W : WeierstrassCurve K) [W.IsE
     ({ e with map_smul' := ZMod.map_smul e } :
       AddSubgroup.torsionBy W.toAffine.Point (N : ℤ) ≃ₗ[ZMod N] ZMod N × ZMod N).symm⟩
 
-/-- **`E[N]` has rank two over `ZMod N`**, over a separably closed field in which `N` is
-invertible. The hypothesis `N ≠ 1` excludes the zero ring `ZMod 1`, over which every module has
-rank zero. -/
+/-- *$`E[N]` has rank two over {lean}`ZMod N`*, over a separably closed field in which {lean}`N` is
+invertible. The hypothesis $`N \ne 1` excludes the zero ring {lean}`ZMod 1`, over which every module
+has rank zero. -/
 theorem finrank_torsionBy [DecidableEq K] (W : WeierstrassCurve K) [W.IsElliptic] {N : ℕ}
     (hN1 : N ≠ 1) (hN : (N : K) ≠ 0) :
     Module.finrank (ZMod N) (AddSubgroup.torsionBy W.toAffine.Point (N : ℤ)) = 2 := by

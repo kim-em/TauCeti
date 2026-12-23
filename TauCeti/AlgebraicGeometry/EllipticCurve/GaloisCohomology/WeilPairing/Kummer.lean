@@ -13,61 +13,68 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Trans
 public import TauCeti.FieldTheory.GaloisCohomology.CupCoboundary
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Genus
 import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer classes are isotropic for the Weil cup product
 
-Let `E` be an elliptic curve over a field `K` and `m` an integer invertible in `K`. The Kummer map
-`δ : E(K) → H¹(K, E[m])` and the cup product along the Weil pairing
-`e_m : E[m] × E[m] → μ_m` combine into a pairing `E(K) × E(K) → H²(K, μ_m)`. This file proves
-that it vanishes: the image of the Kummer map is isotropic for the Weil cup product,
+Let $`E` be an elliptic curve over a field $`K` and $`m` an integer invertible in $`K`. The Kummer
+map $`\delta : E(K) \to H^1(K, E[m])` and the cup product along the Weil pairing
+$`e_m : E[m] \times E[m] \to \mu_m` combine into a pairing $`E(K) \times E(K) \to H^2(K, \mu_m)`.
+This file proves that it vanishes: the image of the Kummer map is isotropic for the Weil cup
+product,
 
-`δ P ∪ δ Q = 0` for all `P, Q ∈ E(K)`
+$`\delta P \cup \delta Q = 0` for all $`P, Q \in E(K)`
 
-(`WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`). Over a nonarchimedean local
-field it says that the local condition `δ(E(K))` of the `m`-Selmer group is isotropic for local
-Tate duality (`WeierstrassCurve.localTateWeilPairing_kummerMap_kummerMap_eq_zero`); there it is
-half of the statement that this local condition is its own annihilator.
+({forward}`WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`). Over a
+nonarchimedean local field it says that the local condition $`\delta(E(K))` of the $`m`-Selmer group
+is isotropic for local Tate duality
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local")}`WeierstrassCurve.localTateWeilPairing_kummerMap_kummerMap_eq_zero`);
+there it is half of the statement that this local condition is its own annihilator.
 
 ## Main results
 
-* `WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`: the cup product of two
-  Kummer classes along the Weil pairing vanishes in `H²(K, μ_m)`.
+* {forward}`WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`: the cup product of
+  two Kummer classes along the Weil pairing vanishes in $`H^2(K, \mu_m)`.
 
 ## Implementation notes
 
-Write `Kˢ` for the separable closure of `K`, `G_K` for its Galois group, `[m]^*` for pullback of
-divisors along multiplication by `m`, and `τ_S^*` for translation by `S` on functions. The Weil
-pairing is `e_m(S, T) = τ_S^* g / g` for any `g` with divisor `[m]^* (T) - [m]^* (O)`
-(`TauCeti.Isogeny.weilPairing`).
+Write $`K^s` for the separable closure of $`K`, $`G_K` for its Galois group, $`[m]^*` for pullback
+of divisors along multiplication by $`m`, and $`\tau_S^*` for translation by $`S` on functions. The
+Weil pairing is $`e_m(S, T) = \tau_S^* g / g` for any $`g` with divisor $`[m]^*(T) - [m]^*(O)`
+({name}`TauCeti.Isogeny.weilPairing`).
 
-For a point `R` of `E(Kˢ)` with `m² R ∈ E(K)`, fix a function `f` with divisor
-`[m]^* (-m R) - [m]^* (O) - ((-m² R) - (O))`. Then `g(σ) = τ_{-R}^* (σ f / f)` has divisor
-`[m]^* (-m a(σ)) - [m]^* (O)`, where `a(σ) = σ R - R`, and
-`g(σ τ) = g(σ) · τ_{a(σ)}^* σ(g(τ))`. Read in the group of pairs `(S, g)` with
-`div g = [m]^* (-m S) - [m]^* (O)`, multiplied by `(S, g) (S', g') = (S + S', g · τ_S^* g')`, this
-says that `σ ↦ (a(σ), g(σ))` is a cocycle lifting `a`; and the commutator of `(S, c)` and
-`(S', g')` for `S ∈ E[m]` is the Weil pairing value `τ_S^* g' / g'`.
+For a point $`R` of $`E(K^s)` with $`m^2 R \in E(K)`, fix a function $`f` with divisor
+$`[m]^*(-m R) - [m]^*(O) - ((-m^2 R) - (O))`. Then $`g(\sigma) = \tau_{-R}^*(\sigma f / f)` has
+divisor $`[m]^*(-m\, a(\sigma)) - [m]^*(O)`, where $`a(\sigma) = \sigma R - R`, and
+$`g(\sigma \tau) = g(\sigma) \cdot \tau_{a(\sigma)}^* \sigma(g(\tau))`. Read in the group of pairs
+$`(S, g)` with $`\operatorname{div} g = [m]^*(-m S) - [m]^*(O)`, multiplied by
+$`(S, g)(S', g') = (S + S', g \cdot \tau_S^* g')`, this says that
+$`\sigma \mapsto (a(\sigma), g(\sigma))` is a cocycle lifting $`a`; and the commutator of $`(S, c)`
+and $`(S', g')` for $`S \in E[m]` is the Weil pairing value $`\tau_S^* g' / g'`.
 
-Let `P' ∈ E(Kˢ)` with `m P' = P`, let `Q' ∈ E(Kˢ)` with `m Q' = Q`, and let `R ∈ E(Kˢ)` with
-`m R = -Q'`. The lifts `g₁`, `g₂`, `g₃` attached to `P'`, `R` and `P' + R` lift the Kummer
-cocycles of `m P`, `-Q` and `m P - Q` for multiplication by `m²`. The lift `g₁` is constant, and
-`g₁ g₂ = c · g₃` for a cochain `c : G_K → (Kˢ)ˣ`; comparing the cocycle identities shows that the
-coboundary of `c` is the cup cocycle `(σ, τ) ↦ e_m(σ P' - P', σ (τ Q' - Q'))`. The cochain `c` is
-continuous, being constant on the cosets of the open subgroup fixing finitely many elements of
-`Kˢ`. So the cup product vanishes in `H²(K, (Kˢ)ˣ)`, hence in `H²(K, μ_m)`, which injects into it
-by Hilbert's theorem 90.
+Let $`P' \in E(K^s)` with $`m P' = P`, let $`Q' \in E(K^s)` with $`m Q' = Q`, and let
+$`R \in E(K^s)` with $`m R = -Q'`. The lifts $`g_1`, $`g_2`, $`g_3` attached to $`P'`, $`R` and
+$`P' + R` lift the Kummer cocycles of $`m P`, $`-Q` and $`m P - Q` for multiplication by $`m^2`. The
+lift $`g_1` is constant, and $`g_1 g_2 = c \cdot g_3` for a cochain $`c : G_K \to (K^s)^x`;
+comparing the cocycle identities shows that the coboundary of $`c` is the cup cocycle
+$`(\sigma, \tau) \mapsto e_m(\sigma P' - P', \sigma(\tau Q' - Q'))`. The cochain $`c` is continuous,
+being constant on the cosets of the open subgroup fixing finitely many elements of $`K^s`. So the
+cup product vanishes in $`H^2(K, (K^s)^x)`, hence in $`H^2(K, \mu_m)`, which injects into it by
+Hilbert's theorem 90.
 
-This is the theta-group argument: the obstruction to lifting a class of `H¹(K, E[m])` to a Mumford
+This is the theta-group argument: the obstruction to lifting a class of $`H^1(K, E[m])` to a Mumford
 theta group is a quadratic refinement of the Weil cup product, and it vanishes on Kummer classes.
 
 ## References
 
-* Yu. G. Zarhin, *Noncommutative cohomology and Mumford groups*, Math. Notes 15 (1974), 241–244.
-* B. Poonen and E. Rains, *Self cup products and the theta characteristic torsor*, Math. Res.
+* Yu. G. Zarhin, _Noncommutative cohomology and Mumford groups_, Math. Notes 15 (1974), 241–244.
+* B. Poonen and E. Rains, _Self cup products and the theta characteristic torsor_, Math. Res.
   Lett. 18 (2011), 1305–1318, §4.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I §3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8 and X.1.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I §3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8 and X.1.
 -/
 
 public section
@@ -90,19 +97,20 @@ attribute [local instance] WeierstrassCurve.Affine.isIntegrallyClosedIn_function
 
 variable {n : ℤ} (hn : (n : K) ≠ 0)
 
-/-- The divisor of the auxiliary function of the lift attached to `R`. -/
+/-- The divisor of the auxiliary function of the lift attached to {lean}`R`. -/
 private abbrev liftDivisor (R : (W⁄K).toAffine.Point) : Divisor K (W⁄K).toAffine.FunctionField :=
   weilPairingDivisor (W⁄K) (psiFunctionField_ne_zero (W⁄K) hn) (-(n • R)) -
     (WeilDivisor.ofPoint ((W⁄K).toAffine.pointEquivDegreeOnePlace (-(n • n • R))).val -
       WeilDivisor.ofPoint ((W⁄K).toAffine.pointEquivDegreeOnePlace 0).val)
 
-/-- `[n]^* (-n R) - [n]^* (O) - ((-n² R) - (O))` is principal: its sum is `n² (-R) + n² R = O`. -/
+/-- $`[n]^*(-n R) - [n]^*(O) - ((-n^2 R) - (O))` is principal: its sum is $`n^2 (-R) + n^2 R = O`.
+-/
 private theorem exists_principal_eq_liftDivisor (R : (W⁄K).toAffine.Point) :
     ∃ f : (W⁄K).toAffine.FunctionFieldˣ,
       Divisor.principal (W⁄K).toAffine.isFunctionField f = liftDivisor W hn R := by
   simpa only [smul_neg] using exists_principal_eq_weilPairingDivisor_sub (W⁄K) hn (-(n • R))
 
-/-- **The lift of a Kummer cocycle to functions**: `σ ↦ τ_{-R}^* (σ f / f)`. -/
+/-- *The lift of a Kummer cocycle to functions*: $`\sigma \mapsto \tau_{-R}^*(\sigma f / f)`. -/
 private def lift (f : (W⁄K).toAffine.FunctionFieldˣ) (R : (W⁄K).toAffine.Point) (σ : K ≃ₐ[F] K) :
     (W⁄K).toAffine.FunctionFieldˣ :=
   Units.map (Affine.translation (W⁄K).toAffine (Affine.Point.equivBaseChangeSelf _ (-R)) :
@@ -117,7 +125,9 @@ private theorem coe_lift (f : (W⁄K).toAffine.FunctionFieldˣ) (R : (W⁄K).toA
         (W.functionFieldGaloisAction σ f / f) := by
   simp [lift]
 
-/-- **The divisor of the lift** is `[n]^* (-n (σ R - R)) - [n]^* (O)`, when `σ` fixes `n² R`. -/
+/-- *The divisor of the lift* is $`[n]^*(-n(\sigma R - R)) - [n]^*(O)`, when {lean}`σ` fixes
+$`n^2 R`.
+-/
 private theorem principal_lift {f : (W⁄K).toAffine.FunctionFieldˣ} {R : (W⁄K).toAffine.Point}
     (hf : Divisor.principal (W⁄K).toAffine.isFunctionField f = liftDivisor W hn R)
     {σ : K ≃ₐ[F] K}
@@ -147,7 +157,7 @@ private theorem principal_lift {f : (W⁄K).toAffine.FunctionFieldˣ} {R : (W⁄
     weilPairingDivisor_zero, sub_zero]
 
 omit [IsSepClosed K] in
-/-- **The lift is a cocycle** for the multiplication `(a, g) (b, h) = (a + b, g τ_a^* h)`. -/
+/-- *The lift is a cocycle* for the multiplication $`(a, g)(b, h) = (a + b, g \tau_a^* h)`. -/
 private theorem lift_mul (f : (W⁄K).toAffine.FunctionFieldˣ) (R : (W⁄K).toAffine.Point)
     (σ τ : K ≃ₐ[F] K) :
     (lift W f R (σ * τ) : (W⁄K).toAffine.FunctionField) =
@@ -175,7 +185,7 @@ private theorem lift_mul (f : (W⁄K).toAffine.FunctionFieldˣ) (R : (W⁄K).toA
   field_simp
 
 omit [IsSepClosed K] in
-/-- The lift is trivial at an automorphism fixing both `f` and `R`. -/
+/-- The lift is trivial at an automorphism fixing both {lean}`f` and {lean}`R`. -/
 private theorem lift_eq_one {f : (W⁄K).toAffine.FunctionFieldˣ} {R : (W⁄K).toAffine.Point}
     {σ : K ≃ₐ[F] K} (hf : W.functionFieldGaloisAction σ f = f) : lift W f R σ = 1 :=
   Units.ext (by rw [coe_lift, hf, div_self f.ne_zero, map_one, Units.val_one])
@@ -189,13 +199,15 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] [IsSepC
 
 attribute [local instance] WeierstrassCurve.Affine.isIntegrallyClosedIn_functionField
 
-/-- **The cocycle identity of the comparison constant.** Let `g₁`, `g₂`, `g₃` be the lifts
-attached to `P`, `R` and `P + R`, with `g₁ = c₁` constant and `g₁ g₂ = c g₃`. If `S = σ P - P`
-and `σ(g₂(τ))` has divisor `[N]^* (T) - [N]^* (O)`, then `c(σ) σ(c(τ)) = c(σ τ) e_N(S, T)`.
+/-- *The cocycle identity of the comparison constant.* Let $`g_1`, $`g_2`, $`g_3` be the lifts
+attached to {lean}`P`, {lean}`R` and $`P + R`, with $`g_1 = c_1` constant and $`g_1 g_2 = c g_3`. If
+$`S = \sigma P - P` and $`\sigma(g_2(\tau))` has divisor $`[N]^*(T) - [N]^*(O)`, then
+$`c(\sigma) \sigma(c(\tau)) = c(\sigma \tau) e_N(S, T)`.
 
-The cocycle identities (`lift_mul`) of `g₁` and `g₂` at `(σ, τ)` compute `g₁ g₂` at `σ τ`; that
-of `g₃`, conjugated and translated from `c₁(τ) g₂(τ) = c(τ) g₃(τ)`, computes `c g₃` at `σ τ`. They
-differ by translating `σ(g₂(τ))` by `S`, which multiplies it by `e_N(S, T)`. -/
+The cocycle identities ({name}`lift_mul`) of $`g_1` and $`g_2` at $`(\sigma, \tau)` compute
+$`g_1 g_2` at $`\sigma \tau`; that of $`g_3`, conjugated and translated from
+$`c_1(\tau) g_2(\tau) = c(\tau) g_3(\tau)`, computes $`c g_3` at $`\sigma \tau`. They differ by
+translating $`\sigma(g_2(\tau))` by {lean}`S`, which multiplies it by $`e_N(S, T)`. -/
 private theorem mul_apply_eq_mul_weilPairing {f₁ f₂ f₃ : (W⁄K).toAffine.FunctionFieldˣ}
     {P R : (W⁄K).toAffine.Point} {c₁ c : (K ≃ₐ[F] K) → Kˣ}
     (hc₁ : ∀ σ : K ≃ₐ[F] K, (lift W f₁ P σ : (W⁄K).toAffine.FunctionField) =
@@ -281,11 +293,12 @@ private theorem mul_apply_eq_mul_weilPairing {f₁ f₂ f₃ : (W⁄K).toAffine.
   · exact sub_eq_zero.1 h
   · exact absurd h (mul_ne_zero (mul_ne_zero hG hD) hX)
 
-/-- **The comparison constant is constant on cosets.** If `g₁ g₂ = c g₃` for the lifts attached
-to `P`, `R` and `P + R`, `N • P` is fixed by every automorphism, and `c` satisfies the cocycle
-identity twisted by `e_N(σ P - P, σ (τ Q - Q))`, then `c (σ u) = c σ` whenever `u` fixes `Q`
-and the auxiliary functions `f₁`, `f₂`, `f₃`: such a `u` fixes the three lifts, so `c u = 1`, and
-the twist vanishes at `(σ, u)`. -/
+/-- *The comparison constant is constant on cosets.* If $`g_1 g_2 = c g_3` for the lifts attached to
+{lean}`P`, {lean}`R` and $`P + R`, $`N \cdot P` is fixed by every automorphism, and {lean}`c`
+satisfies the cocycle identity twisted by $`e_N(\sigma P - P, \sigma(\tau Q - Q))`, then
+$`c(\sigma u) = c(\sigma)` whenever $`u` fixes {lean}`Q` and the auxiliary functions {lean}`f₁`,
+{lean}`f₂`, {lean}`f₃`: such a $`u` fixes the three lifts, so $`c(u) = 1`, and the twist vanishes at
+$`(\sigma, u)`. -/
 private theorem exists_finset_mul_eq {f₁ f₂ f₃ : (W⁄K).toAffine.FunctionFieldˣ}
     {P Q R : (W⁄K).toAffine.Point} {c : (K ≃ₐ[F] K) → Kˣ}
     (hP : ∀ σ : K ≃ₐ[F] K, Multiplicative.toAdd (W.pointGaloisAction σ) (N • P) = N • P)
@@ -326,10 +339,10 @@ private theorem exists_finset_mul_eq {f₁ f₂ f₃ : (W⁄K).toAffine.Function
     Units.val_one, mul_one] at h
   exact Units.ext h.symm
 
-/-- **The cup cocycle of two Kummer cocycles is a coboundary in `Kˣ`.** If `N • P` and `N • Q` are
-fixed by every automorphism, there is a cochain `c` with
-`c(σ) · σ(c(τ)) = c(σ τ) · e_N(σ P - P, σ (τ Q - Q))`, constant on the cosets of the subgroup
-fixing some finite set. -/
+/-- *The cup cocycle of two Kummer cocycles is a coboundary in $`K^x`.* If $`N \cdot P` and
+$`N \cdot Q` are fixed by every automorphism, there is a cochain $`c` with
+$`c(\sigma) \cdot \sigma(c(\tau)) = c(\sigma \tau) \cdot e_N(\sigma P - P, \sigma(\tau Q - Q))`,
+constant on the cosets of the subgroup fixing some finite set. -/
 private theorem exists_cochain (P Q : (W⁄K).toAffine.Point)
     (hP : ∀ σ : K ≃ₐ[F] K, Multiplicative.toAdd (W.pointGaloisAction σ) (N • P) = N • P)
     (hQ : ∀ σ : K ≃ₐ[F] K, Multiplicative.toAdd (W.pointGaloisAction σ) (N • Q) = N • Q) :
@@ -421,9 +434,9 @@ section Isotropy
 variable {K : Type*} [Field K] [DecidableEq K] (W : WeierstrassCurve K) [W.IsElliptic] (m : ℕ)
   (hm : IsUnit (m : K))
 
-/-- **Kummer classes are isotropic for the Weil cup product**: for all points `P` and `Q` of
-`E(K)`, the cup product of their Kummer classes along the Weil pairing vanishes in `H²(K, μ_m)`,
-for every `m` invertible in `K`. -/
+/-- *Kummer classes are isotropic for the Weil cup product*: for all points {lean}`P` and {lean}`Q`
+of $`E(K)`, the cup product of their Kummer classes along the Weil pairing vanishes in
+$`H^2(K, \mu_m)`, for every {lean}`m` invertible in {lean}`K`. -/
 theorem torsionH1WeilPairing_kummerMap_kummerMap_eq_zero (P Q : W.toAffine.Point) :
     W.torsionH1WeilPairing m hm (W.kummerMap m hm P) (W.kummerMap m hm Q) = 0 := by
   classical

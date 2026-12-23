@@ -9,41 +9,46 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Differen
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Torsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
 import TauCeti.LinearAlgebra.Matrix.QuadraticFormCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of the Frobenius pencil
 
-Let `W` be an elliptic curve over a finite field `F`, and let `π` be its Frobenius over an
-extension `K`. The endomorphism `r • π - s • id` pulls the invariant differential back to
-`-s • ω`. Consequently it is nonzero and separable whenever `s` is nonzero in `K`.
+Let $`W` be an elliptic curve over a finite field $`F`, and let $`\pi` be its Frobenius over an
+extension $`K`. The endomorphism $`r \cdot \pi - s \cdot id` pulls the invariant differential back
+to $`-s \cdot \omega`. Consequently it is nonzero and separable whenever $`s` is nonzero in $`K`.
 
 Over a separably closed extension, the degree of the pencil is the integral quadratic form
-`#F * r² - (#F + 1 - deg (id - π)) * r * s + s²`, for all integers `r` and `s`. This is the
-degree-form input to the Hasse bound.
+$`\#F \cdot r^2 - (\#F + 1 - \deg(\operatorname{id} - \pi)) \cdot r \cdot s + s^2`, for all integers
+$`r` and $`s`. This is the degree-form input to the Hasse bound.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_ne_zero`:
-  the pencil is nonzero when `s` is nonzero in the field.
-* `TauCeti.Isogeny.Hom.isSeparable_toIsogeny_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_iff`:
-  a nonzero pencil is separable exactly when `s` is nonzero in the field.
-* `TauCeti.Isogeny.Hom.degree_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id`:
+* {forward}`TauCeti.Isogeny.Hom.zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_ne_zero`:
+  the pencil is nonzero when $`s` is nonzero in the field.
+* {forward}`TauCeti.Isogeny.Hom.isSeparable_toIsogeny_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_iff`:
+  a nonzero pencil is separable exactly when $`s` is nonzero in the field.
+* {forward}`TauCeti.Isogeny.Hom.degree_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id`:
   the integral quadratic degree formula over a separably closed extension.
 
 ## Provenance
 
-The AINTLIB `HasseWeil` project (Chris Birkbeck, Apache 2.0, commit
-`513e83879e2f8cbc626eb9e04d660e92be16ccba`) has conditional degree-form counterparts in
-`DegreeQuadraticForm.lean` (dual-isogeny witnesses) and `WeilPairing/Reduction.lean`
-(`deg_eq_of_frobMatrix_data` / `deg_eq_of_frob_det_data`, assuming per-prime matrix data).
-The latter reduction is ported in `TauCeti.LinearAlgebra.Matrix.QuadraticFormCongruence`.
-Here the pencil is formed in the morphism group of function-field isogenies, and its
-matrix data is proved, so the degree formula needs no additional witness or matrix-data
-hypotheses beyond the stated field and coefficient conditions.
+The AINTLIB HasseWeil project (Chris Birkbeck, Apache 2.0, commit
+513e83879e2f8cbc626eb9e04d660e92be16ccba) has conditional degree-form counterparts in the file
+DegreeQuadraticForm.lean (dual-isogeny witnesses) and the file WeilPairing/Reduction.lean (the
+source's Frobenius-matrix-data degree lemma / its Frobenius-determinant-data variant, assuming
+per-prime matrix data). The latter reduction is ported in
+{module}`TauCeti.LinearAlgebra.Matrix.QuadraticFormCongruence`. Here the pencil is formed in the
+morphism group of function-field isogenies, and its matrix data is proved, so the degree formula
+needs no additional witness or matrix-data hypotheses beyond the stated field and coefficient
+conditions.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5, III.8 and V.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.5, III.8 and
+  V.1.
 -/
 
 public section
@@ -59,14 +64,15 @@ namespace Hom
 
 variable [W.IsElliptic]
 
-/-- If `s` is nonzero in the field, the Frobenius pencil `r π - s` is nonzero. -/
+/-- If {lean}`s` is nonzero in the field, the Frobenius pencil $`r \pi - s` is nonzero. -/
 theorem zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_ne_zero (r s : ℤ) (hs : (s : K) ≠ 0) :
     r • ofIsogeny (baseChangeFrobenius K W) - s • id (W⁄K).toAffine ≠ 0 := by
   apply zsmul_sub_zsmul_id_ne_zero_of_pullbackDifferential_eq_zero _ r s hs
   rw [pullbackDifferential_ofIsogeny,
     pullbackDifferential_baseChangeFrobenius_invariantDifferential]
 
-/-- A nonzero Frobenius pencil `r π - s` is separable exactly when `s` is nonzero in the field. -/
+/-- A nonzero Frobenius pencil $`r \pi - s` is separable exactly when {lean}`s` is nonzero in the
+field. -/
 @[simp]
 theorem isSeparable_toIsogeny_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_iff (r s : ℤ)
     (h : r • ofIsogeny (baseChangeFrobenius K W) - s • id (W⁄K).toAffine ≠ 0) :
@@ -78,8 +84,8 @@ theorem isSeparable_toIsogeny_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id_i
 
 variable [IsSepClosed K]
 
-/-- Over a separably closed extension of the finite base, the degree of `r π - s`
-is the integral quadratic form with middle coefficient `#F + 1 - deg (id - π)`. -/
+/-- Over a separably closed extension of the finite base, the degree of $`r \pi - s` is the integral
+quadratic form with middle coefficient $`\#F + 1 - \deg(\operatorname{id} - \pi)`. -/
 theorem degree_zsmul_ofIsogeny_baseChangeFrobenius_sub_zsmul_id (r s : ℤ) :
     ((r • ofIsogeny (baseChangeFrobenius K W) - s • id (W⁄K).toAffine).degree : ℤ) =
       (Nat.card F : ℤ) * r ^ 2 -

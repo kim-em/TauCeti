@@ -9,39 +9,47 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.IsSepClosed
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Rank
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion over a separably closed field
 
-Rationality of geometric torsion over a separably closed field is the hypothesis the counts of
-`MulByInt/` take of the base field, so each of them holds here and the algebraically closed
-hypothesis they carried weakens to a separably closed one. The rationality theorem itself lives
-with the division-polynomial torsion theory in `DivisionPolynomial.Torsion.IsSepClosed`.
+Rationality of geometric torsion over a separably closed field is the hypothesis the counts of the
+MulByInt files take of the base field, so each of them holds here and the algebraically closed
+hypothesis they carried weakens to a separably closed one. The rationality theorem itself lives with
+the division-polynomial torsion theory in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.IsSepClosed`.
 
 ## Main results
 
-* `TauCeti.Isogeny.card_ker_mulByIntIsogeny` and `WeierstrassCurve.Affine.natCard_torsionBy`:
-  `#E[n] = n ²`, in the kernel and the torsion-subgroup forms.
-* `WeierstrassCurve.natCard_torsionBy`: the same count read on `W.toAffine.Point` itself,
-  rather than on the trivial base change `W⁄K`.
-* `WeierstrassCurve.torsionMapAlong_bijective`: the `N`-torsion does not grow from a separably
-  closed field to any field with a field map from it.
-* `WeierstrassCurve.torsionMapAlong_bijective_of_natCard`: nor from any field already having all
-  `N²` points of `E[N]` to any field with a field map from it.
-* `TauCeti.Isogeny.card_ker_mulByPrimeIsogeny`,
-  `TauCeti.Isogeny.finrank_ker_mulByPrimeIsogeny` and
-  `TauCeti.Isogeny.nonempty_linearEquiv_ker_mulByPrimeIsogeny`: `E[ℓ] ≅ (ZMod ℓ) ²` at a prime.
-* `WeierstrassCurve.Affine.zsmulTorsionSqHom_surjective` and
-  `WeierstrassCurve.Affine.exists_zsmul_eq_of_zsmul_eq_zero`: `[n]` carries `E[n ²]` onto `E[n]`.
-* `WeierstrassCurve.Affine.exists_point_zsmul_eq_of_zsmul_eq_zero` and
-  `WeierstrassCurve.Affine.natCard_setOf_zsmul_eq_zero`: the same two facts on the points of `W`
-  itself rather than of `W⁄F`.
-* `WeierstrassCurve.Affine.infinite_point`: the points of `W` are infinitely many, the torsion
-  alone being unbounded.
+* {forward}`TauCeti.Isogeny.card_ker_mulByIntIsogeny` and
+  {forward}`WeierstrassCurve.Affine.natCard_torsionBy`: $`\#E[n] = n^2`, in the kernel and the
+  torsion-subgroup forms.
+* {forward}`WeierstrassCurve.natCard_torsionBy`: the same count read on
+  {name}`WeierstrassCurve.Affine.Point` of {name}`WeierstrassCurve.toAffine` of $`W` itself, rather
+  than on the trivial base change $`W/K`.
+* {forward}`WeierstrassCurve.torsionMapAlong_bijective`: the $`N`-torsion does not grow from a
+  separably closed field to any field with a field map from it.
+* {forward}`WeierstrassCurve.torsionMapAlong_bijective_of_natCard`: nor from any field already
+  having all $`N^2` points of $`E[N]` to any field with a field map from it.
+* {forward}`TauCeti.Isogeny.card_ker_mulByPrimeIsogeny`,
+  {forward}`TauCeti.Isogeny.finrank_ker_mulByPrimeIsogeny` and
+  {forward}`TauCeti.Isogeny.nonempty_linearEquiv_ker_mulByPrimeIsogeny`:
+  $`E[\ell] \simeq_{\operatorname{ZMod}(\ell)} \operatorname{ZMod}(\ell)^2` at a prime.
+* {forward}`WeierstrassCurve.Affine.zsmulTorsionSqHom_surjective` and
+  {forward}`WeierstrassCurve.Affine.exists_zsmul_eq_of_zsmul_eq_zero`: $`[n]` carries $`E[n^2]` onto
+  $`E[n]`.
+* {forward}`WeierstrassCurve.Affine.exists_point_zsmul_eq_of_zsmul_eq_zero` and
+  {forward}`WeierstrassCurve.Affine.natCard_setOf_zsmul_eq_zero`: the same two facts on the points
+  of $`W` itself rather than of $`W/F`.
+* {forward}`WeierstrassCurve.Affine.infinite_point`: the points of $`W` are infinitely many, the
+  torsion alone being unbounded.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b).
 -/
 
 public section
@@ -54,8 +62,9 @@ variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F] (W : WeierstrassC
   [W.IsElliptic]
 
 open scoped Classical in
-/-- **`#ker [n] = n ²`** over a separably closed field, for `n` invertible there: the geometric
-`n`-torsion is then rational, which is the only thing the count asks of the base field. -/
+/-- *$`\#\ker [n] = n^2`* over a separably closed field, for {lean}`n` invertible there: the
+geometric {lean}`n`-torsion is then rational, which is the only thing the count asks of the base
+field. -/
 theorem card_ker_mulByIntIsogeny {n : ℤ} {hn : psiFunctionField W n ≠ 0} (hchar : (n : F) ≠ 0) :
     Nat.card (mulByIntIsogeny W hn).ker = n.natAbs ^ 2 :=
   card_ker_mulByIntIsogeny_of_torsion_rational W
@@ -63,14 +72,16 @@ theorem card_ker_mulByIntIsogeny {n : ℤ} {hn : psiFunctionField W n ≠ 0} (hc
 
 -- Not `@[simp]`: `mulByPrimeIsogeny` is an `abbrev`, so `simp` sees through it to
 -- `card_ker_mulByIntIsogeny` and `simpNF` rejects the pair as duplicates.
-/-- **`#E[ℓ] = ℓ ²`**, for a prime `ℓ` invertible in a separably closed base field. -/
+/-- *$`\#E[\ell] = \ell^2`*, for a prime $`\mathcal{l}` invertible in a separably closed base field.
+-/
 theorem card_ker_mulByPrimeIsogeny {l : ℕ} [hl : Fact l.Prime] (hchar : (l : F) ≠ 0) :
     Nat.card (mulByPrimeIsogeny W l).ker = l ^ 2 := by
   rw [card_ker_mulByIntIsogeny W (by simpa using hchar), Int.natAbs_natCast]
 
 open scoped Classical in
-/-- **`E[ℓ]` is two-dimensional over `ZMod ℓ`** for a prime `ℓ` invertible in a separably closed
-base field, where the geometric `ℓ`-torsion is rational. -/
+/-- *$`E[\mathcal{l}]` is two-dimensional over {forward_lean}`ZMod ℓ`* for a prime $`\mathcal{l}`
+invertible in a separably closed base field, where the geometric $`\mathcal{l}`-torsion is rational.
+-/
 @[simp]
 theorem finrank_ker_mulByPrimeIsogeny {l : ℕ} [hl : Fact l.Prime] (hchar : (l : F) ≠ 0) :
     Module.finrank (ZMod l) (mulByPrimeIsogeny W l).ker = 2 :=
@@ -79,7 +90,8 @@ theorem finrank_ker_mulByPrimeIsogeny {l : ℕ} [hl : Fact l.Prime] (hchar : (l 
       (by simpa using hchar) hP) hchar
 
 open scoped Classical in
-/-- **`E[ℓ] ≅ (ZMod ℓ)²`** for a prime `ℓ` invertible in a separably closed base field. -/
+/-- *$`E[\ell] \simeq_{\operatorname{ZMod}(\ell)} \operatorname{ZMod}(\ell)^2`* for a prime
+$`\mathcal{l}` invertible in a separably closed base field. -/
 theorem nonempty_linearEquiv_ker_mulByPrimeIsogeny {l : ℕ} [hl : Fact l.Prime]
     (hchar : (l : F) ≠ 0) :
     Nonempty ((mulByPrimeIsogeny W l).ker ≃ₗ[ZMod l] (Fin 2 → ZMod l)) :=
@@ -94,15 +106,15 @@ namespace WeierstrassCurve.Affine
 variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F] (W : Affine F) [W.IsElliptic]
 
 open scoped Classical in
-/-- **`#E[n] = n ²`** over a separably closed field in which `n` is invertible, read on Mathlib's
-intrinsic torsion subgroup. -/
+/-- *$`\#E[n] = n^2`* over a separably closed field in which {lean}`n` is invertible, read on
+Mathlib's intrinsic torsion subgroup. -/
 theorem natCard_torsionBy {n : ℤ} (hchar : (n : F) ≠ 0) :
     Nat.card (AddSubgroup.torsionBy ((W⁄F).toAffine.Point) n) = n.natAbs ^ 2 :=
   natCard_torsionBy_of_torsion_rational W
     (fun _ hP ↦ W.mem_range_baseChange_of_zsmul_eq_zero_of_isSepClosed hchar hP) hchar
 
 open scoped Classical in
-/-- **`[n]` carries `E[n ²]` onto `E[n]`** over a separably closed field in which `n` is
+/-- *$`[n]` carries $`E[n^2]` onto $`E[n]`* over a separably closed field in which {lean}`n` is
 invertible. -/
 theorem zsmulTorsionSqHom_surjective {n : ℤ} (hchar : (n : F) ≠ 0) :
     Function.Surjective (zsmulTorsionSqHom W n) :=
@@ -111,8 +123,8 @@ theorem zsmulTorsionSqHom_surjective {n : ℤ} (hchar : (n : F) ≠ 0) :
       (by push_cast; exact pow_ne_zero 2 hchar) hP) hchar
 
 open scoped Classical in
-/-- **Every `n`-torsion point is `n` times an `n ²`-torsion point**, over a separably closed field
-in which `n` is invertible. -/
+/-- *Every {lean}`n`-torsion point is {lean}`n` times an $`n^2`-torsion point*, over a separably
+closed field in which {lean}`n` is invertible. -/
 theorem exists_zsmul_eq_of_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0)
     {T : (W⁄F).toAffine.Point} (hT : n • T = 0) :
     ∃ P : (W⁄F).toAffine.Point, n • P = T ∧ (n ^ 2 : ℤ) • P = 0 :=
@@ -120,8 +132,8 @@ theorem exists_zsmul_eq_of_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0)
     (fun _ hP ↦ W.mem_range_baseChange_of_zsmul_eq_zero_of_isSepClosed
       (by push_cast; exact pow_ne_zero 2 hchar) hP) hchar hT
 
-/-- **Every `n`-torsion point of `W` is `n` times a point of `W`**, over a separably closed field
-in which `n` is invertible. -/
+/-- *Every {lean}`n`-torsion point of {lean}`W` is {lean}`n` times a point of {lean}`W`*, over a
+separably closed field in which {lean}`n` is invertible. -/
 theorem exists_point_zsmul_eq_of_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0) {T : W.Point}
     (hT : n • T = 0) : ∃ R : W.Point, n • R = T := by
   obtain ⟨P, hP, -⟩ := W.exists_zsmul_eq_of_zsmul_eq_zero hchar
@@ -129,8 +141,8 @@ theorem exists_point_zsmul_eq_of_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0)
   exact ⟨(Point.equivBaseChangeSelf W).symm P, by rw [← map_zsmul, hP, AddEquiv.symm_apply_apply]⟩
 
 open scoped Classical in
-/-- **`#E[n] = n ²`** over a separably closed field in which `n` is invertible, counted on the
-points of `W` themselves. -/
+/-- *$`\#E[n] = n^2`* over a separably closed field in which {lean}`n` is invertible, counted on the
+points of {lean}`W` themselves. -/
 theorem natCard_setOf_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0) :
     Nat.card {R : W.Point | n • R = 0} = n.natAbs ^ 2 := by
   rw [← W.natCard_torsionBy hchar]
@@ -147,8 +159,9 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [IsSepClosed F] (W : Affine F) [W.IsElliptic]
 
-/-- **An elliptic curve has infinitely many points over a separably closed field**: for every prime
-`ℓ` other than the characteristic, its `ℓ`-torsion alone has `ℓ ²` points. -/
+/-- *An elliptic curve has infinitely many points over a separably closed field*: for every prime
+$`\mathcal{l}` other than the characteristic, its $`\mathcal{l}`-torsion alone has $`\ell^2` points.
+-/
 instance infinite_point : Infinite W.Point := by
   classical
   refine not_finite_iff_infinite.mp fun _ ↦ ?_
@@ -170,8 +183,8 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] [IsSepClosed K] (W : WeierstrassCurve K) [W.IsElliptic]
 
 open scoped Classical in
-/-- The `n`-torsion read on `W.toAffine.Point` itself, rather than on the trivial base change
-`W⁄K`, has order `n.natAbs ^ 2` when `n` is invertible in `K`. -/
+/-- The {lean}`n`-torsion read on {lean}`W.toAffine.Point` itself, rather than on the trivial base
+change {lean}`W⁄K`, has order {lean}`n.natAbs ^ 2` when {lean}`n` is invertible in {lean}`K`. -/
 theorem natCard_torsionBy {n : ℤ} (hn : (n : K) ≠ 0) :
     Nat.card (AddSubgroup.torsionBy W.toAffine.Point n) = n.natAbs ^ 2 := by
   have h := W.toAffine.natCard_torsionBy hn
@@ -183,9 +196,10 @@ variable {F : Type*} [Field F] [DecidableEq F] [DecidableEq K] (W : WeierstrassC
   [W.IsElliptic] (f : F →+* K)
 
 omit [IsSepClosed K] in
-/-- **`E[N](F) → E[N](K)` is bijective once `E(F)` has `N²` points of order dividing `N`**: for
-`N` invertible, the map is injective and `E[N](K)` has at most `N²` elements, as it embeds into the
-`N²` elements of the torsion over a separable closure of `K`. -/
+/-- *$`E[N](F) \to E[N](K)` is bijective once $`E(F)` has $`N^2` points of order dividing
+{lean}`N`*: for {lean}`N` invertible, the map is injective and $`E[N](K)` has at most $`N^2`
+elements, as it embeds into the $`N^2` elements of the torsion over a separable closure of
+{lean}`K`. -/
 theorem torsionMapAlong_bijective_of_natCard {N : ℤ} (hN : (N : F) ≠ 0)
     (hF : Nat.card (AddSubgroup.torsionBy W.toAffine.Point N) = N.natAbs ^ 2) :
     Function.Bijective (W.torsionMapAlong f N) := by
@@ -209,8 +223,9 @@ theorem torsionMapAlong_bijective_of_natCard {N : ℤ} (hN : (N : F) ≠ 0)
   exact (W.torsionMapAlong_injective f N).bijective_of_nat_card_le (hK.trans_eq hF.symm)
 
 omit [IsSepClosed K] in
-/-- **The `N`-torsion does not grow from a separably closed field `F` to any field `K`**: for `N`
-invertible, `E[N](F) → E[N](K)` is bijective, both groups having `N²` elements. -/
+/-- *The {lean}`N`-torsion does not grow from a separably closed field {lean}`F` to any field
+{lean}`K`*: for {lean}`N` invertible, $`E[N](F) \to E[N](K)` is bijective, both groups having $`N^2`
+elements. -/
 theorem torsionMapAlong_bijective [IsSepClosed F] {N : ℤ} (hN : (N : F) ≠ 0) :
     Function.Bijective (W.torsionMapAlong f N) :=
   W.torsionMapAlong_bijective_of_natCard f hN <| by

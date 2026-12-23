@@ -10,61 +10,70 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.DivisionF
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Basic
 public import TauCeti.Topology.Algebra.GroupAction.Discrete
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characters of a Galois-stable subgroup of prime order
 
-Let `W` be a Weierstrass curve over a field `K`, `p` a prime, `G_K = AbsoluteGaloisGroup K` and
-`C` a `G_K`-stable subgroup of order `p` of `E(Kˢ)[p]`. Then `G_K` acts on the cyclic group `C` of
-order `p` through a character, the **kernel character**
+Let $`W` be a Weierstrass curve over a field $`K`, $`p` a prime,
+$`G_K = \operatorname{AbsoluteGaloisGroup}(K)` and $`C` a $`G_K`-stable subgroup of order $`p` of
+$`E(K^s)[p]`. Then $`G_K` acts on the cyclic group $`C` of order $`p` through a character, the
+*kernel character*
 
-```text
+```
 W.kernelCharacter C hC hCp : G_K →* (ZMod p)ˣ,      σ • P = φ_C(σ) • P   (P ∈ C).
 ```
 
-When `W` is elliptic and `p` is invertible in `K`, `E(Kˢ)[p]` has `p²` points, so the quotient
-`E(Kˢ)[p] ⧸ C` is cyclic of order `p` as well, and `G_K` acts on it through the **quotient
-character** `W.quotientCharacter C hC hp hCp`, with `σ • Q ≡ ψ_C(σ) • Q` modulo `C`. Both are
-instances of `TauCeti.cyclicActionCharacter`, so no generator of `C` or of the quotient is chosen:
-each character is read off any nonzero point of `C`, respectively any point outside `C`
-(`WeierstrassCurve.kernelCharacter_eq_of_smul_eq`,
-`WeierstrassCurve.quotientCharacter_eq_of_smul_sub_mem`). They are continuous for the Krull
-topology and trivial on the Galois group of the division field `K(E[p])`.
+When $`W` is elliptic and $`p` is invertible in $`K`, $`E(K^s)[p]` has $`p^2` points, so the
+quotient $`E(K^s)[p] / C` is cyclic of order $`p` as well, and $`G_K` acts on it through the
+*quotient character* {forward}`WeierstrassCurve.quotientCharacter` (applied to $`W`, $`C` and the
+hypotheses hC, hp, hCp), with $`\sigma \cdot Q \equiv \psi_C(\sigma) \cdot Q` modulo $`C`. Both are
+instances of {name}`TauCeti.cyclicActionCharacter`, so no generator of $`C` or of the quotient is
+chosen: each character is read off any nonzero point of $`C`, respectively any point outside $`C`
+({forward}`WeierstrassCurve.kernelCharacter_eq_of_smul_eq`,
+{forward}`WeierstrassCurve.quotientCharacter_eq_of_smul_sub_mem`). They are continuous for the Krull
+topology and trivial on the Galois group of the division field $`K(E[p])`.
 
-The two characters multiply to the mod-`p` cyclotomic character (Mathlib's
-`modularCyclotomicCharacter` on `Kˢ`), `φ_C · ψ_C = ω_p`
-(`WeierstrassCurve.kernelCharacter_mul_quotientCharacter`). For `P` generating `C` and `Q ∉ C`,
-Galois equivariance of the Weil pairing gives
-`e_p(P, Q) ^ ω_p(σ) = e_p(σ P, σ Q) = e_p(P, Q) ^ (φ_C(σ) ψ_C(σ))`, since `C` is isotropic, and
-`e_p(P, Q)` is a primitive `p`-th root of unity because the pairing is nondegenerate. So the
-determinant of `G_K` acting on `E[p]` is the cyclotomic character, read on a Galois-stable line.
+The two characters multiply to the mod-$`p` cyclotomic character (Mathlib's
+{name}`modularCyclotomicCharacter` on $`K^s`), $`\varphi_C \cdot \psi_C = \omega_p`
+({forward}`WeierstrassCurve.kernelCharacter_mul_quotientCharacter`). For $`P` generating $`C` and
+$`Q \notin C`, Galois equivariance of the Weil pairing gives
+$`e_p(P, Q)^{\omega}_p(\sigma) = e_p(\sigma P, \sigma Q) = e_p(P, Q)^{\varphi_C(\sigma) \psi_C(\sigma)}`,
+since $`C` is isotropic, and $`e_p(P, Q)` is a primitive $`p`-th root of unity because the pairing
+is nondegenerate. So the determinant of $`G_K` acting on $`E[p]` is the cyclotomic character, read
+on a Galois-stable line.
 
-The kernel of an isogeny of degree `p` defined over `K`, read on the points over `Kˢ`, is such a
+The kernel of an isogeny of degree $`p` defined over $`K`, read on the points over $`K^s`, is such a
 subgroup.
 
 ## Main definitions
 
-* `WeierstrassCurve.kernelCharacter`: the character `φ_C` by which `G_K` acts on `C`.
-* `WeierstrassCurve.quotientCharacter`: the character `ψ_C` by which `G_K` acts on `E[p] ⧸ C`.
+* {forward}`WeierstrassCurve.kernelCharacter`: the character $`\varphi_C` by which $`G_K` acts on
+  $`C`.
+* {forward}`WeierstrassCurve.quotientCharacter`: the character $`\psi_C` by which $`G_K` acts on
+  $`E[p] / C`.
 
 ## Main results
 
-* `WeierstrassCurve.smul_eq_kernelCharacter_nsmul`,
-  `WeierstrassCurve.smul_sub_quotientCharacter_nsmul_mem`: the defining equations.
-* `WeierstrassCurve.kernelCharacter_eq_one_iff`, `WeierstrassCurve.quotientCharacter_eq_one_iff`:
-  the kernels of the characters.
-* `WeierstrassCurve.continuous_kernelCharacter`, `WeierstrassCurve.continuous_quotientCharacter`:
-  the characters are continuous.
-* `WeierstrassCurve.fixingSubgroup_divisionField_le_ker_kernelCharacter`,
-  `WeierstrassCurve.fixingSubgroup_divisionField_le_ker_quotientCharacter`: they are trivial on
-  `Gal(Kˢ/K(E[p]))`.
-* `WeierstrassCurve.smul_kummerCoeff_eq_kernelCharacter_mul_quotientCharacter_nsmul`: `G_K` acts
-  on `μ_p` through `φ_C · ψ_C`.
-* `WeierstrassCurve.kernelCharacter_mul_quotientCharacter`: `φ_C · ψ_C = ω_p`.
+* {forward}`WeierstrassCurve.smul_eq_kernelCharacter_nsmul`,
+  {forward}`WeierstrassCurve.smul_sub_quotientCharacter_nsmul_mem`: the defining equations.
+* {forward}`WeierstrassCurve.kernelCharacter_eq_one_iff`,
+  {forward}`WeierstrassCurve.quotientCharacter_eq_one_iff`: the kernels of the characters.
+* {forward}`WeierstrassCurve.continuous_kernelCharacter`,
+  {forward}`WeierstrassCurve.continuous_quotientCharacter`: the characters are continuous.
+* {forward}`WeierstrassCurve.fixingSubgroup_divisionField_le_ker_kernelCharacter`,
+  {forward}`WeierstrassCurve.fixingSubgroup_divisionField_le_ker_quotientCharacter`: they are
+  trivial on $`\operatorname{Gal}(K^s/K(E[p]))`.
+* {forward}`WeierstrassCurve.smul_kummerCoeff_eq_kernelCharacter_mul_quotientCharacter_nsmul`:
+  $`G_K` acts on $`\mu_p` through $`\varphi_C \cdot \psi_C`.
+* {forward}`WeierstrassCurve.kernelCharacter_mul_quotientCharacter`:
+  $`\varphi_C \cdot \psi_C = \omega_p`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.
 * A. A. Burungale, S. Kobayashi, K. Ota, *Rubin's conjecture on local units in the anticyclotomic
   tower at inert primes*, Ann. of Math. 194 (2021), 943–966.
 -/
@@ -86,15 +95,17 @@ section Kernel
 variable (C : AddSubgroup (W.TorsionCoeff p))
   (hC : ∀ σ : AbsoluteGaloisGroup K, ∀ P ∈ C, σ • P ∈ C) (hCp : Nat.card C = p)
 
-/-- **The kernel character** `φ_C : G_K → (ℤ/p)ˣ` of a `G_K`-stable subgroup `C` of order `p` of
-`E(Kˢ)[p]`: the character by which `G_K` acts on the cyclic group `C`, so that `σ • P = φ_C(σ) • P`
-for `P ∈ C` (`WeierstrassCurve.smul_eq_kernelCharacter_nsmul`). -/
+/-- *The kernel character* $`\varphi_C : G_K \to (\mathbb{Z}/p)^x` of a $`G_K`-stable subgroup
+{lean}`C` of order {lean}`p` of $`E(K^s)[p]`: the character by which $`G_K` acts on the cyclic group
+{lean}`C`, so that $`\sigma \cdot P = \varphi_C(\sigma) \cdot P` for $`P \in C`
+({forward}`WeierstrassCurve.smul_eq_kernelCharacter_nsmul`). -/
 def kernelCharacter : AbsoluteGaloisGroup K →* (ZMod p)ˣ :=
   let _ := C.restrictDistribMulAction hC
   have := isAddCyclic_of_prime_card hCp
   cyclicActionCharacter hCp
 
-/-- **The defining equation of the kernel character**: `σ • P = φ_C(σ) • P` for `P ∈ C`. -/
+/-- *The defining equation of the kernel character*: $`\sigma \cdot P = \varphi_C(\sigma) \cdot P`
+for $`P \in C`. -/
 theorem smul_eq_kernelCharacter_nsmul (σ : AbsoluteGaloisGroup K) {P : W.TorsionCoeff p}
     (hP : P ∈ C) :
     σ • P = ((W.kernelCharacter C hC hCp σ : (ZMod p)ˣ) : ZMod p).val • P := by
@@ -102,8 +113,8 @@ theorem smul_eq_kernelCharacter_nsmul (σ : AbsoluteGaloisGroup K) {P : W.Torsio
   have := isAddCyclic_of_prime_card hCp
   exact congrArg Subtype.val (smul_eq_cyclicActionCharacter_nsmul hCp σ ⟨P, hP⟩)
 
-/-- **The kernel character is read off any nonzero point of `C`**: if `σ • P = c • P` for some
-`P ≠ O` in `C`, then `φ_C(σ) = c`. -/
+/-- *The kernel character is read off any nonzero point of {lean}`C`*: if
+$`\sigma \cdot P = c \cdot P` for some $`P \ne O` in {lean}`C`, then $`\varphi_C(\sigma) = c`. -/
 theorem kernelCharacter_eq_of_smul_eq {σ : AbsoluteGaloisGroup K} {P : W.TorsionCoeff p}
     (hP : P ∈ C) (hP0 : P ≠ 0) {c : (ZMod p)ˣ} (h : σ • P = (c : ZMod p).val • P) :
     W.kernelCharacter C hC hCp σ = c := by
@@ -113,8 +124,8 @@ theorem kernelCharacter_eq_of_smul_eq {σ : AbsoluteGaloisGroup K} {P : W.Torsio
   exact addOrderOf_eq_prime ((congrArg (· • _) hCp).symm.trans card_nsmul_eq_zero')
     fun h0 ↦ hP0 (congrArg Subtype.val h0)
 
-/-- **The kernel of the kernel character**: `φ_C(σ) = 1` exactly when `σ` fixes every point of
-`C`. -/
+/-- *The kernel of the kernel character*: $`\varphi_C(\sigma) = 1` exactly when {lean}`σ` fixes
+every point of {lean}`C`. -/
 theorem kernelCharacter_eq_one_iff {σ : AbsoluteGaloisGroup K} :
     W.kernelCharacter C hC hCp σ = 1 ↔ ∀ P ∈ C, σ • P = P := by
   let _ := C.restrictDistribMulAction hC
@@ -122,14 +133,14 @@ theorem kernelCharacter_eq_one_iff {σ : AbsoluteGaloisGroup K} :
   rw [kernelCharacter, cyclicActionCharacter_eq_one_iff, Subtype.forall]
   simp [Subtype.ext_iff]
 
-/-- **The kernel character is continuous** for the Krull topology on `G_K`. -/
+/-- *The kernel character is continuous* for the Krull topology on $`G_K`. -/
 theorem continuous_kernelCharacter : Continuous (W.kernelCharacter C hC hCp) := by
   let _ := C.restrictDistribMulAction hC
   have := isAddCyclic_of_prime_card hCp
   have := AddSubgroup.restrictDistribMulAction_continuousSMul C hC
   exact continuous_cyclicActionCharacter hCp
 
-/-- **The kernel character is trivial on the Galois group of `K(E[p])`.** -/
+/-- *The kernel character is trivial on the Galois group of $`K(E[p])`.* -/
 theorem fixingSubgroup_divisionField_le_ker_kernelCharacter :
     (W.divisionField p).fixingSubgroup ≤ (W.kernelCharacter C hC hCp).ker := fun _ hσ ↦
   (W.kernelCharacter_eq_one_iff C hC hCp).2 fun P _ ↦
@@ -146,17 +157,18 @@ variable [W.IsElliptic] (C : AddSubgroup (W.TorsionCoeff p))
   (hCp : Nat.card C = p)
 
 include hp hCp in
-/-- **The quotient character** `ψ_C : G_K → (ℤ/p)ˣ` of a `G_K`-stable subgroup `C` of order `p` of
-`E(Kˢ)[p]`, for `W` elliptic and `p` invertible in `K`: the character by which `G_K` acts on the
-cyclic group `E(Kˢ)[p] ⧸ C` of order `p`, so that `σ • Q ≡ ψ_C(σ) • Q` modulo `C`
-(`WeierstrassCurve.smul_sub_quotientCharacter_nsmul_mem`). -/
+/-- *The quotient character* $`\psi_C : G_K \to (\mathbb{Z}/p)^x` of a $`G_K`-stable subgroup
+{lean}`C` of order {lean}`p` of $`E(K^s)[p]`, for {lean}`W` elliptic and {lean}`p` invertible in
+{lean}`K`: the character by which $`G_K` acts on the cyclic group $`E(K^s)[p] / C` of order
+{lean}`p`, so that $`\sigma \cdot Q \equiv \psi_C(\sigma) \cdot Q` modulo {lean}`C`
+({forward}`WeierstrassCurve.smul_sub_quotientCharacter_nsmul_mem`). -/
 def quotientCharacter : AbsoluteGaloisGroup K →* (ZMod p)ˣ :=
   let _ := C.quotientDistribMulAction hC
   have := isAddCyclic_of_prime_card (W.natCard_quotient_torsionCoeff C hp hCp)
   cyclicActionCharacter (W.natCard_quotient_torsionCoeff C hp hCp)
 
-/-- **The defining equation of the quotient character**: `σ • Q - ψ_C(σ) • Q ∈ C` for every
-`Q ∈ E(Kˢ)[p]`. -/
+/-- *The defining equation of the quotient character*:
+$`\sigma \cdot Q - \psi_C(\sigma) \cdot Q \in C` for every $`Q \in E(K^s)[p]`. -/
 theorem smul_sub_quotientCharacter_nsmul_mem (σ : AbsoluteGaloisGroup K) (Q : W.TorsionCoeff p) :
     σ • Q - ((W.quotientCharacter C hC hp hCp σ : (ZMod p)ˣ) : ZMod p).val • Q ∈ C := by
   let _ := C.quotientDistribMulAction hC
@@ -167,8 +179,8 @@ theorem smul_sub_quotientCharacter_nsmul_mem (σ : AbsoluteGaloisGroup K) (Q : W
     QuotientAddGroup.eq_iff_sub_mem] at h
   exact h
 
-/-- **The quotient character is read off any point outside `C`**: if `σ • Q - c • Q ∈ C` for
-some `Q ∉ C`, then `ψ_C(σ) = c`. -/
+/-- *The quotient character is read off any point outside {lean}`C`*: if
+$`\sigma \cdot Q - c \cdot Q \in C` for some $`Q \notin C`, then $`\psi_C(\sigma) = c`. -/
 theorem quotientCharacter_eq_of_smul_sub_mem {σ : AbsoluteGaloisGroup K} {Q : W.TorsionCoeff p}
     (hQ : Q ∉ C) {c : (ZMod p)ˣ} (h : σ • Q - (c : ZMod p).val • Q ∈ C) :
     W.quotientCharacter C hC hp hCp σ = c := by
@@ -181,8 +193,8 @@ theorem quotientCharacter_eq_of_smul_sub_mem {σ : AbsoluteGaloisGroup K} {Q : W
   · rwa [AddSubgroup.quotientDistribMulAction_smul_mk, ← QuotientAddGroup.mk_nsmul,
       QuotientAddGroup.eq_iff_sub_mem]
 
-/-- **The kernel of the quotient character**: `ψ_C(σ) = 1` exactly when `σ • Q - Q ∈ C` for every
-`Q ∈ E(Kˢ)[p]`. -/
+/-- *The kernel of the quotient character*: $`\psi_C(\sigma) = 1` exactly when
+$`\sigma \cdot Q - Q \in C` for every $`Q \in E(K^s)[p]`. -/
 theorem quotientCharacter_eq_one_iff {σ : AbsoluteGaloisGroup K} :
     W.quotientCharacter C hC hp hCp σ = 1 ↔ ∀ Q : W.TorsionCoeff p, σ • Q - Q ∈ C := by
   let _ := C.quotientDistribMulAction hC
@@ -190,7 +202,7 @@ theorem quotientCharacter_eq_one_iff {σ : AbsoluteGaloisGroup K} :
   rw [quotientCharacter, cyclicActionCharacter_eq_one_iff, QuotientAddGroup.mk_surjective.forall]
   simp [QuotientAddGroup.eq_iff_sub_mem]
 
-/-- **The quotient character is continuous** for the Krull topology on `G_K`. -/
+/-- *The quotient character is continuous* for the Krull topology on $`G_K`. -/
 theorem continuous_quotientCharacter : Continuous (W.quotientCharacter C hC hp hCp) := by
   let _ := C.quotientDistribMulAction hC
   have := isAddCyclic_of_prime_card (W.natCard_quotient_torsionCoeff C hp hCp)
@@ -198,7 +210,7 @@ theorem continuous_quotientCharacter : Continuous (W.quotientCharacter C hC hp h
   have := QuotientAddGroup.discreteTopology (isOpen_discrete (C : Set (W.TorsionCoeff p)))
   exact continuous_cyclicActionCharacter _
 
-/-- **The quotient character is trivial on the Galois group of `K(E[p])`.** -/
+/-- *The quotient character is trivial on the Galois group of $`K(E[p])`.* -/
 theorem fixingSubgroup_divisionField_le_ker_quotientCharacter :
     (W.divisionField p).fixingSubgroup ≤ (W.quotientCharacter C hC hp hCp).ker := fun _ hσ ↦
   (W.quotientCharacter_eq_one_iff C hC hp hCp).2 fun Q ↦ by
@@ -207,10 +219,11 @@ theorem fixingSubgroup_divisionField_le_ker_quotientCharacter :
 
 /-! ### The product of the characters -/
 
-/-- **`G_K` acts on `μ_p` through `φ_C · ψ_C`**: `σ • ζ = ζ ^ (φ_C(σ) ψ_C(σ))` for every `p`-th root
-of unity `ζ` of `Kˢ`, written additively in `TauCeti.KummerCoeff K p`. The Weil pairing `e_p(P, Q)`
-of a nonzero `P ∈ C` with a point `Q ∉ C` generates `μ_p`, and equivariance of the pairing computes
-the action of `σ` on it, `C` being isotropic. -/
+/-- *$`G_K` acts on $`\mu_p` through $`\varphi_C \cdot \psi_C`*:
+$`\sigma \cdot \zeta = \zeta^{\varphi_C(\sigma) \psi_C(\sigma)}` for every {lean}`p`-th root of
+unity $`\zeta` of $`K^s`, written additively in {lean}`TauCeti.KummerCoeff K p`. The Weil pairing
+$`e_p(P, Q)` of a nonzero $`P \in C` with a point $`Q \notin C` generates $`\mu_p`, and equivariance
+of the pairing computes the action of {lean}`σ` on it, {lean}`C` being isotropic. -/
 theorem smul_kummerCoeff_eq_kernelCharacter_mul_quotientCharacter_nsmul
     (σ : AbsoluteGaloisGroup K) (x : KummerCoeff K p) :
     σ • x = ((W.kernelCharacter C hC hCp σ * W.quotientCharacter C hC hp hCp σ : (ZMod p)ˣ) :
@@ -245,12 +258,13 @@ theorem smul_kummerCoeff_eq_kernelCharacter_mul_quotientCharacter_nsmul
   rw [smul_comm, hσz, Units.val_mul, ZMod.val_mul, ← mod_natCard_nsmul, natCard_kummerCoeff hp,
     smul_comm]
 
-/-- **The product of the kernel and quotient characters is the cyclotomic character**,
-`φ_C · ψ_C = ω_p`: for `σ ∈ G_K`, `φ_C(σ) ψ_C(σ)` is the value at `σ` of Mathlib's mod-`p`
-cyclotomic character of `Kˢ`, the exponent by which `σ` acts on the `p`-th roots of unity. The
-hypothesis `hμ`, that `Kˢ` has `p` roots of unity of order dividing `p`, is the one Mathlib's
-`modularCyclotomicCharacter` is built from; it holds as `p` is invertible in `K`
-(`HasEnoughRootsOfUnity.natCard_rootsOfUnity`). -/
+/-- *The product of the kernel and quotient characters is the cyclotomic character*,
+$`\varphi_C \cdot \psi_C = \omega_p`: for $`\sigma \in G_K`, $`\varphi_C(\sigma) \psi_C(\sigma)` is
+the value at {lean}`σ` of Mathlib's mod-{lean}`p` cyclotomic character of $`K^s`, the exponent by
+which {lean}`σ` acts on the {lean}`p`-th roots of unity. The hypothesis {lean}`hμ`, that $`K^s` has
+{lean}`p` roots of unity of order dividing {lean}`p`, is the one Mathlib's
+{name}`modularCyclotomicCharacter` is built from; it holds as {lean}`p` is invertible in {lean}`K`
+({name}`HasEnoughRootsOfUnity.natCard_rootsOfUnity`). -/
 theorem kernelCharacter_mul_quotientCharacter
     (hμ : Nat.card (rootsOfUnity p (SeparableClosure K)) = p) (σ : AbsoluteGaloisGroup K) :
     W.kernelCharacter C hC hCp σ * W.quotientCharacter C hC hp hCp σ =

@@ -8,59 +8,73 @@ module
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion
 public import TauCeti.RingTheory.MvPowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal inverse of a Weierstrass curve
 
-In the `(z, w)`-chart of `WeierstrassCurve.formalW`, where `x = z / w` and `y = -1 / w`, the
-negative of the point with parameter `z` has parameter `ι(z) = -z / (1 - a₁ z - a₃ w(z))`. This
-file constructs that series and proves it is an involution.
+In the $`(z, w)`-chart of {name}`WeierstrassCurve.formalW`, where $`x = z / w` and $`y = -1 / w`,
+the negative of the point with parameter $`z` has parameter
+$`\iota(z) = -z / (1 - a_1 z - a_3 w(z))`. This file constructs that series and proves it is an
+involution.
 
-The denominator is `formalInverseDenom`; its constant coefficient is `1`, so it is a unit, which is
-what makes `formalInverse` a power series at all.
+The denominator is {forward (full := WeierstrassCurve.formalInverseDenom)}`formalInverseDenom`; its
+constant coefficient is $`1`, so it is a unit, which is what makes
+{forward (full := WeierstrassCurve.formalInverse)}`formalInverse` a power series at all.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalInverseDenom`: the series `1 - a₁ z - a₃ w(z)` inverted in `ι`.
-* `WeierstrassCurve.formalInverse`: the parameter `ι(z)` of the negative point.
+* {forward}`WeierstrassCurve.formalInverseDenom`: the series $`1 - a_1 z - a_3 w(z)` inverted in
+  $`\iota`.
+* {forward}`WeierstrassCurve.formalInverse`: the parameter $`\iota(z)` of the negative point.
 
 ## Main results
 
-* `WeierstrassCurve.subst_formalInverse_self`: `ι(ι(z)) = z`, the formal inverse is an
-  involution. This is the formal-series form of `-(-P) = P`.
-* `WeierstrassCurve.subst_formalInverse_formalW` and
-  `WeierstrassCurve.subst_formalInverse_formalInverseDenom`: the two substitution identities the
-  involution is assembled from, giving the `w`-coordinate and the denominator at the negative
-  point.
-* `WeierstrassCurve.isUnit_formalInverseDenom`: the denominator is a unit.
-* `WeierstrassCurve.constantCoeff_formalInverse`: `ι(0) = 0`, so `ι` may itself be substituted
-  into a power series — `WeierstrassCurve.hasSubst_formalInverse`.
+* {forward}`WeierstrassCurve.subst_formalInverse_self`: $`\iota(\iota(z)) = z`, the formal inverse
+  is an involution. This is the formal-series form of $`-(-P) = P`.
+* {forward}`WeierstrassCurve.subst_formalInverse_formalW` and
+  {forward}`WeierstrassCurve.subst_formalInverse_formalInverseDenom`: the two substitution
+  identities the involution is assembled from, giving the $`w`-coordinate and the denominator at the
+  negative point.
+* {forward}`WeierstrassCurve.isUnit_formalInverseDenom`: the denominator is a unit.
+* {forward}`WeierstrassCurve.constantCoeff_formalInverse`: $`\iota(0) = 0`, so $`\iota` may itself
+  be substituted into a power series — {forward}`WeierstrassCurve.hasSubst_formalInverse`.
 
 ## Implementation notes
 
-The substitution identities are proved through the uniqueness of the solution of the
-`w`-equation (`WeierstrassCurve.eq_subst_formalW_of_wEquation`) rather than by comparing
-coefficients: `w ∘ ι` and the candidate `-w · u⁻¹` both solve that equation at the parameter
-`ι`, and a solution with vanishing constant coefficient is unique.
+The substitution identities are proved through the uniqueness of the solution of the $`w`-equation
+({name}`WeierstrassCurve.eq_subst_formalW_of_wEquation`) rather than by comparing coefficients:
+$`w \circ \iota` and the candidate $`-w \cdot u^{-1}` both solve that equation at the parameter
+$`\iota`, and a solution with vanishing constant coefficient is unique.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at `66889eada51a`),
-`EllipticCurves/WeierstrassFormalGroup/Chord.lean` — declarations `uSeries`,
-`constantCoeff_uSeries`, `mul_invOfUnit_uSeries`, `isUnit_uSeries`, `inverseSeries`,
-`constantCoeff_inverseSeries`, `hasSubst_inverseSeries`, `subst_inverseSeries_invOfUnit`,
-`subst_inverseSeries_wSeries`, `subst_inverseSeries_uSeries` and `subst_inverseSeries_self`.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/WeierstrassFormalGroup/Chord.lean][Chord] —
+declarations uSeries, constantCoeff\_uSeries, mul\_invOfUnit\_uSeries, isUnit\_uSeries,
+inverseSeries, constantCoeff\_inverseSeries, hasSubst\_inverseSeries,
+subst\_inverseSeries\_invOfUnit, subst\_inverseSeries\_wSeries, subst\_inverseSeries\_uSeries and
+subst\_inverseSeries\_self.
 
-The source's `uSeries` is renamed `formalInverseDenom` here. It must not be called `formalU`: that
-name is already taken, in `FormalGroup/WExpansion.lean`, by the unit part `w(z) / z ^ 3`, which
-is a different series (it is the source's `vSeries`). The source proves the substitution
-identities through its own private `wStep` recursion; this file uses the `w`-equation API of
-`FormalGroup/WExpansion.lean` instead, so the source's `wStepAt` lemmas are not ported.
+The source's uSeries is renamed
+{forward (full := WeierstrassCurve.formalInverseDenom)}`formalInverseDenom` here. It must not be
+called {name (full := WeierstrassCurve.formalU)}`formalU`: that name is already taken, in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion`, by the unit part
+$`w(z) / z^3`, which is a different series (it is the source's vSeries). The source proves the
+substitution identities through its own private wStep recursion; this file uses the $`w`-equation
+API of {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion` instead, so the
+source's wStepAt lemmas are not ported.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Chord]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Chord.lean
 -/
 
 public section
@@ -71,27 +85,27 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
 /-! ### The denominator of the formal inverse -/
 
-/-- The denominator `1 - a₁ z - a₃ w(z)` of the formal inverse.
+/-- The denominator $`1 - a_1 z - a_3 w(z)` of the formal inverse.
 
-Up to sign and a factor of `w`, this is the `y`-coordinate of the negative of the point with
-parameter `z`, in the coordinates `x = z / w`, `y = -1 / w`. -/
+Up to sign and a factor of $`w`, this is the $`y`-coordinate of the negative of the point with
+parameter $`z`, in the coordinates $`x = z / w`, $`y = -1 / w`. -/
 noncomputable def formalInverseDenom : PowerSeries R :=
   1 - PowerSeries.C W.a₁ * PowerSeries.X - PowerSeries.C W.a₃ * formalW W
 
-/-- The defining formula for `formalInverseDenom`. -/
+/-- The defining formula for {name}`formalInverseDenom`. -/
 theorem formalInverseDenom_def :
     formalInverseDenom W =
       1 - PowerSeries.C W.a₁ * PowerSeries.X - PowerSeries.C W.a₃ * formalW W :=
   (rfl)
 
-/-- The denominator of the formal inverse is `1` at the origin, which is what makes it a unit. -/
+/-- The denominator of the formal inverse is $`1` at the origin, which is what makes it a unit. -/
 @[simp]
 theorem constantCoeff_formalInverseDenom :
     PowerSeries.constantCoeff (formalInverseDenom W) = 1 := by
   rw [formalInverseDenom_def]
   simp
 
-/-- The denominator times its `invOfUnit` is `1`. -/
+/-- The denominator times its {name (full := PowerSeries.invOfUnit)}`invOfUnit` is $`1`. -/
 theorem mul_invOfUnit_formalInverseDenom :
     formalInverseDenom W * PowerSeries.invOfUnit (formalInverseDenom W) 1 = 1 :=
   PowerSeries.mul_invOfUnit _ _ (by simp)
@@ -102,17 +116,17 @@ theorem isUnit_formalInverseDenom : IsUnit (formalInverseDenom W) :=
 
 /-! ### The formal inverse -/
 
-/-- The parameter `ι(z) = -z / (1 - a₁ z - a₃ w(z))` of the negative of the point with parameter
-`z` on the curve `(z, w(z))`. -/
+/-- The parameter $`\iota(z) = -z / (1 - a_1 z - a_3 w(z))` of the negative of the point with
+parameter $`z` on the curve $`(z, w(z))`. -/
 noncomputable def formalInverse : PowerSeries R :=
   -(PowerSeries.X * PowerSeries.invOfUnit (formalInverseDenom W) 1)
 
-/-- The defining formula for `formalInverse`. -/
+/-- The defining formula for {name}`formalInverse`. -/
 theorem formalInverse_def :
     formalInverse W = -(PowerSeries.X * PowerSeries.invOfUnit (formalInverseDenom W) 1) :=
   (rfl)
 
-/-- The formal inverse vanishes at the origin: the negative of `O` is `O`. -/
+/-- The formal inverse vanishes at the origin: the negative of $`O` is $`O`. -/
 @[simp]
 theorem constantCoeff_formalInverse : PowerSeries.constantCoeff (formalInverse W) = 0 := by
   rw [formalInverse_def]
@@ -124,13 +138,14 @@ theorem hasSubst_formalInverse : PowerSeries.HasSubst (formalInverse W) :=
 
 /-! ### Substituting the formal inverse -/
 
-/-- Composing the `w`-expansion with the formal inverse gives `-w / (1 - a₁ z - a₃ w)`, the
-`w`-coordinate of the negative point.
+/-- Composing the $`w`-expansion with the formal inverse gives $`-w / (1 - a_1 z - a_3 w)`, the
+$`w`-coordinate of the negative point.
 
-Both sides solve the `w`-equation at the parameter `ι` and have vanishing constant coefficient,
-so they agree by `eq_subst_formalW_of_wEquation`. Clearing the denominator `u ^ 3`, the identity
-to check is `-w u ^ 2 = -z ^ 3 + a₁ z w u - a₂ z ^ 2 w + a₃ w ^ 2 u - a₄ z w ^ 2 - a₆ w ^ 3`,
-which is the `w`-equation itself after `a₁ z w + a₃ w ^ 2 = w (1 - u)`. -/
+Both sides solve the $`w`-equation at the parameter $`\iota` and have vanishing constant
+coefficient, so they agree by {name}`eq_subst_formalW_of_wEquation`. Clearing the denominator
+$`u^3`, the identity to check is
+$`-w u^2 = -z^3 + a_1 z w u - a_2 z^2 w + a_3 w^2 u - a_4 z w^2 - a_6 w^3`, which is the
+$`w`-equation itself after $`a_1 z w + a_3 w^2 = w (1 - u)`. -/
 theorem subst_formalInverse_formalW :
     PowerSeries.subst (formalInverse W) (formalW W) =
       -(formalW W * PowerSeries.invOfUnit (formalInverseDenom W) 1) := by
@@ -158,9 +173,9 @@ theorem subst_formalInverse_formalInverseDenom :
   rw [formalInverse_def, formalInverseDenom_def] at *
   grind
 
-/-- **The formal inverse is an involution**: `ι(ι(z)) = z`.
+/-- *The formal inverse is an involution*: $`\iota(\iota(z)) = z`.
 
-This is the formal-series form of `-(-P) = P` for the group law near the origin. -/
+This is the formal-series form of $`-(-P) = P` for the group law near the origin. -/
 theorem subst_formalInverse_self :
     PowerSeries.subst (formalInverse W) (formalInverse W) = PowerSeries.X := by
   have hu := mul_invOfUnit_formalInverseDenom W
@@ -199,7 +214,7 @@ theorem map_formalInverseDenom :
   simp only [formalInverseDenom_def, map_sub, map_one, map_mul, PowerSeries.map_C,
     PowerSeries.map_X, map_formalW W φ, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃]
 
-/-- **The formal inverse commutes with base change.** -/
+/-- *The formal inverse commutes with base change.* -/
 @[simp]
 theorem map_formalInverse :
     formalInverse (W.map φ) = PowerSeries.map φ (formalInverse W) := by

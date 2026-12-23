@@ -9,65 +9,90 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.PairEval
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic
 -- Proof-only: `chord_point_add` is used inside a private helper's proof.
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.ThirdPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametrisation carries the group law: the chord case
 
-`FormalGroup/Point/Basic.lean` sends a parameter `t` of an adic ideal to a point of `W⁄K`, and
-`FormalGroup/PairEval.lean` gives the group law `F(t₁, t₂)` on parameters. This file joins them in
-the case where the chord through the two points is not vertical: the point of the parameter
-`F(t₁, t₂)` is the sum of the points of `t₁` and `t₂`.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic` sends a parameter $`t` of
+an adic ideal to a point of $`W/K`, and
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.PairEval` gives the group law
+$`F(t_1, t_2)` on parameters. This file joins them in the case where the chord through the two
+points is not vertical: the point of the parameter $`F(t_1, t_2)` is the sum of the points of $`t_1`
+and $`t_2`.
 
-This is one case of the additivity of `formalPoint`, not the whole of it. The doubling case
-`t₁ = t₂` and the inverse case `t₂ = ι(t₁)` — the two ways the points can share an `x`-coordinate —
-each need a different argument and are not treated here. A vanishing parameter is treated, by the
-unit laws. Only with the two remaining cases does `formalPoint` become a homomorphism, and only
-then are the parameters of an adic ideal a subgroup of the points of `W⁄K` rather than an indexed
-family of them.
+This is one case of the additivity of {name (full := WeierstrassCurve.formalPoint)}`formalPoint`,
+not the whole of it. The doubling case $`t_1 = t_2` and the inverse case $`t_2 = \iota(t_1)` — the
+two ways the points can share an $`x`-coordinate — each need a different argument and are not
+treated here. A vanishing parameter is treated, by the unit laws. Only with the two remaining cases
+does {name (full := WeierstrassCurve.formalPoint)}`formalPoint` become a homomorphism, and only then
+are the parameters of an adic ideal a subgroup of the points of $`W/K` rather than an indexed family
+of them.
 
 ## The hypotheses
 
-`t₁ * w(t₂) ≠ t₂ * w(t₁)` is the chord condition: over a field, where a nonzero parameter `t`
-carries the coordinates `x = t / w(t)` and `y = -1 / w(t)`, it says the two points have distinct
-`x`-coordinates, so the line through them is not vertical. It is what excludes the doubling and
-inverse cases, which need a different argument and are not treated here.
+$`t_1 \cdot w(t_2) \ne t_2 \cdot w(t_1)` is the chord condition: over a field, where a nonzero
+parameter $`t` carries the coordinates $`x = t / w(t)` and $`y = -1 / w(t)`, it says the two points
+have distinct $`x`-coordinates, so the line through them is not vertical. It is what excludes the
+doubling and inverse cases, which need a different argument and are not treated here.
 
-Nothing further is asked of the parameters. `w` vanishes at `0`, so the chord condition already
+Nothing further is asked of the parameters. $`w` vanishes at $`0`, so the chord condition already
 excludes the zero parameter on either side; the sum is nonzero for the same reason, since
-`formalAddEval_eq` writes it as the formal inverse of the third root,
-`formalThirdRootEval_ne_zero` gives the third root's nonvanishing from the chord condition, and
-`formalInverseEval_ne_zero` carries it across; and `formalAddEval_mem` supplies the membership
-`formalPoint` needs of its argument, which is why the conclusion names that term rather than a
-hypothesis.
+{name (full := WeierstrassCurve.formalAddEval_eq)}`formalAddEval_eq` writes it as the formal inverse
+of the third root,
+{name (full := WeierstrassCurve.formalThirdRootEval_ne_zero)}`formalThirdRootEval_ne_zero` gives the
+third root's nonvanishing from the chord condition, and
+{name (full := WeierstrassCurve.formalInverseEval_ne_zero)}`formalInverseEval_ne_zero` carries it
+across; and {name (full := WeierstrassCurve.formalAddEval_mem)}`formalAddEval_mem` supplies the
+membership {name (full := WeierstrassCurve.formalPoint)}`formalPoint` needs of its argument, which
+is why the conclusion names that term rather than a hypothesis.
 
-`mul_formalWEval_eq_mul_formalWEval_iff` in `Point/Basic.lean` characterises the cross-product: it
-holds exactly when a parameter vanishes, or the two are equal, or they are exchanged by `ι`. So
-for two nonzero parameters those two exclusions already give the chord condition. A vanishing
-parameter is the unit law `F(0, t) = t` or `F(t, 0) = t`. That is the second form of the theorem
-below, and the one a caller can discharge without computing `w`.
+{name (full := WeierstrassCurve.mul_formalWEval_eq_mul_formalWEval_iff)}`mul_formalWEval_eq_mul_formalWEval_iff`
+in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic` characterises the
+cross-product: it holds exactly when a parameter vanishes, or the two are equal, or they are
+exchanged by $`\iota`. So for two nonzero parameters those two exclusions already give the chord
+condition. A vanishing parameter is the unit law $`F(0, t) = t` or $`F(t, 0) = t`. That is the
+second form of the theorem below, and the one a caller can discharge without computing $`w`.
 
 ## Main results
 
-* `WeierstrassCurve.add_eq_formalPoint_formalAddEval_of_X_ne`: the point of `F(t₁, t₂)` is the
-  sum of the points of `t₁` and `t₂`, for parameters whose points have distinct `x`-coordinates.
-* `WeierstrassCurve.add_eq_formalPoint_formalAddEval_of_ne_of_ne_formalInverseEval`: the same
-  conclusion, asked of the parameters themselves — two nonzero parameters must be distinct and not
-  exchanged by `ι`, while a vanishing parameter is asked nothing, being a unit law.
+* {forward}`WeierstrassCurve.add_eq_formalPoint_formalAddEval_of_X_ne`: the point of $`F(t_1, t_2)`
+  is the sum of the points of $`t_1` and $`t_2`, for parameters whose points have distinct
+  $`x`-coordinates.
+* {forward}`WeierstrassCurve.add_eq_formalPoint_formalAddEval_of_ne_of_ne_formalInverseEval`: the
+  same conclusion, asked of the parameters themselves — two nonzero parameters must be distinct and
+  not exchanged by $`\iota`, while a vanishing parameter is asked nothing, being a unit law.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves` @ `66889eada51a`, Apache-2.0),
-`EllipticCurves/WeierstrassFormalGroup/Filtration.lean`, declarations `paramPoint_add` (the chord
-case) and `formalPoint_add_of_ne` (the theorem below). The dichotomy the latter rests on is that
-source's `eq_or_eq_negPoint_of_x_cond`, ported as an iff alongside `formalPoint` in
-`Point/Basic.lean`.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves] @
+[66889eada51a][EllipticCurves-66889ea], Apache-2.0),
+[EllipticCurves/WeierstrassFormalGroup/Filtration.lean][Filtration], declarations
+[paramPoint\_add][Filtration-179] (the chord case) and
+[formalPoint\_add\_of\_ne][Filtration-303] (the theorem below). The dichotomy the latter rests on
+is that source's lemma that a shared $`x`-coordinate forces equal or opposite points, ported as an
+iff alongside {name (full := WeierstrassCurve.formalPoint)}`formalPoint` in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic`.
 
-The argument here is a transposition of this repository's own `FormalGroup/Add/Assoc.lean`, whose
-private `thetaPoint_add` runs the same chord computation one level up — over a fraction field of
-the power-series ring rather than at a parameter — for the associativity of `formalAdd`. The
-scalar inputs come from the `Eval` and `PairEval` layers instead of that file's substitution
-layer, and `formalPoint` replaces its `thetaPoint`.
+The argument here is a transposition of this repository's own
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc`, whose private
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc")}`WeierstrassCurve.thetaPoint_add`
+runs the same chord computation one level up — over a fraction field of the power-series ring rather
+than at a parameter — for the associativity of
+{name (full := WeierstrassCurve.formalAdd)}`formalAdd`. The scalar inputs come from the
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Eval` and
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.PairEval` layers instead of that file's
+substitution layer, and {name (full := WeierstrassCurve.formalPoint)}`formalPoint` replaces its
+{name (full := WeierstrassCurve.thetaPoint)}`thetaPoint`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Filtration]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean
+[Filtration-179]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean#L179
+[Filtration-303]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean#L303
 -/
 
 open Polynomial
@@ -82,17 +107,18 @@ variable {K : Type*} [Field K] [Algebra O K]
 
 /-! ### The points
 
-`formalPoint` needs the base-changed curve to be elliptic and the structure map to be injective.
-The group law on points needs decidable equality on `K`, which the declarations that add points
-supply locally by classical reasoning rather than asking it of callers. The first below adds
+{name}`formalPoint` needs the base-changed curve to be elliptic and the structure map to be
+injective. The group law on points needs decidable equality on $`K`, which the declarations that add
+points supply locally by classical reasoning rather than asking it of callers. The first below adds
 nothing, so it needs neither.
 
 The argument runs in two steps: the chord construction identifies the sum with the third point of
-the line, and the formal inverse identifies that point's negation with the point of `F(t₁, t₂)`. -/
+the line, and the formal inverse identifies that point's negation with the point of $`F(t_1, t_2)`.
+-/
 
-/-- **The chord's third point, negated, is the point at the sum's parameter.** The formal inverse
-`F(t₁, t₂) = i(T(t₁, t₂))` is what turns the chord construction into the group law; this is that
-step read off on coordinates. Both nonsingularity proofs are taken rather than built, so the
+/-- *The chord's third point, negated, is the point at the sum's parameter.* The formal inverse
+$`F(t_1, t_2) = i(T(t_1, t_2))` is what turns the chord construction into the group law; this is
+that step read off on coordinates. Both nonsingularity proofs are taken rather than built, so the
 statement says exactly which witnesses the dependent equality is between. -/
 private theorem some_formalThirdRootEval_eq_some_formalAddEval {I : Ideal O} (hI : IsAdic I)
     {t₁ t₂ : O} (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I)
@@ -119,10 +145,10 @@ private theorem some_formalThirdRootEval_eq_some_formalAddEval {I : Ideal O} (hI
 
 variable [FaithfulSMul O K] in
 open scoped Classical in
-/-- The group law of `W⁄K` at the two parametrised points, each written as an `Affine.Point.some`
-at the coordinates `x = t / w(t)` and `y = -1 / w(t)`. The three nonsingularity proofs are taken
-rather than built, so the statement says exactly which witnesses the dependent equality is
-between. -/
+/-- The group law of {lean}`W⁄K` at the two parametrised points, each written as an
+{name}`Affine.Point.some` at the coordinates $`x = t / w(t)` and $`y = -1 / w(t)`. The three
+nonsingularity proofs are taken rather than built, so the statement says exactly which witnesses the
+dependent equality is between. -/
 private theorem some_add_some_formalAddEval_of_X_ne {I : Ideal O} (hI : IsAdic I) {t₁ t₂ : O}
     (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I)
     (hx : t₁ * W.formalWEval t₂ ≠ t₂ * W.formalWEval t₁)
@@ -171,12 +197,13 @@ private theorem some_add_some_formalAddEval_of_X_ne {I : Ideal O} (hI : IsAdic I
 variable [(W.baseChange K).IsElliptic] [FaithfulSMul O K]
 
 open scoped Classical in
-/-- **The parametrisation carries the group law**, for two nonzero parameters whose points have
-distinct `x`-coordinates: the point of `F(t₁, t₂)` is the sum of the points of `t₁` and `t₂`.
+/-- *The parametrisation carries the group law*, for two nonzero parameters whose points have
+distinct $`x`-coordinates: the point of $`F(t_1, t_2)` is the sum of the points of {lean}`t₁` and
+{lean}`t₂`.
 
-The chord through the two points meets the curve again at the parameter `t₃(t₁, t₂)`, and the
-addition series is the formal inverse of that third root, so the group law of `W⁄K` applied to the
-two points computes `F(t₁, t₂)`. -/
+The chord through the two points meets the curve again at the parameter $`t_3(t_1, t_2)`, and the
+addition series is the formal inverse of that third root, so the group law of {lean}`W⁄K` applied to
+the two points computes $`F(t_1, t_2)`. -/
 @[simp]
 theorem add_eq_formalPoint_formalAddEval_of_X_ne {I : Ideal O} (hI : IsAdic I) {t₁ t₂ : O}
     (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I) (hx : t₁ * W.formalWEval t₂ ≠ t₂ * W.formalWEval t₁) :
@@ -210,18 +237,19 @@ theorem add_eq_formalPoint_formalAddEval_of_X_ne {I : Ideal O} (hI : IsAdic I) {
     W.some_add_some_formalAddEval_of_X_ne hI h₁ h₂ hx (hn h₁ h₁0) (hn h₂ h₂0) (hn hF hF0)
 
 open scoped Classical in
-/-- **The parametrisation carries the group law**, for two parameters that are not equal and not
+/-- *The parametrisation carries the group law*, for two parameters that are not equal and not
 exchanged by the formal inverse — conditions asked only of a pair that is nowhere zero.
 
-`add_eq_formalPoint_formalAddEval_of_X_ne` asks instead that the chord through the two points be
-non-vertical, a condition on the product `t₁ * w(t₂)`. For two nonzero parameters the two requests
-agree, by `mul_formalWEval_eq_mul_formalWEval_iff`. The exclusions are guarded on both parameters
-being nonzero because a vanishing one is a unit law and needs no exclusion at all: `t₁ = 0` and
-`t₂ = 0` are both cases of this theorem, `t₁ = t₂ = 0` among them.
+{name}`add_eq_formalPoint_formalAddEval_of_X_ne` asks instead that the chord through the two points
+be non-vertical, a condition on the product $`t_1 \cdot w(t_2)`. For two nonzero parameters the two
+requests agree, by {name}`mul_formalWEval_eq_mul_formalWEval_iff`. The exclusions are guarded on
+both parameters being nonzero because a vanishing one is a unit law and needs no exclusion at all:
+$`t_1 = 0` and $`t_2 = 0` are both cases of this theorem, $`t_1 = t_2 = 0` among them.
 
-Tagged `@[simp]` like the sibling, whose left-hand side it shares. Both carry side conditions
-`simp` cannot invent, so reaching either needs the hypotheses passed in, as `simp [*]` does; the
-gain here is that they are inequalities of parameters rather than of products of `w`-values. -/
+Tagged {attr}`@[simp]` like the sibling, whose left-hand side it shares. Both carry side conditions
+{tactic}`simp` cannot invent, so reaching either needs the hypotheses passed in, as
+{tactic}`simp [*]` does; the gain here is that they are inequalities of parameters rather than of
+products of $`w`-values. -/
 @[simp]
 theorem add_eq_formalPoint_formalAddEval_of_ne_of_ne_formalInverseEval {I : Ideal O}
     (hI : IsAdic I) {t₁ t₂ : O} (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I)

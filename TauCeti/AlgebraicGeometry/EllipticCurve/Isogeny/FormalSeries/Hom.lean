@@ -17,81 +17,125 @@ public import TauCeti.RingTheory.FormalGroup.ZSMul
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IsElliptic
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal power series of morphisms and formal-group homomorphisms
 
-Let `W₁` and `W₂` be elliptic curves over a field `K`. Expanding the pulled-back parameter
-`-x₂ / y₂` at the point at infinity in `-x₁ / y₁` attaches a formal power series
-`φ.formalSeries : K⟦X⟧` to every isogeny `φ : W₁ → W₂`; extending by `0` on the zero morphism gives
-`Hom.formalSeries : Hom W₁ W₂ → K⟦X⟧`. This file proves the two compatibility laws between this
-local expansion and the formal group laws `formalGroup W₁` and `formalGroup W₂` (Silverman IV.4):
+Let $`W_1` and $`W_2` be elliptic curves over a field $`K`. Expanding the pulled-back parameter
+$`-x_2 / y_2` at the point at infinity in $`-x_1 / y_1` attaches a formal power series
+$`\operatorname{formalSeries}(\varphi) : K[\![X]\!]` to every isogeny $`\varphi : W_1 \to W_2`;
+extending by $`0` on the zero morphism gives the map
+{forward (full := TauCeti.Isogeny.Hom.formalSeries)}`Hom.formalSeries` from
+$`\operatorname{Hom} W_1 W_2` to $`K[\![X]\!]`. This file proves the two compatibility laws between
+this local expansion and the formal group laws $`\operatorname{formalGroup}(W_1)` and
+$`\operatorname{formalGroup}(W_2)` (Silverman IV.4):
 
-1. **Additivity in the morphism (`Hom.formalPointAddHom`, `Hom.formalSeries_add`).** Sending a
-   morphism `f : Hom W₁ W₂` to `f.formalSeries` is an injective group homomorphism into the group
-   `(formalGroup W₂).Point Unit` of power-series points of `formalGroup W₂`
-   (`Hom.formalPointAddHom_injective`). Consequently, the formal series of `f + g` is
-   `(formalGroup W₂)(f.formalSeries, g.formalSeries)`, the formal series of `-f` is
-   `(formalGroup W₂).addInvX(f.formalSeries)`, and the formal series of the multiplication-by-`n`
-   isogeny `[n]` on `W` is `(formalGroup W).zsmulSeries n` (in particular
-   `(formalGroup W).nsmulSeries n` for natural `n ≠ 0`).
-2. **The formal-group homomorphism of an isogeny (`Isogeny.formalGroupHom`).** Every isogeny
-   `φ : W₁ → W₂` satisfies `φ.formalSeries((formalGroup W₁)(X, Y)) =
-   (formalGroup W₂)(φ.formalSeries(X), φ.formalSeries(Y))`, packaged as a bundled
-   `FormalGroupHom (formalGroup W₁) (formalGroup W₂)` functorial in `φ` and compatible with
-   `WeierstrassCurve.mvPowerSeriesPointHom` (`Isogeny.pointMap_ofIsogeny_mvPowerSeriesPointHom`).
-   When `φ` is separable its linear coefficient is a unit
-   (`Isogeny.isUnit_coeff_one_formalSeries_iff_isSeparable`), yielding a `FormalGroupIso`
-   (`Isogeny.formalGroupIso`).
+1. *Additivity in the morphism
+   ({forward (full := TauCeti.Isogeny.Hom.formalPointAddHom)}`Hom.formalPointAddHom`,
+   {forward (full := TauCeti.Isogeny.Hom.formalSeries_add)}`Hom.formalSeries_add`).* Sending a
+   morphism $`f : \operatorname{Hom} W_1 W_2` to
+   {forward (full := TauCeti.Isogeny.Hom.formalSeries)}`formalSeries` of $`f` is an injective group
+   homomorphism into the group
+   $`\operatorname{Point}_{\mathrm{Unit}}(\operatorname{formalGroup}(W_2))` of power-series points
+   of $`\operatorname{formalGroup}(W_2)`
+   ({forward (full := TauCeti.Isogeny.Hom.formalPointAddHom_injective)}`Hom.formalPointAddHom_injective`).
+   Consequently, the formal series of $`f + g` is
+   $`\operatorname{formalGroup}(W_2)(\operatorname{formalSeries}(f), \operatorname{formalSeries}(g))`,
+   the formal series of $`-f` is
+   $`\operatorname{addInvX}_{\operatorname{formalGroup}(W_2)}(\operatorname{formalSeries}(f))`, and
+   the formal series of the multiplication-by-$`n` isogeny $`[n]` on $`W` is
+   $`\operatorname{zsmulSeries}_{\operatorname{formalGroup}(W)}(n)` (in particular
+   $`\operatorname{nsmulSeries}_{\operatorname{formalGroup}(W)}(n)` for natural $`n \ne 0`).
+2. *The formal-group homomorphism of an isogeny
+   ({forward (full := TauCeti.Isogeny.formalGroupHom)}`Isogeny.formalGroupHom`).* Every isogeny
+   $`\varphi : W_1 \to W_2` satisfies
+   $`\operatorname{formalSeries}(\varphi)(\operatorname{formalGroup}(W_1)(X, Y)) = \operatorname{formalGroup}(W_2)(\operatorname{formalSeries}(\varphi)(X), \operatorname{formalSeries}(\varphi)(Y))`,
+   packaged as a bundled formal-group homomorphism
+   ({name (full := TauCeti.FormalGroupHom)}`FormalGroupHom`) from $`\operatorname{formalGroup}(W_1)`
+   to $`\operatorname{formalGroup}(W_2)` functorial in $`\varphi` and compatible with
+   {name}`WeierstrassCurve.mvPowerSeriesPointHom`
+   ({forward (full := TauCeti.Isogeny.pointMap_ofIsogeny_mvPowerSeriesPointHom)}`Isogeny.pointMap_ofIsogeny_mvPowerSeriesPointHom`).
+   When $`\varphi` is separable its linear coefficient is a unit
+   ({name (full := TauCeti.Isogeny.isUnit_coeff_one_formalSeries_iff_isSeparable)}`Isogeny.isUnit_coeff_one_formalSeries_iff_isSeparable`),
+   yielding a {name (full := TauCeti.FormalGroupIso)}`FormalGroupIso`
+   ({forward (full := TauCeti.Isogeny.formalGroupIso)}`Isogeny.formalGroupIso`).
 
-Both statements are read off `WeierstrassCurve.mvPowerSeriesPointHom`: over
-`FractionRing (MvPowerSeries Unit K)` (`σ = Unit`), evaluating `f.tautologicalPoint` along the
-Laurent expansion of `W₁` identifies it with the formal point `f.formalSeries`, proving (1). Over
-`FractionRing (MvPowerSeries (Fin 2) K)` (`σ = Fin 2`), evaluating `Hom.pointMap` on the two formal
-coordinate points `X 0`, `X 1` and their sum `(formalGroup W₁)(X 0, X 1)` via `Hom.pointMap_add` and
-`Hom.pointMap_map_algebraMap_map_genericPoint` proves (2).
+Both statements are read off {name}`WeierstrassCurve.mvPowerSeriesPointHom`: over
+$`\operatorname{FractionRing}(\operatorname{MvPowerSeries}(\mathrm{Unit}, K))`
+({forward_lean}`σ = Unit`), evaluating
+{name (full := TauCeti.Isogeny.Hom.tautologicalPoint)}`tautologicalPoint` of $`f` along the Laurent
+expansion of $`W_1` identifies it with the formal point
+{forward (full := TauCeti.Isogeny.Hom.formalSeries)}`formalSeries` of $`f`, proving (1). Over
+$`\operatorname{FractionRing}(\operatorname{MvPowerSeries}(\operatorname{Fin} 2, K))`
+({forward_lean}`σ = Fin 2`), evaluating {name (full := TauCeti.Isogeny.Hom.pointMap)}`Hom.pointMap`
+on the two formal coordinate points $`X(0)`, $`X(1)` and their sum
+$`(\operatorname{formalGroup}(W_1))(X(0), X(1))` via
+{name (full := TauCeti.Isogeny.Hom.pointMap_add)}`Hom.pointMap_add` and
+{name (full := TauCeti.Isogeny.Hom.pointMap_map_algebraMap_map_genericPoint)}`Hom.pointMap_map_algebraMap_map_genericPoint`
+proves (2).
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.formalSeries`: the formal power series of a morphism in `Hom W₁ W₂`, `0` on
-  the zero morphism and `Isogeny.formalSeries` on an isogeny.
-* `TauCeti.Isogeny.Hom.formalPointAddHom`: `Hom W₁ W₂ →+ (formalGroup W₂).Point Unit`.
-* `TauCeti.Isogeny.formalGroupHom`: the `FormalGroupHom (formalGroup W₁) (formalGroup W₂)` induced
-  by an isogeny `φ : W₁ → W₂`.
-* `TauCeti.Isogeny.Hom.formalGroupHom`: the `FormalGroupHom (formalGroup W₁) (formalGroup W₂)`
-  induced by a morphism `f : Hom W₁ W₂`, the zero homomorphism for `f = 0`.
-* `TauCeti.Isogeny.formalGroupIso`: the `FormalGroupIso (formalGroup W₁) (formalGroup W₂)` induced
-  by a separable isogeny `φ : W₁ → W₂`.
+* {forward}`TauCeti.Isogeny.Hom.formalSeries`: the formal power series of a morphism in
+  $`\operatorname{Hom} W_1 W_2`, $`0` on the zero morphism and
+  {name (full := TauCeti.Isogeny.formalSeries)}`Isogeny.formalSeries` on an isogeny.
+* {forward}`TauCeti.Isogeny.Hom.formalPointAddHom`: an additive group homomorphism from
+  $`\operatorname{Hom} W_1 W_2` to
+  $`\operatorname{Point}_{\mathrm{Unit}}(\operatorname{formalGroup}(W_2))`.
+* {forward}`TauCeti.Isogeny.formalGroupHom`: the formal-group homomorphism
+  ({name (full := TauCeti.FormalGroupHom)}`FormalGroupHom`) from $`\operatorname{formalGroup}(W_1)`
+  to $`\operatorname{formalGroup}(W_2)` induced by an isogeny $`\varphi : W_1 \to W_2`.
+* {forward}`TauCeti.Isogeny.Hom.formalGroupHom`: the formal-group homomorphism
+  ({name (full := TauCeti.FormalGroupHom)}`FormalGroupHom`) from $`\operatorname{formalGroup}(W_1)`
+  to $`\operatorname{formalGroup}(W_2)` induced by a morphism $`f : \operatorname{Hom} W_1 W_2`, the
+  zero homomorphism for $`f = 0`.
+* {forward}`TauCeti.Isogeny.formalGroupIso`: the formal-group isomorphism
+  ({name (full := TauCeti.FormalGroupIso)}`FormalGroupIso`) from $`\operatorname{formalGroup}(W_1)`
+  to $`\operatorname{formalGroup}(W_2)` induced by a separable isogeny $`\varphi : W_1 \to W_2`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.formalPointAddHom_injective`, `TauCeti.Isogeny.Hom.formalSeries_inj`, and
-  `TauCeti.Isogeny.formalGroupHom_inj`: morphisms and isogenies are uniquely determined by their
-  formal power series and formal-group homomorphisms.
-* `TauCeti.Isogeny.formalSeries_map` and `TauCeti.Isogeny.Hom.formalSeries_map`: `formalSeries`
-  commutes with base change of the coefficient field.
-* `TauCeti.Isogeny.Hom.formalSeries_add`, `TauCeti.Isogeny.Hom.formalSeries_neg`,
-  `TauCeti.Isogeny.Hom.formalSeries_sub`, `TauCeti.Isogeny.Hom.formalSeries_nsmul`,
-  `TauCeti.Isogeny.Hom.formalSeries_zsmul`: formal-group addition, inversion, subtraction and scalar
-  multiplication of formal series of morphisms.
-* `TauCeti.Isogeny.formalSeries_mulByIntIsogeny` and
-  `TauCeti.Isogeny.formalSeries_mulByIntIsogenyOfNeZero_natCast`: the formal series of `[n]` is
-  `(formalGroup W).zsmulSeries n` (and `(formalGroup W).nsmulSeries n` for `n : ℕ`).
-* `TauCeti.Isogeny.pointMap_ofIsogeny_mvPowerSeriesPointHom` and
-  `TauCeti.Isogeny.Hom.formalPointAddHom_ofIsogeny_comp`: equivariance of
-  `WeierstrassCurve.mvPowerSeriesPointHom` and `Hom.formalPointAddHom` under `φ.formalGroupHom`.
-* `TauCeti.Isogeny.formalGroupHom_id`, `TauCeti.Isogeny.formalGroupHom_comp`,
-  `TauCeti.Isogeny.formalGroupHom_negIsogeny`, and `TauCeti.Isogeny.formalGroupHom_mulByIntIsogeny`:
-  functoriality of `Isogeny.formalGroupHom` and its values on `[-1]` and `[n]`.
-* `TauCeti.Isogeny.Hom.formalGroupHom_injective`, `TauCeti.Isogeny.Hom.formalGroupHom_comp`,
-  `TauCeti.Isogeny.Hom.formalGroupHom_zsmul`, and
-  `TauCeti.Isogeny.Hom.formalGroupHom_add_applyPoint`: `Hom.formalGroupHom` is injective and
+* {forward}`TauCeti.Isogeny.Hom.formalPointAddHom_injective`,
+  {forward}`TauCeti.Isogeny.Hom.formalSeries_inj`, and
+  {forward}`TauCeti.Isogeny.formalGroupHom_inj`: morphisms and isogenies are uniquely determined by
+  their formal power series and formal-group homomorphisms.
+* {forward}`TauCeti.Isogeny.formalSeries_map` and {forward}`TauCeti.Isogeny.Hom.formalSeries_map`:
+  {forward (full := TauCeti.Isogeny.Hom.formalSeries)}`formalSeries` commutes with base change of
+  the coefficient field.
+* {forward}`TauCeti.Isogeny.Hom.formalSeries_add`, {forward}`TauCeti.Isogeny.Hom.formalSeries_neg`,
+  {forward}`TauCeti.Isogeny.Hom.formalSeries_sub`,
+  {forward}`TauCeti.Isogeny.Hom.formalSeries_nsmul`,
+  {forward}`TauCeti.Isogeny.Hom.formalSeries_zsmul`: formal-group addition, inversion, subtraction
+  and scalar multiplication of formal series of morphisms.
+* {forward}`TauCeti.Isogeny.formalSeries_mulByIntIsogeny` and
+  {forward}`TauCeti.Isogeny.formalSeries_mulByIntIsogenyOfNeZero_natCast`: the formal series of
+  $`[n]` is $`\operatorname{zsmulSeries}_{\operatorname{formalGroup}(W)}(n)` (and
+  $`\operatorname{nsmulSeries}_{\operatorname{formalGroup}(W)}(n)` for $`n : \mathbb{N}`).
+* {forward}`TauCeti.Isogeny.pointMap_ofIsogeny_mvPowerSeriesPointHom` and
+  {forward}`TauCeti.Isogeny.Hom.formalPointAddHom_ofIsogeny_comp`: equivariance of
+  {name}`WeierstrassCurve.mvPowerSeriesPointHom` and
+  {forward (full := TauCeti.Isogeny.Hom.formalPointAddHom)}`Hom.formalPointAddHom` under the
+  formal-group homomorphism {forward (full := TauCeti.Isogeny.formalGroupHom)}`formalGroupHom` of
+  $`\varphi`.
+* {forward}`TauCeti.Isogeny.formalGroupHom_id`, {forward}`TauCeti.Isogeny.formalGroupHom_comp`,
+  {forward}`TauCeti.Isogeny.formalGroupHom_negIsogeny`, and
+  {forward}`TauCeti.Isogeny.formalGroupHom_mulByIntIsogeny`: functoriality of
+  {forward (full := TauCeti.Isogeny.formalGroupHom)}`Isogeny.formalGroupHom` and its values on
+  $`[-1]` and $`[n]`.
+* {forward}`TauCeti.Isogeny.Hom.formalGroupHom_injective`,
+  {forward}`TauCeti.Isogeny.Hom.formalGroupHom_comp`,
+  {forward}`TauCeti.Isogeny.Hom.formalGroupHom_zsmul`, and
+  {forward}`TauCeti.Isogeny.Hom.formalGroupHom_add_applyPoint`:
+  {forward (full := TauCeti.Isogeny.Hom.formalGroupHom)}`Hom.formalGroupHom` is injective and
   functorial, and sums and scalar multiples of morphisms act on formal points through the group law
-  of `formalGroup W₂`.
+  of $`\operatorname{formalGroup}(W_2)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4, IV.2 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4, IV.2 and IV.4.
 -/
 
 public section
@@ -103,8 +147,8 @@ namespace TauCeti.Isogeny
 
 /-! ### Base change of the formal series of an isogeny -/
 
-/-- Base change of an isogeny along a field homomorphism `σ` maps the coefficients of its formal
-series by `σ`. -/
+/-- Base change of an isogeny along a field homomorphism {lean}`σ` maps the coefficients of its
+formal series by {lean}`σ`. -/
 @[simp]
 theorem formalSeries_map {K L : Type*} [Field K] [Field L] {W₁ W₂ : WeierstrassCurve K}
     (φ : Isogeny W₁.toAffine W₂.toAffine) (σ : K →+* L) :
@@ -114,7 +158,7 @@ theorem formalSeries_map {K L : Type*} [Field K] [Field L] {W₁ W₂ : Weierstr
     ← W₁.functionFieldLaurentExpansion_map, ← map_fieldPullback_map]
   simp [FunctionField.map_genericX, FunctionField.map_genericY]
 
-/-! ### Formal series of morphisms in `Hom` -/
+/-! ### Formal series of morphisms in {name}`Hom` -/
 
 namespace Hom
 
@@ -123,8 +167,10 @@ section Defs
 variable {K : Type*} [Field K] {W₁ W₂ W₃ : WeierstrassCurve K}
 
 open scoped Classical in
-/-- **The formal power series of a morphism `f : Hom W₁.toAffine W₂.toAffine`**: `0` for the zero
-morphism, and `(toIsogeny hf).formalSeries` when `f ≠ 0`. -/
+/-- *The formal power series of a morphism {lean}`f : Hom W₁.toAffine W₂.toAffine`*: $`0` for the
+zero morphism, and {name (full := TauCeti.Isogeny.formalSeries)}`Isogeny.formalSeries` of
+{name (full := TauCeti.Isogeny.Hom.toIsogeny)}`toIsogeny` applied to the proof hf of $`f \ne 0` when
+$`f \ne 0`. -/
 noncomputable def formalSeries (f : Hom W₁.toAffine W₂.toAffine) : K⟦X⟧ :=
   if hf : f = 0 then 0 else (toIsogeny hf).formalSeries
 
@@ -152,7 +198,7 @@ theorem formalSeries_eq_zero_iff {f : Hom W₁.toAffine W₂.toAffine} :
   · simp
   · simp [φ.formalSeries_ne_zero, ofIsogeny_ne_zero]
 
-/-- **A morphism is uniquely determined by its formal power series.** -/
+/-- *A morphism is uniquely determined by its formal power series.* -/
 theorem formalSeries_injective :
     Function.Injective (formalSeries (W₁ := W₁) (W₂ := W₂)) := by
   intro f g h
@@ -200,9 +246,10 @@ private noncomputable def evalFormalPoint (f : Hom W₁.toAffine W₂.toAffine) 
     .of_constantCoeff_zero
       (PowerSeries.constantCoeff_subst_eq_zero hq _ f.constantCoeff_formalSeries)⟩
 
-/-- Evaluating `f.tautologicalPoint` along
-`(mvSubstAlgHom KK hq hq0).comp W₁.functionFieldLaurentExpansion` for a nonzero parameter `q` with
-zero constant coefficient gives the formal point `f.formalSeries(q)`. -/
+/-- Evaluating {lean}`f.tautologicalPoint` along
+{lean}`(TauCeti.LaurentSeries.mvSubstAlgHom KK hq hq0).comp W₁.functionFieldLaurentExpansion` for a
+nonzero parameter {lean}`q` with zero constant coefficient gives the formal point
+{lean}`PowerSeries.subst q f.formalSeries`. -/
 private theorem map_mvSubstAlgHom_tautologicalPoint [W₂.IsElliptic] {σ : Type*} (KK : Type*)
     [Field KK] [DecidableEq KK] [Algebra K KK] [Algebra (MvPowerSeries σ K) KK]
     [IsScalarTower K (MvPowerSeries σ K) KK] [FaithfulSMul (MvPowerSeries σ K) KK]
@@ -232,7 +279,7 @@ section Additivity
 
 variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₂.IsElliptic]
 
-/-- The formal point `(f.formalSeries, _)` in `(formalGroup W₂).Point Unit`. -/
+/-- The formal point {lean}`(f.formalSeries, _)` in {lean}`(formalGroup W₂).Point Unit`. -/
 private noncomputable def formalPointFun (f : Hom W₁.toAffine W₂.toAffine) :
     (formalGroup W₂).Point Unit :=
   ⟨f.formalSeries, PowerSeries.HasSubst.of_constantCoeff_zero' f.constantCoeff_formalSeries⟩
@@ -251,8 +298,8 @@ private theorem map_unitLaurent_tautologicalPoint
   exact Subtype.ext
     (by simp only [evalFormalPoint, formalPointFun, ← PowerSeries.X_apply, PowerSeries.X_subst])
 
-/-- **Sending a morphism `f : Hom W₁ W₂` into an elliptic curve `W₂` to its formal power series is
-an additive group homomorphism** into `(formalGroup W₂).Point Unit`. -/
+/-- *Sending a morphism $`f : \operatorname{Hom} W_1 W_2` into an elliptic curve {lean}`W₂` to its
+formal power series is an additive group homomorphism* into {lean}`(formalGroup W₂).Point Unit`. -/
 noncomputable def formalPointAddHom :
     Hom W₁.toAffine W₂.toAffine →+ (formalGroup W₂).Point Unit where
   toFun := formalPointFun
@@ -273,29 +320,29 @@ theorem formalPointAddHom_id (W : WeierstrassCurve K) [W.IsElliptic] :
     formalPointAddHom (Hom.id W.toAffine) = (formalGroup W).tautologicalPoint :=
   Subtype.ext ((formalSeries_id W).trans (formalGroup W).val_tautologicalPoint.symm)
 
-/-- **`formalPointAddHom` is injective** for morphisms into an elliptic curve `W₂`. -/
+/-- *{name}`formalPointAddHom` is injective* for morphisms into an elliptic curve {lean}`W₂`. -/
 theorem formalPointAddHom_injective :
     Function.Injective (formalPointAddHom (W₁ := W₁) (W₂ := W₂)) :=
   (injective_iff_map_eq_zero _).mpr fun _ hf ↦
     formalSeries_eq_zero_iff.mp (congrArg Subtype.val hf)
 
-/-- **The formal series of a sum of morphisms into an elliptic curve is the formal-group sum of
-their formal series** (Silverman IV.4). -/
+/-- *The formal series of a sum of morphisms into an elliptic curve is the formal-group sum of
+their formal series* (Silverman IV.4). -/
 theorem formalSeries_add (f g : Hom W₁.toAffine W₂.toAffine) :
     (f + g).formalSeries =
       MvPowerSeries.subst ![f.formalSeries, g.formalSeries] (formalGroup W₂).toPowerSeries := by
   simpa only [val_formalPointAddHom, FormalGroup.add_apply] using
     congrArg Subtype.val (_root_.map_add formalPointAddHom f g)
 
-/-- **The formal series of `-f` for a morphism into an elliptic curve is the formal-group inverse
-evaluated at `f.formalSeries`.** -/
+/-- *The formal series of $`-f` for a morphism into an elliptic curve is the formal-group inverse
+evaluated at {lean}`f.formalSeries`.* -/
 theorem formalSeries_neg (f : Hom W₁.toAffine W₂.toAffine) :
     (-f).formalSeries = PowerSeries.subst f.formalSeries (formalGroup W₂).addInvX := by
   simpa only [val_formalPointAddHom, FormalGroup.neg_apply] using
     congrArg Subtype.val (_root_.map_neg formalPointAddHom f)
 
-/-- **The formal series of `f - g` for morphisms into an elliptic curve is the formal-group sum of
-`f.formalSeries` and `(formalGroup W₂).addInvX(g.formalSeries)`.** -/
+/-- *The formal series of $`f - g` for morphisms into an elliptic curve is the formal-group sum of
+{lean}`f.formalSeries` and {lean}`PowerSeries.subst g.formalSeries (formalGroup W₂).addInvX`.* -/
 theorem formalSeries_sub (f g : Hom W₁.toAffine W₂.toAffine) :
     (f - g).formalSeries =
       MvPowerSeries.subst ![f.formalSeries,
@@ -303,16 +350,16 @@ theorem formalSeries_sub (f g : Hom W₁.toAffine W₂.toAffine) :
         (formalGroup W₂).toPowerSeries := by
   rw [sub_eq_add_neg, formalSeries_add, formalSeries_neg]
 
-/-- **The formal series of `n • f` (`n : ℕ`) for a morphism into an elliptic curve is
-`[n]_{formalGroup W₂}(f.formalSeries)`.** -/
+/-- *The formal series of $`n \cdot f` ($`n : \mathbb{N}`) for a morphism into an elliptic curve is
+$`[n]_{\operatorname{formalGroup}(W_2)}(\operatorname{formalSeries}(f))`.* -/
 theorem formalSeries_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).formalSeries = PowerSeries.subst f.formalSeries ((formalGroup W₂).nsmulSeries n) := by
   have h := congrArg Subtype.val (_root_.map_nsmul formalPointAddHom n f)
   rwa [val_formalPointAddHom, ← (formalGroup W₂).subst_nsmulSeries (formalPointAddHom f) n,
     val_formalPointAddHom] at h
 
-/-- **The formal series of `n • f` (`n : ℤ`) for a morphism into an elliptic curve is
-`[n]_{formalGroup W₂}(f.formalSeries)`.** -/
+/-- *The formal series of $`n \cdot f` ($`n : \mathbb{Z}`) for a morphism into an elliptic curve is
+$`[n]_{\operatorname{formalGroup}(W_2)}(\operatorname{formalSeries}(f))`.* -/
 theorem formalSeries_zsmul (n : ℤ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).formalSeries = PowerSeries.subst f.formalSeries ((formalGroup W₂).zsmulSeries n) := by
   have h := congrArg Subtype.val (_root_.map_zsmul formalPointAddHom n f)
@@ -327,8 +374,8 @@ section MulByInt
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- **For an elliptic curve `W`, the formal series of the multiplication-by-`n` isogeny `[n]` is
-the formal-group multiplication series `(formalGroup W).zsmulSeries n`.** -/
+/-- *For an elliptic curve {lean}`W`, the formal series of the multiplication-by-{lean}`n` isogeny
+$`[n]` is the formal-group multiplication series {lean}`(formalGroup W).zsmulSeries n`.* -/
 @[simp]
 theorem formalSeries_mulByIntIsogeny {n : ℤ} (hn : psiFunctionField W.toAffine n ≠ 0) :
     (mulByIntIsogeny W.toAffine hn).formalSeries = (formalGroup W).zsmulSeries n := by
@@ -336,8 +383,8 @@ theorem formalSeries_mulByIntIsogeny {n : ℤ} (hn : psiFunctionField W.toAffine
   rwa [Hom.formalSeries_ofIsogeny, Hom.formalSeries_zsmul, Hom.formalSeries_id,
     PowerSeries.X_subst] at hs
 
-/-- **For an elliptic curve `W` and a nonzero natural number `n`, the formal series of `[n]` is
-`(formalGroup W).nsmulSeries n`.** -/
+/-- *For an elliptic curve {lean}`W` and a nonzero natural number {lean}`n`, the formal series of
+$`[n]` is {lean}`(formalGroup W).nsmulSeries n`.* -/
 theorem formalSeries_mulByIntIsogenyOfNeZero_natCast {n : ℕ} (hn : n ≠ 0) :
     (mulByIntIsogenyOfNeZero W.toAffine (n := n) (mod_cast hn)).formalSeries =
       (formalGroup W).nsmulSeries n := by
@@ -371,9 +418,10 @@ private theorem pointMap_ofIsogeny_mvPowerSeriesPointHom_of_ne_zero [W₁.IsElli
   exact (Hom.pointMap_map_algebraMap_map_genericPoint (Hom.ofIsogeny φ) ev).trans
     (Hom.map_mvSubstAlgHom_tautologicalPoint KK (Hom.ofIsogeny φ) hq hq0)
 
-/-- **The formal-group homomorphism attached to an isogeny** `φ : W₁ → W₂` to an elliptic curve:
-`φ.formalSeries` satisfies `φ.formalSeries((formalGroup W₁)(X, Y)) =
-(formalGroup W₂)(φ.formalSeries(X), φ.formalSeries(Y))` (Silverman IV.2, IV.4). -/
+/-- *The formal-group homomorphism attached to an isogeny* $`\varphi : W_1 \to W_2` to an elliptic
+curve: {lean}`φ.formalSeries` satisfies
+$`\operatorname{formalSeries}(\varphi)(\operatorname{formalGroup}(W_1)(X, Y)) = \operatorname{formalGroup}(W_2)(\operatorname{formalSeries}(\varphi)(X), \operatorname{formalSeries}(\varphi)(Y))`
+(Silverman IV.2, IV.4). -/
 noncomputable def formalGroupHom [W₂.IsElliptic] (φ : Isogeny W₁.toAffine W₂.toAffine) :
     FormalGroupHom (formalGroup W₁) (formalGroup W₂) :=
   FormalGroupHom.ofHomDefectEqZero φ.constantCoeff_formalSeries <| by
@@ -417,7 +465,7 @@ theorem formalGroupHom_toPowerSeries [W₂.IsElliptic] (φ : Isogeny W₁.toAffi
     φ.formalGroupHom.toPowerSeries = φ.formalSeries :=
   FormalGroupHom.ofHomDefectEqZero_toPowerSeries _ _
 
-/-- **An isogeny to an elliptic curve is uniquely determined by its formal-group homomorphism.** -/
+/-- *An isogeny to an elliptic curve is uniquely determined by its formal-group homomorphism.* -/
 theorem formalGroupHom_injective [W₂.IsElliptic] :
     Function.Injective (formalGroupHom (W₁ := W₁) (W₂ := W₂)) := fun _ _ h ↦
   formalSeries_injective <| by
@@ -429,8 +477,8 @@ theorem formalGroupHom_inj [W₂.IsElliptic] {φ ψ : Isogeny W₁.toAffine W₂
     φ.formalGroupHom = ψ.formalGroupHom ↔ φ = ψ :=
   formalGroupHom_injective.eq_iff
 
-/-- **Evaluating a base-changed isogeny on a power-series formal point pushes the formal point
-forward along `φ.formalGroupHom`.** -/
+/-- *Evaluating a base-changed isogeny on a power-series formal point pushes the formal point
+forward along {lean}`φ.formalGroupHom`.* -/
 theorem pointMap_ofIsogeny_mvPowerSeriesPointHom [W₁.IsElliptic] [W₂.IsElliptic] {σ : Type*}
     (KK : Type*) [Field KK] [DecidableEq KK] [Algebra K KK] [Algebra (MvPowerSeries σ K) KK]
     [IsScalarTower K (MvPowerSeries σ K) KK] [FaithfulSMul (MvPowerSeries σ K) KK]
@@ -448,8 +496,8 @@ theorem pointMap_ofIsogeny_mvPowerSeriesPointHom [W₁.IsElliptic] [W₂.IsEllip
     congr 1
     exact Subtype.ext (by simp [FormalGroupHom.applyPoint_val, Hom.evalFormalPoint])
 
-/-- **Postcomposing `f : Hom W₁ W₂` with an isogeny `ψ : W₂ → W₃` between elliptic curves acts on
-`Hom.formalPointAddHom` via `ψ.formalGroupHom.applyPoint`.** -/
+/-- *Postcomposing {lean}`f : Hom W₁ W₂` with an isogeny $`\psi : W_2 \to W_3` between elliptic
+curves acts on {name}`Hom.formalPointAddHom` via {lean}`ψ.formalGroupHom.applyPoint`.* -/
 @[simp]
 theorem Hom.formalPointAddHom_ofIsogeny_comp [W₂.IsElliptic] [W₃.IsElliptic]
     (ψ : Isogeny W₂.toAffine W₃.toAffine) (f : Hom W₁.toAffine W₂.toAffine) :
@@ -470,16 +518,16 @@ theorem formalGroupHom_comp [W₂.IsElliptic] [W₃.IsElliptic]
   ext : 1
   simp
 
-/-- **For an elliptic curve `W`, the formal-group homomorphism of `[-1]` is
-`(formalGroup W).zsmulHom (-1)`.** -/
+/-- *For an elliptic curve {lean}`W`, the formal-group homomorphism of $`[-1]` is
+{lean}`(formalGroup W).zsmulHom (-1)`.* -/
 @[simp]
 theorem formalGroupHom_negIsogeny (W : WeierstrassCurve K) [W.IsElliptic] :
     (negIsogeny W.toAffine).formalGroupHom = (formalGroup W).zsmulHom (-1) := by
   ext : 1
   simp
 
-/-- **For an elliptic curve `W`, the formal-group homomorphism of `[n]` is
-`(formalGroup W).zsmulHom n`.** -/
+/-- *For an elliptic curve {lean}`W`, the formal-group homomorphism of $`[n]` is
+{lean}`(formalGroup W).zsmulHom n`.* -/
 -- Covers `mulByIntIsogenyOfNeZero` as well, since it is an `abbrev` for `mulByIntIsogeny`.
 @[simp]
 theorem formalGroupHom_mulByIntIsogeny (W : WeierstrassCurve K) [W.IsElliptic] {n : ℤ}
@@ -488,8 +536,8 @@ theorem formalGroupHom_mulByIntIsogeny (W : WeierstrassCurve K) [W.IsElliptic] {
   ext : 1
   simp
 
-/-- **For an elliptic curve `W` and a nonzero natural number `n`, the formal-group homomorphism
-of `[n]` is `(formalGroup W).nsmulHom n`.** -/
+/-- *For an elliptic curve {lean}`W` and a nonzero natural number {lean}`n`, the formal-group
+homomorphism of $`[n]` is {lean}`(formalGroup W).nsmulHom n`.* -/
 theorem formalGroupHom_mulByIntIsogenyOfNeZero_natCast (W : WeierstrassCurve K) [W.IsElliptic]
     {n : ℕ} (hn : n ≠ 0) :
     (mulByIntIsogenyOfNeZero W.toAffine (n := n) (mod_cast hn)).formalGroupHom =
@@ -501,8 +549,8 @@ namespace Hom
 
 variable [W₂.IsElliptic]
 
-/-- **Every morphism `f : W₁ → W₂` to an elliptic curve induces a homomorphism of formal group
-laws**, the zero homomorphism for the zero morphism and `Isogeny.formalGroupHom` on an isogeny
+/-- *Every morphism $`f : W_1 \to W_2` to an elliptic curve induces a homomorphism of formal group
+laws*, the zero homomorphism for the zero morphism and {name}`Isogeny.formalGroupHom` on an isogeny
 (Silverman IV.4). -/
 noncomputable def formalGroupHom (f : Hom W₁.toAffine W₂.toAffine) :
     FormalGroupHom (formalGroup W₁) (formalGroup W₂) :=
@@ -517,8 +565,8 @@ theorem formalGroupHom_toPowerSeries (f : Hom W₁.toAffine W₂.toAffine) :
     f.formalGroupHom.toPowerSeries = f.formalSeries :=
   FormalGroupHom.ofHomDefectEqZero_toPowerSeries _ _
 
-/-- **A morphism to an elliptic curve is uniquely determined by its formal-group
-homomorphism.** -/
+/-- *A morphism to an elliptic curve is uniquely determined by its formal-group
+homomorphism.* -/
 theorem formalGroupHom_injective :
     Function.Injective (formalGroupHom (W₁ := W₁) (W₂ := W₂)) := fun _ _ h ↦
   formalSeries_injective <| by
@@ -550,23 +598,23 @@ theorem formalGroupHom_comp [W₃.IsElliptic] (g : Hom W₂.toAffine W₃.toAffi
   ext : 1
   simp
 
-/-- **Negating a morphism composes its formal-group homomorphism with `[-1]` on the target.** -/
+/-- *Negating a morphism composes its formal-group homomorphism with $`[-1]` on the target.* -/
 @[simp]
 theorem formalGroupHom_neg (f : Hom W₁.toAffine W₂.toAffine) :
     (-f).formalGroupHom = ((formalGroup W₂).zsmulHom (-1)).comp f.formalGroupHom := by
   ext : 1
   simp [formalSeries_neg]
 
-/-- **Natural scalar multiplication of a morphism composes its formal-group homomorphism with
-`[n]` on the target.** -/
+/-- *Natural scalar multiplication of a morphism composes its formal-group homomorphism with
+$`[n]` on the target.* -/
 @[simp]
 theorem formalGroupHom_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).formalGroupHom = ((formalGroup W₂).nsmulHom n).comp f.formalGroupHom := by
   ext : 1
   simp [formalSeries_nsmul]
 
-/-- **Integer scalar multiplication of a morphism composes its formal-group homomorphism with
-`[n]` on the target.** -/
+/-- *Integer scalar multiplication of a morphism composes its formal-group homomorphism with
+$`[n]` on the target.* -/
 @[simp]
 theorem formalGroupHom_zsmul (n : ℤ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).formalGroupHom = ((formalGroup W₂).zsmulHom n).comp f.formalGroupHom := by
@@ -580,8 +628,8 @@ theorem formalGroupHom_zero_applyPoint {σ : Type*} (x : (formalGroup W₁).Poin
   apply Subtype.ext
   simp [FormalGroup.zero_apply]
 
-/-- **A sum of morphisms acts on formal power-series points by addition in
-`formalGroup W₂`.** -/
+/-- *A sum of morphisms acts on formal power-series points by addition in
+{lean}`formalGroup W₂`.* -/
 @[simp]
 theorem formalGroupHom_add_applyPoint (f g : Hom W₁.toAffine W₂.toAffine) {σ : Type*}
     (x : (formalGroup W₁).Point σ) :
@@ -616,7 +664,7 @@ theorem formalGroupHom_sub_applyPoint (f g : Hom W₁.toAffine W₂.toAffine) {�
 
 end Hom
 
-/-- **A separable isogeny to an elliptic curve induces an isomorphism of formal group laws.** -/
+/-- *A separable isogeny to an elliptic curve induces an isomorphism of formal group laws.* -/
 noncomputable def formalGroupIso [W₂.IsElliptic] (φ : Isogeny W₁.toAffine W₂.toAffine)
     [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.toAffine.FunctionField] :
     FormalGroupIso (formalGroup W₁) (formalGroup W₂) :=

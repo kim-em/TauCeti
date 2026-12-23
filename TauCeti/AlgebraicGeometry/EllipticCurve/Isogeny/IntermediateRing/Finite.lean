@@ -9,45 +9,60 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.B
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
 import TauCeti.RingTheory.IntegralClosure.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intermediate ring is module-finite over the target coordinate ring
 
-`φ.intermediateRing` is a finite `W₂.CoordinateRing`-module, with no normality or separability
-hypothesis. This is the finiteness that the relative ideal norm — and through it `pushClass` and
-the induced map on points — needs, including for Frobenius.
+the intermediate ring of $`\varphi` is a finite the coordinate ring of $`W_2`-module, with no
+normality or separability hypothesis. This is the finiteness that the relative ideal norm — and
+through it the pushforward of divisor classes and the induced map on points — needs, including for
+Frobenius.
 
-The target coordinate ring is finite over `F[X]`, and `W₁.FunctionField` is finite over the
-fraction field of `F[X]`: first through `W₂.FunctionField`, then through the finite extension an
-isogeny induces. Since `φ.intermediateRing` is the integral closure of `W₂.CoordinateRing`, it is
-also the integral closure of `F[X]`. The separability-free normalization theorem
-`TauCeti.IsIntegralClosure.finite_polynomial` makes it finite over `F[X]`, hence over the target
-coordinate ring.
+The target coordinate ring is finite over $`F[X]`, and the function field of $`W_1` is finite over
+the fraction field of $`F[X]`: first through the function field of $`W_2`, then through the finite
+extension an isogeny induces. Since the intermediate ring
+{name (full := TauCeti.Isogeny.intermediateRing)}`Isogeny.intermediateRing` of $`\varphi` is the
+integral closure of the coordinate ring
+{name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2`, it is also the
+integral closure of $`F[X]`. The separability-free
+normalization theorem {name}`TauCeti.IsIntegralClosure.finite_polynomial` makes it finite over
+$`F[X]`, hence over the target coordinate ring.
 
 ## Main results
 
-* `TauCeti.Isogeny.moduleFinite_intermediateRing`: `φ.intermediateRing` is module-finite over
-  `W₂.CoordinateRing` for every isogeny.
+* {forward}`TauCeti.Isogeny.moduleFinite_intermediateRing`: the intermediate ring
+  {name (full := TauCeti.Isogeny.intermediateRing)}`Isogeny.intermediateRing` of
+  $`\varphi : W_1 \to W_2` is module-finite over the coordinate ring
+  {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2`, for every
+  isogeny.
 
 ## Design
 
 The result is stated for arbitrary algebra structures whose structure maps are the pullback,
-matching `Isogeny.degree_eq_finrank`, rather than for one fixed choice: registering such a
-structure globally would be a diamond, since different isogenies induce different ones. A consumer
-produces the `W₂.CoordinateRing`-structure on the intermediate ring from the bundled
-`φ.pullbackToIntermediateRing` — `letI := φ.pullbackToIntermediateRing.toAlgebra` — which is why
-`IntermediateRing/Basic.lean` corestricts the pullback rather than registering an instance.
+matching {name (full := TauCeti.Isogeny.degree_eq_finrank)}`Isogeny.degree_eq_finrank`, rather than
+for one fixed choice: registering such a structure globally would be a diamond, since different
+isogenies induce different ones. A consumer produces the structure of an algebra over the coordinate
+ring {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2` on the
+intermediate ring from the bundled
+{name (full := TauCeti.Isogeny.pullbackToIntermediateRing)}`Isogeny.pullbackToIntermediateRing` —
+{tactic}`letI := φ.pullbackToIntermediateRing.toAlgebra` — which is why
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Basic` corestricts the
+pullback rather than registering an instance.
 
-That `letI` supplies the `Algebra` but not the `IsScalarTower` this theorem also takes, so it is
-not by itself the whole setup. `Isogeny.isScalarTower_intermediateRing` supplies the tower from the
-same corestriction, and the two together are what a caller needs.
+That {tactic}`letI` supplies the {name}`Algebra` but not the {name}`IsScalarTower` this theorem also
+takes, so it is not by itself the whole setup.
+{name (full := TauCeti.Isogeny.isScalarTower_intermediateRing)}`Isogeny.isScalarTower_intermediateRing`
+supplies the tower from the same corestriction, and the two together are what a caller needs.
 
 ## Provenance
 
-The conclusion follows D. K. Angdinata's `Isogeny.lean`, Apache-2.0, supplied by the author on
-2026-09-07, declaration `intermediateRingFinite`. That proof chooses a separating coordinate on
-the source. The proof here instead uses the target's fixed coordinate line and the general
-separability-free finite-normalization theorem, so it needs no coordinate case split.
+The conclusion follows D. K. Angdinata's isogeny file, Apache-2.0, supplied by the author on
+2026-09-07, declaration for the finiteness of the intermediate ring. That proof chooses a separating
+coordinate on the source. The proof here instead uses the target's fixed coordinate line and the
+general separability-free finite-normalization theorem, so it needs no coordinate case split.
 -/
 
 public section
@@ -60,7 +75,7 @@ namespace Isogeny
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **The intermediate ring is module-finite over the target coordinate ring.** No normality or
+/-- *The intermediate ring is module-finite over the target coordinate ring.* No normality or
 separability hypothesis is needed, so this includes inseparable isogenies such as Frobenius. -/
 theorem moduleFinite_intermediateRing (φ : Isogeny W₁ W₂)
     [Algebra W₂.CoordinateRing W₁.FunctionField]

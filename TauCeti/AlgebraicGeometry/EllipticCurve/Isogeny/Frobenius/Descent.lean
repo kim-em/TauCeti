@@ -9,15 +9,18 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.BaseChan
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.FixedField
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Descent
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius descent of isogenies
 
-`TauCeti.Isogeny.existsUnique_map_eq_iff_baseChangeFrobenius_comp_eq` characterizes unique
+{forward}`TauCeti.Isogeny.existsUnique_map_eq_iff_baseChangeFrobenius_comp_eq` characterizes unique
 descent to a finite ground field by intertwining the base-changed Frobenius isogenies of the
 source and target. It uses the Frobenius pullback identity and descent of fixed coefficients
-in the function-field basis `{1, y}`. The extension need not be algebraic. See
-[J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.
+in the function-field basis $`\{1, y\}`. The extension need not be algebraic. See
+{cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.2.
 -/
 
 public section

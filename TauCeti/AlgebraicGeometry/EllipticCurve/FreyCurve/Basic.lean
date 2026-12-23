@@ -11,91 +11,105 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantI
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
 -- Proof-only: coprimality of `A B (A + B)` and `A² + A B + B²`.
 import TauCeti.RingTheory.Coprime.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frey–Hellegouarch curve
 
-For elements `A` and `B` of a commutative ring, the **Frey–Hellegouarch curve** is
+For elements $`A` and $`B` of a commutative ring, the *Frey–Hellegouarch curve* is
 
-  `y² = x (x - A) (x + B)`,
+  $`y^2 = x (x - A) (x + B)`,
 
-that is `a₂ = B - A`, `a₄ = -A B` and `a₁ = a₃ = a₆ = 0`. Its discriminant and `c₄` are
+that is $`a_2 = B - A`, $`a_4 = -A B` and $`a_1 = a_3 = a_6 = 0`. Its discriminant and $`c_4` are
 
-  `Δ = 16 A² B² (A + B)²`,  `c₄ = 16 (A² + A B + B²)`,
+  $`\Delta = 16 A^2 B^2 (A + B)^2`,  $`c_4 = 16 (A^2 + A B + B^2)`,
 
-so over a field of characteristic not `2` it is elliptic exactly when `A`, `B` and `A + B` are
-nonzero. Applied to a solution `aᵖ + bᵖ + cᵖ = 0` of Fermat's equation with `A = aᵖ` and `B = bᵖ`,
-its three roots `0`, `A` and `-B` differ by `aᵖ`, `bᵖ` and `cᵖ`; this is the curve of Frey's
-approach to Fermat's Last Theorem.
+so over a field of characteristic not $`2` it is elliptic exactly when $`A`, $`B` and $`A + B` are
+nonzero. Applied to a solution $`a^p + b^p + c^p = 0` of Fermat's equation with $`A = a^p` and
+$`B = b^p`, its three roots $`0`, $`A` and $`-B` differ by $`a^p`, $`b^p` and $`c^p`; this is the
+curve of Frey's approach to Fermat's Last Theorem.
 
-At `2` the equation above is not the one to reduce: `16` divides both `c₄` and `Δ`. When
-`A ≡ -1 (mod 4)` and `16 ∣ B`, the substitution `x = 4 x'`, `y = 8 y' + 4 x'` divides `c₄` by `2⁴`
-and `Δ` by `2¹²`, and gives the equation `freyCurveModel α β`, where `A = 4 α - 1` and `B = 16 β`:
+At $`2` the equation above is not the one to reduce: $`16` divides both $`c_4` and $`\Delta`. When
+$`A \equiv -1 (\operatorname{mod}(4))` and $`16 \mid B`, the substitution $`x = 4 x'`,
+$`y = 8 y' + 4 x'` divides $`c_4` by $`2^4` and $`\Delta` by $`2^{12}`, and gives the equation
+$`\operatorname{freyCurveModel}(\alpha, \beta)`, where $`A = 4 \alpha - 1` and $`B = 16 \beta`:
 
-  `y² + x y = x³ + (4 β - α) x² - (4 α - 1) β x`,
+  $`y^2 + x y = x^3 + (4 \beta - \alpha) x^2 - (4 \alpha - 1) \beta x`,
 
-whose `c₄` is `A² + A B + B²` and whose discriminant is `(A β (A + B))² = A² B² (A + B)² / 2⁸`.
-If moreover `A` and `B` are coprime, these two are coprime, so at every prime one of them is a
-unit: the model is globally minimal and every reduction is good or multiplicative. Over a Dedekind
-domain `O` with fraction field `F`, when the Frey curve is elliptic over `F`, it is therefore
-semistable, with minimal discriminant ideal `(A² B² (A + B)² / 2⁸)`.
+whose $`c_4` is $`A^2 + A B + B^2` and whose discriminant is
+$`(A \beta (A + B))^2 = A^2 B^2 (A + B)^2 / 2^8`. If moreover $`A` and $`B` are coprime, these two
+are coprime, so at every prime one of them is a unit: the model is globally minimal and every
+reduction is good or multiplicative. Over a Dedekind domain $`O` with fraction field $`F`, when the
+Frey curve is elliptic over $`F`, it is therefore semistable, with minimal discriminant ideal
+$`(A^2 B^2 (A + B)^2 / 2^8)`.
 
-For Fermat's equation, the hypotheses on `A` and `B` can always be arranged. Exactly one of `a`,
-`b`, `c` is even, and permuting the triple puts it in the `b` position; the other two have `p`-th
-powers summing to `0` modulo `4`, so one of them has `p`-th power `≡ -1 (mod 4)`, and swapping
-the odd entries if necessary puts it in the `a` position. Then `A = aᵖ ≡ -1 (mod 4)` and, for
-`p ≥ 4`, `16 ∣ B = bᵖ`.
+For Fermat's equation, the hypotheses on $`A` and $`B` can always be arranged. Exactly one of $`a`,
+$`b`, $`c` is even, and permuting the triple puts it in the $`b` position; the other two have
+$`p`-th powers summing to $`0` modulo $`4`, so one of them has $`p`-th power
+$`\equiv -1 (\operatorname{mod}(4))`, and swapping the odd entries if necessary puts it in the $`a`
+position. Then $`A = a^p \equiv -1 (\operatorname{mod}(4))` and, for $`p \ge 4`, $`16 \mid B = b^p`.
 
 ## Main definitions
 
-* `TauCeti.freyCurve A B`: the Weierstrass curve `y² = x (x - A) (x + B)` over a commutative ring.
-* `TauCeti.freyCurveModel α β`: the equation `y² + x y = x³ + (4 β - α) x² - (4 α - 1) β x`, the
-  integral model at `2` of `freyCurve (4 α - 1) (16 β)`.
+* {forward}`TauCeti.freyCurve` $`A` $`B`: the Weierstrass curve $`y^2 = x (x - A) (x + B)` over a
+  commutative ring.
+* {forward}`TauCeti.freyCurveModel` $`\alpha` $`\beta`: the equation
+  $`y^2 + x y = x^3 + (4 \beta - \alpha) x^2 - (4 \alpha - 1) \beta x`, the integral model at $`2`
+  of $`\operatorname{freyCurve}(4 \alpha - 1, 16 \beta)`.
 
 ## Main results
 
-* `TauCeti.freyCurve_Δ` and `TauCeti.freyCurve_c₄`: `Δ = 16 A² B² (A + B)²` and
-  `c₄ = 16 (A² + A B + B²)`; `TauCeti.freyCurve_Δ_eq_mul_sq` writes `Δ = 16 (A B (A + B))²`.
-* `TauCeti.isElliptic_freyCurve_iff` and `TauCeti.isElliptic_freyCurve_iff_ne_zero`: the curve is
-  elliptic exactly when `2`, `A`, `B` and `A + B` are units, respectively, over a field of
-  characteristic not `2`, nonzero.
-* `TauCeti.isElliptic_baseChange_freyCurve`: the Frey curve of integers `A` and `B` is elliptic
-  over `ℚ` when `A B (A + B) ≠ 0`.
-* `TauCeti.freyCurve_j`: its `j`-invariant is `256 (A² + A B + B²)³ / (A² B² (A + B)²)`.
-* `TauCeti.smul_freyCurve_eq_freyCurveModel`: the change of variables `x = 4 x'`,
-  `y = 8 y' + 4 x'` carries `freyCurve (4 α - 1) (16 β)` to `freyCurveModel α β`.
-* `TauCeti.freyCurve_Δ_notMem_or_c₄_notMem`: for coprime `A` and `B`, a prime not containing `2`
-  does not contain both the discriminant and the `c₄` of the Frey curve.
-* `TauCeti.isGlobalMinimal_baseChange_freyCurveModel`: for coprime `A` and `B`, this model is
-  globally minimal over a Dedekind domain, when it is elliptic over the fraction field.
-* `TauCeti.isSemistable_freyCurve` and `TauCeti.minimalDiscriminantIdeal_freyCurve`: if `A` and
-  `B` are coprime, `A ≡ -1 (mod 4)`, `16 ∣ B` and the Frey curve is elliptic over the fraction
-  field, it is semistable with minimal discriminant ideal `(A² B² (A + B)² / 2⁸)`.
-* `TauCeti.isGlobalMinimal_baseChange_freyCurve` and
-  `TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`: over `ℤ`, if `A` and `B` are coprime and
-  `16 ∤ A B (A + B)`, the equation `y² = x (x - A) (x + B)` itself is globally minimal, since
-  `2¹²` does not divide its discriminant (`TauCeti.two_pow_twelve_dvd_freyCurve_Δ_iff`), and its
-  minimal discriminant is `16 (A B (A + B))²`.
-* `TauCeti.pow_modEq_neg_one_or_pow_modEq_neg_one`: if `xᵖ + eᵖ + yᵖ = 0` with `e` even, `x`
-  coprime to `e` and `p ≥ 2`, then `xᵖ` or `yᵖ` is `-1` modulo `4`.
-* `TauCeti.exists_perm_two_dvd_and_pow_modEq_neg_one`: a solution of `aᵖ + bᵖ + cᵖ = 0` with
-  `a` and `b` coprime and `p ≥ 2` can be permuted so that `b` is even and `aᵖ ≡ -1 (mod 4)`.
-* `TauCeti.isCoprime_of_gcd_eq_one_of_add_pow_eq_pow`: if `aⁿ + bⁿ = cⁿ` and `a`, `b`, `c` have
-  no common factor, then `a` and `b` are coprime.
-* `TauCeti.exists_isCoprime_and_mul_mul_add_eq_pow`: a solution of `aⁿ + bⁿ = cⁿ` with `a` and
-  `b` coprime and `n ≥ 5`, of either parity, gives coprime `A ≡ -1 (mod 4)` and `B` with
-  `32 ∣ B` and `A B (A + B) = (a b c)ⁿ`.
-* `TauCeti.isSemistable_freyCurve_pow` and `TauCeti.minimalDiscriminantIdeal_freyCurve_pow`: for
-  such a normalised solution with `p ≥ 4`, if the Frey curve of `(aᵖ, bᵖ)` is elliptic over `ℚ`,
-  it is semistable over `ℤ` with minimal discriminant `(a b c)^(2 p) / 2⁸`.
+* {forward}`TauCeti.freyCurve_Δ` and {forward}`TauCeti.freyCurve_c₄`:
+  $`\Delta = 16 A^2 B^2 (A + B)^2` and $`c_4 = 16 (A^2 + A B + B^2)`;
+  {forward}`TauCeti.freyCurve_Δ_eq_mul_sq` writes $`\Delta = 16 (A B (A + B))^2`.
+* {forward}`TauCeti.isElliptic_freyCurve_iff` and
+  {forward}`TauCeti.isElliptic_freyCurve_iff_ne_zero`: the curve is elliptic exactly when $`2`,
+  $`A`, $`B` and $`A + B` are units, respectively, over a field of characteristic not $`2`, nonzero.
+* {forward}`TauCeti.isElliptic_baseChange_freyCurve`: the Frey curve of integers $`A` and $`B` is
+  elliptic over $`\mathbb{Q}` when $`A B (A + B) \ne 0`.
+* {forward}`TauCeti.freyCurve_j`: its $`j`-invariant is
+  $`256 (A^2 + A B + B^2)^3 / (A^2 B^2 (A + B)^2)`.
+* {forward}`TauCeti.smul_freyCurve_eq_freyCurveModel`: the change of variables $`x = 4 x'`,
+  $`y = 8 y' + 4 x'` carries $`\operatorname{freyCurve}(4 \alpha - 1, 16 \beta)` to
+  $`\operatorname{freyCurveModel}(\alpha, \beta)`.
+* {forward}`TauCeti.freyCurve_Δ_notMem_or_c₄_notMem`: for coprime $`A` and $`B`, a prime not
+  containing $`2` does not contain both the discriminant and the $`c_4` of the Frey curve.
+* {forward}`TauCeti.isGlobalMinimal_baseChange_freyCurveModel`: for coprime $`A` and $`B`, this
+  model is globally minimal over a Dedekind domain, when it is elliptic over the fraction field.
+* {forward}`TauCeti.isSemistable_freyCurve` and
+  {forward}`TauCeti.minimalDiscriminantIdeal_freyCurve`: if $`A` and $`B` are coprime,
+  $`A \equiv -1 (\operatorname{mod}(4))`, $`16 \mid B` and the Frey curve is elliptic over the
+  fraction field, it is semistable with minimal discriminant ideal $`(A^2 B^2 (A + B)^2 / 2^8)`.
+* {forward}`TauCeti.isGlobalMinimal_baseChange_freyCurve` and
+  {forward}`TauCeti.minimalDiscriminantIdeal_freyCurve_of_not_dvd`: over $`\mathbb{Z}`, if $`A` and
+  $`B` are coprime and $`16 \nmid A B (A + B)`, the equation $`y^2 = x (x - A) (x + B)` itself is
+  globally minimal, since $`2^{12}` does not divide its discriminant
+  ({forward}`TauCeti.two_pow_twelve_dvd_freyCurve_Δ_iff`), and its minimal discriminant is
+  $`16 (A B (A + B))^2`.
+* {forward}`TauCeti.pow_modEq_neg_one_or_pow_modEq_neg_one`: if $`x^p + e^p + y^p = 0` with $`e`
+  even, $`x` coprime to $`e` and $`p \ge 2`, then $`x^p` or $`y^p` is $`-1` modulo $`4`.
+* {forward}`TauCeti.exists_perm_two_dvd_and_pow_modEq_neg_one`: a solution of $`a^p + b^p + c^p = 0`
+  with $`a` and $`b` coprime and $`p \ge 2` can be permuted so that $`b` is even and
+  $`a^p \equiv -1 (\operatorname{mod}(4))`.
+* {forward}`TauCeti.isCoprime_of_gcd_eq_one_of_add_pow_eq_pow`: if $`a^n + b^n = c^n` and $`a`,
+  $`b`, $`c` have no common factor, then $`a` and $`b` are coprime.
+* {forward}`TauCeti.exists_isCoprime_and_mul_mul_add_eq_pow`: a solution of $`a^n + b^n = c^n` with
+  $`a` and $`b` coprime and $`n \ge 5`, of either parity, gives coprime
+  $`A \equiv -1 (\operatorname{mod}(4))` and $`B` with $`32 \mid B` and $`A B (A + B) = (a b c)^n`.
+* {forward}`TauCeti.isSemistable_freyCurve_pow` and
+  {forward}`TauCeti.minimalDiscriminantIdeal_freyCurve_pow`: for such a normalised solution with
+  $`p \ge 4`, if the Frey curve of $`(a^p, b^p)` is elliptic over $`\mathbb{Q}`, it is semistable
+  over $`\mathbb{Z}` with minimal discriminant $`(a b c)^{2 p} / 2^8`.
 
 ## References
 
-* G. Frey, *Links between stable elliptic curves and certain Diophantine equations*, Ann. Univ.
+* G. Frey, _Links between stable elliptic curves and certain Diophantine equations_, Ann. Univ.
   Sarav. Ser. Math. 1 (1986), 1–40.
-* Y. Hellegouarch, *Points d'ordre 2pʰ sur les courbes elliptiques*, Acta Arith. 26 (1975),
+* Y. Hellegouarch, _Points d'ordre 2pʰ sur les courbes elliptiques_, Acta Arith. 26 (1975),
   253–263.
-* H. Darmon, F. Diamond, R. Taylor, *Fermat's Last Theorem*, in *Current Developments in
+* H. Darmon, F. Diamond, R. Taylor, _Fermat's Last Theorem_, in *Current Developments in
   Mathematics 1995*, International Press (1995), 1–154.
 -/
 
@@ -109,9 +123,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Frey–Hellegouarch curve** `y² = x (x - A) (x + B)`, that is `a₂ = B - A` and
-`a₄ = -A B`, the other coefficients being `0`. Its roots `0`, `A` and `-B` differ by `A`, `B` and
-`A + B`. -/
+/-- *The Frey–Hellegouarch curve* $`y^2 = x (x - A) (x + B)`, that is $`a_2 = B - A` and
+$`a_4 = -A B`, the other coefficients being $`0`. Its roots $`0`, {lean}`A` and $`-B` differ by
+{lean}`A`, {lean}`B` and $`A + B`. -/
 def freyCurve (A B : R) : WeierstrassCurve R where
   a₁ := 0
   a₂ := B - A
@@ -145,25 +159,25 @@ theorem freyCurve_b₈ : (freyCurve A B).b₈ = -(A ^ 2 * B ^ 2) := by
   simp [b₈]
   ring
 
-/-- The `c₄` of the Frey curve is `16 (A² + A B + B²)`. -/
+/-- The {name}`c₄` of the Frey curve is $`16 (A^2 + A B + B^2)`. -/
 @[simp]
 theorem freyCurve_c₄ : (freyCurve A B).c₄ = 16 * (A ^ 2 + A * B + B ^ 2) := by
   simp [c₄]
   ring
 
-/-- The `c₆` of the Frey curve is `-32 (B - A) (2 A + B) (A + 2 B)`. -/
+/-- The {name}`c₆` of the Frey curve is {lean}`-32 * (B - A) * (2 * A + B) * (A + 2 * B)`. -/
 @[simp]
 theorem freyCurve_c₆ : (freyCurve A B).c₆ = -32 * (B - A) * (2 * A + B) * (A + 2 * B) := by
   simp [c₆]
   ring
 
-/-- The discriminant of the Frey curve is `16 A² B² (A + B)²`. -/
+/-- The discriminant of the Frey curve is $`16 A^2 B^2 (A + B)^2`. -/
 @[simp]
 theorem freyCurve_Δ : (freyCurve A B).Δ = 16 * A ^ 2 * B ^ 2 * (A + B) ^ 2 := by
   simp [Δ]
   ring
 
-/-- The discriminant of the Frey curve is `16 (A B (A + B))²`. -/
+/-- The discriminant of the Frey curve is $`16 (A B (A + B))^2`. -/
 theorem freyCurve_Δ_eq_mul_sq : (freyCurve A B).Δ = 16 * (A * B * (A + B)) ^ 2 := by
   rw [freyCurve_Δ]
   ring
@@ -174,17 +188,18 @@ theorem map_freyCurve {S : Type*} [CommRing S] (f : R →+* S) :
     (freyCurve A B).map f = freyCurve (f A) (f B) := by
   ext <;> simp
 
-/-- **The Frey curve is elliptic exactly when `2`, `A`, `B` and `A + B` are units.** -/
+/-- *The Frey curve is elliptic exactly when $`2`, {lean}`A`, {lean}`B` and $`A + B` are units.* -/
 theorem isElliptic_freyCurve_iff :
     (freyCurve A B).IsElliptic ↔ IsUnit (2 : R) ∧ IsUnit A ∧ IsUnit B ∧ IsUnit (A + B) := by
   rw [isElliptic_iff, freyCurve_Δ, show (16 : R) = 2 ^ 4 by norm_num]
   simp only [IsUnit.mul_iff, isUnit_pow_iff (by norm_num : (4 : ℕ) ≠ 0),
     isUnit_pow_iff (by norm_num : (2 : ℕ) ≠ 0), and_assoc]
 
-/-- The Frey curve's equation at `2`: `y² + x y = x³ + (4 β - α) x² - (4 α - 1) β x`. When
-`A = 4 α - 1` and `B = 16 β`, it is obtained from `freyCurve A B` by `x = 4 x'`,
-`y = 8 y' + 4 x'` (`smul_freyCurve_eq_freyCurveModel`), its `c₄` is `A² + A B + B²` and its
-discriminant is `(A β (A + B))² = A² B² (A + B)² / 2⁸`. -/
+/-- The Frey curve's equation at $`2`:
+$`y^2 + x y = x^3 + (4 \beta - \alpha) x^2 - (4 \alpha - 1) \beta x`. When $`A = 4 \alpha - 1` and
+$`B = 16 \beta`, it is obtained from $`\operatorname{freyCurve}(A, B)` by $`x = 4 x'`,
+$`y = 8 y' + 4 x'` ({forward}`smul_freyCurve_eq_freyCurveModel`), its {name}`c₄` is
+$`A^2 + A B + B^2` and its discriminant is $`(A \beta (A + B))^2 = A^2 B^2 (A + B)^2 / 2^8`. -/
 def freyCurveModel (α β : R) : WeierstrassCurve R where
   a₁ := 1
   a₂ := 4 * β - α
@@ -200,16 +215,18 @@ variable (α β : R)
 @[simp] theorem freyCurveModel_a₄ : (freyCurveModel α β).a₄ = -((4 * α - 1) * β) := (rfl)
 @[simp] theorem freyCurveModel_a₆ : (freyCurveModel α β).a₆ = 0 := (rfl)
 
-/-- The `c₄` of `freyCurveModel α β` is `A² + A B + B²`, where `A = 4 α - 1` and `B = 16 β`;
-this is the `c₄` of `freyCurve A B` divided by `2⁴`. -/
+/-- The {name}`c₄` of {lean}`freyCurveModel α β` is $`A^2 + A B + B^2`, where $`A = 4 \alpha - 1`
+and $`B = 16 \beta`; this is the {name}`c₄` of $`\operatorname{freyCurve}(A, B)` divided by $`2^4`.
+-/
 @[simp]
 theorem freyCurveModel_c₄ : (freyCurveModel α β).c₄ =
     (4 * α - 1) ^ 2 + (4 * α - 1) * (16 * β) + (16 * β) ^ 2 := by
   simp [c₄, b₂, b₄]
   ring
 
-/-- The discriminant of `freyCurveModel α β` is `(A β (A + B))²`, where `A = 4 α - 1` and
-`B = 16 β`; this is the discriminant `16 A² B² (A + B)²` of `freyCurve A B` divided by `2¹²`.
+/-- The discriminant of {lean}`freyCurveModel α β` is $`(A \beta (A + B))^2`, where
+$`A = 4 \alpha - 1` and $`B = 16 \beta`; this is the discriminant $`16 A^2 B^2 (A + B)^2` of
+$`\operatorname{freyCurve}(A, B)` divided by $`2^{12}`.
 -/
 @[simp]
 theorem freyCurveModel_Δ : (freyCurveModel α β).Δ =
@@ -225,9 +242,10 @@ theorem map_freyCurveModel {S : Type*} [CommRing S] (f : R →+* S) :
 
 variable {α β}
 
-/-- **For coprime `A = 4 α - 1` and `B = 16 β`, the discriminant and `c₄` of `freyCurveModel α β`
-are coprime.** The discriminant `(A β (A + B))²` divides a power of `A B (A + B)`, which is coprime
-to `c₄ = A² + A B + B²` (`IsCoprime.mul_mul_add_sq_add_mul_add_sq`). -/
+/-- *For coprime $`A = 4 \alpha - 1` and $`B = 16 \beta`, the discriminant and {name}`c₄` of
+{lean}`freyCurveModel α β` are coprime.* The discriminant $`(A \beta (A + B))^2` divides a power of
+$`A B (A + B)`, which is coprime to $`c_4 = A^2 + A B + B^2`
+({name}`IsCoprime.mul_mul_add_sq_add_mul_add_sq`). -/
 theorem isCoprime_freyCurveModel_Δ_c₄ (h : IsCoprime (4 * α - 1) (16 * β)) :
     IsCoprime (freyCurveModel α β).Δ (freyCurveModel α β).c₄ := by
   have := h.mul_mul_add_sq_add_mul_add_sq
@@ -236,10 +254,10 @@ theorem isCoprime_freyCurveModel_Δ_c₄ (h : IsCoprime (4 * α - 1) (16 * β)) 
   rw [freyCurveModel_Δ, freyCurveModel_c₄]
   exact this.of_mul_left_right.pow_left
 
-/-- **Away from `2`, the Frey curve of a coprime pair has its discriminant or its `c₄` outside a
-prime.** Up to the factors `16`, the discriminant `16 (A B (A + B))²` and `c₄ = 16 (A² + A B + B²)`
-are coprime (`IsCoprime.mul_mul_add_sq_add_mul_add_sq`), so a prime not containing `2`
-does not contain both. -/
+/-- *Away from $`2`, the Frey curve of a coprime pair has its discriminant or its {name}`c₄` outside
+a prime.* Up to the factors $`16`, the discriminant $`16 (A B (A + B))^2` and
+$`c_4 = 16 (A^2 + A B + B^2)` are coprime ({name}`IsCoprime.mul_mul_add_sq_add_mul_add_sq`), so a
+prime not containing $`2` does not contain both. -/
 theorem freyCurve_Δ_notMem_or_c₄_notMem {A B : R} (hAB : IsCoprime A B) {P : Ideal R}
     [hP : P.IsPrime] (h2 : (2 : R) ∉ P) : (freyCurve A B).Δ ∉ P ∨ (freyCurve A B).c₄ ∉ P := by
   have h16 : (16 : R) ∉ P := fun h ↦ h2 (hP.mem_of_pow_mem 4 (by norm_num at h ⊢; exact h))
@@ -256,13 +274,14 @@ section Field
 
 variable {F : Type*} [Field F]
 
-/-- **Over a field of characteristic not `2`, the Frey curve is elliptic exactly when `A`, `B`
-and `A + B` are nonzero.** -/
+/-- *Over a field of characteristic not $`2`, the Frey curve is elliptic exactly when {lean}`A`,
+{lean}`B` and $`A + B` are nonzero.* -/
 theorem isElliptic_freyCurve_iff_ne_zero (h2 : (2 : F) ≠ 0) (A B : F) :
     (freyCurve A B).IsElliptic ↔ A ≠ 0 ∧ B ≠ 0 ∧ A + B ≠ 0 := by
   simp [isElliptic_freyCurve_iff, h2]
 
-/-- The `j`-invariant of the Frey curve is `256 (A² + A B + B²)³ / (A² B² (A + B)²)`. -/
+/-- The {name}`j`-invariant of the Frey curve is $`256 (A^2 + A B + B^2)^3 / (A^2 B^2 (A + B)^2)`.
+-/
 @[simp]
 theorem freyCurve_j (A B : F) [(freyCurve A B).IsElliptic] :
     (freyCurve A B).j = 256 * (A ^ 2 + A * B + B ^ 2) ^ 3 / (A ^ 2 * B ^ 2 * (A + B) ^ 2) := by
@@ -275,8 +294,8 @@ theorem freyCurve_j (A B : F) [(freyCurve A B).IsElliptic] :
   field_simp
   ring
 
-/-- **The change of variables `x = 4 x'`, `y = 8 y' + 4 x'` carries `freyCurve (4 α - 1) (16 β)`
-to `freyCurveModel α β`.** -/
+/-- *The change of variables $`x = 4 x'`, $`y = 8 y' + 4 x'` carries
+$`\operatorname{freyCurve}(4 \alpha - 1, 16 \beta)` to {lean}`freyCurveModel α β`.* -/
 theorem smul_freyCurve_eq_freyCurveModel (h2 : (2 : F) ≠ 0) (α β : F) :
     (⟨Units.mk0 2 h2, 0, 1, 0⟩ : VariableChange F) • freyCurve (4 * α - 1) (16 * β) =
       freyCurveModel α β := by
@@ -291,7 +310,7 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O] {F : Type*} [Field F] [Al
   [IsFractionRing O F]
 
 omit [IsDedekindDomain O] [IsFractionRing O F] in
-/-- An elliptic Frey curve over the fraction field lives in characteristic not `2`. -/
+/-- An elliptic Frey curve over the fraction field lives in characteristic not $`2`. -/
 private theorem two_ne_zero_of_isElliptic_baseChange {A B : O}
     [hE : ((freyCurve A B).baseChange F).IsElliptic] : (2 : F) ≠ 0 := by
   rw [baseChange, map_freyCurve, isElliptic_freyCurve_iff] at hE
@@ -299,7 +318,7 @@ private theorem two_ne_zero_of_isElliptic_baseChange {A B : O}
 
 omit [IsDedekindDomain O] [IsFractionRing O F] in
 /-- The Frey curve over the fraction field is a change of variables away from the base change of
-its model at `2`. -/
+its model at $`2`. -/
 private theorem baseChange_freyCurveModel_eq_smul {α β : O}
     [((freyCurve (4 * α - 1) (16 * β)).baseChange F).IsElliptic] :
     ∃ C : VariableChange F,
@@ -308,17 +327,17 @@ private theorem baseChange_freyCurveModel_eq_smul {α β : O}
   refine ⟨⟨Units.mk0 2 h2, 0, 1, 0⟩, ?_⟩
   simpa [baseChange, map_ofNat] using smul_freyCurve_eq_freyCurveModel h2 _ _
 
-/-- **For coprime `4 α - 1` and `16 β`, the model `freyCurveModel α β` is globally minimal**,
-when it is elliptic over the fraction field `F`. -/
+/-- *For coprime $`4 \alpha - 1` and $`16 \beta`, the model {lean}`freyCurveModel α β` is globally
+minimal*, when it is elliptic over the fraction field {lean}`F`. -/
 theorem isGlobalMinimal_baseChange_freyCurveModel {α β : O}
     [((freyCurveModel α β).baseChange F).IsElliptic] (h : IsCoprime (4 * α - 1) (16 * β)) :
     IsGlobalMinimal O ((freyCurveModel α β).baseChange F) :=
   isGlobalMinimal_baseChange_of_isCoprime _ (isCoprime_freyCurveModel_Δ_c₄ h)
 
-/-- **The Frey curve is semistable** over a Dedekind domain `O` when it is elliptic over the
-fraction field `F`, `A` and `B` are coprime, `A ≡ -1 (mod 4)` and `16 ∣ B`: its model at `2` has
-coprime discriminant and `c₄`, so the reduction at every height-one prime is good or
-multiplicative. -/
+/-- *The Frey curve is semistable* over a Dedekind domain {lean}`O` when it is elliptic over the
+fraction field {lean}`F`, {lean}`A` and {lean}`B` are coprime,
+$`A \equiv -1 (\operatorname{mod}(4))` and $`16 \mid B`: its model at $`2` has coprime discriminant
+and {name}`c₄`, so the reduction at every height-one prime is good or multiplicative. -/
 theorem isSemistable_freyCurve {A B : O} (hA : 4 ∣ A + 1) (hB : 16 ∣ B) (hAB : IsCoprime A B)
     [((freyCurve A B).baseChange F).IsElliptic] :
     IsSemistable O ((freyCurve A B).baseChange F) := by
@@ -332,10 +351,11 @@ theorem isSemistable_freyCurve {A B : O} (hA : 4 ∣ A + 1) (hB : 16 ∣ B) (hAB
   -- `hC` identifies the two curves; their ellipticity instances agree by proof irrelevance
   convert hs using 2
 
-/-- **The minimal discriminant ideal of the Frey curve is `(A² B² (A + B)² / 2⁸)`** when it is
-elliptic over the fraction field `F`, `A` and `B` are coprime, `A ≡ -1 (mod 4)` and `16 ∣ B`.
-The quotient by `2⁸` is the element `d` with `2⁸ d = A² B² (A + B)²`; it is the discriminant of
-the globally minimal model at `2`. -/
+/-- *The minimal discriminant ideal of the Frey curve is $`(A^2 B^2 (A + B)^2 / 2^8)`* when it is
+elliptic over the fraction field {lean}`F`, {lean}`A` and {lean}`B` are coprime,
+$`A \equiv -1 (\operatorname{mod}(4))` and $`16 \mid B`. The quotient by $`2^8` is the element
+{lean}`d` with $`2^8 d = A^2 B^2 (A + B)^2`; it is the discriminant of the globally minimal model at
+$`2`. -/
 theorem minimalDiscriminantIdeal_freyCurve {A B d : O} (hA : 4 ∣ A + 1) (hB : 16 ∣ B)
     (hAB : IsCoprime A B) (hd : 2 ^ 8 * d = A ^ 2 * B ^ 2 * (A + B) ^ 2)
     [((freyCurve A B).baseChange F).IsElliptic] :
@@ -365,7 +385,8 @@ section Int
 
 open IsDedekindDomain HeightOneSpectrum
 
-/-- The Frey curve of integers `A` and `B` with `A B (A + B) ≠ 0` is elliptic over `ℚ`. -/
+/-- The Frey curve of integers {lean}`A` and {lean}`B` with $`A B (A + B) \ne 0` is elliptic over
+$`\mathbb{Q}`. -/
 theorem isElliptic_baseChange_freyCurve {A B : ℤ} (h : A * B * (A + B) ≠ 0) :
     ((freyCurve A B).baseChange ℚ).IsElliptic := by
   rw [baseChange, map_freyCurve, isElliptic_freyCurve_iff_ne_zero two_ne_zero]
@@ -373,17 +394,17 @@ theorem isElliptic_baseChange_freyCurve {A B : ℤ} (h : A * B * (A + B) ≠ 0) 
   exact ⟨left_ne_zero_of_mul (left_ne_zero_of_mul h), right_ne_zero_of_mul (left_ne_zero_of_mul h),
     right_ne_zero_of_mul h⟩
 
-/-- **`2¹²` divides the discriminant `16 (A B (A + B))²` of the Frey curve over `ℤ` exactly when
-`16` divides `A B (A + B)`**, since `2¹² = 16 · 16²`. -/
+/-- *$`2^{12}` divides the discriminant $`16 (A B (A + B))^2` of the Frey curve over $`\mathbb{Z}`
+exactly when $`16` divides $`A B (A + B)`*, since $`2^{12} = 16 \cdot 16^2`. -/
 theorem two_pow_twelve_dvd_freyCurve_Δ_iff {A B : ℤ} :
     2 ^ 12 ∣ (freyCurve A B).Δ ↔ 16 ∣ A * B * (A + B) := by
   rw [freyCurve_Δ_eq_mul_sq, show (2 : ℤ) ^ 12 = 16 * 16 ^ 2 by norm_num,
     mul_dvd_mul_iff_left (by norm_num), Int.pow_dvd_pow_iff two_ne_zero]
 
-/-- **The Frey equation is globally minimal over `ℤ` when `16 ∤ A B (A + B)`**, for coprime `A`
-and `B`. At `2` its discriminant `16 (A B (A + B))²` has valuation less than `12`
-(`TauCeti.two_pow_twelve_dvd_freyCurve_Δ_iff`); away from `2` its discriminant or its `c₄` is a
-unit (`TauCeti.freyCurve_Δ_notMem_or_c₄_notMem`). -/
+/-- *The Frey equation is globally minimal over $`\mathbb{Z}` when $`16 \nmid A B (A + B)`*, for
+coprime {lean}`A` and {lean}`B`. At $`2` its discriminant $`16 (A B (A + B))^2` has valuation less
+than $`12` ({name}`TauCeti.two_pow_twelve_dvd_freyCurve_Δ_iff`); away from $`2` its discriminant or
+its {name}`c₄` is a unit ({name}`TauCeti.freyCurve_Δ_notMem_or_c₄_notMem`). -/
 theorem isGlobalMinimal_baseChange_freyCurve {A B : ℤ} (hAB : IsCoprime A B)
     (h16 : ¬ 16 ∣ A * B * (A + B)) [((freyCurve A B).baseChange ℚ).IsElliptic] :
     IsGlobalMinimal ℤ ((freyCurve A B).baseChange ℚ) := by
@@ -398,8 +419,9 @@ theorem isGlobalMinimal_baseChange_freyCurve {A B : ℤ} (hAB : IsCoprime A B)
       two_pow_twelve_dvd_freyCurve_Δ_iff]
   · exact isMinimal_baseChange_of_Δ_notMem_or_c₄_notMem _ (freyCurve_Δ_notMem_or_c₄_notMem hAB h2)
 
-/-- **The minimal discriminant of the Frey curve is `16 (A B (A + B))²` when
-`16 ∤ A B (A + B)`**, for coprime `A` and `B`: the Frey equation is then globally minimal. -/
+/-- *The minimal discriminant of the Frey curve is $`16 (A B (A + B))^2` when
+$`16 \nmid A B (A + B)`*, for coprime {lean}`A` and {lean}`B`: the Frey equation is then globally
+minimal. -/
 theorem minimalDiscriminantIdeal_freyCurve_of_not_dvd {A B : ℤ} (hAB : IsCoprime A B)
     (h16 : ¬ 16 ∣ A * B * (A + B)) [((freyCurve A B).baseChange ℚ).IsElliptic] :
     minimalDiscriminantIdeal ℤ ((freyCurve A B).baseChange ℚ) =
@@ -412,8 +434,9 @@ end Int
 
 section Fermat
 
-/-- If `x` is coprime to an even `e`, and `xᵖ + eᵖ + yᵖ = 0` with `p ≥ 2`, then `xᵖ` or `yᵖ` is
-`-1` modulo `4`: both are odd and `xᵖ + yᵖ ≡ 0 (mod 4)`. -/
+/-- If {lean}`x` is coprime to an even {lean}`e`, and $`x^p + e^p + y^p = 0` with $`p \ge 2`, then
+$`x^p` or $`y^p` is $`-1` modulo $`4`: both are odd and
+$`x^p + y^p \equiv 0 (\operatorname{mod}(4))`. -/
 theorem pow_modEq_neg_one_or_pow_modEq_neg_one {p : ℕ} (hp : 2 ≤ p) {x e y : ℤ}
     (he : 2 ∣ e) (hx : IsCoprime x e) (h : x ^ p + e ^ p + y ^ p = 0) :
     x ^ p ≡ -1 [ZMOD 4] ∨ y ^ p ≡ -1 [ZMOD 4] := by
@@ -428,11 +451,12 @@ theorem pow_modEq_neg_one_or_pow_modEq_neg_one {p : ℕ} (hp : 2 ≤ p) {x e y :
   simp only [Int.ModEq]
   omega
 
-/-- **The normalisation of a Fermat triple.** If `aᵖ + bᵖ + cᵖ = 0` with `a` and `b` coprime and
-`p ≥ 2`, some permutation `a'`, `b'`, `c'` of `a`, `b`, `c` has `b'` even and
-`a'ᵖ ≡ -1 (mod 4)`. The three entries are then pairwise coprime, so exactly one of them is even,
-and it is put in the middle; the other two have `p`-th powers summing to `0` modulo `4`, and one
-of them is chosen first. No entry needs to be negated. -/
+/-- *The normalisation of a Fermat triple.* If $`a^p + b^p + c^p = 0` with {lean}`a` and {lean}`b`
+coprime and $`p \ge 2`, some permutation $`a'`, $`b'`, $`c'` of {lean}`a`, {lean}`b`, {lean}`c` has
+$`b'` even and $`a'^p \equiv -1 (\operatorname{mod}(4))`. The three entries are then pairwise
+coprime, so exactly one of them is even, and it is put in the middle; the other two have
+{lean}`p`-th powers summing to $`0` modulo $`4`, and one of them is chosen first. No entry needs to
+be negated. -/
 theorem exists_perm_two_dvd_and_pow_modEq_neg_one {p : ℕ} (hp : 2 ≤ p) {a b c : ℤ}
     (hab : IsCoprime a b) (h : a ^ p + b ^ p + c ^ p = 0) :
     ∃ a' b' c' : ℤ, [a', b', c'].Perm [a, b, c] ∧ 2 ∣ b' ∧ a' ^ p ≡ -1 [ZMOD 4] := by
@@ -466,9 +490,11 @@ theorem exists_perm_two_dvd_and_pow_modEq_neg_one {p : ℕ} (hp : 2 ≤ p) {a b 
   · exact ⟨a, c, b, .cons _ (.swap _ _ _), hc, h'⟩
   · exact ⟨b, c, a, List.rotate_perm [a, b, c] 1, hc, h'⟩
 
-/-- If `aⁿ + bⁿ = cⁿ` and `a`, `b`, `c` have no common factor, then `a` and `b` are coprime: a
-prime dividing both divides `cⁿ`, hence `c`. This is the analogue of Mathlib's
-`isCoprime_of_gcd_eq_one_of_FLT` for the form `aⁿ + bⁿ = cⁿ`, which covers even exponents. -/
+/-- If $`a^n + b^n = c^n` and {lean}`a`, {lean}`b`, {lean}`c` have no common factor, then {lean}`a`
+and {lean}`b` are coprime: a prime dividing both divides $`c^n`, hence {lean}`c`. This is the
+analogue of Mathlib's
+{name (scope := "Mathlib.NumberTheory.FLT.Basic")}`isCoprime_of_gcd_eq_one_of_FLT` for the form
+$`a^n + b^n = c^n`, which covers even exponents. -/
 theorem isCoprime_of_gcd_eq_one_of_add_pow_eq_pow {n : ℕ} {a b c : ℤ}
     (hgcd : Finset.gcd {a, b, c} id = 1) (h : a ^ n + b ^ n = c ^ n) : IsCoprime a b := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -483,9 +509,10 @@ theorem isCoprime_of_gcd_eq_one_of_add_pow_eq_pow {n : ℕ} {a b c : ℤ}
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl | rfl <;> assumption
 
-/-- A coprime pair `X`, `Y` with `32 ∣ Y` gives coprime `A` and `B` with `A ≡ -1 (mod 4)` and
-`32 ∣ B`: either `(X, Y)` or `(-(X + Y), Y)`, depending on whether `X ≡ -1` or `X ≡ 1 (mod 4)`,
-and both have `A B (A + B) = X Y (X + Y)`. -/
+/-- A coprime pair {lean}`X`, {lean}`Y` with $`32 \mid Y` gives coprime $`A` and $`B` with
+$`A \equiv -1 (\operatorname{mod}(4))` and $`32 \mid B`: either $`(X, Y)` or $`(-(X + Y), Y)`,
+depending on whether $`X \equiv -1` or $`X \equiv 1 (\operatorname{mod}(4))`, and both have
+$`A B (A + B) = X Y (X + Y)`. -/
 private theorem exists_pair_of_isCoprime {X Y : ℤ} (hXY : IsCoprime X Y) (hY : 32 ∣ Y) :
     ∃ A B : ℤ, IsCoprime A B ∧ 4 ∣ A + 1 ∧ 32 ∣ B ∧ A * B * (A + B) = X * Y * (X + Y) := by
   -- `X` is odd, being coprime to the even `Y`
@@ -495,10 +522,10 @@ private theorem exists_pair_of_isCoprime {X Y : ℤ} (hXY : IsCoprime X Y) (hY :
   · exact ⟨X, Y, hXY, h4, hY, rfl⟩
   refine ⟨-(X + Y), Y, by simpa using (hXY.add_mul_left_left 1).neg_left, by omega, hY, by ring⟩
 
-/-- **The Frey curve of a Fermat triple.** If `aⁿ + bⁿ = cⁿ` with `a` and `b` coprime and `n ≥ 5`,
-there are coprime integers `A` and `B` with `A ≡ -1 (mod 4)`, `32 ∣ B` and
-`A B (A + B) = (a b c)ⁿ`. Here `B` is the even one of `aⁿ`, `bⁿ`, `cⁿ`, up to sign, and `A` is
-one of the other two, up to sign. -/
+/-- *The Frey curve of a Fermat triple.* If $`a^n + b^n = c^n` with {lean}`a` and {lean}`b` coprime
+and $`n \ge 5`, there are coprime integers $`A` and $`B` with
+$`A \equiv -1 (\operatorname{mod}(4))`, $`32 \mid B` and $`A B (A + B) = (a b c)^n`. Here $`B` is
+the even one of $`a^n`, $`b^n`, $`c^n`, up to sign, and $`A` is one of the other two, up to sign. -/
 theorem exists_isCoprime_and_mul_mul_add_eq_pow {n : ℕ} (hn : 5 ≤ n) {a b c : ℤ}
     (hab : IsCoprime a b) (h : a ^ n + b ^ n = c ^ n) :
     ∃ A B : ℤ, IsCoprime A B ∧ 4 ∣ A + 1 ∧ 32 ∣ B ∧ A * B * (A + B) = (a * b * c) ^ n := by
@@ -521,9 +548,10 @@ theorem exists_isCoprime_and_mul_mul_add_eq_pow {n : ℕ} (hn : 5 ≤ n) {a b c 
   obtain ⟨A, B, h₁, h₂, h₃, h₄⟩ := exists_pair_of_isCoprime hac (dvd_neg.2 (h32 hc))
   exact ⟨A, B, h₁, h₂, h₃, by rw [h₄, mul_pow, mul_pow, ← h]; ring⟩
 
-/-- **The Frey curve of a normalised Fermat triple is semistable.** If `a` and `b` are coprime,
-`b` is even, `aᵖ ≡ -1 (mod 4)`, `p ≥ 4` and `y² = x (x - aᵖ) (x + bᵖ)` is elliptic over `ℚ`, then
-it is semistable over `ℤ`. -/
+/-- *The Frey curve of a normalised Fermat triple is semistable.* If {lean}`a` and {lean}`b` are
+coprime, {lean}`b` is even, $`a^p \equiv -1 (\operatorname{mod}(4))`, $`p \ge 4` and
+$`y^2 = x (x - a^p) (x + b^p)` is elliptic over $`\mathbb{Q}`, then it is semistable over
+$`\mathbb{Z}`. -/
 theorem isSemistable_freyCurve_pow {p : ℕ} (hp : 4 ≤ p) {a b : ℤ} (hab : IsCoprime a b)
     (hb : 2 ∣ b) (ha : a ^ p ≡ -1 [ZMOD 4])
     [((freyCurve (a ^ p) (b ^ p)).baseChange ℚ).IsElliptic] :
@@ -531,10 +559,11 @@ theorem isSemistable_freyCurve_pow {p : ℕ} (hp : 4 ≤ p) {a b : ℤ} (hab : I
   isSemistable_freyCurve ((Int.ModEq.dvd ha.symm).trans (by simp))
     (by simpa using (pow_dvd_pow_of_dvd hb 4).trans (pow_dvd_pow b hp)) hab.pow
 
-/-- **The minimal discriminant of the Frey curve of a Fermat triple is `(a b c)^(2 p) / 2⁸`.** If
-`aᵖ + bᵖ + cᵖ = 0` with `a` and `b` coprime, `b` even, `aᵖ ≡ -1 (mod 4)` and `p ≥ 4`, and
-`y² = x (x - aᵖ) (x + bᵖ)` is elliptic over `ℚ`, its minimal discriminant ideal over `ℤ` is
-generated by `(a b c)^(2 p) / 2⁸`. -/
+/-- *The minimal discriminant of the Frey curve of a Fermat triple is $`(a b c)^{2 p} / 2^8`.* If
+$`a^p + b^p + c^p = 0` with {lean}`a` and {lean}`b` coprime, {lean}`b` even,
+$`a^p \equiv -1 (\operatorname{mod}(4))` and $`p \ge 4`, and $`y^2 = x (x - a^p) (x + b^p)` is
+elliptic over $`\mathbb{Q}`, its minimal discriminant ideal over $`\mathbb{Z}` is generated by
+$`(a b c)^{2 p} / 2^8`. -/
 theorem minimalDiscriminantIdeal_freyCurve_pow {p : ℕ} (hp : 4 ≤ p) {a b c : ℤ}
     (hab : IsCoprime a b) (h : a ^ p + b ^ p + c ^ p = 0) (hb : 2 ∣ b) (ha : a ^ p ≡ -1 [ZMOD 4])
     [((freyCurve (a ^ p) (b ^ p)).baseChange ℚ).IsElliptic] :

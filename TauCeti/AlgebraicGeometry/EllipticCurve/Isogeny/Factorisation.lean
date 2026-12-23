@@ -7,61 +7,71 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Kernel
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorisation of an isogeny
 
-The pointedness criterion in `Isogeny/InfinityPlace/Basic.lean` discharges the pointedness of a
-factor. If two isogenies `φ : W₁ → W₂` and
-`ψ : W₁ → W₃` satisfy `ψ^*F(W₃) ⊆ φ^*F(W₂)` as subfields of `F(W₁)`, then inverting `φ^*` on its
-image gives an embedding `σ : F(W₃) → F(W₂)` with `φ^* ∘ σ = ψ^*`. Restricting the place at
-infinity of `W₁` along `φ^*` and `ψ^*` gives the places at infinity of `W₂` and `W₃`, so
-restricting along `σ` carries the one to the other; the criterion then makes `σ` an isogeny
-`λ : W₂ → W₃`, and `λ ∘ φ = ψ`. Uniqueness is `TauCeti.Isogeny.comp_right_injective`, and the
-degree formula `deg ψ = deg λ · deg φ` is the tower formula `TauCeti.Isogeny.degree_comp`.
+The pointedness criterion in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic` discharges the
+pointedness of a factor. If two isogenies $`\varphi : W_1 \to W_2` and $`\psi : W_1 \to W_3` satisfy
+$`\psi^*F(W_3) \subseteq \varphi^*F(W_2)` as subfields of $`F(W_1)`, then inverting $`\varphi^*` on
+its image gives an embedding $`\sigma : F(W_3) \to F(W_2)` with $`\varphi^* \circ \sigma = \psi^*`.
+Restricting the place at infinity of $`W_1` along $`\varphi^*` and $`\psi^*` gives the places at
+infinity of $`W_2` and $`W_3`, so restricting along $`\sigma` carries the one to the other; the
+criterion then makes $`\sigma` an isogeny $`\lambda : W_2 \to W_3`, and
+$`\lambda \circ \varphi = \psi`. Uniqueness is {name}`TauCeti.Isogeny.comp_right_injective`, and the
+degree formula $`\deg \psi = \deg \lambda \cdot \deg \varphi` is the tower formula
+{name}`TauCeti.Isogeny.degree_comp`.
 
-The criterion is stated on subfields, not on kernels: over `ℚ` a curve with no rational
-`2`-torsion has `ker [2](ℚ) = ker (id)(ℚ) = {O}` while `id` does not factor through `[2]`, and
-relative Frobenius has trivial geometric point kernel while `id` does not factor through it. Both
-are correctly excluded here, the subfield containment failing in each case.
+The criterion is stated on subfields, not on kernels: over $`\mathbb{Q}` a curve with no rational
+$`2`-torsion has $`\ker [2](\mathbb{Q}) = \ker (\operatorname{id})(\mathbb{Q}) = \{O\}` while
+{name}`id` does not factor through $`[2]`, and relative Frobenius has trivial geometric point kernel
+while {name}`id` does not factor through it. Both are correctly excluded here, the subfield
+containment failing in each case.
 
-When `#ker φ = deg φ`, however, `ker φ` cuts out `φ^*F(W₂)`: the kernel test `ker φ ≤ ker ψ`
-is then equivalent to the subfield criterion. In this development `Isogeny.ker` consists of
-base-field points, and the cardinality condition is equivalent to the relevant fixed-field
-equality (`TauCeti.Isogeny.card_ker_eq_degree_iff`). Over a separably closed field it is the
-condition a separable isogeny is expected to satisfy.
+When $`\#\ker \varphi = \deg \varphi`, however, $`\ker \varphi` cuts out $`\varphi^*F(W_2)`: the
+kernel test $`\ker \varphi \le \ker \psi` is then equivalent to the subfield criterion. In this
+development {name (full := TauCeti.Isogeny.ker)}`Isogeny.ker` consists of base-field points, and the
+cardinality condition is equivalent to the relevant fixed-field equality
+({name}`TauCeti.Isogeny.card_ker_eq_degree_iff`). Over a separably closed field it is the condition
+a separable isogeny is expected to satisfy.
 
-For isogenies with a common elliptic source, suppose `#ker φ = deg φ` and `ker φ ≤ ker ψ`.
-If `deg ψ ≤ deg φ`, the degree formula forces `deg λ = 1`, so the factor `λ` identifies
-the two target curves.
+For isogenies with a common elliptic source, suppose $`\#\ker \varphi = \deg \varphi` and
+$`\ker \varphi \le \ker \psi`. If $`\deg \psi \le \deg \varphi`, the degree formula forces
+$`\deg \lambda = 1`, so the factor $`\lambda` identifies the two target curves.
 
 ## Main results
 
-* `TauCeti.Isogeny.existsUnique_comp_eq_iff_fieldRange_le`: **the factorisation theorem**, that
-  `ψ` factors through `φ` by a unique isogeny exactly when `ψ^*F(W₃) ⊆ φ^*F(W₂)`.
-* `TauCeti.Isogeny.existsUnique_comp_eq_iff_ker_le`: when `#ker φ = deg φ`, the same
-  criterion can equivalently be stated as `ker φ ≤ ker ψ`.
-* `TauCeti.Isogeny.existsUnique_degree_eq_one_and_comp_eq_of_ker_le`: for an elliptic source,
-  `#ker φ = deg φ`, `ker φ ≤ ker ψ` and `deg ψ ≤ deg φ` give a unique degree-one factor of
-  `ψ` through `φ`.
-* `TauCeti.Isogeny.exists_comp_eq_id_and_comp_eq_id_of_degree_eq_one`: **a degree-one isogeny is
-  an isomorphism**, the first consequence of the factorisation theorem.
+* {forward}`TauCeti.Isogeny.existsUnique_comp_eq_iff_fieldRange_le`: *the factorisation theorem*,
+  that $`\psi` factors through $`\varphi` by a unique isogeny exactly when
+  $`\psi^*F(W_3) \subseteq \varphi^*F(W_2)`.
+* {forward}`TauCeti.Isogeny.existsUnique_comp_eq_iff_ker_le`: when $`\#\ker \varphi = \deg \varphi`,
+  the same criterion can equivalently be stated as $`\ker \varphi \le \ker \psi`.
+* {forward}`TauCeti.Isogeny.existsUnique_degree_eq_one_and_comp_eq_of_ker_le`: for an elliptic
+  source, $`\#\ker \varphi = \deg \varphi`, $`\ker \varphi \le \ker \psi` and
+  $`\deg \psi \le \deg \varphi` give a unique degree-one factor of $`\psi` through $`\varphi`.
+* {forward}`TauCeti.Isogeny.exists_comp_eq_id_and_comp_eq_id_of_degree_eq_one`: *a degree-one
+  isogeny is an isomorphism*, the first consequence of the factorisation theorem.
 
 The factorisation theorem is what the dual isogeny is built from.
 
 ## Provenance
 
 Not ported. Silverman's III.4.11 is stated for separable isogenies and proved by Galois theory of
-the function-field extension; the subfield criterion here subsumes it and needs no separability,
-and the pointedness of the factor — which the classical account does not have to address, its
-morphisms being maps of projective curves — is discharged by the place criterion above. The
-kernel form uses the translation-action correspondence of
-`Affine/FunctionField/Translation/FixedField.lean` for the same Galois theory.
+the function-field extension; the subfield criterion here subsumes it and needs no separability, and
+the pointedness of the factor — which the classical account does not have to address, its morphisms
+being maps of projective curves — is discharged by the place criterion above. The kernel form uses
+the translation-action correspondence of
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.FixedField` for
+the same Galois theory.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.4, III.4.11.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.4, III.4.11.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.1.13.
 -/
 
@@ -75,16 +85,16 @@ variable {F : Type*} [Field F] {W₁ W₂ W₃ : WeierstrassCurve.Affine F}
 
 namespace Isogeny
 
-/-- **The factorisation theorem** (Silverman, *The Arithmetic of Elliptic Curves*, III.4.11 in its
-separable form): an isogeny `ψ : W₁ → W₃` factors through an isogeny `φ : W₁ → W₂`, by a unique
-isogeny `λ : W₂ → W₃`, exactly when the function field `ψ` pulls back sits inside the one `φ`
-pulls back.
+/-- *The factorisation theorem* (Silverman, _The Arithmetic of Elliptic Curves_, III.4.11 in its
+separable form): an isogeny $`\psi : W_1 \to W_3` factors through an isogeny
+$`\varphi : W_1 \to W_2`, by a unique isogeny $`\lambda : W_2 \to W_3`, exactly when the function
+field {lean}`ψ` pulls back sits inside the one {lean}`φ` pulls back.
 
-The criterion is on subfields of `F(W₁)`, not on kernels of point maps, and that is what makes it
-correct in general: over `ℚ`, a curve with no rational `2`-torsion has `ker [2](ℚ) = {O}` without
-the identity factoring through `[2]`, and relative Frobenius has trivial *geometric* point kernel
-without the identity factoring through it. In both cases the subfield containment fails, as it
-should. -/
+The criterion is on subfields of $`F(W_1)`, not on kernels of point maps, and that is what makes it
+correct in general: over $`\mathbb{Q}`, a curve with no rational $`2`-torsion has
+$`\ker [2](\mathbb{Q}) = \{O\}` without the identity factoring through $`[2]`, and relative
+Frobenius has trivial _geometric_ point kernel without the identity factoring through it. In both
+cases the subfield containment fails, as it should. -/
 theorem existsUnique_comp_eq_iff_fieldRange_le (φ : Isogeny W₁ W₂) (ψ : Isogeny W₁ W₃) :
     (∃! χ : Isogeny W₂ W₃, χ.comp φ = ψ) ↔
       ψ.fieldPullback.fieldRange ≤ φ.fieldPullback.fieldRange := by
@@ -121,12 +131,12 @@ theorem existsUnique_comp_eq_iff_fieldRange_le (φ : Isogeny W₁ W₂) (ψ : Is
       exact (hcomp _).trans (fieldPullback_algebraMap ψ c)
     exact ⟨χ, hfactor, fun _ h ↦ comp_right_injective φ (h.trans hfactor.symm)⟩
 
-/-- **The kernel form of the factorisation theorem** (Silverman III.4.11). When the kernel of
-`φ : W₁ → W₂` has `deg φ` points, an isogeny `ψ : W₁ → W₃` factors through `φ`, by a unique
-isogeny, exactly when `ker φ ≤ ker ψ`.
+/-- *The kernel form of the factorisation theorem* (Silverman III.4.11). When the kernel of
+$`\varphi : W_1 \to W_2` has $`\deg \varphi` points, an isogeny $`\psi : W_1 \to W_3` factors
+through {lean}`φ`, by a unique isogeny, exactly when {lean}`ker φ ≤ ker ψ`.
 
-Without the hypothesis only the forward implication holds (`TauCeti.Isogeny.ker_le_ker_comp`).
-The subfield criterion `TauCeti.Isogeny.existsUnique_comp_eq_iff_fieldRange_le` needs no
+Without the hypothesis only the forward implication holds ({name}`TauCeti.Isogeny.ker_le_ker_comp`).
+The subfield criterion {name}`TauCeti.Isogeny.existsUnique_comp_eq_iff_fieldRange_le` needs no
 hypothesis. -/
 theorem existsUnique_comp_eq_iff_ker_le [DecidableEq F] [W₁.IsElliptic]
     {φ : Isogeny W₁ W₂} (hφ : Nat.card φ.ker = φ.degree) (ψ : Isogeny W₁ W₃) :
@@ -141,9 +151,10 @@ theorem existsUnique_comp_eq_iff_ker_le [DecidableEq F] [W₁.IsElliptic]
     _ ≤ translationFixedField W₁ φ.ker := translationFixedField_antitone W₁ h
     _ ≤ φ.fieldPullback.fieldRange := (card_ker_eq_degree_iff φ).1 hφ
 
-/-- Let `φ : W₁ → W₂` and `ψ : W₁ → W₃` be isogenies with elliptic source `W₁`.
-If the rational kernel of `φ` has `deg φ` points, `ker φ ≤ ker ψ` and `deg ψ ≤ deg φ`,
-there is a unique isogeny `i : W₂ → W₃` of degree one such that `i ∘ φ = ψ`. -/
+/-- Let $`\varphi : W_1 \to W_2` and $`\psi : W_1 \to W_3` be isogenies with elliptic source
+{lean}`W₁`. If the rational kernel of {lean}`φ` has $`\deg \varphi` points, {lean}`ker φ ≤ ker ψ`
+and $`\deg \psi \le \deg \varphi`, there is a unique isogeny $`i : W_2 \to W_3` of degree one such
+that $`i \circ \varphi = \psi`. -/
 theorem existsUnique_degree_eq_one_and_comp_eq_of_ker_le [DecidableEq F] [W₁.IsElliptic]
     (φ : Isogeny W₁ W₂) (ψ : Isogeny W₁ W₃) (hd : ψ.degree ≤ φ.degree)
     (hc : Nat.card φ.ker = φ.degree) (hk : φ.ker ≤ ψ.ker) :
@@ -151,7 +162,7 @@ theorem existsUnique_degree_eq_one_and_comp_eq_of_ker_le [DecidableEq F] [W₁.I
   obtain ⟨i, hi, hu⟩ := (existsUnique_comp_eq_iff_ker_le hc ψ).mpr hk
   exact ⟨i, ⟨degree_eq_one_of_comp_eq_of_degree_le hi hd, hi⟩, fun _ h ↦ hu _ h.2⟩
 
-/-- **An isogeny of degree one is an isomorphism** (Silverman, *The Arithmetic of Elliptic
+/-- *An isogeny of degree one is an isomorphism* (Silverman, *The Arithmetic of Elliptic
 Curves*, II.2.4.1): it has an isogeny which is both a left and a right inverse. -/
 theorem exists_comp_eq_id_and_comp_eq_id_of_degree_eq_one
     (φ : Isogeny W₁ W₂) (hφ : φ.degree = 1) :

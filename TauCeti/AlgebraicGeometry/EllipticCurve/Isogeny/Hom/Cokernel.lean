@@ -11,33 +11,36 @@ public import Mathlib.GroupTheory.FiniteAbelian.Basic
 import TauCeti.Algebra.Module.Torsion.Int
 import TauCeti.GroupTheory.Index.Comp
 import TauCeti.GroupTheory.Index.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion correction to an isogeny's cokernel
 
-Let `f : E₁ → E₂` be a nonzero morphism of elliptic curves. Its dual shows that `f` reflects
-torsion: the inverse image of `E₂(F)tors` is exactly `E₁(F)tors`. Consequently the cokernel on
-points and the cokernel modulo torsion satisfy
+Let $`f : E_1 \to E_2` be a nonzero morphism of elliptic curves. Its dual shows that $`f` reflects
+torsion: the inverse image of $`E_2(F)_{\mathrm{tors}}` is exactly $`E_1(F)_{\mathrm{tors}}`.
+Consequently the cokernel on points and the cokernel modulo torsion satisfy
 
-`#coker(f) · #E₁(F)tors = #coker(f_free) · #E₂(F)tors · #ker(f)`.
+$`\#\operatorname{coker}(f) \cdot \#E_1(F)_{\mathrm{tors}} = \#\operatorname{coker}(f_{\mathrm{free}}) \cdot \#E_2(F)_{\mathrm{tors}} \cdot \#\ker(f)`.
 
 Here the cokernel modulo torsion is expressed as the index of the image in
-`E₂(F)/E₂(F)tors`; the map from `E₁(F)` has the same image as the induced map from its quotient
-by torsion. This avoids choosing bases or splittings of the Mordell–Weil groups.
+$`E_2(F)/E_2(F)_{\mathrm{tors}}`; the map from $`E_1(F)` has the same image as the induced map from
+its quotient by torsion. This avoids choosing bases or splittings of the Mordell–Weil groups.
 
 The kernel is finite for every nonzero morphism. When the source torsion is finite (in particular,
 when the source is finitely generated), division gives the rational cokernel/kernel ratio
-`#coker(f) / #ker(f)`. When the target is finitely generated, the cokernel is finite too:
-its image contains `deg(f) · E₂(F)`.
+$`\#\operatorname{coker}(f) / \#\ker(f)`. When the target is finitely generated, the cokernel is
+finite too: its image contains $`\deg(f) \cdot E_2(F)`.
 
-Since `f̂ ∘ f` is multiplication by `deg f`, the cokernel/kernel ratios of `f` and `f̂` multiply to
-that of `[deg f]` on `E₁(F)`. In cross-multiplied form,
+Since $`\hat{f} \circ f` is multiplication by $`\deg f`, the cokernel/kernel ratios of $`f` and
+$`\hat{f}` multiply to that of $`[\deg f]` on $`E_1(F)`. In cross-multiplied form,
 
-`#coker([deg f]) · #ker(f) · #ker(f̂) = #coker(f̂) · #coker(f) · #E₁(F)[deg f]`.
+$`\#\operatorname{coker}([\deg f]) \cdot \#\ker(f) \cdot \#\ker(\hat{f}) = \#\operatorname{coker}(\hat{f}) \cdot \#\operatorname{coker}(f) \cdot \#E_1(F)[\deg f]`.
 
 This holds over every field, again with no finiteness hypothesis; when the six quantities are
-finite it is the ratio identity. Over a local field, at a place prime to `deg f`, the ratio for
-`[deg f]` is `1`, so the ratios of `f` and `f̂` are inverse.
+finite it is the ratio identity. Over a local field, at a place prime to $`\deg f`, the ratio for
+$`[\deg f]` is $`1`, so the ratios of $`f` and $`\hat{f}` are inverse.
 
 This is the torsion factor in the kernel/cokernel proof of Cassels' isogeny invariance of the
 BSD quotient. The regulator, period, local, and Tate–Shafarevich factors are not treated here.
@@ -45,23 +48,25 @@ No characteristic-zero or separability hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.comap_torsion_pointMapHom`: a nonzero morphism reflects torsion.
-* `TauCeti.Isogeny.Hom.ker_pointMapHom_le_torsion` and
-  `TauCeti.Isogeny.Hom.finite_ker_pointMapHom`: the kernel is torsion and finite, without
+* {forward}`TauCeti.Isogeny.Hom.comap_torsion_pointMapHom`: a nonzero morphism reflects torsion.
+* {forward}`TauCeti.Isogeny.Hom.ker_pointMapHom_le_torsion` and
+  {forward}`TauCeti.Isogeny.Hom.finite_ker_pointMapHom`: the kernel is torsion and finite, without
   a finite-generation assumption.
-* `TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom`: finiteness of the rational cokernel
+* {forward}`TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom`: finiteness of the rational cokernel
   when the target group is finitely generated.
-* `TauCeti.Isogeny.Hom.index_range_mul_card_torsion`: the cross-multiplied correction formula.
-* `TauCeti.Isogeny.Hom.index_range_div_card_ker`: the cokernel/kernel ratio
-  `#coker(f) / #ker(f)`, in `ℚ`.
-* `TauCeti.Isogeny.Hom.index_range_nsmul_mul_card_ker_mul_card_ker_dual`: the cokernel/kernel
-  ratios of `f` and `f̂` multiply to that of multiplication by `deg f`.
-* `TauCeti.Isogeny.Hom.degree_mul_index_range_mul_dual_eq_card_ker_mul_dual_of_nsmul`:
-  cancelling `#E₁(F)[deg f]` when `deg f · #coker([deg f]) = #E₁(F)[deg f]`.
+* {forward}`TauCeti.Isogeny.Hom.index_range_mul_card_torsion`: the cross-multiplied correction
+  formula.
+* {forward}`TauCeti.Isogeny.Hom.index_range_div_card_ker`: the cokernel/kernel ratio
+  $`\#\operatorname{coker}(f) / \#\ker(f)`, in $`\mathbb{Q}`.
+* {forward}`TauCeti.Isogeny.Hom.index_range_nsmul_mul_card_ker_mul_card_ker_dual`: the
+  cokernel/kernel ratios of $`f` and $`\hat{f}` multiply to that of multiplication by $`\deg f`.
+* {forward}`TauCeti.Isogeny.Hom.degree_mul_index_range_mul_dual_eq_card_ker_mul_dual_of_nsmul`:
+  cancelling $`\#E_1(F)[\deg f]` when
+  $`\deg f \cdot \#\operatorname{coker}([\deg f]) = \#E_1(F)[\deg f]`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.6, for the dual-isogeny identity.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.6, for the dual-isogeny identity.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199, for the arithmetic application.
 -/
@@ -102,7 +107,7 @@ theorem finite_ker_pointMapHom (hf : f ≠ 0) : Finite f.pointMapHom.ker := by
     Set.mem_ofPred_eq] using hP
 
 /-- The cokernel on rational points is finite if the target group is finitely generated:
-the image contains all `deg(f)`-multiples, by the dual identity. -/
+the image contains all $`\deg(f)`-multiples, by the dual identity. -/
 theorem finiteIndex_range_pointMapHom [AddGroup.FG W₂.Point] (hf : f ≠ 0) :
     f.pointMapHom.range.FiniteIndex := by
   have := AddSubgroup.finiteIndex_range_nsmulAddMonoidHom_of_fg W₂.Point
@@ -122,10 +127,11 @@ theorem index_range_mul_card_torsion (hf : f ≠ 0) :
     (TauCeti.index_range_mul_card_comap (f := f.pointMapHom)
       (S := AddCommGroup.torsion W₂.Point))
 
-/-- The rational cokernel/kernel ratio `#coker(f) / #ker(f)` equals the image index modulo torsion
-times the ratio of target to source torsion orders. Only the source torsion subgroup needs to be
-finite; in particular, finite generation of the source suffices. If the target is finitely
-generated, `finiteIndex_range_pointMapHom` makes the cokernel index a positive integer. -/
+/-- The rational cokernel/kernel ratio $`\#\operatorname{coker}(f) / \#\ker(f)` equals the image
+index modulo torsion times the ratio of target to source torsion orders. Only the source torsion
+subgroup needs to be finite; in particular, finite generation of the source suffices. If the target
+is finitely generated, {name}`finiteIndex_range_pointMapHom` makes the cokernel index a positive
+integer. -/
 theorem index_range_div_card_ker [Finite (AddCommGroup.torsion W₁.Point)] (hf : f ≠ 0) :
     (f.pointMapHom.range.index : ℚ) / Nat.card f.pointMapHom.ker =
       (f.pointMapHom.range.map (QuotientAddGroup.mk' (AddCommGroup.torsion W₂.Point))).index *
@@ -138,11 +144,11 @@ theorem index_range_div_card_ker [Finite (AddCommGroup.torsion W₁.Point)] (hf 
   apply (div_eq_div_iff hK hT).mpr
   exact_mod_cast f.index_range_mul_card_torsion hf
 
-/-- **The cokernel/kernel ratios of a morphism and of its dual multiply to that of multiplication
-by the degree**: on the points over any field,
-`#coker([deg f]) · #ker(f) · #ker(f̂) = #coker(f̂) · #coker(f) · #E₁(F)[deg f]`. No finiteness is
-required: infinite orders and indices are read as `0`. When all of them are finite, dividing out
-gives the identity of ratios. -/
+/-- *The cokernel/kernel ratios of a morphism and of its dual multiply to that of multiplication by
+the degree*: on the points over any field,
+$`\#\operatorname{coker}([\deg f]) \cdot \#\ker(f) \cdot \#\ker(\hat{f}) = \#\operatorname{coker}(\hat{f}) \cdot \#\operatorname{coker}(f) \cdot \#E_1(F)[\deg f]`.
+No finiteness is required: infinite orders and indices are read as $`0`. When all of them are
+finite, dividing out gives the identity of ratios. -/
 theorem index_range_nsmul_mul_card_ker_mul_card_ker_dual :
     (nsmulAddMonoidHom (α := W₁.Point) f.degree).range.index *
         (Nat.card f.pointMapHom.ker * Nat.card f.dual.pointMapHom.ker) =
@@ -151,9 +157,10 @@ theorem index_range_nsmul_mul_card_ker_mul_card_ker_dual :
   simpa only [dual_pointMapHom_comp_pointMapHom] using
     AddMonoidHom.index_range_comp_mul_card_ker_mul_card_ker f.pointMapHom f.dual.pointMapHom
 
-/-- When `deg f · #(E₁(F) ⧸ deg f · E₁(F)) = #E₁(F)[deg f]`, cancelling `#E₁(F)[deg f]` from
-`index_range_nsmul_mul_card_ker_mul_card_ker_dual` gives
-`deg f · #(E₂(F) ⧸ f E₁(F)) · #(E₁(F) ⧸ f̂ E₂(F)) = #E₁(F)[f] · #E₂(F)[f̂]`. -/
+/-- When $`\deg f \cdot \#(E_1(F) / \deg f \cdot E_1(F)) = \#E_1(F)[\deg f]`, cancelling
+$`\#E_1(F)[\deg f]` from {name}`index_range_nsmul_mul_card_ker_mul_card_ker_dual` gives
+$`\deg f \cdot \#(E_2(F) / f E_1(F)) \cdot \#(E_1(F) / \hat{f} E_2(F)) = \#E_1(F)[f] \cdot \#E_2(F)[\hat{f}]`.
+-/
 theorem degree_mul_index_range_mul_dual_eq_card_ker_mul_dual_of_nsmul
     (hf : f ≠ 0)
     (hidx : f.degree * (nsmulAddMonoidHom (α := W₁.Point) f.degree).range.index =

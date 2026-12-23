@@ -10,21 +10,24 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 
+set_option doc.verso true
+
 /-!
 # The Weil pairing on first Galois cohomology
 
-For an elliptic curve `W` over a field `K` and `m` invertible in `K`, the Weil pairing identifies
-`E[m]` with its internal dual `Hom(E[m], μ_m)` as discrete Galois modules. The convention is
-`Q ↦ (P ↦ e_m(P, Q))`; no rationality assumption on the torsion or roots of unity is needed.
+For an elliptic curve $`W` over a field $`K` and $`m` invertible in $`K`, the Weil pairing
+identifies $`E[m]` with its internal dual $`\operatorname{Hom}(E[m], \mu_m)` as discrete Galois
+modules. The convention is $`Q \mapsto (P \mapsto e_m(P, Q))`; no rationality assumption on the
+torsion or roots of unity is needed.
 
-The resulting cup product pairs two classes of `H¹(K, E[m])` into `H²(K, μ_m)`. On cocycles it
-is `(g, h) ↦ e_m(a(g), g • b(h))`. This is the pairing used in local duality and in comparing
-Kummer images with their annihilators.
+The resulting cup product pairs two classes of $`H^1(K, E[m])` into $`H^2(K, \mu_m)`. On cocycles it
+is $`(g, h) \mapsto e_m(a(g), g \cdot b(h))`. This is the pairing used in local duality and in
+comparing Kummer images with their annihilators.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8 and X.1.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8 and X.1.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §2.
 -/
 
 public section
@@ -38,8 +41,8 @@ open TauCeti TauCeti.ContCohomology
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
   (m : ℕ) (hm : IsUnit (m : K))
 
-/-- The Weil pairing identifies a torsion point with the character `P ↦ e_m(P, Q)`.
-The internal hom carries the conjugation action, so this is an equivariant map even when `Q`
+/-- The Weil pairing identifies a torsion point with the character $`P \mapsto e_m(P, Q)`.
+The internal hom carries the conjugation action, so this is an equivariant map even when $`Q`
 is not rational. -/
 def torsionCoeffWeilDual : W.TorsionCoeff m →+[AbsoluteGaloisGroup K]
     InternalHom (AbsoluteGaloisGroup K) (W.TorsionCoeff m) (KummerCoeff K m) where
@@ -60,7 +63,7 @@ theorem toAddMonoidHom_torsionCoeffWeilDual (Q : W.TorsionCoeff m) :
     (W.torsionCoeffWeilDual m hm Q).toAddMonoidHom =
       (W.torsionCoeffWeilPairing m hm).flip Q := (rfl)
 
-/-- **Self-duality of elliptic torsion as a Galois module.** Every character `E[m] → μ_m` is
+/-- *Self-duality of elliptic torsion as a Galois module.* Every character $`E[m] \to \mu_m` is
 pairing with a unique point. -/
 theorem torsionCoeffWeilDual_bijective : Function.Bijective (W.torsionCoeffWeilDual m hm) := by
   have := hm.neZero_natCast
@@ -74,8 +77,8 @@ theorem torsionCoeffWeilDual_bijective : Function.Bijective (W.torsionCoeffWeilD
   rw [InternalHom.natCard_of_addEquiv_zmod (kummerCoeffAddEquivZMod hm)
     (fun P : W.TorsionCoeff m ↦ AddSubgroup.torsionBy.nsmul P)]
 
-/-- The cup product along the Weil pairing, with values in `H²(K, μ_m)`.
-It is obtained from the evaluation duality map by the Weil self-duality of `E[m]`. -/
+/-- The cup product along the Weil pairing, with values in $`H^2(K, \mu_m)`.
+It is obtained from the evaluation duality map by the Weil self-duality of $`E[m]`. -/
 def torsionH1WeilPairing : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) →+
     H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) →+
       H2 (AbsoluteGaloisGroup K) (KummerCoeff K m) :=
@@ -93,7 +96,7 @@ theorem torsionH1WeilPairing_eq_dualityMap1
   have := hm.neZero_natCast
   rfl
 
-/-- The pairing is the usual cup product along `e_m`, in the order `e_m(a(g), g • b(h))`. -/
+/-- The pairing is the usual cup product along $`e_m`, in the order $`e_m(a(g), g \cdot b(h))`. -/
 theorem torsionH1WeilPairing_eq_explicitCup11
     (a b : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)) :
     W.torsionH1WeilPairing m hm a b =

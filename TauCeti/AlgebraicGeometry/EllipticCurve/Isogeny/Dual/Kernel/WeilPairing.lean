@@ -13,41 +13,51 @@ import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Range
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing on the kernels of dual isogenies
 
-For an isogeny `φ : W₁ → W₂` of degree `n` invertible in a separably closed field `F`,
+For an isogeny $`\varphi : W_1 \to W_2` of degree $`n` invertible in a separably closed field $`F`,
 there is a nondegenerate bilinear pairing
 
-`ker φ × ker φ̂ → Additive (rootsOfUnity n F)`.
+$`\ker \varphi \times \ker \hat{\varphi} \to \operatorname{Additive}(\operatorname{rootsOfUnity}(n, F))`.
 
-It is characterized by `e_φ(P, φ R) = e_n(P, R)` for `R ∈ W₁[n]`. Every point of
-`ker φ̂` has such a lift. The value is independent of the lift because `ker φ` is
-isotropic for `e_n`: lift its first argument through `φ̂` and use the adjointness of
-`φ` and `φ̂`. This kernel pairing is the coefficient pairing used in the local duality
-of isogeny descent, unlike the restriction of `e_n` to `ker φ × ker φ`, which is zero.
+It is characterized by $`e_{\varphi}(P, \varphi R) = e_n(P, R)` for $`R \in W_1[n]`. Every point of
+$`\ker \hat{\varphi}` has such a lift. The value is independent of the lift because $`\ker \varphi`
+is isotropic for $`e_n`: lift its first argument through $`\hat{\varphi}` and use the adjointness of
+$`\varphi` and $`\hat{\varphi}`. This kernel pairing is the coefficient pairing used in the local
+duality of isogeny descent, unlike the restriction of $`e_n` to $`\ker \varphi \times \ker \varphi`,
+which is zero.
 
-Pairing in the first argument identifies `ker φ` with the group of `μ_n`-valued characters
-of `ker φ̂` (`kerWeilPairing_bijective`). The image of the character of `P` has cardinality
-equal to the order of `P` (`card_range_kerWeilPairing`), so this character is bijective
-exactly when `P` has order `n` (`kerWeilPairing_apply_bijective_iff`).
+Pairing in the first argument identifies $`\ker \varphi` with the group of $`\mu_n`-valued
+characters of $`\ker \hat{\varphi}`
+({forward (full := TauCeti.Isogeny.kerWeilPairing_bijective)}`kerWeilPairing_bijective`). The image
+of the character of $`P` has cardinality equal to the order of $`P`
+({forward (full := TauCeti.Isogeny.card_range_kerWeilPairing)}`card_range_kerWeilPairing`), so this
+character is bijective exactly when $`P` has order $`n`
+({forward (full := TauCeti.Isogeny.kerWeilPairing_apply_bijective_iff)}`kerWeilPairing_apply_bijective_iff`).
 
-Exchanging `φ` and `φ̂` along with the two kernel points inverts the value of the pairing
-(`TauCeti.Isogeny.kerWeilPairing_dual`).
+Exchanging $`\varphi` and $`\hat{\varphi}` along with the two kernel points inverts the value of the
+pairing ({forward}`TauCeti.Isogeny.kerWeilPairing_dual`).
 
-The construction uses the native point maps, the existing Weil pairing and its adjointness
-under dual isogenies. No choice of bases or cyclicity of either kernel is required.
-The maps `kerToTorsion` and `torsionToDualKer` are the native-point counterparts of
-`TauCeti.Isogeny.kerCoeffToTorsionCoeff` and `TauCeti.Isogeny.torsionCoeffToDualKerCoeff`;
-`TauCeti.Isogeny.torsionShortExact` in
-`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion` packages their
-sequence as discrete Galois modules. The pairing is defined on geometric points;
-no Galois action is considered.
+The construction uses the native point maps, the existing Weil pairing and its adjointness under
+dual isogenies. No choice of bases or cyclicity of either kernel is required. The maps
+{forward}`TauCeti.Isogeny.kerToTorsion` and {forward}`TauCeti.Isogeny.torsionToDualKer` are the
+native-point counterparts of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion")}`TauCeti.Isogeny.kerCoeffToTorsionCoeff`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion")}`TauCeti.Isogeny.torsionCoeffToDualKerCoeff`;
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion")}`TauCeti.Isogeny.torsionShortExact`
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion`
+packages their sequence as discrete Galois modules. The pairing is defined on geometric points; no
+Galois action is considered.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.8, the isogeny Weil pairing.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.8, the isogeny Weil pairing.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -81,8 +91,8 @@ theorem weilPairing_eq_zero_of_pointMap_eq_zero
     simpa only [map_zero, AddMonoidHom.zero_apply] using h.symm
   rw [← neg_weilPairing, hz, neg_zero]
 
-/-- **The isogeny Weil pairing** on the kernels of `φ` and `φ̂`. It is characterized by
-`e_φ(P, φ R) = e_n(P, R)` on degree torsion, where `n = deg φ`. -/
+/-- *The isogeny Weil pairing* on the kernels of {lean}`φ` and $`\hat{\varphi}`. It is characterized
+by $`e_{\varphi}(P, \varphi R) = e_n(P, R)` on degree torsion, where $`n = \deg \varphi`. -/
 def kerWeilPairing : (Hom.ofIsogeny φ).pointMapHom.ker →+
     (Hom.ofIsogeny φ.dual).pointMapHom.ker →+ Additive (rootsOfUnity φ.degree F) := by
   have := (φ.isSeparable_dual_and_self_iff.mpr hd).2
@@ -144,8 +154,8 @@ theorem kerWeilPairing_nondegenerate_left
 
 /-! ### Characters of the dual kernel -/
 
-/-- Pairing in the first argument identifies the kernel with all `μ_n`-valued characters
-of the dual kernel, where `n = deg φ`. Neither kernel needs to be cyclic. -/
+/-- Pairing in the first argument identifies the kernel with all $`\mu_n`-valued characters
+of the dual kernel, where $`n = \deg \varphi`. Neither kernel needs to be cyclic. -/
 theorem kerWeilPairing_bijective : Function.Bijective (φ.kerWeilPairing hd) := by
   obtain ⟨_, _⟩ := φ.isSeparable_dual_and_self_iff.mpr hd
   have : NeZero (φ.degree : F) := ⟨hd⟩
@@ -162,13 +172,15 @@ theorem kerWeilPairing_bijective : Function.Bijective (φ.kerWeilPairing hd) := 
       φ.kerWeilPairing_nondegenerate_left hd fun Q ↦ by rw [hP, AddMonoidHom.zero_apply]
   · rw [hchars, hcard, φ.card_ker_pointMapHom_ofIsogeny]
 
-/-- The character of the dual kernel defined by `P` has image of order `ord(P)`. -/
+/-- The character of the dual kernel defined by {lean}`P` has image of order
+$`\operatorname{ord}(P)`. -/
 theorem card_range_kerWeilPairing (P : (Hom.ofIsogeny φ).pointMapHom.ker) :
     Nat.card (φ.kerWeilPairing hd P).range = addOrderOf P := by
   rw [AddMonoidHom.card_range_eq_addOrderOf,
     addOrderOf_injective _ (φ.kerWeilPairing_bijective hd).1 P]
 
-/-- Pairing with `P` is an isomorphism precisely when the order of `P` equals `deg φ`. -/
+/-- Pairing with {lean}`P` is an isomorphism precisely when the order of {lean}`P` equals
+$`\deg \varphi`. -/
 theorem kerWeilPairing_apply_bijective_iff (P : (Hom.ofIsogeny φ).pointMapHom.ker) :
     Function.Bijective (φ.kerWeilPairing hd P) ↔ addOrderOf P = φ.degree := by
   have := φ.isSeparable_dual_of_degree_ne_zero hd
@@ -182,8 +194,9 @@ theorem kerWeilPairing_apply_bijective_iff (P : (Hom.ofIsogeny φ).pointMapHom.k
 
 /-! ### The sign under duality -/
 
-/-- If `n = deg φ`, the kernel pairing of `P` and `Q` is the Weil pairing of `P` and any
-`n`-torsion lift of `Q` through `φ`. Comparing in `Fˣ` avoids transporting roots of unity. -/
+/-- If $`n = \deg \varphi`, the kernel pairing of {lean}`P` and {lean}`Q` is the Weil pairing of
+{lean}`P` and any {lean}`n`-torsion lift of {lean}`Q` through {lean}`φ`. Comparing in $`F^x` avoids
+transporting roots of unity. -/
 theorem coe_kerWeilPairing_of_lift {n : ℕ} (hn : φ.degree = n)
     (P : (Hom.ofIsogeny φ).pointMapHom.ker)
     (Q : (Hom.ofIsogeny φ.dual).pointMapHom.ker)
@@ -198,7 +211,7 @@ theorem coe_kerWeilPairing_of_lift {n : ℕ} (hn : φ.degree = n)
   rw [h₁, ← h₂, kerWeilPairing_torsionToDualKer]
 
 /-- Dualizing the isogeny and swapping the two kernel points inverts the pairing.
-We compare values in `Fˣ` since the degrees agree by `degree_dual`. -/
+We compare values in $`F^x` since the degrees agree by {name}`degree_dual`. -/
 theorem kerWeilPairing_dual (P : (Hom.ofIsogeny φ).pointMapHom.ker)
     (Q : (Hom.ofIsogeny φ.dual).pointMapHom.ker) :
     (φ.dual.kerWeilPairing (by rwa [degree_dual]) Q

@@ -7,15 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.AdicPoint
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal parameter map is additive
 
-For an adic ideal `I` of a complete ring `O` mapping injectively to a field `K`, the Weierstrass
-formal group law makes its elements into `WeierstrassCurve.FormalGroupPoint W I`.  The usual
-parametrisation sends zero to the point at infinity and, for a nonzero parameter, is given by
+For an adic ideal $`I` of a complete ring $`O` mapping injectively to a field $`K`, the Weierstrass
+formal group law makes its elements into {name}`WeierstrassCurve.FormalGroupPoint` of $`W` and $`I`.
+The usual parametrisation sends zero to the point at infinity and, for a nonzero parameter, is given
+by
 
-`t ↦ (t / w(t), -1 / w(t))`
+$`t \mapsto (t / w(t), -1 / w(t))`
 
 This file proves that this map is an additive homomorphism into the points of the base-changed
 curve whenever every parameter distinct from its inverse admits an auxiliary parameter distinct
@@ -23,29 +27,38 @@ from it, its inverse, and its own inverse.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalPointHom`: the additive homomorphism from formal-group parameters in an
-  adic ideal to points of the curve over a field.
+* {forward}`WeierstrassCurve.formalPointHom`: the additive homomorphism from formal-group parameters
+  in an adic ideal to points of the curve over a field.
 
 ## Main results
 
-* `WeierstrassCurve.formalPoint_add`: the parametrisation preserves addition when auxiliary
+* {forward}`WeierstrassCurve.formalPoint_add`: the parametrisation preserves addition when auxiliary
   parameters exist.
-* `WeierstrassCurve.formalPointHom_injective`: the resulting homomorphism is injective.
+* {forward}`WeierstrassCurve.formalPointHom_injective`: the resulting homomorphism is injective.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and VII.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and VII.2.
 
 ## Provenance
 
 Adapted from Michael Stoll's elliptic-curve development
-(`github.com/MichaelStollBayreuth/EllipticCurves` @ `66889eada51a`, Apache-2.0), files
-`EllipticCurves/WeierstrassFormalGroup/Foundations.lean` and
-`EllipticCurves/WeierstrassFormalGroup/Filtration.lean`, declarations `exists_aux_param`,
-`exists_aux_point`, `formalPoint_add_self` and `formalPoint_add`.  The source works with its own
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves] @
+[66889eada51a][EllipticCurves-66889ea], Apache-2.0), files
+[EllipticCurves/WeierstrassFormalGroup/Foundations.lean][Foundations] and
+[EllipticCurves/WeierstrassFormalGroup/Filtration.lean][Filtration], declarations
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.AdicCompletion")}`WeierstrassCurve.exists_aux_param`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.AdicCompletion")}`WeierstrassCurve.exists_aux_point`,
+{forward}`WeierstrassCurve.formalPoint_add_self` and
+{forward (full := WeierstrassCurve.formalPoint_add)}`formalPoint_add`. The source works with its own
 multivariable formal-group points; here the argument is rebased onto
-`WeierstrassCurve.FormalGroupPoint` and the one-dimensional formal-group API already in Mathlib and
-Tau Ceti.
+{name}`WeierstrassCurve.FormalGroupPoint` and the one-dimensional formal-group API already in
+Mathlib and Tau Ceti.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Foundations]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Foundations.lean
+[Filtration]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean
 -/
 
 public section
@@ -118,7 +131,7 @@ private theorem formalPointMap_add_self (P : FormalGroupPoint E I) (hself : P �
   abel
 
 open Classical in
-/-- **The formal parametrisation preserves addition** whenever every parameter distinct from its
+/-- *The formal parametrisation preserves addition* whenever every parameter distinct from its
 inverse has an auxiliary parameter distinct from it, its inverse, and the auxiliary parameter's
 own inverse. -/
 theorem formalPoint_add
@@ -144,7 +157,7 @@ theorem formalPoint_add
   · exact formalPointMap_add_of_ne (S := S) I E P Q hQP hQneg
 
 open Classical in
-/-- **The formal parameter map into the curve's points**, as an additive homomorphism whenever
+/-- *The formal parameter map into the curve's points*, as an additive homomorphism whenever
 the required auxiliary parameters exist. -/
 noncomputable def formalPointHom
     (haux : ∀ P : FormalGroupPoint E I, P ≠ -P →
@@ -166,7 +179,7 @@ theorem formalPointHom_apply
   (rfl)
 
 open Classical in
-/-- **The formal point homomorphism is injective.** -/
+/-- *The formal point homomorphism is injective.* -/
 theorem formalPointHom_injective
     (haux : ∀ P : FormalGroupPoint E I, P ≠ -P →
       ∃ U : FormalGroupPoint E I, U ≠ P ∧ U ≠ -P ∧ U ≠ -U) :

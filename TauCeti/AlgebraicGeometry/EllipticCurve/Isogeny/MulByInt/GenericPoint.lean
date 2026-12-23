@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic point of an elliptic curve has infinite order
@@ -15,14 +18,14 @@ nonzero. Consequently, distinct integers give distinct multiples of the generic 
 
 ## Main results
 
-* `WeierstrassCurve.Affine.zsmul_genericPoint_ne_zero`: every nonzero multiple of the generic
-  point is nonzero.
-* `WeierstrassCurve.Affine.zsmul_genericPoint_injective`: multiplication of the generic point by
-  an integer is injective.
+* {forward}`WeierstrassCurve.Affine.zsmul_genericPoint_ne_zero`: every nonzero multiple of the
+  generic point is nonzero.
+* {forward}`WeierstrassCurve.Affine.zsmul_genericPoint_injective`: multiplication of the generic
+  point by an integer is injective.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **The generic point of an elliptic curve is not torsion:** every nonzero integer multiple is
+/-- *The generic point of an elliptic curve is not torsion:* every nonzero integer multiple is
 nonzero. -/
 theorem zsmul_genericPoint_ne_zero [W.IsElliptic] {n : ℤ} (hn : n ≠ 0) :
     n • W.genericPoint ≠ 0 := by
@@ -39,7 +42,7 @@ theorem zsmul_genericPoint_ne_zero [W.IsElliptic] {n : ℤ} (hn : n ≠ 0) :
     (TauCeti.Isogeny.psiFunctionField_ne_zero_of_Δ_ne_zero W W.isUnit_Δ.ne_zero hn)]
   exact TauCeti.CoordinatePullback.tautologicalPoint_ne_zero _
 
-/-- **The multiples of the generic point are pairwise distinct**, the generic point having
+/-- *The multiples of the generic point are pairwise distinct*, the generic point having
 infinite order. -/
 theorem zsmul_genericPoint_injective [W.IsElliptic] :
     Function.Injective fun n : ℤ => n • W.genericPoint :=

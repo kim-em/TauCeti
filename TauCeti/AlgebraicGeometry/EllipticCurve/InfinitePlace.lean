@@ -7,17 +7,22 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass equations at infinite places
 
-`WeierstrassCurve.map_embedding_of_isReal` identifies the complex equation at a real infinite
-place with the base change of its real equation, using `InfinitePlace.embedding_of_isReal_apply`.
+{forward}`WeierstrassCurve.map_embedding_of_isReal` identifies the complex equation at a real
+infinite place with the base change of its real equation, using
+{name (full := NumberField.InfinitePlace.embedding_of_isReal_apply)}`InfinitePlace.embedding_of_isReal_apply`.
 
-Mathlib's `WeierstrassCurve.map_Δ` computes the embedded discriminant, and its instance for
-`WeierstrassCurve.map` preserves ellipticity. At the conjugate embedding, `WeierstrassCurve.map_map`
-with `starRingEnd ℂ` gives the coefficientwise conjugate equation at the same place
-(`InfinitePlace.mk_conjugate_eq`).
+Mathlib's {name}`WeierstrassCurve.map_Δ` computes the embedded discriminant, and its instance for
+{name}`WeierstrassCurve.map` preserves ellipticity. At the conjugate embedding,
+{name}`WeierstrassCurve.map_map` with {lean}`starRingEnd ℂ` gives the coefficientwise conjugate
+equation at the same place
+({name (full := NumberField.InfinitePlace.mk_conjugate_eq)}`InfinitePlace.mk_conjugate_eq`).
 -/
 
 public section
@@ -27,7 +32,7 @@ open NumberField
 namespace WeierstrassCurve
 
 /-- At a real infinite place, mapping the equation by the complex embedding agrees with mapping
-by the real embedding and then extending coefficients along `algebraMap ℝ ℂ`. -/
+by the real embedding and then extending coefficients along {lean}`algebraMap ℝ ℂ`. -/
 theorem map_embedding_of_isReal {K : Type*} [Field K] (W : WeierstrassCurve K)
     {v : InfinitePlace K} (hv : v.IsReal) :
     W.map v.embedding = (W.map (v.embedding_of_isReal hv)).map (algebraMap ℝ ℂ) := by

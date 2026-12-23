@@ -7,30 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Unramified
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.RestrictedLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted localization for an isogeny
 
-For an isogeny `φ` over a number field `K`, the diagonal restriction map from global kernel
+For an isogeny $`\varphi` over a number field $`K`, the diagonal restriction map from global kernel
 cohomology takes values in the restricted product of local kernel cohomology over every place
-of `K`, relative to the local Kummer conditions. Indeed, a global class is unramified at all but
+of $`K`, relative to the local Kummer conditions. Indeed, a global class is unramified at all but
 finitely many finite places, and these conditions agree with unramified cohomology away from a
 finite set. The infinite places form a finite set as well.
 
-`restrictedKerLocalization` constructs this diagonal homomorphism with the caller's embeddings
-of separable closures. Its target uses the canonical local coefficient kernels, so the carrier is
-independent of those embeddings. The Selmer group is the pullback of
-the subgroup satisfying the local conditions at every place.
-`restrictedDualKerLocalization` is the analogous localization of `H¹(K, E₂[φ̂])` into the
-restricted product of the local cohomology of the kernels of the duals of the base changes of `φ`,
-the groups paired with those of `φ` by local Tate duality, and the `φ̂`-Selmer group is again a
-pullback (`selmerGroup_dual_eq_comap_restrictedDualKerLocalization`).
-This is the restricted-product localization used in the global duality approach to Cassels'
-isogeny formula.
+{forward (full := TauCeti.Isogeny.restrictedKerLocalization)}`restrictedKerLocalization` constructs
+this diagonal homomorphism with the caller's embeddings of separable closures. Its target uses the
+canonical local coefficient kernels, so the carrier is independent of those embeddings. The Selmer
+group is the pullback of the subgroup satisfying the local conditions at every place.
+{forward (full := TauCeti.Isogeny.restrictedDualKerLocalization)}`restrictedDualKerLocalization` is
+the analogous localization of $`H^1(K, E_2[\hat{\varphi}])` into the restricted product of the local
+cohomology of the kernels of the duals of the base changes of $`\varphi`, the groups paired with
+those of $`\varphi` by local Tate duality, and the $`\hat{\varphi}`-Selmer group is again a pullback
+({forward (full := TauCeti.Isogeny.selmerGroup_dual_eq_comap_restrictedDualKerLocalization)}`selmerGroup_dual_eq_comap_restrictedDualKerLocalization`).
+This is the restricted-product localization used in the global duality approach to Cassels' isogeny
+formula.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 -/
@@ -80,7 +84,8 @@ theorem restrictedKerLocalization_def :
   intro v
   simp only [restrictedKerLocalization, addRationalDiagonal_apply, selmerStructure_localization]
 
-/-- The coordinate of `restrictedKerLocalization` at `v` is the restriction `kerRes`. -/
+/-- The coordinate of {name}`restrictedKerLocalization` at {lean}`v` is the restriction
+{name}`kerRes`. -/
 @[simp]
 theorem restrictedKerLocalization_apply
     (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) (v : GlobalNumberFields.Place K) :
@@ -101,8 +106,9 @@ theorem selmerGroup_eq_comap_restrictedKerLocalization :
   rw [hcond] at h
   exact h
 
-/-- Every class of `H¹(K, E₂[φ̂])`, restricted into the kernels of the duals of the base changes
-of `φ`, satisfies the local Kummer condition of the dual at almost every place. -/
+/-- Every class of $`H^1(K, E_2[\hat{\varphi}])`, restricted into the kernels of the duals of the
+base changes of {lean}`φ`, satisfies the local Kummer condition of the dual at almost every place.
+-/
 theorem eventually_dualKerRes_mem_localKummerCondition
     (d : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) :
     ∀ᶠ v in Filter.cofinite,
@@ -110,9 +116,10 @@ theorem eventually_dualKerRes_mem_localKummerCondition
   filter_upwards [φ.dual.eventually_kerRes_mem_localKummerCondition τ d] with v hv
   exact (φ.dualKerRes_mem_localKummerCondition_iff τ v d).mpr hv
 
-/-- The diagonal localisation of `H¹(K, E₂[φ̂])` into the all-place restricted product of the
-cohomology of the kernels of the duals of the base changes of `φ`, relative to their local Kummer
-conditions. These are the local groups paired with those of `φ` by local Tate duality. -/
+/-- The diagonal localisation of $`H^1(K, E_2[\hat{\varphi}])` into the all-place restricted product
+of the cohomology of the kernels of the duals of the base changes of {lean}`φ`, relative to their
+local Kummer conditions. These are the local groups paired with those of {lean}`φ` by local Tate
+duality. -/
 def restrictedDualKerLocalization :
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff →+
       Πʳ v : GlobalNumberFields.Place K,
@@ -123,15 +130,16 @@ def restrictedDualKerLocalization :
     (fun v ↦ (φ.baseChange v.Completion).dual.localKummerCondition)
     (φ.eventually_dualKerRes_mem_localKummerCondition τ)
 
-/-- The coordinate of `restrictedDualKerLocalization` at `v` is the restriction `dualKerRes`. -/
+/-- The coordinate of {name}`restrictedDualKerLocalization` at {lean}`v` is the restriction
+{name}`dualKerRes`. -/
 @[simp]
 theorem restrictedDualKerLocalization_apply
     (d : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) (v : GlobalNumberFields.Place K) :
     φ.restrictedDualKerLocalization τ d v = φ.dualKerRes (τ v) d :=
   addRationalDiagonal_apply _ _ _ d v
 
-/-- The `φ̂`-Selmer group is the pullback, along `restrictedDualKerLocalization`, of the subgroup
-satisfying the local Kummer condition of the dual at every place. -/
+/-- The $`\hat{\varphi}`-Selmer group is the pullback, along {name}`restrictedDualKerLocalization`,
+of the subgroup satisfying the local Kummer condition of the dual at every place. -/
 theorem selmerGroup_dual_eq_comap_restrictedDualKerLocalization :
     φ.dual.selmerGroup τ =
       (integralAddSubgroup fun v : GlobalNumberFields.Place K ↦

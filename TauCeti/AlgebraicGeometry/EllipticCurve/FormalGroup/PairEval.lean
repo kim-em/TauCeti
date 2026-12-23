@@ -19,111 +19,143 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.PairSubst
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Inverse
 -- Proof-only: supplies the series-level associativity `F(F(z₁,z₂),z₃) = F(z₁,F(z₂,z₃))`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating the chord construction at a pair of parameters
 
-The chord construction of `FormalGroup/Chord.lean` and the addition series of
-`FormalGroup/Add/Series.lean` are two-variable power series. This file evaluates them at a pair
-of parameters, as `FormalGroup/Eval.lean` evaluates the one-variable series at a single one, and
-carries the identities of series over to identities of values.
+The chord construction of {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Chord` and
+the addition series of {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series` are
+two-variable power series. This file evaluates them at a pair of parameters, as
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Eval` evaluates the one-variable series
+at a single one, and carries the identities of series over to identities of values.
 
-The pair is the family `Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂` on `Unit ⊕ Unit`, and it admits
-evaluation as soon as each parameter does — the decay condition is vacuous over finitely many
-variables, so `MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent` applies.
+The pair is the family {forward_lean}`Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂` on {lean}`Unit ⊕ Unit`, and
+it admits evaluation as soon as each parameter does — the decay condition is vacuous over finitely
+many variables, so {name}`MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent` applies.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalSlopeEval` : the slope `λ(t₁, t₂)` of the chord.
-* `WeierstrassCurve.formalInterceptEval` : the intercept `ν(t₁, t₂)`.
-* `WeierstrassCurve.formalThirdRootEval` : the parameter `t₃(t₁, t₂)` of the third point.
-* `WeierstrassCurve.formalAddEval` : the value `F(t₁, t₂)` of the addition series.
+* {forward}`WeierstrassCurve.formalSlopeEval` : the slope $`\lambda(t_1, t_2)` of the chord.
+* {forward}`WeierstrassCurve.formalInterceptEval` : the intercept $`\nu(t_1, t_2)`.
+* {forward}`WeierstrassCurve.formalThirdRootEval` : the parameter $`t_3(t_1, t_2)` of the third
+  point.
+* {forward}`WeierstrassCurve.formalAddEval` : the value $`F(t_1, t_2)` of the addition series.
 
 ## Main results
 
-* `WeierstrassCurve.formalSlopeEval_mul_sub` : `λ(t₁, t₂) * (t₂ - t₁) = w(t₂) - w(t₁)`.
-* `WeierstrassCurve.formalInterceptEval_eq` : `ν(t₁, t₂) = w(t₁) - λ(t₁, t₂) * t₁`, and
-  `WeierstrassCurve.formalInterceptEval_eq_inr` : `ν(t₁, t₂) = w(t₂) - λ(t₁, t₂) * t₂`, the same
-  intercept read from either parameter.
-* `WeierstrassCurve.formalWEval_formalThirdRootEval` :
-  `w(t₃(t₁, t₂)) = λ(t₁, t₂) * t₃(t₁, t₂) + ν(t₁, t₂)`, the `w`-expansion at the third root
-  agreeing with the chord line there.
-* `WeierstrassCurve.formalSlopeEval_mem`, `WeierstrassCurve.formalThirdRootEval_mem` : parameters
-  in `I ^ k` keep the slope and the third root there.
-* `WeierstrassCurve.formalThirdRootEval_relation` : Vieta's formula at a pair, cleared of the
-  inverse of the cubic's leading coefficient.
-* `WeierstrassCurve.formalThirdRootEval_ne_zero` : the third root is nonzero once
-  `t₁ * w(t₂) ≠ t₂ * w(t₁)` — an inequality that forces both parameters nonzero, and over a
-  field also makes their `x`-coordinates distinct.
-* `WeierstrassCurve.hasEval_formalThirdRootEval` : the third root admits evaluation as soon as
-  the two parameters do, the ideal-free counterpart of `formalThirdRootEval_mem`.
-* `WeierstrassCurve.formalAddEval_eq` : `F(t₁, t₂) = ι(t₃(t₁, t₂))`.
-* `WeierstrassCurve.formalAddEval_formalInverseEval` : `F(t, ι(t)) = 0`, the inverse law.
-* `WeierstrassCurve.formalAddEval_zero_right` and
-  `WeierstrassCurve.formalAddEval_zero_left` : the unit laws `F(t, 0) = t` and `F(0, t) = t`.
-* `WeierstrassCurve.formalAddEval_comm` : commutativity `F(t₁, t₂) = F(t₂, t₁)`.
-* `WeierstrassCurve.formalAddEval_assoc` : `F(F(t₁, t₂), t₃) = F(t₁, F(t₂, t₃))`, the group
-  law's associativity read at parameters.
-* `WeierstrassCurve.hasEval_formalAddEval` : `F(t₁, t₂)` admits evaluation as soon as `t₁` and
-  `t₂` do — the ideal-free closure law.
-* `WeierstrassCurve.formalAddEval_sub_add_mem` : `F(t₁, t₂) - (t₁ + t₂) ∈ I ^ (2 * k)` for
-  parameters in `I ^ k`, so the group law is `t₁ + t₂` to first order, and
-  `WeierstrassCurve.formalAddEval_mem` : each level `I ^ k` is therefore closed under the
-  addition series.
+* {forward}`WeierstrassCurve.formalSlopeEval_mul_sub` :
+  $`\lambda(t_1, t_2) \cdot (t_2 - t_1) = w(t_2) - w(t_1)`.
+* {forward}`WeierstrassCurve.formalInterceptEval_eq` :
+  $`\nu(t_1, t_2) = w(t_1) - \lambda(t_1, t_2) \cdot t_1`, and
+  {forward}`WeierstrassCurve.formalInterceptEval_eq_inr` :
+  $`\nu(t_1, t_2) = w(t_2) - \lambda(t_1, t_2) \cdot t_2`, the same intercept read from either
+  parameter.
+* {forward}`WeierstrassCurve.formalWEval_formalThirdRootEval` :
+  $`w(t_3(t_1, t_2)) = \lambda(t_1, t_2) \cdot t_3(t_1, t_2) + \nu(t_1, t_2)`, the $`w`-expansion at
+  the third root agreeing with the chord line there.
+* {forward}`WeierstrassCurve.formalSlopeEval_mem`,
+  {forward}`WeierstrassCurve.formalThirdRootEval_mem` : parameters in $`I^k` keep the slope and the
+  third root there.
+* {forward}`WeierstrassCurve.formalThirdRootEval_relation` : Vieta's formula at a pair, cleared of
+  the inverse of the cubic's leading coefficient.
+* {forward}`WeierstrassCurve.formalThirdRootEval_ne_zero` : the third root is nonzero once
+  $`t_1 \cdot w(t_2) \ne t_2 \cdot w(t_1)` — an inequality that forces both parameters nonzero, and
+  over a field also makes their $`x`-coordinates distinct.
+* {forward}`WeierstrassCurve.hasEval_formalThirdRootEval` : the third root admits evaluation as soon
+  as the two parameters do, the ideal-free counterpart of
+  {forward (full := WeierstrassCurve.formalThirdRootEval_mem)}`formalThirdRootEval_mem`.
+* {forward}`WeierstrassCurve.formalAddEval_eq` : $`F(t_1, t_2) = \iota(t_3(t_1, t_2))`.
+* {forward}`WeierstrassCurve.formalAddEval_formalInverseEval` : $`F(t, \iota(t)) = 0`, the inverse
+  law.
+* {forward}`WeierstrassCurve.formalAddEval_zero_right` and
+  {forward}`WeierstrassCurve.formalAddEval_zero_left` : the unit laws $`F(t, 0) = t` and
+  $`F(0, t) = t`.
+* {forward}`WeierstrassCurve.formalAddEval_comm` : commutativity $`F(t_1, t_2) = F(t_2, t_1)`.
+* {forward}`WeierstrassCurve.formalAddEval_assoc` : $`F(F(t_1, t_2), t_3) = F(t_1, F(t_2, t_3))`,
+  the group law's associativity read at parameters.
+* {forward}`WeierstrassCurve.hasEval_formalAddEval` : $`F(t_1, t_2)` admits evaluation as soon as
+  $`t_1` and $`t_2` do — the ideal-free closure law.
+* {forward}`WeierstrassCurve.formalAddEval_sub_add_mem` :
+  $`F(t_1, t_2) - (t_1 + t_2) \in I^{2 \cdot k}` for parameters in $`I^k`, so the group law is
+  $`t_1 + t_2` to first order, and {forward}`WeierstrassCurve.formalAddEval_mem` : each level $`I^k`
+  is therefore closed under the addition series.
 
 ## Implementation notes
 
-Two of the series are built from one-variable ones through `PowerSeries.toMvPowerSeries` and
-`MvPowerSeries.subst`; evaluating those is `PowerSeries.eval₂_id_toMvPowerSeries` and
-`MvPowerSeries.aeval_subst`, neither of which requires the coefficient ring to be discrete —
+Two of the series are built from one-variable ones through {name}`PowerSeries.toMvPowerSeries` and
+{name}`MvPowerSeries.subst`; evaluating those is {name}`PowerSeries.eval₂_id_toMvPowerSeries` and
+{name}`MvPowerSeries.aeval_subst`, neither of which requires the coefficient ring to be discrete —
 which matters here, because the ambient adic ring need not be.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at
-`66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`),
-`EllipticCurves/WeierstrassFormalGroup/Eval.lean` — its pair-evaluation layer, declarations
-`slopeEval`, `interceptEval`, `thirdRootEval`, `addEval`, `hasEval_pairElim`, `eval_pair_rename`,
-`eval_pair_subst_single`, `slopeEval_mul_sub`, `interceptEval_eq`, `slopeEval_mem`,
-`thirdRootEval_mem`, `thirdRootEval_relation`, `addEval_eq`, `addEval_sub_add_mem`,
-`addEval_iotaEval`, `wEval_thirdRootEval` (here `formalWEval_formalThirdRootEval`),
-`interceptEval_eq'` (here `formalInterceptEval_eq_inr`) and `thirdRootEval_ne_zero` (here
-`formalThirdRootEval_ne_zero`, whose source carries an `[IsDomain O]` the argument does not use).
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea]),
+[EllipticCurves/WeierstrassFormalGroup/Eval.lean][Eval] — its pair-evaluation layer, declarations
+slopeEval, interceptEval, thirdRootEval, addEval, hasEval\_pairElim, eval\_pair\_rename,
+eval\_pair\_subst\_single, slopeEval\_mul\_sub, interceptEval\_eq, slopeEval\_mem,
+thirdRootEval\_mem, thirdRootEval\_relation, addEval\_eq, addEval\_sub\_add\_mem, addEval\_iotaEval,
+wEval\_thirdRootEval (here
+{forward (full := WeierstrassCurve.formalWEval_formalThirdRootEval)}`formalWEval_formalThirdRootEval`),
+interceptEval\_eq' (here
+{forward (full := WeierstrassCurve.formalInterceptEval_eq_inr)}`formalInterceptEval_eq_inr`) and
+thirdRootEval\_ne\_zero (here
+{forward (full := WeierstrassCurve.formalThirdRootEval_ne_zero)}`formalThirdRootEval_ne_zero`, whose
+source carries an {name}`IsDomain` assumption on $`O` the argument does not use).
 
-`hasEval_formalThirdRootEval` and `hasEval_formalAddEval` have no counterpart in the source, which
-reads evaluability off membership in `IsLocalRing.maximalIdeal O`; they are this repository's
-ideal-free replacements for that step.
+{forward (full := WeierstrassCurve.hasEval_formalThirdRootEval)}`hasEval_formalThirdRootEval` and
+{forward (full := WeierstrassCurve.hasEval_formalAddEval)}`hasEval_formalAddEval` have no
+counterpart in the source, which reads evaluability off membership in
+{name}`IsLocalRing.maximalIdeal` of $`O`; they are this repository's ideal-free replacements for
+that step.
 
-The unit laws `formalAddEval_zero_right` and `formalAddEval_zero_left`, and the associativity
-`formalAddEval_assoc`, follow the same project's
-`EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean`, where they are the `zero_add`,
-`add_zero` and `add_assoc` fields of the `AddCommMonoid` instance on `FormalGroupLaw.Points`
-(`def Points _Φ := ι → maximalIdeal O`). Associativity's series-level input is that project's
-`assoc_addSeries`, which is `FormalGroup/Add/Assoc.lean`'s `formalAdd_assoc` here. That generic
-formal-group scaffolding is not ported here: Mathlib's `RingTheory/FormalGroup` supersedes it, and
-its `FormalGroup.Point` is a different object — series carrying `PowerSeries.HasSubst`, not
-elements of an ideal — so the laws are stated as standalone lemmas about `formalAddEval`,
-ideal-free and taking `PowerSeries.HasEval`.
+The unit laws
+{forward (full := WeierstrassCurve.formalAddEval_zero_right)}`formalAddEval_zero_right` and
+{forward (full := WeierstrassCurve.formalAddEval_zero_left)}`formalAddEval_zero_left`, and the
+associativity {forward (full := WeierstrassCurve.formalAddEval_assoc)}`formalAddEval_assoc`, follow
+the same project's [EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean][Points], where they
+are the {name}`zero_add`, {name}`add_zero` and {name}`add_assoc` fields of the {name}`AddCommMonoid`
+instance on the source's [FormalGroupLaw.Points][Points-43], the type of functions from $`\iota`
+to {name}`IsLocalRing.maximalIdeal` of $`O`.
+Associativity's series-level input is that project's assoc\_addSeries, which is
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc`'s
+{name (full := WeierstrassCurve.formalAdd_assoc)}`formalAdd_assoc` here. That generic formal-group
+scaffolding is not ported here: Mathlib's RingTheory/FormalGroup supersedes it, and its
+{name (scope := "Mathlib.RingTheory.FormalGroup.Basic")}`FormalGroup.Point` is a different object —
+series carrying {name}`PowerSeries.HasSubst`, not elements of an ideal — so the laws are stated as
+standalone lemmas about {forward (full := WeierstrassCurve.formalAddEval)}`formalAddEval`,
+ideal-free and taking {name}`PowerSeries.HasEval`.
 
 Four things are spelled differently here.
 
-* The source's `eval_pair_rename` transports along `MvPowerSeries.rename`; this repository builds
-  the one-variable series into two variables with `PowerSeries.toMvPowerSeries` instead, so the
-  transport is `PowerSeries.eval₂_id_toMvPowerSeries`.
-* The source states everything over `IsLocalRing.maximalIdeal O` at `k = 1`; the membership
-  results here are over an arbitrary adic ideal and an arbitrary power of it, and the identities
-  that use no ideal at all take `PowerSeries.HasEval` on each parameter, matching
-  `FormalGroup/Eval.lean`.
-* The source evaluates through its own `ChabautyColeman.MvPSeries.eval`, a wrapper for
-  `MvPowerSeries.eval₂ (RingHom.id _)`, which is not ported.
-* The source writes the evaluated inverse series as `iotaEval`; here it is
-  `FormalGroup/Eval.lean`'s `formalInverseEval`, so its `addEval_iotaEval` is
-  `formalAddEval_formalInverseEval`.
+* The source's eval\_pair\_rename transports along {name}`MvPowerSeries.rename`; this repository
+  builds the one-variable series into two variables with {name}`PowerSeries.toMvPowerSeries`
+  instead, so the transport is {name}`PowerSeries.eval₂_id_toMvPowerSeries`.
+* The source states everything over {name}`IsLocalRing.maximalIdeal` of $`O` at $`k = 1`; the
+  membership results here are over an arbitrary adic ideal and an arbitrary power of it, and the
+  identities that use no ideal at all take {name}`PowerSeries.HasEval` on each parameter, matching
+  {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Eval`.
+* The source evaluates through its own ChabautyColeman.MvPSeries.eval, a wrapper for
+  {name}`MvPowerSeries.eval₂` along {name}`RingHom.id`, which is not ported.
+* The source writes the evaluated inverse series as iotaEval; here it is
+  {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Eval`'s
+  {name (full := WeierstrassCurve.formalInverseEval)}`formalInverseEval`, so its addEval\_iotaEval
+  is
+  {forward (full := WeierstrassCurve.formalAddEval_formalInverseEval)}`formalAddEval_formalInverseEval`.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Eval]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Eval.lean
+[Points]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean
+[Points-43]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean#L43
 -/
 
 public section
@@ -134,7 +166,7 @@ namespace WeierstrassCurve
 
 variable {O : Type*} [CommRing O]
 
-/-- Both entries of the pair lie in `I ^ k` as soon as the two parameters do. -/
+/-- Both entries of the pair lie in $`I^k` as soon as the two parameters do. -/
 private theorem pair_mem {I : Ideal O} {k : ℕ} {t₁ t₂ : O} (hk₁ : t₁ ∈ I ^ k) (hk₂ : t₂ ∈ I ^ k) :
     ∀ i, (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂ : Unit ⊕ Unit → O) i ∈ I ^ k := by
   rintro (_ | _) <;> [exact hk₁; exact hk₂]
@@ -150,8 +182,9 @@ private theorem hasEval_pair {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     MvPowerSeries.HasEval (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂ : Unit ⊕ Unit → O) :=
   MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent <| by rintro (_ | _) <;> assumption
 
-/-- A parameter drawn from a positive power of an adic ideal admits evaluation: it lies in `I`,
-and every element of `I` is topologically nilpotent for the `I`-adic topology. -/
+/-- A parameter drawn from a positive power of an adic ideal admits evaluation: it lies in
+{lean}`I`, and every element of {lean}`I` is topologically nilpotent for the {lean}`I`-adic
+topology. -/
 private theorem hasEval_of_mem_pow {I : Ideal O} (hI : IsAdic I) {k : ℕ} (hk : k ≠ 0) {t : O}
     (ht : t ∈ I ^ k) : PowerSeries.HasEval t :=
   hI.isTopologicallyNilpotent_of_mem (Ideal.pow_le_self hk ht)
@@ -164,7 +197,8 @@ variable (W : WeierstrassCurve O)
 noncomputable def formalSlopeEval (t₁ t₂ : O) : O :=
   MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂) W.formalSlope
 
-/-- `formalSlopeEval` is evaluation of `formalSlope` at the pair, through the identity ring hom. -/
+/-- {name}`formalSlopeEval` is evaluation of {name}`formalSlope` at the pair, through the identity
+ring hom. -/
 theorem formalSlopeEval_def (t₁ t₂ : O) :
     W.formalSlopeEval t₁ t₂ =
       MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂)
@@ -174,8 +208,8 @@ theorem formalSlopeEval_def (t₁ t₂ : O) :
 noncomputable def formalInterceptEval (t₁ t₂ : O) : O :=
   MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂) W.formalIntercept
 
-/-- `formalInterceptEval` is evaluation of `formalIntercept` at the pair, through the identity
-ring hom. -/
+/-- {name}`formalInterceptEval` is evaluation of {name}`formalIntercept` at the pair, through the
+identity ring hom. -/
 theorem formalInterceptEval_def (t₁ t₂ : O) :
     W.formalInterceptEval t₁ t₂ =
       MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂)
@@ -185,8 +219,8 @@ theorem formalInterceptEval_def (t₁ t₂ : O) :
 noncomputable def formalThirdRootEval (t₁ t₂ : O) : O :=
   MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂) W.formalThirdRoot
 
-/-- `formalThirdRootEval` is evaluation of `formalThirdRoot` at the pair, through the identity
-ring hom. -/
+/-- {name}`formalThirdRootEval` is evaluation of {name}`formalThirdRoot` at the pair, through the
+identity ring hom. -/
 theorem formalThirdRootEval_def (t₁ t₂ : O) :
     W.formalThirdRootEval t₁ t₂ =
       MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂)
@@ -196,7 +230,8 @@ theorem formalThirdRootEval_def (t₁ t₂ : O) :
 noncomputable def formalAddEval (t₁ t₂ : O) : O :=
   MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂) W.formalAdd
 
-/-- `formalAddEval` is evaluation of `formalAdd` at the pair, through the identity ring hom. -/
+/-- {name}`formalAddEval` is evaluation of {name}`formalAdd` at the pair, through the identity ring
+hom. -/
 theorem formalAddEval_def (t₁ t₂ : O) :
     W.formalAddEval t₁ t₂ =
       MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂)
@@ -210,7 +245,7 @@ section AdicMem
 
 variable (W : WeierstrassCurve O)
 
-/-- The slope of the chord at parameters of `I ^ k` again lies in `I ^ k`: the slope series has
+/-- The slope of the chord at parameters of $`I^k` again lies in $`I^k`: the slope series has
 vanishing constant coefficient. -/
 theorem formalSlopeEval_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ : O}
     (hk₁ : t₁ ∈ I ^ k) (hk₂ : t₂ ∈ I ^ k) : W.formalSlopeEval t₁ t₂ ∈ I ^ k := by
@@ -221,7 +256,7 @@ theorem formalSlopeEval_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ :
       (hasEval_pair (hasEval_of_mem_pow hI hk hk₁) (hasEval_of_mem_pow hI hk hk₂)) hI
       (pair_mem hk₁ hk₂) W.formalSlope (by simp)
 
-/-- The third point's parameter at parameters of `I ^ k` again lies in `I ^ k`. -/
+/-- The third point's parameter at parameters of $`I^k` again lies in $`I^k`. -/
 theorem formalThirdRootEval_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ : O}
     (hk₁ : t₁ ∈ I ^ k) (hk₂ : t₂ ∈ I ^ k) : W.formalThirdRootEval t₁ t₂ ∈ I ^ k := by
   have : IsTopologicalRing O := hI ▸ I.nonarchimedean.toIsTopologicalRing
@@ -241,7 +276,7 @@ private noncomputable def evalPair {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t
     (h₂ : PowerSeries.HasEval t₂) : MvPowerSeries (Unit ⊕ Unit) O →+* O :=
   MvPowerSeries.eval₂Hom (φ := RingHom.id O) continuous_ringHomId (hasEval_pair h₁ h₂)
 
-/-- `evalPair` is `MvPowerSeries.eval₂` at the identity ring hom, as a function. -/
+/-- {name}`evalPair` is {name}`MvPowerSeries.eval₂` at the identity ring hom, as a function. -/
 private theorem coe_evalPair {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     ⇑(evalPair h₁ h₂) = MvPowerSeries.eval₂ (RingHom.id O) (Sum.elim (fun _ ↦ t₁) fun _ ↦ t₂) :=
@@ -250,9 +285,9 @@ private theorem coe_evalPair {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
 variable (W : WeierstrassCurve O)
 
 open MvPowerSeries.WithPiTopology in
-/-- **The group law is closed on evaluable parameters**: `F(t₁, t₂)` admits evaluation as soon as
-`t₁` and `t₂` do. This is the ideal-free counterpart of `formalAddEval_mem`, and it is what lets
-the associativity statement take only its three parameters. -/
+/-- *The group law is closed on evaluable parameters*: $`F(t_1, t_2)` admits evaluation as soon as
+{lean}`t₁` and {lean}`t₂` do. This is the ideal-free counterpart of {forward}`formalAddEval_mem`,
+and it is what lets the associativity statement take only its three parameters. -/
 theorem hasEval_formalAddEval {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) : PowerSeries.HasEval (W.formalAddEval t₁ t₂) := by
   -- `formalAdd` is topologically nilpotent because its constant coefficient vanishes; evaluation
@@ -262,7 +297,7 @@ theorem hasEval_formalAddEval {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (MvPowerSeries.continuous_aeval (hasEval_pair h₁ h₂)) hnil
   simpa [formalAddEval, MvPowerSeries.coe_aeval, Algebra.algebraMap_self] using h
 
-/-- **The evaluated slope identity**: `λ(t₁, t₂) * (t₂ - t₁) = w(t₂) - w(t₁)`. -/
+/-- *The evaluated slope identity*: $`\lambda(t_1, t_2) \cdot (t_2 - t_1) = w(t_2) - w(t_1)`. -/
 theorem formalSlopeEval_mul_sub {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     W.formalSlopeEval t₁ t₂ * (t₂ - t₁) = W.formalWEval t₂ - W.formalWEval t₁ := by
@@ -275,7 +310,7 @@ theorem formalSlopeEval_mul_sub {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁
       MvPowerSeries.eval₂_X] using h
   linear_combination h'
 
-/-- **The evaluated intercept identity**: `ν(t₁, t₂) = w(t₁) - λ(t₁, t₂) * t₁`. -/
+/-- *The evaluated intercept identity*: $`\nu(t_1, t_2) = w(t_1) - \lambda(t_1, t_2) \cdot t_1`. -/
 theorem formalInterceptEval_eq {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     W.formalInterceptEval t₁ t₂ = W.formalWEval t₁ - W.formalSlopeEval t₁ t₂ * t₁ := by
@@ -285,9 +320,10 @@ theorem formalInterceptEval_eq {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     Sum.elim_inr, PowerSeries.eval₂_id_toMvPowerSeries (hasEval_pair h₁ h₂),
     MvPowerSeries.eval₂_X] using h
 
-/-- **The evaluated intercept identity, read from the second point**:
-`ν(t₁, t₂) = w(t₂) - λ(t₁, t₂) * t₂`. Together with `formalInterceptEval_eq` this says the chord
-meets the curve at both parameters, which is what makes the intercept symmetric in them. -/
+/-- *The evaluated intercept identity, read from the second point*:
+$`\nu(t_1, t_2) = w(t_2) - \lambda(t_1, t_2) \cdot t_2`. Together with
+{name}`formalInterceptEval_eq` this says the chord meets the curve at both parameters, which is what
+makes the intercept symmetric in them. -/
 theorem formalInterceptEval_eq_inr {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     W.formalInterceptEval t₁ t₂ = W.formalWEval t₂ - W.formalSlopeEval t₁ t₂ * t₂ := by
@@ -297,9 +333,10 @@ theorem formalInterceptEval_eq_inr {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t
     Sum.elim_inr, PowerSeries.eval₂_id_toMvPowerSeries (hasEval_pair h₁ h₂),
     MvPowerSeries.eval₂_X] using h
 
-/-- **Vieta's formula at a pair of parameters**, cleared of the inverse of the cubic's leading
+/-- *Vieta's formula at a pair of parameters*, cleared of the inverse of the cubic's leading
 coefficient: the third root satisfies
-`(1 + a₂λ + a₄λ² + a₆λ³)(t₃ + t₁ + t₂) = -(a₁λ + a₂ν + a₃λ² + 2a₄λν + 3a₆λ²ν)`. -/
+$`(1 + a_2\lambda + a_4\lambda^2 + a_6\lambda^3)(t_3 + t_1 + t_2) = -(a_1\lambda + a_2\nu + a_3\lambda^2 + 2a_4\lambda\nu + 3a_6\lambda^2\nu)`.
+-/
 theorem formalThirdRootEval_relation {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     (1 + W.a₂ * W.formalSlopeEval t₁ t₂ + W.a₄ * W.formalSlopeEval t₁ t₂ ^ 2 +
@@ -329,9 +366,10 @@ theorem formalThirdRootEval_relation {t₁ t₂ : O} (h₁ : PowerSeries.HasEval
     (W.a₁ * L + W.a₂ * N + W.a₃ * L ^ 2 + 2 * W.a₄ * L * N + 3 * W.a₆ * L ^ 2 * N) * hD
 
 open MvPowerSeries.WithPiTopology in
-/-- **The third root admits evaluation as soon as the two parameters do.** Like
-`hasEval_formalAddEval`, this is the ideal-free counterpart of `formalThirdRootEval_mem`, and it
-is what lets the identities below take only their two parameters. -/
+/-- *The third root admits evaluation as soon as the two parameters do.* Like
+{name}`hasEval_formalAddEval`, this is the ideal-free counterpart of
+{name}`formalThirdRootEval_mem`, and it is what lets the identities below take only their two
+parameters. -/
 theorem hasEval_formalThirdRootEval {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) : PowerSeries.HasEval (W.formalThirdRootEval t₁ t₂) := by
   -- `formalThirdRoot` is topologically nilpotent because its constant coefficient vanishes, and
@@ -341,8 +379,8 @@ theorem hasEval_formalThirdRootEval {t₁ t₂ : O} (h₁ : PowerSeries.HasEval 
     (MvPowerSeries.continuous_aeval (hasEval_pair h₁ h₂)) hnil
   simpa [formalThirdRootEval, MvPowerSeries.coe_aeval, Algebra.algebraMap_self] using h
 
-/-- **The third-root series can be substituted into at a pair of parameters**: it evaluates to
-`formalThirdRootEval`, which is itself substitutable. -/
+/-- *The third-root series can be substituted into at a pair of parameters*: it evaluates to
+{name}`formalThirdRootEval`, which is itself substitutable. -/
 private theorem hasEval_aeval_formalThirdRoot {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     PowerSeries.HasEval (MvPowerSeries.aeval (hasEval_pair h₁ h₂) W.formalThirdRoot) := by
@@ -351,10 +389,11 @@ private theorem hasEval_aeval_formalThirdRoot {t₁ t₂ : O} (h₁ : PowerSerie
   simpa [formalThirdRootEval, MvPowerSeries.coe_aeval, Algebra.algebraMap_self] using
     W.hasEval_formalThirdRootEval h₁ h₂
 
-/-- **The evaluated on-line identity**: `w(t₃(t₁, t₂)) = λ(t₁, t₂) * t₃(t₁, t₂) + ν(t₁, t₂)`, so
-the `w`-expansion read at the third root agrees with the chord line read there. Over a field, where
-the parameters carry the coordinates `x = t / w` and `y = -1 / w`, this is what says the third root
-parametrises a point *on* the chord and not merely a root of the chord cubic. -/
+/-- *The evaluated on-line identity*:
+$`w(t_3(t_1, t_2)) = \lambda(t_1, t_2) \cdot t_3(t_1, t_2) + \nu(t_1, t_2)`, so the $`w`-expansion
+read at the third root agrees with the chord line read there. Over a field, where the parameters
+carry the coordinates $`x = t / w` and $`y = -1 / w`, this is what says the third root parametrises
+a point _on_ the chord and not merely a root of the chord cubic. -/
 theorem formalWEval_formalThirdRootEval {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     W.formalWEval (W.formalThirdRootEval t₁ t₂) =
@@ -368,11 +407,11 @@ theorem formalWEval_formalThirdRootEval {t₁ t₂ : O} (h₁ : PowerSeries.HasE
   simpa [W.formalWEval_def, formalSlopeEval, formalInterceptEval, ← W.formalThirdRootEval_def,
     MvPowerSeries.coe_aeval, PowerSeries.eval₂] using h.symm
 
-/-- **The third root does not vanish once `t₁ * w(t₂) ≠ t₂ * w(t₁)`.** The inequality forces both
-parameters to be nonzero, `w` vanishing at `0`; and over a field a nonzero parameter `t` carries
-the affine coordinates `x = t / w(t)`, `y = -1 / w(t)`, so it then also says the two
-`x`-coordinates differ. The conclusion is that the chord through the two points is not the
-vertical line. -/
+/-- *The third root does not vanish once $`t_1 \cdot w(t_2) \ne t_2 \cdot w(t_1)`.* The inequality
+forces both parameters to be nonzero, $`w` vanishing at $`0`; and over a field a nonzero parameter
+$`t` carries the affine coordinates $`x = t / w(t)`, $`y = -1 / w(t)`, so it then also says the two
+$`x`-coordinates differ. The conclusion is that the chord through the two points is not the vertical
+line. -/
 theorem formalThirdRootEval_ne_zero {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂)
     (hx : t₁ * W.formalWEval t₂ ≠ t₂ * W.formalWEval t₁) :
@@ -392,9 +431,9 @@ theorem formalThirdRootEval_ne_zero {t₁ t₂ : O} (h₁ : PowerSeries.HasEval 
   rw [← honl, zero_mul] at hnu
   linear_combination hnu
 
-/-- **The addition series at a pair of parameters is the formal inverse of the third root**:
-`F(t₁, t₂) = ι(t₃(t₁, t₂))`, the sum of two points being the negative of the third point of the
-chord through them. -/
+/-- *The addition series at a pair of parameters is the formal inverse of the third root*:
+$`F(t_1, t_2) = \iota(t_3(t_1, t_2))`, the sum of two points being the negative of the third point
+of the chord through them. -/
 theorem formalAddEval_eq {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) :
     W.formalAddEval t₁ t₂ = W.formalInverseEval (W.formalThirdRootEval t₁ t₂) := by
@@ -405,8 +444,8 @@ theorem formalAddEval_eq {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
   simpa [formalAddEval, W.formalInverseEval_def, MvPowerSeries.coe_aeval, PowerSeries.eval₂,
     ← W.formalThirdRootEval_def] using h
 
-/-- **The inverse law at parameters**: `F(t, ι(t)) = 0`, so the value of the inverse series at `t`
-is the additive inverse of `t` under the group law read at parameters. -/
+/-- *The inverse law at parameters*: $`F(t, \iota(t)) = 0`, so the value of the inverse series at
+{lean}`t` is the additive inverse of {lean}`t` under the group law read at parameters. -/
 @[simp]
 theorem formalAddEval_formalInverseEval {t : O} (ht : PowerSeries.HasEval t) :
     W.formalAddEval t (W.formalInverseEval t) = 0 := by
@@ -427,8 +466,8 @@ theorem formalAddEval_formalInverseEval {t : O} (ht : PowerSeries.HasEval t) :
   rw [W.subst_invPair_formalAdd] at h
   simpa [formalAddEval, MvPowerSeries.coe_aeval, hid, hfam, map_zero] using h.symm
 
-/-- **The group law is `t₁ + t₂` to first order**: at parameters of `I ^ k` the addition series
-deviates from their sum by an element of `I ^ (2 * k)`, because it agrees with `z₁ + z₂` below
+/-- *The group law is $`t_1 + t_2` to first order*: at parameters of $`I^k` the addition series
+deviates from their sum by an element of $`I^{2 \cdot k}`, because it agrees with $`z_1 + z_2` below
 total degree two. -/
 theorem formalAddEval_sub_add_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ : O}
     (hk₁ : t₁ ∈ I ^ k) (hk₂ : t₂ ∈ I ^ k) :
@@ -447,9 +486,9 @@ theorem formalAddEval_sub_add_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ 
     (hasEval_pair h₁ h₂) hI (pair_mem hk₁ hk₂) _
     (fun d hd ↦ W.coeff_formalAdd_sub_eq_zero_of_degree_lt hd)
 
-/-- **The levels of the filtration are closed under the group law**: the addition series carries
-a pair of parameters of `I ^ k` back into `I ^ k`, because it deviates from their sum by an
-element of `I ^ (2 * k)`. -/
+/-- *The levels of the filtration are closed under the group law*: the addition series carries
+a pair of parameters of $`I^k` back into $`I^k`, because it deviates from their sum by an
+element of $`I^{2 \cdot k}`. -/
 theorem formalAddEval_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ : O}
     (hk₁ : t₁ ∈ I ^ k) (hk₂ : t₂ ∈ I ^ k) : W.formalAddEval t₁ t₂ ∈ I ^ k := by
   have hle : I ^ (2 * k) ≤ I ^ k := Ideal.pow_le_pow_right (by omega)
@@ -457,7 +496,7 @@ theorem formalAddEval_mem {I : Ideal O} (hI : IsAdic I) {k : ℕ} {t₁ t₂ : O
     (Ideal.add_mem _ hk₁ hk₂)
   simpa using this
 
-/-- **Commutativity of the group law at parameters**: `F(t₁, t₂) = F(t₂, t₁)`. -/
+/-- *Commutativity of the group law at parameters*: $`F(t_1, t_2) = F(t_2, t_1)`. -/
 theorem formalAddEval_comm {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) : W.formalAddEval t₁ t₂ = W.formalAddEval t₂ t₁ := by
   have h := congrArg (MvPowerSeries.aeval (hasEval_pair h₁ h₂)) (rename_swap_formalAdd W)
@@ -466,7 +505,7 @@ theorem formalAddEval_comm {t₁ t₂ : O} (h₁ : PowerSeries.HasEval t₁)
     (by rintro (_ | _) <;> rfl)] at h
   simpa [formalAddEval, MvPowerSeries.coe_aeval, Algebra.algebraMap_self] using h.symm
 
-/-- **Associativity of the group law at parameters**: `F(F(t₁, t₂), t₃) = F(t₁, F(t₂, t₃))`. -/
+/-- *Associativity of the group law at parameters*: $`F(F(t_1, t_2), t_3) = F(t_1, F(t_2, t_3))`. -/
 theorem formalAddEval_assoc {t₁ t₂ t₃ : O} (h₁ : PowerSeries.HasEval t₁)
     (h₂ : PowerSeries.HasEval t₂) (h₃ : PowerSeries.HasEval t₃) :
     W.formalAddEval (W.formalAddEval t₁ t₂) t₃ =
@@ -521,7 +560,7 @@ theorem formalAddEval_assoc {t₁ t₂ t₃ : O} (h₁ : PowerSeries.HasEval t�
   rw [← hL, ← hR]
   exact congrArg _ (formalAdd_assoc W)
 
-/-- **The right unit law at parameters**: `F(t, 0) = t`, so the origin's parameter is neutral for
+/-- *The right unit law at parameters*: $`F(t, 0) = t`, so the origin's parameter is neutral for
 the group law read at parameters. -/
 @[simp]
 theorem formalAddEval_zero_right {t : O} (ht : PowerSeries.HasEval t) :
@@ -546,7 +585,7 @@ theorem formalAddEval_zero_right {t : O} (ht : PowerSeries.HasEval t) :
   simpa [formalAddEval, MvPowerSeries.coe_aeval, Algebra.algebraMap_self, hfam,
     PowerSeries.X, MvPowerSeries.eval₂_X] using h.symm
 
-/-- **The left unit law at parameters**: `F(0, t) = t`. -/
+/-- *The left unit law at parameters*: $`F(0, t) = t`. -/
 @[simp]
 theorem formalAddEval_zero_left {t : O} (ht : PowerSeries.HasEval t) :
     W.formalAddEval 0 t = t := by

@@ -15,41 +15,49 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 -- Proof-only: the Cayley–Hamilton theorem for `2 × 2` matrices.
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic polynomial of Frobenius
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements, `π = π_q` its Frobenius
-endomorphism, `π̂` the dual of `π`, and `a_q = q + 1 - #E(𝔽_q)` the trace of Frobenius. This file
-proves the Frobenius identities
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements, $`\pi = \pi_q` its
+Frobenius endomorphism, $`\hat{\pi}` the dual of $`\pi`, and $`a_q = q + 1 - \#E(\mathbb{F}_q)` the
+trace of Frobenius. This file proves the Frobenius identities
 
-`π ∘ π = [a_q] ∘ π - [q]` and `π + π̂ = [a_q]`
+$`\pi \circ \pi = [a_q] \circ \pi - [q]` and $`\pi + \hat{\pi} = [a_q]`
 
-in the endomorphisms of `W` (Silverman V.2.3.1). The first says that `π` is a root of
-`X² - a_q X + q`; the second, with `π ∘ π̂ = [q]`, says that `π` and `π̂` are the two roots.
+in the endomorphisms of $`W` (Silverman V.2.3.1). The first says that $`\pi` is a root of
+$`X^2 - a_q X + q`; the second, with $`\pi \circ \hat{\pi} = [q]`, says that $`\pi` and $`\hat{\pi}`
+are the two roots.
 
-The proof works on torsion over a separably closed extension `K` of `F`. For a prime
-`ℓ ≠ char F`, the base-changed Frobenius acts on `E[ℓ]` by a `2 × 2` matrix over `ZMod ℓ` of
-determinant `q`, through the Weil pairing, and with `det (1 - M) = deg (id - π) = #E(𝔽_q)`; so its
-trace is `a_q` modulo `ℓ`, and the Cayley–Hamilton theorem kills `π² - a_q π + q` on `E[ℓ]`. An
-endomorphism killing the `ℓ`-torsion for every such `ℓ` is zero, by rigidity. Base change of
-morphisms is injective, so the identity descends to `F`, and cancelling `π`, which is nonzero in
-the domain of endomorphisms, against `π̂ ∘ π = [q]` gives `π̂ = [a_q] - π`.
+The proof works on torsion over a separably closed extension $`K` of $`F`. For a prime
+$`\mathcal{l} \ne \operatorname{char} F`, the base-changed Frobenius acts on $`E[\mathcal{l}]` by a
+$`2 \times 2` matrix over {forward_lean}`ZMod ℓ` of determinant $`q`, through the Weil pairing, and
+with $`\det(1 - M) = \deg(\operatorname{id} - \pi) = \#E(\mathbb{F}_q)`; so its trace is $`a_q`
+modulo $`\mathcal{l}`, and the Cayley–Hamilton theorem kills $`\pi^2 - a_q \pi + q` on
+$`E[\mathcal{l}]`. An endomorphism killing the $`\mathcal{l}`-torsion for every such $`\mathcal{l}`
+is zero, by rigidity. Base change of morphisms is injective, so the identity descends to $`F`, and
+cancelling $`\pi`, which is nonzero in the domain of endomorphisms, against
+$`\hat{\pi} \circ \pi = [q]` gives $`\hat{\pi} = [a_q] - \pi`.
 
 ## Main results
 
-* `TauCeti.Isogeny.ofIsogeny_frobeniusIsogeny_comp_ofIsogeny_frobeniusIsogeny`: `π ∘ π = a_q π - q`.
-* `TauCeti.Isogeny.ofIsogeny_dualFrobeniusIsogeny`: `π̂ = a_q - π`.
-* `TauCeti.Isogeny.ofIsogeny_frobeniusIsogeny_add_ofIsogeny_dualFrobeniusIsogeny`: `π + π̂ = a_q`.
-* `TauCeti.Isogeny.pointMap_frobeniusIsogeny_add_pointMap_dualFrobeniusIsogeny`: on points,
-  `π P + π̂ P = a_q • P`.
-* `TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`: over every extension `K` of `F`, the
-  `q`-power map `Fr` on the coordinates of the points over `K` satisfies
-  `Fr (Fr P) = a_q • Fr P - q • P`.
+* {forward}`TauCeti.Isogeny.ofIsogeny_frobeniusIsogeny_comp_ofIsogeny_frobeniusIsogeny`:
+  $`\pi \circ \pi = a_q \pi - q`.
+* {forward}`TauCeti.Isogeny.ofIsogeny_dualFrobeniusIsogeny`: $`\hat{\pi} = a_q - \pi`.
+* {forward}`TauCeti.Isogeny.ofIsogeny_frobeniusIsogeny_add_ofIsogeny_dualFrobeniusIsogeny`:
+  $`\pi + \hat{\pi} = a_q`.
+* {forward}`TauCeti.Isogeny.pointMap_frobeniusIsogeny_add_pointMap_dualFrobeniusIsogeny`: on points,
+  $`\pi P + \hat{\pi} P = a_q \cdot P`.
+* {forward}`TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`: over every extension $`K` of
+  $`F`, the $`q`-power map $`\operatorname{Fr}` on the coordinates of the points over $`K` satisfies
+  $`\operatorname{Fr}(\operatorname{Fr}(P)) = a_q \cdot \operatorname{Fr}(P) - q \cdot P`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.6, V.2.3.1 and
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.6, V.2.3.1 and
   V.2.3.2.
 -/
 
@@ -69,9 +77,9 @@ namespace Hom
 
 variable {K : Type*} [Field K] [Algebra F K] [IsSepClosed K]
 
-/-- Over a separably closed extension, `π ∘ π` and `a_q π - q` act alike on `E[ℓ]` for
-every prime `ℓ` invertible in the field: the matrix of `π` there has determinant `q` and trace
-`a_q`, and satisfies its characteristic polynomial. -/
+/-- Over a separably closed extension, $`\pi \circ \pi` and $`a_q \pi - q` act alike on
+$`E[\mathcal{l}]` for every prime {lean}`ℓ` invertible in the field: the matrix of $`\pi` there has
+determinant $`q` and trace $`a_q`, and satisfies its characteristic polynomial. -/
 private theorem torsionLinearMap_baseChangeFrobenius_comp [DecidableEq K] {ℓ : ℕ}
     (hℓ : ℓ.Prime) (hℓK : (ℓ : K) ≠ 0) :
     ((ofIsogeny (baseChangeFrobenius K W)).comp
@@ -108,7 +116,7 @@ private theorem torsionLinearMap_baseChangeFrobenius_comp [DecidableEq K] {ℓ :
   abel
 
 /-- Over a separably closed extension, the base-changed Frobenius satisfies
-`π ∘ π = a_q π - q`, by rigidity on prime torsion. -/
+$`\pi \circ \pi = a_q \pi - q`, by rigidity on prime torsion. -/
 private theorem baseChangeFrobenius_comp_baseChangeFrobenius :
     (ofIsogeny (baseChangeFrobenius K W)).comp (ofIsogeny (baseChangeFrobenius K W)) =
       W.frobeniusTrace • ofIsogeny (baseChangeFrobenius K W) - Nat.card F • id (W⁄K).toAffine := by
@@ -119,8 +127,8 @@ private theorem baseChangeFrobenius_comp_baseChangeFrobenius :
 
 end Hom
 
-/-- **Frobenius is a root of `X² - a_q X + q`**: `π ∘ π = a_q π - q` in the endomorphisms of an
-elliptic curve over a finite field with `q` elements, where `a_q` is the trace of Frobenius
+/-- *Frobenius is a root of $`X^2 - a_q X + q`*: $`\pi \circ \pi = a_q \pi - q` in the endomorphisms
+of an elliptic curve over a finite field with $`q` elements, where $`a_q` is the trace of Frobenius
 (Silverman V.2.3.1). -/
 theorem ofIsogeny_frobeniusIsogeny_comp_ofIsogeny_frobeniusIsogeny :
     (Hom.ofIsogeny (frobeniusIsogeny W)).comp (Hom.ofIsogeny (frobeniusIsogeny W)) =
@@ -136,8 +144,8 @@ theorem ofIsogeny_frobeniusIsogeny_comp_ofIsogeny_frobeniusIsogeny :
   -- `WeierstrassCurve.baseChange` is semireducible, so only `exact` sees through it
   exact h
 
-/-- **The dual of Frobenius is `a_q - π`** in the endomorphisms of an elliptic curve over a finite
-field, where `a_q` is the trace of Frobenius (Silverman V.2.3.1). -/
+/-- *The dual of Frobenius is $`a_q - \pi`* in the endomorphisms of an elliptic curve over a finite
+field, where $`a_q` is the trace of Frobenius (Silverman V.2.3.1). -/
 theorem ofIsogeny_dualFrobeniusIsogeny :
     Hom.ofIsogeny (dualFrobeniusIsogeny W) =
       W.frobeniusTrace • Hom.id W - Hom.ofIsogeny (frobeniusIsogeny W) := by
@@ -147,14 +155,14 @@ theorem ofIsogeny_dualFrobeniusIsogeny :
     Hom.sub_comp, Hom.zsmul_comp, Hom.id_comp,
     ofIsogeny_frobeniusIsogeny_comp_ofIsogeny_frobeniusIsogeny, sub_sub_cancel]
 
-/-- **`π + π̂ = a_q`**: Frobenius and its dual sum to multiplication by the trace of Frobenius, in
-the endomorphisms of an elliptic curve over a finite field (Silverman V.2.3.1). -/
+/-- *$`\pi + \hat{\pi} = a_q`*: Frobenius and its dual sum to multiplication by the trace of
+Frobenius, in the endomorphisms of an elliptic curve over a finite field (Silverman V.2.3.1). -/
 theorem ofIsogeny_frobeniusIsogeny_add_ofIsogeny_dualFrobeniusIsogeny :
     Hom.ofIsogeny (frobeniusIsogeny W) + Hom.ofIsogeny (dualFrobeniusIsogeny W) =
       W.frobeniusTrace • Hom.id W := by
   rw [ofIsogeny_dualFrobeniusIsogeny, add_sub_cancel]
 
-/-- **On points, `π P + π̂ P = a_q • P`**, where `a_q` is the trace of Frobenius. -/
+/-- *On points, $`\pi P + \hat{\pi} P = a_q \cdot P`*, where $`a_q` is the trace of Frobenius. -/
 theorem pointMap_frobeniusIsogeny_add_pointMap_dualFrobeniusIsogeny [DecidableEq F]
     (P : W.Point) :
     (Hom.ofIsogeny (frobeniusIsogeny W)).pointMap P +
@@ -164,10 +172,11 @@ theorem pointMap_frobeniusIsogeny_add_pointMap_dualFrobeniusIsogeny [DecidableEq
 
 end Finite
 
-/-- **The `q`-power map on points is a root of `X² - a_q X + q`**: for an elliptic curve over a
-finite field `F` with `q` elements and any extension `K` of `F`, the map `Fr` raising the
-coordinates of the points over `K` to the `q`-th power satisfies `Fr (Fr P) = a_q • Fr P - q • P`,
-where `a_q` is the trace of Frobenius. -/
+/-- *The $`q`-power map on points is a root of $`X^2 - a_q X + q`*: for an elliptic curve over a
+finite field {lean}`F` with $`q` elements and any extension {lean}`K` of {lean}`F`, the map
+$`\operatorname{Fr}` raising the coordinates of the points over {lean}`K` to the $`q`-th power
+satisfies $`\operatorname{Fr}(\operatorname{Fr}(P)) = a_q \cdot \operatorname{Fr}(P) - q \cdot P`,
+where $`a_q` is the trace of Frobenius. -/
 theorem map_frobeniusAlgHom_map_frobeniusAlgHom [Fintype F] (W : WeierstrassCurve.Affine F)
     [W.IsElliptic] {K : Type*} [Field K] [Algebra F K] [DecidableEq K] (P : (W⁄K).toAffine.Point) :
     Point.map (FiniteField.frobeniusAlgHom F K) (Point.map (FiniteField.frobeniusAlgHom F K) P) =

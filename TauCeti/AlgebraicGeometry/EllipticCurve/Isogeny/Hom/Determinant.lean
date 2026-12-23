@@ -10,33 +10,39 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Torsion
 public import TauCeti.RingTheory.RootsOfUnity.ZMod
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Bilinear
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an endomorphism on torsion
 
-Let `W` be an elliptic curve over a separably closed field `F` and `N` a positive integer
-invertible in `F`. Then `E[N]` is free of rank two over `ZMod N`, and the Weil pairing is an
-alternating, nondegenerate pairing on it. An endomorphism of `E[N]` scaling the Weil pairing by
-`d` therefore has determinant `d`. An isogeny `φ : W → W` scales the Weil pairing by its
-degree, so the determinant of its action on `E[N]` is `deg φ` modulo `N`: the finite-level form of
-Silverman III.8.6.
+Let $`W` be an elliptic curve over a separably closed field $`F` and $`N` a positive integer
+invertible in $`F`. Then $`E[N]` is free of rank two over {forward_lean}`ZMod N`, and the Weil
+pairing is an alternating, nondegenerate pairing on it. An endomorphism of $`E[N]` scaling the Weil
+pairing by $`d` therefore has determinant $`d`. An isogeny $`\varphi : W \to W` scales the Weil
+pairing by its degree, so the determinant of its action on $`E[N]` is $`\deg \varphi` modulo $`N`:
+the finite-level form of Silverman III.8.6.
 
-This is how degrees become determinants of matrices over `ZMod N` in the Weil-pairing proof of the
-Hasse bound: once a basis of `E[ℓ]` is chosen, `LinearMap.toMatrix` turns the action of the
-pencil `r π - s` of the Frobenius `π` into a `2 × 2` matrix whose determinant is the degree of
-`r π - s`, as `TauCeti.Matrix.eq_quadratic_form_of_det_det_one_sub` requires.
+This is how degrees become determinants of matrices over {forward_lean}`ZMod N` in the Weil-pairing
+proof of the Hasse bound: once a basis of $`E[\mathcal{l}]` is chosen, {name}`LinearMap.toMatrix`
+turns the action of the pencil $`r \pi - s` of the Frobenius $`\pi` into a $`2 \times 2` matrix
+whose determinant is the degree of $`r \pi - s`, as
+{name (scope := "TauCeti.LinearAlgebra.Matrix.QuadraticFormCongruence")}`TauCeti.Matrix.eq_quadratic_form_of_det_det_one_sub`
+requires.
 
 ## Main results
 
-* `TauCeti.Isogeny.det_eq_of_weilPairing_eq_smul`: an endomorphism of `E[N]` scaling the Weil
-  pairing by `d` has determinant `d`.
-* `TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny`: the determinant of the action of an
-  isogeny on `E[N]` is its degree.
-* `TauCeti.Isogeny.Hom.det_torsionLinearMap`: the same for a morphism, the zero morphism included.
+* {forward}`TauCeti.Isogeny.det_eq_of_weilPairing_eq_smul`: an endomorphism of $`E[N]` scaling the
+  Weil pairing by $`d` has determinant $`d`.
+* {forward}`TauCeti.Isogeny.Hom.det_torsionLinearMap_ofIsogeny`: the determinant of the action of an
+  isogeny on $`E[N]` is its degree.
+* {forward}`TauCeti.Isogeny.Hom.det_torsionLinearMap`: the same for a morphism, the zero morphism
+  included.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.6.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.8.6.
 -/
 
 public section
@@ -48,8 +54,8 @@ open WeierstrassCurve.Affine
 variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F]
   {W : WeierstrassCurve.Affine F} [W.IsElliptic] {N : ℕ} [NeZero N] (hN : (N : F) ≠ 0)
 
-/-- **An endomorphism of `E[N]` scaling the Weil pairing by `d` has determinant `d`**, over a
-separably closed field in which `N` is invertible. -/
+/-- *An endomorphism of $`E[N]` scaling the Weil pairing by {lean}`d` has determinant {lean}`d`*,
+over a separably closed field in which {lean}`N` is invertible. -/
 theorem det_eq_of_weilPairing_eq_smul
     {f : Module.End (ZMod N) (AddSubgroup.torsionBy W.Point (N : ℤ))} {d : ZMod N}
     (hf : ∀ S T, weilPairing W N hN (f S) (f T) = d • weilPairing W N hN S T) :
@@ -63,8 +69,8 @@ theorem det_eq_of_weilPairing_eq_smul
 namespace Hom
 
 include hN in
-/-- **The determinant of the action of an isogeny on `E[N]` is its degree** modulo `N`,
-over a separably closed field in which `N` is invertible (Silverman III.8.6). -/
+/-- *The determinant of the action of an isogeny on $`E[N]` is its degree* modulo {lean}`N`,
+over a separably closed field in which {lean}`N` is invertible (Silverman III.8.6). -/
 theorem det_torsionLinearMap_ofIsogeny (φ : Isogeny W W) :
     LinearMap.det ((ofIsogeny φ).torsionLinearMap N) = φ.degree :=
   det_eq_of_weilPairing_eq_smul hN fun _ _ ↦ (φ.weilPairing_eq_degree_nsmul_weilPairing N hN
@@ -72,8 +78,8 @@ theorem det_torsionLinearMap_ofIsogeny (φ : Isogeny W W) :
       (Nat.cast_smul_eq_nsmul _ _ _).symm
 
 include hN in
-/-- The determinant of a morphism on `E[N]` is its degree modulo `N`, over a separably closed field
-in which `N` is invertible. -/
+/-- The determinant of a morphism on $`E[N]` is its degree modulo {lean}`N`, over a separably closed
+field in which {lean}`N` is invertible. -/
 theorem det_torsionLinearMap (f : Hom W W) :
     LinearMap.det (f.torsionLinearMap N) = f.degree := by
   rcases eq_or_ne f 0 with rfl | h

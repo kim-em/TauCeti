@@ -8,22 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogeny descent along a field extension
 
-* `TauCeti.Isogeny.existsUnique_map_eq_of_fieldPullback_mem_range`: descent over any field
+* {forward}`TauCeti.Isogeny.existsUnique_map_eq_of_fieldPullback_mem_range`: descent over any field
   extension if pullback preserves ground-field functions, using
-  `WeierstrassCurve.existsUnique_functionFieldMap_of_mem_range`.
+  {name}`WeierstrassCurve.existsUnique_functionFieldMap_of_mem_range`.
 
 Pointedness is preserved and reflected by change of the coefficient field: a coordinate pullback
-satisfies `MapsInfinity` exactly when its base change does. Equivalently, the pulled-back target
-`x`-coordinate has a pole at the source's point at infinity before base change exactly when it
-does afterwards.
+satisfies {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` exactly when its
+base change does. Equivalently, the pulled-back target $`x`-coordinate has a pole at the source's
+point at infinity before base change exactly when it does afterwards.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.6.
 -/
 
 public section

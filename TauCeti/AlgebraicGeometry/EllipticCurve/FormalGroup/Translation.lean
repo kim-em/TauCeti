@@ -10,59 +10,69 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic
 public import TauCeti.RingTheory.FormalGroup.CoordinateChange.Basic
 import TauCeti.RingTheory.PowerSeries.Cubic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The formal group of a Weierstrass curve carried to the point `(0, 0)`
+# The formal group of a Weierstrass curve carried to the point $`(0, 0)`
 
-Let `W` be a Weierstrass curve over a commutative ring `R` with `a₃ = a₆ = 0`, so that `T = (0, 0)`
-lies on `W` and is its own negative. Near the point at infinity `O` the curve has the parameter
-`z = -x / y`, and `w = -1 / y` is the power series `w(z) = z³ u(z)` of `WeierstrassCurve.formalW`.
-Translation by `T` carries a neighbourhood of `O` to a neighbourhood of `T`, and the coordinates of
-the translate `Q + T` of the point `Q` with parameter `z` are the power series
+Let $`W` be a Weierstrass curve over a commutative ring $`R` with $`a_3 = a_6 = 0`, so that
+$`T = (0, 0)` lies on $`W` and is its own negative. Near the point at infinity $`O` the curve has
+the parameter $`z = -x / y`, and $`w = -1 / y` is the power series $`w(z) = z^3 u(z)` of
+{name}`WeierstrassCurve.formalW`. Translation by $`T` carries a neighbourhood of $`O` to a
+neighbourhood of $`T`, and the coordinates of the translate $`Q + T` of the point $`Q` with
+parameter $`z` are the power series
 
-`x(Q + T) = a₄ / x(Q) = a₄ z² u(z)` and
-`y(Q + T) = -a₄ (y(Q) + a₁ x(Q)) / x(Q)² = a₄ z (1 - a₁ z) u(z)`,
+$`x(Q + T) = a_4 / x(Q) = a_4 z^2 u(z)` and
+$`y(Q + T) = -a_4 (y(Q) + a_1 x(Q)) / x(Q)^2 = a_4 z (1 - a_1 z) u(z)`,
 
-`WeierstrassCurve.formalTranslateX` and `WeierstrassCurve.formalTranslateY`. The second begins with
-`a₄ z`. So when `a₄` is a unit, the coordinate `y` is a parameter of `W` at `T`, and the series
-`y(Q + T)` is a formal coordinate (`WeierstrassCurve.formalTranslate`). Transporting the formal
-group law `F(z₀, z₁)` of `W` (`WeierstrassCurve.formalGroup`) along it gives the formal group law
-`formalTranslate • formalGroup` of `W` carried to `T` by the translation and written in the
-parameter `y`. The series `formalTranslate` is an isomorphism of formal group laws from `F` to it,
-strict exactly when `a₄ = 1`, and the construction commutes with base change.
+{forward}`WeierstrassCurve.formalTranslateX` and {forward}`WeierstrassCurve.formalTranslateY`. The
+second begins with $`a_4 z`. So when $`a_4` is a unit, the coordinate $`y` is a parameter of $`W` at
+$`T`, and the series $`y(Q + T)` is a formal coordinate
+({forward}`WeierstrassCurve.formalTranslate`). Transporting the formal group law $`F(z_0, z_1)` of
+$`W` ({name}`WeierstrassCurve.formalGroup`) along it gives the formal group law
+{forward (full := WeierstrassCurve.formalTranslate)}`formalTranslate` •
+{name (full := WeierstrassCurve.formalGroup)}`formalGroup` of $`W` carried to $`T` by the
+translation and written in the parameter $`y`. The series
+{forward (full := WeierstrassCurve.formalTranslate)}`formalTranslate` is an isomorphism of formal
+group laws from $`F` to it, strict exactly when $`a_4 = 1`, and the construction commutes with base
+change.
 
-For the curve `y² + a₁xy = x³ + x` the coordinate is
-`y(Q + T) = z + z⁵ + 2a₁z⁶ + 3a₁²z⁷ + O(z⁸)`, and in the parameter `y` the coordinate `x` is the
-cubic series `x(y)` of `TauCeti.existsUnique_cubic_series`: `x(Q + T) = x(y(Q + T))`.
+For the curve $`y^2 + a_1xy = x^3 + x` the coordinate is
+$`y(Q + T) = z + z^5 + 2a_1z^6 + 3a_1^2z^7 + O(z^8)`, and in the parameter $`y` the coordinate $`x`
+is the cubic series $`x(y)` of {name}`TauCeti.existsUnique_cubic_series`: $`x(Q + T) = x(y(Q + T))`.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalTranslateX`, `WeierstrassCurve.formalTranslateY`: the power series
-  `a₄ z² u(z)` and `a₄ z (1 - a₁ z) u(z)`.
-* `WeierstrassCurve.formalTranslate`: when `a₄` is a unit, `a₄ z (1 - a₁ z) u(z)` as a formal
-  coordinate.
+* {forward}`WeierstrassCurve.formalTranslateX`, {forward}`WeierstrassCurve.formalTranslateY`: the
+  power series $`a_4 z^2 u(z)` and $`a_4 z (1 - a_1 z) u(z)`.
+* {forward}`WeierstrassCurve.formalTranslate`: when $`a_4` is a unit, $`a_4 z (1 - a_1 z) u(z)` as a
+  formal coordinate.
 
 ## Main results
 
-* `WeierstrassCurve.equation_formalTranslate`: if `a₃ = a₆ = 0`, the two series satisfy the
-  Weierstrass equation of `W`.
-* `WeierstrassCurve.subst_formalTranslateY_of_cubic_series`: on `y² + a₁xy = x³ + x`, the cubic
-  series `x(y)` evaluated at `y(Q + T)` is `x(Q + T)`.
-* `WeierstrassCurve.xCoord_add_laurent_eq_formalTranslateX` and
-  `WeierstrassCurve.yCoord_add_laurent_eq_formalTranslateY`: over a field `F` with `a₃ = 0`, the
-  translate by `(0, 0)` of the point of `W` over `F⸨X⸩` given by the Laurent expansions of `x`
-  and `y` at `O` has coordinates `a₄ z² u(z)` and `a₄ z (1 - a₁ z) u(z)`.
-* `WeierstrassCurve.isStrict_smulIso_formalTranslate_iff`: the isomorphism `formalTranslate` from
-  the formal group law of `W` to its transport is strict exactly when `a₄ = 1`.
-* `WeierstrassCurve.map_formalTranslate_smul_formalGroup`: the transported formal group law
+* {forward}`WeierstrassCurve.equation_formalTranslate`: if $`a_3 = a_6 = 0`, the two series satisfy
+  the Weierstrass equation of $`W`.
+* {forward}`WeierstrassCurve.subst_formalTranslateY_of_cubic_series`: on $`y^2 + a_1xy = x^3 + x`,
+  the cubic series $`x(y)` evaluated at $`y(Q + T)` is $`x(Q + T)`.
+* {forward}`WeierstrassCurve.xCoord_add_laurent_eq_formalTranslateX` and
+  {forward}`WeierstrassCurve.yCoord_add_laurent_eq_formalTranslateY`: over a field $`F` with
+  $`a_3 = 0`, the translate by $`(0, 0)` of the point of $`W` over $`F(\!(X)\!)` given by the
+  Laurent expansions of $`x` and $`y` at $`O` has coordinates $`a_4 z^2 u(z)` and
+  $`a_4 z (1 - a_1 z) u(z)`.
+* {forward}`WeierstrassCurve.isStrict_smulIso_formalTranslate_iff`: the isomorphism
+  {forward (full := WeierstrassCurve.formalTranslate)}`formalTranslate` from the formal group law of
+  $`W` to its transport is strict exactly when $`a_4 = 1`.
+* {forward}`WeierstrassCurve.map_formalTranslate_smul_formalGroup`: the transported formal group law
   commutes with base change.
-* `WeierstrassCurve.trunc_formalTranslateY`: for `y² + a₁xy = x³ + x`, the coordinate is
-  `z + z⁵ + 2a₁z⁶ + 3a₁²z⁷` modulo `z⁸`.
+* {forward}`WeierstrassCurve.trunc_formalTranslateY`: for $`y^2 + a_1xy = x^3 + x`, the coordinate
+  is $`z + z^5 + 2a_1z^6 + 3a_1^2z^7` modulo $`z^8`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.2.3 (the addition
-  formulas) and IV.1 (the expansions of `x` and `y` at `O`, and the formal group law).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.2.3 (the addition
+  formulas) and IV.1 (the expansions of $`x` and $`y` at $`O`, and the formal group law).
 -/
 
 public section
@@ -73,19 +83,19 @@ open PowerSeries TauCeti
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
-/-! ### The coordinates of the translate by `(0, 0)` -/
+/-! ### The coordinates of the translate by $`(0, 0)` -/
 
-/-- The power series `a₄ z² u(z)`, where `w(z) = z³ u(z)` is the `w`-expansion of `W`. When
-`a₃ = a₆ = 0`, it is the `x`-coordinate of the translate by `(0, 0)` of the point of `W` with
-parameter `z` at the point at infinity
-(`WeierstrassCurve.xCoord_add_laurent_eq_formalTranslateX`). -/
+/-- The power series $`a_4 z^2 u(z)`, where $`w(z) = z^3 u(z)` is the $`w`-expansion of {lean}`W`.
+When $`a_3 = a_6 = 0`, it is the $`x`-coordinate of the translate by $`(0, 0)` of the point of
+{lean}`W` with parameter $`z` at the point at infinity
+({forward}`WeierstrassCurve.xCoord_add_laurent_eq_formalTranslateX`). -/
 noncomputable def formalTranslateX : R⟦X⟧ :=
   C W.a₄ * X ^ 2 * W.formalU
 
-/-- The power series `a₄ z (1 - a₁ z) u(z)`, where `w(z) = z³ u(z)` is the `w`-expansion of `W`.
-When `a₃ = a₆ = 0`, it is the `y`-coordinate of the translate by `(0, 0)` of the point of `W` with
-parameter `z` at the point at infinity
-(`WeierstrassCurve.yCoord_add_laurent_eq_formalTranslateY`). -/
+/-- The power series $`a_4 z (1 - a_1 z) u(z)`, where $`w(z) = z^3 u(z)` is the $`w`-expansion of
+{lean}`W`. When $`a_3 = a_6 = 0`, it is the $`y`-coordinate of the translate by $`(0, 0)` of the
+point of {lean}`W` with parameter $`z` at the point at infinity
+({forward}`WeierstrassCurve.yCoord_add_laurent_eq_formalTranslateY`). -/
 noncomputable def formalTranslateY : R⟦X⟧ :=
   C W.a₄ * X * (1 - C W.a₁ * X) * W.formalU
 
@@ -96,13 +106,13 @@ theorem formalTranslateY_def :
     W.formalTranslateY = C W.a₄ * X * (1 - C W.a₁ * X) * W.formalU :=
   (rfl)
 
-/-- `z · x(Q + T) = a₄ w(z)`: the series `formalTranslateX` is `a₄ w(z) / z`. -/
+/-- $`z \cdot x(Q + T) = a_4 w(z)`: the series {name}`formalTranslateX` is $`a_4 w(z) / z`. -/
 theorem X_mul_formalTranslateX : X * W.formalTranslateX = C W.a₄ * W.formalW := by
   rw [formalTranslateX_def, formalW_eq_X_pow_mul_formalU]
   ring
 
-/-- `z² · y(Q + T) = a₄ (1 - a₁ z) w(z)`: the series `formalTranslateY` is
-`a₄ (1 - a₁ z) w(z) / z²`. -/
+/-- $`z^2 \cdot y(Q + T) = a_4 (1 - a_1 z) w(z)`: the series {name}`formalTranslateY` is
+$`a_4 (1 - a_1 z) w(z) / z^2`. -/
 theorem X_sq_mul_formalTranslateY :
     X ^ 2 * W.formalTranslateY = C W.a₄ * (1 - C W.a₁ * X) * W.formalW := by
   rw [formalTranslateY_def, formalW_eq_X_pow_mul_formalU]
@@ -116,7 +126,7 @@ theorem constantCoeff_formalTranslateX : constantCoeff W.formalTranslateX = 0 :=
 theorem constantCoeff_formalTranslateY : constantCoeff W.formalTranslateY = 0 := by
   simp [formalTranslateY_def]
 
-/-- The linear coefficient of `y(Q + T)` is `a₄`. -/
+/-- The linear coefficient of $`y(Q + T)` is {name}`a₄`. -/
 @[simp]
 theorem coeff_one_formalTranslateY : coeff 1 W.formalTranslateY = W.a₄ := by
   rw [formalTranslateY_def, mul_assoc, mul_assoc, coeff_C_mul, coeff_succ_X_mul]
@@ -132,8 +142,8 @@ theorem map_formalTranslateY {S : Type*} [CommRing S] (φ : R →+* S) :
     (W.map φ).formalTranslateY = PowerSeries.map φ W.formalTranslateY := by
   simp [formalTranslateY_def]
 
-/-- **The translate by `(0, 0)` lies on the curve**: if `a₃ = a₆ = 0`, the series
-`a₄ z² u(z)` and `a₄ z (1 - a₁ z) u(z)` satisfy the Weierstrass equation of `W`. -/
+/-- *The translate by $`(0, 0)` lies on the curve*: if $`a_3 = a_6 = 0`, the series
+$`a_4 z^2 u(z)` and $`a_4 z (1 - a_1 z) u(z)` satisfy the Weierstrass equation of {lean}`W`. -/
 theorem equation_formalTranslate (h₃ : W.a₃ = 0) (h₆ : W.a₆ = 0) :
     (W.baseChange R⟦X⟧).toAffine.Equation W.formalTranslateX W.formalTranslateY := by
   have hw := W.formalW_wEquation
@@ -147,10 +157,11 @@ theorem equation_formalTranslate (h₃ : W.a₃ = 0) (h₆ : W.a₆ = 0) :
   refine X_pow_mul_cancel (k := 3) ?_
   linear_combination (C W.a₄ ^ 2 * X ^ 2 * W.formalU) * hw
 
-/-- **In the parameter `y` at `(0, 0)`, the coordinate `x` is the cubic series**: on
-`y² + a₁xy = x³ + x` (that is, `a₂ = a₃ = a₆ = 0` and `a₄ = 1`), if `f` is a series with zero
-constant coefficient and `X² + a₁ f X = f³ + f`, then substituting `y(Q + T)` into `f` gives
-`x(Q + T)`. Such an `f` exists and is unique (`TauCeti.existsUnique_cubic_series`). -/
+/-- *In the parameter $`y` at $`(0, 0)`, the coordinate $`x` is the cubic series*: on
+$`y^2 + a_1xy = x^3 + x` (that is, $`a_2 = a_3 = a_6 = 0` and $`a_4 = 1`), if {lean}`f` is a series
+with zero constant coefficient and $`X^2 + a_1 f X = f^3 + f`, then substituting $`y(Q + T)` into
+{lean}`f` gives $`x(Q + T)`. Such an {lean}`f` exists and is unique
+({name}`TauCeti.existsUnique_cubic_series`). -/
 theorem subst_formalTranslateY_of_cubic_series (h₂ : W.a₂ = 0) (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 1)
     (h₆ : W.a₆ = 0) {f : R⟦X⟧} (hf : constantCoeff f = 0)
     (he : X ^ 2 + C W.a₁ * f * X = f ^ 3 + f) :
@@ -230,10 +241,11 @@ private theorem coords_add_laurent (h₃ : W.a₃ = 0)
   rw [ha] at hyc
   linear_combination hyc + HahnSeries.C W.a₄ * zi ^ 2 * z * u * v * hz
 
-/-- **`a₄ z² u(z)` is the `x`-coordinate of the translate by `(0, 0)`**: over a field `F`, if
-`a₃ = 0` and `(0, 0)` is a nonsingular point of `W`, then the sum of `(0, 0)` and the point of `W`
-over `F⸨X⸩` whose coordinates are the Laurent expansions `z⁻² u(z)⁻¹` and `-z⁻³ u(z)⁻¹` of `x` and
-`y` at the point at infinity has `x`-coordinate `formalTranslateX`. -/
+/-- *$`a_4 z^2 u(z)` is the $`x`-coordinate of the translate by $`(0, 0)`*: over a field {lean}`F`,
+if $`a_3 = 0` and $`(0, 0)` is a nonsingular point of {lean}`W`, then the sum of $`(0, 0)` and the
+point of {lean}`W` over {lean}`F⸨X⸩` whose coordinates are the Laurent expansions
+$`z^{-2} u(z)^{-1}` and $`-z^{-3} u(z)^{-1}` of $`x` and $`y` at the point at infinity has
+$`x`-coordinate {name}`formalTranslateX`. -/
 theorem xCoord_add_laurent_eq_formalTranslateX (h₃ : W.a₃ = 0)
     (h : (W.baseChange F⸨X⸩).toAffine.Nonsingular
       (W.laurentExpansion (AdjoinRoot.of W.toAffine.polynomial Polynomial.X))
@@ -242,10 +254,11 @@ theorem xCoord_add_laurent_eq_formalTranslateX (h₃ : W.a₃ = 0)
     (Affine.Point.some _ _ h + Affine.Point.some _ _ hT).xCoord = W.formalTranslateX :=
   (coords_add_laurent h₃ h hT).1
 
-/-- **`a₄ z (1 - a₁ z) u(z)` is the `y`-coordinate of the translate by `(0, 0)`**: over a field
-`F`, if `a₃ = 0` and `(0, 0)` is a nonsingular point of `W`, then the sum of `(0, 0)` and the point
-of `W` over `F⸨X⸩` whose coordinates are the Laurent expansions `z⁻² u(z)⁻¹` and `-z⁻³ u(z)⁻¹` of
-`x` and `y` at the point at infinity has `y`-coordinate `formalTranslateY`. -/
+/-- *$`a_4 z (1 - a_1 z) u(z)` is the $`y`-coordinate of the translate by $`(0, 0)`*: over a field
+{lean}`F`, if $`a_3 = 0` and $`(0, 0)` is a nonsingular point of {lean}`W`, then the sum of
+$`(0, 0)` and the point of {lean}`W` over {lean}`F⸨X⸩` whose coordinates are the Laurent expansions
+$`z^{-2} u(z)^{-1}` and $`-z^{-3} u(z)^{-1}` of $`x` and $`y` at the point at infinity has
+$`y`-coordinate {name}`formalTranslateY`. -/
 theorem yCoord_add_laurent_eq_formalTranslateY (h₃ : W.a₃ = 0)
     (h : (W.baseChange F⸨X⸩).toAffine.Nonsingular
       (W.laurentExpansion (AdjoinRoot.of W.toAffine.polynomial Polynomial.X))
@@ -256,11 +269,12 @@ theorem yCoord_add_laurent_eq_formalTranslateY (h₃ : W.a₃ = 0)
 
 end Laurent
 
-/-! ### The formal group law in the parameter `y` at `(0, 0)` -/
+/-! ### The formal group law in the parameter $`y` at $`(0, 0)` -/
 
-/-- When `a₄` is a unit, the series `a₄ z (1 - a₁ z) u(z)` of `y(Q + T)` as a formal coordinate.
-Transporting the formal group law of `W` along it, `W.formalTranslate h • W.formalGroup` is the
-formal group law of `W` carried to `(0, 0)` by the translation and written in the parameter `y`. -/
+/-- When {name}`a₄` is a unit, the series $`a_4 z (1 - a_1 z) u(z)` of $`y(Q + T)` as a formal
+coordinate. Transporting the formal group law of {lean}`W` along it,
+{lean}`W.formalTranslate h • W.formalGroup` is the formal group law of {lean}`W` carried to
+$`(0, 0)` by the translation and written in the parameter $`y`. -/
 noncomputable def formalTranslate (h : IsUnit W.a₄) : FormalCoordinate R where
   toPowerSeries := W.formalTranslateY
   constantCoeff_toPowerSeries := W.constantCoeff_formalTranslateY
@@ -276,7 +290,7 @@ theorem linearCoeff_formalTranslate (h : IsUnit W.a₄) :
     FormalCoordinate.linearCoeff (W.formalTranslate h) = h.unit :=
   Units.ext <| by simp
 
-/-- The formal coordinate `formalTranslate` commutes with base change. -/
+/-- The formal coordinate {name}`formalTranslate` commutes with base change. -/
 theorem map_formalTranslate {S : Type*} [CommRing S] (φ : R →+* S) (h : IsUnit W.a₄) :
     FormalCoordinate.map φ (W.formalTranslate h) =
       (W.map φ).formalTranslate (W.map_a₄ φ ▸ h.map φ) :=
@@ -284,23 +298,23 @@ theorem map_formalTranslate {S : Type*} [CommRing S] (φ : R →+* S) (h : IsUni
     rw [FormalCoordinate.toPowerSeries_map, toPowerSeries_formalTranslate,
       toPowerSeries_formalTranslate, map_formalTranslateY]
 
-/-- **The formal group law at `(0, 0)` commutes with base change**: the base change along `φ` of
-the formal group law of `W` transported along `formalTranslate` is the transported formal group
-law of `W.map φ`. -/
+/-- *The formal group law at $`(0, 0)` commutes with base change*: the base change along {lean}`φ`
+of the formal group law of {lean}`W` transported along {name}`formalTranslate` is the transported
+formal group law of {lean}`W.map φ`. -/
 theorem map_formalTranslate_smul_formalGroup {S : Type*} [CommRing S] (φ : R →+* S)
     (h : IsUnit W.a₄) :
     (W.formalTranslate h • W.formalGroup).map φ =
       (W.map φ).formalTranslate (W.map_a₄ φ ▸ h.map φ) • (W.map φ).formalGroup := by
   rw [FormalGroup.map_smul, map_formalTranslate, map_formalGroup]
 
-/-- The isomorphism `formalTranslate` from the formal group law of `W` to its transport is strict
-exactly when `a₄ = 1`. -/
+/-- The isomorphism {name}`formalTranslate` from the formal group law of {lean}`W` to its transport
+is strict exactly when $`a_4 = 1`. -/
 theorem isStrict_smulIso_formalTranslate_iff (h : IsUnit W.a₄) :
     (FormalGroup.smulIso (W.formalTranslate h) W.formalGroup).IsStrict ↔ W.a₄ = 1 := by
   rw [FormalGroup.isStrict_smulIso_iff, linearCoeff_formalTranslate, ← Units.val_eq_one,
     IsUnit.unit_spec]
 
-/-! ### The curve `y² + a₁xy = x³ + x` -/
+/-! ### The curve $`y^2 + a_1xy = x^3 + x` -/
 
 variable {W}
 
@@ -349,9 +363,9 @@ private theorem formalWCoeff_four_to_nine (h₂ : W.a₂ = 0) (h₃ : W.a₃ = 0
     w5, w6, w7, w8]
   ring
 
-/-- **The coordinate `y` at `(0, 0)` on `y² + a₁xy = x³ + x`**: if `a₂ = a₃ = a₆ = 0` and
-`a₄ = 1`, then `y(Q + T) = z + z⁵ + 2a₁z⁶ + 3a₁²z⁷ + O(z⁸)`. In particular `y(Q + T)` and the
-parameter `z` agree up to degree four. -/
+/-- *The coordinate $`y` at $`(0, 0)` on $`y^2 + a_1xy = x^3 + x`*: if $`a_2 = a_3 = a_6 = 0` and
+$`a_4 = 1`, then $`y(Q + T) = z + z^5 + 2a_1z^6 + 3a_1^2z^7 + O(z^8)`. In particular $`y(Q + T)` and
+the parameter $`z` agree up to degree four. -/
 theorem trunc_formalTranslateY (h₂ : W.a₂ = 0) (h₃ : W.a₃ = 0) (h₄ : W.a₄ = 1)
     (h₆ : W.a₆ = 0) :
     trunc 8 W.formalTranslateY = Polynomial.X + Polynomial.X ^ 5 +

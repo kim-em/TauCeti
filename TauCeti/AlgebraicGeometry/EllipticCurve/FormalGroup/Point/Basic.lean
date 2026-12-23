@@ -7,81 +7,104 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a Weierstrass curve from formal-group parameters
 
-Over a complete ring `O` carrying the `I`-adic topology, a parameter `t ∈ I` gives a point of
-`W` over any field `K` whose structure map `O → K` is injective: the `w`-expansion converges at
-`t`, and the pair
-`(t / w(t), -1 / w(t))` satisfies the Weierstrass equation because the `w`-equation *is* that
-equation read in the coordinates `x = t / w`, `y = -1 / w`. The parameter `t = 0` gives the point
-at infinity.
+Over a complete ring $`O` carrying the $`I`-adic topology, a parameter $`t \in I` gives a point of
+$`W` over any field $`K` whose structure map $`O \to K` is injective: the $`w`-expansion converges
+at $`t`, and the pair $`(t / w(t), -1 / w(t))` satisfies the Weierstrass equation because the
+$`w`-equation _is_ that equation read in the coordinates $`x = t / w`, $`y = -1 / w`. The parameter
+$`t = 0` gives the point at infinity.
 
-`equation_formalPoint` needs nothing beyond that: the pair lies on the curve for any `W`. Turning
-it into a *point* does need the curve over `K` to be elliptic, so everything from `formalPoint`
-onwards assumes `[(W.baseChange K).IsElliptic]` — weaker than asking `W` itself to be elliptic
-over `O`, which would exclude an integral model whose discriminant is nonzero but not a unit.
+{forward (full := WeierstrassCurve.equation_formalPoint)}`equation_formalPoint` needs nothing beyond
+that: the pair lies on the curve for any $`W`. Turning it into a _point_ does need the curve over
+$`K` to be elliptic, so everything from
+{forward (full := WeierstrassCurve.formalPoint)}`formalPoint` onwards assumes
+{name}`WeierstrassCurve.IsElliptic` instance on the {name}`WeierstrassCurve.baseChange` of $`W` to
+$`K` — weaker than asking $`W` itself to be elliptic over $`O`, which would exclude an integral
+model whose discriminant is nonzero but not a unit.
 
-The two coordinates are recorded in closed form as well. Since `w(t) = t ^ 3 * u(t)` with `u(t)`
-a unit, the `x`-coordinate is inverse to `t ^ 2 * u(t)` and the `y`-coordinate to
-`-(t ^ 3 * u(t))`. Both are stated as products in `K`, so no inverse of either factor has to be
-named; the powers `2` and `3` of `t` they exhibit are what a valuation on `K` would later turn
+The two coordinates are recorded in closed form as well. Since $`w(t) = t^3 \cdot u(t)` with $`u(t)`
+a unit, the $`x`-coordinate is inverse to $`t^2 \cdot u(t)` and the $`y`-coordinate to
+$`-(t^3 \cdot u(t))`. Both are stated as products in $`K`, so no inverse of either factor has to be
+named; the powers $`2` and $`3` of $`t` they exhibit are what a valuation on $`K` would later turn
 into pole orders, but no order or valuation hypothesis is assumed here.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalPoint`: the point of `W⁄K` attached to a parameter of an adic ideal.
+* {forward}`WeierstrassCurve.formalPoint`: the point of $`W/K` attached to a parameter of an adic
+  ideal.
 
 ## Main results
 
-* `WeierstrassCurve.equation_formalPoint`: the parametrized pair lies on the curve.
-* `WeierstrassCurve.formalPoint_eq_some`: a point both of whose ratios `-x / y` and `-1 / y` come
-  from the ideal is the parametrised point of the first, the surjectivity companion of
-  `WeierstrassCurve.formalPoint_injective`.
-* `WeierstrassCurve.neg_xCoord_div_yCoord_formalPoint`: the parameter read back off the point as
-  `-x / y`, and with it `WeierstrassCurve.formalPoint_eq_zero_iff` and
-  `WeierstrassCurve.formalPoint_injective`.
-* `WeierstrassCurve.formalPoint_of_param_eq_zero` and
-  `WeierstrassCurve.formalPoint_of_param_ne_zero`: the two branches of the definition.
-* `WeierstrassCurve.formalPoint_formalInverseEval`: **the parametrisation respects negation** —
-  the formal inverse on parameters becomes the group inverse on points, which on a generalised
-  Weierstrass curve sends `y` to `-y - a₁x - a₃` rather than to `-y`.
-* `WeierstrassCurve.xRep_formalPoint_eq_iff`: two parameters have points with the same
-  `x`-coordinate exactly when they are equal or exchanged by the formal inverse, with
-  `WeierstrassCurve.mul_formalWEval_eq_mul_formalWEval_iff` its chord form.
-* `WeierstrassCurve.xCoord_formalPoint` and `WeierstrassCurve.yCoord_formalPoint`: the point's
-  coordinates, through which the closed forms
-  `WeierstrassCurve.xCoord_formalPoint_mul_eq_one` and
-  `WeierstrassCurve.yCoord_formalPoint_mul_eq_neg_one` are stated.
+* {forward}`WeierstrassCurve.equation_formalPoint`: the parametrized pair lies on the curve.
+* {forward}`WeierstrassCurve.formalPoint_eq_some`: a point both of whose ratios $`-x / y` and
+  $`-1 / y` come from the ideal is the parametrised point of the first, the surjectivity companion
+  of {forward}`WeierstrassCurve.formalPoint_injective`.
+* {forward}`WeierstrassCurve.neg_xCoord_div_yCoord_formalPoint`: the parameter read back off the
+  point as $`-x / y`, and with it {forward}`WeierstrassCurve.formalPoint_eq_zero_iff` and
+  {forward}`WeierstrassCurve.formalPoint_injective`.
+* {forward}`WeierstrassCurve.formalPoint_of_param_eq_zero` and
+  {forward}`WeierstrassCurve.formalPoint_of_param_ne_zero`: the two branches of the definition.
+* {forward}`WeierstrassCurve.formalPoint_formalInverseEval`: *the parametrisation respects negation*
+  — the formal inverse on parameters becomes the group inverse on points, which on a generalised
+  Weierstrass curve sends $`y` to $`-y - a_1x - a_3` rather than to $`-y`.
+* {forward}`WeierstrassCurve.xRep_formalPoint_eq_iff`: two parameters have points with the same
+  $`x`-coordinate exactly when they are equal or exchanged by the formal inverse, with
+  {forward}`WeierstrassCurve.mul_formalWEval_eq_mul_formalWEval_iff` its chord form.
+* {forward}`WeierstrassCurve.xCoord_formalPoint` and {forward}`WeierstrassCurve.yCoord_formalPoint`:
+  the point's coordinates, through which the closed forms
+  {forward}`WeierstrassCurve.xCoord_formalPoint_mul_eq_one` and
+  {forward}`WeierstrassCurve.yCoord_formalPoint_mul_eq_neg_one` are stated.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1, VII.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1, VII.2.
 
 ## Provenance
 
 The same parametrization is formalised in Michael Stoll's elliptic-curve development
-(`github.com/MichaelStollBayreuth/EllipticCurves` @ `66889eada51a`, Apache-2.0), file
-`EllipticCurves/WeierstrassFormalGroup/Filtration.lean`, declarations `formalPoint`,
-`formalPoint_of_param_eq_zero`, `formalPoint_of_param_ne_zero`, `formalPoint_nonsingular` and
-`formalPoint_negPoint`. The first three keep their source names; the fourth is not restated,
-`Affine.Point.mk` carrying the equation-to-nonsingularity step itself.
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves] @
+[66889eada51a][EllipticCurves-66889ea], Apache-2.0), file
+[EllipticCurves/WeierstrassFormalGroup/Filtration.lean][Filtration], declarations
+{forward (full := WeierstrassCurve.formalPoint)}`formalPoint`,
+{forward (full := WeierstrassCurve.formalPoint_of_param_eq_zero)}`formalPoint_of_param_eq_zero`,
+{forward (full := WeierstrassCurve.formalPoint_of_param_ne_zero)}`formalPoint_of_param_ne_zero`, the
+nonsingularity lemma for the formal point and
+[formalPoint\_negPoint][Filtration-152]. The first three keep their source names; the fourth is
+not restated,
+{name (full := WeierstrassCurve.Affine.Point.mk)}`Affine.Point.mk` carrying the
+equation-to-nonsingularity step itself.
 
-`formalPoint_formalInverseEval` is that source's `formalPoint_negPoint`. It is what makes the
-parameters of an adic ideal closed under inverses as *points*, so that the chord case of
-additivity in `Point/Add.lean` can read the addition series as a negated third root. Its name
-takes this repository's vocabulary, `formalInverseEval` rather than the source's `negPoint`,
-since the object being applied is the evaluated formal inverse.
+{forward (full := WeierstrassCurve.formalPoint_formalInverseEval)}`formalPoint_formalInverseEval` is
+that source's lemma on negating the formal point. It is what makes the parameters of an adic ideal
+closed under inverses as _points_, so that the chord case of additivity in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Add` can read the
+addition series as a negated third root. Its name takes this repository's vocabulary,
+{name (full := WeierstrassCurve.formalInverseEval)}`formalInverseEval` rather than the source's
+point-negation naming, since the object being applied is the evaluated formal inverse.
 
-`mul_formalWEval_eq_mul_formalWEval_iff` is that source's `eq_or_eq_negPoint_of_x_cond`, private
-there and stated in one direction only; `xRep_formalPoint_eq_iff` is the form on `xRep` that it
-specialises.
+{forward (full := WeierstrassCurve.mul_formalWEval_eq_mul_formalWEval_iff)}`mul_formalWEval_eq_mul_formalWEval_iff`
+is that source's lemma that two points with related $`x`-coordinates are equal or negatives of each
+other, private there and stated in one direction only;
+{forward (full := WeierstrassCurve.xRep_formalPoint_eq_iff)}`xRep_formalPoint_eq_iff` is the form on
+{name (full := WeierstrassCurve.Affine.Point.xRep)}`xRep` that it specialises.
 
-That development states them over `v.adicCompletion K` for a height-one prime of a Dedekind domain
-and builds nonsingularity from a chord lemma of its own. The declarations below are stated over an
-arbitrary complete adic ring mapping injectively to a field, and read the nonsingularity off
-Mathlib's `equation_iff_nonsingular`, which `Affine.Point.mk` also uses.
+That development states them over {name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`K`
+at $`v` for a height-one prime of a Dedekind domain and builds nonsingularity from a chord lemma of
+its own. The declarations below are stated over an arbitrary complete adic ring mapping injectively
+to a field, and read the nonsingularity off Mathlib's
+{name (full := WeierstrassCurve.Affine.equation_iff_nonsingular)}`equation_iff_nonsingular`, which
+{name (full := WeierstrassCurve.Affine.Point.mk)}`Affine.Point.mk` also uses.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Filtration]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean
+[Filtration-152]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean#L152
 -/
 
 public section
@@ -96,11 +119,11 @@ variable {O : Type*} [CommRing O] [UniformSpace O] [IsUniformAddGroup O] [Comple
 
 variable (W : WeierstrassCurve O)
 
-/-- **A formal-group parameter gives a point of the curve**: the pair `(t / w(t), -1 / w(t))`
-satisfies the Weierstrass equation over `K`. The hypothesis is `w(t) ≠ 0` rather than `t ≠ 0`,
-because that is what the two denominators need; `algebraMap_formalWEval_ne_zero` supplies it
-from a nonzero image `algebraMap O K t ≠ 0`, which `FaithfulSMul O K` below derives from
-`t ≠ 0`. -/
+/-- *A formal-group parameter gives a point of the curve*: the pair $`(t / w(t), -1 / w(t))`
+satisfies the Weierstrass equation over {lean}`K`. The hypothesis is $`w(t) \ne 0` rather than
+$`t \ne 0`, because that is what the two denominators need; {name}`algebraMap_formalWEval_ne_zero`
+supplies it from a nonzero image {lean}`algebraMap O K t ≠ 0`, which {lean}`FaithfulSMul O K` below
+derives from $`t \ne 0`. -/
 theorem equation_formalPoint {t : O} (ht : PowerSeries.HasEval t)
     (hw : algebraMap O K (W.formalWEval t) ≠ 0) : (W.baseChange K).toAffine.Equation
       (algebraMap O K t / algebraMap O K (W.formalWEval t))
@@ -118,8 +141,8 @@ variable [(W.baseChange K).IsElliptic]
 variable [FaithfulSMul O K]
 
 open scoped Classical in
-/-- **The point attached to a formal-group parameter**: a nonzero `t` in an adic ideal gives the
-affine point `(t / w(t), -1 / w(t))`, and `t = 0` gives the point at infinity. -/
+/-- *The point attached to a formal-group parameter*: a nonzero {lean}`t` in an adic ideal gives the
+affine point $`(t / w(t), -1 / w(t))`, and $`t = 0` gives the point at infinity. -/
 noncomputable def formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) :
     (W.baseChange K).toAffine.Point :=
   if h0 : t = 0 then 0
@@ -130,7 +153,7 @@ noncomputable def formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ 
       (W.algebraMap_formalWEval_ne_zero (hI.isTopologicallyNilpotent_of_mem ht) hT))
 
 open scoped Classical in
-/-- The parameter `0` gives the point at infinity. -/
+/-- The parameter $`0` gives the point at infinity. -/
 @[simp]
 theorem formalPoint_of_param_eq_zero {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I)
     (h0 : t = 0) :
@@ -139,7 +162,7 @@ theorem formalPoint_of_param_eq_zero {I : Ideal O} (hI : IsAdic I) {t : O} (ht :
 
 open scoped Classical in
 /-- A nonzero parameter gives the affine point, with its coordinates in the form
-`equation_formalPoint` states them. -/
+{name}`equation_formalPoint` states them. -/
 -- Not a simp lemma: the right-hand side is `Affine.Point.mk` applied to a large proof term, so
 -- rewriting left to right does not simplify, and it would take the coordinate lemmas below out of
 -- simp-normal form. Rewrite with it explicitly.
@@ -152,7 +175,7 @@ theorem formalPoint_of_param_ne_zero {I : Ideal O} (hI : IsAdic I) {t : O} (ht :
   simp [formalPoint, h0]
 
 open scoped Classical in
-/-- **The `x`-coordinate of the parametrized point** is `t / w(t)`. -/
+/-- *The $`x`-coordinate of the parametrized point* is $`t / w(t)`. -/
 @[simp]
 theorem xCoord_formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) (h0 : t ≠ 0) :
     (W.formalPoint (K := K) hI ht).xCoord =
@@ -161,16 +184,16 @@ theorem xCoord_formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) 
   exact Affine.Point.xCoord_some _
 
 open scoped Classical in
-/-- **The `y`-coordinate of the parametrized point** is `-1 / w(t)`. -/
+/-- *The $`y`-coordinate of the parametrized point* is $`-1 / w(t)`. -/
 @[simp]
 theorem yCoord_formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) (h0 : t ≠ 0) :
     (W.formalPoint (K := K) hI ht).yCoord = -(algebraMap O K (W.formalWEval t))⁻¹ := by
   rw [W.formalPoint_of_param_ne_zero hI ht h0]
   exact Affine.Point.yCoord_some _
 
-/-- **The `x`-coordinate in closed form**: since `w(t) = t ^ 3 * u(t)` with `u(t)` a unit, the
-`x`-coordinate `t / w(t)` is the inverse of `t ^ 2 * u(t)`. Stated as a product so that it needs
-no inverse; the exponent `2` is what a valuation would read as the pole order. -/
+/-- *The $`x`-coordinate in closed form*: since $`w(t) = t^3 \cdot u(t)` with $`u(t)` a unit, the
+$`x`-coordinate $`t / w(t)` is the inverse of $`t^2 \cdot u(t)`. Stated as a product so that it
+needs no inverse; the exponent $`2` is what a valuation would read as the pole order. -/
 -- Not a simp lemma: `xCoord_formalPoint` already rewrites the `xCoord` on the left, so this
 -- left-hand side is not in simp-normal form.
 theorem xCoord_formalPoint_mul_eq_one {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I)
@@ -185,8 +208,8 @@ theorem xCoord_formalPoint_mul_eq_one {I : Ideal O} (hI : IsAdic I) {t : O} (ht 
   push_cast [map_mul, map_pow]
   field_simp
 
-/-- **The `y`-coordinate in closed form**: `-1 / w(t)` is minus the inverse of `t ^ 3 * u(t)`,
-with exponent `3` where the `x`-coordinate has `2`. -/
+/-- *The $`y`-coordinate in closed form*: $`-1 / w(t)` is minus the inverse of $`t^3 \cdot u(t)`,
+with exponent $`3` where the $`x`-coordinate has $`2`. -/
 -- Not a simp lemma, for the reason given on the `x`-side: `yCoord_formalPoint` rewrites the
 -- `yCoord` on the left.
 theorem yCoord_formalPoint_mul_eq_neg_one {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I)
@@ -202,10 +225,10 @@ theorem yCoord_formalPoint_mul_eq_neg_one {I : Ideal O} (hI : IsAdic I) {t : O} 
   field_simp
 
 open scoped Classical in
-/-- **The parameter is recovered from the point** as `-x / y`: the coordinates are `t / w(t)` and
-`-1 / w(t)`, so their ratio cancels `w(t)`. This is the identity that makes the parametrization
-injective, and hence the candidate injective side of `Ê(𝔪) ≅ E₁(K)`. It covers the zero branch
-as well, where both coordinates and the parameter are `0`. -/
+/-- *The parameter is recovered from the point* as $`-x / y`: the coordinates are $`t / w(t)` and
+$`-1 / w(t)`, so their ratio cancels $`w(t)`. This is the identity that makes the parametrization
+injective, and hence the candidate injective side of $`\hat{E}(\mathfrak{m}) \cong E_1(K)`. It
+covers the zero branch as well, where both coordinates and the parameter are $`0`. -/
 @[simp]
 theorem neg_xCoord_div_yCoord_formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) :
     -(W.formalPoint (K := K) hI ht).xCoord / (W.formalPoint (K := K) hI ht).yCoord =
@@ -218,8 +241,8 @@ theorem neg_xCoord_div_yCoord_formalPoint {I : Ideal O} (hI : IsAdic I) {t : O} 
     field_simp
 
 open scoped Classical in
-/-- **The parametrization vanishes exactly at the zero parameter**: the fibre over the point at
-infinity is exactly `{0}`. Calling that a kernel would be premature — no additive structure on
+/-- *The parametrization vanishes exactly at the zero parameter*: the fibre over the point at
+infinity is exactly $`\{0\}`. Calling that a kernel would be premature — no additive structure on
 the parameters is established here. -/
 @[simp]
 theorem formalPoint_eq_zero_iff {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) :
@@ -231,8 +254,8 @@ theorem formalPoint_eq_zero_iff {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t �
   exact (map_eq_zero_iff _ (FaithfulSMul.algebraMap_injective O K)).mp hrec.symm
 
 open scoped Classical in
-/-- **The parametrization is injective** on the parameters of `I`. Recovering the parameter as
-`-x / y` reduces this to injectivity of the structure map, and it is what would make the map the
+/-- *The parametrization is injective* on the parameters of {lean}`I`. Recovering the parameter as
+$`-x / y` reduces this to injectivity of the structure map, and it is what would make the map the
 injective side of an identification with the kernel of reduction. -/
 theorem formalPoint_injective {I : Ideal O} (hI : IsAdic I) :
     Function.Injective fun t : I ↦ W.formalPoint (K := K) hI t.property := by
@@ -243,15 +266,18 @@ theorem formalPoint_injective {I : Ideal O} (hI : IsAdic I) :
   exact congrArg (fun P ↦ -P.xCoord / P.yCoord) h
 
 open scoped Classical in
-/-- **A point of the curve is the parametrised point of `-x / y`** as soon as `-x / y` and `-1 / y`
-both come from the ideal `I`. This is surjectivity of the parametrisation in its valuation-free
-form: which points satisfy the hypothesis is a separate question, answered over an adic completion
-in `Point/Range.lean` by `exists_formalPoint_eq_of_one_lt_valuation_xCoord`.
+/-- *A point of the curve is the parametrised point of $`-x / y`* as soon as $`-x / y` and $`-1 / y`
+both come from the ideal {lean}`I`. This is surjectivity of the parametrisation in its
+valuation-free form: which points satisfy the hypothesis is a separate question, answered over an
+adic completion in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range` by
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range")}`WeierstrassCurve.exists_formalPoint_eq_of_one_lt_valuation_xCoord`.
 
-The two ratios are asked for as products, `t * y = -x` and `s * y = -1`, so that no division is
-needed to state the hypothesis and `y ≠ 0` follows from the second rather than being assumed. The
-parameter `s` does not appear in the conclusion: it is there only to witness that `-1 / y` is a
-value of the ideal, and the proof identifies it as `w(t)`, which is what pins the point down. -/
+The two ratios are asked for as products, $`t \cdot y = -x` and $`s \cdot y = -1`, so that no
+division is needed to state the hypothesis and $`y \ne 0` follows from the second rather than being
+assumed. The parameter {lean}`s` does not appear in the conclusion: it is there only to witness that
+$`-1 / y` is a value of the ideal, and the proof identifies it as $`w(t)`, which is what pins the
+point down. -/
 theorem formalPoint_eq_some {I : Ideal O} (hI : IsAdic I) {t s : O} (ht : t ∈ I) (hs : s ∈ I)
     {x y : K} (hns : (W.baseChange K).toAffine.Nonsingular x y)
     (hxt : algebraMap O K t * y = -x) (hys : algebraMap O K s * y = -1) :
@@ -278,13 +304,15 @@ theorem formalPoint_eq_some {I : Ideal O} (hI : IsAdic I) {t s : O} (ht : t ∈ 
     field_simp
 
 open scoped Classical in
-/-- **The parametrisation respects negation.** The formal inverse `ι` on parameters becomes the
-group inverse on points — on a generalised Weierstrass curve the `negY` transformation
-`y ↦ -y - a₁x - a₃`, not plain negation — so `formalPoint` carries the inverse law across.
+/-- *The parametrisation respects negation.* The formal inverse $`\iota` on parameters becomes the
+group inverse on points — on a generalised Weierstrass curve the
+{name (full := WeierstrassCurve.Affine.negY)}`negY` transformation $`y \mapsto -y - a_1x - a_3`, not
+plain negation — so {name}`formalPoint` carries the inverse law across.
 
-Tagged `@[simp]` in the reducing orientation, towards point negation. Note that `simp` reaches it
-only where the parameter is syntactically `formalInverseEval t`: the parameter sits in the
-membership proof's type, so matching it otherwise would need higher-order unification. -/
+Tagged {attr}`@[simp]` in the reducing orientation, towards point negation. Note that {tactic}`simp`
+reaches it only where the parameter is syntactically $`\operatorname{formalInverseEval}(t)`: the
+parameter sits in the membership proof's type, so matching it otherwise would need higher-order
+unification. -/
 @[simp]
 theorem formalPoint_formalInverseEval {I : Ideal O} (hI : IsAdic I) {t : O} (ht : t ∈ I) :
     W.formalPoint (K := K) hI (pow_one I ▸ W.formalInverseEval_mem
@@ -311,14 +339,17 @@ theorem formalPoint_formalInverseEval {I : Ideal O} (hI : IsAdic I) {t : O} (ht 
   rw [hy]
   field_simp
 
-/-- **Two parameters have points with the same `x`-coordinate exactly when they are equal or
-exchanged by the formal inverse.** Over a field the `x`-coordinate determines a point up to
-negation, and the parametrisation respects negation, so `t₁` and `ι(t₁)` are the only candidates.
+/-- *Two parameters have points with the same $`x`-coordinate exactly when they are equal or
+exchanged by the formal inverse.* Over a field the $`x`-coordinate determines a point up to
+negation, and the parametrisation respects negation, so {lean}`t₁` and $`\iota(t_1)` are the only
+candidates.
 
-Stated at equality of `xRep`, Mathlib's projective `x`-coordinate, which asks nothing of either
-parameter: the point at infinity has `xRep = ![1, 0]` and an affine point `![x, 1]`, so the
-left-hand side already forces the two parameters to vanish together. The right-hand side is about
-the parameters alone, so the field the coordinates are read in is an explicit argument. -/
+Stated at equality of {name (full := WeierstrassCurve.Affine.Point.xRep)}`xRep`, Mathlib's
+projective $`x`-coordinate, which asks nothing of either parameter: the point at infinity has
+{name (full := WeierstrassCurve.Affine.Point.xRep)}`xRep` equal to $`[1, 0]` and an affine point
+{forward_lean}`![x, 1]`, so the left-hand side already forces the two parameters to vanish together.
+The right-hand side is about the parameters alone, so the field the coordinates are read in is an
+explicit argument. -/
 @[simp]
 theorem xRep_formalPoint_eq_iff (K : Type*) [Field K] [Algebra O K]
     [(W.baseChange K).IsElliptic] [FaithfulSMul O K] {I : Ideal O} (hI : IsAdic I) {t₁ t₂ : O}
@@ -340,15 +371,16 @@ theorem xRep_formalPoint_eq_iff (K : Type*) [Field K] [Algebra O K]
     · exact Or.inl rfl
     · exact Or.inr (W.formalPoint_formalInverseEval hI h₁)
 
-/-- The chord form of `xRep_formalPoint_eq_iff`: when the cross-product of parameters against
-`w`-values agrees.
+/-- The chord form of {name}`xRep_formalPoint_eq_iff`: when the cross-product of parameters against
+$`w`-values agrees.
 
-`w` vanishes at `0`, so a vanishing parameter satisfies the cross-product whatever the other one
+$`w` vanishes at $`0`, so a vanishing parameter satisfies the cross-product whatever the other one
 is; those two cases are therefore disjuncts of the conclusion rather than hypotheses. With both
-parameters nonzero the remaining two disjuncts are the dichotomy of `xRep_formalPoint_eq_iff`.
+parameters nonzero the remaining two disjuncts are the dichotomy of {name}`xRep_formalPoint_eq_iff`.
 
-Not a `simp` lemma, unlike `xRep_formalPoint_eq_iff`: neither side names the field, so `K` and its
-instances would be left as metavariables that `simp` cannot solve. Rewrite with it explicitly. -/
+Not a {tactic}`simp` lemma, unlike {name}`xRep_formalPoint_eq_iff`: neither side names the field, so
+{lean}`K` and its instances would be left as metavariables that {tactic}`simp` cannot solve. Rewrite
+with it explicitly. -/
 theorem mul_formalWEval_eq_mul_formalWEval_iff (K : Type*) [Field K] [Algebra O K]
     [(W.baseChange K).IsElliptic] [FaithfulSMul O K] {I : Ideal O} (hI : IsAdic I) {t₁ t₂ : O}
     (h₁ : t₁ ∈ I) (h₂ : t₂ ∈ I) :

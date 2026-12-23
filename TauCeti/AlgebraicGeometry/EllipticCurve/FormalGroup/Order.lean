@@ -19,43 +19,50 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IsElliptic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 import TauCeti.RingTheory.PowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of multiplication series on Weierstrass formal groups
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, with formal group law
-`Ê = formalGroup W` and multiplication-by-`n` series `[n]_Ê`. This file determines the order of
-vanishing of `[n]_Ê` for elliptic curves and establishes sharp order bounds and cuspidal vanishing
-for general Weierstrass curves:
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, with formal group law
+$`\hat{E} = \operatorname{formalGroup}(W)` and multiplication-by-$`n` series $`[n]_{\hat{E}}`. This
+file determines the order of vanishing of $`[n]_{\hat{E}}` for elliptic curves and establishes sharp
+order bounds and cuspidal vanishing for general Weierstrass curves:
 
-* For an elliptic curve `W` over a field `K` and `n ≠ 0`, identifying the formal power series of
-  the multiplication-by-`n` isogeny `[n]` with `[n]_Ê`
-  (`TauCeti.Isogeny.formalSeries_mulByIntIsogeny`) and its order of vanishing with the inseparable
-  degree (`TauCeti.Isogeny.order_formalSeries`) gives `ord [n]_Ê = deg_i [n]`
-  (`WeierstrassCurve.order_zsmulSeries_formalGroup_of_ne_zero`,
-  `WeierstrassCurve.order_nsmulSeries_formalGroup_of_ne_zero`).
-* Multiplication series commute with base change (`WeierstrassCurve.map_nsmulSeries_formalGroup`),
-  so base change cannot decrease the order of `[m]_Ê`
-  (`WeierstrassCurve.le_order_nsmulSeries_formalGroup_map`).
-* Over an arbitrary commutative ring `R`, whenever `IsNilpotent W.Δ` and `¬ IsNilpotent W.c₄` (so
-  at least one residue-field fiber is nodal) and `m ≠ 0`, `[m]_Ê` has order at most `m`
-  (`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_isNilpotent_Δ_of_not_isNilpotent_c₄`), and
-  in particular over any reduced commutative ring whenever `Δ = 0` and `c₄ ≠ 0`
-  (`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero`).
-* Over an arbitrary commutative ring `R`, whenever `¬ IsNilpotent W.c₄ ∨ ¬ IsNilpotent W.Δ` (so at
-  least one residue-field fiber is smooth or nodal) and `m ≠ 0`, `[m]_Ê` has order at most `m²`
-  (`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent`), and in particular
-  over any reduced commutative ring whenever `W.c₄ ≠ 0 ∨ W.Δ ≠ 0`
-  (`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq`). From this, `[n]_Ê ≠ 0` for every
-  elliptic curve over a nontrivial commutative ring and `n ≠ 0`
-  (`WeierstrassCurve.nsmulSeries_formalGroup_ne_zero`,
-  `WeierstrassCurve.zsmulSeries_formalGroup_ne_zero`).
-* Over a reduced commutative ring `R`, if `Δ = 0`, `c₄ = 0`, and `(m : R) = 0`, then `[m]_Ê = 0`
-  (`WeierstrassCurve.nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero`).
+* For an elliptic curve $`W` over a field $`K` and $`n \ne 0`, identifying the formal power series
+  of the multiplication-by-$`n` isogeny $`[n]` with $`[n]_{\hat{E}}`
+  ({name}`TauCeti.Isogeny.formalSeries_mulByIntIsogeny`) and its order of vanishing with the
+  inseparable degree ({name}`TauCeti.Isogeny.order_formalSeries`) gives
+  $`\operatorname{ord}([n]_{\hat{E}}) = \deg_i([n])`
+  ({forward}`WeierstrassCurve.order_zsmulSeries_formalGroup_of_ne_zero`,
+  {forward}`WeierstrassCurve.order_nsmulSeries_formalGroup_of_ne_zero`).
+* Multiplication series commute with base change
+  ({forward}`WeierstrassCurve.map_nsmulSeries_formalGroup`), so base change cannot decrease the
+  order of $`[m]_{\hat{E}}` ({forward}`WeierstrassCurve.le_order_nsmulSeries_formalGroup_map`).
+* Over an arbitrary commutative ring $`R`, whenever $`\Delta` is nilpotent and $`c_4` is not
+  nilpotent (so at least one residue-field fiber is nodal) and $`m \ne 0`, $`[m]_{\hat{E}}` has
+  order at most $`m`
+  ({forward}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_isNilpotent_Δ_of_not_isNilpotent_c₄`),
+  and in particular over any reduced commutative ring whenever $`\Delta = 0` and $`c_4 \ne 0`
+  ({forward}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero`).
+* Over an arbitrary commutative ring $`R`, whenever $`c_4` is not nilpotent or $`\Delta` is not
+  nilpotent (so at least one residue-field fiber is smooth or nodal) and $`m \ne 0`,
+  $`[m]_{\hat{E}}` has order at most $`m^2`
+  ({forward}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent`), and in
+  particular over any reduced commutative ring whenever $`c_4 \ne 0 \lor \Delta \ne 0`
+  ({forward}`WeierstrassCurve.order_nsmulSeries_formalGroup_le_sq`). From this,
+  $`[n]_{\hat{E}} \ne 0` for every elliptic curve over a nontrivial commutative ring and $`n \ne 0`
+  ({forward}`WeierstrassCurve.nsmulSeries_formalGroup_ne_zero`,
+  {forward}`WeierstrassCurve.zsmulSeries_formalGroup_ne_zero`).
+* Over a reduced commutative ring $`R`, if $`\Delta = 0`, $`c_4 = 0`, and $`(m : R) = 0`, then
+  $`[m]_{\hat{E}} = 0`
+  ({forward}`WeierstrassCurve.nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero`).
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, IV.4 and IV.7.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1, IV.4 and IV.7.
 -/
 
 public section
@@ -68,14 +75,16 @@ section Field
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- **The order of `[n]_Ê` (`n : ℤ`, `n ≠ 0`) is the inseparable degree of `[n]`.** -/
+/-- *The order of $`[n]_{\hat{E}}` ($`n : \mathbb{Z}`, $`n \ne 0`) is the inseparable degree of
+$`[n]`.* -/
 theorem order_zsmulSeries_formalGroup_of_ne_zero {n : ℤ} (hn : n ≠ 0) :
     ((formalGroup W).zsmulSeries n).order =
       (mulByIntIsogenyOfNeZero W.toAffine hn).inseparableDegree := by
   rw [← (formalSeries_mulByIntIsogeny W _ :
       (mulByIntIsogenyOfNeZero W.toAffine hn).formalSeries = _), order_formalSeries]
 
-/-- **The order of `[n]_Ê` (`n : ℕ`, `n ≠ 0`) is the inseparable degree of `[n]`.** -/
+/-- *The order of $`[n]_{\hat{E}}` ($`n : \mathbb{N}`, $`n \ne 0`) is the inseparable degree of
+$`[n]`.* -/
 theorem order_nsmulSeries_formalGroup_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     ((formalGroup W).nsmulSeries n).order =
       (mulByIntIsogenyOfNeZero W.toAffine (n := n) (mod_cast hn)).inseparableDegree := by
@@ -85,7 +94,7 @@ end Field
 
 section OrderBounds
 
-/-- Base change commutes with taking the multiplication-by-`m` series of a Weierstrass formal
+/-- Base change commutes with taking the multiplication-by-{lean}`m` series of a Weierstrass formal
 group. -/
 theorem map_nsmulSeries_formalGroup {R S : Type*} [CommRing R] [CommRing S]
     (W : WeierstrassCurve R) (f : R →+* S) (m : ℕ) :
@@ -93,15 +102,16 @@ theorem map_nsmulSeries_formalGroup {R S : Type*} [CommRing R] [CommRing S]
       (formalGroup (W.map f)).nsmulSeries m := by
   rw [map_formalGroup, FormalGroup.map_nsmulSeries]
 
-/-- Base change cannot decrease the order of `[m]_Ê`. -/
+/-- Base change cannot decrease the order of $`[m]_{\hat{E}}`. -/
 theorem le_order_nsmulSeries_formalGroup_map {R S : Type*} [CommRing R] [CommRing S]
     (W : WeierstrassCurve R) (f : R →+* S) (m : ℕ) :
     ((formalGroup W).nsmulSeries m).order ≤ ((formalGroup (W.map f)).nsmulSeries m).order := by
   rw [← map_nsmulSeries_formalGroup]
   exact PowerSeries.le_order_map f
 
-/-- Over the algebraic closure, a singular Weierstrass curve (`Δ = 0`) can be transformed by a
-change of variables into `y² + a x y = x³` with `a⁴ = c₄`, preserving the order of `[m]_Ê`. -/
+/-- Over the algebraic closure, a singular Weierstrass curve ($`\Delta = 0`) can be transformed by a
+change of variables into $`y^2 + a x y = x^3` with $`a^4 = c_4`, preserving the order of
+$`[m]_{\hat{E}}`. -/
 private theorem exists_order_nsmulSeries_formalGroup_eq_of_Δ_eq_zero {K : Type*} [Field K]
     (W : WeierstrassCurve K) (hΔ : W.Δ = 0) (m : ℕ) :
     ∃ a : AlgebraicClosure K, a ^ 4 = algebraMap K (AlgebraicClosure K) W.c₄ ∧
@@ -129,8 +139,8 @@ private theorem exists_order_nsmulSeries_formalGroup_eq_of_Δ_eq_zero {K : Type*
       _ = ((formalGroup (⟨W₁.a₁ + 2 * α, 0, 0, 0, 0⟩ : WeierstrassCurve Ω)).nsmulSeries m).order :=
             by rw [hV]
 
-/-- Over a field, for a nodal Weierstrass curve (`Δ = 0` and `c₄ ≠ 0`) and `m ≠ 0`, the series
-`[m]_Ê` has order at most `m`. -/
+/-- Over a field, for a nodal Weierstrass curve ($`\Delta = 0` and $`c_4 \ne 0`) and $`m \ne 0`, the
+series $`[m]_{\hat{E}}` has order at most {lean}`m`. -/
 private theorem order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero_field {K : Type*}
     [Field K] (W : WeierstrassCurve K) {m : ℕ} (hm : m ≠ 0) (hΔ : W.Δ = 0) (hc₄ : W.c₄ ≠ 0) :
     ((formalGroup W).nsmulSeries m).order ≤ m := by
@@ -183,9 +193,9 @@ private theorem nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero_fi
     FormalGroup.nsmulSeries_𝔾ₐ, ← map_natCast PowerSeries.C, hm', map_zero, zero_mul,
     PowerSeries.order_zero]
 
-/-- **Nodal order bound for `[m]_Ê` over arbitrary rings**: over any commutative ring `R`, if
-`W.c₄ ∉ (Ideal.span {W.Δ}).radical` (so at least one residue-field fiber is nodal) and `m ≠ 0`,
-then the multiplication-by-`m` series has order at most `m`. -/
+/-- *Nodal order bound for $`[m]_{\hat{E}}` over arbitrary rings*: over any commutative ring
+{lean}`R`, if {lean}`W.c₄ ∉ (Ideal.span {W.Δ}).radical` (so at least one residue-field fiber is
+nodal) and $`m \ne 0`, then the multiplication-by-{lean}`m` series has order at most {lean}`m`. -/
 theorem order_nsmulSeries_formalGroup_le_of_c₄_notMem_radical {R : Type*} [CommRing R]
     (W : WeierstrassCurve R) {m : ℕ} (hm : m ≠ 0) (hc₄ : W.c₄ ∉ (Ideal.span {W.Δ}).radical) :
     ((formalGroup W).nsmulSeries m).order ≤ m := by
@@ -201,9 +211,10 @@ theorem order_nsmulSeries_formalGroup_le_of_c₄_notMem_radical {R : Type*} [Com
   exact (W.le_order_nsmulSeries_formalGroup_map f m).trans
     (order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero_field (W.map f) hm hΔf hc₄f)
 
-/-- **Nodal order bound for `[m]_Ê` under non-nilpotency**: over any commutative ring `R`, if
-`IsNilpotent W.Δ`, `¬ IsNilpotent W.c₄` (so all residue-field fibers are singular and at least one
-is nodal), and `m ≠ 0`, then the multiplication-by-`m` series has order at most `m`. -/
+/-- *Nodal order bound for $`[m]_{\hat{E}}` under non-nilpotency*: over any commutative ring
+{lean}`R`, if {lean}`IsNilpotent W.Δ`, {lean}`¬ IsNilpotent W.c₄` (so all residue-field fibers are
+singular and at least one is nodal), and $`m \ne 0`, then the multiplication-by-{lean}`m` series has
+order at most {lean}`m`. -/
 theorem order_nsmulSeries_formalGroup_le_of_isNilpotent_Δ_of_not_isNilpotent_c₄ {R : Type*}
     [CommRing R] (W : WeierstrassCurve R) {m : ℕ} (hm : m ≠ 0) (hΔ : IsNilpotent W.Δ)
     (hc₄ : ¬ IsNilpotent W.c₄) :
@@ -213,9 +224,9 @@ theorem order_nsmulSeries_formalGroup_le_of_isNilpotent_Δ_of_not_isNilpotent_c�
   obtain ⟨n, hn⟩ := hΔ
   exact ⟨k * n, by rw [pow_mul, hr, mul_pow, hn, zero_mul]⟩
 
-/-- **Nodal order bound for `[m]_Ê` over reduced rings**: over a reduced commutative ring, if
-`Δ = 0` and `c₄ ≠ 0` (so all residue-field fibers are singular and at least one is nodal) and
-`m ≠ 0`, then the series `[m]_Ê` has order at most `m`. -/
+/-- *Nodal order bound for $`[m]_{\hat{E}}` over reduced rings*: over a reduced commutative ring, if
+$`\Delta = 0` and $`c_4 \ne 0` (so all residue-field fibers are singular and at least one is nodal)
+and $`m \ne 0`, then the series $`[m]_{\hat{E}}` has order at most {lean}`m`. -/
 theorem order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero {R : Type*} [CommRing R]
     [IsReduced R] (W : WeierstrassCurve R) {m : ℕ} (hm : m ≠ 0) (hΔ : W.Δ = 0)
     (hc₄ : W.c₄ ≠ 0) :
@@ -223,9 +234,9 @@ theorem order_nsmulSeries_formalGroup_le_of_Δ_eq_zero_of_c₄_ne_zero {R : Type
   W.order_nsmulSeries_formalGroup_le_of_isNilpotent_Δ_of_not_isNilpotent_c₄ hm
     (by simp [hΔ]) (by simpa using hc₄)
 
-/-- **Order bound for `[m]_Ê` under non-nilpotency**: over any commutative ring `R`, if
-`¬ IsNilpotent W.c₄ ∨ ¬ IsNilpotent W.Δ` (so at least one residue-field fiber is smooth or nodal)
-and `m ≠ 0`, then the multiplication-by-`m` series has order at most `m²`. -/
+/-- *Order bound for $`[m]_{\hat{E}}` under non-nilpotency*: over any commutative ring {lean}`R`, if
+{lean}`¬ IsNilpotent W.c₄ ∨ ¬ IsNilpotent W.Δ` (so at least one residue-field fiber is smooth or
+nodal) and $`m \ne 0`, then the multiplication-by-{lean}`m` series has order at most $`m^2`. -/
 theorem order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent {R : Type*} [CommRing R]
     (W : WeierstrassCurve R) {m : ℕ} (hm : m ≠ 0) (h : ¬ IsNilpotent W.c₄ ∨ ¬ IsNilpotent W.Δ) :
     ((formalGroup W).nsmulSeries m).order ≤ (m ^ 2 : ℕ) := by
@@ -243,17 +254,17 @@ theorem order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent {R : Type*} [Comm
   exact (W.le_order_nsmulSeries_formalGroup_map f m).trans
     (order_nsmulSeries_formalGroup_le_sq_field (W.map f) hm hmap)
 
-/-- **Order bound for `[m]_Ê` over reduced rings**: over a reduced commutative ring, whenever
-`c₄ ≠ 0 ∨ Δ ≠ 0` (so at least one residue-field fiber is smooth or nodal) and `m ≠ 0`, the
-multiplication-by-`m` series has order at most `m²`. -/
+/-- *Order bound for $`[m]_{\hat{E}}` over reduced rings*: over a reduced commutative ring, whenever
+$`c_4 \ne 0 \lor \Delta \ne 0` (so at least one residue-field fiber is smooth or nodal) and
+$`m \ne 0`, the multiplication-by-{lean}`m` series has order at most $`m^2`. -/
 theorem order_nsmulSeries_formalGroup_le_sq {R : Type*} [CommRing R] [IsReduced R]
     (W : WeierstrassCurve R) {m : ℕ} (hm : m ≠ 0) (h : W.c₄ ≠ 0 ∨ W.Δ ≠ 0) :
     ((formalGroup W).nsmulSeries m).order ≤ (m ^ 2 : ℕ) :=
   W.order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent hm
     (h.imp (fun hc₄ ↦ by simpa) (fun hΔ ↦ by simpa))
 
-/-- **Vanishing of `[m]_Ê` at a cusp over reduced rings**: over a reduced commutative ring, if
-`Δ = 0`, `c₄ = 0`, and `(m : R) = 0`, then `[m]_Ê = 0`. -/
+/-- *Vanishing of $`[m]_{\hat{E}}` at a cusp over reduced rings*: over a reduced commutative ring,
+if $`\Delta = 0`, $`c_4 = 0`, and $`(m : R) = 0`, then $`[m]_{\hat{E}} = 0`. -/
 theorem nsmulSeries_formalGroup_eq_zero_of_Δ_eq_zero_of_c₄_eq_zero {R : Type*} [CommRing R]
     [IsReduced R] (W : WeierstrassCurve R) {m : ℕ} (hΔ : W.Δ = 0) (hc₄ : W.c₄ = 0)
     (hm : (m : R) = 0) : (formalGroup W).nsmulSeries m = 0 := by
@@ -276,8 +287,8 @@ section NontrivialRing
 
 variable {R : Type*} [CommRing R] [Nontrivial R] (W : WeierstrassCurve R) [W.IsElliptic]
 
-/-- **For `n ≠ 0` (`n : ℕ`), multiplication by `n` on the formal group of an elliptic curve over a
-nontrivial commutative ring is nonzero.** -/
+/-- *For $`n \ne 0` ($`n : \mathbb{N}`), multiplication by {lean}`n` on the formal group of an
+elliptic curve over a nontrivial commutative ring is nonzero.* -/
 theorem nsmulSeries_formalGroup_ne_zero {n : ℕ} (hn : n ≠ 0) :
     (formalGroup W).nsmulSeries n ≠ 0 := by
   have hle := W.order_nsmulSeries_formalGroup_le_sq_of_not_isNilpotent hn
@@ -285,8 +296,8 @@ theorem nsmulSeries_formalGroup_ne_zero {n : ℕ} (hn : n ≠ 0) :
   intro h0
   simp [h0] at hle
 
-/-- **For `n ≠ 0` (`n : ℤ`), multiplication by `n` on the formal group of an elliptic curve over a
-nontrivial commutative ring is nonzero.** -/
+/-- *For $`n \ne 0` ($`n : \mathbb{Z}`), multiplication by {lean}`n` on the formal group of an
+elliptic curve over a nontrivial commutative ring is nonzero.* -/
 theorem zsmulSeries_formalGroup_ne_zero {n : ℤ} (hn : n ≠ 0) :
     (formalGroup W).zsmulSeries n ≠ 0 := by
   intro h0
@@ -308,13 +319,13 @@ open WeierstrassCurve
 
 variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₂.IsElliptic]
 
-/-- **Isogenous elliptic curves have `[n]_Ê` series of equal order** (`n : ℕ`). -/
+/-- *Isogenous elliptic curves have $`[n]_{\hat{E}}` series of equal order* ($`n : \mathbb{N}`). -/
 theorem order_nsmulSeries_formalGroup_eq (φ : Isogeny W₁.toAffine W₂.toAffine) (n : ℕ) :
     ((formalGroup W₁).nsmulSeries n).order = ((formalGroup W₂).nsmulSeries n).order := by
   have : W₁.IsElliptic := φ.isElliptic
   exact φ.formalGroupHom.order_nsmulSeries_eq (by simp [φ.formalSeries_ne_zero]) n
 
-/-- **Isogenous elliptic curves have `[n]_Ê` series of equal order** (`n : ℤ`). -/
+/-- *Isogenous elliptic curves have $`[n]_{\hat{E}}` series of equal order* ($`n : \mathbb{Z}`). -/
 theorem order_zsmulSeries_formalGroup_eq (φ : Isogeny W₁.toAffine W₂.toAffine) (n : ℤ) :
     ((formalGroup W₁).zsmulSeries n).order = ((formalGroup W₂).zsmulSeries n).order := by
   have : W₁.IsElliptic := φ.isElliptic

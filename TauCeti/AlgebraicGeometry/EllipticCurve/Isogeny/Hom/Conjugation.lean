@@ -8,17 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferential
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting algebraic endomorphisms along isomorphisms
 
 A change of Weierstrass variables identifies algebraic endomorphism rings by conjugation
-(`WeierstrassCurve.VariableChange.endRingEquiv`). This identification preserves degree,
+({forward}`WeierstrassCurve.VariableChange.endRingEquiv`). This identification preserves degree,
 including the zero endomorphism, and the scalar action on invariant differentials.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.
 -/
 
 public noncomputable section
@@ -56,13 +59,13 @@ def endRingEquiv (C : VariableChange F) (h : C • W = W') :
         simp only [Hom.mul_def, Hom.comp_assoc, ← Hom.comp_assoc g f, hgf, Hom.id_comp]
       map_add' a b := by rw [Hom.add_comp, Hom.comp_add] }
 
-/-- The induced ring equivalence is conjugation by the isogenies of `C` and `C⁻¹`. -/
+/-- The induced ring equivalence is conjugation by the isogenies of {lean}`C` and $`C^{-1}`. -/
 @[simp]
 theorem endRingEquiv_apply (C : VariableChange F) (h : C • W = W') (a : Hom W W) :
     C.endRingEquiv h a = (Hom.ofIsogeny (variableChangeIsogeny C h)).comp
       (a.comp (Hom.ofIsogeny (variableChangeIsogeny C⁻¹ (by rw [← h, inv_smul_smul])))) := (rfl)
 
-/-- The inverse ring equivalence conjugates by `C⁻¹`. -/
+/-- The inverse ring equivalence conjugates by $`C^{-1}`. -/
 @[simp]
 theorem endRingEquiv_symm_apply (C : VariableChange F) (h : C • W = W') (b : Hom W' W') :
     letI : W'.IsElliptic := h ▸ (inferInstance : (C • W).IsElliptic)

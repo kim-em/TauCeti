@@ -8,25 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Torsion
 
+set_option doc.verso true
+
 /-!
 # The Brauer-valued Weil cup product
 
-Composing the Weil cup product with `H²(K, μ_m) → Br K` gives a bilinear pairing on
-`H¹(K, E[m])` over any field. Its comparison with the local Tate pairing is proved in
-`WeilPairing.Local`; this module does not require local-field hypotheses.
+Composing the Weil cup product with $`H^2(K, \mu_m) \to \operatorname{Br} K` gives a bilinear
+pairing on $`H^1(K, E[m])` over any field. Its comparison with the local Tate pairing is proved in
+the sibling module on the local Weil pairing; this module does not require local-field hypotheses.
 
-For an isogeny `φ : E₁ → E₂` of degree `n` invertible in a field `K`, the same construction
-gives a bilinear pairing on `H¹(K, E₁[φ]) × H¹(K, E₂[φ̂])` with values killed by `n`.
-The Kummer inclusion is injective, so passage to the Brauer group neither loses nor introduces
-vanishing. This is the global Brauer class whose local invariants enter reciprocity and the
-comparison of the Selmer groups of dual isogenies. Compatibility with inclusion into
-degree-torsion and projection onto the dual kernel identifies it with the multiplication
-Weil cup product when the second class lifts to degree-torsion. No rationality hypothesis is
-needed.
+For an isogeny $`\varphi : E_1 \to E_2` of degree $`n` invertible in a field $`K`, the same
+construction gives a bilinear pairing on $`H^1(K, E_1[\varphi]) \times H^1(K, E_2[\hat{\varphi}])`
+with values killed by $`n`. The Kummer inclusion is injective, so passage to the Brauer group
+neither loses nor introduces vanishing. This is the global Brauer class whose local invariants enter
+reciprocity and the comparison of the Selmer groups of dual isogenies. Compatibility with inclusion
+into degree-torsion and projection onto the dual kernel identifies it with the multiplication Weil
+cup product when the second class lifts to degree-torsion. No rationality hypothesis is needed.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, §§2 and 4.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, §§2 and 4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -42,7 +43,7 @@ open TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
   (m : ℕ) (hm : IsUnit (m : K))
 
-/-- The Weil cup product, followed by the inclusion `H²(K, μ_m) → Br K`.
+/-- The Weil cup product, followed by the inclusion $`H^2(K, \mu_m) \to \operatorname{Br} K`.
 It is bilinear on the first cohomology of elliptic torsion. -/
 def torsionWeilBrauerPairing : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) →+
     H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) →+ Br K :=
@@ -68,7 +69,8 @@ theorem torsionWeilBrauerPairing_eq_zero_iff
   rw [torsionWeilBrauerPairing_apply, map_eq_zero_iff _ (h2MuToBr_injective _ _ hm),
     AddEquiv.map_eq_zero_iff]
 
-/-- Multiplication by `m` kills every value of the Brauer-valued Weil pairing on `m`-torsion. -/
+/-- Multiplication by {lean}`m` kills every value of the Brauer-valued Weil pairing on
+{lean}`m`-torsion. -/
 -- Apply before the simplifier expands the Brauer-valued pairing.
 @[simp↓]
 theorem nsmul_torsionWeilBrauerPairing
@@ -86,7 +88,7 @@ variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic
   (φ : Isogeny W₁.toAffine W₂.toAffine) (hn : IsUnit (φ.degree : K))
 
 /-- The cup product along the isogeny Weil pairing, followed by the Kummer inclusion into the
-Brauer group. Its arguments have coefficients in the kernels of `φ` and its dual. -/
+Brauer group. Its arguments have coefficients in the kernels of {lean}`φ` and its dual. -/
 def kerWeilBrauerPairing : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff →+
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff →+ Br K :=
   (AddMonoidHom.compHom ((h2MuToBr φ.degree K).comp

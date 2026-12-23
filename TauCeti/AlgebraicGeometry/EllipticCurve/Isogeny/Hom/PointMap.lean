@@ -19,60 +19,68 @@ import TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Fiber
 -- Proof-only: an elliptic curve over a separably closed field has `ℓ ²` points of order `ℓ`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a morphism on points
 
-A morphism `f : Hom W₁ W₂` of elliptic curves is recorded by its tautological point, a point of
-`W₂` over the function field of `W₁`. Its value at a point `P` of `W₁` is the reduction of that
-point at the place of `P` (`WeierstrassCurve.Affine.reductionOfDegreeEqOne`). This file defines
-that map, `Hom.pointMap`, and proves the facts that make it the action of `f` on points:
+A morphism $`f : \operatorname{Hom} W_1 W_2` of elliptic curves is recorded by its tautological
+point, a point of $`W_2` over the function field of $`W_1`. Its value at a point $`P` of $`W_1` is
+the reduction of that point at the place of $`P`
+({name}`WeierstrassCurve.Affine.reductionOfDegreeEqOne`). This file defines that map,
+{forward (full := TauCeti.Isogeny.Hom.pointMap)}`Hom.pointMap`, and proves the facts that make it
+the action of $`f` on points:
 
-* it is additive **in the morphism**;
-* for an isogeny `φ`, the place of `φ P` is the restriction of the place of `P` along `φ^*`,
-  and composites act by composition;
-* the zero morphism sends every point to `O` and the identity fixes every point;
+* it is additive *in the morphism*;
+* for an isogeny $`\varphi`, the place of $`\varphi P` is the restriction of the place of $`P` along
+  $`\varphi^*`, and composites act by composition;
+* the zero morphism sends every point to $`O` and the identity fixes every point;
 * for a separable isogeny over a separably closed field it agrees with the additive class-group
-  point map `TauCeti.Isogeny.toPointHom`, so it is additive there and its fibres have degree many
-  points.
+  point map {name}`TauCeti.Isogeny.toPointHom`, so it is additive there and its fibres have degree
+  many points.
 
-**Rigidity.** A nonzero morphism has finite fibres on points. Thus two morphisms agreeing on
+*Rigidity.* A nonzero morphism has finite fibres on points. Thus two morphisms agreeing on
 infinitely many points are equal. Over a separably closed field the points are infinitely many,
 and a morphism is determined by its action on them.
 
-Rigidity yields **additivity of composition in the inner variable** wherever the outer morphism
-acts additively on points. That every morphism does, and hence that composition is additive in
-the inner morphism over every field, is proved in `Isogeny/Hom/Ring.lean`.
+Rigidity yields *additivity of composition in the inner variable* wherever the outer morphism acts
+additively on points. That every morphism does, and hence that composition is additive in the inner
+morphism over every field, is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.pointMap`: the action of a morphism on points.
+* {forward}`TauCeti.Isogeny.Hom.pointMap`: the action of a morphism on points.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.add_pointMap`: the action is additive in the morphism.
-* `TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_iff`: an isogeny sends `P` to `Q` exactly when the
-  place of `P` restricts along its pullback to the place of `Q`.
-* `TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_iff_restrict`: the criterion as equality of places.
-* `TauCeti.Isogeny.Hom.comp_pointMap`: a composite acts by composition.
-* `TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_toPointHom`: for a separable isogeny over a
+* {forward}`TauCeti.Isogeny.Hom.add_pointMap`: the action is additive in the morphism.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_iff`: an isogeny sends $`P` to $`Q` exactly
+  when the place of $`P` restricts along its pullback to the place of $`Q`.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_iff_restrict`: the criterion as equality of
+  places.
+* {forward}`TauCeti.Isogeny.Hom.comp_pointMap`: a composite acts by composition.
+* {forward}`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_toPointHom`: for a separable isogeny over a
   separably closed field the action is the class-group point map.
-* `TauCeti.Isogeny.Hom.setOf_pointMap_eq_self` and `TauCeti.Isogeny.Hom.setOf_pointMap_eq_self'`:
-  the points fixed by `f` are the kernel of `1 - f`, equivalently of `f - 1`.
-* `TauCeti.Isogeny.Hom.finite_setOf_pointMap_eq`: a nonzero morphism has finite fibres.
-* `TauCeti.Isogeny.Hom.ncard_setOf_pointMap_eq`: over a separably closed field, a nonzero
+* {forward}`TauCeti.Isogeny.Hom.setOf_pointMap_eq_self` and
+  {forward}`TauCeti.Isogeny.Hom.setOf_pointMap_eq_self'`: the points fixed by $`f` are the kernel of
+  $`1 - f`, equivalently of $`f - 1`.
+* {forward}`TauCeti.Isogeny.Hom.finite_setOf_pointMap_eq`: a nonzero morphism has finite fibres.
+* {forward}`TauCeti.Isogeny.Hom.ncard_setOf_pointMap_eq`: over a separably closed field, a nonzero
   separable morphism has fibres of size its degree.
-* `TauCeti.Isogeny.Hom.eq_of_infinite_setOf_pointMap_eq` and `TauCeti.Isogeny.Hom.ext_pointMap`:
-  rigidity.
-* `TauCeti.Isogeny.Hom.ext_pointMap_of_prime_zsmul_eq_zero`: rigidity on prime torsion, over a
-  separably closed field.
-* `TauCeti.Isogeny.Hom.comp_add_of_pointMap_add`: composition is additive in the inner morphism
-  when the outer point map is additive and the source has infinitely many points.
+* {forward}`TauCeti.Isogeny.Hom.eq_of_infinite_setOf_pointMap_eq` and
+  {forward}`TauCeti.Isogeny.Hom.ext_pointMap`: rigidity.
+* {forward}`TauCeti.Isogeny.Hom.ext_pointMap_of_prime_zsmul_eq_zero`: rigidity on prime torsion,
+  over a separably closed field.
+* {forward}`TauCeti.Isogeny.Hom.comp_add_of_pointMap_add`: composition is additive in the inner
+  morphism when the outer point map is additive and the source has infinitely many points.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 (the map on points of a
-  map of curves, read off the restriction of places), III.4.8 and III.4.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 (the map on points
+  of a map of curves, read off the restriction of places), III.4.8 and III.4.10.
 -/
 
 public section
@@ -84,14 +92,15 @@ namespace TauCeti.Isogeny.Hom
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ W₃ : WeierstrassCurve.Affine F}
   [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The action of a morphism on points**: `f` sends `P` to the reduction of its tautological
-point at the place of `P`. For an isogeny this is the point under `P`
-(`pointMap_ofIsogeny_eq_iff`), and the zero morphism sends every point to `O`. -/
+/-- *The action of a morphism on points*: {lean}`f` sends {lean}`P` to the reduction of its
+tautological point at the place of {lean}`P`. For an isogeny this is the point under {lean}`P`
+({forward}`pointMap_ofIsogeny_eq_iff`), and the zero morphism sends every point to $`O`. -/
 noncomputable def pointMap (f : Hom W₁ W₂) (P : W₁.Point) : W₂.Point :=
   (Point.equivBaseChangeSelf W₂).symm
     (reductionOfDegreeEqOne W₂ (W₁.pointEquivDegreeOnePlace P).property f.tautologicalPoint)
 
-/-- **The image of `P` is the point congruent to the tautological point** at the place of `P`. -/
+/-- *The image of {lean}`P` is the point congruent to the tautological point* at the place of
+{lean}`P`. -/
 theorem pointMap_eq_iff {f : Hom W₁ W₂} {P : W₁.Point} {Q : W₂.Point} :
     f.pointMap P = Q ↔
       f.tautologicalPoint - Point.baseChange (W' := W₂) F W₁.FunctionField
@@ -99,12 +108,12 @@ theorem pointMap_eq_iff {f : Hom W₁ W₂} {P : W₁.Point} {Q : W₂.Point} :
         polePoints W₂ (W₁.pointEquivDegreeOnePlace P).val := by
   rw [pointMap, AddEquiv.symm_apply_eq, reductionOfDegreeEqOne_eq_iff]
 
-/-- **The zero morphism sends every point to `O`.** -/
+/-- *The zero morphism sends every point to $`O`.* -/
 @[simp]
 theorem zero_pointMap (P : W₁.Point) : (0 : Hom W₁ W₂).pointMap P = 0 := by
   rw [pointMap, tautologicalPoint_zero, map_zero, map_zero]
 
-/-- **The action on points is additive in the morphism.** -/
+/-- *The action on points is additive in the morphism.* -/
 @[simp]
 theorem add_pointMap (f g : Hom W₁ W₂) (P : W₁.Point) :
     (f + g).pointMap P = f.pointMap P + g.pointMap P := by
@@ -129,7 +138,7 @@ theorem nsmul_pointMap (n : ℕ) (f : Hom W₁ W₂) (P : W₁.Point) :
     (n • f).pointMap P = n • f.pointMap P := by
   rw [pointMap, tautologicalPoint_nsmul, map_nsmul, map_nsmul, pointMap]
 
-/-- **Every morphism sends `O` to `O`.** -/
+/-- *Every morphism sends $`O` to $`O`.* -/
 @[simp]
 theorem pointMap_zero (f : Hom W₁ W₂) : f.pointMap 0 = 0 := by
   have h0 : (W₁.pointEquivDegreeOnePlace 0).val = Place.infinity W₁ :=
@@ -137,7 +146,7 @@ theorem pointMap_zero (f : Hom W₁ W₂) : f.pointMap 0 = 0 := by
   rw [pointMap_eq_iff, h0, (Point.equivBaseChangeSelf W₂).map_zero, map_zero, sub_zero]
   exact tautologicalPoint_mem_polePoints f
 
-/-- **The identity morphism fixes every point.** -/
+/-- *The identity morphism fixes every point.* -/
 @[simp]
 theorem id_pointMap (P : W₁.Point) : (id W₁).pointMap P = P := by
   rw [pointMap, id_def, tautologicalPoint_ofIsogeny, Isogeny.id_pullback,
@@ -148,8 +157,8 @@ section Isogeny
 
 variable (φ : Isogeny W₁ W₂)
 
-/-- **An isogeny sends a point to the point under it.** If the place of `P` restricts along `φ^*`
-to the place of `Q`, then `φ` sends `P` to `Q`. -/
+/-- *An isogeny sends a point to the point under it.* If the place of {lean}`P` restricts along
+$`\varphi^*` to the place of {lean}`Q`, then {lean}`φ` sends {lean}`P` to {lean}`Q`. -/
 theorem pointMap_ofIsogeny_of_isEquiv {P : W₁.Point} {Q : W₂.Point}
     (h : (((W₁.pointEquivDegreeOnePlace P).val.valuation).comap
       (φ.fieldPullback : W₂.FunctionField →+* W₁.FunctionField)).IsEquiv
@@ -173,8 +182,8 @@ theorem pointMap_ofIsogeny_of_isEquiv {P : W₁.Point} {Q : W₂.Point}
     rw [RingHom.coe_coe, map_sub, AlgHom.commutes] at hx hy
     exact ⟨hx, hy⟩
 
-/-- **The place of the image of `P` is the restriction of the place of `P`** along the pullback of
-the isogeny, expressed as equivalence of valuations. -/
+/-- *The place of the image of {lean}`P` is the restriction of the place of {lean}`P`* along the
+pullback of the isogeny, expressed as equivalence of valuations. -/
 theorem isEquiv_comap_pointMap_ofIsogeny (P : W₁.Point) :
     (((W₁.pointEquivDegreeOnePlace P).val.valuation).comap
       (φ.fieldPullback : W₂.FunctionField →+* W₁.FunctionField)).IsEquiv
@@ -197,8 +206,8 @@ theorem isEquiv_comap_pointMap_ofIsogeny (P : W₁.Point) :
     (Place.restrict_eq_iff_isEquiv_comap F W₂.FunctionField v _).mp hQ.symm
   rwa [pointMap_ofIsogeny_of_isEquiv φ he]
 
-/-- **An isogeny sends `P` to `Q` exactly when the place of `P` restricts to the place of `Q`**
-along its pullback. -/
+/-- *An isogeny sends {lean}`P` to {lean}`Q` exactly when the place of {lean}`P` restricts to the
+place of {lean}`Q`* along its pullback. -/
 theorem pointMap_ofIsogeny_eq_iff {P : W₁.Point} {Q : W₂.Point} :
     (ofIsogeny φ).pointMap P = Q ↔
       (((W₁.pointEquivDegreeOnePlace P).val.valuation).comap
@@ -206,7 +215,8 @@ theorem pointMap_ofIsogeny_eq_iff {P : W₁.Point} {Q : W₂.Point} :
           (W₂.pointEquivDegreeOnePlace Q).val.valuation :=
   ⟨fun h ↦ h ▸ isEquiv_comap_pointMap_ofIsogeny φ P, pointMap_ofIsogeny_of_isEquiv φ⟩
 
-/-- **An isogeny sends `P` to `Q` exactly when the place of `P` restricts to the place of `Q`.** -/
+/-- *An isogeny sends {lean}`P` to {lean}`Q` exactly when the place of {lean}`P` restricts to the
+place of {lean}`Q`.* -/
 theorem pointMap_ofIsogeny_eq_iff_restrict {P : W₁.Point} {Q : W₂.Point} :
     letI := φ.fieldPullback.toRingHom.toAlgebra
     letI := φ.finiteDimensional_functionField fun _ ↦ rfl
@@ -218,8 +228,8 @@ theorem pointMap_ofIsogeny_eq_iff_restrict {P : W₁.Point} {Q : W₂.Point} :
   exact (pointMap_ofIsogeny_eq_iff φ).trans
     (Place.restrict_eq_iff_isEquiv_comap F W₂.FunctionField _ _).symm
 
-/-- **For a separable isogeny over a separably closed field the action on points is the
-class-group point map**, both sending `P` to the point under it. In particular it is additive
+/-- *For a separable isogeny over a separably closed field the action on points is the
+class-group point map*, both sending {lean}`P` to the point under it. In particular it is additive
 in the point there. -/
 theorem pointMap_ofIsogeny_eq_toPointHom [IsSepClosed F]
     [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField] (P : W₁.Point) :
@@ -233,7 +243,7 @@ theorem pointMap_ofIsogeny_eq_toPointHom [IsSepClosed F]
 
 end Isogeny
 
-/-- **A composite acts on points by composition.** -/
+/-- *A composite acts on points by composition.* -/
 @[simp]
 theorem comp_pointMap [W₃.IsElliptic] (g : Hom W₂ W₃) (f : Hom W₁ W₂) (P : W₁.Point) :
     (g.comp f).pointMap P = g.pointMap (f.pointMap P) := by
@@ -255,21 +265,21 @@ theorem pow_pointMap (f : Hom W₁ W₁) (n : ℕ) (P : W₁.Point) :
   | succ n ih =>
     rw [pow_succ', mul_def, comp_pointMap, ih, Function.iterate_succ_apply']
 
-/-- **The points fixed by an endomorphism `f` are the kernel of `1 - f`.** -/
+/-- *The points fixed by an endomorphism {lean}`f` are the kernel of $`1 - f`.* -/
 theorem setOf_pointMap_eq_self (f : Hom W₁ W₁) :
     {P | f.pointMap P = P} = {P | (1 - f).pointMap P = 0} := by
   ext P
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, sub_pointMap, one_def, id_pointMap, sub_eq_zero,
     eq_comm]
 
-/-- **The points fixed by an endomorphism `f` are the kernel of `f - 1`.** Compare
-`setOf_pointMap_eq_self`, the same set as the kernel of `1 - f`. -/
+/-- *The points fixed by an endomorphism {lean}`f` are the kernel of $`f - 1`.* Compare
+{name}`setOf_pointMap_eq_self`, the same set as the kernel of $`1 - f`. -/
 theorem setOf_pointMap_eq_self' (f : Hom W₁ W₁) :
     {P | f.pointMap P = P} = {P | (f - 1).pointMap P = 0} := by
   ext P
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, sub_pointMap, one_def, id_pointMap, sub_eq_zero]
 
-/-- **A nonzero morphism has finite fibres on points.** -/
+/-- *A nonzero morphism has finite fibres on points.* -/
 theorem finite_setOf_pointMap_eq {f : Hom W₁ W₂} (hf : f ≠ 0) (Q : W₂.Point) :
     {P | f.pointMap P = Q}.Finite := by
   obtain ⟨φ, rfl⟩ := (eq_zero_or_exists_ofIsogeny f).resolve_left hf
@@ -286,8 +296,8 @@ theorem finite_setOf_pointMap_eq {f : Hom W₁ W₂} (hf : f ≠ 0) (Q : W₂.Po
   exact (Place.restrict_eq_iff_isEquiv_comap F W₂.FunctionField _ _).mpr
     ((pointMap_ofIsogeny_eq_iff φ).mp hP)
 
-/-- **The fibres of a nonzero separable morphism over a separably closed field have degree many
-points** (Silverman III.4.10). -/
+/-- *The fibres of a nonzero separable morphism over a separably closed field have degree many
+points* (Silverman III.4.10). -/
 theorem ncard_setOf_pointMap_eq [IsSepClosed F] {f : Hom W₁ W₂} (hf : f ≠ 0)
     [Algebra.IsSeparable (toIsogeny hf).fieldPullback.fieldRange W₁.FunctionField] (Q : W₂.Point) :
     {P | f.pointMap P = Q}.ncard = f.degree := by
@@ -297,22 +307,22 @@ theorem ncard_setOf_pointMap_eq [IsSepClosed F] {f : Hom W₁ W₂} (hf : f ≠ 
   ext P
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, ← pointMap_ofIsogeny_eq_toPointHom, ofIsogeny_toIsogeny]
 
-/-- **Rigidity: two morphisms agreeing on infinitely many points are equal.** -/
+/-- *Rigidity: two morphisms agreeing on infinitely many points are equal.* -/
 theorem eq_of_infinite_setOf_pointMap_eq {f g : Hom W₁ W₂}
     (h : {P | f.pointMap P = g.pointMap P}.Infinite) : f = g := by
   by_contra hfg
   refine h (Set.Finite.subset (finite_setOf_pointMap_eq (sub_ne_zero.mpr hfg) 0) fun P hP ↦ ?_)
   rw [Set.mem_ofPred_eq, sub_pointMap, hP, sub_self]
 
-/-- **Rigidity: when `W₁` has infinitely many points, a morphism is determined by its action on
-them.** Over a separably closed field this is always the case. -/
+/-- *Rigidity: when {lean}`W₁` has infinitely many points, a morphism is determined by its action on
+them.* Over a separably closed field this is always the case. -/
 theorem ext_pointMap [Infinite W₁.Point] {f g : Hom W₁ W₂}
     (h : ∀ P, f.pointMap P = g.pointMap P) : f = g :=
   eq_of_infinite_setOf_pointMap_eq (by simpa [h] using Set.infinite_univ)
 
-/-- **Rigidity on torsion: over a separably closed field, two morphisms agreeing on the
-`ℓ`-torsion points for every prime `ℓ` other than the characteristic are equal.** The `ℓ`-torsion
-alone has `ℓ ²` points, so the agreement set is infinite. -/
+/-- *Rigidity on torsion: over a separably closed field, two morphisms agreeing on the
+$`\mathcal{l}`-torsion points for every prime $`\mathcal{l}` other than the characteristic are
+equal.* The $`\mathcal{l}`-torsion alone has $`\ell^2` points, so the agreement set is infinite. -/
 theorem ext_pointMap_of_prime_zsmul_eq_zero [IsSepClosed F] {f g : Hom W₁ W₂}
     (h : ∀ p : ℕ, p.Prime → (p : F) ≠ 0 →
       ∀ P : W₁.Point, (p : ℤ) • P = 0 → f.pointMap P = g.pointMap P) :
@@ -329,7 +339,7 @@ theorem ext_pointMap_of_prime_zsmul_eq_zero [IsSepClosed F] {f g : Hom W₁ W₂
   have := Nat.le_self_pow two_ne_zero p
   omega
 
-/-- **Composition is additive in the inner morphism** when the source has infinitely many points
+/-- *Composition is additive in the inner morphism* when the source has infinitely many points
 and the outer morphism acts additively on points. -/
 theorem comp_add_of_pointMap_add [W₃.IsElliptic] [Infinite W₁.Point]
     (h : Hom W₂ W₃) (hadd : ∀ P Q, h.pointMap (P + Q) = h.pointMap P + h.pointMap Q)

@@ -18,43 +18,49 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.BaseChange
 -- Proof-only: Galois descent of isogenies from a separable closure, and faithful base change.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring multiplication through a separable isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `F`. This file proves that
-`[deg φ]` factors through `φ`, by a unique isogeny `χ : W₂ → W₁`, in two cases
-(Silverman III.6.1):
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`F`. This file proves
+that $`[\deg \varphi]` factors through $`\varphi`, by a unique isogeny $`\chi : W_2 \to W_1`, in two
+cases (Silverman III.6.1):
 
-* when the kernel of `φ` has `deg φ` points: every point of `ker φ` is killed by the order of
-  `ker φ`, which is `deg φ`, so the kernel form of the factorisation theorem
-  `TauCeti.Isogeny.existsUnique_comp_eq_iff_ker_le` applies;
-* when `φ` is separable, over any field. Over a separably closed field the kernel of `φ` has
-  exactly `deg φ` points (`TauCeti.Isogeny.card_ker_eq_degree`), which is the first case. Over an
-  arbitrary field `F`, the factor `χ` of the base change of `[deg φ]` through the base change of
-  `φ` to a separable closure `L` is fixed by `Gal(L/F)`: conjugating `χ` gives another factor,
-  since `φ` and `[deg φ]` are defined over `F`, and the factor is unique. So `χ` descends to `F`
-  (`TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`), and the descent is a factor of
-  `[deg φ]` through `φ` because base change is faithful. This is the descent step of
-  Silverman III.6.1; the extension attached to `φ` need not be Galois over `F` itself.
+* when the kernel of $`\varphi` has $`\deg \varphi` points: every point of $`\ker \varphi` is killed
+  by the order of $`\ker \varphi`, which is $`\deg \varphi`, so the kernel form of the factorisation
+  theorem {name}`TauCeti.Isogeny.existsUnique_comp_eq_iff_ker_le` applies;
+* when $`\varphi` is separable, over any field. Over a separably closed field the kernel of
+  $`\varphi` has exactly $`\deg \varphi` points ({name}`TauCeti.Isogeny.card_ker_eq_degree`), which
+  is the first case. Over an arbitrary field $`F`, the factor $`\chi` of the base change of
+  $`[\deg \varphi]` through the base change of $`\varphi` to a separable closure $`L` is fixed by
+  $`\operatorname{Gal}(L/F)`: conjugating $`\chi` gives another factor, since $`\varphi` and
+  $`[\deg \varphi]` are defined over $`F`, and the factor is unique. So $`\chi` descends to $`F`
+  ({name}`TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`), and the descent is a factor of
+  $`[\deg \varphi]` through $`\varphi` because base change is faithful. This is the descent step of
+  Silverman III.6.1; the extension attached to $`\varphi` need not be Galois over $`F` itself.
 
-The separable case is the input from which `TauCeti.Isogeny.dual` constructs the dual of an
-arbitrary isogeny, through Frobenius. Any factor of `[deg φ]` through `φ` has degree `deg φ`, by the
-tower formula and `deg [n] = n²`.
+The separable case is the input from which
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic")}`TauCeti.Isogeny.dual`
+constructs the dual of an arbitrary isogeny, through Frobenius. Any factor of $`[\deg \varphi]`
+through $`\varphi` has degree $`\deg \varphi`, by the tower formula and $`\deg [n] = n^2`.
 
 ## Main results
 
-* `TauCeti.Isogeny.existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_card_ker_eq`: when
-  `#ker φ = deg φ`, there is a unique `χ` with `χ ∘ φ = [deg φ]`.
-* `TauCeti.Isogeny.degree_eq_of_comp_eq_mulByIntIsogenyOfNeZero_degree`: any such `χ` has degree
-  `deg φ`.
-* `TauCeti.Isogeny.existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_isSeparable`: `[deg φ]`
-  factors uniquely through a separable isogeny `φ`, over any field.
+* {forward}`TauCeti.Isogeny.existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_card_ker_eq`:
+  when $`\#\ker \varphi = \deg \varphi`, there is a unique $`\chi` with
+  $`\chi \circ \varphi = [\deg \varphi]`.
+* {forward}`TauCeti.Isogeny.degree_eq_of_comp_eq_mulByIntIsogenyOfNeZero_degree`: any such $`\chi`
+  has degree $`\deg \varphi`.
+* {forward}`TauCeti.Isogeny.existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_isSeparable`:
+  $`[\deg \varphi]` factors uniquely through a separable isogeny $`\varphi`, over any field.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.8, III.4.10, III.4.11
-  and III.6.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.8, III.4.10,
+  III.4.11 and III.6.1.
 -/
 
 public section
@@ -68,10 +74,11 @@ section
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve.Affine F}
   [W₁.IsElliptic]
 
-/-- **`[deg φ]` factors through `φ` when the kernel of `φ` has `deg φ` points.** The factor
-`χ : W₂ → W₁` with `χ ∘ φ = [deg φ]` is unique; it is the dual isogeny of `φ` (Silverman III.6.1).
-The kernel of `φ` is a group of order `deg φ`, so `[deg φ]` kills it, and the kernel form of the
-factorisation theorem applies. -/
+/-- *$`[\deg \varphi]` factors through {lean}`φ` when the kernel of {lean}`φ` has $`\deg \varphi`
+points.* The factor $`\chi : W_2 \to W_1` with $`\chi \circ \varphi = [\deg \varphi]` is unique; it
+is the dual isogeny of {lean}`φ` (Silverman III.6.1). The kernel of {lean}`φ` is a group of order
+$`\deg \varphi`, so $`[\deg \varphi]` kills it, and the kernel form of the factorisation theorem
+applies. -/
 theorem existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_card_ker_eq {φ : Isogeny W₁ W₂}
     (hφ : Nat.card φ.ker = φ.degree) :
     ∃! χ : Isogeny W₂ W₁,
@@ -81,8 +88,9 @@ theorem existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_card_ker_eq {φ :
   exact congrArg Subtype.val (card_nsmul_eq_zero' (G := φ.ker) (x := ⟨P, hP⟩))
 
 omit [DecidableEq F] in
-/-- **A factor of `[deg φ]` through `φ` has the degree of `φ`**: `deg χ · deg φ = deg [deg φ]`,
-which is `(deg φ)²`. No hypothesis on the kernel of `φ` is needed. -/
+/-- *A factor of $`[\deg \varphi]` through {lean}`φ` has the degree of {lean}`φ`*:
+$`\deg \chi \cdot \deg \varphi = \deg [\deg \varphi]`, which is $`(\deg \varphi)^2`. No hypothesis
+on the kernel of {lean}`φ` is needed. -/
 theorem degree_eq_of_comp_eq_mulByIntIsogenyOfNeZero_degree {φ : Isogeny W₁ W₂}
     {χ : Isogeny W₂ W₁} {hn : (φ.degree : ℤ) ≠ 0}
     (h : χ.comp φ = mulByIntIsogenyOfNeZero W₁ hn) : χ.degree = φ.degree := by
@@ -96,7 +104,7 @@ variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
   [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁ W₂) [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
 
-/-- **`[deg φ]` factors uniquely through a separable isogeny `φ`**, over any field
+/-- *$`[\deg \varphi]` factors uniquely through a separable isogeny {lean}`φ`*, over any field
 (Silverman III.6.1). -/
 theorem existsUnique_comp_eq_mulByIntIsogenyOfNeZero_degree_of_isSeparable :
     ∃! χ : Isogeny W₂ W₁,

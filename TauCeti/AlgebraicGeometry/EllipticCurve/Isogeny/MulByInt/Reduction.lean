@@ -7,26 +7,29 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.MapsInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tautological point of `[n]` reduces to `n • P`
+# The tautological point of $`[n]` reduces to $`n \cdot P`
 
-The tautological point of the isogeny `[n]` is `n` times the generic point
-(`TauCeti.Isogeny.tautologicalPoint_mulByIntPullback`), and the generic point reduces to `P` at
-the place of `P` (`WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`). Reduction at a
-place of degree one is additive, so the tautological point of `[n]` reduces to `n • P` there. The
-tautological point of an isogeny is the isogeny evaluated at the generic point, and its reduction
-at the place of `P` is the isogeny evaluated at `P`; read this way, the statement says that `[n]`
-is the group's own multiplication by `n`.
+The tautological point of the isogeny $`[n]` is $`n` times the generic point
+({name}`TauCeti.Isogeny.tautologicalPoint_mulByIntPullback`), and the generic point reduces to $`P`
+at the place of $`P` ({name}`WeierstrassCurve.Affine.reductionOfDegreeEqOne_genericPoint`).
+Reduction at a place of degree one is additive, so the tautological point of $`[n]` reduces to
+$`n \cdot P` there. The tautological point of an isogeny is the isogeny evaluated at the generic
+point, and its reduction at the place of $`P` is the isogeny evaluated at $`P`; read this way, the
+statement says that $`[n]` is the group's own multiplication by $`n`.
 
 ## Main results
 
-* `TauCeti.Isogeny.reductionOfDegreeEqOne_tautologicalPoint_mulByIntIsogeny`: at the place of
-  `P`, the tautological point of `[n]` reduces to `n • P`.
+* {forward}`TauCeti.Isogeny.reductionOfDegreeEqOne_tautologicalPoint_mulByIntIsogeny`: at the place
+  of $`P`, the tautological point of $`[n]` reduces to $`n \cdot P`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti.Isogeny
 
 variable {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve.Affine F} [W.IsElliptic]
 
-/-- **`[n]` acts on points as multiplication by `n`**: at the place of `P`, the tautological
-point of `[n]` reduces to `n • P`. -/
+/-- *$`[n]` acts on points as multiplication by {lean}`n`*: at the place of {lean}`P`, the
+tautological point of $`[n]` reduces to $`n \cdot P`. -/
 -- Not `@[simp]`: its left-hand side is not simp-normal, since `mulByIntIsogeny_pullback` rewrites
 -- the pullback of `[n]`.
 theorem reductionOfDegreeEqOne_tautologicalPoint_mulByIntIsogeny {n : ℤ}

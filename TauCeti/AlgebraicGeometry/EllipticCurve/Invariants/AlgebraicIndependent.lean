@@ -9,17 +9,19 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
 
+set_option doc.verso true
+
 /-!
 # Algebraic independence of the universal Weierstrass invariants
 
-The invariants `c₄` and `c₆` of the universal five-coefficient Weierstrass equation are
-algebraically independent over `ℤ`. Thus the subalgebra they generate is a polynomial algebra
-on two generators. This is the independence input for determining the relations among
-`c₄`, `c₆` and the discriminant, whose known relation is `c₄³ - c₆² = 1728Δ`.
+The invariants $`c_4` and $`c_6` of the universal five-coefficient Weierstrass equation are
+algebraically independent over $`\mathbb{Z}`. Thus the subalgebra they generate is a polynomial
+algebra on two generators. This is the independence input for determining the relations among
+$`c_4`, $`c_6` and the discriminant, whose known relation is $`c_4^3 - c_6^2 = 1728\Delta`.
 
 The argument specializes the universal equation to the short equation with prescribed
-invariants over the rational function field `ℚ(C₄, C₆)`. It uses the existing
-`WeierstrassCurve.ofCInvariants` and its invariant formulas; no integrality assertion about
+invariants over the rational function field $`\mathbb{Q}(C_4, C_6)`. It uses the existing
+{name}`WeierstrassCurve.ofCInvariants` and its invariant formulas; no integrality assertion about
 that short equation is needed. The resulting independence is integral, even though its
 specialization is rational.
 -/
@@ -32,9 +34,9 @@ namespace WeierstrassCurve.Universal
 
 open MvPolynomial
 
-/-- The two `c`-invariants of the universal Weierstrass equation satisfy no nonzero polynomial
+/-- The two $`c`-invariants of the universal Weierstrass equation satisfy no nonzero polynomial
 relation with integer coefficients. In particular, the relation involving the discriminant
-does not impose a relation on `c₄` and `c₆` alone. -/
+does not impose a relation on {name}`c₄` and {name}`c₆` alone. -/
 theorem algebraicIndependent_c₄_c₆ :
     AlgebraicIndependent ℤ ![curve.c₄, curve.c₆] := by
   let K := FractionRing (MvPolynomial (Fin 2) ℚ)

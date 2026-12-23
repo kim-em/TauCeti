@@ -7,28 +7,33 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary values of the polarised degree
 
-The degree on morphisms of elliptic curves is extended by `degree 0 = 0` and is homogeneous of
-degree two. Mathlib's generic `QuadraticMap.polar` therefore gives the expression
+The degree on morphisms of elliptic curves is extended by $`\operatorname{degree}(0) = 0` and is
+homogeneous of degree two. Mathlib's generic {name}`QuadraticMap.polar` therefore gives the
+expression
 
     polar degree f g = deg (f + g) - deg f - deg g.
 
 This file records the values at zero and on the diagonal. Bilinearity is the substantive isogeny
-theorem, proved in `Isogeny/Dual/Degree.lean` from additivity of the dual, where the degree is
-packaged as the quadratic form `TauCeti.Isogeny.Hom.degreeForm`.
+theorem, proved in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree`
+from additivity of the dual, where the degree is packaged as the quadratic form
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree")}`TauCeti.Isogeny.Hom.degreeForm`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.polar_degree_zero_left` and
-  `TauCeti.Isogeny.Hom.polar_degree_zero_right`: zero is orthogonal to every morphism.
-* `TauCeti.Isogeny.Hom.polar_degree_self`: the diagonal is twice the degree.
+* {forward}`TauCeti.Isogeny.Hom.polar_degree_zero_left` and
+  {forward}`TauCeti.Isogeny.Hom.polar_degree_zero_right`: zero is orthogonal to every morphism.
+* {forward}`TauCeti.Isogeny.Hom.polar_degree_self`: the diagonal is twice the degree.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.3.
 -/
 
 public section

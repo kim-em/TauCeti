@@ -10,79 +10,98 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.Field
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables between integral models
 
-A change of variables `D : VariableChange K` carrying one integral Weierstrass model to another
-need not be integral itself: its scaling factor `D.u` is a unit of `K`, and `D.r`, `D.s`, `D.t` are
-elements of `K`. This file shows that when `R` is integrally closed in `K`, as soon as `D.u` lies
-in `R` so do `D.r`, `D.s` and `D.t`, and hence that when `D.u` comes from a unit of `R`, `D` is the
-base change of a `VariableChange R`. Further facts about integral models sit beside it: over a
-domain with fraction field `K` every equation has an integral model, obtained by clearing a common
-denominator of the coefficients; a change of variables whose `u⁻¹`, `r`, `s` and `t` lie in `R`
-preserves integrality, and one defined over `R` acts on the integral model; integrality is
-inherited by a larger ring of a tower; and when `R → K` is injective the integral model is unique,
-and it commutes with base change along a map `R → S` compatible with `K → L`.
+A change of variables $`D`, a {name}`WeierstrassCurve.VariableChange` over $`K`, carrying one
+integral Weierstrass model to another need not be integral itself: its scaling factor
+{name}`WeierstrassCurve.VariableChange.u` of $`D` is a unit of $`K`, and
+{name}`WeierstrassCurve.VariableChange.r` of $`D`, {name}`WeierstrassCurve.VariableChange.s` of
+$`D`, {name}`WeierstrassCurve.VariableChange.t` of $`D` are elements of $`K`. This file shows that
+when $`R` is integrally closed in $`K`, as soon as {name}`WeierstrassCurve.VariableChange.u` of $`D`
+lies in $`R` so do {name}`WeierstrassCurve.VariableChange.r` of $`D`,
+{name}`WeierstrassCurve.VariableChange.s` of $`D` and {name}`WeierstrassCurve.VariableChange.t` of
+$`D`, and hence that when {name}`WeierstrassCurve.VariableChange.u` of $`D` comes from a unit of
+$`R`, $`D` is the base change of a {name}`WeierstrassCurve.VariableChange` over $`R`. Further facts
+about integral models sit beside it: over a domain with fraction field $`K` every equation has an
+integral model, obtained by clearing a common denominator of the coefficients; a change of variables
+whose $`u^{-1}`, $`r`, $`s` and $`t` lie in $`R` preserves integrality, and one defined over $`R`
+acts on the integral model; integrality is inherited by a larger ring of a tower; and when
+$`R \to K` is injective the integral model is unique, and it commutes with base change along a map
+$`R \to S` compatible with $`K \to L`.
 
 ## Main results
 
-* `WeierstrassCurve.VariableChange.isInteger_r_s_t_of_smul_eq`: for `R` integrally closed in `K`,
-  if `D • W₁ = W₂` with `W₁` and `W₂` integral over `R` and `D.u ∈ R`, then `D.r`, `D.s` and
-  `D.t` lie in `R` (Silverman VII.1.3(d)).
-* `WeierstrassCurve.VariableChange.exists_baseChange_eq_of_smul_eq`: for `R` integrally closed in
-  `K` (`IsIntegrallyClosedIn R K`), if `D • W₁ = W₂` with `W₁` and `W₂` integral over `R` and `D.u`
-  the image of a unit of `R`, then `D = C₀.baseChange K` for some `C₀ : VariableChange R`.
-* `WeierstrassCurve.exists_smul_isIntegral`: every equation over `K` has an integral model over a
-  ring `R` with fraction field `K`.
-* `WeierstrassCurve.isIntegral_smul_of_exists_lift`: a change of variables whose `u⁻¹`, `r`, `s`
-  and `t` lie in `R` preserves integrality.
-* `WeierstrassCurve.isIntegral_baseChange_smul`, `WeierstrassCurve.isIntegral_baseChange_smul_iff`
-  and `WeierstrassCurve.integralModel_baseChange_smul`: a change of variables defined over `R`
+* {forward}`WeierstrassCurve.VariableChange.isInteger_r_s_t_of_smul_eq`: for $`R` integrally closed
+  in $`K`, if $`D \cdot W_1 = W_2` with $`W_1` and $`W_2` integral over $`R` and
+  {name}`WeierstrassCurve.VariableChange.u` of $`D` lying in $`R`, then
+  {name}`WeierstrassCurve.VariableChange.r` of $`D`, {name}`WeierstrassCurve.VariableChange.s` of
+  $`D` and {name}`WeierstrassCurve.VariableChange.t` of $`D` lie in $`R` (Silverman VII.1.3(d)).
+* {forward}`WeierstrassCurve.VariableChange.exists_baseChange_eq_of_smul_eq`: for $`R` integrally
+  closed in $`K` ({name}`IsIntegrallyClosedIn`), if $`D \cdot W_1 = W_2` with $`W_1` and $`W_2`
+  integral over $`R` and {name}`WeierstrassCurve.VariableChange.u` of $`D` the image of a unit of
+  $`R`, then $`D` equal to the base change ({name}`WeierstrassCurve.VariableChange.baseChange`) of
+  $`C_0` to $`K` for some $`C_0`, a {name}`WeierstrassCurve.VariableChange` over $`R`.
+* {forward}`WeierstrassCurve.exists_smul_isIntegral`: every equation over $`K` has an integral model
+  over a ring $`R` with fraction field $`K`.
+* {forward}`WeierstrassCurve.isIntegral_smul_of_exists_lift`: a change of variables whose $`u^{-1}`,
+  $`r`, $`s` and $`t` lie in $`R` preserves integrality.
+* {forward}`WeierstrassCurve.isIntegral_baseChange_smul`,
+  {forward}`WeierstrassCurve.isIntegral_baseChange_smul_iff` and
+  {forward}`WeierstrassCurve.integralModel_baseChange_smul`: a change of variables defined over $`R`
   preserves integrality in both directions, and acts on the integral model.
-* `WeierstrassCurve.IsIntegral.of_isScalarTower`: integrality passes to a larger ring of the
-  tower.
-* `WeierstrassCurve.integralModel_eq_of_baseChange_eq`: the integral model is the equation over
-  `R` with the given base change.
-* `WeierstrassCurve.isIntegral_baseChange_of_isScalarTower` and
-  `WeierstrassCurve.integralModel_baseChange_eq_map`: an equation over the bottom ring of a tower
-  is integral over the intermediate ring, where its integral model is the mapped equation.
-* `WeierstrassCurve.integralModel_baseChange_self`: the integral model of the base change of an
-  equation over `R` is that equation.
-* `WeierstrassCurve.IsIntegral.baseChange` and `WeierstrassCurve.integralModel_baseChange`:
-  integrality is preserved by base change along a map `R → S` compatible with `K → L`, and the
-  integral model of the base change is the image of the integral model.
+* {forward}`WeierstrassCurve.IsIntegral.of_isScalarTower`: integrality passes to a larger ring of
+  the tower.
+* {forward}`WeierstrassCurve.integralModel_eq_of_baseChange_eq`: the integral model is the equation
+  over $`R` with the given base change.
+* {forward}`WeierstrassCurve.isIntegral_baseChange_of_isScalarTower` and
+  {forward}`WeierstrassCurve.integralModel_baseChange_eq_map`: an equation over the bottom ring of a
+  tower is integral over the intermediate ring, where its integral model is the mapped equation.
+* {forward}`WeierstrassCurve.integralModel_baseChange_self`: the integral model of the base change
+  of an equation over $`R` is that equation.
+* {forward}`WeierstrassCurve.IsIntegral.baseChange` and
+  {forward}`WeierstrassCurve.integralModel_baseChange`: integrality is preserved by base change
+  along a map $`R \to S` compatible with $`K \to L`, and the integral model of the base change is
+  the image of the integral model.
 
 The integral-closedness hypothesis is what the proof actually consumes. A discrete valuation ring
 with its fraction field is the intended application and satisfies it through
-`isIntegrallyClosed_iff_isIntegrallyClosedIn`, but no valuation is used anywhere below.
+{name}`isIntegrallyClosed_iff_isIntegrallyClosedIn`, but no valuation is used anywhere below.
 
 ## How it is proved
 
-Each of `r`, `s`, `t` is exhibited as a root of an explicit **monic** polynomial over `R`, built
-from the change-of-variables formulas for the invariants, and `R` is integrally closed:
+Each of $`r`, $`s`, $`t` is exhibited as a root of an explicit *monic* polynomial over $`R`, built
+from the change-of-variables formulas for the invariants, and $`R` is integrally closed:
 
-* `r` from the `b₆`- and `b₈`-relations, as a root of a quartic. The two are combined as
-  `b₈-relation − r · b₆-relation`: that cancels the `r³ · b₂` terms and turns `3r⁴ − 4r⁴` into
-  `−r⁴`, leaving `b₈ + 2r · b₆ + r² · b₄ − r⁴`. The `r⁴` term does not cancel and must not — it is
-  the quartic's leading term;
-* `s` from the `a₂`-relation, as a root of a quadratic, once `r` is known to lie in `R`;
-* `t` from the `a₆`-relation, likewise a quadratic, once `r` is known.
+* $`r` from the $`b_6`- and $`b_8`-relations, as a root of a quartic. The two are combined as
+  $`(b_8\text{-relation}) - r \cdot (b_6\text{-relation})`: that cancels the $`r^3 \cdot b_2` terms
+  and turns $`3r^4 - 4r^4` into $`-r^4`, leaving $`b_8 + 2r \cdot b_6 + r^2 \cdot b_4 - r^4`. The
+  $`r^4` term does not cancel and must not — it is the quartic's leading term;
+* $`s` from the $`a_2`-relation, as a root of a quadratic, once $`r` is known to lie in $`R`;
+* $`t` from the $`a_6`-relation, likewise a quadratic, once $`r` is known.
 
 ## Provenance
 
-The descent is ported from FLT, https://github.com/ImperialCollegeLondon/FLT
-@ `bc2fe8ff7396469a16c2a6d51d6117f5825d93a0` (Apache-2.0), file
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean`, declaration
-`WeierstrassCurve.exists_variableChange_baseChange_eq_of_smul_eq`, by Kevin Buzzard;
-`exists_smul_isIntegral`, `isIntegral_smul_of_exists_lift`, `IsIntegral.of_isScalarTower` and the
-base-change lemmas are not from that source. The source
-commit is FLT PR #1088, "Quadratic twist to split multiplicative reduction". The mathematics is
-unchanged: the same three polynomials, the same `linear_combination` certificates. Three
-hypotheses are weakened relative to the source, which
-states the descent for a discrete valuation ring and a unit scaling factor: the integrality
-certificates need only `Algebra R K` and a scaling factor in `R`, and the assembly needs only
-`IsIntegrallyClosedIn R K`.
+The descent is ported from FLT, https://github.com/ImperialCollegeLondon/FLT @
+[bc2fe8ff7396469a16c2a6d51d6117f5825d93a0][FLT-bc2fe8f] (Apache-2.0), file
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean][Reduction], declaration the source's
+descent lemma for changes of variables between integral models, by Kevin Buzzard;
+{forward (full := WeierstrassCurve.exists_smul_isIntegral)}`exists_smul_isIntegral`,
+{forward (full := WeierstrassCurve.isIntegral_smul_of_exists_lift)}`isIntegral_smul_of_exists_lift`,
+{forward (full := WeierstrassCurve.IsIntegral.of_isScalarTower)}`IsIntegral.of_isScalarTower` and
+the base-change lemmas are not from that source. The source commit is FLT PR #1088, "Quadratic twist
+to split multiplicative reduction". The mathematics is unchanged: the same three polynomials, the
+same {tactic}`linear_combination` certificates. Three hypotheses are weakened relative to the
+source, which states the descent for a discrete valuation ring and a unit scaling factor: the
+integrality certificates need only an {name}`Algebra` structure of $`R` on $`K` and a scaling factor
+in $`R`, and the assembly needs only {name}`IsIntegrallyClosedIn` for $`R` in $`K`.
+
+[FLT-bc2fe8f]: https://github.com/ImperialCollegeLondon/FLT/tree/bc2fe8ff7396469a16c2a6d51d6117f5825d93a0
+[Reduction]: https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396469a16c2a6d51d6117f5825d93a0/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean
 -/
 
 public section
@@ -95,12 +114,12 @@ variable (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K]
 
 /-! ### The three integrality certificates
 
-These need nothing of `R` beyond its algebra structure on `K`: each exhibits a monic polynomial
-over `R` killing the coordinate. Integral closedness enters only in the assembly below, which is
-where the roots are pulled back into `R`. -/
+These need nothing of $`R` beyond its algebra structure on $`K`: each exhibits a monic polynomial
+over $`R` killing the coordinate. Integral closedness enters only in the assembly below, which is
+where the roots are pulled back into $`R`. -/
 
-/-- **`r` is integral**: it is a root of the monic quartic obtained from the `b₆`- and
-`b₈`-relations as `b₈-relation − r · b₆-relation`. -/
+/-- *{name}`r` is integral*: it is a root of the monic quartic obtained from the {name}`b₆`- and
+{name}`b₈`-relations as $`(b_8\text{-relation}) - r \cdot (b_6\text{-relation})`. -/
 private theorem isIntegral_r_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsIntegral R W₁]
     [IsIntegral R W₂] (D : VariableChange K) (hD : D • W₁ = W₂) (u₀ : R)
     (hau : algebraMap R K u₀ = ↑D.u) : _root_.IsIntegral R D.r := by
@@ -125,8 +144,8 @@ private theorem isIntegral_r_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsInte
     integralModel_b₆_eq R W₂, integralModel_b₈_eq R W₂, hau]
   linear_combination hb₈ - D.r * hb₆
 
-/-- **`s` is integral**, given an integral representative `rR` of `r`: it is a root of the monic
-quadratic coming from the `a₂`-relation. -/
+/-- *{name}`s` is integral*, given an integral representative {lean}`rR` of {name}`r`: it is a root
+of the monic quadratic coming from the {name}`a₂`-relation. -/
 private theorem isIntegral_s_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsIntegral R W₁]
     [IsIntegral R W₂] (D : VariableChange K) (hD : D • W₁ = W₂) (u₀ : R)
     (hau : algebraMap R K u₀ = ↑D.u) (rR : R) (hrR : algebraMap R K rR = D.r) :
@@ -142,8 +161,8 @@ private theorem isIntegral_s_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsInte
   rw [integralModel_a₁_eq R W₁, integralModel_a₂_eq R W₁, integralModel_a₂_eq R W₂, hau, hrR]
   linear_combination ha₂
 
-/-- **`t` is integral**, given an integral representative `rR` of `r`: it is a root of the monic
-quadratic coming from the `a₆`-relation. -/
+/-- *{name}`t` is integral*, given an integral representative {lean}`rR` of {name}`r`: it is a root
+of the monic quadratic coming from the {name}`a₆`-relation. -/
 private theorem isIntegral_t_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsIntegral R W₁]
     [IsIntegral R W₂] (D : VariableChange K) (hD : D • W₁ = W₂) (u₀ : R)
     (hau : algebraMap R K u₀ = ↑D.u) (rR : R) (hrR : algebraMap R K rR = D.r) :
@@ -168,20 +187,21 @@ private theorem isIntegral_t_of_smul_eq {W₁ W₂ : WeierstrassCurve K} [IsInte
 
 /-! ### Assembly
 
-Pulling the three roots back into `R` is exactly `IsIntegrallyClosedIn R K`, and that is the only
-hypothesis this section adds. A discrete valuation ring together with its fraction field is the
-intended way to obtain it — see `isIntegrallyClosed_iff_isIntegrallyClosedIn` — but nothing here
-requires a valuation, and `K` need not be a fraction field. -/
+Pulling the three roots back into $`R` is exactly {name}`IsIntegrallyClosedIn` for $`R` in $`K`, and
+that is the only hypothesis this section adds. A discrete valuation ring together with its fraction
+field is the intended way to obtain it — see {name}`isIntegrallyClosed_iff_isIntegrallyClosedIn` —
+but nothing here requires a valuation, and $`K` need not be a fraction field. -/
 
 section Descent
 
 variable [IsIntegrallyClosedIn R K]
 
-/-- **A change of variables between two integral models has integral translation parameters as soon
-as its scaling factor lies in `R`** (Silverman, *AEC*, Proposition VII.1.3(d)). `R` is assumed
-integrally closed in `K`, `W₁` and `W₂` integral over `R`, and `D.u` the image of `u₀ : R`, which
-need not be a unit: this is the case of a change of variables carrying an integral model to a
-minimal one, whose scaling factor has the valuation of the obstruction to minimality. -/
+/-- *A change of variables between two integral models has integral translation parameters as soon
+as its scaling factor lies in {lean}`R`* (Silverman, _AEC_, Proposition VII.1.3(d)). {lean}`R` is
+assumed integrally closed in {lean}`K`, {lean}`W₁` and {lean}`W₂` integral over {lean}`R`, and
+{lean}`D.u` the image of $`u_0 : R`, which need not be a unit: this is the case of a change of
+variables carrying an integral model to a minimal one, whose scaling factor has the valuation of the
+obstruction to minimality. -/
 theorem isInteger_r_s_t_of_smul_eq {W₁ W₂ : WeierstrassCurve K}
     [IsIntegral R W₁] [IsIntegral R W₂] (D : VariableChange K) (hD : D • W₁ = W₂) (u₀ : R)
     (hau : algebraMap R K u₀ = ↑D.u) :
@@ -193,10 +213,10 @@ theorem isInteger_r_s_t_of_smul_eq {W₁ W₂ : WeierstrassCurve K}
     IsIntegrallyClosedIn.isIntegral_iff.mp (isIntegral_s_of_smul_eq R D hD u₀ hau rR hrR),
     IsIntegrallyClosedIn.isIntegral_iff.mp (isIntegral_t_of_smul_eq R D hD u₀ hau rR hrR)⟩
 
-/-- **A change of variables between two integral models whose scaling factor is a unit of `R` is
-the base change of a change of variables over `R`.** `R` is assumed integrally closed in `K`; `W₁`
-and `W₂` integral over `R`; and `D.u` the image of `u₀ : Rˣ`. The witness has that same `u₀` as its
-scaling factor. -/
+/-- *A change of variables between two integral models whose scaling factor is a unit of {lean}`R`
+is the base change of a change of variables over {lean}`R`.* {lean}`R` is assumed integrally closed
+in {lean}`K`; {lean}`W₁` and {lean}`W₂` integral over {lean}`R`; and {lean}`D.u` the image of
+$`u_0 : R^x`. The witness has that same {lean}`u₀` as its scaling factor. -/
 theorem exists_baseChange_eq_of_smul_eq {W₁ W₂ : WeierstrassCurve K}
     [IsIntegral R W₁] [IsIntegral R W₂] (D : VariableChange K) (hD : D • W₁ = W₂) (u₀ : Rˣ)
     (hau : algebraMap R K ↑u₀ = ↑D.u) : ∃ C₀ : VariableChange R, C₀.baseChange K = D := by
@@ -207,8 +227,8 @@ end Descent
 
 end VariableChange
 
-/-- **Every Weierstrass equation over the fraction field of a ring `R` has an integral model
-over `R`.** This supplies an integral equation for arguments that compare field-valued curve
+/-- *Every Weierstrass equation over the fraction field of a ring {lean}`R` has an integral model
+over {lean}`R`.* This supplies an integral equation for arguments that compare field-valued curve
 invariants with ideals of the base ring. -/
 theorem exists_smul_isIntegral (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K) :
@@ -233,10 +253,11 @@ theorem exists_smul_isIntegral (R : Type*) [CommRing R] {K : Type*} [Field K]
   · simpa [IsLocalization.IsInteger, variableChange_a₄] using key 3 3
   · simpa [IsLocalization.IsInteger, variableChange_a₆] using key 4 5
 
-/-- **A change of variables whose `u⁻¹`, `r`, `s` and `t` lie in `R` preserves integrality.**
-The scaling factor `C.u` itself need not lie in `R`, so `C` need not be the base change of a
-`VariableChange R`: scaling by the inverse of a nonunit `π` of `R` multiplies `aᵢ` by `πⁱ` and the
-discriminant by `π ^ 12`, keeping an integral equation integral but not minimal. -/
+/-- *A change of variables whose $`u^{-1}`, $`r`, $`s` and $`t` lie in {lean}`R` preserves
+integrality.* The scaling factor {lean}`C.u` itself need not lie in {lean}`R`, so {lean}`C` need not
+be the base change of a {lean}`VariableChange R`: scaling by the inverse of a nonunit $`\pi` of
+{lean}`R` multiplies $`a_i` by $`\pi^i` and the discriminant by $`\pi^{12}`, keeping an integral
+equation integral but not minimal. -/
 theorem isIntegral_smul_of_exists_lift {R : Type*} [CommRing R] {K : Type*} [Field K]
     [Algebra R K] {W : WeierstrassCurve K} [IsIntegral R W] {C : VariableChange K}
     (hu : ∃ u : R, algebraMap R K u = ↑C.u⁻¹) (hr : ∃ r : R, algebraMap R K r = C.r)
@@ -254,22 +275,23 @@ theorem isIntegral_smul_of_exists_lift {R : Type*} [CommRing R] {K : Type*} [Fie
   simp [variableChange_a₁, variableChange_a₂, variableChange_a₃, variableChange_a₄,
     variableChange_a₆, baseChange, map_ofNat, hu, hr, hs, ht]
 
-/-- Base change to `K` carries `C` applied to an integral model of `W` to `C • W`. -/
+/-- Base change to {lean}`K` carries {lean}`C` applied to an integral model of {lean}`W` to
+$`C \cdot W`. -/
 private theorem baseChange_smul_integralModel (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (W : WeierstrassCurve K) [IsIntegral R W] (C : VariableChange R) :
     (C • W.integralModel R)⁄K = C.baseChange K • W := by
   conv_rhs => rw [← baseChange_integralModel_eq R W]
   rw [baseChange, baseChange, VariableChange.baseChange, map_variableChange]
 
-/-- **A change of variables defined over `R` preserves integrality**: an integral model of
-`C • W` is `C` applied to an integral model of `W`. -/
+/-- *A change of variables defined over {lean}`R` preserves integrality*: an integral model of
+$`C \cdot W` is {lean}`C` applied to an integral model of {lean}`W`. -/
 instance isIntegral_baseChange_smul (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (W : WeierstrassCurve K) [IsIntegral R W] (C : VariableChange R) :
     IsIntegral R (C.baseChange K • W) :=
   ⟨⟨C • W.integralModel R, (baseChange_smul_integralModel R W C).symm⟩⟩
 
-/-- **Integrality is invariant under a change of variables defined over `R`**: such a change is
-invertible over `R`, so `C • W` is integral exactly when `W` is. -/
+/-- *Integrality is invariant under a change of variables defined over {lean}`R`*: such a change is
+invertible over {lean}`R`, so $`C \cdot W` is integral exactly when {lean}`W` is. -/
 @[simp]
 theorem isIntegral_baseChange_smul_iff (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] (W : WeierstrassCurve K) (C : VariableChange R) :
@@ -283,18 +305,19 @@ theorem isIntegral_baseChange_smul_iff (R : Type*) [CommRing R] {K : Type*} [Fie
     rwa [hinv, inv_smul_smul] at this,
    fun _ ↦ inferInstance⟩
 
-/-- **The integral model of `C • W`, for a change of variables `C` defined over `R`, is `C`
-applied to the integral model of `W`.** When `R → K` is injective an integral model is unique,
-since base change to `K` is then injective on Weierstrass curves. -/
+/-- *The integral model of $`C \cdot W`, for a change of variables {lean}`C` defined over {lean}`R`,
+is {lean}`C` applied to the integral model of {lean}`W`.* When $`R \to K` is injective an integral
+model is unique, since base change to {lean}`K` is then injective on Weierstrass curves. -/
 theorem integralModel_baseChange_smul (R : Type*) [CommRing R] {K : Type*} [Field K]
     [Algebra R K] [FaithfulSMul R K] (W : WeierstrassCurve K) [IsIntegral R W]
     (C : VariableChange R) : (C.baseChange K • W).integralModel R = C • W.integralModel R :=
   map_injective (FaithfulSMul.algebraMap_injective R K) <|
     (baseChange_integralModel_eq R _).trans (baseChange_smul_integralModel R W C).symm
 
-/-- **An integral model stays integral over a larger ring of the tower.** If `W` has coefficients
-in `R` and `R` maps to `S` compatibly with their maps to `K`, then `W` has coefficients in `S`.
-In particular, global integrality over a Dedekind domain gives integrality at each localisation. -/
+/-- *An integral model stays integral over a larger ring of the tower.* If {lean}`W` has
+coefficients in {lean}`R` and {lean}`R` maps to {lean}`S` compatibly with their maps to {lean}`K`,
+then {lean}`W` has coefficients in {lean}`S`. In particular, global integrality over a Dedekind
+domain gives integrality at each localisation. -/
 theorem IsIntegral.of_isScalarTower {R S K : Type*} [CommRing R] [CommRing S] [Field K]
     [Algebra R K] [Algebra R S] [Algebra S K] [IsScalarTower R S K] (W : WeierstrassCurve K)
     [IsIntegral R W] : IsIntegral S W :=
@@ -302,23 +325,23 @@ theorem IsIntegral.of_isScalarTower {R S K : Type*} [CommRing R] [CommRing S] [F
     (((integralModel R W).map_baseChange (Algebra.ofId S K)).trans
       (baseChange_integralModel_eq R W)).symm⟩
 
-/-- **The integral model is determined by its base change.** When `R → K` is injective, an
-equation over `R` whose base change to `K` is `W` is the integral model of `W`. -/
+/-- *The integral model is determined by its base change.* When $`R \to K` is injective, an equation
+over {lean}`R` whose base change to {lean}`K` is {lean}`W` is the integral model of {lean}`W`. -/
 theorem integralModel_eq_of_baseChange_eq {R : Type*} [CommRing R] {K : Type*} [Field K]
     [Algebra R K] [FaithfulSMul R K] {W : WeierstrassCurve K} [IsIntegral R W]
     {W₀ : WeierstrassCurve R} (h : W₀.baseChange K = W) : integralModel R W = W₀ :=
   map_injective (FaithfulSMul.algebraMap_injective R K)
     ((baseChange_integralModel_eq R W).trans h.symm)
 
-/-- An equation over `R` has integral coefficients in every intermediate ring `S` of a tower
-`R → S → K`. -/
+/-- An equation over {lean}`R` has integral coefficients in every intermediate ring {lean}`S` of a
+tower $`R \to S \to K`. -/
 instance isIntegral_baseChange_of_isScalarTower {R S K : Type*} [CommRing R] [CommRing S]
     [Field K] [Algebra R S] [Algebra S K] [Algebra R K] [IsScalarTower R S K]
     (W : WeierstrassCurve R) : IsIntegral S (W.baseChange K) :=
   ⟨W.map (algebraMap R S), (W.map_baseChange (Algebra.ofId S K)).symm⟩
 
-/-- The integral model over `S` of an equation base changed from `R` is its image under `R → S`.
-The map `S → K` is assumed injective, so the integral model is unique. -/
+/-- The integral model over {lean}`S` of an equation base changed from {lean}`R` is its image under
+$`R \to S`. The map $`S \to K` is assumed injective, so the integral model is unique. -/
 @[simp 900]
 theorem integralModel_baseChange_eq_map {R S K : Type*} [CommRing R] [CommRing S] [Field K]
     [Algebra R S] [Algebra S K] [Algebra R K] [IsScalarTower R S K] [FaithfulSMul S K]
@@ -326,7 +349,7 @@ theorem integralModel_baseChange_eq_map {R S K : Type*} [CommRing R] [CommRing S
     integralModel S (W.baseChange K) = W.map (algebraMap R S) :=
   integralModel_eq_of_baseChange_eq (W.map_baseChange (Algebra.ofId S K))
 
-/-- **The integral model of the base change of an equation over `R` is that equation.** -/
+/-- *The integral model of the base change of an equation over {lean}`R` is that equation.* -/
 @[simp]
 theorem integralModel_baseChange_self {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K]
     [FaithfulSMul R K] (W : WeierstrassCurve R) :
@@ -337,8 +360,9 @@ section BaseChange
 
 variable {R S K L : Type*} [CommRing R] [CommRing S] [Field K] [Algebra R K] [Algebra R S]
 
-/-- **Base change of an integral model.** If `R → S` is compatible with `K → L`, then mapping the
-integral model of `W` to `S` and base changing to `L` gives the base change of `W` to `L`. -/
+/-- *Base change of an integral model.* If $`R \to S` is compatible with $`K \to L`, then mapping
+the integral model of {lean}`W` to {lean}`S` and base changing to {lean}`L` gives the base change of
+{lean}`W` to {lean}`L`. -/
 theorem baseChange_map_integralModel [CommRing L] [Algebra S L] [Algebra K L]
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (W : WeierstrassCurve K) [IsIntegral R W] :
@@ -346,14 +370,15 @@ theorem baseChange_map_integralModel [CommRing L] [Algebra S L] [Algebra K L]
   conv_rhs => rw [← baseChange_integralModel_eq R W]
   rw [baseChange, baseChange, baseChange, map_map, map_map, hRS]
 
-/-- **Integrality is preserved by base change.** If `W` has coefficients in `R` and `R → S` is
-compatible with `K → L`, then the base change of `W` to `L` has coefficients in `S`. -/
+/-- *Integrality is preserved by base change.* If {lean}`W` has coefficients in {lean}`R` and
+$`R \to S` is compatible with $`K \to L`, then the base change of {lean}`W` to {lean}`L` has
+coefficients in {lean}`S`. -/
 theorem IsIntegral.baseChange [Field L] [Algebra S L] [Algebra K L]
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (W : WeierstrassCurve K) [IsIntegral R W] : IsIntegral S (W.baseChange L) :=
   ⟨(integralModel R W).map (algebraMap R S), (baseChange_map_integralModel hRS W).symm⟩
 
-/-- **The integral model of a base change is the image of the integral model.** -/
+/-- *The integral model of a base change is the image of the integral model.* -/
 theorem integralModel_baseChange [Field L] [Algebra S L] [Algebra K L] [FaithfulSMul S L]
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (W : WeierstrassCurve K) [IsIntegral R W] [IsIntegral S (W.baseChange L)] :

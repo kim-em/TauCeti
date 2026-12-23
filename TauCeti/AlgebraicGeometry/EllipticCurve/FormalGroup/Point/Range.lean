@@ -7,43 +7,47 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.AdicCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The range of the formal parametrisation
 
-`Point/AdicCompletion.lean` maps the formal-group parameters of the maximal ideal of `𝒪_v`
-injectively into the points of the curve over the completion `K_v`. This file computes the image
-of that map: a point is parametrised exactly when it is the point at infinity, or its
-`x`-coordinate has a pole. Together with the injectivity already proved, this is the content of
-Silverman AEC VII.2.2 — the identification of the formal group `Ê(𝔪)` with the kernel of
-reduction `E₁(K_v)`.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.AdicCompletion` maps the
+formal-group parameters of the maximal ideal of $`\mathcal{O}_v` injectively into the points of the
+curve over the completion $`K_v`. This file computes the image of that map: a point is parametrised
+exactly when it is the point at infinity, or its $`x`-coordinate has a pole. Together with the
+injectivity already proved, this is the content of Silverman AEC VII.2.2 — the identification of the
+formal group $`\hat{E}(\mathfrak{m})` with the kernel of reduction $`E_1(K_v)`.
 
-The image is described by the valuation of the `x`-coordinate, which is the condition that cuts
-out that kernel: a point of `E(K_v)` reduces to the point at infinity exactly when its
-`x`-coordinate has a pole. Neither reduction nor `E₁` is named below, no reduction map on points
+The image is described by the valuation of the $`x`-coordinate, which is the condition that cuts
+out that kernel: a point of $`E(K_v)` reduces to the point at infinity exactly when its
+$`x`-coordinate has a pole. Neither reduction nor $`E_1` is named below, no reduction map on points
 entering the statements.
 
 ## Main results
 
-* `WeierstrassCurve.valuation_xCoord_formalPoint_mul_sq`: the parameter `t` of a point determines
-  the valuation of its `x`-coordinate, `v(x) · v(t) ^ 2 = 1`.
-* `WeierstrassCurve.one_lt_valuation_xCoord_formalPoint` and
-  `WeierstrassCurve.exists_formalPoint_eq_of_one_lt_valuation_xCoord`: the two inclusions over an
-  adic completion.
-* `WeierstrassCurve.range_formalPointHomAdicCompletion`: the range itself. Since the left-hand
-  side is the range of an additive homomorphism, this exhibits the set of points on the right as
-  a subgroup.
-* `WeierstrassCurve.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_notMem_range`: outside
-  the range both coordinates are integral.
+* {forward}`WeierstrassCurve.valuation_xCoord_formalPoint_mul_sq`: the parameter $`t` of a point
+  determines the valuation of its $`x`-coordinate, $`v(x) \cdot v(t)^2 = 1`.
+* {forward}`WeierstrassCurve.one_lt_valuation_xCoord_formalPoint` and
+  {forward}`WeierstrassCurve.exists_formalPoint_eq_of_one_lt_valuation_xCoord`: the two inclusions
+  over an adic completion.
+* {forward}`WeierstrassCurve.range_formalPointHomAdicCompletion`: the range itself. Since the
+  left-hand side is the range of an additive homomorphism, this exhibits the set of points on the
+  right as a subgroup.
+* {forward}`WeierstrassCurve.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_notMem_range`:
+  outside the range both coordinates are integral.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and VII.2.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and VII.2.2.
 
 ## Provenance
 
 The parametrisation whose image is computed here, and its injectivity, come from the Stoll
-development pinned in `Point/Basic.lean`'s provenance.
+development pinned in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic`'s
+provenance.
 -/
 
 public section
@@ -66,8 +70,8 @@ variable (C : WeierstrassCurve (u.adicCompletionIntegers F))
   [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 open scoped Classical in
-/-- **The valuation of the `x`-coordinate of a parametrised point**: for a nonzero parameter `t`
-in the maximal ideal, `v(x) · v(t) ^ 2 = 1`. -/
+/-- *The valuation of the $`x`-coordinate of a parametrised point*: for a nonzero parameter
+{lean}`t` in the maximal ideal, $`v(x) \cdot v(t)^2 = 1`. -/
 theorem valuation_xCoord_formalPoint_mul_sq {t : O_u} (ht : t ∈ m_u) (ht0 : t ≠ 0) :
     Valued.v ((C.formalPoint (K := F_u)
       (u.isAdic_maximalIdeal_adicCompletionIntegers (K := F)) ht).xCoord) *
@@ -83,8 +87,8 @@ theorem valuation_xCoord_formalPoint_mul_sq {t : O_u} (ht : t ∈ m_u) (ht0 : t 
   rwa [hU, mul_one] at hkey
 
 open scoped Classical in
-/-- **A nonzero parameter in the maximal ideal has a pole in the `x`-coordinate of its point**:
-`1 < v(x)`. -/
+/-- *A nonzero parameter in the maximal ideal has a pole in the $`x`-coordinate of its point*:
+$`1 < v(x)`. -/
 theorem one_lt_valuation_xCoord_formalPoint {t : O_u} (ht : t ∈ m_u) (ht0 : t ≠ 0) :
     1 < Valued.v ((C.formalPoint (K := F_u)
       (u.isAdic_maximalIdeal_adicCompletionIntegers (K := F)) ht).xCoord) := by
@@ -96,12 +100,12 @@ theorem one_lt_valuation_xCoord_formalPoint {t : O_u} (ht : t ∈ m_u) (ht0 : t 
   exact (hkey ▸ mul_le_of_le_one_left' hle).not_gt hsmall
 
 open scoped Classical in
-/-- **A point with a pole in its `x`-coordinate is parametrised**, by the parameter `-x / y`.
-This is the converse of `one_lt_valuation_xCoord_formalPoint`, and the substantial half of
+/-- *A point with a pole in its $`x`-coordinate is parametrised*, by the parameter $`-x / y`.
+This is the converse of {name}`one_lt_valuation_xCoord_formalPoint`, and the substantial half of
 Silverman AEC VII.2.2.
 
-The pole of `x` is what puts both `-x / y` and `-1 / y` in the maximal ideal: `v x < v y` at such
-a point, so `v (x / y) < 1`, and `1 < v y` gives `v (1 / y) < 1`. -/
+The pole of $`x` is what puts both $`-x / y` and $`-1 / y` in the maximal ideal: $`v(x) < v(y)` at
+such a point, so $`v(x / y) < 1`, and $`1 < v(y)` gives $`v(1 / y) < 1`. -/
 theorem exists_formalPoint_eq_of_one_lt_valuation_xCoord
     {P : (C.baseChange F_u).toAffine.Point} (hP : 1 < Valued.v (Affine.Point.xCoord P)) :
     ∃ t : O_u, ∃ ht : t ∈ m_u, C.formalPoint (K := F_u)
@@ -143,10 +147,10 @@ theorem exists_formalPoint_eq_of_one_lt_valuation_xCoord
     field_simp
 
 open scoped Classical in
-/-- **The range of the formal parametrisation of an adic completion**: the point at infinity
-together with the points whose `x`-coordinate has a pole. Since the left-hand side is the range of
+/-- *The range of the formal parametrisation of an adic completion*: the point at infinity
+together with the points whose $`x`-coordinate has a pole. Since the left-hand side is the range of
 an additive homomorphism, this exhibits that set of points as a subgroup; classically it is the
-kernel of reduction `E₁(K_v)`. -/
+kernel of reduction $`E_1(K_v)`. -/
 @[simp]
 theorem range_formalPointHomAdicCompletion :
     Set.range (C.formalPointHomAdicCompletion u) =
@@ -164,10 +168,11 @@ theorem range_formalPointHomAdicCompletion :
       exact ⟨⟨t, ht⟩, by rw [formalPointHomAdicCompletion_apply]; exact hteq⟩
 
 open scoped Classical in
-/-- **A point outside the range has integral coordinates.** The parametrised points are exactly
-those with a pole, so a point of the complement has `v x ≤ 1`, and then the Weierstrass equation
-forces `v y ≤ 1` as well. This is the other half of the dichotomy of
-`Affine/ValuationIntegrality.lean`, read against the range. -/
+/-- *A point outside the range has integral coordinates.* The parametrised points are exactly those
+with a pole, so a point of the complement has $`v x \le 1`, and then the Weierstrass equation forces
+$`v y \le 1` as well. This is the other half of the dichotomy of
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ValuationIntegrality`, read against the
+range. -/
 theorem valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_notMem_range
     {P : (C.baseChange F_u).toAffine.Point}
     (hP : P ∉ (C.formalPointHomAdicCompletion u).range) :

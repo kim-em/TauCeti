@@ -13,62 +13,74 @@ public import TauCeti.Data.Nat.Cast.IsUnit
 public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
 import TauCeti.GroupTheory.Subgroup.CyclicExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing on the Galois coefficient modules of an elliptic curve
 
-Let `W` be an elliptic curve over a field `K` and `m` a natural number invertible in `K`. The Weil
-pairing `e_m` of `W` over the separable closure `Kˢ` is a pairing on the coefficient module
-`E(Kˢ)[m]` (`WeierstrassCurve.TorsionCoeff`) with values in the roots of unity `μ_m`
-(`TauCeti.KummerCoeff`), and it is `G_K`-equivariant. So a `K`-rational point `T` of order
-dividing `m` gives a map of discrete `G_K`-modules
+Let $`W` be an elliptic curve over a field $`K` and $`m` a natural number invertible in $`K`. The
+Weil pairing $`e_m` of $`W` over the separable closure $`K^s` is a pairing on the coefficient module
+$`E(K^s)[m]` ({name}`WeierstrassCurve.TorsionCoeff`) with values in the roots of unity $`\mu_m`
+({name}`TauCeti.KummerCoeff`), and it is $`G_K`-equivariant. So a $`K`-rational point $`T` of order
+dividing $`m` gives a map of discrete $`G_K`-modules
 
-```text
+```
 W.weilPairingCoeff m hm T : E(Kˢ)[m] → μ_m,    P ↦ e_m(P, T),
 ```
 
-and hence a map `H¹(G_K, E[m]) → H¹(G_K, μ_m)` into the group which Kummer theory identifies with
-`Kˣ ⧸ (Kˣ)ᵐ` (`TauCeti.kummerIso`). These maps are natural in the field: restriction along a field
-extension `L / K` commutes with them, the roots of unity being restricted along the same embedding
-of separable closures (`WeierstrassCurve.explicitMap1_explicitCoeff1_weilPairingCoeff`).
+and hence a map $`H^1(G_K, E[m]) \to H^1(G_K, \mu_m)` into the group which Kummer theory identifies
+with $`K^x / (K^x)^m` ({name}`TauCeti.kummerIso`). These maps are natural in the field: restriction
+along a field extension $`L / K` commutes with them, the roots of unity being restricted along the
+same embedding of separable closures
+({forward}`WeierstrassCurve.explicitMap1_explicitCoeff1_weilPairingCoeff`).
 
-When `E[m] ⊆ E(K)`, that is when `G_K` fixes every point of `E(Kˢ)[m]`, these maps together
-detect every class: a class of `H¹(G_K, E[m])` which dies in `H¹(G_K, μ_m)` under every
-`weilPairingCoeff T` is zero (`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_injective`).
-Indeed `G_K` then acts trivially on `μ_m` as well, so a class dying in `H¹(G_K, μ_m)` is a cocycle
-killed by `e_m(·, T)`, and the Weil pairing is nondegenerate. This is how the Galois cohomology of
-`E[m]` over a field containing `E[m]` is reduced to Kummer theory, the step on which the weak
-Mordell–Weil theorem and the finiteness of the `m`-Selmer group rest: over a number field the
-classes unramified outside a finite set `S` of places are then controlled by the finite group
-`K(S, m)` (Silverman VIII.1.5, VIII.1.6 and X.4.2).
+When $`E[m] \subseteq E(K)`, that is when $`G_K` fixes every point of $`E(K^s)[m]`, these maps
+together detect every class: a class of $`H^1(G_K, E[m])` which dies in $`H^1(G_K, \mu_m)` under
+every {name (full := WeierstrassCurve.weilPairingCoeff)}`weilPairingCoeff` applied to $`T` is zero
+({forward}`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_injective`). Indeed $`G_K` then acts
+trivially on $`\mu_m` as well, so a class dying in $`H^1(G_K, \mu_m)` is a cocycle killed by
+$`e_m(\cdot, T)`, and the Weil pairing is nondegenerate. This is how the Galois cohomology of
+$`E[m]` over a field containing $`E[m]` is reduced to Kummer theory, the step on which the weak
+Mordell–Weil theorem and the finiteness of the $`m`-Selmer group rest: over a number field the
+classes unramified outside a finite set $`S` of places are then controlled by the finite group
+$`K(S, m)` (Silverman VIII.1.5, VIII.1.6 and X.4.2).
 
 ## Main definitions
 
-* `WeierstrassCurve.torsionCoeffWeilPairing`: the Weil pairing `E(Kˢ)[m] × E(Kˢ)[m] → μ_m`.
-* `WeierstrassCurve.weilPairingCoeff`: for `T ∈ E(K)[m]`, the equivariant map
-  `E(Kˢ)[m] → μ_m`, `P ↦ e_m(P, T)`.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing`: the Weil pairing
+  $`E(K^s)[m] \times E(K^s)[m] \to \mu_m`.
+* {forward}`WeierstrassCurve.weilPairingCoeff`: for $`T \in E(K)[m]`, the equivariant map
+  $`E(K^s)[m] \to \mu_m`, $`P \mapsto e_m(P, T)`.
 
 ## Main results
 
-* `WeierstrassCurve.torsionCoeffWeilPairing_smul`: the Weil pairing is `G_K`-equivariant.
-* `WeierstrassCurve.torsionCoeffWeilPairing_torsionCoeffBaseChange`: the Weil pairing commutes with
-  the maps on torsion and on roots of unity induced by an embedding `Kˢ → Lˢ` of separable closures.
-* `WeierstrassCurve.neg_torsionCoeffWeilPairing`: interchanging the arguments negates the pairing.
-* `WeierstrassCurve.torsionCoeffWeilPairing_nondegenerate`: the Weil pairing is nondegenerate.
-* `WeierstrassCurve.torsionCoeffWeilPairing_two_eq_mu2NegOne`: the Weil pairing of two distinct
-  points of order two is the nontrivial element of `μ₂`.
-* `WeierstrassCurve.torsionCoeffWeilPairing_sum_ite`: the Weil pairing of a sum of points of order
-  two with a nonzero point of order two.
-* `WeierstrassCurve.explicitMap1_explicitCoeff1_weilPairingCoeff`: restriction to a field
-  extension commutes with the maps `H¹(G, E[m]) → H¹(G, μ_m)`.
-* `WeierstrassCurve.explicitCoeff1_weilPairingCoeff_injective`: if `G_K` fixes `E(Kˢ)[m]`, the
-  maps `H¹(G_K, E[m]) → H¹(G_K, μ_m)` attached to the points of `E(K)[m]` are jointly injective.
-* `WeierstrassCurve.finite_of_forall_finite_image_explicitCoeff1_weilPairingCoeff`: if `G_K` fixes
-  `E(Kˢ)[m]`, a set of classes of `H¹(G_K, E[m])` with finite images in `H¹(G_K, μ_m)` is finite.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing_smul`: the Weil pairing is $`G_K`-equivariant.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing_torsionCoeffBaseChange`: the Weil pairing
+  commutes with the maps on torsion and on roots of unity induced by an embedding $`K^s \to L^s` of
+  separable closures.
+* {forward}`WeierstrassCurve.neg_torsionCoeffWeilPairing`: interchanging the arguments negates the
+  pairing.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing_nondegenerate`: the Weil pairing is
+  nondegenerate.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing_two_eq_mu2NegOne`: the Weil pairing of two
+  distinct points of order two is the nontrivial element of $`\mu_2`.
+* {forward}`WeierstrassCurve.torsionCoeffWeilPairing_sum_ite`: the Weil pairing of a sum of points
+  of order two with a nonzero point of order two.
+* {forward}`WeierstrassCurve.explicitMap1_explicitCoeff1_weilPairingCoeff`: restriction to a field
+  extension commutes with the maps $`H^1(G, E[m]) \to H^1(G, \mu_m)`.
+* {forward}`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_injective`: if $`G_K` fixes
+  $`E(K^s)[m]`, the maps $`H^1(G_K, E[m]) \to H^1(G_K, \mu_m)` attached to the points of $`E(K)[m]`
+  are jointly injective.
+* {forward}`WeierstrassCurve.finite_of_forall_finite_image_explicitCoeff1_weilPairingCoeff`: if
+  $`G_K` fixes $`E(K^s)[m]`, a set of classes of $`H^1(G_K, E[m])` with finite images in
+  $`H^1(G_K, \mu_m)` is finite.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1, VIII.1, X.1 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1, VIII.1, X.1
+  and X.4.
 -/
 
 public section
@@ -82,11 +94,12 @@ open TauCeti TauCeti.ContCohomology
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] (m : ℕ)
   (hm : IsUnit (m : K))
 
-/-! ### The Weil pairing on `E(Kˢ)[m]` -/
+/-! ### The Weil pairing on $`E(K^s)[m]` -/
 
 open scoped Classical in
-/-- **The Weil pairing on the coefficient module** `E(Kˢ)[m]`, with values in `μ_m`: the Weil
-pairing `e_m` of `W` over the separable closure `Kˢ`, for `m` invertible in `K`. -/
+/-- *The Weil pairing on the coefficient module* $`E(K^s)[m]`, with values in $`\mu_m`: the Weil
+pairing $`e_m` of {lean}`W` over the separable closure $`K^s`, for {lean}`m` invertible in
+{lean}`K`. -/
 def torsionCoeffWeilPairing : W.TorsionCoeff m →+ W.TorsionCoeff m →+ KummerCoeff K m :=
   haveI := hm.neZero_natCast
   let f := (AddEquiv.torsionByCongr W.pointCoeffEquiv m).symm.toAddMonoidHom
@@ -94,8 +107,8 @@ def torsionCoeffWeilPairing : W.TorsionCoeff m →+ W.TorsionCoeff m →+ Kummer
     hm.natCast_ne_zero_of_algebra).compl₂ f).comp f
 
 open scoped Classical in
-/-- `torsionCoeffWeilPairing` is the Weil pairing of `W` over `Kˢ`, read through the identification
-`WeierstrassCurve.pointCoeffEquiv` of `E(Kˢ)` with the points of `W⁄Kˢ`. -/
+/-- {name}`torsionCoeffWeilPairing` is the Weil pairing of {lean}`W` over $`K^s`, read through the
+identification {name}`WeierstrassCurve.pointCoeffEquiv` of $`E(K^s)` with the points of $`W/K^s`. -/
 theorem torsionCoeffWeilPairing_apply [NeZero m] (hm' : (m : SeparableClosure K) ≠ 0)
     (P Q : W.TorsionCoeff m) :
     W.torsionCoeffWeilPairing m hm P Q =
@@ -121,8 +134,8 @@ theorem neg_torsionCoeffWeilPairing (P Q : W.TorsionCoeff m) :
   simp only [torsionCoeffWeilPairing_apply _ _ _ hm.natCast_ne_zero_of_algebra]
   exact Isogeny.neg_weilPairing _ _ _ _ _
 
-/-- **The Weil pairing is Galois-equivariant** (Silverman III.8.1(e)):
-`e_m(σ P, σ Q) = σ (e_m(P, Q))` for every `σ ∈ G_K`. -/
+/-- *The Weil pairing is Galois-equivariant* (Silverman III.8.1(e)):
+$`e_m(\sigma P, \sigma Q) = \sigma (e_m(P, Q))` for every $`\sigma \in G_K`. -/
 @[simp]
 theorem torsionCoeffWeilPairing_smul (σ : AbsoluteGaloisGroup K) (P Q : W.TorsionCoeff m) :
     W.torsionCoeffWeilPairing m hm (σ • P) (σ • Q) = σ • W.torsionCoeffWeilPairing m hm P Q := by
@@ -135,8 +148,8 @@ theorem torsionCoeffWeilPairing_smul (σ : AbsoluteGaloisGroup K) (P Q : W.Torsi
   exact Additive.toMul.injective <| Subtype.ext <| Units.ext <| by
     simp [restrictRootsOfUnity_coe_apply, AlgEquiv.smul_units_def]
 
-/-- **The Weil pairing is nondegenerate**: if `e_m(P, Q) = 1` for every `Q ∈ E(Kˢ)[m]`, then
-`P = O`. -/
+/-- *The Weil pairing is nondegenerate*: if $`e_m(P, Q) = 1` for every $`Q \in E(K^s)[m]`, then
+$`P = O`. -/
 theorem torsionCoeffWeilPairing_nondegenerate {P : W.TorsionCoeff m}
     (hP : ∀ Q, W.torsionCoeffWeilPairing m hm P Q = 0) : P = 0 := by
   classical
@@ -149,7 +162,7 @@ theorem torsionCoeffWeilPairing_nondegenerate {P : W.TorsionCoeff m}
     hP (AddEquiv.torsionByCongr W.pointCoeffEquiv m Q)
 
 variable {W m} in
-/-- **A cyclic subgroup of `E(Kˢ)[m]` is isotropic for the Weil pairing**: any two of its points
+/-- *A cyclic subgroup of $`E(K^s)[m]` is isotropic for the Weil pairing*: any two of its points
 are multiples of one generator, and the pairing is alternating. -/
 theorem torsionCoeffWeilPairing_eq_zero_of_mem {C : AddSubgroup (W.TorsionCoeff m)}
     [IsAddCyclic C] {P Q : W.TorsionCoeff m} (hP : P ∈ C) (hQ : Q ∈ C) :
@@ -162,10 +175,10 @@ theorem torsionCoeffWeilPairing_eq_zero_of_mem {C : AddSubgroup (W.TorsionCoeff 
   simp [hP', hQ']
 
 variable {W} in
-/-- **The Weil pairing of two independent points of prime order is nontrivial**: for a prime `p`
-invertible in `K`, if `P ≠ O` and `Q` is not a multiple of `P` in `E(Kˢ)[p]`, then
-`e_p(P, Q) ≠ 1`. Indeed `P` and `Q` then generate `E(Kˢ)[p]`, which has `p²` points, so
-`e_p(P, ·)` would otherwise vanish identically. -/
+/-- *The Weil pairing of two independent points of prime order is nontrivial*: for a prime {lean}`p`
+invertible in {lean}`K`, if $`P \ne O` and {lean}`Q` is not a multiple of {lean}`P` in $`E(K^s)[p]`,
+then $`e_p(P, Q) \ne 1`. Indeed {lean}`P` and {lean}`Q` then generate $`E(K^s)[p]`, which has $`p^2`
+points, so $`e_p(P, \cdot)` would otherwise vanish identically. -/
 theorem torsionCoeffWeilPairing_ne_zero {p : ℕ} [hp' : Fact p.Prime] (hp : IsUnit (p : K))
     {P Q : W.TorsionCoeff p} (hP : P ≠ 0) (hQ : Q ∉ AddSubgroup.zmultiples P) :
     W.torsionCoeffWeilPairing p hp P Q ≠ 0 := by
@@ -184,9 +197,9 @@ theorem torsionCoeffWeilPairing_ne_zero {p : ℕ} [hp' : Fact p.Prime] (hp : IsU
   simp [h]
 
 variable {W} in
-/-- **The Weil pairing of two distinct points of order two is `-1`**: on `E(Kˢ)[2]`, for `2`
-invertible in `K`, `e₂(T, S)` is the nontrivial element of `μ₂` whenever `T` and `S` are distinct
-and nonzero. -/
+/-- *The Weil pairing of two distinct points of order two is $`-1`*: on $`E(K^s)[2]`, for $`2`
+invertible in {lean}`K`, $`e_2(T, S)` is the nontrivial element of $`\mu_2` whenever {lean}`T` and
+{lean}`S` are distinct and nonzero. -/
 theorem torsionCoeffWeilPairing_two_eq_mu2NegOne (h2 : IsUnit ((2 : ℕ) : K))
     {T S : W.TorsionCoeff 2} (hT : T ≠ 0) (hS : S ≠ 0) (hTS : T ≠ S) :
     W.torsionCoeffWeilPairing 2 h2 T S = mu2NegOne := by
@@ -202,9 +215,10 @@ theorem torsionCoeffWeilPairing_two_eq_mu2NegOne (h2 : IsUnit ((2 : ℕ) : K))
   rw [IsAddKleinFour.eq_add_of_ne_all hT hS hTS hQ hQT hQS, map_add, h,
     torsionCoeffWeilPairing_self, add_zero]
 
-/-- **Pairing with a sum of points of order two.** For a family `m` of square roots of unity
-indexed by `E(Kˢ)[2]`, the sum of the points `T` with `m T ≠ 0` pairs with a nonzero point `S` to
-`∑ T, m T - m O - m S`, as two distinct nonzero points of order two pair to `-1`. -/
+/-- *Pairing with a sum of points of order two.* For a family {lean}`m` of square roots of unity
+indexed by $`E(K^s)[2]`, the sum of the points $`T` with $`m T \ne 0` pairs with a nonzero point
+{lean}`S` to $`\sum_T m(T) - m(O) - m(S)`, as two distinct nonzero points of order two pair to
+$`-1`. -/
 theorem torsionCoeffWeilPairing_sum_ite (h2 : IsUnit ((2 : ℕ) : K))
     [Fintype (W.TorsionCoeff 2)] (m : W.TorsionCoeff 2 → KummerCoeff K 2)
     [DecidablePred (m · = 0)] {S : W.TorsionCoeff 2} (hS : S ≠ 0) :
@@ -229,8 +243,8 @@ theorem torsionCoeffWeilPairing_sum_ite (h2 : IsUnit ((2 : ℕ) : K))
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 include hm in
-/-- If `G_K` fixes every point of `E(Kˢ)[m]`, it fixes every `m`-th root of unity: these are
-values of the Weil pairing, which is equivariant. -/
+/-- If $`G_K` fixes every point of $`E(K^s)[m]`, it fixes every {lean}`m`-th root of unity: these
+are values of the Weil pairing, which is equivariant. -/
 private theorem smul_kummerCoeff_eq_self_of_forall_smul_eq_self
     (h : ∀ (σ : AbsoluteGaloisGroup K) (P : W.TorsionCoeff m), σ • P = P)
     (σ : AbsoluteGaloisGroup K) (x : KummerCoeff K m) : σ • x = x := by
@@ -256,8 +270,8 @@ section BaseChange
 variable {L : Type*} [Field L] [Algebra K L] (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
 
 omit [W.IsElliptic] in
-/-- The base change of `W` to `Kˢ`, transported along `τ : Kˢ → Lˢ`, is the base change of `W⁄L`
-to `Lˢ`. -/
+/-- The base change of {lean}`W` to $`K^s`, transported along $`\tau : K^s \to L^s`, is the base
+change of {lean}`W⁄L` to $`L^s`. -/
 private theorem map_baseChange_separableClosure :
     (W⁄(SeparableClosure K)).map (τ : SeparableClosure K →+* SeparableClosure L) =
       (W⁄L)⁄(SeparableClosure L) :=
@@ -266,8 +280,9 @@ private theorem map_baseChange_separableClosure :
 
 omit [W.IsElliptic] in
 open scoped Classical in
-/-- The map `E(Kˢ)[m] → E(Lˢ)[m]` induced by `τ` is `WeierstrassCurve.torsionMapAlong`, read
-through the identifications of the coefficient modules with the points of the base changes. -/
+/-- The map $`E(K^s)[m] \to E(L^s)[m]` induced by {lean}`τ` is
+{name}`WeierstrassCurve.torsionMapAlong`, read through the identifications of the coefficient
+modules with the points of the base changes. -/
 private theorem torsionByCongr_symm_torsionCoeffBaseChange (P : W.TorsionCoeff m) :
     (AddEquiv.torsionByCongr (W⁄L).pointCoeffEquiv m).symm (W.torsionCoeffBaseChange τ m P) =
       AddEquiv.torsionByCongr
@@ -291,8 +306,8 @@ private theorem torsionByCongr_symm_torsionCoeffBaseChange (P : W.TorsionCoeff m
 
 variable {m}
 
-/-- **The Weil pairing commutes with change of field** (Silverman III.8.1): for an embedding
-`τ : Kˢ → Lˢ` over `K`, `e_m(τ P, τ Q) = τ (e_m(P, Q))`. -/
+/-- *The Weil pairing commutes with change of field* (Silverman III.8.1): for an embedding
+$`\tau : K^s \to L^s` over {lean}`K`, $`e_m(\tau P, \tau Q) = \tau (e_m(P, Q))`. -/
 theorem torsionCoeffWeilPairing_torsionCoeffBaseChange (P Q : W.TorsionCoeff m) :
     (W⁄L).torsionCoeffWeilPairing m (by simpa using hm.map (algebraMap K L))
         (W.torsionCoeffBaseChange τ m P) (W.torsionCoeffBaseChange τ m Q) =
@@ -332,9 +347,9 @@ section Rational
 
 variable [DecidableEq K]
 
-/-- **The map `E(Kˢ)[m] → μ_m` of a rational torsion point**: for `T ∈ E(K)[m]`, the
-`G_K`-equivariant map `P ↦ e_m(P, T)`. It is equivariant because the Weil pairing is and `G_K`
-fixes `T`. -/
+/-- *The map $`E(K^s)[m] \to \mu_m` of a rational torsion point*: for $`T \in E(K)[m]`, the
+$`G_K`-equivariant map $`P \mapsto e_m(P, T)`. It is equivariant because the Weil pairing is and
+$`G_K` fixes {lean}`T`. -/
 def weilPairingCoeff (T : AddSubgroup.torsionBy W.toAffine.Point m) :
     W.TorsionCoeff m →+[AbsoluteGaloisGroup K] KummerCoeff K m :=
   { (W.torsionCoeffWeilPairing m hm).flip (W.baseTorsionCoeff m T) with
@@ -342,7 +357,8 @@ def weilPairingCoeff (T : AddSubgroup.torsionBy W.toAffine.Point m) :
       simp only [AddMonoidHom.toFun_eq_coe, AddMonoidHom.flip_apply, MonoidHom.id_apply]
       rw [← torsionCoeffWeilPairing_smul, smul_baseTorsionCoeff] }
 
-/-- `weilPairingCoeff T` is the Weil pairing with the image of `T` in `E(Kˢ)[m]`. -/
+/-- {name (full := WeierstrassCurve.weilPairingCoeff)}`weilPairingCoeff` applied to $`T` is the Weil
+pairing with the image of {lean}`T` in $`E(K^s)[m]`. -/
 @[simp]
 theorem weilPairingCoeff_apply (T : AddSubgroup.torsionBy W.toAffine.Point m)
     (P : W.TorsionCoeff m) :
@@ -356,10 +372,10 @@ section Restriction
 variable {L : Type*} [Field L] [Algebra K L] [DecidableEq L]
   (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
 
-/-- **Restriction commutes with the maps `H¹(G, E[m]) → H¹(G, μ_m)`**: for a field extension
-`L / K` with an embedding `τ : Kˢ → Lˢ` over `K`, and `T' ∈ E(L)[m]` the image of `T ∈ E(K)[m]`,
-restricting to `G_L` and then pairing with `T'` is pairing with `T` and then restricting the roots
-of unity along `τ`. -/
+/-- *Restriction commutes with the maps $`H^1(G, E[m]) \to H^1(G, \mu_m)`*: for a field extension
+$`L / K` with an embedding $`\tau : K^s \to L^s` over {lean}`K`, and $`T' \in E(L)[m]` the image of
+$`T \in E(K)[m]`, restricting to $`G_L` and then pairing with {lean}`T'` is pairing with {lean}`T`
+and then restricting the roots of unity along {lean}`τ`. -/
 theorem explicitMap1_explicitCoeff1_weilPairingCoeff {T : AddSubgroup.torsionBy W.toAffine.Point m}
     {T' : AddSubgroup.torsionBy (W⁄L).toAffine.Point m}
     (hT : (T' : (W⁄L).toAffine.Point) = W.toAffine.pointMap L T)
@@ -381,13 +397,13 @@ theorem explicitMap1_explicitCoeff1_weilPairingCoeff {T : AddSubgroup.torsionBy 
 
 end Restriction
 
-/-! ### Detecting classes when `E[m]` is rational -/
+/-! ### Detecting classes when $`E[m]` is rational -/
 
-/-- **The Weil pairing detects `H¹(G_K, E[m])` when `E[m] ⊆ E(K)`**: if `G_K` fixes every point of
-`E(Kˢ)[m]`, then a class of `H¹(G_K, E[m])` is determined by its images in `H¹(G_K, μ_m)` under
-the maps `e_m(·, T)` attached to the points `T ∈ E(K)[m]`. Via the Kummer isomorphism
-`H¹(G_K, μ_m) ≃ Kˣ ⧸ (Kˣ)ᵐ` this embeds `H¹(G_K, E[m])` into a product of copies of
-`Kˣ ⧸ (Kˣ)ᵐ` (Silverman VIII.1 and X.1). -/
+/-- *The Weil pairing detects $`H^1(G_K, E[m])` when $`E[m] \subseteq E(K)`*: if $`G_K` fixes every
+point of $`E(K^s)[m]`, then a class of $`H^1(G_K, E[m])` is determined by its images in
+$`H^1(G_K, \mu_m)` under the maps $`e_m(\cdot, T)` attached to the points $`T \in E(K)[m]`. Via the
+Kummer isomorphism $`H^1(G_K, \mu_m) \simeq K^x / (K^x)^m` this embeds $`H^1(G_K, E[m])` into a
+product of copies of $`K^x / (K^x)^m` (Silverman VIII.1 and X.1). -/
 theorem explicitCoeff1_weilPairingCoeff_injective
     (h : ∀ (σ : AbsoluteGaloisGroup K) (P : W.TorsionCoeff m), σ • P = P) :
     Function.Injective fun (c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m))
@@ -417,9 +433,9 @@ theorem explicitCoeff1_weilPairingCoeff_injective
   rw [smul_kummerCoeff_eq_self_of_forall_smul_eq_self W m hm h, sub_self] at hg
   simpa using hg
 
-/-- **Finiteness through the Weil pairing**: if `G_K` fixes every point of `E(Kˢ)[m]`, a set of
-classes of `H¹(G_K, E[m])` is finite as soon as, for each `T ∈ E(K)[m]`, its image in
-`H¹(G_K, μ_m)` under `e_m(·, T)` is finite. -/
+/-- *Finiteness through the Weil pairing*: if $`G_K` fixes every point of $`E(K^s)[m]`, a set of
+classes of $`H^1(G_K, E[m])` is finite as soon as, for each $`T \in E(K)[m]`, its image in
+$`H^1(G_K, \mu_m)` under $`e_m(\cdot, T)` is finite. -/
 theorem finite_of_forall_finite_image_explicitCoeff1_weilPairingCoeff
     (h : ∀ (σ : AbsoluteGaloisGroup K) (P : W.TorsionCoeff m), σ • P = P)
     {A : Set (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m))}

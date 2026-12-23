@@ -10,44 +10,49 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.BaseChange
 -- Proof-only: a morphism acts additively on points.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 
+set_option doc.verso true
+
 /-!
 # The dual isogeny is additive
 
-Let `f, g : W₁ → W₂` be morphisms of elliptic curves over a field `F`, with the dual extended to
-morphisms by `0̂ = 0` (`TauCeti.Isogeny.Hom.dual`). Then the dual of the sum is the sum of the
-duals: `(f + g)^ = f̂ + ĝ` (Silverman III.6.2(b)). So the dual is an additive equivalence
-`Hom W₁ W₂ ≃+ Hom W₂ W₁`, its own inverse up to swapping the curves.
+Let $`f, g \colon W_1 \to W_2` be morphisms of elliptic curves over a field $`F`, with the dual
+extended to morphisms by $`\hat{0} = 0` ({name}`TauCeti.Isogeny.Hom.dual`). Then the dual of the
+sum is the sum of the duals: $`\widehat{f + g} = \hat{f} + \hat{g}` (Silverman III.6.2(b)). So the
+dual is an additive equivalence
+$`\operatorname{Hom}(W_1, W_2) \simeq_{+} \operatorname{Hom}(W_2, W_1)`, its own inverse up to
+swapping the curves.
 
-Over a separably closed field the proof goes through the Weil pairing. For `N` invertible in the
+Over a separably closed field the proof goes through the Weil pairing. For $`N` invertible in the
 field, the dual of every isogeny is adjoint to it
-(`TauCeti.Isogeny.weilPairing_eq_weilPairing_dual`), and trivially so for the zero map, so for
-`S ∈ W₁[N]` and `T ∈ W₂[N]`
+({name}`TauCeti.Isogeny.weilPairing_eq_weilPairing_dual`), and trivially so for the zero map, so for
+$`S \in W_1[N]` and $`T \in W_2[N]`
 
-    e_N(S, (f + g)^ T) = e_N((f + g) S, T) = e_N(f S, T) · e_N(g S, T) = e_N(S, f̂ T) · e_N(S, ĝ T)
-                       = e_N(S, f̂ T + ĝ T).
+$$`\begin{aligned} e_N(S, \widehat{f + g}(T)) &= e_N((f + g)(S), T)
+= e_N(f(S), T) \cdot e_N(g(S), T) = e_N(S, \hat{f}(T)) \cdot e_N(S, \hat{g}(T)) \\
+&= e_N(S, \hat{f}(T) + \hat{g}(T)). \end{aligned}`
 
-Nondegeneracy of the pairing gives `(f + g)^ T = f̂ T + ĝ T` on `W₂[N]`, and two morphisms agreeing
-on the `ℓ`-torsion for every prime `ℓ` other than the characteristic are equal
-(`TauCeti.Isogeny.Hom.ext_pointMap_of_prime_zsmul_eq_zero`). Over an arbitrary field, both sides
-are compared after base change to a separable closure, which is faithful on morphisms and commutes
-with sums and with duals.
+Nondegeneracy of the pairing gives $`\widehat{f + g}(T) = \hat{f}(T) + \hat{g}(T)` on $`W_2[N]`,
+and two morphisms agreeing on the $`\ell`-torsion for every prime $`\ell` other than the
+characteristic are equal ({name}`TauCeti.Isogeny.Hom.ext_pointMap_of_prime_zsmul_eq_zero`). Over an
+arbitrary field, both sides are compared after base change to a separable closure, which is
+faithful on morphisms and commutes with sums and with duals.
 
-Additivity of the dual is what makes the degree a quadratic form on the morphisms
-(`TauCeti.Isogeny.Hom.degreeForm`). Silverman proves it by the Picard-group description of the dual;
-the argument here replaces it with the Weil pairing, whose compatibility with the dual
-(Silverman III.8.2) is already available.
+Additivity of the dual is what makes the degree a quadratic form on the morphisms (the degree
+form, built downstream in the dual isogeny's degree file). Silverman proves it by the Picard-group
+description of the dual; the argument here replaces it with the Weil pairing, whose compatibility
+with the dual (Silverman III.8.2) is already available.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.dualAddEquiv`: the dual as an additive equivalence.
+* {forward}`TauCeti.Isogeny.Hom.dualAddEquiv`: the dual as an additive equivalence.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.dual_add`: `(f + g)^ = f̂ + ĝ`.
+* {forward}`TauCeti.Isogeny.Hom.dual_add`: $`\widehat{f + g} = \hat{f} + \hat{g}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.2(b) and III.8.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.2(b) and III.8.2.
 -/
 
 public section
@@ -62,8 +67,8 @@ section IsSepClosed
 
 variable [IsSepClosed F]
 
-/-- The dual of a morphism is adjoint to it for the Weil pairing: `e_N(f S, T) = e_N(S, f̂ T)`. For
-the zero map both sides vanish. -/
+/-- The dual of a morphism is adjoint to it for the Weil pairing:
+$`e_N(f S, T) = e_N(S, \hat{f} T)`. For the zero map both sides vanish. -/
 private theorem weilPairing_eq_weilPairing_dual [DecidableEq F] (f : Hom W₁ W₂) (N : ℕ) [NeZero N]
     (hN : (N : F) ≠ 0) {S : Submodule.torsionBy ℤ W₁.Point (N : ℤ)}
     {T : Submodule.torsionBy ℤ W₂.Point (N : ℤ)} {S' : Submodule.torsionBy ℤ W₂.Point (N : ℤ)}
@@ -102,7 +107,8 @@ private theorem dual_add_of_isSepClosed (f g : Hom W₁ W₂) : (f + g).dual = f
 
 end IsSepClosed
 
-/-- **The dual is additive** (Silverman III.6.2(b)): `(f + g)^ = f̂ + ĝ`, over any field. -/
+/-- *The dual is additive* (Silverman III.6.2(b)): $`\widehat{f + g} = \hat{f} + \hat{g}`, over any
+field. -/
 @[simp]
 theorem dual_add (f g : Hom W₁ W₂) : (f + g).dual = f.dual + g.dual := by
   classical
@@ -112,7 +118,7 @@ theorem dual_add (f g : Hom W₁ W₂) : (f + g).dual = f.dual + g.dual := by
   exact dual_add_of_isSepClosed _ _
 
 variable (W₁ W₂) in
-/-- **The dual as an additive equivalence** `Hom W₁ W₂ ≃+ Hom W₂ W₁`, its own inverse up to
+/-- *The dual as an additive equivalence* {lean}`Hom W₁ W₂ ≃+ Hom W₂ W₁`, its own inverse up to
 swapping the curves. -/
 noncomputable def dualAddEquiv : Hom W₁ W₂ ≃+ Hom W₂ W₁ where
   toFun := dual

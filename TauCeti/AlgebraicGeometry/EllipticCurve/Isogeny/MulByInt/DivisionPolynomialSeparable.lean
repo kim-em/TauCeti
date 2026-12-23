@@ -17,37 +17,46 @@ import TauCeti.Algebra.Ring.Parity
 -- Proof-only: `ΨSqₙ` is nonzero on a nonsingular curve. This also carries the degree,
 -- torsion-vanishing and algebraic-closure material the count uses.
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Division polynomials are separable when `n` is invertible
+# Division polynomials are separable when $`n` is invertible
 
-`preΨₙ` has degree `(n ² - 1) / 2` for odd `n` and `(n ² - 4) / 2` for even `n`, and its roots are
-the abscissae of the nonzero `n`-torsion points that are not `2`-torsion. Over an algebraically
-closed field there are `n ² - 1` of the former and at most three of the latter, and the abscissa map
-is two-to-one, so the roots are as numerous as the degree allows: `preΨₙ` has no repeated root.
-The same count against `deg ΨSq₂ = 3` separates `Ψ₂Sq`, whose three roots are the abscissae of the
-`2`-torsion and are distinct because those points are their own negatives.
+$`\operatorname{pre}\Psi_n` has degree $`(n^2 - 1) / 2` for odd $`n` and $`(n^2 - 4) / 2` for even
+$`n`, and its roots are the abscissae of the nonzero $`n`-torsion points that are not $`2`-torsion.
+Over an algebraically closed field there are $`n^2 - 1` of the former and at most three of the
+latter, and the abscissa map is two-to-one, so the roots are as numerous as the degree allows:
+$`\operatorname{pre}\Psi_n` has no repeated root. The same count against
+$`\deg \Psi\mathrm{Sq}_2 = 3` separates {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq`, whose three
+roots are the abscissae of the $`2`-torsion and are distinct because those points are their own
+negatives.
 
 Separability is insensitive to base change, so both statements descend from the algebraic closure to
-an arbitrary field in which `n` is invertible.
+an arbitrary field in which $`n` is invertible.
 
 The consequence the torsion theory wants is the last one: the minimal polynomial of the abscissa of
-an `n`-torsion point is separable. `ΨSqₙ` itself need not be — it carries the factor `preΨₙ ²`,
-which is repeated as soon as `preΨₙ` is not a unit — but a minimal polynomial is irreducible, so it
-divides one of the two factors and inherits that factor's separability.
+an $`n`-torsion point is separable. $`\Psi\mathrm{Sq}_n` itself need not be — it carries the factor
+$`(\operatorname{pre}\Psi_n)^2`, which is repeated as soon as $`\operatorname{pre}\Psi_n` is not a
+unit — but a minimal polynomial is irreducible, so it divides one of the two factors and inherits
+that factor's separability.
 
 ## Main results
 
-* `WeierstrassCurve.separable_preΨ`: `preΨₙ` is separable when `n` is invertible.
-* `WeierstrassCurve.separable_Ψ₂Sq`: `Ψ₂Sq` is separable when `2` is invertible.
-* `WeierstrassCurve.separable_minpoly_of_aeval_ΨSq_eq_zero`: the minimal polynomial of a root of
-  `ΨSqₙ` is separable when `n` is invertible.
-* `WeierstrassCurve.separable_minpoly_of_zsmul_eq_zero`: hence so is that of the `x`-coordinate of
-  an `n`-torsion point.
+* {forward}`WeierstrassCurve.separable_preΨ`: $`\operatorname{pre}\Psi_n` is separable when $`n` is
+  invertible.
+* {forward}`WeierstrassCurve.separable_Ψ₂Sq`: {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq` is
+  separable when $`2` is invertible.
+* {forward}`WeierstrassCurve.separable_minpoly_of_aeval_ΨSq_eq_zero`: the minimal polynomial of a
+  root of $`\Psi\mathrm{Sq}_n` is separable when $`n` is invertible.
+* {forward}`WeierstrassCurve.separable_minpoly_of_zsmul_eq_zero`: hence so is that of the
+  $`x`-coordinate of an $`n`-torsion point.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b) and exercise 3.7.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b) and exercise
+  3.7.
 -/
 
 public section
@@ -62,7 +71,7 @@ section Torsion
 
 variable [DecidableEq F] (W : WeierstrassCurve.Affine F)
 
-/-- The abscissae of a set of points, as a `Finset` of the roots of `p`. -/
+/-- The abscissae of a set of points, as a {name}`Finset` of the roots of {lean}`p`. -/
 private theorem mem_image_xRep {p : F[X]} {T : Finset (W⁄F).toAffine.Point}
     (h : ∀ P ∈ T, ∃ x y, ∃ hns : (W⁄F).toAffine.Nonsingular x y,
       P = Affine.Point.some x y hns ∧ p.eval x = 0) (hp : p ≠ 0) :
@@ -82,9 +91,10 @@ section
 
 variable [DecidableEq F]
 
-/-- **The `n`-torsion as a `Finset` of `n ²` points.** Over an algebraically closed field in which
-`n` is invertible `[n]` is `n ²`-to-one wherever it hits, and the torsion is its fiber above `0`;
-the counting arguments want that fiber as a `Finset` with membership spelled out. -/
+/-- *The {lean}`n`-torsion as a {name}`Finset` of $`n^2` points.* Over an algebraically closed field
+in which {lean}`n` is invertible $`[n]` is $`n^2`-to-one wherever it hits, and the torsion is its
+fiber above $`0`; the counting arguments want that fiber as a {name}`Finset` with membership spelled
+out. -/
 private theorem exists_finset_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0) :
     ∃ T : Finset (W⁄F).toAffine.Point,
       #T = n.natAbs ^ 2 ∧ ∀ P, P ∈ T ↔ n • P = 0 := by
@@ -98,8 +108,8 @@ private theorem exists_finset_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0) :
     by rw [← Set.ncard_eq_toFinset_card _ hfin, ← Nat.card_coe_set_eq, hcard],
     fun _ ↦ hfin.mem_toFinset⟩
 
-/-- **At most four points of a `Finset` are `2`-torsion**, over an algebraically closed field in
-which `2` is invertible: they all lie in `ker [2]`, which has four points. -/
+/-- *At most four points of a {name}`Finset` are $`2`-torsion*, over an algebraically closed field
+in which $`2` is invertible: they all lie in $`\ker [2]`, which has four points. -/
 private theorem card_filter_two_zsmul_eq_zero_le (hchar : ((2 : ℤ) : F) ≠ 0)
     (T : Finset (W⁄F).toAffine.Point) : #{P ∈ T | (2 : ℤ) • P = 0} ≤ 4 := by
   obtain ⟨T₂, hT₂card, hT₂mem⟩ := exists_finset_zsmul_eq_zero W hchar
@@ -109,9 +119,9 @@ private theorem card_filter_two_zsmul_eq_zero_le (hchar : ((2 : ℤ) : F) ≠ 0)
 
 end
 
-/-- **`preΨₙ` is separable at odd `n`** over an algebraically closed field in which `n` is
-invertible: the `n ² - 1` nonzero points of `ker [n]` map two-to-one onto its roots, so it has at
-least `(n ² - 1) / 2` of them, which is its degree. -/
+/-- *$`\operatorname{pre}\Psi_n` is separable at odd {lean}`n`* over an algebraically closed field
+in which {lean}`n` is invertible: the $`n^2 - 1` nonzero points of $`\ker [n]` map two-to-one onto
+its roots, so it has at least $`(n^2 - 1) / 2` of them, which is its degree. -/
 private theorem separable_preΨ_of_odd_of_isAlgClosed {n : ℤ} (hodd : ¬ Even n)
     (hchar : (n : F) ≠ 0) : ((W⁄F).preΨ n).Separable := by
   classical
@@ -135,9 +145,9 @@ private theorem separable_preΨ_of_odd_of_isAlgClosed {n : ℤ} (hodd : ¬ Even 
     (Nat.Odd.sub_odd (((Int.natAbs_odd).mpr (Int.not_even_iff_odd.mp hodd)).pow) odd_one).two_dvd
   exact separable_of_natDegree_le_card_roots (preΨ_ne_zero _ hchar) (by rw [hdeg, ← hS]; omega)
 
-/-- **`preΨₙ` is separable at even `n`** over an algebraically closed field in which `n` is
-invertible: the points of `ker [n]` that are not `2`-torsion — at least `n ² - 4` of them — map
-two-to-one onto its roots, and `(n ² - 4) / 2` is its degree. -/
+/-- *$`\operatorname{pre}\Psi_n` is separable at even {lean}`n`* over an algebraically closed field
+in which {lean}`n` is invertible: the points of $`\ker [n]` that are not $`2`-torsion — at least
+$`n^2 - 4` of them — map two-to-one onto its roots, and $`(n^2 - 4) / 2` is its degree. -/
 private theorem separable_preΨ_of_even_of_isAlgClosed {n : ℤ} (heven : Even n)
     (hchar : (n : F) ≠ 0) : ((W⁄F).preΨ n).Separable := by
   classical
@@ -173,9 +183,9 @@ private theorem separable_preΨ_of_even_of_isAlgClosed {n : ℤ} (heven : Even n
     omega
   exact separable_of_natDegree_le_card_roots (preΨ_ne_zero _ hchar) (by rw [hdeg, ← hS]; omega)
 
-/-- **`ΨSq₂` is separable** over an algebraically closed field in which `2` is invertible: the three
-nonzero `2`-torsion points are their own negatives, so their abscissae are distinct, and there are
-as many of them as the degree. -/
+/-- *$`\Psi\mathrm{Sq}_2` is separable* over an algebraically closed field in which $`2` is
+invertible: the three nonzero $`2`-torsion points are their own negatives, so their abscissae are
+distinct, and there are as many of them as the degree. -/
 private theorem separable_ΨSq_two_of_isAlgClosed (hchar : ((2 : ℤ) : F) ≠ 0) :
     ((W⁄F).ΨSq 2).Separable := by
   classical
@@ -209,9 +219,9 @@ end IsAlgClosed
 
 variable (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **`preΨₙ` is separable** over any field in which `n` is invertible. Separability is insensitive
-to base change, so it descends from the algebraic closure, where the roots can be counted against
-the points of `ker [n]`. -/
+/-- *$`\operatorname{pre}\Psi_n` is separable* over any field in which {lean}`n` is invertible.
+Separability is insensitive to base change, so it descends from the algebraic closure, where the
+roots can be counted against the points of $`\ker [n]`. -/
 theorem separable_preΨ {n : ℤ} (hchar : (n : F) ≠ 0) : (W.preΨ n).Separable := by
   have hchar' : ((n : ℤ) : AlgebraicClosure F) ≠ 0 := by
     simpa only [map_intCast, map_zero] using
@@ -221,8 +231,8 @@ theorem separable_preΨ {n : ℤ} (hchar : (n : F) ≠ 0) : (W.preΨ n).Separabl
   · exact separable_preΨ_of_even_of_isAlgClosed (W⁄(AlgebraicClosure F)).toAffine heven hchar'
   · exact separable_preΨ_of_odd_of_isAlgClosed (W⁄(AlgebraicClosure F)).toAffine heven hchar'
 
-/-- **`Ψ₂Sq` is separable** over any field in which `2` is invertible: its roots are the abscissae
-of the three nonzero `2`-torsion points, which are distinct. -/
+/-- *{name}`Ψ₂Sq` is separable* over any field in which $`2` is invertible: its roots are the
+abscissae of the three nonzero $`2`-torsion points, which are distinct. -/
 theorem separable_Ψ₂Sq (hchar : ((2 : ℤ) : F) ≠ 0) : W.Ψ₂Sq.Separable := by
   have hchar' : ((2 : ℤ) : AlgebraicClosure F) ≠ 0 := by
     simpa only [map_intCast, map_zero] using
@@ -230,11 +240,11 @@ theorem separable_Ψ₂Sq (hchar : ((2 : ℤ) : F) ≠ 0) : W.Ψ₂Sq.Separable 
   rw [← Polynomial.separable_map (algebraMap F (AlgebraicClosure F)), ← ΨSq_two, ← map_ΨSq]
   exact separable_ΨSq_two_of_isAlgClosed (W⁄(AlgebraicClosure F)).toAffine hchar'
 
-/-- **The minimal polynomial of a root of `ΨSqₙ` is separable** when `n` is invertible. `ΨSqₙ`
-itself need not be separable — it is
-`preΨₙ ²` times `Ψ₂Sq` at even `n`, so it carries a repeated factor once `preΨₙ` is not a unit —
-but a minimal polynomial is irreducible, so it divides one of those two factors and inherits
-that factor's separability. -/
+/-- *The minimal polynomial of a root of $`\Psi\mathrm{Sq}_n` is separable* when {lean}`n` is
+invertible. $`\Psi\mathrm{Sq}_n` itself need not be separable — it is
+$`(\operatorname{pre}\Psi_n)^2` times {name}`Ψ₂Sq` at even {lean}`n`, so it carries a repeated
+factor once $`\operatorname{pre}\Psi_n` is not a unit — but a minimal polynomial is irreducible, so
+it divides one of those two factors and inherits that factor's separability. -/
 theorem separable_minpoly_of_aeval_ΨSq_eq_zero {Ω : Type*} [Ring Ω] [IsDomain Ω] [Algebra F Ω]
     {n : ℤ}
     (hchar : (n : F) ≠ 0) {x : Ω} (hroot : aeval x (W.ΨSq n) = 0) :
@@ -252,8 +262,8 @@ theorem separable_minpoly_of_aeval_ΨSq_eq_zero {Ω : Type*} [Ring Ω] [IsDomain
         (by simpa [he] using hd)
     · exact Polynomial.separable_one.of_dvd (by simpa [he] using hd)
 
-/-- **The minimal polynomial of the abscissa of an `n`-torsion point is separable** when `n` is
-invertible: such an abscissa is a root of `ΨSqₙ`. -/
+/-- *The minimal polynomial of the abscissa of an {lean}`n`-torsion point is separable* when
+{lean}`n` is invertible: such an abscissa is a root of $`\Psi\mathrm{Sq}_n`. -/
 theorem separable_minpoly_of_zsmul_eq_zero {Ω : Type*} [Field Ω] [Algebra F Ω] {n : ℤ}
     (hchar : (n : F) ≠ 0) {x y : Ω} (hns : (W.baseChange Ω).toAffine.Nonsingular x y)
     (htors : n • Jacobian.Point.fromAffine (Affine.Point.some _ _ hns) = 0) :

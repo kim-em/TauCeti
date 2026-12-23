@@ -9,41 +9,50 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCar
 -- Proof-only: a homomorphism of finite groups is onto once its kernel is no larger than the
 -- quotient of the two orders.
 import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `[n]` carries `E[n ²]` onto `E[n]`
+# $`[n]` carries $`E[n^2]` onto $`E[n]`
 
-Multiplication by `n` sends an `n ²`-torsion point to an `n`-torsion point, and once `n` is
-invertible in the base field and the geometric `n ²`-torsion is rational that map is **onto**:
-every `n`-torsion point is `n` times an `n ²`-torsion point.
+Multiplication by $`n` sends an $`n^2`-torsion point to an $`n`-torsion point, and once $`n` is
+invertible in the base field and the geometric $`n^2`-torsion is rational that map is *onto*:
+every $`n`-torsion point is $`n` times an $`n^2`-torsion point.
 
-The argument is counting, not geometry. `#E[m] = m ²` for every invertible `m`, so `#E[n ²] = n ⁴`
-and `#E[n] = n ²`; the kernel of `[n] : E[n ²] → E[n]` consists of `n`-torsion points, so it has at
-most `n ²` elements, which is exactly `#E[n ²] / #E[n]`. A homomorphism of finite groups whose
-kernel is that small is surjective.
+The argument is counting, not geometry. $`\#E[m] = m^2` for every invertible $`m`, so
+$`\#E[n^2] = n^4` and $`\#E[n] = n^2`; the kernel of $`[n] : E[n^2] \to E[n]` consists of
+$`n`-torsion points, so it has at most $`n^2` elements, which is exactly $`\#E[n^2] / \#E[n]`. A
+homomorphism of finite groups whose kernel is that small is surjective.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.zsmulTorsionSqHom_surjective_of_torsion_rational`:
-  `[n] : E[n ²] → E[n]` is onto.
-* `WeierstrassCurve.Affine.exists_zsmul_eq_of_zsmul_eq_zero_of_torsion_rational`: hence every
-  `n`-torsion point is `n • P` for some `P` killed by `n ²`.
+* {forward}`WeierstrassCurve.Affine.zsmulTorsionSqHom_surjective_of_torsion_rational`:
+  $`[n] : E[n^2] \to E[n]` is onto.
+* {forward}`WeierstrassCurve.Affine.exists_zsmul_eq_of_zsmul_eq_zero_of_torsion_rational`: hence
+  every $`n`-torsion point is $`n \cdot P` for some $`P` killed by $`n^2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4 and III.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4 and III.8.
 
 ## Provenance
 
-The counting argument is adapted from the AINTLIB `HasseWeil` project
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) pinned at
-`a302aeacd86053f9d5f991fbbf664e1cc1051d08`, `HasseWeil/HasseBound/WeilPairing/Pairing.lean`,
-declarations `mulByEllTorsionHom_surjective` and `exists_preimage_of_torsion`: the same three
-steps — the two torsion orders, the kernel's injection into `E[n]`, and
-`AddMonoidHom.surjective_of_card_ker_le_div`. The orders come from this repository's own
-`card_ker_mulByIntIsogeny_of_torsion_rational` rather than from that project's separable-kernel
-torsor, and the statement is on `AddSubgroup.torsionBy` rather than on a bespoke torsion
-subgroup.
+The counting argument is adapted from the AINTLIB Hasse–Weil project
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) pinned at
+[a302aeacd86053f9d5f991fbbf664e1cc1051d08][AINTLIB-a302aea],
+[HasseWeil/HasseBound/WeilPairing/Pairing.lean][Pairing], declarations the surjectivity of
+multiplication by $`\ell` on torsion and [exists\_preimage\_of\_torsion][Pairing-128]: the same
+three steps — the two torsion orders, the kernel's injection into $`E[n]`, and
+{name}`AddMonoidHom.surjective_of_card_ker_le_div`. The orders come from this repository's own
+{name (full := TauCeti.Isogeny.card_ker_mulByIntIsogeny_of_torsion_rational)}`card_ker_mulByIntIsogeny_of_torsion_rational`
+rather than from that project's separable-kernel torsor, and the statement is on
+{name}`AddSubgroup.torsionBy` rather than on a bespoke torsion subgroup.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-a302aea]: https://github.com/CBirkbeck/AINTLIB/tree/a302aeacd86053f9d5f991fbbf664e1cc1051d08
+[Pairing]: https://github.com/CBirkbeck/AINTLIB/blob/a302aeacd86053f9d5f991fbbf664e1cc1051d08/projects/HasseWeil/HasseWeil/HasseBound/WeilPairing/Pairing.lean
+[Pairing-128]: https://github.com/CBirkbeck/AINTLIB/blob/a302aeacd86053f9d5f991fbbf664e1cc1051d08/projects/HasseWeil/HasseWeil/HasseBound/WeilPairing/Pairing.lean#L128
 -/
 
 public section
@@ -52,8 +61,8 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [DecidableEq F] (W : Affine F) [W.IsElliptic]
 
-/-- **`[n]` as a map `E[n ²] → E[n]`**: an `n ²`-torsion point is carried to an `n`-torsion one,
-since `n • (n • P) = n ² • P`. -/
+/-- *$`[n]` as a map $`E[n^2] \to E[n]`*: an $`n^2`-torsion point is carried to an {lean}`n`-torsion
+one, since $`n \cdot (n \cdot P) = n^2 \cdot P`. -/
 def zsmulTorsionSqHom (n : ℤ) :
     AddSubgroup.torsionBy ((W⁄F).toAffine.Point) (n ^ 2) →+
       AddSubgroup.torsionBy ((W⁄F).toAffine.Point) n :=
@@ -68,7 +77,7 @@ def zsmulTorsionSqHom (n : ℤ) :
     exact hnn
 
 omit [W.IsElliptic] in
-/-- The restricted multiplication homomorphism sends `P` to `n • P`. -/
+/-- The restricted multiplication homomorphism sends {lean}`P` to $`n \cdot P`. -/
 @[simp]
 theorem zsmulTorsionSqHom_apply (n : ℤ)
     (P : AddSubgroup.torsionBy ((W⁄F).toAffine.Point) (n ^ 2)) :
@@ -78,8 +87,8 @@ theorem zsmulTorsionSqHom_apply (n : ℤ)
     AddMonoidHom.domRestrict_apply, zsmulAddGroupHom_apply]
 
 open scoped Classical in
-/-- The kernel of `[n] : E[n ²] → E[n]` consists of `n`-torsion points, so it is no larger than
-`E[n]`. -/
+/-- The kernel of $`[n] : E[n^2] \to E[n]` consists of {lean}`n`-torsion points, so it is no larger
+than $`E[n]`. -/
 private theorem natCard_ker_zsmulTorsionSqHom_le {n : ℤ}
     (hn : n ≠ 0) :
     Nat.card (zsmulTorsionSqHom W n).ker ≤
@@ -98,9 +107,9 @@ private theorem natCard_ker_zsmulTorsionSqHom_le {n : ℤ}
   exact Subtype.ext (Subtype.ext h')
 
 open scoped Classical in
-/-- **`[n]` carries `E[n ²]` onto `E[n]`** when the geometric `n ²`-torsion is rational and `n`
-is invertible. The kernel is `n`-torsion, so it has at most `n ²` elements, and that is exactly
-`#E[n ²] / #E[n]`. -/
+/-- *$`[n]` carries $`E[n^2]` onto $`E[n]`* when the geometric $`n^2`-torsion is rational and
+{lean}`n` is invertible. The kernel is {lean}`n`-torsion, so it has at most $`n^2` elements, and
+that is exactly $`\#E[n^2] / \#E[n]`. -/
 theorem zsmulTorsionSqHom_surjective_of_torsion_rational {n : ℤ}
     (hrat : ∀ P : (W.baseChange (AlgebraicClosure W.FunctionField)).toAffine.Point,
       (n ^ 2 : ℤ) • P = 0 →
@@ -130,9 +139,9 @@ theorem zsmulTorsionSqHom_surjective_of_torsion_rational {n : ℤ}
   exact natCard_ker_zsmulTorsionSqHom_le W (by rintro rfl; exact hchar (by simp))
 
 open scoped Classical in
-/-- **Every `n`-torsion point is `n` times an `n ²`-torsion point** when the geometric `n ²`-torsion
-is rational and `n` is invertible: the consumer-facing reading of
-`zsmulTorsionSqHom_surjective_of_torsion_rational`. -/
+/-- *Every {lean}`n`-torsion point is {lean}`n` times an $`n^2`-torsion point* when the geometric
+$`n^2`-torsion is rational and {lean}`n` is invertible: the consumer-facing reading of
+{name}`zsmulTorsionSqHom_surjective_of_torsion_rational`. -/
 theorem exists_zsmul_eq_of_zsmul_eq_zero_of_torsion_rational {n : ℤ}
     (hrat : ∀ P : (W.baseChange (AlgebraicClosure W.FunctionField)).toAffine.Point,
       (n ^ 2 : ℤ) • P = 0 →

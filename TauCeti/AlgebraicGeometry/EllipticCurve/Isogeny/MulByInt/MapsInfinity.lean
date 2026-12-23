@@ -11,53 +11,68 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Basic
 -- Proof-only, named in no statement here: the monic witness `Φₙ − C c * ΨSqₙ` with its root
 -- equation.
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `[n]` maps infinity to infinity
+# $`[n]` maps infinity to infinity
 
-`Isogeny/MulByInt/Basic.lean` builds the coordinate pullback of `[n]` and records that the
-`MapsInfinity` condition — and so `[n]` as an `Isogeny W W` — is not proved there. This file
-proves it, for every `n` with `ψₙ` nonvanishing at the generic point.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Basic` builds the coordinate
+pullback of $`[n]` and records that the
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` condition — and so $`[n]` as
+an {name (full := TauCeti.Isogeny)}`Isogeny` from $`W` to $`W` — is not proved there. This file
+proves it, for every $`n` with $`\psi_n` nonvanishing at the generic point.
 
 ## The argument
 
-`CoordinatePullback.mapsInfinity_iff_isIntegralElem_genericX` reduces pointedness to a single
-integral witness, so all that is `[n]`-specific is the generic `x`-coordinate: `[n]*x · ΨSqₙ(x) =
-Φₙ(x)` makes it a root of `Φₙ − C ([n]*x) * ΨSqₙ`, monic by `monic_Φ_sub_C_mul_ΨSq`, with `[n]*x`
-the pullback of the class of `X`.
+{name (full := TauCeti.CoordinatePullback.mapsInfinity_iff_isIntegralElem_genericX)}`CoordinatePullback.mapsInfinity_iff_isIntegralElem_genericX`
+reduces pointedness to a single integral witness, so all that is $`[n]`-specific is the generic
+$`x`-coordinate: $`[n]^*x \cdot \Psi\mathrm{Sq}_n(x) = \Phi_n(x)` makes it a root of
+$`\Phi_n - C([n]^*x) \cdot \Psi\mathrm{Sq}_n`, monic by
+{name (full := WeierstrassCurve.monic_Φ_sub_C_mul_ΨSq)}`monic_Φ_sub_C_mul_ΨSq`, with $`[n]^*x` the
+pullback of the class of $`X`.
 
 ## Main results
 
-* `TauCeti.Isogeny.mapsInfinity_mulByIntPullback`: the pullback of `[n]` maps infinity to
+* {forward}`TauCeti.Isogeny.mapsInfinity_mulByIntPullback`: the pullback of $`[n]` maps infinity to
   infinity.
-* `TauCeti.Isogeny.mulByIntIsogeny`: `[n]` as an `Isogeny W W`.
-* `TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_genericX` and
-  `TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_genericY`: the pullback of `[n]` sends the generic
-  coordinates to `[n]*x` and `[n]*y`.
-* `TauCeti.Isogeny.mulByIntX_sub_algebraMap_ne_zero`: `[n]*x` is not a constant — the
+* {forward}`TauCeti.Isogeny.mulByIntIsogeny`: $`[n]` as an {name (full := TauCeti.Isogeny)}`Isogeny`
+  from $`W` to $`W`.
+* {forward}`TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_genericX` and
+  {forward}`TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_genericY`: the pullback of $`[n]` sends
+  the generic coordinates to $`[n]\cdot x` and $`[n]\cdot y`.
+* {forward}`TauCeti.Isogeny.mulByIntX_sub_algebraMap_ne_zero`: $`[n]\cdot x` is not a constant — the
   transcendence of the generic coordinate, carried across the pullback.
-* `TauCeti.Isogeny.map_mulByIntIsogeny_genericPoint`: the function-field map of `[n]` carries the
-  generic point to `n • ` the generic point.
+* {forward}`TauCeti.Isogeny.map_mulByIntIsogeny_genericPoint`: the function-field map of $`[n]`
+  carries the generic point to $`n \cdot` the generic point.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.
 
 ## Provenance
 
-The integral witness is adapted from the AINTLIB `HasseWeil` project
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) pinned at
-`513e83879e2f8cbc626eb9e04d660e92be16ccba`, `HasseWeil/MulByIntPullback.lean`, declaration
-`mulByInt_x_transcendental`, which builds the same polynomial
-`Φₙ.map (algebraMap F S) − C c * ΨSqₙ.map (algebraMap F S)` and the same root step, there to
-contradict transcendence of the generic `x`-coordinate rather than to establish `MapsInfinity`.
-Its monicity half is already in this repository as `monic_Φ_sub_C_mul_ΨSq`, itself ported from
-that project's `NagellLutz`.
+The integral witness is adapted from the AINTLIB HasseWeil project
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) pinned at
+[513e83879e2f8cbc626eb9e04d660e92be16ccba][AINTLIB-513e838],
+[HasseWeil/MulByIntPullback.lean][MulByIntPullback], declaration the transcendence lemma for the
+$`x`-coordinate of $`[n]`, which builds the same polynomial $`\Phi_n - C(c) \cdot \Psi\mathrm{Sq}_n`
+(both coefficient-mapped along the algebra map $`F \to S`) and the same root step, there to
+contradict transcendence of the generic $`x`-coordinate rather than to establish
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity`. Its monicity half is already
+in this repository as
+{name (full := WeierstrassCurve.monic_Φ_sub_C_mul_ΨSq)}`monic_Φ_sub_C_mul_ΨSq`, itself ported from
+that project's Nagell–Lutz development.
 
-The `MapsInfinity` packaging is not from that source and has no counterpart in it: its `Isogeny`
-carries a function-field `AlgHom` obtained by localizing an injective coordinate homomorphism,
-with no pointedness field, so it never needs the `y`-coordinate step or the reduction to the two
-coordinates.
+The {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` packaging is not from
+that source and has no counterpart in it: its isogeny structure carries a function-field
+{name}`AlgHom` obtained by localizing an injective coordinate homomorphism, with no pointedness
+field, so it never needs the $`y`-coordinate step or the reduction to the two coordinates.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[MulByIntPullback]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/MulByIntPullback.lean
 -/
 
 public section
@@ -92,14 +107,14 @@ private theorem isIntegralElem_genericX [W.IsElliptic] {n : ℤ}
     _root_.WeierstrassCurve.map_ΨSq, Polynomial.map_map, hmap, ← eval₂_eq_eval_map, ← aeval_def]
   exact mulByIntX_mul_aeval_ΨSq W n hn
 
-/-- **The pullback of `[n]` maps infinity to infinity**, so `[n]` is an isogeny. -/
+/-- *The pullback of $`[n]` maps infinity to infinity*, so $`[n]` is an isogeny. -/
 theorem mapsInfinity_mulByIntPullback [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     (mulByIntPullback W hn).MapsInfinity :=
   (CoordinatePullback.mapsInfinity_iff_isIntegralElem_genericX _).2
     (isIntegralElem_genericX W hn)
 
-/-- **Multiplication by `n` as an isogeny**, for every `n` whose division polynomial does not
-vanish at the generic point. -/
+/-- *Multiplication by {lean}`n` as an isogeny*, for every {lean}`n` whose division polynomial does
+not vanish at the generic point. -/
 noncomputable def mulByIntIsogeny [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     _root_.TauCeti.Isogeny W W where
   pullback := mulByIntPullback W hn
@@ -110,7 +125,7 @@ theorem mulByIntIsogeny_pullback [W.IsElliptic] {n : ℤ} (hn : psiFunctionField
     (mulByIntIsogeny W hn).pullback = mulByIntPullback W hn :=
   (rfl)
 
-/-- **The function-field map of `[n]` carries the generic point to its `n`-th multiple.** -/
+/-- *The function-field map of $`[n]` carries the generic point to its {lean}`n`-th multiple.* -/
 @[simp]
 theorem map_mulByIntIsogeny_genericPoint [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) :
@@ -118,18 +133,21 @@ theorem map_mulByIntIsogeny_genericPoint [W.IsElliptic] {n : ℤ}
   rw [← tautologicalPoint_eq_map_genericPoint, mulByIntIsogeny_pullback,
     tautologicalPoint_mulByIntPullback]
 
-/-- **Multiplication by `n` as an isogeny, for every `n ≠ 0`**, the non-vanishing hypothesis
-discharged by `psiFunctionField_ne_zero_of_Δ_ne_zero` as in `mulByIntPullbackOfNeZero`. -/
+/-- *Multiplication by {lean}`n` as an isogeny, for every $`n \ne 0`*, the non-vanishing hypothesis
+discharged by {name}`psiFunctionField_ne_zero_of_Δ_ne_zero` as in {name}`mulByIntPullbackOfNeZero`.
+-/
 noncomputable abbrev mulByIntIsogenyOfNeZero [W.IsElliptic] {n : ℤ} (hn : n ≠ 0) :
     _root_.TauCeti.Isogeny W W :=
   mulByIntIsogeny W (psiFunctionField_ne_zero_of_Δ_ne_zero W W.isUnit_Δ.ne_zero hn)
 
-/-- **The pullback of `[n]` sends the generic `x` to `[n]*x`.**
+/-- *The pullback of $`[n]` sends the generic $`x` to $`[n]\cdot x`.*
 
-Not the same statement as `fieldPullback_mulByIntIsogeny_X`, which the degree tower needs and
-which lands in `F(x)` as a quotient of `RatFunc F`; this is the `mulByIntX` form, which is what
-a computation in `F(W)` wants, as in `mulByIntX_sub_algebraMap_ne_zero` below and in the place and
-Wronskian computations downstream. -/
+Not the same statement as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree")}`TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_X`,
+which the degree tower needs and which lands in $`F(x)` as a quotient of {lean}`RatFunc F`; this is
+the {name}`mulByIntX` form, which is what a computation in $`F(W)` wants, as in
+{forward}`mulByIntX_sub_algebraMap_ne_zero` below and in the place and Wronskian computations
+downstream. -/
 @[simp]
 theorem fieldPullback_mulByIntIsogeny_genericX [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) :
@@ -137,8 +155,8 @@ theorem fieldPullback_mulByIntIsogeny_genericX [W.IsElliptic] {n : ℤ}
   rw [WeierstrassCurve.Affine.genericX_def, fieldPullback_algebraMap, mulByIntIsogeny_pullback]
   exact mulByIntPullback_X W hn
 
-/-- **The pullback of `[n]` sends the generic `y` to `[n]*y`**, the companion of
-`fieldPullback_mulByIntIsogeny_genericX` for the second coordinate. -/
+/-- *The pullback of $`[n]` sends the generic $`y` to $`[n]\cdot y`*, the companion of
+{name}`fieldPullback_mulByIntIsogeny_genericX` for the second coordinate. -/
 @[simp]
 theorem fieldPullback_mulByIntIsogeny_genericY [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) :
@@ -146,7 +164,7 @@ theorem fieldPullback_mulByIntIsogeny_genericY [W.IsElliptic] {n : ℤ}
   rw [WeierstrassCurve.Affine.genericY_def, fieldPullback_algebraMap, mulByIntIsogeny_pullback]
   exact mulByIntPullback_Y W hn
 
-/-- **`[n]*x` is not a constant**: it is the image of the generic coordinate under an injective
+/-- *$`[n]\cdot x` is not a constant*: it is the image of the generic coordinate under an injective
 map, and the generic coordinate is not a constant. -/
 theorem mulByIntX_sub_algebraMap_ne_zero [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) (x : F) :

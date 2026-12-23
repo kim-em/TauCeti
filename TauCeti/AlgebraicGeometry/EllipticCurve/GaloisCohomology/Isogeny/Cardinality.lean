@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Separability
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Fiber
 
+set_option doc.verso true
+
 /-!
 # Orders of geometric isogeny kernels
 
@@ -18,7 +20,7 @@ expresses local cohomology order formulas in terms of isogeny degrees.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.10.
 -/
 
 public noncomputable section

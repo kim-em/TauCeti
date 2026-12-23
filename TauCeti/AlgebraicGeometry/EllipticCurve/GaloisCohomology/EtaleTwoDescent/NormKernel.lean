@@ -6,47 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.EtaleTwoDescent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The image of the cohomological `2`-descent map is the kernel of the norm
+# The image of the cohomological $`2`-descent map is the kernel of the norm
 
-Let `W : y² = f(x)` be an elliptic curve in characteristic-`≠ 2` normal form over a field `K` in
-which `2` is invertible, and let `A = K[X] ⧸ (f)` be the étale algebra of the `2`-division cubic.
-The cohomological `2`-descent map `H¹(G_K, E[2]) → Aˣ ⧸ (Aˣ)²`
-(`TauCeti.TwoDescent.cohomologicalMap`) is injective and its image has square norm. This file
-proves the converse: **every square class of `A` with square norm comes from `H¹(G_K, E[2])`**, so
+Let $`W : y^2 = f(x)` be an elliptic curve in characteristic-$`\ne 2` normal form over a field $`K`
+in which $`2` is invertible, and let $`A = K[X] / (f)` be the étale algebra of the $`2`-division
+cubic. The cohomological $`2`-descent map $`H^1(G_K, E[2]) \to A^x / (A^x)^2`
+({name}`TauCeti.TwoDescent.cohomologicalMap`) is injective and its image has square norm. This file
+proves the converse: *every square class of $`A` with square norm comes from $`H^1(G_K, E[2])`*, so
 
-```text
+```
 H¹(G_K, E[2]) ≃ ker (N : Aˣ ⧸ (Aˣ)² → Kˣ ⧸ (Kˣ)²).
 ```
 
-This is the cohomological content of the identification of `E[2]` with the kernel of the norm
-`Res_{A/K} μ₂ → μ₂` (Silverman X.1.4; Brumer and Kramer). The proof constructs the class
-explicitly. Let `u ∈ Aˣ` have norm `c²`. Each nonzero point `S` of `E(Kˢ)[2]` is `(σ θ, 0)` for a
-unique embedding `σ` of a factor field `K[X] ⧸ (p)` of `A` into `Kˢ`, and we choose a square root
-`β S` of the conjugate `σ (u_p)` of the component of `u` at `p`, with `β O = 1`. The product of
-the `β S` squares to the norm of `u`, so it is `± c` and is fixed by `G_K`. The ratios
-`g β(g⁻¹ S) / β(S)` are then square roots of unity whose product over `S` is trivial, and there
-is a unique point `z(g)` of `E(Kˢ)[2]` with `e₂(z(g), S) = g β(g⁻¹ S) / β(S)` for every `S`, by
-the values of the Weil pairing on the Klein four-group `E(Kˢ)[2]`. The map `g ↦ z(g)` is a
-continuous cocycle, and for `g` fixing `σ θ` its pairing with `(σ θ, 0)` is the Kummer cocycle
-`g β / β` of `u_p`. So the factorwise images of its class are the Kummer classes of the components
-of `u`, and its descent image is the square class of `u`.
+This is the cohomological content of the identification of $`E[2]` with the kernel of the norm
+$`\operatorname{Res}_{A/K} \mu_2 \to \mu_2` (Silverman X.1.4; Brumer and Kramer). The proof
+constructs the class explicitly. Let $`u \in A^x` have norm $`c^2`. Each nonzero point $`S` of
+$`E(K^s)[2]` is $`(\sigma \theta, 0)` for a unique embedding $`\sigma` of a factor field
+$`K[X] / (p)` of $`A` into $`K^s`, and we choose a square root $`\beta S` of the conjugate
+$`\sigma (u_p)` of the component of $`u` at $`p`, with $`\beta O = 1`. The product of the $`\beta S`
+squares to the norm of $`u`, so it is $`\pm c` and is fixed by $`G_K`. The ratios
+$`g \beta(g^{-1} S) / \beta(S)` are then square roots of unity whose product over $`S` is trivial,
+and there is a unique point $`z(g)` of $`E(K^s)[2]` with
+$`e_2(z(g), S) = g \beta(g^{-1} S) / \beta(S)` for every $`S`, by the values of the Weil pairing on
+the Klein four-group $`E(K^s)[2]`. The map $`g \mapsto z(g)` is a continuous cocycle, and for $`g`
+fixing $`\sigma \theta` its pairing with $`(\sigma \theta, 0)` is the Kummer cocycle
+$`g \beta / \beta` of $`u_p`. So the factorwise images of its class are the Kummer classes of the
+components of $`u`, and its descent image is the square class of $`u`.
 
 Combined with the description of the cohomological Selmer conditions in
-`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent`, this identifies
-the cohomological `2`-Selmer group with the explicit étale-algebra one.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent`,
+this identifies the cohomological $`2`-Selmer group with the explicit étale-algebra one.
 
 ## Main results
 
-* `TauCeti.TwoDescent.range_cohomologicalMap_eq_ker_normM`: the image of the cohomological
-  `2`-descent map is the kernel of the norm `Aˣ ⧸ (Aˣ)² → Kˣ ⧸ (Kˣ)²`.
+* {forward}`TauCeti.TwoDescent.range_cohomologicalMap_eq_ker_normM`: the image of the cohomological
+  $`2`-descent map is the kernel of the norm $`A^x / (A^x)^2 \to K^x / (K^x)^2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.1.4.
-* A. Brumer and K. Kramer, *The rank of elliptic curves*, Duke Math. J. 44 (1977), for the
-  `2`-descent through the cubic étale algebra and the kernel of the norm.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.1.4.
+* A. Brumer and K. Kramer, _The rank of elliptic curves_, Duke Math. J. 44 (1977), for the
+  $`2`-descent through the cubic étale algebra and the kernel of the norm.
 -/
 
 public section
@@ -67,22 +72,22 @@ variable (h2 : IsUnit ((2 : ℕ) : K)) {β : W.TorsionCoeff 2 → (SeparableClos
   (hsq : ∀ (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2), (g • β S) ^ 2 = β (g • S) ^ 2)
 
 include hsq in
-/-- The ratio `g β(g⁻¹ S) / β(S)` is a square root of unity. -/
+/-- The ratio $`g \beta(g^{-1} S) / \beta(S)` is a square root of unity. -/
 private theorem smul_mul_inv_mem_rootsOfUnity_two (g : AbsoluteGaloisGroup K)
     (S : W.TorsionCoeff 2) :
     g • β (g⁻¹ • S) * (β S)⁻¹ ∈ rootsOfUnity 2 (SeparableClosure K) := by
   rw [mem_rootsOfUnity, mul_pow, hsq, smul_inv_smul, inv_pow, mul_inv_cancel]
 
-/-- The ratio `g β(g⁻¹ S) / β(S)`, a square root of unity. -/
+/-- The ratio $`g \beta(g^{-1} S) / \beta(S)`, a square root of unity. -/
 private def descentRatio (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2) : KummerCoeff K 2 :=
   Additive.ofMul ⟨_, smul_mul_inv_mem_rootsOfUnity_two hsq g S⟩
 
-/-- The underlying unit of `descentRatio hsq g S` is `g β(g⁻¹ S) / β(S)`. -/
+/-- The underlying unit of {lean}`descentRatio hsq g S` is $`g \beta(g^{-1} S) / \beta(S)`. -/
 private theorem coe_toMul_descentRatio (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2) :
     ((descentRatio hsq g S).toMul : (SeparableClosure K)ˣ) = g • β (g⁻¹ • S) * (β S)⁻¹ :=
   (rfl)
 
-/-- The ratios satisfy the cocycle identity for the action of `G_K` on functions of `S`. -/
+/-- The ratios satisfy the cocycle identity for the action of $`G_K` on functions of {lean}`S`. -/
 private theorem descentRatio_mul (g h : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2) :
     descentRatio hsq (g * h) S = g • descentRatio hsq h (g⁻¹ • S) + descentRatio hsq g S := by
   refine Additive.toMul.injective (Subtype.ext ?_)
@@ -104,7 +109,8 @@ private theorem descentRatio_zero (h0 : β 0 = 1) (g : AbsoluteGaloisGroup K) :
   refine Additive.toMul.injective (Subtype.ext ?_)
   simp [coe_toMul_descentRatio, h0]
 
-/-- The ratios multiply to `g (∏ β) / ∏ β`, which is trivial when `∏ β` is fixed by `G_K`. -/
+/-- The ratios multiply to $`g(\prod \beta) / \prod \beta`, which is trivial when $`\prod \beta` is
+fixed by $`G_K`. -/
 private theorem sum_descentRatio [Fintype (W.TorsionCoeff 2)]
     (hprod : ∀ g : AbsoluteGaloisGroup K, g • ∏ S, β S = ∏ S, β S) (g : AbsoluteGaloisGroup K) :
     ∑ S, descentRatio hsq g S = 0 := by
@@ -116,7 +122,7 @@ private theorem sum_descentRatio [Fintype (W.TorsionCoeff 2)]
     mul_inv_cancel]
 
 open scoped Classical in
-/-- The point of `E(Kˢ)[2]` pairing with every `S` to `descentRatio hsq g S`. -/
+/-- The point of $`E(K^s)[2]` whose pairing with each $`S` is {lean}`descentRatio hsq g` at $`S`. -/
 private def descentCocycle [Fintype (W.TorsionCoeff 2)] (g : AbsoluteGaloisGroup K) :
     W.TorsionCoeff 2 :=
   ∑ S, if descentRatio hsq g S = 0 then 0 else S
@@ -125,7 +131,8 @@ variable [W.IsElliptic]
 
 include h2 in
 open scoped Classical in
-/-- **The defining property of `descentCocycle`**: `e₂(z(g), S) = g β(g⁻¹ S) / β(S)`. -/
+/-- *The defining property of {name}`descentCocycle`*:
+$`e_2(z(g), S) = g \beta(g^{-1} S) / \beta(S)`. -/
 private theorem torsionCoeffWeilPairing_descentCocycle [Fintype (W.TorsionCoeff 2)]
     (h0 : β 0 = 1) (hprod : ∀ g : AbsoluteGaloisGroup K, g • ∏ S, β S = ∏ S, β S)
     (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2) :
@@ -139,7 +146,7 @@ private theorem torsionCoeffWeilPairing_descentCocycle [Fintype (W.TorsionCoeff 
   exact neg_eq_of_add_eq_zero_right (descentRatio_add_self hsq g S)
 
 include h2 in
-/-- `descentCocycle` is a continuous `1`-cocycle. -/
+/-- {name}`descentCocycle` is a continuous $`1`-cocycle. -/
 private theorem descentCocycle_mem_Z1 [Fintype (W.TorsionCoeff 2)]
     (h0 : β 0 = 1) (hprod : ∀ g : AbsoluteGaloisGroup K, g • ∏ S, β S = ∏ S, β S) :
     descentCocycle hsq ∈ Z1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2) := by
@@ -183,9 +190,10 @@ local notation:max "𝕃" p:max => AdjoinRoot (p : K[X])
 local notation:max "ι" p:max => algebraMap K (AdjoinRoot (p : K[X]))
 
 omit [W.toAffine.IsCharNeTwoNF] in
-/-- Restricting a class `[z]` to an extension `L` embedded by `σ` and applying a character `χ`
-which reads, in `Kˢ`, as the Weil pairing with `T` gives the Kummer class of `a ∈ Lˣ`, provided
-`e₂(z(g), T) = g b / b` on the automorphisms fixing `σ(L)`, for a square root `b` of `σ a`. -/
+/-- Restricting a class $`[z]` to an extension {lean}`L` embedded by {lean}`σ` and applying a
+character {lean}`χ` which reads, in $`K^s`, as the Weil pairing with {lean}`T` gives the Kummer
+class of $`a \in L^x`, provided $`e_2(z(g), T) = g b / b` on the automorphisms fixing $`\sigma(L)`,
+for a square root {lean}`b` of {lean}`σ a`. -/
 -- Stated over an arbitrary extension `L`: the same unfolding over a factor field is much slower.
 private theorem explicitCoeff1_torsionRes_eq_kummerMap (h2 : IsUnit ((2 : ℕ) : K))
     {L : Type*} [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
@@ -225,8 +233,9 @@ private theorem explicitCoeff1_torsionRes_eq_kummerMap (h2 : IsUnit ((2 : ℕ) :
   ext
   simp [absoluteGaloisGroupEquivFixingSubgroup_apply, AlgEquiv.smul_units_def]
 
-/-- **The factorwise images of the descent class.** If `β (σ θ, 0)` is a square root of `σ a`,
-the image of the class of `descentCocycle` at the factor `p` is the Kummer class of `a`. -/
+/-- *The factorwise images of the descent class.* If $`\beta(\sigma(\theta), 0)` is a square root of
+{lean}`σ a`, the image of the class of {name}`descentCocycle` at the factor {lean}`p` is the Kummer
+class of {lean}`a`. -/
 private theorem factorCohomologicalMap_descentCocycle [Fintype (W.TorsionCoeff 2)]
     (h2 : IsUnit ((2 : ℕ) : K)) {β : W.TorsionCoeff 2 → (SeparableClosure K)ˣ}
     (hsq : ∀ (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2), (g • β S) ^ 2 = β (g • S) ^ 2)
@@ -254,9 +263,9 @@ private theorem factorCohomologicalMap_descentCocycle [Fintype (W.TorsionCoeff 2
     (embeddingTorsionCoeff W p σ) (kummerCoeffMapSymm_factorTorsionCharacter W p σ h2)
     ⟨descentCocycle hsq, descentCocycle_mem_Z1 h2 hsq h0 hprod⟩ ha hz
 
-/-- The descent cocycle of square roots `β (σ θ, 0)` of the conjugates `σ (u_p)` of the
-components of a unit `u` of the étale algebra is a class with descent image the square class of
-`u`. -/
+/-- The descent cocycle of square roots $`\beta(\sigma(\theta), 0)` of the conjugates
+$`\sigma (u_p)` of the components of a unit {lean}`u` of the étale algebra is a class with descent
+image the square class of {lean}`u`. -/
 private theorem cohomologicalMap_descentCocycle [Fintype (W.TorsionCoeff 2)]
     (h2 : IsUnit ((2 : ℕ) : K)) {β : W.TorsionCoeff 2 → (SeparableClosure K)ˣ}
     (hsq : ∀ (g : AbsoluteGaloisGroup K) (S : W.TorsionCoeff 2), (g • β S) ^ 2 = β (g • S) ^ 2)
@@ -282,7 +291,7 @@ private theorem cohomologicalMap_descentCocycle [Fintype (W.TorsionCoeff 2)]
         congrArg _ (explicitFactor_mk W p u).symm
 
 /-- The norm of an element of the étale algebra is the product of the conjugates of its components,
-over all the embeddings of the factor fields into `Kˢ`. -/
+over all the embeddings of the factor fields into $`K^s`. -/
 private theorem algebraMap_norm_eq_prod_projFactor [Fintype W.toAffine.f.Factors]
     (u : W.toAffine.A) :
     algebraMap K (SeparableClosure K) (Algebra.norm K u) =
@@ -295,8 +304,9 @@ private theorem algebraMap_norm_eq_prod_projFactor [Fintype W.toAffine.f.Factors
   have := AdjoinRoot.isSeparable_of_separable (WeierstrassCurve.Affine.separable_f W.toAffine) p
   exact algebraMap_norm_eq_prod_algHom K (𝕃 p) _
 
-/-- For a unit `u` of the étale algebra with square norm, square roots `β (σ θ, 0)` of the
-conjugates `σ (u_p)` of its components can be chosen with `∏ β` fixed by `G_K`. -/
+/-- For a unit {lean}`u` of the étale algebra with square norm, square roots
+$`\beta(\sigma(\theta), 0)` of the conjugates $`\sigma (u_p)` of its components can be chosen with
+$`\prod \beta` fixed by $`G_K`. -/
 private theorem exists_descentRoots (h2 : IsUnit ((2 : ℕ) : K)) [Fintype (W.TorsionCoeff 2)]
     (u : W.toAffine.Aˣ) {c : Kˣ} (hc : c ^ 2 = Units.map (Algebra.norm K : W.toAffine.A →* K) u) :
     ∃ β : W.TorsionCoeff 2 → (SeparableClosure K)ˣ,
@@ -351,11 +361,11 @@ private theorem exists_descentRoots (h2 : IsUnit ((2 : ℕ) : K)) [Fintype (W.To
   rw [AlgEquiv.smul_units_def, Units.coe_map]
   rcases sq_eq_sq_iff_eq_or_eq_neg.1 hP with h | h <;> simp [h]
 
-/-- **The image of the cohomological `2`-descent map is the kernel of the norm** (Silverman
-X.1.4): a square class of the étale algebra `K[X] ⧸ (f)` of the `2`-division cubic lies in the
-image of `H¹(G_K, E[2])` exactly when its norm is a square in `K`. Together with
-`TauCeti.TwoDescent.cohomologicalMap_injective` this identifies `H¹(G_K, E[2])` with the kernel of
-the norm. -/
+/-- *The image of the cohomological $`2`-descent map is the kernel of the norm* (Silverman X.1.4): a
+square class of the étale algebra $`K[X] / (f)` of the $`2`-division cubic lies in the image of
+$`H^1(G_K, E[2])` exactly when its norm is a square in {lean}`K`. Together with
+{name}`TauCeti.TwoDescent.cohomologicalMap_injective` this identifies $`H^1(G_K, E[2])` with the
+kernel of the norm. -/
 theorem range_cohomologicalMap_eq_ker_normM (h2 : IsUnit ((2 : ℕ) : K)) :
     (cohomologicalMap W h2).range = W.toAffine.normM.ker := by
   refine le_antisymm (range_cohomologicalMap_le_ker_normM W h2) fun m hm ↦ ?_

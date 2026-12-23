@@ -10,37 +10,41 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TopologicallyFinitelyGenerated
 public import TauCeti.NumberTheory.LocalField.Generation.AbsoluteGaloisGroup
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of local isogeny cokernels
 
-For a nonzero morphism `f : E₁ → E₂` over a finite extension `K` of `ℚ_p`, the quotient
-`E₂(K) / f E₁(K)` is finite, including when `p` divides the degree. This makes its order an
-honest finite local Kummer index, as needed in isogeny descent and the local factors of Cassels'
-isogeny formula.
+For a nonzero morphism $`f : E_1 \to E_2` over a finite extension $`K` of $`\mathbb{Q}_p`, the
+quotient $`E_2(K) / f E_1(K)` is finite, including when $`p` divides the degree. This makes its
+order an honest finite local Kummer index, as needed in isogeny descent and the local factors of
+Cassels' isogeny formula.
 
-The argument uses the Kummer injection into `H¹(G_K, E₁[f])`. The geometric kernel is finite,
-and the absolute Galois group of a finite extension of `ℚ_p` is topologically finitely generated,
-so this degree-one cohomology group is finite. No reduction hypothesis is required. The
-cohomological argument is also stated for a separable isogeny over any field whose absolute
-Galois group is topologically finitely generated.
+The argument uses the Kummer injection into $`H^1(G_K, E_1[f])`. The geometric kernel is finite, and
+the absolute Galois group of a finite extension of $`\mathbb{Q}_p` is topologically finitely
+generated, so this degree-one cohomology group is finite. No reduction hypothesis is required. The
+cohomological argument is also stated for a separable isogeny over any field whose absolute Galois
+group is topologically finitely generated.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.finite_kerCoeff`: a nonzero morphism has finite geometric kernel.
-* `TauCeti.Isogeny.finiteIndex_range_pointMapHom_of_isTopologicallyFinitelyGenerated`: the
+* {forward}`TauCeti.Isogeny.Hom.finite_kerCoeff`: a nonzero morphism has finite geometric kernel.
+* {forward}`TauCeti.Isogeny.finiteIndex_range_pointMapHom_of_isTopologicallyFinitelyGenerated`: the
   cokernel of a separable isogeny is finite when the absolute Galois group is topologically
   finitely generated.
-* `TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom_of_module_finite_padic`: the local
-  cokernel of any nonzero morphism over a finite extension of `ℚ_p` is finite.
-* `TauCeti.Isogeny.Hom.finite_H1_kerCoeff_adicCompletion`: over the completion of a number field
-  at a finite place, the first cohomology of the kernel of a nonzero morphism is finite.
-* `TauCeti.Isogeny.finite_H1_kerCoeff_adicCompletion`: the same for an isogeny, as an instance.
+* {forward}`TauCeti.Isogeny.Hom.finiteIndex_range_pointMapHom_of_module_finite_padic`: the local
+  cokernel of any nonzero morphism over a finite extension of $`\mathbb{Q}_p` is finite.
+* {forward}`TauCeti.Isogeny.Hom.finite_H1_kerCoeff_adicCompletion`: over the completion of a number
+  field at a finite place, the first cohomology of the kernel of a nonzero morphism is finite.
+* {forward}`TauCeti.Isogeny.finite_H1_kerCoeff_adicCompletion`: the same for an isogeny, as an
+  instance.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.4.1),
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.4.1),
   for topological finite generation of local absolute Galois groups.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
@@ -119,8 +123,8 @@ include p
 
 variable [DecidableEq K]
 
-/-- The local Kummer cokernel `E₂(K) / f E₁(K)` is finite for every nonzero morphism over a
-finite compatible extension of `ℚ_p`, even when `p` divides its degree. -/
+/-- The local Kummer cokernel $`E_2(K) / f E_1(K)` is finite for every nonzero morphism over a
+finite compatible extension of $`\mathbb{Q}_p`, even when {lean}`p` divides its degree. -/
 theorem finiteIndex_range_pointMapHom_of_module_finite_padic (hf : f ≠ 0) :
     f.pointMapHom.range.FiniteIndex := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective
@@ -136,9 +140,9 @@ open IsDedekindDomain NumberField
 variable {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
   {W₁ W₂ : WeierstrassCurve (v.adicCompletion K)} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- Over the completion `K_v` of a number field at a finite place, the first cohomology of the
-geometric kernel of a nonzero morphism is finite: `K_v` is a finite extension of `ℚ_p`
-(`IsDedekindDomain.HeightOneSpectrum.finitePadicExtension`), so its absolute Galois group is
+/-- Over the completion $`K_v` of a number field at a finite place, the first cohomology of the
+geometric kernel of a nonzero morphism is finite: $`K_v` is a finite extension of $`\mathbb{Q}_p`
+({name}`IsDedekindDomain.HeightOneSpectrum.finitePadicExtension`), so its absolute Galois group is
 topologically finitely generated. -/
 theorem finite_H1_kerCoeff_adicCompletion (f : Hom W₁.toAffine W₂.toAffine) (hf : f ≠ 0) :
     Finite (H1 (AbsoluteGaloisGroup (v.adicCompletion K)) f.KerCoeff) := by
@@ -156,8 +160,8 @@ namespace TauCeti.Isogeny
 open Hom (ofIsogeny)
 open scoped NumberField
 
-/-- **Finiteness of local cohomology over the completions of a number field**: over the
-completion of a number field at a finite place, `H¹` of the kernel of an isogeny is finite. -/
+/-- *Finiteness of local cohomology over the completions of a number field*: over the
+completion of a number field at a finite place, $`H^1` of the kernel of an isogeny is finite. -/
 instance finite_H1_kerCoeff_adicCompletion {K : Type} [Field K] [NumberField K]
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     {E₁ E₂ : WeierstrassCurve (v.adicCompletion K)} [E₁.IsElliptic] [E₂.IsElliptic]

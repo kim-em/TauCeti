@@ -7,31 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.TautologicalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tautological point is the generic point, pushed along the pullback
 
-The tautological point of an isogeny `φ : W₁ ⟶ W₂` is the point of `W₂` over `F(W₁)` whose
-coordinates are the pullbacks of the two coordinate functions of `W₂`. Those pullbacks are the
-images of the generic coordinates of `W₂` under the function-field map `φ^*`, so the tautological
-point is nothing but the generic point of `W₂` transported along `φ^*` by Mathlib's
-`WeierstrassCurve.Affine.Point.map`.
+The tautological point of an isogeny $`\varphi : W_1 \longrightarrow W_2` is the point of $`W_2`
+over $`F(W_1)` whose coordinates are the pullbacks of the two coordinate functions of $`W_2`. Those
+pullbacks are the images of the generic coordinates of $`W_2` under the function-field map
+$`\varphi^*`, so the tautological point is nothing but the generic point of $`W_2` transported along
+$`\varphi^*` by Mathlib's {name}`WeierstrassCurve.Affine.Point.map`.
 
-The transport is an `AddMonoidHom` and is functorial, so the tautological point of a composite
-`ψ ∘ φ` is the tautological point of `ψ` transported along `φ^*`. This expresses a composite of
-pullbacks as a statement in the group `W₃⁄F(W₁)`, which is how `[m] ∘ [n] = [m n]` is proved in
-`MulByInt/Comp.lean`.
+The transport is an {name}`AddMonoidHom` and is functorial, so the tautological point of a composite
+$`\psi \circ \varphi` is the tautological point of $`\psi` transported along $`\varphi^*`. This
+expresses a composite of pullbacks as a statement in the group $`W_3 / F(W_1)`, which is how
+$`[m] \circ [n] = [m n]` is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Comp`.
 
 ## Main results
 
-* `TauCeti.Isogeny.tautologicalPoint_eq_map_genericPoint`: the tautological point of `φ` is the
-  generic point of `W₂` transported along `φ^*`.
-* `TauCeti.Isogeny.tautologicalPoint_comp`: the tautological point of a composite `ψ ∘ φ` is the
-  tautological point of `ψ` transported along `φ^*`.
+* {forward}`TauCeti.Isogeny.tautologicalPoint_eq_map_genericPoint`: the tautological point of
+  $`\varphi` is the generic point of $`W_2` transported along $`\varphi^*`.
+* {forward}`TauCeti.Isogeny.tautologicalPoint_comp`: the tautological point of a composite
+  $`\psi \circ \varphi` is the tautological point of $`\psi` transported along $`\varphi^*`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
 -/
 
 public section
@@ -52,7 +56,7 @@ namespace Isogeny
 
 variable [W₂.IsElliptic]
 
-/-- **The tautological point is the generic point transported along the pullback.** -/
+/-- *The tautological point is the generic point transported along the pullback.* -/
 @[simp]
 theorem tautologicalPoint_eq_map_genericPoint (φ : Isogeny W₁ W₂) :
     φ.pullback.tautologicalPoint = Point.map φ.fieldPullback (genericPoint W₂) := by
@@ -67,7 +71,7 @@ theorem tautologicalPoint_eq_map_genericPoint (φ : Isogeny W₁ W₂) :
 variable [W₃.IsElliptic]
 
 omit [W₂.IsElliptic] in
-/-- **The tautological point of a composite** is the tautological point of the outer isogeny
+/-- *The tautological point of a composite* is the tautological point of the outer isogeny
 transported along the function-field pullback of the inner isogeny. -/
 -- Not `@[simp]`: `Isogeny.comp_pullback` is itself `@[simp]`, so it rewrites this left-hand side
 -- to `(φ.fieldPullback.comp ψ.pullback).tautologicalPoint` before this rule could fire, and

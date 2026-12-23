@@ -9,28 +9,33 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairi
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.WeilPairing
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing on rational torsion points
 
-For an elliptic curve `W` over an arbitrary field `K` and `m` invertible in `K`, the Weil pairing
-of two `K`-rational `m`-torsion points belongs to `μ_m(K)`. Both points are Galois invariant, so
-Galois equivariance makes their geometric Weil pairing invariant as well. The fixed-field theorem
-for the separable closure descends the value to `K`, including when `K` is imperfect.
+For an elliptic curve $`W` over an arbitrary field $`K` and $`m` invertible in $`K`, the Weil
+pairing of two $`K`-rational $`m`-torsion points belongs to $`\mu_m(K)`. Both points are Galois
+invariant, so Galois equivariance makes their geometric Weil pairing invariant as well. The
+fixed-field theorem for the separable closure descends the value to $`K`, including when $`K` is
+imperfect.
 
-`TauCeti.Isogeny.rationalWeilPairing` packages this descent as an additive bilinear map with
-values in `Additive (rootsOfUnity m K)`. Its comparison with the geometric coefficient pairing
-characterizes it uniquely. It is alternating, commutes with arbitrary field extensions,
-and makes an isogeny adjoint to its dual.
-Over a separably closed base it agrees with the geometric pairing and is nondegenerate.
-Over a general base the rational torsion subgroup can be isotropic.
+{forward}`TauCeti.Isogeny.rationalWeilPairing` packages this descent as an additive bilinear map
+with values in the additive group of $`m`-th roots of unity $`\mu_m(K)`. Its comparison with the
+geometric coefficient pairing characterizes it uniquely. It is alternating, commutes with arbitrary
+field extensions, and makes an isogeny adjoint to its dual. Over a separably closed base it agrees
+with the geometric pairing and is nondegenerate. Over a general base the rational torsion subgroup
+can be isotropic.
 
-The geometric pairing is the divisor construction in `Isogeny/MulByInt/WeilPairing/Basic.lean`;
-no new choices of divisors or functions enter the descent.
+The geometric pairing is the divisor construction in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic`; no new choices
+of divisors or functions enter the descent.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1–2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1–2.
 -/
 
 public section
@@ -145,8 +150,8 @@ section BaseChange
 
 variable {L : Type*} [Field L] [Algebra K L] [DecidableEq L]
 
-/-- The rational Weil pairing commutes with arbitrary field extensions. Here `P'` and `Q'`
-are the images of `P` and `Q` under the usual base-change map on points. -/
+/-- The rational Weil pairing commutes with arbitrary field extensions. Here {lean}`P'` and
+{lean}`Q'` are the images of {lean}`P` and {lean}`Q` under the usual base-change map on points. -/
 theorem rationalWeilPairing_pointMap
     {P Q : W.toAffine.Point[(m : ℤ)]}
     {P' Q' : (W⁄L).toAffine.Point[(m : ℤ)]}
@@ -176,8 +181,8 @@ section Dual
 
 variable {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- An isogeny and its dual are adjoint for the rational Weil pairings over any field.
-The images of the rational torsion points `S` and `T` are specified by `S'` and `T'`. -/
+/-- An isogeny and its dual are adjoint for the rational Weil pairings over any field. The images of
+the rational torsion points {lean}`S` and {lean}`T` are specified by {lean}`S'` and {lean}`T'`. -/
 theorem rationalWeilPairing_eq_rationalWeilPairing_dual (φ : Isogeny W₁.toAffine W₂.toAffine)
     {S : W₁.toAffine.Point[(m : ℤ)]}
     {T : W₂.toAffine.Point[(m : ℤ)]}

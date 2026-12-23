@@ -9,48 +9,54 @@ public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
 public import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cuspidal locus of the universal Weierstrass equation
 
-A Weierstrass equation over a field is smooth or nodal exactly when `c₄` and `Δ` do not both
-vanish: the excluded locus `V(c₄, Δ)` of `Spec ℤ[a₁, a₂, a₃, a₄, a₆]` is the cuspidal locus. Its
-complement `D(c₄) ∪ D(Δ)` is the open subscheme of the Weierstrass atlas whose quotient by the
+A Weierstrass equation over a field is smooth or nodal exactly when $`c_4` and $`\Delta` do not both
+vanish: the excluded locus $`V(c_4, \Delta)` of
+$`\operatorname{Spec} \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` is the cuspidal locus. Its complement
+$`D(c_4) \cup D(\Delta)` is the open subscheme of the Weierstrass atlas whose quotient by the
 coordinate-change group is the compactified moduli stack of stable one-pointed genus-one curves,
-while `D(Δ)` alone gives the smooth locus.
+while $`D(\Delta)` alone gives the smooth locus.
 
-This file shows that the cuspidal locus has codimension two in the atlas, whereas the
-discriminant divisor `V(Δ)` has codimension one. The key input is that `c₄` is irreducible: it
-is linear in `a₄`, with coefficient `-48`, and the remaining part
-`(a₁² + 4a₂)² - 24a₁a₃` is not divisible by `2` or `3`. Since `y² = x³ + 1` has `c₄ = 0` and
-`Δ = -432`, the invariant `c₄` does not divide `Δ`, so `c₄` and `Δ` are relatively prime in the
-unique factorization domain `ℤ[a₁, a₂, a₃, a₄, a₆]`.
+This file shows that the cuspidal locus has codimension two in the atlas, whereas the discriminant
+divisor $`V(\Delta)` has codimension one. The key input is that $`c_4` is irreducible: it is linear
+in $`a_4`, with coefficient $`-48`, and the remaining part $`(a_1^2 + 4a_2)^2 - 24a_1a_3` is not
+divisible by $`2` or $`3`. Since $`y^2 = x^3 + 1` has $`c_4 = 0` and $`\Delta = -432`, the invariant
+$`c_4` does not divide $`\Delta`, so $`c_4` and $`\Delta` are relatively prime in the unique
+factorization domain $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]`.
 
-Relative primality is also the depth-two extension property of the cuspidal locus: a function
-on `D(c₄)`, written `a / c₄ᵐ`, and a function on `D(Δ)`, written `b / Δⁿ`, which agree on the
-overlap come from a polynomial in the Weierstrass coefficients. So a regular function on
-the compactified locus `D(c₄) ∪ D(Δ)` extends over the whole atlas. Every change of variables
-multiplies `c₄` and `Δ` by units, so the ideal `(c₄, Δ)` and hence the cuspidal locus are
-stable under the coordinate-change group (`WeierstrassCurve.span_variableChange_c₄_Δ`, proved
-over any commutative ring in `TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic`).
+Relative primality is also the depth-two extension property of the cuspidal locus: a function on
+$`D(c_4)`, written $`a / c_4^m`, and a function on $`D(\Delta)`, written $`b / \Delta^n`, which
+agree on the overlap come from a polynomial in the Weierstrass coefficients. So a regular function
+on the compactified locus $`D(c_4) \cup D(\Delta)` extends over the whole atlas. Every change of
+variables multiplies $`c_4` and $`\Delta` by units, so the ideal $`(c_4, \Delta)` and hence the
+cuspidal locus are stable under the coordinate-change group
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic")}`WeierstrassCurve.span_variableChange_c₄_Δ`,
+proved over any commutative ring in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic`).
 
 ## Main results
 
-* `WeierstrassCurve.Universal.irreducible_c₄`: the invariant `c₄` of the universal Weierstrass
-  curve is irreducible.
-* `WeierstrassCurve.Universal.isRelPrime_c₄_Δ`: `c₄` and `Δ` are relatively prime.
-* `WeierstrassCurve.Universal.height_span_c₄_Δ`: the cuspidal locus `V(c₄, Δ)` has codimension
-  two.
-* `WeierstrassCurve.Universal.height_span_Δ`: the discriminant divisor `V(Δ)` has codimension
-  one.
-* `WeierstrassCurve.Universal.exists_eq_c₄_pow_mul_and_eq_Δ_pow_mul`: functions on `D(c₄)` and
-  on `D(Δ)` which agree on the overlap extend over the whole atlas.
+* {forward}`WeierstrassCurve.Universal.irreducible_c₄`: the invariant $`c_4` of the universal
+  Weierstrass curve is irreducible.
+* {forward}`WeierstrassCurve.Universal.isRelPrime_c₄_Δ`: $`c_4` and $`\Delta` are relatively prime.
+* {forward}`WeierstrassCurve.Universal.height_span_c₄_Δ`: the cuspidal locus $`V(c_4, \Delta)` has
+  codimension two.
+* {forward}`WeierstrassCurve.Universal.height_span_Δ`: the discriminant divisor $`V(\Delta)` has
+  codimension one.
+* {forward}`WeierstrassCurve.Universal.exists_eq_c₄_pow_mul_and_eq_Δ_pow_mul`: functions on
+  $`D(c_4)` and on $`D(\Delta)` which agree on the overlap extend over the whole atlas.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3.
-* P. Goerss, *Topological modular forms [after Hopkins, Miller, and Lurie]*, Séminaire Bourbaki
+* P. Goerss, _Topological modular forms \[after Hopkins, Miller, and Lurie\]_, Séminaire Bourbaki
   1005 (2009), §3.1.
 -/
 
@@ -64,8 +70,8 @@ namespace Universal
 
 open MvPolynomial
 
-/-- The part `(a₁² + 4a₂)² - 24a₁a₃` of `c₄` not involving `a₄`, as a polynomial in the other
-coefficients. -/
+/-- The part $`(a_1^2 + 4a_2)^2 - 24a_1a_3` of {name}`c₄` not involving {name}`a₄`, as a polynomial
+in the other coefficients. -/
 private def c₄Rest : MvPolynomial {i : Coeff // i ≠ .A₄} ℤ :=
   (X ⟨.A₁, nofun⟩ ^ 2 + 4 * X ⟨.A₂, nofun⟩) ^ 2 -
     24 * X ⟨.A₁, nofun⟩ * X ⟨.A₃, nofun⟩
@@ -75,7 +81,7 @@ private lemma c₄_eq : curve.c₄ = C (-48) * X .A₄ + rename Subtype.val c₄
     map_mul, map_pow, map_ofNat, rename_X, map_neg]
   ring
 
-/-- The part of `c₄` not involving `a₄` is divisible by no prime number. -/
+/-- The part of {name}`c₄` not involving {name}`a₄` is divisible by no prime number. -/
 private lemma isRelPrime_C_c₄Rest {p : ℤ} (hp : Prime p) :
     IsRelPrime (C p) (rename Subtype.val c₄Rest) := by
   refine (((prime_C_iff _).mpr hp).irreducible.isRelPrime_iff_not_dvd).mpr fun h ↦ ?_
@@ -84,8 +90,8 @@ private lemma isRelPrime_C_c₄Rest {p : ℤ} (hp : Prime p) :
     simpa [c₄Rest] using map_dvd (⟨1, 0, 0, 0, 0⟩ : WeierstrassCurve ℤ).specialize h
   exact hp.not_isUnit (isUnit_of_dvd_one this)
 
-/-- The invariant `c₄` of the universal Weierstrass curve is irreducible in
-`ℤ[a₁, a₂, a₃, a₄, a₆]`. -/
+/-- The invariant {name}`c₄` of the universal Weierstrass curve is irreducible in
+$`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]`. -/
 theorem irreducible_c₄ : Irreducible curve.c₄ := by
   classical
   rw [c₄_eq]
@@ -100,7 +106,8 @@ theorem irreducible_c₄ : Irreducible curve.c₄ := by
     exact ((isRelPrime_C_c₄Rest Int.prime_three).mul_left
       (isRelPrime_C_c₄Rest Int.prime_two).pow_left).neg_left
 
-/-- The invariants `c₄` and `Δ` of the universal Weierstrass curve are relatively prime. -/
+/-- The invariants {name}`c₄` and {name}`Δ` of the universal Weierstrass curve are relatively prime.
+-/
 theorem isRelPrime_c₄_Δ : IsRelPrime curve.c₄ curve.Δ := by
   refine irreducible_c₄.isRelPrime_iff_not_dvd.mpr fun h ↦ ?_
   -- The curve `y² = x³ + 1` has `c₄ = 0` and `Δ = -432`.
@@ -108,20 +115,21 @@ theorem isRelPrime_c₄_Δ : IsRelPrime curve.c₄ curve.Δ := by
   rw [specialize_c₄, specialize_Δ] at this
   norm_num [c₄, Δ, b₂, b₄, b₆, b₈] at this
 
-/-- The ideal `(c₄, Δ)` is proper: the cuspidal cubic `y² = x³` lies in the cuspidal locus. -/
+/-- The ideal $`(c_4, \Delta)` is proper: the cuspidal cubic $`y^2 = x^3` lies in the cuspidal
+locus. -/
 private lemma span_c₄_Δ_ne_top : Ideal.span {curve.c₄, curve.Δ} ≠ ⊤ := by
   refine ne_top_of_le_ne_top
     (RingHom.ker_ne_top (⟨0, 0, 0, 0, 0⟩ : WeierstrassCurve ℤ).specialize) ?_
   rw [Ideal.span_le]
   rintro _ (rfl | rfl) <;> simp [c₄, Δ, b₂, b₄, b₆, b₈]
 
-/-- The cuspidal locus `V(c₄, Δ)` of the universal Weierstrass curve has codimension two in
-`Spec ℤ[a₁, a₂, a₃, a₄, a₆]`. -/
+/-- The cuspidal locus $`V(c_4, \Delta)` of the universal Weierstrass curve has codimension two in
+$`\operatorname{Spec} \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]`. -/
 theorem height_span_c₄_Δ : (Ideal.span {curve.c₄, curve.Δ}).height = 2 :=
   Ideal.height_span_pair_eq_two_of_isRelPrime isRelPrime_c₄_Δ span_c₄_Δ_ne_top
 
-/-- The discriminant divisor `V(Δ)` of the universal Weierstrass curve has codimension one in
-`Spec ℤ[a₁, a₂, a₃, a₄, a₆]`. -/
+/-- The discriminant divisor $`V(\Delta)` of the universal Weierstrass curve has codimension one in
+$`\operatorname{Spec} \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]`. -/
 theorem height_span_Δ : (Ideal.span {curve.Δ}).height = 1 := by
   refine Ideal.height_span_singleton_eq_one_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero curve_Δ_ne_zero) fun h ↦ ?_
@@ -130,10 +138,10 @@ theorem height_span_Δ : (Ideal.span {curve.Δ}).height = 1 := by
   rw [specialize_Δ] at this
   simp [Δ, b₂, b₄, b₆, b₈] at this
 
-/-- **Extension across the cuspidal locus.** If a function `a / c₄ᵐ` on `D(c₄)` and a function
-`b / Δⁿ` on `D(Δ)` agree on the overlap, that is `Δⁿ a = c₄ᵐ b`, then both are restrictions of a
-single polynomial `c` in the Weierstrass coefficients. Thus regular functions on the compactified
-locus `D(c₄) ∪ D(Δ)` extend over the whole Weierstrass atlas. -/
+/-- *Extension across the cuspidal locus.* If a function $`a / c_4^m` on $`D(c_4)` and a function
+$`b / \Delta^n` on $`D(\Delta)` agree on the overlap, that is $`\Delta^n a = c_4^m b`, then both are
+restrictions of a single polynomial $`c` in the Weierstrass coefficients. Thus regular functions on
+the compactified locus $`D(c_4) \cup D(\Delta)` extend over the whole Weierstrass atlas. -/
 theorem exists_eq_c₄_pow_mul_and_eq_Δ_pow_mul {m n : ℕ} {a b : MvPolynomial Coeff ℤ}
     (h : curve.Δ ^ n * a = curve.c₄ ^ m * b) :
     ∃ c, a = curve.c₄ ^ m * c ∧ b = curve.Δ ^ n * c := by

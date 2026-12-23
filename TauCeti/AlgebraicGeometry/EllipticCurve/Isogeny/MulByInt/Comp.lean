@@ -8,39 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.MapsInfinity
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Neg
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.GenericPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplication isogenies compose: `[m] ∘ [n] = [m n]`
+# The multiplication isogenies compose: $`[m] \circ [n] = [m n]`
 
-On an elliptic curve `W`, the multiplication isogeny `[n]` is defined for those `n` whose
-division polynomial `ψₙ` does not vanish at the generic point — by
-`psiFunctionField_ne_zero_of_Δ_ne_zero`, every `n ≠ 0`. For such integers this file proves
-`[m] ∘ [n] = [m n]`, together with the degenerate cases `[1] = id` and `[-1] = negIsogeny`, and
-that `[m] = [n]` only if `m = n`. Each identity carries the `ψ`-nonvanishing hypotheses it needs;
-the two composition laws are recorded a second time in the `mulByIntIsogenyOfNeZero` form, where
-the hypothesis on the composite index — `m n`, resp. `-n` — is discharged from the discriminant
+On an elliptic curve $`W`, the multiplication isogeny $`[n]` is defined for those $`n` whose
+division polynomial $`\psi_n` does not vanish at the generic point — by
+{name (full := TauCeti.Isogeny.psiFunctionField_ne_zero_of_Δ_ne_zero)}`psiFunctionField_ne_zero_of_Δ_ne_zero`,
+every $`n \ne 0`. For such integers this file proves $`[m] \circ [n] = [m n]`, together with the
+degenerate cases $`[1] = \operatorname{id}` and $`[-1]` =
+{name (full := TauCeti.Isogeny.negIsogeny)}`negIsogeny`, and that $`[m] = [n]` only if $`m = n`.
+Each identity carries the $`\psi`-nonvanishing hypotheses it needs; the two composition laws are
+recorded a second time in the
+{name (full := TauCeti.Isogeny.mulByIntIsogenyOfNeZero)}`mulByIntIsogenyOfNeZero` form, where the
+hypothesis on the composite index — $`m n`, resp. $`-n` — is discharged from the discriminant
 instead of assumed.
 
-`[0]` is not among the isogenies compared: `ψ₀ = 0`, so `mulByIntIsogeny` is undefined there,
-and the distinctness statements range only over the integers at which `[·]` is defined.
+$`[0]` is not among the isogenies compared: $`\psi_0 = 0`, so
+{name (full := TauCeti.Isogeny.mulByIntIsogeny)}`mulByIntIsogeny` is undefined there, and the
+distinctness statements range only over the integers at which $`[\cdot]` is defined.
 
-Distinctness rests on the generic point of `W` having infinite order, as established in
-`MulByInt/GenericPoint.lean`.
+Distinctness rests on the generic point of $`W` having infinite order, as established in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.GenericPoint`.
 
 ## Main results
 
-* `TauCeti.Isogeny.mulByIntIsogeny_one`: `[1]` is the identity isogeny.
-* `TauCeti.Isogeny.mulByIntIsogeny_comp_mulByIntIsogeny` and
-  `TauCeti.Isogeny.mulByIntIsogenyOfNeZero_comp_mulByIntIsogenyOfNeZero`: `[m] ∘ [n] = [m n]`.
-* `TauCeti.Isogeny.mulByIntIsogeny_neg_one`: `[-1]` is `negIsogeny`.
-* `TauCeti.Isogeny.negIsogeny_comp_mulByIntIsogeny` and
-  `TauCeti.Isogeny.negIsogeny_comp_mulByIntIsogenyOfNeZero`: `[-n]` is `[n]` followed by
-  negation, the case `m = -1` of the composition law.
-* `TauCeti.Isogeny.mulByIntIsogeny_inj`: `[m] = [n]` exactly when `m = n`.
+* {forward}`TauCeti.Isogeny.mulByIntIsogeny_one`: $`[1]` is the identity isogeny.
+* {forward}`TauCeti.Isogeny.mulByIntIsogeny_comp_mulByIntIsogeny` and
+  {forward}`TauCeti.Isogeny.mulByIntIsogenyOfNeZero_comp_mulByIntIsogenyOfNeZero`:
+  $`[m] \circ [n] = [m n]`.
+* {forward}`TauCeti.Isogeny.mulByIntIsogeny_neg_one`: $`[-1]` is
+  {name (full := TauCeti.Isogeny.negIsogeny)}`negIsogeny`.
+* {forward}`TauCeti.Isogeny.negIsogeny_comp_mulByIntIsogeny` and
+  {forward}`TauCeti.Isogeny.negIsogeny_comp_mulByIntIsogenyOfNeZero`: $`[-n]` is $`[n]` followed by
+  negation, the case $`m = -1` of the composition law.
+* {forward}`TauCeti.Isogeny.mulByIntIsogeny_inj`: $`[m] = [n]` exactly when $`m = n`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 and III.6.
 -/
 
 -- Every identity below is proved by comparing tautological points rather than by composing the
@@ -62,7 +71,7 @@ namespace Isogeny
 
 variable [W.IsElliptic]
 
-/-- **`[1]` is the identity isogeny.** -/
+/-- *$`[1]` is the identity isogeny.* -/
 @[simp]
 theorem mulByIntIsogeny_one (h₁ : psiFunctionField W 1 ≠ 0) :
     mulByIntIsogeny W h₁ = Isogeny.id W :=
@@ -70,7 +79,7 @@ theorem mulByIntIsogeny_one (h₁ : psiFunctionField W 1 ≠ 0) :
     rw [mulByIntIsogeny_pullback, tautologicalPoint_mulByIntPullback, Isogeny.id_pullback,
       CoordinatePullback.tautologicalPoint_id, one_zsmul]))
 
-/-- **Multiplication isogenies compose:** `[m] ∘ [n] = [m n]`. -/
+/-- *Multiplication isogenies compose:* $`[m] \circ [n] = [m n]`. -/
 @[simp]
 theorem mulByIntIsogeny_comp_mulByIntIsogeny {m n : ℤ}
     (hm : psiFunctionField W m ≠ 0) (hn : psiFunctionField W n ≠ 0)
@@ -81,8 +90,8 @@ theorem mulByIntIsogeny_comp_mulByIntIsogeny {m n : ℤ}
       map_zsmul, map_mulByIntIsogeny_genericPoint, mulByIntIsogeny_pullback,
       tautologicalPoint_mulByIntPullback, smul_smul]))
 
-/-- **`[m] ∘ [n] = [m n]` for nonzero `m` and `n`**, the non-vanishing hypotheses discharged from
-the discriminant as in `mulByIntIsogenyOfNeZero`. -/
+/-- *$`[m] \circ [n] = [m n]` for nonzero {lean}`m` and {lean}`n`*, the non-vanishing hypotheses
+discharged from the discriminant as in {name}`mulByIntIsogenyOfNeZero`. -/
 -- Compute the product before commuting the two multiplication isogenies.
 @[simp 1100]
 theorem mulByIntIsogenyOfNeZero_comp_mulByIntIsogenyOfNeZero {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) :
@@ -90,7 +99,7 @@ theorem mulByIntIsogenyOfNeZero_comp_mulByIntIsogenyOfNeZero {m n : ℤ} (hm : m
       mulByIntIsogenyOfNeZero W (mul_ne_zero hm hn) :=
   mulByIntIsogeny_comp_mulByIntIsogeny W _ _ _
 
-/-- **`[-1]` is the negation isogeny.** -/
+/-- *$`[-1]` is the negation isogeny.* -/
 @[simp]
 theorem mulByIntIsogeny_neg_one (h : psiFunctionField W (-1) ≠ 0) :
     mulByIntIsogeny W h = negIsogeny W :=
@@ -98,8 +107,8 @@ theorem mulByIntIsogeny_neg_one (h : psiFunctionField W (-1) ≠ 0) :
     rw [mulByIntIsogeny_pullback, tautologicalPoint_mulByIntPullback, negIsogeny_pullback,
       tautologicalPoint_negPullback, neg_one_zsmul]))
 
-/-- **`[-n]` is `[n]` followed by negation**: the case `m = -1` of `[m] ∘ [n] = [m n]`, read
-through `[-1] = negIsogeny`. -/
+/-- *$`[-n]` is $`[n]` followed by negation*: the case $`m = -1` of $`[m] \circ [n] = [m n]`, read
+through $`[-1]` = {name (full := TauCeti.Isogeny.negIsogeny)}`negIsogeny`. -/
 @[simp]
 theorem negIsogeny_comp_mulByIntIsogeny {n : ℤ} (hn : psiFunctionField W n ≠ 0)
     (hneg : psiFunctionField W (-n) ≠ 0) :
@@ -110,8 +119,8 @@ theorem negIsogeny_comp_mulByIntIsogeny {n : ℤ} (hn : psiFunctionField W n ≠
   rw [← mulByIntIsogeny_neg_one W hone, mulByIntIsogeny_comp_mulByIntIsogeny W hone hn hmul]
   simp_rw [← neg_one_mul n]
 
-/-- **`[-n]` is `[n]` followed by negation, for nonzero `n`**, the non-vanishing hypotheses
-discharged from the discriminant as in `mulByIntIsogenyOfNeZero`. -/
+/-- *$`[-n]` is $`[n]` followed by negation, for nonzero {lean}`n`*, the non-vanishing hypotheses
+discharged from the discriminant as in {name}`mulByIntIsogenyOfNeZero`. -/
 -- Compute negation before commuting it with the multiplication isogeny.
 @[simp 1100]
 theorem negIsogeny_comp_mulByIntIsogenyOfNeZero {n : ℤ} (hn : n ≠ 0) :
@@ -119,8 +128,8 @@ theorem negIsogeny_comp_mulByIntIsogenyOfNeZero {n : ℤ} (hn : n ≠ 0) :
       mulByIntIsogenyOfNeZero W (neg_ne_zero.2 hn) :=
   negIsogeny_comp_mulByIntIsogeny W _ _
 
-/-- **The multiplication isogenies are pairwise distinct**: `[m] = [n]` exactly when `m = n`, for
-the integers `m`, `n` at which `[·]` is defined. -/
+/-- *The multiplication isogenies are pairwise distinct*: $`[m] = [n]` exactly when $`m = n`, for
+the integers {lean}`m`, {lean}`n` at which $`[\cdot]` is defined. -/
 @[simp]
 theorem mulByIntIsogeny_inj {m n : ℤ} (hm : psiFunctionField W m ≠ 0)
     (hn : psiFunctionField W n ≠ 0) :

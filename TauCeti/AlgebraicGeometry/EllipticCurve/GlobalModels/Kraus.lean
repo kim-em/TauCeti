@@ -15,68 +15,70 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.NumberTheory.DedekindDomain.FiniteApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kraus's criterion: which pairs of invariants come from an integral equation
 
-A pair `(c₄, c₆)` in a field `K` where `2` and `3` are invertible, with `c₄³ ≠ c₆²`, is the
-pair of `c`-invariants of exactly one Weierstrass equation up to a change of variables with
-`u = 1`, namely `ofCInvariants c₄ c₆ : y² = x³ - (c₄/48)x - c₆/864`. Given a commutative ring
-`R` with an algebra map to `K` — a localisation `𝒪_{K,v}` of a ring of integers, in the
-application — the question
-Kraus answers is a different one: is there an equation whose coefficients come from `R` and whose
-invariants are `c₄` and `c₆` **on the nose**? Integrality of `c₄`, `c₆` and `Δ` is necessary but
-not sufficient, and what is missing is visible only at the residue characteristics `2` and `3`,
-where the coefficients `a₁`, `a₂`, `a₃` of the sought equation have to absorb the denominators of
-`ofCInvariants c₄ c₆`.
+A pair $`(c_4, c_6)` in a field $`K` where $`2` and $`3` are invertible, with $`c_4^3 \ne c_6^2`, is
+the pair of $`c`-invariants of exactly one Weierstrass equation up to a change of variables with
+$`u = 1`, namely $`\operatorname{ofCInvariants}(c_4, c_6) : y^2 = x^3 - (c_4/48)x - c_6/864`. Given
+a commutative ring $`R` with an algebra map to $`K` — a localisation $`\mathcal{O}_{K,v}` of a ring
+of integers, in the application — the question Kraus answers is a different one: is there an
+equation whose coefficients come from $`R` and whose invariants are $`c_4` and $`c_6` *on the nose*?
+Integrality of $`c_4`, $`c_6` and $`\Delta` is necessary but not sufficient, and what is missing is
+visible only at the residue characteristics $`2` and $`3`, where the coefficients $`a_1`, $`a_2`,
+$`a_3` of the sought equation have to absorb the denominators of
+$`\operatorname{ofCInvariants}(c_4, c_6)`.
 
-This file states that obstruction as Kraus's local condition and proves it exact: over a local
-ring the condition holds precisely when an integral equation with those invariants exists. Over a
-Dedekind domain `O` with fraction field `K` the local conditions at all height-one primes are
-then shown to patch: they hold everywhere exactly when a single equation with coefficients in `O`
-has invariants `c₄` and `c₆`.
-Because every equation is the `(b₂/12, a₁/2, a₃/2)`-transform of the canonical one
-(`WeierstrassCurve.smul_ofCInvariants`), the auxiliary data of the criterion is a candidate for
-those coefficients — a single `b₂` above `3`, where completing the square is free, and a pair
-`(a₁, a₃)` above `2`, where completing the cube is free.
+This file states that obstruction as Kraus's local condition and proves it exact: over a local ring
+the condition holds precisely when an integral equation with those invariants exists. Over a
+Dedekind domain $`O` with fraction field $`K` the local conditions at all height-one primes are then
+shown to patch: they hold everywhere exactly when a single equation with coefficients in $`O` has
+invariants $`c_4` and $`c_6`. Because every equation is the $`(b_2/12, a_1/2, a_3/2)`-transform of
+the canonical one ({name}`WeierstrassCurve.smul_ofCInvariants`), the auxiliary data of the criterion
+is a candidate for those coefficients — a single $`b_2` above $`3`, where completing the square is
+free, and a pair $`(a_1, a_3)` above $`2`, where completing the cube is free.
 
 ## Main definitions
 
-* `TauCeti.HasKrausThreeWitness`: some `b₂ ∈ R` makes the `(b₂/12, 0, 0)`-transform of
-  `ofCInvariants c₄ c₆` integral.
-* `TauCeti.HasKrausTwoWitness`: some `a₁, a₃ ∈ R` make the `(a₁²/12, a₁/2, a₃/2)`-transform of
-  `ofCInvariants c₄ c₆` integral. Each triple specialises the general prescription
-  `(b₂/12, a₁/2, a₃/2)`: the three-witness sets `a₁ = a₃ = 0`, while the two-witness sets
-  `a₂ = 0`, so `b₂ = a₁²`.
-* `TauCeti.KrausLocalCondition`: integrality of `c₄` and `c₆`, nonvanishing of `Δ`, and the two
-  witness conditions, each imposed only when the corresponding numeral is a nonunit. Integrality
-  of `Δ` follows (`TauCeti.KrausLocalCondition.exists_Δ`).
-* `TauCeti.KrausGlobalCondition`: Kraus's local condition at the localisation of a Dedekind
+* {forward}`TauCeti.HasKrausThreeWitness`: some $`b_2 \in R` makes the $`(b_2/12, 0, 0)`-transform
+  of $`\operatorname{ofCInvariants}(c_4, c_6)` integral.
+* {forward}`TauCeti.HasKrausTwoWitness`: some $`a_1, a_3 \in R` make the
+  $`(a_1^2/12, a_1/2, a_3/2)`-transform of $`\operatorname{ofCInvariants}(c_4, c_6)` integral. Each
+  triple specialises the general prescription $`(b_2/12, a_1/2, a_3/2)`: the three-witness sets
+  $`a_1 = a_3 = 0`, while the two-witness sets $`a_2 = 0`, so $`b_2 = a_1^2`.
+* {forward}`TauCeti.KrausLocalCondition`: integrality of $`c_4` and $`c_6`, nonvanishing of
+  $`\Delta`, and the two witness conditions, each imposed only when the corresponding numeral is a
+  nonunit. Integrality of $`\Delta` follows ({forward}`TauCeti.KrausLocalCondition.exists_Δ`).
+* {forward}`TauCeti.KrausGlobalCondition`: Kraus's local condition at the localisation of a Dedekind
   domain at every height-one prime.
 
 ## Main results
 
-* `TauCeti.krausLocalCondition_iff_exists_integralModel`: over a local ring the condition holds
-  exactly when some Weierstrass equation with coefficients in `R` has `c`-invariants `c₄` and
-  `c₆` and nonzero discriminant.
-* `TauCeti.isIntegral_ofCInvariants`: where `6` is a unit and `c₄`, `c₆` lie in the image of `R`,
-  the canonical equation is itself integral, so no auxiliary data is needed;
-* `TauCeti.krausLocalCondition_of_isUnit_six`: consequently the condition is automatic there,
-  given only the integrality and nonvanishing of the invariants.
-* `TauCeti.krausGlobalCondition_iff_exists_integralModel`: over a Dedekind domain with at least
-  one height-one prime, the global condition holds exactly when some Weierstrass equation with
-  coefficients in `O` has `c`-invariants `c₄` and `c₆` and nonzero discriminant.
+* {forward}`TauCeti.krausLocalCondition_iff_exists_integralModel`: over a local ring the condition
+  holds exactly when some Weierstrass equation with coefficients in $`R` has $`c`-invariants $`c_4`
+  and $`c_6` and nonzero discriminant.
+* {forward}`TauCeti.isIntegral_ofCInvariants`: where $`6` is a unit and $`c_4`, $`c_6` lie in the
+  image of $`R`, the canonical equation is itself integral, so no auxiliary data is needed;
+* {forward}`TauCeti.krausLocalCondition_of_isUnit_six`: consequently the condition is automatic
+  there, given only the integrality and nonvanishing of the invariants.
+* {forward}`TauCeti.krausGlobalCondition_iff_exists_integralModel`: over a Dedekind domain with at
+  least one height-one prime, the global condition holds exactly when some Weierstrass equation with
+  coefficients in $`O` has $`c`-invariants $`c_4` and $`c_6` and nonzero discriminant.
 
 ## Patching the local witnesses
 
-Every witness is a change of variables `(B/12, A/2, G/2)` with `u = 1` and `A, B, G` in the local
+Every witness is a change of variables $`(B/12, A/2, G/2)` with $`u = 1` and $`A, B, G` in the local
 ring. Two such triples give the same integrality as soon as the second is congruent to the first
-modulo `12`, after the correction `G ↦ G + A·(b - B)/12` of the last entry. The change of
-variables between the two transforms is then `((b - B)/12, (a - A)/2, (g - G - A(b - B)/12)/2)`,
-which has coefficients in the local ring. A single modulus therefore serves the primes above `2`
-and above `3` alike, and at the remaining primes `12` is a unit. Approximating the local
-`A`, `B` and the corrected `G` modulo `12` by elements of `O`
-(`TauCeti.DedekindDomain.exists_forall_sub_mem_span_singleton_localizationAtPrime`) produces
+modulo $`12`, after the correction $`G \mapsto G + A\cdot(b - B)/12` of the last entry. The change
+of variables between the two transforms is then $`((b - B)/12, (a - A)/2, (g - G - A(b - B)/12)/2)`,
+which has coefficients in the local ring. A single modulus therefore serves the primes above $`2`
+and above $`3` alike, and at the remaining primes $`12` is a unit. Approximating the local $`A`,
+$`B` and the corrected $`G` modulo $`12` by elements of $`O`
+({name}`TauCeti.DedekindDomain.exists_forall_sub_mem_span_singleton_localizationAtPrime`) produces
 one global change of variables.
 
 ## Provenance
@@ -86,7 +88,7 @@ reduction to a single change of variables off the canonical equation is this fil
 
 ## References
 
-* A. Kraus, *Quelques remarques à propos des invariants `c₄`, `c₆` et `Δ` d'une courbe
+* A. Kraus, *Quelques remarques à propos des invariants $`c_4`, $`c_6` et $`\Delta` d'une courbe
   elliptique*, Acta Arith. 54 (1989), 75–80.
 -/
 
@@ -98,54 +100,57 @@ open WeierstrassCurve
 
 variable (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K] (c₄ c₆ : K)
 
-/-- **Kraus's witness above `3`**: some `b₂ ∈ R` for which the `(b₂/12, 0, 0)`-transform of the
-canonical equation `ofCInvariants c₄ c₆` has all its coefficients in `R`. This is the auxiliary
-datum the criterion requires at a residue characteristic `3`, where a change of variables over
-`R` can make `a₁` and `a₃` vanish and `b₂ = 4a₂` is the only remaining coefficient. -/
+/-- *Kraus's witness above $`3`*: some $`b_2 \in R` for which the $`(b_2/12, 0, 0)`-transform of the
+canonical equation {lean}`ofCInvariants c₄ c₆` has all its coefficients in {lean}`R`. This is the
+auxiliary datum the criterion requires at a residue characteristic $`3`, where a change of variables
+over {lean}`R` can make {name}`a₁` and {name}`a₃` vanish and $`b_2 = 4a_2` is the only remaining
+coefficient. -/
 def HasKrausThreeWitness : Prop :=
   ∃ b₂ : R,
     ((⟨1, algebraMap R K b₂ / 12, 0, 0⟩ : VariableChange K) • ofCInvariants c₄ c₆).IsIntegral R
 
-/-- **Kraus's witness above `2`**: some `a₁, a₃ ∈ R` for which the `(a₁²/12, a₁/2, a₃/2)`-transform
-of the canonical equation `ofCInvariants c₄ c₆` has all its coefficients in `R`. This is the
-auxiliary datum the criterion requires at a residue characteristic `2`, where a change of
-variables over `R` can make `a₂` vanish, so that `b₂ = a₁²`; the triple is the case `b₂ = a₁²` of
-the general prescription `(b₂/12, a₁/2, a₃/2)`. -/
+/-- *Kraus's witness above $`2`*: some $`a_1, a_3 \in R` for which the
+$`(a_1^2/12, a_1/2, a_3/2)`-transform of the canonical equation {lean}`ofCInvariants c₄ c₆` has all
+its coefficients in {lean}`R`. This is the auxiliary datum the criterion requires at a residue
+characteristic $`2`, where a change of variables over {lean}`R` can make {name}`a₂` vanish, so that
+$`b_2 = a_1^2`; the triple is the case $`b_2 = a_1^2` of the general prescription
+$`(b_2/12, a_1/2, a_3/2)`. -/
 def HasKrausTwoWitness : Prop :=
   ∃ a₁ a₃ : R, ((⟨1, algebraMap R K a₁ ^ 2 / 12, algebraMap R K a₁ / 2,
     algebraMap R K a₃ / 2⟩ : VariableChange K) • ofCInvariants c₄ c₆).IsIntegral R
 
-/-- **Kraus's local condition on a pair of invariants.** The first three fields ask that `c₄` and
-`c₆` lie in `R` and that the discriminant of the canonical equation is nonzero; the last two are
-the auxiliary data, each demanded only at the residue characteristic it concerns. Integrality of
-the discriminant is a consequence (`TauCeti.KrausLocalCondition.exists_Δ`): where `2` and `3`
-are units so is `1728`, and otherwise a witness is an integral equation with the same
-discriminant.
+/-- *Kraus's local condition on a pair of invariants.* The first three fields ask that {name}`c₄`
+and {name}`c₆` lie in {lean}`R` and that the discriminant of the canonical equation is nonzero; the
+last two are the auxiliary data, each demanded only at the residue characteristic it concerns.
+Integrality of the discriminant is a consequence ({forward}`TauCeti.KrausLocalCondition.exists_Δ`):
+where $`2` and $`3` are units so is $`1728`, and otherwise a witness is an integral equation with
+the same discriminant.
 
-The structure is stated over any `R` and `K`. Where `2` and `3` are invertible in `K` the first
-three fields are exactly what an integral equation with these invariants forces: that is how the
-`←` direction of `TauCeti.krausLocalCondition_iff_exists_integralModel` obtains them, and it is
-why that direction needs the hypothesis, since without it a pair of `c`-invariants need not
-determine the discriminant (`WeierstrassCurve.Δ_eq_of_c₄_eq_of_c₆_eq` asks for `1728` to be
-regular). Where `2` and `3` are both units in `R` the last two fields are vacuous, which is
-`TauCeti.krausLocalCondition_of_isUnit_six`. -/
+The structure is stated over any {lean}`R` and {lean}`K`. Where $`2` and $`3` are invertible in
+{lean}`K` the first three fields are exactly what an integral equation with these invariants forces:
+that is how the $`\leftarrow` direction of
+{forward}`TauCeti.krausLocalCondition_iff_exists_integralModel` obtains them, and it is why that
+direction needs the hypothesis, since without it a pair of $`c`-invariants need not determine the
+discriminant ({name}`WeierstrassCurve.Δ_eq_of_c₄_eq_of_c₆_eq` asks for $`1728` to be regular). Where
+$`2` and $`3` are both units in {lean}`R` the last two fields are vacuous, which is
+{forward}`TauCeti.krausLocalCondition_of_isUnit_six`. -/
 structure KrausLocalCondition : Prop where
-  /-- `c₄` lies in `R`. -/
+  /-- {name}`c₄` lies in {lean}`R`. -/
   exists_c₄ : ∃ x : R, algebraMap R K x = c₄
-  /-- `c₆` lies in `R`. -/
+  /-- {name}`c₆` lies in {lean}`R`. -/
   exists_c₆ : ∃ x : R, algebraMap R K x = c₆
   /-- the pair is nonsingular. -/
   Δ_ne_zero : (ofCInvariants c₄ c₆).Δ ≠ 0
-  /-- above `2`, a witness. -/
+  /-- above $`2`, a witness. -/
   hasKrausTwoWitness : ¬IsUnit (2 : R) → HasKrausTwoWitness R c₄ c₆
-  /-- above `3`, a witness. -/
+  /-- above $`3`, a witness. -/
   hasKrausThreeWitness : ¬IsUnit (3 : R) → HasKrausThreeWitness R c₄ c₆
 
 variable {R c₄ c₆}
 
-/-- **Where `6` is a unit an integral pair of invariants already gives an integral canonical
-equation.** Its two coefficients are `-c₄/48` and `-c₆/864`, so once `c₄` and `c₆` lie in the
-image of `R` so do these, because `48` and `864` are units as soon as `6` is. -/
+/-- *Where $`6` is a unit an integral pair of invariants already gives an integral canonical
+equation.* Its two coefficients are $`-c_4/48` and $`-c_6/864`, so once {name}`c₄` and {name}`c₆`
+lie in the image of {lean}`R` so do these, because $`48` and $`864` are units as soon as $`6` is. -/
 theorem isIntegral_ofCInvariants (h6 : IsUnit (6 : R)) (h₄ : ∃ x : R, algebraMap R K x = c₄)
     (h₆ : ∃ x : R, algebraMap R K x = c₆) : (ofCInvariants c₄ c₆).IsIntegral R := by
   obtain ⟨u₄, hu₄⟩ : IsUnit (48 : R) := isUnit_of_dvd_unit ⟨27, by norm_num⟩ (h6.pow 4)
@@ -157,9 +162,10 @@ theorem isIntegral_ofCInvariants (h6 : IsUnit (6 : R)) (h₄ : ∃ x : R, algebr
   · rw [ofCInvariants_a₄, map_mul, map_neg, hx₄, map_units_inv, hu₄, map_ofNat, div_eq_mul_inv]
   · rw [ofCInvariants_a₆, map_mul, map_neg, hx₆, map_units_inv, hu₆, map_ofNat, div_eq_mul_inv]
 
-/-- **The discriminant `(c₄³ - c₆²)/1728` lies in `R` under Kraus's condition.** Where `2` and
-`3` are units of `R` so is `1728` and the canonical equation is integral; otherwise a witness is
-an integral equation with the same discriminant, its change of variables having `u = 1`. -/
+/-- *The discriminant $`(c_4^3 - c_6^2)/1728` lies in {lean}`R` under Kraus's condition.* Where $`2`
+and $`3` are units of {lean}`R` so is $`1728` and the canonical equation is integral; otherwise a
+witness is an integral equation with the same discriminant, its change of variables having $`u = 1`.
+-/
 theorem KrausLocalCondition.exists_Δ (h : KrausLocalCondition R c₄ c₆) :
     ∃ x : R, algebraMap R K x = (ofCInvariants c₄ c₆).Δ := by
   by_cases h2 : IsUnit (2 : R)
@@ -177,8 +183,8 @@ theorem KrausLocalCondition.exists_Δ (h : KrausLocalCondition R c₄ c₆) :
       algebraMap R K a₁ / 2, algebraMap R K a₃ / 2⟩ : VariableChange K) • ofCInvariants c₄ c₆)
     exact ⟨x, by simpa [variableChange_Δ] using hx⟩
 
-/-- **Away from the residue characteristics `2` and `3` Kraus's condition carries no auxiliary
-content**: an integral, nonsingular pair of invariants satisfies it outright, because the
+/-- *Away from the residue characteristics $`2` and $`3` Kraus's condition carries no auxiliary
+content*: an integral, nonsingular pair of invariants satisfies it outright, because the
 canonical equation is then already integral and both witness fields are vacuous. -/
 theorem krausLocalCondition_of_isUnit_six (h6 : IsUnit (6 : R))
     (h₄ : ∃ x : R, algebraMap R K x = c₄) (h₆ : ∃ x : R, algebraMap R K x = c₆)
@@ -193,8 +199,8 @@ variable (O : Type*) [CommRing O] [IsDedekindDomain O] [Algebra O K] [IsFraction
 
 open IsDedekindDomain
 
-/-- **Kraus's global condition on a pair of invariants**: Kraus's local condition holds over the
-localisation of the Dedekind domain `O` at every height-one prime. -/
+/-- *Kraus's global condition on a pair of invariants*: Kraus's local condition holds over the
+localisation of the Dedekind domain {lean}`O` at every height-one prime. -/
 def KrausGlobalCondition (c₄ c₆ : K) : Prop :=
   ∀ v : HeightOneSpectrum O, KrausLocalCondition (Localization.AtPrime v.asIdeal) c₄ c₆
 
@@ -208,8 +214,8 @@ theorem krausGlobalCondition_iff : KrausGlobalCondition O c₄ c₆ ↔
 
 variable [Invertible (2 : K)] [Invertible (3 : K)]
 
-/-- A pair realised by an integral equation with `a₂ = 0` has a two-witness: the equation is the
-`(a₁²/12, a₁/2, a₃/2)`-transform of the canonical one. -/
+/-- A pair realised by an integral equation with $`a_2 = 0` has a two-witness: the equation is the
+$`(a_1^2/12, a_1/2, a_3/2)`-transform of the canonical one. -/
 private theorem hasKrausTwoWitness_of_baseChange (V : WeierstrassCurve R) (ha₂ : V.a₂ = 0)
     (h₄ : (V⁄K).c₄ = c₄) (h₆ : (V⁄K).c₆ = c₆) : HasKrausTwoWitness R c₄ c₆ := by
   subst h₄; subst h₆
@@ -225,8 +231,8 @@ private theorem hasKrausTwoWitness_of_baseChange (V : WeierstrassCurve R) (ha₂
   rw [hC, smul_ofCInvariants]
   exact ⟨V, rfl⟩
 
-/-- A pair realised by an integral equation with `a₁ = a₃ = 0` has a three-witness: the equation
-is the `(b₂/12, 0, 0)`-transform of the canonical one. -/
+/-- A pair realised by an integral equation with $`a_1 = a_3 = 0` has a three-witness: the equation
+is the $`(b_2/12, 0, 0)`-transform of the canonical one. -/
 private theorem hasKrausThreeWitness_of_baseChange (V : WeierstrassCurve R) (ha₁ : V.a₁ = 0)
     (ha₃ : V.a₃ = 0) (h₄ : (V⁄K).c₄ = c₄) (h₆ : (V⁄K).c₆ = c₆) : HasKrausThreeWitness R c₄ c₆ := by
   subst h₄; subst h₆
@@ -241,7 +247,7 @@ private theorem hasKrausThreeWitness_of_baseChange (V : WeierstrassCurve R) (ha�
   exact ⟨V, rfl⟩
 
 /-- Reading the conclusion of the criterion off a witness: a transform of the canonical equation
-with `u = 1` keeps its invariants. -/
+with $`u = 1` keeps its invariants. -/
 private theorem exists_integralModel_of_isIntegral_smul {r s t : K}
     (h : ((⟨1, r, s, t⟩ : VariableChange K) • ofCInvariants c₄ c₆).IsIntegral R)
     (hΔ : (ofCInvariants c₄ c₆).Δ ≠ 0) :
@@ -249,13 +255,14 @@ private theorem exists_integralModel_of_isIntegral_smul {r s t : K}
   ⟨_, h, by simp [variableChange_c₄], by simp [variableChange_c₆], by
     simpa [variableChange_Δ] using hΔ⟩
 
-/-- **Kraus's local criterion.** For a local ring `R` with an algebra map to a field `K` in which
-`2` and `3` are invertible, the pair `(c₄, c₆)` is the pair of `c`-invariants of a nonsingular
-Weierstrass equation with coefficients in `R` exactly when Kraus's local condition holds.
+/-- *Kraus's local criterion.* For a local ring {lean}`R` with an algebra map to a field {lean}`K`
+in which $`2` and $`3` are invertible, the pair $`(c_4, c_6)` is the pair of $`c`-invariants of a
+nonsingular Weierstrass equation with coefficients in {lean}`R` exactly when Kraus's local condition
+holds.
 
-The correspondence is concrete in both directions: a witness of `KrausLocalCondition` is a change
-of variables carrying `ofCInvariants c₄ c₆` to an equation with coefficients in `R`, and that
-transform is the model the equivalence produces. -/
+The correspondence is concrete in both directions: a witness of {name}`KrausLocalCondition` is a
+change of variables carrying {lean}`ofCInvariants c₄ c₆` to an equation with coefficients in
+{lean}`R`, and that transform is the model the equivalence produces. -/
 theorem krausLocalCondition_iff_exists_integralModel [IsLocalRing R] :
     KrausLocalCondition R c₄ c₆ ↔
       ∃ W : WeierstrassCurve K, W.IsIntegral R ∧ W.c₄ = c₄ ∧ W.c₆ = c₆ ∧ W.Δ ≠ 0 := by
@@ -303,10 +310,10 @@ theorem krausLocalCondition_iff_exists_integralModel [IsLocalRing R] :
 
 /-! ### Kraus's global criterion -/
 
-/-- **Every local witness is a change of variables `(B/12, A/2, G/2)`.** Under Kraus's local
-condition over a local ring, some such triple, with `A`, `B`, `G` in `R`, carries the canonical
-equation to an integral one. These entries can be taken to be the coefficients `a₁`, `b₂`,
-`a₃` of an integral model supplied by the local criterion. -/
+/-- *Every local witness is a change of variables $`(B/12, A/2, G/2)`.* Under Kraus's local
+condition over a local ring, some such triple, with $`A`, $`B`, $`G` in {lean}`R`, carries the
+canonical equation to an integral one. These entries can be taken to be the coefficients {name}`a₁`,
+{name}`b₂`, {name}`a₃` of an integral model supplied by the local criterion. -/
 private theorem KrausLocalCondition.exists_isIntegral_smul [IsLocalRing R]
     (h : KrausLocalCondition R c₄ c₆) :
     ∃ A B G : R, ((⟨1, algebraMap R K B / 12, algebraMap R K A / 2, algebraMap R K G / 2⟩ :
@@ -317,16 +324,17 @@ private theorem KrausLocalCondition.exists_isIntegral_smul [IsLocalRing R]
   rw [← h₄, ← h₆, ← map_b₂, ← map_a₁, ← map_a₃, ← baseChange, smul_ofCInvariants]
   exact ⟨V, rfl⟩
 
-/-- `12 = 2² · 3` is nonzero where `2` and `3` are invertible. -/
+/-- $`12 = 2^2 \cdot 3` is nonzero where $`2` and $`3` are invertible. -/
 private theorem twelve_ne_zero : (12 : K) ≠ 0 := by
   have h12 : (12 : K) = 2 * 2 * 3 := by norm_num
   rw [h12]
   exact mul_ne_zero (mul_ne_zero (Invertible.ne_zero 2) (Invertible.ne_zero 2))
     (Invertible.ne_zero 3)
 
-/-- **Witnesses congruent modulo `12` are equally good.** If the `(B/12, A/2, G/2)`-transform of
-`W` is integral, so is the `(b/12, a/2, g/2)`-transform whenever `a = A + 12x`, `b = B + 12y` and
-`g = G + Ay + 12z` in `R`: the second is the `(y, 6x, 6z)`-transform of the first. -/
+/-- *Witnesses congruent modulo $`12` are equally good.* If the $`(B/12, A/2, G/2)`-transform of
+{lean}`W` is integral, so is the $`(b/12, a/2, g/2)`-transform whenever $`a = A + 12x`,
+$`b = B + 12y` and $`g = G + Ay + 12z` in {lean}`R`: the second is the $`(y, 6x, 6z)`-transform of
+the first. -/
 private theorem isIntegral_smul_of_eq_add {W : WeierstrassCurve K} {A B G a b g x y z : R}
     (h : ((⟨1, algebraMap R K B / 12, algebraMap R K A / 2, algebraMap R K G / 2⟩ :
       VariableChange K) • W).IsIntegral R)
@@ -345,15 +353,16 @@ private theorem isIntegral_smul_of_eq_add {W : WeierstrassCurve K} {A B G a b g 
   rw [hC, mul_smul, hV, baseChange_smul_baseChange]
   exact ⟨_, rfl⟩
 
-/-- **Kraus's global criterion.** Let `O` be a Dedekind domain with fraction field `K`, in which
-`2` and `3` are invertible, and assume `O` has a height-one prime, as the ring of integers of a
-number field does. Then the pair `(c₄, c₆)` is the pair of `c`-invariants of a nonsingular
-Weierstrass equation with coefficients in `O` exactly when Kraus's local condition holds at every
-height-one prime.
+/-- *Kraus's global criterion.* Let {lean}`O` be a Dedekind domain with fraction field {lean}`K`, in
+which $`2` and $`3` are invertible, and assume {lean}`O` has a height-one prime, as the ring of
+integers of a number field does. Then the pair $`(c_4, c_6)` is the pair of $`c`-invariants of a
+nonsingular Weierstrass equation with coefficients in {lean}`O` exactly when Kraus's local condition
+holds at every height-one prime.
 
-The equation produced is the `(b₂/12, a₁/2, a₃/2)`-transform of `ofCInvariants c₄ c₆` for elements
-`a₁`, `b₂`, `a₃` of `O` approximating the local witnesses modulo `12`. Without a height-one prime
-the condition is vacuous and the statement fails, since nothing then forces `c₄³ ≠ c₆²`. -/
+The equation produced is the $`(b_2/12, a_1/2, a_3/2)`-transform of {lean}`ofCInvariants c₄ c₆` for
+elements {name}`a₁`, {name}`b₂`, {name}`a₃` of {lean}`O` approximating the local witnesses modulo
+$`12`. Without a height-one prime the condition is vacuous and the statement fails, since nothing
+then forces $`c_4^3 \ne c_6^2`. -/
 theorem krausGlobalCondition_iff_exists_integralModel [Nonempty (HeightOneSpectrum O)] :
     KrausGlobalCondition O c₄ c₆ ↔
       ∃ W : WeierstrassCurve K, W.IsIntegral O ∧ W.c₄ = c₄ ∧ W.c₆ = c₆ ∧ W.Δ ≠ 0 := by

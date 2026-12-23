@@ -12,47 +12,53 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 -- Proof-only: `monicity!` and `field_simp`.
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree is a quadratic form
 
-For morphisms `f, g : W₁ → W₂` of elliptic curves over a field, the symmetric cross-composite of
-duals is the polarisation of the degree:
+For morphisms $`f, g : W_1 \to W_2` of elliptic curves over a field, the symmetric cross-composite
+of duals is the polarisation of the degree:
 
-    f̂ ∘ g + ĝ ∘ f = [deg (f + g) − deg f − deg g].
+    f̂ ∘ g + ĝ ∘ f = \[deg (f + g) − deg f − deg g\].
 
-Indeed, expanding `(f + g)^ ∘ (f + g) = [deg (f + g)]` by additivity of the dual
-(`TauCeti.Isogeny.Hom.dual_add`) and biadditivity of composition leaves
-`[deg f] + f̂ ∘ g + ĝ ∘ f + [deg g]`. The cross-composite is additive in each variable, and
-`n ↦ [n]` is injective, so the polarisation is bilinear. Together with `deg (n f) = n² deg f`
-(`TauCeti.Isogeny.Hom.degree_zsmul`), this makes the degree, extended by `deg 0 = 0`, a quadratic
-form on `Hom W₁ W₂`, positive definite since only the zero map has degree zero
-(Silverman III.6.3). No separability or closure hypothesis is made.
+Indeed, expanding $`\widehat{f + g} \circ (f + g) = [\deg(f + g)]` by additivity of the dual
+({name}`TauCeti.Isogeny.Hom.dual_add`) and biadditivity of composition leaves
+$`[\deg f] + \hat{f} \circ g + \hat{g} \circ f + [\deg g]`. The cross-composite is additive in each
+variable, and $`n \mapsto [n]` is injective, so the polarisation is bilinear. Together with
+$`\deg(n f) = n^2 \deg f` ({name}`TauCeti.Isogeny.Hom.degree_zsmul`), this makes the degree,
+extended by $`\deg 0 = 0`, a quadratic form on $`\operatorname{Hom} W_1 W_2`, positive definite
+since only the zero map has degree zero (Silverman III.6.3). No separability or closure hypothesis
+is made.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.degreeForm`: the degree as a `ℤ`-valued quadratic form on `Hom W₁ W₂`.
+* {forward}`TauCeti.Isogeny.Hom.degreeForm`: the degree as a $`\mathbb{Z}`-valued quadratic form on
+  $`\operatorname{Hom} W_1 W_2`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.dual_comp_add_dual_comp`: `f̂ ∘ g + ĝ ∘ f` is multiplication by the degree
-  polarisation.
-* `TauCeti.Isogeny.Hom.polar_degree_add_left` and `TauCeti.Isogeny.Hom.polar_degree_add_right`:
-  the degree polarisation is additive in each variable.
-* `TauCeti.Isogeny.Hom.degreeForm_posDef`: the degree form is positive definite.
-* `TauCeti.Isogeny.Hom.dual_eq_polar_smul_one_sub`: an endomorphism `f` satisfies
-  `f̂ = t - f` for the integer `t = deg (f + 1) - deg f - 1`, its trace.
-* `TauCeti.Isogeny.Hom.mul_self_eq_polar_smul_sub_degree`: an endomorphism `f` is a root of
-  `X² - t X + deg f`.
-* `TauCeti.Isogeny.Hom.mem_range_of_zsmul_mem_range`: the image of an integrally closed ring
-  embedded in the endomorphism ring is saturated.
-* `TauCeti.Isogeny.Hom.dual_two_nsmul_sub_polar_smul_one`: `2f - t` is anti-self-dual.
-* `TauCeti.Isogeny.Hom.mul_self_eq_neg_degree_of_dual_eq_neg`: an anti-self-dual endomorphism
-  squares to minus its degree.
+* {forward}`TauCeti.Isogeny.Hom.dual_comp_add_dual_comp`: $`\hat{f} \circ g + \hat{g} \circ f` is
+  multiplication by the degree polarisation.
+* {forward}`TauCeti.Isogeny.Hom.polar_degree_add_left` and
+  {forward}`TauCeti.Isogeny.Hom.polar_degree_add_right`: the degree polarisation is additive in each
+  variable.
+* {forward}`TauCeti.Isogeny.Hom.degreeForm_posDef`: the degree form is positive definite.
+* {forward}`TauCeti.Isogeny.Hom.dual_eq_polar_smul_one_sub`: an endomorphism $`f` satisfies
+  $`\hat{f} = t - f` for the integer $`t = \deg (f + 1) - \deg f - 1`, its trace.
+* {forward}`TauCeti.Isogeny.Hom.mul_self_eq_polar_smul_sub_degree`: an endomorphism $`f` is a root
+  of $`X^2 - t X + \deg f`.
+* {forward}`TauCeti.Isogeny.Hom.mem_range_of_zsmul_mem_range`: the image of an integrally closed
+  ring embedded in the endomorphism ring is saturated.
+* {forward}`TauCeti.Isogeny.Hom.dual_two_nsmul_sub_polar_smul_one`: $`2f - t` is anti-self-dual.
+* {forward}`TauCeti.Isogeny.Hom.mul_self_eq_neg_degree_of_dual_eq_neg`: an anti-self-dual
+  endomorphism squares to minus its degree.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.2–3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.2–3.
 -/
 
 public section
@@ -63,8 +69,8 @@ open WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The symmetric dual composite is the polarisation of the degree**:
-`f̂ ∘ g + ĝ ∘ f = [deg (f + g) − deg f − deg g]` (Silverman III.6.3). -/
+/-- *The symmetric dual composite is the polarisation of the degree*:
+$`\hat{f} \circ g + \hat{g} \circ f = [\deg(f + g) - \deg f - \deg g]` (Silverman III.6.3). -/
 theorem dual_comp_add_dual_comp (f g : Hom W₁ W₂) :
     f.dual.comp g + g.dual.comp f =
       QuadraticMap.polar (fun h : Hom W₁ W₂ ↦ (h.degree : ℤ)) f g • id W₁ := by
@@ -73,7 +79,7 @@ theorem dual_comp_add_dual_comp (f g : Hom W₁ W₂) :
   rw [QuadraticMap.polar, sub_smul, sub_smul, natCast_zsmul, natCast_zsmul, natCast_zsmul, ← h]
   abel
 
-/-- **The degree polarisation is additive in the left variable.** -/
+/-- *The degree polarisation is additive in the left variable.* -/
 theorem polar_degree_add_left (f f' g : Hom W₁ W₂) :
     QuadraticMap.polar (fun h : Hom W₁ W₂ ↦ (h.degree : ℤ)) (f + f') g =
       QuadraticMap.polar (fun h : Hom W₁ W₂ ↦ (h.degree : ℤ)) f g +
@@ -82,7 +88,7 @@ theorem polar_degree_add_left (f f' g : Hom W₁ W₂) :
   simp only [add_smul, ← dual_comp_add_dual_comp, dual_add, add_comp, comp_add]
   abel
 
-/-- **The degree polarisation is additive in the right variable.** -/
+/-- *The degree polarisation is additive in the right variable.* -/
 theorem polar_degree_add_right (f g g' : Hom W₁ W₂) :
     QuadraticMap.polar (fun h : Hom W₁ W₂ ↦ (h.degree : ℤ)) f (g + g') =
       QuadraticMap.polar (fun h : Hom W₁ W₂ ↦ (h.degree : ℤ)) f g +
@@ -90,7 +96,7 @@ theorem polar_degree_add_right (f g g' : Hom W₁ W₂) :
   simp only [QuadraticMap.polar_comm _ f, polar_degree_add_left]
 
 variable (W₁ W₂) in
-/-- **The degree is a quadratic form** on the morphisms `W₁ → W₂` (Silverman III.6.3), with the
+/-- *The degree is a quadratic form* on the morphisms $`W_1 \to W_2` (Silverman III.6.3), with the
 zero map of degree zero. -/
 noncomputable def degreeForm : QuadraticMap ℤ (Hom W₁ W₂) ℤ :=
   QuadraticMap.ofPolar (fun f ↦ (f.degree : ℤ))
@@ -105,7 +111,7 @@ noncomputable def degreeForm : QuadraticMap ℤ (Hom W₁ W₂) ℤ :=
 theorem degreeForm_apply (f : Hom W₁ W₂) : degreeForm W₁ W₂ f = f.degree :=
   (rfl)
 
-/-- **The degree form is positive definite**: every nonzero morphism has positive degree. -/
+/-- *The degree form is positive definite*: every nonzero morphism has positive degree. -/
 theorem degreeForm_posDef : (degreeForm W₁ W₂).PosDef := fun f hf ↦ by
   simpa [Nat.pos_iff_ne_zero] using hf
 
@@ -113,16 +119,17 @@ section Endomorphism
 
 variable {W : WeierstrassCurve.Affine F} [W.IsElliptic]
 
-/-- **The dual of an endomorphism is its trace minus itself**: `f̂ = t - f`, where the trace
-`t = deg (f + 1) - deg f - 1` is the degree polarisation of `f` and `1` (Silverman III.6.2). -/
+/-- *The dual of an endomorphism is its trace minus itself*: $`\hat{f} = t - f`, where the trace
+$`t = \deg (f + 1) - \deg f - 1` is the degree polarisation of {lean}`f` and $`1` (Silverman
+III.6.2). -/
 theorem dual_eq_polar_smul_one_sub (f : Hom W W) :
     f.dual = QuadraticMap.polar (fun h : Hom W W ↦ (h.degree : ℤ)) f 1 • 1 - f := by
   have h := dual_comp_add_dual_comp f (id W)
   rw [comp_id, dual_id, id_comp, ← one_def] at h
   rw [← h, add_sub_cancel_right]
 
-/-- **An endomorphism is a root of its characteristic polynomial** `X² - t X + deg f`, where `t` is
-its trace: `f² = t f - deg f`, which is `f̂ ∘ f = [deg f]` with `f̂ = t - f`
+/-- *An endomorphism is a root of its characteristic polynomial* $`X^2 - t X + \deg f`, where $`t`
+is its trace: $`f^2 = t f - \deg f`, which is $`\hat{f} \circ f = [\deg f]` with $`\hat{f} = t - f`
 (Silverman III.6.2). -/
 theorem mul_self_eq_polar_smul_sub_degree (f : Hom W W) :
     f * f = QuadraticMap.polar (fun h : Hom W W ↦ (h.degree : ℤ)) f 1 • f - (f.degree : ℤ) • 1 := by
@@ -131,9 +138,11 @@ theorem mul_self_eq_polar_smul_sub_degree (f : Hom W W) :
     one_mul] at h
   rw [← h, sub_sub_cancel]
 
-/-- **The image of an integrally closed ring in the endomorphism ring is saturated**: if `ι` embeds
-an integrally closed ring `R` into `End(W)`, and a nonzero integer multiple `N f` of an
-endomorphism `f` lies in the image of `ι`, then so does `f`. -/
+/-- *The image of an integrally closed ring in the endomorphism ring is saturated*: if {lean}`ι`
+embeds an integrally closed ring {lean}`R` into $`\operatorname{End}(W)`, and a nonzero integer
+multiple {lean}`N • f` of an endomorphism {lean}`f` lies in the image of {lean}`ι`, then so does
+{lean}`f`.
+-/
 theorem mem_range_of_zsmul_mem_range {R : Type*} [CommRing R] [IsIntegrallyClosed R]
     {ι : R →+* Hom W W} (hι : Function.Injective ι) {f : Hom W W} {N : ℤ} (hN : N ≠ 0)
     (hf : N • f ∈ Set.range ι) : f ∈ Set.range ι := by
@@ -169,15 +178,15 @@ theorem mem_range_of_zsmul_mem_range {R : Type*} [CommRing R] [IsIntegrallyClose
   refine ⟨y, smul_right_injective _ hN (?_ : N • ι y = N • f)⟩
   rw [← hz, hzy, _root_.map_mul, _root_.map_intCast, ← zsmul_eq_mul]
 
-/-- **Twice an endomorphism minus its trace is anti-self-dual**: `(2f - t)^ = -(2f - t)`. -/
+/-- *Twice an endomorphism minus its trace is anti-self-dual*: $`\widehat{2f - t} = -(2f - t)`. -/
 theorem dual_two_nsmul_sub_polar_smul_one (f : Hom W W) :
     (2 • f - QuadraticMap.polar (fun h : Hom W W ↦ (h.degree : ℤ)) f 1 • 1).dual =
       -(2 • f - QuadraticMap.polar (fun h : Hom W W ↦ (h.degree : ℤ)) f 1 • 1) := by
   rw [dual_sub, dual_nsmul, dual_zsmul, dual_eq_polar_smul_one_sub, one_def, dual_id]
   abel
 
-/-- **An anti-self-dual endomorphism squares to minus its degree**: if `x̂ = -x`, then
-`x² = -x x̂ = -deg x`. -/
+/-- *An anti-self-dual endomorphism squares to minus its degree*: if $`\hat{x} = -x`, then
+$`x^2 = -x \hat{x} = -\deg x`. -/
 theorem mul_self_eq_neg_degree_of_dual_eq_neg {x : Hom W W} (hx : x.dual = -x) :
     x * x = -((x.degree : ℤ) • 1) := by
   have h := x.comp_dual_self

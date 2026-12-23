@@ -6,38 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The division polynomial `ψ` as a normalised EDS
+# The division polynomial $`\psi` as a normalised EDS
 
-Mathlib defines `WeierstrassCurve.ψ n` as `normEDS` at the curve's division-polynomial parameters,
-evaluated at `n`, so its equation lemma rewrites only applied occurrences `W.ψ n`. This file
-states the identification at the level of functions, for rewriting the family `W.ψ` where it
-occurs unapplied, and draws the one consequence that needs nothing else: the `ψ` family is an
-elliptic **net**. The elliptic-sequence reading is the last index held at `0`, available as
-`.isEllipticSequence`.
+Mathlib defines {name}`WeierstrassCurve.ψ` applied to $`n` as {name}`normEDS` at the curve's
+division-polynomial parameters, evaluated at $`n`, so its equation lemma rewrites only applied
+occurrences {name}`WeierstrassCurve.ψ` of $`W` applied to $`n`. This file states the identification
+at the level of functions, for rewriting the family {name}`WeierstrassCurve.ψ` of $`W` where it
+occurs unapplied, and draws the one consequence that needs nothing else: the $`\psi` family is an
+elliptic *net*. The elliptic-sequence reading is the last index held at $`0`, available as
+{name}`IsEllipticNet.isEllipticSequence`.
 
-These two facts depend only on Mathlib's `DivisionPolynomial/Basic.lean`, so they sit below the
-`ω` development (`DivisionPolynomial/Omega.lean`, whose `ω_spec` rewrites through the function
-form) and the universal-curve transports (`DivisionPolynomial/Universal.lean`, whose elliptic
-net statement over `Universal.Field` factors through the same identification).
+These two facts depend only on Mathlib's
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic`, so they sit
+below the $`\omega` development
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Omega`, whose
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Omega")}`WeierstrassCurve.ω_spec`
+rewrites through the function form) and the universal-curve transports
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Universal`, whose
+elliptic net statement over
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.Universal.Field`
+factors through the same identification).
 
 ## Main results
 
-* `WeierstrassCurve.ψ_eq_normEDS`: `W.ψ = normEDS W.ψ₂ (C W.Ψ₃) (C W.preΨ₄)`, as functions.
-* `WeierstrassCurve.isEllipticNet_ψ`: the `ψ` family is an elliptic net.
+* {forward}`WeierstrassCurve.ψ_eq_normEDS`:
+  {lean}`∀ {R : Type} [CommRing R] (W : WeierstrassCurve R), open Polynomial in W.ψ = normEDS W.ψ₂ (C W.Ψ₃) (C W.preΨ₄)`,
+  as functions.
+* {forward}`WeierstrassCurve.isEllipticNet_ψ`: the $`\psi` family is an elliptic net.
 
 ## Provenance
 
-`isEllipticNet_ψ` adapts J. Xu and D. K. Angdinata's
-`LutzNagell/DivisionPolynomialOmega.lean` in AINTLIB (`github.com/CBirkbeck/AINTLIB`,
-Apache-2.0, `main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b`), declaration `isEllSequence_ψ`.
-It is **strengthened rather than transcribed**: the source states the `s = 0` shift, and the net
-holds by the identical one-line route through `IsEllipticNet.normEDS`; the sequence form is
-`isEllipticNet_ψ.isEllipticSequence`. That file's header reads
-`Authors: Junyan Xu, David Kurniadi Angdinata`; following this repository's convention for
-adapted material the upstream authorship is credited here rather than in the copyright header.
-`ψ_eq_normEDS` has no source counterpart: the source unfolds `ψ` where it needs this.
+{forward (full := WeierstrassCurve.isEllipticNet_ψ)}`isEllipticNet_ψ` adapts J. Xu and D. K.
+Angdinata's [LutzNagell/DivisionPolynomialOmega.lean][DivisionPolynomialOmega] in AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0, [main @
+1c1c74664e40071c2c2165bc55ca2616a67ccd6b][AINTLIB-1c1c746]), declaration the source's
+elliptic-sequence lemma for $`\psi`. It is *strengthened rather than transcribed*: the source states
+the $`s = 0` shift, and the net holds by the identical one-line route through
+{name}`IsEllipticNet.normEDS`; the sequence form is
+{forward_lean}`fun {R : Type} [CommRing R] (W : WeierstrassCurve R) => (WeierstrassCurve.isEllipticNet_ψ W).isEllipticSequence`.
+That file's header names Junyan Xu and David Kurniadi Angdinata as its authors; following this
+repository's convention for adapted material the upstream authorship is credited here rather than
+in the copyright header.
+{forward (full := WeierstrassCurve.ψ_eq_normEDS)}`ψ_eq_normEDS` has no source counterpart:
+the source unfolds $`\psi` where it needs this.
+
+[DivisionPolynomialOmega]: https://github.com/CBirkbeck/AINTLIB/blob/1c1c74664e40071c2c2165bc55ca2616a67ccd6b/projects/NagellLutz/LutzNagell/DivisionPolynomialOmega.lean
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-1c1c746]: https://github.com/CBirkbeck/AINTLIB/tree/1c1c74664e40071c2c2165bc55ca2616a67ccd6b
 -/
 
 public section
@@ -48,14 +68,15 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
-/-- The `ψ` family is `normEDS` at the curve's division-polynomial parameters, stated at the
-level of functions for rewriting under function-valued arguments such as
-`IsEllipticNet.invarDenom`, where the per-application equation cannot fire. -/
+/-- The $`\psi` family is {name}`normEDS` at the curve's division-polynomial parameters, stated at
+the level of functions for rewriting under function-valued arguments such as
+{name (scope := "TauCeti.NumberTheory.EllipticDivisibilitySequence.Invariant.Basic")}`IsEllipticNet.invarDenom`,
+where the per-application equation cannot fire. -/
 theorem ψ_eq_normEDS : W.ψ = normEDS W.ψ₂ (C W.Ψ₃) (C W.preΨ₄) := rfl
 
-/-- **The `ψ` family of division polynomials is an elliptic net.** The elliptic-*sequence*
-consequence is the last relator index held at `0`, which `IsEllipticNet.isEllipticSequence` reads
-off; only a consumer needing an arbitrary fourth index needs the net itself. -/
+/-- *The $`\psi` family of division polynomials is an elliptic net.* The elliptic-_sequence_
+consequence is the last relator index held at $`0`, which {name}`IsEllipticNet.isEllipticSequence`
+reads off; only a consumer needing an arbitrary fourth index needs the net itself. -/
 theorem isEllipticNet_ψ : IsEllipticNet W.ψ := by
   rw [ψ_eq_normEDS]
   exact IsEllipticNet.normEDS _ _ _

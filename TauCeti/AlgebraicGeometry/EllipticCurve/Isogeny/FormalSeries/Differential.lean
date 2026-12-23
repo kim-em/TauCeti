@@ -9,46 +9,53 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Laure
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferential
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IsElliptic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the invariant differential along the formal series of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of Weierstrass curves over a field `K`. Expanding `φ^*η` at
-infinity in the local parameter `z₁ = -x₁ / y₁` obeys the Laurent chain rule
-(`TauCeti.Isogeny.differentialLaurentExpansion_pullbackDifferential`), specializing
-`TauCeti.differentialLaurentExpansion_mapSemilinear`. When the invariant-differential denominators
-`2y + a₁x + a₃` of `W₁` and `W₂` are nonzero, applying
-`W₁.functionFieldLaurentExpansion.differentialLaurentExpansion` to an equation `φ^* ω₂ = c • ω₁`
-and comparing with the formal-group invariant differential identifies `c` with the linear
-coefficient of `φ.formalSeries` (Silverman III.5, IV.4).
+Let $`\varphi : W_1 \to W_2` be an isogeny of Weierstrass curves over a field $`K`. Expanding
+$`\varphi^*\eta` at infinity in the local parameter $`z_1 = -x_1 / y_1` obeys the Laurent chain rule
+({forward}`TauCeti.Isogeny.differentialLaurentExpansion_pullbackDifferential`), specializing
+{name}`TauCeti.differentialLaurentExpansion_mapSemilinear`. When the invariant-differential
+denominators $`2y + a_1x + a_3` of $`W_1` and $`W_2` are nonzero, applying the differential Laurent
+expansion of the function field of $`W_1` to an equation $`\varphi^* \omega_2 = c \cdot \omega_1`
+and comparing with the formal-group invariant differential identifies $`c` with the linear
+coefficient of {name}`TauCeti.Isogeny.formalSeries` of $`\varphi` (Silverman III.5, IV.4).
 
-When `W₂` (hence `W₁`) is an elliptic curve,
-`TauCeti.Isogeny.existsUnique_pullbackDifferential_invariantDifferential_eq_smul` supplies such a
-constant `c ∈ K`, giving `φ^* ω₂ = (PowerSeries.coeff 1 φ.formalSeries) • ω₁`, and on
-formal-group invariant differentials
-`(P₂ ∘ φ.formalSeries) · (φ.formalSeries)' = (PowerSeries.coeff 1 φ.formalSeries) • P₁`.
+When $`W_2` (hence $`W_1`) is an elliptic curve,
+{name}`TauCeti.Isogeny.existsUnique_pullbackDifferential_invariantDifferential_eq_smul` supplies
+such a constant $`c \in K`, giving $`\varphi^* \omega_2 = c \cdot \omega_1` with $`c` the
+coefficient of degree $`1` ({name}`PowerSeries.coeff`) of {name}`TauCeti.Isogeny.formalSeries` of
+$`\varphi`, and on formal-group invariant differentials
+$`(P_2 \circ \operatorname{formalSeries}(\varphi)) \cdot \operatorname{formalSeries}(\varphi)' = \operatorname{coeff}_1(\operatorname{formalSeries}(\varphi)) \cdot P_1`.
 
-In particular `φ^* ω₂ ≠ 0` exactly when `PowerSeries.coeff 1 φ.formalSeries ≠ 0`, which by
-`TauCeti.Isogeny.coeff_one_formalSeries_ne_zero_iff_isSeparable` happens exactly when `φ` is
-separable.
+In particular $`\varphi^* \omega_2 \ne 0` exactly when
+$`\operatorname{coeff}_1(\operatorname{formalSeries}(\varphi)) \ne 0`, which by
+{name}`TauCeti.Isogeny.coeff_one_formalSeries_ne_zero_iff_isSeparable` happens exactly when
+$`\varphi` is separable.
 
 ## Main results
 
-* `TauCeti.Isogeny.differentialLaurentExpansion_pullbackDifferential`: Laurent chain rule for
-  pulled-back Kähler differentials.
-* `TauCeti.Isogeny.coeff_one_formalSeries_eq_of_pullbackDifferential_eq_smul` (and its
-  formal-group companion): comparing the pullback scalar `c` with
-  `PowerSeries.coeff 1 φ.formalSeries` when both invariant-differential denominators are nonzero.
-* `TauCeti.Isogeny.pullbackDifferential_invariantDifferential_eq_smul` and
-  `TauCeti.Isogeny.Hom.pullbackDifferential_invariantDifferential_eq_smul`: for elliptic curves,
-  `φ^* ω₂ = c • ω₁` with `c = PowerSeries.coeff 1 φ.formalSeries`.
-* `TauCeti.Isogeny.subst_formalSeries_invariantDifferential_mul_derivative` and
-  `TauCeti.Isogeny.Hom.subst_formalSeries_invariantDifferential_mul_derivative`: pullback of the
-  formal-group invariant differential along an isogeny or morphism of elliptic curves.
+* {forward}`TauCeti.Isogeny.differentialLaurentExpansion_pullbackDifferential`: Laurent chain rule
+  for pulled-back Kähler differentials.
+* {forward}`TauCeti.Isogeny.coeff_one_formalSeries_eq_of_pullbackDifferential_eq_smul` (and its
+  formal-group companion): comparing the pullback scalar $`c` with the linear coefficient
+  ({name}`PowerSeries.coeff` $`1`) of {name}`TauCeti.Isogeny.formalSeries` of $`\varphi` when both
+  invariant-differential denominators are nonzero.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_invariantDifferential_eq_smul` and
+  {forward}`TauCeti.Isogeny.Hom.pullbackDifferential_invariantDifferential_eq_smul`: for elliptic
+  curves, $`\varphi^* \omega_2 = c \cdot \omega_1` with
+  $`c = \operatorname{coeff}_1(\operatorname{formalSeries}(\varphi))`.
+* {forward}`TauCeti.Isogeny.subst_formalSeries_invariantDifferential_mul_derivative` and
+  {forward}`TauCeti.Isogeny.Hom.subst_formalSeries_invariantDifferential_mul_derivative`: pullback
+  of the formal-group invariant differential along an isogeny or morphism of elliptic curves.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5 and IV.4.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.5 and IV.4.
 -/
 
 public section
@@ -66,8 +73,9 @@ section Differential
 
 variable {W₁ W₂ : WeierstrassCurve K}
 
-/-- **Laurent chain rule for pulled-back Kähler differentials**: expanding `φ^*η` at infinity
-substitutes `φ.formalSeries` into the expansion of `η` and multiplies by `(φ.formalSeries)'`. -/
+/-- *Laurent chain rule for pulled-back Kähler differentials*: expanding $`\varphi^*\eta` at
+infinity substitutes {lean}`φ.formalSeries` into the expansion of {lean}`η` and multiplies by
+{lean}`PowerSeries.derivative φ.formalSeries`. -/
 theorem differentialLaurentExpansion_pullbackDifferential
     (φ : Isogeny W₁.toAffine W₂.toAffine)
     (η : KaehlerDifferential K W₂.toAffine.FunctionField) :
@@ -80,9 +88,9 @@ theorem differentialLaurentExpansion_pullbackDifferential
     φ.constantCoeff_formalSeries φ.formalSeries_ne_zero
     φ.functionFieldLaurentExpansion_fieldPullback η
 
-/-- If `φ^* ω₂ = c • ω₁` and both invariant-differential denominators are nonzero, then pulling
-back the formal-group invariant differential along `φ.formalSeries` multiplies the invariant
-differential of `formalGroup W₁` by `c`. -/
+/-- If $`\varphi^* \omega_2 = c \cdot \omega_1` and both invariant-differential denominators are
+nonzero, then pulling back the formal-group invariant differential along {lean}`φ.formalSeries`
+multiplies the invariant differential of {lean}`formalGroup W₁` by {lean}`c`. -/
 theorem subst_formalSeries_invariantDifferential_mul_derivative_of_pullbackDifferential_eq_smul
     (φ : Isogeny W₁.toAffine W₂.toAffine) {c : K}
     (hd₁ : Affine.invariantDifferentialDenom W₁.toAffine ≠ 0)
@@ -100,9 +108,10 @@ theorem subst_formalSeries_invariantDifferential_mul_derivative_of_pullbackDiffe
     LaurentSeries.substAlgHom_coe] at h
   simpa only [PowerSeries.coe_mul, PowerSeries.coe_derivative, PowerSeries.coe_smul] using h
 
-/-- **The pullback scalar of the invariant differential is the linear coefficient of
-`φ.formalSeries`** (Silverman III.5, IV.4): if `φ^* ω₂ = c • ω₁` and both invariant-differential
-denominators are nonzero, then `PowerSeries.coeff 1 φ.formalSeries = c`. -/
+/-- *The pullback scalar of the invariant differential is the linear coefficient of
+{lean}`φ.formalSeries`* (Silverman III.5, IV.4): if $`\varphi^* \omega_2 = c \cdot \omega_1` and
+both invariant-differential denominators are nonzero, then
+{lean}`PowerSeries.coeff 1 φ.formalSeries = c`. -/
 theorem coeff_one_formalSeries_eq_of_pullbackDifferential_eq_smul
     (φ : Isogeny W₁.toAffine W₂.toAffine) {c : K}
     (hd₁ : Affine.invariantDifferentialDenom W₁.toAffine ≠ 0)
@@ -125,9 +134,10 @@ theorem coeff_one_formalSeries_eq_of_pullbackDifferential_eq_smul
     simp [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_derivative]
   simpa [map_mul, hsub, hder, (formalGroup W₁).constantCoeff_invariantDifferential] using h
 
-/-- **An isogeny of elliptic curves pulls back the invariant differential by the linear
-coefficient of its formal series** (Silverman III.5, IV.4): when `W₂` is an elliptic curve,
-`φ^* ω₂ = (PowerSeries.coeff 1 φ.formalSeries) • ω₁`. -/
+/-- *An isogeny of elliptic curves pulls back the invariant differential by the linear coefficient
+of its formal series* (Silverman III.5, IV.4): when {lean}`W₂` is an elliptic curve,
+$`\varphi^* \omega_2 = c \cdot \omega_1` with $`c` the coefficient of degree $`1`
+({name}`PowerSeries.coeff`) of {name}`TauCeti.Isogeny.formalSeries` of $`\varphi`. -/
 theorem pullbackDifferential_invariantDifferential_eq_smul [W₂.IsElliptic]
     (φ : Isogeny W₁.toAffine W₂.toAffine) :
     φ.pullbackDifferential (Affine.invariantDifferential W₂.toAffine) =
@@ -138,9 +148,10 @@ theorem pullbackDifferential_invariantDifferential_eq_smul [W₂.IsElliptic]
     (Affine.invariantDifferentialDenom_ne_zero W₁.toAffine)
     (Affine.invariantDifferentialDenom_ne_zero W₂.toAffine) hc]
 
-/-- **Pullback of the formal-group invariant differential along an isogeny**
-(Silverman IV.4.2(b)): when `W₂` is an elliptic curve,
-`(P₂ ∘ φ.formalSeries) · (φ.formalSeries)' = (PowerSeries.coeff 1 φ.formalSeries) • P₁`. -/
+/-- *Pullback of the formal-group invariant differential along an isogeny* (Silverman IV.4.2(b)):
+when {lean}`W₂` is an elliptic curve,
+$`(P_2 \circ \operatorname{formalSeries}(\varphi)) \cdot \operatorname{formalSeries}(\varphi)' = \operatorname{coeff}_1(\operatorname{formalSeries}(\varphi)) \cdot P_1`.
+-/
 theorem subst_formalSeries_invariantDifferential_mul_derivative [W₂.IsElliptic]
     (φ : Isogeny W₁.toAffine W₂.toAffine) :
     PowerSeries.subst φ.formalSeries (formalGroup W₂).invariantDifferential *
@@ -148,9 +159,10 @@ theorem subst_formalSeries_invariantDifferential_mul_derivative [W₂.IsElliptic
       PowerSeries.coeff 1 φ.formalSeries • (formalGroup W₁).invariantDifferential := by
   simpa using φ.formalGroupHom.subst_invariantDifferential_mul_derivative
 
-/-- **Pullback of the formal-group invariant differential along a morphism**
-(Silverman IV.4.2(b)): when `W₂` is an elliptic curve,
-`(P₂ ∘ f.formalSeries) · (f.formalSeries)' = (PowerSeries.coeff 1 f.formalSeries) • P₁`. -/
+/-- *Pullback of the formal-group invariant differential along a morphism* (Silverman IV.4.2(b)):
+when {lean}`W₂` is an elliptic curve,
+$`(P_2 \circ \operatorname{formalSeries}(f)) \cdot \operatorname{formalSeries}(f)' = \operatorname{coeff}_1(\operatorname{formalSeries}(f)) \cdot P_1`.
+-/
 theorem Hom.subst_formalSeries_invariantDifferential_mul_derivative [W₂.IsElliptic]
     (f : Hom W₁.toAffine W₂.toAffine) :
     PowerSeries.subst f.formalSeries (formalGroup W₂).invariantDifferential *
@@ -158,9 +170,9 @@ theorem Hom.subst_formalSeries_invariantDifferential_mul_derivative [W₂.IsElli
       PowerSeries.coeff 1 f.formalSeries • (formalGroup W₁).invariantDifferential := by
   simpa using f.formalGroupHom.subst_invariantDifferential_mul_derivative
 
-/-- **A morphism of elliptic curves pulls back the invariant differential by the linear
-coefficient of its formal series**: when `W₂` is an elliptic curve,
-`f^* ω₂ = (PowerSeries.coeff 1 f.formalSeries) • ω₁`. -/
+/-- *A morphism of elliptic curves pulls back the invariant differential by the linear
+coefficient of its formal series*: when {lean}`W₂` is an elliptic curve,
+$`f^* \omega_2 = c \cdot \omega_1` with $`c` = {lean}`PowerSeries.coeff 1 f.formalSeries`. -/
 theorem Hom.pullbackDifferential_invariantDifferential_eq_smul [W₂.IsElliptic]
     (f : Hom W₁.toAffine W₂.toAffine) :
     f.pullbackDifferential (Affine.invariantDifferential W₂.toAffine) =

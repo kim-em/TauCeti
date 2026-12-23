@@ -7,42 +7,46 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of elliptic curves on first Galois cohomology
 
-A morphism `f : W₁ → W₂` of elliptic curves over a field `K` acts `G_K`-equivariantly on the points
-over a separable closure (`TauCeti.Isogeny.Hom.pointCoeffMap`), and hence on first Galois
-cohomology:
+A morphism $`f : W_1 \to W_2` of elliptic curves over a field $`K` acts $`G_K`-equivariantly on the
+points over a separable closure ({name}`TauCeti.Isogeny.Hom.pointCoeffMap`), and hence on first
+Galois cohomology:
 
-```text
+```
 f.pointH1Map : H¹(G_K, E₁(Kˢ)) → H¹(G_K, E₂(Kˢ)).
 ```
 
-This map is additive in `f`, respects identities and composition, and sends multiplication by
-`n` on the curve to multiplication by `n` on cohomology. It commutes with restriction to a field
-extension `L/K` along an embedding of separable closures, the morphism being replaced by its base
-change to `L`. These are the properties needed to transport classes along an isogeny and back
+This map is additive in $`f`, respects identities and composition, and sends multiplication by
+$`n` on the curve to multiplication by $`n` on cohomology. It commutes with restriction to a field
+extension $`L/K` along an embedding of separable closures, the morphism being replaced by its base
+change to $`L`. These are the properties needed to transport classes along an isogeny and back
 along its dual, for instance between Shafarevich–Tate groups.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.pointH1Map`: the map on `H¹(G_K, E(Kˢ))` induced by a morphism over `K`.
+* {forward}`TauCeti.Isogeny.Hom.pointH1Map`: the map on $`H^1(G_K, E(K^s))` induced by a morphism
+  over $`K`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.pointH1Map_id`, `TauCeti.Isogeny.Hom.pointH1Map_comp`,
-  `TauCeti.Isogeny.Hom.pointH1Map_add`, `TauCeti.Isogeny.Hom.pointH1Map_natCast`: functoriality
-  and additivity.
-* `TauCeti.Isogeny.Hom.pointCoeffBaseChange_pointCoeffMap`: on points over the separable closures,
-  a morphism over `K` commutes with the coordinate map along an embedding `Kˢ → Lˢ`.
-* `TauCeti.Isogeny.Hom.pointRes_pointH1Map`: the induced map commutes with restriction.
+* {forward}`TauCeti.Isogeny.Hom.pointH1Map_id`, {forward}`TauCeti.Isogeny.Hom.pointH1Map_comp`,
+  {forward}`TauCeti.Isogeny.Hom.pointH1Map_add`, {forward}`TauCeti.Isogeny.Hom.pointH1Map_natCast`:
+  functoriality and additivity.
+* {forward}`TauCeti.Isogeny.Hom.pointCoeffBaseChange_pointCoeffMap`: on points over the separable
+  closures, a morphism over $`K` commutes with the coordinate map along an embedding $`K^s \to L^s`.
+* {forward}`TauCeti.Isogeny.Hom.pointRes_pointH1Map`: the induced map commutes with restriction.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 * @sqrt-of-2, [Tau Ceti PR #20914](https://github.com/TauCetiProject/TauCeti/pull/20914), whose
-  map on `H¹` induced by a morphism this file follows.
+  map on $`H^1` induced by a morphism this file follows.
 -/
 
 public section
@@ -125,13 +129,13 @@ theorem pointCoeffMap_zero (P : W₁.PointCoeff) :
 
 /-! ### The map on first cohomology -/
 
-/-- **The map `H¹(G_K, E₁(Kˢ)) → H¹(G_K, E₂(Kˢ))`** induced by a morphism `f : W₁ → W₂` over `K`,
-through its action on the points over the separable closure. -/
+/-- *The map $`H^1(G_K, E_1(K^s)) \to H^1(G_K, E_2(K^s))`* induced by a morphism $`f : W_1 \to W_2`
+over {lean}`K`, through its action on the points over the separable closure. -/
 def pointH1Map (f : Hom W₁.toAffine W₂.toAffine) :
     H1 (AbsoluteGaloisGroup K) W₁.PointCoeff →+ H1 (AbsoluteGaloisGroup K) W₂.PointCoeff :=
   explicitCoeff1 _ _ f.pointCoeffMap continuous_of_discreteTopology
 
-/-- The cohomology map is the coefficient map of the action on points over `Kˢ`. -/
+/-- The cohomology map is the coefficient map of the action on points over $`K^s`. -/
 theorem pointH1Map_def (f : Hom W₁.toAffine W₂.toAffine) :
     f.pointH1Map = explicitCoeff1 _ _ f.pointCoeffMap continuous_of_discreteTopology :=
   (rfl)
@@ -172,7 +176,8 @@ theorem pointH1Map_sub (f g : Hom W₁.toAffine W₂.toAffine) :
 theorem pointH1Map_zero : (0 : Hom W₁.toAffine W₂.toAffine).pointH1Map = 0 :=
   explicitCoeff1_eq_zero _ _ _ _ pointCoeffMap_zero
 
-/-- Multiplication by `n` on the curve induces multiplication by `n` on first cohomology. -/
+/-- Multiplication by {lean}`n` on the curve induces multiplication by {lean}`n` on first
+cohomology. -/
 @[simp]
 theorem pointH1Map_natCast (n : ℕ) (c : H1 (AbsoluteGaloisGroup K) W₁.PointCoeff) :
     (n : Hom W₁.toAffine W₁.toAffine).pointH1Map c = n • c := by
@@ -188,9 +193,9 @@ section Restriction
 variable {L : Type*} [Field L] [Algebra K L] (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
 
 open scoped Classical in
-/-- **A morphism over `K` commutes with the coordinate map along `τ : Kˢ → Lˢ`**: applying `τ` to
-the image of a point under `f` gives the image under the base change of `f` to `L` of the point
-with `τ` applied. -/
+/-- *A morphism over {lean}`K` commutes with the coordinate map along $`\tau : K^s \to L^s`*:
+applying {lean}`τ` to the image of a point under {lean}`f` gives the image under the base change of
+{lean}`f` to {lean}`L` of the point with {lean}`τ` applied. -/
 theorem pointCoeffBaseChange_pointCoeffMap (f : Hom W₁.toAffine W₂.toAffine)
     (P : W₁.PointCoeff) :
     W₂.pointCoeffBaseChange τ (f.pointCoeffMap P) =
@@ -209,8 +214,8 @@ theorem pointCoeffBaseChange_pointCoeffMap (f : Hom W₁.toAffine W₂.toAffine)
   exact ((heq_of_eq (map_map f _ _)).trans (congr_arg_heq (fun g ↦ f.map g)
     (IsScalarTower.algebraMap_eq K L (SeparableClosure L)).symm)).symm
 
-/-- **The induced map commutes with restriction**: restricting `f.pointH1Map c` along `τ` is
-applying the map of the base change of `f` to `L` to the restriction of `c`. -/
+/-- *The induced map commutes with restriction*: restricting {lean}`f.pointH1Map c` along {lean}`τ`
+is applying the map of the base change of {lean}`f` to {lean}`L` to the restriction of {lean}`c`. -/
 theorem pointRes_pointH1Map (f : Hom W₁.toAffine W₂.toAffine)
     (c : H1 (AbsoluteGaloisGroup K) W₁.PointCoeff) :
     W₂.pointRes τ (f.pointH1Map c) = (f.map (algebraMap K L)).pointH1Map (W₁.pointRes τ c) := by

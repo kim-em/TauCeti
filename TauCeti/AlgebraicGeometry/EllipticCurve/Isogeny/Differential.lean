@@ -12,49 +12,59 @@ public import TauCeti.RingTheory.Kaehler.MapSemilinear
 import TauCeti.FieldTheory.IntermediateField.FieldRange
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
 import Mathlib.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of differentials along an isogeny, and separability
 
-An isogeny `φ : W₁ → W₂` pulls differentials back along its function-field pullback,
-`φ^* : Ω[K(W₂)/F] → Ω[K(W₁)/F]`. This file packages that map, records its basic properties, and
-proves the differential criterion for separability: `φ` is separable exactly when `φ^*ω₂ ≠ 0`,
-where `ω₂` is the invariant differential of `W₂` (Silverman II.4.2(c)).
+An isogeny $`\varphi : W_1 \to W_2` pulls differentials back along its function-field pullback,
+$`\varphi^* : \Omega[K(W_2)/F] \to \Omega[K(W_1)/F]`. This file packages that map, records its basic
+properties, and proves the differential criterion for separability: $`\varphi` is separable exactly
+when $`\varphi^*\omega_2 \ne 0`, where $`\omega_2` is the invariant differential of $`W_2`
+(Silverman II.4.2(c)).
 
 ## Main definitions
 
-* `TauCeti.Isogeny.pullbackDifferential`: the pullback of differentials along an isogeny, the map
-  `KaehlerDifferential.mapSemilinear` along the function-field pullback packaged `F`-linearly.
+* {forward}`TauCeti.Isogeny.pullbackDifferential`: the pullback of differentials along an isogeny,
+  the map {name}`KaehlerDifferential.mapSemilinear` along the function-field pullback packaged
+  $`F`-linearly.
 
 ## Main results
 
-* `TauCeti.Isogeny.pullbackDifferential_D` and `pullbackDifferential_smul`: the pullback of `d f` is
-  `d (φ^* f)`, and the pullback is semilinear over the function-field pullback.
-* `TauCeti.Isogeny.pullbackDifferential_id` and `pullbackDifferential_comp`: the pullback is
-  functorial.
-* `TauCeti.Isogeny.pullbackDifferential_invariantDifferential`: `φ^*ω₂` is `dx / W_Y` read at the
-  tautological point of `φ`, and `pullbackDifferential_negIsogeny_invariantDifferential`: negation
-  pulls `ω` back to `-ω`.
-* `TauCeti.Isogeny.kaehlerDifferentialMap_eq_pullbackDifferential`: viewing `K(W₁)` as a
-  `K(W₂)`-algebra through `φ`, the pullback is `KaehlerDifferential.map`.
-* `TauCeti.Isogeny.evalEval_polynomialY_tautologicalPoint_ne_zero`: the denominator `W_Y` does not
-  vanish at the tautological point of an isogeny.
-* `TauCeti.Isogeny.isSeparable_iff_pullbackDifferential_ne_zero`: **the differential criterion for
-  separability** — the isogeny is separable if and only if it pulls the invariant differential back
-  to a nonzero differential.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_D` and
+  {forward (full := TauCeti.Isogeny.pullbackDifferential_smul)}`pullbackDifferential_smul`: the
+  pullback of $`df` is $`d(\varphi^* f)`, and the pullback is semilinear over the function-field
+  pullback.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_id` and
+  {forward (full := TauCeti.Isogeny.pullbackDifferential_comp)}`pullbackDifferential_comp`: the
+  pullback is functorial.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_invariantDifferential`: $`\varphi^*\omega_2` is
+  $`dx / W_Y` read at the tautological point of $`\varphi`, and
+  {forward (full := TauCeti.Isogeny.pullbackDifferential_negIsogeny_invariantDifferential)}`pullbackDifferential_negIsogeny_invariantDifferential`:
+  negation pulls $`\omega` back to $`-\omega`.
+* {forward}`TauCeti.Isogeny.kaehlerDifferentialMap_eq_pullbackDifferential`: viewing $`K(W_1)` as a
+  $`K(W_2)`-algebra through $`\varphi`, the pullback is {name}`KaehlerDifferential.map`.
+* {forward}`TauCeti.Isogeny.evalEval_polynomialY_tautologicalPoint_ne_zero`: the denominator $`W_Y`
+  does not vanish at the tautological point of an isogeny.
+* {forward}`TauCeti.Isogeny.isSeparable_iff_pullbackDifferential_ne_zero`: *the differential
+  criterion for separability* — the isogeny is separable if and only if it pulls the invariant
+  differential back to a nonzero differential.
 
 ## Provenance
 
-The criterion is Silverman II.4.2(c). The AINTLIB `HasseWeil` project (Chris Birkbeck, Apache 2.0,
-commit `513e83879e2f8cbc626eb9e04d660e92be16ccba`) proves it for endomorphisms as
-`isSeparable_iff_omegaPullbackCoeff_ne_zero_of_finiteDim`, through
-`isSeparable_iff_pullbackKaehler_injective` and, in `Curves/Differentials.lean`,
-`pullbackKaehler_injective_iff_omegaPullbackCoeff_ne_zero`. Here it is stated for any isogeny, on
-the pulled-back differential itself.
+The criterion is Silverman II.4.2(c). The AINTLIB HasseWeil project (Chris Birkbeck, Apache 2.0,
+commit 513e83879e2f8cbc626eb9e04d660e92be16ccba) proves it for endomorphisms as a lemma stated over
+a finite-dimensional setting, in terms of the coefficient of the pulled-back invariant differential,
+through a lemma equating separability with injectivity of the pullback of Kähler differentials and,
+in {module -checked}`TauCeti.AlgebraicGeometry.Curves.Differentials`, a lemma equating that
+injectivity with the nonvanishing of the coefficient of the pulled-back $`\omega`. Here it is stated
+for any isogeny, on the pulled-back differential itself.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.4.2, III.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.4.2, III.5.
 -/
 
 public section
@@ -65,10 +75,11 @@ namespace TauCeti.Isogeny
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **The pullback of differentials along an isogeny**, `φ^* : Ω[K(W₂)/F] → Ω[K(W₁)/F]`: the map of
-Kähler differentials along the function-field pullback, `KaehlerDifferential.mapSemilinear
-φ.fieldPullback`, packaged as an `F`-linear map. The semilinear map's type depends on `φ` through
-`φ.fieldPullback`; the `F`-linear packaging is a type independent of `φ`. -/
+/-- *The pullback of differentials along an isogeny*,
+$`\varphi^* : \Omega[K(W_2)/F] \to \Omega[K(W_1)/F]`: the map of Kähler differentials along the
+function-field pullback, {lean}`KaehlerDifferential.mapSemilinear φ.fieldPullback`, packaged as an
+{lean}`F`-linear map. The semilinear map's type depends on {lean}`φ` through
+{lean}`φ.fieldPullback`; the {lean}`F`-linear packaging is a type independent of {lean}`φ`. -/
 noncomputable def pullbackDifferential (φ : Isogeny W₁ W₂) :
     KaehlerDifferential F W₂.FunctionField →ₗ[F] KaehlerDifferential F W₁.FunctionField where
   toFun := KaehlerDifferential.mapSemilinear φ.fieldPullback
@@ -77,28 +88,28 @@ noncomputable def pullbackDifferential (φ : Isogeny W₁ W₂) :
     rw [RingHom.id_apply, ← algebraMap_smul W₂.FunctionField c η,
       KaehlerDifferential.mapSemilinear_smul, AlgHom.commutes, algebraMap_smul]
 
-/-- The pullback of differentials is `KaehlerDifferential.mapSemilinear` along the function-field
-pullback. -/
+/-- The pullback of differentials is {name}`KaehlerDifferential.mapSemilinear` along the
+function-field pullback. -/
 theorem pullbackDifferential_apply (φ : Isogeny W₁ W₂)
     (η : KaehlerDifferential F W₂.FunctionField) :
     φ.pullbackDifferential η = KaehlerDifferential.mapSemilinear φ.fieldPullback η :=
   (rfl)
 
-/-- **The pullback commutes with the universal derivation**: `φ^*(d f) = d (φ^* f)`. -/
+/-- *The pullback commutes with the universal derivation*: $`\varphi^*(df) = d(\varphi^* f)`. -/
 @[simp]
 theorem pullbackDifferential_D (φ : Isogeny W₁ W₂) (f : W₂.FunctionField) :
     φ.pullbackDifferential (KaehlerDifferential.D F W₂.FunctionField f) =
       KaehlerDifferential.D F W₁.FunctionField (φ.fieldPullback f) :=
   KaehlerDifferential.mapSemilinear_D _ _
 
-/-- **The pullback of differentials is semilinear over the function-field pullback.** -/
+/-- *The pullback of differentials is semilinear over the function-field pullback.* -/
 @[simp]
 theorem pullbackDifferential_smul (φ : Isogeny W₁ W₂) (c : W₂.FunctionField)
     (η : KaehlerDifferential F W₂.FunctionField) :
     φ.pullbackDifferential (c • η) = φ.fieldPullback c • φ.pullbackDifferential η :=
   KaehlerDifferential.mapSemilinear_smul _ _ _
 
-/-- **The identity isogeny pulls differentials back trivially.** -/
+/-- *The identity isogeny pulls differentials back trivially.* -/
 @[simp]
 theorem pullbackDifferential_id (W : WeierstrassCurve.Affine F) :
     (Isogeny.id W).pullbackDifferential = LinearMap.id :=
@@ -106,7 +117,7 @@ theorem pullbackDifferential_id (W : WeierstrassCurve.Affine F) :
     rw [pullbackDifferential_apply, id_fieldPullback, KaehlerDifferential.mapSemilinear_id_apply,
       LinearMap.id_apply]
 
-/-- **The pullback of differentials is functorial**: pulling back along a composite is composing
+/-- *The pullback of differentials is functorial*: pulling back along a composite is composing
 the pullbacks, in the reverse order. -/
 @[simp]
 theorem pullbackDifferential_comp {W₃ : WeierstrassCurve.Affine F} (ψ : Isogeny W₂ W₃)
@@ -116,9 +127,9 @@ theorem pullbackDifferential_comp {W₃ : WeierstrassCurve.Affine F} (ψ : Isoge
     rw [LinearMap.comp_apply, pullbackDifferential_apply, pullbackDifferential_apply,
       pullbackDifferential_apply, comp_fieldPullback, KaehlerDifferential.mapSemilinear_comp_apply]
 
-/-- **The function-field pullback of the denominator `2y + a₁x + a₃` of the invariant differential
-is `W_Y` at the tautological point of the isogeny.** The target is elliptic so that the tautological
-point is a point of `W₂⁄K(W₁)`. -/
+/-- *The function-field pullback of the denominator $`2y + a_1x + a_3` of the invariant differential
+is $`W_Y` at the tautological point of the isogeny.* The target is elliptic so that the tautological
+point is a point of $`W_2/K(W_1)`. -/
 theorem fieldPullback_invariantDifferentialDenom [W₂.IsElliptic] (φ : Isogeny W₁ W₂) :
     φ.fieldPullback (invariantDifferentialDenom W₂) =
       (W₂⁄W₁.FunctionField).toAffine.polynomialY.evalEval
@@ -130,7 +141,7 @@ theorem fieldPullback_invariantDifferentialDenom [W₂.IsElliptic] (φ : Isogeny
     fieldPullback_algebraMap, AdjoinRoot.mk_C, AdjoinRoot.mk_X]
   rfl
 
-/-- **`W_Y` does not vanish at the tautological point of an isogeny**: it is the pullback of the
+/-- *$`W_Y` does not vanish at the tautological point of an isogeny*: it is the pullback of the
 nonzero denominator of the invariant differential along an injective map. -/
 theorem evalEval_polynomialY_tautologicalPoint_ne_zero [W₂.IsElliptic] (φ : Isogeny W₁ W₂) :
     (W₂⁄W₁.FunctionField).toAffine.polynomialY.evalEval (Point.xCoord φ.pullback.tautologicalPoint)
@@ -138,9 +149,9 @@ theorem evalEval_polynomialY_tautologicalPoint_ne_zero [W₂.IsElliptic] (φ : I
   rw [← fieldPullback_invariantDifferentialDenom]
   exact (map_ne_zero φ.fieldPullback).2 (invariantDifferentialDenom_ne_zero W₂)
 
-/-- **The pullback of the invariant differential is `dx / W_Y` at the tautological point**: the
-formula `ω₂ = dx / (2y + a₁x + a₃)` pulled back coordinate by coordinate. The target is elliptic so
-that the tautological point is a point of `W₂⁄K(W₁)`. -/
+/-- *The pullback of the invariant differential is $`dx / W_Y` at the tautological point*: the
+formula $`\omega_2 = dx / (2y + a_1x + a_3)` pulled back coordinate by coordinate. The target is
+elliptic so that the tautological point is a point of $`W_2/K(W_1)`. -/
 theorem pullbackDifferential_invariantDifferential [W₂.IsElliptic] (φ : Isogeny W₁ W₂) :
     φ.pullbackDifferential (invariantDifferential W₂) =
       ((W₂⁄W₁.FunctionField).toAffine.polynomialY.evalEval
@@ -151,7 +162,7 @@ theorem pullbackDifferential_invariantDifferential [W₂.IsElliptic] (φ : Isoge
     fieldPullback_invariantDifferentialDenom, CoordinatePullback.xCoord_tautologicalPoint,
     genericX_def, fieldPullback_algebraMap, AdjoinRoot.mk_C]
 
-/-- **Negation pulls the invariant differential back to its negative.** -/
+/-- *Negation pulls the invariant differential back to its negative.* -/
 @[simp]
 theorem pullbackDifferential_negIsogeny_invariantDifferential (W : WeierstrassCurve.Affine F) :
     (negIsogeny W).pullbackDifferential (invariantDifferential W) = -invariantDifferential W := by
@@ -163,9 +174,10 @@ theorem pullbackDifferential_negIsogeny_invariantDifferential (W : WeierstrassCu
     WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃]
   ring
 
-/-- **The pullback is `KaehlerDifferential.map`**: when `K(W₁)` is a `K(W₂)`-algebra through the
-function-field pullback of `φ`, the pullback of differentials along `φ` is the functorial map
-`KaehlerDifferential.map` of the tower `F ⊆ K(W₂) ⊆ K(W₁)`. -/
+/-- *The pullback is {name}`KaehlerDifferential.map`*: when $`K(W_1)` is a $`K(W_2)`-algebra through
+the function-field pullback of {lean}`φ`, the pullback of differentials along {lean}`φ` is the
+functorial map {name}`KaehlerDifferential.map` of the tower $`F \subseteq K(W_2) \subseteq K(W_1)`.
+-/
 theorem kaehlerDifferentialMap_eq_pullbackDifferential (φ : Isogeny W₁ W₂)
     [Algebra W₂.FunctionField W₁.FunctionField] [IsScalarTower F W₂.FunctionField W₁.FunctionField]
     (h : ∀ z, algebraMap W₂.FunctionField W₁.FunctionField z = φ.fieldPullback z)
@@ -175,8 +187,8 @@ theorem kaehlerDifferentialMap_eq_pullbackDifferential (φ : Isogeny W₁ W₂)
   exact congrArg (fun f : W₂.FunctionField →ₐ[F] W₁.FunctionField ↦
     KaehlerDifferential.mapSemilinear f η) (AlgHom.ext h)
 
-/-- **An isogeny is separable exactly when it pulls the invariant differential back to a nonzero
-differential.** -/
+/-- *An isogeny is separable exactly when it pulls the invariant differential back to a nonzero
+differential.* -/
 theorem isSeparable_iff_pullbackDifferential_ne_zero [W₁.IsElliptic] [W₂.IsElliptic]
     (φ : Isogeny W₁ W₂) :
     Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField ↔

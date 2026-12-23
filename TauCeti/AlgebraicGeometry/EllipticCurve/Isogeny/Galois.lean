@@ -7,15 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois conjugation of isogenies
 
-Let `W₁` and `W₂` be Weierstrass curves over `F`, and let `K/F` be a field extension. An
-`F`-automorphism `σ` of `K` conjugates an isogeny `φ : (W₁)_K → (W₂)_K`: apply `σ⁻¹` to
-the coefficients of a function on the target, pull it back along `φ`, and apply `σ` to the
-resulting function on the source. The two semilinearities cancel, so the conjugate pullback is
-again a `K`-algebra homomorphism.
+Let $`W_1` and $`W_2` be Weierstrass curves over $`F`, and let $`K/F` be a field extension. An
+$`F`-automorphism $`\sigma` of $`K` conjugates an isogeny $`\varphi : (W_1)_K \to (W_2)_K`: apply
+$`\sigma^{-1}` to the coefficients of a function on the target, pull it back along $`\varphi`, and
+apply $`\sigma` to the resulting function on the source. The two semilinearities cancel, so the
+conjugate pullback is again a $`K`-algebra homomorphism.
 
 Conjugation preserves the condition that infinity maps to infinity. Algebraically, a monic
 integral-dependence relation for the source coordinate is transported by the coefficient
@@ -25,24 +28,25 @@ isogeny constructed after extending the base field.
 
 ## Main definitions
 
-* `TauCeti.CoordinatePullback.galoisConj`: conjugation of a coordinate pullback.
-* `TauCeti.Isogeny.galoisConj`: conjugation of an isogeny.
-* `TauCeti.Isogeny.galoisAction`: the resulting action on isogenies between two fixed
+* {forward}`TauCeti.CoordinatePullback.galoisConj`: conjugation of a coordinate pullback.
+* {forward}`TauCeti.Isogeny.galoisConj`: conjugation of an isogeny.
+* {forward}`TauCeti.Isogeny.galoisAction`: the resulting action on isogenies between two fixed
   base-changed curves.
 
 ## Main results
 
-* `TauCeti.Isogeny.galoisConj_fieldPullback`: conjugation commutes with extension of a pullback
-  to the function fields.
-* `TauCeti.Isogeny.galoisConj_eq_iff_fieldPullback_equivariant`: conjugation fixes an isogeny
-  exactly when its function-field pullback commutes with the coefficient automorphism.
-* `TauCeti.Isogeny.galoisConj_id` and `TauCeti.Isogeny.galoisConj_comp`: conjugation preserves
-  identity and composition.
-* `TauCeti.Isogeny.galoisConj_map_algebraMap`: an isogeny defined over the ground field is fixed.
+* {forward}`TauCeti.Isogeny.galoisConj_fieldPullback`: conjugation commutes with extension of a
+  pullback to the function fields.
+* {forward}`TauCeti.Isogeny.galoisConj_eq_iff_fieldPullback_equivariant`: conjugation fixes an
+  isogeny exactly when its function-field pullback commutes with the coefficient automorphism.
+* {forward}`TauCeti.Isogeny.galoisConj_id` and {forward}`TauCeti.Isogeny.galoisConj_comp`:
+  conjugation preserves identity and composition.
+* {forward}`TauCeti.Isogeny.galoisConj_map_algebraMap`: an isogeny defined over the ground field is
+  fixed.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.6.
 -/
 
 public section
@@ -56,9 +60,9 @@ variable (W₁ W₂ : WeierstrassCurve F)
 
 namespace CoordinatePullback
 
-/-- **Galois conjugation of a coordinate pullback.** Its underlying ring homomorphism is
-`σ ∘ φ ∘ σ⁻¹`; the semilinearity of the two outer maps cancels, making the composite
-`K`-linear. -/
+/-- *Galois conjugation of a coordinate pullback.* Its underlying ring homomorphism is
+$`\sigma \circ \varphi \circ \sigma^{-1}`; the semilinearity of the two outer maps cancels, making
+the composite {lean}`K`-linear. -/
 noncomputable def galoisConj
   (φ : CoordinatePullback (W₁⁄K).toAffine (W₂⁄K).toAffine) (σ : K ≃ₐ[F] K) :
     CoordinatePullback (W₁⁄K).toAffine (W₂⁄K).toAffine where
@@ -66,8 +70,8 @@ noncomputable def galoisConj
     (φ.toRingHom.comp (W₂.coordinateRingGaloisAction σ.symm).toRingHom)
   commutes' a := by simp
 
-/-- The conjugate pullback is obtained by applying `σ⁻¹` on the target, then `φ`, then `σ`
-on the source. -/
+/-- The conjugate pullback is obtained by applying $`\sigma^{-1}` on the target, then {lean}`φ`,
+then {lean}`σ` on the source. -/
 @[simp]
 theorem galoisConj_apply
     (φ : CoordinatePullback (W₁⁄K).toAffine (W₂⁄K).toAffine) (σ : K ≃ₐ[F] K)
@@ -112,7 +116,7 @@ end CoordinatePullback
 
 namespace Isogeny
 
-/-- **Galois conjugation of an isogeny** between base changes of curves defined over `F`. -/
+/-- *Galois conjugation of an isogeny* between base changes of curves defined over {lean}`F`. -/
 noncomputable def galoisConj
     (φ : Isogeny (W₁⁄K).toAffine (W₂⁄K).toAffine) (σ : K ≃ₐ[F] K) :
     Isogeny (W₁⁄K).toAffine (W₂⁄K).toAffine where
@@ -225,7 +229,7 @@ theorem galoisConj_comp (W₃ : WeierstrassCurve F)
     simp only [galoisConj_pullback, CoordinatePullback.galoisConj_apply, comp_pullback,
       AlgHom.comp_apply, galoisConj_fieldPullback]
 
-/-- **An isogeny defined over the ground field is fixed by Galois conjugation.** -/
+/-- *An isogeny defined over the ground field is fixed by Galois conjugation.* -/
 @[simp]
 theorem galoisConj_map_algebraMap
     (φ : Isogeny W₁.toAffine W₂.toAffine) (σ : K ≃ₐ[F] K) :
@@ -261,7 +265,7 @@ theorem galoisConj_map_algebraMap
       W₁.functionFieldGaloisAction_map_algebraMap]
     exact hmap_y.symm
 
-/-- **The Galois action on isogenies** between two fixed base-changed curves. -/
+/-- *The Galois action on isogenies* between two fixed base-changed curves. -/
 noncomputable def galoisAction :
     (K ≃ₐ[F] K) →* Equiv.Perm (Isogeny (W₁⁄K).toAffine (W₂⁄K).toAffine) where
   toFun σ :=

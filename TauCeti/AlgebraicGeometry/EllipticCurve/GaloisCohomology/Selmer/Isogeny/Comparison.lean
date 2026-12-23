@@ -13,50 +13,58 @@ import TauCeti.Algebra.Group.Subgroup.Pi
 import TauCeti.Algebra.Module.ZMod.Annihilator
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finiteness.Place
 import TauCeti.GroupTheory.Index.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonality bound for the Selmer groups of an isogeny and its dual
 
-Let `φ : E₁ → E₂` be an isogeny of elliptic curves over a number field `K`, with dual `φ̂`, and let
-`S` be a finite set of places of `K`, finite or infinite. Write `Sel_φ ⊆ H¹(K, E₁[φ])` and
-`Sel_φ̂ ⊆ H¹(K, E₂[φ̂])` for the two Selmer groups, `Sel_φ^S` for the `φ`-Selmer group relaxed at
-`S` (no local condition at the places of `S`) and `Sel_φ̂,S` for the `φ̂`-Selmer group strict at
-`S` (zero local condition there). This file proves
+Let $`\varphi : E_1 \to E_2` be an isogeny of elliptic curves over a number field $`K`, with dual
+$`\hat{\varphi}`, and let $`S` be a finite set of places of $`K`, finite or infinite. Write
+$`\operatorname{Sel}_{\varphi} \subseteq H^1(K, E_1[\varphi])` and
+$`\operatorname{Sel}_{\hat{\varphi}} \subseteq H^1(K, E_2[\hat{\varphi}])` for the two Selmer
+groups, $`\operatorname{Sel}_{\varphi}^S` for the $`\varphi`-Selmer group relaxed at $`S` (no local
+condition at the places of $`S`) and $`\operatorname{Sel}_{\hat{\varphi},S}` for the
+$`\hat{\varphi}`-Selmer group strict at $`S` (zero local condition there). This file proves
 
-`[Sel_φ^S : Sel_φ] · [Sel_φ̂ : Sel_φ̂,S] ≤ ∏_{v ∈ S} [H¹(K_v, E₁[φ]) : H¹_φ(K_v)]`
+$`[\operatorname{Sel}_{\varphi}^S : \operatorname{Sel}_{\varphi}] \cdot [\operatorname{Sel}_{\hat{\varphi}} : \operatorname{Sel}_{\hat{\varphi},S}] \le \prod_{v \in S} [H^1(K_v, E_1[\varphi]) : H^1_{\varphi}(K_v)]`
 
-(`TauCeti.Isogeny.relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le`), where
-`H¹_φ(K_v)` is the local condition of `φ` at `v`. The groups `H¹(K_v, E₁[φ])` for `v ∈ S` are
-finite: at a finite place since `K_v` is a finite extension of `ℚ_p`
-(`TauCeti.Isogeny.finite_H1_kerCoeff_adicCompletion`), and at an infinite place by the
-archimedean Euler characteristic (`TauCeti.Isogeny.finite_H1_kerCoeff_completion`); the instance
-`TauCeti.Isogeny.finite_H1_kerCoeff_placeCompletion` combines the two.
+({forward}`TauCeti.Isogeny.relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le`), where
+$`H^1_{\varphi}(K_v)` is the local condition of $`\varphi` at $`v`. The groups
+$`H^1(K_v, E_1[\varphi])` for $`v \in S` are finite: at a finite place since $`K_v` is a finite
+extension of $`\mathbb{Q}_p` ({name}`TauCeti.Isogeny.finite_H1_kerCoeff_adicCompletion`), and at an
+infinite place by the archimedean Euler characteristic
+({name}`TauCeti.Isogeny.finite_H1_kerCoeff_completion`); the instance
+{name}`TauCeti.Isogeny.finite_H1_kerCoeff_placeCompletion` combines the two.
 
 The proof is the orthogonality half of global duality. The local Tate pairings
-`H¹(K_v, E₁[φ]) × H¹(K_v, E₂[φ̂]) → ℤ/deg φ` at the places of `S`
-(`TauCeti.Isogeny.placeTateKerWeilPairing`) add up to a perfect pairing of the products
-(`AddMonoidHom.piPairing_bijective`). Under it, the classes of `∏_v H¹_φ(K_v)` and the
-localisations of `Sel_φ^S` are orthogonal to the localisations of `Sel_φ̂`: the former by local
+$`H^1(K_v, E_1[\varphi]) \times H^1(K_v, E_2[\hat{\varphi}]) \to \mathbb{Z}/\deg \varphi` at the
+places of $`S` ({name}`TauCeti.Isogeny.placeTateKerWeilPairing`) add up to a perfect pairing of the
+products ({name}`AddMonoidHom.piPairing_bijective`). Under it, the classes of
+$`\prod_v H^1_{\varphi}(K_v)` and the localisations of $`\operatorname{Sel}_{\varphi}^S` are
+orthogonal to the localisations of $`\operatorname{Sel}_{\hat{\varphi}}`: the former by local
 orthogonality of the Selmer conditions, the latter by global reciprocity
-(`TauCeti.Isogeny.sum_placeTateKerWeilPairing_eq_zero`). Counting orthogonal subgroups of a
-perfect pairing (`AddMonoidHom.natCard_mul_natCard_le_zmod`) gives the bound.
+({name}`TauCeti.Isogeny.sum_placeTateKerWeilPairing_eq_zero`). Counting orthogonal subgroups of a
+perfect pairing ({name}`AddMonoidHom.natCard_mul_natCard_le_zmod`) gives the bound.
 
-Poitou–Tate duality gives equality: the image of `Sel_φ^S` in `∏_v H¹(K_v, E₁[φ]) / H¹_φ(K_v)` is
-the exact annihilator of the image of `Sel_φ̂`. That is the comparison of Selmer groups in
-Cassels' formula for `#Sel_φ / #Sel_φ̂`, in which `S` must contain the infinite places; the
-inequality here is the half that reciprocity alone gives.
+Poitou–Tate duality gives equality: the image of $`\operatorname{Sel}_{\varphi}^S` in
+$`\prod_v H^1(K_v, E_1[\varphi]) / H^1_{\varphi}(K_v)` is the exact annihilator of the image of
+$`\operatorname{Sel}_{\hat{\varphi}}`. That is the comparison of Selmer groups in Cassels' formula
+for $`\#\operatorname{Sel}_{\varphi} / \#\operatorname{Sel}_{\hat{\varphi}}`, in which $`S` must
+contain the infinite places; the inequality here is the half that reciprocity alone gives.
 
 ## Main results
 
-* `TauCeti.Isogeny.relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le`: the
+* {forward}`TauCeti.Isogeny.relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le`: the
   orthogonality bound.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, §4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press,
   2000, I.7.
 -/
 
@@ -76,22 +84,22 @@ variable {K : Type} [Field K] [NumberField K] {W₁ W₂ : WeierstrassCurve K} [
 
 variable (S : Finset (GlobalNumberFields.Place K))
 
-/-- Localisation of `H¹(K, E₁[φ])` at the places of `S`. -/
+/-- Localisation of $`H^1(K, E_1[\varphi])` at the places of {lean}`S`. -/
 private def locRes :
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff →+
       ∀ v : S, H1 (AbsoluteGaloisGroup v.val.Completion)
         (ofIsogeny (φ.baseChange v.val.Completion)).KerCoeff :=
   AddMonoidHom.pi fun v ↦ φ.kerRes (τ v)
 
-/-- Localisation of `H¹(K, E₂[φ̂])` at the places of `S`, into the kernels of the duals of the
-base changes of `φ`. -/
+/-- Localisation of $`H^1(K, E_2[\hat{\varphi}])` at the places of {lean}`S`, into the kernels of
+the duals of the base changes of {lean}`φ`. -/
 private def locDualRes :
     H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff →+
       ∀ v : S, H1 (AbsoluteGaloisGroup v.val.Completion)
         (ofIsogeny (φ.baseChange v.val.Completion).dual).KerCoeff :=
   AddMonoidHom.pi fun v ↦ φ.dualKerRes (τ v)
 
-/-- The product of the local conditions of `φ` at the places of `S`. -/
+/-- The product of the local conditions of {lean}`φ` at the places of {lean}`S`. -/
 private def localConditions :
     AddSubgroup (∀ v : S, H1 (AbsoluteGaloisGroup v.val.Completion)
       (ofIsogeny (φ.baseChange v.val.Completion)).KerCoeff) :=
@@ -125,8 +133,10 @@ private theorem natCard_sup_mul_natCard_map_le :
     exact φ.placeTateKerWeilPairing_eq_zero_of_mem_localKummerCondition v (hp v (Set.mem_univ v))
       (φ.dualKerRes_mem_localKummerCondition_of_mem_selmerGroup τ hd v)
 
-/-- The order of the subgroup generated by the local conditions and the localisations of the
-relaxed Selmer group is `#∏_v H¹_φ(K_v) · [Sel_φ^S : Sel_φ]`. -/
+/-- The order of the subgroup generated by the local conditions and the localisations of the relaxed
+Selmer group is
+$`\#\prod_v H^1_{\varphi}(K_v) \cdot [\operatorname{Sel}_{\varphi}^S : \operatorname{Sel}_{\varphi}]`.
+-/
 private theorem natCard_sup :
     Nat.card (localConditions φ S ⊔
         ((φ.selmerStructure τ).relaxedAt (S : Set _)).selmerGroup.map (locRes φ τ S) :) =
@@ -150,7 +160,9 @@ private theorem natCard_sup :
   · exact h ⟨v, hv⟩
   · exact hc v hv
 
-/-- The order of the localisation of `Sel_φ̂` at the places of `S` is `[Sel_φ̂ : Sel_φ̂,S]`. -/
+/-- The order of the localisation of $`\operatorname{Sel}_{\hat{\varphi}}` at the places of
+{lean}`S` is $`[\operatorname{Sel}_{\hat{\varphi}} : \operatorname{Sel}_{\hat{\varphi},S}]`.
+-/
 private theorem natCard_map_locDualRes :
     Nat.card ((φ.dual.selmerGroup τ).map (locDualRes φ τ S)) =
       ((φ.dual.selmerStructure τ).strictAt (S : Set _)).selmerGroup.relIndex
@@ -179,15 +191,16 @@ private theorem natCard_pi :
     ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun v _ ↦ (AddSubgroup.card_mul_index _).symm
 
-/-- **The orthogonality bound for the Selmer groups of an isogeny and its dual.** Let `φ : E₁ → E₂`
-be an isogeny over a number field `K` and `S` a finite set of places of `K`, finite or infinite.
-Then
+/-- *The orthogonality bound for the Selmer groups of an isogeny and its dual.* Let
+$`\varphi : E_1 \to E_2` be an isogeny over a number field {lean}`K` and {lean}`S` a finite set of
+places of {lean}`K`, finite or infinite. Then
 
-`[Sel_φ^S : Sel_φ] · [Sel_φ̂ : Sel_φ̂,S] ≤ ∏_{v ∈ S} [H¹(K_v, E₁[φ]) : H¹_φ(K_v)]`,
+$`[\operatorname{Sel}_{\varphi}^S : \operatorname{Sel}_{\varphi}] \cdot [\operatorname{Sel}_{\hat{\varphi}} : \operatorname{Sel}_{\hat{\varphi},S}] \le \prod_{v \in S} [H^1(K_v, E_1[\varphi]) : H^1_{\varphi}(K_v)]`,
 
-where `Sel_φ^S` is the `φ`-Selmer group relaxed at `S`, `Sel_φ̂,S` is the `φ̂`-Selmer group strict
-at `S`, and `H¹_φ(K_v)`, the local condition of `φ` at `v`, is the kernel of
-`H¹(K_v, E₁[φ]) → H¹(K_v, E₁)`. Poitou–Tate duality would give equality. -/
+where $`\operatorname{Sel}_{\varphi}^S` is the {lean}`φ`-Selmer group relaxed at {lean}`S`,
+$`\operatorname{Sel}_{\hat{\varphi},S}` is the $`\hat{\varphi}`-Selmer group strict at {lean}`S`,
+and $`H^1_{\varphi}(K_v)`, the local condition of {lean}`φ` at $`v`, is the kernel of
+$`H^1(K_v, E_1[\varphi]) \to H^1(K_v, E_1)`. Poitou–Tate duality would give equality. -/
 theorem relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le :
     (φ.selmerGroup τ).relIndex ((φ.selmerStructure τ).relaxedAt (S : Set _)).selmerGroup *
         ((φ.dual.selmerStructure τ).strictAt (S : Set _)).selmerGroup.relIndex

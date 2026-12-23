@@ -8,44 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro
 public import TauCeti.NumberTheory.AsymptoticFermat
 import TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Abc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Szpiro's conjecture for Frey curves, and asymptotic Fermat
 
 Szpiro's conjecture implies Fermat's Last Theorem for all sufficiently large exponents. This file
-proves that implication, `TauCeti.AsymptoticFermat`, for the form of Szpiro's conjecture stated
-against the algorithmic conductor, `TauCeti.AlgorithmicSzpiroConjecture`.
+proves that implication, {name}`TauCeti.AsymptoticFermat`, for the form of Szpiro's conjecture
+stated against the algorithmic conductor, {name}`TauCeti.AlgorithmicSzpiroConjecture`.
 
-The link is the Frey curve `y² = x (x - A) (x + B)`. By
-`TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`, Szpiro's conjecture bounds `(A B (A + B))²` by
-a constant times `rad (A B (A + B)) ^ (6 + ε)`, for each `ε > 0` and with the constant depending
-on `ε`, uniformly over coprime integers `A` and `B` with
-`A B (A + B) ≠ 0`.
+The link is the Frey curve $`y^2 = x (x - A) (x + B)`. By
+{name}`TauCeti.AlgorithmicSzpiroConjecture.exists_sq_le`, Szpiro's conjecture bounds
+$`(A B (A + B))^2` by a constant times $`\operatorname{rad} (A B (A + B))^{6 + \varepsilon}`, for
+each $`\varepsilon > 0` and with the constant depending on $`\varepsilon`, uniformly over coprime
+integers $`A` and $`B` with $`A B (A + B) \ne 0`.
 
-A solution of `aⁿ + bⁿ = cⁿ` in nonzero coprime integers with `n ≥ 5` gives such a pair with
-`A B (A + B) = (a b c)ⁿ`: of the three `n`-th powers, the even one, or its negative, is `B`, and
-one of the two odd ones, or its negative, is `A`; this is
-`TauCeti.exists_isCoprime_and_mul_mul_add_eq_pow`. Its radical is `rad (a b c) ≤ |a b c|`, so
-Szpiro's bound with `ε = 1` reads `|a b c| ^ (2 n) ≤ C |a b c| ^ 7`, while `|a b c| ≥ 2` because
-one of `a`, `b`, `c` is even. This fails once `2 ^ (2 n - 7) > C`. The argument works for every
-exponent `n ≥ 5`, prime or not, and for both parities of `n`.
+A solution of $`a^n + b^n = c^n` in nonzero coprime integers with $`n \ge 5` gives such a pair with
+$`A B (A + B) = (a b c)^n`: of the three $`n`-th powers, the even one, or its negative, is $`B`, and
+one of the two odd ones, or its negative, is $`A`; this is
+{name}`TauCeti.exists_isCoprime_and_mul_mul_add_eq_pow`. Its radical is
+$`\operatorname{rad} (a b c) \le |a b c|`, so Szpiro's bound with $`\varepsilon = 1` reads
+$`|a b c|^{2 n} \le C |a b c|^7`, while $`|a b c| \ge 2` because one of $`a`, $`b`, $`c` is even.
+This fails once $`2^{2 n - 7} > C`. The argument works for every exponent $`n \ge 5`, prime or not,
+and for both parities of $`n`.
 
-The bound on the exponent is ineffective: it depends on the unknown constant in Szpiro's
-conjecture for `ε = 1`. So the conclusion is **asymptotic** Fermat, which says nothing about any
+The bound on the exponent is ineffective: it depends on the unknown constant in Szpiro's conjecture
+for $`\varepsilon = 1`. So the conclusion is *asymptotic* Fermat, which says nothing about any
 particular exponent.
 
 ## Main results
 
-* `TauCeti.AlgorithmicSzpiroConjecture.asymptoticFermat`: Szpiro's conjecture implies asymptotic
-  Fermat.
+* {forward}`TauCeti.AlgorithmicSzpiroConjecture.asymptoticFermat`: Szpiro's conjecture implies
+  asymptotic Fermat.
 
 ## References
 
-* G. Frey, *Links between stable elliptic curves and certain Diophantine equations*, Ann. Univ.
+* G. Frey, _Links between stable elliptic curves and certain Diophantine equations_, Ann. Univ.
   Sarav. Ser. Math. 1 (1986), 1–40.
-* J. Oesterlé, *Nouvelles approches du « théorème » de Fermat*, Séminaire Bourbaki 694 (1988),
+* J. Oesterlé, _Nouvelles approches du « théorème » de Fermat_, Séminaire Bourbaki 694 (1988),
   Astérisque 161–162 (1988), 165–186.
-* H. Darmon, F. Diamond, R. Taylor, *Fermat's Last Theorem*, in *Current Developments in
+* H. Darmon, F. Diamond, R. Taylor, _Fermat's Last Theorem_, in *Current Developments in
   Mathematics 1995*, International Press (1995), 1–154.
 -/
 
@@ -55,10 +59,10 @@ namespace TauCeti
 
 open WeierstrassCurve UniqueFactorizationMonoid
 
-/-- **Szpiro's conjecture implies asymptotic Fermat.** If `TauCeti.AlgorithmicSzpiroConjecture`
-holds, there is an `N` such that `aⁿ + bⁿ = cⁿ` has no solution in positive integers for any
-exponent `n ≥ N`. The bound `N` depends on the constant of Szpiro's conjecture for `ε = 1`, so it
-is ineffective. -/
+/-- *Szpiro's conjecture implies asymptotic Fermat.* If {name}`TauCeti.AlgorithmicSzpiroConjecture`
+holds, there is an $`N` such that $`a^n + b^n = c^n` has no solution in positive integers for any
+exponent $`n \ge N`. The bound $`N` depends on the constant of Szpiro's conjecture for
+$`\varepsilon = 1`, so it is ineffective. -/
 theorem AlgorithmicSzpiroConjecture.asymptoticFermat (h : AlgorithmicSzpiroConjecture) :
     AsymptoticFermat := by
   obtain ⟨C, hC⟩ := h.exists_sq_le one_pos

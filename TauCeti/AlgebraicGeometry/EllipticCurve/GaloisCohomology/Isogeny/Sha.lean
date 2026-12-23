@@ -11,73 +11,91 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Add
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Hom
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies on Shafarevich–Tate groups
 
-Let `f : W₁ → W₂` be a morphism of elliptic curves over a field `K`, and fix a family of field
-extensions `L i` of `K` with embeddings `τ i : Kˢ → (L i)ˢ`. Since the map induced by `f` on
-`H¹(G_K, E(Kˢ))` commutes with restriction to every `L i`, it preserves the classes that are
-locally trivial along the family, and so restricts to a homomorphism of Shafarevich–Tate groups
+Let $`f : W_1 \to W_2` be a morphism of elliptic curves over a field $`K`, and fix a family of field
+extensions $`L(i)` of $`K` with embeddings $`\tau i : K^s \to (L i)^s`. Since the map induced by
+$`f` on $`H^1(G_K, E(K^s))` commutes with restriction to every $`L(i)`, it preserves the classes
+that are locally trivial along the family, and so restricts to a homomorphism of Shafarevich–Tate
+groups
 
-```text
+```
 f.shafarevichTateMap τ : Sha(W₁) → Sha(W₂).
 ```
 
-These maps are additive in `f` and functorial. Composing with the dual isogeny `f̂` gives
-multiplication by `deg f` in either order, so the kernel of `f.shafarevichTateMap τ` lies in the
-`deg f`-torsion of `Sha(W₁)`. Hence, whenever the `deg f`-torsion of both groups is finite, one
-group is finite exactly when the other is (`TauCeti.Isogeny.Hom.finite_shafarevichTateGroup_iff`).
+These maps are additive in $`f` and functorial. Composing with the dual isogeny $`\hat{f}` gives
+multiplication by $`\deg f` in either order, so the kernel of the map
+{forward}`TauCeti.Isogeny.Hom.shafarevichTateMap` induced by $`f` lies in the $`\deg f`-torsion of
+$`\operatorname{Sha}(W_1)`. Hence, whenever the $`\deg f`-torsion of both groups is finite, one
+group is finite exactly when the other is
+({forward}`TauCeti.Isogeny.Hom.finite_shafarevichTateGroup_iff`).
 
-If `n` kills `Sha(W₂)`, then both `n • f` and its dual `(n • f)^ = n • f̂` induce the zero map on
-Shafarevich–Tate groups. When `Sha(W₂)` is finite, its order is such an `n`, so every nonzero `f`
-has a nonzero multiple `ψ = n • f`, an isogeny, for which `Sha(W₁)[ψ] = Sha(W₁)` and
-`Sha(W₂)[ψ̂] = Sha(W₂)` (`TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`). This is
-how the orders of the full Shafarevich–Tate groups enter the descent sequences of an isogeny and
-its dual, as in Cassels' comparison of Birch–Swinnerton-Dyer quotients of isogenous curves.
+If $`n` kills $`\operatorname{Sha}(W_2)`, then both $`n \cdot f` and its dual
+$`\widehat{n \cdot f} = n \cdot \hat{f}` induce the zero map on Shafarevich–Tate groups. When
+$`\operatorname{Sha}(W_2)` is finite, its order is such an $`n`, so every nonzero $`f` has a nonzero
+multiple $`\psi = n \cdot f`, an isogeny, for which
+$`\operatorname{Sha}(W_1)[\psi] = \operatorname{Sha}(W_1)` and
+$`\operatorname{Sha}(W_2)[\hat{\psi}] = \operatorname{Sha}(W_2)`
+({forward}`TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`). This is how the orders
+of the full Shafarevich–Tate groups enter the descent sequences of an isogeny and its dual, as in
+Cassels' comparison of Birch–Swinnerton-Dyer quotients of isogenous curves.
 
-Over a number field the `m`-torsion of `Sha(E/K)` is finite for every `m ≠ 0`
-(`WeierstrassCurve.finite_torsionBy_sha`, from the finiteness of the `m`-Selmer group). This gives
-the **isogeny invariance of the finiteness of `Sha(E/K)`**
-(`TauCeti.Isogeny.Hom.finite_sha_iff`): for a nonzero morphism `W₁ → W₂` over `K`, `Sha(W₁/K)` is
-finite if and only if `Sha(W₂/K)` is. Finiteness itself is conjectural; this is the form in which
-it enters the isogeny invariance of the Birch–Swinnerton-Dyer quotient (Cassels).
+Over a number field the $`m`-torsion of $`\operatorname{Sha}(E/K)` is finite for every $`m \ne 0`
+({name}`WeierstrassCurve.finite_torsionBy_sha`, from the finiteness of the $`m`-Selmer group). This
+gives the *isogeny invariance of the finiteness of $`\operatorname{Sha}(E/K)`*
+({forward}`TauCeti.Isogeny.Hom.finite_sha_iff`): for a nonzero morphism $`W_1 \to W_2` over $`K`,
+$`\operatorname{Sha}(W_1/K)` is finite if and only if $`\operatorname{Sha}(W_2/K)` is. Finiteness
+itself is conjectural; this is the form in which it enters the isogeny invariance of the
+Birch–Swinnerton-Dyer quotient (Cassels).
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.shafarevichTateMap`: the map `Sha(W₁) → Sha(W₂)` induced by a morphism.
-* `TauCeti.Isogeny.Hom.shafarevichTateMapEquivOfDegreeEqOne`: the group isomorphism
-  `Sha(W₁) ≃+ Sha(W₂)` induced by a degree-one morphism.
-* `TauCeti.Isogeny.Hom.shaMap`: over a number field, the induced map `Sha(W₁/K) → Sha(W₂/K)`
-  independent of any choice of embeddings.
+* {forward}`TauCeti.Isogeny.Hom.shafarevichTateMap`: the map
+  $`\operatorname{Sha}(W_1) \to \operatorname{Sha}(W_2)` induced by a morphism.
+* {forward}`TauCeti.Isogeny.Hom.shafarevichTateMapEquivOfDegreeEqOne`: the group isomorphism
+  $`\operatorname{Sha}(W_1) \simeq_{+} \operatorname{Sha}(W_2)` induced by a degree-one morphism.
+* {forward}`TauCeti.Isogeny.Hom.shaMap`: over a number field, the induced map
+  $`\operatorname{Sha}(W_1/K) \to \operatorname{Sha}(W_2/K)` independent of any choice of
+  embeddings.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.dual_shafarevichTateMap_shafarevichTateMap`,
-  `TauCeti.Isogeny.Hom.shafarevichTateMap_dual_shafarevichTateMap`: composing with the dual is
-  multiplication by the degree.
-* `TauCeti.Isogeny.Hom.ker_shafarevichTateMap_le_torsionBy`: the kernel is killed by the degree.
-* `TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`: if `Sha(W₂)` is finite, a
-  nonzero multiple of a nonzero morphism is an isogeny inducing zero on Sha, as does its dual.
-* `TauCeti.Isogeny.Hom.finite_shafarevichTateGroup_iff`: finiteness transfers along a morphism
-  when the degree-torsion of both Shafarevich–Tate groups is finite.
-* `TauCeti.Isogeny.Hom.card_shafarevichTateGroup_eq_of_degree_eq_one`: degree-one morphisms
-  preserve `#Sha(W)` for any family of local conditions.
-* `TauCeti.Isogeny.Hom.addSubgroupCongr_comp_shaMap`, `TauCeti.Isogeny.Hom.shaMap_eq_zero_iff`,
-  `TauCeti.Isogeny.Hom.card_ker_shaMap`, `TauCeti.Isogeny.Hom.card_range_shaMap`: `f.shaMap`
-  commutes with `f.shafarevichTateMap τ` under `AddEquiv.addSubgroupCongr` for any family `τ` of
-  embeddings, and therefore has the same vanishing, kernel order, and image order.
-* `TauCeti.Isogeny.Hom.finite_sha_iff` and `TauCeti.Isogeny.Hom.exists_isogeny_shaMap_eq_zero`:
-  over a number field, for any nonzero morphism `W₁ → W₂`, `Sha(W₁/K)` is finite if and only if
-  `Sha(W₂/K)` is, and when `Sha(W₂/K)` is finite a nonzero multiple is an isogeny killing `Sha`
-  in both directions.
-* `TauCeti.Isogeny.Hom.card_sha_eq_of_degree_eq_one`: degree-one morphisms preserve `#Sha(E/K)`.
-* `WeierstrassCurve.VariableChange.finite_sha_smul_iff`: finiteness of `Sha(E/K)` is invariant
-  under a change of Weierstrass variables.
+* {forward}`TauCeti.Isogeny.Hom.dual_shafarevichTateMap_shafarevichTateMap`,
+  {forward}`TauCeti.Isogeny.Hom.shafarevichTateMap_dual_shafarevichTateMap`: composing with the dual
+  is multiplication by the degree.
+* {forward}`TauCeti.Isogeny.Hom.ker_shafarevichTateMap_le_torsionBy`: the kernel is killed by the
+  degree.
+* {forward}`TauCeti.Isogeny.Hom.exists_isogeny_shafarevichTateMap_eq_zero`: if
+  $`\operatorname{Sha}(W_2)` is finite, a nonzero multiple of a nonzero morphism is an isogeny
+  inducing zero on Sha, as does its dual.
+* {forward}`TauCeti.Isogeny.Hom.finite_shafarevichTateGroup_iff`: finiteness transfers along a
+  morphism when the degree-torsion of both Shafarevich–Tate groups is finite.
+* {forward}`TauCeti.Isogeny.Hom.card_shafarevichTateGroup_eq_of_degree_eq_one`: degree-one morphisms
+  preserve $`\#\operatorname{Sha}(W)` for any family of local conditions.
+* {forward}`TauCeti.Isogeny.Hom.addSubgroupCongr_comp_shaMap`,
+  {forward}`TauCeti.Isogeny.Hom.shaMap_eq_zero_iff`, {forward}`TauCeti.Isogeny.Hom.card_ker_shaMap`,
+  {forward}`TauCeti.Isogeny.Hom.card_range_shaMap`: {forward}`TauCeti.Isogeny.Hom.shaMap` of $`f`
+  commutes with the map {forward}`TauCeti.Isogeny.Hom.shafarevichTateMap` induced by $`f`
+  under {name}`AddEquiv.addSubgroupCongr` for any family $`\tau` of embeddings, and therefore has
+  the same vanishing, kernel order, and image order.
+* {forward}`TauCeti.Isogeny.Hom.finite_sha_iff` and
+  {forward}`TauCeti.Isogeny.Hom.exists_isogeny_shaMap_eq_zero`: over a number field, for any nonzero
+  morphism $`W_1 \to W_2`, $`\operatorname{Sha}(W_1/K)` is finite if and only if
+  $`\operatorname{Sha}(W_2/K)` is, and when $`\operatorname{Sha}(W_2/K)` is finite a nonzero
+  multiple is an isogeny killing $`\operatorname{Sha}` in both directions.
+* {forward}`TauCeti.Isogeny.Hom.card_sha_eq_of_degree_eq_one`: degree-one morphisms preserve
+  $`\#\operatorname{Sha}(E/K)`.
+* {forward}`WeierstrassCurve.VariableChange.finite_sha_smul_iff`: finiteness of
+  $`\operatorname{Sha}(E/K)` is invariant under a change of Weierstrass variables.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6 and X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 * @sqrt-of-2, [Tau Ceti PR #20914](https://github.com/TauCetiProject/TauCeti/pull/20914), whose
@@ -99,7 +117,7 @@ variable {K : Type*} [Field K] {W₁ W₂ W₃ : WeierstrassCurve K}
 
 /-! ### The map on Shafarevich–Tate groups -/
 
-/-- A morphism over `K` sends locally trivial classes to locally trivial classes. -/
+/-- A morphism over {lean}`K` sends locally trivial classes to locally trivial classes. -/
 theorem pointH1Map_mem_shafarevichTateGroup (f : Hom W₁.toAffine W₂.toAffine)
     {c : H1 (AbsoluteGaloisGroup K) W₁.PointCoeff} (hc : c ∈ W₁.shafarevichTateGroup τ) :
     f.pointH1Map c ∈ W₂.shafarevichTateGroup τ := by
@@ -108,8 +126,9 @@ theorem pointH1Map_mem_shafarevichTateGroup (f : Hom W₁.toAffine W₂.toAffine
   rw [pointRes_pointH1Map, hc i]
   exact map_zero _
 
-/-- **The map `Sha(W₁) → Sha(W₂)`** induced by a morphism `f : W₁ → W₂` over `K`: the restriction
-of `f.pointH1Map` to the classes that are locally trivial along `τ`. -/
+/-- *The map $`\operatorname{Sha}(W_1) \to \operatorname{Sha}(W_2)`* induced by a morphism
+$`f : W_1 \to W_2` over {lean}`K`: the restriction of {lean}`f.pointH1Map` to the classes that are
+locally trivial along {lean}`τ`. -/
 def shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine) :
     W₁.shafarevichTateGroup τ →+ W₂.shafarevichTateGroup τ :=
   (f.pointH1Map.comp (W₁.shafarevichTateGroup τ).subtype).codRestrict _
@@ -163,15 +182,16 @@ theorem shafarevichTateMap_zero : (0 : Hom W₁.toAffine W₂.toAffine).shafarev
   ext c
   simp
 
-/-- Multiplication by `n` on the curve induces multiplication by `n` on the Shafarevich–Tate
-group. -/
+/-- Multiplication by {lean}`n` on the curve induces multiplication by {lean}`n` on the
+Shafarevich–Tate group. -/
 @[simp]
 theorem shafarevichTateMap_natCast (n : ℕ) (c : W₁.shafarevichTateGroup τ) :
     (n : Hom W₁.toAffine W₁.toAffine).shafarevichTateMap τ c = n • c := by
   ext
   simp
 
-/-- Multiplying a morphism by `n` multiplies its induced map on Shafarevich–Tate groups by `n`. -/
+/-- Multiplying a morphism by {lean}`n` multiplies its induced map on Shafarevich–Tate groups by
+{lean}`n`. -/
 @[simp]
 theorem shafarevichTateMap_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).shafarevichTateMap τ = n • f.shafarevichTateMap τ := by
@@ -181,14 +201,16 @@ theorem shafarevichTateMap_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine)
   rw [hf, shafarevichTateMap_comp, AddMonoidHom.comp_apply, shafarevichTateMap_natCast,
     AddMonoidHom.nsmul_apply]
 
-/-- If `n` kills `Sha(W₂)`, then `n • f` induces the zero map `Sha(W₁) → Sha(W₂)`. -/
+/-- If {lean}`n` kills $`\operatorname{Sha}(W_2)`, then $`n \cdot f` induces the zero map
+$`\operatorname{Sha}(W_1) \to \operatorname{Sha}(W_2)`. -/
 theorem shafarevichTateMap_nsmul_eq_zero {n : ℕ}
     (hn : ∀ c : W₂.shafarevichTateGroup τ, n • c = 0) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).shafarevichTateMap τ = 0 := by
   refine AddMonoidHom.ext fun c ↦ ?_
   rw [shafarevichTateMap_nsmul, AddMonoidHom.nsmul_apply, hn, AddMonoidHom.zero_apply]
 
-/-- If `n` kills `Sha(W₁)`, then `n • f` induces the zero map `Sha(W₁) → Sha(W₂)`. -/
+/-- If {lean}`n` kills $`\operatorname{Sha}(W_1)`, then $`n \cdot f` induces the zero map
+$`\operatorname{Sha}(W_1) \to \operatorname{Sha}(W_2)`. -/
 theorem shafarevichTateMap_nsmul_eq_zero_of_domain {n : ℕ}
     (hn : ∀ c : W₁.shafarevichTateGroup τ, n • c = 0) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).shafarevichTateMap τ = 0 := by
@@ -198,7 +220,7 @@ theorem shafarevichTateMap_nsmul_eq_zero_of_domain {n : ℕ}
 
 /-! ### The dual isogeny -/
 
-/-- **A morphism followed by its dual is multiplication by the degree** on the Shafarevich–Tate
+/-- *A morphism followed by its dual is multiplication by the degree* on the Shafarevich–Tate
 group. -/
 @[simp]
 theorem dual_shafarevichTateMap_shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine)
@@ -207,7 +229,7 @@ theorem dual_shafarevichTateMap_shafarevichTateMap (f : Hom W₁.toAffine W₂.t
   rw [← AddMonoidHom.comp_apply, ← shafarevichTateMap_comp, dual_comp_self, ← one_def, nsmul_one,
     shafarevichTateMap_natCast]
 
-/-- **The dual of a morphism followed by the morphism is multiplication by the degree** on the
+/-- *The dual of a morphism followed by the morphism is multiplication by the degree* on the
 Shafarevich–Tate group. -/
 @[simp]
 theorem shafarevichTateMap_dual_shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine)
@@ -216,7 +238,7 @@ theorem shafarevichTateMap_dual_shafarevichTateMap (f : Hom W₁.toAffine W₂.t
   rw [← AddMonoidHom.comp_apply, ← shafarevichTateMap_comp, comp_dual_self, ← one_def, nsmul_one,
     shafarevichTateMap_natCast]
 
-/-- **The kernel of the map on Shafarevich–Tate groups is killed by the degree.** -/
+/-- *The kernel of the map on Shafarevich–Tate groups is killed by the degree.* -/
 theorem ker_shafarevichTateMap_le_torsionBy (f : Hom W₁.toAffine W₂.toAffine) :
     (f.shafarevichTateMap τ).ker ≤ AddSubgroup.torsionBy (W₁.shafarevichTateGroup τ) f.degree :=
   fun c hc ↦ AddSubgroup.torsionBy.nsmul_iff.2 <| by
@@ -232,17 +254,19 @@ theorem finite_ker_shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine)
   Finite.of_injective _
     (AddSubgroup.inclusion_injective (f.ker_shafarevichTateMap_le_torsionBy τ))
 
-/-- If the `deg f`-torsion of `Sha(W₁)` is finite, then `Sha(W₁)` is finite as soon as `Sha(W₂)`
-is: the kernel of `f.shafarevichTateMap τ` lies in that torsion. -/
+/-- If the $`\deg f`-torsion of $`\operatorname{Sha}(W_1)` is finite, then
+$`\operatorname{Sha}(W_1)` is finite as soon as $`\operatorname{Sha}(W_2)` is: the kernel of
+{lean}`f.shafarevichTateMap τ` lies in that torsion. -/
 theorem finite_shafarevichTateGroup_of_finite (f : Hom W₁.toAffine W₂.toAffine)
     [Finite (AddSubgroup.torsionBy (W₁.shafarevichTateGroup τ) f.degree)]
     [Finite (W₂.shafarevichTateGroup τ)] : Finite (W₁.shafarevichTateGroup τ) :=
   have := f.finite_ker_shafarevichTateMap τ
   (f.shafarevichTateMap τ).finite_iff_finite_ker_range.2 ⟨inferInstance, inferInstance⟩
 
-/-- **Isogeny invariance of the finiteness of Shafarevich–Tate groups**: if the `deg f`-torsion
-of both `Sha(W₁)` and `Sha(W₂)` is finite, then `Sha(W₁)` is finite if and only if `Sha(W₂)` is.
-The converse direction goes through the dual of `f`, which has the same degree. -/
+/-- *Isogeny invariance of the finiteness of Shafarevich–Tate groups*: if the $`\deg f`-torsion of
+both $`\operatorname{Sha}(W_1)` and $`\operatorname{Sha}(W_2)` is finite, then
+$`\operatorname{Sha}(W_1)` is finite if and only if $`\operatorname{Sha}(W_2)` is. The converse
+direction goes through the dual of {lean}`f`, which has the same degree. -/
 theorem finite_shafarevichTateGroup_iff (f : Hom W₁.toAffine W₂.toAffine)
     [Finite (AddSubgroup.torsionBy (W₁.shafarevichTateGroup τ) f.degree)]
     [Finite (AddSubgroup.torsionBy (W₂.shafarevichTateGroup τ) f.degree)] :
@@ -252,7 +276,7 @@ theorem finite_shafarevichTateGroup_iff (f : Hom W₁.toAffine W₂.toAffine)
     rwa [degree_dual]
   exact f.dual.finite_shafarevichTateGroup_of_finite τ
 
-/-- **A degree-one morphism induces an isomorphism on Shafarevich–Tate groups**, with inverse
+/-- *A degree-one morphism induces an isomorphism on Shafarevich–Tate groups*, with inverse
 induced by its dual. -/
 def shafarevichTateMapEquivOfDegreeEqOne (f : Hom W₁.toAffine W₂.toAffine) (hf : f.degree = 1) :
     W₁.shafarevichTateGroup τ ≃+ W₂.shafarevichTateGroup τ :=
@@ -260,22 +284,22 @@ def shafarevichTateMapEquivOfDegreeEqOne (f : Hom W₁.toAffine W₂.toAffine) (
     (by ext; simp [dual_shafarevichTateMap_shafarevichTateMap, hf])
     (by ext; simp [shafarevichTateMap_dual_shafarevichTateMap, hf])
 
-/-- Applying `shafarevichTateMapEquivOfDegreeEqOne` is `shafarevichTateMap`. -/
+/-- Applying {name}`shafarevichTateMapEquivOfDegreeEqOne` is {name}`shafarevichTateMap`. -/
 @[simp]
 theorem shafarevichTateMapEquivOfDegreeEqOne_apply (f : Hom W₁.toAffine W₂.toAffine)
     (hf : f.degree = 1) (c : W₁.shafarevichTateGroup τ) :
     f.shafarevichTateMapEquivOfDegreeEqOne τ hf c = f.shafarevichTateMap τ c :=
   (rfl)
 
-/-- Applying the inverse of `shafarevichTateMapEquivOfDegreeEqOne` is the dual map. -/
+/-- Applying the inverse of {name}`shafarevichTateMapEquivOfDegreeEqOne` is the dual map. -/
 @[simp]
 theorem shafarevichTateMapEquivOfDegreeEqOne_symm_apply (f : Hom W₁.toAffine W₂.toAffine)
     (hf : f.degree = 1) (c : W₂.shafarevichTateGroup τ) :
     (f.shafarevichTateMapEquivOfDegreeEqOne τ hf).symm c = f.dual.shafarevichTateMap τ c :=
   (rfl)
 
-/-- The underlying additive homomorphism of `shafarevichTateMapEquivOfDegreeEqOne` is
-`shafarevichTateMap`. -/
+/-- The underlying additive homomorphism of {name}`shafarevichTateMapEquivOfDegreeEqOne` is
+{name}`shafarevichTateMap`. -/
 @[simp]
 theorem shafarevichTateMapEquivOfDegreeEqOne_toAddMonoidHom
     (f : Hom W₁.toAffine W₂.toAffine) (hf : f.degree = 1) :
@@ -283,8 +307,9 @@ theorem shafarevichTateMapEquivOfDegreeEqOne_toAddMonoidHom
       W₁.shafarevichTateGroup τ →+ W₂.shafarevichTateGroup τ) = f.shafarevichTateMap τ :=
   (rfl)
 
-/-- The underlying additive homomorphism of `(shafarevichTateMapEquivOfDegreeEqOne).symm` is
-`f.dual.shafarevichTateMap`. -/
+/-- The underlying additive homomorphism of
+{lean}`(f.shafarevichTateMapEquivOfDegreeEqOne τ hf).symm` is {lean}`f.dual.shafarevichTateMap τ`.
+-/
 @[simp]
 theorem shafarevichTateMapEquivOfDegreeEqOne_symm_toAddMonoidHom
     (f : Hom W₁.toAffine W₂.toAffine) (hf : f.degree = 1) :
@@ -292,15 +317,17 @@ theorem shafarevichTateMapEquivOfDegreeEqOne_symm_toAddMonoidHom
       W₂.shafarevichTateGroup τ →+ W₁.shafarevichTateGroup τ) = f.dual.shafarevichTateMap τ :=
   (rfl)
 
-/-- **Degree-one morphisms preserve the order of `Sha(W)`** for any family of local conditions. -/
+/-- *Degree-one morphisms preserve the order of $`\operatorname{Sha}(W)`* for any family of local
+conditions. -/
 theorem card_shafarevichTateGroup_eq_of_degree_eq_one (f : Hom W₁.toAffine W₂.toAffine)
     (hf : f.degree = 1) :
     Nat.card (W₁.shafarevichTateGroup τ) = Nat.card (W₂.shafarevichTateGroup τ) :=
   Nat.card_congr (f.shafarevichTateMapEquivOfDegreeEqOne τ hf).toEquiv
 
-/-- **An isogeny killing Sha in both directions**: if `Sha(W₂)` is finite, then for every nonzero
-morphism `f : W₁ → W₂` the multiple `ψ = #Sha(W₂) • f` is an isogeny such that both `ψ` and its
-dual `ψ̂` induce the zero map on Shafarevich–Tate groups. -/
+/-- *An isogeny killing Sha in both directions*: if $`\operatorname{Sha}(W_2)` is finite, then for
+every nonzero morphism $`f : W_1 \to W_2` the multiple $`\psi = \#\operatorname{Sha}(W_2) \cdot f`
+is an isogeny such that both $`\psi` and its dual $`\hat{\psi}` induce the zero map on
+Shafarevich–Tate groups. -/
 theorem exists_isogeny_shafarevichTateMap_eq_zero {f : Hom W₁.toAffine W₂.toAffine} (hf : f ≠ 0)
     [Finite (W₂.shafarevichTateGroup τ)] :
     ∃ ψ : Isogeny W₁.toAffine W₂.toAffine,
@@ -319,7 +346,7 @@ theorem exists_isogeny_shafarevichTateMap_eq_zero {f : Hom W₁.toAffine W₂.to
 
 /-! ### Independence of embeddings -/
 
-/-- Changing the family of embeddings of separable closures commutes with `shafarevichTateMap`
+/-- Changing the family of embeddings of separable closures commutes with {name}`shafarevichTateMap`
 under the canonical inclusions of Shafarevich–Tate groups. -/
 theorem inclusion_comp_shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ' : ∀ i, SeparableClosure K →ₐ[K] SeparableClosure (L i)) :
@@ -331,7 +358,8 @@ theorem inclusion_comp_shafarevichTateMap (f : Hom W₁.toAffine W₂.toAffine)
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddSubgroup.coe_inclusion,
     coe_shafarevichTateMap]
 
-/-- Whether `f.shafarevichTateMap τ` is zero does not depend on the choice of embeddings `τ`. -/
+/-- Whether {lean}`f.shafarevichTateMap τ` is zero does not depend on the choice of embeddings
+{lean}`τ`. -/
 theorem shafarevichTateMap_eq_zero_iff (f : Hom W₁.toAffine W₂.toAffine)
     (τ' : ∀ i, SeparableClosure K →ₐ[K] SeparableClosure (L i)) :
     f.shafarevichTateMap τ = 0 ↔ f.shafarevichTateMap τ' = 0 := by
@@ -363,67 +391,70 @@ private abbrev shaCongr (W : WeierstrassCurve K) :
     W.sha ≃+ W.shafarevichTateGroup (defaultPlaceEmbeddings K) :=
   AddEquiv.addSubgroupCongr (W.sha_eq_shafarevichTateGroup (defaultPlaceEmbeddings K))
 
-/-- **The map `Sha(W₁/K) → Sha(W₂/K)`** induced by a morphism `f : W₁ → W₂` over a number field
-`K`: the restriction of `f.pointH1Map` to the Shafarevich–Tate groups. -/
+/-- *The map $`\operatorname{Sha}(W_1/K) \to \operatorname{Sha}(W_2/K)`* induced by a morphism
+$`f : W_1 \to W_2` over a number field {lean}`K`: the restriction of {lean}`f.pointH1Map` to the
+Shafarevich–Tate groups. -/
 def shaMap (f : Hom W₁.toAffine W₂.toAffine) : W₁.sha →+ W₂.sha :=
   ((shaCongr W₂).symm.toAddMonoidHom.comp
     (f.shafarevichTateMap (defaultPlaceEmbeddings K))).comp
     (shaCongr W₁).toAddMonoidHom
 
-/-- The map on `Sha(E/K)` is the map on first cohomology. -/
+/-- The map on $`\operatorname{Sha}(E/K)` is the map on first cohomology. -/
 @[simp]
 theorem coe_shaMap (f : Hom W₁.toAffine W₂.toAffine) (c : W₁.sha) :
     (f.shaMap c : H1 (AbsoluteGaloisGroup K) W₂.PointCoeff) = f.pointH1Map c := by
   simp [shaMap]
 
-/-- The identity morphism acts identically on `Sha(E/K)`. -/
+/-- The identity morphism acts identically on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_id : (id W₁.toAffine).shaMap = AddMonoidHom.id _ := by
   ext c
   simp
 
-/-- Composition of morphisms induces composition on `Sha(E/K)`. -/
+/-- Composition of morphisms induces composition on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_comp (g : Hom W₂.toAffine W₃.toAffine) (f : Hom W₁.toAffine W₂.toAffine) :
     (g.comp f).shaMap = g.shaMap.comp f.shaMap := by
   ext c
   simp
 
-/-- Addition of morphisms adds their induced maps on `Sha(E/K)`. -/
+/-- Addition of morphisms adds their induced maps on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_add (f g : Hom W₁.toAffine W₂.toAffine) :
     (f + g).shaMap = f.shaMap + g.shaMap := by
   ext c
   simp
 
-/-- Negating a morphism negates its induced map on `Sha(E/K)`. -/
+/-- Negating a morphism negates its induced map on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_neg (f : Hom W₁.toAffine W₂.toAffine) :
     (-f).shaMap = -f.shaMap := by
   ext c
   simp
 
-/-- Subtraction of morphisms subtracts their induced maps on `Sha(E/K)`. -/
+/-- Subtraction of morphisms subtracts their induced maps on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_sub (f g : Hom W₁.toAffine W₂.toAffine) :
     (f - g).shaMap = f.shaMap - g.shaMap := by
   ext c
   simp
 
-/-- The zero morphism induces zero on `Sha(E/K)`. -/
+/-- The zero morphism induces zero on $`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_zero : (0 : Hom W₁.toAffine W₂.toAffine).shaMap = 0 := by
   ext c
   simp
 
-/-- Multiplication by `n` on the curve induces multiplication by `n` on `Sha(E/K)`. -/
+/-- Multiplication by {lean}`n` on the curve induces multiplication by {lean}`n` on
+$`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_natCast (n : ℕ) (c : W₁.sha) :
     (n : Hom W₁.toAffine W₁.toAffine).shaMap c = n • c := by
   ext
   simp
 
-/-- Multiplying a morphism by `n` multiplies its induced map on `Sha(E/K)` by `n`. -/
+/-- Multiplying a morphism by {lean}`n` multiplies its induced map on $`\operatorname{Sha}(E/K)` by
+{lean}`n`. -/
 @[simp]
 theorem shaMap_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine) :
     (n • f).shaMap = n • f.shaMap := by
@@ -432,23 +463,25 @@ theorem shaMap_nsmul (n : ℕ) (f : Hom W₁.toAffine W₂.toAffine) :
   refine AddMonoidHom.ext fun c ↦ ?_
   rw [hf, shaMap_comp, AddMonoidHom.comp_apply, shaMap_natCast, AddMonoidHom.nsmul_apply]
 
-/-- **A morphism followed by its dual is multiplication by the degree** on `Sha(E/K)`. -/
+/-- *A morphism followed by its dual is multiplication by the degree* on $`\operatorname{Sha}(E/K)`.
+-/
 @[simp]
 theorem dual_shaMap_shaMap (f : Hom W₁.toAffine W₂.toAffine) (c : W₁.sha) :
     f.dual.shaMap (f.shaMap c) = f.degree • c := by
   rw [← AddMonoidHom.comp_apply, ← shaMap_comp, dual_comp_self, ← one_def, nsmul_one,
     shaMap_natCast]
 
-/-- **The dual of a morphism followed by the morphism is multiplication by the degree** on
-`Sha(E/K)`. -/
+/-- *The dual of a morphism followed by the morphism is multiplication by the degree* on
+$`\operatorname{Sha}(E/K)`. -/
 @[simp]
 theorem shaMap_dual_shaMap (f : Hom W₁.toAffine W₂.toAffine) (c : W₂.sha) :
     f.shaMap (f.dual.shaMap c) = f.degree • c := by
   rw [← AddMonoidHom.comp_apply, ← shaMap_comp, comp_dual_self, ← one_def, nsmul_one,
     shaMap_natCast]
 
-/-- Along any family `τ` of embeddings of separable closures over the places of `K`, `f.shaMap`
-commutes with `f.shafarevichTateMap τ` under `AddEquiv.addSubgroupCongr`. -/
+/-- Along any family {lean}`τ` of embeddings of separable closures over the places of {lean}`K`,
+{lean}`f.shaMap` commutes with {lean}`f.shafarevichTateMap τ` under
+{name}`AddEquiv.addSubgroupCongr`. -/
 theorem addSubgroupCongr_comp_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -461,8 +494,8 @@ theorem addSubgroupCongr_comp_shaMap (f : Hom W₁.toAffine W₂.toAffine)
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_ofClass,
     AddEquiv.addSubgroupCongr_apply, coe_shaMap, coe_shafarevichTateMap]
 
-/-- Along any family `τ` of embeddings of separable closures over the places of `K`, `f.shaMap`
-is zero if and only if `f.shafarevichTateMap τ` is zero. -/
+/-- Along any family {lean}`τ` of embeddings of separable closures over the places of {lean}`K`,
+{lean}`f.shaMap` is zero if and only if {lean}`f.shafarevichTateMap τ` is zero. -/
 theorem shaMap_eq_zero_iff (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -472,8 +505,9 @@ theorem shaMap_eq_zero_iff (f : Hom W₁.toAffine W₂.toAffine)
     fun h ↦ by rw [shaMap, h, AddMonoidHom.comp_zero, AddMonoidHom.zero_comp]⟩
   simpa [shaMap] using congrArg (shaCongr W₂) (DFunLike.congr_fun h ((shaCongr W₁).symm c))
 
-/-- Along any family `τ` of embeddings over the places of `K`, the canonical identification
-`AddEquiv.addSubgroupCongr` maps `f.shaMap.ker` onto `(f.shafarevichTateMap τ).ker`. -/
+/-- Along any family {lean}`τ` of embeddings over the places of {lean}`K`, the canonical
+identification {name}`AddEquiv.addSubgroupCongr` maps {lean}`f.shaMap.ker` onto
+{lean}`(f.shafarevichTateMap τ).ker`. -/
 theorem map_addSubgroupCongr_ker_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -487,8 +521,8 @@ theorem map_addSubgroupCongr_ker_shaMap (f : Hom W₁.toAffine W₂.toAffine)
   ext c
   simp
 
-/-- Along any family `τ` of embeddings over the places of `K`, the kernel of `f.shaMap` has the
-same cardinality as the kernel of `f.shafarevichTateMap τ`. -/
+/-- Along any family {lean}`τ` of embeddings over the places of {lean}`K`, the kernel of
+{lean}`f.shaMap` has the same cardinality as the kernel of {lean}`f.shafarevichTateMap τ`. -/
 theorem card_ker_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -496,8 +530,9 @@ theorem card_ker_shaMap (f : Hom W₁.toAffine W₂.toAffine)
   rw [← f.map_addSubgroupCongr_ker_shaMap τ]
   exact Nat.card_congr (AddSubgroup.equivMapOfInjective _ _ (AddEquiv.injective _)).toEquiv
 
-/-- Along any family `τ` of embeddings over the places of `K`, the canonical identification
-`AddEquiv.addSubgroupCongr` maps `f.shaMap.range` onto `(f.shafarevichTateMap τ).range`. -/
+/-- Along any family {lean}`τ` of embeddings over the places of {lean}`K`, the canonical
+identification {name}`AddEquiv.addSubgroupCongr` maps {lean}`f.shaMap.range` onto
+{lean}`(f.shafarevichTateMap τ).range`. -/
 theorem map_addSubgroupCongr_range_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -510,8 +545,8 @@ theorem map_addSubgroupCongr_range_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     AddSubgroup.map_top] at h
   exact h
 
-/-- Along any family `τ` of embeddings over the places of `K`, the image of `f.shaMap` has the
-same cardinality as the image of `f.shafarevichTateMap τ`. -/
+/-- Along any family {lean}`τ` of embeddings over the places of {lean}`K`, the image of
+{lean}`f.shaMap` has the same cardinality as the image of {lean}`f.shafarevichTateMap τ`. -/
 theorem card_range_shaMap (f : Hom W₁.toAffine W₂.toAffine)
     (τ : ∀ v : GlobalNumberFields.Place K,
       SeparableClosure K →ₐ[K] SeparableClosure v.Completion) :
@@ -519,9 +554,10 @@ theorem card_range_shaMap (f : Hom W₁.toAffine W₂.toAffine)
   rw [← f.map_addSubgroupCongr_range_shaMap τ]
   exact Nat.card_congr (AddSubgroup.equivMapOfInjective _ _ (AddEquiv.injective _)).toEquiv
 
-/-- **Isogeny invariance of the finiteness of `Sha(E/K)`** over a number field `K`: for a nonzero
-morphism `f : W₁ → W₂` over `K`, the Shafarevich–Tate group of `W₁` is finite if and only if that
-of `W₂` is, local triviality being required at every finite and infinite place. -/
+/-- *Isogeny invariance of the finiteness of $`\operatorname{Sha}(E/K)`* over a number field
+{lean}`K`: for a nonzero morphism $`f : W_1 \to W_2` over {lean}`K`, the Shafarevich–Tate group of
+{lean}`W₁` is finite if and only if that of {lean}`W₂` is, local triviality being required at every
+finite and infinite place. -/
 theorem finite_sha_iff (f : Hom W₁.toAffine W₂.toAffine) (hf : f ≠ 0) :
     Finite W₁.sha ↔ Finite W₂.sha := by
   have : NeZero f.degree := ⟨(f.degree_eq_zero_iff).not.2 hf⟩
@@ -531,16 +567,18 @@ theorem finite_sha_iff (f : Hom W₁.toAffine W₂.toAffine) (hf : f ≠ 0) :
   rw [W₂.sha_eq_shafarevichTateGroup (defaultPlaceEmbeddings K)] at h₂ ⊢
   exact f.finite_shafarevichTateGroup_iff (defaultPlaceEmbeddings K)
 
-/-- **Degree-one morphisms preserve the order of `Sha(E/K)`** over any number field `K`. -/
+/-- *Degree-one morphisms preserve the order of $`\operatorname{Sha}(E/K)`* over any number field
+{lean}`K`. -/
 theorem card_sha_eq_of_degree_eq_one (f : Hom W₁.toAffine W₂.toAffine) (hf : f.degree = 1) :
     Nat.card W₁.sha = Nat.card W₂.sha := by
   rw [W₁.sha_eq_shafarevichTateGroup (defaultPlaceEmbeddings K),
     W₂.sha_eq_shafarevichTateGroup (defaultPlaceEmbeddings K)]
   exact f.card_shafarevichTateGroup_eq_of_degree_eq_one (defaultPlaceEmbeddings K) hf
 
-/-- **An isogeny killing `Sha(E/K)` in both directions**: over a number field `K`, if `Sha(W₂/K)`
-is finite, then for every nonzero morphism `f : W₁ → W₂` the multiple `ψ = #Sha(W₂/K) • f` is an
-isogeny such that both `ψ` and its dual `ψ̂` induce the zero map on `Sha`. -/
+/-- *An isogeny killing $`\operatorname{Sha}(E/K)` in both directions*: over a number field
+{lean}`K`, if $`\operatorname{Sha}(W_2/K)` is finite, then for every nonzero morphism
+$`f : W_1 \to W_2` the multiple $`\psi = \#\operatorname{Sha}(W_2/K) \cdot f` is an isogeny such
+that both $`\psi` and its dual $`\hat{\psi}` induce the zero map on $`\operatorname{Sha}`. -/
 theorem exists_isogeny_shaMap_eq_zero {f : Hom W₁.toAffine W₂.toAffine} (hf : f ≠ 0)
     [Finite W₂.sha] :
     ∃ ψ : Isogeny W₁.toAffine W₂.toAffine,
@@ -561,8 +599,8 @@ end TauCeti.Isogeny.Hom
 
 namespace WeierstrassCurve.VariableChange
 
-/-- **Finiteness of `Sha(E/K)` is invariant under a change of Weierstrass variables** over any
-number field `K`. -/
+/-- *Finiteness of $`\operatorname{Sha}(E/K)` is invariant under a change of Weierstrass variables*
+over any number field {lean}`K`. -/
 @[simp]
 theorem finite_sha_smul_iff {K : Type*} [Field K] [NumberField K]
     (C : VariableChange K) (E : WeierstrassCurve K) [E.IsElliptic] :
@@ -570,7 +608,7 @@ theorem finite_sha_smul_iff {K : Type*} [Field K] [NumberField K]
   ((TauCeti.Isogeny.Hom.ofIsogeny (TauCeti.Isogeny.variableChangeIsogeny C rfl)).finite_sha_iff
     (TauCeti.Isogeny.Hom.ofIsogeny_ne_zero _)).symm
 
-/-- Finiteness of `Sha(E/K)` transfers across a change of Weierstrass variables. -/
+/-- Finiteness of $`\operatorname{Sha}(E/K)` transfers across a change of Weierstrass variables. -/
 instance finite_sha_smul {K : Type*} [Field K] [NumberField K]
     (C : VariableChange K) (E : WeierstrassCurve K) [E.IsElliptic] [Finite E.sha] :
     Finite (C • E).sha :=

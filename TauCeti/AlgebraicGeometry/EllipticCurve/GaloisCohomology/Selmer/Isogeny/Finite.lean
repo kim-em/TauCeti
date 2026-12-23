@@ -9,40 +9,45 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Is
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 import TauCeti.GroupTheory.Index.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and order of an isogeny Selmer group
 
-For a separable isogeny `φ : E₁ → E₂`, the descent sequence gives
+For a separable isogeny $`\varphi : E_1 \to E_2`, the descent sequence gives
 
-`#Sel_φ = [E₂(K) : φ(E₁(K))] · #Sha(E₁)[φ]`.
+$`\#\operatorname{Sel}_\varphi = [E_2(K) : \varphi(E_1(K))] \cdot \#\operatorname{Sha}(E_1)[\varphi]`.
 
-When `φ` induces the zero map on Sha, the kernel is all of `Sha(E₁)` and the formula reads
-`#Sel_φ = [E₂(K) : φ(E₁(K))] · #Sha(E₁)`.
+When $`\varphi` induces the zero map on Sha, the kernel is all of $`\operatorname{Sha}(E_1)` and the
+formula reads
+$`\#\operatorname{Sel}_\varphi = [E_2(K) : \varphi(E_1(K))] \cdot \#\operatorname{Sha}(E_1)`.
 
-The kernel `Sha(E₁)[φ]` lies in `Sha(E₁)[deg φ]`, by composition with the dual. Thus finite
-`deg φ`-torsion in Sha and finite generation of `E₂(K)` imply finiteness of `Sel_φ`.
-Over a number field these hypotheses hold unconditionally, with local conditions imposed at
-every finite and infinite place. In particular, this proves finiteness for both an isogeny and
-its dual without assuming finiteness of either full Shafarevich–Tate group.
+The kernel $`\operatorname{Sha}(E_1)[\varphi]` lies in $`\operatorname{Sha}(E_1)[\deg \varphi]`, by
+composition with the dual. Thus finite $`\deg \varphi`-torsion in Sha and finite generation of
+$`E_2(K)` imply finiteness of $`\operatorname{Sel}_\varphi`. Over a number field these hypotheses
+hold unconditionally, with local conditions imposed at every finite and infinite place. In
+particular, this proves finiteness for both an isogeny and its dual without assuming finiteness of
+either full Shafarevich–Tate group.
 
-The order formula uses `Nat.card` and is valid without finiteness hypotheses; the finiteness
+The order formula uses {name}`Nat.card` and is valid without finiteness hypotheses; the finiteness
 theorems ensure that its factors are positive integers in the number-field application.
 These are the finite orders entering comparisons of isogeny Selmer groups in descent and in
 Cassels' isogeny formula.
 
 ## Main results
 
-* `TauCeti.Isogeny.card_selmerGroup`: the order formula from the descent sequence.
-* `TauCeti.Isogeny.card_selmerGroup_of_shafarevichTateMap_eq_zero`: the order formula when `φ`
-  induces the zero map on Sha.
-* `TauCeti.Isogeny.finite_selmerGroup_of_finite_torsionBy`: finiteness from the degree-torsion
-  of Sha and finite generation of the target point group.
-* `TauCeti.Isogeny.finite_selmerGroup_place`: unconditional finiteness over a number field.
+* {forward}`TauCeti.Isogeny.card_selmerGroup`: the order formula from the descent sequence.
+* {forward}`TauCeti.Isogeny.card_selmerGroup_of_shafarevichTateMap_eq_zero`: the order formula when
+  $`\varphi` induces the zero map on Sha.
+* {forward}`TauCeti.Isogeny.finite_selmerGroup_of_finite_torsionBy`: finiteness from the
+  degree-torsion of Sha and finite generation of the target point group.
+* {forward}`TauCeti.Isogeny.finite_selmerGroup_place`: unconditional finiteness over a number field.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, X.4.2.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, X.4.2.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -79,7 +84,7 @@ variable [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.toAffine.Function
   [DecidableEq K]
 
 /-- The order of an isogeny Selmer group is the rational point cokernel index times the order
-of the kernel on Sha. This `Nat.card` identity also holds when a term is infinite. -/
+of the kernel on Sha. This {name}`Nat.card` identity also holds when a term is infinite. -/
 theorem card_selmerGroup :
     Nat.card (φ.selmerGroup τ) =
       (ofIsogeny φ).pointMapHom.range.index * Nat.card (φ.shafarevichTateGroupKer τ) := by
@@ -90,8 +95,9 @@ theorem card_selmerGroup :
   rw [← AddSubgroup.card_ker_mul_card_of_surjective (φ.selmerShaMap_surjective τ), hker,
     AddSubgroup.index_eq_card]
 
-/-- If a separable isogeny `φ` induces the zero map on Sha, the order of its Selmer group is the
-rational point cokernel index times the order of the whole Shafarevich–Tate group of `W₁`. -/
+/-- If a separable isogeny {lean}`φ` induces the zero map on Sha, the order of its Selmer group is
+the rational point cokernel index times the order of the whole Shafarevich–Tate group of {lean}`W₁`.
+-/
 theorem card_selmerGroup_of_shafarevichTateMap_eq_zero
     (h : (ofIsogeny φ).shafarevichTateMap τ = 0) :
     Nat.card (φ.selmerGroup τ) =

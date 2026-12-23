@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.KerReduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion of order prime to the residue characteristic in the formal group
 
-Let `I` be an adic ideal of a complete Hausdorff linearly topologised ring `O`. To first order the
-Weierstrass formal group law is addition, so multiplication by `n` on the group `Ê(I)` of
-formal-group parameters is multiplication by `n` to first order: if `t ∈ I ^ k`, then
-`[n] t ≡ n t (mod I ^ (2 k))`. When `n` is a unit of `O`, a nonzero parameter `t` therefore cannot
-satisfy `[n] t = 0`: from `t ∈ I ^ k` one gets `n t ∈ I ^ (2 k)`, so `t ∈ I ^ (k + 1)`, and `t` lies
-in every power of `I`, which meet in `0`. This is Silverman AEC IV.3.2(b).
+Let $`I` be an adic ideal of a complete Hausdorff linearly topologised ring $`O`. To first order the
+Weierstrass formal group law is addition, so multiplication by $`n` on the group $`\hat{E}(I)` of
+formal-group parameters is multiplication by $`n` to first order: if $`t \in I^k`, then
+$`[n] t \equiv n t \pmod{I^{2 k}}`. When $`n` is a unit of $`O`, a nonzero parameter $`t` therefore
+cannot satisfy $`[n] t = 0`: from $`t \in I^k` one gets $`n t \in I^{2 k}`, so $`t \in I^{k + 1}`,
+and $`t` lies in every power of $`I`, which meet in $`0`. This is Silverman AEC IV.3.2(b).
 
-Through the identification `Ê(𝔪_u) ≃ E₁(F_u)` of the formal group with the kernel of reduction
-over the completion of a Dedekind domain at a height-one prime `u`, it follows that `E₁(F_u)`
-has no nonzero point of order `n` for any `n` outside `u`: the reduction modulo `u` of a nonzero
-point of order prime to the residue characteristic is not the point at infinity. This is the
-kernel half of the injectivity of reduction on prime-to-`p` torsion (Silverman AEC VII.3.1).
+Through the identification $`\hat{E}(\mathfrak{m}_u) \simeq E_1(F_u)` of the formal group with the
+kernel of reduction over the completion of a Dedekind domain at a height-one prime $`u`, it follows
+that $`E_1(F_u)` has no nonzero point of order $`n` for any $`n` outside $`u`: the reduction modulo
+$`u` of a nonzero point of order prime to the residue characteristic is not the point at infinity.
+This is the kernel half of the injectivity of reduction on prime-to-$`p` torsion (Silverman AEC
+VII.3.1).
 
 ## Main results
 
-* `WeierstrassCurve.FormalGroupPoint.coe_nsmul_sub_natCast_mul_mem`: `[n] t ≡ n t (mod I ^ (2 k))`
-  for a parameter `t ∈ I ^ k`.
-* `WeierstrassCurve.FormalGroupPoint.eq_zero_of_nsmul_eq_zero`: `Ê(I)` has no nonzero `n`-torsion
-  when `n` is a unit of `O`.
-* `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`: the kernel of reduction
-  `E₁(F_u)` has no nonzero `n`-torsion when `n ∉ u`.
-* `WeierstrassCurve.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero`: so a
-  nonzero point of `E(F_u)` of order prime to `u` has integral coordinates.
+* {forward}`WeierstrassCurve.FormalGroupPoint.coe_nsmul_sub_natCast_mul_mem`:
+  $`[n] t \equiv n t \pmod{I^{2 k}}` for a parameter $`t \in I^k`.
+* {forward}`WeierstrassCurve.FormalGroupPoint.eq_zero_of_nsmul_eq_zero`: $`\hat{E}(I)` has no
+  nonzero $`n`-torsion when $`n` is a unit of $`O`.
+* {forward}`WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero`: the kernel of reduction
+  $`E_1(F_u)` has no nonzero $`n`-torsion when $`n \notin u`.
+* {forward}`WeierstrassCurve.valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero`:
+  so a nonzero point of $`E(F_u)` of order prime to $`u` has integral coordinates.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.3.2 and VII.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.3.2 and VII.3.1.
 -/
 
 public section
@@ -49,8 +53,9 @@ variable {O : Type*} [CommRing O] [UniformSpace O] [IsUniformAddGroup O] [Comple
   [T2Space O] [IsTopologicalRing O] [IsLinearTopology O O]
   {W : WeierstrassCurve O} {I : Ideal O} [Fact (IsAdic I)]
 
-/-- **Multiplication by `n` on the formal group is multiplication by `n` to first order**: for a
-parameter `t ∈ I ^ k`, the parameter of `n • t` agrees with `n * t` modulo `I ^ (2 * k)`. -/
+/-- *Multiplication by {lean}`n` on the formal group is multiplication by {lean}`n` to first order*:
+for a parameter $`t \in I^k`, the parameter of $`n \cdot t` agrees with $`n \cdot t` modulo
+$`I^{2 \cdot k}`. -/
 theorem coe_nsmul_sub_natCast_mul_mem {k : ℕ} {P : FormalGroupPoint W I} (hP : (P : O) ∈ I ^ k)
     (n : ℕ) :
     ((n • P : FormalGroupPoint W I) : O) - n * P ∈ I ^ (2 * k) := by
@@ -67,8 +72,9 @@ theorem coe_nsmul_sub_natCast_mul_mem {k : ℕ} {P : FormalGroupPoint W I} (hP :
     push_cast
     ring
 
-/-- **The formal group has no torsion of unit order** (Silverman AEC IV.3.2(b)): if `n` is a unit
-of `O`, the only parameter `t ∈ I` with `n • t = 0` in `Ê(I)` is `t = 0`. -/
+/-- *The formal group has no torsion of unit order* (Silverman AEC IV.3.2(b)): if {lean}`n` is a
+unit of {lean}`O`, the only parameter $`t \in I` with $`n \cdot t = 0` in $`\hat{E}(I)` is $`t = 0`.
+-/
 theorem eq_zero_of_nsmul_eq_zero {n : ℕ} (hn : IsUnit (n : O)) {P : FormalGroupPoint W I}
     (h : n • P = 0) : P = 0 := by
   -- `P` lies in every power of `I`
@@ -102,8 +108,8 @@ variable (C : WeierstrassCurve (u.adicCompletionIntegers F))
   [(C.baseChange (u.adicCompletion F)).IsElliptic]
 
 open scoped Classical in
-/-- **The kernel of reduction has no torsion prime to the residue characteristic** (Silverman AEC
-VII.3.1): a point of `E₁(F_u)` killed by an integer `n ∉ u` is the point at infinity. -/
+/-- *The kernel of reduction has no torsion prime to the residue characteristic* (Silverman AEC
+VII.3.1): a point of $`E_1(F_u)` killed by an integer $`n \notin u` is the point at infinity. -/
 theorem eq_zero_of_mem_kerReduction_of_nsmul_eq_zero {n : ℕ} (hn : (n : A) ∉ u.asIdeal)
     {P : (C.baseChange F_u).toAffine.Point} (hP : P ∈ C.kerReduction u) (h : n • P = 0) :
     P = 0 := by
@@ -118,9 +124,9 @@ theorem eq_zero_of_mem_kerReduction_of_nsmul_eq_zero {n : ℕ} (hn : (n : A) ∉
     (e.symm.map_eq_zero_iff.mp (FormalGroupPoint.eq_zero_of_nsmul_eq_zero hunit hQ))
 
 open scoped Classical in
-/-- **Torsion of order prime to the residue characteristic is integral**: a nonzero point of
-`E(F_u)` killed by an integer `n ∉ u` does not lie in the kernel of reduction, so both of its
-coordinates are integral at `u`. -/
+/-- *Torsion of order prime to the residue characteristic is integral*: a nonzero point of
+$`E(F_u)` killed by an integer $`n \notin u` does not lie in the kernel of reduction, so both of its
+coordinates are integral at {lean}`u`. -/
 theorem valuation_xCoord_le_one_and_valuation_yCoord_le_one_of_nsmul_eq_zero {n : ℕ}
     (hn : (n : A) ∉ u.asIdeal) {P : (C.baseChange F_u).toAffine.Point} (hP : P ≠ 0)
     (h : n • P = 0) :

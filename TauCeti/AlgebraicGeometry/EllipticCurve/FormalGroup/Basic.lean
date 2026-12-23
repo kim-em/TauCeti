@@ -12,45 +12,54 @@ public import TauCeti.RingTheory.FormalGroup.NSMul.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Inverse
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal group law of a Weierstrass curve
 
-The chord construction at the point at infinity gives an addition series `formalAdd W`. This file
-packages that series as Mathlib's one-dimensional `FormalGroup`: the two variables are reindexed
-from the named sum `Unit ⊕ Unit` to `Fin 2`, and the previously established constant, linear, and
-associativity identities supply the structure fields.
+The chord construction at the point at infinity gives an addition series
+$`\operatorname{formalAdd}(W)`. This file packages that series as Mathlib's one-dimensional
+{name}`FormalGroup`: the two variables are reindexed from the named sum {lean}`Unit ⊕ Unit` to
+{lean}`Fin 2`, and the previously established constant, linear, and associativity identities supply
+the structure fields.
 
 The resulting formal group is commutative because the chord addition series is symmetric. Thus
-Mathlib's `FormalGroup.Point` construction gives an additive commutative monoid of
+Mathlib's {name}`FormalGroup.Point` construction gives an additive commutative monoid of
 power-series-valued points whose constant coefficient is nilpotent.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalGroup`: the one-dimensional formal group law attached to a Weierstrass
-  curve.
+* {forward}`WeierstrassCurve.formalGroup`: the one-dimensional formal group law attached to a
+  Weierstrass curve.
 
 ## Main results
 
-* `WeierstrassCurve.isComm_formalGroup`: the elliptic formal group law is commutative.
-* `WeierstrassCurve.map_formalGroup`: the construction commutes with base change.
-* `WeierstrassCurve.map_specialize_formalGroup`: the formal group law of every Weierstrass curve
-  is a specialization of the universal one.
-* `WeierstrassCurve.formalGroup_addInvX`: the abstract inverse is the geometric inverse parameter.
-* `WeierstrassCurve.nsmulSeries_two_formalGroup`: doubling is the inverse of the third
+* {forward}`WeierstrassCurve.isComm_formalGroup`: the elliptic formal group law is commutative.
+* {forward}`WeierstrassCurve.map_formalGroup`: the construction commutes with base change.
+* {forward}`WeierstrassCurve.map_specialize_formalGroup`: the formal group law of every Weierstrass
+  curve is a specialization of the universal one.
+* {forward}`WeierstrassCurve.formalGroup_addInvX`: the abstract inverse is the geometric inverse
+  parameter.
+* {forward}`WeierstrassCurve.nsmulSeries_two_formalGroup`: doubling is the inverse of the third
   intersection parameter of the tangent.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
 The addition series and its laws are adapted in the imported modules from Michael Stoll's
-`EllipticCurves` project (`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0) at commit
-`66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`. The packaging here is original: that source uses its
-own formal-group-law structure, whereas this development refounds the construction on Mathlib's
-`RingTheory/FormalGroup` API.
+_EllipticCurves_ project ([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+Apache-2.0) at commit [66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea]. The
+packaging here is original: that source uses its own formal-group-law structure, whereas this
+development refounds the construction on Mathlib's {module}`Mathlib.RingTheory.FormalGroup.Basic`
+API.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
 -/
 
 public section
@@ -61,8 +70,8 @@ open MvPowerSeries TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The one-dimensional commutative formal group law of a Weierstrass curve, obtained by
-reindexing the chord addition series from `Unit ⊕ Unit` to Mathlib's `Fin 2` convention. -/
+/-- The one-dimensional commutative formal group law of a Weierstrass curve, obtained by reindexing
+the chord addition series from {lean}`Unit ⊕ Unit` to Mathlib's {lean}`Fin 2` convention. -/
 noncomputable def formalGroup (W : WeierstrassCurve R) : FormalGroup R where
   toPowerSeries := rename unitSumUnitEquivFinTwo (formalAdd W)
   zero_constantCoeff := by simp
@@ -71,8 +80,8 @@ noncomputable def formalGroup (W : WeierstrassCurve R) : FormalGroup R where
   assoc := rename_unitSumUnitEquivFinTwo_assoc (formalAdd W) (constantCoeff_formalAdd W)
     (formalAdd_assoc W)
 
-/-- The underlying `Fin 2`-indexed series of the formal group law is the reindexed chord addition
-series. -/
+/-- The underlying {lean}`Fin 2`-indexed series of the formal group law is the reindexed chord
+addition series. -/
 @[simp]
 theorem formalGroup_toPowerSeries (W : WeierstrassCurve R) :
     (formalGroup W).toPowerSeries = rename unitSumUnitEquivFinTwo (formalAdd W) :=
@@ -85,8 +94,8 @@ theorem map_formalGroup {S : Type*} [CommRing S] (W : WeierstrassCurve R) (φ : 
   apply FormalGroup.ext
   simp [formalGroup, MvPowerSeries.rename_map]
 
-/-- Specializing the formal group law of the universal Weierstrass curve at `W` gives the formal
-group law of `W`. -/
+/-- Specializing the formal group law of the universal Weierstrass curve at {lean}`W` gives the
+formal group law of {lean}`W`. -/
 @[simp]
 theorem map_specialize_formalGroup (W : WeierstrassCurve R) :
     (formalGroup Universal.curve).map W.specialize = formalGroup W := by

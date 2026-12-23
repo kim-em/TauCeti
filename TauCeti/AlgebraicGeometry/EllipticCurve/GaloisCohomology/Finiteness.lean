@@ -8,55 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Basic
 public import TauCeti.NumberTheory.NumberField.Kummer.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of the `m`-Selmer group when `E[m]` is rational
+# Finiteness of the $`m`-Selmer group when $`E[m]` is rational
 
-Let `R` be a Dedekind domain with finite residue fields and fraction field `K`, and let `W` be a
-Weierstrass curve over `K`. For each prime `v` of `R` fix a `K`-embedding `τ v : Kˢ → K_vˢ` of
-separable closures. A class of `H¹(G_K, E[m])` is **unramified outside** a set `S` of primes when,
-for every `v ∉ S`, its restriction to `K_v` along `τ v` vanishes on the inertia subgroup of `K_v`
-(`WeierstrassCurve.unramifiedOutsideTorsionCohomology`).
+Let $`R` be a Dedekind domain with finite residue fields and fraction field $`K`, and let $`W` be a
+Weierstrass curve over $`K`. For each prime $`v` of $`R` fix a $`K`-embedding
+$`\tau v : K^s \to K_v^s` of separable closures. A class of $`H^1(G_K, E[m])` is *unramified
+outside* a set $`S` of primes when, for every $`v \notin S`, its restriction to $`K_v` along
+$`\tau v` vanishes on the inertia subgroup of $`K_v`
+({name}`WeierstrassCurve.unramifiedOutsideTorsionCohomology`).
 
-At a prime `v ∉ S` where `W` has good reduction and which does not divide `m`, local Kummer
-classes are unramified, so every class of the `m`-Selmer group relative to the completions
-`K_v` is unramified outside `S`
-(`WeierstrassCurve.selmerGroup_le_unramifiedOutsideTorsionCohomology`).
+At a prime $`v \notin S` where $`W` has good reduction and which does not divide $`m`, local Kummer
+classes are unramified, so every class of the $`m`-Selmer group relative to the completions
+$`K_v` is unramified outside $`S`
+({name}`WeierstrassCurve.selmerGroup_le_unramifiedOutsideTorsionCohomology`).
 
-For a rational point `T ∈ E(K)[m]`, the Weil pairing `e_m(·, T) : E[m] → μ_m` carries classes
-unramified outside `S` to Kummer classes unramified outside `S`
-(`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology`),
-because restriction to `K_v` commutes with it and a coefficient map preserves vanishing on
-inertia. Over a number field the latter form a finite group for finite `S`
-(`TauCeti.finite_unramifiedOutsideKummerCohomology`). When `G_K` fixes every point of
-`E(Kˢ)[m]`, the maps `e_m(·, T)` jointly detect every class
-(`WeierstrassCurve.finite_of_forall_finite_image_explicitCoeff1_weilPairingCoeff`), so the
-classes unramified outside a finite `S` are finitely many
-(`WeierstrassCurve.finite_unramifiedOutsideTorsionCohomology`), and so is the `m`-Selmer group
-(`WeierstrassCurve.finite_selmerGroup_of_forall_smul_eq`). This is the case `E[m] ⊆ E(K)` of the
-finiteness of `Sel_m(E/K)` (Silverman X.4.2), to which the general case reduces by restriction to
-the `m`-division field.
+For a rational point $`T \in E(K)[m]`, the Weil pairing $`e_m(\cdot, T) : E[m] \to \mu_m` carries
+classes unramified outside $`S` to Kummer classes unramified outside $`S`
+({forward}`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology`),
+because restriction to $`K_v` commutes with it and a coefficient map preserves vanishing on inertia.
+Over a number field the latter form a finite group for finite $`S`
+({name}`TauCeti.finite_unramifiedOutsideKummerCohomology`). When $`G_K` fixes every point of
+$`E(K^s)[m]`, the maps $`e_m(\cdot, T)` jointly detect every class
+({name}`WeierstrassCurve.finite_of_forall_finite_image_explicitCoeff1_weilPairingCoeff`), so the
+classes unramified outside a finite $`S` are finitely many
+({forward}`WeierstrassCurve.finite_unramifiedOutsideTorsionCohomology`), and so is the $`m`-Selmer
+group ({forward}`WeierstrassCurve.finite_selmerGroup_of_forall_smul_eq`). This is the case
+$`E[m] \subseteq E(K)` of the finiteness of $`\operatorname{Sel}_m(E/K)` (Silverman X.4.2), to which
+the general case reduces by restriction to the $`m`-division field.
 
 ## Main definitions
 
-* `WeierstrassCurve.unramifiedOutsideTorsionCohomology τ S m`: the classes of `H¹(G_K, E[m])`
-  whose restriction to every `K_v` with `v ∉ S` is unramified.
+* {forward}`WeierstrassCurve.unramifiedOutsideTorsionCohomology` applied to τ, $`S` and $`m`: the
+  classes of $`H^1(G_K, E[m])` whose restriction to every $`K_v` with $`v \notin S` is unramified.
 
 ## Main results
 
-* `WeierstrassCurve.selmerGroup_le_unramifiedOutsideTorsionCohomology`: `m`-Selmer classes are
-  unramified outside the primes of bad reduction and the primes dividing `m`.
-* `WeierstrassCurve.explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology`: the
-  Weil pairing with a rational `m`-torsion point preserves being unramified outside `S`.
-* `WeierstrassCurve.finite_unramifiedOutsideTorsionCohomology`: over a number field with
-  `E[m] ⊆ E(K)`, finitely many classes are unramified outside a finite `S`.
-* `WeierstrassCurve.finite_selmerGroup_of_forall_smul_eq`: over a number field with
-  `E[m] ⊆ E(K)`, the `m`-Selmer group relative to the completions at the finite places is finite.
+* {name}`WeierstrassCurve.selmerGroup_le_unramifiedOutsideTorsionCohomology`: $`m`-Selmer classes
+  are unramified outside the primes of bad reduction and the primes dividing $`m`.
+* {forward}`WeierstrassCurve.explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology`:
+  the Weil pairing with a rational $`m`-torsion point preserves being unramified outside $`S`.
+* {forward}`WeierstrassCurve.finite_unramifiedOutsideTorsionCohomology`: over a number field with
+  $`E[m] \subseteq E(K)`, finitely many classes are unramified outside a finite $`S`.
+* {forward}`WeierstrassCurve.finite_selmerGroup_of_forall_smul_eq`: over a number field with
+  $`E[m] \subseteq E(K)`, the $`m`-Selmer group relative to the completions at the finite places is
+  finite.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1, Proposition X.4.2
-  and its proof.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1, Proposition
+  X.4.2 and its proof.
 -/
 
 public section
@@ -67,7 +72,7 @@ namespace WeierstrassCurve
 
 open TauCeti TauCeti.ContCohomology IsDedekindDomain ValuativeRel
 
-/-! ### Weil pairings on classes unramified outside `S` -/
+/-! ### Weil pairings on classes unramified outside $`S` -/
 
 section Dedekind
 
@@ -81,9 +86,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {W τ S m}
 
 open scoped Classical in
-/-- **The Weil pairing preserves being unramified outside `S`.** For a rational point
-`T ∈ E(K)[m]`, the map `H¹(G_K, E[m]) → H¹(G_K, μ_m)` induced by `e_m(·, T)` carries classes
-unramified outside `S` to Kummer classes unramified outside `S`. -/
+/-- *The Weil pairing preserves being unramified outside {lean}`S`.* For a rational point
+$`T \in E(K)[m]`, the map $`H^1(G_K, E[m]) \to H^1(G_K, \mu_m)` induced by $`e_m(\cdot, T)` carries
+classes unramified outside {lean}`S` to Kummer classes unramified outside {lean}`S`. -/
 theorem explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology [W.IsElliptic]
     (hm : IsUnit (m : K)) (T : AddSubgroup.torsionBy W.toAffine.Point m)
     {c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)}
@@ -116,11 +121,11 @@ variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K)}
   {S : Set (HeightOneSpectrum (𝓞 K))} {m : ℕ}
 
-/-- **Finiteness of the classes unramified outside `S` when `E[m]` is rational.** Over a number
-field `K`, if `m ≠ 0`, `G_K` fixes every point of `E(Kˢ)[m]` and `S` is finite, only finitely many
-classes of `H¹(G_K, E[m])` are unramified outside `S`. Through the Weil pairing with the points of
-`E(K)[m]` they embed into finitely many copies of the finite group of Kummer classes unramified
-outside `S`. -/
+/-- *Finiteness of the classes unramified outside {lean}`S` when $`E[m]` is rational.* Over a number
+field {lean}`K`, if $`m \ne 0`, $`G_K` fixes every point of $`E(K^s)[m]` and {lean}`S` is finite,
+only finitely many classes of $`H^1(G_K, E[m])` are unramified outside {lean}`S`. Through the Weil
+pairing with the points of $`E(K)[m]` they embed into finitely many copies of the finite group of
+Kummer classes unramified outside {lean}`S`. -/
 theorem finite_unramifiedOutsideTorsionCohomology [W.IsElliptic] (hSf : S.Finite) (hm : m ≠ 0)
     (h : ∀ (σ : AbsoluteGaloisGroup K) (P : W.TorsionCoeff m), σ • P = P) :
     Finite (W.unramifiedOutsideTorsionCohomology τ S m (fun _ _ ↦ inferInstance)) := by
@@ -133,10 +138,11 @@ theorem finite_unramifiedOutsideTorsionCohomology [W.IsElliptic] (hSf : S.Finite
   rintro _ ⟨c, hc, rfl⟩
   exact explicitCoeff1_weilPairingCoeff_mem_unramifiedOutsideKummerCohomology hmK T hc
 
-/-- **Finiteness of the `m`-Selmer group when `E[m]` is rational** (Silverman X.4.2, case
-`E[m] ⊆ E(K)`). Over a number field `K`, let `W` have good reduction at every prime outside a
-finite set `S`. If `m ≠ 0` and `G_K` fixes every point of `E(Kˢ)[m]`, the `m`-Selmer group of `W`
-relative to the completions of `K` at its finite places is finite. -/
+/-- *Finiteness of the {lean}`m`-Selmer group when $`E[m]` is rational* (Silverman X.4.2, case
+$`E[m] \subseteq E(K)`). Over a number field {lean}`K`, let {lean}`W` have good reduction at every
+prime outside a finite set {lean}`S`. If $`m \ne 0` and $`G_K` fixes every point of $`E(K^s)[m]`,
+the {lean}`m`-Selmer group of {lean}`W` relative to the completions of {lean}`K` at its finite
+places is finite. -/
 theorem finite_selmerGroup_of_forall_smul_eq [W.IsElliptic] (hSf : S.Finite)
     (hgood : ∀ v ∉ S, ∃ _ : IsIntegral 𝒪[v.adicCompletion K] (W⁄(v.adicCompletion K)),
       (integralModel 𝒪[v.adicCompletion K] (W⁄(v.adicCompletion K))).IsElliptic)

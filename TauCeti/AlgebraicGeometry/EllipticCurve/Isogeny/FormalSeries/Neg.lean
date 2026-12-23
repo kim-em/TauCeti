@@ -8,25 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Neg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal power series of the negation isogeny
 
-For a Weierstrass curve `W` over a field `K`, the formal power series induced by the negation
-isogeny is the formal group's inverse series (`TauCeti.Isogeny.formalSeries_negIsogeny`). The
-statement needs no nonsingularity hypothesis: it compares the Laurent expansions of the pulled-back
-parameter `-x / y` directly. For elliptic curves, the formal series of every multiplication-by-`n`
-isogeny is identified with the formal group's multiplication series in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom`.
+For a Weierstrass curve $`W` over a field $`K`, the formal power series induced by the negation
+isogeny is the formal group's inverse series ({forward}`TauCeti.Isogeny.formalSeries_negIsogeny`).
+The statement needs no nonsingularity hypothesis: it compares the Laurent expansions of the
+pulled-back parameter $`-x / y` directly. For elliptic curves, the formal series of every
+multiplication-by-$`n` isogeny is identified with the formal group's multiplication series in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom`.
 
 ## Main results
 
-* `TauCeti.Isogeny.formalSeries_negIsogeny`: the formal series of `negIsogeny` is the formal group's
-  inverse series.
+* {forward}`TauCeti.Isogeny.formalSeries_negIsogeny`: the formal series of
+  {name (full := TauCeti.Isogeny.negIsogeny)}`negIsogeny` is the formal group's inverse series.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and IV.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and IV.4.
 -/
 
 public section
@@ -38,7 +41,7 @@ namespace TauCeti.Isogeny
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K)
 
-/-- **The formal series of the negation isogeny is the formal-group inverse series.** This holds
+/-- *The formal series of the negation isogeny is the formal-group inverse series.* This holds
 for every Weierstrass curve over a field, without a nonsingularity hypothesis. -/
 @[simp]
 theorem formalSeries_negIsogeny :

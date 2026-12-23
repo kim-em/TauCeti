@@ -8,44 +8,49 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.KummerComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of the isogeny Kummer images and unramified cohomology
 
-For an isogeny `φ : E₁ → E₂` of degree `n` invertible in the field `K`, the Kummer images of
-`E₂(K)` in `H¹(K, E₁[φ])` and of `E₁(K)` in `H¹(K, E₂[φ̂])` are orthogonal under the isogeny
-Weil cup product. The vanishing holds in `H²(K, μ_n)` over any field, before applying a local
-Brauer invariant. Consequently the images are orthogonal under local Tate duality over a
-nonarchimedean local field, including at places dividing `n`.
+For an isogeny $`\varphi : E_1 \to E_2` of degree $`n` invertible in the field $`K`, the Kummer
+images of $`E_2(K)` in $`H^1(K, E_1[\varphi])` and of $`E_1(K)` in $`H^1(K, E_2[\hat{\varphi}])` are
+orthogonal under the isogeny Weil cup product. The vanishing holds in $`H^2(K, \mu_n)` over any
+field, before applying a local Brauer invariant. Consequently the images are orthogonal under local
+Tate duality over a nonarchimedean local field, including at places dividing $`n`.
 
 The kernels of the maps to point-coefficient cohomology satisfy the same vanishing
-(`kerH1WeilPairing_eq_zero_of_mem_localKummerCondition`). These kernels define the Selmer local
-conditions,
-so the result applies over both finite and infinite completions of a number field.
-For global classes satisfying the Selmer local conditions over an extension `L/K` in which the
-degree is invertible, the Brauer-valued cup product of their restrictions, for the base change of
-`φ` and its dual, vanishes (`kerWeilBrauerPairing_kerRes_dualKerRes_eq_zero`).
-Over a nonarchimedean local field `K` in which `m`, respectively `deg φ`, is invertible (though
-it need not be prime to the residue characteristic), the unramified subgroups
-`W.unramifiedTorsionCohomology m`, `φ.unramifiedKerCohomology`, and
-`φ.dual.unramifiedKerCohomology` are likewise orthogonal under both the Weil cup product and local
-Tate duality
-(`WeierstrassCurve.torsionH1WeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology`,
-`WeierstrassCurve.localTateWeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology`,
-`TauCeti.Isogeny.kerH1WeilPairing_eq_zero_of_mem_unramifiedKerCohomology`, and
-`TauCeti.Isogeny.localTateKerWeilPairing_eq_zero_of_mem_unramifiedKerCohomology`), since
-`H²(G_K ⧸ I_K, μ_n^{I_K})` vanishes (`AddMonoidHom.explicitCup11_eq_zero_of_mem_unramifiedH1`).
-Orthogonality is the input needed to identify the two local conditions as exact annihilators;
-equality with the annihilators additionally requires an order calculation.
+({forward (full := TauCeti.Isogeny.kerH1WeilPairing_eq_zero_of_mem_localKummerCondition)}`kerH1WeilPairing_eq_zero_of_mem_localKummerCondition`).
+These kernels define the Selmer local conditions, so the result applies over both finite and
+infinite completions of a number field. For global classes satisfying the Selmer local conditions
+over an extension $`L/K` in which the degree is invertible, the Brauer-valued cup product of their
+restrictions, for the base change of $`\varphi` and its dual, vanishes
+({forward (full := TauCeti.Isogeny.kerWeilBrauerPairing_kerRes_dualKerRes_eq_zero)}`kerWeilBrauerPairing_kerRes_dualKerRes_eq_zero`).
+Over a nonarchimedean local field $`K` in which $`m`, respectively $`\deg \varphi`, is invertible
+(though it need not be prime to the residue characteristic), the unramified subgroups
+{name}`WeierstrassCurve.unramifiedTorsionCohomology` (of $`W` at $`m`) and
+{name}`TauCeti.Isogeny.unramifiedKerCohomology` (of $`\varphi` and of its dual) are likewise
+orthogonal under both the Weil cup product and local Tate duality
+({forward}`WeierstrassCurve.torsionH1WeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology`,
+{forward}`WeierstrassCurve.localTateWeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology`,
+{forward}`TauCeti.Isogeny.kerH1WeilPairing_eq_zero_of_mem_unramifiedKerCohomology`, and
+{forward}`TauCeti.Isogeny.localTateKerWeilPairing_eq_zero_of_mem_unramifiedKerCohomology`), since
+$`H^2(G_K / I_K, \mu_n^{I_K})` vanishes
+({name}`AddMonoidHom.explicitCup11_eq_zero_of_mem_unramifiedH1`). Orthogonality is the input needed
+to identify the two local conditions as exact annihilators; equality with the annihilators
+additionally requires an order calculation.
 
-The Kummer proof uses the adjoint inclusion `E₁[φ] → E₁[n]` and projection `E₁[n] → E₂[φ̂]` to
-reduce the cup product to the multiplication-by-`n` Kummer images, whose isotropy is proved in
-`WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`.
+The Kummer proof uses the adjoint inclusion $`E_1[\varphi] \to E_1[n]` and projection
+$`E_1[n] \to E_2[\hat{\varphi}]` to reduce the cup product to the multiplication-by-$`n` Kummer
+images, whose isotropy is proved in
+{name}`WeierstrassCurve.torsionH1WeilPairing_kummerMap_kummerMap_eq_zero`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §§2–3.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §§2–3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
 -/
@@ -64,9 +69,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (W : WeierstrassCurve K) [W.IsElliptic]
   {m : ℕ} (hm : IsUnit (m : K))
 
-/-- **Unramified `m`-torsion cohomology is isotropic for the Weil cup product** over any
-nonarchimedean local field in which `m` is invertible; no good-reduction hypothesis is required
-and the residue characteristic may divide `m`. -/
+/-- *Unramified {lean}`m`-torsion cohomology is isotropic for the Weil cup product* over any
+nonarchimedean local field in which {lean}`m` is invertible; no good-reduction hypothesis is
+required and the residue characteristic may divide {lean}`m`. -/
 theorem torsionH1WeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology
     {a b : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)}
     (ha : a ∈ W.unramifiedTorsionCohomology m) (hb : b ∈ W.unramifiedTorsionCohomology m) :
@@ -85,9 +90,9 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (W : WeierstrassCurve K) [W.IsElliptic]
   {m : ℕ} (hm : IsUnit (m : K))
 
-/-- **Unramified `m`-torsion cohomology is isotropic for the local Tate pairing** over any
-nonarchimedean local field in which `m` is invertible; no good-reduction hypothesis is required
-and the residue characteristic may divide `m`. -/
+/-- *Unramified {lean}`m`-torsion cohomology is isotropic for the local Tate pairing* over any
+nonarchimedean local field in which {lean}`m` is invertible; no good-reduction hypothesis is
+required and the residue characteristic may divide {lean}`m`. -/
 theorem localTateWeilPairing_eq_zero_of_mem_unramifiedTorsionCohomology
     {a b : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)}
     (ha : a ∈ W.unramifiedTorsionCohomology m) (hb : b ∈ W.unramifiedTorsionCohomology m) :
@@ -160,10 +165,11 @@ section Restriction
 variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **The Selmer local conditions are orthogonal after restriction.** Let `L/K` be any extension
-in which the degree of `φ` is invertible. If the images of `a ∈ H¹(K, E₁[φ])` and
-`b ∈ H¹(K, E₂[φ̂])` in `H¹(L, E₁)` and `H¹(L, E₂)` are trivial, then the Brauer-valued isogeny
-Weil cup of their restrictions, for the base change of `φ` and its dual, vanishes. -/
+/-- *The Selmer local conditions are orthogonal after restriction.* Let $`L/K` be any extension in
+which the degree of {lean}`φ` is invertible. If the images of $`a \in H^1(K, E_1[\varphi])` and
+$`b \in H^1(K, E_2[\hat{\varphi}])` in $`H^1(L, E_1)` and $`H^1(L, E_2)` are trivial, then the
+Brauer-valued isogeny Weil cup of their restrictions, for the base change of {lean}`φ` and its dual,
+vanishes. -/
 theorem kerWeilBrauerPairing_kerRes_dualKerRes_eq_zero
     {a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff}
     {b : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff}
@@ -226,9 +232,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **Unramified classes of `φ` and `φ̂` are orthogonal for the isogeny Weil cup product.** Only
-invertibility of `deg φ` in `K` is needed; `K` may divide `deg φ` in residue characteristic and no
-good-reduction hypothesis is required. -/
+/-- *Unramified classes of {lean}`φ` and $`\hat{\varphi}` are orthogonal for the isogeny Weil cup
+product.* Only invertibility of $`\deg \varphi` in {lean}`K` is needed; {lean}`K` may divide
+$`\deg \varphi` in residue characteristic and no good-reduction hypothesis is required. -/
 theorem kerH1WeilPairing_eq_zero_of_mem_unramifiedKerCohomology (hn : IsUnit (φ.degree : K))
     {a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff}
     {b : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff}
@@ -249,9 +255,9 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **Unramified classes of `φ` and `φ̂` are orthogonal under local Tate duality.** Only
-invertibility of `deg φ` in `K` is needed; `K` may divide `deg φ` in residue characteristic and no
-good-reduction hypothesis is required. -/
+/-- *Unramified classes of {lean}`φ` and $`\hat{\varphi}` are orthogonal under local Tate duality.*
+Only invertibility of $`\deg \varphi` in {lean}`K` is needed; {lean}`K` may divide $`\deg \varphi`
+in residue characteristic and no good-reduction hypothesis is required. -/
 theorem localTateKerWeilPairing_eq_zero_of_mem_unramifiedKerCohomology
     (hn : IsUnit (φ.degree : K))
     {a : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff}

@@ -16,106 +16,115 @@ import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 import TauCeti.FieldTheory.Normal.Embeddings
 import TauCeti.GroupTheory.FiniteAbelian.ElementProduct
 import TauCeti.RepresentationTheory.Homological.ContCohomology.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cohomological and étale-algebra `2`-descent maps
+# The cohomological and étale-algebra $`2`-descent maps
 
-This file compares the Kummer map for multiplication by two with the explicit `x - T` descent
-map into the square classes of the étale algebra of the cubic `2`-division polynomial. The
-comparison is first made one irreducible factor at a time. For a factor `p`, its universal root
-`θ ∈ K[X]/(p)` gives a rational point `(θ, 0)` of order two after base change. Applying the Weil
-pairing character attached to this point to the restricted cohomological Kummer class recovers
-the `p`-component of the explicit descent map.
+This file compares the Kummer map for multiplication by two with the explicit $`x - T` descent map
+into the square classes of the étale algebra of the cubic $`2`-division polynomial. The comparison
+is first made one irreducible factor at a time. For a factor $`p`, its universal root
+$`\theta \in K[X]/(p)` gives a rational point $`(\theta, 0)` of order two after base change.
+Applying the Weil pairing character attached to this point to the restricted cohomological Kummer
+class recovers the $`p`-component of the explicit descent map.
 
 The square classes of the étale algebra are the product of the square classes of its field
 factors, and the Kummer isomorphism identifies the square classes of each factor field with its
-`H¹(G, μ₂)`. Reading the factorwise maps through these identifications assembles them into one
-cohomological `2`-descent map
+$`H^1(G, \mu_2)`. Reading the factorwise maps through these identifications assembles them into one
+cohomological $`2`-descent map
 
-```text
+```
 H¹(G_K, E[2]) ⟶ (K[X] ⧸ (f))ˣ ⧸ squares,
 ```
 
 which does not depend on the embeddings of separable closures used for the restrictions. Composed
-with the Kummer map `E(K) → H¹(G_K, E[2])` it is the explicit `x - T` descent map. The rootwise
+with the Kummer map $`E(K) \to H^1(G_K, E[2])` it is the explicit $`x - T` descent map. The rootwise
 identity is the classical calculation in Silverman X.1.4.
 
-The cohomological descent map is injective. A class whose factorwise images vanish is represented
-by a cocycle `z` with `e₂(z(g), T)` trivial whenever `g` fixes `T ∈ E(Kˢ)[2]`, since the fixer of
-a point `(x, 0)` of order two is the absolute Galois group of the factor field embedded by
-`θ ↦ x`. Such a cocycle is a coboundary, because `E(Kˢ)[2]` is a Klein four-group on which two
-distinct nonzero points pair to `-1`. Consequently a class lies in the image of the Kummer map
-exactly when its cohomological descent image lies in the image of the explicit `x - T` map.
+The cohomological descent map is injective. A class whose factorwise images vanish is represented by
+a cocycle $`z` with $`e_2(z(g), T)` trivial whenever $`g` fixes $`T \in E(K^s)[2]`, since the fixer
+of a point $`(x, 0)` of order two is the absolute Galois group of the factor field embedded by
+$`\theta \mapsto x`. Such a cocycle is a coboundary, because $`E(K^s)[2]` is a Klein four-group on
+which two distinct nonzero points pair to $`-1`. Consequently a class lies in the image of the
+Kummer map exactly when its cohomological descent image lies in the image of the explicit $`x - T`
+map.
 
-The cohomological descent map is natural under change of field. A root of the `2`-division cubic
-in any extension `M` of `K` is the image `g(θ)` of the universal root of a factor `p` under a
-`K`-embedding `g` of `K[X] ⧸ (p)` into `M`; reading a square class at that root means taking its
-component at `p` and applying `g`. Since the Kummer isomorphism and the Weil pairing commute with
-restriction, the cohomological descent class of `c` read at `g(θ)` is the restriction of `c` to
-`M` paired with `(g(θ), 0)`. For an extension `L / K`, every irreducible factor `q` of the cubic
-over `L` has a root lying over a factor `p` over `K`, and comparing the two readings at that root
-shows that restricting to `L` and then applying the descent map of `W⁄L` is the same as applying
-the descent map of `W` and then the base change of square classes. This is the compatibility that
-identifies the cohomological local conditions with the explicit local conditions of `2`-descent.
+The cohomological descent map is natural under change of field. A root of the $`2`-division cubic in
+any extension $`M` of $`K` is the image $`g(\theta)` of the universal root of a factor $`p` under a
+$`K`-embedding $`g` of $`K[X] / (p)` into $`M`; reading a square class at that root means taking its
+component at $`p` and applying $`g`. Since the Kummer isomorphism and the Weil pairing commute with
+restriction, the cohomological descent class of $`c` read at $`g(\theta)` is the restriction of $`c`
+to $`M` paired with $`(g(\theta), 0)`. For an extension $`L / K`, every irreducible factor $`q` of
+the cubic over $`L` has a root lying over a factor $`p` over $`K`, and comparing the two readings at
+that root shows that restricting to $`L` and then applying the descent map of $`W/L` is the same as
+applying the descent map of $`W` and then the base change of square classes. This is the
+compatibility that identifies the cohomological local conditions with the explicit local conditions
+of $`2`-descent.
 
-The image of the cohomological descent map satisfies the norm condition of `2`-descent: every
-class has square norm. Through the Kummer isomorphisms, the norm of a factor field
-`K[X] ⧸ (p)` is corestriction from its absolute Galois group, so the norm class of the image of `c`
-is the sum, over the factors, of the corestrictions of the restriction of `c` paired with
-`(θ, 0)`. By the projection formula each term is the cup product of `c`, through the Weil pairing,
-with the corestriction `∑ᵤ u • (σ θ, 0)` of the point `(σ θ, 0)` for an embedding `σ` of the
-factor field into `Kˢ`, that is with the sum of the points `(x, 0)` over the roots `x` of `p`.
-Summed over the factors these run through the three points of order two, whose sum is zero.
+The image of the cohomological descent map satisfies the norm condition of $`2`-descent: every class
+has square norm. Through the Kummer isomorphisms, the norm of a factor field $`K[X] / (p)` is
+corestriction from its absolute Galois group, so the norm class of the image of $`c` is the sum,
+over the factors, of the corestrictions of the restriction of $`c` paired with $`(\theta, 0)`. By
+the projection formula each term is the cup product of $`c`, through the Weil pairing, with the
+corestriction $`\sum_u u \cdot (\sigma \theta, 0)` of the point $`(\sigma \theta, 0)` for an
+embedding $`\sigma` of the factor field into $`K^s`, that is with the sum of the points $`(x, 0)`
+over the roots $`x` of $`p`. Summed over the factors these run through the three points of order
+two, whose sum is zero.
 
 ## Main definitions
 
-* `TauCeti.TwoDescent.explicitFactor`: projection of an étale-algebra square class to the power
-  classes of one irreducible factor.
-* `TauCeti.TwoDescent.explicitFactorEquiv`: the square classes of the étale algebra as the product
-  of the square classes of its field factors.
-* `TauCeti.TwoDescent.factorCohomologicalMap`: restriction to the factor field followed by the
-  Weil-pairing character attached to its universal root.
-* `TauCeti.TwoDescent.cohomologicalMap`: the cohomological `2`-descent map
-  `H¹(G_K, E[2]) → (K[X] ⧸ (f))ˣ ⧸ squares`.
-* `TauCeti.TwoDescent.embeddingTorsionCoeff`: the point `(σ θ, 0)` of `E(Kˢ)[2]` attached to an
-  embedding `σ` of a factor field into `Kˢ`.
+* {forward}`TauCeti.TwoDescent.explicitFactor`: projection of an étale-algebra square class to the
+  power classes of one irreducible factor.
+* {forward}`TauCeti.TwoDescent.explicitFactorEquiv`: the square classes of the étale algebra as the
+  product of the square classes of its field factors.
+* {forward}`TauCeti.TwoDescent.factorCohomologicalMap`: restriction to the factor field followed by
+  the Weil-pairing character attached to its universal root.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap`: the cohomological $`2`-descent map
+  $`H^1(G_K, E[2]) \to (K[X] / (f))^\times / \mathrm{squares}`.
+* {forward}`TauCeti.TwoDescent.embeddingTorsionCoeff`: the point $`(\sigma \theta, 0)` of
+  $`E(K^s)[2]` attached to an embedding $`\sigma` of a factor field into $`K^s`.
 
 ## Main results
 
-* `TauCeti.TwoDescent.explicitFactor_μ₀_eq_twoDescentUnit`: the explicit factor of `μ₀(P)` is the
-  power class of the rootwise descent unit.
-* `TauCeti.TwoDescent.factorCohomologicalMap_kummerMap`: the factorwise cohomological image of
-  the Kummer class of `P` is the Kummer class of that same rootwise descent unit.
-* `TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap`: the factor components of the
-  cohomological descent map, for any embeddings of separable closures.
-* `TauCeti.TwoDescent.cohomologicalMap_eq_one_iff`: a class lies in the kernel of the
+* {forward}`TauCeti.TwoDescent.explicitFactor_μ₀_eq_twoDescentUnit`: the explicit factor of
+  $`\mu_0(P)` is the power class of the rootwise descent unit.
+* {forward}`TauCeti.TwoDescent.factorCohomologicalMap_kummerMap`: the factorwise cohomological image
+  of the Kummer class of $`P` is the Kummer class of that same rootwise descent unit.
+* {forward}`TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap`: the factor components of
+  the cohomological descent map, for any embeddings of separable closures.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap_eq_one_iff`: a class lies in the kernel of the
   cohomological descent map exactly when all of its factorwise images vanish.
-* `TauCeti.TwoDescent.cohomologicalMap_kummerMap`: on the Kummer class of `P`, the cohomological
-  descent map is the explicit descent map `μ₀(P)`.
-* `TauCeti.TwoDescent.eq_zero_of_forall_factorCohomologicalMap_eq_zero`: a class of
-  `H¹(G_K, E[2])` whose factorwise images all vanish is zero.
-* `TauCeti.TwoDescent.cohomologicalMap_injective`: the cohomological descent map is injective.
-* `TauCeti.TwoDescent.cohomologicalMap_mem_range_μ_iff`: the cohomological descent image of a
-  class lies in the explicit descent image exactly when the class is a Kummer class.
-* `TauCeti.TwoDescent.kummerIso_powerClassMap_explicitFactor_cohomologicalMap`: the cohomological
-  descent class read at a root `g(θ)` of the `2`-division cubic in an extension `M` is the
-  restriction to `M` paired with `(g(θ), 0)`.
-* `TauCeti.TwoDescent.explicitFactor_localRes`: base change of square classes, read on the factor
-  fields.
-* `TauCeti.TwoDescent.cohomologicalMap_torsionRes`: the cohomological descent map commutes with
-  restriction to an extension field and base change of square classes.
-* `TauCeti.TwoDescent.bijective_embeddingTorsionCoeff`: the points `(σ θ, 0)` are the nonzero
-  points of `E(Kˢ)[2]`, each attained by exactly one embedding of one factor field.
-* `TauCeti.TwoDescent.normM_cohomologicalMap` and
-  `TauCeti.TwoDescent.range_cohomologicalMap_le_ker_normM`: the image of the cohomological descent
-  map lies in the kernel of the norm `(K[X] ⧸ (f))ˣ ⧸ squares → Kˣ ⧸ squares`.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap_kummerMap`: on the Kummer class of $`P`, the
+  cohomological descent map is the explicit descent map $`\mu_0(P)`.
+* {forward}`TauCeti.TwoDescent.eq_zero_of_forall_factorCohomologicalMap_eq_zero`: a class of
+  $`H^1(G_K, E[2])` whose factorwise images all vanish is zero.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap_injective`: the cohomological descent map is
+  injective.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap_mem_range_μ_iff`: the cohomological descent image of
+  a class lies in the explicit descent image exactly when the class is a Kummer class.
+* {forward}`TauCeti.TwoDescent.kummerIso_powerClassMap_explicitFactor_cohomologicalMap`: the
+  cohomological descent class read at a root $`g(\theta)` of the $`2`-division cubic in an extension
+  $`M` is the restriction to $`M` paired with $`(g(\theta), 0)`.
+* {forward}`TauCeti.TwoDescent.explicitFactor_localRes`: base change of square classes, read on the
+  factor fields.
+* {forward}`TauCeti.TwoDescent.cohomologicalMap_torsionRes`: the cohomological descent map commutes
+  with restriction to an extension field and base change of square classes.
+* {forward}`TauCeti.TwoDescent.bijective_embeddingTorsionCoeff`: the points $`(\sigma \theta, 0)`
+  are the nonzero points of $`E(K^s)[2]`, each attained by exactly one embedding of one factor
+  field.
+* {forward}`TauCeti.TwoDescent.normM_cohomologicalMap` and
+  {forward}`TauCeti.TwoDescent.range_cohomologicalMap_le_ker_normM`: the image of the cohomological
+  descent map lies in the kernel of the norm
+  $`(K[X] / (f))^\times / \mathrm{squares} \to K^\times / \mathrm{squares}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.1.4.
-* A. Brumer and K. Kramer, *The rank of elliptic curves*, Duke Math. J. 44 (1977), for the
-  `2`-descent through the cubic étale algebra and its norm condition.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.3) and the
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.1.4.
+* A. Brumer and K. Kramer, _The rank of elliptic curves_, Duke Math. J. 44 (1977), for the
+  $`2`-descent through the cubic étale algebra and its norm condition.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.3) and the
   display after (6.2.1), for the projection formula and the norm as corestriction.
 -/
 
@@ -141,7 +150,7 @@ section ExplicitFactor
 
 variable [W.IsElliptic] [W.toAffine.IsCharNeTwoNF]
 
-/-- The universal root of a factor of the `2`-division cubic is a nonsingular point of the
+/-- The universal root of a factor of the $`2`-division cubic is a nonsingular point of the
 base-changed elliptic curve. -/
 theorem factorRoot_nonsingular (p : W.toAffine.f.Factors) :
     (W.baseChange (𝕃 p)).toAffine.Nonsingular (θ p) 0 :=
@@ -158,18 +167,19 @@ noncomputable def explicitFactorEquiv :
       (powerSubgroup_eq_range_powMonoidHom (𝕃 p)ˣ 2).symm)
 
 /-- Projection of an étale-algebra square class to the power classes of one irreducible factor:
-the component at `p` of `explicitFactorEquiv`. -/
+the component at {lean}`p` of {name}`explicitFactorEquiv`. -/
 noncomputable def explicitFactor (p : W.toAffine.f.Factors) :
     W.toAffine.M →* powerClassQuotient (𝕃 p)ˣ 2 :=
   (Pi.evalMonoidHom _ p).comp (explicitFactorEquiv W).toMonoidHom
 
-/-- The components of `explicitFactorEquiv` are the projections `explicitFactor`. -/
+/-- The components of {name}`explicitFactorEquiv` are the projections {name}`explicitFactor`. -/
 @[simp]
 theorem explicitFactorEquiv_apply (m : W.toAffine.M) (p : W.toAffine.f.Factors) :
     explicitFactorEquiv W m p = explicitFactor W p m :=
   (rfl)
 
-/-- `explicitFactor` is the corresponding component of `modPowEquivPiFactors`. -/
+/-- {name}`explicitFactor` is the corresponding component of
+{name (full := AdjoinRoot.modPowEquivPiFactors)}`modPowEquivPiFactors`. -/
 @[simp]
 theorem explicitFactor_apply (p : W.toAffine.f.Factors) (m : W.toAffine.M) :
     explicitFactor W p m =
@@ -178,8 +188,8 @@ theorem explicitFactor_apply (p : W.toAffine.f.Factors) (m : W.toAffine.M) :
         (AdjoinRoot.modPowEquivPiFactors W.toAffine.f_ne_zero W.toAffine.squarefree_f 2 m p) :=
   (rfl)
 
-/-- The component at a factor `p` of the square class of a unit `u` of the étale algebra is the
-square class of the component of `u` in `K[X] ⧸ (p)`. -/
+/-- The component at a factor {lean}`p` of the square class of a unit {lean}`u` of the étale algebra
+is the square class of the component of {lean}`u` in $`K[X] / (p)`. -/
 theorem explicitFactor_mk (p : W.toAffine.f.Factors) (u : W.toAffine.Aˣ) :
     explicitFactor W p (u : W.toAffine.M) = QuotientGroup.mk (Units.map
       (AdjoinRoot.projFactor W.toAffine.f_ne_zero W.toAffine.squarefree_f p).toRingHom.toMonoidHom
@@ -191,8 +201,8 @@ end ExplicitFactor
 
 section FactorCohomologicalMap
 
-/-- If `x = θ` in the factor field, the cofactor `f / (X - x)` takes there the value
-`c_T = -W_X(θ, 0)` of the rootwise descent unit at the `2`-torsion point `(θ, 0)`. -/
+/-- If $`x = \theta` in the factor field, the cofactor $`f / (X - x)` takes there the value
+$`c_T = -W_X(\theta, 0)` of the rootwise descent unit at the $`2`-torsion point $`(\theta, 0)`. -/
 private theorem mk_fCofactor_of_eq [W.toAffine.IsCharNeTwoNF] (p : W.toAffine.f.Factors) {x : K}
     (hxe : ι p x = θ p) :
     AdjoinRoot.mk (p : K[X]) (W.toAffine.fCofactor x) =
@@ -204,8 +214,8 @@ private theorem mk_fCofactor_of_eq [W.toAffine.IsCharNeTwoNF] (p : W.toAffine.f.
     WeierstrassCurve.map_a₄, AdjoinRoot.algebraMap_eq]
   ring
 
-/-- At a root `x` of the `2`-division cubic with `x ≠ θ` in the factor field, the cofactor
-`f / (X - x)` vanishes there. -/
+/-- At a root {lean}`x` of the $`2`-division cubic with $`x \ne \theta` in the factor field, the
+cofactor $`f / (X - x)` vanishes there. -/
 private theorem mk_fCofactor_of_ne (p : W.toAffine.f.Factors) {x : K}
     (hx : W.toAffine.f.eval x = 0) (hxe : ι p x ≠ θ p) :
     AdjoinRoot.mk (p : K[X]) (W.toAffine.fCofactor x) = 0 := by
@@ -215,7 +225,8 @@ private theorem mk_fCofactor_of_ne (p : W.toAffine.f.Factors) {x : K}
   rw [map_mul, map_sub, AdjoinRoot.mk_X, AdjoinRoot.mk_C, ← AdjoinRoot.algebraMap_eq] at hprod
   exact (mul_eq_zero.mp hprod).resolve_right (sub_ne_zero.mpr hxe.symm)
 
-/-- A non-root `x` of the `2`-division cubic is distinct from `θ` in the factor field. -/
+/-- A non-root {lean}`x` of the $`2`-division cubic is distinct from $`\theta` in the factor field.
+-/
 private theorem ne_root_of_eval_f_ne_zero (p : W.toAffine.f.Factors) {x : K}
     (hx : W.toAffine.f.eval x ≠ 0) : ι p x ≠ θ p := by
   intro he
@@ -263,7 +274,8 @@ private theorem explicitFactor_eq_twoDescentUnit (p : W.toAffine.f.Factors)
           WeierstrassCurve.coe_twoDescentUnit_some_of_ne _ _ _ _
             (ne_root_of_eval_f_ne_zero W p hx)]
 
-/-- The named factor projection sends `μ₀(P)` to the power class of its rootwise descent unit. -/
+/-- The named factor projection sends $`\mu_0(P)` to the power class of its rootwise descent unit.
+-/
 theorem explicitFactor_μ₀_eq_twoDescentUnit (p : W.toAffine.f.Factors)
     (P : W.toAffine.Point) :
     open scoped Classical in
@@ -277,7 +289,7 @@ theorem explicitFactor_μ₀_eq_twoDescentUnit (p : W.toAffine.f.Factors)
     QuotientGroup.quotientMulEquivOfEq_mk]
 
 /-- The Weil-pairing character associated to the universal root point of a factor of the
-`2`-division cubic. -/
+$`2`-division cubic. -/
 def factorTorsionCharacter (p : W.toAffine.f.Factors) (h2 : IsUnit ((2 : ℕ) : K)) :
     (W.baseChange (𝕃 p)).TorsionCoeff 2 →+[AbsoluteGaloisGroup (𝕃 p)]
       KummerCoeff (𝕃 p) 2 :=
@@ -286,7 +298,7 @@ def factorTorsionCharacter (p : W.toAffine.f.Factors) (h2 : IsUnit ((2 : ℕ) : 
     (WeierstrassCurve.Affine.evalEval_polynomialY_zero_eq_zero_of_isCharNeTwoNF _ _)
     (by simpa only [map_natCast] using h2.map (ι p))
 
-/-- `factorTorsionCharacter` is the two-torsion character of the universal root point. -/
+/-- {name}`factorTorsionCharacter` is the two-torsion character of the universal root point. -/
 theorem factorTorsionCharacter_def (p : W.toAffine.f.Factors) (h2 : IsUnit ((2 : ℕ) : K))
     (h2p : IsUnit ((2 : ℕ) : 𝕃 p)) :
     factorTorsionCharacter W p h2 =
@@ -316,7 +328,7 @@ noncomputable def rootwiseKummerClass (p : W.toAffine.f.Factors)
         (WeierstrassCurve.Affine.evalEval_polynomialY_zero_eq_zero_of_isCharNeTwoNF _ _)
         (W.toAffine.pointMap (𝕃 p) P)))
 
-/-- `rootwiseKummerClass` is the additive Kummer class of the rootwise descent unit. -/
+/-- {name}`rootwiseKummerClass` is the additive Kummer class of the rootwise descent unit. -/
 theorem rootwiseKummerClass_def (p : W.toAffine.f.Factors) (h2 : IsUnit ((2 : ℕ) : K))
     (h2p : IsUnit ((2 : ℕ) : 𝕃 p)) (P : W.toAffine.Point) :
     rootwiseKummerClass W p h2 P =
@@ -328,7 +340,7 @@ theorem rootwiseKummerClass_def (p : W.toAffine.f.Factors) (h2 : IsUnit ((2 : �
             (W.toAffine.pointMap (𝕃 p) P))) :=
   (rfl)
 
-/-- `factorCohomologicalMap` applies the universal-root character to the restricted class. -/
+/-- {name}`factorCohomologicalMap` applies the universal-root character to the restricted class. -/
 @[simp]
 theorem factorCohomologicalMap_apply (p : W.toAffine.f.Factors)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p))
@@ -342,7 +354,7 @@ theorem factorCohomologicalMap_apply (p : W.toAffine.f.Factors)
 
 /-- Restricting the cohomological Kummer class to a factor field and applying its universal-root
 character gives the Kummer class of the same rootwise descent unit that occurs in
-`explicitFactor_μ₀_eq_twoDescentUnit`. -/
+{name}`explicitFactor_μ₀_eq_twoDescentUnit`. -/
 theorem factorCohomologicalMap_kummerMap [DecidableEq K] (p : W.toAffine.f.Factors)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p))
     (h2 : IsUnit ((2 : ℕ) : K)) (P : W.toAffine.Point) :
@@ -356,7 +368,7 @@ theorem factorCohomologicalMap_kummerMap [DecidableEq K] (p : W.toAffine.f.Facto
       (WeierstrassCurve.Affine.evalEval_polynomialY_zero_eq_zero_of_isCharNeTwoNF _ _) h2p
       (W.toAffine.pointMap (𝕃 p) P)
 
-/-- `factorCohomologicalMap` is independent of the embedding of separable closures. -/
+/-- {name}`factorCohomologicalMap` is independent of the embedding of separable closures. -/
 theorem factorCohomologicalMap_eq_factorCohomologicalMap (p : W.toAffine.f.Factors)
     (τ τ' : SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p)) (h2 : IsUnit ((2 : ℕ) : K)) :
     factorCohomologicalMap W p τ h2 = factorCohomologicalMap W p τ' h2 := by
@@ -371,19 +383,21 @@ section CohomologicalMap
 
 variable [W.IsElliptic] [W.toAffine.IsCharNeTwoNF]
 
-/-- **The cohomological `2`-descent map** `H¹(G_K, E[2]) → (K[X] ⧸ (f))ˣ ⧸ squares`, where `f`
-is the `2`-division cubic. Its component at an irreducible factor `p` of `f` is
-`factorCohomologicalMap`, read in the square classes of `K[X] ⧸ (p)` through the Kummer
-isomorphism. The restriction to `K[X] ⧸ (p)` uses a fixed embedding of separable closures;
-`TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap` holds for every embedding. -/
+/-- *The cohomological $`2`-descent map*
+$`H^1(G_K, E[2]) \to (K[X] / (f))^\times / \mathrm{squares}`, where $`f` is the $`2`-division cubic.
+Its component at an irreducible factor $`p` of $`f` is {name}`factorCohomologicalMap`, read in the
+square classes of $`K[X] / (p)` through the Kummer isomorphism. The restriction to $`K[X] / (p)`
+uses a fixed embedding of separable closures;
+{forward}`TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap` holds for every embedding.
+-/
 noncomputable def cohomologicalMap (h2 : IsUnit ((2 : ℕ) : K)) :
     Multiplicative (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)) →* W.toAffine.M :=
   (explicitFactorEquiv W).symm.toMonoidHom.comp <| MonoidHom.pi fun p ↦
     (kummerIso (𝕃 p) 2 (by simpa only [map_natCast] using h2.map (ι p))).symm.toMonoidHom.comp
       (factorCohomologicalMap W p IsSepClosed.lift h2).toMultiplicative
 
-/-- The component at `p` of the cohomological descent map, for the fixed embedding of separable
-closures used to define it. -/
+/-- The component at {lean}`p` of the cohomological descent map, for the fixed embedding of
+separable closures used to define it. -/
 private theorem explicitFactor_cohomologicalMap (p : W.toAffine.f.Factors)
     (h2 : IsUnit ((2 : ℕ) : K)) (h2p : IsUnit ((2 : ℕ) : 𝕃 p))
     (x : Multiplicative (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2))) :
@@ -393,9 +407,9 @@ private theorem explicitFactor_cohomologicalMap (p : W.toAffine.f.Factors)
   -- `cohomologicalMap` is by definition `(explicitFactorEquiv W).symm` of the family of components
   congrFun ((explicitFactorEquiv W).apply_symm_apply _) p
 
-/-- **The components of the cohomological descent map.** Through the Kummer isomorphism, the
-component at `p` of the image of a class `c` is `factorCohomologicalMap W p τ h2 c`, for every
-embedding `τ` of separable closures. -/
+/-- *The components of the cohomological descent map.* Through the Kummer isomorphism, the component
+at {lean}`p` of the image of a class {lean}`c` is {lean}`factorCohomologicalMap W p τ h2 c`, for
+every embedding {lean}`τ` of separable closures. -/
 theorem kummerIso_explicitFactor_cohomologicalMap (p : W.toAffine.f.Factors)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p)) (h2 : IsUnit ((2 : ℕ) : K))
     (h2p : IsUnit ((2 : ℕ) : 𝕃 p)) (c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)) :
@@ -404,7 +418,7 @@ theorem kummerIso_explicitFactor_cohomologicalMap (p : W.toAffine.f.Factors)
   simp only [explicitFactor_cohomologicalMap W p h2 h2p, MulEquiv.apply_symm_apply, toAdd_ofAdd,
     factorCohomologicalMap_eq_factorCohomologicalMap W p IsSepClosed.lift τ]
 
-/-- **The kernel of the cohomological descent map**: a class is sent to the trivial square class
+/-- *The kernel of the cohomological descent map*: a class is sent to the trivial square class
 exactly when its restriction to every factor field is killed by the universal-root character. -/
 theorem cohomologicalMap_eq_one_iff
     (τ : (p : W.toAffine.f.Factors) → SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p))
@@ -419,9 +433,9 @@ theorem cohomologicalMap_eq_one_iff
     simp only [kummerIso_explicitFactor_cohomologicalMap W p (τ p) h2 h2p c, h p, map_one,
       ofAdd_zero]
 
-/-- **The cohomological descent map extends the explicit one**: on the Kummer class of a rational
-point `P`, the cohomological `2`-descent map is the `x - T` descent map `μ₀(P)` into the square
-classes of the étale algebra of the `2`-division cubic (Silverman X.1.4). -/
+/-- *The cohomological descent map extends the explicit one*: on the Kummer class of a rational
+point {lean}`P`, the cohomological $`2`-descent map is the $`x - T` descent map $`\mu_0(P)` into the
+square classes of the étale algebra of the $`2`-division cubic (Silverman X.1.4). -/
 theorem cohomologicalMap_kummerMap [DecidableEq K] (h2 : IsUnit ((2 : ℕ) : K))
     (P : W.toAffine.Point) :
     cohomologicalMap W h2 (.ofAdd (W.kummerMap 2 h2 P)) = W.toAffine.μ₀ P := by
@@ -435,8 +449,9 @@ theorem cohomologicalMap_kummerMap [DecidableEq K] (h2 : IsUnit ((2 : ℕ) : K))
     factorCohomologicalMap_kummerMap, rootwiseKummerClass_def W p h2 h2p, ofAdd_toAdd,
     explicitFactor_μ₀_eq_twoDescentUnit, kummerIso_apply, kummerClassMap_powerClassHom]
 
-/-- The homomorphism form of `TauCeti.TwoDescent.cohomologicalMap_kummerMap`: the cohomological
-descent map composed with the Kummer map is the explicit descent homomorphism `μ`. -/
+/-- The homomorphism form of {name}`TauCeti.TwoDescent.cohomologicalMap_kummerMap`: the
+cohomological descent map composed with the Kummer map is the explicit descent homomorphism $`\mu`.
+-/
 theorem cohomologicalMap_comp_kummerMap [DecidableEq K] (h2 : IsUnit ((2 : ℕ) : K)) :
     (cohomologicalMap W h2).comp (W.kummerMap 2 h2).toMultiplicative = W.toAffine.μ := by
   refine MonoidHom.ext fun P ↦ ?_
@@ -449,8 +464,8 @@ end CohomologicalMap
 
 section Injectivity
 
-/-- A class restricted along `τ` and killed by a map `χ` into coefficients with trivial action is
-killed by `χ` pointwise on the restricted cocycle. -/
+/-- A class restricted along {lean}`τ` and killed by a map {lean}`χ` into coefficients with trivial
+action is killed by {lean}`χ` pointwise on the restricted cocycle. -/
 -- Stated over an arbitrary extension `L`: elaborating the same unfolding directly over a factor
 -- field `K[X] ⧸ (p)` is much slower.
 private theorem apply_torsionCoeffBaseChange_eq_zero {L : Type*} [Field L] [Algebra K L]
@@ -469,8 +484,9 @@ private theorem apply_torsionCoeffBaseChange_eq_zero {L : Type*} [Field L] [Alge
   have hval := (cocyclesMap1_apply _ _ _ _ _ _ _ _ _ h).symm.trans (congrFun hz h)
   rwa [cocyclesMap1_apply] at hval
 
-/-- **A cocycle into `E(Kˢ)[2]` killed on stabilizers is a coboundary.** If `z : G_K → E(Kˢ)[2]`
-is a `1`-cocycle and `e₂(z(g), T) = 0` whenever `g` fixes `T`, then `z` is a `1`-coboundary. -/
+/-- *A cocycle into $`E(K^s)[2]` killed on stabilizers is a coboundary.* If $`z : G_K \to E(K^s)[2]`
+is a $`1`-cocycle and $`e_2(z(g), T) = 0` whenever $`g` fixes $`T`, then {lean}`z` is a
+$`1`-coboundary. -/
 private theorem isCoboundary₁_of_torsionCoeffWeilPairing_eq_zero [W.IsElliptic]
     (h2 : IsUnit ((2 : ℕ) : K)) {z : AbsoluteGaloisGroup K → W.TorsionCoeff 2}
     (hz : groupCohomology.IsCocycle₁ z)
@@ -530,8 +546,8 @@ private theorem isCoboundary₁_of_torsionCoeffWeilPairing_eq_zero [W.IsElliptic
   abel
 
 open scoped Classical in
-/-- A nonzero point of `E(Kˢ)[2]` is `(x, 0)` for a root `x` of an irreducible factor of the
-`2`-division cubic. -/
+/-- A nonzero point of $`E(K^s)[2]` is $`(x, 0)` for a root $`x` of an irreducible factor of the
+$`2`-division cubic. -/
 private theorem exists_factor_of_ne_zero [W.toAffine.IsCharNeTwoNF] (h2 : IsUnit ((2 : ℕ) : K))
     {T : W.TorsionCoeff 2} (hT : T ≠ 0) :
     ∃ (p : W.toAffine.f.Factors) (x : SeparableClosure K) (_ : aeval x (p : K[X]) = 0)
@@ -559,8 +575,8 @@ private theorem exists_factor_of_ne_zero [W.toAffine.IsCharNeTwoNF] (h2 : IsUnit
 
 variable [W.IsElliptic] [W.toAffine.IsCharNeTwoNF]
 
-/-- If every factorwise image of the class of a cocycle `z` vanishes, then `e₂(z(g), T)` is
-trivial whenever `g` fixes `T ∈ E(Kˢ)[2]`. -/
+/-- If every factorwise image of the class of a cocycle {lean}`z` vanishes, then $`e_2(z(g), T)` is
+trivial whenever {lean}`g` fixes $`T \in E(K^s)[2]`. -/
 private theorem torsionCoeffWeilPairing_eq_zero_of_smul_eq (h2 : IsUnit ((2 : ℕ) : K))
     {z : Z1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)}
     (hz : ∀ p τ, factorCohomologicalMap W p τ h2 (z : H1 _ _) = 0)
@@ -622,8 +638,8 @@ private theorem torsionCoeffWeilPairing_eq_zero_of_smul_eq (h2 : IsUnit ((2 : �
     rw [Subtype.ext hz0, map_zero, AddMonoidHom.zero_apply]
   · rw [Subtype.ext (hinj (h1.trans hτT.symm)), WeierstrassCurve.torsionCoeffWeilPairing_self]
 
-/-- **A class of `H¹(G_K, E[2])` is detected by its factorwise images** (Silverman X.1.4): if its
-restriction to every factor field `K[X] ⧸ (p)` of the `2`-division cubic is killed by the
+/-- *A class of $`H^1(G_K, E[2])` is detected by its factorwise images* (Silverman X.1.4): if its
+restriction to every factor field $`K[X] / (p)` of the $`2`-division cubic is killed by the
 universal-root character, for some embeddings of separable closures, the class is zero. -/
 theorem eq_zero_of_forall_factorCohomologicalMap_eq_zero (h2 : IsUnit ((2 : ℕ) : K))
     (τ : (p : W.toAffine.f.Factors) → SeparableClosure K →ₐ[K] SeparableClosure (𝕃 p))
@@ -640,17 +656,17 @@ theorem eq_zero_of_forall_factorCohomologicalMap_eq_zero (h2 : IsUnit ((2 : ℕ)
   exact isCoboundary₁_of_torsionCoeffWeilPairing_eq_zero W h2 (mem_Z1_iff.1 z.property).2
     fun _ _ hg ↦ torsionCoeffWeilPairing_eq_zero_of_smul_eq W h2 hc' hg
 
-/-- **The cohomological `2`-descent map is injective** (Silverman X.1.4):
-`H¹(G_K, E[2]) → (K[X] ⧸ (f))ˣ ⧸ squares` embeds the Galois cohomology of `E[2]` into the square
-classes of the étale algebra of the `2`-division cubic `f`. -/
+/-- *The cohomological $`2`-descent map is injective* (Silverman X.1.4):
+$`H^1(G_K, E[2]) \to (K[X] / (f))^\times / \mathrm{squares}` embeds the Galois cohomology of $`E[2]`
+into the square classes of the étale algebra of the $`2`-division cubic $`f`. -/
 theorem cohomologicalMap_injective (h2 : IsUnit ((2 : ℕ) : K)) :
     Function.Injective (cohomologicalMap W h2) := by
   refine (injective_iff_map_eq_one _).2 fun c hc ↦ Multiplicative.toAdd.injective ?_
   exact eq_zero_of_forall_factorCohomologicalMap_eq_zero W h2 (fun _ ↦ IsSepClosed.lift)
     ((cohomologicalMap_eq_one_iff W _ h2 c.toAdd).1 hc)
 
-/-- **The cohomological and explicit local conditions agree.** The image of a cohomology class
-under the cohomological `2`-descent map lies in the image of the explicit `x - T` descent map if
+/-- *The cohomological and explicit local conditions agree.* The image of a cohomology class
+under the cohomological $`2`-descent map lies in the image of the explicit $`x - T` descent map if
 and only if the class itself lies in the image of the cohomological Kummer map. -/
 theorem cohomologicalMap_mem_range_μ_iff [DecidableEq K] (h2 : IsUnit ((2 : ℕ) : K))
     {c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)} :
@@ -679,12 +695,13 @@ private theorem twoTorsionCharacter_congr {M : Type*} [Field M] [DecidableEq M]
 
 variable [W.IsElliptic] [W.toAffine.IsCharNeTwoNF]
 
-/-- **The cohomological descent map at a root of the `2`-division cubic.** Let `g` embed the
-factor field `K[X] ⧸ (p)` into a field `M` over `K`, so that `g(θ)` is a root of the `2`-division
-cubic in `M`. Through the Kummer isomorphism over `M`, the image under `g` of the component at `p`
-of the cohomological descent class of `c` is the image of the restriction of `c` to `M` under the
-character `e₂(·, (g(θ), 0))`. For `g` the identity this is
-`TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap`. -/
+/-- *The cohomological descent map at a root of the $`2`-division cubic.* Let {lean}`g` embed the
+factor field $`K[X] / (p)` into a field {lean}`M` over {lean}`K`, so that $`g(\theta)` is a root of
+the $`2`-division cubic in {lean}`M`. Through the Kummer isomorphism over {lean}`M`, the image under
+{lean}`g` of the component at {lean}`p` of the cohomological descent class of {lean}`c` is the image
+of the restriction of {lean}`c` to {lean}`M` under the character $`e_2(\cdot, (g(\theta), 0))`. For
+{lean}`g` the identity this is {name}`TauCeti.TwoDescent.kummerIso_explicitFactor_cohomologicalMap`.
+-/
 theorem kummerIso_powerClassMap_explicitFactor_cohomologicalMap
     {M : Type*} [Field M] [Algebra K M] [DecidableEq M] (p : W.toAffine.f.Factors)
     (g : 𝕃 p →ₐ[K] M) (τ : SeparableClosure K →ₐ[K] SeparableClosure M)
@@ -705,10 +722,11 @@ theorem kummerIso_powerClassMap_explicitFactor_cohomologicalMap
     (WeierstrassCurve.Affine.evalEval_polynomialY_zero_eq_zero_of_isCharNeTwoNF _ _) _ _ h2p h2M c
     (kummerIso_explicitFactor_cohomologicalMap W p IsSepClosed.lift h2 h2p c)
 
-/-- **Base change of square classes, on the factor fields.** If a `K`-embedding
-`g : K[X] ⧸ (p) → L[X] ⧸ (q)` of the factor fields of the `2`-division cubic over `K` and over
-an extension `L` sends the universal root of `p` to that of `q`, then the component at `q` of the
-base change of a square class is the image under `g` of its component at `p`. -/
+/-- *Base change of square classes, on the factor fields.* If a {lean}`K`-embedding
+$`g : K[X] / (p) \to L[X] / (q)` of the factor fields of the $`2`-division cubic over {lean}`K` and
+over an extension {lean}`L` sends the universal root of {lean}`p` to that of {lean}`q`, then the
+component at {lean}`q` of the base change of a square class is the image under {lean}`g` of its
+component at {lean}`p`. -/
 theorem explicitFactor_localRes {L : Type*} [Field L] [Algebra K L]
     (p : W.toAffine.f.Factors)
     (q : (W.baseChange L).toAffine.f.Factors) (g : 𝕃 p →ₐ[K] AdjoinRoot (q : L[X]))
@@ -733,10 +751,11 @@ theorem explicitFactor_localRes {L : Type*} [Field L] [Algebra K L]
       powerClassMap_mk]
     exact congrArg QuotientGroup.mk (Units.ext (key u))
 
-/-- **The cohomological descent map is natural under change of field** (Silverman X.1.4): for a
-field extension `L / K`, restricting a class of `H¹(G_K, E[2])` to `L` and applying the
-cohomological descent map of `W⁄L` is applying the cohomological descent map of `W` and then the
-base change `(K[X] ⧸ (f))ˣ ⧸ squares → (L[X] ⧸ (f))ˣ ⧸ squares` of square classes. -/
+/-- *The cohomological descent map is natural under change of field* (Silverman X.1.4): for a field
+extension $`L / K`, restricting a class of $`H^1(G_K, E[2])` to {lean}`L` and applying the
+cohomological descent map of $`W/L` is applying the cohomological descent map of {lean}`W` and then
+the base change $`(K[X] / (f))^\times / \mathrm{squares} \to (L[X] / (f))^\times / \mathrm{squares}`
+of square classes. -/
 theorem cohomologicalMap_torsionRes {L : Type*} [Field L] [Algebra K L]
     (τ : SeparableClosure K →ₐ[K] SeparableClosure L) (h2 : IsUnit ((2 : ℕ) : K))
     (c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)) :
@@ -802,7 +821,7 @@ theorem aeval_embedding_root_f (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) : aeval (σ (θ p)) W.toAffine.f = 0 := by
   rw [aeval_algHom_apply, AdjoinRoot.aeval_eq, AdjoinRoot.mk_eq_zero.mpr p.dvd, map_zero]
 
-/-- An automorphism of `Kˢ` fixes the image of an embedding of a factor field exactly when it
+/-- An automorphism of $`K^s` fixes the image of an embedding of a factor field exactly when it
 fixes the image of the universal root. -/
 private theorem mem_fixingSubgroup_fieldRange_iff (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) {g : AbsoluteGaloisGroup K} :
@@ -813,7 +832,7 @@ private theorem mem_fixingSubgroup_fieldRange_iff (p : W.toAffine.f.Factors)
 variable [W.IsElliptic] [W.toAffine.IsCharNeTwoNF]
 
 open scoped Classical in
-/-- The point `(x, 0)` of `E(Kˢ)[2]` at a root `x` of the `2`-division cubic. -/
+/-- The point $`(x, 0)` of $`E(K^s)[2]` at a root {lean}`x` of the $`2`-division cubic. -/
 private def rootTorsionCoeff {x : SeparableClosure K} (hx : aeval x W.toAffine.f = 0) :
     W.TorsionCoeff 2 :=
   have h : (W.baseChange (SeparableClosure K)).toAffine.Nonsingular x 0 :=
@@ -825,14 +844,14 @@ private def rootTorsionCoeff {x : SeparableClosure K} (hx : aeval x W.toAffine.f
       AddSubgroup.torsionBy (W.baseChange (SeparableClosure K)).toAffine.Point (2 : ℕ))
 
 open scoped Classical in
-/-- The point `(x, 0)` as a point of `E(Kˢ)`. -/
+/-- The point $`(x, 0)` as a point of $`E(K^s)`. -/
 private theorem coe_rootTorsionCoeff {x : SeparableClosure K} (hx : aeval x W.toAffine.f = 0) :
     (rootTorsionCoeff W hx : W.PointCoeff) = W.pointCoeffEquiv
       (WeierstrassCurve.Affine.Point.some x 0
         (W.toAffine.nonsingular_baseChange_of_aeval_eq_zero hx)) := by
   rw [rootTorsionCoeff, AddEquiv.torsionByCongr_apply_coe]
 
-/-- A Galois automorphism moves `(x, 0)` to `(g x, 0)`. -/
+/-- A Galois automorphism moves $`(x, 0)` to {lean}`(g x, 0)`. -/
 private theorem smul_rootTorsionCoeff (g : AbsoluteGaloisGroup K) {x : SeparableClosure K}
     (hx : aeval x W.toAffine.f = 0) (hgx : aeval (g x) W.toAffine.f = 0) :
     g • rootTorsionCoeff W hx = rootTorsionCoeff W hgx := by
@@ -842,7 +861,7 @@ private theorem smul_rootTorsionCoeff (g : AbsoluteGaloisGroup K) {x : Separable
     WeierstrassCurve.smul_pointCoeffEquiv, WeierstrassCurve.Affine.Point.map_some]
   simp
 
-/-- The points `(x, 0)` and `(y, 0)` agree only for `x = y`. -/
+/-- The points $`(x, 0)` and $`(y, 0)` agree only for $`x = y`. -/
 private theorem rootTorsionCoeff_injective {x y : SeparableClosure K}
     (hx : aeval x W.toAffine.f = 0) (hy : aeval y W.toAffine.f = 0)
     (h : rootTorsionCoeff W hx = rootTorsionCoeff W hy) : x = y := by
@@ -851,13 +870,14 @@ private theorem rootTorsionCoeff_injective {x y : SeparableClosure K}
   simp only [coe_rootTorsionCoeff, AddEquiv.symm_apply_apply] at h'
   exact (WeierstrassCurve.Affine.Point.some.inj h').1
 
-/-- The point `(σ θ, 0)` of `E(Kˢ)[2]` attached to an embedding `σ` of a factor field. -/
+/-- The point $`(\sigma \theta, 0)` of $`E(K^s)[2]` attached to an embedding {lean}`σ` of a factor
+field. -/
 def embeddingTorsionCoeff (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) : W.TorsionCoeff 2 :=
   rootTorsionCoeff W (aeval_embedding_root_f W p σ)
 
 open scoped Classical in
-/-- The point `(σ θ, 0)` as a point of `E(Kˢ)`. -/
+/-- The point $`(\sigma \theta, 0)` as a point of $`E(K^s)`. -/
 @[simp]
 theorem coe_embeddingTorsionCoeff (p : W.toAffine.f.Factors) (σ : 𝕃 p →ₐ[K] SeparableClosure K) :
     (embeddingTorsionCoeff W p σ : W.PointCoeff) = W.pointCoeffEquiv
@@ -865,7 +885,7 @@ theorem coe_embeddingTorsionCoeff (p : W.toAffine.f.Factors) (σ : 𝕃 p →ₐ
         (W.toAffine.nonsingular_baseChange_of_aeval_eq_zero (aeval_embedding_root_f W p σ))) :=
   coe_rootTorsionCoeff W _
 
-/-- The point `(σ θ, 0)` is fixed by the absolute Galois group of the factor field. -/
+/-- The point $`(\sigma \theta, 0)` is fixed by the absolute Galois group of the factor field. -/
 private def embeddingH0 (p : W.toAffine.f.Factors) (σ : 𝕃 p →ₐ[K] SeparableClosure K) :
     H0 σ.fieldRange.fixingSubgroup (W.TorsionCoeff 2) :=
   ⟨embeddingTorsionCoeff W p σ, fun g ↦ by
@@ -875,14 +895,14 @@ private def embeddingH0 (p : W.toAffine.f.Factors) (σ : 𝕃 p →ₐ[K] Separa
     -- the two points agree since `g` fixes `σ θ`, which `congr` closes from `hg`
     congr 1⟩
 
-/-- The invariant attached to `σ` is the point `(σ θ, 0)`. -/
+/-- The invariant attached to {lean}`σ` is the point $`(\sigma \theta, 0)`. -/
 private theorem coe_embeddingH0 (p : W.toAffine.f.Factors) (σ : 𝕃 p →ₐ[K] SeparableClosure K) :
     (embeddingH0 W p σ : W.TorsionCoeff 2) = embeddingTorsionCoeff W p σ :=
   (rfl)
 
-/-- **The universal-root character, read in `Kˢ`.** Transported along the identification of
-separable closures attached to an embedding `σ` of a factor field, the character `e₂(·, (θ, 0))`
-of the factor field is the Weil pairing with `(σ θ, 0)`. -/
+/-- *The universal-root character, read in $`K^s`.* Transported along the identification of
+separable closures attached to an embedding {lean}`σ` of a factor field, the character
+$`e_2(\cdot, (\theta, 0))` of the factor field is the Weil pairing with $`(\sigma \theta, 0)`. -/
 theorem kummerCoeffMapSymm_factorTorsionCharacter (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) (h2 : IsUnit ((2 : ℕ) : K)) (S : W.TorsionCoeff 2) :
     kummerCoeffMapSymm K 2 (𝕃 p) σ (factorTorsionCharacter W p h2
@@ -911,10 +931,10 @@ theorem kummerCoeffMapSymm_factorTorsionCharacter (p : W.toAffine.f.Factors)
   exact Additive.toMul.injective <| Subtype.ext <| Units.ext <| by
     simp [τ, separableClosureAlgEquiv_apply]
 
-/-- **Corestriction of the factorwise descent class** (the projection formula): corestricting the
-factorwise image of `c` from the factor field `K[X] ⧸ (p)`, embedded by `σ`, to `K` is the cup
-product of `c`, through the Weil pairing, with the corestriction `∑ᵤ u • (σ θ, 0)` of the point
-`(σ θ, 0)`. -/
+/-- *Corestriction of the factorwise descent class* (the projection formula): corestricting the
+factorwise image of {lean}`c` from the factor field $`K[X] / (p)`, embedded by {lean}`σ`, to
+{lean}`K` is the cup product of {lean}`c`, through the Weil pairing, with the corestriction
+$`\sum_u u \cdot (\sigma \theta, 0)` of the point $`(\sigma \theta, 0)`. -/
 private theorem kummerCor_factorCohomologicalMap (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) (h2 : IsUnit ((2 : ℕ) : K))
     (c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2)) :
@@ -967,14 +987,15 @@ private theorem kummerCor_factorCohomologicalMap (p : W.toAffine.f.Factors)
   exact (congrArg _ key).trans
     (explicitCup_projection10_res_left _ _ _ _ _ hU _ _ _ c (embeddingH0 W p σ))
 
-/-- A Galois automorphism moves the point `(σ θ, 0)` to `(g (σ θ), 0)`. -/
+/-- A Galois automorphism moves the point $`(\sigma \theta, 0)` to $`(g(\sigma \theta), 0)`. -/
 theorem smul_embeddingTorsionCoeff (g : AbsoluteGaloisGroup K) (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) :
     g • embeddingTorsionCoeff W p σ =
       embeddingTorsionCoeff W p ((g : SeparableClosure K →ₐ[K] SeparableClosure K).comp σ) :=
   smul_rootTorsionCoeff W g _ _
 
-/-- The point `(σ θ, 0)` attached to an embedding `σ` of a factor field is nonzero. -/
+/-- The point $`(\sigma \theta, 0)` attached to an embedding {lean}`σ` of a factor field is nonzero.
+-/
 theorem embeddingTorsionCoeff_ne_zero (p : W.toAffine.f.Factors)
     (σ : 𝕃 p →ₐ[K] SeparableClosure K) : embeddingTorsionCoeff W p σ ≠ 0 := by
   classical
@@ -982,9 +1003,9 @@ theorem embeddingTorsionCoeff_ne_zero (p : W.toAffine.f.Factors)
   have h' := congrArg (fun T : W.TorsionCoeff 2 ↦ (T : W.PointCoeff)) h
   simp [embeddingTorsionCoeff, coe_rootTorsionCoeff] at h'
 
-/-- **The embeddings of the factor fields are the nonzero points of order two.** Sending an
-embedding `σ` of the factor field `K[X] ⧸ (p)` into `Kˢ` to the point `(σ θ, 0)` is a bijection
-from the embeddings of all the factor fields onto the nonzero points of `E(Kˢ)[2]`. -/
+/-- *The embeddings of the factor fields are the nonzero points of order two.* Sending an embedding
+$`\sigma` of the factor field $`K[X] / (p)` into $`K^s` to the point $`(\sigma \theta, 0)` is a
+bijection from the embeddings of all the factor fields onto the nonzero points of $`E(K^s)[2]`. -/
 theorem bijective_embeddingTorsionCoeff (h2 : IsUnit ((2 : ℕ) : K)) :
     Function.Bijective (fun i : Σ p : W.toAffine.f.Factors, 𝕃 p →ₐ[K] SeparableClosure K ↦
       (⟨embeddingTorsionCoeff W i.1 i.2, embeddingTorsionCoeff_ne_zero W i.1 i.2⟩ :
@@ -1012,18 +1033,18 @@ theorem bijective_embeddingTorsionCoeff (h2 : IsUnit ((2 : ℕ) : K)) :
     congr 2
     exact AdjoinRoot.liftAlgHom_root _ _ _ _
 
-/-- The embeddings of the factor fields, identified with the nonzero points of `E(Kˢ)[2]` by
-`σ ↦ (σ θ, 0)`. -/
+/-- The embeddings of the factor fields, identified with the nonzero points of $`E(K^s)[2]` by
+$`\sigma \mapsto (\sigma \theta, 0)`. -/
 private def sigmaEmbeddingEquivNonzeroTorsion (h2 : IsUnit ((2 : ℕ) : K)) :
     (Σ p : W.toAffine.f.Factors, 𝕃 p →ₐ[K] SeparableClosure K) ≃
       {S : W.TorsionCoeff 2 // S ≠ 0} :=
   Equiv.ofBijective _ (bijective_embeddingTorsionCoeff W h2)
 
-/-- **The conjugates of the points `(σ θ, 0)` are the three points of order two.** Over the
-irreducible factors `p` of the `2`-division cubic, with embeddings `σ p` of their factor fields
-into `Kˢ`, the translates `u • (σ p θ, 0)` by representatives `u` of the cosets of the absolute
-Galois groups of the factor fields run through the nonzero points of `E(Kˢ)[2]`, each exactly
-once. So they sum to zero. -/
+/-- *The conjugates of the points $`(\sigma \theta, 0)` are the three points of order two.* Over the
+irreducible factors $`p` of the $`2`-division cubic, with embeddings $`\sigma p` of their factor
+fields into $`K^s`, the translates $`u \cdot (\sigma p \theta, 0)` by representatives $`u` of the
+cosets of the absolute Galois groups of the factor fields run through the nonzero points of
+$`E(K^s)[2]`, each exactly once. So they sum to zero. -/
 private theorem sum_sum_out_smul_embeddingTorsionCoeff [Fintype W.toAffine.f.Factors]
     (h2 : IsUnit ((2 : ℕ) : K)) (σ : (p : W.toAffine.f.Factors) → 𝕃 p →ₐ[K] SeparableClosure K) :
     ∑ p, ∑ u : AbsoluteGaloisGroup K ⧸ (σ p).fieldRange.fixingSubgroup,
@@ -1066,8 +1087,8 @@ private theorem quotientMulEquivOfEq_normM [Fintype W.toAffine.f.Factors] (m : W
   refine congrArg QuotientGroup.mk (Units.ext ?_)
   simpa [Units.coe_prod] using AdjoinRoot.norm_eq_prod_norm_projFactor _ _ (u : W.toAffine.A)
 
-/-- **The cohomological `2`-descent map satisfies the norm condition**: the image of every class
-of `H¹(G_K, E[2])` in the square classes of the étale algebra `K[X] ⧸ (f)` has square norm. -/
+/-- *The cohomological $`2`-descent map satisfies the norm condition*: the image of every class
+of $`H^1(G_K, E[2])` in the square classes of the étale algebra $`K[X] / (f)` has square norm. -/
 @[simp]
 theorem normM_cohomologicalMap (h2 : IsUnit ((2 : ℕ) : K))
     (c : Multiplicative (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff 2))) :
@@ -1108,8 +1129,8 @@ theorem normM_cohomologicalMap (h2 : IsUnit ((2 : ℕ) : K))
   refine (Finset.prod_congr rfl fun p _ ↦ hfac p).trans ?_
   rw [← ofAdd_sum, ← map_sum, hzero, map_zero, ofAdd_zero]
 
-/-- **The image of the cohomological `2`-descent map lies in the kernel of the norm**, the
-subgroup of the square classes of `K[X] ⧸ (f)` in which the explicit `2`-Selmer group is cut out
+/-- *The image of the cohomological $`2`-descent map lies in the kernel of the norm*, the
+subgroup of the square classes of $`K[X] / (f)` in which the explicit $`2`-Selmer group is cut out
 by local conditions. -/
 theorem range_cohomologicalMap_le_ker_normM (h2 : IsUnit ((2 : ℕ) : K)) :
     (cohomologicalMap W h2).range ≤ W.toAffine.normM.ker := by

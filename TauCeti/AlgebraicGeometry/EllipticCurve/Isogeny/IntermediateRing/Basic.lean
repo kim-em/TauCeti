@@ -9,119 +9,164 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
 -- Proof-only: `pullback_injective` is used inside `pullbackToIntermediateRing_injective`, not in
 -- any statement.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intermediate ring of an isogeny
 
-The integral closure of the target coordinate ring inside the source function field, taken along
-an isogeny's pullback. This is the normalization that `CoordinatePullback.MapsInfinity` names,
-and it receives both coordinate rings: the target's through the pullback, and the source's
-because `mapsInfinity` is precisely the assertion that it lands there.
+The integral closure of the target coordinate ring inside the source function field, taken along an
+isogeny's pullback. This is the normalization that
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`CoordinatePullback.MapsInfinity` names, and
+it receives both coordinate rings: the target's through the pullback, and the source's because
+{name (full := TauCeti.Isogeny.mapsInfinity)}`mapsInfinity` is precisely the assertion that it lands
+there.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.intermediateRing`: the integral closure of `W₂.CoordinateRing` in
-  `W₁.FunctionField` along `φ.pullback`.
-* `TauCeti.Isogeny.toIntermediateRing` and `TauCeti.Isogeny.pullbackToIntermediateRing`: the two
-  coordinate rings corestricted into it, along which ideals are extended and the relative norm
-  is taken.
+* {forward}`TauCeti.Isogeny.intermediateRing`: the integral closure of the
+  {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2` in the
+  {name (full := WeierstrassCurve.Affine.FunctionField)}`FunctionField` of $`W_1` along the
+  pullback $`\varphi^*`.
+* {forward}`TauCeti.Isogeny.toIntermediateRing` and
+  {forward}`TauCeti.Isogeny.pullbackToIntermediateRing`: the two coordinate rings corestricted into
+  it, along which ideals are extended and the relative norm is taken.
 
 ## Main results
 
-* `TauCeti.Isogeny.algebraMap_mem_intermediateRing`: the source coordinate ring lands in it.
-* `TauCeti.Isogeny.pullback_mem_intermediateRing`: so does the target coordinate ring.
-* `TauCeti.Isogeny.toIntermediateRing_injective` and
-  `TauCeti.Isogeny.pullbackToIntermediateRing_injective`: both coordinate rings *embed* in it,
-  through the corestricted `algebraMap` and the corestricted pullback respectively.
-* `TauCeti.Isogeny.isIntegralClosure_intermediateRing`: it really is the integral closure, in
-  Mathlib's `IsIntegralClosure` sense.
-* `TauCeti.Isogeny.isScalarTower_intermediateRing`: the corestricted pullback puts it in a scalar
-  tower under `W₂.CoordinateRing`, which is the other half of a consumer's setup.
-* `TauCeti.Isogeny.id_intermediateRing`: an identity isogeny's intermediate ring is the
+* {forward}`TauCeti.Isogeny.algebraMap_mem_intermediateRing`: the source coordinate ring lands in
+  it.
+* {forward}`TauCeti.Isogeny.pullback_mem_intermediateRing`: so does the target coordinate ring.
+* {forward}`TauCeti.Isogeny.toIntermediateRing_injective` and
+  {forward}`TauCeti.Isogeny.pullbackToIntermediateRing_injective`: both coordinate rings _embed_ in
+  it, through the corestricted {name}`algebraMap` and the corestricted pullback respectively.
+* {forward}`TauCeti.Isogeny.isIntegralClosure_intermediateRing`: it really is the integral closure,
+  in Mathlib's {name}`IsIntegralClosure` sense.
+* {forward}`TauCeti.Isogeny.isScalarTower_intermediateRing`: the corestricted pullback puts it in a
+  scalar tower under the {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing`
+  of $`W_2`, which is the other half of a consumer's setup.
+* {forward}`TauCeti.Isogeny.id_intermediateRing`: an identity isogeny's intermediate ring is the
   coordinate ring itself, sitting inside its own fraction field, and
-  `TauCeti.Isogeny.id_pullbackToIntermediateRing`: its two corestrictions into that ring
+  {forward}`TauCeti.Isogeny.id_pullbackToIntermediateRing`: its two corestrictions into that ring
   coincide.
-* `TauCeti.Isogeny.id_algebraMap_eq_pullback`: the identity isogeny's pullback is the coordinate
-  ring's own embedding into its function field, in the form the consumers above take.
+* {forward}`TauCeti.Isogeny.id_algebraMap_eq_pullback`: the identity isogeny's pullback is the
+  coordinate ring's own embedding into its function field, in the form the consumers above take.
 
 ## Design
 
-The result is a `Subring W₁.FunctionField`, not a `Subalgebra`. The algebra structure that
-`φ.pullback` induces on `W₁.FunctionField` is deliberately not a global instance — different
-isogenies induce different ones, so registering any would be a diamond, as `Isogeny/Basic.lean`
-explains. A `Subalgebra` would put that structure into the *type*, forcing every statement about
-the object to fix a choice of it; a `Subring` keeps it inside the definition, exactly where
-`MapsInfinity` already keeps it.
+The result is a {name}`Subring` of the
+{name (full := WeierstrassCurve.Affine.FunctionField)}`FunctionField` of $`W_1`, not a
+{name}`Subalgebra`. The algebra structure that the pullback $`\varphi^*` induces on the
+{name (full := WeierstrassCurve.Affine.FunctionField)}`FunctionField` of $`W_1` is deliberately
+not a global instance —
+different isogenies induce different ones, so registering any would be a diamond, as
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic` explains. A {name}`Subalgebra` would
+put that structure into the _type_, forcing every statement about the object to fix a choice of it;
+a {name}`Subring` keeps it inside the definition, exactly where
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` already keeps it.
 
-The two corestrictions are plain `RingHom`s rather than an `Algebra W₂.CoordinateRing`
-instance on the intermediate ring. An algebra *instance* would reintroduce the diamond the
-`Subring` choice exists to avoid, since the structure it would register is the pullback-induced
-one; a bundled map carries the same information to consumers without registering anything.
+The two corestrictions are plain {name}`RingHom`s rather than an {name}`Algebra` instance over
+the {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2` on the
+intermediate ring. An algebra _instance_ would reintroduce the diamond the {name}`Subring` choice
+exists to avoid, since the structure it would register is the pullback-induced one; a bundled map
+carries the same information to consumers without registering anything.
 
 Nothing here assumes separability, so purely inseparable isogenies such as Frobenius are covered.
-`id_intermediateRing` is stated for an integrally closed coordinate ring rather than an elliptic
-one, which is all its proof uses; the elliptic case is that hypothesis discharged by
-`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`, and is not given a separate name
-because nothing would consume it.
+{forward (full := TauCeti.Isogeny.id_intermediateRing)}`id_intermediateRing` is stated for an
+integrally closed coordinate ring rather than an elliptic one, which is all its proof uses; the
+elliptic case is that hypothesis discharged by
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing")}`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`,
+and is not given a separate name because nothing would consume it.
 
-The structural theory of this ring is not proved here. Module-finiteness over `W₂.CoordinateRing`
-is in the sibling `IntermediateRing/Finite.lean` as `moduleFinite_intermediateRing`, with no
-separability hypothesis; Dedekindness is in `IntermediateRing/Dedekind.lean` as
-`isDedekindDomain_intermediateRing` and integral closedness in
-`IntermediateRing/IntegrallyClosed.lean` as `isIntegrallyClosed_intermediateRing`. Its fraction
-field, rank, projectivity, and prime-counting theory are in `IntermediateRing/Rank.lean`.
+The structural theory of this ring is not proved here. Module-finiteness over the
+{name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing` of $`W_2` is in the
+sibling
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite` as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite")}`TauCeti.Isogeny.moduleFinite_intermediateRing`,
+with no separability hypothesis; Dedekindness is in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Dedekind` as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Dedekind")}`TauCeti.Isogeny.isDedekindDomain_intermediateRing`
+and integral closedness in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.IntegrallyClosed`
+as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.IntegrallyClosed")}`TauCeti.Isogeny.isIntegrallyClosed_intermediateRing`.
+Its fraction field, rank, projectivity, and prime-counting theory are in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Rank`.
 
 This is the first step towards the map an isogeny induces on points: the intermediate ring — the
-integral closure of `W₂.CoordinateRing` in `W₁.FunctionField`, the normalization `MapsInfinity`
-names — receives both coordinate rings on the way to `pushClass` and `toPointHom`. It follows
-Silverman, *The Arithmetic of Elliptic Curves*, II.2.
+integral closure of the {name (full := WeierstrassCurve.Affine.CoordinateRing)}`CoordinateRing`
+of $`W_2` in the {name (full := WeierstrassCurve.Affine.FunctionField)}`FunctionField` of
+$`W_1`, the normalization
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` names — receives both
+coordinate rings on the way to the class-group push-forward and the induced homomorphism on points.
+It follows Silverman, _The Arithmetic of Elliptic Curves_, II.2.
 
 ## Provenance
 
-D. Angdinata's isogeny development carries the `IntermediateRing`, and builds `pushClass` from it
-by ideal extension and relative norm (`ClassGroup.extendedRelNormHom`) on the way to `toPointHom`;
+D. Angdinata's isogeny development carries the intermediate ring, and builds the class-group
+push-forward from it by ideal extension and relative norm
+({name (scope := "TauCeti.RingTheory.ClassGroup.ExtendedRelNorm")}`ClassGroup.extendedRelNormHom`)
+on the way to
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Basic")}`TauCeti.Isogeny.toPointHom`;
 the two embeddings added here are what that relative-norm step requires of the intermediate ring,
 since ideal extension along a non-injective map loses the information the class-group route needs.
 
-The choice of object is taken from the AINTLIB project (`github.com/CBirkbeck/AINTLIB`, at
-revision `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache 2.0 per the source file's header, by
-Chris Birkbeck): `projects/HasseWeil/HasseWeil/Curves/NormConormIntegralClosure.lean`, which
-introduces `B := integralClosure C₂.CoordinateRing C₁.FunctionField` and carries its structural
-instances `instDedekindB`, `instModuleFiniteB`, `instFractionRingB` and `instTorsionFreeB`, proved
-in `projects/HasseWeil/HasseWeil/Curves/RamificationFinite.lean`.
+The choice of object is taken from the AINTLIB project ([github.com/CBirkbeck/AINTLIB][AINTLIB], at
+revision [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache 2.0 per the source
+file's header, by Chris Birkbeck):
+[projects/HasseWeil/HasseWeil/Curves/NormConormIntegralClosure.lean][NormConormIntegralClosure],
+which introduces $`B`, the {name}`integralClosure` of the coordinate ring of $`C_2` in the function
+field of $`C_1` and carries its structural instances the Dedekind instance, the module-finiteness
+instance, the source's fraction-ring instance and the source's torsion-freeness instance, proved in
+[projects/HasseWeil/HasseWeil/Curves/RamificationFinite.lean][RamificationFinite].
 
 What is adapted here is the object and the observation that the integral closure over the
-*coordinate* ring — rather than over a localization — is the right home for the norm and
-class-group route to the induced map on points. Of the structural instances, module-finiteness and
-Dedekindness are ported, in the siblings `IntermediateRing/Finite.lean` and
-`IntermediateRing/Dedekind.lean` rather than here, both without separability: the former uses
-separability-free finite normalization, and the latter uses
-`TauCeti.IsIntegralClosure.isDedekindDomain` in place of the Mathlib route the source uses.
-`IntermediateRing/IntegrallyClosed.lean` proves integral closedness without it either.
-`instFractionRingB` is ported in `IntermediateRing/Rank.lean` as
-`isFractionRing_intermediateRing`, with the pullback-induced algebra structures installed locally
-and no separability assumption. Only `instTorsionFreeB` is not ported. None of the declarations
-below is a transcription of a source declaration.
+_coordinate_ ring — rather than over a localization — is the right home for the norm and class-group
+route to the induced map on points. Of the structural instances, module-finiteness and Dedekindness
+are ported, in the siblings
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite` and
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Dedekind` rather
+than here, both without separability: the former uses separability-free finite normalization, and
+the latter uses
+{name (scope := "TauCeti.RingTheory.DedekindDomain.IntegralClosure")}`TauCeti.IsIntegralClosure.isDedekindDomain`
+in place of the Mathlib route the source uses.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.IntegrallyClosed`
+proves integral closedness without it either. the source's fraction-ring instance is ported in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Rank` as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Rank")}`TauCeti.Isogeny.isFractionRing_intermediateRing`,
+with the pullback-induced algebra structures installed locally and no separability assumption. Only
+the source's torsion-freeness instance is not ported. None of the declarations below is a
+transcription of a source declaration.
 
-**`instTorsionFreeB` is unported but not missing, and should stay unported.** Its content is
-available from the two embeddings below composed with Mathlib's
-`Module.isTorsionFree_iff_algebraMap_injective`: a consumer holding the corestricted algebra
-structures writes
+*the source's torsion-freeness instance is unported but not missing, and should stay unported.* Its
+content is available from the two embeddings below composed with Mathlib's
+{name}`Module.isTorsionFree_iff_algebraMap_injective`: a consumer holding the corestricted algebra
+structures gets the source and target sides as one-liners, shown here with their binders:
 
-```
-Module.isTorsionFree_iff_algebraMap_injective.mpr φ.toIntermediateRing_injective
-Module.isTorsionFree_iff_algebraMap_injective.mpr φ.pullbackToIntermediateRing_injective
-```
+* {forward_lean (ns := TauCeti.Isogeny)}`fun {F : Type*} [Field F]
+  {W₁ W₂ : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂) =>
+  letI := φ.toIntermediateRing.toAlgebra
+  Module.isTorsionFree_iff_algebraMap_injective.mpr φ.toIntermediateRing_injective`
+* {forward_lean (ns := TauCeti.Isogeny)}`fun {F : Type*} [Field F]
+  {W₁ W₂ : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂) =>
+  letI := φ.pullbackToIntermediateRing.toAlgebra
+  Module.isTorsionFree_iff_algebraMap_injective.mpr φ.pullbackToIntermediateRing_injective`
 
-for the source and target sides. Named `isTorsionFree_intermediateRing` lemmas of exactly that shape
-were written and then **deleted in review**, as one-step wrappers of that `iff` with no in-repo
-consumer: a `theorem` carrying an explicit pointwise hypothesis can never be selected by instance
-search, so it saves a caller nothing over the one-liner. Read "not ported" as "deliberately
-absent, content reachable in one step" rather than as a gap to be filled.
+Named {lit}`isTorsionFree_intermediateRing` lemmas of exactly that shape were written and then
+*deleted in review*, as one-step wrappers of that equivalence with no in-repo consumer: a theorem
+carrying an explicit pointwise hypothesis can never be selected by instance search, so it saves a
+caller nothing over the one-liner. Read "not ported" as "deliberately absent, content reachable in
+one step" rather than as a gap to be filled.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[NormConormIntegralClosure]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/HasseWeil/HasseWeil/Curves/NormConormIntegralClosure.lean
+[RamificationFinite]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/HasseWeil/HasseWeil/Curves/RamificationFinite.lean
 -/
 
 public section
@@ -132,7 +177,7 @@ namespace Isogeny
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **The intermediate ring of an isogeny**: the integral closure of the target coordinate ring
+/-- *The intermediate ring of an isogeny*: the integral closure of the target coordinate ring
 inside the source function field, along the isogeny's pullback. -/
 noncomputable def intermediateRing (φ : Isogeny W₁ W₂) : Subring W₁.FunctionField :=
   letI := φ.pullback.toRingHom.toAlgebra
@@ -142,16 +187,16 @@ noncomputable def intermediateRing (φ : Isogeny W₁ W₂) : Subring W₁.Funct
 through the pullback. The definition's body is not exposed across the module boundary, so this
 is how downstream modules compute with it.
 
-Deliberately not `@[simp]`: it would rewrite every `z ∈ φ.intermediateRing` into the `IsIntegral`
-form, which is exactly the left-hand side of the two membership lemmas below, so tagging it would
-stop those firing. The simp-normal form of a membership goal is discharge by one of them; this
-lemma is the escape hatch for the goals they do not cover. -/
+Deliberately not {attr}`@[simp]`: it would rewrite every {lean}`z ∈ φ.intermediateRing` into the
+{name}`IsIntegral` form, which is exactly the left-hand side of the two membership lemmas below, so
+tagging it would stop those firing. The simp-normal form of a membership goal is discharge by one of
+them; this lemma is the escape hatch for the goals they do not cover. -/
 theorem mem_intermediateRing_iff (φ : Isogeny W₁ W₂) (z : W₁.FunctionField) :
     z ∈ φ.intermediateRing ↔
       @IsIntegral W₂.CoordinateRing W₁.FunctionField _ _ φ.pullback.toRingHom.toAlgebra z :=
   Iff.rfl
 
-/-- **The source coordinate ring lands in the intermediate ring.** This is `mapsInfinity` read
+/-- *The source coordinate ring lands in the intermediate ring.* This is {name}`mapsInfinity` read
 as a statement about that ring: pointedness of the isogeny says exactly that the source
 coordinates are integral over the pulled-back target coordinate ring. -/
 @[simp]
@@ -159,7 +204,7 @@ theorem algebraMap_mem_intermediateRing (φ : Isogeny W₁ W₂) (x : W₁.Coord
     algebraMap W₁.CoordinateRing W₁.FunctionField x ∈ φ.intermediateRing :=
   (CoordinatePullback.mapsInfinity_iff φ.pullback).1 φ.mapsInfinity x
 
-/-- **The target coordinate ring lands in the intermediate ring**, through the pullback: each
+/-- *The target coordinate ring lands in the intermediate ring*, through the pullback: each
 element of the image is integral over the ring it is the image of. -/
 @[simp]
 theorem pullback_mem_intermediateRing (φ : Isogeny W₁ W₂) (x : W₂.CoordinateRing) :
@@ -168,7 +213,7 @@ theorem pullback_mem_intermediateRing (φ : Isogeny W₁ W₂) (x : W₂.Coordin
   isIntegral_algebraMap
 
 /-- The source coordinate ring, corestricted into the intermediate ring. Extending an ideal of
-`W₁.CoordinateRing` into the intermediate ring is done along this map. -/
+{lean}`W₁.CoordinateRing` into the intermediate ring is done along this map. -/
 noncomputable def toIntermediateRing (φ : Isogeny W₁ W₂) :
     W₁.CoordinateRing →+* φ.intermediateRing :=
   (algebraMap W₁.CoordinateRing W₁.FunctionField).codRestrict _
@@ -179,8 +224,8 @@ theorem coe_toIntermediateRing (φ : Isogeny W₁ W₂) (x : W₁.CoordinateRing
     (φ.toIntermediateRing x : W₁.FunctionField) =
       algebraMap W₁.CoordinateRing W₁.FunctionField x := (rfl)
 
-/-- **The source coordinate ring embeds in the intermediate ring.** The corestricted map is
-`algebraMap W₁.CoordinateRing W₁.FunctionField`, injective because the function field is by
+/-- *The source coordinate ring embeds in the intermediate ring.* The corestricted map is
+{lean}`algebraMap W₁.CoordinateRing W₁.FunctionField`, injective because the function field is by
 definition the fraction field of the coordinate ring, and corestriction preserves that. -/
 @[grind inj]
 theorem toIntermediateRing_injective (φ : Isogeny W₁ W₂) :
@@ -189,7 +234,7 @@ theorem toIntermediateRing_injective (φ : Isogeny W₁ W₂) :
     (IsFractionRing.injective W₁.CoordinateRing W₁.FunctionField)
 
 /-- The target coordinate ring, corestricted into the intermediate ring along the pullback. The
-relative ideal norm back down to `W₂.CoordinateRing` is taken over this map. -/
+relative ideal norm back down to {lean}`W₂.CoordinateRing` is taken over this map. -/
 noncomputable def pullbackToIntermediateRing (φ : Isogeny W₁ W₂) :
     W₂.CoordinateRing →+* φ.intermediateRing :=
   φ.pullback.toRingHom.codRestrict _ φ.pullback_mem_intermediateRing
@@ -198,22 +243,22 @@ noncomputable def pullbackToIntermediateRing (φ : Isogeny W₁ W₂) :
 theorem coe_pullbackToIntermediateRing (φ : Isogeny W₁ W₂) (x : W₂.CoordinateRing) :
     (φ.pullbackToIntermediateRing x : W₁.FunctionField) = φ.pullback x := (rfl)
 
-/-- **The target coordinate ring embeds in the intermediate ring**, through the pullback. This is
-`pullback_injective` corestricted; the pullback of an isogeny is injective because `φ^*x₂` is
-transcendental over the base field. The source-side companion is `toIntermediateRing_injective`
-above. -/
+/-- *The target coordinate ring embeds in the intermediate ring*, through the pullback. This is
+{name}`pullback_injective` corestricted; the pullback of an isogeny is injective because
+$`\varphi^* x_2` is transcendental over the base field. The source-side companion is
+{name}`toIntermediateRing_injective` above. -/
 @[grind inj]
 theorem pullbackToIntermediateRing_injective (φ : Isogeny W₁ W₂) :
     Function.Injective φ.pullbackToIntermediateRing :=
   RingHom.injective_codRestrict.mpr φ.pullback_injective
 
-/-- **The corestricted pullback puts the intermediate ring in a scalar tower.** With
-`letI := φ.pullbackToIntermediateRing.toAlgebra`, the target coordinate ring acts on
-`W₁.FunctionField` through the intermediate ring exactly as it does directly.
+/-- *The corestricted pullback puts the intermediate ring in a scalar tower.* With
+{tactic}`letI := φ.pullbackToIntermediateRing.toAlgebra`, the target coordinate ring acts on
+{lean}`W₁.FunctionField` through the intermediate ring exactly as it does directly.
 
-This is the second half of the one-line setup a consumer needs: `pullbackToIntermediateRing`
-supplies the `Algebra`, and this supplies the `IsScalarTower` that every downstream statement over
-the intermediate ring also asks for. -/
+This is the second half of the one-line setup a consumer needs: {name}`pullbackToIntermediateRing`
+supplies the {name}`Algebra`, and this supplies the {name}`IsScalarTower` that every downstream
+statement over the intermediate ring also asks for. -/
 theorem isScalarTower_intermediateRing (φ : Isogeny W₁ W₂)
     [Algebra W₂.CoordinateRing W₁.FunctionField]
     [inst : Algebra W₂.CoordinateRing φ.intermediateRing]
@@ -227,13 +272,14 @@ theorem isScalarTower_intermediateRing (φ : Isogeny W₁ W₂)
   rw [h]
   exact (φ.coe_pullbackToIntermediateRing x).symm
 
-/-- **The intermediate ring really is the integral closure**, in Mathlib's `IsIntegralClosure`
-sense: an element of `W₁.FunctionField` lies in it exactly when it is integral over
-`W₂.CoordinateRing`.
+/-- *The intermediate ring really is the integral closure*, in Mathlib's {name}`IsIntegralClosure`
+sense: an element of {lean}`W₁.FunctionField` lies in it exactly when it is integral over
+{lean}`W₂.CoordinateRing`.
 
-Stated for an arbitrary `W₂.CoordinateRing`-algebra structure on `W₁.FunctionField` whose
-structure map is the pullback, so that a caller's own structure is accepted rather than only the
-locally-built one `intermediateRing` is defined against. Nothing here assumes separability. -/
+Stated for an arbitrary {lean}`W₂.CoordinateRing`-algebra structure on {lean}`W₁.FunctionField`
+whose structure map is the pullback, so that a caller's own structure is accepted rather than only
+the locally-built one {name}`intermediateRing` is defined against. Nothing here assumes
+separability. -/
 theorem isIntegralClosure_intermediateRing (φ : Isogeny W₁ W₂)
     [inst : Algebra W₂.CoordinateRing W₁.FunctionField]
     (h : ∀ x, algebraMap W₂.CoordinateRing W₁.FunctionField x = φ.pullback x) :
@@ -245,10 +291,11 @@ theorem isIntegralClosure_intermediateRing (φ : Isogeny W₁ W₂)
   let _ := φ.pullback.toRingHom.toAlgebra
   exact integralClosure.isIntegralClosure W₂.CoordinateRing W₁.FunctionField
 
-/-- **The identity isogeny's intermediate ring is the coordinate ring itself**, embedded in its
-own fraction field: nothing in the function field beyond an integrally closed coordinate ring is
+/-- *The identity isogeny's intermediate ring is the coordinate ring itself*, embedded in its own
+fraction field: nothing in the function field beyond an integrally closed coordinate ring is
 integral over it. For an elliptic curve the hypothesis is
-`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`. -/
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing")}`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`.
+-/
 @[simp]
 theorem id_intermediateRing (W : WeierstrassCurve.Affine F) [IsIntegrallyClosed W.CoordinateRing] :
     (id W).intermediateRing = (algebraMap W.CoordinateRing W.FunctionField).range := by
@@ -270,15 +317,15 @@ theorem id_intermediateRing (W : WeierstrassCurve.Affine F) [IsIntegrallyClosed 
   · rintro ⟨x, rfl⟩
     exact isIntegral_algebraMap
 
-/-- **The identity isogeny's pullback is the coordinate ring's own embedding** into its function
-field. This is the form in which `Isogeny.isScalarTower_intermediateRing` and its fellow
+/-- *The identity isogeny's pullback is the coordinate ring's own embedding* into its function
+field. This is the form in which {name}`Isogeny.isScalarTower_intermediateRing` and its fellow
 consumers take their pinning hypothesis, so it is stated once here rather than reproved at each
 use. -/
 theorem id_algebraMap_eq_pullback (W : WeierstrassCurve.Affine F) (x : W.CoordinateRing) :
     algebraMap W.CoordinateRing W.FunctionField x = (id W).pullback x := by
   rw [id_pullback, CoordinatePullback.id_apply]
 
-/-- **The identity isogeny corestricts both coordinate rings the same way.** Its pullback is the
+/-- *The identity isogeny corestricts both coordinate rings the same way.* Its pullback is the
 coordinate ring's own embedding in its fraction field, so the map along which ideals are extended
 and the map along which the relative norm is taken are one and the same. -/
 @[simp]

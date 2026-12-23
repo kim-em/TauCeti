@@ -19,51 +19,57 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.OneSubFrobenius.Degree
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 -- Proof-only: the Cayley–Hamilton recurrence for traces of powers of a `2 × 2` matrix.
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The traces of the powers of Frobenius
 
-Let `W` be an elliptic curve over a finite field `F` with `q` elements and `π` its `q`-power
+Let $`W` be an elliptic curve over a finite field $`F` with $`q` elements and $`\pi` its $`q`-power
 Frobenius endomorphism. This file defines the sequence
 
-`t n = q ^ n + 1 - deg (1 - π ^ n)`,
+$`t n = q^n + 1 - \deg (1 - \pi^n)`,
 
-`WeierstrassCurve.frobeniusPowTrace`, and proves that it satisfies the linear recurrence
+{forward}`WeierstrassCurve.frobeniusPowTrace`, and proves that it satisfies the linear recurrence
 
-`t 0 = 2`, `t 1 = a_q`, `t (n + 2) = a_q * t (n + 1) - q * t n`,
+$`t(0) = 2`, $`t 1 = a_q`, $`t(n + 2) = a_q \cdot t(n + 1) - q \cdot t(n)`,
 
-where `a_q = q + 1 - #W(F)` is the Frobenius trace (Silverman V.2.3). For `n ≥ 1`, `t n` is the
-Frobenius trace of `W` over an extension of `F` of degree `n`, so the recurrence determines the
-point counts `#W(𝔽_{qⁿ}) = q ^ n + 1 - t n` over all finite extensions from the single number
-`#W(F)`. Those counts are the coefficients of the logarithm of the zeta function
-`Z(W/F, T) = exp (∑ #W(𝔽_{qⁿ}) Tⁿ / n)`, and the recurrence is what makes `Z` rational.
+where $`a_q = q + 1 - \#W(F)` is the Frobenius trace (Silverman V.2.3). For $`n \ge 1`, $`t(n)` is
+the Frobenius trace of $`W` over an extension of $`F` of degree $`n`, so the recurrence determines
+the point counts $`\#W(\mathbb{F}_{q^n}) = q^n + 1 - t(n)` over all finite extensions from the
+single number $`\#W(F)`. Those counts are the coefficients of the logarithm of the zeta function
+$`Z(W/F, T) = \exp\left(\sum \#W(\mathbb{F}_{q^n}) T^n / n\right)`, and the recurrence is what makes
+$`Z` rational.
 
-The sequence is defined through the degree of an endomorphism of `W` over `F` itself, so it needs
-no choice of a field with `q ^ n` elements, and the degree convention `deg 0 = 0` gives `t 0 = 2`.
-Over a separably closed extension and for `N` prime to `q`, `t n` is the trace of `π ^ n`
-on `E[N]` modulo `N`: there `π` acts by a `2 × 2` matrix `M` over `ZMod N` with `det M = q` and
-`det (1 - M ^ n) = deg (1 - π ^ n)`, and `trace A = 1 + det A - det (1 - A)` for a `2 × 2` matrix.
-The recurrence is then the Cayley–Hamilton theorem for `M`, read modulo every `N` prime to `q`.
+The sequence is defined through the degree of an endomorphism of $`W` over $`F` itself, so it needs
+no choice of a field with $`q^n` elements, and the degree convention $`\deg 0 = 0` gives
+$`t(0) = 2`. Over a separably closed extension and for $`N` prime to $`q`, $`t(n)` is the trace of
+$`\pi^n` on $`E[N]` modulo $`N`: there $`\pi` acts by a $`2 \times 2` matrix $`M` over
+{forward_lean}`ZMod N` with $`\det M = q` and $`\det (1 - M^n) = \deg (1 - \pi^n)`, and
+{tactic}`trace A = 1 + det A - det (1 - A)` for a $`2 \times 2` matrix. The recurrence is then the
+Cayley–Hamilton theorem for $`M`, read modulo every $`N` prime to $`q`.
 
 ## Main definitions
 
-* `WeierstrassCurve.frobeniusPowTrace`: the sequence `t n = q ^ n + 1 - deg (1 - π ^ n)`.
+* {forward}`WeierstrassCurve.frobeniusPowTrace`: the sequence $`t n = q^n + 1 - \deg (1 - \pi^n)`.
 
 ## Main results
 
-* `WeierstrassCurve.frobeniusPowTrace_zero`, `WeierstrassCurve.frobeniusPowTrace_one`:
-  `t 0 = 2` and `t 1 = a_q`.
-* `WeierstrassCurve.frobeniusPowTrace_add_two`: `t (n + 2) = a_q * t (n + 1) - q * t n`.
-* `WeierstrassCurve.frobeniusPowTrace_finrank`: over a finite extension `E/F` of degree `n`,
-  `t n` is the Frobenius trace of `W` over `E`.
-* `WeierstrassCurve.frobeniusPowTrace_eq_degree_baseChange`: `t n` may be computed from the
-  base-changed Frobenius over any extension of `F`.
-* `TauCeti.Isogeny.Hom.trace_torsionLinearMap_pow_ofIsogeny_baseChangeFrobenius`: `t n` is the
-  trace of `π ^ n` on `E[N]` modulo `N`, over a separably closed extension.
+* {forward}`WeierstrassCurve.frobeniusPowTrace_zero`,
+  {forward}`WeierstrassCurve.frobeniusPowTrace_one`: $`t(0) = 2` and $`t 1 = a_q`.
+* {forward}`WeierstrassCurve.frobeniusPowTrace_add_two`:
+  $`t(n + 2) = a_q \cdot t(n + 1) - q \cdot t(n)`.
+* {forward}`WeierstrassCurve.frobeniusPowTrace_finrank`: over a finite extension $`E/F` of degree
+  $`n`, $`t(n)` is the Frobenius trace of $`W` over $`E`.
+* {forward}`WeierstrassCurve.frobeniusPowTrace_eq_degree_baseChange`: $`t(n)` may be computed from
+  the base-changed Frobenius over any extension of $`F`.
+* {forward}`TauCeti.Isogeny.Hom.trace_torsionLinearMap_pow_ofIsogeny_baseChangeFrobenius`: $`t(n)`
+  is the trace of $`\pi^n` on $`E[N]` modulo $`N`, over a separably closed extension.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.6 and V.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.8.6 and V.2.
 -/
 
 public section
@@ -74,35 +80,37 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **The trace of the `n`th power of Frobenius**: `q ^ n + 1 - deg (1 - π ^ n)`, for an elliptic
-curve `W` over a finite field with `q` elements and its `q`-power Frobenius endomorphism `π`.
+/-- *The trace of the {lean}`n`th power of Frobenius*: $`q^n + 1 - \deg (1 - \pi^n)`, for an
+elliptic curve {lean}`W` over a finite field with $`q` elements and its $`q`-power Frobenius
+endomorphism $`\pi`.
 
-At `n = 0` it is `2`, and for `n ≥ 1` it is the Frobenius trace `q ^ n + 1 - #W(𝔽_{qⁿ})` of `W`
-over an extension of degree `n` (`frobeniusPowTrace_finrank`). It satisfies the linear recurrence
-`t (n + 2) = a_q * t (n + 1) - q * t n` (`frobeniusPowTrace_add_two`). -/
+At $`n = 0` it is $`2`, and for $`n \ge 1` it is the Frobenius trace
+$`q^n + 1 - \#W(\mathbb{F}_{q^n})` of {lean}`W` over an extension of degree {lean}`n`
+({forward}`frobeniusPowTrace_finrank`). It satisfies the linear recurrence
+$`t(n + 2) = a_q \cdot t(n + 1) - q \cdot t(n)` ({forward}`frobeniusPowTrace_add_two`). -/
 noncomputable def frobeniusPowTrace (n : ℕ) : ℤ :=
   (Nat.card F : ℤ) ^ n + 1 - (1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree
 
-/-- The defining equation of `frobeniusPowTrace`. -/
+/-- The defining equation of {name}`frobeniusPowTrace`. -/
 theorem frobeniusPowTrace_def (n : ℕ) :
     W.frobeniusPowTrace n =
       (Nat.card F : ℤ) ^ n + 1 - (1 - Hom.ofIsogeny (frobeniusIsogeny W) ^ n).degree :=
   (rfl)
 
-/-- `t 0 = 2`: the zeroth power of Frobenius is the identity, and `deg 0 = 0`. -/
+/-- $`t(0) = 2`: the zeroth power of Frobenius is the identity, and $`\deg 0 = 0`. -/
 @[simp]
 theorem frobeniusPowTrace_zero : W.frobeniusPowTrace 0 = 2 := by
   rw [frobeniusPowTrace_def, pow_zero, pow_zero, sub_self, Hom.degree_zero]
   norm_num
 
-/-- `t 1 = a_q`: the first term is the Frobenius trace, as `deg (1 - π) = #W(F)`. -/
+/-- $`t 1 = a_q`: the first term is the Frobenius trace, as $`\deg (1 - \pi) = \#W(F)`. -/
 @[simp]
 theorem frobeniusPowTrace_one : W.frobeniusPowTrace 1 = W.frobeniusTrace := by
   rw [frobeniusPowTrace_def, pow_one, pow_one, ← ofIsogeny_oneSubFrobeniusIsogeny,
     Hom.degree_ofIsogeny, degree_oneSubFrobeniusIsogeny_eq_pointCount, frobeniusTrace_def]
 
-/-- The trace of the `n`th power of Frobenius may be computed over any extension `K` of the
-finite base, from the base-changed Frobenius of `W⁄K`. -/
+/-- The trace of the {lean}`n`th power of Frobenius may be computed over any extension {lean}`K` of
+the finite base, from the base-changed Frobenius of {lean}`W⁄K`. -/
 theorem frobeniusPowTrace_eq_degree_baseChange (K : Type*) [Field K] [Algebra F K] (n : ℕ) :
     W.frobeniusPowTrace n = (Nat.card F : ℤ) ^ n + 1 -
       (1 - Hom.ofIsogeny (baseChangeFrobenius K W) ^ n).degree := by
@@ -112,8 +120,8 @@ theorem frobeniusPowTrace_eq_degree_baseChange (K : Type*) [Field K] [Algebra F 
   -- base change `W⁄K` unfolds to `W.map (algebraMap F K)` only up to definitional equality
   rfl
 
-/-- **Over an extension of degree `n`, the trace of the `n`th power of Frobenius is the Frobenius
-trace**: `t n = q ^ n + 1 - #W(E)` for a finite extension `E/F` of degree `n`. -/
+/-- *Over an extension of degree $`n`, the trace of the $`n`th power of Frobenius is the Frobenius
+trace*: $`t(n) = q^n + 1 - \#W(E)` for a finite extension $`E/F` of degree $`n`. -/
 theorem frobeniusPowTrace_finrank (E : Type*) [Field E] [Finite E] [Algebra F E] :
     W.frobeniusPowTrace (Module.finrank F E) = (W⁄E).frobeniusTrace := by
   rw [frobeniusPowTrace_eq_degree_baseChange W (AlgebraicClosure E),
@@ -128,8 +136,8 @@ variable {F K : Type*} [Field F] [Finite F] [Field K] [Algebra F K] [IsSepClosed
   [DecidableEq K] (W : WeierstrassCurve.Affine F) [W.IsElliptic]
   {N : ℕ} [NeZero N]
 
-/-- In a basis of `E[N]`, `N` invertible, the trace of the `n`th power of the matrix of Frobenius
-is `t n` modulo `N`. -/
+/-- In a basis of $`E[N]`, {lean}`N` invertible, the trace of the {lean}`n`th power of the matrix of
+Frobenius is $`t(n)` modulo {lean}`N`. -/
 private theorem trace_toMatrix_pow_eq_frobeniusPowTrace (hN : (N : K) ≠ 0)
     (b : Module.Basis (Fin 2) (ZMod N) (AddSubgroup.torsionBy (W⁄K).toAffine.Point (N : ℤ)))
     (n : ℕ) :
@@ -155,8 +163,8 @@ private theorem trace_toMatrix_pow_eq_frobeniusPowTrace (hN : (N : K) ≠ 0)
   linear_combination h
 
 omit [NeZero N] in
-/-- **The trace of `π ^ n` on `E[N]` is `t n` modulo `N`**, over a separably closed extension of
-the finite base in which `N` is invertible. -/
+/-- *The trace of $`\pi^n` on $`E[N]` is $`t(n)` modulo {lean}`N`*, over a separably closed
+extension of the finite base in which {lean}`N` is invertible. -/
 theorem trace_torsionLinearMap_pow_ofIsogeny_baseChangeFrobenius (hN : (N : K) ≠ 0) (n : ℕ) :
     LinearMap.trace (ZMod N) _
         ((ofIsogeny (baseChangeFrobenius K W) ^ n).torsionLinearMap N) =
@@ -173,10 +181,10 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **The recurrence for the traces of the powers of Frobenius**:
-`t (n + 2) = a_q * t (n + 1) - q * t n`, where `a_q` is the Frobenius trace and `q` the number of
-elements of the base (Silverman V.2.3). With `t 0 = 2` and `t 1 = a_q`, it determines every
-point count of `W` over a finite extension from `#W(F)`. -/
+/-- *The recurrence for the traces of the powers of Frobenius*:
+$`t(n + 2) = a_q \cdot t(n + 1) - q \cdot t(n)`, where $`a_q` is the Frobenius trace and $`q` the
+number of elements of the base (Silverman V.2.3). With $`t(0) = 2` and $`t 1 = a_q`, it determines
+every point count of {lean}`W` over a finite extension from $`\#W(F)`. -/
 theorem frobeniusPowTrace_add_two (n : ℕ) :
     W.frobeniusPowTrace (n + 2) =
       W.frobeniusTrace * W.frobeniusPowTrace (n + 1) - Nat.card F * W.frobeniusPowTrace n := by

@@ -7,112 +7,201 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Cusp
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Omega
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division polynomials of the universal curve
 
 Every Weierstrass curve is a specialization of the universal one, and division polynomials commute
-with base change. Composing the two identifies the division polynomials of a curve `W` over `R`,
-evaluated at a point `(x, y)` of the affine plane, with those of `Universal.curve` pushed forward
-along `Universal.polyEval`.
+with base change. Composing the two identifies the division polynomials of a curve $`W` over $`R`,
+evaluated at a point $`(x, y)` of the affine plane, with those of
+{name (full := WeierstrassCurve.Universal.curve)}`Universal.curve` pushed forward along
+{name (full := WeierstrassCurve.Universal.polyEval)}`Universal.polyEval`.
 
-Each proof is the same two steps: unfold `polyEval` into a `map` followed by `evalEval`
-(`polyEval_apply`), then rewrite the base change of the universal curve back to `W`
-(`map_specialize`). The division polynomial in between is carried across by the relevant Mathlib
-`map_*` lemma.
+Each proof is the same two steps: unfold
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval` into a
+{name (full := Polynomial.map)}`map` followed by {name (full := Polynomial.evalEval)}`evalEval`
+({name (full := WeierstrassCurve.Universal.polyEval_apply)}`polyEval_apply`), then rewrite the base
+change of the universal curve back to $`W`
+({name (full := WeierstrassCurve.map_specialize)}`map_specialize`). The division polynomial in
+between is carried across by the relevant Mathlib base-change lemma, such as
+{name (full := WeierstrassCurve.map_ψ)}`map_ψ` or {name (full := WeierstrassCurve.map_φ)}`map_φ`.
 
 ## Main results
 
-* `WeierstrassCurve.Universal.evalEval_ψ₂`, `.evalEval_Ψ₃`, `.evalEval_preΨ₄`, `.evalEval_ψ`,
-  `.evalEval_φ`, `.evalEval_ω`, `.evalEval_ψc`: the polynomials `ψ₂`, `Ψ₃`, `ψₙ`, `φₙ`, `ωₙ` and
-  the complement `ψc n` of `W` at `(x, y)`, together with the auxiliary `preΨ₄`, are the
-  universal ones evaluated through `Universal.polyEval`.
-* `WeierstrassCurve.Universal.isEllipticNet_polyToField_ψ`: the universal `ψ` family, taken
-  into `Universal.Field`, is an elliptic net.
-* `WeierstrassCurve.Universal.polyEval_cusp_ψ`, `.polyEval_cusp_φ`, `.polyEval_cusp_ψc`,
-  `.polyEval_cusp_ω`: specialised to the cusp curve at `(1, 1)`, `ψₙ` evaluates to `n` itself,
-  the numerator `φₙ` to `1`, the complement `ψc n` to `2`, and `ωₙ` to `1`.
-* `WeierstrassCurve.Universal.polyToField_ψ_ne_zero`, `.polyToField_φ_ne_zero`: in
-  `Universal.Field`, `ψₙ` is nonzero for every `n ≠ 0` and `φₙ` for every `n` — the cusp
-  evaluations above, read back through the retraction onto `ℤ`.
-* `WeierstrassCurve.Universal.polyToField_Ψ₂Sq`: `Ψ₂Sq` is the square of `ψ 2` in the universal
-  field, the Weierstrass relation being exactly what `Universal.Ring` quotients out.
+* {forward}`WeierstrassCurve.Universal.evalEval_ψ₂`,
+  {forward}`WeierstrassCurve.Universal.evalEval_Ψ₃`,
+  {forward}`WeierstrassCurve.Universal.evalEval_preΨ₄`,
+  {forward}`WeierstrassCurve.Universal.evalEval_ψ`,
+  {forward}`WeierstrassCurve.Universal.evalEval_φ`,
+  {forward}`WeierstrassCurve.Universal.evalEval_ω`,
+  {forward}`WeierstrassCurve.Universal.evalEval_ψc`: the polynomials $`\psi_2`, $`\Psi_3`,
+  $`\psi_n`, $`\varphi_n`, $`\omega_n` and the complement {name (full := WeierstrassCurve.ψc)}`ψc`
+  $`n` of $`W` at $`(x, y)`, together with the auxiliary
+  {name (full := WeierstrassCurve.preΨ₄)}`preΨ₄`, are the universal ones evaluated through
+  {name (full := WeierstrassCurve.Universal.polyEval)}`Universal.polyEval`.
+* {forward}`WeierstrassCurve.Universal.isEllipticNet_polyToField_ψ`: the universal $`\psi` family,
+  taken into {name (full := WeierstrassCurve.Universal.Field)}`Universal.Field`, is an elliptic net.
+* {forward}`WeierstrassCurve.Universal.polyEval_cusp_ψ`,
+  {forward}`WeierstrassCurve.Universal.polyEval_cusp_φ`,
+  {forward}`WeierstrassCurve.Universal.polyEval_cusp_ψc`,
+  {forward}`WeierstrassCurve.Universal.polyEval_cusp_ω`: specialised to the cusp curve at $`(1, 1)`,
+  $`\psi_n` evaluates to $`n` itself, the numerator $`\varphi_n` to $`1`, the complement
+  {name (full := WeierstrassCurve.ψc)}`ψc` $`n` to $`2`, and $`\omega_n` to $`1`.
+* {forward}`WeierstrassCurve.Universal.polyToField_ψ_ne_zero`,
+  {forward}`WeierstrassCurve.Universal.polyToField_φ_ne_zero`: in
+  {name (full := WeierstrassCurve.Universal.Field)}`Universal.Field`, $`\psi_n` is nonzero for every
+  $`n \ne 0` and $`\varphi_n` for every $`n` — the cusp evaluations above, read back through the
+  retraction onto $`\mathbb{Z}`.
+* {forward}`WeierstrassCurve.Universal.polyToField_Ψ₂Sq`:
+  {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq` is the square of $`\psi 2` in the universal field,
+  the Weierstrass relation being exactly what
+  {name (full := WeierstrassCurve.Universal.Ring)}`Universal.Ring` quotients out.
 
 ## Implementation notes
 
-`Ψ₃` and `preΨ₄` are univariate, so their statements evaluate `C W.Ψ₃` rather than `W.Ψ₃`; the two
-extra rewrites in those proofs (`map_C`, `coe_mapRingHom`) only move that `C` past the base change.
+$`\Psi_3` and {name (full := WeierstrassCurve.preΨ₄)}`preΨ₄` are univariate, so their statements
+evaluate {name}`Polynomial.C` applied to {name}`WeierstrassCurve.Ψ₃` of $`W` rather than
+{name}`WeierstrassCurve.Ψ₃` of $`W`; the two extra rewrites in those proofs
+({name (full := Polynomial.map_C)}`map_C`,
+{name (full := Polynomial.coe_mapRingHom)}`coe_mapRingHom`) only move that $`C` past the base
+change.
 
-`polyEval_cusp_ψ` is where the three transport lemmas above earn their keep. `Cusp.lean` collapses
-`ψ₂`, `Ψ₃` and `preΨ₄` on `cusp R` to `2Y`, `3X⁴` and `2X⁶`; rewriting the transports backwards
-turns `polyEval (cusp ℤ) 1 1 (curve.ψ n)` into those three evaluated at `(1, 1)`, which are `2`,
-`3` and `2` — so the sequence is `normEDS 2 3 2`, and `normEDS_two_three_two_eq_intCast`
-(`NumberTheory/EllipticDivisibilitySequence/NormEDS.lean`) finishes it. That is the only reason
-this file imports `Cusp.lean`.
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ψ)}`polyEval_cusp_ψ` is where the three
+transport lemmas above earn their keep.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Cusp` collapses $`\psi_2`,
+$`\Psi_3` and {name (full := WeierstrassCurve.preΨ₄)}`preΨ₄` on $`\operatorname{cusp}(R)` to $`2Y`,
+$`3X^4` and $`2X^6`; rewriting the transports backwards turns
+{forward_lean (ns := WeierstrassCurve.Universal)}`polyEval (cusp ℤ) 1 1 (curve.ψ n)` into those
+three evaluated at $`(1, 1)`, which are $`2`, $`3` and $`2` — so the sequence is
+$`\operatorname{normEDS}(2, 3, 2)`, and
+{name (scope := "TauCeti.NumberTheory.EllipticDivisibilitySequence.NormEDS")}`normEDS_two_three_two_eq_intCast`
+({module -checked}`TauCeti.NumberTheory.EllipticDivisibilitySequence.NormEDS`) finishes it. That is
+the only reason this file imports
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Cusp`.
 
-**`polyEval_cusp_φ` does not port as written, and the reason is the module system rather than a
-missing prerequisite.** The source closes it with `simp_rw [φ, map_sub, …, polyEval]`, unfolding
-`polyEval`'s definition, which is rejected across a module boundary — *"Invalid simp theorem
-`polyEval`: Expected a definition with an exposed body"*. Supplying the equation lemma instead does
-not help either: `polyEval`'s image lives in `Poly`, whose `Sub` and `Mul` instances are themselves
-unexposed, so a bare `map_sub` cannot solve `?f` in the pattern `?f (?a - ?b)` and fails to fire at
-all. **Naming the ring hom is what fixes it** — `map_sub (polyEval (cusp ℤ) 1 1)` makes the match
-first-order, and the same for `map_mul` and `map_pow`. That leaves the arithmetic
-`polyEval (cusp ℤ) 1 1 (C X) * n ^ 2 - (n + 1) * (n - 1) = 1`, which `ring` closes once `C X`
-evaluates to `1`.
+*{forward (full := WeierstrassCurve.Universal.polyEval_cusp_φ)}`polyEval_cusp_φ` does not port as
+written, and the reason is the module system rather than a missing prerequisite.* The source closes
+it with a {tactic}`simp_rw` over {name (full := WeierstrassCurve.φ)}`φ`, {name}`map_sub`, … and
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval`, unfolding
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval`'s definition, which is rejected
+across a module boundary — *"Invalid simp theorem
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval`: Expected a definition with an
+exposed body"*. Supplying the equation lemma instead does not help either:
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval`'s image lives in
+{forward_lean (ns := WeierstrassCurve.Universal)}`Poly`, whose {name}`Sub` and {name}`Mul` instances
+are themselves unexposed, so a bare {name}`map_sub` cannot solve {lean}`?f` in the pattern
+$`?f(?a - ?b)` and fails to fire at all. *Naming the ring hom is what fixes it* —
+{forward_lean (ns := WeierstrassCurve.Universal)}`map_sub (polyEval (cusp ℤ) 1 1)` makes the match
+first-order, and the same for {name}`map_mul` and {name}`map_pow`. That leaves the arithmetic
+$`\operatorname{polyEval}(\operatorname{cusp}(\mathbb{Z}), 1, 1, C(X)) \cdot n^2 - (n + 1) \cdot (n - 1) = 1`,
+which {tactic}`ring` closes once $`C(X)` evaluates to $`1`.
 
-The remaining two companions, `polyEval_cusp_ψc` and `polyEval_cusp_ω`, together with the sixth
-and seventh transports `evalEval_ψc` and `evalEval_ω`, needed `ψc`, `two_mul_ω`, `map_ψc` and
-`map_ω` — the `ω` API this passage once recorded as not yet here. `DivisionPolynomial/Omega.lean`
-now supplies all four, on top of `reducedInvarNum_eq_reducedInvarDenom_mul`, so they are below:
-`evalEval_ψc` and `evalEval_ω` close the transport family, `polyEval_cusp_ψc` reads the
-complement off `complEDS₂_two_three_two_eq_two`, and `polyEval_cusp_ω` divides the cusp
-evaluation of `two_mul_ω` by two.
+The remaining two companions,
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ψc)}`polyEval_cusp_ψc` and
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ω)}`polyEval_cusp_ω`, together with the
+sixth and seventh transports {forward (full := WeierstrassCurve.Universal.evalEval_ψc)}`evalEval_ψc`
+and {forward (full := WeierstrassCurve.Universal.evalEval_ω)}`evalEval_ω`, needed
+{name (full := WeierstrassCurve.ψc)}`ψc`, {name (full := WeierstrassCurve.two_mul_ω)}`two_mul_ω`,
+{name (full := WeierstrassCurve.map_ψc)}`map_ψc` and {name (full := WeierstrassCurve.map_ω)}`map_ω`
+— the $`\omega` API this passage once recorded as not yet here.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Omega` now supplies all four, on
+top of {name}`reducedInvarNum_eq_reducedInvarDenom_mul`, so they are below:
+{forward (full := WeierstrassCurve.Universal.evalEval_ψc)}`evalEval_ψc` and
+{forward (full := WeierstrassCurve.Universal.evalEval_ω)}`evalEval_ω` close the transport family,
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ψc)}`polyEval_cusp_ψc` reads the
+complement off
+{name (scope := "TauCeti.NumberTheory.EllipticDivisibilitySequence.NormEDS")}`complEDS₂_two_three_two_eq_two`,
+and {forward (full := WeierstrassCurve.Universal.polyEval_cusp_ω)}`polyEval_cusp_ω` divides the cusp
+evaluation of {name (full := WeierstrassCurve.two_mul_ω)}`two_mul_ω` by two.
 
 ## Provenance
 
-Adapted from `LutzNagell/ZSMul.lean` in AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0),
-at `dev/modular-curves @ 9fec8eba7652`. Declarations `Universal.evalEval_ψ₂`, `evalEval_Ψ₃`,
-`evalEval_preΨ₄`, `evalEval_ψ`, `evalEval_φ` and (added with the `ω` port, read at
-`main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b`) `evalEval_ψc` and `evalEval_ω`.
-`isEllipticNet_polyToField_ψ` adapts that same file's `net_ψᵤ` (`:140`); the source's neighbouring
-`isEllSequence_ψᵤ` (`:139`) is the `s = 0` shift of it and is not separately ported, since
-`IsEllipticNet.isEllipticSequence` recovers it.
-That file's header reads `Authors: David Kurniadi Angdinata, Junyan Xu`; following this
-repository's convention for adapted material the upstream authorship is credited here rather than
-in the copyright header.
+Adapted from the file LutzNagell/ZSMul.lean in AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+Apache-2.0), at [dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb]. Declarations
+{forward (full := WeierstrassCurve.Universal.evalEval_ψ₂)}`Universal.evalEval_ψ₂`,
+{forward (full := WeierstrassCurve.Universal.evalEval_Ψ₃)}`evalEval_Ψ₃`,
+{forward (full := WeierstrassCurve.Universal.evalEval_preΨ₄)}`evalEval_preΨ₄`,
+{forward (full := WeierstrassCurve.Universal.evalEval_ψ)}`evalEval_ψ`,
+{forward (full := WeierstrassCurve.Universal.evalEval_φ)}`evalEval_φ` and (added with the $`\omega`
+port, read at [main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b][AINTLIB-1c1c746])
+{forward (full := WeierstrassCurve.Universal.evalEval_ψc)}`evalEval_ψc` and
+{forward (full := WeierstrassCurve.Universal.evalEval_ω)}`evalEval_ω`.
+{forward (full := WeierstrassCurve.Universal.isEllipticNet_polyToField_ψ)}`isEllipticNet_polyToField_ψ`
+adapts that same file's elliptic-net lemma for $`\psi_u` (line 140); the source's neighbouring
+elliptic-sequence lemma for $`\psi_u` (line 139) is the $`s = 0` shift of it and is not separately
+ported, since {name}`IsEllipticNet.isEllipticSequence` recovers it. That file's header lists
+David Kurniadi Angdinata and Junyan Xu as its authors; following this repository's convention for
+adapted material the upstream authorship is credited here rather than in the copyright header.
 
-`polyEval_cusp_ψ` and `polyEval_cusp_φ` adapt that same file's declarations of those names, at
-`dev/modular-curves @ 9fec8eba7652`. Three changes. `ψ` and `φ` need
-qualifying, because this file opens `Universal` rather than `WeierstrassCurve` alone. The source's
-`normEDS_two_three_two` hint is unnecessary here, since the general
-`normEDS_two_three_two_eq_intCast` is `@[simp]` and reaches the same normal form first. And
-`polyEval_cusp_φ`'s proof is restructured for the reason given above: the source's unfold of
-`polyEval` is unavailable, so each `map_*` names its ring hom.
-The source's `polyEval_cusp_ψc` and `polyEval_cusp_ω` are adapted below (read at
-`main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b`), with the same two mechanical changes as
-their siblings — qualified names, ring-hom-named `map_*` rewrites in place of unfolding
-`polyEval` — plus `ψc_def` in place of unfolding `ψc`, whose body is likewise unexposed.
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ψ)}`polyEval_cusp_ψ` and
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_φ)}`polyEval_cusp_φ` adapt that same
+file's declarations of those names, at [dev/modular-curves @ 9fec8eba7652][AINTLIB-9fec8eb]. Three
+changes. $`\psi` and $`\varphi` need qualifying, because this file opens the namespace
+WeierstrassCurve.Universal rather than {name}`WeierstrassCurve` alone. The source's
+{name}`normEDS_two_three_two` hint is unnecessary here, since the general
+{name (scope := "TauCeti.NumberTheory.EllipticDivisibilitySequence.NormEDS")}`normEDS_two_three_two_eq_intCast`
+is {attr}`@[simp]` and reaches the same normal form first. And
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_φ)}`polyEval_cusp_φ`'s proof is
+restructured for the reason given above: the source's unfold of
+{name (full := WeierstrassCurve.Universal.polyEval)}`polyEval` is unavailable, so each
+{name}`map_sub`, {name}`map_mul` and {name}`map_pow` rewrite names its ring hom. The source's
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ψc)}`polyEval_cusp_ψc` and
+{forward (full := WeierstrassCurve.Universal.polyEval_cusp_ω)}`polyEval_cusp_ω` are adapted below
+(read at [main @ 1c1c74664e40071c2c2165bc55ca2616a67ccd6b][AINTLIB-1c1c746]), with the same two
+mechanical changes as their siblings — qualified names, ring-hom-named {name}`map_mul` and
+{name}`map_sub` rewrites in place of
+unfolding {name (full := WeierstrassCurve.Universal.polyEval)}`polyEval` — plus
+{name (full := WeierstrassCurve.ψc_def)}`ψc_def` in place of unfolding
+{name (full := WeierstrassCurve.ψc)}`ψc`, whose body is likewise unexposed.
 
-The `evalEval_*` statements are the source's unchanged. Docstrings are added here, and the
-source's shared `variable {m n : ℤ}` is narrowed to `n`: of the seven transports only
-`evalEval_ψ`, `evalEval_φ`, `evalEval_ω` and `evalEval_ψc` carry an index, and all four use `n`
-alone. `net_ψᵤ` is stated upstream through
-an `abbrev ψᵤ` and its own `ψᵤ_eq_normEDS`; here the abbreviation is dropped, the identification
-of `ψ` with `normEDS` is the named `ψ_eq_normEDS` (`DivisionPolynomial/NormEDS.lean`), and a
-`have` transports it through `polyToField`, so the statement is spelled on
-`fun n ↦ polyToField (curve.ψ n)` directly.
+The statements of the seven transports,
+{forward (full := WeierstrassCurve.Universal.evalEval_ψ₂)}`evalEval_ψ₂` through
+{forward (full := WeierstrassCurve.Universal.evalEval_ψc)}`evalEval_ψc`, are the source's unchanged.
+Docstrings are added here, and the source's shared {lit}`variable {m n : ℤ}` is narrowed to $`n`:
+of the seven transports only
+{forward (full := WeierstrassCurve.Universal.evalEval_ψ)}`evalEval_ψ`,
+{forward (full := WeierstrassCurve.Universal.evalEval_φ)}`evalEval_φ`,
+{forward (full := WeierstrassCurve.Universal.evalEval_ω)}`evalEval_ω` and
+{forward (full := WeierstrassCurve.Universal.evalEval_ψc)}`evalEval_ψc` carry an index, and all four
+use $`n` alone. elliptic-net lemma for $`\psi_u` is stated upstream through an
+$`\operatorname{abbrev}(\psi_u)` and its own lemma identifying $`\psi_u` with {name}`normEDS`; here
+the abbreviation is dropped, the identification of $`\psi` with {name}`normEDS` is the named
+{name (full := WeierstrassCurve.ψ_eq_normEDS)}`ψ_eq_normEDS`
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.NormEDS`), and a {tactic}`have`
+transports it through {forward_lean (ns := WeierstrassCurve.Universal)}`polyToField`, so the
+statement is spelled on
+{forward_lean (ns := WeierstrassCurve.Universal)}`fun n ↦ polyToField (curve.ψ n)` directly.
 
-The nonvanishing block adapts, at the same `main` revision, `ψᵤ_ne_zero` (`:142`, respelt
-`polyToField_ψ_ne_zero` with the abbreviation dropped as above), `polyToField_φ_ne_zero` (`:148`,
-source name kept) and `polyToField_ψ₂Sq` (`:154`, here `polyToField_Ψ₂Sq`: the constant in its
-conclusion is `Ψ₂Sq`, capitalised). The first two port essentially unchanged, both retracting to
-the cusp curve at `(1, 1)` through `ringEval`, where `ψₙ` reads off as `n` and `φₙ` as `1`. One
-departure beyond the `ψᵤ` respelling, and it is confined to `polyToField_Ψ₂Sq`: the source expands
-`ψ₂_sq` and clears the Weierstrass polynomial term by hand with `polyToField_polynomial`. That
-lemma exists here too (`EllipticCurve/Universal.lean`), but this proof does not need it — Mathlib
-packages the same cancellation as the coordinate-ring identity `Affine.CoordinateRing.mk_ψ₂_sq`,
+The nonvanishing block adapts, at the same main revision, nonvanishing lemma for $`\psi_u`
+([:142][ZSMul-142], respelt
+{forward (full := WeierstrassCurve.Universal.polyToField_ψ_ne_zero)}`polyToField_ψ_ne_zero` with the
+abbreviation dropped as above),
+{forward (full := WeierstrassCurve.Universal.polyToField_φ_ne_zero)}`polyToField_φ_ne_zero`
+([:148][ZSMul-148], source name kept) and the source's lemma on the square of $`\psi_2`
+([:154][ZSMul-154], here
+{forward (full := WeierstrassCurve.Universal.polyToField_Ψ₂Sq)}`polyToField_Ψ₂Sq`: the constant in
+its conclusion is {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq`, capitalised). The first two port
+essentially unchanged, both retracting to the cusp curve at $`(1, 1)` through
+{name (full := WeierstrassCurve.Universal.ringEval)}`ringEval`, where $`\psi_n` reads off as $`n`
+and $`\varphi_n` as $`1`. One departure beyond the $`\psi_u` respelling, and it is confined to
+{forward (full := WeierstrassCurve.Universal.polyToField_Ψ₂Sq)}`polyToField_Ψ₂Sq`: the source
+expands {name (full := WeierstrassCurve.ψ₂_sq)}`ψ₂_sq` and clears the Weierstrass polynomial term by
+hand with
+{name (full := WeierstrassCurve.Universal.polyToField_polynomial)}`polyToField_polynomial`. That
+lemma exists here too ({module}`TauCeti.AlgebraicGeometry.EllipticCurve.Universal`), but this proof
+does not need it — Mathlib packages the same cancellation as the coordinate-ring identity
+{name (full := WeierstrassCurve.Affine.CoordinateRing.mk_ψ₂_sq)}`Affine.CoordinateRing.mk_ψ₂_sq`,
 which is what the proof pushes into the field of fractions.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-9fec8eb]: https://github.com/CBirkbeck/AINTLIB/tree/9fec8eba76523ac2fdd532b11bb34eec367a43e1
+[AINTLIB-1c1c746]: https://github.com/CBirkbeck/AINTLIB/tree/1c1c74664e40071c2c2165bc55ca2616a67ccd6b
+[ZSMul-142]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/ZSMul.lean#L142
+[ZSMul-148]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/ZSMul.lean#L148
+[ZSMul-154]: https://github.com/CBirkbeck/AINTLIB/blob/9fec8eba76523ac2fdd532b11bb34eec367a43e1/projects/NagellLutz/LutzNagell/ZSMul.lean#L154
 -/
 
 public section
@@ -127,37 +216,44 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x y : R}
 
 namespace Universal
 
-/-- The `2`-division polynomial of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The $`2`-division polynomial of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_ψ₂ : W.ψ₂.evalEval x y = polyEval W x y curve.ψ₂ := by
   simp_rw [polyEval_apply, ← map_ψ₂, map_specialize]
 
-/-- The `3`-division polynomial of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The $`3`-division polynomial of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_Ψ₃ : (C W.Ψ₃).evalEval x y = polyEval W x y (C curve.Ψ₃) := by
   simp_rw [polyEval_apply, map_C, coe_mapRingHom, ← map_Ψ₃, map_specialize]
 
-/-- The polynomial `preΨ₄` of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The polynomial {name}`preΨ₄` of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_preΨ₄ : (C W.preΨ₄).evalEval x y = polyEval W x y (C curve.preΨ₄) := by
   simp_rw [polyEval_apply, map_C, coe_mapRingHom, ← map_preΨ₄, map_specialize]
 
 variable {n : ℤ}
 
-/-- The `n`-division polynomial `ψₙ` of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The {lean}`n`-division polynomial $`\psi_n` of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_ψ : (W.ψ n).evalEval x y = polyEval W x y (curve.ψ n) := by
   simp_rw [polyEval_apply, ← map_ψ, map_specialize]
 
-/-- The numerator `φₙ` of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The numerator $`\varphi_n` of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_φ : (W.φ n).evalEval x y = polyEval W x y (curve.φ n) := by
   simp_rw [polyEval_apply, ← map_φ, map_specialize]
 
-/-- **The universal `ψ` family is an elliptic net.** Pushing `ψₙ` of the universal curve into
-`Universal.Field` gives a normalised EDS, hence an elliptic net — over the universal field, with
-no hypothesis on any coefficient.
+/-- *The universal $`\psi` family is an elliptic net.* Pushing $`\psi_n` of the universal curve into
+{name}`Universal.Field` gives a normalised EDS, hence an elliptic net — over the universal field,
+with no hypothesis on any coefficient.
 
-The proof recognises the family as a `normEDS` outright, which is what puts the whole `normEDS` API
-— including `Universal.lean`'s `universalNormEDS_eq_zero_iff` — within reach of the universal
-division polynomials. The elliptic-*sequence* consequence is the shift `s = 0`, which
-`IsEllipticNet.isEllipticSequence` reads off; consumers that need a nonzero shift, as the
-addition formula for `n • (X, Y)` does, need the net. -/
+The proof recognises the family as a {name}`normEDS` outright, which is what puts the whole
+{name}`normEDS` API — including
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Universal`'s
+{name (full := NormEDSParam.universalNormEDS_eq_zero_iff)}`universalNormEDS_eq_zero_iff` — within
+reach of the universal division polynomials. The elliptic-_sequence_ consequence is the shift
+$`s = 0`, which {name}`IsEllipticNet.isEllipticSequence` reads off; consumers that need a nonzero
+shift, as the addition formula for $`n \cdot (X, Y)` does, need the net. -/
 lemma isEllipticNet_polyToField_ψ :
     IsEllipticNet fun n : ℤ ↦ polyToField (curve.ψ n) := by
   have h : (fun n : ℤ ↦ polyToField (curve.ψ n))
@@ -167,13 +263,13 @@ lemma isEllipticNet_polyToField_ψ :
   rw [h]
   exact IsEllipticNet.normEDS _ _ _
 
-/-- **On the cusp curve at `(1, 1)`, the `n`-division polynomial evaluates to `n`.** -/
+/-- *On the cusp curve at $`(1, 1)`, the {lean}`n`-division polynomial evaluates to {lean}`n`.* -/
 lemma polyEval_cusp_ψ : polyEval (cusp ℤ) 1 1 (curve.ψ n) = n := by
   rw [WeierstrassCurve.ψ, map_normEDS, ← evalEval_ψ₂, ← evalEval_Ψ₃, ← evalEval_preΨ₄, cusp_ψ₂,
     cusp_Ψ₃, cusp_preΨ₄]
   simp [evalEval]
 
-/-- **On the cusp curve at `(1, 1)`, the numerator `φₙ` evaluates to `1`.** -/
+/-- *On the cusp curve at $`(1, 1)`, the numerator $`\varphi_n` evaluates to $`1`.* -/
 lemma polyEval_cusp_φ : polyEval (cusp ℤ) 1 1 (curve.φ n) = 1 := by
   -- Each `map_*` names its ring hom; the implementation notes say why unification cannot.
   rw [WeierstrassCurve.φ, map_sub (polyEval (cusp ℤ) 1 1), map_mul (polyEval (cusp ℤ) 1 1),
@@ -182,21 +278,24 @@ lemma polyEval_cusp_φ : polyEval (cusp ℤ) 1 1 (curve.φ n) = 1 := by
   simp [evalEval]
   ring
 
-/-- The `ω`-division polynomial of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The $`\omega`-division polynomial of {lean}`W` at $`(x, y)` is the universal one under
+{name}`polyEval`. -/
 lemma evalEval_ω : (W.ω n).evalEval x y = polyEval W x y (curve.ω n) := by
   simp_rw [polyEval_apply, ← map_ω, map_specialize]
 
-/-- The complement `ψc n` of `W` at `(x, y)` is the universal one under `polyEval`. -/
+/-- The complement {name (full := WeierstrassCurve.ψc)}`ψc` $`n` of {lean}`W` at $`(x, y)` is the
+universal one under {name}`polyEval`. -/
 lemma evalEval_ψc : (W.ψc n).evalEval x y = polyEval W x y (curve.ψc n) := by
   simp_rw [polyEval_apply, ← map_ψc, map_specialize]
 
-/-- **On the cusp curve at `(1, 1)`, the complement `ψc n` evaluates to `2`.** -/
+/-- *On the cusp curve at $`(1, 1)`, the complement {name (full := WeierstrassCurve.ψc)}`ψc` $`n`
+evaluates to $`2`.* -/
 lemma polyEval_cusp_ψc : polyEval (cusp ℤ) 1 1 (curve.ψc n) = 2 := by
   rw [ψc_def, map_complEDS₂, ← evalEval_ψ₂, ← evalEval_Ψ₃, ← evalEval_preΨ₄, cusp_ψ₂,
     cusp_Ψ₃, cusp_preΨ₄]
   simp [evalEval]
 
-/-- **On the cusp curve at `(1, 1)`, `ω n` evaluates to `1`.** -/
+/-- *On the cusp curve at $`(1, 1)`, $`\omega n` evaluates to $`1`.* -/
 lemma polyEval_cusp_ω : polyEval (cusp ℤ) 1 1 (curve.ω n) = 1 := by
   -- Evaluate `two_mul_ω` at the cusp: `ψc` gives `2`, `φ` gives `1`, the cusp's `a₁` and `a₃`
   -- vanish, so `h` collapses to `2 * (the goal's left side) = 2` and the `2` cancels.
@@ -207,26 +306,27 @@ lemma polyEval_cusp_ω : polyEval (cusp ℤ) 1 1 (curve.ω n) = 1 := by
   -- lemma, so no named rewrite can kill them; evaluating the wrappers is the one route left.
   simpa [polyEval_apply, evalEval] using h
 
-/-- **The universal `ψₙ` is nonzero in `Universal.Field` for every `n ≠ 0`.** Evaluating at the
-cusp curve's point `(1, 1)` retracts the universal coefficients onto `ℤ`, where `ψₙ` reads off as
-`n` itself (`polyEval_cusp_ψ`) — so `ψₙ = 0` would force `n = 0`. This is the nonvanishing the
-`n • (X, Y)` coordinate formulas divide by. -/
+/-- *The universal $`\psi_n` is nonzero in {name}`Universal.Field` for every $`n \ne 0`.* Evaluating
+at the cusp curve's point $`(1, 1)` retracts the universal coefficients onto $`\mathbb{Z}`, where
+$`\psi_n` reads off as {lean}`n` itself ({name}`polyEval_cusp_ψ`) — so $`\psi_n = 0` would force
+$`n = 0`. This is the nonvanishing the $`n \cdot (X, Y)` coordinate formulas divide by. -/
 lemma polyToField_ψ_ne_zero (h0 : n ≠ 0) : polyToField (curve.ψ n) ≠ 0 := fun h ↦ by
   rw [polyToField_apply, map_eq_zero_iff _ (IsFractionRing.injective _ _)] at h
   replace h := congr(ringEval (equation_cusp_one_one ℤ) $h)
   rw [ringEval_mk, polyEval_cusp_ψ, map_zero] at h
   exact h0 h
 
-/-- **The universal `φₙ` is nonzero in `Universal.Field`, for every `n`.** The same cusp
-retraction: at `(1, 1)` it evaluates to `1` (`polyEval_cusp_φ`). -/
+/-- *The universal $`\varphi_n` is nonzero in {name}`Universal.Field`, for every {lean}`n`.* The
+same cusp retraction: at $`(1, 1)` it evaluates to $`1` ({name}`polyEval_cusp_φ`). -/
 lemma polyToField_φ_ne_zero : polyToField (curve.φ n) ≠ 0 := fun h ↦ by
   rw [polyToField_apply, map_eq_zero_iff _ (IsFractionRing.injective _ _)] at h
   replace h := congr(ringEval (equation_cusp_one_one ℤ) $h)
   rw [ringEval_mk, polyEval_cusp_φ, map_zero] at h
   exact one_ne_zero h
 
-/-- **`Ψ₂Sq` in the universal field is the square of `ψ 2`**: the coordinate-ring identity
-`mk_ψ₂_sq`, pushed into the field of fractions. -/
+/-- *{name}`Ψ₂Sq` in the universal field is the square of $`\psi 2`*: the coordinate-ring identity
+{name (full := WeierstrassCurve.Affine.CoordinateRing.mk_ψ₂_sq)}`mk_ψ₂_sq`, pushed into the field of
+fractions. -/
 lemma polyToField_Ψ₂Sq : polyToField (C curve.Ψ₂Sq) = polyToField (curve.ψ 2) ^ 2 := by
   rw [ψ_two, polyToField_apply, polyToField_apply, ← map_pow]
   exact (congrArg (algebraMap Universal.Ring Universal.Field)

@@ -11,47 +11,53 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.ScalarExtension
 -- Proof-only: clearing the denominators of finitely many fractions.
 import Mathlib.RingTheory.Localization.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of an isogeny is invariant under base change
 
-Let `φ : W₁ → W₂` be an isogeny over a field `F` and `f : F →+* K` a homomorphism of fields. This
-file proves `deg (φ.map f) = deg φ`: base change along any field extension, algebraic or not,
-preserves the degree, and so does transport along an automorphism of `F`.
+Let $`\varphi : W_1 \to W_2` be an isogeny over a field $`F` and $`f : F \to K` a homomorphism of
+fields. This file proves $`\deg(\operatorname{map}(\varphi, f)) = \deg \varphi`: base change along
+any field extension, algebraic or not, preserves the degree, and so does transport along an
+automorphism of $`F`.
 
-Write `M = φ^* F(W₂) ⊆ F(W₁)` and `M' = φ_K^* K(W₂) ⊆ K(W₁)`, so that `deg φ = [F(W₁) : M]` and
-`deg (φ.map f) = [K(W₁) : M']`. The embedding `F(W₁) → K(W₁)` carries `M` into `M'`, and the proof
-shows that it carries a basis of `F(W₁)` over `M` to a basis of `K(W₁)` over `M'`.
+Write $`M = \varphi^* F(W_2) \subseteq F(W_1)` and $`M' = \varphi_K^* K(W_2) \subseteq K(W_1)`, so
+that $`\deg \varphi = [F(W_1) : M]` and $`\deg(\operatorname{map}(\varphi, f)) = [K(W_1) : M']`. The
+embedding $`F(W_1) \to K(W_1)` carries $`M` into $`M'`, and the proof shows that it carries a basis
+of $`F(W_1)` over $`M` to a basis of $`K(W_1)` over $`M'`.
 
-* **Spanning.** The `M'`-span of the image of the basis contains the image of `F(W₁)`, and is
-  closed under multiplication. It is therefore a subalgebra of `K(W₁)`, finite over the field `M'`
-  and so itself a field. It contains `K` and the generic point, hence the coordinate ring of
-  `W₁⁄K`, and hence every fraction.
-* **Independence.** An `M'`-linear relation among the images becomes, once the coefficients are
-  written over a common denominator and expanded in the monomial basis of `K[W₂]`, a `K`-linear
-  relation among the images of the products `φ^*(xⁱyʲ) · bₖ`. These products are `F`-linearly
-  independent in `F(W₁)`, and `F(W₁)` is linearly disjoint from `K` over `F`
-  (`WeierstrassCurve.Affine.FunctionField.linearIndependent_map`), so the relation is trivial.
+* *Spanning.* The $`M'`-span of the image of the basis contains the image of $`F(W_1)`, and is
+  closed under multiplication. It is therefore a subalgebra of $`K(W_1)`, finite over the field
+  $`M'` and so itself a field. It contains $`K` and the generic point, hence the coordinate ring of
+  $`W_1/K`, and hence every fraction.
+* *Independence.* An $`M'`-linear relation among the images becomes, once the coefficients are
+  written over a common denominator and expanded in the monomial basis of $`K[W_2]`, a $`K`-linear
+  relation among the images of the products $`\varphi^*(x^iy^j) \cdot b_k`. These products are
+  $`F`-linearly independent in $`F(W_1)`, and $`F(W_1)` is linearly disjoint from $`K` over $`F`
+  ({name}`WeierstrassCurve.Affine.FunctionField.linearIndependent_map`), so the relation is trivial.
 
-Linear disjointness of `F(W₁)` and `K` is where the curve enters. The coordinate ring `K[W₁⁄K]` is
-the scalar extension `K ⊗_F F[W₁]`, the monomials `xⁱyʲ` forming a basis of both, so `F`-linearly
-independent elements of `F[W₁]` stay `K`-linearly independent; clearing denominators passes this to
-the function fields. For a separable algebraic extension of constants of an arbitrary field in
-which the constants are relatively algebraically closed, this persistence of linear independence is
-`TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn_of_isSeparable`; the Weierstrass
-argument needs no hypothesis on `K` at all, so it also covers inseparable and transcendental
-extensions, such as an algebraic closure of an imperfect field.
+Linear disjointness of $`F(W_1)` and $`K` is where the curve enters. The coordinate ring $`K[W_1/K]`
+is the scalar extension $`K \otimes_F F[W_1]`, the monomials $`x^iy^j` forming a basis of both, so
+$`F`-linearly independent elements of $`F[W_1]` stay $`K`-linearly independent; clearing
+denominators passes this to the function fields. For a separable algebraic extension of constants of
+an arbitrary field in which the constants are relatively algebraically closed, this persistence of
+linear independence is
+{name (scope := "TauCeti.FieldTheory.Minpoly.IsIntegrallyClosedIn")}`TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn_of_isSeparable`;
+the Weierstrass argument needs no hypothesis on $`K` at all, so it also covers inseparable and
+transcendental extensions, such as an algebraic closure of an imperfect field.
 
 ## Main results
 
-* `TauCeti.Isogeny.degree_map`: `deg (φ.map f) = deg φ`, and `TauCeti.Isogeny.degree_baseChange`
-  for the base change `φ.baseChange K`.
+* {forward}`TauCeti.Isogeny.degree_map`: $`\deg(\operatorname{map}(\varphi, f)) = \deg \varphi`, and
+  {forward}`TauCeti.Isogeny.degree_baseChange` for the base change $`\varphi_K`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], III.6, the case of an
-  algebraic extension of constants.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], III.6, the case
+  of an algebraic extension of constants.
 -/
 
 public section
@@ -63,9 +69,9 @@ namespace TauCeti.Isogeny
 
 variable {F K : Type*} [Field F] [Field K] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- The pullback along `φ.map f` of a function `z` of the coordinate ring of `W₂⁄K` is the
-`K`-linear combination, with the coefficients of `z` in the monomial basis, of the images in
-`K(W₁)` of the pullbacks along `φ` of the monomials of `F[W₂]`. -/
+/-- The pullback along {lean}`φ.map f` of a function {lean}`z` of the coordinate ring of $`W_2/K` is
+the {lean}`K`-linear combination, with the coefficients of {lean}`z` in the monomial basis, of the
+images in $`K(W_1)` of the pullbacks along {lean}`φ` of the monomials of $`F[W_2]`. -/
 private theorem fieldPullback_map_algebraMap (φ : Isogeny W₁ W₂) (f : F →+* K)
     (z : (W₂.map f).CoordinateRing) :
     (φ.map f).fieldPullback (algebraMap _ _ z) =
@@ -80,8 +86,8 @@ private theorem fieldPullback_map_algebraMap (φ : Isogeny W₁ W₂) (f : F →
     Algebra.smul_def, ← CoordinateRing.map_basisMonomials,
     ← FunctionField.map_algebraMap_coordinateRing, map_fieldPullback_map]
 
-/-- The monomials `xⁱyʲ` of `F[W₂]`, pulled back along `φ`, are linearly independent over `F` in
-`φ^* F(W₂)`. -/
+/-- The monomials $`x^iy^j` of $`F[W_2]`, pulled back along {lean}`φ`, are linearly independent over
+{lean}`F` in $`\varphi^* F(W_2)`. -/
 private theorem linearIndependent_pulledBackMonomials (φ : Isogeny W₁ W₂) :
     LinearIndependent F fun j : ℕ × Fin 2 ↦ (⟨φ.fieldPullback
       (algebraMap _ _ (CoordinateRing.basisMonomials W₂ j)), AlgHom.mem_fieldRange.2 ⟨_, rfl⟩⟩ :
@@ -92,8 +98,8 @@ private theorem linearIndependent_pulledBackMonomials (φ : Isogeny W₁ W₂) :
       (LinearMap.ker_eq_bot.2 (φ.fieldPullback.injective.comp
         (FaithfulSMul.algebraMap_injective _ _)))
 
-/-- The image of a basis of `F(W₁)` over `φ^* F(W₂)` is linearly independent over
-`φ_K^* K(W₂)`. -/
+/-- The image of a basis of $`F(W_1)` over $`\varphi^* F(W_2)` is linearly independent over
+$`\varphi_K^* K(W_2)`. -/
 private theorem linearIndependent_functionFieldMap_basis (φ : Isogeny W₁ W₂) (f : F →+* K)
     {ι : Type*} [Finite ι] (b : Module.Basis ι φ.fieldPullback.fieldRange W₁.FunctionField) :
     LinearIndependent (φ.map f).fieldPullback.fieldRange (FunctionField.map W₁ f ∘ b) := by
@@ -150,7 +156,8 @@ private theorem linearIndependent_functionFieldMap_basis (φ : Isogeny W₁ W₂
     exact this.resolve_left hs0
   exact Subtype.ext (by rw [← hh, hh0, map_zero, ZeroMemClass.coe_zero])
 
-/-- The image of a basis of `F(W₁)` over `φ^* F(W₂)` spans `K(W₁)` over `φ_K^* K(W₂)`. -/
+/-- The image of a basis of $`F(W_1)` over $`\varphi^* F(W_2)` spans $`K(W_1)` over
+$`\varphi_K^* K(W_2)`. -/
 private theorem span_functionFieldMap_basis (φ : Isogeny W₁ W₂) (f : F →+* K) {ι : Type*}
     [Finite ι] (b : Module.Basis ι φ.fieldPullback.fieldRange W₁.FunctionField) :
     Submodule.span (φ.map f).fieldPullback.fieldRange
@@ -204,8 +211,9 @@ private theorem span_functionFieldMap_basis (φ : Isogeny W₁ W₂) (f : F →+
   rw [div_eq_mul_inv]
   exact S.mul_mem (hcoord a) hinv
 
-/-- **Base change preserves the degree of an isogeny**: `deg (φ.map f) = deg φ` for every
-homomorphism of fields `f`, in particular along every field extension. -/
+/-- *Base change preserves the degree of an isogeny*:
+$`\deg(\operatorname{map}(\varphi, f)) = \deg \varphi` for every homomorphism of fields {lean}`f`,
+in particular along every field extension. -/
 @[simp]
 theorem degree_map (φ : Isogeny W₁ W₂) (f : F →+* K) : (φ.map f).degree = φ.degree := by
   -- a basis of `F(W₁)` over `φ^* F(W₂)` maps to a basis of `K(W₁)` over `φ_K^* K(W₂)`
@@ -214,8 +222,9 @@ theorem degree_map (φ : Isogeny W₁ W₂) (f : F →+* K) : (φ.map f).degree 
     (Module.Basis.mk (linearIndependent_functionFieldMap_basis φ f b)
       (span_functionFieldMap_basis φ f b).ge), Fintype.card_fin]
 
-/-- `degree_map` for `φ.baseChange K`, stated between the base-changed curves `W₁⁄K` and `W₂⁄K`,
-which are not syntactically the curves of `φ.map (algebraMap F K)`. -/
+/-- {name}`degree_map` for {lean}`φ.baseChange K`, stated between the base-changed curves
+{lean}`W₁⁄K` and {lean}`W₂⁄K`, which are not syntactically the curves of
+{lean}`φ.map (algebraMap F K)`. -/
 theorem degree_baseChange [Algebra F K] {W₁ W₂ : WeierstrassCurve F}
     (φ : Isogeny W₁.toAffine W₂.toAffine) : (φ.baseChange K).degree = φ.degree :=
   degree_map φ _

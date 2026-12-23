@@ -10,25 +10,28 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finitene
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # The global localisation image is discrete and closed
 
-For an isogeny `φ` of elliptic curves over a number field, the image of global kernel cohomology
-in the restricted product of local kernel cohomology is discrete and closed. The local groups
-are finite and carry their pointwise quotient topologies, which are discrete because the kernel
-coefficients are finite. The everywhere-integral subgroup is therefore open. Its preimage under
-localisation is the finite isogeny Selmer group, giving discreteness of the image.
+For an isogeny $`\varphi` of elliptic curves over a number field, the image of global kernel
+cohomology in the restricted product of local kernel cohomology is discrete and closed. The local
+groups are finite and carry their pointwise quotient topologies, which are discrete because the
+kernel coefficients are finite. The everywhere-integral subgroup is therefore open. Its preimage
+under localisation is the finite isogeny Selmer group, giving discreteness of the image.
 
 Closedness is needed when comparing the global localisation image with its annihilator in
 Poitou–Tate duality: taking the closure of the image does not enlarge it. No finiteness of the
 full Shafarevich–Tate group or injectivity of localisation is assumed.
 
-The same conclusions hold for `restrictedDualKerLocalization`, whose local coefficients are
-the kernels of the duals of the base changes of `φ`, as used in the global Tate pairing.
+The same conclusions hold for {name}`TauCeti.Isogeny.restrictedDualKerLocalization`, whose local
+coefficients are the kernels of the duals of the base changes of $`\varphi`, as used in the global
+Tate pairing.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, §4.
 -/
 
 public noncomputable section
@@ -80,7 +83,7 @@ theorem discreteTopology_range_restrictedDualKerLocalization :
   exact Set.toFinite _
 
 /-- The dual global localisation image is closed in the restricted product paired with the
-local cohomology of the kernel of `φ`. -/
+local cohomology of the kernel of {lean}`φ`. -/
 theorem isClosed_range_restrictedDualKerLocalization :
     IsClosed (Set.range (φ.restrictedDualKerLocalization τ)) := by
   have := φ.discreteTopology_range_restrictedDualKerLocalization τ

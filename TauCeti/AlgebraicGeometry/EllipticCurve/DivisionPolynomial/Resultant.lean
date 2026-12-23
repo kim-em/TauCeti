@@ -13,33 +13,39 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resultants of division polynomials
 
-`WeierstrassCurve.resultant_Φ_two_ΨSq_two` computes the resultant of the numerator and
-denominator of the doubling map on the x-coordinate. This supplies the unit-resultant condition
-for a model of unit discriminant, including in residue characteristic two.
-`WeierstrassCurve.resultant_Φ_two_Ψ₂Sq` gives the same value at formal degrees four and three.
+{forward}`WeierstrassCurve.resultant_Φ_two_ΨSq_two` computes the resultant of the numerator and
+denominator of the doubling map on the x-coordinate. This supplies the unit-resultant condition for
+a model of unit discriminant, including in residue characteristic two.
+{forward}`WeierstrassCurve.resultant_Φ_two_Ψ₂Sq` gives the same value at formal degrees four and
+three.
 
-`WeierstrassCurve.sixteen_mul_Φ_two` shows that modulo the denominator `Ψ₂Sq`, the scaled
-numerator `16 Φ₂` is the square of the derivative of `Ψ₂Sq`. This reduces the doubling
-resultant via `Polynomial.resultant_add_mul_left` to
-`WeierstrassCurve.resultant_derivative_Ψ₂Sq`, which computes the derivative resultant from
-`WeierstrassCurve.twoTorsionPolynomial_discr` and `Polynomial.resultant_deriv`.
-`WeierstrassCurve.map_specialize` transports the universal calculations to any commutative ring
-because the resultant at fixed formal degrees commutes with base change.
+{forward}`WeierstrassCurve.sixteen_mul_Φ_two` shows that modulo the denominator
+{name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq`, the scaled numerator $`16 \Phi_2` is the square of the
+derivative of {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq`. This reduces the doubling resultant via
+{name}`Polynomial.resultant_add_mul_left` to {forward}`WeierstrassCurve.resultant_derivative_Ψ₂Sq`,
+which computes the derivative resultant from {name}`WeierstrassCurve.twoTorsionPolynomial_discr` and
+{name}`Polynomial.resultant_deriv`. {name}`WeierstrassCurve.map_specialize` transports the universal
+calculations to any commutative ring because the resultant at fixed formal degrees commutes with
+base change.
 
-For the homogeneous division-polynomial pair, `WeierstrassCurve.isUnit_binaryResultant_Φ_ΨSq` uses
-`WeierstrassCurve.isCoprime_Φ_ΨSq` and `Polynomial.binaryResultant_homogenize` to rule out
-common projective zeros over fields when the discriminant is a unit.
-`WeierstrassCurve.binaryResultant_Φ_two_ΨSq_two` computes the binary resultant of
-the doubling lift as `Δ ^ 2` using `WeierstrassCurve.resultant_Φ_two_ΨSq_two`.
-For the Lattès interpretation of this pair on a nonsingular curve when `|n| ≥ 2`, see
-[J. Milnor, *On Lattès maps*](https://arxiv.org/abs/math/0402147v2), §2.
+For the homogeneous division-polynomial pair,
+{forward}`WeierstrassCurve.isUnit_binaryResultant_Φ_ΨSq` uses
+{name}`WeierstrassCurve.isCoprime_Φ_ΨSq` and {name}`Polynomial.binaryResultant_homogenize` to rule
+out common projective zeros over fields when the discriminant is a unit.
+{forward}`WeierstrassCurve.binaryResultant_Φ_two_ΨSq_two` computes the binary resultant of the
+doubling lift as $`\Delta^2` using {forward}`WeierstrassCurve.resultant_Φ_two_ΨSq_two`. For the
+Lattès interpretation of this pair on a nonsingular curve when $`|n| \ge 2`, see [J. Milnor, _On
+Lattès maps_](https://arxiv.org/abs/math/0402147v2), §2.
 
 For the multiplication-polynomial resultant formula, see H. Schmidt,
-*Resultants and discriminants of multiplication polynomials for elliptic curves*,
+_Resultants and discriminants of multiplication polynomials for elliptic curves_,
 J. Number Theory (2015), doi:10.1016/j.jnt.2014.10.007.
 -/
 
@@ -58,8 +64,8 @@ public theorem sixteen_mul_Φ_two {R : Type*} [CommRing R] (W : WeierstrassCurve
     zero_mul, zero_add]
   linear_combination -4 * h
 
-/-- The resultant of the derivative of `Ψ₂Sq` and `Ψ₂Sq`, at formal degrees two and three,
-is `-64` times the Weierstrass discriminant over any commutative ring. -/
+/-- The resultant of the derivative of {name}`Ψ₂Sq` and {name}`Ψ₂Sq`, at formal degrees two and
+three, is $`-64` times the Weierstrass discriminant over any commutative ring. -/
 public theorem resultant_derivative_Ψ₂Sq {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     W.Ψ₂Sq.derivative.resultant W.Ψ₂Sq 2 3 = -64 * W.Δ := by
   let U := Universal.curve
@@ -99,7 +105,7 @@ private theorem resultant_Φ_two_Ψ₂Sq_universal :
   rw [hscaled, U.resultant_derivative_Ψ₂Sq]
   ring
 
-/-- The resultant of the doubling numerator and `Ψ₂Sq`, at formal degrees four and three,
+/-- The resultant of the doubling numerator and {name}`Ψ₂Sq`, at formal degrees four and three,
 equals the square of the Weierstrass discriminant over any commutative ring. -/
 public theorem resultant_Φ_two_Ψ₂Sq {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     (W.Φ 2).resultant W.Ψ₂Sq 4 3 = W.Δ ^ 2 := by
@@ -116,8 +122,8 @@ public theorem resultant_Φ_two_ΨSq_two {R : Type*} [CommRing R] (W : Weierstra
   rw [resultant_add_right_deg _ _ _ _ 1 hdeg, hcoeff, one_pow, one_mul, ΨSq_two,
     W.resultant_Φ_two_Ψ₂Sq]
 
-/-- If the discriminant is a unit, the degree-`n.natAbs ^ 2` homogenizations of `Φ n` and
-`ΨSq n` have unit binary resultant. In particular, this homogeneous division-polynomial pair
+/-- If the discriminant is a unit, the degree-{lean}`n.natAbs ^ 2` homogenizations of $`\Phi n` and
+{lean}`W.ΨSq n` have unit binary resultant. In particular, this homogeneous division-polynomial pair
 has no common projective zero after base change to any field. -/
 public theorem isUnit_binaryResultant_Φ_ΨSq {R : Type*} [CommRing R] (W : WeierstrassCurve R)
     (n : ℤ) (hΔ : IsUnit W.Δ) :
@@ -145,7 +151,7 @@ public theorem isUnit_binaryResultant_Φ_ΨSq {R : Type*} [CommRing R] (W : Weie
   exact (resultant_ne_zero _ _ hcop) hzero'
 
 /-- The binary resultant of the degree-four homogenizations for Weierstrass doubling is
-`Δ ^ 2` over any commutative ring, including in characteristic two. -/
+$`\Delta^2` over any commutative ring, including in characteristic two. -/
 @[simp↓]
 public theorem binaryResultant_Φ_two_ΨSq_two {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     MvPolynomial.binaryResultant ((W.Φ 2).homogenize 4) ((W.ΨSq 2).homogenize 4) 4 4 =

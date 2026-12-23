@@ -9,52 +9,63 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.D
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Map
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernels of an isogeny, of its dual, and of their degree
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `K`, with dual `φ̂ : W₂ → W₁` and
-degree `m = deg φ`, so that `φ̂ ∘ φ = [m]`. A point of `E₁(Kˢ)` killed by `φ` is killed by `m`, and
-`φ` sends `E₁(Kˢ)[m]` into the kernel of `φ̂`. When `φ` is separable it is onto on points over
-`Kˢ`, and this gives the short exact sequence of discrete `G_K`-modules
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`K`, with dual
+$`\hat{\varphi} : W_2 \to W_1` and degree $`m = \deg \varphi`, so that
+$`\hat{\varphi} \circ \varphi = [m]`. A point of $`E_1(K^s)` killed by $`\varphi` is killed by $`m`,
+and $`\varphi` sends $`E_1(K^s)[m]` into the kernel of $`\hat{\varphi}`. When $`\varphi` is
+separable it is onto on points over $`K^s`, and this gives the short exact sequence of discrete
+$`G_K`-modules
 
-```text
+```
 0 ⟶ E₁(Kˢ)[φ] ⟶ E₁(Kˢ)[m] ⟶ E₂(Kˢ)[φ̂] ⟶ 0.
 ```
 
-This file records its two consequences in degree one, which relate the cohomology of the kernels
-of `φ`, of `[m]` and of `φ̂`, and so the Selmer groups `Sel_φ`, `Sel_m` and `Sel_φ̂`:
+This file records its two consequences in degree one, which relate the cohomology of the kernels of
+$`\varphi`, of $`[m]` and of $`\hat{\varphi}`, and so the Selmer groups
+$`\operatorname{Sel}_{\varphi}`, $`\operatorname{Sel}_m` and $`\operatorname{Sel}_{\hat{\varphi}}`:
 
-* the sequence `H¹(G_K, E₁[φ]) → H¹(G_K, E₁[m]) → H¹(G_K, E₂[φ̂])` is exact;
-* the kernel of `H¹(G_K, E₁[φ]) → H¹(G_K, E₁[m])` consists of the Kummer classes of the points of
-  `E₂(K)` killed by `φ̂`. Indeed the connecting map `H⁰(G_K, E₂[φ̂]) → H¹(G_K, E₁[φ])` is the
-  Kummer map of `φ` on `E₂(K)[φ̂]`, since a preimage under `φ` of a point of `E₂(K)[φ̂]` is
-  automatically `m`-torsion.
+* the sequence $`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[m]) \to H^1(G_K, E_2[\hat{\varphi}])` is
+  exact;
+* the kernel of $`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[m])` consists of the Kummer classes of the
+  points of $`E_2(K)` killed by $`\hat{\varphi}`. Indeed the connecting map
+  $`H^0(G_K, E_2[\hat{\varphi}]) \to H^1(G_K, E_1[\varphi])` is the Kummer map of $`\varphi` on
+  $`E_2(K)[\hat{\varphi}]`, since a preimage under $`\varphi` of a point of $`E_2(K)[\hat{\varphi}]`
+  is automatically $`m`-torsion.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.kerCoeffToTorsionCoeff`: the inclusion `E₁(Kˢ)[φ] → E₁(Kˢ)[deg φ]`.
-* `TauCeti.Isogeny.torsionCoeffToDualKerCoeff`: the map `E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂]` induced by
-  `φ`.
-* `TauCeti.Isogeny.torsionShortExact`: for separable `φ`, the short exact sequence
-  `0 → E₁(Kˢ)[φ] → E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂] → 0`.
-* `TauCeti.Isogeny.finite_kerCoeff_ofIsogeny`: `E₁(Kˢ)[φ]` is finite.
+* {forward}`TauCeti.Isogeny.kerCoeffToTorsionCoeff`: the inclusion
+  $`E_1(K^s)[\varphi] \to E_1(K^s)[\deg \varphi]`.
+* {forward}`TauCeti.Isogeny.torsionCoeffToDualKerCoeff`: the map
+  $`E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}]` induced by $`\varphi`.
+* {forward}`TauCeti.Isogeny.torsionShortExact`: for separable $`\varphi`, the short exact sequence
+  $`0 \to E_1(K^s)[\varphi] \to E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}] \to 0`.
+* {forward}`TauCeti.Isogeny.finite_kerCoeff_ofIsogeny`: $`E_1(K^s)[\varphi]` is finite.
 
 ## Main results
 
-* `TauCeti.Isogeny.degree_nsmul_kerCoeff_eq_zero`: `E₁(Kˢ)[φ]` is killed by `deg φ`.
-* `TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_dual_eq_zero`: `H¹(K, E₂[φ̂])` is killed by `deg φ`,
-  and `TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_baseChange_dual_eq_zero`: so is `H¹(L, E₂[φ̂])` for
-  every extension `L` of `K`.
-* `TauCeti.Isogeny.range_explicitCoeff1_kerCoeffToTorsionCoeff`: exactness of
-  `H¹(G_K, E₁[φ]) → H¹(G_K, E₁[deg φ]) → H¹(G_K, E₂[φ̂])`.
-* `TauCeti.Isogeny.explicitCoeff1_kerCoeffToTorsionCoeff_eq_zero_iff`: a class of
-  `H¹(G_K, E₁[φ])` dies in `H¹(G_K, E₁[deg φ])` exactly when it is the Kummer class of a point of
-  `E₂(K)` killed by `φ̂`.
+* {forward}`TauCeti.Isogeny.degree_nsmul_kerCoeff_eq_zero`: $`E_1(K^s)[\varphi]` is killed by
+  $`\deg \varphi`.
+* {forward}`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_dual_eq_zero`: $`H^1(K, E_2[\hat{\varphi}])` is
+  killed by $`\deg \varphi`, and
+  {forward}`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_baseChange_dual_eq_zero`: so is
+  $`H^1(L, E_2[\hat{\varphi}])` for every extension $`L` of $`K`.
+* {forward}`TauCeti.Isogeny.range_explicitCoeff1_kerCoeffToTorsionCoeff`: exactness of
+  $`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[\deg \varphi]) \to H^1(G_K, E_2[\hat{\varphi}])`.
+* {forward}`TauCeti.Isogeny.explicitCoeff1_kerCoeffToTorsionCoeff_eq_zero_iff`: a class of
+  $`H^1(G_K, E_1[\varphi])` dies in $`H^1(G_K, E_1[\deg \varphi])` exactly when it is the Kummer
+  class of a point of $`E_2(K)` killed by $`\hat{\varphi}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.1 and X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.1 and X.4.
 -/
 
 public section
@@ -70,7 +81,7 @@ open Hom
 variable {K : Type*} [Field K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **`φ̂ ∘ φ = [deg φ]` on the points over `Kˢ`.** -/
+/-- *$`\hat{\varphi} \circ \varphi = [\deg \varphi]` on the points over $`K^s`.* -/
 @[simp]
 theorem pointCoeffMap_dual_pointCoeffMap (P : W₁.PointCoeff) :
     (ofIsogeny φ.dual).pointCoeffMap ((ofIsogeny φ).pointCoeffMap P) = φ.degree • P := by
@@ -79,8 +90,8 @@ theorem pointCoeffMap_dual_pointCoeffMap (P : W₁.PointCoeff) :
 
 /-! ### The coefficient maps -/
 
-/-- **The inclusion `E₁(Kˢ)[φ] → E₁(Kˢ)[deg φ]`**: a point killed by `φ` is killed by
-`deg φ`, since `φ̂ ∘ φ = [deg φ]`. -/
+/-- *The inclusion $`E_1(K^s)[\varphi] \to E_1(K^s)[\deg \varphi]`*: a point killed by {lean}`φ` is
+killed by $`\deg \varphi`, since $`\hat{\varphi} \circ \varphi = [\deg \varphi]`. -/
 def kerCoeffToTorsionCoeff :
     (ofIsogeny φ).KerCoeff →+[AbsoluteGaloisGroup K] W₁.TorsionCoeff φ.degree where
   toFun P := ⟨P, by
@@ -90,54 +101,60 @@ def kerCoeffToTorsionCoeff :
   map_zero' := (rfl)
   map_add' _ _ := (rfl)
 
-/-- The inclusion `E₁(Kˢ)[φ] → E₁(Kˢ)[deg φ]` does not move points of `E₁(Kˢ)`. -/
+/-- The inclusion $`E_1(K^s)[\varphi] \to E_1(K^s)[\deg \varphi]` does not move points of
+$`E_1(K^s)`. -/
 @[simp]
 theorem coe_kerCoeffToTorsionCoeff (P : (ofIsogeny φ).KerCoeff) :
     (φ.kerCoeffToTorsionCoeff P : W₁.PointCoeff) = P :=
   (rfl)
 
-/-- **The kernel of an isogeny is killed by its degree**: `deg φ • P = 0` for `P ∈ E₁(Kˢ)[φ]`,
-since `φ̂ ∘ φ = [deg φ]`. -/
+/-- *The kernel of an isogeny is killed by its degree*: $`\deg \varphi \cdot P = 0` for
+$`P \in E_1(K^s)[\varphi]`, since $`\hat{\varphi} \circ \varphi = [\deg \varphi]`. -/
 theorem degree_nsmul_kerCoeff_eq_zero (P : (ofIsogeny φ).KerCoeff) : φ.degree • P = 0 := by
   have h := congrArg Subtype.val (AddSubgroup.torsionBy.nsmul (φ.kerCoeffToTorsionCoeff P))
   rw [AddSubgroup.coe_nsmul, coe_kerCoeffToTorsionCoeff, ZeroMemClass.coe_zero] at h
   exact Subtype.ext (by rw [AddSubgroup.coe_nsmul, h, ZeroMemClass.coe_zero])
 
-/-- `H¹(K, E₁[φ])` is killed by `deg φ`, since `E₁(Kˢ)[φ]` is. -/
+/-- $`H^1(K, E_1[\varphi])` is killed by $`\deg \varphi`, since $`E_1(K^s)[\varphi]` is. -/
 theorem degree_nsmul_H1_kerCoeff_eq_zero
     (x : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) : φ.degree • x = 0 :=
   nsmul_H1_eq_zero φ.degree_nsmul_kerCoeff_eq_zero x
 
-/-- For every extension `L` of `K`, `H¹(L, E₁[φ])` is killed by `deg φ`: this is
-`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_eq_zero` for the base change of `φ` to `L`. -/
+/-- For every extension {lean}`L` of {lean}`K`, $`H^1(L, E_1[\varphi])` is killed by
+$`\deg \varphi`: this is {name}`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_eq_zero` for the base
+change of {lean}`φ` to {lean}`L`. -/
 theorem degree_nsmul_H1_kerCoeff_baseChange_eq_zero {L : Type*} [Field L] [Algebra K L]
     (x : H1 (AbsoluteGaloisGroup L) (ofIsogeny (φ.baseChange L)).KerCoeff) :
     φ.degree • x = 0 := by
   simpa only [degree_baseChange] using (φ.baseChange L).degree_nsmul_H1_kerCoeff_eq_zero x
 
-/-- `H¹(K, E₂[φ̂])` is killed by `deg φ`, since `E₂(Kˢ)[φ̂]` is killed by `deg φ̂ = deg φ`. -/
+/-- $`H^1(K, E_2[\hat{\varphi}])` is killed by $`\deg \varphi`, since $`E_2(K^s)[\hat{\varphi}]` is
+killed by $`\deg \hat{\varphi} = \deg \varphi`. -/
 theorem degree_nsmul_H1_kerCoeff_dual_eq_zero
     (y : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff) : φ.degree • y = 0 :=
   nsmul_H1_eq_zero (fun Q ↦ by simpa only [degree_dual] using
     degree_nsmul_kerCoeff_eq_zero φ.dual Q) y
 
-/-- For every extension `L` of `K`, `H¹(L, E₂[φ̂])` is killed by `deg φ`: this is
-`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_dual_eq_zero` for the base change of `φ` to `L`. -/
+/-- For every extension {lean}`L` of {lean}`K`, $`H^1(L, E_2[\hat{\varphi}])` is killed by
+$`\deg \varphi`: this is {name}`TauCeti.Isogeny.degree_nsmul_H1_kerCoeff_dual_eq_zero` for the base
+change of {lean}`φ` to {lean}`L`. -/
 theorem degree_nsmul_H1_kerCoeff_baseChange_dual_eq_zero {L : Type*} [Field L] [Algebra K L]
     (y : H1 (AbsoluteGaloisGroup L) (ofIsogeny (φ.baseChange L).dual).KerCoeff) :
     φ.degree • y = 0 := by
   simpa only [degree_baseChange] using (φ.baseChange L).degree_nsmul_H1_kerCoeff_dual_eq_zero y
 
-/-- `E₁(Kˢ)[φ]` is finite: it lies in the finite group `E₁(Kˢ)[deg φ]`. Unlike
-`TauCeti.Isogeny.Hom.finite_kerCoeff`, which covers every nonzero morphism, this needs no input
-beyond the degree. It is an instance because the continuity of the Galois action on the internal
-dual `Hom(E₁(Kˢ)[φ], μ_n)` is inferred from it. -/
+/-- $`E_1(K^s)[\varphi]` is finite: it lies in the finite group $`E_1(K^s)[\deg \varphi]`. Unlike
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finiteness.Basic")}`TauCeti.Isogeny.Hom.finite_kerCoeff`,
+which covers every nonzero morphism, this needs no input beyond the degree. It is an instance
+because the continuity of the Galois action on the internal dual
+$`\operatorname{Hom}(E_1(K^s)[\varphi], \mu_n)` is inferred from it. -/
 instance finite_kerCoeff_ofIsogeny : Finite (ofIsogeny φ).KerCoeff :=
   Finite.of_injective (φ.kerCoeffToTorsionCoeff : _ → W₁.TorsionCoeff φ.degree) fun _ _ h ↦
     Subtype.ext (by simpa using congrArg Subtype.val h)
 
-/-- **The map `E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂]` induced by `φ`**: the image under `φ` of a point killed
-by `deg φ` is killed by `φ̂`, since `φ̂ ∘ φ = [deg φ]`. -/
+/-- *The map $`E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}]` induced by {lean}`φ`*: the image
+under {lean}`φ` of a point killed by $`\deg \varphi` is killed by $`\hat{\varphi}`, since
+$`\hat{\varphi} \circ \varphi = [\deg \varphi]`. -/
 def torsionCoeffToDualKerCoeff :
     W₁.TorsionCoeff φ.degree →+[AbsoluteGaloisGroup K] (ofIsogeny φ.dual).KerCoeff where
   toFun P := ⟨(ofIsogeny φ).pointCoeffMap P, by
@@ -148,14 +165,15 @@ def torsionCoeffToDualKerCoeff :
   map_zero' := Subtype.ext <| by simp only [ZeroMemClass.coe_zero, map_zero]
   map_add' _ _ := Subtype.ext <| by simp only [AddSubgroup.coe_add, _root_.map_add]
 
-/-- The map `E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂]` is `φ` on points of `E₁(Kˢ)`. -/
+/-- The map $`E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}]` is {lean}`φ` on points of
+$`E_1(K^s)`. -/
 @[simp]
 theorem coe_torsionCoeffToDualKerCoeff (P : W₁.TorsionCoeff φ.degree) :
     (φ.torsionCoeffToDualKerCoeff P : W₂.PointCoeff) = (ofIsogeny φ).pointCoeffMap P :=
   (rfl)
 
-/-- **`H¹(G_K, E₁[φ]) → H¹(G_K, E₁[deg φ]) → H¹(G_K, E₁)` is the map induced by the inclusion
-`E₁(Kˢ)[φ] → E₁(Kˢ)`.** -/
+/-- *$`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[\deg \varphi]) \to H^1(G_K, E_1)` is the map induced
+by the inclusion $`E_1(K^s)[\varphi] \to E_1(K^s)`.* -/
 @[simp]
 theorem explicitCoeff1_torsionCoeffIncl_kerCoeffToTorsionCoeff
     (c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff) :
@@ -170,8 +188,9 @@ theorem explicitCoeff1_torsionCoeffIncl_kerCoeffToTorsionCoeff
   rw [← AddMonoidHom.comp_apply, ← explicitCoeff1_comp]
   simp only [h]
 
-/-- **`H¹(G_K, E₁[deg φ]) → H¹(G_K, E₂[φ̂]) → H¹(G_K, E₂)` is the map induced by `φ` on
-`H¹(G_K, E₁)`**, after the map induced by the inclusion `E₁(Kˢ)[deg φ] → E₁(Kˢ)`. -/
+/-- *$`H^1(G_K, E_1[\deg \varphi]) \to H^1(G_K, E_2[\hat{\varphi}]) \to H^1(G_K, E_2)` is the map
+induced by {lean}`φ` on $`H^1(G_K, E_1)`*, after the map induced by the inclusion
+$`E_1(K^s)[\deg \varphi] \to E_1(K^s)`. -/
 @[simp]
 theorem explicitCoeff1_kerCoeffIncl_torsionCoeffToDualKerCoeff
     (c : H1 (AbsoluteGaloisGroup K) (W₁.TorsionCoeff φ.degree)) :
@@ -190,8 +209,9 @@ section Separable
 
 variable [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.toAffine.FunctionField]
 
-/-- **`E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂]` is onto** for a separable isogeny `φ`: a preimage under `φ` of a
-point killed by `φ̂` is killed by `φ̂ ∘ φ = [deg φ]`. -/
+/-- *$`E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}]` is onto* for a separable isogeny
+{lean}`φ`: a preimage under {lean}`φ` of a point killed by $`\hat{\varphi}` is killed by
+$`\hat{\varphi} \circ \varphi = [\deg \varphi]`. -/
 theorem torsionCoeffToDualKerCoeff_surjective :
     Function.Surjective φ.torsionCoeffToDualKerCoeff := by
   rintro ⟨Q, hQ⟩
@@ -200,8 +220,9 @@ theorem torsionCoeffToDualKerCoeff_surjective :
   rw [AddSubgroup.torsionBy.nsmul_iff, ← pointCoeffMap_dual_pointCoeffMap, hP]
   exact hQ
 
-/-- **The short exact sequence `0 → E₁(Kˢ)[φ] → E₁(Kˢ)[deg φ] → E₂(Kˢ)[φ̂] → 0`** of a separable
-isogeny `φ` (Silverman X.4). -/
+/-- *The short exact sequence
+$`0 \to E_1(K^s)[\varphi] \to E_1(K^s)[\deg \varphi] \to E_2(K^s)[\hat{\varphi}] \to 0`* of a
+separable isogeny {lean}`φ` (Silverman X.4). -/
 def torsionShortExact :
     DiscreteShortExact (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff (W₁.TorsionCoeff φ.degree)
       (ofIsogeny φ.dual).KerCoeff where
@@ -216,7 +237,8 @@ def torsionShortExact :
     rintro ⟨Q, rfl⟩
     exact Subtype.ext Q.property
 
-/-- The inclusion of `torsionShortExact φ` is `TauCeti.Isogeny.kerCoeffToTorsionCoeff`. -/
+/-- The inclusion of {lean}`torsionShortExact φ` is {name}`TauCeti.Isogeny.kerCoeffToTorsionCoeff`.
+-/
 @[simp]
 theorem torsionShortExact_inclDistribMulActionHom :
     φ.torsionShortExact.inclDistribMulActionHom = φ.kerCoeffToTorsionCoeff := by
@@ -224,7 +246,8 @@ theorem torsionShortExact_inclDistribMulActionHom :
   rw [DiscreteShortExact.inclDistribMulActionHom_apply]
   rfl
 
-/-- The projection of `torsionShortExact φ` is `TauCeti.Isogeny.torsionCoeffToDualKerCoeff`. -/
+/-- The projection of {lean}`torsionShortExact φ` is
+{name}`TauCeti.Isogeny.torsionCoeffToDualKerCoeff`. -/
 @[simp]
 theorem torsionShortExact_projDistribMulActionHom :
     φ.torsionShortExact.projDistribMulActionHom = φ.torsionCoeffToDualKerCoeff := by
@@ -232,8 +255,8 @@ theorem torsionShortExact_projDistribMulActionHom :
   rw [DiscreteShortExact.projDistribMulActionHom_apply]
   rfl
 
-/-- **`H¹(G_K, E₁[φ]) → H¹(G_K, E₁[deg φ]) → H¹(G_K, E₂[φ̂])` is exact** for a separable isogeny
-`φ`. -/
+/-- *$`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[\deg \varphi]) \to H^1(G_K, E_2[\hat{\varphi}])` is
+exact* for a separable isogeny {lean}`φ`. -/
 theorem range_explicitCoeff1_kerCoeffToTorsionCoeff :
     (explicitCoeff1 _ _ φ.kerCoeffToTorsionCoeff continuous_of_discreteTopology).range =
       (explicitCoeff1 _ _ φ.torsionCoeffToDualKerCoeff continuous_of_discreteTopology).ker := by
@@ -242,9 +265,9 @@ theorem range_explicitCoeff1_kerCoeffToTorsionCoeff :
 
 variable [DecidableEq K]
 
-/-- **The connecting map of `torsionShortExact φ` is the Kummer map of `φ`**: on an invariant of
-`E₂(Kˢ)[φ̂]` coming from `Q ∈ E₂(K)`, the connecting map `H⁰(G_K, E₂[φ̂]) → H¹(G_K, E₁[φ])` takes
-the value `φ.kummerMap Q`. -/
+/-- *The connecting map of {lean}`torsionShortExact φ` is the Kummer map of {lean}`φ`*: on an
+invariant of $`E_2(K^s)[\hat{\varphi}]` coming from $`Q \in E_2(K)`, the connecting map
+$`H^0(G_K, E_2[\hat{\varphi}]) \to H^1(G_K, E_1[\varphi])` takes the value {lean}`φ.kummerMap Q`. -/
 theorem explicitDelta0_torsionShortExact {Q : W₂.toAffine.Point}
     {d : H0 (AbsoluteGaloisGroup K) (ofIsogeny φ.dual).KerCoeff}
     (hd : ((d : (ofIsogeny φ.dual).KerCoeff) : W₂.PointCoeff) = W₂.basePointCoeff Q) :
@@ -259,8 +282,9 @@ theorem explicitDelta0_torsionShortExact {Q : W₂.toAffine.Point}
       rw [AddSubgroup.coe_sub, coe_smul_torsionCoeff]
       exact coe_kummerCocycle hP σ), kummerMap_eq_H1pi hP]
 
-/-- **The kernel of `H¹(G_K, E₁[φ]) → H¹(G_K, E₁[deg φ])` consists of the Kummer classes of the
-points of `E₂(K)` killed by `φ̂`**, for a separable isogeny `φ`. -/
+/-- *The kernel of $`H^1(G_K, E_1[\varphi]) \to H^1(G_K, E_1[\deg \varphi])` consists of the Kummer
+classes of the points of $`E_2(K)` killed by $`\hat{\varphi}`*, for a separable isogeny {lean}`φ`.
+-/
 theorem explicitCoeff1_kerCoeffToTorsionCoeff_eq_zero_iff
     {c : H1 (AbsoluteGaloisGroup K) (ofIsogeny φ).KerCoeff} :
     explicitCoeff1 _ _ φ.kerCoeffToTorsionCoeff continuous_of_discreteTopology c = 0 ↔

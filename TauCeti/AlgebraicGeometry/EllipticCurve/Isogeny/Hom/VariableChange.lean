@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
 
+set_option doc.verso true
+
 /-!
 # The point map of a change of Weierstrass variables
 
@@ -18,12 +20,13 @@ The point map of the degree-one isogeny associated to a change of variables agre
 the coordinate formula. This allows isogeny functoriality, in particular that of the
 Weil pairing, to be used with explicit isomorphisms of Weierstrass models.
 
-The direction matters here. For `C • W = W'` the isogeny goes from `W` to `W'`, whereas
-`WeierstrassCurve.Affine.Point.addEquivVariableChange W C` goes from `C • W` to `W`.
+The direction matters here. For $`C \cdot W = W'` the isogeny goes from $`W` to $`W'`, whereas
+{name}`WeierstrassCurve.Affine.Point.addEquivVariableChange` applied to $`W` and $`C` goes from
+$`C \cdot W` to $`W`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 and III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1 and III.4.
 -/
 
 public section

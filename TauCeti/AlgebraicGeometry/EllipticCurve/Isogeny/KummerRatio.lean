@@ -11,25 +11,30 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapEquiv
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Factorisation
 import TauCeti.GroupTheory.Index.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer ratio of an isogeny
 
-Over a field `F`, the Kummer ratio of `φ : E₁ → E₂` is
-`[E₂(F) : φ E₁(F)] / #E₁(F)[φ]`. The kernel is always finite. The ratio is positive when the
-image has finite index, and zero otherwise, following the convention for subgroup indices.
-It is multiplicative under composition, without a finite-index hypothesis, and equals `1` on
-isogenies of degree one and hence on changes of variables. The Kummer ratio of a base change
-depends on the extension field only up to isomorphism over the ground field
-(`TauCeti.Isogeny.kummerRatio_baseChange_congr`), so it can be computed in any model of a
-completion, such as `ℝ` for the completion of `ℚ` at its infinite place.
+Over a field $`F`, the Kummer ratio of $`\varphi : E_1 \to E_2` is
+$`[E_2(F) : \varphi E_1(F)] / \#E_1(F)[\varphi]`. The kernel is always finite. The ratio is positive
+when the image has finite index, and zero otherwise, following the convention for subgroup indices.
+It is multiplicative under composition, without a finite-index hypothesis, and equals $`1` on
+isogenies of degree one and hence on changes of variables. The Kummer ratio of a base change depends
+on the extension field only up to isomorphism over the ground field
+({forward}`TauCeti.Isogeny.kummerRatio_baseChange_congr`), so it can be computed in any model of a
+completion, such as $`\mathbb{R}` for the completion of $`\mathbb{Q}` at its infinite place.
 
 Over completions of a global field, these ratios are the local factors in the global Selmer-ratio
-formula used in Cassels' proof of isogeny invariance of the Birch–Swinnerton-Dyer quotient.
-Over `ℚ`, they are assembled in `TauCeti.Isogeny.kummerRatioProduct`.
-For a separable isogeny, the numerator `[E₂(F) : φ E₁(F)]` is the order of the
-Galois-cohomological Kummer image (`TauCeti.Isogeny.natCard_range_kummerMap`, with infinite
-orders read as zero). The ratio itself requires no separability hypothesis.
+formula used in Cassels' proof of isogeny invariance of the Birch–Swinnerton-Dyer quotient. Over
+$`\mathbb{Q}`, they are assembled in
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Ratio")}`TauCeti.Isogeny.kummerRatioProduct`.
+For a separable isogeny, the numerator $`[E_2(F) : \varphi E_1(F)]` is the order of the
+Galois-cohomological Kummer image
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent")}`TauCeti.Isogeny.natCard_range_kummerMap`,
+with infinite orders read as zero). The ratio itself requires no separability hypothesis.
 
 ## References
 
@@ -44,13 +49,13 @@ namespace TauCeti.Isogeny
 variable {F : Type*} [Field F] {W₁ W₂ W₃ : WeierstrassCurve.Affine F}
   [W₁.IsElliptic] [W₂.IsElliptic] [W₃.IsElliptic]
 
-/-- The cokernel/kernel ratio on the `F`-rational points of an isogeny. -/
+/-- The cokernel/kernel ratio on the {lean}`F`-rational points of an isogeny. -/
 def kummerRatio (φ : Isogeny W₁ W₂) : ℚ := by
   letI := Classical.typeDecidableEq F
   exact ((Hom.ofIsogeny φ).pointMapHom.range.index : ℚ) /
     Nat.card (Hom.ofIsogeny φ).pointMapHom.ker
 
-/-- The Kummer ratio in terms of the point homomorphism, for any decidable equality on `F`. -/
+/-- The Kummer ratio in terms of the point homomorphism, for any decidable equality on {lean}`F`. -/
 theorem kummerRatio_def [d : DecidableEq F] (φ : Isogeny W₁ W₂) :
     φ.kummerRatio = ((Hom.ofIsogeny φ).pointMapHom.range.index : ℚ) /
       Nat.card (Hom.ofIsogeny φ).pointMapHom.ker := by
@@ -125,18 +130,18 @@ theorem kummerRatio_variableChangeIsogeny (C : WeierstrassCurve.VariableChange F
     (variableChangeIsogeny C h).kummerRatio = 1 :=
   kummerRatio_eq_one_of_degree_eq_one _ (degree_variableChangeIsogeny C h)
 
-/-- `Isogeny.baseChange` is `Isogeny.map (algebraMap F K)` typed between the `WeierstrassCurve`
-base changes, so both have the same Kummer ratio. -/
+/-- {name}`Isogeny.baseChange` is {name}`Isogeny.map` applied to {lean}`algebraMap F K` typed
+between the {name}`WeierstrassCurve` base changes, so both have the same Kummer ratio. -/
 theorem kummerRatio_baseChange {K : Type*} [Field K] [Algebra F K]
     {E₁ E₂ : WeierstrassCurve F} [E₁.IsElliptic] [E₂.IsElliptic]
     (φ : Isogeny E₁.toAffine E₂.toAffine) :
     (φ.baseChange K).kummerRatio = (φ.map (algebraMap F K)).kummerRatio :=
   (rfl)
 
-/-- **The Kummer ratio of a base change is invariant under isomorphism of the extension**: along
-an `F`-algebra isomorphism `e : L ≃ₐ[F] M`, the base changes of `φ` to `L` and to `M` have the same
-Kummer ratio. Transport of points along `e` identifies the two point maps, hence their images and
-kernels. -/
+/-- *The Kummer ratio of a base change is invariant under isomorphism of the extension*: along an
+{lean}`F`-algebra isomorphism {lean}`e : L ≃ₐ[F] M`, the base changes of {lean}`φ` to {lean}`L` and
+to {lean}`M` have the same Kummer ratio. Transport of points along {lean}`e` identifies the two
+point maps, hence their images and kernels. -/
 theorem kummerRatio_baseChange_congr {L M : Type*} [Field L] [Field M] [Algebra F L]
     [Algebra F M] {E₁ E₂ : WeierstrassCurve F} [E₁.IsElliptic] [E₂.IsElliptic]
     (φ : Isogeny E₁.toAffine E₂.toAffine) (e : L ≃ₐ[F] M) :

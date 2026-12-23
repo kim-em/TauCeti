@@ -8,36 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Differential
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Torsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated Frobenius and its fixed points
 
-For an elliptic curve over a finite field with `q` elements, the `n`th power of its Frobenius
-endomorphism acts on geometric points by raising both coordinates to `q ^ n`. For positive `n`,
-`1 - π ^ n` is a nonzero separable isogeny: it pulls the invariant differential back to itself.
+For an elliptic curve over a finite field with $`q` elements, the $`n`th power of its Frobenius
+endomorphism acts on geometric points by raising both coordinates to $`q^n`. For positive $`n`,
+$`1 - \pi^n` is a nonzero separable isogeny: it pulls the invariant differential back to itself.
 Over a separably closed extension, its degree therefore counts exactly the points fixed by
-`π ^ n`. The fixed locus is finite, so this count can supply the coefficients of the elliptic
-curve's zeta function without choosing a model of the field with `q ^ n` elements.
+$`\pi^n`. The fixed locus is finite, so this count can supply the coefficients of the elliptic
+curve's zeta function without choosing a model of the field with $`q^n` elements.
 
 The iteration and coordinate formulas hold over any extension of the finite field. Separably
 closed constants enter only in the degree count. The positive-iterate restriction is essential:
-at `n = 0` the fixed locus is the whole geometric point group and `1 - π ^ n = 0`.
+at $`n = 0` the fixed locus is the whole geometric point group and $`1 - \pi^n = 0`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.pow_ofIsogeny_baseChangeFrobenius_pointMap`: the action is the iterated
-  coordinate Frobenius, with coordinate formulas below.
-* `TauCeti.Isogeny.Hom.one_sub_pow_ofIsogeny_baseChangeFrobenius_ne_zero` and
-  `isSeparable_toIsogeny_one_sub_pow_ofIsogeny_baseChangeFrobenius`: positive iterates give
-  nonzero separable difference isogenies.
-* `TauCeti.Isogeny.Hom.ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius`: the fixed-point
-  count is `deg (1 - π ^ n)`.
-* `TauCeti.Isogeny.Hom.finite_fixedPoints_pow_ofIsogeny_baseChangeFrobenius`: the fixed locus
-  is finite even without a closure hypothesis.
+* {forward}`TauCeti.Isogeny.Hom.pow_ofIsogeny_baseChangeFrobenius_pointMap`: the action is the
+  iterated coordinate Frobenius, with coordinate formulas below.
+* {forward}`TauCeti.Isogeny.Hom.one_sub_pow_ofIsogeny_baseChangeFrobenius_ne_zero` and
+  {forward (full := TauCeti.Isogeny.Hom.isSeparable_toIsogeny_one_sub_pow_ofIsogeny_baseChangeFrobenius)}`isSeparable_toIsogeny_one_sub_pow_ofIsogeny_baseChangeFrobenius`:
+  positive iterates give nonzero separable difference isogenies.
+* {forward}`TauCeti.Isogeny.Hom.ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius`: the
+  fixed-point count is $`\deg (1 - \pi^n)`.
+* {forward}`TauCeti.Isogeny.Hom.finite_fixedPoints_pow_ofIsogeny_baseChangeFrobenius`: the fixed
+  locus is finite even without a closure hypothesis.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.3.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], V.2.3.
 -/
 
 public section
@@ -99,7 +102,7 @@ theorem pow_ofIsogeny_baseChangeFrobenius_pointMap [Fintype F] (n : ℕ)
     rw [Function.iterate_succ_apply', ih,
       Point.map_map, pow_succ', AlgHom.End_toMul_mul]
 
-/-- The `x`-coordinate of the `n`th Frobenius iterate is raised to `q ^ n`. -/
+/-- The $`x`-coordinate of the {lean}`n`th Frobenius iterate is raised to $`q^n`. -/
 @[simp]
 theorem xCoord_pow_ofIsogeny_baseChangeFrobenius_pointMap (n : ℕ)
     (P : (W⁄K).toAffine.Point) :
@@ -110,7 +113,7 @@ theorem xCoord_pow_ofIsogeny_baseChangeFrobenius_pointMap (n : ℕ)
   rw [pow_ofIsogeny_baseChangeFrobenius_pointMap, Point.xCoord_map,
     TauCeti.FiniteField.frobeniusAlgHom_pow_apply]
 
-/-- The `y`-coordinate of the `n`th Frobenius iterate is raised to `q ^ n`. -/
+/-- The $`y`-coordinate of the {lean}`n`th Frobenius iterate is raised to $`q^n`. -/
 @[simp]
 theorem yCoord_pow_ofIsogeny_baseChangeFrobenius_pointMap (n : ℕ)
     (P : (W⁄K).toAffine.Point) :
@@ -121,8 +124,8 @@ theorem yCoord_pow_ofIsogeny_baseChangeFrobenius_pointMap (n : ℕ)
   rw [pow_ofIsogeny_baseChangeFrobenius_pointMap, Point.yCoord_map,
     TauCeti.FiniteField.frobeniusAlgHom_pow_apply]
 
-/-- A point is fixed by the `n`th Frobenius iterate exactly when both its affine coordinates
-are fixed by `q ^ n`-powering. This includes the point at infinity. -/
+/-- A point is fixed by the {lean}`n`th Frobenius iterate exactly when both its affine coordinates
+are fixed by $`q^n`-powering. This includes the point at infinity. -/
 @[simp]
 theorem pow_ofIsogeny_baseChangeFrobenius_pointMap_eq_self_iff (n : ℕ)
     (P : (W⁄K).toAffine.Point) :
@@ -155,8 +158,8 @@ theorem finite_fixedPoints_pow_ofIsogeny_baseChangeFrobenius (n : ℕ) (hn : 0 <
   rw [setOf_pointMap_eq_self]
   exact finite_setOf_pointMap_eq (one_sub_pow_ofIsogeny_baseChangeFrobenius_ne_zero W n hn) 0
 
-/-- Over a separably closed extension, `deg (1 - π ^ n)` counts the points fixed by `π ^ n`
-for every positive `n` (Silverman V.2.3). -/
+/-- Over a separably closed extension, $`\deg (1 - \pi^n)` counts the points fixed by $`\pi^n`
+for every positive {lean}`n` (Silverman V.2.3). -/
 theorem ncard_fixedPoints_pow_ofIsogeny_baseChangeFrobenius [IsSepClosed K] (n : ℕ) (hn : 0 < n) :
     {P : (W⁄K).toAffine.Point |
       ((ofIsogeny (baseChangeFrobenius K W)) ^ n).pointMap P = P}.ncard =

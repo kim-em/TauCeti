@@ -19,48 +19,56 @@ import TauCeti.RingTheory.Valuation.IsTrivialOn
 import TauCeti.RingTheory.Valuation.Integral.OfValuationLeOne
 import TauCeti.RingTheory.Valuation.Polynomial.Basic
 import Mathlib.RingTheory.Valuation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointedness at the place at infinity
 
-An isogeny of affine Weierstrass curves is a coordinate pullback `φ : R(W₂) → K(W₁)` carrying the
-integrality condition `MapsInfinity`, the algebraic form of `φ(O₁) = O₂`. This file reads that
-condition off as a statement about **places**: restricting the place at infinity of `W₁` along the
-function-field pullback gives the place at infinity of `W₂`,
+An isogeny of affine Weierstrass curves is a coordinate pullback $`\varphi : R(W_2) \to K(W_1)`
+carrying the integrality condition
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity`, the algebraic form of
+$`\varphi(O_1) = O_2`. This file reads that condition off as a statement about *places*: restricting
+the place at infinity of $`W_1` along the function-field pullback gives the place at infinity of
+$`W_2`,
 
-`((W₁.infinityPlace).comap φ.fieldPullback).IsEquiv W₂.infinityPlace`.
+{forward_lean (ns := TauCeti)}`fun {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂) => ((W₁.infinityPlace).comap φ.fieldPullback.toRingHom).IsEquiv W₂.infinityPlace`.
 
-The proof is the pole of `x`. Suppose the pulled-back coordinate `φ x₂` had no pole at `O₁`. The
-Weierstrass equation of `W₂`, pulled back, then forces `φ y₂` to have no pole either — a pole of
-`φ y₂` would make the left-hand side dominate a right-hand side of value at most `1` — so the whole
-image `φ(R(W₂))` lies in the valuation ring at infinity of `W₁`. That ring is integrally closed,
-so `MapsInfinity` puts `x₁` in it as well, contradicting the double pole `v_∞ x₁ = exp 2`. Hence
-`φ x₂` has a pole at `O₁`, and
-`WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt` identifies the restricted valuation.
+The proof is the pole of $`x`. Suppose the pulled-back coordinate $`\varphi x_2` had no pole at
+$`O_1`. The Weierstrass equation of $`W_2`, pulled back, then forces $`\varphi y_2` to have no pole
+either — a pole of $`\varphi y_2` would make the left-hand side dominate a right-hand side of value
+at most $`1` — so the whole image $`\varphi(R(W_2))` lies in the valuation ring at infinity of
+$`W_1`. That ring is integrally closed, so
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` puts $`x_1` in it as well,
+contradicting the double pole $`v_{\infty} x_1 = \exp 2`. Hence $`\varphi x_2` has a pole at $`O_1`,
+and {name}`WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt` identifies the restricted
+valuation.
 
 Conversely, a coordinate pullback is pointed as soon as the pullback of some function of the target
-acquires a pole at the source's infinity, with no injectivity assumed; the coordinate `x₂` is the
+acquires a pole at the source's infinity, with no injectivity assumed; the coordinate $`x_2` is the
 usual witness, so pointedness of an arbitrary coordinate pullback is exactly a pole of the
-pulled-back `x₂`.
+pulled-back $`x_2`.
 
 Neither direction uses ellipticity, separability, or the degree of an isogeny.
 
 ## Main results
 
-* `TauCeti.Isogeny.one_lt_infinityPlace_pullback_X`: **the pulled-back coordinate has a pole at
-  infinity**, `1 < v_∞ (φ x₂)`.
-* `TauCeti.Isogeny.isEquiv_comap_infinityPlace`: **the place at infinity restricts to the place at
-  infinity** along an isogeny.
-* `TauCeti.CoordinatePullback.mapsInfinity_iff_one_lt_infinityPlace`: **pointedness is exactly a
-  pole of `x` at infinity**, for any coordinate pullback — the form in which a construction can
-  establish it by one valuation computation.
-* `TauCeti.CoordinatePullback.mapsInfinity_map_iff`: base change reflects pointedness.
-* `TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`: **the pointedness
-  criterion**, `MapsInfinity σ ↔ σ_*(O₁) = O₂`, for an embedding `σ` of function fields.
+* {forward}`TauCeti.Isogeny.one_lt_infinityPlace_pullback_X`: *the pulled-back coordinate has a pole
+  at infinity*, $`1 < v_{\infty} (\varphi x_2)`.
+* {forward}`TauCeti.Isogeny.isEquiv_comap_infinityPlace`: *the place at infinity restricts to the
+  place at infinity* along an isogeny.
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_iff_one_lt_infinityPlace`: *pointedness is
+  exactly a pole of $`x` at infinity*, for any coordinate pullback — the form in which a
+  construction can establish it by one valuation computation.
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_map_iff`: base change reflects pointedness.
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`: *the
+  pointedness criterion*, $`\operatorname{MapsInfinity}(\sigma) \iff \sigma_*(O_1) = O_2`, for an
+  embedding $`\sigma` of function fields.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2, III.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2, III.4.
 -/
 
 public section
@@ -75,11 +83,12 @@ namespace Isogeny
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂)
 
-/-- **The pullback of the target's coordinate `x` has a pole at the source's point at infinity.**
-If it did not, then neither would the pullback of `y` — by the Weierstrass equation of the target —
-so the whole pulled-back coordinate ring would lie in the valuation ring at infinity of the source;
-that ring is integrally closed, so `MapsInfinity` would put the source coordinate `x₁` in it,
-against its double pole. -/
+/-- *The pullback of the target's coordinate $`x` has a pole at the source's point at infinity.* If
+it did not, then neither would the pullback of $`y` — by the Weierstrass equation of the target — so
+the whole pulled-back coordinate ring would lie in the valuation ring at infinity of the source;
+that ring is integrally closed, so
+{name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` would put the source
+coordinate $`x_1` in it, against its double pole. -/
 theorem one_lt_infinityPlace_pullback_X :
     1 < infinityPlace W₁ (φ.pullback (algebraMap F[X] W₂.CoordinateRing Polynomial.X)) := by
   rw [← comap_fieldPullback_apply_algebraMap φ (infinityPlace W₁),
@@ -132,9 +141,10 @@ theorem one_lt_infinityPlace_pullback_X :
   rw [← IsScalarTower.algebraMap_apply F[X] W₁.CoordinateRing W₁.FunctionField] at hle₁
   exact absurd hle₁ (not_le.2 (one_lt_infinityPlace_X W₁))
 
-/-- **An isogeny carries the place at infinity to the place at infinity**: the restriction of the
+/-- *An isogeny carries the place at infinity to the place at infinity*: the restriction of the
 source's place at infinity along the function-field pullback is equivalent to the target's. This is
-the place-level reading of `MapsInfinity`, that is, of `φ(O₁) = O₂`. -/
+the place-level reading of {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity`,
+that is, of $`\varphi(O_1) = O_2`. -/
 theorem isEquiv_comap_infinityPlace :
     ((infinityPlace W₁).comap φ.fieldPullback.toRingHom).IsEquiv (infinityPlace W₂) := by
   refine isEquiv_infinityPlace_of_one_lt _ ?_
@@ -148,8 +158,9 @@ namespace CoordinatePullback
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- Once an `F`-algebra map into the function field of `W₁` sends some element to one with a pole
-at infinity, the affine coordinate of `W₁` is integral over the image of that map. -/
+/-- Once an {lean}`F`-algebra map into the function field of {lean}`W₁` sends some element to one
+with a pole at infinity, the affine coordinate of {lean}`W₁` is integral over the image of that map.
+-/
 private theorem isIntegral_X_over_range_of_one_lt_infinityPlace {A : Type*} [CommRing A]
     [Algebra F A] (f : A →ₐ[F] W₁.FunctionField) (a : A) (h : 1 < infinityPlace W₁ (f a)) :
     IsIntegral f.toRingHom.range (algebraMap F[X] W₁.FunctionField X) :=
@@ -177,11 +188,12 @@ private theorem isIntegral_X_over_range_of_one_lt_infinityPlace {A : Type*} [Com
       refine absurd ((Valuation.isEquiv_iff_val_le_one.1 hequiv).1 ?_) (not_le.2 h)
       exact P.mem_integers_iff.1 (hPint ▸ hmemV _)
 
-/-- **A coordinate pullback under which some function acquires a pole at infinity maps infinity
-to infinity.** Any one function of `W₂` whose pullback has a pole at the source's point at infinity
-suffices; the coordinate `x` is the usual witness (`mapsInfinity_iff_one_lt_infinityPlace`).
-Injectivity of `p` is not assumed, in contrast with the criterion for embeddings of function
-fields, `mapsInfinity_iff_isEquiv_comap_infinityPlace`. -/
+/-- *A coordinate pullback under which some function acquires a pole at infinity maps infinity to
+infinity.* Any one function of {lean}`W₂` whose pullback has a pole at the source's point at
+infinity suffices; the coordinate {lean}`x` is the usual witness
+({forward}`mapsInfinity_iff_one_lt_infinityPlace`). Injectivity of {lean}`p` is not assumed, in
+contrast with the criterion for embeddings of function fields,
+{forward}`mapsInfinity_iff_isEquiv_comap_infinityPlace`. -/
 theorem mapsInfinity_of_one_lt_infinityPlace (p : CoordinatePullback W₁ W₂) (a : W₂.CoordinateRing)
     (h : 1 < infinityPlace W₁ (p a)) : p.MapsInfinity := by
   rw [mapsInfinity_iff_isIntegralElem_genericX, genericX_eq_algebraMap]
@@ -196,8 +208,8 @@ theorem mapsInfinity_of_one_lt_infinityPlace (p : CoordinatePullback W₁ W₂) 
     ⟨RingHom.isIntegral_of_surjective _ p.toRingHom.rangeRestrict_surjective⟩
   exact isIntegral_trans _ (isIntegral_X_over_range_of_one_lt_infinityPlace p a h)
 
-/-- **Pointedness is exactly a pole of `x` at infinity.** A coordinate pullback maps infinity to
-infinity precisely when it sends the target's coordinate `x` to a function with a pole at the
+/-- *Pointedness is exactly a pole of $`x` at infinity.* A coordinate pullback maps infinity to
+infinity precisely when it sends the target's coordinate $`x` to a function with a pole at the
 source's point at infinity, so a construction can establish pointedness by a single valuation
 computation. -/
 theorem mapsInfinity_iff_one_lt_infinityPlace (p : CoordinatePullback W₁ W₂) :
@@ -205,7 +217,7 @@ theorem mapsInfinity_iff_one_lt_infinityPlace (p : CoordinatePullback W₁ W₂)
   ⟨fun hp ↦ Isogeny.one_lt_infinityPlace_pullback_X ⟨p, hp⟩,
     mapsInfinity_of_one_lt_infinityPlace p _⟩
 
-/-- Changing the coefficient field reflects pointedness. The pole criterion for `MapsInfinity`
+/-- Changing the coefficient field reflects pointedness. The pole criterion for {name}`MapsInfinity`
 is unchanged because the infinity valuation after base change restricts to the original one. -/
 -- Apply reflection before `mapsInfinity_iff` expands pointedness to quantified integrality.
 @[simp 1100]
@@ -226,9 +238,9 @@ theorem mapsInfinity_map_iff {K : Type*} [Field K]
   exact not_le.1 fun hle ↦ (not_le.2 hp)
     ((Valuation.isEquiv_iff_val_le_one.1 hequiv).2 hle)
 
-/-- **The pointedness criterion.** An embedding `σ : F(W₂) → F(W₁)` restricts to a coordinate
-pullback which maps infinity to infinity exactly when the source's place at infinity restricts
-along `σ` to the target's place at infinity. -/
+/-- *The pointedness criterion.* An embedding $`\sigma : F(W_2) \to F(W_1)` restricts to a
+coordinate pullback which maps infinity to infinity exactly when the source's place at infinity
+restricts along {lean}`σ` to the target's place at infinity. -/
 theorem mapsInfinity_iff_isEquiv_comap_infinityPlace (σ : W₂.FunctionField →ₐ[F] W₁.FunctionField) :
     MapsInfinity (σ.comp (IsScalarTower.toAlgHom F W₂.CoordinateRing W₂.FunctionField)) ↔
       ((infinityPlace W₁).comap σ.toRingHom).IsEquiv (infinityPlace W₂) := by

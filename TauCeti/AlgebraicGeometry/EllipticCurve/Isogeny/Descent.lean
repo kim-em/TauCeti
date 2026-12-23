@@ -9,12 +9,15 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
 public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.FixedField
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of isogenies
 
-An isogeny between curves defined over `F`, after base change to a Galois extension `K/F`,
-descends uniquely to `F` exactly when its function-field pullback is Galois equivariant.
+An isogeny between curves defined over $`F`, after base change to a Galois extension $`K/F`,
+descends uniquely to $`F` exactly when its function-field pullback is Galois equivariant.
 Equivalently, the isogeny is fixed by every coefficient conjugation.
 
 The extension need not be finite. In particular the criterion applies to a separable closure of
@@ -23,12 +26,14 @@ its field of definition. Neither ellipticity nor separability of the isogeny is 
 
 ## Main results
 
-* `TauCeti.Isogeny.existsUnique_map_eq_iff_galoisEquivariant`: the function-field criterion.
-* `TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`: the coefficient-conjugation criterion.
+* {forward}`TauCeti.Isogeny.existsUnique_map_eq_iff_galoisEquivariant`: the function-field
+  criterion.
+* {forward}`TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`: the coefficient-conjugation
+  criterion.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.6.
 -/
 
 public section

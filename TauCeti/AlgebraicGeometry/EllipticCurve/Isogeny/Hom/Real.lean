@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Cokernels of isogenies on real points
 
@@ -27,7 +29,7 @@ for odd-degree isogenies.
 
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. reine angew. Math. 217 (1965), 180–199.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.6 and X.4.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.6 and X.4.
 -/
 
 public section

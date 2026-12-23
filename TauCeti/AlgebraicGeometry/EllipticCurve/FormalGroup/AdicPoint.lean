@@ -9,47 +9,56 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.PairEval
 -- Public: `AddGroup.ofLeftAxioms` is an `abbrev`, so the group instance's exposed body names it
 -- and a private import would not make it available.
 public import Mathlib.Algebra.Group.MinimalAxioms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a Weierstrass formal group in an adic ideal
 
-Let `I` be an adic ideal of a complete linearly topologised ring `O`. The elements of `I` form an
+Let $`I` be an adic ideal of a complete linearly topologised ring $`O`. The elements of $`I` form an
 additive commutative group under evaluation of the Weierstrass formal group law: addition is
-`F(t₁, t₂)` and negation is the formal inverse `ι(t)`. This file packages that group as
-`WeierstrassCurve.FormalGroupPoint W I`.
+$`F(t_1, t_2)` and negation is the formal inverse $`\iota(t)`. This file packages that group as
+{forward}`WeierstrassCurve.FormalGroupPoint` of $`W` and $`I`.
 
-The wrapper is necessary because the subtype `I` already carries the ordinary addition inherited
-from `O`, whereas the addition here is the generally different formal-group operation. The
-assumption that `I` is adic is carried as `Fact (IsAdic I)`: it makes every parameter evaluable and
-keeps addition and negation inside `I`.
+The wrapper is necessary because the subtype $`I` already carries the ordinary addition inherited
+from $`O`, whereas the addition here is the generally different formal-group operation. The
+assumption that $`I` is adic is carried as {name}`Fact` of {name}`IsAdic` $`I`: it makes every
+parameter evaluable and keeps addition and negation inside $`I`.
 
 This is only the parameter group. Mapping it into the points of the Weierstrass curve uses
-`WeierstrassCurve.formalPoint`; proving that map additive requires comparing the formal law with
-the geometric chord-and-tangent law.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Basic")}`WeierstrassCurve.formalPoint`;
+proving that map additive requires comparing the formal law with the geometric chord-and-tangent
+law.
 
 ## Main definitions
 
-* `WeierstrassCurve.FormalGroupPoint`: a parameter in an adic ideal, equipped with the Weierstrass
-  formal group law.
+* {forward}`WeierstrassCurve.FormalGroupPoint`: a parameter in an adic ideal, equipped with the
+  Weierstrass formal group law.
 
 ## Main results
 
-* `WeierstrassCurve.FormalGroupPoint.instAddCommGroup`: the evaluated formal law makes these
-  parameters an additive commutative group.
+* {forward}`WeierstrassCurve.FormalGroupPoint.instAddCommGroup`: the evaluated formal law makes
+  these parameters an additive commutative group.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
 The packaging follows Michael Stoll's elliptic-curve development
-(`github.com/MichaelStollBayreuth/EllipticCurves` @ `66889eada51a`, Apache-2.0), file
-`EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean`, definition
-`ChabautyColeman.FormalGroupLaw.Points` and its `AddCommMonoid` instance. That source treats a
-multivariable formal group law on the maximal ideal of a local ring and does not construct
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves] @
+[66889eada51a][EllipticCurves-66889ea], Apache-2.0), file
+[EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean][Points], definition Points (in the
+namespace ChabautyColeman.FormalGroupLaw) and its {name}`AddCommMonoid` instance. That source treats
+a multivariable formal group law on the maximal ideal of a local ring and does not construct
 inverses. Here the one-dimensional Weierstrass law is evaluated on an arbitrary adic ideal, and its
 already-constructed formal inverse upgrades the result to an additive commutative group.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Points]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Chabauty/FormalGroupLaw/Points.lean
 -/
 
 public section
@@ -61,10 +70,10 @@ namespace WeierstrassCurve
 variable {O : Type*} [CommRing O] [UniformSpace O] [IsUniformAddGroup O] [CompleteSpace O]
   [T2Space O] [IsTopologicalRing O] [IsLinearTopology O O]
 
-/-- A point of the formal group of a Weierstrass curve, with parameter in the adic ideal `I`.
+/-- A point of the formal group of a Weierstrass curve, with parameter in the adic ideal {lean}`I`.
 
-This is a newtype rather than the ideal subtype itself: `I` already uses the ordinary addition of
-`O`, while `FormalGroupPoint W I` uses evaluation of `W.formalAdd`. -/
+This is a newtype rather than the ideal subtype itself: {lean}`I` already uses the ordinary addition
+of {lean}`O`, while {lean}`FormalGroupPoint W I` uses evaluation of {lean}`W.formalAdd`. -/
 @[ext]
 structure FormalGroupPoint (W : WeierstrassCurve O) (I : Ideal O) where
   /-- The parameter of a formal-group point. -/
@@ -81,7 +90,7 @@ instance : CoeOut (FormalGroupPoint W I) O := ⟨val⟩
 
 omit [UniformSpace O] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
   [IsTopologicalRing O] [IsLinearTopology O O] in
-/-- The parameter of a formal-group point constructed from `t` is `t`. -/
+/-- The parameter of a formal-group point constructed from {lean}`t` is {lean}`t`. -/
 @[simp]
 theorem coe_mk (t : O) (ht : t ∈ I) : ((⟨t, ht⟩ : FormalGroupPoint W I) : O) = t := rfl
 

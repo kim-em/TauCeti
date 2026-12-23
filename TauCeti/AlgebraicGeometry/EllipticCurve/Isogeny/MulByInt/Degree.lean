@@ -8,28 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.DivisionPolynomialTower
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.MapsInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree of multiplication by `n`
+# The degree of multiplication by $`n`
 
-**`deg [n] = n²`.** The degree of an isogeny is the degree of `F(W)` over the image of its
-function-field pullback — the pulled-back copy of the *target* function field. For `[n]` the
-target is `F(W)` again, and the pullback carries the affine coordinate `x` to `Φₙ / ΨSqₙ`. That
-image is pinned down by where the coordinate goes, and `DivisionPolynomialTower.lean` computes
-its index as `n²` by way of the intermediate tower `F(Φₙ/ΨSqₙ) ⊆ F(x) ⊆ F(W)`.
+*$`\deg [n] = n^2`.* The degree of an isogeny is the degree of $`F(W)` over the image of its
+function-field pullback — the pulled-back copy of the _target_ function field. For $`[n]` the target
+is $`F(W)` again, and the pullback carries the affine coordinate $`x` to
+$`\Phi_n / \Psi\mathrm{Sq}_n`. That image is pinned down by where the coordinate goes, and the file
+DivisionPolynomialTower.lean computes its index as $`n^2` by way of the intermediate tower
+$`F(\Phi_n/\Psi\mathrm{Sq}_n) \subseteq F(x) \subseteq F(W)`.
 
 ## Main results
 
-* `TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_X`: the function-field pullback of `[n]` sends
-  the affine coordinate to `Φₙ / ΨSqₙ`, read in `F(x)` rather than in the coordinate ring.
-* `TauCeti.Isogeny.degree_mulByIntIsogeny`: `deg [n] = n²`, for an `n` whose division polynomial
-  does not vanish at the generic point, and
-  `TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero` for every `n ≠ 0`, that hypothesis being
-  discharged from nonsingularity.
+* {forward}`TauCeti.Isogeny.fieldPullback_mulByIntIsogeny_X`: the function-field pullback of $`[n]`
+  sends the affine coordinate to $`\Phi_n / \Psi\mathrm{Sq}_n`, read in $`F(x)` rather than in the
+  coordinate ring.
+* {forward}`TauCeti.Isogeny.degree_mulByIntIsogeny`: $`\deg [n] = n^2`, for an $`n` whose division
+  polynomial does not vanish at the generic point, and
+  {forward}`TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero` for every $`n \ne 0`, that hypothesis
+  being discharged from nonsingularity.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(a).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(a).
 -/
 
 public section
@@ -42,9 +47,9 @@ namespace TauCeti.Isogeny
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)
 
-/-- **The pullback of `[n]` sends the affine coordinate to `Φₙ / ΨSqₙ`**, with the quotient
-formed in `F(x)` and then carried into `F(W)`. This is `mulByIntX` in the shape the degree
-tower asks for. -/
+/-- *The pullback of $`[n]` sends the affine coordinate to $`\Phi_n / \Psi\mathrm{Sq}_n`*, with the
+quotient formed in $`F(x)` and then carried into $`F(W)`. This is {name}`mulByIntX` in the shape the
+degree tower asks for. -/
 @[simp]
 theorem fieldPullback_mulByIntIsogeny_X [W.IsElliptic] {n : ℤ}
     (hn : psiFunctionField W n ≠ 0) :
@@ -60,9 +65,9 @@ theorem fieldPullback_mulByIntIsogeny_X [W.IsElliptic] {n : ℤ}
     WeierstrassCurve.Affine.CoordinateRing.mk_C_eq_algebraMap,
     ← IsScalarTower.algebraMap_apply, map_div₀]
 
-/-- **`deg [n] = n²`** (Silverman III.6.4(a)). The pullback of `[n]` sends the affine coordinate
-to `Φₙ / ΨSqₙ`, so its image is the field the tower
-`F(Φₙ/ΨSqₙ) ⊆ F(x) ⊆ F(W)` measures, of index `n²`. -/
+/-- *$`\deg [n] = n^2`* (Silverman III.6.4(a)). The pullback of $`[n]` sends the affine coordinate
+to $`\Phi_n / \Psi\mathrm{Sq}_n`, so its image is the field the tower
+$`F(\Phi_n/\Psi\mathrm{Sq}_n) \subseteq F(x) \subseteq F(W)` measures, of index $`n^2`. -/
 @[simp]
 theorem degree_mulByIntIsogeny [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W n ≠ 0) :
     (mulByIntIsogeny W hn).degree = n.natAbs ^ 2 := by
@@ -70,8 +75,8 @@ theorem degree_mulByIntIsogeny [W.IsElliptic] {n : ℤ} (hn : psiFunctionField W
   exact W.finrank_fieldRange_of_apply_X_eq_Φ_div_ΨSq (fun _ => W.isUnit_Δ.ne_zero)
     (mulByIntIsogeny W hn).fieldPullback (fieldPullback_mulByIntIsogeny_X W hn)
 
-/-- **`deg [n] = n²` for every `n ≠ 0`**, the non-vanishing hypothesis discharged from
-nonsingularity as in `mulByIntIsogenyOfNeZero`. -/
+/-- *$`\deg [n] = n^2` for every $`n \ne 0`*, the non-vanishing hypothesis discharged from
+nonsingularity as in {name}`mulByIntIsogenyOfNeZero`. -/
 -- Not `@[simp]`: `mulByIntIsogenyOfNeZero` is an `abbrev`, so `simp` sees through it to
 -- `degree_mulByIntIsogeny` and `simpNF` rejects the pair as duplicates. It is stated anyway
 -- because this is the classical form of the result, and a caller holding `n ≠ 0` should not

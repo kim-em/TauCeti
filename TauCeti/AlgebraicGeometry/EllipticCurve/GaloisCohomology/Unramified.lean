@@ -12,36 +12,41 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
 import TauCeti.Data.Nat.Cast.IsUnit
 
+set_option doc.verso true
+
 /-!
 # Unramified Kummer classes at integral elliptic models
 
-For a Weierstrass curve over a nonarchimedean local field `K`, the unramified subgroup of
-`H¹(K, E[m])` is the kernel of restriction to inertia (`TauCeti.unramifiedH1`). The
+For a Weierstrass curve over a nonarchimedean local field $`K`, the unramified subgroup of
+$`H^1(K, E[m])` is the kernel of restriction to inertia ({name}`TauCeti.unramifiedH1`). The
 coefficient module uses the separable closure, so inertia is transported from the algebraic closure
-through `TauCeti.absoluteGaloisGroupRestrictEquiv`. When `W` is elliptic and `m ≠ 0`, this
-unramified subgroup is finite of order `#E(K)[m]`.
+through {name}`TauCeti.absoluteGaloisGroupRestrictEquiv`. When $`W` is elliptic and $`m \ne 0`, this
+unramified subgroup is finite of order $`\#E(K)[m]`.
 
-When the chosen equation `W` is integral over `𝒪[K]` with an elliptic integral model (unit
-discriminant), if `m` is prime to the residue characteristic, every Kummer class is unramified.
-Indeed inertia fixes every `m`-division point of a rational point, so the cocycle `σ ↦ σ Q - Q`
-vanishes on inertia. Over any nonarchimedean local field `K` where `(m : 𝓀[K]) ≠ 0` and the
-chosen equation `W` is integral over `𝒪[K]` with unit discriminant, comparing orders with
-`[E(K) : m E(K)] = #E(K)[m]` upgrades this inclusion to equality: the kernel of
-`H¹(G_K, E[m]) → H¹(G_K, E)` equals `W.unramifiedTorsionCohomology m`, and hence
-`(W.kummerMap m hm).range = W.unramifiedTorsionCohomology m`.
+When the chosen equation $`W` is integral over $`\mathcal{O}[K]` with an elliptic integral model
+(unit discriminant), if $`m` is prime to the residue characteristic, every Kummer class is
+unramified. Indeed inertia fixes every $`m`-division point of a rational point, so the cocycle
+$`\sigma \mapsto \sigma Q - Q` vanishes on inertia. Over any nonarchimedean local field $`K` where
+$`(m : \mathcal{k}[K]) \ne 0` and the chosen equation $`W` is integral over $`\mathcal{O}[K]` with
+unit discriminant, comparing orders with $`[E(K) : m E(K)] = \#E(K)[m]` upgrades this inclusion to
+equality: the kernel of $`H^1(G_K, E[m]) \to H^1(G_K, E)` equals
+$`\operatorname{unramifiedTorsionCohomology}(W, m)`, and hence the range of
+{name}`WeierstrassCurve.kummerMap` (applied to $`W`, $`m` and the unit proof hm) equals
+{forward}`WeierstrassCurve.unramifiedTorsionCohomology` of $`W` and $`m`.
 
 Consequently a Selmer class restricts to an unramified class at each nonarchimedean local
 field in its defining family where the base-changed equation is integral with unit discriminant and
-`m` is a residue unit.
+$`m` is a residue unit.
 Unramifiedness is also stable under restriction to any extension of nonarchimedean local fields,
 since the inertia subgroup of the larger field maps into that of the smaller one. This carries the
 local conditions at the places of a number field to the places of a finite extension, such as the
-`m`-division field, as the proof of the finiteness of Selmer groups requires (Silverman X.4.2).
+$`m`-division field, as the proof of the finiteness of Selmer groups requires (Silverman X.4.2).
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.4.1, VIII.1.5 and X.4.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Proposition 3.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.4.1, VIII.1.5 and
+  X.4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Proposition 3.8.
 -/
 
 public section
@@ -55,12 +60,13 @@ open TauCeti TauCeti.ContCohomology ValuativeRel
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (W : WeierstrassCurve K) (m : ℕ)
 
-/-- The unramified classes in `H¹(K, E[m])`: the kernel of restriction to inertia, transported
-to the automorphisms of the separable closure used by `W.TorsionCoeff m`. -/
+/-- The unramified classes in $`H^1(K, E[m])`: the kernel of restriction to inertia, transported
+to the automorphisms of the separable closure used by {lean}`W.TorsionCoeff m`. -/
 def unramifiedTorsionCohomology : AddSubgroup (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)) :=
   unramifiedH1 K (W.TorsionCoeff m)
 
-/-- `unramifiedTorsionCohomology` is `TauCeti.unramifiedH1` on `W.TorsionCoeff m`. -/
+/-- {name}`unramifiedTorsionCohomology` is {name}`TauCeti.unramifiedH1` on {lean}`W.TorsionCoeff m`.
+-/
 theorem unramifiedTorsionCohomology_eq_unramifiedH1 :
     W.unramifiedTorsionCohomology m = unramifiedH1 K (W.TorsionCoeff m) :=
   (rfl)
@@ -74,13 +80,14 @@ theorem mem_unramifiedTorsionCohomology_iff
         (separableClosureInertiaSubgroup K) c = 0 := by
   rw [unramifiedTorsionCohomology_eq_unramifiedH1, mem_unramifiedH1_iff]
 
-/-- For an elliptic curve and `m ≠ 0`, `unramifiedTorsionCohomology` is finite. -/
+/-- For an elliptic curve and $`m \ne 0`, {name}`unramifiedTorsionCohomology` is finite. -/
 instance finite_unramifiedTorsionCohomology [W.IsElliptic] [NeZero m] :
     Finite (W.unramifiedTorsionCohomology m) := by
   rw [unramifiedTorsionCohomology_eq_unramifiedH1]
   infer_instance
 
-/-- **Order of unramified `m`-torsion cohomology**: `#H¹_ur(G_K, E[m]) = #E(K)[m]` for `m ≠ 0`. -/
+/-- *Order of unramified {lean}`m`-torsion cohomology*:
+$`\#H^1_{\mathrm{ur}}(G_K, E[m]) = \#E(K)[m]` for $`m \ne 0`. -/
 theorem natCard_unramifiedTorsionCohomology [DecidableEq K] [W.IsElliptic] [NeZero m] :
     Nat.card (W.unramifiedTorsionCohomology m) =
       Nat.card (AddSubgroup.torsionBy W.toAffine.Point m) := by
@@ -88,10 +95,11 @@ theorem natCard_unramifiedTorsionCohomology [DecidableEq K] [W.IsElliptic] [NeZe
     natCard_unramifiedH1_eq_natCard_H0]
   exact Nat.card_congr (W.baseTorsionEquivInvariants m).symm.toEquiv
 
-/-- **Unramified classes restrict to unramified classes.** For an extension `L/K` of
-nonarchimedean local fields and a `K`-embedding `τ : Kˢ → Lˢ` of separable closures, restriction
-`H¹(K, E[m]) → H¹(L, E[m])` along `τ` sends unramified classes to unramified classes, because the
-inertia subgroup of `L` maps into that of `K`. No reduction hypothesis on `W` is needed. -/
+/-- *Unramified classes restrict to unramified classes.* For an extension $`L/K` of nonarchimedean
+local fields and a {lean}`K`-embedding $`\tau : K^s \to L^s` of separable closures, restriction
+$`H^1(K, E[m]) \to H^1(L, E[m])` along {lean}`τ` sends unramified classes to unramified classes,
+because the inertia subgroup of {lean}`L` maps into that of {lean}`K`. No reduction hypothesis on
+{lean}`W` is needed. -/
 theorem torsionRes_mem_unramifiedTorsionCohomology {L : Type*} [Field L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
     (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
@@ -110,10 +118,10 @@ local instance : W.IsElliptic := by
   infer_instance
 
 variable {W m} in
-/-- When `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model), inertia
-fixes an `m`-division point of a `K`-rational point when `m` is prime to the residue
-characteristic. The action here is on the discrete coefficient module over the separable
-closure. -/
+/-- When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant (an elliptic integral
+model), inertia fixes an {lean}`m`-division point of a {lean}`K`-rational point when {lean}`m` is
+prime to the residue characteristic. The action here is on the discrete coefficient module over the
+separable closure. -/
 theorem smul_pointCoeff_eq_self_of_mem_inertiaSubgroup [DecidableEq K]
     (hm : (m : 𝓀[K]) ≠ 0) {P : W.toAffine.Point} {Q : W.PointCoeff}
     (hQ : m • Q = W.basePointCoeff P) {σ : Gal(AlgebraicClosure K/K)}
@@ -135,9 +143,9 @@ theorem smul_pointCoeff_eq_self_of_mem_inertiaSubgroup [DecidableEq K]
   exact h
 
 variable {W m} in
-/-- When `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model), the
-Kummer cocycle of a division point of a rational point vanishes on inertia when its multiplier is
-prime to the residue characteristic. -/
+/-- When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant (an elliptic integral
+model), the Kummer cocycle of a division point of a rational point vanishes on inertia when its
+multiplier is prime to the residue characteristic. -/
 theorem kummerCocycle_eq_zero_of_mem_inertiaSubgroup [DecidableEq K]
     (hm : (m : 𝓀[K]) ≠ 0) {P : W.toAffine.Point} {Q : W.PointCoeff}
     (hQ : m • Q = W.basePointCoeff P) {σ : Gal(AlgebraicClosure K/K)}
@@ -147,9 +155,9 @@ theorem kummerCocycle_eq_zero_of_mem_inertiaSubgroup [DecidableEq K]
   rw [coe_kummerCocycle, smul_pointCoeff_eq_self_of_mem_inertiaSubgroup hm hQ hσ, sub_self]
   rfl
 
-/-- When `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model), the
-Kummer class of a rational point is unramified when the multiplier is prime to the residue
-characteristic. -/
+/-- When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant (an elliptic integral
+model), the Kummer class of a rational point is unramified when the multiplier is prime to the
+residue characteristic. -/
 theorem kummerMap_mem_unramifiedTorsionCohomology [DecidableEq K]
     (hmres : (m : 𝓀[K]) ≠ 0) (P : W.toAffine.Point) :
     W.kummerMap m (natCast_ne_zero_of_residueField_natCast_ne_zero hmres).isUnit P ∈
@@ -164,9 +172,9 @@ theorem kummerMap_mem_unramifiedTorsionCohomology [DecidableEq K]
     (f := ⟨kummerCocycle hQ, kummerCocycle_mem_Z1 hQ⟩)
     fun _ hσ ↦ kummerCocycle_eq_zero_of_mem_inertiaSubgroup hmres hQ hσ
 
-/-- When `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model) and `m` is
-prime to the residue characteristic, the local Kummer condition is contained in the unramified
-local condition. -/
+/-- When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant (an elliptic integral
+model) and {lean}`m` is prime to the residue characteristic, the local Kummer condition is contained
+in the unramified local condition. -/
 private theorem range_kummerMap_le_unramifiedTorsionCohomology [DecidableEq K]
     (hmres : (m : 𝓀[K]) ≠ 0) :
     (W.kummerMap m (natCast_ne_zero_of_residueField_natCast_ne_zero hmres).isUnit).range ≤
@@ -174,10 +182,10 @@ private theorem range_kummerMap_le_unramifiedTorsionCohomology [DecidableEq K]
   rintro c ⟨P, rfl⟩
   exact W.kummerMap_mem_unramifiedTorsionCohomology m hmres P
 
-/-- When `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model) and `m` is
-prime to the residue characteristic, the kernel of `H¹(G_K, E[m]) → H¹(G_K, E)` is contained in
-`W.unramifiedTorsionCohomology m`. Unlike `range_kummerMap_le_unramifiedTorsionCohomology`, this
-form needs no `DecidableEq K`. -/
+/-- When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant (an elliptic integral
+model) and {lean}`m` is prime to the residue characteristic, the kernel of
+$`H^1(G_K, E[m]) \to H^1(G_K, E)` is contained in {lean}`W.unramifiedTorsionCohomology m`. Unlike
+{name}`range_kummerMap_le_unramifiedTorsionCohomology`, this form needs no {lean}`DecidableEq K`. -/
 private theorem ker_explicitCoeff1_torsionCoeffIncl_le_unramifiedTorsionCohomology
     (hmres : (m : 𝓀[K]) ≠ 0) :
     (explicitCoeff1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) (W.torsionCoeffIncl m)
@@ -186,11 +194,13 @@ private theorem ker_explicitCoeff1_torsionCoeffIncl_le_unramifiedTorsionCohomolo
   rw [← W.range_kummerMap m (natCast_ne_zero_of_residueField_natCast_ne_zero hmres).isUnit]
   exact W.range_kummerMap_le_unramifiedTorsionCohomology m hmres
 
-/-- **When `W` is integral over `𝒪[K]` with unit discriminant and `m` is nonzero in the residue
-field, the local Selmer condition equals unramified cohomology** (Milne, *ADT* I, Proposition 3.8):
-over a nonarchimedean local field `K`, if `W` is integral over `𝒪[K]` with unit discriminant (an
-elliptic integral model) and `(m : 𝓀[K]) ≠ 0`, then
-`ker(H¹(G_K, E[m]) → H¹(G_K, E)) = W.unramifiedTorsionCohomology m`. Needs no `DecidableEq K`. -/
+/-- *When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant and {lean}`m` is
+nonzero in the residue field, the local Selmer condition equals unramified cohomology* (Milne, _ADT_
+I, Proposition 3.8): over a nonarchimedean local field {lean}`K`, if {lean}`W` is integral over
+$`\mathcal{O}[K]` with unit discriminant (an elliptic integral model) and
+$`(m : \mathcal{k}[K]) \ne 0`, then $`\ker(H^1(G_K, E[m]) \to H^1(G_K, E))` equals
+{lean}`W.unramifiedTorsionCohomology m`. Needs no {lean}`DecidableEq K`.
+-/
 theorem ker_explicitCoeff1_torsionCoeffIncl_eq_unramifiedTorsionCohomology
     (hmres : (m : 𝓀[K]) ≠ 0) :
     (explicitCoeff1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) (W.torsionCoeffIncl m)
@@ -209,10 +219,12 @@ theorem ker_explicitCoeff1_torsionCoeffIncl_eq_unramifiedTorsionCohomology
   exact AddSubgroup.eq_of_le_of_card_ge
     (W.ker_explicitCoeff1_torsionCoeffIncl_le_unramifiedTorsionCohomology m hmres) hcard
 
-/-- **When `W` is integral over `𝒪[K]` with unit discriminant and `m` is nonzero in the residue
-field, the local Kummer image equals unramified cohomology** over any nonarchimedean local field
-`K`: if `W` is integral over `𝒪[K]` with unit discriminant (an elliptic integral model) and
-`(m : 𝓀[K]) ≠ 0`, then `(W.kummerMap m _).range = W.unramifiedTorsionCohomology m`. -/
+/-- *When {lean}`W` is integral over $`\mathcal{O}[K]` with unit discriminant and {lean}`m` is
+nonzero in the residue field, the local Kummer image equals unramified cohomology* over any
+nonarchimedean local field {lean}`K`: if {lean}`W` is integral over $`\mathcal{O}[K]` with unit
+discriminant (an elliptic integral model) and $`(m : \mathcal{k}[K]) \ne 0`, then
+$`\operatorname{range}(\operatorname{kummerMap}(W, m)) = \operatorname{unramifiedTorsionCohomology}(W, m)`.
+-/
 theorem range_kummerMap_eq_unramifiedTorsionCohomology [DecidableEq K]
     (hmres : (m : 𝓀[K]) ≠ 0) :
     (W.kummerMap m (natCast_ne_zero_of_residueField_natCast_ne_zero hmres).isUnit).range =
@@ -232,11 +244,12 @@ variable {K : Type*} [Field K] (W : WeierstrassCurve K)
   [ValuativeRel (L i)] [TopologicalSpace (L i)] [IsNonarchimedeanLocalField (L i)]
   [IsIntegral 𝒪[L i] (W⁄(L i))] [(integralModel 𝒪[L i] (W⁄(L i))).IsElliptic]
 
-/-- **Local Selmer condition equals unramified cohomology**: at any nonarchimedean local field
-`L i` in the defining family where the base-changed equation `W⁄(L i)` is integral over `𝒪[L i]`
-with unit discriminant (an elliptic integral model) and `(m : 𝓀[L i]) ≠ 0`, the local condition of
-`W.selmerStructure τ m` at `i` equals `(W⁄(L i)).unramifiedTorsionCohomology m`. No valuation or
-integral-model assumption is made at indices `j ≠ i`. -/
+/-- *Local Selmer condition equals unramified cohomology*: at any nonarchimedean local field
+{lean}`L i` in the defining family where the base-changed equation {lean}`W⁄(L i)` is integral over
+{lean}`𝒪[L i]` with unit discriminant (an elliptic integral model) and {lean}`(m : 𝓀[L i]) ≠ 0`, the
+local condition of {lean}`W.selmerStructure τ m` at {lean}`i` equals
+{lean}`(W⁄(L i)).unramifiedTorsionCohomology m`. No valuation or integral-model assumption is made
+at indices $`j \ne i`. -/
 theorem localCondition_selmerStructure_eq_unramifiedTorsionCohomology {m : ℕ}
     (hmres : (m : 𝓀[L i]) ≠ 0) :
     (W.selmerStructure τ m).localCondition i = (W⁄(L i)).unramifiedTorsionCohomology m := by
@@ -256,7 +269,7 @@ theorem torsionRes_mem_unramifiedTorsionCohomology_of_mem_selmerGroup {m : ℕ}
   rw [AddMonoidHom.mem_ker, ← pointRes_torsionCoeffIncl]
   exact (W.mem_shafarevichTateGroup_iff τ).mp ((W.mem_selmerGroup_iff τ m).mp hc) i
 
-/-! ### Classes unramified outside `S` -/
+/-! ### Classes unramified outside $`S` -/
 
 section Dedekind
 
@@ -268,19 +281,20 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
     SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
   (S : Set (HeightOneSpectrum R)) (m : ℕ)
 
-/-- **The classes of `H¹(G_K, E[m])` unramified outside `S`**: those whose restriction to the
-completion `K_v` along `τ v`, for every prime `v ∉ S`, is unramified, that is, vanishes on the
-inertia subgroup of `K_v`. Here every height-one prime `v ∉ S` is required by `hfinite` to have
-finite residue field `R ⧸ v.asIdeal` (so `K_v` is a nonarchimedean local field); no finiteness is
-required at primes in `S`. -/
+/-- *The classes of $`H^1(G_K, E[m])` unramified outside {lean}`S`*: those whose restriction to the
+completion $`K_v` along $`\tau v`, for every prime $`v \notin S`, is unramified, that is, vanishes
+on the inertia subgroup of $`K_v`. Here every height-one prime $`v \notin S` is required by
+{lean}`hfinite` to have finite residue field the quotient of $`R` by
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` (so $`K_v` is a nonarchimedean local
+field); no finiteness is required at primes in {lean}`S`. -/
 def unramifiedOutsideTorsionCohomology (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal)) :
     AddSubgroup (H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)) :=
   ⨅ (v : HeightOneSpectrum R) (hv : v ∉ S),
     letI : Finite (R ⧸ v.asIdeal) := hfinite v hv
     ((W⁄(v.adicCompletion K)).unramifiedTorsionCohomology m).comap (W.torsionRes (τ v) m)
 
-/-- `unramifiedOutsideTorsionCohomology` is the infimum over `v ∉ S` of the pullbacks along
-`W.torsionRes` of the local unramified torsion cohomology subgroups. -/
+/-- {name}`unramifiedOutsideTorsionCohomology` is the infimum over $`v \notin S` of the pullbacks
+along {name}`torsionRes` of the local unramified torsion cohomology subgroups. -/
 theorem unramifiedOutsideTorsionCohomology_def (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal)) :
     W.unramifiedOutsideTorsionCohomology τ S m hfinite =
       ⨅ (v : HeightOneSpectrum R) (hv : v ∉ S),
@@ -290,8 +304,8 @@ theorem unramifiedOutsideTorsionCohomology_def (hfinite : ∀ v ∉ S, Finite (R
 
 variable {W τ S m}
 
-/-- A class is unramified outside `S` exactly when its restriction to every `K_v` with `v ∉ S`
-is unramified. -/
+/-- A class is unramified outside {lean}`S` exactly when its restriction to every $`K_v` with
+$`v \notin S` is unramified. -/
 @[simp]
 theorem mem_unramifiedOutsideTorsionCohomology_iff
     {hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal)}
@@ -302,7 +316,7 @@ theorem mem_unramifiedOutsideTorsionCohomology_iff
         W.torsionRes (τ v) m c ∈ (W⁄(v.adicCompletion K)).unramifiedTorsionCohomology m := by
   simp only [unramifiedOutsideTorsionCohomology, AddSubgroup.mem_iInf, AddSubgroup.mem_comap]
 
-/-- Enlarging the exceptional set `S` enlarges `unramifiedOutsideTorsionCohomology`. -/
+/-- Enlarging the exceptional set {lean}`S` enlarges {name}`unramifiedOutsideTorsionCohomology`. -/
 theorem unramifiedOutsideTorsionCohomology_mono {T : Set (HeightOneSpectrum R)} (hST : S ⊆ T)
     (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal)) :
     W.unramifiedOutsideTorsionCohomology τ S m hfinite ≤
@@ -310,11 +324,13 @@ theorem unramifiedOutsideTorsionCohomology_mono {T : Set (HeightOneSpectrum R)} 
   fun _ hc ↦ mem_unramifiedOutsideTorsionCohomology_iff.2 fun v hv ↦
     mem_unramifiedOutsideTorsionCohomology_iff.1 hc v (fun hvS ↦ hv (hST hvS))
 
-/-- **Selmer classes are unramified outside `S` under the local hypotheses below.** If every
-height-one prime `v ∉ S` has finite residue field `R ⧸ v.asIdeal` (no finiteness is required at
-primes in `S`), the base-changed equation `W⁄K_v` is integral over `𝒪[K_v]` with an elliptic
-integral model at every prime `v ∉ S`, and no prime outside `S` divides `m`, then every class of
-the `m`-Selmer group relative to the completions `K_v` is unramified outside `S`. -/
+/-- *Selmer classes are unramified outside {lean}`S` under the local hypotheses below.* If every
+height-one prime $`v \notin S` has finite residue field the quotient of $`R` by
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` (no finiteness is required at primes in
+{lean}`S`), the base-changed equation $`W/K_v` is integral over $`\mathcal{O}[K_v]` with an elliptic
+integral model at every prime $`v \notin S`, and no prime outside {lean}`S` divides {lean}`m`, then
+every class of the {lean}`m`-Selmer group relative to the completions $`K_v` is unramified outside
+{lean}`S`. -/
 theorem selmerGroup_le_unramifiedOutsideTorsionCohomology
     (hfinite : ∀ v ∉ S, Finite (R ⧸ v.asIdeal))
     (hgood : ∀ v ∉ S, ∃ _ : IsIntegral 𝒪[v.adicCompletion K] (W⁄(v.adicCompletion K)),

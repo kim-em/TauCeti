@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.
 -- Proof-only: `E[N](F) → E[N](K)` is bijective over separably closed fields.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
 
+set_option doc.verso true
+
 /-!
 # The Weil pairing under change of field
 
@@ -36,7 +38,7 @@ of `T` and of `O`, and the divisor of a function supported on rational points is
 `f^* g` has divisor `[N]^* (f T) - [N]^* (O)`. As `f^*` intertwines translation by `S` with
 translation by `f S`,
 
-    e_N(f S, f T) = τ_{f S} (f^* g) / f^* g = f^* (τ_S g / g) = f (e_N(S, T)).
+$$`e_N(f(S), f(T)) = \tau_{f(S)}(f^* g) / f^* g = f^*(\tau_S g / g) = f(e_N(S, T)).`$$
 
 ## Main results
 
@@ -49,7 +51,7 @@ translation by `f S`,
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.
 -/
 
 public section
@@ -66,9 +68,9 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq F] [DecidableEq K] (W : 
 variable [W.IsElliptic] [IsSepClosed F] [IsSepClosed K]
 
 omit [DecidableEq K] in
-/-- **The divisor `[n]^* (T) - [n]^* (O)` is carried along `f`**: if `g` is a function on `W` with
-that divisor, then its image on `W.map f` has divisor `[n]^* (f T) - [n]^* (O)`, for an
-`n`-torsion point `T` and `n` invertible. -/
+/-- *The divisor $`[n]^*(T) - [n]^*(O)` is carried along {lean}`f`*: if {lean}`g` is a function on
+{lean}`W` with that divisor, then its image on {lean}`W.map f` has divisor
+$`[n]^*(f(T)) - [n]^*(O)`, for an {lean}`n`-torsion point {lean}`T` and {lean}`n` invertible. -/
 theorem principal_map_eq_weilPairingDivisor {n : ℤ} (hchar : (n : F) ≠ 0)
     {T : W.toAffine.Point} (hT : n • T = 0) {hψ : psiFunctionField W n ≠ 0}
     {hψ' : psiFunctionField (W.map f) n ≠ 0} {g : W.toAffine.FunctionFieldˣ}
@@ -105,9 +107,9 @@ theorem principal_map_eq_weilPairingDivisor {n : ℤ} (hchar : (n : F) ≠ 0)
     refine ⟨S, ?_, by simpa using congrArg Subtype.val hS⟩
     simp [s₀]
 
-/-- **The Weil pairing is functorial under change of field** (Silverman III.8.1): for a
-homomorphism `f` of separably closed fields and `N` invertible,
-`e_N(f S, f T) = f (e_N(S, T))`. -/
+/-- *The Weil pairing is functorial under change of field* (Silverman III.8.1): for a
+homomorphism {lean}`f` of separably closed fields and {lean}`N` invertible,
+$`e_N(f S, f T) = f (e_N(S, T))`. -/
 @[simp]
 theorem weilPairing_torsionMapAlong (N : ℕ) [NeZero N] (hN : (N : F) ≠ 0)
     (S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)) :

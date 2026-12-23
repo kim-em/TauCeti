@@ -11,40 +11,46 @@ public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 -- Proof-only: the general Kummer character, and `F` integrally closed in `F(W)`.
 import TauCeti.FieldTheory.Kummer.Character
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer character of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over a field `F`, and `g` a nonzero function on
-`W₁` whose `n`-th power is pulled back along `φ`. The translations by the points of `ker φ` fix
-every pulled-back function, so each of them moves `g` by an `n`-th root of unity, and these roots
-of unity are constants because `F` is integrally closed in `F(W₁)`. The resulting homomorphism
-`S ↦ τ_S g / g` from `ker φ` to the `n`-th roots of unity of `F` is the Kummer character of `g`.
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over a field $`F`, and $`g` a nonzero
+function on $`W_1` whose $`n`-th power is pulled back along $`\varphi`. The translations by the
+points of $`\ker \varphi` fix every pulled-back function, so each of them moves $`g` by an $`n`-th
+root of unity, and these roots of unity are constants because $`F` is integrally closed in
+$`F(W_1)`. The resulting homomorphism $`S \mapsto \tau_S g / g` from $`\ker \varphi` to the $`n`-th
+roots of unity of $`F` is the Kummer character of $`g`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.kummerCharacter`: the character `S ↦ τ_S g / g` of `ker φ`.
+* {forward}`TauCeti.Isogeny.kummerCharacter`: the character $`S \mapsto \tau_S g / g` of
+  $`\ker \varphi`.
 
 ## Main results
 
-* `TauCeti.Isogeny.algebraMap_kummerCharacter`: its value at `S`, read in `F(W₁)`, is
-  `τ_S g / g`.
-* `TauCeti.Isogeny.kummerCharacter_mul`: it is multiplicative in `g`.
-* `TauCeti.Isogeny.kummerCharacter_eq_one_iff`: it is trivial exactly when `g` is fixed by the
-  translations by `ker φ`; in particular it is trivial on a pulled-back function
-  (`TauCeti.Isogeny.kummerCharacter_eq_one_of_mem_fieldRange`).
-* `TauCeti.Isogeny.kummerCharacter_eq_of_principal_eq`: it depends on `g` only through its
+* {forward}`TauCeti.Isogeny.algebraMap_kummerCharacter`: its value at $`S`, read in $`F(W_1)`, is
+  $`\tau_S g / g`.
+* {forward}`TauCeti.Isogeny.kummerCharacter_mul`: it is multiplicative in $`g`.
+* {forward}`TauCeti.Isogeny.kummerCharacter_eq_one_iff`: it is trivial exactly when $`g` is fixed by
+  the translations by $`\ker \varphi`; in particular it is trivial on a pulled-back function
+  ({forward}`TauCeti.Isogeny.kummerCharacter_eq_one_of_mem_fieldRange`).
+* {forward}`TauCeti.Isogeny.kummerCharacter_eq_of_principal_eq`: it depends on $`g` only through its
   divisor, two functions with the same divisor differing by a constant; so does the condition
-  that `gⁿ` be a pullback (`TauCeti.Isogeny.pow_mem_fieldRange_of_principal_eq`).
+  that $`g^n` be a pullback ({forward}`TauCeti.Isogeny.pow_mem_fieldRange_of_principal_eq`).
 
-In Silverman's construction (AEC III.8.1), for `T ∈ E[N]` one takes `g_T` with
-`g_T^N = [N]^* f_T`, where `div f_T = N (T) - N (O)`, and sets `e_N(S, T) = τ_S g_T / g_T`. That is
-this character, at `φ = [N]`, `n = N` and `g = g_T`, evaluated at `S`; its multiplicativity in `S`
-is the bilinearity of the pairing in its first variable.
+In Silverman's construction (AEC III.8.1), for $`T \in E[N]` one takes $`g_T` with
+$`g_T^N = [N]^* f_T`, where $`\operatorname{div}(f_T) = N(T) - N(O)`, and sets
+$`e_N(S, T) = \tau_S g_T / g_T`. That is this character, at $`\varphi = [N]`, $`n = N` and
+$`g = g_T`, evaluated at $`S`; its multiplicativity in $`S` is the bilinearity of the pairing in its
+first variable.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.
 -/
 
 public section
@@ -68,9 +74,9 @@ private theorem kerTranslationHom_apply (S : Multiplicative φ.ker) :
     kerTranslationHom φ S = translation W₁ (Multiplicative.toAdd S : φ.ker) := by
   simp [kerTranslationHom]
 
-/-- **The Kummer character of an isogeny**: for a unit `g` of `F(W₁)` whose `n`-th power is pulled
-back along `φ`, the homomorphism `S ↦ τ_S g / g` from `ker φ` to the `n`-th roots of unity of
-`F`. -/
+/-- *The Kummer character of an isogeny*: for a unit {lean}`g` of $`F(W_1)` whose {lean}`n`-th power
+is pulled back along {lean}`φ`, the homomorphism $`S \mapsto \tau_S g / g` from {lean}`ker φ` to the
+{lean}`n`-th roots of unity of {lean}`F`. -/
 noncomputable def kummerCharacter (g : W₁.FunctionFieldˣ)
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange) :
     Multiplicative φ.ker →* rootsOfUnity n F :=
@@ -81,7 +87,7 @@ noncomputable def kummerCharacter (g : W₁.FunctionFieldˣ)
 
 variable {φ n}
 
-/-- **The value of the Kummer character**, read in `F(W₁)`: `τ_S g / g`. -/
+/-- *The value of the Kummer character*, read in $`F(W_1)`: $`\tau_S g / g`. -/
 @[simp]
 theorem algebraMap_kummerCharacter {g : W₁.FunctionFieldˣ}
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange) (S : Multiplicative φ.ker) :
@@ -89,8 +95,8 @@ theorem algebraMap_kummerCharacter {g : W₁.FunctionFieldˣ}
       translation W₁ (Multiplicative.toAdd S : φ.ker) g / g := by
   rw [kummerCharacter, MonoidHom.algebraMap_kummerCharacter, kerTranslationHom_apply]
 
-/-- **The Kummer character is multiplicative in `g`**; `(g h)ⁿ = gⁿ hⁿ` is pulled back when both
-factors are. -/
+/-- *The Kummer character is multiplicative in {lean}`g`*; $`(g h)^n = g^n h^n` is pulled back when
+both factors are. -/
 theorem kummerCharacter_mul {g h : W₁.FunctionFieldˣ}
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange)
     (hh : (h : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange) :
@@ -98,7 +104,7 @@ theorem kummerCharacter_mul {g h : W₁.FunctionFieldˣ}
       φ.kummerCharacter n g hg * φ.kummerCharacter n h hh :=
   MonoidHom.kummerCharacter_mul _ _
 
-/-- **The Kummer character is trivial exactly when the kernel translations fix `g`.** -/
+/-- *The Kummer character is trivial exactly when the kernel translations fix {lean}`g`.* -/
 theorem kummerCharacter_eq_one_iff {g : W₁.FunctionFieldˣ}
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange) :
     φ.kummerCharacter n g hg = 1 ↔ (g : W₁.FunctionField) ∈ translationFixedField W₁ φ.ker := by
@@ -107,7 +113,7 @@ theorem kummerCharacter_eq_one_iff {g : W₁.FunctionFieldˣ}
   exact ⟨fun h S hS ↦ h (Multiplicative.ofAdd ⟨S, hS⟩), fun h S ↦ h _
       (Multiplicative.toAdd S).property⟩
 
-/-- **The Kummer character of a pulled-back function is trivial**: the kernel translations fix
+/-- *The Kummer character of a pulled-back function is trivial*: the kernel translations fix
 every pullback. -/
 theorem kummerCharacter_eq_one_of_mem_fieldRange {g : W₁.FunctionFieldˣ}
     (hmem : (g : W₁.FunctionField) ∈ φ.fieldPullback.fieldRange) :
@@ -116,8 +122,8 @@ theorem kummerCharacter_eq_one_of_mem_fieldRange {g : W₁.FunctionFieldˣ}
     ((mem_translationFixedField_iff _ _).mpr fun _ hS ↦ mem_ker_iff.mp hS _ hmem)
 
 omit [DecidableEq F] [NeZero n] in
-/-- **Whether `gⁿ` is pulled back along `φ` depends only on the divisor of `g`**: two functions
-with the same divisor differ by a constant, and the constants are pullbacks. -/
+/-- *Whether $`g^n` is pulled back along {lean}`φ` depends only on the divisor of {lean}`g`*: two
+functions with the same divisor differ by a constant, and the constants are pullbacks. -/
 theorem pow_mem_fieldRange_of_principal_eq {g g' : W₁.FunctionFieldˣ}
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange)
     (h : Divisor.principal W₁.isFunctionField g = Divisor.principal W₁.isFunctionField g') :
@@ -127,8 +133,8 @@ theorem pow_mem_fieldRange_of_principal_eq {g g' : W₁.FunctionFieldˣ}
   rw [hc, mul_pow, ← map_pow]
   exact mul_mem (IntermediateField.algebraMap_mem _ _) hg
 
-/-- **The Kummer character depends on `g` only through its divisor**: two functions with the same
-divisor differ by a constant, which every translation fixes. -/
+/-- *The Kummer character depends on {lean}`g` only through its divisor*: two functions with the
+same divisor differ by a constant, which every translation fixes. -/
 theorem kummerCharacter_eq_of_principal_eq {g g' : W₁.FunctionFieldˣ}
     (hg : (g : W₁.FunctionField) ^ n ∈ φ.fieldPullback.fieldRange)
     (h : Divisor.principal W₁.isFunctionField g = Divisor.principal W₁.isFunctionField g') :

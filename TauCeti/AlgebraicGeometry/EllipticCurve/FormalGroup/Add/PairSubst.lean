@@ -7,100 +7,132 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chord construction along an arbitrary pair of parameters
 
-`FormalGroup/Chord.lean` builds the chord data — the slope `λ`, the intercept `ν`, the third
-root `z₃` and the addition series `F` — as two-variable series in `MvPowerSeries (Unit ⊕ Unit) O`,
-and states their defining identities in the two variables themselves. This file substitutes an
-**arbitrary pair** `(q₁, q₂)` of series with vanishing constant coefficient for those variables,
-and carries each identity across.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Chord` builds the chord data — the
+slope $`\lambda`, the intercept $`\nu`, the third root $`z_3` and the addition series $`F` — as
+two-variable series in {forward_lean}`MvPowerSeries (Unit ⊕ Unit) O`, and states their defining
+identities in the two variables themselves. This file substitutes an *arbitrary pair* $`(q_1, q_2)`
+of series with vanishing constant coefficient for those variables, and carries each identity across.
 
-`FormalGroup/Add/Inverse.lean` already does this for the one pair `(z, ι(z))`. Its versions are
-this file's, specialized; see the Provenance note there.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Inverse` already does this
+for the one pair $`(z, \iota(z))`. Its versions are this file's, specialized; see the Provenance
+note there.
 
 ## Main results
 
-* `WeierstrassCurve.subst_pair_toMvPowerSeries_inl`,
-  `WeierstrassCurve.subst_pair_toMvPowerSeries_inr`: the one-variable `w`-expansion, embedded in
-  either variable, becomes `w(q₁)` respectively `w(q₂)`.
-* `WeierstrassCurve.subst_pair_formalSlope_mul`: `λ(q₁, q₂) * (q₂ - q₁) = w(q₂) - w(q₁)`.
-* `WeierstrassCurve.subst_pair_formalThirdRoot_formalW`: the `w`-expansion at the third root
-  is the chord line read there.
-* `WeierstrassCurve.subst_pair_thirdRootDenom_mul`: Vieta's denominator stays a unit at the
-  pair, and `WeierstrassCurve.subst_pair_thirdRootDenom_ne_zero`: in particular it is nonzero.
-* `WeierstrassCurve.subst_pair_formalThirdRoot_relation`: the defining relation of `z₃` at
-  the pair, with that inverse cleared.
-* `WeierstrassCurve.constantCoeff_subst_pair_formalThirdRoot`: the third root at the pair again
-  vanishes at the origin, so it is itself a legitimate parameter.
-* `WeierstrassCurve.subst_pair_formalAdd`: the addition series at the pair is the formal inverse
-  read at `z₃`.
-* `WeierstrassCurve.subst_pair_formalW_formalAdd`: the `w`-expansion at the addition series,
-  `w(F(q₁, q₂)) = -(w(z₃) * u(z₃)⁻¹)`.
-* `WeierstrassCurve.subst_pair_formalInverseDenom_mul`,
-  `WeierstrassCurve.subst_pair_formalInverseDenom_eq`: the denominator of the formal inverse,
-  read at `z₃`, is a unit and equals `1 - a₁ z₃ - a₃ w(z₃)`.
-* `WeierstrassCurve.subst_pair_formalAdd_eq`: the addition series written out,
-  `F(q₁, q₂) = -(z₃ * u(z₃)⁻¹)`.
-* `WeierstrassCurve.subst_pair_formalIntercept_eq_inl`,
-  `WeierstrassCurve.subst_pair_formalIntercept_eq_inr`: the chord's intercept at the pair, read
-  from either of the two points.
-* `WeierstrassCurve.subst_pair_formalIntercept_mul_sub`: the cross combination
-  `q₁ w(q₂) - q₂ w(q₁) = ν(q₁, q₂) * (q₁ - q₂)`, which is what the two readings buy.
-* `WeierstrassCurve.subst_pair_formalThirdRoot_ne_zero`: a nonzero intercept forces a nonzero
-  third root.
+* {forward}`WeierstrassCurve.subst_pair_toMvPowerSeries_inl`,
+  {forward}`WeierstrassCurve.subst_pair_toMvPowerSeries_inr`: the one-variable $`w`-expansion,
+  embedded in either variable, becomes $`w(q_1)` respectively $`w(q_2)`.
+* {forward}`WeierstrassCurve.subst_pair_formalSlope_mul`:
+  $`\lambda(q_1, q_2) \cdot (q_2 - q_1) = w(q_2) - w(q_1)`.
+* {forward}`WeierstrassCurve.subst_pair_formalThirdRoot_formalW`: the $`w`-expansion at the third
+  root is the chord line read there.
+* {forward}`WeierstrassCurve.subst_pair_thirdRootDenom_mul`: Vieta's denominator stays a unit at the
+  pair, and {forward}`WeierstrassCurve.subst_pair_thirdRootDenom_ne_zero`: in particular it is
+  nonzero.
+* {forward}`WeierstrassCurve.subst_pair_formalThirdRoot_relation`: the defining relation of $`z_3`
+  at the pair, with that inverse cleared.
+* {forward}`WeierstrassCurve.constantCoeff_subst_pair_formalThirdRoot`: the third root at the pair
+  again vanishes at the origin, so it is itself a legitimate parameter.
+* {forward}`WeierstrassCurve.subst_pair_formalAdd`: the addition series at the pair is the formal
+  inverse read at $`z_3`.
+* {forward}`WeierstrassCurve.subst_pair_formalW_formalAdd`: the $`w`-expansion at the addition
+  series, $`w(F(q_1, q_2)) = -(w(z_3) \cdot u(z_3)^{-1})`.
+* {forward}`WeierstrassCurve.subst_pair_formalInverseDenom_mul`,
+  {forward}`WeierstrassCurve.subst_pair_formalInverseDenom_eq`: the denominator of the formal
+  inverse, read at $`z_3`, is a unit and equals $`1 - a_1 z_3 - a_3 w(z_3)`.
+* {forward}`WeierstrassCurve.subst_pair_formalAdd_eq`: the addition series written out,
+  $`F(q_1, q_2) = -(z_3 \cdot u(z_3)^{-1})`.
+* {forward}`WeierstrassCurve.subst_pair_formalIntercept_eq_inl`,
+  {forward}`WeierstrassCurve.subst_pair_formalIntercept_eq_inr`: the chord's intercept at the pair,
+  read from either of the two points.
+* {forward}`WeierstrassCurve.subst_pair_formalIntercept_mul_sub`: the cross combination
+  $`q_1 w(q_2) - q_2 w(q_1) = \nu(q_1, q_2) \cdot (q_1 - q_2)`, which is what the two readings buy.
+* {forward}`WeierstrassCurve.subst_pair_formalThirdRoot_ne_zero`: a nonzero intercept forces a
+  nonzero third root.
 
 ## Implementation notes
 
-The pair is the family `MvPowerSeries.pairSubstitution q₁ q₂` on `Unit ⊕ Unit`.
-`Add/Inverse.lean` keeps its own spelling of the pair `(z, ι(z))` and reaches these lemmas
-through its private `invPair_eq` bridge.
+The pair is the family {forward_lean}`MvPowerSeries.pairSubstitution q₁ q₂` on {lean}`Unit ⊕ Unit`.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Inverse` keeps its own
+spelling of the pair $`(z, \iota(z))` and reaches these lemmas through its private
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Inverse")}`WeierstrassCurve.invPair_eq`
+bridge.
 
-Two of Stoll's helpers in this range are not ported, because this repository already has them in
-a more general form. His `subst_pair_rename`, which pushes the substitution through the
-one-variable-into-two-variable embedding, is Mathlib's `PowerSeries.subst_toMvPowerSeries`
-composed with `Sum.elim_inl`/`Sum.elim_inr` — this repository builds the two-variable series with
-`PowerSeries.toMvPowerSeries` where the source uses `MvPowerSeries.rename`. His
-`subst_wSeries_fix`, that `w` composed with any parameter solves the `w`-equation, is
-`WeierstrassCurve.subst_formalW_wEquation` in `FormalGroup/WExpansion.lean`, stated there over an
+Two of Stoll's helpers in this range are not ported, because this repository already has them in a
+more general form. His lemma pushing the pair substitution through renaming, which pushes the
+substitution through the one-variable-into-two-variable embedding, is Mathlib's
+{name}`PowerSeries.subst_toMvPowerSeries` composed with {name}`Sum.elim_inl`/{name}`Sum.elim_inr` —
+this repository builds the two-variable series with {name}`PowerSeries.toMvPowerSeries` where the
+source uses {name}`MvPowerSeries.rename`. His $`w`-series fixed-point lemma, that $`w` composed with
+any parameter solves the $`w`-equation, is {name}`WeierstrassCurve.subst_formalW_wEquation` in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.WExpansion`, stated there over an
 arbitrary algebra.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0) at commit
-`66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`,
-`EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean`, declarations `hasSubst_pair`,
-`pair_slope_identity`, `pair_A_mul` and `pair_T₃_relation`, together with `pair_online`
-from `EllipticCurves/WeierstrassFormalGroup/GroupLaw.lean`.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea],
+[EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean][ThirdPoint], declarations
+{name (full := MvPowerSeries.hasSubst_pair)}`hasSubst_pair`, the pair slope identity, the pair
+$`A`-multiplication lemma and the pair $`T_3` relation, together with the pair on-line lemma from
+[EllipticCurves/WeierstrassFormalGroup/GroupLaw.lean][GroupLaw].
 
-The source's `slopeSeries`, `interceptSeries` and `wSeries` are `formalSlope`, `formalIntercept`
-and `formalW` here, continuing the renaming this repository applies to that development, so
-`pair_slope_identity` and `pair_online` are `subst_pair_formalSlope_mul` and
-`subst_pair_formalThirdRoot_formalW`.
-Stoll's `A` for Vieta's denominator is `formalThirdRootDenom` here, so `pair_A_mul` and
-`pair_T₃_relation` are `subst_pair_thirdRootDenom_mul` and
-`subst_pair_formalThirdRoot_relation`.
+The source's slope series, intercept series and $`w`-series are
+{name (full := WeierstrassCurve.formalSlope)}`formalSlope`,
+{name (full := WeierstrassCurve.formalIntercept)}`formalIntercept` and
+{name (full := WeierstrassCurve.formalW)}`formalW` here, continuing the renaming this repository
+applies to that development, so the pair slope identity and the pair on-line lemma are
+{forward (full := WeierstrassCurve.subst_pair_formalSlope_mul)}`subst_pair_formalSlope_mul` and
+{forward (full := WeierstrassCurve.subst_pair_formalThirdRoot_formalW)}`subst_pair_formalThirdRoot_formalW`.
+Stoll's $`A` for Vieta's denominator is the third-root denominator series here, so the pair
+$`A`-multiplication lemma and the pair $`T_3` relation are
+{forward (full := WeierstrassCurve.subst_pair_thirdRootDenom_mul)}`subst_pair_thirdRootDenom_mul`
+and
+{forward (full := WeierstrassCurve.subst_pair_formalThirdRoot_relation)}`subst_pair_formalThirdRoot_relation`.
 
-Also from that file, `pair_thirdRoot_constantCoeff` is
-`constantCoeff_subst_pair_formalThirdRoot` and `pair_wF` is `subst_pair_formalW_formalAdd`.
-The source's `pair_F_comp` needs no counterpart of its own: it says the addition series at the
-pair is the inverse series read at the third root, which here is `formalAdd`'s *definition*
-(`Add/Series.lean`) pushed through the substitution, and that is `subst_pair_formalAdd`.
+Also from that file, the pair third-root constant-coefficient lemma is
+{forward (full := WeierstrassCurve.constantCoeff_subst_pair_formalThirdRoot)}`constantCoeff_subst_pair_formalThirdRoot`
+and the pair $`w(F)` lemma is
+{forward (full := WeierstrassCurve.subst_pair_formalW_formalAdd)}`subst_pair_formalW_formalAdd`. The
+source's pair $`F`-composition lemma needs no counterpart of its own: it says the addition series at
+the pair is the inverse series read at the third root, which here is
+{name (full := WeierstrassCurve.formalAdd)}`formalAdd`'s _definition_
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Series`) pushed through the
+substitution, and that is
+{forward (full := WeierstrassCurve.subst_pair_formalAdd)}`subst_pair_formalAdd`.
 
-**A naming trap worth recording, since the rename map above invites the wrong reading.** Stoll's
-`uSeries` (`Chord.lean:351`, `1 - a₁ z - a₃ w`) is `formalInverseDenom` here
-(`FormalGroup/Inverse.lean`), **not** `formalU`. This repository's `formalU` is a different
-series — the unit part of the `w`-expansion, `w = z³ u`. Anything ported from the source's `u`
-lemmas must target `formalInverseDenom`.
+*A naming trap worth recording, since the rename map above invites the wrong reading.* Stoll's
+$`u`-series ([Chord.lean:351][Chord-351], $`1 - a_1 z - a_3 w`) is
+{name (full := WeierstrassCurve.formalInverseDenom)}`formalInverseDenom` here
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Inverse`), *not*
+{name (full := WeierstrassCurve.formalU)}`formalU`. This repository's
+{name (full := WeierstrassCurve.formalU)}`formalU` is a different series — the unit part of the
+$`w`-expansion, $`w = z^3 u`. Anything ported from the source's $`u` lemmas must target
+{name (full := WeierstrassCurve.formalInverseDenom)}`formalInverseDenom`.
 
-The source's `pair_intercept_identity₁` and `pair_intercept_identity₂` are
-`subst_pair_formalIntercept_eq_inl` and `subst_pair_formalIntercept_eq_inr` here.
+The source's first pair intercept identity and second pair intercept identity are
+{forward (full := WeierstrassCurve.subst_pair_formalIntercept_eq_inl)}`subst_pair_formalIntercept_eq_inl`
+and
+{forward (full := WeierstrassCurve.subst_pair_formalIntercept_eq_inr)}`subst_pair_formalIntercept_eq_inr`
+here.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[ThirdPoint]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/ThirdPoint.lean
+[GroupLaw]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/GroupLaw.lean
+[Chord-351]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Chord.lean#L351
 -/
 
 public section
@@ -112,7 +144,7 @@ open MvPowerSeries
 variable {O : Type*} [CommRing O] (W : WeierstrassCurve O)
 variable {σ : Type*} {q₁ q₂ : MvPowerSeries σ O}
 
-/-- The `w`-expansion in the first parameter becomes `w(q₁)`. -/
+/-- The $`w`-expansion in the first parameter becomes $`w(q_1)`. -/
 @[simp]
 theorem subst_pair_toMvPowerSeries_inl (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
@@ -120,7 +152,7 @@ theorem subst_pair_toMvPowerSeries_inl (h₁ : constantCoeff q₁ = 0)
       ((formalW W).toMvPowerSeries (Sum.inl ())) = PowerSeries.subst q₁ (formalW W) := by
   rw [PowerSeries.subst_toMvPowerSeries (hasSubst_pair h₁ h₂), pairSubstitution, Sum.elim_inl]
 
-/-- The `w`-expansion in the second parameter becomes `w(q₂)`. -/
+/-- The $`w`-expansion in the second parameter becomes $`w(q_2)`. -/
 @[simp]
 theorem subst_pair_toMvPowerSeries_inr (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
@@ -130,8 +162,8 @@ theorem subst_pair_toMvPowerSeries_inr (h₁ : constantCoeff q₁ = 0)
 
 /-! ### The chord through the two parametrized points -/
 
-/-- The defining property of the slope, read at the pair `(q₁, q₂)`:
-`λ(q₁, q₂) * (q₂ - q₁) = w(q₂) - w(q₁)`. -/
+/-- The defining property of the slope, read at the pair $`(q_1, q_2)`:
+$`\lambda(q_1, q_2) \cdot (q_2 - q_1) = w(q_2) - w(q_1)`. -/
 theorem subst_pair_formalSlope_mul (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (pairSubstitution q₁ q₂)
         (formalSlope W) * (q₂ - q₁) =
@@ -146,7 +178,7 @@ theorem subst_pair_formalSlope_mul (h₁ : constantCoeff q₁ = 0) (h₂ : const
 
 /-! ### The third point of the chord lies on the curve -/
 
-/-- The on-line identity at the pair `(q₁, q₂)`: reading the `w`-expansion at the third root
+/-- The on-line identity at the pair $`(q_1, q_2)`: reading the $`w`-expansion at the third root
 gives the chord line read there. -/
 theorem subst_pair_formalThirdRoot_formalW (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalThirdRoot W)) (formalW W) =
@@ -163,8 +195,8 @@ theorem subst_pair_formalThirdRoot_formalW (h₁ : constantCoeff q₁ = 0) (h₂
 
 /-! ### Vieta's denominator and the third-root relation -/
 
-/-- Vieta's denominator, read at the pair `(q₁, q₂)`, is still a unit: it times its `invOfUnit`
-is `1`. -/
+/-- Vieta's denominator, read at the pair $`(q_1, q_2)`, is still a unit: it times its
+{name}`invOfUnit` is $`1`. -/
 theorem subst_pair_thirdRootDenom_mul (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     (1 + C W.a₂ *
         subst (pairSubstitution q₁ q₂)
@@ -186,7 +218,7 @@ theorem subst_pair_thirdRootDenom_mul (h₁ : constantCoeff q₁ = 0) (h₂ : co
   exact h
 
 /-- Vieta's denominator at the pair is nonzero, because it has an explicit inverse. Over a
-nontrivial base this is immediate from `subst_pair_thirdRootDenom_mul`; no coefficient
+nontrivial base this is immediate from {name}`subst_pair_thirdRootDenom_mul`; no coefficient
 computation is needed. -/
 theorem subst_pair_thirdRootDenom_ne_zero [Nontrivial O] (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
@@ -204,7 +236,7 @@ theorem subst_pair_thirdRootDenom_ne_zero [Nontrivial O] (h₁ : constantCoeff q
   rw [h, zero_mul] at hmul
   exact zero_ne_one hmul
 
-/-- The defining relation of the third root at the pair `(q₁, q₂)`, with the inverse of Vieta's
+/-- The defining relation of the third root at the pair $`(q_1, q_2)`, with the inverse of Vieta's
 denominator eliminated. -/
 theorem subst_pair_formalThirdRoot_relation (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
@@ -264,7 +296,7 @@ theorem subst_pair_formalThirdRoot_relation (h₁ : constantCoeff q₁ = 0)
 
 /-! ### The third root as a parameter in its own right -/
 
-/-- The third root, read at the pair `(q₁, q₂)`, again has vanishing constant coefficient, so it
+/-- The third root, read at the pair $`(q_1, q_2)`, again has vanishing constant coefficient, so it
 is itself a legitimate parameter to substitute into a one-variable series. -/
 @[simp]
 theorem constantCoeff_subst_pair_formalThirdRoot (h₁ : constantCoeff q₁ = 0)
@@ -274,8 +306,8 @@ theorem constantCoeff_subst_pair_formalThirdRoot (h₁ : constantCoeff q₁ = 0)
   constantCoeff_subst_eq_zero (hasSubst_pair h₁ h₂) (by rintro (j | j) <;> simpa)
     (constantCoeff_formalThirdRoot W)
 
-/-- The addition series, read at the pair `(q₁, q₂)`, again has vanishing constant coefficient, so
-a bracketed sum is itself a legitimate parameter — which is what lets an associativity argument
+/-- The addition series, read at the pair $`(q_1, q_2)`, again has vanishing constant coefficient,
+so a bracketed sum is itself a legitimate parameter — which is what lets an associativity argument
 feed one bracketed sum into another. -/
 @[simp]
 theorem constantCoeff_subst_pair_formalAdd (h₁ : constantCoeff q₁ = 0)
@@ -285,25 +317,26 @@ theorem constantCoeff_subst_pair_formalAdd (h₁ : constantCoeff q₁ = 0)
   constantCoeff_subst_eq_zero (hasSubst_pair h₁ h₂) (by rintro (j | j) <;> simpa)
     (constantCoeff_formalAdd W)
 
-/-- The addition series at the pair `(q₁, q₂)` is the formal inverse read at the third root
-`z₃(q₁, q₂)`.
+/-- The addition series at the pair $`(q_1, q_2)` is the formal inverse read at the third root
+$`z_3(q_1, q_2)`.
 
-This is `formalAdd_def` pushed through the pair substitution, and it is the bridge that turns any
-one-variable identity about `formalInverse` into a statement about the group law at the pair. -/
+This is {name}`formalAdd_def` pushed through the pair substitution, and it is the bridge that turns
+any one-variable identity about {name}`formalInverse` into a statement about the group law at the
+pair. -/
 theorem subst_pair_formalAdd (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (pairSubstitution q₁ q₂) (formalAdd W) =
       subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalThirdRoot W))
           (formalInverse W) := by
   rw [formalAdd_def, subst_comp_subst_apply (hasSubst_formalThirdRoot W) (hasSubst_pair h₁ h₂)]
 
-/-- The `w`-expansion at the addition series, read at the pair `(q₁, q₂)`:
-`w(F(q₁, q₂)) = -(w(z₃) * u(z₃)⁻¹)`, where `z₃ = z₃(q₁, q₂)` is the third root and `u` is
-`formalInverseDenom`, the denominator of the formal inverse.
+/-- The $`w`-expansion at the addition series, read at the pair $`(q_1, q_2)`:
+$`w(F(q_1, q_2)) = -(w(z_3) \cdot u(z_3)^{-1})`, where $`z_3 = z_3(q_1, q_2)` is the third root and
+$`u` is {name}`formalInverseDenom`, the denominator of the formal inverse.
 
-This is the one-variable `subst_formalInverse_formalW` carried across by `subst_pair_formalAdd`,
-so the group law's `w` at a pair is never recomputed. The third root is spelled as a `Unit`-family
-substitution, matching `subst_pair_formalThirdRoot_formalW`, so the two rewrite against each
-other. -/
+This is the one-variable {name}`subst_formalInverse_formalW` carried across by
+{name}`subst_pair_formalAdd`, so the group law's $`w` at a pair is never recomputed. The third root
+is spelled as a {name}`Unit`-family substitution, matching
+{name}`subst_pair_formalThirdRoot_formalW`, so the two rewrite against each other. -/
 theorem subst_pair_formalW_formalAdd (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalAdd W)) (formalW W) =
       -(subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalThirdRoot W)) (formalW W) *
@@ -325,8 +358,8 @@ theorem subst_pair_formalW_formalAdd (h₁ : constantCoeff q₁ = 0) (h₂ : con
     subst_formalInverse_formalW, ← coe_substAlgHom hT]
   simp only [map_neg, map_mul]
 
-/-- The denominator of the formal inverse, read at the third root `z₃(q₁, q₂)`, is still a unit:
-it times its `invOfUnit` is `1`. -/
+/-- The denominator of the formal inverse, read at the third root $`z_3(q_1, q_2)`, is still a unit:
+it times its {name}`invOfUnit` is $`1`. -/
 theorem subst_pair_formalInverseDenom_mul (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
     subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalThirdRoot W))
@@ -340,7 +373,7 @@ theorem subst_pair_formalInverseDenom_mul (h₁ : constantCoeff q₁ = 0)
   simpa only [coe_substAlgHom hT] using h
 
 /-- The denominator of the formal inverse, read at the third root, written out:
-`u(z₃) = 1 - a₁ z₃ - a₃ w(z₃)`. -/
+$`u(z_3) = 1 - a_1 z_3 - a_3 w(z_3)`. -/
 theorem subst_pair_formalInverseDenom_eq (h₁ : constantCoeff q₁ = 0)
     (h₂ : constantCoeff q₂ = 0) :
     subst (fun _ : Unit ↦ subst (pairSubstitution q₁ q₂) (formalThirdRoot W))
@@ -360,7 +393,7 @@ theorem subst_pair_formalInverseDenom_eq (h₁ : constantCoeff q₁ = 0)
   simp only [show (PowerSeries.C : O →+* PowerSeries O) = MvPowerSeries.C from rfl,
     show (PowerSeries.X : PowerSeries O) = MvPowerSeries.X () from rfl, subst_C, subst_X hT]
 
-/-- The addition series at the pair, written out: `F(q₁, q₂) = -(z₃ * u(z₃)⁻¹)`. -/
+/-- The addition series at the pair, written out: $`F(q_1, q_2) = -(z_3 \cdot u(z_3)^{-1})`. -/
 theorem subst_pair_formalAdd_eq (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (pairSubstitution q₁ q₂) (formalAdd W) =
       -(subst (pairSubstitution q₁ q₂)
@@ -378,14 +411,14 @@ theorem subst_pair_formalAdd_eq (h₁ : constantCoeff q₁ = 0) (h₂ : constant
 
 /-! ### The chord data at the pair, read from either point -/
 
-/-- The intercept of the chord through the two parametrized points, read at the pair `(q₁, q₂)`
-from the first point: `ν(q₁, q₂) = w(q₁) - λ(q₁, q₂) * q₁`.
+/-- The intercept of the chord through the two parametrized points, read at the pair $`(q_1, q_2)`
+from the first point: $`\nu(q_1, q_2) = w(q_1) - \lambda(q_1, q_2) \cdot q_1`.
 
-`subst_pair_formalIntercept_eq_inr` is the same intercept read from the second point; the two
-statements differ only in which parameter appears on the right, and rewriting with either one
+{forward}`subst_pair_formalIntercept_eq_inr` is the same intercept read from the second point; the
+two statements differ only in which parameter appears on the right, and rewriting with either one
 clears the intercept but leaves the slope behind. Combining the two readings is what cancels the
-slope, and that combination is already packaged as `subst_pair_formalIntercept_mul_sub`, so a
-consumer that wants the slope gone should reach for it rather than for these two. -/
+slope, and that combination is already packaged as {forward}`subst_pair_formalIntercept_mul_sub`, so
+a consumer that wants the slope gone should reach for it rather than for these two. -/
 theorem subst_pair_formalIntercept_eq_inl (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (pairSubstitution q₁ q₂)
         (formalIntercept W) = PowerSeries.subst q₁ (formalW W) -
@@ -394,13 +427,15 @@ theorem subst_pair_formalIntercept_eq_inl (h₁ : constantCoeff q₁ = 0) (h₂ 
   simp [formalIntercept_def, subst_sub (hasSubst_pair h₁ h₂), subst_mul (hasSubst_pair h₁ h₂),
     subst_pair_toMvPowerSeries_inl W h₁ h₂, subst_X (hasSubst_pair h₁ h₂)]
 
-/-- The same intercept read from the second point: `ν(q₁, q₂) = w(q₂) - λ(q₁, q₂) * q₂`. Together
-with `subst_pair_formalIntercept_eq_inl` this is what expresses `q₁ * w(q₂) - q₂ * w(q₁)` through
-the intercept alone.
+/-- The same intercept read from the second point:
+$`\nu(q_1, q_2) = w(q_2) - \lambda(q_1, q_2) \cdot q_2`. Together with
+{name}`subst_pair_formalIntercept_eq_inl` this is what expresses
+$`q_1 \cdot w(q_2) - q_2 \cdot w(q_1)` through the intercept alone.
 
-The two readings differ only in which parameter appears on the right, and rewriting with either
-one clears the intercept but leaves the slope behind; a consumer that wants the slope gone should
-reach for `subst_pair_formalIntercept_mul_sub`, which packages the combination that cancels it. -/
+The two readings differ only in which parameter appears on the right, and rewriting with either one
+clears the intercept but leaves the slope behind; a consumer that wants the slope gone should reach
+for {forward}`subst_pair_formalIntercept_mul_sub`, which packages the combination that cancels it.
+-/
 theorem subst_pair_formalIntercept_eq_inr (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     subst (pairSubstitution q₁ q₂)
         (formalIntercept W) = PowerSeries.subst q₂ (formalW W) -
@@ -408,14 +443,14 @@ theorem subst_pair_formalIntercept_eq_inr (h₁ : constantCoeff q₁ = 0) (h₂ 
         (formalSlope W) * q₂ := by
   linear_combination subst_pair_formalIntercept_eq_inl W h₁ h₂ + subst_pair_formalSlope_mul W h₁ h₂
 
-/-- The cross combination `q₁ w(q₂) - q₂ w(q₁)` is expressed through the intercept alone:
-`q₁ w(q₂) - q₂ w(q₁) = ν(q₁, q₂) * (q₁ - q₂)`.
+/-- The cross combination $`q_1 w(q_2) - q_2 w(q_1)` is expressed through the intercept alone:
+$`q_1 w(q_2) - q_2 w(q_1) = \nu(q_1, q_2) \cdot (q_1 - q_2)`.
 
-Reading the intercept from *both* points is what makes the slope cancel, so this is the one
-intercept identity with no `λ` in it: `subst_pair_formalIntercept_eq_inl` and
-`subst_pair_formalIntercept_eq_inr` each clear the intercept but leave the slope behind. The
-factored `(q₁ - q₂)` on the right is what the associativity assembly needs in order to know that
-the chord's `x`-coordinates are distinct; reach for it there as a single rewrite rather than
+Reading the intercept from _both_ points is what makes the slope cancel, so this is the one
+intercept identity with no $`\lambda` in it: {name}`subst_pair_formalIntercept_eq_inl` and
+{name}`subst_pair_formalIntercept_eq_inr` each clear the intercept but leave the slope behind. The
+factored $`(q_1 - q_2)` on the right is what the associativity assembly needs in order to know that
+the chord's $`x`-coordinates are distinct; reach for it there as a single rewrite rather than
 recombining the two readings by hand. -/
 theorem subst_pair_formalIntercept_mul_sub (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0) :
     q₁ * PowerSeries.subst q₂ (formalW W) - q₂ * PowerSeries.subst q₁ (formalW W) =
@@ -425,8 +460,8 @@ theorem subst_pair_formalIntercept_mul_sub (h₁ : constantCoeff q₁ = 0) (h₂
   linear_combination q₂ * subst_pair_formalIntercept_eq_inl W h₁ h₂ -
     q₁ * subst_pair_formalIntercept_eq_inr W h₁ h₂
 
-/-- A nonzero intercept forces a nonzero third root: at `z₃ = 0` the on-line identity
-`w(z₃) = λ z₃ + ν` collapses to `0 = ν`, since `w` has no constant term. -/
+/-- A nonzero intercept forces a nonzero third root: at $`z_3 = 0` the on-line identity
+$`w(z_3) = \lambda z_3 + \nu` collapses to $`0 = \nu`, since $`w` has no constant term. -/
 theorem subst_pair_formalThirdRoot_ne_zero (h₁ : constantCoeff q₁ = 0) (h₂ : constantCoeff q₂ = 0)
     (hN : subst (pairSubstitution q₁ q₂)
       (formalIntercept W) ≠ 0) :

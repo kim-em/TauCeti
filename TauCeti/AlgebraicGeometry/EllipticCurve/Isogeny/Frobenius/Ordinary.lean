@@ -12,40 +12,47 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ordinary
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Degree
 -- Proof-only: a finitely generated torsion abelian group is finite.
 import Mathlib.GroupTheory.FiniteAbelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphism ring of an ordinary elliptic curve over a finite field
 
-Let `W` be an ordinary elliptic curve over a finite field `F` with `q` elements, `π` its Frobenius
-endomorphism and `a = a_q` its trace of Frobenius. This file proves that the endomorphism ring
-`Hom W W` is a finitely generated `ℤ`-module of rank `2` containing the subring `ℤ[π] = ℤ + ℤπ`
-with finite index: a fixed nonzero integer `N` multiplies every endomorphism into `ℤ[π]`. Since
-`Hom W W` is moreover commutative (`WeierstrassCurve.mul_comm_of_isOrdinary`), it is an order in
-the imaginary quadratic field `ℚ(π)` containing `ℤ[π]` (Silverman V.3.1 and III.9.4). The
-inclusion of `ℤ[π]` can be strict: on `y² = x³ + x` over `𝔽₅` the index is `2`.
+Let $`W` be an ordinary elliptic curve over a finite field $`F` with $`q` elements, $`\pi` its
+Frobenius endomorphism and $`a = a_q` its trace of Frobenius. This file proves that the endomorphism
+ring $`\operatorname{Hom}(W, W)` is a finitely generated $`\mathbb{Z}`-module of rank $`2`
+containing the subring $`\mathbb{Z}[\pi] = \mathbb{Z} + \mathbb{Z}\pi` with finite index: a fixed
+nonzero integer $`N` multiplies every endomorphism into $`\mathbb{Z}[\pi]`. Since
+$`\operatorname{Hom}(W, W)` is moreover commutative
+({name}`WeierstrassCurve.mul_comm_of_isOrdinary`), it is an order in the imaginary quadratic field
+$`\mathbb{Q}(\pi)` containing $`\mathbb{Z}[\pi]` (Silverman V.3.1 and III.9.4). The inclusion of
+$`\mathbb{Z}[\pi]` can be strict: on $`y^2 = x^3 + x` over $`\mathbb{F}_5` the index is $`2`.
 
-The proof uses the dual. Every endomorphism `f` has an integer trace `t`, with `f + f̂ = t`, so
-`u = 2f - t` is anti-self-dual, `û = -u`, and therefore `u² = -u û = -deg u` is an integer. The
-same holds for `v = 2π - a`, which is nonzero because `1` and `π` are linearly independent on an
-ordinary curve. As `u + v` is anti-self-dual as well, `(u + v)² = u² + 2uv + v²` shows that `2uv`
-is an integer `e`, using that `u` and `v` commute. Multiplying by `v` gives
-`2 deg v • u = -e • v`, hence `4 deg v • f = 2 deg v t - e v ∈ ℤ[π]`. So `N = 4 deg v` works, and
-`f ↦ N • f` embeds `Hom W W` into `ℤ[π]`, which has rank `2`.
+The proof uses the dual. Every endomorphism $`f` has an integer trace $`t`, with $`f + \hat{f} = t`,
+so $`u = 2f - t` is anti-self-dual, {forward_lean}`û = -u`, and therefore
+$`u^2 = -u \hat{u} = -\deg u` is an integer. The same holds for $`v = 2\pi - a`, which is nonzero
+because $`1` and $`\pi` are linearly independent on an ordinary curve. As $`u + v` is anti-self-dual
+as well, $`(u + v)^2 = u^2 + 2uv + v^2` shows that $`2uv` is an integer $`e`, using that $`u` and
+$`v` commute. Multiplying by $`v` gives $`2 \deg v \cdot u = -e \cdot v`, hence
+$`4 \deg v \cdot f = 2 \deg v t - e v \in \mathbb{Z}[\pi]`. So $`N = 4 \deg v` works, and
+$`f \mapsto N \cdot f` embeds $`\operatorname{Hom}(W, W)` into $`\mathbb{Z}[\pi]`, which has rank
+$`2`.
 
 ## Main results
 
-* `WeierstrassCurve.exists_zsmul_mem_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary`: a fixed
-  nonzero integer multiplies every endomorphism of an ordinary curve into `ℤ[π]`.
-* `WeierstrassCurve.finiteIndex_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary`: `ℤ[π]` has
-  finite index in the endomorphism ring of an ordinary curve.
-* `WeierstrassCurve.module_finite_hom_of_isOrdinary` and
-  `WeierstrassCurve.finrank_hom_of_isOrdinary`: the endomorphism ring of an ordinary curve is a
-  finitely generated `ℤ`-module of rank `2`.
+* {forward}`WeierstrassCurve.exists_zsmul_mem_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary`: a
+  fixed nonzero integer multiplies every endomorphism of an ordinary curve into $`\mathbb{Z}[\pi]`.
+* {forward}`WeierstrassCurve.finiteIndex_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary`:
+  $`\mathbb{Z}[\pi]` has finite index in the endomorphism ring of an ordinary curve.
+* {forward}`WeierstrassCurve.module_finite_hom_of_isOrdinary` and
+  {forward}`WeierstrassCurve.finrank_hom_of_isOrdinary`: the endomorphism ring of an ordinary curve
+  is a finitely generated $`\mathbb{Z}`-module of rank $`2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.2, III.9.4, V.2.3.1
-  and V.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.2, III.9.4,
+  V.2.3.1 and V.3.1.
 -/
 
 public section
@@ -58,9 +65,10 @@ variable {F : Type*} [Field F] {W : WeierstrassCurve F} [W.IsElliptic]
 
 variable [Finite F] {p : ℕ} [ExpChar F p]
 
-/-- **A fixed nonzero integer multiplies the endomorphism ring of an ordinary curve into `ℤ[π]`**
-(Silverman V.3.1, III.9.4). So `ℤ[π]` has finite index in the endomorphism ring, which therefore
-lies in `ℚ(π)`. The integer `N = 4 deg (2π - a_q) = 4 (4q - a_q²)` works. -/
+/-- *A fixed nonzero integer multiplies the endomorphism ring of an ordinary curve into
+$`\mathbb{Z}[\pi]`* (Silverman V.3.1, III.9.4). So $`\mathbb{Z}[\pi]` has finite index in the
+endomorphism ring, which therefore lies in $`\mathbb{Q}(\pi)`. The integer
+$`N = 4 \deg (2\pi - a_q) = 4 (4q - a_q^2)` works. -/
 theorem exists_zsmul_mem_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary (hW : W.IsOrdinary p) :
     ∃ N : ℤ, N ≠ 0 ∧ ∀ f : Hom W.toAffine W.toAffine,
       N • f ∈ Algebra.adjoin ℤ {Hom.ofIsogeny (frobeniusIsogeny W.toAffine)} := by
@@ -110,7 +118,7 @@ theorem exists_zsmul_mem_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary (hW : W
     (zsmul_mem (one_mem _) _)) _)
 
 /-- On an ordinary curve, multiplication by a suitable nonzero integer embeds the endomorphism
-ring `ℤ`-linearly into `ℤ[π]`. -/
+ring $`\mathbb{Z}`-linearly into $`\mathbb{Z}[\pi]`. -/
 private theorem exists_injective_linearMap_toSubmodule_adjoin (hW : W.IsOrdinary p) :
     ∃ g : Hom W.toAffine W.toAffine →ₗ[ℤ]
       Subalgebra.toSubmodule (Algebra.adjoin ℤ {Hom.ofIsogeny (frobeniusIsogeny W.toAffine)}),
@@ -119,8 +127,9 @@ private theorem exists_injective_linearMap_toSubmodule_adjoin (hW : W.IsOrdinary
   exact ⟨(N • LinearMap.id).codRestrict _ h, fun f f' hff' ↦
     smul_right_injective _ hN (congrArg Subtype.val hff')⟩
 
-/-- **The endomorphism ring of an ordinary curve over a finite field is a finitely generated
-`ℤ`-module** (Silverman III.7.5, V.3.1): it embeds into `ℤ[π] = ℤ + ℤπ`. -/
+/-- *The endomorphism ring of an ordinary curve over a finite field is a finitely generated
+$`\mathbb{Z}`-module* (Silverman III.7.5, V.3.1): it embeds into
+$`\mathbb{Z}[\pi] = \mathbb{Z} + \mathbb{Z}\pi`. -/
 theorem module_finite_hom_of_isOrdinary (hW : W.IsOrdinary p) :
     Module.Finite ℤ (Hom W.toAffine W.toAffine) := by
   obtain ⟨g, hg⟩ := exists_injective_linearMap_toSubmodule_adjoin hW
@@ -131,8 +140,9 @@ theorem module_finite_hom_of_isOrdinary (hW : W.IsOrdinary p) :
     exact Module.Finite.span_of_finite ℤ (Set.toFinite _)
   exact Module.Finite.of_injective g hg
 
-/-- **`ℤ[π]` has finite index in the endomorphism ring of an ordinary curve** (Silverman V.3.1,
-III.9.4): the quotient is a finitely generated `ℤ`-module killed by a nonzero integer. -/
+/-- *$`\mathbb{Z}[\pi]` has finite index in the endomorphism ring of an ordinary curve* (Silverman
+V.3.1, III.9.4): the quotient is a finitely generated $`\mathbb{Z}`-module killed by a nonzero
+integer. -/
 theorem finiteIndex_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary (hW : W.IsOrdinary p) :
     (Subalgebra.toSubmodule (Algebra.adjoin ℤ
       {Hom.ofIsogeny (frobeniusIsogeny W.toAffine)})).toAddSubgroup.FiniteIndex := by
@@ -145,10 +155,10 @@ theorem finiteIndex_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary (hW : W.IsOr
       ⟨⟨N, mem_nonZeroDivisors_of_ne_zero hN⟩, (Submodule.Quotient.mk_eq_zero _).2 (h f)⟩
   exact @AddSubgroup.finiteIndex_of_finite_quotient _ _ _ this
 
-/-- **The endomorphism ring of an ordinary curve over a finite field has rank `2`** (Silverman
-V.3.1, III.9.4): it contains `ℤ[π]`, of rank `2`, and embeds into it. With
-`WeierstrassCurve.mul_comm_of_isOrdinary`, it is an order in the imaginary quadratic field
-`ℚ(π)`. -/
+/-- *The endomorphism ring of an ordinary curve over a finite field has rank $`2`* (Silverman
+V.3.1, III.9.4): it contains $`\mathbb{Z}[\pi]`, of rank $`2`, and embeds into it. With
+{name}`WeierstrassCurve.mul_comm_of_isOrdinary`, it is an order in the imaginary quadratic field
+$`\mathbb{Q}(\pi)`. -/
 theorem finrank_hom_of_isOrdinary (hW : W.IsOrdinary p) :
     Module.finrank ℤ (Hom W.toAffine W.toAffine) = 2 := by
   have := module_finite_hom_of_isOrdinary hW

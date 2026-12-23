@@ -9,35 +9,43 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 public import TauCeti.Algebra.Module.Torsion.Map
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
 import Mathlib.Algebra.Module.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of an elliptic-curve morphism on torsion
 
-A morphism of elliptic curves sends `N`-torsion points to `N`-torsion points. This file packages
-that action as a `ZMod N`-linear map, the restriction `TauCeti.torsionByMap` of the morphism's
-point map. The construction is functorial in the morphism: it respects zero, identities, addition,
-negation, subtraction, integer multiples and composition.
+A morphism of elliptic curves sends $`N`-torsion points to $`N`-torsion points. This file packages
+that action as a {forward_lean}`ZMod N`-linear map, the restriction {name}`TauCeti.torsionByMap` of
+the morphism's point map. The construction is functorial in the morphism: it respects zero,
+identities, addition, negation, subtraction, integer multiples and composition.
 
 The finite-level action is the bridge from the intrinsic endomorphism ring to matrices. Whenever
-`E[N]` is free over `ZMod N` (for instance of rank two, when `F` is separably closed and `N` is
-invertible in `F`), `LinearMap.toMatrix` turns each value of `Hom.torsionRepresentation` into a
-matrix after a basis is chosen; this is the matrix representation used in the Weil-pairing proof
-of the Hasse bound. There, `Hom.torsionLinearMap_apply` supplies the point-map hypotheses of
-`TauCeti.Isogeny.weilPairing_eq_degree_nsmul_weilPairing`, which says that an isogeny scales the
-Weil pairing by its degree.
+$`E[N]` is free over {forward_lean}`ZMod N` (for instance of rank two, when $`F` is separably closed
+and $`N` is invertible in $`F`), {name}`LinearMap.toMatrix` turns each value of
+{forward (full := TauCeti.Isogeny.Hom.torsionRepresentation)}`Hom.torsionRepresentation` into a
+matrix after a basis is chosen; this is the matrix representation used in the Weil-pairing proof of
+the Hasse bound. There,
+{forward (full := TauCeti.Isogeny.Hom.torsionLinearMap_apply)}`Hom.torsionLinearMap_apply` supplies
+the point-map hypotheses of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.WeilPairing")}`TauCeti.Isogeny.weilPairing_eq_degree_nsmul_weilPairing`,
+which says that an isogeny scales the Weil pairing by its degree.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.torsionLinearMap`: the `ZMod N`-linear action of a morphism on `N`-torsion.
-* `TauCeti.Isogeny.Hom.torsionRepresentation`: the resulting ring representation of `End(E)`.
+* {forward}`TauCeti.Isogeny.Hom.torsionLinearMap`: the {forward_lean}`ZMod N`-linear action of a
+  morphism on $`N`-torsion.
+* {forward}`TauCeti.Isogeny.Hom.torsionRepresentation`: the resulting ring representation of
+  $`\operatorname{End}(E)`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.torsionLinearMap_comp`: the torsion action is functorial.
+* {forward}`TauCeti.Isogeny.Hom.torsionLinearMap_comp`: the torsion action is functorial.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 and III.8.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.4 and III.8.
 -/
 
 public section
@@ -52,10 +60,11 @@ namespace Hom
 
 variable {W₁ W₂ W₃ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **The action of a morphism on `N`-torsion**, as a `ZMod N`-linear map.
+/-- *The action of a morphism on {lean}`N`-torsion*, as a {lean}`ZMod N`-linear map.
 
-The underlying additive map is `TauCeti.torsionByMap` applied to `Hom.pointMapHom`: the point map
-restricted to the torsion submodules, which lands in the target torsion because it is additive. -/
+The underlying additive map is {name}`TauCeti.torsionByMap` applied to {name}`Hom.pointMapHom`: the
+point map restricted to the torsion submodules, which lands in the target torsion because it is
+additive. -/
 noncomputable def torsionLinearMap (f : Hom W₁ W₂) (N : ℕ) :
     AddSubgroup.torsionBy W₁.Point (N : ℤ) →ₗ[ZMod N]
       AddSubgroup.torsionBy W₂.Point (N : ℤ) :=
@@ -118,7 +127,7 @@ theorem torsionLinearMap_nsmul (f : Hom W₁ W₂) (N n : ℕ) :
   ext P
   simp
 
-/-- **The torsion action is functorial**: the action of a composite is the composite of the
+/-- *The torsion action is functorial*: the action of a composite is the composite of the
 actions. -/
 @[simp]
 theorem torsionLinearMap_comp [W₃.IsElliptic] (g : Hom W₂ W₃) (f : Hom W₁ W₂) (N : ℕ) :
@@ -126,9 +135,9 @@ theorem torsionLinearMap_comp [W₃.IsElliptic] (g : Hom W₂ W₃) (f : Hom W�
   ext P
   simp
 
-/-- **The action of the endomorphism ring on `N`-torsion.** This packages additivity and
-functoriality of `torsionLinearMap` as a ring homomorphism, ready to be written as matrices after
-choosing a basis of the torsion module whenever it is free. -/
+/-- *The action of the endomorphism ring on {lean}`N`-torsion.* This packages additivity and
+functoriality of {name}`torsionLinearMap` as a ring homomorphism, ready to be written as matrices
+after choosing a basis of the torsion module whenever it is free. -/
 noncomputable def torsionRepresentation (W : WeierstrassCurve.Affine F) [W.IsElliptic] (N : ℕ) :
     Hom W W →+* Module.End (ZMod N) (AddSubgroup.torsionBy W.Point (N : ℤ)) where
   toFun f := f.torsionLinearMap N

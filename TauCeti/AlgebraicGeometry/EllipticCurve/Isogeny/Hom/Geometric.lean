@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric endomorphisms of elliptic curves
 
-`WeierstrassCurve.GeometricEnd` is the ring of endomorphisms over the separable closure, using
-`TauCeti.Isogeny.Hom` on the base-changed curve. `WeierstrassCurve.GeometricEndIsomorphicTo`
-records an abstract ring identification, and
-`WeierstrassCurve.geometricEndIsomorphicTo_iff_of_ringEquiv` transports it along an equivalence.
+{forward}`WeierstrassCurve.GeometricEnd` is the ring of endomorphisms over the separable closure,
+using {name}`TauCeti.Isogeny.Hom` on the base-changed curve.
+{forward}`WeierstrassCurve.GeometricEndIsomorphicTo` records an abstract ring identification, and
+{forward}`WeierstrassCurve.geometricEndIsomorphicTo_iff_of_ringEquiv` transports it along an
+equivalence.
 -/
 
 public section
@@ -24,13 +28,13 @@ open TauCeti.Isogeny
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **The geometric endomorphism ring** of `W`: the endomorphisms of its base change to the
-separable closure `SeparableClosure F`. It contains the endomorphisms defined over `F`, through
-base change `TauCeti.Isogeny.Hom.mapRingHom`, and may be strictly larger. -/
+/-- *The geometric endomorphism ring* of {lean}`W`: the endomorphisms of its base change to the
+separable closure {lean}`SeparableClosure F`. It contains the endomorphisms defined over {lean}`F`,
+through base change {name}`TauCeti.Isogeny.Hom.mapRingHom`, and may be strictly larger. -/
 abbrev GeometricEnd : Type _ :=
   Hom (W.baseChange (SeparableClosure F)).toAffine (W.baseChange (SeparableClosure F)).toAffine
 
-/-- The geometric endomorphism ring is isomorphic to `R`. This does not assert that
+/-- The geometric endomorphism ring is isomorphic to {lean}`R`. This does not assert that
 there are endomorphisms other than integer multiplication or choose an equivalence. -/
 def GeometricEndIsomorphicTo (R : Type*) [Ring R] : Prop :=
   Nonempty (W.GeometricEnd ≃+* R)

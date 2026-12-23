@@ -6,56 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.EmbeddingIndependence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction in towers, and restriction of Selmer groups
 
-Let `W` be a Weierstrass curve over a field `K` and `K → L → M` a tower of field extensions.
-Restriction of the Galois cohomology of `W` is transitive: restricting from `K` to `L` and then
-from `L` to `M` is restricting from `K` to `M`,
+Let $`W` be a Weierstrass curve over a field $`K` and $`K \to L \to M` a tower of field extensions.
+Restriction of the Galois cohomology of $`W` is transitive: restricting from $`K` to $`L` and then
+from $`L` to $`M` is restricting from $`K` to $`M`,
 
-```text
+```
 H¹(G_K, E(Kˢ)) → H¹(G_L, E(Lˢ)) → H¹(G_M, E(Mˢ))   =   H¹(G_K, E(Kˢ)) → H¹(G_M, E(Mˢ)),
 ```
 
-up to the identification of the coefficients of `(W⁄L)⁄M` with those of `W⁄M`
-(`WeierstrassCurve.pointRes_pointRes`, `WeierstrassCurve.torsionRes_torsionRes`). Since
-restriction does not depend on the embeddings of separable closures, any embedding `Kˢ → Mˢ` may
-be used on the right.
+up to the identification of the coefficients of $`(W/L)/M` with those of $`W/M`
+({forward}`WeierstrassCurve.pointRes_pointRes`, {forward}`WeierstrassCurve.torsionRes_torsionRes`).
+Since restriction does not depend on the embeddings of separable closures, any embedding
+$`K^s \to M^s` may be used on the right.
 
-The main consequence is that restriction to an extension `L/K` carries the Shafarevich–Tate and
-Selmer groups of `W` into those of `W⁄L`
-(`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`,
-`WeierstrassCurve.torsionRes_mem_selmerGroup`). Here the local fields `L' j` defining the groups
-over `L` must each lie over one of the local fields `K' (σ j)` defining the groups over `K`, as the
-completion `L_w` of a number field lies over the completion `K_v` at the place `v` below `w`: a
-class vanishing over `K_v` vanishes over `L_w`, and the two towers `K → L → L_w` and
-`K → K_v → L_w` give the same restriction to `L_w`. For `L = K(E[m])` this reduces the
-finiteness of `Sel_m(E/K)` to the finiteness of `Sel_m(E/L)` together with the finiteness of the
-kernel of restriction to `L` (Silverman, the proof of X.4.2).
+The main consequence is that restriction to an extension $`L/K` carries the Shafarevich–Tate and
+Selmer groups of $`W` into those of $`W/L`
+({forward}`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`,
+{forward}`WeierstrassCurve.torsionRes_mem_selmerGroup`). Here the local fields $`L'(j)` defining the
+groups over $`L` must each lie over one of the local fields $`K'(\sigma(j))` defining the groups
+over $`K`, as the completion $`L_w` of a number field lies over the completion $`K_v` at the place
+$`v` below $`w`: a class vanishing over $`K_v` vanishes over $`L_w`, and the two towers
+$`K \to L \to L_w` and $`K \to K_v \to L_w` give the same restriction to $`L_w`. For $`L = K(E[m])`
+this reduces the finiteness of $`\operatorname{Sel}_m(E/K)` to the finiteness of
+$`\operatorname{Sel}_m(E/L)` together with the finiteness of the kernel of restriction to $`L`
+(Silverman, the proof of X.4.2).
 
 ## Main results
 
-* `WeierstrassCurve.pointRes_pointRes`, `WeierstrassCurve.torsionRes_torsionRes`: restriction is
-  transitive in towers.
-* `WeierstrassCurve.pointRes_pointRes_eq_zero_iff`,
-  `WeierstrassCurve.torsionRes_torsionRes_eq_zero_iff`: a class restricts to zero along a tower
-  exactly when it restricts to zero directly.
-* `WeierstrassCurve.pointRes_mem_shafarevichTateGroup`: restriction maps `Sha(E/K)` into
-  `Sha(E/L)`.
-* `WeierstrassCurve.torsionRes_mem_selmerGroup`: restriction maps `Sel_m(E/K)` into `Sel_m(E/L)`.
-* `WeierstrassCurve.finite_selmerGroup_of_finite_ker_torsionRes`: `Sel_m(E/K)` is finite if
-  `Sel_m(E/L)` is and restriction to `L` has finite kernel.
+* {forward}`WeierstrassCurve.pointRes_pointRes`, {forward}`WeierstrassCurve.torsionRes_torsionRes`:
+  restriction is transitive in towers.
+* {forward}`WeierstrassCurve.pointRes_pointRes_eq_zero_iff`,
+  {forward}`WeierstrassCurve.torsionRes_torsionRes_eq_zero_iff`: a class restricts to zero along a
+  tower exactly when it restricts to zero directly.
+* {forward}`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`: restriction maps
+  $`\operatorname{Sha}(E/K)` into $`\operatorname{Sha}(E/L)`.
+* {forward}`WeierstrassCurve.torsionRes_mem_selmerGroup`: restriction maps
+  $`\operatorname{Sel}_m(E/K)` into $`\operatorname{Sel}_m(E/L)`.
+* {forward}`WeierstrassCurve.finite_selmerGroup_of_finite_ker_torsionRes`:
+  $`\operatorname{Sel}_m(E/K)` is finite if $`\operatorname{Sel}_m(E/L)` is and restriction to $`L`
+  has finite kernel.
 
 ## Implementation notes
 
-The identification of `(W⁄L)⁄M` with `W⁄M` is Mathlib's `WeierstrassCurve.map_baseChange` at
-`IsScalarTower.toAlgHom K L M`, restated by `show` in terms of base change, as in
-`WeierstrassCurve.pointCoeffBaseChange_pointCoeffBaseChange`.
+The identification of $`(W/L)/M` with $`W/M` is Mathlib's {name}`WeierstrassCurve.map_baseChange` at
+{name}`IsScalarTower.toAlgHom` applied to $`K`, $`L` and $`M`, restated by {tactic}`show` in terms
+of base change, as in {name}`WeierstrassCurve.pointCoeffBaseChange_pointCoeffBaseChange`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 -/
 
 public section
@@ -77,9 +83,10 @@ variable {M : Type*} [Field M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
   (τ' : SeparableClosure L →ₐ[L] SeparableClosure M)
   (τ'' : SeparableClosure K →ₐ[K] SeparableClosure M)
 
-/-- **Restriction on `H¹(G_K, E(Kˢ))` is transitive** in a tower `K → L → M`: restricting to `L`
-along `τ` and then to `M` along `τ'` is restricting to `M` along any embedding `τ'' : Kˢ → Mˢ`,
-followed by the identification of `(W⁄L)⁄M` with `W⁄M`. -/
+/-- *Restriction on $`H^1(G_K, E(K^s))` is transitive* in a tower $`K \to L \to M`: restricting to
+{lean}`L` along {lean}`τ` and then to {lean}`M` along {lean}`τ'` is restricting to {lean}`M` along
+any embedding $`\tau'' : K^s \to M^s`, followed by the identification of {lean}`(W⁄L)⁄M` with
+{lean}`W⁄M`. -/
 theorem pointRes_pointRes (c : H1 (AbsoluteGaloisGroup K) W.PointCoeff) :
     (W⁄L).pointRes τ' (W.pointRes τ c) =
       explicitCoeff1Equiv _ _
@@ -109,8 +116,8 @@ theorem pointRes_pointRes (c : H1 (AbsoluteGaloisGroup K) W.PointCoeff) :
       W.pointCoeffBaseChange_pointCoeffBaseChange τ τ' _ (compSeparableClosure_apply τ τ') P)
     (x := c)
 
-/-- **Restriction on `H¹(G_K, E(Kˢ)[m])` is transitive** in a tower `K → L → M`, as in
-`WeierstrassCurve.pointRes_pointRes`. -/
+/-- *Restriction on $`H^1(G_K, E(K^s)[m])` is transitive* in a tower $`K \to L \to M`, as in
+{name}`WeierstrassCurve.pointRes_pointRes`. -/
 theorem torsionRes_torsionRes (m : ℕ) (c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)) :
     (W⁄L).torsionRes τ' m (W.torsionRes τ m c) =
       explicitCoeff1Equiv _ _
@@ -144,14 +151,14 @@ theorem torsionRes_torsionRes (m : ℕ) (c : H1 (AbsoluteGaloisGroup K) (W.Torsi
       W.torsionCoeffBaseChange_torsionCoeffBaseChange τ τ' _ (compSeparableClosure_apply τ τ') m P)
     (x := c)
 
-/-- A class of `H¹(G_K, E(Kˢ))` restricts to zero along the tower `K → L → M` exactly when it
-restricts to zero along any embedding `Kˢ → Mˢ`. -/
+/-- A class of $`H^1(G_K, E(K^s))` restricts to zero along the tower $`K \to L \to M` exactly when
+it restricts to zero along any embedding $`K^s \to M^s`. -/
 theorem pointRes_pointRes_eq_zero_iff {c : H1 (AbsoluteGaloisGroup K) W.PointCoeff} :
     (W⁄L).pointRes τ' (W.pointRes τ c) = 0 ↔ W.pointRes τ'' c = 0 := by
   rw [W.pointRes_pointRes τ τ' τ'', AddEquivClass.map_eq_zero_iff]
 
-/-- A class of `H¹(G_K, E(Kˢ)[m])` restricts to zero along the tower `K → L → M` exactly when it
-restricts to zero along any embedding `Kˢ → Mˢ`. -/
+/-- A class of $`H^1(G_K, E(K^s)[m])` restricts to zero along the tower $`K \to L \to M` exactly
+when it restricts to zero along any embedding $`K^s \to M^s`. -/
 theorem torsionRes_torsionRes_eq_zero_iff {m : ℕ}
     {c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)} :
     (W⁄L).torsionRes τ' m (W.torsionRes τ m c) = 0 ↔ W.torsionRes τ'' m c = 0 := by
@@ -171,10 +178,11 @@ variable {ι : Type*} {K' : ι → Type*} [∀ i, Field (K' i)] [∀ i, Algebra 
   [∀ j, Algebra (K' (σ j)) (L' j)] [∀ j, IsScalarTower K (K' (σ j)) (L' j)]
 
 include σ in
-/-- **Restriction maps `Sha(E/K)` into `Sha(E/L)`.** If each field `L' j` defining the
-Shafarevich–Tate group of `W⁄L` is an extension of the field `K' (σ j)` defining that of `W`,
-compatibly with `K → L → L' j`, then restriction to `L` carries the Shafarevich–Tate group of `W`
-into that of `W⁄L`: a class vanishing over `K' (σ j)` vanishes over `L' j`. -/
+/-- *Restriction maps $`\operatorname{Sha}(E/K)` into $`\operatorname{Sha}(E/L)`.* If each field
+$`L'(j)` defining the Shafarevich–Tate group of {lean}`W⁄L` is an extension of the field
+$`K'(\sigma(j))` defining that of {lean}`W`, compatibly with $`K \to L \to L' j`, then restriction
+to {lean}`L` carries the Shafarevich–Tate group of {lean}`W` into that of {lean}`W⁄L`: a class
+vanishing over $`K'(\sigma(j))` vanishes over $`L'(j)`. -/
 theorem pointRes_mem_shafarevichTateGroup {c : H1 (AbsoluteGaloisGroup K) W.PointCoeff}
     (hc : c ∈ W.shafarevichTateGroup τK) :
     W.pointRes τ c ∈ (W⁄L).shafarevichTateGroup τL := by
@@ -187,8 +195,9 @@ theorem pointRes_mem_shafarevichTateGroup {c : H1 (AbsoluteGaloisGroup K) W.Poin
     ← W.pointRes_pointRes_eq_zero_iff (τK (σ j)) ρ τ'', hc, map_zero]
 
 include σ in
-/-- **Restriction maps `Sel_m(E/K)` into `Sel_m(E/L)`**, under the compatibility of the defining
-fields of `WeierstrassCurve.pointRes_mem_shafarevichTateGroup`. -/
+/-- *Restriction maps $`\operatorname{Sel}_m(E/K)` into $`\operatorname{Sel}_m(E/L)`*, under the
+compatibility of the defining fields of {name}`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`.
+-/
 theorem torsionRes_mem_selmerGroup {m : ℕ} {c : H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m)}
     (hc : c ∈ W.selmerGroup τK m) :
     W.torsionRes τ m c ∈ (W⁄L).selmerGroup τL m := by
@@ -197,10 +206,11 @@ theorem torsionRes_mem_selmerGroup {m : ℕ} {c : H1 (AbsoluteGaloisGroup K) (W.
   exact W.pointRes_mem_shafarevichTateGroup τ τK τL σ hc
 
 include σ in
-/-- **Finiteness of `Sel_m(E/L)` gives finiteness of `Sel_m(E/K)`** when restriction of
-`H¹(G_K, E(Kˢ)[m])` to `L` has finite kernel, under the compatibility of the defining fields of
-`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`: restriction maps `Sel_m(E/K)` into the
-finite group `Sel_m(E/L)` with finite kernel. -/
+/-- *Finiteness of $`\operatorname{Sel}_m(E/L)` gives finiteness of $`\operatorname{Sel}_m(E/K)`*
+when restriction of $`H^1(G_K, E(K^s)[m])` to {lean}`L` has finite kernel, under the compatibility
+of the defining fields of {name}`WeierstrassCurve.pointRes_mem_shafarevichTateGroup`: restriction
+maps $`\operatorname{Sel}_m(E/K)` into the finite group $`\operatorname{Sel}_m(E/L)` with finite
+kernel. -/
 theorem finite_selmerGroup_of_finite_ker_torsionRes {m : ℕ} (hker : Finite (W.torsionRes τ m).ker)
     (hL : Finite ((W⁄L).selmerGroup τL m)) : Finite (W.selmerGroup τK m) := by
   let f := (W.torsionRes τ m).comp (W.selmerGroup τK m).subtype

@@ -13,22 +13,26 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 public import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.QuotientRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of integral equations at primes
 
-An integral Weierstrass equation has good reduction at a height-one prime when its discriminant
-lies outside that prime. For equations over `ℤ`, the valuation residue field at `(p)` is `ZMod p`.
-Thus counting points on the equation over `ZMod p` gives the order of the reduced point group,
-and that order annihilates every reduced rational point. These comparisons let finite point
-counts supply torsion certificates for rational curves.
+An integral Weierstrass equation has good reduction at a height-one prime when its discriminant lies
+outside that prime. For equations over $`\mathbb{Z}`, the valuation residue field at $`(p)` is
+{forward_lean}`ZMod p`. Thus counting points on the equation over {forward_lean}`ZMod p` gives the
+order of the reduced point group, and that order annihilates every reduced rational point. These
+comparisons let finite point counts supply torsion certificates for rational curves.
 
-Over the completion `F_u` at a height-one prime `u`, the ring of
-integers `𝒪[F_u]` of the valuative relation is `O_u`. Integrality and minimality of an equation
-over `F_u` therefore agree between `O_u` and `𝒪[F_u]`, an elliptic equation over `O_u` has good
-reduction at `𝒪[F_u]` (`WeierstrassCurve.hasGoodReduction_baseChange_adicCompletion`), and the
-reduction at `𝒪[F_u]` of any minimal model over `O_u` has as many points as the reduction used by
-the reduction homomorphism (`WeierstrassCurve.natCard_point_reduction_baseChange_adicCompletion`).
+Over the completion $`F_u` at a height-one prime $`u`, the ring of integers $`\mathcal{O}[F_u]` of
+the valuative relation is $`O_u`. Integrality and minimality of an equation over $`F_u` therefore
+agree between $`O_u` and $`\mathcal{O}[F_u]`, an elliptic equation over $`O_u` has good reduction at
+$`\mathcal{O}[F_u]` ({forward}`WeierstrassCurve.hasGoodReduction_baseChange_adicCompletion`), and
+the reduction at $`\mathcal{O}[F_u]` of any minimal model over $`O_u` has as many points as the
+reduction used by the reduction homomorphism
+({forward}`WeierstrassCurve.natCard_point_reduction_baseChange_adicCompletion`).
 -/
 
 public section
@@ -37,7 +41,8 @@ open IsDedekindDomain IsLocalRing
 
 namespace WeierstrassCurve
 
-/-- An integral equation has good reduction at `v` when its discriminant lies outside `v`. -/
+/-- An integral equation has good reduction at {lean}`v` when its discriminant lies outside
+{lean}`v`. -/
 theorem isElliptic_integralModel_baseChange {R K : Type*} [CommRing R] [IsDedekindDomain R]
     [Field K] [Algebra R K] [IsFractionRing R K] (E : WeierstrassCurve R)
     (v : HeightOneSpectrum R) [Algebra R (v.valuation K).valuationSubring]
@@ -46,8 +51,8 @@ theorem isElliptic_integralModel_baseChange {R K : Type*} [CommRing R] [IsDedeki
   rwa [integralModel_baseChange_eq_map, isElliptic_iff, map_Δ,
     ← notMem_maximalIdeal, v.algebraMap_mem_maximalIdeal_valuationSubring_iff]
 
-/-- Reducing the integral model of an equation over `ℤ` agrees with mapping its reduction over
-`ZMod p` along any homomorphism into the valuation residue field. -/
+/-- Reducing the integral model of an equation over $`\mathbb{Z}` agrees with mapping its reduction
+over {lean}`ZMod p` along any homomorphism into the valuation residue field. -/
 theorem map_integralModel_baseChange_eq_map (E : WeierstrassCurve ℤ)
     (v : HeightOneSpectrum ℤ) {p : ℕ}
     (f : ZMod p →+* ResidueField (v.valuation ℚ).valuationSubring) :
@@ -69,8 +74,8 @@ local notation "W" => WeierstrassCurve.baseChange E ℚ
 local notation "V" => WeierstrassCurve.map (integralModel O W) (residue O)
 
 include hv in
-/-- At the prime `(p)`, the valuation reduction of an integral equation has as many points as
-its reduction over `ZMod p`. -/
+/-- At the prime $`(p)`, the valuation reduction of an integral equation has as many points as
+its reduction over {lean}`ZMod p`. -/
 theorem card_point_reduction_baseChange :
     Nat.card (V).toAffine.Point = Nat.card (E.map (Int.castRingHom (ZMod p))).toAffine.Point := by
   classical
@@ -85,7 +90,7 @@ theorem card_point_reduction_baseChange :
     (Affine.map_nonsingular _ e.injective xy.1 xy.2).symm).optionCongr).symm
 
 include hv in
-/-- At good reduction at `(p)`, the order of the point group over `ZMod p` annihilates the
+/-- At good reduction at $`(p)`, the order of the point group over {lean}`ZMod p` annihilates the
 reduction of every rational point of an integral equation. -/
 theorem card_nsmul_reductionHom_baseChange_eq_zero [DecidableEq k] [(integralModel O W).IsElliptic]
     (P : (W).toAffine.Point) :
@@ -108,8 +113,8 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   {F : Type*} [Field F] [Algebra A F] [IsFractionRing A F]
   {u : HeightOneSpectrum A}
 
-/-- Integrality of a Weierstrass curve over `F_u` at the valuative ring of integers `𝒪[F_u]` agrees
-with integrality at `O_u`. -/
+/-- Integrality of a Weierstrass curve over $`F_u` at the valuative ring of integers
+$`\mathcal{O}[F_u]` agrees with integrality at $`O_u`. -/
 theorem isIntegral_adicCompletion_iff (V : WeierstrassCurve (u.adicCompletion F)) :
     V.IsIntegral 𝒪[u.adicCompletion F] ↔ IsIntegral (u.adicCompletionIntegers F) V := by
   suffices ∀ (T : ValuationSubring (u.adicCompletion F)),
@@ -120,13 +125,13 @@ theorem isIntegral_adicCompletion_iff (V : WeierstrassCurve (u.adicCompletion F)
   rintro T rfl
   exact Iff.rfl
 
-/-- A curve over `F_u` that is integral over `O_u` is integral over `𝒪[F_u]`. -/
+/-- A curve over $`F_u` that is integral over $`O_u` is integral over $`\mathcal{O}[F_u]`. -/
 instance isIntegral_adicCompletion (V : WeierstrassCurve (u.adicCompletion F))
     [IsIntegral (u.adicCompletionIntegers F) V] : V.IsIntegral 𝒪[u.adicCompletion F] :=
   (isIntegral_adicCompletion_iff V).mpr inferInstance
 
-/-- Minimality of a Weierstrass curve over `F_u` at the valuative ring of integers `𝒪[F_u]` agrees
-with minimality at `O_u`. -/
+/-- Minimality of a Weierstrass curve over $`F_u` at the valuative ring of integers
+$`\mathcal{O}[F_u]` agrees with minimality at $`O_u`. -/
 theorem isMinimal_adicCompletion_iff (V : WeierstrassCurve (u.adicCompletion F)) :
     V.IsMinimal 𝒪[u.adicCompletion F] ↔ IsMinimal (u.adicCompletionIntegers F) V := by
   suffices ∀ (T : ValuationSubring (u.adicCompletion F)) [IsDiscreteValuationRing T],
@@ -139,13 +144,13 @@ theorem isMinimal_adicCompletion_iff (V : WeierstrassCurve (u.adicCompletion F))
   rintro T _ rfl
   exact Iff.rfl
 
-/-- A curve over `F_u` that is minimal over `O_u` is minimal over `𝒪[F_u]`. -/
+/-- A curve over $`F_u` that is minimal over $`O_u` is minimal over $`\mathcal{O}[F_u]`. -/
 instance isMinimal_adicCompletion (V : WeierstrassCurve (u.adicCompletion F))
     [IsMinimal (u.adicCompletionIntegers F) V] : V.IsMinimal 𝒪[u.adicCompletion F] :=
   (isMinimal_adicCompletion_iff V).mpr inferInstance
 
-/-- An elliptic equation over `O_u` has good reduction at the ring of integers `𝒪[F_u]` of the
-valuative relation of `F_u`, which is `O_u`. -/
+/-- An elliptic equation over $`O_u` has good reduction at the ring of integers $`\mathcal{O}[F_u]`
+of the valuative relation of $`F_u`, which is $`O_u`. -/
 instance hasGoodReduction_baseChange_adicCompletion
     (C : WeierstrassCurve (u.adicCompletionIntegers F)) [C.IsElliptic] :
     (C.baseChange (u.adicCompletion F)).HasGoodReduction 𝒪[u.adicCompletion F] := by
@@ -163,8 +168,10 @@ instance hasGoodReduction_baseChange_adicCompletion
   rw [hasGoodReduction_iff_isUnit_integralModel_Δ, integralModel_baseChange_self]
   exact C.isUnit_Δ
 
-/-- The reduction at `𝒪[F_u]` of a minimal equation over `O_u` has as many points as its
-reduction at `Valued.v.valuationSubring`, the ring used by the reduction homomorphism. -/
+/-- The reduction at $`\mathcal{O}[F_u]` of a minimal equation over $`O_u` has as many points as its
+reduction at
+{lean}`(Valued.v : Valuation (u.adicCompletion F) (WithZero (Multiplicative ℤ))).valuationSubring`,
+the ring used by the reduction homomorphism. -/
 theorem natCard_point_reduction_baseChange_adicCompletion
     (C : WeierstrassCurve (u.adicCompletionIntegers F))
     [(C.baseChange (u.adicCompletion F)).IsMinimal 𝒪[u.adicCompletion F]] :

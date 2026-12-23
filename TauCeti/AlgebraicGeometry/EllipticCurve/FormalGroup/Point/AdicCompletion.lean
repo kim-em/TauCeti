@@ -9,41 +9,54 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal points over a Dedekind adic completion
 
-For a Weierstrass curve over the ring of integers `O_v` in the completion of a Dedekind domain at
-a height-one prime, the maximal ideal has enough auxiliary parameters to apply the generic formal
+For a Weierstrass curve over the ring of integers $`O_v` in the completion of a Dedekind domain at a
+height-one prime, the maximal ideal has enough auxiliary parameters to apply the generic formal
 point homomorphism construction. This file packages the resulting unconditional additive and
-injective map from the formal group on that maximal ideal into the points over the completion. It
-is the discrete adic-completion specialization; the generic construction, conditional on the
-existence of auxiliary parameters, is in `Point.Hom`.
+injective map from the formal group on that maximal ideal into the points over the completion. It is
+the discrete adic-completion specialization; the generic construction, conditional on the existence
+of auxiliary parameters, is in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom`.
 
 ## Main definitions
 
-* `WeierstrassCurve.formalPointHomAdicCompletion`: the additive homomorphism from formal-group
-  parameters in the maximal ideal of `O_v` to points over the completion.
+* {forward}`WeierstrassCurve.formalPointHomAdicCompletion`: the additive homomorphism from
+  formal-group parameters in the maximal ideal of $`O_v` to points over the completion.
 
 ## Main results
 
-* `WeierstrassCurve.formalPoint_add_adicCompletion`: the parametrisation preserves addition.
-* `WeierstrassCurve.formalPointHomAdicCompletion_injective`: the homomorphism is injective.
+* {forward}`WeierstrassCurve.formalPoint_add_adicCompletion`: the parametrisation preserves
+  addition.
+* {forward}`WeierstrassCurve.formalPointHomAdicCompletion_injective`: the homomorphism is injective.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1 and VII.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], IV.1 and VII.2.
 
 ## Provenance
 
 Adapted from Michael Stoll's elliptic-curve development
-(`github.com/MichaelStollBayreuth/EllipticCurves` @ `66889eada51a`, Apache-2.0), files
-`EllipticCurves/WeierstrassFormalGroup/Foundations.lean` and
-`EllipticCurves/WeierstrassFormalGroup/Filtration.lean`, declarations `exists_aux_param`,
-`exists_aux_point`, `formalPoint_add_self` and `formalPoint_add`. The source works with its own
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves] @
+[66889eada51a][EllipticCurves-66889ea], Apache-2.0), files
+[EllipticCurves/WeierstrassFormalGroup/Foundations.lean][Foundations] and
+[EllipticCurves/WeierstrassFormalGroup/Filtration.lean][Filtration], declarations
+{forward}`WeierstrassCurve.exists_aux_param`, {forward}`WeierstrassCurve.exists_aux_point`,
+formalPoint_add_self (the source's doubling lemma) and
+{name (full := WeierstrassCurve.formalPoint_add)}`formalPoint_add`. The source works with its own
 multivariable formal-group points; here the argument is rebased onto
-`WeierstrassCurve.FormalGroupPoint` and the one-dimensional formal-group API already in Mathlib and
-Tau Ceti.
+{name}`WeierstrassCurve.FormalGroupPoint` and the one-dimensional formal-group API already in
+Mathlib and Tau Ceti.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Foundations]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Foundations.lean
+[Filtration]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Filtration.lean
 -/
 
 public section
@@ -123,8 +136,9 @@ private theorem ne_formalInverseEval_self {t : O_v} (ht : t ∈ m_v) (ht0 : t �
       exact (mul_le_mul' W.a₃.property hw_le).trans_eq (one_mul _)
   exact (not_le_of_gt h2) hval
 
-/-- In characteristic two with `a₁ ≠ 0`, a small enough nonzero parameter avoids `t`, its formal
-inverse, and the formal-inverse fixed-point equation `s = W.formalInverseEval s`. -/
+/-- In characteristic two with $`a_1 \ne 0`, a small enough nonzero parameter avoids {lean}`t`, its
+formal inverse, and the formal-inverse fixed-point equation
+{lean}`fun s : v.adicCompletionIntegers K => s = W.formalInverseEval s`. -/
 private theorem exists_aux_param_of_a₁_ne_zero {t : O_v} (ht : t ∈ m_v) (ht0 : t ≠ 0)
     (htwo' : ((2 : O_v) : K_v) = 0) (ha₁ : (W.a₁ : K_v) ≠ 0) :
     ∃ s : O_v, s ∈ m_v ∧ s ≠ 0 ∧ s ≠ t ∧ s ≠ W.formalInverseEval t ∧
@@ -243,7 +257,7 @@ private theorem exists_aux_point_simple
   exact ⟨U, hUP, hUnP, hUnegn⟩
 
 open Classical in
-/-- **The formal parametrisation preserves addition in an adic completion.** -/
+/-- *The formal parametrisation preserves addition in an adic completion.* -/
 @[simp]
 theorem formalPoint_add_adicCompletion
     (P Q : FormalGroupPoint C (IsLocalRing.maximalIdeal (u.adicCompletionIntegers F))) :
@@ -260,7 +274,7 @@ theorem formalPoint_add_adicCompletion
     (fun P hP ↦ exists_aux_point_simple u C (P := P) hP) P Q
 
 open Classical in
-/-- **The formal parameter map for an adic completion**, as an additive homomorphism. -/
+/-- *The formal parameter map for an adic completion*, as an additive homomorphism. -/
 noncomputable def formalPointHomAdicCompletion :
     FormalGroupPoint C (IsLocalRing.maximalIdeal (u.adicCompletionIntegers F)) →+
       (C.baseChange (u.adicCompletion F)).toAffine.Point :=
@@ -279,7 +293,7 @@ theorem formalPointHomAdicCompletion_apply
     (fun P hP ↦ exists_aux_point_simple u C (P := P) hP) P
 
 open Classical in
-/-- **The adic-completion formal point homomorphism is injective.** -/
+/-- *The adic-completion formal point homomorphism is injective.* -/
 theorem formalPointHomAdicCompletion_injective :
     Function.Injective (C.formalPointHomAdicCompletion u) :=
   formalPointHom_injective (IsLocalRing.maximalIdeal (u.adicCompletionIntegers F)) C

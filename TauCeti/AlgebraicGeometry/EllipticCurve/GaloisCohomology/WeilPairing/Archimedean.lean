@@ -11,29 +11,42 @@ import TauCeti.Algebra.Module.ZMod.Annihilator
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Real
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
 import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean local Tate duality for elliptic torsion and isogeny kernels
 
-For an elliptic curve `E` over `ℝ` or `K_w` (`w` an infinite place) and `m ≠ 0`, cup product along
-the Weil pairing followed by `realH2MuToZMod` / `infiniteH2MuToZMod` gives a perfect pairing
-`H¹(G, E[m]) × H¹(G, E[m]) → ZMod m` (`WeierstrassCurve.realTateWeilPairing`,
-`WeierstrassCurve.infiniteTateWeilPairing`). For an isogeny `φ : E₁ → E₂` with dual `φ̂`, cup
-product along `e_φ` gives a perfect pairing `H¹(G, E₁[φ]) × H¹(G, E₂[φ̂]) → ZMod (deg φ)`
-(`TauCeti.Isogeny.realTateKerWeilPairing`, `TauCeti.Isogeny.infiniteTateKerWeilPairing`).
+For an elliptic curve $`E` over $`\mathbb{R}` or $`K_w` ($`w` an infinite place) and $`m \ne 0`, cup
+product along the Weil pairing followed by
+{name (full := TauCeti.ClassFieldTheory.realH2MuToZMod)}`realH2MuToZMod` /
+{name (full := TauCeti.ClassFieldTheory.infiniteH2MuToZMod)}`infiniteH2MuToZMod` gives a perfect
+pairing $`H^1(G, E[m]) \times H^1(G, E[m]) \to \operatorname{ZMod}(m)`
+({forward}`WeierstrassCurve.realTateWeilPairing`,
+{forward}`WeierstrassCurve.infiniteTateWeilPairing`). For an isogeny $`\varphi : E_1 \to E_2` with
+dual $`\hat{\varphi}`, cup product along $`e_{\varphi}` gives a perfect pairing
+$`H^1(G, E_1[\varphi]) \times H^1(G, E_2[\hat{\varphi}]) \to \operatorname{ZMod}(\deg \varphi)`
+({forward}`TauCeti.Isogeny.realTateKerWeilPairing`,
+{forward}`TauCeti.Isogeny.infiniteTateKerWeilPairing`).
 
-Combining perfection with archimedean Euler characteristic (`Brauer.Archimedean.Duality`), real
-period index formulas (`Affine.Point.Index.Real`), and Kummer orthogonality yields at every `w`:
-* `m ^ (2 * w.mult) · #H¹(K_w, E[m]) = #E(K_w)[m]²`, `#H¹_m(K_w)² = #H¹(K_w, E[m])`, and exact
-  self-orthogonality of the local Selmer condition / Kummer image under `infiniteTateWeilPairing`;
-* `(deg φ) ^ w.mult · #H¹(K_w, E₁[φ]) = #E₁(K_w)[φ] · #E₂(K_w)[φ̂]`, `#H¹_φ(K_w) · #H¹_φ̂(K_w) =
-  #H¹(K_w, E₁[φ])`, and exact mutual orthogonality of the local Selmer / Kummer subgroups.
+Combining perfection with archimedean Euler characteristic (the archimedean Brauer duality file),
+real period index formulas
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Real`), and Kummer
+orthogonality yields at every $`w`:
+* $`m^{2 \cdot \operatorname{mult}(w)} \cdot \#H^1(K_w, E[m]) = \#E(K_w)[m]^2`,
+  $`\#H^1_m(K_w)^2 = \#H^1(K_w, E[m])`, and exact self-orthogonality of the local Selmer condition /
+  Kummer image under
+  {forward (full := WeierstrassCurve.infiniteTateWeilPairing)}`infiniteTateWeilPairing`;
+* $`(\deg \varphi)^{\operatorname{mult}(w)} \cdot \#H^1(K_w, E_1[\varphi]) = \#E_1(K_w)[\varphi] \cdot \#E_2(K_w)[\hat{\varphi}]`,
+  $`\#H^1_{\varphi}(K_w) \cdot \#H^1_{\hat{\varphi}}(K_w) = \#H^1(K_w, E_1[\varphi])`, and exact
+  mutual orthogonality of the local Selmer / Kummer subgroups.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Theorem 2.13 and Proposition 3.8.
-* J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII*, J. reine angew. Math. 217 (1965).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Theorem 2.13 and Proposition 3.8.
+* J. W. S. Cassels, _Arithmetic on curves of genus 1. VIII_, J. reine angew. Math. 217 (1965).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.4.
 -/
 
 public section
@@ -162,12 +175,12 @@ section Real
 
 variable (W : WeierstrassCurve ℝ) [W.IsElliptic] (m : ℕ) [NeZero m]
 
-/-- **Real local Tate pairing for `E[m]`**, valued in `ZMod m`. -/
+/-- *Real local Tate pairing for $`E[m]`*, valued in {lean}`ZMod m`. -/
 def realTateWeilPairing :
     H1 (Gal ℝ) (W.TorsionCoeff m) →+ H1 (Gal ℝ) (W.TorsionCoeff m) →+ ZMod m :=
   W.tateWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) (realH2MuToZMod m)
 
-/-- `realTateWeilPairing` applies `realH2MuToZMod m` to the Weil cup product. -/
+/-- {name}`realTateWeilPairing` applies {lean}`realH2MuToZMod m` to the Weil cup product. -/
 @[simp]
 theorem realTateWeilPairing_apply (a b : H1 (Gal ℝ) (W.TorsionCoeff m)) :
     W.realTateWeilPairing m a b = realH2MuToZMod m
@@ -175,7 +188,8 @@ theorem realTateWeilPairing_apply (a b : H1 (Gal ℝ) (W.TorsionCoeff m)) :
         (W.torsionH1WeilPairing m (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) a b)) :=
   (rfl)
 
-/-- In `ℚ/ℤ`, `realTateWeilPairing` is the real Brauer invariant of the Weil cup product. -/
+/-- In $`\mathbb{Q}/\mathbb{Z}`, {name}`realTateWeilPairing` is the real Brauer invariant of the
+Weil cup product. -/
 theorem toRatAddCircle_realTateWeilPairing (hm : IsUnit (m : ℝ))
     (a b : H1 (Gal ℝ) (W.TorsionCoeff m)) :
     ZMod.toRatAddCircle m (W.realTateWeilPairing m a b) =
@@ -183,14 +197,14 @@ theorem toRatAddCircle_realTateWeilPairing (hm : IsUnit (m : ℝ))
   W.toRatAddCircle_tateWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) hm
     (realH2MuToZMod m) realInv (toRatAddCircle_realH2MuToZMod m) a b
 
-/-- **Perfect real local Tate duality for `E[m]`.** -/
+/-- *Perfect real local Tate duality for $`E[m]`.* -/
 theorem realTateWeilPairing_bijective : Function.Bijective (W.realTateWeilPairing m) :=
   W.tateWeilPairingOfH2MuHom_bijective (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m))
     (realH2MuToZMod m)
     (realTatePairing (W.TorsionCoeff m) m) (realTatePairing_apply (W.TorsionCoeff m) m)
     (realTatePairing_bijective fun P => AddSubgroup.torsionBy.nsmul P)
 
-/-- **The real Kummer image is isotropic for real Tate duality.** -/
+/-- *The real Kummer image is isotropic for real Tate duality.* -/
 @[simp↓]
 theorem realTateWeilPairing_kummerMap_kummerMap_eq_zero {hm : IsUnit (m : ℝ)}
     (P Q : W.toAffine.Point) :
@@ -198,7 +212,7 @@ theorem realTateWeilPairing_kummerMap_kummerMap_eq_zero {hm : IsUnit (m : ℝ)}
   W.tateWeilPairingOfH2MuHom_kummerMap_kummerMap_eq_zero (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m))
     (realH2MuToZMod m) P Q
 
-/-- Classes in the real Kummer image pair to zero under `realTateWeilPairing`. -/
+/-- Classes in the real Kummer image pair to zero under {name}`realTateWeilPairing`. -/
 theorem realTateWeilPairing_eq_zero_of_mem_range_kummerMap {hm : IsUnit (m : ℝ)}
     {a b : H1 (Gal ℝ) (W.TorsionCoeff m)}
     (ha : a ∈ (W.kummerMap m hm).range) (hb : b ∈ (W.kummerMap m hm).range) :
@@ -206,7 +220,7 @@ theorem realTateWeilPairing_eq_zero_of_mem_range_kummerMap {hm : IsUnit (m : ℝ
   W.tateWeilPairingOfH2MuHom_eq_zero_of_mem_range_kummerMap
     (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) (realH2MuToZMod m) ha hb
 
-/-- Classes in the real Selmer local condition for `E[m]` pair to zero. -/
+/-- Classes in the real Selmer local condition for $`E[m]` pair to zero. -/
 theorem realTateWeilPairing_eq_zero_of_mem_ker {a b : H1 (Gal ℝ) (W.TorsionCoeff m)}
     (ha : a ∈ (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker)
     (hb : b ∈ (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker) :
@@ -215,7 +229,8 @@ theorem realTateWeilPairing_eq_zero_of_mem_ker {a b : H1 (Gal ℝ) (W.TorsionCoe
     (realH2MuToZMod m) ha hb
 
 omit [NeZero m] in
-/-- **Real local Euler characteristic for `E[m]`:** `m ^ 2 · #H¹(G_ℝ, E[m]) = #E(ℝ)[m] ^ 2`. -/
+/-- *Real local Euler characteristic for $`E[m]`:*
+$`m^2 \cdot \#H^1(G_{\mathbb{R}}, E[m]) = \#E(\mathbb{R})[m]^2`. -/
 theorem sq_mul_natCard_H1_torsionCoeff_real :
     m ^ 2 * Nat.card (H1 (Gal ℝ) (W.TorsionCoeff m)) =
       Nat.card (AddSubgroup.torsionBy W.toAffine.Point m) ^ 2 := by
@@ -229,7 +244,8 @@ theorem sq_mul_natCard_H1_torsionCoeff_real :
           fun P => AddSubgroup.torsionBy.nsmul P)))
 
 omit [NeZero m] in
-/-- Over `ℝ`, the square of the order of the Kummer image equals `#H¹(G_ℝ, E[m])`. -/
+/-- Over $`\mathbb{R}`, the square of the order of the Kummer image equals
+$`\#H^1(G_{\mathbb{R}}, E[m])`. -/
 theorem natCard_range_kummerMap_sq_eq_natCard_H1_real (hm : IsUnit (m : ℝ)) :
     Nat.card (W.kummerMap m hm).range ^ 2 = Nat.card (H1 (Gal ℝ) (W.TorsionCoeff m)) := by
   have := hm.neZero_natCast
@@ -238,7 +254,8 @@ theorem natCard_range_kummerMap_sq_eq_natCard_H1_real (hm : IsUnit (m : ℝ)) :
     (by simpa only [mul_one] using W.sq_mul_natCard_H1_torsionCoeff_real m)
     (Or.inl ⟨rfl, W.mul_index_range_nsmul_eq_natCard_torsionBy (NeZero.ne m)⟩)
 
-/-- **The real Selmer local condition for `E[m]` is self-orthogonal** for `realTateWeilPairing`. -/
+/-- *The real Selmer local condition for $`E[m]` is self-orthogonal* for
+{name}`realTateWeilPairing`. -/
 theorem ker_explicitCoeff1_torsionCoeffIncl_eq_ker_compl₂_realTateWeilPairing_subtype :
     (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker =
       ((W.realTateWeilPairing m).compl₂
@@ -250,7 +267,7 @@ theorem ker_explicitCoeff1_torsionCoeffIncl_eq_ker_compl₂_realTateWeilPairing_
       (k := 1) (by simpa only [mul_one] using W.sq_mul_natCard_H1_torsionCoeff_real m)
       (Or.inl ⟨rfl, W.mul_index_range_nsmul_eq_natCard_torsionBy (NeZero.ne m)⟩))
 
-/-- **The real Kummer image for `E[m]` is its own annihilator** under `realTateWeilPairing`. -/
+/-- *The real Kummer image for $`E[m]` is its own annihilator* under {name}`realTateWeilPairing`. -/
 theorem range_kummerMap_eq_ker_compl₂_realTateWeilPairing_subtype (hm : IsUnit (m : ℝ)) :
     (W.kummerMap m hm).range =
       ((W.realTateWeilPairing m).compl₂ (W.kummerMap m hm).range.subtype).ker := by
@@ -276,13 +293,15 @@ private theorem real_index_or_subsingleton_completion [DecidableEq w.Completion]
 
 variable (m : ℕ) [NeZero m]
 
-/-- **Archimedean local Tate pairing for `E[m]` at an infinite place `w`**, valued in `ZMod m`. -/
+/-- *Archimedean local Tate pairing for $`E[m]` at an infinite place {lean}`w`*, valued in
+{lean}`ZMod m`. -/
 def infiniteTateWeilPairing :
     H1 (Gal w.Completion) (W.TorsionCoeff m) →+
       H1 (Gal w.Completion) (W.TorsionCoeff m) →+ ZMod m :=
   W.tateWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) (infiniteH2MuToZMod w m)
 
-/-- `infiniteTateWeilPairing` applies `infiniteH2MuToZMod w m` to the Weil cup product. -/
+/-- {name}`infiniteTateWeilPairing` applies {lean}`infiniteH2MuToZMod w m` to the Weil cup product.
+-/
 @[simp]
 theorem infiniteTateWeilPairing_apply (a b : H1 (Gal w.Completion) (W.TorsionCoeff m)) :
     W.infiniteTateWeilPairing m a b = infiniteH2MuToZMod w m
@@ -290,7 +309,8 @@ theorem infiniteTateWeilPairing_apply (a b : H1 (Gal w.Completion) (W.TorsionCoe
         (W.torsionH1WeilPairing m (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) a b)) :=
   (rfl)
 
-/-- In `ℚ/ℤ`, `infiniteTateWeilPairing` is the archimedean Brauer invariant of the Weil cup. -/
+/-- In $`\mathbb{Q}/\mathbb{Z}`, {name}`infiniteTateWeilPairing` is the archimedean Brauer invariant
+of the Weil cup. -/
 theorem toRatAddCircle_infiniteTateWeilPairing (hm : IsUnit (m : w.Completion))
     (a b : H1 (Gal w.Completion) (W.TorsionCoeff m)) :
     ZMod.toRatAddCircle m (W.infiniteTateWeilPairing m a b) =
@@ -298,20 +318,20 @@ theorem toRatAddCircle_infiniteTateWeilPairing (hm : IsUnit (m : w.Completion))
   W.toRatAddCircle_tateWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) hm
     (infiniteH2MuToZMod w m) (infiniteInvMap w) (toRatAddCircle_infiniteH2MuToZMod w m) a b
 
-/-- At a complex place, `infiniteTateWeilPairing` is the zero homomorphism. -/
+/-- At a complex place, {name}`infiniteTateWeilPairing` is the zero homomorphism. -/
 @[simp]
 theorem infiniteTateWeilPairing_of_isComplex (hw : w.IsComplex) :
     W.infiniteTateWeilPairing m = 0 := by
   ext a b; simp [hw]
 
-/-- **Perfect archimedean local Tate duality for `E[m]`.** -/
+/-- *Perfect archimedean local Tate duality for $`E[m]`.* -/
 theorem infiniteTateWeilPairing_bijective : Function.Bijective (W.infiniteTateWeilPairing m) :=
   W.tateWeilPairingOfH2MuHom_bijective (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m))
     (infiniteH2MuToZMod w m) (infiniteTatePairing w (W.TorsionCoeff m) m)
     (infiniteTatePairing_apply w (W.TorsionCoeff m) m)
     (infiniteTatePairing_bijective w fun P => AddSubgroup.torsionBy.nsmul P)
 
-/-- **The local Kummer image at an infinite place is isotropic for archimedean Tate duality.** -/
+/-- *The local Kummer image at an infinite place is isotropic for archimedean Tate duality.* -/
 @[simp↓]
 theorem infiniteTateWeilPairing_kummerMap_kummerMap_eq_zero [DecidableEq w.Completion]
     {hm : IsUnit (m : w.Completion)} (P Q : W.toAffine.Point) :
@@ -319,7 +339,8 @@ theorem infiniteTateWeilPairing_kummerMap_kummerMap_eq_zero [DecidableEq w.Compl
   W.tateWeilPairingOfH2MuHom_kummerMap_kummerMap_eq_zero (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m))
     (infiniteH2MuToZMod w m) P Q
 
-/-- Classes in the local Kummer image at `w` pair to zero under `infiniteTateWeilPairing`. -/
+/-- Classes in the local Kummer image at {lean}`w` pair to zero under
+{name}`infiniteTateWeilPairing`. -/
 theorem infiniteTateWeilPairing_eq_zero_of_mem_range_kummerMap [DecidableEq w.Completion]
     {hm : IsUnit (m : w.Completion)} {a b : H1 (Gal w.Completion) (W.TorsionCoeff m)}
     (ha : a ∈ (W.kummerMap m hm).range) (hb : b ∈ (W.kummerMap m hm).range) :
@@ -327,7 +348,7 @@ theorem infiniteTateWeilPairing_eq_zero_of_mem_range_kummerMap [DecidableEq w.Co
   W.tateWeilPairingOfH2MuHom_eq_zero_of_mem_range_kummerMap
     (isUnit_natCast_of_ne_zero ℚ (NeZero.ne m)) (infiniteH2MuToZMod w m) ha hb
 
-/-- Classes in the Selmer local condition for `E[m]` at `w` pair to zero. -/
+/-- Classes in the Selmer local condition for $`E[m]` at {lean}`w` pair to zero. -/
 theorem infiniteTateWeilPairing_eq_zero_of_mem_ker {a b : H1 (Gal w.Completion) (W.TorsionCoeff m)}
     (ha : a ∈ (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker)
     (hb : b ∈ (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker) :
@@ -336,7 +357,8 @@ theorem infiniteTateWeilPairing_eq_zero_of_mem_ker {a b : H1 (Gal w.Completion) 
     (infiniteH2MuToZMod w m) ha hb
 
 omit [NeZero m] in
-/-- **Archimedean Euler characteristic:** `m ^ (2 * w.mult) · #H¹(K_w, E[m]) = #E(K_w)[m]²`. -/
+/-- *Archimedean Euler characteristic:*
+$`m^{2 \cdot \operatorname{mult}(w)} \cdot \#H^1(K_w, E[m]) = \#E(K_w)[m]^2`. -/
 theorem pow_two_mul_mult_mul_natCard_H1_torsionCoeff_completion [DecidableEq w.Completion] :
     m ^ (2 * w.mult) * Nat.card (H1 (Gal w.Completion) (W.TorsionCoeff m)) =
       Nat.card (AddSubgroup.torsionBy W.toAffine.Point m) ^ 2 := by
@@ -353,7 +375,7 @@ theorem pow_two_mul_mult_mul_natCard_H1_torsionCoeff_completion [DecidableEq w.C
         fun P => AddSubgroup.torsionBy.nsmul P)
 
 omit [NeZero m] in
-/-- At every infinite place `w`, `#H¹_m(K_w) ^ 2 = #H¹(K_w, E[m])`. -/
+/-- At every infinite place {lean}`w`, $`\#H^1_m(K_w)^2 = \#H^1(K_w, E[m])`. -/
 theorem natCard_range_kummerMap_sq_eq_natCard_H1_completion [DecidableEq w.Completion]
     (hm : IsUnit (m : w.Completion)) :
     Nat.card (W.kummerMap m hm).range ^ 2 =
@@ -364,7 +386,7 @@ theorem natCard_range_kummerMap_sq_eq_natCard_H1_completion [DecidableEq w.Compl
     (W.pow_two_mul_mult_mul_natCard_H1_torsionCoeff_completion m)
     (real_index_or_subsingleton_completion W m)
 
-/-- **The Selmer local condition for `E[m]` at `w` is its own exact annihilator.** -/
+/-- *The Selmer local condition for $`E[m]` at {lean}`w` is its own exact annihilator.* -/
 theorem ker_explicitCoeff1_torsionCoeffIncl_eq_ker_compl₂_infiniteTateWeilPairing_subtype :
     (explicitCoeff1 _ _ (W.torsionCoeffIncl m) continuous_of_discreteTopology).ker =
       ((W.infiniteTateWeilPairing m).compl₂
@@ -378,7 +400,7 @@ theorem ker_explicitCoeff1_torsionCoeffIncl_eq_ker_compl₂_infiniteTateWeilPair
       (k := w.mult) (W.pow_two_mul_mult_mul_natCard_H1_torsionCoeff_completion m)
       (real_index_or_subsingleton_completion W m))
 
-/-- **The local Kummer image for `E[m]` at `w` is its own exact annihilator.** -/
+/-- *The local Kummer image for $`E[m]` at {lean}`w` is its own exact annihilator.* -/
 theorem range_kummerMap_eq_ker_compl₂_infiniteTateWeilPairing_subtype [DecidableEq w.Completion]
     (hm : IsUnit (m : w.Completion)) :
     (W.kummerMap m hm).range =
@@ -551,13 +573,15 @@ section Real
 variable {W₁ W₂ : WeierstrassCurve ℝ} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁.toAffine W₂.toAffine)
 
-/-- **Real local Tate pairing for an isogeny `φ` and its dual `φ̂`**, valued in `ZMod φ.degree`. -/
+/-- *Real local Tate pairing for an isogeny {lean}`φ` and its dual $`\hat{\varphi}`*, valued in
+{lean}`ZMod φ.degree`. -/
 def realTateKerWeilPairing :
     H1 (Gal ℝ) (ofIsogeny φ).KerCoeff →+ H1 (Gal ℝ) (ofIsogeny φ.dual).KerCoeff →+ ZMod φ.degree :=
   φ.tateKerWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (realH2MuToZMod φ.degree)
 
-/-- `realTateKerWeilPairing` applies `realH2MuToZMod φ.degree` to the isogeny Weil cup product. -/
+/-- {name}`realTateKerWeilPairing` applies {lean}`realH2MuToZMod φ.degree` to the isogeny Weil cup
+product. -/
 @[simp]
 theorem realTateKerWeilPairing_apply (a : H1 (Gal ℝ) (ofIsogeny φ).KerCoeff)
     (b : H1 (Gal ℝ) (ofIsogeny φ.dual).KerCoeff) :
@@ -566,7 +590,8 @@ theorem realTateKerWeilPairing_apply (a : H1 (Gal ℝ) (ofIsogeny φ).KerCoeff)
         (φ.kerH1WeilPairing (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) a b)) :=
   (rfl)
 
-/-- Compatibility of `realTateKerWeilPairing` with torsion inclusion and dual-kernel projection. -/
+/-- Compatibility of {name}`realTateKerWeilPairing` with torsion inclusion and dual-kernel
+projection. -/
 theorem realTateKerWeilPairing_explicitCoeff1_torsionCoeffToDualKerCoeff
     (a : H1 (Gal ℝ) (ofIsogeny φ).KerCoeff) (b : H1 (Gal ℝ) (W₁.TorsionCoeff φ.degree)) :
     φ.realTateKerWeilPairing a
@@ -576,7 +601,8 @@ theorem realTateKerWeilPairing_explicitCoeff1_torsionCoeffToDualKerCoeff
   φ.tateKerWeilPairingOfH2MuHom_explicitCoeff1_torsionCoeffToDualKerCoeff
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (realH2MuToZMod φ.degree) a b
 
-/-- On real Kummer classes, `realTateKerWeilPairing` agrees with `realTateWeilPairing`. -/
+/-- On real Kummer classes, {name}`realTateKerWeilPairing` agrees with {name}`realTateWeilPairing`.
+-/
 theorem realTateKerWeilPairing_kummerMap (hm : IsUnit (φ.degree : ℝ))
     (Q : W₂.toAffine.Point) (P : W₁.toAffine.Point) :
     φ.realTateKerWeilPairing (φ.kummerMap Q) (φ.dual.kummerMap P) =
@@ -585,14 +611,15 @@ theorem realTateKerWeilPairing_kummerMap (hm : IsUnit (φ.degree : ℝ))
   φ.tateKerWeilPairingOfH2MuHom_kummerMap (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) hm
     (realH2MuToZMod φ.degree) Q P
 
-/-- **Perfect real local Tate duality for the kernels of an isogeny and of its dual.** -/
+/-- *Perfect real local Tate duality for the kernels of an isogeny and of its dual.* -/
 theorem realTateKerWeilPairing_bijective : Function.Bijective φ.realTateKerWeilPairing :=
   φ.tateKerWeilPairingOfH2MuHom_bijective (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (realH2MuToZMod φ.degree) (realTatePairing (ofIsogeny φ).KerCoeff φ.degree)
     (realTatePairing_apply (ofIsogeny φ).KerCoeff φ.degree)
     (realTatePairing_bijective φ.degree_nsmul_kerCoeff_eq_zero)
 
-/-- **The real Kummer images of `φ` and `φ̂` are orthogonal** under `realTateKerWeilPairing`. -/
+/-- *The real Kummer images of {lean}`φ` and $`\hat{\varphi}` are orthogonal* under
+{name}`realTateKerWeilPairing`. -/
 @[simp↓]
 theorem realTateKerWeilPairing_kummerMap_kummerMap_eq_zero
     (Q : W₂.toAffine.Point) (P : W₁.toAffine.Point) :
@@ -600,7 +627,7 @@ theorem realTateKerWeilPairing_kummerMap_kummerMap_eq_zero
   φ.tateKerWeilPairingOfH2MuHom_kummerMap_kummerMap_eq_zero
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (realH2MuToZMod φ.degree) Q P
 
-/-- Classes in the real Kummer subgroups of `φ` and `φ̂` pair to zero. -/
+/-- Classes in the real Kummer subgroups of {lean}`φ` and $`\hat{\varphi}` pair to zero. -/
 theorem realTateKerWeilPairing_eq_zero_of_mem_range_kummerMap
     {a : H1 (Gal ℝ) (ofIsogeny φ).KerCoeff} {b : H1 (Gal ℝ) (ofIsogeny φ.dual).KerCoeff}
     (ha : a ∈ φ.kummerMap.range) (hb : b ∈ φ.dual.kummerMap.range) :
@@ -608,7 +635,7 @@ theorem realTateKerWeilPairing_eq_zero_of_mem_range_kummerMap
   φ.tateKerWeilPairingOfH2MuHom_eq_zero_of_mem_range_kummerMap
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (realH2MuToZMod φ.degree) ha hb
 
-/-- Classes in the real Selmer local conditions of `φ` and `φ̂` pair to zero. -/
+/-- Classes in the real Selmer local conditions of {lean}`φ` and $`\hat{\varphi}` pair to zero. -/
 theorem realTateKerWeilPairing_eq_zero_of_mem_localKummerCondition
     {a : H1 (Gal ℝ) (ofIsogeny φ).KerCoeff} {b : H1 (Gal ℝ) (ofIsogeny φ.dual).KerCoeff}
     (ha : a ∈ φ.localKummerCondition)
@@ -618,7 +645,9 @@ theorem realTateKerWeilPairing_eq_zero_of_mem_localKummerCondition
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (realH2MuToZMod φ.degree) ha hb
 
-/-- **Real local Euler characteristic:** `deg φ · #H¹(G_ℝ, E₁[φ]) = #E₁(ℝ)[φ] · #E₂(ℝ)[φ̂]`. -/
+/-- *Real local Euler characteristic:*
+$`\deg \varphi \cdot \#H^1(G_{\mathbb{R}}, E_1[\varphi]) = \#E_1(\mathbb{R})[\varphi] \cdot \#E_2(\mathbb{R})[\hat{\varphi}]`.
+-/
 theorem degree_mul_natCard_H1_kerCoeff_real :
     φ.degree * Nat.card (H1 (Gal ℝ) (ofIsogeny φ).KerCoeff) =
       Nat.card (ofIsogeny φ).pointMapHom.ker * Nat.card (ofIsogeny φ.dual).pointMapHom.ker := by
@@ -628,7 +657,9 @@ theorem degree_mul_natCard_H1_kerCoeff_real :
         (natCard_mul_natCard_H1_real (A := (ofIsogeny φ).KerCoeff) (n := φ.degree)
           φ.degree_nsmul_kerCoeff_eq_zero)))
 
-/-- Over `ℝ`, `#H¹_φ(ℝ) · #H¹_φ̂(ℝ) = #H¹(G_ℝ, E₁[φ])`. -/
+/-- Over $`\mathbb{R}`,
+$`\#H^1_{\varphi}(\mathbb{R}) \cdot \#H^1_{\hat{\varphi}}(\mathbb{R}) = \#H^1(G_{\mathbb{R}}, E_1[\varphi])`.
+-/
 theorem natCard_range_kummerMap_mul_dual_eq_natCard_H1_real :
     Nat.card φ.kummerMap.range * Nat.card φ.dual.kummerMap.range =
       Nat.card (H1 (Gal ℝ) (ofIsogeny φ).KerCoeff) := by
@@ -636,7 +667,8 @@ theorem natCard_range_kummerMap_mul_dual_eq_natCard_H1_real :
   rw [φ.degree_mul_natCard_range_kummerMap_mul_natCard_range_kummerMap_dual,
     φ.degree_mul_natCard_H1_kerCoeff_real]
 
-/-- **The real Selmer local condition of `φ` is the exact annihilator of that of `φ̂`.** -/
+/-- *The real Selmer local condition of {lean}`φ` is the exact annihilator of that of
+$`\hat{\varphi}`.* -/
 theorem localKummerCondition_eq_ker_compl₂_realTateKerWeilPairing_dual_subtype :
     φ.localKummerCondition =
       (φ.realTateKerWeilPairing.compl₂
@@ -648,7 +680,8 @@ theorem localKummerCondition_eq_ker_compl₂_realTateKerWeilPairing_dual_subtype
         ← φ.dual.range_kummerMap,
         φ.natCard_range_kummerMap_mul_dual_eq_natCard_H1_real])
 
-/-- **The real Kummer image of `φ` is the exact annihilator of the real Kummer image of `φ̂`.** -/
+/-- *The real Kummer image of {lean}`φ` is the exact annihilator of the real Kummer image of
+$`\hat{\varphi}`.* -/
 theorem range_kummerMap_eq_ker_compl₂_realTateKerWeilPairing_dual_subtype :
     φ.kummerMap.range = (φ.realTateKerWeilPairing.compl₂ φ.dual.kummerMap.range.subtype).ker :=
   φ.range_kummerMap_eq_ker_compl₂ φ.realTateKerWeilPairing
@@ -674,14 +707,16 @@ private theorem real_isogeny_index_or_subsingleton_completion [DecidableEq w.Com
           (ofIsogeny φ) (Completion.ringEquivRealOfIsReal hw) (Hom.ofIsogeny_ne_zero φ)⟩)
     (subsingleton_absoluteGaloisGroup_of_isComplex w)
 
-/-- **Archimedean local Tate pairing for an isogeny `φ` and its dual `φ̂` at `w`.** -/
+/-- *Archimedean local Tate pairing for an isogeny {lean}`φ` and its dual $`\hat{\varphi}` at
+{lean}`w`.* -/
 def infiniteTateKerWeilPairing :
     H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff →+
       H1 (Gal w.Completion) (ofIsogeny φ.dual).KerCoeff →+ ZMod φ.degree :=
   φ.tateKerWeilPairingOfH2MuHom (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (infiniteH2MuToZMod w φ.degree)
 
-/-- `infiniteTateKerWeilPairing` applies `infiniteH2MuToZMod` to the isogeny Weil cup product. -/
+/-- {name}`infiniteTateKerWeilPairing` applies {name}`infiniteH2MuToZMod` to the isogeny Weil cup
+product. -/
 @[simp]
 theorem infiniteTateKerWeilPairing_apply (a : H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff)
     (b : H1 (Gal w.Completion) (ofIsogeny φ.dual).KerCoeff) :
@@ -690,8 +725,8 @@ theorem infiniteTateKerWeilPairing_apply (a : H1 (Gal w.Completion) (ofIsogeny �
         (φ.kerH1WeilPairing (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) a b)) :=
   (rfl)
 
-/-- In `ℚ/ℤ`, `infiniteTateKerWeilPairing` is the archimedean Brauer invariant of the isogeny
-Weil cup. -/
+/-- In $`\mathbb{Q}/\mathbb{Z}`, {name}`infiniteTateKerWeilPairing` is the archimedean Brauer
+invariant of the isogeny Weil cup. -/
 theorem toRatAddCircle_infiniteTateKerWeilPairing (hn : IsUnit (φ.degree : w.Completion))
     (a : H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff)
     (b : H1 (Gal w.Completion) (ofIsogeny φ.dual).KerCoeff) :
@@ -700,13 +735,14 @@ theorem toRatAddCircle_infiniteTateKerWeilPairing (hn : IsUnit (φ.degree : w.Co
   rw [infiniteTateKerWeilPairing_apply, kerWeilBrauerPairing_apply,
     toRatAddCircle_infiniteH2MuToZMod]
 
-/-- At a complex place, `infiniteTateKerWeilPairing` is the zero homomorphism. -/
+/-- At a complex place, {name}`infiniteTateKerWeilPairing` is the zero homomorphism. -/
 @[simp]
 theorem infiniteTateKerWeilPairing_of_isComplex (hw : w.IsComplex) :
     φ.infiniteTateKerWeilPairing = 0 := by
   ext a b; simp [hw]
 
-/-- Compatibility of `infiniteTateKerWeilPairing` with torsion inclusion and dual projection. -/
+/-- Compatibility of {name}`infiniteTateKerWeilPairing` with torsion inclusion and dual projection.
+-/
 theorem infiniteTateKerWeilPairing_explicitCoeff1_torsionCoeffToDualKerCoeff
     (a : H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff)
     (b : H1 (Gal w.Completion) (W₁.TorsionCoeff φ.degree)) :
@@ -717,7 +753,8 @@ theorem infiniteTateKerWeilPairing_explicitCoeff1_torsionCoeffToDualKerCoeff
   φ.tateKerWeilPairingOfH2MuHom_explicitCoeff1_torsionCoeffToDualKerCoeff
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (infiniteH2MuToZMod w φ.degree) a b
 
-/-- On local Kummer classes at `w`, `infiniteTateKerWeilPairing` agrees with torsion Tate. -/
+/-- On local Kummer classes at {lean}`w`, {name}`infiniteTateKerWeilPairing` agrees with torsion
+Tate. -/
 theorem infiniteTateKerWeilPairing_kummerMap [DecidableEq w.Completion]
     (hm : IsUnit (φ.degree : w.Completion)) (Q : W₂.toAffine.Point) (P : W₁.toAffine.Point) :
     φ.infiniteTateKerWeilPairing (φ.kummerMap Q) (φ.dual.kummerMap P) =
@@ -727,14 +764,15 @@ theorem infiniteTateKerWeilPairing_kummerMap [DecidableEq w.Completion]
   φ.tateKerWeilPairingOfH2MuHom_kummerMap (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) hm
     (infiniteH2MuToZMod w φ.degree) Q P
 
-/-- **Perfect archimedean local Tate duality for the kernels of an isogeny and of its dual.** -/
+/-- *Perfect archimedean local Tate duality for the kernels of an isogeny and of its dual.* -/
 theorem infiniteTateKerWeilPairing_bijective : Function.Bijective φ.infiniteTateKerWeilPairing :=
   φ.tateKerWeilPairingOfH2MuHom_bijective (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (infiniteH2MuToZMod w φ.degree) (infiniteTatePairing w (ofIsogeny φ).KerCoeff φ.degree)
     (infiniteTatePairing_apply w (ofIsogeny φ).KerCoeff φ.degree)
     (infiniteTatePairing_bijective w φ.degree_nsmul_kerCoeff_eq_zero)
 
-/-- **The local Kummer images of `φ` and `φ̂` at `w` are orthogonal** for Tate duality. -/
+/-- *The local Kummer images of {lean}`φ` and $`\hat{\varphi}` at {lean}`w` are orthogonal* for Tate
+duality. -/
 @[simp↓]
 theorem infiniteTateKerWeilPairing_kummerMap_kummerMap_eq_zero [DecidableEq w.Completion]
     (Q : W₂.toAffine.Point) (P : W₁.toAffine.Point) :
@@ -742,7 +780,8 @@ theorem infiniteTateKerWeilPairing_kummerMap_kummerMap_eq_zero [DecidableEq w.Co
   φ.tateKerWeilPairingOfH2MuHom_kummerMap_kummerMap_eq_zero
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (infiniteH2MuToZMod w φ.degree) Q P
 
-/-- Classes in the local Kummer subgroups of `φ` and `φ̂` at `w` pair to zero. -/
+/-- Classes in the local Kummer subgroups of {lean}`φ` and $`\hat{\varphi}` at {lean}`w` pair to
+zero. -/
 theorem infiniteTateKerWeilPairing_eq_zero_of_mem_range_kummerMap [DecidableEq w.Completion]
     {a : H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff}
     {b : H1 (Gal w.Completion) (ofIsogeny φ.dual).KerCoeff}
@@ -751,7 +790,8 @@ theorem infiniteTateKerWeilPairing_eq_zero_of_mem_range_kummerMap [DecidableEq w
   φ.tateKerWeilPairingOfH2MuHom_eq_zero_of_mem_range_kummerMap
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero) (infiniteH2MuToZMod w φ.degree) ha hb
 
-/-- Classes in the Selmer local conditions of `φ` and `φ̂` at `w` pair to zero. -/
+/-- Classes in the Selmer local conditions of {lean}`φ` and $`\hat{\varphi}` at {lean}`w` pair to
+zero. -/
 theorem infiniteTateKerWeilPairing_eq_zero_of_mem_localKummerCondition
     {a : H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff}
     {b : H1 (Gal w.Completion) (ofIsogeny φ.dual).KerCoeff}
@@ -762,8 +802,9 @@ theorem infiniteTateKerWeilPairing_eq_zero_of_mem_localKummerCondition
     (isUnit_natCast_of_ne_zero ℚ φ.degree_ne_zero)
     (infiniteH2MuToZMod w φ.degree) ha hb
 
-/-- **Archimedean Euler characteristic:**
-`(deg φ)^w.mult · #H¹(K_w, E₁[φ]) = #E₁(K_w)[φ] · #E₂(K_w)[φ̂]`. -/
+/-- *Archimedean Euler characteristic:*
+$`(\deg \varphi)^{\operatorname{mult}(w)} \cdot \#H^1(K_w, E_1[\varphi]) = \#E_1(K_w)[\varphi] \cdot \#E_2(K_w)[\hat{\varphi}]`.
+-/
 theorem degree_pow_mult_mul_natCard_H1_kerCoeff_completion [DecidableEq w.Completion] :
     φ.degree ^ w.mult * Nat.card (H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff) =
       Nat.card (ofIsogeny φ).pointMapHom.ker * Nat.card (ofIsogeny φ.dual).pointMapHom.ker :=
@@ -771,7 +812,7 @@ theorem degree_pow_mult_mul_natCard_H1_kerCoeff_completion [DecidableEq w.Comple
     (k := w.mult) (natCard_pow_mult_mul_natCard_H1_completion w (A := (ofIsogeny φ).KerCoeff)
       (n := φ.degree) φ.degree_nsmul_kerCoeff_eq_zero)
 
-/-- At an infinite place `w`, the group `H¹(K_w, E₁[φ])` is finite. -/
+/-- At an infinite place {lean}`w`, the group $`H^1(K_w, E_1[\varphi])` is finite. -/
 instance finite_H1_kerCoeff_completion :
     Finite (H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff) := by
   classical
@@ -782,7 +823,8 @@ instance finite_H1_kerCoeff_completion :
   rw [h, mul_zero] at h'
   exact (Nat.mul_pos Nat.card_pos Nat.card_pos).ne h'
 
-/-- At every infinite place `w`, `#H¹_φ(K_w) · #H¹_φ̂(K_w) = #H¹(K_w, E₁[φ])`. -/
+/-- At every infinite place {lean}`w`,
+$`\#H^1_{\varphi}(K_w) \cdot \#H^1_{\hat{\varphi}}(K_w) = \#H^1(K_w, E_1[\varphi])`. -/
 theorem natCard_range_kummerMap_mul_dual_eq_natCard_H1_completion [DecidableEq w.Completion] :
     Nat.card φ.kummerMap.range * Nat.card φ.dual.kummerMap.range =
       Nat.card (H1 (Gal w.Completion) (ofIsogeny φ).KerCoeff) := by
@@ -792,8 +834,9 @@ theorem natCard_range_kummerMap_mul_dual_eq_natCard_H1_completion [DecidableEq w
     φ.degree_pow_mult_mul_natCard_H1_kerCoeff_completion
     φ.real_isogeny_index_or_subsingleton_completion
 
-/-- **Local Kummer product:**
-`(deg φ)^w.mult · #H¹_φ(K_w) · #H¹_φ̂(K_w) = #E₁(K_w)[φ] · #E₂(K_w)[φ̂]`. -/
+/-- *Local Kummer product:*
+$`(\deg \varphi)^{\operatorname{mult}(w)} \cdot \#H^1_{\varphi}(K_w) \cdot \#H^1_{\hat{\varphi}}(K_w) = \#E_1(K_w)[\varphi] \cdot \#E_2(K_w)[\hat{\varphi}]`.
+-/
 theorem degree_pow_mult_mul_natCard_range_kummerMap_mul_dual_completion
     [DecidableEq w.Completion] :
     φ.degree ^ w.mult * (Nat.card φ.kummerMap.range * Nat.card φ.dual.kummerMap.range) =
@@ -801,7 +844,8 @@ theorem degree_pow_mult_mul_natCard_range_kummerMap_mul_dual_completion
   (congrArg (φ.degree ^ w.mult * ·) φ.natCard_range_kummerMap_mul_dual_eq_natCard_H1_completion
     ).trans φ.degree_pow_mult_mul_natCard_H1_kerCoeff_completion
 
-/-- **The Selmer local condition of `φ` at `w` is the exact annihilator of that of `φ̂`.** -/
+/-- *The Selmer local condition of {lean}`φ` at {lean}`w` is the exact annihilator of that of
+$`\hat{\varphi}`.* -/
 theorem localKummerCondition_eq_ker_compl₂_infiniteTateKerWeilPairing_dual_subtype :
     φ.localKummerCondition =
       (φ.infiniteTateKerWeilPairing.compl₂
@@ -815,7 +859,8 @@ theorem localKummerCondition_eq_ker_compl₂_infiniteTateKerWeilPairing_dual_sub
       (k := w.mult) φ.degree_pow_mult_mul_natCard_H1_kerCoeff_completion
       φ.real_isogeny_index_or_subsingleton_completion)
 
-/-- **The local Kummer image of `φ` at `w` is the exact annihilator of that of `φ̂`.** -/
+/-- *The local Kummer image of {lean}`φ` at {lean}`w` is the exact annihilator of that of
+$`\hat{\varphi}`.* -/
 theorem range_kummerMap_eq_ker_compl₂_infiniteTateKerWeilPairing_dual_subtype
     [DecidableEq w.Completion] :
     φ.kummerMap.range =

@@ -15,29 +15,34 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.DivisionPolynomi
 import TauCeti.Algebra.Ring.Parity
 -- Proof-only: an integral element whose minimal polynomial splits lies in the base field.
 import Mathlib.RingTheory.Adjoin.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion points over a separably closed field are already rational
 
-An `n`-torsion point of `W` with coordinates in an extension of a separably closed `F` already has
-them in `F`, provided `n` is invertible in `F`. Its abscissa is integral over `F` with separable
-minimal polynomial, and the ordinate then solves a quadratic whose other root is its negative.
+An $`n`-torsion point of $`W` with coordinates in an extension of a separably closed $`F` already
+has them in $`F`, provided $`n` is invertible in $`F`. Its abscissa is integral over $`F` with
+separable minimal polynomial, and the ordinate then solves a quadratic whose other root is its
+negative.
 
-Invertibility of `n` is what the separability rests on, and it cannot be dropped. Over the
-separable closure `K` of `𝔽₂(t)` the curve `y² + xy = x³ + t` has discriminant `t`, so it is
-elliptic, and its nonzero `2`-torsion point is `(0, √t)`: the geometric `2`-torsion is
-nontrivial while the `2`-torsion over `K` itself is not.
+Invertibility of $`n` is what the separability rests on, and it cannot be dropped. Over the
+separable closure $`K` of $`\mathbb{F}_2(t)` the curve $`y^2 + xy = x^3 + t` has discriminant $`t`,
+so it is elliptic, and its nonzero $`2`-torsion point is $`(0, \sqrt{t})`: the geometric
+$`2`-torsion is nontrivial while the $`2`-torsion over $`K` itself is not.
 
 ## Main results
 
-* `WeierstrassCurve.mem_range_x_of_zsmul_eq_zero_of_isSepClosed`: the abscissa of an `n`-torsion
-  point over an extension of a separably closed field, with `n` invertible, is already rational.
-* `WeierstrassCurve.mem_range_baseChange_of_zsmul_eq_zero_of_isSepClosed`: the whole torsion point
-  is the base change of one over the separably closed field.
+* {forward}`WeierstrassCurve.mem_range_x_of_zsmul_eq_zero_of_isSepClosed`: the abscissa of an
+  $`n`-torsion point over an extension of a separably closed field, with $`n` invertible, is already
+  rational.
+* {forward}`WeierstrassCurve.mem_range_baseChange_of_zsmul_eq_zero_of_isSepClosed`: the whole
+  torsion point is the base change of one over the separably closed field.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b).
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace WeierstrassCurve
 variable {F : Type*} [Field F] [IsSepClosed F] (W : WeierstrassCurve F) [W.IsElliptic]
   {Ω : Type*} [Field Ω] [Algebra F Ω]
 
-/-- **The abscissa of a torsion point is rational** over a separably closed field in which the
+/-- *The abscissa of a torsion point is rational* over a separably closed field in which the
 index is invertible: it is integral over the base field and its minimal polynomial is separable,
 so a separably closed field already contains it. -/
 theorem mem_range_x_of_zsmul_eq_zero_of_isSepClosed {n : ℤ} (hchar : (n : F) ≠ 0) {x y : Ω}
@@ -63,7 +68,7 @@ variable [DecidableEq F] [DecidableEq Ω]
 
 omit [IsSepClosed F] [W.IsElliptic] [DecidableEq F] in
 /-- A torsion point of invertible index satisfies the side condition that makes its ordinate
-rational: in characteristic `2` it would otherwise be its own negative, hence killed by `2` as
+rational: in characteristic $`2` it would otherwise be its own negative, hence killed by $`2` as
 well as by an odd index, hence zero. -/
 private theorem two_ne_zero_or_add_ne_zero_of_zsmul_eq_zero {n : ℤ} (hchar : (n : F) ≠ 0)
     {x y : Ω} (hns : (W.baseChange Ω).toAffine.Nonsingular x y)
@@ -93,7 +98,7 @@ private theorem two_ne_zero_or_add_ne_zero_of_zsmul_eq_zero {n : ℤ} (hchar : (
   refine Affine.Point.some_ne_zero hns ?_
   rwa [hk, add_smul, one_smul, mul_comm (2 : ℤ) k, mul_smul, htwo, smul_zero, zero_add] at h
 
-/-- **A torsion point over an extension of a separably closed field is already rational** when its
+/-- *A torsion point over an extension of a separably closed field is already rational* when its
 index is invertible there: both of its coordinates are separable over the base field. -/
 theorem mem_range_baseChange_of_zsmul_eq_zero_of_isSepClosed {n : ℤ} (hchar : (n : F) ≠ 0)
     {P : (W.baseChange Ω).toAffine.Point} (h : n • P = 0) :

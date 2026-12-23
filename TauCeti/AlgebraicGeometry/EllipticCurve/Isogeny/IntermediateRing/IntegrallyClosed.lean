@@ -7,66 +7,81 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intermediate ring is integrally closed
 
-For an isogeny `φ : Isogeny W₁ W₂`, the intermediate ring — the integral closure of
-`W₂.CoordinateRing` in `W₁.FunctionField` — is itself integrally closed. With
-`Isogeny.moduleFinite_intermediateRing` this is the normality half of what the relative ideal norm
-needs, and through it `pushClass` and the induced map on points.
+For an isogeny $`\varphi : W_1 \to W_2` (a {name}`TauCeti.Isogeny`), the intermediate ring — the
+integral closure of {name}`WeierstrassCurve.Affine.CoordinateRing` of $`W_2` in the function
+field of $`W_1` — is itself integrally closed. With
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite")}`TauCeti.Isogeny.moduleFinite_intermediateRing`
+this is the normality half of what the relative ideal norm needs, and through it the pushforward on
+classes and the induced map on points.
 
-**No finiteness is involved.** An integral closure is integrally closed in the ambient ring for the
-formal reason that integrality is transitive: an element of `W₁.FunctionField` integral over the
-closure is integral over `W₂.CoordinateRing`, hence already in it. Since `W₁.FunctionField` is a
-field, being integrally closed *in* it upgrades to `IsIntegrallyClosed`
-(`IsIntegrallyClosed.of_isIntegrallyClosedIn`). In particular this holds for **inseparable**
-isogenies, Frobenius included, and asks for no separability at all, as does the finiteness
-sibling `Isogeny.moduleFinite_intermediateRing`.
+*No finiteness is involved.* An integral closure is integrally closed in the ambient ring for the
+formal reason that integrality is transitive: an element of
+{name}`WeierstrassCurve.Affine.FunctionField` of $`W_1` integral over the closure is integral over
+the coordinate ring of $`W_2`, hence already in it. Since the function field of $`W_1` is a field,
+being integrally closed _in_ it upgrades to {name}`IsIntegrallyClosed`
+({name}`IsIntegrallyClosed.of_isIntegrallyClosedIn`). In particular this holds for *inseparable*
+isogenies, Frobenius included, and asks for no separability at all, as does the finiteness sibling
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite")}`TauCeti.Isogeny.moduleFinite_intermediateRing`.
 
 ## Main results
 
-* `TauCeti.Isogeny.isIntegrallyClosed_intermediateRing`: `φ.intermediateRing` is integrally closed.
+* {forward}`TauCeti.Isogeny.isIntegrallyClosed_intermediateRing`: the intermediate ring of
+  $`\varphi` is integrally closed.
 
 ## Design
 
-**The statement takes the isogeny and nothing else.** Its conclusion mentions only
-`φ.intermediateRing`, so an `Algebra` argument, a scalar tower or a hypothesis pinning a structure
-map would all be proof infrastructure escaping into the API: every consumer would have to rebuild
-them to use a fact that does not depend on them. The structures the proof does need are the
-canonical ones — the pullback acting on `W₁.FunctionField`, and its corestriction
-`Isogeny.pullbackToIntermediateRing` acting on the intermediate ring — so the proof installs them
-itself.
+*The statement takes the isogeny and nothing else.* Its conclusion mentions only the intermediate
+ring of $`\varphi`, so an {name}`Algebra` argument, a scalar tower or a hypothesis pinning a
+structure map would all be proof infrastructure escaping into the API: every consumer would have to
+rebuild them to use a fact that does not depend on them. The structures the proof does need are the
+canonical ones — the pullback acting on the function field of $`W_1`, and its corestriction
+{name (full := TauCeti.Isogeny.pullbackToIntermediateRing)}`Isogeny.pullbackToIntermediateRing`
+acting on the intermediate ring — so the proof installs them itself.
 
-They stay local rather than becoming global instances: `IntermediateRing/Basic.lean` records that
-registering the pullback-induced structure would reintroduce the very diamond the `Subring` choice
-avoids, since one curve can receive several pullbacks. A `letI` inside a proof is the scoped use
-that design leaves open.
+They stay local rather than becoming global instances:
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Basic` records that
+registering the pullback-induced structure would reintroduce the very diamond the {name}`Subring`
+choice avoids, since one curve can receive several pullbacks. A {tactic}`letI` inside a proof is the
+scoped use that design leaves open.
 
-**Why the sibling still takes them.** `Isogeny.moduleFinite_intermediateRing` concludes
-`Module.Finite W₂.CoordinateRing φ.intermediateRing` — its statement names the base and is therefore
-*relative to* a `W₂.CoordinateRing`-algebra structure, which the caller must supply and which the
-statement must let the caller choose. Being integrally closed is an absolute property of a single
-ring, so nothing is left for a caller to fix. The difference is in what the two statements say, not
-a difference of convention between the two files.
+*Why the sibling still takes them.*
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Finite")}`TauCeti.Isogeny.moduleFinite_intermediateRing`
+concludes finiteness ({name}`Module.Finite`) of {name}`TauCeti.Isogeny.intermediateRing` of
+$`\varphi` over {name}`WeierstrassCurve.Affine.CoordinateRing` of $`W_2` — its statement names the
+base and is therefore _relative to_ a the coordinate ring of $`W_2`-algebra structure, which the
+caller must supply and which the statement must let the caller choose. Being integrally closed is an
+absolute property of a single ring, so nothing is left for a caller to fix. The difference is in
+what the two statements say, not a difference of convention between the two files.
 
 ## Provenance
 
-D. Angdinata's isogeny development carries this result as `intermediateRingIsIntegrallyClosed`,
-on the way to `pushClass` and `toPointHom`.
+D. Angdinata's isogeny development carries this result as an instance stating that the intermediate
+ring is integrally closed, on the way to the pushforward on classes and the induced homomorphism on
+points.
 
-The result is also proved in the AINTLIB project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0, by
-Chris Birkbeck), though not separately: `HasseWeil/Curves/RamificationFinite.lean` proves
-`instDedekindB` for `B := integralClosure C₂.CoordinateRing C₁.FunctionField`, the same object this
-file calls `φ.intermediateRing`, and a Dedekind domain is integrally closed. What is built here
-rather than taken from there is the reduction to `intermediateRing` as this repository defines it,
-through the corestricted pullback, and the statement of normality on its own rather than as a
-by-product of the Dedekind instance — which is what lets it hold without the finiteness that
-instance carries.
+The result is also proved in the AINTLIB project ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+Apache-2.0, by Chris Birkbeck), though not separately: its file on the finiteness of ramification
+for Hasse–Weil curves proves a Dedekind domain instance for
+$`B`, the integral closure of the coordinate ring of $`C_2` in the function field of $`C_1`, the
+same object this file calls the intermediate ring of $`\varphi`, and a Dedekind domain is
+integrally closed. What is built here
+rather than taken from there is the reduction to {name}`TauCeti.Isogeny.intermediateRing` as this
+repository defines it, through the corestricted pullback, and the statement of normality on its own
+rather than as a by-product of the Dedekind instance — which is what lets it hold without the
+finiteness that instance carries.
 
-The proof route is assembled from Mathlib: `IsIntegrallyClosedIn.of_isIntegralClosure` for the
-closure being closed in the ambient field, then `IsIntegrallyClosed.of_isIntegrallyClosedIn` to
-read that as an absolute property over a field. Neither step is the source's.
+The proof route is assembled from Mathlib: {name}`IsIntegrallyClosedIn.of_isIntegralClosure` for the
+closure being closed in the ambient field, then {name}`IsIntegrallyClosed.of_isIntegrallyClosedIn`
+to read that as an absolute property over a field. Neither step is the source's.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 -/
 
 public section
@@ -77,9 +92,10 @@ namespace Isogeny
 
 variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F}
 
-/-- **The intermediate ring is integrally closed.** It is the integral closure of
-`W₂.CoordinateRing` in `W₁.FunctionField`, and an integral closure is integrally closed in the
-ambient ring by transitivity of integrality; over a field that upgrades to `IsIntegrallyClosed`.
+/-- *The intermediate ring is integrally closed.* It is the integral closure of
+{lean}`W₂.CoordinateRing` in {lean}`W₁.FunctionField`, and an integral closure is integrally closed
+in the ambient ring by transitivity of integrality; over a field that upgrades to
+{name}`IsIntegrallyClosed`.
 
 No hypotheses beyond the isogeny: the algebra structures the proof runs through are the canonical
 pullback ones, installed locally rather than asked of the caller.

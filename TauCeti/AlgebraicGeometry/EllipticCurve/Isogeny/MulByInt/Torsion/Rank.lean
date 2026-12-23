@@ -10,31 +10,36 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.PrimeKern
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCard
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ`-torsion is a two-dimensional `ZMod ℓ`-vector space
+# The $`\mathcal{l}`-torsion is a two-dimensional {forward_lean}`ZMod ℓ`-vector space
 
-For a prime `ℓ` invertible in the base field, `ker [ℓ]` is free of rank two over `ZMod ℓ` as soon
-as the geometric `ℓ`-torsion is rational. Every point of the kernel is killed by `ℓ`, which makes
-it a `ZMod ℓ`-module, and `ZMod ℓ` is a field, so the kernel is a vector space whose cardinality
-`ℓ ²` reads off its dimension.
+For a prime $`\mathcal{l}` invertible in the base field, $`\ker [\mathcal{l}]` is free of rank two
+over {forward_lean}`ZMod ℓ` as soon as the geometric $`\mathcal{l}`-torsion is rational. Every point
+of the kernel is killed by $`\mathcal{l}`, which makes it a {forward_lean}`ZMod ℓ`-module, and
+{forward_lean}`ZMod ℓ` is a field, so the kernel is a vector space whose cardinality $`\ell^2` reads
+off its dimension.
 
-Beyond `ℓ` being invertible, rationality is the only thing the base field is asked for, so the
-statements take the two together, and a closure assumption enters only where the rationality is
-discharged.
+Beyond $`\mathcal{l}` being invertible, rationality is the only thing the base field is asked for,
+so the statements take the two together, and a closure assumption enters only where the rationality
+is discharged.
 
-Rank two is what lets an endomorphism act on the torsion as a `2 × 2` matrix over `ZMod ℓ`, which
-is the form the degree and the trace are read off in.
+Rank two is what lets an endomorphism act on the torsion as a $`2 \times 2` matrix over
+{forward_lean}`ZMod ℓ`, which is the form the degree and the trace are read off in.
 
 ## Main results
 
-* `TauCeti.Isogeny.finrank_ker_mulByPrimeIsogeny_of_torsion_rational`: it has dimension two.
-* `TauCeti.Isogeny.nonempty_linearEquiv_ker_mulByPrimeIsogeny_of_torsion_rational`: hence
-  `E[ℓ] ≅ (ZMod ℓ) ²`.
+* {forward}`TauCeti.Isogeny.finrank_ker_mulByPrimeIsogeny_of_torsion_rational`: it has dimension
+  two.
+* {forward}`TauCeti.Isogeny.nonempty_linearEquiv_ker_mulByPrimeIsogeny_of_torsion_rational`: hence
+  $`E[\ell]` is isomorphic to $`\operatorname{ZMod}(\ell)^2` as a {forward_lean}`ZMod ℓ`-module.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.4(b).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.4(b).
 -/
 
 public section
@@ -46,8 +51,8 @@ open WeierstrassCurve.Affine
 variable {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve.Affine F) [W.IsElliptic]
   {l : ℕ} [hl : Fact l.Prime]
 
-/-- The dimension read off a kernel of `ℓ ²` points: `ZMod ℓ` is a field of `ℓ` elements, so a
-vector space over it with `ℓ ²` points has dimension two. -/
+/-- The dimension read off a kernel of $`\ell^2` points: {forward_lean}`ZMod ℓ` is a field of
+$`\mathcal{l}` elements, so a vector space over it with $`\ell^2` points has dimension two. -/
 private theorem finrank_ker_of_card_eq
     (hcard : Nat.card (mulByPrimeIsogeny W l).ker = l ^ 2) :
     Module.finrank (ZMod l) (mulByPrimeIsogeny W l).ker = 2 := by
@@ -56,7 +61,7 @@ private theorem finrank_ker_of_card_eq
   rw [hcard, Nat.card_zmod] at hpow
   exact (Nat.pow_right_injective hl.out.two_le hpow).symm
 
-/-- A two-dimensional `ZMod ℓ`-space is `(ZMod ℓ) ²`. -/
+/-- A two-dimensional {forward_lean}`ZMod ℓ`-space is $`\operatorname{ZMod}(\ell)^2`. -/
 private theorem nonempty_linearEquiv_of_finrank_eq
     (h : Module.finrank (ZMod l) (mulByPrimeIsogeny W l).ker = 2) :
     Nonempty ((mulByPrimeIsogeny W l).ker ≃ₗ[ZMod l] (Fin 2 → ZMod l)) := by
@@ -64,8 +69,8 @@ private theorem nonempty_linearEquiv_of_finrank_eq
   exact FiniteDimensional.nonempty_linearEquiv_of_finrank_eq (by simpa using h)
 
 open scoped Classical in
-/-- **`E[ℓ]` is two-dimensional over `ZMod ℓ`** for `ℓ` invertible in the base field whenever the
-geometric `ℓ`-torsion is rational. -/
+/-- *$`E[\mathcal{l}]` is two-dimensional over {forward_lean}`ZMod ℓ`* for $`\mathcal{l}` invertible
+in the base field whenever the geometric $`\mathcal{l}`-torsion is rational. -/
 theorem finrank_ker_mulByPrimeIsogeny_of_torsion_rational
     (hrat : ∀ P : (W.baseChange (AlgebraicClosure W.FunctionField)).toAffine.Point,
       (l : ℤ) • P = 0 →
@@ -75,8 +80,9 @@ theorem finrank_ker_mulByPrimeIsogeny_of_torsion_rational
   finrank_ker_of_card_eq W (card_ker_mulByPrimeIsogeny_of_torsion_rational W hrat hchar)
 
 open scoped Classical in
-/-- **`E[ℓ] ≅ (ZMod ℓ)²`** for `ℓ` invertible in the base field whenever the geometric `ℓ`-torsion
-is rational: the `ℓ`-torsion is free of rank two. -/
+/-- *$`E[\ell]` is isomorphic to $`\operatorname{ZMod}(\ell)^2` as a {lean}`ZMod l`-module* for
+$`\mathcal{l}` invertible in the base field whenever the geometric $`\mathcal{l}`-torsion is
+rational: the $`\mathcal{l}`-torsion is free of rank two. -/
 theorem nonempty_linearEquiv_ker_mulByPrimeIsogeny_of_torsion_rational
     (hrat : ∀ P : (W.baseChange (AlgebraicClosure W.FunctionField)).toAffine.Point,
       (l : ℤ) • P = 0 →
