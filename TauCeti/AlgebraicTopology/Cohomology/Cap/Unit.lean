@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
 public import TauCeti.CategoryTheory.Monoidal.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit law for the singular cap product
@@ -16,20 +19,22 @@ resulting coefficient morphism. The same formula holds in homology for the class
 cocycle. In particular, the class of the constant cocycle with value the identity of the tensor
 unit acts as the identity on singular homology with any coefficient object.
 
-Both coefficient formulas require a linear monoidal category with coproducts indexed by types
-in the space's universe, and `tensorLeft M` must preserve these coproducts. The homology formula
-also requires an abelian category. In the unit specialization, preservation follows from the
-left unitor, which identifies tensoring on the left with the tensor unit with the identity
-functor. For modules over a commutative ring, the tensor unit is the ring itself, so the last
-formula is `x ⌢ 1 = x`. It is the unit law for the cap product of A. Hatcher,
-*Algebraic Topology*, Section 3.3.
+Both coefficient formulas require a linear monoidal category with coproducts indexed by types in the
+space's universe, and $`\operatorname{tensorLeft}(M)` must preserve these coproducts. The homology
+formula also requires an abelian category. In the unit specialization, preservation follows from the
+left unitor, which identifies tensoring on the left with the tensor unit with the identity functor.
+For modules over a commutative ring, the tensor unit is the ring itself, so the last formula is
+$`x \frown 1 = x`. It is the unit law for the cap product of A. Hatcher, _Algebraic Topology_,
+Section 3.3.
 
-For explicit rewriting, use `TauCeti.capChain_constCochain (X := X)` and
-`TauCeti.singularCap_constSingularCocycle (X := X)`. The space is otherwise inferred from the goal.
-Both coefficient formulas are available to `simp` without opening the `TauCeti` namespace.
-The direct unit identities are `TauCeti.capChain_unit` and `TauCeti.singularCap_unit`.
-For modules, `TopCat.singularCapAddHom_constSingularCocycle_of_comp_eq_id` states that capping a
-homology class with the constant cocycle class `e` returns it when `u ≫ e ▷ S ≫ μ = 𝟙`.
+For explicit rewriting, use {forward_lean}`TauCeti.capChain_constCochain (X := X)` and
+{forward_lean}`TauCeti.singularCap_constSingularCocycle (X := X)`. The space is otherwise inferred
+from the goal.
+Both coefficient formulas are available to {tactic}`simp` without opening the TauCeti namespace. The
+direct unit identities are {forward}`TauCeti.capChain_unit` and {forward}`TauCeti.singularCap_unit`.
+For modules, {forward}`TopCat.singularCapAddHom_constSingularCocycle_of_comp_eq_id` states that
+capping a homology class with the constant cocycle class $`e` returns it when
+$`u \gg e \triangleright S \gg \mu = \mathbb{1}`.
 -/
 
 public section
@@ -51,7 +56,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
   [MonoidalCategory C] [MonoidalPreadditive C]
 
 /-- Capping with a constant degree-zero cochain is the map on chains induced by the coefficient
-morphism `u ≫ e ▷ S ≫ μ`. -/
+morphism {lean}`u ≫ e ▷ S ≫ μ`. -/
 -- Simplify the application before `capChain_apply` unfolds the cap-chain map.
 @[simp↓]
 lemma capChain_constCochain {X : TopCat.{w}} (k : Type*) [Semiring k] [Linear k C]
@@ -87,7 +92,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
   [MonoidalCategory C] [MonoidalPreadditive C]
 
 /-- Capping with the class of a constant degree-zero cocycle is the map on singular homology
-induced by the coefficient morphism `u ≫ e ▷ S ≫ μ`. -/
+induced by the coefficient morphism {lean}`u ≫ e ▷ S ≫ μ`. -/
 @[simp]
 lemma singularCap_constSingularCocycle {X : TopCat.{w}} (k : Type*) [Ring k] [Linear k C]
     [MonoidalLinear k C] {R S T M P : C}
@@ -131,8 +136,9 @@ section AddHom
 variable {R₀ : Type w} [CommRing R₀] (k : Type*) [Ring k] [Linear k (ModuleCat.{w} R₀)]
   [MonoidalLinear k (ModuleCat.{w} R₀)] {R S T M : ModuleCat.{w} R₀}
 
-/-- If the coefficient morphisms satisfy `u ≫ e ▷ S ≫ μ = 𝟙`, capping a homology class `z` with
-the class of the constant `0`-cocycle with value `e` gives back `z`. -/
+/-- If the coefficient morphisms satisfy $`u \gg e \triangleright S \gg \mu = \mathbb{1}`, capping a
+homology class {lean}`z` with the class of the constant $`0`-cocycle with value {lean}`e` gives back
+{lean}`z`. -/
 theorem singularCapAddHom_constSingularCocycle_of_comp_eq_id {u : T ⟶ R ⊗ S} {μ : M ⊗ S ⟶ T}
     {e : R ⟶ M} (he : u ≫ e ▷ S ≫ μ = 𝟙 T) {X : TopCat.{w}} {n : ℕ} (h : 0 + n = n)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X) :

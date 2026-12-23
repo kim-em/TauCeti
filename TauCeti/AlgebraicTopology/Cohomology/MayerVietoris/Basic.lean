@@ -8,19 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence in singular cohomology
 
-Let `U` and `V` be open subsets of a topological space `X` with `U ∪ V = X`, let `R` and `M` be
-objects of a `k`-linear abelian category with coproducts, and write `Hⁿ(-)` for singular
-cohomology `Hⁿ(-; R, M)`, the cohomology of `Hom(C(-; R), M)`. This file constructs the
-Mayer–Vietoris long exact sequence
-`⋯ ⟶ Hⁿ(X) ⟶ Hⁿ(U) ⊞ Hⁿ(V) ⟶ Hⁿ(U ∩ V) ⟶ Hⁿ⁺¹(X) ⟶ ⋯`,
-whose first map is `(j_U^*, j_V^*)` and whose second map is `i_U^* - i_V^*`, the `i` and `j`
-being the inclusions. These are the maps dual to the maps `j_U + j_V` and `(i_U, -i_V)` of the
-Mayer–Vietoris sequence in singular homology. The connecting morphism is natural in maps of
-covered spaces.
+Let $`U` and $`V` be open subsets of a topological space $`X` with $`U \cup V = X`, let $`R` and
+$`M` be objects of a $`k`-linear abelian category with coproducts, and write $`H^n(-)` for singular
+cohomology $`H^n(-; R, M)`, the cohomology of $`\operatorname{Hom}(C(-; R), M)`. This file
+constructs the Mayer–Vietoris long exact sequence
+$`\cdots \longrightarrow H^n(X) \longrightarrow H^n(U) \boxplus H^n(V) \longrightarrow H^n(U \cap V) \longrightarrow H^{n+1}(X) \longrightarrow \cdots`,
+whose first map is $`(j_U^*, j_V^*)` and whose second map is $`i_U^* - i_V^*`, the $`i` and $`j`
+being the inclusions. These are the maps dual to the maps $`j_U + j_V` and $`(i_U, -i_V)` of the
+Mayer–Vietoris sequence in singular homology. The connecting morphism is natural in maps of covered
+spaces.
 
 The construction dualizes the one in homology. For a pushout square of simplicial sets
 ```
@@ -31,45 +34,51 @@ l|       |r
  X₃  ⟶  X₄
      b
 ```
-whose top map is a monomorphism, the Mayer–Vietoris short exact sequence of chain complexes is
-split in each degree, so applying `Hom(-, M)` keeps it short exact
-(`SSet.shortExact_mayerVietorisCochainShortComplex`). Its cohomology sequence is a long exact
-sequence `⋯ ⟶ Hⁿ(X₄) ⟶ Hⁿ(X₂) ⊞ Hⁿ(X₃) ⟶ Hⁿ(X₁) ⟶ Hⁿ⁺¹(X₄) ⟶ ⋯`, natural in maps of pushout
-squares. For the singular simplicial sets of `U ∩ V`, `U`, `V` and the subcomplex of singular
-simplices of `X` lying in `U` or in `V`, the small-chain theorem identifies the cohomology of that
-subcomplex with the singular cohomology of `X` (`TauCeti.smallSingularCohomologyIso`).
+whose top map is a monomorphism, the Mayer–Vietoris short exact sequence of chain complexes is split
+in each degree, so applying $`\operatorname{Hom}(-, M)` keeps it short exact
+({forward}`SSet.shortExact_mayerVietorisCochainShortComplex`). Its cohomology sequence is a long
+exact sequence
+$`\cdots \longrightarrow H^n(X_4) \longrightarrow H^n(X_2) \boxplus H^n(X_3) \longrightarrow H^n(X_1) \longrightarrow H^{n+1}(X_4) \longrightarrow \cdots`,
+natural in maps of pushout squares. For the singular simplicial sets of $`U \cap V`, $`U`, $`V` and
+the subcomplex of singular simplices of $`X` lying in $`U` or in $`V`, the small-chain theorem
+identifies the cohomology of that subcomplex with the singular cohomology of $`X`
+({forward}`TauCeti.smallSingularCohomologyIso`).
 
 ## Main definitions and results
 
-* `SSet.shortExact_mayerVietorisCochainShortComplex`: the cochain Mayer–Vietoris sequence of a
-  pushout square of simplicial sets is short exact.
-* `SSet.mayerVietorisCochainToBiprod`, `SSet.mayerVietorisCochainFromBiprod` and
-  `SSet.mayerVietorisCochainδ`: the maps of its long exact cohomology sequence, exact by
-  `SSet.mayerVietorisCochain_exact₁`, `SSet.mayerVietorisCochain_exact₂` and
-  `SSet.mayerVietorisCochain_exact₃`, with connecting morphism natural in maps of pushout squares
-  (`SSet.mayerVietorisCochainδ_naturality`) and depending only on the maps of the square
-  (`SSet.mayerVietorisCochainδ_congr`); the other two maps are natural as well
-  (`SSet.mayerVietorisCochainToBiprod_naturality`,
-  `SSet.mayerVietorisCochainFromBiprod_naturality`).
-* `TauCeti.smallSingularCohomologyIso`: restricting cochains to the chains subordinate to an open
-  cover is an isomorphism on cohomology, natural in maps of covered spaces
-  (`TauCeti.smallSingularCohomologyIso_naturality`); equivalently, that restriction is a
-  quasi-isomorphism (`TauCeti.quasiIso_cochainComplexMap_smallSingularSubcomplex_ι`).
-* `TopCat.singularCohomologyMayerVietorisToBiprod` and
-  `TopCat.singularCohomologyMayerVietorisFromBiprod`: the maps `Hⁿ(X) ⟶ Hⁿ(U) ⊞ Hⁿ(V)` and
-  `Hⁿ(U) ⊞ Hⁿ(V) ⟶ Hⁿ(U ∩ V)`.
-* `TopCat.singularCohomologyMayerVietorisδ`: the connecting morphism `Hⁿ(U ∩ V) ⟶ Hᵐ(X)`,
-  `n + 1 = m`, characterized by `TopCat.singularCohomologyMayerVietorisδ_comp_homologyMap`.
-* `TopCat.singularCohomologyMayerVietoris_exact₁`, `TopCat.singularCohomologyMayerVietoris_exact₂`,
-  `TopCat.singularCohomologyMayerVietoris_exact₃`: exactness at `Hᵐ(X)`, at `Hⁿ(U) ⊞ Hⁿ(V)` and at
-  `Hⁿ(U ∩ V)`.
-* `TopCat.mono_singularCohomologyMayerVietorisToBiprod_zero`: injectivity at the degree-zero
-  endpoint.
-* `TopCat.singularCohomologyMayerVietorisδ_naturality`: naturality of the connecting morphism.
+* {forward}`SSet.shortExact_mayerVietorisCochainShortComplex`: the cochain Mayer–Vietoris sequence
+  of a pushout square of simplicial sets is short exact.
+* {forward}`SSet.mayerVietorisCochainToBiprod`, {forward}`SSet.mayerVietorisCochainFromBiprod` and
+  {forward}`SSet.mayerVietorisCochainδ`: the maps of its long exact cohomology sequence, exact by
+  {forward}`SSet.mayerVietorisCochain_exact₁`, {forward}`SSet.mayerVietorisCochain_exact₂` and
+  {forward}`SSet.mayerVietorisCochain_exact₃`, with connecting morphism natural in maps of pushout
+  squares ({forward}`SSet.mayerVietorisCochainδ_naturality`) and depending only on the maps of the
+  square ({forward}`SSet.mayerVietorisCochainδ_congr`); the other two maps are natural as well
+  ({forward}`SSet.mayerVietorisCochainToBiprod_naturality`,
+  {forward}`SSet.mayerVietorisCochainFromBiprod_naturality`).
+* {forward}`TauCeti.smallSingularCohomologyIso`: restricting cochains to the chains subordinate to
+  an open cover is an isomorphism on cohomology, natural in maps of covered spaces
+  ({forward}`TauCeti.smallSingularCohomologyIso_naturality`); equivalently, that restriction is a
+  quasi-isomorphism ({forward}`TauCeti.quasiIso_cochainComplexMap_smallSingularSubcomplex_ι`).
+* {forward}`TopCat.singularCohomologyMayerVietorisToBiprod` and
+  {forward}`TopCat.singularCohomologyMayerVietorisFromBiprod`: the maps
+  $`H^n(X) \longrightarrow H^n(U) \boxplus H^n(V)` and
+  $`H^n(U) \boxplus H^n(V) \longrightarrow H^n(U \cap V)`.
+* {forward}`TopCat.singularCohomologyMayerVietorisδ`: the connecting morphism
+  $`H^n(U \cap V) \longrightarrow H^m(X)`, $`n + 1 = m`, characterized by
+  {forward}`TopCat.singularCohomologyMayerVietorisδ_comp_homologyMap`.
+* {forward}`TopCat.singularCohomologyMayerVietoris_exact₁`,
+  {forward}`TopCat.singularCohomologyMayerVietoris_exact₂`,
+  {forward}`TopCat.singularCohomologyMayerVietoris_exact₃`: exactness at $`H^m(X)`, at
+  $`H^n(U) \boxplus H^n(V)` and at $`H^n(U \cap V)`.
+* {forward}`TopCat.mono_singularCohomologyMayerVietorisToBiprod_zero`: injectivity at the
+  degree-zero endpoint.
+* {forward}`TopCat.singularCohomologyMayerVietorisδ_naturality`: naturality of the connecting
+  morphism.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, the Mayer–Vietoris sequences in cohomology.
 -/
 
@@ -89,10 +98,12 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   (k : Type*) [Ring k] [Linear k C] (M : C)
   {X₁ X₂ X₃ X₄ : SSet.{w}} {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
 
-/-- The cochain Mayer–Vietoris sequence `Hom(C(X₄), M) ⟶ Hom(C(X₂), M) ⊞ Hom(C(X₃), M) ⟶
-Hom(C(X₁), M)` of a commutative square of simplicial sets, with first map `(r^*, b^*)` and second
-map `t^* - l^*`. It is the image under `Hom(-, M)` of the chain Mayer–Vietoris sequence, once
-`Hom(C(X₂) ⊞ C(X₃), M)` is identified with `Hom(C(X₂), M) ⊞ Hom(C(X₃), M)`. -/
+/-- The cochain Mayer–Vietoris sequence
+$`\operatorname{Hom}(C(X_4), M) \longrightarrow \operatorname{Hom}(C(X_2), M) \boxplus \operatorname{Hom}(C(X_3), M) \longrightarrow \operatorname{Hom}(C(X_1), M)`
+of a commutative square of simplicial sets, with first map $`(r^*, b^*)` and second map
+$`t^* - l^*`. It is the image under $`\operatorname{Hom}(-, M)` of the chain Mayer–Vietoris
+sequence, once $`\operatorname{Hom}(C(X_2) \boxplus C(X_3), M)` is identified with
+$`\operatorname{Hom}(C(X_2), M) \boxplus \operatorname{Hom}(C(X_3), M)`. -/
 abbrev mayerVietorisCochainShortComplex (sq : CommSq t l r b) :
     ShortComplex (CochainComplex (ModuleCat.{v} k) ℕ) :=
   ShortComplex.mk
@@ -100,7 +111,7 @@ abbrev mayerVietorisCochainShortComplex (sq : CommSq t l r b) :
     (biprod.desc (cochainComplexMap t) (-cochainComplexMap l))
     (by simp [← cochainComplexMap_comp, sq.w])
 
-/-- **The cochain Mayer–Vietoris short exact sequence.** For a pushout square of simplicial sets
+/-- *The cochain Mayer–Vietoris short exact sequence.* For a pushout square of simplicial sets
 whose top map is a monomorphism, the cochain Mayer–Vietoris sequence is short exact. -/
 lemma shortExact_mayerVietorisCochainShortComplex (sq : IsPushout t l r b) [Mono t] :
     (mayerVietorisCochainShortComplex R k M sq.toCommSq).ShortExact := by
@@ -133,8 +144,8 @@ lemma shortExact_mayerVietorisCochainShortComplex (sq : IsPushout t l r b) [Mono
 
 /-! ### The long exact sequence of a pushout square -/
 
-/-- The first map `Hⁿ(X₄) ⟶ Hⁿ(X₂) ⊞ Hⁿ(X₃)` of the cochain Mayer–Vietoris sequence, with
-components `r^*` and `b^*`. -/
+/-- The first map $`H^n(X_4) \longrightarrow H^n(X_2) \boxplus H^n(X_3)` of the cochain
+Mayer–Vietoris sequence, with components $`r^*` and $`b^*`. -/
 def mayerVietorisCochainToBiprod (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) (n : ℕ) :
     ((X₄.chainComplex R).linearYonedaObj k M).homology n ⟶
       ((X₂.chainComplex R).linearYonedaObj k M).homology n ⊞
@@ -154,8 +165,8 @@ lemma mayerVietorisCochainToBiprod_snd (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) (
       HomologicalComplex.homologyMap (cochainComplexMap b) n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hⁿ(X₂) ⊞ Hⁿ(X₃) ⟶ Hⁿ(X₁)` of the cochain Mayer–Vietoris sequence, the
-difference `t^* - l^*`. -/
+/-- The second map $`H^n(X_2) \boxplus H^n(X_3) \longrightarrow H^n(X_1)` of the cochain
+Mayer–Vietoris sequence, the difference $`t^* - l^*`. -/
 def mayerVietorisCochainFromBiprod (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (n : ℕ) :
     ((X₂.chainComplex R).linearYonedaObj k M).homology n ⊞
         ((X₃.chainComplex R).linearYonedaObj k M).homology n ⟶
@@ -216,8 +227,8 @@ lemma mayerVietorisCochainFromBiprod_naturality (ht : t ≫ φ₂ = φ₁ ≫ t'
 
 variable (sq : IsPushout t l r b) [Mono t]
 
-/-- The cochain Mayer–Vietoris connecting morphism `Hⁿ(X₁) ⟶ Hᵐ(X₄)`, where `n + 1 = m`: the
-connecting morphism of the cochain Mayer–Vietoris short exact sequence. -/
+/-- The cochain Mayer–Vietoris connecting morphism $`H^n(X_1) \longrightarrow H^m(X_4)`, where
+$`n + 1 = m`: the connecting morphism of the cochain Mayer–Vietoris short exact sequence. -/
 def mayerVietorisCochainδ (n m : ℕ) (h : n + 1 = m := by lia) :
     ((X₁.chainComplex R).linearYonedaObj k M).homology n ⟶
       ((X₄.chainComplex R).linearYonedaObj k M).homology m :=
@@ -241,18 +252,18 @@ lemma mayerVietorisCochainFromBiprod_δ (n m : ℕ) (h : n + 1 = m := by lia) :
   rw [mayerVietorisCochainFromBiprod_eq]
   exact (shortExact_mayerVietorisCochainShortComplex R k M sq).biprod_desc_homologyMap_comp_δ n m _
 
-/-- **Exactness of the cochain Mayer–Vietoris sequence at `Hᵐ(X₄)`.** -/
+/-- *Exactness of the cochain Mayer–Vietoris sequence at $`H^m(X_4)`.* -/
 lemma mayerVietorisCochain_exact₁ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisCochainδ_toBiprod R k M sq n m h)).Exact :=
   (shortExact_mayerVietorisCochainShortComplex R k M sq).biprod_homology_exact₁ n m _
 
-/-- **Exactness of the cochain Mayer–Vietoris sequence at `Hⁿ(X₂) ⊞ Hⁿ(X₃)`.** -/
+/-- *Exactness of the cochain Mayer–Vietoris sequence at $`H^n(X_2) \boxplus H^n(X_3)`.* -/
 lemma mayerVietorisCochain_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (mayerVietorisCochainToBiprod_fromBiprod R k M sq.toCommSq n)).Exact := by
   convert (shortExact_mayerVietorisCochainShortComplex R k M sq).biprod_homology_exact₂ n using 2
   exacts [rfl, mayerVietorisCochainFromBiprod_eq R k M t l n]
 
-/-- **Exactness of the cochain Mayer–Vietoris sequence at `Hⁿ(X₁)`.** -/
+/-- *Exactness of the cochain Mayer–Vietoris sequence at $`H^n(X_1)`.* -/
 lemma mayerVietorisCochain_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisCochainFromBiprod_δ R k M sq n m h)).Exact := by
   convert (shortExact_mayerVietorisCochainShortComplex R k M sq).biprod_homology_exact₃ n m
@@ -261,8 +272,8 @@ lemma mayerVietorisCochain_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
 
 include sq in
 omit [Mono t] in
-/-- The map `H⁰(X₄) ⟶ H⁰(X₂) ⊞ H⁰(X₃)` at the start of the cochain Mayer–Vietoris sequence is a
-monomorphism. -/
+/-- The map $`H^0(X_4) \longrightarrow H^0(X_2) \boxplus H^0(X_3)` at the start of the cochain
+Mayer–Vietoris sequence is a monomorphism. -/
 lemma mono_mayerVietorisCochainToBiprod_zero : Mono (mayerVietorisCochainToBiprod R k M r b 0) := by
   have hepi : Epi (biprod.desc (chainComplexMap r R) (chainComplexMap b R)) :=
     (sq.map ((chainComplexFunctor C).obj R)).epi_shortComplex_g
@@ -276,7 +287,7 @@ lemma mono_mayerVietorisCochainToBiprod_zero : Mono (mayerVietorisCochainToBipro
       omega
   exact (HomologicalComplex.mono_biprod_lift_homologyMap_iff 0).2 inferInstance
 
-/-- **Naturality of the cochain Mayer–Vietoris connecting morphism** in maps of pushout
+/-- *Naturality of the cochain Mayer–Vietoris connecting morphism* in maps of pushout
 squares. -/
 @[reassoc]
 lemma mayerVietorisCochainδ_naturality (sq' : IsPushout t' l' r' b') [Mono t']
@@ -316,7 +327,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   (hcov : ⋃ i, U i = Set.univ)
 
 /-- The isomorphism on singular cohomology induced by restricting cochains to the chains
-subordinate to an open cover. It is dual to `TauCeti.smallSingularHomologyIso`. -/
+subordinate to an open cover. It is dual to {name}`TauCeti.smallSingularHomologyIso`. -/
 def smallSingularCohomologyIso (n : ℕ) :
     X.singularCohomology R k M n ≅
       (((X.smallSingularSubcomplex U : SSet).chainComplex R).linearYonedaObj k M).homology n :=
@@ -364,8 +375,8 @@ section Maps
 
 variable (U V : Set X)
 
-/-- The first map `Hⁿ(X) ⟶ Hⁿ(U) ⊞ Hⁿ(V)` of the Mayer–Vietoris sequence in singular cohomology,
-with components the restrictions `j_U^*` and `j_V^*` along the inclusions. -/
+/-- The first map $`H^n(X) \longrightarrow H^n(U) \boxplus H^n(V)` of the Mayer–Vietoris sequence in
+singular cohomology, with components the restrictions $`j_U^*` and $`j_V^*` along the inclusions. -/
 def singularCohomologyMayerVietorisToBiprod (n : ℕ) :
     X.singularCohomology R k M n ⟶
       (of U).singularCohomology R k M n ⊞ (of V).singularCohomology R k M n :=
@@ -384,9 +395,9 @@ lemma singularCohomologyMayerVietorisToBiprod_snd (n : ℕ) :
       TopCat.singularCohomologyMap (ofHom (ContinuousMap.subtypeVal V)) n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hⁿ(U) ⊞ Hⁿ(V) ⟶ Hⁿ(U ∩ V)` of the Mayer–Vietoris sequence in singular
-cohomology, the difference `i_U^* - i_V^*` of the restrictions along the inclusions of `U ∩ V`.
-It is dual to the map `(i_U, -i_V)` of the homology sequence. -/
+/-- The second map $`H^n(U) \boxplus H^n(V) \longrightarrow H^n(U \cap V)` of the Mayer–Vietoris
+sequence in singular cohomology, the difference $`i_U^* - i_V^*` of the restrictions along the
+inclusions of $`U \cap V`. It is dual to the map $`(i_U, -i_V)` of the homology sequence. -/
 def singularCohomologyMayerVietorisFromBiprod (n : ℕ) :
     (of U).singularCohomology R k M n ⊞ (of V).singularCohomology R k M n ⟶
       (of ↥(U ∩ V)).singularCohomology R k M n :=
@@ -421,7 +432,8 @@ section Sequence
 
 variable {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
-/-- The restriction of cochains to the simplices lying in `U` or in `V`, on cohomology. -/
+/-- The restriction of cochains to the simplices lying in {lean}`U` or in {lean}`V`, on cohomology.
+-/
 private abbrev smallIso (n : ℕ) :
     X.singularCohomology R k M n ≅
       (((X.smallSingularSubcomplex ![U, V] : SSet).chainComplex R).linearYonedaObj k M).homology
@@ -456,18 +468,20 @@ private lemma mayerVietorisCochainFromBiprod_eq (n : ℕ) :
       singularCohomologyMayerVietorisFromBiprod R k M U V n := by
   apply biprod.hom_ext' <;> simp
 
-/-- The Mayer–Vietoris connecting morphism `Hⁿ(U ∩ V) ⟶ Hᵐ(X)` in singular cohomology, where
-`n + 1 = m`, for an open cover of `X` by `U` and `V`. It is the connecting morphism of the cochain
-Mayer–Vietoris sequence of the singular simplices lying in `U`, in `V` and in `U` or `V`, followed
-by the inverse of the restriction isomorphism from the cohomology of `X`. -/
+/-- The Mayer–Vietoris connecting morphism $`H^n(U \cap V) \longrightarrow H^m(X)` in singular
+cohomology, where $`n + 1 = m`, for an open cover of {lean}`X` by {lean}`U` and {lean}`V`. It is the
+connecting morphism of the cochain Mayer–Vietoris sequence of the singular simplices lying in
+{lean}`U`, in {lean}`V` and in {lean}`U` or {lean}`V`, followed by the inverse of the restriction
+isomorphism from the cohomology of {lean}`X`. -/
 def singularCohomologyMayerVietorisδ (n m : ℕ) (h : n + 1 = m := by lia) :
     (of ↥(U ∩ V)).singularCohomology R k M n ⟶ X.singularCohomology R k M m :=
   SSet.mayerVietorisCochainδ R k M (isPushout_toSSet_inter_smallSingularSubcomplex U V) n m h ≫
     (smallIso R k M hU hV hUV m).inv
 
-/-- Followed by restriction to the singular simplices lying in `U` or in `V`, the Mayer–Vietoris
-connecting morphism is the connecting morphism of the cochain Mayer–Vietoris sequence of those
-simplices. Since that restriction is an isomorphism on cohomology, this characterizes it. -/
+/-- Followed by restriction to the singular simplices lying in {lean}`U` or in {lean}`V`, the
+Mayer–Vietoris connecting morphism is the connecting morphism of the cochain Mayer–Vietoris sequence
+of those simplices. Since that restriction is an isomorphism on cohomology, this characterizes it.
+-/
 @[reassoc (attr := simp)]
 lemma singularCohomologyMayerVietorisδ_comp_homologyMap (n m : ℕ) (h : n + 1 = m := by lia) :
     singularCohomologyMayerVietorisδ R k M hU hV hUV n m h ≫
@@ -493,7 +507,7 @@ lemma singularCohomologyMayerVietorisFromBiprod_δ (n m : ℕ) (h : n + 1 = m :=
   rw [← mayerVietorisCochainFromBiprod_eq, singularCohomologyMayerVietorisδ,
     SSet.mayerVietorisCochainFromBiprod_δ_assoc R k M _ n m h, zero_comp]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hᵐ(X)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^m(X)`.* -/
 lemma singularCohomologyMayerVietoris_exact₁ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (singularCohomologyMayerVietorisδ_toBiprod R k M hU hV hUV n m h)).Exact := by
@@ -506,7 +520,7 @@ lemma singularCohomologyMayerVietoris_exact₁ (n m : ℕ) (h : n + 1 = m := by 
       ← smallIso_hom_comp_mayerVietorisCochainToBiprod R k M hU hV hUV, Iso.inv_hom_id_assoc]
 
 include hU hV hUV in
-/-- **Exactness of the Mayer–Vietoris sequence at `Hⁿ(U) ⊞ Hⁿ(V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^n(U) \boxplus H^n(V)`.* -/
 lemma singularCohomologyMayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _
       (singularCohomologyMayerVietorisToBiprod_fromBiprod R k M U V n)).Exact := by
@@ -520,7 +534,7 @@ lemma singularCohomologyMayerVietoris_exact₂ (n : ℕ) :
     rw [Iso.refl_hom, Iso.refl_hom, Category.id_comp, Category.comp_id,
       mayerVietorisCochainFromBiprod_eq]
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hⁿ(U ∩ V)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^n(U \cap V)`.* -/
 lemma singularCohomologyMayerVietoris_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (singularCohomologyMayerVietorisFromBiprod_δ R k M hU hV hUV n m h)).Exact := by
@@ -533,8 +547,8 @@ lemma singularCohomologyMayerVietoris_exact₃ (n m : ℕ) (h : n + 1 = m := by 
   · simp [singularCohomologyMayerVietorisδ]
 
 include hU hV hUV in
-/-- The map `H⁰(X) ⟶ H⁰(U) ⊞ H⁰(V)` at the start of the Mayer–Vietoris sequence is a
-monomorphism. -/
+/-- The map $`H^0(X) \longrightarrow H^0(U) \boxplus H^0(V)` at the start of the Mayer–Vietoris
+sequence is a monomorphism. -/
 lemma mono_singularCohomologyMayerVietorisToBiprod_zero :
     Mono (singularCohomologyMayerVietorisToBiprod R k M U V 0) := by
   have := SSet.mono_mayerVietorisCochainToBiprod_zero R k M
@@ -545,9 +559,9 @@ lemma mono_singularCohomologyMayerVietorisToBiprod_zero :
 variable {Y : TopCat.{w}} {U' V' : Set Y} (hU' : IsOpen U') (hV' : IsOpen V')
   (hUV' : U' ∪ V' = Set.univ) (f : X ⟶ Y) (hfU : Set.MapsTo f U U') (hfV : Set.MapsTo f V V')
 
-/-- **Naturality of the Mayer–Vietoris connecting morphism.** A map `f : X ⟶ Y` carrying `U` into
-`U'` and `V` into `V'` commutes with the connecting morphisms, where `U ∩ V ⟶ U' ∩ V'` is the
-restriction of `f`. -/
+/-- *Naturality of the Mayer–Vietoris connecting morphism.* A map $`f : X \longrightarrow Y`
+carrying {lean}`U` into {lean}`U'` and {lean}`V` into {lean}`V'` commutes with the connecting
+morphisms, where $`U \cap V \longrightarrow U' \cap V'` is the restriction of {lean}`f`. -/
 @[reassoc]
 lemma singularCohomologyMayerVietorisδ_naturality (n m : ℕ) (h : n + 1 = m := by lia) :
     singularCohomologyMayerVietorisδ R k M hU' hV' hUV' n m h ≫ TopCat.singularCohomologyMap f m =

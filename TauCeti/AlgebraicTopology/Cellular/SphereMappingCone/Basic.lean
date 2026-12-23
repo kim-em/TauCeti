@@ -8,50 +8,56 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.End
 public import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 public import TauCeti.Topology.CWComplex.Classical.Sphere.MappingCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cellular differential of `Sⁿ ∪_f Dⁿ⁺¹`
+# The cellular differential of $`S^n \cup_f D^{n+1}`
 
-The CW complex `TauCeti.sphereMappingConeCWComplex h le_rfl f` attaches an `(n + 1)`-cell to the
-sphere `Sⁿ` along `f : Sⁿ → Sⁿ`, and its `n`-skeleton is `Sⁿ`
-(`TauCeti.sphereMappingConeSkeletonHomeomorph`). This file shows that, read through that
-identification, the attaching map `TauCeti.cellAttachingMap` of the `(n + 1)`-cell is `f`
-(`TauCeti.cellAttachingMap_sphereMappingConeTopCell_apply`), and computes the cellular differential
-of the complex from it: for a sphere of positive dimension `n + 1`, the differential from the
-`(n + 2)`-cell to the `(n + 1)`-cell is multiplication by the degree of `f`, up to a unit fixed by
-the orientation of the `(n + 1)`-cell and independent of `f`.
+The CW complex {name}`TauCeti.sphereMappingConeCWComplex` applied to $`h`, {name}`le_rfl` and $`f`
+attaches an $`(n + 1)`-cell to the sphere $`S^n` along $`f : S^n \to S^n`, and its $`n`-skeleton is
+$`S^n` ({name}`TauCeti.sphereMappingConeSkeletonHomeomorph`). This file shows that, read through
+that identification, the attaching map {name}`TauCeti.cellAttachingMap` of the $`(n + 1)`-cell is
+$`f` ({forward}`TauCeti.cellAttachingMap_sphereMappingConeTopCell_apply`), and computes the cellular
+differential of the complex from it: for a sphere of positive dimension $`n + 1`, the differential
+from the $`(n + 2)`-cell to the $`(n + 1)`-cell is multiplication by the degree of $`f`, up to a
+unit fixed by the orientation of the $`(n + 1)`-cell and independent of $`f`.
 
-The degree is read in reduced singular homology with coefficients in a ring `R`: `f` has degree
-`m` when it sends the standard generator of `H_redₙ₊₁(Sⁿ⁺¹; R)`
-(`TauCeti.reducedSingularHomologyTopCatSphereIso`) to `m` times the generator determined by an
-orthonormal basis `b` of the target (`TauCeti.reducedSingularHomologySphereIso`).
+The degree is read in reduced singular homology with coefficients in a ring $`R`: $`f` has degree
+$`m` when it sends the standard generator of $`H^{\mathrm{red}}_{n+1}(S^{n+1}; R)`
+({name}`TauCeti.reducedSingularHomologyTopCatSphereIso`) to $`m` times the generator determined by
+an orthonormal basis $`b` of the target ({name}`TauCeti.reducedSingularHomologySphereIso`).
 
 ## Main results
 
-* `TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul`: there is a unit `u` of `R` such
-  that for every `f` of degree `m`, the incidence coefficient of the `(n + 1)`-cell in the
-  boundary of the `(n + 2)`-cell of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is `m * u`. Over `ℤ`, `u = ±1`.
-* `TauCeti.exists_cellularDifferential_sphereMappingCone_eq_smul`: the same statement for the
-  cellular differential on the basis vector of the `(n + 2)`-cell.
+* {forward}`TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul`: there is a unit $`u` of $`R`
+  such that for every $`f` of degree $`m`, the incidence coefficient of the $`(n + 1)`-cell in the
+  boundary of the $`(n + 2)`-cell of $`S^{n+1} \cup_f D^{n+2}` is $`m \cdot u`. Over $`\mathbb{Z}`,
+  $`u = \pm1`.
+* {forward}`TauCeti.exists_cellularDifferential_sphereMappingCone_eq_smul`: the same statement for
+  the cellular differential on the basis vector of the $`(n + 2)`-cell.
 
 ## Implementation notes
 
-By `TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`, the incidence
-coefficient is the coordinate, with respect to the local class of the `(n + 1)`-cell at a point
-`(x, 0)` of its open cell, of the image of the sphere generator under the attaching map in the
-local homology of the `(n + 1)`-skeleton at `(x, 0)`. The `(n + 1)`-skeleton of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is
-`Sⁿ⁺¹ × {0}`, and the characteristic map of its `(n + 1)`-cell is that of `Sⁿ⁺¹` followed by
-`a ↦ (a, 0)`. So the local class at `(x, 0)` is the image of the local class of the CW structure
-`TauCeti.sphereCWComplex h` on `Sⁿ⁺¹` at `x`, and the image of the sphere generator is `m` times the
-image of the generator determined by `b`. The coordinate `u` of that generator with respect to the
-local class of `Sⁿ⁺¹` at `x` involves only `Sⁿ⁺¹`, not `f`, and it is a unit because
-`Sⁿ⁺¹ ∖ {x}` is contractible, so that the generator also generates the local homology at `x`.
+By {name}`TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`, the incidence
+coefficient is the coordinate, with respect to the local class of the $`(n + 1)`-cell at a point
+$`(x, 0)` of its open cell, of the image of the sphere generator under the attaching map in the
+local homology of the $`(n + 1)`-skeleton at $`(x, 0)`. The $`(n + 1)`-skeleton of
+$`S^{n+1} \cup_f D^{n+2}` is $`S^{n+1} \times \{0\}`, and the characteristic map of its
+$`(n + 1)`-cell is that of $`S^{n+1}` followed by $`a \mapsto (a, 0)`. So the local class at
+$`(x, 0)` is the image of the local class of the CW structure {name}`TauCeti.sphereCWComplex` built
+from $`h` on $`S^{n+1}` at $`x`, and the image of the sphere generator is $`m` times the image of
+the generator determined by $`b`. The coordinate $`u` of that generator with respect to the local
+class of $`S^{n+1}` at $`x` involves only $`S^{n+1}`, not $`f`, and it is a unit because
+$`S^{n+1} \setminus \{x\}` is contractible, so that the generator also generates the local homology
+at $`x`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Chapter 0
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Chapter 0
   (attaching cells), and Section 2.2 (the cellular boundary formula, and the Moore spaces
-  `Sⁿ ∪_f eⁿ⁺¹` with `f` of degree `m`).
+  $`S^n \cup_f e^{n+1}` with $`f` of degree $`m`).
 -/
 
 public section
@@ -69,8 +75,9 @@ section AttachingMap
 variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1)
   (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, sphere (0 : EuclideanSpace ℝ ι) 1))
 
-/-- The attaching map of the `(n + 1)`-cell of `Sⁿ ∪_f Dⁿ⁺¹` is `f`, read through the
-identification `TauCeti.sphereMappingConeSkeletonHomeomorph` of the `n`-skeleton with `Sⁿ`. -/
+/-- The attaching map of the $`(n + 1)`-cell of $`S^n \cup_f D^{n+1}` is {lean}`f`, read through the
+identification {name}`TauCeti.sphereMappingConeSkeletonHomeomorph` of the {lean}`n`-skeleton with
+$`S^n`. -/
 @[simp]
 theorem cellAttachingMap_sphereMappingConeTopCell_apply (x : TopCat.diskBoundary.{u} (n + 1)) :
     letI := sphereMappingConeCWComplex h le_rfl f
@@ -89,7 +96,7 @@ section Incidence
 
 variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1)
 
-/-- The `(n + 1)`-skeleton of the CW structure on `Sⁿ⁺¹` is all of `Sⁿ⁺¹`. -/
+/-- The $`(n + 1)`-skeleton of the CW structure on $`S^{n+1}` is all of $`S^{n+1}`. -/
 private lemma coe_skeletonLT_sphere :
     letI := sphereCWComplex h
     (skeletonLT (sphere (0 : EuclideanSpace ℝ ι) 1) ((n + 1 + 1 : ℕ) : ℕ∞) :
@@ -98,7 +105,7 @@ private lemma coe_skeletonLT_sphere :
   exact skeletonLT_eq_complex_of_isEmpty_cell _ (n + 1 + 1) fun _ hm ↦
     isEmpty_cell_sphereCWComplex h hm
 
-/-- `Sⁿ⁺¹` as its own `(n + 1)`-skeleton. -/
+/-- $`S^{n+1}` as its own $`(n + 1)`-skeleton. -/
 private def sphereToSkeleton :
     letI := sphereCWComplex h
     TopCat.of (sphere (0 : EuclideanSpace ℝ ι) 1) ⟶
@@ -117,8 +124,9 @@ section Generator
 variable {A : Type*} [Category A] [HasCoproducts.{u} A] [Abelian A] (R : A)
   (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι))
 
-/-- The generator of `H_redₙ₊₁(Sⁿ⁺¹)` determined by the orthonormal basis `b`, read in the local
-homology `Hₙ₊₁(Sⁿ⁺¹, Sⁿ⁺¹ ∖ {x})` of `Sⁿ⁺¹`, viewed as its own `(n + 1)`-skeleton. -/
+/-- The generator of $`H^{\mathrm{red}}_{n+1}(S^{n+1})` determined by the orthonormal basis
+{lean}`b`, read in the local homology $`H_{n+1}(S^{n+1}, S^{n+1} \setminus \{x\})` of $`S^{n+1}`,
+viewed as its own $`(n + 1)`-skeleton. -/
 private def sphereLocalGenerator
     (x : letI := sphereCWComplex h; skeletonObj (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1 + 1)) :
     R ⟶ (TopPair.ofSubset ({x}ᶜ : Set _)).singularHomology R (n + 1) :=
@@ -127,7 +135,8 @@ private def sphereLocalGenerator
       SSet.homologyMap (TopCat.toSSet.map (sphereToSkeleton h)) R (n + 1) ≫
         (TopPair.ofSubset ({x}ᶜ : Set _)).singularHomologyπ R (n + 1)
 
-/-- The generator of `H_redₙ₊₁(Sⁿ⁺¹)` generates the local homology of `Sⁿ⁺¹` at every point. -/
+/-- The generator of $`H^{\mathrm{red}}_{n+1}(S^{n+1})` generates the local homology of $`S^{n+1}`
+at every point. -/
 private lemma isIso_sphereLocalGenerator
     (x : letI := sphereCWComplex h; skeletonObj (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1 + 1)) :
     IsIso (sphereLocalGenerator h R b x) := by
@@ -161,13 +170,15 @@ end Generator
 variable (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1,
   sphere (0 : EuclideanSpace ℝ ι) 1))
 
-/-- The map `f`, with its source written as Mathlib's sphere `TopCat.diskBoundary (n + 2)`. -/
+/-- The map {lean}`f`, with its source written as Mathlib's sphere
+{lean}`TopCat.diskBoundary (n + 2)`. -/
 private def diskBoundaryMap :
     TopCat.diskBoundary.{u} (n + 1 + 1) ⟶ TopCat.of (sphere (0 : EuclideanSpace ℝ ι) 1) :=
   TopCat.ofHom (f.comp ⟨ULift.down, continuous_uliftDown⟩)
 
-/-- The `(n + 1)`-skeleton of `Sⁿ⁺¹` included in the `(n + 1)`-skeleton of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` by
-`a ↦ (a, 0)`, through `TauCeti.sphereMappingConeSkeletonHomeomorph`. -/
+/-- The $`(n + 1)`-skeleton of $`S^{n+1}` included in the $`(n + 1)`-skeleton of
+$`S^{n+1} \cup_f D^{n+2}` by $`a \mapsto (a, 0)`, through
+{name}`TauCeti.sphereMappingConeSkeletonHomeomorph`. -/
 private def skeletonToMappingCone :
     letI := sphereCWComplex h
     letI := sphereMappingConeCWComplex h le_rfl f
@@ -194,8 +205,8 @@ private lemma mapsTo_skeletonToMappingCone_compl
     Set.MapsTo (skeletonToMappingCone h f) ({x}ᶜ : Set _) {skeletonToMappingCone h f x}ᶜ :=
   fun _ hp hq ↦ hp (injective_skeletonToMappingCone h f hq)
 
-/-- The attaching map of the `(n + 2)`-cell of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is `f`, followed by the inclusion
-of `Sⁿ⁺¹` as the `(n + 1)`-skeleton. -/
+/-- The attaching map of the $`(n + 2)`-cell of $`S^{n+1} \cup_f D^{n+2}` is {lean}`f`, followed by
+the inclusion of $`S^{n+1}` as the $`(n + 1)`-skeleton. -/
 private lemma cellAttachingMap_sphereMappingConeTopCell_eq :
     letI := sphereMappingConeCWComplex h le_rfl f
     cellAttachingMap (sphereMappingConeTopCell h le_rfl f) =
@@ -205,8 +216,8 @@ private lemma cellAttachingMap_sphereMappingConeTopCell_eq :
   exact Subtype.ext ((coe_sphereMappingConeSkeletonHomeomorph_apply h le_rfl f _).trans
     (coe_skeletonToMappingCone_apply h f (sphereToSkeleton h (diskBoundaryMap f x))).symm)
 
-/-- `a ↦ (a, 0)` maps the open `(n + 1)`-cell of `Sⁿ⁺¹` into the corresponding open cell of
-`Sⁿ⁺¹ ∪_f Dⁿ⁺²`. -/
+/-- $`a \mapsto (a, 0)` maps the open $`(n + 1)`-cell of $`S^{n+1}` into the corresponding open cell
+of $`S^{n+1} \cup_f D^{n+2}`. -/
 private lemma mem_openCell_skeletonToMappingCone
     {i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1)}
     {x : letI := sphereCWComplex h; skeletonObj (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1 + 1)}
@@ -221,8 +232,8 @@ private lemma mem_openCell_skeletonToMappingCone
 
 variable {A : Type*} [Category A] [HasCoproducts.{u} A] [Abelian A] (R : A)
 
-/-- The local class of the `(n + 1)`-cell of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` at `(a, 0)` is the image of the
-local class of the `(n + 1)`-cell of `Sⁿ⁺¹` at `a`. -/
+/-- The local class of the $`(n + 1)`-cell of $`S^{n+1} \cup_f D^{n+2}` at $`(a, 0)` is the image of
+the local class of the $`(n + 1)`-cell of $`S^{n+1}` at $`a`. -/
 private lemma cellLocalClass_skeletonToMappingCone
     {i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1)}
     {x : letI := sphereCWComplex h; skeletonObj (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1 + 1)}
@@ -249,9 +260,10 @@ private lemma cellLocalClass_skeletonToMappingCone
     coe_skeletonToMappingCone_apply, coe_characteristicCellPairMap_fst_apply,
     coe_characteristicCellPairMap_fst_apply, map_sphereMappingConeSphereCell_apply]
 
-/-- If `f` has degree `m` with respect to the generator determined by `b`, then the attaching map
-of the `(n + 2)`-cell of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` sends the standard generator of `H_redₙ₊₁(Sⁿ⁺¹)` to `m`
-times the image of `sphereLocalGenerator h R b x` in the local homology at `(x, 0)`. -/
+/-- If {lean}`f` has degree {lean}`m` with respect to the generator determined by {lean}`b`, then
+the attaching map of the $`(n + 2)`-cell of $`S^{n+1} \cup_f D^{n+2}` sends the standard generator
+of $`H^{\mathrm{red}}_{n+1}(S^{n+1})` to {lean}`m` times the image of
+{lean}`sphereLocalGenerator h R b x` in the local homology at $`(x, 0)`. -/
 private lemma sphereGenerator_comp_cellAttachingMap_comp_singularHomologyπ
     (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι)) (m : ℤ)
     (hf : (reducedSingularHomologyTopCatSphereIso R (n + 1)).inv ≫
@@ -287,14 +299,15 @@ private lemma sphereGenerator_comp_cellAttachingMap_comp_singularHomologyπ
   erw [Category.assoc]
   rfl
 
-/-- **The cellular differential of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is multiplication by the degree of `f`.**
-Let `b` be an orthonormal basis of `EuclideanSpace ℝ ι` and `i` the `(n + 1)`-cell of the sphere
-`Sⁿ⁺¹` of positive dimension `n + 1`. There is a unit `u` of `R` such that for every
-`f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree `m`, in the sense that `f` sends the standard generator of
-`H_redₙ₊₁(Sⁿ⁺¹; R)` to `m` times the generator determined by `b`, the incidence coefficient of `i`
-in the cellular boundary of the `(n + 2)`-cell of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is `m * u`. The unit `u` does
-not depend on `f`: it compares the orientation of the characteristic map of `i` with the
-generator determined by `b`. Over `ℤ` it is `1` or `-1`. -/
+/-- *The cellular differential of $`S^{n+1} \cup_f D^{n+2}` is multiplication by the degree of
+$`f`.* Let {lean}`b` be an orthonormal basis of {lean}`EuclideanSpace ℝ ι` and {lean}`i` the
+$`(n + 1)`-cell of the sphere $`S^{n+1}` of positive dimension $`n + 1`. There is a unit $`u` of
+{lean}`R` such that for every $`f : S^{n+1} \to S^{n+1}` of degree $`m`, in the sense that $`f`
+sends the standard generator of $`H^{\mathrm{red}}_{n+1}(S^{n+1}; R)` to $`m` times the generator
+determined by {lean}`b`, the incidence coefficient of {lean}`i` in the cellular boundary of the
+$`(n + 2)`-cell of $`S^{n+1} \cup_f D^{n+2}` is $`m \cdot u`. The unit $`u` does not depend on $`f`:
+it compares the orientation of the characteristic map of {lean}`i` with the generator determined by
+{lean}`b`. Over $`\mathbb{Z}` it is $`1` or $`-1`. -/
 theorem exists_cellularIncidence_sphereMappingCone_eq_mul (R : Type u) [Ring R]
     (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι))
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1)) :
@@ -346,11 +359,11 @@ theorem exists_cellularIncidence_sphereMappingCone_eq_mul (R : Type u) [Ring R]
     mul_one] at this
   rw [this, IsUnit.unit_spec]
 
-/-- **The cellular differential of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is multiplication by the degree of `f`**, as a
-formula for the differential: with `u` as in
-`TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul`, for every `f` of degree `m` the
-cellular differential sends the basis vector of the `(n + 2)`-cell to `m * u` times the basis
-vector of the `(n + 1)`-cell `i`. -/
+/-- *The cellular differential of $`S^{n+1} \cup_f D^{n+2}` is multiplication by the degree of
+$`f`*, as a formula for the differential: with $`u` as in
+{name}`TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul`, for every $`f` of degree $`m` the
+cellular differential sends the basis vector of the $`(n + 2)`-cell to $`m \cdot u` times the basis
+vector of the $`(n + 1)`-cell {lean}`i`. -/
 theorem exists_cellularDifferential_sphereMappingCone_eq_smul (R : Type u) [Ring R]
     (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι))
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1)) :

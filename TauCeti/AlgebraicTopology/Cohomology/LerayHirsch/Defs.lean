@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Hirsch map
 
-Let `k` be a commutative ring, `p : E ⟶ B` a continuous map, and for every degree `d` let
-`e d : ι d → Hᵈ(E; k)` be a family of global classes on `E`. The **Leray–Hirsch map** in degree `n`
-is
+Let $`k` be a commutative ring, $`p : E \longrightarrow B` a continuous map, and for every degree
+$`d` let $`e(d) : \iota(d) \to H^d(E; k)` be a family of global classes on $`E`. The *Leray–Hirsch
+map* in degree $`n` is
 
-`⨁_{d + q = n} ⨁_{i : ι d} H^q(B; k) ⟶ Hⁿ(E; k)`, `(a_{d,i}) ↦ ∑ p^* a_{d,i} ⌣ e_{d,i}`.
+$`\bigoplus_{d + q = n} \bigoplus_{i : \iota(d)} H^q(B; k) \longrightarrow H^n(E; k)`,
+$`(a_{d,i}) \mapsto \sum p^* a_{d,i} \smile e_{d,i}`.
 
-The Leray–Hirsch theorem asserts that it is bijective for a locally trivial bundle with fibre `F`
-whose classes `e d` restrict to a basis of `Hᵈ` of every fibre, under finiteness hypotheses on the
-fibre.
+The Leray–Hirsch theorem asserts that it is bijective for a locally trivial bundle with fibre $`F`
+whose classes $`e(d)` restrict to a basis of $`H^d` of every fibre, under finiteness hypotheses on
+the fibre.
 
 ## Main definitions and results
 
-* `TopCat.lerayHirsch`: the Leray–Hirsch map, characterized on summands by
-  `TopCat.lerayHirsch_lof`.
-* `TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`: if the Leray–Hirsch map is
-  injective and one of the classes of degree `0` is the unit, then `p^*` is injective.
-* `TopCat.lerayHirsch_lof_naturality`, `TopCat.lerayHirsch_comp_lmap`, `TopCat.lerayHirsch_lmap`,
-  `TopCat.singularCohomologyMap_lerayHirsch`: naturality for maps of total spaces covering a map
-  of the bases.
-* `TopCat.lerayHirsch_bijective_iff_of_bijective`, `TopCat.lerayHirsch_bijective_iff_of_isIso`:
-  invariance of bijectivity under such maps inducing bijections on cohomology.
+* {forward}`TopCat.lerayHirsch`: the Leray–Hirsch map, characterized on summands by
+  {forward}`TopCat.lerayHirsch_lof`.
+* {forward}`TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`: if the Leray–Hirsch
+  map is injective and one of the classes of degree $`0` is the unit, then $`p^*` is injective.
+* {forward}`TopCat.lerayHirsch_lof_naturality`, {forward}`TopCat.lerayHirsch_comp_lmap`,
+  {forward}`TopCat.lerayHirsch_lmap`, {forward}`TopCat.singularCohomologyMap_lerayHirsch`:
+  naturality for maps of total spaces covering a map of the bases.
+* {forward}`TopCat.lerayHirsch_bijective_iff_of_bijective`,
+  {forward}`TopCat.lerayHirsch_bijective_iff_of_isIso`: invariance of bijectivity under such maps
+  inducing bijections on cohomology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch).
 -/
 
@@ -58,9 +63,10 @@ variable {E B : TopCat.{w}} (p : E ⟶ B) (n : ℕ) {ι : ℕ → Type u}
   [∀ d, DecidableEq (ι d)]
   (e : ∀ d, ι d → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d)
 
-/-- **The Leray–Hirsch map** of `p : E ⟶ B` and a family of classes `e d : ι d → Hᵈ(E; k)` in degree
-`n`, `⨁_{d + q = n} ⨁_{i : ι d} H^q(B; k) ⟶ Hⁿ(E; k)`, sending `a` in the summand indexed by
-`d + q = n` and `i : ι d` to `p^* a ⌣ e d i`. -/
+/-- *The Leray–Hirsch map* of $`p : E \longrightarrow B` and a family of classes
+$`e(d) : \iota(d) \to H^d(E; k)` in degree {lean}`n`,
+$`\bigoplus_{d + q = n} \bigoplus_{i : \iota(d)} H^q(B; k) \longrightarrow H^n(E; k)`, sending $`a`
+in the summand indexed by $`d + q = n` and $`i : \iota d` to $`p^* a \smile e(d, i)`. -/
 def lerayHirsch :
     (⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
         B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2) →ₗ[k]
@@ -70,8 +76,8 @@ def lerayHirsch :
         (by rw [add_comm]; exact j.1.property)).flip (e j.1.val.1 j.2) ∘ₗ
       (TopCat.singularCohomologyMap p j.1.val.2).hom
 
-/-- The Leray–Hirsch map sends `a` in the summand indexed by `d + q = n` and `i : ι d` to
-`p^* a ⌣ e d i`. -/
+/-- The Leray–Hirsch map sends {lean}`a` in the summand indexed by $`d + q = n` and {lean}`i : ι d`
+to $`p^* a \smile e(d, i)`. -/
 @[simp]
 lemma lerayHirsch_lof (d q : ℕ) (h : d + q = n) (i : ι d)
     (a : B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) :
@@ -83,10 +89,10 @@ lemma lerayHirsch_lof (d q : ℕ) (h : d + q = n) (i : ι d)
         (TopCat.singularCohomologyMap p q a) (e d i) := by
   simp [lerayHirsch]
 
-/-- **Pullback is injective when the Leray–Hirsch map is.** If the Leray–Hirsch map of `p` is
-injective in degree `n` and one of the classes `e 0 i` of degree `0` is the unit class `1`, then the
-pullback `p^* : Hⁿ(B; k) → Hⁿ(E; k)` is injective: it is the Leray–Hirsch map on the summand of
-`e 0 i`, since `p^* a ⌣ 1 = p^* a`. -/
+/-- *Pullback is injective when the Leray–Hirsch map is.* If the Leray–Hirsch map of {lean}`p` is
+injective in degree {lean}`n` and one of the classes {lean}`e 0 i` of degree $`0` is the unit class
+$`1`, then the pullback $`p^* : H^n(B; k) \to H^n(E; k)` is injective: it is the Leray–Hirsch map on
+the summand of {lean}`e 0 i`, since $`p^* a \smile 1 = p^* a`. -/
 lemma injective_singularCohomologyMap_of_injective_lerayHirsch (i : ι 0)
     (he : e 0 i = E.singularCohomologyZeroOne) (h : Function.Injective (lerayHirsch p n e)) :
     Function.Injective (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{w} k)) (k := k)
@@ -110,10 +116,10 @@ variable {E B E' B' : TopCat.{w}} {p : E ⟶ B} {p' : E' ⟶ B'} {n : ℕ} {ι :
   {e : ∀ d, ι d → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d}
   {e' : ∀ d, ι d → E'.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d}
 
-/-- **Naturality of the Leray–Hirsch map.** For maps `f : E' ⟶ E` and `g : B' ⟶ B` with
-`f ≫ p = p' ≫ g`, carrying the classes `e` to the classes `e'`, the Leray–Hirsch map of `p'` sends
-`g^* a` in a summand to the pullback along `f` of the image of `a` under the Leray–Hirsch map of
-`p`. -/
+/-- *Naturality of the Leray–Hirsch map.* For maps $`f : E' \longrightarrow E` and
+$`g : B' \longrightarrow B` with $`f \gg p = p' \gg g`, carrying the classes {lean}`e` to the
+classes {lean}`e'`, the Leray–Hirsch map of {lean}`p'` sends $`g^* a` in a summand to the pullback
+along {lean}`f` of the image of {lean}`a` under the Leray–Hirsch map of {lean}`p`. -/
 lemma lerayHirsch_lof_naturality (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' ≫ g)
     (d q : ℕ) (h : d + q = n) (i : ι d)
     (he : TopCat.singularCohomologyMap f d (e d i) = e' d i)
@@ -130,10 +136,10 @@ lemma lerayHirsch_lof_naturality (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = 
     ← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply,
     ← TopCat.singularCohomologyMap_comp, ← TopCat.singularCohomologyMap_comp, hfg]
 
-/-- **Naturality of the Leray–Hirsch map**, as linear maps. For maps `f : E' ⟶ E` and `g : B' ⟶ B`
-with `f ≫ p = p' ≫ g`, carrying the classes `e` to the classes `e'`, the Leray–Hirsch map of `p'`
-precomposed with the pullback along `g` on every summand is the Leray–Hirsch map of `p` followed by
-the pullback along `f`. -/
+/-- *Naturality of the Leray–Hirsch map*, as linear maps. For maps $`f : E' \longrightarrow E` and
+$`g : B' \longrightarrow B` with $`f \gg p = p' \gg g`, carrying the classes {lean}`e` to the
+classes {lean}`e'`, the Leray–Hirsch map of {lean}`p'` precomposed with the pullback along {lean}`g`
+on every summand is the Leray–Hirsch map of {lean}`p` followed by the pullback along {lean}`f`. -/
 lemma lerayHirsch_comp_lmap (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' ≫ g)
     (he : ∀ d ≤ n, ∀ i, TopCat.singularCohomologyMap f d (e d i) = e' d i) :
     lerayHirsch p' n e' ∘ₗ
@@ -145,10 +151,10 @@ lemma lerayHirsch_comp_lmap (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' �
   simp only [LinearMap.comp_apply, DirectSum.lmap_lof]
   exact lerayHirsch_lof_naturality f g hfg d q h i (he d (by omega) i) a
 
-/-- **Naturality of the Leray–Hirsch map**, applied to an element: under the hypotheses of
-`TopCat.lerayHirsch_comp_lmap`, the Leray–Hirsch map of `p'` sends the pullback along `g` of `x`
-on every summand to the pullback along `f` of the image of `x` under the Leray–Hirsch map of
-`p`. -/
+/-- *Naturality of the Leray–Hirsch map*, applied to an element: under the hypotheses of
+{name}`TopCat.lerayHirsch_comp_lmap`, the Leray–Hirsch map of {lean}`p'` sends the pullback along
+{lean}`g` of {lean}`x` on every summand to the pullback along {lean}`f` of the image of {lean}`x`
+under the Leray–Hirsch map of {lean}`p`. -/
 lemma lerayHirsch_lmap (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' ≫ g)
     (he : ∀ d ≤ n, ∀ i, TopCat.singularCohomologyMap f d (e d i) = e' d i)
     (x : ⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
@@ -160,9 +166,10 @@ lemma lerayHirsch_lmap (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' ≫ g)
       TopCat.singularCohomologyMap f n (lerayHirsch p n e x) :=
   DFunLike.congr_fun (lerayHirsch_comp_lmap f g hfg he) x
 
-/-- Bijectivity of the Leray–Hirsch map is invariant under maps `f : E' ⟶ E` and `g : B' ⟶ B`
-with `f ≫ p = p' ≫ g` carrying the classes `e` to the classes `e'`, provided `f` induces a
-bijection on cohomology in degree `n` and `g` in all degrees `q ≤ n`. -/
+/-- Bijectivity of the Leray–Hirsch map is invariant under maps $`f : E' \longrightarrow E` and
+$`g : B' \longrightarrow B` with $`f \gg p = p' \gg g` carrying the classes {lean}`e` to the classes
+{lean}`e'`, provided {lean}`f` induces a bijection on cohomology in degree {lean}`n` and {lean}`g`
+in all degrees $`q \le n`. -/
 lemma lerayHirsch_bijective_iff_of_bijective (f : E' ⟶ E) (g : B' ⟶ B) (hfg : f ≫ p = p' ≫ g)
     (he : ∀ d ≤ n, ∀ i, TopCat.singularCohomologyMap f d (e d i) = e' d i)
     (hf : Function.Bijective (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{w} k)) (k := k)
@@ -180,8 +187,9 @@ lemma lerayHirsch_bijective_iff_of_bijective (f : E' ⟶ E) (g : B' ⟶ B) (hfg 
     lerayHirsch_comp_lmap f g hfg he, LinearMap.coe_comp]
   exact Function.Bijective.of_comp_iff' hf _
 
-/-- Bijectivity of the Leray–Hirsch map is invariant under isomorphisms `f : E' ⟶ E` and
-`g : B' ⟶ B` with `f ≫ p = p' ≫ g` carrying the classes `e` to the classes `e'`. -/
+/-- Bijectivity of the Leray–Hirsch map is invariant under isomorphisms $`f : E' \longrightarrow E`
+and $`g : B' \longrightarrow B` with $`f \gg p = p' \gg g` carrying the classes {lean}`e` to the
+classes {lean}`e'`. -/
 lemma lerayHirsch_bijective_iff_of_isIso (f : E' ⟶ E) (g : B' ⟶ B) [IsIso f] [IsIso g]
     (hfg : f ≫ p = p' ≫ g)
     (he : ∀ d ≤ n, ∀ i, TopCat.singularCohomologyMap f d (e d i) = e' d i) :
@@ -191,9 +199,9 @@ lemma lerayHirsch_bijective_iff_of_isIso (f : E' ⟶ E) (g : B' ⟶ B) [IsIso f]
     fun q _ ↦
       ((TauCeti.singularCohomologyFunctor _ k _ q).mapIso (asIso g).op).toLinearEquiv.bijective
 
-/-- **Naturality of the Leray–Hirsch map** for the pulled-back classes: for a map `φ : E ⟶ E'`
-covering `f : B ⟶ B'`, pulling back the image of `a` along `φ` gives the image of `f^* a` for the
-classes `φ^* e'`. -/
+/-- *Naturality of the Leray–Hirsch map* for the pulled-back classes: for a map
+$`\varphi : E \longrightarrow E'` covering $`f : B \longrightarrow B'`, pulling back the image of
+$`a` along {lean}`φ` gives the image of $`f^* a` for the classes $`\varphi^* e'`. -/
 lemma singularCohomologyMap_lerayHirsch (φ : E' ⟶ E) (g : B' ⟶ B) (hφg : φ ≫ p = p' ≫ g)
     (x : ⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
       B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2) :

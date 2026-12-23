@@ -8,10 +8,15 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Relative
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Support-local cap products on native relative chains
 
-`relativeCapInto`, `capIntoCycles` and `capIntoHomology` localize the cap product in an open
+{forward (full := TopCat.relativeCapInto)}`relativeCapInto`,
+{forward (full := TopCat.capIntoCycles)}`capIntoCycles` and
+{forward (full := TopCat.capIntoHomology)}`capIntoHomology` localize the cap product in an open
 subspace. Their support-change and boundary laws use the native relative small-chain quotient.
 -/
 
@@ -140,7 +145,8 @@ private lemma capInto_inclusion_relative (p q n : ℕ) (h : p + q = n)
       rw [TopPair.range_ofSubset_map]
       exact TopCat.range_toSSetObjEquiv_map_subset _ _ hA _), zero_comp]
 
-/-- The support-local cap vanishes on a simplex whose front `p`-face is killed by the cochain. -/
+/-- The support-local cap vanishes on a simplex whose front {lean}`p`-face is killed by the cochain.
+-/
 lemma ι_capInto_eq_zero_of_front (p q n : ℕ) (h : p + q = n)
     (φ : ((TopCat.toSSet.obj X).chainComplex ℤₘ).X p ⟶ L)
     (σ : S.toSSet _⦋n⦌)
@@ -349,7 +355,7 @@ lemma capIntoCycles_i (φ : Q⁎[A].cycles p) :
           (Q⁎[A].iCycles p φ) :=
   HomologicalComplex.liftCycles_i _ _ _ _ _
 
-/-- For a cocycle, the cap boundary is `(-1)^p` times the localized cap of the boundary. -/
+/-- For a cocycle, the cap boundary is $`(-1)^p` times the localized cap of the boundary. -/
 @[reassoc]
 lemma relativeCapInto_comp_d_of_cycles (φ : Q⁎[A].cycles p) :
     relativeCapInto L S U A p (q + 1) (n + 1) (by omega)

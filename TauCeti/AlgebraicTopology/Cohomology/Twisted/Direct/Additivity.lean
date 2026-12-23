@@ -11,54 +11,59 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Homology.ShortComplex.Limit
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.Singular.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of singular cochains with values in a local system
 
-Let `L` be a local coefficient system of `R`-modules on a disjoint union `Σ i, X i`. A singular
-cochain with values in `L` (`TauCeti.LocalCoefficientSystem.cochainComplex`) assigns to every
-singular simplex an element of the fibre of `L` at its initial vertex, and every singular simplex
-of the disjoint union lies in exactly one summand. So restricting a cochain to the summands
-identifies the cochains of `Σ i, X i` with the product of the cochains of the `X i`, with values in
-the restricted systems (`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`). The
-projections are the pullbacks along the inclusions of the summands, and the identification holds
-as cochain complexes, so no hypothesis on the fibres of `L` is needed. Products of modules are
-exact, so it passes to cohomology in every degree
-(`TauCeti.LocalCoefficientSystem.isLimitFanCohomology`).
+Let $`L` be a local coefficient system of $`R`-modules on a disjoint union $`\Sigma i, X i`. A
+singular cochain with values in $`L` ({name}`TauCeti.LocalCoefficientSystem.cochainComplex`) assigns
+to every singular simplex an element of the fibre of $`L` at its initial vertex, and every singular
+simplex of the disjoint union lies in exactly one summand. So restricting a cochain to the summands
+identifies the cochains of $`\Sigma i, X i` with the product of the cochains of the $`X i`, with
+values in the restricted systems
+({forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`). The projections are the
+pullbacks along the inclusions of the summands, and the identification holds as cochain complexes,
+so no hypothesis on the fibres of $`L` is needed. Products of modules are exact, so it passes to
+cohomology in every degree ({forward}`TauCeti.LocalCoefficientSystem.isLimitFanCohomology`).
 
-The degreewise statement only uses that every singular `n`-simplex of the target comes from
-exactly one member of the family of maps
-(`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexXOfBijective`), and the statement for
-complexes only that this holds in every degree
-(`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexOfBijective`).
+The degreewise statement only uses that every singular $`n`-simplex of the target comes from exactly
+one member of the family of maps
+({forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexXOfBijective`), and the statement
+for complexes only that this holds in every degree
+({forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexOfBijective`).
 
-Unlike `TauCeti.LocalCoefficientSystem.isLimitFanTwistedCochainComplex`, which applies
-`Hom(-, M)` to twisted chains and so has coefficients in the dual of `L`, these cochains take
-values in `L` itself. They compute the cohomology `H^p(B; ℋ)` of a base with values in a local
-system, such as the fibre cohomology of a fibration. Additivity is one of the inputs that reduce
-the cohomology of a skeletal pair of a CW complex to a product over its cells.
+Unlike
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Additivity")}`TauCeti.LocalCoefficientSystem.isLimitFanTwistedCochainComplex`,
+which applies $`\operatorname{Hom}(-, M)` to twisted chains and so has coefficients in the dual of
+$`L`, these cochains take values in $`L` itself. They compute the cohomology $`H^p(B; \mathcal{H})`
+of a base with values in a local system, such as the fibre cohomology of a fibration. Additivity is
+one of the inputs that reduce the cohomology of a skeletal pair of a CW complex to a product over
+its cells.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexXOfBijective`: in a degree in which
-  every singular simplex of `Y` comes from exactly one member of a family of maps into `Y`, the
-  cochains of `Y` are the product of the cochains of the members.
-* `TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexOfBijective`: the same for the cochain
-  complexes, when this holds in every degree.
-* `TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`: the cochain complex of a disjoint
-  union is the product of the cochain complexes of its summands.
-* `TauCeti.LocalCoefficientSystem.isLimitFanCohomology`: the cohomology of a disjoint union is the
-  product of the cohomologies of its summands, in every degree.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexXOfBijective`: in a degree in
+  which every singular simplex of $`Y` comes from exactly one member of a family of maps into $`Y`,
+  the cochains of $`Y` are the product of the cochains of the members.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplexOfBijective`: the same for the
+  cochain complexes, when this holds in every degree.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`: the cochain complex of a
+  disjoint union is the product of the cochain complexes of its summands.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitFanCohomology`: the cohomology of a disjoint union
+  is the product of the cohomologies of its summands, in every degree.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, Section 3.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, Section 3.
 
-The simplex decomposition is `TauCeti.toSSet_map_sigmaι_app_bijective`. The construction
+The simplex decomposition is {name}`TauCeti.toSSet_map_sigmaι_app_bijective`. The construction
 follows the additivity of twisted chains,
-`TauCeti.LocalCoefficientSystem.isColimitCofanTwistedChainComplexXOfBijective`, with Mathlib's
-concrete product cone `ModuleCat.productConeIsLimit` in place of the coproduct.
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Additivity.Basic")}`TauCeti.LocalCoefficientSystem.isColimitCofanTwistedChainComplexXOfBijective`,
+with Mathlib's concrete product cone {name}`ModuleCat.productConeIsLimit` in place of the coproduct.
 -/
 
 public section
@@ -78,13 +83,13 @@ variable {R : Type u} [Ring R] {ι : Type v} {X : ι → TopCat.{v}}
   {Y : TopCat.{v}} (f : ∀ i, X i ⟶ Y)
   (L : LocalCoefficientSystem.{u, v, max v w} R Y)
 
-/-- The restrictions of a cochain of `Y` to the members of a family of maps into `Y`, as one
-linear map into the product of their cochain modules. -/
+/-- The restrictions of a cochain of {lean}`Y` to the members of a family of maps into {lean}`Y`, as
+one linear map into the product of their cochain modules. -/
 private def cochainComplexXRestrict (n : ℕ) :
     L.cochainComplex.X n →ₗ[R] ∀ i, (((pullback (f i).hom).obj L).cochainComplex).X n :=
   LinearMap.pi fun i ↦ ((cochainComplexPullback (f i) L).f n).hom
 
-/-- The `i`-th restriction of a cochain is its pullback along `f i`. -/
+/-- The {lean}`i`-th restriction of a cochain is its pullback along {lean}`f i`. -/
 private lemma cochainComplexXRestrict_apply (n : ℕ) (c : L.cochainComplex.X n) (i : ι) :
     cochainComplexXRestrict f L n c i = (cochainComplexPullback (f i) L).f n c := (rfl)
 
@@ -92,9 +97,9 @@ variable {f} {n : ℕ} (h : Function.Bijective
   (fun p : Σ i, (TopCat.toSSet.obj (X i)) _⦋n⦌ ↦ (TopCat.toSSet.map (f p.1)).app _ p.2))
 include h
 
-/-- When every singular `n`-simplex of `Y` comes from exactly one member of the family, a cochain
-of `Y` is determined by its restrictions to the members, and every family of cochains of the
-members is the family of restrictions of a cochain of `Y`. -/
+/-- When every singular {lean}`n`-simplex of {lean}`Y` comes from exactly one member of the family,
+a cochain of {lean}`Y` is determined by its restrictions to the members, and every family of
+cochains of the members is the family of restrictions of a cochain of {lean}`Y`. -/
 private lemma bijective_cochainComplexXRestrict :
     Function.Bijective (cochainComplexXRestrict f L n) := by
   let e := Equiv.ofBijective _ h
@@ -113,10 +118,11 @@ private lemma bijective_cochainComplexXRestrict :
     exact Equiv.piCongrLeft_apply_apply (fun σ ↦ L.obj (initialVertex σ)) e
       (fun p ↦ (cochainComplexXIso _ n).hom (d p.1) p.2) ⟨i, σ⟩
 
-/-- **Degreewise additivity of cochains with values in a local system.** If every singular
-`n`-simplex of `Y` comes from exactly one member of a family of maps `f i : X i ⟶ Y`, then the
-cochains of `Y` of degree `n` with values in `L` are the product of the cochains of the `X i` with
-values in the pulled-back systems, with the pullbacks along the `f i` as projections. -/
+/-- *Degreewise additivity of cochains with values in a local system.* If every singular
+{lean}`n`-simplex of {lean}`Y` comes from exactly one member of a family of maps
+$`f i : X i \longrightarrow Y`, then the cochains of {lean}`Y` of degree {lean}`n` with values in
+{lean}`L` are the product of the cochains of the $`X i` with values in the pulled-back systems, with
+the pullbacks along the $`f i` as projections. -/
 def isLimitFanCochainComplexXOfBijective :
     IsLimit (Fan.mk (L.cochainComplex.X n) (fun i ↦ (cochainComplexPullback (f i) L).f n) :
       Fan fun i ↦ (((pullback (f i).hom).obj L).cochainComplex).X n) :=
@@ -141,10 +147,11 @@ variable {R : Type u} [Ring R] {ι : Type v} {X : ι → TopCat.{v}}
   {Y : TopCat.{v}} (f : ∀ i, X i ⟶ Y)
   (L : LocalCoefficientSystem.{u, v, max v w} R Y)
 
-/-- **Additivity of cochain complexes with values in a local system.** If in every degree every
-singular simplex of `Y` comes from exactly one member of a family of maps `f i : X i ⟶ Y`, then
-the cochain complex of `Y` with values in `L` is the product of the cochain complexes of the `X i`
-with values in the pulled-back systems, with the pullbacks along the `f i` as projections. -/
+/-- *Additivity of cochain complexes with values in a local system.* If in every degree every
+singular simplex of {lean}`Y` comes from exactly one member of a family of maps
+$`f i : X i \longrightarrow Y`, then the cochain complex of {lean}`Y` with values in {lean}`L` is
+the product of the cochain complexes of the $`X i` with values in the pulled-back systems, with the
+pullbacks along the $`f i` as projections. -/
 def isLimitFanCochainComplexOfBijective (h : ∀ n : ℕ, Function.Bijective
     (fun p : Σ i, (TopCat.toSSet.obj (X i)) _⦋n⦌ ↦ (TopCat.toSSet.map (f p.1)).app _ p.2)) :
     IsLimit (Fan.mk L.cochainComplex (fun i ↦ cochainComplexPullback (f i) L) :
@@ -159,18 +166,18 @@ end Complex
 variable {R : Type u} [Ring R] {ι : Type v} (X : ι → TopCat.{v})
   (L : LocalCoefficientSystem.{u, v, max v w} R (TopCat.of (Σ i, X i)))
 
-/-- **Additivity of cochains with values in a local system.** The cochain complex of a disjoint
-union with values in `L` is the product of the cochain complexes of its summands with values in
-the restricted systems. The projections are the pullbacks along the inclusions of the summands. -/
+/-- *Additivity of cochains with values in a local system.* The cochain complex of a disjoint union
+with values in {lean}`L` is the product of the cochain complexes of its summands with values in the
+restricted systems. The projections are the pullbacks along the inclusions of the summands. -/
 def isLimitFanCochainComplex :
     IsLimit (Fan.mk L.cochainComplex (fun i ↦ cochainComplexPullback (sigmaι X i) L) :
       Fan fun i ↦ ((pullback (sigmaι X i).hom).obj L).cochainComplex) :=
   isLimitFanCochainComplexOfBijective (sigmaι X) L fun n ↦
     toSSet_map_sigmaι_app_bijective X (Opposite.op ⦋n⦌)
 
-/-- **Additivity of cohomology with values in a local system.** In every degree, the cohomology of
-a disjoint union with values in `L` is the product of the cohomologies of its summands with values
-in the restricted systems. The projections are the pullbacks along the inclusions of the
+/-- *Additivity of cohomology with values in a local system.* In every degree, the cohomology of a
+disjoint union with values in {lean}`L` is the product of the cohomologies of its summands with
+values in the restricted systems. The projections are the pullbacks along the inclusions of the
 summands. -/
 def isLimitFanCohomology (n : ℕ) :
     IsLimit (Fan.mk (L.cohomology n) (fun i ↦ cohomologyPullback (sigmaι X i) L n) :

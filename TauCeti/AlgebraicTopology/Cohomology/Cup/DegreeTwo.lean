@@ -8,33 +8,42 @@ module
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated integral cup products with coefficients in `ULift ℤ`
+# Iterated integral cup products with coefficients in {lean}`ULift ℤ`
 
-Euler classes of real and complex vector bundles (`TauCeti.complexEulerClass`) live in the
-singular cohomology of the base with chain coefficients and cochain values the copy `ULift ℤ` of
-the integers, and the Whitney product formula multiplies them by the cup product along the
-isomorphism `ULift ℤ ⊗ ULift ℤ ≅ ULift ℤ`, `a ⊗ b ↦ a b` (`ModuleCat.uliftTensorSelfIso`).
+Euler classes of real and complex vector bundles
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass")}`TauCeti.complexEulerClass`)
+live in the singular cohomology of the base with chain coefficients and cochain values the copy
+{lean}`ULift ℤ` of the integers, and the Whitney product formula multiplies them by the cup product
+along the isomorphism
+$`\operatorname{ULift} \mathbb{Z} \otimes \operatorname{ULift} \mathbb{Z} \cong \operatorname{ULift} \mathbb{Z}`,
+$`a \otimes b \mapsto a b` ({name}`ModuleCat.uliftTensorSelfIso`).
 
-This file defines the iterated cup product `c₀ ⌣ (c₁ ⌣ (⋯ ⌣ c_r))` of `r + 1` classes of degree
-two in this convention, nested to the right, as a multilinear map
-`(H²(X; ℤ))^(r + 1) → H^(2r + 2)(X; ℤ)` (`TopCat.degreeTwoCupMultilinear`), and proves that it is
-natural in `X` (`TopCat.singularCohomologyMap_degreeTwoCupMultilinear`). The target degree
-`2r + 2` is the degree of the Euler class of a complex vector bundle of rank `r + 1`, so the
-iterated product of the first Chern classes of `r + 1` line bundles is directly comparable with
-the Euler class of their direct sum.
+This file defines the iterated cup product $`c_0 \smile (c_1 \smile (\cdots \smile c_r))` of
+$`r + 1` classes of degree two in this convention, nested to the right, as a multilinear map
+$`(H^2(X; \mathbb{Z}))^{r + 1} \to H^{2r + 2}(X; \mathbb{Z})`
+({forward}`TopCat.degreeTwoCupMultilinear`), and proves that it is natural in $`X`
+({forward}`TopCat.singularCohomologyMap_degreeTwoCupMultilinear`). The target degree $`2r + 2` is
+the degree of the Euler class of a complex vector bundle of rank $`r + 1`, so the iterated product
+of the first Chern classes of $`r + 1` line bundles is directly comparable with the Euler class of
+their direct sum.
 
 ## Main definitions
 
-* `TopCat.degreeTwoCupMultilinear X r`: the iterated cup product of `r + 1` classes of degree two.
+* {forward_lean}`TopCat.degreeTwoCupMultilinear X r`: the iterated cup product of $`r + 1` classes
+  of degree two.
 
 ## Main results
 
-* `TopCat.degreeTwoCupMultilinear_zero_apply`: the product of one class is that class.
-* `TopCat.degreeTwoCupMultilinear_succ_apply`: the product of `r + 2` classes is the cup product of
-  the first one with the product of the others.
-* `TopCat.singularCohomologyMap_degreeTwoCupMultilinear`: naturality of the iterated cup product.
+* {forward}`TopCat.degreeTwoCupMultilinear_zero_apply`: the product of one class is that class.
+* {forward}`TopCat.degreeTwoCupMultilinear_succ_apply`: the product of $`r + 2` classes is the cup
+  product of the first one with the product of the others.
+* {forward}`TopCat.singularCohomologyMap_degreeTwoCupMultilinear`: naturality of the iterated cup
+  product.
 -/
 
 public section
@@ -49,11 +58,14 @@ attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
 variable (X : TopCat.{0})
 
-/-- The **iterated cup product** `c₀ ⌣ (c₁ ⌣ (⋯ ⌣ c_r))` of `r + 1` classes of degree two in the
-singular cohomology of `X` with chain coefficients and cochain values `ULift ℤ`, nested to the
-right, for the cup product along `ModuleCat.uliftTensorSelfIso`: a multilinear map
-`(H²(X; ℤ))^(r + 1) → H^(2r + 2)(X; ℤ)`. This is the convention of the Euler classes
-`TauCeti.complexEulerClass`. -/
+/-- The *iterated cup product* $`c_0 \smile (c_1 \smile (\cdots \smile c_r))` of $`r + 1` classes of
+degree two in the singular cohomology of {lean}`X` with chain coefficients and cochain values
+{lean}`ULift ℤ`, nested to the right, for the cup product along
+{name}`ModuleCat.uliftTensorSelfIso`: a multilinear map
+$`(H^2(X; \mathbb{Z}))^{r + 1} \to H^{2r + 2}(X; \mathbb{Z})`. This is the convention of the Euler
+classes
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass")}`TauCeti.complexEulerClass`.
+-/
 def degreeTwoCupMultilinear : (r : ℕ) → MultilinearMap (RingHom.id ℤ)
     (fun _ : Fin (r + 1) ↦ X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -75,7 +87,7 @@ theorem degreeTwoCupMultilinear_zero_apply
     X.degreeTwoCupMultilinear 0 c = c 0 :=
   (rfl)
 
-/-- The iterated cup product of `r + 2` classes is the cup product of the first one with the
+/-- The iterated cup product of $`r + 2` classes is the cup product of the first one with the
 iterated cup product of the others. -/
 theorem degreeTwoCupMultilinear_succ_apply (r : ℕ)
     (c : Fin (r + 2) → X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -86,8 +98,8 @@ theorem degreeTwoCupMultilinear_succ_apply (r : ℕ)
         (X.degreeTwoCupMultilinear r (Fin.tail c)) :=
   (rfl)
 
-/-- **Naturality of the iterated cup product**: pulling back an iterated cup product along a
-continuous map `f` is the iterated cup product of the pulled-back classes. -/
+/-- *Naturality of the iterated cup product*: pulling back an iterated cup product along a
+continuous map {lean}`f` is the iterated cup product of the pulled-back classes. -/
 theorem singularCohomologyMap_degreeTwoCupMultilinear {Y : TopCat.{0}} (f : Y ⟶ X) (r : ℕ)
     (c : Fin (r + 1) → X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2) :

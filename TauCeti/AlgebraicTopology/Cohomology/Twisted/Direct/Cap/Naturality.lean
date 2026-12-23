@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Cap.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Naturality of relative cap products with local coefficients
 
-For a pair `(X, A)`, capping a relative homology class with an absolute cohomology class
-gives a relative class (`TopPair.absoluteCap`), while capping with a relative cohomology
-class gives an absolute class (`TopPair.directCap`). Both operations commute with simultaneous
+For a pair $`(X, A)`, capping a relative homology class with an absolute cohomology class
+gives a relative class ({name}`TopPair.absoluteCap`), while capping with a relative cohomology
+class gives an absolute class ({name}`TopPair.directCap`). Both operations commute with simultaneous
 changes of the two local systems and satisfy the projection formula for maps of pairs.
 
 In particular, taking the relative class to be the fundamental class of a manifold with
@@ -23,8 +25,8 @@ orientation coefficients. For a map of pairs the projection formula includes the
 comparison between tensoring pullbacks and pulling back a tensor product.
 
 The chain identities descend from
-`TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_f_capChain`
-and `TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain` on the ambient spaces.
+{name}`TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_f_capChain`
+and {name}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain` on the ambient spaces.
 -/
 
 public section

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.IntegralComparison
 
+set_option doc.verso true
+
 /-!
 # Integral comparison for singular cohomology
 
-If `M` is a module over a ring `k`, cochains `Hom_k(C_*(X; k), M)` and
-`Hom_ℤ(C_*(X; ℤ), M)` are naturally isomorphic as complexes of abelian groups. Both assign
-values in `M` to singular simplices and use the same alternating-face differential. Applying
-`TauCeti.simplicialCochainComplexIntegralIso` to the singular simplicial set gives the
-comparison and its induced cohomology isomorphism, keeping the pullback maps visible.
+If $`M` is a module over a ring $`k`, cochains $`\operatorname{Hom}_k(C_*(X; k), M)` and
+$`\operatorname{Hom}_{\mathbb{Z}}(C_*(X; \mathbb{Z}), M)` are naturally isomorphic as complexes of
+abelian groups. Both assign values in $`M` to singular simplices and use the same alternating-face
+differential. Applying {name}`TauCeti.simplicialCochainComplexIntegralIso` to the singular
+simplicial set gives the comparison and its induced cohomology isomorphism, keeping the pullback
+maps visible.
 
-The ring may be noncommutative, and no flatness or projectivity is required. The scalar ring
-of both cochain complexes is `ℤ`; the target regards `M` as an abelian group. In particular,
-cohomology with values in a finite field can be computed using integral chains, as needed
-when comparing integral universal coefficients with finite-field calculations. Spaces and
-modules are small, so the regular integral coefficient object can be used without lifting.
+The ring may be noncommutative, and no flatness or projectivity is required. The scalar ring of both
+cochain complexes is $`\mathbb{Z}`; the target regards $`M` as an abelian group. In particular,
+cohomology with values in a finite field can be computed using integral chains, as needed when
+comparing integral universal coefficients with finite-field calculations. Spaces and modules are
+small, so the regular integral coefficient object can be used without lifting.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.1.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti
 
 variable (k : Type) [Ring k] (M : ModuleCat.{0} k) (X : TopCat.{0})
 
-/-- Singular cochains over `k` with values in `M` agree naturally with integral cochains
-with values in the underlying abelian group of `M`. -/
+/-- Singular cochains over {lean}`k` with values in {lean}`M` agree naturally with integral cochains
+with values in the underlying abelian group of {lean}`M`. -/
 abbrev singularCochainComplexIntegralIso :
     X.singularCochainComplex (ModuleCat.of k k) ℤ M ≅
       X.singularCochainComplex (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ M) :=
@@ -54,7 +57,7 @@ lemma singularCochainComplexIntegralIso_hom_naturality {Y : TopCat.{0}} (f : X �
           (M := ModuleCat.of ℤ M) f :=
   simplicialCochainComplexIntegralIso_hom_naturality k M _ (TopCat.toSSet.map f)
 
-/-- Singular cohomology computed over `k` is naturally isomorphic, as an abelian group, to
+/-- Singular cohomology computed over {lean}`k` is naturally isomorphic, as an abelian group, to
 singular cohomology computed from integral chains with values in the same module. -/
 def singularCohomologyIntegralIso (n : ℕ) :
     X.singularCohomology (ModuleCat.of k k) ℤ M n ≅

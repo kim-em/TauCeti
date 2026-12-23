@@ -10,76 +10,84 @@ public import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Coproduct
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Excision
 public import TauCeti.AlgebraicTopology.Singular.Twisted.DiskSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular chains with local coefficients in local homology at the centres of the cells
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ`, let `L` be a local coefficient system on
-`C`, and let `x` be a point of `Xⁿ` off `Xⁿ⁻¹`. The identity of `Xⁿ` is a map of pairs
-`(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, Xⁿ ∖ {x})` (`TauCeti.skeletonPairToComplSingleton`). On the cellular chain
-group it induces the **localization at `x`**
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n`, let $`L` be a local coefficient
+system on $`C`, and let $`x` be a point of $`X^n` off $`X^{n-1}`. The identity of $`X^n` is a map of
+pairs $`(X^n, X^{n-1}) \to (X^n, X^n \setminus \{x\})`
+({name}`TauCeti.skeletonPairToComplSingleton`). On the cellular chain group it induces the
+*localization at $`x`*
 
-`Hₙ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ ∖ {x}; L)`
+$`H_n(X^n, X^{n-1}; L) \to H_n(X^n, X^n \setminus \{x\}; L)`
 
-(`TauCeti.twistedCellularChainLocalization`), into the local homology of the `n`-skeleton at `x`
-with coefficients in `L`. The cellular chain group is the coproduct of the contributions
-`Hₙ(Dⁿ, Sⁿ⁻¹; χⱼ*L)` of the `n`-cells `j`, along their characteristic maps
-(`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`), and the localization at a
-point of the open cell of an `n`-cell `i` separates them:
+({forward}`TauCeti.twistedCellularChainLocalization`), into the local homology of the $`n`-skeleton
+at $`x` with coefficients in $`L`. The cellular chain group is the coproduct of the contributions
+$`H_n(D^n, S^{n-1}; \chi_j^* L)` of the $`n`-cells $`j`, along their characteristic maps
+({name}`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`), and the localization at
+a point of the open cell of an $`n`-cell $`i` separates them:
 
-* at the centre `x = χᵢ(0)`, the contribution of `i` maps isomorphically
-  (`isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`);
-* the contribution of every other `n`-cell maps to zero
-  (`twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero`),
-  because its closed cell misses the open cell of `i`.
+* at the centre $`x = \chi_i(0)`, the contribution of $`i` maps isomorphically
+  ({forward (full := TauCeti.isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization)}`isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`);
+* the contribution of every other $`n`-cell maps to zero
+  ({forward (full := TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero)}`twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero`),
+  because its closed cell misses the open cell of $`i`.
 
-So the localization at the centre of `i` reads off the coefficient of `i` of a cellular chain with
-local coefficients through local homology, without the decomposition of the chain group, and
-these coefficients determine the chain: two morphisms into the cellular chain group agree as
-soon as their localizations at the centres of all `n`-cells do
-(`TauCeti.twistedCellularChainGroup_hom_ext`). This is the local-coefficient form of the reading
-of cellular coordinates in
-`TauCeti.AlgebraicTopology.Cellular.LocalDegree`, and the cellular counterpart of the localization
-of the first page of the Serre spectral sequence along the fibre over the centre of a cell in
-`TauCeti.AlgebraicTopology.Singular.Fibration.TopCell`. Together they let the first differential of
-the Serre spectral sequence of a fibration and the cellular differential with coefficients in its
-fibre homology be compared one target cell at a time.
+So the localization at the centre of $`i` reads off the coefficient of $`i` of a cellular chain with
+local coefficients through local homology, without the decomposition of the chain group, and these
+coefficients determine the chain: two morphisms into the cellular chain group agree as soon as their
+localizations at the centres of all $`n`-cells do
+({forward}`TauCeti.twistedCellularChainGroup_hom_ext`). This is the local-coefficient form of the
+reading of cellular coordinates in {module}`TauCeti.AlgebraicTopology.Cellular.LocalDegree`, and the
+cellular counterpart of the localization of the first page of the Serre spectral sequence along the
+fibre over the centre of a cell in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Fibration.TopCell`. Together they let the first
+differential of the Serre spectral sequence of a fibration and the cellular differential with
+coefficients in its fibre homology be compared one target cell at a time.
 
 ## The computation
 
-The characteristic map of `i`, as a map of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ ∖ {x})`, factors as
+The characteristic map of $`i`, as a map of pairs $`(D^n, S^{n-1}) \to (X^n, X^n \setminus \{x\})`,
+factors as
 
-`(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0}) ⟶ (Xⁿ, Xⁿ ∖ {x})`.
+$`(D^n, S^{n-1}) \to (D^n, D^n \setminus \{0\}) \to (X^n, X^n \setminus \{x\})`.
 
 The first map induces isomorphisms with any local coefficients, since the boundary sphere includes
 into the punctured disk as a homotopy equivalence
-(`TauCeti.isIso_twistedHomologyMap_diskBoundaryPairToComplDiskCenter`). For the second, excise the
-boundary sphere from `(Dⁿ, Dⁿ ∖ {0})`
-(`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`) and the complement of the open
-cell from `(Xⁿ, Xⁿ ∖ {x})` (`TopPair.isIso_twistedHomologyMap_of_open_cover`): the characteristic
-map embeds the interior of the disk onto the open cell (`TauCeti.isEmbedding_cellDiskHom_restrict`),
-which is open in `Xⁿ` (`TauCeti.isOpen_preimage_val_openCell`).
+({name}`TauCeti.isIso_twistedHomologyMap_diskBoundaryPairToComplDiskCenter`). For the second, excise
+the boundary sphere from $`(D^n, D^n \setminus \{0\})`
+({name}`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`) and the complement of the
+open cell from $`(X^n, X^n \setminus \{x\})`
+({name}`TopPair.isIso_twistedHomologyMap_of_open_cover`): the characteristic map embeds the interior
+of the disk onto the open cell ({name}`TauCeti.isEmbedding_cellDiskHom_restrict`), which is open in
+$`X^n` ({name}`TauCeti.isOpen_preimage_val_openCell`).
 
 ## Main definitions and results
 
-* `TauCeti.twistedCellularChainLocalization`: the localization of cellular chains with local
-  coefficients at a point of `Xⁿ` off `Xⁿ⁻¹`, characterized by
-  `TauCeti.twistedCellularChainLocalization_eq` and, on the contribution of each `n`-cell, by
-  `TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`.
-* `TauCeti.isIso_twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton`:
-  at the centre `x` of an `n`-cell `i`, the characteristic map of `i` induces isomorphisms
-  `Hₖ(Dⁿ, Sⁿ⁻¹; χᵢ*K) ≅ Hₖ(Xⁿ, Xⁿ ∖ {x}; K)` for every local system `K` on `Xⁿ`, in every degree.
-* `TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton_eq_zero`:
-  the characteristic map of an `n`-cell `k ≠ i` induces zero into the local homology at any point
-  of the open cell of `i`.
-* `TauCeti.twistedCellularChainGroup_hom_ext`: morphisms into the cellular chain group with local
-  coefficients are determined by their localizations at the centres of the cells.
+* {forward}`TauCeti.twistedCellularChainLocalization`: the localization of cellular chains with
+  local coefficients at a point of $`X^n` off $`X^{n-1}`, characterized by
+  {forward}`TauCeti.twistedCellularChainLocalization_eq` and, on the contribution of each $`n`-cell,
+  by
+  {forward}`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`.
+* {forward}`TauCeti.isIso_twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton`:
+  at the centre $`x` of an $`n`-cell $`i`, the characteristic map of $`i` induces isomorphisms
+  $`H_k(D^n, S^{n-1}; \chi_i^* K) \cong H_k(X^n, X^n \setminus \{x\}; K)` for every local system
+  $`K` on $`X^n`, in every degree.
+* {forward}`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton_eq_zero`:
+  the characteristic map of an $`n`-cell $`k \ne i` induces zero into the local homology at any
+  point of the open cell of $`i`.
+* {forward}`TauCeti.twistedCellularChainGroup_hom_ext`: morphisms into the cellular chain group with
+  local coefficients are determined by their localizations at the centres of the cells.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the cellular boundary formula and local degrees),
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the cellular boundary formula and local degrees),
   Section 3.3 (local homology) and Section 3.H (local coefficients).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -99,11 +107,13 @@ variable {R : Type u} [Ring R] {X : Type w} [TopologicalSpace X] [T2Space X] {D 
 
 section Disk
 
-/-- The inclusion `(B, B ∖ {0}) ⟶ (Dⁿ, Dⁿ ∖ {0})` of the interior `B` of the disk. -/
+/-- The inclusion $`(B, B \setminus \{0\}) \to (D^n, D^n \setminus \{0\})` of the interior $`B` of
+the disk. -/
 private abbrev diskInteriorPairι (n : ℕ) :=
   TopPair.excisionMap (diskInterior.{w} n) ({diskCenter n}ᶜ : Set (TopCat.disk.{w} n))
 
-/-- **Excision of the boundary sphere** from `(Dⁿ, Dⁿ ∖ {0})`, with local coefficients. -/
+/-- *Excision of the boundary sphere* from $`(D^n, D^n \setminus \{0\})`, with local coefficients.
+-/
 private lemma isIso_twistedHomologyMap_diskInteriorPairι (n k : ℕ)
     (K : LocalCoefficientSystem.{u, w, max w v} R (TopCat.disk.{w} n)) :
     IsIso (TopPair.twistedHomologyMap (diskInteriorPairι.{w} n) K k) :=
@@ -113,8 +123,8 @@ private lemma isIso_twistedHomologyMap_diskInteriorPairι (n k : ℕ)
 
 variable {C}
 
-/-- The characteristic map of an `n`-cell `i` takes the value at the centre only at the centre of
-the disk. -/
+/-- The characteristic map of an {lean}`n`-cell {lean}`i` takes the value at the centre only at the
+centre of the disk. -/
 private lemma characteristicCellPairMap_fst_eq_iff {n : ℕ} (i : cell C n) (z : TopCat.disk.{w} n) :
     (TopPair.Hom.fst (characteristicCellPairMap C i) z).val = map n i 0 ↔ z = diskCenter n := by
   refine ⟨fun h ↦ (diskHomeomorphClosedBall n).injective (Subtype.ext ?_),
@@ -131,8 +141,9 @@ private lemma notMem_skeletonLT_of_eq_map_zero : (x : X) ∉ (skeletonLT C (n : 
   hx ▸ map_zero_notMem_skeletonLT i
 
 include hx in
-/-- The characteristic map of `i` as a map of pairs `(Dⁿ, Dⁿ ∖ {0}) ⟶ (Xⁿ, Xⁿ ∖ {x})`, for the
-centre `x` of `i`. -/
+/-- The characteristic map of {lean}`i` as a map of pairs
+$`(D^n, D^n \setminus \{0\}) \to (X^n, X^n \setminus \{x\})`, for the centre {lean}`x` of {lean}`i`.
+-/
 private def diskComplCenterToComplSingleton :
     TopPair.ofSubset ({diskCenter n}ᶜ : Set (TopCat.disk.{w} n)) ⟶
       TopPair.ofSubset ({x}ᶜ : Set (skeletonObj C (n + 1))) :=
@@ -155,7 +166,8 @@ private lemma characteristicCellPairMap_comp_skeletonPairToComplSingleton_eq :
     -- of different pairs, so the unit laws only match up to unfolding these.
     erw [Category.comp_id])
 
-/-- The image of a point of the open interior of the disk under the characteristic map of `i`. -/
+/-- The image of a point of the open interior of the disk under the characteristic map of {lean}`i`.
+-/
 private lemma coe_fst_diskInteriorPairι_comp_diskComplCenterToComplSingleton_apply
     (z : diskInterior.{w} n) :
     (TopPair.Hom.fst (diskInteriorPairι n ≫ diskComplCenterToComplSingleton i x hx) z).val =
@@ -163,8 +175,8 @@ private lemma coe_fst_diskInteriorPairι_comp_diskComplCenterToComplSingleton_ap
   rw [TopPair.Hom.fst_comp, diskComplCenterToComplSingleton_fst]
   exact coe_characteristicCellPairMap_fst_apply_eq_map_diskHomeomorphClosedBall C i z.val
 
-/-- On the open interior of the disk, the characteristic map of `i` is an embedding into the
-`n`-skeleton: it is a homeomorphism onto the open cell. -/
+/-- On the open interior of the disk, the characteristic map of {lean}`i` is an embedding into the
+{lean}`n`-skeleton: it is a homeomorphism onto the open cell. -/
 private lemma isEmbedding_fst_diskInteriorPairι_comp_diskComplCenterToComplSingleton :
     IsEmbedding
       (TopPair.Hom.fst (diskInteriorPairι n ≫ diskComplCenterToComplSingleton i x hx)) := by
@@ -176,8 +188,8 @@ private lemma isEmbedding_fst_diskInteriorPairι_comp_diskComplCenterToComplSing
     exact ConcreteCategory.congr_hom (characteristicCellPairMap_fst C i) z.val
   exact hfun ▸ isEmbedding_cellDiskHom_restrict C i
 
-/-- **Excision of the complement of the open cell** from `(Xⁿ, Xⁿ ∖ {x})`, read through the
-characteristic map of `i` on the open interior of the disk, with local coefficients. -/
+/-- *Excision of the complement of the open cell* from $`(X^n, X^n \setminus \{x\})`, read through
+the characteristic map of {lean}`i` on the open interior of the disk, with local coefficients. -/
 private lemma isIso_twistedHomologyMap_diskInteriorPairι_comp_diskComplCenterToComplSingleton
     (k : ℕ) (K : LocalCoefficientSystem.{u, w, max w v} R
       (TopPair.ofSubset ({x}ᶜ : Set (skeletonObj C (n + 1)))).fst) :
@@ -230,11 +242,11 @@ private lemma isIso_twistedHomologyMap_diskComplCenterToComplSingleton (k : ℕ)
       (TopPair.Hom.fst (diskComplCenterToComplSingleton i x hx)).hom).obj K)
   rwa [isIso_comp_left_iff, isIso_comp_left_iff] at h
 
-/-- **The characteristic map of a cell computes the local homology at its centre, with local
-coefficients.** For the centre `x = χᵢ(0)` of an `n`-cell `i` and every local coefficient system
-`K` on the `n`-skeleton `Xⁿ`, the characteristic map of `i`, as a map of pairs
-`(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ ∖ {x})`, induces isomorphisms `Hₖ(Dⁿ, Sⁿ⁻¹; χᵢ*K) ≅ Hₖ(Xⁿ, Xⁿ ∖ {x}; K)` in
-every degree. -/
+/-- *The characteristic map of a cell computes the local homology at its centre, with local
+coefficients.* For the centre $`x = \chi_i(0)` of an {lean}`n`-cell {lean}`i` and every local
+coefficient system {lean}`K` on the {lean}`n`-skeleton $`X^n`, the characteristic map of {lean}`i`,
+as a map of pairs $`(D^n, S^{n-1}) \to (X^n, X^n \setminus \{x\})`, induces isomorphisms
+$`H_k(D^n, S^{n-1}; \chi_i^* K) \cong H_k(X^n, X^n \setminus \{x\}; K)` in every degree. -/
 theorem isIso_twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton
     (k : ℕ) (K : LocalCoefficientSystem.{u, w, max w v} R
       (TopPair.ofSubset ({x}ᶜ : Set (skeletonObj C (n + 1)))).fst) :
@@ -254,11 +266,11 @@ end Disk
 
 variable {C} {n : ℕ} {i : cell C n} (x : skeletonObj C (n + 1)) (hx : (x : X) ∈ openCell n i)
 
-/-- **Other cells vanish in the local homology at a point of an open cell, with local
-coefficients.** For a point `x` of the open cell of an `n`-cell `i`, an `n`-cell `k ≠ i` and every
-local coefficient system `K` on `Xⁿ`, the characteristic map of `k`, as a map of pairs
-`(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ ∖ {x})`, induces zero on relative homology: the closed cell of `k` misses
-`x`. -/
+/-- *Other cells vanish in the local homology at a point of an open cell, with local coefficients.*
+For a point {lean}`x` of the open cell of an {lean}`n`-cell {lean}`i`, an {lean}`n`-cell $`k \ne i`
+and every local coefficient system {lean}`K` on $`X^n`, the characteristic map of {lean}`k`, as a
+map of pairs $`(D^n, S^{n-1}) \to (X^n, X^n \setminus \{x\})`, induces zero on relative homology:
+the closed cell of {lean}`k` misses {lean}`x`. -/
 theorem twistedHomologyMap_characteristicCellPairMap_comp_skeletonPairToComplSingleton_eq_zero
     {k : cell C n} (hk : k ≠ i) (K : LocalCoefficientSystem.{u, w, max w v} R
       (TopPair.ofSubset ({x}ᶜ : Set (skeletonObj C (n + 1)))).fst) (m : ℕ) :
@@ -288,8 +300,8 @@ section Localization
 
 variable (C) (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-- The identification of the coefficients `L` on `Xⁿ` with their pullback along the ambient
-component of `TauCeti.skeletonPairToComplSingleton`, which is the identity of `Xⁿ`. -/
+/-- The identification of the coefficients {lean}`L` on $`X^n` with their pullback along the ambient
+component of {name}`TauCeti.skeletonPairToComplSingleton`, which is the identity of $`X^n`. -/
 def skeletonSystemIsoPullbackComplSingleton (x : skeletonObj C (n + 1))
     (hxn : (x : X) ∉ (skeletonLT C (n : ℕ∞) : Set X)) :
     skeletonSystem C L (n + 1) ≅ (LocalCoefficientSystem.pullback
@@ -300,13 +312,16 @@ def skeletonSystemIsoPullbackComplSingleton (x : skeletonObj C (n + 1))
       (LocalCoefficientSystem.pullback f.hom).obj (skeletonSystem C L (n + 1)))
       (skeletonPairToComplSingleton_fst C x hxn).symm)
 
-/-- **The localization of cellular chains with local coefficients** at a point `x` of the
-`n`-skeleton off the `(n - 1)`-skeleton: the map `Hₙ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ ∖ {x}; L)` from the
-cellular chain group with coefficients in `L` to the local homology of `Xⁿ` at `x`, induced by the
-identity of `Xⁿ`. At the centre of an `n`-cell `i` it is an isomorphism on the contribution of `i`
-(`isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`), and
-at any point of the open cell of `i` it vanishes on the contributions of the other `n`-cells
-(`twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero`). -/
+/-- *The localization of cellular chains with local coefficients* at a point {lean}`x` of the
+{lean}`n`-skeleton off the $`(n - 1)`-skeleton: the map
+$`H_n(X^n, X^{n-1}; L) \to H_n(X^n, X^n \setminus \{x\}; L)` from the cellular chain group with
+coefficients in {lean}`L` to the local homology of $`X^n` at {lean}`x`, induced by the identity of
+$`X^n`. At the centre of an {lean}`n`-cell $`i` it is an isomorphism on the contribution of $`i`
+({forward}`isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization`),
+and at any point of the open cell of $`i` it vanishes on the contributions of the other
+{lean}`n`-cells
+({forward}`twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero`).
+-/
 def twistedCellularChainLocalization (x : skeletonObj C (n + 1))
     (hxn : (x : X) ∉ (skeletonLT C (n : ℕ∞) : Set X)) :
     twistedCellularChainGroup C L n ⟶
@@ -316,9 +331,9 @@ def twistedCellularChainLocalization (x : skeletonObj C (n + 1))
       (skeletonSystemIsoPullbackComplSingleton C L x hxn).hom n ≫
     TopPair.twistedHomologyMap (skeletonPairToComplSingleton C x hxn) (skeletonSystem C L (n + 1)) n
 
-/-- The localization at `x` is the identification of the coefficients
-`TauCeti.skeletonSystemIsoPullbackComplSingleton` followed by the map induced by the map of pairs
-`TauCeti.skeletonPairToComplSingleton`. -/
+/-- The localization at {lean}`x` is the identification of the coefficients
+{name}`TauCeti.skeletonSystemIsoPullbackComplSingleton` followed by the map induced by the map of
+pairs {name}`TauCeti.skeletonPairToComplSingleton`. -/
 lemma twistedCellularChainLocalization_eq (x : skeletonObj C (n + 1))
     (hxn : (x : X) ∉ (skeletonLT C (n : ℕ∞) : Set X)) :
     twistedCellularChainLocalization C L x hxn =
@@ -328,9 +343,9 @@ lemma twistedCellularChainLocalization_eq (x : skeletonObj C (n + 1))
           (skeletonSystem C L (n + 1)) n :=
   (rfl)
 
-/-- On the contribution of an `n`-cell `k`, the localization at `x` is the map induced by the
-characteristic map of `k`, as a map of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ ∖ {x})`, up to the
-identification of the coefficients. -/
+/-- On the contribution of an {lean}`n`-cell {lean}`k`, the localization at {lean}`x` is the map
+induced by the characteristic map of {lean}`k`, as a map of pairs
+$`(D^n, S^{n-1}) \to (X^n, X^n \setminus \{x\})`, up to the identification of the coefficients. -/
 lemma twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization
     (x : skeletonObj C (n + 1)) (hxn : (x : X) ∉ (skeletonLT C (n : ℕ∞) : Set X))
     (k : cell C n) :
@@ -350,10 +365,10 @@ lemma twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLoca
   exact TopPair.twistedHomologyMap_naturality_assoc (characteristicCellPairMap C k) _
     (skeletonSystemIsoPullbackComplSingleton C L x hxn).hom n _
 
-/-- **The localization at the centre of a cell is an isomorphism on its contribution.** For the
-centre `x = χᵢ(0)` of an `n`-cell `i`, the contribution `Hₙ(Dⁿ, Sⁿ⁻¹; χᵢ*L)` of `i` to the
-cellular chain group with local coefficients maps isomorphically onto the local homology
-`Hₙ(Xⁿ, Xⁿ ∖ {x}; L)` under the localization at `x`. -/
+/-- *The localization at the centre of a cell is an isomorphism on its contribution.* For the centre
+$`x = \chi_i(0)` of an {lean}`n`-cell {lean}`i`, the contribution $`H_n(D^n, S^{n-1}; \chi_i^* L)`
+of {lean}`i` to the cellular chain group with local coefficients maps isomorphically onto the local
+homology $`H_n(X^n, X^n \setminus \{x\}; L)` under the localization at {lean}`x`. -/
 theorem isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization
     (i : cell C n) (x : skeletonObj C (n + 1)) (hx : (x : X) = map n i 0) :
     IsIso (TopPair.twistedHomologyMap (characteristicCellPairMap C i)
@@ -373,10 +388,10 @@ theorem isIso_twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularC
         (skeletonSystemIsoPullbackComplSingleton C L x (hx ▸ map_zero_notMem_skeletonLT i))).hom)
     (k := n)) h
 
-/-- **The localization at a point of an open cell vanishes on the contributions of the other
-cells.** For a point `x` of the open cell of an `n`-cell `i` and an `n`-cell `k ≠ i`, the
-contribution `Hₙ(Dⁿ, Sⁿ⁻¹; χₖ*L)` of `k` to the cellular chain group with local coefficients maps to
-zero under the localization at `x`. -/
+/-- *The localization at a point of an open cell vanishes on the contributions of the other cells.*
+For a point {lean}`x` of the open cell of an {lean}`n`-cell {lean}`i` and an {lean}`n`-cell
+$`k \ne i`, the contribution $`H_n(D^n, S^{n-1}; \chi_k^* L)` of {lean}`k` to the cellular chain
+group with local coefficients maps to zero under the localization at {lean}`x`. -/
 theorem twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLocalization_eq_zero
     {i k : cell C n} (hk : k ≠ i) (x : skeletonObj C (n + 1)) (hx : (x : X) ∈ openCell n i) :
     TopPair.twistedHomologyMap (characteristicCellPairMap C k) (skeletonSystem C L (n + 1)) n ≫
@@ -390,10 +405,11 @@ theorem twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularChainLo
     (skeletonSystem C L (n + 1)) n] at h
   rw [(cancel_epi _).1 (h.trans comp_zero.symm), comp_zero]
 
-/-- **Cellular chains with local coefficients are detected at the centres of the cells.** Two
-morphisms into the cellular chain group `Hₙ(Xⁿ, Xⁿ⁻¹; L)` are equal as soon as they agree after the
-localization at the centre of every `n`-cell: the localization at the centre of `i` is injective
-on the contribution of `i` and vanishes on the contributions of the other `n`-cells. -/
+/-- *Cellular chains with local coefficients are detected at the centres of the cells.* Two
+morphisms into the cellular chain group $`H_n(X^n, X^{n-1}; L)` are equal as soon as they agree
+after the localization at the centre of every {lean}`n`-cell: the localization at the centre of $`i`
+is injective on the contribution of $`i` and vanishes on the contributions of the other
+{lean}`n`-cells. -/
 theorem twistedCellularChainGroup_hom_ext {M : ModuleCat.{max w v} R}
     {f g : M ⟶ twistedCellularChainGroup C L n}
     (h : ∀ (i : cell C n) (x : skeletonObj C (n + 1)) (hx : (x : X) = map n i 0),

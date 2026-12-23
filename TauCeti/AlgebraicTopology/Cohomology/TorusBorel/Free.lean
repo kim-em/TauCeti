@@ -7,54 +7,61 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.TorusBorel
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Borel.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of the finite Borel constructions of a principal torus space
 
-Let `T = (S¹)^ι` be the torus of a finite type `ι`, let `M` be a space with a continuous action of
-`T`, and let `p : M → B` be a principal `T`-bundle given by its total space: `p` is invariant, and
-every point of `B` lies in the base set of a trivialization `e` of `p` with
-`e (t • v) = (p v, (e v).2 * t)`, as for the charts of `TauCeti.MapFiber.Atlas.principalBundle`.
-Then `T` acts freely on `M`, and the fibres of `p` are the orbits.
+Let $`T = (S^1)^{\iota}` be the torus of a finite type $`\iota`, let $`M` be a space with a
+continuous action of $`T`, and let $`p : M \to B` be a principal $`T`-bundle given by its total
+space: $`p` is invariant, and every point of $`B` lies in the base set of a trivialization $`e` of
+$`p` with $`e(t \cdot v) = (p(v), (e(v))_2 \cdot t)`, as for the charts of
+{name}`TauCeti.MapFiber.Atlas.principalBundle`. Then $`T` acts freely on $`M`, and the fibres of
+$`p` are the orbits.
 
-The map `ETₙ ×_T M → B`, `[x, v] ↦ p v` (`TauCeti.ComplexProjectiveSpace.torusBorelLift`), is
-then locally trivial with fibre `ETₙ = (S²ⁿ⁺¹)^ι`
-(`TauCeti.ComplexProjectiveSpace.exists_trivialization_torusBorelLift`), so it is a Serre fibration
-(`TauCeti.ComplexProjectiveSpace.mem_serreFibrations_torusBorelLift`). Its fibre `ETₙ` is
-`2n`-connected (`TauCeti.ComplexProjectiveSpace.subsingleton_homotopyGroup_torusModel_of_lt`), so
-the map is `(2n + 1)`-connected (`TauCeti.ComplexProjectiveSpace.isNConnected_torusBorelLift`).
-Consequently, for every ring `R` and every module `A` of coefficients, pulling back along it is an
+The map $`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`
+({name}`TauCeti.ComplexProjectiveSpace.torusBorelLift`), is then locally trivial with fibre
+$`ET_n = (S^{2n+1})^{\iota}`
+({name}`TauCeti.ComplexProjectiveSpace.exists_trivialization_torusBorelLift`), so it is a Serre
+fibration ({forward}`TauCeti.ComplexProjectiveSpace.mem_serreFibrations_torusBorelLift`). Its fibre
+$`ET_n` is $`2n`-connected
+({name}`TauCeti.ComplexProjectiveSpace.subsingleton_homotopyGroup_torusModel_of_lt`), so the map is
+$`(2n + 1)`-connected ({forward}`TauCeti.ComplexProjectiveSpace.isNConnected_torusBorelLift`).
+Consequently, for every ring $`R` and every module $`A` of coefficients, pulling back along it is an
 isomorphism
 
-`Hᵐ(B; A) ≅ Hᵐ(ETₙ ×_T M; A)` for `m ≤ 2n`
+$`H^m(B; A) \cong H^m(ET_n \times_T M; A)` for $`m \le 2n`
 
-(`TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift`), and injective for
-`m = 2n + 1`. Since the maps `[x, v] ↦ p v` commute with the stage inclusions
-(`TauCeti.ComplexProjectiveSpace.torusBorelLift_torusBorelInclusion`), this identifies the stable
-value of the cohomology of the finite Borel constructions, the equivariant cohomology `H_Tᵐ(M; A)`,
-with the cohomology of the quotient `B` of the free action. This is the base case of the
-localization theorem for torus actions, whose proof starts from the fact that the equivariant
+({forward}`TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift`), and
+injective for $`m = 2n + 1`. Since the maps $`[x, v] \mapsto p v` commute with the stage inclusions
+({name}`TauCeti.ComplexProjectiveSpace.torusBorelLift_torusBorelInclusion`), this identifies the
+stable value of the cohomology of the finite Borel constructions, the equivariant cohomology
+$`H_T^m(M; A)`, with the cohomology of the quotient $`B` of the free action. This is the base case
+of the localization theorem for torus actions, whose proof starts from the fact that the equivariant
 cohomology of a free torus space is the ordinary cohomology of its quotient.
 
-The finite torus model `ETₘ → (CPᵐ)^ι` is itself a principal torus space, so
-`Hᵐ'((CPᵐ)^ι; A) ≅ Hᵐ'(ETₙ ×_T ETₘ; A)` for `m' ≤ 2n`
-(`TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift_torusModelProj`).
+The finite torus model $`ET_m \to (\mathbb{CP}^m)^{\iota}` is itself a principal torus space, so
+$`H^{m'}((\mathbb{CP}^m)^{\iota}; A) \cong H^{m'}(ET_n \times_T ET_m; A)` for $`m' \le 2n`
+({forward}`TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift_torusModelProj`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.mem_serreFibrations_torusBorelLift`: the map
-  `ETₙ ×_T M → B`, `[x, v] ↦ p v`, is a Serre fibration.
-* `TauCeti.ComplexProjectiveSpace.isNConnected_torusBorelLift`: it is `(2n + 1)`-connected.
-* `TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift`: it induces
-  isomorphisms on cohomology in degrees `m ≤ 2n`.
-* `TauCeti.ComplexProjectiveSpace.mono_singularCohomologyMap_torusBorelLift`: it induces injections
-  on cohomology in degrees `m ≤ 2n + 1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mem_serreFibrations_torusBorelLift`: the map
+  $`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`, is a Serre fibration.
+* {forward}`TauCeti.ComplexProjectiveSpace.isNConnected_torusBorelLift`: it is
+  $`(2n + 1)`-connected.
+* {forward}`TauCeti.ComplexProjectiveSpace.isIso_singularCohomologyMap_torusBorelLift`: it induces
+  isomorphisms on cohomology in degrees $`m \le 2n`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mono_singularCohomologyMap_torusBorelLift`: it induces
+  injections on cohomology in degrees $`m \le 2n + 1`.
 
 ## References
 
-* A. Borel, *Seminar on Transformation Groups*, Annals of Mathematics Studies 46, Princeton
+* A. Borel, _Seminar on Transformation Groups_, Annals of Mathematics Studies 46, Princeton
   University Press, 1960, Chapter IV.
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §§2–3 (the equivariant cohomology of a free action is that of its quotient).
 -/
 
@@ -78,8 +85,9 @@ variable {ι : Type u} [Finite ι] {n : ℕ} {M : Type u} [TopologicalSpace M]
 include htriv
 
 variable (n) in
-/-- **The Borel construction of a principal torus space is a Serre fibration over its quotient.**
-The map `ETₙ ×_T M → B`, `[x, v] ↦ p v`, is a Serre fibration, with fibre `ETₙ = (S²ⁿ⁺¹)^ι`. -/
+/-- *The Borel construction of a principal torus space is a Serre fibration over its quotient.* The
+map $`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`, is a Serre fibration, with fibre
+$`ET_n = (S^{2n+1})^{\iota}`. -/
 theorem mem_serreFibrations_torusBorelLift :
     TopCat.serreFibrations (_root_.TopCat.ofHom (torusBorelLift n p hp) :
       _root_.TopCat.of (TotalSpace M (TorusBorel ι n M)) ⟶ _root_.TopCat.of B) :=
@@ -87,9 +95,9 @@ theorem mem_serreFibrations_torusBorelLift :
     (exists_trivialization_torusBorelLift n hp htriv)
 
 variable (n) in
-/-- **The Borel construction of a principal torus space approximates its quotient.** The map
-`ETₙ ×_T M → B`, `[x, v] ↦ p v`, is `(2n + 1)`-connected: it is a Serre fibration whose fibre
-`ETₙ = (S²ⁿ⁺¹)^ι` is `2n`-connected. -/
+/-- *The Borel construction of a principal torus space approximates its quotient.* The map
+$`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`, is $`(2n + 1)`-connected: it is a Serre fibration
+whose fibre $`ET_n = (S^{2n+1})^{\iota}` is $`2n`-connected. -/
 theorem isNConnected_torusBorelLift : (torusBorelLift n p hp).IsNConnected (2 * n + 1) := by
   refine (TopCat.isNConnected_iff_of_mem_serreFibrations
     (mem_serreFibrations_torusBorelLift n hp htriv) _).2 fun b ↦ ?_
@@ -109,18 +117,18 @@ variable {R : Type u} [Ring R] {k : Type*} [Ring k] [Linear k (ModuleCat.{u} R)]
   {A : ModuleCat.{u} R}
 
 variable (n R k A) in
-/-- **The cohomology of the Borel construction of a principal torus space is that of its
-quotient.** Pulling back along `ETₙ ×_T M → B`, `[x, v] ↦ p v`, is an isomorphism
-`Hᵐ(B; A) ≅ Hᵐ(ETₙ ×_T M; A)` in every degree `m ≤ 2n`, for every coefficient ring `R` and every
-`R`-module `A`. -/
+/-- *The cohomology of the Borel construction of a principal torus space is that of its quotient.*
+Pulling back along $`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`, is an isomorphism
+$`H^m(B; A) \cong H^m(ET_n \times_T M; A)` in every degree $`m \le 2n`, for every coefficient ring
+{lean}`R` and every {lean}`R`-module {lean}`A`. -/
 theorem isIso_singularCohomologyMap_torusBorelLift {m : ℕ} (hm : m ≤ 2 * n) :
     IsIso (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := A)
       (_root_.TopCat.ofHom (torusBorelLift n p hp)) m) :=
   (isNConnected_torusBorelLift n hp htriv).isIso_singularCohomologyMap R k A (by omega)
 
 variable (n R k A) in
-/-- Pulling back along `ETₙ ×_T M → B`, `[x, v] ↦ p v`, is injective on cohomology in every degree
-`m ≤ 2n + 1`. -/
+/-- Pulling back along $`ET_n \times_T M \to B`, $`[x, v] \mapsto p v`, is injective on cohomology
+in every degree $`m \le 2n + 1`. -/
 theorem mono_singularCohomologyMap_torusBorelLift {m : ℕ} (hm : m ≤ 2 * n + 1) :
     Mono (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := A)
       (_root_.TopCat.ofHom (torusBorelLift n p hp)) m) :=
@@ -128,10 +136,10 @@ theorem mono_singularCohomologyMap_torusBorelLift {m : ℕ} (hm : m ≤ 2 * n + 
 
 omit htriv in
 variable (n R k A) in
-/-- **The Borel construction of the finite torus model.** The torus acts freely on
-`ETₘ = (S²ᵐ⁺¹)^ι` with quotient `(CPᵐ)^ι`, so pulling back along
-`ETₙ ×_T ETₘ → (CPᵐ)^ι`, `[x, y] ↦ [y]`, is an isomorphism on cohomology in every degree
-`m' ≤ 2n`. -/
+/-- *The Borel construction of the finite torus model.* The torus acts freely on
+$`ET_m = (S^{2m+1})^{\iota}` with quotient $`(\mathbb{CP}^m)^{\iota}`, so pulling back along
+$`ET_n \times_T ET_m \to (\mathbb{CP}^m)^{\iota}`, $`[x, y] \mapsto [y]`, is an isomorphism on
+cohomology in every degree $`m' \le 2n`. -/
 theorem isIso_singularCohomologyMap_torusBorelLift_torusModelProj (m : ℕ) {m' : ℕ}
     (hm : m' ≤ 2 * n) :
     IsIso (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := A)

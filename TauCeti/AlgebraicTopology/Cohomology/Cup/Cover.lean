@@ -6,43 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of cohomology classes over finite open covers
 
-Let `k` be a commutative ring and `X` a space, with cohomology ring `H*(X; k) = ⨁ n, Hⁿ(X; k)`.
-Say that a class `x` *vanishes on* a subset `U ⊆ X` when its pullback to `U` is zero. This file
-proves that products of classes vanish on unions of open sets on which their factors vanish:
+Let $`k` be a commutative ring and $`X` a space, with cohomology ring
+$`H^*(X; k) = \bigoplus_n H^n(X; k)`. Say that a class $`x` _vanishes on_ a subset $`U \subseteq X`
+when its pullback to $`U` is zero. This file proves that products of classes vanish on unions of
+open sets on which their factors vanish:
 
-* if `x₁, …, x_r` vanish on open sets `U₁, …, U_r`, then the product `x₁ ⋯ x_r` vanishes on
-  `U₁ ∪ ⋯ ∪ U_r` (`TopCat.singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero`);
-* in particular, when the `Uᵢ` cover `X`, the product `x₁ ⋯ x_r` is zero
-  (`TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`).
+* if $`x_1, \ldots, x_r` vanish on open sets $`U_1, \ldots, U_r`, then the product $`x_1 \cdots x_r`
+  vanishes on $`U_1 \cup \cdots \cup U_r`
+  ({forward}`TopCat.singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero`);
+* in particular, when the $`U_i` cover $`X`, the product $`x_1 \cdots x_r` is zero
+  ({forward}`TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`).
 
-The case of two factors is the relative cup product `Hᵖ(X, U) × H^q(X, V) ⟶ Hⁿ(X, U ∪ V)`
-(`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`); the general case follows by
-induction on the number of factors, restricting to the union of the last `r - 1` open sets at each
-step. A class vanishes on the image of an embedding `f` exactly when its pullback along `f`
-vanishes (`TopCat.singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff`), so the open sets may as
-well be given as the images of open embeddings.
+The case of two factors is the relative cup product
+$`H^p(X, U) \times H^q(X, V) \longrightarrow H^n(X, U \cup V)`
+({name}`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`); the general case follows by
+induction on the number of factors, restricting to the union of the last $`r - 1` open sets at each
+step. A class vanishes on the image of an embedding $`f` exactly when its pullback along $`f`
+vanishes ({forward}`TopCat.singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff`), so the open sets
+may as well be given as the images of open embeddings.
 
 ## Main results
 
-* `TopCat.singularCohomologyAlgHom_eq_zero_of_range_subset`: a class vanishing on `U` has zero
-  pullback along every map with image in `U`.
-* `TopCat.singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff`: a class vanishes on the image of
-  an embedding exactly when its pullback along the embedding vanishes.
-* `TopCat.singularCohomologyAlgHom_subtypeVal_mul_eq_zero`: classes vanishing on open sets `U` and
-  `V` have a product vanishing on `U ∪ V`.
-* `TopCat.singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero`: classes vanishing on open sets
-  `Uᵢ` have a product vanishing on `⋃ᵢ Uᵢ`.
-* `TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`: classes vanishing on the
-  members of a finite open cover have zero product.
+* {forward}`TopCat.singularCohomologyAlgHom_eq_zero_of_range_subset`: a class vanishing on $`U` has
+  zero pullback along every map with image in $`U`.
+* {forward}`TopCat.singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff`: a class vanishes on the
+  image of an embedding exactly when its pullback along the embedding vanishes.
+* {forward}`TopCat.singularCohomologyAlgHom_subtypeVal_mul_eq_zero`: classes vanishing on open sets
+  $`U` and $`V` have a product vanishing on $`U \cup V`.
+* {forward}`TopCat.singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero`: classes vanishing on open
+  sets $`U_i` have a product vanishing on $`\bigcup_i U_i`.
+* {forward}`TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`: classes vanishing on
+  the members of a finite open cover have zero product.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.2, the relative cup product `Hᵏ(X, A) × Hˡ(X, B) ⟶ Hᵏ⁺ˡ(X, A ∪ B)` for open `A` and `B`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.2,
+  the relative cup product $`H^k(X, A) \times H^l(X, B) \longrightarrow H^{k+l}(X, A \cup B)` for
+  open $`A` and $`B`.
 -/
 
 public section
@@ -57,8 +64,8 @@ variable {k : Type w} [CommRing k] {X Y : TopCat.{w}}
 
 /-! ### Classes vanishing on subsets -/
 
-/-- A class vanishing on `U` has zero pullback along every map `f : Y ⟶ X` with image in `U`,
-since `f` factors through the inclusion of `U`. -/
+/-- A class vanishing on {lean}`U` has zero pullback along every map $`f : Y \longrightarrow X` with
+image in {lean}`U`, since {lean}`f` factors through the inclusion of {lean}`U`. -/
 theorem singularCohomologyAlgHom_eq_zero_of_range_subset (f : Y ⟶ X) {U : Set X}
     (hf : range f ⊆ U)
     {x : ⨁ n, (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)}
@@ -69,8 +76,9 @@ theorem singularCohomologyAlgHom_eq_zero_of_range_subset (f : Y ⟶ X) {U : Set 
     TopCat.ext fun _ ↦ rfl
   rw [hfac, singularCohomologyAlgHom_comp, AlgHom.comp_apply, hx, map_zero]
 
-/-- **Vanishing on the image of an embedding.** For an embedding `f : Y ⟶ X`, a class of `X`
-vanishes on the image of `f` exactly when its pullback along `f` vanishes. -/
+/-- *Vanishing on the image of an embedding.* For an embedding $`f : Y \longrightarrow X`, a class
+of {lean}`X` vanishes on the image of {lean}`f` exactly when its pullback along {lean}`f` vanishes.
+-/
 theorem singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff (f : Y ⟶ X) (hf : IsEmbedding f)
     {x : ⨁ n, (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)} :
     singularCohomologyAlgHom (ofHom ⟨((↑) : range f → X), continuous_subtypeVal⟩) x = 0 ↔
@@ -86,8 +94,8 @@ theorem singularCohomologyAlgHom_subtypeVal_range_eq_zero_iff (f : Y ⟶ X) (hf 
 
 /-! ### Products over open covers -/
 
-/-- **Products vanish on unions.** If `x` vanishes on an open set `U` and `y` on an open set `V`,
-then `x * y` vanishes on every subset `S` of `U ∪ V`. -/
+/-- *Products vanish on unions.* If {lean}`x` vanishes on an open set {lean}`U` and {lean}`y` on an
+open set {lean}`V`, then $`x \cdot y` vanishes on every subset {lean}`S` of $`U \cup V`. -/
 theorem singularCohomologyAlgHom_subtypeVal_mul_eq_zero {U V S : Set X} (hU : IsOpen U)
     (hV : IsOpen V) (hS : S ⊆ U ∪ V)
     {x y : ⨁ n, (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)}
@@ -112,9 +120,9 @@ theorem singularCohomologyAlgHom_subtypeVal_mul_eq_zero {U V S : Set X} (hU : Is
     (hV.preimage continuous_subtypeVal) (eq_univ_of_forall fun y : S ↦ hS y.property) (hvan hx)
     (hvan hy)
 
-/-- **Products of classes vanishing on open sets.** If each factor `xᵢ`, `i ∈ l`, vanishes on an
-open set `Uᵢ`, then the product `∏_{i ∈ l} xᵢ`, taken in the order of the list `l`, vanishes on
-every subset `S` of `⋃_{i ∈ l} Uᵢ`. -/
+/-- *Products of classes vanishing on open sets.* If each factor $`x_i`, $`i \in l`, vanishes on an
+open set $`U_i`, then the product $`\prod_{i \in l} x_i`, taken in the order of the list {lean}`l`,
+vanishes on every subset {lean}`S` of $`\bigcup_{i \in l} U_i`. -/
 theorem singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero {ι : Type*} {U : ι → Set X}
     {x : ι → ⨁ n,
       (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)}
@@ -137,8 +145,9 @@ theorem singularCohomologyAlgHom_subtypeVal_list_prod_eq_zero {ι : Type*} {U : 
     simp only [List.mem_cons, iUnion_or, iUnion_iUnion_eq_left, iUnion_union_distrib]
     exact subset_rfl
 
-/-- **Classes vanishing on the members of a finite open cover have zero product.** If the open
-sets `Uᵢ`, `i ∈ l`, cover `X` and each `xᵢ` vanishes on `Uᵢ`, then `∏_{i ∈ l} xᵢ = 0`. -/
+/-- *Classes vanishing on the members of a finite open cover have zero product.* If the open sets
+$`U_i`, $`i \in l`, cover {lean}`X` and each $`x_i` vanishes on $`U_i`, then
+$`\prod_{i \in l} x_i = 0`. -/
 theorem singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ {ι : Type*} {U : ι → Set X}
     {x : ι → ⨁ n,
       (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)}

@@ -9,70 +9,76 @@ public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Ri
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover
 public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization
 public import TauCeti.Topology.VectorBundle.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leray–Hirsch theorem for bundles with fibre `CPᴺ`
+# The Leray–Hirsch theorem for bundles with fibre $`CP^N`
 
-Let `K` be a commutative ring, let `p : E ⟶ B` be a map with fibre the complex projective space
-`CPᴺ`, trivial over the members of a finite open cover of `B`, and let `c ∈ H²(E; K)` be a class
-whose restriction to every fibre `p⁻¹(x)` spans `H²(p⁻¹(x); K) ≅ K`. Then every class of `E` is
-uniquely a sum `∑_{i ≤ N} p^* b_i ⌣ cⁱ` with `b_i ∈ H^{n - 2i}(B; K)`: the Leray–Hirsch map of the
-classes `1, c, …, cᴺ`, one class `cⁱ` in each degree `2 i ≤ 2 N`, is bijective in every degree
-(`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`).
-So `H*(E; K)` is a free module over `H*(B; K)` on `1, c, …, cᴺ` (Hatcher, *Algebraic Topology*,
-Theorem 4D.1, and *Vector Bundles and K-Theory*, §3.1).
+Let $`K` be a commutative ring, let $`p : E \longrightarrow B` be a map with fibre the complex
+projective space $`CP^N`, trivial over the members of a finite open cover of $`B`, and let
+$`c \in H^2(E; K)` be a class whose restriction to every fibre $`p^{-1}(x)` spans
+$`H^2(p^{-1}(x); K) \cong K`. Then every class of $`E` is uniquely a sum
+$`\sum_{i \le N} p^* b_i \smile c^i` with $`b_i \in H^{n - 2i}(B; K)`: the Leray–Hirsch map of the
+classes $`1, c, \ldots, c^N`, one class $`c^i` in each degree $`2 i \le 2 N`, is bijective in every
+degree
+({forward}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`).
+So $`H^*(E; K)` is a free module over $`H^*(B; K)` on $`1, c, \ldots, c^N` (Hatcher, _Algebraic
+Topology_, Theorem 4D.1, and _Vector Bundles and K-Theory_, §3.1).
 
-This is the case of the general theorem `TopCat.lerayHirsch_bijective_of_trivializations` in which
-the classes are the cup powers of a single class of degree two. Its fibre hypothesis holds by the
-computation of the cohomology ring of `CPᴺ` with coefficients in `K`,
-`H*(CPᴺ; K) = K[c] / (c^(N + 1))`
-(`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`). On the fibre over a point `x`
-the powers of the restriction of `c` are the restrictions of the powers `cⁱ`, since pullback is a
-ring homomorphism of cohomology rings (`TopCat.singularCohomologyMap_singularCohomologyPow`). For
-`i ≤ N` the cup power `cⁱ` of a generator spans `H²ⁱ(CPᴺ; K) ≅ K`
-(`TauCeti.ComplexProjectiveSpace.span_singularCohomologyPow_eq_top`) and `r ↦ r • cⁱ` is injective
-(`TauCeti.ComplexProjectiveSpace.smul_left_injective_singularCohomologyPow`), since these cup
+This is the case of the general theorem {name}`TopCat.lerayHirsch_bijective_of_trivializations` in
+which the classes are the cup powers of a single class of degree two. Its fibre hypothesis holds by
+the computation of the cohomology ring of $`CP^N` with coefficients in $`K`,
+$`H^*(CP^N; K) = K[c] / (c^{N + 1})`
+({name}`TauCeti.ComplexProjectiveSpace.evenSingularCohomologyAlgEquiv`). On the fibre over a point
+$`x` the powers of the restriction of $`c` are the restrictions of the powers $`c^i`, since pullback
+is a ring homomorphism of cohomology rings
+({name}`TopCat.singularCohomologyMap_singularCohomologyPow`). For $`i \le N` the cup power $`c^i` of
+a generator spans $`H^{2i}(CP^N; K) \cong K`
+({name}`TauCeti.ComplexProjectiveSpace.span_singularCohomologyPow_eq_top`) and
+$`r \mapsto r \cdot c^i` is injective
+({name}`TauCeti.ComplexProjectiveSpace.smul_left_injective_singularCohomologyPow`), since these cup
 powers are the powers in the even cohomology ring
-(`TopCat.singularCohomologyPow_eq_of_one_pow_apply`); so `cⁱ` is a basis. Every other cohomology
-group of `CPᴺ` vanishes, in odd degrees and above `2 N`, and is indexed by no class. The homology
-of `CPᴺ` is `K` in the degrees `0, 2, …, 2 N` and zero otherwise, so it is finitely generated and
-projective
-(`TauCeti.ComplexProjectiveSpace.finite_singularHomology`,
-`TauCeti.ComplexProjectiveSpace.projective_singularHomology`), which are the finiteness hypotheses
-of the general theorem; no Noetherian or field hypothesis on `K` is needed.
+({name}`TopCat.singularCohomologyPow_eq_of_one_pow_apply`); so $`c^i` is a basis. Every other
+cohomology group of $`CP^N` vanishes, in odd degrees and above $`2 N`, and is indexed by no class.
+The homology of $`CP^N` is $`K` in the degrees $`0, 2, \ldots, 2 N` and zero otherwise, so it is
+finitely generated and projective ({name}`TauCeti.ComplexProjectiveSpace.finite_singularHomology`,
+{name}`TauCeti.ComplexProjectiveSpace.projective_singularHomology`), which are the finiteness
+hypotheses of the general theorem; no Noetherian or field hypothesis on $`K` is needed.
 
-In particular the pullback `p^* : Hⁿ(B; K) → Hⁿ(E; K)` is injective, as the Leray–Hirsch map on the
-summand of `c⁰ = 1`
-(`TopCat.injective_singularCohomologyMap_of_trivializations_complexProjectiveSpace`).
+In particular the pullback $`p^* : H^n(B; K) \to H^n(E; K)` is injective, as the Leray–Hirsch map on
+the summand of $`c^0 = 1`
+({forward}`TopCat.injective_singularCohomologyMap_of_trivializations_complexProjectiveSpace`).
 
-For the complex projectivization `P(E)` (`TauCeti.ProjectiveBundle`) of a complex vector bundle `E`
-of rank `N + 1` with Hermitian fibre metrics over a compact base, the fibres are `CPᴺ` and finitely
-many trivializations cover, so both statements hold for every class `c ∈ H²(P(E); K)` restricting
-to a generator on the fibres
-(`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`,
-`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom_complex`). With `c` the first
-Chern class of the tautological line bundle, this is the basis `1, c, …, cᴺ` of `H*(P(E); K)` over
-`H*(B; K)` from which the Chern classes of `E` are read off (Hatcher, *Vector Bundles and
-K-Theory*, §3.1); that class is not constructed here, and the theorems apply to any class
-restricting to a generator on the fibres.
+For the complex projectivization $`P(E)` ({name}`TauCeti.ProjectiveBundle`) of a complex vector
+bundle $`E` of rank $`N + 1` with Hermitian fibre metrics over a compact base, the fibres are
+$`CP^N` and finitely many trivializations cover, so both statements hold for every class
+$`c \in H^2(P(E); K)` restricting to a generator on the fibres
+({forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`,
+{forward}`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom_complex`). With $`c` the
+first Chern class of the tautological line bundle, this is the basis $`1, c, \ldots, c^N` of
+$`H^*(P(E); K)` over $`H^*(B; K)` from which the Chern classes of $`E` are read off (Hatcher,
+*Vector Bundles and K-Theory*, §3.1); that class is not constructed here, and the theorems apply to
+any class restricting to a generator on the fibres.
 
 ## Main results
 
-* `TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`:
-  the Leray–Hirsch theorem for a bundle with fibre `CPᴺ` and a finite trivializing cover, with the
-  classes `1, c, …, cᴺ`.
-* `TopCat.injective_singularCohomologyMap_of_trivializations_complexProjectiveSpace`: pullback to
-  such a bundle is injective.
-* `TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`,
-  `TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom_complex`: the same for the
-  complex projectivization of a vector bundle over a compact base.
+* {forward}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`:
+  the Leray–Hirsch theorem for a bundle with fibre $`CP^N` and a finite trivializing cover, with the
+  classes $`1, c, \ldots, c^N`.
+* {forward}`TopCat.injective_singularCohomologyMap_of_trivializations_complexProjectiveSpace`:
+  pullback to such a bundle is injective.
+* {forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`,
+  {forward}`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom_complex`: the same for
+  the complex projectivization of a vector bundle over a compact base.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.D, Theorem 4D.1 (the Leray–Hirsch theorem), and Section 3.2, Theorem 3.12 (the
-  cohomology ring of `CPⁿ`).
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+  cohomology ring of $`CP^n`).
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
   Section 3.1 (Chern classes through the projective bundle).
 -/
 
@@ -90,12 +96,13 @@ variable {K : Type} [CommRing K] {N : ℕ}
 
 variable {E B : TopCat.{0}} {p : E ⟶ B}
 
-/-- **The Leray–Hirsch theorem for a bundle with fibre `CPᴺ`.** Let `p : E ⟶ B` have finitely many
-trivializations `t i`, `i ∈ s`, with model fibre `CPᴺ`, whose base sets cover `B`, and let
-`c ∈ H²(E; K)` restrict on every fibre `p⁻¹(x)` to a class spanning `H²(p⁻¹(x); K)`. Then the
-Leray–Hirsch map of the classes `1, c, …, cᴺ`, one class `cⁱ` in each degree `2 i ≤ 2 N`,
-`⨁_{2 i + q = n, i ≤ N} H^q(B; K) ⟶ Hⁿ(E; K)`, `(b_i) ↦ ∑ p^* b_i ⌣ cⁱ`, is bijective in every
-degree `n`. -/
+/-- *The Leray–Hirsch theorem for a bundle with fibre $`CP^N`.* Let $`p : E \longrightarrow B` have
+finitely many trivializations $`t(i)`, $`i \in s`, with model fibre $`CP^N`, whose base sets cover
+{lean}`B`, and let $`c \in H^2(E; K)` restrict on every fibre $`p^{-1}(x)` to a class spanning
+$`H^2(p^{-1}(x); K)`. Then the Leray–Hirsch map of the classes $`1, c, \ldots, c^N`, one class
+$`c^i` in each degree $`2 i \le 2 N`,
+$`\bigoplus_{2 i + q = n,\ i \le N} H^q(B; K) \longrightarrow H^n(E; K)`,
+$`(b_i) \mapsto \sum p^* b_i \smile c^i`, is bijective in every degree {lean}`n`. -/
 theorem lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace
     {κ : Type*} (s : Finset κ)
     (t : κ → Bundle.Trivialization (TopCat.of (ComplexProjectiveSpace N)) p)
@@ -137,11 +144,11 @@ theorem lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexPr
       rw [Subsingleton.elim y 0]
       exact Submodule.zero_mem _⟩
 
-/-- **Pullback along a bundle with fibre `CPᴺ` is injective.** Under the hypotheses of
-`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`, the
-pullback `p^* : Hⁿ(B; K) → Hⁿ(E; K)` is injective in every degree: it is the Leray–Hirsch map on the
-summand of the class `c⁰ = 1`
-(`TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`). -/
+/-- *Pullback along a bundle with fibre $`CP^N` is injective.* Under the hypotheses of
+{name}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace`,
+the pullback $`p^* : H^n(B; K) \to H^n(E; K)` is injective in every degree: it is the Leray–Hirsch
+map on the summand of the class $`c^0 = 1`
+({name}`TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`). -/
 theorem injective_singularCohomologyMap_of_trivializations_complexProjectiveSpace {κ : Type*}
     (s : Finset κ) (t : κ → Bundle.Trivialization (TopCat.of (ComplexProjectiveSpace N)) p)
     (hcover : ⋃ i ∈ s, (t i).baseSet = Set.univ)
@@ -170,12 +177,13 @@ variable {K : Type} [CommRing K]
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [FiniteDimensional ℂ V] [hV : Fact (finrank ℂ V = finrank ℂ F)]
 
-/-- **The Leray–Hirsch theorem for the complex projectivization of a vector bundle.** Let `E` be a
-complex vector bundle of rank `N + 1` with Hermitian fibre metrics over a compact base `B`, and
-`P(E)` its projectivization, with projection `π`. If `c ∈ H²(P(E); K)` restricts on every fibre
-`π⁻¹(x) ≅ CPᴺ` to a class spanning `H²(π⁻¹(x); K)`, then every class of `P(E)` is uniquely a sum
-`∑_{i ≤ N} π^* b_i ⌣ cⁱ` with `b_i ∈ H^{n - 2i}(B; K)`: the Leray–Hirsch map of the classes
-`1, c, …, cᴺ` is bijective in every degree `n`. -/
+/-- *The Leray–Hirsch theorem for the complex projectivization of a vector bundle.* Let {lean}`E` be
+a complex vector bundle of rank $`N + 1` with Hermitian fibre metrics over a compact base {lean}`B`,
+and $`P(E)` its projectivization, with projection $`\pi`. If $`c \in H^2(P(E); K)` restricts on
+every fibre $`\pi^{-1}(x) \cong CP^N` to a class spanning $`H^2(\pi^{-1}(x); K)`, then every class
+of $`P(E)` is uniquely a sum $`\sum_{i \le N} \pi^* b_i \smile c^i` with
+$`b_i \in H^{n - 2i}(B; K)`: the Leray–Hirsch map of the classes $`1, c, \ldots, c^N` is bijective
+in every degree {lean}`n`. -/
 theorem lerayHirsch_singularCohomologyPow_bijective_complex [CompactSpace B] {N : ℕ}
     (hN : finrank ℂ F = N + 1)
     (c : (TopCat.of (TotalSpace (ℙ ℂ V) (ProjectiveBundle ℂ F E V))).singularCohomology
@@ -194,9 +202,10 @@ theorem lerayHirsch_singularCohomologyPow_bijective_complex [CompactSpace B] {N 
   exact TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations_complexProjectiveSpace
     s t hcover c hc n
 
-/-- **Pullback to the complex projectivization is injective.** Under the hypotheses of
-`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`, the pullback
-`π^* : Hⁿ(B; K) → Hⁿ(P(E); K)` along the projection of `P(E)` is injective in every degree. -/
+/-- *Pullback to the complex projectivization is injective.* Under the hypotheses of
+{name}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective_complex`, the pullback
+$`\pi^* : H^n(B; K) \to H^n(P(E); K)` along the projection of $`P(E)` is injective in every degree.
+-/
 theorem injective_singularCohomologyMap_projHom_complex [CompactSpace B] {N : ℕ}
     (hN : finrank ℂ F = N + 1)
     (c : (TopCat.of (TotalSpace (ℙ ℂ V) (ProjectiveBundle ℂ F E V))).singularCohomology

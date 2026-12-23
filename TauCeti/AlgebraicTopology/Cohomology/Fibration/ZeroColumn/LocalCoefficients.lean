@@ -9,84 +9,90 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Zero
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
 public import TauCeti.Topology.CWComplex.Classical.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The column `s = 0` of the cohomological Serre spectral sequence with local coefficients
+# The column $`s = 0` of the cohomological Serre spectral sequence with local coefficients
 
-Let `p : E ⟶ B` be a Serre fibration and `M` a module over a ring `R`. The fibre cohomology
-`b ↦ Hq(p⁻¹(b); M)` is a local coefficient system on `B` with path-transport monodromy
-(`TauCeti.TopCat.serreFiberCohomologyLocalSystem`); write `Hq(F; M)` for it. When `B` is a CW
-complex, this file identifies the column `s = 0` of the second page of the cohomological Serre
-spectral sequence of `p` with the zeroth cohomology of `B` with values in this system,
+Let $`p : E \longrightarrow B` be a Serre fibration and $`M` a module over a ring $`R`. The fibre
+cohomology $`b \mapsto H^q(p^{-1}(b); M)` is a local coefficient system on $`B` with path-transport
+monodromy ({name}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`); write $`H^q(F; M)` for it. When
+$`B` is a CW complex, this file identifies the column $`s = 0` of the second page of the
+cohomological Serre spectral sequence of $`p` with the zeroth cohomology of $`B` with values in this
+system,
 
-`E₂^{0,q} ≅ H⁰(B; Hq(F; M))`
+$`E_2^{0,q} \cong H^0(B; H^q(F; M))`
 
-(`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`): a class is read
-through its values on the fibres over the points of the `0`-skeleton
-(`TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom`).
-This is the column `s = 0` of the classical identification `E₂^{s,q} ≅ H^s(B; Hq(F; M))`, and the
-cohomological counterpart of
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`.
+({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`): a class is
+read through its values on the fibres over the points of the $`0`-skeleton
+({forward}`TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom`).
+This is the column $`s = 0` of the classical identification $`E_2^{s,q} \cong H^s(B; H^q(F; M))`,
+and the cohomological counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.ZeroColumn.LocalCoefficients")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`.
 
-The column `s = 0` of the second page is the kernel of the transport differences along the
-`1`-cells (`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`): the classes
-of `Hq(p⁻¹(X⁰); M)` whose restrictions to the fibres over the two end points of every `1`-cell are
-carried to one another by transport along it. The zeroth cohomology is the module of flat
-sections of the system (`TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`): families of
-fibre classes over all the points of `B`, carried to one another by transport along every path.
-The comparison has three steps.
+The column $`s = 0` of the second page is the kernel of the transport differences along the
+$`1`-cells ({name}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`): the
+classes of $`H^q(p^{-1}(X^0); M)` whose restrictions to the fibres over the two end points of every
+$`1`-cell are carried to one another by transport along it. The zeroth cohomology is the module of
+flat sections of the system ({name}`TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`):
+families of fibre classes over all the points of $`B`, carried to one another by transport along
+every path. The comparison has three steps.
 
-* The restrictions to the fibres over the centres of the `0`-cells exhibit
-  `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` as the product of the cohomology of these fibres
-  (`TauCeti.TopCat.isLimitFanPreimageSkeletonZeroCohomologyToFiber`), as `p⁻¹(X⁰)` is the disjoint
-  union of these fibres over the base.
-* **Flatness of the kernel.** A class in the kernel is flat along every path in `C` between points
-  of the `0`-skeleton, not only along the `1`-cells (in the namespace `TauCeti.TopCat`,
-  `kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport`). Such a
-  path is homotopic, relative to its end points, to a path in the `1`-skeleton `X¹`
-  (`TauCeti.exists_path_homotopic_skeletonLT`), and transport depends only on the homotopy class.
-  A class of the kernel is killed by the connecting map of the triple
-  `(p⁻¹(X¹), p⁻¹(X⁰), p⁻¹(X⁻¹))`
-  (`TauCeti.TopCat.kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ`), so by
-  exactness it is the restriction of a class over `X¹`, whose restrictions to the fibres are flat
-  along every path in `X¹`
-  (`TauCeti.TopCat.singularCohomologyMap_inclusion_comp_fiberCohomologyTransport`).
-* For a CW complex `B`, every point is joined by a path to a point of the `0`-skeleton
-  (`TauCeti.exists_joined_skeletonLT`), so a family over the `0`-cells that is flat along all paths
-  between them extends to a flat section by transport, and this extension is unique. This gives
-  `H⁰(B; Hq(F; M)) ≅ ker` (`TauCeti.TopCat.serreFiberCohomology₀IsoKernel`), which restricts a
-  flat section to the fibres over the points of the `0`-skeleton.
+* The restrictions to the fibres over the centres of the $`0`-cells exhibit
+  $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` as the product of the cohomology of these fibres
+  ({name}`TauCeti.TopCat.isLimitFanPreimageSkeletonZeroCohomologyToFiber`), as $`p^{-1}(X^0)` is the
+  disjoint union of these fibres over the base.
+* *Flatness of the kernel.* A class in the kernel is flat along every path in $`C` between points of
+  the $`0`-skeleton, not only along the $`1`-cells (in the namespace TauCeti.TopCat,
+  {forward (full := TauCeti.TopCat.kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport)}`kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport`).
+  Such a path is homotopic, relative to its end points, to a path in the $`1`-skeleton $`X^1`
+  ({name}`TauCeti.exists_path_homotopic_skeletonLT`), and transport depends only on the homotopy
+  class. A class of the kernel is killed by the connecting map of the triple
+  $`(p^{-1}(X^1), p^{-1}(X^0), p^{-1}(X^{-1}))`
+  ({name}`TauCeti.TopCat.kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ`),
+  so by exactness it is the restriction of a class over $`X^1`, whose restrictions to the fibres are
+  flat along every path in $`X^1`
+  ({name}`TauCeti.TopCat.singularCohomologyMap_inclusion_comp_fiberCohomologyTransport`).
+* For a CW complex $`B`, every point is joined by a path to a point of the $`0`-skeleton
+  ({name}`TauCeti.exists_joined_skeletonLT`), so a family over the $`0`-cells that is flat along all
+  paths between them extends to a flat section by transport, and this extension is unique. This
+  gives $`H^0(B; H^q(F; M)) \cong \ker` ({forward}`TauCeti.TopCat.serreFiberCohomology₀IsoKernel`),
+  which restricts a flat section to the fibres over the points of the $`0`-skeleton.
 
 ## Main definitions
 
-* `TauCeti.TopCat.serreFiberCohomology₀IsoKernel`: the flat sections of `Hq(F; M)` are the kernel
-  of the transport differences.
-* `TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`:
-  `E₂^{0,q} ≅ H⁰(B; Hq(F; M))`.
+* {forward}`TauCeti.TopCat.serreFiberCohomology₀IsoKernel`: the flat sections of $`H^q(F; M)` are
+  the kernel of the transport differences.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`:
+  $`E_2^{0,q} \cong H^0(B; H^q(F; M))`.
 
 ## Main results
 
-In the namespace `TauCeti.TopCat`:
+In the namespace TauCeti.TopCat:
 
-* `kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport`: the kernel
-  of the transport differences is flat along every path in `C` between points of the `0`-skeleton.
-* `cohomology₀Eval_comp_fiberCohomologyTransport`: transport along a path carries the value of a
-  flat section of `Hq(F; M)` at its start to its value at its end.
-* `serreFiberCohomology₀IsoKernel_inv_comp_cohomology₀Eval`: the flat section extending a class of
-  the kernel takes at a point `b` the transport of its restriction to the fibre over a point of the
-  `0`-skeleton, along any path to `b`.
-* `homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom`: the value at a
-  point of the `0`-skeleton of the flat section of a class of `E₂^{0,q}` is the restriction of a
-  representative on the first page to the fibre over that point.
+* {forward (full := TauCeti.TopCat.kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport)}`kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport`:
+  the kernel of the transport differences is flat along every path in $`C` between points of the
+  $`0`-skeleton.
+* {forward (full := TauCeti.TopCat.cohomology₀Eval_comp_fiberCohomologyTransport)}`cohomology₀Eval_comp_fiberCohomologyTransport`:
+  transport along a path carries the value of a flat section of $`H^q(F; M)` at its start to its
+  value at its end.
+* {forward (full := TauCeti.TopCat.serreFiberCohomology₀IsoKernel_inv_comp_cohomology₀Eval)}`serreFiberCohomology₀IsoKernel_inv_comp_cohomology₀Eval`:
+  the flat section extending a class of the kernel takes at a point $`b` the transport of its
+  restriction to the fibre over a point of the $`0`-skeleton, along any path to $`b`.
+* {forward (full := TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom)}`homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom`:
+  the value at a point of the $`0`-skeleton of the flat section of a class of $`E_2^{0,q}` is the
+  restriction of a representative on the first page to the fibre over that point.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence, with local coefficients).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 5.1.
 -/
 
@@ -111,8 +117,8 @@ section Flat
 variable {C D : Set B} [RelCWComplex C D] (R : Type u) [Ring R] (k : Type*) [Ring k]
   [Linear k (ModuleCat.{u} R)] (M : ModuleCat.{u} R) (hp : serreFibrations p)
 
-/-- A class over the `0`-skeleton that is the restriction of a class over the `1`-skeleton restricts
-to the fibre over a point `b` of the `0`-skeleton as that class does. -/
+/-- A class over the $`0`-skeleton that is the restriction of a class over the $`1`-skeleton
+restricts to the fibre over a point {lean}`b` of the $`0`-skeleton as that class does. -/
 private lemma singularCohomologyMap_innerToTotal_comp_preimageSkeletonZeroCohomologyToFiber
     (q : ℕ) {b : B} (hb : b ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B)) :
     TopPair.singularCohomologyMap (TopTriple.innerToTotal.app (preimageSkeletonTriple p C 0)) q ≫
@@ -132,10 +138,10 @@ private lemma singularCohomologyMap_innerToTotal_comp_preimageSkeletonZeroCohomo
   -- The relative-to-absolute maps are natural in the pair, up to unfolding the pairs of the triple.
   exact (TopPair.singularCohomologyπ_naturality_assoc _ q _).symm
 
-/-- **Flatness of the kernel along paths in the `1`-skeleton.** A class in the kernel of the
-transport differences is the restriction of a class over the `1`-skeleton, so its restrictions to
-the fibres over points of the `0`-skeleton are carried to one another by transport along every path
-in the `1`-skeleton. -/
+/-- *Flatness of the kernel along paths in the $`1`-skeleton.* A class in the kernel of the
+transport differences is the restriction of a class over the $`1`-skeleton, so its restrictions to
+the fibres over points of the $`0`-skeleton are carried to one another by transport along every path
+in the $`1`-skeleton. -/
 private lemma kernel_ι_comp_fiberCohomologyTransport_of_mem (q : ℕ) {b₀ b₁ : B}
     (hb₀ : b₀ ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B))
     (hb₁ : b₁ ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B)) (γ : Path b₀ b₁)
@@ -161,11 +167,12 @@ private lemma kernel_ι_comp_fiberCohomologyTransport_of_mem (q : ℕ) {b₀ b�
     singularCohomologyMap_innerToTotal_comp_preimageSkeletonZeroCohomologyToFiber R k M q hb₁,
     Category.assoc, hflat]
 
-/-- **The kernel of the transport differences is flat along every path in `C`.** Let `x` be a class
-of `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` whose restrictions to the fibres over the two end points of every
-`1`-cell are carried to one another by transport along it. Then for every path `γ` in `C` between
-two points `b₀` and `b₁` of the `0`-skeleton, transport along `γ` carries the restriction of `x` to
-the fibre over `b₀` to its restriction to the fibre over `b₁`. -/
+/-- *The kernel of the transport differences is flat along every path in {lean}`C`.* Let $`x` be a
+class of $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` whose restrictions to the fibres over the two end
+points of every $`1`-cell are carried to one another by transport along it. Then for every path
+{lean}`γ` in {lean}`C` between two points {lean}`b₀` and {lean}`b₁` of the $`0`-skeleton, transport
+along {lean}`γ` carries the restriction of $`x` to the fibre over {lean}`b₀` to its restriction to
+the fibre over {lean}`b₁`. -/
 @[reassoc]
 theorem kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport (q : ℕ)
     {b₀ b₁ : B} (hb₀ : b₀ ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B))
@@ -207,9 +214,10 @@ section FlatSection
 variable [CWComplex (univ : Set B)] (R : Type u) [Ring R] (k : Type*) [Ring k]
   [Linear k (ModuleCat.{u} R)] (M : ModuleCat.{u} R) (hp : serreFibrations p)
 
-/-- **Two transports of a class of the kernel agree.** For points `b₀` and `b₁` of the `0`-skeleton
-and paths from them to a common point `b`, transporting the restrictions of a class of the kernel to
-the fibres over `b₀` and `b₁` along these paths gives the same class over `b`. -/
+/-- *Two transports of a class of the kernel agree.* For points {lean}`b₀` and {lean}`b₁` of the
+$`0`-skeleton and paths from them to a common point {lean}`b`, transporting the restrictions of a
+class of the kernel to the fibres over {lean}`b₀` and {lean}`b₁` along these paths gives the same
+class over {lean}`b`. -/
 private lemma kernel_ι_comp_fiberCohomologyTransport_eq (q : ℕ) {b₀ b₁ b : B}
     (hb₀ : b₀ ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B))
     (hb₁ : b₁ ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B)) (γ₀ : Path b₀ b)
@@ -225,14 +233,14 @@ private lemma kernel_ι_comp_fiberCohomologyTransport_eq (q : ℕ) {b₀ b₁ b 
   simp only [fiberCohomologyTransport_trans, Category.assoc, fiberCohomologyTransport_symm_comp,
     Category.comp_id]
 
-/-- Every point of a CW complex is joined by a path to a point of its `0`-skeleton. -/
+/-- Every point of a CW complex is joined by a path to a point of its $`0`-skeleton. -/
 private lemma exists_mem_skeletonLT_one_nonempty_path (b : B) :
     ∃ a ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B), Nonempty (Path a b) := by
   obtain ⟨a, ⟨γ⟩⟩ := exists_joined_skeletonLT (C := (univ : Set B)) (n := 0) rfl
     (skeletonLT (univ : Set B) _).subset_complex ⟨b, mem_univ b⟩
   exact ⟨a, a.property, ⟨γ.map continuous_subtypeVal⟩⟩
 
-/-- A point of the `0`-skeleton joined to `b`. -/
+/-- A point of the $`0`-skeleton joined to {lean}`b`. -/
 private def zeroSkeletonPoint (b : B) : B :=
   (exists_mem_skeletonLT_one_nonempty_path b).choose
 
@@ -240,7 +248,7 @@ private lemma zeroSkeletonPoint_mem (b : B) :
     zeroSkeletonPoint b ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B) :=
   (exists_mem_skeletonLT_one_nonempty_path b).choose_spec.1
 
-/-- A path from `zeroSkeletonPoint b` to `b`. -/
+/-- A path from {lean}`zeroSkeletonPoint b` to {lean}`b`. -/
 private def zeroSkeletonPath (b : B) : Path (zeroSkeletonPoint b) b :=
   (exists_mem_skeletonLT_one_nonempty_path b).choose_spec.2.some
 
@@ -259,8 +267,8 @@ lemma cohomology₀Eval_comp_fiberCohomologyTransport (q : ℕ) {b₀ b₁ : B} 
       (b₁ := .mk b₁) γ]
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The flat section extending a class of the kernel: its value at `b` is the transport of its
-restriction to the fibre over a point of the `0`-skeleton joined to `b`. -/
+/-- The flat section extending a class of the kernel: its value at $`b` is the transport of its
+restriction to the fibre over a point of the $`0`-skeleton joined to $`b`. -/
 private def kernelCone (q : ℕ) :
     Cone (serreFiberCohomologyLocalSystem hp (ModuleCat.of R R) k M q) where
   pt := kernel (oneCellCohomologyTransportDifference univ R k M hp q)
@@ -294,7 +302,7 @@ private lemma kernelToCohomology₀_comp_cohomology₀Eval (q : ℕ) (b : B) :
             (serreFiberCohomologyLocalSystemObjIso hp (ModuleCat.of R R) k M q _).inv :=
   (LocalCoefficientSystem.isLimitCohomology₀Cone _).fac _ (FundamentalGroupoid.mk b)
 
-/-- The values of the flat sections at the centres of the `0`-cells. -/
+/-- The values of the flat sections at the centres of the $`0`-cells. -/
 private def cohomology₀Fan (q : ℕ) :
     Fan fun i : cell (univ : Set B) 0 ↦
       (p.fiber (zeroCellCenter univ i)).singularCohomology (ModuleCat.of R R) k M q :=
@@ -303,14 +311,14 @@ private def cohomology₀Fan (q : ℕ) :
         (zeroCellCenter univ i) ≫
       (serreFiberCohomologyLocalSystemObjIso hp (ModuleCat.of R R) k M q (.mk _)).hom
 
-/-- The restriction of a flat section of `Hq(F; M)` to the fibres over the points of the
-`0`-skeleton, a class of `Hq(p⁻¹(X⁰); M)`. -/
+/-- The restriction of a flat section of $`H^q(F; M)` to the fibres over the points of the
+$`0`-skeleton, a class of $`H^q(p^{-1}(X^0); M)`. -/
 private def cohomology₀ToPreimageSkeletonZero (q : ℕ) :
     (serreFiberCohomologyLocalSystem hp (ModuleCat.of R R) k M q).cohomology 0 ⟶
       (preimageSkeletonPair p univ 0).singularCohomology (ModuleCat.of R R) k M q :=
   (isLimitFanPreimageSkeletonZeroCohomologyToFiber univ R k M hp q).lift (cohomology₀Fan R k M hp q)
 
-/-- The restriction of a flat section to the fibre over a point of the `0`-skeleton is its value
+/-- The restriction of a flat section to the fibre over a point of the $`0`-skeleton is its value
 there. -/
 @[reassoc]
 private lemma cohomology₀ToPreimageSkeletonZero_comp_preimageSkeletonZeroCohomologyToFiber (q : ℕ)
@@ -326,7 +334,7 @@ private lemma cohomology₀ToPreimageSkeletonZero_comp_preimageSkeletonZeroCohom
   exact (isLimitFanPreimageSkeletonZeroCohomologyToFiber univ R k M hp q).fac
     (cohomology₀Fan R k M hp q) ⟨i⟩
 
-/-- The restriction of a flat section to the fibres over the points of the `0`-skeleton lies in the
+/-- The restriction of a flat section to the fibres over the points of the $`0`-skeleton lies in the
 kernel of the transport differences. -/
 private lemma cohomology₀ToPreimageSkeletonZero_comp_oneCellCohomologyTransportDifference
     (q : ℕ) :
@@ -337,11 +345,11 @@ private lemma cohomology₀ToPreimageSkeletonZero_comp_oneCellCohomologyTranspor
     cohomology₀ToPreimageSkeletonZero_comp_preimageSkeletonZeroCohomologyToFiber_assoc,
     cohomology₀Eval_comp_fiberCohomologyTransport]
 
-/-- **Flat sections of the fibre cohomology are the kernel of the transport differences.** For a
-Serre fibration `p` over a CW complex `B`, restricting a flat section of the local system of fibre
-cohomology `Hq(F; M)` to the fibres over the points of the `0`-skeleton identifies the zeroth
-cohomology `H⁰(B; Hq(F; M))` with the classes of `Hq(p⁻¹(X⁰); M)` whose restrictions to the end
-fibres of every `1`-cell are carried to one another by transport along it. -/
+/-- *Flat sections of the fibre cohomology are the kernel of the transport differences.* For a Serre
+fibration {lean}`p` over a CW complex {lean}`B`, restricting a flat section of the local system of
+fibre cohomology $`H^q(F; M)` to the fibres over the points of the $`0`-skeleton identifies the
+zeroth cohomology $`H^0(B; H^q(F; M))` with the classes of $`H^q(p^{-1}(X^0); M)` whose restrictions
+to the end fibres of every $`1`-cell are carried to one another by transport along it. -/
 def serreFiberCohomology₀IsoKernel (q : ℕ) :
     (serreFiberCohomologyLocalSystem hp (ModuleCat.of R R) k M q).cohomology 0 ≅
       kernel (oneCellCohomologyTransportDifference univ R k M hp q) where
@@ -363,8 +371,8 @@ def serreFiberCohomology₀IsoKernel (q : ℕ) :
     exact kernel_ι_comp_preimageSkeletonZeroCohomologyToFiber_comp_fiberCohomologyTransport R k M hp
       q _ _ _ fun _ ↦ mem_univ _
 
-/-- The identification `H⁰(B; Hq(F; M)) ≅ ker` restricts a flat section to the fibre over a point
-of the `0`-skeleton by taking its value there. -/
+/-- The identification $`H^0(B; H^q(F; M)) \cong \ker` restricts a flat section to the fibre over a
+point of the $`0`-skeleton by taking its value there. -/
 @[reassoc (attr := simp)]
 lemma serreFiberCohomology₀IsoKernel_hom_comp_ι_comp_preimageSkeletonZeroCohomologyToFiber
     (q : ℕ) {b : B} (hb : b ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B)) :
@@ -376,9 +384,9 @@ lemma serreFiberCohomology₀IsoKernel_hom_comp_ι_comp_preimageSkeletonZeroCoho
   rw [serreFiberCohomology₀IsoKernel, kernel.lift_ι_assoc,
     cohomology₀ToPreimageSkeletonZero_comp_preimageSkeletonZeroCohomologyToFiber]
 
-/-- The flat section that `H⁰(B; Hq(F; M)) ≅ ker` assigns to a class of the kernel takes at a
-point `b` the transport, along any path `γ` from a point `b₀` of the `0`-skeleton to `b`, of the
-restriction of that class to the fibre over `b₀`. -/
+/-- The flat section that $`H^0(B; H^q(F; M)) \cong \ker` assigns to a class of the kernel takes at
+a point {lean}`b` the transport, along any path {lean}`γ` from a point {lean}`b₀` of the
+$`0`-skeleton to {lean}`b`, of the restriction of that class to the fibre over {lean}`b₀`. -/
 @[reassoc]
 lemma serreFiberCohomology₀IsoKernel_inv_comp_cohomology₀Eval (q : ℕ) {b₀ b : B}
     (hb₀ : b₀ ∈ (skeletonLT (univ : Set B) ((0 + 1 : ℕ) : ℕ∞) : Set B)) (γ : Path b₀ b) :
@@ -394,17 +402,18 @@ lemma serreFiberCohomology₀IsoKernel_inv_comp_cohomology₀Eval (q : ℕ) {b�
 
 end FlatSection
 
-/-! ### The column `s = 0` of the second page -/
+/-! ### The column $`s = 0` of the second page -/
 
 section SecondPage
 
 variable [CWComplex (univ : Set B)] (R : Type u) [Ring R] (k : Type*) [Ring k]
   [Linear k (ModuleCat.{u} R)] (M : ModuleCat.{u} R) (hp : serreFibrations p)
 
-/-- **The column `s = 0` of the second page of the cohomological Serre spectral sequence with local
-coefficients.** For a Serre fibration `p : E ⟶ B` over a CW complex `B`, the object `E₂^{0,q}` of
-the second page, at `st = (s, t)` with `s = 0` and `t = q`, is the zeroth cohomology
-`H⁰(B; Hq(F; M))` of `B` with values in the local system of fibre cohomology. -/
+/-- *The column $`s = 0` of the second page of the cohomological Serre spectral sequence with local
+coefficients.* For a Serre fibration $`p : E \longrightarrow B` over a CW complex {lean}`B`, the
+object $`E_2^{0,q}` of the second page, at {lean}`st` $`= (s, t)` with $`s = 0` and $`t = q`, is the
+zeroth cohomology $`H^0(B; H^q(F; M))` of {lean}`B` with values in the local system of fibre
+cohomology. -/
 def serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology (q : ℕ) (st : ℤ × ℤ)
     (hs : st.1 = 0) (ht : st.2 = q) :
     ((serreCohomologySpectralSequence (univ : Set B) p R k M).page 2 (by norm_num)).X st ≅
@@ -412,11 +421,11 @@ def serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology (q : ℕ) (st : 
   serreCohomologySpectralSequenceSecondPageXZeroIsoKernel univ R k M hp q st hs ht ≪≫
     (serreFiberCohomology₀IsoKernel R k M hp q).symm
 
-/-- Under `TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`, the value at
-a point `b` of the `0`-skeleton of the flat section of a class of the second page is the restriction
-to the fibre over `b` of a cycle of the first page representing it, read in
-`E₁^{0,q} = Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`). -/
+/-- Under {name}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`, the
+value at a point {lean}`b` of the $`0`-skeleton of the flat section of a class of the second page is
+the restriction to the fibre over {lean}`b` of a cycle of the first page representing it, read in
+$`E_1^{0,q} = H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`
+({name}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`). -/
 @[reassoc]
 lemma homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_hom (q : ℕ)
     (st : ℤ × ℤ) (hs : st.1 = 0) (ht : st.2 = q) {b : B}

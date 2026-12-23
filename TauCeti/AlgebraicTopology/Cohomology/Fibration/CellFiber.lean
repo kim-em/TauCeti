@@ -10,76 +10,87 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.Disk
 public import TauCeti.AlgebraicTopology.Cohomology.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.Singular.Fibration.CellFiber
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first page of the cohomological Serre spectral sequence
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta
-`Xⁿ = skeletonLT C (n + 1)`, and let `M` be a module over a ring `R`. The relative cohomology of
-consecutive stages of the filtration `Eₙ = p⁻¹(Xⁿ)` is the product, over the `n`-cells `j`, of the
-cohomology of the fibre `Fⱼ = p⁻¹(χⱼ(0))` over the centre of the cell, shifted by `n`:
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`, and let $`M` be a module over a ring $`R`. The
+relative cohomology of consecutive stages of the filtration $`E_n = p^{-1}(X^n)` is the product,
+over the $`n`-cells $`j`, of the cohomology of the fibre $`F_j = p^{-1}(\chi_j(0))` over the centre
+of the cell, shifted by $`n`:
 
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M) ≅ ∏ⱼ Hq(Fⱼ; M)`
+$`H^{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); M) \cong \prod_j H^q(F_j; M)`
 
-(`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`). These are the objects of the first
-page of the cohomological Serre spectral sequence: in its cohomological indexing,
-`E₁^{n,q} ≅ ∏ⱼ Hq(Fⱼ; M)` (`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`). For
-the identity fibration they are the cellular cochain groups. This is the cohomological counterpart
-of `TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma`, and the computation follows the
+({forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`). These are the objects of
+the first page of the cohomological Serre spectral sequence: in its cohomological indexing,
+$`E_1^{n,q} \cong \prod_j H^q(F_j; M)`
+({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`). For the identity
+fibration they are the cellular cochain groups. This is the cohomological counterpart of
+{name}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIsoSigma`, and the computation follows the
 same three steps.
 
-* The projection `(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` from the pullback of `p` to the disks of the
-  `n`-cells, relative to its part over the boundary spheres, induces isomorphisms on relative
-  homology with coefficients in `R`
-  (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`).
-  The relative singular chains with coefficients in `R` are projective, so it also induces
-  isomorphisms on relative cohomology
-  (`TauCeti.TopCat.isIso_singularCohomologyMap_cellPullbackPairMap`, through
-  `TopPair.isIso_singularCohomologyMap_of_isIso_singularHomologyMap`).
-* The pair `(P, ∂P)` is the coproduct of the pullbacks `(Pⱼ, ∂Pⱼ)` along the characteristic maps
-  of the single cells (`TauCeti.TopCat.isColimitCofanCellDiskPullbackPairι`), and relative singular
-  cohomology turns coproducts of pairs into products
-  (`TopPair.isLimitFanSingularCohomologyOfIsColimit`).
-* Each `Pⱼ ⟶ Dⁿ` is a Serre fibration over a disk, so `Hq(Fⱼ; M) ≅ Hq+n(Pⱼ, ∂Pⱼ; M)`
-  (`TauCeti.TopCat.singularCohomologyPreimageSphereIso`), the fibre of `Pⱼ` over the centre of the
-  disk being the fibre `Fⱼ` of `p` (`TauCeti.TopCat.cellDiskPullbackFiberHomeomorph`).
+* The projection $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` from the pullback
+  of $`p` to the disks of the $`n`-cells, relative to its part over the boundary spheres, induces
+  isomorphisms on relative homology with coefficients in $`R`
+  ({name}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`). The relative singular
+  chains with coefficients in $`R` are projective, so it also induces isomorphisms on relative
+  cohomology ({forward}`TauCeti.TopCat.isIso_singularCohomologyMap_cellPullbackPairMap`, through
+  {name}`TopPair.isIso_singularCohomologyMap_of_isIso_singularHomologyMap`).
+* The pair $`(P, \partial P)` is the coproduct of the pullbacks $`(P_j, \partial P_j)` along the
+  characteristic maps of the single cells
+  ({name}`TauCeti.TopCat.isColimitCofanCellDiskPullbackPairι`), and relative singular cohomology
+  turns coproducts of pairs into products
+  ({name (full := TauCeti.TopPair.isLimitFanSingularCohomologyOfIsColimit)}`TopPair.isLimitFanSingularCohomologyOfIsColimit`).
+* Each $`P_j \longrightarrow D^n` is a Serre fibration over a disk, so
+  $`H^q(F_j; M) \cong H^{q+n}(P_j, \partial P_j; M)`
+  ({name}`TauCeti.TopCat.singularCohomologyPreimageSphereIso`), the fibre of $`P_j` over the centre
+  of the disk being the fibre $`F_j` of $`p`
+  ({name}`TauCeti.TopCat.cellDiskPullbackFiberHomeomorph`).
 
-All identifications are natural in maps `f : E ⟶ E'` over `B` between Serre fibrations: on the
-factor of `j`, the map induced by `f` acts by the map induced on cohomology by the restriction of
-`f` to the fibres over `χⱼ(0)`. They are also natural in the values: a morphism `g : M ⟶ M'` acts
-on the factor of `j` by the change of values of the cohomology of the fibre over `χⱼ(0)`.
+All identifications are natural in maps $`f : E \longrightarrow E'` over $`B` between Serre
+fibrations: on the factor of $`j`, the map induced by $`f` acts by the map induced on cohomology by
+the restriction of $`f` to the fibres over $`\chi_j(0)`. They are also natural in the values: a
+morphism $`g : M \longrightarrow M'` acts on the factor of $`j` by the change of values of the
+cohomology of the fibre over $`\chi_j(0)`.
 
-The identification of the first differential `d₁` with the cellular coboundary with
-path-transport coefficients, and hence of the second page with `H^n(B; Hq(F; M))`, is not
+The identification of the first differential $`d_1` with the cellular coboundary with
+path-transport coefficients, and hence of the second page with $`H^n(B; H^q(F; M))`, is not
 treated here.
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.isIso_singularCohomologyMap_cellPullbackPairMap`: the projection
-  `(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` induces isomorphisms on relative cohomology.
-* `TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`: the maps induced by the
-  projections `(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` exhibit `Hᵐ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` as the product
-  of the `Hᵐ(Pⱼ, ∂Pⱼ)`.
-* `TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso`: `Hq(Fⱼ) ≅ Hq+n(Pⱼ, ∂Pⱼ)`, natural
-  in maps over `B` (`TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso_hom_naturality`)
+* {forward}`TauCeti.TopCat.isIso_singularCohomologyMap_cellPullbackPairMap`: the projection
+  $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` induces isomorphisms on relative
+  cohomology.
+* {forward}`TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`: the maps induced by
+  the projections $`(P_j, \partial P_j) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` exhibit
+  $`H^m(p^{-1}(X^n), p^{-1}(X^{n-1}))` as the product of the $`H^m(P_j, \partial P_j)`.
+* {forward}`TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso`:
+  $`H^q(F_j) \cong H^{q+n}(P_j, \partial P_j)`, natural in maps over $`B`
+  ({forward}`TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso_hom_naturality`) and in the
+  values
+  ({forward}`TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso_hom_coefficient_naturality`).
+* {forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`:
+  $`H^{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1})) \cong \prod_j H^q(F_j)`, characterized on the factors by
+  {forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_π`, and natural in maps
+  over $`B` ({forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_naturality`)
   and in the values
-  (`TauCeti.TopCat.cellDiskPullbackPairSingularCohomologyIso_hom_coefficient_naturality`).
-* `TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`:
-  `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹)) ≅ ∏ⱼ Hq(Fⱼ)`, characterized on the factors by
-  `TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_π`, and natural in maps over `B`
-  (`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_naturality`) and in the values
-  (`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_coefficient_naturality`).
-* `TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`: the object `E₁^{n,q}` of the
-  first page of the cohomological Serre spectral sequence is `∏ⱼ Hq(Fⱼ)`.
+  ({forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_coefficient_naturality`).
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`: the object $`E_1^{n,q}`
+  of the first page of the cohomological Serre spectral sequence is $`\prod_j H^q(F_j)`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 5.1.
 -/
 
@@ -103,9 +114,10 @@ include hp
 
 /-! ### A single cell -/
 
-/-- **The cohomology of the pullback of a Serre fibration along the characteristic map of a cell,
+/-- *The cohomology of the pullback of a Serre fibration along the characteristic map of a cell,
 relative to its part over the boundary sphere, is the cohomology of the fibre over the centre of the
-cell, shifted by the dimension:** `Hq(p⁻¹(χⱼ(0)); M) ≅ Hq+n(Pⱼ, ∂Pⱼ; M)`. -/
+cell, shifted by the dimension:* $`H^q(p^{-1}(\chi_j(0)); M) \cong H^{q+n}(P_j, \partial P_j; M)`.
+-/
 def cellDiskPullbackPairSingularCohomologyIso (n q : ℕ) (j : cell C n) :
     (_root_.TopCat.of (p ⁻¹' {map n j 0} : Set E)).singularCohomology (ModuleCat.of R R) k M q ≅
       (cellDiskPullbackPair p C n j).singularCohomology (ModuleCat.of R R) k M (q + n) :=
@@ -114,9 +126,9 @@ def cellDiskPullbackPairSingularCohomologyIso (n q : ℕ) (j : cell C n) :
     singularCohomologyPreimageSphereIso (ModuleCat.of R R) k M
       (mem_serreFibrations_pullbackFst hp (cellULiftMap C n j)) q (q + n) (by simp)
 
-/-- The identification `Hq(Fⱼ) ≅ Hq+n(Pⱼ, ∂Pⱼ)` is restriction along the identification of the
-fibre of `Pⱼ` over the centre of the disk with `Fⱼ`, followed by
-`TauCeti.TopCat.singularCohomologyPreimageSphereIso`. -/
+/-- The identification $`H^q(F_j) \cong H^{q+n}(P_j, \partial P_j)` is restriction along the
+identification of the fibre of $`P_j` over the centre of the disk with $`F_j`, followed by
+{name}`TauCeti.TopCat.singularCohomologyPreimageSphereIso`. -/
 lemma cellDiskPullbackPairSingularCohomologyIso_hom (n q : ℕ) (j : cell C n) :
     (cellDiskPullbackPairSingularCohomologyIso hp R k M n q j).hom =
       TopCat.singularCohomologyMap
@@ -131,9 +143,10 @@ lemma cellDiskPullbackPairSingularCohomologyIso_hom (n q : ℕ) (j : cell C n) :
     ((Functor.mapIso_hom _ _).trans (singularCohomologyFunctor_map _ _ _ _ _)))
 
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'} in
-/-- The identifications `Hq(Fⱼ) ≅ Hq+n(Pⱼ, ∂Pⱼ)` are natural in maps `f` over `B`: through them,
-the map induced by `f` on `Hq+n(Pⱼ, ∂Pⱼ)` is the map induced on `Hq` by any map `g` of the fibres
-over the centre of the cell that agrees with `f`. -/
+/-- The identifications $`H^q(F_j) \cong H^{q+n}(P_j, \partial P_j)` are natural in maps {lean}`f`
+over {lean}`B`: through them, the map induced by {lean}`f` on $`H^{q+n}(P_j, \partial P_j)` is the
+map induced on $`H^q` by any map {lean}`g` of the fibres over the centre of the cell that agrees
+with {lean}`f`. -/
 @[reassoc]
 lemma cellDiskPullbackPairSingularCohomologyIso_hom_naturality (hp' : serreFibrations p')
     (hf : f ≫ p' = p) (n q : ℕ) (j : cell C n)
@@ -180,8 +193,9 @@ lemma cellDiskPullbackPairSingularCohomologyIso_hom_naturality (hp' : serreFibra
           (TopCat.singularCohomologyMap_comp _ g q)))).trans (Category.assoc _ _ _))))
 
 variable {M' : ModuleCat.{u} R} (g : M ⟶ M') in
-/-- The identifications `Hq(Fⱼ) ≅ Hq+n(Pⱼ, ∂Pⱼ)` are natural in the values: a morphism
-`g : M ⟶ M'`, acting on cochains by postcomposition, induces the same map on both sides. -/
+/-- The identifications $`H^q(F_j) \cong H^{q+n}(P_j, \partial P_j)` are natural in the values: a
+morphism $`g : M \longrightarrow M'`, acting on cochains by postcomposition, induces the same map on
+both sides. -/
 @[reassoc]
 lemma cellDiskPullbackPairSingularCohomologyIso_hom_coefficient_naturality (n q : ℕ)
     (j : cell C n) :
@@ -207,11 +221,12 @@ variable [T2Space B]
 /-! ### The pullback to the disks of the cells -/
 
 variable (C) in
-/-- **The skeletal filtration of a Serre fibration over the cells, in cohomology.** For a Serre
-fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xⁿ`, the projection
-`(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` from the pullback of `p` to the disks of the `n`-cells, relative to
-its part over their boundary spheres, induces isomorphisms on relative singular cohomology with
-values in any module `M`, in every degree `m`. -/
+/-- *The skeletal filtration of a Serre fibration over the cells, in cohomology.* For a Serre
+fibration $`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta $`X^n`,
+the projection $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` from the pullback
+of {lean}`p` to the disks of the {lean}`n`-cells, relative to its part over their boundary spheres,
+induces isomorphisms on relative singular cohomology with values in any module {lean}`M`, in every
+degree {lean}`m`. -/
 theorem isIso_singularCohomologyMap_cellPullbackPairMap (n m : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := M)
       (cellPullbackPairMap p C n) m) :=
@@ -219,10 +234,11 @@ theorem isIso_singularCohomologyMap_cellPullbackPairMap (n m : ℕ) :
     (isIso_singularHomologyMap_cellPullbackPairMap C hp R n) m
 
 variable (C) in
-/-- **The relative cohomology of consecutive stages of the skeletal filtration of a Serre
-fibration is the product of the contributions of the cells.** The maps induced by the projections
-`(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` from the pullbacks of `p` along the characteristic maps of the
-`n`-cells exhibit `Hᵐ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M)` as the product of the `Hᵐ(Pⱼ, ∂Pⱼ; M)`. -/
+/-- *The relative cohomology of consecutive stages of the skeletal filtration of a Serre fibration
+is the product of the contributions of the cells.* The maps induced by the projections
+$`(P_j, \partial P_j) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` from the pullbacks of
+{lean}`p` along the characteristic maps of the {lean}`n`-cells exhibit
+$`H^m(p^{-1}(X^n), p^{-1}(X^{n-1}); M)` as the product of the $`H^m(P_j, \partial P_j; M)`. -/
 def isLimitFanSingularCohomologyPreimageSkeletonPair (n m : ℕ) :
     IsLimit (Fan.mk ((preimageSkeletonPair p C n).singularCohomology (ModuleCat.of R R) k M m)
       fun j ↦ TopPair.singularCohomologyMap (cellDiskPullbackPairMap p C n j) m) :=
@@ -236,13 +252,14 @@ def isLimitFanSingularCohomologyPreimageSkeletonPair (n m : ℕ) :
 /-! ### The product over the cells -/
 
 variable (C) in
-/-- **The first page of the skeletal filtration of a Serre fibration, in cohomology.** For a Serre
-fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xⁿ`,
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M) ≅ ∏ⱼ Hq(p⁻¹(χⱼ(0)); M)`, the product running over the `n`-cells `j` of
-`C` and `χⱼ(0)` being the centre of the cell `j`. On the factor of `j` it is restriction to the
-pullback `(Pⱼ, ∂Pⱼ)` of `p` along the characteristic map of `j`, followed by
-`Hq+n(Pⱼ, ∂Pⱼ) ≅ Hq(p⁻¹(χⱼ(0)))`
-(`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_π`). -/
+/-- *The first page of the skeletal filtration of a Serre fibration, in cohomology.* For a Serre
+fibration $`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta $`X^n`,
+$`H^{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); M) \cong \prod_j H^q(p^{-1}(\chi_j(0)); M)`, the product
+running over the {lean}`n`-cells $`j` of {lean}`C` and $`\chi_j(0)` being the centre of the cell
+$`j`. On the factor of $`j` it is restriction to the pullback $`(P_j, \partial P_j)` of {lean}`p`
+along the characteristic map of $`j`, followed by
+$`H^{q+n}(P_j, \partial P_j) \cong H^q(p^{-1}(\chi_j(0)))`
+({forward}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi_hom_π`). -/
 def preimageSkeletonPairSingularCohomologyIsoPi (n q : ℕ) :
     (preimageSkeletonPair p C n).singularCohomology (ModuleCat.of R R) k M (q + n) ≅
       ∏ᶜ fun j : cell C n ↦
@@ -263,11 +280,12 @@ lemma preimageSkeletonPairSingularCohomologyIsoPi_hom_π (n q : ℕ) (j : cell C
     (q + n)).conePointUniqueUpToIso_hom_comp (productIsProduct _) ⟨j⟩)
 
 variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'} in
-/-- **Naturality of the first page of the skeletal filtration of a Serre fibration, in
-cohomology.** For a map `f` over `B` between Serre fibrations `p` and `p'`, the identifications
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M) ≅ ∏ⱼ Hq(p⁻¹(χⱼ(0)); M)` intertwine the map induced by `f` on the
-consecutive stages of the skeletal filtrations with the product of the maps induced on `Hq` by any
-maps `g j` of the fibres over the centres of the cells that agree with `f`. -/
+/-- *Naturality of the first page of the skeletal filtration of a Serre fibration, in cohomology.*
+For a map {lean}`f` over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p'`, the
+identifications $`H^{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); M) \cong \prod_j H^q(p^{-1}(\chi_j(0)); M)`
+intertwine the map induced by {lean}`f` on the consecutive stages of the skeletal filtrations with
+the product of the maps induced on $`H^q` by any maps $`g(j)` of the fibres over the centres of the
+cells that agree with {lean}`f`. -/
 @[reassoc]
 theorem preimageSkeletonPairSingularCohomologyIsoPi_hom_naturality (hp' : serreFibrations p')
     (hf : f ≫ p' = p) (n q : ℕ)
@@ -291,9 +309,10 @@ theorem preimageSkeletonPairSingularCohomologyIsoPi_hom_naturality (hp' : serreF
     TopPair.singularCohomologyMap_comp_assoc]
 
 variable {M' : ModuleCat.{u} R} (g : M ⟶ M') in
-/-- **Naturality of the first page of the skeletal filtration of a Serre fibration in the values,
-in cohomology.** The identifications `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M) ≅ ∏ⱼ Hq(p⁻¹(χⱼ(0)); M)`
-intertwine the change of values along `g : M ⟶ M'` on the consecutive stages of the skeletal
+/-- *Naturality of the first page of the skeletal filtration of a Serre fibration in the values, in
+cohomology.* The identifications
+$`H^{q+n}(p^{-1}(X^n), p^{-1}(X^{n-1}); M) \cong \prod_j H^q(p^{-1}(\chi_j(0)); M)` intertwine the
+change of values along $`g : M \longrightarrow M'` on the consecutive stages of the skeletal
 filtration with the product of the changes of values on the cohomology of the fibres over the
 centres of the cells. -/
 @[reassoc]
@@ -322,11 +341,11 @@ theorem preimageSkeletonPairSingularCohomologyIsoPi_hom_coefficient_naturality (
 /-! ### The first page of the cohomological Serre spectral sequence -/
 
 variable (C) in
-/-- **The first page of the cohomological Serre spectral sequence.** For a Serre fibration
-`p : E ⟶ B` and a relative CW complex `C ⊆ B`, the object at `(s, t)` of the first page of the
-cohomological Serre spectral sequence, with `s = n` and `s + t = q + n`, is the product
-`∏ⱼ Hq(p⁻¹(χⱼ(0)); M)` over the `n`-cells `j` of `C`. In the classical indexing this is
-`E₁^{n,q}`. -/
+/-- *The first page of the cohomological Serre spectral sequence.* For a Serre fibration
+$`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B`, the object at $`(s, t)` of
+the first page of the cohomological Serre spectral sequence, with $`s = n` and $`s + t = q + n`, is
+the product $`\prod_j H^q(p^{-1}(\chi_j(0)); M)` over the {lean}`n`-cells $`j` of {lean}`C`. In the
+classical indexing this is $`E_1^{n,q}`. -/
 def serreCohomologySpectralSequenceFirstPageXIsoPi (n q : ℕ) (s t : ℤ) (hs : s = n)
     (hst : s + t = (q + n : ℕ)) :
     ((serreCohomologySpectralSequence C p R k M).page 1).X (s, t) ≅
@@ -341,9 +360,9 @@ def serreCohomologySpectralSequenceFirstPageXIsoPi (n q : ℕ) (s t : ℤ) (hs :
       (ofInclusion_preimageSkeleton_eq_preimageSkeletonPair n (s - 1) (by lia))) ≪≫
     preimageSkeletonPairSingularCohomologyIsoPi C hp R k M n q
 
-/-- `TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi` is the identification of the
-first page of the spectral sequence of the filtration by the preimages of the skeleta, followed by
-`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`. -/
+/-- {name}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi` is the identification of
+the first page of the spectral sequence of the filtration by the preimages of the skeleta, followed
+by {name}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`. -/
 lemma serreCohomologySpectralSequenceFirstPageXIsoPi_hom (n q : ℕ) (s t : ℤ) (hs : s = n)
     (hst : s + t = (q + n : ℕ)) :
     (serreCohomologySpectralSequenceFirstPageXIsoPi C hp R k M n q s t hs hst).hom =
@@ -356,9 +375,10 @@ lemma serreCohomologySpectralSequenceFirstPageXIsoPi_hom (n q : ℕ) (s t : ℤ)
         (preimageSkeletonPairSingularCohomologyIsoPi C hp R k M n q).hom :=
   (rfl)
 
-/-- On the factor of the `n`-cell `j`,
-`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi` is restriction to the pullback of
-`p` along the characteristic map of `j`, followed by `Hq+n(Pⱼ, ∂Pⱼ) ≅ Hq(p⁻¹(χⱼ(0)))`. -/
+/-- On the factor of the {lean}`n`-cell {lean}`j`,
+{name}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi` is restriction to the pullback
+of {lean}`p` along the characteristic map of {lean}`j`, followed by
+$`H^{q+n}(P_j, \partial P_j) \cong H^q(p^{-1}(\chi_j(0)))`. -/
 @[reassoc (attr := simp)]
 lemma serreCohomologySpectralSequenceFirstPageXIsoPi_hom_π (n q : ℕ) (s t : ℤ) (hs : s = n)
     (hst : s + t = (q + n : ℕ)) (j : cell C n) :

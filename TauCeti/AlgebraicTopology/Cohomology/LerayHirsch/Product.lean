@@ -8,46 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
 public import TauCeti.AlgebraicTopology.Cohomology.Kunneth
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Hirsch theorem for a product
 
-Let `k` be a commutative ring and let `F` be a space whose homology `Hₚ(F; k)` is projective in
-every degree and finitely generated in degrees `p ≤ n`. Over a field, or more generally a
-commutative semisimple ring, every module is projective (`Module.projective_of_isSemisimpleRing`),
-so this holds for instance for a space of finite CW type; over `ℤ` it holds when the homology of
-`F` is free of finite rank, as for spheres and tori. Suppose that for every degree `p ≤ n` the
-family `b p : ι p → Hᵖ(F; k)` is a basis of `Hᵖ(F; k)`; the families in degrees `p > n` do not
-enter. For any space `X`, the **Leray–Hirsch map of the product** `X × F` in degree `n`,
+Let $`k` be a commutative ring and let $`F` be a space whose homology $`H_p(F; k)` is projective in
+every degree and finitely generated in degrees $`p \le n`. Over a field, or more generally a
+commutative semisimple ring, every module is projective
+({name (scope := "Mathlib.RingTheory.SimpleModule.InjectiveProjective")}`Module.projective_of_isSemisimpleRing`),
+so this holds for instance for a space of finite CW type; over $`\mathbb{Z}` it holds when the
+homology of $`F` is free of finite rank, as for spheres and tori. Suppose that for every degree
+$`p \le n` the family $`b(p) : \iota(p) \to H^p(F; k)` is a basis of $`H^p(F; k)`; the families in
+degrees $`p > n` do not enter. For any space $`X`, the *Leray–Hirsch map of the product*
+$`X \times F` in degree $`n`,
 
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ⟶ Hⁿ(X × F; k)`, `(a_{p,i}) ↦ ∑ pr₁^* a_{p,i} ⌣ pr₂^* b_{p,i}`,
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \longrightarrow H^n(X \times F; k)`,
+$`(a_{p,i}) \mapsto \sum \operatorname{pr}_1^* a_{p,i} \smile \operatorname{pr}_2^* b_{p,i}`,
 
-(`TopCat.lerayHirsch` of the projection `X × F ⟶ X` and the pullbacks of the classes `b p i`
-along the projection `X × F ⟶ F`) is bijective (`TopCat.lerayHirsch_fst_bijective`). This is the
-parameterized trivial-fibre case of the Leray–Hirsch theorem in degree `n`: every class in
-`Hⁿ(X × F; k)` is uniquely a sum `∑ pr₁^* a_{p,i} ⌣ pr₂^* b_{p,i}` with `a_{p,i}` in `H^q(X; k)`
-for `p + q = n`. When `Hₚ(F; k)` is finitely generated and `b p` is a basis in every degree, this
-holds in all degrees, so the cohomology of `X × F` is a free graded module over the cohomology of
-`X` on the pullbacks of the fibre basis. A summand indexed by `p + q = n` and `i : ι p` carries
-the base degree `q`, so `q = n - p` is the base degree `n - dᵢ` of the usual statement.
+({name}`TopCat.lerayHirsch` of the projection $`X \times F \longrightarrow X` and the pullbacks of
+the classes $`b(p, i)` along the projection $`X \times F \longrightarrow F`) is bijective
+({forward}`TopCat.lerayHirsch_fst_bijective`). This is the parameterized trivial-fibre case of the
+Leray–Hirsch theorem in degree $`n`: every class in $`H^n(X \times F; k)` is uniquely a sum
+$`\sum \operatorname{pr}_1^* a_{p,i} \smile \operatorname{pr}_2^* b_{p,i}` with $`a_{p,i}` in
+$`H^q(X; k)` for $`p + q = n`. When $`H_p(F; k)` is finitely generated and $`b(p)` is a basis in
+every degree, this holds in all degrees, so the cohomology of $`X \times F` is a free graded module
+over the cohomology of $`X` on the pullbacks of the fibre basis. A summand indexed by $`p + q = n`
+and $`i : \iota p` carries the base degree $`q`, so $`q = n - p` is the base degree $`n - d_i` of
+the usual statement.
 
-The proof is the cohomology Künneth theorem `TopCat.singularCohomologyKunnethIso` for `F × X`,
-whose finitely generated factor is the first one. The basis identifies
-`Hᵖ(F; k) ⊗ H^q(X; k)` with `⨁_{i : ι p} H^q(X; k)`; the cross product `b × a` on `F × X` is
-`pr₁^* b ⌣ pr₂^* a`, pulling back along the swap `X × F ⟶ F × X` exchanges the two projections,
-and graded commutativity of the cup product contributes the sign `(-1)^(p q)`, a unit. Finally the
-Künneth theorem computes cohomology from chains with coefficients in `k ⊗ k`, which the unitor
-`k ≅ k ⊗ k` identifies with the chains with coefficients in `k`
-(`TopCat.singularCohomologyChainCoefficientIso`, `TopCat.singularCup_precomp`).
+The proof is the cohomology Künneth theorem {name}`TopCat.singularCohomologyKunnethIso` for
+$`F \times X`, whose finitely generated factor is the first one. The basis identifies
+$`H^p(F; k) \otimes H^q(X; k)` with $`\bigoplus_{i : \iota(p)} H^q(X; k)`; the cross product
+$`b \times a` on $`F \times X` is $`\operatorname{pr}_1^* b \smile \operatorname{pr}_2^* a`, pulling
+back along the swap $`X \times F \longrightarrow F \times X` exchanges the two projections, and
+graded commutativity of the cup product contributes the sign $`(-1)^{p q}`, a unit. Finally the
+Künneth theorem computes cohomology from chains with coefficients in $`k \otimes k`, which the
+unitor $`k \cong k \otimes k` identifies with the chains with coefficients in $`k`
+({name}`TopCat.singularCohomologyChainCoefficientIso`, {name}`TopCat.singularCup_precomp`).
 
 ## Main definitions and results
 
-* `TopCat.lerayHirsch_fst_bijective`, `TopCat.lerayHirschProdEquiv`: the Leray–Hirsch theorem for
-  the product `X × F`.
+* {forward}`TopCat.lerayHirsch_fst_bijective`, {forward}`TopCat.lerayHirschProdEquiv`: the
+  Leray–Hirsch theorem for the product $`X \times F`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch) and Theorem 3.15 (Künneth).
 -/
 
@@ -72,9 +81,9 @@ section Bijective
 
 variable {X F n}
 
-/-- The basis `b` identifies the source of the Leray–Hirsch map with the source of the Künneth map
-of `F × X`: the summand indexed by `p + q = n` and `i : ι p` is sent by
-`a ↦ b p i ⊗ (-1)^(p q) a`. -/
+/-- The basis {lean}`b` identifies the source of the Leray–Hirsch map with the source of the Künneth
+map of $`F \times X`: the summand indexed by $`p + q = n` and $`i : \iota p` is sent by
+$`a \mapsto b p i \otimes (-1)^{p q} a`. -/
 private def toKunnethSource :
     (⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
         X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2) →ₗ[k]
@@ -103,8 +112,9 @@ private lemma toKunnethSource_lof (p q : ℕ) (h : p + q = n) (i : ι p)
 
 variable (hb : ∀ p ≤ n, LinearIndependent k (b p) ∧ ⊤ ≤ Submodule.span k (Set.range (b p)))
 
-/-- The summand of the inverse of `toKunnethSource` indexed by `p + q = n`:
-`f ⊗ a ↦ ∑ᵢ (-1)^(p q) fᵢ a`, where `fᵢ` are the coordinates of `f` in the basis `b p`. -/
+/-- The summand of the inverse of {name}`toKunnethSource` indexed by $`p + q = n`:
+$`f \otimes a \mapsto \sum_i (-1)^{p q} f_i a`, where $`f_i` are the coordinates of $`f` in the
+basis {lean}`b p`. -/
 private def ofKunnethSourceSummand (p q : ℕ) (h : p + q = n) :
     TensorProduct k (F.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
         (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) →ₗ[k]
@@ -130,8 +140,9 @@ private lemma ofKunnethSourceSummand_tmul (p q : ℕ) (h : p + q = n) (i : ι p)
     simpa using (Module.Basis.mk (hb p (by omega)).1 (hb p (by omega)).2).repr_self i
   simp [ofKunnethSourceSummand, hrepr, -Module.Basis.mk_repr]
 
-/-- The inverse of `toKunnethSource`: the summands `ofKunnethSourceSummand`, assembled through
-the direct sum `⨁_{p + q = n} Hᵖ(F; k) ⊗ H^q(X; k)` presenting the graded tensor product. -/
+/-- The inverse of {name}`toKunnethSource`: the summands {name}`ofKunnethSourceSummand`, assembled
+through the direct sum $`\bigoplus_{p + q = n} H^p(F; k) \otimes H^q(X; k)` presenting the graded
+tensor product. -/
 private def ofKunnethSource :
     (GradedObject.Monoidal.tensorObj
         (fun p ↦ F.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
@@ -161,7 +172,7 @@ private lemma ofKunnethSource_ιTensorObj (p q : ℕ) (h : p + q = n) (i : ι p)
     GradedObject.Monoidal.ι_tensorObjDesc, ModuleCat.ofHom_apply, DirectSum.toModule_lof]
   exact ofKunnethSourceSummand_tmul b hb p q h i a
 
-/-- `toKunnethSource` is a linear equivalence. -/
+/-- {name}`toKunnethSource` is a linear equivalence. -/
 private def toKunnethSourceEquiv :
     (⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
         X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2) ≃ₗ[k]
@@ -188,9 +199,9 @@ private def toKunnethSourceEquiv :
       rw [toKunnethSource_lof, ofKunnethSource_ιTensorObj]
       simp [smul_smul, ← mul_pow])
 
-/-- The Leray–Hirsch map of `X × F` is the Künneth map of `F × X`, preceded by the basis
-identification `toKunnethSource` and followed by the swap `X × F ≅ F × X` and the coefficient
-isomorphism `k ⊗ k ≅ k`. -/
+/-- The Leray–Hirsch map of $`X \times F` is the Künneth map of $`F \times X`, preceded by the basis
+identification {name}`toKunnethSource` and followed by the swap $`X \times F \cong F \times X` and
+the coefficient isomorphism $`k \otimes k \cong k`. -/
 private lemma lerayHirsch_fst_eq :
     lerayHirsch (fst X F) n (fun p i ↦ TopCat.singularCohomologyMap (snd X F) p (b p i)) =
       ((X ⊗ F).singularCohomologyChainCoefficientIso k (𝟙_ (ModuleCat.{w} k))
@@ -241,12 +252,13 @@ variable (X) [∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).
   (𝟙_ (ModuleCat.{w} k))).obj F)]
 
 include hb in
-/-- **The Leray–Hirsch theorem for a product**: over a commutative ring `k`, if the homology
-`Hₚ(F; k)` is projective in every degree and finitely generated in degrees `p ≤ n`, for instance
-over a field when `F` has finite CW type, and `b p` is a basis of `Hᵖ(F; k)` for every `p ≤ n`,
-the Leray–Hirsch map
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ⟶ Hⁿ(X × F; k)`, `(a_{p,i}) ↦ ∑ pr₁^* a_{p,i} ⌣ pr₂^* b_{p,i}`,
-is bijective. -/
+/-- *The Leray–Hirsch theorem for a product*: over a commutative ring {lean}`k`, if the homology
+$`H_p(F; k)` is projective in every degree and finitely generated in degrees $`p \le n`, for
+instance over a field when {lean}`F` has finite CW type, and $`b(p)` is a basis of $`H^p(F; k)` for
+every $`p \le n`, the Leray–Hirsch map
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \longrightarrow H^n(X \times F; k)`,
+$`(a_{p,i}) \mapsto \sum \operatorname{pr}_1^* a_{p,i} \smile \operatorname{pr}_2^* b_{p,i}`, is
+bijective. -/
 theorem lerayHirsch_fst_bijective
     (hF : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj F)) :
@@ -261,9 +273,10 @@ theorem lerayHirsch_fst_bijective
     (λ_ (𝟙_ (ModuleCat.{w} k))).symm n).toLinearEquiv.bijective.comp (hσ.comp
     ((singularCohomologyKunneth_bijective F X n hF).comp (toKunnethSourceEquiv b hb).bijective))
 
-/-- **The Leray–Hirsch isomorphism for a product**
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ≃ Hⁿ(X × F; k)`, the linear equivalence given by the
-Leray–Hirsch map `TopCat.lerayHirsch` of the projection `X × F ⟶ X`. -/
+/-- *The Leray–Hirsch isomorphism for a product*
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \simeq H^n(X \times F; k)`, the linear
+equivalence given by the Leray–Hirsch map {name}`TopCat.lerayHirsch` of the projection
+$`X \times F \longrightarrow X`. -/
 def lerayHirschProdEquiv
     (hF : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj F)) :

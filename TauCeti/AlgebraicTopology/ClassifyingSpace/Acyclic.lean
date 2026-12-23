@@ -7,38 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.CWComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered chains of Milnor's countable join are a resolution
 
-Order the vertices of the countable join `indexedJoin fun _ : ℕ => G` by
-`TauCeti.universalGSpaceVertexOrder`, so that vertices with smaller index come first; this is the
-orientation of the cells of `universalGSpace G`. For any finite set of vertices, a vertex over an
-index larger than all the indices that occur is larger than all of them, and it can be adjoined
-to every face on them. So every finite set of vertices has a cone vertex, and the general cone
-argument (`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_of_cone`) shows that the
+Order the vertices of the countable join {forward_lean (ns := TauCeti)}`indexedJoin fun _ : ℕ => G`
+by {name}`TauCeti.universalGSpaceVertexOrder`, so that vertices with smaller index come first; this
+is the orientation of the cells of {forward_lean (ns := TauCeti)}`universalGSpace G`. For any finite
+set of vertices, a vertex over an index larger than all the indices that occur is larger than all of
+them, and it can be adjoined to every face on them. So every finite set of vertices has a cone
+vertex, and the general cone argument
+({name}`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_of_cone`) shows that the
 augmented ordered chain complex of the countable join is exact: the augmentation is a
-quasi-isomorphism onto the coefficient ring in degree `0`
-(`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`).
+quasi-isomorphism onto the coefficient ring in degree $`0`
+({forward}`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`).
 
-This is the exactness half of the statement that the ordered chains of the countable join are a
-free resolution of the trivial module over the group ring, the source of the explicit
-comparison `TauCeti.universalGSpaceToStandardComplex` with Mathlib's standard resolution. Only
-`Nonempty G` is used: no group structure is needed for exactness.
+This is the exactness half of the statement that the ordered chains of the countable join are a free
+resolution of the trivial module over the group ring, the source of the explicit comparison
+{name (scope := "TauCeti.AlgebraicTopology.ClassifyingSpace.StandardComplex")}`TauCeti.universalGSpaceToStandardComplex`
+with Mathlib's standard resolution. Only {forward_lean}`Nonempty G` is used: no group structure is
+needed for exactness.
 
 ## Main results
 
-* `TauCeti.exists_forall_lt_insert_mem_indexedJoin`: every finite set of vertices of the
+* {forward}`TauCeti.exists_forall_lt_insert_mem_indexedJoin`: every finite set of vertices of the
   countable join has a cone vertex.
-* `TauCeti.exactAt_orderedSimplicialChainComplex_indexedJoin`: the ordered chain complex of the
-  countable join is exact in positive degrees.
-* `TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`: its augmentation is a
-  quasi-isomorphism.
+* {forward}`TauCeti.exactAt_orderedSimplicialChainComplex_indexedJoin`: the ordered chain complex of
+  the countable join is exact in positive degrees.
+* {forward}`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`: its
+  augmentation is a quasi-isomorphism.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapter I, Section 5.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapter I, Section 5.
 -/
 
 public section
@@ -53,9 +58,9 @@ variable {G : Type u} [Nonempty G]
 
 attribute [local instance] universalGSpaceVertexOrder
 
-/-- **Every finite set of vertices of the countable join has a cone vertex.** A vertex over an
-index larger than every index of a finite vertex set `s` is larger than every vertex of `s`, and
-adjoining it to a face on `s` gives a face. -/
+/-- *Every finite set of vertices of the countable join has a cone vertex.* A vertex over an index
+larger than every index of a finite vertex set {lean}`s` is larger than every vertex of {lean}`s`,
+and adjoining it to a face on {lean}`s` gives a face. -/
 theorem exists_forall_lt_insert_mem_indexedJoin (s : Finset (Σ _ : ℕ, G)) :
     ∃ v, (∀ w ∈ s, w < v) ∧
       ∀ σ ∈ indexedJoin (fun _ : ℕ => G), σ ⊆ s → insert v σ ∈ indexedJoin fun _ : ℕ => G := by
@@ -74,9 +79,9 @@ theorem exactAt_orderedSimplicialChainComplex_indexedJoin (R : Type v) [Ring R] 
     (orderedSimplicialChainComplex (indexedJoin fun _ : ℕ => G) R).ExactAt (n + 1) :=
   exactAt_orderedSimplicialChainComplex_of_cone exists_forall_lt_insert_mem_indexedJoin n
 
-/-- **The ordered chains of the countable join are a resolution.** The augmentation of the
-ordered chain complex of the countable join, which sums the coefficients of a `0`-chain, is a
-quasi-isomorphism onto the coefficient ring placed in degree `0`. -/
+/-- *The ordered chains of the countable join are a resolution.* The augmentation of the
+ordered chain complex of the countable join, which sums the coefficients of a $`0`-chain, is a
+quasi-isomorphism onto the coefficient ring placed in degree $`0`. -/
 theorem quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin (R : Type u) [Ring R] :
     QuasiIso (orderedSimplicialChainComplexAugmentation (indexedJoin fun _ : ℕ => G) R) :=
   quasiIso_orderedSimplicialChainComplexAugmentation_of_cone

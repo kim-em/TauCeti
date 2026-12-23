@@ -10,63 +10,72 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.SerreLocalSystem
 public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.FlatSection
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cells
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation at the points of the fibres of a Serre fibration
 
-Let `p : E → B` be a Serre fibration and `M` a module over a commutative ring `R`. Every point `e`
-of `E` evaluates the zeroth cohomology `H⁰(p⁻¹(p e); R, M)` of its fibre, restricting a class to
-the point `e` (`TauCeti.singularCohomologyZeroEvalHom`). Transport in the local system of fibre
-cohomology `b ↦ H⁰(p⁻¹(b); R, M)` along the image of a path `γ` of `E`, followed by evaluation at
-its end point, is evaluation at its starting point
-(`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyZeroEvalHom`), since the lift `γ`
-joins the two points in the base change of `p` along `p ∘ γ`. So evaluation is a flat section of
-`Hom` from the pullback of this local system to `E` to the constant system `M`: a morphism from the
-pullback to the constant system (`TauCeti.TopCat.serreFiberEvaluation`).
+Let $`p : E \to B` be a Serre fibration and $`M` a module over a commutative ring $`R`. Every point
+$`e` of $`E` evaluates the zeroth cohomology $`H^0(p^{-1}(p(e)); R, M)` of its fibre, restricting a
+class to the point $`e` ({name}`TauCeti.singularCohomologyZeroEvalHom`). Transport in the local
+system of fibre cohomology $`b \mapsto H^0(p^{-1}(b); R, M)` along the image of a path $`\gamma` of
+$`E`, followed by evaluation at its end point, is evaluation at its starting point
+({forward}`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyZeroEvalHom`), since the
+lift $`\gamma` joins the two points in the base change of $`p` along $`p \circ \gamma`. So
+evaluation is a flat section of $`\operatorname{Hom}` from the pullback of this local system to $`E`
+to the constant system $`M`: a morphism from the pullback to the constant system
+({forward}`TauCeti.TopCat.serreFiberEvaluation`).
 
-This section relates the cohomology of the base with values in `H⁰` of the fibres to the cohomology
-of `E`: pulling cohomology with values in a local system back along it
-(`TauCeti.LocalCoefficientSystem.sectionCohomologyMap`), a cochain `c` of the base goes to the
-cochain of `E` whose value on a singular simplex `σ` is `c (p ∘ σ)`, a class on the fibre over the
-initial vertex of `p ∘ σ`, evaluated at the initial vertex of `σ`.
+This section relates the cohomology of the base with values in $`H^0` of the fibres to the
+cohomology of $`E`: pulling cohomology with values in a local system back along it
+({name}`TauCeti.LocalCoefficientSystem.sectionCohomologyMap`), a cochain $`c` of the base goes to
+the cochain of $`E` whose value on a singular simplex $`\sigma` is $`c (p \circ \sigma)`, a class on
+the fibre over the initial vertex of $`p \circ \sigma`, evaluated at the initial vertex of
+$`\sigma`.
 
-For a relative CW complex `C ⊆ B` with skeleta `Xⁿ`, this gives the **fibre-evaluation maps**
+For a relative CW complex $`C \subseteq B` with skeleta $`X^n`, this gives the *fibre-evaluation
+maps*
 
-`Hⁿ(Xⁿ, Xⁿ⁻¹; H⁰(F)) ⟶ Hⁿ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R, M)`
+$`H^n(X^n, X^{n-1}; H^0(F)) \longrightarrow H^n(p^{-1}(X^n), p^{-1}(X^{n-1}); R, M)`
 
-(`TauCeti.TopCat.serreFiberEvaluationMap`) from the cellular cochains of `C` with values in the
-local system `H⁰(F) : b ↦ H⁰(p⁻¹(b); R, M)` to the row `t = 0` of the first page of the
-cohomological Serre spectral sequence of `p`, where the fibres need not be path connected. They
-commute with the cellular coboundaries with these values and the first differentials, the
-connecting morphisms of the triples `(p⁻¹(Xⁿ⁺¹), p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`
-(`TauCeti.TopCat.serreFiberEvaluationMap_comp_singularCohomologyδ`), so they form a map of cochain
-complexes. This is the comparison of the cellular coboundary with the first differential on which
-the identification `E₂^{n,0} ≅ Hⁿ(B; H⁰(F))` of the row `t = 0` of the second page rests; for
-path-connected fibres `H⁰(F)` is the constant system `M` and this row is computed in
-`TauCeti.AlgebraicTopology.Cohomology.Fibration.BaseRow`. The fibre-class maps
-`TauCeti.TopCat.serreFiberClassMap` are the homological counterpart.
+({forward}`TauCeti.TopCat.serreFiberEvaluationMap`) from the cellular cochains of $`C` with values
+in the local system $`H^0(F) : b \mapsto H^0(p^{-1}(b); R, M)` to the row $`t = 0` of the first page
+of the cohomological Serre spectral sequence of $`p`, where the fibres need not be path connected.
+They commute with the cellular coboundaries with these values and the first differentials, the
+connecting morphisms of the triples $`(p^{-1}(X^{n+1}), p^{-1}(X^n), p^{-1}(X^{n-1}))`
+({forward}`TauCeti.TopCat.serreFiberEvaluationMap_comp_singularCohomologyδ`), so they form a map of
+cochain complexes. This is the comparison of the cellular coboundary with the first differential on
+which the identification $`E_2^{n,0} \cong H^n(B; H^0(F))` of the row $`t = 0` of the second page
+rests; for path-connected fibres $`H^0(F)` is the constant system $`M` and this row is computed in
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.Fibration.BaseRow`. The fibre-class maps
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents")}`TauCeti.TopCat.serreFiberClassMap`
+are the homological counterpart.
 
 ## Main definitions
 
-* `TauCeti.TopCat.serreFiberEvaluation`: evaluation at the points `φ x` of the classes of
-  `H⁰(p⁻¹(g x); R, M)`, a morphism from the pullback along `g` of the local system
-  `b ↦ H⁰(p⁻¹(b); R, M)` to the constant system `M`, for a map `φ : X ⟶ E` over `g : X ⟶ B`.
-* `TauCeti.TopCat.serreSkeletonFiberEvaluation`: the evaluation over the skeletal pairs.
-* `TauCeti.TopCat.serreFiberEvaluationMap`: `Hⁿ(Xⁿ, Xⁿ⁻¹; H⁰(F)) ⟶ Hⁿ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R, M)`.
+* {forward}`TauCeti.TopCat.serreFiberEvaluation`: evaluation at the points $`\varphi x` of the
+  classes of $`H^0(p^{-1}(g(x)); R, M)`, a morphism from the pullback along $`g` of the local system
+  $`b \mapsto H^0(p^{-1}(b); R, M)` to the constant system $`M`, for a map
+  $`\varphi : X \longrightarrow E` over $`g : X \longrightarrow B`.
+* {forward}`TauCeti.TopCat.serreSkeletonFiberEvaluation`: the evaluation over the skeletal pairs.
+* {forward}`TauCeti.TopCat.serreFiberEvaluationMap`:
+  $`H^n(X^n, X^{n-1}; H^0(F)) \longrightarrow H^n(p^{-1}(X^n), p^{-1}(X^{n-1}); R, M)`.
 
 ## Main results
 
-* `TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyZeroEvalHom`: transport along a
-  path of the base, followed by evaluation at the end of a lift, is evaluation at its start.
-* `TauCeti.TopCat.serreFiberEvaluationMap_comp_singularCohomologyδ`: the fibre-evaluation maps
-  commute with the cellular coboundaries with values in `H⁰(F)` and the first differentials.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyZeroEvalHom`: transport
+  along a path of the base, followed by evaluation at the end of a lift, is evaluation at its start.
+* {forward}`TauCeti.TopCat.serreFiberEvaluationMap_comp_singularCohomologyδ`: the fibre-evaluation
+  maps commute with the cellular coboundaries with values in $`H^0(F)` and the first differentials.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence with local coefficients).
 -/
 
@@ -88,11 +97,13 @@ variable {R : Type u} [CommRing R] (M : ModuleCat.{u} R)
 
 include hp
 
-/-- **Transport followed by evaluation at the end of a lift is evaluation at its start.** For a
-Serre fibration `p`, a path `δ` in `B` from `b₀` to `b₁` and a lift `γ` of `δ` to `E`, from `e₀` to
-`e₁`, transport in the local system of fibre cohomology along `δ`, followed by evaluation of
-`H⁰(p⁻¹(b₁); R, M)` at `e₁`, is evaluation of `H⁰(p⁻¹(b₀); R, M)` at `e₀`: in the base change of
-`p` along `δ`, the points `(0, e₀)` and `(1, e₁)` are joined by the lift `t ↦ (t, γ t)`. -/
+/-- *Transport followed by evaluation at the end of a lift is evaluation at its start.* For a Serre
+fibration {lean}`p`, a path {lean}`δ` in {lean}`B` from {lean}`b₀` to {lean}`b₁` and a lift
+{lean}`γ` of {lean}`δ` to {lean}`E`, from {lean}`e₀` to {lean}`e₁`, transport in the local system of
+fibre cohomology along {lean}`δ`, followed by evaluation of $`H^0(p^{-1}(b_1); R, M)` at {lean}`e₁`,
+is evaluation of $`H^0(p^{-1}(b_0); R, M)` at {lean}`e₀`: in the base change of {lean}`p` along
+{lean}`δ`, the points $`(0, e_0)` and $`(1, e_1)` are joined by the lift $`t \mapsto (t, \gamma t)`.
+-/
 theorem fiberCohomologyTransport_comp_singularCohomologyZeroEvalHom {b₀ b₁ : B} (δ : Path b₀ b₁)
     {e₀ e₁ : E} (γ : Path e₀ e₁) (hγ : ∀ t, p (γ t) = δ t) (h₀ : p e₀ = b₀) (h₁ : p e₁ = b₁) :
     fiberCohomologyTransport hp (ModuleCat.of R R) R M 0 δ ≫
@@ -128,11 +139,12 @@ private lemma apply_mem_fiber (x : X) : φ x ∈ p ⁻¹' {g x} := by
   rw [Set.mem_preimage, Set.mem_singleton_iff, ← ConcreteCategory.comp_apply, hφ]
 
 include hφ in
-/-- **Evaluation at the points of the fibres is a flat section.** For a Serre fibration `p` and a
-map `φ : X ⟶ E` over `g : X ⟶ B`, the evaluations at `φ x` of the classes of
-`H⁰(p⁻¹(g x); R, M)` form a morphism from the pullback along `g` of the local system of fibre
-cohomology `b ↦ H⁰(p⁻¹(b); R, M)` to the constant local system `M` on `X`. For `φ` the identity of
-`E` this is evaluation at the points of `E`. -/
+/-- *Evaluation at the points of the fibres is a flat section.* For a Serre fibration {lean}`p` and
+a map $`\varphi : X \longrightarrow E` over $`g : X \longrightarrow B`, the evaluations at
+$`\varphi x` of the classes of $`H^0(p^{-1}(g(x)); R, M)` form a morphism from the pullback along
+{lean}`g` of the local system of fibre cohomology $`b \mapsto H^0(p^{-1}(b); R, M)` to the constant
+local system {lean}`M` on {lean}`X`. For {lean}`φ` the identity of {lean}`E` this is evaluation at
+the points of {lean}`E`. -/
 def serreFiberEvaluation :
     (LocalCoefficientSystem.pullback g.hom).obj
         (serreFiberCohomologyLocalSystem hp (ModuleCat.of R R) R M 0) ⟶
@@ -156,8 +168,8 @@ def serreFiberEvaluation :
     rfl
 
 include hφ in
-/-- The section `TauCeti.TopCat.serreFiberEvaluation` evaluates at `x` the classes of the zeroth
-cohomology of the fibre over `g x` at the point `φ x`. -/
+/-- The section {name}`TauCeti.TopCat.serreFiberEvaluation` evaluates at {lean}`x` the classes of
+the zeroth cohomology of the fibre over $`g(x)` at the point $`\varphi x`. -/
 @[simp]
 lemma serreFiberEvaluation_app (x : FundamentalGroupoid X) :
     (serreFiberEvaluation hp M hφ).app x =
@@ -177,11 +189,11 @@ variable {R : Type u} [CommRing R] (M : ModuleCat.{u} R) [T2Space B] (C : Set B)
 
 include hp in
 variable (p) in
-/-- **Evaluation at the points of the fibres, over the skeletal pairs.** The evaluation of the
-classes of `H⁰(p⁻¹(p x); R, M)` at `x`, for `x` in `p⁻¹(Xⁿ)`, as a morphism from the pullback along
-the projection `p⁻¹(Xⁿ) ⟶ Xⁿ` of the restriction to `Xⁿ` of the local system
-`b ↦ H⁰(p⁻¹(b); R, M)` to the constant system `M` (`TauCeti.TopCat.serreFiberEvaluation`, with the
-comparisons of iterated pullbacks). -/
+/-- *Evaluation at the points of the fibres, over the skeletal pairs.* The evaluation of the classes
+of $`H^0(p^{-1}(p(x)); R, M)` at $`x`, for $`x` in $`p^{-1}(X^n)`, as a morphism from the pullback
+along the projection $`p^{-1}(X^n) \longrightarrow X^n` of the restriction to $`X^n` of the local
+system $`b \mapsto H^0(p^{-1}(b); R, M)` to the constant system {lean}`M`
+({name}`TauCeti.TopCat.serreFiberEvaluation`, with the comparisons of iterated pullbacks). -/
 def serreSkeletonFiberEvaluation (n : ℕ) :
     (LocalCoefficientSystem.pullback (TopPair.Hom.fst (preimageSkeletonPairProj p C n)).hom).obj
         (skeletonSystem C (serreFiberCohomologyLocalSystemOn C R hp M 0) (n + 1)) ⟶
@@ -202,8 +214,8 @@ def serreSkeletonFiberEvaluation (n : ℕ) :
       rfl
 
 include hp in
-/-- The section `TauCeti.TopCat.serreSkeletonFiberEvaluation` evaluates at a point `x` of
-`p⁻¹(Xⁿ)` the classes of the zeroth cohomology of the fibre over `p x` at `x`. -/
+/-- The section {name}`TauCeti.TopCat.serreSkeletonFiberEvaluation` evaluates at a point {lean}`x`
+of $`p^{-1}(X^n)` the classes of the zeroth cohomology of the fibre over $`p(x)` at {lean}`x`. -/
 @[simp]
 lemma serreSkeletonFiberEvaluation_app (n : ℕ)
     (x : FundamentalGroupoid (preimageSkeletonPair p C n).fst) :
@@ -222,13 +234,14 @@ lemma serreSkeletonFiberEvaluation_app (n : ℕ)
 
 include hp in
 variable (p) in
-/-- **The fibre-evaluation map to the row `t = 0` of the first page.** For a Serre fibration `p`
-over a relative CW complex `C`, the map `Hⁿ(Xⁿ, Xⁿ⁻¹; H⁰(F)) ⟶ Hⁿ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R, M)` from
-the cellular cochains of `C` with values in the local system of `H⁰` of the fibres: a cochain `c`
-goes to the cochain whose value on a singular simplex `σ` of `p⁻¹(Xⁿ)` is the class `c (p ∘ σ)` on
-the fibre over the initial vertex of `p ∘ σ`, evaluated at the initial vertex of `σ`. It is the
-pullback of cohomology with values in a local system along the flat section
-`TauCeti.TopCat.serreSkeletonFiberEvaluation`. -/
+/-- *The fibre-evaluation map to the row $`t = 0` of the first page.* For a Serre fibration
+{lean}`p` over a relative CW complex {lean}`C`, the map
+$`H^n(X^n, X^{n-1}; H^0(F)) \longrightarrow H^n(p^{-1}(X^n), p^{-1}(X^{n-1}); R, M)` from the
+cellular cochains of {lean}`C` with values in the local system of $`H^0` of the fibres: a cochain
+$`c` goes to the cochain whose value on a singular simplex $`\sigma` of $`p^{-1}(X^n)` is the class
+$`c (p \circ \sigma)` on the fibre over the initial vertex of $`p \circ \sigma`, evaluated at the
+initial vertex of $`\sigma`. It is the pullback of cohomology with values in a local system along
+the flat section {name}`TauCeti.TopCat.serreSkeletonFiberEvaluation`. -/
 def serreFiberEvaluationMap (n : ℕ) :
     directCellularCochainGroup C (serreFiberCohomologyLocalSystemOn C R hp M 0) n ⟶
       (preimageSkeletonPair p C n).singularCohomology (ModuleCat.of R R) R M n :=
@@ -238,7 +251,7 @@ def serreFiberEvaluationMap (n : ℕ) :
 include hp in
 variable (p) in
 /-- The fibre-evaluation map is the pullback of cohomology with values in a local system along the
-flat section `TauCeti.TopCat.serreSkeletonFiberEvaluation`. -/
+flat section {name}`TauCeti.TopCat.serreSkeletonFiberEvaluation`. -/
 lemma serreFiberEvaluationMap_def (n : ℕ) :
     serreFiberEvaluationMap p hp M C n =
       TopPair.sectionCohomologyMap (preimageSkeletonPairProj p C n) _
@@ -246,12 +259,13 @@ lemma serreFiberEvaluationMap_def (n : ℕ) :
   (rfl)
 
 include hp in
-/-- **The fibre-evaluation map commutes with the first differentials.** On the row `t = 0` of the
+/-- *The fibre-evaluation map commutes with the first differentials.* On the row $`t = 0` of the
 first page of the cohomological Serre spectral sequence, the first differential, the connecting
-morphism of the triple `(p⁻¹(Xⁿ⁺¹), p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, corresponds under the fibre-evaluation
-maps `TauCeti.TopCat.serreFiberEvaluationMap` to the cellular coboundary with values in the local
-system of `H⁰` of the fibres. So the fibre-evaluation maps form a map of cochain complexes from the
-cellular cochains of `C` with these values to the row `t = 0` of the first page. -/
+morphism of the triple $`(p^{-1}(X^{n+1}), p^{-1}(X^n), p^{-1}(X^{n-1}))`, corresponds under the
+fibre-evaluation maps {name}`TauCeti.TopCat.serreFiberEvaluationMap` to the cellular coboundary with
+values in the local system of $`H^0` of the fibres. So the fibre-evaluation maps form a map of
+cochain complexes from the cellular cochains of {lean}`C` with these values to the row $`t = 0` of
+the first page. -/
 theorem serreFiberEvaluationMap_comp_singularCohomologyδ (n : ℕ) :
     serreFiberEvaluationMap p hp M C n ≫
         (preimageSkeletonTriple p C n).singularCohomologyδ (ModuleCat.of R R) R M n (n + 1) =

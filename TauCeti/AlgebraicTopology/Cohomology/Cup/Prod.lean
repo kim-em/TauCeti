@@ -7,38 +7,42 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of pulled-back classes on a product
 
-Let `k` be a commutative ring and write `Hⁿ(Z)` for the singular cohomology of `Z` with
-coefficients in `k`, with the cup product along `k ≅ k ⊗ k`. On a product `X × Y`, write
-`pr₁ : X × Y ⟶ X` and `pr₂ : X × Y ⟶ Y` for the projections. The classes `pr₁^* a ⌣ pr₂^* c` are
-the cross products `a × c`, and they multiply by the **interchange law**
+Let $`k` be a commutative ring and write $`H^n(Z)` for the singular cohomology of $`Z` with
+coefficients in $`k`, with the cup product along $`k \cong k \otimes k`. On a product $`X \times Y`,
+write $`pr_1 : X \times Y \longrightarrow X` and $`pr_2 : X \times Y \longrightarrow Y` for the
+projections. The classes $`pr_1^* a \smile pr_2^* c` are the cross products $`a \times c`, and they
+multiply by the *interchange law*
 
-`(pr₁^* a ⌣ pr₂^* c) ⌣ (pr₁^* a' ⌣ pr₂^* c') = (-1)^(q p') pr₁^* (a ⌣ a') ⌣ pr₂^* (c ⌣ c')`
+$`(pr_1^* a \smile pr_2^* c) \smile (pr_1^* a' \smile pr_2^* c') = (-1)^{q p'} pr_1^*(a \smile a') \smile pr_2^*(c \smile c')`
 
-for `c ∈ H^q(Y)` and `a' ∈ H^p'(X)` (`TopCat.singularCup_fst_snd_singularCup_fst_snd`), the sign
-coming from moving `pr₂^* c` past `pr₁^* a'` by graded commutativity
-(`TopCat.singularCup_left_comm_tensorUnit`).
+for $`c \in H^q(Y)` and $`a' \in H^{p'}(X)`
+({forward}`TopCat.singularCup_fst_snd_singularCup_fst_snd`), the sign coming from moving $`pr_2^* c`
+past $`pr_1^* a'` by graded commutativity ({name}`TopCat.singularCup_left_comm_tensorUnit`).
 
-When `X` is a sphere `Sᵈ⁺¹` and `a = a'` is the generator `θ` of `Hᵈ⁺¹(Sᵈ⁺¹)`, every class of
-`X × Y` has the form `pr₂^* b + pr₁^* a ⌣ pr₂^* c`
-(`TopCat.singularCohomologyMap_snd_add_singularCup_sphere`), and `a ⌣ a = 0`. For such an `a` of
-degree `p`, the interchange law gives the product formula
-(`TopCat.singularCup_singularCohomologyMap_snd_add_singularCup`)
+When $`X` is a sphere $`S^{d+1}` and $`a = a'` is the generator $`\theta` of $`H^{d+1}(S^{d+1})`,
+every class of $`X \times Y` has the form $`pr_2^* b + pr_1^* a \smile pr_2^* c`
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.Product")}`TopCat.singularCohomologyMap_snd_add_singularCup_sphere`),
+and $`a \smile a = 0`. For such an $`a` of degree $`p`, the interchange law gives the product
+formula ({forward}`TopCat.singularCup_singularCohomologyMap_snd_add_singularCup`)
 
-`(pr₂^* b + pr₁^* a ⌣ pr₂^* c) ⌣ (pr₂^* b' + pr₁^* a ⌣ pr₂^* c')`
-`  = pr₂^* (b ⌣ b') + pr₁^* a ⌣ pr₂^* (c ⌣ b' + (-1)^(p m) b ⌣ c')`,
+$`(pr_2^* b + pr_1^* a \smile pr_2^* c) \smile (pr_2^* b' + pr_1^* a \smile pr_2^* c')`
+$`= pr_2^*(b \smile b') + pr_1^* a \smile pr_2^*(c \smile b' + (-1)^{p m} b \smile c')`,
 
-where `b ∈ Hᵐ(Y)`. In particular the cup product pairs the summand `pr₂^* H^*(Y)` with the summand
-`pr₁^* a ⌣ pr₂^* H^*(Y)`, and the second summand is isotropic.
+where $`b \in H^m(Y)`. In particular the cup product pairs the summand $`pr_2^* H^*(Y)` with the
+summand $`pr_1^* a \smile pr_2^* H^*(Y)`, and the second summand is isotropic.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Theorem 3.11 (graded commutativity) and the cross product formula
-  `(a × b) ⌣ (c × d) = (-1)^(|b| |c|) (a ⌣ c) × (b ⌣ d)`.
+  $`(a \times b) \smile (c \times d) = (-1)^{|b| |c|} (a \smile c) \times (b \smile d)`.
 -/
 
 public section
@@ -53,10 +57,10 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X Y : TopCat.{w})
 
-/-- **The interchange law for cross products**: on `X × Y`, with coefficients in a commutative
-ring `k`,
-`(pr₁^* a ⌣ pr₂^* c) ⌣ (pr₁^* a' ⌣ pr₂^* c') = (-1)^(q p') pr₁^* (a ⌣ a') ⌣ pr₂^* (c ⌣ c')`
-for `a ∈ Hᵖ(X)`, `c ∈ H^q(Y)`, `a' ∈ H^p'(X)` and `c' ∈ H^q'(Y)`. -/
+/-- *The interchange law for cross products*: on $`X \times Y`, with coefficients in a commutative
+ring {lean}`k`,
+$`(pr_1^* a \smile pr_2^* c) \smile (pr_1^* a' \smile pr_2^* c') = (-1)^{q p'} pr_1^*(a \smile a') \smile pr_2^*(c \smile c')`
+for $`a \in H^p(X)`, $`c \in H^q(Y)`, $`a' \in H^{p'}(X)` and $`c' \in H^{q'}(Y)`. -/
 theorem singularCup_fst_snd_singularCup_fst_snd {p q p' q' m m' r s n : ℕ} (hm : p + q = m)
     (hm' : p' + q' = m') (hn : m + m' = n) (hr : p + p' = r) (hs : q + q' = s) (hrs : r + s = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
@@ -85,13 +89,13 @@ theorem singularCup_fst_snd_singularCup_fst_snd {p q p' q' m m' r s n : ℕ} (hm
 
 variable {X Y}
 
-/-- **Cup products of the classes `pr₂^* b + pr₁^* a ⌣ pr₂^* c`**: on `X × Y`, with coefficients
-in a commutative ring `k`, let `a ∈ Hᵖ(X)` satisfy `a ⌣ a = 0`, as the generator of the top
-cohomology of a sphere does. For `b ∈ Hᵐ(Y)`, `c ∈ H^q(Y)`, `b' ∈ Hᵐ'(Y)` and `c' ∈ H^q'(Y)`
-with `p + q = m` and `p + q' = m'`,
+/-- *Cup products of the classes $`pr_2^* b + pr_1^* a \smile pr_2^* c`*: on $`X \times Y`, with
+coefficients in a commutative ring {lean}`k`, let $`a \in H^p(X)` satisfy $`a \smile a = 0`, as the
+generator of the top cohomology of a sphere does. For $`b \in H^m(Y)`, $`c \in H^q(Y)`,
+$`b' \in H^{m'}(Y)` and $`c' \in H^{q'}(Y)` with $`p + q = m` and $`p + q' = m'`,
 
-`(pr₂^* b + pr₁^* a ⌣ pr₂^* c) ⌣ (pr₂^* b' + pr₁^* a ⌣ pr₂^* c')`
-`  = pr₂^* (b ⌣ b') + pr₁^* a ⌣ pr₂^* (c ⌣ b' + (-1)^(p m) b ⌣ c')`. -/
+$`(pr_2^* b + pr_1^* a \smile pr_2^* c) \smile (pr_2^* b' + pr_1^* a \smile pr_2^* c')`
+$`= pr_2^*(b \smile b') + pr_1^* a \smile pr_2^*(c \smile b' + (-1)^{p m} b \smile c')`. -/
 theorem singularCup_singularCohomologyMap_snd_add_singularCup {p q q' m m' n s : ℕ}
     (hm : p + q = m) (hm' : p + q' = m') (hn : m + m' = n) (hs : p + s = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)

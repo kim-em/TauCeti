@@ -9,33 +9,36 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.EilenbergMacLane
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.LocalCoefficients
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Trivialization
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of the local system on a classifying space
 
-The local system associated to `A : Rep k G` has monodromy `A.ρ` under the fixed
-identification `π₁(BG) ≃ G`. The fibre is identified with `A` using the distinguished
-sheet `(0, 1)` of Milnor's cover. A loop corresponding to `g` lifts to a path ending
-at `(0, g⁻¹)`, whereas the associated-system sheet coordinates use the inverse action;
-the two inversions cancel.
+The local system associated to $`A : \operatorname{Rep}(k, G)` has monodromy {name}`Rep.ρ` of $`A`
+under the fixed identification $`\pi_1(BG) \simeq G`. The fibre is identified with $`A` using the
+distinguished sheet $`(0, 1)` of Milnor's cover. A loop corresponding to $`g` lifts to a path ending
+at $`(0, g^{-1})`, whereas the associated-system sheet coordinates use the inverse action; the two
+inversions cancel.
 
-`TauCeti.classifyingSpaceLocalSystem_map_comp_basepointIso` pins this normalization
+{forward}`TauCeti.classifyingSpaceLocalSystem_map_comp_basepointIso` pins this normalization
 as an equality of actual transport maps. It ensures that local-system-valued cochains
 on the classifying space use the prescribed coefficient representation, rather than
 its inverse or a dual.
 
-Since this transport determines the system, it is the local system of `A` viewed as a
-representation of `π₁(BG)` through that identification
-(`TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation`), by an isomorphism which is the
-basepoint fibre identification at the basepoint. This identification is natural in `A`: it carries
+Since this transport determines the system, it is the local system of $`A` viewed as a
+representation of $`\pi_1(BG)` through that identification
+({forward}`TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation`), by an isomorphism which is the
+basepoint fibre identification at the basepoint. This identification is natural in $`A`: it carries
 the morphism of local systems induced by a morphism of representations to the morphism which is
 that map on every fibre
-(`TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation_hom_naturality`).
+({forward}`TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation_hom_naturality`).
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section
@@ -60,7 +63,7 @@ def classifyingSpaceLocalSystemBasepointIso :
 
 /-- The basepoint identification is the sheet-coordinate isomorphism at the distinguished
 sheet, so its forward and inverse coordinate formulas are those of
-`IsQuotientCoveringMap.associatedLocalSystemFiberIso`. -/
+{name}`IsQuotientCoveringMap.associatedLocalSystemFiberIso`. -/
 theorem classifyingSpaceLocalSystemBasepointIso_def :
     classifyingSpaceLocalSystemBasepointIso k A =
       IsQuotientCoveringMap.associatedLocalSystemFiberIso
@@ -71,7 +74,7 @@ theorem classifyingSpaceLocalSystemBasepointIso_def :
   (rfl)
 
 /-- Under the basepoint fibre identification, transport around a loop is the action of
-its image in `G` under `classifyingSpaceFundamentalGroupMulEquiv`. -/
+its image in {lean}`G` under {name}`classifyingSpaceFundamentalGroupMulEquiv`. -/
 @[reassoc]
 theorem classifyingSpaceLocalSystem_map_comp_basepointIso
     (γ : FundamentalGroup (classifyingSpace G) (classifyingSpaceBasepoint G)) :
@@ -110,11 +113,11 @@ theorem classifyingSpaceLocalSystemBasepointIso_hom_naturality {A A' : Rep.{u} k
     ⟨universalGSpaceBasepoint G, classifyingSpaceProj_universalGSpaceBasepoint G⟩
 
 open LocalCoefficientSystem in
-/-- **The local system of `A` on the classifying space is the local system of a representation of
-the fundamental group**: it is the local system of `A` viewed as a representation of
-`π₁(BG, b₀)` through `classifyingSpaceFundamentalGroupMulEquiv`, by the isomorphism which is
-`classifyingSpaceLocalSystemBasepointIso` at the basepoint
-(`classifyingSpaceLocalSystemIsoOfRepresentation_app_basepoint`). -/
+/-- *The local system of {lean}`A` on the classifying space is the local system of a representation
+of the fundamental group*: it is the local system of {lean}`A` viewed as a representation of
+$`\pi_1(BG, b_0)` through {name}`classifyingSpaceFundamentalGroupMulEquiv`, by the isomorphism which
+is {name}`classifyingSpaceLocalSystemBasepointIso` at the basepoint
+({forward}`classifyingSpaceLocalSystemIsoOfRepresentation_app_basepoint`). -/
 def classifyingSpaceLocalSystemIsoOfRepresentation :
     classifyingSpaceLocalSystem k A ≅
       ofRepresentation (X := TopCat.of (classifyingSpace G)) (classifyingSpaceBasepoint G)
@@ -132,8 +135,8 @@ def classifyingSpaceLocalSystemIsoOfRepresentation :
           (FundamentalGroup.fromArrow g) ((classifyingSpaceLocalSystemBasepointIso k A).hom a)).symm
 
 open LocalCoefficientSystem in
-/-- At the basepoint, `classifyingSpaceLocalSystemIsoOfRepresentation` is the basepoint fibre
-identification `classifyingSpaceLocalSystemBasepointIso`. -/
+/-- At the basepoint, {name}`classifyingSpaceLocalSystemIsoOfRepresentation` is the basepoint fibre
+identification {name}`classifyingSpaceLocalSystemBasepointIso`. -/
 @[simp]
 theorem classifyingSpaceLocalSystemIsoOfRepresentation_app_basepoint :
     (classifyingSpaceLocalSystemIsoOfRepresentation k A).app
@@ -142,10 +145,11 @@ theorem classifyingSpaceLocalSystemIsoOfRepresentation_app_basepoint :
   Groupoid.natIsoOfEnd_app_self _ _ _
 
 open LocalCoefficientSystem in
-/-- **The identification of the local system of `A` with that of a representation of `π₁(BG)` is
-natural in `A`**: for a morphism of representations `f : A ⟶ A'`, the isomorphisms
-`classifyingSpaceLocalSystemIsoOfRepresentation` carry `classifyingSpaceLocalSystemMap f` to the
-morphism of local systems which is `f` on every fibre. -/
+/-- *The identification of the local system of {lean}`A` with that of a representation of
+$`\pi_1(BG)` is natural in {lean}`A`*: for a morphism of representations
+$`f : A \longrightarrow A'`, the isomorphisms {name}`classifyingSpaceLocalSystemIsoOfRepresentation`
+carry {lean}`classifyingSpaceLocalSystemMap f` to the morphism of local systems which is {lean}`f`
+on every fibre. -/
 @[reassoc]
 theorem classifyingSpaceLocalSystemIsoOfRepresentation_hom_naturality {A A' : Rep.{u} k G}
     (f : A ⟶ A') :
@@ -170,8 +174,9 @@ theorem classifyingSpaceLocalSystemIsoOfRepresentation_hom_naturality {A A' : Re
     (Rep.resMap (classifyingSpaceFundamentalGroupMulEquiv G).toMonoidHom f).hom _ _).symm
 
 open LocalCoefficientSystem in
-/-- The inverse identifications `classifyingSpaceLocalSystemIsoOfRepresentation` carry the
-morphism of local systems which is `f` on every fibre to `classifyingSpaceLocalSystemMap f`. -/
+/-- The inverse identifications {name}`classifyingSpaceLocalSystemIsoOfRepresentation` carry the
+morphism of local systems which is {lean}`f` on every fibre to
+{lean}`classifyingSpaceLocalSystemMap f`. -/
 @[reassoc]
 theorem classifyingSpaceLocalSystemIsoOfRepresentation_inv_naturality {A A' : Rep.{u} k G}
     (f : A ⟶ A') :

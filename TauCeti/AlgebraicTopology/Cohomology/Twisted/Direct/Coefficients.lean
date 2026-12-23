@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient sequence of cohomology with local coefficients
@@ -21,20 +24,21 @@ cochain complexes. In each degree these are products of the fibres at the initia
 singular simplices. Products of surjective module maps are surjective, so no projectivity or
 flatness hypothesis on the fibres is necessary.
 
-The resulting connecting map `CategoryTheory.ShortComplex.ShortExact.cohomologyδ` goes from
-`Hⁿ(X; L₃)` to `Hⁿ⁺¹(X; L₁)`. The three exactness statements, naturality in short exact
-sequences, and injectivity of `H⁰(X; L₁) ⟶ H⁰(X; L₂)` give the coefficient long exact sequence.
-Here cochains take values in the local system itself; no dual coefficient system is used.
+The resulting connecting map {forward}`CategoryTheory.ShortComplex.ShortExact.cohomologyδ` goes from
+$`H^n(X; L_3)` to $`H^{n+1}(X; L_1)`. The three exactness statements, naturality in short exact
+sequences, and injectivity of $`H^0(X; L_1) \to H^0(X; L_2)` give the coefficient long exact
+sequence. Here cochains take values in the local system itself; no dual coefficient system is used.
 
-Pullback along a continuous map `f` compares the coefficient long exact sequence of a short exact
+Pullback along a continuous map $`f` compares the coefficient long exact sequence of a short exact
 sequence of local systems with that of its pullback
-(`TauCeti.LocalCoefficientSystem.cochainComplexPullbackShortComplexHom`): pullback commutes with
-the connecting maps (`CategoryTheory.ShortComplex.ShortExact.cohomologyδ_comp_cohomologyPullback`).
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexPullbackShortComplexHom`): pullback commutes
+with the connecting maps
+({forward}`CategoryTheory.ShortComplex.ShortExact.cohomologyδ_comp_cohomologyPullback`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Section III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Section III.1.
 
 The connecting maps and their exactness use Mathlib's homology-sequence construction.
 -/
@@ -122,9 +126,9 @@ section Pullback
 variable {R : Type u} [Ring R] {X Y : TopCat.{v}} (f : X ⟶ Y)
   (S : ShortComplex (LocalCoefficientSystem.{u, v, w} R Y))
 
-/-- Pullback along `f` of the cochains of the terms of a short complex of local systems, as a
+/-- Pullback along {lean}`f` of the cochains of the terms of a short complex of local systems, as a
 morphism of short complexes of cochain complexes. On cohomology it compares the coefficient long
-exact sequence of `S` with that of its pullback. -/
+exact sequence of {lean}`S` with that of its pullback. -/
 -- Exposed so that `simps` can state its components as definitional equalities.
 @[expose, simps]
 def cochainComplexPullbackShortComplexHom :
@@ -136,19 +140,22 @@ def cochainComplexPullbackShortComplexHom :
   comm₁₂ := (cochainComplexPullback_coefficient_naturality f S.X₁ S.f).symm
   comm₂₃ := (cochainComplexPullback_coefficient_naturality f S.X₂ S.g).symm
 
-/-- On cohomology, the first component of `cochainComplexPullbackShortComplexHom` is pullback. -/
+/-- On cohomology, the first component of {name}`cochainComplexPullbackShortComplexHom` is pullback.
+-/
 lemma homologyMap_cochainComplexPullbackShortComplexHom_τ₁ (n : ℕ) :
     HomologicalComplex.homologyMap (cochainComplexPullbackShortComplexHom f S).τ₁ n =
       cohomologyPullback f S.X₁ n :=
   (cohomologyPullback_eq f S.X₁ n).symm
 
-/-- On cohomology, the second component of `cochainComplexPullbackShortComplexHom` is pullback. -/
+/-- On cohomology, the second component of {name}`cochainComplexPullbackShortComplexHom` is
+pullback. -/
 lemma homologyMap_cochainComplexPullbackShortComplexHom_τ₂ (n : ℕ) :
     HomologicalComplex.homologyMap (cochainComplexPullbackShortComplexHom f S).τ₂ n =
       cohomologyPullback f S.X₂ n :=
   (cohomologyPullback_eq f S.X₂ n).symm
 
-/-- On cohomology, the third component of `cochainComplexPullbackShortComplexHom` is pullback. -/
+/-- On cohomology, the third component of {name}`cochainComplexPullbackShortComplexHom` is pullback.
+-/
 lemma homologyMap_cochainComplexPullbackShortComplexHom_τ₃ (n : ℕ) :
     HomologicalComplex.homologyMap (cochainComplexPullbackShortComplexHom f S).τ₃ n =
       cohomologyPullback f S.X₃ n :=
@@ -167,7 +174,7 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}}
 
 include hS
 
-/-- The coefficient connecting morphism `Hⁿ(X; L₃) ⟶ Hᵐ(X; L₁)` for `n + 1 = m`, using
+/-- The coefficient connecting morphism $`H^n(X; L_3) \to H^m(X; L_1)` for $`n + 1 = m`, using
 cochains with values in the local systems themselves. -/
 def cohomologyδ (n m : ℕ) (h : n + 1 = m) :
     cohomology S.X₃ n ⟶ cohomology S.X₁ m :=
@@ -194,21 +201,21 @@ lemma comp_cohomologyδ (n m : ℕ) (h : n + 1 = m) :
     ShortComplex.map_f, ShortComplex.map_g] using
     (hS.map_cochainComplexFunctor).comp_δ n m h
 
-/-- Exactness at `Hᵐ(X; L₁)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H^m(X; L_1)` in the coefficient long exact sequence. -/
 lemma cohomology_exact₁ (n m : ℕ) (h : n + 1 = m) :
     (ShortComplex.mk _ _ (hS.cohomologyδ_comp n m h)).Exact := by
   simpa only [cohomologyδ, cohomologyCoefficientMap_eq, cochainComplexFunctor,
     ShortComplex.map_f, ShortComplex.map_g] using
     (hS.map_cochainComplexFunctor).homology_exact₁ n m h
 
-/-- Exactness at `Hⁿ(X; L₂)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H^n(X; L_2)` in the coefficient long exact sequence. -/
 lemma cohomology_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (S.cohomologyCoefficientMap_comp_eq_zero n)).Exact := by
   simpa only [cohomologyδ, cohomologyCoefficientMap_eq, cochainComplexFunctor,
     ShortComplex.map_f, ShortComplex.map_g] using
     (hS.map_cochainComplexFunctor).homology_exact₂ n
 
-/-- Exactness at `Hⁿ(X; L₃)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H^n(X; L_3)` in the coefficient long exact sequence. -/
 lemma cohomology_exact₃ (n m : ℕ) (h : n + 1 = m) :
     (ShortComplex.mk _ _ (hS.comp_cohomologyδ n m h)).Exact := by
   simpa only [cohomologyδ, cohomologyCoefficientMap_eq, cochainComplexFunctor,
@@ -228,8 +235,8 @@ lemma cohomologyδ_naturality (hT : T.ShortExact) (φ : S ⟶ T)
       ((cochainComplexFunctor R X).mapShortComplex.map φ)
       (hS.map_cochainComplexFunctor) (hT.map_cochainComplexFunctor) n m h
 
-/-- **Pullback commutes with the coefficient connecting maps**: for a continuous map `f`, the
-connecting map of `S` followed by pullback is pullback followed by the connecting map of the
+/-- *Pullback commutes with the coefficient connecting maps*: for a continuous map {name}`f`, the
+connecting map of {lean}`S` followed by pullback is pullback followed by the connecting map of the
 pulled-back short exact sequence. -/
 @[reassoc]
 lemma cohomologyδ_comp_cohomologyPullback {Y : TopCat.{v}} (f : Y ⟶ X) (n m : ℕ)

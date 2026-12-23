@@ -10,57 +10,66 @@ public import TauCeti.AlgebraicTopology.Singular.Torus.Lattice
 import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 import TauCeti.Algebra.Module.Equiv.IntLinear
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of a lattice quotient
 
-Let `L` be a discrete additive subgroup of a simply connected topological additive commutative
-group `E`, for instance a lattice in a finite-dimensional real or complex vector space, and let
-`E / L` be the orbit space `AddAction.orbitRel.Quotient L E`. For every abelian group `M`, the
-first singular cohomology group of `E / L` with coefficients in `M` is the group of homomorphisms
-`L → M` (`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv`): the universal coefficient theorem
-in degree one identifies `H¹(E / L; M)` with `Hom(H₁(E / L; ℤ), M)`
-(`TopCat.singularKroneckerEquivOne`), and `H₁(E / L; ℤ)` is `L`
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`).
+Let $`L` be a discrete additive subgroup of a simply connected topological additive commutative
+group $`E`, for instance a lattice in a finite-dimensional real or complex vector space, and let
+$`E / L` be the orbit space {name}`AddAction.orbitRel.Quotient` of $`L` acting on $`E`. For every
+abelian group $`M`, the first singular cohomology group of $`E / L` with coefficients in $`M` is the
+group of homomorphisms $`L \to M` ({forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv`): the
+universal coefficient theorem in degree one identifies $`H^1(E / L; M)` with
+$`\operatorname{Hom}(H_1(E / L; \mathbb{Z}), M)` ({name}`TopCat.singularKroneckerEquivOne`), and
+$`H_1(E / L; \mathbb{Z})` is $`L` ({name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`).
 
-For `M = ℤ / 2`, the classes of `H¹(E / L; ℤ / 2)` are thus the characters `L → ℤ / 2`, the
-holonomies of the flat real lines over `E / L`: on a torus `C = ℂ / Λ`, these are the sign
-characters `π₁(C) → {±1}` of `C`, by which the normal operator of a square-zero torus is twisted.
+For $`M = \mathbb{Z} / 2`, the classes of $`H^1(E / L; \mathbb{Z} / 2)` are thus the characters
+$`L \to \mathbb{Z} / 2`, the holonomies of the flat real lines over $`E / L`: on a torus
+$`C = \mathbb{C} / \Lambda`, these are the sign characters $`\pi_1(C) \to \{\pm 1\}` of $`C`, by
+which the normal operator of a square-zero torus is twisted.
 
-The class corresponding to `χ : L → M` takes the value `χ (Γ 1 - Γ 0)` on the homology class of a
-loop with lift `Γ`
-(`AddSubgroup.singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass`).
-The identification is natural: pulling a class back along a continuous map of quotients induced by
-a continuous additive map `f : E → E'` carrying `L` into `L'` composes its homomorphism with the
-restriction of `f` to the lattices
-(`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap`). For `E = E'`,
-`f = id` and `L' ≤ L`, this describes the pullback of classes to the covering `E / L' → E / L` as
-the restriction of homomorphisms from `L` to `L'`
-(`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le`). For a lattice of
-finite rank `r`, `Nat.card H¹(E / L; M) = Nat.card M ^ r`
-(`AddSubgroup.natCard_orbitRelQuotient_singularCohomology_one`); since `Nat.card` is `0` on infinite
-types, for finite `M` this says that `H¹(E / L; M)` has `Nat.card M ^ r` elements.
+The class corresponding to $`\chi : L \to M` takes the value $`\chi (\Gamma 1 - \Gamma 0)` on the
+homology class of a loop with lift $`\Gamma`
+({forward}`AddSubgroup.singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass`). The
+identification is natural: pulling a class back along a continuous map of quotients induced by a
+continuous additive map $`f : E \to E'` carrying $`L` into $`L'` composes its homomorphism with the
+restriction of $`f` to the lattices
+({forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap`). For $`E = E'`,
+$`f = \operatorname{id}` and $`L' \le L`, this describes the pullback of classes to the covering
+$`E / L' \to E / L` as the restriction of homomorphisms from $`L` to $`L'`
+({forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le`). For a
+lattice of finite rank $`r`,
+$`\operatorname{Nat.card}(H^1(E / L; M)) = \operatorname{Nat.card}(M)^r`
+({forward}`AddSubgroup.natCard_orbitRelQuotient_singularCohomology_one`); since {name}`Nat.card` is
+$`0` on infinite types, for finite $`M` this says that $`H^1(E / L; M)` has
+{forward_lean}`Nat.card M ^ r` elements.
 
-Singular chains with integer coefficients are defined on spaces in the lowest universe, so `E` is a
-type in `Type`.
+Singular chains with integer coefficients are defined on spaces in the lowest universe, so $`E` is a
+type in {lean}`Type`.
 
 ## Main declarations
 
-* `AddSubgroup.orbitRelQuotientFirstCohomologyEquiv`: the isomorphism `H¹(E / L; M) ≃+ (L →+ M)`.
-* `AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_apply`: its value at `l ∈ L` is the Kronecker
-  pairing with the homology class corresponding to `l`.
-* `AddSubgroup.singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass`: the class of
-  a homomorphism evaluated on a loop is the homomorphism evaluated on its period displacement.
-* `AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap`: naturality in
+* {forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv`: the isomorphism
+  $`H^1(E / L; M) \simeq_{+} \operatorname{Hom}(L, M)` of additive groups, onto the additive
+  homomorphisms from $`L` to $`M`.
+* {forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_apply`: its value at $`l \in L` is the
+  Kronecker pairing with the homology class corresponding to $`l`.
+* {forward}`AddSubgroup.singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass`: the
+  class of a homomorphism evaluated on a loop is the homomorphism evaluated on its period
+  displacement.
+* {forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap`: naturality in
   lattice-preserving maps.
-* `AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le`: pullback to a
-  covering restricts homomorphisms to the sublattice.
-* `AddSubgroup.natCard_orbitRelQuotient_singularCohomology_one`: `Nat.card` of `H¹(E / L; M)`, its
-  order for finite `M`.
+* {forward}`AddSubgroup.orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le`: pullback
+  to a covering restricts homomorphisms to the sublattice.
+* {forward}`AddSubgroup.natCard_orbitRelQuotient_singularCohomology_one`: {name}`Nat.card` of
+  $`H^1(E / L; M)`, its order for finite $`M`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 3.2 (universal coefficients) and Theorem 2A.1 (Hurewicz in degree one).
 -/
 
@@ -79,17 +88,17 @@ namespace AddSubgroup
 variable {E : Type} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [SimplyConnectedSpace E] (L : AddSubgroup E) [DiscreteTopology L] (M : ModuleCat.{0} ℤ)
 
-/-- `AddSubgroup.orbitRelQuotientFirstHomologyEquiv`, on the first homology written as a value of
-the singular homology functor, the source of the Kronecker map. -/
+/-- {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`, on the first homology written as a value
+of the singular homology functor, the source of the Kronecker map. -/
 private def firstHomologyEquiv :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (𝟙_ _)).obj
       (TopCat.of (AddAction.orbitRel.Quotient L E)) ≃ₗ[ℤ] L :=
   L.orbitRelQuotientFirstHomologyEquiv
 
-/-- **The first cohomology of a lattice quotient.** For a discrete additive subgroup `L` of a
-simply connected topological additive commutative group `E` and an abelian group `M`, the first
-singular cohomology group `H¹(E / L; M)` is the group of homomorphisms `L → M`: a class is sent to
-its Kronecker pairing with the first homology `H₁(E / L; ℤ) = L`. -/
+/-- *The first cohomology of a lattice quotient.* For a discrete additive subgroup {lean}`L` of a
+simply connected topological additive commutative group {lean}`E` and an abelian group {lean}`M`,
+the first singular cohomology group $`H^1(E / L; M)` is the group of homomorphisms $`L \to M`: a
+class is sent to its Kronecker pairing with the first homology $`H_1(E / L; \mathbb{Z}) = L`. -/
 def orbitRelQuotientFirstCohomologyEquiv :
     (TopCat.of (AddAction.orbitRel.Quotient L E)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ M 1
       ≃+ (L →+ M) :=
@@ -101,8 +110,8 @@ def orbitRelQuotientFirstCohomologyEquiv :
       ((firstHomologyEquiv L).arrowCongrAddEquiv (LinearEquiv.refl ℤ M)).trans
         intLinearMapAddEquivAddMonoidHom
 
-/-- The homomorphism of a class `α ∈ H¹(E / L; M)` takes `l ∈ L` to the Kronecker pairing of `α`
-with the homology class corresponding to `l`. -/
+/-- The homomorphism of a class $`\alpha \in H^1(E / L; M)` takes $`l \in L` to the Kronecker
+pairing of {lean}`α` with the homology class corresponding to {lean}`l`. -/
 theorem orbitRelQuotientFirstCohomologyEquiv_apply
     (α : (TopCat.of (AddAction.orbitRel.Quotient L E)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ))
       ℤ M 1) (l : L) :
@@ -117,8 +126,8 @@ theorem orbitRelQuotientFirstCohomologyEquiv_apply
   -- `firstHomologyEquiv` is `orbitRelQuotientFirstHomologyEquiv` on a restated source
   rfl
 
-/-- The Kronecker pairing of the class of a homomorphism `χ : L → M` with a homology class `c` is
-`χ` evaluated at the element of `L` corresponding to `c`. -/
+/-- The Kronecker pairing of the class of a homomorphism $`\chi : L \to M` with a homology class
+{lean}`c` is {lean}`χ` evaluated at the element of {lean}`L` corresponding to {lean}`c`. -/
 @[simp]
 theorem singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm (χ : L →+ M)
     (c : ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient L E))).homology 1) :
@@ -130,9 +139,9 @@ theorem singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm (χ : L →+
   rw [AddEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply] at h
   exact h.symm
 
-/-- **Evaluation on loops.** The class of a homomorphism `χ : L → M` takes the value `χ l` on
-the homology class of a loop `γ` in `E / L`, where `l = Γ 1 - Γ 0` is the period displacement of
-any continuous lift `Γ : I → E` of `γ`. -/
+/-- *Evaluation on loops.* The class of a homomorphism $`\chi : L \to M` takes the value {lean}`χ l`
+on the homology class of a loop {lean}`γ` in $`E / L`, where {lean}`l = Γ 1 - Γ 0` is the period
+displacement of any continuous lift $`\Gamma : I \to E` of {lean}`γ`. -/
 theorem singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass (χ : L →+ M)
     {x : AddAction.orbitRel.Quotient L E} (γ : Path x x) (Γ : C(I, E))
     (hΓ : _root_.Quotient.mk (AddAction.orbitRel L E) ∘ Γ = γ) (l : L)
@@ -145,11 +154,11 @@ theorem singularKronecker_orbitRelQuotientFirstCohomologyEquiv_symm_loopClass (�
   congr 1
   exact Subtype.ext ((L.orbitRelQuotientFirstHomologyEquiv_loopClass γ Γ hΓ).trans hl.symm)
 
-/-- **Naturality.** Let `f : E → E'` be a continuous additive map and `φ : E / L → E' / L'` a
-continuous map induced by `f`, so that `f` carries `L` into `L'`
-(`AddMonoidHom.apply_mem_of_orbitRelQuotient_mk`). Pulling a class of
-`H¹(E' / L'; M)` back along `φ` composes its homomorphism `L' → M` with the restriction
-`L → L'` of `f`. -/
+/-- *Naturality.* Let $`f : E \to E'` be a continuous additive map and
+$`\varphi : E / L \to E' / L'` a continuous map induced by {lean}`f`, so that {lean}`f` carries
+{lean}`L` into {lean}`L'` ({name}`AddMonoidHom.apply_mem_of_orbitRelQuotient_mk`). Pulling a class
+of $`H^1(E' / L'; M)` back along {lean}`φ` composes its homomorphism $`L' \to M` with the
+restriction $`L \to L'` of {lean}`f`. -/
 theorem orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap {E' : Type} [AddCommGroup E']
     [TopologicalSpace E'] [IsTopologicalAddGroup E'] [SimplyConnectedSpace E']
     (L' : AddSubgroup E') [DiscreteTopology L'] (f : E →+ E') (hf : Continuous f)
@@ -169,9 +178,9 @@ theorem orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap {E' : Type} [
   exact (ConcreteCategory.comp_apply _ _ _).trans (congrArg _
     (L.orbitRelQuotientFirstHomologyEquiv_symm_singularHomologyMap L' f hf φ hφ l))
 
-/-- **Pullback to a covering.** For a discrete subgroup `L' ≤ L` and the covering
-`π : E / L' → E / L`, pulling a class of `H¹(E / L; M)` back along `π` restricts its homomorphism
-from `L` to `L'`. -/
+/-- *Pullback to a covering.* For a discrete subgroup $`L' \le L` and the covering
+$`\pi : E / L' \to E / L`, pulling a class of $`H^1(E / L; M)` back along {lean}`π` restricts its
+homomorphism from {lean}`L` to {lean}`L'`. -/
 theorem orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le {L' : AddSubgroup E}
     [DiscreteTopology L'] (h : L' ≤ L)
     (π : C(AddAction.orbitRel.Quotient L' E, AddAction.orbitRel.Quotient L E))
@@ -185,10 +194,10 @@ theorem orbitRelQuotientFirstCohomologyEquiv_singularCohomologyMap_of_le {L' : A
   -- the restriction of the identity of `E` to `L' → L` is the inclusion
   rfl
 
-/-- **The order of `H¹`.** For a lattice `L` of finite rank `r`,
-`Nat.card H¹(E / L; M) = Nat.card M ^ r`. Since `Nat.card` is `0` on infinite types, both sides
-vanish when `M` is infinite and `r > 0`; for finite `M`, `H¹(E / L; M)` has `Nat.card M ^ r`
-elements. -/
+/-- *The order of $`H^1`.* For a lattice {lean}`L` of finite rank $`r`,
+$`\operatorname{Nat.card}(H^1(E / L; M)) = \operatorname{Nat.card}(M)^r`. Since {name}`Nat.card` is
+$`0` on infinite types, both sides vanish when {lean}`M` is infinite and $`r > 0`; for finite
+{lean}`M`, $`H^1(E / L; M)` has {forward_lean}`Nat.card M ^ r` elements. -/
 theorem natCard_orbitRelQuotient_singularCohomology_one [Module.Free ℤ L] [Module.Finite ℤ L] :
     Nat.card ((TopCat.of (AddAction.orbitRel.Quotient L E)).singularCohomology
       (𝟙_ (ModuleCat.{0} ℤ)) ℤ M 1) = Nat.card M ^ Module.finrank ℤ L :=

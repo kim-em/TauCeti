@@ -12,60 +12,70 @@ public import TauCeti.AlgebraicTopology.Singular.Reduced
 public import TauCeti.Topology.Category.TopCat.Monoidal
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero singular cohomology as functions on path components
 
-Let `k` be a commutative ring and `X` a space. A class `u ∈ H⁰(X; k)` has a value
-`u(x) ∈ k` at every point `x : X` (`TauCeti.singularCohomologyZeroEval`): the Kronecker pairing of
-`u` with the class `[x] ∈ H₀(X; k)` of the point, equivalently the value at the unique point of the
-pullback of `u` along `x : pt ⟶ X` (`TauCeti.singularCohomologyZeroEval_naturality`). On the class
-of a `0`-cocycle it is the value of the cocycle on the point
-(`TauCeti.singularCohomologyZeroEval_homologyπ`). These values identify `H⁰(X; k)` with the
-functions `X → k` that are constant on path components:
+Let $`k` be a commutative ring and $`X` a space. A class $`u \in H^0(X; k)` has a value
+$`u(x) \in k` at every point $`x : X` ({forward}`TauCeti.singularCohomologyZeroEval`): the Kronecker
+pairing of $`u` with the class $`[x] \in H_0(X; k)` of the point, equivalently the value at the
+unique point of the pullback of $`u` along $`x : pt \longrightarrow X`
+({forward}`TauCeti.singularCohomologyZeroEval_naturality`). On the class of a $`0`-cocycle it is the
+value of the cocycle on the point ({forward}`TauCeti.singularCohomologyZeroEval_homologyπ`). These
+values identify $`H^0(X; k)` with the functions $`X \to k` that are constant on path components:
 
-* a class is determined by its values (`TauCeti.singularCohomologyZero_ext`), since the Kronecker
-  map `H⁰(X; k) ⟶ Hom(H₀(X; k), k)` is bijective and the point classes generate `H₀(X; k)`;
-* its values agree at points joined by a path (`TauCeti.singularCohomologyZeroEval_eq_of_joined`);
+* a class is determined by its values ({forward}`TauCeti.singularCohomologyZero_ext`), since the
+  Kronecker map $`H^0(X; k) \longrightarrow \operatorname{Hom}(H_0(X; k), k)` is bijective and the
+  point classes generate $`H_0(X; k)`;
+* its values agree at points joined by a path
+  ({forward}`TauCeti.singularCohomologyZeroEval_eq_of_joined`);
 * conversely every function constant on path components is the function of values of a class
-  (`TauCeti.exists_singularCohomologyZeroEval_eq`), through Mathlib's identification of `H₀(X; k)`
-  with the coproduct of copies of `k` over the path components.
+  ({forward}`TauCeti.exists_singularCohomologyZeroEval_eq`), through Mathlib's identification of
+  $`H_0(X; k)` with the coproduct of copies of $`k` over the path components.
 
-The value is defined more generally, as a morphism `H⁰(X; k, M) ⟶ M`, for a class
-`u ∈ H⁰(X; k, M)` with values in any module `M` (`TauCeti.singularCohomologyZeroEvalHom`), and
-`TauCeti.singularCohomologyZeroEval` is its case `M = k`. Naturality
-(`TauCeti.singularCohomologyMap_comp_singularCohomologyZeroEvalHom`) and constancy on path
-components (`TauCeti.singularCohomologyZeroEvalHom_eq_of_joined`) are proved for any `M`. For a
-Serre fibration these are the evaluations of the zeroth cohomology of the fibres at the points of
-the total space.
+The value is defined more generally, as a morphism $`H^0(X; k, M) \longrightarrow M`, for a class
+$`u \in H^0(X; k, M)` with values in any module $`M`
+({forward}`TauCeti.singularCohomologyZeroEvalHom`), and
+{forward}`TauCeti.singularCohomologyZeroEval` is its case $`M = k`. Naturality
+({forward}`TauCeti.singularCohomologyMap_comp_singularCohomologyZeroEvalHom`) and constancy on path
+components ({forward}`TauCeti.singularCohomologyZeroEvalHom_eq_of_joined`) are proved for any $`M`.
+For a Serre fibration these are the evaluations of the zeroth cohomology of the fibres at the points
+of the total space.
 
-The unit of the cup product, the class `TopCat.singularCohomologyZeroOne` of the constant
-cocycle `1`, has the value `1` everywhere, and on a path-connected space every degree-zero class
+The unit of the cup product, the class {forward}`TopCat.singularCohomologyZeroOne` of the constant
+cocycle $`1`, has the value $`1` everywhere, and on a path-connected space every degree-zero class
 is its value at any point times the unit
-(`TauCeti.eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne`), so evaluation at a point
-gives a `k`-linear equivalence `H⁰(X; k) ≃ₗ[k] k` (`TauCeti.singularCohomologyZeroEvalEquiv`);
-in particular the unit spans `H⁰(X; k)` (`TauCeti.span_singularCohomologyZeroOne_eq_top`).
-Pulling back along the constant map at `x` gives the value at `x` times the unit
-(`TauCeti.singularCohomologyMap_const_eq_singularCohomologyZeroEval_smul`), which reduces
+({forward}`TauCeti.eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne`), so evaluation at
+a point gives a $`k`-linear equivalence $`H^0(X; k) \simeq_{k} k`
+({forward}`TauCeti.singularCohomologyZeroEvalEquiv`); in particular the unit spans $`H^0(X; k)`
+({forward}`TauCeti.span_singularCohomologyZeroOne_eq_top`). Pulling back along the constant map at
+$`x` gives the value at $`x` times the unit
+({forward}`TauCeti.singularCohomologyMap_const_eq_singularCohomologyZeroEval_smul`), which reduces
 multiplicativity of the values for the cup product
-(`TauCeti.singularCohomologyZeroEval_singularCup`) to the unit law on a point, and implies that
-restricting `pr₂^* b + pr₁^* θ ⌣ pr₂^* c` along `TopCat.prodFiberInclusion X Y p` yields
-`b + θ(p) • c` (`TopCat.singularCohomologyMap_prodFiberInclusion_add_singularCup`).
+({forward}`TauCeti.singularCohomologyZeroEval_singularCup`) to the unit law on a point, and implies
+that restricting
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* c` along
+{forward_lean}`TopCat.prodFiberInclusion X Y p` yields $`b + \theta(p) \cdot c`
+({forward}`TopCat.singularCohomologyMap_prodFiberInclusion_add_singularCup`).
 
-Consequently invertibility in `H⁰(X; k)` can be tested pointwise, one path component at a time: a
+Consequently invertibility in $`H^0(X; k)` can be tested pointwise, one path component at a time: a
 square matrix of degree-zero classes whose matrices of values are invertible at every point is
-invertible for the cup product (`TauCeti.exists_singularCup_matrix_eq_one`), and in particular a
-class whose values are units is a unit (`TauCeti.exists_singularCup_eq_one`). The inverse has, at
-every point, the inverse matrix of values; it is a class because the matrix of values, and so its
-inverse, is constant on path components. The cup product with a unit is a bijection of the
-cohomology with any coefficients (`TauCeti.bijective_singularCup_left_of_singularCup_eq_one`), so
-the cup product with a class whose values are units is bijective in every degree
-(`TauCeti.bijective_singularCup_left_of_forall_isUnit`).
+invertible for the cup product ({forward}`TauCeti.exists_singularCup_matrix_eq_one`), and in
+particular a class whose values are units is a unit ({forward}`TauCeti.exists_singularCup_eq_one`).
+The inverse has, at every point, the inverse matrix of values; it is a class because the matrix of
+values, and so its inverse, is constant on path components. The cup product with a unit is a
+bijection of the cohomology with any coefficients
+({forward}`TauCeti.bijective_singularCup_left_of_singularCup_eq_one`), so the cup product with a
+class whose values are units is bijective in every degree
+({forward}`TauCeti.bijective_singularCup_left_of_forall_isUnit`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.1 (`H⁰(X; G)` is the group of functions `X → G` constant on path components) and
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.1 ($`H^0(X; G)` is the group of functions $`X \to G` constant on path components) and
   Section 3.2.
 -/
 
@@ -83,8 +93,8 @@ section Kronecker
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] {R M : C}
 
-/-- The Kronecker pairing of the class of a `0`-cocycle `φ` with the class of a point `x` is `φ`
-evaluated on the `0`-simplex `x`. -/
+/-- The Kronecker pairing of the class of a $`0`-cocycle {lean}`φ` with the class of a point
+{lean}`x` is {lean}`φ` evaluated on the $`0`-simplex {lean}`x`. -/
 @[reassoc (attr := simp)]
 lemma singularHomology₀Section_singularKronecker_homologyπ {X : TopCat.{w}} (k : Type*) [Ring k]
     [Linear k C] (x : X) (φ : (X.singularCochainComplex R k M).cycles 0) :
@@ -106,10 +116,10 @@ section Eval
 
 variable {X Y : TopCat.{w}}
 
-/-- **The value of a degree-zero class at a point, with values in a module.** The value
-`u(x) ∈ M` of `u ∈ H⁰(X; k, M)` at `x : X` is the Kronecker pairing of `u` with the class
-`[x] ∈ H₀(X; k)` of the point. For `M = k` its underlying linear map is
-`TauCeti.singularCohomologyZeroEval x`. -/
+/-- *The value of a degree-zero class at a point, with values in a module.* The value
+$`u(x) \in M` of $`u \in H^0(X; k, M)` at $`x : X` is the Kronecker pairing of $`u` with the class
+$`[x] \in H_0(X; k)` of the point. For $`M = k` its underlying linear map is
+{forward}`TauCeti.singularCohomologyZeroEval` at $`x`. -/
 def singularCohomologyZeroEvalHom (M : ModuleCat.{w} k) (x : X) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M 0 ⟶ M :=
   ModuleCat.ofHom ((ModuleCat.homLinearEquiv ≪≫ₗ LinearMap.ringLmapEquivSelf k k M).toLinearMap ∘ₗ
@@ -122,8 +132,8 @@ lemma singularCohomologyZeroEvalHom_apply (M : ModuleCat.{w} k) (x : X)
       (singularHomology₀Section (𝟙_ (ModuleCat.{w} k)) x ≫ X.singularKronecker k 0 u).hom (1 : k) :=
   (rfl)
 
-/-- The value at `x` of the class of a `0`-cocycle `φ` with values in a module is `φ` evaluated on
-the `0`-simplex `x`. -/
+/-- The value at {lean}`x` of the class of a $`0`-cocycle {lean}`φ` with values in a module is
+{lean}`φ` evaluated on the $`0`-simplex {lean}`x`. -/
 @[simp]
 lemma singularCohomologyZeroEvalHom_homologyπ (M : ModuleCat.{w} k) (x : X)
     (φ : (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k M).cycles 0) :
@@ -133,8 +143,8 @@ lemma singularCohomologyZeroEvalHom_homologyπ (M : ModuleCat.{w} k) (x : X)
         (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k M).iCycles 0 φ).hom (1 : k) := by
   rw [singularCohomologyZeroEvalHom_apply, singularHomology₀Section_singularKronecker_homologyπ]
 
-/-- **Naturality of the values**: pulling back along `f : X ⟶ Y` and taking the value at `x` is
-taking the value at `f x`. -/
+/-- *Naturality of the values*: pulling back along $`f : X \longrightarrow Y` and taking the value
+at {lean}`x` is taking the value at {lean}`f x`. -/
 @[reassoc (attr := simp)]
 lemma singularCohomologyMap_comp_singularCohomologyZeroEvalHom (M : ModuleCat.{w} k) (f : X ⟶ Y)
     (x : X) :
@@ -144,7 +154,7 @@ lemma singularCohomologyMap_comp_singularCohomologyZeroEvalHom (M : ModuleCat.{w
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, singularCohomologyZeroEvalHom_apply,
     TopCat.singularKronecker_naturality, singularHomology₀Section_naturality_assoc]
 
-/-- **The values of a degree-zero class are constant on path components**, with values in any
+/-- *The values of a degree-zero class are constant on path components*, with values in any
 module. -/
 theorem singularCohomologyZeroEvalHom_eq_of_joined (M : ModuleCat.{w} k) {x y : X}
     (h : Joined x y) : singularCohomologyZeroEvalHom M x = singularCohomologyZeroEvalHom M y := by
@@ -152,15 +162,15 @@ theorem singularCohomologyZeroEvalHom_eq_of_joined (M : ModuleCat.{w} k) {x y : 
   rw [singularCohomologyZeroEvalHom_apply, singularCohomologyZeroEvalHom_apply,
     singularHomology₀Section_eq_of_joined _ h]
 
-/-- **The value of a degree-zero class at a point**: the value `u(x) ∈ k` of
-`u ∈ H⁰(X; k)` at `x : X` is the Kronecker pairing of `u` with the class `[x] ∈ H₀(X; k)` of the
-point. It is the underlying linear map of `TauCeti.singularCohomologyZeroEvalHom` for `M = k`. -/
+/-- *The value of a degree-zero class at a point*: the value $`u(x) \in k` of $`u \in H^0(X; k)` at
+$`x : X` is the Kronecker pairing of $`u` with the class $`[x] \in H_0(X; k)` of the point. It is
+the underlying linear map of {name}`TauCeti.singularCohomologyZeroEvalHom` for $`M = k`. -/
 def singularCohomologyZeroEval (x : X) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0 →ₗ[k] k :=
   (singularCohomologyZeroEvalHom (𝟙_ (ModuleCat.{w} k)) x).hom
 
 /-- With values in the ring, the value of a degree-zero class at a point is
-`TauCeti.singularCohomologyZeroEval`. -/
+{name}`TauCeti.singularCohomologyZeroEval`. -/
 @[simp]
 lemma hom_singularCohomologyZeroEvalHom (x : X) :
     (singularCohomologyZeroEvalHom (𝟙_ (ModuleCat.{w} k)) x).hom = singularCohomologyZeroEval x :=
@@ -173,7 +183,8 @@ lemma singularCohomologyZeroEval_apply (x : X)
         X.singularKronecker k 0 u).hom (1 : k) :=
   (rfl)
 
-/-- The value at `x` of the class of a `0`-cocycle `φ` is `φ` evaluated on the `0`-simplex `x`. -/
+/-- The value at {lean}`x` of the class of a $`0`-cocycle {lean}`φ` is {lean}`φ` evaluated on the
+$`0`-simplex {lean}`x`. -/
 @[simp]
 lemma singularCohomologyZeroEval_homologyπ (x : X)
     (φ : (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))).cycles 0) :
@@ -185,7 +196,7 @@ lemma singularCohomologyZeroEval_homologyπ (x : X)
           φ).hom (1 : k) :=
   singularCohomologyZeroEvalHom_homologyπ _ x φ
 
-/-- **A degree-zero class is determined by its values at the points.** -/
+/-- *A degree-zero class is determined by its values at the points.* -/
 theorem singularCohomologyZero_ext
     {u v : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0}
     (h : ∀ x : X, singularCohomologyZeroEval x u = singularCohomologyZeroEval x v) : u = v := by
@@ -194,8 +205,8 @@ theorem singularCohomologyZero_ext
   ext
   exact h x
 
-/-- **Naturality of the values**: the value of a pulled-back class `f^* u` at `x` is the value of
-`u` at `f x`. -/
+/-- *Naturality of the values*: the value of a pulled-back class $`f^* u` at {lean}`x` is the value
+of {lean}`u` at {lean}`f x`. -/
 @[simp]
 lemma singularCohomologyZeroEval_naturality (f : X ⟶ Y) (x : X)
     (u : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
@@ -203,14 +214,14 @@ lemma singularCohomologyZeroEval_naturality (f : X ⟶ Y) (x : X)
       singularCohomologyZeroEval (f x) u :=
   ConcreteCategory.congr_hom (singularCohomologyMap_comp_singularCohomologyZeroEvalHom _ f x) u
 
-/-- **The values of a degree-zero class are constant on path components.** -/
+/-- *The values of a degree-zero class are constant on path components.* -/
 theorem singularCohomologyZeroEval_eq_of_joined {x y : X} (h : Joined x y)
     (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
     singularCohomologyZeroEval x u = singularCohomologyZeroEval y u :=
   ConcreteCategory.congr_hom (singularCohomologyZeroEvalHom_eq_of_joined _ h) u
 
-/-- **Every function constant on path components is the function of values of a degree-zero
-class.** -/
+/-- *Every function constant on path components is the function of values of a degree-zero
+class.* -/
 theorem exists_singularCohomologyZeroEval_eq (f : X → k)
     (hf : ∀ x y : X, Joined x y → f x = f y) :
     ∃ u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0,
@@ -232,7 +243,7 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X : TopCat.{w})
 
-/-- **The unit of the cup product** in `H⁰(X; k)`: the class of the constant cocycle `1`. -/
+/-- *The unit of the cup product* in $`H^0(X; k)`: the class of the constant cocycle $`1`. -/
 def singularCohomologyZeroOne :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0 :=
   (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))).homologyπ 0
@@ -244,15 +255,15 @@ lemma singularCohomologyZeroOne_def :
         (X.constSingularCocycle k (𝟙 (𝟙_ (ModuleCat.{w} k)))) :=
   (rfl)
 
-/-- **The left unit law** for the cup product with the unit class, with coefficients in any
-module `M`. -/
+/-- *The left unit law* for the cup product with the unit class, with coefficients in any
+module {lean}`M`. -/
 @[simp]
 lemma singularCup_singularCohomologyZeroOne_left {M : ModuleCat.{w} k} {q : ℕ} (h : 0 + q = q)
     (b : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M q) :
     X.singularCup k (λ_ _).inv (λ_ M).hom 0 q q h (singularCohomologyZeroOne X) b = b :=
   X.singularCup_constSingularCocycle_left k (η := 𝟙 _) (by simp) (by simp) h b
 
-/-- **The right unit law** for the cup product with the unit class. -/
+/-- *The right unit law* for the cup product with the unit class. -/
 @[simp]
 lemma singularCup_singularCohomologyZeroOne_right {p : ℕ} (h : p + 0 = p)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p) :
@@ -277,7 +288,7 @@ lemma singularCohomologyMap_singularCohomologyZeroOne {Y : TopCat.{w}} (f : X �
       X.singularCohomologyZeroOne :=
   TopCat.singularCohomologyMap_homologyπ_constSingularCocycle f k _
 
-/-- The unit class has the value `1` at every point. -/
+/-- The unit class has the value $`1` at every point. -/
 @[simp]
 lemma singularCohomologyZeroEval_singularCohomologyZeroOne (x : X) :
     singularCohomologyZeroEval x (X.singularCohomologyZeroOne (k := k)) = 1 := by
@@ -285,7 +296,7 @@ lemma singularCohomologyZeroEval_singularCohomologyZeroOne (x : X) :
     TopCat.iCycles_constSingularCocycle, SSet.ιChainComplex_constCochain]
   rfl
 
-/-- On a path-connected space every degree-zero class is its value at any point `x₀` times the
+/-- On a path-connected space every degree-zero class is its value at any point {lean}`x₀` times the
 unit class. -/
 lemma eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne [PathConnectedSpace X]
     (x₀ : X) (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
@@ -294,15 +305,15 @@ lemma eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne [PathConnecte
     rw [singularCohomologyZeroEval_eq_of_joined (PathConnectedSpace.joined x x₀), map_smul,
       singularCohomologyZeroEval_singularCohomologyZeroOne, smul_eq_mul, mul_one]
 
-/-- On a path-connected space the unit class `1` spans `H⁰(X; k)`. -/
+/-- On a path-connected space the unit class $`1` spans $`H^0(X; k)`. -/
 theorem span_singularCohomologyZeroOne_eq_top [PathConnectedSpace X] :
     Submodule.span k {X.singularCohomologyZeroOne (k := k)} = ⊤ :=
   Submodule.eq_top_iff'.2 fun u ↦ Submodule.mem_span_singleton.2
     ⟨_, (eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne
       (Classical.arbitrary X) u).symm⟩
 
-/-- On a path-connected space, evaluation at any point `x₀` identifies `H⁰(X; k)` with `k`,
-with inverse sending `c` to `c • 1`. -/
+/-- On a path-connected space, evaluation at any point {lean}`x₀` identifies $`H^0(X; k)` with
+{lean}`k`, with inverse sending $`c` to $`c \cdot 1`. -/
 def singularCohomologyZeroEvalEquiv [PathConnectedSpace X] (x₀ : X) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0 ≃ₗ[k] k :=
   LinearEquiv.ofLinearMap
@@ -311,21 +322,22 @@ def singularCohomologyZeroEvalEquiv [PathConnectedSpace X] (x₀ : X) :
     (LinearMap.ext fun c ↦ by simp)
     (LinearMap.ext fun u ↦ (eq_singularCohomologyZeroEval_smul_singularCohomologyZeroOne x₀ u).symm)
 
-/-- `TauCeti.singularCohomologyZeroEvalEquiv` evaluates a degree-zero class at `x₀`. -/
+/-- {name}`TauCeti.singularCohomologyZeroEvalEquiv` evaluates a degree-zero class at {lean}`x₀`. -/
 @[simp]
 lemma singularCohomologyZeroEvalEquiv_apply [PathConnectedSpace X] (x₀ : X)
     (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
     singularCohomologyZeroEvalEquiv x₀ u = singularCohomologyZeroEval x₀ u :=
   (rfl)
 
-/-- The inverse of `TauCeti.singularCohomologyZeroEvalEquiv` sends `c` to `c • 1`. -/
+/-- The inverse of {name}`TauCeti.singularCohomologyZeroEvalEquiv` sends {lean}`c` to $`c \cdot 1`.
+-/
 @[simp]
 lemma singularCohomologyZeroEvalEquiv_symm_apply [PathConnectedSpace X] (x₀ : X) (c : k) :
     (singularCohomologyZeroEvalEquiv x₀).symm c = c • X.singularCohomologyZeroOne :=
   (rfl)
 
-/-- Pulling back a degree-zero class along the constant map at `x` gives its value at `x` times
-the unit class. -/
+/-- Pulling back a degree-zero class along the constant map at {lean}`x` gives its value at
+{lean}`x` times the unit class. -/
 @[simp]
 lemma singularCohomologyMap_const_eq_singularCohomologyZeroEval_smul {Y : TopCat.{w}} (x : X)
     (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
@@ -336,7 +348,7 @@ lemma singularCohomologyMap_const_eq_singularCohomologyZeroEval_smul {Y : TopCat
       singularCohomologyZeroEval_singularCohomologyZeroOne, smul_eq_mul, mul_one,
       TopCat.const_apply]
 
-/-- **The values are multiplicative for the cup product.** -/
+/-- *The values are multiplicative for the cup product.* -/
 @[simp]
 theorem singularCohomologyZeroEval_singularCup (x : X)
     (u v : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
@@ -359,9 +371,9 @@ section Invertibility
 
 variable {X : TopCat.{w}} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Invertibility of a matrix of degree-zero classes is pointwise**: if `A` is a square matrix of
-classes in `H⁰(X; k)` whose matrix of values `(A i j)(x)` is invertible at every point `x`, then
-`A` has a two-sided inverse `B` for the matrix product built from the cup product. -/
+/-- *Invertibility of a matrix of degree-zero classes is pointwise*: if {lean}`A` is a square matrix
+of classes in $`H^0(X; k)` whose matrix of values $`A(i, j)(x)` is invertible at every point $`x`,
+then {lean}`A` has a two-sided inverse $`B` for the matrix product built from the cup product. -/
 theorem exists_singularCup_matrix_eq_one
     (A : ι → ι → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
     (hA : ∀ x : X, IsUnit (Matrix.of fun i j ↦ singularCohomologyZeroEval x (A i j))) :
@@ -400,7 +412,7 @@ theorem exists_singularCup_matrix_eq_one
     exact Matrix.nonsing_inv_mul _ ((Matrix.isUnit_iff_isUnit_det _).1 (hA x))
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **A degree-zero class whose values are units is a unit** for the cup product. -/
+/-- *A degree-zero class whose values are units is a unit* for the cup product. -/
 theorem exists_singularCup_eq_one
     (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
     (hu : ∀ x : X, IsUnit (singularCohomologyZeroEval x u)) :
@@ -412,9 +424,10 @@ theorem exists_singularCup_eq_one
   exact ⟨B () (), by simpa using h₁ () (), by simpa using h₂ () ()⟩
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **The cup product with a unit of `H⁰(X; k)` is bijective**: if `c ⌣ c' = 1` in `H⁰(X; k)`
-(hence also `c' ⌣ c = 1`, by graded commutativity), then `a ↦ a ⌣ c` is a bijection of `Hᵖ(X; M)`
-for every `k`-module `M`, with inverse `a ↦ a ⌣ c'`. -/
+/-- *The cup product with a unit of $`H^0(X; k)` is bijective*: if $`c \smile c' = 1` in
+$`H^0(X; k)` (hence also $`c' \smile c = 1`, by graded commutativity), then $`a \mapsto a \smile c`
+is a bijection of $`H^p(X; M)` for every {lean}`k`-module {lean}`M`, with inverse
+$`a \mapsto a \smile c'`. -/
 theorem bijective_singularCup_left_of_singularCup_eq_one
     {c c' : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0}
     (hcc' : X.singularCup k (λ_ _).inv (λ_ _).hom 0 0 0 rfl c c' = X.singularCohomologyZeroOne)
@@ -442,10 +455,10 @@ theorem bijective_singularCup_left_of_singularCup_eq_one
         (by simp [unitors_inv_equal]) (p := 0) (q := 0) (n := 0) rfl c c')] using hcc')⟩
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **The cup product with a degree-zero class whose values are units is bijective**: for such a
-class `u ∈ H⁰(X; k)` and a `k`-module `M`, the map `a ↦ a ⌣ u` on `Hᵖ(X; M)`, along the right
-unitor `M ⊗ k ≅ M`, is a bijection. Its inverse is the cup product with the inverse of `u` given by
-`TauCeti.exists_singularCup_eq_one`. -/
+/-- *The cup product with a degree-zero class whose values are units is bijective*: for such a class
+$`u \in H^0(X; k)` and a {lean}`k`-module {lean}`M`, the map $`a \mapsto a \smile u` on
+$`H^p(X; M)`, along the right unitor $`M \otimes k \cong M`, is a bijection. Its inverse is the cup
+product with the inverse of {lean}`u` given by {name}`TauCeti.exists_singularCup_eq_one`. -/
 theorem bijective_singularCup_left_of_forall_isUnit (M : ModuleCat.{w} k)
     (u : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
     (hu : ∀ x : X, IsUnit (singularCohomologyZeroEval x u)) (p : ℕ) :
@@ -464,8 +477,10 @@ open CartesianMonoidalCategory
 
 variable {k : Type w} [CommRing k] (M : ModuleCat.{w} k)
 
-/-- Restricting `pr₂^* b + pr₁^* θ ⌣ pr₂^* c` (`θ ∈ H⁰(X; k)`) along
-`TopCat.prodFiberInclusion X Y p` yields `b + θ(p) • c`. -/
+/-- Restricting
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* c`
+($`\theta \in H^0(X; k)`) along {lean}`TopCat.prodFiberInclusion X Y p` yields
+$`b + \theta(p) \cdot c`. -/
 theorem singularCohomologyMap_prodFiberInclusion_add_singularCup (X Y : TopCat.{w}) (p : X) (n : ℕ)
     (θ : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
     (b c : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :

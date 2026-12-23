@@ -7,48 +7,57 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Chains
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular cochain complex with values in a local system
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ = skeletonLT C (n + 1)` and base
-`X⁻¹ = skeletonLT C 0`, and let `L` be a local coefficient system on `C`. Restricting `L` to the
-skeleta (`TauCeti.skeletonSystem`), the relative cohomology groups `Hⁿ(Xⁿ, Xⁿ⁻¹; L)` with values
-in `L` (`TopPair.directCohomology`) form a cochain complex (`TauCeti.directCellularCochainComplex`),
-the cellular cochain complex of `C` with values in `L`. It is the cohomological counterpart of
-`TauCeti.twistedCellularChainComplex`.
+Let $`C \subseteq X` be a relative CW complex with skeleta
+$`X^n = \operatorname{skeletonLT}(C, n + 1)` and base $`X^{-1} = \operatorname{skeletonLT}(C, 0)`,
+and let $`L` be a local coefficient system on $`C`. Restricting $`L` to the skeleta
+({name}`TauCeti.skeletonSystem`), the relative cohomology groups $`H^n(X^n, X^{n-1}; L)` with values
+in $`L` ({name}`TopPair.directCohomology`) form a cochain complex
+({forward}`TauCeti.directCellularCochainComplex`), the cellular cochain complex of $`C` with values
+in $`L`. It is the cohomological counterpart of {name}`TauCeti.twistedCellularChainComplex`.
 
-The coboundary `Hⁿ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hⁿ⁺¹(Xⁿ⁺¹, Xⁿ; L)` is the map to `Hⁿ(Xⁿ; L)` followed by the
-connecting morphism of the pair `(Xⁿ⁺¹, Xⁿ)`, after the canonical identification of the
-restriction of `L` to `Xⁿ⁺¹` and then to `Xⁿ` with its restriction to `Xⁿ` directly
-(`TauCeti.skeletonPairSubspaceSystemIso`). Two consecutive coboundaries compose to zero because
-`Hⁿ(Xⁿ; L) ⟶ Hⁿ⁺¹(Xⁿ⁺¹, Xⁿ; L) ⟶ Hⁿ⁺¹(Xⁿ⁺¹; L)` are consecutive maps in the long exact sequence
-of that pair (`TopPair.directCohomologyδ_comp_directCohomologyπ`). After identifying the
-coefficients, the coboundary is the connecting morphism of the triple `(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of
-consecutive skeleta
-(`TauCeti.directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCohomologyδ`), as
-the cellular differential with local coefficients is for twisted homology.
+The coboundary $`H^n(X^n, X^{n-1}; L) \to H^{n+1}(X^{n+1}, X^n; L)` is the map to $`H^n(X^n; L)`
+followed by the connecting morphism of the pair $`(X^{n+1}, X^n)`, after the canonical
+identification of the restriction of $`L` to $`X^{n+1}` and then to $`X^n` with its restriction to
+$`X^n` directly ({name}`TauCeti.skeletonPairSubspaceSystemIso`). Two consecutive coboundaries
+compose to zero because $`H^n(X^n; L) \to H^{n+1}(X^{n+1}, X^n; L) \to H^{n+1}(X^{n+1}; L)` are
+consecutive maps in the long exact sequence of that pair
+({name}`TopPair.directCohomologyδ_comp_directCohomologyπ`). After identifying the coefficients, the
+coboundary is the connecting morphism of the triple $`(X^{n+1}, X^n, X^{n-1})` of consecutive
+skeleta
+({forward}`TauCeti.directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCohomologyδ`),
+as the cellular differential with local coefficients is for twisted homology.
 
 With values in the local system of fibre cohomology of a fibration over a CW complex
-(`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), this is the complex through which the second
-page `E₂^{p,q} = H^p(B; H^q(F; M))` of the cohomological Serre spectral sequence is to be read,
-the first page being the product of the fibre cohomology groups over the cells
-(`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`). Neither that identification nor
-the comparison of the cohomology of this complex with singular cohomology with values in `L` is
-made here; the coboundary is read through the skeleta relative to the base, the input of that
-comparison, in `TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cohomology`.
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.SerreLocalSystem")}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`),
+this is the complex through which the second page $`E_2^{p,q} = H^p(B; H^q(F; M))` of the
+cohomological Serre spectral sequence is to be read, the first page being the product of the fibre
+cohomology groups over the cells
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.CellFiber")}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXIsoPi`).
+Neither that identification nor the comparison of the cohomology of this complex with singular
+cohomology with values in $`L` is made here; the coboundary is read through the skeleta relative to
+the base, the input of that comparison, in
+{module -checked}`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cohomology`.
 
 ## Main definitions
 
-* `TauCeti.directCellularCochainGroup C L n`: the group `Hⁿ(Xⁿ, Xⁿ⁻¹; L)`.
-* `TauCeti.directCellularCoboundary C L n`: the cellular coboundary.
-* `TauCeti.directCellularCochainComplex C L`: the cellular cochain complex with values in `L`.
+* {forward}`TauCeti.directCellularCochainGroup` of $`C`, $`L` and $`n`: the group
+  $`H^n(X^n, X^{n-1}; L)`.
+* {forward}`TauCeti.directCellularCoboundary` of $`C`, $`L` and $`n`: the cellular coboundary.
+* {forward}`TauCeti.directCellularCochainComplex` of $`C` and $`L`: the cellular cochain complex
+  with values in $`L`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1 (cellular cohomology, Theorem 3.5) and
+* A. Hatcher, _Algebraic Topology_, Section 3.1 (cellular cohomology, Theorem 3.5) and
   Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -64,14 +73,15 @@ namespace TauCeti
 variable {R : Type u} [Ring R] {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-- The cellular cochain group of a relative CW complex in degree `n` with values in a local
-system `L`: the relative cohomology `Hⁿ(Xⁿ, Xⁿ⁻¹; L)` of the pair of consecutive skeleta. -/
+/-- The cellular cochain group of a relative CW complex in degree {lean}`n` with values in a local
+system {lean}`L`: the relative cohomology $`H^n(X^n, X^{n-1}; L)` of the pair of consecutive
+skeleta. -/
 abbrev directCellularCochainGroup (n : ℕ) : ModuleCat.{max w v} R :=
   (skeletonPair C n).directCohomology (skeletonSystem C L (n + 1)) n
 
-/-- The cellular coboundary `Hⁿ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hⁿ⁺¹(Xⁿ⁺¹, Xⁿ; L)` with values in a local system:
-the map to `Hⁿ(Xⁿ; L)`, followed by the identification of the coefficients and the connecting
-morphism of the pair `(Xⁿ⁺¹, Xⁿ)`. -/
+/-- The cellular coboundary $`H^n(X^n, X^{n-1}; L) \to H^{n+1}(X^{n+1}, X^n; L)` with values in a
+local system: the map to $`H^n(X^n; L)`, followed by the identification of the coefficients and the
+connecting morphism of the pair $`(X^{n+1}, X^n)`. -/
 def directCellularCoboundary (n : ℕ) :
     directCellularCochainGroup C L n ⟶ directCellularCochainGroup C L (n + 1) :=
   ((skeletonPair C n).directCohomologyπ (skeletonSystem C L (n + 1)) n ≫
@@ -89,9 +99,9 @@ lemma directCellularCoboundary_def (n : ℕ) :
         (skeletonPair C (n + 1)).directCohomologyδ (skeletonSystem C L (n + 1 + 1)) n (n + 1) :=
   (rfl)
 
-/-- The cellular coboundary `Hⁿ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hⁿ⁺¹(Xⁿ⁺¹, Xⁿ; L)` with values in a local system is
-the identification of the coefficients followed by the connecting morphism of the triple
-`(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of consecutive skeleta. -/
+/-- The cellular coboundary $`H^n(X^n, X^{n-1}; L) \to H^{n+1}(X^{n+1}, X^n; L)` with values in a
+local system is the identification of the coefficients followed by the connecting morphism of the
+triple $`(X^{n+1}, X^n, X^{n-1})` of consecutive skeleta. -/
 lemma directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCohomologyδ (n : ℕ) :
     directCellularCoboundary C L n =
       (skeletonPair C n).directCohomologyCoefficientMap
@@ -107,8 +117,8 @@ lemma directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCoho
   exact congrArg (· ≫ _)
     ((skeletonPair C n).directCohomologyπ_naturality_coefficient _ n).symm
 
-/-- The cellular coboundary lands in the kernel of the map from `Hⁿ⁺¹(Xⁿ⁺¹, Xⁿ; L)` to
-`Hⁿ⁺¹(Xⁿ⁺¹; L)`. -/
+/-- The cellular coboundary lands in the kernel of the map from $`H^{n+1}(X^{n+1}, X^n; L)` to
+$`H^{n+1}(X^{n+1}; L)`. -/
 private lemma directCellularCoboundary_comp_directCohomologyπ (n : ℕ) :
     directCellularCoboundary C L n ≫
       (skeletonPair C (n + 1)).directCohomologyπ (skeletonSystem C L (n + 1 + 1)) (n + 1) = 0 := by
@@ -133,8 +143,8 @@ lemma directCellularCoboundary_comp_directCellularCoboundary (n : ℕ) :
       ((eq_whisker (directCellularCoboundary_comp_directCohomologyπ C L n) _).trans zero_comp))
         _).trans zero_comp)
 
-/-- The cellular cochain complex of a relative CW complex `C` with values in a local system `L` on
-`C`. -/
+/-- The cellular cochain complex of a relative CW complex {lean}`C` with values in a local system
+{lean}`L` on {lean}`C`. -/
 def directCellularCochainComplex : CochainComplex (ModuleCat.{max w v} R) ℕ :=
   CochainComplex.of (directCellularCochainGroup C L) (directCellularCoboundary C L)
     (directCellularCoboundary_comp_directCellularCoboundary C L)
@@ -146,7 +156,7 @@ lemma directCellularCochainComplex_X (n : ℕ) :
     (directCellularCochainComplex C L).X n = directCellularCochainGroup C L n := (rfl)
 
 /-- The differentials of the cellular cochain complex with values in a local system are the
-cellular coboundaries, transported across `TauCeti.directCellularCochainComplex_X`. -/
+cellular coboundaries, transported across {name}`TauCeti.directCellularCochainComplex_X`. -/
 @[simp]
 lemma directCellularCochainComplex_d (n : ℕ) :
     (directCellularCochainComplex C L).d n (n + 1) =

@@ -12,69 +12,84 @@ public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 import TauCeti.Algebra.Module.Torsion.Int
 import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 import TauCeti.CategoryTheory.Linear.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for the integral cup pairing
 
-Let `M` be a closed manifold of dimension `n`, that is a compact Hausdorff space charted on a real
-normed space of finite dimension `n`, with a homological orientation `o`. Poincaré duality
-(`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`) is stated in the
-convention of fundamental classes: singular chains with coefficients in `ULift ℤ`, and the
-`ℤ`-linear structure of `ModuleCat ℤ` as a preadditive category. The cup pairing
-`TopCat.singularCupPairing` and capping with a homology class `TopCat.singularCapLinearMap` use
-instead chain coefficients and cochain values the unit object `ℤ` of `ModuleCat ℤ`, with the
-`ℤ`-linear structure of a category of modules; this is also the convention of the Künneth
-decompositions of products with circles, such as `TopCat.singularCohomologyAddCircleProdSlantEquiv`.
+Let $`M` be a closed manifold of dimension $`n`, that is a compact Hausdorff space charted on a real
+normed space of finite dimension $`n`, with a homological orientation $`o`. Poincaré duality
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`) is stated in
+the convention of fundamental classes: singular chains with coefficients in {lean}`ULift ℤ`, and the
+$`\mathbb{Z}`-linear structure of {lean}`ModuleCat ℤ` as a preadditive category. The cup pairing
+{name}`TopCat.singularCupPairing` and capping with a homology class
+{name}`TopCat.singularCapLinearMap` use instead chain coefficients and cochain values the unit
+object $`\mathbb{Z}` of {lean}`ModuleCat ℤ`, with the $`\mathbb{Z}`-linear structure of a category
+of modules; this is also the convention of the Künneth decompositions of products with circles, such
+as
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.AddCircle")}`TopCat.singularCohomologyAddCircleProdSlantEquiv`.
 
-This file transports Poincaré duality to the second convention. Write `[M]_ℤ ∈ Hₙ(M; ℤ)`
-(`TauCeti.HomologicalOrientation.intFundamentalClass`) for the fundamental class read with chain
-coefficients `ℤ`, its image under the coefficient isomorphism `TauCeti.uliftIntIso`. Then capping
-with `[M]_ℤ` is a bijection
+This file transports Poincaré duality to the second convention. Write
+$`[M]_{\mathbb{Z}} \in H_n(M; \mathbb{Z})`
+({name}`TauCeti.HomologicalOrientation.intFundamentalClass`) for the fundamental class read with
+chain coefficients $`\mathbb{Z}`, its image under the coefficient isomorphism
+{name}`TauCeti.uliftIntIso`. Then capping with $`[M]_{\mathbb{Z}}` is a bijection
 
-`Hᵖ(M; ℤ) → H_q(M; ℤ)`, `α ↦ [M]_ℤ ⌢ α`, `p + q = n`
+$`H^p(M; \mathbb{Z}) \to H_q(M; \mathbb{Z})`, $`\alpha \mapsto [M]_{\mathbb{Z}} \frown \alpha`,
+$`p + q = n`
 
-(`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`), the
-**Poincaré duality isomorphism** `TauCeti.HomologicalOrientation.poincareDualEquiv`. Since
-`⟨β, [M]_ℤ ⌢ α⟩ = ⟨α ⌣ β, [M]_ℤ⟩`, every homology class `x ∈ H_q(M; ℤ)` has a Poincaré dual
-`α ∈ Hᵖ(M; ℤ)`, with `⟨α ⌣ β, [M]_ℤ⟩ = ⟨β, x⟩` for every `β ∈ H^q(M; ℤ)`
-(`TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`). This is
-how integral intersection numbers on a closed manifold are computed by evaluating classes on
-homology classes. For instance, a class `v ∈ H²(Y; ℤ)` on a closed oriented three-manifold `Y`
-with `⟨v, x⟩ = 1` on some `x ∈ H₂(Y; ℤ)` has a partner `a ∈ H¹(Y; ℤ)` with `⟨a ⌣ v, [Y]_ℤ⟩ = 1`.
-The dual class is not unique in general, since torsion of `H_q(M; ℤ)` is invisible to the integral
-Kronecker pairing. When `H₁(M; ℤ)` is finitely generated, the universal coefficient theorem in
-degree one makes the cup pairing `Hⁿ⁻¹(M; ℤ) × H¹(M; ℤ) → ℤ` perfect modulo torsion: there are
-classes `bᵢ` and `cᵢ` with `⟨bᵢ ⌣ cⱼ, [M]_ℤ⟩ = δᵢⱼ`, spanning both groups modulo torsion
-(`TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`).
+({forward}`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`), the
+*Poincaré duality isomorphism* {forward}`TauCeti.HomologicalOrientation.poincareDualEquiv`. Since
+$`\langle \beta, [M]_{\mathbb{Z}} \frown \alpha \rangle = \langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle`,
+every homology class $`x \in H_q(M; \mathbb{Z})` has a Poincaré dual
+$`\alpha \in H^p(M; \mathbb{Z})`, with
+$`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle = \langle \beta, x \rangle` for every
+$`\beta \in H^q(M; \mathbb{Z})`
+({forward}`TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`).
+This is how integral intersection numbers on a closed manifold are computed by evaluating classes on
+homology classes. For instance, a class $`v \in H^2(Y; \mathbb{Z})` on a closed oriented
+three-manifold $`Y` with $`\langle v, x\rangle = 1` on some $`x \in H_2(Y; \mathbb{Z})` has a
+partner $`a \in H^1(Y; \mathbb{Z})` with $`\langle a \smile v, [Y]_{\mathbb{Z}} \rangle = 1`. The
+dual class is not unique in general, since torsion of $`H_q(M; \mathbb{Z})` is invisible to the
+integral Kronecker pairing. When $`H_1(M; \mathbb{Z})` is finitely generated, the universal
+coefficient theorem in degree one makes the cup pairing
+$`H^{n-1}(M; \mathbb{Z}) \times H^1(M; \mathbb{Z}) \to \mathbb{Z}` perfect modulo torsion: there are
+classes $`b_i` and $`c_i` with $`\langle b_i \smile c_j, [M]_{\mathbb{Z}} \rangle = \delta_{ij}`,
+spanning both groups modulo torsion
+({forward}`TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`).
 
-The two conventions are related by the linear equivalence `TopCat.integralCohomologyEquiv`. The
-proof compares the two cap products by their naturality in the chain coefficients
-(`TopCat.singularCapLinearMap_singularCohomologyChainCoefficientMap`) and by their independence
-of the presentation of the `ℤ`-linear structure (`TopCat.singularCap_eqToHom`).
+The two conventions are related by the linear equivalence {name}`TopCat.integralCohomologyEquiv`.
+The proof compares the two cap products by their naturality in the chain coefficients
+({name}`TopCat.singularCapLinearMap_singularCohomologyChainCoefficientMap`) and by their
+independence of the presentation of the $`\mathbb{Z}`-linear structure
+({name}`TopCat.singularCap_eqToHom`).
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.poincareDualEquiv`: the Poincaré duality isomorphism
-  `Hᵖ(M; ℤ) ≃ H_q(M; ℤ)`, `α ↦ [M]_ℤ ⌢ α`.
+* {forward}`TauCeti.HomologicalOrientation.poincareDualEquiv`: the Poincaré duality isomorphism
+  $`H^p(M; \mathbb{Z}) \simeq H_q(M; \mathbb{Z})`, $`\alpha \mapsto [M]_{\mathbb{Z}} \frown \alpha`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.`
-  `singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv`: after the change of
-  convention `TopCat.integralCohomologyEquiv`, capping with `[M]_ℤ` is capping with `[M]`.
-* `TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`: capping with
-  the integral fundamental class `[M]_ℤ` is bijective.
-* `TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`: every
-  integral homology class has a Poincaré dual for the cup pairing on `[M]_ℤ`.
-* `TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`:
-  when `H₁(M; ℤ)` is finitely generated, the cup pairing on `[M]_ℤ` pairs `Hⁿ⁻¹(M; ℤ)` with
-  `H¹(M; ℤ)` perfectly modulo torsion.
+* the {name}`TauCeti.HomologicalOrientation` lemma
+  {forward (full := TauCeti.HomologicalOrientation.singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv)}`singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv`:
+  after the change of convention {name}`TopCat.integralCohomologyEquiv`, capping with
+  $`[M]_{\mathbb{Z}}` is capping with $`[M]`.
+* {forward}`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`:
+  capping with the integral fundamental class $`[M]_{\mathbb{Z}}` is bijective.
+* {forward}`TauCeti.HomologicalOrientation.exists_forall_singularCupPairing_eq_singularKronecker`:
+  every integral homology class has a Poincaré dual for the cup pairing on $`[M]_{\mathbb{Z}}`.
+* {forward}`TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`:
+  when $`H_1(M; \mathbb{Z})` is finitely generated, the cup pairing on $`[M]_{\mathbb{Z}}` pairs
+  $`H^{n-1}(M; \mathbb{Z})` with $`H^1(M; \mathbb{Z})` perfectly modulo torsion.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.30 (Poincaré duality for closed manifolds) and the identity
-  `⟨ψ, x ⌢ φ⟩ = ⟨φ ⌣ ψ, x⟩` before it.
+  $`\langle \psi, x \frown \varphi \rangle = \langle \varphi \smile \psi, x \rangle` before it.
 -/
 
 public section
@@ -92,11 +107,12 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
 attribute [local instance 1100] ModuleCat.instLinear
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **Comparison of the two conventions for capping with the fundamental class.** A class `α` of
-integral cohomology `Hᵖ(M; ℤ)` in the convention of fundamental classes
-(`TopCat.integralCohomology`) is carried to the convention of `TopCat.singularCapLinearMap` by the
-linear equivalence `TopCat.integralCohomologyEquiv`. Capping the result with `[M]_ℤ` is capping `α`
-with the fundamental class `[M]`. -/
+/-- *Comparison of the two conventions for capping with the fundamental class.* A class {lean}`α` of
+integral cohomology $`H^p(M; \mathbb{Z})` in the convention of fundamental classes
+({name}`TopCat.integralCohomology`) is carried to the convention of
+{name}`TopCat.singularCapLinearMap` by the linear equivalence
+{name}`TopCat.integralCohomologyEquiv`. Capping the result with $`[M]_{\mathbb{Z}}` is capping
+{lean}`α` with the fundamental class $`[M]`. -/
 theorem singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv {p q : ℕ}
     (h : p + q = n) (α : (TopCat.of M).integralCohomology p) :
     (TopCat.of M).singularCapLinearMap ℤ h (o.intFundamentalClass hn)
@@ -116,10 +132,11 @@ theorem singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv {p q : 
   exact (@TopCat.singularCapAddHom_apply _ _ _ _ (_) (_) _ _ _ _ _ _ _ _ _ _ _ _ _ α).symm
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **Poincaré duality for the integral fundamental class.** For a closed manifold `M` of
-dimension `n` with a homological orientation, capping with the fundamental class read with chain
-coefficients `ℤ` is a bijection `Hᵖ(M; ℤ) → H_q(M; ℤ)`, `α ↦ [M]_ℤ ⌢ α`, for `p + q = n`, in the
-convention of `TopCat.singularCapLinearMap` and `TopCat.singularCupPairing`. -/
+/-- *Poincaré duality for the integral fundamental class.* For a closed manifold {lean}`M` of
+dimension {lean}`n` with a homological orientation, capping with the fundamental class read with
+chain coefficients $`\mathbb{Z}` is a bijection $`H^p(M; \mathbb{Z}) \to H_q(M; \mathbb{Z})`,
+$`\alpha \mapsto [M]_{\mathbb{Z}} \frown \alpha`, for $`p + q = n`, in the convention of
+{name}`TopCat.singularCapLinearMap` and {name}`TopCat.singularCupPairing`. -/
 theorem bijective_singularCapLinearMap_intFundamentalClass {p q : ℕ} (h : p + q = n) :
     Function.Bijective ((TopCat.of M).singularCapLinearMap ℤ h (o.intFundamentalClass hn)) := by
   -- After the change of convention, capping with `[M]_ℤ` is the cap product of
@@ -129,9 +146,9 @@ theorem bijective_singularCapLinearMap_intFundamentalClass {p q : ℕ} (h : p + 
   funext α
   exact o.singularCapLinearMap_intFundamentalClass_integralCohomologyEquiv hn h α
 
-/-- **The Poincaré duality isomorphism** `Hᵖ(M; ℤ) ≃ H_q(M; ℤ)`, `p + q = n`, of a closed manifold
-`M` of dimension `n` with a homological orientation: capping with the integral fundamental class,
-`α ↦ [M]_ℤ ⌢ α`. -/
+/-- *The Poincaré duality isomorphism* $`H^p(M; \mathbb{Z}) \simeq H_q(M; \mathbb{Z})`,
+$`p + q = n`, of a closed manifold {lean}`M` of dimension {lean}`n` with a homological orientation:
+capping with the integral fundamental class, $`\alpha \mapsto [M]_{\mathbb{Z}} \frown \alpha`. -/
 def poincareDualEquiv {p q : ℕ} (h : p + q = n) :
     (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p ≃ₗ[ℤ]
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -139,17 +156,19 @@ def poincareDualEquiv {p q : ℕ} (h : p + q = n) :
   LinearEquiv.ofBijective ((TopCat.of M).singularCapLinearMap ℤ h (o.intFundamentalClass hn))
     (o.bijective_singularCapLinearMap_intFundamentalClass hn h)
 
-/-- The Poincaré dual of `α` is the cap product `[M]_ℤ ⌢ α`. -/
+/-- The Poincaré dual of {lean}`α` is the cap product $`[M]_{\mathbb{Z}} \frown \alpha`. -/
 theorem poincareDualEquiv_apply {p q : ℕ} (h : p + q = n)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p) :
     o.poincareDualEquiv hn h α =
       (TopCat.of M).singularCapLinearMap ℤ h (o.intFundamentalClass hn) α :=
   (rfl)
 
-/-- **Poincaré duals of integral homology classes.** On a closed manifold `M` of dimension `n` with
-a homological orientation, every class `x ∈ H_q(M; ℤ)` has a Poincaré dual `α ∈ Hᵖ(M; ℤ)`,
-`p + q = n`, for the cup pairing on the integral fundamental class `[M]_ℤ`:
-`⟨α ⌣ β, [M]_ℤ⟩ = ⟨β, x⟩` for every `β ∈ H^q(M; ℤ)`. -/
+/-- *Poincaré duals of integral homology classes.* On a closed manifold {lean}`M` of dimension
+{lean}`n` with a homological orientation, every class $`x \in H_q(M; \mathbb{Z})` has a Poincaré
+dual $`\alpha \in H^p(M; \mathbb{Z})`, $`p + q = n`, for the cup pairing on the integral fundamental
+class $`[M]_{\mathbb{Z}}`:
+$`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle = \langle \beta, x \rangle` for every
+$`\beta \in H^q(M; \mathbb{Z})`. -/
 theorem exists_forall_singularCupPairing_eq_singularKronecker {p q : ℕ} (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M)) :
@@ -161,12 +180,13 @@ theorem exists_forall_singularCupPairing_eq_singularKronecker {p q : ℕ} (h : p
   exact ⟨α, fun β ↦ by
     rw [TopCat.singularCupPairing_eq_singularKronecker_singularCapLinearMap, hα]⟩
 
-/-- **Poincaré duality pairs `Hⁿ⁻¹(M; ℤ)` with `H¹(M; ℤ)` perfectly modulo torsion.** Let `M` be a
-closed manifold of dimension `n = p + 1` with a homological orientation, whose first integral
-homology `H₁(M; ℤ)` is finitely generated. Then there are finitely many classes `bᵢ ∈ Hᵖ(M; ℤ)`
-and `cᵢ ∈ H¹(M; ℤ)` with `⟨bᵢ ⌣ cⱼ, [M]_ℤ⟩ = δᵢⱼ` such that every class of `Hᵖ(M; ℤ)` differs
-from a combination of the `bᵢ`, and every class of `H¹(M; ℤ)` from a combination of the `cᵢ`, by
-an element of finite order. -/
+/-- *Poincaré duality pairs $`H^{n-1}(M; \mathbb{Z})` with $`H^1(M; \mathbb{Z})` perfectly modulo
+torsion.* Let {lean}`M` be a closed manifold of dimension $`n = p + 1` with a homological
+orientation, whose first integral homology $`H_1(M; \mathbb{Z})` is finitely generated. Then there
+are finitely many classes $`b_i \in H^p(M; \mathbb{Z})` and $`c_i \in H^1(M; \mathbb{Z})` with
+$`\langle b_i \smile c_j, [M]_{\mathbb{Z}} \rangle = \delta_{ij}` such that every class of
+$`H^p(M; \mathbb{Z})` differs from a combination of the $`b_i`, and every class of
+$`H^1(M; \mathbb{Z})` from a combination of the $`c_i`, by an element of finite order. -/
 theorem exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum {p : ℕ} (h : p + 1 = n)
     [Module.Finite ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
       (𝟙_ (ModuleCat.{0} ℤ))).obj (TopCat.of M))] :

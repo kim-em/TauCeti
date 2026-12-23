@@ -12,35 +12,44 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex
 import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Prod
 import TauCeti.CategoryTheory.Category.ULift
 import TauCeti.Topology.Category.TopCat.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classifying space of a product of categories
 
-The two projections of `C × D` induce a continuous map
-`TauCeti.CategoryTheory.classifyingSpace.prodMap C D : B(C × D) → BC × BD` into the ordinary
-product, for categories in arbitrary universes. It is a bijection
-(`TauCeti.CategoryTheory.classifyingSpace.prodMap_bijective`), and a homeomorphism when `BC` or
-`BD` is locally compact (`TauCeti.CategoryTheory.classifyingSpace.isHomeomorph_prodMap`), in
-particular when the nerve of `C` or of `D` has finitely many nondegenerate simplices
-(`TauCeti.CategoryTheory.classifyingSpace.isHomeomorph_prodMap_of_nerve_finite`). For the arrow
-category `[1] = Fin 2` this gives the cylinder `B(C × [1]) ≃ₜ BC × I`
-(`TauCeti.CategoryTheory.classifyingSpace.prodFinTwoHomeomorph`). It sends the objects `(X, 0)` and
-`(X, 1)` to the two ends of the segment over the vertex of `X`, and its inverse restricts on the
-two ends to the maps induced by the inclusions `X ↦ (X, 0)` and `X ↦ (X, 1)` of `C` into `C × [1]`.
+The two projections of $`C \times D` induce a continuous map
+{forward}`TauCeti.CategoryTheory.classifyingSpace.prodMap` of $`C` and $`D`,
+$`B(C \times D) \to BC \times BD`, into the ordinary product, for categories in arbitrary universes.
+It is a bijection ({forward}`TauCeti.CategoryTheory.classifyingSpace.prodMap_bijective`), and a
+homeomorphism when $`BC` or $`BD` is locally compact
+({forward}`TauCeti.CategoryTheory.classifyingSpace.isHomeomorph_prodMap`), in particular when the
+nerve of $`C` or of $`D` has finitely many nondegenerate simplices
+({forward}`TauCeti.CategoryTheory.classifyingSpace.isHomeomorph_prodMap_of_nerve_finite`). For the
+arrow category $`[1]` = {lean}`Fin 2` this gives the cylinder
+$`B(C \times [1]) \simeq_{t} BC \times I`
+({forward}`TauCeti.CategoryTheory.classifyingSpace.prodFinTwoHomeomorph`). It sends the objects
+$`(X, 0)` and $`(X, 1)` to the two ends of the segment over the vertex of $`X`, and its inverse
+restricts on the two ends to the maps induced by the inclusions $`X \mapsto (X, 0)` and
+$`X \mapsto (X, 1)` of $`C` into $`C \times [1]`.
 
-For small categories `C` and `D` in a common universe, `prodMap C D` is the realization of the
-isomorphism `CategoryTheory.nerve.prodIso C D : N(C × D) ≅ N C ⊗ N D` followed by the comparison
-map `|N C ⊗ N D| → |N C| × |N D|`
-(`TauCeti.CategoryTheory.classifyingSpace.prodMap_eq_prodComparison_comp`). The comparison map is
-bijective (`SSet.prodComparison_toTop_bijective`) and a homeomorphism when one of the factors is
-locally compact (`SSet.isHomeomorph_prodComparison_toTop`). The general case reduces to this one by
-lifting both categories to a common universe with `AsSmall`: lifting the two factors of a product
-and lowering them again is strictly the identity (`CategoryTheory.AsSmall.prod_up_comp_prod_down`,
-`CategoryTheory.AsSmall.prod_down_comp_prod_up`).
+For small categories $`C` and $`D` in a common universe,
+{forward}`TauCeti.CategoryTheory.classifyingSpace.prodMap` of $`C` and $`D` is the realization of
+the isomorphism {name}`CategoryTheory.nerve.prodIso` of $`C` and $`D`,
+$`N(C \times D) \cong N C \otimes N D`, followed by the comparison map
+$`|N C \otimes N D| \to |N C| \times |N D|`
+({forward}`TauCeti.CategoryTheory.classifyingSpace.prodMap_eq_prodComparison_comp`). The comparison
+map is bijective ({name}`SSet.prodComparison_toTop_bijective`) and a homeomorphism when one of the
+factors is locally compact ({name}`SSet.isHomeomorph_prodComparison_toTop`). The general case
+reduces to this one by lifting both categories to a common universe with
+{name (full := CategoryTheory.AsSmall)}`AsSmall`: lifting the two factors of a product and lowering
+them again is strictly the identity ({name}`CategoryTheory.AsSmall.prod_up_comp_prod_down`,
+{name}`CategoryTheory.AsSmall.prod_down_comp_prod_up`).
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, formula (4).
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, formula (4).
 -/
 
 public section
@@ -55,13 +64,14 @@ section
 
 variable (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D]
 
-/-- The map `B(C × D) → BC × BD` induced by the two projections of `C × D`. -/
+/-- The map $`B(C \times D) \to BC \times BD` induced by the two projections of $`C \times D`. -/
 noncomputable def prodMap :
     C(classifyingSpace (C × D), classifyingSpace C × classifyingSpace D) :=
   (mapOfFunctor (CategoryTheory.Prod.fst C D)).prodMk
     (mapOfFunctor (CategoryTheory.Prod.snd C D))
 
-/-- The two coordinates of `prodMap C D p` are the images of `p` under the two projections. -/
+/-- The two coordinates of {lean}`prodMap C D p` are the images of {lean}`p` under the two
+projections. -/
 @[simp] lemma prodMap_apply (p : classifyingSpace (C × D)) :
     prodMap C D p =
       (mapOfFunctor (CategoryTheory.Prod.fst C D) p,
@@ -70,9 +80,9 @@ noncomputable def prodMap :
 
 end
 
-/-- For small categories in a common universe, `prodMap C D` is the realization of the isomorphism
-`nerve.prodIso C D : N(C × D) ≅ N C ⊗ N D` followed by the comparison map
-`|N C ⊗ N D| → |N C| × |N D|`. -/
+/-- For small categories in a common universe, {lean}`prodMap C D` is the realization of the
+isomorphism {lean}`nerve.prodIso C D` : $`N(C \times D) \cong N C \otimes N D` followed by the
+comparison map $`|N C \otimes N D| \to |N C| \times |N D|`. -/
 theorem prodMap_eq_prodComparison_comp (C D : Type u) [Category.{u} C] [Category.{u} D] :
     ⇑(prodMap C D) = ⇑(prodComparison SSet.toTop (nerve C) (nerve D)) ∘
       ⇑(SSet.toTop.map (nerve.prodIso C D).hom) := by
@@ -84,14 +94,14 @@ theorem prodMap_eq_prodComparison_comp (C D : Type u) [Category.{u} C] [Category
   rw [Function.comp_apply, TopCat.prodComparison_apply, prodMap_apply,
     mapOfFunctor_eq_classifyingSpaceMap, mapOfFunctor_eq_classifyingSpaceMap, hfst, hsnd]
 
-/-- `prodMap_bijective` for small categories in a common universe. -/
+/-- {forward}`prodMap_bijective` for small categories in a common universe. -/
 private lemma prodMap_bijective_of_univ (C D : Type u) [Category.{u} C] [Category.{u} D] :
     Function.Bijective (prodMap C D) := by
   rw [prodMap_eq_prodComparison_comp]
   exact (SSet.prodComparison_toTop_bijective _ _).comp
     (TopCat.homeoOfIso (SSet.toTop.mapIso (nerve.prodIso C D))).bijective
 
-/-- `isHomeomorph_prodMap` for small categories in a common universe. -/
+/-- {forward}`isHomeomorph_prodMap` for small categories in a common universe. -/
 private lemma isHomeomorph_prodMap_of_univ (C D : Type u) [Category.{u} C] [Category.{u} D]
     (h : LocallyCompactSpace (classifyingSpace C) ∨ LocallyCompactSpace (classifyingSpace D)) :
     IsHomeomorph (prodMap C D) := by
@@ -101,8 +111,8 @@ private lemma isHomeomorph_prodMap_of_univ (C D : Type u) [Category.{u} C] [Cate
 
 variable (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D]
 
-/-- Lifting both factors to the common universe `max u₁ v₁ u₂ v₂` with `AsSmall` turns
-`prodMap C D` into `prodMap` of the lifted categories. -/
+/-- Lifting both factors to the common universe $`\max u_1 v_1 u_2 v_2` with {name}`AsSmall` turns
+{lean}`prodMap C D` into {name}`prodMap` of the lifted categories. -/
 private lemma prodMap_eq_comp :
     ⇑(prodMap C D) =
       ((asSmallHomeomorph.{max u₂ v₂} C).prodCongr
@@ -126,14 +136,14 @@ private lemma prodMap_eq_comp :
   simp only [Homeomorph.coe_prodCongr, Prod.map_apply, asSmallHomeomorph_apply_eq_mapOfFunctor,
     ← ContinuousMap.comp_apply, ← mapOfFunctor_comp, hfst, hsnd]
 
-/-- The map `B(C × D) → BC × BD` induced by the two projections is a bijection. -/
+/-- The map $`B(C \times D) \to BC \times BD` induced by the two projections is a bijection. -/
 theorem prodMap_bijective : Function.Bijective (prodMap C D) := by
   rw [prodMap_eq_comp]
   exact (Homeomorph.bijective _).comp
     ((prodMap_bijective_of_univ _ _).comp (Homeomorph.bijective _))
 
-/-- The map `B(C × D) → BC × BD` induced by the two projections is a homeomorphism onto the
-product when `BC` or `BD` is locally compact. -/
+/-- The map $`B(C \times D) \to BC \times BD` induced by the two projections is a homeomorphism onto
+the product when $`BC` or $`BD` is locally compact. -/
 theorem isHomeomorph_prodMap
     (h : LocallyCompactSpace (classifyingSpace C) ∨ LocallyCompactSpace (classifyingSpace D)) :
     IsHomeomorph (prodMap C D) := by
@@ -143,8 +153,9 @@ theorem isHomeomorph_prodMap
   exact h.imp (asSmallHomeomorph.{max u₂ v₂} C).locallyCompactSpace_iff.1
     (asSmallHomeomorph.{max u₁ v₁} D).locallyCompactSpace_iff.1
 
-/-- The map `B(C × D) → BC × BD` induced by the two projections is a homeomorphism onto the
-product when the nerve of `C` or of `D` has finitely many nondegenerate simplices. -/
+/-- The map $`B(C \times D) \to BC \times BD` induced by the two projections is a homeomorphism onto
+the product when the nerve of {lean}`C` or of {lean}`D` has finitely many nondegenerate simplices.
+-/
 theorem isHomeomorph_prodMap_of_nerve_finite (h : (nerve C).Finite ∨ (nerve D).Finite) :
     IsHomeomorph (prodMap C D) := by
   refine isHomeomorph_prodMap C D ?_
@@ -153,49 +164,50 @@ theorem isHomeomorph_prodMap_of_nerve_finite (h : (nerve C).Finite ∨ (nerve D)
   · exact .inl WeaklyLocallyCompactSpace.locallyCompactSpace
   · exact .inr WeaklyLocallyCompactSpace.locallyCompactSpace
 
-/-- The homeomorphism `B(C × D) ≃ₜ BC × BD` given by the two projections, when `BC` or `BD` is
-locally compact. -/
+/-- The homeomorphism $`B(C \times D) \simeq_{t} BC \times BD` given by the two projections, when
+$`BC` or $`BD` is locally compact. -/
 noncomputable def prodHomeomorph
     (h : LocallyCompactSpace (classifyingSpace C) ∨ LocallyCompactSpace (classifyingSpace D)) :
     classifyingSpace (C × D) ≃ₜ classifyingSpace C × classifyingSpace D :=
   (isHomeomorph_prodMap C D h).homeomorph
 
-/-- The homeomorphism `prodHomeomorph C D h` is the map `prodMap C D`. -/
+/-- The homeomorphism {lean}`prodHomeomorph C D h` is the map {lean}`prodMap C D`. -/
 @[simp] lemma prodHomeomorph_apply
     (h : LocallyCompactSpace (classifyingSpace C) ∨ LocallyCompactSpace (classifyingSpace D))
     (p : classifyingSpace (C × D)) :
     prodHomeomorph C D h p = prodMap C D p :=
   (rfl)
 
-/-- The classifying space of `C × [1]`, for the arrow category `[1] = Fin 2`, is the cylinder
-`BC × I` on `BC`. -/
+/-- The classifying space of $`C \times [1]`, for the arrow category $`[1]` = {lean}`Fin 2`, is the
+cylinder $`BC \times I` on $`BC`. -/
 noncomputable def prodFinTwoHomeomorph :
     classifyingSpace (C × Fin 2) ≃ₜ classifyingSpace C × unitInterval :=
   (prodHomeomorph C (Fin 2) (.inr WeaklyLocallyCompactSpace.locallyCompactSpace)).trans
     ((Homeomorph.refl _).prodCongr finTwoHomeomorphI)
 
-/-- The coordinates of `prodFinTwoHomeomorph C p` are the images of `p` in `BC` and in `B[1]`,
-the latter read in `I` through `finTwoHomeomorphI`. -/
+/-- The coordinates of {lean}`prodFinTwoHomeomorph C p` are the images of {lean}`p` in $`BC` and in
+$`B[1]`, the latter read in $`I` through {name}`finTwoHomeomorphI`. -/
 @[simp] lemma prodFinTwoHomeomorph_apply (p : classifyingSpace (C × Fin 2)) :
     prodFinTwoHomeomorph C p =
       (mapOfFunctor (CategoryTheory.Prod.fst C (Fin 2)) p,
         finTwoHomeomorphI (mapOfFunctor (CategoryTheory.Prod.snd C (Fin 2)) p)) :=
   (rfl)
 
-/-- The cylinder `B(C × [1]) ≃ₜ BC × I` sends the object `(X, 0)` to the bottom end of the segment
-over the vertex of `X`. -/
+/-- The cylinder $`B(C \times [1]) \simeq_{t} BC \times I` sends the object $`(X, 0)` to the bottom
+end of the segment over the vertex of {lean}`X`. -/
 theorem prodFinTwoHomeomorph_vertex_zero (X : C) :
     prodFinTwoHomeomorph C (vertex (X, (0 : Fin 2))) = (vertex X, 0) := by
   simp
 
-/-- The cylinder `B(C × [1]) ≃ₜ BC × I` sends the object `(X, 1)` to the top end of the segment
-over the vertex of `X`. -/
+/-- The cylinder $`B(C \times [1]) \simeq_{t} BC \times I` sends the object $`(X, 1)` to the top end
+of the segment over the vertex of {lean}`X`. -/
 theorem prodFinTwoHomeomorph_vertex_one (X : C) :
     prodFinTwoHomeomorph C (vertex (X, (1 : Fin 2))) = (vertex X, 1) := by
   simp
 
-/-- The inverse of the cylinder `B(C × [1]) ≃ₜ BC × I` sends the point `(p, 0)` of the bottom end
-to the image of `p` under the map induced by the inclusion `X ↦ (X, 0)` of `C` into `C × [1]`. -/
+/-- The inverse of the cylinder $`B(C \times [1]) \simeq_{t} BC \times I` sends the point $`(p, 0)`
+of the bottom end to the image of {lean}`p` under the map induced by the inclusion
+$`X \mapsto (X, 0)` of {lean}`C` into $`C \times [1]`. -/
 @[simp] lemma prodFinTwoHomeomorph_symm_apply_zero (p : classifyingSpace C) :
     (prodFinTwoHomeomorph C).symm (p, 0) =
       mapOfFunctor (CategoryTheory.Prod.sectL C (0 : Fin 2)) p := by
@@ -211,8 +223,9 @@ to the image of `p` under the map induced by the inclusion `X ↦ (X, 0)` of `C`
     hsnd, mapOfFunctor_id, mapOfFunctor_const, ContinuousMap.id_apply, ContinuousMap.const_apply,
     finTwoHomeomorphI_vertex_zero]
 
-/-- The inverse of the cylinder `B(C × [1]) ≃ₜ BC × I` sends the point `(p, 1)` of the top end to
-the image of `p` under the map induced by the inclusion `X ↦ (X, 1)` of `C` into `C × [1]`. -/
+/-- The inverse of the cylinder $`B(C \times [1]) \simeq_{t} BC \times I` sends the point $`(p, 1)`
+of the top end to the image of {lean}`p` under the map induced by the inclusion $`X \mapsto (X, 1)`
+of {lean}`C` into $`C \times [1]`. -/
 @[simp] lemma prodFinTwoHomeomorph_symm_apply_one (p : classifyingSpace C) :
     (prodFinTwoHomeomorph C).symm (p, 1) =
       mapOfFunctor (CategoryTheory.Prod.sectL C (1 : Fin 2)) p := by

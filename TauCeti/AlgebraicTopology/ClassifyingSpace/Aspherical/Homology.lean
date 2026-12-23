@@ -9,46 +9,52 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Homology.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Uniqueness
 import TauCeti.AlgebraicTopology.ClassifyingSpace.CWComplex
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The homology of a CW `K(G, 1)` with trivial coefficients
+# The homology of a CW $`K(G, 1)` with trivial coefficients
 
-Let `X` be an aspherical Hausdorff CW complex, based at an arbitrary point `x`, with fundamental
-group identified with `G` by `Ψ : π₁(X, x) ≃* G`. This file defines the comparison
-`Hₙ(X; k) ≅ Hₙ(G, k)` of the singular homology of `X` with Mathlib's group homology of the trivial
-representation `k`, for every commutative ring `k` and every degree `n`
-(`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`). It is the map induced on homology by the
-pointed comparison `TauCeti.IsAspherical.classifyingSpaceHomotopyEquiv` with Milnor's classifying
-space, followed by `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`.
+Let $`X` be an aspherical Hausdorff CW complex, based at an arbitrary point $`x`, with fundamental
+group identified with $`G` by $`\Psi : \pi_1(X, x) \simeq_{*} G`. This file defines the comparison
+$`H_n(X; k) \cong H_n(G, k)` of the singular homology of $`X` with Mathlib's group homology of the
+trivial representation $`k`, for every commutative ring $`k` and every degree $`n`
+({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`). It is the map induced on
+homology by the pointed comparison {name}`TauCeti.IsAspherical.classifyingSpaceHomotopyEquiv` with
+Milnor's classifying space, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`.
 
-Some isomorphism of this kind follows from the homotopy invariance of singular homology alone,
-since `X` is homotopy equivalent to `classifyingSpace G`. The point of this file is that the
-comparison is a definite function of `(X, x, Ψ)`: the homology of a `K(G, 1)` is written `Hₙ(G)`
-(Hatcher, Section 2.2), and this is the identification that justifies the notation, functorially.
+Some isomorphism of this kind follows from the homotopy invariance of singular homology alone, since
+$`X` is homotopy equivalent to $`\operatorname{classifyingSpace}(G)`. The point of this file is that
+the comparison is a definite function of $`(X, x, \Psi)`: the homology of a $`K(G, 1)` is written
+$`H_n(G)` (Hatcher, Section 2.2), and this is the identification that justifies the notation,
+functorially.
 
-* It is computed by any pointed map `X → classifyingSpace G` inducing `Ψ`, since such maps are
-  homotopic relative to the base point
-  (`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_eq`).
+* It is computed by any pointed map $`X \to \operatorname{classifyingSpace}(G)` inducing $`\Psi`,
+  since such maps are homotopic relative to the base point
+  ({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_eq`).
 * On Milnor's model with its own identification of the fundamental group it is the isomorphism
-  `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology` on the nose
-  (`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_classifyingSpace`).
+  {name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology` on the nose
+  ({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_classifyingSpace`).
 * It is natural along pointed maps compatible with a homomorphism of groups
-  (`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_naturality`).
-* Changing `Ψ` by an isomorphism `α` of groups changes it by `groupHomology.map α`
-  (`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_trans_hom`). So it depends on `Ψ`, and
-  not only on `X`, whenever an automorphism of `G` acts nontrivially on `Hₙ(G, k)`.
+  ({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_naturality`).
+* Changing $`\Psi` by an isomorphism $`\alpha` of groups changes it by the change-of-group map
+  {name}`groupHomology.map` along $`\alpha`
+  ({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_trans_hom`). So it depends on
+  $`\Psi`, and not only on $`X`, whenever an automorphism of $`G` acts nontrivially on $`H_n(G, k)`.
 
 ## Main definitions and results
 
-* `TauCeti.IsAspherical.singularHomologyIsoGroupHomology`: `Hₙ(X; k) ≅ Hₙ(G, k)` for an
-  aspherical Hausdorff CW complex `X` with `π₁(X, x)` identified with `G`.
-* `TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_naturality`: its naturality in
-  `(X, Ψ)`.
+* {forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`: $`H_n(X; k) \cong H_n(G, k)` for
+  an aspherical Hausdorff CW complex $`X` with $`\pi_1(X, x)` identified with $`G`.
+* {forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_naturality`: its naturality in
+  $`(X, \Psi)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B and Section 2.2.
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B and Section 2.2.
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter II, Section 4.
 -/
 
@@ -64,21 +70,23 @@ variable {G : Type u} [Group G] {X : Type u} [TopologicalSpace X] [T2Space X]
   [Topology.CWComplex (Set.univ : Set X)] {x : X} (hX : IsAspherical X x)
   (Ψ : FundamentalGroup X x ≃* G) (k : Type u) [CommRing k] (n : ℕ)
 
-/-- **The homology of a CW `K(G, 1)` is the group homology of `G`.** For an aspherical Hausdorff
-CW complex `X` whose fundamental group at `x` is identified with `G` by `Ψ`, the singular homology
-`Hₙ(X; k)` is Mathlib's group homology `Hₙ(G, k)` of the trivial representation: the map induced
-by the pointed comparison `TauCeti.IsAspherical.classifyingSpaceHomotopyEquiv`, followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. It depends only on `(X, x, Ψ)`
-(`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_eq`). -/
+/-- *The homology of a CW $`K(G, 1)` is the group homology of {lean}`G`.* For an aspherical
+Hausdorff CW complex {lean}`X` whose fundamental group at {lean}`x` is identified with {lean}`G` by
+{lean}`Ψ`, the singular homology $`H_n(X; k)` is Mathlib's group homology $`H_n(G, k)` of the
+trivial representation: the map induced by the pointed comparison
+{name}`TauCeti.IsAspherical.classifyingSpaceHomotopyEquiv`, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. It depends only on $`(X, x, \Psi)`
+({forward}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_eq`). -/
 noncomputable def singularHomologyIsoGroupHomology :
     ((singularChains k).obj (TopCat.of X)).homology n ≅ groupHomology (Rep.trivial k G k) n :=
   (hX.classifyingSpaceHomotopyEquiv Ψ).singularHomologyIso (ModuleCat.of k k) n ≪≫
     classifyingSpaceSingularHomologyIsoGroupHomology k G n
 
-/-- **The comparison is computed by any pointed map inducing `Ψ`.** If `c : X → classifyingSpace G`
-sends `x` to the base point and induces `Ψ` on fundamental groups, then
-`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` is the map `c` induces on homology,
-followed by `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- *The comparison is computed by any pointed map inducing {lean}`Ψ`.* If
+{lean}`c : X → classifyingSpace G` sends {lean}`x` to the base point and induces {lean}`Ψ` on
+fundamental groups, then {name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` is the map
+{lean}`c` induces on homology, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 theorem singularHomologyIsoGroupHomology_hom_eq {c : C(X, classifyingSpace G)}
     (hc : c x = classifyingSpaceBasepoint G)
     (hcΨ : ∀ a, classifyingSpaceFundamentalGroupMulEquiv G (mapOfEq c hc a) = Ψ a) :
@@ -93,11 +101,11 @@ theorem singularHomologyIsoGroupHomology_hom_eq {c : C(X, classifyingSpace G)}
       (ContinuousMap.Homotopic.homologyMap_singularChains_map_eq k n
         (hX.homotopicRel_classifyingSpaceHomotopyEquiv Ψ hc hcΨ).homotopic))
 
-/-- **On Milnor's model the comparison is the pinned isomorphism.** For
-`X = classifyingSpace G`, based at its base point, with the identification
-`classifyingSpaceFundamentalGroupMulEquiv G`,
-`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` is
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- *On Milnor's model the comparison is the pinned isomorphism.* For
+$`X = \operatorname{classifyingSpace}(G)`, based at its base point, with the identification
+{lean}`classifyingSpaceFundamentalGroupMulEquiv G`,
+{name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` is
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 @[simp]
 theorem singularHomologyIsoGroupHomology_classifyingSpace
     (h : IsAspherical (classifyingSpace G) (classifyingSpaceBasepoint G)) :
@@ -108,12 +116,13 @@ theorem singularHomologyIsoGroupHomology_classifyingSpace
     fun a ↦ by rw [mapOfEq_id], TopCat.ofHom_id, CategoryTheory.Functor.map_id,
     HomologicalComplex.homologyMap_id, Category.id_comp]
 
-/-- **Naturality of the comparison.** Let `X` and `Y` be aspherical Hausdorff CW complexes with
-fundamental groups identified with `G` and `H` by `Ψ` and `Ψ'`, `f : X → Y` a pointed map and
-`φ : G →* H` a homomorphism with `Ψ' ∘ π₁(f) = φ ∘ Ψ`. Then the comparisons
-`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` carry the map `f` induces on singular
-homology to the change-of-group map `groupHomology.map φ`, with the identity on the trivial
-coefficients `k`. -/
+/-- *Naturality of the comparison.* Let {lean}`X` and {lean}`Y` be aspherical Hausdorff CW complexes
+with fundamental groups identified with {lean}`G` and {lean}`H` by {lean}`Ψ` and {lean}`Ψ'`,
+$`f : X \to Y` a pointed map and {lean}`φ : G →* H` a homomorphism with
+$`\Psi' \circ \pi_1(f) = \varphi \circ \Psi`. Then the comparisons
+{name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` carry the map {lean}`f` induces on
+singular homology to the change-of-group map {name}`groupHomology.map` along {lean}`φ`, with the
+identity on the trivial coefficients {lean}`k`. -/
 @[reassoc]
 theorem singularHomologyIsoGroupHomology_hom_naturality {H : Type u} [Group H] {Y : Type u}
     [TopologicalSpace Y] [T2Space Y] [Topology.CWComplex (Set.univ : Set Y)] {y : Y}
@@ -141,9 +150,9 @@ theorem singularHomologyIsoGroupHomology_hom_naturality {H : Type u} [Group H] {
   simp only [← Category.assoc, ← HomologicalComplex.homologyMap_comp, ← Functor.map_comp,
     ← TopCat.ofHom_comp, hhomotopic.homologyMap_singularChains_map_eq k n]
 
-/-- The inverse comparisons `TauCeti.IsAspherical.singularHomologyIsoGroupHomology` carry the
-change-of-group map `groupHomology.map φ` to the map induced on singular homology by a pointed map
-`f` with `Ψ' ∘ π₁(f) = φ ∘ Ψ`. -/
+/-- The inverse comparisons {name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` carry the
+change-of-group map {name}`groupHomology.map` along {lean}`φ` to the map induced on singular
+homology by a pointed map {lean}`f` with $`\Psi' \circ \pi_1(f) = \varphi \circ \Psi`. -/
 @[reassoc]
 theorem singularHomologyIsoGroupHomology_inv_naturality {H : Type u} [Group H] {Y : Type u}
     [TopologicalSpace Y] [T2Space Y] [Topology.CWComplex (Set.univ : Set Y)] {y : Y}
@@ -156,10 +165,10 @@ theorem singularHomologyIsoGroupHomology_inv_naturality {H : Type u} [Group H] {
   rw [Iso.comp_inv_eq, Category.assoc,
     hX.singularHomologyIsoGroupHomology_hom_naturality Ψ k n hY Ψ' hf hφ, Iso.inv_hom_id_assoc]
 
-/-- **Changing the identification of the fundamental group.** Composing `Ψ` with an isomorphism
-of groups `α : G ≃* H` composes the comparison
-`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` with the change-of-group map
-`groupHomology.map α`. -/
+/-- *Changing the identification of the fundamental group.* Composing {lean}`Ψ` with an isomorphism
+of groups {lean}`α : G ≃* H` composes the comparison
+{name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology` with the change-of-group map
+{name}`groupHomology.map` along {lean}`α`. -/
 theorem singularHomologyIsoGroupHomology_trans_hom {H : Type u} [Group H] (α : G ≃* H) :
     (hX.singularHomologyIsoGroupHomology (Ψ.trans α) k n).hom =
       (hX.singularHomologyIsoGroupHomology Ψ k n).hom ≫

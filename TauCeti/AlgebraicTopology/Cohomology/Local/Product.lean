@@ -12,62 +12,70 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Extension
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cross
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Sphere
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cohomology of a product at a point
 
-Let `V₁` and `V₂` be finite-dimensional real normed spaces of dimensions `p` and `q`, and `K` a
-commutative ring. The local cohomology groups `Hᵖ(V₁, V₁ ∖ {0}; K)`, `H^q(V₂, V₂ ∖ {0}; K)` and
-`Hᵖ⁺^q(V₁ × V₂, (V₁ × V₂) ∖ {0}; K)` are copies of `K`. This file proves that the product
-`pr₁^* g₁ ⌣ pr₂^* g₂` (`TauCeti.complZeroPairCross`) of generators `g₁` and `g₂` is a generator
-(`TauCeti.span_complZeroPairCross_eq_top`), for every commutative ring `K`, and the same for
-topological vector spaces linearly homeomorphic to `V₁` and `V₂`, such as the fibres of vector
-bundles (`TauCeti.span_complZeroPairCross_eq_top_of_continuousLinearEquiv`). On the fibres of a
-direct sum of vector bundles this says that the product of two Thom classes is a Thom class
-(`TauCeti.IsThomClass.thomPairCup`).
+Let $`V_1` and $`V_2` be finite-dimensional real normed spaces of dimensions $`p` and $`q`, and $`K`
+a commutative ring. The local cohomology groups $`H^p(V_1, V_1 \setminus \{0\}; K)`,
+$`H^q(V_2, V_2 \setminus \{0\}; K)` and
+$`H^{p+q}(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\}; K)` are copies of $`K`. This file proves
+that the product $`\operatorname{pr}_1^* g_1 \smile \operatorname{pr}_2^* g_2`
+({name}`TauCeti.complZeroPairCross`) of generators $`g_1` and $`g_2` is a generator
+({forward}`TauCeti.span_complZeroPairCross_eq_top`), for every commutative ring $`K`, and the same
+for topological vector spaces linearly homeomorphic to $`V_1` and $`V_2`, such as the fibres of
+vector bundles ({forward}`TauCeti.span_complZeroPairCross_eq_top_of_continuousLinearEquiv`). On the
+fibres of a direct sum of vector bundles this says that the product of two Thom classes is a Thom
+class
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Prod")}`TauCeti.IsThomClass.thomPairCup`).
 
 The proof compares relative with absolute classes on compact spaces.
 
-* At points `x₁ ∈ M₁` and `x₂ ∈ M₂` with charts, a class of local cohomology generates exactly
-  when its Kronecker pairing with a generator of local homology is a unit
-  (`TauCeti.span_singularCohomology_complSingleton_eq_top_iff`). Suppose that some absolute
-  classes `μ₁ ∈ Hₚ(M₁; K)` and `μ₂ ∈ H_q(M₂; K)` map to generators of the local homology at `x₁`
-  and `x₂`, as fundamental classes of closed manifolds do. The image of the cross product
-  `μ₁ × μ₂` in the local homology of `M₁ × M₂` at `(x₁, x₂)` pairs with `pr₁^* a₁ ⌣ pr₂^* a₂` to
-  `⟨a₁, μ₁⟩ ⟨a₂, μ₂⟩`
-  (`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_singularHomologyCross`), a unit
-  when `a₁` and `a₂` generate. A linear form on a copy of `K` which takes a unit value at a class
-  forces that class to generate, so the product generates
-  (`TauCeti.span_singularRelativeCupPullback_fst_snd_eq_top`).
-* A space `V` of dimension `p ≥ 1` is an open subset of its one-point compactification, the sphere
-  `Sᵖ` (`onePointEquivSphereOfFinrankEq`), whose standard generator of `Hₚ(Sᵖ; K)` is a
-  fundamental class (`TauCeti.isFundamentalClass_singularHomologyTopCatSphereGenerator`); in
-  dimension `0` the space is a point. Local cohomology is unchanged along open embeddings into
-  Hausdorff spaces, by excision for the compact set `{x}`
-  (`TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_singleton`), and the product of the
-  open embeddings `V₁ → M₁` and `V₂ → M₂` carries the product of classes on `M₁ × M₂` to the
-  product on `V₁ × V₂` (`TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`).
+* At points $`x_1 \in M_1` and $`x_2 \in M_2` with charts, a class of local cohomology generates
+  exactly when its Kronecker pairing with a generator of local homology is a unit
+  ({name}`TauCeti.span_singularCohomology_complSingleton_eq_top_iff`). Suppose that some absolute
+  classes $`\mu_1 \in H_p(M_1; K)` and $`\mu_2 \in H_q(M_2; K)` map to generators of the local
+  homology at $`x_1` and $`x_2`, as fundamental classes of closed manifolds do. The image of the
+  cross product $`\mu_1 \times \mu_2` in the local homology of $`M_1 \times M_2` at $`(x_1, x_2)`
+  pairs with $`\operatorname{pr}_1^* a_1 \smile \operatorname{pr}_2^* a_2` to
+  $`\langle a_1, \mu_1\rangle \langle a_2, \mu_2\rangle`
+  ({name}`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_singularHomologyCross`), a
+  unit when $`a_1` and $`a_2` generate. A linear form on a copy of $`K` which takes a unit value at
+  a class forces that class to generate, so the product generates
+  ({forward}`TauCeti.span_singularRelativeCupPullback_fst_snd_eq_top`).
+* A space $`V` of dimension $`p \ge 1` is an open subset of its one-point compactification, the
+  sphere $`S^p` ({name}`onePointEquivSphereOfFinrankEq`), whose standard generator of $`H_p(S^p; K)`
+  is a fundamental class ({name}`TauCeti.isFundamentalClass_singularHomologyTopCatSphereGenerator`);
+  in dimension $`0` the space is a point. Local cohomology is unchanged along open embeddings into
+  Hausdorff spaces, by excision for the compact set $`\{x\}`
+  ({name}`TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_singleton`), and the product of the
+  open embeddings $`V_1 \to M_1` and $`V_2 \to M_2` carries the product of classes on
+  $`M_1 \times M_2` to the product on $`V_1 \times V_2`
+  ({name}`TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`).
 
 ## Main results
 
-* `TauCeti.span_singularRelativeCupPullback_fst_snd_eq_top`: at points carrying local fundamental
-  classes, the product of generators of local cohomology is a generator.
-* `TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`: a finite-dimensional real
+* {forward}`TauCeti.span_singularRelativeCupPullback_fst_snd_eq_top`: at points carrying local
+  fundamental classes, the product of generators of local cohomology is a generator.
+* {forward}`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`: a finite-dimensional real
   normed space embeds openly into a Hausdorff space with an absolute homology class mapping to a
-  generator of the local homology at the image of `0`;
-  `TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top` reads the class with
-  coefficients `ULift ℤ`.
-* `TauCeti.span_complZeroPairCross_eq_top`: the product of generators of the local cohomology of
-  `V₁` and `V₂` at the origin is a generator.
-* `TauCeti.span_complZeroPairCross_eq_top_of_continuousLinearEquiv`: the same for topological
-  vector spaces linearly homeomorphic to `V₁` and `V₂`.
+  generator of the local homology at the image of $`0`;
+  {forward}`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top` reads the class
+  with coefficients {lean}`ULift ℤ`.
+* {forward}`TauCeti.span_complZeroPairCross_eq_top`: the product of generators of the local
+  cohomology of $`V_1` and $`V_2` at the origin is a generator.
+* {forward}`TauCeti.span_complZeroPairCross_eq_top_of_continuousLinearEquiv`: the same for
+  topological vector spaces linearly homeomorphic to $`V_1` and $`V_2`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 and §10, the cross product of fibre generators in the product formula for
   Thom classes.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2 (cross products and the Kronecker pairing) and Section 3.3 (local orientations).
 -/
 
@@ -89,13 +97,15 @@ variable {M₁ M₂ : Type w} [TopologicalSpace M₁] [T1Space M₁] [Topologica
   {E₁ E₂ : Type w} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
   [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂]
 
-/-- **The product of generators of local cohomology at points carrying local fundamental classes
-is a generator.** Let `x₁ ∈ M₁` and `x₂ ∈ M₂` be points of `T₁` spaces with charts to real normed
-spaces `E₁` and `E₂` of dimensions `p` and `q`, and let `μ₁ ∈ Hₚ(M₁; K)` and `μ₂ ∈ H_q(M₂; K)` map
-to generators of the local homology `Hₚ(M₁, M₁ ∖ {x₁}; K)` and `H_q(M₂, M₂ ∖ {x₂}; K)`, as
-fundamental classes of closed manifolds do. Then for generators `a₁` of
-`Hᵖ(M₁, M₁ ∖ {x₁}; K)` and `a₂` of `H^q(M₂, M₂ ∖ {x₂}; K)`, the relative cup product
-`pr₁^* a₁ ⌣ pr₂^* a₂` generates `Hᵖ⁺^q(M₁ × M₂, M₁ × M₂ ∖ {(x₁, x₂)}; K)`. -/
+/-- *The product of generators of local cohomology at points carrying local fundamental classes is a
+generator.* Let $`x_1 \in M_1` and $`x_2 \in M_2` be points of $`T_1` spaces with charts to real
+normed spaces {lean}`E₁` and {lean}`E₂` of dimensions $`p` and $`q`, and let
+$`\mu_1 \in H_p(M_1; K)` and $`\mu_2 \in H_q(M_2; K)` map to generators of the local homology
+$`H_p(M_1, M_1 \setminus \{x_1\}; K)` and $`H_q(M_2, M_2 \setminus \{x_2\}; K)`, as fundamental
+classes of closed manifolds do. Then for generators {lean}`a₁` of
+$`H^p(M_1, M_1 \setminus \{x_1\}; K)` and {lean}`a₂` of $`H^q(M_2, M_2 \setminus \{x_2\}; K)`, the
+relative cup product $`\operatorname{pr}_1^* a_1 \smile \operatorname{pr}_2^* a_2` generates
+$`H^{p+q}(M_1 \times M_2, M_1 \times M_2 \setminus \{(x_1, x_2)\}; K)`. -/
 theorem span_singularRelativeCupPullback_fst_snd_eq_top (φ₁ : OpenPartialHomeomorph M₁ E₁)
     (φ₂ : OpenPartialHomeomorph M₂ E₂) {x₁ : M₁} {x₂ : M₂} (hx₁ : x₁ ∈ φ₁.source)
     (hx₂ : x₂ ∈ φ₂.source)
@@ -151,10 +161,10 @@ end Points
 
 section VectorSpace
 
-/-- A finite-dimensional real normed space `V` embeds openly into a Hausdorff space with a class of
-homology in degree `dim V` mapping to a generator of the local homology at the image of `0`: the
-space `V` itself, a point, in dimension `0`, and otherwise its one-point compactification, the
-sphere of dimension `dim V`, with its fundamental class. -/
+/-- A finite-dimensional real normed space {lean}`V` embeds openly into a Hausdorff space with a
+class of homology in degree $`\dim V` mapping to a generator of the local homology at the image of
+$`0`: the space {lean}`V` itself, a point, in dimension $`0`, and otherwise its one-point
+compactification, the sphere of dimension $`\dim V`, with its fundamental class. -/
 theorem exists_isOpenEmbedding_span_singularHomologyπ_eq_top (V : Type w)
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
     ∃ (M : Type w) (_ : TopologicalSpace M) (_ : T2Space M) (e : C(V, M)), IsOpenEmbedding e ∧
@@ -188,10 +198,11 @@ theorem exists_isOpenEmbedding_span_singularHomologyπ_eq_top (V : Type w)
         (isFundamentalClass_iff _).1 (isFundamentalClass_singularHomologyTopCatSphereGenerator K d)
           (e 0)
 
-/-- A finite-dimensional real normed space `V` embeds openly into a Hausdorff space with a class of
-homology with coefficients `ULift ℤ`, in degree `dim V`, mapping to a generator of the local
-homology at the image of `0`: the class with coefficients `ℤ` given by
-`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`, read with coefficients `ULift ℤ`. -/
+/-- A finite-dimensional real normed space {lean}`V` embeds openly into a Hausdorff space with a
+class of homology with coefficients {lean}`ULift ℤ`, in degree $`\dim V`, mapping to a generator of
+the local homology at the image of $`0`: the class with coefficients $`\mathbb{Z}` given by
+{name}`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`, read with coefficients
+{lean}`ULift ℤ`. -/
 theorem exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top (V : Type)
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
     ∃ (M : Type) (_ : TopologicalSpace M) (_ : T2Space M) (e : C(V, M)),
@@ -215,11 +226,13 @@ theorem exists_isOpenEmbedding_span_singularHomologyπ_uliftInt_eq_top (V : Type
 variable {V₁ V₂ : Type w} [NormedAddCommGroup V₁] [NormedSpace ℝ V₁] [FiniteDimensional ℝ V₁]
   [NormedAddCommGroup V₂] [NormedSpace ℝ V₂] [FiniteDimensional ℝ V₂]
 
-/-- **The product of generators of local cohomology at the origin is a generator.** For
-finite-dimensional real normed spaces `V₁` and `V₂` of dimensions `p` and `q` and generators `g₁` of
-`Hᵖ(V₁, V₁ ∖ {0}; K) ≅ K` and `g₂` of `H^q(V₂, V₂ ∖ {0}; K) ≅ K`, the product
-`pr₁^* g₁ ⌣ pr₂^* g₂` (`TauCeti.complZeroPairCross`) generates
-`Hᵖ⁺^q(V₁ × V₂, (V₁ × V₂) ∖ {0}; K) ≅ K`, for every commutative ring `K`. -/
+/-- *The product of generators of local cohomology at the origin is a generator.* For
+finite-dimensional real normed spaces {lean}`V₁` and {lean}`V₂` of dimensions $`p` and $`q` and
+generators {lean}`g₁` of $`H^p(V_1, V_1 \setminus \{0\}; K) \cong K` and {lean}`g₂` of
+$`H^q(V_2, V_2 \setminus \{0\}; K) \cong K`, the product
+$`\operatorname{pr}_1^* g_1 \smile \operatorname{pr}_2^* g_2` ({name}`TauCeti.complZeroPairCross`)
+generates $`H^{p+q}(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\}; K) \cong K`, for every
+commutative ring {lean}`K`. -/
 theorem span_complZeroPairCross_eq_top
     {g₁ : (TopPair.ofSubset (X := TopCat.of V₁) ({0}ᶜ : Set V₁)).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ V₁)}
@@ -259,12 +272,14 @@ theorem span_complZeroPairCross_eq_top
   -- `M₁ × M₂` at `(e₁ 0, e₂ 0)`.
   exact (@asIso _ _ _ _ _ (hiso hj 0 _)).toLinearEquiv.span_singleton_apply_eq_top_iff.2 hA
 
-/-- **The product of generators of local cohomology at the origin is a generator**, for topological
-vector spaces `W₁` and `W₂` with continuous linear equivalences `f₁ : W₁ ≃L[ℝ] V₁` and
-`f₂ : W₂ ≃L[ℝ] V₂` to finite-dimensional real normed spaces, such as the fibres of real vector
-bundles with model fibres `V₁` and `V₂`: for generators `g₁` of `Hᵖ(W₁, W₁ ∖ {0}; K)` and `g₂` of
-`H^q(W₂, W₂ ∖ {0}; K)`, `p = dim V₁` and `q = dim V₂`, the product `pr₁^* g₁ ⌣ pr₂^* g₂`
-generates `Hᵖ⁺^q(W₁ × W₂, (W₁ × W₂) ∖ {0}; K)`. -/
+/-- *The product of generators of local cohomology at the origin is a generator*, for topological
+vector spaces {lean}`W₁` and {lean}`W₂` with continuous linear equivalences {lean}`f₁ : W₁ ≃L[ℝ] V₁`
+and {lean}`f₂ : W₂ ≃L[ℝ] V₂` to finite-dimensional real normed spaces, such as the fibres of real
+vector bundles with model fibres {lean}`V₁` and {lean}`V₂`: for generators {lean}`g₁` of
+$`H^p(W_1, W_1 \setminus \{0\}; K)` and {lean}`g₂` of $`H^q(W_2, W_2 \setminus \{0\}; K)`,
+$`p = \dim V_1` and $`q = \dim V_2`, the product
+$`\operatorname{pr}_1^* g_1 \smile \operatorname{pr}_2^* g_2` generates
+$`H^{p+q}(W_1 \times W_2, (W_1 \times W_2) \setminus \{0\}; K)`. -/
 theorem span_complZeroPairCross_eq_top_of_continuousLinearEquiv {W₁ W₂ : Type w}
     [TopologicalSpace W₁] [AddCommMonoid W₁] [Module ℝ W₁] [T1Space W₁] [TopologicalSpace W₂]
     [AddCommMonoid W₂] [Module ℝ W₂] [T1Space W₂] (f₁ : W₁ ≃L[ℝ] V₁) (f₂ : W₂ ≃L[ℝ] V₂)

@@ -7,70 +7,79 @@ module
 
 public import TauCeti.Algebra.Homology.ModuleCat.Biprod
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris connecting morphisms and cup products
 
-Let `U` and `V` be open subsets of a space `X` with `U ∪ V = X`, and let `A ⊆ U` and `B ⊆ V` be
-subsets with `A` and `B` open in `A ∪ B`. Singular cohomology has two Mayer–Vietoris connecting
-morphisms here: the absolute one `δ : Hᵖ(U ∩ V) ⟶ Hᵖ⁺¹(X)` of the cover `{U, V}`
-(`TopCat.singularCohomologyMayerVietorisδ`), and the one
-`δ : Hⁿ(U ∩ V, A ∩ B) ⟶ Hⁿ⁺¹(U ∪ V, A ∪ B)` of the pairs `(U, A)` and `(V, B)`
-(`TopCat.singularCohomologyPairMayerVietorisδ`). This file proves that cupping with a relative
-class `b ∈ H^q(U ∪ V, A ∪ B)` intertwines them: for `a ∈ Hᵖ(U ∩ V)`,
+Let $`U` and $`V` be open subsets of a space $`X` with $`U \cup V = X`, and let $`A \subseteq U` and
+$`B \subseteq V` be subsets with $`A` and $`B` open in $`A \cup B`. Singular cohomology has two
+Mayer–Vietoris connecting morphisms here: the absolute one
+$`\delta : H^p(U \cap V) \longrightarrow H^{p+1}(X)` of the cover $`\{U, V\}`
+({name}`TopCat.singularCohomologyMayerVietorisδ`), and the one
+$`\delta : H^n(U \cap V, A \cap B) \longrightarrow H^{n+1}(U \cup V, A \cup B)` of the pairs
+$`(U, A)` and $`(V, B)` ({name}`TopCat.singularCohomologyPairMayerVietorisδ`). This file proves that
+cupping with a relative class $`b \in H^q(U \cup V, A \cup B)` intertwines them: for
+$`a \in H^p(U \cap V)`,
 
-`δ (a ⌣ b|_{(U ∩ V, A ∩ B)}) = δ a ⌣ b`
+$`\delta(a \smile b|_{(U \cap V, A \cap B)}) = \delta a \smile b`
 
-(`TopCat.singularCohomologyPairMayerVietorisδ_singularCup`), where `⌣` is the cup product of
-absolute and relative cohomology `TopPair.singularCup` and `δ a` is restricted from `X` to
-`U ∪ V`. There is no sign, since `a` stands to the left of `b`.
+({forward}`TopCat.singularCohomologyPairMayerVietorisδ_singularCup`), where $`\smile` is the cup
+product of absolute and relative cohomology {name}`TopPair.singularCup` and $`\delta a` is
+restricted from $`X` to $`U \cup V`. There is no sign, since $`a` stands to the left of $`b`.
 
-The proof is the usual diagram chase. Represent `a` by a cocycle `α` on `U ∩ V` and `δ a` by a
-cocycle `ζ` on `X`. Since restricting cochains of `X` to the singular simplices lying in `U` or in
-`V` is an isomorphism on cohomology, `α` lifts to a pair of cochains `(y_U, y_V)` on `U` and `V`
-whose coboundary is the restriction of `ζ`, on the nose
-(`CategoryTheory.ShortComplex.ShortExact.moduleCat_exists_d_eq_of_δ_eq`). Representing `b` by a
-cocycle `β`, the pair `(y_U ⌣ β|_{(U, A)}, y_V ⌣ β|_{(V, B)})` lifts `α ⌣ β|_{(U ∩ V, A ∩ B)}` in
-the relative Mayer–Vietoris sequence, and by the Leibniz rule its coboundary is the restriction
-of `ζ ⌣ β` to the singular simplices lying in `U` or in `V`. So the connecting morphism of the
-pairs sends the class of `α ⌣ β|` to that of `ζ ⌣ β`. All cup products in the chase are taken on
+The proof is the usual diagram chase. Represent $`a` by a cocycle $`\alpha` on $`U \cap V` and
+$`\delta a` by a cocycle $`\zeta` on $`X`. Since restricting cochains of $`X` to the singular
+simplices lying in $`U` or in $`V` is an isomorphism on cohomology, $`\alpha` lifts to a pair of
+cochains $`(y_U, y_V)` on $`U` and $`V` whose coboundary is the restriction of $`\zeta`, on the nose
+({name}`CategoryTheory.ShortComplex.ShortExact.moduleCat_exists_d_eq_of_δ_eq`). Representing $`b` by
+a cocycle $`\beta`, the pair $`(y_U \smile \beta|_{(U, A)}, y_V \smile \beta|_{(V, B)})` lifts
+$`\alpha \smile \beta|_{(U \cap V, A \cap B)}` in the relative Mayer–Vietoris sequence, and by the
+Leibniz rule its coboundary is the restriction of $`\zeta \smile \beta` to the singular simplices
+lying in $`U` or in $`V`. So the connecting morphism of the pairs sends the class of
+$`\alpha \smile \beta|` to that of $`\zeta \smile \beta`. All cup products in the chase are taken on
 pairs of spaces, along the Alexander–Whitney diagonal, so no cup product on the small chains is
 needed.
 
-For the Thom pairs of a vector bundle restricted to two open sets of the base, and `b` a Thom
-class, this is the compatibility of the Thom map `a ↦ π^*a ⌣ u` with the Mayer–Vietoris
-sequences, which the proof that it is an isomorphism by induction over trivializing open sets
-uses.
+For the Thom pairs of a vector bundle restricted to two open sets of the base, and $`b` a Thom
+class, this is the compatibility of the Thom map $`a \mapsto \pi^* a \smile u` with the
+Mayer–Vietoris sequences, which the proof that it is an isomorphism by induction over trivializing
+open sets uses.
 
-Applied to the pairs `(U, ∅)` and `(V, ∅)`, whose relative cohomology is absolute cohomology, this
-gives the corresponding statement for the absolute connecting morphism: for `a ∈ Hᵖ(U ∩ V)` and
-`b ∈ H^q(X)`, `δ (a ⌣ b|_{U ∩ V}) = δ a ⌣ b`
-(`TopCat.singularCohomologyMayerVietorisδ_singularCup`). The passage from pairs to absolute
-classes uses that the maps `Hⁿ(-, -) ⟶ Hⁿ(-)` from relative to absolute cohomology carry the
-connecting morphism of two pairs to the absolute one
-(`TopCat.singularCohomologyPairMayerVietorisδ_comp_singularCohomologyπ`). For a map `p : E ⟶ B`
-and an open cover `{U, V}` of `B`, this is the compatibility of the Leray–Hirsch map
-`a ↦ p^*a ⌣ e` with the Mayer–Vietoris sequences of `{U, V}` and of `{p⁻¹ U, p⁻¹ V}`.
+Applied to the pairs $`(U, \emptyset)` and $`(V, \emptyset)`, whose relative cohomology is absolute
+cohomology, this gives the corresponding statement for the absolute connecting morphism: for
+$`a \in H^p(U \cap V)` and $`b \in H^q(X)`, $`\delta(a \smile b|_{U \cap V}) = \delta a \smile b`
+({forward}`TopCat.singularCohomologyMayerVietorisδ_singularCup`). The passage from pairs to absolute
+classes uses that the maps $`H^n(-, -) \longrightarrow H^n(-)` from relative to absolute cohomology
+carry the connecting morphism of two pairs to the absolute one
+({name}`TopCat.singularCohomologyPairMayerVietorisδ_comp_singularCohomologyπ`). For a map
+$`p : E \longrightarrow B` and an open cover $`\{U, V\}` of $`B`, this is the compatibility of the
+Leray–Hirsch map $`a \mapsto p^* a \smile e` with the Mayer–Vietoris sequences of $`\{U, V\}` and of
+$`\{p^{-1} U, p^{-1} V\}`.
 
 ## Main results
 
-* `TopCat.singularCohomologyPairMayerVietorisδ_singularCup`: the connecting morphism of the
-  Mayer–Vietoris sequence of two pairs, applied to `a ⌣ b|`, is `δ a ⌣ b`.
-* `TopCat.interToUnionMap`: the map of pairs `(U ∩ V, A ∩ B) ⟶ (U ∪ V, A ∪ B)` along which `b`
-  is restricted.
-* `TopCat.singularCohomologyMayerVietorisδ_singularCup`: the absolute connecting morphism of the
-  cover `{U, V}`, applied to `a ⌣ b|_{U ∩ V}`, is `δ a ⌣ b`.
-* `TopCat.interToLeftMap`, `TopCat.interToRightMap`, `TopCat.leftToUnionMap`,
-  `TopCat.rightToUnionMap`: the other inclusions of pairs among `(U ∩ V, A ∩ B)`, `(U, A)`,
-  `(V, B)` and `(U ∪ V, A ∪ B)`, and how they compose to `TopCat.interToUnionMap`
-  (`TopCat.interToLeftMap_comp_leftToUnionMap`, `TopCat.interToRightMap_comp_rightToUnionMap`).
+* {forward}`TopCat.singularCohomologyPairMayerVietorisδ_singularCup`: the connecting morphism of the
+  Mayer–Vietoris sequence of two pairs, applied to $`a \smile b|`, is $`\delta a \smile b`.
+* {forward}`TopCat.interToUnionMap`: the map of pairs
+  $`(U \cap V, A \cap B) \longrightarrow (U \cup V, A \cup B)` along which $`b` is restricted.
+* {forward}`TopCat.singularCohomologyMayerVietorisδ_singularCup`: the absolute connecting morphism
+  of the cover $`\{U, V\}`, applied to $`a \smile b|_{U \cap V}`, is $`\delta a \smile b`.
+* {forward}`TopCat.interToLeftMap`, {forward}`TopCat.interToRightMap`,
+  {forward}`TopCat.leftToUnionMap`, {forward}`TopCat.rightToUnionMap`: the other inclusions of pairs
+  among $`(U \cap V, A \cap B)`, $`(U, A)`, $`(V, B)` and $`(U \cup V, A \cup B)`, and how they
+  compose to {forward}`TopCat.interToUnionMap`
+  ({forward}`TopCat.interToLeftMap_comp_leftToUnionMap`,
+  {forward}`TopCat.interToRightMap_comp_rightToUnionMap`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1 (the Mayer–Vietoris sequences in cohomology), Section 3.2 (cup products) and
   Section 4.D (the Leray–Hirsch theorem).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, proof of Theorem 10.4.
 -/
 
@@ -102,39 +111,40 @@ variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C] {X : TopCat.
   {A B : Set X} (hAU : A ⊆ U) (hBV : B ⊆ V)
   (hA : IsOpen ((↑) ⁻¹' A : Set ↥(A ∪ B))) (hB : IsOpen ((↑) ⁻¹' B : Set ↥(A ∪ B)))
 
-/-- The map of pairs `(U ∩ V, A ∩ B) ⟶ (U ∪ V, A ∪ B)` induced by the inclusion. -/
+/-- The map of pairs $`(U \cap V, A \cap B) \longrightarrow (U \cup V, A \cup B)` induced by the
+inclusion. -/
 abbrev interToUnionMap :
     TopPair.ofInclusion (Set.inter_subset_inter hAU hBV) ⟶
       TopPair.ofInclusion (Set.union_subset_union hAU hBV) :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion (Set.inter_subset_left.trans
     Set.subset_union_left)) fun _ hx ↦ Set.subset_union_left hx.1
 
-/-- The map of pairs `(U ∩ V, A ∩ B) ⟶ (U, A)` induced by the inclusion. -/
+/-- The map of pairs $`(U \cap V, A \cap B) \longrightarrow (U, A)` induced by the inclusion. -/
 abbrev interToLeftMap :
     TopPair.ofInclusion (Set.inter_subset_inter hAU hBV) ⟶ TopPair.ofInclusion hAU :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion Set.inter_subset_left)
     fun _ hx ↦ Set.inter_subset_left hx
 
-/-- The map of pairs `(U ∩ V, A ∩ B) ⟶ (V, B)` induced by the inclusion. -/
+/-- The map of pairs $`(U \cap V, A \cap B) \longrightarrow (V, B)` induced by the inclusion. -/
 abbrev interToRightMap :
     TopPair.ofInclusion (Set.inter_subset_inter hAU hBV) ⟶ TopPair.ofInclusion hBV :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion Set.inter_subset_right)
     fun _ hx ↦ Set.inter_subset_right hx
 
-/-- The map of pairs `(U, A) ⟶ (U ∪ V, A ∪ B)` induced by the inclusion. -/
+/-- The map of pairs $`(U, A) \longrightarrow (U \cup V, A \cup B)` induced by the inclusion. -/
 abbrev leftToUnionMap :
     TopPair.ofInclusion hAU ⟶ TopPair.ofInclusion (Set.union_subset_union hAU hBV) :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion Set.subset_union_left)
     fun _ hx ↦ Set.subset_union_left hx
 
-/-- The map of pairs `(V, B) ⟶ (U ∪ V, A ∪ B)` induced by the inclusion. -/
+/-- The map of pairs $`(V, B) \longrightarrow (U \cup V, A \cup B)` induced by the inclusion. -/
 abbrev rightToUnionMap :
     TopPair.ofInclusion hBV ⟶ TopPair.ofInclusion (Set.union_subset_union hAU hBV) :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion Set.subset_union_right)
     fun _ hx ↦ Set.subset_union_right hx
 
-/-- Including `(U ∩ V, A ∩ B)` into `(U, A)` and then into `(U ∪ V, A ∪ B)` is
-`interToUnionMap`. -/
+/-- Including $`(U \cap V, A \cap B)` into $`(U, A)` and then into $`(U \cup V, A \cup B)` is
+{name}`interToUnionMap`. -/
 @[reassoc]
 theorem interToLeftMap_comp_leftToUnionMap :
     interToLeftMap hAU hBV ≫ leftToUnionMap hAU hBV = interToUnionMap hAU hBV := by
@@ -142,8 +152,8 @@ theorem interToLeftMap_comp_leftToUnionMap :
   -- Both sides are induced by the inclusion `U ∩ V → U ∪ V`.
   rfl
 
-/-- Including `(U ∩ V, A ∩ B)` into `(V, B)` and then into `(U ∪ V, A ∪ B)` is
-`interToUnionMap`. -/
+/-- Including $`(U \cap V, A \cap B)` into $`(V, B)` and then into $`(U \cup V, A \cup B)` is
+{name}`interToUnionMap`. -/
 @[reassoc]
 theorem interToRightMap_comp_rightToUnionMap :
     interToRightMap hAU hBV ≫ rightToUnionMap hAU hBV = interToUnionMap hAU hBV := by
@@ -151,10 +161,10 @@ theorem interToRightMap_comp_rightToUnionMap :
   -- Both sides are induced by the inclusion `U ∩ V → U ∪ V`.
   rfl
 
-/-- The pair `(U ∩ V, A ∩ B)`. -/
+/-- The pair $`(U \cap V, A \cap B)`. -/
 private abbrev interPair : TopPair.{w} := TopPair.ofInclusion (Set.inter_subset_inter hAU hBV)
 
-/-- The pair `(U ∪ V, A ∪ B)`. -/
+/-- The pair $`(U \cup V, A \cup B)`. -/
 private abbrev unionPair : TopPair.{w} := TopPair.ofInclusion (Set.union_subset_union hAU hBV)
 
 /-- Restricting the cup lift from a member of the cover to the intersection uses the
@@ -231,7 +241,7 @@ private lemma cupLift_component_d {W : Set X} {i : Fin 2} (hWi : W ⊆ ![U, V] i
     (by rw [← Category.assoc, chainComplexMap_f_toSmallSingularSubcomplex_ι])
 
 /-- For a relative cocycle, the coboundary of the cupped lift component is the restriction of
-`ζ ⌣ β`; the formula is uniform over the two cover members. -/
+$`\zeta \smile \beta`; the formula is uniform over the two cover members. -/
 private lemma cupLift_component_coboundary {W D : Set X} (hDW : D ⊆ W) {i : Fin 2}
     (hWi : W ⊆ ![U, V] i) (hDi : D ⊆ ![A, B] i)
     (hW : W ⊆ U ∪ V) (hD : D ⊆ A ∪ B)
@@ -261,8 +271,9 @@ private lemma cupLift_component_coboundary {W D : Set X} (hDW : D ⊆ W) {i : Fi
         μ (p + 1) q (p + q + 1) h a _) hφ)
   rw [← Category.assoc, ← HomologicalComplex.Hom.comm, Category.assoc, hψ, Limits.comp_zero]
 
-/-- The cup product of the restricted absolute cocycle `ζ` with the relative cocycle `β`, restricted
-to the small singular pair, is the restriction of the cup product of the underlying cochains. -/
+/-- The cup product of the restricted absolute cocycle {lean}`ζ` with the relative cocycle
+{lean}`β`, restricted to the small singular pair, is the restriction of the cup product of the
+underlying cochains. -/
 private lemma cupLift_iCycles_cyclesMap (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
     (h' : p + 1 + q = p + q + 1) (ζ : (singularCochainComplex R k M X).cycles (p + 1))
     (β : ((unionPair hAU hBV).singularCochainComplex S k N).cycles q) :
@@ -285,9 +296,10 @@ private lemma cupLift_iCycles_cyclesMap (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
         u) μ (p + 1) q (p + q + 1) h' a _)
           (iCycles_cyclesMap_linearYonedaFunctor_map_apply _ _ _))))
 
-/-- The lift of `α ⌣ β|` in the Mayer–Vietoris sequence of the pairs: the pair of cups of the
-components `y_U`, `y_V` of a lift `x₂` of `α` with the restrictions of the relative cocycle `β`
-maps to the cup product of `α` with the restriction of `β` to `(U ∩ V, A ∩ B)`. -/
+/-- The lift of $`\alpha \smile \beta|` in the Mayer–Vietoris sequence of the pairs: the pair of
+cups of the components $`y_U`, $`y_V` of a lift {lean}`x₂` of {lean}`α` with the restrictions of the
+relative cocycle {lean}`β` maps to the cup product of {lean}`α` with the restriction of {lean}`β` to
+$`(U \cap V, A \cap B)`. -/
 private lemma cupLift_g_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
     (x₂ : ((SSet.mayerVietorisCochainShortComplex R k M
         (isPushout_toSSet_inter_smallSingularSubcomplex U V).toCommSq).X₂.X p))
@@ -372,9 +384,10 @@ private lemma cupLift_g_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
   · exact ((iCycles_cupCycles _ _ _ _ _ _ _ _).trans
       (congrArg _ (iCycles_cyclesMap_linearYonedaFunctor_map_apply _ _ _))).symm
 
-/-- The coboundary of the lift of `α ⌣ β|` is the restriction of `ζ ⌣ β` from `(U ∪ V, A ∪ B)` to
-the small singular pair: the components over `U` and over `V` are given by the uniform formula
-`cupLift_component_coboundary`. -/
+/-- The coboundary of the lift of $`\alpha \smile \beta|` is the restriction of
+$`\zeta \smile \beta` from $`(U \cup V, A \cup B)` to the small singular pair: the components over
+{lean}`U` and over {lean}`V` are given by the uniform formula {name}`cupLift_component_coboundary`.
+-/
 private lemma cupLift_d_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
     (h' : p + 1 + q = p + q + 1)
     (x₂ : ((SSet.mayerVietorisCochainShortComplex R k M
@@ -465,8 +478,8 @@ private lemma cupLift_d_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
 
 
 /-- The final step of the diagram chase: the connecting morphism of the pairs sends the class of
-`α ⌣ β|` to the class of `ζ ⌣ β`, for a lift `x₂` of `α` whose coboundary is the restriction of
-`ζ`. -/
+$`\alpha \smile \beta|` to the class of $`\zeta \smile \beta`, for a lift {lean}`x₂` of {lean}`α`
+whose coboundary is the restriction of {lean}`ζ`. -/
 private lemma pairMayerVietorisδ_cup_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q : ℕ}
     (h' : p + 1 + q = p + q + 1)
     (x₂ : ((SSet.mayerVietorisCochainShortComplex R k M
@@ -525,12 +538,13 @@ private lemma pairMayerVietorisδ_cup_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L
   · exact cupLift_g_eq k hAU hBV u μ x₂ α β hg
   · exact cupLift_d_eq k hAU hBV u μ h' x₂ ζ β hd
 
-/-- **The Mayer–Vietoris connecting morphism commutes with cup products.** Let `U` and `V` be open
-subsets covering `X`, and let `A ⊆ U` and `B ⊆ V` be open in `A ∪ B`. For `a ∈ Hᵖ(U ∩ V)` and
-`b ∈ H^q(U ∪ V, A ∪ B)`, the connecting morphism of the Mayer–Vietoris sequence of the pairs
-`(U, A)` and `(V, B)` sends `a ⌣ b|_{(U ∩ V, A ∩ B)}` to `δ a ⌣ b`, where `δ` is the connecting
-morphism of the absolute Mayer–Vietoris sequence of the cover `{U, V}` and `δ a` is restricted from
-`X` to `U ∪ V`. -/
+/-- *The Mayer–Vietoris connecting morphism commutes with cup products.* Let {lean}`U` and {lean}`V`
+be open subsets covering {name}`X`, and let $`A \subseteq U` and $`B \subseteq V` be open in
+$`A \cup B`. For $`a \in H^p(U \cap V)` and $`b \in H^q(U \cup V, A \cup B)`, the connecting
+morphism of the Mayer–Vietoris sequence of the pairs $`(U, A)` and $`(V, B)` sends
+$`a \smile b|_{(U \cap V, A \cap B)}` to $`\delta a \smile b`, where $`\delta` is the connecting
+morphism of the absolute Mayer–Vietoris sequence of the cover $`\{U, V\}` and $`\delta a` is
+restricted from {name}`X` to $`U \cup V`. -/
 theorem singularCohomologyPairMayerVietorisδ_singularCup (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {p q n p' m : ℕ} (h : p + q = n) (hp : p + 1 = p') (hm : n + 1 = m) (h' : p' + q = m)
     (a : (of ↥(U ∩ V)).singularCohomology R k M p)
@@ -592,7 +606,7 @@ private instance isEmpty_snd_ofInclusion_empty_union :
 
 omit [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] in
 include hUV in
-/-- For `U ∪ V = X`, restriction from `X` to `U ∪ V` is injective on cohomology. -/
+/-- For $`U \cup V = X`, restriction from {name}`X` to $`U \cup V` is injective on cohomology. -/
 private lemma singularCohomologyMap_subtypeVal_union_injective {R M : C} (n : ℕ) :
     Function.Injective (TopCat.singularCohomologyMap (R := R) (k := k) (M := M)
       (ofHom (ContinuousMap.subtypeVal (U ∪ V))) n) := by
@@ -602,9 +616,11 @@ private lemma singularCohomologyMap_subtypeVal_union_injective {R M : C} (n : �
   rw [← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp, hσ,
     TopCat.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
-/-- **The Mayer–Vietoris connecting morphism and the cup product.** Let `U` and `V` be open
-subsets covering `X`. For `a ∈ Hᵖ(U ∩ V)` and `b ∈ H^q(X)`, the connecting morphism of the
-Mayer–Vietoris sequence of the cover `{U, V}` sends `a ⌣ b|_{U ∩ V}` to `δ a ⌣ b`. -/
+/-- *The Mayer–Vietoris connecting morphism and the cup product.* Let {lean}`U` and {lean}`V` be
+open subsets covering {name}`X`. For $`a \in H^p(U \cap V)` and $`b \in H^q(X)`, the connecting
+morphism of the Mayer–Vietoris sequence of the cover $`\{U, V\}` sends $`a \smile b|_{U \cap V}` to
+$`\delta a \smile b`.
+-/
 theorem singularCohomologyMayerVietorisδ_singularCup (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {p q n p' m : ℕ} (h : p + q = n) (hp : p + 1 = p') (hm : n + 1 = m) (h' : p' + q = m)
     (a : (of ↥(U ∩ V)).singularCohomology R k M p) (b : X.singularCohomology S k N q) :

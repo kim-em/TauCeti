@@ -9,26 +9,30 @@ public import TauCeti.AlgebraicTopology.Cellular.Equivariant
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.CellMap
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.ChainComparison
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.StandardResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant geometric cellular chains of Milnor's join
 
-The cellular chains of `universalGSpace G`, with the simplicial CW structure, form a
-projective resolution in `Rep k G`. The action is induced by actual translations of the
-space, and the differential is the geometric cellular differential. This uses the original
-simplicial characteristic maps, not a newly lifted CW structure.
+The cellular chains of {forward_lean (ns := TauCeti)}`universalGSpace G`, with the simplicial CW
+structure, form a projective resolution in {name}`Rep` (representations of $`G` over $`k`). The
+action is induced by actual translations of the space, and the differential is the geometric
+cellular differential. This uses the original simplicial characteristic maps, not a newly lifted CW
+structure.
 
-The cellular-to-ordered chain comparison lifts to an isomorphism of complexes of
-representations. Composing it with the explicit ordered join-to-bar comparison gives a
-chain homotopy equivalence in `Rep k G`, before forgetting the action. Thus the inverse
-and both chain homotopies are equivariant as well as the forward comparison. Every group
-homomorphism induces an equivariant cellular chain map (`MonoidHom.universalGSpaceCellularChainMap`)
-via its continuous map on Milnor joins.
+The cellular-to-ordered chain comparison lifts to an isomorphism of complexes of representations.
+Composing it with the explicit ordered join-to-bar comparison gives a chain homotopy equivalence in
+{name}`Rep` (representations of $`G` over $`k`), before forgetting the action. Thus the inverse and
+both chain homotopies are equivariant as well as the forward comparison. Every group homomorphism
+induces an equivariant cellular chain map ({forward}`MonoidHom.universalGSpaceCellularChainMap`) via
+its continuous map on Milnor joins.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections I.4 and II.4.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections I.4 and II.4.
 -/
 
 public section
@@ -159,9 +163,9 @@ theorem universalGSpaceCellularRepIso_inv_toLinearMap (n : ℕ) :
     (universalGSpaceCellularRepIso k G n).inv.hom.toLinearMap =
       (universalGSpaceCellularChainLinearEquiv k G n).symm.toLinearMap := (rfl)
 
-/-- On a geometric cellular basis vector, `universalGSpaceCellularRepIso` yields the corresponding
-ordered simplex generator scaled by `realizationChainScale`. This is not a `simp` lemma because
-`cellularChainBasis_apply` expands its argument first. -/
+/-- On a geometric cellular basis vector, {name}`universalGSpaceCellularRepIso` yields the
+corresponding ordered simplex generator scaled by {name}`realizationChainScale`. This is not a
+{tactic}`simp` lemma because {name}`cellularChainBasis_apply` expands its argument first. -/
 theorem universalGSpaceCellularRepIso_hom_cellularChainBasis {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) :
     (universalGSpaceCellularRepIso k G n).hom.hom
@@ -172,8 +176,8 @@ theorem universalGSpaceCellularRepIso_hom_cellularChainBasis {n : ℕ}
     universalGSpaceCellularRepIso_hom_toLinearMap]
   exact universalGSpaceCellularChainLinearEquiv_cellularChainBasis k G c
 
-/-- On an ordered simplex generator with coefficient `r`, the inverse of
-`universalGSpaceCellularRepIso` yields `(r * ↑(realizationChainScale k n)⁻¹)` times the
+/-- On an ordered simplex generator with coefficient {lean}`r`, the inverse of
+{name}`universalGSpaceCellularRepIso` yields {lean}`(r * ↑(realizationChainScale k n)⁻¹)` times the
 corresponding geometric cellular basis vector. -/
 @[simp]
 theorem universalGSpaceCellularRepIso_inv_hom_single {n : ℕ}
@@ -225,8 +229,8 @@ theorem universalGSpaceCellularComplexIso_inv_f (n : ℕ) :
       (universalGSpaceCellularRepIso k G n).inv ≫
         eqToHom (universalGSpaceCellularComplex_X k G n).symm := (rfl)
 
-/-- Forgetting the group action identifies `universalGSpaceCellularComplexIso` with the
-module-level cellular-to-ordered comparison `universalGSpaceCellularChainComplexIso`. -/
+/-- Forgetting the group action identifies {name}`universalGSpaceCellularComplexIso` with the
+module-level cellular-to-ordered comparison {name}`universalGSpaceCellularChainComplexIso`. -/
 @[reassoc]
 theorem
     universalGSpaceCellularComplexForget₂Iso_hom_comp_map_universalGSpaceCellularComplexIso_hom :
@@ -324,7 +328,7 @@ theorem universalGSpaceCellularResolution_π_f_zero_hom_apply
     ConcreteCategory.congr_hom
       (universalGSpaceCellularChainLinearEquiv_comp_permutationAugmentation k G) x
 
-/-- The geometric cellular-to-bar comparison is a chain homotopy equivalence in `Rep k G`:
+/-- The geometric cellular-to-bar comparison is a chain homotopy equivalence in {lean}`Rep k G`:
 its inverse and both homotopies retain equivariance. -/
 def universalGSpaceCellularRepStandardHomotopyEquiv :
     HomotopyEquiv (universalGSpaceCellularComplex k G) (Rep.standardComplex k G) :=
@@ -342,7 +346,8 @@ theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom :
     HomotopyEquiv.trans, HomotopyEquiv.ofIso]
 
 /-- The homotopy inverse of the equivariant cellular-to-bar comparison is the homotopy inverse of
-`universalGSpaceStandardHomotopyEquiv` followed by the inverse cellular-to-ordered isomorphism. -/
+{name}`universalGSpaceStandardHomotopyEquiv` followed by the inverse cellular-to-ordered
+isomorphism. -/
 @[simp]
 theorem universalGSpaceCellularRepStandardHomotopyEquiv_inv :
     (universalGSpaceCellularRepStandardHomotopyEquiv k G).inv =
@@ -352,7 +357,7 @@ theorem universalGSpaceCellularRepStandardHomotopyEquiv_inv :
 
 /-- A geometric cellular basis vector maps to its increasing-index tuple of labels,
 scaled by the orientation unit of the simplicial cellular comparison. This is not a simp
-lemma because `cellularChainBasis_apply` expands its argument first. -/
+lemma because {name}`cellularChainBasis_apply` expands its argument first. -/
 theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom_f_hom_cellularChainBasis {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) :
     ((universalGSpaceCellularRepStandardHomotopyEquiv k G).hom.f n).hom
@@ -384,8 +389,8 @@ theorem universalGSpaceCellularRepStandardHomotopyEquiv_comp_π :
   -- `(Rep.standardResolution k G).π` is `Rep.standardComplex.εToSingle₀ k G` by definition.
   exact h
 
-/-- In degree `0`, the forward map of `universalGSpaceCellularRepStandardHomotopyEquiv` commutes
-with the projective-resolution augmentations. -/
+/-- In degree $`0`, the forward map of {name}`universalGSpaceCellularRepStandardHomotopyEquiv`
+commutes with the projective-resolution augmentations. -/
 @[reassoc]
 theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom_f_zero_comp_π :
     (eqToHom (universalGSpaceCellularResolution_complex k G) ≫
@@ -403,7 +408,7 @@ theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom_f_zero_comp_π :
   -- `(Rep.standardResolution k G).π` is `Rep.standardComplex.εToSingle₀ k G` by definition.
   exact h
 
-/-- In degree `0`, the homotopy inverse of `universalGSpaceCellularRepStandardHomotopyEquiv`
+/-- In degree $`0`, the homotopy inverse of {name}`universalGSpaceCellularRepStandardHomotopyEquiv`
 commutes with the projective-resolution augmentations. -/
 @[reassoc]
 theorem universalGSpaceCellularRepStandardHomotopyEquiv_inv_f_zero_comp_π :
@@ -532,7 +537,7 @@ def universalGSpaceCellularChainHom (φ : G →* H) (n : ℕ) :
     φ.universalGSpaceCellularTranslation_comp_universalGSpaceCellularMap n
 
 /-- Forgetting equivariance recovers the geometric cellular chain-group map of
-`universalGSpaceCellularMap`. -/
+{name}`universalGSpaceCellularMap`. -/
 @[simp]
 theorem universalGSpaceCellularChainHom_hom_toLinearMap (φ : G →* H) (n : ℕ) :
     (φ.universalGSpaceCellularChainHom (k := k) n).hom.toLinearMap =
@@ -541,7 +546,7 @@ theorem universalGSpaceCellularChainHom_hom_toLinearMap (φ : G →* H) (n : ℕ
   unfold universalGSpaceCellularChainHom universalGSpaceCellularRepresentation
   rw [cellularActionGroupMap_hom_toLinearMap]
 
-/-- On a geometric cellular basis vector, `universalGSpaceCellularChainHom` relabels the
+/-- On a geometric cellular basis vector, {name}`universalGSpaceCellularChainHom` relabels the
 indexing simplex without introducing an orientation sign. -/
 theorem universalGSpaceCellularChainHom_hom_cellularChainBasis (φ : G →* H) {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) :
@@ -595,8 +600,8 @@ def universalGSpaceCellularChainMap (φ : G →* H) :
     universalGSpaceCellularTranslation_mul φ φ.isCellular_universalGSpaceCellularMap
     φ.universalGSpaceCellularTranslation_comp_universalGSpaceCellularMap
 
-/-- Components of `universalGSpaceCellularChainMap` are `universalGSpaceCellularChainHom`
-between the canonical geometric cellular-chain terms. -/
+/-- Components of {name}`universalGSpaceCellularChainMap` are
+{name}`universalGSpaceCellularChainHom` between the canonical geometric cellular-chain terms. -/
 @[simp]
 theorem universalGSpaceCellularChainMap_f (φ : G →* H) (n : ℕ) :
     (φ.universalGSpaceCellularChainMap (k := k)).f n =
@@ -636,8 +641,8 @@ theorem universalGSpaceCellularChainMap_comp {K : Type u} [Group K]
     (heq' := universalGSpaceCellularTranslation_comp_universalGSpaceCellularMap_comp ψ φ)]
   apply cellularActionComplexMap_comp
 
-/-- Forgetting the group actions identifies `universalGSpaceCellularChainMap` with the ordinary
-geometric cellular chain map of `universalGSpaceCellularMap`. -/
+/-- Forgetting the group actions identifies {name}`universalGSpaceCellularChainMap` with the
+ordinary geometric cellular chain map of {name}`universalGSpaceCellularMap`. -/
 @[reassoc]
 theorem universalGSpaceCellularComplexForget₂Iso_hom_naturality (φ : G →* H) :
     cellularChainComplexMap univ univ φ.isCellular_universalGSpaceCellularMap

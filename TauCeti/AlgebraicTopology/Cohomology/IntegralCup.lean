@@ -12,82 +12,94 @@ public import TauCeti.AlgebraicTopology.Singular.Coefficients.ULift
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 import TauCeti.CategoryTheory.Linear.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral cup product
 
-Write `Hⁿ(X; ℤ)` for the singular cohomology of a space `X` with integral coefficients in the
-convention of `TauCeti.HomologicalOrientation.evalFundamentalClass`, which pairs it with
-fundamental classes: singular chains with coefficients in `ULift ℤ` and cochains with values in
-`ℤ`. The singular cup product
-`TopCat.singularCup` needs a diagonal of the chain coefficients and a pairing of the cochain
-values. Taking the diagonal `n ↦ n (1 ⊗ 1)` of `ULift ℤ` and the multiplication of `ℤ` gives the
-**integral cup product** `TopCat.integralCup : Hᵖ(X; ℤ) × H^q(X; ℤ) → Hⁿ(X; ℤ)`, `p + q = n`.
+Write $`H^n(X; \mathbb{Z})` for the singular cohomology of a space $`X` with integral coefficients
+in the convention of
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.FundamentalClass")}`TauCeti.HomologicalOrientation.evalFundamentalClass`,
+which pairs it with fundamental classes: singular chains with coefficients in {lean}`ULift ℤ` and
+cochains with values in $`\mathbb{Z}`. The singular cup product {name}`TopCat.singularCup` needs a
+diagonal of the chain coefficients and a pairing of the cochain values. Taking the diagonal
+$`n \mapsto n (1 \otimes 1)` of {lean}`ULift ℤ` and the multiplication of $`\mathbb{Z}` gives the
+*integral cup product* {forward}`TopCat.integralCup`,
+$`H^p(X; \mathbb{Z}) \times H^q(X; \mathbb{Z}) \to H^n(X; \mathbb{Z})` for $`p + q = n`.
 
-The diagonal is coassociative and cocommutative and the multiplication associative and
-commutative, so the general laws of the singular cup product specialize: the integral cup product
-is associative and graded commutative, `b ⌣ a = (-1)^(p q) a ⌣ b`, with unit the class
-`1 ∈ H⁰(X; ℤ)` of the constant cocycle. Consequently the cup square of a class of odd degree has
-order at most two, and so does the cup square `(a ⌣ c) ⌣ (a ⌣ c)` of a product whose first factor
-has odd degree. Degree-one classes anticommute in iterated products,
-`a ⌣ (b ⌣ c) = -(b ⌣ (a ⌣ c))`.
+The diagonal is coassociative and cocommutative and the multiplication associative and commutative,
+so the general laws of the singular cup product specialize: the integral cup product is associative
+and graded commutative, $`b \smile a = (-1)^{pq}\, a \smile b`, with unit the class
+$`1 \in H^0(X; \mathbb{Z})` of the constant cocycle. Consequently the cup square of a class of odd
+degree has order at most two, and so does the cup square $`(a \smile c) \smile (a \smile c)` of a
+product whose first factor has odd degree. Degree-one classes anticommute in iterated products,
+$`a \smile (b \smile c) = -(b \smile (a \smile c))`.
 
-For degree-one classes `a₁, …, a_r ∈ H¹(X; ℤ)` the iterated cup product
-`a₁ ⌣ ⋯ ⌣ a_r ∈ Hʳ(X; ℤ)` (`TopCat.integralCupProd`, nested to the right, and the unit class for
-`r = 0`) is multilinear in the `aᵢ`. Since degree-one classes anticommute, an iterated product with
-a repeated factor has order at most two (`TopCat.integralCupProd_add_self_eq_zero`). Such a product
-in fact vanishes, since an integral degree-one class has square zero, but graded commutativity
-alone gives only this weaker statement.
+For degree-one classes $`a_1, \ldots, a_r \in H^1(X; \mathbb{Z})` the iterated cup product
+$`a_1 \smile \cdots \smile a_r \in H^r(X; \mathbb{Z})` ({forward}`TopCat.integralCupProd`, nested to
+the right, and the unit class for $`r = 0`) is multilinear in the $`a_i`. Since degree-one classes
+anticommute, an iterated product with a repeated factor has order at most two
+({forward}`TopCat.integralCupProd_add_self_eq_zero`). Such a product in fact vanishes, since an
+integral degree-one class has square zero, but graded commutativity alone gives only this weaker
+statement.
 
-Integral cohomology classes are compared with the cohomology of products with spheres and
-circles, which is computed with chain coefficients and cochain values the unit object `ℤ` of
-`ModuleCat ℤ`, through the isomorphism of chain coefficients `ULift ℤ ≅ ℤ` and the uniqueness of
-the `ℤ`-linear structure of `ModuleCat ℤ` (`CategoryTheory.Linear.subsingletonInt`): this is the
-equivalence `TopCat.integralCohomologyEquiv`, natural in the space, compatible with Kronecker
-pairings, and carrying the integral cup product to the cup product along the left unitor of `ℤ`.
-A basis or a cup product computed with unit coefficients can thus be read in integral cohomology.
+Integral cohomology classes are compared with the cohomology of products with spheres and circles,
+which is computed with chain coefficients and cochain values the unit object $`\mathbb{Z}` of
+{lean}`ModuleCat ℤ`, through the isomorphism of chain coefficients {lean}`ULift ℤ ≅ ℤ` and the
+uniqueness of the $`\mathbb{Z}`-linear structure of {lean}`ModuleCat ℤ`
+({name}`CategoryTheory.Linear.subsingletonInt`): this is the equivalence
+{forward}`TopCat.integralCohomologyEquiv`, natural in the space, compatible with Kronecker pairings,
+and carrying the integral cup product to the cup product along the left unitor of $`\mathbb{Z}`. A
+basis or a cup product computed with unit coefficients can thus be read in integral cohomology.
 
 ## Main definitions
 
-* `TopCat.integralCohomology`: integral singular cohomology `Hⁿ(X; ℤ)`.
-* `TopCat.integralCup`: the integral cup product `Hᵖ(X; ℤ) × H^q(X; ℤ) → Hⁿ(X; ℤ)`.
-* `TopCat.integralCohomologyOne`: the unit class `1 ∈ H⁰(X; ℤ)`.
-* `TopCat.integralCupProd`: the iterated cup product `a₁ ⌣ ⋯ ⌣ a_r` of degree-one classes, as a
-  multilinear map `H¹(X; ℤ)ʳ → Hʳ(X; ℤ)`.
-* `TauCeti.integralCoeffComul`, `TauCeti.integralCoeffMul`: the coefficient maps, the diagonal of
-  `ULift ℤ` and the multiplication of `ℤ`.
-* `TopCat.integralCohomologyEquiv`: `Hⁿ(X; ℤ)` is the cohomology with chain coefficients and
-  cochain values the unit object `ℤ` of `ModuleCat ℤ`, the convention of the cohomology of
-  products with spheres and circles, with `TopCat.integralCohomologyEquiv_naturality` its
-  naturality, `TopCat.singularKronecker_integralCohomologyEquiv` its Kronecker pairings,
-  `TopCat.integralCohomologyEquiv_integralCup` its cup products and
-  `TopCat.integralCohomologyEquiv_integralCohomologyOne` its value on the unit class.
-* `TauCeti.integralCoeffIso`: the isomorphism `ULift ℤ ≅ ℤ` of chain coefficients, through which
-  the diagonal and the multiplication are the inverse left unitor and the left unitor of `ℤ`
-  (`TauCeti.integralCoeffComul_comp_tensorHom`, `TauCeti.integralCoeffMul_eq_leftUnitor_hom`).
+* {forward}`TopCat.integralCohomology`: integral singular cohomology $`H^n(X; \mathbb{Z})`.
+* {forward}`TopCat.integralCup`: the integral cup product
+  $`H^p(X; \mathbb{Z}) \times H^q(X; \mathbb{Z}) \to H^n(X; \mathbb{Z})`.
+* {forward}`TopCat.integralCohomologyOne`: the unit class $`1 \in H^0(X; \mathbb{Z})`.
+* {forward}`TopCat.integralCupProd`: the iterated cup product $`a_1 \smile \cdots \smile a_r` of
+  degree-one classes, as a multilinear map $`H^1(X; \mathbb{Z})^r \to H^r(X; \mathbb{Z})`.
+* {forward}`TauCeti.integralCoeffComul`, {forward}`TauCeti.integralCoeffMul`: the coefficient maps,
+  the diagonal of {lean}`ULift ℤ` and the multiplication of $`\mathbb{Z}`.
+* {forward}`TopCat.integralCohomologyEquiv`: $`H^n(X; \mathbb{Z})` is the cohomology with chain
+  coefficients and cochain values the unit object $`\mathbb{Z}` of {lean}`ModuleCat ℤ`, the
+  convention of the cohomology of products with spheres and circles, with
+  {forward}`TopCat.integralCohomologyEquiv_naturality` its naturality,
+  {forward}`TopCat.singularKronecker_integralCohomologyEquiv` its Kronecker pairings,
+  {forward}`TopCat.integralCohomologyEquiv_integralCup` its cup products and
+  {forward}`TopCat.integralCohomologyEquiv_integralCohomologyOne` its value on the unit class.
+* {forward}`TauCeti.integralCoeffIso`: the isomorphism {lean}`ULift ℤ ≅ ℤ` of chain coefficients,
+  through which the diagonal and the multiplication are the inverse left unitor and the left unitor
+  of $`\mathbb{Z}` ({forward}`TauCeti.integralCoeffComul_comp_tensorHom`,
+  {forward}`TauCeti.integralCoeffMul_eq_leftUnitor_hom`).
 
 ## Main results
 
-* `TopCat.integralCup_naturality`: `f^* a ⌣ f^* b = f^* (a ⌣ b)`.
-* `TopCat.integralCup_singularCohomologyChainCoefficientMap`: through `TauCeti.integralCoeffIso`,
-  the integral cup product is the cup product with chain coefficients `ℤ` along the left unitor.
-* `TopCat.integralCup_assoc`: `(a ⌣ b) ⌣ c = a ⌣ (b ⌣ c)`.
-* `TopCat.integralCup_gradedComm`: `b ⌣ a = (-1)^(p q) a ⌣ b`.
-* `TopCat.integralCup_integralCohomologyOne`: `1 ⌣ b = b`, and
-  `TopCat.integralCup_integralCohomologyOne_right`: `a ⌣ 1 = a`.
-* `TopCat.integralCup_self_add_self_eq_zero`: `a ⌣ a + a ⌣ a = 0` for `a` of odd degree.
-* `TopCat.integralCup_integralCup_add_self_eq_zero_of_odd`:
-  `(a ⌣ c) ⌣ (a ⌣ c) + (a ⌣ c) ⌣ (a ⌣ c) = 0` for `a` of odd degree.
-* `TopCat.integralCup_left_anticomm`: `a ⌣ (b ⌣ c) = -(b ⌣ (a ⌣ c))` for `a`, `b` of degree
-  one.
-* `TopCat.integralCupProd_add_self_eq_zero`: an iterated product of degree-one classes with a
-  repeated factor has order at most two.
-* `TopCat.integralCohomologyEquiv_integralCup`: in unit coefficients, the integral cup product is
-  the cup product along the inverse left unitor and the left unitor of `ℤ`.
+* {forward}`TopCat.integralCup_naturality`: $`f^* a \smile f^* b = f^*(a \smile b)`.
+* {forward}`TopCat.integralCup_singularCohomologyChainCoefficientMap`: through
+  {forward}`TauCeti.integralCoeffIso`, the integral cup product is the cup product with chain
+  coefficients $`\mathbb{Z}` along the left unitor.
+* {forward}`TopCat.integralCup_assoc`: $`(a \smile b) \smile c = a \smile (b \smile c)`.
+* {forward}`TopCat.integralCup_gradedComm`: $`b \smile a = (-1)^{pq}\, a \smile b`.
+* {forward}`TopCat.integralCup_integralCohomologyOne`: $`1 \smile b = b`, and
+  {forward}`TopCat.integralCup_integralCohomologyOne_right`: $`a \smile 1 = a`.
+* {forward}`TopCat.integralCup_self_add_self_eq_zero`: $`a \smile a + a \smile a = 0` for $`a` of
+  odd degree.
+* {forward}`TopCat.integralCup_integralCup_add_self_eq_zero_of_odd`:
+  $`(a \smile c) \smile (a \smile c) + (a \smile c) \smile (a \smile c) = 0` for $`a` of odd degree.
+* {forward}`TopCat.integralCup_left_anticomm`: $`a \smile (b \smile c) = -(b \smile (a \smile c))`
+  for $`a`, $`b` of degree one.
+* {forward}`TopCat.integralCupProd_add_self_eq_zero`: an iterated product of degree-one classes with
+  a repeated factor has order at most two.
+* {forward}`TopCat.integralCohomologyEquiv_integralCup`: in unit coefficients, the integral cup
+  product is the cup product along the inverse left unitor and the left unitor of $`\mathbb{Z}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2.
 -/
 
@@ -101,17 +113,18 @@ attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
 namespace TauCeti
 
-/-- The diagonal `n ↦ n (1 ⊗ 1)` of the integral chain coefficients `ULift ℤ`. -/
+/-- The diagonal $`n \mapsto n (1 \otimes 1)` of the integral chain coefficients {lean}`ULift ℤ`. -/
 def integralCoeffComul : ModuleCat.of ℤ (ULift.{0} ℤ) ⟶
     ModuleCat.of ℤ (ULift.{0} ℤ) ⊗ ModuleCat.of ℤ (ULift.{0} ℤ) :=
   ModuleCat.ofHom ((LinearMap.toSpanSingleton ℤ _ ((⟨1⟩ : ULift ℤ) ⊗ₜ (⟨1⟩ : ULift ℤ))).comp
     ULift.moduleEquiv.toLinearMap)
 
-/-- The multiplication `ℤ ⊗ ℤ → ℤ` of the integral cochain values. -/
+/-- The multiplication $`\mathbb{Z} \otimes \mathbb{Z} \to \mathbb{Z}` of the integral cochain
+values. -/
 def integralCoeffMul : ModuleCat.of ℤ ℤ ⊗ ModuleCat.of ℤ ℤ ⟶ ModuleCat.of ℤ ℤ :=
   ModuleCat.ofHom (LinearMap.mul' ℤ ℤ)
 
-/-- The diagonal of the chain coefficients sends `n` to `n (1 ⊗ 1)`. -/
+/-- The diagonal of the chain coefficients sends {lean}`n` to $`n (1 \otimes 1)`. -/
 theorem integralCoeffComul_apply (n : ModuleCat.of ℤ (ULift.{0} ℤ)) :
     integralCoeffComul.hom n = n.down • ((⟨1⟩ : ULift ℤ) ⊗ₜ (⟨1⟩ : ULift ℤ)) :=
   (rfl)
@@ -156,8 +169,9 @@ theorem integralCoeffMul_assoc :
   -- Both sides are `integralCoeffMul` on pure tensors, that is products (`integralCoeffMul_apply`).
   exact mul_assoc a b c
 
-/-- The isomorphism `ULift ℤ ≅ ℤ` from the integral chain coefficients to the unit object `ℤ` of
-`ModuleCat ℤ`, the chain coefficients of `TopCat.singularCup` along the left unitor. -/
+/-- The isomorphism {lean}`ULift ℤ ≅ ℤ` from the integral chain coefficients to the unit object
+$`\mathbb{Z}` of {lean}`ModuleCat ℤ`, the chain coefficients of {name}`TopCat.singularCup` along the
+left unitor. -/
 def integralCoeffIso : ModuleCat.of ℤ (ULift.{0} ℤ) ≅ 𝟙_ (ModuleCat.{0} ℤ) :=
   ULift.moduleEquiv.toModuleIso
 
@@ -171,14 +185,15 @@ theorem integralCoeffIso_inv_apply (n : 𝟙_ (ModuleCat.{0} ℤ)) :
     integralCoeffIso.inv n = (⟨n⟩ : ULift ℤ) :=
   (rfl)
 
-/-- The coefficient change `TauCeti.integralCoeffIso` to the unit object forgets the lift, like
-`TauCeti.uliftIntIso`, the coefficient change of singular homology from `ULift ℤ` to `ℤ`. -/
+/-- The coefficient change {name}`TauCeti.integralCoeffIso` to the unit object forgets the lift,
+like {name}`TauCeti.uliftIntIso`, the coefficient change of singular homology from {lean}`ULift ℤ`
+to $`\mathbb{Z}`. -/
 theorem uliftIntIso_hom_eq_integralCoeffIso_hom : uliftIntIso.hom = integralCoeffIso.hom := by
   ext n
   rw [uliftIntIso_hom_apply, integralCoeffIso_hom_apply]
 
-/-- Through `integralCoeffIso`, the diagonal `n ↦ n (1 ⊗ 1)` of `ULift ℤ` is the inverse of the left
-unitor of `ℤ`. -/
+/-- Through {name}`integralCoeffIso`, the diagonal $`n \mapsto n (1 \otimes 1)` of {lean}`ULift ℤ`
+is the inverse of the left unitor of $`\mathbb{Z}`. -/
 theorem integralCoeffComul_comp_tensorHom :
     integralCoeffComul ≫ (integralCoeffIso.hom ⊗ₘ integralCoeffIso.hom) =
       integralCoeffIso.hom ≫ (λ_ (𝟙_ (ModuleCat.{0} ℤ))).inv := by
@@ -189,7 +204,7 @@ theorem integralCoeffComul_comp_tensorHom :
     integralCoeffIso_hom_apply, ← TensorProduct.tmul_smul]
   simp
 
-/-- The multiplication of the integral cochain values is the left unitor of `ℤ`. -/
+/-- The multiplication of the integral cochain values is the left unitor of $`\mathbb{Z}`. -/
 theorem integralCoeffMul_eq_leftUnitor_hom :
     integralCoeffMul = (λ_ (𝟙_ (ModuleCat.{0} ℤ))).hom := by
   refine ModuleCat.MonoidalCategory.tensor_ext fun a b ↦ ?_
@@ -201,17 +216,19 @@ namespace TopCat
 
 open TauCeti
 
-/-- **Integral singular cohomology** `Hⁿ(X; ℤ)`, with singular chain coefficients `ULift ℤ` and
-cochain values `ℤ`, as paired with fundamental classes by
-`TauCeti.HomologicalOrientation.evalFundamentalClass`. -/
+/-- *Integral singular cohomology* $`H^n(X; \mathbb{Z})`, with singular chain coefficients
+{lean}`ULift ℤ` and cochain values $`\mathbb{Z}`, as paired with fundamental classes by
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.FundamentalClass")}`TauCeti.HomologicalOrientation.evalFundamentalClass`.
+-/
 abbrev integralCohomology (X : TopCat.{0}) (n : ℕ) : ModuleCat.{0} ℤ :=
   X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) n
 
 variable (X : TopCat.{0})
 
-/-- **The integral cup product** `Hᵖ(X; ℤ) × H^q(X; ℤ) → Hⁿ(X; ℤ)` for `p + q = n`: the singular
-cup product along the diagonal `n ↦ n (1 ⊗ 1)` of the chain coefficients `ULift ℤ` and the
-multiplication of the cochain values `ℤ`. -/
+/-- *The integral cup product*
+$`H^p(X; \mathbb{Z}) \times H^q(X; \mathbb{Z}) \to H^n(X; \mathbb{Z})` for $`p + q = n`: the
+singular cup product along the diagonal $`n \mapsto n (1 \otimes 1)` of the chain coefficients
+{lean}`ULift ℤ` and the multiplication of the cochain values $`\mathbb{Z}`. -/
 -- The type is left to elaboration: written out, instance search would equip the inner space of
 -- linear maps with the `ℤ`-module structure of an additive group rather than `LinearMap.module`.
 def integralCup (p q n : ℕ) (h : p + q = n) :=
@@ -222,8 +239,8 @@ theorem integralCup_def (p q n : ℕ) (h : p + q = n) :
     X.integralCup p q n h = X.singularCup ℤ integralCoeffComul integralCoeffMul p q n h :=
   (rfl)
 
-/-- **Naturality of the integral cup product**: pulling back along `f : X ⟶ Y` commutes with
-the cup product. -/
+/-- *Naturality of the integral cup product*: pulling back along $`f : X \longrightarrow Y` commutes
+with the cup product. -/
 theorem integralCup_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (p q n : ℕ) (h : p + q = n)
     (a : Y.integralCohomology p) (b : Y.integralCohomology q) :
     X.integralCup p q n h (TopCat.singularCohomologyMap f p a)
@@ -231,10 +248,10 @@ theorem integralCup_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (p q n : ℕ) (h :
       TopCat.singularCohomologyMap f n (Y.integralCup p q n h a b) :=
   singularCup_naturality f ℤ integralCoeffComul integralCoeffMul p q n h a b
 
-/-- **The integral cup product is the cup product with coefficients in `ℤ`**: through the
-isomorphism `TauCeti.integralCoeffIso` of chain coefficients `ULift ℤ ≅ ℤ`, the integral cup product
-is the singular cup product along the inverse left unitor and the left unitor of `ℤ`, the cup
-product of Hatcher's convention. -/
+/-- *The integral cup product is the cup product with coefficients in $`\mathbb{Z}`*: through the
+isomorphism {name}`TauCeti.integralCoeffIso` of chain coefficients {lean}`ULift ℤ ≅ ℤ`, the integral
+cup product is the singular cup product along the inverse left unitor and the left unitor of
+$`\mathbb{Z}`, the cup product of Hatcher's convention. -/
 theorem integralCup_singularCohomologyChainCoefficientMap (p q n : ℕ) (h : p + q = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) p)
     (b : X.singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) q) :
@@ -249,7 +266,8 @@ theorem integralCup_singularCohomologyChainCoefficientMap (p q n : ℕ) (h : p +
   -- object `𝟙_ (ModuleCat ℤ)`, which Mathlib defines to be `ModuleCat.of ℤ ℤ`.
   rfl
 
-/-- **Associativity of the integral cup product**, `(a ⌣ b) ⌣ c = a ⌣ (b ⌣ c)`. -/
+/-- *Associativity of the integral cup product*, $`(a \smile b) \smile c = a \smile (b \smile c)`.
+-/
 theorem integralCup_assoc {p q r m m' n : ℕ} (h₁₂ : p + q = m) (h : m + r = n)
     (h₂₃ : q + r = m') (h' : p + m' = n) (a : X.integralCohomology p)
     (b : X.integralCohomology q) (c : X.integralCohomology r) :
@@ -257,13 +275,14 @@ theorem integralCup_assoc {p q r m m' n : ℕ} (h₁₂ : p + q = m) (h : m + r 
       X.integralCup p m' n h' a (X.integralCup q r m' h₂₃ b c) :=
   X.singularCup_assoc ℤ integralCoeffComul_coassoc integralCoeffMul_assoc h₁₂ h h₂₃ h' a b c
 
-/-- **Graded commutativity of the integral cup product**, `b ⌣ a = (-1)^(p q) a ⌣ b`. -/
+/-- *Graded commutativity of the integral cup product*, $`b \smile a = (-1)^{pq}\, a \smile b`. -/
 theorem integralCup_gradedComm {p q n : ℕ} (h : p + q = n) (h' : q + p = n)
     (a : X.integralCohomology p) (b : X.integralCohomology q) :
     X.integralCup q p n h' b a = ((-1 : ℤ) ^ (p * q)) • X.integralCup p q n h a b :=
   X.singularCup_gradedComm ℤ integralCoeffComul_comm integralCoeffMul_comm h a b
 
-/-- The cup square of a class of odd degree has order at most two, `a ⌣ a + a ⌣ a = 0`. -/
+/-- The cup square of a class of odd degree has order at most two, $`a \smile a + a \smile a = 0`.
+-/
 theorem integralCup_self_add_self_eq_zero {p n : ℕ} (hp : Odd p) (h : p + p = n)
     (a : X.integralCohomology p) :
     X.integralCup p p n h a a + X.integralCup p p n h a a = 0 := by
@@ -273,8 +292,8 @@ theorem integralCup_self_add_self_eq_zero {p n : ℕ} (hp : Odd p) (h : p + p = 
   nth_rw 1 [hc]
   exact neg_add_cancel _
 
-/-- **Degree-one classes anticommute**: `a ⌣ (b ⌣ c) = -(b ⌣ (a ⌣ c))` for `a` and `b` of
-degree one. -/
+/-- *Degree-one classes anticommute*: $`a \smile (b \smile c) = -(b \smile (a \smile c))` for
+{lean}`a` and {lean}`b` of degree one. -/
 theorem integralCup_left_anticomm {q m n : ℕ} (hm : 1 + q = m) (hn : 1 + m = n)
     (a b : X.integralCohomology 1) (c : X.integralCohomology q) :
     X.integralCup 1 m n hn a (X.integralCup 1 q m hm b c) =
@@ -283,7 +302,7 @@ theorem integralCup_left_anticomm {q m n : ℕ} (hm : 1 + q = m) (hn : 1 + m = n
     X.integralCup_gradedComm rfl rfl b a]
   simp
 
-/-- For `a` of degree one, `a ⌣ (a ⌣ c)` has order at most two. -/
+/-- For {lean}`a` of degree one, $`a \smile (a \smile c)` has order at most two. -/
 theorem integralCup_integralCup_self_add_self_eq_zero {q m n : ℕ} (hm : 1 + q = m)
     (hn : 1 + m = n) (a : X.integralCohomology 1) (c : X.integralCohomology q) :
     X.integralCup 1 m n hn a (X.integralCup 1 q m hm a c) +
@@ -291,8 +310,8 @@ theorem integralCup_integralCup_self_add_self_eq_zero {q m n : ℕ} (hm : 1 + q 
   rw [← X.integralCup_assoc rfl (by omega) hm hn, ← LinearMap.add_apply, ← map_add,
     X.integralCup_self_add_self_eq_zero odd_one rfl, map_zero, LinearMap.zero_apply]
 
-/-- **The cup square of a product with an odd factor has order at most two**: if `a` has odd
-degree, then `(a ⌣ c) ⌣ (a ⌣ c) + (a ⌣ c) ⌣ (a ⌣ c) = 0`. -/
+/-- *The cup square of a product with an odd factor has order at most two*: if {lean}`a` has odd
+degree, then $`(a \smile c) \smile (a \smile c) + (a \smile c) \smile (a \smile c) = 0`. -/
 theorem integralCup_integralCup_add_self_eq_zero_of_odd {p q k n : ℕ} (hp : Odd p)
     (hk : p + q = k) (hn : k + k = n) (a : X.integralCohomology p) (c : X.integralCohomology q) :
     X.integralCup k k n hn (X.integralCup p q k hk a c) (X.integralCup p q k hk a c) +
@@ -320,12 +339,13 @@ theorem integralCup_integralCup_add_self_eq_zero_of_odd {p q k n : ℕ} (hp : Od
   · exact hW
   · rw [← neg_add, hW, neg_zero]
 
-/-- The unit class `1 ∈ H⁰(X; ℤ)`, the class of the constant `0`-cocycle with value `1`. -/
+/-- The unit class $`1 \in H^0(X; \mathbb{Z})`, the class of the constant $`0`-cocycle with value
+$`1`. -/
 def integralCohomologyOne : X.integralCohomology 0 :=
   (X.singularCochainComplex (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ)).homologyπ 0
     (X.constSingularCocycle ℤ (ModuleCat.ofHom ULift.moduleEquiv.toLinearMap))
 
-/-- The unit class is a left unit for the integral cup product, `1 ⌣ b = b`. -/
+/-- The unit class is a left unit for the integral cup product, $`1 \smile b = b`. -/
 @[simp]
 theorem integralCup_integralCohomologyOne (q : ℕ) (b : X.integralCohomology q) :
     X.integralCup 0 q q (zero_add q) X.integralCohomologyOne b = b := by
@@ -342,15 +362,16 @@ theorem integralCup_integralCohomologyOne (q : ℕ) (b : X.integralCohomology q)
     refine ModuleCat.MonoidalCategory.tensor_ext fun a b ↦ ?_
     rw [integralCoeffMul_apply, ModuleCat.MonoidalCategory.leftUnitor_hom_apply, smul_eq_mul]
 
-/-- The unit class is a right unit for the integral cup product, `a ⌣ 1 = a`. -/
+/-- The unit class is a right unit for the integral cup product, $`a \smile 1 = a`. -/
 @[simp]
 theorem integralCup_integralCohomologyOne_right (p : ℕ) (a : X.integralCohomology p) :
     X.integralCup p 0 p (add_zero p) a X.integralCohomologyOne = a := by
   rw [X.integralCup_gradedComm (zero_add p), zero_mul, pow_zero, one_smul,
     integralCup_integralCohomologyOne]
 
-/-- **The iterated cup product of degree-one classes**, `(a₁, …, a_r) ↦ a₁ ⌣ (a₂ ⌣ ⋯ a_r)`, as
-a multilinear map `H¹(X; ℤ)ʳ → Hʳ(X; ℤ)`; for `r = 0` it is the unit class. -/
+/-- *The iterated cup product of degree-one classes*,
+$`(a_1, \ldots, a_r) \mapsto a_1 \smile (a_2 \smile \cdots a_r)`, as a multilinear map
+$`H^1(X; \mathbb{Z})^r \to H^r(X; \mathbb{Z})`; for $`r = 0` it is the unit class. -/
 def integralCupProd :
     (r : ℕ) → MultilinearMap (RingHom.id ℤ) (fun _ : Fin r ↦ X.integralCohomology
         1) (X.integralCohomology r)
@@ -366,13 +387,14 @@ theorem integralCupProd_zero (v : Fin 0 → X.integralCohomology 1) :
     X.integralCupProd 0 v = X.integralCohomologyOne :=
   (rfl)
 
-/-- The iterated product of `r + 1` classes is `v₀ ⌣ (v₁ ⌣ ⋯ ⌣ v_r)`. -/
+/-- The iterated product of $`r + 1` classes is $`v_0 \smile (v_1 \smile \cdots \smile v_r)`. -/
 theorem integralCupProd_succ (r : ℕ) (v : Fin (r + 1) → X.integralCohomology 1) :
     X.integralCupProd (r + 1) v =
       X.integralCup 1 r (r + 1) (by omega) (v 0) (X.integralCupProd r (Fin.tail v)) :=
   (rfl)
 
-/-- If `a` occurs among `w₁, …, w_r`, then `a ⌣ w₁ ⌣ ⋯ ⌣ w_r` has order at most two. -/
+/-- If {lean}`a` occurs among $`w_1, \ldots, w_r`, then $`a \smile w_1 \smile \cdots \smile w_r` has
+order at most two. -/
 theorem integralCup_integralCupProd_add_self_eq_zero (r : ℕ) {n : ℕ} (hn : 1 + r = n)
     (a : X.integralCohomology 1) (w : Fin r → X.integralCohomology 1) {k : Fin r}
     (hk : w k = a) :
@@ -390,8 +412,8 @@ theorem integralCup_integralCupProd_add_self_eq_zero (r : ℕ) {n : ℕ} (hn : 1
       rw [X.integralCup_left_anticomm, ← neg_add, ← map_add, ih (by omega) (Fin.tail w) hk,
         map_zero, neg_zero]
 
-/-- **An iterated product with a repeated factor has order at most two**: if `v i = v j` for
-`i ≠ j`, then `v₁ ⌣ ⋯ ⌣ v_r + v₁ ⌣ ⋯ ⌣ v_r = 0`. -/
+/-- *An iterated product with a repeated factor has order at most two*: if {lean}`v i = v j` for
+$`i \ne j`, then $`v_1 \smile \cdots \smile v_r + v_1 \smile \cdots \smile v_r = 0`. -/
 theorem integralCupProd_add_self_eq_zero (r : ℕ) (v : Fin r → X.integralCohomology 1)
     {i j : Fin r}
     (hv : v i = v j) (hij : i ≠ j) : X.integralCupProd r v + X.integralCupProd r v = 0 := by
@@ -420,13 +442,15 @@ structure `Linear.preadditiveIntLinear` of a preadditive category, which `integr
 carries. -/
 attribute [local instance 1100] ModuleCat.instLinear
 
-/-- **Integral cohomology with unit coefficients**: the integral singular cohomology
-`Hⁿ(X; ℤ) = X.integralCohomology n`, computed from singular chains with coefficients in `ULift ℤ`,
-is the cohomology with chain coefficients and cochain values the unit object `ℤ` of `ModuleCat ℤ`,
-taken with the `ℤ`-linear structure of a category of modules. This is the convention of the
-Künneth decompositions of products with spheres and circles, such as
-`TopCat.singularCohomologyAddCircleProdSlantEquiv`. The equivalence changes the chain coefficients
-along `TauCeti.integralCoeffIso` and the `ℤ`-linear structure along its uniqueness. -/
+/-- *Integral cohomology with unit coefficients*: the integral singular cohomology
+$`H^n(X; \mathbb{Z})` = {lean}`X.integralCohomology n`, computed from singular chains with
+coefficients in {lean}`ULift ℤ`, is the cohomology with chain coefficients and cochain values the
+unit object $`\mathbb{Z}` of {lean}`ModuleCat ℤ`, taken with the $`\mathbb{Z}`-linear structure of a
+category of modules. This is the convention of the Künneth decompositions of products with spheres
+and circles, such as
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.AddCircle")}`TopCat.singularCohomologyAddCircleProdSlantEquiv`.
+The equivalence changes the chain coefficients along {name}`TauCeti.integralCoeffIso` and the
+$`\mathbb{Z}`-linear structure along its uniqueness. -/
 def integralCohomologyEquiv (n : ℕ) :
     X.integralCohomology n ≃ₗ[ℤ]
       X.singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n :=
@@ -436,8 +460,9 @@ def integralCohomologyEquiv (n : ℕ) :
     (X.singularCohomologyChainCoefficientIso ℤ (𝟙_ (ModuleCat.{0} ℤ)) integralCoeffIso n).symm
     ).toLinearEquiv
 
-/-- `TopCat.integralCohomologyEquiv` changes the `ℤ`-linear structure along its uniqueness
-(`eqToHom`) and then the chain coefficients along `TauCeti.integralCoeffIso`. -/
+/-- {name}`TopCat.integralCohomologyEquiv` changes the $`\mathbb{Z}`-linear structure along its
+uniqueness ({name}`eqToHom`) and then the chain coefficients along {name}`TauCeti.integralCoeffIso`.
+-/
 theorem integralCohomologyEquiv_apply (n : ℕ) (a : X.integralCohomology n) :
     X.integralCohomologyEquiv n a =
       X.singularCohomologyChainCoefficientMap ℤ (𝟙_ (ModuleCat.{0} ℤ)) integralCoeffIso.inv n
@@ -448,8 +473,8 @@ theorem integralCohomologyEquiv_apply (n : ℕ) (a : X.integralCohomology n) :
   simp only [integralCohomologyEquiv, Iso.toLinearEquiv_apply, Iso.trans_hom, Iso.symm_hom,
     singularCohomologyChainCoefficientIso_inv, ConcreteCategory.comp_apply, eqToIso.hom]
 
-/-- **Naturality of `TopCat.integralCohomologyEquiv`**: the comparison of integral cohomology with
-the cohomology with unit coefficients commutes with the maps induced by continuous maps. -/
+/-- *Naturality of {name}`TopCat.integralCohomologyEquiv`*: the comparison of integral cohomology
+with the cohomology with unit coefficients commutes with the maps induced by continuous maps. -/
 theorem integralCohomologyEquiv_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ)
     (a : Y.integralCohomology n) :
     X.integralCohomologyEquiv n (@TopCat.singularCohomologyMap _ _ _ _
@@ -468,9 +493,9 @@ theorem integralCohomologyEquiv_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (n : �
   -- `h₂` writes the cochain values `ModuleCat.of ℤ ℤ` as the unit object `𝟙_ (ModuleCat ℤ)`
   exact h₂ _
 
-/-- **Kronecker pairings through `TopCat.integralCohomologyEquiv`**: evaluating the image of an
-integral class `a` on `Hₙ(X; ℤ)` is evaluating `a` after the isomorphism `Hₙ(X; ℤ) ≅ Hₙ(X; ULift ℤ)`
-of coefficients. -/
+/-- *Kronecker pairings through {name}`TopCat.integralCohomologyEquiv`*: evaluating the image of an
+integral class {lean}`a` on $`H_n(X; \mathbb{Z})` is evaluating {lean}`a` after the isomorphism
+$`H_n(X; \mathbb{Z}) \cong H_n(X; \operatorname{ULift} \mathbb{Z})` of coefficients. -/
 theorem singularKronecker_integralCohomologyEquiv (n : ℕ) (a : X.integralCohomology n) :
     X.singularKronecker ℤ n (X.integralCohomologyEquiv n a) =
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) n).map
@@ -485,9 +510,9 @@ theorem singularKronecker_integralCohomologyEquiv (n : ℕ) (a : X.integralCohom
   exact congrArg _ (singularKronecker_eqToHom (ModuleCat.of ℤ (ULift.{0} ℤ)) (ModuleCat.of ℤ ℤ)
     Linear.preadditiveIntLinear ModuleCat.instLinear (Subsingleton.elim _ _) X n a)
 
-/-- **Cup products through `TopCat.integralCohomologyEquiv`**: the comparison of integral
+/-- *Cup products through {name}`TopCat.integralCohomologyEquiv`*: the comparison of integral
 cohomology with the cohomology with unit coefficients carries the integral cup product to the cup
-product along the inverse left unitor and the left unitor of `ℤ`. -/
+product along the inverse left unitor and the left unitor of $`\mathbb{Z}`. -/
 theorem integralCohomologyEquiv_integralCup (p q n : ℕ) (h : p + q = n)
     (a : X.integralCohomology p) (b : X.integralCohomology q) :
     X.integralCohomologyEquiv n (X.integralCup p q n h a b) =
@@ -535,7 +560,7 @@ theorem integralCohomologyEquiv_integralCup (p q n : ℕ) (h : p + q = n)
     (Subsingleton.elim _ _) _ _ p q n h _ _
 
 /-- In unit coefficients, the unit class of integral cohomology is the unit class: both are units
-for the cup product, which `TopCat.integralCohomologyEquiv` preserves. -/
+for the cup product, which {name}`TopCat.integralCohomologyEquiv` preserves. -/
 @[simp]
 theorem integralCohomologyEquiv_integralCohomologyOne :
     X.integralCohomologyEquiv 0 X.integralCohomologyOne = X.singularCohomologyZeroOne := by

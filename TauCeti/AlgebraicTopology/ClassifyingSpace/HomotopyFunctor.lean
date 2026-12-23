@@ -11,66 +11,78 @@ public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat
 import TauCeti.AlgebraicTopology.ClassifyingSpace.MapsToAspherical
 import TauCeti.Topology.Homotopy.Extension.CWComplex
 import TauCeti.Topology.Homotopy.Extension.HomotopyEquivRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classifying space as a functor to the pointed homotopy category
 
 Milnor's classifying space is strictly functorial in the group
-(`MonoidHom.classifyingSpaceMap`), so it is a functor
-`TauCeti.classifyingSpaceFunctor : GrpCat ⥤ BasedTopologicalSpace` to based spaces
-(in `TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality`). Composing with
-the quotient by pointed homotopy gives the classifying-space functor
-`TauCeti.classifyingSpaceHomotopyFunctor : GrpCat ⥤ PointedHomotopyCat` to the pointed homotopy
-category, which the strict functor refines by construction.
+({name}`MonoidHom.classifyingSpaceMap`), so it is a functor
+{lean}`(TauCeti.classifyingSpaceFunctor : CategoryTheory.Functor GrpCat TauCeti.BasedTopologicalSpace)`
+to based spaces (in
+{module}`TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality`). Composing with the quotient by
+pointed homotopy gives the classifying-space functor
+{forward_lean (ns := TauCeti)}`(TauCeti.classifyingSpaceHomotopyFunctor : CategoryTheory.Functor GrpCat PointedHomotopyCat)`
+to the pointed homotopy category, which the strict functor refines by construction.
 
-Under the identifications `TauCeti.classifyingSpaceFundamentalGroupMulEquiv` of the fundamental
-groups of the classifying spaces with the groups, the fundamental group undoes the classifying
-space: `TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso` is a natural
-isomorphism from `B ⋙ π₁` to the identity functor of `GrpCat`. By Hatcher's Proposition 1B.9 for
-arbitrary path-connected Hausdorff CW complexes
-(`TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`), pointed homotopy classes out of any
-such `X` into a based space with vanishing higher homotopy groups are in bijection with
-homomorphisms on `π₁`. In particular, pointed homotopy classes `X ⟶ BG` are in bijection with
-homomorphisms `π₁(X) ⟶ G` (`TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`), and
-`TauCeti.classifyingSpaceHomotopyFunctor` is fully faithful
-(`TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`): every pointed homotopy class of maps
-`classifyingSpace G → classifyingSpace H` is the class of `classifyingSpaceMap φ` for a unique
-homomorphism `φ`, namely the one it induces on fundamental groups.
+Under the identifications {name}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv` of the
+fundamental groups of the classifying spaces with the groups, the fundamental group undoes the
+classifying space: {forward}`TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`
+is a natural isomorphism from $`B \ggg \pi_1` to the identity functor of {name}`GrpCat`. By
+Hatcher's Proposition 1B.9 for arbitrary path-connected Hausdorff CW complexes
+({name}`TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`), pointed homotopy classes out
+of any such $`X` into a based space with vanishing higher homotopy groups are in bijection with
+homomorphisms on $`\pi_1`. In particular, pointed homotopy classes $`X \longrightarrow BG` are in
+bijection with homomorphisms $`\pi_1(X) \longrightarrow G`
+({forward}`TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`), and
+{forward}`TauCeti.classifyingSpaceHomotopyFunctor` is fully faithful
+({forward}`TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`): every pointed homotopy class of
+maps $`\operatorname{classifyingSpace}(G) \to \operatorname{classifyingSpace}(H)` is the class of
+$`\operatorname{classifyingSpaceMap}(\varphi)` for a unique homomorphism $`\varphi`, namely the one
+it induces on fundamental groups.
 
-The cellular model determines the induced maps up to pointed homotopy, and is isomorphic to
-Milnor's model in `PointedHomotopyCat` (`TauCeti.cellularClassifyingSpacePointedHomotopyIso`).
-Consequently, for a presentation `e : PresentedGroup R ≃* G` and `φ : G →* H`, every pointed map
-from the cellular model of `G` to `classifyingSpace H` that induces `φ` is pointed homotopic to
-the comparison map of `TauCeti.cellularHomotopyEquivClassifyingSpace` followed by the map
-`classifyingSpaceMap φ` (`TauCeti.quotient_map_eq_quotient_map_comp_cellularClassifyingSpace`).
+The cellular model determines the induced maps up to pointed homotopy, and is isomorphic to Milnor's
+model in {forward_lean (ns := TauCeti)}`PointedHomotopyCat`
+({forward}`TauCeti.cellularClassifyingSpacePointedHomotopyIso`). Consequently, for a presentation an
+isomorphism $`e` from {name}`PresentedGroup` $`R` onto $`G` and a monoid homomorphism $`\varphi`
+from $`G` to $`H`, every pointed map from the cellular model of $`G` to
+$`\operatorname{classifyingSpace}(H)` that induces $`\varphi` is pointed homotopic to the comparison
+map of {name}`TauCeti.cellularHomotopyEquivClassifyingSpace` followed by the map
+$`\operatorname{classifyingSpaceMap}(\varphi)`
+({forward}`TauCeti.quotient_map_eq_quotient_map_comp_cellularClassifyingSpace`).
 
 ## Main definitions
 
-* `TauCeti.classifyingSpaceHomotopyFunctor`: the classifying space as a functor to the pointed
-  homotopy category (both `Faithful` and `Full`, via
-  `TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`).
-* `TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`: the natural
-  isomorphism `π₁ ∘ B ≅ 𝟭`.
-* `TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`: the bijection
-  `(X ⟶ BG) ≃ (π₁(X) ⟶ G)` in `PointedHomotopyCat` for path-connected Hausdorff CW complexes `X`.
-* `TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`: the classifying-space functor to the
-  pointed homotopy category is fully faithful.
-* `TauCeti.cellularClassifyingSpaceBased`: the cellular classifying space as a based space.
-* `TauCeti.cellularHomotopyEquivClassifyingSpaceBasedHom` and
-  `TauCeti.cellularClassifyingSpacePointedHomotopyIso`: the comparison of the cellular model with
-  Milnor's classifying space, as a based map and as an isomorphism in `PointedHomotopyCat`.
+* {forward}`TauCeti.classifyingSpaceHomotopyFunctor`: the classifying space as a functor to the
+  pointed homotopy category (both {name (full := CategoryTheory.Functor.Faithful)}`Faithful` and
+  {name (full := CategoryTheory.Functor.Full)}`Full`, via
+  {forward}`TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`).
+* {forward}`TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`: the natural
+  isomorphism $`\pi_1 \circ B \cong 𝟭`.
+* {forward}`TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`: the bijection
+  $`(X \longrightarrow BG) \simeq (\pi_1(X) \longrightarrow G)` in
+  {forward_lean (ns := TauCeti)}`PointedHomotopyCat` for path-connected Hausdorff CW complexes $`X`.
+* {forward}`TauCeti.classifyingSpaceHomotopyFunctorFullyFaithful`: the classifying-space functor to
+  the pointed homotopy category is fully faithful.
+* {forward}`TauCeti.cellularClassifyingSpaceBased`: the cellular classifying space as a based space.
+* {forward}`TauCeti.cellularHomotopyEquivClassifyingSpaceBasedHom` and
+  {forward}`TauCeti.cellularClassifyingSpacePointedHomotopyIso`: the comparison of the cellular
+  model with Milnor's classifying space, as a based map and as an isomorphism in
+  {forward_lean (ns := TauCeti)}`PointedHomotopyCat`.
 
 ## Main results
 
-* `TauCeti.quotient_map_eq_quotient_map_comp_cellularClassifyingSpace`: a pointed map from the
-  cellular model realizing a homomorphism is pointed homotopic to the comparison of the two models
-  followed by the strictly functorial map.
+* {forward}`TauCeti.quotient_map_eq_quotient_map_comp_cellularClassifyingSpace`: a pointed map from
+  the cellular model realizing a homomorphism is pointed homotopic to the comparison of the two
+  models followed by the strictly functorial map.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B, Proposition
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B, Proposition
   1B.9.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -85,9 +97,9 @@ universe u
 
 namespace TauCeti
 
-/-- **The classifying space as a functor to the pointed homotopy category.** It sends a
+/-- *The classifying space as a functor to the pointed homotopy category.* It sends a
 homomorphism to the pointed homotopy class of the strictly functorial map of Milnor's classifying
-spaces, so `TauCeti.classifyingSpaceFunctor` refines it. -/
+spaces, so {name}`TauCeti.classifyingSpaceFunctor` refines it. -/
 @[expose] def classifyingSpaceHomotopyFunctor : GrpCat.{u} ⥤ PointedHomotopyCat.{u} :=
   classifyingSpaceFunctor ⋙ PointedHomotopyCat.quotient
 
@@ -103,9 +115,10 @@ theorem classifyingSpaceHomotopyFunctor_map {G H : GrpCat.{u}} (φ : G ⟶ H) :
       PointedHomotopyCat.quotient.map (classifyingSpaceFunctor.map φ) :=
   (rfl)
 
-/-- **The fundamental group of the classifying space is the group, naturally.** The isomorphisms
-`classifyingSpaceFundamentalGroupMulEquiv G` assemble into a natural isomorphism from the
-fundamental group of the classifying space, as functors on `GrpCat`, to the identity functor. -/
+/-- *The fundamental group of the classifying space is the group, naturally.* The isomorphisms
+$`\operatorname{classifyingSpaceFundamentalGroupMulEquiv}(G)` assemble into a natural isomorphism
+from the fundamental group of the classifying space, as functors on {name}`GrpCat`, to the identity
+functor. -/
 def classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso :
     classifyingSpaceHomotopyFunctor ⋙ PointedHomotopyCat.fundamentalGroupFunctor ≅
       𝟭 GrpCat.{u} :=
@@ -147,11 +160,12 @@ instance (G : GrpCat.{u}) :
 instance (G : GrpCat.{u}) : PathConnectedSpace (classifyingSpaceFunctor.obj G).carrier :=
   (isEilenbergMacLaneSpaceOne_classifyingSpace G).isAspherical.pathConnectedSpace
 
-/-- **The classifying-space functor is fully faithful** (Hatcher, Proposition 1B.9, for maps
-between classifying spaces). A pointed homotopy class of maps
-`classifyingSpace G → classifyingSpace H` is the class of `classifyingSpaceMap φ` for exactly one
-homomorphism `φ : G →* H`, namely the homomorphism it induces on fundamental groups, read through
-`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`. -/
+/-- *The classifying-space functor is fully faithful* (Hatcher, Proposition 1B.9, for maps between
+classifying spaces). A pointed homotopy class of maps
+$`\operatorname{classifyingSpace}(G) \to \operatorname{classifyingSpace}(H)` is the class of
+$`\operatorname{classifyingSpaceMap}(\varphi)` for exactly one group homomorphism
+$`\varphi : G \to H`, namely the homomorphism it induces on fundamental groups, read through
+{name}`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`. -/
 def classifyingSpaceHomotopyFunctorFullyFaithful :
     classifyingSpaceHomotopyFunctor.{u}.FullyFaithful where
   preimage {G H} a := classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso.inv.app G ≫
@@ -177,9 +191,10 @@ instance : classifyingSpaceHomotopyFunctor.{u}.Full :=
 instance : classifyingSpaceHomotopyFunctor.{u}.Faithful :=
   classifyingSpaceHomotopyFunctorFullyFaithful.faithful
 
-/-- **Pointed homotopy classes `X ⟶ BG` out of a path-connected Hausdorff CW complex are in
-bijection with homomorphisms `π₁(X) ⟶ G`.** Sending a pointed homotopy class `X ⟶ BG` to the
-composite `π₁(X) ⟶ π₁(BG) ≅ G` is bijective. -/
+/-- *Pointed homotopy classes $`X \longrightarrow BG` out of a path-connected Hausdorff CW complex
+are in bijection with homomorphisms $`\pi_1(X) \longrightarrow G`.* Sending a pointed homotopy class
+$`X \longrightarrow BG` to the composite $`\pi_1(X) \longrightarrow \pi_1(BG) \cong G` is bijective.
+-/
 def classifyingSpaceHomotopyFunctorHomEquiv
     (X : BasedTopologicalSpace.{u}) [T2Space X.carrier]
     [Topology.CWComplex (Set.univ : Set X.carrier)] [PathConnectedSpace X.carrier]
@@ -211,8 +226,8 @@ section Cellular
 
 variable {S : Type u} (R : Set (FreeGroup S))
 
-/-- The cellular classifying space `cellularClassifyingSpace R` as a based space, based at the
-vertex `cellularClassifyingSpaceBasepoint R`. -/
+/-- The cellular classifying space {lean}`cellularClassifyingSpace R` as a based space, based at the
+vertex {lean}`cellularClassifyingSpaceBasepoint R`. -/
 @[expose] def cellularClassifyingSpaceBased : BasedTopologicalSpace.{u} :=
   ⟨cellularClassifyingSpace R, cellularClassifyingSpaceBasepoint R⟩
 
@@ -235,8 +250,8 @@ instance : Topology.CWComplex (Set.univ : Set (cellularClassifyingSpaceBased R).
 instance : PathConnectedSpace (cellularClassifyingSpaceBased R).carrier :=
   inferInstanceAs (PathConnectedSpace (cellularClassifyingSpace R))
 
-/-- The comparison `cellularHomotopyEquivClassifyingSpace R e` of the cellular model with Milnor's
-classifying space, as a based map. -/
+/-- The comparison {lean}`cellularHomotopyEquivClassifyingSpace R e` of the cellular model with
+Milnor's classifying space, as a based map. -/
 @[expose] def cellularHomotopyEquivClassifyingSpaceBasedHom {G : GrpCat.{u}}
     (e : PresentedGroup R ≃* G) :
     cellularClassifyingSpaceBased R ⟶ classifyingSpaceFunctor.obj G :=
@@ -250,13 +265,13 @@ theorem cellularHomotopyEquivClassifyingSpaceBasedHom_toContinuousMap {G : GrpCa
       (cellularHomotopyEquivClassifyingSpace R e).toFun :=
   (rfl)
 
-/-- **The map induced by a homomorphism is determined up to pointed homotopy.** Let
-`e : PresentedGroup R ≃* G` be a presentation and `φ : G ⟶ H`. Every pointed map from the cellular
-classifying space of `R` to `classifyingSpace H` that induces `φ` under the identifications of both
-fundamental groups is pointed homotopic to the comparison map of
-`cellularHomotopyEquivClassifyingSpace R e` followed by `classifyingSpaceMap φ`. In the pointed
-homotopy category the right-hand side is the comparison map followed by
-`classifyingSpaceHomotopyFunctor.map φ`. -/
+/-- *The map induced by a homomorphism is determined up to pointed homotopy.* Let
+{lean}`e : PresentedGroup R ≃* G` be a presentation and $`\varphi : G \longrightarrow H`. Every
+pointed map from the cellular classifying space of {lean}`R` to {lean}`classifyingSpace H` that
+induces {lean}`φ` under the identifications of both fundamental groups is pointed homotopic to the
+comparison map of {lean}`cellularHomotopyEquivClassifyingSpace R e` followed by
+$`\operatorname{classifyingSpaceMap}(\varphi)`. In the pointed homotopy category the right-hand side
+is the comparison map followed by {lean}`classifyingSpaceHomotopyFunctor.map φ`. -/
 theorem quotient_map_eq_quotient_map_comp_cellularClassifyingSpace {G H : GrpCat.{u}}
     (e : PresentedGroup R ≃* G) (φ : G ⟶ H)
     (f : cellularClassifyingSpaceBased R ⟶ classifyingSpaceFunctor.obj H)
@@ -281,8 +296,8 @@ theorem quotient_map_eq_quotient_map_comp_cellularClassifyingSpace {G H : GrpCat
     (classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_cellularHomotopyEquivClassifyingSpace R e
       a).symm).trans (φ.hom.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq _).symm
 
-/-- **The comparison of the cellular classifying space with Milnor's classifying space is an
-isomorphism in `PointedHomotopyCat`.** -/
+/-- *The comparison of the cellular classifying space with Milnor's classifying space is an
+isomorphism in {name}`PointedHomotopyCat`.* -/
 def cellularClassifyingSpacePointedHomotopyIso {G : GrpCat.{u}}
     (e : PresentedGroup R ≃* G) :
     PointedHomotopyCat.quotient.obj (cellularClassifyingSpaceBased R) ≅

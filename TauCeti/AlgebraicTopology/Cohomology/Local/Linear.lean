@@ -8,38 +8,41 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Linear
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear coordinate changes on local cohomology
 
-An invertible real linear map acts on `Hⁿ(E, E ∖ {0}; R, N)` by the sign of its
-determinant. Here the chain coefficient module `R` is projective, while the cochain
-coefficient module `N` is arbitrary. The formula holds in every degree, including
+An invertible real linear map acts on $`H^n(E, E \setminus \{0\}; R, N)` by the sign of its
+determinant. Here the chain coefficient module $`R` is projective, while the cochain
+coefficient module $`N` is arbitrary. The formula holds in every degree, including
 for a zero-dimensional space.
 
-In particular, orientation-preserving linear changes of coordinates fix every local
-cohomology class, whereas orientation-reversing ones negate it. So two continuous linear
-isomorphisms `f f' : V ≃ E` pull a class of `Hⁿ(E, E ∖ {0})` back to classes that differ by the
-sign of the determinant of `f⁻¹ ≫ f'`
-(`ContinuousLinearEquiv.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`). This is
-the transition formula needed to compare the local fibre generators of an oriented Thom class. In
-odd dimension the antipodal map `x ↦ -x` therefore acts by `-1`
-(`TauCeti.singularCohomologyMap_neg_complZeroPairIso_hom`).
+In particular, orientation-preserving linear changes of coordinates fix every local cohomology
+class, whereas orientation-reversing ones negate it. So two continuous linear isomorphisms
+$`f f' : V \simeq E` pull a class of $`H^n(E, E \setminus \{0\})` back to classes that differ by the
+sign of the determinant of $`f^{-1} \gg f'`
+({forward}`ContinuousLinearEquiv.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul`). This
+is the transition formula needed to compare the local fibre generators of an oriented Thom class. In
+odd dimension the antipodal map $`x \mapsto -x` therefore acts by $`-1`
+({forward}`TauCeti.singularCohomologyMap_neg_complZeroPairIso_hom`).
 
-Read through a continuous linear equivalence `f : V ≃L[ℝ] E`, a class of `Hᵈ(V, V ∖ {0}; K)`
-generates it exactly when its Kronecker pairing with the image under `f⁻¹` of a generator of
-`H_d(E, E ∖ {0}; K)` is a unit
-(`ContinuousLinearEquiv.span_singularCohomology_compl_zero_eq_top_iff`).
+Read through a continuous linear equivalence $`f` from $`V` to $`E`, a class of
+$`H^d(V, V \setminus \{0\}; K)` generates it exactly when its Kronecker pairing with the image under
+$`f^{-1}` of a generator of $`H_d(E, E \setminus \{0\}; K)` is a unit
+({forward}`ContinuousLinearEquiv.span_singularCohomology_compl_zero_eq_top_iff`).
 
 The proof uses the determinant action on local homology in
-`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero` and the relative
-Kronecker equivalence in `TauCeti.singularCohomologyComplSingletonKroneckerEquiv`.
+{name}`TauCeti.singularHomologyMap_continuousLinearMap_compl_zero` and the relative
+Kronecker equivalence in {name}`TauCeti.singularCohomologyComplSingletonKroneckerEquiv`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Section 10 (oriented fibre
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Section 10 (oriented fibre
   generators of Thom classes).
-* A. Hatcher, *Algebraic Topology*, Sections 3.1 and 3.3 (universal coefficients and
+* A. Hatcher, _Algebraic Topology_, Sections 3.1 and 3.3 (universal coefficients and
   local orientations).
 -/
 
@@ -75,9 +78,10 @@ theorem singularCohomologyMap_continuousLinearMap_compl_zero (f : E →L[ℝ] E)
   simp
 
 variable {R N} in
-/-- **Two linear isomorphisms onto `E` read local cohomology classes up to a sign.** For continuous
-linear equivalences `f f' : V ≃L[ℝ] E`, pulling a class of `Hⁿ(E, E ∖ {0}; R, N)` back along `f'`
-gives its pull-back along `f` multiplied by the sign of the determinant of `f⁻¹ ≫ f'`. -/
+/-- *Two linear isomorphisms onto {lean}`E` read local cohomology classes up to a sign.* For
+continuous linear equivalences {lean}`f` and {lean}`f'` of type {lean}`V ≃L[ℝ] E`, pulling a class
+of $`H^n(E, E \setminus \{0\}; R, N)` back along {lean}`f'` gives its pull-back along {lean}`f`
+multiplied by the sign of the determinant of $`f^{-1} \gg f'`. -/
 theorem _root_.ContinuousLinearEquiv.singularCohomologyMap_complZeroPairIso_hom_eq_sign_det_smul
     {V : Type w} [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V] (f f' : V ≃L[ℝ] E) (n : ℕ)
     (c : (TopPair.ofSubset (X := TopCat.of E) ({0}ᶜ : Set E)).singularCohomology R k N n) :
@@ -97,9 +101,9 @@ theorem _root_.ContinuousLinearEquiv.singularCohomologyMap_complZeroPairIso_hom_
     singularCohomologyMap_continuousLinearMap_compl_zero, Preadditive.zsmul_comp, Category.id_comp]
   exact congr($(ModuleCat.hom_zsmul _ _) c)
 
-/-- **The antipodal map acts by `-1` in odd dimension.** For `E` of odd finite dimension, `x ↦ -x`
-acts as `-1` on `Hᵈ(E, E ∖ {0}; R, N)` in every degree `d`, by the sign of
-`det (-1) = (-1) ^ finrank E = -1`. -/
+/-- *The antipodal map acts by $`-1` in odd dimension.* For {lean}`E` of odd finite dimension,
+$`x \mapsto -x` acts as $`-1` on $`H^d(E, E \setminus \{0\}; R, N)` in every degree {lean}`d`, by
+the sign of $`\det(-1) = (-1)^{\operatorname{finrank} E} = -1`. -/
 @[simp]
 theorem singularCohomologyMap_neg_complZeroPairIso_hom (d : ℕ) (hodd : Odd (finrank ℝ E)) :
     TopPair.singularCohomologyMap (R := R) (k := k) (M := N)
@@ -128,10 +132,10 @@ theorem singularCohomologyMap_neg_complZeroPairIso_hom (d : ℕ) (hodd : Odd (fi
     simp [hdet]
   rw [hneg, hact]
 
-/-- **Generators of local cohomology read through a linear isomorphism.** For a continuous linear
-equivalence `f : V ≃L[ℝ] E` onto a real normed space of dimension `d` and a generator `y` of
-`H_d(E, E ∖ {0}; K)`, a class of `Hᵈ(V, V ∖ {0}; K)` generates it exactly when its Kronecker
-pairing with the class `f⁻¹_* y` is a unit. -/
+/-- *Generators of local cohomology read through a linear isomorphism.* For a continuous linear
+equivalence {lean}`f : V ≃L[ℝ] E` onto a real normed space of dimension $`d` and a generator
+{lean}`y` of $`H_d(E, E \setminus \{0\}; K)`, a class of $`H^d(V, V \setminus \{0\}; K)` generates
+it exactly when its Kronecker pairing with the class $`f^{-1}_* y` is a unit. -/
 theorem _root_.ContinuousLinearEquiv.span_singularCohomology_compl_zero_eq_top_iff
     {K : Type w} [CommRing K] {V : Type w} [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V]
     (f : V ≃L[ℝ] E)

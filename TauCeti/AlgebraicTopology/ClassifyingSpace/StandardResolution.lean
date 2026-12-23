@@ -9,48 +9,54 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Resolution
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.StandardComplex
 public import TauCeti.CategoryTheory.Abelian.Projective.Resolution
 public import TauCeti.RepresentationTheory.Homological.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's join resolution is homotopy equivalent to the standard resolution
 
 The ordered chains of Milnor's countable join form a projective resolution
-`TauCeti.universalGSpaceResolution k G` of the trivial representation, and Mathlib's standard
-complex forms another, `Rep.standardResolution k G`. This file compares them by an explicit map.
+{name}`TauCeti.universalGSpaceResolution` of $`k` and $`G` of the trivial representation, and
+Mathlib's standard complex forms another, {name}`Rep.standardResolution` of $`k` and $`G`. This
+file compares them by an explicit map.
 
-Sending an oriented simplex `{(i₀, g₀), …, (iₙ, gₙ)}` of the countable join, with
-`i₀ < ⋯ < iₙ`, to the basis element `(g₀, …, gₙ)` of the standard complex is a chain map of
-complexes of representations of `G` (`TauCeti.universalGSpaceChainComplexToStandardComplex`).
-Forgetting the action, it is the module-level comparison
-`TauCeti.universalGSpaceToStandardComplex`, degree by degree. It commutes with the two
-augmentations, which both sum coefficients
-(`TauCeti.universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀`), so it lifts the identity
-of the trivial representation. A lift of the identity between projective resolutions is a homotopy
-equivalence (`TauCeti.universalGSpaceStandardHomotopyEquiv`), and it is homotopic to the
-comparison `ProjectiveResolution.homotopyEquiv` that Mathlib constructs abstractly from the
-projectivity of the terms (`TauCeti.universalGSpaceChainComplexToStandardComplexHomotopy`).
+Sending an oriented simplex $`\{(i_0, g_0), \ldots, (i_n, g_n)\}` of the countable join, with
+$`i_0 < \cdots < i_n`, to the basis element $`(g_0, \ldots, g_n)` of the standard complex is a chain
+map of complexes of representations of $`G`
+({forward}`TauCeti.universalGSpaceChainComplexToStandardComplex`). Forgetting the action, it is the
+module-level comparison {name}`TauCeti.universalGSpaceToStandardComplex`, degree by degree. It
+commutes with the two augmentations, which both sum coefficients
+({forward}`TauCeti.universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀`), so it lifts the
+identity of the trivial representation. A lift of the identity between projective resolutions is a
+homotopy equivalence ({forward}`TauCeti.universalGSpaceStandardHomotopyEquiv`), and it is homotopic
+to the comparison
+{name (full := CategoryTheory.ProjectiveResolution.homotopyEquiv)}`ProjectiveResolution.homotopyEquiv`
+that Mathlib constructs abstractly from the projectivity of the terms
+({forward}`TauCeti.universalGSpaceChainComplexToStandardComplexHomotopy`).
 
 The comparison is a homotopy equivalence and not an isomorphism: for the trivial group and a
 nonzero coefficient ring, the join has countably many vertices, while the standard complex has a
-single basis element in degree `0`.
+single basis element in degree $`0`.
 
 ## Main definitions
 
-* `TauCeti.universalGSpaceChainComplexToStandardComplex`: the join-to-standard chain map of
+* {forward}`TauCeti.universalGSpaceChainComplexToStandardComplex`: the join-to-standard chain map of
   complexes of representations.
-* `TauCeti.universalGSpaceStandardHomotopyEquiv`: the homotopy equivalence of projective
+* {forward}`TauCeti.universalGSpaceStandardHomotopyEquiv`: the homotopy equivalence of projective
   resolutions whose forward map is the join-to-standard chain map.
-* `TauCeti.universalGSpaceChainComplexToStandardComplexHomotopy`: the join-to-standard chain map
-  is homotopic to Mathlib's abstract comparison of the two resolutions.
+* {forward}`TauCeti.universalGSpaceChainComplexToStandardComplexHomotopy`: the join-to-standard
+  chain map is homotopic to Mathlib's abstract comparison of the two resolutions.
 
 ## Main results
 
-* `TauCeti.universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀`: the chain map commutes
-  with the augmentations.
+* {forward}`TauCeti.universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀`: the chain map
+  commutes with the augmentations.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter I, Section 7.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter I, Section 7.
 -/
 
 public section
@@ -67,9 +73,9 @@ attribute [local instance] universalGSpaceVertexOrder
 
 variable (k : Type u) [CommRing k] (G : Type u) [Group G]
 
-/-- The explicit comparison in degree `n` as a morphism of permutation representations: it sends
-an `n`-simplex of the countable join to the tuple of its labels, enumerated by increasing
-index. -/
+/-- The explicit comparison in degree {lean}`n` as a morphism of permutation representations: it
+sends an {lean}`n`-simplex of the countable join to the tuple of its labels, enumerated by
+increasing index. -/
 def universalGSpaceToStandardHom (n : ℕ) :
     Rep.ofMulAction k G ((indexedJoin fun _ : ℕ => G).RealizationCell n) ⟶
       Rep.ofMulAction k G (Fin (n + 1) → G) :=
@@ -88,9 +94,9 @@ theorem universalGSpaceToStandardHom_hom_single {n : ℕ}
       MonoidAlgebra.single (universalGSpaceCellLabels c) a := by
   simp [universalGSpaceToStandardHom]
 
-/-- **The join-to-standard chain map of complexes of representations.** It sends an oriented
-simplex `{(i₀, g₀), …, (iₙ, gₙ)}` of the countable join, with `i₀ < ⋯ < iₙ`, to the basis
-element `(g₀, …, gₙ)` of Mathlib's standard complex. -/
+/-- *The join-to-standard chain map of complexes of representations.* It sends an oriented simplex
+$`\{(i_0, g_0), \ldots, (i_n, g_n)\}` of the countable join, with $`i_0 < \cdots < i_n`, to the
+basis element $`(g_0, \ldots, g_n)` of Mathlib's standard complex. -/
 def universalGSpaceChainComplexToStandardComplex :
     universalGSpaceChainComplex k G ⟶ Rep.standardComplex k G where
   f n := universalGSpaceToStandardHom k G n ≫ (Rep.standardComplex.xIso k G n).inv
@@ -127,13 +133,13 @@ def universalGSpaceChainComplexToStandardComplex :
     exact congr($(universalGSpaceToStandard_boundary (G := G) k j)
       (MonoidAlgebra.coeffLinearEquiv k x)).symm
 
-/-- In degree `n` the chain map is the comparison of permutation representations. -/
+/-- In degree {lean}`n` the chain map is the comparison of permutation representations. -/
 theorem universalGSpaceChainComplexToStandardComplex_f (n : ℕ) :
     (universalGSpaceChainComplexToStandardComplex k G).f n =
       universalGSpaceToStandardHom k G n ≫ (Rep.standardComplex.xIso k G n).inv :=
   (rfl)
 
-/-- In degree `n` the chain map sends a simplex to the tuple of its labels. -/
+/-- In degree {lean}`n` the chain map sends a simplex to the tuple of its labels. -/
 @[simp]
 theorem universalGSpaceChainComplexToStandardComplex_f_hom_single {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) (a : k) :
@@ -142,7 +148,7 @@ theorem universalGSpaceChainComplexToStandardComplex_f_hom_single {n : ℕ}
       MonoidAlgebra.single (universalGSpaceCellLabels c) a :=
   universalGSpaceToStandardHom_hom_single k G c a
 
-/-- In degree `0` the comparison preserves the augmentations: both sum the coefficients. -/
+/-- In degree $`0` the comparison preserves the augmentations: both sum the coefficients. -/
 @[reassoc (attr := simp)]
 theorem universalGSpaceToStandardHom_comp_ε :
     universalGSpaceToStandardHom k G 0 ≫ Rep.standardComplex.ε k G =
@@ -153,8 +159,8 @@ theorem universalGSpaceToStandardHom_comp_ε :
   simpa [universalGSpaceToStandardHom] using
     universalGSpaceToStandard_augmentation k (MonoidAlgebra.coeffLinearEquiv k x)
 
-/-- **The join-to-standard chain map preserves the augmentations**: both sum the coefficients of
-a `0`-chain. -/
+/-- *The join-to-standard chain map preserves the augmentations*: both sum the coefficients of
+a $`0`-chain. -/
 @[reassoc (attr := simp)]
 theorem universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀ :
     universalGSpaceChainComplexToStandardComplex k G ≫ Rep.standardComplex.εToSingle₀ k G =
@@ -169,7 +175,7 @@ theorem universalGSpaceChainComplexToStandardComplex_comp_standardResolution_π 
       (universalGSpaceResolution k G).π :=
   universalGSpaceChainComplexToStandardComplex_comp_εToSingle₀ k G
 
-/-- **Milnor's join resolution is homotopy equivalent to the standard resolution**, by a homotopy
+/-- *Milnor's join resolution is homotopy equivalent to the standard resolution*, by a homotopy
 equivalence whose forward map is the explicit join-to-standard chain map. Its homotopy inverse is
 the lift of the identity of the trivial representation from the standard resolution to the join
 resolution. -/
@@ -195,9 +201,9 @@ theorem universalGSpaceStandardHomotopyEquiv_inv :
         (universalGSpaceResolution k G) :=
   ProjectiveResolution.homotopyEquivOfComm_inv _ _ _ _
 
-/-- **The join-to-standard chain map is homotopic to Mathlib's comparison** of the two projective
+/-- *The join-to-standard chain map is homotopic to Mathlib's comparison* of the two projective
 resolutions, the lift of the identity of the trivial representation constructed by
-`ProjectiveResolution.homotopyEquiv`. -/
+{name}`ProjectiveResolution.homotopyEquiv`. -/
 def universalGSpaceChainComplexToStandardComplexHomotopy :
     Homotopy (universalGSpaceChainComplexToStandardComplex k G)
       (ProjectiveResolution.homotopyEquiv (universalGSpaceResolution k G)

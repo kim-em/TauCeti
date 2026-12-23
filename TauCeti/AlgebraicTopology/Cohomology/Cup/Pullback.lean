@@ -9,48 +9,57 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 import TauCeti.AlgebraicTopology.Cohomology.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product with a relative class after pulling back
 
-Let `P = (X, A)` be a topological pair, `g : X ⟶ Z` a map and `u ∈ Hⁿ(X, A; K)` a relative class
-with coefficients in a commutative ring `K`. This file defines the map
+Let $`P = (X, A)` be a topological pair, $`g : X \longrightarrow Z` a map and $`u \in H^n(X, A; K)`
+a relative class with coefficients in a commutative ring $`K`. This file defines the map
 
-`Hᵖ(Z; M) ⟶ Hᵐ(X, A; M)`,  `a ↦ g^*a ⌣ u`,  `p + n = m`,
+$`H^p(Z; M) \longrightarrow H^m(X, A; M)`,  $`a \mapsto g^*a \smile u`,  $`p + n = m`,
 
-(`TopPair.pullbackCup`), the pull-back along `g` followed by the cup product of absolute and
-relative cohomology (`TopPair.singularCup`), for any `K`-module of coefficients `M`, and proves that
-it is natural in maps of pairs (`TopPair.pullbackCup_naturality`). It sends the unit `1 ∈ H⁰(Z; K)`
-to `u` (`TopPair.pullbackCup_one`), the map of a class `g^*c ⌣ v` is that of `v` composed with the
-cup product with `c` (`TopPair.pullbackCup_pullbackCup`), and its bijectivity is invariant under
-isomorphisms (`TopPair.bijective_pullbackCup_iff_of_isIso`). When the subspace `A` is empty and `g`
-is an isomorphism, it is bijective for every class `u ∈ H⁰(X, ∅; K)` whose image in `H⁰(X; K)` has
-a unit value at every point (`TopPair.bijective_pullbackCup_of_isEmpty`): this is the Thom
-isomorphism in rank zero, where a vector bundle has no nonzero vectors. For the Thom pair `(E, E₀)`
-of a vector bundle and its projection, it is the Thom map `TauCeti.thomMap`, which the Thom
-isomorphism asserts to be bijective when `u` is a Thom class.
+({forward}`TopPair.pullbackCup`), the pull-back along $`g` followed by the cup product of absolute
+and relative cohomology ({name}`TopPair.singularCup`), for any $`K`-module of coefficients $`M`, and
+proves that it is natural in maps of pairs ({forward}`TopPair.pullbackCup_naturality`). It sends the
+unit $`1 \in H^0(Z; K)` to $`u` ({forward}`TopPair.pullbackCup_one`), the map of a class
+$`g^*c \smile v` is that of $`v` composed with the cup product with $`c`
+({forward}`TopPair.pullbackCup_pullbackCup`), and its bijectivity is invariant under isomorphisms
+({forward}`TopPair.bijective_pullbackCup_iff_of_isIso`). When the subspace $`A` is empty and $`g` is
+an isomorphism, it is bijective for every class $`u \in H^0(X, \emptyset; K)` whose image in
+$`H^0(X; K)` has a unit value at every point ({forward}`TopPair.bijective_pullbackCup_of_isEmpty`):
+this is the Thom isomorphism in rank zero, where a vector bundle has no nonzero vectors. For the
+Thom pair $`(E, E_0)` of a vector bundle and its projection, it is the Thom map
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.Isomorphism")}`TauCeti.thomMap`, which the Thom
+isomorphism asserts to be bijective when $`u` is a Thom class.
 
-For a map `π : X ⟶ Y`, a subset `Z ⊆ X` and a subset `S ⊆ Y`, restricting `u ∈ Hⁿ(X, Z)` to the pair
-`(π⁻¹ S, π⁻¹ S ∩ Z)` and `π` to `π⁻¹ S ⟶ S` gives the map over `S` (`TopCat.pullbackCupRestrict`).
-It is natural in `S` (`TopCat.pullbackCupRestrict_naturality`), over the empty subset it is
-trivially bijective (`TopCat.bijective_pullbackCupRestrict_empty`), and over the whole base it is
-bijective exactly when `a ↦ π^*a ⌣ u` is (`TopCat.bijective_pullbackCupRestrict_univ_iff`).
-For a vector bundle and `Z` its nonzero vectors, this pair is the Thom pair `(E|_S, E₀|_S)` of the
-restriction of the bundle to `S`.
+For a map $`\pi : X \longrightarrow Y`, a subset $`Z \subseteq X` and a subset $`S \subseteq Y`,
+restricting $`u \in H^n(X, Z)` to the pair $`(\pi^{-1} S, \pi^{-1} S \cap Z)` and $`\pi` to
+$`\pi^{-1} S \longrightarrow S` gives the map over $`S` ({forward}`TopCat.pullbackCupRestrict`). It
+is natural in $`S` ({forward}`TopCat.pullbackCupRestrict_naturality`), over the empty subset it is
+trivially bijective ({forward}`TopCat.bijective_pullbackCupRestrict_empty`), and over the whole base
+it is bijective exactly when $`a \mapsto \pi^*a \smile u` is
+({forward}`TopCat.bijective_pullbackCupRestrict_univ_iff`). For a vector bundle and $`Z` its nonzero
+vectors, this pair is the Thom pair $`(E|_S, E_0|_S)` of the restriction of the bundle to $`S`.
 
 ## Main definitions and results
 
-* `TopPair.pullbackCup`: the map `a ↦ g^*a ⌣ u`, bilinear in `u` and `a`.
-* `TopPair.pullbackCup_naturality`: its naturality in maps of pairs.
-* `TopPair.pullbackCup_one`: `1 ↦ u`.
-* `TopPair.pullbackCup_pullbackCup`: the map of `g^*c ⌣ v` is that of `v` after `a ↦ a ⌣ c`.
-* `TopPair.bijective_pullbackCup_iff_of_isIso`: invariance of bijectivity under isomorphisms.
-* `TopPair.bijective_pullbackCup_of_isEmpty`: bijectivity for an empty subspace, an isomorphism
-  `g` and a degree-zero class with unit values.
-* `TopCat.pullbackCupRestrict`: the map over a subset of the base.
-* `TopCat.pullbackCupRestrict_naturality`: its naturality in the subset.
-* `TopCat.bijective_pullbackCupRestrict_empty`: over the empty subset it is bijective.
-* `TopCat.bijective_pullbackCupRestrict_univ_iff`: over the whole base it is `a ↦ π^*a ⌣ u`.
+* {forward}`TopPair.pullbackCup`: the map $`a \mapsto g^*a \smile u`, bilinear in $`u` and $`a`.
+* {forward}`TopPair.pullbackCup_naturality`: its naturality in maps of pairs.
+* {forward}`TopPair.pullbackCup_one`: $`1 \mapsto u`.
+* {forward}`TopPair.pullbackCup_pullbackCup`: the map of $`g^*c \smile v` is that of $`v` after
+  $`a \mapsto a \smile c`.
+* {forward}`TopPair.bijective_pullbackCup_iff_of_isIso`: invariance of bijectivity under
+  isomorphisms.
+* {forward}`TopPair.bijective_pullbackCup_of_isEmpty`: bijectivity for an empty subspace, an
+  isomorphism $`g` and a degree-zero class with unit values.
+* {forward}`TopCat.pullbackCupRestrict`: the map over a subset of the base.
+* {forward}`TopCat.pullbackCupRestrict_naturality`: its naturality in the subset.
+* {forward}`TopCat.bijective_pullbackCupRestrict_empty`: over the empty subset it is bijective.
+* {forward}`TopCat.bijective_pullbackCupRestrict_univ_iff`: over the whole base it is
+  $`a \mapsto \pi^*a \smile u`.
 -/
 
 public section
@@ -65,9 +74,10 @@ namespace TopPair
 
 variable {K : Type w} [CommRing K] (M : ModuleCat.{w} K)
 
-/-- For a pair `P = (X, A)`, a map `g : X ⟶ Z` and a class `u ∈ Hⁿ(X, A; K)`, the map
-`Hᵖ(Z; M) ⟶ Hᵐ(X, A; M)`, `a ↦ g^*a ⌣ u`, `p + n = m`, as a `K`-bilinear map of `u` and `a`. The
-chain coefficients are `K`, and the pairing of values is the right unitor `M ⊗ K ≅ M`. -/
+/-- For a pair $`P = (X, A)`, a map $`g : X \longrightarrow Z` and a class $`u \in H^n(X, A; K)`,
+the map $`H^p(Z; M) \longrightarrow H^m(X, A; M)`, $`a \mapsto g^*a \smile u`, $`p + n = m`, as a
+{lean}`K`-bilinear map of $`u` and $`a`. The chain coefficients are {lean}`K`, and the pairing of
+values is the right unitor $`M \otimes K \cong M`. -/
 def pullbackCup (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) (n p m : ℕ) (h : p + n = m) :
     P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n →ₗ[K]
       Z.singularCohomology (ModuleCat.of K K) K M p →ₗ[K]
@@ -77,7 +87,8 @@ def pullbackCup (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) (n p m : �
 
 variable {M}
 
-/-- The map `a ↦ g^*a ⌣ u` is the cup product of the pull-back of `a` with `u`. -/
+/-- The map $`a \mapsto g^*a \smile u` is the cup product of the pull-back of {lean}`a` with
+{lean}`u`. -/
 theorem pullbackCup_apply (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) {n p m : ℕ}
     (h : p + n = m) (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)
     (a : Z.singularCohomology (ModuleCat.of K K) K M p) :
@@ -86,9 +97,10 @@ theorem pullbackCup_apply (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) {
         (TopCat.singularCohomologyMap g p a) u :=
   (rfl)
 
-/-- **Naturality of `a ↦ g^*a ⌣ u`.** For a map of pairs `φ : P ⟶ P'` and maps `g : P.fst ⟶ Z`,
-`g' : P'.fst ⟶ Z'` and `f : Z ⟶ Z'` with `φ ≫ g' = g ≫ f` on the ambient spaces,
-`g^*(f^*a) ⌣ φ^*u = φ^*(g'^*a ⌣ u)`. -/
+/-- *Naturality of $`a \mapsto g^*a \smile u`.* For a map of pairs $`\varphi : P \longrightarrow P'`
+and maps {lean}`g : P.fst ⟶ Z`, {lean}`g' : P'.fst ⟶ Z'` and $`f : Z \longrightarrow Z'` with
+$`\varphi \gg g' = g \gg f` on the ambient spaces,
+$`g^*(f^*a) \smile \varphi^*u = \varphi^*(g'^*a \smile u)`. -/
 theorem pullbackCup_naturality {P P' : TopPair.{w}} (φ : P ⟶ P') {Z Z' : TopCat.{w}}
     (g : P.fst ⟶ Z) (g' : P'.fst ⟶ Z') (f : Z ⟶ Z') (hg : Hom.fst φ ≫ g' = g ≫ f) {n p m : ℕ}
     (h : p + n = m) (u : P'.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)
@@ -102,8 +114,8 @@ theorem pullbackCup_naturality {P P' : TopPair.{w}} (φ : P ⟶ P') {Z Z' : TopC
   -- The two sides agree up to how the module morphisms are coerced to functions.
   rfl
 
-/-- **`a ↦ g^*a ⌣ u` sends `1` to `u`**: the image of the class of the constant `0`-cocycle with
-value `1 ∈ K` is `u`. -/
+/-- *$`a \mapsto g^*a \smile u` sends $`1` to {lean}`u`*: the image of the class of the constant
+$`0`-cocycle with value $`1 \in K` is {lean}`u`. -/
 @[simp]
 theorem pullbackCup_one (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) {n : ℕ}
     (h : 0 + n = n) (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
@@ -117,8 +129,9 @@ theorem pullbackCup_one (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) {n 
       (𝟙 (ModuleCat.of K K)))).trans ?_
   exact P.singularCup_constSingularCocycle_left K (η := 𝟙 _) (by monoidal) (by monoidal) h u
 
-/-- **`a ↦ g^*a ⌣ u` for a product of classes**: the map of the class `g^*c ⌣ v` sends `a` to the
-map of `v` at `a ⌣ c`, that is `g^*a ⌣ (g^*c ⌣ v) = g^*(a ⌣ c) ⌣ v`. -/
+/-- *$`a \mapsto g^*a \smile u` for a product of classes*: the map of the class $`g^*c \smile v`
+sends {lean}`a` to the map of {lean}`v` at $`a \smile c`, that is
+$`g^*a \smile (g^*c \smile v) = g^*(a \smile c) \smile v`. -/
 theorem pullbackCup_pullbackCup (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst ⟶ Z) {p q n r s m : ℕ}
     (hpq : p + q = n) (hqr : q + r = s) (h : p + s = m) (h' : n + r = m)
     (v : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) r)
@@ -138,8 +151,9 @@ theorem pullbackCup_pullbackCup (P : TopPair.{w}) {Z : TopCat.{w}} (g : P.fst �
   -- and the instance paths reaching them, agree only after unfolding `𝟙_`.
   rfl
 
-/-- Bijectivity of `a ↦ g^*a ⌣ u` is invariant under isomorphisms `φ : P ⟶ P'` of pairs and
-`f : Z ⟶ Z'` of targets with `φ ≫ g' = g ≫ f` on the ambient spaces. -/
+/-- Bijectivity of $`a \mapsto g^*a \smile u` is invariant under isomorphisms
+$`\varphi : P \longrightarrow P'` of pairs and $`f : Z \longrightarrow Z'` of targets with
+$`\varphi \gg g' = g \gg f` on the ambient spaces. -/
 theorem bijective_pullbackCup_iff_of_isIso {P P' : TopPair.{w}} (φ : P ⟶ P') {Z Z' : TopCat.{w}}
     {g : P.fst ⟶ Z} {g' : P'.fst ⟶ Z'} (f : Z ⟶ Z') [IsIso φ] [IsIso f]
     (hg : Hom.fst φ ≫ g' = g ≫ f) {n p m : ℕ} (h : p + n = m)
@@ -166,10 +180,11 @@ theorem bijective_pullbackCup_iff_of_isIso {P P' : TopPair.{w}} (φ : P ⟶ P') 
     rw [← hc] at this
     exact (Function.Bijective.of_comp_iff _ hf).1 this
 
-/-- **`a ↦ g^*a ⌣ u` for a pair with empty subspace.** Let `P = (X, ∅)`, let `g : X ⟶ Z` be an
-isomorphism, and let the image of `u ∈ H⁰(X, ∅; K)` in `H⁰(X; K)` have a unit value at every point.
-Then `a ↦ g^*a ⌣ u` is a bijection `Hᵖ(Z; M) ≅ Hᵖ(X, ∅; M)` for every `K`-module `M` and every
-degree `p`. -/
+/-- *$`a \mapsto g^*a \smile u` for a pair with empty subspace.* Let $`P = (X, \emptyset)`, let
+$`g : X \longrightarrow Z` be an isomorphism, and let the image of $`u \in H^0(X, \emptyset; K)` in
+$`H^0(X; K)` have a unit value at every point. Then $`a \mapsto g^*a \smile u` is a bijection
+$`H^p(Z; M) \cong H^p(X, \emptyset; M)` for every {lean}`K`-module {lean}`M` and every degree
+{lean}`p`. -/
 theorem bijective_pullbackCup_of_isEmpty (P : TopPair.{w}) [IsEmpty P.snd] {Z : TopCat.{w}}
     (g : P.fst ⟶ Z) [IsIso g] (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) 0)
     (hu : ∀ x, IsUnit (TauCeti.singularCohomologyZeroEval x
@@ -202,9 +217,10 @@ namespace TopCat
 variable {K : Type w} [CommRing K] {X Y : TopCat.{w}} (π : X ⟶ Y) (Z : Set X)
   (M : ModuleCat.{w} K)
 
-/-- The map `a ↦ π^*a ⌣ u` over a subset `S` of the base: the map `TopPair.pullbackCup` of the
-restriction of `u ∈ Hⁿ(X, Z)` to the pair `(π⁻¹ S, π⁻¹ S ∩ Z)` and of the restriction
-`π⁻¹ S ⟶ S` of `π`, from `Hᵖ(S; M)` to `Hᵐ(π⁻¹ S, π⁻¹ S ∩ Z; M)`. -/
+/-- The map $`a \mapsto \pi^*a \smile u` over a subset {lean}`S` of the base: the map
+{name}`TopPair.pullbackCup` of the restriction of $`u \in H^n(X, Z)` to the pair
+$`(\pi^{-1} S, \pi^{-1} S \cap Z)` and of the restriction $`\pi^{-1} S \longrightarrow S` of
+{lean}`π`, from $`H^p(S; M)` to $`H^m(\pi^{-1} S, \pi^{-1} S \cap Z; M)`. -/
 def pullbackCupRestrict (S : Set Y) (n p m : ℕ) (h : p + n = m) :
     (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n →ₗ[K]
       (of S).singularCohomology (ModuleCat.of K K) K M p →ₗ[K]
@@ -214,7 +230,8 @@ def pullbackCupRestrict (S : Set Y) (n p m : ℕ) (h : p + n = m) :
       (ofHom (π.hom.restrictPreimage S)) n p m h ∘ₗ
     (TopPair.singularCohomologyMap (restrictPreimagePairMap π Z S) n).hom
 
-/-- The map over `S` is `TopPair.pullbackCup` composed with the restriction to the pair over `S`. -/
+/-- The map over {lean}`S` is {name}`TopPair.pullbackCup` composed with the restriction to the pair
+over {lean}`S`. -/
 theorem pullbackCupRestrict_def (S : Set Y) (n p m : ℕ) (h : p + n = m) :
     pullbackCupRestrict π Z M S n p m h =
       (TopPair.ofInclusion (Set.inter_subset_left : π ⁻¹' S ∩ Z ⊆ π ⁻¹' S)).pullbackCup M
@@ -222,8 +239,8 @@ theorem pullbackCupRestrict_def (S : Set Y) (n p m : ℕ) (h : p + n = m) :
         (TopPair.singularCohomologyMap (restrictPreimagePairMap π Z S) n).hom :=
   (rfl)
 
-/-- The map over `S` of `u` is `TopPair.pullbackCup` of the restriction of `u` to the pair over
-`S`. -/
+/-- The map over {lean}`S` of {lean}`u` is {name}`TopPair.pullbackCup` of the restriction of
+{lean}`u` to the pair over {lean}`S`. -/
 theorem pullbackCupRestrict_apply (S : Set Y) {n p m : ℕ} (h : p + n = m)
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
     pullbackCupRestrict π Z M S n p m h u =
@@ -232,9 +249,9 @@ theorem pullbackCupRestrict_apply (S : Set Y) {n p m : ℕ} (h : p + n = m)
         (TopPair.singularCohomologyMap (restrictPreimagePairMap π Z S) n u) :=
   (rfl)
 
-/-- **Naturality of the map over a subset of the base in the subset.** For `S ⊆ T`, the map over
-`S` of `u` at the restriction of `a ∈ Hᵖ(T; M)` to `S` is the restriction to the pair over `S` of
-the map over `T` of `u` at `a`. -/
+/-- *Naturality of the map over a subset of the base in the subset.* For $`S \subseteq T`, the map
+over {lean}`S` of {lean}`u` at the restriction of $`a \in H^p(T; M)` to {lean}`S` is the restriction
+to the pair over {lean}`S` of the map over {lean}`T` of {lean}`u` at {lean}`a`. -/
 theorem pullbackCupRestrict_naturality {S T : Set Y} (hST : S ⊆ T) {n p m : ℕ} (h : p + n = m)
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)
     (a : (of T).singularCohomology (ModuleCat.of K K) K M p) :
@@ -255,9 +272,10 @@ theorem pullbackCupRestrict_naturality {S T : Set Y} (hST : S ⊆ T) {n p m : �
     ← ofInclusionMap_inclusion_comp_restrictPreimagePairMap π Z hST,
     TopPair.singularCohomologyMap_comp_apply, TopPair.pullbackCup_naturality _ _ _ _ hg]
 
-/-- **The empty base case for `TopCat.pullbackCupRestrict`**: over the empty subset `∅ ⊆ Y`, both
-`Hᵖ(∅; M)` and `Hᵐ(π⁻¹ ∅, π⁻¹ ∅ ∩ Z; M)` vanish, so `TopCat.pullbackCupRestrict` is bijective in
-every degree. -/
+/-- *The empty base case for {name}`TopCat.pullbackCupRestrict`*: over the empty subset
+$`\emptyset \subseteq Y`, both $`H^p(\emptyset; M)` and
+$`H^m(\pi^{-1} \emptyset, \pi^{-1} \emptyset \cap Z; M)` vanish, so
+{name}`TopCat.pullbackCupRestrict` is bijective in every degree. -/
 theorem bijective_pullbackCupRestrict_empty {n p m : ℕ} (h : p + n = m)
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
     Function.Bijective (pullbackCupRestrict π Z M (∅ : Set Y) n p m h u) := by
@@ -273,7 +291,9 @@ theorem bijective_pullbackCupRestrict_empty {n p m : ℕ} (h : p + n = m)
         (asIso (P.singularCohomologyπ (ModuleCat.of K K) K M m)))
   exact Function.bijective_of_subsingleton' _
 
-/-- Over the whole base, the map over `S` of `u` is bijective exactly when `a ↦ π^*a ⌣ u` is. -/
+/-- Over the whole base, the map over $`S` of {lean}`u` is bijective exactly when
+$`a \mapsto \pi^*a \smile u` is.
+-/
 theorem bijective_pullbackCupRestrict_univ_iff {n p m : ℕ} (h : p + n = m)
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
     Function.Bijective (pullbackCupRestrict π Z M Set.univ n p m h u) ↔

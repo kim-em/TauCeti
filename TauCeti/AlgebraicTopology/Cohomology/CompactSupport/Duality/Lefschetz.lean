@@ -17,54 +17,62 @@ import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Boundary.FundamentalClass
 import TauCeti.CategoryTheory.Linear.Int
 import TauCeti.Geometry.Manifold.Boundary.Collar.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lefschetz duality
 
-Let `X` be a compact Hausdorff space and `ι : M → X` an open embedding of an oriented `n`-manifold
-`M` without boundary, whose complement `∂X = X ∖ ι(M)` is the image of a collared map
-`f : N → X` (`TauCeti.IsCollared`), as for a compact topological manifold with boundary or with
-corners and its interior. Let `L` be an abelian group. Capping with the fundamental class
-`[X, ∂X] ∈ Hₙ(X, ∂X; ℤ)` relative to the boundary
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`) is a map
+Let $`X` be a compact Hausdorff space and $`\iota : M \to X` an open embedding of an oriented
+$`n`-manifold $`M` without boundary, whose complement $`\partial X = X \setminus \iota(M)` is the
+image of a collared map $`f : N \to X` ({name}`TauCeti.IsCollared`), as for a compact topological
+manifold with boundary or with corners and its interior. Let $`L` be an abelian group. Capping with
+the fundamental class $`[X, \partial X] \in H_n(X, \partial X; \mathbb{Z})` relative to the boundary
+({name}`TauCeti.HomologicalOrientation.fundamentalClassRel`) is a map
 
-`Hᵖ(X, ∂X; L) ⟶ H_q(X; L)`, `α ↦ [X, ∂X] ⌢ α`, `p + q = n`
+$`H^p(X, \partial X; L) \longrightarrow H_q(X; L)`, $`\alpha \mapsto [X, \partial X] \frown \alpha`,
+$`p + q = n`
 
-(`TauCeti.HomologicalOrientation.capFundamentalClassRel`), and **Lefschetz duality** asserts that it
-is bijective (`TauCeti.HomologicalOrientation.bijective_capFundamentalClassRel`). For `∂X = ∅` this
-is Poincaré duality for the closed manifold `X`.
+({forward}`TauCeti.HomologicalOrientation.capFundamentalClassRel`), and *Lefschetz duality* asserts
+that it is bijective ({forward}`TauCeti.HomologicalOrientation.bijective_capFundamentalClassRel`).
+For $`\partial X = \emptyset` this is Poincaré duality for the closed manifold $`X`.
 
-The proof is Hatcher's, through Poincaré duality for the interior. For `0 < t`, let
-`Cₜ = c(N × [0, t))` be the collar of depth less than `t` and `Kₜ = X ∖ Cₜ`, a compact subset of
-`ι(M)`. Then:
+The proof is Hatcher's, through Poincaré duality for the interior. For $`0 < t`, let
+$`C_t = c(N \times [0, t))` be the collar of depth less than $`t` and $`K_t = X \setminus C_t`, a
+compact subset of $`\iota(M)`. Then:
 
-* restriction `Hᵖ(X, X ∖ Kₜ) = Hᵖ(X, Cₜ) ⟶ Hᵖ(X, ∂X)` is an isomorphism, since the collar deforms
-  `Cₜ` onto `∂X` relative to `∂X`
-  (`TauCeti.IsCollar.isIso_singularCohomologyMap_ofSubsetMap_collarPart`);
-* excision identifies `Hᵖ(X, X ∖ Kₜ)` with `Hᵖ(M, M ∖ ι⁻¹(Kₜ))`, and these groups compute the
-  cohomology with compact supports of `M`: every compact subset of `M` misses some collar
-  (`TauCeti.IsCollar.exists_disjoint_collarPart`), and restriction between two of them is an
-  isomorphism, since both are isomorphic to `Hᵖ(X, ∂X)`;
-* `[X, ∂X]` restricts to the fundamental class of `M` along `ι⁻¹(Kₜ)`, so by naturality of the
-  cap product, capping with `[X, ∂X]` is the duality map of `M` followed by the map induced by `ι`;
-* the duality map of `M` is bijective (`TauCeti.HomologicalOrientation.bijective_dualityMap`), and
-  `ι` is a homotopy equivalence, since the collar pushes `X` off its boundary
-  (`TauCeti.IsCollar.homotopyEquivOfRangeEq`).
+* restriction $`H^p(X, X \setminus K_t) = H^p(X, C_t) \longrightarrow H^p(X, \partial X)` is an
+  isomorphism, since the collar deforms $`C_t` onto $`\partial X` relative to $`\partial X`
+  ({name}`TauCeti.IsCollar.isIso_singularCohomologyMap_ofSubsetMap_collarPart`);
+* excision identifies $`H^p(X, X \setminus K_t)` with $`H^p(M, M \setminus \iota^{-1}(K_t))`, and
+  these groups compute the cohomology with compact supports of $`M`: every compact subset of $`M`
+  misses some collar ({name}`TauCeti.IsCollar.exists_disjoint_collarPart`), and restriction between
+  two of them is an isomorphism, since both are isomorphic to $`H^p(X, \partial X)`;
+* $`[X, \partial X]` restricts to the fundamental class of $`M` along $`\iota^{-1}(K_t)`, so by
+  naturality of the cap product, capping with $`[X, \partial X]` is the duality map of $`M` followed
+  by the map induced by $`\iota`;
+* the duality map of $`M` is bijective
+  ({name}`TauCeti.HomologicalOrientation.bijective_dualityMap`), and $`\iota` is a homotopy
+  equivalence, since the collar pushes $`X` off its boundary
+  ({name}`TauCeti.IsCollar.homotopyEquivOfRangeEq`).
 
-The companion isomorphism caps absolute cohomology with `[X, ∂X]`:
+The companion isomorphism caps absolute cohomology with $`[X, \partial X]`:
 
-`Hᵖ(X; L) ⟶ H_q(X, ∂X; L)`, `α ↦ [X, ∂X] ⌢ α`, `p + q = n`
+$`H^p(X; L) \longrightarrow H_q(X, \partial X; L)`, $`\alpha \mapsto [X, \partial X] \frown \alpha`,
+$`p + q = n`
 
-(`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`), and it is bijective as soon as
-the boundary is itself a manifold, that is `N` is charted on a real normed space of dimension
-`n - 1` (`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`). The proof is
-Hatcher's five-lemma argument. The connecting morphism sends `[X, ∂X]` to a fundamental class
-`[∂X]` of the boundary
-(`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`), so
-capping with `[∂X]` is Poincaré duality of the closed manifold `∂X`
-(`TauCeti.IsFundamentalClass.bijective_singularCapAddHom`). Capping with `[X, ∂X]` and with
-`[∂X]` maps the long exact cohomology sequence of `(X, ∂X)` to its long exact homology sequence,
-up to sign:
+({forward}`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`), and it is bijective as
+soon as the boundary is itself a manifold, that is $`N` is charted on a real normed space of
+dimension $`n - 1`
+({forward}`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`). The proof is
+Hatcher's five-lemma argument. The connecting morphism sends $`[X, \partial X]` to a fundamental
+class $`[\partial X]` of the boundary
+({name}`TauCeti.HomologicalOrientation.isFundamentalClass_singularHomologyδ_fundamentalClassRel`),
+so capping with $`[\partial X]` is Poincaré duality of the closed manifold $`\partial X`
+({name}`TauCeti.IsFundamentalClass.bijective_singularCapAddHom`). Capping with $`[X, \partial X]`
+and with $`[\partial X]` maps the long exact cohomology sequence of $`(X, \partial X)` to its long
+exact homology sequence, up to sign:
 
 ```
 Hᵖ⁻¹(∂X) ⟶ Hᵖ(X, ∂X) ⟶ Hᵖ(X) ⟶ Hᵖ(∂X) ⟶ Hᵖ⁺¹(X, ∂X)
@@ -72,41 +80,45 @@ Hᵖ⁻¹(∂X) ⟶ Hᵖ(X, ∂X) ⟶ Hᵖ(X) ⟶ Hᵖ(∂X) ⟶ Hᵖ⁺¹(X, �
  H_q(∂X)  ⟶   H_q(X)  ⟶ H_q(X, ∂X) ⟶ H_{q-1}(∂X) ⟶ H_{q-1}(X)
 ```
 
-(`TopPair.singularCap_singularCohomologyδ`, `TopPair.absoluteSingularCap_singularCohomologyπ` and
-`TopPair.absoluteSingularCap_comp_singularHomologyδ`). The other four vertical maps are
-bijective, by Lefschetz duality and by Poincaré duality of `∂X`; at the ends of the sequences
-`Hₙ(∂X)` and `Hⁿ(∂X)` vanish, above the dimension of `∂X`.
+({name}`TopPair.singularCap_singularCohomologyδ`,
+{name}`TopPair.absoluteSingularCap_singularCohomologyπ` and
+{name}`TopPair.absoluteSingularCap_comp_singularHomologyδ`). The other four vertical maps are
+bijective, by Lefschetz duality and by Poincaré duality of $`\partial X`; at the ends of the
+sequences $`H_n(\partial X)` and $`H^n(\partial X)` vanish, above the dimension of $`\partial X`.
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.capFundamentalClassRel`: capping with the fundamental class
-  relative to the boundary, `Hᵖ(X, ∂X; L) ⟶ H_q(X; L)`.
-* `TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`: capping absolute cohomology
-  with the fundamental class relative to the boundary, `Hᵖ(X; L) ⟶ H_q(X, ∂X; L)`.
+* {forward}`TauCeti.HomologicalOrientation.capFundamentalClassRel`: capping with the fundamental
+  class relative to the boundary, $`H^p(X, \partial X; L) \longrightarrow H_q(X; L)`.
+* {forward}`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`: capping absolute
+  cohomology with the fundamental class relative to the boundary,
+  $`H^p(X; L) \longrightarrow H_q(X, \partial X; L)`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.capFundamentalClassRel_restrict`: for compact `K ⊆ M`, on
-  classes restricted from `Hᵖ(X, X ∖ ι(K))`, capping with `[X, ∂X]` is capping with the
-  fundamental class of `M` along `K` after excision, followed by the map induced by `ι`.
-* `TauCeti.HomologicalOrientation.bijective_capFundamentalClassRel`: **Lefschetz duality**, and
-  `TauCeti.HomologicalOrientation.isIso_capFundamentalClassRel` as an isomorphism.
-* `TauCeti.HomologicalOrientation.capFundamentalClassRel_singularCohomologyδ`,
-  `TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel_singularCohomologyπ` and
-  `TauCeti.HomologicalOrientation.singularHomologyδ_absoluteCapFundamentalClassRel`: the squares
-  of the ladder between the long exact cohomology and homology sequences of `(X, ∂X)`,
-  `[X, ∂X] ⌢ δβ = i_*([∂X] ⌢ β)`, `[X, ∂X] ⌢ j^*β = j_*([X, ∂X] ⌢ β)` and
-  `∂([X, ∂X] ⌢ α) = (-1)ᵖ [∂X] ⌢ α|_{∂X}`.
-* **Poincaré duality of the boundary**, capping with `[∂X] = ∂[X, ∂X]`, when the boundary is a
-  manifold, is
-  `TauCeti.HomologicalOrientation.bijective_singularCapAddHom_singularHomologyδ_fundamentalClassRel`
-* `TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`: **Lefschetz duality
-  for absolute cohomology**, when the boundary is a manifold, and
-  `TauCeti.HomologicalOrientation.isIso_absoluteCapFundamentalClassRel` as an isomorphism.
+* {forward}`TauCeti.HomologicalOrientation.capFundamentalClassRel_restrict`: for compact
+  $`K \subseteq M`, on classes restricted from $`H^p(X, X \setminus \iota(K))`, capping with
+  $`[X, \partial X]` is capping with the fundamental class of $`M` along $`K` after excision,
+  followed by the map induced by $`\iota`.
+* {forward}`TauCeti.HomologicalOrientation.bijective_capFundamentalClassRel`: *Lefschetz duality*,
+  and {forward}`TauCeti.HomologicalOrientation.isIso_capFundamentalClassRel` as an isomorphism.
+* {forward}`TauCeti.HomologicalOrientation.capFundamentalClassRel_singularCohomologyδ`,
+  {forward}`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel_singularCohomologyπ` and
+  {forward}`TauCeti.HomologicalOrientation.singularHomologyδ_absoluteCapFundamentalClassRel`: the
+  squares of the ladder between the long exact cohomology and homology sequences of
+  $`(X, \partial X)`, $`[X, \partial X] \frown \delta\beta = i_*([\partial X] \frown \beta)`,
+  $`[X, \partial X] \frown j^*\beta = j_*([X, \partial X] \frown \beta)` and
+  $`\partial([X, \partial X] \frown \alpha) = (-1)^p [\partial X] \frown \alpha|_{\partial X}`.
+* *Poincaré duality of the boundary*, capping with $`[\partial X] = \partial[X, \partial X]`, when
+  the boundary is a manifold, is
+  {forward}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_singularHomologyδ_fundamentalClassRel`
+* {forward}`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`: *Lefschetz
+  duality for absolute cohomology*, when the boundary is a manifold, and
+  {forward}`TauCeti.HomologicalOrientation.isIso_absoluteCapFundamentalClassRel` as an isomorphism.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.43 and its proof (the five-lemma argument for the absolute form).
 -/
 
@@ -128,9 +140,10 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
   (o : HomologicalOrientation M E n) (hn : finrank ℝ E = n) (hι : IsOpenEmbedding ι)
   (hιf : range ι = (range f)ᶜ) (hf : IsCollared f) (L : ModuleCat.{0} ℤ)
 
-/-- **Capping with the fundamental class relative to the boundary**: the map
-`Hᵖ(X, ∂X; L) ⟶ H_q(X; L)`, `α ↦ [X, ∂X] ⌢ α`, for `p + q = n`, where the boundary
-`∂X = X ∖ ι(M)` is the complement of the interior. -/
+/-- *Capping with the fundamental class relative to the boundary*: the map
+$`H^p(X, \partial X; L) \longrightarrow H_q(X; L)`, $`\alpha \mapsto [X, \partial X] \frown \alpha`,
+for $`p + q = n`, where the boundary $`\partial X = X \setminus \iota(M)` is the complement of the
+interior. -/
 def capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularCohomology
         (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p ⟶
@@ -140,7 +153,7 @@ def capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     (o.fundamentalClassRel hn hι hιf hf) p q h
 
 /-- Capping with the relative fundamental class evaluates the relative cap product at
-`[X, ∂X]`. -/
+$`[X, \partial X]`. -/
 lemma capFundamentalClassRel_apply (p q : ℕ) (h : p + q = n)
     (α : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p) :
@@ -149,9 +162,10 @@ lemma capFundamentalClassRel_apply (p q : ℕ) (h : p + q = n)
         (ρ_ L).hom p q n h α).hom (o.fundamentalClassRel hn hι hιf hf) :=
   TopPair.singularCapWith_apply _ L _ p q h α
 
-/-- **Capping with `[X, ∂X]` through the interior.** For compact `K ⊆ M`, on a class restricted
-from `Hᵖ(X, X ∖ ι(K))`, capping with the relative fundamental class is capping the excised class in
-`Hᵖ(M, M ∖ K)` with the fundamental class of `M` along `K`, followed by the map induced by `ι`. -/
+/-- *Capping with $`[X, \partial X]` through the interior.* For compact $`K \subseteq M`, on a class
+restricted from $`H^p(X, X \setminus \iota(K))`, capping with the relative fundamental class is
+capping the excised class in $`H^p(M, M \setminus K)` with the fundamental class of {lean}`M` along
+{lean}`K`, followed by the map induced by {lean}`ι`. -/
 theorem capFundamentalClassRel_restrict (K : Compacts (TopCat.of M)) (p q : ℕ) (h : p + q = n)
     (β : (TopPair.ofSubset ((K.map (TopCat.ofHom ⟨ι, hι.continuous⟩)
       (TopCat.ofHom ⟨ι, hι.continuous⟩).hom.continuous : Set (TopCat.of X)))ᶜ).singularCohomology
@@ -196,15 +210,15 @@ section Proof
 
 variable {c : N × Ico (0 : ℝ) 1 → X} (hc : IsCollar f c)
 
-/-- The interior `ι : M → X` as a morphism of spaces. -/
+/-- The interior $`\iota : M \to X` as a morphism of spaces. -/
 private abbrev interiorHom (hι : IsOpenEmbedding ι) : TopCat.of M ⟶ TopCat.of X :=
   TopCat.ofHom ⟨ι, hι.continuous⟩
 
-/-- The points of the interior outside the collar of depth less than `s`, a compact set. -/
+/-- The points of the interior outside the collar of depth less than {lean}`s`, a compact set. -/
 private def interiorCompl {s : ℝ} (hs : 0 < s) : Compacts (TopCat.of M) :=
   ⟨ι ⁻¹' (collarPart c s)ᶜ, hc.isCompact_preimage_compl_collarPart hι.isInducing hιf hs⟩
 
-/-- Its image in `X`, the complement of the collar of depth less than `s`. -/
+/-- Its image in {lean}`X`, the complement of the collar of depth less than {lean}`s`. -/
 private abbrev collarCompl {s : ℝ} (hs : 0 < s) : Compacts (TopCat.of X) :=
   (interiorCompl hι hιf hc hs).map (interiorHom hι) (interiorHom hι).hom.continuous
 
@@ -221,7 +235,7 @@ private lemma compl_range_subset_compl_collarCompl {s : ℝ} (hs : 0 < s) :
   TopCat.mapsTo_id_compl (image_subset_range ι _)
 
 omit [T2Space X] [T2Space M] in
-/-- Restriction `Hᵖ(X, Cₛ) ⟶ Hᵖ(X, ∂X)` is an isomorphism. -/
+/-- Restriction $`H^p(X, C_s) \longrightarrow H^p(X, \partial X)` is an isomorphism. -/
 private lemma isIso_restrict {s : ℝ} (hs : 0 < s) (p : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of ℤ (ULift.{0} ℤ)) (k := ℤ) (M := L)
       (TopPair.ofSubsetMap (𝟙 (TopCat.of X)) (compl_range_subset_compl_collarCompl hι hιf hc hs))
@@ -230,7 +244,8 @@ private lemma isIso_restrict {s : ℝ} (hs : 0 < s) (p : ℕ) :
     (compl_collarCompl hι hιf hc hs) _ ℤ L p
 
 omit [T2Space M] in
-/-- Excision `Hᵖ(X, Cₛ) ⟶ Hᵖ(M, M ∖ ι⁻¹(Kₛ))` is an isomorphism. -/
+/-- Excision $`H^p(X, C_s) \longrightarrow H^p(M, M \setminus \iota^{-1}(K_s))` is an isomorphism.
+-/
 private lemma isIso_excision {s : ℝ} (hs : 0 < s) (p : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of ℤ (ULift.{0} ℤ)) (k := ℤ) (M := L)
       (TopPair.ofSubsetMap (interiorHom hι)
@@ -238,9 +253,9 @@ private lemma isIso_excision {s : ℝ} (hs : 0 < s) (p : ℕ) :
   TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map hι _ p
 
 omit [T2Space M] in
-/-- For `0 < s` and `0 < t` with `ι⁻¹(Kₜ) ⊆ ι⁻¹(Kₛ)`, restriction
-`Hᵖ(M, M ∖ ι⁻¹(Kₜ)) ⟶ Hᵖ(M, M ∖ ι⁻¹(Kₛ))` is an isomorphism: in `X`, both groups are isomorphic to
-`Hᵖ(X, ∂X)`. -/
+/-- For $`0 < s` and $`0 < t` with $`\iota^{-1}(K_t) \subseteq \iota^{-1}(K_s)`, restriction
+$`H^p(M, M \setminus \iota^{-1}(K_t)) \longrightarrow H^p(M, M \setminus \iota^{-1}(K_s))` is an
+isomorphism: in {lean}`X`, both groups are isomorphic to $`H^p(X, \partial X)`. -/
 private lemma isIso_restrict_interiorCompl {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (p : ℕ)
     (hle : interiorCompl hι hιf hc ht ≤ interiorCompl hι hιf hc hs) :
     IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of ℤ (ULift.{0} ℤ)) (k := ℤ) (M := L)
@@ -284,7 +299,8 @@ private lemma isIso_restrict_interiorCompl {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
 variable [CompactSpace N]
 
 omit [T2Space M] in
-/-- Restriction `Hᵖ(M, M ∖ ι⁻¹(Kₜ)) ⟶ Hᵖ_c(M)` is an isomorphism, for `0 < t`. -/
+/-- Restriction $`H^p(M, M \setminus \iota^{-1}(K_t)) \longrightarrow H^p_c(M)` is an isomorphism,
+for $`0 < t`. -/
 private lemma isIso_compactSupportCohomologyι_interiorCompl {t : ℝ} (ht : 0 < t) (p : ℕ) :
     IsIso (TopCat.compactSupportCohomologyι (R := ModuleCat.of ℤ (ULift.{0} ℤ)) (k := ℤ) (M := L)
       p (interiorCompl hι hιf hc ht)) := by
@@ -299,7 +315,8 @@ private lemma isIso_compactSupportCohomologyι_interiorCompl {t : ℝ} (ht : 0 <
     isIso_restrict_interiorCompl hι hιf L hc hs' ht p hle⟩
   exact disjoint_left.1 hK (mem_image_of_mem ι hx) (collarPart_mono (min_le_left s t) hx')
 
-/-- Capping with the fundamental class of `M` along `ι⁻¹(Kₜ)` is bijective, for `0 < t`. -/
+/-- Capping with the fundamental class of {lean}`M` along $`\iota^{-1}(K_t)` is bijective, for
+$`0 < t`. -/
 private lemma bijective_capFundamentalClassOn_interiorCompl {t : ℝ} (ht : 0 < t) (p q : ℕ)
     (h : p + q = n) :
     Function.Bijective
@@ -312,11 +329,12 @@ private lemma bijective_capFundamentalClassOn_interiorCompl {t : ℝ} (ht : 0 < 
 
 end Proof
 
-/-- **Lefschetz duality.** Let `X` be a compact Hausdorff space and `ι : M → X` an open embedding
-of an oriented `n`-manifold without boundary whose complement `∂X = X ∖ ι(M)` is collared, such as
-a compact oriented topological manifold with boundary or with corners and its interior. Then
-capping with the fundamental class relative to the boundary, `α ↦ [X, ∂X] ⌢ α`, is a bijection
-`Hᵖ(X, ∂X; L) → H_q(X; L)` for `p + q = n`. -/
+/-- *Lefschetz duality.* Let {lean}`X` be a compact Hausdorff space and $`\iota : M \to X` an open
+embedding of an oriented {lean}`n`-manifold without boundary whose complement
+$`\partial X = X \setminus \iota(M)` is collared, such as a compact oriented topological manifold
+with boundary or with corners and its interior. Then capping with the fundamental class relative to
+the boundary, $`\alpha \mapsto [X, \partial X] \frown \alpha`, is a bijection
+$`H^p(X, \partial X; L) \to H_q(X; L)` for $`p + q = n`. -/
 theorem bijective_capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     Function.Bijective (o.capFundamentalClassRel hn hι hιf hf L p q h) := by
   obtain ⟨c, hc⟩ := isCollared_iff.1 hf
@@ -343,7 +361,7 @@ theorem bijective_capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
   funext β
   exact o.capFundamentalClassRel_restrict hn hι hιf hf L (interiorCompl hι hιf hc ht) p q h β
 
-/-- **Lefschetz duality**, as an isomorphism `Hᵖ(X, ∂X; L) ≅ H_q(X; L)`. -/
+/-- *Lefschetz duality*, as an isomorphism $`H^p(X, \partial X; L) \cong H_q(X; L)`. -/
 theorem isIso_capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     IsIso (o.capFundamentalClassRel hn hι hιf hf L p q h) :=
   (ConcreteCategory.isIso_iff_bijective _).2
@@ -351,9 +369,10 @@ theorem isIso_capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
 
 /-! ### Lefschetz duality for absolute cohomology -/
 
-/-- **Capping absolute cohomology with the fundamental class relative to the boundary**: the map
-`Hᵖ(X; L) ⟶ H_q(X, ∂X; L)`, `α ↦ [X, ∂X] ⌢ α`, for `p + q = n`, where the boundary
-`∂X = X ∖ ι(M)` is the complement of the interior. -/
+/-- *Capping absolute cohomology with the fundamental class relative to the boundary*: the map
+$`H^p(X; L) \longrightarrow H_q(X, \partial X; L)`, $`\alpha \mapsto [X, \partial X] \frown \alpha`,
+for $`p + q = n`, where the boundary $`\partial X = X \setminus \iota(M)` is the complement of the
+interior. -/
 def absoluteCapFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).fst.singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p ⟶
@@ -362,7 +381,7 @@ def absoluteCapFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     (o.fundamentalClassRel hn hι hιf hf) p q h
 
 /-- Capping absolute cohomology with the relative fundamental class evaluates the cap product of
-absolute cohomology with relative homology at `[X, ∂X]`. -/
+absolute cohomology with relative homology at $`[X, \partial X]`. -/
 lemma absoluteCapFundamentalClassRel_apply (p q : ℕ) (h : p + q = n)
     (α : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).fst.singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p) :
@@ -373,11 +392,14 @@ lemma absoluteCapFundamentalClassRel_apply (p q : ℕ) (h : p + q = n)
 
 section Absolute
 
-/-! The two duality maps of `X`, and capping with the boundary `[∂X] = ∂[X, ∂X]` of the relative
-fundamental class on `∂X`, form a ladder between the long exact sequence of the pair `(X, ∂X)` in
-cohomology and in homology, commuting up to sign (Hatcher, proof of Theorem 3.43). -/
+/-! The two duality maps of $`X`, and capping with the boundary
+$`[\partial X] = \partial[X, \partial X]` of the relative fundamental class on $`\partial X`, form a
+ladder between the long exact sequence of the pair $`(X, \partial X)` in cohomology and in homology,
+commuting up to sign (Hatcher, proof of Theorem 3.43). -/
 
-/-- The square of the connecting morphisms: `[X, ∂X] ⌢ δβ = i_*([∂X] ⌢ β)` for `β ∈ Hᵖ(∂X)`. -/
+/-- The square of the connecting morphisms:
+$`[X, \partial X] \frown \delta\beta = i_*([\partial X] \frown \beta)` for
+$`\beta \in H^p(\partial X)`. -/
 lemma capFundamentalClassRel_singularCohomologyδ {m : ℕ} (hm : m + 1 = n) (p q : ℕ)
     (h : p + q = m)
     (β : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).snd.singularCohomology
@@ -397,8 +419,9 @@ lemma capFundamentalClassRel_singularCohomologyδ {m : ℕ} (hm : m + 1 = n) (p 
   exact ConcreteCategory.congr_hom (TopPair.singularCap_singularCohomologyδ _ ℤ (ρ_ _).inv
     (ρ_ L).hom p q m h β) (o.fundamentalClassRel hn hι hιf hf)
 
-/-- The square of the restriction to `∂X` and the connecting morphism:
-`∂([X, ∂X] ⌢ α) = (-1)ᵖ [∂X] ⌢ α|_{∂X}` for `α ∈ Hᵖ(X)`. -/
+/-- The square of the restriction to $`\partial X` and the connecting morphism:
+$`\partial([X, \partial X] \frown \alpha) = (-1)^p [\partial X] \frown \alpha|_{\partial X}` for
+$`\alpha \in H^p(X)`. -/
 lemma singularHomologyδ_absoluteCapFundamentalClassRel {m : ℕ} (hm : m + 1 = n)
     (p q : ℕ) (h : p + (q + 1) = n) (h' : p + q = m)
     (α : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).fst.singularCohomology
@@ -422,7 +445,8 @@ lemma singularHomologyδ_absoluteCapFundamentalClassRel {m : ℕ} (hm : m + 1 = 
   rfl
 
 /-- The square of the maps from relative to absolute cohomology and from absolute to relative
-homology: `[X, ∂X] ⌢ j^*β = j_*([X, ∂X] ⌢ β)` for `β ∈ Hᵖ(X, ∂X)`. -/
+homology: $`[X, \partial X] \frown j^*\beta = j_*([X, \partial X] \frown \beta)` for
+$`\beta \in H^p(X, \partial X)`. -/
 lemma absoluteCapFundamentalClassRel_singularCohomologyπ (p q : ℕ) (h : p + q = n)
     (β : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p) :
@@ -444,8 +468,9 @@ private lemma function_exact_of_exact {S : ShortComplex (ModuleCat.{0} ℤ)} (hS
     Function.Exact S.f S.g :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact S).1 hS
 
-/-- The square of the connecting morphisms, `i_* ∘ ([∂X] ⌢ ·) = ([X, ∂X] ⌢ ·) ∘ δ`, as an equation
-of additive maps. -/
+/-- The square of the connecting morphisms,
+$`i_* \circ ([\partial X] \frown \cdot) = ([X, \partial X] \frown \cdot) \circ \delta`, as an
+equation of additive maps. -/
 private lemma map_comp_singularCapAddHom {m : ℕ} (hm : m + 1 = n) (p q : ℕ) (h : p + q = m) :
     (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).map
       (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).map).hom.toAddMonoidHom.comp
@@ -460,8 +485,9 @@ private lemma map_comp_singularCapAddHom {m : ℕ} (hm : m + 1 = n) (p q : ℕ) 
       (ρ_ L).hom _ _ _ β)).trans
     (o.capFundamentalClassRel_singularCohomologyδ hn hι hιf hf L hm p q h β).symm
 
-/-- The square of the restriction to `∂X` and the connecting morphism,
-`∂ ∘ ([X, ∂X] ⌢ ·) = ((-1)ᵖ [∂X] ⌢ ·) ∘ i^*`, as an equation of additive maps. -/
+/-- The square of the restriction to $`\partial X` and the connecting morphism,
+$`\partial \circ ([X, \partial X] \frown \cdot) = ((-1)^p [\partial X] \frown \cdot) \circ i^*`, as
+an equation of additive maps. -/
 private lemma singularHomologyδ_comp_absoluteCapFundamentalClassRel {m : ℕ} (hm : m + 1 = n)
     (p q : ℕ) (h : p + (q + 1) = n) (h' : p + q = m) :
     ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomologyδ L (q + 1) q
@@ -479,7 +505,8 @@ private lemma singularHomologyδ_comp_absoluteCapFundamentalClassRel {m : ℕ} (
         h' _ _).symm)
 
 /-- The square of the maps from relative to absolute cohomology and from absolute to relative
-homology, `j_* ∘ ([X, ∂X] ⌢ ·) = ([X, ∂X] ⌢ ·) ∘ j^*`, as an equation of additive maps. -/
+homology, $`j_* \circ ([X, \partial X] \frown \cdot) = ([X, \partial X] \frown \cdot) \circ j^*`, as
+an equation of additive maps. -/
 private lemma singularHomologyπ_comp_capFundamentalClassRel (p q : ℕ) (h : p + q = n) :
     ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomologyπ L
       q).hom.toAddMonoidHom.comp
@@ -490,10 +517,11 @@ private lemma singularHomologyπ_comp_capFundamentalClassRel (p q : ℕ) (h : p 
   AddMonoidHom.ext fun β ↦
     (o.absoluteCapFundamentalClassRel_singularCohomologyπ hn hι hιf hf L p q h β).symm
 
-/-- The duality ladder in degree `q = 0`, by the five lemma: if capping with `[∂X]` is surjective
-in degree `(n - 1, 0)` and `Hⁿ(∂X; L)` vanishes, then capping with `[X, ∂X]` is bijective on
-`Hⁿ(X; L)`. The rows end with `Hⁿ(X, ∂X) ⟶ Hⁿ(X)`, onto since `Hⁿ(∂X) = 0`, and with
-`H₀(X) ⟶ H₀(X, ∂X)`. -/
+/-- The duality ladder in degree $`q = 0`, by the five lemma: if capping with $`[\partial X]` is
+surjective in degree $`(n - 1, 0)` and $`H^n(\partial X; L)` vanishes, then capping with
+$`[X, \partial X]` is bijective on $`H^n(X; L)`. The rows end with
+$`H^n(X, \partial X) \longrightarrow H^n(X)`, onto since $`H^n(\partial X) = 0`, and with
+$`H_0(X) \longrightarrow H_0(X, \partial X)`. -/
 private lemma bijective_absoluteCapFundamentalClassRel_zero {m : ℕ} (hm : m + 1 = n)
     (hPD : Function.Surjective
       ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).snd.singularCapAddHom ℤ (ρ_ _).inv
@@ -526,11 +554,11 @@ private lemma bijective_absoluteCapFundamentalClassRel_zero {m : ℕ} (hm : m + 
       (Subsingleton.elim _ _))
     ((ModuleCat.epi_iff_surjective _).1 inferInstance)
 
-/-- Injectivity in the duality ladder, by the four lemma: if capping with `[∂X]` is bijective in
-every degree and `Hₙ(∂X; L)` vanishes, then capping with `[X, ∂X]` is injective on `Hᵖ(X; L)` for
-`p + (q + 1) = n`. The sign `(-1)ᵖ` of the square of connecting morphisms is absorbed into the
-vertical map on `Hᵖ(∂X; L)`. In degree `p = 0` the rows start with `0 ⟶ H⁰(X, ∂X)` and
-`Hₙ(∂X) = 0`. -/
+/-- Injectivity in the duality ladder, by the four lemma: if capping with $`[\partial X]` is
+bijective in every degree and $`H_n(\partial X; L)` vanishes, then capping with $`[X, \partial X]`
+is injective on $`H^p(X; L)` for $`p + (q + 1) = n`. The sign $`(-1)^p` of the square of connecting
+morphisms is absorbed into the vertical map on $`H^p(\partial X; L)`. In degree $`p = 0` the rows
+start with $`0 \longrightarrow H^0(X, \partial X)` and $`H_n(\partial X) = 0`. -/
 private lemma injective_absoluteCapFundamentalClassRel_of_bijective {m : ℕ} (hm : m + 1 = n)
     (hPD : ∀ p q (h : p + q = m), Function.Bijective
       ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).snd.singularCapAddHom ℤ (ρ_ _).inv
@@ -573,10 +601,10 @@ private lemma injective_absoluteCapFundamentalClassRel_of_bijective {m : ℕ} (h
       (hf₁ := function_exact_of_exact (P.singularCohomology_exact_relative _ ℤ L p (p + 1) rfl))
       (hi₄ := hi₄)
 
-/-- Surjectivity in the duality ladder, by the four lemma: if capping with `[∂X]` is bijective in
-every degree, then capping with `[X, ∂X]` is surjective onto `H_{q+1}(X, ∂X; L)`. The sign `(-1)ᵖ`
-of the square of connecting morphisms is absorbed into the vertical maps on `Hᵖ(∂X; L)` and
-`Hᵖ⁺¹(X, ∂X; L)`. -/
+/-- Surjectivity in the duality ladder, by the four lemma: if capping with $`[\partial X]` is
+bijective in every degree, then capping with $`[X, \partial X]` is surjective onto
+$`H_{q+1}(X, \partial X; L)`. The sign $`(-1)^p` of the square of connecting morphisms is absorbed
+into the vertical maps on $`H^p(\partial X; L)` and $`H^{p+1}(X, \partial X; L)`. -/
 private lemma surjective_absoluteCapFundamentalClassRel_of_bijective {m : ℕ} (hm : m + 1 = n)
     (hPD : ∀ p q (h : p + q = m), Function.Bijective
       ((TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).snd.singularCapAddHom ℤ (ρ_ _).inv
@@ -616,8 +644,8 @@ private lemma surjective_absoluteCapFundamentalClassRel_of_bijective {m : ℕ} (
 
 end Absolute
 
-/-- The collared boundary `∂X = f(N)` with the charts of `N`, transported along the homeomorphism
-`N ≃ₜ ∂X` induced by the embedding `f`. -/
+/-- The collared boundary $`\partial X = f(N)` with the charts of {lean}`N`, transported along the
+homeomorphism $`N \simeq_t \partial X` induced by the embedding {lean}`f`. -/
 private abbrev boundaryChartedSpace (F : Type) [TopologicalSpace F] [ChartedSpace F N] :
     ChartedSpace F ↥((range ι)ᶜ : Set X) :=
   (hf.isEmbedding.toHomeomorph.trans
@@ -625,15 +653,16 @@ private abbrev boundaryChartedSpace (F : Type) [TopologicalSpace F] [ChartedSpac
 
 omit [T2Space X] [T2Space M] in
 include hι in
-/-- The boundary `∂X = X ∖ ι(M)` is compact, being closed in the compact space `X`. -/
+/-- The boundary $`\partial X = X \setminus \iota(M)` is compact, being closed in the compact space
+{lean}`X`. -/
 private theorem compactSpace_boundary : CompactSpace ↥((range ι)ᶜ : Set X) :=
   isCompact_iff_compactSpace.1 hι.isOpen_range.isClosed_compl.isCompact
 
-/-- **Poincaré duality of the boundary.** Suppose that the collared boundary `∂X = f(N)` is a
-manifold, `N` being charted on a real normed space of dimension `r = n - 1`. Then the boundary
-`[∂X] = ∂[X, ∂X] ∈ H_r(∂X; ℤ)` of the relative fundamental class is a fundamental class of the
-compact manifold `∂X`, and capping with it is a bijection `Hᵖ(∂X; L) → H_q(∂X; L)` for
-`p + q = r`. -/
+/-- *Poincaré duality of the boundary.* Suppose that the collared boundary $`\partial X = f(N)` is a
+manifold, {lean}`N` being charted on a real normed space of dimension $`r = n - 1`. Then the
+boundary $`[\partial X] = \partial[X, \partial X] \in H_r(\partial X; \mathbb{Z})` of the relative
+fundamental class is a fundamental class of the compact manifold $`\partial X`, and capping with it
+is a bijection $`H^p(\partial X; L) \to H_q(\partial X; L)` for $`p + q = r`. -/
 theorem bijective_singularCapAddHom_singularHomologyδ_fundamentalClassRel {F : Type}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
     (hF : finrank ℝ F + 1 = n) {r : ℕ} (hr : r + 1 = n) (p q : ℕ) (h : p + q = r) :
@@ -649,12 +678,14 @@ theorem bijective_singularCapAddHom_singularHomologyδ_fundamentalClassRel {F : 
   exact IsFundamentalClass.bijective_singularCapAddHom (M := ↥((range ι)ᶜ : Set X)) rfl L
     (o.isFundamentalClass_singularHomologyδ_fundamentalClassRel hn hι hιf hf) p q h
 
-/-- **Lefschetz duality for absolute cohomology.** Let `X` be a compact Hausdorff space and
-`ι : M → X` an open embedding of an oriented `n`-manifold without boundary whose complement
-`∂X = X ∖ ι(M)` is collared, the image of a collared map `f : N → X`, such as a compact oriented
-topological manifold with boundary and its interior. Suppose that `N` is a manifold, charted on a
-real normed space of dimension `n - 1`. Then capping with the fundamental class relative to the
-boundary, `α ↦ [X, ∂X] ⌢ α`, is a bijection `Hᵖ(X; L) → H_q(X, ∂X; L)` for `p + q = n`. -/
+/-- *Lefschetz duality for absolute cohomology.* Let {lean}`X` be a compact Hausdorff space and
+$`\iota : M \to X` an open embedding of an oriented {lean}`n`-manifold without boundary whose
+complement $`\partial X = X \setminus \iota(M)` is collared, the image of a collared map
+$`f : N \to X`, such as a compact oriented topological manifold with boundary and its interior.
+Suppose that {lean}`N` is a manifold, charted on a real normed space of dimension $`n - 1`. Then
+capping with the fundamental class relative to the boundary,
+$`\alpha \mapsto [X, \partial X] \frown \alpha`, is a bijection
+$`H^p(X; L) \to H_q(X, \partial X; L)` for $`p + q = n`. -/
 theorem bijective_absoluteCapFundamentalClassRel {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] (hF : finrank ℝ F + 1 = n)
     (p q : ℕ) (h : p + q = n) :
@@ -686,8 +717,8 @@ theorem bijective_absoluteCapFundamentalClassRel {F : Type} [NormedAddCommGroup 
       (ModuleCat.subsingleton_of_isZero this) p q h,
       o.surjective_absoluteCapFundamentalClassRel_of_bijective hn hι hιf hf L rfl hPD p q h⟩
 
-/-- **Lefschetz duality for absolute cohomology**, as an isomorphism
-`Hᵖ(X; L) ≅ H_q(X, ∂X; L)`. -/
+/-- *Lefschetz duality for absolute cohomology*, as an isomorphism
+$`H^p(X; L) \cong H_q(X, \partial X; L)`. -/
 theorem isIso_absoluteCapFundamentalClassRel {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] (hF : finrank ℝ F + 1 = n)
     (p q : ℕ) (h : p + q = n) :

@@ -9,63 +9,68 @@ public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Cohomology.Ring
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover
 public import TauCeti.Topology.VectorBundle.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leray–Hirsch theorem for bundles with fibre `RPᴺ`
+# The Leray–Hirsch theorem for bundles with fibre $`RP^N`
 
-Let `p : E ⟶ B` be a map with fibre the real projective space `RPᴺ`, trivial over the members of
-a finite open cover of `B`, and let `a ∈ H¹(E; 𝔽₂)` be a class whose restriction to every fibre
-`p⁻¹(x)` spans `H¹(p⁻¹(x); 𝔽₂)`; for `N ≥ 1` this group is `𝔽₂`, and the condition says that the
-restriction is the nonzero class. Then every class of `E` is uniquely a sum
-`∑_{d ≤ N} p^* b_d ⌣ aᵈ` with `b_d ∈ H^{n - d}(B; 𝔽₂)`: the Leray–Hirsch map of the classes
-`1, a, …, aᴺ` is bijective in every degree
-(`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`). So `H*(E; 𝔽₂)` is a
-free module over `H*(B; 𝔽₂)` on `1, a, …, aᴺ` (Hatcher, *Vector Bundles and K-Theory*, §3.1, and
-*Algebraic Topology*, Theorem 4D.1).
+Let $`p : E \longrightarrow B` be a map with fibre the real projective space $`RP^N`, trivial over
+the members of a finite open cover of $`B`, and let $`a \in H^1(E; \mathbb{F}_2)` be a class whose
+restriction to every fibre $`p^{-1}(x)` spans $`H^1(p^{-1}(x); \mathbb{F}_2)`; for $`N \ge 1` this
+group is $`\mathbb{F}_2`, and the condition says that the restriction is the nonzero class. Then
+every class of $`E` is uniquely a sum $`\sum_{d \le N} p^* b_d \smile a^d` with
+$`b_d \in H^{n - d}(B; \mathbb{F}_2)`: the Leray–Hirsch map of the classes $`1, a, \ldots, a^N` is
+bijective in every degree
+({forward}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`). So
+$`H^*(E; \mathbb{F}_2)` is a free module over $`H^*(B; \mathbb{F}_2)` on $`1, a, \ldots, a^N`
+(Hatcher, _Vector Bundles and K-Theory_, §3.1, and _Algebraic Topology_, Theorem 4D.1).
 
-This is the case of the general theorem `TopCat.lerayHirsch_bijective_of_trivializations` in which
-the classes are the cup powers of a single class of degree one. Its fibre hypothesis holds by the
-computation of the mod `2` cohomology ring of `RPᴺ`,
-`H*(RPᴺ; 𝔽₂) = 𝔽₂[a] / (a^(N + 1))` (`TauCeti.RealProjectiveSpace.singularCohomologyAlgEquiv`):
-on the fibre over a point `x`, the powers of the restriction of `a` are the restrictions of the
-powers `aᵈ`, since pullback is a ring homomorphism of cohomology rings
-(`TopCat.singularCohomologyMap_singularCohomologyPow`), and they are nonzero, hence span the
-one-dimensional groups `Hᵈ(RPᴺ; 𝔽₂)`, for `d ≤ N`
-(`TauCeti.RealProjectiveSpace.span_singularCohomologyPow_eq_top`), while these groups vanish for
-`d > N`. The homology of `RPᴺ` is finite-dimensional in every degree, since `RPᴺ` is a finite CW
-complex, which is the finiteness hypothesis of the general theorem.
+This is the case of the general theorem {name}`TopCat.lerayHirsch_bijective_of_trivializations` in
+which the classes are the cup powers of a single class of degree one. Its fibre hypothesis holds by
+the computation of the mod $`2` cohomology ring of $`RP^N`,
+$`H^*(RP^N; \mathbb{F}_2) = \mathbb{F}_2[a] / (a^{N + 1})`
+({name}`TauCeti.RealProjectiveSpace.singularCohomologyAlgEquiv`): on the fibre over a point $`x`,
+the powers of the restriction of $`a` are the restrictions of the powers $`a^d`, since pullback is a
+ring homomorphism of cohomology rings ({name}`TopCat.singularCohomologyMap_singularCohomologyPow`),
+and they are nonzero, hence span the one-dimensional groups $`H^d(RP^N; \mathbb{F}_2)`, for
+$`d \le N` ({name}`TauCeti.RealProjectiveSpace.span_singularCohomologyPow_eq_top`), while these
+groups vanish for $`d > N`. The homology of $`RP^N` is finite-dimensional in every degree, since
+$`RP^N` is a finite CW complex, which is the finiteness hypothesis of the general theorem.
 
-In particular the pullback `p^* : Hⁿ(B; 𝔽₂) → Hⁿ(E; 𝔽₂)` is injective, as the Leray–Hirsch map on
-the summand of `a⁰ = 1`
-(`TopCat.injective_singularCohomologyMap_of_trivializations_realProjectiveSpace`).
+In particular the pullback $`p^* : H^n(B; \mathbb{F}_2) \to H^n(E; \mathbb{F}_2)` is injective, as
+the Leray–Hirsch map on the summand of $`a^0 = 1`
+({forward}`TopCat.injective_singularCohomologyMap_of_trivializations_realProjectiveSpace`).
 
-For the real projectivization `P(E)` (`TauCeti.ProjectiveBundle`) of a vector bundle `E` of rank
-`N + 1` with fibre inner products over a compact base, the fibres are `RPᴺ` and finitely many
-trivializations cover, so both statements hold for every such class `a ∈ H¹(P(E); 𝔽₂)`
-(`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`,
-`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom`). With `a` the first
-Stiefel–Whitney class of the tautological line bundle, this is the basis `1, a, …, aᴺ` of
-`H*(P(E); 𝔽₂)` over `H*(B; 𝔽₂)` from which the Stiefel–Whitney classes of `E` are defined
-(Hatcher, *Vector Bundles and K-Theory*, §3.1); that class is not constructed here, and the
-theorems apply to any class restricting to the generator on the fibres.
+For the real projectivization $`P(E)` ({name}`TauCeti.ProjectiveBundle`) of a vector bundle $`E` of
+rank $`N + 1` with fibre inner products over a compact base, the fibres are $`RP^N` and finitely
+many trivializations cover, so both statements hold for every such class
+$`a \in H^1(P(E); \mathbb{F}_2)`
+({forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`,
+{forward}`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom`). With $`a` the first
+Stiefel–Whitney class of the tautological line bundle, this is the basis $`1, a, \ldots, a^N` of
+$`H^*(P(E); \mathbb{F}_2)` over $`H^*(B; \mathbb{F}_2)` from which the Stiefel–Whitney classes of
+$`E` are defined (Hatcher, _Vector Bundles and K-Theory_, §3.1); that class is not constructed here,
+and the theorems apply to any class restricting to the generator on the fibres.
 
 ## Main results
 
-* `TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`: the Leray–Hirsch
-  theorem for a bundle with fibre `RPᴺ` and a finite trivializing cover, with the classes
-  `1, a, …, aᴺ`.
-* `TopCat.injective_singularCohomologyMap_of_trivializations_realProjectiveSpace`: pullback to such
-  a bundle is injective.
-* `TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`,
-  `TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom`: the same for the real
+* {forward}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`: the Leray–Hirsch
+  theorem for a bundle with fibre $`RP^N` and a finite trivializing cover, with the classes
+  $`1, a, \ldots, a^N`.
+* {forward}`TopCat.injective_singularCohomologyMap_of_trivializations_realProjectiveSpace`: pullback
+  to such a bundle is injective.
+* {forward}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`,
+  {forward}`TauCeti.ProjectiveBundle.injective_singularCohomologyMap_projHom`: the same for the real
   projectivization of a vector bundle over a compact base.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.D, Theorem 4D.1 (the Leray–Hirsch theorem), and Section 3.2, Theorem 3.12 (the
-  cohomology ring of `RPᴺ`).
-* A. Hatcher, [*Vector Bundles and K-Theory*](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
+  cohomology ring of $`RP^N`).
+* A. Hatcher, [_Vector Bundles and K-Theory_](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf),
   Section 3.1 (Stiefel–Whitney classes through the projective bundle).
 -/
 
@@ -81,12 +86,13 @@ open TauCeti
 
 variable {E B : TopCat.{0}} {p : E ⟶ B} {N : ℕ}
 
-/-- **The Leray–Hirsch theorem for a bundle with fibre `RPᴺ`.** Let `p : E ⟶ B` have finitely many
-trivializations `t i`, `i ∈ s`, with model fibre `RPᴺ`, whose base sets cover `B`, and let
-`a ∈ H¹(E; 𝔽₂)` restrict on every fibre `p⁻¹(x)` to a class spanning `H¹(p⁻¹(x); 𝔽₂)`. Then the
-Leray–Hirsch map of the classes `1, a, …, aᴺ`, one class `aᵈ` in each degree `d ≤ N`,
-`⨁_{d ≤ N} H^{n - d}(B; 𝔽₂) ⟶ Hⁿ(E; 𝔽₂)`, `(b_d) ↦ ∑ p^* b_d ⌣ aᵈ`, is bijective in every degree
-`n`. -/
+/-- *The Leray–Hirsch theorem for a bundle with fibre $`RP^N`.* Let $`p : E \longrightarrow B` have
+finitely many trivializations $`t(i)`, $`i \in s`, with model fibre $`RP^N`, whose base sets cover
+{lean}`B`, and let $`a \in H^1(E; \mathbb{F}_2)` restrict on every fibre $`p^{-1}(x)` to a class
+spanning $`H^1(p^{-1}(x); \mathbb{F}_2)`. Then the Leray–Hirsch map of the classes
+$`1, a, \ldots, a^N`, one class $`a^d` in each degree $`d \le N`,
+$`\bigoplus_{d \le N} H^{n - d}(B; \mathbb{F}_2) \longrightarrow H^n(E; \mathbb{F}_2)`,
+$`(b_d) \mapsto \sum p^* b_d \smile a^d`, is bijective in every degree {lean}`n`. -/
 theorem lerayHirsch_singularCohomologyPow_bijective_of_trivializations {κ : Type*}
     (s : Finset κ) (t : κ → Bundle.Trivialization (TopCat.of (RealProjectiveSpace N)) p)
     (hcover : ⋃ i ∈ s, (t i).baseSet = Set.univ)
@@ -115,11 +121,11 @@ theorem lerayHirsch_singularCohomologyPow_bijective_of_trivializations {κ : Typ
       rw [RealProjectiveSpace.ModTwoCohomology.eq_zero_of_lt (Nat.lt_of_not_le hd) y]
       exact Submodule.zero_mem _⟩
 
-/-- **Pullback along a bundle with fibre `RPᴺ` is injective.** Under the hypotheses of
-`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`, the pullback
-`p^* : Hⁿ(B; 𝔽₂) → Hⁿ(E; 𝔽₂)` is injective in every degree: it is the Leray–Hirsch map on the
-summand of the class `a⁰ = 1`
-(`TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`). -/
+/-- *Pullback along a bundle with fibre $`RP^N` is injective.* Under the hypotheses of
+{name}`TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations`, the pullback
+$`p^* : H^n(B; \mathbb{F}_2) \to H^n(E; \mathbb{F}_2)` is injective in every degree: it is the
+Leray–Hirsch map on the summand of the class $`a^0 = 1`
+({name}`TopCat.injective_singularCohomologyMap_of_injective_lerayHirsch`). -/
 theorem injective_singularCohomologyMap_of_trivializations_realProjectiveSpace {κ : Type*}
     (s : Finset κ) (t : κ → Bundle.Trivialization (TopCat.of (RealProjectiveSpace N)) p)
     (hcover : ⋃ i ∈ s, (t i).baseSet = Set.univ)
@@ -147,12 +153,13 @@ variable {B : Type} [TopologicalSpace B] {F : Type} [NormedAddCommGroup F] [Norm
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [FiniteDimensional ℝ V] [hV : Fact (finrank ℝ V = finrank ℝ F)]
 
-/-- **The Leray–Hirsch theorem for the real projectivization of a vector bundle.** Let `E` be a real
-vector bundle of rank `N + 1` with fibre inner products over a compact base `B`, and `P(E)` its
-projectivization, with projection `π`. If `a ∈ H¹(P(E); 𝔽₂)` restricts on every fibre
-`π⁻¹(x) ≅ RPᴺ` to a class spanning `H¹(π⁻¹(x); 𝔽₂)`, then every class of `P(E)` is uniquely a sum
-`∑_{d ≤ N} π^* b_d ⌣ aᵈ` with `b_d ∈ H^{n - d}(B; 𝔽₂)`: the Leray–Hirsch map of the classes
-`1, a, …, aᴺ` is bijective in every degree `n`. -/
+/-- *The Leray–Hirsch theorem for the real projectivization of a vector bundle.* Let {lean}`E` be a
+real vector bundle of rank $`N + 1` with fibre inner products over a compact base {lean}`B`, and
+$`P(E)` its projectivization, with projection $`\pi`. If $`a \in H^1(P(E); \mathbb{F}_2)` restricts
+on every fibre $`\pi^{-1}(x) \cong RP^N` to a class spanning $`H^1(\pi^{-1}(x); \mathbb{F}_2)`, then
+every class of $`P(E)` is uniquely a sum $`\sum_{d \le N} \pi^* b_d \smile a^d` with
+$`b_d \in H^{n - d}(B; \mathbb{F}_2)`: the Leray–Hirsch map of the classes $`1, a, \ldots, a^N` is
+bijective in every degree {lean}`n`. -/
 theorem lerayHirsch_singularCohomologyPow_bijective [CompactSpace B] {N : ℕ}
     (hN : finrank ℝ F = N + 1)
     (a : (TopCat.of (TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V))).singularCohomology
@@ -168,9 +175,10 @@ theorem lerayHirsch_singularCohomologyPow_bijective [CompactSpace B] {N : ℕ}
     (RealProjectiveSpace.homeomorphProjectivizationOfFinrankEq (hV.out.trans hN)).symm
   exact TopCat.lerayHirsch_singularCohomologyPow_bijective_of_trivializations s t hcover a ha n
 
-/-- **Pullback to the real projectivization is injective.** Under the hypotheses of
-`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`, the pullback
-`π^* : Hⁿ(B; 𝔽₂) → Hⁿ(P(E); 𝔽₂)` along the projection of `P(E)` is injective in every degree. -/
+/-- *Pullback to the real projectivization is injective.* Under the hypotheses of
+{name}`TauCeti.ProjectiveBundle.lerayHirsch_singularCohomologyPow_bijective`, the pullback
+$`\pi^* : H^n(B; \mathbb{F}_2) \to H^n(P(E); \mathbb{F}_2)` along the projection of $`P(E)` is
+injective in every degree. -/
 theorem injective_singularCohomologyMap_projHom [CompactSpace B] {N : ℕ}
     (hN : finrank ℝ F = N + 1)
     (a : (TopCat.of (TotalSpace (ℙ ℝ V) (ProjectiveBundle ℝ F E V))).singularCohomology

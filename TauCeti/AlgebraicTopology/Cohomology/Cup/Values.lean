@@ -7,28 +7,36 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of cup products of ring-valued singular cochains
 
-For a commutative ring `k`, a singular cochain with coefficients `𝟙_ (ModuleCat k)` is determined
-by its values in `k` on singular simplices (`TauCeti.cochainValuesEquiv`). This file computes the
-cup product along the unitors in these terms: `φ ⌣ ψ` takes a simplex to the product of the values
-of `φ` on its front face and of `ψ` on its back face, the cup product of Hatcher, Section 3.2.
+For a commutative ring $`k`, a singular cochain with coefficients the tensor unit of
+{name}`ModuleCat` $`k` is determined by its values in $`k` on singular simplices
+({name}`TauCeti.cochainValuesEquiv`). This file computes the cup product along the unitors in these
+terms: $`\varphi \smile \psi` takes a simplex to the product of the values of $`\varphi` on its
+front face and of $`\psi` on its back face, the cup product of Hatcher, Section 3.2.
 
-The tensor unit `𝟙_ (ModuleCat k)` is `ModuleCat.of k k` by definition (the `tensorUnit` field of
-Mathlib's monoidal structure on `ModuleCat k`). The statements below use this definitional
-equality: cochains with coefficients `𝟙_ (ModuleCat k)`, which is how the cup product is typed,
-are given directly to `cochainValuesEquiv k (ModuleCat.of k k)`, with no transport between the two.
+The tensor unit $`\mathbb{1}_{\operatorname{ModuleCat}(k)}` is {name}`ModuleCat.of` applied to $`k`
+and $`k` by definition (the
+{name (full := CategoryTheory.MonoidalCategoryStruct.tensorUnit)}`tensorUnit` field of Mathlib's
+monoidal structure on {name}`ModuleCat` over $`k`). The statements below use this definitional
+equality: cochains with coefficients $`\mathbb{1}_{\operatorname{ModuleCat}(k)}`, which is how the
+cup product is typed, are given directly to
+{lean}`fun (k : Type) [CommRing k] => TauCeti.cochainValuesEquiv k (ModuleCat.of k k)` at $`k`,
+with no transport between the two.
 
 ## Main results
 
-* `TopCat.cochainValuesEquiv_cupCochain`: the cup product of a `p`-cochain and a `q`-cochain on
-  a singular `(p + q)`-simplex.
+* {forward}`TopCat.cochainValuesEquiv_cupCochain`: the cup product of a $`p`-cochain and a
+  $`q`-cochain on a singular $`(p + q)`-simplex.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2.
 -/
 
@@ -44,9 +52,10 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X : TopCat.{w})
 
-/-- **The cup product of two cochains on a simplex**: with values in a commutative ring `k`, the
-cup product of a `p`-cochain `φ` and a `q`-cochain `ψ` takes a singular `(p + q)`-simplex `σ` to
-`φ` of the front `p`-face of `σ` times `ψ` of its back `q`-face. -/
+/-- *The cup product of two cochains on a simplex*: with values in a commutative ring {lean}`k`, the
+cup product of a {lean}`p`-cochain {lean}`φ` and a {lean}`q`-cochain {lean}`ψ` takes a singular
+$`(p + q)`-simplex {lean}`σ` to {lean}`φ` of the front {lean}`p`-face of {lean}`σ` times {lean}`ψ`
+of its back {lean}`q`-face. -/
 lemma cochainValuesEquiv_cupCochain (p q n : ℕ) (h : p + q = n)
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k))
     (ψ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X q ⟶ 𝟙_ (ModuleCat.{w} k))

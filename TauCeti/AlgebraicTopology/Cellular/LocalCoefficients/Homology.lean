@@ -11,57 +11,66 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic
 import TauCeti.Topology.CWComplex.Classical.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the cellular chain complex with local coefficients
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ` and base `X⁻¹`, and let `L` be a local
-coefficient system on `C`. This file computes the homology of the cellular chain complex
-`TauCeti.twistedCellularChainComplex C L`, following the constant-coefficient argument of
-`TauCeti.AlgebraicTopology.Cellular.Homology` and `TauCeti.AlgebraicTopology.Cellular.Comparison`.
-The input is the vanishing `Hₖ(Xⁿ, Xⁿ⁻¹; L) = 0` for `k ≠ n`
-(`TauCeti.isZero_twistedHomology_skeletonPair_of_ne`), fed into the long exact sequences of the
-triples `(Xⁿ⁺¹, Xⁿ, X⁻¹)`.
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n` and base $`X^{-1}`, and let $`L`
+be a local coefficient system on $`C`. This file computes the homology of the cellular chain complex
+{name}`TauCeti.twistedCellularChainComplex` of $`C` and $`L`, following the constant-coefficient
+argument of {module -checked}`TauCeti.AlgebraicTopology.Cellular.Homology` and
+{module -checked}`TauCeti.AlgebraicTopology.Cellular.Comparison`. The input is the vanishing
+$`H_k(X^n, X^{n-1}; L) = 0` for $`k \ne n`
+({name}`TauCeti.isZero_twistedHomology_skeletonPair_of_ne`), fed into the long exact sequences of
+the triples $`(X^{n+1}, X^n, X^{-1})`.
 
-* `Hₖ(Xⁿ, X⁻¹; L) = 0` for `n < k` (`TauCeti.isZero_twistedHomology_skeletonBasePair_of_lt`).
+* $`H_k(X^n, X^{-1}; L) = 0` for $`n < k`
+  ({forward}`TauCeti.isZero_twistedHomology_skeletonBasePair_of_lt`).
 * The cellular differential factors as the connecting morphism
-  `Hₙ₊₁(Xⁿ⁺¹, Xⁿ; L) ⟶ Hₙ(Xⁿ, X⁻¹; L)` of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`
-  (`TauCeti.twistedSkeletonBaseTripleδ`) followed by the monomorphism
-  `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` (`TauCeti.twistedCellularCyclesι`).
-* Hence the cellular cycles are `Hₙ(Xⁿ, X⁻¹; L)` (`TauCeti.twistedCellularCyclesIso`), and the
-  cellular homology in degree `n` is `Hₙ(Xⁿ⁺¹, X⁻¹; L)` (`TauCeti.twistedCellularHomologyIso`).
-* The inclusions `(Xⁿ, X⁻¹) ⟶ (Xⁿ⁺¹, X⁻¹)` induce isomorphisms on `Hₖ` for `k < n`
-  (`TauCeti.isIso_twistedHomologySkeletonBasePairToSucc`).
-* Hence the inclusion `(Xᵐ, X⁻¹) ⟶ (C, X⁻¹)` induces an isomorphism on `Hₖ` for `k < m`
-  (`TauCeti.isIso_twistedHomologySkeletonBasePairToComplex`), with no dimension bound on the
-  complex.
-* So the cellular homology is the twisted relative singular homology `Hₙ(C, D; L)` of the complex
-  (`TauCeti.twistedCellularSingularHomologyIso`). In degree zero it sends the cellular class of a
-  coefficient over a point of the `0`-skeleton to the singular class of the same coefficient
-  (`TauCeti.ιTwistedHomology₀_comp_twistedCellularSingularHomologyIso_hom`).
+  $`H_{n+1}(X^{n+1}, X^n; L) \longrightarrow H_n(X^n, X^{-1}; L)` of the triple
+  $`(X^{n+1}, X^n, X^{-1})` ({forward}`TauCeti.twistedSkeletonBaseTripleδ`) followed by the
+  monomorphism $`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)`
+  ({forward}`TauCeti.twistedCellularCyclesι`).
+* Hence the cellular cycles are $`H_n(X^n, X^{-1}; L)`
+  ({forward}`TauCeti.twistedCellularCyclesIso`), and the cellular homology in degree $`n` is
+  $`H_n(X^{n+1}, X^{-1}; L)` ({forward}`TauCeti.twistedCellularHomologyIso`).
+* The inclusions $`(X^n, X^{-1}) \longrightarrow (X^{n+1}, X^{-1})` induce isomorphisms on $`H_k`
+  for $`k < n` ({forward}`TauCeti.isIso_twistedHomologySkeletonBasePairToSucc`).
+* Hence the inclusion $`(X^m, X^{-1}) \longrightarrow (C, X^{-1})` induces an isomorphism on $`H_k`
+  for $`k < m` ({forward}`TauCeti.isIso_twistedHomologySkeletonBasePairToComplex`), with no
+  dimension bound on the complex.
+* So the cellular homology is the twisted relative singular homology $`H_n(C, D; L)` of the complex
+  ({forward}`TauCeti.twistedCellularSingularHomologyIso`). In degree zero it sends the cellular
+  class of a coefficient over a point of the $`0`-skeleton to the singular class of the same
+  coefficient ({forward}`TauCeti.ιTwistedHomology₀_comp_twistedCellularSingularHomologyIso_hom`).
 
 The comparison with the whole complex is the compact-support argument of
-`TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic`, made on relative chains. A
-relative chain of `(C, X⁻¹)` is the class of a chain of `C` supported on finitely many simplices.
-Their images form a compact set, which lies in a skeleton
-(`TauCeti.exists_subset_skeletonLT_of_isCompact`). The relative chains of the pairs `(Xʲ, X⁻¹)`
-inject into those of `(C, X⁻¹)`, because the subspace is the same
-(`TopPair.twistedChainComplexMap_f_injective`). So a class of `Hₖ(C, X⁻¹; L)` comes from some
-`Hₖ(Xʲ, X⁻¹; L)`, and a class of `Hₖ(Xᵐ, X⁻¹; L)` vanishing in `Hₖ(C, X⁻¹; L)` already vanishes in
-some `Hₖ(Xʲ, X⁻¹; L)`. For `k < m ≤ j` the map `Hₖ(Xᵐ, X⁻¹; L) ⟶ Hₖ(Xʲ, X⁻¹; L)` is an isomorphism.
-With coefficients in the local system of fibre homology of a fibration over a CW complex `B`, this
-identifies the cellular homology with the groups `H_p(B; H_q(F))`, with no finiteness or dimension
-assumption on `B`.
+{module}`TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic`, made on relative chains.
+A relative chain of $`(C, X^{-1})` is the class of a chain of $`C` supported on finitely many
+simplices. Their images form a compact set, which lies in a skeleton
+({name}`TauCeti.exists_subset_skeletonLT_of_isCompact`). The relative chains of the pairs
+$`(X^j, X^{-1})` inject into those of $`(C, X^{-1})`, because the subspace is the same
+({name}`TopPair.twistedChainComplexMap_f_injective`). So a class of $`H_k(C, X^{-1}; L)` comes from
+some $`H_k(X^j, X^{-1}; L)`, and a class of $`H_k(X^m, X^{-1}; L)` vanishing in $`H_k(C, X^{-1}; L)`
+already vanishes in some $`H_k(X^j, X^{-1}; L)`. For $`k < m \le j` the map
+$`H_k(X^m, X^{-1}; L) \longrightarrow H_k(X^j, X^{-1}; L)` is an isomorphism. With coefficients in
+the local system of fibre homology of a fibration over a CW complex $`B`, this identifies the
+cellular homology with the groups $`H_p(B; H_q(F))`, with no finiteness or dimension assumption on
+$`B`.
 
-The base `X⁻¹` is `skeletonLT C 0`, as in `TauCeti.skeletonBasePair`. In degree `0` the pairs
-`(X⁰, X⁻¹)` and `(X⁰, X⁻¹)` of `TauCeti.skeletonBasePair` and `TauCeti.skeletonPair` coincide, and
-`TauCeti.twistedCellularCyclesι` is the identity there.
+The base $`X^{-1}` is $`\operatorname{skeletonLT}(C, 0)`, as in {name}`TauCeti.skeletonBasePair`. In
+degree $`0` the pairs $`(X^0, X^{-1})` and $`(X^0, X^{-1})` of {name}`TauCeti.skeletonBasePair` and
+{name}`TauCeti.skeletonPair` coincide, and {forward}`TauCeti.twistedCellularCyclesι` is the identity
+there.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Lemma 2.34 and Theorem 2.35, Section 3.H, and
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Lemma 2.34 and Theorem 2.35, Section 3.H, and
   Proposition A.1 of the Appendix for compact subsets of CW complexes.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -77,10 +86,10 @@ namespace TauCeti
 variable {R : Type u} [Ring R] {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-! ### The maps of the triples `(Xⁿ⁺¹, Xⁿ, X⁻¹)` -/
+/-! ### The maps of the triples $`(X^{n+1}, X^n, X^{-1})` -/
 
-/-- The map `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` induced by the identity of `Xⁿ`. For `n = 0` the two
-pairs are `(X⁰, X⁻¹)` and the map is the identity. -/
+/-- The map $`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)` induced by the identity of
+$`X^n`. For $`n = 0` the two pairs are $`(X^0, X^{-1})` and the map is the identity. -/
 def twistedCellularCyclesι : (n : ℕ) →
     ((skeletonBasePair C n).twistedHomology (skeletonSystem C L (n + 1)) n ⟶
       twistedCellularChainGroup C L n)
@@ -96,8 +105,9 @@ lemma twistedCellularCyclesι_succ (n : ℕ) :
       (skeletonSystem C L (n + 1 + 1)) (n + 1) :=
   (rfl)
 
-/-- The connecting morphism `Hₙ₊₁(Xⁿ⁺¹, Xⁿ; L) ⟶ Hₙ(Xⁿ, X⁻¹; L)` of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`,
-followed by the coefficient identification `TauCeti.skeletonPairSubspaceSystemIso`. -/
+/-- The connecting morphism $`H_{n+1}(X^{n+1}, X^n; L) \longrightarrow H_n(X^n, X^{-1}; L)` of the
+triple $`(X^{n+1}, X^n, X^{-1})`, followed by the coefficient identification
+{name}`TauCeti.skeletonPairSubspaceSystemIso`. -/
 def twistedSkeletonBaseTripleδ (n : ℕ) :
     twistedCellularChainGroup C L (n + 1) ⟶
       (skeletonBasePair C n).twistedHomology (skeletonSystem C L (n + 1)) n :=
@@ -112,8 +122,8 @@ lemma twistedSkeletonBaseTripleδ_def (n : ℕ) :
           (skeletonPairSubspaceSystemIso C L (n + 1)).hom n :=
   (rfl)
 
-/-- The map `Hₖ(Xⁿ, X⁻¹; L) ⟶ Hₖ(Xⁿ⁺¹, X⁻¹; L)` induced by the inclusion of pairs, after the
-coefficient identification `TauCeti.skeletonPairSubspaceSystemIso`. -/
+/-- The map $`H_k(X^n, X^{-1}; L) \longrightarrow H_k(X^{n+1}, X^{-1}; L)` induced by the inclusion
+of pairs, after the coefficient identification {name}`TauCeti.skeletonPairSubspaceSystemIso`. -/
 def twistedHomologySkeletonBasePairToSucc (n k : ℕ) :
     (skeletonBasePair C n).twistedHomology (skeletonSystem C L (n + 1)) k ⟶
       (skeletonBasePair C (n + 1)).twistedHomology (skeletonSystem C L (n + 1 + 1)) k :=
@@ -130,8 +140,8 @@ lemma twistedHomologySkeletonBasePairToSucc_def (n k : ℕ) :
           (skeletonSystem C L (n + 1 + 1)) k :=
   (rfl)
 
-/-- The connecting morphism of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` followed by the map
-`Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ⁺¹, X⁻¹; L)` is zero. -/
+/-- The connecting morphism of the triple $`(X^{n+1}, X^n, X^{-1})` followed by the map
+$`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^{n+1}, X^{-1}; L)` is zero. -/
 @[reassoc (attr := simp)]
 lemma twistedSkeletonBaseTripleδ_comp_twistedHomologySkeletonBasePairToSucc (n : ℕ) :
     twistedSkeletonBaseTripleδ C L n ≫ twistedHomologySkeletonBasePairToSucc C L n n = 0 := by
@@ -142,8 +152,9 @@ lemma twistedSkeletonBaseTripleδ_comp_twistedHomologySkeletonBasePairToSucc (n 
     (skeletonPairSubspaceSystemIso C L (n + 1)) n]
   exact (skeletonBaseTriple C n).twistedHomologyδ_comp _ (n + 1) n rfl
 
-/-- The map `Hₙ₊₁(Xⁿ⁺¹, X⁻¹; L) ⟶ Hₙ₊₁(Xⁿ⁺¹, Xⁿ; L)` followed by the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ; L) ⟶ Hₙ(Xⁿ, X⁻¹; L)` of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` is zero. -/
+/-- The map $`H_{n+1}(X^{n+1}, X^{-1}; L) \longrightarrow H_{n+1}(X^{n+1}, X^n; L)` followed by the
+connecting morphism $`H_{n+1}(X^{n+1}, X^n; L) \longrightarrow H_n(X^n, X^{-1}; L)` of the triple
+$`(X^{n+1}, X^n, X^{-1})` is zero. -/
 @[reassoc (attr := simp)]
 lemma twistedCellularCyclesι_comp_twistedSkeletonBaseTripleδ (n : ℕ) :
     twistedCellularCyclesι C L (n + 1) ≫ twistedSkeletonBaseTripleδ C L n = 0 := by
@@ -152,8 +163,9 @@ lemma twistedCellularCyclesι_comp_twistedSkeletonBaseTripleδ (n : ℕ) :
   erw [(skeletonBaseTriple C n).comp_twistedHomologyδ_assoc _ (n + 1) n rfl, zero_comp]
   rfl
 
-/-- The quotient `Hₙ(Xⁿ; L) ⟶ Hₙ(Xⁿ, X⁻¹; L)` followed by `TauCeti.twistedCellularCyclesι` is the
-quotient `Hₙ(Xⁿ; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)`. -/
+/-- The quotient $`H_n(X^n; L) \longrightarrow H_n(X^n, X^{-1}; L)` followed by
+{name}`TauCeti.twistedCellularCyclesι` is the quotient
+$`H_n(X^n; L) \longrightarrow H_n(X^n, X^{n-1}; L)`. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologyπ_comp_twistedCellularCyclesι (n : ℕ) :
     (skeletonBasePair C n).twistedHomologyπ (skeletonSystem C L (n + 1)) n ≫
@@ -183,9 +195,10 @@ private lemma twistedHomologyπ_comp_coefficientMap_comp_twistedCellularCyclesι
     twistedHomologyπ_comp_twistedCellularCyclesι,
     TopPair.twistedHomologyπ_comp_twistedHomologyCoefficientMap]
 
-/-- **The cellular differential factors through the base pair**: it is the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ; L) ⟶ Hₙ(Xⁿ, X⁻¹; L)` of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)` followed by the map
-`Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)`. -/
+/-- *The cellular differential factors through the base pair*: it is the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n; L) \longrightarrow H_n(X^n, X^{-1}; L)` of the triple
+$`(X^{n+1}, X^n, X^{-1})` followed by the map
+$`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)`. -/
 lemma twistedCellularDifferential_eq_twistedSkeletonBaseTripleδ_comp (n : ℕ) :
     twistedCellularDifferential C L n =
       twistedSkeletonBaseTripleδ C L n ≫ twistedCellularCyclesι C L n := by
@@ -201,8 +214,8 @@ lemma twistedCellularDifferential_eq_twistedSkeletonBaseTripleδ_comp (n : ℕ) 
 
 /-! ### Vanishing and the stable range -/
 
-/-- **The homology of a skeleton relative to the base vanishes above its dimension**:
-`Hₖ(Xⁿ, X⁻¹; K) = 0` for `n < k` and every local coefficient system `K` on `Xⁿ`. -/
+/-- *The homology of a skeleton relative to the base vanishes above its dimension*:
+$`H_k(X^n, X^{-1}; K) = 0` for $`n < k` and every local coefficient system {lean}`K` on $`X^n`. -/
 theorem isZero_twistedHomology_skeletonBasePair_of_lt {n k : ℕ} (hk : n < k)
     (K : LocalCoefficientSystem.{u, w, max w v} R (skeletonBasePair C n).fst) :
     IsZero ((skeletonBasePair C n).twistedHomology K k) := by
@@ -213,8 +226,8 @@ theorem isZero_twistedHomology_skeletonBasePair_of_lt {n k : ℕ} (hk : n < k)
       ((ih (by lia) _).eq_of_src _ _)
       ((isZero_twistedHomology_skeletonPair_of_ne C (by lia) K).eq_of_tgt _ _)
 
-/-- The map `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` is a monomorphism: its kernel is a quotient of
-`Hₙ(Xⁿ⁻¹, X⁻¹; L) = 0`. -/
+/-- The map $`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)` is a monomorphism: its
+kernel is a quotient of $`H_n(X^{n-1}, X^{-1}; L) = 0`. -/
 instance mono_twistedCellularCyclesι (n : ℕ) : Mono (twistedCellularCyclesι C L n) := by
   cases n with
   | zero => exact inferInstanceAs (Mono (𝟙 _))
@@ -222,8 +235,8 @@ instance mono_twistedCellularCyclesι (n : ℕ) : Mono (twistedCellularCyclesι 
     exact ((skeletonBaseTriple C n).twistedHomology_exact_total _ (n + 1)).mono_g
       ((isZero_twistedHomology_skeletonBasePair_of_lt C (by lia) _).eq_of_src _ _)
 
-/-- The map `Hₖ(Xⁿ, X⁻¹; L) ⟶ Hₖ(Xⁿ⁺¹, X⁻¹; L)` is surjective for `k ≠ n + 1`: its cokernel
-embeds in `Hₖ(Xⁿ⁺¹, Xⁿ; L) = 0`. -/
+/-- The map $`H_k(X^n, X^{-1}; L) \longrightarrow H_k(X^{n+1}, X^{-1}; L)` is surjective for
+$`k \ne n + 1`: its cokernel embeds in $`H_k(X^{n+1}, X^n; L) = 0`. -/
 theorem epi_twistedHomologySkeletonBasePairToSucc {n k : ℕ} (hk : k ≠ n + 1) :
     Epi (twistedHomologySkeletonBasePairToSucc C L n k) := by
   have h : Epi (TopPair.twistedHomologyMap (TopTriple.innerToTotal.app (skeletonBaseTriple C n))
@@ -241,8 +254,8 @@ instance epi_twistedHomologySkeletonBasePairToSucc_self (n : ℕ) :
     Epi (twistedHomologySkeletonBasePairToSucc C L n n) :=
   epi_twistedHomologySkeletonBasePairToSucc C L (by lia)
 
-/-- The map `Hₖ(Xⁿ, X⁻¹; L) ⟶ Hₖ(Xⁿ⁺¹, X⁻¹; L)` is an isomorphism for `k < n`: the adjacent groups
-`Hₖ₊₁(Xⁿ⁺¹, Xⁿ; L)` and `Hₖ(Xⁿ⁺¹, Xⁿ; L)` vanish. -/
+/-- The map $`H_k(X^n, X^{-1}; L) \longrightarrow H_k(X^{n+1}, X^{-1}; L)` is an isomorphism for
+$`k < n`: the adjacent groups $`H_{k+1}(X^{n+1}, X^n; L)` and $`H_k(X^{n+1}, X^n; L)` vanish. -/
 theorem isIso_twistedHomologySkeletonBasePairToSucc {n k : ℕ} (hk : k < n) :
     IsIso (twistedHomologySkeletonBasePairToSucc C L n k) := by
   have := epi_twistedHomologySkeletonBasePairToSucc C L (n := n) (k := k) (by lia)
@@ -257,7 +270,8 @@ theorem isIso_twistedHomologySkeletonBasePairToSucc {n k : ℕ} (hk : k < n) :
 
 /-! ### The left homology datum -/
 
-/-- The map `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)`, read in the cellular chain complex. -/
+/-- The map $`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)`, read in the cellular chain
+complex. -/
 private def twistedCellularCyclesιX (n : ℕ) :
     (skeletonBasePair C n).twistedHomology (skeletonSystem C L (n + 1)) n ⟶
       (twistedCellularChainComplex C L).X n :=
@@ -267,8 +281,8 @@ private instance (n : ℕ) : Mono (twistedCellularCyclesιX C L n) := by
   unfold twistedCellularCyclesιX
   infer_instance
 
-/-- The differential of the cellular chain complex with local coefficients out of degree `n + 1`
-factors through the connecting morphism of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`. -/
+/-- The differential of the cellular chain complex with local coefficients out of degree $`n + 1`
+factors through the connecting morphism of the triple $`(X^{n+1}, X^n, X^{-1})`. -/
 private lemma twistedCellularChainComplex_d_eq (n : ℕ) :
     (twistedCellularChainComplex C L).d (n + 1) n =
       eqToHom (twistedCellularChainComplex_X C L (n + 1)) ≫ twistedSkeletonBaseTripleδ C L n ≫
@@ -328,7 +342,7 @@ private lemma twistedCellularCycles_exact (n : ℕ) :
     exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).1
       ((skeletonBaseTriple C n).twistedHomology_exact_outer _ (n + 1) n rfl)
 
-/-- Exactness at `Hₙ(Xⁿ, X⁻¹; L)` in the sequence of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`. -/
+/-- Exactness at $`H_n(X^n, X^{-1}; L)` in the sequence of the triple $`(X^{n+1}, X^n, X^{-1})`. -/
 lemma skeletonBaseTriple_twistedHomology_exact_inner (n : ℕ) :
     (ShortComplex.mk _ _
       (twistedSkeletonBaseTripleδ_comp_twistedHomologySkeletonBasePairToSucc C L n)).Exact := by
@@ -355,8 +369,8 @@ lemma skeletonBaseTriple_twistedHomology_exact_inner (n : ℕ) :
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).1
     ((skeletonBaseTriple C n).twistedHomology_exact_inner _ (n + 1) n rfl)
 
-/-- The kernel lift of the incoming cellular differential through `Hₙ(Xⁿ, X⁻¹; L)` is the
-connecting morphism of the triple `(Xⁿ⁺¹, Xⁿ, X⁻¹)`. -/
+/-- The kernel lift of the incoming cellular differential through $`H_n(X^n, X^{-1}; L)` is the
+connecting morphism of the triple $`(X^{n+1}, X^n, X^{-1})`. -/
 private lemma twistedCellularCycles_lift_eq (n : ℕ) :
     (twistedCellularCycles_exact C L n).fIsKernel.lift
         (KernelFork.ofι ((twistedCellularChainComplex C L).d (n + 1) n)
@@ -382,8 +396,8 @@ private def twistedCellularLeftHomologyData (n : ℕ) :
   hπ := isCokernelEpiComp (skeletonBaseTriple_twistedHomology_exact_inner C L n).gIsCokernel
     (eqToHom (twistedCellularChainComplex_X C L (n + 1))) (twistedCellularCycles_lift_eq C L n)
 
-/-- The cycles of the cellular chain complex with local coefficients in degree `n` are
-`Hₙ(Xⁿ, X⁻¹; L)`. -/
+/-- The cycles of the cellular chain complex with local coefficients in degree {lean}`n` are
+$`H_n(X^n, X^{-1}; L)`. -/
 def twistedCellularCyclesIso (n : ℕ) :
     (twistedCellularChainComplex C L).cycles n ≅
       (skeletonBasePair C n).twistedHomology (skeletonSystem C L (n + 1)) n :=
@@ -398,8 +412,8 @@ lemma twistedCellularCyclesIso_inv_comp_iCycles (n : ℕ) :
     (congrArg (_ ≫ ·) ((twistedCellularChainComplex C L).cyclesIsoSc'_inv_iCycles _ _ _ _ _)).trans
       (twistedCellularLeftHomologyData C L n).cyclesIso_inv_comp_iCycles
 
-/-- **The homology of the cellular chain complex with local coefficients** in degree `n` is
-`Hₙ(Xⁿ⁺¹, X⁻¹; L)`. -/
+/-- *The homology of the cellular chain complex with local coefficients* in degree {lean}`n` is
+$`H_n(X^{n+1}, X^{-1}; L)`. -/
 def twistedCellularHomologyIso (n : ℕ) :
     (twistedCellularChainComplex C L).homology n ≅
       (skeletonBasePair C (n + 1)).twistedHomology (skeletonSystem C L (n + 1 + 1)) n :=
@@ -417,15 +431,16 @@ lemma homologyπ_comp_twistedCellularHomologyIso_hom (n : ℕ) :
 
 /-! ### Comparison with the whole complex -/
 
-/-- Pulling `L` back along the inclusion of the `m`-skeleton into the complex, as a map of pairs,
-gives `skeletonSystem C L (m + 1)`. -/
+/-- Pulling {lean}`L` back along the inclusion of the {lean}`m`-skeleton into the complex, as a map
+of pairs, gives {lean}`skeletonSystem C L (m + 1)`. -/
 lemma skeletonSystem_eq_pullback (m : ℕ) :
     skeletonSystem C L (m + 1) = (LocalCoefficientSystem.pullback
       (TopPair.Hom.fst (skeletonBasePairToComplex C m)).hom).obj L := by
   rw [skeletonBasePairToComplex_fst]
   rfl
 
-/-- `Hₖ(Xᵐ, X⁻¹; L) ⟶ Hₖ(C, X⁻¹; L)`, induced by the inclusion of the `m`-skeleton. -/
+/-- $`H_k(X^m, X^{-1}; L) \longrightarrow H_k(C, X^{-1}; L)`, induced by the inclusion of the
+{lean}`m`-skeleton. -/
 def twistedHomologySkeletonBasePairToComplex (m k : ℕ) :
     (skeletonBasePair C m).twistedHomology (skeletonSystem C L (m + 1)) k ⟶
       (complexBasePair C).twistedHomology L k :=
@@ -440,7 +455,8 @@ lemma twistedHomologySkeletonBasePairToComplex_def (m k : ℕ) :
         TopPair.twistedHomologyMap (skeletonBasePairToComplex C m) L k :=
   (rfl)
 
-/-- The map of relative twisted chains inducing `TauCeti.twistedHomologySkeletonBasePairToSucc`. -/
+/-- The map of relative twisted chains inducing
+{name}`TauCeti.twistedHomologySkeletonBasePairToSucc`. -/
 private def twistedChainSkeletonBasePairToSucc (n : ℕ) :
     (skeletonBasePair C n).twistedChainComplex (skeletonSystem C L (n + 1)) ⟶
       (skeletonBasePair C (n + 1)).twistedChainComplex (skeletonSystem C L (n + 1 + 1)) :=
@@ -450,7 +466,7 @@ private def twistedChainSkeletonBasePairToSucc (n : ℕ) :
       (skeletonSystem C L (n + 1 + 1))
 
 /-- The map of relative twisted chains inducing
-`TauCeti.twistedHomologySkeletonBasePairToComplex`. -/
+{name}`TauCeti.twistedHomologySkeletonBasePairToComplex`. -/
 private def twistedChainSkeletonBasePairToComplex (m : ℕ) :
     (skeletonBasePair C m).twistedChainComplex (skeletonSystem C L (m + 1)) ⟶
       (complexBasePair C).twistedChainComplex L :=
@@ -458,8 +474,8 @@ private def twistedChainSkeletonBasePairToComplex (m : ℕ) :
       (eqToHom (skeletonSystem_eq_pullback C L m)) ≫
     TopPair.twistedChainComplexMap (skeletonBasePairToComplex C m) L
 
-/-- `twistedChainSkeletonBasePairToComplex` starts with the isomorphism of relative twisted chains
-given by the coefficient identification. -/
+/-- {name}`twistedChainSkeletonBasePairToComplex` starts with the isomorphism of relative twisted
+chains given by the coefficient identification. -/
 private lemma twistedChainSkeletonBasePairToComplex_eq (m : ℕ) :
     twistedChainSkeletonBasePairToComplex C L m =
       ((skeletonBasePair C m).twistedChainComplexCoefficientIso
@@ -478,8 +494,8 @@ private lemma homologyMap_twistedChainSkeletonBasePairToComplex (m k : ℕ) :
       twistedHomologySkeletonBasePairToComplex C L m k :=
   HomologicalComplex.homologyMap_comp _ _ _
 
-/-- The inclusion of the `m`-skeleton into the complex factors through the `(m + 1)`-skeleton, on
-relative twisted chains. -/
+/-- The inclusion of the {lean}`m`-skeleton into the complex factors through the
+$`(m + 1)`-skeleton, on relative twisted chains. -/
 private lemma twistedChainSkeletonBasePairToSucc_comp_twistedChainSkeletonBasePairToComplex
     (m : ℕ) :
     twistedChainSkeletonBasePairToSucc C L m ≫ twistedChainSkeletonBasePairToComplex C L (m + 1) =
@@ -518,7 +534,8 @@ private lemma twistedChainSkeletonBasePairToSucc_comp_twistedChainSkeletonBasePa
     eqToHom_app, eqToHom_trans]
   rfl
 
-/-- The inclusion of the `m`-skeleton into the complex factors through the `(m + 1)`-skeleton. -/
+/-- The inclusion of the {lean}`m`-skeleton into the complex factors through the
+$`(m + 1)`-skeleton. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologySkeletonBasePairToSucc_comp_twistedHomologySkeletonBasePairToComplex
     (m k : ℕ) :
@@ -530,8 +547,8 @@ lemma twistedHomologySkeletonBasePairToSucc_comp_twistedHomologySkeletonBasePair
     ← homologyMap_twistedChainSkeletonBasePairToComplex, ← HomologicalComplex.homologyMap_comp,
     twistedChainSkeletonBasePairToSucc_comp_twistedChainSkeletonBasePairToComplex]
 
-/-- If the `m`-skeleton is the whole complex, `Hₖ(Xᵐ, X⁻¹; L) ⟶ Hₖ(C, X⁻¹; L)` is an
-isomorphism. -/
+/-- If the {lean}`m`-skeleton is the whole complex,
+$`H_k(X^m, X^{-1}; L) \longrightarrow H_k(C, X^{-1}; L)` is an isomorphism. -/
 theorem isIso_twistedHomologySkeletonBasePairToComplex_of_eq {m : ℕ}
     (hm : (skeletonLT C ((m + 1 : ℕ) : ℕ∞) : Set X) = C) (k : ℕ) :
     IsIso (twistedHomologySkeletonBasePairToComplex C L m k) := by
@@ -588,8 +605,8 @@ private lemma exists_twistedChainSkeletonBasePairToComplex_f_eq (n : ℕ) {k : �
     (skeletonBasePairToComplex C m) L c').trans
       (congrArg (fun x ↦ (((complexBasePair C).twistedChainComplexπ L).f k).hom x) hc')
 
-/-- The maps of relative twisted chains from the `m`-skeleton to the `(m + d)`-skeleton, composed
-of the maps to the next skeleton. -/
+/-- The maps of relative twisted chains from the {lean}`m`-skeleton to the $`(m + d)`-skeleton,
+composed of the maps to the next skeleton. -/
 private def twistedChainSkeletonBasePairIter (m : ℕ) : (d : ℕ) →
     ((skeletonBasePair C m).twistedChainComplex (skeletonSystem C L (m + 1)) ⟶
       (skeletonBasePair C (m + d)).twistedChainComplex (skeletonSystem C L (m + d + 1)))
@@ -618,7 +635,7 @@ private lemma isIso_homologyMap_twistedChainSkeletonBasePairIter {m k : ℕ} (hk
     infer_instance
 
 /-- The maps of relative twisted chains from the skeleta into the whole complex are injective:
-the skeleton and the complex have the same subspace `X⁻¹`. -/
+the skeleton and the complex have the same subspace $`X^{-1}`. -/
 private lemma twistedChainSkeletonBasePairToComplex_f_injective (m k : ℕ) :
     Function.Injective ((twistedChainSkeletonBasePairToComplex C L m).f k).hom := by
   have : Mono (TopPair.Hom.fst (skeletonBasePairToComplex C m)) := by
@@ -635,9 +652,9 @@ private lemma twistedChainSkeletonBasePairToComplex_f_injective (m k : ℕ) :
   · -- The coefficient identification is an isomorphism of complexes, so injective in each degree.
     exact (ConcreteCategory.bijective_of_isIso _).1
 
-/-- **Homology of the whole pair from a skeleton, with local coefficients.** For every relative CW
-complex, with no dimension bound, the inclusion `(Xᵐ, X⁻¹) ⟶ (C, X⁻¹)` induces an isomorphism
-`Hₖ(Xᵐ, X⁻¹; L) ≅ Hₖ(C, X⁻¹; L)` for `k < m`. -/
+/-- *Homology of the whole pair from a skeleton, with local coefficients.* For every relative CW
+complex, with no dimension bound, the inclusion $`(X^m, X^{-1}) \longrightarrow (C, X^{-1})` induces
+an isomorphism $`H_k(X^m, X^{-1}; L) \cong H_k(C, X^{-1}; L)` for $`k < m`. -/
 theorem isIso_twistedHomologySkeletonBasePairToComplex {m k : ℕ} (hk : k < m) :
     IsIso (twistedHomologySkeletonBasePairToComplex C L m k) := by
   rw [← homologyMap_twistedChainSkeletonBasePairToComplex,
@@ -670,26 +687,26 @@ theorem isIso_twistedHomologySkeletonBasePairToComplex {m k : ℕ} (hk : k < m) 
     rw [← ConcreteCategory.comp_apply, ← HomologicalComplex.homologyMap_comp,
       twistedChainSkeletonBasePairIter_comp]
 
-/-- For every relative CW complex, `(Xⁿ⁺¹, X⁻¹) ⟶ (C, X⁻¹)` induces an isomorphism on `Hₙ` with
-local coefficients. -/
+/-- For every relative CW complex, $`(X^{n+1}, X^{-1}) \longrightarrow (C, X^{-1})` induces an
+isomorphism on $`H_n` with local coefficients. -/
 instance isIso_twistedHomologySkeletonBasePairToComplex_succ (n : ℕ) :
     IsIso (twistedHomologySkeletonBasePairToComplex C L (n + 1) n) :=
   isIso_twistedHomologySkeletonBasePairToComplex C L (by lia)
 
 variable (n : ℕ)
 
-/-- **Cellular homology with local coefficients is twisted singular homology**: the homology of
-the cellular chain complex with coefficients in `L` is the twisted relative singular homology
-`Hₙ(C, X⁻¹; L)` of the complex, for every relative CW complex. The second map is induced by the
-inclusion of the `(n + 1)`-skeleton into the complex, an isomorphism on `Hₙ`
-(`TauCeti.isIso_twistedHomologySkeletonBasePairToComplex_succ`). -/
+/-- *Cellular homology with local coefficients is twisted singular homology*: the homology of
+the cellular chain complex with coefficients in {lean}`L` is the twisted relative singular homology
+$`H_n(C, X^{-1}; L)` of the complex, for every relative CW complex. The second map is induced by the
+inclusion of the $`(n + 1)`-skeleton into the complex, an isomorphism on $`H_n`
+({name}`TauCeti.isIso_twistedHomologySkeletonBasePairToComplex_succ`). -/
 def twistedCellularSingularHomologyIso :
     (twistedCellularChainComplex C L).homology n ≅ (complexBasePair C).twistedHomology L n :=
   twistedCellularHomologyIso C L n ≪≫
     asIso (twistedHomologySkeletonBasePairToComplex C L (n + 1) n)
 
 /-- The cellular–singular comparison with local coefficients on cycles is the map induced by the
-inclusion of the `n`-skeleton into the complex. -/
+inclusion of the {lean}`n`-skeleton into the complex. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_comp_twistedCellularSingularHomologyIso_hom :
     (twistedCellularChainComplex C L).homologyπ n ≫
@@ -700,10 +717,10 @@ lemma homologyπ_comp_twistedCellularSingularHomologyIso_hom :
     twistedHomologySkeletonBasePairToSucc_comp_twistedHomologySkeletonBasePairToComplex]
 
 
-/-- **The cellular–singular comparison in degree zero on the class of a coefficient.** The class
-in the cellular chain group `H₀(X⁰, X⁻¹; L)` of a coefficient over a point `y` of the `0`-skeleton,
-projected to cellular homology in degree zero and compared with singular homology, is the class in
-`H₀(C, X⁻¹; L)` of the same coefficient over `y`. -/
+/-- *The cellular–singular comparison in degree zero on the class of a coefficient.* The class in
+the cellular chain group $`H_0(X^0, X^{-1}; L)` of a coefficient over a point {lean}`y` of the
+$`0`-skeleton, projected to cellular homology in degree zero and compared with singular homology, is
+the class in $`H_0(C, X^{-1}; L)` of the same coefficient over {lean}`y`. -/
 @[reassoc]
 lemma ιTwistedHomology₀_comp_twistedCellularSingularHomologyIso_hom (y : skeletonObj C 1) :
     LocalCoefficientSystem.ιTwistedHomology₀ (skeletonSystem C L 1) y ≫

@@ -8,35 +8,40 @@ module
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Homotopy
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of classifying spaces
 
-The classifying space `BF` of a functor `F : C ⥤ D` sends the vertex of an object `c` to the vertex
-of `F c`. A morphism `f : F c ⟶ d` then compares base points: the homomorphism
-`F.classifyingSpaceHomotopyGroupHom f` from the homotopy groups of `BC` at the vertex of `c` to
-those of `BD` at the vertex of `d` is the map induced by `BF`, followed by base-point change along
-the edge of `f`.
+The classifying space $`BF` of a functor $`F : C \to D` sends the vertex of an object $`c` to the
+vertex of $`F(c)`. A morphism $`f : F c \longrightarrow d` then compares base points: the
+homomorphism {forward}`CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom` of $`F` and $`f`
+from the homotopy groups of $`BC` at the vertex of $`c` to those of $`BD` at the vertex of $`d` is
+the map induced by $`BF`, followed by base-point change along the edge of $`f`.
 
-These homomorphisms are functorial in the pair `(F, f)`. The identity functor with an identity
-morphism induces the identity, and the pairs `(F, f)` and `(G, g)` compose to
-`(F ⋙ G, G.map f ≫ g)`. A natural transformation `η : F ⟶ F'` identifies the pairs
-`(F, η.app c ≫ f)` and `(F', f)`, because the homotopy from `BF` to `BF'` that `η` induces moves the
-vertex of `c` along the edge of `η.app c`.
+These homomorphisms are functorial in the pair $`(F, f)`. The identity functor with an identity
+morphism induces the identity, and the pairs $`(F, f)` and $`(G, g)` compose to
+$`(F \ggg G, G(f) \gg g)`. A natural transformation $`\eta : F \longrightarrow F'` identifies the
+pairs $`(F, \eta_c \gg f)` and $`(F', f)`, because the homotopy from $`BF` to $`BF'` that $`\eta`
+induces moves the vertex of $`c` along the edge of $`\eta_c`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom`: the homomorphism of homotopy groups
-  of classifying spaces induced by a functor and a morphism out of the image of the base point.
+* {forward}`CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom`: the homomorphism of homotopy
+  groups of classifying spaces induced by a functor and a morphism out of the image of the base
+  point.
 
 ## Main results
 
-* `CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom_id`: the identity functor with an
-  identity morphism induces the identity.
-* `CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom_comp`: composite pairs induce composite
-  homomorphisms.
-* `CategoryTheory.NatTrans.classifyingSpaceHomotopyGroupHom_app_comp`: a natural transformation
-  `η : F ⟶ F'` identifies the homomorphisms of `(F, η.app c ≫ f)` and `(F', f)`.
+* {forward}`CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom_id`: the identity functor with
+  an identity morphism induces the identity.
+* {forward}`CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom_comp`: composite pairs induce
+  composite homomorphisms.
+* {forward}`CategoryTheory.NatTrans.classifyingSpaceHomotopyGroupHom_app_comp`: a natural
+  transformation $`\eta : F \longrightarrow F'` identifies the homomorphisms of $`(F, \eta_c \gg f)`
+  and $`(F', f)`.
 -/
 
 public section
@@ -50,18 +55,19 @@ open TauCeti TauCeti.CategoryTheory TauCeti.CategoryTheory.classifyingSpace
 variable {C D E : Type u} [Category.{v} C] [Category.{v} D] [Category.{v} E]
   {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N]
 
-/-- **The homomorphism of homotopy groups of a functor and a morphism.** For a functor
-`F : C ⥤ D` and a morphism `f : F c ⟶ d`, the homomorphism from the homotopy groups of `BC` at the
-vertex of `c` to those of `BD` at the vertex of `d`: the map induced by `BF`, which sends the vertex
-of `c` to the vertex of `F c`, followed by base-point change along the edge of `f`. -/
+/-- *The homomorphism of homotopy groups of a functor and a morphism.* For a functor
+{lean}`F : C ⥤ D` and a morphism $`f : F c \longrightarrow d`, the homomorphism from the homotopy
+groups of $`BC` at the vertex of {lean}`c` to those of $`BD` at the vertex of {lean}`d`: the map
+induced by $`BF`, which sends the vertex of {lean}`c` to the vertex of $`F(c)`, followed by
+base-point change along the edge of {lean}`f`. -/
 noncomputable def classifyingSpaceHomotopyGroupHom (F : C ⥤ D) {c : C} {d : D} (f : F.obj c ⟶ d) :
     HomotopyGroup N (classifyingSpace C) (vertex c) →*
       HomotopyGroup N (classifyingSpace D) (vertex d) :=
   (homotopyGroupMulEquivOfPath (edge f)).toMonoidHom.comp
     (HomotopyGroup.mapHom F.classifyingSpaceMap.hom (F.classifyingSpaceMap_vertex c))
 
-/-- `F.classifyingSpaceHomotopyGroupHom f` applies the map induced by `BF` and then transports
-along the edge of `f`. -/
+/-- {forward}`CategoryTheory.Functor.classifyingSpaceHomotopyGroupHom` of $`F` and $`f` applies the
+map induced by $`BF` and then transports along the edge of {lean}`f`. -/
 theorem classifyingSpaceHomotopyGroupHom_apply (F : C ⥤ D) {c : C} {d : D} (f : F.obj c ⟶ d)
     (a : HomotopyGroup N (classifyingSpace C) (vertex c)) :
     F.classifyingSpaceHomotopyGroupHom f a = homotopyGroupTransport (edge f)
@@ -80,8 +86,8 @@ theorem classifyingSpaceHomotopyGroupHom_id (c : C) :
   exact (HomotopyGroup.map_congr (by rw [Functor.classifyingSpaceMap_id, TopCat.hom_id]) _ rfl
     a).trans (HomotopyGroup.map_id_apply a)
 
-/-- **Composition.** The homomorphism of the composite pair `(F ⋙ G, G.map f ≫ g)` is the
-composite of the homomorphisms of `(F, f)` and of `(G, g)`. -/
+/-- *Composition.* The homomorphism of the composite pair {lean}`(F ⋙ G, G.map f ≫ g)` is the
+composite of the homomorphisms of $`(F, f)` and of $`(G, g)`. -/
 theorem classifyingSpaceHomotopyGroupHom_comp (F : C ⥤ D) (G : D ⥤ E) {c : C} {d : D}
     {e : E} (f : F.obj c ⟶ d) (g : G.obj d ⟶ e) :
     (F ⋙ G).classifyingSpaceHomotopyGroupHom (N := N) (G.map f ≫ g) =
@@ -109,9 +115,9 @@ open TauCeti TauCeti.CategoryTheory TauCeti.CategoryTheory.classifyingSpace
 variable {C D : Type u} [Category.{v} C] [Category.{v} D]
   {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N]
 
-/-- **Naturality.** A natural transformation `η : F ⟶ F'` identifies the homomorphisms of the
-pairs `(F, η.app c ≫ f)` and `(F', f)`: the homotopy from `BF` to `BF'` induced by `η` moves the
-vertex of `c` along the edge of `η.app c`. -/
+/-- *Naturality.* A natural transformation $`\eta : F \longrightarrow F'` identifies the
+homomorphisms of the pairs {lean}`(F, η.app c ≫ f)` and $`(F', f)`: the homotopy from $`BF` to
+$`BF'` induced by {lean}`η` moves the vertex of {lean}`c` along the edge of {lean}`η.app c`. -/
 theorem classifyingSpaceHomotopyGroupHom_app_comp {F F' : C ⥤ D} (η : F ⟶ F') {c : C} {d : D}
     (f : F'.obj c ⟶ d) :
     F.classifyingSpaceHomotopyGroupHom (N := N) (η.app c ≫ f) =

@@ -13,76 +13,86 @@ public import TauCeti.Topology.CWComplex.Classical.WedgeSum.Circles
 import TauCeti.AlgebraicTopology.ClassifyingSpace.EilenbergMacLane
 import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation complex of a group presentation
 
-For a group presentation `⟨S | R⟩`, with generators `S` and relators `R ⊆ FreeGroup S`, the
-presentation complex `TauCeti.PresentationComplex R` is the 2-dimensional complex with one vertex,
-one 1-cell for each generator and one 2-cell for each relator. It is the wedge of circles indexed
-by `S`, whose fundamental group is the free group on `S`
-(`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`), with a 2-cell attached along a loop
-representing each relator (`TauCeti.TwoCellAttachment`).
+For a group presentation $`\langle S | R\rangle`, with generators $`S` and relators
+{forward_lean (ns := TauCeti)}`(R : Set (FreeGroup S))`, the presentation complex
+{forward_lean}`TauCeti.PresentationComplex R` is the 2-dimensional complex with one vertex, one
+1-cell for each generator and one 2-cell for each relator. It is the wedge of circles indexed by
+$`S`, whose fundamental group is the free group on $`S`
+({name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`), with a 2-cell attached along a loop
+representing each relator ({name}`TauCeti.TwoCellAttachment`).
 
-The attached cells make the relators trivial in the fundamental group, so sending the generator
-`s` to the loop around the `s`-th circle defines a homomorphism
-`TauCeti.PresentationComplex.fundamentalGroupHom R` from the presented group `PresentedGroup R`
-to the fundamental group of the presentation complex at its vertex.
+The attached cells make the relators trivial in the fundamental group, so sending the generator $`s`
+to the loop around the $`s`-th circle defines a homomorphism
+{forward_lean}`TauCeti.PresentationComplex.fundamentalGroupHom R` from the presented group
+{forward_lean}`PresentedGroup R` to the fundamental group of the presentation complex at its vertex.
 
-Every homomorphism `ψ` from the presented group to the fundamental group of a pointed space `Z`
-is realized by a based map from the presentation complex to `Z`
-(`TauCeti.PresentationComplex.exists_mapOfEq_comp_fundamentalGroupHom`): send the `s`-th circle
-to a loop representing `ψ s`, and extend over the 2-cells, which is possible because the image of
-each relator is trivial. Applied to the classifying space of the presented group, which is a
-`K(G, 1)` whose fundamental group is identified with `G`, this shows that the homomorphism from
-the presented group is injective (`TauCeti.PresentationComplex.fundamentalGroupHom_injective`).
+Every homomorphism $`\psi` from the presented group to the fundamental group of a pointed space $`Z`
+is realized by a based map from the presentation complex to $`Z`
+({forward}`TauCeti.PresentationComplex.exists_mapOfEq_comp_fundamentalGroupHom`): send the $`s`-th
+circle to a loop representing $`\psi s`, and extend over the 2-cells, which is possible because the
+image of each relator is trivial. Applied to the classifying space of the presented group, which is
+a $`K(G, 1)` whose fundamental group is identified with $`G`, this shows that the homomorphism from
+the presented group is injective
+({forward}`TauCeti.PresentationComplex.fundamentalGroupHom_injective`).
 
 It is also surjective, because attaching 2-cells induces a surjection on fundamental groups
-(`TauCeti.TwoCellAttachment.surjective_map_incl`). So the fundamental group of the presentation
-complex is the presented group (`TauCeti.PresentationComplex.fundamentalGroupMulEquiv`). With no
-relators the presentation complex is the wedge of circles, and this is the free group.
+({name}`TauCeti.TwoCellAttachment.surjective_map_incl`). So the fundamental group of the
+presentation complex is the presented group
+({forward}`TauCeti.PresentationComplex.fundamentalGroupMulEquiv`). With no relators the presentation
+complex is the wedge of circles, and this is the free group.
 
-The presentation complex is a CW complex (`TauCeti.PresentationComplex.instCWComplex`), built
-from the CW structure of the wedge of circles by attaching the 2-cells: its only `0`-cell is the
-vertex, its `1`-cells are the circles of the generators
-(`TauCeti.PresentationComplex.cellOneEquiv`), its `2`-cells are the disks of the relators
-(`TauCeti.PresentationComplex.cellTwoEquiv`), and it has no cells of higher dimension.
+The presentation complex is a CW complex ({forward}`TauCeti.PresentationComplex.instCWComplex`),
+built from the CW structure of the wedge of circles by attaching the 2-cells: its only $`0`-cell is
+the vertex, its $`1`-cells are the circles of the generators
+({forward}`TauCeti.PresentationComplex.cellOneEquiv`), its $`2`-cells are the disks of the relators
+({forward}`TauCeti.PresentationComplex.cellTwoEquiv`), and it has no cells of higher dimension.
 
 ## Main definitions
 
-* `TauCeti.PresentationComplex.attachingLoop`: a loop in the wedge of circles representing an
-  element of the free group.
-* `TauCeti.PresentationComplex R`: the presentation complex of `⟨S | R⟩`.
-* `TauCeti.PresentationComplex.basepoint`: its vertex.
-* `TauCeti.PresentationComplex.fundamentalGroupHom`: the homomorphism from the presented group to
-  the fundamental group of the presentation complex.
-* `TauCeti.PresentationComplex.fundamentalGroupMulEquiv`: the isomorphism
-  `π₁(PresentationComplex R) ≃* PresentedGroup R`.
-* `TauCeti.PresentationComplex.instCWComplex`: the CW structure on the presentation complex.
-* `TauCeti.PresentationComplex.cellOneEquiv`, `TauCeti.PresentationComplex.cellTwoEquiv`: its
-  `1`-cells are indexed by the generators and its `2`-cells by the relators.
+* {forward}`TauCeti.PresentationComplex.attachingLoop`: a loop in the wedge of circles representing
+  an element of the free group.
+* {forward_lean}`TauCeti.PresentationComplex R`: the presentation complex of
+  $`\langle S | R\rangle`.
+* {forward}`TauCeti.PresentationComplex.basepoint`: its vertex.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupHom`: the homomorphism from the presented
+  group to the fundamental group of the presentation complex.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupMulEquiv`: the isomorphism
+  $`\pi_1(\operatorname{PresentationComplex}(R)) \simeq_{*} \operatorname{PresentedGroup}(R)`.
+* {forward}`TauCeti.PresentationComplex.instCWComplex`: the CW structure on the presentation
+  complex.
+* {forward}`TauCeti.PresentationComplex.cellOneEquiv`,
+  {forward}`TauCeti.PresentationComplex.cellTwoEquiv`: its $`1`-cells are indexed by the generators
+  and its $`2`-cells by the relators.
 
 ## Main results
 
-* `TauCeti.PresentationComplex.fundamentalGroupHom_of`: the generator `s` goes to the loop around
-  the `s`-th circle.
-* `TauCeti.PresentationComplex.exists_mapOfEq_comp_fundamentalGroupHom`: every homomorphism from
-  the presented group to a fundamental group is induced by a based map.
-* `TauCeti.PresentationComplex.fundamentalGroupHom_injective`,
-  `TauCeti.PresentationComplex.fundamentalGroupHom_surjective`: the homomorphism from the presented
-  group to the fundamental group of the presentation complex is injective and surjective.
-* `TauCeti.PresentationComplex.fundamentalGroupMulEquiv_mapOfEq_expLoop`: the isomorphism sends
-  the loop around the `s`-th circle to the generator `s`.
-* `TauCeti.PresentationComplex.fundamentalGroupMulEquiv_map_incl`: the inclusion of the wedge of
-  circles induces the quotient map from the free group to the presented group.
-* `TauCeti.PresentationComplex.skeletonLT_one`, `TauCeti.PresentationComplex.isEmpty_cell`: the
-  `0`-skeleton is the vertex, and there are no cells of dimension at least `3`.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupHom_of`: the generator $`s` goes to the loop
+  around the $`s`-th circle.
+* {forward}`TauCeti.PresentationComplex.exists_mapOfEq_comp_fundamentalGroupHom`: every homomorphism
+  from the presented group to a fundamental group is induced by a based map.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupHom_injective`,
+  {forward}`TauCeti.PresentationComplex.fundamentalGroupHom_surjective`: the homomorphism from the
+  presented group to the fundamental group of the presentation complex is injective and surjective.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupMulEquiv_mapOfEq_expLoop`: the isomorphism
+  sends the loop around the $`s`-th circle to the generator $`s`.
+* {forward}`TauCeti.PresentationComplex.fundamentalGroupMulEquiv_map_incl`: the inclusion of the
+  wedge of circles induces the quotient map from the free group to the presented group.
+* {forward}`TauCeti.PresentationComplex.skeletonLT_one`,
+  {forward}`TauCeti.PresentationComplex.isEmpty_cell`: the $`0`-skeleton is the vertex, and there
+  are no cells of dimension at least $`3`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 1.2, Proposition 1.26, Corollary 1.28 and the presentation complex `X_G` described
-  before it, and Section 1.B for maps into a `K(G, 1)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 1.2, Proposition 1.26, Corollary 1.28 and the presentation complex $`X_G` described
+  before it, and Section 1.B for maps into a $`K(G, 1)`.
 -/
 
 public section
@@ -97,13 +107,15 @@ universe u v
 
 variable {S : Type u}
 
-/-- A loop in the wedge of circles indexed by `S`, at the wedge point, representing the element
-`w` of the free group on `S` under `WedgeSum.circleFundamentalGroupMulEquiv`. -/
+/-- A loop in the wedge of circles indexed by {lean}`S`, at the wedge point, representing the
+element {lean}`w` of the free group on {lean}`S` under
+{name}`WedgeSum.circleFundamentalGroupMulEquiv`. -/
 def PresentationComplex.attachingLoop (w : FreeGroup S) :
     Path (base fun _ : S => (1 : Circle)) (base fun _ : S => (1 : Circle)) :=
   Quotient.out (FundamentalGroup.toPath ((circleFundamentalGroupMulEquiv S).symm w))
 
-/-- The loop `attachingLoop w` represents `w`. -/
+/-- The loop {forward_lean (ns := TauCeti.PresentationComplex)}`attachingLoop w` represents
+{lean}`w`. -/
 @[simp]
 theorem PresentationComplex.circleFundamentalGroupMulEquiv_attachingLoop (w : FreeGroup S) :
     circleFundamentalGroupMulEquiv S
@@ -111,9 +123,10 @@ theorem PresentationComplex.circleFundamentalGroupMulEquiv_attachingLoop (w : Fr
   rw [← MulEquiv.eq_symm_apply]
   exact FundamentalGroup.fromPath_mk_out _
 
-/-- The **presentation complex** of the presentation `⟨S | R⟩`: the wedge of circles indexed by
-the generators `S`, with a 2-cell attached along the loop `attachingLoop r` for each relator
-`r ∈ R`. It has one vertex, one 1-cell for each generator and one 2-cell for each relator. -/
+/-- The *presentation complex* of the presentation $`\langle S | R\rangle`: the wedge of circles
+indexed by the generators {lean}`S`, with a 2-cell attached along the loop
+{forward_lean (ns := TauCeti.PresentationComplex)}`attachingLoop r` for each relator $`r \in R`. It
+has one vertex, one 1-cell for each generator and one 2-cell for each relator. -/
 abbrev PresentationComplex (R : Set (FreeGroup S)) : Type u :=
   TwoCellAttachment fun r : R => PresentationComplex.attachingLoop r.val
 
@@ -129,8 +142,8 @@ abbrev incl : C(WedgeSum fun _ : S => (1 : Circle), PresentationComplex R) :=
 abbrev basepoint : PresentationComplex R :=
   incl R (base _)
 
-/-- The homomorphism from the presented group `PresentedGroup R` to the fundamental group of the
-presentation complex at its vertex, sending the generator `s` to the loop around the `s`-th
+/-- The homomorphism from the presented group {lean}`PresentedGroup R` to the fundamental group of
+the presentation complex at its vertex, sending the generator $`s` to the loop around the $`s`-th
 circle. It is well defined because the 2-cells make the relators trivial. -/
 def fundamentalGroupHom :
     PresentedGroup R →* FundamentalGroup (PresentationComplex R) (basepoint R) :=
@@ -159,7 +172,7 @@ theorem fundamentalGroupHom_mk (w : FreeGroup S) :
   | inv_of s h => simp only [map_inv, h]
   | mul w₁ w₂ h₁ h₂ => simp only [map_mul, h₁, h₂]
 
-/-- **The generator `s` goes to the loop around the `s`-th circle.** -/
+/-- *The generator {lean}`s` goes to the loop around the {lean}`s`-th circle.* -/
 theorem fundamentalGroupHom_of (s : S) :
     fundamentalGroupHom R (PresentedGroup.of s) =
       FundamentalGroup.mapOfEq ((incl R).comp (WedgeSum.incl _ s))
@@ -169,11 +182,11 @@ theorem fundamentalGroupHom_of (s : S) :
     (MulEquiv.symm_apply_eq _).2 (circleFundamentalGroupMulEquiv_expLoop s).symm,
     ← FundamentalGroup.mapOfEq_rfl, FundamentalGroup.mapOfEq_comp]
 
-/-- **Homomorphisms out of the presented group are induced by based maps.** For a pointed space
-`(Z, z)`, every homomorphism `ψ` from the presented group to `π₁(Z, z)` is the map induced on
-fundamental groups by a based map from the presentation complex to `Z`, composed with
-`fundamentalGroupHom R`. The map sends the `s`-th circle around a loop representing `ψ s`, and
-extends over the 2-cells because `ψ` kills the relators. -/
+/-- *Homomorphisms out of the presented group are induced by based maps.* For a pointed space
+$`(Z, z)`, every homomorphism {lean}`ψ` from the presented group to $`\pi_1(Z, z)` is the map
+induced on fundamental groups by a based map from the presentation complex to {lean}`Z`, composed
+with {lean}`fundamentalGroupHom R`. The map sends the $`s`-th circle around a loop representing
+$`\psi s`, and extends over the 2-cells because {lean}`ψ` kills the relators. -/
 theorem exists_mapOfEq_comp_fundamentalGroupHom {Z : Type v} [TopologicalSpace Z] {z : Z}
     (ψ : PresentedGroup R →* FundamentalGroup Z z) :
     ∃ (f : C(PresentationComplex R, Z)) (hf : f (basepoint R) = z),
@@ -210,11 +223,11 @@ theorem exists_mapOfEq_comp_fundamentalGroupHom {Z : Type v} [TopologicalSpace Z
   rw [MonoidHom.comp_apply, fundamentalGroupHom_mk, ← FundamentalGroup.mapOfEq_rfl,
     FundamentalGroup.mapOfEq_comp, FundamentalGroup.mapOfEq_congr hf _ hf₀, key]
 
-/-- **The presented group injects into the fundamental group of the presentation complex.** The
-homomorphism `fundamentalGroupHom R` has a left inverse, induced by a based map from the
-presentation complex to the classifying space of the presented group, a `K(G, 1)` whose
+/-- *The presented group injects into the fundamental group of the presentation complex.* The
+homomorphism {lean}`fundamentalGroupHom R` has a left inverse, induced by a based map from the
+presentation complex to the classifying space of the presented group, a $`K(G, 1)` whose
 fundamental group is identified with the presented group by
-`classifyingSpaceFundamentalGroupMulEquiv`. -/
+{name}`classifyingSpaceFundamentalGroupMulEquiv`. -/
 theorem fundamentalGroupHom_injective : Function.Injective (fundamentalGroupHom R) := by
   obtain ⟨f, hf, hψ⟩ := exists_mapOfEq_comp_fundamentalGroupHom
     (classifyingSpaceFundamentalGroupMulEquiv (PresentedGroup R)).symm.toMonoidHom
@@ -222,9 +235,9 @@ theorem fundamentalGroupHom_injective : Function.Injective (fundamentalGroupHom 
   rw [← MonoidHom.coe_comp, hψ]
   exact (classifyingSpaceFundamentalGroupMulEquiv _).symm.injective
 
-/-- **The homomorphism from the presented group to the fundamental group of the presentation
-complex is surjective.** Every loop at the vertex is homotopic into the wedge of circles
-(`TwoCellAttachment.surjective_map_incl`), whose fundamental group is the free group. -/
+/-- *The homomorphism from the presented group to the fundamental group of the presentation
+complex is surjective.* Every loop at the vertex is homotopic into the wedge of circles
+({name}`TwoCellAttachment.surjective_map_incl`), whose fundamental group is the free group. -/
 theorem fundamentalGroupHom_surjective : Function.Surjective (fundamentalGroupHom R) := by
   intro g
   obtain ⟨h, rfl⟩ := TwoCellAttachment.surjective_map_incl g
@@ -232,9 +245,10 @@ theorem fundamentalGroupHom_surjective : Function.Surjective (fundamentalGroupHo
     rw [fundamentalGroupHom_mk, MulEquiv.symm_apply_apply]⟩
 
 variable (R) in
-/-- **The fundamental group of the presentation complex is the presented group.** The
-isomorphism `π₁(PresentationComplex R) ≃* PresentedGroup R` is the inverse of
-`fundamentalGroupHom R`, so the loop around the `s`-th circle goes to the generator `s`. -/
+/-- *The fundamental group of the presentation complex is the presented group.* The isomorphism
+$`\pi_1(\operatorname{PresentationComplex}(R)) \simeq_{*} \operatorname{PresentedGroup}(R)` is the
+inverse of {lean}`fundamentalGroupHom R`, so the loop around the $`s`-th circle goes to the
+generator $`s`. -/
 def fundamentalGroupMulEquiv :
     FundamentalGroup (PresentationComplex R) (basepoint R) ≃* PresentedGroup R :=
   (MulEquiv.ofBijective (fundamentalGroupHom R)
@@ -250,7 +264,7 @@ theorem fundamentalGroupMulEquiv_fundamentalGroupHom (g : PresentedGroup R) :
     fundamentalGroupMulEquiv R (fundamentalGroupHom R g) = g :=
   (fundamentalGroupMulEquiv R).apply_symm_apply g
 
-/-- **The loop around the `s`-th circle goes to the generator `s`.** -/
+/-- *The loop around the {lean}`s`-th circle goes to the generator {lean}`s`.* -/
 theorem fundamentalGroupMulEquiv_mapOfEq_expLoop (s : S) :
     fundamentalGroupMulEquiv R (FundamentalGroup.mapOfEq ((incl R).comp (WedgeSum.incl _ s))
         (congrArg (incl R) (WedgeSum.incl_apply_self s))
@@ -258,10 +272,10 @@ theorem fundamentalGroupMulEquiv_mapOfEq_expLoop (s : S) :
       PresentedGroup.of s := by
   rw [← fundamentalGroupHom_of, fundamentalGroupMulEquiv_fundamentalGroupHom]
 
-/-- **The inclusion of the wedge of circles induces the quotient map of the free group.** Under
-the identifications of the fundamental group of the wedge of circles with the free group on `S`
-and of that of the presentation complex with the presented group, the inclusion of the wedge
-induces `PresentedGroup.mk R`. -/
+/-- *The inclusion of the wedge of circles induces the quotient map of the free group.* Under the
+identifications of the fundamental group of the wedge of circles with the free group on {lean}`S`
+and of that of the presentation complex with the presented group, the inclusion of the wedge induces
+{lean}`PresentedGroup.mk R`. -/
 @[simp]
 theorem fundamentalGroupMulEquiv_map_incl
     (a : FundamentalGroup (WedgeSum fun _ : S => (1 : Circle)) (base _)) :
@@ -280,19 +294,20 @@ open Topology.RelCWComplex (map skeletonLT)
 
 variable (R)
 
-/-- **The CW structure on the presentation complex.** It has one `0`-cell, the vertex
-(`TauCeti.PresentationComplex.map_zero`), one `1`-cell for each generator, the circles of the
-wedge (`TauCeti.PresentationComplex.cellOneEquiv`), one `2`-cell for each relator, attached along
-the loop `attachingLoop r` (`TauCeti.PresentationComplex.cellTwoEquiv`), and no cells of higher
-dimension (`TauCeti.PresentationComplex.isEmpty_cell`). -/
+/-- *The CW structure on the presentation complex.* It has one $`0`-cell, the vertex
+({forward}`TauCeti.PresentationComplex.map_zero`), one $`1`-cell for each generator, the circles of
+the wedge ({forward}`TauCeti.PresentationComplex.cellOneEquiv`), one $`2`-cell for each relator,
+attached along the loop {forward_lean}`attachingLoop r`
+({forward}`TauCeti.PresentationComplex.cellTwoEquiv`), and no cells of higher dimension
+({forward}`TauCeti.PresentationComplex.isEmpty_cell`). -/
 instance instCWComplex : CWComplex (univ : Set (PresentationComplex R)) :=
   TwoCellAttachment.cwComplex _ fun _ ↦ WedgeSum.isEmpty_cell_circleCWComplex
 
-/-- The presentation complex has a single `0`-cell. -/
+/-- The presentation complex has a single $`0`-cell. -/
 instance : Unique (RelCWComplex.cell (univ : Set (PresentationComplex R)) 0) :=
   (TwoCellAttachment.cwComplexCellEquiv _ _ (by norm_num)).unique
 
-/-- The `0`-cell of the presentation complex is its vertex. -/
+/-- The $`0`-cell of the presentation complex is its vertex. -/
 @[simp]
 theorem map_zero (i : RelCWComplex.cell (univ : Set (PresentationComplex R)) 0)
     (y : Fin 0 → ℝ) : map (C := (univ : Set (PresentationComplex R))) 0 i y = basepoint R := by
@@ -300,12 +315,12 @@ theorem map_zero (i : RelCWComplex.cell (univ : Set (PresentationComplex R)) 0)
   rw [TwoCellAttachment.coe_map_cwComplexCellEquiv_symm, Function.comp_apply,
     WedgeSum.map_zero_circleCWComplex]
 
-/-- The `1`-cells of the presentation complex are indexed by the generators. -/
+/-- The $`1`-cells of the presentation complex are indexed by the generators. -/
 def cellOneEquiv : RelCWComplex.cell (univ : Set (PresentationComplex R)) 1 ≃ S :=
   (TwoCellAttachment.cwComplexCellEquiv _ _ (by norm_num)).trans WedgeSum.circleCellOneEquiv
 
-/-- The characteristic map of the `1`-cell of the generator `s` wraps the interval once around the
-`s`-th circle of the wedge, `TauCeti.WedgeSum.circleCellMap s`. -/
+/-- The characteristic map of the $`1`-cell of the generator {lean}`s` wraps the interval once
+around the {lean}`s`-th circle of the wedge, {forward_lean}`TauCeti.WedgeSum.circleCellMap s`. -/
 @[simp]
 theorem coe_map_cellOneEquiv_symm (s : S) :
     ⇑(map (C := (univ : Set (PresentationComplex R))) 1 ((cellOneEquiv R).symm s)) =
@@ -313,25 +328,25 @@ theorem coe_map_cellOneEquiv_symm (s : S) :
   rw [cellOneEquiv, Equiv.symm_trans_apply, TwoCellAttachment.coe_map_cwComplexCellEquiv_symm,
     WedgeSum.map_one_circleCWComplex, Equiv.apply_symm_apply]
 
-/-- The `2`-cells of the presentation complex are indexed by the relators. -/
+/-- The $`2`-cells of the presentation complex are indexed by the relators. -/
 def cellTwoEquiv : RelCWComplex.cell (univ : Set (PresentationComplex R)) 2 ≃ R :=
   TwoCellAttachment.cwComplexCellTwoEquiv _ _
 
-/-- The characteristic map of the `2`-cell of the relator `r` is the square attached along the
-loop `attachingLoop r`, read on the disk. -/
+/-- The characteristic map of the $`2`-cell of the relator {lean}`r` is the square attached along
+the loop {forward_lean}`attachingLoop r`, read on the disk. -/
 @[simp]
 theorem map_cellTwoEquiv_symm (r : R) (y : Metric.closedBall (0 : Fin 2 → ℝ) 1) :
     map (C := (univ : Set (PresentationComplex R))) 2 ((cellTwoEquiv R).symm r) y =
       TwoCellAttachment.diskCell _ r ((diskHomeomorphClosedBall 2).symm y) :=
   TwoCellAttachment.map_cwComplexCellTwoEquiv_symm _ _ r y
 
-/-- The presentation complex has no cells of dimension at least `3`. -/
+/-- The presentation complex has no cells of dimension at least $`3`. -/
 theorem isEmpty_cell {n : ℕ} (hn : 3 ≤ n) :
     IsEmpty (RelCWComplex.cell (univ : Set (PresentationComplex R)) n) :=
   have := WedgeSum.isEmpty_cell_circleCWComplex (S := S) (by omega : 2 ≤ n)
   (TwoCellAttachment.cwComplexCellEquiv _ _ (by omega)).isEmpty
 
-/-- The `0`-skeleton of the presentation complex is its vertex. -/
+/-- The $`0`-skeleton of the presentation complex is its vertex. -/
 theorem skeletonLT_one :
     (skeletonLT (univ : Set (PresentationComplex R)) 1 : Set (PresentationComplex R)) =
       {basepoint R} := by

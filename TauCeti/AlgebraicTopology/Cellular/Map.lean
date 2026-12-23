@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Chains
 public import TauCeti.Topology.CWComplex.Classical.Map
 
+set_option doc.verso true
+
 /-!
 # Cellular maps act on cellular chains
 
@@ -19,7 +21,7 @@ to the base and the map of the whole base pairs commute with the skeletal inclus
 are the maps used in the natural cellular–singular comparison. This construction keeps the
 maps of pairs visible, so the resulting chain map is induced by the original continuous map.
 
-The mathematical source is Hatcher, *Algebraic Topology*, Section 2.2.
+The mathematical source is Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section

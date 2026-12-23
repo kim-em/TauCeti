@@ -9,197 +9,222 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Contractible
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.EquivariantMap
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.GroupCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The (co)homology of a classifying space with local coefficients is group (co)homology
 
-For every group `G`, every commutative ring `k` and every `k`-linear representation `A` of `G`,
-the homology of Milnor's classifying space `classifyingSpace G` with local coefficients in `A` is
-Mathlib's group homology of `G` with coefficients in `A`, in every degree
-(`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`):
+For every group $`G`, every commutative ring $`k` and every $`k`-linear representation $`A` of $`G`,
+the homology of Milnor's classifying space $`\operatorname{classifyingSpace}(G)` with local
+coefficients in $`A` is Mathlib's group homology of $`G` with coefficients in $`A`, in every degree
+({forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`):
 
-`Hₙ(BG; A) ≅ Hₙ(G, A)`.
+$`H_n(BG; A) \cong H_n(G, A)`.
 
-The local coefficient system `TauCeti.classifyingSpaceLocalSystem k A` is the one associated to
-`A` by the orbit map of the countable join `universalGSpace G`, which is the quotient covering
-map of a free action of `G`: its fibre over a point `x` is `(A ⊗ k[π⁻¹ x])_G`, and transport
-along a path is induced by lifting the path to `universalGSpace G`. The countable join is
-contractible, so `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology` applies. No hypothesis on
-`G` is needed.
+The local coefficient system {forward}`TauCeti.classifyingSpaceLocalSystem` applied to $`k` and $`A`
+is the one associated to $`A` by the orbit map of the countable join
+{forward_lean (ns := TauCeti)}`universalGSpace G`, which is the quotient covering map of a free
+action of $`G`: its fibre over a point $`x` is $`(A \otimes k[\pi^{-1} x])_G`, and transport along a
+path is induced by lifting the path to {forward_lean (ns := TauCeti)}`universalGSpace G`. The
+countable join is contractible, so {name}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`
+applies. No hypothesis on $`G` is needed.
 
-The identification is natural in both the coefficients and the group. For a fixed group `G`, a
-morphism of representations `f : A ⟶ A'` induces a morphism of local systems
-`TauCeti.classifyingSpaceLocalSystemMap f`, and the induced map `Hₙ(BG; A) ⟶ Hₙ(BG; A')`
-corresponds to Mathlib's map `groupHomology.map (MonoidHom.id G) f`
-(`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`). For a group
-homomorphism `φ : G →* H`, pulling `classifyingSpaceLocalSystem k D` back along
-`MonoidHom.classifyingSpaceMap φ` identifies it canonically with the local system on `BG`
-associated to the restricted representation `Rep.res φ D`
-(`MonoidHom.classifyingSpaceLocalSystemPullbackIso`). More generally, a compatible coefficient map
-`ξ : A ⟶ Rep.res φ D` induces a map of local systems `MonoidHom.classifyingSpaceLocalSystemMapOver`
-and a geometric map `MonoidHom.classifyingSpaceTwistedHomologyMap` on twisted homology, by
-coefficient change followed by pushforward along `φ.classifyingSpaceMap`. The comparison carries
-this map to `groupHomology.map φ ξ`
-(`MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`), and these geometric
-maps respect identities and composition.
+The identification is natural in both the coefficients and the group. For a fixed group $`G`, a
+morphism of representations $`f : A \longrightarrow A'` induces a morphism of local systems
+{forward}`TauCeti.classifyingSpaceLocalSystemMap` applied to $`f`, and the induced map
+$`H_n(BG; A) \longrightarrow H_n(BG; A')` corresponds to Mathlib's map {name}`groupHomology.map`
+applied to {name}`MonoidHom.id` of $`G` and to $`f`
+({forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`). For a group
+homomorphism $`\varphi` from $`G` to $`H`, pulling {forward}`TauCeti.classifyingSpaceLocalSystem`
+applied to $`k` and $`D` back along
+{forward_lean (ns := TauCeti)}`MonoidHom.classifyingSpaceMap φ` identifies it canonically with the
+local system on $`BG` associated to the restricted representation
+{forward_lean (ns := TauCeti)}`Rep.res φ D`
+({forward}`MonoidHom.classifyingSpaceLocalSystemPullbackIso`). More generally, a compatible
+coefficient map $`\xi` from $`A` to {name}`Rep.res` of $`D` along $`\varphi` induces a map of local
+systems {forward}`MonoidHom.classifyingSpaceLocalSystemMapOver` and a geometric map
+{forward}`MonoidHom.classifyingSpaceTwistedHomologyMap` on twisted homology, by coefficient change
+followed by pushforward along {forward_lean (ns := TauCeti)}`MonoidHom.classifyingSpaceMap φ`. The
+comparison carries this map to {forward_lean (ns := TauCeti)}`groupHomology.map φ ξ`
+({forward}`MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`), and these
+geometric maps respect identities and composition.
 
 It also respects the coefficient long exact sequences. The associated local systems form an exact
-functor `TauCeti.classifyingSpaceLocalSystemFunctor k G` of the representation, so a short exact
-sequence `0 ⟶ A₁ ⟶ A₂ ⟶ A₃ ⟶ 0` of representations gives a short exact sequence of local
-systems on `BG` (`TauCeti.shortExact_map_classifyingSpaceLocalSystemFunctor`) and a long exact
-sequence in homology with local coefficients. Its connecting map `Hₙ(BG; A₃) ⟶ Hₘ(BG; A₁)`,
-`m + 1 = n`, corresponds to Mathlib's connecting map `groupHomology.δ`
-(`TauCeti.twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_hom`). Together
-with the naturality in the coefficients, this identifies the long exact sequence of homology of
-`BG` with local coefficients with that of group homology.
+functor {forward}`TauCeti.classifyingSpaceLocalSystemFunctor` applied to $`k` and $`G` of the
+representation, so a short exact sequence
+$`0 \longrightarrow A_1 \longrightarrow A_2 \longrightarrow A_3 \longrightarrow 0` of
+representations gives a short exact sequence of local systems on $`BG`
+({forward}`TauCeti.shortExact_map_classifyingSpaceLocalSystemFunctor`) and a long exact sequence in
+homology with local coefficients. Its connecting map $`H_n(BG; A_3) \longrightarrow H_m(BG; A_1)`,
+$`m + 1 = n`, corresponds to Mathlib's connecting map {name}`groupHomology.δ`
+({forward}`TauCeti.twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_hom`).
+Together with the naturality in the coefficients, this identifies the long exact sequence of
+homology of $`BG` with local coefficients with that of group homology.
 
-Likewise, the direct local-coefficient cohomology of `classifyingSpace G` with coefficients in
-`TauCeti.classifyingSpaceLocalSystem k A` (cochains assigning to each base simplex an element of the
-fibre over its initial vertex) is Mathlib's group cohomology of `G` with coefficients in `A` itself
-(`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology`):
+Likewise, the direct local-coefficient cohomology of $`\operatorname{classifyingSpace}(G)` with
+coefficients in {forward}`TauCeti.classifyingSpaceLocalSystem` applied to $`k` and $`A` (cochains
+assigning to each base simplex an element of the fibre over its initial vertex) is Mathlib's group
+cohomology of $`G` with coefficients in $`A` itself
+({forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology`):
 
-`Hⁿ(BG; A) ≅ Hⁿ(G, A)`.
+$`H^n(BG; A) \cong H^n(G, A)`.
 
-This direct comparison comes from `IsQuotientCoveringMap.cohomologyIsoGroupCohomology`, requires no
-projectivity or flatness assumption on `A`, is covariantly natural in `f : A ⟶ A'`
-(`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`), contravariantly natural
-along any `φ : G →* H` and `ξ : Rep.res φ D ⟶ A` via `MonoidHom.classifyingSpaceCohomologyMap`
-(`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`), and carries the
-coefficient connecting map `ShortComplex.ShortExact.cohomologyδ` of any short exact sequence of
-representations to `groupCohomology.δ`
-(`TauCeti.cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom`).
+This direct comparison comes from {name}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology`,
+requires no projectivity or flatness assumption on $`A`, is covariantly natural in
+$`f : A \longrightarrow A'`
+({forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`), contravariantly
+natural along any $`\varphi` from $`G` to $`H` and $`\xi` from {name}`Rep.res` of $`D` along
+$`\varphi` to $`A` via {forward}`MonoidHom.classifyingSpaceCohomologyMap`
+({forward}`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`), and carries the
+coefficient connecting map
+{name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`ShortComplex.ShortExact.cohomologyδ`
+of any short exact sequence of representations to {name}`groupCohomology.δ`
+({forward}`TauCeti.cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom`).
 
-Dually, for a `k`-module `N`, the cohomology of `classifyingSpace G` with coefficients in the same
-local system and values in `N` is the group cohomology of `G` with coefficients in the internal
-hom `Homₖ(A, N)`, where `N` carries the trivial action
-(`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology`):
+Dually, for a $`k`-module $`N`, the cohomology of $`\operatorname{classifyingSpace}(G)` with
+coefficients in the same local system and values in $`N` is the group cohomology of $`G` with
+coefficients in the internal hom $`\operatorname{Hom}_k(A, N)`, where $`N` carries the trivial
+action ({forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology`):
 
-`Hⁿ(BG; A, N) ≅ Hⁿ(G, Homₖ(A, N))`.
+$`H^n(BG; A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))`.
 
-Twisted cochains with values in `N` are maps out of the twisted chains, so this is cohomology with
-coefficients in the dual local system `Homₖ(A, N)`; it comes from
-`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`.
+Twisted cochains with values in $`N` are maps out of the twisted chains, so this is cohomology with
+coefficients in the dual local system $`\operatorname{Hom}_k(A, N)`; it comes from
+{name}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`.
 
 This dual identification is natural in both coefficient variables and in the group. A morphism of
-representations `f : A ⟶ A'` induces `Hⁿ(BG; A', N) ⟶ Hⁿ(BG; A, N)` through
-`TauCeti.classifyingSpaceLocalSystemMap f`, corresponding to precomposition with `f` on
-`Hⁿ(G, Homₖ(-, N))`
-(`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left`), while a linear
-map `g : N →ₗ[k] N'` acts on cochains by postcomposition and on group cohomology through the
-induced map `Homₖ(A, N) ⟶ Homₖ(A, N')`
-(`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right`). Along a group
-homomorphism `φ : G →* H` and a compatible morphism `ξ : A ⟶ Rep.res φ D`, pulling twisted
-cohomology back along `φ.classifyingSpaceMap` and changing local coefficients along
-`φ.classifyingSpaceLocalSystemMapOver k ξ` defines `MonoidHom.classifyingSpaceTwistedCohomologyMap`,
-which corresponds to `groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`
-(`MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality`) and respects
-identities and composition.
+representations $`f : A \longrightarrow A'` induces $`H^n(BG; A', N) \longrightarrow H^n(BG; A, N)`
+through {forward}`TauCeti.classifyingSpaceLocalSystemMap` applied to $`f`, corresponding to
+precomposition with $`f` on $`H^n(G, \operatorname{Hom}_k(-, N))`
+({forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left`), while
+a linear map $`g` from $`N` to $`N'` over $`k` acts on cochains by postcomposition and on group
+cohomology through the induced map
+$`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')`
+({forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right`). Along
+a group homomorphism $`\varphi` from $`G` to $`H` and a compatible morphism $`\xi` from $`A` to
+{name}`Rep.res` of $`D` along $`\varphi`, pulling twisted cohomology back along
+{forward_lean (ns := TauCeti)}`MonoidHom.classifyingSpaceMap φ` and changing local coefficients
+along {forward}`MonoidHom.classifyingSpaceLocalSystemMapOver` applied to $`\varphi`, $`k` and
+$`\xi` defines
+{forward}`MonoidHom.classifyingSpaceTwistedCohomologyMap`, which corresponds to
+{name}`groupCohomology.map` along $`\varphi` of {name}`MonoidHom.ihomTrivialPrecomp` applied to
+$`\varphi`, $`N` and $`\xi`
+({forward}`MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality`) and
+respects identities and composition.
 
-When the underlying module of `A` is projective over `k`, a short exact sequence
-`0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` of `k`-modules gives a long exact sequence of twisted cohomology groups
-`Hⁿ(BG; A, Nᵢ)` and one of group cohomology groups `Hⁿ(G, Homₖ(A, Nᵢ))`, and the identification
-carries the connecting map of the first, the Bockstein homomorphism
-`TauCeti.LocalCoefficientSystem.twistedCohomologyBockstein`, to Mathlib's `groupCohomology.δ`
-(`TauCeti.twistedCohomologyBockstein_comp_classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom`).
-Together with the naturality in the module of values, the identification is an isomorphism of
-long exact sequences.
+When the underlying module of $`A` is projective over $`k`, a short exact sequence
+$`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` of $`k`-modules
+gives a long exact sequence of twisted cohomology groups $`H^n(BG; A, N_i)` and one of group
+cohomology groups $`H^n(G, \operatorname{Hom}_k(A, N_i))`, and the identification carries the
+connecting map of the first, the Bockstein homomorphism
+{name}`TauCeti.LocalCoefficientSystem.twistedCohomologyBockstein`, to Mathlib's
+{name}`groupCohomology.δ`
+({forward}`TauCeti.twistedCohomologyBockstein_comp_classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom`).
+Together with the naturality in the module of values, the identification is an isomorphism of long
+exact sequences.
 
 ## Main definitions
 
-* `TauCeti.classifyingSpaceLocalSystem`: the local coefficient system on `classifyingSpace G`
-  associated to a representation of `G`.
-* `TauCeti.classifyingSpaceLocalSystemMap`: the morphism of local systems induced by a morphism
-  of representations.
-* `MonoidHom.classifyingSpaceLocalSystemMapOver`: the map of local systems over the map of
+* {forward}`TauCeti.classifyingSpaceLocalSystem`: the local coefficient system on
+  $`\operatorname{classifyingSpace}(G)` associated to a representation of $`G`.
+* {forward}`TauCeti.classifyingSpaceLocalSystemMap`: the morphism of local systems induced by a
+  morphism of representations.
+* {forward}`MonoidHom.classifyingSpaceLocalSystemMapOver`: the map of local systems over the map of
   classifying spaces induced by a group homomorphism and a compatible coefficient map.
-* `MonoidHom.classifyingSpaceLocalSystemPullbackIso`: the isomorphism identifying the pullback of
-  `classifyingSpaceLocalSystem k D` along `φ.classifyingSpaceMap` with
-  `classifyingSpaceLocalSystem k (Rep.res φ D)`.
-* `MonoidHom.classifyingSpaceTwistedHomologyMap`: the resulting geometric change-of-group map
-  on twisted homology.
-* `MonoidHom.classifyingSpaceCohomologyMap`: the resulting geometric change-of-group map on direct
-  local-coefficient cohomology.
-* `MonoidHom.classifyingSpaceTwistedCohomologyMap`: the resulting geometric change-of-group map
-  on twisted cohomology with values in a fixed module `N`.
-* `TauCeti.classifyingSpaceLocalSystemFunctor`: the associated local systems as a functor of the
-  representation.
-* `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`: the isomorphism
-  `Hₙ(BG; A) ≅ Hₙ(G, A)`.
-* `TauCeti.classifyingSpaceCohomologyIsoGroupCohomology`: the direct cohomology isomorphism
-  `Hⁿ(BG; A) ≅ Hⁿ(G, A)`.
-* `TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology`: the dual-coefficient isomorphism
-  `Hⁿ(BG; A, N) ≅ Hⁿ(G, Homₖ(A, N))`.
+* {forward}`MonoidHom.classifyingSpaceLocalSystemPullbackIso`: the isomorphism identifying the
+  pullback of {forward}`TauCeti.classifyingSpaceLocalSystem` applied to $`k` and $`D` along
+  {forward_lean (ns := TauCeti)}`MonoidHom.classifyingSpaceMap φ` with
+  {forward}`TauCeti.classifyingSpaceLocalSystem` applied to $`k` and
+  {forward_lean (ns := TauCeti)}`Rep.res φ D`.
+* {forward}`MonoidHom.classifyingSpaceTwistedHomologyMap`: the resulting geometric change-of-group
+  map on twisted homology.
+* {forward}`MonoidHom.classifyingSpaceCohomologyMap`: the resulting geometric change-of-group map on
+  direct local-coefficient cohomology.
+* {forward}`MonoidHom.classifyingSpaceTwistedCohomologyMap`: the resulting geometric change-of-group
+  map on twisted cohomology with values in a fixed module $`N`.
+* {forward}`TauCeti.classifyingSpaceLocalSystemFunctor`: the associated local systems as a functor
+  of the representation.
+* {forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`: the isomorphism
+  $`H_n(BG; A) \cong H_n(G, A)`.
+* {forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology`: the direct cohomology isomorphism
+  $`H^n(BG; A) \cong H^n(G, A)`.
+* {forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology`: the dual-coefficient
+  isomorphism $`H^n(BG; A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))`.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_def`: the isomorphism is
-  `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology` for the orbit map of
-  `universalGSpace G`.
-* `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`,
-  `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality`: the isomorphism is
-  natural in the coefficients.
-* `MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`,
-  `MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality`,
-  `MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_pullback`: naturality in the
-  group and compatible coefficient maps.
-* `MonoidHom.classifyingSpaceTwistedHomologyMap_id`,
-  `MonoidHom.classifyingSpaceTwistedHomologyMap_comp`: the geometric homology maps respect
+* {forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_def`: the isomorphism is
+  {name}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology` for the orbit map of
+  {forward_lean (ns := TauCeti)}`universalGSpace G`.
+* {forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`,
+  {forward}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality`: the isomorphism
+  is natural in the coefficients.
+* {forward}`MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality`,
+  {forward}`MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality`,
+  {forward}`MonoidHom.classifyingSpaceTwistedHomologyIsoGroupHomology_hom_pullback`: naturality in
+  the group and compatible coefficient maps.
+* {forward}`MonoidHom.classifyingSpaceTwistedHomologyMap_id`,
+  {forward}`MonoidHom.classifyingSpaceTwistedHomologyMap_comp`: the geometric homology maps respect
   identities and composition.
-* `MonoidHom.classifyingSpaceTwistedHomologyMap_id_hom`: for the identity group homomorphism,
-  the geometric homology map is the existing coefficient-change map.
-* `TauCeti.shortExact_map_classifyingSpaceLocalSystemFunctor`,
-  `TauCeti.twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_hom`,
-  `TauCeti.groupHomology_δ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_inv`: the
+* {forward}`MonoidHom.classifyingSpaceTwistedHomologyMap_id_hom`: for the identity group
+  homomorphism, the geometric homology map is the existing coefficient-change map.
+* {forward}`TauCeti.shortExact_map_classifyingSpaceLocalSystemFunctor`,
+  {forward}`TauCeti.twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_hom`,
+  {forward}`TauCeti.groupHomology_δ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_inv`: the
   isomorphism carries the coefficient connecting map of homology with local coefficients to the
   connecting map of group homology.
-* `TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_def`,
-  `TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`,
-  `TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality`: the direct cohomology
-  isomorphism specializes `IsQuotientCoveringMap.cohomologyIsoGroupCohomology` and is covariantly
-  natural in the representation.
-* `TauCeti.cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom`,
-  `TauCeti.groupCohomology_δ_comp_classifyingSpaceCohomologyIsoGroupCohomology_inv`: for any short
-  exact sequence of representations, the direct cohomology isomorphism carries `cohomologyδ` to
-  `groupCohomology.δ`.
-* `MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`,
-  `MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality`,
-  `MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_pullback`,
-  `MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_inv_pullback`: naturality of the direct
-  cohomology isomorphism in the group and compatible coefficients.
-* `MonoidHom.classifyingSpaceLocalSystemPullbackIso_def`,
-  `MonoidHom.classifyingSpaceCohomologyMap_eq_associatedCohomologyMap`: specialization of
-  `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso` and
-  `IsQuotientCoveringMap.associatedCohomologyMap` to `isQuotientCoveringMap_classifyingSpaceProj`.
-* `MonoidHom.classifyingSpaceCohomologyMap_naturality`,
-  `MonoidHom.cohomologyδ_comp_classifyingSpaceCohomologyMap`,
-  `MonoidHom.classifyingSpaceCohomologyMap_id`,
-  `MonoidHom.classifyingSpaceCohomologyMap_comp`,
-  `MonoidHom.classifyingSpaceCohomologyMap_id_hom`: coefficient naturality, connecting-map
-  compatibility, and functoriality of `MonoidHom.classifyingSpaceCohomologyMap`.
-* `TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left`,
-  `TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_left`,
-  `TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right`,
-  `TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_right`: the
+* {forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_def`,
+  {forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`,
+  {forward}`TauCeti.classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality`: the direct
+  cohomology isomorphism specializes {name}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology` and
+  is covariantly natural in the representation.
+* {forward}`TauCeti.cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom`,
+  {forward}`TauCeti.groupCohomology_δ_comp_classifyingSpaceCohomologyIsoGroupCohomology_inv`: for
+  any short exact sequence of representations, the direct cohomology isomorphism carries
+  {name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`cohomologyδ` to
+  {name}`groupCohomology.δ`.
+* {forward}`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_hom_pullback`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyIsoGroupCohomology_inv_pullback`: naturality of the
+  direct cohomology isomorphism in the group and compatible coefficients.
+* {forward}`MonoidHom.classifyingSpaceLocalSystemPullbackIso_def`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyMap_eq_associatedCohomologyMap`: specialization of
+  {name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso` and
+  {name}`IsQuotientCoveringMap.associatedCohomologyMap` to
+  {name (full := TauCeti.isQuotientCoveringMap_classifyingSpaceProj)}`isQuotientCoveringMap_classifyingSpaceProj`.
+* {forward}`MonoidHom.classifyingSpaceCohomologyMap_naturality`,
+  {forward}`MonoidHom.cohomologyδ_comp_classifyingSpaceCohomologyMap`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyMap_id`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyMap_comp`,
+  {forward}`MonoidHom.classifyingSpaceCohomologyMap_id_hom`: coefficient naturality, connecting-map
+  compatibility, and functoriality of {forward}`MonoidHom.classifyingSpaceCohomologyMap`.
+* {forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left`,
+  {forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_left`,
+  {forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right`,
+  {forward}`TauCeti.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_right`: the
   dual-coefficient cohomological isomorphism is natural in the representation and in the module of
   values.
-* `MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality`,
-  `MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality`,
-  `MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_pullback`: the dual-coefficient
-  cohomological isomorphism is natural in the group and compatible coefficients.
-* `MonoidHom.classifyingSpaceTwistedCohomologyMap_id`,
-  `MonoidHom.classifyingSpaceTwistedCohomologyMap_comp`,
-  `MonoidHom.classifyingSpaceTwistedCohomologyMap_id_hom`: functoriality of the geometric
+* {forward}`MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality`,
+  {forward}`MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality`,
+  {forward}`MonoidHom.classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_pullback`: the
+  dual-coefficient cohomological isomorphism is natural in the group and compatible coefficients.
+* {forward}`MonoidHom.classifyingSpaceTwistedCohomologyMap_id`,
+  {forward}`MonoidHom.classifyingSpaceTwistedCohomologyMap_comp`,
+  {forward}`MonoidHom.classifyingSpaceTwistedCohomologyMap_id_hom`: functoriality of the geometric
   twisted-cohomology maps.
-* `TauCeti.twistedCohomologyBockstein_comp_classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom`:
-  for `k`-projective `A`, it carries the Bockstein homomorphism of twisted cohomology to the
+* {forward}`TauCeti.twistedCohomologyBockstein_comp_classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom`:
+  for $`k`-projective $`A`, it carries the Bockstein homomorphism of twisted cohomology to the
   connecting map of group cohomology.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -214,28 +239,29 @@ universe u
 
 variable (k : Type u) [CommRing k] {G : Type u} [Group G] (A : Rep.{u} k G)
 
-/-- The local coefficient system on Milnor's classifying space associated to a representation `A`
-of `G`: its fibre over `x` is `(A ⊗ k[π⁻¹ x])_G`, where `π` is the orbit map of the countable join,
-and transport along a path is induced by lifting it to the countable join. -/
+/-- The local coefficient system on Milnor's classifying space associated to a representation
+{lean}`A` of {lean}`G`: its fibre over $`x` is $`(A \otimes k[\pi^{-1} x])_G`, where $`\pi` is the
+orbit map of the countable join, and transport along a path is induced by lifting it to the
+countable join. -/
 abbrev classifyingSpaceLocalSystem : LocalCoefficientSystem k (TopCat.of (classifyingSpace G)) :=
   IsQuotientCoveringMap.associatedLocalSystem (E := TopCat.of (universalGSpace G))
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k A
 
-/-- **The homology of the classifying space with local coefficients is group homology**: for
-every group `G` and every representation `A` of `G` over a commutative ring `k`, the homology
-`Hₙ(BG; A)` of Milnor's classifying space with coefficients in the local system associated to `A`
-is Mathlib's group homology `Hₙ(G, A)`. It comes from the free resolution of `k` by the singular
-chains of `universalGSpace G`. -/
+/-- *The homology of the classifying space with local coefficients is group homology*: for every
+group {lean}`G` and every representation {lean}`A` of {lean}`G` over a commutative ring {lean}`k`,
+the homology $`H_n(BG; A)` of Milnor's classifying space with coefficients in the local system
+associated to {lean}`A` is Mathlib's group homology $`H_n(G, A)`. It comes from the free resolution
+of {lean}`k` by the singular chains of {lean}`universalGSpace G`. -/
 def classifyingSpaceTwistedHomologyIsoGroupHomology (n : ℕ) :
     twistedHomology.{u, u, u} (classifyingSpaceLocalSystem k A) n ≅ groupHomology A n :=
   IsQuotientCoveringMap.twistedHomologyIsoGroupHomology (E := TopCat.of (universalGSpace G))
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k A n
 
-/-- `classifyingSpaceTwistedHomologyIsoGroupHomology` specializes
-`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology` to
-`isQuotientCoveringMap_classifyingSpaceProj`. -/
+/-- {name}`classifyingSpaceTwistedHomologyIsoGroupHomology` specializes
+{name}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology` to
+{name}`isQuotientCoveringMap_classifyingSpaceProj`. -/
 theorem classifyingSpaceTwistedHomologyIsoGroupHomology_def (n : ℕ) :
     classifyingSpaceTwistedHomologyIsoGroupHomology k A n =
       IsQuotientCoveringMap.twistedHomologyIsoGroupHomology (E := TopCat.of (universalGSpace G))
@@ -243,20 +269,21 @@ theorem classifyingSpaceTwistedHomologyIsoGroupHomology_def (n : ℕ) :
         (isQuotientCoveringMap_classifyingSpaceProj G) k A n :=
   (rfl)
 
-/-- **The cohomology of the classifying space with local coefficients in a representation is group
-cohomology**: for every group `G` and every representation `A` of `G` over a commutative ring `k`,
-the direct cohomology `Hⁿ(BG; A)` of Milnor's classifying space with coefficients in the local
-system associated to `A` is Mathlib's group cohomology `Hⁿ(G, A)` of `A` itself. It comes from the
-free resolution of `k` by the singular chains of `universalGSpace G`. -/
+/-- *The cohomology of the classifying space with local coefficients in a representation is group
+cohomology*: for every group {lean}`G` and every representation {lean}`A` of {lean}`G` over a
+commutative ring {lean}`k`, the direct cohomology $`H^n(BG; A)` of Milnor's classifying space with
+coefficients in the local system associated to {lean}`A` is Mathlib's group cohomology $`H^n(G, A)`
+of {lean}`A` itself. It comes from the free resolution of {lean}`k` by the singular chains of
+{lean}`universalGSpace G`. -/
 def classifyingSpaceCohomologyIsoGroupCohomology (n : ℕ) :
     (classifyingSpaceLocalSystem k A).cohomology n ≅ groupCohomology A n :=
   IsQuotientCoveringMap.cohomologyIsoGroupCohomology (E := TopCat.of (universalGSpace G))
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k A n
 
-/-- `classifyingSpaceCohomologyIsoGroupCohomology` specializes
-`IsQuotientCoveringMap.cohomologyIsoGroupCohomology` to
-`isQuotientCoveringMap_classifyingSpaceProj`. -/
+/-- {name}`classifyingSpaceCohomologyIsoGroupCohomology` specializes
+{name}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology` to
+{name}`isQuotientCoveringMap_classifyingSpaceProj`. -/
 theorem classifyingSpaceCohomologyIsoGroupCohomology_def (n : ℕ) :
     classifyingSpaceCohomologyIsoGroupCohomology k A n =
       IsQuotientCoveringMap.cohomologyIsoGroupCohomology (E := TopCat.of (universalGSpace G))
@@ -266,12 +293,13 @@ theorem classifyingSpaceCohomologyIsoGroupCohomology_def (n : ℕ) :
 
 variable (N : Type u) [AddCommGroup N] [Module k N]
 
-/-- **The cohomology of the classifying space with local coefficients is group cohomology**: for
-every group `G`, every representation `A` of `G` over a commutative ring `k` and every `k`-module
-`N`, the cohomology `Hⁿ(BG; A, N)` of Milnor's classifying space with coefficients in the local
-system associated to `A` and values in `N` is Mathlib's group cohomology `Hⁿ(G, Homₖ(A, N))` of
-the internal hom into the trivial representation `N`. It comes from the free resolution of `k` by
-the singular chains of `universalGSpace G`. -/
+/-- *The cohomology of the classifying space with local coefficients is group cohomology*: for every
+group {lean}`G`, every representation {lean}`A` of {lean}`G` over a commutative ring {lean}`k` and
+every {lean}`k`-module {lean}`N`, the cohomology $`H^n(BG; A, N)` of Milnor's classifying space with
+coefficients in the local system associated to {lean}`A` and values in {lean}`N` is Mathlib's group
+cohomology $`H^n(G, \operatorname{Hom}_k(A, N))` of the internal hom into the trivial representation
+{lean}`N`. It comes from the free resolution of {lean}`k` by the singular chains of
+{lean}`universalGSpace G`. -/
 def classifyingSpaceTwistedCohomologyIsoGroupCohomology (n : ℕ) :
     (classifyingSpaceLocalSystem k A).twistedCohomology k (ModuleCat.of k N) n ≅
       groupCohomology ((Rep.ihom A).obj (Rep.trivial k G N)) n :=
@@ -279,8 +307,8 @@ def classifyingSpaceTwistedCohomologyIsoGroupCohomology (n : ℕ) :
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k A N n
 
-/-- `classifyingSpaceTwistedCohomologyIsoGroupCohomology` specializes
-`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology` to the orbit map of Milnor's
+/-- {name}`classifyingSpaceTwistedCohomologyIsoGroupCohomology` specializes
+{name}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology` to the orbit map of Milnor's
 countable join. -/
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_def (n : ℕ) :
     classifyingSpaceTwistedCohomologyIsoGroupCohomology k A N n =
@@ -292,19 +320,19 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_def (n : ℕ) :
 variable {k A} {A' : Rep.{u} k G}
 
 /-- The morphism of local coefficient systems on Milnor's classifying space induced by a morphism
-of representations `f : A ⟶ A'`: on the fibre over `x` it is the map
-`(A ⊗ k[π⁻¹ x])_G ⟶ (A' ⊗ k[π⁻¹ x])_G` induced by `f`. -/
+of representations $`f : A \longrightarrow A'`: on the fibre over $`x` it is the map
+$`(A \otimes k[\pi^{-1} x])_G \longrightarrow (A' \otimes k[\pi^{-1} x])_G` induced by {lean}`f`. -/
 abbrev classifyingSpaceLocalSystemMap (f : A ⟶ A') :
     classifyingSpaceLocalSystem k A ⟶ classifyingSpaceLocalSystem k A' :=
   IsQuotientCoveringMap.associatedLocalSystemMap (E := TopCat.of (universalGSpace G))
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k f
 
-/-- **The homology of the classifying space with local coefficients is naturally group
-homology**: for a morphism of representations `f : A ⟶ A'`, the identifications
-`Hₙ(BG; A) ≅ Hₙ(G, A)` and `Hₙ(BG; A') ≅ Hₙ(G, A')` carry the map on twisted homology induced by
-`TauCeti.classifyingSpaceLocalSystemMap k f` to Mathlib's map
-`groupHomology.map (MonoidHom.id G) f`. -/
+/-- *The homology of the classifying space with local coefficients is naturally group homology*: for
+a morphism of representations $`f : A \longrightarrow A'`, the identifications
+$`H_n(BG; A) \cong H_n(G, A)` and $`H_n(BG; A') \cong H_n(G, A')` carry the map on twisted homology
+induced by {lean}`TauCeti.classifyingSpaceLocalSystemMap (k := k) f` to Mathlib's map
+{lean}`groupHomology.map (MonoidHom.id G) f`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality (f : A ⟶ A') (n : ℕ) :
     twistedHomologyCoefficientMap.{u, u, u} (classifyingSpaceLocalSystemMap f) n ≫
@@ -329,11 +357,11 @@ theorem classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality (f : A �
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k f n
 
-/-- **The direct cohomology of the classifying space with local coefficients is naturally group
-cohomology**: for a morphism of representations `f : A ⟶ A'`, the identifications
-`Hⁿ(BG; A) ≅ Hⁿ(G, A)` and `Hⁿ(BG; A') ≅ Hⁿ(G, A')` carry the map on cohomology induced by
-`TauCeti.classifyingSpaceLocalSystemMap f` to Mathlib's map
-`groupCohomology.map (MonoidHom.id G) f`. -/
+/-- *The direct cohomology of the classifying space with local coefficients is naturally group
+cohomology*: for a morphism of representations $`f : A \longrightarrow A'`, the identifications
+$`H^n(BG; A) \cong H^n(G, A)` and $`H^n(BG; A') \cong H^n(G, A')` carry the map on cohomology
+induced by {lean}`TauCeti.classifyingSpaceLocalSystemMap f` to Mathlib's map
+{lean}`groupCohomology.map (MonoidHom.id G) f`. -/
 @[reassoc]
 theorem classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality (f : A ⟶ A') (n : ℕ) :
     cohomologyCoefficientMap (classifyingSpaceLocalSystemMap f) n ≫
@@ -360,8 +388,9 @@ theorem classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality (f : A ⟶ A
 
 variable (k G) in
 /-- The local coefficient systems on Milnor's classifying space associated to representations of
-`G`, as a functor of the representation: it sends `A` to `TauCeti.classifyingSpaceLocalSystem k A`
-and a morphism `f` to `TauCeti.classifyingSpaceLocalSystemMap f`. -/
+{lean}`G`, as a functor of the representation: it sends $`A` to
+{name}`TauCeti.classifyingSpaceLocalSystem` applied to {lean}`k` and $`A`, and a morphism $`f` to
+{name}`TauCeti.classifyingSpaceLocalSystemMap` applied to $`f`. -/
 abbrev classifyingSpaceLocalSystemFunctor :
     Rep.{u} k G ⥤ LocalCoefficientSystem k (TopCat.of (classifyingSpace G)) :=
   IsQuotientCoveringMap.associatedLocalSystemFunctor (E := TopCat.of (universalGSpace G))
@@ -393,7 +422,7 @@ instance : Limits.PreservesFiniteColimits (classifyingSpaceLocalSystemFunctor k 
 
 variable {X : ShortComplex (Rep.{u} k G)}
 
-/-- A short exact sequence of representations of `G` gives a short exact sequence of the
+/-- A short exact sequence of representations of {lean}`G` gives a short exact sequence of the
 associated local coefficient systems on Milnor's classifying space. -/
 theorem shortExact_map_classifyingSpaceLocalSystemFunctor (hX : X.ShortExact) :
     (X.map (classifyingSpaceLocalSystemFunctor k G)).ShortExact :=
@@ -402,11 +431,12 @@ theorem shortExact_map_classifyingSpaceLocalSystemFunctor (hX : X.ShortExact) :
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k hX
 
-/-- **The homology of the classifying space with local coefficients respects the long exact
-sequences**: for a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of `G`, the
-identifications `Hₙ(BG; Xᵢ) ≅ Hₙ(G, Xᵢ)` carry the coefficient connecting map
-`Hₙ(BG; X₃) ⟶ Hₘ(BG; X₁)`, `m + 1 = n`, of the short exact sequence of associated local systems to
-Mathlib's connecting map `groupHomology.δ`. -/
+/-- *The homology of the classifying space with local coefficients respects the long exact
+sequences*: for a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of {lean}`G`, the identifications $`H_n(BG; X_i) \cong H_n(G, X_i)` carry the
+coefficient connecting map $`H_n(BG; X_3) \longrightarrow H_m(BG; X_1)`, $`m + 1 = n`, of the short
+exact sequence of associated local systems to Mathlib's connecting map {name}`groupHomology.δ`. -/
 @[reassoc]
 theorem twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_hom
     (hX : X.ShortExact) (n m : ℕ) (h : m + 1 = n) :
@@ -419,11 +449,12 @@ theorem twistedHomologyδ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_h
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k hX n m h
 
-/-- **The homology of the classifying space with local coefficients respects the long exact
-sequences**, inverse form: for a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations
-of `G`, the inverses of the identifications `Hₙ(BG; Xᵢ) ≅ Hₙ(G, Xᵢ)` carry Mathlib's connecting
-map `groupHomology.δ` to the coefficient connecting map of the short exact sequence of associated
-local systems. -/
+/-- *The homology of the classifying space with local coefficients respects the long exact
+sequences*, inverse form: for a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of {lean}`G`, the inverses of the identifications $`H_n(BG; X_i) \cong H_n(G, X_i)`
+carry Mathlib's connecting map {name}`groupHomology.δ` to the coefficient connecting map of the
+short exact sequence of associated local systems. -/
 @[reassoc]
 theorem groupHomology_δ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_inv
     (hX : X.ShortExact) (n m : ℕ) (h : m + 1 = n) :
@@ -435,11 +466,13 @@ theorem groupHomology_δ_comp_classifyingSpaceTwistedHomologyIsoGroupHomology_in
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k hX n m h
 
-/-- **The direct cohomology of the classifying space with local coefficients respects the
-coefficient long exact sequences**: for any short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of
-representations of `G` (with no projectivity or flatness assumption), the identifications
-`Hⁿ(BG; Xᵢ) ≅ Hⁿ(G, Xᵢ)` carry the geometric connecting map `cohomologyδ` of the associated short
-exact sequence of local systems to Mathlib's `groupCohomology.δ`. -/
+/-- *The direct cohomology of the classifying space with local coefficients respects the coefficient
+long exact sequences*: for any short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of {lean}`G` (with no projectivity or flatness assumption), the identifications
+$`H^n(BG; X_i) \cong H^n(G, X_i)` carry the geometric connecting map
+{name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`cohomologyδ` of the associated
+short exact sequence of local systems to Mathlib's {name}`groupCohomology.δ`. -/
 @[reassoc]
 theorem cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom
     (hX : X.ShortExact) (n m : ℕ) (h : n + 1 = m := by lia) :
@@ -452,9 +485,10 @@ theorem cohomologyδ_comp_classifyingSpaceCohomologyIsoGroupCohomology_hom
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k hX n m h
 
-/-- **The direct cohomology of the classifying space with local coefficients respects the
-coefficient long exact sequences**, inverse form: for any short exact sequence of representations of
-`G`, the inverses of `Hⁿ(BG; Xᵢ) ≅ Hⁿ(G, Xᵢ)` carry `groupCohomology.δ` to `cohomologyδ`. -/
+/-- *The direct cohomology of the classifying space with local coefficients respects the coefficient
+long exact sequences*, inverse form: for any short exact sequence of representations of {lean}`G`,
+the inverses of $`H^n(BG; X_i) \cong H^n(G, X_i)` carry {name}`groupCohomology.δ` to
+{name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`cohomologyδ`. -/
 @[reassoc]
 theorem groupCohomology_δ_comp_classifyingSpaceCohomologyIsoGroupCohomology_inv
     (hX : X.ShortExact) (n m : ℕ) (h : n + 1 = m := by lia) :
@@ -467,12 +501,13 @@ theorem groupCohomology_δ_comp_classifyingSpaceCohomologyIsoGroupCohomology_inv
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k hX n m h
 
-/-- **The cohomology of the classifying space with local coefficients is naturally group
-cohomology, in the representation**: for a morphism of representations `f : A ⟶ A'`, the
-identifications `Hⁿ(BG; A', N) ≅ Hⁿ(G, Homₖ(A', N))` and `Hⁿ(BG; A, N) ≅ Hⁿ(G, Homₖ(A, N))` carry
-the map on twisted cohomology induced by `TauCeti.classifyingSpaceLocalSystemMap f` to Mathlib's
-map `groupCohomology.map (MonoidHom.id G)` induced by precomposition with `f`,
-`Homₖ(A', N) ⟶ Homₖ(A, N)`. -/
+/-- *The cohomology of the classifying space with local coefficients is naturally group cohomology,
+in the representation*: for a morphism of representations $`f : A \longrightarrow A'`, the
+identifications $`H^n(BG; A', N) \cong H^n(G, \operatorname{Hom}_k(A', N))` and
+$`H^n(BG; A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` carry the map on twisted cohomology
+induced by {lean}`TauCeti.classifyingSpaceLocalSystemMap f` to Mathlib's map
+{name}`groupCohomology.map` along {lean}`MonoidHom.id G` induced by precomposition with {lean}`f`,
+$`\operatorname{Hom}_k(A', N) \longrightarrow \operatorname{Hom}_k(A, N)`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left (f : A ⟶ A')
     (n : ℕ) :
@@ -485,9 +520,10 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_left 
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k N f n
 
-/-- The inverse identifications `Hⁿ(G, Homₖ(A, N)) ≅ Hⁿ(BG; A, N)` carry Mathlib's map
-`groupCohomology.map (MonoidHom.id G)` induced by precomposition with a morphism of representations
-`f : A ⟶ A'` to the map on twisted cohomology induced by `TauCeti.classifyingSpaceLocalSystemMap f`.
+/-- The inverse identifications $`H^n(G, \operatorname{Hom}_k(A, N)) \cong H^n(BG; A, N)` carry
+Mathlib's map {name}`groupCohomology.map` along {lean}`MonoidHom.id G` induced by precomposition
+with a morphism of representations $`f : A \longrightarrow A'` to the map on twisted cohomology
+induced by {lean}`TauCeti.classifyingSpaceLocalSystemMap f`.
 -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_left (f : A ⟶ A')
@@ -505,12 +541,13 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_left 
 
 variable (A) {N} {N' : Type u} [AddCommGroup N'] [Module k N']
 
-/-- **The cohomology of the classifying space with local coefficients is naturally group
-cohomology, in the module of values**: for a `k`-linear map `g : N →ₗ[k] N'`, the identifications
-`Hⁿ(BG; A, N) ≅ Hⁿ(G, Homₖ(A, N))` and `Hⁿ(BG; A, N') ≅ Hⁿ(G, Homₖ(A, N'))` carry the map on
-twisted cohomology given by postcomposing cochains with `g` to Mathlib's map
-`groupCohomology.map (MonoidHom.id G)` induced by the map `Homₖ(A, N) ⟶ Homₖ(A, N')` of internal
-homs. -/
+/-- *The cohomology of the classifying space with local coefficients is naturally group cohomology,
+in the module of values*: for a {lean}`k`-linear map {lean}`g : N →ₗ[k] N'`, the identifications
+$`H^n(BG; A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` and
+$`H^n(BG; A, N') \cong H^n(G, \operatorname{Hom}_k(A, N'))` carry the map on twisted cohomology
+given by postcomposing cochains with {lean}`g` to Mathlib's map {name}`groupCohomology.map` along
+{lean}`MonoidHom.id G` induced by the map
+$`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')` of internal homs. -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right
     (g : N →ₗ[k] N') (n : ℕ) :
@@ -525,9 +562,10 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality_right
     (p := TopCat.ofHom ⟨classifyingSpaceProj G, continuous_classifyingSpaceProj G⟩)
     (isQuotientCoveringMap_classifyingSpaceProj G) k A N g n
 
-/-- The inverse identifications `Hⁿ(G, Homₖ(A, N)) ≅ Hⁿ(BG; A, N)` carry Mathlib's map
-`groupCohomology.map (MonoidHom.id G)` induced by a `k`-linear map `g : N →ₗ[k] N'` of values to the
-map on twisted cohomology given by postcomposing cochains with `g`. -/
+/-- The inverse identifications $`H^n(G, \operatorname{Hom}_k(A, N)) \cong H^n(BG; A, N)` carry
+Mathlib's map {name}`groupCohomology.map` along {lean}`MonoidHom.id G` induced by a {lean}`k`-linear
+map {lean}`g : N →ₗ[k] N'` of values to the map on twisted cohomology given by postcomposing
+cochains with {lean}`g`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_right
     (g : N →ₗ[k] N') (n : ℕ) :
@@ -544,7 +582,7 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality_right
   exact (Iso.inv_hom_id_assoc _ _).symm
 
 /-- The fibres of the local system on the classifying space associated to a representation whose
-underlying module is projective over `k` are projective. -/
+underlying module is projective over {lean}`k` are projective. -/
 -- Instance search does not find `IsQuotientCoveringMap.projective_associatedLocalSystem_obj`
 -- through the abbreviation `classifyingSpaceLocalSystem`, whose quotient covering is bundled with
 -- `TopCat.of`, so the instance is registered for the abbreviation as well.
@@ -552,13 +590,16 @@ instance [Module.Projective k A] (x : FundamentalGroupoid (TopCat.of (classifyin
     Projective ((classifyingSpaceLocalSystem k A).obj x) :=
   IsQuotientCoveringMap.projective_associatedLocalSystem_obj _ k A x
 
-/-- **The cohomology of the classifying space with local coefficients is group cohomology,
-compatibly with the long exact sequences in the module of values**: for a representation `A` of
-`G` whose underlying module is projective over `k` and a short exact sequence
-`0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` of `k`-modules, the identifications `Hⁿ(BG; A, Nᵢ) ≅ Hⁿ(G, Homₖ(A, Nᵢ))`
-carry the Bockstein homomorphism `Hⁿ(BG; A, N₃) ⟶ Hᵐ(BG; A, N₁)`, `n + 1 = m`, of twisted
-cohomology to Mathlib's connecting map `groupCohomology.δ` of the short exact sequence of
-representations `0 ⟶ Homₖ(A, N₁) ⟶ Homₖ(A, N₂) ⟶ Homₖ(A, N₃) ⟶ 0`. -/
+/-- *The cohomology of the classifying space with local coefficients is group cohomology, compatibly
+with the long exact sequences in the module of values*: for a representation {lean}`A` of {lean}`G`
+whose underlying module is projective over {lean}`k` and a short exact sequence
+$`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` of
+{lean}`k`-modules, the identifications $`H^n(BG; A, N_i) \cong H^n(G, \operatorname{Hom}_k(A, N_i))`
+carry the Bockstein homomorphism $`H^n(BG; A, N_3) \longrightarrow H^m(BG; A, N_1)`, $`n + 1 = m`,
+of twisted cohomology to Mathlib's connecting map {name}`groupCohomology.δ` of the short exact
+sequence of representations
+$`0 \longrightarrow \operatorname{Hom}_k(A, N_1) \longrightarrow \operatorname{Hom}_k(A, N_2) \longrightarrow \operatorname{Hom}_k(A, N_3) \longrightarrow 0`.
+-/
 @[reassoc]
 theorem twistedCohomologyBockstein_comp_classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom
     [Module.Projective k A] {S : ShortComplex (ModuleCat.{u} k)} (hS : S.ShortExact) (n m : ℕ)
@@ -586,7 +627,7 @@ variable {G H K : Type u} [Group G] [Group H] [Group K]
   {A : Rep.{u} k G} {D : Rep.{u} k H}
 
 /-- A group homomorphism and a compatible coefficient map induce a map from the associated
-local system on `BG` to the pullback of the associated local system on `BH`. -/
+local system on $`BG` to the pullback of the associated local system on $`BH`. -/
 abbrev classifyingSpaceLocalSystemMapOver (ξ : A ⟶ Rep.res φ D) :
     classifyingSpaceLocalSystem k A ⟶
       (LocalCoefficientSystem.pullback φ.classifyingSpaceMap).obj
@@ -596,10 +637,10 @@ abbrev classifyingSpaceLocalSystemMapOver (ξ : A ⟶ Rep.res φ D) :
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) ξ
 
-/-- **Pullback of associated local systems on classifying spaces**: pulling the local coefficient
-system on `BH` associated to an `H`-representation `D` back along `MonoidHom.classifyingSpaceMap φ`
-identifies it canonically with the local coefficient system on `BG` associated to the restricted
-representation `Rep.res φ D`. -/
+/-- *Pullback of associated local systems on classifying spaces*: pulling the local coefficient
+system on $`BH` associated to an {lean}`H`-representation {lean}`D` back along
+{lean}`MonoidHom.classifyingSpaceMap φ` identifies it canonically with the local coefficient system
+on $`BG` associated to the restricted representation {lean}`Rep.res φ D`. -/
 def classifyingSpaceLocalSystemPullbackIso (D : Rep.{u} k H) :
     classifyingSpaceLocalSystem k (Rep.res φ D) ≅
       (LocalCoefficientSystem.pullback φ.classifyingSpaceMap).obj
@@ -614,9 +655,9 @@ def classifyingSpaceLocalSystemPullbackIso (D : Rep.{u} k H) :
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D
 
-/-- `classifyingSpaceLocalSystemPullbackIso` specializes
-`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso` to
-`isQuotientCoveringMap_classifyingSpaceProj`. -/
+/-- {name}`classifyingSpaceLocalSystemPullbackIso` specializes
+{name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso` to
+{name}`isQuotientCoveringMap_classifyingSpaceProj`. -/
 theorem classifyingSpaceLocalSystemPullbackIso_def (D : Rep.{u} k H) :
     φ.classifyingSpaceLocalSystemPullbackIso k D =
       IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso
@@ -630,8 +671,8 @@ theorem classifyingSpaceLocalSystemPullbackIso_def (D : Rep.{u} k H) :
         (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D :=
   (rfl)
 
-/-- The forward morphism of `classifyingSpaceLocalSystemPullbackIso` is
-`classifyingSpaceLocalSystemMapOver` for the identity of `Rep.res φ D`. -/
+/-- The forward morphism of {name}`classifyingSpaceLocalSystemPullbackIso` is
+{name}`classifyingSpaceLocalSystemMapOver` for the identity of {lean}`Rep.res φ D`. -/
 @[simp]
 theorem classifyingSpaceLocalSystemPullbackIso_hom (D : Rep.{u} k H) :
     (φ.classifyingSpaceLocalSystemPullbackIso k D).hom =
@@ -647,8 +688,8 @@ theorem classifyingSpaceLocalSystemPullbackIso_hom (D : Rep.{u} k H) :
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D
 
 /-- Every change-of-groups morphism of classifying-space local systems factors as the fixed-group
-coefficient morphism `classifyingSpaceLocalSystemMap ξ` followed by
-`classifyingSpaceLocalSystemPullbackIso`. -/
+coefficient morphism {lean}`classifyingSpaceLocalSystemMap ξ` followed by
+{name}`classifyingSpaceLocalSystemPullbackIso`. -/
 theorem classifyingSpaceLocalSystemMapOver_eq (ξ : A ⟶ Rep.res φ D) :
     φ.classifyingSpaceLocalSystemMapOver k ξ =
       classifyingSpaceLocalSystemMap ξ ≫ (φ.classifyingSpaceLocalSystemPullbackIso k D).hom :=
@@ -662,8 +703,8 @@ theorem classifyingSpaceLocalSystemMapOver_eq (ξ : A ⟶ Rep.res φ D) :
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) ξ
 
-/-- The geometric change-of-group map `Hₙ(BG; A) ⟶ Hₙ(BH; D)`: change coefficients by `ξ`
-and then push forward along the strictly functorial map of classifying spaces. -/
+/-- The geometric change-of-group map $`H_n(BG; A) \longrightarrow H_n(BH; D)`: change coefficients
+by {lean}`ξ` and then push forward along the strictly functorial map of classifying spaces. -/
 def classifyingSpaceTwistedHomologyMap (ξ : A ⟶ Rep.res φ D) (n : ℕ) :
     twistedHomology.{u, u, u} (classifyingSpaceLocalSystem k A) n ⟶
       twistedHomology.{u, u, u} (classifyingSpaceLocalSystem k D) n :=
@@ -678,9 +719,10 @@ theorem classifyingSpaceTwistedHomologyMap_def (ξ : A ⟶ Rep.res φ D) (n : �
           (classifyingSpaceLocalSystem k D) n :=
   (rfl)
 
-/-- **The local-coefficient homology comparison is natural in the group.** The geometric map
-induced by `φ` and `ξ` corresponds to Mathlib's change-of-group map `groupHomology.map φ ξ`.
-In particular this applies to restriction of any `H`-module along any homomorphism `G →* H`. -/
+/-- *The local-coefficient homology comparison is natural in the group.* The geometric map induced
+by {lean}`φ` and {lean}`ξ` corresponds to Mathlib's change-of-group map
+{lean}`groupHomology.map φ ξ`. In particular this applies to restriction of any {lean}`H`-module
+along any homomorphism {lean}`G →* H`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality
     (ξ : A ⟶ Rep.res φ D) (n : ℕ) :
@@ -713,9 +755,10 @@ theorem classifyingSpaceTwistedHomologyIsoGroupHomology_inv_naturality
   rw [Iso.comp_inv_eq, Category.assoc,
     classifyingSpaceTwistedHomologyIsoGroupHomology_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- Pushing twisted homology forward along `MonoidHom.classifyingSpaceMap φ` from the pulled-back
-local system `(φ.classifyingSpaceMap)^* L_D` corresponds, via
-`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to `groupHomology.map φ (𝟙 (Rep.res φ D))`. -/
+/-- Pushing twisted homology forward along {lean}`MonoidHom.classifyingSpaceMap φ` from the
+pulled-back local system $`\operatorname{classifyingSpaceMap}(\varphi)^* L_D` corresponds, via
+{name}`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to
+{lean}`groupHomology.map φ (𝟙 (Rep.res φ D))`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedHomologyIsoGroupHomology_hom_pullback (D : Rep.{u} k H) (n : ℕ) :
     twistedHomologyMap.{u, u, u} (TopCat.ofHom φ.classifyingSpaceMap)
@@ -735,8 +778,10 @@ theorem classifyingSpaceTwistedHomologyIsoGroupHomology_hom_pullback (D : Rep.{u
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D n
 
-/-- The geometric change-of-group map `Hⁿ(BH; D, N) ⟶ Hⁿ(BG; A, N)` on twisted cohomology: pull
-back along the strictly functorial map of classifying spaces and then change coefficients by `ξ`. -/
+/-- The geometric change-of-group map $`H^n(BH; D, N) \longrightarrow H^n(BG; A, N)` on twisted
+cohomology: pull back along the strictly functorial map of classifying spaces and then change
+coefficients by {lean}`ξ`.
+-/
 def classifyingSpaceTwistedCohomologyMap (N : Type u) [AddCommGroup N] [Module k N]
     (ξ : A ⟶ Rep.res φ D) (n : ℕ) :
     (classifyingSpaceLocalSystem k D).twistedCohomology k (ModuleCat.of k N) n ⟶
@@ -757,9 +802,9 @@ theorem classifyingSpaceTwistedCohomologyMap_def (N : Type u) [AddCommGroup N] [
           (φ.classifyingSpaceLocalSystemMapOver k ξ) n :=
   (rfl)
 
-/-- **The local-coefficient cohomology comparison is natural in the group.** The geometric map
-induced by `φ` and `ξ` corresponds to Mathlib's change-of-group map
-`groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`. -/
+/-- *The local-coefficient cohomology comparison is natural in the group.* The geometric map
+induced by {lean}`φ` and {lean}`ξ` corresponds to Mathlib's change-of-group map
+{lean}`groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality
     (N : Type u) [AddCommGroup N] [Module k N] (ξ : A ⟶ Rep.res φ D) (n : ℕ) :
@@ -789,9 +834,9 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_naturality
   rw [Iso.comp_inv_eq, Category.assoc,
     classifyingSpaceTwistedCohomologyIsoGroupCohomology_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- Pulling twisted cohomology back along `MonoidHom.classifyingSpaceMap φ` corresponds, via
-`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to
-`groupCohomology.map φ (φ.ihomTrivialPrecomp N (𝟙 (Rep.res φ D)))`. -/
+/-- Pulling twisted cohomology back along {lean}`MonoidHom.classifyingSpaceMap φ` corresponds, via
+{name}`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to
+{lean}`groupCohomology.map φ (φ.ihomTrivialPrecomp N (𝟙 (Rep.res φ D)))`. -/
 @[reassoc]
 theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_pullback
     (D : Rep.{u} k H) (N : Type u) [AddCommGroup N] [Module k N] (n : ℕ) :
@@ -812,9 +857,10 @@ theorem classifyingSpaceTwistedCohomologyIsoGroupCohomology_inv_pullback
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D n
 
-/-- The geometric change-of-group map `Hⁿ(BH; D) ⟶ Hⁿ(BG; A)` on direct local-coefficient
-cohomology: pull cohomology back along `MonoidHom.classifyingSpaceMap φ`, identify the pulled-back
-local system with `classifyingSpaceLocalSystem k (Rep.res φ D)`, and apply `ξ`. -/
+/-- The geometric change-of-group map $`H^n(BH; D) \longrightarrow H^n(BG; A)` on direct
+local-coefficient cohomology: pull cohomology back along {lean}`MonoidHom.classifyingSpaceMap φ`,
+identify the pulled-back local system with {lean}`classifyingSpaceLocalSystem k (Rep.res φ D)`, and
+apply {lean}`ξ`. -/
 def classifyingSpaceCohomologyMap (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     (classifyingSpaceLocalSystem k D).cohomology n ⟶
       (classifyingSpaceLocalSystem k A).cohomology n :=
@@ -823,7 +869,7 @@ def classifyingSpaceCohomologyMap (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
       ((φ.classifyingSpaceLocalSystemPullbackIso k D).inv ≫ classifyingSpaceLocalSystemMap ξ) n
 
 /-- The geometric change-of-group map on direct cohomology is pullback along
-`φ.classifyingSpaceMap` followed by the base-change and coefficient maps of local systems. -/
+{lean}`φ.classifyingSpaceMap` followed by the base-change and coefficient maps of local systems. -/
 theorem classifyingSpaceCohomologyMap_def (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     φ.classifyingSpaceCohomologyMap k ξ n =
       cohomologyPullback (TopCat.ofHom φ.classifyingSpaceMap)
@@ -833,8 +879,9 @@ theorem classifyingSpaceCohomologyMap_def (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
             classifyingSpaceLocalSystemMap ξ) n :=
   (rfl)
 
-/-- `classifyingSpaceCohomologyMap` specializes `IsQuotientCoveringMap.associatedCohomologyMap` to
-`isQuotientCoveringMap_classifyingSpaceProj`. -/
+/-- {name}`classifyingSpaceCohomologyMap` specializes
+{name}`IsQuotientCoveringMap.associatedCohomologyMap` to
+{name}`isQuotientCoveringMap_classifyingSpaceProj`. -/
 theorem classifyingSpaceCohomologyMap_eq_associatedCohomologyMap
     (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     φ.classifyingSpaceCohomologyMap k ξ n =
@@ -850,9 +897,9 @@ theorem classifyingSpaceCohomologyMap_eq_associatedCohomologyMap
   rw [classifyingSpaceCohomologyMap_def, IsQuotientCoveringMap.associatedCohomologyMap_def,
     classifyingSpaceLocalSystemPullbackIso_def]
 
-/-- **The direct local-coefficient cohomology comparison is natural in the group.** The geometric
-map induced by `φ : G →* H` and `ξ : Rep.res φ D ⟶ A` corresponds to Mathlib's change-of-group map
-`groupCohomology.map φ ξ`. -/
+/-- *The direct local-coefficient cohomology comparison is natural in the group.* The geometric map
+induced by {lean}`φ : G →* H` and {lean}`ξ : Rep.res φ D ⟶ A` corresponds to Mathlib's
+change-of-group map {lean}`groupCohomology.map φ ξ`. -/
 @[reassoc]
 theorem classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality
     (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
@@ -882,8 +929,9 @@ theorem classifyingSpaceCohomologyIsoGroupCohomology_inv_naturality
   rw [Iso.comp_inv_eq, Category.assoc,
     classifyingSpaceCohomologyIsoGroupCohomology_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- Pulling direct cohomology back along `MonoidHom.classifyingSpaceMap φ` corresponds, via
-`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to `groupCohomology.map φ (𝟙 (Rep.res φ D))`. -/
+/-- Pulling direct cohomology back along {lean}`MonoidHom.classifyingSpaceMap φ` corresponds, via
+{name}`MonoidHom.classifyingSpaceLocalSystemPullbackIso`, to
+{lean}`groupCohomology.map φ (𝟙 (Rep.res φ D))`. -/
 @[reassoc]
 theorem classifyingSpaceCohomologyIsoGroupCohomology_hom_pullback (D : Rep.{u} k H) (n : ℕ) :
     cohomologyPullback (TopCat.ofHom φ.classifyingSpaceMap) (classifyingSpaceLocalSystem k D) n ≫
@@ -920,9 +968,9 @@ theorem classifyingSpaceCohomologyIsoGroupCohomology_inv_pullback (D : Rep.{u} k
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) D n
 
-/-- `classifyingSpaceCohomologyMap` is natural with respect to compatible morphisms of
-coefficient representations: if `ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced maps on
-direct local-coefficient cohomology commute with `cohomologyCoefficientMap`. -/
+/-- {name}`classifyingSpaceCohomologyMap` is natural with respect to compatible morphisms of
+coefficient representations: if {lean}`ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced
+maps on direct local-coefficient cohomology commute with {name}`cohomologyCoefficientMap`. -/
 @[reassoc]
 theorem classifyingSpaceCohomologyMap_naturality
     {D₁ D₂ : Rep.{u} k H} {A₁ A₂ : Rep.{u} k G}
@@ -945,8 +993,8 @@ theorem classifyingSpaceCohomologyMap_naturality
     (fun g x ↦ φ.universalGSpaceMap_smul g x) (TopCat.ofHom φ.classifyingSpaceMap)
     (ConcreteCategory.hom_ext _ _ fun x ↦ φ.classifyingSpaceMap_proj x) β α ξ₁ ξ₂ hcomm n
 
-/-- **The geometric connecting map of direct local-coefficient cohomology on classifying spaces
-commutes with change of groups.** -/
+/-- *The geometric connecting map of direct local-coefficient cohomology on classifying spaces
+commutes with change of groups.* -/
 @[reassoc]
 theorem cohomologyδ_comp_classifyingSpaceCohomologyMap
     {Y : ShortComplex (Rep.{u} k H)} {X : ShortComplex (Rep.{u} k G)}

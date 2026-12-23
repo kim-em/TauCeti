@@ -9,6 +9,8 @@ public import TauCeti.Topology.CWComplex.Classical.Zero
 public import TauCeti.AlgebraicTopology.Cellular.Chains
 public import TauCeti.AlgebraicTopology.Singular.Empty
 
+set_option doc.verso true
+
 /-!
 # Degree zero of the cellular chain complex
 
@@ -21,9 +23,9 @@ The comparison uses the natural quotient map from ordinary to relative singular 
 These identifications are the degree-zero starting point for identifying cellular groups with
 free modules on cells.
 
-The mathematical source is Hatcher, *Algebraic Topology*, Section 2.2. The degree-zero homology
+The mathematical source is Hatcher, _Algebraic Topology_, Section 2.2. The degree-zero homology
 calculation for totally disconnected spaces is Andrew Yang's
-`AlgebraicTopology.singularHomologyFunctorZeroOfTotallyDisconnectedSpace` in Mathlib.
+{name}`AlgebraicTopology.singularHomologyFunctorZeroOfTotallyDisconnectedSpace` in Mathlib.
 -/
 
 public section

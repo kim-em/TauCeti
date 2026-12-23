@@ -11,56 +11,64 @@ public import TauCeti.AlgebraicTopology.Cohomology.Local.Product
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Cross
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.AlgebraicTopology.Cohomology.Cross.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of oriented local cohomology generators
 
-Let `E` and `F` be finite-dimensional real normed spaces of dimensions `p` and `q`. Integral local
-cohomology and homology at the origin are taken with chain coefficients `ULift ℤ`, the convention
-of local orientations, and products of classes use the identification
-`ULift ℤ ⊗ ULift ℤ ≅ ULift ℤ` by multiplication (`ModuleCat.uliftTensorSelfIso`) as the diagonal of
-the chain coefficients. This file computes the product `pr₁^* g₁ ⌣ pr₂^* g₂`
-(`TauCeti.complZeroPairCross`) of the generators of `Hᵖ(E, E ∖ {0}; ℤ)` and `H^q(F, F ∖ {0}; ℤ)`
-selected by orientations of `E` and `F`.
+Let $`E` and $`F` be finite-dimensional real normed spaces of dimensions $`p` and $`q`. Integral
+local cohomology and homology at the origin are taken with chain coefficients {lean}`ULift ℤ`, the
+convention of local orientations, and products of classes use the identification
+$`\operatorname{ULift} \mathbb{Z} \otimes \operatorname{ULift} \mathbb{Z} \cong \operatorname{ULift} \mathbb{Z}`
+by multiplication ({name}`ModuleCat.uliftTensorSelfIso`) as the diagonal of the chain coefficients.
+This file computes the product $`\operatorname{pr}_1^* g_1 \smile \operatorname{pr}_2^* g_2`
+({name}`TauCeti.complZeroPairCross`) of the generators of $`H^p(E, E \setminus \{0\}; \mathbb{Z})`
+and $`H^q(F, F \setminus \{0\}; \mathbb{Z})` selected by orientations of $`E` and $`F`.
 
-* **The Kronecker pairing.** For classes `a ∈ Hᵖ(E, E ∖ {0}; ℤ, A)` and `b ∈ H^q(F, F ∖ {0}; ℤ, B)`
-  with arbitrary cochain values and a pairing `μ : A ⊗ B ⟶ L`, the product of `a` and `b` evaluates
-  on the local cross product `z × z'` (`TauCeti.localHomologyCross`) of classes
-  `z ∈ Hₚ(E, E ∖ {0}; ℤ)` and `z' ∈ H_q(F, F ∖ {0}; ℤ)` to `μ (⟨a, z⟩ ⊗ ⟨b, z'⟩)`
-  (`TauCeti.singularKronecker_complZeroPairCross_localHomologyCross`). The proof embeds `E` and `F`
-  openly into Hausdorff spaces, spheres in positive dimension
-  (`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`), where `z` and `z'` are
-  multiples of images of absolute classes `x` and `y`. There the local cross product is
-  the image of the homology cross product `x × y`
-  (`TauCeti.localHomologyCross_singularHomologyπ_tmul`),
-  and the Kronecker pairing of the cup product of pullbacks along the projections with `x × y` is
-  the product of the pairings
-  (`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singularHomologyCross`).
-* **The sign.** For orientations `ω₁` of `E` and `ω₂` of `F`, of dimensions `m + 1` and `n + 1`, the
-  product of the selected generators is `(-1) ^ ((m + 1) (n + 1))` times the generator selected by
-  the product orientation `ω₁.prod ω₂`, which lists a basis of `E` before one of `F`
-  (`Orientation.complZeroPairCross_localCohomologyClass`). The local cross product of the selected
-  local orientations is the same sign times the local orientation of `ω₁.prod ω₂`
-  (`TauCeti.localHomologyRestriction_localHomologyCross_eq_neg_one_pow_smul_prod`), and the
+* *The Kronecker pairing.* For classes $`a \in H^p(E, E \setminus \{0\}; \mathbb{Z}, A)` and
+  $`b \in H^q(F, F \setminus \{0\}; \mathbb{Z}, B)` with arbitrary cochain values and a pairing
+  $`\mu : A \otimes B \longrightarrow L`, the product of $`a` and $`b` evaluates on the local cross
+  product $`z \times z'` ({name}`TauCeti.localHomologyCross`) of classes
+  $`z \in H_p(E, E \setminus \{0\}; \mathbb{Z})` and $`z' \in H_q(F, F \setminus \{0\}; \mathbb{Z})`
+  to $`\mu (\langle a, z\rangle \otimes \langle b, z'\rangle)`
+  ({forward}`TauCeti.singularKronecker_complZeroPairCross_localHomologyCross`). The proof embeds
+  $`E` and $`F` openly into Hausdorff spaces, spheres in positive dimension
+  ({name}`TauCeti.exists_isOpenEmbedding_span_singularHomologyπ_eq_top`), where $`z` and $`z'` are
+  multiples of images of absolute classes $`x` and $`y`. There the local cross product is the image
+  of the homology cross product $`x \times y`
+  ({name}`TauCeti.localHomologyCross_singularHomologyπ_tmul`), and the Kronecker pairing of the cup
+  product of pullbacks along the projections with $`x \times y` is the product of the pairings
+  ({name}`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singularHomologyCross`).
+* *The sign.* For orientations $`\omega_1` of $`E` and $`\omega_2` of $`F`, of dimensions $`m + 1`
+  and $`n + 1`, the product of the selected generators is $`(-1)^{(m + 1) (n + 1)}` times the
+  generator selected by the product orientation $`\operatorname{prod}(\omega_1, \omega_2)`, which
+  lists a basis of $`E` before one of $`F`
+  ({forward}`Orientation.complZeroPairCross_localCohomologyClass`). The local cross product of the
+  selected local orientations is the same sign times the local orientation of
+  $`\operatorname{prod}(\omega_1, \omega_2)`
+  ({name}`TauCeti.localHomologyRestriction_localHomologyCross_eq_neg_one_pow_smul_prod`), and the
   generators pair to one with the local orientations, so this is the Kronecker pairing above.
 
 These are the fibre values of the product of the integral Thom classes of two oriented vector
 bundles, which give the Whitney product formulas for integral Thom and Euler classes
-(`TauCeti.VectorBundleOrientation.thomClass_prod`,
-`TauCeti.VectorBundleOrientation.eulerClass_prod`).
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Whitney")}`TauCeti.VectorBundleOrientation.thomClass_prod`,
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.Whitney")}`TauCeti.VectorBundleOrientation.eulerClass_prod`).
 
 ## Main results
 
-* `TauCeti.singularKronecker_complZeroPairCross_localHomologyCross`: the Kronecker pairing of the
-  product of local classes with the local cross product of local homology classes.
-* `Orientation.complZeroPairCross_localCohomologyClass`: the product of the generators selected by
-  two orientations is the Koszul sign times the generator selected by the product orientation.
+* {forward}`TauCeti.singularKronecker_complZeroPairCross_localHomologyCross`: the Kronecker pairing
+  of the product of local classes with the local cross product of local homology classes.
+* {forward}`Orientation.complZeroPairCross_localCohomologyClass`: the product of the generators
+  selected by two orientations is the Koszul sign times the generator selected by the product
+  orientation.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2 (cross products and the Kronecker pairing) and Section 3.3 (local orientations).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 and §10 (the cross product of fibre generators).
 -/
 
@@ -74,10 +82,13 @@ attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
 namespace TauCeti
 
-/-- **The Kronecker pairing of a product of local classes at points carrying absolute classes.**
-For classes `a ∈ Hᵖ(M₁, M₁ ∖ {x₁}; ℤ, A)` and `b ∈ H^q(M₂, M₂ ∖ {x₂}; ℤ, B)`, and absolute classes
-`α ∈ Hₚ(M₁; ℤ)` and `β ∈ H_q(M₂; ℤ)`, the relative cup product `pr₁^* a ⌣ pr₂^* b` evaluates on the
-local cross product of the images of `α` and `β` to `μ (⟨a, α⟩ ⊗ ⟨b, β⟩)`. -/
+/-- *The Kronecker pairing of a product of local classes at points carrying absolute classes.* For
+classes $`a \in H^p(M_1, M_1 \setminus \{x_1\}; \mathbb{Z}, A)` and
+$`b \in H^q(M_2, M_2 \setminus \{x_2\}; \mathbb{Z}, B)`, and absolute classes
+$`\alpha \in H_p(M_1; \mathbb{Z})` and $`\beta \in H_q(M_2; \mathbb{Z})`, the relative cup product
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b` evaluates on the local cross product of
+the images of {lean}`α` and {lean}`β` to
+$`\mu (\langle a, \alpha\rangle \otimes \langle b, \beta\rangle)`. -/
 private theorem singularKronecker_singularRelativeCupPullback_localHomologyCross
     {M₁ M₂ : Type} [TopologicalSpace M₁] [TopologicalSpace M₂] [T1Space M₁] [T1Space M₂]
     (x₁ : M₁) (x₂ : M₂) {A B L : ModuleCat.{0} ℤ} (μ : A ⊗ B ⟶ L) {p q : ℕ}
@@ -132,14 +143,17 @@ private theorem singularKronecker_singularRelativeCupPullback_localHomologyCross
   exact singularHomologyπ_localHomologyRestriction_apply (M := M₁ × M₂) _
     singleton_prod_singleton.ge (p + q) _
 
-/-- **The Kronecker pairing of a product of local classes with a local cross product.** Let `E` and
-`F` be finite-dimensional real normed spaces of dimensions `p` and `q`. For classes
-`a ∈ Hᵖ(E, E ∖ {0}; ℤ, A)` and `b ∈ H^q(F, F ∖ {0}; ℤ, B)`, with chain coefficients `ULift ℤ`,
-arbitrary cochain values and a pairing `μ : A ⊗ B ⟶ L`, and local homology classes
-`z ∈ Hₚ(E, E ∖ {0}; ℤ)` and `z' ∈ H_q(F, F ∖ {0}; ℤ)`, the product `pr₁^* a ⌣ pr₂^* b`
-(`TauCeti.complZeroPairCross`, along the multiplication of `ULift ℤ`) evaluates on the local cross
-product `z × z'` (`TauCeti.localHomologyCross`), read at the origin of `E × F`, to
-`μ (⟨a, z⟩ ⊗ ⟨b, z'⟩)`. -/
+/-- *The Kronecker pairing of a product of local classes with a local cross product.* Let {lean}`E`
+and {lean}`F` be finite-dimensional real normed spaces of dimensions {lean}`p` and {lean}`q`. For
+classes $`a \in H^p(E, E \setminus \{0\}; \mathbb{Z}, A)` and
+$`b \in H^q(F, F \setminus \{0\}; \mathbb{Z}, B)`, with chain coefficients {lean}`ULift ℤ`,
+arbitrary cochain values and a pairing $`\mu : A \otimes B \longrightarrow L`, and local homology
+classes $`z \in H_p(E, E \setminus \{0\}; \mathbb{Z})` and
+$`z' \in H_q(F, F \setminus \{0\}; \mathbb{Z})`, the product
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b` ({name}`TauCeti.complZeroPairCross`, along
+the multiplication of {lean}`ULift ℤ`) evaluates on the local cross product $`z \times z'`
+({name}`TauCeti.localHomologyCross`), read at the origin of $`E \times F`, to
+$`\mu (\langle a, z\rangle \otimes \langle b, z'\rangle)`. -/
 theorem singularKronecker_complZeroPairCross_localHomologyCross {E F : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -203,12 +217,13 @@ namespace Orientation
 
 open TauCeti
 
-/-- **The product of oriented local cohomology generators.** For orientations `ω₁` and `ω₂` of
-real normed spaces `E` and `F` of dimensions `m + 1` and `n + 1`, the product
-`pr₁^* g₁ ⌣ pr₂^* g₂` (`TauCeti.complZeroPairCross`, along the multiplication of `ULift ℤ`) of the
-integral local cohomology generators `g₁` and `g₂` they select is `(-1) ^ ((m + 1) (n + 1))` times
-the generator selected by the product orientation `ω₁.prod ω₂`, which lists a basis of `E` before
-one of `F`. -/
+/-- *The product of oriented local cohomology generators.* For orientations {lean}`ω₁` and
+{lean}`ω₂` of real normed spaces {lean}`E` and {lean}`F` of dimensions $`m + 1` and $`n + 1`, the
+product $`\operatorname{pr}_1^* g_1 \smile \operatorname{pr}_2^* g_2`
+({name}`TauCeti.complZeroPairCross`, along the multiplication of {lean}`ULift ℤ`) of the integral
+local cohomology generators $`g_1` and $`g_2` they select is $`(-1)^{(m + 1) (n + 1)}` times the
+generator selected by the product orientation {lean}`ω₁.prod ω₂`, which lists a basis of {lean}`E`
+before one of {lean}`F`. -/
 theorem complZeroPairCross_localCohomologyClass {E F : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {m n : ℕ} (ω₁ : Orientation ℝ E (Fin (m + 1)))

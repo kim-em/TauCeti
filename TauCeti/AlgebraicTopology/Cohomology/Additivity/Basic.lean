@@ -12,62 +12,70 @@ public import TauCeti.AlgebraicTopology.Singular.Additivity
 public import TauCeti.Topology.Category.TopCat.Monoidal
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of singular cochains and singular cohomology
 
 The singular chains of a disjoint union form the coproduct of the singular chains of its
-summands. Applying the contravariant functor `Hom(-, M)` therefore identifies the singular
-cochain complex of the disjoint union with the product of the cochain complexes of the summands.
+summands. Applying the contravariant functor $`\operatorname{Hom}(-, M)` therefore identifies the
+singular cochain complex of the disjoint union with the product of the cochain complexes of the
+summands.
 
 Products of modules over a ring are always exact, so taking cohomology preserves this product:
 the singular cohomology of a disjoint union is the product of the singular cohomologies of its
 summands. Both universal properties use the maps induced by the canonical inclusions into the
-disjoint union. In particular, when `X` is a discrete `Small.{v}` space, the product decomposition
-`TopCat.sigmaConstIsoProd` implies that classes in `Hⁿ(X × Y; R, M)` are determined by their
-restrictions along the fibre inclusions `TopCat.prodFiberInclusion X Y x`
-(`TopCat.singularCohomology_prod_ext_of_discreteTopology`).
+disjoint union. In particular, when $`X` is a discrete space that is {name}`Small` in universe
+$`v`, the product decomposition {name}`TopCat.sigmaConstIsoProd` implies that classes in
+$`H^n(X \times Y; R, M)` are determined by their restrictions along the fibre inclusions
+{name}`TopCat.prodFiberInclusion` at the points $`x` of $`X`
+({forward}`TopCat.singularCohomology_prod_ext_of_discreteTopology`).
 
-The same holds for a union of pairwise disjoint open subsets `s i` of a space, whose singular
-chains are the coproduct of those of the `s i` (`TauCeti.isColimitCofanSingularChainComplexOpens`):
-its singular cochains and cohomology are the products of those of the `s i`, with the restrictions
-as projections, and a class on the union is determined by its restrictions to the `s i`
-(`TauCeti.singularCohomology_iSup_ext`).
+The same holds for a union of pairwise disjoint open subsets $`s(i)` of a space, whose singular
+chains are the coproduct of those of the $`s(i)`
+({name}`TauCeti.isColimitCofanSingularChainComplexOpens`): its singular cochains and cohomology are
+the products of those of the $`s(i)`, with the restrictions as projections, and a class on the
+union is determined by its restrictions to the $`s(i)`
+({forward}`TauCeti.singularCohomology_iSup_ext`).
 
 ## Main results
 
-* `TauCeti.isLimitFanSingularCochainComplex`: singular cochains take a disjoint union to a
+* {forward}`TauCeti.isLimitFanSingularCochainComplex`: singular cochains take a disjoint union to a
   product of cochain complexes.
-* `TauCeti.isLimitFanSingularCohomology`: singular cohomology takes a disjoint union to a product
-  in every degree.
-* `TauCeti.isLimitFanSingularCochainComplexOpens`, `TauCeti.isLimitFanSingularCohomologyOpens`:
-  the same for a union of pairwise disjoint open sets.
-* `TauCeti.singularCohomology_iSup_ext`: a class on such a union is determined by its
-  restrictions to the members.
-* `TauCeti.singularCohomology_prod_ext_of_discreteTopology`: for a discrete space `X`, a class on
-  `X × Y` is determined by its restrictions to the slices `{x} × Y`, since `X × Y` is the disjoint
-  union of these slices.
+* {forward}`TauCeti.isLimitFanSingularCohomology`: singular cohomology takes a disjoint union to a
+  product in every degree.
+* {forward}`TauCeti.isLimitFanSingularCochainComplexOpens`,
+  {forward}`TauCeti.isLimitFanSingularCohomologyOpens`: the same for a union of pairwise disjoint
+  open sets.
+* {forward}`TauCeti.singularCohomology_iSup_ext`: a class on such a union is determined by
+  its restrictions to the members.
+* {forward}`TauCeti.singularCohomology_prod_ext_of_discreteTopology`: for a discrete space $`X`,
+  a class on $`X \times Y` is determined by its restrictions to the slices $`\{x\} \times Y`,
+  since $`X \times Y` is the disjoint union of these slices.
 
 ## Sources
 
-The informal source is S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*,
+The informal source is S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_,
 Chapter I, Section 3.
 
 The coproduct decomposition of the singular chains is
-`TauCeti.isColimitCofanSingularChainComplex`, in `TauCeti/AlgebraicTopology/Singular/Additivity`,
-and the passage from cochains to cohomology is
-`TauCeti.homologicalComplexHomologyFunctor_preservesLimitsOfShape`, in
-`TauCeti/Algebra/Homology/ShortComplex/Limit`. The formal inputs from Mathlib are the linear Yoneda
-embedding `linearYoneda` and its comparison `whiskering_linearYoneda` with the ordinary Yoneda
-embedding, by Kim Morrison in `Mathlib/CategoryTheory/Linear/Yoneda`; the fact that `Hom(-, M)`
-takes coproducts to products, by Markus Himmel in
-`Mathlib/CategoryTheory/Preadditive/Yoneda/Limits`; the transfer of (co)limit preservation across
-opposite categories, by Markus Himmel in `Mathlib/CategoryTheory/Limits/Preserves/Opposites` and by
-Kim Morrison and Floris van Doorn in
-`Mathlib/CategoryTheory/Limits/Shapes/Opposites/Products`; and the AB4* instance making products of
-abelian groups exact, by David Kurniadi Angdinata, Moritz Firsching, Nikolas Kuhn and Amelia
-Livingston in `Mathlib/Algebra/Category/Grp/AB`, from which exactness of products of modules is
-transferred along the forgetful functor.
+{name}`TauCeti.isColimitCofanSingularChainComplex`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Additivity`, and the passage from cochains to
+cohomology is {name}`TauCeti.homologicalComplexHomologyFunctor_preservesLimitsOfShape`, in
+{module}`TauCeti.Algebra.Homology.ShortComplex.Limit`. The formal inputs from Mathlib are the
+linear Yoneda embedding {name}`CategoryTheory.linearYoneda` and its comparison
+{name}`CategoryTheory.whiskering_linearYoneda` with the ordinary Yoneda embedding, by Kim Morrison
+in {module}`Mathlib.CategoryTheory.Linear.Yoneda`; the fact that $`\operatorname{Hom}(-, M)` takes
+coproducts to products, by Markus Himmel in
+{module -checked}`Mathlib.CategoryTheory.Preadditive.Yoneda.Limits`; the transfer of (co)limit
+preservation across opposite categories, by Markus Himmel in
+{module}`Mathlib.CategoryTheory.Limits.Preserves.Opposites` and by Kim Morrison and Floris van
+Doorn in {module}`Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products`; and the AB4\* instance
+making products of abelian groups exact, by David Kurniadi Angdinata, Moritz Firsching, Nikolas
+Kuhn and Amelia Livingston in {module}`Mathlib.Algebra.Category.Grp.AB`, from which exactness of
+products of modules is transferred along the forgetful functor.
 -/
 
 public section
@@ -84,7 +92,7 @@ variable {ι : Type w} (X : ι → TopCat.{w})
   (C : Type u) [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   (k : Type*) [Ring k] [Linear k C] (M : C)
 
-/-- **Additivity of singular cochains.** The singular cochain complex of a disjoint union is the
+/-- *Additivity of singular cochains.* The singular cochain complex of a disjoint union is the
 product of the singular cochain complexes of its summands. The projections are the cochain maps
 induced by the canonical inclusions of the summands. -/
 def isLimitFanSingularCochainComplex :
@@ -94,7 +102,7 @@ def isLimitFanSingularCochainComplex :
   isLimitFanMkObjOfIsLimit (ChainComplex.linearYonedaFunctor (α := ℕ) k M) _ _
     (Cofan.IsColimit.op (isColimitCofanSingularChainComplex X C R))
 
-/-- **Additivity of singular cohomology.** In every degree, the singular cohomology of a
+/-- *Additivity of singular cohomology.* In every degree, the singular cohomology of a
 disjoint union is the product of the singular cohomologies of its summands. The projections are
 the maps on cohomology induced by the canonical inclusions of the summands. -/
 def isLimitFanSingularCohomology [Small.{v} ι] (n : ℕ) :
@@ -112,9 +120,9 @@ open Function TopologicalSpace
 
 variable {Y : Type w} [TopologicalSpace Y] (s : ι → Opens Y)
 
-/-- **Additivity of singular cochains over disjoint open sets.** The singular cochain complex of a
-union of pairwise disjoint open sets `s i` is the product of the singular cochain complexes of the
-`s i`. The projections are the cochain maps induced by the inclusions. -/
+/-- *Additivity of singular cochains over disjoint open sets.* The singular cochain complex of a
+union of pairwise disjoint open sets $`s(i)` is the product of the singular cochain complexes of the
+$`s(i)`. The projections are the cochain maps induced by the inclusions. -/
 def isLimitFanSingularCochainComplexOpens (hs : Pairwise (Disjoint on s)) :
     IsLimit (Fan.mk ((TopCat.of ↥(⨆ i, s i)).singularCochainComplex R k M)
       (fun i ↦ TopCat.singularCochainComplexMap
@@ -123,9 +131,9 @@ def isLimitFanSingularCochainComplexOpens (hs : Pairwise (Disjoint on s)) :
   isLimitFanMkObjOfIsLimit (ChainComplex.linearYonedaFunctor (α := ℕ) k M) _ _
     (Cofan.IsColimit.op (isColimitCofanSingularChainComplexOpens s C R hs))
 
-/-- **Additivity of singular cohomology over disjoint open sets.** In every degree, the singular
-cohomology of a union of pairwise disjoint open sets `s i` is the product of the singular
-cohomologies of the `s i`. The projections are the restrictions to the `s i`. -/
+/-- *Additivity of singular cohomology over disjoint open sets.* In every degree, the singular
+cohomology of a union of pairwise disjoint open sets $`s(i)` is the product of the singular
+cohomologies of the $`s(i)`. The projections are the restrictions to the $`s(i)`. -/
 def isLimitFanSingularCohomologyOpens [Small.{v} ι] (hs : Pairwise (Disjoint on s)) (n : ℕ) :
     IsLimit (Fan.mk ((TopCat.of ↥(⨆ i, s i)).singularCohomology R k M n)
       (fun i ↦ TopCat.singularCohomologyMap
@@ -137,9 +145,9 @@ def isLimitFanSingularCohomologyOpens [Small.{v} ι] (hs : Pairwise (Disjoint on
       (isLimitFanSingularCochainComplexOpens C R k M s hs)
 
 variable {s C R k M} in
-/-- **Classes on a disjoint union of open sets are determined by their restrictions.** Two classes
-of `Hⁿ(⋃ i, s i; R, M)`, for pairwise disjoint open sets `s i`, are equal when their restrictions
-to every `s i` are. -/
+/-- *Classes on a disjoint union of open sets are determined by their restrictions.* Two classes of
+$`H^n(\bigcup_i s(i); R, M)`, for pairwise disjoint open sets $`s(i)`, are equal when their
+restrictions to every $`s(i)` are. -/
 theorem singularCohomology_iSup_ext [Small.{v} ι] (hs : Pairwise (Disjoint on s)) {n : ℕ}
     {z z' : (TopCat.of ↥(⨆ i, s i)).singularCohomology R k M n}
     (h : ∀ i, TopCat.singularCohomologyMap
@@ -160,9 +168,10 @@ open MonoidalCategory
 variable {C : Type u} [Category.{w} C] [HasCoproducts.{w} C] [Abelian C] {R M : C}
   {k : Type*} [Ring k] [Linear k C]
 
-/-- **Classes on a product with a discrete space are determined on the slices.** For a discrete
-space `X`, two classes of `Hⁿ(X × Y; R, M)` whose restrictions to every slice `{x} × Y`, along
-`y ↦ (x, y)`, agree are equal: `X × Y` is the disjoint union of these slices. -/
+/-- *Classes on a product with a discrete space are determined on the slices.* For a discrete space
+{lean}`X`, two classes of $`H^n(X \times Y; R, M)` whose restrictions to every slice
+$`\{x\} \times Y`, along $`y \mapsto (x, y)`, agree are equal: $`X \times Y` is the disjoint union
+of these slices. -/
 theorem singularCohomology_prod_ext_of_discreteTopology {X Y : TopCat.{w}} [DiscreteTopology X]
     (n : ℕ) {z z' : (X ⊗ Y).singularCohomology R k M n}
     (h : ∀ x : X, TopCat.singularCohomologyMap
@@ -203,9 +212,9 @@ namespace TopCat
 
 open MonoidalCategory CartesianMonoidalCategory
 
-/-- **Fibre-restriction extensionality for a product with a discrete space**: when `X` is a
-discrete `Small.{v}` space, classes of `Hⁿ(X × Y; R, M)` are determined by their restrictions along
-the fibre inclusions `TopCat.prodFiberInclusion X Y x`. -/
+/-- *Fibre-restriction extensionality for a product with a discrete space*: when {lean}`X` is a
+discrete {lean}`Small.{v}` space, classes of $`H^n(X \times Y; R, M)` are determined by their
+restrictions along the fibre inclusions {forward_lean}`TopCat.prodFiberInclusion X Y x`. -/
 theorem singularCohomology_prod_ext_of_discreteTopology {C : Type u} [Category.{v} C]
     [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {M : C}
     (X Y : TopCat.{w}) [DiscreteTopology X] [Small.{v} X] {n : ℕ}

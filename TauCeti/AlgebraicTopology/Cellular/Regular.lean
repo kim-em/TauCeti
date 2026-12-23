@@ -8,36 +8,40 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.End
 public import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence numbers at embedded points of attaching maps
 
-The cellular incidence number `[j : i]` of an `n`-cell `i` in the boundary of an `(n + 1)`-cell
-`j` is the local degree of the attaching map `f` of `j` at a point `x` of the open cell `i`
-(`TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`). This file computes that
-local degree in the simplest situation, where `f` is an embedding near the points over `x`.
+The cellular incidence number $`[j : i]` of an $`n`-cell $`i` in the boundary of an $`(n + 1)`-cell
+$`j` is the local degree of the attaching map $`f` of $`j` at a point $`x` of the open cell $`i`
+({name}`TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`). This file computes
+that local degree in the simplest situation, where $`f` is an embedding near the points over $`x`.
 
-* If `f` restricts to an embedding on a set `U` of the boundary sphere whose image contains the
-  open cell `i`, then for the point `y ∈ U` over `x` the map `f` induces isomorphisms
-  `Hₖ(U, U ∖ {y}) ⟶ Hₖ(Xⁿ, Xⁿ ∖ {x})`, by excision of the complement of `x` and of the open cell
-  (`TauCeti.isIso_singularHomologyMap_cellAttachingMap_domRestrict`).
-* If moreover `U` is open and `y` is the only point over `x`, then the local degree is a
-  generator: for `n > 0` the incidence number is a unit of the coefficient ring
-  (`TauCeti.isUnit_cellularIncidence_of_isEmbedding`).
-* In particular, if the attaching map of `j` is injective, as in a regular CW complex, then every
-  `n`-cell whose open cell lies in the frontier of `j` has unit incidence number
-  (`TauCeti.isUnit_cellularIncidence_of_injective`); over `ℤ` it is `±1`.
+* If $`f` restricts to an embedding on a set $`U` of the boundary sphere whose image contains the
+  open cell $`i`, then for the point $`y \in U` over $`x` the map $`f` induces isomorphisms
+  $`H_k(U, U \setminus \{y\}) \to H_k(X^n, X^n \setminus \{x\})`, by excision of the complement of
+  $`x` and of the open cell
+  ({forward}`TauCeti.isIso_singularHomologyMap_cellAttachingMap_domRestrict`).
+* If moreover $`U` is open and $`y` is the only point over $`x`, then the local degree is a
+  generator: for $`n > 0` the incidence number is a unit of the coefficient ring
+  ({forward}`TauCeti.isUnit_cellularIncidence_of_isEmbedding`).
+* In particular, if the attaching map of $`j` is injective, as in a regular CW complex, then every
+  $`n`-cell whose open cell lies in the frontier of $`j` has unit incidence number
+  ({forward}`TauCeti.isUnit_cellularIncidence_of_injective`); over $`\mathbb{Z}` it is $`\pm1`.
 
 The sign of the unit depends on the orientations of the characteristic maps and of the sphere
 generator, and is not determined here.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2: the cellular boundary formula, and Proposition 2.30 for computing degrees by local
   degrees.
-* A. T. Lundell, S. Weingram, *The Topology of CW Complexes*, Van Nostrand Reinhold (1969),
-  Chapter V (regular CW complexes, whose incidence numbers are `0` or `±1`).
+* A. T. Lundell, S. Weingram, _The Topology of CW Complexes_, Van Nostrand Reinhold (1969),
+  Chapter V (regular CW complexes, whose incidence numbers are $`0` or $`\pm1`).
 -/
 
 public section
@@ -57,11 +61,11 @@ section Coefficients
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- **Excision near an embedded point of an attaching map.** Let `U` be a set of points of the
-boundary sphere of an `(n + 1)`-cell `j` on which its attaching map restricts to an embedding
-whose image contains the open `n`-cell `i`, and let `y` lie over a point of that open cell. Then
-the attaching map induces isomorphisms from `Hₖ(U, U ∖ {y})` to the local homology of the
-`n`-skeleton at the image of `y`. -/
+/-- *Excision near an embedded point of an attaching map.* Let {lean}`U` be a set of points of the
+boundary sphere of an $`(n + 1)`-cell {lean}`j` on which its attaching map restricts to an embedding
+whose image contains the open {lean}`n`-cell {lean}`i`, and let {lean}`y` lie over a point of that
+open cell. Then the attaching map induces isomorphisms from $`H_k(U, U \setminus \{y\})` to the
+local homology of the {lean}`n`-skeleton at the image of {lean}`y`. -/
 theorem isIso_singularHomologyMap_cellAttachingMap_domRestrict {n : ℕ} {i : cell C n}
     {j : cell C (n + 1)} {U : Set (TopCat.diskBoundary.{w} (n + 1))}
     {y : TopCat.diskBoundary.{w} (n + 1)}
@@ -109,11 +113,11 @@ section Ring
 
 variable (R : Type w) [Ring R]
 
-/-- **Incidence numbers at an embedded single preimage are units.** Let `y` be a point of the
-boundary sphere of an `(n + 2)`-cell `j` whose image `x` under the attaching map lies in the open
-`(n + 1)`-cell `i`, such that `y` is the only point over `x` and the attaching map restricts to an
-embedding on an open set `U` whose image contains the open cell `i`. Then the incidence number of
-`i` in the cellular boundary of `j` is a unit. -/
+/-- *Incidence numbers at an embedded single preimage are units.* Let {lean}`y` be a point of the
+boundary sphere of an $`(n + 2)`-cell {lean}`j` whose image $`x` under the attaching map lies in the
+open $`(n + 1)`-cell {lean}`i`, such that {lean}`y` is the only point over $`x` and the attaching
+map restricts to an embedding on an open set {lean}`U` whose image contains the open cell {lean}`i`.
+Then the incidence number of {lean}`i` in the cellular boundary of {lean}`j` is a unit. -/
 theorem isUnit_cellularIncidence_of_isEmbedding {n : ℕ} {i : cell C (n + 1)}
     {j : cell C (n + 2)} {U : Set (TopCat.diskBoundary.{w} (n + 2))} (hU : IsOpen U)
     {y : TopCat.diskBoundary.{w} (n + 2)}
@@ -161,9 +165,10 @@ theorem isUnit_cellularIncidence_of_isEmbedding {n : ℕ} {i : cell C (n + 1)}
     (diskBoundaryFundamentalClass (ModuleCat.of R R) {y}ᶜ ≫
       TopPair.singularHomologyMap (TopPair.ofSubsetMap _ hfP) (ModuleCat.of R R) (n + 1)) hs
 
-/-- **Injective attaching maps have unit incidence numbers.** If the attaching map of an
-`(n + 2)`-cell `j` is injective, as in a regular CW complex, then every `(n + 1)`-cell whose open
-cell lies in the frontier of `j` has a unit incidence number in the cellular boundary of `j`. -/
+/-- *Injective attaching maps have unit incidence numbers.* If the attaching map of an
+$`(n + 2)`-cell {lean}`j` is injective, as in a regular CW complex, then every $`(n + 1)`-cell whose
+open cell lies in the frontier of {lean}`j` has a unit incidence number in the cellular boundary of
+{lean}`j`. -/
 theorem isUnit_cellularIncidence_of_injective {n : ℕ} {i : cell C (n + 1)} {j : cell C (n + 2)}
     (hinj : Function.Injective (cellAttachingMap j))
     (hi : openCell (n + 1) i ⊆ cellFrontier (n + 2) j) :

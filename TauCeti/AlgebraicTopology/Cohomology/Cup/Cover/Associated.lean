@@ -8,41 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Cover
 public import TauCeti.Topology.FiberBundle.Associated.FiberInclusion
 public import TauCeti.Topology.FiberBundle.Associated.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of base classes vanishing over a finite equivariant open cover of the fibre
 
-Let `P → B` be a principal `G`-bundle and `F` a space with a continuous action of `G`, with
-associated bundle `π : P ×_G F → B`. Let `fᵢ : Fᵢ → F` be finitely many equivariant open embeddings
-whose images cover `F`, for instance the inclusions of the members of a finite invariant open cover
-of `F`, or of tubes `G ×_H V` around orbits. Each `fᵢ` induces an open embedding
-`P ×_G Fᵢ → P ×_G F` over `B` (`TauCeti.AssociatedBundle.isOpenEmbedding_totalSpaceMap`), and
-these cover `P ×_G F`. So if classes `cᵢ ∈ H*(B; k)` satisfy `πᵢ^* cᵢ = 0` on `P ×_G Fᵢ`, then
-`π^* (c₁ ⋯ c_r) = 0` on `P ×_G F`
-(`TauCeti.AssociatedBundle.singularCohomologyAlgHom_projHom_list_prod_eq_zero`); this is the
-vanishing of products over a finite open cover,
-`TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`, applied to the cover of
-`P ×_G F` by these images. Since `H*(B; k)` acts on `H*(P ×_G F; k)` by `c • z = π^* c ⌣ z`, the
-product `c₁ ⋯ c_r` then annihilates `H*(P ×_G F; k)`.
+Let $`P \to B` be a principal $`G`-bundle and $`F` a space with a continuous action of $`G`, with
+associated bundle $`\pi : P \times_G F \to B`. Let $`f_i : F_i \to F` be finitely many equivariant
+open embeddings whose images cover $`F`, for instance the inclusions of the members of a finite
+invariant open cover of $`F`, or of tubes $`G \times_H V` around orbits. Each $`f_i` induces an open
+embedding $`P \times_G F_i \to P \times_G F` over $`B`
+({name}`TauCeti.AssociatedBundle.isOpenEmbedding_totalSpaceMap`), and these cover $`P \times_G F`.
+So if classes $`c_i \in H^*(B; k)` satisfy $`\pi_i^* c_i = 0` on $`P \times_G F_i`, then
+$`\pi^* (c_1 \cdots c_r) = 0` on $`P \times_G F`
+({forward}`TauCeti.AssociatedBundle.singularCohomologyAlgHom_projHom_list_prod_eq_zero`); this is
+the vanishing of products over a finite open cover,
+{name}`TopCat.singularCohomology_list_prod_eq_zero_of_biUnion_eq_univ`, applied to the cover of
+$`P \times_G F` by these images. Since $`H^*(B; k)` acts on $`H^*(P \times_G F; k)` by
+$`c \cdot z = \pi^* c \smile z`, the product $`c_1 \cdots c_r` then annihilates
+$`H^*(P \times_G F; k)`.
 
-For the finite Borel constructions `ETₙ ×_T M → (CPⁿ)^ι` of a space `M` with an action of a torus
-`T = (S¹)^ι` (`TauCeti.ComplexProjectiveSpace.TorusBorel`), which are associated bundles, this is
-the step of the localization theorem that passes from the pieces of a finite invariant open cover
-of `M` to `M` itself: if the cohomology of the Borel construction of each piece is annihilated by
-a class of `H*((CPⁿ)^ι; k)`, such as the first Chern class of a weight that is trivial on the
-stabilizers of the piece, then that of `M` is annihilated by the product of these classes.
+For the finite Borel constructions $`ET_n \times_T M \to (\mathbb{CP}^n)^{\iota}` of a space $`M`
+with an action of a torus $`T = (S^1)^{\iota}`
+({name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Hopf.Borel")}`TauCeti.ComplexProjectiveSpace.TorusBorel`),
+which are associated bundles, this is the step of the localization theorem that passes from the
+pieces of a finite invariant open cover of $`M` to $`M` itself: if the cohomology of the Borel
+construction of each piece is annihilated by a class of $`H^*((\mathbb{CP}^n)^{\iota}; k)`, such as
+the first Chern class of a weight that is trivial on the stabilizers of the piece, then that of $`M`
+is annihilated by the product of these classes.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.singularCohomologyAlgHom_projHom_list_prod_eq_zero`: classes of the
-  base whose pullbacks vanish on the associated bundles of the members of a finite equivariant open
-  cover of the fibre have a product with zero pullback to the associated bundle.
+* {forward}`TauCeti.AssociatedBundle.singularCohomologyAlgHom_projHom_list_prod_eq_zero`: classes of
+  the base whose pullbacks vanish on the associated bundles of the members of a finite equivariant
+  open cover of the fibre have a product with zero pullback to the associated bundle.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984),
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984),
   1–28, §3 (the localization theorem).
-* D. Quillen, *The spectrum of an equivariant cohomology ring. I*, Ann. of Math. (2) 94 (1971),
+* D. Quillen, _The spectrum of an equivariant cohomology ring. I_, Ann. of Math. (2) 94 (1971),
   549–572, §2 (finite covers by tubes and the annihilation of equivariant cohomology).
 -/
 
@@ -60,11 +67,12 @@ variable {G : Type*} {B : Type w} [TopologicalSpace B] [Group G] [TopologicalSpa
   {F : Type w} [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
   {k : Type w} [CommRing k]
 
-/-- **Classes vanishing over the members of a finite equivariant open cover of the fibre.** Let
-`fᵢ : Fᵢ → F`, `i ∈ l`, be equivariant open embeddings whose images cover `F`, and let
-`cᵢ ∈ H*(B; k)` be classes of the base whose pullbacks to the associated bundles `P ×_G Fᵢ` vanish.
-Then the product `∏_{i ∈ l} cᵢ`, taken in the order of `l`, has zero pullback to `P ×_G F`. So the
-product annihilates `H*(P ×_G F; k)` as a module over `H*(B; k)`. -/
+/-- *Classes vanishing over the members of a finite equivariant open cover of the fibre.* Let
+$`f_i : F_i \to F`, $`i \in l`, be equivariant open embeddings whose images cover {lean}`F`, and let
+$`c_i \in H^*(B; k)` be classes of the base whose pullbacks to the associated bundles
+$`P \times_G F_i` vanish. Then the product $`\prod_{i \in l} c_i`, taken in the order of {lean}`l`,
+has zero pullback to $`P \times_G F`. So the product annihilates $`H^*(P \times_G F; k)` as a module
+over $`H^*(B; k)`. -/
 theorem singularCohomologyAlgHom_projHom_list_prod_eq_zero {ι : Type*} {F' : ι → Type w}
     [∀ i, TopologicalSpace (F' i)] [∀ i, MulAction G (F' i)] [∀ i, ContinuousSMul G (F' i)]
     (f : ∀ i, F' i →[G] F) {l : List ι} (hf : ∀ i ∈ l, IsOpenEmbedding (f i))

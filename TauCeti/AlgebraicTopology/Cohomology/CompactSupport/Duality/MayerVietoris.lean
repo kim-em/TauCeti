@@ -12,17 +12,20 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
 
 import Mathlib.Algebra.FiveLemma
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The duality map and the Mayer–Vietoris sequences of open subsets
 
-Let `M` be an `n`-manifold without boundary with an orientation `o`, let `L` be an abelian group,
-and orient every open subset `W ⊆ M` by the restriction of `o`
-(`TauCeti.HomologicalOrientation.comap`). Hatcher's proof of Poincaré duality for noncompact
-manifolds (Lemma 3.36) compares, for open sets `U` and `V` of `M` with `U ∪ V = M`, the
+Let $`M` be an $`n`-manifold without boundary with an orientation $`o`, let $`L` be an abelian
+group, and orient every open subset $`W \subseteq M` by the restriction of $`o`
+({name}`TauCeti.HomologicalOrientation.comap`). Hatcher's proof of Poincaré duality for noncompact
+manifolds (Lemma 3.36) compares, for open sets $`U` and $`V` of $`M` with $`U \cup V = M`, the
 Mayer–Vietoris sequence of cohomology with compact supports with the Mayer–Vietoris sequence of
-singular homology through the duality maps `D_W : Hᵖ_c(W; L) ⟶ H_q(W; L)`, `p + q = n`, of `U ∩ V`,
-`U`, `V` and `M`:
+singular homology through the duality maps $`D_W : H^p_c(W; L) \longrightarrow H_q(W; L)`,
+$`p + q = n`, of $`U \cap V`, $`U`, $`V` and $`M`:
 
 ```
 Hᵖ_c(U ∩ V) ⟶ Hᵖ_c(U) ⊞ Hᵖ_c(V) ⟶ Hᵖ_c(M) ⟶ Hᵖ⁺¹_c(U ∩ V)
@@ -30,60 +33,66 @@ Hᵖ_c(U ∩ V) ⟶ Hᵖ_c(U) ⊞ Hᵖ_c(V) ⟶ Hᵖ_c(M) ⟶ Hᵖ⁺¹_c(U ∩ 
 H_q(U ∩ V)  ⟶  H_q(U) ⊞ H_q(V)  ⟶  H_q(M)  ⟶  H_{q-1}(U ∩ V)
 ```
 
-The rows are the Mayer–Vietoris sequences of the cover `M = U ∪ V`, and their exactness uses that
-cover assumption. This file proves that the first two squares commute
-(`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisToBiprod_dualityMap` and
-`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisFromBiprod_dualityMap`). The
-maps of both rows have the same signs: the first has components the maps induced by the inclusion
-into `U` and minus the maps induced by the inclusion into `V`, the second is the sum of the maps
-induced by the inclusions. The two squares commute for arbitrary opens `U` and `V`, without the
-cover assumption: they are componentwise instances of the naturality of the duality map along open
-embeddings
-(`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_dualityMap`), applied to the
+The rows are the Mayer–Vietoris sequences of the cover $`M = U \cup V`, and their exactness uses
+that cover assumption. This file proves that the first two squares commute
+({forward}`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisToBiprod_dualityMap`
+and
+{forward}`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisFromBiprod_dualityMap`).
+The maps of both rows have the same signs: the first has components the maps induced by the
+inclusion into $`U` and minus the maps induced by the inclusion into $`V`, the second is the sum of
+the maps induced by the inclusions. The two squares commute for arbitrary opens $`U` and $`V`,
+without the cover assumption: they are componentwise instances of the naturality of the duality map
+along open embeddings
+({name}`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_dualityMap`), applied to the
 inclusions of open subsets
-(`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_inclusion'_dualityMap` and
-`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_toTopCat_map_dualityMap`).
+({name}`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_inclusion'_dualityMap` and
+{name}`TauCeti.HomologicalOrientation.compactSupportCohomologyExtend_toTopCat_map_dualityMap`).
 
-The third square, at the connecting maps, commutes up to the sign `(-1) ^ (p + 1)`
-(`TauCeti.HomologicalOrientation.dualityMap_mayerVietorisδ`). With all three squares, the five
-lemma gives the inductive step of Poincaré duality: if the duality maps of `U`, `V` and `U ∩ V` are
-bijective in every degree, so is that of `M`
-(`TauCeti.HomologicalOrientation.bijective_dualityMap_of_sup_eq_top`). At the end of the sequences,
-in degree `p = n`, the homology row stops at `H₀(M)`, onto which `H₀(U) ⊞ H₀(V)` maps
-surjectively, and the cohomology row continues with `Hⁿ⁺¹_c(U ∩ V)`; the five lemma then needs
-`Hⁿ⁺¹_c(U ∩ V) = 0`, the degree `(n + 1, -1)` part of duality on `U ∩ V`. This vanishing passes from
-`U`, `V` and `U ∩ V` to `M` by the Mayer–Vietoris sequence alone
-(`TopCat.isZero_compactSupportCohomology_of_sup_eq_top`). For arbitrary open subsets `U` and `V` of
-`M`, not necessarily covering it, the same holds for `U ∪ V`
-(`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`), which is the union step of the
-Mayer–Vietoris induction `TauCeti.mayerVietoris_induction`.
+The third square, at the connecting maps, commutes up to the sign $`(-1)^{p + 1}`
+({name}`TauCeti.HomologicalOrientation.dualityMap_mayerVietorisδ`). With all three squares, the five
+lemma gives the inductive step of Poincaré duality: if the duality maps of $`U`, $`V` and
+$`U \cap V` are bijective in every degree, so is that of $`M`
+({forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_sup_eq_top`). At the end of the
+sequences, in degree $`p = n`, the homology row stops at $`H_0(M)`, onto which
+$`H_0(U) \boxplus H_0(V)` maps surjectively, and the cohomology row continues with
+$`H^{n+1}_c(U \cap V)`; the five lemma then needs $`H^{n+1}_c(U \cap V) = 0`, the degree
+$`(n + 1, -1)` part of duality on $`U \cap V`. This vanishing passes from $`U`, $`V` and $`U \cap V`
+to $`M` by the Mayer–Vietoris sequence alone
+({name}`TopCat.isZero_compactSupportCohomology_of_sup_eq_top`). For arbitrary open subsets $`U` and
+$`V` of $`M`, not necessarily covering it, the same holds for $`U \cup V`
+({forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`), which is the union step
+of the Mayer–Vietoris induction {name}`TauCeti.mayerVietoris_induction`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisToBiprod_dualityMap`: the
-  square at `Hᵖ_c(U ∩ V) ⟶ Hᵖ_c(U) ⊞ Hᵖ_c(V)`, for arbitrary opens `U` and `V`.
-* `TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisFromBiprod_dualityMap`:
-  the square at `Hᵖ_c(U) ⊞ Hᵖ_c(V) ⟶ Hᵖ_c(M)`, for arbitrary opens `U` and `V`.
-* `TauCeti.HomologicalOrientation.bijective_dualityMap_of_sup_eq_top`: **Poincaré duality for an
-  open cover by two sets**, from duality on `U`, `V` and `U ∩ V` and `Hⁿ⁺¹_c(U ∩ V) = 0`.
-* `TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`: the same for the union of two
-  open subsets of `M`, with the restricted orientations.
+* {forward}`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisToBiprod_dualityMap`:
+  the square at $`H^p_c(U \cap V) \longrightarrow H^p_c(U) \boxplus H^p_c(V)`, for arbitrary opens
+  $`U` and $`V`.
+* {forward}`TauCeti.HomologicalOrientation.compactSupportCohomologyMayerVietorisFromBiprod_dualityMap`:
+  the square at $`H^p_c(U) \boxplus H^p_c(V) \longrightarrow H^p_c(M)`, for arbitrary opens $`U` and
+  $`V`.
+* {forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_sup_eq_top`: *Poincaré duality
+  for an open cover by two sets*, from duality on $`U`, $`V` and $`U \cap V` and
+  $`H^{n+1}_c(U \cap V) = 0`.
+* {forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`: the same for the union
+  of two open subsets of $`M`, with the restricted orientations.
 
 ## Implementation notes
 
-The open subsets are taken in `Opens (TopCat.of M)`, as for the Mayer–Vietoris sequence of
-cohomology with compact supports (`TopCat.compactSupportCohomologyMayerVietorisToBiprod`), and
-inherit the charted space structure of `M`
-(`TopologicalSpace.Opens.instChartedSpaceToTopCatObj`). The homology row is written with the maps
-of the Mayer–Vietoris sequence of simplicial sets (`SSet.mayerVietorisToBiprod` and
-`SSet.mayerVietorisFromBiprod`), which are the first two maps of the Mayer–Vietoris sequence of
-singular homology (`TopCat.mayerVietoris_exact₂`).
+The open subsets are taken in
+{forward_lean}`∀ (M : Type) [TopologicalSpace M], TopologicalSpace.Opens (TopCat.of M) = TopologicalSpace.Opens (TopCat.of M)`,
+as for the Mayer–Vietoris sequence of cohomology with compact supports
+({name}`TopCat.compactSupportCohomologyMayerVietorisToBiprod`), and inherit the charted space
+structure of $`M` ({name}`TopologicalSpace.Opens.instChartedSpaceToTopCatObj`). The homology row is
+written with the maps of the Mayer–Vietoris sequence of simplicial sets
+({name}`SSet.mayerVietorisToBiprod` and {name}`SSet.mayerVietorisFromBiprod`), which are the first
+two maps of the Mayer–Vietoris sequence of singular homology ({name}`TopCat.mayerVietoris_exact₂`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, the diagram of Mayer–Vietoris sequences in the proof of Lemma 3.36, and its step
-  from `U`, `V` and `U ∩ V` to `U ∪ V` by the five lemma.
+  from $`U`, $`V` and $`U \cap V` to $`U \cup V` by the five lemma.
 -/
 
 public section
@@ -106,12 +115,14 @@ variable {p q : ℕ} (h : p + q = n)
 
 variable (U V : Opens (TopCat.of M))
 
-/-- **The duality maps commute with the first Mayer–Vietoris maps**: for any opens `U` and `V` of
-`M`, not necessarily covering `M`, the map `Hᵖ_c(U ∩ V) ⟶ Hᵖ_c(U) ⊞ Hᵖ_c(V)` of the Mayer–Vietoris
-sequence of cohomology with compact supports, followed by the duality maps of `U` and `V`, is the
-duality map of `U ∩ V` followed by the map `H_q(U ∩ V) ⟶ H_q(U) ⊞ H_q(V)` of the Mayer–Vietoris
-sequence of singular homology. Both maps have components the map induced by the inclusion into `U`
-and minus the map induced by the inclusion into `V`. -/
+/-- *The duality maps commute with the first Mayer–Vietoris maps*: for any opens {lean}`U` and
+{lean}`V` of {lean}`M`, not necessarily covering {lean}`M`, the map
+$`H^p_c(U \cap V) \longrightarrow H^p_c(U) \boxplus H^p_c(V)` of the Mayer–Vietoris sequence of
+cohomology with compact supports, followed by the duality maps of {lean}`U` and {lean}`V`, is the
+duality map of $`U \cap V` followed by the map
+$`H_q(U \cap V) \longrightarrow H_q(U) \boxplus H_q(V)` of the Mayer–Vietoris sequence of singular
+homology. Both maps have components the map induced by the inclusion into {lean}`U` and minus the
+map induced by the inclusion into {lean}`V`. -/
 @[reassoc]
 theorem compactSupportCohomologyMayerVietorisToBiprod_dualityMap :
     TopCat.compactSupportCohomologyMayerVietorisToBiprod (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L U V p ≫
@@ -136,11 +147,13 @@ theorem compactSupportCohomologyMayerVietorisToBiprod_dualityMap :
     -- As in the first component, only up to unfolding `singularHomologyFunctor`.
     erw [Category.assoc, SSet.mayerVietorisToBiprod_snd, Preadditive.comp_neg]
 
-/-- **The duality maps commute with the second Mayer–Vietoris maps**: for any opens `U` and `V` of
-`M`, not necessarily covering `M`, the map `Hᵖ_c(U) ⊞ Hᵖ_c(V) ⟶ Hᵖ_c(M)` of the Mayer–Vietoris
-sequence of cohomology with compact supports, followed by the duality map of `M`, is the duality
-maps of `U` and `V` followed by the map `H_q(U) ⊞ H_q(V) ⟶ H_q(M)` of the Mayer–Vietoris sequence of
-singular homology. Both maps are the sums of the maps induced by the inclusions. -/
+/-- *The duality maps commute with the second Mayer–Vietoris maps*: for any opens {lean}`U` and
+{lean}`V` of {lean}`M`, not necessarily covering {lean}`M`, the map
+$`H^p_c(U) \boxplus H^p_c(V) \longrightarrow H^p_c(M)` of the Mayer–Vietoris sequence of cohomology
+with compact supports, followed by the duality map of {lean}`M`, is the duality maps of {lean}`U`
+and {lean}`V` followed by the map $`H_q(U) \boxplus H_q(V) \longrightarrow H_q(M)` of the
+Mayer–Vietoris sequence of singular homology. Both maps are the sums of the maps induced by the
+inclusions. -/
 @[reassoc]
 theorem compactSupportCohomologyMayerVietorisFromBiprod_dualityMap :
     TopCat.compactSupportCohomologyMayerVietorisFromBiprod (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L U V
@@ -166,8 +179,8 @@ section Union
 
 variable {U V}
 
-/-- `compactSupportCohomologyMayerVietorisToBiprod_dualityMap` as an equation of linear maps, the
-form of the commuting squares in Mathlib's five lemma for modules. -/
+/-- {name}`compactSupportCohomologyMayerVietorisToBiprod_dualityMap` as an equation of linear maps,
+the form of the commuting squares in Mathlib's five lemma for modules. -/
 private lemma toBiprod_comp_dualityMap :
     (SSet.mayerVietorisToBiprod L
         (TopCat.toSSet.map ((Opens.toTopCat (TopCat.of M)).map (homOfLE inf_le_left)))
@@ -180,7 +193,8 @@ private lemma toBiprod_comp_dualityMap :
   LinearMap.ext fun x ↦ (ConcreteCategory.congr_hom
     (o.compactSupportCohomologyMayerVietorisToBiprod_dualityMap hn L h U V) x).symm
 
-/-- `compactSupportCohomologyMayerVietorisFromBiprod_dualityMap` as an equation of linear maps. -/
+/-- {name}`compactSupportCohomologyMayerVietorisFromBiprod_dualityMap` as an equation of linear
+maps. -/
 private lemma fromBiprod_comp_dualityMap :
     (SSet.mayerVietorisFromBiprod L (TopCat.toSSet.map (Opens.inclusion' U))
         (TopCat.toSSet.map (Opens.inclusion' V)) q).hom.comp
@@ -192,8 +206,8 @@ private lemma fromBiprod_comp_dualityMap :
   LinearMap.ext fun x ↦ (ConcreteCategory.congr_hom
     (o.compactSupportCohomologyMayerVietorisFromBiprod_dualityMap hn L h U V) x).symm
 
-/-- `compactSupportCohomologyMayerVietorisToBiprod_dualityMap` in degree `(p + 1, q)` as an
-equation of linear maps, with both duality maps multiplied by the sign `(-1) ^ (p + 1)` of the
+/-- {name}`compactSupportCohomologyMayerVietorisToBiprod_dualityMap` in degree $`(p + 1, q)` as an
+equation of linear maps, with both duality maps multiplied by the sign $`(-1)^{p + 1}` of the
 square of the connecting maps. -/
 private lemma toBiprod_comp_neg_one_pow_zsmul_dualityMap {p q : ℕ} (h : p + 1 + q = n) :
     (SSet.mayerVietorisToBiprod L
@@ -210,7 +224,7 @@ private lemma toBiprod_comp_neg_one_pow_zsmul_dualityMap {p q : ℕ} (h : p + 1 
     (congrArg (((-1 : ℤ) ^ (p + 1)) • ·)
       (LinearMap.congr_fun (o.toBiprod_comp_dualityMap hn L h) x))
 
-/-- `HomologicalOrientation.dualityMap_mayerVietorisδ` as an equation of linear maps. -/
+/-- {name}`HomologicalOrientation.dualityMap_mayerVietorisδ` as an equation of linear maps. -/
 private lemma mayerVietorisδ_comp_dualityMap (hUV : U ⊔ V = ⊤) {p q : ℕ} (h : p + (q + 1) = n) :
     (TopCat.mayerVietorisδ L U.isOpen V.isOpen
         (congrArg (fun W : Opens (TopCat.of M) ↦ (W : Set (TopCat.of M))) hUV)
@@ -223,14 +237,15 @@ private lemma mayerVietorisδ_comp_dualityMap (hUV : U ⊔ V = ⊤) {p q : ℕ} 
   LinearMap.ext fun x ↦
     ConcreteCategory.congr_hom (o.dualityMap_mayerVietorisδ L hn U V hUV p q h) x
 
-/-- **Poincaré duality for the union of two open sets.** Let `M` be covered by open sets `U` and
-`V`, oriented by the restrictions of `o`. If the duality maps of `U`, `V` and `U ∩ V` are bijective
-in every degree and `Hⁿ⁺¹_c(U ∩ V; L)` vanishes, then the duality map
-`Hᵖ_c(M; L) ⟶ H_q(M; L)`, `p + q = n`, of `M` is bijective.
+/-- *Poincaré duality for the union of two open sets.* Let {lean}`M` be covered by open sets
+{lean}`U` and {lean}`V`, oriented by the restrictions of {lean}`o`. If the duality maps of
+{lean}`U`, {lean}`V` and $`U \cap V` are bijective in every degree and $`H^{n+1}_c(U \cap V; L)`
+vanishes, then the duality map $`H^p_c(M; L) \longrightarrow H_q(M; L)`, $`p + q = n`, of {lean}`M`
+is bijective.
 
-The vanishing of `Hⁿ⁺¹_c(U ∩ V; L)` stands in for duality in degree `(n + 1, -1)`, where the
-Mayer–Vietoris sequence of homology has ended: it is needed for `p = n`, and holds for every
-`n`-manifold, as part of Poincaré duality. -/
+The vanishing of $`H^{n+1}_c(U \cap V; L)` stands in for duality in degree $`(n + 1, -1)`, where the
+Mayer–Vietoris sequence of homology has ended: it is needed for $`p = n`, and holds for every
+{lean}`n`-manifold, as part of Poincaré duality. -/
 theorem bijective_dualityMap_of_sup_eq_top (hUV : U ⊔ V = ⊤)
     (hDU : ∀ p q (h : p + q = n),
       Function.Bijective ((o.comap U.isOpenEmbedding).dualityMap hn L p q h))
@@ -278,11 +293,12 @@ theorem bijective_dualityMap_of_sup_eq_top (hUV : U ⊔ V = ⊤)
       (((isUnit_neg_one (α := ℤ)).pow (p + 1)).smul_bijective.1.comp
         ((Concrete.biprod_map_bijective_iff _ _).2 ⟨hDU _ _ h', hDV _ _ h'⟩).1)
 
-/-- **Poincaré duality for the union of two open subsets.** If the duality maps of open subsets
-`U`, `V` and `U ∩ V` of `M`, for the orientations pulled back from `M`, are bijective in every
-degree and `Hⁿ⁺¹_c(U ∩ V; L)` vanishes, then the duality map `Hᵖ_c(U ∪ V; L) ⟶ H_q(U ∪ V; L)`,
-`p + q = n`, is bijective. This is the union step of the Mayer–Vietoris induction for Poincaré
-duality (`TauCeti.mayerVietoris_induction`). -/
+/-- *Poincaré duality for the union of two open subsets.* If the duality maps of open subsets
+{lean}`U`, {lean}`V` and $`U \cap V` of {lean}`M`, for the orientations pulled back from {lean}`M`,
+are bijective in every degree and $`H^{n+1}_c(U \cap V; L)` vanishes, then the duality map
+$`H^p_c(U \cup V; L) \longrightarrow H_q(U \cup V; L)`, $`p + q = n`, is bijective. This is the
+union step of the Mayer–Vietoris induction for Poincaré duality
+({name}`TauCeti.mayerVietoris_induction`). -/
 theorem bijective_dualityMap_comap_sup {U V : Opens M}
     (hDU : ∀ p q (h : p + q = n),
       Function.Bijective ((o.comap U.isOpenEmbedding').dualityMap hn L p q h))

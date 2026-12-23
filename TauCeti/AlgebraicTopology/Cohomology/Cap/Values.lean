@@ -7,28 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products of simplices with ring-valued singular cochains
 
-For a commutative ring `k`, a singular cochain with coefficients `𝟙_ (ModuleCat k)` is determined
-by its values in `k` on singular simplices (`TauCeti.cochainValuesEquiv`). This file computes the
-cap product along the unitors in these terms: capping a singular `(p + q)`-simplex `σ` with a
-`p`-cochain `φ` gives the back `q`-face of `σ` with coefficient the value of `φ` on its front
-`p`-face,
-the cap product `σ ⌢ φ = φ(σ|[v₀, …, v_p]) σ|[v_p, …, v_{p+q}]` of Hatcher, Section 3.3. It is
-the counterpart for cap products of `TopCat.cochainValuesEquiv_cupCochain`.
+For a commutative ring $`k`, a singular cochain with coefficients the tensor unit $`\mathbb{1}` of
+{name}`ModuleCat` over $`k` is determined by its values in $`k` on singular simplices
+({name}`TauCeti.cochainValuesEquiv`). This file computes the cap product along the unitors in these
+terms: capping a singular $`(p + q)`-simplex $`\sigma` with a $`p`-cochain $`\varphi` gives the back
+$`q`-face of $`\sigma` with coefficient the value of $`\varphi` on its front $`p`-face, the cap
+product
+$`\sigma \frown \varphi = \varphi(\sigma|[v_0, \ldots, v_p])\, \sigma|[v_p, \ldots, v_{p+q}]` of
+Hatcher, Section 3.3. It is the counterpart for cap products of
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Values")}`TopCat.cochainValuesEquiv_cupCochain`.
 
-The tensor unit `𝟙_ (ModuleCat k)` is `ModuleCat.of k k` by definition, and the cochains are given
-directly to `cochainValuesEquiv k (ModuleCat.of k k)`, as for cup products.
+The tensor unit $`\mathbb{1}_{\operatorname{ModuleCat}(k)}` is {name}`ModuleCat.of` applied to $`k`
+and $`k` by definition, and the cochains are given directly to
+{name (full := TauCeti.cochainValuesEquiv)}`cochainValuesEquiv` over $`k` with coefficient module
+$`k` (that is, {name}`ModuleCat.of` applied to $`k` and $`k`), as for cup products.
 
 ## Main results
 
-* `TopCat.capChain_ιChainComplex_one`: the cap product of a singular simplex and a cochain.
+* {forward}`TopCat.capChain_ιChainComplex_one`: the cap product of a singular simplex and a cochain.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3.
 -/
 
@@ -44,9 +51,10 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X : TopCat.{w})
 
-/-- **The cap product of a simplex and a cochain**: with values in a commutative ring `k`, capping
-a singular `(p + q)`-simplex `σ` with a `p`-cochain `φ` gives the back `q`-face of `σ` with
-coefficient the value of `φ` on the front `p`-face of `σ`. -/
+/-- *The cap product of a simplex and a cochain*: with values in a commutative ring {lean}`k`,
+capping a singular $`(p + q)`-simplex {lean}`σ` with a {lean}`p`-cochain {lean}`φ` gives the back
+{lean}`q`-face of {lean}`σ` with coefficient the value of {lean}`φ` on the front {lean}`p`-face of
+{lean}`σ`. -/
 lemma capChain_ιChainComplex_one (p q n : ℕ) (h : p + q = n)
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k))
     (σ : (toSSet.obj X) _⦋n⦌) :

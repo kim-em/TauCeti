@@ -12,41 +12,45 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cross.Product
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic
 
 import TauCeti.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The middle cup pairing of a product of two spheres
 
-The pullbacks of the normalized top class of `Sⁿ` along the first and second projections
-form a basis of `Hⁿ(Sⁿ × Sⁿ; k)` for `n > 0`, over any commutative ring. Their squares
-vanish, and their ordered cup product evaluates on a cross product `u × v` to the product
-`⟨θ, u⟩ ⟨θ, v⟩` of the values of the dual `θ` of the native homology generator
-(`TauCeti.singularCupPairing_sphereSelfProd_basis_zero_one_singularHomologyCross`), so to one
-on the cross product of the native homology generators. The reverse order contributes the sign
-`(-1)^(n*n)`. On the image `g_* x` of a class under a map `g` to the product, each factor class
-evaluates as `θ` does on the image of `x` under the corresponding component of `g`
-(`TauCeti.singularKronecker_sphereSelfProdBasis_zero_map`,
-`TauCeti.singularKronecker_sphereSelfProdBasis_one_map`).
+The pullbacks of the normalized top class of $`S^n` along the first and second projections form a
+basis of $`H^n(S^n \times S^n; k)` for $`n > 0`, over any commutative ring. Their squares vanish,
+and their ordered cup product evaluates on a cross product $`u \times v` to the product
+$`\langle\theta, u\rangle \langle\theta, v\rangle` of the values of the dual $`\theta` of the native
+homology generator
+({forward}`TauCeti.singularCupPairing_sphereSelfProd_basis_zero_one_singularHomologyCross`), so to
+one on the cross product of the native homology generators. The reverse order contributes the sign
+$`(-1)^{n\cdot n}`. On the image $`g_* x` of a class under a map $`g` to the product, each factor
+class evaluates as $`\theta` does on the image of $`x` under the corresponding component of $`g`
+({forward}`TauCeti.singularKronecker_sphereSelfProdBasis_zero_map`,
+{forward}`TauCeti.singularKronecker_sphereSelfProdBasis_one_map`).
 
 In even dimension the matrix is the hyperbolic plane. In particular this computes the
-integral cup pairing of `S² × S²`, with the factor classes and their signs retained.
+integral cup pairing of $`S^2 \times S^2`, with the factor classes and their signs retained.
 The homology class used here is explicitly the cross product of the standard generators;
 no identification with a manifold orientation class is part of this file.
 
 In even dimension the cup squares of the factor classes vanish and the square of a class with
-coordinates `(x₀, x₁)` is `2 x₀ x₁` times the top class. By naturality of the cup product, the
+coordinates $`(x_0, x_1)` is $`2 x_0 x_1` times the top class. By naturality of the cup product, the
 pullback along a continuous self-map preserves these squares, so over a ring without zero divisors
-in which `2 ≠ 0` a self-map whose pullback fixes the diagonal class `c (a₀ + a₁)`, `c ≠ 0`, acts
-as the identity or as the factor swap
-(`TauCeti.singularCohomologyMap_smul_add_sphereSelfProdBasis_eq_iff`). On `S² × S²` this is the
-constraint on the action of the symplectomorphisms of an equal-area split symplectic form, whose
-class is a nonzero multiple of `a₀ + a₁` in real cohomology.
+in which $`2 \ne 0` a self-map whose pullback fixes the diagonal class $`c (a_0 + a_1)`, $`c \ne 0`,
+acts as the identity or as the factor swap
+({forward}`TauCeti.singularCohomologyMap_smul_add_sphereSelfProdBasis_eq_iff`). On $`S^2 \times S^2`
+this is the constraint on the action of the symplectomorphisms of an equal-area split symplectic
+form, whose class is a nonzero multiple of $`a_0 + a_1` in real cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, the cup product and the cohomology of
+* A. Hatcher, _Algebraic Topology_, Section 3.2, the cup product and the cohomology of
   products of spheres.
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347, §2.4 (the symplectomorphism group of `S² × S²`).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347, §2.4 (the symplectomorphism group of $`S^2 \times S^2`).
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TauCeti
 
 variable (k : Type w) [CommRing k]
 
-/-- The middle cohomology basis of `Sᵈ⁺¹ × Sᵈ⁺¹`, ordered by the first and second factor.
-The sphere classes evaluate to one on the native standard homology generators. -/
+/-- The middle cohomology basis of $`S^{d+1} \times S^{d+1}`, ordered by the first and second
+factor. The sphere classes evaluate to one on the native standard homology generators. -/
 def singularCohomologySphereSelfProdBasis (d : ℕ) :
     Module.Basis (Fin 2) k
       ((TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1)).singularCohomology
@@ -98,9 +102,9 @@ lemma singularCohomologySphereSelfProdBasis_one (d : ℕ) :
   rw [TopCat.singularCohomologySphereProdEquiv_apply]
   simp [singularCohomologyTopCatSphereEquiv_symm_eq_smul]
 
-/-- The first factor class evaluates on the image `g_* x` of a class under a map `g` to the product
-as the dual `θ` of the standard generator evaluates on the image of `x` under the first component
-`g ≫ pr₁` of `g`. -/
+/-- The first factor class evaluates on the image $`g_* x` of a class under a map {lean}`g` to the
+product as the dual $`\theta` of the standard generator evaluates on the image of {lean}`x` under
+the first component $`g \gg pr_1` of {lean}`g`. -/
 lemma singularKronecker_sphereSelfProdBasis_zero_map (d : ℕ) {P : TopCat.{w}}
     (g : P ⟶ TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1))
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) (d + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj P) :
@@ -115,9 +119,9 @@ lemma singularKronecker_sphereSelfProdBasis_zero_map (d : ℕ) {P : TopCat.{w}}
   rw [singularCohomologySphereSelfProdBasis_zero, TopCat.singularKronecker_naturality,
     Functor.map_comp, ModuleCat.comp_apply, ModuleCat.comp_apply]
 
-/-- The second factor class evaluates on the image `g_* x` of a class under a map `g` to the
-product as the dual `θ` of the standard generator evaluates on the image of `x` under the second
-component `g ≫ pr₂` of `g`. -/
+/-- The second factor class evaluates on the image $`g_* x` of a class under a map {lean}`g` to the
+product as the dual $`\theta` of the standard generator evaluates on the image of {lean}`x` under
+the second component $`g \gg pr_2` of {lean}`g`. -/
 lemma singularKronecker_sphereSelfProdBasis_one_map (d : ℕ) {P : TopCat.{w}}
     (g : P ⟶ TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1))
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) (d + 1)).obj (𝟙_ (ModuleCat.{w} k))).obj P) :
@@ -133,7 +137,7 @@ lemma singularKronecker_sphereSelfProdBasis_one_map (d : ℕ) {P : TopCat.{w}}
     Functor.map_comp, ModuleCat.comp_apply, ModuleCat.comp_apply]
 
 /-- The cross product of the two standard sphere homology generators, with coefficients
-transported from `k ⊗ k` to `k` by the left unitor. -/
+transported from $`k \otimes k` to {lean}`k` by the left unitor. -/
 def singularHomologySphereSelfProdClass (d : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{w} k) (d + 1 + (d + 1))).obj
       (𝟙_ (ModuleCat.{w} k))).obj (TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1)) :=
@@ -166,8 +170,9 @@ lemma singularCup_sphereSelfProd_basis_self (d : ℕ) (i : Fin 2) :
       singularCohomologySphereSelfProdBasis_one, TopCat.singularCup_naturality,
       TopCat.singularCup_singularCohomologyTopCatSphereGenerator_self, map_zero]
 
-/-- The ordered product of the factor classes evaluates on a cross product `u × v` to
-`⟨θ, u⟩ ⟨θ, v⟩`, where `θ` is the dual of the standard generator of `H_{d+1}(Sᵈ⁺¹; k)`. -/
+/-- The ordered product of the factor classes evaluates on a cross product $`u \times v` to
+$`\langle\theta, u\rangle \langle\theta, v\rangle`, where $`\theta` is the dual of the standard
+generator of $`H_{d+1}(S^{d+1}; k)`. -/
 lemma singularCupPairing_sphereSelfProd_basis_zero_one_singularHomologyCross (d : ℕ)
     (u v : ((singularHomologyFunctor (ModuleCat.{w} k) (d + 1)).obj
       (𝟙_ (ModuleCat.{w} k))).obj (TopCat.sphere.{w} (d + 1))) :
@@ -234,7 +239,7 @@ theorem toMatrix_singularCupPairing_sphereSelfProd_of_even (d : ℕ) (hd : Even 
   rw [toMatrix_singularCupPairing_sphereSelfProd, (hd.mul_right (d + 1)).neg_one_pow]
 
 /-- The middle cup pairing in factor coordinates. In even dimension this is
-`a₀ b₁ + a₁ b₀`, and a class of coordinates `(a₀,a₁)` has square `2 a₀ a₁`. -/
+$`a_0 b_1 + a_1 b_0`, and a class of coordinates $`(a_0,a_1)` has square $`2 a_0 a_1`. -/
 theorem singularCupPairing_sphereSelfProd_eq (d : ℕ)
     (α β : (TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1)).singularCohomology
       (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) (d + 1)) :
@@ -249,8 +254,8 @@ theorem singularCupPairing_sphereSelfProd_eq (d : ℕ)
     (singularCohomologySphereSelfProdBasis k d), toMatrix_singularCupPairing_sphereSelfProd]
   simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, mul_assoc, mul_left_comm]
 
-/-- The even-dimensional middle cup matrix has determinant `-1`, in particular for the
-integral pairing of `S² × S²`. -/
+/-- The even-dimensional middle cup matrix has determinant $`-1`, in particular for the
+integral pairing of $`S^2 \times S^2`. -/
 theorem det_toMatrix_singularCupPairing_sphereSelfProd_of_even (d : ℕ) (hd : Even (d + 1)) :
     (LinearMap.BilinForm.toMatrix (singularCohomologySphereSelfProdBasis k d)
       ((TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1)).singularCupPairing k rfl
@@ -264,7 +269,7 @@ section SelfMap
 
 variable {k}
 
-/-- The factor swap of `Sᵈ⁺¹ × Sᵈ⁺¹` pulls the first factor class back to the second. -/
+/-- The factor swap of $`S^{d+1} \times S^{d+1}` pulls the first factor class back to the second. -/
 lemma singularCohomologyMap_braiding_sphereSelfProdBasis_zero (d : ℕ) :
     TopCat.singularCohomologyMap (β_ (TopCat.sphere.{w} (d + 1)) (TopCat.sphere.{w} (d + 1))).hom
         (d + 1) (singularCohomologySphereSelfProdBasis k d 0) =
@@ -273,7 +278,7 @@ lemma singularCohomologyMap_braiding_sphereSelfProdBasis_zero (d : ℕ) :
     ← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp,
     CartesianMonoidalCategory.braiding_hom_fst]
 
-/-- The factor swap of `Sᵈ⁺¹ × Sᵈ⁺¹` pulls the second factor class back to the first. -/
+/-- The factor swap of $`S^{d+1} \times S^{d+1}` pulls the second factor class back to the first. -/
 lemma singularCohomologyMap_braiding_sphereSelfProdBasis_one (d : ℕ) :
     TopCat.singularCohomologyMap (β_ (TopCat.sphere.{w} (d + 1)) (TopCat.sphere.{w} (d + 1))).hom
         (d + 1) (singularCohomologySphereSelfProdBasis k d 1) =
@@ -282,8 +287,8 @@ lemma singularCohomologyMap_braiding_sphereSelfProdBasis_one (d : ℕ) :
     ← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp,
     CartesianMonoidalCategory.braiding_hom_snd]
 
-/-- In even dimension, the factor coordinates `(a₀, a₁)` of a class of `Sᵈ⁺¹ × Sᵈ⁺¹` whose cup
-square vanishes satisfy `2 a₀ a₁ = 0`. -/
+/-- In even dimension, the factor coordinates $`(a_0, a_1)` of a class of $`S^{d+1} \times S^{d+1}`
+whose cup square vanishes satisfy $`2 a_0 a_1 = 0`. -/
 private lemma two_mul_repr_mul_repr_eq_zero_of_singularCup_self_eq_zero {d : ℕ}
     (hd : Even (d + 1))
     {α : (TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1)).singularCohomology
@@ -297,22 +302,23 @@ private lemma two_mul_repr_mul_repr_eq_zero_of_singularCup_self_eq_zero {d : ℕ
   simp only [map_zero, ModuleCat.hom_zero, LinearMap.zero_apply, one_mul] at h
   linear_combination -h
 
-/-- **Self-maps of `Sᵈ⁺¹ × Sᵈ⁺¹` fixing the diagonal class.** Let `d + 1` be even, `k` a ring
-without zero divisors in which `2 ≠ 0`, such as `ℤ` or `ℝ`, and `c ≠ 0`. A continuous self-map `f`
-of `Sᵈ⁺¹ × Sᵈ⁺¹` whose pullback fixes `c (a₀ + a₁)`, for the factor classes `a₀` and `a₁` of
-`Hᵈ⁺¹(Sᵈ⁺¹ × Sᵈ⁺¹; k)`, acts on `Hᵈ⁺¹` as the identity or as the factor swap; conversely both of
-these fix `c (a₀ + a₁)`.
+/-- *Self-maps of $`S^{d+1} \times S^{d+1}` fixing the diagonal class.* Let $`d + 1` be even,
+{lean}`k` a ring without zero divisors in which $`2 \ne 0`, such as $`\mathbb{Z}` or $`\mathbb{R}`,
+and $`c \ne 0`. A continuous self-map {lean}`f` of $`S^{d+1} \times S^{d+1}` whose pullback fixes
+$`c (a_0 + a_1)`, for the factor classes $`a_0` and $`a_1` of $`H^{d+1}(S^{d+1} \times S^{d+1}; k)`,
+acts on $`H^{d+1}` as the identity or as the factor swap; conversely both of these fix
+$`c (a_0 + a_1)`.
 
 No hypothesis on the intersection form is needed: the cup product is natural, so the pullback
-preserves the vanishing of the cup squares `a₀ ⌣ a₀` and `a₁ ⌣ a₁`, and in the hyperbolic plane
-the only classes with vanishing square are the multiples of `a₀` and of `a₁`. In odd dimension the
-cup square of every middle class vanishes, and the statement fails: on the torus `S¹ × S¹` the
-linear map of matrix `[[2, -1], [-1, 2]]` fixes `a₀ + a₁`.
+preserves the vanishing of the cup squares $`a_0 \smile a_0` and $`a_1 \smile a_1`, and in the
+hyperbolic plane the only classes with vanishing square are the multiples of $`a_0` and of $`a_1`.
+In odd dimension the cup square of every middle class vanishes, and the statement fails: on the
+torus $`S^1 \times S^1` the linear map of matrix $`[[2, -1], [-1, 2]]` fixes $`a_0 + a_1`.
 
-For `d + 1 = 2` and `k = ℝ`, the class of a split symplectic form on `S² × S²` with equal areas on
-the two factors is, under the de Rham isomorphism, of the form `c (a₀ + a₁)` with `c ≠ 0`. So the
-pullback of a symplectomorphism of such a form acts on `H²(S² × S²; ℝ)` as the identity or as the
-factor swap. -/
+For $`d + 1 = 2` and $`k = \mathbb{R}`, the class of a split symplectic form on $`S^2 \times S^2`
+with equal areas on the two factors is, under the de Rham isomorphism, of the form $`c (a_0 + a_1)`
+with $`c \ne 0`. So the pullback of a symplectomorphism of such a form acts on
+$`H^2(S^2 \times S^2; \mathbb{R})` as the identity or as the factor swap. -/
 theorem singularCohomologyMap_smul_add_sphereSelfProdBasis_eq_iff {d : ℕ} [NoZeroDivisors k]
     (h2 : (2 : k) ≠ 0) (hd : Even (d + 1))
     (f : TopCat.sphere.{w} (d + 1) ⊗ TopCat.sphere.{w} (d + 1) ⟶

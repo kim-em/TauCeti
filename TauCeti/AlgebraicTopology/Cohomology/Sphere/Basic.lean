@@ -11,53 +11,60 @@ public import TauCeti.AlgebraicTopology.Cohomology.Kunneth
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Zero
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 public import TauCeti.AlgebraicTopology.Singular.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular cohomology of spheres and of products with spheres
 
-For every commutative ring `k` and every `k`-module `M`, evaluation on the native standard
-homology generator identifies `Hⁿ⁺¹(Sⁿ⁺¹; M)` with `M`. Positive-degree cohomology vanishes
+For every commutative ring $`k` and every $`k`-module $`M`, evaluation on the native standard
+homology generator identifies $`H^{n+1}(S^{n+1}; M)` with $`M`. Positive-degree cohomology vanishes
 outside the sphere dimension, including for the zero-sphere. No hereditary-ring or
 injectivity assumption is needed: the singular homology of a sphere with coefficients in
-`k` is free, so the Kronecker map is an isomorphism over any commutative ring. The identification
-of the top cohomology with `M` and the vanishing in the other positive degrees transfer to any
+$`k` is free, so the Kronecker map is an isomorphism over any commutative ring. The identification
+of the top cohomology with $`M` and the vanishing in the other positive degrees transfer to any
 space homotopy equivalent to the unit sphere of a real normed space of the right dimension, such
-as the circle in `ℂ` or the three-sphere in `ℂ²`
-(`ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv`,
-`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_sphere_of_ne`).
+as the circle in $`\mathbb{C}` or the three-sphere in $`\mathbb{C}^2`
+({forward}`ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv`,
+{forward}`ContinuousMap.HomotopyEquiv.isZero_singularCohomology_of_sphere_of_ne`).
 
 The equivalence is natural in the coefficient module. Its evaluation formula uses exactly
-`TauCeti.reducedSingularHomologyTopCatSphereIso` and the canonical reduced-to-ordinary
+{name}`TauCeti.reducedSingularHomologyTopCatSphereIso` and the canonical reduced-to-ordinary
 inclusion; it does not choose another orientation or generator. In particular its inverse
 applied to a nonzero coefficient gives a nonzero top cohomology class.
 
-Dually to the standard generator `TauCeti.singularHomologyTopCatSphereGenerator` of
-`Hₙ₊₁(Sⁿ⁺¹; k)`, the class `TauCeti.singularCohomologyTopCatSphereGenerator` of `Hⁿ⁺¹(Sⁿ⁺¹; k)`
-takes the value `1` on it, while `TauCeti.singularCohomologyTopCatSphereTopClass` unifies this class
-with `TauCeti.singularCohomologyTopCatSphereZeroClass` across all sphere dimensions `d ≥ 0`. The
-cup square of `TauCeti.singularCohomologyTopCatSphereGenerator` vanishes, since `H²ⁿ⁺²(Sⁿ⁺¹; k) = 0`
-(`TopCat.singularCup_singularCohomologyTopCatSphereGenerator_self`).
+Dually to the standard generator {name}`TauCeti.singularHomologyTopCatSphereGenerator` of
+$`H_{n+1}(S^{n+1}; k)`, the class {forward}`TauCeti.singularCohomologyTopCatSphereGenerator` of
+$`H^{n+1}(S^{n+1}; k)` takes the value $`1` on it, while
+{forward}`TauCeti.singularCohomologyTopCatSphereTopClass` unifies this class with
+{name}`TauCeti.singularCohomologyTopCatSphereZeroClass` across all sphere dimensions $`d \ge 0`. The
+cup square of {forward}`TauCeti.singularCohomologyTopCatSphereGenerator` vanishes, since
+$`H^{2n+2}(S^{n+1}; k) = 0`
+({forward}`TopCat.singularCup_singularCohomologyTopCatSphereGenerator_self`).
 
 Since the homology of a sphere is free of finite rank, the Künneth theorem for cohomology applies
 to a product with a sphere over every commutative ring and with no hypothesis on the other factor
-(`TopCat.singularCohomologyKunneth_sphere_bijective`).
+({forward}`TopCat.singularCohomologyKunneth_sphere_bijective`).
 
-For a sphere of positive dimension `m + 1` this decomposition is made explicit, with the summands
-named as pullbacks and cup products (`TopCat.singularCohomologySphereProdEquiv`): for
-`m + 1 + q = n`,
+For a sphere of positive dimension $`m + 1` this decomposition is made explicit, with the summands
+named as pullbacks and cup products ({forward}`TopCat.singularCohomologySphereProdEquiv`): for
+$`m + 1 + q = n`,
 
-`Hⁿ(Y; k) × H^q(Y; k) ≃ Hⁿ(S^{m+1} × Y; k)`,  `(b, c) ↦ pr₂^* b + pr₁^* θ ⌣ pr₂^* c`,
+$`H^n(Y; k) \times H^q(Y; k) \simeq H^n(S^{m+1} \times Y; k)`,
+$`(b, c) \mapsto \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta \smile \mathrm{pr}_2^* c`,
 
-where `θ ∈ H^{m+1}(S^{m+1}; k)` evaluates to `1` on the standard generator of the homology of the
-sphere. The inverse sends a class to its slant products by the class of a point and by the
+where $`\theta \in H^{m+1}(S^{m+1}; k)` evaluates to $`1` on the standard generator of the homology
+of the sphere. The inverse sends a class to its slant products by the class of a point and by the
 standard generator; that these two slant products determine the class is the detection theorem
-`TopCat.eq_zero_of_forall_singularSlant_eq_zero`, since the two classes span the homology of the
-sphere. For `k = ℤ` and the circle this splits `H²(S¹ × Y; ℤ)` into `pr₂^* H²(Y; ℤ)` and
-`θ ⌣ pr₂^* H¹(Y; ℤ)`, with all torsion of `Y` retained.
+{name}`TopCat.eq_zero_of_forall_singularSlant_eq_zero`, since the two classes span the homology of
+the sphere. For $`k = \mathbb{Z}` and the circle this splits $`H^2(S^1 \times Y; \mathbb{Z})` into
+$`\mathrm{pr}_2^* H^2(Y; \mathbb{Z})` and $`\theta \smile \mathrm{pr}_2^* H^1(Y; \mathbb{Z})`, with
+all torsion of $`Y` retained.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1 (universal coefficients) and Section 3.2
+* A. Hatcher, _Algebraic Topology_, Section 3.1 (universal coefficients) and Section 3.2
   (the cohomology of spheres).
 -/
 
@@ -112,16 +119,17 @@ lemma singularKronecker_singularCohomologyTopCatSphereEquiv_symm (n : ℕ) (m : 
   rw [← singularCohomologyTopCatSphereEquiv_apply]
   exact (singularCohomologyTopCatSphereEquiv k M n).apply_symm_apply m
 
-/-- **The dual of the sphere generator**: the class of `Hⁿ⁺¹(TopCat.sphere (n + 1); k)` taking
-the value `1` on the standard generator `TauCeti.singularHomologyTopCatSphereGenerator`. It
-generates `Hⁿ⁺¹(TopCat.sphere (n + 1); k) ≅ k`. Both coefficients are written as the monoidal unit
-`𝟙_ (ModuleCat k)`, the form in which cup and slant products take them. -/
+/-- *The dual of the sphere generator*: the class of $`H^{n+1}(\operatorname{sphere}(n + 1); k)`
+taking the value $`1` on the standard generator
+{name}`TauCeti.singularHomologyTopCatSphereGenerator`. It generates
+$`H^{n+1}(\operatorname{sphere}(n + 1); k) \cong k`. Both coefficients are written as the monoidal
+unit {lean}`𝟙_ (ModuleCat k)`, the form in which cup and slant products take them. -/
 def singularCohomologyTopCatSphereGenerator (n : ℕ) :
     (TopCat.sphere.{w} (n + 1)).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
       (𝟙_ (ModuleCat.{w} k)) (n + 1) :=
   (singularCohomologyTopCatSphereEquiv k (𝟙_ (ModuleCat.{w} k)) n).symm 1
 
-/-- The dual of the sphere generator pairs to `1` with the standard generator. -/
+/-- The dual of the sphere generator pairs to $`1` with the standard generator. -/
 @[simp]
 lemma singularKronecker_singularCohomologyTopCatSphereGenerator (n : ℕ) :
     (TopCat.sphere.{w} (n + 1)).singularKronecker k (n + 1)
@@ -129,32 +137,33 @@ lemma singularKronecker_singularCohomologyTopCatSphereGenerator (n : ℕ) :
         (singularHomologyTopCatSphereGenerator k n) = (1 : k) :=
   singularKronecker_singularCohomologyTopCatSphereEquiv_symm k _ n 1
 
-/-- **The standard top cohomology class of `Sᵈ`**: the indicator class of the positive pole for
-`d = 0` (`TauCeti.singularCohomologyTopCatSphereZeroClass`), and the generator dual to the standard
-homology generator for `d ≥ 1` (`TauCeti.singularCohomologyTopCatSphereGenerator`). -/
+/-- *The standard top cohomology class of $`S^d`*: the indicator class of the positive pole for
+$`d = 0` ({name}`TauCeti.singularCohomologyTopCatSphereZeroClass`), and the generator dual to the
+standard homology generator for $`d \ge 1`
+({name}`TauCeti.singularCohomologyTopCatSphereGenerator`). -/
 def singularCohomologyTopCatSphereTopClass :
     (d : ℕ) → (TopCat.sphere.{w} d).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
       (𝟙_ (ModuleCat.{w} k)) d
   | 0 => singularCohomologyTopCatSphereZeroClass k
   | d + 1 => singularCohomologyTopCatSphereGenerator k d
 
-/-- In degree `0`, `TauCeti.singularCohomologyTopCatSphereTopClass` is the indicator class of the
-positive pole. -/
+/-- In degree $`0`, {name}`TauCeti.singularCohomologyTopCatSphereTopClass` is the indicator class of
+the positive pole. -/
 @[simp]
 theorem singularCohomologyTopCatSphereTopClass_zero :
     singularCohomologyTopCatSphereTopClass k 0 = singularCohomologyTopCatSphereZeroClass k :=
   (rfl)
 
-/-- In positive degree `d + 1`, `TauCeti.singularCohomologyTopCatSphereTopClass` is the standard
-generator of `Hᵈ⁺¹(Sᵈ⁺¹; k)`. -/
+/-- In positive degree $`d + 1`, {name}`TauCeti.singularCohomologyTopCatSphereTopClass` is the
+standard generator of $`H^{d+1}(S^{d+1}; k)`. -/
 @[simp]
 theorem singularCohomologyTopCatSphereTopClass_succ (d : ℕ) :
     singularCohomologyTopCatSphereTopClass k (d + 1) =
       singularCohomologyTopCatSphereGenerator k d :=
   (rfl)
 
-/-- The dual `θ` of the sphere generator spans `Hⁿ⁺¹(TopCat.sphere (n + 1); k)`: the inverse of
-evaluation on the standard generator sends `c` to `c θ`. -/
+/-- The dual $`\theta` of the sphere generator spans $`H^{n+1}(\operatorname{sphere}(n + 1); k)`:
+the inverse of evaluation on the standard generator sends {lean}`c` to $`c \theta`. -/
 @[simp]
 theorem singularCohomologyTopCatSphereEquiv_symm_eq_smul (n : ℕ) (c : k) :
     (singularCohomologyTopCatSphereEquiv k (𝟙_ (ModuleCat.{w} k)) n).symm c =
@@ -197,10 +206,11 @@ open scoped ContinuousMap
 variable (k : Type w) [CommRing k] (M : ModuleCat.{w} k) {X : Type w} [TopologicalSpace X]
   {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The cohomology of a space homotopy equivalent to the unit sphere of a real normed space of
-dimension `n + 1` vanishes in positive degrees other than `n`**, with arbitrary module coefficients
-over any commutative ring. It is transported along `e.topCatSphere hF : X ≃ₕ TopCat.sphere n`
-(`ContinuousMap.HomotopyEquiv.topCatSphere`). -/
+/-- *The cohomology of a space homotopy equivalent to the unit sphere of a real normed space of
+dimension $`n + 1` vanishes in positive degrees other than {lean}`n`*, with arbitrary module
+coefficients over any commutative ring. It is transported along
+{lean}`e.topCatSphere hF : X ≃ₕ TopCat.sphere n` ({name}`ContinuousMap.HomotopyEquiv.topCatSphere`).
+-/
 theorem isZero_singularCohomology_of_sphere_of_ne (e : X ≃ₕ Metric.sphere (0 : F) 1) {n m : ℕ}
     (hF : Module.finrank ℝ F = n + 1) (hm₀ : m ≠ 0) (hmn : m ≠ n) :
     IsZero ((TopCat.of X).singularCohomology (ModuleCat.of k k) k M m) := by
@@ -208,20 +218,20 @@ theorem isZero_singularCohomology_of_sphere_of_ne (e : X ≃ₕ Metric.sphere (0
   exact (isZero_singularCohomology_topCatSphere_of_ne k M n q hmn).of_iso
     ((e.topCatSphere hF).singularCohomologyIso (ModuleCat.of k k) k M (q + 1)).symm
 
-/-- **The top cohomology of a space homotopy equivalent to the unit sphere of a real normed space
-of dimension `n + 2`** is the coefficient module, `Hⁿ⁺¹(X; M) ≃ M`: pullback along the homotopy
-inverse of `e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)`
-(`ContinuousMap.HomotopyEquiv.topCatSphere`), followed by evaluation on the standard homology
-generator (`TauCeti.singularCohomologyTopCatSphereEquiv`). -/
+/-- *The top cohomology of a space homotopy equivalent to the unit sphere of a real normed space of
+dimension $`n + 2`* is the coefficient module, $`H^{n+1}(X; M) \simeq M`: pullback along the
+homotopy inverse of {lean}`e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)`
+({name}`ContinuousMap.HomotopyEquiv.topCatSphere`), followed by evaluation on the standard homology
+generator ({name}`TauCeti.singularCohomologyTopCatSphereEquiv`). -/
 def singularCohomologySphereEquiv (e : X ≃ₕ Metric.sphere (0 : F) 1) {n : ℕ}
     (hF : Module.finrank ℝ F = n + 1 + 1) :
     (TopCat.of X).singularCohomology (ModuleCat.of k k) k M (n + 1) ≃ₗ[k] M :=
   ((e.topCatSphere hF).singularCohomologyIso (ModuleCat.of k k) k M (n + 1)).symm.toLinearEquiv ≪≫ₗ
     singularCohomologyTopCatSphereEquiv k M n
 
-/-- `ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv` pulls a class back along the
-homotopy inverse of `e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)` and evaluates it with
-`TauCeti.singularCohomologyTopCatSphereEquiv`. -/
+/-- {name}`ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv` pulls a class back along the
+homotopy inverse of {lean}`e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)` and evaluates it with
+{name}`TauCeti.singularCohomologyTopCatSphereEquiv`. -/
 @[simp]
 lemma singularCohomologySphereEquiv_apply (e : X ≃ₕ Metric.sphere (0 : F) 1) {n : ℕ}
     (hF : Module.finrank ℝ F = n + 1 + 1)
@@ -232,9 +242,10 @@ lemma singularCohomologySphereEquiv_apply (e : X ≃ₕ Metric.sphere (0 : F) 1)
   rw [singularCohomologySphereEquiv, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     Iso.symm_hom, singularCohomologyIso_inv]
 
-/-- The inverse of `ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv` sends `c` to the
-pullback along `e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)` of the sphere class evaluating
-to `c` on the standard homology generator (`TauCeti.singularCohomologyTopCatSphereEquiv`). -/
+/-- The inverse of {name}`ContinuousMap.HomotopyEquiv.singularCohomologySphereEquiv` sends {lean}`c`
+to the pullback along {lean}`e.topCatSphere hF : X ≃ₕ TopCat.sphere (n + 1)` of the sphere class
+evaluating to {lean}`c` on the standard homology generator
+({name}`TauCeti.singularCohomologyTopCatSphereEquiv`). -/
 @[simp]
 lemma singularCohomologySphereEquiv_symm_apply (e : X ≃ₕ Metric.sphere (0 : F) 1) {n : ℕ}
     (hF : Module.finrank ℝ F = n + 1 + 1) (c : M) :
@@ -250,18 +261,20 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (Y : TopCat.{w})
 
-/-- **The cohomology of a product with a sphere**: over every commutative ring `k`, the cohomology
-cross product induces an isomorphism `⨁_{p + q = n} Hᵖ(Sᵈ; k) ⊗ H^q(Y; k) ≅ Hⁿ(Sᵈ × Y; k)` for
-every space `Y`, since the homology of the sphere is free of finite rank. For `d = 1` and
-`k = ℤ` this splits `Hⁿ(S¹ × Y; ℤ)` into the cross products of `H⁰(S¹; ℤ) ≅ ℤ` with `Hⁿ(Y; ℤ)` and
-of `H¹(S¹; ℤ) ≅ ℤ` with `Hⁿ⁻¹(Y; ℤ)`, torsion included. -/
+/-- *The cohomology of a product with a sphere*: over every commutative ring {lean}`k`, the
+cohomology cross product induces an isomorphism
+$`\bigoplus_{p + q = n} H^p(S^d; k) \otimes H^q(Y; k) \cong H^n(S^d \times Y; k)` for every space
+{lean}`Y`, since the homology of the sphere is free of finite rank. For $`d = 1` and
+$`k = \mathbb{Z}` this splits $`H^n(S^1 \times Y; \mathbb{Z})` into the cross products of
+$`H^0(S^1; \mathbb{Z}) \cong \mathbb{Z}` with $`H^n(Y; \mathbb{Z})` and of
+$`H^1(S^1; \mathbb{Z}) \cong \mathbb{Z}` with $`H^{n-1}(Y; \mathbb{Z})`, torsion included. -/
 theorem singularCohomologyKunneth_sphere_bijective (d n : ℕ) :
     Function.Bijective (singularCohomologyKunneth (sphere.{w} d) Y (𝟙_ (ModuleCat.{w} k))
       (𝟙_ (ModuleCat.{w} k)) k (λ_ (𝟙_ (ModuleCat.{w} k))).hom n) :=
   singularCohomologyKunneth_bijective _ Y n fun _ _ ↦ inferInstance
 
-/-- The cup square of the generator `θ` of `Hᵈ⁺¹(Sᵈ⁺¹; k)` vanishes, since
-`H²ᵈ⁺²(Sᵈ⁺¹; k) = 0`. -/
+/-- The cup square of the generator $`\theta` of $`H^{d+1}(S^{d+1}; k)` vanishes, since
+$`H^{2d+2}(S^{d+1}; k) = 0`. -/
 @[simp]
 theorem singularCup_singularCohomologyTopCatSphereGenerator_self (d : ℕ) :
     (TopCat.sphere.{w} (d + 1)).singularCup k (λ_ _).inv (λ_ _).hom (d + 1) (d + 1)
@@ -284,8 +297,8 @@ open CartesianMonoidalCategory HomologicalComplex
 
 variable {k : Type w} [CommRing k] (Y : TopCat.{w})
 
-/-- A class of `S^{m+1} × Y` whose slant products by the class of a point and by the standard
-generator of `H_{m+1}(S^{m+1}; k)` vanish is zero: these two classes span the homology of the
+/-- A class of $`S^{m+1} \times Y` whose slant products by the class of a point and by the standard
+generator of $`H_{m+1}(S^{m+1}; k)` vanish is zero: these two classes span the homology of the
 sphere, and slant products by the homology of the sphere detect the cohomology of the product. -/
 private lemma eq_zero_of_singularSlant_sphere (m q n : ℕ) (h : m + 1 + q = n)
     (x₀ : sphere.{w} (m + 1))
@@ -347,8 +360,9 @@ private lemma eq_zero_of_singularSlant_sphere (m q n : ℕ) (h : m + 1 + q = n)
         ((TauCeti.reducedSingularHomologySuccIso _ p).app _).symm
     rw [(ModuleCat.isZero_iff_subsingleton.mp hz).elim x 0, map_zero, LinearMap.zero_apply]
 
-/-- The map `Hⁿ(Y; k) × H^q(Y; k) ⟶ Hⁿ(S^{m+1} × Y; k)`, `(b, c) ↦ pr₂^* b + pr₁^* θ ⌣ pr₂^* c`,
-underlying `TopCat.singularCohomologySphereProdEquiv`. -/
+/-- The map $`H^n(Y; k) \times H^q(Y; k) \longrightarrow H^n(S^{m+1} \times Y; k)`,
+$`(b, c) \mapsto \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta \smile \mathrm{pr}_2^* c`, underlying
+{forward}`TopCat.singularCohomologySphereProdEquiv`. -/
 private noncomputable def sphereProdCohomologyMap (m q n : ℕ) (h : m + 1 + q = n) :
     (Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n ×
       Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) →ₗ[k]
@@ -361,8 +375,8 @@ private noncomputable def sphereProdCohomologyMap (m q n : ℕ) (h : m + 1 + q =
         ((TauCeti.singularCohomologyTopCatSphereEquiv k (𝟙_ (ModuleCat.{w} k)) m).symm
           (1 : k)))).comp (TopCat.singularCohomologyMap (snd _ Y) q).hom)
 
-/-- The slant products `φ ↦ (φ / [x₀], φ / [S^{m+1}])` by the class of a point and by the standard
-generator, the inverse of `sphereProdCohomologyMap`. -/
+/-- The slant products $`\varphi \mapsto (\varphi / [x_0], \varphi / [S^{m+1}])` by the class of a
+point and by the standard generator, the inverse of {name}`sphereProdCohomologyMap`. -/
 private noncomputable def sphereProdSlant (m q n : ℕ) (h : m + 1 + q = n) :
     (sphere.{w} (m + 1) ⊗ Y).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
         (𝟙_ (ModuleCat.{w} k)) n →ₗ[k]
@@ -416,17 +430,20 @@ private lemma sphereProdCohomologyMap_sphereProdSlant (m q n : ℕ) (h : m + 1 +
   exact eq_zero_of_singularSlant_sphere Y m q n h _ _ (congrArg Prod.fst hG)
     (congrArg Prod.snd hG)
 
-/-- **The cohomology of a product with a sphere** of positive dimension `m + 1`, with
-coefficients in a commutative ring `k`: for `m + 1 + q = n`,
+/-- *The cohomology of a product with a sphere* of positive dimension $`m + 1`, with
+coefficients in a commutative ring {lean}`k`: for $`m + 1 + q = n`,
 
-`Hⁿ(Y; k) × H^q(Y; k) ≃ Hⁿ(S^{m+1} × Y; k)`,  `(b, c) ↦ pr₂^* b + pr₁^* θ ⌣ pr₂^* c`,
+$`H^n(Y; k) \times H^q(Y; k) \simeq H^n(S^{m+1} \times Y; k)`,
+$`(b, c) \mapsto \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta \smile \mathrm{pr}_2^* c`,
 
-where `θ ∈ H^{m+1}(S^{m+1}; k)` is the class dual to the standard generator of the homology of the
-sphere (`TauCeti.singularCohomologyTopCatSphereEquiv`). The inverse sends a class `φ` to its slant
-products `(φ / [x₀], φ / [S^{m+1}])` by the class of a point and by the standard generator
-(`TopCat.singularCohomologySphereProdEquiv_symm_apply`). No hypothesis is placed on `Y`, and
-torsion is retained: for `k = ℤ`, `m = 0` and `n = 2` this is the splitting
-`H²(S¹ × Y; ℤ) = pr₂^* H²(Y; ℤ) ⊕ (θ ⌣ pr₂^* H¹(Y; ℤ))`. -/
+where $`\theta \in H^{m+1}(S^{m+1}; k)` is the class dual to the standard generator of the homology
+of the sphere ({name}`TauCeti.singularCohomologyTopCatSphereEquiv`). The inverse sends a class
+$`\varphi` to its slant products $`(\varphi / [x_0], \varphi / [S^{m+1}])` by the class of a point
+and by the standard generator ({forward}`TopCat.singularCohomologySphereProdEquiv_symm_apply`). No
+hypothesis is placed on {lean}`Y`, and torsion is retained: for $`k = \mathbb{Z}`, $`m = 0` and
+$`n = 2` this is the splitting
+$`H^2(S^1 \times Y; \mathbb{Z}) = \mathrm{pr}_2^* H^2(Y; \mathbb{Z}) \oplus (\theta \smile \mathrm{pr}_2^* H^1(Y; \mathbb{Z}))`.
+-/
 noncomputable def singularCohomologySphereProdEquiv (m q n : ℕ) (h : m + 1 + q = n) :
     (Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n ×
       Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) ≃ₗ[k]
@@ -436,8 +453,8 @@ noncomputable def singularCohomologySphereProdEquiv (m q n : ℕ) (h : m + 1 + q
     (LinearMap.ext (sphereProdCohomologyMap_sphereProdSlant Y m q n h))
     (LinearMap.ext (sphereProdSlant_sphereProdCohomologyMap Y m q n h))
 
-/-- The splitting of the cohomology of `S^{m+1} × Y` sends `(b, c)` to
-`pr₂^* b + pr₁^* θ ⌣ pr₂^* c`. -/
+/-- The splitting of the cohomology of $`S^{m+1} \times Y` sends $`(b, c)` to
+$`\mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta \smile \mathrm{pr}_2^* c`. -/
 @[simp]
 lemma singularCohomologySphereProdEquiv_apply (m q n : ℕ) (h : m + 1 + q = n)
     (b : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n)
@@ -452,8 +469,9 @@ lemma singularCohomologySphereProdEquiv_apply (m q n : ℕ) (h : m + 1 + q = n)
           (TopCat.singularCohomologyMap (snd _ Y) q c) :=
   (rfl)
 
-/-- The inverse of the splitting of the cohomology of `S^{m+1} × Y` sends a class `φ` to its slant
-products by the class of any point `x₀` and by the standard generator of `H_{m+1}(S^{m+1}; k)`. -/
+/-- The inverse of the splitting of the cohomology of $`S^{m+1} \times Y` sends a class {lean}`φ` to
+its slant products by the class of any point {lean}`x₀` and by the standard generator of
+$`H_{m+1}(S^{m+1}; k)`. -/
 lemma singularCohomologySphereProdEquiv_symm_apply (m q n : ℕ) (h : m + 1 + q = n)
     (x₀ : sphere.{w} (m + 1))
     (φ : (sphere.{w} (m + 1) ⊗ Y).singularCohomology (𝟙_ (ModuleCat.{w} k)) k

@@ -13,73 +13,83 @@ import TauCeti.AlgebraicTopology.Cohomology.Cup.Connecting
 import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
 import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Thom isomorphism for a product bundle
 
-Let `B` be a topological space and `F` a finite-dimensional real normed space of dimension
-`r = finrank ℝ F ≥ 0`. The product bundle `B × F → B` has Thom pair `(B × F, B × (F ∖ {0}))`
-(`TauCeti.prodThomPair`) and projection `π : B × F → B` (`TauCeti.prodThomPairProj`). For a class
-`u ∈ Hʳ(B × F, B × (F ∖ {0}); K)` with coefficients in a commutative ring `K`, the map
+Let $`B` be a topological space and $`F` a finite-dimensional real normed space of dimension
+$`r = \operatorname{finrank}(\mathbb{R}, F) \ge 0`. The product bundle $`B \times F \to B` has Thom
+pair $`(B \times F, B \times (F \setminus \{0\}))` ({name}`TauCeti.prodThomPair`) and projection
+$`\pi : B \times F \to B` ({name}`TauCeti.prodThomPairProj`). For a class
+$`u \in H^r(B \times F, B \times (F \setminus \{0\}); K)` with coefficients in a commutative ring
+$`K`, the map
 
-`Hᵖ(B; M) ⟶ Hᵖ⁺ʳ(B × F, B × (F ∖ {0}); M)`,  `a ↦ π^*a ⌣ u`
+$`H^p(B; M) \to H^{p+r}(B \times F, B \times (F \setminus \{0\}); M)`, $`a \mapsto \pi^* a \smile u`
 
-(`TopPair.pullbackCup`) is the Thom map of `u`. This file proves that it is bijective in every
-degree and for every module of coefficients `M` as soon as `u` restricts on the fibre pair
-`(F, F ∖ {0})` over every point to a generator of `Hʳ(F, F ∖ {0}; K) ≅ K`
-(`TauCeti.bijective_pullbackCup_prodThomPair`), bundled as the `K`-linear equivalence
-`TauCeti.prodThomPairPullbackCupEquiv`. This is the Thom isomorphism over a single trivializing
-open set, the case that the Mayer–Vietoris step `TopCat.bijective_pullbackCupRestrict_union`
+({name}`TopPair.pullbackCup`) is the Thom map of $`u`. This file proves that it is bijective in
+every degree and for every module of coefficients $`M` as soon as $`u` restricts on the fibre pair
+$`(F, F \setminus \{0\})` over every point to a generator of $`H^r(F, F \setminus \{0\}; K) \cong K`
+({forward}`TauCeti.bijective_pullbackCup_prodThomPair`), bundled as the $`K`-linear equivalence
+{forward}`TauCeti.prodThomPairPullbackCupEquiv`. This is the Thom isomorphism over a single
+trivializing open set, the case that the Mayer–Vietoris step
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.PullbackCup")}`TopCat.bijective_pullbackCupRestrict_union`
 extends to unions of trivializing open sets.
 
-For positive rank `r = d + 1 ≥ 1`, the proof first treats the class `δ σ`, where
-`σ ∈ Hᵈ(B × (F ∖ {0}); K)` is pulled back from the standard top class of `Sᵈ`
-(`TauCeti.prodThomPairPuncturedClass`) and `δ` is the connecting morphism of the pair. The
-connecting morphism is linear over the cohomology of `B × F` up to sign
-(`TopPair.singularCohomologyδ_singularCup`), and the cup product is graded commutative
-(`TopCat.singularCup_gradedComm`), so
+For positive rank $`r = d + 1 \ge 1`, the proof first treats the class $`\delta \sigma`, where
+$`\sigma \in H^d(B \times (F \setminus \{0\}); K)` is pulled back from the standard top class of
+$`S^d` ({name}`TauCeti.prodThomPairPuncturedClass`) and $`\delta` is the connecting morphism of the
+pair. The connecting morphism is linear over the cohomology of $`B \times F` up to sign
+({name}`TopPair.singularCohomologyδ_singularCup`), and the cup product is graded commutative
+({name}`TopCat.singularCup_gradedComm`), so
 
-`π^*a ⌣ δ σ = (-1)^(p r) δ (σ ⌣ π^*a)`
+$`\pi^* a \smile \delta \sigma = (-1)^{p r} \delta(\sigma \smile \pi^* a)`
 
-for `a` of degree `p`, and for a class `σ` of any degree
-(`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ`). The right-hand side is, up to that sign,
-the equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` computed from the cohomology of
-`Sᵈ × B`, so the Thom map of `δ σ` is bijective. The same identity applies in rank one to the class
-`σ ∈ H⁰(B × (F ∖ {0}); K)` of the positive side (`TauCeti.prodThomPairPuncturedLineClass`), and
-identifies its Thom map with the equivalence `TauCeti.prodThomPairSingularCohomologyLineEquiv`
-computed from the two sides
-(`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ_prodThomPairPuncturedLineClass`). For rank
-`0` (`Subsingleton F`), `B × (F ∖ {0})` is empty and the projection `π : B × F → B` is a
-homeomorphism, so the preimage of `1 ∈ H⁰(B × F; K)` has bijective Thom map
-(`TopPair.bijective_pullbackCup_of_isEmpty`).
+for $`a` of degree $`p`, and for a class $`\sigma` of any degree
+({forward}`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ`). The right-hand side is, up to
+that sign, the equivalence {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` computed from
+the cohomology of $`S^d \times B`, so the Thom map of $`\delta \sigma` is bijective. The same
+identity applies in rank one to the class $`\sigma \in H^0(B \times (F \setminus \{0\}); K)` of the
+positive side ({name}`TauCeti.prodThomPairPuncturedLineClass`), and identifies its Thom map with the
+equivalence {name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` computed from the two sides
+({forward}`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ_prodThomPairPuncturedLineClass`).
+For rank $`0` ({forward_lean}`Subsingleton F`), $`B \times (F \setminus \{0\})` is empty and the
+projection $`\pi : B \times F \to B` is a homeomorphism, so the preimage of
+$`1 \in H^0(B \times F; K)` has bijective Thom map
+({name}`TopPair.bijective_pullbackCup_of_isEmpty`).
 
-A general class `u` is then `π^*c ⌣ v` for a unique `c ∈ H⁰(B; K)` and our model class `v`.
-Restricted to the fibre over `b`, it is the value `c(b)` times the restriction of `v`; since
-`Hʳ(F, F ∖ {0}; K)` is one copy of `K`, it can only generate if `c(b)` is a unit. A degree-zero
-class whose values are units is a unit for the cup product (`TauCeti.exists_singularCup_eq_one`),
-and the Thom map of `u` is that of `v` composed with the cup product by `c`, which is then
-bijective (`TauCeti.bijective_singularCup_left_of_singularCup_eq_one`).
+A general class $`u` is then $`\pi^* c \smile v` for a unique $`c \in H^0(B; K)` and our model class
+$`v`. Restricted to the fibre over $`b`, it is the value $`c(b)` times the restriction of $`v`;
+since $`H^r(F, F \setminus \{0\}; K)` is one copy of $`K`, it can only generate if $`c(b)` is a
+unit. A degree-zero class whose values are units is a unit for the cup product
+({name}`TauCeti.exists_singularCup_eq_one`), and the Thom map of $`u` is that of $`v` composed with
+the cup product by $`c`, which is then bijective
+({name}`TauCeti.bijective_singularCup_left_of_singularCup_eq_one`).
 
 ## Main definitions and results
 
-* `TauCeti.pullbackCup_prodThomPair_singularCohomologyδ`: the Thom map of `δ σ` is, up to the sign
-  `(-1)^(p r)`, the equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` (all positive
-  ranks `r = d + 1 ≥ 1`).
-* `TauCeti.pullbackCup_prodThomPair_singularCohomologyδ_prodThomPairPuncturedLineClass`: in rank
-  one, the Thom map of `δ σ` for the class `σ` of the positive side is, up to the sign `(-1)^p`, the
-  equivalence `TauCeti.prodThomPairSingularCohomologyLineEquiv`.
-* `TauCeti.bijective_pullbackCup_prodThomPair`: **the Thom isomorphism for a product bundle** of
-  arbitrary finite rank `r ≥ 0`.
-* `TauCeti.bijective_pullbackCup_prodThomPair_snd`: `a ↦ π^*a ⌣ pr₂^* g` is bijective for any
-  generator `g` of `Hʳ(F, F ∖ {0}; K)`.
-* `TauCeti.prodThomPairPullbackCupEquiv`: the `K`-linear equivalence
-  `Hᵖ(B; M) ≃ₗ[K] Hᵐ(B × F, B × (F ∖ {0}); M)` given by `a ↦ π^*a ⌣ u`.
+* {forward}`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ`: the Thom map of $`\delta \sigma`
+  is, up to the sign $`(-1)^{p r}`, the equivalence
+  {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` (all positive ranks $`r = d + 1 \ge 1`).
+* {forward}`TauCeti.pullbackCup_prodThomPair_singularCohomologyδ_prodThomPairPuncturedLineClass`: in
+  rank one, the Thom map of $`\delta \sigma` for the class $`\sigma` of the positive side is, up to
+  the sign $`(-1)^p`, the equivalence {name}`TauCeti.prodThomPairSingularCohomologyLineEquiv`.
+* {forward}`TauCeti.bijective_pullbackCup_prodThomPair`: *the Thom isomorphism for a product bundle*
+  of arbitrary finite rank $`r \ge 0`.
+* {forward}`TauCeti.bijective_pullbackCup_prodThomPair_snd`:
+  $`a \mapsto \pi^* a \smile \operatorname{pr}_2^* g` is bijective for any generator $`g` of
+  $`H^r(F, F \setminus \{0\}; K)`.
+* {forward}`TauCeti.prodThomPairPullbackCupEquiv`: the $`K`-linear equivalence
+  $`H^p(B; M) \simeq_{K} H^m(B \times F, B \times (F \setminus \{0\}); M)` given by
+  $`a \mapsto \pi^* a \smile u`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, Lemma 10.3 and Theorem 10.4.
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10.
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10.
 -/
 
 public section
@@ -95,12 +105,14 @@ namespace TauCeti
 variable {K : Type w} [CommRing K] (M : ModuleCat.{w} K)
   {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-! ### The Thom map of `δ σ` -/
+/-! ### The Thom map of $`\delta \sigma` -/
 
 omit [NormedSpace ℝ F] in
-/-- For any class `σ ∈ H^q(B × (F ∖ {0}); K)` with `q + 1 = r`, the Thom map `a ↦ π^*a ⌣ δ σ` of
-the product bundle sends `a ∈ Hᵖ(B; M)` to `(-1)^(p r) δ (σ ⌣ π^*a)`: the connecting morphism moves
-the cup product with `π^*a` past `δ`, and graded commutativity exchanges `π^*a` and `σ`. -/
+/-- For any class $`\sigma \in H^q(B \times (F \setminus \{0\}); K)` with $`q + 1 = r`, the Thom map
+$`a \mapsto \pi^* a \smile \delta \sigma` of the product bundle sends $`a \in H^p(B; M)` to
+$`(-1)^{p r} \delta(\sigma \smile \pi^* a)`: the connecting morphism moves the cup product with
+$`\pi^* a` past $`\delta`, and graded commutativity exchanges $`\pi^* a` and {lean}`σ`.
+-/
 private theorem pullbackCup_prodThomPair_singularCohomologyδ_eq_smul {q r : ℕ} (hq : q + 1 = r)
     {p n m : ℕ} (hn : q + p = n) (h : p + r = m)
     (σ : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} K)) K
@@ -134,8 +146,9 @@ private theorem pullbackCup_prodThomPair_singularCohomologyδ_eq_smul {q r : ℕ
     neg_one_pow_smul_neg_one_pow_smul]
 
 omit [NormedSpace ℝ F] in
-/-- The Thom map of `δ σ` is bijective in every degree as soon as `a ↦ δ (σ ⌣ π^*a)` is a linear
-equivalence `L`, since the Thom map is `L` up to a sign. -/
+/-- The Thom map of $`\delta \sigma` is bijective in every degree as soon as
+$`a \mapsto \delta(\sigma \smile \pi^* a)` is a linear equivalence {lean}`L`, since the Thom map is
+{lean}`L` up to a sign. -/
 private theorem bijective_pullbackCup_prodThomPair_singularCohomologyδ {q r : ℕ}
     (hq : q + 1 = r) {p n m : ℕ} (hn : q + p = n) (h : p + r = m)
     (σ : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} K)) K
@@ -162,10 +175,12 @@ section Sphere
 
 variable {d : ℕ}
 
-/-- **The Thom map of `δ σ`.** For a continuous linear equivalence `e : F ≃L[ℝ] ℝᵈ⁺¹` and the class
-`σ = TauCeti.prodThomPairPuncturedClass` of `B × (F ∖ {0})`, the Thom map `a ↦ π^*a ⌣ δ σ` of the
-product bundle sends `a ∈ Hᵖ(B; M)` to `(-1)^(p (d + 1)) δ (σ ⌣ π^*a)`, the image of `a` under the
-equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` up to that sign. -/
+/-- *The Thom map of $`\delta \sigma`.* For a continuous linear equivalence
+$`e : F \to \mathbb{R}^{d+1}` and the class {forward_lean}`σ = TauCeti.prodThomPairPuncturedClass`
+of $`B \times (F \setminus \{0\})`, the Thom map $`a \mapsto \pi^* a \smile \delta \sigma` of the
+product bundle sends $`a \in H^p(B; M)` to $`(-1)^{p (d + 1)} \delta(\sigma \smile \pi^* a)`, the
+image of {lean}`a` under the equivalence {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv`
+up to that sign. -/
 theorem pullbackCup_prodThomPair_singularCohomologyδ (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     {p m : ℕ} (h : p + (d + 1) = m)
     (a : (TopCat.of B).singularCohomology (ModuleCat.of K K) K M p) :
@@ -183,11 +198,12 @@ end Sphere
 
 section Line
 
-/-- **The Thom map of `δ σ` in rank one.** For a continuous linear equivalence `e : F ≃L[ℝ] ℝ¹`
-and the class `σ = TauCeti.prodThomPairPuncturedLineClass` of the positive side of
-`B × (F ∖ {0})`, the Thom map `a ↦ π^*a ⌣ δ σ` of the product line bundle sends `a ∈ Hᵖ(B; M)` to
-`(-1)^p δ (σ ⌣ π^*a)`, the image of `a` under the equivalence
-`TauCeti.prodThomPairSingularCohomologyLineEquiv` up to that sign. -/
+/-- *The Thom map of $`\delta \sigma` in rank one.* For a continuous linear equivalence
+$`e : F \to \mathbb{R}^1` and the class {forward_lean}`σ = TauCeti.prodThomPairPuncturedLineClass`
+of the positive side of $`B \times (F \setminus \{0\})`, the Thom map
+$`a \mapsto \pi^* a \smile \delta \sigma` of the product line bundle sends $`a \in H^p(B; M)` to
+$`(-1)^p \delta(\sigma \smile \pi^* a)`, the image of {lean}`a` under the equivalence
+{name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` up to that sign. -/
 theorem pullbackCup_prodThomPair_singularCohomologyδ_prodThomPairPuncturedLineClass
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) {p m : ℕ} (h : p + 1 = m)
     (a : (TopCat.of B).singularCohomology (ModuleCat.of K K) K M p) :
@@ -205,9 +221,9 @@ end Line
 section RankZero
 
 omit [NormedSpace ℝ F] in
-/-- In rank `0` (`Subsingleton F`), `B × (F ∖ {0})` is empty, so the class in `H⁰(B × F, ∅; K)`
-corresponding to `1 ∈ H⁰(B × F; K)` has a bijective Thom map in every degree and for every module
-of coefficients. -/
+/-- In rank $`0` ({lean}`Subsingleton F`), $`B \times (F \setminus \{0\})` is empty, so the class in
+$`H^0(B \times F, \emptyset; K)` corresponding to $`1 \in H^0(B \times F; K)` has a bijective Thom
+map in every degree and for every module of coefficients. -/
 private theorem exists_forall_bijective_pullbackCup_prodThomPair_of_subsingleton [Subsingleton F] :
     ∃ v : (prodThomPair B F).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) 0,
       ∀ (M : ModuleCat.{w} K) (p m : ℕ) (h : p + 0 = m),
@@ -228,8 +244,8 @@ end RankZero
 /-! ### The Thom map of a general class -/
 
 omit [NormedSpace ℝ F] in
-/-- On the fibre over `b`, the class `π^*c ⌣ v` restricts to the value of `c` at `b` times the
-restriction of `v`. -/
+/-- On the fibre over {lean}`b`, the class $`\pi^* c \smile v` restricts to the value of {lean}`c`
+at {lean}`b` times the restriction of {lean}`v`. -/
 private theorem singularCohomologyMap_prodThomPairFiberMap_pullbackCup {r : ℕ} (b : B)
     (v : (prodThomPair B F).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) r)
     (c : (TopCat.of B).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) 0) :
@@ -251,8 +267,9 @@ private theorem singularCohomologyMap_prodThomPairFiberMap_pullbackCup {r : ℕ}
     LinearMap.smul_apply, TopCat.singularCohomologyZeroOne_def,
     TopPair.singularCup_constSingularCocycle_left K _ (η := 𝟙 _) (by monoidal) (by monoidal)]
 
-/-- For every finite rank `r ≥ 0`, the product bundle has a class whose Thom map is bijective in
-every degree and for every module of coefficients (`1` for `r = 0`, and `δ σ` for `r = d + 1`). -/
+/-- For every finite rank $`r \ge 0`, the product bundle has a class whose Thom map is bijective in
+every degree and for every module of coefficients ($`1` for $`r = 0`, and $`\delta \sigma` for
+$`r = d + 1`). -/
 private theorem exists_forall_bijective_pullbackCup_prodThomPair [FiniteDimensional ℝ F] :
     ∃ v : (prodThomPair B F).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
         (finrank ℝ F),
@@ -268,11 +285,13 @@ private theorem exists_forall_bijective_pullbackCup_prodThomPair [FiniteDimensio
       (prodThomPairSingularCohomologySphereEquiv M B e p m (by lia))
       (prodThomPairSingularCohomologySphereEquiv_apply M e p m (by lia))⟩
 
-/-- **The Thom isomorphism for a product bundle.** Let `F` be a finite-dimensional real normed space
-of dimension `r = finrank ℝ F ≥ 0`, and let `u ∈ Hʳ(B × F, B × (F ∖ {0}); K)` restrict on the fibre
-pair `(F, F ∖ {0})` over every point of `B` to a generator of the `K`-module `Hʳ(F, F ∖ {0}; K)`.
-Then for every `K`-module `M` and every degree `p`, the Thom map
-`Hᵖ(B; M) ⟶ Hᵖ⁺ʳ(B × F, B × (F ∖ {0}); M)`, `a ↦ π^*a ⌣ u`, is bijective. -/
+/-- *The Thom isomorphism for a product bundle.* Let {lean}`F` be a finite-dimensional real normed
+space of dimension $`r = \operatorname{finrank}(\mathbb{R}, F) \ge 0`, and let
+$`u \in H^r(B \times F, B \times (F \setminus \{0\}); K)` restrict on the fibre pair
+$`(F, F \setminus \{0\})` over every point of {lean}`B` to a generator of the {lean}`K`-module
+$`H^r(F, F \setminus \{0\}; K)`. Then for every {lean}`K`-module {lean}`M` and every degree
+{lean}`p`, the Thom map $`H^p(B; M) \to H^{p+r}(B \times F, B \times (F \setminus \{0\}); M)`,
+$`a \mapsto \pi^* a \smile u`, is bijective. -/
 theorem bijective_pullbackCup_prodThomPair [FiniteDimensional ℝ F]
     (u : (prodThomPair B F).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
       (finrank ℝ F))
@@ -303,9 +322,10 @@ theorem bijective_pullbackCup_prodThomPair [FiniteDimensional ℝ F]
   rw [hcomp]
   exact (hv M p m h).comp (bijective_singularCup_left_of_singularCup_eq_one hcc' M p)
 
-/-- **The Thom map of `pr₂^* g` on a product bundle is bijective.** For any generator `g` of
-`Hʳ(F, F ∖ {0}; K)`, `r = finrank ℝ F`, the map `a ↦ π^* a ⌣ pr₂^* g` is bijective from `Hᵖ(B; M)`
-to `Hᵐ(B × F, B × (F ∖ {0}); M)` whenever `p + r = m`. -/
+/-- *The Thom map of $`\operatorname{pr}_2^* g` on a product bundle is bijective.* For any generator
+{lean}`g` of $`H^r(F, F \setminus \{0\}; K)`, $`r = \operatorname{finrank}(\mathbb{R}, F)`, the map
+$`a \mapsto \pi^* a \smile \operatorname{pr}_2^* g` is bijective from $`H^p(B; M)` to
+$`H^m(B \times F, B \times (F \setminus \{0\}); M)` whenever $`p + r = m`. -/
 theorem bijective_pullbackCup_prodThomPair_snd [FiniteDimensional ℝ F]
     {g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology
       (ModuleCat.of K K) K (ModuleCat.of K K) (finrank ℝ F)} (hg : Submodule.span K {g} = ⊤)
@@ -318,9 +338,11 @@ theorem bijective_pullbackCup_prodThomPair_snd [FiniteDimensional ℝ F]
     exact hg) h
 
 variable (B F) in
-/-- **The Thom isomorphism for a product bundle**, bundled as a `K`-linear equivalence
-`Hᵖ(B; M) ≃ₗ[K] Hᵐ(B × F, B × (F ∖ {0}); M)`, `a ↦ π^* a ⌣ u`, for any fibrewise-generating class
-`u ∈ Hʳ(B × F, B × (F ∖ {0}); K)` (`r = finrank ℝ F`). -/
+/-- *The Thom isomorphism for a product bundle*, bundled as a {lean}`K`-linear equivalence
+$`H^p(B; M) \simeq_{K} H^m(B \times F, B \times (F \setminus \{0\}); M)`,
+$`a \mapsto \pi^* a \smile u`, for any fibrewise-generating class
+$`u \in H^r(B \times F, B \times (F \setminus \{0\}); K)`
+($`r = \operatorname{finrank}(\mathbb{R}, F)`). -/
 def prodThomPairPullbackCupEquiv [FiniteDimensional ℝ F]
     (p m : ℕ) (h : p + finrank ℝ F = m := by lia)
     (u : (prodThomPair B F).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
@@ -333,8 +355,8 @@ def prodThomPairPullbackCupEquiv [FiniteDimensional ℝ F]
     ((prodThomPair B F).pullbackCup M (prodThomPairProj B F) (finrank ℝ F) p m h u)
     (bijective_pullbackCup_prodThomPair M u hu h)
 
-/-- `TauCeti.prodThomPairPullbackCupEquiv` applies `TopPair.pullbackCup` along
-`TauCeti.prodThomPairProj`. -/
+/-- {name}`TauCeti.prodThomPairPullbackCupEquiv` applies {name}`TopPair.pullbackCup` along
+{name}`TauCeti.prodThomPairProj`. -/
 @[simp]
 theorem prodThomPairPullbackCupEquiv_apply [FiniteDimensional ℝ F]
     (p m : ℕ) (h : p + finrank ℝ F = m)

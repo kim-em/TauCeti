@@ -15,70 +15,87 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.AddCircle
 import TauCeti.Geometry.Sphere.Circle
 import TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair
 import TauCeti.LinearAlgebra.TensorProduct.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The intersection form of `(ℝ / Tℤ) × M`
+# The intersection form of $`(\mathbb{R} / T\mathbb{Z}) \times M`
 
-Let `M` be a compact connected oriented manifold of dimension `2p + 1` with `p + 1` even, and `k`
-an ordered field over which `Hᵖ⁺¹(M; k)` and `Hᵖ(M; k)` are finite dimensional. For `T > 0` the
-product `X = (ℝ / Tℤ) × M` is a closed manifold of dimension `2p + 2`. For any homological
-orientation of `X`, and any manifold structure on it, this file shows that the cup pairing on
-`Hᵖ⁺¹(X; k)` against the fundamental class `[X]_k` has both indices of inertia equal to
-`dim Hᵖ(M; k)`
-(`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`,
-`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_addCircle_prod_fundamentalClassOver`).
+Let $`M` be a compact connected oriented manifold of dimension $`2p + 1` with $`p + 1` even, and
+$`k` an ordered field over which $`H^{p+1}(M; k)` and $`H^{p}(M; k)` are finite dimensional. For
+$`T > 0` the product $`X = (\mathbb{R} / T\mathbb{Z}) \times M` is a closed manifold of dimension
+$`2p + 2`. For any homological orientation of $`X`, and any manifold structure on it, this file
+shows that the cup pairing on $`H^{p+1}(X; k)` against the fundamental class $`[X]_k` has both
+indices of inertia equal to $`\dim H^{p}(M; k)`
+({forward}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`,
+{forward}`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_addCircle_prod_fundamentalClassOver`).
 
-For a closed connected oriented three-manifold `Y` with finite-dimensional real cohomology,
-`k = ℝ` and `p = 1`, this is `b₂⁺(X) = b₂⁻(X) = b₁(Y)` for the real intersection form of
-`X = (ℝ / Tℤ) × Y`, for either orientation of `X`. For `T = 1` this is the four-manifold
-`(ℝ / ℤ)_s × Y` on which the Seiberg–Witten invariants of a product with a circle are computed.
+For a closed connected oriented three-manifold $`Y` with finite-dimensional real cohomology,
+$`k = \mathbb{R}` and $`p = 1`, this is $`b_2^+(X) = b_2^-(X) = b_1(Y)` for the real intersection
+form of $`X = (\mathbb{R} / T\mathbb{Z}) \times Y`, for either orientation of $`X`. For $`T = 1`
+this is the four-manifold $`(\mathbb{R} / \mathbb{Z})_s \times Y` on which the Seiberg–Witten
+invariants of a product with a circle are computed.
 
-The circle `ℝ / Tℤ` is homeomorphic to the unit circle `S¹ ⊆ ℝ²`, through the complex unit circle
-(`AddCircle.homeomorphSphere`), so `X` is homeomorphic to `S¹ × M`. The computation for manifolds
-homeomorphic to `Sᵈ⁺¹ × M`
-(`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`)
-then applies with `d = 0`.
+The circle $`\mathbb{R} / T\mathbb{Z}` is homeomorphic to the unit circle
+$`S^1 \subseteq \mathbb{R}^2`, through the complex unit circle ({name}`AddCircle.homeomorphSphere`),
+so $`X` is homeomorphic to $`S^1 \times M`. The computation for manifolds homeomorphic to
+$`S^{d+1} \times M`
+({name}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`)
+then applies with $`d = 0`.
 
-**The integral form is even.** With integer coefficients, the intersection form of a closed oriented
-four-manifold `X` (`TauCeti.HomologicalOrientation.intersectionForm`) is even as soon as a
-homeomorphism `X ≅ (ℝ / Tℤ) × Y` carries the fundamental class of `X` to a cross product
-`[ℝ / Tℤ] × y`: every class of `H₂(X; ℤ)` is Poincaré dual to a class pulled back from
-`(ℝ / Tℤ) × Y`, whose cup square against `[ℝ / Tℤ] × y` is even
-(`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`). This gives
-`TauCeti.HomologicalOrientation.even_intersectionForm_self_of_iso`, and for the product
-`(ℝ / Tℤ) × N` with a closed oriented three-manifold `N` and the product orientation,
-`TauCeti.HomologicalOrientation.even_intersectionForm_self_addCircle_prod`. So `(ℝ / Tℤ) × N` has
-no class of square `-1`. When `N` is moreover connected with finite-dimensional real cohomology,
-the real cup pairing of `(ℝ / Tℤ) × N` against `[X]_ℝ` has `b₂⁺ = b₁(N)` by the results above.
+*The integral form is even.* With integer coefficients, the intersection form of a closed oriented
+four-manifold $`X` ({name}`TauCeti.HomologicalOrientation.intersectionForm`) is even as soon as a
+homeomorphism $`X \cong (\mathbb{R} / T\mathbb{Z}) \times Y` carries the fundamental class of $`X`
+to a cross product $`[\mathbb{R} / T\mathbb{Z}] \times y`: every class of $`H_2(X; \mathbb{Z})` is
+Poincaré dual to a class pulled back from $`(\mathbb{R} / T\mathbb{Z}) \times Y`, whose cup square
+against $`[\mathbb{R} / T\mathbb{Z}] \times y` is even
+({name}`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`). This gives
+{forward}`TauCeti.HomologicalOrientation.even_intersectionForm_self_of_iso`, and for the product
+$`(\mathbb{R} / T\mathbb{Z}) \times N` with a closed oriented three-manifold $`N` and the product
+orientation, {forward}`TauCeti.HomologicalOrientation.even_intersectionForm_self_addCircle_prod`. So
+$`(\mathbb{R} / T\mathbb{Z}) \times N` has no class of square $`-1`. When $`N` is moreover connected
+with finite-dimensional real cohomology, the real cup pairing of
+$`(\mathbb{R} / T\mathbb{Z}) \times N` against $`[X]_{\mathbb{R}}` has $`b_2^+ = b_1(N)` by the
+results above.
 
-**Cross classes.** Let `N` be a closed oriented three-manifold and give `X = (ℝ / Tℤ) × N` the
-product orientation, with integral fundamental class `[ℝ / Tℤ] × [N]`. The Poincaré dual in `X`
-of a class `pr₂^* ψ` pulled back from `N` is the cross product of the circle with the Poincaré
-dual of `ψ` in `N`, with the plus sign of cross and cap:
-`PD_X(pr₂^* ψ) = [ℝ / Tℤ] × PD_N(ψ)` (`TauCeti.HomologicalOrientation.`
-`uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod`).
-Since Poincaré duality on `N` is onto `H₁(N; ℤ)`, every cross class `[ℝ / Tℤ] × c` is such a
-Poincaré dual, and pairing it with a second cross class `[ℝ / Tℤ] × c'` evaluates `pr₂^* ψ` on
-`[ℝ / Tℤ] × c'`, which vanishes because the projection to `N` kills that class. So the summand
-`[ℝ / Tℤ] × H₁(N; ℤ)` of `H₂(X; ℤ)` is isotropic for the intersection form
-(`TauCeti.HomologicalOrientation.`
-`intersectionForm_eq_zero_of_eq_singularHomologyCrossBilinear_addCircle_prod`).
+*Cross classes.* Let $`N` be a closed oriented three-manifold and give
+$`X = (\mathbb{R} / T\mathbb{Z}) \times N` the product orientation, with integral fundamental class
+$`[\mathbb{R} / T\mathbb{Z}] \times [N]`. The Poincaré dual in $`X` of a class
+$`\operatorname{pr}_2^* \psi` pulled back from $`N` is the cross product of the circle with the
+Poincaré dual of $`\psi` in $`N`, with the plus sign of cross and cap:
+$`\operatorname{PD}_X(\operatorname{pr}_2^* \psi) = [\mathbb{R} / T\mathbb{Z}] \times \operatorname{PD}_N(\psi)`
+({name}`TauCeti.HomologicalOrientation`.
+{forward (full := TauCeti.HomologicalOrientation.uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod)}`uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod`).
+Since Poincaré duality on $`N` is onto $`H_1(N; \mathbb{Z})`, every cross class
+$`[\mathbb{R} / T\mathbb{Z}] \times c` is such a Poincaré dual, and pairing it with a second cross
+class $`[\mathbb{R} / T\mathbb{Z}] \times c'` evaluates $`\operatorname{pr}_2^* \psi` on
+$`[\mathbb{R} / T\mathbb{Z}] \times c'`, which vanishes because the projection to $`N` kills that
+class. So the summand $`[\mathbb{R} / T\mathbb{Z}] \times H_1(N; \mathbb{Z})` of
+$`H_2(X; \mathbb{Z})` is isotropic for the intersection form
+({name}`TauCeti.HomologicalOrientation`.
+{forward (full := TauCeti.HomologicalOrientation.intersectionForm_eq_zero_of_eq_singularHomologyCrossBilinear_addCircle_prod)}`intersectionForm_eq_zero_of_eq_singularHomologyCrossBilinear_addCircle_prod`).
 
-**Nondegeneracy.** Let `N` be a closed oriented three-manifold whose first integral homology
-`H₁(N; ℤ)` is finitely generated. Poincaré duality and the universal coefficient theorem in degree
-one give classes `bᵢ ∈ H²(N; ℤ)` and `cᵢ ∈ H¹(N; ℤ)` with `⟨bᵢ ⌣ cⱼ, [N]_ℤ⟩ = δᵢⱼ`, spanning both
-groups modulo torsion
-(`TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`).
-The classes `pr₂^* bᵢ` and `θ_T ⌣ pr₂^* cᵢ` are then hyperbolic pairs spanning
-`H²((ℝ / Tℤ) × N; ℤ)` modulo torsion, so for every field `𝕜` of characteristic zero the scalar
-extension `𝕜 ⊗[ℤ] H²((ℝ / Tℤ) × N; ℤ)` is finite dimensional
-(`TauCeti.HomologicalOrientation.finite_tensorProduct_singularCohomology_addCircle`) and the cup
-pairing against `[ℝ / Tℤ] × [N]_ℤ` is nondegenerate on it (`TauCeti.HomologicalOrientation.`
-`nondegenerate_toQuadraticMap_baseChange_singularCupPairing_addCircle`), whatever `b₁(N)`.
+*Nondegeneracy.* Let $`N` be a closed oriented three-manifold whose first integral homology
+$`H_1(N; \mathbb{Z})` is finitely generated. Poincaré duality and the universal coefficient theorem
+in degree one give classes $`b_i \in H^2(N; \mathbb{Z})` and $`c_i \in H^1(N; \mathbb{Z})` with
+$`\langle b_i \smile c_j, [N]_{\mathbb{Z}} \rangle = \delta_{ij}`, spanning both groups modulo
+torsion
+({name}`TauCeti.HomologicalOrientation.exists_singularCupPairing_eq_ite_and_isOfFinAddOrder_sub_sum`).
+The classes $`\operatorname{pr}_2^* b_i` and $`\theta_T \smile \operatorname{pr}_2^* c_i` are then
+hyperbolic pairs spanning $`H^2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` modulo torsion, so
+for every field $`\mathbb{k}` of characteristic zero the scalar extension
+$`\Bbbk \otimes_{\mathbb{Z}} H^2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` is finite
+dimensional
+({forward}`TauCeti.HomologicalOrientation.finite_tensorProduct_singularCohomology_addCircle`) and
+the cup pairing against $`[\mathbb{R} / T\mathbb{Z}] \times [N]_{\mathbb{Z}}` is nondegenerate on it
+({name}`TauCeti.HomologicalOrientation`.
+{forward (full := TauCeti.HomologicalOrientation.nondegenerate_toQuadraticMap_baseChange_singularCupPairing_addCircle)}`nondegenerate_toQuadraticMap_baseChange_singularCupPairing_addCircle`),
+whatever $`b_1(N)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.30 and Proposition 3.38, and Section 3.B (cross products and their cap
   products).
 -/
@@ -101,13 +118,15 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] [Connect
   (hX : finrank ℝ E' = p + p + 1 + 1)
 
 include o hn in
-/-- **The positive index of inertia of the intersection form of `(ℝ / Tℤ) × M`.** For a compact
-connected oriented manifold `M` of dimension `2p + 1` with `p + 1` even, an ordered field `k` over
-which `Hᵖ⁺¹(M; k)` and `Hᵖ(M; k)` are finite dimensional, and any homological orientation of
-`(ℝ / Tℤ) × M`, the cup pairing on `Hᵖ⁺¹((ℝ / Tℤ) × M; k)` against the fundamental class over `k`
-has positive index of inertia `dim Hᵖ(M; k)`. For a closed connected oriented three-manifold `Y`
-with finite-dimensional real cohomology, `k = ℝ` and `p = 1`, this is
-`b₂⁺((ℝ / Tℤ) × Y) = b₁(Y)`. -/
+/-- *The positive index of inertia of the intersection form of
+$`(\mathbb{R} / T\mathbb{Z}) \times M`.* For a compact connected oriented manifold {lean}`M` of
+dimension $`2p + 1` with $`p + 1` even, an ordered field {lean}`k` over which $`H^{p+1}(M; k)` and
+$`H^{p}(M; k)` are finite dimensional, and any homological orientation of
+$`(\mathbb{R} / T\mathbb{Z}) \times M`, the cup pairing on
+$`H^{p+1}((\mathbb{R} / T\mathbb{Z}) \times M; k)` against the fundamental class over {lean}`k` has
+positive index of inertia $`\dim H^{p}(M; k)`. For a closed connected oriented three-manifold $`Y`
+with finite-dimensional real cohomology, $`k = \mathbb{R}` and $`p = 1`, this is
+$`b_2^+((\mathbb{R} / T\mathbb{Z}) \times Y) = b_1(Y)`. -/
 theorem sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver (hp : Even (p + 1))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + 1))]
@@ -121,12 +140,13 @@ theorem sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver (hp : Even
     ((AddCircle.homeomorphSphere (Fact.out : 0 < T).ne').prodCongr (Homeomorph.refl M)) hp
 
 include o hn in
-/-- **The negative index of inertia of the intersection form of `(ℝ / Tℤ) × M`.** Under the
-hypotheses of
-`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`,
-the cup pairing on `Hᵖ⁺¹((ℝ / Tℤ) × M; k)` against the fundamental class over `k` has negative
-index of inertia `dim Hᵖ(M; k)`. For a closed connected oriented three-manifold `Y` with
-finite-dimensional real cohomology, `k = ℝ` and `p = 1`, this is `b₂⁻((ℝ / Tℤ) × Y) = b₁(Y)`. -/
+/-- *The negative index of inertia of the intersection form of
+$`(\mathbb{R} / T\mathbb{Z}) \times M`.* Under the hypotheses of
+{name}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`,
+the cup pairing on $`H^{p+1}((\mathbb{R} / T\mathbb{Z}) \times M; k)` against the fundamental class
+over {lean}`k` has negative index of inertia $`\dim H^{p}(M; k)`. For a closed connected oriented
+three-manifold $`Y` with finite-dimensional real cohomology, $`k = \mathbb{R}` and $`p = 1`, this is
+$`b_2^-((\mathbb{R} / T\mathbb{Z}) \times Y) = b_1(Y)`. -/
 theorem sigNeg_singularCupPairing_addCircle_prod_fundamentalClassOver (hp : Even (p + 1))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + 1))]
@@ -153,11 +173,12 @@ variable {X E : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E X]
   (o : HomologicalOrientation X E 4) (hn : finrank ℝ E = 4) {T : ℝ} [Fact (0 < T)]
 
-/-- **The intersection form of `(ℝ / Tℤ) × Y` is even.** Let `X` be a closed oriented
-four-manifold and `g : X ≅ (ℝ / Tℤ) × Y` a homeomorphism carrying the integral fundamental class
-of `X` to a cross product `[ℝ / Tℤ] × y` with a class `y ∈ H₃(Y; ℤ)`. Then every class
-`x ∈ H₂(X; ℤ)` has even square `x · x` in the intersection form of `X`. In particular `X` has no
-class of square `-1`. -/
+/-- *The intersection form of $`(\mathbb{R} / T\mathbb{Z}) \times Y` is even.* Let {lean}`X` be a
+closed oriented four-manifold and $`g : X \cong (\mathbb{R} / T\mathbb{Z}) \times Y` a homeomorphism
+carrying the integral fundamental class of {lean}`X` to a cross product
+$`[\mathbb{R} / T\mathbb{Z}] \times y` with a class $`y \in H_3(Y; \mathbb{Z})`. Then every class
+$`x \in H_2(X; \mathbb{Z})` has even square $`x \cdot x` in the intersection form of {lean}`X`. In
+particular {lean}`X` has no class of square $`-1`. -/
 theorem even_intersectionForm_self_of_iso {Y : TopCat.{0}}
     (g : TopCat.of X ≅ TopCat.of (AddCircle T) ⊗ Y)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 3).obj (𝟙_ (ModuleCat.{0} ℤ))).obj Y)
@@ -181,12 +202,14 @@ variable {N F : Type} [TopologicalSpace N] [T2Space N] [CompactSpace N]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N]
   [ChartedSpace (ℝ × F) (AddCircle T × N)]
 
-/-- **The intersection form of `(ℝ / Tℤ) × N` is even.** For a closed oriented three-manifold `N`,
-give `(ℝ / Tℤ) × N` the product of the orientation of the circle whose fundamental class is the
-circuit class `[ℝ / Tℤ]` with the orientation `oN` of `N`, for any charted space structure modelled
-on `ℝ × F`. Then every class `x ∈ H₂((ℝ / Tℤ) × N; ℤ)` has even square. Reversing `oN` reverses
-the product orientation (`TauCeti.HomologicalOrientation.prod_neg`), so this covers both
-orientations of the product when `N` is connected. -/
+/-- *The intersection form of $`(\mathbb{R} / T\mathbb{Z}) \times N` is even.* For a closed oriented
+three-manifold {lean}`N`, give $`(\mathbb{R} / T\mathbb{Z}) \times N` the product of the orientation
+of the circle whose fundamental class is the circuit class $`[\mathbb{R} / T\mathbb{Z}]` with the
+orientation {lean}`oN` of {lean}`N`, for any charted space structure modelled on
+$`\mathbb{R} \times F`. Then every class
+$`x \in H_2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` has even square. Reversing {lean}`oN`
+reverses the product orientation ({name}`TauCeti.HomologicalOrientation.prod_neg`), so this covers
+both orientations of the product when {lean}`N` is connected. -/
 theorem even_intersectionForm_self_addCircle_prod (oN : HomologicalOrientation N F 3)
     (hN : finrank ℝ F = 3) (x : secondHomology (AddCircle T × N)) :
     Even ((HomologicalOrientation.prod (by simp)
@@ -220,11 +243,14 @@ variable {T : ℝ} [Fact (0 < T)] {N F : Type} [TopologicalSpace N] [T2Space N] 
   [ChartedSpace (ℝ × F) (AddCircle T × N)] (oN : HomologicalOrientation N F 3)
   (hN : finrank ℝ F = 3)
 
-/-- **The Poincaré dual of a pulled-back class on `(ℝ / Tℤ) × N`.** For a closed oriented
-three-manifold `N`, give `(ℝ / Tℤ) × N` the product of the orientation of the circle whose
-fundamental class is the circuit class `[ℝ / Tℤ]` with the orientation `oN` of `N`. For every
-`ψ ∈ H²(N; ℤ)`, the Poincaré dual of `pr₂^* ψ`, read with chain coefficients `ℤ`, is the cross
-product `[ℝ / Tℤ] × PD_N(ψ)` of the circuit class with the Poincaré dual `[N] ⌢ ψ` of `ψ` in `N`. -/
+/-- *The Poincaré dual of a pulled-back class on $`(\mathbb{R} / T\mathbb{Z}) \times N`.* For a
+closed oriented three-manifold {lean}`N`, give $`(\mathbb{R} / T\mathbb{Z}) \times N` the product of
+the orientation of the circle whose fundamental class is the circuit class
+$`[\mathbb{R} / T\mathbb{Z}]` with the orientation {lean}`oN` of {lean}`N`. For every
+$`\psi \in H^2(N; \mathbb{Z})`, the Poincaré dual of $`\operatorname{pr}_2^* \psi`, read with chain
+coefficients $`\mathbb{Z}`, is the cross product
+$`[\mathbb{R} / T\mathbb{Z}] \times \operatorname{PD}_N(\psi)` of the circuit class with the
+Poincaré dual $`[N] \frown \psi` of {lean}`ψ` in {lean}`N`. -/
 theorem uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod
     (ψ : (TopCat.of N).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2) :
     (uliftIntHomologyIso (TopCat.of (AddCircle T × N)) 2).hom.hom
@@ -261,13 +287,15 @@ theorem uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_sn
     (TopCat.singularHomologyCrossBilinear_apply ℤ _ _ 1 3 4 rfl _ _)).trans
       (hcap.trans (TopCat.singularHomologyCrossBilinear_apply ℤ _ _ 1 1 2 rfl _ _).symm)
 
-/-- **The cross summand of `H₂((ℝ / Tℤ) × N; ℤ)` is isotropic.** For a closed oriented
-three-manifold `N` and the product orientation of `(ℝ / Tℤ) × N` of
-`TauCeti.HomologicalOrientation.`
-`uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod`, any two
-classes `x` and `y` of `H₂((ℝ / Tℤ) × N; ℤ)` which, read with chain coefficients `ℤ`, are
-cross products `[ℝ / Tℤ] × c` and `[ℝ / Tℤ] × c'` with classes of `H₁(N; ℤ)` have intersection
-number `x · y = 0`. In particular every such class has square zero. -/
+/-- *The cross summand of $`H_2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` is isotropic.* For
+a closed oriented three-manifold {lean}`N` and the product orientation of
+$`(\mathbb{R} / T\mathbb{Z}) \times N` of {name}`TauCeti.HomologicalOrientation`.
+{name}`uliftIntHomologyIso_hom_secondPoincareDualEquiv_singularCohomologyMap_snd_addCircle_prod`,
+any two classes {lean}`x` and {lean}`y` of $`H_2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})`
+which, read with chain coefficients $`\mathbb{Z}`, are cross products
+$`[\mathbb{R} / T\mathbb{Z}] \times c` and $`[\mathbb{R} / T\mathbb{Z}] \times c'` with classes of
+$`H_1(N; \mathbb{Z})` have intersection number $`x \cdot y = 0`. In particular every such class has
+square zero. -/
 theorem intersectionForm_eq_zero_of_eq_singularHomologyCrossBilinear_addCircle_prod
     {x y : secondHomology (AddCircle T × N)}
     {c c' : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -313,11 +341,13 @@ variable (T : ℝ) [Fact (0 < T)] {N F : Type} [TopologicalSpace N] [T2Space N] 
 variable [Module.Finite ℤ (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
   (𝟙_ (ModuleCat.{0} ℤ))).obj (TopCat.of N))]
 
-/-- **The real intersection form of `(ℝ / Tℤ) × N` is nondegenerate.** Let `N` be a closed
-oriented three-manifold whose first integral homology `H₁(N; ℤ)` is finitely generated. Then over
-every field `𝕜` of characteristic zero, such as `ℝ`, the scalar extension to
-`𝕜 ⊗[ℤ] H²((ℝ / Tℤ) × N; ℤ)` of the cup pairing against `[ℝ / Tℤ] × [N]_ℤ` is nondegenerate,
-whatever `b₁(N)`. -/
+/-- *The real intersection form of $`(\mathbb{R} / T\mathbb{Z}) \times N` is nondegenerate.* Let
+{lean}`N` be a closed oriented three-manifold whose first integral homology $`H_1(N; \mathbb{Z})` is
+finitely generated. Then over every field {lean}`𝕜` of characteristic zero, such as $`\mathbb{R}`,
+the scalar extension to
+$`\Bbbk \otimes_{\mathbb{Z}} H^2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` of the cup
+pairing against $`[\mathbb{R} / T\mathbb{Z}] \times [N]_{\mathbb{Z}}` is nondegenerate, whatever
+$`b_1(N)`. -/
 theorem nondegenerate_toQuadraticMap_baseChange_singularCupPairing_addCircle
     (𝕜 : Type*) [Field 𝕜] [CharZero 𝕜] :
     (LinearMap.BilinMap.toQuadraticMap (LinearMap.BilinForm.baseChange 𝕜
@@ -344,9 +374,11 @@ theorem nondegenerate_toQuadraticMap_baseChange_singularCupPairing_addCircle
     simp only [eq_comm]
 
 include oN hN in
-/-- **The scalar extension of `H²((ℝ / Tℤ) × N; ℤ)` is finite dimensional.** For a closed oriented
-three-manifold `N` whose first integral homology is finitely generated, and every field `𝕜` of
-characteristic zero, `𝕜 ⊗[ℤ] H²((ℝ / Tℤ) × N; ℤ)` is a finite dimensional `𝕜`-vector space. -/
+/-- *The scalar extension of $`H^2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` is finite
+dimensional.* For a closed oriented three-manifold {lean}`N` whose first integral homology is
+finitely generated, and every field {lean}`𝕜` of characteristic zero,
+$`\Bbbk \otimes_{\mathbb{Z}} H^2((\mathbb{R} / T\mathbb{Z}) \times N; \mathbb{Z})` is a finite
+dimensional {lean}`𝕜`-vector space. -/
 theorem finite_tensorProduct_singularCohomology_addCircle (𝕜 : Type*) [Field 𝕜] [CharZero 𝕜] :
     Module.Finite 𝕜 (𝕜 ⊗[ℤ] (TopCat.of (AddCircle T) ⊗ TopCat.of N).singularCohomology
       (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2) := by

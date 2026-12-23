@@ -12,55 +12,63 @@ public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Cup
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Pair
 
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris for the cup product with a pulled-back relative class
 
-For a topological pair `P = (X, A)`, a map `g : X ⟶ Z` and a relative class `u ∈ Hⁿ(X, A; K)`,
-`TopPair.pullbackCup` is the map `Hᵖ(Z; M) ⟶ Hᵐ(X, A; M)`, `a ↦ g^*a ⌣ u`, `p + n = m`. For the Thom
-pair `(E, E₀)` of a vector bundle, `g` its projection and `u` a Thom class, it is the Thom map
-(`TauCeti.thomMap`), which the Thom isomorphism asserts to be bijective.
+For a topological pair $`P = (X, A)`, a map $`g : X \longrightarrow Z` and a relative class
+$`u \in H^n(X, A; K)`, {name}`TopPair.pullbackCup` is the map
+$`H^p(Z; M) \longrightarrow H^m(X, A; M)`, $`a \mapsto g^*a \smile u`, $`p + n = m`. For the Thom
+pair $`(E, E_0)` of a vector bundle, $`g` its projection and $`u` a Thom class, it is the Thom map
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Isomorphism")}`TauCeti.thomMap`), which the
+Thom isomorphism asserts to be bijective.
 
 This file proves the inductive step of the proof of that isomorphism by Mayer–Vietoris over
-trivializing open sets (Milnor and Stasheff, proof of Theorem 10.4). Let `π : X ⟶ Y` be a map, let
-`U` and `V` be open sets covering `Y`, and let `U'` and `V'` be open sets covering `X` with
-`π(U') ⊆ U` and `π(V') ⊆ V` (for instance their preimages). Let `A ⊆ U'` and `B ⊆ V'` be open in
-`A ∪ B`, and `u` a class of the pair `(U' ∪ V', A ∪ B)`. Restricting `u` and `π` gives such maps
-over `U`, over `V` and over `U ∩ V`, with values in the cohomology of the pairs `(U', A)`,
-`(V', B)` and `(U' ∩ V', A ∩ B)`. If these three maps are bijective in degrees `q ≤ p`, and
-`Hⁿ⁻¹(U' ∩ V', A ∩ B; M) = 0`, then the map over `Y` is bijective in degree `p`
-(`TopPair.bijective_pullbackCup_union`).
+trivializing open sets (Milnor and Stasheff, proof of Theorem 10.4). Let
+$`\pi : X \longrightarrow Y` be a map, let $`U` and $`V` be open sets covering $`Y`, and let $`U'`
+and $`V'` be open sets covering $`X` with $`\pi(U') \subseteq U` and $`\pi(V') \subseteq V` (for
+instance their preimages). Let $`A \subseteq U'` and $`B \subseteq V'` be open in $`A \cup B`, and
+$`u` a class of the pair $`(U' \cup V', A \cup B)`. Restricting $`u` and $`\pi` gives such maps over
+$`U`, over $`V` and over $`U \cap V`, with values in the cohomology of the pairs $`(U', A)`,
+$`(V', B)` and $`(U' \cap V', A \cap B)`. If these three maps are bijective in degrees $`q \le p`,
+and $`H^{n-1}(U' \cap V', A \cap B; M) = 0`, then the map over $`Y` is bijective in degree $`p`
+({forward}`TopPair.bijective_pullbackCup_union`).
 
 For the induction over finite unions of trivializing open sets the step is restated for the maps
-`TopCat.pullbackCupRestrict` over subsets of the base of a fixed map `π : X ⟶ Y` and pair `(X, Z)`:
-if the maps over open sets `U`, `V` and `U ∩ V` are bijective in degrees `q ≤ p` and
-`Hⁿ⁻¹(π⁻¹(U ∩ V), π⁻¹(U ∩ V) ∩ Z; M) = 0`, then the map over `U ∪ V` is bijective in degree `p`
-(`TopCat.bijective_pullbackCupRestrict_union`).
+{name}`TopCat.pullbackCupRestrict` over subsets of the base of a fixed map
+$`\pi : X \longrightarrow Y` and pair $`(X, Z)`: if the maps over open sets $`U`, $`V` and
+$`U \cap V` are bijective in degrees $`q \le p` and
+$`H^{n-1}(\pi^{-1}(U \cap V), \pi^{-1}(U \cap V) \cap Z; M) = 0`, then the map over $`U \cup V` is
+bijective in degree $`p` ({forward}`TopCat.bijective_pullbackCupRestrict_union`).
 
-The proof compares the Mayer–Vietoris sequence of the cover `{U, V}` of `Y`
-(`TopCat.singularCohomologyMayerVietorisδ`) with that of the pairs `(U', A)` and `(V', B)`
-(`TopCat.singularCohomologyPairMayerVietorisδ`). The maps above commute with the restrictions by
-naturality of the cup product, and with the connecting morphisms because the connecting morphism
-of the pairs satisfies `δ (a ⌣ b|) = δ a ⌣ b`
-(`TopCat.singularCohomologyPairMayerVietorisδ_singularCup`) and the absolute connecting morphism
-is natural (`TopCat.singularCohomologyMayerVietorisδ_naturality`). In positive degrees the five
-lemma (`LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`) concludes. In
-degree `0` the sequence of `Y` starts with an injective map, and the vanishing of
-`Hⁿ⁻¹(U' ∩ V', A ∩ B; M)` replaces the missing terms.
+The proof compares the Mayer–Vietoris sequence of the cover $`\{U, V\}` of $`Y`
+({name}`TopCat.singularCohomologyMayerVietorisδ`) with that of the pairs $`(U', A)` and $`(V', B)`
+({name}`TopCat.singularCohomologyPairMayerVietorisδ`). The maps above commute with the restrictions
+by naturality of the cup product, and with the connecting morphisms because the connecting morphism
+of the pairs satisfies $`\delta(a \smile b|) = \delta a \smile b`
+({name}`TopCat.singularCohomologyPairMayerVietorisδ_singularCup`) and the absolute connecting
+morphism is natural ({name}`TopCat.singularCohomologyMayerVietorisδ_naturality`). In positive
+degrees the five lemma
+({name}`LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`) concludes. In
+degree $`0` the sequence of $`Y` starts with an injective map, and the vanishing of
+$`H^{n-1}(U' \cap V', A \cap B; M)` replaces the missing terms.
 
 ## Main results
 
-* `TopPair.bijective_pullbackCup_union`: the Mayer–Vietoris step.
-* `TopCat.bijective_pullbackCup_of_union_eq_univ`: the step for the pair `(X, Z)` and an open
-  cover of the base by two sets.
-* `TopCat.bijective_pullbackCupRestrict_union`: the step over the union of two open sets of the
-  base.
+* {forward}`TopPair.bijective_pullbackCup_union`: the Mayer–Vietoris step.
+* {forward}`TopCat.bijective_pullbackCup_of_union_eq_univ`: the step for the pair $`(X, Z)` and an
+  open cover of the base by two sets.
+* {forward}`TopCat.bijective_pullbackCupRestrict_union`: the step over the union of two open sets of
+  the base.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, proof of Theorem 10.4.
-* A. Hatcher, *Algebraic Topology*, Section 4.D, proof of Theorem 4D.10.
+* A. Hatcher, _Algebraic Topology_, Section 4.D, proof of Theorem 4D.10.
 -/
 
 public section
@@ -84,20 +92,20 @@ attribute [local instance] TopPair.mono_toSSetPair_map_ofInclusionMap_inclusion_
 variable {X Y : TopCat.{w}} (π : X ⟶ Y) {U' V' : Set X} {A B : Set X} (hAU : A ⊆ U')
   (hBV : B ⊆ V') {U V : Set Y} (hπU : MapsTo π U' U) (hπV : MapsTo π V' V)
 
-/-- The restriction `U' ⟶ U` of `π`. -/
+/-- The restriction $`U' \longrightarrow U` of {lean}`π`. -/
 private abbrev restrictLeft : (TopPair.ofInclusion hAU).fst ⟶ TopCat.of U :=
   TopCat.ofHom ⟨hπU.restrict, π.hom.continuous.restrict hπU⟩
 
-/-- The restriction `V' ⟶ V` of `π`. -/
+/-- The restriction $`V' \longrightarrow V` of {lean}`π`. -/
 private abbrev restrictRight : (TopPair.ofInclusion hBV).fst ⟶ TopCat.of V :=
   TopCat.ofHom ⟨hπV.restrict, π.hom.continuous.restrict hπV⟩
 
-/-- The restriction `U' ∩ V' ⟶ U ∩ V` of `π`. -/
+/-- The restriction $`U' \cap V' \longrightarrow U \cap V` of {lean}`π`. -/
 private abbrev restrictInter :
     (TopPair.ofInclusion (inter_subset_inter hAU hBV)).fst ⟶ TopCat.of ↥(U ∩ V) :=
   TopCat.ofHom ⟨(hπU.inter_inter hπV).restrict, π.hom.continuous.restrict (hπU.inter_inter hπV)⟩
 
-/-- The restriction `U' ∪ V' ⟶ Y` of `π`. -/
+/-- The restriction $`U' \cup V' \longrightarrow Y` of {lean}`π`. -/
 private abbrev restrictUnion : (TopPair.ofInclusion (union_subset_union hAU hBV)).fst ⟶ Y :=
   TopCat.ofHom (ContinuousMap.subtypeVal (U' ∪ V')) ≫ π
 
@@ -105,28 +113,28 @@ variable {n : ℕ}
   (u : (TopPair.ofInclusion (union_subset_union hAU hBV)).singularCohomology (ModuleCat.of K K) K
     (ModuleCat.of K K) n)
 
-/-- The map `a ↦ π^*a ⌣ u` over `Y`, as a morphism of modules. -/
+/-- The map $`a \mapsto \pi^*a \smile u` over {lean}`Y`, as a morphism of modules. -/
 private abbrev Φ (p m : ℕ) (h : p + n = m) :=
   ModuleCat.ofHom ((TopPair.ofInclusion (union_subset_union hAU hBV)).pullbackCup M
     (restrictUnion π hAU hBV) n p m h u)
 
-/-- The map `a ↦ π^*a ⌣ u` over `U`, as a morphism of modules. -/
+/-- The map $`a \mapsto \pi^*a \smile u` over {lean}`U`, as a morphism of modules. -/
 private abbrev ΦU (p m : ℕ) (h : p + n = m) :=
   ModuleCat.ofHom ((TopPair.ofInclusion hAU).pullbackCup M (restrictLeft π hAU hπU) n p m h
     (TopPair.singularCohomologyMap (leftToUnionMap hAU hBV) n u))
 
-/-- The map `a ↦ π^*a ⌣ u` over `V`, as a morphism of modules. -/
+/-- The map $`a \mapsto \pi^*a \smile u` over {lean}`V`, as a morphism of modules. -/
 private abbrev ΦV (p m : ℕ) (h : p + n = m) :=
   ModuleCat.ofHom ((TopPair.ofInclusion hBV).pullbackCup M (restrictRight π hBV hπV) n p m h
     (TopPair.singularCohomologyMap (rightToUnionMap hAU hBV) n u))
 
-/-- The map `a ↦ π^*a ⌣ u` over `U ∩ V`, as a morphism of modules. -/
+/-- The map $`a \mapsto \pi^*a \smile u` over $`U \cap V`, as a morphism of modules. -/
 private abbrev ΦI (p m : ℕ) (h : p + n = m) :=
   ModuleCat.ofHom ((TopPair.ofInclusion (inter_subset_inter hAU hBV)).pullbackCup M
     (restrictInter π hAU hBV hπU hπV) n p m h
     (TopPair.singularCohomologyMap (interToUnionMap hAU hBV) n u))
 
-/-- The maps over `Y` and over `U` and `V` commute with the restrictions. -/
+/-- The maps over {lean}`Y` and over {lean}`U` and {lean}`V` commute with the restrictions. -/
 private lemma toBiprod_comm (p m : ℕ) (h : p + n = m) :
     singularCohomologyMayerVietorisToBiprod (ModuleCat.of K K) K M U V p ≫
         biprod.map (ΦU π hAU hBV hπU u p m h) (ΦV π hAU hBV hπV u p m h) =
@@ -152,7 +160,8 @@ private lemma toBiprod_comm (p m : ℕ) (h : p + n = m) :
       (restrictUnion π hAU hBV) (TopCat.ofHom (ContinuousMap.subtypeVal V))
       (by rw [ofInclusionMap_fst]; rfl) h u a
 
-/-- The maps over `U`, `V` and `U ∩ V` commute with the differences of restrictions. -/
+/-- The maps over {lean}`U`, {lean}`V` and $`U \cap V` commute with the differences of restrictions.
+-/
 private lemma fromBiprod_comm (p m : ℕ) (h : p + n = m) :
     singularCohomologyMayerVietorisFromBiprod (ModuleCat.of K K) K M U V p ≫
         ΦI π hAU hBV hπU hπV u p m h =
@@ -186,7 +195,7 @@ variable (hU' : IsOpen U') (hV' : IsOpen V') (hUV' : U' ∪ V' = univ)
   (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ)
 
 include hUV' in
-/-- The maps over `U ∩ V` and over `Y` commute with the connecting morphisms. -/
+/-- The maps over $`U \cap V` and over {lean}`Y` commute with the connecting morphisms. -/
 private lemma δ_comm (q mq m : ℕ) (hq : q + n = mq) (hm : mq + 1 = m) (h : q + 1 + n = m) :
     ΦI π hAU hBV hπU hπV u q mq hq ≫
         singularCohomologyPairMayerVietorisδ (ModuleCat.of K K) K M hAU hBV
@@ -211,9 +220,9 @@ private lemma δ_comm (q mq m : ℕ) (hq : q + n = mq) (hm : mq + 1 = m) (h : q 
     (TopCat.ofHom (ContinuousMap.subtypeVal (U' ∪ V'))) (q + 1)) e₁).symm.trans e₂.symm
 
 include hU' hV' hA hB hU hV hUV in
-/-- The Mayer–Vietoris step in degree `0`. The sequence of `Y` starts with the injective
-restriction `H⁰(Y; M) ⟶ H⁰(U; M) ⊞ H⁰(V; M)`, and the vanishing of `Hⁿ⁻¹(U' ∩ V', A ∩ B; M)`
-replaces the missing terms of the sequence of the pairs. -/
+/-- The Mayer–Vietoris step in degree $`0`. The sequence of {lean}`Y` starts with the injective
+restriction $`H^0(Y; M) \longrightarrow H^0(U; M) \boxplus H^0(V; M)`, and the vanishing of
+$`H^{n-1}(U' \cap V', A \cap B; M)` replaces the missing terms of the sequence of the pairs. -/
 private lemma bijective_pullbackCup_union_zero
     (hI₀ : ∀ q, q + 1 = n → IsZero
       ((TopPair.ofInclusion (inter_subset_inter hAU hBV)).singularCohomology (ModuleCat.of K K) K
@@ -272,13 +281,14 @@ private lemma bijective_pullbackCup_union_zero
     exact hw.symm
 
 include hU' hV' hUV' hA hB hU hV hUV in
-/-- **The Mayer–Vietoris step for `a ↦ π^*a ⌣ u`.** Let `π : X ⟶ Y` carry the members of an open
-cover `{U', V'}` of `X` into those of an open cover `{U, V}` of `Y`, let `A ⊆ U'` and `B ⊆ V'` be
-open in `A ∪ B`, and let `u ∈ Hⁿ(U' ∪ V', A ∪ B; K)`. Suppose that the maps `a ↦ π^*a ⌣ u` over `U`,
-`V` and `U ∩ V`, with values in the cohomology of `(U', A)`, `(V', B)` and `(U' ∩ V', A ∩ B)` and
-the restrictions of `π` and `u`, are bijective in degrees `q ≤ p`, and that
-`Hⁿ⁻¹(U' ∩ V', A ∩ B; M) = 0`. Then `a ↦ π^*a ⌣ u` is bijective from `Hᵖ(Y; M)` to
-`Hᵖ⁺ⁿ(U' ∪ V', A ∪ B; M)`. -/
+/-- *The Mayer–Vietoris step for $`a \mapsto \pi^*a \smile u`.* Let $`\pi : X \longrightarrow Y`
+carry the members of an open cover $`\{U', V'\}` of {lean}`X` into those of an open cover
+$`\{U, V\}` of {lean}`Y`, let $`A \subseteq U'` and $`B \subseteq V'` be open in $`A \cup B`, and
+let $`u \in H^n(U' \cup V', A \cup B; K)`. Suppose that the maps $`a \mapsto \pi^*a \smile u` over
+{lean}`U`, {lean}`V` and $`U \cap V`, with values in the cohomology of $`(U', A)`, $`(V', B)` and
+$`(U' \cap V', A \cap B)` and the restrictions of {lean}`π` and {lean}`u`, are bijective in degrees
+$`q \le p`, and that $`H^{n-1}(U' \cap V', A \cap B; M) = 0`. Then $`a \mapsto \pi^*a \smile u` is
+bijective from $`H^p(Y; M)` to $`H^{p+n}(U' \cup V', A \cup B; M)`. -/
 theorem bijective_pullbackCup_union {p m : ℕ}
     (hI₀ : ∀ q, q + 1 = n → IsZero
       ((TopPair.ofInclusion (inter_subset_inter hAU hBV)).singularCohomology (ModuleCat.of K K) K
@@ -351,16 +361,17 @@ variable {U V : Set Y}
 
 variable (M : ModuleCat.{w} K)
 
-/-- The restriction of `π` to a map `π⁻¹ S ⟶ S` carrying `π⁻¹ S` into `S` is
-`π.hom.restrictPreimage S`. -/
+/-- The restriction of {lean}`π` to a map $`\pi^{-1} S \longrightarrow S` carrying $`\pi^{-1} S`
+into {lean}`S` is {lean}`π.hom.restrictPreimage S`. -/
 private theorem ofHom_restrict_mapsTo_preimage (S : Set Y) :
     ofHom ⟨(mapsTo_preimage π S).restrict, π.hom.continuous.restrict (mapsTo_preimage π S)⟩ =
       ofHom (π.hom.restrictPreimage S) :=
   TopCat.ext fun _ ↦ rfl
 
-/-- A map of pairs `φ` into the union of the pairs over `U` and `V`, followed by the inclusion of
-that union into `(X, Z)`, is a map of pairs `ψ` into the pair over `S` followed by the inclusion
-of the pair over `S`, when `φ` and `ψ` agree on the points of `X`. -/
+/-- A map of pairs {lean}`φ` into the union of the pairs over {lean}`U` and {lean}`V`, followed by
+the inclusion of that union into $`(X, Z)`, is a map of pairs {lean}`ψ` into the pair over {lean}`S`
+followed by the inclusion of the pair over {lean}`S`, when {lean}`φ` and {lean}`ψ` agree on the
+points of {lean}`X`. -/
 private theorem comp_restrictPreimagePairUnionIso_hom_comp_restrictPreimagePairMap
     {P : TopPair.{w}} {S : Set Y}
     (φ : P ⟶ TopPair.ofInclusion (union_subset_union
@@ -375,11 +386,13 @@ private theorem comp_restrictPreimagePairUnionIso_hom_comp_restrictPreimagePairM
       (restrictPreimagePairUnionIso_hom_fst_apply π Z U V _)).trans
       ((hφψ x).trans (restrictPreimagePairMap_fst_apply π Z S _).symm))
 
-/-- **The Mayer–Vietoris step for the pair `(X, Z)` and an open cover of the base.** Let
-`π : X ⟶ Y` be a map, `Z ⊆ X`, `u ∈ Hⁿ(X, Z; K)`, and let `U` and `V` be open sets covering `Y`.
-Suppose that the maps `TopCat.pullbackCupRestrict` of `u` over `U`, `V` and `U ∩ V` are bijective
-in degrees `q ≤ p`, and that `Hⁿ⁻¹(π⁻¹(U ∩ V), π⁻¹(U ∩ V) ∩ Z; M)` vanishes. Then
-`Hᵖ(Y; M) ⟶ Hᵖ⁺ⁿ(X, Z; M)`, `a ↦ π^*a ⌣ u`, is bijective. -/
+/-- *The Mayer–Vietoris step for the pair $`(X, Z)` and an open cover of the base.* Let
+$`\pi : X \longrightarrow Y` be a map, $`Z \subseteq X`, $`u \in H^n(X, Z; K)`, and let {lean}`U`
+and {lean}`V` be open sets covering {lean}`Y`. Suppose that the maps
+{name}`TopCat.pullbackCupRestrict` of {lean}`u` over {lean}`U`, {lean}`V` and $`U \cap V` are
+bijective in degrees $`q \le p`, and that
+$`H^{n-1}(\pi^{-1}(U \cap V), \pi^{-1}(U \cap V) \cap Z; M)` vanishes. Then
+$`H^p(Y; M) \longrightarrow H^{p+n}(X, Z; M)`, $`a \mapsto \pi^*a \smile u`, is bijective. -/
 theorem bijective_pullbackCup_of_union_eq_univ (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) {n p m : ℕ}
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)
@@ -443,8 +456,8 @@ section Union
 variable {W S : Set Y}
 
 variable (W) in
-/-- The restriction of `u` to the pair over `W`, as a class of the pair formed by `π⁻¹ W` and its
-points lying in `Z`. -/
+/-- The restriction of {lean}`u` to the pair over {lean}`W`, as a class of the pair formed by
+$`\pi^{-1} W` and its points lying in {lean}`Z`. -/
 private abbrev restrictClass {n : ℕ}
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
     (TopPair.ofSubset (X := of ↥(π ⁻¹' W)) ((↑) ⁻¹' (π ⁻¹' W ∩ Z))).singularCohomology
@@ -455,8 +468,9 @@ private abbrev restrictClass {n : ℕ}
 
 variable (M : ModuleCat.{w} K)
 
-/-- For `S ⊆ W`, the map over `S` agrees with the map over the preimage of `S` in `W` of the
-restriction of `π` over `W`, up to homeomorphisms; so the two are bijective together. -/
+/-- For $`S \subseteq W`, the map over {lean}`S` agrees with the map over the preimage of {lean}`S`
+in {lean}`W` of the restriction of {lean}`π` over {lean}`W`, up to homeomorphisms; so the two are
+bijective together. -/
 private theorem bijective_pullbackCupRestrict_restrict_iff (hSW : S ⊆ W) {n p m : ℕ}
     (h : p + n = m)
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
@@ -485,11 +499,12 @@ private theorem bijective_pullbackCupRestrict_restrict_iff (hSW : S ⊆ W) {n p 
       rw [restrictPreimagePairRestrictPreimageIso_hom_fst]
       exact TopCat.ext fun _ ↦ Subtype.ext rfl) h _
 
-/-- **The Mayer–Vietoris step over a union.** Let `π : X ⟶ Y` be a map, `Z ⊆ X`,
-`u ∈ Hⁿ(X, Z; K)`, and let `U` and `V` be open sets of `Y`. Suppose that the maps
-`TopCat.pullbackCupRestrict` of `u` over `U`, `V` and `U ∩ V` are bijective in degrees `q ≤ p`, and
-that `Hⁿ⁻¹(π⁻¹(U ∩ V), π⁻¹(U ∩ V) ∩ Z; M)` vanishes. Then the map of `u` over `U ∪ V` is bijective
-in degree `p`. -/
+/-- *The Mayer–Vietoris step over a union.* Let $`\pi : X \longrightarrow Y` be a map,
+$`Z \subseteq X`, $`u \in H^n(X, Z; K)`, and let {lean}`U` and {lean}`V` be open sets of {lean}`Y`.
+Suppose that the maps {name}`TopCat.pullbackCupRestrict` of {lean}`u` over {lean}`U`, {lean}`V` and
+$`U \cap V` are bijective in degrees $`q \le p`, and that
+$`H^{n-1}(\pi^{-1}(U \cap V), \pi^{-1}(U \cap V) \cap Z; M)` vanishes. Then the map of {lean}`u`
+over $`U \cup V` is bijective in degree {lean}`p`. -/
 theorem bijective_pullbackCupRestrict_union {U V : Set Y} (hU : IsOpen U) (hV : IsOpen V)
     {n p m : ℕ}
     (u : (TopPair.ofSubset Z).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)

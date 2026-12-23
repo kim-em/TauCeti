@@ -8,64 +8,73 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Homology
 public import TauCeti.AlgebraicTopology.Cellular.Map
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular maps act on cellular chains with local coefficients
 
-Let `f : C ⟶ C'` be a cellular map between relative CW complexes, so that `f` carries each
-skeleton `Xⁿ` of `C` into the skeleton `X'ⁿ` of `C'`, and let `L` be a local coefficient system
-on `C'`. Restricting `f` to the skeletal pairs and pulling `L` back along `f` gives maps
+Let $`f : C \longrightarrow C'` be a cellular map between relative CW complexes, so that $`f`
+carries each skeleton $`X^n` of $`C` into the skeleton $`X'^n` of $`C'`, and let $`L` be a local
+coefficient system on $`C'`. Restricting $`f` to the skeletal pairs and pulling $`L` back along $`f`
+gives maps
 
-`Hₙ(Xⁿ, Xⁿ⁻¹; f*L) ⟶ Hₙ(X'ⁿ, X'ⁿ⁻¹; L)`
+$`H_n(X^n, X^{n-1}; f^*L) \to H_n(X'^n, X'^{n-1}; L)`
 
-of cellular chain groups with local coefficients (`TauCeti.twistedCellularChainGroupMap`). They
-commute with the cellular differentials
-(`TauCeti.twistedCellularChainGroupMap_comp_twistedCellularDifferential`), so they form a chain map
-`TauCeti.twistedCellularChainComplexMap` from the cellular chain complex of `C` with coefficients in
-`f*L` to that of `C'` with coefficients in `L`. It is the local-coefficient form of
-`TauCeti.cellularChainComplexMap`.
+of cellular chain groups with local coefficients ({forward}`TauCeti.twistedCellularChainGroupMap`).
+They commute with the cellular differentials
+({forward}`TauCeti.twistedCellularChainGroupMap_comp_twistedCellularDifferential`), so they form a
+chain map {forward}`TauCeti.twistedCellularChainComplexMap` from the cellular chain complex of $`C`
+with coefficients in $`f\cdot L` to that of $`C'` with coefficients in $`L`. It is the
+local-coefficient form of {name}`TauCeti.cellularChainComplexMap`.
 
 The identification of cellular homology with twisted singular homology is natural for these maps
-(`TauCeti.twistedCellularSingularHomologyIso_hom_naturality`): the map induced on cellular homology
-corresponds to the map `Hₙ(C, X⁻¹; f*L) ⟶ Hₙ(C', X'⁻¹; L)` induced by `f` on the twisted homology
-of the complexes relative to their bases (`TauCeti.twistedHomologyComplexBasePairMap`). The same
-holds for the identification of the cellular cycles with `Hₙ(Xⁿ, X⁻¹; L)`
-(`TauCeti.twistedCellularCyclesIso_hom_naturality`). With coefficients in the local system of fibre
-homology of a fibration over a CW complex, cellular homology computes the groups `H_p(B; H_q(F))`
-of the second page of its Serre spectral sequence, and this is their naturality in the base.
+({forward}`TauCeti.twistedCellularSingularHomologyIso_hom_naturality`): the map induced on cellular
+homology corresponds to the map $`H_n(C, X^{-1}; f^*L) \to H_n(C', X'^{-1}; L)` induced by $`f` on
+the twisted homology of the complexes relative to their bases
+({forward}`TauCeti.twistedHomologyComplexBasePairMap`). The same holds for the identification of the
+cellular cycles with $`H_n(X^n, X^{-1}; L)`
+({forward}`TauCeti.twistedCellularCyclesIso_hom_naturality`). With coefficients in the local system
+of fibre homology of a fibration over a CW complex, cellular homology computes the groups
+$`H_p(B; H_q(F))` of the second page of its Serre spectral sequence, and this is their naturality in
+the base.
 
 The proof checks each step of the identification. The cellular differential is the connecting
-morphism of the pair `(Xⁿ⁺¹, Xⁿ)` followed by the quotient to `(Xⁿ, Xⁿ⁻¹)`, and both are natural in
-maps of pairs. Restricted to the skeleta, the pullback of `f*L` and that of `L` along the
-restriction of `f` agree (`TauCeti.skeletonSystem_pullback_obj`), so the coefficients are matched by
-equalities of local systems.
+morphism of the pair $`(X^{n+1}, X^n)` followed by the quotient to $`(X^n, X^{n-1})`, and both are
+natural in maps of pairs. Restricted to the skeleta, the pullback of $`f\cdot L` and that of $`L`
+along the restriction of $`f` agree ({forward}`TauCeti.skeletonSystem_pullback_obj`), so the
+coefficients are matched by equalities of local systems.
 
 ## Main definitions
 
-* `TauCeti.twistedCellularChainGroupMap`: the map of cellular chain groups with local coefficients
-  induced by a cellular map.
-* `TauCeti.twistedCellularChainComplexMap`: the chain map they form.
-* `TauCeti.twistedHomologySkeletonBasePairMap`, `TauCeti.twistedHomologyComplexBasePairMap`: the
-  maps induced on twisted homology of the skeleta and of the whole complexes, relative to the base.
+* {forward}`TauCeti.twistedCellularChainGroupMap`: the map of cellular chain groups with local
+  coefficients induced by a cellular map.
+* {forward}`TauCeti.twistedCellularChainComplexMap`: the chain map they form.
+* {forward}`TauCeti.twistedHomologySkeletonBasePairMap`,
+  {forward}`TauCeti.twistedHomologyComplexBasePairMap`: the maps induced on twisted homology of the
+  skeleta and of the whole complexes, relative to the base.
 
 ## Main results
 
-* `TauCeti.twistedCellularChainGroupMap_comp_twistedCellularDifferential`: the maps of cellular
-  chain groups commute with the cellular differentials.
-* `TauCeti.twistedCellularChainGroupMap_id`, `TauCeti.twistedCellularChainGroupMap_comp`, and the
-  same laws for `TauCeti.twistedHomologySkeletonBasePairMap` and
-  `TauCeti.twistedHomologyComplexBasePairMap`: the identity and composition laws, with the pullbacks
-  along the identity and along a composite matched by equalities of local systems.
-* `TauCeti.twistedCellularCyclesIso_hom_naturality`: the identification of cellular cycles with
-  `Hₙ(Xⁿ, X⁻¹; L)` is natural.
-* `TauCeti.twistedCellularSingularHomologyIso_hom_naturality`: the identification of cellular
-  homology with local coefficients with twisted singular homology is natural in cellular maps.
+* {forward}`TauCeti.twistedCellularChainGroupMap_comp_twistedCellularDifferential`: the maps of
+  cellular chain groups commute with the cellular differentials.
+* {forward}`TauCeti.twistedCellularChainGroupMap_id`,
+  {forward}`TauCeti.twistedCellularChainGroupMap_comp`, and the same laws for
+  {forward}`TauCeti.twistedHomologySkeletonBasePairMap` and
+  {forward}`TauCeti.twistedHomologyComplexBasePairMap`: the identity and composition laws, with the
+  pullbacks along the identity and along a composite matched by equalities of local systems.
+* {forward}`TauCeti.twistedCellularCyclesIso_hom_naturality`: the identification of cellular cycles
+  with $`H_n(X^n, X^{-1}; L)` is natural.
+* {forward}`TauCeti.twistedCellularSingularHomologyIso_hom_naturality`: the identification of
+  cellular homology with local coefficients with twisted singular homology is natural in cellular
+  maps.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Theorem 2.35 and the cellular maps following it,
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Theorem 2.35 and the cellular maps following it,
   and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -88,8 +97,9 @@ variable {X Y : Type w} [TopologicalSpace X] [T2Space X]
 
 /-! ### Matching the coefficient systems -/
 
-/-- Restricting the pullback `f*L` to the `m`-th stage of the skeletal filtration of `C` is pulling
-back the restriction of `L` to the `m`-th stage of `C'` along the restriction of `f`. -/
+/-- Restricting the pullback $`f\cdot L` to the {lean}`m`-th stage of the skeletal filtration of
+{lean}`C` is pulling back the restriction of {lean}`L` to the {lean}`m`-th stage of {lean}`C'` along
+the restriction of {lean}`f`. -/
 lemma skeletonSystem_pullback_obj (m : ℕ) :
     skeletonSystem C ((pullback f.hom).obj L) m =
       (pullback (skeletonMap C C' hf m).hom).obj (skeletonSystem C' L m) := by
@@ -102,7 +112,7 @@ lemma skeletonSystem_pullback_obj (m : ℕ) :
   rw [← Functor.assoc, ← Functor.assoc, ← FundamentalGroupoid.map_comp,
     ← FundamentalGroupoid.map_comp, h]
 
-/-- `TauCeti.skeletonSystem_pullback_obj` for the ambient component of a skeletal pair map. -/
+/-- {name}`TauCeti.skeletonSystem_pullback_obj` for the ambient component of a skeletal pair map. -/
 lemma skeletonSystem_pullback_obj_eq_pullback_skeletonPairMap (n : ℕ) :
     skeletonSystem C ((pullback f.hom).obj L) (n + 1) =
       (pullback (TopPair.Hom.fst (skeletonPairMap C C' hf n)).hom).obj
@@ -110,8 +120,8 @@ lemma skeletonSystem_pullback_obj_eq_pullback_skeletonPairMap (n : ℕ) :
   rw [skeletonPairMap_fst]
   exact skeletonSystem_pullback_obj C C' hf L (n + 1)
 
-/-- `TauCeti.skeletonSystem_pullback_obj` for the ambient component of a map of skeleta relative to
-the base. -/
+/-- {name}`TauCeti.skeletonSystem_pullback_obj` for the ambient component of a map of skeleta
+relative to the base. -/
 lemma skeletonSystem_pullback_obj_eq_pullback_skeletonBasePairMap (n : ℕ) :
     skeletonSystem C ((pullback f.hom).obj L) (n + 1) =
       (pullback (TopPair.Hom.fst (skeletonBasePairMap C C' hf n)).hom).obj
@@ -119,8 +129,8 @@ lemma skeletonSystem_pullback_obj_eq_pullback_skeletonBasePairMap (n : ℕ) :
   rw [skeletonBasePairMap_fst]
   exact skeletonSystem_pullback_obj C C' hf L (n + 1)
 
-/-- The pullback `f*L` is the pullback of `L` along the ambient component of the map of the whole
-complexes relative to their bases. -/
+/-- The pullback $`f\cdot L` is the pullback of {lean}`L` along the ambient component of the map of
+the whole complexes relative to their bases. -/
 lemma pullback_obj_eq_pullback_complexBasePairMap :
     (pullback f.hom).obj L =
       (pullback (TopPair.Hom.fst (complexBasePairMap C C' hf)).hom).obj L := by
@@ -128,8 +138,8 @@ lemma pullback_obj_eq_pullback_complexBasePairMap :
 
 /-! ### The chain map -/
 
-/-- The map `Hₙ(Xⁿ, Xⁿ⁻¹; f*L) ⟶ Hₙ(X'ⁿ, X'ⁿ⁻¹; L)` of cellular chain groups with local coefficients
-induced by a cellular map `f`. -/
+/-- The map $`H_n(X^n, X^{n-1}; f^*L) \to H_n(X'^n, X'^{n-1}; L)` of cellular chain groups with
+local coefficients induced by a cellular map {lean}`f`. -/
 def twistedCellularChainGroupMap (n : ℕ) :
     twistedCellularChainGroup C ((pullback f.hom).obj L) n ⟶ twistedCellularChainGroup C' L n :=
   (skeletonPair C n).twistedHomologyCoefficientMap
@@ -153,10 +163,10 @@ variable {P Q : TopPair.{w}} (g : P ⟶ Q) {s : P.fst ⟶ Q.fst} (hs : s = TopPa
 
 /-- The step of the comparison of cellular differentials after the connecting morphisms: a map of
 twisted homology of ambient spaces, followed by the quotient to a relative group, is the quotient
-followed by the relative map. It is stated for an arbitrary map of pairs and an arbitrary map `s`
-equal to its ambient component, so that it applies to the restriction of a cellular map to the
-subspace of the pair `(Xⁿ⁺¹, Xⁿ)`, which is the ambient space of `(Xⁿ, Xⁿ⁻¹)` only after
-unfolding the skeletal pairs. -/
+followed by the relative map. It is stated for an arbitrary map of pairs and an arbitrary map
+{lean}`s` equal to its ambient component, so that it applies to the restriction of a cellular map to
+the subspace of the pair $`(X^{n+1}, X^n)`, which is the ambient space of $`(X^n, X^{n-1})` only
+after unfolding the skeletal pairs. -/
 private lemma twistedHomologyMap_comp_twistedHomologyπ_comp_coefficientMap
     (a₁ : N ⟶ N₀) (a₂ : N₀ ⟶ (pullback s.hom).obj M) (c : M ⟶ S)
     (γ₁ : N ⟶ N₁) (γ₂ : N₁ ⟶ (pullback (TopPair.Hom.fst g).hom).obj S)
@@ -173,8 +183,8 @@ private lemma twistedHomologyMap_comp_twistedHomologyπ_comp_coefficientMap
 
 end Generic
 
-/-- **The maps of cellular chain groups induced by a cellular map commute with the cellular
-differentials with local coefficients.** -/
+/-- *The maps of cellular chain groups induced by a cellular map commute with the cellular
+differentials with local coefficients.* -/
 @[reassoc]
 lemma twistedCellularChainGroupMap_comp_twistedCellularDifferential (n : ℕ) :
     twistedCellularChainGroupMap C C' hf L (n + 1) ≫ twistedCellularDifferential C' L n =
@@ -217,8 +227,9 @@ lemma twistedCellularChainGroupMap_comp_twistedCellularDifferential (n : ℕ) :
   -- pairs and their unfoldings, so they agree definitionally.
   rfl
 
-/-- **A cellular map induces a chain map of cellular chain complexes with local coefficients**,
-from the complex of `C` with coefficients in `f*L` to that of `C'` with coefficients in `L`. -/
+/-- *A cellular map induces a chain map of cellular chain complexes with local coefficients*, from
+the complex of {lean}`C` with coefficients in $`f\cdot L` to that of {lean}`C'` with coefficients in
+{lean}`L`. -/
 def twistedCellularChainComplexMap :
     twistedCellularChainComplex C ((pullback f.hom).obj L) ⟶ twistedCellularChainComplex C' L :=
   ChainComplex.ofHom (fun n ↦
@@ -234,7 +245,7 @@ def twistedCellularChainComplexMap :
         (twistedCellularChainGroupMap_comp_twistedCellularDifferential C C' hf L n))
 
 /-- The components of the cellular chain map are the maps of cellular chain groups, transported
-across `TauCeti.twistedCellularChainComplex_X`. -/
+across {name}`TauCeti.twistedCellularChainComplex_X`. -/
 @[simp]
 lemma twistedCellularChainComplexMap_f (n : ℕ) :
     (twistedCellularChainComplexMap C C' hf L).f n =
@@ -243,8 +254,8 @@ lemma twistedCellularChainComplexMap_f (n : ℕ) :
 
 /-! ### Naturality of the comparison with twisted singular homology -/
 
-/-- The map `Hₖ(Xⁿ, X⁻¹; f*L) ⟶ Hₖ(X'ⁿ, X'⁻¹; L)` of the twisted homology of the skeleta relative to
-the bases induced by a cellular map `f`. -/
+/-- The map $`H_k(X^n, X^{-1}; f^*L) \to H_k(X'^n, X'^{-1}; L)` of the twisted homology of the
+skeleta relative to the bases induced by a cellular map {lean}`f`. -/
 def twistedHomologySkeletonBasePairMap (n k : ℕ) :
     (skeletonBasePair C n).twistedHomology (skeletonSystem C ((pullback f.hom).obj L) (n + 1)) k ⟶
       (skeletonBasePair C' n).twistedHomology (skeletonSystem C' L (n + 1)) k :=
@@ -253,7 +264,7 @@ def twistedHomologySkeletonBasePairMap (n k : ℕ) :
     TopPair.twistedHomologyMap (skeletonBasePairMap C C' hf n) (skeletonSystem C' L (n + 1)) k
 
 /-- The map of the twisted homology of the skeleta relative to the bases is the relative twisted
-homology map of the restriction of `f`, after matching the coefficient systems. -/
+homology map of the restriction of {lean}`f`, after matching the coefficient systems. -/
 lemma twistedHomologySkeletonBasePairMap_def (n k : ℕ) :
     twistedHomologySkeletonBasePairMap C C' hf L n k =
       (skeletonBasePair C n).twistedHomologyCoefficientMap
@@ -262,8 +273,8 @@ lemma twistedHomologySkeletonBasePairMap_def (n k : ℕ) :
           (skeletonSystem C' L (n + 1)) k :=
   (rfl)
 
-/-- The map `Hₖ(C, X⁻¹; f*L) ⟶ Hₖ(C', X'⁻¹; L)` of the twisted homology of the complexes relative to
-their bases induced by a cellular map `f`. -/
+/-- The map $`H_k(C, X^{-1}; f^*L) \to H_k(C', X'^{-1}; L)` of the twisted homology of the complexes
+relative to their bases induced by a cellular map {lean}`f`. -/
 def twistedHomologyComplexBasePairMap (k : ℕ) :
     (complexBasePair C).twistedHomology ((pullback f.hom).obj L) k ⟶
       (complexBasePair C').twistedHomology L k :=
@@ -272,7 +283,7 @@ def twistedHomologyComplexBasePairMap (k : ℕ) :
     TopPair.twistedHomologyMap (complexBasePairMap C C' hf) L k
 
 /-- The map of the twisted homology of the complexes relative to their bases is the relative
-twisted homology map of `f`, after matching the coefficient systems. -/
+twisted homology map of {lean}`f`, after matching the coefficient systems. -/
 lemma twistedHomologyComplexBasePairMap_def (k : ℕ) :
     twistedHomologyComplexBasePairMap C C' hf L k =
       (complexBasePair C).twistedHomologyCoefficientMap
@@ -283,7 +294,7 @@ lemma twistedHomologyComplexBasePairMap_def (k : ℕ) :
 /-! ### Identity and composition laws -/
 
 /-- The identity cellular map acts on the cellular chain groups with local coefficients as the
-identification of the pullback of `L` along the identity with `L`. -/
+identification of the pullback of {lean}`L` along the identity with {lean}`L`. -/
 @[simp]
 lemma twistedCellularChainGroupMap_id (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
     (n : ℕ) :
@@ -294,7 +305,7 @@ lemma twistedCellularChainGroupMap_id (L : LocalCoefficientSystem.{u, w, max w v
     _ _ n
 
 /-- The identity cellular map acts on the twisted homology of the skeleta relative to the base as
-the identification of the pullback of `L` along the identity with `L`. -/
+the identification of the pullback of {lean}`L` along the identity with {lean}`L`. -/
 @[simp]
 lemma twistedHomologySkeletonBasePairMap_id
     (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C)) (n k : ℕ) :
@@ -305,7 +316,7 @@ lemma twistedHomologySkeletonBasePairMap_id
     (skeletonBasePairMap_id C n) _ _ k
 
 /-- The identity cellular map acts on the twisted homology of the complex relative to its base as
-the identification of the pullback of `L` along the identity with `L`. -/
+the identification of the pullback of {lean}`L` along the identity with {lean}`L`. -/
 @[simp]
 lemma twistedHomologyComplexBasePairMap_id
     (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C)) (k : ℕ) :
@@ -320,8 +331,8 @@ variable {Z : Type w} [TopologicalSpace Z] [T2Space Z] {F : Set Z}
   (C'' : Set Z) [RelCWComplex C'' F]
   {g : TopCat.of C' ⟶ TopCat.of C''} (hg : IsCellular C' C'' g)
 
-/-- The maps of cellular chain groups with local coefficients respect composition of cellular
-maps, once the pullback of `L` along the composite is identified with the iterated pullback. -/
+/-- The maps of cellular chain groups with local coefficients respect composition of cellular maps,
+once the pullback of {lean}`L` along the composite is identified with the iterated pullback. -/
 @[reassoc]
 lemma twistedCellularChainGroupMap_comp
     (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C'')) (n : ℕ) :
@@ -334,7 +345,7 @@ lemma twistedCellularChainGroupMap_comp
     (skeletonPairMap_comp C C' hf C'' hg n) _ _ _ _ n
 
 /-- The maps of the twisted homology of the skeleta relative to the bases respect composition of
-cellular maps, once the pullback of `L` along the composite is identified with the iterated
+cellular maps, once the pullback of {lean}`L` along the composite is identified with the iterated
 pullback. -/
 @[reassoc]
 lemma twistedHomologySkeletonBasePairMap_comp
@@ -349,7 +360,7 @@ lemma twistedHomologySkeletonBasePairMap_comp
     (skeletonBasePairMap_comp C C' hf C'' hg n) _ _ _ _ k
 
 /-- The maps of the twisted homology of the complexes relative to their bases respect composition
-of cellular maps, once the pullback of `L` along the composite is identified with the iterated
+of cellular maps, once the pullback of {lean}`L` along the composite is identified with the iterated
 pullback. -/
 @[reassoc]
 lemma twistedHomologyComplexBasePairMap_comp
@@ -364,7 +375,8 @@ lemma twistedHomologyComplexBasePairMap_comp
 
 end Comp
 
-/-- The map `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` commutes with the maps induced by a cellular map. -/
+/-- The map $`H_n(X^n, X^{-1}; L) \to H_n(X^n, X^{n-1}; L)` commutes with the maps induced by a
+cellular map. -/
 @[reassoc]
 lemma twistedCellularCyclesι_naturality (n : ℕ) :
     twistedCellularCyclesι C ((pullback f.hom).obj L) n ≫ twistedCellularChainGroupMap C C' hf L n =
@@ -387,8 +399,8 @@ lemma twistedCellularCyclesι_naturality (n : ℕ) :
       ((skeletonBasePairMap_fst C C' hf (n + 1)).trans (skeletonPairMap_fst C C' hf (n + 1)).symm)
       _ _ (eqToHom_trans _ _) (n + 1)).trans (Category.assoc _ _ _).symm
 
-/-- The map `Hₖ(Xⁿ, X⁻¹; L) ⟶ Hₖ(C, X⁻¹; L)` induced by the inclusion of the skeleton commutes with
-the maps induced by a cellular map. -/
+/-- The map $`H_k(X^n, X^{-1}; L) \to H_k(C, X^{-1}; L)` induced by the inclusion of the skeleton
+commutes with the maps induced by a cellular map. -/
 @[reassoc]
 lemma twistedHomologySkeletonBasePairToComplex_naturality (n k : ℕ) :
     twistedHomologySkeletonBasePairToComplex C ((pullback f.hom).obj L) n k ≫
@@ -406,7 +418,7 @@ lemma twistedHomologySkeletonBasePairToComplex_naturality (n k : ℕ) :
       (skeletonBasePairMap C C' hf n) (skeletonBasePairToComplex C' n) hw.symm _ _ _ _ k).trans
       (Category.assoc _ _ _).symm)
 
-/-- The identification of the cellular cycles with local coefficients with `Hₙ(Xⁿ, X⁻¹; L)` is
+/-- The identification of the cellular cycles with local coefficients with $`H_n(X^n, X^{-1}; L)` is
 natural in cellular maps. -/
 @[reassoc]
 lemma twistedCellularCyclesIso_hom_naturality (n : ℕ) :
@@ -423,7 +435,7 @@ lemma twistedCellularCyclesIso_hom_naturality (n : ℕ) :
   simp only [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   rw [twistedCellularCyclesι_naturality_assoc]
 
-/-- The inverse identification of `Hₙ(Xⁿ, X⁻¹; L)` with the cellular cycles with local
+/-- The inverse identification of $`H_n(X^n, X^{-1}; L)` with the cellular cycles with local
 coefficients is natural in cellular maps. -/
 @[reassoc]
 lemma twistedCellularCyclesIso_inv_naturality (n : ℕ) :
@@ -433,9 +445,10 @@ lemma twistedCellularCyclesIso_inv_naturality (n : ℕ) :
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
   exact (twistedCellularCyclesIso_hom_naturality C C' hf L n).symm
 
-/-- **Cellular homology with local coefficients is naturally twisted singular homology**: under
-the identifications `TauCeti.twistedCellularSingularHomologyIso`, the map induced on cellular
-homology by a cellular map `f` is the map `Hₙ(C, X⁻¹; f*L) ⟶ Hₙ(C', X'⁻¹; L)` induced by `f`. -/
+/-- *Cellular homology with local coefficients is naturally twisted singular homology*: under the
+identifications {name}`TauCeti.twistedCellularSingularHomologyIso`, the map induced on cellular
+homology by a cellular map {lean}`f` is the map $`H_n(C, X^{-1}; f^*L) \to H_n(C', X'^{-1}; L)`
+induced by {lean}`f`. -/
 @[reassoc]
 theorem twistedCellularSingularHomologyIso_hom_naturality (n : ℕ) :
     HomologicalComplex.homologyMap (twistedCellularChainComplexMap C C' hf L) n ≫

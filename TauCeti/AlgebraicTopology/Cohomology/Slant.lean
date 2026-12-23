@@ -12,126 +12,141 @@ public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 public import TauCeti.AlgebraicTopology.Singular.CrossProduct
 public import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.AlgebraicTopology.Cohomology.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slant product in singular cohomology
 
-For spaces `X` and `Y`, modules `R`, `S`, `T` and `M` over a commutative ring `k` and a
-coefficient map `u : R ⊗ S ⟶ T`, the **slant product**
+For spaces $`X` and $`Y`, modules $`R`, $`S`, $`T` and $`M` over a commutative ring $`k` and a
+coefficient map $`u : R \otimes S \longrightarrow T`, the *slant product*
 
-`Hₚ(X; R) × Hⁿ(X × Y; T, M) ⟶ H^q(Y; S, M)`,  `p + q = n`,
+$`H_p(X; R) \times H^n(X \times Y; T, M) \longrightarrow H^q(Y; S, M)`,  $`p + q = n`,
 
-sends a homology class `x` of `X` and a cohomology class `φ` of the product to the class `φ / x`
-on `Y` represented by the cochain `σ ↦ φ (u_*(z × σ))`, where `z` is a cycle representing `x` and
-`z × σ` is the shuffle product of singular chains. It is the slant product of chains and cochains
-`TauCeti.ChainComplex.slant` along the shuffle map followed by `u`, with `X` as the first factor.
+sends a homology class $`x` of $`X` and a cohomology class $`\varphi` of the product to the class
+$`\varphi / x` on $`Y` represented by the cochain $`\sigma \mapsto \varphi(u_*(z \times \sigma))`,
+where $`z` is a cycle representing $`x` and $`z \times \sigma` is the shuffle product of singular
+chains. It is the slant product of chains and cochains {name}`TauCeti.ChainComplex.slant` along the
+shuffle map followed by $`u`, with $`X` as the first factor.
 
 The slant product satisfies the evaluation law
-`⟨φ / x, y⟩ = ⟨φ, u_*(x × y)⟩` (`TopCat.singularKronecker_singularSlant`), where `x × y` is the
-homology cross product `TopCat.singularHomologyCross`; on the classes of a cycle and a cocycle it
-is the class of the slant product of representatives (`TopCat.singularSlant_homologyπ`), and it is
-natural, `(f × g)^* φ / x = g^* (φ / f_* x)` (`TopCat.singularSlant_naturality`).
+$`\langle \varphi / x, y\rangle = \langle \varphi, u_*(x \times y)\rangle`
+({forward}`TopCat.singularKronecker_singularSlant`), where $`x \times y` is the homology cross
+product {name}`TopCat.singularHomologyCross`; on the classes of a cycle and a cocycle it is the
+class of the slant product of representatives ({forward}`TopCat.singularSlant_homologyπ`), and it is
+natural, $`(f \times g)^* \varphi / x = g^* (\varphi / f_* x)`
+({forward}`TopCat.singularSlant_naturality`).
 
 Slant products by homology classes turn a cohomology class on a product into classes on the second
-factor. For a line bundle `U` on `X × Y` with first Chern class `c₁(U) ∈ H²(X × Y; ℤ)`, the slant
-by the class of a point of `X` is a class of degree two on `Y`, and the slant by a loop in `X` is a
-class of degree one on `Y`; these are the point and loop classes of universal line bundles over
-moduli spaces.
+factor. For a line bundle $`U` on $`X \times Y` with first Chern class
+$`c_1(U) \in H^2(X \times Y; \mathbb{Z})`, the slant by the class of a point of $`X` is a class of
+degree two on $`Y`, and the slant by a loop in $`X` is a class of degree one on $`Y`; these are the
+point and loop classes of universal line bundles over moduli spaces.
 
-The slant product by the class `[x₀]` of a point is restriction to the slice `{x₀} × Y`:
-`φ / [x₀] = ι_{x₀}^* φ` for the inclusion `ι_{x₀} : y ↦ (x₀, y)`
-(`TopCat.singularSlant_singularHomology₀Section`). By naturality `φ / [x₀]` is the slant of the
-pullback of `φ` to `pt × Y` by the class of the point, and every class on `pt × Y` is pulled back
-from `Y`. So the point class `c₁(U) / [x₀]` of a line bundle `U` on `X × Y` is the restriction
-of `c₁(U)` to `{x₀} × Y`.
+The slant product by the class $`[x_0]` of a point is restriction to the slice $`\{x_0\} \times Y`:
+$`\varphi / [x_0] = \iota_{x_0}^* \varphi` for the inclusion $`\iota_{x_0} : y \mapsto (x_0, y)`
+({forward}`TopCat.singularSlant_singularHomology₀Section`). By naturality $`\varphi / [x_0]` is the
+slant of the pullback of $`\varphi` to $`pt \times Y` by the class of the point, and every class on
+$`pt \times Y` is pulled back from $`Y`. So the point class $`c_1(U) / [x_0]` of a line bundle $`U`
+on $`X \times Y` is the restriction of $`c_1(U)` to $`\{x_0\} \times Y`.
 
 On classes pulled back from one factor the slant product is computed by the cohomology of a point:
 
-* a class `pr₁^* a` pulled back from `X` has `pr₁^* a / x = 0` whenever `q ≠ 0`
-  (`TopCat.singularSlant_singularCohomologyMap_fst_eq_zero`), because by naturality it is pulled
-  back from the slant product on `X × pt`, which lies in `H^q(pt) = 0`;
-* a class `pr₂^* b` pulled back from `Y` has `pr₂^* b / x = 0` whenever `p ≠ 0`
-  (`TopCat.singularSlant_singularCohomologyMap_snd_eq_zero`), because by naturality it is the slant
-  product by the image of `x` in `Hₚ(pt) = 0`;
-* for the class `x` of a point of `X` with coefficient `r`, `pr₂^* b / x` is `b` with its
-  coefficients changed along `s ↦ u (r ⊗ s)`
-  (`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd`), and it is `b` itself when
-  `u (r ⊗ s) = s` (`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd_eq_self`). This uses
-  the shuffle product of a vertex with a simplex
-  (`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd`).
+* a class $`\operatorname{pr}_1^* a` pulled back from $`X` has $`\operatorname{pr}_1^* a / x = 0`
+  whenever $`q \ne 0` ({forward}`TopCat.singularSlant_singularCohomologyMap_fst_eq_zero`), because
+  by naturality it is pulled back from the slant product on $`X \times pt`, which lies in
+  $`H^q(pt) = 0`;
+* a class $`\operatorname{pr}_2^* b` pulled back from $`Y` has $`\operatorname{pr}_2^* b / x = 0`
+  whenever $`p \ne 0` ({forward}`TopCat.singularSlant_singularCohomologyMap_snd_eq_zero`), because
+  by naturality it is the slant product by the image of $`x` in $`H_p(pt) = 0`;
+* for the class $`x` of a point of $`X` with coefficient $`r`, $`\operatorname{pr}_2^* b / x` is
+  $`b` with its coefficients changed along $`s \mapsto u (r \otimes s)`
+  ({forward}`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd`), and it is $`b` itself when
+  $`u (r \otimes s) = s`
+  ({forward}`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd_eq_self`). This uses the
+  shuffle product of a vertex with a simplex
+  ({name}`TopCat.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd`).
 
-So if a class on `X × Y` is `pr₁^* e + φ`, for instance the first Chern class
-`c₁(pr₁^* E ⊗ U) = pr₁^* c₁(E) + c₁(U)` of a line bundle twisted by a line bundle `E` on `X`, then
-its slant products by the point class (`p = 0`, `q = 2`) and by loops (`p = 1`, `q = 1`) are those
-of `φ`: the class `pr₁^* e` contributes to neither. Classes pulled back from `Y` survive the slant
+So if a class on $`X \times Y` is $`\operatorname{pr}_1^* e + \varphi`, for instance the first Chern
+class $`c_1(\operatorname{pr}_1^* E \otimes U) = \operatorname{pr}_1^* c_1(E) + c_1(U)` of a line
+bundle twisted by a line bundle $`E` on $`X`, then its slant products by the point class ($`p = 0`,
+$`q = 2`) and by loops ($`p = 1`, $`q = 1`) are those of $`\varphi`: the class
+$`\operatorname{pr}_1^* e` contributes to neither. Classes pulled back from $`Y` survive the slant
 by a point and are killed by the slant by a loop.
 
 Slant products of cohomology cross products are computed by the Kronecker pairing: for
-`a ∈ Hᵖ(X; R, M)`, `b ∈ H^q(Y; S, N)` and a pairing `μ : M ⊗ N ⟶ P`, the slant of `a × b` by
-`x ∈ Hₚ(X; R)` is `b` with its coefficients changed along `n ↦ μ (⟨a, x⟩ ⊗ n)`
-(`TopCat.singularSlant_singularCross`; for `a` with coefficients in `k` and the scalar
-multiplication `k ⊗ N ⟶ N` as pairing, `(a × b) / x = ⟨a, x⟩ • b`,
-`TopCat.singularSlant_singularCross_leftUnitor`), and the slant by a
-class of another degree vanishes
-(`TopCat.singularSlant_singularCross_of_ne`). Conversely, when `R` and the homology modules
-`Hₚ(X; R)` are projective, a class of `Hⁿ(X × Y; R ⊗ S, M)` is determined by its slant products
-by the homology classes of `X` (`TopCat.eq_zero_of_forall_singularSlant_eq_zero`), whatever the
-space `Y`. Through Eilenberg–Zilber both statements are those of the tensor product of singular
-chain complexes, `TauCeti.ChainComplex.slant_cup` and
-`TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`. Together they give the Künneth theorem
+$`a \in H^p(X; R, M)`, $`b \in H^q(Y; S, N)` and a pairing $`\mu : M \otimes N \longrightarrow P`,
+the slant of $`a \times b` by $`x \in H_p(X; R)` is $`b` with its coefficients changed along
+$`n \mapsto \mu (\langle a, x\rangle \otimes n)` ({forward}`TopCat.singularSlant_singularCross`; for
+$`a` with coefficients in $`k` and the scalar multiplication $`k \otimes N \longrightarrow N` as
+pairing, $`(a \times b) / x = \langle a, x\rangle \cdot b`,
+{forward}`TopCat.singularSlant_singularCross_leftUnitor`), and the slant by a class of another
+degree vanishes ({forward}`TopCat.singularSlant_singularCross_of_ne`). Conversely, when $`R` and the
+homology modules $`H_p(X; R)` are projective, a class of $`H^n(X \times Y; R \otimes S, M)` is
+determined by its slant products by the homology classes of $`X`
+({forward}`TopCat.eq_zero_of_forall_singularSlant_eq_zero`), whatever the space $`Y`. Through
+Eilenberg–Zilber both statements are those of the tensor product of singular chain complexes,
+{name}`TauCeti.ChainComplex.slant_cup` and
+{name}`TauCeti.ChainComplex.eq_zero_of_forall_slant_eq_zero`. Together they give the Künneth theorem
 for the cohomology of a product one of whose factors has finitely generated projective homology,
-`TopCat.singularCohomologyKunnethIso`.
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Kunneth")}`TopCat.singularCohomologyKunnethIso`.
 
-Along the multiplication `k ⊗ k ≅ k` these results characterize the classes of `Hⁿ(X × Y; M)`
-pulled back from `Y`, for `X` path-connected with projective homology and `x₀ ∈ X`: slanting by
-the class `[x₀]` of the point returns a pulled-back class,
-`pr₂^* b / [x₀] = b` (`TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd`),
-and a class `φ` whose slant products by all classes of positive degree vanish is `pr₂^* (φ / [x₀])`
-(`TopCat.singularCohomologyMap_snd_singularSlant_of_forall_ne_zero`). The slant products of a
-cup product `pr₁^* a ⌣ pr₂^* c` are those of the cross product `a × c`
-(`TopCat.singularSlant_singularCup_singularCohomologyMap_fst_snd`).
+Along the multiplication $`k \otimes k \cong k` these results characterize the classes of
+$`H^n(X \times Y; M)` pulled back from $`Y`, for $`X` path-connected with projective homology and
+$`x_0 \in X`: slanting by the class $`[x_0]` of the point returns a pulled-back class,
+$`\operatorname{pr}_2^* b / [x_0] = b`
+({forward}`TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd`), and a class
+$`\varphi` whose slant products by all classes of positive degree vanish is
+$`\operatorname{pr}_2^* (\varphi / [x_0])`
+({forward}`TopCat.singularCohomologyMap_snd_singularSlant_of_forall_ne_zero`). The slant products of
+a cup product $`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c` are those of the cross
+product $`a \times c` ({forward}`TopCat.singularSlant_singularCup_singularCohomologyMap_fst_snd`).
 
 ## Main definitions and results
 
-* `TopCat.singularSlant`: the slant product `Hₚ(X; R) × Hⁿ(X × Y; T, M) ⟶ H^q(Y; S, M)`.
-* `TopCat.singularSlant_homologyπ`: its value on classes of cycles and cocycles.
-* `TopCat.singularKronecker_singularSlant`: the evaluation law `⟨φ / x, y⟩ = ⟨φ, u_*(x × y)⟩`.
-* `TopCat.singularSlant_naturality`: naturality in both spaces.
-* `TopCat.singularSlant_coefficient_naturality`: slanting a class with changed coefficients
-  `f^* φ` along `u` is slanting `φ` along `u ≫ f`.
-* `TopCat.singularSlant_linearYonedaObjMap`: naturality in the coefficient module `M`.
-* `TopCat.singularSlant_singularCohomologyMap_fst_eq_zero` and
-  `TopCat.singularSlant_singularCohomologyMap_snd_eq_zero`: the vanishing of the slant product of a
-  class pulled back from one factor in the degrees where the cohomology or homology of a point
-  vanishes.
-* `TopCat.singularSlant_homologyπ_singularCohomologyMap_snd` and
-  `TopCat.singularSlant_homologyπ_singularCohomologyMap_snd_eq_self`: the slant product of a class
-  pulled back from `Y` by the class of a point of `X`, restated for the point classes
-  `TauCeti.singularHomology₀Section` in
-  `TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd_eq_self`.
-* `TopCat.singularSlant_singularHomology₀Section`: the slant product by the class of a point is
-  restriction to the slice through the point.
-* `TopCat.singularSlant_eq_slant`: through Eilenberg–Zilber, the slant product is the slant
+* {forward}`TopCat.singularSlant`: the slant product
+  $`H_p(X; R) \times H^n(X \times Y; T, M) \longrightarrow H^q(Y; S, M)`.
+* {forward}`TopCat.singularSlant_homologyπ`: its value on classes of cycles and cocycles.
+* {forward}`TopCat.singularKronecker_singularSlant`: the evaluation law
+  $`\langle \varphi / x, y\rangle = \langle \varphi, u_*(x \times y)\rangle`.
+* {forward}`TopCat.singularSlant_naturality`: naturality in both spaces.
+* {forward}`TopCat.singularSlant_coefficient_naturality`: slanting a class with changed coefficients
+  $`f^* \varphi` along $`u` is slanting $`\varphi` along $`u \gg f`.
+* {forward}`TopCat.singularSlant_linearYonedaObjMap`: naturality in the coefficient module $`M`.
+* {forward}`TopCat.singularSlant_singularCohomologyMap_fst_eq_zero` and
+  {forward}`TopCat.singularSlant_singularCohomologyMap_snd_eq_zero`: the vanishing of the slant
+  product of a class pulled back from one factor in the degrees where the cohomology or homology of
+  a point vanishes.
+* {forward}`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd` and
+  {forward}`TopCat.singularSlant_homologyπ_singularCohomologyMap_snd_eq_self`: the slant product of
+  a class pulled back from $`Y` by the class of a point of $`X`, restated for the point classes
+  {name}`TauCeti.singularHomology₀Section` in
+  {forward}`TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd_eq_self`.
+* {forward}`TopCat.singularSlant_singularHomology₀Section`: the slant product by the class of a
+  point is restriction to the slice through the point.
+* {forward}`TopCat.singularSlant_eq_slant`: through Eilenberg–Zilber, the slant product is the slant
   product on the tensor product of singular chain complexes.
-* `TopCat.singularSlant_singularCross`, `TopCat.singularSlant_singularCross_of_ne` and
-  `TopCat.singularSlant_singularCross_leftUnitor`: slant products of cross products.
-* `TopCat.eq_zero_of_forall_singularSlant_eq_zero`: slant products by the homology of a factor
-  with projective homology detect the cohomology of the product;
-  `TopCat.eq_zero_of_forall_singularSlant_eq_zero_of_isIso` is the same along an isomorphism
-  `u : R ⊗ S ≅ T`, for instance `k ⊗ k ≅ k`.
-* `TopCat.mem_range_singularCohomologyMap_snd_iff`: for `X` path-connected with projective
-  homology, a class of `Hⁿ(X × Y; M)` is pulled back from `Y` if and only if its slant products
-  by all classes of positive degree vanish.
-* `TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd_add_singularCup` and
-  `TopCat.singularSlant_singularCohomologyMap_snd_add_singularCup`: the slant products of
-  `pr₂^* b + pr₁^* a ⌣ pr₂^* c` by a point and in the degree of `a`.
+* {forward}`TopCat.singularSlant_singularCross`, {forward}`TopCat.singularSlant_singularCross_of_ne`
+  and {forward}`TopCat.singularSlant_singularCross_leftUnitor`: slant products of cross products.
+* {forward}`TopCat.eq_zero_of_forall_singularSlant_eq_zero`: slant products by the homology of a
+  factor with projective homology detect the cohomology of the product;
+  {forward}`TopCat.eq_zero_of_forall_singularSlant_eq_zero_of_isIso` is the same along an
+  isomorphism $`u : R \otimes S \cong T`, for instance $`k \otimes k \cong k`.
+* {forward}`TopCat.mem_range_singularCohomologyMap_snd_iff`: for $`X` path-connected with projective
+  homology, a class of $`H^n(X \times Y; M)` is pulled back from $`Y` if and only if its slant
+  products by all classes of positive degree vanish.
+* {forward}`TopCat.singularSlant_singularHomology₀Section_singularCohomologyMap_snd_add_singularCup`
+  and {forward}`TopCat.singularSlant_singularCohomologyMap_snd_add_singularCup`: the slant products
+  of $`\operatorname{pr}_2^* b + \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c` by a point
+  and in the degree of $`a`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6 (the slant product of
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6 (the slant product of
   singular homology and cohomology).
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII (products).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII (products).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 3.15 and Section 3.B, the Künneth formulas.
 -/
 
@@ -148,9 +163,11 @@ namespace TopCat
 variable {k : Type w} [CommRing k] {R S T : ModuleCat.{w} k} (M : ModuleCat.{w} k)
 
 variable (k) in
-/-- **The slant product** `Hₚ(X; R) × Hⁿ(X × Y; T, M) ⟶ H^q(Y; S, M)` for `p + q = n`, along the
-coefficient map `u : R ⊗ S ⟶ T`: the slant product of chains and cochains along the shuffle map
-`C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)` followed by the map induced by `u`. -/
+/-- *The slant product* $`H_p(X; R) \times H^n(X \times Y; T, M) \longrightarrow H^q(Y; S, M)` for
+$`p + q = n`, along the coefficient map $`u : R \otimes S \longrightarrow T`: the slant product of
+chains and cochains along the shuffle map
+$`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)` followed by the map induced by
+{lean}`u`. -/
 def singularSlant (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (p q n : ℕ) (h : p + q = n) :
     ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X →ₗ[k]
       (X ⊗ Y).singularCohomology T k M n →ₗ[k] Y.singularCohomology S k M q :=
@@ -166,8 +183,9 @@ lemma singularSlant_def (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (p q n : ℕ) (h 
         p q n h :=
   (rfl)
 
-/-- **The slant product on classes**: the slant product of the classes of a singular cycle `z` and
-a singular cocycle `φ` is the class of the cochain `σ ↦ φ (u_*(z × σ))`. -/
+/-- *The slant product on classes*: the slant product of the classes of a singular cycle {lean}`z`
+and a singular cocycle {lean}`φ` is the class of the cochain
+$`\sigma \mapsto \varphi(u_*(z \times \sigma))`. -/
 @[simp]
 lemma singularSlant_homologyπ (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (p q n : ℕ) (h : p + q = n)
     (z : ((toSSet.obj X).chainComplex R).cycles p)
@@ -180,10 +198,11 @@ lemma singularSlant_homologyπ (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (p q n : �
           p q n h z φ) :=
   TauCeti.ChainComplex.slant_homologyπ _ p q n h z φ
 
-/-- **The evaluation law of the slant product**, `⟨φ / x, y⟩ = ⟨φ, u_*(x × y)⟩`: the Kronecker
-pairing of the slant product `φ / x ∈ H^q(Y; S, M)` with a class `y ∈ H_q(Y; S)` is the
-Kronecker pairing of `φ` with the image under `u` of the homology cross product
-`x × y ∈ Hₙ(X × Y; R ⊗ S)`. -/
+/-- *The evaluation law of the slant product*,
+$`\langle \varphi / x, y\rangle = \langle \varphi, u_*(x \times y)\rangle`: the Kronecker pairing of
+the slant product $`\varphi / x \in H^q(Y; S, M)` with a class $`y \in H_q(Y; S)` is the Kronecker
+pairing of {lean}`φ` with the image under {lean}`u` of the homology cross product
+$`x \times y \in H_n(X \times Y; R \otimes S)`. -/
 theorem singularKronecker_singularSlant (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (p q n : ℕ)
     (h : p + q = n) (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
     (φ : (X ⊗ Y).singularCohomology T k M n)
@@ -201,8 +220,9 @@ theorem singularKronecker_singularSlant (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T) (
   rw [singularKronecker_def, singularKronecker_def, singularHomologyCross_def]
   exact hev
 
-/-- **Naturality of the slant product** in both spaces: for continuous maps `f : X ⟶ X'` and
-`g : Y ⟶ Y'`, `(f × g)^* φ / x = g^* (φ / f_* x)`. -/
+/-- *Naturality of the slant product* in both spaces: for continuous maps
+$`f : X \longrightarrow X'` and $`g : Y \longrightarrow Y'`,
+$`(f \times g)^* \varphi / x = g^* (\varphi / f_* x)`. -/
 lemma singularSlant_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y')
     (u : R ⊗ S ⟶ T) (p q n : ℕ) (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
@@ -218,9 +238,10 @@ lemma singularSlant_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y �
       exact shuffle_naturality_assoc f g R S _)
     p q n h x φ
 
-/-- **Naturality of the slant product in the coefficients**: for coefficient maps
-`u : R ⊗ S ⟶ T` and `f : T ⟶ T'`, slanting along `u` the class `f^* φ`, whose cochains are those
-of `φ` precomposed with the chain map induced by `f`, is slanting `φ` along `u ≫ f`. -/
+/-- *Naturality of the slant product in the coefficients*: for coefficient maps
+$`u : R \otimes S \longrightarrow T` and $`f : T \longrightarrow T'`, slanting along {lean}`u` the
+class $`f^* \varphi`, whose cochains are those of {lean}`φ` precomposed with the chain map induced
+by {lean}`f`, is slanting {lean}`φ` along $`u \gg f`. -/
 lemma singularSlant_coefficient_naturality (X Y : TopCat.{w}) {T' : ModuleCat.{w} k}
     (u : R ⊗ S ⟶ T) (f : T ⟶ T') (p q n : ℕ) (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
@@ -240,8 +261,8 @@ lemma singularSlant_coefficient_naturality (X Y : TopCat.{w}) {T' : ModuleCat.{w
     homologyMap_id, ModuleCat.hom_id, LinearMap.id_coe]
   rfl
 
-/-- **Naturality of the slant product in the coefficients**: for a map of coefficient modules
-`g : M ⟶ M'`, `g_* φ / x = g_* (φ / x)`. -/
+/-- *Naturality of the slant product in the coefficients*: for a map of coefficient modules
+$`g : M \longrightarrow M'`, $`g_* \varphi / x = g_* (\varphi / x)`. -/
 lemma singularSlant_linearYonedaObjMap (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T)
     {M' : ModuleCat.{w} k} (g : M ⟶ M') (p q n : ℕ) (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
@@ -253,10 +274,11 @@ lemma singularSlant_linearYonedaObjMap (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T)
   rw [singularSlant_def, singularSlant_def]
   exact TauCeti.ChainComplex.slant_linearYonedaObjMap _ g p q n h x φ
 
-/-- **A class pulled back from the first factor has no slant products in positive codegree**: for
-`a ∈ Hⁿ(X; T, M)` and `x ∈ Hₚ(X; R)` with `p + q = n` and `q ≠ 0`, `pr₁^* a / x = 0`. In particular
-`pr₁^* a` contributes nothing to the slant products by the class of a point (`p = 0`) or by a loop
-(`p = 1`) of a class of degree two. -/
+/-- *A class pulled back from the first factor has no slant products in positive codegree*: for
+$`a \in H^n(X; T, M)` and $`x \in H_p(X; R)` with $`p + q = n` and $`q \ne 0`,
+$`\operatorname{pr}_1^* a / x = 0`. In particular $`\operatorname{pr}_1^* a` contributes nothing to
+the slant products by the class of a point ($`p = 0`) or by a loop ($`p = 1`) of a class of degree
+two. -/
 @[simp]
 theorem singularSlant_singularCohomologyMap_fst_eq_zero (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T)
     (p q n : ℕ) (h : p + q = n) (hq : q ≠ 0)
@@ -273,9 +295,10 @@ theorem singularSlant_singularCohomologyMap_fst_eq_zero (X Y : TopCat.{w}) (u : 
     (TauCeti.isZero_singularCohomology_point S k M (of PUnit.{w + 1}) hq)
   rw [Subsingleton.elim (singularSlant k M X _ u p q n h _ _) 0, map_zero]
 
-/-- **A class pulled back from the second factor has no slant products by classes of positive
-degree**: for `b ∈ Hⁿ(Y; T, M)` and `x ∈ Hₚ(X; R)` with `p + q = n` and `p ≠ 0`,
-`pr₂^* b / x = 0`. In particular `pr₂^* b` has no slant products by loops. -/
+/-- *A class pulled back from the second factor has no slant products by classes of positive
+degree*: for $`b \in H^n(Y; T, M)` and $`x \in H_p(X; R)` with $`p + q = n` and $`p \ne 0`,
+$`\operatorname{pr}_2^* b / x = 0`. In particular $`\operatorname{pr}_2^* b` has no slant products
+by loops. -/
 @[simp]
 theorem singularSlant_singularCohomologyMap_snd_eq_zero (X Y : TopCat.{w}) (u : R ⊗ S ⟶ T)
     (p q n : ℕ) (h : p + q = n) (hp : p ≠ 0)
@@ -293,10 +316,12 @@ theorem singularSlant_singularCohomologyMap_snd_eq_zero (X Y : TopCat.{w}) (u : 
   rw [Subsingleton.elim (((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).map f x) 0,
     map_zero, LinearMap.zero_apply, map_zero]
 
-/-- **The slant product of a class pulled back from the second factor by the class of a point**:
-let `z` be the singular `0`-cycle of `X` given by a singular vertex `x` with coefficient `r ∈ R`,
-and let `c : S ⟶ T` be the coefficient map `s ↦ u (r ⊗ s)`. Then for `b ∈ H^q(Y; T, M)`,
-`pr₂^* b / [z] = c^* b ∈ H^q(Y; S, M)`, the class `b` with its coefficients changed along `c`. -/
+/-- *The slant product of a class pulled back from the second factor by the class of a point*: let
+{lean}`z` be the singular $`0`-cycle of {name}`X` given by a singular vertex {lean}`x` with
+coefficient $`r \in R`, and let $`c : S \longrightarrow T` be the coefficient map
+$`s \mapsto u (r \otimes s)`. Then for $`b \in H^q(Y; T, M)`,
+$`\operatorname{pr}_2^* b / [z] = c^* b \in H^q(Y; S, M)`, the class {lean}`b` with its coefficients
+changed along {lean}`c`. -/
 theorem singularSlant_homologyπ_singularCohomologyMap_snd (X Y : TopCat.{w})
     (u : R ⊗ S ⟶ T) (q : ℕ) (z : ((toSSet.obj X).chainComplex R).cycles 0)
     (x : (toSSet.obj X) _⦋0⦌) (r : R)
@@ -324,10 +349,11 @@ theorem singularSlant_homologyπ_singularCohomologyMap_snd (X Y : TopCat.{w})
     ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd_assoc,
     SSet.ιChainComplex_chainComplexFunctor_map_app_f, reassoc_of% hu]
 
-/-- **Slanting a class pulled back from the second factor by a point returns the class**: for the
-singular `0`-cycle `z` of `X` given by a singular vertex with coefficient `r`, and a coefficient map
-`u : R ⊗ S ⟶ S` with `u (r ⊗ s) = s`, such as the unit `1` of a ring `R = S = k` and the
-multiplication `k ⊗ k ⟶ k`, `pr₂^* b / [z] = b` for every `b ∈ H^q(Y; S, M)`. -/
+/-- *Slanting a class pulled back from the second factor by a point returns the class*: for the
+singular $`0`-cycle {lean}`z` of {name}`X` given by a singular vertex with coefficient {lean}`r`,
+and a coefficient map $`u : R \otimes S \longrightarrow S` with $`u (r \otimes s) = s`, such as the
+unit $`1` of a ring $`R = S = k` and the multiplication $`k \otimes k \longrightarrow k`,
+$`\operatorname{pr}_2^* b / [z] = b` for every $`b \in H^q(Y; S, M)`. -/
 theorem singularSlant_homologyπ_singularCohomologyMap_snd_eq_self (X Y : TopCat.{w})
     (u : R ⊗ S ⟶ S) (q : ℕ) (z : ((toSSet.obj X).chainComplex R).cycles 0)
     (x : (toSSet.obj X) _⦋0⦌) (r : R)
@@ -340,10 +366,10 @@ theorem singularSlant_homologyπ_singularCohomologyMap_snd_eq_self (X Y : TopCat
   rw [HomologicalComplex.homologyMap_id]
   rfl
 
-/-- **Slanting a class pulled back from the second factor by the class of a point returns the
-class**: `pr₂^* b / [x₀] = b` for the class `[x₀] ∈ H₀(X; R)` of a point `x₀` with coefficient `r`
-(`TauCeti.singularHomology₀Section`), along a coefficient map `u : R ⊗ S ⟶ S` with
-`u (r ⊗ s) = s`. -/
+/-- *Slanting a class pulled back from the second factor by the class of a point returns the class*:
+$`\operatorname{pr}_2^* b / [x_0] = b` for the class $`[x_0] \in H_0(X; R)` of a point {lean}`x₀`
+with coefficient {lean}`r` ({name}`TauCeti.singularHomology₀Section`), along a coefficient map
+$`u : R \otimes S \longrightarrow S` with $`u (r \otimes s) = s`. -/
 theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd_eq_self
     (X Y : TopCat.{w}) (u : R ⊗ S ⟶ S) (q : ℕ) (x₀ : X) (r : R) (hu : ∀ s, u (r ⊗ₜ s) = s)
     (b : Y.singularCohomology S k M q) :
@@ -363,11 +389,13 @@ theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd_eq_se
       ((toSSet.obj X).ιChainComplex (toSSetObj₀Equiv.symm x₀)) 0 (by simp) (by simp)) r)
     hu b
 
-/-- **The slant product by the class of a point is restriction to the slice**: for the class
-`[x₀] ∈ H₀(X; R)` of a point `x₀` with coefficient `r`, along a coefficient map `u : R ⊗ S ⟶ S`
-with `u (r ⊗ s) = s`, the slant product `φ / [x₀]` of `φ ∈ H^q(X × Y; S, M)` is the restriction
-of `φ` along the inclusion `y ↦ (x₀, y)` of the slice `{x₀} × Y`. For a line bundle `U` on
-`X × Y`, the point class `c₁(U) / [x₀]` is thus the restriction of `c₁(U)` to `{x₀} × Y`. -/
+/-- *The slant product by the class of a point is restriction to the slice*: for the class
+$`[x_0] \in H_0(X; R)` of a point {lean}`x₀` with coefficient {lean}`r`, along a coefficient map
+$`u : R \otimes S \longrightarrow S` with $`u (r \otimes s) = s`, the slant product
+$`\varphi / [x_0]` of $`\varphi \in H^q(X \times Y; S, M)` is the restriction of {lean}`φ` along the
+inclusion $`y \mapsto (x_0, y)` of the slice $`\{x_0\} \times Y`. For a line bundle $`U` on
+$`X \times Y`, the point class $`c_1(U) / [x_0]` is thus the restriction of $`c_1(U)` to
+$`\{x_0\} \times Y`. -/
 theorem singularSlant_singularHomology₀Section (X Y : TopCat.{w}) (u : R ⊗ S ⟶ S) (q : ℕ)
     (x₀ : X) (r : R) (hu : ∀ s, u (r ⊗ₜ s) = s) (φ : (X ⊗ Y).singularCohomology S k M q) :
     singularSlant k M X Y u 0 q q (zero_add q) (TauCeti.singularHomology₀Section R x₀ r) φ =
@@ -405,9 +433,9 @@ theorem singularSlant_singularHomology₀Section (X Y : TopCat.{w}) (u : R ⊗ S
     singularSlant_singularHomology₀Section_singularCohomologyMap_snd_eq_self M P Y u q _ r hu] at h
   rw [← h, ← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp, hf]
 
-/-- **The slant product through Eilenberg–Zilber**: slanting a class `φ` of `X × Y` by `x` is
-slanting its image `shuffle^* φ` in the cohomology of `Hom(C(X; R) ⊗ C(Y; S), M)` by `x` along the
-identity. -/
+/-- *The slant product through Eilenberg–Zilber*: slanting a class {lean}`φ` of $`X \times Y` by
+{lean}`x` is slanting its image $`\operatorname{shuffle}^* \varphi` in the cohomology of
+$`\operatorname{Hom}(C(X; R) \otimes C(Y; S), M)` by {lean}`x` along the identity. -/
 lemma singularSlant_eq_slant (X Y : TopCat.{w}) (p q n : ℕ) (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
     (φ : (X ⊗ Y).singularCohomology (R ⊗ S) k M n) :
@@ -423,10 +451,11 @@ lemma singularSlant_eq_slant (X Y : TopCat.{w}) (p q n : ℕ) (h : p + q = n)
   simp
   rfl
 
-/-- **The slant product of a cross product**: for `a ∈ Hᵖ(X; R, M)`, `b ∈ H^q(Y; S, N)`, a pairing
-`μ : M ⊗ N ⟶ P` and `x ∈ Hₚ(X; R)`, the slant `(a × b) / x` is `b` with its coefficients changed
-along `n ↦ μ (⟨a, x⟩ ⊗ n)`. For coefficients in `k` and `μ` the multiplication, `(a × b) / x` is
-`⟨a, x⟩ • b`. -/
+/-- *The slant product of a cross product*: for $`a \in H^p(X; R, M)`, $`b \in H^q(Y; S, N)`, a
+pairing $`\mu : M \otimes N \longrightarrow P` and $`x \in H_p(X; R)`, the slant $`(a \times b) / x`
+is {lean}`b` with its coefficients changed along $`n \mapsto \mu (\langle a, x\rangle \otimes n)`.
+For coefficients in {lean}`k` and {lean}`μ` the multiplication, $`(a \times b) / x` is
+$`\langle a, x\rangle \cdot b`. -/
 theorem singularSlant_singularCross (X Y : TopCat.{w}) {M N : ModuleCat.{w} k}
     (P : ModuleCat.{w} k) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)
@@ -438,8 +467,8 @@ theorem singularSlant_singularCross (X Y : TopCat.{w}) {M N : ModuleCat.{w} k}
     singularKronecker_def]
   exact TauCeti.ChainComplex.slant_cup (K := (toSSet.obj X).chainComplex R) μ p q n h x a b
 
-/-- The slant product of a cross product of classes of degrees `p` and `q` by a homology class of
-degree `p' ≠ p` vanishes. -/
+/-- The slant product of a cross product of classes of degrees {lean}`p` and {lean}`q` by a homology
+class of degree $`p' \ne p` vanishes. -/
 @[simp]
 theorem singularSlant_singularCross_of_ne (X Y : TopCat.{w}) {M N : ModuleCat.{w} k}
     (P : ModuleCat.{w} k) (μ : M ⊗ N ⟶ P) {p q p' q' n : ℕ} (h : p + q = n) (h' : p' + q' = n)
@@ -450,9 +479,9 @@ theorem singularSlant_singularCross_of_ne (X Y : TopCat.{w}) {M N : ModuleCat.{w
   rw [singularSlant_eq_slant, TauCeti.singularEilenbergZilberCohomologyIso_hom_singularCross]
   exact TauCeti.ChainComplex.slant_cup_of_ne (K := (toSSet.obj X).chainComplex R) μ h h' hp x a b
 
-/-- **The slant product of a cross product with coefficients in `k`**: for `a ∈ Hᵖ(X; k)`,
-`b ∈ H^q(Y; N)` and `x ∈ Hₚ(X; k)`, with the scalar multiplication `k ⊗ N ⟶ N` as pairing,
-`(a × b) / x = ⟨a, x⟩ • b`. -/
+/-- *The slant product of a cross product with coefficients in {lean}`k`*: for $`a \in H^p(X; k)`,
+$`b \in H^q(Y; N)` and $`x \in H_p(X; k)`, with the scalar multiplication
+$`k \otimes N \longrightarrow N` as pairing, $`(a \times b) / x = \langle a, x\rangle \cdot b`. -/
 @[simp]
 theorem singularSlant_singularCross_leftUnitor (X Y : TopCat.{w}) {N : ModuleCat.{w} k}
     (p q n : ℕ) (h : p + q = n)
@@ -478,10 +507,10 @@ theorem singularSlant_singularCross_leftUnitor (X Y : TopCat.{w}) {N : ModuleCat
   rw [hmap, HomologicalComplex.homologyMap_smul, homologyMap_id]
   rfl
 
-/-- **Slant products detect the cohomology of a product**: if the coefficient module `R` and the
-homology modules `Hₚ(X; R)` are projective, a class `φ ∈ Hⁿ(X × Y; R ⊗ S, M)` whose slant products
-`φ / x ∈ H^q(Y; S, M)` by all classes `x ∈ Hₚ(X; R)`, `p + q = n`, vanish is zero. There is no
-hypothesis on `Y`. -/
+/-- *Slant products detect the cohomology of a product*: if the coefficient module {lean}`R` and the
+homology modules $`H_p(X; R)` are projective, a class $`\varphi \in H^n(X \times Y; R \otimes S, M)`
+whose slant products $`\varphi / x \in H^q(Y; S, M)` by all classes $`x \in H_p(X; R)`,
+$`p + q = n`, vanish is zero. There is no hypothesis on {lean}`Y`. -/
 theorem eq_zero_of_forall_singularSlant_eq_zero (X Y : TopCat.{w}) [Module.Projective k R]
     [hX : ∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)] {n : ℕ}
     (φ : (X ⊗ Y).singularCohomology (R ⊗ S) k M n)
@@ -494,11 +523,12 @@ theorem eq_zero_of_forall_singularSlant_eq_zero (X Y : TopCat.{w}) [Module.Proje
       (map_zero _).symm)
   exact (singularSlant_eq_slant M X Y p q n h x φ).symm.trans (hφ p q h x)
 
-/-- **Slant products along an isomorphism detect the cohomology of a product**: if `R` and the
-homology modules `Hₚ(X; R)` are projective and `u : R ⊗ S ⟶ T` is an isomorphism, a class
-`φ ∈ Hⁿ(X × Y; T, M)` whose slant products along `u` by all classes of `Hₚ(X; R)` vanish is zero.
-For `R = S = T = k` and `u` the multiplication `k ⊗ k ≅ k`, this applies to the cohomology of
-`X × Y` with coefficients in `M`, computed from the singular chains with coefficients in `k`. -/
+/-- *Slant products along an isomorphism detect the cohomology of a product*: if {lean}`R` and the
+homology modules $`H_p(X; R)` are projective and $`u : R \otimes S \longrightarrow T` is an
+isomorphism, a class $`\varphi \in H^n(X \times Y; T, M)` whose slant products along {lean}`u` by
+all classes of $`H_p(X; R)` vanish is zero. For $`R = S = T = k` and {lean}`u` the multiplication
+$`k \otimes k \cong k`, this applies to the cohomology of $`X \times Y` with coefficients in
+{lean}`M`, computed from the singular chains with coefficients in {lean}`k`. -/
 theorem eq_zero_of_forall_singularSlant_eq_zero_of_isIso (X Y : TopCat.{w})
     [Module.Projective k R]
     [∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj R).obj X)]
@@ -516,9 +546,9 @@ theorem eq_zero_of_forall_singularSlant_eq_zero_of_isIso (X Y : TopCat.{w})
 
 section PullbackFromFactor
 
-/-- **Slanting a class pulled back from `Y` by a point of `X` returns it**:
-`pr₂^* b / [x] = b`, for the class `[x] ∈ H₀(X; k)` of a point and the slant product along the
-multiplication `k ⊗ k ≅ k`. -/
+/-- *Slanting a class pulled back from {lean}`Y` by a point of {name}`X` returns it*:
+$`\operatorname{pr}_2^* b / [x] = b`, for the class $`[x] \in H_0(X; k)` of a point and the slant
+product along the multiplication $`k \otimes k \cong k`. -/
 @[simp]
 theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd (X Y : TopCat.{w})
     (x : X) (q : ℕ) (b : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M q) :
@@ -542,9 +572,10 @@ theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd (X Y 
 
 variable {M}
 
-/-- **A class with no slant products in positive degree is pulled back**: let `X` be
-path-connected with projective homology and `x₀ ∈ X`. If `φ ∈ Hⁿ(X × Y; M)` has `φ / x = 0` for
-every class `x ∈ Hₚ(X; k)` with `p ≠ 0`, then `φ = pr₂^* (φ / [x₀])`. -/
+/-- *A class with no slant products in positive degree is pulled back*: let {name}`X` be
+path-connected with projective homology and $`x_0 \in X`. If $`\varphi \in H^n(X \times Y; M)` has
+$`\varphi / x = 0` for every class $`x \in H_p(X; k)` with $`p \ne 0`, then
+$`\varphi = \operatorname{pr}_2^* (\varphi / [x_0])`. -/
 theorem singularCohomologyMap_snd_singularSlant_of_forall_ne_zero (X Y : TopCat.{w})
     [PathConnectedSpace X]
     [∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
@@ -570,9 +601,9 @@ theorem singularCohomologyMap_snd_singularSlant_of_forall_ne_zero (X Y : TopCat.
   · rw [hφ _ _ _ _ (Nat.succ_ne_zero p), singularSlant_singularCohomologyMap_snd_eq_zero _ _ _ _ _
       _ _ _ (Nat.succ_ne_zero p), sub_zero]
 
-/-- **Classes pulled back from the second factor**: for `X` path-connected with projective
-homology, a class `φ ∈ Hⁿ(X × Y; M)` is pulled back from `Y` if and only if its slant products by
-all classes of `Hₚ(X; k)` with `p ≠ 0` vanish. -/
+/-- *Classes pulled back from the second factor*: for {name}`X` path-connected with projective
+homology, a class $`\varphi \in H^n(X \times Y; M)` is pulled back from {lean}`Y` if and only if its
+slant products by all classes of $`H_p(X; k)` with $`p \ne 0` vanish. -/
 theorem mem_range_singularCohomologyMap_snd_iff (X Y : TopCat.{w}) [PathConnectedSpace X]
     [∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)]
@@ -590,10 +621,12 @@ theorem mem_range_singularCohomologyMap_snd_iff (X Y : TopCat.{w}) [PathConnecte
 
 variable (M)
 
-/-- **The slant product of a cup product of pulled-back classes**: for `a ∈ Hᵖ(X; k)` and
-`b ∈ H^q(Y; M)`, the slant product of `pr₁^* a ⌣ pr₂^* b ∈ Hⁿ(X × Y; M)` along `k ⊗ k ≅ k` is the
-slant product of the cross product `a × b`, which `TopCat.singularSlant_singularCross_leftUnitor`
-and `TopCat.singularSlant_singularCross_of_ne` compute. -/
+/-- *The slant product of a cup product of pulled-back classes*: for $`a \in H^p(X; k)` and
+$`b \in H^q(Y; M)`, the slant product of
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b \in H^n(X \times Y; M)` along
+$`k \otimes k \cong k` is the slant product of the cross product $`a \times b`, which
+{name}`TopCat.singularSlant_singularCross_leftUnitor` and
+{name}`TopCat.singularSlant_singularCross_of_ne` compute. -/
 theorem singularSlant_singularCup_singularCohomologyMap_fst_snd (X Y : TopCat.{w})
     {p q n : ℕ} (h : p + q = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
@@ -610,9 +643,10 @@ theorem singularSlant_singularCup_singularCohomologyMap_fst_snd (X Y : TopCat.{w
   rw [TauCeti.singularCup_fst_snd_eq_homologyMap_singularCross,
     singularSlant_coefficient_naturality, Iso.hom_inv_id]
 
-/-- **Slanting `pr₂^* b + pr₁^* a ⌣ pr₂^* c` by a point**: for `a ∈ Hᵖ(X; k)` with `p ≠ 0`, the
-slant product of `pr₂^* b + pr₁^* a ⌣ pr₂^* c ∈ Hⁿ(X × Y; M)` by the class `[x] ∈ H₀(X; k)` of a
-point is `b`. -/
+/-- *Slanting $`\operatorname{pr}_2^* b + \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c` by
+a point*: for $`a \in H^p(X; k)` with $`p \ne 0`, the slant product of
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c \in H^n(X \times Y; M)`
+by the class $`[x] \in H_0(X; k)` of a point is {lean}`b`. -/
 theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd_add_singularCup
     (X Y : TopCat.{w}) (x : X) {p q n : ℕ} (h : p + q = n) (hp : p ≠ 0)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
@@ -628,9 +662,11 @@ theorem singularSlant_singularHomology₀Section_singularCohomologyMap_snd_add_s
     singularSlant_singularCup_singularCohomologyMap_fst_snd,
     singularSlant_singularCross_of_ne _ _ _ _ _ _ hp.symm, add_zero]
 
-/-- **Slanting `pr₂^* b + pr₁^* a ⌣ pr₂^* c` in the degree of `a`**: for `a ∈ Hᵖ(X; k)` with
-`p ≠ 0` and `x ∈ Hₚ(X; k)`, the slant product of `pr₂^* b + pr₁^* a ⌣ pr₂^* c ∈ Hⁿ(X × Y; M)` by
-`x` is `⟨a, x⟩ • c`. -/
+/-- *Slanting $`\operatorname{pr}_2^* b + \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c` in
+the degree of {lean}`a`*: for $`a \in H^p(X; k)` with $`p \ne 0` and $`x \in H_p(X; k)`, the slant
+product of
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* c \in H^n(X \times Y; M)`
+by {lean}`x` is $`\langle a, x\rangle \cdot c`. -/
 theorem singularSlant_singularCohomologyMap_snd_add_singularCup (X Y : TopCat.{w}) {p q n : ℕ}
     (h : p + q = n) (hp : p ≠ 0)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) p).obj (𝟙_ (ModuleCat.{w} k))).obj X)

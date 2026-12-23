@@ -8,63 +8,70 @@ module
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.LocalCoefficients
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Coordinates
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.GroupHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular homology of a classifying space is group homology
 
-For every group `G`, every commutative ring `k` and every `k`-module `V`, the singular homology of
-Milnor's classifying space `classifyingSpace G` with coefficients in `V` is Mathlib's group
-homology of `G` with coefficients in the trivial representation `V`, in every degree
-(`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`):
+For every group $`G`, every commutative ring $`k` and every $`k`-module $`V`, the singular homology
+of Milnor's classifying space $`\operatorname{classifyingSpace}(G)` with coefficients in $`V` is
+Mathlib's group homology of $`G` with coefficients in the trivial representation $`V`, in every
+degree ({forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`):
 
-`Hₙ(BG; V) ≅ Hₙ(G, V)`.
+$`H_n(BG; V) \cong H_n(G, V)`.
 
-For `V = k` this is `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`:
-`Hₙ(BG; k) ≅ Hₙ(G, k)`, which agrees with
-`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map of `universalGSpace G`
-(`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology`).
+For $`V = k` this is {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`:
+$`H_n(BG; k) \cong H_n(G, k)`, which agrees with
+{name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map of
+{forward_lean (ns := TauCeti)}`universalGSpace G`
+({forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology`).
 
 The identification is assembled from the local-coefficient comparison. Singular homology with
-coefficients in `V` is twisted homology with coefficients in the constant system `V`
-(`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`); the constant system is the local
-system associated to the trivial representation on `V` by the orbit map of the countable join
-(`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`); and the homology of `BG` with local
-coefficients is group homology (`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`), since
-the countable join `universalGSpace G` is contractible and its orbit map is the quotient covering
-map of a free action. No hypothesis on `G` is needed.
+coefficients in $`V` is twisted homology with coefficients in the constant system $`V`
+({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`); the constant system is the
+local system associated to the trivial representation on $`V` by the orbit map of the countable join
+({name}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`); and the homology of $`BG` with
+local coefficients is group homology
+({name}`TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`), since the countable join
+{forward_lean (ns := TauCeti)}`universalGSpace G` is contractible and its orbit map is the quotient
+covering map of a free action. No hypothesis on $`G` is needed.
 
-The identification is natural in the group: for every `φ : G →* H`, the map
-`Hₙ(BG; V) ⟶ Hₙ(BH; V)` induced by the strictly functorial map `MonoidHom.classifyingSpaceMap φ` is
-Mathlib's change-of-group map `groupHomology.map φ`
-(`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`). No hypothesis
-on `φ` is needed. `TauCeti.AlgebraicTopology.ClassifyingSpace.Homology.Functor` packages this as
-a natural isomorphism of functors on `GrpCat`.
+The identification is natural in the group: for every monoid homomorphism $`\varphi` from $`G` to
+$`H`, the map $`H_n(BG; V) \to H_n(BH; V)` induced by the strictly functorial map
+{name}`MonoidHom.classifyingSpaceMap` of φ is Mathlib's change-of-group map
+{name}`groupHomology.map` along φ
+({forward}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`). No
+hypothesis on $`\varphi` is needed.
+{module -checked}`TauCeti.AlgebraicTopology.ClassifyingSpace.Homology.Functor` packages this as a
+natural isomorphism of functors on {name}`GrpCat`.
 
 ## Main definitions
 
-* `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`: the isomorphism
-  `Hₙ(BG; V) ≅ Hₙ(G, V)`.
-* `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`: its case `V = k`,
-  `Hₙ(BG; k) ≅ Hₙ(G, k)`.
+* {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`: the isomorphism
+  $`H_n(BG; V) \cong H_n(G, V)`.
+* {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`: its case $`V = k`,
+  $`H_n(BG; k) \cong H_n(G, k)`.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_def`: the composite
+* {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_def`: the composite
   defining the general comparison.
-* `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_def`: the case `V = k`.
-* `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology`:
-  agreement of the `V = k` comparison with
-  `IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map.
-* `MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`,
-  `MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_inv_naturality`,
-  `MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomology_hom_naturality`,
-  `MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomology_inv_naturality`: the isomorphisms
-  are natural in the group.
+* {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_def`: the case $`V = k`.
+* {forward}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology`:
+  agreement of the $`V = k` comparison with
+  {name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map.
+* {forward}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`,
+  {forward}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_inv_naturality`,
+  {forward}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomology_hom_naturality`,
+  {forward}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomology_inv_naturality`: the
+  isomorphisms are natural in the group.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4 and Section III.8.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4 and Section III.8.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -79,12 +86,12 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V]
 
-/-- **The singular homology of the classifying space with coefficients in a module is group
-homology**: for a commutative ring `k`, a `k`-module `V` and a group `G`, the singular homology
-`Hₙ(BG; V)` of Milnor's classifying space is Mathlib's group homology `Hₙ(G, V)` with `G` acting
-trivially on `V`. It identifies singular homology with twisted homology for the constant system
-`V`, that system with the local system of the trivial representation on `V`, and the twisted
-homology of `BG` with group homology. -/
+/-- *The singular homology of the classifying space with coefficients in a module is group
+homology*: for a commutative ring {lean}`k`, a {lean}`k`-module {lean}`V` and a group {lean}`G`, the
+singular homology $`H_n(BG; V)` of Milnor's classifying space is Mathlib's group homology
+$`H_n(G, V)` with {lean}`G` acting trivially on {lean}`V`. It identifies singular homology with
+twisted homology for the constant system {lean}`V`, that system with the local system of the trivial
+representation on {lean}`V`, and the twisted homology of $`BG` with group homology. -/
 def classifyingSpaceSingularHomologyIsoGroupHomologyTrivial (G : Type u) [Group G] (n : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k V)).obj
         (TopCat.of (classifyingSpace G)) ≅
@@ -95,7 +102,7 @@ def classifyingSpaceSingularHomologyIsoGroupHomologyTrivial (G : Type u) [Group 
       ((isQuotientCoveringMap_classifyingSpaceProj G).associatedLocalSystemTrivialIso k V).symm n ≪≫
     classifyingSpaceTwistedHomologyIsoGroupHomology k (Rep.trivial k G V) n
 
-/-- `classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` is the composite of the
+/-- {name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` is the composite of the
 constant-system comparison, the identification of the local system of the trivial representation
 with the constant system, and the local-coefficient comparison with group homology. -/
 theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_def (G : Type u) [Group G]
@@ -109,25 +116,25 @@ theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_def (G : Type u)
         classifyingSpaceTwistedHomologyIsoGroupHomology k (Rep.trivial k G V) n :=
   (rfl)
 
-/-- **The singular homology of the classifying space is group homology**: for every group `G`,
-the singular homology `Hₙ(BG; k)` of Milnor's classifying space with coefficients in a
-commutative ring `k` is Mathlib's group homology `Hₙ(G, k)` of the trivial representation. It is
-the case `V = k` of `classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
+/-- *The singular homology of the classifying space is group homology*: for every group {lean}`G`,
+the singular homology $`H_n(BG; k)` of Milnor's classifying space with coefficients in a commutative
+ring {lean}`k` is Mathlib's group homology $`H_n(G, k)` of the trivial representation. It is the
+case $`V = k` of {name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
 def classifyingSpaceSingularHomologyIsoGroupHomology (G : Type u) [Group G] (n : ℕ) :
     ((singularChains k).obj (TopCat.of (classifyingSpace G))).homology n ≅
       groupHomology (Rep.trivial k G k) n :=
   classifyingSpaceSingularHomologyIsoGroupHomologyTrivial k k G n
 
-/-- `classifyingSpaceSingularHomologyIsoGroupHomology` is
-`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` with coefficients `V = k`. -/
+/-- {name}`classifyingSpaceSingularHomologyIsoGroupHomology` is
+{name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` with coefficients $`V = k`. -/
 theorem classifyingSpaceSingularHomologyIsoGroupHomology_def (G : Type u) [Group G] (n : ℕ) :
     classifyingSpaceSingularHomologyIsoGroupHomology k G n =
       classifyingSpaceSingularHomologyIsoGroupHomologyTrivial k k G n :=
   (rfl)
 
-/-- `classifyingSpaceSingularHomologyIsoGroupHomology` agrees with
-`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map of
-`universalGSpace G`. -/
+/-- {name}`classifyingSpaceSingularHomologyIsoGroupHomology` agrees with
+{name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` for the orbit map of
+{lean}`universalGSpace G`. -/
 theorem classifyingSpaceSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology
     (G : Type u) [Group G] (n : ℕ) :
     classifyingSpaceSingularHomologyIsoGroupHomology k G n =
@@ -152,10 +159,12 @@ section Trivial
 
 variable (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V]
 
-/-- **The singular homology of the classifying space is naturally group homology.** For every
-group homomorphism `φ : G →* H`, the identifications `Hₙ(BG; V) ≅ Hₙ(G, V)` and
-`Hₙ(BH; V) ≅ Hₙ(H, V)` carry the map induced by `MonoidHom.classifyingSpaceMap φ` to Mathlib's
-change-of-group map `groupHomology.map φ`, with the identity on the trivial coefficients `V`. -/
+/-- *The singular homology of the classifying space is naturally group homology.* For every group
+homomorphism {lean}`φ : G →* H`, the identifications $`H_n(BG; V) \cong H_n(G, V)` and
+$`H_n(BH; V) \cong H_n(H, V)` carry the map induced by {lean}`MonoidHom.classifyingSpaceMap φ` to
+Mathlib's change-of-group map {name}`groupHomology.map` along φ, with the identity on the trivial
+coefficients {lean}`V`.
+-/
 @[reassoc]
 theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality (n : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k V)).map
@@ -179,7 +188,7 @@ theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality (
   rfl
 
 /-- The inverse identification of group homology with the singular homology of the classifying
-space with coefficients in `V` is natural in the group. -/
+space with coefficients in {lean}`V` is natural in the group. -/
 @[reassoc]
 theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_inv_naturality (n : ℕ) :
     groupHomology.map φ (A := Rep.trivial k G V) (B := Rep.trivial k H V) (𝟙 _) n ≫
@@ -193,10 +202,12 @@ theorem classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_inv_naturality (
 
 end Trivial
 
-/-- **The singular homology of the classifying space is naturally group homology.** For every
-group homomorphism `φ : G →* H`, the identifications `Hₙ(BG; k) ≅ Hₙ(G, k)` and
-`Hₙ(BH; k) ≅ Hₙ(H, k)` carry the map induced by `MonoidHom.classifyingSpaceMap φ` to Mathlib's
-change-of-group map `groupHomology.map φ`, with the identity on the trivial coefficients `k`. -/
+/-- *The singular homology of the classifying space is naturally group homology.* For every group
+homomorphism {lean}`φ : G →* H`, the identifications $`H_n(BG; k) \cong H_n(G, k)` and
+$`H_n(BH; k) \cong H_n(H, k)` carry the map induced by {lean}`MonoidHom.classifyingSpaceMap φ` to
+Mathlib's change-of-group map {name}`groupHomology.map` along φ, with the identity on the trivial
+coefficients {lean}`k`.
+-/
 @[reassoc]
 theorem classifyingSpaceSingularHomologyIsoGroupHomology_hom_naturality
     (k : Type u) [CommRing k] (n : ℕ) :

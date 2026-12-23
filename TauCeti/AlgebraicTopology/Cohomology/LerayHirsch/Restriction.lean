@@ -9,43 +9,50 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Defs
 public import TauCeti.AlgebraicTopology.Cohomology.Point
 public import TauCeti.Topology.Category.TopCat.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions of the Leray–Hirsch map
 
-Let `k` be a commutative ring, `p : E ⟶ B` a continuous map, and `e d : ι d → Hᵈ(E; k)` a family
-of global classes on `E`. This file restricts the Leray–Hirsch map `TopCat.lerayHirsch` of `p`
-over subsets of the base and to fibres.
+Let $`k` be a commutative ring, $`p : E \longrightarrow B` a continuous map, and
+$`e_d : \iota_d \to H^d(E; k)` a family of global classes on $`E`. This file restricts the
+Leray–Hirsch map {name}`TopCat.lerayHirsch` of $`p` over subsets of the base and to fibres.
 
-Over a subset `S` of `B`, the restriction `p⁻¹ S ⟶ S` of `p` with the restricted classes has its own
-Leray–Hirsch map (`TopCat.lerayHirschRestrict`), natural in `S`. It is bijective over the empty set
-(`TopCat.lerayHirschRestrict_empty_bijective`, from `TopCat.lerayHirsch_bijective_of_isEmpty`), and
-over all of `B` it is bijective exactly when the Leray–Hirsch map of `p` is
-(`TopCat.lerayHirschRestrict_univ_bijective_iff`). These are the endpoints of an induction over
-open covers of `B`.
+Over a subset $`S` of $`B`, the restriction $`p^{-1} S \longrightarrow S` of $`p` with the
+restricted classes has its own Leray–Hirsch map ({forward}`TopCat.lerayHirschRestrict`), natural in
+$`S`. It is bijective over the empty set ({forward}`TopCat.lerayHirschRestrict_empty_bijective`,
+from {forward}`TopCat.lerayHirsch_bijective_of_isEmpty`), and over all of $`B` it is bijective
+exactly when the Leray–Hirsch map of $`p` is
+({forward}`TopCat.lerayHirschRestrict_univ_bijective_iff`). These are the endpoints of an induction
+over open covers of $`B`.
 
-On a fibre, restricting the image of `g` along a map `f : F ⟶ E` into the fibre over `x` gives the
-combination of the restricted classes `f^* e` with coefficients the values at `x` of the
-base-degree-zero components of `g` (`TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`),
-since positive-degree classes of the base pull back to zero on a point. For the product
-`X × F ⟶ X` and the fibre inclusion `f ↦ (x, f)` this is
-`TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`.
+On a fibre, restricting the image of $`g` along a map $`f : F \longrightarrow E` into the fibre over
+$`x` gives the combination of the restricted classes $`f^* e` with coefficients the values at $`x`
+of the base-degree-zero components of $`g`
+({forward}`TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`), since positive-degree
+classes of the base pull back to zero on a point. For the product $`X \times F \longrightarrow X`
+and the fibre inclusion $`f \mapsto (x, f)` this is
+{forward}`TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`.
 
 ## Main definitions and results
 
-* `TopCat.lerayHirsch_bijective_of_isEmpty`: the Leray–Hirsch map over an empty base.
-* `TopCat.lerayHirschRestrict`: the Leray–Hirsch map of the restriction of `p` over a subset of
-  `B`, natural in the subset (`TopCat.lerayHirschRestrict_lof_inclusion`,
-  `TopCat.lerayHirschRestrict_lof_subtypeVal`,
-  `TopCat.lerayHirschRestrict_restrictPreimage_bijective_iff`).
-* `TopCat.lerayHirschRestrict_empty_bijective`, `TopCat.lerayHirschRestrict_univ_bijective_iff`:
-  the Leray–Hirsch map over the empty set and over all of `B`.
-* `TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`,
-  `TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`: the restriction to a fibre.
+* {forward}`TopCat.lerayHirsch_bijective_of_isEmpty`: the Leray–Hirsch map over an empty base.
+* {forward}`TopCat.lerayHirschRestrict`: the Leray–Hirsch map of the restriction of $`p` over a
+  subset of $`B`, natural in the subset ({forward}`TopCat.lerayHirschRestrict_lof_inclusion`,
+  {forward}`TopCat.lerayHirschRestrict_lof_subtypeVal`,
+  {forward}`TopCat.lerayHirschRestrict_restrictPreimage_bijective_iff`).
+* {forward}`TopCat.lerayHirschRestrict_empty_bijective`,
+  {forward}`TopCat.lerayHirschRestrict_univ_bijective_iff`: the Leray–Hirsch map over the empty set
+  and over all of $`B`.
+* {forward}`TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`,
+  {forward}`TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`: the restriction to a
+  fibre.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch).
 -/
 
@@ -86,14 +93,15 @@ section Restrict
 variable {E B : TopCat.{w}} (p : E ⟶ B) {ι : ℕ → Type u} [∀ d, DecidableEq (ι d)]
   (e : ∀ d, ι d → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d)
 
-/-- The Leray–Hirsch map in degree `n` of the restriction `p⁻¹ S ⟶ S` of `p` over a subset `S` of
-`B`, with the restrictions of the classes `e` to `p⁻¹ S`. -/
+/-- The Leray–Hirsch map in degree {lean}`n` of the restriction $`p^{-1} S \longrightarrow S` of
+{lean}`p` over a subset {lean}`S` of {lean}`B`, with the restrictions of the classes {lean}`e` to
+$`p^{-1} S`. -/
 abbrev lerayHirschRestrict (S : Set B) (n : ℕ) :=
   lerayHirsch (ofHom (p.hom.restrictPreimage S)) n
     (fun d i ↦ TopCat.singularCohomologyMap (ofHom (ContinuousMap.subtypeVal (p ⁻¹' S))) d (e d i))
 
-/-- The Leray–Hirsch map over a smaller subset `S ⊆ T` of `B` sends the restriction of a class to
-the restriction of its image under the Leray–Hirsch map over `T`. -/
+/-- The Leray–Hirsch map over a smaller subset $`S \subseteq T` of {lean}`B` sends the restriction
+of a class to the restriction of its image under the Leray–Hirsch map over {lean}`T`. -/
 lemma lerayHirschRestrict_lof_inclusion {S T : Set B} (hST : S ⊆ T) (m d q : ℕ) (h : d + q = m)
     (i : ι d) (a : (of T).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) :
     lerayHirschRestrict p e S m (DirectSum.lof k _
@@ -111,8 +119,8 @@ lemma lerayHirschRestrict_lof_inclusion {S T : Set B} (hST : S ⊆ T) (m d q : �
     -- The inclusion `p⁻¹ S ⟶ p⁻¹ T` followed by `p⁻¹ T ⟶ E` is `p⁻¹ S ⟶ E`, pointwise by `rfl`.
     congr 2) a
 
-/-- The Leray–Hirsch map over a subset `S` of `B` sends the restriction of a class of `B` to the
-restriction of its image under the Leray–Hirsch map of `p`. -/
+/-- The Leray–Hirsch map over a subset {lean}`S` of {lean}`B` sends the restriction of a class of
+{lean}`B` to the restriction of its image under the Leray–Hirsch map of {lean}`p`. -/
 lemma lerayHirschRestrict_lof_subtypeVal (S : Set B) (m d q : ℕ) (h : d + q = m) (i : ι d)
     (a : B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q) :
     lerayHirschRestrict p e S m (DirectSum.lof k _
@@ -127,9 +135,9 @@ lemma lerayHirschRestrict_lof_subtypeVal (S : Set B) (m d q : ℕ) (h : d + q = 
           ⟨⟨(d, q), h⟩, i⟩ a)) :=
   lerayHirsch_lof_naturality _ _ (by ext; rfl) d q h i rfl a
 
-/-- Restricting first over `W` and then over the preimage of `S ⊆ W` in `W` is restricting over
-`S`, up to homeomorphisms over homeomorphisms; so the two Leray–Hirsch maps are bijective
-together. -/
+/-- Restricting first over {lean}`W` and then over the preimage of $`S \subseteq W` in {lean}`W` is
+restricting over {lean}`S`, up to homeomorphisms over homeomorphisms; so the two Leray–Hirsch maps
+are bijective together. -/
 lemma lerayHirschRestrict_restrictPreimage_bijective_iff {W S : Set B} (hSW : S ⊆ W) (m : ℕ) :
     Function.Bijective (lerayHirschRestrict (ofHom (p.hom.restrictPreimage W))
       (fun d i ↦ TopCat.singularCohomologyMap (ofHom (ContinuousMap.subtypeVal (p ⁻¹' W))) d
@@ -148,8 +156,8 @@ lemma lerayHirschRestrict_restrictPreimage_bijective_iff {W S : Set B} (hSW : S 
     -- Both composites are the inclusion `p⁻¹ S ⟶ E`, pointwise by `rfl`.
     congr 2
 
-/-- The Leray–Hirsch map over all of `B` is bijective if and only if the Leray–Hirsch map of `p`
-is. -/
+/-- The Leray–Hirsch map over all of {lean}`B` is bijective if and only if the Leray–Hirsch map of
+{lean}`p` is. -/
 lemma lerayHirschRestrict_univ_bijective_iff (m : ℕ) :
     Function.Bijective (lerayHirschRestrict p e Set.univ m) ↔
       Function.Bijective (lerayHirsch p m e) := by
@@ -163,8 +171,8 @@ lemma lerayHirschRestrict_univ_bijective_iff (m : ℕ) :
   exact lerayHirsch_bijective_iff_of_isIso (ofHom (ContinuousMap.subtypeVal _))
     (ofHom (ContinuousMap.subtypeVal _)) (by ext; rfl) fun _ _ _ ↦ rfl
 
-/-- The Leray–Hirsch map over the empty subset of `B` is bijective: its source and target vanish.
-This is the base case of an induction over finite open covers of `B`. -/
+/-- The Leray–Hirsch map over the empty subset of {lean}`B` is bijective: its source and target
+vanish. This is the base case of an induction over finite open covers of {lean}`B`. -/
 lemma lerayHirschRestrict_empty_bijective (m : ℕ) :
     Function.Bijective (lerayHirschRestrict p e ∅ m) :=
   lerayHirsch_bijective_of_isEmpty _ m _
@@ -176,10 +184,10 @@ section Fiber
 
 variable {X F : TopCat.{w}} {ι : ℕ → Type u} [∀ p, DecidableEq (ι p)]
 
-/-- **The restriction of the Leray–Hirsch map to a fibre**: if `f : F ⟶ E` lands in the fibre of
-`π : E ⟶ B` over `x`, restricting the image of `g` along `f` gives the combination of the
-restricted classes `f^* e p i'` with coefficients the values at `x` of the base-degree-zero
-components of `g`. -/
+/-- *The restriction of the Leray–Hirsch map to a fibre*: if $`f : F \longrightarrow E` lands in the
+fibre of $`\pi : E \longrightarrow B` over {lean}`x`, restricting the image of {lean}`g` along
+{lean}`f` gives the combination of the restricted classes $`f^* e(p, i')` with coefficients the
+values at {lean}`x` of the base-degree-zero components of {lean}`g`. -/
 theorem singularCohomologyMap_lerayHirsch_of_comp_eq_const {E B : TopCat.{w}} (π : E ⟶ B)
     (f : F ⟶ E) (x : B) (hf : f ≫ π = TopCat.const (X := F) x) (p : ℕ)
     [Fintype (ι p)]
@@ -238,10 +246,10 @@ theorem singularCohomologyMap_lerayHirsch_of_comp_eq_const {E B : TopCat.{w}} (�
           (fun j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = p}, ι pq.val.1 ↦ j.1.val.2) he).symm
       rw [this, map_zero, zero_smul]
 
-/-- **The restriction of the Leray–Hirsch map of the product to a fibre**: for the pullbacks
-`pr₂^* b` of classes `b` on `F`, restricting the image of `g` to the fibre over `x` gives the
-combination of the classes `b` with coefficients the values at `x` of the base-degree-zero
-components of `g`. -/
+/-- *The restriction of the Leray–Hirsch map of the product to a fibre*: for the pullbacks
+$`\operatorname{pr}_2^* b` of classes {lean}`b` on {lean}`F`, restricting the image of {lean}`g` to
+the fibre over {lean}`x` gives the combination of the classes {lean}`b` with coefficients the values
+at {lean}`x` of the base-degree-zero components of {lean}`g`. -/
 theorem singularCohomologyMap_prodFiberInclusion_lerayHirsch (x : X) (p : ℕ) [Fintype (ι p)]
     (b : ∀ p, ι p → F.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
     (g : ⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = p}, ι pq.val.1,

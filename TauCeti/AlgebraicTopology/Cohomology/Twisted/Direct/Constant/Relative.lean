@@ -8,41 +8,45 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Constant
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology with values in a constant system is relative singular cohomology
 
-Let `(X, A)` be a topological pair and `M` a module over a commutative ring `R`. The relative
-cochains of `(X, A)` with values in the constant local system with fibre `M`
-(`TopPair.directCochainComplex`) are the cochains of `X` vanishing on the simplices of `A`, and the
-relative singular cochains `Hom_R(C_*(X, A; R), M)` (`TopPair.singularCochainComplex`) are the
-singular cochains of `X` with the same property. The absolute comparison
-`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso` commutes with restriction to `A`, so it
-induces a morphism between the short exact cochain sequences of the pair
-(`TopPair.directCochainComplexConstantShortComplexMap`). It is an isomorphism on the ambient and
-subspace terms, hence a quasi-isomorphism on the relative terms by the five lemma
-(`TopPair.quasiIso_directCochainComplexConstantMap`), and
+Let $`(X, A)` be a topological pair and $`M` a module over a commutative ring $`R`. The relative
+cochains of $`(X, A)` with values in the constant local system with fibre $`M`
+({name}`TopPair.directCochainComplex`) are the cochains of $`X` vanishing on the simplices of $`A`,
+and the relative singular cochains `Hom_R(C_*(X, A; R), M)` ({name}`TopPair.singularCochainComplex`)
+are the singular cochains of $`X` with the same property. The absolute comparison
+{name}`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso` commutes with restriction to $`A`,
+so it induces a morphism between the short exact cochain sequences of the pair
+({forward}`TopPair.directCochainComplexConstantShortComplexMap`). It is an isomorphism on the
+ambient and subspace terms, hence a quasi-isomorphism on the relative terms by the five lemma
+({forward}`TopPair.quasiIso_directCochainComplexConstantMap`), and
 
 `Hⁿ(X, A; M) ≅ Hⁿ(X, A; R, M)`
 
-(`TopPair.directCohomologyConstantIso`): relative cohomology with values in a constant system is
-ordinary relative singular cohomology. It is compatible with the maps to absolute cohomology
-(`TopPair.directCohomologyConstantIso_hom_comp_singularCohomologyπ`) and with the connecting
-morphisms (`TopPair.directCohomologyδ_comp_directCohomologyConstantIso_hom`), natural in maps of
-pairs (`TopPair.directCohomologyConstantIso_hom_pair_naturality`), and natural in the fibre, which
-acts on singular cochains by postcomposition
-(`TopPair.directCohomologyConstantIso_hom_coefficient_naturality`).
+({forward}`TopPair.directCohomologyConstantIso`): relative cohomology with values in a constant
+system is ordinary relative singular cohomology. It is compatible with the maps to absolute
+cohomology ({forward}`TopPair.directCohomologyConstantIso_hom_comp_singularCohomologyπ`) and with
+the connecting morphisms
+({forward}`TopPair.directCohomologyδ_comp_directCohomologyConstantIso_hom`), natural in maps of
+pairs ({forward}`TopPair.directCohomologyConstantIso_hom_pair_naturality`), and natural in the
+fibre, which acts on singular cochains by postcomposition
+({forward}`TopPair.directCohomologyConstantIso_hom_coefficient_naturality`).
 
 ## Main definitions
 
-* `TopPair.directCochainComplexConstantShortComplexMap`: the morphism from the cochain sequence of
-  the pair with values in the constant system to its singular cochain sequence.
-* `TopPair.directCochainComplexConstantMap`: its component on relative cochains.
-* `TopPair.directCohomologyConstantIso`: the induced isomorphism on relative cohomology.
+* {forward}`TopPair.directCochainComplexConstantShortComplexMap`: the morphism from the cochain
+  sequence of the pair with values in the constant system to its singular cochain sequence.
+* {forward}`TopPair.directCochainComplexConstantMap`: its component on relative cochains.
+* {forward}`TopPair.directCohomologyConstantIso`: the induced isomorphism on relative cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Sections 3.1 and 3.H.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Sections 3.1 and 3.H.
 -/
 
 public section
@@ -58,7 +62,7 @@ namespace TopPair
 variable {R : Type u} [CommRing R] (P : TopPair.{u}) (M : ModuleCat.{u} R)
 
 /-- The absolute constant-system comparison followed by the inclusion of relative cochains lands in
-the singular cochains of `X` that restrict to zero on `A`. -/
+the singular cochains of $`X` that restrict to zero on $`A`. -/
 private lemma directCochainComplexι_comp_cochainComplexConstantIso_hom_comp :
     (P.directCochainComplexι ((constantFunctor P.fst).obj M) ≫
         (cochainComplexConstantIso P.fst M).hom) ≫
@@ -67,10 +71,10 @@ private lemma directCochainComplexι_comp_cochainComplexConstantIso_hom_comp :
     ← cochainComplexConstantIso_hom_space_naturality M P.map,
     directCochainComplexι_comp_cochainComplexPullback_assoc, zero_comp]
 
-/-- **The constant-system comparison on the cochain sequence of a pair.** The comparison
-`C^*(X; M) ≅ Hom_R(C_*(X; R), M)` and its counterpart on `A` commute with restriction to `A`, so
-they form a morphism from the cochain sequence of `(X, A)` with values in the constant system with
-fibre `M` to its singular cochain sequence; on relative cochains it is the induced map of
+/-- *The constant-system comparison on the cochain sequence of a pair.* The comparison
+`C^*(X; M) ≅ Hom_R(C_*(X; R), M)` and its counterpart on $`A` commute with restriction to $`A`, so
+they form a morphism from the cochain sequence of $`(X, A)` with values in the constant system with
+fibre {lean}`M` to its singular cochain sequence; on relative cochains it is the induced map of
 kernels. -/
 def directCochainComplexConstantShortComplexMap :
     P.directCochainComplexShortComplex ((constantFunctor P.fst).obj M) ⟶
@@ -87,7 +91,7 @@ def directCochainComplexConstantShortComplexMap :
     exact ShortComplex.Exact.lift_f _ _ _
   comm₂₃ := (cochainComplexConstantIso_hom_space_naturality M P.map).symm
 
-/-- The comparison of relative cochains with values in the constant system with fibre `M` and
+/-- The comparison of relative cochains with values in the constant system with fibre {lean}`M` and
 relative singular cochains `Hom_R(C_*(X, A; R), M)`. -/
 abbrev directCochainComplexConstantMap :
     P.directCochainComplex ((constantFunctor P.fst).obj M) ⟶
@@ -104,7 +108,7 @@ lemma directCochainComplexConstantMap_comp_singularCochainComplexShortComplex_f 
         (cochainComplexConstantIso P.fst M).hom :=
   (P.directCochainComplexConstantShortComplexMap M).comm₁₂
 
-/-- **The relative constant-system comparison is a quasi-isomorphism**, by the five lemma: it is
+/-- *The relative constant-system comparison is a quasi-isomorphism*, by the five lemma: it is
 induced by isomorphisms of the cochains of the ambient space and of the subspace. -/
 instance quasiIso_directCochainComplexConstantMap :
     QuasiIso (P.directCochainComplexConstantMap M) :=
@@ -114,8 +118,8 @@ instance quasiIso_directCochainComplexConstantMap :
     (by dsimp [directCochainComplexConstantShortComplexMap]; infer_instance)
     (by dsimp [directCochainComplexConstantShortComplexMap]; infer_instance)
 
-/-- **Relative cohomology with values in a constant system is relative singular cohomology**:
-`Hⁿ(X, A; M) ≅ Hⁿ(X, A; R, M)` for the constant local system with fibre `M`. -/
+/-- *Relative cohomology with values in a constant system is relative singular cohomology*:
+`Hⁿ(X, A; M) ≅ Hⁿ(X, A; R, M)` for the constant local system with fibre {lean}`M`. -/
 def directCohomologyConstantIso (n : ℕ) :
     P.directCohomology ((constantFunctor P.fst).obj M) n ≅
       P.singularCohomology (ModuleCat.of R R) R M n :=
@@ -127,10 +131,10 @@ lemma directCohomologyConstantIso_hom (n : ℕ) :
       HomologicalComplex.homologyMap (P.directCochainComplexConstantMap M) n :=
   (rfl)
 
-/-- **Compatibility with the maps to absolute cohomology**: the relative comparison followed by the
-map to the singular cohomology of `X` is the map to the cohomology of `X` with values in the
+/-- *Compatibility with the maps to absolute cohomology*: the relative comparison followed by the
+map to the singular cohomology of $`X` is the map to the cohomology of $`X` with values in the
 constant system followed by the absolute comparison
-`TauCeti.LocalCoefficientSystem.cohomologyConstantIso`. -/
+{name}`TauCeti.LocalCoefficientSystem.cohomologyConstantIso`. -/
 @[reassoc]
 lemma directCohomologyConstantIso_hom_comp_singularCohomologyπ (n : ℕ) :
     (P.directCohomologyConstantIso M n).hom ≫ P.singularCohomologyπ (ModuleCat.of R R) R M n =
@@ -140,10 +144,10 @@ lemma directCohomologyConstantIso_hom_comp_singularCohomologyπ (n : ℕ) :
     ← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
     directCochainComplexConstantMap_comp_singularCochainComplexShortComplex_f]
 
-/-- **Compatibility with the connecting morphisms**: the connecting morphism
+/-- *Compatibility with the connecting morphisms*: the connecting morphism
 `Hⁿ(A; M) ⟶ Hᵐ(X, A; M)` with values in the constant system, followed by the relative comparison,
-is the absolute comparison on `A`, after identifying the restriction of the constant system with
-the constant system on `A`, followed by the connecting morphism of singular cohomology. -/
+is the absolute comparison on $`A`, after identifying the restriction of the constant system with
+the constant system on $`A`, followed by the connecting morphism of singular cohomology. -/
 @[reassoc]
 lemma directCohomologyδ_comp_directCohomologyConstantIso_hom (n m : ℕ) (h : n + 1 = m := by lia) :
     P.directCohomologyδ ((constantFunctor P.fst).obj M) n m h ≫
@@ -159,9 +163,10 @@ lemma directCohomologyδ_comp_directCohomologyConstantIso_hom (n m : ℕ) (h : n
     (P.shortExact_singularCochainComplexShortComplex (ModuleCat.of R R) R M) n m (by simpa)
 
 variable {M} in
-/-- **The relative constant-system comparison is natural in the fibre.** A morphism `g : M ⟶ M'`
-acts on relative cochains with values in the constant systems by the change of coefficients along
-`(constantFunctor X).map g`, and on relative singular cochains by postcomposition. -/
+/-- *The relative constant-system comparison is natural in the fibre.* A morphism
+$`g : M \longrightarrow M'` acts on relative cochains with values in the constant systems by the
+change of coefficients along `(constantFunctor X).map g`, and on relative singular cochains by
+postcomposition. -/
 @[reassoc]
 lemma directCochainComplexConstantMap_coefficient_naturality {M' : ModuleCat.{u} R} (g : M ⟶ M') :
     P.directCochainComplexCoefficientMap ((constantFunctor P.fst).map g) ≫
@@ -183,7 +188,7 @@ lemma directCochainComplexConstantMap_coefficient_naturality {M' : ModuleCat.{u}
         (P.singularChainComplexπ (ModuleCat.of R R)) g)).symm
 
 variable {M} in
-/-- **The relative constant-system comparison on cohomology is natural in the fibre.** -/
+/-- *The relative constant-system comparison on cohomology is natural in the fibre.* -/
 @[reassoc]
 lemma directCohomologyConstantIso_hom_coefficient_naturality {M' : ModuleCat.{u} R} (g : M ⟶ M')
     (n : ℕ) :
@@ -197,11 +202,11 @@ lemma directCohomologyConstantIso_hom_coefficient_naturality {M' : ModuleCat.{u}
     directCochainComplexConstantMap_coefficient_naturality]
 
 variable {P} in
-/-- **The relative constant-system comparison is natural in maps of pairs.** For a map of pairs
-`g : P' ⟶ P`, the map induced by `g` on relative cochains with values in the constant system,
-followed by the identification of the pulled-back constant system with the constant system on
-`P'` and the comparison, is the comparison followed by the map induced by `g` on relative singular
-cochains. -/
+/-- *The relative constant-system comparison is natural in maps of pairs.* For a map of pairs
+$`g : P' \longrightarrow P`, the map induced by {lean}`g` on relative cochains with values in the
+constant system, followed by the identification of the pulled-back constant system with the constant
+system on {lean}`P'` and the comparison, is the comparison followed by the map induced by {lean}`g`
+on relative singular cochains. -/
 @[reassoc]
 lemma directCochainComplexConstantMap_pair_naturality {P' : TopPair.{u}} (g : P' ⟶ P) :
     directCochainComplexMap g ((constantFunctor P.fst).obj M) ≫
@@ -222,7 +227,7 @@ lemma directCochainComplexConstantMap_pair_naturality {P' : TopPair.{u}} (g : P'
       (Category.assoc _ _ _))
 
 variable {P} in
-/-- **The relative constant-system comparison on cohomology is natural in maps of pairs.** -/
+/-- *The relative constant-system comparison on cohomology is natural in maps of pairs.* -/
 @[reassoc]
 lemma directCohomologyConstantIso_hom_pair_naturality {P' : TopPair.{u}} (g : P' ⟶ P) (n : ℕ) :
     directCohomologyMap g ((constantFunctor P.fst).obj M) n ≫

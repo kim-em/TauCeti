@@ -21,82 +21,97 @@ import TauCeti.Topology.CWComplex.Comparison
 import TauCeti.Topology.Homotopy.Extension.Basepoint
 import TauCeti.Topology.Homotopy.Extension.CWComplex
 import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from a CW space into an aspherical space
 
-Let `X` be a path-connected space of CW type with a base point `x`, and `Y` a space whose higher
-homotopy groups at `y` vanish, such as an aspherical space. Every homomorphism
-`φ : π₁(X, x) →* π₁(Y, y)` is induced by a continuous map `f : X → Y` up to a change of base point:
-there is a path `γ` from `f x` to `y` such that the map induced by `f`, followed by the change of
-base point along `γ`, is `φ`
-(`exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`).
-This is the existence half of Hatcher's Proposition 1B.9 before the base point is moved; `x` is an
-arbitrary point, and `X` and `Y` lie in independent universes.
+Let $`X` be a path-connected space of CW type with a base point $`x`, and $`Y` a space whose higher
+homotopy groups at $`y` vanish, such as an aspherical space. Every homomorphism $`\varphi` from
+$`\pi_1(X, x)` to $`\pi_1(Y, y)` is induced by a continuous map $`f : X \to Y` up to a change of
+base point: there is a path $`\gamma` from $`f(x)` to $`y` such that the map induced by $`f`,
+followed by the change of base point along $`\gamma`, is $`\varphi`
+({forward (full := TauCeti.exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup)}`exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`).
+This is the existence half of Hatcher's Proposition 1B.9 before the base point is moved; $`x` is an
+arbitrary point, and $`X` and $`Y` lie in independent universes.
 
-At every point `d` of a Hausdorff CW complex `D`, `{d}` is closed and has the homotopy extension
-property (`TauCeti.hasHomotopyExtensionProperty_singleton`), so extending a homotopy with trace
-`γ` at `d` yields a basepoint-preserving map `(D, d) → (Y, y)` realizing `φ` on the nose
-(`TauCeti.exists_mapOfEq`). Precomposing with an unbased homotopy equivalence `X ≃ₕ D` then extends
-pointed realization to any base point `x : X` of an arbitrary path-connected space `X` of CW type,
-with no cofibrancy or separation hypothesis on `X` (`TauCeti.exists_mapOfEq_of_cwType`).
+At every point $`d` of a Hausdorff CW complex $`D`, $`\{d\}` is closed and has the homotopy
+extension property ({name}`TauCeti.hasHomotopyExtensionProperty_singleton`), so extending a homotopy
+with trace $`\gamma` at $`d` yields a basepoint-preserving map $`(D, d) \to (Y, y)` realizing
+$`\varphi` on the nose ({forward}`TauCeti.exists_mapOfEq`). Precomposing with an unbased homotopy
+equivalence $`X \simeq_{h} D` then extends pointed realization to any base point $`x : X` of an
+arbitrary path-connected space $`X` of CW type, with no cofibrancy or separation hypothesis on $`X`
+({forward}`TauCeti.exists_mapOfEq_of_cwType`).
 
-When the source is a path-connected Hausdorff CW complex `C` (or `X` with `[T2Space X]` and
-`[CWComplex (univ : Set X)]`), combining pointed realization with pointed uniqueness
-(`TauCeti.homotopicRel_of_mapOfEq_eq_of_cwComplex`) establishes Hatcher's Proposition 1B.9 and its
-unbased consequence via basepoint change
-(`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath_of_cwComplex`):
+When the source is a path-connected Hausdorff CW complex $`C` (or $`X` with {name}`T2Space` $`X` and
+{name (full := Topology.CWComplex)}`CWComplex` on {name (full := Set.univ)}`univ` as a {name}`Set`
+of $`X`), combining pointed realization with pointed uniqueness
+({name}`TauCeti.homotopicRel_of_mapOfEq_eq_of_cwComplex`) establishes Hatcher's Proposition 1B.9 and
+its unbased consequence via basepoint change
+({name}`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath_of_cwComplex`):
 
-* For a path-connected Hausdorff CW complex `C` (or `X` with `[CWComplex (univ : Set X)]`) with
-  base point `x₀`, pointed homotopy classes `[(C, x₀), (Y, y₀)]_*` correspond bijectively to
-  homomorphisms `π₁(C, x₀) →* π₁(Y, y₀)` (`TauCeti.pointedHomotopyEquivMonoidHom`,
-  `TauCeti.pointedHomotopyEquivMonoidHomOfCWComplex`, and categorically
-  `TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`, Hatcher's Proposition 1B.9).
-* Deduced from this when `Y` is path connected, for a path-connected Hausdorff CW complex `C` (or
-  `X` with `[CWComplex (univ : Set X)]`) with base point `x₀`, free homotopy classes `[C, Y]`
-  correspond bijectively to conjugacy classes of homomorphisms `π₁(C, x₀) →* π₁(Y, y₀)`
-  (`TauCeti.monoidHomConjSetoid`) via `TauCeti.homotopicQuotientEquivMonoidHomConjQuotient` and
-  `TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex`.
+* For a path-connected Hausdorff CW complex $`C` (or $`X` with
+  {name (full := Topology.CWComplex)}`CWComplex` on {name (full := Set.univ)}`univ` as a {name}`Set`
+  of $`X`) with base point $`x_0`, pointed homotopy classes $`[(C, x_0), (Y, y_0)]_*` correspond
+  bijectively to homomorphisms $`\operatorname{Hom}(\pi_1(C, x_0), \pi_1(Y, y_0))`
+  ({forward}`TauCeti.pointedHomotopyEquivMonoidHom`,
+  {forward}`TauCeti.pointedHomotopyEquivMonoidHomOfCWComplex`, and categorically
+  {forward}`TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`, Hatcher's Proposition
+  1B.9).
+* Deduced from this when $`Y` is path connected, for a path-connected Hausdorff CW complex $`C` (or
+  $`X` with {name (full := Topology.CWComplex)}`CWComplex` on {name (full := Set.univ)}`univ` as a
+  {name}`Set` of $`X`) with base point $`x_0`, free homotopy classes $`[C, Y]` correspond
+  bijectively to conjugacy classes of homomorphisms
+  $`\operatorname{Hom}(\pi_1(C, x_0), \pi_1(Y, y_0))` ({name}`TauCeti.monoidHomConjSetoid`) via
+  {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotient` and
+  {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex`.
 
-First `X` is replaced by a homotopy equivalent CW complex, which is Hausdorff. The map then
-factors through the cellular classifying space `C` of a presentation of `π₁(X, x)`. Killing the
-higher homotopy groups of `X` embeds it into an aspherical space `X'` with the same fundamental
-group. The cellular model maps into `X'` by a weak homotopy equivalence `e` inducing that
-identification, and into `Y` by a map `g` inducing `φ`; both maps exist because the targets have no
-higher homotopy (`TauCeti.exists_mapOfEq_cellularClassifyingSpace`). Since `X` has CW type, the
-inclusion of `X` into `X'` lifts through `e` up to homotopy to a map `ℓ : X → C`
-(`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`), and `g ∘ ℓ` realizes `φ` up to
-the change of base point that corrects the trace of that homotopy
-(`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`). The
-cellular model, `X'` and `Y` are lifted to a common universe with `ULift`; `X` is not lifted.
+First $`X` is replaced by a homotopy equivalent CW complex, which is Hausdorff. The map then factors
+through the cellular classifying space $`C` of a presentation of $`\pi_1(X, x)`. Killing the higher
+homotopy groups of $`X` embeds it into an aspherical space $`X'` with the same fundamental group.
+The cellular model maps into $`X'` by a weak homotopy equivalence $`e` inducing that identification,
+and into $`Y` by a map $`g` inducing $`\varphi`; both maps exist because the targets have no higher
+homotopy ({name}`TauCeti.exists_mapOfEq_cellularClassifyingSpace`). Since $`X` has CW type, the
+inclusion of $`X` into $`X'` lifts through $`e` up to homotopy to a map $`\mathcal{l} : X \to C`
+({name}`ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`), and $`g \circ \mathcal{l}`
+realizes $`\varphi` up to the change of base point that corrects the trace of that homotopy
+({name}`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`). The
+cellular model, $`X'` and $`Y` are lifted to a common universe with {name}`ULift`; $`X` is not
+lifted.
 
 ## Main definitions
 
-* `TauCeti.pointedHomotopyEquivMonoidHom` and
-  `TauCeti.pointedHomotopyEquivMonoidHomOfCWComplex`: the bijection between pointed homotopy
-  classes `[(X, x₀), (Y, y₀)]_*` and `π₁(X, x₀) →* π₁(Y, y₀)` (Hatcher, Proposition 1B.9).
-* `TauCeti.homotopicQuotientEquivMonoidHomConjQuotient` and
-  `TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex`: the bijection between free
-  homotopy classes `[X, Y]` and `Quotient (monoidHomConjSetoid (π₁(X, x₀)) (π₁(Y, y₀)))`, deduced
-  from Hatcher's Proposition 1B.9.
+* {forward}`TauCeti.pointedHomotopyEquivMonoidHom` and
+  {forward}`TauCeti.pointedHomotopyEquivMonoidHomOfCWComplex`: the bijection between pointed
+  homotopy classes $`[(X, x_0), (Y, y_0)]_*` and $`\operatorname{Hom}(\pi_1(X, x_0), \pi_1(Y, y_0))`
+  (Hatcher, Proposition 1B.9).
+* {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotient` and
+  {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex`: the bijection between
+  free homotopy classes $`[X, Y]` and the {name}`Quotient` by {name}`TauCeti.monoidHomConjSetoid` of
+  homomorphisms from $`\pi_1(X, x_0)` to $`\pi_1(Y, y_0)`, deduced from Hatcher's Proposition 1B.9.
 
 ## Main results
 
-* `exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`: every
-  homomorphism from `π₁(X, x)` to the fundamental group of a space with vanishing higher
+* {forward (full := TauCeti.exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup)}`exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`:
+  every homomorphism from $`\pi_1(X, x)` to the fundamental group of a space with vanishing higher
   homotopy groups is induced by a map, up to a change of base point in the target.
-* `TauCeti.exists_mapOfEq` and `TauCeti.exists_mapOfEq_of_cwType`: pointed realization of
-  homomorphisms `π₁(X, x₀) →* π₁(Y, y₀)` (Hatcher, Proposition 1B.9, existence).
-* `TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`: in `PointedHomotopyCat`,
-  `PointedHomotopyCat.fundamentalGroupFunctor.map` is bijective out of any path-connected Hausdorff
-  CW complex into a based space with vanishing higher homotopy groups at its base point.
-* `TauCeti.homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path` and
-  `TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path`: computation of the
-  unbased classification bijection on an arbitrary map via a path from `f x₀` to `y₀`.
+* {forward}`TauCeti.exists_mapOfEq` and {forward}`TauCeti.exists_mapOfEq_of_cwType`: pointed
+  realization of homomorphisms $`\operatorname{Hom}(\pi_1(X, x_0), \pi_1(Y, y_0))` (Hatcher,
+  Proposition 1B.9, existence).
+* {forward}`TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`: in
+  {forward_lean (ns := TauCeti)}`PointedHomotopyCat`,
+  {forward_lean (ns := TauCeti)}`PointedHomotopyCat.fundamentalGroupFunctor.map` is bijective out of
+  any path-connected Hausdorff CW complex into a based space with vanishing higher homotopy groups
+  at its base point.
+* {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path` and
+  {forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path`: computation
+  of the unbased classification bijection on an arbitrary map via a path from $`f x_0` to $`y_0`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B,
   Proposition 1B.9, and Section 4.1, Proposition 4.22.
 -/
 
@@ -114,9 +129,9 @@ universe u v
 namespace TauCeti
 
 /-- The case of
-`TauCeti.exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`
-for a Hausdorff `X` and with `Y` in the universe `max u v`, where the cellular model of `π₁(X, x)`
-and the lifted space `X'` live. -/
+{forward}`TauCeti.exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup`
+for a Hausdorff {lean}`X` and with {lean}`Y` in the universe $`\max(u, v)`, where the cellular model
+of $`\pi_1(X, x)` and the lifted space $`X'` live. -/
 private theorem exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_max
     {Y : Type (max u v)} [TopologicalSpace Y] {y : Y} (hY : ∀ k, 2 ≤ k → Subsingleton (π_ k Y y))
     {X : Type u} [TopologicalSpace X] [T2Space X] [CWType X] [PathConnectedSpace X] (x : X)
@@ -156,14 +171,15 @@ private theorem exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_max
     (φ.comp ιπ.symm.toMonoidHom) (MonoidHom.ext fun a ↦ by simp [heπ, hgπ])
   exact ⟨g.comp ℓ, γ, fun a ↦ (hγ a).trans (congrArg φ (ιπ.symm_apply_eq.2 (hιπ a).symm))⟩
 
-/-- **Homomorphisms into the fundamental group of a space with vanishing higher homotopy groups
-are induced by maps, up to a change of base point** (the existence half of Hatcher, Proposition
-1B.9, before the base point is moved). Let `X` be a path-connected space of CW type, such as a
-path-connected Hausdorff CW complex, with an arbitrary base point `x`, and let the homotopy groups
-`π_k(Y, y)` vanish for `k ≥ 2`, as they do when `Y` is aspherical at `y`. For every
-homomorphism `φ : π₁(X, x) →* π₁(Y, y)` there are a continuous map `f : X → Y` and a path `γ` from
-`f x` to `y` such that the map induced by `f`, followed by the change of base point along `γ`, is
-`φ`. The spaces `X` and `Y` lie in independent universes. -/
+/-- *Homomorphisms into the fundamental group of a space with vanishing higher homotopy groups are
+induced by maps, up to a change of base point* (the existence half of Hatcher, Proposition 1B.9,
+before the base point is moved). Let {lean}`X` be a path-connected space of CW type, such as a
+path-connected Hausdorff CW complex, with an arbitrary base point {lean}`x`, and let the homotopy
+groups $`\pi_k(Y, y)` vanish for $`k \ge 2`, as they do when {lean}`Y` is aspherical at {lean}`y`.
+For every homomorphism $`\varphi` from $`\pi_1(X, x)` to $`\pi_1(Y, y)` there are a continuous map
+$`f : X \to Y` and a path $`\gamma` from $`f(x)` to {lean}`y` such that the map induced by $`f`,
+followed by the change of base point along $`\gamma`, is {lean}`φ`. The spaces {lean}`X` and
+{lean}`Y` lie in independent universes. -/
 theorem exists_continuousMap_fundamentalGroupMulEquivOfPath_map_eq_of_subsingleton_homotopyGroup
     {Y : Type v} [TopologicalSpace Y] {y : Y} (hY : ∀ k, 2 ≤ k → Subsingleton (π_ k Y y))
     {X : Type u} [TopologicalSpace X] [CWType X] [PathConnectedSpace X] (x : X)
@@ -195,11 +211,13 @@ section
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 variable {Y : Type v} [TopologicalSpace Y]
 
-/-- **Pointed maps out of a path-connected Hausdorff CW complex realize every `π₁`-homomorphism
-(Hatcher, Proposition 1B.9, existence).** Let `C` be a path-connected CW complex in a Hausdorff
-space `X` with base point `x₀`, and let `(Y, y₀)` be a based space (in any universe, without
-assuming `Y` is path connected) with `πₙ(Y, y₀) = 0` for all `n ≥ 2`. Every homomorphism
-`φ : π₁(C, x₀) →* π₁(Y, y₀)` is induced by a continuous map `(C, x₀) → (Y, y₀)`. -/
+/-- *Pointed maps out of a path-connected Hausdorff CW complex realize every $`\pi_1`-homomorphism
+(Hatcher, Proposition 1B.9, existence).* Let {lean}`C` be a path-connected CW complex in a Hausdorff
+space {lean}`X` with base point {lean}`x₀`, and let $`(Y, y_0)` be a based space (in any universe,
+without assuming {lean}`Y` is path connected) with $`\pi_n(Y, y_0) = 0` for all $`n \ge 2`. Every
+homomorphism $`\varphi` from $`\pi_1(C, x_0)` to $`\pi_1(Y, y_0)` is induced by a continuous map
+$`(C, x_0) \to (Y, y_0)`.
+-/
 theorem exists_mapOfEq {C : Set X} [CWComplex C] [PathConnectedSpace C] {x₀ : C} {y₀ : Y}
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     (φ : FundamentalGroup C x₀ →* FundamentalGroup Y y₀) :
@@ -216,10 +234,11 @@ theorem exists_mapOfEq {C : Set X} [CWComplex C] [PathConnectedSpace C] {x₀ : 
 
 end
 
-/-- **Pointed maps out of a path-connected CW space realize every `π₁`-homomorphism.** If `X` is
-path connected of CW type with base point `x`, and `πₙ(Y, y) = 0` for `n ≥ 2` (with `X` and `Y` in
-independent universes and without assuming `Y` is path connected), then every homomorphism
-`φ : π₁(X, x) →* π₁(Y, y)` is induced by a pointed map `(X, x) → (Y, y)`. -/
+/-- *Pointed maps out of a path-connected CW space realize every $`\pi_1`-homomorphism.* If
+{lean}`X` is path connected of CW type with base point {lean}`x`, and $`\pi_n(Y, y) = 0` for
+$`n \ge 2` (with {lean}`X` and {lean}`Y` in independent universes and without assuming {lean}`Y` is
+path connected), then every homomorphism $`\varphi` from $`\pi_1(X, x)` to $`\pi_1(Y, y)` is induced
+by a pointed map $`(X, x) \to (Y, y)`. -/
 theorem exists_mapOfEq_of_cwType
     {X : Type u} [TopologicalSpace X] [CWType X] [PathConnectedSpace X] {x : X}
     {Y : Type v} [TopologicalSpace Y] {y : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y))
@@ -238,8 +257,8 @@ section CW
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 variable {Y : Type v} [TopologicalSpace Y]
 
-/-- **Pointed homotopy classification of maps out of a CW complex on `univ` (Hatcher, Proposition
-1B.9, pointed form).** -/
+/-- *Pointed homotopy classification of maps out of a CW complex on {name}`univ` (Hatcher,
+Proposition 1B.9, pointed form).* -/
 def pointedHomotopyEquivMonoidHomOfCWComplex [CWComplex (univ : Set X)] [PathConnectedSpace X]
     (x₀ : X) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) :
     Quotient (pointedHomotopySetoid x₀ y₀) ≃
@@ -263,11 +282,11 @@ theorem pointedHomotopyEquivMonoidHomOfCWComplex_mk [CWComplex (univ : Set X)]
   unfold pointedHomotopyEquivMonoidHomOfCWComplex
   rfl
 
-/-- **Pointed homotopy classification of maps into an aspherical space (Hatcher, Proposition 1B.9,
-pointed form).** For a path-connected Hausdorff CW complex `C` with base point `x₀` and a based
-space `(Y, y₀)` with `πₙ(Y, y₀) = 0` for `n ≥ 2`, sending a pointed map `(C, x₀) → (Y, y₀)` to its
-induced homomorphism on `π₁` is a bijection from pointed homotopy classes to
-`π₁(C, x₀) →* π₁(Y, y₀)`. -/
+/-- *Pointed homotopy classification of maps into an aspherical space (Hatcher, Proposition 1B.9,
+pointed form).* For a path-connected Hausdorff CW complex {lean}`C` with base point {lean}`x₀` and a
+based space $`(Y, y_0)` with $`\pi_n(Y, y_0) = 0` for $`n \ge 2`, sending a pointed map
+$`(C, x_0) \to (Y, y_0)` to its induced homomorphism on $`\pi_1` is a bijection from pointed
+homotopy classes to $`\operatorname{Hom}(\pi_1(C, x_0), \pi_1(Y, y_0))`. -/
 def pointedHomotopyEquivMonoidHom {C : Set X} [CWComplex C] [PathConnectedSpace C]
     (x₀ : C) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) :
     Quotient (pointedHomotopySetoid x₀ y₀) ≃
@@ -286,10 +305,10 @@ theorem pointedHomotopyEquivMonoidHom_mk {C : Set X} [CWComplex C] [PathConnecte
 end CW
 
 open CategoryTheory in
-/-- **Pointed maps out of a path-connected Hausdorff CW complex are classified by `π₁` (Hatcher,
-Proposition 1B.9).** If the homotopy groups of `Y` at its base point vanish from degree `2` on,
-then sending a pointed homotopy class `X ⟶ Y` in `PointedHomotopyCat` to its induced homomorphism
-on fundamental groups is bijective. -/
+/-- *Pointed maps out of a path-connected Hausdorff CW complex are classified by $`\pi_1` (Hatcher,
+Proposition 1B.9).* If the homotopy groups of {lean}`Y` at its base point vanish from degree $`2`
+on, then sending a pointed homotopy class $`X \longrightarrow Y` in {name}`PointedHomotopyCat` to
+its induced homomorphism on fundamental groups is bijective. -/
 theorem fundamentalGroupFunctor_map_bijective_of_cwComplex
     {X Y : BasedTopologicalSpace.{u}} [T2Space X.carrier]
     [CWComplex (univ : Set X.carrier)] [PathConnectedSpace X.carrier]
@@ -323,9 +342,9 @@ section Unbased
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 variable {Y : Type v} [TopologicalSpace Y] [PathConnectedSpace Y]
 
-/-- Transporting `FundamentalGroup.map f x₀` back to `y₀` along a chosen path in `Y`; its class
-modulo `monoidHomConjSetoid` is independent of the path and depends only on the free homotopy
-class of `f`. -/
+/-- Transporting {lean}`FundamentalGroup.map f x₀` back to {lean}`y₀` along a chosen path in
+{lean}`Y`; its class modulo {name}`monoidHomConjSetoid` is independent of the path and depends only
+on the free homotopy class of {lean}`f`. -/
 private def unbasedInducedMonoidHom {Z : Type*} [TopologicalSpace Z] (x₀ : Z) (y₀ : Y)
     (f : C(Z, Y)) : FundamentalGroup Z x₀ →* FundamentalGroup Y y₀ :=
   (fundamentalGroupMulEquivOfPath
@@ -339,8 +358,9 @@ private lemma unbasedInducedMonoidHom_apply {Z : Type*} [TopologicalSpace Z] (x�
         (map f x₀ a) :=
   rfl
 
-/-- Transporting `unbasedInducedMonoidHom x₀ y₀ f` by conjugation with the loop `α · γ` at `y₀`
-recovers basepoint change along `γ : Path (f x₀) y₀` composed with `map f x₀`. -/
+/-- Transporting {lean}`unbasedInducedMonoidHom x₀ y₀ f` by conjugation with the loop
+$`\alpha \cdot \gamma` at {lean}`y₀` recovers basepoint change along {lean}`γ : Path (f x₀) y₀`
+composed with {lean}`map f x₀`. -/
 private lemma monoidHomConjSetoid_unbasedInducedMonoidHom_comp {Z : Type*} [TopologicalSpace Z]
     (x₀ : Z) (y₀ : Y) (f : C(Z, Y)) (γ : Path (f x₀) y₀) :
     monoidHomConjSetoid _ _ (unbasedInducedMonoidHom x₀ y₀ f)
@@ -386,11 +406,12 @@ private lemma monoidHomConjSetoid_unbasedInducedMonoidHom_iff_of_cwComplex
       MonoidHom.ext fun a ↦ by simp [αg, hγ a]
     exact hfg_eq ▸ monoidHomConjSetoid_unbasedInducedMonoidHom_comp x₀ y₀ f (γ.trans αg.symm)
 
-/-- **Unbased homotopy classification of maps out of a CW complex on `univ` (deduced from Hatcher,
-Proposition 1B.9).** For a path-connected Hausdorff CW complex `X` with base point `x₀` and a
-path-connected space `Y` with `πₙ(Y, y₀) = 0` for `n ≥ 2`, free homotopy classes `[X, Y]` are in
-canonical bijection with conjugacy classes of homomorphisms `π₁(X, x₀) →* π₁(Y, y₀)`
-(`TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path`). -/
+/-- *Unbased homotopy classification of maps out of a CW complex on {name}`univ` (deduced from
+Hatcher, Proposition 1B.9).* For a path-connected Hausdorff CW complex {lean}`X` with base point
+{lean}`x₀` and a path-connected space {lean}`Y` with $`\pi_n(Y, y_0) = 0` for $`n \ge 2`, free
+homotopy classes $`[X, Y]` are in canonical bijection with conjugacy classes of homomorphisms
+$`\operatorname{Hom}(\pi_1(X, x_0), \pi_1(Y, y_0))`
+({forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path`). -/
 def homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex [CWComplex (univ : Set X)]
     [PathConnectedSpace X] (x₀ : X) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) :
     Quotient (homotopicSetoid X Y) ≃
@@ -414,9 +435,10 @@ def homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex [CWComplex (univ : Se
           MonoidHom.ext fun a ↦ by simpa [mapOfEq_rfl] using DFunLike.congr_fun hfψ a
         exact hψ ▸ monoidHomConjSetoid_unbasedInducedMonoidHom_comp x₀ (f x₀) f (Path.refl (f x₀))⟩
 
-/-- On any map `f : C(X, Y)` and any path `γ : Path (f x₀) y₀`,
-`homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex` sends the free homotopy class of `f` to
-the conjugacy class of `(fundamentalGroupMulEquivOfPath γ).toMonoidHom.comp (map f x₀)`. -/
+/-- On any map $`f : C(X, Y)` and any path {lean}`γ : Path (f x₀) y₀`,
+{name}`homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex` sends the free homotopy class of
+{lean}`f` to the conjugacy class of
+{lean}`(fundamentalGroupMulEquivOfPath γ).toMonoidHom.comp (map f x₀)`. -/
 theorem homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path
     [CWComplex (univ : Set X)] [PathConnectedSpace X] (x₀ : X) {y₀ : Y}
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) (f : C(X, Y)) (γ : Path (f x₀) y₀) :
@@ -427,9 +449,9 @@ theorem homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path
   rw [homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex.eq_1]
   exact Quotient.sound (monoidHomConjSetoid_unbasedInducedMonoidHom_comp x₀ y₀ f γ)
 
-/-- On any map `f : C(X, Y)` sending `x₀` to `y₀`,
-`homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex` sends the class of `f` to the conjugacy
-class of `FundamentalGroup.mapOfEq f hf`. -/
+/-- On any map $`f : C(X, Y)` sending {lean}`x₀` to {lean}`y₀`,
+{name}`homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex` sends the class of {lean}`f` to the
+conjugacy class of {lean}`FundamentalGroup.mapOfEq f hf`. -/
 @[simp]
 theorem homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_eq
     [CWComplex (univ : Set X)] [PathConnectedSpace X] (x₀ : X) {y₀ : Y}
@@ -441,12 +463,14 @@ theorem homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_eq
   simpa [mapOfEq_rfl] using
     homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path x₀ hY f (Path.refl (f x₀))
 
-/-- **Unbased homotopy classification of maps out of a path-connected Hausdorff CW complex (deduced
-from Hatcher, Proposition 1B.9).** For a path-connected CW complex `C` in a Hausdorff space `X` with
-base point `x₀` and a path-connected space `Y` with `πₙ(Y, y₀) = 0` for `n ≥ 2`, free homotopy
-classes `Quotient (homotopicSetoid C Y)` correspond bijectively to conjugacy classes
-`Quotient (monoidHomConjSetoid (FundamentalGroup C x₀) (FundamentalGroup Y y₀))`, sending `⟦f⟧` via
-any path from `f x₀` to `y₀` (`TauCeti.homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path`). -/
+/-- *Unbased homotopy classification of maps out of a path-connected Hausdorff CW complex (deduced
+from Hatcher, Proposition 1B.9).* For a path-connected CW complex {lean}`C` in a Hausdorff space
+{lean}`X` with base point {lean}`x₀` and a path-connected space {lean}`Y` with $`\pi_n(Y, y_0) = 0`
+for $`n \ge 2`, free homotopy classes {lean}`Quotient (homotopicSetoid C Y)` correspond bijectively
+to conjugacy classes
+{lean}`Quotient (monoidHomConjSetoid (FundamentalGroup C x₀) (FundamentalGroup Y y₀))`, sending
+{forward_lean}`⟦f⟧` via any path from $`f x_0` to {lean}`y₀`
+({forward}`TauCeti.homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path`). -/
 def homotopicQuotientEquivMonoidHomConjQuotient {C : Set X} [CWComplex C] [PathConnectedSpace C]
     (x₀ : C) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) :
     Quotient (homotopicSetoid C Y) ≃
@@ -454,9 +478,9 @@ def homotopicQuotientEquivMonoidHomConjQuotient {C : Set X} [CWComplex C] [PathC
   letI := cwComplexUniv C
   homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex x₀ hY
 
-/-- On any map `f : C(C, Y)` and any path `γ : Path (f x₀) y₀`,
-`homotopicQuotientEquivMonoidHomConjQuotient` sends the free homotopy class of `f` to the
-conjugacy class of `(fundamentalGroupMulEquivOfPath γ).toMonoidHom.comp (map f x₀)`. -/
+/-- On any map $`f : C(C, Y)` and any path {lean}`γ : Path (f x₀) y₀`,
+{name}`homotopicQuotientEquivMonoidHomConjQuotient` sends the free homotopy class of {lean}`f` to
+the conjugacy class of {lean}`(fundamentalGroupMulEquivOfPath γ).toMonoidHom.comp (map f x₀)`. -/
 theorem homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path {C : Set X} [CWComplex C]
     [PathConnectedSpace C] (x₀ : C) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     (f : C(C, Y)) (γ : Path (f x₀) y₀) :
@@ -467,9 +491,9 @@ theorem homotopicQuotientEquivMonoidHomConjQuotient_mk_of_path {C : Set X} [CWCo
   let _ := cwComplexUniv C
   exact homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex_mk_of_path x₀ hY f γ
 
-/-- On any map `f : C(C, Y)` sending `x₀` to `y₀`,
-`homotopicQuotientEquivMonoidHomConjQuotient` sends the class of `f` to the conjugacy class of
-`FundamentalGroup.mapOfEq f hf`. -/
+/-- On any map $`f : C(C, Y)` sending {lean}`x₀` to {lean}`y₀`,
+{name}`homotopicQuotientEquivMonoidHomConjQuotient` sends the class of {lean}`f` to the conjugacy
+class of {lean}`FundamentalGroup.mapOfEq f hf`. -/
 @[simp]
 theorem homotopicQuotientEquivMonoidHomConjQuotient_mk_of_eq {C : Set X} [CWComplex C]
     [PathConnectedSpace C] (x₀ : C) {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))

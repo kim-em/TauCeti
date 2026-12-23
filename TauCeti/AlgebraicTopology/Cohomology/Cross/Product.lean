@@ -12,52 +12,60 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyCross
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 public import TauCeti.AlgebraicTopology.Singular.EilenbergZilber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross products in singular cohomology
 
-The external product sends classes on `X` and `Y` to a class on `X × Y`. It uses the
-Alexander–Whitney map with a coefficient pairing `M ⊗ N ⟶ P`, and is natural in both spaces.
-Pulling it back along the diagonal gives the cup product. Equivalently, the external product
-is the cup product of the pullbacks along the two projections; along any other coefficient
-morphism `u`, that cup product is the external product followed by the coefficient change induced
-by `u` (`TauCeti.singularCup_fst_snd_eq_homologyMap_singularCross`).
+The external product sends classes on $`X` and $`Y` to a class on $`X \times Y`. It uses the
+Alexander–Whitney map with a coefficient pairing $`M \otimes N \longrightarrow P`, and is natural in
+both spaces. Pulling it back along the diagonal gives the cup product. Equivalently, the external
+product is the cup product of the pullbacks along the two projections; along any other coefficient
+morphism $`u`, that cup product is the external product followed by the coefficient change induced
+by $`u` ({forward}`TauCeti.singularCup_fst_snd_eq_homologyMap_singularCross`).
 
 The Eilenberg–Zilber isomorphism identifies cohomology of the product with cohomology of
-`Hom(C(X; R) ⊗ C(Y; S), P)`. Under this isomorphism the external product is represented by
-the tensor product of cocycles. This comparison uses the shuffle–Alexander–Whitney chain
-homotopy; it does not assert a Künneth decomposition of cohomology.
+$`\operatorname{Hom}(C(X; R) \otimes C(Y; S), P)`. Under this isomorphism the external product is
+represented by the tensor product of cocycles. This comparison uses the shuffle–Alexander–Whitney
+chain homotopy; it does not assert a Künneth decomposition of cohomology.
 
-The Kronecker pairing of the external product with the homology cross product is the product of
-the Kronecker pairings, `⟨a × b, x × y⟩ = μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`
-(`TopCat.singularHomologyCross_comp_singularKronecker_singularCross`), and it vanishes when the
-degrees of `a` and `x` differ
-(`TopCat.singularHomologyCross_comp_singularKronecker_singularCross_of_ne`).  Under
-Eilenberg–Zilber both cross products are represented by tensor products, so this is the
-algebraic identity `ChainComplex.homologyCross_comp_kronecker_cup`.
+The Kronecker pairing of the external product with the homology cross product is the product of the
+Kronecker pairings,
+$`\langle a \times b, x \times y\rangle = \mu (\langle a, x\rangle \otimes \langle b, y\rangle)`
+({forward}`TopCat.singularHomologyCross_comp_singularKronecker_singularCross`), and it vanishes when
+the degrees of $`a` and $`x` differ
+({forward}`TopCat.singularHomologyCross_comp_singularKronecker_singularCross_of_ne`). Under
+Eilenberg–Zilber both cross products are represented by tensor products, so this is the algebraic
+identity {name}`ChainComplex.homologyCross_comp_kronecker_cup`.
 
-It follows that the cup product of the pullbacks along the two projections, taken along a
-diagonal `u : T ⟶ R ⊗ S` of the chain coefficients, evaluates to `μ (⟨a, x⟩ ⊗ ⟨b, y⟩)` on every
-class that `u` carries to `x × y`
-(`TopCat.singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross`). For any
-commutative ring `k` of coefficients this reads `⟨pr₁^* a ⌣ pr₂^* b, x × y⟩ = ⟨a, x⟩ ⟨b, y⟩`, where
-the homology cross product `x × y ∈ Hₙ(X × Y; k)` is read with coefficients `k` instead of `k ⊗ k`
-(`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). This detects nonzero cup
-products on products of spaces over any commutative ring, without a Künneth isomorphism.
+It follows that the cup product of the pullbacks along the two projections, taken along a diagonal
+$`u : T \longrightarrow R \otimes S` of the chain coefficients, evaluates to
+$`\mu (\langle a, x\rangle \otimes \langle b, y\rangle)` on every class that $`u` carries to
+$`x \times y`
+({forward}`TopCat.singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross`). For any
+commutative ring $`k` of coefficients this reads
+$`\langle \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b, x \times y\rangle = \langle a, x\rangle \langle b, y\rangle`,
+where the homology cross product $`x \times y \in H_n(X \times Y; k)` is read with coefficients $`k`
+instead of $`k \otimes k`
+({forward}`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). This detects
+nonzero cup products on products of spaces over any commutative ring, without a Künneth isomorphism.
 
-A class pulled back along the second projection `pr₂ : X × Y → Y` evaluates to zero on every cross
-product `a × b` whose first factor `a` has positive degree
-(`TopCat.singularKronecker_singularCohomologyMap_snd_singularHomologyCrossBilinear_eq_zero`):
-`⟨pr₂^* ψ, a × b⟩ = ⟨ψ, pr₂_*(a × b)⟩`, and `pr₂_*(a × b) = 0`. For instance, on `S¹ × Y`, every
-class pulled back from `Y` vanishes on the summand `[S¹] × H₁(Y)` of `H₂(S¹ × Y)`.
+A class pulled back along the second projection $`pr_2 : X \times Y \to Y` evaluates to zero on
+every cross product $`a \times b` whose first factor $`a` has positive degree
+({forward}`TopCat.singularKronecker_singularCohomologyMap_snd_singularHomologyCrossBilinear_eq_zero`):
+$`\langle \operatorname{pr}_2^* \psi, a \times b\rangle = \langle \psi, \operatorname{pr}_{2*}(a \times b)\rangle`,
+and $`\operatorname{pr}_{2*}(a \times b) = 0`. For instance, on $`S^1 \times Y`, every class pulled
+back from $`Y` vanishes on the summand $`[S^1] \times H_1(Y)` of $`H_2(S^1 \times Y)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, for cross products and the diagonal formula.
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
+* A. Hatcher, _Algebraic Topology_, Section 3.2, for cross products and the diagonal formula.
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
 
-The construction uses `TauCeti.ChainComplex.cup`, and the comparison uses
-`TopCat.eilenbergZilberHomotopyEquiv` and `HomotopyEquiv.linearYonedaFunctorMap`.
+The construction uses {name}`TauCeti.ChainComplex.cup`, and the comparison uses
+{name}`TopCat.eilenbergZilberHomotopyEquiv` and {name}`HomotopyEquiv.linearYonedaFunctorMap`.
 -/
 
 public section
@@ -82,7 +90,7 @@ section CrossProduct
 variable [CommRing k] [Linear k C] [MonoidalLinear k C]
 
 /-- The bilinear external product in singular cohomology, induced by the Alexander–Whitney
-map and the coefficient pairing `μ`. -/
+map and the coefficient pairing {lean}`μ`. -/
 def singularCross (X Y : TopCat.{w}) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n) :
     X.singularCohomology R k M p →ₗ[k] Y.singularCohomology S k N q →ₗ[k]
       (X ⊗ Y).singularCohomology (R ⊗ S) k P n :=
@@ -164,10 +172,13 @@ lemma singularCross_eq_singularCup (X Y : TopCat.{w}) (μ : M ⊗ N ⟶ P)
       ((X ⊗ Y).alexanderWhitneyDiagonal (𝟙 (R ⊗ S))) (𝟙 _) _ _
       (by simpa using hD') p q n h a b).symm
 
-/-- The cup product, along a coefficient morphism `u : T ⟶ R ⊗ S`, of the pullbacks of `a` and `b`
-along the two projections is the external product `a × b` followed by the coefficient change
-`Hⁿ(X × Y; R ⊗ S, P) ⟶ Hⁿ(X × Y; T, P)` induced by `u`. For coefficients in a commutative ring `k`,
-`R = S = T = k` and `u = (λ_ _).inv`, this identifies `pr₁^* a ⌣ pr₂^* b` with `a × b`. -/
+/-- The cup product, along a coefficient morphism $`u : T \longrightarrow R \otimes S`, of the
+pullbacks of {lean}`a` and {lean}`b` along the two projections is the external product $`a \times b`
+followed by the coefficient change
+$`H^n(X \times Y; R \otimes S, P) \longrightarrow H^n(X \times Y; T, P)` induced by {lean}`u`. For
+coefficients in a commutative ring {lean}`k`, $`R = S = T = k` and $`u = \lambda_k^{-1}` (the
+inverse of the left unitor), this identifies
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b` with $`a \times b`. -/
 lemma singularCup_fst_snd_eq_homologyMap_singularCross (X Y : TopCat.{w}) {T : C}
     (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n)
     (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
@@ -186,7 +197,7 @@ variable [Ring k] [Linear k C]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
 
-/-- The Eilenberg–Zilber isomorphism on cohomology with arbitrary target coefficients `P`.
+/-- The Eilenberg–Zilber isomorphism on cohomology with arbitrary target coefficients {lean}`P`.
 Its forward map is pullback along the shuffle map, and its inverse is pullback along
 Alexander–Whitney. -/
 def singularEilenbergZilberCohomologyIso (X Y : TopCat.{w}) (R S P : C) (n : ℕ) :
@@ -318,8 +329,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
   {R S M N P : C} (μ : M ⊗ N ⟶ P)
 
-/-- The Kronecker pairing on `X × Y` of the cohomology cross product, restricted along the shuffle
-map, is the Kronecker pairing on the tensor product of singular chain complexes of the cross
+/-- The Kronecker pairing on $`X \times Y` of the cohomology cross product, restricted along the
+shuffle map, is the Kronecker pairing on the tensor product of singular chain complexes of the cross
 product of cocycles, by Eilenberg–Zilber. -/
 private lemma homologyMap_shuffle_comp_singularKronecker_singularCross (X Y : TopCat.{w})
     (p q n : ℕ) (h : p + q = n)
@@ -344,10 +355,12 @@ variable (X Y : TopCat.{w}) (p q : ℕ)
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj Y).chainComplex S).X ((ComplexShape.down ℕ).prev q)))]
 
-/-- **The Kronecker pairing of cross products**, `⟨a × b, x × y⟩ = μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`: the
-evaluation of the cohomology cross product `a × b ∈ Hⁿ(X × Y; R ⊗ S, P)` on the image of the
-homology cross product `Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)` is the tensor product of the
-evaluations of `a` and `b`, followed by the coefficient pairing `μ`. -/
+/-- *The Kronecker pairing of cross products*,
+$`\langle a \times b, x \times y\rangle = \mu (\langle a, x\rangle \otimes \langle b, y\rangle)`:
+the evaluation of the cohomology cross product $`a \times b \in H^n(X \times Y; R \otimes S, P)` on
+the image of the homology cross product
+$`H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)` is the tensor product of
+the evaluations of {lean}`a` and {lean}`b`, followed by the coefficient pairing {lean}`μ`. -/
 theorem singularHomologyCross_comp_singularKronecker_singularCross (n : ℕ) (h : p + q = n)
     (a : X.singularCohomology R k M p) (b : Y.singularCohomology S k N q) :
     singularHomologyCross X Y R S p q n h ≫
@@ -359,9 +372,10 @@ theorem singularHomologyCross_comp_singularKronecker_singularCross (n : ℕ) (h 
     ((_ ≫= homologyMap_shuffle_comp_singularKronecker_singularCross μ X Y p q n h a b).trans
       (ChainComplex.homologyCross_comp_kronecker_cup _ _ μ p q n h a b))
 
-/-- **The Kronecker pairing of cross products of different degrees vanishes**: for `p ≠ p'`, the
-cohomology cross product of classes of degrees `p'` and `q'` evaluates to zero on the image of the
-homology cross product `Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)`. -/
+/-- *The Kronecker pairing of cross products of different degrees vanishes*: for $`p \ne p'`, the
+cohomology cross product of classes of degrees {lean}`p'` and {lean}`q'` evaluates to zero on the
+image of the homology cross product
+$`H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)`. -/
 theorem singularHomologyCross_comp_singularKronecker_singularCross_of_ne {p' q' n : ℕ}
     (h : p + q = n) (h' : p' + q' = n) (hp : p ≠ p')
     (a : X.singularCohomology R k M p') (b : Y.singularCohomology S k N q') :
@@ -377,14 +391,16 @@ end KroneckerPairing
 
 section CupProduct
 
-/-- **The cup product of pullbacks along the projections, evaluated on a cross product.** Let
-`u : T ⟶ R ⊗ S` be a diagonal of the chain coefficients and `μ : M ⊗ N ⟶ P` a pairing of the
-cochain values, in modules over a commutative ring `K`, linear over any ring `k`. For
-`a ∈ Hᵖ(X; R, M)`, `b ∈ H^q(Y; S, N)`, `x ∈ Hₚ(X; R)` and `y ∈ H_q(Y; S)`, and a class
-`c ∈ Hₙ(X × Y; T)` which `u` carries to the homology cross product `x × y`, the cup product
-`pr₁^* a ⌣ pr₂^* b` along `u` and `μ` evaluates on `c` to `μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`. For an
-isomorphism `u`, such as the identification `ULift ℤ ≅ ULift ℤ ⊗ ULift ℤ` of integral
-coefficients, `c` is the image of `x × y` under `u⁻¹`. -/
+/-- *The cup product of pullbacks along the projections, evaluated on a cross product.* Let
+$`u : T \longrightarrow R \otimes S` be a diagonal of the chain coefficients and
+$`\mu : M \otimes N \longrightarrow P` a pairing of the cochain values, in modules over a
+commutative ring {lean}`K`, linear over any ring {lean}`k`. For $`a \in H^p(X; R, M)`,
+$`b \in H^q(Y; S, N)`, $`x \in H_p(X; R)` and $`y \in H_q(Y; S)`, and a class
+$`c \in H_n(X \times Y; T)` which {lean}`u` carries to the homology cross product $`x \times y`, the
+cup product $`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b` along {lean}`u` and {lean}`μ`
+evaluates on {lean}`c` to $`\mu (\langle a, x\rangle \otimes \langle b, y\rangle)`. For an
+isomorphism {lean}`u`, such as the identification {lean}`ULift ℤ ≅ ULift ℤ ⊗ ULift ℤ` of integral
+coefficients, {lean}`c` is the image of $`x \times y` under $`u^{-1}`. -/
 theorem singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross {K : Type w}
     [CommRing K] {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} K)]
     [MonoidalLinear k (ModuleCat.{w} K)] (X Y : TopCat.{w}) {R S T M N P : ModuleCat.{w} K}
@@ -407,12 +423,14 @@ theorem singularKronecker_singularCup_fst_snd_of_map_eq_singularHomologyCross {K
 
 variable {k : Type w} [CommRing k] (X Y : TopCat.{w})
 
-/-- **The cup product of pullbacks along the projections evaluates multiplicatively on a homology
-cross product.** For `a ∈ Hᵖ(X; k)`, `b ∈ H^q(Y; k)`, `x ∈ Hₚ(X; k)` and `y ∈ H_q(Y; k)`, let
-`x × y ∈ Hₙ(X × Y; k)` be the homology cross product of `x` and `y`, read with coefficients `k`
-instead of `k ⊗ k` through the left unitor `k ⊗ k ≅ k`. Then
-`⟨pr₁^* a ⌣ pr₂^* b, x × y⟩ = ⟨a, x⟩ ⟨b, y⟩`. The cup product is the one of the commutative ring
-`k`, with the unitors of `ModuleCat k` as diagonal and multiplication. -/
+/-- *The cup product of pullbacks along the projections evaluates multiplicatively on a homology
+cross product.* For $`a \in H^p(X; k)`, $`b \in H^q(Y; k)`, $`x \in H_p(X; k)` and
+$`y \in H_q(Y; k)`, let $`x \times y \in H_n(X \times Y; k)` be the homology cross product of
+{lean}`x` and {lean}`y`, read with coefficients {lean}`k` instead of $`k \otimes k` through the left
+unitor $`k \otimes k \cong k`. Then
+$`\langle \operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b, x \times y\rangle = \langle a, x\rangle \langle b, y\rangle`.
+The cup product is the one of the commutative ring {lean}`k`, with the unitors of
+{lean}`ModuleCat k` as diagonal and multiplication. -/
 theorem singularKronecker_singularCup_fst_snd_singularHomologyCross {p q n : ℕ} (h : p + q = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
     (b : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q)
@@ -430,9 +448,10 @@ theorem singularKronecker_singularCup_fst_snd_singularHomologyCross {p q n : ℕ
       (λ_ (𝟙_ (ModuleCat.{w} k)))).app (X ⊗ Y)) _)).trans ?_
   exact ModuleCat.MonoidalCategory.leftUnitor_hom_apply (M := 𝟙_ (ModuleCat.{w} k)) _ _
 
-/-- **Classes pulled back from the second factor vanish on cross products with a positive-degree
-first factor.** For `ψ ∈ Hⁿ(B; M)`, a class `a ∈ Hₚ(A; k)` with `p ≠ 0` and any `b ∈ H_q(B; k)`,
-`⟨pr₂^* ψ, a × b⟩ = 0` for the projection `pr₂ : A × B → B`, since `pr₂_*(a × b) = 0`. -/
+/-- *Classes pulled back from the second factor vanish on cross products with a positive-degree
+first factor.* For $`\psi \in H^n(B; M)`, a class $`a \in H_p(A; k)` with $`p \ne 0` and any
+$`b \in H_q(B; k)`, $`\langle \operatorname{pr}_2^* \psi, a \times b\rangle = 0` for the projection
+$`pr_2 : A \times B \to B`, since $`\operatorname{pr}_{2*}(a \times b) = 0`. -/
 theorem singularKronecker_singularCohomologyMap_snd_singularHomologyCrossBilinear_eq_zero
     {A B : Type w} [TopologicalSpace A] [TopologicalSpace B] {M : ModuleCat.{w} k} {p q n : ℕ}
     (h : p + q = n) (hp : p ≠ 0) (ψ : (of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n)

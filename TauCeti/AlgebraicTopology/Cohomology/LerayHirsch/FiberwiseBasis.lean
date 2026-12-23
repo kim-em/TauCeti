@@ -11,43 +11,49 @@ public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Product
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Restriction
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 public import TauCeti.Topology.Category.TopCat.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Hirsch theorem for a product with fibrewise basis classes
 
-Let `k` be a commutative ring and let `F` be a space whose homology `Hₚ(F; k)` is projective in
-every degree and finitely generated in degrees `p ≤ n`. Let `X` be a space and, for every degree
-`p`, let `c p : ι p → Hᵖ(X × F; k)` be a family of classes on the product. Suppose that for
-`p ≤ n` its restrictions `c p i |_{x} ∈ Hᵖ(F; k)` along the inclusion
-`f ↦ (x, f)` of the fibre over `x` (`TopCat.prodFiberInclusion`) form a basis of `Hᵖ(F; k)` for
-every point `x : X`. Then the
-**Leray–Hirsch map** of the classes `c` in degree `n`,
+Let $`k` be a commutative ring and let $`F` be a space whose homology $`H_p(F; k)` is projective in
+every degree and finitely generated in degrees $`p \le n`. Let $`X` be a space and, for every degree
+$`p`, let $`c(p) : \iota(p) \to H^p(X \times F; k)` be a family of classes on the product. Suppose
+that for $`p \le n` its restrictions $`c(p, i)|_{x} \in H^p(F; k)` along the inclusion
+$`f \mapsto (x, f)` of the fibre over $`x` ({name}`TopCat.prodFiberInclusion`) form a basis of
+$`H^p(F; k)` for every point $`x : X`. Then the *Leray–Hirsch map* of the classes $`c` in degree
+$`n`,
 
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ⟶ Hⁿ(X × F; k)`, `(a_{p,i}) ↦ ∑ pr₁^* a_{p,i} ⌣ c_{p,i}`,
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \longrightarrow H^n(X \times F; k)`,
+$`(a_{p,i}) \mapsto \sum \operatorname{pr}_1^* a_{p,i} \smile c_{p,i}`,
 
-(`TopCat.lerayHirsch` of the projection `X × F ⟶ X`) is bijective
-(`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`). This is the trivial-bundle case of the
-Leray–Hirsch theorem with the hypothesis of the general theorem: the classes are global classes on
-the total space restricting to a basis of the cohomology of every fibre, not pullbacks
-`pr₂^* b_{p,i}` of a basis `b` of the cohomology of `F` as in `TopCat.lerayHirsch_fst_bijective`.
+({name}`TopCat.lerayHirsch` of the projection $`X \times F \longrightarrow X`) is bijective
+({forward}`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`). This is the trivial-bundle case of
+the Leray–Hirsch theorem with the hypothesis of the general theorem: the classes are global classes
+on the total space restricting to a basis of the cohomology of every fibre, not pullbacks
+$`\operatorname{pr}_2^* b_{p,i}` of a basis $`b` of the cohomology of $`F` as in
+{name}`TopCat.lerayHirsch_fst_bijective`.
 
-The proof reduces to `TopCat.lerayHirsch_fst_bijective` for the basis `b` of `Hᵖ(F; k)` given by
-the restrictions of the classes to the fibre over a chosen point. Expanding every class
-`c_{p,i} = ∑ pr₁^* γ_{p,i;p',i'} ⌣ pr₂^* b_{p',i'}` by that theorem, associativity and naturality
-of the cup product write the Leray–Hirsch map of `c` as that of `b` after the coefficient map
-`a ↦ (∑ a_{p,i} ⌣ γ_{p,i;p',i'})`, whose coefficients lie in `H^{p - p'}(X; k)`. This coefficient
-map is block triangular for the fibre degree. Its diagonal blocks are the matrices of degree-zero
-classes `γ_{p,i;p,i'} ∈ H⁰(X; k)` whose values at a point `x` form the change of basis matrix from
-`b` to the restrictions of `c` to the fibre over `x`
-(`TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`, a case of the restriction of
-any Leray–Hirsch map to a fibre, `TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`).
+The proof reduces to {name}`TopCat.lerayHirsch_fst_bijective` for the basis $`b` of $`H^p(F; k)`
+given by the restrictions of the classes to the fibre over a chosen point. Expanding every class
+$`c_{p,i} = \sum \operatorname{pr}_1^* \gamma_{p,i;p',i'} \smile \operatorname{pr}_2^* b_{p',i'}` by
+that theorem, associativity and naturality of the cup product write the Leray–Hirsch map of $`c` as
+that of $`b` after the coefficient map $`a \mapsto (\sum a_{p,i} \smile \gamma_{p,i;p',i'})`, whose
+coefficients lie in $`H^{p - p'}(X; k)`. This coefficient map is block triangular for the fibre
+degree. Its diagonal blocks are the matrices of degree-zero classes
+$`\gamma_{p,i;p,i'} \in H^0(X; k)` whose values at a point $`x` form the change of basis matrix from
+$`b` to the restrictions of $`c` to the fibre over $`x`
+({name}`TopCat.singularCohomologyMap_prodFiberInclusion_lerayHirsch`, a case of the restriction of
+any Leray–Hirsch map to a fibre, {name}`TopCat.singularCohomologyMap_lerayHirsch_of_comp_eq_const`).
 Since these are invertible at every point, the diagonal blocks are invertible
-(`TauCeti.exists_singularCup_matrix_eq_one`, applied on each path component), and the coefficient
-map is an invertible block diagonal map times a unipotent one.
+({name}`TauCeti.exists_singularCup_matrix_eq_one`, applied on each path component), and the
+coefficient map is an invertible block diagonal map times a unipotent one.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch).
 -/
 
@@ -68,7 +74,9 @@ section Bijective
 
 variable {X F : TopCat.{w}} {ι : ℕ → Type u} [∀ p, DecidableEq (ι p)]
 
-/-- The source `⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k)` of the Leray–Hirsch maps in degree `n`. -/
+/-- The source $`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k)` of the Leray–Hirsch maps
+in degree {lean}`n`.
+-/
 private abbrev LHSource (k : Type w) [CommRing k] (X : TopCat.{w}) (ι : ℕ → Type u) (n : ℕ) :=
   ⨁ j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1,
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2
@@ -97,21 +105,21 @@ private lemma lhSource_induction {n : ℕ} {motive : LHSource k X ι n → Prop}
   | of j a => obtain ⟨⟨⟨p, q⟩, hpq⟩, i⟩ := j; exact lof p q hpq i a
   | add g g' hg hg' => exact add g g' hg hg'
 
-/-- The component of base degree `0` and index `l` of a summand of base degree `0` and index
-`i = l`. -/
+/-- The component of base degree $`0` and index $`l` of a summand of base degree $`0` and index
+$`i = l`. -/
 private lemma lhLof_apply_self (p : ℕ) (h : p + 0 = p) (i : ι p)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
     lhLof p p 0 h i a ⟨⟨(p, 0), add_zero p⟩, i⟩ = a :=
   DirectSum.of_eq_same _ _
 
-/-- The component of base degree `0` and index `l` of a summand of base degree `0` and index
-`i ≠ l` vanishes. -/
+/-- The component of base degree $`0` and index {lean}`l` of a summand of base degree $`0` and index
+$`i \ne l` vanishes. -/
 private lemma lhLof_apply_of_ne (p : ℕ) (h : p + 0 = p) {i l : ι p} (hl : l ≠ i)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
     lhLof p p 0 h i a ⟨⟨(p, 0), add_zero p⟩, l⟩ = 0 :=
   DirectSum.of_eq_of_ne _ _ _ fun he ↦ hl (eq_of_heq (Sigma.mk.inj_iff.1 he).2)
 
-/-- The component of base degree `0` of a summand of positive base degree vanishes. -/
+/-- The component of base degree $`0` of a summand of positive base degree vanishes. -/
 private lemma lhLof_apply_of_ne_zero (p p' q' : ℕ) (h : p' + q' = p) (hq : q' ≠ 0) (i : ι p')
     (l : ι p) (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q') :
     lhLof p p' q' h i a ⟨⟨(p, 0), add_zero p⟩, l⟩ = 0 :=
@@ -119,9 +127,10 @@ private lemma lhLof_apply_of_ne_zero (p p' q' : ℕ) (h : p' + q' = p) (hq : q' 
     have := congrArg (fun j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = p}, ι pq.val.1 ↦ j.1.val.2) he
     exact this.symm)
 
-/-- Cupping on the left with `a ∈ H^q(X; k)` and shifting the base degrees by `q`: the map from the
-source in degree `p` to the source in degree `n = p + q` sending `β` in the summand indexed by
-`(p', q')` and `i'` to `a ⌣ β` in the summand indexed by `(p', q + q')` and `i'`. -/
+/-- Cupping on the left with $`a \in H^q(X; k)` and shifting the base degrees by {lean}`q`: the map
+from the source in degree {lean}`p` to the source in degree $`n = p + q` sending $`\beta` in the
+summand indexed by $`(p', q')` and $`i'` to $`a \smile \beta` in the summand indexed by
+$`(p', q + q')` and $`i'`. -/
 private def shiftCup (n p q : ℕ) (h : p + q = n) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) q →ₗ[k]
       LHSource k X ι p →ₗ[k] LHSource k X ι n :=
@@ -139,8 +148,9 @@ private lemma shiftCup_lof (n p q : ℕ) (h : p + q = n) (p' q' : ℕ) (h' : p' 
         (X.singularCup k (λ_ _).inv (λ_ _).hom q q' (q + q') rfl a β) := by
   simp [shiftCup]
 
-/-- The coefficient map of a family `γ p i` of elements of the source in degree `p`: it sends `a` in
-the summand indexed by `p + q = n` and `i` to `shiftCup a (γ p i)`. -/
+/-- The coefficient map of a family $`\gamma p i` of elements of the source in degree $`p`: it sends
+$`a` in the summand indexed by $`p + q = n` and $`i` to $`\operatorname{shiftCup}(a, \gamma(p, i))`.
+-/
 private def coeffMap (n : ℕ) (γ : ∀ p, ι p → LHSource k X ι p) :
     LHSource k X ι n →ₗ[k] LHSource k X ι n :=
   DirectSum.toModule k _ _ fun j ↦ (shiftCup n j.1.val.1 j.1.val.2 j.1.property).flip
@@ -155,9 +165,9 @@ section Diagonal
 
 variable (s : ∀ p, Finset (ι p))
 
-/-- The block diagonal map of a family of matrices `E p` of degree-zero classes with columns in
-`s p`: it sends `a` in the summand indexed by `(p, q)` and `i` to `∑ i' ∈ s p, a ⌣ E p i i'` in the
-summands indexed by `(p, q)` and `i'`. -/
+/-- The block diagonal map of a family of matrices $`E(p)` of degree-zero classes with columns in
+$`s(p)`: it sends $`a` in the summand indexed by $`(p, q)` and $`i` to
+$`\sum_{i' \in s(p)} a \smile E(p, i, i')` in the summands indexed by $`(p, q)` and $`i'`. -/
 private def diagMap (n : ℕ)
     (E : ∀ p, ι p → ι p → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0) :
     LHSource k X ι n →ₗ[k] LHSource k X ι n :=
@@ -200,7 +210,7 @@ private lemma diagMap_eq_id (n : ℕ)
       simp [hE p (by omega), Ne.symm hl]
 
 /-- The filtration of the source by the fibre degree: the span of the summands of fibre degree
-`p < m`. -/
+$`p < m`. -/
 private def filt (n m : ℕ) : Submodule k (LHSource k X ι n) :=
   ⨆ (j : Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1) (_ : j.1.val.1 < m),
     LinearMap.range (DirectSum.lof k _
@@ -239,8 +249,8 @@ private lemma diagMap_filt_le (n m : ℕ)
     rw [Submodule.mem_comap, diagMap_lof]
     exact Submodule.sum_mem _ fun l _ ↦ lhLof_mem_filt h hp l _
 
-/-- The diagonal part of an element `g` of the source in degree `p`: its components of base
-degree `0` and index in `s p`. -/
+/-- The diagonal part of an element {lean}`g` of the source in degree {lean}`p`: its components of
+base degree $`0` and index in {lean}`s p`. -/
 private def diagPart (p : ℕ) (g : LHSource k X ι p) : LHSource k X ι p :=
   ∑ i' ∈ s p, lhLof p p 0 (add_zero p) i' (g ⟨⟨(p, 0), add_zero p⟩, i'⟩)
 
@@ -295,8 +305,8 @@ private lemma coeffMap_sub_diagMap_lof_mem (n : ℕ) (hs : ∀ p ≤ n, ∀ i, i
   rw [coeffMap_lof, hdiag, ← map_sub]
   exact shiftCup_filt_le n p q h a (sub_diagPart_mem_filt s p (hs p (by omega)) (γ p i))
 
-/-- Block diagonal maps whose blocks are, in degrees `p ≤ n`, inverse matrices for the cup product
-compose to the identity. -/
+/-- Block diagonal maps whose blocks are, in degrees $`p \le n`, inverse matrices for the cup
+product compose to the identity. -/
 private lemma diagMap_mul_eq_one (n : ℕ) (hs : ∀ p ≤ n, ∀ i, i ∈ s p)
     (E E' : ∀ p, ι p → ι p →
       X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
@@ -306,9 +316,10 @@ private lemma diagMap_mul_eq_one (n : ℕ) (hs : ∀ p ≤ n, ∀ i, i ∈ s p)
   rw [Module.End.mul_eq_comp, diagMap_comp, Module.End.one_eq_id]
   exact diagMap_eq_id s n _ hs h
 
-/-- **The coefficient map is invertible** when its diagonal blocks, the matrices of base-degree-zero
-components of `γ p i` for `p ≤ n`, have an inverse `B` for the cup product: it is the invertible
-block diagonal map times `1 + T` with `T` nilpotent, since `T` lowers the fibre degree. -/
+/-- *The coefficient map is invertible* when its diagonal blocks, the matrices of base-degree-zero
+components of $`\gamma p i` for $`p \le n`, have an inverse {lean}`B` for the cup product: it is the
+invertible block diagonal map times $`1 + T` with $`T` nilpotent, since $`T` lowers the fibre
+degree. -/
 private lemma isUnit_coeffMap (n : ℕ) (hs : ∀ p ≤ n, ∀ i, i ∈ s p)
     (γ : ∀ p, ι p → LHSource k X ι p)
     (B : ∀ p, ι p → ι p → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 0)
@@ -336,9 +347,9 @@ private lemma isUnit_coeffMap (n : ℕ) (hs : ∀ p ≤ n, ∀ i, i ∈ s p)
 
 end Diagonal
 
-/-- **Expansion of the Leray–Hirsch map of the classes.** If each class `c p i` is the image of
-`γ p i` under the Leray–Hirsch map of classes `e`, then the Leray–Hirsch map of `c` is that of `e`
-after the coefficient map of `γ`. -/
+/-- *Expansion of the Leray–Hirsch map of the classes.* If each class $`c(p, i)` is the image of
+$`\gamma p i` under the Leray–Hirsch map of classes {lean}`e`, then the Leray–Hirsch map of
+{lean}`c` is that of {lean}`e` after the coefficient map of {lean}`γ`. -/
 private lemma lerayHirsch_eq_comp_coeffMap {E : TopCat.{w}} (π : E ⟶ X) (n : ℕ)
     (c e : ∀ p, ι p → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
     (γ : ∀ p, ι p → LHSource k X ι p)
@@ -356,12 +367,13 @@ private lemma lerayHirsch_eq_comp_coeffMap {E : TopCat.{w}} (π : E ⟶ X) (n : 
 variable (X) [∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
     (𝟙_ (ModuleCat.{w} k))).obj F)]
 
-/-- **The Leray–Hirsch theorem for a product with fibrewise basis classes**: over a commutative ring
-`k`, if the homology `Hₚ(F; k)` is projective in every degree and finitely generated in degrees
-`p ≤ n`, and for `p ≤ n` the classes `c p : ι p → Hᵖ(X × F; k)` restrict to a basis of `Hᵖ(F; k)`
-on the fibre over every point of `X`, then the Leray–Hirsch map
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ⟶ Hⁿ(X × F; k)`, `(a_{p,i}) ↦ ∑ pr₁^* a_{p,i} ⌣ c_{p,i}`,
-is bijective. -/
+/-- *The Leray–Hirsch theorem for a product with fibrewise basis classes*: over a commutative ring
+{lean}`k`, if the homology $`H_p(F; k)` is projective in every degree and finitely generated in
+degrees $`p \le n`, and for $`p \le n` the classes $`c(p) : \iota(p) \to H^p(X \times F; k)`
+restrict to a basis of $`H^p(F; k)` on the fibre over every point of {lean}`X`, then the
+Leray–Hirsch map
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \longrightarrow H^n(X \times F; k)`,
+$`(a_{p,i}) \mapsto \sum \operatorname{pr}_1^* a_{p,i} \smile c_{p,i}`, is bijective. -/
 theorem lerayHirsch_fst_bijective_of_fiberwise_basis (n : ℕ)
     (c : ∀ p, ι p → (X ⊗ F).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
     (hF : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
@@ -443,10 +455,11 @@ theorem lerayHirsch_fst_bijective_of_fiberwise_basis (n : ℕ)
   rw [lerayHirsch_eq_comp_coeffMap (fst X F) n c _ γ hγ]
   exact (lerayHirsch_fst_bijective X b (hb n le_rfl) hF).comp ((Module.End.isUnit_iff _).1 hunit)
 
-/-- **The Leray–Hirsch isomorphism for a product with fibrewise basis classes**
-`⨁_{p + q = n} ⨁_{i : ι p} H^q(X; k) ≃ Hⁿ(X × F; k)`, the linear equivalence given by the
-Leray–Hirsch map `TopCat.lerayHirsch` of the projection `X × F ⟶ X` under the hypotheses of
-`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`. -/
+/-- *The Leray–Hirsch isomorphism for a product with fibrewise basis classes*
+$`\bigoplus_{p + q = n} \bigoplus_{i : \iota(p)} H^q(X; k) \simeq H^n(X \times F; k)`, the linear
+equivalence given by the Leray–Hirsch map {name}`TopCat.lerayHirsch` of the projection
+$`X \times F \longrightarrow X` under the hypotheses of
+{name}`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`. -/
 def lerayHirschProdOfClassesEquiv (n : ℕ)
     (c : ∀ p, ι p → (X ⊗ F).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
     (hF : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj

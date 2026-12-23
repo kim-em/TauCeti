@@ -10,42 +10,50 @@ public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Equivalence
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeletal pair and the skeleton with the cell cores removed
 
-For a relative CW complex, the skeletal pair `(Xⁿ, Xⁿ⁻¹)` — in Tau Ceti's indexing
-`TauCeti.skeletonPair C n`, with ambient space `skeletonLT C (n + 1)` — includes into the pair
-`TauCeti.skeletonNeighborhoodPair C n`, whose subspace `TauCeti.skeletonNeighborhood C n` is
-`Xⁿ` with the inner half of every open `n`-cell removed.  The endpoint
-`TauCeti.skeletonNeighborhoodEndpoint` of the radial deformation
-`TauCeti.skeletonNeighborhoodHomotopy` is a homotopy inverse of this inclusion of pairs, the
-deformation itself supplying both homotopies, so the inclusion induces isomorphisms on
+For a relative CW complex, the skeletal pair $`(X^n, X^{n-1})` — in Tau Ceti's indexing
+{name}`TauCeti.skeletonPair` of $`C` and $`n`, with ambient space
+$`\operatorname{skeletonLT}(C, n + 1)` — includes into the pair
+{name}`TauCeti.skeletonNeighborhoodPair` of $`C` and $`n`, whose subspace
+{name}`TauCeti.skeletonNeighborhood` of $`C` and $`n` is $`X^n` with the inner half of every open
+$`n`-cell removed. The endpoint {name}`TauCeti.skeletonNeighborhoodEndpoint` of the radial
+deformation {name}`TauCeti.skeletonNeighborhoodHomotopy` is a homotopy inverse of this inclusion of
+pairs, the deformation itself supplying both homotopies, so the inclusion induces isomorphisms on
 relative singular homology in every degree, with constant or local coefficients, and on relative
-cohomology with values in a local system.  In particular the cellular chain group
-`Hₙ(Xⁿ, Xⁿ⁻¹)` is the relative homology of `(Xⁿ, TauCeti.skeletonNeighborhood C n)`.
+cohomology with values in a local system. In particular the cellular chain group
+$`H_n(X^n, X^{n-1})` is the relative homology of ($`X^n`,
+{forward_lean}`TauCeti.skeletonNeighborhood C n`).
 
-The point of the replacement is excision: unlike `Xⁿ⁻¹`, the subspace
-`TauCeti.skeletonNeighborhood C n` contains `Xⁿ⁻¹` in its interior
-(`TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`), so `Xⁿ⁻¹` can be excised from the
-new pair, leaving the open `n`-cells relative to their outer halves.
+The point of the replacement is excision: unlike $`X^{n-1}`, the subspace
+{name}`TauCeti.skeletonNeighborhood` of $`C` and $`n` contains $`X^{n-1}` in its interior
+({name}`TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`), so $`X^{n-1}` can be excised from
+the new pair, leaving the open $`n`-cells relative to their outer halves.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyMap_skeletonPairToNeighborhood`: the inclusion
-  `(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, TauCeti.skeletonNeighborhood C n)` induces isomorphisms on relative singular
-  homology.
-* `TauCeti.isIso_twistedHomologyMap_skeletonPairToNeighborhood`: the same with local coefficients.
-* `TauCeti.isIso_directCohomologyMap_skeletonPairToNeighborhood`: the inclusion induces
+* {forward}`TauCeti.isIso_singularHomologyMap_skeletonPairToNeighborhood`: the inclusion
+  $`(X^n, X^{n-1})` ⟶ ($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`) induces
+  isomorphisms on relative singular homology.
+* {forward}`TauCeti.isIso_twistedHomologyMap_skeletonPairToNeighborhood`: the same with local
+  coefficients.
+* {forward}`TauCeti.isIso_directCohomologyMap_skeletonPairToNeighborhood`: the inclusion induces
   isomorphisms on relative cohomology with values in a local system.
-* `TauCeti.skeletonNeighborhoodToPair`, `TauCeti.skeletonPairToNeighborhoodHomotopy`, and
-  `TauCeti.skeletonNeighborhoodToPairHomotopy`: the inverse map and the two pair homotopies.
-* `TauCeti.cellularChainGroupIsoNeighborhood`: the resulting isomorphism from the cellular chain
-  group.
+* {forward}`TauCeti.skeletonNeighborhoodToPair`,
+  {forward}`TauCeti.skeletonPairToNeighborhoodHomotopy`, and
+  {forward}`TauCeti.skeletonNeighborhoodToPairHomotopy`: the inverse map and the two pair
+  homotopies.
+* {forward}`TauCeti.cellularChainGroupIsoNeighborhood`: the resulting isomorphism from the cellular
+  chain group.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, proof of Lemma 2.34.
 -/
 
@@ -61,14 +69,14 @@ namespace TauCeti
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
 
-/-- The pair `(Xⁿ, TauCeti.skeletonNeighborhood C n)`: the `n`-skeleton
-`skeletonLT C (n + 1)` relative to its subset obtained by removing the inner half of every open
-`n`-cell. -/
+/-- The pair ($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`): the {lean}`n`-skeleton
+{lean}`skeletonLT C (n + 1)` relative to its subset obtained by removing the inner half of every
+open {lean}`n`-cell. -/
 abbrev skeletonNeighborhoodPair (n : ℕ) : TopPair.{w} :=
   TopPair.ofInclusion (X := TopCat.of X) (skeletonNeighborhood_subset_skeletonLT_succ C n)
 
-/-- The inclusion of the skeletal pair `(Xⁿ, Xⁿ⁻¹)` into
-`(Xⁿ, TauCeti.skeletonNeighborhood C n)`. -/
+/-- The inclusion of the skeletal pair $`(X^n, X^{n-1})` into
+($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`). -/
 def skeletonPairToNeighborhood (n : ℕ) : skeletonPair C n ⟶ skeletonNeighborhoodPair C n :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.id _) fun _ hx ↦
     skeletonLT_subset_skeletonNeighborhood n hx
@@ -85,9 +93,9 @@ lemma skeletonPairToNeighborhood_snd_apply (n : ℕ) (x : (skeletonPair C n).snd
       (TopPair.Hom.snd (skeletonPairToNeighborhood C n)) x).val = x.val :=
   TopPair.ofInclusionMap_snd_apply _ _ x
 
-/-- The radial deformation retraction, as a map of pairs
-`(Xⁿ, TauCeti.skeletonNeighborhood C n) ⟶ (Xⁿ, Xⁿ⁻¹)`; it is a homotopy inverse of
-`TauCeti.skeletonPairToNeighborhood`. -/
+/-- The radial deformation retraction, as a map of pairs ($`X^n`,
+{forward_lean}`TauCeti.skeletonNeighborhood C n`) ⟶ $`(X^n, X^{n-1})`; it is a homotopy inverse of
+{name}`TauCeti.skeletonPairToNeighborhood`. -/
 def skeletonNeighborhoodToPair (n : ℕ) : skeletonNeighborhoodPair C n ⟶ skeletonPair C n :=
   TopPair.ofInclusionMap _ _ (skeletonNeighborhoodEndpoint C n) fun x hx ↦
     skeletonNeighborhoodEndpoint_mem x hx
@@ -120,8 +128,8 @@ section
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Preadditive A]
   [CategoryWithHomology A] (R : A)
 
-/-- **The inclusion `(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, TauCeti.skeletonNeighborhood C n)` induces isomorphisms
-on relative singular homology** in every degree. -/
+/-- *The inclusion $`(X^n, X^{n-1})` ⟶ ($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`)
+induces isomorphisms on relative singular homology* in every degree. -/
 theorem isIso_singularHomologyMap_skeletonPairToNeighborhood (n k : ℕ) :
     IsIso ((skeletonPair C n).singularHomologyMap (skeletonPairToNeighborhood C n) R k) := by
   refine TopPair.isIso_singularHomologyMap _ (skeletonNeighborhoodToPair C n) ?_ ?_ R k
@@ -130,9 +138,9 @@ theorem isIso_singularHomologyMap_skeletonPairToNeighborhood (n k : ℕ) :
 
 end
 
-/-- **The inclusion `(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, TauCeti.skeletonNeighborhood C n)` induces isomorphisms
-on relative homology with local coefficients**, for every local coefficient system `L` on `Xⁿ` and
-in every degree. -/
+/-- *The inclusion $`(X^n, X^{n-1})` ⟶ ($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`)
+induces isomorphisms on relative homology with local coefficients*, for every local coefficient
+system {lean}`L` on $`X^n` and in every degree. -/
 theorem isIso_twistedHomologyMap_skeletonPairToNeighborhood {R : Type u} [Ring R] (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (skeletonNeighborhoodPair C n).fst) :
     IsIso (TopPair.twistedHomologyMap (skeletonPairToNeighborhood C n) L k) :=
@@ -140,9 +148,9 @@ theorem isIso_twistedHomologyMap_skeletonPairToNeighborhood {R : Type u} [Ring R
     (skeletonNeighborhoodToPair C n) ⟨skeletonPairToNeighborhoodHomotopy C n⟩
     ⟨skeletonNeighborhoodToPairHomotopy C n⟩ k
 
-/-- **The inclusion `(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, TauCeti.skeletonNeighborhood C n)` induces isomorphisms
-on relative cohomology with values in a local system**, for every local coefficient system `L` on
-`Xⁿ` and in every degree. -/
+/-- *The inclusion $`(X^n, X^{n-1})` ⟶ ($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`)
+induces isomorphisms on relative cohomology with values in a local system*, for every local
+coefficient system {lean}`L` on $`X^n` and in every degree. -/
 theorem isIso_directCohomologyMap_skeletonPairToNeighborhood {R : Type u} [Ring R] (n k : ℕ)
     (L : LocalCoefficientSystem.{u, w, max w v} R (skeletonNeighborhoodPair C n).fst) :
     IsIso (TopPair.directCohomologyMap (skeletonPairToNeighborhood C n) L k) :=
@@ -153,8 +161,9 @@ section
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (R : A)
 
-/-- The cellular chain group `Hₙ(Xⁿ, Xⁿ⁻¹)` is the relative singular homology of the pair
-`(Xⁿ, TauCeti.skeletonNeighborhood C n)`, through `TauCeti.skeletonPairToNeighborhood`. -/
+/-- The cellular chain group $`H_n(X^n, X^{n-1})` is the relative singular homology of the pair
+($`X^n`, {forward_lean}`TauCeti.skeletonNeighborhood C n`), through
+{name}`TauCeti.skeletonPairToNeighborhood`. -/
 def cellularChainGroupIsoNeighborhood (n : ℕ) :
     cellularChainGroup C R n ≅ (skeletonNeighborhoodPair C n).singularHomology R n :=
   have := isIso_singularHomologyMap_skeletonPairToNeighborhood C R n n

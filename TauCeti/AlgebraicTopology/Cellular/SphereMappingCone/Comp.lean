@@ -8,31 +8,35 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Naturality
 public import TauCeti.AlgebraicTopology.Cellular.Permutation
 public import TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposing the attaching map of a cell attached to a sphere
 
-For `f : Sᵏ → Sⁿ⁺¹` and a self-map `g` of `Sᵏ`, the map
-`TauCeti.sphereMappingConeCompMap f g : Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹ → Sⁿ⁺¹ ∪_f Dᵏ⁺¹`, `(p, e) ↦ (p, C g e)`,
-is the identity on `Sⁿ⁺¹` and the cone `C g` over `g` on the attached disk. It is cellular
-(`TauCeti.isCellular_sphereMappingConeCompMap`), so its action on homology is read off cellular
-chains: it fixes the cells of `Sⁿ⁺¹`, and on the top cell it acts by the degree of the cone over `g`
-on `(Dᵏ⁺¹, Sᵏ)`, which is the degree `a` of `g`
-(`TauCeti.singularHomologyMap_diskBoundaryPairSphereCone`). Dually, for `n + 1 < k`, it pulls the
-generator `u` of `Hⁿ⁺¹` back to the generator `u'`, and the generator `v` of `Hᵏ⁺¹` back to
-`a • v'`.
+For $`f : S^k \to S^{n+1}` and a self-map $`g` of $`S^k`, the map
+{forward}`TauCeti.sphereMappingConeCompMap` of $`f` and $`g`,
+$`S^{n+1} \cup_{f \circ g} D^{k+1} \to S^{n+1} \cup_f D^{k+1}`,
+$`(p, e) \mapsto (p, C g e)`, is the identity on $`S^{n+1}` and the cone $`C g` over $`g` on the
+attached disk. It is cellular ({forward}`TauCeti.isCellular_sphereMappingConeCompMap`), so its
+action on homology is read off cellular chains: it fixes the cells of $`S^{n+1}`, and on the top
+cell it acts by the degree of the cone over $`g` on $`(D^{k+1}, S^k)`, which is the degree $`a` of
+$`g` ({name}`TauCeti.singularHomologyMap_diskBoundaryPairSphereCone`). Dually, for $`n + 1 < k`, it
+pulls the generator $`u` of $`H^{n+1}` back to the generator $`u'`, and the generator $`v` of
+$`H^{k+1}` back to $`a \cdot v'`.
 
 ## Main declarations
 
-* `TauCeti.isCellular_sphereMappingConeCompMap`: the map `TauCeti.sphereMappingConeCompMap f g` is
-  cellular.
-* `TauCeti.singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeSphereClass`,
-  `TauCeti.singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeTopCellClass`: the
-  action on the cohomology generators.
+* {forward}`TauCeti.isCellular_sphereMappingConeCompMap`: the map
+  {forward}`TauCeti.sphereMappingConeCompMap` of $`f` and $`g` is cellular.
+* {forward}`TauCeti.singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeSphereClass`,
+  {forward}`TauCeti.singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeTopCellClass`:
+  the action on the cohomology generators.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.B (the two-cell complexes used for the Hopf invariant).
 -/
 
@@ -51,7 +55,8 @@ variable {ι : Type} [Fintype ι] {n k : ℕ} (h : Fintype.card ι = n + 1 + 1) 
   (g : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1,
     sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1))
 
-/-- `TauCeti.sphereMappingConeCompMap f g` fixes the characteristic map of a cell of `Sⁿ⁺¹`. -/
+/-- {lean}`TauCeti.sphereMappingConeCompMap f g` fixes the characteristic map of a cell of
+$`S^{n+1}`. -/
 theorem sphereMappingConeCompMap_map_sphereMappingConeSphereCell {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m)
     (y : Fin m → ℝ)
@@ -64,8 +69,8 @@ theorem sphereMappingConeCompMap_map_sphereMappingConeSphereCell {m : ℕ}
   rw [coe_sphereMappingConeCompMap_apply]
   simp only [map_sphereMappingConeSphereCell_apply, ContinuousMap.sphereCone_apply_zero]
 
-/-- On the `(k + 1)`-cell, `TauCeti.sphereMappingConeCompMap f g` is the cone over `g`, read through
-the radial homeomorphism of the characteristic maps. -/
+/-- On the $`(k + 1)`-cell, {lean}`TauCeti.sphereMappingConeCompMap f g` is the cone over {lean}`g`,
+read through the radial homeomorphism of the characteristic maps. -/
 theorem sphereMappingConeCompMap_map_sphereMappingConeTopCell
     (x : EuclideanSpace ℝ (Fin (k + 1))) (hx : ‖x‖ ≤ 1)
     (hxC : letI := sphereMappingConeCWComplex h hk (f.comp g)
@@ -81,8 +86,8 @@ theorem sphereMappingConeCompMap_map_sphereMappingConeTopCell
   simp only [map_sphereMappingConeTopCell, sphereMappingConeTopCellMap_unitBallHomeomorph]
   exact (coe_sphereMappingConeCompMap_apply f g _).trans (sphereMappingConeDiskMap_comp f g hx)
 
-/-- **`TauCeti.sphereMappingConeCompMap f g` is cellular**: it fixes the cells of `Sⁿ⁺¹` and maps
-the open `(k + 1)`-cell into itself. -/
+/-- *{lean}`TauCeti.sphereMappingConeCompMap f g` is cellular*: it fixes the cells of $`S^{n+1}` and
+maps the open $`(k + 1)`-cell into itself. -/
 theorem isCellular_sphereMappingConeCompMap :
     letI := sphereMappingConeCWComplex h hk (f.comp g)
     letI := sphereMappingConeCWComplex h hk f
@@ -110,9 +115,9 @@ theorem isCellular_sphereMappingConeCompMap :
     exact ⟨sphereMappingConeSphereCell h hk f i, y, hy,
       (sphereMappingConeCompMap_map_sphereMappingConeSphereCell h hk f g i y hpC).symm⟩
 
-/-- On the `(k + 1)`-cell, `TauCeti.sphereMappingConeCompMap f g` carries the characteristic pair
-map of the cell in `Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹` to the cone over `g` followed by the characteristic pair
-map of the cell in `Sⁿ⁺¹ ∪_f Dᵏ⁺¹`. -/
+/-- On the $`(k + 1)`-cell, {lean}`TauCeti.sphereMappingConeCompMap f g` carries the characteristic
+pair map of the cell in $`S^{n+1} \cup_{f \circ g} D^{k+1}` to the cone over {lean}`g` followed by
+the characteristic pair map of the cell in $`S^{n+1} \cup_f D^{k+1}`. -/
 theorem characteristicCellPairMap_comp_skeletonPairMap_sphereMappingConeCompMap_top :
     letI := sphereMappingConeCWComplex h hk (f.comp g)
     letI := sphereMappingConeCWComplex h hk f
@@ -136,8 +141,8 @@ theorem characteristicCellPairMap_comp_skeletonPairMap_sphereMappingConeCompMap_
 
 variable (R : Type) [Ring R]
 
-/-- On cellular chains, `TauCeti.sphereMappingConeCompMap f g` fixes the basis vector of a cell of
-`Sⁿ⁺¹`. -/
+/-- On cellular chains, {lean}`TauCeti.sphereMappingConeCompMap f g` fixes the basis vector of a
+cell of $`S^{n+1}`. -/
 theorem cellularChainGroupMap_sphereMappingConeCompMap_sphereMappingConeSphereCell {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) :
     letI := sphereMappingConeCWComplex h hk (f.comp g)
@@ -151,8 +156,8 @@ theorem cellularChainGroupMap_sphereMappingConeCompMap_sphereMappingConeSphereCe
     (isCellular_sphereMappingConeCompMap h hk f g) R
     fun y _ hy ↦ sphereMappingConeCompMap_map_sphereMappingConeSphereCell h hk f g i y hy
 
-/-- On cellular chains, `TauCeti.sphereMappingConeCompMap f g` multiplies the basis vector of the
-`(k + 1)`-cell by the degree of `g`. -/
+/-- On cellular chains, {lean}`TauCeti.sphereMappingConeCompMap f g` multiplies the basis vector of
+the $`(k + 1)`-cell by the degree of {lean}`g`. -/
 theorem cellularChainGroupMap_sphereMappingConeCompMap_sphereMappingConeTopCell {a : ℤ}
     (hg : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) k).obj
       (ModuleCat.of R R)).map (TopCat.ofHom g) = a • 𝟙 _) :
@@ -178,9 +183,10 @@ variable {ι : Type} [Fintype ι] {n k : ℕ} (h : Fintype.card ι = n + 1 + 1) 
     sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1))
   (R : Type) [Ring R]
 
-/-- **`TauCeti.sphereMappingConeCompMap f g` preserves the homology class of the `(n + 1)`-cell**:
-it sends the class corresponding to `r` in `H_{n+1}(Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹; R) ≅ R` to the class
-corresponding to `r` in `H_{n+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`. -/
+/-- *{lean}`TauCeti.sphereMappingConeCompMap f g` preserves the homology class of the
+$`(n + 1)`-cell*: it sends the class corresponding to {lean}`r` in
+$`H_{n+1}(S^{n+1} \cup_{f \circ g} D^{k+1}; R) \cong R` to the class corresponding to {lean}`r` in
+$`H_{n+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`. -/
 theorem map_sphereMappingConeCompMap_sphereMappingConeSingularHomologySphereLinearEquiv_symm
     (r : R) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) (n + 1)).obj
@@ -216,10 +222,10 @@ theorem map_sphereMappingConeCompMap_sphereMappingConeSingularHomologySphereLine
     ← cellularChainGroupMap_sphereMappingConeCompMap_sphereMappingConeSphereCell h hk.le f g R,
     ← map_smul]
 
-/-- **`TauCeti.sphereMappingConeCompMap f g` multiplies the homology class of the `(k + 1)`-cell by
-the degree of `g`**: it sends the class corresponding to `r` in
-`H_{k+1}(Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹; R) ≅ R` to the class corresponding to `a • r` in
-`H_{k+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`, when `g` has degree `a`. -/
+/-- *{lean}`TauCeti.sphereMappingConeCompMap f g` multiplies the homology class of the
+$`(k + 1)`-cell by the degree of {lean}`g`*: it sends the class corresponding to {lean}`r` in
+$`H_{k+1}(S^{n+1} \cup_{f \circ g} D^{k+1}; R) \cong R` to the class corresponding to $`a \cdot r`
+in $`H_{k+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`, when {lean}`g` has degree {lean}`a`. -/
 theorem map_sphereMappingConeCompMap_sphereMappingConeSingularHomologyTopCellLinearEquiv_symm
     {a : ℤ}
     (hg : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) k).obj
@@ -263,8 +269,9 @@ variable {ι : Type} [Fintype ι] {n k : ℕ} (h : Fintype.card ι = n + 1 + 1) 
     sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1))
   (R : Type) [CommRing R]
 
-/-- `TauCeti.sphereMappingConeCompMap f g` pulls the generator of `Hⁿ⁺¹(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R)` back to
-the generator of `Hⁿ⁺¹(Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹; R)`. -/
+/-- {lean}`TauCeti.sphereMappingConeCompMap f g` pulls the generator of
+$`H^{n+1}(S^{n+1} \cup_f D^{k+1}; R)` back to the generator of
+$`H^{n+1}(S^{n+1} \cup_{f \circ g} D^{k+1}; R)`. -/
 theorem singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeSphereClass :
     TopCat.singularCohomologyMap (TopCat.ofHom (sphereMappingConeCompMap f g)) (n + 1)
         (sphereMappingConeSphereClass h hk f R) =
@@ -277,8 +284,9 @@ theorem singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeSphereCl
     map_sphereMappingConeCompMap_sphereMappingConeSingularHomologySphereLinearEquiv_symm,
     singularKronecker_sphereMappingConeSphereClass]
 
-/-- `TauCeti.sphereMappingConeCompMap f g` pulls the generator of `Hᵏ⁺¹(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R)` back to
-`a` times the generator of `Hᵏ⁺¹(Sⁿ⁺¹ ∪_{f ∘ g} Dᵏ⁺¹; R)`, when `g` has degree `a`. -/
+/-- {lean}`TauCeti.sphereMappingConeCompMap f g` pulls the generator of
+$`H^{k+1}(S^{n+1} \cup_f D^{k+1}; R)` back to {lean}`a` times the generator of
+$`H^{k+1}(S^{n+1} \cup_{f \circ g} D^{k+1}; R)`, when {lean}`g` has degree {lean}`a`. -/
 theorem singularCohomologyMap_sphereMappingConeCompMap_sphereMappingConeTopCellClass {a : ℤ}
     (hg : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) k).obj
       (ModuleCat.of R R)).map (TopCat.ofHom g) = a • 𝟙 _) :

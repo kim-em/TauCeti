@@ -7,65 +7,78 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Slant
 public import TauCeti.AlgebraicTopology.Cohomology.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of cross products of degree-one classes and their slant coordinates
 
-Let `X` and `T` be spaces, `k` a commutative ring, and let `α j ∈ H¹(X; k)` and `ν j ∈ H¹(T; k)`
-be two families of classes of degree one indexed by a finite type. Their **cross sum** is
+Let $`X` and $`T` be spaces, $`k` a commutative ring, and let $`\alpha_j \in H^1(X; k)` and
+$`\nu_j \in H^1(T; k)` be two families of classes of degree one indexed by a finite type. Their
+*cross sum* is
 
-`c(α, ν) = ∑ⱼ pr₁^* αⱼ ⌣ pr₂^* νⱼ ∈ H²(X × T; k)`
+$`c(\alpha, \nu) = \sum_j \operatorname{pr}_1^* \alpha_j \smile \operatorname{pr}_2^* \nu_j \in H^2(X \times T; k)`
 
-(`TopCat.singularCrossSum`), the image of `∑ⱼ αⱼ ⊗ νⱼ` under the cross product. When `α` is a basis
-of `H¹(X; ℤ)` and `T` is the Picard torus `H¹(X; ℝ) / H¹(X; ℤ)` of `X` with the dual coordinate
-classes `ν`, this is the Künneth component of type `(1, 1)` of the first Chern class of the
-universal flat line bundle over `X × T` (the Poincaré line), which carries the loop classes of the
-wall-crossing formula for Seiberg–Witten invariants. Only the class is constructed here, not a
-bundle, and the classes `ν` are arbitrary.
+({forward}`TopCat.singularCrossSum`), the image of $`\sum_j \alpha_j \otimes \nu_j` under the cross
+product. When $`\alpha` is a basis of $`H^1(X; \mathbb{Z})` and $`T` is the Picard torus
+$`H^1(X; \mathbb{R}) / H^1(X; \mathbb{Z})` of $`X` with the dual coordinate classes $`\nu`, this is
+the Künneth component of type $`(1, 1)` of the first Chern class of the universal flat line bundle
+over $`X \times T` (the Poincaré line), which carries the loop classes of the wall-crossing formula
+for Seiberg–Witten invariants. Only the class is constructed here, not a bundle, and the classes
+$`\nu` are arbitrary.
 
-Slant products with the homology of `X` turn a class on `X × T` into classes on `T`. For a line
-bundle `U` over `X × T` the slant `c₁(U) / γ` by a loop `γ ∈ H₁(X)` is the loop class
-`ν(γ) ∈ H¹(T)`, and the slant by the class of a point is the point class `μ ∈ H²(T)`. For the
-cross sum these are computed by the Kronecker pairing:
+Slant products with the homology of $`X` turn a class on $`X \times T` into classes on $`T`. For a
+line bundle $`U` over $`X \times T` the slant $`c_1(U) / \gamma` by a loop $`\gamma \in H_1(X)` is
+the loop class $`\nu(\gamma) \in H^1(T)`, and the slant by the class of a point is the point class
+$`\mu \in H^2(T)`. For the cross sum these are computed by the Kronecker pairing:
 
-* `c(α, ν) / γ = ∑ⱼ ⟨αⱼ, γ⟩ νⱼ` for `γ ∈ H₁(X)` (`TopCat.singularSlant_singularCrossSum`): the slant
-  coordinates of `γ` in the classes `ν` are its periods `⟨αⱼ, γ⟩`;
+* $`c(\alpha, \nu) / \gamma = \sum_j \langle\alpha_j, \gamma\rangle \nu_j` for $`\gamma \in H_1(X)`
+  ({forward}`TopCat.singularSlant_singularCrossSum`): the slant coordinates of $`\gamma` in the
+  classes $`\nu` are its periods $`\langle\alpha_j, \gamma\rangle`;
 * the slant by a class of any other degree vanishes
-  (`TopCat.singularSlant_singularCrossSum_of_ne`), in particular the slant by the class of a point
-  (`TopCat.singularSlant_singularHomology₀Section_singularCrossSum`): the cross sum contributes no
-  point class.
+  ({forward}`TopCat.singularSlant_singularCrossSum_of_ne`), in particular the slant by the class of
+  a point ({forward}`TopCat.singularSlant_singularHomology₀Section_singularCrossSum`): the cross sum
+  contributes no point class.
 
-On the two-torus `T² = S¹ × S¹` with its coordinate classes `ν = (pr₁^* θ, pr₂^* θ)`
-(`TauCeti.singularCohomologyTorusFst`, `TauCeti.singularCohomologyTorusSnd`), the loop class of `γ`
-is the class with coordinates `(⟨α₀, γ⟩, ⟨α₁, γ⟩)`
-(`TopCat.singularSlant_singularCrossSum_torus`), and the cup product of two loop classes is the
-determinant of the periods of the two loops,
+On the two-torus $`T^2 = S^1 \times S^1` with its coordinate classes
+$`\nu = (\operatorname{pr}_1^* \theta, \operatorname{pr}_2^* \theta)`
+({name}`TauCeti.singularCohomologyTorusFst`, {name}`TauCeti.singularCohomologyTorusSnd`), the loop
+class of $`\gamma` is the class with coordinates
+$`(\langle\alpha_0, \gamma\rangle, \langle\alpha_1, \gamma\rangle)`
+({forward}`TopCat.singularSlant_singularCrossSum_torus`), and the cup product of two loop classes is
+the determinant of the periods of the two loops,
 
-`ν(γ₀) ⌣ ν(γ₁) = det (⟨αⱼ, γᵢ⟩)ᵢⱼ • (pr₁^* θ ⌣ pr₂^* θ)`
+$`\nu(\gamma_0) \smile \nu(\gamma_1) = \det (\langle\alpha_j, \gamma_i\rangle)_{ij} \cdot (\operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* \theta)`
 
-(`TopCat.singularCup_singularSlant_singularCrossSum_torus`). This is the component of degree two
-(the coefficient of the generator `pr₁^* θ ⌣ pr₂^* θ` of `H²(T²; k)`) of the products of loop
-classes that enter the wall-crossing formula for Seiberg–Witten invariants with loop insertions
-when `b₁(X) = 2`, as for `X = S¹ × Y_φ` with `b₁(Y_φ) = 1` and `α = ([ds], [dt])`
-(`TauCeti.MappingTorus.basisAddCircleProd`).
+({forward}`TopCat.singularCup_singularSlant_singularCrossSum_torus`). This is the component of
+degree two (the coefficient of the generator
+$`\operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* \theta` of $`H^2(T^2; k)`) of the
+products of loop classes that enter the wall-crossing formula for Seiberg–Witten invariants with
+loop insertions when $`b_1(X) = 2`, as for $`X = S^1 \times Y_{\varphi}` with
+$`b_1(Y_{\varphi}) = 1` and $`\alpha = ([ds], [dt])`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.CircleProduct")}`TauCeti.MappingTorus.basisAddCircleProd`).
 
 ## Main definitions
 
-* `TopCat.singularCrossSum`: the class `∑ⱼ pr₁^* αⱼ ⌣ pr₂^* νⱼ ∈ H²(X × T; k)`.
+* {forward}`TopCat.singularCrossSum`: the class
+  $`\sum_j \operatorname{pr}_1^* \alpha_j \smile \operatorname{pr}_2^* \nu_j \in H^2(X \times T; k)`.
 
 ## Main results
 
-* `TopCat.singularSlant_singularCrossSum`: `c(α, ν) / γ = ∑ⱼ ⟨αⱼ, γ⟩ νⱼ`.
-* `TopCat.singularSlant_singularCrossSum_of_ne`: the slant products in degrees other than one
-  vanish.
-* `TopCat.singularCup_singularSlant_singularCrossSum_torus`: on `X × T²`, the cup product of the
-  loop classes of `γ₀` and `γ₁` is `det (⟨αⱼ, γᵢ⟩)` times the generator of `H²(T²; k)`.
+* {forward}`TopCat.singularSlant_singularCrossSum`:
+  $`c(\alpha, \nu) / \gamma = \sum_j \langle\alpha_j, \gamma\rangle \nu_j`.
+* {forward}`TopCat.singularSlant_singularCrossSum_of_ne`: the slant products in degrees other than
+  one vanish.
+* {forward}`TopCat.singularCup_singularSlant_singularCrossSum_torus`: on $`X \times T^2`, the cup
+  product of the loop classes of $`\gamma_0` and $`\gamma_1` is
+  $`\det (\langle\alpha_j, \gamma_i\rangle)` times the generator of $`H^2(T^2; k)`.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1` and the
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1` and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832.
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6 (the slant product).
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6 (the slant product).
 -/
 
 public section
@@ -84,10 +97,12 @@ section CrossSum
 
 variable (X T : TopCat.{w})
 
-/-- **The cross sum** of two families `α j ∈ H¹(X; k)` and `ν j ∈ H¹(T; k)` of classes of
-degree one: `∑ⱼ pr₁^* αⱼ ⌣ pr₂^* νⱼ ∈ H²(X × T; k)`. For a basis `α` of `H¹(X; ℤ)` and the dual
-coordinate classes `ν` of the Picard torus `T` of `X`, it is the Künneth component of type `(1, 1)`
-of the first Chern class of the universal flat line bundle (the Poincaré line) over `X × T`. -/
+/-- *The cross sum* of two families $`\alpha_j \in H^1(X; k)` and $`\nu_j \in H^1(T; k)` of classes
+of degree one:
+$`\sum_j \operatorname{pr}_1^* \alpha_j \smile \operatorname{pr}_2^* \nu_j \in H^2(X \times T; k)`.
+For a basis {lean}`α` of $`H^1(X; \mathbb{Z})` and the dual coordinate classes {lean}`ν` of the
+Picard torus {lean}`T` of {lean}`X`, it is the Künneth component of type $`(1, 1)` of the first
+Chern class of the universal flat line bundle (the Poincaré line) over $`X \times T`. -/
 def singularCrossSum
     (α : ι → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (ν : ι → T.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
@@ -98,7 +113,8 @@ def singularCrossSum
 
 variable {X T}
 
-/-- The cross sum is the sum of the cup products `pr₁^* αⱼ ⌣ pr₂^* νⱼ`. -/
+/-- The cross sum is the sum of the cup products
+$`\operatorname{pr}_1^* \alpha_j \smile \operatorname{pr}_2^* \nu_j`. -/
 lemma singularCrossSum_def
     (α : ι → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (ν : ι → T.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
@@ -107,9 +123,10 @@ lemma singularCrossSum_def
       (TopCat.singularCohomologyMap (snd X T) 1 (ν j)) :=
   (rfl)
 
-/-- **The slant coordinates of a loop**: the slant product of the cross sum `c(α, ν)` by a
-class `γ ∈ H₁(X; k)` is `∑ⱼ ⟨αⱼ, γ⟩ νⱼ`. For the first Chern class of a line bundle over `X × T`
-this slant is the loop class `ν(γ) ∈ H¹(T; k)`. -/
+/-- *The slant coordinates of a loop*: the slant product of the cross sum $`c(\alpha, \nu)` by a
+class $`\gamma \in H_1(X; k)` is $`\sum_j \langle\alpha_j, \gamma\rangle \nu_j`. For the first Chern
+class of a line bundle over $`X \times T` this slant is the loop class $`\nu(\gamma) \in H^1(T; k)`.
+-/
 @[simp]
 theorem singularSlant_singularCrossSum
     (α : ι → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
@@ -121,8 +138,8 @@ theorem singularSlant_singularCrossSum
   simp only [singularCrossSum_def, map_sum, singularSlant_singularCup_singularCohomologyMap_fst_snd,
     singularSlant_singularCross_leftUnitor]
 
-/-- The slant product of the cross sum `c(α, ν) ∈ H²(X × T; k)` by a homology class of `X` of
-degree other than one vanishes. -/
+/-- The slant product of the cross sum $`c(\alpha, \nu) \in H^2(X \times T; k)` by a homology class
+of {lean}`X` of degree other than one vanishes. -/
 theorem singularSlant_singularCrossSum_of_ne
     (α : ι → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (ν : ι → T.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
@@ -133,7 +150,7 @@ theorem singularSlant_singularCrossSum_of_ne
   simp only [singularCrossSum_def, map_sum, singularSlant_singularCup_singularCohomologyMap_fst_snd,
     singularSlant_singularCross_of_ne _ _ _ _ _ _ hp, Finset.sum_const_zero]
 
-/-- **The cross sum has no point class**: its slant product by the class `[x] ∈ H₀(X; k)` of a
+/-- *The cross sum has no point class*: its slant product by the class $`[x] \in H_0(X; k)` of a
 point vanishes. -/
 @[simp]
 theorem singularSlant_singularHomology₀Section_singularCrossSum
@@ -151,9 +168,11 @@ section Torus
 
 variable {X : TopCat.{w}}
 
-/-- **The loop classes of the cross sum on `X × T²`**: for two classes `α₀, α₁ ∈ H¹(X; k)` and
-the coordinate classes `(pr₁^* θ, pr₂^* θ)` of the torus `T² = S¹ × S¹`, the slant product of
-their cross sum by `γ ∈ H₁(X; k)` is the class with coordinates `(⟨α₀, γ⟩, ⟨α₁, γ⟩)`. -/
+/-- *The loop classes of the cross sum on $`X \times T^2`*: for two classes
+$`\alpha_0, \alpha_1 \in H^1(X; k)` and the coordinate classes
+$`(\operatorname{pr}_1^* \theta, \operatorname{pr}_2^* \theta)` of the torus
+$`T^2 = S^1 \times S^1`, the slant product of their cross sum by $`\gamma \in H_1(X; k)` is the
+class with coordinates $`(\langle\alpha_0, \gamma\rangle, \langle\alpha_1, \gamma\rangle)`. -/
 theorem singularSlant_singularCrossSum_torus
     (α : Fin 2 → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (γ : ((singularHomologyFunctor (ModuleCat.{w} k) 1).obj (𝟙_ (ModuleCat.{w} k))).obj X) :
@@ -167,11 +186,13 @@ theorem singularSlant_singularCrossSum_torus
     TauCeti.singularCohomologyTorusOneEquiv_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_zero]
 
-/-- **The product of two loop classes is the determinant of their periods.** For two classes
-`α₀, α₁ ∈ H¹(X; k)` and the coordinate classes `(pr₁^* θ, pr₂^* θ)` of the torus `T² = S¹ × S¹`,
-the cup product of the slant products of their cross sum by two classes `γ₀, γ₁ ∈ H₁(X; k)` is
-`det (⟨αⱼ, γᵢ⟩)ᵢⱼ` times the generator `pr₁^* θ ⌣ pr₂^* θ` of `H²(T²; k)`
-(`TauCeti.singularCohomologyTorusTwoEquiv`). -/
+/-- *The product of two loop classes is the determinant of their periods.* For two classes
+$`\alpha_0, \alpha_1 \in H^1(X; k)` and the coordinate classes
+$`(\operatorname{pr}_1^* \theta, \operatorname{pr}_2^* \theta)` of the torus
+$`T^2 = S^1 \times S^1`, the cup product of the slant products of their cross sum by two classes
+$`\gamma_0, \gamma_1 \in H_1(X; k)` is $`\det (\langle\alpha_j, \gamma_i\rangle)_{ij}` times the
+generator $`\operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* \theta` of $`H^2(T^2; k)`
+({name}`TauCeti.singularCohomologyTorusTwoEquiv`). -/
 theorem singularCup_singularSlant_singularCrossSum_torus
     (α : Fin 2 → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (γ : Fin 2 → ((singularHomologyFunctor (ModuleCat.{w} k) 1).obj

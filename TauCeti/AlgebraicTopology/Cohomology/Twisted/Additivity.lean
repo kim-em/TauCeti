@@ -11,24 +11,26 @@ public import TauCeti.Algebra.Homology.ShortComplex.Limit
 public import TauCeti.Algebra.Category.ModuleCat.AB
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 
+set_option doc.verso true
+
 /-!
 # Additivity of singular cohomology with local coefficients
 
-For a local coefficient system `L` on a disjoint union, the twisted cochain complex is the
+For a local coefficient system $`L` on a disjoint union, the twisted cochain complex is the
 product of the cochain complexes of the summands, with the restricted systems. Products of
 modules are exact, so this remains a product after taking cohomology, in every degree. The
 projections in both statements are the maps induced by the inclusions of the summands.
 
-Here twisted cochains take values in a module `M`: they are `Hom(C_*(-; L), M)`, so the local
-cohomology coefficients are the dual of `L` with values in `M`.
+Here twisted cochains take values in a module $`M`: they are $`\operatorname{Hom}(C_*(-; L), M)`, so
+the local cohomology coefficients are the dual of $`L` with values in $`M`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 3.1 and 3.H.
+* A. Hatcher, _Algebraic Topology_, Sections 3.1 and 3.H.
 
 The proof follows the ordinary additivity construction in
-`TauCeti.AlgebraicTopology.Cohomology.Additivity.Basic`, using the twisted chain coproduct
-and Mathlib's preservation of products by the contravariant linear Yoneda functor.
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.Additivity.Basic`, using the twisted chain
+coproduct and Mathlib's preservation of products by the contravariant linear Yoneda functor.
 -/
 
 public section

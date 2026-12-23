@@ -10,15 +10,19 @@ public import TauCeti.RepresentationTheory.Rep.HomologicalComplex
 public import TauCeti.AlgebraicTopology.Cellular.Permutation
 public import TauCeti.AlgebraicTopology.Cellular.Augmentation
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.OrderedChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular and ordered chains of Milnor's join
 
-The cellular chains of `universalGSpace G`, with its simplicial CW structure, are the
-underlying complex of the ordered-chain resolution `universalGSpaceResolution`. The comparison
-sends the cellular basis vector of an `n`-simplex to that simplex multiplied by the unit
-`realizationChainScale k n`. These dimension-dependent units account for the orientations of
-the disks used in the cellular construction.
+The cellular chains of {forward_lean (ns := TauCeti)}`universalGSpace G`, with its simplicial CW
+structure, are the underlying complex of the ordered-chain resolution
+{forward_lean (ns := TauCeti)}`universalGSpaceResolution`. The comparison sends the cellular basis
+vector of an $`n`-simplex to that simplex multiplied by the unit
+$`\operatorname{realizationChainScale}(k, n)`. These dimension-dependent units account for the
+orientations of the disks used in the cellular construction.
 
 The comparison intertwines actual translations of the space, acting on relative homology of
 successive skeleta, with the permutation action on ordered simplices. Thus the ordered-chain
@@ -26,14 +30,15 @@ resolution uses the geometric deck action, not merely an abstract action on an i
 complex of modules. In degree zero it also preserves the cellular augmentation.
 
 The chain isomorphism composes the general simplicial comparison
-`cellularChainComplexRealizationIso` with the permutation-coordinate identification
-`universalGSpaceChainComplexForget₂Iso`; no cellular incidence calculation is repeated here.
+{name}`TauCeti.cellularChainComplexRealizationIso` with the permutation-coordinate identification
+{forward_lean (ns := TauCeti)}`universalGSpaceChainComplexForget₂Iso`; no cellular incidence
+calculation is repeated here.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Section I.4.
-* A. Hatcher, *Algebraic Topology*, Section 2.2.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Section I.4.
+* A. Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section
@@ -50,8 +55,8 @@ attribute [local instance] universalGSpaceVertexOrder
 
 variable (k : Type u) [Ring k] (G : Type u) [Group G]
 
-/-- Cellular chains in degree `n` of Milnor's join, expressed in permutation coordinates.
-A cellular basis vector is multiplied by `realizationChainScale k n`. -/
+/-- Cellular chains in degree {lean}`n` of Milnor's join, expressed in permutation coordinates.
+A cellular basis vector is multiplied by {lean}`realizationChainScale k n`. -/
 def universalGSpaceCellularChainLinearEquiv (n : ℕ) :
     (cellularChainGroup (univ : Set (universalGSpace G)) (ModuleCat.of k k) n : ModuleCat k) ≃ₗ[k]
       Rep.ofMulAction k G ((indexedJoin fun _ : ℕ => G).RealizationCell n) :=
@@ -60,7 +65,7 @@ def universalGSpaceCellularChainLinearEquiv (n : ℕ) :
 
 /-- The comparison sends a cellular basis vector to the corresponding simplex, scaled by the
 orientation unit in its dimension. This is not a simp lemma because
-`cellularChainBasis_apply` unfolds its left-hand side first. -/
+{name}`cellularChainBasis_apply` unfolds its left-hand side first. -/
 theorem universalGSpaceCellularChainLinearEquiv_cellularChainBasis {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) :
     universalGSpaceCellularChainLinearEquiv k G n
@@ -71,8 +76,8 @@ theorem universalGSpaceCellularChainLinearEquiv_cellularChainBasis {n : ℕ}
     cellularChainRealizationLinearEquiv_cellularChainBasis,
     MonoidAlgebra.coeffLinearEquiv_symm_apply, MonoidAlgebra.ofCoeff_single]
 
-/-- The inverse comparison sends a simplex with coefficient `r` to `r * sₙ⁻¹` times its
-cellular basis vector, where `sₙ = realizationChainScale k n`. -/
+/-- The inverse comparison sends a simplex with coefficient {lean}`r` to $`r \cdot s_n^{-1}` times
+its cellular basis vector, where $`s_n = \operatorname{realizationChainScale}(k, n)`. -/
 @[simp]
 theorem universalGSpaceCellularChainLinearEquiv_symm_single {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) (r : k) :
@@ -151,7 +156,7 @@ theorem universalGSpaceCellularChainComplexIso_hom_f_apply (n : ℕ)
   exact ConcreteCategory.congr_hom (universalGSpaceCellularChainComplexIso_hom_f k G n) x
 
 /-- The cellular comparison preserves augmentation: in degree zero both augmentations send
-each vertex to `1`. -/
+each vertex to $`1`. -/
 @[reassoc]
 theorem universalGSpaceCellularChainLinearEquiv_comp_permutationAugmentation :
     (universalGSpaceCellularChainLinearEquiv k G 0).toModuleIso.hom ≫

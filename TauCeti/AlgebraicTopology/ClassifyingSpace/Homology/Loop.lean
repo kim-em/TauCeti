@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Homology.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.EilenbergMacLane
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.LiftedLoop
 
+set_option doc.verso true
+
 /-!
 # Lifted representatives of loop classes in group homology
 

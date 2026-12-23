@@ -9,43 +9,51 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Basic
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Covering
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Milnor's classifying space is a `K(G, 1)`
+# Milnor's classifying space is a $`K(G, 1)`
 
-The orbit map `classifyingSpaceProj G` from Milnor's countable join to `classifyingSpace G` is a
-quotient covering map for `G` whose total space is simply connected with vanishing higher homotopy
-groups. So `classifyingSpace G` is an Eilenberg--Mac Lane space of type `K(G, 1)`, for every group
-`G`, with no finiteness, countability or presentation hypothesis.
+The orbit map $`\operatorname{classifyingSpaceProj}(G)` from Milnor's countable join to
+$`\operatorname{classifyingSpace}(G)` is a quotient covering map for $`G` whose total space is
+simply connected with vanishing higher homotopy groups. So $`\operatorname{classifyingSpace}(G)` is
+an Eilenberg--Mac Lane space of type $`K(G, 1)`, for every group $`G`, with no finiteness,
+countability or presentation hypothesis.
 
-## The direction of the identification of `π₁`
+## The direction of the identification of $`\pi_1`
 
-Mathlib's `IsQuotientCoveringMap.fundamentalGroupEquiv` identifies the fundamental group of the
-base of a simply connected quotient covering map with the *opposite* of the acting group: a loop
-`γ` goes to `op g` when its lift starting at the chosen point `e` ends at `g • e`. Here this is
-composed with the inverse of `MulEquiv.inv' G : G ≃* Gᵐᵒᵖ`, so
-`classifyingSpaceFundamentalGroupMulEquiv G` sends a loop at the base point to `g` exactly when
-its lift starting at the vertex `⟨0, 1⟩` ends at the vertex `⟨0, g⁻¹⟩`.
+Mathlib's {name}`IsQuotientCoveringMap.fundamentalGroupEquiv` identifies the fundamental group of
+the base of a simply connected quotient covering map with the _opposite_ of the acting group: a loop
+$`\gamma` goes to $`\operatorname{op} g` when its lift starting at the chosen point $`e` ends at
+$`g \cdot e`. Here this is composed with the inverse of
+{name}`MulEquiv.inv'` applied to $`G`, a multiplicative isomorphism
+$`G \simeq_{*} G^{\mathrm{mop}}`, so
+{forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv` applied to $`G` sends a loop at the base
+point to $`g` exactly when its lift starting at the vertex $`\langle0, 1\rangle` ends at the vertex
+$`\langle0, g^{-1}\rangle`.
 
 ## Main definitions
 
-* `TauCeti.classifyingSpaceFundamentalGroupMulEquiv`: the isomorphism `π₁(BG) ≃* G`.
-* `TauCeti.universalGSpaceHomeomorphUniversalCover`: the pointed homeomorphism over the
+* {forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv`: the isomorphism
+  $`\pi_1(BG) \simeq_{*} G`.
+* {forward}`TauCeti.universalGSpaceHomeomorphUniversalCover`: the pointed homeomorphism over the
   classifying space between the countable join and the based-path universal cover.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff`: the direction of the
+* {forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff`: the direction of the
   identification, through the monodromy of the orbit map.
-* `TauCeti.isEilenbergMacLaneSpaceOne_classifyingSpace`: **the classifying space is a
-  `K(G, 1)`**.
-* `TauCeti.exists_isEilenbergMacLaneSpaceOne`: **every group has a `K(G, 1)`**, which moreover
-  satisfies the standing hypotheses of covering-space theory.
+* {forward}`TauCeti.isEilenbergMacLaneSpaceOne_classifyingSpace`: *the classifying space is a
+  $`K(G, 1)`*.
+* {forward}`TauCeti.exists_isEilenbergMacLaneSpaceOne`: *every group has a $`K(G, 1)`*, which
+  moreover satisfies the standing hypotheses of covering-space theory.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B.
 -/
 
 public section
@@ -61,9 +69,10 @@ universe u
 
 variable (G : Type u) [Group G]
 
-/-- **The fundamental group of the classifying space is `G`.** A loop at the base point goes to
-`g` exactly when its lift starting at the vertex `⟨0, 1⟩` of the countable join ends at the vertex
-`⟨0, g⁻¹⟩`; see `classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff`. -/
+/-- *The fundamental group of the classifying space is {lean}`G`.* A loop at the base point goes to
+$`g` exactly when its lift starting at the vertex $`\langle0, 1\rangle` of the countable join ends
+at the vertex $`\langle0, g^{-1}\rangle`; see
+{forward}`classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff`. -/
 def classifyingSpaceFundamentalGroupMulEquiv :
     FundamentalGroup (classifyingSpace G) (classifyingSpaceBasepoint G) ≃* G :=
   ((isQuotientCoveringMap_classifyingSpaceProj G).fundamentalGroupEquiv
@@ -72,8 +81,9 @@ def classifyingSpaceFundamentalGroupMulEquiv :
 
 variable {G}
 
-/-- A loop at the base point of the classifying space corresponds to `g` exactly when its
-monodromy carries the vertex `⟨0, 1⟩` of the countable join to the vertex `⟨0, g⁻¹⟩`. -/
+/-- A loop at the base point of the classifying space corresponds to {lean}`g` exactly when its
+monodromy carries the vertex $`\langle0, 1\rangle` of the countable join to the vertex
+$`\langle0, g^{-1}\rangle`. -/
 theorem classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff
     {γ : FundamentalGroup (classifyingSpace G) (classifyingSpaceBasepoint G)} {g : G} :
     classifyingSpaceFundamentalGroupMulEquiv G γ = g ↔
@@ -86,8 +96,9 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_apply_eq_iff
   -- `fundamentalGroupEquiv` is `MulEquiv.ofBijective` of `fundamentalGroupToMulOpposite`.
   exact (IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_iff _).trans eq_comm
 
-/-- A loop at the base point of the classifying space whose lift starting at the vertex `⟨0, 1⟩`
-of the countable join ends at the vertex `⟨0, g⁻¹⟩` corresponds to `g`. -/
+/-- A loop at the base point of the classifying space whose lift starting at the vertex
+$`\langle0, 1\rangle` of the countable join ends at the vertex $`\langle0, g^{-1}\rangle`
+corresponds to {lean}`g`. -/
 theorem classifyingSpaceFundamentalGroupMulEquiv_apply_mk_eq
     {γ : Path (classifyingSpaceBasepoint G) (classifyingSpaceBasepoint G)}
     {Γ : C(I, universalGSpace G)} {g : G} (hΓ : classifyingSpaceProj G ∘ Γ = γ)
@@ -99,8 +110,8 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_apply_mk_eq
 
 variable (G)
 
-/-- **Milnor's classifying space is a `K(G, 1)`**: it is path-connected, its higher homotopy
-groups vanish, and its fundamental group is `G`. -/
+/-- *Milnor's classifying space is a $`K(G, 1)`*: it is path-connected, its higher homotopy
+groups vanish, and its fundamental group is {lean}`G`. -/
 theorem isEilenbergMacLaneSpaceOne_classifyingSpace :
     IsEilenbergMacLaneSpaceOne G (classifyingSpace G) (classifyingSpaceBasepoint G) :=
   (isQuotientCoveringMap_classifyingSpaceProj G).isEilenbergMacLaneSpaceOne
@@ -114,7 +125,7 @@ theorem subsingleton_homotopyGroup_classifyingSpace (n : ℕ) (x : classifyingSp
   ((isEilenbergMacLaneSpaceOne_classifyingSpace G).isAspherical.of_basepoint x)
     |>.subsingleton_homotopyGroup n
 
-/-- **Every group has a `K(G, 1)`**, in its own universe, satisfying the standing hypotheses of
+/-- *Every group has a $`K(G, 1)`*, in its own universe, satisfying the standing hypotheses of
 covering-space theory: local path-connectedness and semilocal simple connectivity. No hypothesis
 on the group is needed. -/
 theorem exists_isEilenbergMacLaneSpaceOne :
@@ -123,9 +134,9 @@ theorem exists_isEilenbergMacLaneSpaceOne :
   ⟨classifyingSpace G, inferInstance, classifyingSpaceBasepoint G, inferInstance, inferInstance,
     isEilenbergMacLaneSpaceOne_classifyingSpace G⟩
 
-/-- **The countable join is the universal cover of the classifying space.** The pointed
-homeomorphism over `classifyingSpace G` from the countable join, based at the vertex `⟨0, 1⟩`, to
-the based-path universal cover, based at the class of the constant path. -/
+/-- *The countable join is the universal cover of the classifying space.* The pointed homeomorphism
+over {lean}`classifyingSpace G` from the countable join, based at the vertex $`\langle0, 1\rangle`,
+to the based-path universal cover, based at the class of the constant path. -/
 def universalGSpaceHomeomorphUniversalCover :
     universalGSpace G ≃ₜ UniversalCover (classifyingSpaceBasepoint G) :=
   IsCoveringMap.totalSpaceHomeomorphOfRangeEq

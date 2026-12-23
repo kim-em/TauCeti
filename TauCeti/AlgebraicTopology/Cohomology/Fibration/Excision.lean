@@ -7,56 +7,61 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cup products of preimages of subcomplexes under a Serre fibration
 
-Let `p : E ⟶ B` be a Serre fibration and `A₁`, `A₂` subcomplexes of a relative CW complex
-`C ⊆ B`. The preimages `p⁻¹(A₁)` and `p⁻¹(A₂)` are in general not open in their union, so the
-small-chain theorem does not apply to them. They still form an excisive couple: the chains
-`C(p⁻¹(A₁)) + C(p⁻¹(A₂))` of the singular simplices lying in one of them include into the singular
-chains of `p⁻¹(A₁ ∪ A₂)` by a chain homotopy equivalence, with projective chain coefficients
-(`TauCeti.TopCat.homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_preimage_sup`).
-Applying `Hom(-, M)`, restricting the cochains of `E` relative to `p⁻¹(A₁ ∪ A₂)` to the cochains
-of `E` relative to the singular simplices lying in `p⁻¹(A₁)` or in `p⁻¹(A₂)` is a
-quasi-isomorphism
-(`TauCeti.TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup`).
+Let $`p : E \longrightarrow B` be a Serre fibration and $`A_1`, $`A_2` subcomplexes of a relative CW
+complex $`C \subseteq B`. The preimages $`p^{-1}(A_1)` and $`p^{-1}(A_2)` are in general not open in
+their union, so the small-chain theorem does not apply to them. They still form an excisive couple:
+the chains $`C(p^{-1}(A_1)) + C(p^{-1}(A_2))` of the singular simplices lying in one of them include
+into the singular chains of $`p^{-1}(A_1 \cup A_2)` by a chain homotopy equivalence, with projective
+chain coefficients
+({name}`TauCeti.TopCat.homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_preimage_sup`).
+Applying $`\operatorname{Hom}(-, M)`, restricting the cochains of $`E` relative to
+$`p^{-1}(A_1 \cup A_2)` to the cochains of $`E` relative to the singular simplices lying in
+$`p^{-1}(A_1)` or in $`p^{-1}(A_2)` is a quasi-isomorphism
+({forward}`TauCeti.TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup`).
 
-This is the hypothesis of the relative cup product `TopCat.singularRelativeCup`, which therefore
-gives the products
+This is the hypothesis of the relative cup product {name}`TopCat.singularRelativeCup`, which
+therefore gives the products
 
-`Hⁱ(E, p⁻¹(A₁)) × Hʲ(E, p⁻¹(A₂)) ⟶ Hⁿ(E, p⁻¹(A₁) ∪ p⁻¹(A₂))`, `i + j = n`,
+$`H^i(E, p^{-1}(A_1)) \times H^j(E, p^{-1}(A_2)) \longrightarrow H^n(E, p^{-1}(A_1) \cup p^{-1}(A_2))`,
+$`i + j = n`,
 
 for every pairing of coefficients, with projective chain coefficients in the target, such as the
 ground ring. The products of a Serre spectral sequence are built from relative products of this
 kind on the preimages of subcomplexes of the base. Two consequences on absolute cohomology:
 
-* the cup product of a class of `Hⁱ(E)` vanishing on `p⁻¹(A₁)` and a class of `Hʲ(E)` vanishing on
-  `p⁻¹(A₂)` vanishes on `p⁻¹(A₁) ∪ p⁻¹(A₂)`, being the image of a class of
-  `Hⁿ(E, p⁻¹(A₁) ∪ p⁻¹(A₂))`
-  (`TauCeti.TopCat.singularCup_mem_range_singularCohomologyπ_preimage_sup`);
-* if `A₁` and `A₂` cover `B`, such a cup product is `0`
-  (`TauCeti.TopCat.singularCup_eq_zero_of_preimage_union_eq_univ`), the fibred form of the vanishing
-  of cup products of classes restricting to `0` on the two sets of an excisive cover
-  (`TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`).
+* the cup product of a class of $`H^i(E)` vanishing on $`p^{-1}(A_1)` and a class of $`H^j(E)`
+  vanishing on $`p^{-1}(A_2)` vanishes on $`p^{-1}(A_1) \cup p^{-1}(A_2)`, being the image of a
+  class of $`H^n(E, p^{-1}(A_1) \cup p^{-1}(A_2))`
+  ({forward}`TauCeti.TopCat.singularCup_mem_range_singularCohomologyπ_preimage_sup`);
+* if $`A_1` and $`A_2` cover $`B`, such a cup product is $`0`
+  ({forward}`TauCeti.TopCat.singularCup_eq_zero_of_preimage_union_eq_univ`), the fibred form of the
+  vanishing of cup products of classes restricting to $`0` on the two sets of an excisive cover
+  ({name}`TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`).
 
 ## Main results
 
-* `TauCeti.TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup`: the
-  preimages of two subcomplexes under a Serre fibration are an excisive couple for cochains with
+* {forward}`TauCeti.TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup`:
+  the preimages of two subcomplexes under a Serre fibration are an excisive couple for cochains with
   projective chain coefficients.
-* `TauCeti.TopCat.singularCup_mem_range_singularCohomologyπ_preimage_sup`: cup products of classes
-  vanishing on the two preimages vanish on their union.
-* `TauCeti.TopCat.singularCup_eq_zero_of_preimage_union_eq_univ`: they are zero when the two
-  subcomplexes cover the base.
+* {forward}`TauCeti.TopCat.singularCup_mem_range_singularCohomologyπ_preimage_sup`: cup products of
+  classes vanishing on the two preimages vanish on their union.
+* {forward}`TauCeti.TopCat.singularCup_eq_zero_of_preimage_union_eq_univ`: they are zero when the
+  two subcomplexes cover the base.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw-Hill, 1966, Chapter 4, Section 6, excisive couples,
+* E. H. Spanier, _Algebraic Topology_, McGraw-Hill, 1966, Chapter 4, Section 6, excisive couples,
   and Chapter 5, Section 6, the relative cup product of an excisive couple.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, relative cup products.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 5, the multiplicative structure of the Serre spectral sequence.
 -/
 
@@ -70,12 +75,13 @@ namespace TauCeti.TopCat
 
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelCWComplex C D]
 
-/-- **Preimages of two subcomplexes under a Serre fibration are an excisive couple for cochains.**
-Let `p : E ⟶ B` be a Serre fibration and `A₁`, `A₂` subcomplexes of a relative CW complex
-`C ⊆ B`. With coefficients in a projective module `R`, restricting the cochains of `E` relative to
-`p⁻¹(A₁) ∪ p⁻¹(A₂)`, with values in any module `M`, to the cochains of `E` relative to its singular
-simplices lying in `p⁻¹(A₁)` or in `p⁻¹(A₂)` is a quasi-isomorphism. This is the hypothesis of the
-relative cup product `TopCat.singularRelativeCup` for the couple `p⁻¹(A₁)`, `p⁻¹(A₂)`. -/
+/-- *Preimages of two subcomplexes under a Serre fibration are an excisive couple for cochains.* Let
+$`p : E \longrightarrow B` be a Serre fibration and {lean}`A₁`, {lean}`A₂` subcomplexes of a
+relative CW complex $`C \subseteq B`. With coefficients in a projective module {lean}`R`,
+restricting the cochains of {lean}`E` relative to $`p^{-1}(A_1) \cup p^{-1}(A_2)`, with values in
+any module {lean}`M`, to the cochains of {lean}`E` relative to its singular simplices lying in
+$`p^{-1}(A_1)` or in $`p^{-1}(A_2)` is a quasi-isomorphism. This is the hypothesis of the relative
+cup product {name}`TopCat.singularRelativeCup` for the couple $`p^{-1}(A_1)`, $`p^{-1}(A_2)`. -/
 theorem quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup
     (hp : serreFibrations p) (A₁ A₂ : Subcomplex C) {A : Type v} [Ring A] (R : ModuleCat.{u} A)
     [Projective R] (k : Type*) [Ring k] [Linear k (ModuleCat.{u} A)] (M : ModuleCat.{u} A) :
@@ -93,11 +99,12 @@ section Cup
 variable {K : Type u} [CommRing K] (k : Type*) [CommRing k] [Linear k (ModuleCat.{u} K)]
   [MonoidalLinear k (ModuleCat.{u} K)] {R S T M N L : ModuleCat.{u} K} [Projective T]
 
-/-- **Cup products of classes vanishing on the preimages of two subcomplexes.** Let `p : E ⟶ B` be a
-Serre fibration and `A₁`, `A₂` subcomplexes of a relative CW complex `C ⊆ B`. If `x ∈ Hⁱ(E)` comes
-from `Hⁱ(E, p⁻¹(A₁))` and `y ∈ Hʲ(E)` comes from `Hʲ(E, p⁻¹(A₂))`, then their cup product, with
-projective chain coefficients `T`, comes from `Hⁿ(E, p⁻¹(A₁) ∪ p⁻¹(A₂))`: it is the image of their
-relative cup product `TopCat.singularRelativeCup`. -/
+/-- *Cup products of classes vanishing on the preimages of two subcomplexes.* Let
+$`p : E \longrightarrow B` be a Serre fibration and {lean}`A₁`, {lean}`A₂` subcomplexes of a
+relative CW complex $`C \subseteq B`. If $`x \in H^i(E)` comes from $`H^i(E, p^{-1}(A_1))` and
+$`y \in H^j(E)` comes from $`H^j(E, p^{-1}(A_2))`, then their cup product, with projective chain
+coefficients {lean}`T`, comes from $`H^n(E, p^{-1}(A_1) \cup p^{-1}(A_2))`: it is the image of their
+relative cup product {name}`TopCat.singularRelativeCup`. -/
 theorem singularCup_mem_range_singularCohomologyπ_preimage_sup (hp : serreFibrations p)
     (A₁ A₂ : Subcomplex C) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {i j n : ℕ} (h : i + j = n)
     {x : E.singularCohomology R k M i} {y : E.singularCohomology S k N j}
@@ -109,10 +116,11 @@ theorem singularCup_mem_range_singularCohomologyπ_preimage_sup (hp : serreFibra
     (quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_preimage_sup hp A₁ A₂ T k L) h
     hx hy
 
-/-- **Cup products of classes vanishing over a cover by two subcomplexes are zero.** Let
-`p : E ⟶ B` be a Serre fibration and `A₁`, `A₂` subcomplexes of a relative CW complex `C ⊆ B`
-which cover `B`. If `x ∈ Hⁱ(E)` restricts to `0` on `p⁻¹(A₁)` and `y ∈ Hʲ(E)` restricts to `0` on
-`p⁻¹(A₂)`, then `x ⌣ y = 0`, with projective chain coefficients `T` in the product. -/
+/-- *Cup products of classes vanishing over a cover by two subcomplexes are zero.* Let
+$`p : E \longrightarrow B` be a Serre fibration and {lean}`A₁`, {lean}`A₂` subcomplexes of a
+relative CW complex $`C \subseteq B` which cover {lean}`B`. If $`x \in H^i(E)` restricts to $`0` on
+$`p^{-1}(A_1)` and $`y \in H^j(E)` restricts to $`0` on $`p^{-1}(A_2)`, then $`x \smile y = 0`, with
+projective chain coefficients {lean}`T` in the product. -/
 theorem singularCup_eq_zero_of_preimage_union_eq_univ (hp : serreFibrations p)
     {A₁ A₂ : Subcomplex C} (hA : (A₁ : Set B) ∪ A₂ = Set.univ) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {i j n : ℕ} (h : i + j = n) {x : E.singularCohomology R k M i}

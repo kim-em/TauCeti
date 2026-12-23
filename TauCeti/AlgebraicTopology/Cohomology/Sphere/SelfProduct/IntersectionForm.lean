@@ -9,71 +9,75 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Inters
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The intersection form of a product of two `2`-spheres
+# The intersection form of a product of two $`2`-spheres
 
-Let `M` and `N` be closed oriented surfaces homeomorphic to the `2`-sphere, such as the Riemann
-sphere `OnePoint ℂ` with the orientation of its complex structure, and give `M × N` the product
-orientation, `M` first (`TauCeti.HomologicalOrientation.prod`). This file computes the
-intersection form of the four-manifold `M × N`
-(`TauCeti.HomologicalOrientation.intersectionForm`) on the classes of the two rulings,
+Let $`M` and $`N` be closed oriented surfaces homeomorphic to the $`2`-sphere, such as the Riemann
+sphere {lean}`OnePoint ℂ` with the orientation of its complex structure, and give $`M \times N` the
+product orientation, $`M` first ({name}`TauCeti.HomologicalOrientation.prod`). This file computes
+the intersection form of the four-manifold $`M \times N`
+({name}`TauCeti.HomologicalOrientation.intersectionForm`) on the classes of the two rulings,
 
-`A = [M × {q}]`, the image of the fundamental class of `M` under `x ↦ (x, q)`, and
-`B = [{p} × N]`, the image of the fundamental class of `N` under `y ↦ (p, y)`:
+$`A = [M \times \{q\}]`, the image of the fundamental class of $`M` under $`x \mapsto (x, q)`, and
+$`B = [\{p\} \times N]`, the image of the fundamental class of $`N` under $`y \mapsto (p, y)`:
 
-* `A · A' = 0` for the classes `A`, `A'` of any two horizontal slices
-  (`TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const`),
-  and likewise `B · B' = 0`
-  (`TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk`);
-* `A · B = 1`
-  (`TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk`);
-* every class `y ∈ H₂(M × N; ℤ)` is `y = (B · y) A + (A · y) B`
-  (`TauCeti.HomologicalOrientation.eq_intersectionForm_prod_smul_mapFundamentalClass_add_smul`),
-  so `A` and `B` span `H₂(M × N; ℤ)` and the intersection form is the hyperbolic plane in them.
+* $`A \cdot A' = 0` for the classes $`A`, $`A'` of any two horizontal slices
+  ({name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const)}`intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const`),
+  and likewise $`B \cdot B' = 0` ({name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk)}`intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk`);
+* $`A \cdot B = 1` ({name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk)}`intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk`);
+* every class $`y \in H_2(M \times N; \mathbb{Z})` is $`y = (B \cdot y) A + (A \cdot y) B`
+  ({forward}`TauCeti.HomologicalOrientation.eq_intersectionForm_prod_smul_mapFundamentalClass_add_smul`),
+  so $`A` and $`B` span $`H_2(M \times N; \mathbb{Z})` and the intersection form is the hyperbolic
+  plane in them.
 
 Two distinct leaves of one ruling are disjoint, and a leaf of one ruling meets a leaf of the other
 transversally in one point; these are the homological counterparts of those two facts, the
 intersection numbers with which Gromov's analysis of the pseudoholomorphic spheres in the two ruling
-classes of `S² × S²` starts. The values hold for all orientations of `M` and `N` and all
-homeomorphisms with the sphere: a homeomorphism `h` of a closed connected oriented manifold with
-the standard sphere carries its fundamental class to the standard generator `γ` or to `-γ`
-(`TauCeti.HomologicalOrientation.map_intFundamentalClass_eq_or_eq_neg`), and the two signs cancel in
-`A · B`.
+classes of $`S^2 \times S^2` starts. The values hold for all orientations of $`M` and $`N` and all
+homeomorphisms with the sphere: a homeomorphism $`h` of a closed connected oriented manifold with
+the standard sphere carries its fundamental class to the standard generator $`\gamma` or to
+$`-\gamma` ({name}`TauCeti.HomologicalOrientation.map_intFundamentalClass_eq_or_eq_neg`), and the
+two signs cancel in $`A \cdot B`.
 
 The proof transports the computation of the cup pairing of the product of two standard spheres
-(`TauCeti.singularCohomologySphereSelfProdBasis`,
-`TauCeti.toMatrix_singularCupPairing_sphereSelfProd`) along the homeomorphism `h₁ × h₂`. The
-pullbacks `e₀`, `e₁` of the two factor classes form a basis of `H²(M × N; ℤ)`, so their
-Poincaré duals `a₀`, `a₁` span `H₂(M × N; ℤ)`. Since the fundamental class of `M × N` is the cross
-product `[M] × [N]` (`TauCeti.HomologicalOrientation.intFundamentalClass_prod`), the cup pairing
-gives `aᵢ · aᵢ = 0` and `a₀ · a₁ = σ = ±1`. Evaluating `e₀` and `e₁` on `A` and `B` gives
-`A = ±a₁` and `B = ±a₀`.
+({name}`TauCeti.singularCohomologySphereSelfProdBasis`,
+{name}`TauCeti.toMatrix_singularCupPairing_sphereSelfProd`) along the homeomorphism
+$`h_1 \times h_2`. The pullbacks $`e_0`, $`e_1` of the two factor classes form a basis of
+$`H^2(M \times N; \mathbb{Z})`, so their Poincaré duals $`a_0`, $`a_1` span
+$`H_2(M \times N; \mathbb{Z})`. Since the fundamental class of $`M \times N` is the cross product
+$`[M] \times [N]` ({name}`TauCeti.HomologicalOrientation.intFundamentalClass_prod`), the cup pairing
+gives $`a_i \cdot a_i = 0` and $`a_0 \cdot a_1 = \sigma = \pm1`. Evaluating $`e_0` and $`e_1` on
+$`A` and $`B` gives $`A = \pm a_1` and $`B = \pm a_0`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const`,
-  `TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk`:
+* {name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const)}`intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const`,
+  {name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk)}`intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk`:
   the classes of the leaves of each ruling have intersection number zero.
-* `TauCeti.HomologicalOrientation.`
-  `intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk`:
+* {name}`TauCeti.HomologicalOrientation`.
+  {forward (full := TauCeti.HomologicalOrientation.intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk)}`intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk`:
   the classes of two leaves of the two rulings have intersection number one.
-* `TauCeti.HomologicalOrientation.eq_intersectionForm_prod_smul_mapFundamentalClass_add_smul`: the
-  classes of the two rulings span `H₂(M × N; ℤ)`, with coordinates given by intersection numbers.
+* {forward}`TauCeti.HomologicalOrientation.eq_intersectionForm_prod_smul_mapFundamentalClass_add_smul`:
+  the classes of the two rulings span $`H_2(M \times N; \mathbb{Z})`, with coordinates given by
+  intersection numbers.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.2 (the cohomology ring of `S² × S²`) and Section 3.3 (Poincaré duality).
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347, §2.4 (the two rulings of `S² × S²`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52** (2012), §9.4.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.2 (the cohomology ring of $`S^2 \times S^2`) and Section 3.3 (Poincaré duality).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347, §2.4 (the two rulings of $`S^2 \times S^2`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52* (2012), §9.4.
 -/
 
 public section
@@ -102,22 +106,22 @@ variable {M N E F : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   (h₁ : M ≃ₜ TopCat.sphere.{0} 2) (h₂ : N ≃ₜ TopCat.sphere.{0} 2)
 
 omit [ChartedSpace (E × F) (M × N)] in
-/-- The map `h₁ × h₂` from `M × N` to the product of two standard spheres. -/
+/-- The map $`h_1 \times h_2` from $`M \times N` to the product of two standard spheres. -/
 private abbrev sphereProdHom (h₁ : M ≃ₜ TopCat.sphere.{0} 2) (h₂ : N ≃ₜ TopCat.sphere.{0} 2) :
     TopCat.of (M × N) ⟶ TopCat.sphere.{0} 2 ⊗ TopCat.sphere.{0} 2 :=
   TopCat.ofHom (h₁.toContinuousMap.prodMap h₂.toContinuousMap)
 
 omit [ChartedSpace (E × F) (M × N)] in
-/-- The pullback `eᵢ` along `h₁ × h₂` of the `i`-th factor class of the product of two standard
-spheres. -/
+/-- The pullback $`e_i` along $`h_1 \times h_2` of the {lean}`i`-th factor class of the product of
+two standard spheres. -/
 private abbrev factorClass (h₁ : M ≃ₜ TopCat.sphere.{0} 2) (h₂ : N ≃ₜ TopCat.sphere.{0} 2)
     (i : Fin 2) :
     (TopCat.of (M × N)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2 :=
   TopCat.singularCohomologyMap (sphereProdHom h₁ h₂) 2 (singularCohomologySphereSelfProdBasis ℤ 1 i)
 
-/-- The value `⟨θ, h_*[P]_ℤ⟩ = ±1` of the dual class `θ` of the standard generator of
-`H₂(S²; ℤ)` on the image of the fundamental class of a surface `P` under a homeomorphism `h` with
-the standard sphere. -/
+/-- The value $`\langle \theta, h_*[P]_{\mathbb{Z}} \rangle = \pm 1` of the dual class $`\theta` of
+the standard generator of $`H_2(S^2; \mathbb{Z})` on the image of the fundamental class of a surface
+{lean}`P` under a homeomorphism {lean}`h` with the standard sphere. -/
 private abbrev generatorPairing {P E' : Type} [TopologicalSpace P] [T2Space P] [CompactSpace P]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [ChartedSpace E' P]
     (o : HomologicalOrientation P E' 2) (hP : finrank ℝ E' = 2)
@@ -140,7 +144,7 @@ private theorem generatorPairing_mul_self {P E' : Type} [TopologicalSpace P] [T2
     rw [h']
     simp [hθ]
 
-/-- The Poincaré duals `a₀`, `a₁` of the factor classes span `H₂(M × N; ℤ)`. -/
+/-- The Poincaré duals $`a_0`, $`a_1` of the factor classes span $`H_2(M \times N; \mathbb{Z})`. -/
 private theorem exists_eq_zsmul_add_zsmul (y : secondHomology (M × N)) :
     ∃ c₀ c₁ : ℤ, y =
       c₀ • (prod hE o₁ o₂).secondPoincareDualEquiv (by rw [finrank_prod, hE, hF]) rfl
@@ -211,8 +215,8 @@ private theorem intersectionForm_factorClass_one_zero :
     (intersectionForm_factorClass_zero_one o₁ o₂ hE hF h₁ h₂)
 
 omit [ChartedSpace (E × F) (M × N)] [T2Space M] [CompactSpace M] [T2Space N] [CompactSpace N] in
-/-- The Kronecker pairing of a factor class with the class of a map `f : P → M × N` from a closed
-oriented surface. -/
+/-- The Kronecker pairing of a factor class with the class of a map $`f : P \to M \times N` from a
+closed oriented surface. -/
 private theorem kronecker_factorClass_mapFundamentalClass {P E' : Type} [TopologicalSpace P]
     [T2Space P] [CompactSpace P] [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [ChartedSpace E' P] (o : HomologicalOrientation P E' 2)
@@ -234,8 +238,9 @@ private theorem kronecker_factorClass_mapFundamentalClass {P E' : Type} [Topolog
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
 
 include hF in
-/-- Every class `y` of `H₂(M × N; ℤ)` has coordinates `σ (a₁ · y)` and `σ (a₀ · y)` in the
-Poincaré duals `a₀`, `a₁` of the factor classes, where `σ = a₀ · a₁ = ±1`. -/
+/-- Every class {lean}`y` of $`H_2(M \times N; \mathbb{Z})` has coordinates $`\sigma (a_1 \cdot y)`
+and $`\sigma (a_0 \cdot y)` in the Poincaré duals $`a_0`, $`a_1` of the factor classes, where
+$`\sigma = a_0 \cdot a_1 = \pm1`. -/
 private theorem eq_factorClass_decomposition (y : secondHomology (M × N)) :
     y = (generatorPairing o₁ hE h₁ * generatorPairing o₂ hF h₂ *
           (prod hE o₁ o₂).intersectionForm (by rw [finrank_prod, hE, hF]) rfl
@@ -265,9 +270,10 @@ private theorem eq_factorClass_decomposition (y : secondHomology (M × N)) :
   · linear_combination (-c₁) * hσ
 
 include hF in
-/-- The class of a map `f : P → M × N` from a closed oriented surface has coordinates
-`σ ⟨θ, (pr₂ ∘ (h₁ × h₂) ∘ f)_*[P]⟩` and `σ ⟨θ, (pr₁ ∘ (h₁ × h₂) ∘ f)_*[P]⟩` in the Poincaré duals
-`a₀`, `a₁` of the factor classes, where `σ = a₀ · a₁ = ±1`. -/
+/-- The class of a map $`f : P \to M \times N` from a closed oriented surface has coordinates
+$`\sigma \langle \theta, (\operatorname{pr}_2 \circ (h_1 \times h_2) \circ f)_*[P] \rangle` and
+$`\sigma \langle \theta, (\operatorname{pr}_1 \circ (h_1 \times h_2) \circ f)_*[P] \rangle` in the
+Poincaré duals $`a_0`, $`a_1` of the factor classes, where $`\sigma = a_0 \cdot a_1 = \pm1`. -/
 private theorem mapFundamentalClass_eq_smul_add_smul {P E' : Type} [TopologicalSpace P]
     [T2Space P] [CompactSpace P] [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [ChartedSpace E' P] (o : HomologicalOrientation P E' 2)
@@ -294,7 +300,8 @@ private theorem mapFundamentalClass_eq_smul_add_smul {P E' : Type} [TopologicalS
     kronecker_factorClass_mapFundamentalClass, kronecker_factorClass_mapFundamentalClass,
     singularKronecker_sphereSelfProdBasis_one_map, singularKronecker_sphereSelfProdBasis_zero_map]
 
-/-- The class `A = [M × {q}]` is `t₂ a₁`, for `t₂ = ⟨θ, h₂_*[N]⟩`. -/
+/-- The class $`A = [M \times \{q\}]` is $`t_2 a_1`, for
+$`t_2 = \langle \theta, {h_2}_*[N] \rangle`. -/
 private theorem mapFundamentalClass_prodMk_const_eq (q : N) :
     o₁.mapFundamentalClass hE ((ContinuousMap.id M).prodMk (ContinuousMap.const M q)) =
       generatorPairing o₂ hF h₂ •
@@ -317,7 +324,8 @@ private theorem mapFundamentalClass_prodMk_const_eq (q : N) :
   simp only [ModuleCat.hom_zero, LinearMap.zero_apply, map_zero, mul_zero, zero_smul, zero_add]
   rw [mul_right_comm, generatorPairing_mul_self, one_mul]
 
-/-- The class `B = [{p} × N]` is `t₁ a₀`, for `t₁ = ⟨θ, h₁_*[M]⟩`. -/
+/-- The class $`B = [\{p\} \times N]` is $`t_1 a_0`, for
+$`t_1 = \langle \theta, {h_1}_*[M] \rangle`. -/
 private theorem mapFundamentalClass_const_prodMk_eq (p : M) :
     o₂.mapFundamentalClass hF ((ContinuousMap.const N p).prodMk (ContinuousMap.id N)) =
       generatorPairing o₁ hE h₁ •
@@ -341,10 +349,11 @@ private theorem mapFundamentalClass_const_prodMk_eq (p : M) :
   rw [mul_assoc, generatorPairing_mul_self, mul_one]
 
 include h₁ h₂ in
-/-- **Distinct horizontal slices of a product of two spheres do not intersect homologically.**
-For closed oriented surfaces `M` and `N` homeomorphic to the `2`-sphere and the product
-orientation of `M × N`, the classes `[M × {q}]` and `[M × {q'}]` of any two horizontal slices
-have intersection number `0`. In particular `[M × {q}]` has square `0`. -/
+/-- *Distinct horizontal slices of a product of two spheres do not intersect homologically.* For
+closed oriented surfaces {lean}`M` and {lean}`N` homeomorphic to the $`2`-sphere and the product
+orientation of $`M \times N`, the classes $`[M \times \{q\}]` and $`[M \times \{q'\}]` of any two
+horizontal slices have intersection number $`0`. In particular $`[M \times \{q\}]` has square $`0`.
+-/
 theorem intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const (q q' : N) :
     (prod hE o₁ o₂).intersectionForm (by rw [finrank_prod, hE, hF]) rfl
         (o₁.mapFundamentalClass hE ((ContinuousMap.id M).prodMk (ContinuousMap.const M q)))
@@ -356,10 +365,10 @@ theorem intersectionForm_prod_mapFundamentalClass_prodMk_const_prodMk_const (q q
     intersectionForm_factorClass_self o₁ o₂ hE hF h₁ h₂, smul_zero]
 
 include h₁ h₂ in
-/-- **Distinct vertical slices of a product of two spheres do not intersect homologically.**
-For closed oriented surfaces `M` and `N` homeomorphic to the `2`-sphere and the product
-orientation of `M × N`, the classes `[{p} × N]` and `[{p'} × N]` of any two vertical slices have
-intersection number `0`. In particular `[{p} × N]` has square `0`. -/
+/-- *Distinct vertical slices of a product of two spheres do not intersect homologically.* For
+closed oriented surfaces {lean}`M` and {lean}`N` homeomorphic to the $`2`-sphere and the product
+orientation of $`M \times N`, the classes $`[\{p\} \times N]` and $`[\{p'\} \times N]` of any two
+vertical slices have intersection number $`0`. In particular $`[\{p\} \times N]` has square $`0`. -/
 theorem intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk (p p' : M) :
     (prod hE o₁ o₂).intersectionForm (by rw [finrank_prod, hE, hF]) rfl
         (o₂.mapFundamentalClass hF ((ContinuousMap.const N p).prodMk (ContinuousMap.id N)))
@@ -371,9 +380,10 @@ theorem intersectionForm_prod_mapFundamentalClass_const_prodMk_const_prodMk (p p
     intersectionForm_factorClass_self o₁ o₂ hE hF h₁ h₂, smul_zero]
 
 include h₁ h₂ in
-/-- **A horizontal and a vertical slice of a product of two spheres meet once.** For closed
-oriented surfaces `M` and `N` homeomorphic to the `2`-sphere and the product orientation of
-`M × N`, the classes `[M × {q}]` and `[{p} × N]` have intersection number `1`. -/
+/-- *A horizontal and a vertical slice of a product of two spheres meet once.* For closed oriented
+surfaces {lean}`M` and {lean}`N` homeomorphic to the $`2`-sphere and the product orientation of
+$`M \times N`, the classes $`[M \times \{q\}]` and $`[\{p\} \times N]` have intersection number
+$`1`. -/
 theorem intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk (q : N) (p : M) :
     (prod hE o₁ o₂).intersectionForm (by rw [finrank_prod, hE, hF]) rfl
         (o₁.mapFundamentalClass hE ((ContinuousMap.id M).prodMk (ContinuousMap.const M q)))
@@ -387,10 +397,11 @@ theorem intersectionForm_prod_mapFundamentalClass_prodMk_const_const_prodMk (q :
       generatorPairing_mul_self o₁ hE h₁ + generatorPairing_mul_self o₂ hF h₂
 
 include h₁ h₂ in
-/-- **The slices of a product of two spheres span its second homology.** For closed oriented
-surfaces `M` and `N` homeomorphic to the `2`-sphere and the product orientation of `M × N`, every
-class `y ∈ H₂(M × N; ℤ)` is `y = (B · y) A + (A · y) B` for the classes `A = [M × {q}]` and
-`B = [{p} × N]` of a horizontal and a vertical slice. -/
+/-- *The slices of a product of two spheres span its second homology.* For closed oriented surfaces
+{lean}`M` and {lean}`N` homeomorphic to the $`2`-sphere and the product orientation of
+$`M \times N`, every class $`y \in H_2(M \times N; \mathbb{Z})` is
+$`y = (B \cdot y) A + (A \cdot y) B` for the classes $`A = [M \times \{q\}]` and
+$`B = [\{p\} \times N]` of a horizontal and a vertical slice. -/
 theorem eq_intersectionForm_prod_smul_mapFundamentalClass_add_smul (q : N) (p : M)
     (y : secondHomology (M × N)) :
     y = (prod hE o₁ o₂).intersectionForm (by rw [finrank_prod, hE, hF]) rfl

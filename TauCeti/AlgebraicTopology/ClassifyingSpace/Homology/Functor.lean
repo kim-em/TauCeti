@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Homology.Basic
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular homology of classifying spaces is naturally group homology
 
-Let `k` be a commutative ring and `V` a `k`-module. The singular homology `Hₙ(BG; V)` of Milnor's
-classifying space is a functor of the group `G`: compose the classifying-space functor
-`TauCeti.classifyingSpaceFunctor` to based spaces, the underlying space of a based space, and
-Mathlib's `n`-th singular homology functor with coefficients in `V`. Group homology `Hₙ(G, V)` with
-trivial coefficients is a functor of `G` through Mathlib's change-of-group maps
-(`TauCeti.groupHomology.trivialFunctor`). The isomorphisms
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` form a natural isomorphism
-between these functors on `GrpCat` (`TauCeti.classifyingSpaceSingularHomologyNatIsoGroupHomology`);
-naturality is `MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`.
+Let $`k` be a commutative ring and $`V` a $`k`-module. The singular homology $`H_n(BG; V)` of
+Milnor's classifying space is a functor of the group $`G`: compose the classifying-space functor
+{name}`TauCeti.classifyingSpaceFunctor` to based spaces, the underlying space of a based space, and
+Mathlib's $`n`-th singular homology functor with coefficients in $`V`. Group homology $`H_n(G, V)`
+with trivial coefficients is a functor of $`G` through Mathlib's change-of-group maps
+({name}`TauCeti.groupHomology.trivialFunctor`). The isomorphisms
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` form a natural isomorphism
+between these functors on {name}`GrpCat`
+({forward}`TauCeti.classifyingSpaceSingularHomologyNatIsoGroupHomology`); naturality is
+{name}`MonoidHom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality`.
 
 ## Main definitions
 
-* `TauCeti.classifyingSpaceSingularHomologyNatIsoGroupHomology`: the natural isomorphism
-  `Hₙ(B-; V) ≅ Hₙ(-, V)` of functors `GrpCat ⥤ ModuleCat k`.
+* {forward}`TauCeti.classifyingSpaceSingularHomologyNatIsoGroupHomology`: the natural isomorphism
+  $`H_n(B-; V) \cong H_n(-, V)` of functors from {name}`GrpCat` to {name}`ModuleCat` $`k`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4.
 -/
 
 public section
@@ -41,10 +45,11 @@ universe u
 
 namespace TauCeti
 
-/-- **The singular homology of the classifying space is naturally group homology.** The
-isomorphisms `Hₙ(BG; V) ≅ Hₙ(G, V)` of `classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`
-form a natural isomorphism, as functors of `G : GrpCat`, from the singular homology of Milnor's
-classifying space with coefficients in `V` to group homology with trivial coefficients `V`. -/
+/-- *The singular homology of the classifying space is naturally group homology.* The isomorphisms
+$`H_n(BG; V) \cong H_n(G, V)` of {name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`
+form a natural isomorphism, as functors of $`G` in {name}`GrpCat`, from the singular homology of
+Milnor's classifying space with coefficients in {lean}`V` to group homology with trivial
+coefficients {lean}`V`. -/
 def classifyingSpaceSingularHomologyNatIsoGroupHomology
     (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V] (n : ℕ) :
     classifyingSpaceFunctor ⋙ BasedTopologicalSpace.toTopPair ⋙ TopPair.proj₁ ⋙
@@ -56,7 +61,7 @@ def classifyingSpaceSingularHomologyNatIsoGroupHomology
     fun φ ↦ φ.hom.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial_hom_naturality k V n
 
 /-- The components of the natural isomorphism are
-`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
+{name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
 @[simp]
 theorem classifyingSpaceSingularHomologyNatIsoGroupHomology_hom_app
     (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V] (n : ℕ) (G : GrpCat.{u}) :
@@ -65,7 +70,7 @@ theorem classifyingSpaceSingularHomologyNatIsoGroupHomology_hom_app
   (rfl)
 
 /-- The inverse components of the natural isomorphism are the inverses of
-`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
+{name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial`. -/
 @[simp]
 theorem classifyingSpaceSingularHomologyNatIsoGroupHomology_inv_app
     (k : Type u) [CommRing k] (V : Type u) [AddCommGroup V] [Module k V] (n : ℕ) (G : GrpCat.{u}) :

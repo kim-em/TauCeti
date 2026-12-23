@@ -9,55 +9,63 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping a cross product with the sphere by a class pulled back from the second factor
 
-Let `k` be a commutative ring and write `Hⁿ(Z)` and `Hₙ(Z)` for the singular cohomology and
-homology of `Z` with coefficients in `k`. Let `γ ∈ H_{d+1}(Sᵈ⁺¹)` be the standard generator
-(`TauCeti.singularHomologyTopCatSphereGenerator`) and `θ ∈ Hᵈ⁺¹(Sᵈ⁺¹)` the dual class. On the
-product `Sᵈ⁺¹ × Y`, the slant product by `γ` reads off the component of a class along
-`pr₁^* θ ⌣ pr₂^* H^*(Y)` in the decomposition `TopCat.singularCohomologySphereProdSlantEquiv`.
+Let $`k` be a commutative ring and write $`H^n(Z)` and $`H_n(Z)` for the singular cohomology and
+homology of $`Z` with coefficients in $`k`. Let $`\gamma \in H_{d+1}(S^{d+1})` be the standard
+generator ({name}`TauCeti.singularHomologyTopCatSphereGenerator`) and $`\theta \in H^{d+1}(S^{d+1})`
+the dual class. On the product $`S^{d+1} \times Y`, the slant product by $`\gamma` reads off the
+component of a class along $`\operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* H^*(Y)` in
+the decomposition {name}`TopCat.singularCohomologySphereProdSlantEquiv`.
 
-This file shows that the slant product by `γ` is linear over the cohomology of `Y`, up to the
-Koszul sign: for `ψ ∈ Hʲ(Y)` and `φ ∈ H^(q+d+1)(Sᵈ⁺¹ × Y; M)` with coefficients in any `k`-module
-`M`,
+This file shows that the slant product by $`\gamma` is linear over the cohomology of $`Y`, up to the
+Koszul sign: for $`\psi \in H^j(Y)` and $`\varphi \in H^{q+d+1}(S^{d+1} \times Y; M)` with
+coefficients in any $`k`-module $`M`,
 
-`(pr₂^* ψ ⌣ φ) / γ = (-1)^((d + 1) j) ψ ⌣ (φ / γ)`
+$`(\operatorname{pr}_2^* \psi \smile \varphi) / \gamma = (-1)^{(d + 1) j} \psi \smile (\varphi / \gamma)`
 
-(`TopCat.singularSlant_singularCup_singularCohomologyMap_snd_sphere`). Writing
-`φ = pr₂^* β + pr₁^* θ ⌣ pr₂^* c`, the class `pr₂^* ψ ⌣ pr₂^* β` is pulled back from `Y` and has
-no slant product by `γ`, while `pr₂^* ψ` moves past `pr₁^* θ` at the cost of the sign
-`(-1)^((d + 1) j)`.
+({forward}`TopCat.singularSlant_singularCup_singularCohomologyMap_snd_sphere`). Writing
+$`\varphi = \operatorname{pr}_2^* \beta + \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* c`,
+the class $`\operatorname{pr}_2^* \psi \smile \operatorname{pr}_2^* \beta` is pulled back from $`Y`
+and has no slant product by $`\gamma`, while $`\operatorname{pr}_2^* \psi` moves past
+$`\operatorname{pr}_1^* \theta` at the cost of the sign $`(-1)^{(d + 1) j}`.
 
-By the evaluation law of the slant product, `⟨φ, γ × y⟩ = ⟨φ / γ, y⟩`, and by the adjunction
-`⟨φ, z ⌢ α⟩ = ⟨α ⌣ φ, z⟩` of cap and cup products, both sides of the identity
+By the evaluation law of the slant product,
+$`\langle\varphi, \gamma \times y\rangle = \langle\varphi / \gamma, y\rangle`, and by the adjunction
+$`\langle\varphi, z \frown \alpha\rangle = \langle\alpha \smile \varphi, z\rangle` of cap and cup
+products, both sides of the identity
 
-`(γ × y) ⌢ pr₂^* ψ = (-1)^((d + 1) j) γ × (y ⌢ ψ)`
+$`(\gamma \times y) \frown \operatorname{pr}_2^* \psi = (-1)^{(d + 1) j} \gamma \times (y \frown \psi)`
 
-then have the same Kronecker pairing with every class `φ` with coefficients in any `k`-module.
-Pairings with classes with injective coefficients separate homology classes
-(`TopCat.singularKronecker_bijective`), so the identity holds over every commutative ring `k` and
-for every `y ∈ H_{j+q}(Y)`
-(`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`). The cross
-product `γ × y` is read with coefficients `k` through `k ⊗ k ≅ k`.
+then have the same Kronecker pairing with every class $`\varphi` with coefficients in any
+$`k`-module. Pairings with classes with injective coefficients separate homology classes
+({name}`TopCat.singularKronecker_bijective`), so the identity holds over every commutative ring $`k`
+and for every $`y \in H_{j+q}(Y)`
+({forward}`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`). The
+cross product $`\gamma \times y` is read with coefficients $`k` through $`k \otimes k \cong k`.
 
-For `d = 0`, a closed oriented three-manifold `Y` with fundamental class `y = [Y]` and a class
-`ψ ∈ H²(Y)`, the sign is `+1`: the Poincaré dual of `pr₂^* ψ` against `[S¹] × [Y]` is the cross
-product `[S¹] × PD_Y(ψ)` of the circle with the Poincaré dual of `ψ` in `Y`.
+For $`d = 0`, a closed oriented three-manifold $`Y` with fundamental class $`y = [Y]` and a class
+$`\psi \in H^2(Y)`, the sign is $`+1`: the Poincaré dual of $`\operatorname{pr}_2^* \psi` against
+$`[S^1] \times [Y]` is the cross product $`[S^1] \times \operatorname{PD}_Y(\psi)` of the circle
+with the Poincaré dual of $`\psi` in $`Y`.
 
 ## Main results
 
-* `TopCat.singularSlant_singularCup_singularCohomologyMap_snd_sphere`:
-  `(pr₂^* ψ ⌣ φ) / γ = (-1)^((d + 1) j) ψ ⌣ (φ / γ)`.
-* `TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`:
-  `(γ × y) ⌢ pr₂^* ψ = (-1)^((d + 1) j) γ × (y ⌢ ψ)`.
+* {forward}`TopCat.singularSlant_singularCup_singularCohomologyMap_snd_sphere`:
+  $`(\operatorname{pr}_2^* \psi \smile \varphi) / \gamma = (-1)^{(d + 1) j} \psi \smile (\varphi / \gamma)`.
+* {forward}`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`:
+  $`(\gamma \times y) \frown \operatorname{pr}_2^* \psi = (-1)^{(d + 1) j} \gamma \times (y \frown \psi)`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 5, Section 6 (the slant and
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 5, Section 6 (the slant and
   cap products of cross products).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (cap products) and Section 3.B (cross products).
 -/
 
@@ -73,10 +81,11 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k]
 
-/-- **Slanting by the sphere generator is linear over the cohomology of the second factor**: for
-the standard generator `γ` of `H_{d+1}(Sᵈ⁺¹; k)`, a class `ψ ∈ Hʲ(Y; k)` and a class
-`φ ∈ H^(q+d+1)(Sᵈ⁺¹ × Y; M)` with coefficients in any `k`-module `M`,
-`(pr₂^* ψ ⌣ φ) / γ = (-1)^((d + 1) j) ψ ⌣ (φ / γ)`, with `ψ` acting through `k ⊗ M ≅ M`. -/
+/-- *Slanting by the sphere generator is linear over the cohomology of the second factor*: for the
+standard generator $`\gamma` of $`H_{d+1}(S^{d+1}; k)`, a class $`\psi \in H^j(Y; k)` and a class
+$`\varphi \in H^{q+d+1}(S^{d+1} \times Y; M)` with coefficients in any {lean}`k`-module {lean}`M`,
+$`(\operatorname{pr}_2^* \psi \smile \varphi) / \gamma = (-1)^{(d + 1) j} \psi \smile (\varphi / \gamma)`,
+with {lean}`ψ` acting through $`k \otimes M \cong M`. -/
 theorem singularSlant_singularCup_singularCohomologyMap_snd_sphere (M : ModuleCat.{w} k)
     (Y : TopCat.{w}) {d j q : ℕ}
     (ψ : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j)
@@ -128,13 +137,14 @@ theorem singularSlant_singularCup_singularCohomologyMap_snd_sphere (M : ModuleCa
     singularSlant_singularCohomologyMap_snd_add_singularCup M _ Y _ d.succ_ne_zero,
     TauCeti.singularKronecker_singularCohomologyTopCatSphereGenerator, one_smul]
 
-/-- **Capping a cross product with the sphere by a class of the second factor**: over a
-commutative ring `k`, for the standard generator `γ` of `H_{d+1}(Sᵈ⁺¹; k)`, a class
-`y ∈ H_{j+q}(Y; k)` and a class `ψ ∈ Hʲ(Y; k)`,
-`(γ × y) ⌢ pr₂^* ψ = (-1)^((d + 1) j) γ × (y ⌢ ψ)`, where the cross products are read with
-coefficients `k` through `k ⊗ k ≅ k`. For `d = 0`, `j = 2` and the fundamental class of a closed
-oriented three-manifold `Y`, this says that the Poincaré dual of `pr₂^* ψ` against `[S¹] × [Y]` is
-`[S¹] × PD_Y(ψ)`. -/
+/-- *Capping a cross product with the sphere by a class of the second factor*: over a commutative
+ring {lean}`k`, for the standard generator $`\gamma` of $`H_{d+1}(S^{d+1}; k)`, a class
+$`y \in H_{j+q}(Y; k)` and a class $`\psi \in H^j(Y; k)`,
+$`(\gamma \times y) \frown \operatorname{pr}_2^* \psi = (-1)^{(d + 1) j} \gamma \times (y \frown \psi)`,
+where the cross products are read with coefficients {lean}`k` through $`k \otimes k \cong k`. For
+$`d = 0`, $`j = 2` and the fundamental class of a closed oriented three-manifold {lean}`Y`, this
+says that the Poincaré dual of $`\operatorname{pr}_2^* \psi` against $`[S^1] \times [Y]` is
+$`[S^1] \times \operatorname{PD}_Y(\psi)`. -/
 theorem singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere
     (Y : TopCat.{w}) {d j q m n : ℕ} (hn : d + 1 + (j + q) = n) (hm : d + 1 + q = m)
     (y : ((singularHomologyFunctor (ModuleCat.{w} k) (j + q)).obj (𝟙_ (ModuleCat.{w} k))).obj Y)

@@ -9,63 +9,73 @@ public import TauCeti.Algebra.Homology.Monoidal.Cup
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product in singular cohomology
 
-Let `C` be a `k`-linear preadditive monoidal category with coproducts.  For a space `X`, the
-cup product of singular cochains is the cup product of cochains
-(`TauCeti.ChainComplex.cupCochain`) along the Alexander–Whitney diagonal
-`X.alexanderWhitneyDiagonal u : C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of a coefficient morphism
-`u : T ⟶ R ⊗ S` (`TopCat.alexanderWhitneyDiagonal`), for a pairing `μ : M ⊗ N ⟶ P` of
-coefficient objects: a cochain `φ` of degree `p` with values in `M` and a cochain `ψ` of degree
-`q` with values in `N` give the cochain of degree `n = p + q` with values in `P` whose value on a
-singular simplex `σ` is `μ (φ (σ|[0, …, p]) ⊗ ψ (σ|[p, …, n]))`, precomposed with `u`
-(`TopCat.ιChainComplex_cupCochain_alexanderWhitneyDiagonal`).  It satisfies the Leibniz rule
-`TauCeti.ChainComplex.d_comp_cupCochain`, and so, when `C` is moreover abelian, descends to the
-`k`-bilinear cup product `TopCat.singularCup` on singular cohomology, which is natural in `X`.
+Let $`C` be a $`k`-linear preadditive monoidal category with coproducts. For a space $`X`, the cup
+product of singular cochains is the cup product of cochains
+({name}`TauCeti.ChainComplex.cupCochain`) along the Alexander–Whitney diagonal
+$`\operatorname{alexanderWhitneyDiagonal}_X(u) : C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of
+a coefficient morphism $`u : T \longrightarrow R \otimes S`
+({name}`TopCat.alexanderWhitneyDiagonal`), for a pairing $`\mu : M \otimes N \longrightarrow P` of
+coefficient objects: a cochain $`\varphi` of degree $`p` with values in $`M` and a cochain $`\psi`
+of degree $`q` with values in $`N` give the cochain of degree $`n = p + q` with values in $`P` whose
+value on a singular simplex $`\sigma` is
+$`\mu (\varphi (\sigma|[0, \ldots, p]) \otimes \psi (\sigma|[p, \ldots, n]))`, precomposed with $`u`
+({forward}`TopCat.ιChainComplex_cupCochain_alexanderWhitneyDiagonal`). It satisfies the Leibniz rule
+{name}`TauCeti.ChainComplex.d_comp_cupCochain`, and so, when $`C` is moreover abelian, descends to
+the $`k`-bilinear cup product {forward}`TopCat.singularCup` on singular cohomology, which is natural
+in $`X`.
 
-For the cohomology of `X` with coefficients in modules over a commutative ring `k`, take
-`C := ModuleCat k`, `R = S = T = 𝟙_ (ModuleCat k)` (the module `k`) and `u = (λ_ _).inv`; then
-`φ ⌣ ψ` evaluates `σ` to `μ (φ (σ|[0, …, p]) ⊗ ψ (σ|[p, …, n]))`, the cup product of Hatcher,
-Section 3.2.
+For the cohomology of $`X` with coefficients in modules over a commutative ring $`k`, take
+$`C = \operatorname{ModuleCat}(k)`, $`R = S = T = \mathbb{1}_{\operatorname{ModuleCat}(k)}` (the
+module $`k`) and $`u = \lambda^{-1}` (the inverse of the left unitor); then $`\varphi \smile \psi`
+evaluates $`\sigma` to
+$`\mu (\varphi (\sigma|[0, \ldots, p]) \otimes \psi (\sigma|[p, \ldots, n]))`, the cup product of
+Hatcher, Section 3.2.
 
 The cup product is associative and unital.  Associativity relates cup products along four
 diagonals and four pairings, and holds when the coefficient morphisms are coassociative and the
 pairings associative up to the associators; both sides then evaluate a simplex on its front,
-middle and back faces.  The unit is the class of the constant `0`-cocycle
-`TopCat.constSingularCocycle` whose value is the unit of the pairing.
+middle and back faces.  The unit is the class of the constant $`0`-cocycle
+{name}`TopCat.constSingularCocycle` whose value is the unit of the pairing.
 
 ## Main definitions and results
 
-* `TopCat.ιChainComplex_cupCochain_alexanderWhitneyDiagonal`: the cup product of singular
+* {forward}`TopCat.ιChainComplex_cupCochain_alexanderWhitneyDiagonal`: the cup product of singular
   cochains on a singular simplex, with
-  `TopCat.cochainValuesEquiv_cupCochain_alexanderWhitneyDiagonal` the product of values for
-  coefficients in a commutative ring, and `TopCat.cochainValuesEquiv_cupCochain_one_one` its
-  case of two `1`-cochains on a `2`-simplex.
-* `TopCat.singularCup`: the cup product on singular cohomology, with `TopCat.singularCup_homologyπ`
-  computing it on classes of cocycles and `TopCat.singularCup_naturality` its naturality.
-* `TopCat.singularCup_eq_homologyMap_singularCup`: the cup product along a coefficient morphism
-  `u` is the cup product along the identity followed by the coefficient change induced by `u`.
-* `TopCat.singularCup_precomp`: compatibility of the cup product with the change of chain
-  coefficients `TopCat.singularCohomologyChainCoefficientMap`, and
-  `TopCat.singularCup_comp_tensorHom` its compatibility with the changes of chain coefficients of
-  the two factors.
-* `TopCat.singularCup_homologyMap_linearYonedaObjMap_left`,
-  `TopCat.singularCup_homologyMap_linearYonedaObjMap_right` and
-  `TopCat.homologyMap_linearYonedaObjMap_singularCup`: changing the cochain values of either factor,
-  or of the product, is changing the pairing.
-* `TopCat.cupCochain_alexanderWhitneyDiagonal_assoc` and `TopCat.singularCup_assoc`:
-  associativity of the cup product of cochains and on cohomology, with
-  `TopCat.singularCup_assoc_unit` the commutative-ring case and
-  `TopCat.singularCup_assoc_tensorUnit` the form along the left unitor.
-* `TopCat.cupCochain_constCochain_left`, `TopCat.cupCochain_constCochain_right`,
-  `TopCat.singularCup_constSingularCocycle_left` and
-  `TopCat.singularCup_constSingularCocycle_right`: the unit laws.
+  {forward}`TopCat.cochainValuesEquiv_cupCochain_alexanderWhitneyDiagonal` the product of values for
+  coefficients in a commutative ring, and {forward}`TopCat.cochainValuesEquiv_cupCochain_one_one`
+  its case of two $`1`-cochains on a $`2`-simplex.
+* {forward}`TopCat.singularCup`: the cup product on singular cohomology, with
+  {forward}`TopCat.singularCup_homologyπ` computing it on classes of cocycles and
+  {forward}`TopCat.singularCup_naturality` its naturality.
+* {forward}`TopCat.singularCup_eq_homologyMap_singularCup`: the cup product along a coefficient
+  morphism $`u` is the cup product along the identity followed by the coefficient change induced by
+  $`u`.
+* {forward}`TopCat.singularCup_precomp`: compatibility of the cup product with the change of chain
+  coefficients {name}`TopCat.singularCohomologyChainCoefficientMap`, and
+  {forward}`TopCat.singularCup_comp_tensorHom` its compatibility with the changes of chain
+  coefficients of the two factors.
+* {forward}`TopCat.singularCup_homologyMap_linearYonedaObjMap_left`,
+  {forward}`TopCat.singularCup_homologyMap_linearYonedaObjMap_right` and
+  {forward}`TopCat.homologyMap_linearYonedaObjMap_singularCup`: changing the cochain values of
+  either factor, or of the product, is changing the pairing.
+* {forward}`TopCat.cupCochain_alexanderWhitneyDiagonal_assoc` and
+  {forward}`TopCat.singularCup_assoc`: associativity of the cup product of cochains and on
+  cohomology, with {forward}`TopCat.singularCup_assoc_unit` the commutative-ring case and
+  {forward}`TopCat.singularCup_assoc_tensorUnit` the form along the left unitor.
+* {forward}`TopCat.cupCochain_constCochain_left`, {forward}`TopCat.cupCochain_constCochain_right`,
+  {forward}`TopCat.singularCup_constSingularCocycle_left` and
+  {forward}`TopCat.singularCup_constSingularCocycle_right`: the unit laws.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, including the associativity and unit of the cup product.
 -/
 
@@ -89,10 +99,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [MonoidalPreadditive C] {k : Type*} [CommSemiring k] [Linear k C] [MonoidalLinear k C]
   {R S T M N P : C}
 
-/-- **The cup product of singular cochains on a simplex**: for cochains `φ` of degree `p` and `ψ`
-of degree `q`, the value of `φ ⌣ ψ` on a singular `(p + q)`-simplex `σ` is `φ` of the front
-`p`-face of `σ` tensored with `ψ` of its back `q`-face, followed by `μ`, after the coefficient
-morphism `u`. -/
+/-- *The cup product of singular cochains on a simplex*: for cochains {lean}`φ` of degree {lean}`p`
+and {lean}`ψ` of degree {lean}`q`, the value of $`\varphi \smile \psi` on a singular
+$`(p + q)`-simplex {lean}`σ` is {lean}`φ` of the front {lean}`p`-face of {lean}`σ` tensored with
+{lean}`ψ` of its back {lean}`q`-face, followed by {lean}`μ`, after the coefficient morphism
+{lean}`u`. -/
 lemma ιChainComplex_cupCochain_alexanderWhitneyDiagonal (X : TopCat.{w}) (u : T ⟶ R ⊗ S)
     (μ : M ⊗ N ⟶ P) (p q n : ℕ)
     (h : p + q = n) (φ : ((toSSet.obj X).chainComplex R).X p ⟶ M)
@@ -110,12 +121,14 @@ section Laws
 
 variable {R₁ R₂ R₃ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
 
-/-- **Associativity of the cup product of singular cochains**: `(φ₁ ⌣ φ₂) ⌣ φ₃ = φ₁ ⌣ (φ₂ ⌣ φ₃)`,
-for coefficient morphisms that are coassociative up to the associator (`hu`) and pairings that
-are associative up to the associator (`hμ`).  Both sides evaluate a singular simplex on its front
-`p`-face, its middle `q`-face and its back `r`-face.  In the usual case, where every coefficient
-object is `𝟙_ C` and every coefficient morphism is `(λ_ _).inv`, `hu` holds by monoidal coherence
-and `hμ` is the associativity of a ring object of coefficients. -/
+/-- *Associativity of the cup product of singular cochains*:
+$`(\varphi_1 \smile \varphi_2) \smile \varphi_3 = \varphi_1 \smile (\varphi_2 \smile \varphi_3)`,
+for coefficient morphisms that are coassociative up to the associator ({lean}`hu`) and pairings that
+are associative up to the associator ({lean}`hμ`). Both sides evaluate a singular simplex on its
+front {lean}`p`-face, its middle {lean}`q`-face and its back {lean}`r`-face. In the usual case,
+where every coefficient object is $`𝟙_C` and every coefficient morphism is {lean}`(λ_ (𝟙_ C)).inv`,
+{lean}`hu` holds by monoidal coherence and {lean}`hμ` is the associativity of a ring object of
+coefficients. -/
 lemma cupCochain_alexanderWhitneyDiagonal_assoc (X : TopCat.{w})
     {u₁₂ : T₁₂ ⟶ R₁ ⊗ R₂} {u : T ⟶ T₁₂ ⊗ R₃} {u₂₃ : T₂₃ ⟶ R₂ ⊗ R₃} {u' : T ⟶ R₁ ⊗ T₂₃}
     (hu : u ≫ u₁₂ ▷ R₃ ≫ (α_ R₁ R₂ R₃).hom = u' ≫ R₁ ◁ u₂₃)
@@ -157,10 +170,11 @@ lemma cupCochain_alexanderWhitneyDiagonal_assoc (X : TopCat.{w})
         simp only [← id_tensorHom, tensorHom_comp_tensorHom_assoc, Category.comp_id,
           Category.id_comp]
 
-/-- **The left unit law for the cup product of singular cochains**: the constant `0`-cochain with
-value `e` is a left unit, provided that `u` followed by `e` is the left unitor followed by some
-`η : 𝟙_ C ⟶ M` which is a left unit for the pairing `μ`.  For coefficients in a ring object `M`
-with unit `η`, take `R = S = 𝟙_ C`, `u = (λ_ _).inv` and `e = η`. -/
+/-- *The left unit law for the cup product of singular cochains*: the constant $`0`-cochain with
+value {lean}`e` is a left unit, provided that {lean}`u` followed by {lean}`e` is the left unitor
+followed by some $`\eta : 𝟙_C \longrightarrow M` which is a left unit for the pairing {lean}`μ`. For
+coefficients in a ring object {lean}`M` with unit {lean}`η`, take $`R = S = 𝟙_C`,
+$`u = \lambda^{-1}` (the inverse of the left unitor) and $`e = \eta`. -/
 lemma cupCochain_constCochain_left (X : TopCat.{w})
     {u : S ⟶ R ⊗ S} {μ : M ⊗ N ⟶ N}
     {e : R ⟶ M} {η : 𝟙_ C ⟶ M} (hu : u ≫ e ▷ S = (λ_ S).inv ≫ η ▷ S)
@@ -180,10 +194,12 @@ lemma cupCochain_constCochain_left (X : TopCat.{w})
     _ = (toSSet.obj X).ιChainComplex σ ≫ ψ := by
           rw [leftUnitor_naturality, Iso.inv_hom_id_assoc]
 
-/-- **The right unit law for the cup product of singular cochains**: the constant `0`-cochain with
-value `e` is a right unit, provided that `u` followed by `e` is the right unitor followed by some
-`η : 𝟙_ C ⟶ N` which is a right unit for the pairing `μ`.  For coefficients in a ring object `N`
-with unit `η`, take `R = S = 𝟙_ C`, `u = (ρ_ _).inv` (which is `(λ_ _).inv`) and `e = η`. -/
+/-- *The right unit law for the cup product of singular cochains*: the constant $`0`-cochain with
+value {lean}`e` is a right unit, provided that {lean}`u` followed by {lean}`e` is the right unitor
+followed by some $`\eta : 𝟙_C \longrightarrow N` which is a right unit for the pairing {lean}`μ`.
+For coefficients in a ring object {lean}`N` with unit {lean}`η`, take $`R = S = 𝟙_C`,
+$`u = \rho^{-1}` (the inverse of the right unitor) (which is {lean}`(λ_ (𝟙_ C)).inv`) and
+$`e = \eta`. -/
 lemma cupCochain_constCochain_right (X : TopCat.{w})
     {u : R ⟶ R ⊗ S} {μ : M ⊗ N ⟶ M}
     {e : S ⟶ N} {η : 𝟙_ C ⟶ N} (hu : u ≫ R ◁ e = (ρ_ R).inv ≫ R ◁ η)
@@ -207,10 +223,11 @@ end Laws
 
 end Cochain
 
-/-- **The cup product of cochains with coefficients in a commutative ring on a simplex**: for
-cochains `φ` of degree `p` and `ψ` of degree `q` with values in `k`, the value of `φ ⌣ ψ` on a
-singular `(p + q)`-simplex `σ` is the product of the value of `φ` on the front `p`-face of `σ` and
-that of `ψ` on its back `q`-face. -/
+/-- *The cup product of cochains with coefficients in a commutative ring on a simplex*: for cochains
+{lean}`φ` of degree {lean}`p` and {lean}`ψ` of degree {lean}`q` with values in {lean}`k`, the value
+of $`\varphi \smile \psi` on a singular $`(p + q)`-simplex {lean}`σ` is the product of the value of
+{lean}`φ` on the front {lean}`p`-face of {lean}`σ` and that of {lean}`ψ` on its back {lean}`q`-face.
+-/
 lemma cochainValuesEquiv_cupCochain_alexanderWhitneyDiagonal (X : TopCat.{w}) (k : Type w)
     [CommRing k] (p q n : ℕ) (h : p + q = n)
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k))
@@ -231,9 +248,10 @@ lemma cochainValuesEquiv_cupCochain_alexanderWhitneyDiagonal (X : TopCat.{w}) (k
     ModuleCat.MonoidalCategory.tensorHom_tmul, ModuleCat.MonoidalCategory.leftUnitor_hom_apply,
     smul_eq_mul, ModuleCat.comp_apply, ModuleCat.comp_apply]
 
-/-- **The cup product of two `1`-cochains with coefficients in a commutative ring on a
-`2`-simplex**: the value of `φ ⌣ ψ` on a singular `2`-simplex `σ` is the product of the value of
-`φ` on its front edge `δ 2 σ` and that of `ψ` on its back edge `δ 0 σ`. -/
+/-- *The cup product of two $`1`-cochains with coefficients in a commutative ring on a
+$`2`-simplex*: the value of $`\varphi \smile \psi` on a singular $`2`-simplex {lean}`σ` is the
+product of the value of {lean}`φ` on its front edge $`\delta 2 \sigma` and that of {lean}`ψ` on its
+back edge $`\delta 0 \sigma`. -/
 lemma cochainValuesEquiv_cupCochain_one_one (X : TopCat.{w}) (k : Type w) [CommRing k]
     (φ ψ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X 1 ⟶ 𝟙_ (ModuleCat.{w} k))
     (σ : (toSSet.obj X) _⦋2⦌) :
@@ -256,10 +274,11 @@ section Cohomology
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [MonoidalCategory C]
   [MonoidalPreadditive C] {R S T M N P : C}
 
-/-- **The cup product on singular cohomology**,
-`Hᵖ(X; R, M) × H^q(X; S, N) ⟶ Hⁿ(X; T, P)` for `p + q = n`: the cup product of cohomology classes
-along the Alexander–Whitney diagonal `X.alexanderWhitneyDiagonal u` and the pairing
-`μ : M ⊗ N ⟶ P`, `k`-bilinear and natural in `X` (`TopCat.singularCup_naturality`). -/
+/-- *The cup product on singular cohomology*,
+$`H^p(X; R, M) \times H^q(X; S, N) \longrightarrow H^n(X; T, P)` for $`p + q = n`: the cup product
+of cohomology classes along the Alexander–Whitney diagonal {lean}`X.alexanderWhitneyDiagonal u` and
+the pairing $`\mu : M \otimes N \longrightarrow P`, {lean}`k`-bilinear and natural in {name}`X`
+({forward}`TopCat.singularCup_naturality`). -/
 def singularCup (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C]
     (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n) :
     X.singularCohomology R k M p →ₗ[k] X.singularCohomology S k N q →ₗ[k]
@@ -278,8 +297,9 @@ lemma singularCup_homologyπ (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k
         (TauCeti.ChainComplex.cupCycles k (X.alexanderWhitneyDiagonal u) μ p q n h a b) :=
   TauCeti.ChainComplex.cup_homologyπ _ _ _ _ _ _ _ _
 
-/-- **Naturality of the cup product**: for a continuous map `f : X ⟶ Y`, pulling back two
-cohomology classes of `Y` along `f` and cupping them is pulling back their cup product. -/
+/-- *Naturality of the cup product*: for a continuous map $`f : X \longrightarrow Y`, pulling back
+two cohomology classes of {lean}`Y` along {lean}`f` and cupping them is pulling back their cup
+product. -/
 lemma singularCup_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P)
     (p q n : ℕ) (h : p + q = n)
@@ -290,9 +310,9 @@ lemma singularCup_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) (k : Type*) [CommR
   TauCeti.ChainComplex.cup_naturality _ μ _ _ _ _ (alexanderWhitneyDiagonal_naturality f u)
     p q n h α β
 
-/-- The cup product does not depend on how the `k`-linear structure of `C` is presented: along an
-equality `L₁ = L₂` of `k`-linear structures, the identifications `eqToHom` of the cohomology
-modules carry the cup product for `L₁` to the cup product for `L₂`. -/
+/-- The cup product does not depend on how the {lean}`k`-linear structure of {lean}`C` is presented:
+along an equality $`L_1 = L_2` of {lean}`k`-linear structures, the identifications {name}`eqToHom`
+of the cohomology modules carry the cup product for {lean}`L₁` to the cup product for {lean}`L₂`. -/
 lemma singularCup_eqToHom (X : TopCat.{w}) (k : Type*) [CommRing k] (L₁ L₂ : Linear k C)
     (h : L₁ = L₂) [m₁ : @MonoidalLinear k _ C _ _ L₁ _ _] [m₂ : @MonoidalLinear k _ C _ _ L₂ _ _]
     (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) (p q n : ℕ) (hn : p + q = n)
@@ -308,9 +328,10 @@ lemma singularCup_eqToHom (X : TopCat.{w}) (k : Type*) [CommRing k] (L₁ L₂ :
   subst h
   simp
 
-/-- **The cup product changes coefficients along its coefficient morphism**: the cup product along
-`u : T ⟶ R ⊗ S` is the cup product along the identity of `R ⊗ S`, followed by the map
-`Hⁿ(X; R ⊗ S, P) ⟶ Hⁿ(X; T, P)` that precomposes cochains with the chain map induced by `u`. -/
+/-- *The cup product changes coefficients along its coefficient morphism*: the cup product along
+$`u : T \longrightarrow R \otimes S` is the cup product along the identity of $`R \otimes S`,
+followed by the map $`H^n(X; R \otimes S, P) \longrightarrow H^n(X; T, P)` that precomposes cochains
+with the chain map induced by {lean}`u`. -/
 lemma singularCup_eq_homologyMap_singularCup (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) (p q n : ℕ)
     (h : p + q = n) (a : X.singularCohomology R k M p) (b : X.singularCohomology S k N q) :
@@ -324,8 +345,8 @@ lemma singularCup_eq_homologyMap_singularCup (X : TopCat.{w}) (k : Type*) [CommR
   rw [singularCup, singularCup, hD]
   exact TauCeti.ChainComplex.cup_precomp _ _ _ p q n h a b
 
-/-- The cup product along the coefficient morphism `f ≫ u` is the cup product along `u` followed
-by the change of chain coefficients along `f`. -/
+/-- The cup product along the coefficient morphism $`f \gg u` is the cup product along {lean}`u`
+followed by the change of chain coefficients along {lean}`f`. -/
 lemma singularCup_precomp (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {R' : C} (f : R' ⟶ T) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) (p q n : ℕ)
     (h : p + q = n) (a : X.singularCohomology R k M p) (b : X.singularCohomology S k N q) :
@@ -338,8 +359,8 @@ lemma singularCup_precomp (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
   rw [singularCup, singularCup, hD]
   exact TauCeti.ChainComplex.cup_precomp _ _ _ _ _ _ _ _ _
 
-/-- The cup product along `u ≫ (f ⊗ g)` is the cup product along `u` of the classes pulled back
-along the changes of chain coefficients `f` and `g` of the two factors. -/
+/-- The cup product along $`u \gg (f \otimes g)` is the cup product along {lean}`u` of the classes
+pulled back along the changes of chain coefficients {lean}`f` and {lean}`g` of the two factors. -/
 lemma singularCup_comp_tensorHom (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {R' S' : C} (u : T ⟶ R' ⊗ S') (f : R' ⟶ R) (g : S' ⟶ S)
     (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n) (a : X.singularCohomology R k M p)
@@ -357,8 +378,8 @@ lemma singularCup_comp_tensorHom (X : TopCat.{w}) (k : Type*) [CommRing k] [Line
   exact (ConcreteCategory.congr_hom (HomologicalComplex.homologyMap_id
     (((toSSet.obj X).chainComplex T).linearYonedaObj k P) n) _).symm
 
-/-- Changing the cochain values of the first factor along `f : M ⟶ M'` and cupping along
-`μ' : M' ⊗ N ⟶ P` is cupping along the pairing `(f ▷ N) ≫ μ'`. -/
+/-- Changing the cochain values of the first factor along $`f : M \longrightarrow M'` and cupping
+along $`\mu' : M' \otimes N \longrightarrow P` is cupping along the pairing {lean}`(f ▷ N) ≫ μ'`. -/
 lemma singularCup_homologyMap_linearYonedaObjMap_left (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) {M' : C} (f : M ⟶ M') (μ' : M' ⊗ N ⟶ P)
     (p q n : ℕ) (h : p + q = n) (a : X.singularCohomology R k M p)
@@ -369,8 +390,8 @@ lemma singularCup_homologyMap_linearYonedaObjMap_left (X : TopCat.{w}) (k : Type
   rw [singularCup, singularCup]
   exact TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_left _ f μ' p q n h a b
 
-/-- Changing the cochain values of the second factor along `f : N ⟶ N'` and cupping along
-`μ' : M ⊗ N' ⟶ P` is cupping along the pairing `(M ◁ f) ≫ μ'`. -/
+/-- Changing the cochain values of the second factor along $`f : N \longrightarrow N'` and cupping
+along $`\mu' : M \otimes N' \longrightarrow P` is cupping along the pairing {lean}`(M ◁ f) ≫ μ'`. -/
 lemma singularCup_homologyMap_linearYonedaObjMap_right (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) {N' : C} (f : N ⟶ N') (μ' : M ⊗ N' ⟶ P)
     (p q n : ℕ) (h : p + q = n) (a : X.singularCohomology R k M p)
@@ -381,8 +402,8 @@ lemma singularCup_homologyMap_linearYonedaObjMap_right (X : TopCat.{w}) (k : Typ
   rw [singularCup, singularCup]
   exact TauCeti.ChainComplex.cup_homologyMap_linearYonedaObjMap_right _ f μ' p q n h a b
 
-/-- Changing the cochain values of a cup product along `g : P ⟶ P'` is cupping along the pairing
-`μ ≫ g`. -/
+/-- Changing the cochain values of a cup product along $`g : P \longrightarrow P'` is cupping along
+the pairing $`\mu \gg g`. -/
 lemma homologyMap_linearYonedaObjMap_singularCup (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ P) {P' : C} (g : P ⟶ P')
     (p q n : ℕ) (h : p + q = n) (a : X.singularCohomology R k M p)
@@ -397,10 +418,10 @@ section Laws
 
 variable {R₁ R₂ R₃ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
 
-/-- **Associativity of the cup product on singular cohomology**: `(a ⌣ b) ⌣ c = a ⌣ (b ⌣ c)`,
-for coefficient morphisms that are coassociative up to the associator (`hu`) and pairings that
-are associative up to the associator (`hμ`), as in
-`TopCat.cupCochain_alexanderWhitneyDiagonal_assoc`. -/
+/-- *Associativity of the cup product on singular cohomology*:
+$`(a \smile b) \smile c = a \smile (b \smile c)`, for coefficient morphisms that are coassociative
+up to the associator ({lean}`hu`) and pairings that are associative up to the associator
+({lean}`hμ`), as in {name}`TopCat.cupCochain_alexanderWhitneyDiagonal_assoc`. -/
 lemma singularCup_assoc (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C]
     {u₁₂ : T₁₂ ⟶ R₁ ⊗ R₂} {u : T ⟶ T₁₂ ⊗ R₃} {u₂₃ : T₂₃ ⟶ R₂ ⊗ R₃} {u' : T ⟶ R₁ ⊗ T₂₃}
@@ -421,9 +442,9 @@ lemma singularCup_assoc (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
   simp only [TauCeti.ChainComplex.iCycles_cupCycles]
   exact cupCochain_alexanderWhitneyDiagonal_assoc X hu hμ h₁₂ h h₂₃ h' _ _ _
 
-/-- **Associativity of the cup product with coefficients in a commutative ring** `k`: the case of
-`TopCat.singularCup_assoc` for the cohomology `H^*(X; k)` with coefficients the monoidal unit `k`
-of `ModuleCat k`, the left unitor as coefficient morphism and as pairing. -/
+/-- *Associativity of the cup product with coefficients in a commutative ring* {lean}`k`: the case
+of {name}`TopCat.singularCup_assoc` for the cohomology $`H^*(X; k)` with coefficients the monoidal
+unit {lean}`k` of {lean}`ModuleCat k`, the left unitor as coefficient morphism and as pairing. -/
 lemma singularCup_assoc_unit (X : TopCat.{w}) (k : Type w) [CommRing k] {p q r m m' n : ℕ}
     (h₁₂ : p + q = m) (h : m + r = n) (h₂₃ : q + r = m') (h' : p + m' = n)
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)
@@ -435,10 +456,10 @@ lemma singularCup_assoc_unit (X : TopCat.{w}) (k : Type w) [CommRing k] {p q r m
         (X.singularCup k (λ_ _).inv (λ_ _).hom q r m' h₂₃ b c) :=
   X.singularCup_assoc k (by monoidal) (by monoidal) h₁₂ h h₂₃ h' a b c
 
-/-- **Associativity of the cup product with unit coefficient object**: for coefficients in an
-object `M` with an associative pairing `μ : M ⊗ M ⟶ M`, the cup product along the left unitor of
-the unit object satisfies `(a ⌣ b) ⌣ c = a ⌣ (b ⌣ c)`. This is `TopCat.singularCup_assoc` with
-the coassociativity of the left unitor discharged. -/
+/-- *Associativity of the cup product with unit coefficient object*: for coefficients in an object
+{lean}`M` with an associative pairing $`\mu : M \otimes M \longrightarrow M`, the cup product along
+the left unitor of the unit object satisfies $`(a \smile b) \smile c = a \smile (b \smile c)`. This
+is {name}`TopCat.singularCup_assoc` with the coassociativity of the left unitor discharged. -/
 lemma singularCup_assoc_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {μ : M ⊗ M ⟶ M} (hμ : μ ▷ M ≫ μ = (α_ M M M).hom ≫ M ◁ μ ≫ μ)
     {p q r m m' n : ℕ} (h₁₂ : p + q = m) (h : m + r = n) (h₂₃ : q + r = m') (h' : p + m' = n)
@@ -448,9 +469,9 @@ lemma singularCup_assoc_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing k] [Li
       X.singularCup k (λ_ _).inv μ p m' n h' a (X.singularCup k (λ_ _).inv μ q r m' h₂₃ b c) :=
   singularCup_assoc X k (by monoidal) hμ h₁₂ h h₂₃ h' a b c
 
-/-- **The left unit law for the cup product on singular cohomology**: the class of the constant
-`0`-cocycle with value `e` is a left unit, under the hypotheses of
-`TopCat.cupCochain_constCochain_left`. -/
+/-- *The left unit law for the cup product on singular cohomology*: the class of the constant
+$`0`-cocycle with value {lean}`e` is a left unit, under the hypotheses of
+{name}`TopCat.cupCochain_constCochain_left`. -/
 lemma singularCup_constSingularCocycle_left (X : TopCat.{w}) (k : Type*)
     [CommRing k] [Linear k C] [MonoidalLinear k C] {u : S ⟶ R ⊗ S} {μ : M ⊗ N ⟶ N} {e : R ⟶ M}
     {η : 𝟙_ C ⟶ M} (hu : u ≫ e ▷ S = (λ_ S).inv ≫ η ▷ S) (hμ : η ▷ N ≫ μ = (λ_ N).hom)
@@ -465,9 +486,9 @@ lemma singularCup_constSingularCocycle_left (X : TopCat.{w}) (k : Type*)
   rw [TauCeti.ChainComplex.iCycles_cupCycles, iCycles_constSingularCocycle]
   exact cupCochain_constCochain_left X hu hμ h _
 
-/-- **The right unit law for the cup product on singular cohomology**: the class of the constant
-`0`-cocycle with value `e` is a right unit, under the hypotheses of
-`TopCat.cupCochain_constCochain_right`. -/
+/-- *The right unit law for the cup product on singular cohomology*: the class of the constant
+$`0`-cocycle with value {lean}`e` is a right unit, under the hypotheses of
+{name}`TopCat.cupCochain_constCochain_right`. -/
 lemma singularCup_constSingularCocycle_right (X : TopCat.{w}) (k : Type*)
     [CommRing k] [Linear k C] [MonoidalLinear k C] {u : R ⟶ R ⊗ S} {μ : M ⊗ N ⟶ M} {e : S ⟶ N}
     {η : 𝟙_ C ⟶ N} (hu : u ≫ R ◁ e = (ρ_ R).inv ≫ R ◁ η) (hμ : M ◁ η ≫ μ = (ρ_ M).hom)

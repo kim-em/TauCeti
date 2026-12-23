@@ -9,42 +9,53 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.Data.ZMod.Four
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup square of a degree-one class mod two
 
-For a space `X` and a class `w ∈ H¹(X; 𝔽₂)`, the cup square `w ⌣ w ∈ H²(X; 𝔽₂)` is the
-Bockstein of `w` for the coefficient sequence `0 ⟶ ℤ/2 ⟶ ℤ/4 ⟶ ℤ/2 ⟶ 0`, that is, the first
-Steenrod square `Sq¹ w`. On cochains this is a computation on one singular `2`-simplex `σ`: lift a
-mod-two cocycle `x` to the `ℤ/4`-valued cochain `x'` with values in `{0, 1}`; if `x` takes the
-values `a`, `b`, `c` on the edges `δ 0 σ`, `δ 1 σ`, `δ 2 σ`, then `a + c = b` in `𝔽₂`, and
-`x'(δ 0 σ) - x'(δ 1 σ) + x'(δ 2 σ)` is `2` exactly when `a = c = 1` and `0` otherwise, which is
-twice the value `c a = (x ⌣ x)(σ)` of the cup square. So if `x ⌣ x` is the coboundary of a mod-two
-cochain `y`, the cochain `x' + 2 y'` is a `ℤ/4`-valued cocycle reducing to `x`: a degree-one class
-with vanishing cup square lifts to `H¹(X; ℤ/4)`.
+For a space $`X` and a class $`w \in H^1(X; \mathbb{F}_2)`, the cup square
+$`w \smile w \in H^2(X; \mathbb{F}_2)` is the Bockstein of $`w` for the coefficient sequence
+$`0 \longrightarrow \mathbb{Z}/2 \longrightarrow \mathbb{Z}/4 \longrightarrow \mathbb{Z}/2 \longrightarrow 0`,
+that is, the first Steenrod square $`\operatorname{Sq}^1 w`. On cochains this is a computation on
+one singular $`2`-simplex $`\sigma`: lift a mod-two cocycle $`x` to the $`\mathbb{Z}/4`-valued
+cochain $`x'` with values in $`\{0, 1\}`; if $`x` takes the values $`a`, $`b`, $`c` on the edges
+$`\delta 0 \sigma`, $`\delta 1 \sigma`, $`\delta 2 \sigma`, then $`a + c = b` in $`\mathbb{F}_2`,
+and $`x'(\delta 0 \sigma) - x'(\delta 1 \sigma) + x'(\delta 2 \sigma)` is $`2` exactly when
+$`a = c = 1` and $`0` otherwise, which is twice the value $`c a = (x \smile x)(\sigma)` of the cup
+square. So if $`x \smile x` is the coboundary of a mod-two cochain $`y`, the cochain $`x' + 2 y'` is
+a $`\mathbb{Z}/4`-valued cocycle reducing to $`x`: a degree-one class with vanishing cup square
+lifts to $`H^1(X; \mathbb{Z}/4)`.
 
-When `H₁(X; ℤ)` is killed by `2` no class of `H¹(X; 𝔽₂)` other than `0` lifts. By the universal
-coefficient theorem in degree one, where `H₀(X; ℤ)` is free, `H¹(X; M)` is
-`Hom(H₁(X; ℤ), M)` for every abelian group `M`, compatibly with changing `M`. A homomorphism from a
-group killed by `2` to `ℤ/4` takes values in `{0, 2}`, so its reduction mod two vanishes. Hence on
-such a space the cup square `H¹(X; 𝔽₂) → H²(X; 𝔽₂)` vanishes only at `0`
-(`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`). This is the computation behind the
-mod-two cup length of the real projective plane, where `H₁(ℝP²; ℤ) = ℤ/2`.
+When $`H_1(X; \mathbb{Z})` is killed by $`2` no class of $`H^1(X; \mathbb{F}_2)` other than $`0`
+lifts. By the universal coefficient theorem in degree one, where $`H_0(X; \mathbb{Z})` is free,
+$`H^1(X; M)` is $`\operatorname{Hom}(H_1(X; \mathbb{Z}), M)` for every abelian group $`M`,
+compatibly with changing $`M`. A homomorphism from a group killed by $`2` to $`\mathbb{Z}/4` takes
+values in $`\{0, 2\}`, so its reduction mod two vanishes. Hence on such a space the cup square
+$`H^1(X; \mathbb{F}_2) \to H^2(X; \mathbb{F}_2)` vanishes only at $`0`
+({forward}`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`). This is the computation behind
+the mod-two cup length of the real projective plane, where
+$`H_1(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}/2`.
 
-The cohomology `H*(X; 𝔽₂)` here is that of singular chains with coefficients in `𝔽₂`, with the
-cup product along the unitors of `ModuleCat 𝔽₂`, as in the cup length
-`TauCeti.lsCupLength X (ZMod 2)`; the `ℤ/4` cohomology is that of integral chains.
+The cohomology $`H^*(X; \mathbb{F}_2)` here is that of singular chains with coefficients in
+$`\mathbb{F}_2`, with the cup product along the unitors of {lean}`ModuleCat (ZMod 2)`, as in the
+cup length
+{name (scope := "TauCeti.Topology.Homotopy.LusternikSchnirelmann.CupLength")}`TauCeti.lsCupLength`
+of $`X` with coefficients in $`\mathbb{Z}/2`; the $`\mathbb{Z}/4` cohomology is that of integral
+chains.
 
 ## Main results
 
-* `TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`: if `H₁(X; ℤ)` is killed by `2`, a
-  class `w ∈ H¹(X; 𝔽₂)` has `w ⌣ w = 0` only when `w = 0`.
+* {forward}`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`: if $`H_1(X; \mathbb{Z})` is
+  killed by $`2`, a class $`w \in H^1(X; \mathbb{F}_2)` has $`w \smile w = 0` only when $`w = 0`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.E (Bockstein homomorphisms) and Section 4.L (`Sq¹` is the Bockstein, and
-  `Sq¹ w = w ⌣ w` in degree one).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.E
+  (Bockstein homomorphisms) and Section 4.L ($`\operatorname{Sq}^1` is the Bockstein, and
+  $`\operatorname{Sq}^1 w = w \smile w` in degree one).
 -/
 
 public section
@@ -58,11 +69,11 @@ namespace TopCat
 
 variable (X : TopCat.{0})
 
-/-- The lifting step: let `x` be a mod-two `1`-cocycle of `X`, given by its values on singular
-`1`-simplices, whose cup square is the coboundary of the mod-two `1`-cochain with values `y`. If
-`H₁(X; ℤ)` is killed by `2`, then `x` is the coboundary of a mod-two `0`-cochain. The cochain
-`x' + 2 y'` is an integral `ℤ/4`-valued cocycle reducing to `x`; its class reduces to `0` by the
-universal coefficient theorem in degree one. -/
+/-- The lifting step: let {lean}`x` be a mod-two $`1`-cocycle of {lean}`X`, given by its values on
+singular $`1`-simplices, whose cup square is the coboundary of the mod-two $`1`-cochain with values
+{lean}`y`. If $`H_1(X; \mathbb{Z})` is killed by $`2`, then {lean}`x` is the coboundary of a mod-two
+$`0`-cochain. The cochain $`x' + 2 y'` is an integral $`\mathbb{Z}/4`-valued cocycle reducing to
+{lean}`x`; its class reduces to $`0` by the universal coefficient theorem in degree one. -/
 private lemma exists_sub_eq_of_two_smul_eq_zero
     (h2 : ∀ c : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
       (ModuleCat.of ℤ ℤ)).obj X, (2 : ℤ) • c = 0)
@@ -123,8 +134,9 @@ private lemma exists_sub_eq_of_two_smul_eq_zero
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, hz]
   exact ZMod.cast_cast_add_two_mul_cast _ _
 
-/-- **The cup square of a degree-one class mod two.** If `H₁(X; ℤ)` is killed by `2`, as for the
-real projective plane, a class `w ∈ H¹(X; 𝔽₂)` has `w ⌣ w = 0` only when `w = 0`. -/
+/-- *The cup square of a degree-one class mod two.* If $`H_1(X; \mathbb{Z})` is killed by $`2`, as
+for the real projective plane, a class $`w \in H^1(X; \mathbb{F}_2)` has $`w \smile w = 0` only when
+$`w = 0`. -/
 theorem singularCup_self_eq_zero_iff_of_two_smul_eq_zero
     (h2 : ∀ c : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj
       (ModuleCat.of ℤ ℤ)).obj X, (2 : ℤ) • c = 0)

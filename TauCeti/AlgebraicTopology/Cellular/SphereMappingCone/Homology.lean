@@ -13,85 +13,94 @@ public import TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Coordinates
 public import TauCeti.LinearAlgebra.LinearMap.Ker
 public import TauCeti.LinearAlgebra.LinearMap.Range
 public import Mathlib.Data.ZMod.QuotientRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The singular homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹`, including Moore spaces
+# The singular homology of $`S^{n+1} \cup_f D^{k+1}`, including Moore spaces
 
-Attaching a `(k + 1)`-cell to the sphere `Sⁿ⁺¹` along a map `f : Sᵏ → Sⁿ⁺¹` with `n + 1 ≤ k` gives
-a CW complex `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` with one cell in each of the dimensions `0`, `n + 1` and `k + 1`. For
-every such `f`, `H₀(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`
-(`TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`) and the homology vanishes outside
-these three degrees (`TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`). The two remaining
-degrees depend on whether the two positive cell dimensions are adjacent.
+Attaching a $`(k + 1)`-cell to the sphere $`S^{n+1}` along a map $`f : S^k \to S^{n+1}` with
+$`n + 1 \le k` gives a CW complex $`S^{n+1} \cup_f D^{k+1}` with one cell in each of the dimensions
+$`0`, $`n + 1` and $`k + 1`. For every such $`f`, $`H_0(S^{n+1} \cup_f D^{k+1}; R) \cong R`
+({forward}`TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`) and the homology vanishes
+outside these three degrees ({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`).
+The two remaining degrees depend on whether the two positive cell dimensions are adjacent.
 
-For `k = n + 1`, attaching an `(n + 2)`-cell to `Sⁿ⁺¹` along `f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree `m` gives
-the space `X = Sⁿ⁺¹ ∪_f Dⁿ⁺²` (`TauCeti.sphereMappingCone f`), a CW complex with one cell in each of
-the dimensions `0`, `n + 1` and `n + 2` (`TauCeti.sphereMappingConeCWComplex`). With coefficients in
-a ring `R`, its cellular chain complex is `R` in these three degrees and `0` elsewhere, and in the
-oriented coordinates of `TauCeti.sphereMappingConeSphereCoord` the differential out of degree
-`n + 2` is right multiplication by `m` (`TauCeti.sphereMappingConeSphereCoord_d`). The other
-differentials vanish: the differential out of degree `n + 1` lands in the zero group when `n ≥ 1`,
-and when `n = 0` both ends of the `1`-cell lie at the single `0`-cell, so its incidence number is
-`1 - 1 = 0` (`TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`). Reading off the
+For $`k = n + 1`, attaching an $`(n + 2)`-cell to $`S^{n+1}` along $`f : S^{n+1} \to S^{n+1}` of
+degree $`m` gives the space $`X = S^{n+1} \cup_f D^{n+2}` ({name}`TauCeti.sphereMappingCone` $`f`),
+a CW complex with one cell in each of the dimensions $`0`, $`n + 1` and $`n + 2`
+({name}`TauCeti.sphereMappingConeCWComplex`). With coefficients in a ring $`R`, its cellular chain
+complex is $`R` in these three degrees and $`0` elsewhere, and in the oriented coordinates of
+{name}`TauCeti.sphereMappingConeSphereCoord` the differential out of degree $`n + 2` is right
+multiplication by $`m` ({name}`TauCeti.sphereMappingConeSphereCoord_d`). The other differentials
+vanish: the differential out of degree $`n + 1` lands in the zero group when $`n \ge 1`, and when
+$`n = 0` both ends of the $`1`-cell lie at the single $`0`-cell, so its incidence number is
+$`1 - 1 = 0` ({name}`TauCeti.cellularIncidence_zero_eq_zero_of_subsingleton`). Reading off the
 homology of this complex and transporting it along the cellular–singular comparison
-`TauCeti.cellularSingularHomologyIsoOfCWComplex` gives
+{name}`TauCeti.cellularSingularHomologyIsoOfCWComplex` gives
 
-* `H₀(X; R) ≅ R` (`TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`);
-* `H_{n+1}(X; R) ≅ R / R m` (`TauCeti.sphereMappingConeSingularHomologyLinearEquiv`);
-* `H_{n+2}(X; R) ≅ {r : R | r * m = 0}`, the `m`-torsion of `R`
-  (`TauCeti.sphereMappingConeSingularHomologyTopLinearEquiv`), which vanishes when right
-  multiplication by `m` is injective (`TauCeti.isZero_sphereMappingCone_singularHomology_top`);
-* `Hₖ(X; R) = 0` in every other degree
-  (`TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`).
+* $`H_0(X; R) \cong R` ({forward}`TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`);
+* $`H_{n+1}(X; R) \cong R / R m` ({forward}`TauCeti.sphereMappingConeSingularHomologyLinearEquiv`);
+* $`H_{n+2}(X; R) \cong \{r : R \mid r \cdot m = 0\}`, the $`m`-torsion of $`R`
+  ({forward}`TauCeti.sphereMappingConeSingularHomologyTopLinearEquiv`), which vanishes when right
+  multiplication by $`m` is injective
+  ({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_top`);
+* $`H_k(X; R) = 0` in every other degree
+  ({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`).
 
-Only the last two differentials depend on `f`, so `H₀` and the vanishing in the other degrees hold
-for every `f`, and the degree enters only through `H_{n+1}` and `H_{n+2}`.
+Only the last two differentials depend on $`f`, so $`H_0` and the vanishing in the other degrees
+hold for every $`f`, and the degree enters only through $`H_{n+1}` and $`H_{n+2}`.
 
-Integrally `H_{n+1}(X; ℤ) ≅ ℤ/m` for every `m`
-(`TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`), and `H_{n+2}(X; ℤ) = 0` for `m ≠ 0`
-(`TauCeti.isZero_sphereMappingCone_singularHomology_int_top`), so for `m ≠ 0` the space `X` is the
-Moore space `M(ℤ/m, n + 1)`; for `m = 0` it has the homology of `Sⁿ⁺¹ ∨ Sⁿ⁺²`. If `m` is a unit
-in `R`, all positive-degree homology with coefficients in `R` vanishes
-(`TauCeti.isZero_sphereMappingCone_singularHomology_of_isUnit`). For every `m` the
-positive-degree homology with coefficients in `R` is killed by `m`
-(`TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`). For instance the Moore space
-`M(ℤ/3, 2) = S² ∪_f D³`, with `f` of degree `3`, has the mod-`2` homology of a point while its
-integral homology is not that of a point.
+Integrally $`H_{n+1}(X; \mathbb{Z}) \cong \mathbb{Z}/m` for every $`m`
+({forward}`TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`), and
+$`H_{n+2}(X; \mathbb{Z}) = 0` for $`m \ne 0`
+({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_int_top`), so for $`m \ne 0` the space
+$`X` is the Moore space $`M(\mathbb{Z}/m, n + 1)`; for $`m = 0` it has the homology of
+$`S^{n+1} \lor S^{n+2}`. If $`m` is a unit in $`R`, all positive-degree homology with coefficients
+in $`R` vanishes ({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_of_isUnit`). For every
+$`m` the positive-degree homology with coefficients in $`R` is killed by $`m`
+({forward}`TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`). For instance the Moore space
+$`M(\mathbb{Z}/3, 2) = S^2 \cup_f D^3`, with $`f` of degree $`3`, has the mod-$`2` homology of a
+point while its integral homology is not that of a point.
 
-When `n + 1 < k`, the `(k + 1)`-cell is not adjacent in dimension to the other two cells, so the
-differentials into and out of degree `k + 1` vanish, as does the differential into degree `n + 1`.
-The differential out of degree `n + 1` vanishes for every `f`, as above. Hence
-`H_{n+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R` and `H_{k+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R` through the coordinates of the
-two cells (`TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv`,
-`TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv`), whatever `f` is. For `k = 2n + 1`
-these are the two-cell complexes on which the Hopf invariant of `f` is defined.
+When $`n + 1 < k`, the $`(k + 1)`-cell is not adjacent in dimension to the other two cells, so the
+differentials into and out of degree $`k + 1` vanish, as does the differential into degree $`n + 1`.
+The differential out of degree $`n + 1` vanishes for every $`f`, as above. Hence
+$`H_{n+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R` and $`H_{k+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`
+through the coordinates of the two cells
+({forward}`TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv`,
+{forward}`TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv`), whatever $`f` is. For
+$`k = 2n + 1` these are the two-cell complexes on which the Hopf invariant of $`f` is defined.
 
 ## Main declarations
 
-* `TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`: `H₀(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`.
-* `TauCeti.sphereMappingConeSingularHomologyLinearEquiv`: `H_{n+1}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R) ≅ R / R m`.
-* `TauCeti.sphereMappingConeSingularHomologyTopLinearEquiv`: `H_{n+2}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R)` is the
-  `m`-torsion of `R`.
-* `TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`: the homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹`
-  vanishes outside the degrees `0`, `n + 1` and `k + 1`.
-* `TauCeti.isZero_sphereMappingCone_singularHomology_top`: `H_{n+2}` vanishes when right
-  multiplication by `m` is injective.
-* `TauCeti.isZero_sphereMappingCone_singularHomology_of_isUnit`: the space is `R`-acyclic when the
-  degree is a unit of `R`.
-* `TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`: the positive-degree homology is
-  killed by the degree `m`.
-* `TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`,
-  `TauCeti.isZero_sphereMappingCone_singularHomology_int_top`: the integral homology, that of the
-  Moore space `M(ℤ/m, n + 1)` for `m ≠ 0`.
-* `TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv`,
-  `TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv`: for `n + 1 < k`,
-  `H_{n+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R` and `H_{k+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`.
+* {forward}`TauCeti.sphereMappingConeSingularHomologyZeroLinearEquiv`:
+  $`H_0(S^{n+1} \cup_f D^{k+1}; R) \cong R`.
+* {forward}`TauCeti.sphereMappingConeSingularHomologyLinearEquiv`:
+  $`H_{n+1}(S^{n+1} \cup_f D^{n+2}; R) \cong R / R m`.
+* {forward}`TauCeti.sphereMappingConeSingularHomologyTopLinearEquiv`:
+  $`H_{n+2}(S^{n+1} \cup_f D^{n+2}; R)` is the $`m`-torsion of $`R`.
+* {forward}`TauCeti.isZero_sphereMappingCone_singularHomology_of_ne`: the homology of
+  $`S^{n+1} \cup_f D^{k+1}` vanishes outside the degrees $`0`, $`n + 1` and $`k + 1`.
+* {forward}`TauCeti.isZero_sphereMappingCone_singularHomology_top`: $`H_{n+2}` vanishes when right
+  multiplication by $`m` is injective.
+* {forward}`TauCeti.isZero_sphereMappingCone_singularHomology_of_isUnit`: the space is $`R`-acyclic
+  when the degree is a unit of $`R`.
+* {forward}`TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`: the positive-degree homology
+  is killed by the degree $`m`.
+* {forward}`TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`,
+  {forward}`TauCeti.isZero_sphereMappingCone_singularHomology_int_top`: the integral homology, that
+  of the Moore space $`M(\mathbb{Z}/m, n + 1)` for $`m \ne 0`.
+* {forward}`TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv`,
+  {forward}`TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv`: for $`n + 1 < k`,
+  $`H_{n+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R` and $`H_{k+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 2.2, Example 2.40 (the Moore spaces `Sⁿ ∪_f eⁿ⁺¹`), and Section 4.B (the complexes
-  `Sⁿ ∪_f e²ⁿ` of the Hopf invariant).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 2.2, Example 2.40 (the Moore spaces $`S^n \cup_f e^{n+1}`), and Section 4.B (the complexes
+  $`S^n \cup_f e^{2n}` of the Hopf invariant).
 -/
 
 public section
@@ -110,13 +119,14 @@ variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1) 
 
 section General
 
-/-! ### Attaching a cell of dimension at least `n + 2` -/
+/-! ### Attaching a cell of dimension at least $`n + 2` -/
 
 variable {k : ℕ} (hk : n + 1 ≤ k)
   (f : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, sphere (0 : EuclideanSpace ℝ ι) 1))
 
-/-- The cellular differential of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` out of degree `n + 1` vanishes. For `n ≥ 1` its
-target carries no cell, and for `n = 0` both ends of the `1`-cell lie at the single `0`-cell. -/
+/-- The cellular differential of $`S^{n+1} \cup_f D^{k+1}` out of degree $`n + 1` vanishes. For
+$`n \ge 1` its target carries no cell, and for $`n = 0` both ends of the $`1`-cell lie at the single
+$`0`-cell. -/
 theorem cellularChainComplex_sphereMappingCone_d_succ_eq_zero :
     letI := sphereMappingConeCWComplex h hk f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).d (n + 1) n = 0 := by
@@ -129,8 +139,9 @@ theorem cellularChainComplex_sphereMappingCone_d_succ_eq_zero :
   · exact cellularChainComplex_d_eq_zero_of_isEmpty_or _ _
       (.inr (isEmpty_cell_sphereMappingConeCWComplex h hk f (by omega) (by omega) (by omega)))
 
-/-- The cellular differential of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` out of degree `1` vanishes: for `n = 0` this is
-`cellularChainComplex_sphereMappingCone_d_succ_eq_zero`, and for `n ≥ 1` there is no `1`-cell. -/
+/-- The cellular differential of $`S^{n+1} \cup_f D^{k+1}` out of degree $`1` vanishes: for $`n = 0`
+this is {name}`cellularChainComplex_sphereMappingCone_d_succ_eq_zero`, and for $`n \ge 1` there is
+no $`1`-cell. -/
 private lemma cellularChainComplex_d_one_eq_zero :
     letI := sphereMappingConeCWComplex h hk f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).d 1 0 = 0 := by
@@ -140,8 +151,8 @@ private lemma cellularChainComplex_d_one_eq_zero :
   · exact cellularChainComplex_d_eq_zero_of_isEmpty_or _ _
       (.inl (isEmpty_cell_sphereMappingConeCWComplex h hk f (by omega) (by omega) (by omega)))
 
-/-- The cellular differential of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` into degree `k + 1` vanishes: its source carries
-no cell. -/
+/-- The cellular differential of $`S^{n+1} \cup_f D^{k+1}` into degree $`k + 1` vanishes: its source
+carries no cell. -/
 private lemma cellularChainComplex_d_into_top_eq_zero :
     letI := sphereMappingConeCWComplex h hk f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).d (k + 1 + 1) (k + 1) = 0 := by
@@ -149,7 +160,8 @@ private lemma cellularChainComplex_d_into_top_eq_zero :
   exact cellularChainComplex_d_eq_zero_of_isEmpty_or _ _
     (.inl (isEmpty_cell_sphereMappingConeCWComplex h hk f (by omega) (by omega) (by omega)))
 
-/-- The singular homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` is the homology of its cellular chain complex. -/
+/-- The singular homology of $`S^{n+1} \cup_f D^{k+1}` is the homology of its cellular chain
+complex. -/
 private def singularHomologyIsoCellular (j : ℕ) :
     letI := sphereMappingConeCWComplex h hk f
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) j).obj
@@ -159,8 +171,8 @@ private def singularHomologyIsoCellular (j : ℕ) :
   have := finite_sphereMappingConeCWComplex h hk f
   (cellularSingularHomologyIsoOfCWComplex (sphereMappingCone f) (ModuleCat.of R R) j).symm
 
-/-- **The homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` in degree `0`.** For every `f : Sᵏ → Sⁿ⁺¹` with
-`n + 1 ≤ k`, `H₀(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`. -/
+/-- *The homology of $`S^{n+1} \cup_f D^{k+1}` in degree $`0`.* For every $`f : S^k \to S^{n+1}`
+with $`n + 1 \le k`, $`H_0(S^{n+1} \cup_f D^{k+1}; R) \cong R`. -/
 def sphereMappingConeSingularHomologyZeroLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[R] R :=
@@ -173,9 +185,9 @@ def sphereMappingConeSingularHomologyZeroLinearEquiv :
       ((cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).shape 0 0 (by simp))
 
 include h hk in
-/-- **The homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` vanishes outside the dimensions of its cells.** For every
-`f : Sᵏ → Sⁿ⁺¹` with `n + 1 ≤ k`, `Hⱼ(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) = 0` for `j` other than `0`, `n + 1` and
-`k + 1`. -/
+/-- *The homology of $`S^{n+1} \cup_f D^{k+1}` vanishes outside the dimensions of its cells.* For
+every $`f : S^k \to S^{n+1}` with $`n + 1 \le k`, $`H_j(S^{n+1} \cup_f D^{k+1}; R) = 0` for
+{lean}`j` other than $`0`, $`n + 1` and $`k + 1`. -/
 theorem isZero_sphereMappingCone_singularHomology_of_ne {j : ℕ} (h0 : j ≠ 0) (h1 : j ≠ n + 1)
     (h2 : j ≠ k + 1) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) j).obj
@@ -202,8 +214,9 @@ variable (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι)) {m
     m • (reducedSingularHomologySphereIso (ModuleCat.of R R) b).inv)
 
 include hf in
-/-- In the oriented coordinates of its cells, the cellular differential of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` out of
-degree `n + 2` is right multiplication by `m`, as a commuting square of linear maps. -/
+/-- In the oriented coordinates of its cells, the cellular differential of $`S^{n+1} \cup_f D^{n+2}`
+out of degree $`n + 2` is right multiplication by {lean}`m`, as a commuting square of linear maps.
+-/
 private lemma toSpanSingleton_comp_topCoord :
     letI := sphereMappingConeCWComplex h le_rfl f
     LinearMap.toSpanSingleton R R (m : R) ∘ₗ (sphereMappingConeTopCoord h R f : _ →ₗ[R] R) =
@@ -216,9 +229,10 @@ private lemma toSpanSingleton_comp_topCoord :
     (uniqueCellSphereCWComplex h n.succ_ne_zero).default f m hf x).symm
 
 include hf in
-/-- **The homology of a Moore space in the dimension of its sphere.** For `f : Sⁿ⁺¹ → Sⁿ⁺¹` of
-degree `m`, in the sense that `f` sends the standard generator of `H_redₙ₊₁(Sⁿ⁺¹; R)` to `m` times
-the generator determined by the orthonormal basis `b`, `H_{n+1}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R) ≅ R / R m`. -/
+/-- *The homology of a Moore space in the dimension of its sphere.* For $`f : S^{n+1} \to S^{n+1}`
+of degree {lean}`m`, in the sense that {lean}`f` sends the standard generator of
+$`\tilde{H}_{n+1}(S^{n+1}; R)` to {lean}`m` times the generator determined by the orthonormal basis
+{lean}`b`, $`H_{n+1}(S^{n+1} \cup_f D^{n+2}; R) \cong R / R m`. -/
 def sphereMappingConeSingularHomologyLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) (n + 1)).obj
         (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[R] R ⧸ R ∙ (m : R) :=
@@ -232,8 +246,9 @@ def sphereMappingConeSingularHomologyLinearEquiv :
         (toSpanSingleton_comp_topCoord h R f b hf)).trans (LinearMap.range_toSpanSingleton _))
 
 include hf in
-/-- **The top homology of a Moore space.** For `f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree `m`,
-`H_{n+2}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R)` is the `m`-torsion `{r : R | r * m = 0}` of `R`. -/
+/-- *The top homology of a Moore space.* For $`f : S^{n+1} \to S^{n+1}` of degree {lean}`m`,
+$`H_{n+2}(S^{n+1} \cup_f D^{n+2}; R)` is the {lean}`m`-torsion {lean}`{r : R | r * m = 0}` of
+{lean}`R`. -/
 def sphereMappingConeSingularHomologyTopLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) (n + 1 + 1)).obj
         (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[R]
@@ -248,9 +263,9 @@ def sphereMappingConeSingularHomologyTopLinearEquiv :
           f).injective (toSpanSingleton_comp_topCoord h R f b hf))
 
 include h hf in
-/-- **The top homology of a Moore space vanishes without `m`-torsion.** If `f : Sⁿ⁺¹ → Sⁿ⁺¹` has
-degree `m` and right multiplication by `m` is injective on `R`, then
-`H_{n+2}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R) = 0`. -/
+/-- *The top homology of a Moore space vanishes without {lean}`m`-torsion.* If
+$`f : S^{n+1} \to S^{n+1}` has degree {lean}`m` and right multiplication by {lean}`m` is injective
+on {lean}`R`, then $`H_{n+2}(S^{n+1} \cup_f D^{n+2}; R) = 0`. -/
 theorem isZero_sphereMappingCone_singularHomology_top (hm : IsRightRegular (m : R)) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) (n + 1 + 1)).obj
       (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f))) := by
@@ -264,10 +279,11 @@ theorem isZero_sphereMappingCone_singularHomology_top (hm : IsRightRegular (m : 
     (sphereMappingConeSingularHomologyTopLinearEquiv h R f b hf).toEquiv.subsingleton
 
 include h hf in
-/-- **A Moore space is acyclic over a ring in which its degree is a unit.** If `f : Sⁿ⁺¹ → Sⁿ⁺¹`
-has degree `m` and `m` is a unit of `R`, then `Hₖ(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R) = 0` for every `k ≠ 0`. For
-instance the Moore space `M(ℤ/3, 2) = S² ∪_f D³`, with `f` of degree `3`, has the homology of a
-point with coefficients in `ZMod 2`. -/
+/-- *A Moore space is acyclic over a ring in which its degree is a unit.* If
+$`f : S^{n+1} \to S^{n+1}` has degree {lean}`m` and {lean}`m` is a unit of {lean}`R`, then
+$`H_k(S^{n+1} \cup_f D^{n+2}; R) = 0` for every $`k \ne 0`. For instance the Moore space
+$`M(\mathbb{Z}/3, 2) = S^2 \cup_f D^3`, with {lean}`f` of degree $`3`, has the homology of a point
+with coefficients in {lean}`ZMod 2`. -/
 theorem isZero_sphereMappingCone_singularHomology_of_isUnit (hm : IsUnit (m : R)) {k : ℕ}
     (hk : k ≠ 0) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) k).obj
@@ -285,10 +301,10 @@ theorem isZero_sphereMappingCone_singularHomology_of_isUnit (hm : IsUnit (m : R)
   exact isZero_sphereMappingCone_singularHomology_of_ne h R le_rfl f hk h1 h2
 
 include h hf in
-/-- **The positive-degree homology of a Moore space is killed by its degree.** For
-`f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree `m`, every class `z` of `Hₖ(Sⁿ⁺¹ ∪_f Dⁿ⁺²; R)`, `k ≠ 0`, satisfies
-`m • z = 0`: the only such groups that need not vanish are `H_{n+1} ≅ R / R m` and
-`H_{n+2} ≅ {r : R | r * m = 0}`. -/
+/-- *The positive-degree homology of a Moore space is killed by its degree.* For
+$`f : S^{n+1} \to S^{n+1}` of degree {lean}`m`, every class {lean}`z` of
+$`H_k(S^{n+1} \cup_f D^{n+2}; R)`, $`k \ne 0`, satisfies $`m \cdot z = 0`: the only such groups that
+need not vanish are $`H_{n+1} \cong R / R m` and $`H_{n+2} \cong \{r : R \mid r \cdot m = 0\}`. -/
 theorem zsmul_eq_zero_sphereMappingCone_singularHomology {k : ℕ} (hk : k ≠ 0)
     (z : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) k).obj
       (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f))) :
@@ -317,13 +333,13 @@ end Moore
 
 section Lacunary
 
-/-! ### Attaching a cell of dimension at least `n + 3` -/
+/-! ### Attaching a cell of dimension at least $`n + 3` -/
 
 variable {k : ℕ} (hk : n + 1 < k)
   (f : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, sphere (0 : EuclideanSpace ℝ ι) 1))
 
-/-- For `n + 1 < k`, the cellular differential of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` into degree `n + 1` vanishes: its
-source, of dimension `n + 2`, carries no cell. -/
+/-- For $`n + 1 < k`, the cellular differential of $`S^{n+1} \cup_f D^{k+1}` into degree $`n + 1`
+vanishes: its source, of dimension $`n + 2`, carries no cell. -/
 private lemma cellularChainComplex_d_into_sphere_eq_zero :
     letI := sphereMappingConeCWComplex h hk.le f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).d (n + 1 + 1) (n + 1) = 0 := by
@@ -331,8 +347,8 @@ private lemma cellularChainComplex_d_into_sphere_eq_zero :
   exact cellularChainComplex_d_eq_zero_of_isEmpty_or _ _
     (.inl (isEmpty_cell_sphereMappingConeCWComplex h hk.le f (by omega) (by omega) (by omega)))
 
-/-- For `n + 1 < k`, the cellular differential of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` out of degree `k + 1` vanishes:
-its target, of dimension `k`, carries no cell. -/
+/-- For $`n + 1 < k`, the cellular differential of $`S^{n+1} \cup_f D^{k+1}` out of degree $`k + 1`
+vanishes: its target, of dimension {lean}`k`, carries no cell. -/
 theorem cellularChainComplex_sphereMappingCone_d_top_eq_zero :
     letI := sphereMappingConeCWComplex h hk.le f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).d (k + 1) k = 0 := by
@@ -340,9 +356,9 @@ theorem cellularChainComplex_sphereMappingCone_d_top_eq_zero :
   exact cellularChainComplex_d_eq_zero_of_isEmpty_or _ _
     (.inr (isEmpty_cell_sphereMappingConeCWComplex h hk.le f (by omega) (by omega) (by omega)))
 
-/-- **The homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹` in the dimension of its sphere.** For `f : Sᵏ → Sⁿ⁺¹` with
-`n + 1 < k`, every cellular differential at the `(n + 1)`-cell vanishes, so
-`H_{n+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`, through the coordinate of that cell. -/
+/-- *The homology of $`S^{n+1} \cup_f D^{k+1}` in the dimension of its sphere.* For
+$`f : S^k \to S^{n+1}` with $`n + 1 < k`, every cellular differential at the $`(n + 1)`-cell
+vanishes, so $`H_{n+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`, through the coordinate of that cell. -/
 def sphereMappingConeSingularHomologySphereLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) (n + 1)).obj
         (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[R] R :=
@@ -354,10 +370,11 @@ def sphereMappingConeSingularHomologySphereLinearEquiv :
       (cellularChainCoord _ R default) (cellularChainComplex_d_into_sphere_eq_zero h R hk f)
       (cellularChainComplex_sphereMappingCone_d_succ_eq_zero h R hk.le f)
 
-/-- `TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv` identifies `r : R` with the
-homology class of `r` times the basis chain of the `(n + 1)`-cell: `.symm r` is the image, under the
-cellular–singular comparison `TauCeti.cellularSingularHomologyIsoOfCWComplex`, of the class of any
-cellular cycle `z` whose chain is `r • TauCeti.cellularChainBasis _ R (n + 1) c`. -/
+/-- {name}`TauCeti.sphereMappingConeSingularHomologySphereLinearEquiv` identifies $`r : R` with the
+homology class of {lean}`r` times the basis chain of the $`(n + 1)`-cell: {name}`LinearEquiv.symm`
+applied to {lean}`r` is the image, under the cellular–singular comparison
+{name}`TauCeti.cellularSingularHomologyIsoOfCWComplex`, of the class of any cellular cycle {lean}`z`
+whose chain is $`r \cdot \operatorname{cellularChainBasis}(R, n + 1, c)`. -/
 theorem sphereMappingConeSingularHomologySphereLinearEquiv_symm_apply (r : R)
     (c : letI := sphereMappingConeCWComplex h hk.le f; cell (sphereMappingCone f) (n + 1))
     (z : letI := sphereMappingConeCWComplex h hk.le f
@@ -378,10 +395,10 @@ theorem sphereMappingConeSingularHomologySphereLinearEquiv_symm_apply (r : R)
   rw [Subsingleton.elim c default, ← cellularChainCoord_symm_apply] at hz
   simp [sphereMappingConeSingularHomologySphereLinearEquiv, singularHomologyIsoCellular, hz]
 
-/-- **The top homology of `Sⁿ⁺¹ ∪_f Dᵏ⁺¹`.** For `f : Sᵏ → Sⁿ⁺¹` with `n + 1 < k`, every cellular
-differential at the `(k + 1)`-cell vanishes, so `H_{k+1}(Sⁿ⁺¹ ∪_f Dᵏ⁺¹; R) ≅ R`, through the
-coordinate of that cell, oriented by its characteristic map
-`TauCeti.sphereMappingConeTopCellMap f`. -/
+/-- *The top homology of $`S^{n+1} \cup_f D^{k+1}`.* For $`f : S^k \to S^{n+1}` with $`n + 1 < k`,
+every cellular differential at the $`(k + 1)`-cell vanishes, so
+$`H_{k+1}(S^{n+1} \cup_f D^{k+1}; R) \cong R`, through the coordinate of that cell, oriented by its
+characteristic map {lean}`TauCeti.sphereMappingConeTopCellMap f`. -/
 def sphereMappingConeSingularHomologyTopCellLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) (k + 1)).obj
         (ModuleCat.of R R)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[R] R :=
@@ -394,11 +411,12 @@ def sphereMappingConeSingularHomologyTopCellLinearEquiv :
       (cellularChainComplex_d_into_top_eq_zero h R hk.le f)
       (cellularChainComplex_sphereMappingCone_d_top_eq_zero h R hk f)
 
-/-- `TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv` identifies `r : R` with the
-homology class of `r` times the basis chain of the `(k + 1)`-cell
-`TauCeti.sphereMappingConeTopCell`, oriented by its characteristic map: `.symm r` is the image,
-under the cellular–singular comparison `TauCeti.cellularSingularHomologyIsoOfCWComplex`, of the
-class of any cellular cycle `z` whose chain is that multiple. -/
+/-- {name}`TauCeti.sphereMappingConeSingularHomologyTopCellLinearEquiv` identifies $`r : R` with the
+homology class of {lean}`r` times the basis chain of the $`(k + 1)`-cell
+{name}`TauCeti.sphereMappingConeTopCell`, oriented by its characteristic map:
+{name}`LinearEquiv.symm` applied to {lean}`r` is the image, under the cellular–singular comparison
+{name}`TauCeti.cellularSingularHomologyIsoOfCWComplex`, of the class of any cellular cycle {lean}`z`
+whose chain is that multiple. -/
 theorem sphereMappingConeSingularHomologyTopCellLinearEquiv_symm_apply (r : R)
     (z : letI := sphereMappingConeCWComplex h hk.le f
       (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).cycles (k + 1))
@@ -437,9 +455,11 @@ variable {ι : Type} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1)
     m • (reducedSingularHomologySphereIso (ModuleCat.of ℤ ℤ) b).inv)
 
 include hf in
-/-- **The integral homology in the dimension of the sphere.** For `f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree
-`m`, `H_{n+1}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; ℤ) ≅ ℤ/m`. For `m ≠ 0` this is the Moore space `M(ℤ/m, n + 1)`
-(`TauCeti.isZero_sphereMappingCone_singularHomology_int_top`), and for `m = 0` it is `ℤ`. -/
+/-- *The integral homology in the dimension of the sphere.* For $`f : S^{n+1} \to S^{n+1}` of degree
+{lean}`m`, $`H_{n+1}(S^{n+1} \cup_f D^{n+2}; \mathbb{Z}) \cong \mathbb{Z}/m`. For $`m \ne 0` this is
+the Moore space $`M(\mathbb{Z}/m, n + 1)`
+({forward}`TauCeti.isZero_sphereMappingCone_singularHomology_int_top`), and for $`m = 0` it is
+$`\mathbb{Z}`. -/
 def sphereMappingConeSingularHomologyIntLinearEquiv :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj
         (ModuleCat.of ℤ ℤ)).obj (TopCat.of (sphereMappingCone f)) ≃ₗ[ℤ] ZMod m.natAbs :=
@@ -448,8 +468,8 @@ def sphereMappingConeSingularHomologyIntLinearEquiv :
     (Int.quotientSpanEquivZMod m).toAddEquiv.toIntLinearEquiv
 
 include h hf in
-/-- **The top integral homology of a Moore space vanishes.** For `f : Sⁿ⁺¹ → Sⁿ⁺¹` of degree
-`m ≠ 0`, `H_{n+2}(Sⁿ⁺¹ ∪_f Dⁿ⁺²; ℤ) = 0`. -/
+/-- *The top integral homology of a Moore space vanishes.* For $`f : S^{n+1} \to S^{n+1}` of degree
+$`m \ne 0`, $`H_{n+2}(S^{n+1} \cup_f D^{n+2}; \mathbb{Z}) = 0`. -/
 theorem isZero_sphereMappingCone_singularHomology_int_top (hm : m ≠ 0) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1 + 1)).obj
       (ModuleCat.of ℤ ℤ)).obj (TopCat.of (sphereMappingCone f))) :=

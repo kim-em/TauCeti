@@ -8,21 +8,23 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 
+set_option doc.verso true
+
 /-!
 # Associativity of the singular cap product
 
 For singular chains and cochains with coefficients in a commutative ring, iterated capping agrees
 with capping by the cup product:
 
-`(x ⌢ α) ⌢ β = x ⌢ (α ⌣ β)`.
+$`(x \frown \alpha) \frown \beta = x \frown (\alpha \smile \beta)`.
 
-The equality first holds on chains.  Both sides evaluate an `n`-simplex on the same three faces:
-the front `p`-face for `α`, the following `q`-face for `β`, and the back `r`-face retained as
-the resulting chain.  It then descends to singular homology and cohomology.
+The equality first holds on chains. Both sides evaluate an $`n`-simplex on the same three faces: the
+front $`p`-face for $`\alpha`, the following $`q`-face for $`\beta`, and the back $`r`-face retained
+as the resulting chain. It then descends to singular homology and cohomology.
 
-The coefficients are the tensor unit of `ModuleCat k`; its unitors implement both multiplication
-of cochain values and their action on chains.  This is the ordinary cap--cup associativity law of
-A. Hatcher, *Algebraic Topology*, Section 3.3.
+The coefficients are the tensor unit of {name}`ModuleCat` over $`k`; its unitors implement both
+multiplication of cochain values and their action on chains. This is the ordinary cap--cup
+associativity law of A. Hatcher, _Algebraic Topology_, Section 3.3.
 -/
 
 public section
@@ -40,8 +42,8 @@ variable (X : TopCat.{w}) (k : Type w) [CommRing k]
 attribute [local instance] hasFiniteCoproducts_of_hasCoproducts
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
 
-/-- **Cap--cup associativity on singular chains**: capping successively with cochains `φ` and
-`ψ` is capping once with their cup product. -/
+/-- *Cap--cup associativity on singular chains*: capping successively with cochains {lean}`φ` and
+{lean}`ψ` is capping once with their cup product. -/
 lemma capChain_alexanderWhitneyDiagonal_assoc
     {p q r m n : ℕ} (hp : p + m = n) (hq : q + r = m)
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k))
@@ -108,7 +110,7 @@ lemma capChain_alexanderWhitneyDiagonal_assoc
   rw [mul_assoc, mul_assoc, mul_comm (a 1) (b 1)]
 
 /-- The cycle-level form of cap--cup associativity: capping cycles successively by the cocycles
-`φ` and `ψ` is capping once by their cup product. -/
+{lean}`φ` and {lean}`ψ` is capping once by their cup product. -/
 private lemma capCycles_comp_capCycles_cupCycles
     {p q r m n : ℕ} (hp : p + m = n) (hq : q + r = m)
     (φ : (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))).cycles p)
@@ -141,9 +143,9 @@ private lemma capCycles_comp_capCycles_cupCycles
       (((X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k
         (𝟙_ (ModuleCat.{w} k))).iCycles q).hom ψ)
 
-/-- **Cap--cup associativity in singular homology**: for ordinary cohomology and homology with
-coefficients in a commutative ring, capping successively by `α` and `β` is capping by
-`α ⌣ β`. -/
+/-- *Cap--cup associativity in singular homology*: for ordinary cohomology and homology with
+coefficients in a commutative ring, capping successively by {lean}`α` and {lean}`β` is capping by
+$`\alpha \smile \beta`. -/
 lemma singularCap_assoc
     {p q r m n : ℕ} (hp : p + m = n) (hq : q + r = m)
     (α : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p)

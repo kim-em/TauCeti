@@ -11,97 +11,106 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.LocalSystem
 public import TauCeti.Topology.Homotopy.Contractible
 public import TauCeti.Topology.Homotopy.SerreFibration.WeakHomotopyEquivalence
 public import TauCeti.Topology.Homotopy.TopCat.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local system of fibre cohomology of a Serre fibration
 
-Let `p : E → B` be a Serre fibration (`TauCeti.TopCat.serreFibrations`). For a path `γ` from `b₀`
-to `b₁` in `B`, the base change `γ*E = {(t, e) | γ t = p e}` of `p` along `γ` is a Serre fibration
-over the interval, and the inclusions of the fibres over `b₀` and `b₁` into `γ*E` are weak homotopy
-equivalences. They induce isomorphisms on singular cohomology, and the **transport** along `γ`
-(`TauCeti.TopCat.fiberCohomologyTransport`) is the composite
+Let $`p : E \to B` be a Serre fibration ({name}`TauCeti.TopCat.serreFibrations`). For a path
+$`\gamma` from $`b_0` to $`b_1` in $`B`, the base change
+$`\gamma^*E = \{(t, e) \mid \gamma(t) = p(e)\}` of $`p` along $`\gamma` is a Serre fibration over
+the interval, and the inclusions of the fibres over $`b_0` and $`b_1` into $`\gamma\cdot E` are weak
+homotopy equivalences. They induce isomorphisms on singular cohomology, and the *transport* along
+$`\gamma` ({forward}`TauCeti.TopCat.fiberCohomologyTransport`) is the composite
 
-`Hⁿ(p⁻¹(b₀); M) ≅ Hⁿ(γ*E; M) ≅ Hⁿ(p⁻¹(b₁); M)`
+$`H^n(p^{-1}(b_0); M) \cong H^n(\gamma^*E; M) \cong H^n(p^{-1}(b_1); M)`
 
-of the inverse of the restriction to the fibre over `b₀` with the restriction to the fibre over
-`b₁`. It depends only on the homotopy class of `γ` relative to its end points, sends constant paths
-to identities and concatenations to composites, so `b ↦ Hⁿ(p⁻¹(b); M)` is a local coefficient
-system on `B` (`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), the local system of fibre
-cohomology of `p`. With path transport as its monodromy, it is the coefficient system of the second
-page `E₂^{s,t} = H^s(B; H^t(F; M))` of the cohomological Serre spectral sequence of `p`. This is the
-cohomological counterpart of the local system of fibre homology
-`TauCeti.TopCat.serreFiberLocalSystem`, with the same construction: the fibre inclusions are now
-inverted on the source side of the transport rather than on its target side.
+of the inverse of the restriction to the fibre over $`b_0` with the restriction to the fibre over
+$`b_1`. It depends only on the homotopy class of $`\gamma` relative to its end points, sends
+constant paths to identities and concatenations to composites, so $`b \mapsto H^n(p^{-1}(b); M)` is
+a local coefficient system on $`B` ({forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), the
+local system of fibre cohomology of $`p`. With path transport as its monodromy, it is the
+coefficient system of the second page $`E_2^{s,t} = H^s(B; H^t(F; M))` of the cohomological Serre
+spectral sequence of $`p`. This is the cohomological counterpart of the local system of fibre
+homology
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem")}`TauCeti.TopCat.serreFiberLocalSystem`,
+with the same construction: the fibre inclusions are now inverted on the source side of the
+transport rather than on its target side.
 
 As for homology, everything is a special case of transport over an arbitrary contractible parameter
-space `K` (`TauCeti.TopCat.pullbackFiberCohomologyTransport`): for a map `g : K → B` and points
-`t₀, t₁` of `K`, the inclusions of the fibres over `g t₀` and `g t₁` into the base change of `p`
-along `g` induce isomorphisms on cohomology, which compose to a map between the cohomology of the
-two fibres. This transport is transitive, natural in maps of parameter spaces over `B` and in maps
-of fibrations, and trivial along paths in `K` on which `g` is constant. Homotopy invariance follows
-by taking for `K` the square, on which a homotopy of paths is defined.
+space $`K` ({forward}`TauCeti.TopCat.pullbackFiberCohomologyTransport`): for a map $`g : K \to B`
+and points $`t_0, t_1` of $`K`, the inclusions of the fibres over $`g t_0` and $`g t_1` into the
+base change of $`p` along $`g` induce isomorphisms on cohomology, which compose to a map between the
+cohomology of the two fibres. This transport is transitive, natural in maps of parameter spaces over
+$`B` and in maps of fibrations, and trivial along paths in $`K` on which $`g` is constant. Homotopy
+invariance follows by taking for $`K` the square, on which a homotopy of paths is defined.
 
-A map of Serre fibrations, that is, a commutative square from `p` to `p'` over `g : B → B'`, maps
-the pullback along `g` of the local system of fibre cohomology of `p'` to that of `p`, acting on the
-fibres by restriction along the maps of fibres
-(`CategoryTheory.CommSq.serreFiberCohomologyLocalSystemMap`); this is contravariant, where the
-corresponding map of fibre homology is covariant. It is an isomorphism when the maps of fibres are
-weak homotopy equivalences, as for the base change of a Serre fibration. A linear map of value
-modules `M ⟶ M'`, acting on cochains by postcomposition, likewise maps the local system of fibre
-cohomology with values in `M` to that with values in `M'`
-(`TauCeti.TopCat.serreFiberCohomologyLocalSystemMapCoeff`).
+A map of Serre fibrations, that is, a commutative square from $`p` to $`p'` over $`g : B \to B'`,
+maps the pullback along $`g` of the local system of fibre cohomology of $`p'` to that of $`p`,
+acting on the fibres by restriction along the maps of fibres
+({forward}`CategoryTheory.CommSq.serreFiberCohomologyLocalSystemMap`); this is contravariant, where
+the corresponding map of fibre homology is covariant. It is an isomorphism when the maps of fibres
+are weak homotopy equivalences, as for the base change of a Serre fibration. A linear map of value
+modules $`M \longrightarrow M'`, acting on cochains by postcomposition, likewise maps the local
+system of fibre cohomology with values in $`M` to that with values in $`M'`
+({forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystemMapCoeff`).
 
-When `p` has a lifting function `Λ`, so that it is a Hurewicz fibration with a transport map
-`Λ.transport γ` between its fibres, the transport on cohomology along `γ` is inverse to the
-restriction along `Λ.transport γ`
-(`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport` and
-`TauCeti.TopCat.singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport`).
+When $`p` has a lifting function $`\Lambda`, so that it is a Hurewicz fibration with a transport map
+$`\operatorname{transport}_{\Lambda}(\gamma)` between its fibres, the transport on cohomology along
+$`\gamma` is inverse to the restriction along $`\operatorname{transport}_{\Lambda}(\gamma)`
+({forward}`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport` and
+{forward}`TauCeti.TopCat.singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport`).
 
 ## Main definitions
 
-* `TauCeti.TopCat.pullbackFiberCohomologyTransport`: transport on cohomology over a contractible
-  parameter space.
-* `TauCeti.TopCat.fiberCohomologyTransport`: transport on cohomology along a path.
-* `TauCeti.TopCat.serreFiberCohomologyLocalSystem`: the local system `b ↦ Hⁿ(p⁻¹(b); M)`.
-* `CategoryTheory.CommSq.serreFiberCohomologyLocalSystemMap`: the morphism of local systems induced
-  by a map of Serre fibrations.
-* `TauCeti.TopCat.serreFiberCohomologyLocalSystemMapCoeff`: the morphism of local systems induced
-  by a map of value modules.
-* `TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`: the local system of fibre
-  cohomology of a base change of `p` along `g` is the pullback along `g` of that of `p`.
-* `TauCeti.TopCat.serreFiberCohomologyLocalSystemOn`: its restriction to a subspace of `B`.
+* {forward}`TauCeti.TopCat.pullbackFiberCohomologyTransport`: transport on cohomology over a
+  contractible parameter space.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport`: transport on cohomology along a path.
+* {forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`: the local system
+  $`b \mapsto H^n(p^{-1}(b); M)`.
+* {forward}`CategoryTheory.CommSq.serreFiberCohomologyLocalSystemMap`: the morphism of local systems
+  induced by a map of Serre fibrations.
+* {forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystemMapCoeff`: the morphism of local systems
+  induced by a map of value modules.
+* {forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`: the local system of fibre
+  cohomology of a base change of $`p` along $`g` is the pullback along $`g` of that of $`p`.
+* {forward}`TauCeti.TopCat.serreFiberCohomologyLocalSystemOn`: its restriction to a subspace of
+  $`B`.
 
 ## Main results
 
-* `TauCeti.TopCat.fiberCohomologyTransport_congr`, `TauCeti.TopCat.fiberCohomologyTransport_refl`,
-  `TauCeti.TopCat.fiberCohomologyTransport_trans`: transport is invariant under homotopy and
-  functorial.
-* `TauCeti.TopCat.fiberCohomologyTransport_symm_comp`,
-  `TauCeti.TopCat.fiberCohomologyTransport_comp_symm`: transport along the reverse of a path is
-  inverse to transport along it.
-* `TauCeti.TopCat.singularCohomologyMap_inclusion_comp_fiberCohomologyTransport`: the restrictions
-  to the fibres of a class over a subset `S` of `B` are carried to one another by transport along
-  every path in `S`.
-* `TauCeti.TopCat.fiberCohomologyTransport_naturality`: transport is natural in maps of Serre
-  fibrations.
-* `TauCeti.TopCat.fiberCohomologyTransport_naturality_coeff`: transport is natural in the value
-  module.
-* `TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport`,
-  `TauCeti.TopCat.singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport`: for a
-  fibration with a lifting function, transport on cohomology is inverse to the restriction along
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_congr`,
+  {forward}`TauCeti.TopCat.fiberCohomologyTransport_refl`,
+  {forward}`TauCeti.TopCat.fiberCohomologyTransport_trans`: transport is invariant under homotopy
+  and functorial.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_symm_comp`,
+  {forward}`TauCeti.TopCat.fiberCohomologyTransport_comp_symm`: transport along the reverse of a
+  path is inverse to transport along it.
+* {forward}`TauCeti.TopCat.singularCohomologyMap_inclusion_comp_fiberCohomologyTransport`: the
+  restrictions to the fibres of a class over a subset $`S` of $`B` are carried to one another by
+  transport along every path in $`S`.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_naturality`: transport is natural in maps of
+  Serre fibrations.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_naturality_coeff`: transport is natural in the
+  value module.
+* {forward}`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport`,
+  {forward}`TauCeti.TopCat.singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport`: for
+  a fibration with a lifting function, transport on cohomology is inverse to the restriction along
   the transport map.
-* `CategoryTheory.CommSq.isIso_serreFiberCohomologyLocalSystemMap`: a map of Serre fibrations which
-  is a weak homotopy equivalence on every fibre induces an isomorphism of local systems of fibre
-  cohomology.
+* {forward}`CategoryTheory.CommSq.isIso_serreFiberCohomologyLocalSystemMap`: a map of Serre
+  fibrations which is a weak homotopy equivalence on every fibre induces an isomorphism of local
+  systems of fibre cohomology.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence, with local coefficients).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.2.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.2.
 -/
 
 public section
@@ -136,11 +145,11 @@ theorem isIso_singularCohomologyMap_pullbackFiberι [ContractibleSpace K]
       (p.pullbackFiberι g h) n) :=
   (isWeakHomotopyEquivalence_pullbackFiberι hp g h).isIso_singularCohomologyMap R k M n
 
-/-- **Transport on cohomology over a contractible parameter space.** For a Serre fibration `p`, a
-map `g : K ⟶ B` from a contractible space and points `t₀, t₁` of `K` over `b₀, b₁`, the map
-`Hⁿ(p⁻¹(b₀); M) → Hⁿ(p⁻¹(b₁); M)` given by the inverse of the restriction to the fibre over `b₀`
-from the base change of `p` along `g`, at `t₀`, followed by the restriction to the fibre over `b₁`,
-at `t₁`. -/
+/-- *Transport on cohomology over a contractible parameter space.* For a Serre fibration {lean}`p`,
+a map $`g : K \longrightarrow B` from a contractible space and points $`t_0, t_1` of {lean}`K` over
+$`b_0, b_1`, the map $`H^n(p^{-1}(b_0); M) \to H^n(p^{-1}(b_1); M)` given by the inverse of the
+restriction to the fibre over {lean}`b₀` from the base change of {lean}`p` along {lean}`g`, at
+{lean}`t₀`, followed by the restriction to the fibre over {lean}`b₁`, at {lean}`t₁`. -/
 def pullbackFiberCohomologyTransport [ContractibleSpace K] (g : K ⟶ B)
     {t₀ t₁ : K} {b₀ b₁ : B} (h₀ : g t₀ = b₀) (h₁ : g t₁ = b₁) :
     (p.fiber b₀).singularCohomology R k M n ⟶ (p.fiber b₁).singularCohomology R k M n :=
@@ -161,7 +170,7 @@ theorem singularCohomologyMap_pullbackFiberι_comp_pullbackFiberCohomologyTransp
   have := isIso_singularCohomologyMap_pullbackFiberι hp R k M n g h₀
   simp [pullbackFiberCohomologyTransport]
 
-/-- **Characterization of transport.** Transport is the unique map which, preceded by the
+/-- *Characterization of transport.* Transport is the unique map which, preceded by the
 restriction to the fibre at the starting point, is the restriction to the fibre at the end point. -/
 theorem eq_pullbackFiberCohomologyTransport_iff (g : K ⟶ B) {t₀ t₁ : K}
     {b₀ b₁ : B} (h₀ : g t₀ = b₀) (h₁ : g t₁ = b₁)
@@ -179,7 +188,7 @@ theorem pullbackFiberCohomologyTransport_self (g : K ⟶ B) {t : K} {b : B} (h :
     pullbackFiberCohomologyTransport hp R k M n g h h = 𝟙 _ :=
   ((eq_pullbackFiberCohomologyTransport_iff hp R k M n g h h _).2 (Category.comp_id _)).symm
 
-/-- **Transport is transitive.** -/
+/-- *Transport is transitive.* -/
 @[reassoc (attr := simp)]
 theorem pullbackFiberCohomologyTransport_comp_pullbackFiberCohomologyTransport (g : K ⟶ B)
     {t₀ t₁ t₂ : K} {b₀ b₁ b₂ : B} (h₀ : g t₀ = b₀) (h₁ : g t₁ = b₁) (h₂ : g t₂ = b₂) :
@@ -188,10 +197,11 @@ theorem pullbackFiberCohomologyTransport_comp_pullbackFiberCohomologyTransport (
       pullbackFiberCohomologyTransport hp R k M n g h₀ h₂ :=
   (eq_pullbackFiberCohomologyTransport_iff hp R k M n g h₀ h₂ _).2 (by simp)
 
-/-- **Transport along a path on which the map to `B` is constant is the identity.** If `γ` is a path
-from `t₀` to `t₁` in `K` which `g` maps to the point `b`, then transport from `t₀` to `t₁` is the
-identity of the cohomology of the fibre over `b`: the fibre inclusions at `t₀` and `t₁` are
-homotopic through the fibre inclusions at the points of `γ`. -/
+/-- *Transport along a path on which the map to {lean}`B` is constant is the identity.* If {lean}`γ`
+is a path from {lean}`t₀` to {lean}`t₁` in {lean}`K` which {lean}`g` maps to the point {lean}`b`,
+then transport from {lean}`t₀` to {lean}`t₁` is the identity of the cohomology of the fibre over
+{lean}`b`: the fibre inclusions at {lean}`t₀` and {lean}`t₁` are homotopic through the fibre
+inclusions at the points of {lean}`γ`. -/
 theorem pullbackFiberCohomologyTransport_eq_id (g : K ⟶ B) {t₀ t₁ : K} {b : B}
     (γ : Path t₀ t₁) (hγ : ∀ s, g (γ s) = b) (h₀ : g t₀ = b) (h₁ : g t₁ = b) :
     pullbackFiberCohomologyTransport hp R k M n g h₀ h₁ = 𝟙 _ := by
@@ -199,11 +209,12 @@ theorem pullbackFiberCohomologyTransport_eq_id (g : K ⟶ B) {t₀ t₁ : K} {b 
   rw [Category.comp_id]
   exact (p.pullbackFiberιHomotopy g γ hγ h₀ h₁).congr_singularCohomologyMap R k M n
 
-/-- **Transport is natural in maps of Serre fibrations.** For a commutative square from `p` to `p'`
-over `g_B : B ⟶ B'`, and a map `φ : K ⟶ K'` of contractible parameter spaces compatible with
-`g : K ⟶ B` and `g' : K' ⟶ B'`, transport along `g'` followed by the restriction along the map of
-fibres over `b₁` is the restriction along the map of fibres over `b₀` followed by transport along
-`g`. -/
+/-- *Transport is natural in maps of Serre fibrations.* For a commutative square from {lean}`p` to
+{lean}`p'` over $`g_B : B \longrightarrow B'`, and a map $`\varphi : K \longrightarrow K'` of
+contractible parameter spaces compatible with $`g : K \longrightarrow B` and
+$`g' : K' \longrightarrow B'`, transport along {lean}`g'` followed by the restriction along the map
+of fibres over {lean}`b₁` is the restriction along the map of fibres over {lean}`b₀` followed by
+transport along {lean}`g`. -/
 @[reassoc]
 theorem pullbackFiberCohomologyTransport_naturality {E' B' K' : TopCat.{u}} {p' : E' ⟶ B'}
     [ContractibleSpace K'] {f : E ⟶ E'} {g_B : B ⟶ B'} (sq : CommSq f p p' g_B)
@@ -229,9 +240,10 @@ theorem pullbackFiberCohomologyTransport_naturality {E' B' K' : TopCat.{u}} {p' 
     hm h₁ h₁', reassoc_of% (hm h₀ h₀'),
     singularCohomologyMap_pullbackFiberι_comp_pullbackFiberCohomologyTransport]
 
-/-- **Transport is natural in maps of parameter spaces.** If `φ : K' ⟶ K` lies over `B`, that is
-`φ ≫ g = g'`, transport along `g'` from `t₀` to `t₁` is transport along `g` from `φ t₀` to
-`φ t₁`, here written `t₀'` and `t₁'`. -/
+/-- *Transport is natural in maps of parameter spaces.* If $`\varphi : K' \longrightarrow K` lies
+over {lean}`B`, that is $`\varphi \gg g = g'`, transport along {lean}`g'` from {lean}`t₀` to
+{lean}`t₁` is transport along {lean}`g` from {lean}`φ t₀` to {lean}`φ t₁`, here written {lean}`t₀'`
+and {lean}`t₁'`. -/
 theorem pullbackFiberCohomologyTransport_comp_left {K' : TopCat.{u}} [ContractibleSpace K']
     (g : K ⟶ B) (g' : K' ⟶ B) (φ : K' ⟶ K) (hφ : φ ≫ g = g')
     {t₀ t₁ : K'} {t₀' t₁' : K} (ht₀ : φ t₀ = t₀') (ht₁ : φ t₁ = t₁') {b₀ b₁ : B}
@@ -252,8 +264,9 @@ instance isIso_pullbackFiberCohomologyTransport (g : K ⟶ B) {t₀ t₁ : K} {b
   unfold pullbackFiberCohomologyTransport
   infer_instance
 
-/-- **Transport is natural in the value module.** Transport commutes with the maps induced on
-cohomology by a linear map `ψ : M ⟶ M'` of value modules, which postcompose cochains with `ψ`. -/
+/-- *Transport is natural in the value module.* Transport commutes with the maps induced on
+cohomology by a linear map $`\psi : M \longrightarrow M'` of value modules, which postcompose
+cochains with {lean}`ψ`. -/
 @[reassoc]
 theorem pullbackFiberCohomologyTransport_naturality_coeff {M' : ModuleCat.{u} A} (ψ : M ⟶ M')
     (g : K ⟶ B) {t₀ t₁ : K} {b₀ b₁ : B} (h₀ : g t₀ = b₀) (h₁ : g t₁ = b₁) :
@@ -292,25 +305,28 @@ variable (hp : serreFibrations p) {A : Type w} [Ring A] (R : ModuleCat.{u} A) (k
   [Ring k] [Linear k (ModuleCat.{u} A)] (M : ModuleCat.{u} A) (n : ℕ)
 include hp
 
-/-- **Transport on fibre cohomology along a path.** For a Serre fibration `p` and a path `γ` from
-`b₀` to `b₁`, the inverse of the isomorphism `Hⁿ(γ*E; M) ≅ Hⁿ(p⁻¹(b₀); M)` induced by the
-inclusion of the fibre over `b₀` into the base change `γ*E` of `p` along `γ`, followed by the
-isomorphism `Hⁿ(γ*E; M) ≅ Hⁿ(p⁻¹(b₁); M)` induced by the inclusion of the fibre over `b₁`. -/
+/-- *Transport on fibre cohomology along a path.* For a Serre fibration {lean}`p` and a path
+{lean}`γ` from {lean}`b₀` to {lean}`b₁`, the inverse of the isomorphism
+$`H^n(\gamma^*E; M) \cong H^n(p^{-1}(b_0); M)` induced by the inclusion of the fibre over {lean}`b₀`
+into the base change $`\gamma\cdot E` of {lean}`p` along {lean}`γ`, followed by the isomorphism
+$`H^n(\gamma^*E; M) \cong H^n(p^{-1}(b_1); M)` induced by the inclusion of the fibre over
+{lean}`b₁`. -/
 def fiberCohomologyTransport (γ : Path b₀ b₁) :
     (p.fiber b₀).singularCohomology R k M n ⟶ (p.fiber b₁).singularCohomology R k M n :=
   pullbackFiberCohomologyTransport hp R k M n (TopCat.pathEquiv.symm γ).hom (t₀ := 0) (t₁ := 1)
     (TopCat.pathEquiv.symm γ).hom₀ (TopCat.pathEquiv.symm γ).hom₁
 
 /-- Transport along a path is transport over the interval, along the path seen as a map from
-`TopCat.I`, from `0` to `1`. -/
+{name}`TopCat.I`, from $`0` to $`1`. -/
 lemma fiberCohomologyTransport_eq_pullbackFiberCohomologyTransport (γ : Path b₀ b₁) :
     fiberCohomologyTransport hp R k M n γ =
       pullbackFiberCohomologyTransport hp R k M n (TopCat.pathEquiv.symm γ).hom (t₀ := 0)
         (t₁ := 1) (TopCat.pathEquiv.symm γ).hom₀ (TopCat.pathEquiv.symm γ).hom₁ :=
   (rfl)
 
-/-- **Characterization of transport along a path.** The restriction from `γ*E` to the fibre over
-`b₀`, followed by transport along `γ`, is the restriction to the fibre over `b₁`. -/
+/-- *Characterization of transport along a path.* The restriction from $`\gamma\cdot E` to the fibre
+over {lean}`b₀`, followed by transport along {lean}`γ`, is the restriction to the fibre over
+{lean}`b₁`. -/
 @[reassoc (attr := simp)]
 theorem singularCohomologyMap_pullbackFiberι_comp_fiberCohomologyTransport (γ : Path b₀ b₁) :
     _root_.TopCat.singularCohomologyMap
@@ -321,8 +337,8 @@ theorem singularCohomologyMap_pullbackFiberι_comp_fiberCohomologyTransport (γ 
         n :=
   singularCohomologyMap_pullbackFiberι_comp_pullbackFiberCohomologyTransport hp R k M n _ _ _
 
-/-- Transport along `γ` is the unique map which, preceded by the restriction from `γ*E` to the
-fibre over `b₀`, is the restriction to the fibre over `b₁`. -/
+/-- Transport along {lean}`γ` is the unique map which, preceded by the restriction from
+$`\gamma\cdot E` to the fibre over {lean}`b₀`, is the restriction to the fibre over {lean}`b₁`. -/
 theorem eq_fiberCohomologyTransport_iff (γ : Path b₀ b₁)
     (f : (p.fiber b₀).singularCohomology R k M n ⟶ (p.fiber b₁).singularCohomology R k M n) :
     f = fiberCohomologyTransport hp R k M n γ ↔
@@ -339,9 +355,10 @@ instance isIso_fiberCohomologyTransport (γ : Path b₀ b₁) :
   rw [fiberCohomologyTransport_eq_pullbackFiberCohomologyTransport]
   infer_instance
 
-/-- **Transport along the image of a path in a contractible space.** For `g : K ⟶ B` with `K`
-contractible and a path `ε` from `t₀` to `t₁` in `K`, transport along the image of `ε` under `g` is
-transport over `K` from `t₀` to `t₁`. -/
+/-- *Transport along the image of a path in a contractible space.* For $`g : K \longrightarrow B`
+with {lean}`K` contractible and a path {lean}`ε` from {lean}`t₀` to {lean}`t₁` in {lean}`K`,
+transport along the image of {lean}`ε` under {lean}`g` is transport over {lean}`K` from {lean}`t₀`
+to {lean}`t₁`. -/
 theorem fiberCohomologyTransport_map_eq_pullbackFiberCohomologyTransport {K : TopCat.{u}}
     [ContractibleSpace K] (g : K ⟶ B) {t₀ t₁ : K} (ε : Path t₀ t₁) :
     fiberCohomologyTransport hp R k M n (ε.map g.hom.continuous) =
@@ -351,7 +368,7 @@ theorem fiberCohomologyTransport_map_eq_pullbackFiberCohomologyTransport {K : To
     (TopCat.pathEquiv_symm_map_hom ε g).symm (TopCat.pathEquiv.symm ε).hom₀
     (TopCat.pathEquiv.symm ε).hom₁ _ _ _ _
 
-/-- **Transport along a path is natural in the value module.** -/
+/-- *Transport along a path is natural in the value module.* -/
 @[reassoc]
 theorem fiberCohomologyTransport_naturality_coeff {M' : ModuleCat.{u} A} (ψ : M ⟶ M')
     (γ : Path b₀ b₁) :
@@ -363,7 +380,7 @@ theorem fiberCohomologyTransport_naturality_coeff {M' : ModuleCat.{u} A} (ψ : M
         fiberCohomologyTransport hp R k M' n γ :=
   pullbackFiberCohomologyTransport_naturality_coeff hp R k M n ψ _ _ _
 
-/-- **Transport along a constant path is the identity.** -/
+/-- *Transport along a constant path is the identity.* -/
 @[simp]
 theorem fiberCohomologyTransport_refl (b : B) :
     fiberCohomologyTransport hp R k M n (Path.refl b) = 𝟙 _ := by
@@ -373,7 +390,7 @@ theorem fiberCohomologyTransport_refl (b : B) :
     (TopCat.pathEquiv ⟨𝟙 _, rfl, rfl⟩)
     (fun _ ↦ by rw [TopCat.pathEquiv_symm_hom_apply, Path.refl_apply]) (by simp) (by simp)
 
-/-- **Transport is invariant under homotopy of paths** relative to their end points. -/
+/-- *Transport is invariant under homotopy of paths* relative to their end points. -/
 theorem fiberCohomologyTransport_congr {γ γ' : Path b₀ b₁} (h : γ.Homotopic γ') :
     fiberCohomologyTransport hp R k M n γ = fiberCohomologyTransport hp R k M n γ' := by
   obtain ⟨F⟩ := h
@@ -402,7 +419,7 @@ theorem fiberCohomologyTransport_congr {γ γ' : Path b₀ b₁} (h : γ.Homotop
     ← pullbackFiberCohomologyTransport_comp_pullbackFiberCohomologyTransport hp R k M n
       F.squareHom _ (F.squareHom_apply_source 1), hb, Category.id_comp]
 
-/-- **Transport along a concatenation is the composite of the transports.** -/
+/-- *Transport along a concatenation is the composite of the transports.* -/
 @[simp]
 theorem fiberCohomologyTransport_trans (γ : Path b₀ b₁) (δ : Path b₁ b₂) :
     fiberCohomologyTransport hp R k M n (γ.trans δ) =
@@ -440,10 +457,10 @@ theorem fiberCohomologyTransport_comp_symm (γ : Path b₀ b₁) :
     fiberCohomologyTransport hp R k M n γ ≫ fiberCohomologyTransport hp R k M n γ.symm = 𝟙 _ := by
   simpa using fiberCohomologyTransport_symm_comp hp R k M n γ.symm
 
-/-- **Transport along a path is natural in maps of Serre fibrations.** For a commutative square
-from `p` to `p'` over `g : B ⟶ B'`, transport along the image of `γ` under `g` followed by the
-restriction along the map of fibres over `b₁` is the restriction along the map of fibres over `b₀`
-followed by transport along `γ`. -/
+/-- *Transport along a path is natural in maps of Serre fibrations.* For a commutative square from
+{lean}`p` to {lean}`p'` over $`g : B \longrightarrow B'`, transport along the image of {lean}`γ`
+under {lean}`g` followed by the restriction along the map of fibres over {lean}`b₁` is the
+restriction along the map of fibres over {lean}`b₀` followed by transport along {lean}`γ`. -/
 @[reassoc]
 theorem fiberCohomologyTransport_naturality {E' B' : TopCat.{u}} {p' : E' ⟶ B'} {f : E ⟶ E'}
     {g : B ⟶ B'} (sq : CommSq f p p' g) (hp' : serreFibrations p') (γ : Path b₀ b₁) :
@@ -456,9 +473,9 @@ theorem fiberCohomologyTransport_naturality {E' B' : TopCat.{u}} {p' : E' ⟶ B'
     (by rw [Category.id_comp, TopCat.pathEquiv_symm_map_hom])
     (TopCat.pathEquiv.symm γ).hom₀ (TopCat.pathEquiv.symm γ).hom₁ (by simp) (by simp)
 
-/-- **The local system of fibre cohomology of a Serre fibration** `b ↦ Hⁿ(p⁻¹(b); M)`, with
-singular cohomology with chain coefficients `R` and values in a module `M`. The class of a path
-acts by transport along it (`TauCeti.TopCat.fiberCohomologyTransport`). -/
+/-- *The local system of fibre cohomology of a Serre fibration* $`b \mapsto H^n(p^{-1}(b); M)`, with
+singular cohomology with chain coefficients {lean}`R` and values in a module {lean}`M`. The class of
+a path acts by transport along it ({name}`TauCeti.TopCat.fiberCohomologyTransport`). -/
 def serreFiberCohomologyLocalSystem : LocalCoefficientSystem.{w', u, u} k B where
   obj b := (p.fiber b.as).singularCohomology R k M n
   map {b₀ b₁} := Quotient.lift (fun γ ↦ fiberCohomologyTransport hp R k M n γ)
@@ -492,9 +509,9 @@ theorem serreFiberCohomologyLocalSystem_map_mk {b₀ b₁ : FundamentalGroupoid 
   -- `Quotient.lift` evaluates on the class of a path by definition.
   rfl
 
-/-- **Functoriality of the local system of fibre cohomology in the value module.** A linear map
-`ψ : M ⟶ M'` of value modules induces a morphism of local systems of fibre cohomology, acting on
-the fibre over each point by the map induced on cohomology by `ψ`. -/
+/-- *Functoriality of the local system of fibre cohomology in the value module.* A linear map
+$`\psi : M \longrightarrow M'` of value modules induces a morphism of local systems of fibre
+cohomology, acting on the fibre over each point by the map induced on cohomology by {lean}`ψ`. -/
 def serreFiberCohomologyLocalSystemMapCoeff {M' : ModuleCat.{u} A} (ψ : M ⟶ M') :
     serreFiberCohomologyLocalSystem hp R k M n ⟶ serreFiberCohomologyLocalSystem hp R k M' n where
   app b := (serreFiberCohomologyLocalSystemObjIso hp R k M n b).hom ≫
@@ -506,8 +523,8 @@ def serreFiberCohomologyLocalSystemMapCoeff {M' : ModuleCat.{u} A} (ψ : M ⟶ M
     simp only [serreFiberCohomologyLocalSystem_map_mk, Category.assoc, Iso.inv_hom_id_assoc,
       fiberCohomologyTransport_naturality_coeff_assoc]
 
-/-- On the fibre over `b`, the morphism of local systems induced by a map of value modules is the
-map it induces on the cohomology of the fibre. -/
+/-- On the fibre over {lean}`b`, the morphism of local systems induced by a map of value modules is
+the map it induces on the cohomology of the fibre. -/
 @[simp]
 theorem serreFiberCohomologyLocalSystemMapCoeff_app {M' : ModuleCat.{u} A} (ψ : M ⟶ M')
     (b : FundamentalGroupoid B) :
@@ -537,10 +554,10 @@ theorem serreFiberCohomologyLocalSystemMapCoeff_comp {M' M'' : ModuleCat.{u} A} 
 
 /-! ### Comparison with the transport of a lifting function -/
 
-/-- **Transport on cohomology is inverse to the restriction along the transport of a lifting
-function.** If the Serre fibration `p` has a lifting function `Λ`, transport along `γ` on the
-cohomology of the fibres, followed by the restriction along the transport map `Λ.transport γ`, is
-the identity. -/
+/-- *Transport on cohomology is inverse to the restriction along the transport of a lifting
+function.* If the Serre fibration {lean}`p` has a lifting function {lean}`Λ`, transport along
+{lean}`γ` on the cohomology of the fibres, followed by the restriction along the transport map
+{lean}`Λ.transport γ`, is the identity. -/
 @[reassoc (attr := simp)]
 theorem fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport
     (Λ : LiftingFunction p.hom) (γ : Path b₀ b₁) :
@@ -556,10 +573,11 @@ theorem fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport
     ← _root_.TopCat.singularCohomologyMap_comp, Category.comp_id,
     (pullbackFiberιHomotopyFiberTransport Λ γ).congr_singularCohomologyMap R k M n]
 
-/-- For a Serre fibration with a lifting function `Λ`, the restriction along the transport map
-`Λ.transport γ`, followed by transport along `γ` on the cohomology of the fibres, is the identity.
-With `TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport`, the
-restriction along `Λ.transport γ` is the inverse of transport along `γ`. -/
+/-- For a Serre fibration with a lifting function {lean}`Λ`, the restriction along the transport map
+{lean}`Λ.transport γ`, followed by transport along {lean}`γ` on the cohomology of the fibres, is the
+identity. With
+{name}`TauCeti.TopCat.fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport`, the
+restriction along {lean}`Λ.transport γ` is the inverse of transport along {lean}`γ`. -/
 @[reassoc (attr := simp)]
 theorem singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport
     (Λ : LiftingFunction p.hom) (γ : Path b₀ b₁) :
@@ -569,9 +587,10 @@ theorem singularCohomologyMap_fiberTransport_comp_fiberCohomologyTransport
     (fiberCohomologyTransport_comp_singularCohomologyMap_fiberTransport hp R k M n Λ γ),
     IsIso.inv_hom_id]
 
-/-- **Restrictions of a class over a subset are flat along the paths in it.** For a subset `S` of
-`B` and a path `γ` from `b₀` to `b₁` in `S`, transport along `γ` carries the restriction of a class
-of `Hⁿ(p⁻¹(S); M)` to the fibre over `b₀` to its restriction to the fibre over `b₁`. -/
+/-- *Restrictions of a class over a subset are flat along the paths in it.* For a subset {lean}`S`
+of {lean}`B` and a path {lean}`γ` from {lean}`b₀` to {lean}`b₁` in {lean}`S`, transport along
+{lean}`γ` carries the restriction of a class of $`H^n(p^{-1}(S); M)` to the fibre over {lean}`b₀` to
+its restriction to the fibre over {lean}`b₁`. -/
 @[reassoc]
 theorem singularCohomologyMap_inclusion_comp_fiberCohomologyTransport {S : Set B}
     (γ : Path b₀ b₁) (hγ : ∀ t, γ t ∈ S) :
@@ -604,8 +623,8 @@ section Restriction
 
 variable (C : Set B) (R : Type u) [CommRing R] (hp : serreFibrations p) (M : ModuleCat.{u} R)
 
-/-- The local system of fibre cohomology `b ↦ Hq(p⁻¹(b); R, M)` of a Serre fibration `p`,
-restricted to a subspace `C ⊆ B`. -/
+/-- The local system of fibre cohomology $`b \mapsto H^q(p^{-1}(b); R, M)` of a Serre fibration
+{lean}`p`, restricted to a subspace $`C \subseteq B`. -/
 abbrev serreFiberCohomologyLocalSystemOn (q : ℕ) :
     LocalCoefficientSystem.{u, u, u} R (TopCat.of C) :=
   (LocalCoefficientSystem.pullback ⟨Subtype.val, continuous_subtypeVal⟩).obj
@@ -626,10 +645,10 @@ variable {E B E' B' : TopCat.{u}} {f : E ⟶ E'} {p : E ⟶ B} {p' : E' ⟶ B'} 
   {A : Type w} [Ring A] (R : ModuleCat.{u} A) (k : Type w') [Ring k]
   [Linear k (ModuleCat.{u} A)] (M : ModuleCat.{u} A) (n : ℕ)
 
-/-- **Functoriality of the local system of fibre cohomology in maps of Serre fibrations.** A
-commutative square from `p` to `p'` over `g` maps the pullback along `g` of the local system of
-fibre cohomology of `p'` to that of `p`, acting on the fibre over each point by the restriction
-along `CommSq.fiberMap`. -/
+/-- *Functoriality of the local system of fibre cohomology in maps of Serre fibrations.* A
+commutative square from {lean}`p` to {lean}`p'` over {lean}`g` maps the pullback along {lean}`g` of
+the local system of fibre cohomology of {lean}`p'` to that of {lean}`p`, acting on the fibre over
+each point by the restriction along {name}`CommSq.fiberMap`. -/
 def serreFiberCohomologyLocalSystemMap :
     (LocalCoefficientSystem.pullback g.hom).obj (serreFiberCohomologyLocalSystem hp' R k M n) ⟶
       serreFiberCohomologyLocalSystem hp R k M n where
@@ -658,8 +677,8 @@ def serreFiberCohomologyLocalSystemMap :
     congr 1
     exact fiberCohomologyTransport_naturality hp R k M n sq hp' γ
 
-/-- On the fibre over `b`, the map of local systems induced by a map of Serre fibrations is the
-restriction along the map of fibres. -/
+/-- On the fibre over {lean}`b`, the map of local systems induced by a map of Serre fibrations is
+the restriction along the map of fibres. -/
 @[simp]
 theorem serreFiberCohomologyLocalSystemMap_app (b : FundamentalGroupoid B) :
     (sq.serreFiberCohomologyLocalSystemMap hp hp' R k M n).app b =
@@ -695,10 +714,11 @@ variable {E B B' : TopCat.{u}} {p : E ⟶ B} (hp : serreFibrations p) {A : Type 
   (R : ModuleCat.{u} A) (k : Type w') [Ring k] [Linear k (ModuleCat.{u} A)] (M : ModuleCat.{u} A)
   (g : B' ⟶ B) (n : ℕ)
 
-/-- **The local system of fibre cohomology of a base change.** For a Serre fibration `p : E ⟶ B`
-and a map `g : B' ⟶ B`, the pullback along `g` of the local system `b ↦ Hⁿ(p⁻¹(b); M)` of fibre
-cohomology of `p` is the local system `b' ↦ Hⁿ((B' ×_B E)_{b'}; M)` of the base change
-`B' ×_B E ⟶ B'`: the fibre of the base change over `b'` is the fibre of `p` over `g b'`. -/
+/-- *The local system of fibre cohomology of a base change.* For a Serre fibration
+$`p : E \longrightarrow B` and a map $`g : B' \longrightarrow B`, the pullback along {lean}`g` of
+the local system $`b \mapsto H^n(p^{-1}(b); M)` of fibre cohomology of {lean}`p` is the local system
+$`b' \mapsto H^n((B' \times_B E)_{b'}; M)` of the base change $`B' \times_B E \longrightarrow B'`:
+the fibre of the base change over $`b'` is the fibre of {lean}`p` over $`g(b')`. -/
 def serreFiberCohomologyLocalSystemPullbackFstIso :
     (LocalCoefficientSystem.pullback g.hom).obj (serreFiberCohomologyLocalSystem hp R k M n) ≅
       serreFiberCohomologyLocalSystem (mem_serreFibrations_pullbackFst hp g) R k M n :=
@@ -710,10 +730,10 @@ def serreFiberCohomologyLocalSystemPullbackFstIso :
     (_root_.TopCat.isPullback_pullbackSnd_pullbackFst g p).toCommSq
     (mem_serreFibrations_pullbackFst hp g) hp R k M n)
 
-/-- On the fibre over `b'`, the identification
-`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso` is the restriction along the
-identification `TopCat.Hom.fiberPullbackFstIso` of the fibre of the base change over `b'` with the
-fibre of `p` over `g b'`. -/
+/-- On the fibre over {lean}`b'`, the identification
+{name}`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso` is the restriction along the
+identification {name}`TopCat.Hom.fiberPullbackFstIso` of the fibre of the base change over
+{lean}`b'` with the fibre of {lean}`p` over $`g(b')`. -/
 @[simp]
 theorem serreFiberCohomologyLocalSystemPullbackFstIso_hom_app (b' : FundamentalGroupoid B') :
     (serreFiberCohomologyLocalSystemPullbackFstIso hp R k M g n).hom.app b' =

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.Comparison
 public import TauCeti.AlgebraicTopology.Cellular.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the cellular–singular homology comparison
@@ -21,16 +24,16 @@ original map to pairs, and require neither finite cell sets nor chosen singular 
 Coefficients are any object of an abelian category with coproducts exact for the cell sets
 of both complexes.
 
-The source is A. Hatcher, *Algebraic Topology*, Section 2.2, Theorem 2.35 and the discussion
-of cellular maps following it. The comparison maps and their formulas on cycles are those
-of `TauCeti.cellularCyclesIso` and `TauCeti.cellularSingularHomologyIso`. For absolute CW
-complexes, the comparison `TauCeti.cellularSingularHomologyIsoOfCWComplex` with ordinary singular
-homology is natural for the same reason
-(`TauCeti.cellularSingularHomologyIsoOfCWComplex_hom_naturality`).
+The source is A. Hatcher, _Algebraic Topology_, Section 2.2, Theorem 2.35 and the discussion of
+cellular maps following it. The comparison maps and their formulas on cycles are those of
+{name}`TauCeti.cellularCyclesIso` and {name}`TauCeti.cellularSingularHomologyIso`. For absolute CW
+complexes, the comparison {name}`TauCeti.cellularSingularHomologyIsoOfCWComplex` with ordinary
+singular homology is natural for the same reason
+({forward}`TauCeti.cellularSingularHomologyIsoOfCWComplex_hom_naturality`).
 
 With coefficients in a ring, the effect of a cellular map on singular homology classes is computed
 on cellular cycles
-(`TauCeti.singularHomologyMap_cellularSingularHomologyIsoOfCWComplex_hom_homologyπ`).
+({forward}`TauCeti.singularHomologyMap_cellularSingularHomologyIsoOfCWComplex_hom_homologyπ`).
 -/
 
 public section
@@ -163,8 +166,9 @@ variable {X Y : Type w} [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] [T
   [IsIso ((skeletonBasePair C' (n + 1)).singularHomologyMap
     (skeletonBasePairToComplex C' (n + 1)) (ModuleCat.of R R) n)]
 
-/-- A cellular map `φ` sends the singular homology class of a cellular cycle with chain `x` to the
-class of any cellular cycle whose chain is the image of `x` under `φ`. -/
+/-- A cellular map {lean}`φ` sends the singular homology class of a cellular cycle with chain
+{lean}`x` to the class of any cellular cycle whose chain is the image of {lean}`x` under {lean}`φ`.
+-/
 theorem singularHomologyMap_cellularSingularHomologyIsoOfCWComplex_hom_homologyπ
     {x : (cellularChainGroup C (ModuleCat.of R R) n : ModuleCat.{w} R)}
     (z : (cellularChainComplex C (ModuleCat.of R R)).cycles n)

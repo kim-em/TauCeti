@@ -8,52 +8,59 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Euclidean
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Basic
 public import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for a vector space and its star-convex open subsets
 
-Let `F` be a finite-dimensional real normed space of dimension `d`, and let `L` be an abelian
-group. For an open embedding `j : U → F` whose image is star-convex, the duality map
-`D_U : Hᵖ_c(U; L) ⟶ H_q(U; L)`, `p + q = d` (`TauCeti.HomologicalOrientation.dualityMap`), of any
-homological orientation of `U` is bijective
-(`TauCeti.HomologicalOrientation.bijective_dualityMap_of_starConvex`). In particular the duality
-map of `F` itself is bijective, and so is the duality map of every open subset of `F` embedded with
-convex image (`TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`). These are the case
-`M = ℝⁿ` of Hatcher's proof of Poincaré duality for noncompact manifolds (Theorem 3.35) and the
-convex step of its induction (Lemma 3.36), from which Poincaré duality for every oriented manifold
-follows (`TauCeti.HomologicalOrientation.bijective_dualityMap`).
+Let $`F` be a finite-dimensional real normed space of dimension $`d`, and let $`L` be an abelian
+group. For an open embedding $`j : U \to F` whose image is star-convex, the duality map
+$`D_U : H^p_c(U; L) \longrightarrow H_q(U; L)`, $`p + q = d`
+({name}`TauCeti.HomologicalOrientation.dualityMap`), of any homological orientation of $`U` is
+bijective ({forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_starConvex`). In
+particular the duality map of $`F` itself is bijective, and so is the duality map of every open
+subset of $`F` embedded with convex image
+({forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`). These are the case
+$`M = \mathbb{R}^n` of Hatcher's proof of Poincaré duality for noncompact manifolds (Theorem 3.35)
+and the convex step of its induction (Lemma 3.36), from which Poincaré duality for every oriented
+manifold follows
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Manifold")}`TauCeti.HomologicalOrientation.bijective_dualityMap`).
 
-For empty `U` both groups vanish. Otherwise the image of `j` is star-convex about one of its
-points `y`, so `U` and `F` are contractible and `j_* : H_q(U; L) ⟶ H_q(F; L)` is bijective
-(`TauCeti.isIso_singularHomologyFunctor_map_of_contractibleSpace`). As `U` is connected and `F` is
-orientable, the orientation of `U` is, up to sign, pulled back along `j` from an orientation of
-`F` (`TauCeti.HomologicalOrientation.eq_or_eq_neg`), and reversing it negates the duality map
-(`TauCeti.HomologicalOrientation.dualityMap_neg`). The star hulls about `y` of
-the images of compact subsets of `U` stay in the image of `j`, so their preimages are cofinal among
-the compact subsets of `U`. Along such a preimage `K`, capping with the fundamental class of the
-pulled-back orientation is bijective exactly when capping along `j(K)` is
-(`TauCeti.HomologicalOrientation.bijective_capFundamentalClassOn_comap_iff`), and `j(K)` is a
-nonempty compact set star-convex about `y`, along which capping is bijective
-(`TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`). The
-cofinality criterion `TauCeti.HomologicalOrientation.bijective_dualityMap_of_cofinal` concludes.
+For empty $`U` both groups vanish. Otherwise the image of $`j` is star-convex about one of its
+points $`y`, so $`U` and $`F` are contractible and $`j_* : H_q(U; L) \longrightarrow H_q(F; L)` is
+bijective ({name}`TauCeti.isIso_singularHomologyFunctor_map_of_contractibleSpace`). As $`U` is
+connected and $`F` is orientable, the orientation of $`U` is, up to sign, pulled back along $`j`
+from an orientation of $`F` ({name}`TauCeti.HomologicalOrientation.eq_or_eq_neg`), and reversing it
+negates the duality map ({name}`TauCeti.HomologicalOrientation.dualityMap_neg`). The star hulls
+about $`y` of the images of compact subsets of $`U` stay in the image of $`j`, so their preimages
+are cofinal among the compact subsets of $`U`. Along such a preimage $`K`, capping with the
+fundamental class of the pulled-back orientation is bijective exactly when capping along $`j(K)` is
+({name}`TauCeti.HomologicalOrientation.bijective_capFundamentalClassOn_comap_iff`), and $`j(K)` is a
+nonempty compact set star-convex about $`y`, along which capping is bijective
+({name}`TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`). The
+cofinality criterion {name}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_cofinal`
+concludes.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.bijective_dualityMap_of_starConvex`: Poincaré duality for an
-  open subset of a finite-dimensional real normed space, embedded with star-convex image.
-* `TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`: Poincaré duality for an open
-  subset embedded with convex image.
+* {forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_starConvex`: Poincaré duality for
+  an open subset of a finite-dimensional real normed space, embedded with star-convex image.
+* {forward}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`: Poincaré duality for an
+  open subset embedded with convex image.
 
 ## Implementation notes
 
-The coefficient conventions are those of `TauCeti.HomologicalOrientation.dualityMap`. The local
-instance `CategoryTheory.MonoidalPreadditive.monoidalLinearInt` makes the `ℤ`-linear structure of
-`ModuleCat ℤ` as a preadditive category monoidal linear, as there.
+The coefficient conventions are those of {name}`TauCeti.HomologicalOrientation.dualityMap`. The
+local instance {name}`CategoryTheory.MonoidalPreadditive.monoidalLinearInt` makes the
+$`\mathbb{Z}`-linear structure of {lean}`ModuleCat ℤ` as a preadditive category monoidal linear, as
+there.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the proof of Theorem 3.35: the case `M = ℝⁿ` and the convex open sets of
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.3, the proof of Theorem 3.35: the case $`M = \mathbb{R}^n` and the convex open sets of
   Lemma 3.36.
 -/
 
@@ -73,8 +80,8 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
   (hd : finrank ℝ F = d) (L : ModuleCat.{0} ℤ) {p q : ℕ} (h : p + q = d)
   {U : Type} [TopologicalSpace U] [T2Space U] [ChartedSpace F U]
 
-/-- Poincaré duality for a contractible open subset of `F` embedded with image star-convex about
-one of its points, for the orientation pulled back from `F`. -/
+/-- Poincaré duality for a contractible open subset of {lean}`F` embedded with image star-convex
+about one of its points, for the orientation pulled back from {lean}`F`. -/
 private theorem bijective_dualityMap_comap_of_starConvex (o : HomologicalOrientation F F d)
     [ContractibleSpace U] {j : U → F} (hj : IsOpenEmbedding j) {y : F}
     (hU : StarConvex ℝ y (range j)) (hy : y ∈ range j) :
@@ -93,9 +100,9 @@ private theorem bijective_dualityMap_comap_of_starConvex (o : HomologicalOrienta
   exact o.bijective_singularCap_fundamentalClassOn_of_starConvex hd L _ (y := y)
     (hjK ▸ hKy) (hjK ▸ hyK) p q h
 
-/-- **Poincaré duality for a star-convex open subset**: for an open embedding `j : U → F` whose
-image is star-convex, the duality map `Hᵖ_c(U; L) ⟶ H_q(U; L)` of any homological orientation of
-`U` is bijective. -/
+/-- *Poincaré duality for a star-convex open subset*: for an open embedding $`j : U \to F` whose
+image is star-convex, the duality map $`H^p_c(U; L) \longrightarrow H_q(U; L)` of any homological
+orientation of {lean}`U` is bijective. -/
 theorem bijective_dualityMap_of_starConvex (oU : HomologicalOrientation U F d) {j : U → F}
     (hj : IsOpenEmbedding j) {y : F} (hU : StarConvex ℝ y (range j)) :
     Function.Bijective (oU.dualityMap hd L p q h) := by
@@ -111,9 +118,9 @@ theorem bijective_dualityMap_of_starConvex (oU : HomologicalOrientation U F d) {
   · rw [dualityMap_neg]
     exact neg_bijective.comp (bijective_dualityMap_comap_of_starConvex hd L h o hj hU hy)
 
-/-- **Poincaré duality for a convex open subset**: for an open embedding `j : U → F` whose image
-is convex, the duality map `Hᵖ_c(U; L) ⟶ H_q(U; L)` of any homological orientation of `U` is
-bijective. -/
+/-- *Poincaré duality for a convex open subset*: for an open embedding $`j : U \to F` whose image is
+convex, the duality map $`H^p_c(U; L) \longrightarrow H_q(U; L)` of any homological orientation of
+{lean}`U` is bijective. -/
 theorem bijective_dualityMap_of_convex (oU : HomologicalOrientation U F d) {j : U → F}
     (hj : IsOpenEmbedding j) (hU : Convex ℝ (range j)) :
     Function.Bijective (oU.dualityMap hd L p q h) := by

@@ -8,24 +8,26 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Manifold
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Comparison
 
+set_option doc.verso true
+
 /-!
 # Codimension-one homology of a closed oriented manifold
 
 For a closed oriented manifold, capping with its fundamental class identifies first cohomology
 with codimension-one homology
-(`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`).
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`).
 If first integral homology vanishes, then first cohomology vanishes for every abelian coefficient
-group by `TopCat.isZero_singularCohomology_succ_of_projective_homology`.
+group by {name}`TopCat.isZero_singularCohomology_succ_of_projective_homology`.
 
 For a simply connected manifold,
-`TauCeti.HomologicalOrientation.nonempty_of_simplyConnectedSpace` supplies the orientation and
-`TauCeti.isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup` gives the vanishing
-of first integral homology. The manifold and coefficients live in universe zero. In the simply
-connected case the chart model may live in any universe.
+{name}`TauCeti.HomologicalOrientation.nonempty_of_simplyConnectedSpace` supplies the orientation and
+{name}`TauCeti.isZero_singularHomologyFunctor_ulift_of_subsingleton_homotopyGroup` gives the
+vanishing of first integral homology. The manifold and coefficients live in universe zero. In the
+simply connected case the chart model may live in any universe.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorems 3.2 and 3.30.
+* A. Hatcher, _Algebraic Topology_, Theorems 3.2 and 3.30.
 -/
 
 public section

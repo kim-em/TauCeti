@@ -7,36 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Compl
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.SubspaceCompl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology modulo the preimage of the complement of a subspace
 
-Let `q : X → F` be a continuous map to a real normed space of finite dimension `r`, and for a
-subspace `W` of `F` let `(X, q⁻¹(F ∖ W))` be the pair `TauCeti.subspaceComplPair q ∅ W`. Assume
-that `X` has vanishing relative singular cohomology modulo the preimage of the complement of every
-closed half-subspace: for every subspace `W'` of `F` and every functional `φ` on `F` with `φ v = 1`
-for some `v ∈ W'`, the pair `(X, q⁻¹(F ∖ {y ∈ W' | φ y ≤ 0}))` has vanishing cohomology. Then
+Let $`q : X \to F` be a continuous map to a real normed space of finite dimension $`r`, and for a
+subspace $`W` of $`F` let $`(X, q^{-1}(F \setminus W))` be the pair
+{forward}`TauCeti.subspaceComplPair` applied to $`q`, $`\emptyset` and $`W`. Assume that $`X` has
+vanishing relative singular cohomology modulo the preimage of the complement of every closed
+half-subspace: for every subspace $`W'` of $`F` and every functional $`\varphi` on $`F` with
+$`\varphi v = 1` for some $`v \in W'`, the pair
+$`(X, q^{-1}(F \setminus \{y \in W' \mid \varphi(y) \le 0\}))` has vanishing cohomology. Then
 
-`Hⁿ(X, ∅) ≅ Hᵐ(X, q⁻¹(F ∖ W))`
+$`H^n(X, \emptyset) \cong H^m(X, q^{-1}(F \setminus W))`
 
-for `W` of codimension `c` and `m = n + c` (`TauCeti.subspaceComplPairSingularCohomologyIso`),
-naturally in maps over `F` (`TauCeti.subspaceComplPairSingularCohomologyIso_hom_naturality`) and
-in the values (`TauCeti.subspaceComplPairSingularCohomologyIso_hom_coefficient_naturality`).
+for $`W` of codimension $`c` and $`m = n + c`
+({forward}`TauCeti.subspaceComplPairSingularCohomologyIso`), naturally in maps over $`F`
+({forward}`TauCeti.subspaceComplPairSingularCohomologyIso_hom_naturality`) and in the values
+({forward}`TauCeti.subspaceComplPairSingularCohomologyIso_hom_coefficient_naturality`).
 
-This is the cohomological form of `TauCeti.subspaceComplPairSingularHomologyIso`, with the same
-proof. The computation removes one dimension at a time, along the extensions `W ⊆ W'` of
-`Submodule.LineExtension`. For the extension `ψ = Submodule.LineExtension.extension` to `F` of the
-functional of the step, the closed sets `S± = q⁻¹{y ∈ W' | ±ψ y ≤ 0}` have union `q⁻¹(W')` and
-intersection `q⁻¹(W)`. The pairs `(X, X ∖ S±)` have vanishing cohomology by assumption, so the
+This is the cohomological form of {name}`TauCeti.subspaceComplPairSingularHomologyIso`, with the
+same proof. The computation removes one dimension at a time, along the extensions $`W \subseteq W'`
+of {name}`Submodule.LineExtension`. For the extension $`\psi`, given by
+{name}`Submodule.LineExtension.extension`, to $`F` of the functional of the step, the closed sets
+$`S\pm = q^{-1}\{y \in W' \mid \pm\psi(y) \le 0\}` have union $`q^{-1}(W')` and intersection
+$`q^{-1}(W)`. The pairs $`(X, X \setminus S\pm)` have vanishing cohomology by assumption, so the
 Mayer–Vietoris sequence of the complements of two closed sets
-(`TopCat.singularCohomologyComplMayerVietorisδ`) gives `Hⁿ(X, q⁻¹(F ∖ W')) ≅ Hⁿ⁺¹(X, q⁻¹(F ∖ W))`.
+({name}`TopCat.singularCohomologyComplMayerVietorisδ`) gives
+$`H^n(X, q^{-1}(F \setminus W')) \cong H^{n+1}(X, q^{-1}(F \setminus W))`.
 
 For a Serre fibration over a disk, this computes the cohomology of the total space modulo the part
-over the boundary sphere (`TauCeti.TopCat.singularCohomologyPreimageSphereIso`).
+over the boundary sphere
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.Disk")}`TauCeti.TopCat.singularCohomologyPreimageSphereIso`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.D, the proof of Theorem 4D.10.
 -/
 
@@ -57,7 +66,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
 namespace SubspaceComplPairCohomology
 
-/-- The preimage of the closed half-subspace `{y ∈ W | φ y ≤ 0}`. -/
+/-- The preimage of the closed half-subspace {lean}`{y ∈ W | φ y ≤ 0}`. -/
 private abbrev closedHalf (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) : Set X :=
   q ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}
 
@@ -69,7 +78,7 @@ private lemma isClosed_closedHalf [FiniteDimensional ℝ F] (W : Submodule ℝ F
 variable {W : Submodule ℝ F}
 
 /-- The identification of the pair modulo the complement of the union of the two closed
-half-subspaces of a step with `(X, q⁻¹(F ∖ W'))`. -/
+half-subspaces of a step with $`(X, q^{-1}(F \setminus W'))`. -/
 private def unionIso (s : W.LineExtension) :
     TopPair.ofSubset (closedHalf q s.W' s.extension ∪ closedHalf q s.W' (-s.extension))ᶜ ≅
       subspaceComplPair q ∅ s.W' :=
@@ -78,7 +87,7 @@ private def unionIso (s : W.LineExtension) :
       ← Set.preimage_inter, s.compl_inter_compl]
     rfl
 
-/-- The identification of `(X, q⁻¹(F ∖ W))` with the pair modulo the complement of the
+/-- The identification of $`(X, q^{-1}(F \setminus W))` with the pair modulo the complement of the
 intersection of the two closed half-subspaces of a step. -/
 private def interIso (s : W.LineExtension) :
     subspaceComplPair q ∅ W ≅
@@ -116,7 +125,8 @@ private lemma isIso_singularCohomologyComplMayerVietorisδ (s : W.LineExtension)
       (isClosed_closedHalf q s.W' s.extension) (isClosed_closedHalf q s.W' (-s.extension)) rfl z
       ((hpos (n + 1)).elim _ _) ((hneg (n + 1)).elim _ _)
 
-/-- One step of the computation: `Hⁿ(X, q⁻¹(F ∖ W')) ≅ Hⁿ⁺¹(X, q⁻¹(F ∖ W))`. -/
+/-- One step of the computation:
+$`H^n(X, q^{-1}(F \setminus W')) \cong H^{n+1}(X, q^{-1}(F \setminus W))`. -/
 private def stepIso (s : W.LineExtension) (n : ℕ) :
     (subspaceComplPair q ∅ s.W').singularCohomology R k M n ≅
       (subspaceComplPair q ∅ W).singularCohomology R k M (n + 1) :=
@@ -193,12 +203,14 @@ variable [FiniteDimensional ℝ F]
   (hq : ∀ (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F), v ∈ W → φ v = 1 → ∀ n,
     IsZero ((TopPair.ofSubset (q ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularCohomology R k M n))
 
-/-- **The cohomology modulo the preimage of the complement of a subspace.** If `X` has vanishing
-cohomology modulo the preimage under `q` of the complement of every closed half-subspace of `F`,
-then `Hⁿ(X, ∅) ≅ Hᵐ(X, q⁻¹(F ∖ W))` for `W` of codimension `c` and `m = n + c`.
+/-- *The cohomology modulo the preimage of the complement of a subspace.* If {lean}`X` has vanishing
+cohomology modulo the preimage under {lean}`q` of the complement of every closed half-subspace of
+{lean}`F`, then $`H^n(X, \emptyset) \cong H^m(X, q^{-1}(F \setminus W))` for {lean}`W` of
+codimension {lean}`c` and $`m = n + c`.
 
-The isomorphism is the composite of `c` Mayer–Vietoris connecting morphisms, for a fixed choice of
-a flag of subspaces of `F` (`Submodule.lineExtension`) that does not depend on `X`. -/
+The isomorphism is the composite of {lean}`c` Mayer–Vietoris connecting morphisms, for a fixed
+choice of a flag of subspaces of {lean}`F` ({name}`Submodule.lineExtension`) that does not depend on
+{lean}`X`. -/
 def subspaceComplPairSingularCohomologyIso :
     ∀ (c : ℕ) (W : Submodule ℝ F), finrank ℝ W + c = finrank ℝ F → ∀ (n m : ℕ), n + c = m →
       ((subspaceComplPair q ∅ (⊤ : Submodule ℝ F)).singularCohomology R k M n ≅
@@ -215,8 +227,8 @@ variable {q} (hq' : ∀ (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F), 
     IsZero ((TopPair.ofSubset (q' ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularCohomology R k M n))
   (f : X ⟶ X') (hf : ∀ x, q' (f x) = q x)
 
-/-- The isomorphism `Hⁿ(X, ∅) ≅ Hᵐ(X, q⁻¹(F ∖ W))`, for `m = n + c` with `c` the codimension of
-`W`, is natural in maps over `F`. -/
+/-- The isomorphism $`H^n(X, \emptyset) \cong H^m(X, q^{-1}(F \setminus W))`, for $`m = n + c` with
+{lean}`c` the codimension of {lean}`W`, is natural in maps over {lean}`F`. -/
 @[reassoc]
 theorem subspaceComplPairSingularCohomologyIso_hom_naturality :
     ∀ (c : ℕ) (W : Submodule ℝ F) (hW : finrank ℝ W + c = finrank ℝ F) (n m : ℕ)
@@ -242,9 +254,10 @@ theorem subspaceComplPairSingularCohomologyIso_hom_naturality :
 variable {M' : C} (g : M ⟶ M') (hqM' : ∀ (W : Submodule ℝ F) (φ : F →ₗ[ℝ] ℝ) (v : F), v ∈ W →
   φ v = 1 → ∀ n,
     IsZero ((TopPair.ofSubset (q ⁻¹' {y | y ∈ W ∧ φ y ≤ 0}ᶜ)).singularCohomology R k M' n)) in
-/-- The isomorphism `Hⁿ(X, ∅) ≅ Hᵐ(X, q⁻¹(F ∖ W))`, for `m = n + c` with `c` the codimension of
-`W`, is natural in the values: a morphism `g : M ⟶ M'`, acting on cochains by postcomposition,
-commutes with the isomorphisms with values in `M` and in `M'`. -/
+/-- The isomorphism $`H^n(X, \emptyset) \cong H^m(X, q^{-1}(F \setminus W))`, for $`m = n + c` with
+{lean}`c` the codimension of {lean}`W`, is natural in the values: a morphism
+$`g : M \longrightarrow M'`, acting on cochains by postcomposition, commutes with the isomorphisms
+with values in {lean}`M` and in {lean}`M'`. -/
 @[reassoc]
 theorem subspaceComplPairSingularCohomologyIso_hom_coefficient_naturality :
     ∀ (c : ℕ) (W : Submodule ℝ F) (hW : finrank ℝ W + c = finrank ℝ F) (n m : ℕ)

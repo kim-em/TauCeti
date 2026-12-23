@@ -11,47 +11,54 @@ public import TauCeti.Algebra.DirectSum.Prod
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Restriction
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Cup
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris gluing step for the Leray–Hirsch map
 
-Let `k` be a commutative ring, `p : E ⟶ B` a continuous map, and for every degree `d` let
-`e d : ι d → Hᵈ(E; k)` be a family of global classes on `E`, with Leray–Hirsch map
-`⨁_{d + q = n} ⨁_{i : ι d} H^q(B; k) ⟶ Hⁿ(E; k)`, `(a_{d,i}) ↦ ∑ p^* a_{d,i} ⌣ e_{d,i}`
-(`TopCat.lerayHirsch`).
+Let $`k` be a commutative ring, $`p : E \longrightarrow B` a continuous map, and for every degree
+$`d` let $`e(d) : \iota(d) \to H^d(E; k)` be a family of global classes on $`E`, with Leray–Hirsch
+map $`\bigoplus_{d + q = n} \bigoplus_{i \in \iota(d)} H^q(B; k) \longrightarrow H^n(E; k)`,
+$`(a_{d,i}) \mapsto \sum p^* a_{d,i} \smile e_{d,i}` ({name}`TopCat.lerayHirsch`).
 
-The main result is the **Mayer–Vietoris gluing step**
-(`TopCat.lerayHirschRestrict_union_bijective`): for subsets `U` and `V` of `B` open in `U ∪ V`, if
-the Leray–Hirsch maps of the restrictions of `p` over `U`, `V` and `U ∩ V`, with the restricted
-classes (`TopCat.lerayHirschRestrict`), are bijective in degrees `m ≤ n`, then so is the
-Leray–Hirsch map of the restriction of `p` over `U ∪ V`. By induction over a finite cover of `B`
-by open sets over which `p` is trivial, starting from the empty set
-(`TopCat.lerayHirschRestrict_empty_bijective`) and ending with `B`
-(`TopCat.lerayHirschRestrict_univ_bijective_iff`), this step reduces the bijectivity of the
-Leray–Hirsch map to the trivial case, the projection `U × F ⟶ U` with classes restricting to a
-basis of the cohomology of every fibre (`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`, in
-`TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiberwiseBasis`). That induction is
-`TopCat.lerayHirsch_bijective_of_finite_cover`, and the resulting Leray–Hirsch theorem for a map
-with a finite trivializing cover is `TopCat.lerayHirsch_bijective_of_trivializations`, both in
-`TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover`.
+The main result is the *Mayer–Vietoris gluing step*
+({forward}`TopCat.lerayHirschRestrict_union_bijective`): for subsets $`U` and $`V` of $`B` open in
+$`U \cup V`, if the Leray–Hirsch maps of the restrictions of $`p` over $`U`, $`V` and $`U \cap V`,
+with the restricted classes ({name}`TopCat.lerayHirschRestrict`), are bijective in degrees
+$`m \le n`, then so is the Leray–Hirsch map of the restriction of $`p` over $`U \cup V`. By
+induction over a finite cover of $`B` by open sets over which $`p` is trivial, starting from the
+empty set ({name}`TopCat.lerayHirschRestrict_empty_bijective`) and ending with $`B`
+({name}`TopCat.lerayHirschRestrict_univ_bijective_iff`), this step reduces the bijectivity of the
+Leray–Hirsch map to the trivial case, the projection $`U \times F \longrightarrow U` with classes
+restricting to a basis of the cohomology of every fibre
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiberwiseBasis")}`TopCat.lerayHirsch_fst_bijective_of_fiberwise_basis`,
+in {module -checked}`TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiberwiseBasis`). That
+induction is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover")}`TopCat.lerayHirsch_bijective_of_finite_cover`,
+and the resulting Leray–Hirsch theorem for a map with a finite trivializing cover is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover")}`TopCat.lerayHirsch_bijective_of_trivializations`,
+both in {module -checked}`TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover`.
 
 The proof of the gluing step is the five lemma. The Mayer–Vietoris sequences of the cover
-`{U, V}` of `U ∪ V` (one for each summand of the source) and of the cover `{p⁻¹ U, p⁻¹ V}` of
-`p⁻¹ (U ∪ V)` are long exact sequences, and the Leray–Hirsch maps form a map between them: on the
-restriction maps by naturality (`TopCat.lerayHirsch_comp_lmap`), and on the connecting morphisms
-because `δ (p^* a ⌣ e|) = δ (p^* a) ⌣ e = p^* (δ a) ⌣ e`
-(`TopCat.singularCohomologyMayerVietorisδ_singularCup` and the naturality of `δ`). We first prove
-it when `U ∪ V = B` (`TopCat.lerayHirsch_bijective_of_union_eq_univ`), and deduce the general case
-by applying this to the restriction of `p` over `U ∪ V`.
+$`\{U, V\}` of $`U \cup V` (one for each summand of the source) and of the cover
+$`\{p^{-1} U, p^{-1} V\}` of $`p^{-1} (U \cup V)` are long exact sequences, and the Leray–Hirsch
+maps form a map between them: on the restriction maps by naturality
+({name}`TopCat.lerayHirsch_comp_lmap`), and on the connecting morphisms because
+$`\delta(p^* a \smile e|) = \delta(p^* a) \smile e = p^*(\delta a) \smile e`
+({name}`TopCat.singularCohomologyMayerVietorisδ_singularCup` and the naturality of $`\delta`). We
+first prove it when $`U \cup V = B` ({forward}`TopCat.lerayHirsch_bijective_of_union_eq_univ`), and
+deduce the general case by applying this to the restriction of $`p` over $`U \cup V`.
 
 ## Main results
 
-* `TopCat.lerayHirsch_bijective_of_union_eq_univ` and
-  `TopCat.lerayHirschRestrict_union_bijective`: the Mayer–Vietoris gluing step.
+* {forward}`TopCat.lerayHirsch_bijective_of_union_eq_univ` and
+  {forward}`TopCat.lerayHirschRestrict_union_bijective`: the Mayer–Vietoris gluing step.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch) and its proof.
 -/
 
@@ -75,12 +82,12 @@ section Gluing
 variable {E B : TopCat.{w}} (p : E ⟶ B) {ι : ℕ → Type u} [∀ d, DecidableEq (ι d)]
   (e : ∀ d, ι d → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d)
 
-/-- The indices `(d, q)` with `d + q = n` and `i : ι d` of the summands of the source of a
-Leray–Hirsch map in degree `n`. -/
+/-- The indices $`(d, q)` with $`d + q = n` and $`i : \iota d` of the summands of the source of a
+Leray–Hirsch map in degree {lean}`n`. -/
 private abbrev Idx (ι : ℕ → Type u) (n : ℕ) : Type u :=
   Σ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}, ι pq.val.1
 
-/-- The index `(d, q + 1)` in degree `l + 1` of the index `(d, q)` in degree `l`. -/
+/-- The index $`(d, q + 1)` in degree $`l + 1` of the index $`(d, q)` in degree {lean}`l`. -/
 private abbrev Idx.succ {l : ℕ} (j : Idx ι l) : Idx ι (l + 1) :=
   ⟨⟨(j.1.val.1, j.1.val.2 + 1), by have := j.1.property; omega⟩, j.2⟩
 
@@ -94,8 +101,9 @@ private lemma Idx.succ_injective (l : ℕ) : Function.Injective (Idx.succ (ι :=
   rfl
 
 variable (B) in
-/-- The reindexing `⨁_{(d, q)} H^{q+1}(B) ⟶ ⨁_{(d, q')} H^{q'}(B)` from degree `l` to degree
-`l + 1` along `Idx.succ`, which misses exactly the summands with `q' = 0`. -/
+/-- The reindexing $`\bigoplus_{(d, q)} H^{q+1}(B) \longrightarrow \bigoplus_{(d, q')} H^{q'}(B)`
+from degree {lean}`l` to degree $`l + 1` along {name}`Idx.succ`, which misses exactly the summands
+with $`q' = 0`. -/
 private abbrev reindex (ι : ℕ → Type u) [∀ d, DecidableEq (ι d)] (l : ℕ) :
     (⨁ j : Idx ι l,
         B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) (j.1.val.2 + 1)) →ₗ[k]
@@ -136,8 +144,8 @@ private lemma reindex_injective (l : ℕ) : Function.Injective (reindex (k := k)
   ext j : 1
   rw [← reindex_apply_succ, hx, DirectSum.zero_apply, DirectSum.zero_apply]
 
-/-- An element of the source in degree `l + 1` whose summands with `q = 0` vanish is reindexed from
-degree `l`. -/
+/-- An element of the source in degree $`l + 1` whose summands with $`q = 0` vanish is reindexed
+from degree {lean}`l`. -/
 private lemma reindex_comapDomain (l : ℕ) (x : ⨁ j : Idx ι (l + 1),
     B.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) j.1.val.2)
     (hx : ∀ j : Idx ι (l + 1), j.1.val.2 = 0 → x j = 0) :
@@ -151,7 +159,8 @@ private lemma reindex_comapDomain (l : ℕ) (x : ⨁ j : Idx ι (l + 1),
 
 variable {U V : Set B}
 
-/-- The difference of the restrictions `Hᵐ(p⁻¹ U) × Hᵐ(p⁻¹ V) ⟶ Hᵐ(p⁻¹ (U ∩ V))`. -/
+/-- The difference of the restrictions
+$`H^m(p^{-1} U) \times H^m(p^{-1} V) \longrightarrow H^m(p^{-1} (U \cap V))`. -/
 private abbrev mvDiffPre (m : ℕ) :
     (of ↥(p ⁻¹' U)).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) m ×
         (of ↥(p ⁻¹' V)).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) m →ₗ[k]
@@ -161,8 +170,8 @@ private abbrev mvDiffPre (m : ℕ) :
     (p ⁻¹' V) m
 
 variable (U V) in
-/-- The Leray–Hirsch maps over `U` and over `V` together, as a map out of
-`⨁_{d + q = m} ⨁_{i : ι d} (H^q(U) × H^q(V))`. -/
+/-- The Leray–Hirsch maps over {lean}`U` and over {lean}`V` together, as a map out of
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota(d)} (H^q(U) \times H^q(V))`. -/
 private def lerayHirschPair (m : ℕ) :=
   (lerayHirschRestrict p e U m).prodMap (lerayHirschRestrict p e V m) ∘ₗ
     (DirectSum.prodLinearEquiv k _ _).toLinearMap
@@ -190,7 +199,7 @@ private lemma lerayHirschPair_surjective {m : ℕ}
     Function.Surjective (lerayHirschPair p e U V m) :=
   (hU'.prodMap hV').comp (DirectSum.prodLinearEquiv k _ _).surjective
 
-/-- The Leray–Hirsch maps commute with the differences of restrictions to `U ∩ V`. -/
+/-- The Leray–Hirsch maps commute with the differences of restrictions to $`U \cap V`. -/
 private lemma mvDiffPre_comp_lerayHirschPair (m : ℕ) :
     mvDiffPre p m ∘ₗ lerayHirschPair p e U V m =
       lerayHirschRestrict p e (U ∩ V) m ∘ₗ
@@ -206,7 +215,7 @@ private lemma mvDiffPre_comp_lerayHirschPair (m : ℕ) :
   -- restrictions of the cover `{p⁻¹' U, p⁻¹' V}`.
   exact singularCohomologyMayerVietorisFromProd_apply _ k _ _ _ m _
 
-/-- The Leray–Hirsch maps commute with the restrictions to `U` and `V`. -/
+/-- The Leray–Hirsch maps commute with the restrictions to {lean}`U` and {lean}`V`. -/
 private lemma toProd_comp_lerayHirsch (m : ℕ) :
     singularCohomologyMayerVietorisToProd (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))
         (p ⁻¹' U) (p ⁻¹' V) m ∘ₗ lerayHirsch p m e =
@@ -225,8 +234,8 @@ include hUV in
 private lemma preimage_union_preimage_eq_univ : p ⁻¹' U ∪ p ⁻¹' V = Set.univ := by
   rw [← Set.preimage_union, hUV, Set.preimage_univ]
 
-/-- The Mayer–Vietoris connecting morphism `Hˡ(p⁻¹ (U ∩ V)) ⟶ Hˡ⁺¹(E)` of the cover
-`{p⁻¹ U, p⁻¹ V}` of `E`. -/
+/-- The Mayer–Vietoris connecting morphism $`H^l(p^{-1} (U \cap V)) \longrightarrow H^{l+1}(E)` of
+the cover $`\{p^{-1} U, p^{-1} V\}` of {lean}`E`. -/
 private abbrev mvδPre (l : ℕ) :
     (of ↥(p ⁻¹' (U ∩ V))).singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))
         l →ₗ[k]
@@ -236,7 +245,7 @@ private abbrev mvδPre (l : ℕ) :
     (preimage_union_preimage_eq_univ p hUV) l (l + 1)).hom
 
 /-- The Leray–Hirsch maps commute with the Mayer–Vietoris connecting morphisms:
-`δ (p^* a ⌣ e|) = δ (p^* a) ⌣ e = p^* (δ a) ⌣ e`. -/
+$`\delta(p^* a \smile e|) = \delta(p^* a) \smile e = p^*(\delta a) \smile e`. -/
 private lemma mvδPre_comp_lerayHirschRestrict (l : ℕ) :
     mvδPre p hU hV hUV l ∘ₗ lerayHirschRestrict p e (U ∩ V) l =
       lerayHirsch p (l + 1) e ∘ₗ reindex B ι l ∘ₗ
@@ -259,9 +268,9 @@ private lemma mvδPre_comp_lerayHirschRestrict (l : ℕ) :
     (m := l + 1) k _ _ _ _ _ (by omega) rfl rfl (by omega) _ _
 
 include hU hV hUV in
-/-- The source rows: exactness at `⨁ Hᵠ(B)` of the reindexed connecting morphisms followed by the
-restrictions. A class all of whose restrictions vanish has vanishing summands with `q = 0`, and its
-other summands come from `U ∩ V`. -/
+/-- The source rows: exactness at $`\bigoplus H^q(B)` of the reindexed connecting morphisms followed
+by the restrictions. A class all of whose restrictions vanish has vanishing summands with $`q = 0`,
+and its other summands come from $`U \cap V`. -/
 private lemma exact_reindex_lmap_toProd (l : ℕ) :
     Function.Exact
       (reindex B ι l ∘ₗ DirectSum.lmap fun j : Idx ι l ↦
@@ -301,7 +310,7 @@ private lemma exact_reindex_lmap_toProd (l : ℕ) :
     exact ⟨w, by rw [LinearMap.comp_apply, hw, reindex_comapDomain _ _ hzero]⟩
 
 include hU hV hUV in
-/-- The gluing step in a positive degree `l + 1`, by the five lemma. -/
+/-- The gluing step in a positive degree $`l + 1`, by the five lemma. -/
 private lemma lerayHirsch_succ_bijective (l : ℕ)
     (hU₁ : Function.Surjective (lerayHirschRestrict p e U l))
     (hV₁ : Function.Surjective (lerayHirschRestrict p e V l))
@@ -328,7 +337,7 @@ private lemma lerayHirsch_succ_bijective (l : ℕ)
     (lerayHirschPair_surjective p e hU₁ hV₁) hUV₁ (lerayHirschPair_bijective p e hU₂ hV₂) hUV₂
 
 include hU hV hUV in
-/-- The gluing step in degree `0`, by the five lemma for rows starting with an injection. -/
+/-- The gluing step in degree $`0`, by the five lemma for rows starting with an injection. -/
 private lemma lerayHirsch_zero_bijective
     (hU₀ : Function.Bijective (lerayHirschRestrict p e U 0))
     (hV₀ : Function.Bijective (lerayHirschRestrict p e V 0))
@@ -360,10 +369,10 @@ section Union
 variable {E B : TopCat.{w}} (p : E ⟶ B) {ι : ℕ → Type u} [∀ d, DecidableEq (ι d)]
   (e : ∀ d, ι d → E.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d)
 
-/-- **The Mayer–Vietoris gluing step for the Leray–Hirsch map, for an open cover of the base.**
-Let `U` and `V` be open subsets of `B` with `U ∪ V = B`. If the Leray–Hirsch maps of the
-restrictions of `p` over `U`, `V` and `U ∩ V`, with the restricted classes, are bijective in
-degrees `m ≤ n`, then so is the Leray–Hirsch map of `p`. -/
+/-- *The Mayer–Vietoris gluing step for the Leray–Hirsch map, for an open cover of the base.* Let
+{lean}`U` and {lean}`V` be open subsets of {lean}`B` with $`U \cup V = B`. If the Leray–Hirsch maps
+of the restrictions of {lean}`p` over {lean}`U`, {lean}`V` and $`U \cap V`, with the restricted
+classes, are bijective in degrees $`m \le n`, then so is the Leray–Hirsch map of {lean}`p`. -/
 theorem lerayHirsch_bijective_of_union_eq_univ {U V : Set B} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = Set.univ) (n : ℕ)
     (hU' : ∀ m ≤ n, Function.Bijective (lerayHirschRestrict p e U m))
@@ -375,10 +384,11 @@ theorem lerayHirsch_bijective_of_union_eq_univ {U V : Set B} (hU : IsOpen U) (hV
   · exact lerayHirsch_succ_bijective p e hU hV hUV l (hU' l (by omega)).2 (hV' l (by omega)).2
       (hUV' l (by omega)) (hU' _ hm) (hV' _ hm) (hUV' _ hm).1
 
-/-- **The Mayer–Vietoris gluing step for the Leray–Hirsch map.** Let `U` and `V` be subsets of `B`
-that are open in `U ∪ V`. If the Leray–Hirsch maps of the restrictions of `p` over `U`, `V` and
-`U ∩ V`, with the restricted classes, are bijective in degrees `m ≤ n`, then so is the
-Leray–Hirsch map of the restriction of `p` over `U ∪ V`. -/
+/-- *The Mayer–Vietoris gluing step for the Leray–Hirsch map.* Let {lean}`U` and {lean}`V` be
+subsets of {lean}`B` that are open in $`U \cup V`. If the Leray–Hirsch maps of the restrictions of
+{lean}`p` over {lean}`U`, {lean}`V` and $`U \cap V`, with the restricted classes, are bijective in
+degrees $`m \le n`, then so is the Leray–Hirsch map of the restriction of {lean}`p` over
+$`U \cup V`. -/
 theorem lerayHirschRestrict_union_bijective {U V : Set B}
     (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V))) (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (n : ℕ)
     (hU' : ∀ m ≤ n, Function.Bijective (lerayHirschRestrict p e U m))

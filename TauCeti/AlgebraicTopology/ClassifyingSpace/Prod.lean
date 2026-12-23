@@ -12,61 +12,68 @@ public import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalenc
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Basic
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Sequence
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classifying space of a product of groups
 
-For groups `G` and `H`, the two coordinate projections of `G × H` induce maps of Milnor
+For groups $`G` and $`H`, the two coordinate projections of $`G \times H` induce maps of Milnor
 classifying spaces, which together form the comparison map
 
-`B(G × H) ⟶ BG × BH`
+$`B(G \times H) \to BG \times BH`
 
-(`TauCeti.classifyingSpaceProdMap`). Both sides are Eilenberg--Mac Lane spaces of type
-`K(G × H, 1)`, and under the identifications of their fundamental groups with `G × H` the comparison
-map induces the identity
-(`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_prodCongr_prodMulEquiv_mapOfEq`). So it is a weak
-homotopy equivalence (`TauCeti.isWeakHomotopyEquivalence_classifyingSpaceProdMap`) and induces
-isomorphisms on singular homology with coefficients in any commutative ring.
+({forward}`TauCeti.classifyingSpaceProdMap`). Both sides are Eilenberg--Mac Lane spaces of type
+$`K(G \times H, 1)`, and under the identifications of their fundamental groups with $`G \times H`
+the comparison map induces the identity
+({forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_prodCongr_prodMulEquiv_mapOfEq`). So it
+is a weak homotopy equivalence
+({forward}`TauCeti.isWeakHomotopyEquivalence_classifyingSpaceProdMap`) and induces isomorphisms on
+singular homology with coefficients in any commutative ring.
 
-Over a commutative semisimple ring `k`, for instance a field, the Künneth theorem then computes the
-homology of `B(G × H)` from those of `BG` and `BH`
-(`TauCeti.classifyingSpaceProdSingularHomologyIso`):
+Over a commutative semisimple ring $`k`, for instance a field, the Künneth theorem then computes the
+homology of $`B(G \times H)` from those of $`BG` and $`BH`
+({forward}`TauCeti.classifyingSpaceProdSingularHomologyIso`):
 
-`Hₙ(B(G × H); k) ≅ ⨁_{p + q = n} Hₚ(BG; k) ⊗ H_q(BH; k)`.
+$`H_n(B(G \times H); k) \cong \bigoplus_{p + q = n} H_p(BG; k) \otimes H_q(BH; k)`.
 
-In particular, if `BG` and `BH` have the `k`-homology of a point, so does `B(G × H)`
-(`TauCeti.subsingleton_classifyingSpace_prod_singularHomology`), and the same holds for the group
-homology of `G × H` with trivial coefficients `k`
-(`TauCeti.subsingleton_groupHomology_prod`). With `k = 𝔽₂` this is the step from finitely many
-mod-two acyclic factors to their product in the proof that `K(A, 1) = B(Multiplicative A)` is
-mod-two acyclic for every `ℤ[1/2]`-module `A`: a finitely generated `ℤ[1/2]`-module is a finite
-product of copies of `ℤ[1/2]` and of finite cyclic groups of odd order.
+In particular, if $`BG` and $`BH` have the $`k`-homology of a point, so does $`B(G \times H)`
+({forward}`TauCeti.subsingleton_classifyingSpace_prod_singularHomology`), and the same holds for the
+group homology of $`G \times H` with trivial coefficients $`k`
+({forward}`TauCeti.subsingleton_groupHomology_prod`). With $`k = \mathbb{F}_2` this is the step from
+finitely many mod-two acyclic factors to their product in the proof that
+$`K(A, 1) = B(\operatorname{Multiplicative}(A))` is mod-two acyclic for every
+$`\mathbb{Z}[1/2]`-module $`A`: a finitely generated $`\mathbb{Z}[1/2]`-module is a finite product
+of copies of $`\mathbb{Z}[1/2]` and of finite cyclic groups of odd order.
 
-Over a hereditary commutative ring `k`, for instance `ℤ`, the Künneth sequence of `BG × BH` splits,
-so a natural number killing the positive-degree homology of `BG` and of `BH` also kills that of
-`B(G × H)` (`TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`), with no growth of the
+Over a hereditary commutative ring $`k`, for instance $`\mathbb{Z}`, the Künneth sequence of
+$`BG \times BH` splits, so a natural number killing the positive-degree homology of $`BG` and of
+$`BH` also kills that of $`B(G \times H)`
+({forward}`TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`), with no growth of the
 bound.
 
 ## Main declarations
 
-* `TauCeti.classifyingSpaceProdMap`: the comparison map `B(G × H) ⟶ BG × BH`.
-* `TauCeti.isWeakHomotopyEquivalence_classifyingSpaceProdMap`: it is a weak homotopy equivalence.
-* `TauCeti.isIso_singularHomologyMap_classifyingSpaceProdMap`: it induces isomorphisms on singular
-  homology.
-* `TauCeti.classifyingSpaceProdSingularHomologyIso`: the Künneth formula for `B(G × H)` over a
-  commutative semisimple ring.
-* `TauCeti.subsingleton_classifyingSpace_prod_singularHomology` and
-  `TauCeti.subsingleton_groupHomology_prod`: products of acyclic groups are acyclic.
-* `TauCeti.subsingleton_groupHomology_multiplicative_prod`: the same for products of abelian
-  groups, written additively.
-* `TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`: over a hereditary ring, a number
-  killing the positive-degree homology of `BG` and `BH` kills that of `B(G × H)`.
+* {forward}`TauCeti.classifyingSpaceProdMap`: the comparison map $`B(G \times H) \to BG \times BH`.
+* {forward}`TauCeti.isWeakHomotopyEquivalence_classifyingSpaceProdMap`: it is a weak homotopy
+  equivalence.
+* {forward}`TauCeti.isIso_singularHomologyMap_classifyingSpaceProdMap`: it induces isomorphisms on
+  singular homology.
+* {forward}`TauCeti.classifyingSpaceProdSingularHomologyIso`: the Künneth formula for
+  $`B(G \times H)` over a commutative semisimple ring.
+* {forward}`TauCeti.subsingleton_classifyingSpace_prod_singularHomology` and
+  {forward}`TauCeti.subsingleton_groupHomology_prod`: products of acyclic groups are acyclic.
+* {forward}`TauCeti.subsingleton_groupHomology_multiplicative_prod`: the same for products of
+  abelian groups, written additively.
+* {forward}`TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`: over a hereditary ring, a
+  number killing the positive-degree homology of $`BG` and $`BH` kills that of $`B(G \times H)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B, and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B, and
   Section 3.B, the Künneth formula.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258--294.
 -/
 
@@ -82,8 +89,8 @@ namespace TauCeti
 
 variable (G H : Type u) [Group G] [Group H]
 
-/-- The comparison map `B(G × H) ⟶ BG × BH` of Milnor classifying spaces, whose coordinates are
-the maps induced by the two coordinate projections of `G × H`. -/
+/-- The comparison map $`B(G \times H) \to BG \times BH` of Milnor classifying spaces, whose
+coordinates are the maps induced by the two coordinate projections of $`G \times H`. -/
 def classifyingSpaceProdMap :
     C(classifyingSpace (G × H), classifyingSpace G × classifyingSpace H) :=
   (MonoidHom.fst G H).classifyingSpaceMap.prodMk (MonoidHom.snd G H).classifyingSpaceMap
@@ -100,10 +107,11 @@ theorem classifyingSpaceProdMap_basepoint :
       (classifyingSpaceBasepoint G, classifyingSpaceBasepoint H) := by
   simp
 
-/-- **The comparison map induces the identity on fundamental groups.** Under the identifications
-`classifyingSpaceFundamentalGroupMulEquiv` of the fundamental groups of the classifying spaces with
-the groups, and the identification `FundamentalGroup.prodMulEquiv` of the fundamental group of a
-product, the map induced by `classifyingSpaceProdMap G H` is the identity of `G × H`. -/
+/-- *The comparison map induces the identity on fundamental groups.* Under the identifications
+{name}`classifyingSpaceFundamentalGroupMulEquiv` of the fundamental groups of the classifying spaces
+with the groups, and the identification {name}`FundamentalGroup.prodMulEquiv` of the fundamental
+group of a product, the map induced by {lean}`classifyingSpaceProdMap G H` is the identity of
+$`G \times H`. -/
 theorem classifyingSpaceFundamentalGroupMulEquiv_prodCongr_prodMulEquiv_mapOfEq
     (γ : FundamentalGroup (classifyingSpace (G × H)) (classifyingSpaceBasepoint (G × H))) :
     ((classifyingSpaceFundamentalGroupMulEquiv G).prodCongr
@@ -131,8 +139,8 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_prodCongr_prodMulEquiv_mapOfEq
   exact Prod.ext ((MonoidHom.fst G H).classifyingSpaceFundamentalGroupMulEquiv_mapOfEq γ)
     ((MonoidHom.snd G H).classifyingSpaceFundamentalGroupMulEquiv_mapOfEq γ)
 
-/-- **`B(G × H)` is weakly equivalent to `BG × BH`.** Both are aspherical, and the comparison map
-induces the identity of `G × H` on fundamental groups. -/
+/-- *$`B(G \times H)` is weakly equivalent to $`BG \times BH`.* Both are aspherical, and the
+comparison map induces the identity of $`G \times H` on fundamental groups. -/
 theorem isWeakHomotopyEquivalence_classifyingSpaceProdMap :
     (classifyingSpaceProdMap G H).IsWeakHomotopyEquivalence := by
   refine (IsAspherical.isWeakHomotopyEquivalence_iff
@@ -153,8 +161,8 @@ theorem isWeakHomotopyEquivalence_classifyingSpaceProdMap :
   rw [h]
   exact (MulEquiv.bijective _).comp (MulEquiv.bijective _)
 
-/-- The comparison map `B(G × H) ⟶ BG × BH` induces isomorphisms on singular homology with
-coefficients in any commutative ring. -/
+/-- The comparison map $`B(G \times H) \to BG \times BH` induces isomorphisms on singular homology
+with coefficients in any commutative ring. -/
 theorem isIso_singularHomologyMap_classifyingSpaceProdMap (k : Type u) [CommRing k] (n : ℕ) :
     IsIso (((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k)).map
       (TopCat.ofHom (classifyingSpaceProdMap G H) :
@@ -167,9 +175,10 @@ section Semisimple
 
 variable (k : Type u) [CommRing k] [IsSemisimpleRing k]
 
-/-- **The Künneth formula for the classifying space of a product.** Over a commutative semisimple
-ring `k`, for instance a field, `Hₙ(B(G × H); k) ≅ ⨁_{p + q = n} Hₚ(BG; k) ⊗ H_q(BH; k)`, through
-the comparison map `classifyingSpaceProdMap G H` and the Künneth isomorphism. -/
+/-- *The Künneth formula for the classifying space of a product.* Over a commutative semisimple ring
+{lean}`k`, for instance a field,
+$`H_n(B(G \times H); k) \cong \bigoplus_{p + q = n} H_p(BG; k) \otimes H_q(BH; k)`, through the
+comparison map {lean}`classifyingSpaceProdMap G H` and the Künneth isomorphism. -/
 def classifyingSpaceProdSingularHomologyIso (n : ℕ) :
     ((singularChains k).obj (TopCat.of (classifyingSpace (G × H)))).homology n ≅
       GradedObject.Monoidal.tensorObj
@@ -181,8 +190,8 @@ def classifyingSpaceProdSingularHomologyIso (n : ℕ) :
     (TopCat.singularHomologyKunnethUnitIso (TopCat.of (classifyingSpace G))
       (TopCat.of (classifyingSpace H)) n).symm
 
-/-- The Künneth formula for `B(G × H)` is the map induced by the comparison map, followed by the
-inverse of the Künneth isomorphism of `BG × BH`. -/
+/-- The Künneth formula for $`B(G \times H)` is the map induced by the comparison map, followed by
+the inverse of the Künneth isomorphism of $`BG \times BH`. -/
 theorem classifyingSpaceProdSingularHomologyIso_hom (n : ℕ) :
     (classifyingSpaceProdSingularHomologyIso G H k n).hom =
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (ModuleCat.of k k)).map
@@ -193,9 +202,9 @@ theorem classifyingSpaceProdSingularHomologyIso_hom (n : ℕ) :
           (TopCat.of (classifyingSpace H)) n).inv :=
   (rfl)
 
-/-- **A product of acyclic groups has an acyclic classifying space.** Over a commutative semisimple
-ring `k`, for instance a field, if `BG` and `BH` have the `k`-homology of a point, then so does
-`B(G × H)`. -/
+/-- *A product of acyclic groups has an acyclic classifying space.* Over a commutative semisimple
+ring {lean}`k`, for instance a field, if $`BG` and $`BH` have the {lean}`k`-homology of a point,
+then so does $`B(G \times H)`. -/
 theorem subsingleton_classifyingSpace_prod_singularHomology
     (hG : ∀ n, Subsingleton
       (((singularChains k).obj (TopCat.of (classifyingSpace G))).homology (n + 1)))
@@ -210,9 +219,9 @@ theorem subsingleton_classifyingSpace_prod_singularHomology
     (fun p ↦ @ModuleCat.isZero_of_subsingleton _ _ _ (hG p))
     (fun q ↦ @ModuleCat.isZero_of_subsingleton _ _ _ (hH q)) n
 
-/-- **A product of acyclic groups is acyclic.** Over a commutative semisimple ring `k`, for
-instance a field, if the group homology of `G` and of `H` with trivial coefficients `k` vanishes in
-every positive degree, then so does that of `G × H`. -/
+/-- *A product of acyclic groups is acyclic.* Over a commutative semisimple ring {lean}`k`, for
+instance a field, if the group homology of {lean}`G` and of {lean}`H` with trivial coefficients
+{lean}`k` vanishes in every positive degree, then so does that of $`G \times H`. -/
 theorem subsingleton_groupHomology_prod
     (hG : ∀ n, Subsingleton (groupHomology (Rep.trivial k G k) (n + 1)))
     (hH : ∀ n, Subsingleton (groupHomology (Rep.trivial k H k) (n + 1))) (n : ℕ) :
@@ -227,8 +236,9 @@ theorem subsingleton_groupHomology_prod
   (classifyingSpaceSingularHomologyIsoGroupHomology k (G × H) (n + 1)).symm.toLinearEquiv
     |>.toEquiv.subsingleton
 
-/-- The additive form of `TauCeti.subsingleton_groupHomology_prod`: over a commutative semisimple
-ring `k`, a product of abelian groups that are acyclic with trivial coefficients `k` is acyclic. -/
+/-- The additive form of {name}`TauCeti.subsingleton_groupHomology_prod`: over a commutative
+semisimple ring {lean}`k`, a product of abelian groups that are acyclic with trivial coefficients
+{lean}`k` is acyclic. -/
 theorem subsingleton_groupHomology_multiplicative_prod {M N : Type u} [AddCommGroup M]
     [AddCommGroup N]
     (hM : ∀ n, Subsingleton (groupHomology (Rep.trivial k (Multiplicative M) k) (n + 1)))
@@ -243,9 +253,9 @@ section Hereditary
 
 variable (k : Type u) [CommRing k] [∀ V : ModuleCat.{u} k, HasProjectiveDimensionLE V 1]
 
-/-- **A number killing the homology of two groups kills that of their product.** Over a
-hereditary commutative ring `k`, for instance `ℤ`, if a natural number `e` kills the
-positive-degree homology of `BG` and of `BH`, then it kills that of `B(G × H)`. -/
+/-- *A number killing the homology of two groups kills that of their product.* Over a hereditary
+commutative ring {lean}`k`, for instance $`\mathbb{Z}`, if a natural number {lean}`e` kills the
+positive-degree homology of $`BG` and of $`BH`, then it kills that of $`B(G \times H)`. -/
 theorem nsmul_classifyingSpace_prod_singularHomology_eq_zero {e : ℕ}
     (hG : ∀ n (x : ((singularChains k).obj (TopCat.of (classifyingSpace G))).homology (n + 1)),
       e • x = 0)

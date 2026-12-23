@@ -10,67 +10,71 @@ public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWTyp
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Coproduct
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Homology
 public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and Euler--Poincaré for homology with local coefficients
 
-Let `L` be a local coefficient system on a CW complex `C` whose fibres are finitely generated
-modules. The cellular chain group `Hₙ(Xⁿ, Xⁿ⁻¹; L)` is the direct sum of the fibres of `L` at the
-centres of the `n`-cells (`TauCeti.twistedCellularChainGroupIso`), so it is finitely generated
-when there are finitely many `n`-cells, and its rank is `#(n-cells) · r` when every fibre is free
-of rank `r` (over a ring with the strong rank condition). Through the comparison of cellular and
-singular homology with local coefficients (`TauCeti.twistedCellularSingularHomologyIso`), this
-gives, as for constant coefficients:
+Let $`L` be a local coefficient system on a CW complex $`C` whose fibres are finitely generated
+modules. The cellular chain group $`H_n(X^n, X^{n-1}; L)` is the direct sum of the fibres of $`L` at
+the centres of the $`n`-cells ({name}`TauCeti.twistedCellularChainGroupIso`), so it is finitely
+generated when there are finitely many $`n`-cells, and its rank is $`\#(n\text{-cells}) \cdot r`
+when every fibre is free of rank $`r` (over a ring with the strong rank condition). Through the
+comparison of cellular and singular homology with local coefficients
+({name}`TauCeti.twistedCellularSingularHomologyIso`), this gives, as for constant coefficients:
 
-* over a noetherian ring, with finitely generated fibres, the singular homology `Hₙ(C; L)` of a CW
+* over a noetherian ring, with finitely generated fibres, the singular homology $`H_n(C; L)` of a CW
   complex is finitely generated in every degree with finitely many cells;
-* over any ring, `Hₙ(C; L)` vanishes in every degree without cells;
-* over a division ring, for a finite CW complex and a system whose fibres all have dimension `r`,
-  the alternating sum of the dimensions of `Hᵢ(C; L)` is `r` times the alternating count of the
+* over any ring, $`H_n(C; L)` vanishes in every degree without cells;
+* over a division ring, for a finite CW complex and a system whose fibres all have dimension $`r`,
+  the alternating sum of the dimensions of $`H_i(C; L)` is $`r` times the alternating count of the
   cells (Euler--Poincaré).
 
 Homology with local coefficients is a homotopy invariant
-(`ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`), so the same holds for every space `X` of
-finite CW type: `Hₙ(X; L)` is finitely generated, vanishes in all large degrees, and its
-alternating sum of dimensions is `r · χ(X)`, with `χ(X)` the Euler characteristic
-`TauCeti.eulerChar X`. A local system has isomorphic fibres along each path, so a system on a
-path-connected space has constant rank, the dimension of any one fibre. For a system of rank one,
-such as the orientation system of a real vector bundle with coefficients in a field, the twisted
-Euler characteristic is therefore the ordinary one.
+({name}`ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`), so the same holds for every space
+$`X` of finite CW type: $`H_n(X; L)` is finitely generated, vanishes in all large degrees, and its
+alternating sum of dimensions is $`r \cdot \chi(X)`, with $`\chi(X)` the Euler characteristic
+{name}`TauCeti.eulerChar` of $`X`. A local system has isomorphic fibres along each path, so a system
+on a path-connected space has constant rank, the dimension of any one fibre. For a system of rank
+one, such as the orientation system of a real vector bundle with coefficients in a field, the
+twisted Euler characteristic is therefore the ordinary one.
 
-Compact Hausdorff boundaryless smooth manifolds with a finite-dimensional model have finite CW
-type (`TauCeti.FiniteCWType.of_isManifold`), so these results apply to the homology of such a
-manifold with coefficients in any local system. Mathematically, this includes homology twisted by
-the orientation system of a vector bundle over the manifold, a local system that this file does
-not construct. Twisted homology of this kind is what the Thom isomorphism of a nonorientable bundle
-produces, for instance the contribution of a critical submanifold of a Morse--Bott function, so its
-dimensions are finite.
+Compact Hausdorff boundaryless smooth manifolds with a finite-dimensional model have finite CW type
+({name (scope := "TauCeti.Geometry.Manifold.Morse.CWModel")}`TauCeti.FiniteCWType.of_isManifold`),
+so these results apply to the homology of such a manifold with coefficients in any local system.
+Mathematically, this includes homology twisted by the orientation system of a vector bundle over the
+manifold, a local system that this file does not construct. Twisted homology of this kind is what
+the Thom isomorphism of a nonorientable bundle produces, for instance the contribution of a critical
+submanifold of a Morse--Bott function, so its dimensions are finite.
 
 ## Main results
 
-* `TauCeti.finrank_twistedCellularChainGroup`: the rank of the cellular chain group with local
-  coefficients whose fibres are free of constant rank `r` is `#(n-cells) · r`.
-* `TauCeti.finite_twistedHomology_complexBasePair`,
-  `TauCeti.isZero_twistedHomology_complexBasePair_of_isEmpty_cell` and
-  `TauCeti.eventually_isZero_twistedHomology_complexBasePair`: finite generation and vanishing of
-  relative homology with local coefficients of a relative CW complex.
-* `TauCeti.finite_twistedHomology_of_cwComplex`, `TauCeti.isZero_twistedHomology_of_isEmpty_cell`
-  and `TauCeti.finsum_finrank_twistedHomology_of_finite_cwComplex`: the same, and Euler--Poincaré,
-  for the homology with local coefficients of a CW complex.
-* `TauCeti.finsum_finrank_twistedHomology_complexBasePair`: Euler--Poincaré with local
+* {forward}`TauCeti.finrank_twistedCellularChainGroup`: the rank of the cellular chain group with
+  local coefficients whose fibres are free of constant rank $`r` is $`\#(n\text{-cells}) \cdot r`.
+* {forward}`TauCeti.finite_twistedHomology_complexBasePair`,
+  {forward}`TauCeti.isZero_twistedHomology_complexBasePair_of_isEmpty_cell` and
+  {forward}`TauCeti.eventually_isZero_twistedHomology_complexBasePair`: finite generation and
+  vanishing of relative homology with local coefficients of a relative CW complex.
+* {forward}`TauCeti.finite_twistedHomology_of_cwComplex`,
+  {forward}`TauCeti.isZero_twistedHomology_of_isEmpty_cell` and
+  {forward}`TauCeti.finsum_finrank_twistedHomology_of_finite_cwComplex`: the same, and
+  Euler--Poincaré, for the homology with local coefficients of a CW complex.
+* {forward}`TauCeti.finsum_finrank_twistedHomology_complexBasePair`: Euler--Poincaré with local
   coefficients for a finite relative CW complex.
-* `TauCeti.twistedHomologyIsoComplexBasePair` and
-  `TauCeti.finrank_twistedHomology_eq_complexBasePair`: the homology with local coefficients of a
-  CW complex is its homology relative to the empty subspace.
-* `TauCeti.finite_twistedHomology_of_finiteCWType`,
-  `TauCeti.eventually_isZero_twistedHomology_of_finiteCWType` and
-  `TauCeti.finsum_finrank_twistedHomology_of_finiteCWType`: the same for the homology with local
-  coefficients of a space of finite CW type.
+* {forward}`TauCeti.twistedHomologyIsoComplexBasePair` and
+  {forward}`TauCeti.finrank_twistedHomology_eq_complexBasePair`: the homology with local
+  coefficients of a CW complex is its homology relative to the empty subspace.
+* {forward}`TauCeti.finite_twistedHomology_of_finiteCWType`,
+  {forward}`TauCeti.eventually_isZero_twistedHomology_of_finiteCWType` and
+  {forward}`TauCeti.finsum_finrank_twistedHomology_of_finiteCWType`: the same for the homology with
+  local coefficients of a space of finite CW type.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Theorems 2.35 and 2.44, and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Theorems 2.35 and 2.44, and Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -93,8 +97,8 @@ section Ring
 variable {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
 open scoped Classical in
-/-- The cellular chain group with local coefficients, as an `R`-module, is the direct sum of the
-fibres of `L` at the centres of the `n`-cells. -/
+/-- The cellular chain group with local coefficients, as an {lean}`R`-module, is the direct sum of
+the fibres of {lean}`L` at the centres of the {lean}`n`-cells. -/
 private def twistedCellularChainGroupLinearEquiv (n : ℕ) :
     twistedCellularChainGroup C L n ≃ₗ[R] ⨁ (j : cell C n), L.obj (FundamentalGroupoid.mk
       ⟨map n j 0, openCell_subset_complex n j (map_zero_mem_openCell n j)⟩) :=
@@ -125,8 +129,9 @@ instance finite_twistedCellularChainComplex_X [∀ x, Module.Finite R (L.obj x)]
   rw [twistedCellularChainComplex_X]
   infer_instance
 
-/-- If every fibre of `L` is free of rank `r`, the cellular chain group with coefficients in `L` in
-a degree with finitely many cells has rank `#(n-cells) · r`. -/
+/-- If every fibre of {lean}`L` is free of rank {lean}`r`, the cellular chain group with
+coefficients in {lean}`L` in a degree with finitely many cells has rank
+$`\#(n\text{-cells}) \cdot r`. -/
 theorem finrank_twistedCellularChainGroup [StrongRankCondition R] [∀ x, Module.Free R (L.obj x)]
     [∀ x, Module.Finite R (L.obj x)] {r : ℕ} (hL : ∀ x, finrank R (L.obj x) = r) (n : ℕ)
     [Finite (cell C n)] :
@@ -176,9 +181,9 @@ section DivisionRing
 variable {k : Type u} [DivisionRing k] (L : LocalCoefficientSystem.{u, w, max w v} k (TopCat.of C))
   [∀ x, Module.Finite k (L.obj x)] {r : ℕ}
 
-/-- **Euler--Poincaré for cellular chains with local coefficients.** For a finite relative CW
-complex and a local system whose fibres all have dimension `r`, the alternating sum of the
-dimensions of the cellular homology groups is `r` times the alternating count of the cells. -/
+/-- *Euler--Poincaré for cellular chains with local coefficients.* For a finite relative CW
+complex and a local system whose fibres all have dimension {lean}`r`, the alternating sum of the
+dimensions of the cellular homology groups is {lean}`r` times the alternating count of the cells. -/
 theorem homologyEulerChar_twistedCellularChainComplex [RelCWComplex.Finite C]
     (hL : ∀ x, finrank k (L.obj x) = r) :
     (twistedCellularChainComplex C L).homologyEulerChar = r * cwEulerChar C := by
@@ -197,9 +202,9 @@ theorem homologyEulerChar_twistedCellularChainComplex [RelCWComplex.Finite C]
   push_cast
   ring
 
-/-- **Euler--Poincaré for relative homology with local coefficients.** For a finite relative CW
-complex and a local system whose fibres all have dimension `r`, the alternating sum of the
-dimensions of the relative homology groups is `r` times the alternating count of the relative
+/-- *Euler--Poincaré for relative homology with local coefficients.* For a finite relative CW
+complex and a local system whose fibres all have dimension {lean}`r`, the alternating sum of the
+dimensions of the relative homology groups is {lean}`r` times the alternating count of the relative
 cells. -/
 theorem finsum_finrank_twistedHomology_complexBasePair [RelCWComplex.Finite C]
     (hL : ∀ x, finrank k (L.obj x) = r) :
@@ -258,9 +263,10 @@ theorem isZero_twistedHomology_of_isEmpty_cell (n : ℕ) [IsEmpty (cell C n)] :
 
 end Ring
 
-/-- **Euler--Poincaré for homology with local coefficients.** For a finite CW complex and a local
-system whose fibres all have dimension `r`, the alternating sum of the dimensions of the homology
-groups with coefficients in the system is `r` times the alternating count of the cells. -/
+/-- *Euler--Poincaré for homology with local coefficients.* For a finite CW complex and a local
+system whose fibres all have dimension {lean}`r`, the alternating sum of the dimensions of the
+homology groups with coefficients in the system is {lean}`r` times the alternating count of the
+cells. -/
 theorem finsum_finrank_twistedHomology_of_finite_cwComplex [RelCWComplex.Finite C] {k : Type u}
     [DivisionRing k] (L : LocalCoefficientSystem.{u, w, max w v} k (TopCat.of C))
     [∀ x, Module.Finite k (L.obj x)] {r : ℕ} (hL : ∀ x, finrank k (L.obj x) = r) :
@@ -297,9 +303,10 @@ theorem eventually_isZero_twistedHomology_of_finiteCWType
     ((LocalCoefficientSystem.pullback (TopCat.ofHom e.symm.toFun).hom).obj L) n).of_iso
       (e.symm.twistedHomologyIso L n).symm
 
-/-- **Euler--Poincaré for homology with local coefficients of a space of finite CW type.** If
-every fibre of the local system `L` has dimension `r`, the alternating sum of the dimensions of the
-homology groups of `X` with coefficients in `L` is `r` times the Euler characteristic of `X`. -/
+/-- *Euler--Poincaré for homology with local coefficients of a space of finite CW type.* If every
+fibre of the local system {lean}`L` has dimension {lean}`r`, the alternating sum of the dimensions
+of the homology groups of {lean}`X` with coefficients in {lean}`L` is {lean}`r` times the Euler
+characteristic of {lean}`X`. -/
 theorem finsum_finrank_twistedHomology_of_finiteCWType {k : Type u} [DivisionRing k]
     (L : LocalCoefficientSystem.{u, w, max w v} k (TopCat.of X)) [∀ x, Module.Finite k (L.obj x)]
     {r : ℕ} (hL : ∀ x, finrank k (L.obj x) = r) :

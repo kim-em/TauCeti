@@ -11,87 +11,97 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.SerreLocalSystem
 public import TauCeti.AlgebraicTopology.Cohomology.Triple
 public import TauCeti.AlgebraicTopology.Singular.Fibration.ZeroColumn.Basic
 import TauCeti.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The column `s = 0` of the second page of the cohomological Serre spectral sequence
+# The column $`s = 0` of the second page of the cohomological Serre spectral sequence
 
-Let `p : E ⟶ B` be a Serre fibration, `C ⊆ B` a relative CW complex with skeleta `Xⁿ` and base
-`X⁻¹`, and `M` a module over a ring `R`. In the classical cohomological indexing, the first page
-of the cohomological Serre spectral sequence of `p` has `E₁^{0,q} = Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`, the
-fibre cohomology over the `0`-cells, and nothing arrives there, so the second page there is the
-kernel of the first differential `d₁ : E₁^{0,q} ⟶ E₁^{1,q}`.
+Let $`p : E \longrightarrow B` be a Serre fibration, $`C \subseteq B` a relative CW complex with
+skeleta $`X^n` and base $`X^{-1}`, and $`M` a module over a ring $`R`. In the classical
+cohomological indexing, the first page of the cohomological Serre spectral sequence of $`p` has
+$`E_1^{0,q} = H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`, the fibre cohomology over the $`0`-cells, and
+nothing arrives there, so the second page there is the kernel of the first differential
+$`d_1 : E_1^{0,q} \longrightarrow E_1^{1,q}`.
 
-This file identifies that kernel through path transport. A `1`-cell `j` is a path
-`TauCeti.cellPath` from `χⱼ(-1)` to `χⱼ(1)` in the `0`-skeleton, along which the fibre
-cohomology has its transport `τⱼ : Hq(p⁻¹(χⱼ(-1)); M) ⟶ Hq(p⁻¹(χⱼ(1)); M)`
-(`TauCeti.TopCat.fiberCohomologyTransport`). A class `x` over the `0`-skeleton is a cycle of `d₁`
-exactly when, for every `1`-cell `j`, its restriction to the fibre over the end point `χⱼ(1)` is the
-transport of its restriction to the fibre over `χⱼ(-1)`. So
+This file identifies that kernel through path transport. A $`1`-cell $`j` is a path
+{name}`TauCeti.cellPath` from $`\chi_j(-1)` to $`\chi_j(1)` in the $`0`-skeleton, along which the
+fibre cohomology has its transport
+$`\tau_j : H^q(p^{-1}(\chi_j(-1)); M) \longrightarrow H^q(p^{-1}(\chi_j(1)); M)`
+({name}`TauCeti.TopCat.fiberCohomologyTransport`). A class $`x` over the $`0`-skeleton is a cycle of
+$`d_1` exactly when, for every $`1`-cell $`j`, its restriction to the fibre over the end point
+$`\chi_j(1)` is the transport of its restriction to the fibre over $`\chi_j(-1)`. So
 
-`E₂^{0,q} ≅ ker (x ↦ (x|χⱼ(1) - τⱼ (x|χⱼ(-1)))ⱼ)`
+$`E_2^{0,q} \cong \ker (x \mapsto (x|\chi_j(1) - \tau_j (x|\chi_j(-1)))_j)`
 
-(`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`), the map being
-`TauCeti.TopCat.oneCellCohomologyTransportDifference`, and the cycles of the first page are read
-as the kernel itself:
-`TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoKernel_hom_comp_ι`.
-This kernel consists of the families of fibre classes over the `0`-cells that are compatible with
-the transport along the `1`-cells
-(`TauCeti.TopCat.comp_oneCellCohomologyTransportDifference_eq_zero_iff`), the classical description
-of the zeroth cohomology of `(C, D)` with coefficients in the fibre cohomology. Over a CW complex
-`B`, the identification of the kernel with `H⁰(B; Hq(F; M))` is
-`TauCeti.TopCat.serreFiberCohomology₀IsoKernel`, giving
-`E₂^{0,q} ≅ H⁰(B; Hq(F; M))` as
-`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`, both in
-`TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.LocalCoefficients`; their relative form
-is not made. This is the cohomological counterpart of
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoCokernel`, where the homological column
-`p = 0` is a cokernel.
+({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`), the map being
+{forward}`TauCeti.TopCat.oneCellCohomologyTransportDifference`, and the cycles of the first page are
+read as the kernel itself:
+{forward}`TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoKernel_hom_comp_ι`.
+This kernel consists of the families of fibre classes over the $`0`-cells that are compatible with
+the transport along the $`1`-cells
+({forward}`TauCeti.TopCat.comp_oneCellCohomologyTransportDifference_eq_zero_iff`), the classical
+description of the zeroth cohomology of $`(C, D)` with coefficients in the fibre cohomology. Over a
+CW complex $`B`, the identification of the kernel with $`H^0(B; H^q(F; M))` is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.LocalCoefficients")}`TauCeti.TopCat.serreFiberCohomology₀IsoKernel`,
+giving $`E_2^{0,q} \cong H^0(B; H^q(F; M))` as
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.LocalCoefficients")}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`,
+both in
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.LocalCoefficients`;
+their relative form is not made. This is the cohomological counterpart of
+{name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoCokernel`, where the homological column
+$`p = 0` is a cokernel.
 
 ## The argument
 
-The first differential is the connecting map of the triple `(p⁻¹(X¹), p⁻¹(X⁰), p⁻¹(X⁻¹))`
-(`TauCeti.filteredSpaceCohomologySpectralSequence_first_page_d_eq`), which factors through the
-connecting map of the pair `(p⁻¹(X¹), p⁻¹(X⁰))`
-(`TauCeti.TopTriple.singularCohomologyδ_eq_singularCohomologyπ_comp`). The cohomology of
-`(p⁻¹(X¹), p⁻¹(X⁰))` is the product, over the `1`-cells `j`, of that of the pullback `(Pⱼ, ∂Pⱼ)` of
-`p` to the closed unit ball of `ℝ¹` along the characteristic map
-(`TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`). On the factor of `j` the first
-differential is restriction to `∂Pⱼ` followed by the connecting map of `(Pⱼ, ∂Pⱼ)`, whose kernel is
-the image of `Hq(Pⱼ) ⟶ Hq(∂Pⱼ)` by the exact sequence of the pair. The boundary `∂Pⱼ` is the
-disjoint union of the fibres over the end points `χⱼ(∓1)`
-(`TauCeti.TopCat.pairwise_disjoint_cellBoundaryOpens`), the ball is contractible, and the two
-restrictions from `Pⱼ` to these fibres differ by the transport `τⱼ`, so that image is
-`{(a, τⱼ a)}`.
+The first differential is the connecting map of the triple
+$`(p^{-1}(X^1), p^{-1}(X^0), p^{-1}(X^{-1}))`
+({name}`TauCeti.filteredSpaceCohomologySpectralSequence_first_page_d_eq`), which factors through the
+connecting map of the pair $`(p^{-1}(X^1), p^{-1}(X^0))`
+({name}`TauCeti.TopTriple.singularCohomologyδ_eq_singularCohomologyπ_comp`). The cohomology of
+$`(p^{-1}(X^1), p^{-1}(X^0))` is the product, over the $`1`-cells $`j`, of that of the pullback
+$`(P_j, \partial P_j)` of $`p` to the closed unit ball of $`\mathbb{R}^1` along the characteristic
+map ({name}`TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`). On the factor of $`j`
+the first differential is restriction to $`\partial P_j` followed by the connecting map of
+$`(P_j, \partial P_j)`, whose kernel is the image of $`H^q(P_j) \longrightarrow H^q(\partial P_j)`
+by the exact sequence of the pair. The boundary $`\partial P_j` is the disjoint union of the fibres
+over the end points $`\chi_j(\mp1)` ({name}`TauCeti.TopCat.pairwise_disjoint_cellBoundaryOpens`),
+the ball is contractible, and the two restrictions from $`P_j` to these fibres differ by the
+transport $`\tau_j`, so that image is $`\{(a, \tau_j(a))\}`.
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.preimageSkeletonZeroCohomologyToFiber`: the restriction
-  `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M) ⟶ Hq(p⁻¹(b); M)` to the fibre over a point `b` of the `0`-skeleton.
-* `TauCeti.TopCat.isLimitFanPreimageSkeletonZeroCohomologyToFiber`: these restrictions, over the
-  centres of the `0`-cells, exhibit `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` as a product.
-* `TauCeti.TopCat.oneCellCohomologyTransportDifference`: the map
-  `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M) ⟶ ∏ⱼ Hq(p⁻¹(χⱼ(1)); M)`, `x ↦ (x|χⱼ(1) - τⱼ (x|χⱼ(-1)))ⱼ`.
-* `TauCeti.TopCat.comp_oneCellCohomologyTransportDifference_eq_zero_iff`: a morphism is killed by
-  it exactly when its restrictions to the end fibres of every `1`-cell agree through `τⱼ`.
-* `TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`:
-  `E₁^{0,q} ≅ Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`.
-* `TauCeti.TopCat.kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ`: its
-  kernel is killed by the first differential, the connecting map of the triple
-  `(p⁻¹(X¹), p⁻¹(X⁰), p⁻¹(X⁻¹))`.
-* `TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`: `E₂^{0,q}` is its
-  kernel.
-* `TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoKernel_hom_comp_ι`
+* {forward}`TauCeti.TopCat.preimageSkeletonZeroCohomologyToFiber`: the restriction
+  $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M) \longrightarrow H^q(p^{-1}(b); M)` to the fibre over a point
+  $`b` of the $`0`-skeleton.
+* {forward}`TauCeti.TopCat.isLimitFanPreimageSkeletonZeroCohomologyToFiber`: these restrictions,
+  over the centres of the $`0`-cells, exhibit $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` as a product.
+* {forward}`TauCeti.TopCat.oneCellCohomologyTransportDifference`: the map
+  $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M) \longrightarrow \prod_j H^q(p^{-1}(\chi_j(1)); M)`,
+  $`x \mapsto (x|\chi_j(1) - \tau_j (x|\chi_j(-1)))_j`.
+* {forward}`TauCeti.TopCat.comp_oneCellCohomologyTransportDifference_eq_zero_iff`: a morphism is
+  killed by it exactly when its restrictions to the end fibres of every $`1`-cell agree through
+  $`\tau_j`.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`:
+  $`E_1^{0,q} \cong H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`.
+* {forward}`TauCeti.TopCat.kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ`:
+  its kernel is killed by the first differential, the connecting map of the triple
+  $`(p^{-1}(X^1), p^{-1}(X^0), p^{-1}(X^{-1}))`.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`: $`E_2^{0,q}` is
+  its kernel.
+* {forward}`TauCeti.TopCat.homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoKernel_hom_comp_ι`
   states that under this identification, the inclusion of the cycles of the first page is the
   inclusion of the kernel.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence, with local coefficients).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 5.1.
 -/
 
@@ -113,9 +123,9 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelC
 section Endpoints
 
 variable (p C) in
-/-- The restriction `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M) ⟶ Hq(p⁻¹(b); M)` to the fibre over a point `b` of the
-`0`-skeleton: the map from relative to absolute cohomology, followed by the map induced by the
-inclusion of the fibre. -/
+/-- The restriction $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M) \longrightarrow H^q(p^{-1}(b); M)` to the
+fibre over a point {lean}`b` of the $`0`-skeleton: the map from relative to absolute cohomology,
+followed by the map induced by the inclusion of the fibre. -/
 def preimageSkeletonZeroCohomologyToFiber (q : ℕ) {b : B}
     (hb : b ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B)) :
     (preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q ⟶
@@ -123,8 +133,9 @@ def preimageSkeletonZeroCohomologyToFiber (q : ℕ) {b : B}
   (preimageSkeletonPair p C 0).singularCohomologyπ (ModuleCat.of R R) k M q ≫
     _root_.TopCat.singularCohomologyMap (fiberToPreimageSkeletonZero p C hb) q
 
-/-- The restriction `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M) ⟶ Hq(p⁻¹(b); M)` is the map from relative to absolute
-cohomology, followed by the map induced by the inclusion of the fibre. -/
+/-- The restriction $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M) \longrightarrow H^q(p^{-1}(b); M)` is the
+map from relative to absolute cohomology, followed by the map induced by the inclusion of the fibre.
+-/
 lemma preimageSkeletonZeroCohomologyToFiber_def (q : ℕ) {b : B}
     (hb : b ∈ (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B)) :
     preimageSkeletonZeroCohomologyToFiber p C R k M q hb =
@@ -135,11 +146,12 @@ lemma preimageSkeletonZeroCohomologyToFiber_def (q : ℕ) {b : B}
 variable (hp : serreFibrations p)
 
 variable (C) in
-/-- **The transport differences along the `1`-cells, in cohomology.** The map
-`Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M) ⟶ ∏ⱼ Hq(p⁻¹(χⱼ(1)); M)` which sends a class `x` to the family, over the
-`1`-cells `j`, of the restriction of `x` to the fibre over the end point `χⱼ(1)` minus the
-transport `τⱼ` (`TauCeti.TopCat.fiberCohomologyTransport`) along the path `TauCeti.cellPath` of `j`
-of its restriction to the fibre over the other end point `χⱼ(-1)`. -/
+/-- *The transport differences along the $`1`-cells, in cohomology.* The map
+$`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M) \longrightarrow \prod_j H^q(p^{-1}(\chi_j(1)); M)` which sends
+a class $`x` to the family, over the $`1`-cells $`j`, of the restriction of $`x` to the fibre over
+the end point $`\chi_j(1)` minus the transport $`\tau_j`
+({name}`TauCeti.TopCat.fiberCohomologyTransport`) along the path {name}`TauCeti.cellPath` of $`j` of
+its restriction to the fibre over the other end point $`\chi_j(-1)`. -/
 def oneCellCohomologyTransportDifference (q : ℕ) :
     (preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q ⟶
       ∏ᶜ fun j : cell C 1 ↦
@@ -150,8 +162,8 @@ def oneCellCohomologyTransportDifference (q : ℕ) :
           (map_mem_skeletonLT_one C j (by norm_num : |(-1 : ℝ)| = 1)) ≫
         fiberCohomologyTransport hp (ModuleCat.of R R) k M q (cellPath C j)
 
-/-- On the factor of a `1`-cell `j`, the transport differences send `x` to
-`x|χⱼ(1) - τⱼ (x|χⱼ(-1))`. -/
+/-- On the factor of a $`1`-cell {lean}`j`, the transport differences send $`x` to
+$`x|\chi_j(1) - \tau_j (x|\chi_j(-1))`. -/
 @[reassoc (attr := simp)]
 lemma oneCellCohomologyTransportDifference_π (q : ℕ) (j : cell C 1) :
     oneCellCohomologyTransportDifference C R k M hp q ≫ Pi.π _ j =
@@ -162,9 +174,9 @@ lemma oneCellCohomologyTransportDifference_π (q : ℕ) (j : cell C 1) :
           fiberCohomologyTransport hp (ModuleCat.of R R) k M q (cellPath C j) := by
   simp [oneCellCohomologyTransportDifference]
 
-/-- A morphism into `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` is killed by the transport differences exactly when,
-for every `1`-cell `j`, its restriction to the fibre over `χⱼ(1)` is the transport `τⱼ` of its
-restriction to the fibre over `χⱼ(-1)`. -/
+/-- A morphism into $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` is killed by the transport differences
+exactly when, for every $`1`-cell $`j`, its restriction to the fibre over $`\chi_j(1)` is the
+transport $`\tau_j` of its restriction to the fibre over $`\chi_j(-1)`. -/
 lemma comp_oneCellCohomologyTransportDifference_eq_zero_iff (q : ℕ) {Z : ModuleCat.{u} k}
     (f : Z ⟶ (preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q) :
     f ≫ oneCellCohomologyTransportDifference C R k M hp q = 0 ↔ ∀ j : cell C 1,
@@ -183,14 +195,14 @@ lemma comp_oneCellCohomologyTransportDifference_eq_zero_iff (q : ℕ) {Z : Modul
 
 end Endpoints
 
-/-! ### The cohomology over the `0`-skeleton is a product over the `0`-cells -/
+/-! ### The cohomology over the $`0`-skeleton is a product over the $`0`-cells -/
 
 section FiberFan
 
 variable (p) in
-/-- The identification `Hq(Pᵢ, ∂Pᵢ; M) ≅ Hq(p⁻¹(χᵢ(0)); M)` over a `0`-cell `i`: the pullback `Pᵢ`
-of `p` along the characteristic map is the fibre over the centre of the cell, and its part `∂Pᵢ`
-over the boundary is empty. -/
+/-- The identification $`H^q(P_i, \partial P_i; M) \cong H^q(p^{-1}(\chi_i(0)); M)` over a $`0`-cell
+{lean}`i`: the pullback $`P_i` of {lean}`p` along the characteristic map is the fibre over the
+centre of the cell, and its part $`\partial P_i` over the boundary is empty. -/
 private def cellZeroFiberCohomologyIso (q : ℕ) (i : cell C 0) :
     (cellDiskPullbackPair p C 0 i).singularCohomology (ModuleCat.of R R) k M q ≅
       (p.fiber (zeroCellCenter C i)).singularCohomology (ModuleCat.of R R) k M q :=
@@ -198,8 +210,9 @@ private def cellZeroFiberCohomologyIso (q : ℕ) (i : cell C 0) :
     asIso (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := M)
       (_root_.TopCat.isoOfHomeo (cellZeroPullbackHomeomorph p i)).hom q)
 
-/-- Read through `Hq(Pᵢ, ∂Pᵢ) ≅ Hq(p⁻¹(χᵢ(0)))`, the restriction from the skeletal filtration to the
-pullback over a `0`-cell is the restriction to the fibre over its centre. -/
+/-- Read through $`H^q(P_i, \partial P_i) \cong H^q(p^{-1}(\chi_i(0)))`, the restriction from the
+skeletal filtration to the pullback over a $`0`-cell is the restriction to the fibre over its
+centre. -/
 private lemma singularCohomologyMap_comp_cellZeroFiberCohomologyIso_hom (q : ℕ) (i : cell C 0) :
     TopPair.singularCohomologyMap (cellDiskPullbackPairMap p C 0 i) q ≫
         (cellZeroFiberCohomologyIso p R k M q i).hom =
@@ -211,9 +224,9 @@ private lemma singularCohomologyMap_comp_cellZeroFiberCohomologyIso_hom (q : ℕ
   exact (TopPair.singularCohomologyπ_naturality_assoc (cellDiskPullbackPairMap p C 0 i) q _).symm
 
 variable (C) (hp : serreFibrations p) in
-/-- **The fibre cohomology over the `0`-skeleton is the product of the fibre cohomology over the
-`0`-cells.** The restrictions to the fibres over the centres of the `0`-cells exhibit
-`Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` as the product of the `Hq(p⁻¹(χᵢ(0)); M)`. -/
+/-- *The fibre cohomology over the $`0`-skeleton is the product of the fibre cohomology over the
+$`0`-cells.* The restrictions to the fibres over the centres of the $`0`-cells exhibit
+$`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` as the product of the $`H^q(p^{-1}(\chi_i(0)); M)`. -/
 def isLimitFanPreimageSkeletonZeroCohomologyToFiber (q : ℕ) :
     IsLimit (Fan.mk ((preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q)
       fun i : cell C 0 ↦
@@ -233,16 +246,16 @@ def isLimitFanPreimageSkeletonZeroCohomologyToFiber (q : ℕ) :
 
 end FiberFan
 
-/-! ### The pullback of `p` along a `1`-cell -/
+/-! ### The pullback of $`p` along a $`1`-cell -/
 
 section CellBoundary
 
 variable (hp : serreFibrations p)
 
 omit [T2Space B] in
-/-- **Classes on the boundary of a `1`-cell are determined on the two end fibres.** Morphisms into
-`Hq(∂Pⱼ; M)` agree as soon as their restrictions to the fibres over `χⱼ(-1)` and `χⱼ(1)` do: the
-boundary `∂Pⱼ` is the disjoint union of these two fibres. -/
+/-- *Classes on the boundary of a $`1`-cell are determined on the two end fibres.* Morphisms into
+$`H^q(\partial P_j; M)` agree as soon as their restrictions to the fibres over $`\chi_j(-1)` and
+$`\chi_j(1)` do: the boundary $`\partial P_j` is the disjoint union of these two fibres. -/
 private lemma cellBoundary_hom_ext (q : ℕ) (j : cell C 1) {Z : ModuleCat.{u} k}
     {f f' : Z ⟶ (cellDiskPullbackPair p C 1 j).snd.singularCohomology (ModuleCat.of R R) k M q}
     (hneg : f ≫ _root_.TopCat.singularCohomologyMap (cellBoundaryFiberι p j (-1) (by norm_num)) q =
@@ -272,8 +285,8 @@ private lemma cellBoundary_hom_ext (q : ℕ) (j : cell C 1) {Z : ModuleCat.{u} k
 
 include hp in
 omit [T2Space B] in
-/-- Transport of fibre cohomology along the path of a `1`-cell is transport over the closed unit
-ball of `ℝ¹`, along the characteristic map, from `-1` to `1`. -/
+/-- Transport of fibre cohomology along the path of a $`1`-cell is transport over the closed unit
+ball of $`\mathbb{R}^1`, along the characteristic map, from $`-1` to $`1`. -/
 private lemma fiberCohomologyTransport_cellPath (q : ℕ) (j : cell C 1) :
     fiberCohomologyTransport hp (ModuleCat.of R R) k M q (cellPath C j) =
       pullbackFiberCohomologyTransport hp (ModuleCat.of R R) k M q (cellULiftMap C 1 j)
@@ -286,8 +299,8 @@ private lemma fiberCohomologyTransport_cellPath (q : ℕ) (j : cell C 1) :
 
 include hp in
 omit [T2Space B] in
-/-- The restriction `Hq(Pⱼ) ⟶ Hq(p⁻¹(χⱼ(c)))` to the fibre over an end point of a `1`-cell `j` is
-an isomorphism, since the ball is contractible. -/
+/-- The restriction $`H^q(P_j) \longrightarrow H^q(p^{-1}(\chi_j(c)))` to the fibre over an end
+point of a $`1`-cell {lean}`j` is an isomorphism, since the ball is contractible. -/
 private lemma isIso_singularCohomologyMap_cellBoundaryFiberι_comp_map (q : ℕ) (j : cell C 1)
     (c : ℝ) (hc : |c| = 1) :
     IsIso (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := M)
@@ -298,7 +311,7 @@ private lemma isIso_singularCohomologyMap_cellBoundaryFiberι_comp_map (q : ℕ)
 
 include hp in
 omit [T2Space B] in
-/-- The restrictions from `Pⱼ` to the fibres over the two end points of a `1`-cell differ by the
+/-- The restrictions from $`P_j` to the fibres over the two end points of a $`1`-cell differ by the
 transport along its path. -/
 @[reassoc]
 private lemma singularCohomologyMap_cellBoundaryFiberι_comp_map_comp_fiberCohomologyTransport
@@ -314,8 +327,8 @@ private lemma singularCohomologyMap_cellBoundaryFiberι_comp_map_comp_fiberCohom
 
 include hp in
 omit [T2Space B] in
-/-- The restriction `Hq(Pⱼ) ⟶ Hq(∂Pⱼ)` over a `1`-cell `j` is injective: followed by the
-restriction to the fibre over `χⱼ(-1)` it is an isomorphism. -/
+/-- The restriction $`H^q(P_j) \longrightarrow H^q(\partial P_j)` over a $`1`-cell {lean}`j` is
+injective: followed by the restriction to the fibre over $`\chi_j(-1)` it is an isomorphism. -/
 private lemma mono_singularCohomologyMap_map (q : ℕ) (j : cell C 1) :
     Mono (_root_.TopCat.singularCohomologyMap (R := ModuleCat.of R R) (k := k) (M := M)
       (cellDiskPullbackPair p C 1 j).map q) := by
@@ -324,25 +337,26 @@ private lemma mono_singularCohomologyMap_map (q : ℕ) (j : cell C 1) :
     (M := M) (cellBoundaryFiberι p j (-1) (by norm_num)) (cellDiskPullbackPair p C 1 j).map q).symm
 
 variable (p C) in
-/-- The connecting map `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹)) ⟶ Hq+1(p⁻¹(X¹), p⁻¹(X⁰))` of the triple of the first
-three stages of the skeletal filtration. -/
+/-- The connecting map
+$`H^q(p^{-1}(X^0), p^{-1}(X^{-1})) \longrightarrow H^{q+1}(p^{-1}(X^1), p^{-1}(X^0))` of the triple
+of the first three stages of the skeletal filtration. -/
 private def skeletonδ (q : ℕ) :
     (preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q ⟶
       (preimageSkeletonPair p C 1).singularCohomology (ModuleCat.of R R) k M (q + 1) :=
   (preimageSkeletonTriple p C 0).singularCohomologyδ (ModuleCat.of R R) k M q (q + 1)
 
 variable (p) in
-/-- The restriction `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹)) ⟶ Hq(∂Pⱼ)` to the boundary of the pullback over a
-`1`-cell `j`. -/
+/-- The restriction $`H^q(p^{-1}(X^0), p^{-1}(X^{-1})) \longrightarrow H^q(\partial P_j)` to the
+boundary of the pullback over a $`1`-cell {lean}`j`. -/
 private def cellBoundaryRestrict (q : ℕ) (j : cell C 1) :
     (preimageSkeletonPair p C 0).singularCohomology (ModuleCat.of R R) k M q ⟶
       (cellDiskPullbackPair p C 1 j).snd.singularCohomology (ModuleCat.of R R) k M q :=
   (preimageSkeletonPair p C 0).singularCohomologyπ (ModuleCat.of R R) k M q ≫
     _root_.TopCat.singularCohomologyMap (TopPair.Hom.snd (cellDiskPullbackPairMap p C 1 j)) q
 
-/-- On the factor of a `1`-cell `j`, the connecting map of the triple of the first three stages of
-the skeletal filtration is restriction to `∂Pⱼ` followed by the connecting map of the pair
-`(Pⱼ, ∂Pⱼ)`. -/
+/-- On the factor of a $`1`-cell {lean}`j`, the connecting map of the triple of the first three
+stages of the skeletal filtration is restriction to $`\partial P_j` followed by the connecting map
+of the pair $`(P_j, \partial P_j)`. -/
 @[reassoc]
 private lemma skeletonδ_comp_singularCohomologyMap_cellDiskPullbackPairMap (q : ℕ)
     (j : cell C 1) :
@@ -359,8 +373,8 @@ private lemma skeletonδ_comp_singularCohomologyMap_cellDiskPullbackPairMap (q :
   refine (congrArg (· ≫ _) (h₁ : skeletonδ p C R k M q = _)).trans ?_
   exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h₂).trans (Category.assoc _ _ _).symm)
 
-/-- Restricted further to the fibre over an end point of the `1`-cell, the restriction to `∂Pⱼ` is
-the restriction to that fibre. -/
+/-- Restricted further to the fibre over an end point of the $`1`-cell, the restriction to
+$`\partial P_j` is the restriction to that fibre. -/
 @[reassoc]
 private lemma cellBoundaryRestrict_comp_singularCohomologyMap_cellBoundaryFiberι (q : ℕ)
     (j : cell C 1) (c : ℝ) (hc : |c| = 1) :
@@ -381,7 +395,7 @@ section SecondPage
 
 variable (hp : serreFibrations p)
 
-/-- **The transport differences vanish on the cycles of the first differential.** -/
+/-- *The transport differences vanish on the cycles of the first differential.* -/
 private lemma kernel_ι_skeletonδ_comp_oneCellCohomologyTransportDifference (q : ℕ) :
     kernel.ι (skeletonδ p C R k M q) ≫ oneCellCohomologyTransportDifference C R k M hp q = 0 := by
   refine (comp_oneCellCohomologyTransportDifference_eq_zero_iff R k M hp q _).2 fun j ↦ ?_
@@ -408,9 +422,9 @@ private lemma kernel_ι_skeletonδ_comp_oneCellCohomologyTransportDifference (q 
   rw [hres 1 (by norm_num), ← Category.assoc, hres (-1) (by norm_num), Category.assoc,
     singularCohomologyMap_cellBoundaryFiberι_comp_map_comp_fiberCohomologyTransport]
 
-/-- **The kernel of the transport differences consists of cycles of the first differential**, the
-connecting map `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹)) ⟶ Hq+1(p⁻¹(X¹), p⁻¹(X⁰))` of the triple of the first three
-stages of the skeletal filtration. -/
+/-- *The kernel of the transport differences consists of cycles of the first differential*, the
+connecting map $`H^q(p^{-1}(X^0), p^{-1}(X^{-1})) \longrightarrow H^{q+1}(p^{-1}(X^1), p^{-1}(X^0))`
+of the triple of the first three stages of the skeletal filtration. -/
 @[reassoc (attr := simp)]
 lemma kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ (q : ℕ) :
     kernel.ι (oneCellCohomologyTransportDifference C R k M hp q) ≫
@@ -448,10 +462,10 @@ lemma kernel_ι_oneCellCohomologyTransportDifference_comp_singularCohomologyδ (
     (cellDiskPullbackPair p C 1 j).singularCohomologyMap_comp_singularCohomologyδ (ModuleCat.of R R)
       k M q (q + 1), comp_zero, comp_zero, comp_zero]
 
-/-- **The cycles of the first differential are the kernel of the transport differences**, for any
+/-- *The cycles of the first differential are the kernel of the transport differences*, for any
 triple of subsets equal to the first three stages of the skeletal filtration: a morphism into
-`Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` is killed by the connecting map of the triple exactly when it is killed
-by the transport differences. -/
+$`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` is killed by the connecting map of the triple exactly when it
+is killed by the transport differences. -/
 private lemma comp_singularCohomologyδ_eq_zero_iff {s t w : Set E} (h₁ : s ⊆ t) (h₂ : t ⊆ w)
     (hs : s = p ⁻¹' (skeletonLT C ((0 : ℕ) : ℕ∞) : Set B))
     (ht : t = p ⁻¹' (skeletonLT C ((0 + 1 : ℕ) : ℕ∞) : Set B))
@@ -476,9 +490,9 @@ private lemma comp_singularCohomologyδ_eq_zero_iff {s t w : Set E} (h₁ : s �
           comp_zero))
 
 variable (C) in
-/-- The object `E₁^{0,q}` of the first page of the cohomological Serre spectral sequence, at
-`st = (s, t)` with `s = 0` and `t = q`, is `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`, the cohomology of the pair
-`TauCeti.TopCat.preimageSkeletonPair` over the `0`-skeleton. -/
+/-- The object $`E_1^{0,q}` of the first page of the cohomological Serre spectral sequence, at
+{lean}`st` $`= (s, t)` with $`s = 0` and $`t = q`, is $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`, the
+cohomology of the pair {name}`TauCeti.TopCat.preimageSkeletonPair` over the $`0`-skeleton. -/
 def serreCohomologySpectralSequenceFirstPageXZeroIso (q : ℕ) (st : ℤ × ℤ) (hs : st.1 = 0)
     (ht : st.2 = q) :
     ((serreCohomologySpectralSequence C p R k M).page 1 le_rfl).X st ≅
@@ -489,9 +503,10 @@ def serreCohomologySpectralSequenceFirstPageXZeroIso (q : ℕ) (st : ℤ × ℤ)
     eqToIso (congrArg (fun P : TopPair.{u} ↦ P.singularCohomology (ModuleCat.of R R) k M q)
       (ofInclusion_preimageSkeleton_eq_preimageSkeletonPair (C := C) 0 (0 - 1) (by lia)))
 
-/-- `TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso` is the first-page iso of the
-skeletal filtration, `E₁^{0,q} ≅ Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`, followed by the identification of
-the pair of preimages of skeleta with `TauCeti.TopCat.preimageSkeletonPair`. -/
+/-- {name}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso` is the first-page iso of
+the skeletal filtration, $`E_1^{0,q} \cong H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`, followed by the
+identification of the pair of preimages of skeleta with {name}`TauCeti.TopCat.preimageSkeletonPair`.
+-/
 lemma serreCohomologySpectralSequenceFirstPageXZeroIso_hom (q : ℕ) (st : ℤ × ℤ) (hs : st.1 = 0)
     (ht : st.2 = q) :
     (serreCohomologySpectralSequenceFirstPageXZeroIso C R k M q st hs ht).hom =
@@ -502,8 +517,8 @@ lemma serreCohomologySpectralSequenceFirstPageXZeroIso_hom (q : ℕ) (st : ℤ �
         (ofInclusion_preimageSkeleton_eq_preimageSkeletonPair (C := C) 0 (0 - 1) (by lia))) :=
   (rfl)
 
-/-- Read in `Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`, a morphism into `E₁^{0,q}` is killed by the first
-differential exactly when it is killed by the transport differences. -/
+/-- Read in $`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`, a morphism into $`E_1^{0,q}` is killed by the
+first differential exactly when it is killed by the transport differences. -/
 private lemma comp_d_eq_zero_iff (q : ℕ) {Z : ModuleCat.{u} k}
     (x : Z ⟶ ((serreCohomologySpectralSequence C p R k M).page 1 le_rfl).X (0, (q : ℤ))) :
     x ≫ ((serreCohomologySpectralSequence C p R k M).page 1 le_rfl).d (0, (q : ℤ))
@@ -534,8 +549,9 @@ private lemma comp_d_eq_zero_iff (q : ℕ) {Z : ModuleCat.{u} k}
       ((congrArg (· ≫ _) h).trans zero_comp))
 
 variable (C) in
-/-- The cycles of the first page at the point `(0, q)` of the column `s = 0` are the kernel of the
-transport differences along the `1`-cells, through `E₁^{0,q} ≅ Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`. -/
+/-- The cycles of the first page at the point $`(0, q)` of the column $`s = 0` are the kernel of the
+transport differences along the $`1`-cells, through
+$`E_1^{0,q} \cong H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`. -/
 private def cyclesIsoKernel (q : ℕ) :
     ((serreCohomologySpectralSequence C p R k M).page 1 le_rfl).cycles (0, (q : ℤ)) ≅
       kernel (oneCellCohomologyTransportDifference C R k M hp q) where
@@ -556,8 +572,8 @@ private def cyclesIsoKernel (q : ℕ) :
     simp
 
 variable (C) in
-/-- The homology of the first page at the point `(0, q)` of the column `s = 0` is the kernel of the
-transport differences along the `1`-cells. -/
+/-- The homology of the first page at the point $`(0, q)` of the column $`s = 0` is the kernel of
+the transport differences along the $`1`-cells. -/
 private def homologyIsoKernel (q : ℕ) :
     ((serreCohomologySpectralSequence C p R k M).page 1 le_rfl).homology (0, (q : ℤ)) ≅
       kernel (oneCellCohomologyTransportDifference C R k M hp q) :=
@@ -568,12 +584,14 @@ private def homologyIsoKernel (q : ℕ) :
     cyclesIsoKernel C R k M hp q
 
 variable (C) in
-/-- **The column `s = 0` of the second page of the cohomological Serre spectral sequence.** For a
-Serre fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xⁿ`, the object
-`E₂^{0,q}` of the second page, at `st = (s, t)` with `s = 0` and `t = q`, is the kernel of the
-transport differences `TauCeti.TopCat.oneCellCohomologyTransportDifference`: the classes of
-`Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)` whose restriction to the fibre over the end point `χⱼ(1)` of every
-`1`-cell `j` is the transport of their restriction to the fibre over `χⱼ(-1)`. -/
+/-- *The column $`s = 0` of the second page of the cohomological Serre spectral sequence.* For a
+Serre fibration $`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta
+$`X^n`, the object $`E_2^{0,q}` of the second page, at {lean}`st` $`= (s, t)` with $`s = 0` and
+$`t = q`, is the kernel of the transport differences
+{name}`TauCeti.TopCat.oneCellCohomologyTransportDifference`: the classes of
+$`H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)` whose restriction to the fibre over the end point
+$`\chi_j(1)` of every $`1`-cell $`j` is the transport of their restriction to the fibre over
+$`\chi_j(-1)`. -/
 def serreCohomologySpectralSequenceSecondPageXZeroIsoKernel (q : ℕ) (st : ℤ × ℤ) (hs : st.1 = 0)
     (ht : st.2 = q) :
     ((serreCohomologySpectralSequence C p R k M).page 2 (by norm_num)).X st ≅
@@ -584,10 +602,11 @@ def serreCohomologySpectralSequenceSecondPageXZeroIsoKernel (q : ℕ) (st : ℤ 
     ((serreCohomologySpectralSequence C p R k M).iso 1 2 (0, (q : ℤ)) rfl le_rfl).symm ≪≫
     homologyIsoKernel C R k M hp q
 
-/-- Under `TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`, the inclusion of
-the cycles of the first page at `st = (0, q)` into `E₁^{0,q} = Hq(p⁻¹(X⁰), p⁻¹(X⁻¹); M)`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`) is the inclusion of the kernel
-of the transport differences. -/
+/-- Under {name}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXZeroIsoKernel`, the
+inclusion of the cycles of the first page at {lean}`st` $`= (0, q)` into
+$`E_1^{0,q} = H^q(p^{-1}(X^0), p^{-1}(X^{-1}); M)`
+({name}`TauCeti.TopCat.serreCohomologySpectralSequenceFirstPageXZeroIso`) is the inclusion of the
+kernel of the transport differences. -/
 @[reassoc]
 lemma homologyπ_comp_serreCohomologySpectralSequenceSecondPageXZeroIsoKernel_hom_comp_ι (q : ℕ)
     (st : ℤ × ℤ) (hs : st.1 = 0) (ht : st.2 = q) :

@@ -62,8 +62,8 @@ Consequently:
 
 * {forward}`TauCeti.cellActionChainRepresentation`: the representation of $`G` on the $`n`-th
   cellular chain group of $`C`.
-* {forward}`TauCeti.cellActionChainComplexRep`: the cellular chain complex of $`C` in
-  `ChainComplex (Rep R G) ℕ`.
+* {forward}`TauCeti.cellActionChainComplexRep`: the cellular chain complex of $`C` as an
+  $`\mathbb{N}`-indexed {name}`ChainComplex` in {name}`Rep` (representations of $`G` over $`R`).
 * {forward}`TauCeti.cellActionScale` and {forward}`TauCeti.cellActionUnit`: the local scalar (and
   unit, when $`G` is a group) by which $`g` rescales the cellular basis vector of $`i` onto that of
   $`g \cdot i`.

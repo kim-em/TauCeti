@@ -7,50 +7,54 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of singular cohomology
 
-Singular cochains are obtained from singular chains by applying `Hom(-, M)`, and an additive
-functor carries chain homotopies to chain homotopies.  So the chain homotopy that a homotopy of
-maps induces on singular chains gives a cochain homotopy on singular cochains, and homotopic
-maps induce the same map on singular cohomology.  Maps that are inverse to each other up to
-homotopy therefore induce isomorphisms on singular cohomology.  This is the homotopy axiom of
-Eilenberg--Steenrod for the singular cohomology theory, in both its absolute and its relative
-form.  The chain homotopies it is deduced from are Mathlib's `SSet.Homotopy.chainComplexMap`,
-applied to the simplicial homotopy `TopCat.Homotopy.toSSet`, for a space, and
-`TopPair.Homotopy.singularChainComplexMap` for a pair.  The homology counterparts of the results
-below are `Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean`
-(F. Odermatt, J. Riou) for a space and
-`TauCeti/AlgebraicTopology/Singular/Homotopy/Invariance.lean` for a pair.
+Singular cochains are obtained from singular chains by applying $`\operatorname{Hom}(-, M)`, and an
+additive functor carries chain homotopies to chain homotopies. So the chain homotopy that a homotopy
+of maps induces on singular chains gives a cochain homotopy on singular cochains, and homotopic maps
+induce the same map on singular cohomology. Maps that are inverse to each other up to homotopy
+therefore induce isomorphisms on singular cohomology. This is the homotopy axiom of
+Eilenberg--Steenrod for the singular cohomology theory, in both its absolute and its relative form.
+The chain homotopies it is deduced from are Mathlib's {name}`SSet.Homotopy.chainComplexMap`, applied
+to the simplicial homotopy {name}`TopCat.Homotopy.toSSet`, for a space, and
+{name}`TopPair.Homotopy.singularChainComplexMap` for a pair. The homology counterparts of the
+results below are {module}`Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance` (F.
+Odermatt, J. Riou) for a space and {module}`TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance`
+for a pair.
 
 ## Main results
 
-* `TopCat.Homotopy.singularCochainComplexMap` and `TopPair.Homotopy.singularCochainComplexMap`:
-  the cochain homotopy induced by a homotopy of maps of spaces, respectively of pairs.
-* `TopCat.Homotopy.congr_singularCohomologyMap` and
-  `TopPair.Homotopy.congr_singularCohomologyMap`: homotopic maps induce the same map on singular
-  cohomology.
-* `TopCat.isIso_singularCohomologyMap` and `TopPair.isIso_singularCohomologyMap`: a map with a
-  homotopy inverse induces an isomorphism on singular cohomology.
-* `TopCat.singularCohomologyMap_lift_const_eq_of_joined`: restrictions of a class on `X × Y` to
-  the slices through two points joined by a path agree.
-* `TopPair.isIso_singularCohomologyMap_ofSubsetMap_id_of_homotopy`: enlarging the subspace of a
-  pair to a neighbourhood which deforms back into it does not change relative cohomology.
-* `TopPair.isIso_singularCohomologyMap_ofInclusionMap_inclusion_of_homotopyRel`: a strong
+* {forward}`TopCat.Homotopy.singularCochainComplexMap` and
+  {forward}`TopPair.Homotopy.singularCochainComplexMap`: the cochain homotopy induced by a homotopy
+  of maps of spaces, respectively of pairs.
+* {forward}`TopCat.Homotopy.congr_singularCohomologyMap` and
+  {forward}`TopPair.Homotopy.congr_singularCohomologyMap`: homotopic maps induce the same map on
+  singular cohomology.
+* {forward}`TopCat.isIso_singularCohomologyMap` and {forward}`TopPair.isIso_singularCohomologyMap`:
+  a map with a homotopy inverse induces an isomorphism on singular cohomology.
+* {forward}`TopCat.singularCohomologyMap_lift_const_eq_of_joined`: restrictions of a class on
+  $`X \times Y` to the slices through two points joined by a path agree.
+* {forward}`TopPair.isIso_singularCohomologyMap_ofSubsetMap_id_of_homotopy`: enlarging the subspace
+  of a pair to a neighbourhood which deforms back into it does not change relative cohomology.
+* {forward}`TopPair.isIso_singularCohomologyMap_ofInclusionMap_inclusion_of_homotopyRel`: a strong
   deformation retraction of the ambient space onto an intermediate subset does not change relative
   cohomology.
-* `TopPair.isZero_singularCohomology_ofInclusion_of_homotopyRel`: a pair with a strong deformation
-  retraction onto its subspace has no relative cohomology.
-* `ContinuousMap.HomotopyEquiv.isIso_singularCohomologyMap` and
-  `ContinuousMap.HomotopyEquiv.singularCohomologyIso`: the induced isomorphism on singular
+* {forward}`TopPair.isZero_singularCohomology_ofInclusion_of_homotopyRel`: a pair with a strong
+  deformation retraction onto its subspace has no relative cohomology.
+* {forward}`ContinuousMap.HomotopyEquiv.isIso_singularCohomologyMap` and
+  {forward}`ContinuousMap.HomotopyEquiv.singularCohomologyIso`: the induced isomorphism on singular
   cohomology for a bundled homotopy equivalence of spaces.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter VII.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter VII.
 -/
 
 @[expose] public section
@@ -108,10 +112,11 @@ lemma isIso_singularCohomologyMap (f : X ⟶ Y) (f' : Y ⟶ X) (H : Homotopy (f 
   · rw [← singularCohomologyMap_comp, H.congr_singularCohomologyMap R k M n,
       singularCohomologyMap_id]
 
-/-- **Restrictions to slices through joined points agree**: if `x` and `x'` are joined by a path,
-then for `g : Z ⟶ Y` the maps `z ↦ (x, g z)` and `z ↦ (x', g z)` into `X × Y` are homotopic, so
-they induce the same map on singular cohomology. For `g = 𝟙 Y` these are the restrictions to the
-slices `{x} × Y` and `{x'} × Y`. -/
+/-- *Restrictions to slices through joined points agree*: if {lean}`x` and {lean}`x'` are joined by
+a path, then for $`g : Z \longrightarrow Y` the maps $`z \mapsto (x, g z)` and
+$`z \mapsto (x', g z)` into $`X \times Y` are homotopic, so they induce the same map on singular
+cohomology. For $`g = \mathbb{1}_Y` these are the restrictions to the slices $`\{x\} \times Y` and
+$`\{x'\} \times Y`. -/
 @[reassoc, elementwise]
 lemma singularCohomologyMap_lift_const_eq_of_joined {Z : TopCat.{w}} {x x' : X} (h : Joined x x')
     {g : Z ⟶ Y} {R : C} {k : Type*} [Ring k] [Linear k C] {M : C} (n : ℕ) :
@@ -144,7 +149,8 @@ lemma isIso_singularCohomologyMap (n : ℕ) :
     R k M n
 
 /-- A homotopy equivalence induces an isomorphism on singular cohomology in every degree, with
-forward map induced by pullback along `e` and inverse induced by pullback along `e.symm`. -/
+forward map induced by pullback along {lean}`e` and inverse induced by pullback along
+{lean}`e.symm`. -/
 @[no_expose]
 def singularCohomologyIso (n : ℕ) :
     (TopCat.of Y).singularCohomology R k M n ≅ (TopCat.of X).singularCohomology R k M n where
@@ -157,14 +163,15 @@ def singularCohomologyIso (n : ℕ) :
     rw [← TopCat.singularCohomologyMap_comp, ← TopCat.singularCohomologyMap_id]
     exact TopCat.Homotopy.congr_singularCohomologyMap e.left_inv.some R k M n
 
-/-- The forward map of `ContinuousMap.HomotopyEquiv.singularCohomologyIso` is pullback along `e`. -/
+/-- The forward map of {name}`ContinuousMap.HomotopyEquiv.singularCohomologyIso` is pullback along
+{lean}`e`. -/
 @[simp]
 lemma singularCohomologyIso_hom (n : ℕ) :
     (e.singularCohomologyIso R k M n).hom =
       TopCat.singularCohomologyMap (TopCat.ofHom e.toFun) n := (rfl)
 
-/-- The inverse map of `ContinuousMap.HomotopyEquiv.singularCohomologyIso` is pullback along
-`e.symm`. -/
+/-- The inverse map of {name}`ContinuousMap.HomotopyEquiv.singularCohomologyIso` is pullback along
+{lean}`e.symm`. -/
 @[simp]
 lemma singularCohomologyIso_inv (n : ℕ) :
     (e.singularCohomologyIso R k M n).inv =
@@ -219,11 +226,12 @@ lemma isIso_singularCohomologyMap (f : P ⟶ P') (f' : P' ⟶ P) (H : Homotopy (
   · rw [← singularCohomologyMap_comp, H.congr_singularCohomologyMap R k M n,
       singularCohomologyMap_id]
 
-/-- **Enlarging the subspace along a deformation.** Let `B ⊆ N` be subsets of `X` and let `H` be a
-homotopy from the identity of `X` to a map `ρ` carrying `N` into `B`.  If `H` keeps `B` inside `B`
-and `N` inside `N` at every time, the inclusion `(X, B) ⟶ (X, N)` induces isomorphisms on relative
-singular cohomology: `ρ` is a homotopy inverse as a map of pairs.  This is the cohomology form of
-`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`. -/
+/-- *Enlarging the subspace along a deformation.* Let $`B \subseteq N` be subsets of {lean}`X` and
+let {lean}`H` be a homotopy from the identity of {lean}`X` to a map {lean}`ρ` carrying {lean}`N`
+into {lean}`B`. If {lean}`H` keeps {lean}`B` inside {lean}`B` and {lean}`N` inside {lean}`N` at
+every time, the inclusion $`(X, B) \longrightarrow (X, N)` induces isomorphisms on relative singular
+cohomology: {lean}`ρ` is a homotopy inverse as a map of pairs. This is the cohomology form of
+{name}`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`. -/
 lemma isIso_singularCohomologyMap_ofSubsetMap_id_of_homotopy {X : TopCat.{w}} {B N : Set X}
     (hBN : Set.MapsTo (𝟙 X) B N) {ρ : X ⟶ X} (H : (TopCat.Hom.hom (𝟙 X)).Homotopy ρ.hom)
     (hB : ∀ (τ : unitInterval) (x : X), x ∈ B → H (τ, x) ∈ B)
@@ -236,10 +244,11 @@ lemma isIso_singularCohomologyMap_ofSubsetMap_id_of_homotopy {X : TopCat.{w}} {B
   · rw [← ofSubsetMap_comp _ _ hρ hBN (hBN.comp hρ), ← ofSubsetMap_id (B := N) fun _ hx ↦ hx]
     simpa only [Category.comp_id] using (ofSubsetHomotopy H hN).symm
 
-/-- **A strong deformation retraction of the ambient space induces isomorphisms on relative
-singular cohomology.** If `s ⊆ c ⊆ t` and `t` deformation retracts onto `c` relative to `c`, the
-inclusion `(c, s) ⟶ (t, s)` induces isomorphisms on relative singular cohomology.  This is the
-cohomology form of `TopPair.isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel`. -/
+/-- *A strong deformation retraction of the ambient space induces isomorphisms on relative singular
+cohomology.* If $`s \subseteq c \subseteq t` and {lean}`t` deformation retracts onto {lean}`c`
+relative to {lean}`c`, the inclusion $`(c, s) \longrightarrow (t, s)` induces isomorphisms on
+relative singular cohomology. This is the cohomology form of
+{name}`TopPair.isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel`. -/
 theorem isIso_singularCohomologyMap_ofInclusionMap_inclusion_of_homotopyRel {X : TopCat.{w}}
     {s c t : Set X} (hsc : s ⊆ c) (hct : c ⊆ t) (r : C(t, c))
     (G : ((ContinuousMap.inclusion hct).comp r).HomotopyRel (ContinuousMap.id t)
@@ -265,10 +274,10 @@ theorem isIso_singularCohomologyMap_ofInclusionMap_inclusion_of_homotopyRel {X :
     have h : G.toHomotopy (τ, x) = _ := G.eq_fst τ (hsc hx)
     exact h ▸ hrs x hx
 
-/-- **A pair with a strong deformation retraction onto its subspace has no relative cohomology.**
-If `s ⊆ t` and `t` deformation retracts onto `s` relative to `s`, the relative singular cohomology
-of `(t, s)` vanishes in every degree. This is the cohomology form of
-`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`. -/
+/-- *A pair with a strong deformation retraction onto its subspace has no relative cohomology.* If
+$`s \subseteq t` and {lean}`t` deformation retracts onto {lean}`s` relative to {lean}`s`, the
+relative singular cohomology of $`(t, s)` vanishes in every degree. This is the cohomology form of
+{name}`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`. -/
 theorem isZero_singularCohomology_ofInclusion_of_homotopyRel {X : TopCat.{w}} {s t : Set X}
     (hst : s ⊆ t) (r : C(t, s))
     (G : ((ContinuousMap.inclusion hst).comp r).HomotopyRel (ContinuousMap.id t)

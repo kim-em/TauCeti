@@ -9,27 +9,29 @@ public import TauCeti.Algebra.Homology.Monoidal.Cup
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.AlexanderWhitney.Basic
 
+set_option doc.verso true
+
 /-!
 # Cup products with dual local coefficients
 
-For local systems `L` and `K` of modules over a commutative ring `R`, the twisted cochains
-used here are `Hom(C_*(X; L), M)` and `Hom(C_*(X; K), N)`: the cochain coefficient systems are
-the duals of the chain coefficient systems, with values in `M` and `N`. A pairing
-`μ : M ⊗ N ⟶ P` gives a cup product with target `Hom(C_*(X; L ⊗ K), P)`, by evaluating the
-two cochains on the front and back faces of each simplex and pairing their values. The
-back-face coefficient is transported from vertex zero to the cut vertex.
+For local systems $`L` and $`K` of modules over a commutative ring $`R`, the twisted cochains used
+here are $`\operatorname{Hom}(C_*(X; L), M)` and $`\operatorname{Hom}(C_*(X; K), N)`: the cochain
+coefficient systems are the duals of the chain coefficient systems, with values in $`M` and $`N`. A
+pairing $`\mu : M \otimes N \longrightarrow P` gives a cup product with target
+$`\operatorname{Hom}(C_*(X; L \otimes K), P)`, by evaluating the two cochains on the front and back
+faces of each simplex and pairing their values. The back-face coefficient is transported from vertex
+zero to the cut vertex.
 
-The construction applies `TauCeti.ChainComplex.cup` to `twistedAlexanderWhitneyDiagonal`.
-The product is
-`R`-bilinear and natural in the coefficient systems and under continuous maps, retaining the
-canonical tensor comparison between pulled-back local systems. The ring and coefficient fibres
-share a universe, as required by the monoidal structure on `ModuleCat`; the space may live in a
-smaller universe.
+The construction applies {name}`TauCeti.ChainComplex.cup` to
+{name}`TauCeti.LocalCoefficientSystem.twistedAlexanderWhitneyDiagonal`. The product is $`R`-bilinear
+and natural in the coefficient systems and under continuous maps, retaining the canonical tensor
+comparison between pulled-back local systems. The ring and coefficient fibres share a universe, as
+required by the monoidal structure on {name}`ModuleCat`; the space may live in a smaller universe.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 3.2 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Sections 3.2 and 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -70,7 +72,7 @@ lemma ιTwistedChainComplex_cupCochain (p q n : ℕ) (h : p + q = n)
   simp only [Category.assoc]
 
 /-- The cup product of twisted cohomology classes, with dual chain coefficient systems and
-the pairing `μ` of their values. -/
+the pairing {lean}`μ` of their values. -/
 def twistedCup (p q n : ℕ) (h : p + q = n) :
     L.twistedCohomology R M p →ₗ[R] K.twistedCohomology R N q →ₗ[R]
       (L ⊗ K).twistedCohomology R P n :=

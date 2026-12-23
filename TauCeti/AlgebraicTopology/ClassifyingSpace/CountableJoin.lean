@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Indexed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The countable join model for a universal group space
 
-Specializing the indexed join to the constant family on `ℕ` gives `universalGSpace G`, the
-underlying space in Milnor's join construction.  The distinguished vertex over index zero
-supplies its base point when `G` has a chosen unit.  Later constructions can define the diagonal
-group action directly on these labelled vertices. Homomorphisms induce continuous maps
-preserving the base point and respecting identities and composition.
+Specializing the indexed join to the constant family on $`\mathbb{N}` gives
+{forward_lean (ns := TauCeti)}`universalGSpace G`, the underlying space in Milnor's join
+construction. The distinguished vertex over index zero supplies its base point when $`G` has a
+chosen unit. Later constructions can define the diagonal group action directly on these labelled
+vertices. Homomorphisms induce continuous maps preserving the base point and respecting identities
+and composition.
 
 ## Main definitions
 
-* `TauCeti.universalGSpace`: the realization of the countable join of copies of `G`.
-* `TauCeti.universalGSpaceBasepoint`: the distinguished vertex over index zero.
-* `MonoidHom.universalGSpaceMap`: the map induced by a homomorphism.
+* {forward}`TauCeti.universalGSpace`: the realization of the countable join of copies of $`G`.
+* {forward}`TauCeti.universalGSpaceBasepoint`: the distinguished vertex over index zero.
+* {forward}`MonoidHom.universalGSpaceMap`: the map induced by a homomorphism.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section

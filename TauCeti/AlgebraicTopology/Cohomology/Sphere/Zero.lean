@@ -10,37 +10,44 @@ public import TauCeti.AlgebraicTopology.Cohomology.DegreeZero
 public import TauCeti.AlgebraicTopology.Disk
 public import TauCeti.Topology.Category.TopCat.Monoidal
 import TauCeti.AlgebraicTopology.Cohomology.Additivity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cohomology of `S⁰ × Y`
+# The cohomology of $`S^0 \times Y`
 
-The zero-sphere `S⁰` (`TopCat.sphere 0`) is the finite discrete two-point space
-`{sphereZeroMinus, sphereZeroPlus}` (`TauCeti.sphereZeroMinus`, `TauCeti.sphereZeroPlus`), so
-discrete-product additivity (`TopCat.singularCohomology_prod_ext_of_discreteTopology`, via
-`TopCat.sigmaConstIsoProd` and `TauCeti.isLimitFanSingularCohomology`) detects classes of
-`Hⁿ(S⁰ × Y; R, M)` in any abelian category by their restrictions to the two poles
-(`TopCat.singularCohomology_sphereZeroProd_ext`).
+The zero-sphere $`S^0` ({lean}`TopCat.sphere 0`) is the finite discrete two-point space
+$`\{\operatorname{sphereZeroMinus}, \operatorname{sphereZeroPlus}\}`
+({name}`TauCeti.sphereZeroMinus`, {name}`TauCeti.sphereZeroPlus`), so discrete-product additivity
+({name}`TopCat.singularCohomology_prod_ext_of_discreteTopology`, via
+{name}`TopCat.sigmaConstIsoProd` and {name}`TauCeti.isLimitFanSingularCohomology`) detects classes
+of $`H^n(S^0 \times Y; R, M)` in any abelian category by their restrictions to the two poles
+({forward}`TopCat.singularCohomology_sphereZeroProd_ext`).
 
-Over a commutative ring `k`, let `θ₀ ∈ H⁰(S⁰; k)` be the idempotent indicator class taking value
-`1` at `TauCeti.sphereZeroPlus` and `0` at `TauCeti.sphereZeroMinus`
-(`TauCeti.singularCohomologyTopCatSphereZeroClass`,
-`TauCeti.singularCup_singularCohomologyTopCatSphereZeroClass_self`). For any `k`-module `M`,
-`φ ↦ (ι₋^* φ, ι₊^* φ - ι₋^* φ)` and `(b, c) ↦ pr₂^* b + pr₁^* θ₀ ⌣ pr₂^* c` form mutually inverse
-`k`-linear maps `Hⁿ(S⁰ × Y; M) ≃ₗ[k] Hⁿ(Y; M) × Hⁿ(Y; M)`
-(`TopCat.singularCohomologySphereZeroProdEquiv`), the `d = 0` counterpart of
-`TopCat.singularCohomologySphereProdSlantEquiv`.
+Over a commutative ring $`k`, let $`\theta_0 \in H^0(S^0; k)` be the idempotent indicator class
+taking value $`1` at {name}`TauCeti.sphereZeroPlus` and $`0` at {name}`TauCeti.sphereZeroMinus`
+({forward}`TauCeti.singularCohomologyTopCatSphereZeroClass`,
+{forward}`TauCeti.singularCup_singularCohomologyTopCatSphereZeroClass_self`). For any $`k`-module
+$`M`, $`\varphi \mapsto (\iota_-^* \varphi, \iota_+^* \varphi - \iota_-^* \varphi)` and
+$`(b, c) \mapsto \operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta_0 \smile \operatorname{pr}_2^* c`
+form mutually inverse $`k`-linear maps $`H^n(S^0 \times Y; M) \simeq_{k} H^n(Y; M) \times H^n(Y; M)`
+({forward}`TopCat.singularCohomologySphereZeroProdEquiv`), the $`d = 0` counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.Product")}`TopCat.singularCohomologySphereProdSlantEquiv`.
 
 ## Main definitions and results
 
-* `TopCat.singularCohomology_sphereZeroProd_ext`: pole restrictions determine classes of
-  `Hⁿ(S⁰ × Y)`.
-* `TauCeti.singularCohomologyTopCatSphereZeroClass`: the indicator class `θ₀ ∈ H⁰(S⁰; k)`.
-* `TopCat.singularCohomologySphereZeroProdEquiv`: `Hⁿ(S⁰ × Y; M) ≃ₗ[k] Hⁿ(Y; M) × Hⁿ(Y; M)`.
+* {forward}`TopCat.singularCohomology_sphereZeroProd_ext`: pole restrictions determine classes of
+  $`H^n(S^0 \times Y)`.
+* {forward}`TauCeti.singularCohomologyTopCatSphereZeroClass`: the indicator class
+  $`\theta_0 \in H^0(S^0; k)`.
+* {forward}`TopCat.singularCohomologySphereZeroProdEquiv`:
+  $`H^n(S^0 \times Y; M) \simeq_{k} H^n(Y; M) \times H^n(Y; M)`.
 
 ## References
 
-* S. Eilenberg, N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, §3.
-* A. Hatcher, *Algebraic Topology*, §3.2 and §4.D, Theorem 4D.10.
+* S. Eilenberg, N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, §3.
+* A. Hatcher, _Algebraic Topology_, §3.2 and §4.D, Theorem 4D.10.
 -/
 
 public section
@@ -53,7 +60,7 @@ universe w v u
 
 namespace TopCat
 
-/-- **Classes of `S⁰ × Y` are determined by their restrictions to the two poles.** -/
+/-- *Classes of $`S^0 \times Y` are determined by their restrictions to the two poles.* -/
 theorem singularCohomology_sphereZeroProd_ext {C : Type u} [Category.{v} C] [HasCoproducts.{w} C]
     [Abelian C] {R : C} {k : Type*} [Ring k] [Linear k C] {M : C} (Y : TopCat.{w}) {n : ℕ}
     {φ ψ : (sphere.{w} 0 ⊗ Y).singularCohomology R k M n}
@@ -88,16 +95,16 @@ private theorem exists_sphereZeroClass (k : Type w) [CommRing k] :
         if z = sphereZeroPlus.{w} then (1 : k) else 0)
         (γ.source.symm.trans ((γ.continuous.isConst_of_preconnectedSpace 0 1).trans γ.target))
 
-/-- **The indicator class of the positive pole of `S⁰`**: the degree-zero cohomology class
-`θ₀ ∈ H⁰(TopCat.sphere 0; k)` taking value `1` at `TauCeti.sphereZeroPlus` and `0` at
-`TauCeti.sphereZeroMinus`. -/
+/-- *The indicator class of the positive pole of $`S^0`*: the degree-zero cohomology class
+$`\theta_0 \in H^0(S^0; k)`, where $`S^0` is {lean}`TopCat.sphere 0` taking value $`1` at
+{name}`TauCeti.sphereZeroPlus` and $`0` at {name}`TauCeti.sphereZeroMinus`. -/
 def singularCohomologyTopCatSphereZeroClass (k : Type w) [CommRing k] :
     (_root_.TopCat.sphere.{w} 0).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
       (𝟙_ (ModuleCat.{w} k)) 0 :=
   (exists_sphereZeroClass k).choose
 
-/-- `TauCeti.singularCohomologyTopCatSphereZeroClass` evaluates to `1` at
-`TauCeti.sphereZeroPlus`. -/
+/-- {name}`TauCeti.singularCohomologyTopCatSphereZeroClass` evaluates to $`1` at
+{name}`TauCeti.sphereZeroPlus`. -/
 @[simp]
 theorem singularCohomologyZeroEval_sphereZeroPlus_singularCohomologyTopCatSphereZeroClass
     (k : Type w) [CommRing k] :
@@ -105,8 +112,8 @@ theorem singularCohomologyZeroEval_sphereZeroPlus_singularCohomologyTopCatSphere
       (singularCohomologyTopCatSphereZeroClass k) = 1 :=
   ((exists_sphereZeroClass k).choose_spec sphereZeroPlus).trans (by simp)
 
-/-- `TauCeti.singularCohomologyTopCatSphereZeroClass` evaluates to `0` at
-`TauCeti.sphereZeroMinus`. -/
+/-- {name}`TauCeti.singularCohomologyTopCatSphereZeroClass` evaluates to $`0` at
+{name}`TauCeti.sphereZeroMinus`. -/
 @[simp]
 theorem singularCohomologyZeroEval_sphereZeroMinus_singularCohomologyTopCatSphereZeroClass
     (k : Type w) [CommRing k] :
@@ -115,7 +122,8 @@ theorem singularCohomologyZeroEval_sphereZeroMinus_singularCohomologyTopCatSpher
   ((exists_sphereZeroClass k).choose_spec sphereZeroMinus).trans
     (by simp [sphereZeroMinus_ne_sphereZeroPlus])
 
-/-- The indicator class `θ₀ ∈ H⁰(S⁰; k)` is idempotent for the cup product: `θ₀ ⌣ θ₀ = θ₀`. -/
+/-- The indicator class $`\theta_0 \in H^0(S^0; k)` is idempotent for the cup product:
+$`\theta_0 \smile \theta_0 = \theta_0`. -/
 @[simp]
 theorem singularCup_singularCohomologyTopCatSphereZeroClass_self {k : Type w} [CommRing k] :
     (_root_.TopCat.sphere.{w} 0).singularCup k (λ_ _).inv (λ_ _).hom 0 0 0 rfl
@@ -130,9 +138,11 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (M : ModuleCat.{w} k)
 
-/-- **The cohomology of `S⁰ × Y`**: `φ ↦ (ι₋^* φ, ι₊^* φ - ι₋^* φ)` is a `k`-linear equivalence
-`Hⁿ(S⁰ × Y; M) ≃ₗ[k] Hⁿ(Y; M) × Hⁿ(Y; M)` with inverse `(b, c) ↦ pr₂^* b + pr₁^* θ₀ ⌣ pr₂^* c`,
-where `θ₀ ∈ H⁰(S⁰; k)` is `TauCeti.singularCohomologyTopCatSphereZeroClass`. -/
+/-- *The cohomology of $`S^0 \times Y`*:
+$`\varphi \mapsto (\iota_-^* \varphi, \iota_+^* \varphi - \iota_-^* \varphi)` is a {lean}`k`-linear
+equivalence $`H^n(S^0 \times Y; M) \simeq_{k} H^n(Y; M) \times H^n(Y; M)` with inverse
+$`(b, c) \mapsto \operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta_0 \smile \operatorname{pr}_2^* c`,
+where $`\theta_0 \in H^0(S^0; k)` is {name}`TauCeti.singularCohomologyTopCatSphereZeroClass`. -/
 def singularCohomologySphereZeroProdEquiv (Y : TopCat.{w}) (n : ℕ) :
     (sphere.{w} 0 ⊗ Y).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n ≃ₗ[k]
       Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n ×
@@ -156,7 +166,8 @@ def singularCohomologySphereZeroProdEquiv (Y : TopCat.{w}) (n : ℕ) :
   right_inv bc := by
     ext <;> simp [singularCohomologyMap_prodFiberInclusion_add_singularCup]
 
-/-- `TopCat.singularCohomologySphereZeroProdEquiv` sends `φ` to `(ι₋^* φ, ι₊^* φ - ι₋^* φ)`. -/
+/-- {name}`TopCat.singularCohomologySphereZeroProdEquiv` sends {lean}`φ` to
+$`(\iota_-^* \varphi, \iota_+^* \varphi - \iota_-^* \varphi)`. -/
 @[simp]
 theorem singularCohomologySphereZeroProdEquiv_apply (Y : TopCat.{w}) (n : ℕ)
     (φ : (sphere.{w} 0 ⊗ Y).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :
@@ -168,8 +179,8 @@ theorem singularCohomologySphereZeroProdEquiv_apply (Y : TopCat.{w}) (n : ℕ)
           TopCat.singularCohomologyMap (prodFiberInclusion (sphere.{w} 0) Y TauCeti.sphereZeroMinus)
             n φ) := (rfl)
 
-/-- The inverse of `TopCat.singularCohomologySphereZeroProdEquiv` sends `(b, c)` to
-`pr₂^* b + pr₁^* θ₀ ⌣ pr₂^* c`. -/
+/-- The inverse of {name}`TopCat.singularCohomologySphereZeroProdEquiv` sends $`(b, c)` to
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta_0 \smile \operatorname{pr}_2^* c`. -/
 @[simp]
 theorem singularCohomologySphereZeroProdEquiv_symm_apply (Y : TopCat.{w}) (n : ℕ)
     (bc : Y.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n ×

@@ -8,22 +8,24 @@ module
 public import TauCeti.AlgebraicTopology.Singular.DirectedUnion
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 
+set_option doc.verso true
+
 /-!
 # Gluing relative cohomology classes over a filtered union
 
 Relative cohomology does not in general turn filtered unions into inverse limits. If the
-relative homology of every member vanishes below degree `n`, it does so in degree `n`:
+relative homology of every member vanishes below degree $`n`, it does so in degree $`n`:
 compatible classes extend uniquely. Compact absorption on both spaces of the pair gives
-the homology colimit, and the universal coefficient theorem identifies degree `n`
-cohomology with linear maps from degree `n` homology.
+the homology colimit, and the universal coefficient theorem identifies degree $`n`
+cohomology with linear maps from degree $`n` homology.
 
 This applies to Thom pairs over finite unions of trivializing open sets, whose relative
 homology vanishes below the fibre dimension.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §3.1 (the universal coefficient theorem).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, §10 (local Thom classes).
+* A. Hatcher, _Algebraic Topology_, §3.1 (the universal coefficient theorem).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, §10 (local Thom classes).
 -/
 
 public section
@@ -41,7 +43,7 @@ variable {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} k)] (R M : ModuleCat.
   (c : Cocone D)
 
 /-- Compatible relative cohomology classes on a compact-absorbing filtered union extend
-uniquely in degree `n` if the homology of every member vanishes below `n`. -/
+uniquely in degree {lean}`n` if the homology of every member vanishes below {lean}`n`. -/
 theorem existsUnique_singularCohomology_of_directedUnion
     (hfst : ∀ j, IsEmbedding (Hom.fst (c.ι.app j)))
     (hfstK : ∀ K : Set c.pt.fst, IsCompact K → ∃ j, K ⊆ Set.range (Hom.fst (c.ι.app j)))

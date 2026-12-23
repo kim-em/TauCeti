@@ -10,19 +10,22 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.WeakContractibility
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Covering
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LocallyPathConnected
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.ActingGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's classifying space as an orbit space
 
-For a group `G`, `classifyingSpace G` is the quotient of Milnor's countable join
-`universalGSpace G` by the free action of `G` that relabels vertices, with the quotient topology.
-The orbit map `classifyingSpaceProj G` is a quotient covering map for `G` in the sense of
-Mathlib's `IsQuotientCoveringMap`: the open star of a vertex is a neighbourhood whose translates
-by distinct group elements are disjoint.
+For a group $`G`, {forward}`TauCeti.classifyingSpace` of $`G` is the quotient of Milnor's countable
+join {forward_lean (ns := TauCeti)}`universalGSpace G` by the free action of $`G` that relabels
+vertices, with the quotient topology. The orbit map {forward}`TauCeti.classifyingSpaceProj` of $`G`
+is a quotient covering map for $`G` in the sense of Mathlib's {name}`IsQuotientCoveringMap`: the
+open star of a vertex is a neighbourhood whose translates by distinct group elements are disjoint.
 
 This file gives the orbit space the interface a user needs without unfolding the quotient. Two
 points of the countable join have the same image exactly when a unique group element carries one
-to the other, the fibre through a point is its orbit, a continuous `G`-invariant map descends to
+to the other, the fibre through a point is its orbit, a continuous $`G`-invariant map descends to
 the orbit space, and, since the countable join is connected, the acting group is the deck
 transformation group of the orbit map.
 
@@ -32,30 +35,33 @@ and it is semilocally simply connected, being covered by the simply connected co
 
 ## Main definitions
 
-* `TauCeti.classifyingSpace`: the orbit space of the countable join.
-* `TauCeti.classifyingSpaceProj`: the orbit map.
-* `TauCeti.classifyingSpaceBasepoint`: the image of the base point of the countable join.
-* `TauCeti.classifyingSpaceLift`: descent of a continuous `G`-invariant map.
-* `TauCeti.classifyingSpaceDeckMulEquiv`: `G ≃* deck (classifyingSpaceProj G)`.
-* `TauCeti.universalGSpaceHomeomorphClassifyingSpace`: for a trivial group `G`, the orbit map as a
-  homeomorphism `universalGSpace G ≃ₜ classifyingSpace G`.
+* {forward}`TauCeti.classifyingSpace`: the orbit space of the countable join.
+* {forward}`TauCeti.classifyingSpaceProj`: the orbit map.
+* {forward}`TauCeti.classifyingSpaceBasepoint`: the image of the base point of the countable join.
+* {forward}`TauCeti.classifyingSpaceLift`: descent of a continuous $`G`-invariant map.
+* {forward}`TauCeti.classifyingSpaceDeckMulEquiv`: a multiplicative isomorphism from $`G` to the
+  deck transformation group $`\operatorname{deck}(\operatorname{classifyingSpaceProj}(G))`.
+* {forward}`TauCeti.universalGSpaceHomeomorphClassifyingSpace`: for a trivial group $`G`, the orbit
+  map as a homeomorphism from {forward_lean (ns := TauCeti)}`universalGSpace G` to
+  {forward_lean (ns := TauCeti)}`classifyingSpace G`.
 
 ## Main results
 
-* `TauCeti.isQuotientCoveringMap_classifyingSpaceProj`: the orbit map is a quotient covering
-  map for `G`.
-* `TauCeti.classifyingSpaceProj_eq_iff_existsUnique`: two points have the same image exactly when
-  a unique group element carries one to the other.
-* `TauCeti.preimage_classifyingSpaceProj_singleton`: the fibre through a point is its orbit.
-* `TauCeti.instPathConnectedSpaceClassifyingSpace`,
-  `TauCeti.instLocallyPathConnectedSpaceClassifyingSpace` and
-  `TauCeti.instSemilocallySimplyConnectedSpaceClassifyingSpace`: the standing hypotheses of
+* {forward}`TauCeti.isQuotientCoveringMap_classifyingSpaceProj`: the orbit map is a quotient
+  covering map for $`G`.
+* {forward}`TauCeti.classifyingSpaceProj_eq_iff_existsUnique`: two points have the same image
+  exactly when a unique group element carries one to the other.
+* {forward}`TauCeti.preimage_classifyingSpaceProj_singleton`: the fibre through a point is its
+  orbit.
+* {forward}`TauCeti.instPathConnectedSpaceClassifyingSpace`,
+  {forward}`TauCeti.instLocallyPathConnectedSpaceClassifyingSpace` and
+  {forward}`TauCeti.instSemilocallySimplyConnectedSpaceClassifyingSpace`: the standing hypotheses of
   covering-space theory.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B.
 -/
 
 public section
@@ -70,8 +76,8 @@ universe u
 
 variable (G : Type u) [Group G]
 
-/-- Milnor's classifying space of a group `G`: the orbit space of the countable join of copies
-of `G` under the free action relabelling its vertices. -/
+/-- Milnor's classifying space of a group {lean}`G`: the orbit space of the countable join of copies
+of {lean}`G` under the free action relabelling its vertices. -/
 def classifyingSpace : Type u :=
   MulAction.orbitRel.Quotient G (universalGSpace G)
 
@@ -137,7 +143,7 @@ theorem preimage_classifyingSpaceProj_singleton (x : universalGSpace G) :
   Set.ext fun _ => classifyingSpaceProj_eq_iff
 
 variable (G) in
-/-- **The orbit map of Milnor's countable join is a quotient covering map.** The open star of a
+/-- *The orbit map of Milnor's countable join is a quotient covering map.* The open star of a
 vertex is a neighbourhood of each of its points whose translates by distinct group elements are
 disjoint. -/
 theorem isQuotientCoveringMap_classifyingSpaceProj :
@@ -192,7 +198,7 @@ theorem classifyingSpace_continuousMap_ext {X : Type*} [TopologicalSpace X]
 
 variable (G)
 
-/-- **The acting group is the deck transformation group of the orbit map.** Translation by a
+/-- *The acting group is the deck transformation group of the orbit map.* Translation by a
 group element is a deck transformation, and every deck transformation arises this way because
 the countable join is connected. -/
 def classifyingSpaceDeckMulEquiv : G ≃* deck (classifyingSpaceProj G) :=
@@ -211,8 +217,8 @@ theorem classifyingSpaceDeckMulEquiv_symm_apply (φ : deck (classifyingSpaceProj
     (x : universalGSpace G) : (classifyingSpaceDeckMulEquiv G).symm φ • x = φ.val x :=
   (isQuotientCoveringMap_classifyingSpaceProj G).deckMulEquiv_symm_apply φ x
 
-/-- **For a trivial group `G`, the orbit map `classifyingSpaceProj G` is a homeomorphism** from
-Milnor's countable join `universalGSpace G` onto `classifyingSpace G`. -/
+/-- *For a trivial group {lean}`G`, the orbit map {lean}`classifyingSpaceProj G` is a homeomorphism*
+from Milnor's countable join {lean}`universalGSpace G` onto {lean}`classifyingSpace G`. -/
 def universalGSpaceHomeomorphClassifyingSpace [Subsingleton G] :
     universalGSpace G ≃ₜ classifyingSpace G where
   toFun := classifyingSpaceProj G
@@ -223,14 +229,15 @@ def universalGSpaceHomeomorphClassifyingSpace [Subsingleton G] :
   continuous_toFun := continuous_classifyingSpaceProj G
   continuous_invFun := (classifyingSpaceLift _ _).continuous
 
-/-- The forward map of `universalGSpaceHomeomorphClassifyingSpace G` is `classifyingSpaceProj G`. -/
+/-- The forward map of {lean}`universalGSpaceHomeomorphClassifyingSpace G` is
+{lean}`classifyingSpaceProj G`. -/
 @[simp]
 theorem universalGSpaceHomeomorphClassifyingSpace_apply [Subsingleton G]
     (x : universalGSpace G) :
     universalGSpaceHomeomorphClassifyingSpace G x = classifyingSpaceProj G x :=
   (rfl)
 
-/-- The inverse of `universalGSpaceHomeomorphClassifyingSpace G` recovers points from their
+/-- The inverse of {lean}`universalGSpaceHomeomorphClassifyingSpace G` recovers points from their
 orbits. -/
 @[simp]
 theorem universalGSpaceHomeomorphClassifyingSpace_symm_proj [Subsingleton G]
@@ -238,8 +245,8 @@ theorem universalGSpaceHomeomorphClassifyingSpace_symm_proj [Subsingleton G]
     (universalGSpaceHomeomorphClassifyingSpace G).symm (classifyingSpaceProj G x) = x :=
   (universalGSpaceHomeomorphClassifyingSpace G).symm_apply_apply x
 
-/-- The inverse of `universalGSpaceHomeomorphClassifyingSpace G` sends
-`classifyingSpaceBasepoint G` to `universalGSpaceBasepoint G`. -/
+/-- The inverse of {lean}`universalGSpaceHomeomorphClassifyingSpace G` sends
+{lean}`classifyingSpaceBasepoint G` to {lean}`universalGSpaceBasepoint G`. -/
 @[simp]
 theorem universalGSpaceHomeomorphClassifyingSpace_symm_basepoint [Subsingleton G] :
     (universalGSpaceHomeomorphClassifyingSpace G).symm (classifyingSpaceBasepoint G) =

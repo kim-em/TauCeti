@@ -9,55 +9,60 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.LinearAlgebra.BilinearForm.AlternatingFourForm
 
 import TauCeti.LinearAlgebra.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourfold cup pairings of degree-one classes
 
-Let `X` be a space, `k` a commutative ring in which `2` is invertible, and `μ ∈ H₄(X; k)` a
+Let $`X` be a space, $`k` a commutative ring in which $`2` is invertible, and $`\mu \in H_4(X; k)` a
 homology class, such as the fundamental class of a closed oriented four-manifold. For classes
-`a, b, c, d ∈ H¹(X; k)` the **fourfold cup pairing**
+$`a, b, c, d \in H^1(X; k)` the *fourfold cup pairing*
 
-`(a, b, c, d) ↦ ⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩`
+$`(a, b, c, d) \mapsto \langle (a \smile b) \smile (c \smile d), \mu \rangle`
 
-is an alternating `k`-multilinear form on `H¹(X; k)` (`TopCat.singularCupFourForm`). Indeed
-classes of degree one anticommute, `b ⌣ a = -(a ⌣ b)`, so exchanging two adjacent arguments
-changes the sign of the pairing, and since `2` is invertible a pairing with a repeated argument
-vanishes. Its value is the cup pairing `⟨α ⌣ β, μ⟩` on `H²(X; k)`
-(`TopCat.singularCupPairing`) of the products `α = a ⌣ b` and `β = c ⌣ d`.
+is an alternating $`k`-multilinear form on $`H^1(X; k)` ({forward}`TopCat.singularCupFourForm`).
+Indeed classes of degree one anticommute, $`b \smile a = -(a \smile b)`, so exchanging two adjacent
+arguments changes the sign of the pairing, and since $`2` is invertible a pairing with a repeated
+argument vanishes. Its value is the cup pairing $`\langle \alpha \smile \beta, \mu \rangle` on
+$`H^2(X; k)` ({name}`TopCat.singularCupPairing`) of the products $`\alpha = a \smile b` and
+$`\beta = c \smile d`.
 
-Pairings of products through an alternating four-form are controlled by the indices of inertia
-of the bilinear form (`LinearMap.BilinForm.apply_eq_zero_of_alternatingMap_of_sigPos_lt_three`):
-if the fourfold pairing is nonzero, the cup pairing on `H²(X; k)` is positive definite on one
-three-dimensional subspace and negative definite on another. Hence, over an ordered field `k` with
-`H²(X; k)` finite dimensional, if the cup pairing on `H²(X; k)` against `μ` has positive index of
-inertia at most two, every fourfold cup pairing of degree-one classes vanishes
-(`TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`), and likewise for the negative
-index (`TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`).
+Pairings of products through an alternating four-form are controlled by the indices of inertia of
+the bilinear form ({name}`LinearMap.BilinForm.apply_eq_zero_of_alternatingMap_of_sigPos_lt_three`):
+if the fourfold pairing is nonzero, the cup pairing on $`H^2(X; k)` is positive definite on one
+three-dimensional subspace and negative definite on another. Hence, over an ordered field $`k` with
+$`H^2(X; k)` finite dimensional, if the cup pairing on $`H^2(X; k)` against $`\mu` has positive
+index of inertia at most two, every fourfold cup pairing of degree-one classes vanishes
+({forward}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`), and likewise for the
+negative index ({forward}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`).
 
-For a closed oriented four-manifold `X` with `b₂⁺(X) = 1`, `k = ℝ` and `μ` the fundamental class,
-this says that `⟨a₁ ⌣ a₂ ⌣ a₃ ⌣ a₄, [X]⟩ = 0` for all `aᵢ ∈ H¹(X; ℝ)`. This vanishing removes the
-terms with fourfold products of degree-one classes from the Chern character of the index bundle
-over the Picard torus, in the Seiberg–Witten wall-crossing formula for `b₂⁺ = 1` (Okonek–Teleman,
-Lemma 13). On the four-torus, where `b₂⁺ = 3`, the four coordinate classes have fourfold pairing
-`±1` with the fundamental class, so a hypothesis of this kind is needed.
+For a closed oriented four-manifold $`X` with $`b_2^+(X) = 1`, $`k = \mathbb{R}` and $`\mu` the
+fundamental class, this says that $`\langle a_1 \smile a_2 \smile a_3 \smile a_4, [X] \rangle = 0`
+for all $`a_i \in H^1(X; \mathbb{R})`. This vanishing removes the terms with fourfold products of
+degree-one classes from the Chern character of the index bundle over the Picard torus, in the
+Seiberg–Witten wall-crossing formula for $`b_2^+ = 1` (Okonek–Teleman, Lemma 13). On the four-torus,
+where $`b_2^+ = 3`, the four coordinate classes have fourfold pairing $`\pm1` with the fundamental
+class, so a hypothesis of this kind is needed.
 
 ## Main definitions
 
-* `TopCat.singularCupFourForm`: the alternating four-form `(a, b, c, d) ↦ ⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩`
-  on `H¹(X; k)`.
+* {forward}`TopCat.singularCupFourForm`: the alternating four-form
+  $`(a, b, c, d) \mapsto \langle (a \smile b) \smile (c \smile d), \mu \rangle` on $`H^1(X; k)`.
 
 ## Main results
 
-* `TopCat.singularCupFourForm_eq_zero_of_sigPos_lt_three`,
-  `TopCat.singularCupFourForm_eq_zero_of_sigNeg_lt_three`: the fourfold cup pairing vanishes when
-  an index of inertia of the cup pairing on `H²(X; k)` is at most two.
-* `TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`,
-  `TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`: the same statement for the
-  values `⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩`.
+* {forward}`TopCat.singularCupFourForm_eq_zero_of_sigPos_lt_three`,
+  {forward}`TopCat.singularCupFourForm_eq_zero_of_sigNeg_lt_three`: the fourfold cup pairing
+  vanishes when an index of inertia of the cup pairing on $`H^2(X; k)` is at most two.
+* {forward}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`,
+  {forward}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`: the same statement
+  for the values $`\langle (a \smile b) \smile (c \smile d), \mu \rangle`.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1` and the
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1` and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832.
 -/
 
@@ -77,7 +82,7 @@ section FourForm
 
 variable {X k} [CommRing k]
 
-/-- Classes of degree one anticommute: `b ⌣ a = -(a ⌣ b)`. -/
+/-- Classes of degree one anticommute: $`b \smile a = -(a \smile b)`. -/
 private theorem singularCup_one_one_comm
     (a b : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
     X.singularCup k (λ_ _).inv (λ_ _).hom 1 1 2 rfl b a =
@@ -87,7 +92,7 @@ private theorem singularCup_one_one_comm
   simp
 
 /-- Exchanging the middle two of four classes of degree one changes the sign of their product:
-`(a ⌣ c) ⌣ (b ⌣ d) = -((a ⌣ b) ⌣ (c ⌣ d))`. -/
+$`(a \smile c) \smile (b \smile d) = -((a \smile b) \smile (c \smile d))`. -/
 private theorem singularCup_singularCup_swap_middle
     (a b c d : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
     X.singularCup k (λ_ _).inv (λ_ _).hom 2 2 4 rfl
@@ -105,7 +110,7 @@ private theorem singularCup_singularCup_swap_middle
   simp
 
 /-- The fourfold cup pairing vanishes when two of its four arguments agree: it changes sign under
-the exchange of two adjacent arguments, and `2` is invertible. -/
+the exchange of two adjacent arguments, and $`2` is invertible. -/
 private theorem singularCupPairing_singularCup_eq_zero_of_eq [Invertible (2 : k)]
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) 4).obj (𝟙_ (ModuleCat.{w} k))).obj X)
     (v : Fin 4 → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
@@ -139,9 +144,10 @@ private theorem singularCupPairing_singularCup_eq_zero_of_eq [Invertible (2 : k)
 variable (X k) [Invertible (2 : k)]
   (μ : ((singularHomologyFunctor (ModuleCat.{w} k) 4).obj (𝟙_ (ModuleCat.{w} k))).obj X)
 
-/-- **The fourfold cup pairing** on a homology class `μ ∈ H₄(X; k)`, when `2` is invertible in
-`k`: the alternating `k`-multilinear form `(a, b, c, d) ↦ ⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩` on `H¹(X; k)`,
-the cup pairing on `H²(X; k)` of `a ⌣ b` and `c ⌣ d`. -/
+/-- *The fourfold cup pairing* on a homology class $`\mu \in H_4(X; k)`, when $`2` is invertible in
+{lean}`k`: the alternating {lean}`k`-multilinear form
+$`(a, b, c, d) \mapsto \langle (a \smile b) \smile (c \smile d), \mu \rangle` on $`H^1(X; k)`, the
+cup pairing on $`H^2(X; k)` of $`a \smile b` and $`c \smile d`. -/
 def singularCupFourForm :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1 [⋀^Fin 4]→ₗ[k] k :=
   let m := X.singularCup k (λ_ (𝟙_ (ModuleCat.{w} k))).inv (λ_ (𝟙_ (ModuleCat.{w} k))).hom 1 1 2
@@ -153,7 +159,8 @@ def singularCupFourForm :
     map_eq_zero_of_eq' := fun v _ _ hv hij ↦
       singularCupPairing_singularCup_eq_zero_of_eq μ v hv hij }
 
-/-- The value of the fourfold cup pairing, `⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩`. -/
+/-- The value of the fourfold cup pairing, $`\langle (a \smile b) \smile (c \smile d), \mu \rangle`.
+-/
 @[simp]
 theorem singularCupFourForm_apply
     (v : Fin 4 → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
@@ -163,7 +170,8 @@ theorem singularCupFourForm_apply
         (X.singularCup k (λ_ _).inv (λ_ _).hom 1 1 2 rfl (v 2) (v 3)) :=
   (rfl)
 
-/-- The fourfold cup pairing of `a, b, c, d` is the cup pairing of `a ⌣ b` and `c ⌣ d`. -/
+/-- The fourfold cup pairing of $`a, b, c, d` is the cup pairing of $`a \smile b` and $`c \smile d`.
+-/
 theorem singularCupPairing_singularCup_eq_singularCupFourForm
     (a b c d : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
     X.singularCupPairing k (p := 2) (q := 2) (n := 4) rfl μ
@@ -180,11 +188,12 @@ variable {X k} [Field k] [LinearOrder k] [IsStrictOrderedRing k]
   [FiniteDimensional k (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 2)]
   (μ : ((singularHomologyFunctor (ModuleCat.{w} k) 4).obj (𝟙_ (ModuleCat.{w} k))).obj X)
 
-/-- **Vanishing of fourfold cup pairings when the positive index of inertia is small.** Over an
-ordered field `k`, if `H²(X; k)` is finite dimensional and the cup pairing on `H²(X; k)` against
-`μ ∈ H₄(X; k)` has positive index of inertia at most two, then
-`⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩ = 0` for all `a, b, c, d ∈ H¹(X; k)`. For the fundamental class of a closed
-oriented four-manifold this applies when `b₂⁺ ≤ 2`, in particular when `b₂⁺ = 1`. -/
+/-- *Vanishing of fourfold cup pairings when the positive index of inertia is small.* Over an
+ordered field {lean}`k`, if $`H^2(X; k)` is finite dimensional and the cup pairing on $`H^2(X; k)`
+against $`\mu \in H_4(X; k)` has positive index of inertia at most two, then
+$`\langle (a \smile b) \smile (c \smile d), \mu \rangle = 0` for all $`a, b, c, d \in H^1(X; k)`.
+For the fundamental class of a closed oriented four-manifold this applies when $`b_2^+ \le 2`, in
+particular when $`b_2^+ = 1`. -/
 theorem singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three
     (hsig : sigPos (LinearMap.BilinMap.toQuadraticMap
       (X.singularCupPairing k (p := 2) (q := 2) (n := 4) rfl μ)) < 3)
@@ -196,10 +205,10 @@ theorem singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three
     (F := X.singularCupFourForm k μ)
     (fun _ _ _ _ ↦ X.singularCupPairing_singularCup_eq_singularCupFourForm k μ _ _ _ _) hsig a b c d
 
-/-- **Vanishing of fourfold cup pairings when the negative index of inertia is small.** Over an
-ordered field `k`, if `H²(X; k)` is finite dimensional and the cup pairing on `H²(X; k)` against
-`μ ∈ H₄(X; k)` has negative index of inertia at most two, then
-`⟨(a ⌣ b) ⌣ (c ⌣ d), μ⟩ = 0` for all `a, b, c, d ∈ H¹(X; k)`. -/
+/-- *Vanishing of fourfold cup pairings when the negative index of inertia is small.* Over an
+ordered field {lean}`k`, if $`H^2(X; k)` is finite dimensional and the cup pairing on $`H^2(X; k)`
+against $`\mu \in H_4(X; k)` has negative index of inertia at most two, then
+$`\langle (a \smile b) \smile (c \smile d), \mu \rangle = 0` for all $`a, b, c, d \in H^1(X; k)`. -/
 theorem singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three
     (hsig : sigNeg (LinearMap.BilinMap.toQuadraticMap
       (X.singularCupPairing k (p := 2) (q := 2) (n := 4) rfl μ)) < 3)
@@ -211,9 +220,9 @@ theorem singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three
     (F := X.singularCupFourForm k μ)
     (fun _ _ _ _ ↦ X.singularCupPairing_singularCup_eq_singularCupFourForm k μ _ _ _ _) hsig a b c d
 
-/-- **The fourfold cup pairing vanishes when the positive index of inertia is small**: under the
-hypotheses of `TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`, the alternating
-four-form `TopCat.singularCupFourForm` is zero. -/
+/-- *The fourfold cup pairing vanishes when the positive index of inertia is small*: under the
+hypotheses of {name}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three`, the
+alternating four-form {name}`TopCat.singularCupFourForm` is zero. -/
 theorem singularCupFourForm_eq_zero_of_sigPos_lt_three
     (hsig : sigPos (LinearMap.BilinMap.toQuadraticMap
       (X.singularCupPairing k (p := 2) (q := 2) (n := 4) rfl μ)) < 3) :
@@ -222,9 +231,9 @@ theorem singularCupFourForm_eq_zero_of_sigPos_lt_three
   rw [singularCupFourForm_apply, _root_.zero_apply]
   exact singularCupPairing_singularCup_eq_zero_of_sigPos_lt_three μ hsig _ _ _ _
 
-/-- **The fourfold cup pairing vanishes when the negative index of inertia is small**: under the
-hypotheses of `TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`, the alternating
-four-form `TopCat.singularCupFourForm` is zero. -/
+/-- *The fourfold cup pairing vanishes when the negative index of inertia is small*: under the
+hypotheses of {name}`TopCat.singularCupPairing_singularCup_eq_zero_of_sigNeg_lt_three`, the
+alternating four-form {name}`TopCat.singularCupFourForm` is zero. -/
 theorem singularCupFourForm_eq_zero_of_sigNeg_lt_three
     (hsig : sigNeg (LinearMap.BilinMap.toQuadraticMap
       (X.singularCupPairing k (p := 2) (q := 2) (n := 4) rfl μ)) < 3) :

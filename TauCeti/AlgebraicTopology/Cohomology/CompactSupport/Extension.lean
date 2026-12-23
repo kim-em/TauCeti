@@ -7,59 +7,69 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of compactly supported classes along open embeddings
 
-Singular cohomology with compact supports is covariant along open embeddings. Let `f : U ⟶ X` be
-an open embedding into a Hausdorff space and `K ⊆ U` compact. Then `f(K)` is compact, hence
-closed, so `X` is covered by the open sets `X ∖ f(K)` and `f(U)`, and excision
-(`TopPair.isIso_singularCohomologyMap_of_open_cover`) shows that the map of pairs
-`(U, U ∖ K) ⟶ (X, X ∖ f(K))` induces an isomorphism `Hⁿ(X, X ∖ f(K)) ≅ Hⁿ(U, U ∖ K)`
-(`TopCat.singularCohomologyComplCompactsMapIso`). Its inverse extends a class supported in `K` by
-zero, and these inverses are compatible with enlarging `K`, so they pass to the colimits over the
-compact subsets, giving the extension `f_! : Hⁿ_c(U) ⟶ Hⁿ_c(X)`
-(`TopCat.compactSupportCohomologyExtend`). Extension is functorial: `id_! = id` and
-`(g ∘ f)_! = g_! ∘ f_!`.
+Singular cohomology with compact supports is covariant along open embeddings. Let
+$`f : U \longrightarrow X` be an open embedding into a Hausdorff space and $`K \subseteq U` compact.
+Then $`f(K)` is compact, hence closed, so $`X` is covered by the open sets $`X \setminus f(K)` and
+$`f(U)`, and excision ({name}`TopPair.isIso_singularCohomologyMap_of_open_cover`) shows that the map
+of pairs $`(U, U \setminus K) \longrightarrow (X, X \setminus f(K))` induces an isomorphism
+$`H^n(X, X \setminus f(K)) \cong H^n(U, U \setminus K)`
+({forward}`TopCat.singularCohomologyComplCompactsMapIso`). Its inverse extends a class supported in
+$`K` by zero, and these inverses are compatible with enlarging $`K`, so they pass to the colimits
+over the compact subsets, giving the extension $`f_! : H^n_c(U) \longrightarrow H^n_c(X)`
+({forward}`TopCat.compactSupportCohomologyExtend`). Extension is functorial:
+$`\operatorname{id}_! = \operatorname{id}` and $`(g \circ f)_! = g_! \circ f_!`.
 
 These maps are the ones in the Mayer–Vietoris sequence of cohomology with compact supports, and the
-ones along which the duality maps `Hⁿ_c(U) ⟶ H_{m-n}(U)` of the open subsets of a manifold are
-compared in the proof of Poincaré duality.
+ones along which the duality maps $`H^n_c(U) \longrightarrow H_{m-n}(U)` of the open subsets of a
+manifold are compared in the proof of Poincaré duality.
 
 ## Main definitions and results
 
-* `TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map` and
-  `TopCat.singularCohomologyComplCompactsMapIso`: excision `Hⁿ(X, X ∖ f(K)) ≅ Hⁿ(U, U ∖ K)`, with
-  `TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_singleton` its case `K = {x}`.
-* `TopCat.compactSupportCohomologyExtend`: the extension `f_! : Hⁿ_c(U) ⟶ Hⁿ_c(X)`, characterized
-  by `TopCat.compactSupportCohomologyι_comp_extend` and
-  `TopCat.singularCohomologyMap_comp_compactSupportCohomologyι_comp_extend`.
-* `TopCat.compactSupportCohomologyExtend_id` and `TopCat.compactSupportCohomologyExtend_comp`:
-  functoriality, with `TopCat.singularCohomologyComplCompactsMapIso_hom_comp` and
-  `TopCat.singularCohomologyComplCompactsMapIso_inv_comp` for the excision isomorphisms.
-* `TopCat.compactSupportCohomologyIsoOfHomeomorph`: a homeomorphism `U ≃ₜ X` induces an
-  isomorphism `Hⁿ_c(U) ≅ Hⁿ_c(X)`.
-* `TopCat.exists_compactSupportCohomologyExtend_eq` and
-  `TopCat.compactSupportCohomologyι_eq_zero_of_restrict_eq_zero`: a class of `Hⁿ(X, X ∖ K)` with
-  `K` inside the image of `f` is extended from `Hⁿ_c(U)`, and a class of `Hⁿ(U, U ∖ K)` vanishes in
-  `Hⁿ_c(U)` once its extension dies in `Hⁿ(X, X ∖ L)` for a compact `L` inside the image of `f`.
-* `TopCat.compactSupportCohomologyRestrict`: for a compact `S` inside the image of `f`, the class
-  in `Hⁿ_c(U)` of a class of `Hⁿ(X, X ∖ S)`, restricted along `f`. Extending it back along `f` gives
-  the class in `Hⁿ_c(X)` (`TopCat.compactSupportCohomologyRestrict_comp_extend`), every class of
-  `Hⁿ_c(U)` arises this way (`TopCat.exists_compactSupportCohomologyRestrict_eq`), and it vanishes
-  only if the class vanishes on a larger compact set inside the image of `f`
-  (`exists_singularCohomologyComplRestrict_eq_zero_of_compactSupportCohomologyRestrict_eq_zero`).
-* `TopCat.singularCohomologyComplCompactsMap`: the restriction `Hⁿ(X, X ∖ f(K)) ⟶ Hⁿ(U, U ∖ K)`
-  along an injective `f`. It is compatible with enlarging `K`
-  (`compactSupportCohomologyι_singularCohomologyComplCompactsMap_singularCohomologyComplRestrict`)
+* {forward}`TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map` and
+  {forward}`TopCat.singularCohomologyComplCompactsMapIso`: excision
+  $`H^n(X, X \setminus f(K)) \cong H^n(U, U \setminus K)`, with
+  {forward}`TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_singleton` its case $`K = \{x\}`.
+* {forward}`TopCat.compactSupportCohomologyExtend`: the extension
+  $`f_! : H^n_c(U) \longrightarrow H^n_c(X)`, characterized by
+  {forward}`TopCat.compactSupportCohomologyι_comp_extend` and
+  {forward}`TopCat.singularCohomologyMap_comp_compactSupportCohomologyι_comp_extend`.
+* {forward}`TopCat.compactSupportCohomologyExtend_id` and
+  {forward}`TopCat.compactSupportCohomologyExtend_comp`: functoriality, with
+  {forward}`TopCat.singularCohomologyComplCompactsMapIso_hom_comp` and
+  {forward}`TopCat.singularCohomologyComplCompactsMapIso_inv_comp` for the excision isomorphisms.
+* {forward}`TopCat.compactSupportCohomologyIsoOfHomeomorph`: a homeomorphism $`U \simeq_{t} X`
+  induces an isomorphism $`H^n_c(U) \cong H^n_c(X)`.
+* {forward}`TopCat.exists_compactSupportCohomologyExtend_eq` and
+  {forward}`TopCat.compactSupportCohomologyι_eq_zero_of_restrict_eq_zero`: a class of
+  $`H^n(X, X \setminus K)` with $`K` inside the image of $`f` is extended from $`H^n_c(U)`, and a
+  class of $`H^n(U, U \setminus K)` vanishes in $`H^n_c(U)` once its extension dies in
+  $`H^n(X, X \setminus L)` for a compact $`L` inside the image of $`f`.
+* {forward}`TopCat.compactSupportCohomologyRestrict`: for a compact $`S` inside the image of $`f`,
+  the class in $`H^n_c(U)` of a class of $`H^n(X, X \setminus S)`, restricted along $`f`. Extending
+  it back along $`f` gives the class in $`H^n_c(X)`
+  ({forward}`TopCat.compactSupportCohomologyRestrict_comp_extend`), every class of $`H^n_c(U)`
+  arises this way ({forward}`TopCat.exists_compactSupportCohomologyRestrict_eq`), and it vanishes
+  only if the class vanishes on a larger compact set inside the image of $`f`
+  ({forward (full := TopCat.exists_singularCohomologyComplRestrict_eq_zero_of_compactSupportCohomologyRestrict_eq_zero)}`exists_singularCohomologyComplRestrict_eq_zero_of_compactSupportCohomologyRestrict_eq_zero`).
+* {forward}`TopCat.singularCohomologyComplCompactsMap`: the restriction
+  $`H^n(X, X \setminus f(K)) \longrightarrow H^n(U, U \setminus K)` along an injective $`f`. It is
+  compatible with enlarging $`K`
+  ({forward (full := TopCat.compactSupportCohomologyι_singularCohomologyComplCompactsMap_singularCohomologyComplRestrict)}`compactSupportCohomologyι_singularCohomologyComplCompactsMap_singularCohomologyComplRestrict`)
   and with extension
-  (`compactSupportCohomologyExtend_compactSupportCohomologyι_singularCohomologyComplCompactsMap`).
+  ({forward (full := TopCat.compactSupportCohomologyExtend_compactSupportCohomologyι_singularCohomologyComplCompactsMap)}`compactSupportCohomologyExtend_compactSupportCohomologyι_singularCohomologyComplCompactsMap`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the maps `Hⁿ_c(U) ⟶ Hⁿ_c(V)` induced by inclusions of open sets `U ⊆ V`, used
-  in Lemma 3.36 and the proof of Theorem 3.35.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3,
+  the maps $`H^n_c(U) \longrightarrow H^n_c(V)` induced by inclusions of open sets $`U \subseteq V`,
+  used in Lemma 3.36 and the proof of Theorem 3.35.
 -/
 
 public section
@@ -72,8 +82,8 @@ universe v u
 
 namespace TopCat
 
-/-- An injective map `f : U ⟶ X` carries the complement of a compact set `K ⊆ U` into the
-complement of its image `f(K)`. -/
+/-- An injective map $`f : U \longrightarrow X` carries the complement of a compact set
+$`K \subseteq U` into the complement of its image $`f(K)`. -/
 lemma mapsTo_compl_compacts_map {U X : TopCat.{v}} {f : U ⟶ X} (hf : Function.Injective f)
     (K : Compacts U) :
     Set.MapsTo f (K : Set U)ᶜ (K.map f f.hom.continuous : Set X)ᶜ :=
@@ -82,9 +92,10 @@ lemma mapsTo_compl_compacts_map {U X : TopCat.{v}} {f : U ⟶ X} (hf : Function.
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{v} C] [Abelian C] {R : C}
   {k : Type v} [Ring k] [Linear k C] {M : C} {U X Y : TopCat.{v}}
 
-/-- **Excision for compact sets along an open embedding.** For an open embedding `f : U ⟶ X` into
-a Hausdorff space and a compact `K ⊆ U`, the map of pairs `(U, U ∖ K) ⟶ (X, X ∖ f(K))` induced by
-`f` is an isomorphism `Hⁿ(X, X ∖ f(K)) ≅ Hⁿ(U, U ∖ K)` on relative singular cohomology. -/
+/-- *Excision for compact sets along an open embedding.* For an open embedding
+$`f : U \longrightarrow X` into a Hausdorff space and a compact $`K \subseteq U`, the map of pairs
+$`(U, U \setminus K) \longrightarrow (X, X \setminus f(K))` induced by {lean}`f` is an isomorphism
+$`H^n(X, X \setminus f(K)) \cong H^n(U, U \setminus K)` on relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map [T2Space X] {f : U ⟶ X}
     (hf : IsOpenEmbedding f) (K : Compacts U) (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -95,10 +106,12 @@ theorem isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map [T2Space X] {
     (K.map f f.hom.continuous).isCompact.isClosed.isOpen_compl
     (fun _ hy ↦ by obtain ⟨x, -, rfl⟩ := not_not.1 hy; exact Set.mem_range_self x) n
 
-/-- **Excision at a point along an open embedding.** For an open embedding `f : U ⟶ X` into a
-Hausdorff space and `x : U`, the map of pairs `(U, U ∖ {x}) ⟶ (X, X ∖ {f x})` induced by `f` is an
-isomorphism `Hⁿ(X, X ∖ {f x}) ≅ Hⁿ(U, U ∖ {x})` on relative singular cohomology: the case
-`K = {x}` of `TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map`. -/
+/-- *Excision at a point along an open embedding.* For an open embedding $`f : U \longrightarrow X`
+into a Hausdorff space and $`x : U`, the map of pairs
+$`(U, U \setminus \{x\}) \longrightarrow (X, X \setminus \{f(x)\})` induced by {lean}`f` is an
+isomorphism $`H^n(X, X \setminus \{f(x)\}) \cong H^n(U, U \setminus \{x\})` on relative singular
+cohomology: the case $`K = \{x\}` of
+{name}`TopCat.isIso_singularCohomologyMap_ofSubsetMap_compl_compacts_map`. -/
 theorem isIso_singularCohomologyMap_ofSubsetMap_compl_singleton [T2Space X] {f : U ⟶ X}
     (hf : IsOpenEmbedding f) (x : U) (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -113,8 +126,8 @@ theorem isIso_singularCohomologyMap_ofSubsetMap_compl_singleton [T2Space X] {f :
   subst hT
   exact hTiso _
 
-/-- For compact sets `K ⊆ L` of `U`, restricting along the identity commutes with the
-excision maps of an injective `f : U ⟶ X`. -/
+/-- For compact sets $`K \subseteq L` of {lean}`U`, restricting along the identity commutes with the
+excision maps of an injective $`f : U \longrightarrow X`. -/
 private lemma ofSubsetMap_id_comp_ofSubsetMap_compl_compacts_map {f : U ⟶ X}
     (hf : Function.Injective f) {K L : Compacts U} (h : K ≤ L) :
     TopPair.ofSubsetMap (𝟙 U) (mapsTo_id_compl_compacts h) ≫
@@ -124,16 +137,16 @@ private lemma ofSubsetMap_id_comp_ofSubsetMap_compl_compacts_map {f : U ⟶ X}
           (mapsTo_id_compl_compacts (Compacts.map_mono f f.hom.continuous h)) :=
   TopPair.ofSubsetMap_comp_ofSubsetMap_eq _ _ _ _ (by simp)
 
-/-- The restriction `Hⁿ(X, X ∖ f(K)) ⟶ Hⁿ(U, U ∖ K)` along an injective map `f : U ⟶ X`. For an
-open embedding into a Hausdorff space it is the excision isomorphism
-`TopCat.singularCohomologyComplCompactsMapIso`. -/
+/-- The restriction $`H^n(X, X \setminus f(K)) \longrightarrow H^n(U, U \setminus K)` along an
+injective map $`f : U \longrightarrow X`. For an open embedding into a Hausdorff space it is the
+excision isomorphism {forward}`TopCat.singularCohomologyComplCompactsMapIso`. -/
 abbrev singularCohomologyComplCompactsMap {f : U ⟶ X} (hf : Function.Injective f)
     (K : Compacts U) (n : ℕ) :
     (TopPair.ofSubset (K.map f f.hom.continuous : Set X)ᶜ).singularCohomology R k M n ⟶
       (TopPair.ofSubset (K : Set U)ᶜ).singularCohomology R k M n :=
   TopPair.singularCohomologyMap (TopPair.ofSubsetMap f (mapsTo_compl_compacts_map hf K)) n
 
-/-- Restricting along an injective `f` commutes with enlarging the compact set. -/
+/-- Restricting along an injective {lean}`f` commutes with enlarging the compact set. -/
 lemma compactSupportCohomologyι_singularCohomologyComplCompactsMap_singularCohomologyComplRestrict
     {f : U ⟶ X} (hf : Function.Injective f) {K L : Compacts U} (hKL : K ≤ L) {n : ℕ}
     (a : (TopPair.ofSubset (K.map f f.hom.continuous : Set X)ᶜ).singularCohomology R k M n) :
@@ -146,8 +159,8 @@ lemma compactSupportCohomologyι_singularCohomologyComplCompactsMap_singularCoho
 
 /-! ### Classes supported in the image of an open embedding -/
 
-/-- Restricting a class of `Hⁿ(X, X ∖ S)` along `f` to `Hⁿ(U, U ∖ K)` and passing to `Hⁿ_c(U)`
-does not depend on the compact `K ⊆ U` with `S ⊆ f(K)`. -/
+/-- Restricting a class of $`H^n(X, X \setminus S)` along {lean}`f` to $`H^n(U, U \setminus K)` and
+passing to $`H^n_c(U)` does not depend on the compact $`K \subseteq U` with $`S \subseteq f(K)`. -/
 private lemma compactSupportCohomologyι_singularCohomologyComplCompactsMap_restrict_eq
     {f : U ⟶ X} (hf : Function.Injective f) {S : Set X} {K L : Compacts U}
     (hK : S ⊆ (K.map f f.hom.continuous : Set X)) (hL : S ⊆ (L.map f f.hom.continuous : Set X))
@@ -170,18 +183,19 @@ private lemma compactSupportCohomologyι_singularCohomologyComplCompactsMap_rest
     key le_sup_right hL (hL.trans (Compacts.map_mono f f.hom.continuous le_sup_right))]
 
 variable (R k M) in
-/-- The class in `Hⁿ_c(U)` of a class of `Hⁿ(X, X ∖ S)`, for a compact set `S` in the image of an
-open embedding `f : U ⟶ X`: the restriction along `f` to `Hⁿ(U, U ∖ f⁻¹(S))`, followed by the map
-into `Hⁿ_c(U)`. Extending it back along `f` gives the class in `Hⁿ_c(X)`
-(`TopCat.compactSupportCohomologyRestrict_comp_extend`). -/
+/-- The class in $`H^n_c(U)` of a class of $`H^n(X, X \setminus S)`, for a compact set {lean}`S` in
+the image of an open embedding $`f : U \longrightarrow X`: the restriction along {lean}`f` to
+$`H^n(U, U \setminus f^{-1}(S))`, followed by the map into $`H^n_c(U)`. Extending it back along
+{lean}`f` gives the class in $`H^n_c(X)`
+({forward}`TopCat.compactSupportCohomologyRestrict_comp_extend`). -/
 def compactSupportCohomologyRestrict {f : U ⟶ X} (hf : IsOpenEmbedding f) {S : Set X}
     (hS : IsCompact S) (hSf : S ⊆ Set.range f) (n : ℕ) :
     (TopPair.ofSubset Sᶜ).singularCohomology R k M n ⟶ U.compactSupportCohomology R k M n :=
   singularCohomologyComplRestrict R k M (hf.subset_map_preimageCompacts hS hSf) n ≫
     singularCohomologyComplCompactsMap hf.injective _ n ≫ compactSupportCohomologyι n _
 
-/-- `TopCat.compactSupportCohomologyRestrict` may be computed through any compact `K ⊆ U` with
-`S ⊆ f(K)`. -/
+/-- {name}`TopCat.compactSupportCohomologyRestrict` may be computed through any compact
+$`K \subseteq U` with $`S \subseteq f(K)`. -/
 lemma compactSupportCohomologyRestrict_apply {f : U ⟶ X} (hf : IsOpenEmbedding f) {S : Set X}
     (hS : IsCompact S) (hSf : S ⊆ Set.range f) {K : Compacts U}
     (hK : S ⊆ (K.map f f.hom.continuous : Set X)) {n : ℕ}
@@ -193,7 +207,7 @@ lemma compactSupportCohomologyRestrict_apply {f : U ⟶ X} (hf : IsOpenEmbedding
   exact compactSupportCohomologyι_singularCohomologyComplCompactsMap_restrict_eq hf.injective _ _ a
 
 variable (R k M) in
-/-- `TopCat.compactSupportCohomologyRestrict` is compatible with enlarging the compact set. -/
+/-- {name}`TopCat.compactSupportCohomologyRestrict` is compatible with enlarging the compact set. -/
 @[reassoc, elementwise]
 lemma singularCohomologyComplRestrict_compactSupportCohomologyRestrict {f : U ⟶ X}
     (hf : IsOpenEmbedding f) {S T : Set X} (hS : IsCompact S) (hSf : S ⊆ Set.range f)
@@ -212,8 +226,9 @@ lemma singularCohomologyComplRestrict_compactSupportCohomologyRestrict {f : U �
 variable [T2Space X]
 
 variable (R k M) in
-/-- The excision isomorphism `Hⁿ(X, X ∖ f(K)) ≅ Hⁿ(U, U ∖ K)` for an open embedding
-`f : U ⟶ X` into a Hausdorff space and a compact `K ⊆ U`, the map induced by `f`. -/
+/-- The excision isomorphism $`H^n(X, X \setminus f(K)) \cong H^n(U, U \setminus K)` for an open
+embedding $`f : U \longrightarrow X` into a Hausdorff space and a compact $`K \subseteq U`, the map
+induced by {lean}`f`. -/
 def singularCohomologyComplCompactsMapIso {f : U ⟶ X} (hf : IsOpenEmbedding f)
     (K : Compacts U) (n : ℕ) :
     (TopPair.ofSubset (K.map f f.hom.continuous : Set X)ᶜ).singularCohomology R k M n ≅
@@ -228,8 +243,9 @@ lemma singularCohomologyComplCompactsMapIso_hom {f : U ⟶ X} (hf : IsOpenEmbedd
         (TopPair.ofSubsetMap f (mapsTo_compl_compacts_map hf.injective K)) n :=
   (rfl)
 
-/-- The excision isomorphisms are natural in the compact set: for `K ⊆ L` they commute with the
-restrictions `Hⁿ(X, X ∖ f(K)) ⟶ Hⁿ(X, X ∖ f(L))` and `Hⁿ(U, U ∖ K) ⟶ Hⁿ(U, U ∖ L)`. -/
+/-- The excision isomorphisms are natural in the compact set: for $`K \subseteq L` they commute with
+the restrictions $`H^n(X, X \setminus f(K)) \longrightarrow H^n(X, X \setminus f(L))` and
+$`H^n(U, U \setminus K) \longrightarrow H^n(U, U \setminus L)`. -/
 @[reassoc]
 lemma singularCohomologyComplCompactsMapIso_hom_naturality {f : U ⟶ X} (hf : IsOpenEmbedding f)
     {K L : Compacts U} (h : K ≤ L) (n : ℕ) :
@@ -253,9 +269,10 @@ lemma singularCohomologyComplCompactsMapIso_inv_naturality {f : U ⟶ X} (hf : I
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp,
     singularCohomologyComplCompactsMapIso_hom_naturality hf h n]
 
-/-- The excision isomorphism of a composite of open embeddings `f : U ⟶ Y` and `g : Y ⟶ X` is the
-composite of the excision isomorphisms of `g` along `f(K)` and of `f` along `K`, after the
-restriction from `g(f(K))` to the equal compact set `(g ∘ f)(K)`. -/
+/-- The excision isomorphism of a composite of open embeddings $`f : U \longrightarrow Y` and
+$`g : Y \longrightarrow X` is the composite of the excision isomorphisms of {lean}`g` along $`f(K)`
+and of {lean}`f` along {lean}`K`, after the restriction from $`g(f(K))` to the equal compact set
+$`(g \circ f)(K)`. -/
 @[reassoc]
 lemma singularCohomologyComplCompactsMapIso_hom_comp [T2Space Y] {f : U ⟶ Y} {g : Y ⟶ X}
     (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g) (hfg : IsOpenEmbedding (f ≫ g))
@@ -271,9 +288,9 @@ lemma singularCohomologyComplCompactsMapIso_hom_comp [T2Space Y] {f : U ⟶ Y} {
   exact fun x hx ↦
     mapsTo_compl_compacts_map hg.injective _ (mapsTo_compl_compacts_map hf.injective K hx)
 
-/-- The inverse excision isomorphisms of open embeddings `f : U ⟶ Y` and `g : Y ⟶ X` compose to the
-inverse excision isomorphism of `f ≫ g`, followed by the restriction from `(g ∘ f)(K)` to the
-equal compact set `g(f(K))`. -/
+/-- The inverse excision isomorphisms of open embeddings $`f : U \longrightarrow Y` and
+$`g : Y \longrightarrow X` compose to the inverse excision isomorphism of $`f \gg g`, followed by
+the restriction from $`(g \circ f)(K)` to the equal compact set $`g(f(K))`. -/
 @[reassoc]
 lemma singularCohomologyComplCompactsMapIso_inv_comp [T2Space Y] {f : U ⟶ Y} {g : Y ⟶ X}
     (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g) (hfg : IsOpenEmbedding (f ≫ g))
@@ -287,11 +304,11 @@ lemma singularCohomologyComplCompactsMapIso_inv_comp [T2Space Y] {f : U ⟶ Y} {
   rw [Iso.eq_inv_comp, ← singularCohomologyComplCompactsMapIso_hom_comp hf hg hfg K hle n]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, Category.comp_id]
 
-/-- The **extension** `f_! : Hⁿ_c(U) ⟶ Hⁿ_c(X)` of compactly supported classes along an open
-embedding `f : U ⟶ X` into a Hausdorff space. A class of `Hⁿ(U, U ∖ K)` is carried to
-`Hⁿ(X, X ∖ f(K))` by the inverse of the excision isomorphism
-`TopCat.singularCohomologyComplCompactsMapIso`: on cohomology classes, this is the extension by
-zero of a class supported in `K`. -/
+/-- The *extension* $`f_! : H^n_c(U) \longrightarrow H^n_c(X)` of compactly supported classes along
+an open embedding $`f : U \longrightarrow X` into a Hausdorff space. A class of
+$`H^n(U, U \setminus K)` is carried to $`H^n(X, X \setminus f(K))` by the inverse of the excision
+isomorphism {name}`TopCat.singularCohomologyComplCompactsMapIso`: on cohomology classes, this is the
+extension by zero of a class supported in $`K`. -/
 def compactSupportCohomologyExtend {f : U ⟶ X} (hf : IsOpenEmbedding f) (n : ℕ) :
     U.compactSupportCohomology R k M n ⟶ X.compactSupportCohomology R k M n :=
   compactSupportCohomologyDesc
@@ -302,8 +319,8 @@ def compactSupportCohomologyExtend {f : U ⟶ X} (hf : IsOpenEmbedding f) (n : �
         singularCohomologyMap_comp_compactSupportCohomologyι n
           (Compacts.map_mono f f.hom.continuous h)])
 
-/-- On `Hⁿ(U, U ∖ K)`, the extension along an open embedding `f` is the inverse of excision
-followed by the map into `Hⁿ_c(X)` from `Hⁿ(X, X ∖ f(K))`. -/
+/-- On $`H^n(U, U \setminus K)`, the extension along an open embedding {lean}`f` is the inverse of
+excision followed by the map into $`H^n_c(X)` from $`H^n(X, X \setminus f(K))`. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyι_comp_extend {f : U ⟶ X} (hf : IsOpenEmbedding f) (n : ℕ)
     (K : Compacts U) :
@@ -313,9 +330,9 @@ lemma compactSupportCohomologyι_comp_extend {f : U ⟶ X} (hf : IsOpenEmbedding
         compactSupportCohomologyι n (K.map f f.hom.continuous) :=
   compactSupportCohomologyι_desc _ _ K
 
-/-- The characteristic property of the extension along an open embedding `f : U ⟶ X`: a class of
-`Hⁿ(X, X ∖ f(K))`, restricted to `Hⁿ(U, U ∖ K)` and extended back, is the original class with
-compact support. -/
+/-- The characteristic property of the extension along an open embedding $`f : U \longrightarrow X`:
+a class of $`H^n(X, X \setminus f(K))`, restricted to $`H^n(U, U \setminus K)` and extended back, is
+the original class with compact support. -/
 @[reassoc]
 lemma singularCohomologyMap_comp_compactSupportCohomologyι_comp_extend {f : U ⟶ X}
     (hf : IsOpenEmbedding f) (n : ℕ) (K : Compacts U) :
@@ -339,7 +356,7 @@ lemma compactSupportCohomologyExtend_id (n : ℕ)
   exact (singularCohomologyMap_comp_compactSupportCohomologyι n
     fun x hx ↦ SetLike.mem_coe.1 (by simpa using hx)).symm
 
-/-- Extension along open embeddings is functorial: `(g ∘ f)_! = g_! ∘ f_!`. -/
+/-- Extension along open embeddings is functorial: $`(g \circ f)_! = g_! \circ f_!`. -/
 @[reassoc]
 lemma compactSupportCohomologyExtend_comp [T2Space Y] {f : U ⟶ Y} {g : Y ⟶ X}
     (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g) (n : ℕ)
@@ -382,8 +399,9 @@ lemma isIso_compactSupportCohomologyExtend [T2Space U] {f : U ⟶ X} [IsIso f]
       compactSupportCohomologyExtend_id]
 
 variable (R k M) in
-/-- **Cohomology with compact supports is invariant under homeomorphisms**: a homeomorphism
-`e : U ≃ₜ X` induces an isomorphism `Hⁿ_c(U) ≅ Hⁿ_c(X)`, the extension along `e`. -/
+/-- *Cohomology with compact supports is invariant under homeomorphisms*: a homeomorphism
+{lean}`e : U ≃ₜ X` induces an isomorphism $`H^n_c(U) \cong H^n_c(X)`, the extension along {lean}`e`.
+-/
 def compactSupportCohomologyIsoOfHomeomorph [T2Space U] (e : U ≃ₜ X) (n : ℕ) :
     U.compactSupportCohomology R k M n ≅ X.compactSupportCohomology R k M n :=
   have := isIso_compactSupportCohomologyExtend (R := R) (k := k) (M := M)
@@ -398,8 +416,8 @@ lemma compactSupportCohomologyIsoOfHomeomorph_hom [T2Space U] (e : U ≃ₜ X) (
   (rfl)
 
 variable (R k M) in
-/-- The class in `Hⁿ_c(U)` of a class of `Hⁿ(X, X ∖ S)` restricted along `f`, extended back along
-`f`, is the class in `Hⁿ_c(X)`. -/
+/-- The class in $`H^n_c(U)` of a class of $`H^n(X, X \setminus S)` restricted along {lean}`f`,
+extended back along {lean}`f`, is the class in $`H^n_c(X)`. -/
 @[reassoc, elementwise]
 lemma compactSupportCohomologyRestrict_comp_extend {f : U ⟶ X} (hf : IsOpenEmbedding f)
     {S : Set X} (hS : IsCompact S) (hSf : S ⊆ Set.range f) (n : ℕ) :
@@ -410,17 +428,18 @@ lemma compactSupportCohomologyRestrict_comp_extend {f : U ⟶ X} (hf : IsOpenEmb
   exact singularCohomologyMap_comp_compactSupportCohomologyι n (K := ⟨S, hS⟩)
     (hf.subset_map_preimageCompacts hS hSf)
 
-/-- A class of `Hⁿ(X, X ∖ K)` with `K` inside the image of an open embedding `f : U ⟶ X` is, with
-compact support, the extension of a compactly supported class of `U`. -/
+/-- A class of $`H^n(X, X \setminus K)` with {lean}`K` inside the image of an open embedding
+$`f : U \longrightarrow X` is, with compact support, the extension of a compactly supported class of
+{lean}`U`. -/
 theorem exists_compactSupportCohomologyExtend_eq {f : U ⟶ X} (hf : IsOpenEmbedding f) {n : ℕ}
     {K : Compacts X} (hK : (K : Set X) ⊆ Set.range f)
     (y : (TopPair.ofSubset (K : Set X)ᶜ).singularCohomology R k M n) :
     ∃ z, compactSupportCohomologyExtend hf n z = compactSupportCohomologyι n K y :=
   ⟨_, compactSupportCohomologyRestrict_comp_extend_apply R k M hf K.isCompact hK n y⟩
 
-/-- A class of `Hⁿ(U, U ∖ K)` vanishes with compact support in `U` once its excision to
-`Hⁿ(X, X ∖ f(K))` along an open embedding `f : U ⟶ X` restricts to zero in `Hⁿ(X, X ∖ L)` for a
-compact `L` inside the image of `f`. -/
+/-- A class of $`H^n(U, U \setminus K)` vanishes with compact support in {lean}`U` once its excision
+to $`H^n(X, X \setminus f(K))` along an open embedding $`f : U \longrightarrow X` restricts to zero
+in $`H^n(X, X \setminus L)` for a compact {lean}`L` inside the image of {lean}`f`. -/
 theorem compactSupportCohomologyι_eq_zero_of_restrict_eq_zero {f : U ⟶ X}
     (hf : IsOpenEmbedding f) {n : ℕ} {K : Compacts U}
     (y : (TopPair.ofSubset (K : Set U)ᶜ).singularCohomology R k M n) {L : Compacts X}
@@ -444,9 +463,9 @@ theorem compactSupportCohomologyι_eq_zero_of_restrict_eq_zero {f : U ⟶ X}
   have h' := congr((singularCohomologyComplCompactsMapIso R k M hf L' n).hom $h)
   rwa [Iso.inv_hom_id_apply, map_zero] at h'
 
-/-- A class of `Hⁿ(Z, Z ∖ i(K'))`, restricted to `Hⁿ(U, U ∖ K')` along an open embedding
-`i = g ≫ f` and extended to `X` along `g`, is the class restricted along `f` from the larger
-compact set `f(K) ⊇ i(K')`. -/
+/-- A class of $`H^n(Z, Z \setminus i(K'))`, restricted to $`H^n(U, U \setminus K')` along an open
+embedding $`i = g \gg f` and extended to {lean}`X` along {lean}`g`, is the class restricted along
+{lean}`f` from the larger compact set $`f(K) \supseteq i(K')`. -/
 lemma compactSupportCohomologyExtend_compactSupportCohomologyι_singularCohomologyComplCompactsMap
     {Z : TopCat.{v}} {f : X ⟶ Z} {g : U ⟶ X} {i : U ⟶ Z} (hf : IsOpenEmbedding f)
     (hg : IsOpenEmbedding g) (hi : IsOpenEmbedding i) (hgf : g ≫ f = i) {K' : Compacts U}
@@ -488,8 +507,8 @@ lemma compactSupportCohomologyExtend_compactSupportCohomologyι_singularCohomolo
       (Compacts.map_mono f f.hom.continuous hle)]
 
 variable (R k M) in
-/-- Every class with compact support on `U` is `TopCat.compactSupportCohomologyRestrict` of a class
-supported in a compact set inside the image of `f`. -/
+/-- Every class with compact support on {lean}`U` is {name}`TopCat.compactSupportCohomologyRestrict`
+of a class supported in a compact set inside the image of {lean}`f`. -/
 lemma exists_compactSupportCohomologyRestrict_eq {f : U ⟶ X} (hf : IsOpenEmbedding f) {n : ℕ}
     (y : U.compactSupportCohomology R k M n) :
     ∃ (S : Set X) (hS : IsCompact S) (hSf : S ⊆ Set.range f)
@@ -506,8 +525,8 @@ lemma exists_compactSupportCohomologyRestrict_eq {f : U ⟶ X} (hf : IsOpenEmbed
     singularCohomologyComplRestrict, TopPair.ofSubsetMap_id, TopPair.singularCohomologyMap_id,
     ModuleCat.id_apply, hy]
 
-/-- `TopCat.compactSupportCohomologyRestrict` vanishes on a class only if the class vanishes on a
-larger compact set inside the image of `f`. -/
+/-- {name}`TopCat.compactSupportCohomologyRestrict` vanishes on a class only if the class vanishes
+on a larger compact set inside the image of {lean}`f`. -/
 lemma exists_singularCohomologyComplRestrict_eq_zero_of_compactSupportCohomologyRestrict_eq_zero
     {f : U ⟶ X} (hf : IsOpenEmbedding f) {S : Set X} (hS : IsCompact S) (hSf : S ⊆ Set.range f)
     {n : ℕ} (a : (TopPair.ofSubset Sᶜ).singularCohomology R k M n)
@@ -534,9 +553,9 @@ lemma exists_singularCohomologyComplRestrict_eq_zero_of_compactSupportCohomology
 
 omit [T2Space X] in
 variable (R k M) in
-/-- `TopCat.compactSupportCohomologyRestrict` along a composite open embedding `i = g ≫ f`,
-followed by extension along `g`, is `TopCat.compactSupportCohomologyRestrict` along `f` of the
-restriction to a larger compact set. -/
+/-- {name}`TopCat.compactSupportCohomologyRestrict` along a composite open embedding $`i = g \gg f`,
+followed by extension along {lean}`g`, is {name}`TopCat.compactSupportCohomologyRestrict` along
+{lean}`f` of the restriction to a larger compact set. -/
 lemma compactSupportCohomologyExtend_compactSupportCohomologyRestrict_of_comp_eq
     {W : TopCat.{v}} [T2Space U] {f : U ⟶ X} {g : W ⟶ U} {i : W ⟶ X} (hf : IsOpenEmbedding f)
     (hg : IsOpenEmbedding g) (hi : IsOpenEmbedding i) (hgf : g ≫ f = i) {S T : Set X}

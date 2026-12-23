@@ -12,34 +12,38 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compa
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Zero.Comparison
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic cube of a cell with a coefficient
 
-Let `C` be a relative CW complex with skeleta `Xⁿ` and `L` a local coefficient system on `C`. The
-characteristic map of an `(m + 1)`-cell `j`, read on the cube, is the characteristic cube `χⱼ`
-(`TauCeti.characteristicCube`). It sends the boundary of the cube into `Xᵐ`, so with a coefficient
-`a` in the fibre of `L` over the image of the origin of the cube it is a relative cycle of the
-cubical chains of `(Xᵐ⁺¹, Xᵐ)` with coefficients in `L` (`TopPair.twistedCubicalCycleOfCube`).
+Let $`C` be a relative CW complex with skeleta $`X^n` and $`L` a local coefficient system on $`C`.
+The characteristic map of an $`(m + 1)`-cell $`j`, read on the cube, is the characteristic cube
+$`\chi_j` ({name}`TauCeti.characteristicCube`). It sends the boundary of the cube into $`X^m`, so
+with a coefficient $`a` in the fibre of $`L` over the image of the origin of the cube it is a
+relative cycle of the cubical chains of $`(X^{m+1}, X^m)` with coefficients in $`L`
+({name}`TopPair.twistedCubicalCycleOfCube`).
 
-The cellular chain group with local coefficients `Hₘ₊₁(Xᵐ⁺¹, Xᵐ; L)` is the coproduct of the
-fibres of `L` over the centres `Φⱼ(0)` of the cells, where `Φⱼ` is the characteristic map of `j`
-on the disk (`TauCeti.twistedCellularChainGroupIso`). Read
-in relative singular homology with local coefficients, the class of `χⱼ` with coefficient `a` is
-`(-1) ^ ((m + 1) choose 2)` times `a`, transported to the centre of the cell along the image of a
-path of the cube (`TauCeti.characteristicCubeCenterPath`), in the summand of `j`
-(`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`).
-This is the local-coefficient form of
-`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`, with the same
+The cellular chain group with local coefficients $`H_{m+1}(X^{m+1}, X^{m}; L)` is the coproduct of
+the fibres of $`L` over the centres $`\Phi_j(0)` of the cells, where $`\Phi_j` is the characteristic
+map of $`j` on the disk ({name}`TauCeti.twistedCellularChainGroupIso`). Read in relative singular
+homology with local coefficients, the class of $`\chi_j` with coefficient $`a` is
+$`(-1)^{\binom{m+1}{2}}` times $`a`, transported to the centre of the cell along the image of a path
+of the cube ({forward}`TauCeti.characteristicCubeCenterPath`), in the summand of $`j`
+({forward}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`). This is the
+local-coefficient form of
+{name}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`, with the same
 sign.
 
 The proof pushes forward the computation on the cube pair
-(`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`) along
+({name}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`) along
 the characteristic cube, read as a map of pairs. Composed with the identification of the
 Euclidean disk pair with the cube pair, the characteristic cube is the characteristic map of the
-cell (`TauCeti.diskBoundaryPairToCube_comp_cubeBoundaryPairHom`), through which the inverse of
-`TauCeti.twistedCellularChainGroupIso` acts on the summand of `j`
-(`TauCeti.ι_twistedCellularChainGroupIso_inv`).
+cell ({name}`TauCeti.diskBoundaryPairToCube_comp_cubeBoundaryPairHom`), through which the inverse of
+{name}`TauCeti.twistedCellularChainGroupIso` acts on the summand of $`j`
+({name}`TauCeti.ι_twistedCellularChainGroupIso_inv`).
 
 So a relative cycle that is a linear combination of characteristic cubes with coefficients, such
 as a twisted base chain of Brown's model, can be read in the cellular chains with local
@@ -47,22 +51,23 @@ coefficients summand by summand.
 
 ## Main definitions
 
-* `TauCeti.characteristicCubeCenterPath C n j`: the path class from the image of the origin of the
-  characteristic cube of `j` to the centre of `j`.
+* {forward}`TauCeti.characteristicCubeCenterPath` applied to $`C`, $`n` and $`j`: the path class
+  from the image of the origin of the characteristic cube of $`j` to the centre of $`j`.
 
 ## Main results
 
-* `TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`:
+* {forward}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`:
   the characteristic cube with a coefficient is a signed cellular chain with local coefficients.
-* `TauCeti.twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain`:
-  in degree `0`, a combination of the characteristic cubes of the `0`-cells with coefficients has,
-  in `H₀(X⁰, X⁻¹; L)`, the sum of the classes `TauCeti.twistedZeroCellChain` of its coefficients.
+* {forward}`TauCeti.twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain`:
+  in degree $`0`, a combination of the characteristic cubes of the $`0`-cells with coefficients has,
+  in $`H_0(X^0, X^{-1}; L)`, the sum of the classes {name}`TauCeti.twistedZeroCellChain` of its
+  coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the cellular chain complex) and Section 3.H
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the cellular chain complex) and Section 3.H
   (local coefficients).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -78,8 +83,9 @@ namespace TauCeti
 variable {R : Type u} [Ring R] {m : ℕ} {X : Type u} [TopologicalSpace X] [T2Space X] {D : Set X}
   {C : Set X} [RelCWComplex C D]
 
-/-- The fibre of `L` over the image of the origin of the characteristic cube of `j`, read through
-the characteristic cube as a map of pairs `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (Xᵐ⁺¹, Xᵐ)`. -/
+/-- The fibre of {lean}`L` over the image of the origin of the characteristic cube of {name}`j`,
+read through the characteristic cube as a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \longrightarrow (X^{m+1}, X^m)`. -/
 private lemma skeletonSystem_obj_characteristicCube_eq (L : LocalCoefficientSystem.{u, u, u} R
     (TopCat.of C)) (j : cell C (m + 1)) :
     (skeletonSystem C L (m + 1 + 1)).obj
@@ -212,12 +218,12 @@ private lemma pullback_map_default_heq (L : LocalCoefficientSystem.{u, u, u} R (
     (eqToHom_apply_heq _ a)
 
 variable (C) in
-/-- The **path class from the origin of the characteristic cube to the centre of the cell**: the
-image in `C` of the path class of the cube `Iⁿ` from its origin to the point over the centre of
-the disk, under the characteristic cube of the `n`-cell `j`. It transports a coefficient of the
-characteristic cube, which lies over the image of the origin of the cube, to the fibre over the
-centre `map n j 0` of the cell, where `TauCeti.twistedCellularChainGroupIso` reads the cellular
-chains with local coefficients. -/
+/-- The *path class from the origin of the characteristic cube to the centre of the cell*: the image
+in {lean}`C` of the path class of the cube $`I^n` from its origin to the point over the centre of
+the disk, under the characteristic cube of the {lean}`n`-cell {name}`j`. It transports a coefficient
+of the characteristic cube, which lies over the image of the origin of the cube, to the fibre over
+the centre {lean}`map n j 0` of the cell, where {name}`TauCeti.twistedCellularChainGroupIso` reads
+the cellular chains with local coefficients. -/
 def characteristicCubeCenterPath (n : ℕ) (j : cell C n) :
     (FundamentalGroupoid.map (ContinuousMap.inclusion
         (skeletonLT C ((n + 1 : ℕ) : ℕ∞)).subset_complex)).obj
@@ -231,9 +237,9 @@ def characteristicCubeCenterPath (n : ℕ) (j : cell C n) :
     (Subtype.ext (coe_characteristicCube_diskHomeomorphCube_diskCenter n j)))
 
 variable (C) in
-/-- The path class `TauCeti.characteristicCubeCenterPath` is the image in `C` of the path class of
-the characteristic cube from the origin to the point over the centre of the disk, followed by the
-identification of its end point with the centre of the cell. -/
+/-- The path class {name}`TauCeti.characteristicCubeCenterPath` is the image in {lean}`C` of the
+path class of the characteristic cube from the origin to the point over the centre of the disk,
+followed by the identification of its end point with the centre of the cell. -/
 theorem characteristicCubeCenterPath_def (n : ℕ) (j : cell C n) :
     characteristicCubeCenterPath C n j =
       ((FundamentalGroupoid.map (ContinuousMap.inclusion
@@ -248,14 +254,14 @@ theorem characteristicCubeCenterPath_def (n : ℕ) (j : cell C n) :
           ⟨map n j 0, openCell_subset_complex n j (map_zero_mem_openCell n j)⟩) :=
   (rfl)
 
-/-- **The characteristic cube with a coefficient is a signed cellular chain.** Let `L` be a local
-coefficient system on a relative CW complex `C` and `a` a coefficient at the image of the origin
-of the characteristic cube of an `(m + 1)`-cell `j`. Read in relative singular homology with local
-coefficients, the class of the characteristic cube with coefficient `a` in
-`Hₘ₊₁(Xᵐ⁺¹, Xᵐ; L)` is, under the decomposition `TauCeti.twistedCellularChainGroupIso` of the
-cellular chain group into one fibre per cell, `(-1) ^ ((m + 1) choose 2)` times the coefficient
-`a` transported to the centre of `j` (`TauCeti.characteristicCubeCenterPath`) in the summand of
-`j`. -/
+/-- *The characteristic cube with a coefficient is a signed cellular chain.* Let {lean}`L` be a
+local coefficient system on a relative CW complex {lean}`C` and {lean}`a` a coefficient at the image
+of the origin of the characteristic cube of an $`(m + 1)`-cell {name}`j`. Read in relative singular
+homology with local coefficients, the class of the characteristic cube with coefficient {lean}`a` in
+$`H_{m+1}(X^{m+1}, X^{m}; L)` is, under the decomposition
+{name}`TauCeti.twistedCellularChainGroupIso` of the cellular chain group into one fibre per cell,
+$`(-1)^{\binom{m+1}{2}}` times the coefficient {lean}`a` transported to the centre of {name}`j`
+({name}`TauCeti.characteristicCubeCenterPath`) in the summand of {name}`j`. -/
 theorem twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube
     (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of C)) (j : cell C (m + 1))
     (a : (skeletonSystem C L (m + 1 + 1)).obj
@@ -313,12 +319,12 @@ open LocalCoefficientSystem.NormalizedTwistedCubicalChain
 
 variable {L : LocalCoefficientSystem.{u, u, u} R (TopCat.of C)}
 
-/-- The class of a `0`-chain is the sum of the classes of its coefficients: if the chain of a
-`0`-cycle `z` of the `0`-skeleton with coefficients in `L`, after the coefficient identification,
-is the combination of the characteristic cubes of the `0`-cells with coefficients `c y`, then its
-class in singular homology, followed by the projection to `H₀(X⁰, X⁻¹)` and the coefficient
-identification, is the sum of the classes `TauCeti.twistedZeroCellChain` of the `c y` at the
-points of these cubes. -/
+/-- The class of a $`0`-chain is the sum of the classes of its coefficients: if the chain of a
+$`0`-cycle {lean}`z` of the $`0`-skeleton with coefficients in {lean}`L`, after the coefficient
+identification, is the combination of the characteristic cubes of the $`0`-cells with coefficients
+$`c(y)`, then its class in singular homology, followed by the projection to $`H_0(X^0, X^{-1})` and
+the coefficient identification, is the sum of the classes {name}`TauCeti.twistedZeroCellChain` of
+the $`c(y)` at the points of these cubes. -/
 theorem twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain
     (s : Finset (cell C 0))
     (c : ∀ y : cell C 0, (skeletonSystem C L (0 + 1)).obj

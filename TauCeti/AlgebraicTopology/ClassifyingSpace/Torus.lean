@@ -15,45 +15,51 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane
 public import TauCeti.Topology.CWComplex.Classical.Circle
 public import TauCeti.Topology.CWComplex.Classical.Product
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tori and Milnor's classifying space
 
 A finite product of additive circles of nonzero periods is homotopy equivalent to
-`classifyingSpace (ι → Multiplicative ℤ)`. The equivalence realizes the winding-number
-identification `AddCircle.piFundamentalGroupMulEquivZero`, so it compares the geometric torus
-with Milnor's construction with the same choice of generators of the fundamental group.
+{forward_lean (ns := TauCeti)}`classifyingSpace (ι → Multiplicative ℤ)`. The equivalence realizes
+the winding-number identification {name}`AddCircle.piFundamentalGroupMulEquivZero`, so it compares
+the geometric torus with Milnor's construction with the same choice of generators of the fundamental
+group.
 
-The equivalence need not preserve the base point. A specified path from its value at zero to
-the classifying-space base point supplies the required basepoint change. In degree one this
-change is invisible to homology: the comparison sends the class of the straight loop with
-winding vector `n` to the class of `n` in the abelianization. Consequently it agrees with the
-existing computation `torusFirstHomologyEquiv` for every homology class. Composing with
-`classifyingSpaceFirstHomologyAddEquivGroupHomology` identifies a straight loop with the
-corresponding cycle in Mathlib's first group homology.
+The equivalence need not preserve the base point. A specified path from its value at zero to the
+classifying-space base point supplies the required basepoint change. In degree one this change is
+invisible to homology: the comparison sends the class of the straight loop with winding vector $`n`
+to the class of $`n` in the abelianization. Consequently it agrees with the existing computation
+{forward_lean (ns := TauCeti)}`torusFirstHomologyEquiv` for every homology class. Composing with
+{forward_lean (ns := TauCeti)}`classifyingSpaceFirstHomologyAddEquivGroupHomology` identifies a
+straight loop with the corresponding cycle in Mathlib's first group homology.
 
-In every degree, the equivalence identifies the singular homology of the torus with coefficients
-in a commutative ring `k` with the group homology of `ℤ^ι` with trivial coefficients `k`
-(`TauCeti.torusSingularHomologyIsoGroupHomology`). The homology of the torus is the exterior
-algebra on its first homology (`TauCeti.torusExteriorPowerEquiv`), so the same holds for the group
-homology of `ℤ^ι`: `Hₙ(ℤ^ι, k) ≃ ⋀ⁿ H₁(ℤ^ι, k)`
-(`TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv`). In particular `Hₙ(ℤ^ι, k)` is a
-free `k`-module of rank `(card ι choose n)`
-(`TauCeti.free_groupHomology_pi_multiplicative_int`,
-`TauCeti.finrank_groupHomology_pi_multiplicative_int`), and it vanishes above degree `card ι`
-(`TauCeti.isZero_groupHomology_pi_multiplicative_int`).
+In every degree, the equivalence identifies the singular homology of the torus with coefficients in
+a commutative ring $`k` with the group homology of $`\mathbb{Z}^{\iota}` with trivial coefficients
+$`k` ({forward}`TauCeti.torusSingularHomologyIsoGroupHomology`). The homology of the torus is the
+exterior algebra on its first homology ({name}`TauCeti.torusExteriorPowerEquiv`), so the same holds
+for the group homology of $`\mathbb{Z}^{\iota}`:
+$`H_n(\mathbb{Z}^{\iota}, k) \simeq \bigwedge^n H_1(\mathbb{Z}^{\iota}, k)`
+({forward}`TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv`). In particular
+$`H_n(\mathbb{Z}^{\iota}, k)` is a free $`k`-module of rank $`\binom{\operatorname{card} \iota}{n}`
+({forward}`TauCeti.free_groupHomology_pi_multiplicative_int`,
+{forward}`TauCeti.finrank_groupHomology_pi_multiplicative_int`), and it vanishes above degree
+$`\operatorname{card} \iota` ({forward}`TauCeti.isZero_groupHomology_pi_multiplicative_int`).
 
-The construction uses `IsAspherical.exists_homotopyEquiv_classifyingSpace`, the finite CW type
-of circles and finite products, and the torus computations in
-`TauCeti.AlgebraicTopology.UniversalCover.Torus`.
+The construction uses
+{name (full := TauCeti.IsAspherical.exists_homotopyEquiv_classifyingSpace)}`IsAspherical.exists_homotopyEquiv_classifyingSpace`,
+the finite CW type of circles and finite products, and the torus computations in
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.B, Theorem 1B.8, and Theorem 2A.1; Section 3.C,
+* A. Hatcher, _Algebraic Topology_, Section 1.B, Theorem 1B.8, and Theorem 2A.1; Section 3.C,
   the Pontryagin ring of a torus.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4, and Section V.6,
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4, and Section V.6,
   the Pontryagin product and the homology of a free abelian group.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -83,12 +89,12 @@ private theorem exists_torusHomotopyEquivClassifyingSpace :
 
 /-- A finite torus of nonzero periods is homotopy equivalent to Milnor's classifying space of
 its integer winding vectors. The equivalence induces the winding-number identification of
-fundamental groups, after basepoint change along `torusClassifyingSpaceBasepointPath`. -/
+fundamental groups, after basepoint change along {forward}`torusClassifyingSpaceBasepointPath`. -/
 def torusHomotopyEquivClassifyingSpace :
     (∀ i, AddCircle (p i)) ≃ₕ classifyingSpace (ι → Multiplicative ℤ) :=
   (exists_torusHomotopyEquivClassifyingSpace p hp).choose
 
-/-- The path making `torusHomotopyEquivClassifyingSpace` compatible with the standard base
+/-- The path making {name}`torusHomotopyEquivClassifyingSpace` compatible with the standard base
 points and the winding-number identification of fundamental groups. -/
 def torusClassifyingSpaceBasepointPath :
     Path ((torusHomotopyEquivClassifyingSpace p hp).toFun 0)
@@ -125,7 +131,7 @@ theorem classifyingSpaceFirstHomologyAddEquiv_map_torusLoop (n : ι → ℤ) :
     AddCircle.piFundamentalGroupMulEquivZero_torusLoop]
 
 /-- The homology map of the torus comparison agrees with the existing winding-vector
-calculation `torusFirstHomologyEquiv` on every integral first homology class. -/
+calculation {name}`torusFirstHomologyEquiv` on every integral first homology class. -/
 theorem classifyingSpaceFirstHomologyAddEquiv_map_torusHomotopyEquivClassifyingSpace
     (x : ((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1) :
     classifyingSpaceFirstHomologyAddEquiv (ι → Multiplicative ℤ)
@@ -138,8 +144,8 @@ theorem classifyingSpaceFirstHomologyAddEquiv_map_torusHomotopyEquivClassifyingS
     classifyingSpaceFirstHomologyAddEquiv_map_torusLoop, torusFirstHomologyEquiv_loopClass]
 
 /-- The topological comparison agrees with the algebraic first group homology calculation:
-a straight torus loop of winding vector `n` maps to the class of the group-homology cycle
-supported at `n` with coefficient one. -/
+a straight torus loop of winding vector {lean}`n` maps to the class of the group-homology cycle
+supported at {lean}`n` with coefficient one. -/
 -- Not a simp lemma: singularChainComplexFunctor_obj_map rewrites the chain map first.
 theorem classifyingSpaceFirstHomologyAddEquivGroupHomology_map_torusLoop (n : ι → ℤ) :
     classifyingSpaceFirstHomologyAddEquivGroupHomology (ι → Multiplicative ℤ)
@@ -164,20 +170,20 @@ universe u
 
 variable (k : Type u) [CommRing k] {ι : Type u} [Finite ι] (p : ι → ℝ) (hp : ∀ i, p i ≠ 0)
 
-/-- **The homology of a torus is the group homology of `ℤ^ι`.** For every commutative ring `k`, the
-singular homology `Hₙ(Tⁱ; k)` of a finite torus of nonzero periods is Mathlib's group homology
-`Hₙ(ℤ^ι, k)` of the trivial representation: the map induced by
-`TauCeti.torusHomotopyEquivClassifyingSpace` followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- *The homology of a torus is the group homology of $`\mathbb{Z}^{\iota}`.* For every commutative
+ring {lean}`k`, the singular homology $`H_n(T^i; k)` of a finite torus of nonzero periods is
+Mathlib's group homology $`H_n(\mathbb{Z}^{\iota}, k)` of the trivial representation: the map
+induced by {name}`TauCeti.torusHomotopyEquivClassifyingSpace` followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 def torusSingularHomologyIsoGroupHomology (n : ℕ) :
     ((singularChains k).obj (TopCat.of (∀ i, AddCircle (p i)))).homology n ≅
       groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n :=
   (torusHomotopyEquivClassifyingSpace p hp).singularHomologyIso (ModuleCat.of k k) n ≪≫
     classifyingSpaceSingularHomologyIsoGroupHomology k (ι → Multiplicative ℤ) n
 
-/-- The identification `TauCeti.torusSingularHomologyIsoGroupHomology` is the map induced on
-homology by `TauCeti.torusHomotopyEquivClassifyingSpace`, followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- The identification {name}`TauCeti.torusSingularHomologyIsoGroupHomology` is the map induced on
+homology by {name}`TauCeti.torusHomotopyEquivClassifyingSpace`, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 theorem torusSingularHomologyIsoGroupHomology_hom (n : ℕ) :
     (torusSingularHomologyIsoGroupHomology k p hp n).hom =
       HomologicalComplex.homologyMap ((singularChains k).map
@@ -190,10 +196,11 @@ theorem torusSingularHomologyIsoGroupHomology_hom (n : ℕ) :
 
 variable (ι)
 
-/-- **The homology of the torus `ι → S¹` is the group homology of `ℤ^ι`**, for the torus modelled
-on Mathlib's unit circle as in `TauCeti.torusExteriorPowerEquiv`: the homeomorphism of each factor
-with the circle `AddCircle 1` of period `1` (`AddCircle.homeomorphCircle`), followed by
-`TauCeti.torusSingularHomologyIsoGroupHomology`. -/
+/-- *The homology of the torus $`\iota \to S^1` is the group homology of $`\mathbb{Z}^{\iota}`*, for
+the torus modelled on Mathlib's unit circle as in {name}`TauCeti.torusExteriorPowerEquiv`: the
+homeomorphism of each factor with the circle {lean}`AddCircle (1 : ℝ)` of period $`1`
+({name}`AddCircle.homeomorphCircle`), followed by
+{name}`TauCeti.torusSingularHomologyIsoGroupHomology`. -/
 def piCircleSingularHomologyIsoGroupHomology (n : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).obj
         (TopCat.of (ι → ULift.{u} Circle)) ≅
@@ -204,9 +211,9 @@ def piCircleSingularHomologyIsoGroupHomology (n : ℕ) :
           Homeomorph.ulift.{u}.symm)).symm ≪≫
     torusSingularHomologyIsoGroupHomology k (fun _ : ι ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero) n
 
-/-- The identification `TauCeti.piCircleSingularHomologyIsoGroupHomology` is the map induced on
-homology by the inverse of the factorwise homeomorphism with the circle of period `1`, followed by
-`TauCeti.torusSingularHomologyIsoGroupHomology`. -/
+/-- The identification {name}`TauCeti.piCircleSingularHomologyIsoGroupHomology` is the map induced
+on homology by the inverse of the factorwise homeomorphism with the circle of period $`1`, followed
+by {name}`TauCeti.torusSingularHomologyIsoGroupHomology`. -/
 theorem piCircleSingularHomologyIsoGroupHomology_hom (n : ℕ) :
     (piCircleSingularHomologyIsoGroupHomology k ι n).hom =
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj (𝟙_ _)).map
@@ -219,9 +226,9 @@ theorem piCircleSingularHomologyIsoGroupHomology_hom (n : ℕ) :
   rw [piCircleSingularHomologyIsoGroupHomology]
   rfl
 
-/-- The inverse of `TauCeti.piCircleSingularHomologyIsoGroupHomology` is the inverse of
-`TauCeti.torusSingularHomologyIsoGroupHomology`, followed by the map induced on homology by the
-factorwise homeomorphism with the circle of period `1`. -/
+/-- The inverse of {name}`TauCeti.piCircleSingularHomologyIsoGroupHomology` is the inverse of
+{name}`TauCeti.torusSingularHomologyIsoGroupHomology`, followed by the map induced on homology by
+the factorwise homeomorphism with the circle of period $`1`. -/
 theorem piCircleSingularHomologyIsoGroupHomology_inv (n : ℕ) :
     (piCircleSingularHomologyIsoGroupHomology k ι n).inv =
       (torusSingularHomologyIsoGroupHomology k (fun _ : ι ↦ (1 : ℝ))
@@ -234,12 +241,13 @@ theorem piCircleSingularHomologyIsoGroupHomology_inv (n : ℕ) :
   rw [piCircleSingularHomologyIsoGroupHomology]
   rfl
 
-/-- **The group homology of `ℤ^ι` is the exterior algebra on its first homology.** For every
-commutative ring `k` and finite `ι`, `⋀ⁿ H₁(ℤ^ι, k) ≃ Hₙ(ℤ^ι, k)` with trivial coefficients `k`.
-Under the identification of group homology with the homology of a torus
-(`TauCeti.piCircleSingularHomologyIsoGroupHomology`), it is the Pontryagin product of the torus
-`TauCeti.torusExteriorPowerEquiv`, sending `a₁ ∧ ⋯ ∧ aₙ` to `a₁ ⋯ aₙ`
-(`TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv_ιMulti`). -/
+/-- *The group homology of $`\mathbb{Z}^{\iota}` is the exterior algebra on its first homology.* For
+every commutative ring {lean}`k` and finite {lean}`ι`,
+$`\bigwedge^n H_1(\mathbb{Z}^{\iota}, k) \simeq H_n(\mathbb{Z}^{\iota}, k)` with trivial
+coefficients {lean}`k`. Under the identification of group homology with the homology of a torus
+({name}`TauCeti.piCircleSingularHomologyIsoGroupHomology`), it is the Pontryagin product of the
+torus {name}`TauCeti.torusExteriorPowerEquiv`, sending $`a_1 \land \cdots \land a_n` to
+$`a_1 \cdots a_n` ({forward}`TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv_ιMulti`). -/
 def groupHomologyPiMultiplicativeIntExteriorPowerEquiv (n : ℕ) :
     ⋀[k]^n (groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) 1) ≃ₗ[k]
       groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n :=
@@ -249,9 +257,9 @@ def groupHomologyPiMultiplicativeIntExteriorPowerEquiv (n : ℕ) :
     torusExteriorPowerEquiv k ι n ≪≫ₗ
     (piCircleSingularHomologyIsoGroupHomology k ι n).toLinearEquiv
 
-/-- The equivalence `TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv` sends
-`a₁ ∧ ⋯ ∧ aₙ` to the class corresponding to the Pontryagin product, in the homology of the torus
-`ι → S¹`, of the classes corresponding to the `aᵢ`. -/
+/-- The equivalence {name}`TauCeti.groupHomologyPiMultiplicativeIntExteriorPowerEquiv` sends
+$`a_1 \land \cdots \land a_n` to the class corresponding to the Pontryagin product, in the homology
+of the torus $`\iota \to S^1`, of the classes corresponding to the $`a_i`. -/
 @[simp]
 theorem groupHomologyPiMultiplicativeIntExteriorPowerEquiv_ιMulti (n : ℕ)
     (v : Fin n → groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) 1) :
@@ -261,15 +269,16 @@ theorem groupHomologyPiMultiplicativeIntExteriorPowerEquiv_ιMulti (n : ℕ)
           ((piCircleSingularHomologyIsoGroupHomology k ι 1).inv.hom ∘ v)) := by
   simp [groupHomologyPiMultiplicativeIntExteriorPowerEquiv]
 
-/-- **The group homology of `ℤ^ι` is free**: for every commutative ring `k` and finite `ι`,
-`Hₙ(ℤ^ι, k)` with trivial coefficients `k` is a free `k`-module, since it is the homology of a
-torus. -/
+/-- *The group homology of $`\mathbb{Z}^{\iota}` is free*: for every commutative ring {lean}`k` and
+finite {lean}`ι`, $`H_n(\mathbb{Z}^{\iota}, k)` with trivial coefficients {lean}`k` is a free
+{lean}`k`-module, since it is the homology of a torus. -/
 instance free_groupHomology_pi_multiplicative_int (n : ℕ) :
     Module.Free k (groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n) :=
   .of_equiv (piCircleSingularHomologyIsoGroupHomology k ι n).toLinearEquiv
 
-/-- For every commutative ring `k` and finite `ι`, `Hₙ(ℤ^ι, k)` with trivial coefficients `k` is a
-finitely generated `k`-module, since it is the homology of a torus. -/
+/-- For every commutative ring {lean}`k` and finite {lean}`ι`, $`H_n(\mathbb{Z}^{\iota}, k)` with
+trivial coefficients {lean}`k` is a finitely generated {lean}`k`-module, since it is the homology of
+a torus. -/
 instance finite_groupHomology_pi_multiplicative_int (n : ℕ) :
     Module.Finite k (groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n) := by
   rcases subsingleton_or_nontrivial k with hk | _
@@ -277,9 +286,9 @@ instance finite_groupHomology_pi_multiplicative_int (n : ℕ) :
     infer_instance
   · exact .equiv (piCircleSingularHomologyIsoGroupHomology k ι n).toLinearEquiv
 
-/-- **The rank of the group homology of `ℤ^ι`**: over a nontrivial commutative ring `k`,
-`rank Hₙ(ℤ^ι, k) = (card ι choose n)` with trivial coefficients `k`, as for the homology of a
-torus. -/
+/-- *The rank of the group homology of $`\mathbb{Z}^{\iota}`*: over a nontrivial commutative ring
+{lean}`k`, $`\operatorname{rank} H_n(\mathbb{Z}^{\iota}, k) = \binom{\operatorname{card} \iota}{n}`
+with trivial coefficients {lean}`k`, as for the homology of a torus. -/
 @[simp]
 theorem finrank_groupHomology_pi_multiplicative_int [Nontrivial k] (n : ℕ) :
     Module.finrank k (groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n) =
@@ -288,8 +297,8 @@ theorem finrank_groupHomology_pi_multiplicative_int [Nontrivial k] (n : ℕ) :
     finrank_singularHomology_pi_circle, ModuleCat.finrank_tensorUnit, mul_one]
 
 variable {ι} in
-/-- **The group homology of `ℤ^ι` vanishes above degree `card ι`**, with trivial coefficients in
-any commutative ring `k`. -/
+/-- *The group homology of $`\mathbb{Z}^{\iota}` vanishes above degree
+$`\operatorname{card} \iota`*, with trivial coefficients in any commutative ring {lean}`k`. -/
 theorem isZero_groupHomology_pi_multiplicative_int {n : ℕ} (hn : Nat.card ι < n) :
     IsZero (groupHomology (Rep.trivial k (ι → Multiplicative ℤ) k) n) := by
   rcases subsingleton_or_nontrivial k with hk | hk

@@ -8,63 +8,68 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Fibration.CellFiber
 public import TauCeti.AlgebraicTopology.Cohomology.Point
 public import TauCeti.Topology.CWComplex.Classical.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrations over even cells with fibres of even cohomology
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta
-`Xⁿ = skeletonLT C (n + 1)`, and let `M` be a module over a ring `R`. Suppose that `C` has no
-cells of odd dimension, and that the fibre `Fⱼ = p⁻¹(χⱼ(0))` over the centre of every cell has no
-cohomology in odd degrees. Then the cohomology of `p⁻¹(Xⁿ)` relative to `p⁻¹(Xⁿ⁻¹)`, which is
-`∏ⱼ Hq(Fⱼ; M)` in degree `q + n` (`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`),
-vanishes in every odd degree
-(`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`): either `n` is odd and
-there are no `n`-cells, or `n` is even and `q` is odd.
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`, and let $`M` be a module over a ring $`R`.
+Suppose that $`C` has no cells of odd dimension, and that the fibre $`F_j = p^{-1}(\chi_j(0))` over
+the centre of every cell has no cohomology in odd degrees. Then the cohomology of $`p^{-1}(X^n)`
+relative to $`p^{-1}(X^{n-1})`, which is $`\prod_j H^q(F_j; M)` in degree $`q + n`
+({name}`TauCeti.TopCat.preimageSkeletonPairSingularCohomologyIsoPi`), vanishes in every odd degree
+({forward}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`): either $`n` is
+odd and there are no $`n`-cells, or $`n` is even and $`q` is odd.
 
-By the exact sequence of the pair `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, the restriction
-`Hᵐ(p⁻¹(Xⁿ); M) ⟶ Hᵐ(p⁻¹(Xⁿ⁻¹); M)` is therefore surjective in every even degree `m`
-(`TauCeti.TopCat.epi_singularCohomologyMap_preimageSkeletonPair_map_of_even`), and so is the
-restriction between any two stages of the filtration
-(`TauCeti.TopCat.epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even`). If moreover
-the preimage of the base `D` has no odd cohomology, as when `D` is empty, then neither has any
-stage `p⁻¹(skeletonLT C n)` (`TauCeti.TopCat.isZero_singularCohomology_preimage_skeletonLT_of_odd`).
+By the exact sequence of the pair $`(p^{-1}(X^n), p^{-1}(X^{n-1}))`, the restriction
+$`H^m(p^{-1}(X^n); M) \longrightarrow H^m(p^{-1}(X^{n-1}); M)` is therefore surjective in every even
+degree $`m` ({forward}`TauCeti.TopCat.epi_singularCohomologyMap_preimageSkeletonPair_map_of_even`),
+and so is the restriction between any two stages of the filtration
+({forward}`TauCeti.TopCat.epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even`). If
+moreover the preimage of the base $`D` has no odd cohomology, as when $`D` is empty, then neither
+has any stage $`p^{-1}(\operatorname{skeletonLT}(C, n))`
+({forward}`TauCeti.TopCat.isZero_singularCohomology_preimage_skeletonLT_of_odd`).
 
-Over a finite-dimensional CW complex `B`, the stage `p⁻¹(skeletonLT univ n)` is all of `E` for
-every large `n`, since then `skeletonLT univ n` is all of `B`
-(`TauCeti.exists_skeletonLT_eq_complex`), and is then isomorphic to `E` through the inclusion
-(`TopCat.Hom.preimageIsoOfEqUniv`). So if `B` has no cells of odd
-dimension and the fibre over the centre of every cell has no odd cohomology, then `E` has no
-cohomology in odd degrees (`TauCeti.TopCat.isZero_singularCohomology_of_evenCells_of_odd`). If
-moreover `B` has exactly one zero-cell, the zero-skeleton is a point `b` and restriction
-`Hᵐ(E; M) ⟶ Hᵐ(p⁻¹(b); M)` to the fibre over it is surjective in every degree `m`
-(`TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`).
+Over a finite-dimensional CW complex $`B`, the stage
+$`p^{-1}(\operatorname{skeletonLT}(\operatorname{univ}, n))` is all of $`E` for every large $`n`,
+since then $`\operatorname{skeletonLT}(\operatorname{univ}, n)` is all of $`B`
+({name}`TauCeti.exists_skeletonLT_eq_complex`), and is then isomorphic to $`E` through the inclusion
+({name}`TopCat.Hom.preimageIsoOfEqUniv`). So if $`B` has no cells of odd dimension and the fibre
+over the centre of every cell has no odd cohomology, then $`E` has no cohomology in odd degrees
+({forward}`TauCeti.TopCat.isZero_singularCohomology_of_evenCells_of_odd`). If moreover $`B` has
+exactly one zero-cell, the zero-skeleton is a point $`b` and restriction
+$`H^m(E; M) \longrightarrow H^m(p^{-1}(b); M)` to the fibre over it is surjective in every degree
+$`m` ({forward}`TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`).
 
-In the language of the cohomological Serre spectral sequence, the first page is concentrated in
-even total degrees, so the spectral sequence degenerates and every class of a fibre is the
-restriction of a class of the total space. The argument here uses only the exact sequences of the
-pairs of consecutive stages. It applies to the finite Borel constructions of a torus, whose bases
-`(CPⁿ)^ι` have cells in even dimensions only, and it is the input of equivariant formality for
-torus spaces without odd cohomology.
+In the language of the cohomological Serre spectral sequence, the first page is concentrated in even
+total degrees, so the spectral sequence degenerates and every class of a fibre is the restriction of
+a class of the total space. The argument here uses only the exact sequences of the pairs of
+consecutive stages. It applies to the finite Borel constructions of a torus, whose bases
+$`(\mathrm{CP}^n)^{\iota}` have cells in even dimensions only, and it is the input of equivariant
+formality for torus spaces without odd cohomology.
 
 ## Main results
 
-* `TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`: the relative cohomology
-  of consecutive stages vanishes in odd degrees.
-* `TauCeti.TopCat.epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even`: restriction
-  between stages is surjective in even degrees.
-* `TauCeti.TopCat.isZero_singularCohomology_preimage_skeletonLT_of_odd`: the stages have no odd
-  cohomology.
-* `TauCeti.TopCat.isZero_singularCohomology_of_evenCells_of_odd`: over a finite-dimensional CW
-  complex with no odd cells, the total space has no odd cohomology.
-* `TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`: if moreover the base has one
-  zero-cell, restriction to the fibre over it is surjective in every degree.
+* {forward}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`: the relative
+  cohomology of consecutive stages vanishes in odd degrees.
+* {forward}`TauCeti.TopCat.epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even`:
+  restriction between stages is surjective in even degrees.
+* {forward}`TauCeti.TopCat.isZero_singularCohomology_preimage_skeletonLT_of_odd`: the stages have no
+  odd cohomology.
+* {forward}`TauCeti.TopCat.isZero_singularCohomology_of_evenCells_of_odd`: over a finite-dimensional
+  CW complex with no odd cells, the total space has no odd cohomology.
+* {forward}`TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`: if moreover the base has
+  one zero-cell, restriction to the fibre over it is surjective in every degree.
 
 ## References
 
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (fibrations with cohomology in even degrees only).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 5.1.
 -/
 
@@ -85,9 +90,9 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelC
   [Linear k (ModuleCat.{u} R)] (M : ModuleCat.{u} R)
 
 include hp in
-/-- **Consecutive stages over even cells have no odd relative cohomology.** If the relative CW
-complex `C` has no cells of odd dimension and the fibre over the centre of every cell has no odd
-cohomology, then `Hᵐ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M) = 0` for every odd `m`. -/
+/-- *Consecutive stages over even cells have no odd relative cohomology.* If the relative CW complex
+{lean}`C` has no cells of odd dimension and the fibre over the centre of every cell has no odd
+cohomology, then $`H^m(p^{-1}(X^n), p^{-1}(X^{n-1}); M) = 0` for every odd {lean}`m`. -/
 theorem isZero_singularCohomology_preimageSkeletonPair_of_odd
     (hcell : ∀ n, Odd n → IsEmpty (cell C n))
     (hfib : ∀ n (j : cell C n) q, Odd q →
@@ -109,10 +114,10 @@ theorem isZero_singularCohomology_preimageSkeletonPair_of_odd
     · exact (hcell n hn).elim j
 
 include hp in
-/-- **Restriction between consecutive stages over even cells is surjective in even degrees.**
-Under the hypotheses of
-`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, the restriction
-`Hᵐ(p⁻¹(Xⁿ); M) ⟶ Hᵐ(p⁻¹(Xⁿ⁻¹); M)` is surjective for every even `m`. -/
+/-- *Restriction between consecutive stages over even cells is surjective in even degrees.* Under
+the hypotheses of {name}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, the
+restriction $`H^m(p^{-1}(X^n); M) \longrightarrow H^m(p^{-1}(X^{n-1}); M)` is surjective for every
+even {lean}`m`. -/
 theorem epi_singularCohomologyMap_preimageSkeletonPair_map_of_even
     (hcell : ∀ n, Odd n → IsEmpty (cell C n))
     (hfib : ∀ n (j : cell C n) q, Odd q →
@@ -125,10 +130,11 @@ theorem epi_singularCohomologyMap_preimageSkeletonPair_map_of_even
       hm.add_one).eq_of_tgt _ _)
 
 include hp in
-/-- **Restriction between stages over even cells is surjective in even degrees.** Under the
-hypotheses of `TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, for `a ≤ b`
-the restriction `Hᵐ(p⁻¹(skeletonLT C b); M) ⟶ Hᵐ(p⁻¹(skeletonLT C a); M)` is surjective for
-every even `m`. -/
+/-- *Restriction between stages over even cells is surjective in even degrees.* Under the hypotheses
+of {name}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, for $`a \le b` the
+restriction
+$`H^m(p^{-1}(\operatorname{skeletonLT}(C, b)); M) \longrightarrow H^m(p^{-1}(\operatorname{skeletonLT}(C, a)); M)`
+is surjective for every even {lean}`m`. -/
 theorem epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even
     (hcell : ∀ n, Odd n → IsEmpty (cell C n))
     (hfib : ∀ n (j : cell C n) q, Odd q →
@@ -165,10 +171,11 @@ theorem epi_singularCohomologyMap_inclusion_preimage_skeletonLT_of_even
     infer_instance
 
 include hp in
-/-- **Stages over even cells have no odd cohomology.** Under the hypotheses of
-`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, if the preimage of the
-base `D` has no odd cohomology, as when `D` is empty, then `Hᵐ(p⁻¹(skeletonLT C n); M) = 0` for
-every `n` and every odd `m`. -/
+/-- *Stages over even cells have no odd cohomology.* Under the hypotheses of
+{name}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`, if the preimage of the
+base {lean}`D` has no odd cohomology, as when {lean}`D` is empty, then
+$`H^m(p^{-1}(\operatorname{skeletonLT}(C, n)); M) = 0` for every {lean}`n` and every odd {lean}`m`.
+-/
 theorem isZero_singularCohomology_preimage_skeletonLT_of_odd
     (hcell : ∀ n, Odd n → IsEmpty (cell C n))
     (hfib : ∀ n (j : cell C n) q, Odd q →
@@ -195,10 +202,10 @@ section Univ
 variable [CWComplex (univ : Set B)] [RelCWComplex.FiniteDimensional (univ : Set B)]
 
 include hp in
-/-- **The total space over even cells has no odd cohomology.** Let `p : E ⟶ B` be a Serre
-fibration over a finite-dimensional CW complex `B` without cells of odd dimension, and suppose that
-the fibre over the centre of every cell has no odd cohomology. Then `Hᵐ(E; M) = 0` for every odd
-`m`. -/
+/-- *The total space over even cells has no odd cohomology.* Let $`p : E \longrightarrow B` be a
+Serre fibration over a finite-dimensional CW complex {lean}`B` without cells of odd dimension, and
+suppose that the fibre over the centre of every cell has no odd cohomology. Then $`H^m(E; M) = 0`
+for every odd {lean}`m`. -/
 theorem isZero_singularCohomology_of_evenCells_of_odd
     (hcell : ∀ n, Odd n → IsEmpty (cell (univ : Set B) n))
     (hfib : ∀ n (j : cell (univ : Set B) n) q, Odd q →
@@ -217,11 +224,11 @@ theorem isZero_singularCohomology_of_evenCells_of_odd
     (asIso (_root_.TopCat.singularCohomologyMap (p.preimageIsoOfEqUniv hE).hom m))
 
 include hp in
-/-- **Every fibre class over a zero-cell extends to the total space.** Let `p : E ⟶ B` be a Serre
-fibration over a finite-dimensional CW complex `B` with one zero-cell `j` and no cells of odd
-dimension, and suppose that the fibre over the centre of every cell has no odd cohomology. Then
-restriction `Hᵐ(E; M) ⟶ Hᵐ(p⁻¹(b); M)` to the fibre over the point `b = χⱼ(0)` of the zero-cell is
-surjective in every degree `m`. -/
+/-- *Every fibre class over a zero-cell extends to the total space.* Let $`p : E \longrightarrow B`
+be a Serre fibration over a finite-dimensional CW complex {lean}`B` with one zero-cell {lean}`j` and
+no cells of odd dimension, and suppose that the fibre over the centre of every cell has no odd
+cohomology. Then restriction $`H^m(E; M) \longrightarrow H^m(p^{-1}(b); M)` to the fibre over the
+point $`b = \chi_j(0)` of the zero-cell is surjective in every degree {lean}`m`. -/
 theorem epi_singularCohomologyMap_fiberι_of_evenCells [Subsingleton (cell (univ : Set B) 0)]
     (hcell : ∀ n, Odd n → IsEmpty (cell (univ : Set B) n))
     (hfib : ∀ n (j : cell (univ : Set B) n) q, Odd q →

@@ -11,63 +11,70 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.PowerTorsion
 public import TauCeti.AlgebraicTopology.Homotopy.ModTwoVanishing
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.AlgebraicTopology.Homotopy.Relative.CellDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy groups of `Sⁿ⁺¹ ∪_f Dⁿ⁺²` (Moore spaces)
+# Homotopy groups of $`S^{n+1} \cup_f D^{n+2}` (Moore spaces)
 
-Attaching an `(n + 2)`-cell to the sphere `Sⁿ⁺¹` along a map `f : Sⁿ⁺¹ → Sⁿ⁺¹` gives the space
-`X = Sⁿ⁺¹ ∪_f Dⁿ⁺²` (`TauCeti.sphereMappingCone f`), a CW complex with one cell in each of the
-dimensions `0`, `n + 1` and `n + 2`. When `f` has degree `m ≠ 0` it is the Moore space
-`M(ℤ/m, n + 1)`, whose homology is computed in
-`TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Homology`. This file computes its homotopy
-groups up to degree `n + 1`, and bounds the torsion of the higher ones.
+Attaching an $`(n + 2)`-cell to the sphere $`S^{n+1}` along a map $`f : S^{n+1} \to S^{n+1}` gives
+the space $`X = S^{n+1} \cup_f D^{n+2}` ({name}`TauCeti.sphereMappingCone` of $`f`), a CW complex
+with one cell in each of the dimensions $`0`, $`n + 1` and $`n + 2`. When $`f` has degree $`m \ne 0`
+it is the Moore space $`M(\mathbb{Z}/m, n + 1)`, whose homology is computed in
+{module}`TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Homology`. This file computes its
+homotopy groups up to degree $`n + 1`, and bounds the torsion of the higher ones.
 
-* **Connectivity.** The `n`-skeleton of `X` is the point of its single `0`-cell, so by cellular
-  approximation (Hatcher, Corollary 4.12) every homotopy group `πₖ(X, x)` with `k ≤ n` is trivial,
-  at every base point (`TauCeti.subsingleton_homotopyGroup_sphereMappingCone`). In particular `X`
-  is path connected (`TauCeti.pathConnectedSpace_sphereMappingCone`), and simply connected for
-  `n ≥ 1` (`TauCeti.simplyConnectedSpace_sphereMappingCone`).
-* **The homotopy group in degree `n + 1`.** For `n ≥ 1` the Hurewicz theorem identifies
-  `π_{n+1}(X)` with `H_{n+1}(X; ℤ) ≅ ℤ/m`. Writing the sphere as `Sⁿ⁺²`, for `f : Sⁿ⁺² → Sⁿ⁺²` of
-  integral degree `m`, this is `π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³) ≅ ℤ/m`
-  (`TauCeti.sphereMappingConeHomotopyGroupAddEquiv`).
-* **Power torsion.** For `n ≥ 1`, `X` is simply connected and its positive-degree integral homology
-  is killed by `m`, so by Serre's Hurewicz theorem modulo a class every homotopy group of `X` is
-  annihilated by a power of `m`
-  (`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`). For `m ≠ 0` these are torsion
-  groups (`TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`).
-* **Mod-two vanishing.** If the degree of `f` with coefficients in `𝔽₂` is odd, then `X` has the
-  mod-two homology of a point, and for `n ≥ 1` it is simply connected, so Serre's mod-two vanishing
-  theorem (`TauCeti.isUniquelyTwoDivisible_homotopyGroup_of_subsingleton_singularHomology`) makes
-  every higher homotopy group of `X` uniquely two-divisible
-  (`TauCeti.isUniquelyTwoDivisible_homotopyGroup_sphereMappingCone`).
+* *Connectivity.* The $`n`-skeleton of $`X` is the point of its single $`0`-cell, so by cellular
+  approximation (Hatcher, Corollary 4.12) every homotopy group $`\pi_k(X, x)` with $`k \le n` is
+  trivial, at every base point ({forward}`TauCeti.subsingleton_homotopyGroup_sphereMappingCone`). In
+  particular $`X` is path connected ({forward}`TauCeti.pathConnectedSpace_sphereMappingCone`), and
+  simply connected for $`n \ge 1` ({forward}`TauCeti.simplyConnectedSpace_sphereMappingCone`).
+* *The homotopy group in degree $`n + 1`.* For $`n \ge 1` the Hurewicz theorem identifies
+  $`\pi_{n+1}(X)` with $`H_{n+1}(X; \mathbb{Z}) \cong \mathbb{Z}/m`. Writing the sphere as
+  $`S^{n+2}`, for $`f : S^{n+2} \to S^{n+2}` of integral degree $`m`, this is
+  $`\pi_{n+2}(S^{n+2} \cup_f D^{n+3}) \cong \mathbb{Z}/m`
+  ({forward}`TauCeti.sphereMappingConeHomotopyGroupAddEquiv`).
+* *Power torsion.* For $`n \ge 1`, $`X` is simply connected and its positive-degree integral
+  homology is killed by $`m`, so by Serre's Hurewicz theorem modulo a class every homotopy group of
+  $`X` is annihilated by a power of $`m`
+  ({forward}`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`). For $`m \ne 0` these are
+  torsion groups ({forward}`TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`).
+* *Mod-two vanishing.* If the degree of $`f` with coefficients in $`\mathbb{F}_2` is odd, then $`X`
+  has the mod-two homology of a point, and for $`n \ge 1` it is simply connected, so Serre's mod-two
+  vanishing theorem
+  ({name}`TauCeti.isUniquelyTwoDivisible_homotopyGroup_of_subsingleton_singularHomology`) makes
+  every higher homotopy group of $`X` uniquely two-divisible
+  ({forward}`TauCeti.isUniquelyTwoDivisible_homotopyGroup_sphereMappingCone`).
 
-For the Moore space `M(ℤ/3, 2) = S² ∪_f D³`, with `f` of degree `3`, this says that `M(ℤ/3, 2)` is
-simply connected, that `π₂(M(ℤ/3, 2)) ≅ ℤ/3`, and that every `πᵢ(M(ℤ/3, 2))`, `i ≥ 2`, is
-uniquely two-divisible, although `M(ℤ/3, 2)` does not have the integral homology of a point. The
-sphere `S²` itself, with `π₂(S²) ≅ ℤ`, shows that the hypothesis on mod-two homology cannot be
-dropped (`TauCeti.not_isUniquelyTwoDivisible_homotopyGroup_sphere`).
+For the Moore space $`M(\mathbb{Z}/3, 2) = S^2 \cup_f D^3`, with $`f` of degree $`3`, this says that
+$`M(\mathbb{Z}/3, 2)` is simply connected, that $`\pi_2(M(\mathbb{Z}/3, 2)) \cong \mathbb{Z}/3`, and
+that every $`\pi_i(M(\mathbb{Z}/3, 2))`, $`i \ge 2`, is uniquely two-divisible, although
+$`M(\mathbb{Z}/3, 2)` does not have the integral homology of a point. The sphere $`S^2` itself, with
+$`\pi_2(S^2) \cong \mathbb{Z}`, shows that the hypothesis on mod-two homology cannot be dropped
+({name}`TauCeti.not_isUniquelyTwoDivisible_homotopyGroup_sphere`).
 
 ## Main results
 
-* `TauCeti.subsingleton_homotopyGroup_sphereMappingCone`: `πₖ(Sⁿ⁺¹ ∪_f Dⁿ⁺², x)` is trivial for
-  `k ≤ n`.
-* `TauCeti.pathConnectedSpace_sphereMappingCone`, `TauCeti.simplyConnectedSpace_sphereMappingCone`:
-  the space is path connected, and simply connected for `n ≥ 1`.
-* `TauCeti.sphereMappingConeHomotopyGroupAddEquiv`: `π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³) ≅ ℤ/m` for `f` of
-  degree `m`.
-* `TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`,
-  `TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`: for `f` of degree `m`, the higher
-  homotopy groups of `Sⁿ⁺² ∪_f Dⁿ⁺³` are annihilated by powers of `m`, so they are torsion groups
-  for `m ≠ 0`.
-* `TauCeti.isUniquelyTwoDivisible_homotopyGroup_sphereMappingCone`: for `f` of odd degree mod two,
-  the higher homotopy groups of `Sⁿ⁺² ∪_f Dⁿ⁺³` are uniquely two-divisible.
+* {forward}`TauCeti.subsingleton_homotopyGroup_sphereMappingCone`:
+  $`\pi_k(S^{n+1} \cup_f D^{n+2}, x)` is trivial for $`k \le n`.
+* {forward}`TauCeti.pathConnectedSpace_sphereMappingCone`,
+  {forward}`TauCeti.simplyConnectedSpace_sphereMappingCone`: the space is path connected, and simply
+  connected for $`n \ge 1`.
+* {forward}`TauCeti.sphereMappingConeHomotopyGroupAddEquiv`:
+  $`\pi_{n+2}(S^{n+2} \cup_f D^{n+3}) \cong \mathbb{Z}/m` for $`f` of degree $`m`.
+* {forward}`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`,
+  {forward}`TauCeti.isMulTorsion_homotopyGroup_sphereMappingCone`: for $`f` of degree $`m`, the
+  higher homotopy groups of $`S^{n+2} \cup_f D^{n+3}` are annihilated by powers of $`m`, so they are
+  torsion groups for $`m \ne 0`.
+* {forward}`TauCeti.isUniquelyTwoDivisible_homotopyGroup_sphereMappingCone`: for $`f` of odd degree
+  mod two, the higher homotopy groups of $`S^{n+2} \cup_f D^{n+3}` are uniquely two-divisible.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12, and Section 4.2, Theorem 4.32 (the Hurewicz theorem).
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294, Chapter III, Theorem 1.
 -/
 
@@ -91,10 +98,11 @@ variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1)
   (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1, sphere (0 : EuclideanSpace ℝ ι) 1))
 
 include h in
-/-- **The mapping cone `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is `n`-connected.** For every map `f : Sⁿ⁺¹ → Sⁿ⁺¹`, the
-homotopy group `πₖ(Sⁿ⁺¹ ∪_f Dⁿ⁺², x)` is trivial for `k ≤ n`, at every base point `x`: the CW
-complex `Sⁿ⁺¹ ∪_f Dⁿ⁺²` has a single `0`-cell and no cells in the dimensions `1, …, n`
-(`TauCeti.subsingleton_homotopyGroup_of_isEmpty_cell`). -/
+/-- *The mapping cone $`S^{n+1} \cup_f D^{n+2}` is {lean}`n`-connected.* For every map
+$`f : S^{n+1} \to S^{n+1}`, the homotopy group $`\pi_k(S^{n+1} \cup_f D^{n+2}, x)` is trivial for
+$`k \le n`, at every base point {lean}`x`: the CW complex $`S^{n+1} \cup_f D^{n+2}` has a single
+$`0`-cell and no cells in the dimensions $`1, \ldots, n`
+({name}`TauCeti.subsingleton_homotopyGroup_of_isEmpty_cell`). -/
 theorem subsingleton_homotopyGroup_sphereMappingCone {k : ℕ} (hk : k ≤ n)
     (x : sphereMappingCone f) : Subsingleton (π_ k (sphereMappingCone f) x) :=
   letI := sphereMappingConeCWComplex h le_rfl f
@@ -105,15 +113,17 @@ theorem subsingleton_homotopyGroup_sphereMappingCone {k : ℕ} (hk : k ≤ n)
     (by simpa using hk) x
 
 include h in
-/-- **The mapping cone `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is path connected**, for every `n` and every map `f`: it has
-a single `0`-cell. -/
+/-- *The mapping cone $`S^{n+1} \cup_f D^{n+2}` is path connected*, for every {lean}`n` and every
+map {lean}`f`: it has a single $`0`-cell. -/
 theorem pathConnectedSpace_sphereMappingCone : PathConnectedSpace (sphereMappingCone f) :=
   letI := sphereMappingConeCWComplex h le_rfl f
   letI := uniqueCellZeroSphereMappingConeCWComplex h le_rfl f n.succ_ne_zero
   pathConnectedSpace_of_unique_cell_zero _
 
 include h in
-/-- **The mapping cone `Sⁿ⁺¹ ∪_f Dⁿ⁺²` is simply connected for `n ≥ 1`**, for every map `f`. -/
+/-- *The mapping cone $`S^{n+1} \cup_f D^{n+2}` is simply connected for $`n \ge 1`*, for every map
+{lean}`f`.
+-/
 theorem simplyConnectedSpace_sphereMappingCone (hn : n ≠ 0) :
     SimplyConnectedSpace (sphereMappingCone f) := by
   have := pathConnectedSpace_sphereMappingCone h f
@@ -125,7 +135,7 @@ theorem simplyConnectedSpace_sphereMappingCone (hn : n ≠ 0) :
 
 end Connectivity
 
-/-! ### The homotopy group `π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³)` -/
+/-! ### The homotopy group $`\pi_{n+2}(S^{n+2} \cup_f D^{n+3})` -/
 
 section Hurewicz
 
@@ -139,21 +149,24 @@ variable {ι : Type} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1 + 1
     m • (reducedSingularHomologySphereIso (ModuleCat.of ℤ ℤ) b).inv)
 
 include h in
-/-- **`π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³) ≅ ℤ/m`.** For `f : Sⁿ⁺² → Sⁿ⁺²` of degree `m`, in the sense that
-`f` sends the standard generator of `H_redₙ₊₂(Sⁿ⁺²; ℤ)` to `m` times the generator determined by
-the orthonormal basis `b`, `π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³, x) ≅ ℤ/m` at every base point `x`. It is the
-Hurewicz isomorphism (`HomotopyGroup.hurewiczAddEquiv`) of the `(n + 1)`-connected space
-`Sⁿ⁺² ∪_f Dⁿ⁺³`, followed by `H_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³; ℤ) ≅ ℤ/m`
-(`TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`). For `|m| ≥ 2` this is the first
-nontrivial homotopy group of the Moore space `M(ℤ/m, n + 2)`. -/
+/-- *$`\pi_{n+2}(S^{n+2} \cup_f D^{n+3}) \cong \mathbb{Z}/m`.* For $`f : S^{n+2} \to S^{n+2}` of
+degree {lean}`m`, in the sense that {lean}`f` sends the standard generator of
+$`H^{\mathrm{red}}_{n+2}(S^{n+2}; \mathbb{Z})` to {lean}`m` times the generator determined by the
+orthonormal basis {lean}`b`, $`\pi_{n+2}(S^{n+2} \cup_f D^{n+3}, x) \cong \mathbb{Z}/m` at every
+base point {lean}`x`. It is the Hurewicz isomorphism ({name}`HomotopyGroup.hurewiczAddEquiv`) of the
+$`(n + 1)`-connected space $`S^{n+2} \cup_f D^{n+3}`, followed by
+$`H_{n+2}(S^{n+2} \cup_f D^{n+3}; \mathbb{Z}) \cong \mathbb{Z}/m`
+({name}`TauCeti.sphereMappingConeSingularHomologyIntLinearEquiv`). For $`|m| \ge 2` this is the
+first nontrivial homotopy group of the Moore space $`M(\mathbb{Z}/m, n + 2)`. -/
 def sphereMappingConeHomotopyGroupAddEquiv (x : sphereMappingCone f) :
     Additive (π_ (n + 2) (sphereMappingCone f) x) ≃+ ZMod m.natAbs :=
   (HomotopyGroup.hurewiczAddEquiv fun _ hk ↦
     subsingleton_homotopyGroup_sphereMappingCone h f (by omega) x).trans
     (sphereMappingConeSingularHomologyIntLinearEquiv h f b hf).toAddEquiv
 
-/-- The isomorphism `π_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³) ≅ ℤ/m` reads the image of a homotopy class under the
-integral Hurewicz homomorphism in `H_{n+2}(Sⁿ⁺² ∪_f Dⁿ⁺³; ℤ) ≅ ℤ/m`. -/
+/-- The isomorphism $`\pi_{n+2}(S^{n+2} \cup_f D^{n+3}) \cong \mathbb{Z}/m` reads the image of a
+homotopy class under the integral Hurewicz homomorphism in
+$`H_{n+2}(S^{n+2} \cup_f D^{n+3}; \mathbb{Z}) \cong \mathbb{Z}/m`. -/
 @[simp]
 theorem sphereMappingConeHomotopyGroupAddEquiv_apply (x : sphereMappingCone f)
     (a : Additive (π_ (n + 2) (sphereMappingCone f) x)) :
@@ -165,12 +178,13 @@ theorem sphereMappingConeHomotopyGroupAddEquiv_apply (x : sphereMappingCone f)
   rfl
 
 include h hf in
-/-- **The homotopy groups of `Sⁿ⁺² ∪_f Dⁿ⁺³` are annihilated by powers of the degree.** For
-`f : Sⁿ⁺² → Sⁿ⁺²` of degree `m`, every homotopy group `π_{j+2}(Sⁿ⁺² ∪_f Dⁿ⁺³, x)` is annihilated
-by some power of `m`. The space is simply connected and its positive-degree integral homology is
-killed by `m` (`TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`), so this is Serre's
-Hurewicz theorem modulo the groups annihilated by a power of `m`
-(`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`). -/
+/-- *The homotopy groups of $`S^{n+2} \cup_f D^{n+3}` are annihilated by powers of the degree.* For
+$`f : S^{n+2} \to S^{n+2}` of degree {lean}`m`, every homotopy group
+$`\pi_{j+2}(S^{n+2} \cup_f D^{n+3}, x)` is annihilated by some power of {lean}`m`. The space is
+simply connected and its positive-degree integral homology is killed by {lean}`m`
+({name}`TauCeti.zsmul_eq_zero_sphereMappingCone_singularHomology`), so this is Serre's Hurewicz
+theorem modulo the groups annihilated by a power of {lean}`m`
+({name}`TauCeti.isKilledBySomePower_homotopyGroup_of_isKilledBySomePower_singularHomology`). -/
 theorem isKilledBySomePower_homotopyGroup_sphereMappingCone (x : sphereMappingCone f) (j : ℕ) :
     AddCommGrpCat.isKilledBySomePower m.natAbs
       (AddCommGrpCat.of (Additive (π_ (j + 2) (sphereMappingCone f) x))) := by
@@ -185,11 +199,11 @@ theorem isKilledBySomePower_homotopyGroup_sphereMappingCone (x : sphereMappingCo
     zsmul_eq_zero_sphereMappingCone_singularHomology h ℤ f b hf hi z, zsmul_zero]
 
 include h hf in
-/-- **The homotopy groups of the Moore space `M(ℤ/m, n + 2)` are torsion groups.** For
-`f : Sⁿ⁺² → Sⁿ⁺²` of degree `m ≠ 0`, every homotopy group `π_{j+2}(Sⁿ⁺² ∪_f Dⁿ⁺³, x)` is a torsion
-group, annihilated by a power of `m`
-(`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`). For `m = 0` the space has the
-homology of `Sⁿ⁺² ∨ Sⁿ⁺³`, and `π_{n+2} ≅ ℤ` is not torsion. -/
+/-- *The homotopy groups of the Moore space $`M(\mathbb{Z}/m, n + 2)` are torsion groups.* For
+$`f : S^{n+2} \to S^{n+2}` of degree $`m \ne 0`, every homotopy group
+$`\pi_{j+2}(S^{n+2} \cup_f D^{n+3}, x)` is a torsion group, annihilated by a power of {lean}`m`
+({name}`TauCeti.isKilledBySomePower_homotopyGroup_sphereMappingCone`). For $`m = 0` the space has
+the homology of $`S^{n+2} \lor S^{n+3}`, and $`\pi_{n+2} \cong \mathbb{Z}` is not torsion. -/
 theorem isMulTorsion_homotopyGroup_sphereMappingCone (hm : m ≠ 0) (x : sphereMappingCone f)
     (j : ℕ) : IsMulTorsion (π_ (j + 2) (sphereMappingCone f) x) :=
   fun a ↦ isOfFinAddOrder_ofMul_iff.1 ((AddCommGrpCat.prop_isTorsion_iff _).1
@@ -213,11 +227,12 @@ variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1 +
     m • (reducedSingularHomologySphereIso (ModuleCat.of k k) b).inv)
 
 include h e hf in
-/-- **The higher homotopy groups of `Sⁿ⁺² ∪_f Dⁿ⁺³` are uniquely two-divisible for `f` of odd
-degree.** Let `f : Sⁿ⁺² → Sⁿ⁺²` have odd degree `m` with coefficients in a ring
-`k ≃+* ZMod 2`. Then `Sⁿ⁺² ∪_f Dⁿ⁺³` is simply connected and has the mod-two homology of a point,
-so by Serre's mod-two vanishing theorem every homotopy group `π_{j+2}(Sⁿ⁺² ∪_f Dⁿ⁺³, x)` is
-uniquely two-divisible. For `n = 0` and `f` of degree `3` this is the Moore space `M(ℤ/3, 2)`. -/
+/-- *The higher homotopy groups of $`S^{n+2} \cup_f D^{n+3}` are uniquely two-divisible for
+{lean}`f` of odd degree.* Let $`f : S^{n+2} \to S^{n+2}` have odd degree {lean}`m` with coefficients
+in a ring {lean}`k ≃+* ZMod 2`. Then $`S^{n+2} \cup_f D^{n+3}` is simply connected and has the
+mod-two homology of a point, so by Serre's mod-two vanishing theorem every homotopy group
+$`\pi_{j+2}(S^{n+2} \cup_f D^{n+3}, x)` is uniquely two-divisible. For $`n = 0` and {lean}`f` of
+degree $`3` this is the Moore space $`M(\mathbb{Z}/3, 2)`. -/
 theorem isUniquelyTwoDivisible_homotopyGroup_sphereMappingCone (hm : Odd m)
     (x : sphereMappingCone f) (j : ℕ) :
     IsUniquelyTwoDivisible (Additive (π_ (j + 2) (sphereMappingCone f) x)) := by

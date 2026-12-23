@@ -8,50 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Additivity
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
 public import TauCeti.CategoryTheory.Limits.Shapes.Products.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of relative cohomology with values in a local system
 
-Let `(Xᵢ, Aᵢ)` be a family of topological pairs, with disjoint union
-`∐ᵢ (Xᵢ, Aᵢ) = (Σ i, Xᵢ, Σ i, Aᵢ)` (`TopPair.sigma`), and let `L` be a local coefficient system
-on `Σ i, Xᵢ`. The relative cochains of the disjoint union with values in `L` are the product of the
-relative cochains of the summands with values in the restricted systems
-(`TopPair.isLimitFanDirectCochainComplex`), the projections being the pullbacks along the summand
-inclusions of pairs (`TopPair.directCochainComplexMap`). Since products of modules are exact, the
-same holds for relative cohomology in every degree (`TopPair.isLimitFanDirectCohomology`):
+Let $`(X_i, A_i)` be a family of topological pairs, with disjoint union
+$`\coprod_i (X_i, A_i) = (\Sigma i, X_i, \Sigma i, A_i)` ({name}`TopPair.sigma`), and let $`L` be a
+local coefficient system on $`\Sigma i, X_i`. The relative cochains of the disjoint union with
+values in $`L` are the product of the relative cochains of the summands with values in the
+restricted systems ({forward}`TopPair.isLimitFanDirectCochainComplex`), the projections being the
+pullbacks along the summand inclusions of pairs ({name}`TopPair.directCochainComplexMap`). Since
+products of modules are exact, the same holds for relative cohomology in every degree
+({forward}`TopPair.isLimitFanDirectCohomology`):
 
-`Hⁿ(Σ i, Xᵢ, Σ i, Aᵢ; L) ≅ ∏ᵢ Hⁿ(Xᵢ, Aᵢ; L|Xᵢ)`.
+$`H^n(\Sigma i, X_i, \Sigma i, A_i; L) \cong \prod_i H^n(X_i, A_i; L|_{X_i})`.
 
-No hypothesis is placed on the fibres of `L`. These are the cochains with values in `L` itself
-(`TopPair.directCochainComplex`), not in its dual. The relative cochains of a pair are the kernel
-of the restriction from the cochains of the ambient space to those of the subspace, and kernels
-commute with products (`TauCeti.isLimitFanMkKernelFork`); so additivity passes from the absolute
-cochains of the ambient spaces and of the subspaces
-(`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`) to relative cochains. On the
-subspaces, the restriction of `L` to `Aᵢ` agrees with the pullback of `L|Σ i, Aᵢ` only up to the
-canonical comparison `TopPair.subspaceSystemPullbackIso`, which the projections
-`TopPair.directSubspaceCochainComplexMap` retain.
+No hypothesis is placed on the fibres of $`L`. These are the cochains with values in $`L` itself
+({name}`TopPair.directCochainComplex`), not in its dual. The relative cochains of a pair are the
+kernel of the restriction from the cochains of the ambient space to those of the subspace, and
+kernels commute with products ({name}`TauCeti.isLimitFanMkKernelFork`); so additivity passes from
+the absolute cochains of the ambient spaces and of the subspaces
+({name}`TauCeti.LocalCoefficientSystem.isLimitFanCochainComplex`) to relative cochains. On the
+subspaces, the restriction of $`L` to $`A_i` agrees with the pullback of $`L|\Sigma i, A_i` only up
+to the canonical comparison {name}`TopPair.subspaceSystemPullbackIso`, which the projections
+{name}`TopPair.directSubspaceCochainComplexMap` retain.
 
-The characteristic maps of the `n`-cells of a CW complex form a map of pairs from a disjoint union
-of disc pairs `(Dⁿ, Sⁿ⁻¹)` to the skeletal pair `(Xⁿ, Xⁿ⁻¹)`. Additivity splits the relative
-cohomology of that disjoint union into one factor per cell, which is one of the inputs for reading
-the cellular cochains with values in a local system (`TauCeti.directCellularCochainComplex`) as a
-product over the cells. This is the cohomological counterpart of
-`TopPair.isColimitCofanTwistedHomology`.
+The characteristic maps of the $`n`-cells of a CW complex form a map of pairs from a disjoint union
+of disc pairs $`(D^n, S^{n-1})` to the skeletal pair $`(X^n, X^{n-1})`. Additivity splits the
+relative cohomology of that disjoint union into one factor per cell, which is one of the inputs for
+reading the cellular cochains with values in a local system
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCochainComplex`)
+as a product over the cells. This is the cohomological counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Additivity.Relative")}`TopPair.isColimitCofanTwistedHomology`.
 
 ## Main declarations
 
-* `TopPair.isLimitFanDirectSubspaceCochainComplex`: the cochains of the subspace of a disjoint
-  union of pairs are the product of the cochains of the subspaces of the summands.
-* `TopPair.isLimitFanDirectCochainComplex`: relative cochains of a disjoint union of pairs are the
-  product of the relative cochains of the summands.
-* `TopPair.isLimitFanDirectCohomology`: relative cohomology of a disjoint union of pairs is the
-  product of the relative cohomologies of the summands.
+* {forward}`TopPair.isLimitFanDirectSubspaceCochainComplex`: the cochains of the subspace of a
+  disjoint union of pairs are the product of the cochains of the subspaces of the summands.
+* {forward}`TopPair.isLimitFanDirectCochainComplex`: relative cochains of a disjoint union of pairs
+  are the product of the relative cochains of the summands.
+* {forward}`TopPair.isLimitFanDirectCohomology`: relative cohomology of a disjoint union of pairs is
+  the product of the relative cohomologies of the summands.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, Section 3.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, Section 3.
 -/
 
 public section
@@ -67,9 +72,9 @@ namespace TopPair
 variable {R : Type u} [Ring R] {ι : Type v} (P : ι → TopPair.{v})
   (L : LocalCoefficientSystem.{u, v, max v w} R (sigma P).fst)
 
-/-- The cochains of the subspace `Σ i, Aᵢ` of a disjoint union of pairs, with values in the
-restriction of `L`, are the product of the cochains of the subspaces `Aᵢ` with values in the
-restrictions of `L|Xᵢ`. The projections are the pullbacks of cochains of the subspaces along the
+/-- The cochains of the subspace $`\Sigma i, A_i` of a disjoint union of pairs, with values in the
+restriction of {lean}`L`, are the product of the cochains of the subspaces $`A_i` with values in the
+restrictions of $`L|X_i`. The projections are the pullbacks of cochains of the subspaces along the
 summand inclusions, which include the canonical comparison of restricted systems. -/
 def isLimitFanDirectSubspaceCochainComplex :
     IsLimit (Fan.mk ((sigma P).subspaceSystem L).cochainComplex
@@ -92,8 +97,8 @@ def isLimitFanDirectSubspaceCochainComplex :
     Iso.refl_hom, Category.id_comp]
   exact (directSubspaceCochainComplexMap_def (sigmaι P i.as) L).symm
 
-/-- **Additivity of relative cochains with values in a local system.** The relative cochains of a
-disjoint union of pairs with values in `L` are the product of the relative cochains of the
+/-- *Additivity of relative cochains with values in a local system.* The relative cochains of a
+disjoint union of pairs with values in {lean}`L` are the product of the relative cochains of the
 summands with values in the restricted systems. The projections are the pullbacks along the
 summand inclusions of pairs. -/
 def isLimitFanDirectCochainComplex :
@@ -108,8 +113,8 @@ def isLimitFanDirectCochainComplex :
     ((sigma P).isLimitKernelForkDirectCochainComplexι L) _
     (fun i ↦ directCochainComplexMap_comp_directCochainComplexι (sigmaι P i) L)
 
-/-- **Additivity of relative cohomology with values in a local system.** In every degree, the
-relative cohomology of a disjoint union of pairs with values in `L` is the product of the relative
+/-- *Additivity of relative cohomology with values in a local system.* In every degree, the relative
+cohomology of a disjoint union of pairs with values in {lean}`L` is the product of the relative
 cohomologies of the summands with values in the restricted systems. The projections are the maps
 induced by the summand inclusions of pairs. -/
 def isLimitFanDirectCohomology (n : ℕ) :

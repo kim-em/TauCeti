@@ -9,47 +9,54 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Acyclic
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered chains of Milnor's countable join as a projective resolution
 
-A group `G` acts on the simplices of the countable join `indexedJoin fun _ : ℕ => G` by
-translating the labels of their vertices, and this action commutes with taking faces
-(`TauCeti.face_smul_universalGSpace`). So the ordered simplicial chains of the countable join,
-indexed by the cells of `universalGSpace G` and oriented by increasing index as its CW structure
-is, form a chain complex of permutation representations of `G`
-(`TauCeti.universalGSpaceChainComplex`). Forgetting the action gives back the ordered simplicial
-chain complex (`TauCeti.universalGSpaceChainComplexForget₂Iso`).
+A group $`G` acts on the simplices of the countable join
+{forward_lean (ns := TauCeti)}`indexedJoin fun _ : ℕ => G` by translating the labels of their
+vertices, and this action commutes with taking faces ({name}`TauCeti.face_smul_universalGSpace`). So
+the ordered simplicial chains of the countable join, indexed by the cells of
+{forward_lean (ns := TauCeti)}`universalGSpace G` and oriented by increasing index as its CW
+structure is, form a chain complex of permutation representations of $`G`
+({forward}`TauCeti.universalGSpaceChainComplex`). Forgetting the action gives back the ordered
+simplicial chain complex ({forward}`TauCeti.universalGSpaceChainComplexForget₂Iso`).
 
-The action on simplices is free, so each term is a free representation, with basis one simplex
-in each orbit (`TauCeti.ofMulActionIsoFree`), and in particular projective. The sum of the
-coefficients of a `0`-chain is an augmentation onto the trivial representation
-(`TauCeti.universalGSpaceAugmentation`), and it is a quasi-isomorphism because the augmented
-ordered chain complex of the countable join is exact
-(`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`). Together these make
-the ordered chains of the countable join a projective resolution of the trivial representation
-(`TauCeti.universalGSpaceResolution`). It is the topological counterpart of Mathlib's standard
-resolution `Rep.standardResolution`; on underlying complexes of modules,
-`TauCeti.universalGSpaceToStandardComplex` maps the former to the latter.
+The action on simplices is free, so each term is a free representation, with basis one simplex in
+each orbit ({name}`TauCeti.ofMulActionIsoFree`), and in particular projective. The sum of the
+coefficients of a $`0`-chain is an augmentation onto the trivial representation
+({forward}`TauCeti.universalGSpaceAugmentation`), and it is a quasi-isomorphism because the
+augmented ordered chain complex of the countable join is exact
+({name}`TauCeti.quasiIso_orderedSimplicialChainComplexAugmentation_indexedJoin`). Together these
+make the ordered chains of the countable join a projective resolution of the trivial representation
+({forward}`TauCeti.universalGSpaceResolution`). It is the topological counterpart of Mathlib's
+standard resolution
+{name (scope := "Mathlib.RepresentationTheory.Homological.Resolution")}`Rep.standardResolution`; on
+underlying complexes of modules,
+{name (scope := "TauCeti.AlgebraicTopology.ClassifyingSpace.StandardComplex")}`TauCeti.universalGSpaceToStandardComplex`
+maps the former to the latter.
 
 ## Main definitions
 
-* `TauCeti.universalGSpaceChainComplex`: the ordered chain complex of the countable join, as a
-  chain complex of permutation representations of `G`.
-* `TauCeti.universalGSpaceAugmentation`: its augmentation onto the trivial representation.
-* `TauCeti.universalGSpaceResolution`: the resulting projective resolution of the trivial
+* {forward}`TauCeti.universalGSpaceChainComplex`: the ordered chain complex of the countable join,
+  as a chain complex of permutation representations of $`G`.
+* {forward}`TauCeti.universalGSpaceAugmentation`: its augmentation onto the trivial representation.
+* {forward}`TauCeti.universalGSpaceResolution`: the resulting projective resolution of the trivial
   representation.
 
 ## Main results
 
-* `TauCeti.universalGSpaceChainComplexForget₂Iso`: forgetting the action gives the ordered
+* {forward}`TauCeti.universalGSpaceChainComplexForget₂Iso`: forgetting the action gives the ordered
   simplicial chain complex of the countable join.
-* `TauCeti.quasiIso_universalGSpaceAugmentation`: the augmentation is a quasi-isomorphism.
+* {forward}`TauCeti.quasiIso_universalGSpaceAugmentation`: the augmentation is a quasi-isomorphism.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter I, Sections 4 and 5.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter I, Sections 4 and 5.
 -/
 
 public section
@@ -77,7 +84,7 @@ private lemma boundary_comp_lmapDomain_smul (n : ℕ) (g : G) :
   simp
 
 /-- The ordered simplicial boundary of the countable join, as a morphism between the permutation
-representations of `G` on its simplices of consecutive dimensions. -/
+representations of {lean}`G` on its simplices of consecutive dimensions. -/
 def universalGSpaceBoundary (n : ℕ) :
     Rep.ofMulAction k G ((indexedJoin fun _ : ℕ => G).RealizationCell (n + 1)) ⟶
       Rep.ofMulAction k G ((indexedJoin fun _ : ℕ => G).RealizationCell n) :=
@@ -107,9 +114,9 @@ theorem universalGSpaceBoundary_comp_coeff (n : ℕ) :
   ext x
   simp [universalGSpaceBoundary]
 
-/-- **The ordered chains of the countable join as a complex of representations.** In degree `n`
-it is the permutation representation of `G` on the `n`-simplices of the countable join, which
-are the `n`-cells of `universalGSpace G`, and its differential is the alternating simplicial
+/-- *The ordered chains of the countable join as a complex of representations.* In degree $`n`
+it is the permutation representation of {lean}`G` on the $`n`-simplices of the countable join, which
+are the $`n`-cells of {lean}`universalGSpace G`, and its differential is the alternating simplicial
 boundary. -/
 -- The body is exposed so that its terms are permutation representations by definition, as for
 -- Mathlib's `Rep.standardComplex`; the statements below about its differential and augmentation
@@ -122,7 +129,7 @@ def universalGSpaceChainComplex : ChainComplex (Rep k G) ℕ :=
         simpa [universalGSpaceBoundary] using congr((MonoidAlgebra.coeffLinearEquiv k).symm
           ($(OrderedSimplicialChain.boundary_boundary k n) (MonoidAlgebra.coeffLinearEquiv k x)))
 
-/-- In degree `n` the complex is the permutation representation on the `n`-simplices. -/
+/-- In degree {lean}`n` the complex is the permutation representation on the {lean}`n`-simplices. -/
 @[simp]
 theorem universalGSpaceChainComplex_X (n : ℕ) :
     (universalGSpaceChainComplex k G).X n =
@@ -137,7 +144,7 @@ theorem universalGSpaceChainComplex_d (n : ℕ) :
     (fun n ↦ Rep.ofMulAction k G ((indexedJoin fun _ : ℕ => G).RealizationCell n))
     (universalGSpaceBoundary k G) n
 
-/-- **Forgetting the action gives the ordered simplicial chain complex** of the countable join;
+/-- *Forgetting the action gives the ordered simplicial chain complex* of the countable join;
 in each degree the isomorphism reads a vector of the permutation representation as its
 coefficients. -/
 def universalGSpaceChainComplexForget₂Iso :
@@ -172,7 +179,7 @@ theorem universalGSpaceChainComplexForget₂Iso_inv_f (n : ℕ) :
         (MonoidAlgebra.coeffLinearEquiv k).toModuleIso.inv :=
   (rfl)
 
-/-- The coefficient sum vanishes on boundaries of `1`-simplices. -/
+/-- The coefficient sum vanishes on boundaries of $`1`-simplices. -/
 private lemma universalGSpaceBoundary_comp_permutationAugmentation :
     universalGSpaceBoundary k G 0 ≫ permutationAugmentation k G _ = 0 :=
   Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun x ↦ by
@@ -182,8 +189,8 @@ private lemma universalGSpaceBoundary_comp_permutationAugmentation :
         (LinearMap.congr_fun (OrderedSimplicialChain.augmentation_comp_boundary k)
           (MonoidAlgebra.coeffLinearEquiv k x))
 
-/-- The **augmentation** of the ordered chains of the countable join: the chain map to the
-trivial representation, placed in degree `0`, that sums the coefficients of a `0`-chain. -/
+/-- The *augmentation* of the ordered chains of the countable join: the chain map to the
+trivial representation, placed in degree $`0`, that sums the coefficients of a $`0`-chain. -/
 def universalGSpaceAugmentation :
     universalGSpaceChainComplex k G ⟶
       (ChainComplex.single₀ (Rep k G)).obj (Rep.trivial k G k) :=
@@ -192,13 +199,13 @@ def universalGSpaceAugmentation :
       rw [universalGSpaceChainComplex_d]
       exact universalGSpaceBoundary_comp_permutationAugmentation k G⟩
 
-/-- In degree `0` the augmentation sums the coefficients. -/
+/-- In degree $`0` the augmentation sums the coefficients. -/
 @[simp]
 theorem universalGSpaceAugmentation_f_zero :
     (universalGSpaceAugmentation k G).f 0 = permutationAugmentation k G _ :=
   ChainComplex.toSingle₀Equiv_symm_apply_f_zero _ _
 
-/-- **The augmentation of the countable join is a quasi-isomorphism**: forgetting the action, it
+/-- *The augmentation of the countable join is a quasi-isomorphism*: forgetting the action, it
 is the augmentation of the ordered simplicial chain complex. -/
 instance quasiIso_universalGSpaceAugmentation : QuasiIso (universalGSpaceAugmentation k G) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _ (forget₂ _ (ModuleCat k)),
@@ -217,8 +224,8 @@ section Resolution
 
 variable (k : Type u) [CommRing k] (G : Type u) [Group G]
 
-/-- **The ordered chains of Milnor's countable join are a projective resolution** of the
-trivial representation of `G`: the terms are free over the group ring, because `G` acts freely
+/-- *The ordered chains of Milnor's countable join are a projective resolution* of the trivial
+representation of {lean}`G`: the terms are free over the group ring, because {lean}`G` acts freely
 on the simplices, and the augmentation is a quasi-isomorphism. -/
 -- The body is exposed, as for Mathlib's `standardResolution`, so that the complex of the
 -- resolution is the chain complex by definition: even stating `universalGSpaceResolution_π`
@@ -237,7 +244,7 @@ theorem universalGSpaceResolution_complex :
     (universalGSpaceResolution k G).complex = universalGSpaceChainComplex k G :=
   (rfl)
 
-/-- The augmentation of the resolution sums the coefficients of a `0`-chain. -/
+/-- The augmentation of the resolution sums the coefficients of a $`0`-chain. -/
 @[simp]
 theorem universalGSpaceResolution_π :
     (universalGSpaceResolution k G).π = universalGSpaceAugmentation k G :=

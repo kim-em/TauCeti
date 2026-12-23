@@ -10,36 +10,40 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Naturality
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Naturality
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ChangeOfGroups
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric naturality of the Milnor join resolution
 
 The identification of cellular chains of Milnor's join with its ordered-chain resolution
-intertwines the cellular maps of `MonoidHom.universalGSpaceMap` with the relabelling chain
+intertwines the cellular maps of {name}`MonoidHom.universalGSpaceMap` with the relabelling chain
 maps. In particular this holds for noninjective homomorphisms: indices distinguish the
 vertices within a simplex, so relabelling preserves dimension and orientation.
 
-Composing this identification with the explicit join-to-bar map gives a chain homotopy
-equivalence from geometric cellular chains to the underlying module complex of Mathlib's
-standard complex, whose forward map is natural in group homomorphisms.
-The cellular basis of a simplex maps to its increasing-index tuple of group labels,
-multiplied by the orientation unit `realizationChainScale` in that dimension.
+Composing this identification with the explicit join-to-bar map gives a chain homotopy equivalence
+from geometric cellular chains to the underlying module complex of Mathlib's standard complex, whose
+forward map is natural in group homomorphisms. The cellular basis of a simplex maps to its
+increasing-index tuple of group labels, multiplied by the orientation unit
+{forward_lean (ns := TauCeti)}`realizationChainScale` in that dimension.
 
 The geometric naturality square is the instance of
-`SimplicialMap.cellularChainComplexRealizationIso_hom_naturality` for the relabelling
-map `MonoidHom.universalGSpaceSimplicialMap`. Retaining the translation actions upgrades both
-the cellular-to-ordered isomorphism (`MonoidHom.universalGSpaceCellularComplexIso_hom_naturality`)
-and the cellular-to-bar homotopy equivalence
-(`MonoidHom.universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality`,
-`MonoidHom.universalGSpaceCellularRepStandardHomotopyEquivInvNaturalityHomotopy`) to naturality in
-`Rep k G`, identifying the topological cellular and algebraic standard computations of group
-homology and group cohomology compatibly with change of groups.
+{name (full := PreAbstractSimplicialComplex.SimplicialMap.cellularChainComplexRealizationIso_hom_naturality)}`SimplicialMap.cellularChainComplexRealizationIso_hom_naturality`
+for the relabelling map {name}`MonoidHom.universalGSpaceSimplicialMap`. Retaining the translation
+actions upgrades both the cellular-to-ordered isomorphism
+({forward}`MonoidHom.universalGSpaceCellularComplexIso_hom_naturality`) and the cellular-to-bar
+homotopy equivalence
+({forward}`MonoidHom.universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality`,
+{forward}`MonoidHom.universalGSpaceCellularRepStandardHomotopyEquivInvNaturalityHomotopy`) to
+naturality in {name}`Rep` over $`k` and $`G`, identifying the topological cellular and algebraic
+standard computations of group homology and group cohomology compatibly with change of groups.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapters I and III.
-* A. Hatcher, *Algebraic Topology*, Section 2.2.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapters I and III.
+* A. Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section
@@ -189,7 +193,7 @@ section Ring
 variable {k G H : Type u} [Ring k] [Group G] [Group H]
 
 /-- In each degree, the equivariant cellular-to-ordered representation isomorphism intertwines
-the cellular chain map of `universalGSpaceCellularMap` with simplex relabelling. -/
+the cellular chain map of {name}`universalGSpaceCellularMap` with simplex relabelling. -/
 @[reassoc]
 theorem universalGSpaceCellularRepIso_hom_naturality (φ : G →* H) (n : ℕ) :
     φ.universalGSpaceCellularChainHom (k := k) n ≫
@@ -208,7 +212,7 @@ theorem universalGSpaceCellularRepIso_hom_naturality (φ : G →* H) (n : ℕ) :
     universalGSpaceCellularChainLinearEquiv_cellularChainBasis,
     MulActionHom.toRepRes_hom_single]
 
-/-- Inverse form of `MonoidHom.universalGSpaceCellularRepIso_hom_naturality`. -/
+/-- Inverse form of {name}`MonoidHom.universalGSpaceCellularRepIso_hom_naturality`. -/
 @[reassoc]
 theorem universalGSpaceCellularRepIso_inv_naturality (φ : G →* H) (n : ℕ) :
     φ.universalGSpaceChainHom (k := k) n ≫
@@ -219,7 +223,7 @@ theorem universalGSpaceCellularRepIso_inv_naturality (φ : G →* H) (n : ℕ) :
     Iso.hom_inv_id, (Rep.resFunctor φ).map_id, Category.comp_id]
 
 /-- Equivariant geometric cellular chains and ordered join chains are naturally isomorphic in
-`Rep k G` along every group homomorphism. -/
+{lean}`Rep k G` along every group homomorphism. -/
 @[reassoc]
 theorem universalGSpaceCellularComplexIso_hom_naturality (φ : G →* H) :
     φ.universalGSpaceCellularChainMap (k := k) ≫
@@ -236,7 +240,7 @@ theorem universalGSpaceCellularComplexIso_hom_naturality (φ : G →* H) :
   exact congrArg (eqToHom (universalGSpaceCellularComplex_X k G n) ≫ ·)
     (φ.universalGSpaceCellularRepIso_hom_naturality n)
 
-/-- Inverse form of `MonoidHom.universalGSpaceCellularComplexIso_hom_naturality`. -/
+/-- Inverse form of {name}`MonoidHom.universalGSpaceCellularComplexIso_hom_naturality`. -/
 @[reassoc]
 theorem universalGSpaceCellularComplexIso_inv_naturality (φ : G →* H) :
     φ.universalGSpaceChainMap (k := k) ≫
@@ -248,7 +252,7 @@ theorem universalGSpaceCellularComplexIso_inv_naturality (φ : G →* H) :
     Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.comp_id]
 
 /-- The equivariant geometric cellular chain map commutes with the cellular augmentations into the
-degree-`0` trivial complexes. -/
+degree-$`0` trivial complexes. -/
 @[reassoc]
 theorem universalGSpaceCellularChainMap_comp_augmentation (φ : G →* H) :
     φ.universalGSpaceCellularChainMap (k := k) ≫
@@ -273,8 +277,8 @@ universe u
 variable (k : Type u) [CommRing k] (G : Type u) [Group G]
 
 /-- Forgetting the translation action expresses the forward map of
-`universalGSpaceCellularRepStandardHomotopyEquiv` via
-`universalGSpaceCellularStandardHomotopyEquiv`. -/
+{name}`universalGSpaceCellularRepStandardHomotopyEquiv` via
+{name}`universalGSpaceCellularStandardHomotopyEquiv`. -/
 @[reassoc]
 theorem map_universalGSpaceCellularRepStandardHomotopyEquiv_hom :
     ((forget₂ (_root_.Rep k G) (ModuleCat k)).mapHomologicalComplex _).map
@@ -288,8 +292,8 @@ theorem map_universalGSpaceCellularRepStandardHomotopyEquiv_hom :
     universalGSpaceCellularStandardHomotopyEquiv_hom]
 
 /-- Forgetting the translation action expresses the homotopy inverse of
-`universalGSpaceCellularRepStandardHomotopyEquiv` via
-`universalGSpaceCellularStandardHomotopyEquiv`. -/
+{name}`universalGSpaceCellularRepStandardHomotopyEquiv` via
+{name}`universalGSpaceCellularStandardHomotopyEquiv`. -/
 @[reassoc]
 theorem map_universalGSpaceCellularRepStandardHomotopyEquiv_inv :
     ((forget₂ (_root_.Rep k G) (ModuleCat k)).mapHomologicalComplex _).map
@@ -317,7 +321,8 @@ theorem groupHomologyIso_universalGSpaceCellularResolution_hom_comp_homologyMap
     (Rep.standardResolution k G) _
     (universalGSpaceCellularRepStandardHomotopyEquiv_hom_f_zero_comp_π k G) n
 
-/-- Inverse form of `groupHomologyIso_universalGSpaceCellularResolution_hom_comp_homologyMap`. -/
+/-- Inverse form of {name}`groupHomologyIso_universalGSpaceCellularResolution_hom_comp_homologyMap`.
+-/
 @[reassoc]
 theorem homologyMap_comp_groupHomologyIso_standardResolution_inv
     (A : Rep.{u} k G) (n : ℕ) :
@@ -347,7 +352,7 @@ theorem groupCohomologyIso_standardResolution_hom_comp_homologyMap
     (universalGSpaceCellularResolution k G) (Rep.standardResolution k G) _
     (universalGSpaceCellularRepStandardHomotopyEquiv_hom_f_zero_comp_π k G) n
 
-/-- Inverse form of `groupCohomologyIso_standardResolution_hom_comp_homologyMap`. -/
+/-- Inverse form of {name}`groupCohomologyIso_standardResolution_hom_comp_homologyMap`. -/
 @[reassoc]
 theorem homologyMap_comp_groupCohomologyIso_universalGSpaceCellularResolution_inv
     (A : Rep.{u} k G) (n : ℕ) :
@@ -369,10 +374,12 @@ universe u
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
 
-/-- **Equivariant geometric naturality of the Milnor-join-to-bar comparison.** For every group
-homomorphism `φ : G →* H`, the explicit comparison from geometric cellular chains of Milnor's join
-to Mathlib's standard resolution commutes strictly in `Rep k G` with the cellular chain map induced
-by `φ.universalGSpaceCellularMap` and the relabelling map `φ.standardComplexMap`. -/
+/-- *Equivariant geometric naturality of the Milnor-join-to-bar comparison.* For every group
+homomorphism {lean}`φ : G →* H`, the explicit comparison from geometric cellular chains of Milnor's
+join to Mathlib's standard resolution commutes strictly in {lean}`Rep k G` with the cellular chain
+map induced by {lean}`φ.universalGSpaceCellularMap` and the relabelling map
+{lean}`φ.standardComplexMap (k := k)`.
+-/
 @[reassoc]
 theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality (φ : G →* H) :
     φ.universalGSpaceCellularChainMap (k := k) ≫
@@ -384,9 +391,9 @@ theorem universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality (φ : G �
     φ.universalGSpaceCellularComplexIso_hom_naturality_assoc,
     φ.universalGSpaceChainComplexToStandardComplex_naturality, Category.assoc]
 
-/-- The homotopy inverse of `TauCeti.universalGSpaceCellularRepStandardHomotopyEquiv` commutes up
-to equivariant chain homotopy with the geometric cellular chain map of `universalGSpaceCellularMap`
-and the relabelling map on the standard resolution. -/
+/-- The homotopy inverse of {name}`TauCeti.universalGSpaceCellularRepStandardHomotopyEquiv` commutes
+up to equivariant chain homotopy with the geometric cellular chain map of
+{name}`universalGSpaceCellularMap` and the relabelling map on the standard resolution. -/
 def universalGSpaceCellularRepStandardHomotopyEquivInvNaturalityHomotopy (φ : G →* H) :
     Homotopy
       ((universalGSpaceCellularRepStandardHomotopyEquiv k G).inv ≫
@@ -404,8 +411,8 @@ def universalGSpaceCellularRepStandardHomotopyEquivInvNaturalityHomotopy (φ : G
         rw [Category.assoc, ← CategoryTheory.Functor.map_comp,
           ← universalGSpaceCellularRepStandardHomotopyEquiv_inv]
 
-/-- The equivariant geometric cellular chain map of `φ : G →* H`, viewed as a chain map on the
-projective resolution `universalGSpaceCellularResolution`. -/
+/-- The equivariant geometric cellular chain map of {lean}`φ : G →* H`, viewed as a chain map on the
+projective resolution {name}`universalGSpaceCellularResolution`. -/
 def universalGSpaceCellularResolutionMap (φ : G →* H) :
     (universalGSpaceCellularResolution k G).complex ⟶
       ((Rep.resFunctor φ).mapHomologicalComplex _).obj
@@ -414,8 +421,8 @@ def universalGSpaceCellularResolutionMap (φ : G →* H) :
     φ.universalGSpaceCellularChainMap ≫
     eqToHom (by rw [universalGSpaceCellularResolution_complex])
 
-/-- Unfolding `universalGSpaceCellularResolutionMap` in terms of `universalGSpaceCellularChainMap`
-and the canonical complex transports. -/
+/-- Unfolding {name}`universalGSpaceCellularResolutionMap` in terms of
+{name}`universalGSpaceCellularChainMap` and the canonical complex transports. -/
 theorem universalGSpaceCellularResolutionMap_def (φ : G →* H) :
     φ.universalGSpaceCellularResolutionMap (k := k) =
       eqToHom (universalGSpaceCellularResolution_complex k G) ≫
@@ -424,7 +431,7 @@ theorem universalGSpaceCellularResolutionMap_def (φ : G →* H) :
   (rfl)
 
 /-- The identity homomorphism induces the identity chain map on
-`universalGSpaceCellularResolution`. -/
+{name}`universalGSpaceCellularResolution`. -/
 @[simp]
 theorem universalGSpaceCellularResolutionMap_id :
     (MonoidHom.id G).universalGSpaceCellularResolutionMap (k := k) =
@@ -433,7 +440,7 @@ theorem universalGSpaceCellularResolutionMap_id :
   exact (congrArg (eqToHom _ ≫ ·) (Category.id_comp _)).trans
     ((eqToHom_trans _ _).trans (eqToHom_refl _ _))
 
-/-- Induced chain maps on `universalGSpaceCellularResolution` respect composition. -/
+/-- Induced chain maps on {name}`universalGSpaceCellularResolution` respect composition. -/
 @[simp]
 theorem universalGSpaceCellularResolutionMap_comp {K : Type u} [Group K]
     (ψ : H →* K) (φ : G →* H) :
@@ -446,8 +453,8 @@ theorem universalGSpaceCellularResolutionMap_comp {K : Type u} [Group K]
     Category.id_comp]
   exact congrArg (eqToHom _ ≫ ·) (Category.assoc _ _ _)
 
-/-- In degree `0`, `universalGSpaceCellularResolutionMap` commutes with the projective-resolution
-augmentations. -/
+/-- In degree $`0`, {name}`universalGSpaceCellularResolutionMap` commutes with the
+projective-resolution augmentations. -/
 @[reassoc]
 theorem universalGSpaceCellularResolutionMap_f_zero_comp_π (φ : G →* H) :
     (φ.universalGSpaceCellularResolutionMap (k := k)).f 0 ≫
@@ -464,8 +471,8 @@ theorem universalGSpaceCellularResolutionMap_f_zero_comp_π (φ : G →* H) :
   exact congrArg (fun t ↦ eqToHom _ ≫ (universalGSpaceCellularComplexIso k G).hom.f 0 ≫ t)
     φ.universalGSpaceChainMap_f_zero_comp_augmentation
 
-/-- `universalGSpaceCellularResolutionMap` commutes with the projective-resolution augmentations
-into the degree-`0` trivial complexes. -/
+/-- {name}`universalGSpaceCellularResolutionMap` commutes with the projective-resolution
+augmentations into the degree-$`0` trivial complexes. -/
 @[reassoc]
 theorem universalGSpaceCellularResolutionMap_comp_π (φ : G →* H) :
     φ.universalGSpaceCellularResolutionMap (k := k) ≫
@@ -482,7 +489,8 @@ theorem universalGSpaceCellularResolutionMap_comp_π (φ : G →* H) :
   exact φ.universalGSpaceCellularResolutionMap_f_zero_comp_π
 
 /-- On tensor-coinvariant chain complexes, the explicit cellular-to-bar comparison intertwines
-change of groups along `universalGSpaceCellularChainMap` and along `standardComplexMap`. -/
+change of groups along {name}`universalGSpaceCellularChainMap` and along {name}`standardComplexMap`.
+-/
 @[reassoc]
 theorem coinvariantsTensorChainMap_universalGSpaceCellularRepStandardHomotopyEquiv_hom
     {A : Rep.{u} k G} {B : Rep.{u} k H} (φ : G →* H) (ξ : A ⟶ Rep.res φ B) :
@@ -497,8 +505,8 @@ theorem coinvariantsTensorChainMap_universalGSpaceCellularRepStandardHomotopyEqu
     φ.universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality]
 
 /-- On equivariant cochain complexes, precomposition with the explicit cellular-to-bar comparison
-intertwines change of groups along `universalGSpaceCellularChainMap` and along
-`standardComplexMap`. -/
+intertwines change of groups along {name}`universalGSpaceCellularChainMap` and along
+{name}`standardComplexMap`. -/
 @[reassoc]
 theorem linearYonedaObjMap_universalGSpaceCellularRepStandardHomotopyEquiv_hom
     {A : Rep.{u} k H} {B : Rep.{u} k G} (φ : G →* H) (ξ : Rep.res φ A ⟶ B) :
@@ -512,10 +520,11 @@ theorem linearYonedaObjMap_universalGSpaceCellularRepStandardHomotopyEquiv_hom
     (Eq.trans ?_ (φ.linearYonedaObjMap_comp_linearYonedaFunctor_map _ _ _).symm)
   rw [φ.universalGSpaceCellularRepStandardHomotopyEquiv_hom_naturality]
 
-/-- **Group homology computed via the geometric cellular resolution of Milnor's join is natural in
-the group.** For every `φ : G →* H` and compatible coefficient map `ξ : A ⟶ Res(φ)(B)`,
-`groupHomologyIso` intertwines `groupHomology.map φ ξ` with the homology map induced on tensor
-coinvariants by `φ.universalGSpaceCellularResolutionMap`. -/
+/-- *Group homology computed via the geometric cellular resolution of Milnor's join is natural in
+the group.* For every {lean}`φ : G →* H` and compatible coefficient map
+$`\xi : A \longrightarrow \operatorname{Res}(\varphi)(B)`, {name}`groupHomologyIso` intertwines
+{lean}`groupHomology.map φ ξ` with the homology map induced on tensor coinvariants by
+{lean}`φ.universalGSpaceCellularResolutionMap (k := k)`. -/
 @[reassoc]
 theorem groupHomologyIso_universalGSpaceCellularResolution_hom_naturality
     {A : Rep.{u} k G} {B : Rep.{u} k H} (φ : G →* H) (ξ : A ⟶ Rep.res φ B) (n : ℕ) :
@@ -528,7 +537,8 @@ theorem groupHomologyIso_universalGSpaceCellularResolution_hom_naturality
     (universalGSpaceCellularResolution k H) φ.universalGSpaceCellularResolutionMap
     φ.universalGSpaceCellularResolutionMap_f_zero_comp_π n
 
-/-- Inverse form of `MonoidHom.groupHomologyIso_universalGSpaceCellularResolution_hom_naturality`.
+/-- Inverse form of
+{name}`MonoidHom.groupHomologyIso_universalGSpaceCellularResolution_hom_naturality`.
 -/
 @[reassoc]
 theorem groupHomologyIso_universalGSpaceCellularResolution_inv_naturality
@@ -542,10 +552,11 @@ theorem groupHomologyIso_universalGSpaceCellularResolution_inv_naturality
     (universalGSpaceCellularResolution k H) φ.universalGSpaceCellularResolutionMap
     φ.universalGSpaceCellularResolutionMap_f_zero_comp_π n
 
-/-- **Group cohomology computed via the geometric cellular resolution of Milnor's join is natural
-in the group.** For every `φ : G →* H` and compatible coefficient map `ξ : Res(φ)(A) ⟶ B`,
-`groupCohomologyIso` intertwines `groupCohomology.map φ ξ` with the cohomology map induced on
-equivariant cochains by `φ.universalGSpaceCellularResolutionMap`. -/
+/-- *Group cohomology computed via the geometric cellular resolution of Milnor's join is natural in
+the group.* For every {lean}`φ : G →* H` and compatible coefficient map
+$`\xi : \operatorname{Res}(\varphi)(A) \longrightarrow B`, {name}`groupCohomologyIso` intertwines
+{lean}`groupCohomology.map φ ξ` with the cohomology map induced on equivariant cochains by
+{lean}`φ.universalGSpaceCellularResolutionMap (k := k)`. -/
 @[reassoc]
 theorem groupCohomologyIso_universalGSpaceCellularResolution_inv_naturality
     {A : Rep.{u} k H} {B : Rep.{u} k G} (φ : G →* H) (ξ : Rep.res φ A ⟶ B) (n : ℕ) :
@@ -559,7 +570,7 @@ theorem groupCohomologyIso_universalGSpaceCellularResolution_inv_naturality
     φ.universalGSpaceCellularResolutionMap_f_zero_comp_π n
 
 /-- Forward form of
-`MonoidHom.groupCohomologyIso_universalGSpaceCellularResolution_inv_naturality`. -/
+{name}`MonoidHom.groupCohomologyIso_universalGSpaceCellularResolution_inv_naturality`. -/
 @[reassoc]
 theorem groupCohomologyIso_universalGSpaceCellularResolution_hom_naturality
     {A : Rep.{u} k H} {B : Rep.{u} k G} (φ : G →* H) (ξ : Rep.res φ A ⟶ B) (n : ℕ) :

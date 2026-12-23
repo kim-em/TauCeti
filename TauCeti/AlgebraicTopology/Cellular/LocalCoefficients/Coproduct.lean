@@ -9,60 +9,69 @@ public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Basic
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Chains
 public import TauCeti.AlgebraicTopology.Cellular.Boundary
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular chain group with local coefficients is a coproduct of fibres, one per cell
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ` and let `L` be a local coefficient system
-on `C`. The cellular chain group `Hₙ(Xⁿ, Xⁿ⁻¹; L)` (`TauCeti.twistedCellularChainGroup`) is the
-coproduct, over the `n`-cells `j`, of the fibres `L(χⱼ(0))` of `L` over the centres of the cells
-(`TauCeti.twistedCellularChainGroupIso`). It is the local-coefficient form of the decomposition
-`TauCeti.cellularChainGroupIso` of the cellular chain group into one copy of the coefficients per
-cell, and it is built from the same ingredients.
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n` and let $`L` be a local
+coefficient system on $`C`. The cellular chain group $`H_n(X^n, X^{n-1}; L)`
+({name}`TauCeti.twistedCellularChainGroup`) is the coproduct, over the $`n`-cells $`j`, of the
+fibres $`L(\chi_j(0))` of $`L` over the centres of the cells
+({forward}`TauCeti.twistedCellularChainGroupIso`). It is the local-coefficient form of the
+decomposition {name}`TauCeti.cellularChainGroupIso` of the cellular chain group into one copy of the
+coefficients per cell, and it is built from the same ingredients.
 
-The identification is induced by maps: on the summand of the cell `j`, the inverse is the
-identification `Hₙ(Dⁿ, Sⁿ⁻¹; χⱼ*L) ≅ L(χⱼ(0))` followed by the map induced by the characteristic map
-`χⱼ` (`TauCeti.ι_twistedCellularChainGroupIso_inv`). It combines four facts.
+The identification is induced by maps: on the summand of the cell $`j`, the inverse is the
+identification $`H_n(D^n, S^{n-1}; \chi_j^* L) \cong L(\chi_j(0))` followed by the map induced by
+the characteristic map $`\chi_j` ({forward}`TauCeti.ι_twistedCellularChainGroupIso_inv`). It
+combines four facts.
 
-* The characteristic maps identify `Hₙ(Xⁿ, Xⁿ⁻¹; L)` with the relative homology of the disjoint
-  union `∐ⱼ (Dⁿ, Sⁿ⁻¹)` of closed unit balls of the sup norm, with the pulled-back system
-  (`TauCeti.isIso_twistedHomologyMap_characteristicPairMap`).
+* The characteristic maps identify $`H_n(X^n, X^{n-1}; L)` with the relative homology of the
+  disjoint union $`\coprod_j (D^n, S^{n-1})` of closed unit balls of the sup norm, with the
+  pulled-back system ({name}`TauCeti.isIso_twistedHomologyMap_characteristicPairMap`).
 * That disjoint union is isomorphic, as a pair, to the disjoint union of copies of the Euclidean
-  disk pair (`TauCeti.sigmaDiskBoundaryPairIso`).
-* Relative twisted homology is additive (`TopPair.isColimitCofanTwistedHomology`).
+  disk pair ({name}`TauCeti.sigmaDiskBoundaryPairIso`).
+* Relative twisted homology is additive ({name}`TopPair.isColimitCofanTwistedHomology`).
 * On the Euclidean disk pair, a local system is constant, and transport along the straight-line
-  contraction onto the centre identifies `Hₙ(Dⁿ, Sⁿ⁻¹; L)` with `Hₙ(Dⁿ, Sⁿ⁻¹; L(0)) ≅ L(0)`
-  (`TauCeti.twistedHomologyDiskBoundaryPairIso`).
+  contraction onto the centre identifies $`H_n(D^n, S^{n-1}; L)` with
+  $`H_n(D^n, S^{n-1}; L(0)) \cong L(0)` ({name}`TauCeti.twistedHomologyDiskBoundaryPairIso`).
 
-For a fibration over a CW complex and the local system of fibre homology `b ↦ H_q(p⁻¹(b))`, the
-summand of the cell `j` is the homology of the fibre over its centre. The first page of the Serre
-spectral sequence is a coproduct of the same fibre homology groups, one per cell
-(`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma`).
+For a fibration over a CW complex and the local system of fibre homology
+$`b \mapsto H_q(p^{-1}(b))`, the summand of the cell $`j` is the homology of the fibre over its
+centre. The first page of the Serre spectral sequence is a coproduct of the same fibre homology
+groups, one per cell
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FirstPage")}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoSigma`).
 
 The coproduct can also be read directly through the characteristic maps, without identifying the
-summands: the maps `Hₙ(Dⁿ, Sⁿ⁻¹; χⱼ*L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` induced by the characteristic maps of the
-`n`-cells form a colimit cofan
-(`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`). In degree zero the disk is a
-point, and the legs are the classes of coefficients over the centres of the `0`-cells
-(`TauCeti.isColimitCofanιTwistedHomology₀ZeroCellCenter`).
+summands: the maps $`H_n(D^n, S^{n-1}; \chi_j^* L) \longrightarrow H_n(X^n, X^{n-1}; L)` induced by
+the characteristic maps of the $`n`-cells form a colimit cofan
+({forward}`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`). In degree zero the
+disk is a point, and the legs are the classes of coefficients over the centres of the $`0`-cells
+({forward}`TauCeti.isColimitCofanιTwistedHomology₀ZeroCellCenter`).
 
 ## Main definitions
 
-* `TauCeti.twistedCellularChainGroupIso`: `Hₙ(Xⁿ, Xⁿ⁻¹; L) ≅ ∐ⱼ L(χⱼ(0))`.
-* `TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`: the cellular chain group is
-  the coproduct of the relative homology of the disks of the cells, along the characteristic maps.
-* `TauCeti.isColimitCofanιTwistedHomology₀ZeroCellCenter`: `H₀(X⁰, X⁻¹; L)` is the coproduct of
-  the fibres of `L` over the centres of the `0`-cells, along the classes of coefficients.
+* {forward}`TauCeti.twistedCellularChainGroupIso`:
+  $`H_n(X^n, X^{n-1}; L) \cong \coprod_j L(\chi_j(0))`.
+* {forward}`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`: the cellular chain
+  group is the coproduct of the relative homology of the disks of the cells, along the
+  characteristic maps.
+* {forward}`TauCeti.isColimitCofanιTwistedHomology₀ZeroCellCenter`: $`H_0(X^0, X^{-1}; L)` is the
+  coproduct of the fibres of $`L` over the centres of the $`0`-cells, along the classes of
+  coefficients.
 
 ## Main results
 
-* `TauCeti.ι_twistedCellularChainGroupIso_inv`: the inverse on the summand of a cell is
+* {forward}`TauCeti.ι_twistedCellularChainGroupIso_inv`: the inverse on the summand of a cell is
   induced by its characteristic map.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Lemma 2.34, and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Lemma 2.34, and Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -78,10 +87,11 @@ namespace TauCeti
 variable {R : Type u} [Ring R] {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-- **The cellular chain group with local coefficients is a coproduct of fibres, one per cell**:
-`Hₙ(Xⁿ, Xⁿ⁻¹; L)` is the coproduct, over the `n`-cells `j`, of the fibres `L(χⱼ(0))` of `L` over
-the centres of the cells. On the summand of `j` the inverse is induced by the characteristic map of
-`j` (`TauCeti.ι_twistedCellularChainGroupIso_inv`). -/
+/-- *The cellular chain group with local coefficients is a coproduct of fibres, one per cell*:
+$`H_n(X^n, X^{n-1}; L)` is the coproduct, over the {lean}`n`-cells $`j`, of the fibres
+$`L(\chi_j(0))` of {lean}`L` over the centres of the cells. On the summand of $`j` the inverse is
+induced by the characteristic map of $`j` ({forward}`TauCeti.ι_twistedCellularChainGroupIso_inv`).
+-/
 def twistedCellularChainGroupIso (n : ℕ) :
     twistedCellularChainGroup C L n ≅
       ∐ fun j : cell C n ↦ L.obj (FundamentalGroupoid.mk
@@ -104,9 +114,11 @@ def twistedCellularChainGroupIso (n : ℕ) :
       eqToIso (congrArg (fun x ↦ L.obj (FundamentalGroupoid.mk x))
         (Subtype.ext (coe_characteristicPairMap_sigmaDiskBoundaryPairIso_diskCenter C n j)))
 
-/-- On the summand of the cell `j`, the inverse of `TauCeti.twistedCellularChainGroupIso` is
-the identification `L(χⱼ(0)) ≅ Hₙ(Dⁿ, Sⁿ⁻¹; χⱼ*L)` followed by the map induced by the
-characteristic map of `j`, read on the Euclidean disk pair. -/
+/-- On the summand of the cell {lean}`j`, the inverse of
+{name}`TauCeti.twistedCellularChainGroupIso` is the identification
+$`L(\chi_j(0)) \cong H_n(D^n, S^{n-1}; \chi_j^* L)` followed by the map induced by the
+characteristic map of {lean}`j`, read on the Euclidean disk pair.
+-/
 @[reassoc]
 lemma ι_twistedCellularChainGroupIso_inv (n : ℕ) (j : cell C n) :
     Sigma.ι (fun j : cell C n ↦ L.obj (FundamentalGroupoid.mk
@@ -133,9 +145,10 @@ lemma ι_twistedCellularChainGroupIso_inv (n : ℕ) (j : cell C n) :
 
 /-! ### The legs of the characteristic maps -/
 
-/-- **The cellular chain group with local coefficients is the coproduct of the contributions of
-the cells.** The characteristic maps `(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)` of the `n`-cells exhibit
-`Hₙ(Xⁿ, Xⁿ⁻¹; L)` as the coproduct of the `Hₙ(Dⁿ, Sⁿ⁻¹; χⱼ*L)`. -/
+/-- *The cellular chain group with local coefficients is the coproduct of the contributions of the
+cells.* The characteristic maps $`(D^n, S^{n-1}) \longrightarrow (X^n, X^{n-1})` of the
+{lean}`n`-cells exhibit $`H_n(X^n, X^{n-1}; L)` as the coproduct of the
+$`H_n(D^n, S^{n-1}; \chi_j^* L)`. -/
 def isColimitCofanTwistedHomologyMapCharacteristicCellPairMap (n : ℕ) :
     IsColimit (Cofan.mk (twistedCellularChainGroup C L n) fun j : cell C n ↦
       TopPair.twistedHomologyMap (characteristicCellPairMap C j)
@@ -179,8 +192,8 @@ def isColimitCofanTwistedHomologyMapCharacteristicCellPairMap (n : ℕ) :
       exact (TopPair.twistedHomologyMap_congr _
         (congrArg TopPair.Hom.fst (characteristicCellPairMap_def C j)) n).symm)
 
-/-- On the disk `D⁰`, a point, the class of a coefficient over the centre is an isomorphism onto
-the relative homology `H₀(D⁰, ∅; K)`. -/
+/-- On the disk $`D^0`, a point, the class of a coefficient over the centre is an isomorphism onto
+the relative homology $`H_0(D^0, \emptyset; K)`. -/
 private lemma isIso_ιTwistedHomology₀_comp_twistedHomologyπ_diskBoundaryPair_zero
     (K : LocalCoefficientSystem.{u, w, max w v} R (diskBoundaryPair.{w} 0).fst) :
     IsIso (LocalCoefficientSystem.ιTwistedHomology₀ K (diskCenter 0) ≫
@@ -192,9 +205,9 @@ private lemma isIso_ιTwistedHomology₀_comp_twistedHomologyπ_diskBoundaryPair
     (LocalCoefficientSystem.isColimitTwistedHomology₀Cocone K).isIso_ι_app_of_isTerminal _ hterm
   infer_instance
 
-/-- **The cellular chain group in degree zero with local coefficients is the coproduct of the
-fibres over the `0`-cells.** The classes of coefficients over the centres of the `0`-cells exhibit
-`H₀(X⁰, X⁻¹; L)` as the coproduct of the fibres of `L` over these centres. -/
+/-- *The cellular chain group in degree zero with local coefficients is the coproduct of the
+fibres over the $`0`-cells.* The classes of coefficients over the centres of the $`0`-cells exhibit
+$`H_0(X^0, X^{-1}; L)` as the coproduct of the fibres of {lean}`L` over these centres. -/
 def isColimitCofanιTwistedHomology₀ZeroCellCenter :
     IsColimit (Cofan.mk (twistedCellularChainGroup C L 0) fun k : cell C 0 ↦
       LocalCoefficientSystem.ιTwistedHomology₀ (skeletonSystem C L 1) (zeroCellCenter C k) ≫

@@ -10,37 +10,41 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Basis.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular incidence coefficients
 
-The cellular chain groups with coefficients in a ring have bases indexed by the actual cells.
-This file puts the cellular differential in those coordinates. Each boundary column is a
-finitely supported function on the cells in the preceding dimension, even for an infinite CW
-complex. The incidence coefficients reconstruct the differential, and consecutive columns
-satisfy the finite-sum relation expressing that its square is zero. In a degree with a single
-cell, the chain group is the coefficient ring itself (`TauCeti.cellularChainCoord`), and between
-two such degrees the differential is right multiplication by the incidence coefficient
-(`TauCeti.cellularChainCoord_d`).
+The cellular chain groups with coefficients in a ring have bases indexed by the actual cells. This
+file puts the cellular differential in those coordinates. Each boundary column is a finitely
+supported function on the cells in the preceding dimension, even for an infinite CW complex. The
+incidence coefficients reconstruct the differential, and consecutive columns satisfy the finite-sum
+relation expressing that its square is zero. In a degree with a single cell, the chain group is the
+coefficient ring itself ({forward}`TauCeti.cellularChainCoord`), and between two such degrees the
+differential is right multiplication by the incidence coefficient
+({forward}`TauCeti.cellularChainCoord_d`).
 
-The columns are also identified with the attaching maps: send the reduced fundamental class of
-the boundary sphere through the attaching map, pass to skeletal relative homology, and take
-cellular coordinates. This is the homological coefficient formula; identifying it with the
-geometric degree of a sphere map obtained by collapsing the other cells is a separate result.
-Before passing to relative homology, the range of the connecting morphism
-`Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` is spanned by these attaching spheres (`TauCeti.range_skeletonPairδ`).
-The bases use the disk and sphere generators of `cellularChainGroupIso`. The sphere generator
-in `reducedSingularHomologyTopCatSphereIso` is fixed by the ordered standard orthonormal basis,
-starting with the reduced degree-zero class `[-e₀] - [e₀]`. The disk generator maps to it under
-the connecting morphism, as expressed by
-`singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ`.
+The columns are also identified with the attaching maps: send the reduced fundamental class of the
+boundary sphere through the attaching map, pass to skeletal relative homology, and take cellular
+coordinates. This is the homological coefficient formula; identifying it with the geometric degree
+of a sphere map obtained by collapsing the other cells is a separate result. Before passing to
+relative homology, the range of the connecting morphism
+$`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` is spanned by these attaching spheres
+({forward}`TauCeti.range_skeletonPairδ`). The bases use the disk and sphere generators of
+{name (full := TauCeti.cellularChainGroupIso)}`cellularChainGroupIso`. The sphere generator in
+{name (full := TauCeti.reducedSingularHomologyTopCatSphereIso)}`reducedSingularHomologyTopCatSphereIso`
+is fixed by the ordered standard orthonormal basis, starting with the reduced degree-zero class
+$`[-e_0] - [e_0]`. The disk generator maps to it under the connecting morphism, as expressed by
+{name (full := TauCeti.singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ)}`singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ`.
 
 The coefficient ring and the ambient space lie in the same universe, as in Mathlib's exact
 coproduct interface for modules. No finite-cell or finite-dimensional hypothesis is imposed.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the cellular boundary formula.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the cellular boundary formula.
 -/
 
 public section
@@ -57,7 +61,7 @@ variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] (R : Type w) [Ring R]
 
 open scoped Classical in
-/-- The cellular basis over `R`: the vector of a cell is the image of the fundamental class
+/-- The cellular basis over {lean}`R`: the vector of a cell is the image of the fundamental class
 of its characteristic disk pair. -/
 def cellularChainBasis (n : ℕ) :
     Module.Basis (cell C n) R (cellularChainGroup C (ModuleCat.of R R) n : ModuleCat R) :=
@@ -73,7 +77,7 @@ lemma cellularChainBasis_repr (n : ℕ) :
         ModuleCat.coprodIsoDirectSum _).toLinearEquiv.trans
           (finsuppLEquivDirectSum R R (cell C n)).symm := (rfl)
 
-/-- A cellular basis vector is the image of `1` in its cell's coproduct summand. -/
+/-- A cellular basis vector is the image of $`1` in its cell's coproduct summand. -/
 @[simp]
 lemma cellularChainBasis_apply (n : ℕ) (j : cell C n) :
     cellularChainBasis C R n j =
@@ -88,8 +92,8 @@ lemma cellularChainBasis_apply (n : ℕ) (j : cell C n) :
     ModuleCat.ι_coprodIsoDirectSum_hom_apply (fun _ : cell C n ↦ ModuleCat.of R R) j,
     finsuppLEquivDirectSum_symm_lof]
 
-/-- The cellular basis vector of a cell is the image of the generator of `Hₙ(Dⁿ, Sⁿ⁻¹; R)` under
-the characteristic map of the cell. -/
+/-- The cellular basis vector of a cell is the image of the generator of $`H_n(D^n, S^{n-1}; R)`
+under the characteristic map of the cell. -/
 theorem cellularChainBasis_eq_singularHomologyMap_characteristicCellPairMap {n : ℕ}
     (j : cell C n) :
     cellularChainBasis C R n j = TopPair.singularHomologyMap (characteristicCellPairMap C j)
@@ -98,7 +102,7 @@ theorem cellularChainBasis_eq_singularHomologyMap_characteristicCellPairMap {n :
     ι_cellularChainGroupIso_inv_eq_singularHomologyMap_characteristicCellPairMap,
     ModuleCat.comp_apply]
 
-/-- The boundary column of an `(n + 1)`-cell, with finite support on the `n`-cells. -/
+/-- The boundary column of an $`(n + 1)`-cell, with finite support on the {lean}`n`-cells. -/
 def cellularBoundaryColumn (n : ℕ) (j : cell C (n + 1)) : cell C n →₀ R :=
   (cellularChainBasis C R n).repr
     (cellularDifferential C (ModuleCat.of R R) n (cellularChainBasis C R (n + 1) j))
@@ -110,8 +114,8 @@ lemma cellularBoundaryColumn_def (n : ℕ) (j : cell C (n + 1)) :
         (cellularDifferential C (ModuleCat.of R R) n
           (cellularChainBasis C R (n + 1) j)) := (rfl)
 
-/-- The incidence coefficient in row `i` and column `j` of the cellular differential. Over
-`ℤ` these are the integral cellular incidence numbers. -/
+/-- The incidence coefficient in row {lean}`i` and column {lean}`j` of the cellular differential.
+Over $`\mathbb{Z}` these are the integral cellular incidence numbers. -/
 def cellularIncidence (n : ℕ) (i : cell C n) (j : cell C (n + 1)) : R :=
   cellularBoundaryColumn C R n j i
 
@@ -126,7 +130,7 @@ lemma cellularIncidence_def (n : ℕ) (i : cell C n) (j : cell C (n + 1)) :
 lemma cellularBoundaryColumn_apply (n : ℕ) (i : cell C n) (j : cell C (n + 1)) :
     cellularBoundaryColumn C R n j i = cellularIncidence C R n i j := (rfl)
 
-/-- **The attaching-map formula in cellular coordinates.** A boundary column is obtained by
+/-- *The attaching-map formula in cellular coordinates.* A boundary column is obtained by
 sending the reduced sphere generator through the attaching map and into skeletal relative
 homology, then taking cellular coordinates. -/
 lemma cellularBoundaryColumn_eq_attaching (n : ℕ) (j : cell C (n + 1)) :
@@ -142,8 +146,8 @@ lemma cellularBoundaryColumn_eq_attaching (n : ℕ) (j : cell C (n + 1)) :
   exact ConcreteCategory.congr_hom
     (ι_cellularChainGroupIso_inv_comp_cellularDifferential C (ModuleCat.of R R) n j) 1
 
-/-- The connecting morphism `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` sends the basis vector of an
-`(n + 1)`-cell to the image of the reduced sphere generator under its attaching map. -/
+/-- The connecting morphism $`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` sends the basis vector
+of an $`(n + 1)`-cell to the image of the reduced sphere generator under its attaching map. -/
 lemma skeletonPairδ_cellularChainBasis (n : ℕ) (j : cell C (n + 1)) :
     skeletonPairδ C (ModuleCat.of R R) n (cellularChainBasis C R (n + 1) j) =
       SSet.homologyMap (TopCat.toSSet.map (cellAttachingMap j)) (ModuleCat.of R R) n
@@ -153,9 +157,9 @@ lemma skeletonPairδ_cellularChainBasis (n : ℕ) (j : cell C (n + 1)) :
   exact ConcreteCategory.congr_hom
     (ι_cellularChainGroupIso_inv_comp_skeletonPairδ C (ModuleCat.of R R) n j) 1
 
-/-- **The boundaries of the skeletal pair are spanned by the attaching spheres.** The range of
-the connecting morphism `Hₙ₊₁(Xⁿ⁺¹, Xⁿ) ⟶ Hₙ(Xⁿ)` is the submodule spanned by the images of the
-reduced sphere generator under the attaching maps of the `(n + 1)`-cells. -/
+/-- *The boundaries of the skeletal pair are spanned by the attaching spheres.* The range of the
+connecting morphism $`H_{n+1}(X^{n+1}, X^n) \longrightarrow H_n(X^n)` is the submodule spanned by
+the images of the reduced sphere generator under the attaching maps of the $`(n + 1)`-cells. -/
 theorem range_skeletonPairδ (n : ℕ) :
     LinearMap.range (skeletonPairδ C (ModuleCat.of R R) n).hom =
       Submodule.span R (Set.range fun j : cell C (n + 1) ↦
@@ -214,7 +218,7 @@ lemma cellularDifferential_eq_zero_iff (n : ℕ) :
     ext i
     exact h i j
 
-/-- The finite-support column formula for `d² = 0`. -/
+/-- The finite-support column formula for $`d^2 = 0`. -/
 lemma cellularBoundaryColumn_sum_smul (n : ℕ) (j : cell C (n + 2)) :
     (cellularBoundaryColumn C R (n + 1) j).sum
       (fun i a ↦ a • cellularBoundaryColumn C R n i) = 0 := by
@@ -237,13 +241,14 @@ section Subsingleton
 
 variable {n : ℕ} [Subsingleton (cell C n)]
 
-/-- In a degree `n` with a single cell `c`, the cellular chain group of `C` with coefficients in
-`R` is `R`, through the coordinate of `c`. -/
+/-- In a degree {lean}`n` with a single cell {lean}`c`, the cellular chain group of {lean}`C` with
+coefficients in {lean}`R` is {lean}`R`, through the coordinate of {lean}`c`. -/
 def cellularChainCoord (c : cell C n) : (cellularChainComplex C (ModuleCat.of R R)).X n ≃ₗ[R] R :=
   (eqToIso (cellularChainComplex_X C _ n)).toLinearEquiv ≪≫ₗ
     (cellularChainBasis C R n).repr ≪≫ₗ Finsupp.uniqueLinearEquiv R R c
 
-/-- The chain with coordinate `r` is `r` times the cellular basis vector of the unique cell. -/
+/-- The chain with coordinate {lean}`r` is {lean}`r` times the cellular basis vector of the unique
+cell. -/
 lemma cellularChainCoord_symm_apply (c : cell C n) (r : R) :
     (cellularChainCoord C R c).symm r =
       eqToHom (cellularChainComplex_X C (ModuleCat.of R R) n).symm
@@ -251,7 +256,7 @@ lemma cellularChainCoord_symm_apply (c : cell C n) (r : R) :
   apply (cellularChainCoord C R c).injective
   simp [cellularChainCoord]
 
-/-- The cellular basis vector of the unique cell has coordinate `1`. -/
+/-- The cellular basis vector of the unique cell has coordinate $`1`. -/
 lemma cellularChainCoord_cellularChainBasis (c : cell C n) :
     cellularChainCoord C R c
       (eqToHom (cellularChainComplex_X C (ModuleCat.of R R) n).symm
@@ -259,9 +264,9 @@ lemma cellularChainCoord_cellularChainBasis (c : cell C n) :
   rw [← one_smul R (cellularChainBasis C R n c), ← cellularChainCoord_symm_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- If `C` has a single cell `c` in degree `n` and a single cell `c'` in degree `n + 1`, then in
-the coordinates `cellularChainCoord` the cellular differential is right multiplication by the
-incidence coefficient of `c` in the boundary of `c'`. -/
+/-- If {lean}`C` has a single cell {lean}`c` in degree {lean}`n` and a single cell {lean}`c'` in
+degree $`n + 1`, then in the coordinates {name}`cellularChainCoord` the cellular differential is
+right multiplication by the incidence coefficient of {lean}`c` in the boundary of {lean}`c'`. -/
 lemma cellularChainCoord_d [Subsingleton (cell C (n + 1))] (c : cell C n) (c' : cell C (n + 1))
     (x : (cellularChainComplex C (ModuleCat.of R R)).X (n + 1)) :
     cellularChainCoord C R c ((cellularChainComplex C (ModuleCat.of R R)).d (n + 1) n x) =

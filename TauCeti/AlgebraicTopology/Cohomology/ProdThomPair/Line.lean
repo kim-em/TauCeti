@@ -11,58 +11,69 @@ public import TauCeti.AlgebraicTopology.Cohomology.Relative
 import TauCeti.AlgebraicTopology.Cohomology.Additivity.Basic
 import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 import TauCeti.AlgebraicTopology.Sphere.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the Thom pair of a product line bundle
 
-Let `B` be a topological space and `F` a real topological vector space of dimension one, given
-with a continuous linear equivalence `e : F ≃L[ℝ] ℝ¹`. This file computes the singular
-cohomology, with coefficients in any module `M` over a commutative ring `k`, of the complement
-`B × (F ∖ {0})` of the zero section of the product bundle `B × F → B`, and of its Thom pair
-`(B × F, B × (F ∖ {0}))` (`TauCeti.prodThomPair`) in every degree at least one.
+Let $`B` be a topological space and $`F` a real topological vector space of dimension one, given
+with a continuous linear equivalence $`e` from $`F` to $`\mathbb{R}^1`. This file computes the
+singular cohomology, with coefficients in any module $`M` over a commutative ring $`k`, of the
+complement $`B \times (F \setminus \{0\})` of the zero section of the product bundle
+$`B \times F \to B`, and of its Thom pair $`(B \times F, B \times (F \setminus \{0\}))`
+({name}`TauCeti.prodThomPair`) in every degree at least one.
 
-* `B × (F ∖ {0})` has two sides, `e > 0` and `e < 0`, each homotopy equivalent to `B`. Let
-  `σ ∈ H⁰(B × (F ∖ {0}); k)` be the class with value `1` on the positive side and `0` on the
-  negative side (`TauCeti.prodThomPairPuncturedLineClass`), and `π : B × (F ∖ {0}) → B` the
-  projection (`TauCeti.prodThomPairPuncturedProj`). Then every class of
-  `Hᵐ(B × (F ∖ {0}); M)` is uniquely `π^* b + σ ⌣ π^* c` with `b, c ∈ Hᵐ(B; M)`
-  (`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv`): `b` is its restriction to the
-  negative side and `b + c` its restriction to the positive side
-  (`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply`), along the sections
-  `TauCeti.prodThomPairPuncturedLineSection`.
-* In the long exact sequence of the pair, the restriction from `Hᵐ(B × F; M)` to
-  `Hᵐ(B × (F ∖ {0}); M)` is injective with image the classes `π^* b`, so the connecting
-  morphism `δ` identifies the classes `σ ⌣ π^* c` with the whole relative cohomology in degree
-  `n + 1`: `c ↦ δ (σ ⌣ π^* c)` is a `k`-linear equivalence
-  `Hⁿ(B; M) ≃ Hⁿ⁺¹(B × F, B × (F ∖ {0}); M)` for every `n`
-  (`TauCeti.prodThomPairSingularCohomologyLineEquiv`), natural in `B`. It sends the unit of
-  `H⁰(B; k)` to `δ σ`.
+* $`B \times (F \setminus \{0\})` has two sides, $`e > 0` and $`e < 0`, each homotopy equivalent to
+  $`B`. Let $`\sigma \in H^0(B \times (F \setminus \{0\}); k)` be the class with value $`1` on the
+  positive side and $`0` on the negative side ({forward}`TauCeti.prodThomPairPuncturedLineClass`),
+  and $`\pi : B \times (F \setminus \{0\}) \to B` the projection
+  ({name}`TauCeti.prodThomPairPuncturedProj`). Then every class of
+  $`H^m(B \times (F \setminus \{0\}); M)` is uniquely $`\pi^* b + \sigma \smile \pi^* c` with
+  $`b, c \in H^m(B; M)` ({forward}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv`): $`b`
+  is its restriction to the negative side and $`b + c` its restriction to the positive side
+  ({forward}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply`), along the
+  sections {forward}`TauCeti.prodThomPairPuncturedLineSection`.
+* In the long exact sequence of the pair, the restriction from $`H^m(B \times F; M)` to
+  $`H^m(B \times (F \setminus \{0\}); M)` is injective with image the classes $`\pi^* b`, so the
+  connecting morphism $`\delta` identifies the classes $`\sigma \smile \pi^* c` with the whole
+  relative cohomology in degree $`n + 1`: $`c \mapsto \delta(\sigma \smile \pi^* c)` is a
+  $`k`-linear equivalence $`H^n(B; M) \simeq H^{n+1}(B \times F, B \times (F \setminus \{0\}); M)`
+  for every $`n` ({forward}`TauCeti.prodThomPairSingularCohomologyLineEquiv`), natural in $`B`. It
+  sends the unit of $`H^0(B; k)` to $`\delta \sigma`.
 
-This is the rank-one case of the product case of the Thom isomorphism in cohomology, which is
-then extended by Mayer–Vietoris over unions of trivializing open sets. The ranks `r ≥ 2`, where
-`F ∖ {0}` is connected and `σ` is replaced by a class pulled back from the sphere `Sʳ⁻¹`, are
-`TauCeti.prodThomPairSingularCohomologySphereEquiv`. Below degree one the relative cohomology
-vanishes (`TauCeti.isZero_singularCohomology_prodThomPair`).
+This is the rank-one case of the product case of the Thom isomorphism in cohomology, which is then
+extended by Mayer–Vietoris over unions of trivializing open sets. The ranks $`r \ge 2`, where
+$`F \setminus \{0\}` is connected and $`\sigma` is replaced by a class pulled back from the sphere
+$`S^{r-1}`, are
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Sphere")}`TauCeti.prodThomPairSingularCohomologySphereEquiv`.
+Below degree one the relative cohomology vanishes
+({name}`TauCeti.isZero_singularCohomology_prodThomPair`).
 
 ## Main definitions and results
 
-* `TauCeti.prodThomPairPuncturedLineClass`: the class `σ` of the positive side, characterized
-  by its values (`TauCeti.singularCohomologyZeroEval_prodThomPairPuncturedLineClass`).
-* `TauCeti.prodThomPairPuncturedLineSection`: the sections `b ↦ (b, e⁻¹ (±1))` onto the two
-  sides; a class of `Hᵐ(B × (F ∖ {0}); M)` is determined by its restrictions along them
-  (`TauCeti.eq_zero_of_singularCohomologyMap_prodThomPairPuncturedLineSection_eq_zero`).
-* `TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv`:
-  `Hᵐ(B; M) × Hᵐ(B; M) ≃ Hᵐ(B × (F ∖ {0}); M)`, `(b, c) ↦ π^* b + σ ⌣ π^* c`, whose inverse is
-  `TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply`.
-* `TauCeti.prodThomPairSingularCohomologyLineEquiv`:
-  `Hⁿ(B; M) ≃ Hⁿ⁺¹(B × F, B × (F ∖ {0}); M)`, `c ↦ δ (σ ⌣ π^* c)`, with its naturality
-  `TauCeti.prodThomPairSingularCohomologyLineEquiv_naturality`.
+* {forward}`TauCeti.prodThomPairPuncturedLineClass`: the class $`\sigma` of the positive side,
+  characterized by its values
+  ({forward}`TauCeti.singularCohomologyZeroEval_prodThomPairPuncturedLineClass`).
+* {forward}`TauCeti.prodThomPairPuncturedLineSection`: the sections $`b \mapsto (b, e^{-1} (\pm1))`
+  onto the two sides; a class of $`H^m(B \times (F \setminus \{0\}); M)` is determined by its
+  restrictions along them
+  ({forward}`TauCeti.eq_zero_of_singularCohomologyMap_prodThomPairPuncturedLineSection_eq_zero`).
+* {forward}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv`:
+  $`H^m(B; M) \times H^m(B; M) \simeq H^m(B \times (F \setminus \{0\}); M)`,
+  $`(b, c) \mapsto \pi^* b + \sigma \smile \pi^* c`, whose inverse is
+  {forward}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply`.
+* {forward}`TauCeti.prodThomPairSingularCohomologyLineEquiv`:
+  $`H^n(B; M) \simeq H^{n+1}(B \times F, B \times (F \setminus \{0\}); M)`,
+  $`c \mapsto \delta(\sigma \smile \pi^* c)`, with its naturality
+  {forward}`TauCeti.prodThomPairSingularCohomologyLineEquiv_naturality`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof (the Thom
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof (the Thom
   isomorphism, first for a product bundle and then by Mayer–Vietoris).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10.
 -/
 
@@ -83,7 +94,8 @@ variable {B : Type w} [TopologicalSpace B]
 
 /-! ### The class of the positive side -/
 
-/-- Points of `B × (F ∖ {0})` joined by a path lie on the same side of the zero section. -/
+/-- Points of $`B \times (F \setminus \{0\})` joined by a path lie on the same side of the zero
+section. -/
 private theorem pos_iff_of_joined (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1))
     {p q : (prodThomPair B F).snd} (h : Joined p q) : 0 < e p.val.2 0 ↔ 0 < e q.val.2 0 := by
   -- Positivity is carried along any path; `Joined` is symmetric, so this gives both directions.
@@ -106,8 +118,8 @@ private theorem pos_iff_of_joined (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1))
   exact hne t ht
 
 variable (k B) in
-/-- Some class of `H⁰(B × (F ∖ {0}); k)` has the value `1` on the positive side and `0` on the
-negative side, since these values are constant along paths. -/
+/-- Some class of $`H^0(B \times (F \setminus \{0\}); k)` has the value $`1` on the positive side
+and $`0` on the negative side, since these values are constant along paths. -/
 private theorem exists_singularCohomologyZeroEval_eq_ite (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     ∃ u : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k
         (𝟙_ (ModuleCat.{w} k)) 0,
@@ -116,17 +128,19 @@ private theorem exists_singularCohomologyZeroEval_eq_ite (e : F ≃L[ℝ] Euclid
   exists_singularCohomologyZeroEval_eq _ fun _ _ h ↦ by simp only [pos_iff_of_joined e h]
 
 variable (k B) in
-/-- The class of `H⁰(B × (F ∖ {0}); k)` which is `1` on the side of the zero section where the
-coordinate `e` is positive and `0` on the other side
-(`TauCeti.singularCohomologyZeroEval_prodThomPairPuncturedLineClass`). It is the rank-one
-counterpart of the class `TauCeti.prodThomPairPuncturedClass` pulled back from a sphere. -/
+/-- The class of $`H^0(B \times (F \setminus \{0\}); k)` which is $`1` on the side of the zero
+section where the coordinate {lean}`e` is positive and $`0` on the other side
+({forward}`TauCeti.singularCohomologyZeroEval_prodThomPairPuncturedLineClass`). It is the rank-one
+counterpart of the class
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Sphere")}`TauCeti.prodThomPairPuncturedClass`
+pulled back from a sphere. -/
 def prodThomPairPuncturedLineClass (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))
       0 :=
   (exists_singularCohomologyZeroEval_eq_ite k B e).choose
 
-/-- The class `TauCeti.prodThomPairPuncturedLineClass` has the value `1` on the positive side and
-`0` on the negative side. -/
+/-- The class {name}`TauCeti.prodThomPairPuncturedLineClass` has the value $`1` on the positive side
+and $`0` on the negative side. -/
 theorem singularCohomologyZeroEval_prodThomPairPuncturedLineClass
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (p : (prodThomPair B F).snd) :
     singularCohomologyZeroEval p (prodThomPairPuncturedLineClass k B e) =
@@ -135,21 +149,22 @@ theorem singularCohomologyZeroEval_prodThomPairPuncturedLineClass
 
 /-! ### The two sides of the zero section -/
 
-/-- The section `b ↦ (b, e⁻¹ t)` of the projection `B × (F ∖ {0}) → B` for `t ≠ 0`, landing on
-the side of the zero section of the sign of `t`. It is the section
-`TauCeti.prodThomPairPuncturedSection` at the point `e⁻¹ t`. -/
+/-- The section $`b \mapsto (b, e^{-1} t)` of the projection $`B \times (F \setminus \{0\}) \to B`
+for $`t \ne 0`, landing on the side of the zero section of the sign of {lean}`t`. It is the section
+{name}`TauCeti.prodThomPairPuncturedSection` at the point $`e^{-1} t`. -/
 def prodThomPairPuncturedLineSection (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (t : ℝ)
     (ht : t ≠ 0) : TopCat.of B ⟶ (prodThomPair B F).snd :=
   prodThomPairPuncturedSection B (e.symm (EuclideanSpace.single 0 t)) (by simpa using ht)
 
-/-- The section `TauCeti.prodThomPairPuncturedLineSection` sends `b` to `(b, e⁻¹ t)`. -/
+/-- The section {name}`TauCeti.prodThomPairPuncturedLineSection` sends {lean}`b` to
+$`(b, e^{-1} t)`. -/
 theorem coe_prodThomPairPuncturedLineSection_apply (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1))
     (t : ℝ) (ht : t ≠ 0) (b : B) :
     (prodThomPairPuncturedLineSection e t ht b).val = (b, e.symm (EuclideanSpace.single 0 t)) :=
   prodThomPairPuncturedSection_apply _ _ b
 
-/-- `TauCeti.prodThomPairPuncturedLineSection` is a section of the projection
-`B × (F ∖ {0}) → B`. -/
+/-- {name}`TauCeti.prodThomPairPuncturedLineSection` is a section of the projection
+$`B \times (F \setminus \{0\}) \to B`. -/
 @[simp]
 theorem prodThomPairPuncturedLineSection_comp_prodThomPairPuncturedProj
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (t : ℝ) (ht : t ≠ 0) :
@@ -166,7 +181,7 @@ private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_prodThomP
     prodThomPairPuncturedLineSection_comp_prodThomPairPuncturedProj,
     TopCat.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
-/-- The class `σ` of the positive side restricts to the unit on the positive side. -/
+/-- The class $`\sigma` of the positive side restricts to the unit on the positive side. -/
 private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     TopCat.singularCohomologyMap (prodThomPairPuncturedLineSection (B := B) e 1 one_ne_zero) 0
@@ -177,7 +192,7 @@ private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one
       coe_prodThomPairPuncturedLineSection_apply]
     simp
 
-/-- The class `σ` of the positive side restricts to zero on the negative side. -/
+/-- The class $`\sigma` of the positive side restricts to zero on the negative side. -/
 private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     TopCat.singularCohomologyMap
@@ -189,14 +204,14 @@ private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one
       coe_prodThomPairPuncturedLineSection_apply]
     simp
 
-/-- The homotopy equivalence `TauCeti.prodThomPairPuncturedHomotopyEquiv` from `B × (F ∖ {0})` to
-`S⁰ × B`, as a morphism of `TopCat`. -/
+/-- The homotopy equivalence {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv` from
+$`B \times (F \setminus \{0\})` to $`S^0 \times B`, as a morphism of {name}`TopCat`. -/
 private abbrev sphereZeroProdMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     (prodThomPair B F).snd ⟶ TopCat.sphere.{w} 0 ⊗ TopCat.of B :=
   TopCat.ofHom (prodThomPairPuncturedHomotopyEquiv B e).toFun
 
-/-- The homotopy equivalence with `S⁰ × B` carries the section at `t = ±1` to the slice through
-the point `t` of `S⁰`. -/
+/-- The homotopy equivalence with $`S^0 \times B` carries the section at $`t = \pm1` to the slice
+through the point {lean}`t` of $`S^0`. -/
 private theorem prodThomPairPuncturedLineSection_comp_sphereZeroProdMap
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (s : TopCat.sphere.{w} 0) {t : ℝ} (ht : t ≠ 0)
     (hs : (s.down : EuclideanSpace ℝ (Fin 1)) = EuclideanSpace.single 0 t) :
@@ -215,8 +230,9 @@ private theorem prodThomPairPuncturedLineSection_comp_sphereZeroProdMap
   -- `TopCat` and of `CartesianMonoidalCategory.lift`.
   exact key
 
-/-- **A class on `B × (F ∖ {0})` is determined on the two sides**: a class of
-`Hᵐ(B × (F ∖ {0}); M)` whose restrictions along the sections `b ↦ (b, e⁻¹ (±1))` vanish is zero. -/
+/-- *A class on $`B \times (F \setminus \{0\})` is determined on the two sides*: a class of
+$`H^m(B \times (F \setminus \{0\}); M)` whose restrictions along the sections
+$`b \mapsto (b, e^{-1} (\pm1))` vanish is zero. -/
 theorem eq_zero_of_singularCohomologyMap_prodThomPairPuncturedLineSection_eq_zero
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (y : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m)
@@ -249,7 +265,8 @@ theorem eq_zero_of_singularCohomologyMap_prodThomPairPuncturedLineSection_eq_zer
 
 /-! ### The cohomology of the punctured product line bundle -/
 
-/-- The map `(b, c) ↦ π^* b + σ ⌣ π^* c` into the cohomology of the punctured product bundle. -/
+/-- The map $`(b, c) \mapsto \pi^* b + \sigma \smile \pi^* c` into the cohomology of the punctured
+product bundle. -/
 private def lineMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ) :
     ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
       (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) →ₗ[k]
@@ -270,7 +287,7 @@ private theorem lineMap_apply (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : 
   -- `lineMap` is this sum by definition.
   (rfl)
 
-/-- On the positive side, `π^* b + σ ⌣ π^* c` restricts to `b + c`. -/
+/-- On the positive side, $`\pi^* b + \sigma \smile \pi^* c` restricts to $`b + c`. -/
 private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one_lineMap
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -284,7 +301,7 @@ private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one_lineM
     TopCat.singularCohomologyZeroOne_def,
     TopCat.singularCup_constSingularCocycle_left _ k (η := 𝟙 _) (by simp) (by simp)]
 
-/-- On the negative side, `π^* b + σ ⌣ π^* c` restricts to `b`. -/
+/-- On the negative side, $`\pi^* b + \sigma \smile \pi^* c` restricts to $`b`. -/
 private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one_lineMap
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -296,7 +313,7 @@ private theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one_l
     singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one, map_zero, LinearMap.zero_apply,
     add_zero]
 
-/-- The candidate `(b, c)` reading `b` off the negative side and `b + c` off the positive side
+/-- The candidate $`(b, c)` reading $`b` off the negative side and $`b + c` off the positive side
 is sent back to the class. -/
 private theorem lineMap_restrict (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (y : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) :
@@ -321,11 +338,11 @@ private theorem bijective_lineMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (
   exact Prod.ext h₁.symm hc
 
 variable (B) in
-/-- **The cohomology of the punctured product line bundle.** For a continuous linear equivalence
-`e : F ≃L[ℝ] ℝ¹`, every class of `Hᵐ(B × (F ∖ {0}); M)` is uniquely `π^* b + σ ⌣ π^* c` with
-`b, c ∈ Hᵐ(B; M)`, where `π` is the projection to `B` and `σ` is the class
-`TauCeti.prodThomPairPuncturedLineClass` of the positive side
-(`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_apply`). -/
+/-- *The cohomology of the punctured product line bundle.* For a continuous linear equivalence $`e`
+from $`F` to $`\mathbb{R}^1`, every class of $`H^m(B \times (F \setminus \{0\}); M)` is uniquely
+$`\pi^* b + \sigma \smile \pi^* c` with $`b, c \in H^m(B; M)`, where $`\pi` is the projection to
+{lean}`B` and $`\sigma` is the class {name}`TauCeti.prodThomPairPuncturedLineClass` of the positive
+side ({forward}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv_apply`). -/
 def prodThomPairPuncturedLineSingularCohomologyEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1))
     (m : ℕ) :
     ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -333,8 +350,8 @@ def prodThomPairPuncturedLineSingularCohomologyEquiv (e : F ≃L[ℝ] EuclideanS
       (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m :=
   LinearEquiv.ofBijective (lineMap M e m) (bijective_lineMap M e m)
 
-/-- The decomposition `TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` sends `(b, c)` to
-`π^* b + σ ⌣ π^* c`. -/
+/-- The decomposition {name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` sends
+$`(b, c)` to $`\pi^* b + \sigma \smile \pi^* c`. -/
 theorem prodThomPairPuncturedLineSingularCohomologyEquiv_apply
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -346,8 +363,8 @@ theorem prodThomPairPuncturedLineSingularCohomologyEquiv_apply
           (TopCat.singularCohomologyMap (prodThomPairPuncturedProj B F) m bc.2) :=
   lineMap_apply M e m bc
 
-/-- On the positive side, the class `π^* b + σ ⌣ π^* c` of
-`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` restricts to `b + c`. -/
+/-- On the positive side, the class $`\pi^* b + \sigma \smile \pi^* c` of
+{name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` restricts to $`b + c`. -/
 theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one_lineSingularCohomologyEquiv
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -356,8 +373,8 @@ theorem singularCohomologyMap_prodThomPairPuncturedLineSection_one_lineSingularC
         (prodThomPairPuncturedLineSingularCohomologyEquiv M B e m bc) = bc.1 + bc.2 :=
   singularCohomologyMap_prodThomPairPuncturedLineSection_one_lineMap M e m bc
 
-/-- On the negative side, the class `π^* b + σ ⌣ π^* c` of
-`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` restricts to `b`. -/
+/-- On the negative side, the class $`\pi^* b + \sigma \smile \pi^* c` of
+{name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` restricts to $`b`. -/
 theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one_lineSingularCohomologyEquiv
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -366,8 +383,9 @@ theorem singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one_lineSingu
         (prodThomPairPuncturedLineSingularCohomologyEquiv M B e m bc) = bc.1 :=
   singularCohomologyMap_prodThomPairPuncturedLineSection_neg_one_lineMap M e m bc
 
-/-- The inverse of the decomposition `TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv`
-reads `b` off the negative side and `c` as the difference of the restrictions to the two sides. -/
+/-- The inverse of the decomposition
+{name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` reads $`b` off the negative side
+and $`c` as the difference of the restrictions to the two sides. -/
 theorem prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (y : (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) :
@@ -379,9 +397,9 @@ theorem prodThomPairPuncturedLineSingularCohomologyEquiv_symm_apply
   rw [LinearEquiv.symm_apply_eq]
   exact (lineMap_restrict M e m y).symm
 
-/-- The classes `π^* b` of the decomposition
-`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` are the restrictions of the classes of
-`B × F` pulled back from `B`. -/
+/-- The classes $`\pi^* b` of the decomposition
+{name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` are the restrictions of the classes
+of $`B \times F` pulled back from {lean}`B`. -/
 private theorem prodThomPairPuncturedLineSingularCohomologyEquiv_apply_zero
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (b : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) :
@@ -394,13 +412,14 @@ private theorem prodThomPairPuncturedLineSingularCohomologyEquiv_apply_zero
 /-! ### The cohomology of the Thom pair of a product line bundle -/
 
 variable (B) in
-/-- **The cohomology of the Thom pair of a product line bundle.** Let `e : F ≃L[ℝ] ℝ¹` be a
-continuous linear equivalence, so that `F` has dimension `1`. Then, for every base degree `n` and
-`m = n + 1`, `c ↦ δ (σ ⌣ π^* c)` is a `k`-linear equivalence
-`Hⁿ(B; M) ≃ Hᵐ(B × F, B × (F ∖ {0}); M)`, where `π : B × (F ∖ {0}) → B` is the projection,
-`σ ∈ H⁰(B × (F ∖ {0}); k)` is the class `TauCeti.prodThomPairPuncturedLineClass` of the positive
-side, and `δ` is the connecting morphism of the pair
-(`TauCeti.prodThomPairSingularCohomologyLineEquiv_apply`). -/
+/-- *The cohomology of the Thom pair of a product line bundle.* Let $`e` from $`F` to
+$`\mathbb{R}^1` be a continuous linear equivalence, so that {lean}`F` has dimension $`1`. Then, for
+every base degree {lean}`n` and $`m = n + 1`, $`c \mapsto \delta(\sigma \smile \pi^* c)` is a
+{lean}`k`-linear equivalence $`H^n(B; M) \simeq H^m(B \times F, B \times (F \setminus \{0\}); M)`,
+where $`\pi : B \times (F \setminus \{0\}) \to B` is the projection,
+$`\sigma \in H^0(B \times (F \setminus \{0\}); k)` is the class
+{name}`TauCeti.prodThomPairPuncturedLineClass` of the positive side, and $`\delta` is the connecting
+morphism of the pair ({forward}`TauCeti.prodThomPairSingularCohomologyLineEquiv_apply`). -/
 def prodThomPairSingularCohomologyLineEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n ≃ₗ[k]
@@ -415,8 +434,9 @@ def prodThomPairSingularCohomologyLineEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ 
       (prodThomPairPuncturedLineSingularCohomologyEquiv M B e n)
       (prodThomPairPuncturedLineSingularCohomologyEquiv_apply_zero M e n)
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologyLineEquiv` is `c ↦ δ (D (0, c))` for
-the decomposition `D` of the cohomology of the punctured product bundle. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` is
+$`c \mapsto \delta (D (0, c))` for the decomposition $`D` of the cohomology of the punctured product
+bundle. -/
 private theorem prodThomPairSingularCohomologyLineEquiv_eq
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (n m : ℕ) (h : n + 1 = m)
     (c : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :
@@ -426,8 +446,8 @@ private theorem prodThomPairSingularCohomologyLineEquiv_eq
   -- The equivalence is this composite by definition.
   (rfl)
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologyLineEquiv` sends `c` to
-`δ (σ ⌣ π^* c)`. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` sends {lean}`c` to
+$`\delta(\sigma \smile \pi^* c)`. -/
 @[simp]
 theorem prodThomPairSingularCohomologyLineEquiv_apply (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1))
     (n m : ℕ) (h : n + 1 = m)
@@ -440,8 +460,9 @@ theorem prodThomPairSingularCohomologyLineEquiv_apply (e : F ≃L[ℝ] Euclidean
   rw [prodThomPairSingularCohomologyLineEquiv_eq,
     prodThomPairPuncturedLineSingularCohomologyEquiv_apply, map_zero, zero_add]
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologyLineEquiv` sends the unit
-`1 ∈ H⁰(B; k)` to `δ σ`, where `σ` is `TauCeti.prodThomPairPuncturedLineClass`. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` sends the unit
+$`1 \in H^0(B; k)` to $`\delta \sigma`, where $`\sigma` is
+{name}`TauCeti.prodThomPairPuncturedLineClass`. -/
 theorem prodThomPairSingularCohomologyLineEquiv_singularCohomologyZeroOne
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     (prodThomPairSingularCohomologyLineEquiv (𝟙_ (ModuleCat.{w} k)) B e 0 1)
@@ -458,7 +479,7 @@ section Naturality
 
 variable {B' : Type w} [TopologicalSpace B'] (g : C(B, B'))
 
-/-- The class `σ` of `TauCeti.prodThomPairPuncturedLineClass` is natural in the base. -/
+/-- The class $`\sigma` of {name}`TauCeti.prodThomPairPuncturedLineClass` is natural in the base. -/
 theorem singularCohomologyMap_snd_prodThomPairMap_prodThomPairPuncturedLineClass
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) :
     TopCat.singularCohomologyMap (TopPair.Hom.snd (prodThomPairMap F g)) 0
@@ -468,9 +489,9 @@ theorem singularCohomologyMap_snd_prodThomPairMap_prodThomPairPuncturedLineClass
       singularCohomologyZeroEval_prodThomPairPuncturedLineClass,
       singularCohomologyZeroEval_prodThomPairPuncturedLineClass, prodThomPairMap_snd_apply]
 
-/-- The decomposition `TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` is natural in the
-base: restricting `π^* b + σ ⌣ π^* c` along the map induced by `g : B → B'` gives
-`π^* (g^* b) + σ ⌣ π^* (g^* c)`. -/
+/-- The decomposition {name}`TauCeti.prodThomPairPuncturedLineSingularCohomologyEquiv` is natural in
+the base: restricting $`\pi^* b + \sigma \smile \pi^* c` along the map induced by $`g : B \to B'`
+gives $`\pi^*(g^* b) + \sigma \smile \pi^*(g^* c)`. -/
 theorem prodThomPairPuncturedLineSingularCohomologyEquiv_naturality
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (m : ℕ)
     (bc : (TopCat.of B').singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -487,9 +508,9 @@ theorem prodThomPairPuncturedLineSingularCohomologyEquiv_naturality
   simp only [← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp,
     snd_prodThomPairMap_comp_prodThomPairPuncturedProj]
 
-/-- **Naturality of the cohomology of the Thom pair of a product line bundle.** The equivalence
-`TauCeti.prodThomPairSingularCohomologyLineEquiv` commutes with the maps induced by a continuous
-map `g : B → B'` of the bases. -/
+/-- *Naturality of the cohomology of the Thom pair of a product line bundle.* The equivalence
+{name}`TauCeti.prodThomPairSingularCohomologyLineEquiv` commutes with the maps induced by a
+continuous map $`g : B \to B'` of the bases. -/
 theorem prodThomPairSingularCohomologyLineEquiv_naturality
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 1)) (n m : ℕ) (h : n + 1 = m := by lia)
     (c : (TopCat.of B').singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.StandardComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of simplices in Milnor's countable join
@@ -18,16 +21,16 @@ Consequently the map commutes with deleting vertices and with forgetting indices
 the tuple indexing a standard-resolution generator.
 
 The characteristic-map formula identifies this cell map with the existing continuous map
-`MonoidHom.universalGSpaceMap`. These formulas supply the combinatorial input to naturality
+{name}`MonoidHom.universalGSpaceMap`. These formulas supply the combinatorial input to naturality
 of the comparison between join chains and the standard resolution. The relabelling map is
-also the realization of `MonoidHom.universalGSpaceSimplicialMap`, so its restriction
-`MonoidHom.universalGSpaceCellularMap` to the universal subsets used by cellular chains is
-cellular, as proved by `MonoidHom.isCellular_universalGSpaceCellularMap`.
+also the realization of {forward}`MonoidHom.universalGSpaceSimplicialMap`, so its restriction
+{forward}`MonoidHom.universalGSpaceCellularMap` to the universal subsets used by cellular chains is
+cellular, as proved by {forward}`MonoidHom.isCellular_universalGSpaceCellularMap`.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapter I.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapter I.
 -/
 
 public section
@@ -256,7 +259,7 @@ theorem universalGSpaceCellularMap_comp {K : Type u} [MulOne K] (ψ : H →* K) 
   ext x : 1
   simp [universalGSpaceCellularMap]
 
-/-- In the CW structure on the universal subset, `universalGSpaceCellularMap` carries the
+/-- In the CW structure on the universal subset, {name}`universalGSpaceCellularMap` carries the
 characteristic map of each simplex to the characteristic map of its relabelled simplex. -/
 theorem map_universalGSpaceCellularMap_realizationCellEquiv_symm (φ : G →* H) {n : ℕ}
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) (x : Fin n → ℝ)

@@ -8,43 +8,47 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.Regular
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Involution
 public import TauCeti.Topology.CWComplex.Classical.RealProjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular differential of real projective space
 
-Real projective space `RPᴺ` has one cell in each dimension `0, …, N`
-(`TauCeti.RealProjectiveSpace.cwComplex`). This file computes the incidence numbers of its
-cellular differential: the incidence coefficient of the `i`-cell in the boundary of the
-`(i + 1)`-cell is `1 + (-1) ^ (i + 1)` times a unit of the coefficient ring. It is `0` when `i` is
-even, and twice a unit when `i` is odd; over `ℤ` it is `±2`
-(`TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_two_or_eq_neg_two_of_odd`).
+Real projective space $`\mathbb{RP}^N` has one cell in each dimension $`0, \ldots, N`
+({name}`TauCeti.RealProjectiveSpace.cwComplex`). This file computes the incidence numbers of its
+cellular differential: the incidence coefficient of the $`i`-cell in the boundary of the
+$`(i + 1)`-cell is $`1 + (-1)^{i + 1}` times a unit of the coefficient ring. It is $`0` when $`i` is
+even, and twice a unit when $`i` is odd; over $`\mathbb{Z}` it is $`\pm2`
+({forward}`TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_two_or_eq_neg_two_of_odd`).
 
-The attaching map of the `(i + 1)`-cell is the double cover `f : Sⁱ → RPⁱ`, `v ↦ [v]`. Let `x` be
-the class of the pole `p = eᵢ` of `Sⁱ`, a point of the open `i`-cell. The incidence number is the
-local degree of `f` at `x` (`TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`).
-The fibre of `f` over `x` is `{p, -p}`, and `f` is invariant under the antipodal map, which acts on
-`Hᵢ(Sⁱ)` by `(-1) ^ (i + 1)` (`TauCeti.reducedSingularHomologyFunctor_map_diskBoundaryNeg`). So
-the local degree at `x` is `1 + (-1) ^ (i + 1)` times the local degree of `f` near `p`
-(`TopPair.comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul`). On the open upper hemisphere
-`U = {v | vᵢ > 0}` around `p`, the map `f` is an embedding onto the open `i`-cell, so by excision
-the local degree near `p` is a unit.
+The attaching map of the $`(i + 1)`-cell is the double cover $`f : S^i \to \mathbb{RP}^i`,
+$`v \mapsto [v]`. Let $`x` be the class of the pole $`p = e_i` of $`S^i`, a point of the open
+$`i`-cell. The incidence number is the local degree of $`f` at $`x`
+({name}`TauCeti.singularHomologyπ_cellAttachingMap_eq_cellularIncidence_smul`). The fibre of $`f`
+over $`x` is $`\{p, -p\}`, and $`f` is invariant under the antipodal map, which acts on $`H_i(S^i)`
+by $`(-1)^{i + 1}` ({name}`TauCeti.reducedSingularHomologyFunctor_map_diskBoundaryNeg`). So the
+local degree at $`x` is $`1 + (-1)^{i + 1}` times the local degree of $`f` near $`p`
+({name}`TopPair.comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul`). On the open upper hemisphere
+{forward_lean}`U = {v | vᵢ > 0}` around $`p`, the map $`f` is an embedding onto the open $`i`-cell,
+so by excision the local degree near $`p` is a unit.
 
 The sign of that unit depends on the orientation conventions of the sphere generator and of the
 characteristic maps, and is not computed here. It does not affect the cellular homology.
 
 ## Main results
 
-* `TauCeti.RealProjectiveSpace.exists_cellularIncidence_cwComplex_eq_one_add_neg_one_pow_mul`:
-  the incidence coefficient is `1 + (-1) ^ (i + 1)` times a unit.
-* `TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_zero_of_even` and
-  `TauCeti.RealProjectiveSpace.exists_cellularIncidence_cwComplex_eq_two_mul_of_odd`: it is `0`
-  for even `i` and twice a unit for odd `i`.
-* `TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_two_or_eq_neg_two_of_odd`: over
-  `ℤ`, it is `±2` for odd `i`.
+* {forward}`TauCeti.RealProjectiveSpace.exists_cellularIncidence_cwComplex_eq_one_add_neg_one_pow_mul`:
+  the incidence coefficient is $`1 + (-1)^{i + 1}` times a unit.
+* {forward}`TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_zero_of_even` and
+  {forward}`TauCeti.RealProjectiveSpace.exists_cellularIncidence_cwComplex_eq_two_mul_of_odd`: it is
+  $`0` for even $`i` and twice a unit for odd $`i`.
+* {forward}`TauCeti.RealProjectiveSpace.cellularIncidence_cwComplex_eq_two_or_eq_neg_two_of_odd`:
+  over $`\mathbb{Z}`, it is $`\pm2` for odd $`i`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.42.
 -/
 
@@ -60,8 +64,8 @@ attribute [local instance] cwComplex
 
 variable {N i : ℕ}
 
-/-- The point of `Sᴺ` over a point `v` of the boundary sphere `Sⁱ` of the `(i + 1)`-disk: the
-coordinates of `v`, followed by zeros. -/
+/-- The point of $`S^N` over a point {lean}`v` of the boundary sphere $`S^i` of the $`(i + 1)`-disk:
+the coordinates of {lean}`v`, followed by zeros. -/
 private def sphereIncl (hi : i + 1 ≤ N) (v : TopCat.diskBoundary.{0} (i + 1)) :
     sphere (0 : EuclideanSpace ℝ (Fin (N + 1))) 1 :=
   ⟨hemispherePoint N (v.down : EuclideanSpace ℝ (Fin (i + 1))),
@@ -70,7 +74,8 @@ private def sphereIncl (hi : i + 1 ≤ N) (v : TopCat.diskBoundary.{0} (i + 1)) 
 private lemma continuous_sphereIncl (hi : i + 1 ≤ N) : Continuous (sphereIncl hi) :=
   (continuous_hemispherePoint.comp (continuous_subtypeVal.comp continuous_uliftDown)).subtype_mk _
 
-/-- The attaching map of the `(i + 1)`-cell of `RPᴺ` is the double cover `Sⁱ → RPⁱ ⊆ RPᴺ`. -/
+/-- The attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` is the double cover
+$`S^i \to \mathbb{RP}^i \subseteq \mathbb{RP}^N`. -/
 private lemma cellAttachingMap_apply_eq_mk (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) (v : TopCat.diskBoundary.{0} (i + 1)) :
     (ConcreteCategory.hom (Y := TopCat.of (skeletonLT (univ : Set (RealProjectiveSpace N))
@@ -84,7 +89,8 @@ private lemma cellAttachingMap_apply_eq_mk (hi : i + 1 ≤ N)
   congr 2
   exact congrArg (hemispherePoint N) (Homeomorph.symm_apply_apply _ _)
 
-/-- The attaching map of the `(i + 1)`-cell of `RPᴺ` is invariant under the antipodal map. -/
+/-- The attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` is invariant under the antipodal
+map. -/
 private lemma cellAttachingMap_diskBoundaryNeg (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) (v : TopCat.diskBoundary.{0} (i + 1)) :
     cellAttachingMap c (diskBoundaryNeg (i + 1) v) = cellAttachingMap c v := by
@@ -95,7 +101,7 @@ private lemma cellAttachingMap_diskBoundaryNeg (hi : i + 1 ≤ N)
   simp only [sphereIncl, diskBoundaryNeg_apply_down, coe_neg_sphere,
     hemispherePoint_neg (norm_eq_of_mem_sphere v.down), neg_neg]
 
-/-- The pole `eᵢ` of the boundary sphere `Sⁱ` of the `(i + 1)`-disk. -/
+/-- The pole $`e_i` of the boundary sphere $`S^i` of the $`(i + 1)`-disk. -/
 private def pole (i : ℕ) : TopCat.diskBoundary.{0} (i + 1) :=
   ULift.up ⟨EuclideanSpace.single (Fin.last i) 1, by simp⟩
 
@@ -110,8 +116,8 @@ private lemma diskBoundaryNeg_pole_ne (i : ℕ) : diskBoundaryNeg (i + 1) (pole 
   simp only [diskBoundaryNeg_apply_down, coe_neg_sphere, PiLp.neg_apply, coe_pole_down_last] at h'
   norm_num at h'
 
-/-- The fibre of the attaching map of the `(i + 1)`-cell of `RPᴺ` over the class of the pole
-consists of the pole and its antipode. -/
+/-- The fibre of the attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` over the class of the
+pole consists of the pole and its antipode. -/
 private lemma eq_pole_or_eq_of_cellAttachingMap_eq (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) {v : TopCat.diskBoundary.{0} (i + 1)}
     (hv : cellAttachingMap c v = cellAttachingMap c (pole i)) :
@@ -127,7 +133,7 @@ private lemma eq_pole_or_eq_of_cellAttachingMap_eq (hi : i + 1 ≤ N)
       hemispherePoint_neg (norm_eq_of_mem_sphere (pole i).down)]
     exact congrArg Subtype.val h
 
-/-- The class of the pole lies in the open `i`-cell of `RPᴺ`. -/
+/-- The class of the pole lies in the open {lean}`i`-cell of $`\mathbb{RP}^N`. -/
 private lemma cellAttachingMap_pole_mem_openCell (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
@@ -143,8 +149,8 @@ private lemma cellAttachingMap_pole_mem_openCell (hi : i + 1 ≤ N)
     · rw [sphereIncl, hemispherePoint_apply_of_eq _ h.symm, norm_eq_of_mem_sphere (pole i).down]
       simp
 
-/-- The open upper hemisphere `{v | vᵢ > 0}` of the boundary sphere `Sⁱ` of the `(i + 1)`-disk,
-an open neighbourhood of the pole. -/
+/-- The open upper hemisphere {forward_lean}`{v | vᵢ > 0}` of the boundary sphere $`S^i` of the
+$`(i + 1)`-disk, an open neighbourhood of the pole. -/
 private def upperHemisphere (i : ℕ) : Set (TopCat.diskBoundary.{0} (i + 1)) :=
   {v | 0 < (v.down : EuclideanSpace ℝ (Fin (i + 1))) (Fin.last i)}
 
@@ -166,8 +172,9 @@ private lemma diskBoundaryNeg_pole_notMem_upperHemisphere (i : ℕ) :
     coe_pole_down_last]
   norm_num
 
-/-- On the upper hemisphere, the attaching map of the `(i + 1)`-cell of `RPᴺ` is an embedding: the
-quotient map `Sᴺ → RPᴺ` is an open embedding on the open set `{y | yᵢ > 0}`. -/
+/-- On the upper hemisphere, the attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` is an
+embedding: the quotient map $`S^N \to \mathbb{RP}^N` is an open embedding on the open set
+{forward_lean}`{y | yᵢ > 0}`. -/
 private lemma isEmbedding_cellAttachingMap_restrict (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
     IsEmbedding ((upperHemisphere i).domRestrict (cellAttachingMap c)) := by
@@ -197,8 +204,8 @@ private lemma isEmbedding_cellAttachingMap_restrict (hi : i + 1 ≤ N)
   funext u
   exact cellAttachingMap_apply_eq_mk hi c u
 
-/-- The point of the upper hemisphere of the boundary sphere `Sⁱ` of the `(i + 1)`-disk over a
-point `v` of the closed `i`-disk. -/
+/-- The point of the upper hemisphere of the boundary sphere $`S^i` of the $`(i + 1)`-disk over a
+point {lean}`v` of the closed {lean}`i`-disk. -/
 private def upperPoint {v : EuclideanSpace ℝ (Fin i)} (hv : ‖v‖ ≤ 1) :
     TopCat.diskBoundary.{0} (i + 1) :=
   ULift.up ⟨hemispherePoint i v, mem_sphere_zero_iff_norm.2 (norm_hemispherePoint le_rfl hv)⟩
@@ -207,8 +214,8 @@ private lemma coe_upperPoint_down {v : EuclideanSpace ℝ (Fin i)} (hv : ‖v‖
     ((upperPoint hv).down : EuclideanSpace ℝ (Fin (i + 1))) = hemispherePoint i v :=
   (rfl)
 
-/-- Every point of the open `i`-cell of `RPᴺ` is the image of a point of the upper hemisphere under
-the attaching map of the `(i + 1)`-cell. -/
+/-- Every point of the open {lean}`i`-cell of $`\mathbb{RP}^N` is the image of a point of the upper
+hemisphere under the attaching map of the $`(i + 1)`-cell. -/
 private lemma exists_mem_upperHemisphere_cellAttachingMap_eq (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1))
@@ -237,16 +244,16 @@ private lemma mapsTo_diskBoundaryNeg_compl_pole (i : ℕ) :
   ⟨fun h ↦ hv.2 ((diskBoundaryNeg_diskBoundaryNeg_apply v).symm.trans (congrArg _ h)),
     fun h ↦ hv.1 (Function.Involutive.injective diskBoundaryNeg_diskBoundaryNeg_apply h)⟩
 
-/-- The attaching map of the `(i + 1)`-cell of `RPᴺ` sends the complement of the pole and its
-antipode into the complement of the class of the pole. -/
+/-- The attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` sends the complement of the pole
+and its antipode into the complement of the class of the pole. -/
 private lemma mapsTo_cellAttachingMap_compl_pole (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
     MapsTo (cellAttachingMap c) ({pole i}ᶜ ∩ {diskBoundaryNeg (i + 1) (pole i)}ᶜ)
       {cellAttachingMap c (pole i)}ᶜ := fun _ hv h ↦
   (eq_pole_or_eq_of_cellAttachingMap_eq hi c h).elim hv.1 hv.2
 
-/-- The attaching map of the `(i + 1)`-cell of `RPᴺ` sends the upper hemisphere minus the pole
-into the complement of the class of the pole. -/
+/-- The attaching map of the $`(i + 1)`-cell of $`\mathbb{RP}^N` sends the upper hemisphere minus
+the pole into the complement of the class of the pole. -/
 private lemma mapsTo_cellAttachingMap_upperHemisphere_compl_pole (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
     MapsTo (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -260,10 +267,10 @@ section Ring
 
 variable (R : Type) [Ring R]
 
-/-- **The contribution of the pole to the attaching map.** The attaching map of the `(i + 1)`-cell
-sends the generator of `Hᵢ(Sⁱ, Sⁱ ∖ {p, -p})` to `1 + (-1) ^ (i + 1)` times the image of its
-contribution `t` near the pole `p` in `Hᵢ(U, U ∖ {p})`, where `U` is the open upper hemisphere. The
-class `t` is an isomorphism when `i > 0`. -/
+/-- *The contribution of the pole to the attaching map.* The attaching map of the $`(i + 1)`-cell
+sends the generator of $`H_i(S^i, S^i \setminus \{p, -p\})` to $`1 + (-1)^{i + 1}` times the image
+of its contribution $`t` near the pole $`p` in $`H_i(U, U \setminus \{p\})`, where $`U` is the open
+upper hemisphere. The class $`t` is an isomorphism when $`i > 0`. -/
 private lemma exists_comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul (hi : i + 1 ≤ N)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
     ∃ t : ModuleCat.of R R ⟶ (TopPair.interPair (upperHemisphere i) {pole i}ᶜ).singularHomology
@@ -303,9 +310,9 @@ private lemma exists_comp_singularHomologyMap_ofSubsetMap_eq_one_add_smul (hi : 
       (B' := {pole (k + 1)}ᶜ) inter_subset_left]
   infer_instance
 
-/-- The incidence coefficient of the `i`-cell in the boundary of the `(i + 1)`-cell of `RPᴺ` is
-`1 + (-1) ^ (i + 1)` times the local degree `μ` of the attaching map near the pole, and `μ` is a
-unit when `i > 0`. -/
+/-- The incidence coefficient of the {lean}`i`-cell in the boundary of the $`(i + 1)`-cell of
+$`\mathbb{RP}^N` is $`1 + (-1)^{i + 1}` times the local degree $`\mu` of the attaching map near the
+pole, and $`\mu` is a unit when $`i > 0`. -/
 private lemma exists_cellularIncidence_cwComplex_eq_mul (hi : i + 1 ≤ N)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
@@ -349,9 +356,9 @@ private lemma exists_cellularIncidence_cwComplex_eq_mul (hi : i + 1 ≤ N)
       (TopPair.ofSubsetMap _ hfU) (ModuleCat.of R R) _ ≫ inv (cellLocalClass univ
         (ModuleCat.of R R) (cellAttachingMap c' (pole _)) hx))
 
-/-- **The cellular incidence numbers of real projective space.** The incidence coefficient of the
-`i`-cell in the cellular boundary of the `(i + 1)`-cell of `RPᴺ`, with coefficients in a ring `R`,
-is `1 + (-1) ^ (i + 1)` times a unit of `R`. -/
+/-- *The cellular incidence numbers of real projective space.* The incidence coefficient of the
+{lean}`i`-cell in the cellular boundary of the $`(i + 1)`-cell of $`\mathbb{RP}^N`, with
+coefficients in a ring {lean}`R`, is $`1 + (-1)^{i + 1}` times a unit of {lean}`R`. -/
 theorem exists_cellularIncidence_cwComplex_eq_one_add_neg_one_pow_mul
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
@@ -364,8 +371,8 @@ theorem exists_cellularIncidence_cwComplex_eq_one_add_neg_one_pow_mul
   · obtain ⟨u, hu⟩ := hunit ho.pos
     exact ⟨u, hu ▸ hμ⟩
 
-/-- For even `i`, the `i`-cell does not occur in the cellular boundary of the `(i + 1)`-cell of
-`RPᴺ`. -/
+/-- For even {lean}`i`, the {lean}`i`-cell does not occur in the cellular boundary of the
+$`(i + 1)`-cell of $`\mathbb{RP}^N`. -/
 @[simp]
 theorem cellularIncidence_cwComplex_eq_zero_of_even (he : Even i)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
@@ -374,8 +381,8 @@ theorem cellularIncidence_cwComplex_eq_zero_of_even (he : Even i)
   obtain ⟨u, hu⟩ := exists_cellularIncidence_cwComplex_eq_one_add_neg_one_pow_mul R c c'
   rw [hu, he.add_one.neg_one_pow, add_neg_cancel, zero_mul]
 
-/-- For odd `i`, the incidence coefficient of the `i`-cell in the cellular boundary of the
-`(i + 1)`-cell of `RPᴺ` is twice a unit. -/
+/-- For odd {lean}`i`, the incidence coefficient of the {lean}`i`-cell in the cellular boundary of
+the $`(i + 1)`-cell of $`\mathbb{RP}^N` is twice a unit. -/
 theorem exists_cellularIncidence_cwComplex_eq_two_mul_of_odd (ho : Odd i)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :
@@ -386,8 +393,8 @@ theorem exists_cellularIncidence_cwComplex_eq_two_mul_of_odd (ho : Odd i)
 
 end Ring
 
-/-- Over `ℤ`, for odd `i`, the incidence number of the `i`-cell in the cellular boundary of the
-`(i + 1)`-cell of `RPᴺ` is `±2`. -/
+/-- Over $`\mathbb{Z}`, for odd {lean}`i`, the incidence number of the {lean}`i`-cell in the
+cellular boundary of the $`(i + 1)`-cell of $`\mathbb{RP}^N` is $`\pm2`. -/
 theorem cellularIncidence_cwComplex_eq_two_or_eq_neg_two_of_odd (ho : Odd i)
     (c : cell (univ : Set (RealProjectiveSpace N)) i)
     (c' : cell (univ : Set (RealProjectiveSpace N)) (i + 1)) :

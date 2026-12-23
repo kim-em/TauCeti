@@ -9,58 +9,65 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.ArbitraryBase
 public import TauCeti.AlgebraicTopology.Cohomology.Fibration.BaseRow
 public import TauCeti.AlgebraicTopology.Cohomology.Fibration.ZeroColumn.LocalCoefficients
 public import TauCeti.AlgebraicTopology.FundamentalGroup.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the cohomological Serre spectral sequence over an arbitrary base
 
-Let `p : E ⟶ B` be a Serre fibration over an arbitrary space `B` and `M` a module over a ring `R`.
-Its cohomological Serre spectral sequence
-(`TopCat.Hom.arbitraryBaseSerreCohomologySpectralSequence`) is that of the base change
-`p' : E' ⟶ ΓB` of `p` along the CW approximation `f : ΓB ⟶ B` (`TauCeti.sigmaCWApproximationMap`).
-Over the CW complex `ΓB`, the column `s = 0` of its second page is the zeroth cohomology of `ΓB`
-with values in the local system of fibre cohomology of `p'`, and, when the fibres are path
-connected, its row `t = 0` is the cohomology of `ΓB`. This file transfers these identifications to
-`B` itself, with the local system `Hq(F; M) : b ↦ Hq(p⁻¹(b); M)` of `p`
-(`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), whose monodromy is path transport. No CW
-structure, connectedness or finiteness is asked of `B`.
+Let $`p : E \longrightarrow B` be a Serre fibration over an arbitrary space $`B` and $`M` a module
+over a ring $`R`. Its cohomological Serre spectral sequence
+({name}`TopCat.Hom.arbitraryBaseSerreCohomologySpectralSequence`) is that of the base change
+$`p' : E' \longrightarrow \Gamma B` of $`p` along the CW approximation
+$`f : \Gamma B \longrightarrow B` ({name}`TauCeti.sigmaCWApproximationMap`). Over the CW complex
+$`\Gamma B`, the column $`s = 0` of its second page is the zeroth cohomology of $`\Gamma B` with
+values in the local system of fibre cohomology of $`p'`, and, when the fibres are path connected,
+its row $`t = 0` is the cohomology of $`\Gamma B`. This file transfers these identifications to $`B`
+itself, with the local system $`H^q(F; M) : b \mapsto H^q(p^{-1}(b); M)` of $`p`
+({name}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), whose monodromy is path transport. No CW
+structure, connectedness or finiteness is asked of $`B`.
 
-* **The column `s = 0`.** `E₂^{0,q} ≅ H⁰(B; Hq(F; M))`
-  (`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`).
-  The fibre cohomology of the base change is the pullback along `f` of that of `p`
-  (`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`), and zeroth cohomology with
+* *The column $`s = 0`.* $`E_2^{0,q} \cong H^0(B; H^q(F; M))`
+  ({forward}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`).
+  The fibre cohomology of the base change is the pullback along $`f` of that of $`p`
+  ({name}`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`), and zeroth cohomology with
   values in a local system, the module of its flat sections, is invariant under the weak homotopy
-  equivalence `f` (`TauCeti.TopCat.pullbackFstCohomologyZeroIso`), since `f` induces an equivalence
-  of fundamental groupoids
-  (`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`). So a class
-  of `E₂^{0,q}` is a family of classes of the fibres of `p`, one over each point of `B`, carried
-  to one another by transport along every path of `B`.
-* **The row `t = 0`.** `E₂^{s,0} ≅ Hˢ(B; M)` when every fibre of `p` is path connected
-  (`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`).
-  The fibres of the base change are those of `p`, so they are path connected too, and singular
-  cohomology is invariant under the weak homotopy equivalence `f`. The inverse is the edge map,
-  which pulls a class of `B` back to `E` through `ΓB`.
+  equivalence $`f` ({forward}`TauCeti.TopCat.pullbackFstCohomologyZeroIso`), since $`f` induces an
+  equivalence of fundamental groupoids
+  ({name}`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`). So a class
+  of $`E_2^{0,q}` is a family of classes of the fibres of $`p`, one over each point of $`B`, carried
+  to one another by transport along every path of $`B`.
+* *The row $`t = 0`.* $`E_2^{s,0} \cong H^s(B; M)` when every fibre of $`p` is path connected
+  ({forward}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`).
+  The fibres of the base change are those of $`p`, so they are path connected too, and singular
+  cohomology is invariant under the weak homotopy equivalence $`f`. The inverse is the edge map,
+  which pulls a class of $`B` back to $`E` through $`\Gamma B`.
 
 These are the cohomological counterparts of
-`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology` and
-`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`. The
-spectral sequences are indexed as in `TauCeti.filteredSpaceCohomologySpectralSequence`: the
-second page is the page numbered `2`, and the classical position `(s, t)` is the position `(s, t)`.
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.ArbitraryBase.SecondPage")}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.ArbitraryBase.SecondPage")}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`.
+The spectral sequences are indexed as in {name}`TauCeti.filteredSpaceCohomologySpectralSequence`:
+the second page is the page numbered $`2`, and the classical position $`(s, t)` is the position
+$`(s, t)`.
 
 ## Main definitions
 
-* `TauCeti.TopCat.pullbackFstCohomologyZeroIso`: `H⁰(B'; Hq(F'; M)) ≅ H⁰(B; Hq(F; M))` for the
-  base change of `p` along a weak homotopy equivalence `g : B' ⟶ B`.
-* `TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`:
-  `E₂^{0,q} ≅ H⁰(B; Hq(F; M))` over an arbitrary base.
-* `TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`:
-  `E₂^{s,0} ≅ Hˢ(B; M)` over an arbitrary base, for path-connected fibres.
+* {forward}`TauCeti.TopCat.pullbackFstCohomologyZeroIso`:
+  $`H^0(B'; H^q(F'; M)) \cong H^0(B; H^q(F; M))` for the base change of $`p` along a weak homotopy
+  equivalence $`g : B' \longrightarrow B`.
+* {forward}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`:
+  $`E_2^{0,q} \cong H^0(B; H^q(F; M))` over an arbitrary base.
+* {forward}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`:
+  $`E_2^{s,0} \cong H^s(B; M)` over an arbitrary base, for path-connected fibres.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence, with local coefficients), and its
   reduction to CW bases through CW approximation.
 -/
@@ -82,13 +89,14 @@ section Transfer
 variable {A : Type w} [Ring A] (R : ModuleCat.{u} A) (k : Type w') [Ring k]
   [Linear k (ModuleCat.{u} A)] (M : ModuleCat.{u} A) {B' : _root_.TopCat.{u}} {g : B' ⟶ B}
 
-/-- **Zeroth cohomology with fibre coefficients across a weak equivalence of bases.** Let
-`p : E ⟶ B` be a Serre fibration and `g : B' ⟶ B` a weak homotopy equivalence, for instance a CW
-approximation of `B`. Then the zeroth cohomology of `B'` with values in the local system of fibre
-cohomology of the base change of `p` along `g` is the zeroth cohomology of `B` with values in the
-local system of fibre cohomology of `p`:
+/-- *Zeroth cohomology with fibre coefficients across a weak equivalence of bases.* Let
+$`p : E \longrightarrow B` be a Serre fibration and $`g : B' \longrightarrow B` a weak homotopy
+equivalence, for instance a CW approximation of {lean}`B`. Then the zeroth cohomology of {lean}`B'`
+with values in the local system of fibre cohomology of the base change of {lean}`p` along {lean}`g`
+is the zeroth cohomology of {lean}`B` with values in the local system of fibre cohomology of
+{lean}`p`:
 
-`H⁰(B'; Hq(F'; M)) ≅ H⁰(B; Hq(F; M))`. -/
+$`H^0(B'; H^q(F'; M)) \cong H^0(B; H^q(F; M))`. -/
 def pullbackFstCohomologyZeroIso (hg : g.hom.IsWeakHomotopyEquivalence) (q : ℕ) :
     (serreFiberCohomologyLocalSystem (mem_serreFibrations_pullbackFst hp g) R k M q).cohomology 0 ≅
       (serreFiberCohomologyLocalSystem hp R k M q).cohomology 0 :=
@@ -100,10 +108,10 @@ def pullbackFstCohomologyZeroIso (hg : g.hom.IsWeakHomotopyEquivalence) (q : ℕ
     (asIso (LocalCoefficientSystem.cohomologyPullback g
       (serreFiberCohomologyLocalSystem hp R k M q) 0)).symm
 
-/-- The inverse of `TauCeti.TopCat.pullbackFstCohomologyZeroIso` pulls a flat section of the local
-system of fibre cohomology of `p` back along `g`, and reads its value at `b'`, a class of the fibre
-of `p` over `g b'`, on the fibre of the base change over `b'` through
-`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`. -/
+/-- The inverse of {name}`TauCeti.TopCat.pullbackFstCohomologyZeroIso` pulls a flat section of the
+local system of fibre cohomology of {lean}`p` back along {lean}`g`, and reads its value at
+{lean}`b'`, a class of the fibre of {lean}`p` over {lean}`g b'`, on the fibre of the base change
+over {lean}`b'` through {name}`TauCeti.TopCat.serreFiberCohomologyLocalSystemPullbackFstIso`. -/
 @[reassoc]
 lemma pullbackFstCohomologyZeroIso_inv_cohomology₀Eval (hg : g.hom.IsWeakHomotopyEquivalence)
     (q : ℕ) (b' : B') :
@@ -123,11 +131,12 @@ section ArbitraryBase
 variable (R : Type u) [Ring R] (k : Type*) [Ring k] [Linear k (ModuleCat.{u} R)]
   (M : ModuleCat.{u} R)
 
-/-- **The column `s = 0` of the second page of the cohomological Serre spectral sequence over an
-arbitrary base.** For a Serre fibration `p : E ⟶ B` over any space `B`, the object `E₂^{0,q}` of
-the second page of the cohomological Serre spectral sequence over the CW approximation of `B`, at
-`st = (s, t)` with `s = 0` and `t = q`, is the zeroth cohomology `H⁰(B; Hq(F; M))` of `B` with
-values in the local system of fibre cohomology `b ↦ Hq(p⁻¹(b); M)` of `p`. -/
+/-- *The column $`s = 0` of the second page of the cohomological Serre spectral sequence over an
+arbitrary base.* For a Serre fibration $`p : E \longrightarrow B` over any space {lean}`B`, the
+object $`E_2^{0,q}` of the second page of the cohomological Serre spectral sequence over the CW
+approximation of {lean}`B`, at {lean}`st` $`= (s, t)` with $`s = 0` and $`t = q`, is the zeroth
+cohomology $`H^0(B; H^q(F; M))` of {lean}`B` with values in the local system of fibre cohomology
+$`b \mapsto H^q(p^{-1}(b); M)` of {lean}`p`. -/
 def arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology (q : ℕ)
     (st : ℤ × ℤ) (hs : st.1 = 0) (ht : st.2 = q) :
     ((p.arbitraryBaseSerreCohomologySpectralSequence R k M).page 2).X st ≅
@@ -137,9 +146,9 @@ def arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology (q 
     pullbackFstCohomologyZeroIso hp (ModuleCat.of R R) k M
       (isWeakHomotopyEquivalence_sigmaCWApproximationMap B) q
 
-/-- `TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology` is
-the identification of the column `s = 0` over the CW approximation, followed by the transfer
-`TauCeti.TopCat.pullbackFstCohomologyZeroIso` to `B`. -/
+/-- {name}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology`
+is the identification of the column $`s = 0` over the CW approximation, followed by the transfer
+{name}`TauCeti.TopCat.pullbackFstCohomologyZeroIso` to {lean}`B`. -/
 theorem arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology_eq (q : ℕ)
     (st : ℤ × ℤ) (hs : st.1 = 0) (ht : st.2 = q) :
     arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology hp R k M q st hs ht =
@@ -149,12 +158,13 @@ theorem arbitraryBaseSerreCohomologySpectralSequenceSecondPageXZeroIsoCohomology
           (isWeakHomotopyEquivalence_sigmaCWApproximationMap B) q :=
   (rfl)
 
-/-- **The row `t = 0` of the second page of the cohomological Serre spectral sequence over an
-arbitrary base.** Let `p : E ⟶ B` be a Serre fibration with path-connected fibres over any space
-`B`. Then `E₂^{s,0} ≅ Hˢ(B; M)`: the object at `st = (s, t)` with `t = 0` of the second page of
-the cohomological Serre spectral sequence over the CW approximation `f : ΓB ⟶ B` is the singular
-cohomology of `B`. It is the identification over `ΓB`, whose base change of `p` has the fibres of
-`p`, followed by the inverse of the isomorphism `Hˢ(B; M) ≅ Hˢ(ΓB; M)` induced by `f`. -/
+/-- *The row $`t = 0` of the second page of the cohomological Serre spectral sequence over an
+arbitrary base.* Let $`p : E \longrightarrow B` be a Serre fibration with path-connected fibres over
+any space {lean}`B`. Then $`E_2^{s,0} \cong H^s(B; M)`: the object at {lean}`st` $`= (s, t)` with
+$`t = 0` of the second page of the cohomological Serre spectral sequence over the CW approximation
+$`f : \Gamma B \longrightarrow B` is the singular cohomology of {lean}`B`. It is the identification
+over $`\Gamma B`, whose base change of {lean}`p` has the fibres of {lean}`p`, followed by the
+inverse of the isomorphism $`H^s(B; M) \cong H^s(\Gamma B; M)` induced by $`f`. -/
 def arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology
     (hconn : ∀ b, PathConnectedSpace (p.fiber b)) (s : ℕ) (st : ℤ × ℤ) (hs : st.1 = s)
     (ht : st.2 = 0) :
@@ -171,10 +181,10 @@ def arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology
       (sigmaCWApproximationMap B) s)).symm
 
 /-- The inverse of
-`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology` is
-the edge map: a class of `B` is pulled back to the CW approximation `ΓB`, identified with the row
-`t = 0` of the second page of the skeletal filtration of `ΓB`, and pulled back along the base
-change of `p`. -/
+{name}`TauCeti.TopCat.arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`
+is the edge map: a class of {lean}`B` is pulled back to the CW approximation $`\Gamma B`, identified
+with the row $`t = 0` of the second page of the skeletal filtration of $`\Gamma B`, and pulled back
+along the base change of {lean}`p`. -/
 lemma arbitraryBaseSerreCohomologySpectralSequenceSecondPageXIsoSingularCohomology_inv
     (hconn : ∀ b, PathConnectedSpace (p.fiber b)) (s : ℕ) (st : ℤ × ℤ) (hs : st.1 = s)
     (ht : st.2 = 0) :

@@ -8,51 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular cohomology with local coefficients
 
-Let `L` be a local coefficient system of `R`-modules on a space `X` and let `M` be an `R`-module.
-Applying `Hom(-, M)` to the singular chains of `X` twisted by `L` gives the twisted singular
-cochain complex: in degree `n` it is the module of morphisms from the twisted `n`-chains to `M`,
-and its differential is precomposition with the twisted singular boundary.  Its cohomology is the
-singular cohomology of `X` with coefficients in `L` and values in `M`.  As for untwisted singular
-cohomology, the cochain groups are modules over any ring `k` acting linearly on `R`-modules: `ℤ`
-always, and `R` itself when `R` is commutative.
+Let $`L` be a local coefficient system of $`R`-modules on a space $`X` and let $`M` be an
+$`R`-module. Applying $`\operatorname{Hom}(-, M)` to the singular chains of $`X` twisted by $`L`
+gives the twisted singular cochain complex: in degree $`n` it is the module of morphisms from the
+twisted $`n`-chains to $`M`, and its differential is precomposition with the twisted singular
+boundary. Its cohomology is the singular cohomology of $`X` with coefficients in $`L` and values in
+$`M`. As for untwisted singular cohomology, the cochain groups are modules over any ring $`k` acting
+linearly on $`R`-modules: $`\mathbb{Z}` always, and $`R` itself when $`R` is commutative.
 
-Since the twisted `n`-chains are the coproduct over the singular `n`-simplices `σ` of the fibre of
-`L` at the initial vertex of `σ`, a twisted `n`-cochain is a family of morphisms `L(σ(0)) ⟶ M`,
-one for each singular `n`-simplex.  So this is cohomology with coefficients in the dual of `L`,
-which is the form in which cap products pair cohomology against homology twisted by the
-orientation system of a manifold.
+Since the twisted $`n`-chains are the coproduct over the singular $`n`-simplices $`\sigma` of the
+fibre of $`L` at the initial vertex of $`\sigma`, a twisted $`n`-cochain is a family of morphisms
+$`L(\sigma(0)) \longrightarrow M`, one for each singular $`n`-simplex. So this is cohomology with
+coefficients in the dual of $`L`, which is the form in which cap products pair cohomology against
+homology twisted by the orientation system of a manifold.
 
-Everything is functorial: a morphism of local coefficient systems `L ⟶ K` induces a cochain map
-from the cochains twisted by `K` to those twisted by `L`, a continuous map `f : X ⟶ Y` induces a
-cochain map from the cochains of `Y` twisted by `L` to those of `X` twisted by the pullback
-system, and for a constant system the construction returns ordinary singular cohomology.
-Pulling a system back along homotopic maps produces canonically isomorphic twisted cochain
-complexes and cohomology groups.
+Everything is functorial: a morphism of local coefficient systems $`L \longrightarrow K` induces a
+cochain map from the cochains twisted by $`K` to those twisted by $`L`, a continuous map
+$`f : X \longrightarrow Y` induces a cochain map from the cochains of $`Y` twisted by $`L` to those
+of $`X` twisted by the pullback system, and for a constant system the construction returns ordinary
+singular cohomology. Pulling a system back along homotopic maps produces canonically isomorphic
+twisted cochain complexes and cohomology groups.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.twistedCochainComplex` and
-  `TauCeti.LocalCoefficientSystem.twistedCohomology`: the twisted singular cochain complex and its
-  cohomology.
-* `TauCeti.LocalCoefficientSystem.twistedCochainComplexCoefficientMap` and
-  `TauCeti.LocalCoefficientSystem.twistedCohomologyCoefficientMap`: change of local coefficient
-  system.
-* `TauCeti.LocalCoefficientSystem.twistedCochainComplexMap` and
-  `TauCeti.LocalCoefficientSystem.twistedCohomologyMap`: the maps induced by a continuous map.
-* `TauCeti.LocalCoefficientSystem.twistedCohomologyPullbackHomotopyIso`: the canonical comparison
-  for pullbacks along homotopic maps.
-* `TauCeti.LocalCoefficientSystem.twistedCohomologyConstantIso`: for a constant system, twisted
-  cohomology is ordinary singular cohomology.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCochainComplex` and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedCohomology`: the twisted singular cochain complex
+  and its cohomology.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCochainComplexCoefficientMap` and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedCohomologyCoefficientMap`: change of local
+  coefficient system.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCochainComplexMap` and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedCohomologyMap`: the maps induced by a continuous
+  map.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCohomologyPullbackHomotopyIso`: the canonical
+  comparison for pullbacks along homotopic maps.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCohomologyConstantIso`: for a constant system,
+  twisted cohomology is ordinary singular cohomology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Sections 3.1 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapters VII--VIII.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapters VII--VIII.
 -/
 
 public section
@@ -74,14 +78,14 @@ section Definition
 
 variable (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The singular cochain complex of `X` with coefficients in the local coefficient system `L` and
-values in `M`: in degree `n`, the `k`-module of morphisms from the twisted singular `n`-chains
-of `X` to `M`. -/
+/-- The singular cochain complex of {lean}`X` with coefficients in the local coefficient system
+{lean}`L` and values in {lean}`M`: in degree $`n`, the {lean}`k`-module of morphisms from the
+twisted singular $`n`-chains of {lean}`X` to {lean}`M`. -/
 abbrev twistedCochainComplex : CochainComplex (ModuleCat.{max v w} k) ℕ :=
   L.twistedChainComplex.linearYonedaObj k M
 
-/-- The singular cohomology of `X` in degree `n` with coefficients in the local coefficient
-system `L` and values in `M`. -/
+/-- The singular cohomology of {lean}`X` in degree {lean}`n` with coefficients in the local
+coefficient system {lean}`L` and values in {lean}`M`. -/
 abbrev twistedCohomology (n : ℕ) : ModuleCat.{max v w} k :=
   (L.twistedCochainComplex k M).homology n
 
@@ -97,7 +101,7 @@ abbrev twistedCochainComplexCoefficientMap (η : L ⟶ K) :
     K.twistedCochainComplex k M ⟶ L.twistedCochainComplex k M :=
   (ChainComplex.linearYonedaFunctor k M).map (twistedChainComplexCoefficientMap η).op
 
-/-- The degree-`n` component of the cochain map induced by a morphism of local coefficient
+/-- The degree-{lean}`n` component of the cochain map induced by a morphism of local coefficient
 systems acts by precomposition. -/
 lemma twistedCochainComplexCoefficientMap_f_apply (η : L ⟶ K) (n : ℕ)
     (g : (K.twistedCochainComplex k M).X n) :
@@ -244,14 +248,15 @@ section Map
 
 variable {Y : TopCat.{v}} (f : X ⟶ Y) (L : LocalCoefficientSystem.{u, v, max v w} R Y)
 
-/-- The cochain map induced by a continuous map `f : X ⟶ Y`, from the cochains of `Y` twisted by
-`L` to the cochains of `X` twisted by the pullback of `L` along `f`. -/
+/-- The cochain map induced by a continuous map $`f : X \longrightarrow Y`, from the cochains of
+{lean}`Y` twisted by {lean}`L` to the cochains of {lean}`X` twisted by the pullback of {lean}`L`
+along {lean}`f`. -/
 abbrev twistedCochainComplexMap :
     L.twistedCochainComplex k M ⟶ ((pullback f.hom).obj L).twistedCochainComplex k M :=
   (ChainComplex.linearYonedaFunctor k M).map (twistedChainComplexMap f L).op
 
-/-- The degree-`n` component of the cochain map induced by a continuous map acts by precomposition
-with the induced morphism of twisted chains. -/
+/-- The degree-{lean}`n` component of the cochain map induced by a continuous map acts by
+precomposition with the induced morphism of twisted chains. -/
 lemma twistedCochainComplexMap_f_apply (n : ℕ) (g : (L.twistedCochainComplex k M).X n) :
     (twistedCochainComplexMap k M f L).f n g = (twistedChainComplexMap f L).f n ≫ g := (rfl)
 
@@ -327,7 +332,7 @@ lemma twistedCochainComplexMap_comp (L : LocalCoefficientSystem.{u, v, max v w} 
     (congrArg ((ChainComplex.linearYonedaFunctor k M).map _ ≫ ·)
       ((ChainComplex.linearYonedaFunctor k M).map_comp _ _))
 
-/-- The cohomology form of `twistedCochainComplexMap_id`. -/
+/-- The cohomology form of {name}`twistedCochainComplexMap_id`. -/
 @[simp]
 lemma twistedCohomologyMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) (n : ℕ) :
     twistedCohomologyMap k M (𝟙 X) L n =
@@ -335,7 +340,7 @@ lemma twistedCohomologyMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) (
   congrArg (fun φ ↦ (HomologicalComplex.homologyFunctor _ _ n).map φ)
     (twistedCochainComplexMap_id k M L)
 
-/-- The cohomology form of `twistedCochainComplexMap_comp`. -/
+/-- The cohomology form of {name}`twistedCochainComplexMap_comp`. -/
 @[simp, reassoc]
 lemma twistedCohomologyMap_comp (L : LocalCoefficientSystem.{u, v, max v w} R Z) (n : ℕ) :
     twistedCohomologyMap k M (f ≫ g) L n =

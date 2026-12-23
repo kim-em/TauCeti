@@ -9,52 +9,58 @@ public import TauCeti.AlgebraicTopology.Cellular.Boundary
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Chains
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Coproduct
 public import TauCeti.AlgebraicTopology.Singular.Twisted.DiskSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cellular differential of a `1`-cell with local coefficients
+# The cellular differential of a $`1`-cell with local coefficients
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ` and let `L` be a local coefficient system
-on `C`. For a `1`-cell `j`, the characteristic map `(D¹, S⁰) ⟶ (X¹, X⁰)` of `j`
-(`TauCeti.characteristicCellPairMap`) carries `H₁(D¹, S⁰; χⱼ*L) ≅ L(χⱼ(0))` into the cellular chain
-group `H₁(X¹, X⁰; L)`. The cellular differential `H₁(X¹, X⁰; L) ⟶ H₀(X⁰, X⁻¹; L)`
-(`TauCeti.twistedCellularDifferential`) sends the image of a coefficient `a` over the centre of
-`j` to the class of `a` transported along the cell to the endpoint `χⱼ(-e₀)`, minus the class of
-`a` transported to the endpoint `χⱼ(e₀)`, where the class in `H₀(X⁰, X⁻¹; L)` of a coefficient over
-a point of the `0`-skeleton is `TauCeti.twistedZeroCellChain`
-(`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`).
-The endpoints are the values of the attaching map of `j`
-(`TauCeti.characteristicCellPairMap_snd`).
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n` and let $`L` be a local
+coefficient system on $`C`. For a $`1`-cell $`j`, the characteristic map
+$`(D^1, S^0) \longrightarrow (X^1, X^0)` of $`j` ({name}`TauCeti.characteristicCellPairMap`) carries
+$`H_1(D^1, S^0; \chi_j^* L) \cong L(\chi_j(0))` into the cellular chain group $`H_1(X^1, X^0; L)`.
+The cellular differential $`H_1(X^1, X^0; L) \longrightarrow H_0(X^0, X^{-1}; L)`
+({name}`TauCeti.twistedCellularDifferential`) sends the image of a coefficient $`a` over the centre
+of $`j` to the class of $`a` transported along the cell to the endpoint $`\chi_j(-e_0)`, minus the
+class of $`a` transported to the endpoint $`\chi_j(e_0)`, where the class in $`H_0(X^0, X^{-1}; L)`
+of a coefficient over a point of the $`0`-skeleton is {forward}`TauCeti.twistedZeroCellChain`
+({forward}`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`).
+The endpoints are the values of the attaching map of $`j`
+({name}`TauCeti.characteristicCellPairMap_snd`).
 
-This is the local-coefficient form of `TauCeti.cellularIncidence_zero`: with constant coefficients
-the transports are identities and the cellular boundary of a `1`-cell is the difference of its two
-endpoints. With coefficients in the local system of fibre homology of a fibration over a CW
-complex, it describes the differential into the column `p = 0` of the cellular chain complex
-whose homology is `H_p(B; H_q(F))`.
+This is the local-coefficient form of
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.EdgeIncidence")}`TauCeti.cellularIncidence_zero`:
+with constant coefficients the transports are identities and the cellular boundary of a $`1`-cell is
+the difference of its two endpoints. With coefficients in the local system of fibre homology of a
+fibration over a CW complex, it describes the differential into the column $`p = 0` of the cellular
+chain complex whose homology is $`H_p(B; H_q(F))`.
 
 ## Main definitions
 
-* `TauCeti.twistedZeroCellChain C L y`: the class in `H₀(X⁰, X⁻¹; L)` of a coefficient over a
-  point `y` of the `0`-skeleton.
+* {forward}`TauCeti.twistedZeroCellChain` applied to $`C`, $`L` and $`y`: the class in
+  $`H_0(X^0, X^{-1}; L)` of a coefficient over a point $`y` of the $`0`-skeleton.
 
 ## Main results
 
-* `TauCeti.twistedZeroCellChain_eq_zero`: over a point of `X⁻¹` this class vanishes.
-* `TauCeti.ι_twistedCellularChainGroupIso_zero_inv`: over the centre of a `0`-cell this class is
-  the summand of the cell in the decomposition `TauCeti.twistedCellularChainGroupIso`.
-* `TauCeti.ιTwistedHomology₀_skeletonPair_subspaceSystem_comp_twistedHomologyπ`: the class of a
-  coefficient over a point of the `0`-skeleton, read with coefficients restricted from the
-  `1`-skeleton, is this class.
-* `TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`:
-  the cellular differential of a `1`-cell with local coefficients.
-* `TauCeti.map_characteristicCellMapIn_eq_cellPathIn`: the characteristic map of a `1`-cell into
-  `C` carries every path class in `D¹` from `-e₀` to `e₀` to the class of the path
-  `TauCeti.cellPathIn` of the cell, along which the transports are taken.
+* {forward}`TauCeti.twistedZeroCellChain_eq_zero`: over a point of $`X^{-1}` this class vanishes.
+* {forward}`TauCeti.ι_twistedCellularChainGroupIso_zero_inv`: over the centre of a $`0`-cell this
+  class is the summand of the cell in the decomposition
+  {name}`TauCeti.twistedCellularChainGroupIso`.
+* {forward}`TauCeti.ιTwistedHomology₀_skeletonPair_subspaceSystem_comp_twistedHomologyπ`: the class
+  of a coefficient over a point of the $`0`-skeleton, read with coefficients restricted from the
+  $`1`-skeleton, is this class.
+* {forward}`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`:
+  the cellular differential of a $`1`-cell with local coefficients.
+* {forward}`TauCeti.map_characteristicCellMapIn_eq_cellPathIn`: the characteristic map of a
+  $`1`-cell into $`C` carries every path class in $`D^1` from $`-e_0` to $`e_0` to the class of the
+  path {name}`TauCeti.cellPathIn` of the cell, along which the transports are taken.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the cellular boundary formula in degree one, and
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the cellular boundary formula in degree one, and
   Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -76,8 +82,8 @@ open Topology.RelCWComplex LocalCoefficientSystem
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
   (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-- **The class of a coefficient over a point `y` of the `0`-skeleton** in the cellular chain
-group `H₀(X⁰, X⁻¹; L)`: its class in `H₀(X⁰; L)`, projected to the relative homology. -/
+/-- *The class of a coefficient over a point {lean}`y` of the $`0`-skeleton* in the cellular chain
+group $`H_0(X^0, X^{-1}; L)`: its class in $`H_0(X^0; L)`, projected to the relative homology. -/
 def twistedZeroCellChain (y : skeletonObj C 1) :
     L.obj (FundamentalGroupoid.mk
         (⟨y, (skeletonLT C ((1 : ℕ) : ℕ∞)).subset_complex y.property⟩ : C)) ⟶
@@ -92,7 +98,7 @@ lemma twistedZeroCellChain_def (y : skeletonObj C 1) :
   (rfl)
 
 /-- The class of a coefficient depends only on the point: identifying the fibres over two equal
-points does not change its class in `H₀(X⁰, X⁻¹; L)`. -/
+points does not change its class in $`H_0(X^0, X^{-1}; L)`. -/
 @[reassoc]
 lemma eqToHom_comp_twistedZeroCellChain {y y' : skeletonObj C 1} (h : y = y') :
     eqToHom (congrArg (fun z : skeletonObj C 1 ↦ L.obj (FundamentalGroupoid.mk
@@ -102,7 +108,7 @@ lemma eqToHom_comp_twistedZeroCellChain {y y' : skeletonObj C 1} (h : y = y') :
   subst h
   exact Category.id_comp _
 
-/-- **A coefficient over a point of `X⁻¹` has class zero** in `H₀(X⁰, X⁻¹; L)`. -/
+/-- *A coefficient over a point of $`X^{-1}` has class zero* in $`H_0(X^0, X^{-1}; L)`. -/
 lemma twistedZeroCellChain_eq_zero (y : skeletonObj C 1)
     (hy : (y : X) ∈ (skeletonLT C (0 : ℕ∞) : Set X)) :
     twistedZeroCellChain C L y = 0 := by
@@ -116,9 +122,9 @@ lemma twistedZeroCellChain_eq_zero (y : skeletonObj C 1)
     (congrArg (_ ≫ ·) ((skeletonPair C 0).twistedHomologyMap_comp_twistedHomologyπ _ 0)))).trans ?_
   exact comp_zero
 
-/-- The class of a coefficient over the centre of `D⁰`, carried to `H₀(X⁰, X⁻¹; L)` by the maps of
-pairs whose composite is the characteristic map of the `0`-cell `k`, is the class of the coefficient
-over the image of the centre. -/
+/-- The class of a coefficient over the centre of $`D^0`, carried to $`H_0(X^0, X^{-1}; L)` by the
+maps of pairs whose composite is the characteristic map of the $`0`-cell {lean}`k`, is the class of
+the coefficient over the image of the centre. -/
 private lemma ιTwistedHomology₀_comp_twistedHomologyπ_comp_twistedHomologyMap (k : cell C 0) :
     ιTwistedHomology₀ _ (diskCenter 0) ≫
         (diskBoundaryPair.{w} 0).twistedHomologyπ
@@ -147,9 +153,9 @@ private lemma ιTwistedHomology₀_comp_twistedHomologyπ_comp_twistedHomologyMa
     ιTwistedHomology₀_homologyMap_assoc]
   rfl
 
-/-- **The cellular chains in degree zero, on the summand of a `0`-cell.** On the summand of a
-`0`-cell `k`, the inverse of `TauCeti.twistedCellularChainGroupIso` is the class
-`TauCeti.twistedZeroCellChain` of a coefficient over the centre of `k`. -/
+/-- *The cellular chains in degree zero, on the summand of a $`0`-cell.* On the summand of a
+$`0`-cell {lean}`k`, the inverse of {name}`TauCeti.twistedCellularChainGroupIso` is the class
+{name}`TauCeti.twistedZeroCellChain` of a coefficient over the centre of {lean}`k`. -/
 @[reassoc]
 lemma ι_twistedCellularChainGroupIso_zero_inv (k : cell C 0) :
     Sigma.ι (fun j : cell C 0 ↦ L.obj (FundamentalGroupoid.mk
@@ -167,8 +173,8 @@ lemma ι_twistedCellularChainGroupIso_zero_inv (k : cell C 0) :
     ((coe_characteristicPairMap_sigmaDiskBoundaryPairIso_diskCenter C 0 k).trans
       (coe_zeroCellCenter k).symm).symm)
 
-/-- The class of a coefficient at a point of the `0`-skeleton, read with coefficients restricted
-from the `1`-skeleton, is its class with coefficients restricted from the complex. -/
+/-- The class of a coefficient at a point of the $`0`-skeleton, read with coefficients restricted
+from the $`1`-skeleton, is its class with coefficients restricted from the complex. -/
 lemma ιTwistedHomology₀_skeletonPair_subspaceSystem_comp_twistedHomologyπ
     (y : skeletonObj C 1) :
     ιTwistedHomology₀ ((skeletonPair C 1).subspaceSystem (skeletonSystem C L (1 + 1))) y ≫
@@ -181,14 +187,15 @@ lemma ιTwistedHomology₀_skeletonPair_subspaceSystem_comp_twistedHomologyπ
     ιTwistedHomology₀_coefficientMap_assoc, skeletonPairSubspaceSystemIso_hom_app]
   exact Category.id_comp _
 
-/-- **The cellular differential of a `1`-cell with local coefficients.** For a `1`-cell `j` with
-characteristic map `f : (D¹, S⁰) ⟶ (X¹, X⁰)`, the cellular differential sends the image under `f`
-of a coefficient `a` over the centre of the disk to the class in `H₀(X⁰, X⁻¹; L)` of `a`
-transported along the image of a path in the disk to the endpoint `f(-e₀)`, minus the class of `a`
-transported to `f(e₀)`. The disk is simply connected, so any paths from its centre may be used;
-the transport ends with the canonical identification `TopPair.subspaceSystemPullbackIso` of the
-fibres over the endpoints, and the endpoints `f(∓e₀)` are the values of the attaching map of `j`
-(`TauCeti.characteristicCellPairMap_snd`). -/
+/-- *The cellular differential of a $`1`-cell with local coefficients.* For a $`1`-cell {lean}`j`
+with characteristic map $`f : (D^1, S^0) \longrightarrow (X^1, X^0)`, the cellular differential
+sends the image under $`f` of a coefficient $`a` over the centre of the disk to the class in
+$`H_0(X^0, X^{-1}; L)` of $`a` transported along the image of a path in the disk to the endpoint
+$`f(-e_0)`, minus the class of $`a` transported to $`f(e_0)`. The disk is simply connected, so any
+paths from its centre may be used; the transport ends with the canonical identification
+{name}`TopPair.subspaceSystemPullbackIso` of the fibres over the endpoints, and the endpoints
+$`f(\mp e_0)` are the values of the attaching map of {lean}`j`
+({name}`TauCeti.characteristicCellPairMap_snd`). -/
 theorem twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero
     (j : cell C 1)
     (pMinus : FundamentalGroupoid.mk (diskCenter.{w} 1) ⟶
@@ -229,10 +236,10 @@ theorem twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDiffere
     (congrArg (_ ≫ ·)
       (ιTwistedHomology₀_skeletonPair_subspaceSystem_comp_twistedHomologyπ C L _))))
 
-/-- **Through the characteristic map of a `1`-cell, a path class in `D¹` between the poles is the
-class of the path of the cell.** Since `D¹` is simply connected, every class from `-e₀` to `e₀` is
-the class of the straight path `TauCeti.diskSegment`, which the characteristic map into `C`
-carries to `TauCeti.cellPathIn`. -/
+/-- *Through the characteristic map of a $`1`-cell, a path class in $`D^1` between the poles is the
+class of the path of the cell.* Since $`D^1` is simply connected, every class from $`-e_0` to $`e_0`
+is the class of the straight path {name}`TauCeti.diskSegment`, which the characteristic map into
+{lean}`C` carries to {name}`TauCeti.cellPathIn`. -/
 lemma map_characteristicCellMapIn_eq_cellPathIn (j : cell C 1)
     (δ : FundamentalGroupoid.mk ((diskBoundaryPair.{w} 1).map sphereMinus) ⟶
       FundamentalGroupoid.mk ((diskBoundaryPair.{w} 1).map spherePlus)) :

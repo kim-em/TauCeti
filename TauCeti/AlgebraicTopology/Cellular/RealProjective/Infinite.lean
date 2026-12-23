@@ -8,28 +8,32 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Inclusion
 public import TauCeti.Topology.CWComplex.Classical.RealProjective.Grassmannian
 public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Connectivity of the stages `RPᴺ → RP∞`
+# Connectivity of the stages $`\mathrm{RP}^N \to \mathrm{RP}^\infty`
 
-The infinite real projective space `RP∞` is the rank-one infinite Grassmannian
-`TauCeti.infiniteGrassmannian ℝ 1`, the colimit in `TopCat` of the finite projective spaces along
-the inclusions `RPⁿ ⊆ RPⁿ⁺¹`, with its final topology. The stage `RPᴺ → RP∞`
-(`TauCeti.RealProjectiveSpace.toInfiniteGrassmannian`) is `N`-connected
-(`TauCeti.RealProjectiveSpace.isNConnected_toInfiniteGrassmannian`). Indeed the inclusion
-`RPᵐ → RPᵐ⁺¹` is the inclusion of the `m`-skeleton, hence `m`-connected
-(`TauCeti.RealProjectiveSpace.isNConnected_inclusion`), and in a sequential colimit of `T1` spaces
-along closed embeddings every compact set lies in a finite stage, so the stage `N` is as connected
-as the maps after it (`TauCeti.TopCat.isNConnected_ι_app_of_isColimit`).
+The infinite real projective space $`\mathrm{RP}^\infty` is the rank-one infinite Grassmannian
+{lean}`TauCeti.infiniteGrassmannian ℝ 1`, the colimit in {name}`TopCat` of the finite projective
+spaces along the inclusions $`\mathrm{RP}^n \subseteq \mathrm{RP}^{n+1}`, with its final topology.
+The stage $`\mathrm{RP}^N \to \mathrm{RP}^\infty`
+({name}`TauCeti.RealProjectiveSpace.toInfiniteGrassmannian`) is $`N`-connected
+({forward}`TauCeti.RealProjectiveSpace.isNConnected_toInfiniteGrassmannian`). Indeed the inclusion
+$`\mathrm{RP}^m \to \mathrm{RP}^{m+1}` is the inclusion of the $`m`-skeleton, hence $`m`-connected
+({name}`TauCeti.RealProjectiveSpace.isNConnected_inclusion`), and in a sequential colimit of $`T_1`
+spaces along closed embeddings every compact set lies in a finite stage, so the stage $`N` is as
+connected as the maps after it ({name}`TauCeti.TopCat.isNConnected_ι_app_of_isColimit`).
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace.isNConnected_toInfiniteGrassmannian`: the stage `RPᴺ → RP∞` is
-  `N`-connected.
+* {forward}`TauCeti.RealProjectiveSpace.isNConnected_toInfiniteGrassmannian`: the stage
+  $`\mathrm{RP}^N \to \mathrm{RP}^\infty` is $`N`-connected.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12 and Proposition 4.13.
 -/
 
@@ -41,8 +45,9 @@ open CategoryTheory
 
 namespace TauCeti.RealProjectiveSpace
 
-/-- **The stage `RPᴺ → RP∞` is `N`-connected.** The finite Grassmannians `Gr₁(ℝᵐ⁺¹) ≅ RPᵐ` form a
-sequence along the inclusions of skeleta, which are `m`-connected, and `RP∞` is its colimit along
+/-- *The stage $`\mathrm{RP}^N \to \mathrm{RP}^\infty` is {lean}`N`-connected.* The finite
+Grassmannians $`\mathrm{Gr}_1(\mathbb{R}^{m+1}) \cong \mathrm{RP}^m` form a sequence along the
+inclusions of skeleta, which are $`m`-connected, and $`\mathrm{RP}^\infty` is its colimit along
 closed embeddings. -/
 theorem isNConnected_toInfiniteGrassmannian (N : ℕ) :
     (toInfiniteGrassmannian N).IsNConnected N := by

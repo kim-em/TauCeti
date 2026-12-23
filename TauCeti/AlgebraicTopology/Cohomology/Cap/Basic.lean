@@ -9,55 +9,67 @@ public import TauCeti.Algebra.Homology.Monoidal.Cap.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Pairing
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cap product of singular homology and cohomology
 
-Let `C` be a `k`-linear monoidal category with coproducts.  For a space `X`, the cap product of
+Let $`C` be a $`k`-linear monoidal category with coproducts. For a space $`X`, the cap product of
 singular chains and cochains is the cap product of chains and cochains
-`TauCeti.ChainComplex.capChain` along the Alexander–Whitney diagonal
-`X.alexanderWhitneyDiagonal u : C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of a coefficient morphism
-`u : T ⟶ R ⊗ S`, and along the chain map `M ⊗ C(X; S) ⟶ C(X; P)` induced by a coefficient pairing
-`μ : M ⊗ S ⟶ P` (`SSet.chainComplexPairing`, which needs `M ⊗ -` to preserve coproducts).  A
-cochain `φ` of degree `p` with values in `M` caps a singular simplex `σ` of degree `n = p + q` to
-the singular `q`-simplex given by the back `q`-face of `σ`, with coefficient `φ` of the front
-`p`-face of `σ` paired with `S` through `μ`, after the coefficient morphism `u`
-(`TopCat.ιChainComplex_capChain_alexanderWhitneyDiagonal`).  It satisfies the boundary formula
-`TauCeti.ChainComplex.capChain_comp_d`, `∂(σ ⌢ φ) = (-1)^p (∂σ ⌢ φ - σ ⌢ δφ)`, and so, when `C` is
-moreover abelian, descends to the cap product `TopCat.singularCap` of singular cohomology with
-singular homology, which is `k`-linear in the cohomology class and natural in `X` (the projection
-formula `f_*(x ⌢ f^*α) = f_*x ⌢ α`, `TopCat.singularCap_naturality`).
+{name}`TauCeti.ChainComplex.capChain` along the Alexander–Whitney diagonal
+$`\operatorname{alexanderWhitneyDiagonal}_X(u) : C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of
+a coefficient morphism $`u : T \longrightarrow R \otimes S`, and along the chain map
+$`M \otimes C(X; S) \longrightarrow C(X; P)` induced by a coefficient pairing
+$`\mu : M \otimes S \longrightarrow P` ({name}`SSet.chainComplexPairing`, which needs $`M \otimes -`
+to preserve coproducts). A cochain $`\varphi` of degree $`p` with values in $`M` caps a singular
+simplex $`\sigma` of degree $`n = p + q` to the singular $`q`-simplex given by the back $`q`-face of
+$`\sigma`, with coefficient $`\varphi` of the front $`p`-face of $`\sigma` paired with $`S` through
+$`\mu`, after the coefficient morphism $`u`
+({forward}`TopCat.ιChainComplex_capChain_alexanderWhitneyDiagonal`). It satisfies the boundary
+formula {name}`TauCeti.ChainComplex.capChain_comp_d`,
+$`\partial(\sigma \frown \varphi) = (-1)^p (\partial\sigma \frown \varphi - \sigma \frown \delta\varphi)`,
+and so, when $`C` is moreover abelian, descends to the cap product {forward}`TopCat.singularCap` of
+singular cohomology with singular homology, which is $`k`-linear in the cohomology class and natural
+in $`X` (the projection formula $`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`,
+{forward}`TopCat.singularCap_naturality`).
 
-For coefficients in modules over a commutative ring `k`, take `C := ModuleCat k`,
-`R = S = T = 𝟙_ (ModuleCat k)` (the module `k`), `u = (λ_ _).inv` and `μ = (ρ_ M).hom`, the
-action `M ⊗ k ⟶ M`; then `σ ⌢ φ = φ(σ|[0, …, p]) σ|[p, …, n]`, the cap product of Hatcher,
-Section 3.3.
+For coefficients in modules over a commutative ring $`k`, take $`C` := {name}`ModuleCat` $`k`,
+$`R = S = T = 𝟙_{\operatorname{ModuleCat}(k)}` (the module $`k`), $`u` the inverse of the left
+unitor ({name}`CategoryTheory.MonoidalCategory.leftUnitor`) and $`\mu = \rho_M`, the action
+$`M \otimes k \longrightarrow M`; then
+$`\sigma \frown \varphi = \varphi(\sigma|[0, \ldots, p])\, \sigma|[p, \ldots, n]`, the cap product
+of Hatcher, Section 3.3.
 
 ## Main definitions and results
 
-* `TopCat.ιChainComplex_capChain_alexanderWhitneyDiagonal`: the cap product of a singular simplex
-  and a singular cochain.
-* `TopCat.singularCap`: the cap product `Hᵖ(X; R, M) ⟶ (Hₙ(X; T) ⟶ H_q(X; P))`, with
-  `TopCat.singularCap_def` exhibiting it as a cap product of chains and cochains,
-  `TopCat.singularCap_homologyπ` computing it on classes of cycles and cocycles and
-  `TopCat.singularCap_naturality` its naturality.
-* `TopCat.singularCapAddHom`: capping with a fixed class `z ∈ Hₙ(X; T)`, as an additive map
-  `Hᵖ(X; R, M) →+ H_q(X; P)`, with `TopCat.singularCapAddHom_naturality` its naturality and
-  `TopCat.singularCapAddHom_add`, `TopCat.singularCapAddHom_smul` and
-  `TopCat.singularCapAddHom_zsmul` its additivity in the class.
-* `TopCat.singularCapLinearMap`: capping with a fixed class `μ ∈ Hₙ(X; k)`, as a `k`-linear map
-  `Hᵖ(X; k) → H_q(X; k)`, with `TopCat.singularCapLinearMap_naturality` its naturality.
-* `TopCat.singularCapLinearMap_singularCohomologyChainCoefficientMap`: capping with a class whose
-  chain coefficients are changed along an isomorphism to the unit object.
-* `TopCat.singularCap_eqToHom`: the cap product does not depend on how the `k`-linear structure
-  of `C` is presented.
-* `TopCat.singularCap_coefficient_naturality`: compatible changes of every coefficient object
-  commute with the native cap product on homology and cohomology.
-* `TopCat.singularCap_coefficient_naturality_map`: the same square combined with a map of spaces.
+* {forward}`TopCat.ιChainComplex_capChain_alexanderWhitneyDiagonal`: the cap product of a singular
+  simplex and a singular cochain.
+* {forward}`TopCat.singularCap`: the cap product
+  $`H^p(X; R, M) \longrightarrow (H_n(X; T) \longrightarrow H_q(X; P))`, with
+  {forward}`TopCat.singularCap_def` exhibiting it as a cap product of chains and cochains,
+  {forward}`TopCat.singularCap_homologyπ` computing it on classes of cycles and cocycles and
+  {forward}`TopCat.singularCap_naturality` its naturality.
+* {forward}`TopCat.singularCapAddHom`: capping with a fixed class $`z \in H_n(X; T)`, as an additive
+  map $`H^p(X; R, M) \to H_q(X; P)`, with {forward}`TopCat.singularCapAddHom_naturality` its
+  naturality and {forward}`TopCat.singularCapAddHom_add`, {forward}`TopCat.singularCapAddHom_smul`
+  and {forward}`TopCat.singularCapAddHom_zsmul` its additivity in the class.
+* {forward}`TopCat.singularCapLinearMap`: capping with a fixed class $`\mu \in H_n(X; k)`, as a
+  $`k`-linear map $`H^p(X; k) \to H_q(X; k)`, with {forward}`TopCat.singularCapLinearMap_naturality`
+  its naturality.
+* {forward}`TopCat.singularCapLinearMap_singularCohomologyChainCoefficientMap`: capping with a class
+  whose chain coefficients are changed along an isomorphism to the unit object.
+* {forward}`TopCat.singularCap_eqToHom`: the cap product does not depend on how the $`k`-linear
+  structure of $`C` is presented.
+* {forward}`TopCat.singularCap_coefficient_naturality`: compatible changes of every coefficient
+  object commute with the native cap product on homology and cohomology.
+* {forward}`TopCat.singularCap_coefficient_naturality_map`: the same square combined with a map of
+  spaces.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3.
 -/
 
@@ -81,10 +93,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [MonoidalPreadditive C] {k : Type*} [Semiring k] [Linear k C] [MonoidalLinear k C]
   {R S T M P : C} [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- **The cap product of a singular simplex and a singular cochain**: for a cochain `φ` of degree
-`p`, the cap product of a singular `(p + q)`-simplex `σ` with `φ` is the back `q`-face of `σ`, with
-coefficient `φ` of the front `p`-face of `σ` paired with `S` through `μ`, after the coefficient
-morphism `u`. -/
+/-- *The cap product of a singular simplex and a singular cochain*: for a cochain {lean}`φ` of
+degree {lean}`p`, the cap product of a singular $`(p + q)`-simplex {lean}`σ` with {lean}`φ` is the
+back {lean}`q`-face of {lean}`σ`, with coefficient {lean}`φ` of the front {lean}`p`-face of
+{lean}`σ` paired with {lean}`S` through {lean}`μ`, after the coefficient morphism {lean}`u`. -/
 lemma ιChainComplex_capChain_alexanderWhitneyDiagonal (X : TopCat.{w}) (u : T ⟶ R ⊗ S)
     (μ : M ⊗ S ⟶ P) (p q n : ℕ) (h : p + q = n) (φ : ((toSSet.obj X).chainComplex R).X p ⟶ M)
     (σ : (toSSet.obj X) _⦋n⦌) :
@@ -107,11 +119,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [MonoidalPreadditive C] {R S T M P : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- **The cap product of singular cohomology and singular homology**,
-`Hᵖ(X; R, M) ⟶ (Hₙ(X; T) ⟶ H_q(X; P))` for `p + q = n`: the cap product of homology and
-cohomology classes along the Alexander–Whitney diagonal `X.alexanderWhitneyDiagonal u` and the
-chain map induced by the pairing `μ : M ⊗ S ⟶ P`, `k`-linear in the cohomology class and natural in
-`X` (`TopCat.singularCap_naturality`). -/
+/-- *The cap product of singular cohomology and singular homology*,
+$`H^p(X; R, M) \longrightarrow (H_n(X; T) \longrightarrow H_q(X; P))` for $`p + q = n`: the cap
+product of homology and cohomology classes along the Alexander–Whitney diagonal
+{lean}`X.alexanderWhitneyDiagonal u` and the chain map induced by the pairing
+$`\mu : M \otimes S \longrightarrow P`, {lean}`k`-linear in the cohomology class and natural in
+{name}`X` ({forward}`TopCat.singularCap_naturality`). -/
 def singularCap (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C] [MonoidalLinear k C]
     (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ P) (p q n : ℕ) (h : p + q = n) :
     X.singularCohomology R k M p →ₗ[k]
@@ -141,9 +154,10 @@ lemma singularCap_homologyπ (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C]
         ((toSSet.obj X).chainComplex P).homologyπ q :=
   TauCeti.ChainComplex.cap_homologyπ _ _ _ _ _ _ _
 
-/-- **Naturality of the cap product**, the projection formula `f_*(x ⌢ f^*α) = f_*x ⌢ α`: for a
-continuous map `f : X ⟶ Y`, capping with the pull-back of a cohomology class of `Y` and pushing
-forward along `f` is pushing forward along `f` and capping with the class. -/
+/-- *Naturality of the cap product*, the projection formula
+$`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`: for a continuous map $`f : X \longrightarrow Y`,
+capping with the pull-back of a cohomology class of {lean}`Y` and pushing forward along {lean}`f` is
+pushing forward along {lean}`f` and capping with the class. -/
 lemma singularCap_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) (k : Type*) [Ring k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ P) (p q n : ℕ)
     (h : p + q = n) (α : Y.singularCohomology R k M p) :
@@ -154,9 +168,10 @@ lemma singularCap_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) (k : Type*) [Ring 
     (alexanderWhitneyDiagonal_naturality f u)
     (SSet.chainComplexPairing_naturality (toSSet.map f) μ).symm p q n h α
 
-/-- The singular cap product does not depend on how the `k`-linear structure of `C` is presented:
-along an equality `L₁ = L₂` of `k`-linear structures, capping with the image of a class under the
-identification `eqToHom` of the two cohomology modules is capping with the class. -/
+/-- The singular cap product does not depend on how the {lean}`k`-linear structure of {lean}`C` is
+presented: along an equality $`L_1 = L_2` of {lean}`k`-linear structures, capping with the image of
+a class under the identification {name}`eqToHom` of the two cohomology modules is capping with the
+class. -/
 lemma singularCap_eqToHom {k : Type*} [Ring k] (L₁ L₂ : Linear k C) (h : L₁ = L₂)
     [@MonoidalLinear k _ C _ _ L₁ _ _] [@MonoidalLinear k _ C _ _ L₂ _ _] (X : TopCat.{w})
     (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ P) (p q n : ℕ) (hpq : p + q = n)
@@ -173,9 +188,9 @@ section Coefficients
 variable {R' S' T' M' P' : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M')]
 
-/-- If `c ≫ u = u' ≫ (a ⊗ b)` and `(v ▷ S') ≫ μ' = (M ◁ b) ≫ μ ≫ e`, then cap with the
-cochain pulled back by `a` and postcomposed by `v` equals cap between the homology maps
-of `c` and `e`. -/
+/-- If $`c \gg u = u' \gg (a \otimes b)` and {lean}`(v ▷ S') ≫ μ' = (M ◁ b) ≫ μ ≫ e`, then cap with
+the cochain pulled back by {lean}`a` and postcomposed by {lean}`v` equals cap between the homology
+maps of {lean}`c` and {lean}`e`. -/
 theorem singularCap_coefficient_naturality (X : TopCat.{w}) (k : Type*) [Ring k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (u' : T' ⟶ R' ⊗ S')
     (μ : M ⊗ S ⟶ P) (μ' : M' ⊗ S' ⟶ P')
@@ -248,9 +263,9 @@ variable {R₀ : Type w} [CommRing R₀] (k : Type*) [Ring k] [Linear k (ModuleC
   [MonoidalLinear k (ModuleCat.{w} R₀)] {R S T M P : ModuleCat.{w} R₀}
   (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ P)
 
-/-- **Capping with a homology class**: for `z ∈ Hₙ(X; T)` and `p + q = n`, the additive map
-`Hᵖ(X; R, M) →+ H_q(X; P)`, `α ↦ z ⌢ α`, for the cap product along the coefficient morphisms `u`
-and `μ` (`TopCat.singularCap`). -/
+/-- *Capping with a homology class*: for $`z \in H_n(X; T)` and $`p + q = n`, the additive map
+$`H^p(X; R, M) \to H_q(X; P)`, $`\alpha \mapsto z \frown \alpha`, for the cap product along the
+coefficient morphisms {lean}`u` and {lean}`μ` ({name}`TopCat.singularCap`). -/
 def singularCapAddHom (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X) :
     X.singularCohomology R k M p →+
@@ -259,7 +274,7 @@ def singularCapAddHom (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
   map_zero' := by simp
   map_add' α β := by simp
 
-/-- `TopCat.singularCapAddHom k u μ X h z α` is the cap product `z ⌢ α`. -/
+/-- {lean}`TopCat.singularCapAddHom k u μ X h z α` is the cap product $`z \frown \alpha`. -/
 theorem singularCapAddHom_apply (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X)
     (α : X.singularCohomology R k M p) :
@@ -267,7 +282,7 @@ theorem singularCapAddHom_apply (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
   (rfl)
 
 /-- Capping with a sum of homology classes is the sum of the caps:
-`(z + z') ⌢ α = z ⌢ α + z' ⌢ α`. -/
+$`(z + z') \frown \alpha = z \frown \alpha + z' \frown \alpha`. -/
 @[simp]
 theorem singularCapAddHom_add (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
     (z z' : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X) :
@@ -276,7 +291,8 @@ theorem singularCapAddHom_add (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n)
   ext α
   simp [singularCapAddHom_apply]
 
-/-- Capping with a scalar multiple of a homology class: `(r • z) ⌢ α = r • (z ⌢ α)`. -/
+/-- Capping with a scalar multiple of a homology class:
+$`(r \bullet z) \frown \alpha = r \bullet (z \frown \alpha)`. -/
 @[simp]
 theorem singularCapAddHom_smul (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n) (r : R₀)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X) :
@@ -284,7 +300,8 @@ theorem singularCapAddHom_smul (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n) (r
   ext α
   simp [singularCapAddHom_apply]
 
-/-- Capping with an integer multiple of a homology class: `(d • z) ⌢ α = d • (z ⌢ α)`. -/
+/-- Capping with an integer multiple of a homology class:
+$`(d \bullet z) \frown \alpha = d \bullet (z \frown \alpha)`. -/
 @[simp]
 theorem singularCapAddHom_zsmul (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n) (d : ℤ)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X) :
@@ -292,8 +309,8 @@ theorem singularCapAddHom_zsmul (X : TopCat.{w}) {p q n : ℕ} (h : p + q = n) (
   ext α
   simp [singularCapAddHom_apply]
 
-/-- **Naturality of capping with a homology class**, `f_*(z ⌢ f^*α) = f_*z ⌢ α`, the projection
-formula `TopCat.singularCap_naturality` evaluated at `z`. -/
+/-- *Naturality of capping with a homology class*, $`f_*(z \frown f^*\alpha) = f_*z \frown \alpha`,
+the projection formula {name}`TopCat.singularCap_naturality` evaluated at {lean}`z`. -/
 theorem singularCapAddHom_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) {p q n : ℕ} (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X)
     (α : Y.singularCohomology R k M p) :
@@ -310,9 +327,9 @@ section ModuleCat
 
 variable (X : TopCat.{w}) (k : Type w) [CommRing k]
 
-/-- **Capping with a homology class**: for `μ ∈ Hₙ(X; k)` and `p + q = n`, the `k`-linear map
-`Hᵖ(X; k) → H_q(X; k)`, `α ↦ μ ⌢ α`, with the cap product taken along the unitors of
-`𝟙_ (ModuleCat k)`. -/
+/-- *Capping with a homology class*: for $`\mu \in H_n(X; k)` and $`p + q = n`, the {lean}`k`-linear
+map $`H^p(X; k) \to H_q(X; k)`, $`\alpha \mapsto \mu \frown \alpha`, with the cap product taken
+along the unitors of {lean}`𝟙_ (ModuleCat k)`. -/
 def singularCapLinearMap {p q n : ℕ} (h : p + q = n)
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p →ₗ[k]
@@ -322,7 +339,7 @@ def singularCapLinearMap {p q n : ℕ} (h : p + q = n)
   map_add' α β := by simp
   map_smul' c α := by simp
 
-/-- `TopCat.singularCapLinearMap k h μ α` is the cap product `μ ⌢ α`. -/
+/-- {lean}`TopCat.singularCapLinearMap X k h μ α` is the cap product $`\mu \frown \alpha`. -/
 @[simp]
 theorem singularCapLinearMap_apply {p q n : ℕ} (h : p + q = n)
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X)
@@ -332,17 +349,19 @@ theorem singularCapLinearMap_apply {p q n : ℕ} (h : p + q = n)
         p q n h α).hom μ :=
   (rfl)
 
-/-- `TopCat.singularCapLinearMap` is `TopCat.singularCapAddHom` along the unitors of
-`𝟙_ (ModuleCat k)`. -/
+/-- {name}`TopCat.singularCapLinearMap` is {name}`TopCat.singularCapAddHom` along the unitors of
+{lean}`𝟙_ (ModuleCat k)`. -/
 theorem toAddMonoidHom_singularCapLinearMap {p q n : ℕ} (h : p + q = n)
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X) :
     (X.singularCapLinearMap k h μ).toAddMonoidHom =
       X.singularCapAddHom k (λ_ (𝟙_ (ModuleCat.{w} k))).inv (λ_ (𝟙_ (ModuleCat.{w} k))).hom h μ :=
   (rfl)
 
-/-- **Naturality of capping with a homology class**, `f_*(μ ⌢ f^*α) = f_*μ ⌢ α`: for a continuous
-map `f : X ⟶ Y`, capping `μ ∈ Hₙ(X; k)` with the pull-back of `α ∈ Hᵖ(Y; k)` and pushing forward
-is capping the push-forward of `μ` with `α`. -/
+/-- *Naturality of capping with a homology class*,
+$`f_*(\mu \frown f^*\alpha) = f_*\mu \frown \alpha`: for a continuous map
+$`f : X \longrightarrow Y`, capping $`\mu \in H_n(X; k)` with the pull-back of
+$`\alpha \in H^p(Y; k)` and pushing forward is capping the push-forward of {lean}`μ` with {lean}`α`.
+-/
 theorem singularCapLinearMap_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) {p q n : ℕ}
     (h : p + q = n)
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X)
@@ -356,9 +375,10 @@ theorem singularCapLinearMap_naturality {X Y : TopCat.{w}} (f : X ⟶ Y) {p q n 
     ← singularCapAddHom_apply]
   exact singularCapAddHom_naturality k _ _ f h μ α
 
-/-- **Capping across a change of chain coefficients**: for an isomorphism `e : A ≅ 𝟙_ (ModuleCat k)`
-of chain coefficients, capping the image of `μ ∈ Hₙ(X; A)` under `e` with the pull-back along
-`e⁻¹` of `α ∈ Hᵖ(X; A)` is the cap product of `μ` with `α` along the right unitors. -/
+/-- *Capping across a change of chain coefficients*: for an isomorphism
+{lean}`e : A ≅ 𝟙_ (ModuleCat k)` of chain coefficients, capping the image of $`\mu \in H_n(X; A)`
+under {lean}`e` with the pull-back along $`e^{-1}` of $`\alpha \in H^p(X; A)` is the cap product of
+{lean}`μ` with {lean}`α` along the right unitors. -/
 theorem singularCapLinearMap_singularCohomologyChainCoefficientMap {p q n : ℕ} (h : p + q = n)
     {A : ModuleCat.{w} k} (e : A ≅ 𝟙_ (ModuleCat.{w} k))
     (μ : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj A).obj X)

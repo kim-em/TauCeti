@@ -16,77 +16,91 @@ import TauCeti.AlgebraicTopology.Cohomology.Cross.Product
 import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
 import TauCeti.AlgebraicTopology.Cohomology.Point
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cross
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping a relative cross product with a class of either factor
 
-Let `(X, B)` be a pair and `Y` a space, and consider the product pair
-`(X, B) × Y = (X × Y, B × Y)`. For a relative class `o ∈ Hₘ(X, B; R)` and a class
-`x ∈ H_q(Y; S)`, the relative cross product `o × x` lies in `Hₘ₊q(X × Y, B × Y; R ⊗ S)`. This file
-shows that capping it with the pull-back of a relative cohomology class `u ∈ Hᵐ(X, B)` along the
-first projection, and pushing forward along the second projection, gives back `x` scaled by the
-Kronecker pairing of `u` and `o`:
+Let $`(X, B)` be a pair and $`Y` a space, and consider the product pair
+$`(X, B) \times Y = (X \times Y, B \times Y)`. For a relative class $`o \in H_m(X, B; R)` and a
+class $`x \in H_q(Y; S)`, the relative cross product $`o \times x` lies in
+$`H_{m+q}(X \times Y, B \times Y; R \otimes S)`. This file shows that capping it with the pull-back
+of a relative cohomology class $`u \in H^m(X, B)` along the first projection, and pushing forward
+along the second projection, gives back $`x` scaled by the Kronecker pairing of $`u` and $`o`:
 
-`pr₂_*((o × x) ⌢ pr₁^* u) = ⟨u, o⟩ • x`
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* u) = \langle u, o\rangle \cdot x`
 
-(`TopCat.singularCap_singularHomologyCrossRel`), for every class `u` in the image of the connecting
-morphism `δ : Hᵐ⁻¹(B) ⟶ Hᵐ(X, B)`. Every class is in that image when `Hᵐ(X) = 0`
-(`TopCat.singularCap_singularHomologyCrossRel_of_isZero`), for instance when `X` is a vector space
-and `B` the complement of the origin, so that `(X × Y, B × Y)` is the Thom pair of the product
-bundle `X × Y → Y`, `o` is a local orientation of `X` and `u` its dual local cohomology class. Then
-`pr₁^* u` is a Thom class of the product bundle, and the formula says that the homology Thom map
-`z ↦ pr₂_*(z ⌢ pr₁^* u)` is the inverse of the suspension isomorphism `x ↦ o × x`. The restriction
-to the image of `δ` comes from the method of proof, which reduces relative products to absolute
-ones through the connecting morphisms.
+({forward}`TopCat.singularCap_singularHomologyCrossRel`), for every class $`u` in the image of the
+connecting morphism $`\delta : H^{m-1}(B) \longrightarrow H^m(X, B)`. Every class is in that image
+when $`H^m(X) = 0` ({forward}`TopCat.singularCap_singularHomologyCrossRel_of_isZero`), for instance
+when $`X` is a vector space and $`B` the complement of the origin, so that
+$`(X \times Y, B \times Y)` is the Thom pair of the product bundle $`X \times Y \to Y`, $`o` is a
+local orientation of $`X` and $`u` its dual local cohomology class. Then $`\operatorname{pr}_1^* u`
+is a Thom class of the product bundle, and the formula says that the homology Thom map
+$`z \mapsto \operatorname{pr}_{2*}(z \frown \operatorname{pr}_1^* u)` is the inverse of the
+suspension isomorphism $`x \mapsto o \times x`. The restriction to the image of $`\delta` comes from
+the method of proof, which reduces relative products to absolute ones through the connecting
+morphisms.
 
-The proof reduces to absolute products through the connecting morphisms. For `u = δσ`, capping
-with `δσ` is capping the boundary with `σ` (`TopPair.singularCap_singularCohomologyδ`), and the
-boundary of `o × x` is `∂o × x` (`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`). The
+The proof reduces to absolute products through the connecting morphisms. For $`u = \delta\sigma`,
+capping with $`\delta\sigma` is capping the boundary with $`\sigma`
+({name}`TopPair.singularCap_singularCohomologyδ`), and the boundary of $`o \times x` is
+$`\partial o \times x` ({name}`TopCat.singularHomologyCrossRel_comp_singularHomologyδ`). The
 Kronecker pairing of a cap product is that of a cup product
-(`TopCat.singularCap_comp_singularKronecker`), the cup product of the pull-backs along the two
-projections is the cohomology cross product (`TauCeti.singularCross_eq_singularCup`), and the
+({name}`TopCat.singularCap_comp_singularKronecker`), the cup product of the pull-backs along the two
+projections is the cohomology cross product ({name}`TauCeti.singularCross_eq_singularCup`), and the
 Kronecker pairing of cross products is the product of the Kronecker pairings
-(`TopCat.singularHomologyCross_comp_singularKronecker_singularCross`). So both sides have the same
-Kronecker pairing with every class with injective coefficients, and such pairings separate the
-classes of `H_q(Y; S)` (`TopCat.singularKronecker_bijective`).
+({name}`TopCat.singularHomologyCross_comp_singularKronecker_singularCross`). So both sides have the
+same Kronecker pairing with every class with injective coefficients, and such pairings separate the
+classes of $`H_q(Y; S)` ({name}`TopCat.singularKronecker_bijective`).
 
 The connecting morphisms are compatible with the Kronecker pairing,
-`⟨δσ, o⟩ = ⟨σ, ∂o⟩` (`TopPair.singularKronecker_singularCohomologyδ`), so the scalar `⟨σ, ∂o⟩`
-produced by the proof is `⟨u, o⟩`.
+$`\langle \delta\sigma, o\rangle = \langle \sigma, \partial o\rangle`
+({name}`TopPair.singularKronecker_singularCohomologyδ`), so the scalar
+$`\langle\sigma, \partial o\rangle` produced by the proof is $`\langle u, o\rangle`.
 
-For a finite-dimensional real normed space `V` and the Thom pair `(V × Y, (V ∖ 0) × Y)` of the
-product bundle, the homology Thom map `a ↦ pr₂_*(a ⌢ pr₁^* u)` is then a left inverse of the
-bijection `x ↦ o × x` (`TauCeti.bijective_singularHomologyCrossRel_tmul_complSingleton`), for a
-generator `o` of `H_r(V, V ∖ 0; k)` and its dual class `u`
-(`TauCeti.exists_singularKronecker_complSingleton_eq_one`). It is linear over the cohomology of `Y`
-up to the sign `(-1)^(r j)` by the projection formula
-(`TopPair.map_singularCap_absoluteSingularCap`), so capping with the pull-back of `ψ ∈ Hʲ(Y; k)`
-along the second projection is
+For a finite-dimensional real normed space $`V` and the Thom pair
+$`(V \times Y, (V \setminus 0) \times Y)` of the product bundle, the homology Thom map
+$`a \mapsto \operatorname{pr}_{2*}(a \frown \operatorname{pr}_1^* u)` is then a left inverse of the
+bijection $`x \mapsto o \times x`
+({name}`TauCeti.bijective_singularHomologyCrossRel_tmul_complSingleton`), for a generator $`o` of
+$`H_r(V, V \setminus 0; k)` and its dual class $`u`
+({name}`TauCeti.exists_singularKronecker_complSingleton_eq_one`). It is linear over the cohomology
+of $`Y` up to the sign $`(-1)^{r j}` by the projection formula
+({name}`TopPair.map_singularCap_absoluteSingularCap`), so capping with the pull-back of
+$`\psi \in H^j(Y; k)` along the second projection is
 
-`(o × x) ⌢ pr₂^* ψ = (-1)^(r j) o × (x ⌢ ψ)`
+$`(o \times x) \frown \operatorname{pr}_2^* \psi = (-1)^{r j} o \times (x \frown \psi)`
 
-(`TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul`), for every `o` since both sides are
-linear in `o`. The positive degree `r ≠ 0` is needed for the homology Thom map.
+({forward}`TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul`), for every $`o` since both
+sides are linear in $`o`. The positive degree $`r \ne 0` is needed for the homology Thom map.
 
 The pair is in the first factor, as for the relative cross product
-`TopCat.singularHomologyCrossRel`, and the coefficients are modules over a commutative ring `k`.
+{name}`TopCat.singularHomologyCrossRel`, and the coefficients are modules over a commutative ring
+$`k`.
 
 ## Main results
 
-* `TopCat.singularHomologyCrossRel_comp_singularCap_comp_singularKronecker`: the Kronecker pairing
-  `⟨c, pr₂_*((o × x) ⌢ pr₁^* δσ)⟩ = ⟨δσ, o⟩ ⟨c, x⟩`, with coefficients in any module.
-* `TopCat.singularCap_singularHomologyCrossRel`: `pr₂_*((o × x) ⌢ pr₁^* u) = ⟨u, o⟩ • x` for `u`
-  in the image of `δ`.
-* `TopCat.singularCap_singularHomologyCrossRel_of_isZero`: the same for every `u` when
-  `Hᵐ(X) = 0`.
-* `TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul`:
-  `(o × x) ⌢ pr₂^* ψ = (-1)^(r j) o × (x ⌢ ψ)` on the Thom pair of a product bundle.
+* {forward}`TopCat.singularHomologyCrossRel_comp_singularCap_comp_singularKronecker`: the Kronecker
+  pairing
+  $`\langle c, \operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* \delta\sigma)\rangle = \langle \delta\sigma, o\rangle \langle c, x\rangle`,
+  with coefficients in any module.
+* {forward}`TopCat.singularCap_singularHomologyCrossRel`:
+  $`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* u) = \langle u, o\rangle \cdot x`
+  for $`u` in the image of $`\delta`.
+* {forward}`TopCat.singularCap_singularHomologyCrossRel_of_isZero`: the same for every $`u` when
+  $`H^m(X) = 0`.
+* {forward}`TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul`:
+  $`(o \times x) \frown \operatorname{pr}_2^* \psi = (-1)^{r j} o \times (x \frown \psi)` on the
+  Thom pair of a product bundle.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Sections 6 and 7 (the slant and cap products of
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Sections 6 and 7 (the slant and cap products of
   cross products, and the Thom isomorphism).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (cap products) and Section 4.D (the Thom isomorphism of a product bundle).
 -/
 
@@ -104,9 +118,10 @@ variable {k : Type w} [CommRing k] {X Y : TopCat.{w}} {B : Set X} {R S : ModuleC
 
 variable {p q : ℕ} {I : ModuleCat.{w} k}
 
-/-- On `B × Y`: the homeomorphism `B × Y ≅ fst⁻¹(B)`, capping with the pull-back of `σ` to
-`fst⁻¹(B)`, pushing forward to `Y` and evaluating `c` is capping with the pull-back of `σ` along the
-first projection of `B × Y` and evaluating the pull-back of `c` along the second. -/
+/-- On $`B \times Y`: the homeomorphism $`B \times Y \cong \operatorname{fst}^{-1}(B)`, capping with
+the pull-back of {lean}`σ` to $`\operatorname{fst}^{-1}(B)`, pushing forward to {lean}`Y` and
+evaluating {lean}`c` is capping with the pull-back of {lean}`σ` along the first projection of
+$`B \times Y` and evaluating the pull-back of {lean}`c` along the second. -/
 private lemma map_prodPreimageFstIso_hom_comp_singularCap_comp_singularKronecker
     (σ : (TopPair.ofSubset B).snd.singularCohomology R k (𝟙_ (ModuleCat.{w} k)) p)
     (c : Y.singularCohomology S k I q) :
@@ -139,9 +154,12 @@ private lemma map_prodPreimageFstIso_hom_comp_singularCap_comp_singularKronecker
     prodPreimageFstIso_hom_comp_ofSubsetMap_fst_snd X Y B,
     singularKronecker_naturality]
 
-/-- **The Kronecker pairing of `pr₂_*((o × x) ⌢ pr₁^* δσ)`.** For `σ ∈ Hᵖ(B)` and a class
-`c ∈ H^q(Y; S, I)`, evaluating `c` on `pr₂_*((o × x) ⌢ pr₁^* δσ)`, for `o ∈ Hₚ₊₁(X, B; R)` and
-`x ∈ H_q(Y; S)`, is the product of the evaluations `⟨δσ, o⟩` and `⟨c, x⟩`. -/
+/-- *The Kronecker pairing of
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* \delta\sigma)`.* For
+$`\sigma \in H^p(B)` and a class $`c \in H^q(Y; S, I)`, evaluating {lean}`c` on
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* \delta\sigma)`, for
+$`o \in H_{p+1}(X, B; R)` and $`x \in H_q(Y; S)`, is the product of the evaluations
+$`\langle \delta\sigma, o\rangle` and $`\langle c, x\rangle`. -/
 theorem singularHomologyCrossRel_comp_singularCap_comp_singularKronecker
     (σ : (TopPair.ofSubset B).snd.singularCohomology R k (𝟙_ (ModuleCat.{w} k)) p)
     (c : Y.singularCohomology S k I q) :
@@ -190,12 +208,14 @@ theorem singularHomologyCrossRel_comp_singularCap_comp_singularKronecker
   exact (Category.assoc _ _ _).trans <| congrArg (_ ≫ ·) <| (Category.assoc _ _ _).trans <|
     congrArg (_ ≫ ·) <| congrArg (_ ≫ ·) (Category.assoc _ _ _)
 
-/-- **Capping a relative cross product with a class of the first factor**,
-`pr₂_*((o × x) ⌢ pr₁^* u) = ⟨u, o⟩ • x`: for a relative class `u ∈ Hᵖ⁺¹(X, B)` in the image of the
-connecting morphism `Hᵖ(B) ⟶ Hᵖ⁺¹(X, B)`, a relative class `o ∈ Hₚ₊₁(X, B; R)` and a class
-`x ∈ H_q(Y; S)`, capping the relative cross product `o × x ∈ Hₚ₊q₊₁(X × Y, B × Y; R ⊗ S)` with the
-pull-back of `u` along the first projection and pushing forward along the second projection gives
-`x` scaled by the Kronecker pairing `⟨u, o⟩`. -/
+/-- *Capping a relative cross product with a class of the first factor*,
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* u) = \langle u, o\rangle \cdot x`:
+for a relative class $`u \in H^{p+1}(X, B)` in the image of the connecting morphism
+$`H^p(B) \longrightarrow H^{p+1}(X, B)`, a relative class $`o \in H_{p+1}(X, B; R)` and a class
+$`x \in H_q(Y; S)`, capping the relative cross product
+$`o \times x \in H_{p+q+1}(X \times Y, B \times Y; R \otimes S)` with the pull-back of {lean}`u`
+along the first projection and pushing forward along the second projection gives {lean}`x` scaled by
+the Kronecker pairing $`\langle u, o\rangle`. -/
 theorem singularCap_singularHomologyCrossRel
     (u : (TopPair.ofSubset B).singularCohomology R k (𝟙_ (ModuleCat.{w} k)) (p + 1))
     (hu : u ∈ Set.range ((TopPair.ofSubset B).singularCohomologyδ R k (𝟙_ _) p (p + 1) rfl))
@@ -222,11 +242,12 @@ theorem singularCap_singularHomologyCrossRel
     ModuleCat.MonoidalCategory.leftUnitor_hom_apply] at h
   exact h
 
-/-- **Capping a relative cross product with a class of the first factor, when `Hᵖ⁺¹(X) = 0`**:
-`pr₂_*((o × x) ⌢ pr₁^* u) = ⟨u, o⟩ • x` for every relative class `u ∈ Hᵖ⁺¹(X, B)`. By the exact
-sequence of the pair, every such class comes from `Hᵖ(B)`; this is the case of a vector space `X`
-with `B` the complement of the origin, where `pr₁^* u` is a Thom class of the product bundle
-`X × Y → Y` when `u` is a local cohomology generator. -/
+/-- *Capping a relative cross product with a class of the first factor, when $`H^{p+1}(X) = 0`*:
+$`\operatorname{pr}_{2*}((o \times x) \frown \operatorname{pr}_1^* u) = \langle u, o\rangle \cdot x`
+for every relative class $`u \in H^{p+1}(X, B)`. By the exact sequence of the pair, every such class
+comes from $`H^p(B)`; this is the case of a vector space {lean}`X` with {lean}`B` the complement of
+the origin, where $`\operatorname{pr}_1^* u` is a Thom class of the product bundle
+$`X \times Y \to Y` when {lean}`u` is a local cohomology generator. -/
 theorem singularCap_singularHomologyCrossRel_of_isZero
     (hX : IsZero (X.singularCohomology R k (𝟙_ (ModuleCat.{w} k)) (p + 1)))
     (u : (TopPair.ofSubset B).singularCohomology R k (𝟙_ (ModuleCat.{w} k)) (p + 1))
@@ -258,8 +279,8 @@ open Set Module
 variable {V : Type w} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {k : Type w} [CommRing k] (L : ModuleCat.{w} k)
 
-/-- The case of `TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul` where `o` generates the
-local homology of `V` at `0` and `V` has dimension `p + 1`. -/
+/-- The case of {forward}`TauCeti.absoluteSingularCap_singularHomologyCrossRel_tmul` where {lean}`o`
+generates the local homology of {lean}`V` at $`0` and {lean}`V` has dimension $`p + 1`. -/
 private theorem absoluteSingularCap_singularHomologyCrossRel_tmul_of_span_eq_top (Y : TopCat.{w})
     {p j q n m : ℕ} (hr : finrank ℝ V = p + 1)
     {o : (TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology
@@ -318,13 +339,15 @@ private theorem absoluteSingularCap_singularHomologyCrossRel_tmul_of_span_eq_top
       Y.singularCap k (λ_ L).inv (λ_ L).hom j q (j + q) rfl ψ y) (hΦ (j + q) x))
   rw [← hb, hb', TensorProduct.tmul_smul, map_zsmul]
 
-/-- **Capping the Thom isomorphism of a product bundle with a class of the base.** Let `V` be a
-finite-dimensional real normed space, `o ∈ H_r(V, V ∖ 0; k)` with `r ≠ 0`, `Y` a space,
-`x ∈ H_{j+q}(Y; L)` and `ψ ∈ Hʲ(Y; k)`. In the Thom pair `(V × Y, (V ∖ 0) × Y)` of the product
-bundle, capping the relative cross product `o × x` with the pull-back `pr₂^* ψ` of `ψ` along the
-projection to `Y` is `(-1)^(r j)` times the cross product of `o` with `x ⌢ ψ`. The proof inverts
-`x ↦ o × x` by the homology Thom map of `TopCat.singularCap_singularHomologyCrossRel_of_isZero`,
-which is only available in positive degree, hence the hypothesis `r ≠ 0`. -/
+/-- *Capping the Thom isomorphism of a product bundle with a class of the base.* Let {lean}`V` be a
+finite-dimensional real normed space, $`o \in H_r(V, V \setminus 0; k)` with $`r \ne 0`, {lean}`Y` a
+space, $`x \in H_{j+q}(Y; L)` and $`\psi \in H^j(Y; k)`. In the Thom pair
+$`(V \times Y, (V \setminus 0) \times Y)` of the product bundle, capping the relative cross product
+$`o \times x` with the pull-back $`\operatorname{pr}_2^* \psi` of {lean}`ψ` along the projection to
+{lean}`Y` is $`(-1)^{r j}` times the cross product of {lean}`o` with $`x \frown \psi`. The proof
+inverts $`x \mapsto o \times x` by the homology Thom map of
+{name}`TopCat.singularCap_singularHomologyCrossRel_of_isZero`, which is only available in positive
+degree, hence the hypothesis $`r \ne 0`. -/
 theorem absoluteSingularCap_singularHomologyCrossRel_tmul (Y : TopCat.{w}) {r j q n m : ℕ}
     (hr₀ : r ≠ 0) (hn : r + (j + q) = n) (hm : r + q = m) (h : j + m = n)
     (o : (TopPair.ofSubset (X := TopCat.of V) {(0 : V)}ᶜ).singularHomology

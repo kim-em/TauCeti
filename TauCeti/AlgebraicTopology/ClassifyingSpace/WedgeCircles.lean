@@ -14,90 +14,100 @@ public import TauCeti.RepresentationTheory.Homological.GroupHomology.DirectedUni
 import Mathlib.Algebra.Category.ModuleCat.AB
 import TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A wedge of circles is a classifying space of a free group
 
-A wedge of circles indexed by `S` is a `K(F, 1)` for the free group `F = FreeGroup S`
-(`TauCeti.WedgeSum.isEilenbergMacLaneSpaceOne_circle`), and it is a CW complex. By the uniqueness
-of `K(G, 1)` spaces of CW type it is homotopy equivalent to Milnor's classifying space
-`classifyingSpace (FreeGroup S)`, by a homotopy equivalence
-`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace S` which induces the identity of `F` under the
-two identifications of fundamental groups: the loop around the `i`-th circle goes to the
-generator `i` (`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop`).
+A wedge of circles indexed by $`S` is a $`K(F, 1)` for the free group
+{forward_lean}`F = FreeGroup S` ({name}`TauCeti.WedgeSum.isEilenbergMacLaneSpaceOne_circle`), and it
+is a CW complex. By the uniqueness of $`K(G, 1)` spaces of CW type it is homotopy equivalent to
+Milnor's classifying space {forward_lean (ns := TauCeti)}`classifyingSpace (FreeGroup S)`, by a
+homotopy equivalence {forward_lean}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace S` which
+induces the identity of $`F` under the two identifications of fundamental groups: the loop around
+the $`i`-th circle goes to the generator $`i`
+({forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop`).
 
 The equivalence need not preserve the base point; the path
-`TauCeti.wedgeCirclesClassifyingSpaceBasepointPath` from the image of the wedge point to the base
-point of the classifying space supplies the change of base point.
+{forward}`TauCeti.wedgeCirclesClassifyingSpaceBasepointPath` from the image of the wedge point to
+the base point of the classifying space supplies the change of base point.
 
 The wedge of circles is also homotopy equivalent to the cellular model of the free group. For the
-presentation of `FreeGroup S` with no relators the presentation complex is the wedge of circles
-itself (`TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`), and since it is already aspherical,
-the cells of dimension at least `3` which build the cellular classifying space out of it change
-nothing up to homotopy. So the inclusion of the wedge of circles into
-`cellularClassifyingSpace (∅ : Set (FreeGroup S))` is a homotopy equivalence
-`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace S`, which is pointed and induces the
-quotient map `PresentedGroup.mk ∅` on fundamental groups
-(`TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles`).
+presentation of {forward_lean}`FreeGroup S` with no relators the presentation complex is the wedge
+of circles itself ({name}`TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`), and since it is
+already aspherical, the cells of dimension at least $`3` which build the cellular classifying space
+out of it change nothing up to homotopy. So the inclusion of the wedge of circles into
+{forward_lean (ns := TauCeti)}`cellularClassifyingSpace (∅ : Set (FreeGroup S))` is a homotopy
+equivalence {forward_lean}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace S`, which is
+pointed and induces the quotient map {lean}`PresentedGroup.mk ∅` on fundamental groups
+({forward}`TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles`).
 
 Through Milnor's model, the singular homology of the wedge of circles with coefficients in a
-commutative ring `k` is the group homology of the free group with trivial coefficients `k`, in
-every degree (`TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology`). The wedge has no cells of
-dimension at least `2`, so its homology vanishes in those degrees
-(`TauCeti.WedgeSum.isZero_singularHomology_circle`). Therefore so does the singular homology of
-`classifyingSpace (FreeGroup S)`, with coefficients in any abelian category with exact coproducts
-(`TauCeti.isZero_classifyingSpace_singularHomology_freeGroup`), and the group homology
-`Hₙ(FreeGroup S, k)` for `n ≥ 2` (`TauCeti.isZero_groupHomology_freeGroup`). The same holds for
-an infinite cyclic subgroup of any group (`TauCeti.isZero_groupHomology_res_zpowers`), and hence,
-since every class of a directed union of subgroups comes from a member, for a group which is the
-directed union of infinite cyclic subgroups (`TauCeti.isZero_groupHomology_of_directed_zpowers`).
-In degree one, the Hurewicz class of a loop corresponds to the class of the element of the free
-group it represents, both in the abelianization of the free group and in its first group homology
-(`FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles`); in
-particular the loop around the `i`-th circle corresponds to the generator `i`
-(`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles_expLoop`). The
-index set `S`, the coefficient ring `k` and the group `G` live in an arbitrary universe, except in
-these degree-one comparisons with the integers, which are for `S : Type`.
+commutative ring $`k` is the group homology of the free group with trivial coefficients $`k`, in
+every degree ({forward}`TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology`). The wedge has no
+cells of dimension at least $`2`, so its homology vanishes in those degrees
+({name}`TauCeti.WedgeSum.isZero_singularHomology_circle`). Therefore so does the singular homology
+of {forward_lean (ns := TauCeti)}`classifyingSpace (FreeGroup S)`, with coefficients in any abelian
+category with exact coproducts
+({forward}`TauCeti.isZero_classifyingSpace_singularHomology_freeGroup`), and the group homology
+$`H_n(\operatorname{FreeGroup}(S), k)` for $`n \ge 2`
+({forward}`TauCeti.isZero_groupHomology_freeGroup`). The same holds for an infinite cyclic subgroup
+of any group ({forward}`TauCeti.isZero_groupHomology_res_zpowers`), and hence, since every class of
+a directed union of subgroups comes from a member, for a group which is the directed union of
+infinite cyclic subgroups ({forward}`TauCeti.isZero_groupHomology_of_directed_zpowers`). In degree
+one, the Hurewicz class of a loop corresponds to the class of the element of the free group it
+represents, both in the abelianization of the free group and in its first group homology
+({forward}`FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles`);
+in particular the loop around the $`i`-th circle corresponds to the generator $`i`
+({forward}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles_expLoop`).
+The index set $`S`, the coefficient ring $`k` and the group $`G` live in an arbitrary universe,
+except in these degree-one comparisons with the integers, which are for {forward_lean}`(S : Type)`.
 
 ## Main definitions
 
-* `TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace`: the homotopy equivalence from the wedge of
-  circles indexed by `S` to `classifyingSpace (FreeGroup S)`.
-* `TauCeti.wedgeCirclesClassifyingSpaceBasepointPath`: the change of base point it requires.
-* `TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace`: the inclusion of the wedge of
-  circles into the cellular classifying space of the free presentation, as a homotopy
+* {forward}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace`: the homotopy equivalence from the
+  wedge of circles indexed by $`S` to
+  {forward_lean (ns := TauCeti)}`classifyingSpace (FreeGroup S)`.
+* {forward}`TauCeti.wedgeCirclesClassifyingSpaceBasepointPath`: the change of base point it
+  requires.
+* {forward}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace`: the inclusion of the wedge
+  of circles into the cellular classifying space of the free presentation, as a homotopy
   equivalence.
-* `TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology`: the isomorphism
-  `Hₙ(⋁ S¹; k) ≅ Hₙ(FreeGroup S, k)`.
+* {forward}`TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology`: the isomorphism
+  $`H_n(\bigvee S^1; k) \cong H_n(\operatorname{FreeGroup}(S), k)`.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace`:
-  the equivalence induces the identification of both fundamental groups with `FreeGroup S`.
-* `TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop`: it sends the loop
-  around the `i`-th circle to the generator `i`.
-* `TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles`: the inclusion
-  of the wedge of circles into the cellular model induces the quotient map from the free group to
-  the presented group without relators.
-* `TauCeti.isZero_classifyingSpace_singularHomology_freeGroup`: the singular homology of the
-  classifying space of a free group vanishes in every degree at least `2`.
-* `TauCeti.isZero_groupHomology_freeGroup`: the group homology of a free group with trivial
-  coefficients in a commutative ring vanishes in every degree at least `2`.
-* `TauCeti.isZero_groupHomology_of_directed_zpowers`: so does that of a directed union of
+* {forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace`:
+  the equivalence induces the identification of both fundamental groups with
+  {forward_lean}`FreeGroup S`.
+* {forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop`: it sends the
+  loop around the $`i`-th circle to the generator $`i`.
+* {forward}`TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles`: the
+  inclusion of the wedge of circles into the cellular model induces the quotient map from the free
+  group to the presented group without relators.
+* {forward}`TauCeti.isZero_classifyingSpace_singularHomology_freeGroup`: the singular homology of
+  the classifying space of a free group vanishes in every degree at least $`2`.
+* {forward}`TauCeti.isZero_groupHomology_freeGroup`: the group homology of a free group with trivial
+  coefficients in a commutative ring vanishes in every degree at least $`2`.
+* {forward}`TauCeti.isZero_groupHomology_of_directed_zpowers`: so does that of a directed union of
   infinite cyclic subgroups.
-* `TauCeti.classifyingSpaceFirstHomologyAddEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace`,
-  `FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles`: on first
-  homology, the equivalence sends the class of a loop to the class of the element of the free
-  group it represents.
-* `TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles_expLoop`: the loop
-  around the `i`-th circle goes to the class of the generator `i` in `H₁(FreeGroup S, ℤ)`.
+* {forward}`TauCeti.classifyingSpaceFirstHomologyAddEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace`,
+  {forward}`FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles`:
+  on first homology, the equivalence sends the class of a loop to the class of the element of the
+  free group it represents.
+* {forward}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles_expLoop`:
+  the loop around the $`i`-th circle goes to the class of the generator $`i` in
+  $`H_1(\operatorname{FreeGroup}(S), \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.B, Theorem 1B.8.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -124,26 +134,27 @@ private theorem exists_wedgeCirclesHomotopyEquivClassifyingSpace :
   (isEilenbergMacLaneSpaceOne_circle S).isAspherical.exists_homotopyEquiv_classifyingSpace
     (circleFundamentalGroupMulEquiv S)
 
-/-- **A wedge of circles is homotopy equivalent to Milnor's classifying space of the free group
-on its circles.** The equivalence induces the identity of `FreeGroup S` under the identifications
+/-- *A wedge of circles is homotopy equivalent to Milnor's classifying space of the free group on
+its circles.* The equivalence induces the identity of {lean}`FreeGroup S` under the identifications
 of both fundamental groups, after the change of base point along
-`TauCeti.wedgeCirclesClassifyingSpaceBasepointPath`. -/
+{forward}`TauCeti.wedgeCirclesClassifyingSpaceBasepointPath`. -/
 def wedgeCirclesHomotopyEquivClassifyingSpace :
     (WedgeSum fun _ : S ↦ (1 : Circle)) ≃ₕ classifyingSpace (FreeGroup S) :=
   (exists_wedgeCirclesHomotopyEquivClassifyingSpace S).choose
 
 /-- The path from the image of the wedge point under
-`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` to the base point of the classifying space,
-along which it induces the identity of `FreeGroup S`. -/
+{name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` to the base point of the classifying
+space, along which it induces the identity of {lean}`FreeGroup S`. -/
 def wedgeCirclesClassifyingSpaceBasepointPath :
     Path ((wedgeCirclesHomotopyEquivClassifyingSpace S).toFun (base _))
       (classifyingSpaceBasepoint (FreeGroup S)) :=
   (exists_wedgeCirclesHomotopyEquivClassifyingSpace S).choose_spec.choose
 
-/-- The homotopy equivalence `TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` induces the
-identity of `FreeGroup S` under the identification `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`
-of the fundamental group of the wedge of circles and the identification
-`TauCeti.classifyingSpaceFundamentalGroupMulEquiv` of that of the classifying space. -/
+/-- The homotopy equivalence {name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` induces the
+identity of {lean}`FreeGroup S` under the identification
+{name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv` of the fundamental group of the wedge of
+circles and the identification {name}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv` of that of
+the classifying space. -/
 theorem classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace
     (a : FundamentalGroup (WedgeSum fun _ : S ↦ (1 : Circle)) (base _)) :
     classifyingSpaceFundamentalGroupMulEquiv (FreeGroup S)
@@ -152,9 +163,9 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCirclesHomotopyEquivCl
       circleFundamentalGroupMulEquiv S a :=
   (exists_wedgeCirclesHomotopyEquivClassifyingSpace S).choose_spec.choose_spec a
 
-/-- The homotopy equivalence `TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` sends the loop
-going once around the `i`-th circle to the generator `i` of the free group, under the
-identification `TauCeti.classifyingSpaceFundamentalGroupMulEquiv`. -/
+/-- The homotopy equivalence {name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` sends the
+loop going once around the {lean}`i`-th circle to the generator {lean}`i` of the free group, under
+the identification {name}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv`. -/
 theorem classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop (i : S) :
     classifyingSpaceFundamentalGroupMulEquiv (FreeGroup S)
       (fundamentalGroupMulEquivOfPath (wedgeCirclesClassifyingSpaceBasepointPath S)
@@ -167,13 +178,13 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCircles_expLoop (i : S
 
 /-! ### The cellular model of a free group -/
 
-/-- **The cellular classifying space of a free group is homotopy equivalent to a wedge of
-circles.** For the presentation of `FreeGroup S` with generators `S` and no relators, the
-presentation complex is the wedge of circles indexed by `S`
-(`TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`), which is already aspherical, so the cells of
-dimension at least `3` attached to it change nothing up to homotopy: the inclusion of the wedge of
-circles into the cellular classifying space is a homotopy equivalence
-(`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace_apply`). -/
+/-- *The cellular classifying space of a free group is homotopy equivalent to a wedge of circles.*
+For the presentation of {lean}`FreeGroup S` with generators {lean}`S` and no relators, the
+presentation complex is the wedge of circles indexed by {lean}`S`
+({name}`TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`), which is already aspherical, so the
+cells of dimension at least $`3` attached to it change nothing up to homotopy: the inclusion of the
+wedge of circles into the cellular classifying space is a homotopy equivalence
+({forward}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace_apply`). -/
 def wedgeCirclesHomotopyEquivCellularClassifyingSpace :
     (WedgeSum fun _ : S ↦ (1 : Circle)) ≃ₕ cellularClassifyingSpace (∅ : Set (FreeGroup S)) :=
   let e := TwoCellAttachment.inclHomeomorphOfIsEmpty
@@ -181,8 +192,8 @@ def wedgeCirclesHomotopyEquivCellularClassifyingSpace :
   e.toHomotopyEquiv.trans <| PresentationComplex.homotopyEquivCellularClassifyingSpace <|
     (isEilenbergMacLaneSpaceOne_circle S).isAspherical.of_homotopyEquiv e.toHomotopyEquiv _
 
-/-- The homotopy equivalence `TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace` is the
-inclusion of the wedge of circles, through the presentation complex. -/
+/-- The homotopy equivalence {name}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace` is
+the inclusion of the wedge of circles, through the presentation complex. -/
 @[simp]
 theorem wedgeCirclesHomotopyEquivCellularClassifyingSpace_apply
     (y : WedgeSum fun _ : S ↦ (1 : Circle)) :
@@ -190,18 +201,18 @@ theorem wedgeCirclesHomotopyEquivCellularClassifyingSpace_apply
       killHomotopyGroupsIncl 2 _ _ (PresentationComplex.incl (∅ : Set (FreeGroup S)) y) := by
   simp [wedgeCirclesHomotopyEquivCellularClassifyingSpace]
 
-/-- The homotopy equivalence `TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace` sends the
-wedge point to the base point of the cellular classifying space. -/
+/-- The homotopy equivalence {name}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace` sends
+the wedge point to the base point of the cellular classifying space. -/
 theorem wedgeCirclesHomotopyEquivCellularClassifyingSpace_base :
     (wedgeCirclesHomotopyEquivCellularClassifyingSpace S).toFun (base _) =
       cellularClassifyingSpaceBasepoint (∅ : Set (FreeGroup S)) :=
   wedgeCirclesHomotopyEquivCellularClassifyingSpace_apply S _
 
-/-- The homotopy equivalence `TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace` induces
-the quotient map `PresentedGroup.mk ∅` from the free group to the presented group without
-relators, under the identification `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv` of the
-fundamental group of the wedge of circles and the identification
-`TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv` of that of the cellular classifying
+/-- The homotopy equivalence {name}`TauCeti.wedgeCirclesHomotopyEquivCellularClassifyingSpace`
+induces the quotient map {lean}`PresentedGroup.mk ∅` from the free group to the presented group
+without relators, under the identification {name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`
+of the fundamental group of the wedge of circles and the identification
+{name}`TauCeti.cellularClassifyingSpaceFundamentalGroupMulEquiv` of that of the cellular classifying
 space. -/
 @[simp]
 theorem cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles
@@ -224,20 +235,20 @@ theorem cellularClassifyingSpaceFundamentalGroupMulEquiv_mapOfEq_wedgeCircles
 
 /-! ### Homology -/
 
-/-- **The homology of a wedge of circles is the group homology of the free group.** For every
-commutative ring `k`, the singular homology `Hₙ(⋁ S¹; k)` of the wedge of circles indexed by `S`
-is Mathlib's group homology `Hₙ(FreeGroup S, k)` of the trivial representation: the map induced by
-`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- *The homology of a wedge of circles is the group homology of the free group.* For every
+commutative ring {lean}`k`, the singular homology $`H_n(\bigvee S^1; k)` of the wedge of circles
+indexed by {lean}`S` is Mathlib's group homology $`H_n(\operatorname{FreeGroup}(S), k)` of the
+trivial representation: the map induced by {name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace`
+followed by {name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 def wedgeCirclesSingularHomologyIsoGroupHomology (k : Type u) [CommRing k] (n : ℕ) :
     ((singularChains k).obj (TopCat.of (WedgeSum fun _ : S ↦ (1 : Circle)))).homology n ≅
       groupHomology (Rep.trivial k (FreeGroup S) k) n :=
   (wedgeCirclesHomotopyEquivClassifyingSpace S).singularHomologyIso (ModuleCat.of k k) n ≪≫
     classifyingSpaceSingularHomologyIsoGroupHomology k (FreeGroup S) n
 
-/-- The identification `TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology` is the map induced
-on homology by `TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace`, followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- The identification {name}`TauCeti.wedgeCirclesSingularHomologyIsoGroupHomology` is the map
+induced on homology by {name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace`, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 theorem wedgeCirclesSingularHomologyIsoGroupHomology_hom (k : Type u) [CommRing k] (n : ℕ) :
     (wedgeCirclesSingularHomologyIsoGroupHomology S k n).hom =
       HomologicalComplex.homologyMap ((singularChains k).map
@@ -248,10 +259,10 @@ theorem wedgeCirclesSingularHomologyIsoGroupHomology_hom (k : Type u) [CommRing 
   congrArg (· ≫ (classifyingSpaceSingularHomologyIsoGroupHomology k (FreeGroup S) n).hom)
     ((wedgeCirclesHomotopyEquivClassifyingSpace S).singularHomologyIso_hom (ModuleCat.of k k) n)
 
-/-- **The homology of the classifying space of a free group vanishes in degrees at least `2`.**
-Milnor's classifying space of `FreeGroup S` is homotopy equivalent to the wedge of circles indexed
-by `S`, so its singular homology vanishes in every degree `n ≥ 2`, with coefficients in any
-abelian category with exact coproducts. -/
+/-- *The homology of the classifying space of a free group vanishes in degrees at least $`2`.*
+Milnor's classifying space of {lean}`FreeGroup S` is homotopy equivalent to the wedge of circles
+indexed by {lean}`S`, so its singular homology vanishes in every degree $`n \ge 2`, with
+coefficients in any abelian category with exact coproducts. -/
 theorem isZero_classifyingSpace_singularHomology_freeGroup {A : Type w} [Category.{v} A]
     [HasCoproducts.{u} A] [Abelian A] [AB4OfSize.{u} A] (R : A) {n : ℕ} (hn : 2 ≤ n) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor.{u} A n).obj R).obj
@@ -259,15 +270,15 @@ theorem isZero_classifyingSpace_singularHomology_freeGroup {A : Type w} [Categor
   (WedgeSum.isZero_singularHomology_circle S R hn).of_iso
     ((wedgeCirclesHomotopyEquivClassifyingSpace S).singularHomologyIso R n).symm
 
-/-- **The group homology of a free group vanishes in degrees at least `2`**, with trivial
-coefficients in any commutative ring `k`: it is the homology of a wedge of circles. -/
+/-- *The group homology of a free group vanishes in degrees at least $`2`*, with trivial
+coefficients in any commutative ring {lean}`k`: it is the homology of a wedge of circles. -/
 theorem isZero_groupHomology_freeGroup (k : Type u) [CommRing k] {n : ℕ} (hn : 2 ≤ n) :
     IsZero (groupHomology (Rep.trivial k (FreeGroup S) k) n) :=
   (isZero_classifyingSpace_singularHomology_freeGroup S (ModuleCat.of k k) hn).of_iso
     (classifyingSpaceSingularHomologyIsoGroupHomology k (FreeGroup S) n).symm
 
 /-- An infinite cyclic subgroup has no group homology with trivial coefficients in degrees
-`n ≥ 2`, since it is free on one generator. -/
+$`n \ge 2`, since it is free on one generator. -/
 theorem isZero_groupHomology_res_zpowers (k : Type u) [CommRing k] {G : Type u} [Group G] {g : G}
     (hg : ¬IsOfFinOrder g) {n : ℕ} (hn : 2 ≤ n) :
     IsZero (groupHomology (Rep.res (Subgroup.zpowers g).subtype (Rep.trivial k G k)) n) := by
@@ -280,10 +291,10 @@ theorem isZero_groupHomology_res_zpowers (k : Type u) [CommRing k] {G : Type u} 
   ext
   simp
 
-/-- **Homology of a directed union of infinite cyclic subgroups.** If `G` is the union of a
+/-- *Homology of a directed union of infinite cyclic subgroups.* If {lean}`G` is the union of a
 directed family of infinite cyclic subgroups, then its group homology with trivial coefficients
-vanishes in degrees `n ≥ 2`. For an empty family `G` is trivial, and the statement is the vanishing
-of the homology of a trivial group in positive degrees. -/
+vanishes in degrees $`n \ge 2`. For an empty family {lean}`G` is trivial, and the statement is the
+vanishing of the homology of a trivial group in positive degrees. -/
 theorem isZero_groupHomology_of_directed_zpowers (k : Type u) [CommRing k] {G : Type u} [Group G]
     {ι : Type*} {g : ι → G} (hg : ∀ i, ¬IsOfFinOrder (g i))
     (hS : Directed (· ≤ ·) fun i ↦ Subgroup.zpowers (g i))
@@ -304,9 +315,10 @@ theorem isZero_groupHomology_of_directed_zpowers (k : Type u) [CommRing k] {G : 
 
 variable {S : Type}
 
-/-- On integral first homology, `TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` sends the
-Hurewicz class of a loop at the wedge point to the class in `(FreeGroup S)ᵃᵇ` of the element of
-the free group it represents under `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`. -/
+/-- On integral first homology, {name}`TauCeti.wedgeCirclesHomotopyEquivClassifyingSpace` sends the
+Hurewicz class of a loop at the wedge point to the class in
+$`\operatorname{FreeGroup}(S)^{\mathrm{ab}}` of the element of the free group it represents under
+{name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`. -/
 theorem classifyingSpaceFirstHomologyAddEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace
     (a : FundamentalGroup (WedgeSum fun _ : S ↦ (1 : Circle)) (base _)) :
     classifyingSpaceFirstHomologyAddEquiv (FreeGroup S)
@@ -320,11 +332,12 @@ theorem classifyingSpaceFirstHomologyAddEquiv_map_wedgeCirclesHomotopyEquivClass
       (wedgeCirclesClassifyingSpaceBasepointPath S),
     classifyingSpaceFundamentalGroupMulEquiv_map_wedgeCirclesHomotopyEquivClassifyingSpace]
 
-/-- **The first homology of a wedge of circles agrees with the first group homology of the free
-group.** Under `TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, the Hurewicz class of
-a loop `a` at the wedge point is the class in `H₁(FreeGroup S, ℤ)` of the `1`-cycle, with
-coefficient `1`, at the element of the free group that `a` represents under
-`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`. -/
+/-- *The first homology of a wedge of circles agrees with the first group homology of the free
+group.* Under {name}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, the Hurewicz class
+of a loop {lean}`a` at the wedge point is the class in
+$`H_1(\operatorname{FreeGroup}(S), \mathbb{Z})` of the $`1`-cycle, with coefficient $`1`, at the
+element of the free group that {lean}`a` represents under
+{name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`. -/
 -- Not a simp lemma: singularChainComplexFunctor_obj_map rewrites the chain map first.
 theorem _root_.FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles
     (a : FundamentalGroup (WedgeSum fun _ : S ↦ (1 : Circle)) (base _)) :
@@ -342,9 +355,10 @@ theorem _root_.FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomolo
   exact groupHomology.H1AddEquivOfIsTrivial_symm_tmul
     (A := Rep.trivial ℤ (FreeGroup S) ℤ) _ 1
 
-/-- The loop going once around the `i`-th circle of the wedge corresponds, under
-`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, to the class in `H₁(FreeGroup S, ℤ)`
-of the `1`-cycle at the generator `i` with coefficient `1`. -/
+/-- The loop going once around the {lean}`i`-th circle of the wedge corresponds, under
+{name}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, to the class in
+$`H_1(\operatorname{FreeGroup}(S), \mathbb{Z})` of the $`1`-cycle at the generator {lean}`i` with
+coefficient $`1`. -/
 theorem classifyingSpaceFirstHomologyAddEquivGroupHomology_map_wedgeCircles_expLoop (i : S) :
     classifyingSpaceFirstHomologyAddEquivGroupHomology (FreeGroup S)
       ((HomologicalComplex.homologyMap ((singularChains ℤ).map

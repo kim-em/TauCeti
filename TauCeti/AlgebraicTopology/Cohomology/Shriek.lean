@@ -8,99 +8,111 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Manifold
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree
 import TauCeti.AlgebraicTopology.Cohomology.Cap.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shriek maps through Poincaré duality
 
-Let `f : X → Y` be a continuous map, `z_X ∈ H_m(X; T)` and `z_Y ∈ H_n(Y; T)` homology classes, and
-write `D_X(α) = z_X ⌢ α` and `D_Y(α) = z_Y ⌢ α` for capping with them
-(`TopCat.singularCapAddHom`). When `D_Y : Hᵖ(Y) → H_q(Y)` is bijective, as it is by Poincaré
-duality for the fundamental class of a closed oriented manifold, the **shriek map** (Umkehr map,
-wrong-way map) of `f` is
+Let $`f : X \to Y` be a continuous map, $`z_X \in H_m(X; T)` and $`z_Y \in H_n(Y; T)` homology
+classes, and write $`D_X(\alpha) = z_X \frown \alpha` and $`D_Y(\alpha) = z_Y \frown \alpha` for
+capping with them ({name}`TopCat.singularCapAddHom`). When $`D_Y : H^p(Y) \to H_q(Y)` is bijective,
+as it is by Poincaré duality for the fundamental class of a closed oriented manifold, the *shriek
+map* (Umkehr map, wrong-way map) of $`f` is
 
-`f_! = D_X ∘ f^* ∘ D_Y⁻¹ : H_q(Y) → H_{q'}(X)`, `p + q = n`, `p + q' = m`
+$`f_! = D_X \circ f^* \circ D_Y^{-1} : H_q(Y) \to H_{q'}(X)`, $`p + q = n`, $`p + q' = m`
 
-(`TopCat.shriek`), characterized by `f_!(z_Y ⌢ α) = z_X ⌢ f^*α` (`TopCat.shriek_singularCapAddHom`).
-It shifts degrees by `m - n`. Shriek maps are functorial: the shriek map of the identity is the
-identity (`TopCat.shriek_id`), and `(g ∘ f)_! = f_! ∘ g_!` (`TopCat.shriek_comp`).
+({forward}`TopCat.shriek`), characterized by $`f_!(z_Y \frown \alpha) = z_X \frown f^*\alpha`
+({forward}`TopCat.shriek_singularCapAddHom`). It shifts degrees by $`m - n`. Shriek maps are
+functorial: the shriek map of the identity is the identity ({forward}`TopCat.shriek_id`), and
+$`(g \circ f)_! = f_! \circ g_!` ({forward}`TopCat.shriek_comp`).
 
-By the projection formula `f_*(z_X ⌢ f^*α) = f_*z_X ⌢ α` (`TopCat.singularCap_naturality`), if
-`f_* z_X = d • z_Y` for an integer `d`, then
+By the projection formula $`f_*(z_X \frown f^*\alpha) = f_*z_X \frown \alpha`
+({name}`TopCat.singularCap_naturality`), if $`f_* z_X = d \cdot z_Y` for an integer $`d`, then
 
-`f_* ∘ f_! = d • id`
+$`f_* \circ f_! = d \cdot \operatorname{id}`
 
-(`TopCat.map_shriek`). So the kernel of `f_!` consists of classes killed by `d`
-(`TopCat.zsmul_eq_zero_of_shriek_eq_zero`), and `f_!` is injective when `d = ±1`
-(`TopCat.injective_shriek_of_isUnit`). The other composite `f_! ∘ f_*` is not `d • id` in
-general: for a map `T² → S²` of degree `±1`, such as the collapse of the complement of a disc,
-`f_!` vanishes on `H₁(S²) = 0`, so `f_! ∘ f_*` kills `H₁(T²) = ℤ²`
-(`TauCeti.HomologicalOrientation.shriek_singularHomologyMap_eq_zero_of_isZero`,
-`TauCeti.HomologicalOrientation.exists_shriek_singularHomologyMap_ne_degree_smul_torus`).
+({forward}`TopCat.map_shriek`). So the kernel of $`f_!` consists of classes killed by $`d`
+({forward}`TopCat.zsmul_eq_zero_of_shriek_eq_zero`), and $`f_!` is injective when $`d = \pm1`
+({forward}`TopCat.injective_shriek_of_isUnit`). The other composite $`f_! \circ f_*` is not
+$`d \cdot id` in general: for a map $`T^2 \to S^2` of degree $`\pm1`, such as the collapse of the
+complement of a disc, $`f_!` vanishes on $`H_1(S^2) = 0`, so $`f_! \circ f_*` kills
+$`H_1(T^2) = \mathbb{Z}^2`
+({forward}`TauCeti.HomologicalOrientation.shriek_singularHomologyMap_eq_zero_of_isZero`,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Shriek.Collapse")}`TauCeti.HomologicalOrientation.exists_shriek_singularHomologyMap_ne_degree_smul_torus`).
 
-If capping with the class of the constant unit cocycle is the identity, as it is for the
-coefficient morphisms of fundamental classes, then `z_Y = z_Y ⌢ 1` and `f^*1 = 1`, so `f_!` sends
-`z_Y` to `z_X` (`TopCat.shriek_apply_self`). In degree zero, for classes of the same degree with
-`f_* z_X = d • z_Y`, the augmentation `ε : H₀ → M` satisfies `ε(f_! y) = d • ε(y)`
-(`TopCat.singularHomology₀ε_shriek`): writing `y = z_Y ⌢ α`, both sides are Kronecker pairings,
-`⟨f^*α, z_X⟩ = ⟨α, f_* z_X⟩`.
+If capping with the class of the constant unit cocycle is the identity, as it is for the coefficient
+morphisms of fundamental classes, then $`z_Y = z_Y \frown 1` and $`f^*1 = 1`, so $`f_!` sends $`z_Y`
+to $`z_X` ({forward}`TopCat.shriek_apply_self`). In degree zero, for classes of the same degree with
+$`f_* z_X = d \cdot z_Y`, the augmentation $`\varepsilon : H_0 \to M` satisfies
+$`\varepsilon(f_! y) = d \cdot \varepsilon(y)` ({forward}`TopCat.singularHomology₀ε_shriek`):
+writing $`y = z_Y \frown \alpha`, both sides are Kronecker pairings,
+$`\langle f^*\alpha, z_X\rangle = \langle \alpha, f_* z_X\rangle`.
 
-For closed oriented manifolds `M` and `N` of dimensions `m` and `n`, cap product with the
+For closed oriented manifolds $`M` and $`N` of dimensions $`m` and $`n`, cap product with the
 fundamental class is bijective by Poincaré duality
-(`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`), so every
-continuous map `f : M → N` has a shriek map `f_! : H_q(N; L) → H_{q'}(M; L)` with coefficients in
-every abelian group `L` (`TauCeti.HomologicalOrientation.shriek`). If `M` and `N`
-have the same dimension and `f` has degree `d`, that is `f_*[M] = d • [N]`, then
-`f_* ∘ f_! = d • id` on `H_*(N; L)` (`TauCeti.HomologicalOrientation.map_shriek`), and the kernel
-of `f_!` is `d`-torsion (`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriek_eq_zero`). When
-`N` is preconnected, `d` is the degree `deg f` of `f`
-(`TauCeti.HomologicalOrientation.degree`), so `f_* ∘ f_! = deg f • id`
-(`TauCeti.HomologicalOrientation.map_shriek_eq_degree_smul`). For instance, for the double
-cover `z ↦ z²` of the circle, of degree `2`, `f_* ∘ f_!` is multiplication by `2` on `H_*(S¹)`.
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`), so every
+continuous map $`f : M \to N` has a shriek map $`f_! : H_q(N; L) \to H_{q'}(M; L)` with coefficients
+in every abelian group $`L` ({forward}`TauCeti.HomologicalOrientation.shriek`). If $`M` and $`N`
+have the same dimension and $`f` has degree $`d`, that is $`f_*[M] = d \cdot [N]`, then
+$`f_* \circ f_! = d \cdot \operatorname{id}` on $`H_*(N; L)`
+({forward}`TauCeti.HomologicalOrientation.map_shriek`), and the kernel of $`f_!` is $`d`-torsion
+({forward}`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriek_eq_zero`). When $`N` is
+preconnected, $`d` is the degree $`\deg f` of $`f` ({name}`TauCeti.HomologicalOrientation.degree`),
+so $`f_* \circ f_! = \deg f \cdot \operatorname{id}`
+({forward}`TauCeti.HomologicalOrientation.map_shriek_eq_degree_smul`). For instance, for the double
+cover $`z \mapsto z^2` of the circle, of degree $`2`, $`f_* \circ f_!` is multiplication by $`2` on
+$`H_*(S^1)`.
 
-For every map of closed oriented manifolds, of any dimensions, `f_![N] = [M]`
-(`TauCeti.HomologicalOrientation.shriek_fundamentalClass`). In degree zero, for manifolds of the
-same dimension, the augmentation of `f_!(y)` is `deg f` times that of `y`
-(`TauCeti.HomologicalOrientation.singularHomology₀ε_shriek_eq_degree_smul`); so when `M` is
-path-connected, `f_!` sends the class of a point of `N` to `deg f` times the class of a point of
-`M` (`TauCeti.HomologicalOrientation.shriek_singularHomology₀Section_eq_degree_smul`). For an
-orientation-preserving covering with `d` sheets this is the sum of the classes of the `d`
-preimages of the point. Applied to `[N] ⌢ α` for a class `α ∈ Hⁿ(N; L)`, this computes the cap
-product of `[M]` with the pulled-back class: `[M] ⌢ f^*α = deg f • [x] ⟨α, [N]⟩`
-(`TauCeti.HomologicalOrientation.singularCapAddHom_singularCohomologyMap_eq_degree_smul`).
+For every map of closed oriented manifolds, of any dimensions, $`f_![N] = [M]`
+({forward}`TauCeti.HomologicalOrientation.shriek_fundamentalClass`). In degree zero, for manifolds
+of the same dimension, the augmentation of $`f_!(y)` is $`\deg f` times that of $`y`
+({forward}`TauCeti.HomologicalOrientation.singularHomology₀ε_shriek_eq_degree_smul`); so when $`M`
+is path-connected, $`f_!` sends the class of a point of $`N` to $`\deg f` times the class of a point
+of $`M` ({forward}`TauCeti.HomologicalOrientation.shriek_singularHomology₀Section_eq_degree_smul`).
+For an orientation-preserving covering with $`d` sheets this is the sum of the classes of the $`d`
+preimages of the point. Applied to $`[N] \frown \alpha` for a class $`\alpha \in H^n(N; L)`, this
+computes the cap product of $`[M]` with the pulled-back class:
+$`[M] \frown f^*\alpha = \deg f \cdot [x] \langle \alpha, [N]\rangle`
+({forward}`TauCeti.HomologicalOrientation.singularCapAddHom_singularCohomologyMap_eq_degree_smul`).
 
 ## Main definitions
 
-* `TopCat.shriek`: the shriek map `D_X ∘ f^* ∘ D_Y⁻¹`.
-* `TauCeti.HomologicalOrientation.shriek`: the shriek map of a continuous map between closed
-  oriented manifolds.
+* {forward}`TopCat.shriek`: the shriek map $`D_X \circ f^* \circ D_Y^{-1}`.
+* {forward}`TauCeti.HomologicalOrientation.shriek`: the shriek map of a continuous map between
+  closed oriented manifolds.
 
 ## Main results
 
-* `TopCat.shriek_singularCapAddHom`: `f_!(z_Y ⌢ α) = z_X ⌢ f^*α`.
-* `TopCat.shriek_id`, `TopCat.shriek_comp`: functoriality.
-* `TopCat.map_shriek`: if `f_* z_X = d • z_Y`, then `f_*(f_! y) = d • y`.
-* `TopCat.shriek_apply_self`: `f_!(z_Y) = z_X` when capping with the unit class is the identity.
-* `TopCat.singularHomology₀ε_shriek`: if `f_* z_X = d • z_Y`, then `ε(f_! y) = d • ε(y)` in degree
-  zero.
-* `TauCeti.HomologicalOrientation.map_shriek` and
-  `TauCeti.HomologicalOrientation.map_shriek_eq_degree_smul`: `f_* ∘ f_! = deg(f) • id` for a map
-  of closed oriented manifolds of the same dimension.
-* `TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriek_eq_zero`: the kernel of `f_!` is
-  `deg(f)`-torsion.
-* `TauCeti.HomologicalOrientation.shriek_singularHomologyMap_eq_zero_of_isZero`: `f_! ∘ f_*`
-  vanishes in a degree in which the target has no homology.
-* `TauCeti.HomologicalOrientation.shriek_fundamentalClass`: `f_![N] = [M]`.
-* `TauCeti.HomologicalOrientation.singularHomology₀ε_shriek_eq_degree_smul` and
-  `TauCeti.HomologicalOrientation.shriek_singularHomology₀Section_eq_degree_smul`: in degree zero
-  `f_!` multiplies augmentations, and the classes of points, by `deg(f)`.
-* `TauCeti.HomologicalOrientation.singularCapAddHom_singularCohomologyMap_eq_degree_smul`:
-  `[M] ⌢ f^*α = deg f • [x] ⟨α, [N]⟩` for a top-degree class `α`.
+* {forward}`TopCat.shriek_singularCapAddHom`: $`f_!(z_Y \frown \alpha) = z_X \frown f^*\alpha`.
+* {forward}`TopCat.shriek_id`, {forward}`TopCat.shriek_comp`: functoriality.
+* {forward}`TopCat.map_shriek`: if $`f_* z_X = d \cdot z_Y`, then $`f_*(f_! y) = d \cdot y`.
+* {forward}`TopCat.shriek_apply_self`: $`f_!(z_Y) = z_X` when capping with the unit class is the
+  identity.
+* {forward}`TopCat.singularHomology₀ε_shriek`: if $`f_* z_X = d \cdot z_Y`, then
+  $`\varepsilon(f_! y) = d \cdot \varepsilon(y)` in degree zero.
+* {forward}`TauCeti.HomologicalOrientation.map_shriek` and
+  {forward}`TauCeti.HomologicalOrientation.map_shriek_eq_degree_smul`:
+  $`f_* \circ f_! = \deg(f) \cdot \operatorname{id}` for a map of closed oriented manifolds of the
+  same dimension.
+* {forward}`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriek_eq_zero`: the kernel of $`f_!` is
+  $`\deg(f)`-torsion.
+* {forward}`TauCeti.HomologicalOrientation.shriek_singularHomologyMap_eq_zero_of_isZero`:
+  $`f_! \circ f_*` vanishes in a degree in which the target has no homology.
+* {forward}`TauCeti.HomologicalOrientation.shriek_fundamentalClass`: $`f_![N] = [M]`.
+* {forward}`TauCeti.HomologicalOrientation.singularHomology₀ε_shriek_eq_degree_smul` and
+  {forward}`TauCeti.HomologicalOrientation.shriek_singularHomology₀Section_eq_degree_smul`: in
+  degree zero $`f_!` multiplies augmentations, and the classes of points, by $`\deg(f)`.
+* {forward}`TauCeti.HomologicalOrientation.singularCapAddHom_singularCohomologyMap_eq_degree_smul`:
+  $`[M] \frown f^*\alpha = \deg f \cdot [x] \langle \alpha, [N]\rangle` for a top-degree class
+  $`\alpha`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (Poincaré duality, the cap product and its naturality).
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VIII (the Umkehr
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VIII (the Umkehr
   homomorphism of a map of manifolds).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 10.6.1 and
@@ -125,9 +137,10 @@ variable {R₀ : Type w} [CommRing R₀] (k : Type*) [Ring k] [Linear k (ModuleC
 
 variable {X Y Z : TopCat.{w}} {p q q' q'' m n l : ℕ}
 
-/-- **The shriek map** `f_! = D_X ∘ f^* ∘ D_Y⁻¹ : H_q(Y; P) →+ H_{q'}(X; P)` of `f : X ⟶ Y`, for
-classes `z_X ∈ H_m(X; T)` and `z_Y ∈ H_n(Y; T)` with `p + q' = m` and `p + q = n`, such that
-capping with `z_Y` is a bijection `D_Y : Hᵖ(Y; R, M) → H_q(Y; P)`. Here `D_X` caps with `z_X`. -/
+/-- *The shriek map* $`f_! = D_X \circ f^* \circ D_Y^{-1} : H_q(Y; P) \to_{+} H_{q'}(X; P)`
+of $`f : X \longrightarrow Y`, for classes $`z_X \in H_m(X; T)` and $`z_Y \in H_n(Y; T)` with
+$`p + q' = m` and $`p + q = n`, such that capping with $`z_Y` is a bijection
+$`D_Y : H^p(Y; R, M) \to H_q(Y; P)`. Here $`D_X` caps with $`z_X`. -/
 def shriek (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) m).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -140,7 +153,8 @@ def shriek (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n)
 
 variable {k u μ}
 
-/-- **Characteristic property of the shriek map**: `f_!(z_Y ⌢ α) = z_X ⌢ f^*α`. -/
+/-- *Characteristic property of the shriek map*: $`f_!(z_Y \frown \alpha) = z_X \frown f^*\alpha`.
+-/
 @[simp]
 theorem shriek_singularCapAddHom (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) m).obj T).obj X)
@@ -153,8 +167,8 @@ theorem shriek_singularCapAddHom (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n
     (AddEquiv.ofBijective _ hzY).symm_apply_apply α
   simp [shriek, hα]
 
-/-- The shriek map is determined by its characteristic property: an additive map `g` with
-`g(z_Y ⌢ α) = z_X ⌢ f^*α` for every `α` is `f_!`. -/
+/-- The shriek map is determined by its characteristic property: an additive map {lean}`g` with
+$`g(z_Y \frown \alpha) = z_X \frown f^*\alpha` for every $`\alpha` is $`f_!`. -/
 theorem shriek_unique (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) m).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -168,7 +182,7 @@ theorem shriek_unique (f : X ⟶ Y) (hX : p + q' = m) (hY : p + q = n)
   obtain ⟨α, rfl⟩ := hzY.2 y
   rw [hg, shriek_singularCapAddHom]
 
-/-- **The shriek map of the identity** is the identity. -/
+/-- *The shriek map of the identity* is the identity. -/
 @[simp]
 theorem shriek_id (hY : p + q = n)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -177,7 +191,7 @@ theorem shriek_id (hY : p + q = n)
   refine (shriek_unique (𝟙 Y) hY hY zY zY hzY fun α ↦ ?_).symm
   rw [TopCat.singularCohomologyMap_id, ModuleCat.id_apply, AddMonoidHom.id_apply]
 
-/-- **Functoriality of shriek maps**: `(g ∘ f)_! = f_! ∘ g_!`. -/
+/-- *Functoriality of shriek maps*: $`(g \circ f)_! = f_! \circ g_!`. -/
 theorem shriek_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hX : p + q'' = m) (hY : p + q' = l)
     (hZ : p + q = n) (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) m).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) l).obj T).obj Y)
@@ -190,8 +204,8 @@ theorem shriek_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hX : p + q'' = m) (hY : p + q' 
   rw [AddMonoidHom.comp_apply, shriek_singularCapAddHom, shriek_singularCapAddHom,
     TopCat.singularCohomologyMap_comp, ModuleCat.comp_apply]
 
-/-- **`f_* ∘ f_! = d • id`**: if `f_* z_X = d • z_Y`, then pushing forward the shriek image of a
-class `y` gives `d • y`. -/
+/-- *$`f_* \circ f_! = d \cdot \operatorname{id}`*: if $`f_* z_X = d \cdot z_Y`, then pushing
+forward the shriek image of a class {lean}`y` gives $`d \cdot y`. -/
 theorem map_shriek (f : X ⟶ Y) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -204,7 +218,8 @@ theorem map_shriek (f : X ⟶ Y) (hY : p + q = n)
   rw [shriek_singularCapAddHom, singularCapAddHom_naturality, hd, singularCapAddHom_zsmul,
     AddMonoidHom.smul_apply]
 
-/-- If `f_* z_X = d • z_Y`, the kernel of the shriek map consists of classes killed by `d`. -/
+/-- If $`f_* z_X = d \cdot z_Y`, the kernel of the shriek map consists of classes killed by
+{lean}`d`. -/
 theorem zsmul_eq_zero_of_shriek_eq_zero (f : X ⟶ Y) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -215,7 +230,7 @@ theorem zsmul_eq_zero_of_shriek_eq_zero (f : X ⟶ Y) (hY : p + q = n)
     d • y = 0 := by
   rw [← map_shriek f hY zX zY hzY hd y, hy, map_zero]
 
-/-- If `f_* z_X = d • z_Y` with `d = ±1`, the shriek map is injective. -/
+/-- If $`f_* z_X = d \cdot z_Y` with $`d = \pm1`, the shriek map is injective. -/
 theorem injective_shriek_of_isUnit (f : X ⟶ Y) (hY : p + q = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj T).obj Y)
@@ -234,9 +249,9 @@ variable {R₀ : Type w} [CommRing R₀] {k : Type*} [Ring k] [Linear k (ModuleC
 
 variable {X Y : TopCat.{w}} {m n : ℕ}
 
-/-- **The shriek map sends `z_Y` to `z_X`**: if the coefficient morphisms make the class of the
-constant `0`-cocycle with value `e` a unit for the cap product, `u ≫ e ▷ S ≫ μ = 𝟙`, then
-`f_!(z_Y) = z_X`. For fundamental classes this is `f_![Y] = [X]`. -/
+/-- *The shriek map sends $`z_Y` to $`z_X`*: if the coefficient morphisms make the class of the
+constant $`0`-cocycle with value {lean}`e` a unit for the cap product, {lean}`u ≫ e ▷ S ≫ μ = 𝟙 _`,
+then $`f_!(z_Y) = z_X`. For fundamental classes this is $`f_![Y] = [X]`. -/
 theorem shriek_apply_self (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ T) (e : R ⟶ M)
     (he : u ≫ e ▷ S ≫ μ = 𝟙 T) (f : X ⟶ Y) (hX : 0 + m = m) (hY : 0 + n = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) m).obj T).obj X)
@@ -248,9 +263,9 @@ theorem shriek_apply_self (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ T) (e : R ⟶ M)
   rw [shriek_singularCapAddHom, singularCohomologyMap_homologyπ_constSingularCocycle,
     singularCapAddHom_constSingularCocycle_of_comp_eq_id k he]
 
-/-- **The shriek map in degree zero**: for classes `z_X`, `z_Y` of the same degree `n` with
-`f_* z_X = d • z_Y`, the augmentation of `f_!(y)` is `d` times that of `y`, for every
-`y ∈ H₀(Y; M)`. -/
+/-- *The shriek map in degree zero*: for classes $`z_X`, $`z_Y` of the same degree {lean}`n` with
+$`f_* z_X = d \cdot z_Y`, the augmentation of $`f_!(y)` is {lean}`d` times that of {lean}`y`, for
+every $`y \in H_0(Y; M)`. -/
 theorem singularHomology₀ε_shriek (f : X ⟶ Y) (hn : n + 0 = n)
     (zX : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj R).obj X)
     (zY : ((singularHomologyFunctor (ModuleCat.{w} R₀) n).obj R).obj Y)
@@ -292,26 +307,28 @@ section Shriek
 variable (oM : HomologicalOrientation M E m) (hm : finrank ℝ E = m)
   (oN : HomologicalOrientation N F n) (hn : finrank ℝ F = n) (L : ModuleCat.{0} ℤ)
 
-/-- **The shriek map** `f_! = D_M ∘ f^* ∘ D_N⁻¹ : H_q(N; L) →+ H_{q'}(M; L)` of a continuous map
-`f : M → N` between closed oriented manifolds of dimensions `m` and `n`, for `p + q = n` and
-`p + q' = m`, where `D_M` and `D_N` cap with the fundamental classes; `D_N` is invertible by
-Poincaré duality (`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`).
-It lowers degrees by `n - m`. -/
+/-- *The shriek map* $`f_! = D_M \circ f^* \circ D_N^{-1} : H_q(N; L) \to_{+} H_{q'}(M; L)` of a
+continuous map $`f : M \to N` between closed oriented manifolds of dimensions {lean}`m` and
+{lean}`n`, for $`p + q = n` and $`p + q' = m`, where $`D_M` and $`D_N` cap with the fundamental
+classes; $`D_N` is invertible by Poincaré duality
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`). It lowers
+degrees by $`n - m`. -/
 def shriek (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = m) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N) →+
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) q').obj L).obj (TopCat.of M) :=
   TopCat.shriek ℤ (ρ_ _).inv (ρ_ L).hom (TopCat.ofHom f) hq' hq (oM.fundamentalClass hm)
     (oN.fundamentalClass hn) (oN.bijective_singularCapAddHom_fundamentalClass hn L p q hq)
 
-/-- Unfolding `HomologicalOrientation.shriek` to the shriek map `TopCat.shriek` of the fundamental
-classes. -/
+/-- Unfolding {name}`HomologicalOrientation.shriek` to the shriek map {name}`TopCat.shriek` of the
+fundamental classes. -/
 theorem shriek_def (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = m) :
     oM.shriek hm oN hn L f hq hq' =
       TopCat.shriek ℤ (ρ_ _).inv (ρ_ L).hom (TopCat.ofHom f) hq' hq (oM.fundamentalClass hm)
         (oN.fundamentalClass hn) (oN.bijective_singularCapAddHom_fundamentalClass hn L p q hq) :=
   (rfl)
 
-/-- **Characteristic property of the shriek map**: `f_!([N] ⌢ α) = [M] ⌢ f^*α`. -/
+/-- *Characteristic property of the shriek map*: $`f_!([N] \frown \alpha) = [M] \frown f^*\alpha`.
+-/
 @[simp]
 theorem shriek_singularCapAddHom (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = m)
     (α : (TopCat.of N).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p) :
@@ -321,9 +338,9 @@ theorem shriek_singularCapAddHom (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = 
         ((TopCat.singularCohomologyMap (TopCat.ofHom f) p).hom α) :=
   TopCat.shriek_singularCapAddHom _ _ _ _ _ _ _
 
-/-- The shriek map of a continuous map `f : M → N` of closed oriented manifolds is determined by
-its characteristic property: an additive map `g` with `g([N] ⌢ α) = [M] ⌢ f^*α` for every `α` is
-`f_!`. -/
+/-- The shriek map of a continuous map $`f : M \to N` of closed oriented manifolds is determined by
+its characteristic property: an additive map {lean}`g` with
+$`g([N] \frown \alpha) = [M] \frown f^*\alpha` for every $`\alpha` is $`f_!`. -/
 theorem shriek_unique (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = m)
     {g : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N) →+
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) q').obj L).obj (TopCat.of M)}
@@ -334,23 +351,23 @@ theorem shriek_unique (f : C(M, N)) (hq : p + q = n) (hq' : p + q' = m)
     g = oM.shriek hm oN hn L f hq hq' :=
   TopCat.shriek_unique _ _ _ _ _ _ hg
 
-/-- **The shriek map of the identity** is the identity. -/
+/-- *The shriek map of the identity* is the identity. -/
 @[simp]
 theorem shriek_id (hq : p + q = n) :
     oN.shriek hn oN hn L (ContinuousMap.id N) hq hq = AddMonoidHom.id _ :=
   TopCat.shriek_id hq _ _
 
-/-- **Functoriality of shriek maps**: `(g ∘ f)_! = f_! ∘ g_!` for continuous maps `f : M → N` and
-`g : N → O` of closed oriented manifolds. -/
+/-- *Functoriality of shriek maps*: $`(g \circ f)_! = f_! \circ g_!` for continuous maps
+$`f : M \to N` and $`g : N \to O` of closed oriented manifolds. -/
 theorem shriek_comp (oO : HomologicalOrientation O G l) (hl : finrank ℝ G = l) (f : C(M, N))
     (g : C(N, O)) (hq : p + q = l) (hq' : p + q' = n) (hq'' : p + q'' = m) :
     oM.shriek hm oO hl L (g.comp f) hq hq'' =
       (oM.shriek hm oN hn L f hq' hq'').comp (oN.shriek hn oO hl L g hq hq') :=
   TopCat.shriek_comp (TopCat.ofHom f) (TopCat.ofHom g) hq'' hq' hq _ _ _ _ _
 
-/-- **`f_! ∘ f_*` vanishes where the target has no homology.** For a map `f : M → N` of closed
-oriented manifolds and a degree `q` with `H_q(N; L) = 0`, the composite of `f_*` with the shriek
-map `f_! : H_q(N; L) → H_{q'}(M; L)` is zero. -/
+/-- *$`f_! \circ f_*` vanishes where the target has no homology.* For a map $`f : M \to N` of closed
+oriented manifolds and a degree {lean}`q` with $`H_q(N; L) = 0`, the composite of $`f_*` with the
+shriek map $`f_! : H_q(N; L) \to H_{q'}(M; L)` is zero. -/
 theorem shriek_singularHomologyMap_eq_zero_of_isZero (f : C(M, N)) (hq : p + q = n)
     (hq' : p + q' = m)
     (hN : IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N)))
@@ -369,9 +386,9 @@ section Degree
 variable (oM : HomologicalOrientation M E n) (hm : finrank ℝ E = n)
   (oN : HomologicalOrientation N F n) (hn : finrank ℝ F = n) (L : ModuleCat.{0} ℤ)
 
-/-- **`f_* ∘ f_! = deg(f) • id`**: for a continuous map `f : M → N` of closed oriented manifolds of
-the same dimension `n` with `f_*[M] = d • [N]`, pushing forward the shriek image of a class
-`y ∈ H_q(N; L)` gives `d • y`. -/
+/-- *$`f_* \circ f_! = \deg(f) \cdot \operatorname{id}`*: for a continuous map $`f : M \to N` of
+closed oriented manifolds of the same dimension {lean}`n` with $`f_*[M] = d \cdot [N]`, pushing
+forward the shriek image of a class $`y \in H_q(N; L)` gives $`d \cdot y`. -/
 theorem map_shriek (f : C(M, N)) (hq : p + q = n) {d : ℤ}
     (hd : oM.mapFundamentalClass hm f = d • oN.fundamentalClass hn)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N)) :
@@ -379,8 +396,8 @@ theorem map_shriek (f : C(M, N)) (hq : p + q = n) {d : ℤ}
         (oM.shriek hm oN hn L f hq hq y) = d • y :=
   TopCat.map_shriek (TopCat.ofHom f) hq _ _ _ ((oM.mapFundamentalClass_def hm f).symm.trans hd) y
 
-/-- For a continuous map `f : M → N` of closed oriented manifolds of the same dimension with
-`f_*[M] = d • [N]`, the kernel of the shriek map consists of classes killed by `d`. -/
+/-- For a continuous map $`f : M \to N` of closed oriented manifolds of the same dimension with
+$`f_*[M] = d \cdot [N]`, the kernel of the shriek map consists of classes killed by {lean}`d`. -/
 theorem zsmul_eq_zero_of_shriek_eq_zero (f : C(M, N)) (hq : p + q = n) {d : ℤ}
     (hd : oM.mapFundamentalClass hm f = d • oN.fundamentalClass hn)
     {y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N)}
@@ -389,7 +406,7 @@ theorem zsmul_eq_zero_of_shriek_eq_zero (f : C(M, N)) (hq : p + q = n) {d : ℤ}
   TopCat.zsmul_eq_zero_of_shriek_eq_zero (TopCat.ofHom f) hq _ _ _
     ((oM.mapFundamentalClass_def hm f).symm.trans hd) hy
 
-/-- The shriek map of a continuous map of degree `±1` between closed oriented manifolds of the
+/-- The shriek map of a continuous map of degree $`\pm1` between closed oriented manifolds of the
 same dimension is injective. -/
 theorem injective_shriek_of_isUnit (f : C(M, N)) (hq : p + q = n) {d : ℤ} (hd₁ : IsUnit d)
     (hd : oM.mapFundamentalClass hm f = d • oN.fundamentalClass hn) :
@@ -397,9 +414,10 @@ theorem injective_shriek_of_isUnit (f : C(M, N)) (hq : p + q = n) {d : ℤ} (hd�
   TopCat.injective_shriek_of_isUnit (TopCat.ofHom f) hq _ _ _ hd₁
     ((oM.mapFundamentalClass_def hm f).symm.trans hd)
 
-/-- **`f_* ∘ f_! = deg(f) • id`**: for a continuous map `f : M → N` of closed oriented manifolds of
-the same dimension `n` with `N` preconnected, pushing forward the shriek image of a class
-`y ∈ H_q(N; L)` gives `deg f • y`, where `deg f` is `TauCeti.HomologicalOrientation.degree`. -/
+/-- *$`f_* \circ f_! = \deg(f) \cdot \operatorname{id}`*: for a continuous map $`f : M \to N` of
+closed oriented manifolds of the same dimension {lean}`n` with {lean}`N` preconnected, pushing
+forward the shriek image of a class $`y \in H_q(N; L)` gives $`\deg f \cdot y`, where $`\deg f` is
+{name}`TauCeti.HomologicalOrientation.degree`. -/
 theorem map_shriek_eq_degree_smul [PreconnectedSpace N] (f : C(M, N)) (hq : p + q = n)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of N)) :
     (((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).map (TopCat.ofHom f)).hom
@@ -413,8 +431,8 @@ section Unit
 variable (oM : HomologicalOrientation M E m) (hm : finrank ℝ E = m)
   (oN : HomologicalOrientation N F n) (hn : finrank ℝ F = n)
 
-/-- **The shriek map sends the fundamental class to the fundamental class**: `f_![N] = [M]` for
-every continuous map `f : M → N` of closed oriented manifolds, of any dimensions. -/
+/-- *The shriek map sends the fundamental class to the fundamental class*: $`f_![N] = [M]` for
+every continuous map $`f : M \to N` of closed oriented manifolds, of any dimensions. -/
 @[simp]
 theorem shriek_fundamentalClass (f : C(M, N)) :
     oM.shriek hm oN hn (ModuleCat.of ℤ (ULift.{0} ℤ)) f (Nat.zero_add n) (Nat.zero_add m)
@@ -428,9 +446,9 @@ section DegreeZero
 variable (oM : HomologicalOrientation M E n) (hm : finrank ℝ E = n)
   (oN : HomologicalOrientation N F n) (hn : finrank ℝ F = n) (L : ModuleCat.{0} ℤ)
 
-/-- **The shriek map in degree zero**: for a continuous map `f : M → N` of closed oriented
-manifolds of the same dimension with `f_*[M] = d • [N]`, the augmentation of `f_!(y)` is `d` times
-that of `y`, for every `y ∈ H₀(N; L)`. -/
+/-- *The shriek map in degree zero*: for a continuous map $`f : M \to N` of closed oriented
+manifolds of the same dimension with $`f_*[M] = d \cdot [N]`, the augmentation of $`f_!(y)` is
+{lean}`d` times that of {lean}`y`, for every $`y \in H_0(N; L)`. -/
 theorem singularHomology₀ε_shriek (f : C(M, N)) {d : ℤ}
     (hd : oM.mapFundamentalClass hm f = d • oN.fundamentalClass hn)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 0).obj L).obj (TopCat.of N)) :
@@ -438,19 +456,19 @@ theorem singularHomology₀ε_shriek (f : C(M, N)) {d : ℤ}
         (Nat.add_zero n) y) = d • ((TopCat.of N).singularHomology₀ε L).hom y :=
   TopCat.singularHomology₀ε_shriek _ _ _ _ _ ((oM.mapFundamentalClass_def hm f).symm.trans hd) y
 
-/-- **The shriek map in degree zero**: for a continuous map `f : M → N` of closed oriented
-manifolds of the same dimension with `N` preconnected, the augmentation of `f_!(y)` is `deg f`
-times that of `y`, for every `y ∈ H₀(N; L)`. -/
+/-- *The shriek map in degree zero*: for a continuous map $`f : M \to N` of closed oriented
+manifolds of the same dimension with {lean}`N` preconnected, the augmentation of $`f_!(y)` is
+$`\deg f` times that of {lean}`y`, for every $`y \in H_0(N; L)`. -/
 theorem singularHomology₀ε_shriek_eq_degree_smul [PreconnectedSpace N] (f : C(M, N))
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 0).obj L).obj (TopCat.of N)) :
     ((TopCat.of M).singularHomology₀ε L).hom (oM.shriek hm oN hn L f (Nat.add_zero n)
         (Nat.add_zero n) y) = oM.degree oN hm f • ((TopCat.of N).singularHomology₀ε L).hom y :=
   oM.singularHomology₀ε_shriek hm oN hn L f (oM.mapFundamentalClass_eq_degree_smul oN hm hn f) y
 
-/-- **The shriek map of the class of a point**: for a continuous map `f : M → N` of closed oriented
-manifolds of the same dimension with `f_*[M] = d • [N]` and `M` path-connected, `f_!` sends the
-class `[y] r ∈ H₀(N; L)` of a point `y` with coefficient `r` to `d • [x] r` for any point `x` of
-`M`. -/
+/-- *The shriek map of the class of a point*: for a continuous map $`f : M \to N` of closed oriented
+manifolds of the same dimension with $`f_*[M] = d \cdot [N]` and {lean}`M` path-connected, $`f_!`
+sends the class $`[y]\, r \in H_0(N; L)` of a point {lean}`y` with coefficient {lean}`r` to
+$`d \cdot [x] r` for any point {lean}`x` of {lean}`M`. -/
 theorem shriek_singularHomology₀Section [PathConnectedSpace M] (f : C(M, N)) {d : ℤ}
     (hd : oM.mapFundamentalClass hm f = d • oN.fundamentalClass hn) (x : M) (y : N) (r : L) :
     oM.shriek hm oN hn L f (Nat.add_zero n) (Nat.add_zero n)
@@ -462,9 +480,10 @@ theorem shriek_singularHomology₀Section [PathConnectedSpace M] (f : C(M, N)) {
   rw [oM.singularHomology₀ε_shriek hm oN hn L f hd]
   simp
 
-/-- **The shriek map of the class of a point**: for a continuous map `f : M → N` of closed oriented
-manifolds of the same dimension, `M` path-connected and `N` preconnected, `f_!` sends the class
-`[y] r ∈ H₀(N; L)` of a point `y` to `deg f • [x] r` for any point `x` of `M`. -/
+/-- *The shriek map of the class of a point*: for a continuous map $`f : M \to N` of closed oriented
+manifolds of the same dimension, {lean}`M` path-connected and {lean}`N` preconnected, $`f_!` sends
+the class $`[y]\, r \in H_0(N; L)` of a point {lean}`y` to $`\deg f \cdot [x] r` for any point
+{lean}`x` of {lean}`M`. -/
 theorem shriek_singularHomology₀Section_eq_degree_smul [PathConnectedSpace M] [PreconnectedSpace N]
     (f : C(M, N)) (x : M) (y : N) (r : L) :
     oM.shriek hm oN hn L f (Nat.add_zero n) (Nat.add_zero n)
@@ -473,11 +492,12 @@ theorem shriek_singularHomology₀Section_eq_degree_smul [PathConnectedSpace M] 
   oM.shriek_singularHomology₀Section hm oN hn L f
     (oM.mapFundamentalClass_eq_degree_smul oN hm hn f) x y r
 
-/-- **Capping the fundamental class with a pulled-back top-degree class**: for a continuous map
-`f : M → N` of closed oriented manifolds of the same dimension `n` with `M` path-connected and `N`
-preconnected, and a class `α ∈ Hⁿ(N; L)`, `[M] ⌢ f^*α = deg f • [x] ⟨α, [N]⟩` for any point `x`
-of `M`. Here `⟨α, [N]⟩ ∈ L` is the augmentation of `[N] ⌢ α`, and `[x] r ∈ H₀(M; L)` is the class
-of `x` with coefficient `r`. -/
+/-- *Capping the fundamental class with a pulled-back top-degree class*: for a continuous map
+$`f : M \to N` of closed oriented manifolds of the same dimension {lean}`n` with {lean}`M`
+path-connected and {lean}`N` preconnected, and a class $`\alpha \in H^n(N; L)`,
+$`[M] \frown f^*\alpha = \deg f \cdot [x] \langle \alpha, [N]\rangle` for any point {lean}`x` of
+{lean}`M`. Here $`\langle\alpha, [N]\rangle \in L` is the augmentation of $`[N] \frown \alpha`, and
+$`[x]\, r \in H_0(M; L)` is the class of {lean}`x` with coefficient $`r`. -/
 theorem singularCapAddHom_singularCohomologyMap_eq_degree_smul [PathConnectedSpace M]
     [PreconnectedSpace N] (f : C(M, N))
     (α : (TopCat.of N).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L n) (x : M) :

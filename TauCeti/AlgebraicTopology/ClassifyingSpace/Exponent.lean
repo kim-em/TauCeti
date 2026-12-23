@@ -10,57 +10,61 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Prod
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Torsion
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import TauCeti.Algebra.Group.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponent of an abelian group kills the homology of `K(A, 1)`
+# The exponent of an abelian group kills the homology of $`K(A, 1)`
 
-Let `k` be a hereditary commutative ring, expressed by requiring every `k`-module to have
-projective dimension at most one, for instance `ℤ` or a field. For a commutative group `G`, the
-exponent of `G` kills the group homology `Hₙ₊₁(G, k)` with trivial coefficients
-(`groupHomology.exponent_nsmul_trivial_eq_zero`), and hence the singular homology
-`Hₙ₊₁(BG; k)` of Milnor's classifying space
-(`TauCeti.exponent_nsmul_classifyingSpace_singularHomology_eq_zero`). The bound depends neither on
-the rank nor on the cardinality of `G`, so it also holds for infinite groups of finite exponent.
+Let $`k` be a hereditary commutative ring, expressed by requiring every $`k`-module to have
+projective dimension at most one, for instance $`\mathbb{Z}` or a field. For a commutative group
+$`G`, the exponent of $`G` kills the group homology $`H_{n+1}(G, k)` with trivial coefficients
+({forward}`groupHomology.exponent_nsmul_trivial_eq_zero`), and hence the singular homology
+$`H_{n+1}(BG; k)` of Milnor's classifying space
+({forward}`TauCeti.exponent_nsmul_classifyingSpace_singularHomology_eq_zero`). The bound depends
+neither on the rank nor on the cardinality of $`G`, so it also holds for infinite groups of finite
+exponent.
 
 The proof has three steps.
 
-* **Products.** If a number `e` kills the positive-degree homology of `BG` and of `BH`, it kills
-  that of `B(G × H)` (`TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`). The
-  comparison map `B(G × H) ⟶ BG × BH` is a homology isomorphism, and over a hereditary ring the
-  Künneth sequence of `BG × BH` splits, so `e` kills it
-  (`TopCat.nsmul_singularHomology_tensor_eq_zero`). Without the splitting the extension would
-  only give `e²`, a bound that would grow with the number of factors.
-* **Finite groups.** A finite commutative group is a product of finitely many cyclic groups
-  (`CommGroup.equiv_prod_multiplicative_zmod_of_finite`), whose orders divide the exponent, and
-  the order of a finite group kills the positive-degree homology of its classifying space
-  (`TauCeti.natCard_nsmul_classifyingSpace_singularHomology_eq_zero`).
-* **Arbitrary groups.** A commutative group of positive exponent is torsion, hence locally finite,
+* *Products.* If a number $`e` kills the positive-degree homology of $`BG` and of $`BH`, it kills
+  that of $`B(G \times H)` ({name}`TauCeti.nsmul_classifyingSpace_prod_singularHomology_eq_zero`).
+  The comparison map $`B(G \times H) \to BG \times BH` is a homology isomorphism, and over a
+  hereditary ring the Künneth sequence of $`BG \times BH` splits, so $`e` kills it
+  ({name}`TopCat.nsmul_singularHomology_tensor_eq_zero`). Without the splitting the extension would
+  only give $`e^2`, a bound that would grow with the number of factors.
+* *Finite groups.* A finite commutative group is a product of finitely many cyclic groups
+  ({name}`CommGroup.equiv_prod_multiplicative_zmod_of_finite`), whose orders divide the exponent,
+  and the order of a finite group kills the positive-degree homology of its classifying space
+  ({name}`TauCeti.natCard_nsmul_classifyingSpace_singularHomology_eq_zero`).
+* *Arbitrary groups.* A commutative group of positive exponent is torsion, hence locally finite,
   so every homology class comes from a finite subgroup
-  (`groupHomology.exists_finite_subgroup_map_eq`), whose exponent divides that of `G`.
+  ({name}`groupHomology.exists_finite_subgroup_map_eq`), whose exponent divides that of $`G`.
 
-For an abelian group `A`, the classifying space `B(Multiplicative A)` is an Eilenberg--MacLane space
-`K(A, 1)`. Serre's axiom on the homology of `K(A, 1)` for the class
-`AddCommGrpCat.isKilledBySomePower d` of groups annihilated by some power of `d` asks that this
-class contain `Hₙ₊₁(K(A, 1))` whenever it contains `A`. It follows, by the same power of `d`,
-for every `A` (`TauCeti.isKilledBySomePower_classifyingSpace_singularHomology`), with no finiteness
-assumption on `A`.
+For an abelian group $`A`, the classifying space $`B(\operatorname{Multiplicative}(A))` is an
+Eilenberg--MacLane space $`K(A, 1)`. Serre's axiom on the homology of $`K(A, 1)` for the class
+{forward_lean}`AddCommGrpCat.isKilledBySomePower d` of groups annihilated by some power of $`d` asks
+that this class contain $`H_{n+1}(K(A, 1))` whenever it contains $`A`. It follows, by the same power
+of $`d`, for every $`A` ({forward}`TauCeti.isKilledBySomePower_classifyingSpace_singularHomology`),
+with no finiteness assumption on $`A`.
 
 ## Main results
 
-* `groupHomology.exponent_nsmul_trivial_eq_zero`: the exponent of a commutative group `G` kills
-  `Hₙ₊₁(G, k)`.
-* `TauCeti.exponent_nsmul_classifyingSpace_singularHomology_eq_zero`: the exponent of a commutative
-  group `G` kills `Hₙ₊₁(BG; k)`.
-* `TauCeti.isKilledBySomePower_classifyingSpace_singularHomology`: Serre's `K(A, 1)` axiom for the
-  groups annihilated by some power of `d`.
+* {forward}`groupHomology.exponent_nsmul_trivial_eq_zero`: the exponent of a commutative group $`G`
+  kills $`H_{n+1}(G, k)`.
+* {forward}`TauCeti.exponent_nsmul_classifyingSpace_singularHomology_eq_zero`: the exponent of a
+  commutative group $`G` kills $`H_{n+1}(BG; k)`.
+* {forward}`TauCeti.isKilledBySomePower_classifyingSpace_singularHomology`: Serre's $`K(A, 1)` axiom
+  for the groups annihilated by some power of $`d`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258--294.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.B, the Künneth
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.B, the Künneth
   formula.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter III, Section 10.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter III, Section 10.
 -/
 
 public section
@@ -75,7 +79,8 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k]
 
-/-- A number killing the positive-degree homology of `BG` kills that of `BH`, for `G ≃* H`. -/
+/-- A number killing the positive-degree homology of $`BG` kills that of $`BH`, for {lean}`G ≃* H`.
+-/
 private lemma nsmul_classifyingSpace_singularHomology_eq_zero_of_mulEquiv {G H : Type u}
     [Group G] [Group H] (φ : G ≃* H) {e : ℕ}
     (hG : ∀ n (x : ((singularChains k).obj (TopCat.of (classifyingSpace G))).homology (n + 1)),
@@ -131,9 +136,9 @@ private lemma nsmul_classifyingSpace_pi_singularHomology_eq_zero (ι : Type) [Fi
       (nsmul_classifyingSpace_prod_singularHomology_eq_zero _ _ k (hG none)
         (h (fun a ↦ G (some a)) fun a ↦ hG (some a)))
 
-/-- If `gᵉ = 1` for every element of a finite commutative group `G`, then `e` kills the
-positive-degree homology of `BG`: `G` is a finite product of cyclic groups, whose orders divide
-`e`. -/
+/-- If $`g^e = 1` for every element of a finite commutative group {lean}`G`, then {lean}`e` kills
+the positive-degree homology of $`BG`: {lean}`G` is a finite product of cyclic groups, whose orders
+divide {lean}`e`. -/
 private lemma nsmul_classifyingSpace_singularHomology_eq_zero_of_finite {G : Type u} [CommGroup G]
     [Finite G] {e : ℕ} (he : ∀ g : G, g ^ e = 1) (n : ℕ)
     (x : ((singularChains k).obj (TopCat.of (classifyingSpace G))).homology (n + 1)) :
@@ -168,10 +173,10 @@ namespace groupHomology
 
 variable (k : Type u) [CommRing k] [∀ V : ModuleCat.{u} k, HasProjectiveDimensionLE V 1]
 
-/-- **The exponent of an abelian group kills its positive-degree homology.** Over a hereditary
-commutative ring `k`, for instance `ℤ`, the exponent of a commutative group `G` kills the group
-homology `Hₙ₊₁(G, k)` with trivial coefficients. The bound depends neither on the rank nor on the
-cardinality of `G`. -/
+/-- *The exponent of an abelian group kills its positive-degree homology.* Over a hereditary
+commutative ring {lean}`k`, for instance $`\mathbb{Z}`, the exponent of a commutative group
+{lean}`G` kills the group homology $`H_{n+1}(G, k)` with trivial coefficients. The bound depends
+neither on the rank nor on the cardinality of {lean}`G`. -/
 theorem exponent_nsmul_trivial_eq_zero (G : Type u) [CommGroup G] {n : ℕ}
     (x : groupHomology (Rep.trivial k G k) (n + 1)) : Monoid.exponent G • x = 0 := by
   rcases eq_or_ne (Monoid.exponent G) 0 with h | h
@@ -202,9 +207,9 @@ section Hereditary
 
 variable [∀ V : ModuleCat.{u} k, HasProjectiveDimensionLE V 1]
 
-/-- **The exponent of an abelian group kills the homology of its classifying space.** Over a
-hereditary commutative ring `k`, for instance `ℤ`, the exponent of a commutative group `G` kills
-`Hₙ₊₁(BG; k)`. -/
+/-- *The exponent of an abelian group kills the homology of its classifying space.* Over a
+hereditary commutative ring {lean}`k`, for instance $`\mathbb{Z}`, the exponent of a commutative
+group {lean}`G` kills $`H_{n+1}(BG; k)`. -/
 theorem exponent_nsmul_classifyingSpace_singularHomology_eq_zero (G : Type u) [CommGroup G]
     {n : ℕ} (x : ((singularChains k).obj (TopCat.of (classifyingSpace G))).homology (n + 1)) :
     Monoid.exponent G • x = 0 := by
@@ -212,10 +217,10 @@ theorem exponent_nsmul_classifyingSpace_singularHomology_eq_zero (G : Type u) [C
   rw [map_nsmul, map_zero]
   exact groupHomology.exponent_nsmul_trivial_eq_zero k G _
 
-/-- **Serre's `K(A, 1)` axiom for the groups annihilated by a power of `d`.** Over a hereditary
-commutative ring `k`, for instance `ℤ`, if an abelian group `A` is annihilated by some power of
-`d`, then so is the positive-degree homology of the Eilenberg--MacLane space
-`K(A, 1) = B(Multiplicative A)`, by the same power. -/
+/-- *Serre's $`K(A, 1)` axiom for the groups annihilated by a power of {lean}`d`.* Over a hereditary
+commutative ring {lean}`k`, for instance $`\mathbb{Z}`, if an abelian group {lean}`A` is annihilated
+by some power of {lean}`d`, then so is the positive-degree homology of the Eilenberg--MacLane space
+$`K(A, 1) = B(\operatorname{Multiplicative}(A))`, by the same power. -/
 theorem isKilledBySomePower_classifyingSpace_singularHomology {d : ℕ} {A : AddCommGrpCat.{u}}
     (hA : AddCommGrpCat.isKilledBySomePower d A) (n : ℕ) :
     AddCommGrpCat.isKilledBySomePower d (AddCommGrpCat.of

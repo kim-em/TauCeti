@@ -12,61 +12,65 @@ public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.IsFundamentalClass
 
 import TauCeti.CategoryTheory.Linear.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for oriented manifolds
 
-Let `M` be a Hausdorff topological manifold without boundary, charted on a real normed space `E`
-of finite dimension `n`, and let `L` be an abelian group. This file proves Poincaré duality in
-Hatcher's form (Theorem 3.35): for every homological orientation `o` of `M`, the duality map
+Let $`M` be a Hausdorff topological manifold without boundary, charted on a real normed space $`E`
+of finite dimension $`n`, and let $`L` be an abelian group. This file proves Poincaré duality in
+Hatcher's form (Theorem 3.35): for every homological orientation $`o` of $`M`, the duality map
 
-`D_M : Hᵖ_c(M; L) ⟶ H_q(M; L)`, `p + q = n`,
+$`D_M : H^p_c(M; L) \longrightarrow H_q(M; L)`, $`p + q = n`,
 
-which caps a class with compact support with the fundamental classes of `o` along compact sets
-(`TauCeti.HomologicalOrientation.dualityMap`), is bijective
-(`TauCeti.HomologicalOrientation.bijective_dualityMap`). No compactness, connectedness or
-countability of `M` is assumed. For compact `M` this is the classical statement that the cap
-product with the fundamental class `[M]` is a bijection `Hᵖ(M; L) → H_q(M; L)`
-(`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`).
+which caps a class with compact support with the fundamental classes of $`o` along compact sets
+({name}`TauCeti.HomologicalOrientation.dualityMap`), is bijective
+({forward}`TauCeti.HomologicalOrientation.bijective_dualityMap`). No compactness, connectedness or
+countability of $`M` is assumed. For compact $`M` this is the classical statement that the cap
+product with the fundamental class $`[M]` is a bijection $`H^p(M; L) \to H_q(M; L)`
+({forward}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`).
 
-The proof is Hatcher's induction over the open subsets of `M` (Lemma 3.36), run through the
+The proof is Hatcher's induction over the open subsets of $`M` (Lemma 3.36), run through the
 Mayer–Vietoris induction principle over convex chart domains
-(`TauCeti.mayerVietoris_induction_extChartAt_of_directed`), for the property of an open subset `U`,
-with the orientation restricted from `o`, that its duality map is bijective in every degree:
+({name}`TauCeti.mayerVietoris_induction_extChartAt_of_directed`), for the property of an open subset
+$`U`, with the orientation restricted from $`o`, that its duality map is bijective in every degree:
 
-* on a convex chart domain, which the chart carries onto a convex open subset of `E`
-  (`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), it holds by duality for
-  convex open subsets of `E` (`TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`);
-* it passes from `U`, `V` and `U ∩ V` to `U ∪ V`, by comparing the Mayer–Vietoris sequences of
-  cohomology with compact supports and of homology
-  (`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`); in the top degree this uses
-  `Hⁿ⁺¹_c(U ∩ V) = 0`, the vanishing of cohomology with compact supports above the dimension
-  (`TopCat.isZero_compactSupportCohomology_of_finrank_lt`);
+* on a convex chart domain, which the chart carries onto a convex open subset of $`E`
+  ({name}`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), it holds by duality for
+  convex open subsets of $`E`
+  ({name}`TauCeti.HomologicalOrientation.bijective_dualityMap_of_convex`);
+* it passes from $`U`, $`V` and $`U \cap V` to $`U \cup V`, by comparing the Mayer–Vietoris
+  sequences of cohomology with compact supports and of homology
+  ({name}`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`); in the top degree this
+  uses $`H^{n+1}_c(U \cap V) = 0`, the vanishing of cohomology with compact supports above the
+  dimension ({name}`TopCat.isZero_compactSupportCohomology_of_finrank_lt`);
 * it passes to directed unions of open subsets
-  (`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_iSup_of_monotone`).
+  ({name}`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_iSup_of_monotone`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.bijective_dualityMap`: **Poincaré duality**, the duality map of
-  an oriented manifold is bijective, and `TauCeti.HomologicalOrientation.isIso_dualityMap` as an
-  isomorphism.
-* `TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`: for a closed
-  oriented manifold, the cap product with the fundamental class is bijective.
-* `TauCeti.IsFundamentalClass.bijective_singularCapAddHom`: the same for an integral fundamental
-  class given without an orientation.
-* `TauCeti.HomologicalOrientation.torsionPoincareDualEquiv`: for a closed oriented manifold,
-  capping with the fundamental class restricts to an isomorphism of the torsion subgroups of
-  integral cohomology and homology in complementary degrees.
-* `TauCeti.HomologicalOrientation.isZero_singularHomology_codimOne_of_isZero`: if first integral
-  homology vanishes on a closed oriented manifold, so does its codimension-one homology with
-  every abelian coefficient group.
+* {forward}`TauCeti.HomologicalOrientation.bijective_dualityMap`: *Poincaré duality*, the duality
+  map of an oriented manifold is bijective, and
+  {forward}`TauCeti.HomologicalOrientation.isIso_dualityMap` as an isomorphism.
+* {forward}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`: for a
+  closed oriented manifold, the cap product with the fundamental class is bijective.
+* {forward}`TauCeti.IsFundamentalClass.bijective_singularCapAddHom`: the same for an integral
+  fundamental class given without an orientation.
+* {forward}`TauCeti.HomologicalOrientation.torsionPoincareDualEquiv`: for a closed oriented
+  manifold, capping with the fundamental class restricts to an isomorphism of the torsion subgroups
+  of integral cohomology and homology in complementary degrees.
+* {forward}`TauCeti.HomologicalOrientation.isZero_singularHomology_codimOne_of_isZero`: if first
+  integral homology vanishes on a closed oriented manifold, so does its codimension-one homology
+  with every abelian coefficient group.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.35 and Lemma 3.36, Theorem 3.30 for closed manifolds, and Theorem 3.2
   for the universal coefficient theorem.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §5, the Mayer–Vietoris argument for Poincaré duality.
 -/
 
@@ -87,7 +91,8 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   {n : ℕ} (o : HomologicalOrientation M E n) (hn : finrank ℝ E = n) (L : ModuleCat.{0} ℤ)
 
-/-- Poincaré duality for every open subset of `M`, with the orientation restricted from `o`. -/
+/-- Poincaré duality for every open subset of {lean}`M`, with the orientation restricted from
+{lean}`o`. -/
 private theorem bijective_dualityMap_comap (U : Opens M) (p q : ℕ) (h : p + q = n) :
     Function.Bijective ((o.comap U.isOpenEmbedding').dualityMap hn L p q h) := by
   revert p q h
@@ -112,11 +117,11 @@ private theorem bijective_dualityMap_comap (U : Opens M) (p q : ℕ) (h : p + q 
   · intro ι _ _ U hU hUD p q h
     exact o.bijective_dualityMap_comap_iSup_of_monotone hn L h hU fun i ↦ hUD i p q h
 
-/-- **Poincaré duality.** For a homological orientation `o` of a Hausdorff manifold `M` without
-boundary of dimension `n`, charted on a finite-dimensional real normed space, the duality map
-`Hᵖ_c(M; L) ⟶ H_q(M; L)`, `p + q = n`, capping with the fundamental classes of `o` along compact
-sets, is bijective, for every abelian group `L`. No compactness, connectedness or countability of
-`M` is assumed. -/
+/-- *Poincaré duality.* For a homological orientation {lean}`o` of a Hausdorff manifold {lean}`M`
+without boundary of dimension {lean}`n`, charted on a finite-dimensional real normed space, the
+duality map $`H^p_c(M; L) \longrightarrow H_q(M; L)`, $`p + q = n`, capping with the fundamental
+classes of {lean}`o` along compact sets, is bijective, for every abelian group {lean}`L`. No
+compactness, connectedness or countability of {lean}`M` is assumed. -/
 theorem bijective_dualityMap (p q : ℕ) (h : p + q = n) :
     Function.Bijective (o.dualityMap hn L p q h) := by
   have hrange : range (Subtype.val : (⊤ : Opens M) → M) = range (id : M → M) := by
@@ -126,14 +131,14 @@ theorem bijective_dualityMap (p q : ℕ) (h : p + q = n) :
     IsOpenEmbedding.id hrange).1 (o.bijective_dualityMap_comap hn L ⊤ p q h)
   rwa [comap_id] at this
 
-/-- **Poincaré duality**, as an isomorphism `Hᵖ_c(M; L) ≅ H_q(M; L)`. -/
+/-- *Poincaré duality*, as an isomorphism $`H^p_c(M; L) \cong H_q(M; L)`. -/
 instance isIso_dualityMap (p q : ℕ) (h : p + q = n) : IsIso (o.dualityMap hn L p q h) :=
   (ConcreteCategory.isIso_iff_bijective _).2 (o.bijective_dualityMap hn L p q h)
 
-/-- **Poincaré duality for a closed oriented manifold.** For a compact Hausdorff manifold `M`
-without boundary of dimension `n` with a homological orientation, the cap product with the
-fundamental class, `α ↦ [M] ⌢ α` (`TopCat.singularCapAddHom`), is a bijection
-`Hᵖ(M; L) → H_q(M; L)` for `p + q = n`. -/
+/-- *Poincaré duality for a closed oriented manifold.* For a compact Hausdorff manifold {lean}`M`
+without boundary of dimension {lean}`n` with a homological orientation, the cap product with the
+fundamental class, $`\alpha \mapsto [M] \frown \alpha` ({name}`TopCat.singularCapAddHom`), is a
+bijection $`H^p(M; L) \to H_q(M; L)` for $`p + q = n`. -/
 theorem bijective_singularCapAddHom_fundamentalClass [CompactSpace M] (p q : ℕ) (h : p + q = n) :
     Function.Bijective
       ((TopCat.of M).singularCapAddHom ℤ (ρ_ _).inv (ρ_ L).hom h (o.fundamentalClass hn)) := by
@@ -145,9 +150,9 @@ theorem bijective_singularCapAddHom_fundamentalClass [CompactSpace M] (p q : ℕ
   exact (TopCat.singularCapAddHom_apply ..).trans
     (o.dualityMap_compactSupportCohomologyIsoOfCompactSpace_inv hn L p q h α).symm
 
-/-- **Poincaré duality on torsion subgroups**: for a closed oriented manifold `M` of dimension
-`n = p + q`, capping with the fundamental class `[M]` restricts to an isomorphism
-`Tors Hᵖ(M; ℤ) ≃ Tors H_q(M; ℤ)`. -/
+/-- *Poincaré duality on torsion subgroups*: for a closed oriented manifold {lean}`M` of dimension
+$`n = p + q`, capping with the fundamental class $`[M]` restricts to an isomorphism
+$`\operatorname{Tors} H^p(M; \mathbb{Z}) \simeq \operatorname{Tors} H_q(M; \mathbb{Z})`. -/
 def torsionPoincareDualEquiv [CompactSpace M] {p q : ℕ} (h : p + q = n) :
     AddCommGroup.torsion ((TopCat.of M).integralCohomology p) ≃+
       AddCommGroup.torsion (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj
@@ -156,7 +161,7 @@ def torsionPoincareDualEquiv [CompactSpace M] {p q : ℕ} (h : p + q = n) :
     (o.bijective_singularCapAddHom_fundamentalClass hn (ModuleCat.of ℤ ℤ) p q h)
   (e.addSubgroupMap _).trans (AddEquiv.addSubgroupCongr e.map_torsion)
 
-/-- The Poincaré dual of a torsion class `α` is the cap product `[M] ⌢ α`. -/
+/-- The Poincaré dual of a torsion class {lean}`α` is the cap product $`[M] \frown \alpha`. -/
 @[simp]
 theorem coe_torsionPoincareDualEquiv_apply [CompactSpace M] {p q : ℕ} (h : p + q = n)
     (α : AddCommGroup.torsion ((TopCat.of M).integralCohomology p)) :
@@ -190,11 +195,12 @@ end HomologicalOrientation
 variable {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ}
 
-/-- **Poincaré duality for an integral fundamental class.** For a compact Hausdorff manifold `M`
-without boundary of dimension `n` and an integral fundamental class `μ ∈ Hₙ(M; ℤ)`, a class whose
-image in the local homology at every point is a generator, the cap product with `μ` is a bijection
-`Hᵖ(M; L) → H_q(M; L)` for `p + q = n`. No orientation is given: `μ` determines one
-(`TauCeti.HomologicalOrientation.ofIsFundamentalClass`), whose fundamental class it is. -/
+/-- *Poincaré duality for an integral fundamental class.* For a compact Hausdorff manifold {lean}`M`
+without boundary of dimension {lean}`n` and an integral fundamental class
+$`\mu \in H_n(M; \mathbb{Z})`, a class whose image in the local homology at every point is a
+generator, the cap product with {lean}`μ` is a bijection $`H^p(M; L) \to H_q(M; L)` for
+$`p + q = n`. No orientation is given: {lean}`μ` determines one
+({name}`TauCeti.HomologicalOrientation.ofIsFundamentalClass`), whose fundamental class it is. -/
 theorem IsFundamentalClass.bijective_singularCapAddHom [T2Space M] [CompactSpace M]
     (hn : finrank ℝ E = n) (L : ModuleCat.{0} ℤ)
     {μ : ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) n :

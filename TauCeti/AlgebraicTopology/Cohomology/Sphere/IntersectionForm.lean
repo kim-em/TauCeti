@@ -8,59 +8,71 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
 public import TauCeti.LinearAlgebra.QuadraticForm.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The indices of inertia of the intersection form of `Sᵈ⁺¹ × Y`
+# The indices of inertia of the intersection form of $`S^{d+1} \times Y`
 
-Let `k` be a linearly ordered field, such as `ℝ`, and write `Hⁿ(Z)` for the singular cohomology
-of `Z` with coefficients in `k`. For a homology class `z ∈ Hₙ(X; k)` and `p + p = n`, the cup
-pairing `(x, y) ↦ ⟨x ⌣ y, z⟩` is a bilinear form on `Hᵖ(X)` (`TopCat.singularCupPairing` with
-`q = p`). For a closed oriented four-manifold `X`, `p = 2` and `z` its fundamental class, this is
-the real intersection form, and its positive index of inertia is `b₂⁺(X)`.
+Let $`k` be a linearly ordered field, such as $`\mathbb{R}`, and write $`H^n(Z)` for the singular
+cohomology of $`Z` with coefficients in $`k`. For a homology class $`z \in H_n(X; k)` and
+$`p + p = n`, the cup pairing $`(x, y) \mapsto \langle x \smile y, z \rangle` is a bilinear form on
+$`H^p(X)` ({name}`TopCat.singularCupPairing` with $`q = p`). For a closed oriented four-manifold
+$`X`, $`p = 2` and $`z` its fundamental class, this is the real intersection form, and its positive
+index of inertia is $`b_2^+(X)`.
 
-This file computes both indices of inertia of this form on a product `X = Sᵈ⁺¹ × Y` with a compact
-manifold `Y` of dimension below `2 (p + d + 1)`, in degree `p + d + 1` even. Write a class `x` as
-`(b, c) = pr₂^* b + pr₁^* θ ⌣ pr₂^* c` in the slant decomposition
-`Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y) ≅ Hᵖ⁺ᵈ⁺¹(Y) × Hᵖ(Y)` (`TopCat.singularCohomologySphereProdSlantEquiv`), where
-`θ ∈ Hᵈ⁺¹(Sᵈ⁺¹)` is dual to the standard generator. The cup square of `x` is
-`2 pr₁^* θ ⌣ pr₂^* (b ⌣ c)` (`TopCat.singularCup_self_eq_two_smul_of_compactSpace`), so the
-quadratic form of the cup pairing is
+This file computes both indices of inertia of this form on a product $`X = S^{d+1} \times Y` with a
+compact manifold $`Y` of dimension below $`2(p + d + 1)`, in degree $`p + d + 1` even. Write a class
+$`x` as
+$`(b, c) = \operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* c` in
+the slant decomposition $`H^{p+d+1}(S^{d+1} \times Y) \cong H^{p+d+1}(Y) \times H^p(Y)`
+({name}`TopCat.singularCohomologySphereProdSlantEquiv`), where $`\theta \in H^{d+1}(S^{d+1})` is
+dual to the standard generator. The cup square of $`x` is
+$`2 \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* (b \smile c)`
+({name}`TopCat.singularCup_self_eq_two_smul_of_compactSpace`), so the quadratic form of the cup
+pairing is
 
-`⟨x ⌣ x, z⟩ = 2 ψ_z(b, c)`,  `ψ_z(b, c) = ⟨pr₁^* θ ⌣ pr₂^* (b ⌣ c), z⟩`
+$`\langle x \smile x, z \rangle = 2 \psi_z(b, c)`,
+$`\psi_z(b, c) = \langle \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* (b \smile c), z \rangle`
 
-(`TopCat.singularCupPairing_apply_self_sphere`), with `ψ_z` the pairing of `Hᵖ⁺ᵈ⁺¹(Y)` with
-`Hᵖ(Y)` given by `TopCat.sphereProdCupPairing`. This is twice the quadratic form of a pairing, so
-when `Hᵖ⁺ᵈ⁺¹(Y)` and `Hᵖ(Y)` are finite dimensional both of its indices of inertia are the rank of
-`ψ_z` (`TauCeti.sigPos_dualProd_comp_prodMap`):
+({forward}`TopCat.singularCupPairing_apply_self_sphere`), with $`\psi_z` the pairing of
+$`H^{p+d+1}(Y)` with $`H^p(Y)` given by {forward}`TopCat.sphereProdCupPairing`. This is twice the
+quadratic form of a pairing, so when $`H^{p+d+1}(Y)` and $`H^p(Y)` are finite dimensional both of
+its indices of inertia are the rank of $`\psi_z` ({name}`TauCeti.sigPos_dualProd_comp_prodMap`):
 
-* `TopCat.sigPos_singularCupPairing_sphere`, `TopCat.sigNeg_singularCupPairing_sphere`:
-  both indices of inertia of the cup pairing against `z` are the rank of `ψ_z`;
-* `TopCat.sigPos_singularCupPairing_sphere_of_injective_flip`,
-  `TopCat.sigNeg_singularCupPairing_sphere_of_injective_flip`: if every nonzero `c ∈ Hᵖ(Y)` pairs
-  nontrivially with some `b` under `ψ_z`, both indices are `dim Hᵖ(Y)`.
+* {forward}`TopCat.sigPos_singularCupPairing_sphere`,
+  {forward}`TopCat.sigNeg_singularCupPairing_sphere`: both indices of inertia of the cup pairing
+  against $`z` are the rank of $`\psi_z`;
+* {forward}`TopCat.sigPos_singularCupPairing_sphere_of_injective_flip`,
+  {forward}`TopCat.sigNeg_singularCupPairing_sphere_of_injective_flip`: if every nonzero
+  $`c \in H^p(Y)` pairs nontrivially with some $`b` under $`\psi_z`, both indices are
+  $`\dim H^p(Y)`.
 
-When `z = [Sᵈ⁺¹] × y` is the homology cross product of the standard generator of `Hᵈ⁺¹(Sᵈ⁺¹; k)`
-with a class `y` of `Y`, read with coefficients `k`, the pairing `ψ_z` is the cup pairing
-`(b, c) ↦ ⟨b ⌣ c, y⟩` of `Y`, with no sign (`TopCat.sphereProdCupPairing_singularHomologyCross`).
-This follows from `⟨pr₁^* θ ⌣ pr₂^* β, [Sᵈ⁺¹] × y⟩ = ⟨θ, [Sᵈ⁺¹]⟩ ⟨β, y⟩ = ⟨β, y⟩`
-(`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). So both indices of
-inertia against `[Sᵈ⁺¹] × y` are the rank of this pairing of `Y`, and they are `dim Hᵖ(Y)` when
-it is nondegenerate on `Hᵖ(Y)`
-(`TopCat.sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`,
-`TopCat.sigNeg_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`).
+When $`z = [S^{d+1}] \times y` is the homology cross product of the standard generator of
+$`H^{d+1}(S^{d+1}; k)` with a class $`y` of $`Y`, read with coefficients $`k`, the pairing $`\psi_z`
+is the cup pairing $`(b, c) \mapsto \langle b \smile c, y \rangle` of $`Y`, with no sign
+({forward}`TopCat.sphereProdCupPairing_singularHomologyCross`). This follows from
+$`\langle \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* \beta, [S^{d+1}] \times y \rangle = \langle \theta, [S^{d+1}] \rangle \langle \beta, y \rangle = \langle \beta, y \rangle`
+({name}`TopCat.singularKronecker_singularCup_fst_snd_singularHomologyCross`). So both indices of
+inertia against $`[S^{d+1}] \times y` are the rank of this pairing of $`Y`, and they are
+$`\dim H^p(Y)` when it is nondegenerate on $`H^p(Y)`
+({forward}`TopCat.sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`,
+{forward}`TopCat.sigNeg_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`).
 
-For a closed oriented three-manifold `Y`, `d = 0`, `p = 1`, `k = ℝ` and `y = [Y]`, the pairing of
-`Y` is the Poincaré duality pairing `(b, c) ↦ ⟨b ⌣ c, [Y]⟩` of `H²(Y; ℝ)` with `H¹(Y; ℝ)`. It is
-then perfect, and once `[S¹] × [Y]` is known to be a fundamental class of `S¹ × Y` the theorems say
-`b₂⁺(S¹ × Y) = b₂⁻(S¹ × Y) = b₁(Y)`. Poincaré duality on `Y` is not proved here, so the
-nondegeneracy of the pairing of `Y` is a hypothesis; nor is it proved here that `[S¹] × [Y]` is a
-fundamental class of `S¹ × Y`.
+For a closed oriented three-manifold $`Y`, $`d = 0`, $`p = 1`, $`k = \mathbb{R}` and $`y = [Y]`, the
+pairing of $`Y` is the Poincaré duality pairing $`(b, c) \mapsto \langle b \smile c, [Y] \rangle` of
+$`H^2(Y; \mathbb{R})` with $`H^1(Y; \mathbb{R})`. It is then perfect, and once $`[S^1] \times [Y]`
+is known to be a fundamental class of $`S^1 \times Y` the theorems say
+$`b_2^+(S^1 \times Y) = b_2^-(S^1 \times Y) = b_1(Y)`. Poincaré duality on $`Y` is not proved here,
+so the nondegeneracy of the pairing of $`Y` is a hypothesis; nor is it proved here that
+$`[S^1] \times [Y]` is a fundamental class of $`S^1 \times Y`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2 (cup products) and Section 3.3 (Poincaré duality).
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 -/
 
 public section
@@ -79,12 +91,13 @@ section CommRing
 
 variable [CommRing k]
 
-/-- **The pairing of `Hᵖ⁺ᵈ⁺¹(Y)` with `Hᵖ(Y)` cut out by a class of `Sᵈ⁺¹ × Y`**: for a homology
-class `z` of `Sᵈ⁺¹ × Y` of degree `2 (p + d + 1)`, the pairing
-`(b, c) ↦ ⟨pr₁^* θ ⌣ pr₂^* (b ⌣ c), z⟩`, where `θ ∈ Hᵈ⁺¹(Sᵈ⁺¹; k)` is dual to the standard
-generator. When `Y` is a compact manifold of dimension below `2 (p + d + 1)` and `p + d + 1` is
-even, twice its value at the slant components `(b, c)` of a class `x` is `⟨x ⌣ x, z⟩`
-(`TopCat.singularCupPairing_apply_self_sphere`). -/
+/-- *The pairing of $`H^{p+d+1}(Y)` with $`H^p(Y)` cut out by a class of $`S^{d+1} \times Y`*: for a
+homology class {lean}`z` of $`S^{d+1} \times Y` of degree $`2(p + d + 1)`, the pairing
+$`(b, c) \mapsto \langle \operatorname{pr}_1^* \theta \smile \operatorname{pr}_2^* (b \smile c), z \rangle`,
+where $`\theta \in H^{d+1}(S^{d+1}; k)` is dual to the standard generator. When {lean}`Y` is a
+compact manifold of dimension below $`2(p + d + 1)` and $`p + d + 1` is even, twice its value at the
+slant components $`(b, c)` of a class $`x` is $`\langle x \smile x, z \rangle`
+({forward}`TopCat.singularCupPairing_apply_self_sphere`). -/
 def sphereProdCupPairing (Y : TopCat.{w}) (d p : ℕ)
     (z : ((singularHomologyFunctor (ModuleCat.{w} k) (p + p + (d + 1) + (d + 1))).obj
       (𝟙_ (ModuleCat.{w} k))).obj (sphere.{w} (d + 1) ⊗ Y)) :
@@ -111,12 +124,12 @@ lemma sphereProdCupPairing_apply (Y : TopCat.{w}) (d p : ℕ)
             b c)) :=
   (rfl)
 
-/-- **`ψ_z` on a cross product with the sphere generator is the cup pairing of `Y`**: let
-`z = [Sᵈ⁺¹] × y` be the homology cross product of the standard generator `[Sᵈ⁺¹]` of
-`Hᵈ⁺¹(Sᵈ⁺¹; k)` with a class `y` of `Y`, read with coefficients `k` instead of `k ⊗ k`. Then
-`ψ_z(b, c) = ⟨b ⌣ c, y⟩`, with no sign. For `y` the fundamental class of a closed oriented
-three-manifold `Y`, `d = 0` and `p = 1`, this is the Poincaré duality pairing of `H²(Y)` with
-`H¹(Y)`. -/
+/-- *$`\psi_z` on a cross product with the sphere generator is the cup pairing of {lean}`Y`*: let
+$`z = [S^{d+1}] \times y` be the homology cross product of the standard generator $`[S^{d+1}]` of
+$`H^{d+1}(S^{d+1}; k)` with a class {lean}`y` of {lean}`Y`, read with coefficients {lean}`k` instead
+of $`k \otimes k`. Then $`\psi_z(b, c) = \langle b \smile c, y \rangle`, with no sign. For {lean}`y`
+the fundamental class of a closed oriented three-manifold {lean}`Y`, $`d = 0` and $`p = 1`, this is
+the Poincaré duality pairing of $`H^2(Y)` with $`H^1(Y)`. -/
 @[simp]
 theorem sphereProdCupPairing_singularHomologyCross (Y : TopCat.{w}) (d p : ℕ)
     (y : ((singularHomologyFunctor (ModuleCat.{w} k) (p + p + (d + 1))).obj
@@ -137,10 +150,10 @@ theorem sphereProdCupPairing_singularHomologyCross (Y : TopCat.{w}) (d p : ℕ)
 variable {M E : Type w} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [CompactSpace M]
 
-/-- **The quadratic form of the cup pairing on `Sᵈ⁺¹ × Y`**: if `Y` is a compact manifold of
-dimension below `2 (p + d + 1)` and `p + d + 1` is even, then for every class `x` of
-`Sᵈ⁺¹ × Y` of degree `p + d + 1`, with slant components `(b, c)` at any point `x₀`,
-`⟨x ⌣ x, z⟩ = 2 ψ_z(b, c)`. -/
+/-- *The quadratic form of the cup pairing on $`S^{d+1} \times Y`*: if $`Y` is a compact manifold of
+dimension below $`2(p + d + 1)` and $`p + d + 1` is even, then for every class {lean}`x` of
+$`S^{d+1} \times Y` of degree $`p + d + 1`, with slant components $`(b, c)` at any point {lean}`x₀`,
+$`\langle x \smile x, z \rangle = 2 \psi_z(b, c)`. -/
 theorem singularCupPairing_apply_self_sphere
     [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1] {d n p : ℕ} (x₀ : sphere.{w} (d + 1))
     (hn : finrank ℝ E = n) (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
@@ -166,8 +179,8 @@ variable [Field k] [LinearOrder k] [IsStrictOrderedRing k]
   [CompactSpace M]
 
 omit [LinearOrder k] [IsStrictOrderedRing k] in
-/-- The quadratic form of the cup pairing on `Sᵈ⁺¹ × Y` is equivalent to twice the quadratic form
-`(b, c) ↦ ψ_z(b, c)` of the pairing `ψ_z`. -/
+/-- The quadratic form of the cup pairing on $`S^{d+1} \times Y` is equivalent to twice the
+quadratic form $`(b, c) \mapsto \psi_z(b, c)` of the pairing $`\psi_z`. -/
 private theorem equivalent_toQuadraticMap_singularCupPairing_sphere {d n p : ℕ}
     (hn : finrank ℝ E = n) (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
     (z : ((singularHomologyFunctor (ModuleCat.{w} k) (p + p + (d + 1) + (d + 1))).obj
@@ -182,10 +195,11 @@ private theorem equivalent_toQuadraticMap_singularCupPairing_sphere {d n p : ℕ
   refine ⟨{ toLinearEquiv := e, map_app' := fun x ↦ ?_ }⟩
   simp [singularCupPairing_apply_self_sphere x₀ hn hnp hp z x, e]
 
-/-- **The positive index of inertia of the cup pairing on `Sᵈ⁺¹ × Y`**: if `Y` is a compact
-manifold of dimension below `2 (p + d + 1)`, `p + d + 1` is even and `Hᵖ⁺ᵈ⁺¹(Y)` and `Hᵖ(Y)` are
-finite dimensional, the cup pairing `(x, y) ↦ ⟨x ⌣ y, z⟩` on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` has positive
-index of inertia the rank of the pairing `ψ_z` of `Hᵖ⁺ᵈ⁺¹(Y)` with `Hᵖ(Y)`. -/
+/-- *The positive index of inertia of the cup pairing on $`S^{d+1} \times Y`*: if $`Y` is a compact
+manifold of dimension below $`2(p + d + 1)`, $`p + d + 1` is even and $`H^{p+d+1}(Y)` and $`H^p(Y)`
+are finite dimensional, the cup pairing $`(x, y) \mapsto \langle x \smile y, z \rangle` on
+$`H^{p+d+1}(S^{d+1} \times Y)` has positive index of inertia the rank of the pairing $`\psi_z` of
+$`H^{p+d+1}(Y)` with $`H^p(Y)`. -/
 theorem sigPos_singularCupPairing_sphere {d n p : ℕ} (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
@@ -201,9 +215,9 @@ theorem sigPos_singularCupPairing_sphere {d n p : ℕ} (hn : finrank ℝ E = n)
   rw [(equivalent_toQuadraticMap_singularCupPairing_sphere hn hnp hp z).sigPos_eq,
     QuadraticForm.sigPos_smul_of_pos _ two_pos, TauCeti.sigPos_dualProd_comp_prodMap]
 
-/-- **The negative index of inertia of the cup pairing on `Sᵈ⁺¹ × Y`**: under the hypotheses of
-`TopCat.sigPos_singularCupPairing_sphere`, the cup pairing on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` has
-negative index of inertia the rank of the pairing `ψ_z`. -/
+/-- *The negative index of inertia of the cup pairing on $`S^{d+1} \times Y`*: under the hypotheses
+of {name}`TopCat.sigPos_singularCupPairing_sphere`, the cup pairing on
+$`H^{p+d+1}(S^{d+1} \times Y)` has negative index of inertia the rank of the pairing $`\psi_z`. -/
 theorem sigNeg_singularCupPairing_sphere {d n p : ℕ} (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
@@ -219,12 +233,12 @@ theorem sigNeg_singularCupPairing_sphere {d n p : ℕ} (hn : finrank ℝ E = n)
   rw [(equivalent_toQuadraticMap_singularCupPairing_sphere hn hnp hp z).sigNeg_eq,
     QuadraticForm.sigNeg_smul_of_pos _ two_pos, TauCeti.sigNeg_dualProd_comp_prodMap]
 
-/-- **Positive index `dim Hᵖ(Y)` for a nondegenerate pairing**: under the hypotheses of
-`TopCat.sigPos_singularCupPairing_sphere`, if every nonzero `c ∈ Hᵖ(Y)` pairs nontrivially
-with some `b ∈ Hᵖ⁺ᵈ⁺¹(Y)` under `ψ_z`, as Poincaré duality gives for the fundamental class `z` of
-`S¹ × Y` with `Y` a closed oriented three-manifold, `d = 0` and `p = 1`, then the cup pairing on
-`Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` has positive index of inertia `dim Hᵖ(Y)`; for `S¹ × Y` this is
-`b₂⁺(S¹ × Y) = b₁(Y)`. -/
+/-- *Positive index $`\dim H^p(Y)` for a nondegenerate pairing*: under the hypotheses of
+{name}`TopCat.sigPos_singularCupPairing_sphere`, if every nonzero $`c \in H^p(Y)` pairs nontrivially
+with some $`b \in H^{p+d+1}(Y)` under $`\psi_z`, as Poincaré duality gives for the fundamental class
+{lean}`z` of $`S^1 \times Y` with $`Y` a closed oriented three-manifold, $`d = 0` and $`p = 1`, then
+the cup pairing on $`H^{p+d+1}(S^{d+1} \times Y)` has positive index of inertia $`\dim H^p(Y)`; for
+$`S^1 \times Y` this is $`b_2^+(S^1 \times Y) = b_1(Y)`. -/
 theorem sigPos_singularCupPairing_sphere_of_injective_flip {d n p : ℕ} (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
@@ -242,9 +256,9 @@ theorem sigPos_singularCupPairing_sphere_of_injective_flip {d n p : ℕ} (hn : f
   rw [sigPos_singularCupPairing_sphere hn hnp hp z, ← LinearMap.finrank_range_flip,
     LinearMap.finrank_range_of_inj hz]
 
-/-- **Negative index `dim Hᵖ(Y)` for a nondegenerate pairing**: under the hypotheses of
-`TopCat.sigPos_singularCupPairing_sphere_of_injective_flip`, the cup pairing on
-`Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` has negative index of inertia `dim Hᵖ(Y)`. -/
+/-- *Negative index $`\dim H^p(Y)` for a nondegenerate pairing*: under the hypotheses of
+{name}`TopCat.sigPos_singularCupPairing_sphere_of_injective_flip`, the cup pairing on
+$`H^{p+d+1}(S^{d+1} \times Y)` has negative index of inertia $`\dim H^p(Y)`. -/
 theorem sigNeg_singularCupPairing_sphere_of_injective_flip {d n p : ℕ} (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{w} k)) k
@@ -262,13 +276,15 @@ theorem sigNeg_singularCupPairing_sphere_of_injective_flip {d n p : ℕ} (hn : f
   rw [sigNeg_singularCupPairing_sphere hn hnp hp z, ← LinearMap.finrank_range_flip,
     LinearMap.finrank_range_of_inj hz]
 
-/-- **Positive index `dim Hᵖ(Y)` against `[Sᵈ⁺¹] × y`**: under the hypotheses of
-`TopCat.sigPos_singularCupPairing_sphere`, if every nonzero `c ∈ Hᵖ(Y)` has some
-`b ∈ Hᵖ⁺ᵈ⁺¹(Y)` with `⟨b ⌣ c, y⟩ ≠ 0`, then the cup pairing on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` against
-`[Sᵈ⁺¹] × y` has positive index of inertia `dim Hᵖ(Y)`. For `y = [Y]` the fundamental class of a
-closed oriented three-manifold, `d = 0` and `p = 1`, the hypothesis is Poincaré duality on `Y`, and
-the conclusion is `b₂⁺(S¹ × Y) = b₁(Y)` once `[S¹] × [Y]` is known to be a fundamental class of
-`S¹ × Y`, which is not proved here. -/
+/-- *Positive index $`\dim H^p(Y)` against $`[S^{d+1}] \times y`*: under the hypotheses of
+{name}`TopCat.sigPos_singularCupPairing_sphere`, if every nonzero $`c \in H^p(Y)` has some
+$`b \in H^{p+d+1}(Y)` with $`\langle b \smile c, y \rangle \ne 0`, then the cup pairing on
+$`H^{p+d+1}(S^{d+1} \times Y)` against $`[S^{d+1}] \times y` has positive index of inertia
+$`\dim H^p(Y)`. For $`y = [Y]` the fundamental class of a closed oriented three-manifold, $`d = 0`
+and $`p = 1`, the hypothesis is Poincaré duality on $`Y`, and the conclusion is
+$`b_2^+(S^1 \times Y) = b_1(Y)` once $`[S^1] \times [Y]` is known to be a fundamental class of
+$`S^1 \times Y`, which is not proved here.
+-/
 theorem sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip {d n p : ℕ}
     (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))
@@ -293,9 +309,10 @@ theorem sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip
   rw [sigPos_singularCupPairing_sphere_of_injective_flip hn hnp hp _
     (by rwa [sphereProdCupPairing_singularHomologyCross])]
 
-/-- **Negative index `dim Hᵖ(Y)` against `[Sᵈ⁺¹] × y`**: under the hypotheses of
-`TopCat.sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`, the cup pairing
-on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × Y)` against `[Sᵈ⁺¹] × y` has negative index of inertia `dim Hᵖ(Y)`. -/
+/-- *Negative index $`\dim H^p(Y)` against $`[S^{d+1}] \times y`*: under the hypotheses of
+{name}`TopCat.sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip`, the cup
+pairing on $`H^{p+d+1}(S^{d+1} \times Y)` against $`[S^{d+1}] \times y` has negative index of
+inertia $`\dim H^p(Y)`. -/
 theorem sigNeg_singularCupPairing_sphere_singularHomologyCross_of_injective_flip {d n p : ℕ}
     (hn : finrank ℝ E = n)
     (hnp : n < p + p + (d + 1) + (d + 1)) (hp : Even (p + (d + 1)))

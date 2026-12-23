@@ -7,23 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.SphereMappingCone.Basic
 
+set_option doc.verso true
+
 /-!
 # Oriented cellular coordinates for a sphere mapping cone
 
-For an attaching map `f : Sⁿ⁺¹ → Sⁿ⁺¹`, the two positive-dimensional cellular chain groups of
-`Sⁿ⁺¹ ∪_f Dⁿ⁺²` are copies of the coefficient ring. The characteristic-map coordinates give
-boundary coefficient `m * u`, where `m` is the degree of `f` and `u` is an orientation unit
-independent of `f`. Rescale the lower coordinate by `u⁻¹`, leaving the top cell unchanged.
-In these coordinates the cellular differential is exactly right multiplication by `m`.
-Over the integers this rescaling is just a choice of sign for the lower cell.
+For an attaching map $`f : S^{n+1} \to S^{n+1}`, the two positive-dimensional cellular chain groups
+of $`S^{n+1} \cup_f D^{n+2}` are copies of the coefficient ring. The characteristic-map coordinates
+give boundary coefficient $`m \cdot u`, where $`m` is the degree of $`f` and $`u` is an orientation
+unit independent of $`f`. Rescale the lower coordinate by $`u^{-1}`, leaving the top cell unchanged.
+In these coordinates the cellular differential is exactly right multiplication by $`m`. Over the
+integers this rescaling is just a choice of sign for the lower cell.
 
 The coordinate equivalences and their inverse formulas keep the actual cellular chain groups
 visible. Coefficients may be any ring, including a noncommutative ring: integer degrees are
 central, and coordinates act by right multiplication.
 
-The construction uses `TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul` and
-`TauCeti.cellularChainCoord`. See Hatcher, *Algebraic Topology*, Section 2.2, for the cellular
-boundary calculation of `Sⁿ ∪_f eⁿ⁺¹`.
+The construction uses {name}`TauCeti.exists_cellularIncidence_sphereMappingCone_eq_mul` and
+{name}`TauCeti.cellularChainCoord`. See Hatcher, _Algebraic Topology_, Section 2.2, for the cellular
+boundary calculation of $`S^n \cup_f e^{n+1}`.
 -/
 
 public section
@@ -41,8 +43,8 @@ variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1 + 1)
   (b : OrthonormalBasis (Fin (n + 1 + 1)) ℝ (EuclideanSpace ℝ ι))
   (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) (n + 1))
 
-/-- The orientation unit comparing the sphere generator determined by `b` with the
-characteristic-map generator of `i`. It is chosen once, independently of the attaching map. -/
+/-- The orientation unit comparing the sphere generator determined by {lean}`b` with the
+characteristic-map generator of {lean}`i`. It is chosen once, independently of the attaching map. -/
 def sphereMappingConeOrientationUnit : Rˣ :=
   (exists_cellularIncidence_sphereMappingCone_eq_mul h R b i).choose
 
@@ -50,7 +52,7 @@ variable (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1,
   sphere (0 : EuclideanSpace ℝ ι) 1))
 
 /-- The chosen orientation unit accounts for the difference between the incidence coefficient
-and the degree measured with the sphere generator determined by `b`. -/
+and the degree measured with the sphere generator determined by {lean}`b`. -/
 lemma cellularIncidence_sphereMappingCone_eq_degree_mul (m : ℤ)
     (hf : (reducedSingularHomologyTopCatSphereIso (ModuleCat.of R R) (n + 1)).inv ≫
         (reducedSingularHomologyFunctor (ModuleCat.of R R) (n + 1)).map
@@ -72,7 +74,7 @@ def sphereMappingConeTopCoord :
   exact cellularChainCoord (sphereMappingCone f) R (sphereMappingConeTopCell h le_rfl f)
 
 /-- The coordinate of the sphere cell of the mapping cone, normalized to the orientation
-specified by `b`. The normalization is independent of the attaching map. -/
+specified by {lean}`b`. The normalization is independent of the attaching map. -/
 def sphereMappingConeSphereCoord :
     letI := sphereMappingConeCWComplex h le_rfl f
     (cellularChainComplex (sphereMappingCone f) (ModuleCat.of R R)).X (n + 1) ≃ₗ[R] R := by
@@ -82,7 +84,7 @@ def sphereMappingConeSphereCoord :
     (cellularChainCoord (sphereMappingCone f) R (sphereMappingConeSphereCell h le_rfl f i)).trans
     ((sphereMappingConeOrientationUnit h R b i)⁻¹.mulRightLinearEquiv R)
 
-/-- The top coordinate sends the characteristic-map generator to `1`. -/
+/-- The top coordinate sends the characteristic-map generator to $`1`. -/
 @[simp]
 lemma sphereMappingConeTopCoord_basis :
     letI := sphereMappingConeCWComplex h le_rfl f
@@ -142,8 +144,8 @@ lemma sphereMappingConeSphereCoord_symm_apply (r : R) :
     Units.mulRightLinearEquiv_apply, Units.symm_mulRightLinearEquiv,
     inv_inv, cellularChainCoord_symm_apply]
 
-/-- **The cellular differential in oriented two-cell coordinates is multiplication by the
-attaching degree.** The top coordinate is fixed by its characteristic map, and the lower
+/-- *The cellular differential in oriented two-cell coordinates is multiplication by the
+attaching degree.* The top coordinate is fixed by its characteristic map, and the lower
 coordinate is normalized once for all attaching maps. -/
 theorem sphereMappingConeSphereCoord_d (m : ℤ)
     (hf : (reducedSingularHomologyTopCatSphereIso (ModuleCat.of R R) (n + 1)).inv ≫

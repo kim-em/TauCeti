@@ -12,60 +12,72 @@ public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.CosimplicialObject.Cap
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products of cochains with values in a local system
 
-Let `L` and `K` be local systems of modules over a commutative ring `R` on a space `X`. A singular
-cochain with values in `L` assigns to every singular simplex an element of the fibre of `L` at its
-initial vertex (`TauCeti.LocalCoefficientSystem.cochainComplex`). Its cap product with a chain
-twisted by `K` is a chain twisted by `L ⊗ K`: a singular `(p + q)`-simplex `σ` with coefficient
-`b` goes to its back `q`-face, with coefficient `c(σ|[v₀, …, v_p]) ⊗ b`, formed at the initial
-vertex `v₀` and transported along the edge of `σ` from `v₀` to `v_p`, the initial vertex of the
-back face (`TauCeti.LocalCoefficientSystem.capChain_ιTwistedChainComplex_apply`). This is
-Hatcher's front-face/back-face formula `σ ⌢ φ = φ(σ|[v₀, …, v_p]) σ|[v_p, …, v_n]`, with the
-coefficients paired at `v₀`.
+Let $`L` and $`K` be local systems of modules over a commutative ring $`R` on a space $`X`. A
+singular cochain with values in $`L` assigns to every singular simplex an element of the fibre of
+$`L` at its initial vertex ({name}`TauCeti.LocalCoefficientSystem.cochainComplex`). Its cap product
+with a chain twisted by $`K` is a chain twisted by $`L \otimes K`: a singular $`(p + q)`-simplex
+$`\sigma` with coefficient $`b` goes to its back $`q`-face, with coefficient
+$`c(\sigma|[v_0, \ldots, v_p]) \otimes b`, formed at the initial vertex $`v_0` and transported along
+the edge of $`\sigma` from $`v_0` to $`v_p`, the initial vertex of the back face
+({forward}`TauCeti.LocalCoefficientSystem.capChain_ιTwistedChainComplex_apply`). This is Hatcher's
+front-face/back-face formula
+$`\sigma \frown \varphi = \varphi(\sigma|[v_0, \ldots, v_p])\, \sigma|[v_p, \ldots, v_n]`, with the
+coefficients paired at $`v_0`.
 
-The pairing `c ⊗ (σ, b) ↦ (σ, c(σ) ⊗ b)` of cochains with twisted chains of one simplicial degree
-is dinatural (`TauCeti.LocalCoefficientSystem.cochainsCapPairing`): reindexing a cochain transports
-its values back to the initial vertex, reindexing a chain transports its coefficient forward, and
-the two transports cancel. So the cap product satisfies the boundary formula
-`∂(x ⌢ c) = (-1)^p (∂x ⌢ c - x ⌢ δc)`
-(`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`), and it descends to the cap product
+The pairing $`c \otimes (\sigma, b) \mapsto (\sigma, c(\sigma) \otimes b)` of cochains with twisted
+chains of one simplicial degree is dinatural
+({forward}`TauCeti.LocalCoefficientSystem.cochainsCapPairing`): reindexing a cochain transports its
+values back to the initial vertex, reindexing a chain transports its coefficient forward, and the
+two transports cancel. So the cap product satisfies the boundary formula
+$`\partial(x \frown c) = (-1)^p (\partial x \frown c - x \frown \delta c)`
+({name}`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`), and it descends to the cap
+product
 
-`Hᵖ(X; L) ⟶ (Hₙ(X; K) ⟶ H_q(X; L ⊗ K))`,  `p + q = n`,
+$`H^p(X; L) \longrightarrow (H_n(X; K) \longrightarrow H_q(X; L \otimes K))`,  $`p + q = n`,
 
-(`TauCeti.LocalCoefficientSystem.cap`), `R`-linear in the cohomology class and natural in both
-local systems (`TauCeti.LocalCoefficientSystem.cap_coefficient_naturality`).
+({forward}`TauCeti.LocalCoefficientSystem.cap`), $`R`-linear in the cohomology class and natural in
+both local systems ({forward}`TauCeti.LocalCoefficientSystem.cap_coefficient_naturality`).
 
-It is natural in the space through the projection formula: for a map `f : X ⟶ Y`,
-`f_* x ⌢ α = f_* (x ⌢ f^* α)` for `x ∈ Hₙ(X; f^* K)` and `α ∈ Hᵖ(Y; L)`, after the identification
-`f^* L ⊗ f^* K ≅ f^* (L ⊗ K)` (`TauCeti.LocalCoefficientSystem.twistedHomologyMap_comp_cap`), and
-already on chains (`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain`).
+It is natural in the space through the projection formula: for a map $`f : X \longrightarrow Y`,
+$`f_* x \frown \alpha = f_*(x \frown f^* \alpha)` for $`x \in H_n(X; f^* K)` and
+$`\alpha \in H^p(Y; L)`, after the identification $`f^* L \otimes f^* K \cong f^*(L \otimes K)`
+({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyMap_comp_cap`), and already on chains
+({forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain`).
 
-Unlike `TauCeti.LocalCoefficientSystem.twistedCap`, whose cochains are homomorphisms out of twisted
-chains into one fixed module and therefore carry coefficients in the dual system, these cochains
-take values in `L` itself, with no dualizability hypothesis on its fibres. Capping the cohomology
-with values in an arbitrary local system `L` with a class with coefficients in the orientation
-system `o` of a manifold gives `Hᵖ(X; L) ⟶ H_q(X; L ⊗ o)`, the form of twisted Poincaré duality.
+Unlike
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Cap")}`TauCeti.LocalCoefficientSystem.twistedCap`,
+whose cochains are homomorphisms out of twisted chains into one fixed module and therefore carry
+coefficients in the dual system, these cochains take values in $`L` itself, with no dualizability
+hypothesis on its fibres. Capping the cohomology with values in an arbitrary local system $`L` with
+a class with coefficients in the orientation system $`o` of a manifold gives
+$`H^p(X; L) \longrightarrow H_q(X; L \otimes o)`, the form of twisted Poincaré duality.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.cochainsCapPairing`: the dinatural pairing of `L`-valued
-  cochains with `K`-twisted chains.
-* `TauCeti.LocalCoefficientSystem.capProduct`: the cap product of `L`-valued cochains on chains
-  twisted by `K`, with its boundary formula, and
-  `TauCeti.LocalCoefficientSystem.capChain_ιTwistedChainComplex_apply` its value on a simplex.
-* `TauCeti.LocalCoefficientSystem.cap`: the cap product on (co)homology, with
-  `TauCeti.LocalCoefficientSystem.cap_homologyπ` computing it on classes and
-  `TauCeti.LocalCoefficientSystem.cap_coefficient_naturality` its naturality in the coefficients.
-* `TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain`,
-  `TauCeti.LocalCoefficientSystem.twistedHomologyMap_comp_cap`: the projection formula for a map
-  of spaces, on chains and on (co)homology.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainsCapPairing`: the dinatural pairing of $`L`-valued
+  cochains with $`K`-twisted chains.
+* {forward}`TauCeti.LocalCoefficientSystem.capProduct`: the cap product of $`L`-valued cochains on
+  chains twisted by $`K`, with its boundary formula, and
+  {forward}`TauCeti.LocalCoefficientSystem.capChain_ιTwistedChainComplex_apply` its value on a
+  simplex.
+* {forward}`TauCeti.LocalCoefficientSystem.cap`: the cap product on (co)homology, with
+  {forward}`TauCeti.LocalCoefficientSystem.cap_homologyπ` computing it on classes and
+  {forward}`TauCeti.LocalCoefficientSystem.cap_coefficient_naturality` its naturality in the
+  coefficients.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedHomologyMap_comp_cap`: the projection formula for
+  a map of spaces, on chains and on (co)homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the cap product, and Section 3.H, local
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the cap product, and Section 3.H, local
   coefficients.
 -/
 
@@ -85,8 +97,8 @@ variable {R : Type (max v w)} [CommRing R] {X : TopCat.{v}}
 
 section Pairing
 
-/-- Transport in `L ⊗ K` of the inverse transport of `a` in `L`, tensored with `b`, is `a`
-tensored with the transport of `b` in `K`. -/
+/-- Transport in $`L \otimes K` of the inverse transport of {lean}`a` in {lean}`L`, tensored with
+{lean}`b`, is {lean}`a` tensored with the transport of {lean}`b` in {lean}`K`. -/
 private lemma tensor_map_inv_tmul {x y : FundamentalGroupoid X} (f : x ⟶ y) (a : L.obj y)
     (b : K.obj x) :
     ((L ⊗ K).map f).hom ((L.map (inv f)).hom a ⊗ₜ[R] b) = a ⊗ₜ[R] (K.map f).hom b := by
@@ -94,9 +106,9 @@ private lemma tensor_map_inv_tmul {x y : FundamentalGroupoid X} (f : x ⟶ y) (a
   rw [← ModuleCat.comp_apply, ← Functor.map_comp, IsIso.inv_hom_id, CategoryTheory.Functor.map_id,
     ModuleCat.id_apply]
 
-/-- The pairing of an `L`-valued cochain `c` with `K`-twisted chains of the same simplicial degree:
-the summand of a simplex `σ` with coefficient `b` goes to the same summand with coefficient
-`c(σ) ⊗ b`. -/
+/-- The pairing of an {lean}`L`-valued cochain {lean}`c` with {lean}`K`-twisted chains of the same
+simplicial degree: the summand of a simplex $`\sigma` with coefficient $`b` goes to the same summand
+with coefficient $`c(\sigma) \otimes b`. -/
 private def pairingOf {n : SimplexCategory} (c : (cochains L).obj n) :
     (twistedChains K).obj (op n) ⟶ (twistedChains (L ⊗ K)).obj (op n) :=
   twistedChainsDesc K fun σ ↦
@@ -159,17 +171,18 @@ private lemma pairing_naturality {m n : SimplexCategory} (α : m ⟶ n) :
     TensorProduct.mk_apply, cochains_map_eval]
   exact (tensor_map_inv_tmul L K _ _ _).symm
 
-/-- **The pairing of `L`-valued cochains with `K`-twisted chains**: in each simplicial degree,
-`c ⊗ (σ, b) ↦ (σ, c(σ) ⊗ b)`, a chain twisted by `L ⊗ K`. It is dinatural: the inverse transport
-by which a cochain is reindexed cancels the transport by which a chain is reindexed. -/
+/-- *The pairing of {lean}`L`-valued cochains with {lean}`K`-twisted chains*: in each simplicial
+degree, $`c \otimes (\sigma, b) \mapsto (\sigma, c(\sigma) \otimes b)`, a chain twisted by
+$`L \otimes K`. It is dinatural: the inverse transport by which a cochain is reindexed cancels the
+transport by which a chain is reindexed. -/
 def cochainsCapPairing :
     CategoryTheory.CosimplicialObject.CapPairing (cochains L) (twistedChains K)
       (twistedChains (L ⊗ K)) :=
   .mk' (pairing L K) fun _ _ α ↦ pairing_naturality L K α
 
-/-- The pairing sends the tensor of a cochain and a chain supported on a simplex `σ` to the chain
-supported on `σ` with coefficient the value of the cochain at `σ` tensored with that of the
-chain. -/
+/-- The pairing sends the tensor of a cochain and a chain supported on a simplex {lean}`σ` to the
+chain supported on {lean}`σ` with coefficient the value of the cochain at {lean}`σ` tensored with
+that of the chain. -/
 @[simp]
 lemma cochainsCapPairing_μ_tmul {n : SimplexCategory} (c : (cochains L).obj n)
     (σ : (TopCat.toSSet.obj X).obj (op n)) (b : K.obj (initialVertex σ)) :
@@ -182,9 +195,10 @@ end Pairing
 
 section Cap
 
-/-- **The cap product of `L`-valued cochains and `K`-twisted chains**, with values in chains twisted
-by `L ⊗ K`, satisfying the boundary formula `∂(x ⌢ c) = (-1)^p (∂x ⌢ c - x ⌢ δc)`: the cap product
-of the pairing `TauCeti.LocalCoefficientSystem.cochainsCapPairing`. -/
+/-- *The cap product of {lean}`L`-valued cochains and {lean}`K`-twisted chains*, with values in
+chains twisted by $`L \otimes K`, satisfying the boundary formula
+$`\partial(x \frown c) = (-1)^p (\partial x \frown c - x \frown \delta c)`: the cap product of the
+pairing {name}`TauCeti.LocalCoefficientSystem.cochainsCapPairing`. -/
 def capProduct :
     TauCeti.CapProduct R (cochainComplex L) (twistedChainComplex K)
       (twistedChainComplex (L ⊗ K)) :=
@@ -192,10 +206,11 @@ def capProduct :
     (twistedChainComplexIsoAlternatingFaceMapComplex K).hom
     (twistedChainComplexIsoAlternatingFaceMapComplex (L ⊗ K)).inv
 
-/-- **The cap product on a simplex**: the chain supported on a singular `n`-simplex `σ` with
-coefficient `b`, capped with an `L`-valued cochain `c` of degree `p`, is supported on the back
-`q`-face of `σ`. Its coefficient is `c(σ|[v₀, …, v_p]) ⊗ b`, formed at the initial vertex of `σ`,
-which is that of the front face, and transported along `σ` from vertex `0` to vertex `p`. -/
+/-- *The cap product on a simplex*: the chain supported on a singular {lean}`n`-simplex {lean}`σ`
+with coefficient {lean}`b`, capped with an {lean}`L`-valued cochain {lean}`c` of degree {lean}`p`,
+is supported on the back {lean}`q`-face of {lean}`σ`. Its coefficient is
+$`c(\sigma|[v_0, \ldots, v_p]) \otimes b`, formed at the initial vertex of {lean}`σ`, which is that
+of the front face, and transported along {lean}`σ` from vertex $`0` to vertex {lean}`p`. -/
 lemma capChain_ιTwistedChainComplex_apply (p q n : ℕ) (h : p + q = n) (c : (cochainComplex L).X p)
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) (b : K.obj (initialVertex σ)) :
     (capProduct L K).capChain p q n h c (ιTwistedChainComplex K n σ b) =
@@ -231,20 +246,22 @@ lemma capChain_ιTwistedChainComplex_apply (p q n : ℕ) (h : p + q = n) (c : (c
     rw [ιTwistedChains_map_assoc, ιTwistedChains_isoAlternatingFaceMapComplex_inv_f]
   exact ConcreteCategory.congr_hom key _
 
-/-- **The cap product of cohomology with values in `L` and homology twisted by `K`**,
-`Hᵖ(X; L) ⟶ (Hₙ(X; K) ⟶ H_q(X; L ⊗ K))` for `p + q = n`, `R`-linear in the cohomology class. -/
+/-- *The cap product of cohomology with values in {lean}`L` and homology twisted by {lean}`K`*,
+$`H^p(X; L) \longrightarrow (H_n(X; K) \longrightarrow H_q(X; L \otimes K))` for $`p + q = n`,
+{lean}`R`-linear in the cohomology class.
+-/
 def cap (p q n : ℕ) (h : p + q = n) :
     L.cohomology p →ₗ[R] (K.twistedHomology n ⟶ (L ⊗ K).twistedHomology q) :=
   (capProduct L K).cap p q n h
 
-/-- The cap product on (co)homology is that of `TauCeti.LocalCoefficientSystem.capProduct`, so the
-laws of `TauCeti.CapProduct` apply to it. -/
+/-- The cap product on (co)homology is that of {name}`TauCeti.LocalCoefficientSystem.capProduct`, so
+the laws of {name}`TauCeti.CapProduct` apply to it. -/
 lemma cap_eq_capProduct_cap (p q n : ℕ) (h : p + q = n) :
     cap L K p q n h = (capProduct L K).cap p q n h :=
   (rfl)
 
-/-- The cap product of the classes of a twisted cycle and of an `L`-valued cocycle is the class of
-their cap product. -/
+/-- The cap product of the classes of a twisted cycle and of an {lean}`L`-valued cocycle is the
+class of their cap product. -/
 @[reassoc (attr := simp)]
 lemma cap_homologyπ (p q n : ℕ) (h : p + q = n) (c : (cochainComplex L).cycles p) :
     (twistedChainComplex K).homologyπ n ≫ cap L K p q n h ((cochainComplex L).homologyπ p c) =
@@ -257,8 +274,8 @@ section Naturality
 
 variable {L K} {L' K' : LocalCoefficientSystem.{max v w, v, max v w} R X}
 
-/-- Transporting `η u ⊗ θ b` by `g` in the first factor and then by `f` is applying `η ⊗ θ` to the
-transport of `u ⊗ b`. -/
+/-- Transporting $`\eta u \otimes \theta b` by {lean}`g` in the first factor and then by {lean}`f`
+is applying $`\eta \otimes \theta` to the transport of $`u \otimes b`. -/
 private lemma coefficient_tmul (η : L ⟶ L') (θ : K ⟶ K') {x₀ x y : FundamentalGroupoid X}
     (g : x₀ ⟶ x) (f : x ⟶ y) (u : L.obj x₀) (b : K.obj x) :
     ((L' ⊗ K').map f).hom ((L'.map g).hom ((η.app x₀).hom u) ⊗ₜ[R] (θ.app x).hom b) =
@@ -269,8 +286,9 @@ private lemma coefficient_tmul (η : L ⟶ L') (θ : K ⟶ K') {x₀ x y : Funda
       (ModuleCat.MonoidalCategory.tensorHom_tmul (η.app x) (θ.app x) _ b).symm).trans
       (NatTrans.naturality_apply (η ⊗ₘ θ) f _).symm)
 
-/-- **Naturality of the cap product of chains in the coefficients**: for morphisms `η : L ⟶ L'` and
-`θ : K ⟶ K'`, capping `θ_* x` with `η_* c` is applying `η ⊗ θ` to `x ⌢ c`. -/
+/-- *Naturality of the cap product of chains in the coefficients*: for morphisms
+$`\eta : L \longrightarrow L'` and $`\theta : K \longrightarrow K'`, capping $`\theta_* x` with
+$`\eta_* c` is applying $`\eta \otimes \theta` to $`x \frown c`. -/
 lemma twistedChainComplexCoefficientMap_f_capChain (η : L ⟶ L') (θ : K ⟶ K') (p q n : ℕ)
     (h : p + q = n) (c : (cochainComplex L).X p) :
     (twistedChainComplexCoefficientMap θ).f n ≫
@@ -285,8 +303,10 @@ lemma twistedChainComplexCoefficientMap_f_capChain (η : L ⟶ L') (θ : K ⟶ K
   congr 1
   exact coefficient_tmul η θ _ _ _ _
 
-/-- **Naturality of the cap product in the coefficients**: for morphisms `η : L ⟶ L'` and
-`θ : K ⟶ K'`, `θ_* x ⌢ η_* α = (η ⊗ θ)_* (x ⌢ α)` for `α ∈ Hᵖ(X; L)` and `x ∈ Hₙ(X; K)`. -/
+/-- *Naturality of the cap product in the coefficients*: for morphisms
+$`\eta : L \longrightarrow L'` and $`\theta : K \longrightarrow K'`,
+$`\theta_* x \frown \eta_* \alpha = (\eta \otimes \theta)_*(x \frown \alpha)` for
+$`\alpha \in H^p(X; L)` and $`x \in H_n(X; K)`. -/
 lemma cap_coefficient_naturality (η : L ⟶ L') (θ : K ⟶ K') (p q n : ℕ) (h : p + q = n)
     (α : L.cohomology p) :
     twistedHomologyCoefficientMap θ n ≫ cap L' K' p q n h (cohomologyCoefficientMap η p α) =
@@ -302,9 +322,10 @@ section Space
 
 variable {Y : TopCat.{v}} (f : X ⟶ Y) (L K : LocalCoefficientSystem.{max v w, v, max v w} R Y)
 
-/-- **Naturality of the cap product of chains in the space**: for a map `f : X ⟶ Y`, pushing a
-chain `x` of `X` forward and capping it with a cochain `c` of `Y` is pushing forward
-`x ⌢ f^* c`, after the identification `f^* L ⊗ f^* K ≅ f^* (L ⊗ K)`. -/
+/-- *Naturality of the cap product of chains in the space*: for a map $`f : X \longrightarrow Y`,
+pushing a chain $`x` of {name}`X` forward and capping it with a cochain {lean}`c` of {lean}`Y` is
+pushing forward $`x \frown f^* c`, after the identification
+$`f^* L \otimes f^* K \cong f^*(L \otimes K)`. -/
 lemma twistedChainComplexMap_f_capChain (p q n : ℕ) (h : p + q = n) (c : (cochainComplex L).X p) :
     (twistedChainComplexMap f K).f n ≫ (capProduct L K).capChain p q n h c =
       (capProduct ((pullback f.hom).obj L) ((pullback f.hom).obj K)).capChain p q n h
@@ -327,9 +348,9 @@ lemma twistedChainComplexMap_f_capChain (p q n : ℕ) (h : p + q = n) (c : (coch
   -- and agree only up to unfolding, so both are closed definitionally.
   rfl
 
-/-- **The projection formula**: for a map `f : X ⟶ Y`, `x ∈ Hₙ(X; f^* K)` and
-`α ∈ Hᵖ(Y; L)`, `f_* x ⌢ α = f_* (x ⌢ f^* α)`, after the identification
-`f^* L ⊗ f^* K ≅ f^* (L ⊗ K)`. -/
+/-- *The projection formula*: for a map $`f : X \longrightarrow Y`, $`x \in H_n(X; f^* K)` and
+$`\alpha \in H^p(Y; L)`, $`f_* x \frown \alpha = f_*(x \frown f^* \alpha)`, after the identification
+$`f^* L \otimes f^* K \cong f^*(L \otimes K)`. -/
 @[reassoc]
 lemma twistedHomologyMap_comp_cap (p q n : ℕ) (h : p + q = n) (α : L.cohomology p) :
     twistedHomologyMap f K n ≫ cap L K p q n h α =

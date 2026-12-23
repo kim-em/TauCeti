@@ -8,50 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.FiniteCover
 public import TauCeti.Topology.FiberBundle.Associated.FiberInclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Hirsch theorem for associated bundles
 
-Let `P` be a principal `G`-bundle over a compact base `B`, let `F` be a space with a continuous
-action of `G`, and let `π : P ×_G F → B` be the associated bundle, with fibre `F`. Every frame `p`,
-a point of the total space of `P`, includes `F` as the fibre over `p.proj` by `v ↦ [p, v]`
-(`TauCeti.AssociatedBundle.fiberInclusion`). Let `k` be a commutative ring and let
-`e d : ι d → Hᵈ(P ×_G F; k)` be families of global classes. This file proves the **Leray–Hirsch
-theorem** for `π`: if the homology `H_d(F; k)` is projective, and finitely generated for `d ≤ n`,
-and the classes `e d` restrict along every fibre inclusion to a basis of `Hᵈ(F; k)`, then the
-Leray–Hirsch map
+Let $`P` be a principal $`G`-bundle over a compact base $`B`, let $`F` be a space with a continuous
+action of $`G`, and let $`\pi : P \times_G F \to B` be the associated bundle, with fibre $`F`. Every
+frame $`p`, a point of the total space of $`P`, includes $`F` as the fibre over
+{name}`Bundle.TotalSpace.proj` of $`p` by $`v \mapsto [p, v]`
+({name}`TauCeti.AssociatedBundle.fiberInclusion`). Let $`k` be a commutative ring and let
+$`e(d) : \iota(d) \to H^d(P \times_G F; k)` be families of global classes. This file proves the
+*Leray–Hirsch theorem* for $`\pi`: if the homology $`H_d(F; k)` is projective, and finitely
+generated for $`d \le n`, and the classes $`e(d)` restrict along every fibre inclusion to a basis of
+$`H^d(F; k)`, then the Leray–Hirsch map
 
-`⨁_{d + q = m} ⨁_{i : ι d} H^q(B; k) ⟶ Hᵐ(P ×_G F; k)`, `(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}`,
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota(d)} H^q(B; k) \longrightarrow H^m(P \times_G F; k)`,
+$`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}`,
 
-is bijective in every degree `m ≤ n`
-(`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_forall_fiberInclusion`). The fibre inclusions
-of frames are the fibre inclusions of the preferred charts of `P ×_G F`, and finitely many charts
-cover the compact base, so this is the Leray–Hirsch theorem for a finite trivializing cover,
-`TopCat.lerayHirsch_bijective_of_trivializations`.
+is bijective in every degree $`m \le n`
+({forward}`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_forall_fiberInclusion`). The fibre
+inclusions of frames are the fibre inclusions of the preferred charts of $`P \times_G F`, and
+finitely many charts cover the compact base, so this is the Leray–Hirsch theorem for a finite
+trivializing cover, {name}`TopCat.lerayHirsch_bijective_of_trivializations`.
 
 Frames joined by a path give homotopic fibre inclusions, hence the same restriction maps on
-cohomology (`TauCeti.AssociatedBundle.singularCohomologyMap_fiberInclusion_eq_of_joined`). So
-when the total space of `P` is path connected, the hypothesis on the classes needs to be checked
+cohomology ({forward}`TauCeti.AssociatedBundle.singularCohomologyMap_fiberInclusion_eq_of_joined`).
+So when the total space of $`P` is path connected, the hypothesis on the classes needs to be checked
 along a single fibre inclusion only
-(`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`). This is the form in which
-the theorem applies to Borel constructions `EG ×_G F`, whose principal total spaces are highly
-connected.
+({forward}`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`). This is the form in
+which the theorem applies to Borel constructions $`EG \times_G F`, whose principal total spaces are
+highly connected.
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.singularCohomologyMap_fiberInclusion_eq_of_joined`: the fibre
+* {forward}`TauCeti.AssociatedBundle.singularCohomologyMap_fiberInclusion_eq_of_joined`: the fibre
   inclusions of two frames joined by a path induce the same map on cohomology.
-* `TauCeti.AssociatedBundle.lerayHirsch_bijective_of_forall_fiberInclusion`: the Leray–Hirsch
-  theorem for an associated bundle over a compact base.
-* `TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`: the same, with the basis
-  hypothesis along one fibre inclusion, when the total space of the principal bundle is path
+* {forward}`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_forall_fiberInclusion`: the
+  Leray–Hirsch theorem for an associated bundle over a compact base.
+* {forward}`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`: the same, with the
+  basis hypothesis along one fibre inclusion, when the total space of the principal bundle is path
   connected.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch).
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 4, §5 (associated bundles).
 -/
 
@@ -70,9 +75,9 @@ variable {G : Type*} {B : Type w} [TopologicalSpace B] [Group G] [TopologicalSpa
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   {F : Type w} [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
 
-/-- **Joined frames restrict classes in the same way.** If two frames `p` and `q` are joined by a
-path in the total space of `P`, their fibre inclusions `F → P ×_G F` induce the same map on
-singular cohomology. -/
+/-- *Joined frames restrict classes in the same way.* If two frames {lean}`p` and {lean}`q` are
+joined by a path in the total space of {lean}`P`, their fibre inclusions $`F \to P \times_G F`
+induce the same map on singular cohomology. -/
 theorem singularCohomologyMap_fiberInclusion_eq_of_joined {p q : TotalSpace G P} (h : Joined p q)
     {C : Type u} [Category C] [HasCoproducts.{w} C] [Abelian C] {R : C} {k : Type*} [Ring k]
     [Linear k C] {M : C} (n : ℕ) :
@@ -85,13 +90,14 @@ variable {k : Type w} [CommRing k] {ι : ℕ → Type u} [∀ d, DecidableEq (ι
   [∀ d, Projective (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} k) d).obj
     (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of F))]
 
-/-- **The Leray–Hirsch theorem for an associated bundle.** Let `P` be a principal `G`-bundle over a
-compact base `B` and `F` a space with a continuous action of `G` whose homology `H_d(F; k)` is
-projective, and finitely generated for `d ≤ n`. Let `e d : ι d → Hᵈ(P ×_G F; k)` be families of
-classes which, for every frame `p` and every `d ≤ n`, restrict along the fibre inclusion
-`v ↦ [p, v]` to a basis of `Hᵈ(F; k)`. Then the Leray–Hirsch map
-`⨁_{d + q = m} ⨁_{i : ι d} H^q(B; k) ⟶ Hᵐ(P ×_G F; k)`, `(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}`,
-is bijective in every degree `m ≤ n`. -/
+/-- *The Leray–Hirsch theorem for an associated bundle.* Let {lean}`P` be a principal
+{lean}`G`-bundle over a compact base {lean}`B` and {lean}`F` a space with a continuous action of
+{lean}`G` whose homology $`H_d(F; k)` is projective, and finitely generated for $`d \le n`. Let
+$`e(d) : \iota(d) \to H^d(P \times_G F; k)` be families of classes which, for every frame $`p` and
+every $`d \le n`, restrict along the fibre inclusion $`v \mapsto [p, v]` to a basis of $`H^d(F; k)`.
+Then the Leray–Hirsch map
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota(d)} H^q(B; k) \longrightarrow H^m(P \times_G F; k)`,
+$`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}`, is bijective in every degree $`m \le n`. -/
 theorem lerayHirsch_bijective_of_forall_fiberInclusion [CompactSpace B] (n : ℕ)
     (hF : ∀ d ≤ n, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{w} k) d).obj (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of F)))
@@ -113,13 +119,14 @@ theorem lerayHirsch_bijective_of_forall_fiberInclusion [CompactSpace B] (n : ℕ
   · rw [trivialization_fiberInclusion_trivializationAt hx]
     exact he _ d hd
 
-/-- **The Leray–Hirsch theorem for an associated bundle with a path-connected principal total
-space.** Let `P` be a principal `G`-bundle over a compact base whose total space is path connected,
-and `F` a space with a continuous action of `G` whose homology `H_d(F; k)` is projective, and
-finitely generated for `d ≤ n`. If the classes `e d : ι d → Hᵈ(P ×_G F; k)` restrict, along the
-fibre inclusion `v ↦ [p₀, v]` of one frame `p₀` and for every `d ≤ n`, to a basis of `Hᵈ(F; k)`,
-then the Leray–Hirsch map `(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}` is bijective in every degree
-`m ≤ n`. -/
+/-- *The Leray–Hirsch theorem for an associated bundle with a path-connected principal total space.*
+Let {lean}`P` be a principal {lean}`G`-bundle over a compact base whose total space is path
+connected, and {lean}`F` a space with a continuous action of {lean}`G` whose homology $`H_d(F; k)`
+is projective, and finitely generated for $`d \le n`. If the classes
+$`e(d) : \iota(d) \to H^d(P \times_G F; k)` restrict, along the fibre inclusion
+$`v \mapsto [p_0, v]` of one frame {lean}`p₀` and for every $`d \le n`, to a basis of $`H^d(F; k)`,
+then the Leray–Hirsch map $`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}` is bijective in
+every degree $`m \le n`. -/
 theorem lerayHirsch_bijective_of_fiberInclusion [CompactSpace B]
     [PathConnectedSpace (TotalSpace G P)] (n : ℕ)
     (hF : ∀ d ≤ n, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor

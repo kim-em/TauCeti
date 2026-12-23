@@ -7,58 +7,67 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Excision
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative classes supported on disjoint closed sets
 
-Let `S` and `T` be disjoint closed subsets of a topological space `X`, and write `Hⁿ(-)` for
-relative singular cohomology. A class of `Hⁿ(X, X ∖ (S ∪ T))` is supported near `S ∪ T`; since `S`
-and `T` are disjoint, it splits as the sum of a class supported near `S` and a class supported near
-`T`. This file proves the splitting in the form in which it is used to add up local
-contributions: if `c ∈ Hⁿ(X, X ∖ (S ∪ T))`, `a ∈ Hⁿ(X, X ∖ S)` and `b ∈ Hⁿ(X, X ∖ T)` agree on the
-open set `X ∖ T` around `S`, and on the open set `X ∖ S` around `T`, then `c` is the sum of the
-restrictions of `a` and `b`
-(`TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`).
+Let $`S` and $`T` be disjoint closed subsets of a topological space $`X`, and write $`H^n(-)` for
+relative singular cohomology. A class of $`H^n(X, X \setminus (S \cup T))` is supported near
+$`S \cup T`; since $`S` and $`T` are disjoint, it splits as the sum of a class supported near $`S`
+and a class supported near $`T`. This file proves the splitting in the form in which it is used to
+add up local contributions: if $`c \in H^n(X, X \setminus (S \cup T))`,
+$`a \in H^n(X, X \setminus S)` and $`b \in H^n(X, X \setminus T)` agree on the open set
+$`X \setminus T` around $`S`, and on the open set $`X \setminus S` around $`T`, then $`c` is the sum
+of the restrictions of $`a` and $`b`
+({forward}`TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`).
 
-Here `c` and `a` *agree on `X ∖ T`* when they have the same pull-back to the pair
-`(X ∖ T, (X ∖ T) ∖ S)`, along the inclusions into `(X, X ∖ (S ∪ T))`
-(`TopPair.interPairMapOfSubset`) and into `(X, X ∖ S)` (`TopPair.excisionMap`).
+Here $`c` and $`a` _agree on $`X \setminus T`_ when they have the same pull-back to the pair
+$`(X \setminus T, (X \setminus T) \setminus S)`, along the inclusions into
+$`(X, X \setminus (S \cup T))` ({name}`TopPair.interPairMapOfSubset`) and into $`(X, X \setminus S)`
+({name}`TopPair.excisionMap`).
 
-The proof combines two exact sequences. Since `S ∩ T` is empty, `Hⁿ⁺¹(X, X ∖ (S ∩ T))` vanishes,
-so by the Mayer–Vietoris sequence of the pairs `(X, X ∖ S)` and `(X, X ∖ T)`
-(`TopCat.exists_sub_eq_of_singularCohomologyComplMayerVietorisδ_eq_zero`) the difference
-`c - a - b` is a difference of restrictions of classes `a'` and `b'`, so `c` is the sum of the
-restrictions of `a + a'` and `b - b'`. Restricted to `(X ∖ T, (X ∖ T) ∖ S)`, every class of
-`Hⁿ(X, X ∖ T)` vanishes, as the inclusion factors through `X ∖ T`
-(`TopCat.singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict_eq_zero`); so
-`a + a'` and `a` have the same restriction there, and `a' = 0` by excision of `T`
-(`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`). Symmetrically
-`b' = 0`.
+The proof combines two exact sequences. Since $`S \cap T` is empty,
+$`H^{n+1}(X, X \setminus (S \cap T))` vanishes, so by the Mayer–Vietoris sequence of the pairs
+$`(X, X \setminus S)` and $`(X, X \setminus T)`
+({name}`TopCat.exists_sub_eq_of_singularCohomologyComplMayerVietorisδ_eq_zero`) the difference
+$`c - a - b` is a difference of restrictions of classes $`a'` and $`b'`, so $`c` is the sum of the
+restrictions of $`a + a'` and $`b - b'`. Restricted to
+$`(X \setminus T, (X \setminus T) \setminus S)`, every class of $`H^n(X, X \setminus T)` vanishes,
+as the inclusion factors through $`X \setminus T`
+({name}`TopCat.singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict_eq_zero`);
+so $`a + a'` and $`a` have the same restriction there, and $`a' = 0` by excision of $`T`
+({name}`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`). Symmetrically
+$`b' = 0`.
 
-**Finitely many sets.** For pairwise disjoint closed sets `S i`, `i` in a finite type, the same
-holds with neighbourhoods of the pieces chosen freely: if `U i` is an open neighbourhood of `S i`
-meeting the union of the `S j` only in `S i`, and `c ∈ Hⁿ(X, X ∖ ⋃ i, S i)` agrees with
-`a i ∈ Hⁿ(X, X ∖ S i)` on `U i` for every `i`, then `c` is the sum of the restrictions of the `a i`
-(`TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`). Adding one set at a time by
-the Mayer–Vietoris sequence shows that `c` is some sum of restrictions of classes `a' i`;
-restricted to `(U i, U i ∖ S i)` that sum only sees `a' i`, so `a' i = a i` by excision onto
-`U i`. This is the form in which the relative Euler class of a section is computed from its
-zeros, one component of the zero set at a time.
+*Finitely many sets.* For pairwise disjoint closed sets $`S(i)`, $`i` in a finite type, the same
+holds with neighbourhoods of the pieces chosen freely: if $`U(i)` is an open neighbourhood of
+$`S(i)` meeting the union of the $`S(j)` only in $`S(i)`, and
+$`c \in H^n(X, X \setminus \bigcup i, S i)` agrees with $`a i \in H^n(X, X \setminus S i)` on
+$`U(i)` for every $`i`, then $`c` is the sum of the restrictions of the $`a(i)`
+({forward}`TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`). Adding one set at a
+time by the Mayer–Vietoris sequence shows that $`c` is some sum of restrictions of classes $`a'(i)`;
+restricted to $`(U i, U i \setminus S i)` that sum only sees $`a'(i)`, so $`a'(i) = a(i)` by
+excision onto $`U(i)`. This is the form in which the relative Euler class of a section is computed
+from its zeros, one component of the zero set at a time.
 
 ## Main results
 
-* `TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`: the splitting of a relative class
-  supported on two disjoint closed sets.
-* `TopCat.exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`: a relative class
-  supported on finitely many pairwise disjoint closed sets is a sum of classes supported on each.
-* `TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`: the splitting of such a
-  class, computed from its restrictions near each set.
+* {forward}`TopCat.eq_singularCohomologyComplRestrict_add_of_disjoint`: the splitting of a relative
+  class supported on two disjoint closed sets.
+* {forward}`TopCat.exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`: a relative
+  class supported on finitely many pairwise disjoint closed sets is a sum of classes supported on
+  each.
+* {forward}`TopCat.eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`: the splitting of
+  such a class, computed from its restrictions near each set.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the Mayer–Vietoris sequence of the pairs `(X, X ∖ K)` and `(X, X ∖ L)` in the proof
-  of Lemma 3.36.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3,
+  the Mayer–Vietoris sequence of the pairs $`(X, X \setminus K)` and $`(X, X \setminus L)` in the
+  proof of Lemma 3.36.
 -/
 
 public section
@@ -74,8 +83,9 @@ namespace TopCat
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R : C}
   {k : Type*} [Ring k] [Linear k C] {M : C} {X : TopCat.{w}} {S T : Set X}
 
-/-- Let `S, T ⊆ U`. On the pair `(X ∖ T, (X ∖ T) ∖ S)`, the restriction to `Hⁿ(X, X ∖ U)` of
-`a ∈ Hⁿ(X, X ∖ S)` plus that of `b ∈ Hⁿ(X, X ∖ T)` only sees `a`: the pair lies in `X ∖ T`, so `b`
+/-- Let $`S, T \subseteq U`. On the pair $`(X \setminus T, (X \setminus T) \setminus S)`, the
+restriction to $`H^n(X, X \setminus U)` of $`a \in H^n(X, X \setminus S)` plus that of
+$`b \in H^n(X, X \setminus T)` only sees {lean}`a`: the pair lies in $`X \setminus T`, so {lean}`b`
 restricts to zero there. -/
 private lemma singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict_add
     {U : Set X} (hSU : S ⊆ U) (hTU : T ⊆ U) (h : Tᶜ ∩ Sᶜ ⊆ Uᶜ) {n : ℕ}
@@ -91,11 +101,13 @@ private lemma singularCohomologyMap_interPairMapOfSubset_singularCohomologyCompl
     singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict,
     TopPair.interPairMapOfSubset_eq_excisionMap]
 
-/-- **A relative class supported on two disjoint closed sets is a sum.** Let `S` and `T` be
-disjoint closed subsets of `X`. If `c ∈ Hⁿ(X, X ∖ (S ∪ T))` has the same restriction as
-`a ∈ Hⁿ(X, X ∖ S)` to the pair `(X ∖ T, (X ∖ T) ∖ S)`, and the same restriction as
-`b ∈ Hⁿ(X, X ∖ T)` to the pair `(X ∖ S, (X ∖ S) ∖ T)`, then `c` is the sum of the restrictions of
-`a` and `b` to `Hⁿ(X, X ∖ (S ∪ T))`. -/
+/-- *A relative class supported on two disjoint closed sets is a sum.* Let {lean}`S` and {lean}`T`
+be disjoint closed subsets of {lean}`X`. If $`c \in H^n(X, X \setminus (S \cup T))` has the same
+restriction as $`a \in H^n(X, X \setminus S)` to the pair
+$`(X \setminus T, (X \setminus T) \setminus S)`, and the same restriction as
+$`b \in H^n(X, X \setminus T)` to the pair $`(X \setminus S, (X \setminus S) \setminus T)`, then
+{lean}`c` is the sum of the restrictions of {lean}`a` and {lean}`b` to
+$`H^n(X, X \setminus (S \cup T))`. -/
 theorem eq_singularCohomologyComplRestrict_add_of_disjoint (hS : IsClosed S) (hT : IsClosed T)
     (hST : Disjoint S T) {n : ℕ} (a : (TopPair.ofSubset Sᶜ).singularCohomology R k M n)
     (b : (TopPair.ofSubset Tᶜ).singularCohomology R k M n)
@@ -141,10 +153,11 @@ theorem eq_singularCohomologyComplRestrict_add_of_disjoint (hS : IsClosed S) (hT
 
 variable {ι : Type*} {S : ι → Set X}
 
-/-- Let `S i` be pairwise disjoint closed sets, contained in a set `U`, and let `s` be a finite
-set of indices. Every class of `Hⁿ(X, X ∖ T)`, for `T` inside the union of the `S i` with `i ∈ s`,
-restricts in `Hⁿ(X, X ∖ U)` to a sum of restrictions of classes of the `Hⁿ(X, X ∖ S i)`, `i ∈ s`.
-The induction on `s` adds one set at a time by the Mayer–Vietoris sequence. -/
+/-- Let $`S(i)` be pairwise disjoint closed sets, contained in a set {lean}`U`, and let {lean}`s` be
+a finite set of indices. Every class of $`H^n(X, X \setminus T)`, for {lean}`T` inside the union of
+the $`S(i)` with $`i \in s`, restricts in $`H^n(X, X \setminus U)` to a sum of restrictions of
+classes of the $`H^n(X, X \setminus S i)`, $`i \in s`. The induction on {lean}`s` adds one set at a
+time by the Mayer–Vietoris sequence. -/
 private lemma exists_singularCohomologyComplRestrict_eq_sum
     (hS : ∀ i, IsClosed (S i)) (hd : Pairwise (Disjoint on S)) {U : Set X} (hSU : ∀ i, S i ⊆ U)
     {n : ℕ} (s : Finset ι) {T : Set X} (hTs : T ⊆ ⋃ i ∈ s, S i) (hTU : T ⊆ U)
@@ -191,9 +204,10 @@ private lemma exists_singularCohomologyComplRestrict_eq_sum
     refine congrArg _ (Finset.sum_congr rfl fun i hi ↦ ?_)
     rw [Function.update_of_ne (ne_of_mem_of_not_mem hi hj), Pi.neg_apply, map_neg]
 
-/-- **Relative classes supported on finitely many disjoint closed sets are sums.** Let `S i`, for
-`i` in a finite type `ι`, be pairwise disjoint closed subsets of `X`. Every class of
-`Hⁿ(X, X ∖ ⋃ i, S i)` is a sum of restrictions of classes of the `Hⁿ(X, X ∖ S i)`. -/
+/-- *Relative classes supported on finitely many disjoint closed sets are sums.* Let $`S(i)`, for
+$`i` in a finite type {lean}`ι`, be pairwise disjoint closed subsets of {lean}`X`. Every class of
+$`H^n(X, X \setminus \bigcup i, S i)` is a sum of restrictions of classes of the
+$`H^n(X, X \setminus S i)`. -/
 theorem exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint [Fintype ι]
     (hS : ∀ i, IsClosed (S i)) (hd : Pairwise (Disjoint on S)) {n : ℕ}
     (c : (TopPair.ofSubset (⋃ i, S i)ᶜ).singularCohomology R k M n) :
@@ -203,17 +217,17 @@ theorem exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint [Fint
     Finset.univ (by simp) subset_rfl c
   exact ⟨a, by rwa [singularCohomologyComplRestrict_self_apply] at ha⟩
 
-/-- **A relative class supported on finitely many disjoint closed sets is a sum.** Let `S i`,
-for `i` in a finite type `ι`, be pairwise disjoint closed subsets of `X`, and let `U i` be an open
-neighbourhood of `S i` meeting the union of the `S j` only in `S i`. If
-`c ∈ Hⁿ(X, X ∖ ⋃ i, S i)` has the same restriction as `a i ∈ Hⁿ(X, X ∖ S i)` to the pair
-`(U i, U i ∖ S i)` for every `i`, then `c` is the sum of the restrictions of the `a i` to
-`Hⁿ(X, X ∖ ⋃ i, S i)`.
+/-- *A relative class supported on finitely many disjoint closed sets is a sum.* Let $`S(i)`, for
+$`i` in a finite type {lean}`ι`, be pairwise disjoint closed subsets of {lean}`X`, and let $`U(i)`
+be an open neighbourhood of $`S(i)` meeting the union of the $`S(j)` only in $`S(i)`. If
+$`c \in H^n(X, X \setminus \bigcup i, S i)` has the same restriction as
+$`a i \in H^n(X, X \setminus S i)` to the pair $`(U i, U i \setminus S i)` for every $`i`, then
+{lean}`c` is the sum of the restrictions of the $`a(i)` to $`H^n(X, X \setminus \bigcup i, S i)`.
 
-Such classes `a i` exist and are unique, by excision onto `U i`
-(`TopPair.surjective_singularCohomologyMap_excisionMap_of_isClosed_subset`,
-`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`): the theorem computes a
-class supported near the union from its local pieces near each `S i`. -/
+Such classes $`a(i)` exist and are unique, by excision onto $`U(i)`
+({name}`TopPair.surjective_singularCohomologyMap_excisionMap_of_isClosed_subset`,
+{name}`TopPair.injective_singularCohomologyMap_excisionMap_of_isClosed_subset`): the theorem
+computes a class supported near the union from its local pieces near each $`S(i)`. -/
 theorem eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint [Fintype ι]
     (hS : ∀ i, IsClosed (S i)) (hd : Pairwise (Disjoint on S)) {U : ι → Set X}
     (hU : ∀ i, IsOpen (U i)) (hSU : ∀ i, S i ⊆ U i) (hUS : ∀ i, U i ∩ (S i)ᶜ ⊆ (⋃ j, S j)ᶜ)

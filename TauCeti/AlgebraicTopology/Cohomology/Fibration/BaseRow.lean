@@ -11,74 +11,79 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.Naturality
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.Point
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base row of the second page of the cohomological Serre spectral sequence
 
-Let `p : E ⟶ B` be a Serre fibration over a CW complex `B` whose fibres are path connected, and let
-`M` be a module over a ring `R`. In the classical cohomological indexing, the cohomological Serre
-spectral sequence of `p` has `E₂^{s,t} = H^s(B; H^t(F; M))`. This file proves the row `t = 0`,
-where the coefficients `H⁰(F; M) = M` are constant: `E₂^{s,0} ≅ H^s(B; M)`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`).
+Let $`p : E \longrightarrow B` be a Serre fibration over a CW complex $`B` whose fibres are path
+connected, and let $`M` be a module over a ring $`R`. In the classical cohomological indexing, the
+cohomological Serre spectral sequence of $`p` has $`E_2^{s,t} = H^s(B; H^t(F; M))`. This file proves
+the row $`t = 0`, where the coefficients $`H^0(F; M) = M` are constant: $`E_2^{s,0} \cong H^s(B; M)`
+({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`).
 
-The projection `p` maps the preimages `p⁻¹(Xˢ)` of the skeleta of `B` to the skeleta themselves, so
-pulling back cochains along it induces a morphism from the cohomological Serre spectral sequence of
-the identity of `B`, the spectral sequence of the skeletal filtration of `B`, to that of `p`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceProj`, the morphism
-`TauCeti.TopCat.serreCohomologySpectralSequenceMapOver` of `p` as a map over `B`).
+The projection $`p` maps the preimages $`p^{-1}(X^s)` of the skeleta of $`B` to the skeleta
+themselves, so pulling back cochains along it induces a morphism from the cohomological Serre
+spectral sequence of the identity of $`B`, the spectral sequence of the skeletal filtration of $`B`,
+to that of $`p` ({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceProj`, the morphism
+{name}`TauCeti.TopCat.serreCohomologySpectralSequenceMapOver` of $`p` as a map over $`B`).
 
-* On the row `t = 0` of the first page this morphism is the map
-  `H^s(Xˢ, Xˢ⁻¹; M) ⟶ H^s(p⁻¹(Xˢ), p⁻¹(Xˢ⁻¹); M)`. Cell by cell it is the map `H⁰(pt; M) ⟶ H⁰(F; M)`
-  of the fibres over the centres of the `s`-cells, an isomorphism since the fibres are path
-  connected (`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_one_f`).
+* On the row $`t = 0` of the first page this morphism is the map
+  $`H^s(X^s, X^{s-1}; M) \longrightarrow H^s(p^{-1}(X^s), p^{-1}(X^{s-1}); M)`. Cell by cell it is
+  the map $`H^0(\mathrm{pt}; M) \longrightarrow H^0(F; M)` of the fibres over the centres of the
+  $`s`-cells, an isomorphism since the fibres are path connected
+  ({forward}`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_one_f`).
 * The differentials of the first page preserve the row, so the morphism is an isomorphism on the
-  row `t = 0` of the second page as well
-  (`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`).
-* The first page of the spectral sequence of the skeletal filtration of `B` is concentrated on the
-  row `t = 0`, because the fibres of the identity are points
-  (`TauCeti.TopCat.isZero_serreCohomologySpectralSequence_id_page_one_X`). It therefore
-  degenerates, and its row `t = 0` is the cohomology of `B`
-  (`TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`): in degree
-  `s` the filtration of `H^s(B; M)` jumps only at `s`.
+  row $`t = 0` of the second page as well
+  ({forward}`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`).
+* The first page of the spectral sequence of the skeletal filtration of $`B` is concentrated on the
+  row $`t = 0`, because the fibres of the identity are points
+  ({forward}`TauCeti.TopCat.isZero_serreCohomologySpectralSequence_id_page_one_X`). It therefore
+  degenerates, and its row $`t = 0` is the cohomology of $`B`
+  ({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`): in
+  degree $`s` the filtration of $`H^s(B; M)` jumps only at $`s`.
 
-The identification on the second page of `p` is therefore the inverse of the projection, followed
-by that of the identity of `B`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology_inv`): its inverse
-is the edge map `H^s(B; M) ⟶ E₂^{s,0}` that pulls classes of the base back along `p`.
+The identification on the second page of $`p` is therefore the inverse of the projection, followed
+by that of the identity of $`B`
+({forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology_inv`): its
+inverse is the edge map $`H^s(B; M) \longrightarrow E_2^{s,0}` that pulls classes of the base back
+along $`p`.
 
-The degree-zero input is that a map of path-connected spaces induces an isomorphism on `H⁰` with
-any coefficients (`TopCat.isIso_singularCohomologyMap_zero_of_pathConnectedSpace`).
+The degree-zero input is that a map of path-connected spaces induces an isomorphism on $`H^0` with
+any coefficients ({name}`TopCat.isIso_singularCohomologyMap_zero_of_pathConnectedSpace`).
 
 This is the cohomological counterpart of
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoSingularHomology`
-(`TauCeti.AlgebraicTopology.Singular.Fibration.BaseRow`). The spectral sequences are indexed as in
-`TauCeti.filteredSpaceCohomologySpectralSequence`: the first page is the page numbered `1`, and the
-classical position `(s, t)` is the position `(s, t)`.
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.BaseRow")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoSingularHomology`
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Fibration.BaseRow`). The spectral sequences
+are indexed as in {name}`TauCeti.filteredSpaceCohomologySpectralSequence`: the first page is the
+page numbered $`1`, and the classical position $`(s, t)` is the position $`(s, t)`.
 
 ## Main definitions
 
-* `TauCeti.TopCat.serreCohomologySpectralSequenceProj`: the morphism from the cohomological Serre
-  spectral sequence of the identity of the base to that of `p`.
-* `TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`:
-  `E₂^{s,0} ≅ H^s(B; M)` for the skeletal filtration of a CW complex `B`.
-* `TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`:
-  `E₂^{s,0} ≅ H^s(B; M)` for a Serre fibration with path-connected fibres over a CW complex.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceProj`: the morphism from the cohomological
+  Serre spectral sequence of the identity of the base to that of $`p`.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`:
+  $`E_2^{s,0} \cong H^s(B; M)` for the skeletal filtration of a CW complex $`B`.
+* {forward}`TauCeti.TopCat.serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology`:
+  $`E_2^{s,0} \cong H^s(B; M)` for a Serre fibration with path-connected fibres over a CW complex.
 
 ## Main results
 
-* `TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`: the projection is an
-  isomorphism on the row `t = 0` of the second page.
-* `TauCeti.TopCat.isZero_serreCohomologySpectralSequence_id_page_one_X`: the first page of the
-  skeletal filtration is concentrated on the row `t = 0`.
+* {forward}`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`: the projection is
+  an isomorphism on the row $`t = 0` of the second page.
+* {forward}`TauCeti.TopCat.isZero_serreCohomologySpectralSequence_id_page_one_X`: the first page of
+  the skeletal filtration is concentrated on the row $`t = 0`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 5.2 and Section 5.1.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence).
 -/
 
@@ -101,17 +106,18 @@ section Proj
 
 variable (C : Set B) {D : Set B} [RelCWComplex C D]
 
-/-- **The projection of the cohomological Serre spectral sequence onto the base.** The morphism
-from the cohomological Serre spectral sequence of the identity of `B` over a relative CW complex
-`C`, the spectral sequence of the skeletal filtration of `C`, to that of `p`, induced by pulling
-back cochains along `p`: the morphism `TauCeti.TopCat.serreCohomologySpectralSequenceMapOver` of
-the map `p` over `B` into the identity of `B`. -/
+/-- *The projection of the cohomological Serre spectral sequence onto the base.* The morphism from
+the cohomological Serre spectral sequence of the identity of {lean}`B` over a relative CW complex
+{lean}`C`, the spectral sequence of the skeletal filtration of {lean}`C`, to that of {lean}`p`,
+induced by pulling back cochains along {lean}`p`: the morphism
+{name}`TauCeti.TopCat.serreCohomologySpectralSequenceMapOver` of the map {lean}`p` over {lean}`B`
+into the identity of {lean}`B`. -/
 def serreCohomologySpectralSequenceProj :
     serreCohomologySpectralSequence C (𝟙 B) R k M ⟶ serreCohomologySpectralSequence C p R k M :=
   serreCohomologySpectralSequenceMapOver C R k M (Category.comp_id p)
 
 /-- The projection of the cohomological Serre spectral sequence onto the base is the morphism
-induced by `p` as a map over `B`. -/
+induced by {lean}`p` as a map over {lean}`B`. -/
 lemma serreCohomologySpectralSequenceProj_def :
     serreCohomologySpectralSequenceProj p R k M C =
       serreCohomologySpectralSequenceMapOver C R k M (Category.comp_id p) :=
@@ -119,16 +125,17 @@ lemma serreCohomologySpectralSequenceProj_def :
 
 end Proj
 
-/-! ### The row `t = 0` of the first and second pages -/
+/-! ### The row $`t = 0` of the first and second pages -/
 
 section Row
 
 variable {C D : Set B} [RelCWComplex C D] {p}
 
-/-- On the row `t = 0` of the first page, the projection of the cohomological Serre spectral
+/-- On the row $`t = 0` of the first page, the projection of the cohomological Serre spectral
 sequence of a fibration with path-connected fibres onto the base is an isomorphism: the map
-`H^s(Xˢ, Xˢ⁻¹; M) ⟶ H^s(p⁻¹(Xˢ), p⁻¹(Xˢ⁻¹); M)` is, cell by cell, the map `H⁰(pt; M) ⟶ H⁰(F; M)`
-of the fibres over the centres of the `s`-cells. -/
+$`H^s(X^s, X^{s-1}; M) \longrightarrow H^s(p^{-1}(X^s), p^{-1}(X^{s-1}); M)` is, cell by cell, the
+map $`H^0(\mathrm{pt}; M) \longrightarrow H^0(F; M)` of the fibres over the centres of the
+$`s`-cells. -/
 theorem isIso_serreCohomologySpectralSequenceProj_hom_one_f (hp : serreFibrations p)
     (hconn : ∀ b ∈ C, PathConnectedSpace (p.fiber b)) (st : ℤ × ℤ) (ht : st.2 = 0) :
     IsIso (((serreCohomologySpectralSequenceProj p R k M C).hom 1 le_rfl).f st) := by
@@ -151,10 +158,10 @@ theorem isIso_serreCohomologySpectralSequenceProj_hom_one_f (hp : serreFibration
     TopCat.isIso_singularCohomologyMap_zero_of_pathConnectedSpace _ k
   infer_instance
 
-/-- **The projection is an isomorphism on the row `t = 0` of the second page.** For a Serre
+/-- *The projection is an isomorphism on the row $`t = 0` of the second page.* For a Serre
 fibration with path-connected fibres, the morphism from the cohomological Serre spectral sequence
-of the identity of the base to that of the fibration is an isomorphism on `E₂^{s,0}`: on the first
-page it is one on the row `t = 0`, which the differentials of that page preserve. -/
+of the identity of the base to that of the fibration is an isomorphism on $`E_2^{s,0}`: on the first
+page it is one on the row $`t = 0`, which the differentials of that page preserve. -/
 theorem isIso_serreCohomologySpectralSequenceProj_hom_two_f (hp : serreFibrations p)
     (hconn : ∀ b ∈ C, PathConnectedSpace (p.fiber b)) (st : ℤ × ℤ) (ht : st.2 = 0) :
     IsIso (((serreCohomologySpectralSequenceProj p R k M C).hom 2).f st) :=
@@ -170,10 +177,10 @@ end Row
 
 section Base
 
-/-- **The first page of the skeletal filtration is concentrated on the row `t = 0`.** For a
-relative CW complex `C ⊆ B`, the object at `(s, t)` of the first page of the cohomological Serre
-spectral sequence of the identity of `B` vanishes unless `t = 0`: it is the product, over the
-`s`-cells, of the cohomology `H^t(pt; M)` of the fibres of the identity. -/
+/-- *The first page of the skeletal filtration is concentrated on the row $`t = 0`.* For a relative
+CW complex $`C \subseteq B`, the object at $`(s, t)` of the first page of the cohomological Serre
+spectral sequence of the identity of {lean}`B` vanishes unless $`t = 0`: it is the product, over the
+$`s`-cells, of the cohomology $`H^t(\mathrm{pt}; M)` of the fibres of the identity. -/
 theorem isZero_serreCohomologySpectralSequence_id_page_one_X {C D : Set B} [RelCWComplex C D]
     (st : ℤ × ℤ) (ht : st.2 ≠ 0) :
     IsZero (((serreCohomologySpectralSequence C (𝟙 B) R k M).page 1).X st) := by
@@ -190,7 +197,7 @@ theorem isZero_serreCohomologySpectralSequence_id_page_one_X {C D : Set B} [RelC
   refine (IsZero.iff_id_eq_zero _).2 (Pi.hom_ext _ _ fun j ↦ ?_)
   exact (isZero_singularCohomology_point _ k M _ (by lia)).eq_of_tgt _ _
 
-/-- From the second page on, the differentials at a position on the row `t = 0` of the spectral
+/-- From the second page on, the differentials at a position on the row $`t = 0` of the spectral
 sequence of the skeletal filtration leave that row, so their other ends vanish already on the
 second page. -/
 lemma isZero_serreCohomologySpectralSequence_id_page_two_X_of_rel {C D : Set B}
@@ -204,11 +211,11 @@ lemma isZero_serreCohomologySpectralSequence_id_page_two_X_of_rel {C D : Set B}
 
 variable [CWComplex (univ : Set B)]
 
-/-- **The filtration of `H^s(B; M)` by the skeleta starts at `s`.** Over a CW complex `B`, every
-piece `F^j H^s(B; M)` of the filtration of the abutment of the spectral sequence of the skeletal
-filtration with `j ≤ s`, the image of the cohomology of `B` relative to its `(j - 1)`-skeleton, is
-all of `H^s(B; M)`; the piece `F^j` sits at the index `a = -j`. Its graded pieces above `s` are the
-objects of the limit page on rows `t > 0`, which vanish. -/
+/-- *The filtration of $`H^s(B; M)` by the skeleta starts at {lean}`s`.* Over a CW complex
+{lean}`B`, every piece $`F^j H^s(B; M)` of the filtration of the abutment of the spectral sequence
+of the skeletal filtration with $`j \le s`, the image of the cohomology of {lean}`B` relative to its
+$`(j - 1)`-skeleton, is all of $`H^s(B; M)`; the piece $`F^j` sits at the index $`a = -j`. Its
+graded pieces above {lean}`s` are the objects of the limit page on rows $`t > 0`, which vanish. -/
 private lemma isIso_serreCohomologySpectralObject_id_abutmentFiltrationι (s : ℕ) {a : ℤ}
     (ha : -(s : ℤ) ≤ a) :
     IsIso ((serreCohomologySpectralObject univ (𝟙 B) R k M).abutmentFiltrationι a s) := by
@@ -233,8 +240,8 @@ private lemma isIso_serreCohomologySpectralObject_id_abutmentFiltrationι (s : �
       (by lia)).of_iso e.symm |>.of_iso
     ((serreCohomologySpectralObject univ (𝟙 B) R k M).EInftyIsoCokernel _ _)
 
-/-- The graded piece `F^s H^s / F^{s+1} H^s` of the filtration of `H^s(B; M)` by the skeleta is all
-of `H^s(B; M)`. The piece `F^s` sits at the index `-s` and `F^{s+1}` at `a = -s - 1`. -/
+/-- The graded piece $`F^s H^s / F^{s+1} H^s` of the filtration of $`H^s(B; M)` by the skeleta is
+all of $`H^s(B; M)`. The piece $`F^s` sits at the index $`-s` and $`F^{s+1}` at $`a = -s - 1`. -/
 def cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso (s : ℕ) (a n : ℤ)
     (ha : a = -s - 1) (hn : n = s) :
     cokernel ((serreCohomologySpectralObject univ (𝟙 B) R k M).abutmentFiltrationMap a n) ≅
@@ -254,9 +261,9 @@ def cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso (s : ℕ) (a
     asIso ((serreCohomologySpectralObject univ (𝟙 B) R k M).abutmentFiltrationι _ _) ≪≫
     filteredSpaceCohomologyAbutmentIso (ModuleCat.of R R) k M (monotone_preimageSkeleton (𝟙 B)) s
 
-/-- The identification of the graded piece `F^s H^s / F^{s+1} H^s` with `H^s(B; M)` is induced by
-the inclusion of `F^s H^s` into the abutment, followed by the identification of the abutment with
-`H^s(B; M)`. -/
+/-- The identification of the graded piece $`F^s H^s / F^{s+1} H^s` with $`H^s(B; M)` is induced by
+the inclusion of $`F^s H^s` into the abutment, followed by the identification of the abutment with
+$`H^s(B; M)`. -/
 @[reassoc (attr := simp)]
 lemma π_cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso_hom (s : ℕ) (a n : ℤ)
     (ha : a = -s - 1) (hn : n = s) :
@@ -271,10 +278,10 @@ lemma π_cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso_hom (s 
     Iso.symm_hom, asIso_inv, IsIso.hom_inv_id_assoc, eqToHom_refl, Category.id_comp]
   rfl
 
-/-- **The row `t = 0` of the second page of the skeletal filtration.** For a CW complex `B`, the
-object `E₂^{s,0}` of the cohomological Serre spectral sequence of the identity of `B` is
-`H^s(B; M)`. The first page is concentrated on the row `t = 0`, so this object survives to the
-limit page, where it is the graded piece `F^s H^s / F^{s+1} H^s = H^s(B; M)` of the filtration of
+/-- *The row $`t = 0` of the second page of the skeletal filtration.* For a CW complex {lean}`B`,
+the object $`E_2^{s,0}` of the cohomological Serre spectral sequence of the identity of {lean}`B` is
+$`H^s(B; M)`. The first page is concentrated on the row $`t = 0`, so this object survives to the
+limit page, where it is the graded piece $`F^s H^s / F^{s+1} H^s = H^s(B; M)` of the filtration of
 the abutment. -/
 def serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology (s : ℕ) (st : ℤ × ℤ)
     (hs : st.1 = s) (ht : st.2 = 0) :
@@ -288,11 +295,11 @@ def serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology (s : ℕ) 
       (subset_univ _) (s + 3) (by lia) st.1 st.2 (by lia) (by lia) ≪≫
     cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso R k M s _ _ (by lia) (by lia)
 
-/-- The identification of the row `t = 0` of the second page of the skeletal filtration with
-`H^s(B; M)` is the passage to a late page, where the object is the graded piece
-`F^s H^s / F^{s+1} H^s` of the filtration of the abutment, followed by the identification of that
-graded piece with `H^s(B; M)`
-(`TauCeti.TopCat.π_cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso_hom`). -/
+/-- The identification of the row $`t = 0` of the second page of the skeletal filtration with
+$`H^s(B; M)` is the passage to a late page, where the object is the graded piece
+$`F^s H^s / F^{s+1} H^s` of the filtration of the abutment, followed by the identification of that
+graded piece with $`H^s(B; M)`
+({name}`TauCeti.TopCat.π_cokernelSerreCohomologySpectralObjectIdAbutmentFiltrationMapIso_hom`). -/
 lemma serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology_hom (s : ℕ) (st : ℤ × ℤ)
     (hs : st.1 = s) (ht : st.2 = 0) :
     (serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology R k M s st hs ht).hom =
@@ -309,18 +316,19 @@ lemma serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology_hom (s :
 
 end Base
 
-/-! ### The row `t = 0` of the second page -/
+/-! ### The row $`t = 0` of the second page -/
 
 variable [CWComplex (univ : Set B)] {p}
 
-/-- **The row `t = 0` of the second page of the cohomological Serre spectral sequence.** Let
-`p : E ⟶ B` be a Serre fibration with path-connected fibres over a CW complex `B`, and `M` a module
-over `R`. Then `E₂^{s,0} ≅ H^s(B; M)`: the object at `(s, 0)` of the second page of the
-cohomological Serre spectral sequence of `p` is the singular cohomology of the base. It is the
-inverse of the projection from the spectral sequence of the skeletal filtration of `B`
-(`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`), followed by the
-identification of the latter's row `t = 0`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`). -/
+/-- *The row $`t = 0` of the second page of the cohomological Serre spectral sequence.* Let
+$`p : E \longrightarrow B` be a Serre fibration with path-connected fibres over a CW complex
+{lean}`B`, and {lean}`M` a module over {lean}`R`. Then $`E_2^{s,0} \cong H^s(B; M)`: the object at
+$`(s, 0)` of the second page of the cohomological Serre spectral sequence of {lean}`p` is the
+singular cohomology of the base. It is the inverse of the projection from the spectral sequence of
+the skeletal filtration of {lean}`B`
+({name}`TauCeti.TopCat.isIso_serreCohomologySpectralSequenceProj_hom_two_f`), followed by the
+identification of the latter's row $`t = 0`
+({name}`TauCeti.TopCat.serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology`). -/
 def serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology (hp : serreFibrations p)
     (hconn : ∀ b, PathConnectedSpace (p.fiber b)) (s : ℕ) (st : ℤ × ℤ) (hs : st.1 = s)
     (ht : st.2 = 0) :
@@ -331,9 +339,9 @@ def serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology (hp : serreF
   (@asIso _ _ _ _ _ this).symm ≪≫
     serreCohomologySpectralSequenceIdSecondPageXIsoSingularCohomology R k M s st hs ht
 
-/-- The inverse of the identification `E₂^{s,0} ≅ H^s(B; M)` is the edge map: the identification
-of `H^s(B; M)` with the row `t = 0` of the second page of the skeletal filtration of `B`, followed
-by the projection, which pulls back along `p`. -/
+/-- The inverse of the identification $`E_2^{s,0} \cong H^s(B; M)` is the edge map: the
+identification of $`H^s(B; M)` with the row $`t = 0` of the second page of the skeletal filtration
+of {lean}`B`, followed by the projection, which pulls back along {lean}`p`. -/
 lemma serreCohomologySpectralSequenceSecondPageXIsoSingularCohomology_inv
     (hp : serreFibrations p) (hconn : ∀ b, PathConnectedSpace (p.fiber b)) (s : ℕ) (st : ℤ × ℤ)
     (hs : st.1 = s) (ht : st.2 = 0) :

@@ -13,68 +13,81 @@ public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
 import TauCeti.AlgebraicTopology.Cohomology.Cup.SquareModTwo
 import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular cohomology of real projective space
 
-Let `k` be a commutative ring in which `2 = 0` or `2` is a unit. Then every singular homology
-module `Hₙ(RPᴺ; k)`, computed from the CW structure of `RPᴺ` in
-`TauCeti.AlgebraicTopology.Cellular.RealProjective.Homology`, is either zero or isomorphic to `k`,
-so it is projective. The universal coefficient theorem with projective homology
-(`TopCat.singularKroneckerEquivOfProjectiveHomology`) then identifies `Hᵈ(RPᴺ; k, M)` with the dual
-`Hom(H_d(RPᴺ; k), M)`. The answer depends on the characteristic of `k`:
+Let $`k` be a commutative ring in which $`2 = 0` or $`2` is a unit. Then every singular homology
+module $`H_n(\mathrm{RP}^N; k)`, computed from the CW structure of $`\mathrm{RP}^N` in
+{module}`TauCeti.AlgebraicTopology.Cellular.RealProjective.Homology`, is either zero or isomorphic
+to $`k`, so it is projective. The universal coefficient theorem with projective homology
+({name}`TopCat.singularKroneckerEquivOfProjectiveHomology`) then identifies
+$`H^d(\mathrm{RP}^N; k, M)` with the dual $`\operatorname{Hom}(H_d(\mathrm{RP}^N; k), M)`. The
+answer depends on the characteristic of $`k`:
 
-* if `2 = 0` in `k`, then `Hᵈ(RPᴺ; k)` has rank `1` for every `d ≤ N` and rank `0` above;
-* if `2` is a unit in `k`, for instance `k = ℚ`, then `Hᵈ(RPᴺ; k, M)` vanishes in every positive
-  degree `d`, except in degree `N` for odd `N`, and `Hᵈ(RPᴺ; k)` has rank `1` in degree `0` and,
-  for odd `N`, in degree `N`. So over such a ring `RPᴺ` has the cohomology of a point for even `N`,
-  and that of the sphere `Sᴺ` for odd `N`.
+* if $`2 = 0` in $`k`, then $`H^d(\mathrm{RP}^N; k)` has rank $`1` for every $`d \le N` and rank
+  $`0` above;
+* if $`2` is a unit in $`k`, for instance $`k = \mathbb{Q}`, then $`H^d(\mathrm{RP}^N; k, M)`
+  vanishes in every positive degree $`d`, except in degree $`N` for odd $`N`, and
+  $`H^d(\mathrm{RP}^N; k)` has rank $`1` in degree $`0` and, for odd $`N`, in degree $`N`. So over
+  such a ring $`\mathrm{RP}^N` has the cohomology of a point for even $`N`, and that of the sphere
+  $`S^N` for odd $`N`.
 
-In every case the cohomology of `RPᴺ` vanishes above degree `N`.
+In every case the cohomology of $`\mathrm{RP}^N` vanishes above degree $`N`.
 
-Over a hereditary commutative ring `k` in which `2` is not a zero divisor, such as `ℤ`, the
-homology is no longer projective: `Hₙ(RPᴺ; k) ≅ k ⧸ 2k` for odd `n < N`, and `Hₙ₊₁(RPᴺ; k) = 0`.
-The universal coefficient sequence `0 → Ext¹(Hₙ, M) → Hⁿ⁺¹(RPᴺ; k, M) → Hom(Hₙ₊₁, M) → 0` then
-identifies `Hⁿ⁺¹(RPᴺ; k, M)` with `Ext¹(k ⧸ 2k, M) ≅ M ⧸ 2M`, computed from the free resolution
-`0 → k → k → k ⧸ 2k → 0` (`ModuleCat.extOneQuotSMulTopEquiv`). With integer coefficients,
-`Hᵈ(RPᴺ; ℤ) ≅ ℤ/2` for every even `d` with `0 < d ≤ N`. In particular, for even `N ≥ 2`, the top
-integral cohomology `H^N(RPᴺ; ℤ)` of the `N`-manifold `RPᴺ` is not torsion-free, although
-`H_N(RPᴺ; ℤ) = 0`: the torsion comes from the `Ext` term of the universal coefficient sequence, not
-from the homology in the same degree.
+Over a hereditary commutative ring $`k` in which $`2` is not a zero divisor, such as $`\mathbb{Z}`,
+the homology is no longer projective: $`H_n(\mathrm{RP}^N; k) \cong k / 2k` for odd $`n < N`, and
+$`H_{n+1}(\mathrm{RP}^N; k) = 0`. The universal coefficient sequence
+$`0 \to \operatorname{Ext}^1(H_n, M) \to H^{n+1}(\mathrm{RP}^N; k, M) \to \operatorname{Hom}(H_{n+1}, M) \to 0`
+then identifies $`H^{n+1}(\mathrm{RP}^N; k, M)` with
+$`\operatorname{Ext}^1(k / 2k, M) \cong M / 2M`, computed from the free resolution
+$`0 \to k \to k \to k / 2k \to 0` ({name}`ModuleCat.extOneQuotSMulTopEquiv`). With integer
+coefficients, $`H^d(\mathrm{RP}^N; \mathbb{Z}) \cong \mathbb{Z}/2` for every even $`d` with
+$`0 < d \le N`. In particular, for even $`N \ge 2`, the top integral cohomology
+$`H^N(\mathrm{RP}^N; \mathbb{Z})` of the $`N`-manifold $`\mathrm{RP}^N` is not torsion-free,
+although $`H_N(\mathrm{RP}^N; \mathbb{Z}) = 0`: the torsion comes from the $`\operatorname{Ext}`
+term of the universal coefficient sequence, not from the homology in the same degree.
 
-Over `𝔽₂` the cup square of a degree-one class is nonzero when `N ≥ 2`: it is the Bockstein of the
-class for `0 ⟶ ℤ/2 ⟶ ℤ/4 ⟶ ℤ/2 ⟶ 0`, and `H₁(RPᴺ; ℤ) = ℤ/2` is killed by `2`
-(`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`). So the generator `α` of
-`H¹(RPᴺ; 𝔽₂)` has `α ⌣ α ≠ 0`, the first step of the computation of the cohomology ring
-`𝔽₂[α] / (α ^ (N + 1))`.
+Over $`\mathbb{F}_2` the cup square of a degree-one class is nonzero when $`N \ge 2`: it is the
+Bockstein of the class for
+$`0 \longrightarrow \mathbb{Z}/2 \longrightarrow \mathbb{Z}/4 \longrightarrow \mathbb{Z}/2 \longrightarrow 0`,
+and $`H_1(\mathrm{RP}^N; \mathbb{Z}) = \mathbb{Z}/2` is killed by $`2`
+({name}`TopCat.singularCup_self_eq_zero_iff_of_two_smul_eq_zero`). So the generator $`\alpha` of
+$`H^1(\mathrm{RP}^N; \mathbb{F}_2)` has $`\alpha \smile \alpha \ne 0`, the first step of the
+computation of the cohomology ring $`\mathbb{F}_2[\alpha] / (\alpha^{N + 1})`.
 
-These are the inputs to the cup length of `RPᴺ`, and so to the cup-length lower bound for its
-Lusternik–Schnirelmann category.
+These are the inputs to the cup length of $`\mathrm{RP}^N`, and so to the cup-length lower bound for
+its Lusternik–Schnirelmann category.
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace.finrank_singularCohomology_of_two_eq_zero`: the ranks of the
-  cohomology of `RPᴺ` when `2 = 0`.
-* `TauCeti.RealProjectiveSpace.finrank_singularCohomology_of_isUnit_two`: the ranks of the
-  cohomology of `RPᴺ` when `2` is a unit.
-* `TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_lt`: when `2 = 0` or `2` is a
-  unit, the cohomology of `RPᴺ` vanishes above degree `N`.
-* `TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_isUnit_two`: when `2` is a unit,
-  the cohomology of `RPᴺ` vanishes in every positive degree other than an odd `N`.
-* `TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_lt`: the cohomology of `RPᴺ`
-  vanishes above degree `N`.
-* `TauCeti.RealProjectiveSpace.singularCup_self_eq_zero_iff`: for `N ≥ 2`, the cup square on
-  `H¹(RPᴺ; 𝔽₂)` vanishes only at `0`.
-* `TauCeti.RealProjectiveSpace.singularCohomologySuccLinearEquivOfOdd`: over a hereditary ring in
-  which `2` is not a zero divisor, `Hⁿ⁺¹(RPᴺ; k, M) ≅ M ⧸ 2M` for odd `n < N`.
-* `TauCeti.RealProjectiveSpace.singularCohomologySuccIntLinearEquivOfOdd`: `Hⁿ⁺¹(RPᴺ; ℤ) ≅ ℤ/2`
-  for odd `n < N`.
-* `TauCeti.RealProjectiveSpace.not_isAddTorsionFree_singularCohomology_succ_int`: these integral
-  cohomology groups are not torsion-free.
+* {forward}`TauCeti.RealProjectiveSpace.finrank_singularCohomology_of_two_eq_zero`: the ranks of the
+  cohomology of $`\mathrm{RP}^N` when $`2 = 0`.
+* {forward}`TauCeti.RealProjectiveSpace.finrank_singularCohomology_of_isUnit_two`: the ranks of the
+  cohomology of $`\mathrm{RP}^N` when $`2` is a unit.
+* {forward}`TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_lt`: when $`2 = 0` or
+  $`2` is a unit, the cohomology of $`\mathrm{RP}^N` vanishes above degree $`N`.
+* {forward}`TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_isUnit_two`: when $`2` is
+  a unit, the cohomology of $`\mathrm{RP}^N` vanishes in every positive degree other than an odd
+  $`N`.
+* {forward}`TauCeti.RealProjectiveSpace.subsingleton_singularCohomology_of_lt`: the cohomology of
+  $`\mathrm{RP}^N` vanishes above degree $`N`.
+* {forward}`TauCeti.RealProjectiveSpace.singularCup_self_eq_zero_iff`: for $`N \ge 2`, the cup
+  square on $`H^1(\mathrm{RP}^N; \mathbb{F}_2)` vanishes only at $`0`.
+* {forward}`TauCeti.RealProjectiveSpace.singularCohomologySuccLinearEquivOfOdd`: over a hereditary
+  ring in which $`2` is not a zero divisor, $`H^{n+1}(\mathrm{RP}^N; k, M) \cong M / 2M` for odd
+  $`n < N`.
+* {forward}`TauCeti.RealProjectiveSpace.singularCohomologySuccIntLinearEquivOfOdd`:
+  $`H^{n+1}(\mathrm{RP}^N; \mathbb{Z}) \cong \mathbb{Z}/2` for odd $`n < N`.
+* {forward}`TauCeti.RealProjectiveSpace.not_isAddTorsionFree_singularCohomology_succ_int`: these
+  integral cohomology groups are not torsion-free.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.42, Section 3.1, Theorem 3.2, and Section 3.2, Theorem 3.12.
 -/
 
@@ -88,7 +101,7 @@ namespace TauCeti.RealProjectiveSpace
 
 variable {N : ℕ} {k : Type} [CommRing k]
 
-/-- If `2 = 0` in `k`, then `Hₙ(RPᴺ; k) ≅ k` for `n ≤ N`. -/
+/-- If $`2 = 0` in {lean}`k`, then $`H_n(\mathrm{RP}^N; k) \cong k` for $`n \le N`. -/
 private lemma nonempty_singularHomology_linearEquiv_of_two_eq_zero (h2 : (2 : k) = 0) {n : ℕ}
     (hn : n ≤ N) :
     Nonempty (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) n).obj
@@ -105,8 +118,8 @@ private lemma nonempty_singularHomology_linearEquiv_of_two_eq_zero (h2 : (2 : k)
         (Submodule.quotEquivOfEqBot _ hspan)⟩
     · exact ⟨singularHomologyTopLinearEquivOfOdd k hn'⟩
 
-/-- If `2` is a unit in `k`, then `Hₙ(RPᴺ; k)` vanishes in every positive degree `n`, except in
-degree `N` when `N` is odd. -/
+/-- If $`2` is a unit in {lean}`k`, then $`H_n(\mathrm{RP}^N; k)` vanishes in every positive degree
+{lean}`n`, except in degree {lean}`N` when {lean}`N` is odd. -/
 private lemma isZero_singularHomology_of_isUnit_two (h2 : IsUnit (2 : k)) {n : ℕ} (hn : n ≠ 0)
     (hnN : n = N → Even N) :
     IsZero (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) n).obj
@@ -121,7 +134,8 @@ private lemma isZero_singularHomology_of_isUnit_two (h2 : IsUnit (2 : k)) {n : �
   · exact absurd (hnN rfl) (Nat.not_even_iff_odd.2 hn')
   · exact isZero_singularHomology_of_lt k hlt
 
-/-- If `2 = 0` or `2` is a unit in `k`, then every `Hₙ(RPᴺ; k)` is projective. -/
+/-- If $`2 = 0` or $`2` is a unit in {lean}`k`, then every $`H_n(\mathrm{RP}^N; k)` is projective.
+-/
 private lemma projective_singularHomology (h2 : (2 : k) = 0 ∨ IsUnit (2 : k)) (n : ℕ) :
     Projective (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) n).obj
       (ModuleCat.of k k)).obj (TopCat.of (RealProjectiveSpace N))) := by
@@ -137,7 +151,8 @@ private lemma projective_singularHomology (h2 : (2 : k) = 0 ∨ IsUnit (2 : k)) 
     · refine (isZero_singularHomology_of_isUnit_two h2 (fun h ↦ hn (.inl h)) fun h ↦ ?_).projective
       exact Nat.not_odd_iff_even.1 fun hN ↦ hn (.inr ⟨h, hN⟩)
 
-/-- If `2 = 0` or `2` is a unit in `k` and `H_d(RPᴺ; k) ≅ k`, then `Hᵈ(RPᴺ; k)` has rank `1`. -/
+/-- If $`2 = 0` or $`2` is a unit in {lean}`k` and $`H_d(\mathrm{RP}^N; k) \cong k`, then
+$`H^d(\mathrm{RP}^N; k)` has rank $`1`. -/
 private lemma finrank_singularCohomology_eq_one [Nontrivial k]
     (h2 : (2 : k) = 0 ∨ IsUnit (2 : k)) {d : ℕ}
     (e : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) d).obj
@@ -149,7 +164,8 @@ private lemma finrank_singularCohomology_eq_one [Nontrivial k]
     (ModuleCat.of k k) (ModuleCat.of k k) d ≪≫ₗ e.arrowCongr (LinearEquiv.refl k k) ≪≫ₗ
     LinearMap.ringLmapEquivSelf k k k).finrank_eq, finrank_self]
 
-/-- If `2 = 0` or `2` is a unit in `k`, then `Hᵈ(RPᴺ; k, M)` vanishes above degree `N`. -/
+/-- If $`2 = 0` or $`2` is a unit in {lean}`k`, then $`H^d(\mathrm{RP}^N; k, M)` vanishes above
+degree {lean}`N`. -/
 theorem subsingleton_singularCohomology_of_lt (h2 : (2 : k) = 0 ∨ IsUnit (2 : k))
     (M : ModuleCat.{0} k) {d : ℕ} (hd : N < d) :
     Subsingleton ((TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of k k) k M
@@ -157,8 +173,9 @@ theorem subsingleton_singularCohomology_of_lt (h2 : (2 : k) = 0 ∨ IsUnit (2 : 
   ModuleCat.subsingleton_of_isZero <| TopCat.isZero_singularCohomology_of_projective_homology_lt _ M
     (fun j _ ↦ projective_singularHomology h2 j) (isZero_singularHomology_of_lt k hd)
 
-/-- **Cohomology of real projective space in characteristic two.** If `2 = 0` in the nontrivial
-commutative ring `k`, then `finrank k Hᵈ(RPᴺ; k)` is `1` for `d ≤ N` and `0` for `d > N`. -/
+/-- *Cohomology of real projective space in characteristic two.* If $`2 = 0` in the nontrivial
+commutative ring {lean}`k`, then $`\operatorname{finrank}_k(H^d(\mathrm{RP}^N; k))` is $`1` for
+$`d \le N` and $`0` for $`d > N`. -/
 theorem finrank_singularCohomology_of_two_eq_zero [Nontrivial k] (h2 : (2 : k) = 0) (d : ℕ) :
     finrank k ((TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of k k) k
       (ModuleCat.of k k) d) = if d ≤ N then 1 else 0 := by
@@ -169,8 +186,8 @@ theorem finrank_singularCohomology_of_two_eq_zero [Nontrivial k] (h2 : (2 : k) =
       (Nat.lt_of_not_le hd)
     exact finrank_zero_of_subsingleton
 
-/-- If `2` is a unit in `k`, then `Hᵈ(RPᴺ; k, M)` vanishes in every positive degree `d`, except in
-degree `N` when `N` is odd. -/
+/-- If $`2` is a unit in {lean}`k`, then $`H^d(\mathrm{RP}^N; k, M)` vanishes in every positive
+degree {lean}`d`, except in degree {lean}`N` when {lean}`N` is odd. -/
 theorem subsingleton_singularCohomology_of_isUnit_two (h2 : IsUnit (2 : k)) (M : ModuleCat.{0} k)
     {d : ℕ} (hd : d ≠ 0) (hdN : d = N → Even N) :
     Subsingleton ((TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of k k) k M
@@ -179,9 +196,11 @@ theorem subsingleton_singularCohomology_of_isUnit_two (h2 : IsUnit (2 : k)) (M :
     (fun j _ ↦ projective_singularHomology (.inr h2) j)
     (isZero_singularHomology_of_isUnit_two h2 hd hdN)
 
-/-- **Cohomology of real projective space away from characteristic two.** If `2` is a unit in the
-nontrivial commutative ring `k`, for instance `k = ℚ`, then `finrank k Hᵈ(RPᴺ; k)` is `1` in degree
-`0` and, for odd `N`, in degree `N`, and `0` in every other degree. -/
+/-- *Cohomology of real projective space away from characteristic two.* If $`2` is a unit in the
+nontrivial commutative ring {lean}`k`, for instance $`k = \mathbb{Q}`, then
+$`\operatorname{finrank}_k(H^d(\mathrm{RP}^N; k))` is $`1` in degree $`0` and, for odd {lean}`N`, in
+degree {lean}`N`, and $`0` in every other degree.
+-/
 theorem finrank_singularCohomology_of_isUnit_two [Nontrivial k] (h2 : IsUnit (2 : k)) (d : ℕ) :
     finrank k ((TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of k k) k
       (ModuleCat.of k k) d) = if d = 0 ∨ d = N ∧ Odd N then 1 else 0 := by
@@ -193,8 +212,9 @@ theorem finrank_singularCohomology_of_isUnit_two [Nontrivial k] (h2 : IsUnit (2 
       (d := d) (fun h ↦ hd (.inl h)) fun h ↦ Nat.not_odd_iff_even.1 fun hN ↦ hd (.inr ⟨h, hN⟩)
     exact finrank_zero_of_subsingleton
 
-/-- **The mod-two cup square on `H¹(RPᴺ)`.** For `N ≥ 2`, a class `w ∈ H¹(RPᴺ; 𝔽₂)` has
-`w ⌣ w = 0` only when `w = 0`. In particular the generator of `H¹(RPᴺ; 𝔽₂)` has nonzero square. -/
+/-- *The mod-two cup square on $`H^1(\mathrm{RP}^N)`.* For $`N \ge 2`, a class
+$`w \in H^1(\mathrm{RP}^N; \mathbb{F}_2)` has $`w \smile w = 0` only when $`w = 0`. In particular
+the generator of $`H^1(\mathrm{RP}^N; \mathbb{F}_2)` has nonzero square. -/
 theorem singularCup_self_eq_zero_iff (hN : 2 ≤ N)
     {w : (TopCat.of (RealProjectiveSpace N)).singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2)))
       (ZMod 2) (𝟙_ (ModuleCat.{0} (ZMod 2))) 1} :
@@ -204,16 +224,18 @@ theorem singularCup_self_eq_zero_iff (hN : 2 ≤ N)
     (singularHomologyIntLinearEquivOfOdd odd_one hN).injective <| by
       rw [map_zsmul, map_zero, two_zsmul, CharTwo.add_self_eq_zero]
 
-/-! ### Cohomology when `2` is not a zero divisor -/
+/-! ### Cohomology when $`2` is not a zero divisor -/
 
 section Regular
 
 variable {k : Type} [CommRing k] [∀ V : ModuleCat.{0} k, HasProjectiveDimensionLE V 1] {n : ℕ}
 
-/-- **Even-degree cohomology of real projective space when `2` is not a zero divisor.** Over a
-hereditary commutative ring `k` in which `2` is regular, for instance `ℤ`, and for odd `n < N`,
-`Hⁿ⁺¹(RPᴺ; k, M) ≅ M ⧸ 2M` for every `k`-module `M`. The universal coefficient theorem identifies
-the cohomology with `Ext¹(Hₙ(RPᴺ; k), M) = Ext¹(k ⧸ 2k, M)`, since `Hₙ₊₁(RPᴺ; k) = 0`. -/
+/-- *Even-degree cohomology of real projective space when $`2` is not a zero divisor.* Over a
+hereditary commutative ring {lean}`k` in which $`2` is regular, for instance $`\mathbb{Z}`, and for
+odd $`n < N`, $`H^{n+1}(\mathrm{RP}^N; k, M) \cong M / 2M` for every {lean}`k`-module {lean}`M`. The
+universal coefficient theorem identifies the cohomology with
+$`\operatorname{Ext}^1(H_n(\mathrm{RP}^N; k), M) = \operatorname{Ext}^1(k / 2k, M)`, since
+$`H_{n+1}(\mathrm{RP}^N; k) = 0`. -/
 def singularCohomologySuccLinearEquivOfOdd (h2 : IsRegular (2 : k)) (M : ModuleCat.{0} k)
     (hn : Odd n) (hnN : n < N) :
     (TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of k k) k M (n + 1) ≃ₗ[k]
@@ -229,8 +251,8 @@ def singularCohomologySuccLinearEquivOfOdd (h2 : IsRegular (2 : k)) (M : ModuleC
 
 end Regular
 
-/-- **Even-degree integral cohomology of real projective space.** For odd `n < N`,
-`Hⁿ⁺¹(RPᴺ; ℤ) ≅ ℤ/2`. -/
+/-- *Even-degree integral cohomology of real projective space.* For odd $`n < N`,
+$`H^{n+1}(\mathrm{RP}^N; \mathbb{Z}) \cong \mathbb{Z}/2`. -/
 def singularCohomologySuccIntLinearEquivOfOdd {n : ℕ} (hn : Odd n) (hnN : n < N) :
     (TopCat.of (RealProjectiveSpace N)).singularCohomology (ModuleCat.of ℤ ℤ) ℤ
       (ModuleCat.of ℤ ℤ) (n + 1) ≃ₗ[ℤ] ZMod 2 :=
@@ -239,9 +261,10 @@ def singularCohomologySuccIntLinearEquivOfOdd {n : ℕ} (hn : Odd n) (hnN : n < 
       Submodule.quotEquivOfEq _ _ (by rw [Nat.cast_ofNat]) ≪≫ₗ
     (Int.quotientSpanNatEquivZMod 2).toAddEquiv.toIntLinearEquiv
 
-/-- **Integral cohomology of real projective space has torsion.** For odd `n < N`, the group
-`Hⁿ⁺¹(RPᴺ; ℤ) ≅ ℤ/2` is not torsion-free. For even `N ≥ 2` this is the top degree `N`: the top
-integral cohomology of a closed manifold need not be torsion-free. -/
+/-- *Integral cohomology of real projective space has torsion.* For odd $`n < N`, the group
+$`H^{n+1}(\mathrm{RP}^N; \mathbb{Z}) \cong \mathbb{Z}/2` is not torsion-free. For even $`N \ge 2`
+this is the top degree {lean}`N`: the top integral cohomology of a closed manifold need not be
+torsion-free. -/
 theorem not_isAddTorsionFree_singularCohomology_succ_int {n : ℕ} (hn : Odd n) (hnN : n < N) :
     ¬ IsAddTorsionFree ((TopCat.of (RealProjectiveSpace N)).singularCohomology
       (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ ℤ) (n + 1)) := by

@@ -11,45 +11,51 @@ public import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.CosimplicialObject.Cup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of cochains with values in local systems
 
-Let `L`, `K` and `P` be local systems of modules over a commutative ring `R` on a space `X`, and
-`μ : L ⊗ K ⟶ P` a pairing of local systems. A singular cochain with values in `L` assigns to every
-singular simplex an element of the fibre of `L` at its initial vertex
-(`TauCeti.LocalCoefficientSystem.cochainComplex`). The cup product of `a` of degree `p` with values
-in `L` and `b` of degree `q` with values in `K` is the cochain of degree `n = p + q` with values in
-`P` whose value on a singular `n`-simplex `σ` is
+Let $`L`, $`K` and $`P` be local systems of modules over a commutative ring $`R` on a space $`X`,
+and $`\mu : L \otimes K \longrightarrow P` a pairing of local systems. A singular cochain with
+values in $`L` assigns to every singular simplex an element of the fibre of $`L` at its initial
+vertex ({name}`TauCeti.LocalCoefficientSystem.cochainComplex`). The cup product of $`a` of degree
+$`p` with values in $`L` and $`b` of degree $`q` with values in $`K` is the cochain of degree
+$`n = p + q` with values in $`P` whose value on a singular $`n`-simplex $`\sigma` is
 
 `(a ⌣ b)(σ) = μ(a(σ|[v₀, …, v_p]) ⊗ τ b(σ|[v_p, …, v_n]))`,
 
-where `τ` transports the value of `b`, which lies in the fibre over `v_p`, back to `v₀` along the
-edge of `σ` (`TauCeti.LocalCoefficientSystem.cochainComplexEval_cupCochain`). This is Hatcher's
+where $`\tau` transports the value of $`b`, which lies in the fibre over $`v_p`, back to $`v_0`
+along the edge of $`\sigma`
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexEval_cupCochain`). This is Hatcher's
 first-vertex cup product with local coefficients (Section 3.H).
 
-The degreewise pairing `a ⊗ b ↦ (σ ↦ μ(a(σ) ⊗ b(σ)))` of cochains is natural in the simplicial
-degree, because reindexing transports both values back to the initial vertex and `μ` commutes with
-transport (`TauCeti.LocalCoefficientSystem.cochainsCupPairing`). So the cup product satisfies the
+The degreewise pairing $`a \otimes b \mapsto (\sigma \mapsto \mu(a(\sigma) \otimes b(\sigma)))` of
+cochains is natural in the simplicial degree, because reindexing transports both values back to the
+initial vertex and $`\mu` commutes with transport
+({forward}`TauCeti.LocalCoefficientSystem.cochainsCupPairing`). So the cup product satisfies the
 Leibniz rule `δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb`
-(`TauCeti.LocalCoefficientSystem.d_cupCochain`), and it descends to an `R`-bilinear cup product
+({forward}`TauCeti.LocalCoefficientSystem.d_cupCochain`), and it descends to an $`R`-bilinear cup
+product
 
 `Hᵖ(X; L) × H^q(X; K) ⟶ Hⁿ(X; P)`
 
-(`TauCeti.LocalCoefficientSystem.cup`). It is natural in the coefficients, for morphisms of local
-systems compatible with the pairings (`TauCeti.LocalCoefficientSystem.cup_coefficient_naturality`),
-and in the space, for the pulled-back pairing
-(`TauCeti.LocalCoefficientSystem.cup_space_naturality`). It is associative whenever the pairings
-are (`TauCeti.LocalCoefficientSystem.cup_assoc`), and the class of
-the constant cochain `1` with values in the unit system is a two-sided unit for the unitor pairings
-(`TauCeti.LocalCoefficientSystem.cohomologyOne_cup`,
-`TauCeti.LocalCoefficientSystem.cup_cohomologyOne`). It is graded commutative: if the pairing
-`μ' : K ⊗ L ⟶ P` is `μ` up to the braiding, then `β ⌣ α = (-1)^(pq) α ⌣ β` for `α` of degree `p`
-and `β` of degree `q`, the first cup product being taken through `μ'`
-(`TauCeti.LocalCoefficientSystem.cup_gradedComm`). On cochains the two products differ by the
-coboundary of Steenrod's cup-one product
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`), which only involves cofaces and
-codegeneracies, and so needs no comparison with constant coefficients.
+({forward}`TauCeti.LocalCoefficientSystem.cup`). It is natural in the coefficients, for morphisms of
+local systems compatible with the pairings
+({forward}`TauCeti.LocalCoefficientSystem.cup_coefficient_naturality`), and in the space, for the
+pulled-back pairing ({forward}`TauCeti.LocalCoefficientSystem.cup_space_naturality`). It is
+associative whenever the pairings are ({forward}`TauCeti.LocalCoefficientSystem.cup_assoc`), and the
+class of the constant cochain $`1` with values in the unit system is a two-sided unit for the unitor
+pairings ({forward}`TauCeti.LocalCoefficientSystem.cohomologyOne_cup`,
+{forward}`TauCeti.LocalCoefficientSystem.cup_cohomologyOne`). It is graded commutative: if the
+pairing $`\mu' : K \otimes L \longrightarrow P` is $`\mu` up to the braiding, then
+`β ⌣ α = (-1)^(pq) α ⌣ β` for $`\alpha` of degree $`p` and $`\beta` of degree $`q`, the first cup
+product being taken through $`\mu'` ({forward}`TauCeti.LocalCoefficientSystem.cup_gradedComm`). On
+cochains the two products differ by the coboundary of Steenrod's cup-one product
+({name}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`), which only involves cofaces
+and codegeneracies, and so needs no comparison with constant coefficients.
 
 These are the products on cohomology with values in local systems, without a dualizability
 hypothesis on their fibres. Unlike `TauCeti.LocalCoefficientSystem.twistedCup`, whose cochains are
@@ -61,27 +67,27 @@ its multiplicative structure pairs.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.cochainsCupPairing`: the degreewise pairing of cochains.
-* `TauCeti.LocalCoefficientSystem.cupCochain`: the cup product of cochains, with its value
-  `TauCeti.LocalCoefficientSystem.cochainComplexEval_cupCochain` on a simplex and its Leibniz rule
-  `TauCeti.LocalCoefficientSystem.d_cupCochain`.
-* `TauCeti.LocalCoefficientSystem.cup`: the cup product on cohomology, computed on classes of
-  cocycles by `TauCeti.LocalCoefficientSystem.cup_homologyπ`.
-* `TauCeti.LocalCoefficientSystem.cup_coefficient_naturality`,
-  `TauCeti.LocalCoefficientSystem.cup_space_naturality`: naturality in the coefficients and in the
-  space.
-* `TauCeti.LocalCoefficientSystem.cup_assoc`: associativity.
-* `TauCeti.LocalCoefficientSystem.cohomologyOne`: the unit class, with
-  `TauCeti.LocalCoefficientSystem.cohomologyOne_cup` and
-  `TauCeti.LocalCoefficientSystem.cup_cohomologyOne`.
-* `TauCeti.LocalCoefficientSystem.cup_gradedComm`: graded commutativity, from its cochain form
-  `TauCeti.LocalCoefficientSystem.cupCochain_sub_zsmul_cupCochain_mem_range`.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainsCupPairing`: the degreewise pairing of cochains.
+* {forward}`TauCeti.LocalCoefficientSystem.cupCochain`: the cup product of cochains, with its value
+  {forward}`TauCeti.LocalCoefficientSystem.cochainComplexEval_cupCochain` on a simplex and its
+  Leibniz rule {forward}`TauCeti.LocalCoefficientSystem.d_cupCochain`.
+* {forward}`TauCeti.LocalCoefficientSystem.cup`: the cup product on cohomology, computed on classes
+  of cocycles by {forward}`TauCeti.LocalCoefficientSystem.cup_homologyπ`.
+* {forward}`TauCeti.LocalCoefficientSystem.cup_coefficient_naturality`,
+  {forward}`TauCeti.LocalCoefficientSystem.cup_space_naturality`: naturality in the coefficients and
+  in the space.
+* {forward}`TauCeti.LocalCoefficientSystem.cup_assoc`: associativity.
+* {forward}`TauCeti.LocalCoefficientSystem.cohomologyOne`: the unit class, with
+  {forward}`TauCeti.LocalCoefficientSystem.cohomologyOne_cup` and
+  {forward}`TauCeti.LocalCoefficientSystem.cup_cohomologyOne`.
+* {forward}`TauCeti.LocalCoefficientSystem.cup_gradedComm`: graded commutativity, from its cochain
+  form {forward}`TauCeti.LocalCoefficientSystem.cupCochain_sub_zsmul_cupCochain_mem_range`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, the cup product and Theorem 3.11, and Section 3.H,
+* A. Hatcher, _Algebraic Topology_, Section 3.2, the cup product and Theorem 3.11, and Section 3.H,
   local coefficients.
-* N. E. Steenrod, *Products of cocycles and extensions of mappings*, Ann. of Math. (2) 48 (1947),
+* N. E. Steenrod, _Products of cocycles and extensions of mappings_, Ann. of Math. (2) 48 (1947),
   290–320, for the cup-one product.
 -/
 
@@ -103,7 +109,8 @@ section Pairing
 
 variable (μ : L ⊗ K ⟶ P)
 
-/-- The pairing of cochains of one simplicial degree, `a ⊗ b ↦ (σ ↦ μ(a(σ) ⊗ b(σ)))`. -/
+/-- The pairing of cochains of one simplicial degree,
+$`a \otimes b \mapsto (\sigma \mapsto \mu(a(\sigma) \otimes b(\sigma)))`. -/
 private def pairingFun {n : SimplexCategory} (a : (cochains L).obj n) (b : (cochains K).obj n) :
     (cochains P).obj n :=
   eqToHom (cochains_obj P n).symm fun σ ↦
@@ -143,9 +150,11 @@ private lemma cochainsEval_pairingHom_tmul {n : SimplexCategory} (a : (cochains 
       (μ.app (initialVertex σ)).hom (cochainsEval L σ a ⊗ₜ[R] cochainsEval K σ b) :=
   cochainsEval_pairingFun μ a b σ
 
-/-- **The pairing of cochains with values in `L` and in `K`** through `μ : L ⊗ K ⟶ P`: in each
-simplicial degree, `a ⊗ b ↦ (σ ↦ μ(a(σ) ⊗ b(σ)))`. It is natural in the simplicial degree:
-reindexing transports both values back to the initial vertex, and `μ` commutes with transport. -/
+/-- *The pairing of cochains with values in {lean}`L` and in {lean}`K`* through
+$`\mu : L \otimes K \longrightarrow P`: in each simplicial degree,
+$`a \otimes b \mapsto (\sigma \mapsto \mu(a(\sigma) \otimes b(\sigma)))`. It is natural in the
+simplicial degree: reindexing transports both values back to the initial vertex, and {lean}`μ`
+commutes with transport. -/
 def cochainsCupPairing : CupPairing (cochains L) (cochains K) (cochains P) :=
   CupPairing.mk' (pairingHom μ) fun m n α ↦ by
     refine ModuleCat.MonoidalCategory.tensor_ext fun a b ↦ cochains_ext _ fun σ ↦ ?_
@@ -166,8 +175,8 @@ end Pairing
 
 section Cup
 
-/-- The identification `TauCeti.LocalCoefficientSystem.cochainComplex_eq` of the cochains with the
-alternating coface map complex of the cosimplicial cochains, followed by its inverse, is the
+/-- The identification {name}`TauCeti.LocalCoefficientSystem.cochainComplex_eq` of the cochains with
+the alternating coface map complex of the cosimplicial cochains, followed by its inverse, is the
 identity. -/
 private lemma eqToHom_cochainComplex_eq_f_symm_apply
     (M : LocalCoefficientSystem.{max v w, v, max v w} R X) (n : ℕ)
@@ -177,8 +186,8 @@ private lemma eqToHom_cochainComplex_eq_f_symm_apply
   rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← HomologicalComplex.comp_f, eqToHom_trans,
     eqToHom_refl, HomologicalComplex.id_f, ModuleCat.hom_id, LinearMap.id_apply]
 
-/-- The inverse of the identification `TauCeti.LocalCoefficientSystem.cochainComplex_eq`, followed
-by the identification, is the identity. -/
+/-- The inverse of the identification {name}`TauCeti.LocalCoefficientSystem.cochainComplex_eq`,
+followed by the identification, is the identity. -/
 private lemma eqToHom_cochainComplex_eq_symm_f_apply
     (M : LocalCoefficientSystem.{max v w, v, max v w} R X) (n : ℕ) (x : (cochainComplex M).X n) :
     ((eqToHom (cochainComplex_eq M).symm).f n).hom (((eqToHom (cochainComplex_eq M)).f n).hom x) =
@@ -187,7 +196,7 @@ private lemma eqToHom_cochainComplex_eq_symm_f_apply
     eqToHom_refl, HomologicalComplex.id_f, ModuleCat.hom_id, LinearMap.id_apply]
 
 /-- A cochain of the alternating coface map complex of the cosimplicial cochains, read as a cochain
-of `TauCeti.LocalCoefficientSystem.cochainComplex`, keeps its values. -/
+of {name}`TauCeti.LocalCoefficientSystem.cochainComplex`, keeps its values. -/
 private lemma cochainComplexEval_eqToHom_symm_f (n : ℕ)
     (x : ((AlgebraicTopology.alternatingCofaceMapComplex _).obj (cochains L)).X n)
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -198,21 +207,22 @@ private lemma cochainComplexEval_eqToHom_symm_f (n : ℕ)
 
 variable (μ : L ⊗ K ⟶ P)
 
-/-- **The cup product of cochains with values in local systems** through `μ : L ⊗ K ⟶ P`, as a
-bilinear map: the cup product of the pairing
-`TauCeti.LocalCoefficientSystem.cochainsCupPairing`, read on
-`TauCeti.LocalCoefficientSystem.cochainComplex` through
-`TauCeti.LocalCoefficientSystem.cochainComplex_eq`. -/
+/-- *The cup product of cochains with values in local systems* through
+$`\mu : L \otimes K \longrightarrow P`, as a bilinear map: the cup product of the pairing
+{name}`TauCeti.LocalCoefficientSystem.cochainsCupPairing`, read on
+{name}`TauCeti.LocalCoefficientSystem.cochainComplex` through
+{name}`TauCeti.LocalCoefficientSystem.cochainComplex_eq`. -/
 def cupCochain (p q n : ℕ) (h : p + q = n) :
     (cochainComplex L).X p →ₗ[R] (cochainComplex K).X q →ₗ[R] (cochainComplex P).X n :=
   (((cochainsCupPairing μ).cupBilin p q n h).compl₁₂ ((eqToHom (cochainComplex_eq L)).f p).hom
     ((eqToHom (cochainComplex_eq K)).f q).hom).compr₂
       ((eqToHom (cochainComplex_eq P).symm).f n).hom
 
-/-- **The cup product on a simplex**: the value of `a ⌣ b` on a singular `n`-simplex `σ` pairs the
-value of `a` on the front `p`-face of `σ` with the value of `b` on its back `q`-face, both
-transported to the initial vertex of `σ`. For the front face this transport is along the constant
-path, and for the back face it is along the edge of `σ` from its vertex `p` to its vertex `0`. -/
+/-- *The cup product on a simplex*: the value of `a ⌣ b` on a singular {lean}`n`-simplex {name}`σ`
+pairs the value of {lean}`a` on the front {lean}`p`-face of {name}`σ` with the value of {lean}`b` on
+its back {lean}`q`-face, both transported to the initial vertex of {name}`σ`. For the front face
+this transport is along the constant path, and for the back face it is along the edge of {name}`σ`
+from its vertex {lean}`p` to its vertex $`0`. -/
 lemma cochainComplexEval_cupCochain (p q n : ℕ) (h : p + q = n) (a : (cochainComplex L).X p)
     (b : (cochainComplex K).X q) (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     cochainComplexEval P n σ (cupCochain μ p q n h a b) =
@@ -231,8 +241,8 @@ lemma cochainComplexEval_cupCochain (p q n : ℕ) (h : p + q = n) (a : (cochainC
     ((cochains_map_eval L _ _ σ).trans (congrArg _ (cochainsEval_eqToHom_f L p a _)))
     ((cochains_map_eval K _ _ σ).trans (congrArg _ (cochainsEval_eqToHom_f K q b _))))
 
-/-- **The Leibniz rule for the cup product of cochains**: `δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb` for
-`a` of degree `p`. -/
+/-- *The Leibniz rule for the cup product of cochains*: `δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb` for
+{lean}`a` of degree {lean}`p`. -/
 theorem d_cupCochain (p q n : ℕ) (h : p + q = n) (a : (cochainComplex L).X p)
     (b : (cochainComplex K).X q) :
     ((cochainComplex P).d n (n + 1)).hom (cupCochain μ p q n h a b) =
@@ -253,21 +263,22 @@ theorem d_cupCochain (p q n : ℕ) (h : p + q = n) (a : (cochainComplex L).X p)
   rw [← hd (cochainComplex_eq P).symm, (cochainsCupPairing μ).d_cupBilin, hd (cochainComplex_eq L),
     hd (cochainComplex_eq K), map_add, map_zsmul]
 
-/-- **The cup product of cohomology with values in local systems**,
-`Hᵖ(X; L) × H^q(X; K) ⟶ Hⁿ(X; P)` for `p + q = n`, through a pairing `μ : L ⊗ K ⟶ P`: the class
-of the cup product of representing cocycles (`TauCeti.LocalCoefficientSystem.cup_homologyπ`). -/
+/-- *The cup product of cohomology with values in local systems*, `Hᵖ(X; L) × H^q(X; K) ⟶ Hⁿ(X; P)`
+for $`p + q = n`, through a pairing $`\mu : L \otimes K \longrightarrow P`: the class of the cup
+product of representing cocycles ({forward}`TauCeti.LocalCoefficientSystem.cup_homologyπ`). -/
 def cup (p q n : ℕ) (h : p + q = n) :
     L.cohomology p →ₗ[R] K.cohomology q →ₗ[R] P.cohomology n :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂ (cupCochain μ) (d_cupCochain μ) p q n h
 
-/-- The cup product on cohomology is the product of `TauCeti.CochainComplex.moduleCatHomologyMap₂`
-for the cup product of cochains, so the laws proved there apply to it. -/
+/-- The cup product on cohomology is the product of
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂` for the cup product of cochains, so the laws
+proved there apply to it. -/
 lemma cup_eq_moduleCatHomologyMap₂ (p q n : ℕ) (h : p + q = n) :
     cup μ p q n h =
       TauCeti.CochainComplex.moduleCatHomologyMap₂ (cupCochain μ) (d_cupCochain μ) p q n h :=
   (rfl)
 
-/-- **The cup product of classes**: the cup product of the classes of two cocycles is the class of
+/-- *The cup product of classes*: the cup product of the classes of two cocycles is the class of
 the cup product of the cocycles. -/
 @[simp]
 lemma cup_homologyπ (p q n : ℕ) (h : p + q = n) (a : (cochainComplex L).cycles p)
@@ -285,9 +296,10 @@ section Naturality
 variable {L' K' P' : LocalCoefficientSystem.{max v w, v, max v w} R X}
   {μ : L ⊗ K ⟶ P} {μ' : L' ⊗ K' ⟶ P'} {η : L ⟶ L'} {θ : K ⟶ K'} {ζ : P ⟶ P'}
 
-/-- **Naturality of the cup product of cochains in the coefficients**: for morphisms `η`, `θ` and
-`ζ` of local systems compatible with the pairings, `μ ≫ ζ = (η ⊗ θ) ≫ μ'`, the image under `ζ` of
-`a ⌣ b` is `η a ⌣ θ b`. -/
+/-- *Naturality of the cup product of cochains in the coefficients*: for morphisms {lean}`η`,
+{lean}`θ` and {lean}`ζ` of local systems compatible with the pairings,
+$`\mu \gg \zeta = (\eta \otimes \theta) \gg \mu'`, the image under {lean}`ζ` of `a ⌣ b` is
+`η a ⌣ θ b`. -/
 lemma cochainComplexCoefficientMap_f_cupCochain (hμ : μ ≫ ζ = (η ⊗ₘ θ) ≫ μ') (p q n : ℕ)
     (h : p + q = n) (a : (cochainComplex L).X p) (b : (cochainComplex K).X q) :
     ((cochainComplexCoefficientMap ζ).f n).hom (cupCochain μ p q n h a b) =
@@ -303,8 +315,9 @@ lemma cochainComplexCoefficientMap_f_cupCochain (hμ : μ ≫ ζ = (η ⊗ₘ θ
     cochainComplexCoefficientMap_eval, ← NatTrans.naturality_apply η, ← NatTrans.naturality_apply θ]
   exact key _ _
 
-/-- **Naturality of the cup product in the coefficients**: for morphisms `η`, `θ` and `ζ` of local
-systems compatible with the pairings, `μ ≫ ζ = (η ⊗ θ) ≫ μ'`, the image under `ζ` of `α ⌣ β` is
+/-- *Naturality of the cup product in the coefficients*: for morphisms {lean}`η`, {lean}`θ` and
+{lean}`ζ` of local systems compatible with the pairings,
+$`\mu \gg \zeta = (\eta \otimes \theta) \gg \mu'`, the image under {lean}`ζ` of `α ⌣ β` is
 `η α ⌣ θ β`. -/
 theorem cup_coefficient_naturality (hμ : μ ≫ ζ = (η ⊗ₘ θ) ≫ μ') (p q n : ℕ) (h : p + q = n)
     (α : L.cohomology p) (β : K.cohomology q) :
@@ -321,8 +334,8 @@ section Pullback
 
 variable {Y : TopCat.{v}} (f : Y ⟶ X) (μ : L ⊗ K ⟶ P)
 
-/-- **Naturality of the cup product of cochains in the space**: pulling back `a ⌣ b` along
-`f : Y ⟶ X` is the cup product of the pullbacks for the pulled-back pairing. -/
+/-- *Naturality of the cup product of cochains in the space*: pulling back `a ⌣ b` along
+$`f : Y \longrightarrow X` is the cup product of the pullbacks for the pulled-back pairing. -/
 lemma cochainComplexPullback_f_cupCochain (p q n : ℕ) (h : p + q = n) (a : (cochainComplex L).X p)
     (b : (cochainComplex K).X q) :
     ((cochainComplexPullback f P).f n).hom (cupCochain μ p q n h a b) =
@@ -340,8 +353,9 @@ lemma cochainComplexPullback_f_cupCochain (p q n : ℕ) (h : p + q = n) (a : (co
   -- `TopCat.toSSet.map f`, as in `cochainComplexPullback_eval`.
   rfl
 
-/-- **Naturality of the cup product in the space**: for a map `f : Y ⟶ X`,
-`f^* (α ⌣ β) = f^* α ⌣ f^* β`, the cup product on `Y` being taken for the pulled-back pairing. -/
+/-- *Naturality of the cup product in the space*: for a map $`f : Y \longrightarrow X`,
+`f^* (α ⌣ β) = f^* α ⌣ f^* β`, the cup product on {lean}`Y` being taken for the pulled-back pairing.
+-/
 theorem cup_space_naturality (p q n : ℕ) (h : p + q = n) (α : L.cohomology p)
     (β : K.cohomology q) :
     (cohomologyPullback f P n).hom (cup μ p q n h α β) =
@@ -373,8 +387,9 @@ private lemma cochainsCupPairing_assoc (hμ : (μ₁ ▷ N) ≫ μ₂ = (α_ L K
   exact congrArg (fun g ↦ (g.app (initialVertex σ)).hom
     ((cochainsEval L σ a ⊗ₜ[R] cochainsEval K σ b) ⊗ₜ[R] cochainsEval N σ c)) hμ
 
-/-- **Associativity of the cup product of cochains**: for pairings of local systems with
-`(μ₁ ⊗ N) ≫ μ₂ = α ≫ (L ⊗ μ₃) ≫ μ₄`, `(a ⌣₁ b) ⌣₂ c = a ⌣₄ (b ⌣₃ c)`. -/
+/-- *Associativity of the cup product of cochains*: for pairings of local systems with
+$`(\mu_1 \otimes N) \gg \mu_2 = \alpha \gg (L \otimes \mu_3) \gg \mu_4`,
+`(a ⌣₁ b) ⌣₂ c = a ⌣₄ (b ⌣₃ c)`. -/
 lemma cupCochain_assoc (hμ : (μ₁ ▷ N) ≫ μ₂ = (α_ L K N).hom ≫ (L ◁ μ₃) ≫ μ₄)
     {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q + r = l) (h₄ : p + l = n)
     (a : (cochainComplex L).X p) (b : (cochainComplex K).X q) (c : (cochainComplex N).X r) :
@@ -385,8 +400,9 @@ lemma cupCochain_assoc (hμ : (μ₁ ▷ N) ≫ μ₂ = (α_ L K N).hom ≫ (L �
     (cochainsCupPairing μ₁).cupBilin_assoc (cochainsCupPairing μ₂) (cochainsCupPairing μ₃)
     (cochainsCupPairing μ₄) (cochainsCupPairing_assoc hμ) h₁ h₂ h₃ h₄]
 
-/-- **Associativity of the cup product**: for pairings of local systems with
-`(μ₁ ⊗ N) ≫ μ₂ = α ≫ (L ⊗ μ₃) ≫ μ₄`, `(α ⌣₁ β) ⌣₂ γ = α ⌣₄ (β ⌣₃ γ)`. -/
+/-- *Associativity of the cup product*: for pairings of local systems with
+$`(\mu_1 \otimes N) \gg \mu_2 = \alpha \gg (L \otimes \mu_3) \gg \mu_4`,
+`(α ⌣₁ β) ⌣₂ γ = α ⌣₄ (β ⌣₃ γ)`. -/
 theorem cup_assoc (hμ : (μ₁ ▷ N) ≫ μ₂ = (α_ L K N).hom ≫ (L ◁ μ₃) ≫ μ₄)
     {p q r m l n : ℕ} (h₁ : p + q = m) (h₂ : m + r = n) (h₃ : q + r = l) (h₄ : p + l = n)
     (α : L.cohomology p) (β : K.cohomology q) (γ : N.cohomology r) :
@@ -400,11 +416,11 @@ section Unit
 
 variable (R X)
 
-/-- **The unit cochain**: the `0`-cochain with values in the unit local system, constant at `1`. -/
+/-- *The unit cochain*: the $`0`-cochain with values in the unit local system, constant at $`1`. -/
 def oneCochain : (cochainComplex (𝟙_ (LocalCoefficientSystem.{max v w, v, max v w} R X))).X 0 :=
   (cochainComplexXIso _ 0).inv fun _ ↦ (1 : R)
 
-/-- The unit cochain takes the value `1` on every point. -/
+/-- The unit cochain takes the value $`1` on every point. -/
 -- Not `@[simp]`: simp first rewrites the fibre in the type of its left-hand side by
 -- `CategoryTheory.Monoidal.tensorUnit_obj`, so it fails the `simpNF` linter.
 lemma cochainComplexEval_oneCochain (σ : (TopCat.toSSet.obj X) _⦋0⦌) :
@@ -420,7 +436,7 @@ lemma d_oneCochain :
     cochainComplexEval_oneCochain]
   simp [Monoidal.tensorUnit_map]
 
-/-- **The unit class**: the class in `H⁰(X; 𝟙)` of the unit cochain, constant at `1`. -/
+/-- *The unit class*: the class in `H⁰(X; 𝟙)` of the unit cochain, constant at $`1`. -/
 def cohomologyOne : (𝟙_ (LocalCoefficientSystem.{max v w, v, max v w} R X)).cohomology 0 :=
   ((cochainComplex _).homologyπ 0).hom
     ((cochainComplex _).moduleCatCyclesMk (oneCochain R X) 1 (by simp) (d_oneCochain R X))
@@ -433,7 +449,7 @@ lemma cohomologyOne_def :
 
 variable {R X}
 
-/-- The unit cochain, extended along any vertex of a simplex, is still constant at `1`. -/
+/-- The unit cochain, extended along any vertex of a simplex, is still constant at $`1`. -/
 private lemma cochainsEval_map_oneCochain {n : ℕ} (α : ⦋0⦌ ⟶ ⦋n⦌)
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     cochainsEval _ σ (((cochains (𝟙_ (LocalCoefficientSystem.{max v w, v, max v w} R X))).map α).hom
@@ -442,7 +458,8 @@ private lemma cochainsEval_map_oneCochain {n : ℕ} (α : ⦋0⦌ ⟶ ⦋n⦌)
     rw [cochainsEval_eqToHom_f, cochainComplexEval_oneCochain, Monoidal.tensorUnit_map]
     exact ModuleCat.id_apply _ _)
 
-/-- **The unit cochain is a left unit**: `1 ⌣ b = b` for the left unitor pairing `𝟙 ⊗ K ⟶ K`. -/
+/-- *The unit cochain is a left unit*: `1 ⌣ b = b` for the left unitor pairing
+$`𝟙 \otimes K \longrightarrow K`. -/
 lemma oneCochain_cupCochain {q : ℕ} (b : (cochainComplex K).X q) :
     cupCochain (λ_ K).hom 0 q q (zero_add q) (oneCochain R X) b = b := by
   simp only [cupCochain, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply]
@@ -451,7 +468,8 @@ lemma oneCochain_cupCochain {q : ℕ} (b : (cochainComplex K).X q) :
     exact (ModuleCat.MonoidalCategory.leftUnitor_hom_apply (1 : R) _).trans (one_smul R _))]
   exact eqToHom_cochainComplex_eq_symm_f_apply K q b
 
-/-- **The unit cochain is a right unit**: `a ⌣ 1 = a` for the right unitor pairing `L ⊗ 𝟙 ⟶ L`. -/
+/-- *The unit cochain is a right unit*: `a ⌣ 1 = a` for the right unitor pairing
+$`L \otimes 𝟙 \longrightarrow L`. -/
 lemma cupCochain_oneCochain {p : ℕ} (a : (cochainComplex L).X p) :
     cupCochain (ρ_ L).hom p 0 p (add_zero p) a (oneCochain R X) = a := by
   simp only [cupCochain, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply]
@@ -460,12 +478,14 @@ lemma cupCochain_oneCochain {p : ℕ} (a : (cochainComplex L).X p) :
     exact (ModuleCat.MonoidalCategory.rightUnitor_hom_apply _ (1 : R)).trans (one_smul R _))]
   exact eqToHom_cochainComplex_eq_symm_f_apply L p a
 
-/-- **The unit class is a left unit**: `1 ⌣ β = β` for the left unitor pairing `𝟙 ⊗ K ⟶ K`. -/
+/-- *The unit class is a left unit*: `1 ⌣ β = β` for the left unitor pairing
+$`𝟙 \otimes K \longrightarrow K`. -/
 theorem cohomologyOne_cup {q : ℕ} (β : K.cohomology q) :
     cup (λ_ K).hom 0 q q (zero_add q) (cohomologyOne R X) β = β :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_left _ _ _ _ oneCochain_cupCochain β
 
-/-- **The unit class is a right unit**: `α ⌣ 1 = α` for the right unitor pairing `L ⊗ 𝟙 ⟶ L`. -/
+/-- *The unit class is a right unit*: `α ⌣ 1 = α` for the right unitor pairing
+$`L \otimes 𝟙 \longrightarrow L`. -/
 theorem cup_cohomologyOne {p : ℕ} (α : L.cohomology p) :
     cup (ρ_ L).hom p 0 p (add_zero p) α (cohomologyOne R X) = α :=
   TauCeti.CochainComplex.moduleCatHomologyMap₂_unit_right _ _ _ _ cupCochain_oneCochain α
@@ -476,8 +496,8 @@ section GradedComm
 
 variable {μ : L ⊗ K ⟶ P} {μ' : K ⊗ L ⟶ P}
 
-/-- The pairings of cochains inherit the symmetry of the pairings of local systems: if `μ'` is `μ`
-up to the braiding, so is the pairing of cochains through `μ'`. -/
+/-- The pairings of cochains inherit the symmetry of the pairings of local systems: if {lean}`μ'` is
+{lean}`μ` up to the braiding, so is the pairing of cochains through {lean}`μ'`. -/
 private lemma braiding_hom_comp_cochainsCupPairing_μ (hμ : (β_ L K).hom ≫ μ' = μ)
     (n : SimplexCategory) :
     (β_ ((cochains L).obj n) ((cochains K).obj n)).hom ≫ (cochainsCupPairing μ').μ n =
@@ -491,9 +511,10 @@ private lemma braiding_hom_comp_cochainsCupPairing_μ (hμ : (β_ L K).hom ≫ �
     (ModuleCat.MonoidalCategory.braiding_hom_apply (M := L.obj (initialVertex σ))
       (N := K.obj (initialVertex σ)) _ _).symm
 
-/-- **Graded commutativity of the cup product of cochains up to a coboundary**: if `μ'` is `μ` up
-to the braiding, then for cocycles `a` of degree `p` and `b` of degree `q`,
-`b ⌣ a - (-1)^(pq) a ⌣ b` is a coboundary, the first cup product being taken through `μ'`. -/
+/-- *Graded commutativity of the cup product of cochains up to a coboundary*: if {lean}`μ'` is
+{lean}`μ` up to the braiding, then for cocycles {lean}`a` of degree {lean}`p` and {lean}`b` of
+degree {lean}`q`, `b ⌣ a - (-1)^(pq) a ⌣ b` is a coboundary, the first cup product being taken
+through {lean}`μ'`. -/
 lemma cupCochain_sub_zsmul_cupCochain_mem_range (hμ : (β_ L K).hom ≫ μ' = μ) {p q n : ℕ}
     (h : p + q = n) (a : (cochainComplex L).X p) (b : (cochainComplex K).X q)
     (ha : ((cochainComplex L).d p (p + 1)).hom a = 0)
@@ -514,12 +535,13 @@ lemma cupCochain_sub_zsmul_cupCochain_mem_range (hμ : (β_ L K).hom ≫ μ' = �
   simp only [cupCochain, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply]
   rw [← eqToHom_f_d_apply, hx, map_sub, map_zsmul]
 
-/-- **Graded commutativity of the cup product with values in local systems**: if the pairing
-`μ' : K ⊗ L ⟶ P` is `μ : L ⊗ K ⟶ P` up to the braiding, then `β ⌣ α = (-1)^(pq) α ⌣ β` for `α`
-of degree `p` and `β` of degree `q`, the first cup product being taken through `μ'`. A
-commutative pairing `μ : L ⊗ L ⟶ L`, such as the multiplication of a local system of commutative
-algebras, is the case `μ' = μ`. The cochains are related by Steenrod's cup-one product
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`). -/
+/-- *Graded commutativity of the cup product with values in local systems*: if the pairing
+$`\mu' : K \otimes L \longrightarrow P` is $`\mu : L \otimes K \longrightarrow P` up to the
+braiding, then `β ⌣ α = (-1)^(pq) α ⌣ β` for {lean}`α` of degree {lean}`p` and {lean}`β` of degree
+{lean}`q`, the first cup product being taken through {lean}`μ'`. A commutative pairing
+$`\mu : L \otimes L \longrightarrow L`, such as the multiplication of a local system of commutative
+algebras, is the case $`\mu' = \mu`. The cochains are related by Steenrod's cup-one product
+({name}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`). -/
 theorem cup_gradedComm (hμ : (β_ L K).hom ≫ μ' = μ) {p q n : ℕ} (h : p + q = n)
     (α : L.cohomology p) (β : K.cohomology q) :
     cup μ' q p n ((add_comm q p).trans h) β α = ((-1 : ℤ) ^ (p * q)) • cup μ p q n h α β := by

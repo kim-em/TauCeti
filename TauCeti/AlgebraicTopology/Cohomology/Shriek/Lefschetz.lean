@@ -7,83 +7,93 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Lefschetz
 public import TauCeti.AlgebraicTopology.Cohomology.Shriek
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shriek maps through Lefschetz duality
 
-Let `X` be a compact Hausdorff space and `ι : M → X` an open embedding of an oriented
-`m`-manifold whose complement `∂X = X ∖ ι(M)` is collared, such as the closure `Ū` of a relatively
-compact open set `U` with smooth boundary in a manifold. Capping absolute cohomology with the
-fundamental class `[X, ∂X]` relative to the boundary is a map
-`D_X : Hᵖ(X; L) → H_{m-p}(X, ∂X; L)`
-(`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`), which is bijective by Lefschetz
-duality when `∂X` is itself a manifold
-(`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`). Shriek maps between
-`X` and closed oriented manifolds are defined from it exactly as between closed manifolds
-(`TauCeti.HomologicalOrientation.shriek`), with `D_X` in place of a Poincaré duality map.
+Let $`X` be a compact Hausdorff space and $`\iota : M \to X` an open embedding of an oriented
+$`m`-manifold whose complement $`\partial X = X \setminus \iota(M)` is collared, such as the closure
+{forward_lean}`Ū` of a relatively compact open set $`U` with smooth boundary in a manifold. Capping
+absolute cohomology with the fundamental class $`[X, \partial X]` relative to the boundary is a map
+$`D_X : H^p(X; L) \to H_{m-p}(X, \partial X; L)`
+({name}`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`), which is bijective by
+Lefschetz duality when $`\partial X` is itself a manifold
+({name}`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`). Shriek maps
+between $`X` and closed oriented manifolds are defined from it exactly as between closed manifolds
+({name}`TauCeti.HomologicalOrientation.shriek`), with $`D_X` in place of a Poincaré duality map.
 
-* For a continuous map `π : X → Q` to a closed oriented `n`-manifold, the shriek map
-  (`TauCeti.HomologicalOrientation.shriekIntoRel`)
+* For a continuous map $`\pi : X \to Q` to a closed oriented $`n`-manifold, the shriek map
+  ({forward}`TauCeti.HomologicalOrientation.shriekIntoRel`)
 
-  `π_! = D_X ∘ π^* ∘ D_Q⁻¹ : H_q(Q; L) → H_{q'}(X, ∂X; L)`,  `p + q = n`, `p + q' = m`,
+  $`\pi_! = D_X \circ \pi^* \circ D_Q^{-1} : H_q(Q; L) \to H_{q'}(X, \partial X; L)`, $`p + q = n`,
+  $`p + q' = m`,
 
-  is characterized by `π_!([Q] ⌢ α) = [X, ∂X] ⌢ π^*α`
-  (`TauCeti.HomologicalOrientation.shriekIntoRel_singularCapAddHom`). Only Poincaré duality of `Q`
-  enters its definition.
-* For a continuous map `φ : S → X` from a closed oriented `l`-manifold, the shriek map
-  (`TauCeti.HomologicalOrientation.shriekFromRel`)
+  is characterized by $`\pi_!([Q] \frown \alpha) = [X, \partial X] \frown \pi^*\alpha`
+  ({forward}`TauCeti.HomologicalOrientation.shriekIntoRel_singularCapAddHom`). Only Poincaré duality
+  of $`Q` enters its definition.
+* For a continuous map $`\varphi : S \to X` from a closed oriented $`l`-manifold, the shriek map
+  ({forward}`TauCeti.HomologicalOrientation.shriekFromRel`)
 
-  `φ_! = D_S ∘ φ^* ∘ D_X⁻¹ : H_q(X, ∂X; L) → H_{q'}(S; L)`,  `p + q = m`, `p + q' = l`,
+  $`\varphi_! = D_S \circ \varphi^* \circ D_X^{-1} : H_q(X, \partial X; L) \to H_{q'}(S; L)`,
+  $`p + q = m`, $`p + q' = l`,
 
-  is characterized by `φ_!([X, ∂X] ⌢ β) = [S] ⌢ φ^*β`
-  (`TauCeti.HomologicalOrientation.shriekFromRel_absoluteCapFundamentalClassRel`). It inverts `D_X`,
-  so it needs the boundary to be a manifold.
+  is characterized by $`\varphi_!([X, \partial X] \frown \beta) = [S] \frown \varphi^*\beta`
+  ({forward}`TauCeti.HomologicalOrientation.shriekFromRel_absoluteCapFundamentalClassRel`). It
+  inverts $`D_X`, so it needs the boundary to be a manifold.
 
-Both are compatible with the shriek maps of closed manifolds:
-`(g ∘ π)_! = π_! ∘ g_!` (`TauCeti.HomologicalOrientation.shriekIntoRel_comp`),
-`(φ ∘ ψ)_! = ψ_! ∘ φ_!` (`TauCeti.HomologicalOrientation.shriekFromRel_comp`), and the composite
-through `X` is the shriek map of the composite map,
+Both are compatible with the shriek maps of closed manifolds: $`(g \circ \pi)_! = \pi_! \circ g_!`
+({forward}`TauCeti.HomologicalOrientation.shriekIntoRel_comp`),
+$`(\varphi \circ \psi)_! = \psi_! \circ \varphi_!`
+({forward}`TauCeti.HomologicalOrientation.shriekFromRel_comp`), and the composite through $`X` is
+the shriek map of the composite map,
 
-`φ_! ∘ π_! = (π ∘ φ)_!`
+$`\varphi_! \circ \pi_! = (\pi \circ \varphi)_!`
 
-(`TauCeti.HomologicalOrientation.shriekFromRel_comp_shriekIntoRel`).
+({forward}`TauCeti.HomologicalOrientation.shriekFromRel_comp_shriekIntoRel`).
 
-This gives the singular-homology form of Proposition 5.13 of Barraud, Damian, Humilière and
-Oancea. Let `S` and `Q` both have dimension `n`, and suppose `(π ∘ φ)_*[S] = d • [Q]`. The kernel of
-`π_!` lies in that of `(π ∘ φ)_!`, and `(π ∘ φ)_* ∘ (π ∘ φ)_! = d • id`
-(`TauCeti.HomologicalOrientation.map_shriek`). So every class killed by `π_!` is killed by `d`
-(`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriekIntoRel_eq_zero`); in particular `π_!` is
-injective when `d = ±1` (`TauCeti.HomologicalOrientation.injective_shriekIntoRel_of_isUnit`). For a
-preconnected `Q`, `d` is the degree of `π ∘ φ`
-(`TauCeti.HomologicalOrientation.degree_smul_eq_zero_of_shriekIntoRel_eq_zero`). In the source,
-`X = Ū` for a domain `U` in the cotangent bundle `T*Q`, `π` is the bundle projection and `φ` a map
-of a closed oriented manifold into `U`; this kernel controls which closed characteristics of `∂U`
-the cotangent criterion detects.
+This gives the singular-homology form of Proposition 5.13 of Barraud, Damian, Humilière and Oancea.
+Let $`S` and $`Q` both have dimension $`n`, and suppose $`(\pi \circ \varphi)_*[S] = d \cdot [Q]`.
+The kernel of $`\pi_!` lies in that of $`(\pi \circ \varphi)_!`, and
+$`(\pi \circ \varphi)_* \circ (\pi \circ \varphi)_! = d \cdot \operatorname{id}`
+({name}`TauCeti.HomologicalOrientation.map_shriek`). So every class killed by $`\pi_!` is killed by
+$`d` ({forward}`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriekIntoRel_eq_zero`); in
+particular $`\pi_!` is injective when $`d = \pm1`
+({forward}`TauCeti.HomologicalOrientation.injective_shriekIntoRel_of_isUnit`). For a preconnected
+$`Q`, $`d` is the degree of $`\pi \circ \varphi`
+({forward}`TauCeti.HomologicalOrientation.degree_smul_eq_zero_of_shriekIntoRel_eq_zero`). In the
+source, {forward_lean}`X = Ū` for a domain $`U` in the cotangent bundle $`T\cdot Q`, $`\pi` is the
+bundle projection and $`\varphi` a map of a closed oriented manifold into $`U`; this kernel controls
+which closed characteristics of $`\partial U` the cotangent criterion detects.
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.shriekIntoRel`: the shriek map `H_q(Q; L) → H_{q'}(X, ∂X; L)` of
-  a map `X → Q`.
-* `TauCeti.HomologicalOrientation.shriekFromRel`: the shriek map `H_q(X, ∂X; L) → H_{q'}(S; L)` of a
-  map `S → X`.
+* {forward}`TauCeti.HomologicalOrientation.shriekIntoRel`: the shriek map
+  $`H_q(Q; L) \to H_{q'}(X, \partial X; L)` of a map $`X \to Q`.
+* {forward}`TauCeti.HomologicalOrientation.shriekFromRel`: the shriek map
+  $`H_q(X, \partial X; L) \to H_{q'}(S; L)` of a map $`S \to X`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.shriekIntoRel_singularCapAddHom`,
-  `TauCeti.HomologicalOrientation.shriekFromRel_absoluteCapFundamentalClassRel`: the characteristic
-  properties, and `TauCeti.HomologicalOrientation.shriekIntoRel_unique`,
-  `TauCeti.HomologicalOrientation.shriekFromRel_unique`: the shriek maps are determined by them.
-* `TauCeti.HomologicalOrientation.shriekFromRel_comp_shriekIntoRel`: `φ_! ∘ π_! = (π ∘ φ)_!`.
-* `TauCeti.HomologicalOrientation.bijective_shriekIntoRel`: `π_!` is bijective when `π` induces a
-  bijection on cohomology and `∂X` is a manifold.
-* `TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriekIntoRel_eq_zero`: if
-  `(π ∘ φ)_*[S] = d • [Q]`, the kernel of `π_!` is `d`-torsion.
+* {forward}`TauCeti.HomologicalOrientation.shriekIntoRel_singularCapAddHom`,
+  {forward}`TauCeti.HomologicalOrientation.shriekFromRel_absoluteCapFundamentalClassRel`: the
+  characteristic properties, and {forward}`TauCeti.HomologicalOrientation.shriekIntoRel_unique`,
+  {forward}`TauCeti.HomologicalOrientation.shriekFromRel_unique`: the shriek maps are determined by
+  them.
+* {forward}`TauCeti.HomologicalOrientation.shriekFromRel_comp_shriekIntoRel`:
+  $`\varphi_! \circ \pi_! = (\pi \circ \varphi)_!`.
+* {forward}`TauCeti.HomologicalOrientation.bijective_shriekIntoRel`: $`\pi_!` is bijective when
+  $`\pi` induces a bijection on cohomology and $`\partial X` is a manifold.
+* {forward}`TauCeti.HomologicalOrientation.zsmul_eq_zero_of_shriekIntoRel_eq_zero`: if
+  $`(\pi \circ \varphi)_*[S] = d \cdot [Q]`, the kernel of $`\pi_!` is $`d`-torsion.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Proposition 5.13 and its proof.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.43 (Lefschetz duality).
 -/
 
@@ -116,12 +126,14 @@ variable {X M : Type} {N : Type*} [TopologicalSpace X] [TopologicalSpace N] {ι 
 
 /-! ### The shriek map of a map to a closed manifold -/
 
-/-- **The shriek map** `π_! = D_X ∘ π^* ∘ D_Q⁻¹ : H_q(Q; L) →+ H_{q'}(X, ∂X; L)` of a continuous map
-`π : X → Q` to a closed oriented `n`-manifold, for `p + q = n` and `p + q' = m`. Here `D_Q` caps
-with the fundamental class of `Q`, invertible by Poincaré duality
-(`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`), and `D_X` caps
-absolute cohomology with the fundamental class `[X, ∂X]` relative to the boundary
-(`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`). -/
+/-- *The shriek map*
+$`\pi_! = D_X \circ \pi^* \circ D_Q^{-1} : H_q(Q; L) \to_{+} H_{q'}(X, \partial X; L)`
+of a continuous map $`\pi : X \to Q` to a closed oriented {lean}`n`-manifold, for
+$`p + q = n` and $`p + q' = m`. Here $`D_Q` caps with the fundamental class of {lean}`Q`,
+invertible by Poincaré duality
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`), and $`D_X`
+caps absolute cohomology with the fundamental class $`[X, \partial X]` relative to the boundary
+({name}`TauCeti.HomologicalOrientation.absoluteCapFundamentalClassRel`). -/
 def shriekIntoRel (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m) :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of Q) →+
       (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomology
@@ -131,8 +143,8 @@ def shriekIntoRel (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m) :
       (AddEquiv.ofBijective _
         (oQ.bijective_singularCapAddHom_fundamentalClass hn L p q hq)).symm.toAddMonoidHom
 
-/-- **Characteristic property of the shriek map** of `π : X → Q`:
-`π_!([Q] ⌢ α) = [X, ∂X] ⌢ π^*α`. -/
+/-- *Characteristic property of the shriek map* of $`\pi : X \to Q`:
+$`\pi_!([Q] \frown \alpha) = [X, \partial X] \frown \pi^*\alpha`. -/
 @[simp]
 theorem shriekIntoRel_singularCapAddHom (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m)
     (α : (TopCat.of Q).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p) :
@@ -148,8 +160,9 @@ theorem shriekIntoRel_singularCapAddHom (π : C(X, Q)) (hq : p + q = n) (hq' : p
   exact congrArg (fun a ↦ o.absoluteCapFundamentalClassRel hm hι hιf hf L p q' hq'
     ((TopCat.singularCohomologyMap (TopCat.ofHom π) p).hom a)) hα
 
-/-- The shriek map of `π : X → Q` is determined by its characteristic property: an additive map
-`g` with `g([Q] ⌢ α) = [X, ∂X] ⌢ π^*α` for every `α` is `π_!`. -/
+/-- The shriek map of $`\pi : X \to Q` is determined by its characteristic property: an additive map
+{lean}`g` with $`g([Q] \frown \alpha) = [X, \partial X] \frown \pi^*\alpha` for every $`\alpha` is
+$`\pi_!`. -/
 theorem shriekIntoRel_unique (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m)
     {g : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of Q) →+
       (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomology
@@ -163,8 +176,8 @@ theorem shriekIntoRel_unique (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m)
   obtain ⟨α, rfl⟩ := (oQ.bijective_singularCapAddHom_fundamentalClass hn L p q hq).2 y
   rw [hg, shriekIntoRel_singularCapAddHom]
 
-/-- **Functoriality**: `(g ∘ π)_! = π_! ∘ g_!` for a continuous map `π : X → Q` and a continuous map
-`g : Q → S` of closed oriented manifolds. -/
+/-- *Functoriality*: $`(g \circ \pi)_! = \pi_! \circ g_!` for a continuous map $`\pi : X \to Q` and
+a continuous map $`g : Q \to S` of closed oriented manifolds. -/
 theorem shriekIntoRel_comp (π : C(X, Q)) (g : C(Q, S)) (hq : p + q = l) (hq' : p + q' = n)
     (hq'' : p + q'' = m) :
     o.shriekIntoRel hm hι hιf hf oS hl L (g.comp π) hq hq'' =
@@ -178,12 +191,14 @@ theorem shriekIntoRel_comp (π : C(X, Q)) (g : C(Q, S)) (hq : p + q = l) (hq' : 
 variable {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   [ChartedSpace G N] (hG : finrank ℝ G + 1 = m)
 
-/-- **The shriek map** `φ_! = D_S ∘ φ^* ∘ D_X⁻¹ : H_q(X, ∂X; L) →+ H_{q'}(S; L)` of a continuous map
-`φ : S → X` from a closed oriented `l`-manifold, for `p + q = m` and `p + q' = l`. Here `D_X` caps
-absolute cohomology with the fundamental class `[X, ∂X]` relative to the boundary, invertible by
-Lefschetz duality since the boundary is a manifold of dimension `m - 1`
-(`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`), and `D_S` caps with the
-fundamental class of `S`. -/
+/-- *The shriek map*
+$`\varphi_! = D_S \circ \varphi^* \circ D_X^{-1} : H_q(X, \partial X; L) \to_{+} H_{q'}(S; L)`
+of a continuous map $`\varphi : S \to X` from a closed oriented {lean}`l`-manifold, for $`p + q = m`
+and $`p + q' = l`. Here $`D_X` caps absolute cohomology with the fundamental class
+$`[X, \partial X]` relative to the boundary, invertible by Lefschetz duality since the boundary is a
+manifold of dimension $`m - 1`
+({name}`TauCeti.HomologicalOrientation.bijective_absoluteCapFundamentalClassRel`), and $`D_S` caps
+with the fundamental class of {lean}`S`. -/
 def shriekFromRel (φ : C(S, X)) (hq : p + q = m) (hq' : p + q' = l) :
     (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomology
         (C := ModuleCat.{0} ℤ) L q →+
@@ -193,8 +208,8 @@ def shriekFromRel (φ : C(S, X)) (hq : p + q = m) (hq' : p + q' = l) :
       (AddEquiv.ofBijective (o.absoluteCapFundamentalClassRel hm hι hιf hf L p q hq).hom
         (o.bijective_absoluteCapFundamentalClassRel hm hι hιf hf L hG p q hq)).symm.toAddMonoidHom
 
-/-- **Characteristic property of the shriek map** of `φ : S → X`:
-`φ_!([X, ∂X] ⌢ β) = [S] ⌢ φ^*β`. -/
+/-- *Characteristic property of the shriek map* of $`\varphi : S \to X`:
+$`\varphi_!([X, \partial X] \frown \beta) = [S] \frown \varphi^*\beta`. -/
 @[simp]
 theorem shriekFromRel_absoluteCapFundamentalClassRel (φ : C(S, X)) (hq : p + q = m)
     (hq' : p + q' = l)
@@ -211,8 +226,9 @@ theorem shriekFromRel_absoluteCapFundamentalClassRel (φ : C(S, X)) (hq : p + q 
   exact congrArg (fun b ↦ (TopCat.of S).singularCapAddHom ℤ (ρ_ _).inv (ρ_ L).hom hq'
     (oS.fundamentalClass hl) ((TopCat.singularCohomologyMap (TopCat.ofHom φ) p).hom b)) hβ
 
-/-- The shriek map of `φ : S → X` is determined by its characteristic property: an additive map
-`g` with `g([X, ∂X] ⌢ β) = [S] ⌢ φ^*β` for every `β` is `φ_!`. -/
+/-- The shriek map of $`\varphi : S \to X` is determined by its characteristic property: an additive
+map {lean}`g` with $`g([X, \partial X] \frown \beta) = [S] \frown \varphi^*\beta` for every $`\beta`
+is $`\varphi_!`. -/
 theorem shriekFromRel_unique (φ : C(S, X)) (hq : p + q = m) (hq' : p + q' = l)
     {g : (TopPair.ofSubset ((range ι)ᶜ : Set (TopCat.of X))).singularHomology
         (C := ModuleCat.{0} ℤ) L q →+
@@ -227,8 +243,8 @@ theorem shriekFromRel_unique (φ : C(S, X)) (hq : p + q = m) (hq' : p + q' = l)
   exact (hg β).trans
     (o.shriekFromRel_absoluteCapFundamentalClassRel hm hι hιf hf oS hl L hG φ hq hq' β).symm
 
-/-- **Functoriality**: `(φ ∘ ψ)_! = ψ_! ∘ φ_!` for a continuous map `φ : S → X` and a continuous
-map `ψ : S' → S` of closed oriented manifolds. -/
+/-- *Functoriality*: $`(\varphi \circ \psi)_! = \psi_! \circ \varphi_!` for a continuous map
+$`\varphi : S \to X` and a continuous map $`\psi : S' \to S` of closed oriented manifolds. -/
 theorem shriekFromRel_comp (oS' : HomologicalOrientation S' H' l') (hl' : finrank ℝ H' = l')
     (φ : C(S, X)) (ψ : C(S', S)) (hq : p + q = m) (hq' : p + q' = l) (hq'' : p + q'' = l') :
     o.shriekFromRel hm hι hιf hf oS' hl' L hG (φ.comp ψ) hq hq'' =
@@ -239,10 +255,12 @@ theorem shriekFromRel_comp (oS' : HomologicalOrientation S' H' l') (hl' : finran
     shriek_singularCapAddHom, ← ModuleCat.comp_apply, ← TopCat.singularCohomologyMap_comp,
     TopCat.ofHom_comp]
 
-/-! ### The composite through `X` -/
+/-! ### The composite through $`X` -/
 
-/-- **The composite through `X`**: for continuous maps `φ : S → X` and `π : X → Q`, with `S` and
-`Q` closed oriented manifolds, `φ_! ∘ π_! = (π ∘ φ)_!`. -/
+/-- *The composite through {lean}`X`*: for continuous maps $`\varphi : S \to X` and
+$`\pi : X \to Q`, with {lean}`S` and {lean}`Q` closed oriented manifolds,
+$`\varphi_! \circ \pi_! = (\pi \circ \varphi)_!`.
+-/
 theorem shriekFromRel_comp_shriekIntoRel (π : C(X, Q)) (φ : C(S, X)) (hq : p + q = n)
     (hq' : p + q' = m) (hq'' : p + q'' = l) :
     (o.shriekFromRel hm hι hιf hf oS hl L hG φ hq' hq'').comp
@@ -254,8 +272,8 @@ theorem shriekFromRel_comp_shriekIntoRel (π : C(X, Q)) (φ : C(S, X)) (hq : p +
     ← TopCat.singularCohomologyMap_comp, TopCat.ofHom_comp]
 
 include hG in
-/-- The kernel of `π_!` lies in the kernel of `(π ∘ φ)_!`: if `π_!(y) = 0`, then
-`(π ∘ φ)_!(y) = φ_!(π_!(y)) = 0`. -/
+/-- The kernel of $`\pi_!` lies in the kernel of $`(\pi \circ \varphi)_!`: if $`\pi_!(y) = 0`, then
+$`(\pi \circ \varphi)_!(y) = \varphi_!(\pi_!(y)) = 0`. -/
 theorem shriek_comp_eq_zero_of_shriekIntoRel_eq_zero (π : C(X, Q)) (φ : C(S, X)) (hq : p + q = n)
     (hq' : p + q' = m) (hq'' : p + q'' = l)
     {y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of Q)}
@@ -264,15 +282,16 @@ theorem shriek_comp_eq_zero_of_shriekIntoRel_eq_zero (π : C(X, Q)) (φ : C(S, X
   rw [← o.shriekFromRel_comp_shriekIntoRel hm hι hιf hf oQ hn oS hl L hG π φ hq hq' hq'',
     AddMonoidHom.comp_apply, hy, map_zero]
 
-/-! ### Bijectivity of `π_!` -/
+/-! ### Bijectivity of $`\pi_!` -/
 
 include hG in
-/-- **The shriek map of a cohomology equivalence is bijective.** If `π : X → Q` induces a bijection
-`π^* : Hᵖ(Q; L) → Hᵖ(X; L)`, as a homotopy equivalence does, then
-`π_! = D_X ∘ π^* ∘ D_Q⁻¹ : H_q(Q; L) → H_{q'}(X, ∂X; L)` is bijective: `D_Q` is Poincaré duality
-of `Q`, and `D_X` is Lefschetz duality of `X`, since `∂X` is a manifold. For the projection of the
-unit codisc bundle `D*Q → Q` of a closed oriented manifold this is the Thom isomorphism through
-which Barraud, Damian, Humilière and Oancea read the shriek maps of the cotangent criterion. -/
+/-- *The shriek map of a cohomology equivalence is bijective.* If $`\pi : X \to Q` induces a
+bijection $`\pi^* : H^p(Q; L) \to H^p(X; L)`, as a homotopy equivalence does, then
+$`\pi_! = D_X \circ \pi^* \circ D_Q^{-1} : H_q(Q; L) \to H_{q'}(X, \partial X; L)` is bijective:
+$`D_Q` is Poincaré duality of {lean}`Q`, and $`D_X` is Lefschetz duality of {lean}`X`, since
+$`\partial X` is a manifold. For the projection of the unit codisc bundle $`D\cdot Q \to Q` of a
+closed oriented manifold this is the Thom isomorphism through which Barraud, Damian, Humilière and
+Oancea read the shriek maps of the cotangent criterion. -/
 theorem bijective_shriekIntoRel (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = m)
     (hπ : Function.Bijective (TopCat.singularCohomologyMap (R := ModuleCat.of ℤ (ULift.{0} ℤ))
       (k := ℤ) (M := L) (TopCat.ofHom π) p)) :
@@ -281,7 +300,7 @@ theorem bijective_shriekIntoRel (π : C(X, Q)) (hq : p + q = n) (hq' : p + q' = 
     (hπ.comp (AddEquiv.ofBijective _
       (oQ.bijective_singularCapAddHom_fundamentalClass hn L p q hq)).symm.bijective)
 
-/-! ### Proposition 5.13: the kernel of `π_!` is torsion -/
+/-! ### Proposition 5.13: the kernel of $`\pi_!` is torsion -/
 
 section Torsion
 
@@ -289,9 +308,10 @@ variable (oS : HomologicalOrientation S H n) (hl : finrank ℝ H = n)
 
 include hG
 
-/-- **The kernel of `π_!` is `d`-torsion** (Barraud–Damian–Humilière–Oancea, Proposition 5.13): for
-continuous maps `φ : S → X` and `π : X → Q` with `S` and `Q` closed oriented `n`-manifolds and
-`(π ∘ φ)_*[S] = d • [Q]`, every class `y ∈ H_q(Q; L)` with `π_!(y) = 0` satisfies `d • y = 0`. -/
+/-- *The kernel of $`\pi_!` is {lean}`d`-torsion* (Barraud–Damian–Humilière–Oancea, Proposition
+5.13): for continuous maps $`\varphi : S \to X` and $`\pi : X \to Q` with {lean}`S` and {lean}`Q`
+closed oriented {lean}`n`-manifolds and $`(\pi \circ \varphi)_*[S] = d \cdot [Q]`, every class
+$`y \in H_q(Q; L)` with $`\pi_!(y) = 0` satisfies $`d \cdot y = 0`. -/
 theorem zsmul_eq_zero_of_shriekIntoRel_eq_zero (π : C(X, Q)) (φ : C(S, X)) (hq : p + q = n)
     (hq' : p + q' = m) {d : ℤ}
     (hd : oS.mapFundamentalClass hl (π.comp φ) = d • oQ.fundamentalClass hn)
@@ -301,9 +321,10 @@ theorem zsmul_eq_zero_of_shriekIntoRel_eq_zero (π : C(X, Q)) (φ : C(S, X)) (hq
   oS.zsmul_eq_zero_of_shriek_eq_zero hl oQ hn L (π.comp φ) hq hd
     (o.shriek_comp_eq_zero_of_shriekIntoRel_eq_zero hm hι hιf hf oQ hn oS hl L hG π φ hq hq' hq hy)
 
-/-- **The kernel of `π_!` is `deg(π ∘ φ)`-torsion**: for continuous maps `φ : S → X` and `π : X → Q`
-with `S` and `Q` closed oriented `n`-manifolds and `Q` preconnected, every class `y ∈ H_q(Q; L)`
-with `π_!(y) = 0` is killed by the degree of `π ∘ φ`. -/
+/-- *The kernel of $`\pi_!` is $`\deg(\pi \circ \varphi)`-torsion*: for continuous maps
+$`\varphi : S \to X` and $`\pi : X \to Q` with {lean}`S` and {lean}`Q` closed oriented
+{lean}`n`-manifolds and {lean}`Q` preconnected, every class $`y \in H_q(Q; L)` with $`\pi_!(y) = 0`
+is killed by the degree of $`\pi \circ \varphi`. -/
 theorem degree_smul_eq_zero_of_shriekIntoRel_eq_zero [PreconnectedSpace Q] (π : C(X, Q))
     (φ : C(S, X)) (hq : p + q = n) (hq' : p + q' = m)
     {y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) q).obj L).obj (TopCat.of Q)}
@@ -312,8 +333,8 @@ theorem degree_smul_eq_zero_of_shriekIntoRel_eq_zero [PreconnectedSpace Q] (π :
   o.zsmul_eq_zero_of_shriekIntoRel_eq_zero hm hι hιf hf oQ hn L hG oS hl π φ hq hq'
     (oS.mapFundamentalClass_eq_degree_smul oQ hl hn (π.comp φ)) hy
 
-/-- If some `φ : S → X` makes `π ∘ φ` of degree `±1`, that is `(π ∘ φ)_*[S] = d • [Q]` with `d` a
-unit, then `π_!` is injective. -/
+/-- If some $`\varphi : S \to X` makes $`\pi \circ \varphi` of degree $`\pm1`, that is
+$`(\pi \circ \varphi)_*[S] = d \cdot [Q]` with {lean}`d` a unit, then $`\pi_!` is injective. -/
 theorem injective_shriekIntoRel_of_isUnit (π : C(X, Q)) (φ : C(S, X)) (hq : p + q = n)
     (hq' : p + q' = m) {d : ℤ} (hd₁ : IsUnit d)
     (hd : oS.mapFundamentalClass hl (π.comp φ) = d • oQ.fundamentalClass hn) :

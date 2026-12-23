@@ -12,63 +12,74 @@ public import TauCeti.AlgebraicTopology.Cohomology.Bockstein
 public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 import TauCeti.AlgebraicTopology.Cohomology.Cup.Bockstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion linking pairing of integral cohomology
 
-Let `X` be a space, write `Hⁿ(X; ℤ)` for its integral cohomology `TopCat.integralCohomology` and
-`Hⁿ(X; ℚ/ℤ)` for its cohomology with values in the rational circle `ℚ/ℤ = AddCircle (1 : ℚ)`, and
-let `β : Hᵖ(X; ℚ/ℤ) ⟶ Hᵖ⁺¹(X; ℤ)` be the Bockstein homomorphism of the coefficient sequence
-`0 ⟶ ℤ ⟶ ℚ ⟶ ℚ/ℤ ⟶ 0` (`ModuleCat.ratAddCircleShortComplex`). For an integral homology class
-`z ∈ Hₙ(X; ℤ)` and `p + q = n`, the **torsion linking pairing** against `z`
-(`TopCat.torsionLinkingPairing`) is the biadditive map
+Let $`X` be a space, write $`H^n(X; \mathbb{Z})` for its integral cohomology
+{name}`TopCat.integralCohomology` and $`H^n(X; \mathbb{Q}/\mathbb{Z})` for its cohomology with
+values in the rational circle $`\mathbb{Q}/\mathbb{Z}`, that is {lean}`AddCircle (1 : ℚ)`, and let
+$`\beta : H^p(X; \mathbb{Q}/\mathbb{Z}) \longrightarrow H^{p+1}(X; \mathbb{Z})` be the Bockstein
+homomorphism of the coefficient sequence
+$`0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z} \longrightarrow 0`
+({name}`ModuleCat.ratAddCircleShortComplex`). For an integral homology class
+$`z \in H_n(X; \mathbb{Z})` and $`p + q = n`, the *torsion linking pairing* against $`z`
+({forward}`TopCat.torsionLinkingPairing`) is the biadditive map
 
-`Tors Hᵖ⁺¹(X; ℤ) × Tors H^q(X; ℤ) ⟶ ℚ/ℤ`,   `(α, b) ↦ ⟨u ⌣ b, z⟩`   for any `u` with `β u = α`,
+$`\operatorname{Tors} H^{p+1}(X; \mathbb{Z}) \times \operatorname{Tors} H^q(X; \mathbb{Z}) \longrightarrow \mathbb{Q}/\mathbb{Z}`,
+$`(\alpha, b) \mapsto \langle u \smile b, z\rangle` for any $`u` with $`\beta u = \alpha`,
 
-where `u ⌣ b ∈ Hⁿ(X; ℚ/ℤ)` is the cup product along the action of `ℤ` on `ℚ/ℤ` and `⟨-, z⟩` is the
-Kronecker pairing. For a closed connected oriented `n`-manifold and `z` its fundamental class, this
-is the Bockstein description of the linking form on the torsion of its homology, transported along
-Poincaré duality (Conway–Friedl–Herrmann, Section 2).
+where $`u \smile b \in H^n(X; \mathbb{Q}/\mathbb{Z})` is the cup product along the action of
+$`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}` and $`\langle-, z\rangle` is the Kronecker pairing. For a
+closed connected oriented $`n`-manifold and $`z` its fundamental class, this is the Bockstein
+description of the linking form on the torsion of its homology, transported along Poincaré duality
+(Conway–Friedl–Herrmann, Section 2).
 
-Two facts make this well defined, both resting on the fact that `Hᵏ(X; ℚ)` has no torsion, since
-multiplication by a nonzero integer is bijective on it
-(`TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology_rat`):
+Two facts make this well defined, both resting on the fact that $`H^k(X; \mathbb{Q})` has no
+torsion, since multiplication by a nonzero integer is bijective on it
+({name}`TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology_rat`):
 
-* every torsion class `α` is a Bockstein: its image in `Hᵖ⁺¹(X; ℚ)` is torsion, hence zero, so
-  `α` lies in the image of `β` by exactness of the coefficient sequence
-  (`TopCat.exists_singularCohomologyBockstein_eq_of_mem_torsion`);
-* the product `u ⌣ b` does not depend on the choice of `u` when `b` is torsion: two choices differ
-  by the reduction of a rational class `r`, and `r ⌣ b ∈ Hⁿ(X; ℚ)` is torsion, hence zero
-  (`TopCat.singularCup_eq_of_singularCohomologyBockstein_eq`).
+* every torsion class $`\alpha` is a Bockstein: its image in $`H^{p+1}(X; \mathbb{Q})` is torsion,
+  hence zero, so $`\alpha` lies in the image of $`\beta` by exactness of the coefficient sequence
+  ({forward}`TopCat.exists_singularCohomologyBockstein_eq_of_mem_torsion`);
+* the product $`u \smile b` does not depend on the choice of $`u` when $`b` is torsion: two choices
+  differ by the reduction of a rational class $`r`, and $`r \smile b \in H^n(X; \mathbb{Q})` is
+  torsion, hence zero ({forward}`TopCat.singularCup_eq_of_singularCohomologyBockstein_eq`).
 
-The pairing is natural in the space (`TopCat.torsionLinkingPairing_naturality`), and it satisfies
-the **symmetry law** (`TopCat.torsionLinkingPairing_symm`): for torsion classes
-`α ∈ Hᵖ⁺¹(X; ℤ)` and `b ∈ H^(q+1)(X; ℤ)` with `p + q + 1 = n`,
+The pairing is natural in the space ({forward}`TopCat.torsionLinkingPairing_naturality`), and it
+satisfies the *symmetry law* ({forward}`TopCat.torsionLinkingPairing_symm`): for torsion classes
+$`\alpha \in H^{p+1}(X; \mathbb{Z})` and $`b \in H^{q+1}(X; \mathbb{Z})` with $`p + q + 1 = n`,
 
-`L(α, b) = (-1)^((p + 1)(q + 1)) L(b, α)`.
+$`L(\alpha, b) = (-1)^{(p + 1)(q + 1)} L(b, \alpha)`.
 
-Indeed, for Bockstein lifts `β u = α` and `β v = b`, the mixed-coefficient Bockstein identity
-`β u ⌣ v = (-1)^(p + 1) u ⌣ β v` (`TopCat.singularCup_singularCohomologyBockstein_eq_zsmul`, for the
-pairing `ModuleCat.ratAddCircleMul` of `ℚ` with itself) and graded commutativity
-`v ⌣ α = (-1)^((p + 1) q) α ⌣ v` (`TopCat.singularCup_gradedComm`) combine to
-`u ⌣ b = (-1)^((p + 1)(q + 1)) v ⌣ α` in `Hⁿ(X; ℚ/ℤ)`.
+Indeed, for Bockstein lifts $`\beta u = \alpha` and $`\beta v = b`, the mixed-coefficient Bockstein
+identity $`\beta u \smile v = (-1)^{p + 1} u \smile \beta v`
+({name}`TopCat.singularCup_singularCohomologyBockstein_eq_zsmul`, for the pairing
+{name}`ModuleCat.ratAddCircleMul` of $`\mathbb{Q}` with itself) and graded commutativity
+$`v \smile \alpha = (-1)^{(p + 1) q} \alpha \smile v` ({name}`TopCat.singularCup_gradedComm`)
+combine to $`u \smile b = (-1)^{(p + 1)(q + 1)} v \smile \alpha` in
+$`H^n(X; \mathbb{Q}/\mathbb{Z})`.
 
 ## Main definitions and results
 
-* `TopCat.torsionLinkingPairing`: the torsion linking pairing against an integral homology class,
-  with `TopCat.torsionLinkingPairing_apply` its value through any Bockstein lift.
-* `TopCat.exists_singularCohomologyBockstein_eq_of_mem_torsion`: a torsion class of integral
-  cohomology is the Bockstein of a class with values in `ℚ/ℤ`.
-* `TopCat.singularCup_eq_of_singularCohomologyBockstein_eq`: classes with values in `ℚ/ℤ` with the
-  same Bockstein have the same cup product with a torsion integral class.
-* `TopCat.torsionLinkingPairing_naturality`: naturality along continuous maps.
-* `TopCat.torsionLinkingPairing_symm`: the symmetry law.
+* {forward}`TopCat.torsionLinkingPairing`: the torsion linking pairing against an integral homology
+  class, with {forward}`TopCat.torsionLinkingPairing_apply` its value through any Bockstein lift.
+* {forward}`TopCat.exists_singularCohomologyBockstein_eq_of_mem_torsion`: a torsion class of
+  integral cohomology is the Bockstein of a class with values in $`\mathbb{Q}/\mathbb{Z}`.
+* {forward}`TopCat.singularCup_eq_of_singularCohomologyBockstein_eq`: classes with values in
+  $`\mathbb{Q}/\mathbb{Z}` with the same Bockstein have the same cup product with a torsion integral
+  class.
+* {forward}`TopCat.torsionLinkingPairing_naturality`: naturality along continuous maps.
+* {forward}`TopCat.torsionLinkingPairing_symm`: the symmetry law.
 
 ## References
 
-* A. Conway, S. Friedl and G. Herrmann, *Linking forms revisited*, Pure Appl. Math. Q. 12 (2016),
+* A. Conway, S. Friedl and G. Herrmann, _Linking forms revisited_, Pure Appl. Math. Q. 12 (2016),
   Section 2, equation (2.2) and Lemma 2.6.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.E (Bockstein homomorphisms).
 -/
 
@@ -84,8 +95,11 @@ namespace TopCat
 
 variable {X : TopCat.{0}}
 
-/-- **Torsion integral classes are Bocksteins**: a torsion class `α ∈ Hᵖ⁺¹(X; ℤ)` is the Bockstein
-`β u` of a class `u ∈ Hᵖ(X; ℚ/ℤ)`, for the coefficient sequence `0 ⟶ ℤ ⟶ ℚ ⟶ ℚ/ℤ ⟶ 0`. -/
+/-- *Torsion integral classes are Bocksteins*: a torsion class $`\alpha \in H^{p+1}(X; \mathbb{Z})`
+is the Bockstein $`\beta u` of a class $`u \in H^p(X; \mathbb{Q}/\mathbb{Z})`, for the coefficient
+sequence
+$`0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z} \longrightarrow 0`.
+-/
 theorem exists_singularCohomologyBockstein_eq_of_mem_torsion {p : ℕ}
     {α : X.integralCohomology (p + 1)}
     (hα : α ∈ AddCommGroup.torsion (X.integralCohomology (p + 1))) :
@@ -100,9 +114,11 @@ theorem exists_singularCohomologyBockstein_eq_of_mem_torsion {p : ℕ}
       AddSubgroup.mem_comap.1 <|
         AddCommGroup.le_comap_torsion (ModuleCat.Hom.hom _).toAddMonoidHom hα
 
-/-- **The cup product with a torsion class only sees the Bockstein**: if `u, u' ∈ Hᵖ(X; ℚ/ℤ)` have
-the same Bockstein in `Hᵖ⁺¹(X; ℤ)` and `b ∈ H^q(X; ℤ)` is torsion, then `u ⌣ b = u' ⌣ b` in
-`Hⁿ(X; ℚ/ℤ)`, `p + q = n`, the cup products being taken along the action of `ℤ` on `ℚ/ℤ`. -/
+/-- *The cup product with a torsion class only sees the Bockstein*: if
+$`u, u' \in H^p(X; \mathbb{Q}/\mathbb{Z})` have the same Bockstein in $`H^{p+1}(X; \mathbb{Z})` and
+$`b \in H^q(X; \mathbb{Z})` is torsion, then $`u \smile b = u' \smile b` in
+$`H^n(X; \mathbb{Q}/\mathbb{Z})`, $`p + q = n`, the cup products being taken along the action of
+$`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem singularCup_eq_of_singularCohomologyBockstein_eq {p q n : ℕ} (h : p + q = n)
     {u u' : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (AddCircle (1 : ℚ))) p}
@@ -130,8 +146,8 @@ theorem singularCup_eq_of_singularCohomologyBockstein_eq {p q n : ℕ} (h : p + 
     AddSubgroup.mem_comap.1 <| AddCommGroup.le_comap_torsion (X.singularCup ℤ integralCoeffComul
       (ρ_ (ModuleCat.of ℤ ℚ)).hom p q n h r).toAddMonoidHom hb
 
-/-- The value `⟨u ⌣ b, z⟩` of the torsion linking pairing, for the chosen Bockstein lift `u` of
-`α`. -/
+/-- The value $`\langle u \smile b, z\rangle` of the torsion linking pairing, for the chosen
+Bockstein lift $`u` of {lean}`α`. -/
 private def torsionLinkingValue (p q n : ℕ) (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj X)
@@ -157,10 +173,12 @@ private lemma torsionLinkingValue_eq (p q n : ℕ) (h : p + q = n)
   rw [torsionLinkingValue, singularCup_eq_of_singularCohomologyBockstein_eq h (u' := u) _ hb]
   rw [(exists_singularCohomologyBockstein_eq_of_mem_torsion α.property).choose_spec, hu]
 
-/-- **The torsion linking pairing** of the integral cohomology of `X` against an integral homology
-class `z ∈ Hₙ(X; ℤ)`, for `p + q = n`: the biadditive map
-`Tors Hᵖ⁺¹(X; ℤ) × Tors H^q(X; ℤ) ⟶ ℚ/ℤ` sending `(α, b)` to `⟨u ⌣ b, z⟩` for any
-`u ∈ Hᵖ(X; ℚ/ℤ)` whose Bockstein is `α` (`TopCat.torsionLinkingPairing_apply`). -/
+/-- *The torsion linking pairing* of the integral cohomology of {lean}`X` against an integral
+homology class $`z \in H_n(X; \mathbb{Z})`, for $`p + q = n`: the biadditive map
+$`\operatorname{Tors} H^{p+1}(X; \mathbb{Z}) \times \operatorname{Tors} H^q(X; \mathbb{Z}) \longrightarrow \mathbb{Q}/\mathbb{Z}`
+sending $`(\alpha, b)` to $`\langle u \smile b, z\rangle` for any
+$`u \in H^p(X; \mathbb{Q}/\mathbb{Z})` whose Bockstein is $`\alpha`
+({forward}`TopCat.torsionLinkingPairing_apply`). -/
 def torsionLinkingPairing (p q n : ℕ) (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj X) :
@@ -181,8 +199,9 @@ def torsionLinkingPairing (p q n : ℕ) (h : p + q = n)
         torsionLinkingValue_eq p q n h z α' b.property u' hu']
       simp only [map_add, ModuleCat.hom_add, LinearMap.add_apply])
 
-/-- **The value of the torsion linking pairing**: if `u ∈ Hᵖ(X; ℚ/ℤ)` has Bockstein `α`, then the
-torsion linking pairing of `α` and `b` against `z` is `⟨u ⌣ b, z⟩`. -/
+/-- *The value of the torsion linking pairing*: if $`u \in H^p(X; \mathbb{Q}/\mathbb{Z})` has
+Bockstein {lean}`α`, then the torsion linking pairing of {lean}`α` and {lean}`b` against {lean}`z`
+is $`\langle u \smile b, z\rangle`. -/
 theorem torsionLinkingPairing_apply (p q n : ℕ) (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj X)
@@ -197,8 +216,9 @@ theorem torsionLinkingPairing_apply (p q n : ℕ) (h : p + q = n)
         (ρ_ (ModuleCat.of ℤ (AddCircle (1 : ℚ)))).hom p q n h u b)).hom z :=
   torsionLinkingValue_eq p q n h z α b.property u hu
 
-/-- **Naturality of the torsion linking pairing**: for a continuous map `f : X ⟶ Y`, the pairing
-of the pullbacks `f^* α` and `f^* b` against `z` is the pairing of `α` and `b` against `f_* z`. -/
+/-- *Naturality of the torsion linking pairing*: for a continuous map $`f : X \longrightarrow Y`,
+the pairing of the pullbacks $`f^* \alpha` and $`f^* b` against {lean}`z` is the pairing of
+{lean}`α` and {lean}`b` against $`f_* z`. -/
 theorem torsionLinkingPairing_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (p q n : ℕ) (h : p + q = n)
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj X)
@@ -227,10 +247,11 @@ theorem torsionLinkingPairing_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (p q n :
       p q n h u (b : Y.integralCohomology q))).trans ?_
   rw [singularKronecker_naturality, ModuleCat.hom_comp, LinearMap.comp_apply]
 
-/-- **Symmetry of the torsion linking pairing**: for torsion classes `α ∈ Hᵖ⁺¹(X; ℤ)` and
-`b ∈ H^(q+1)(X; ℤ)` and an integral homology class `z ∈ Hₙ(X; ℤ)`, `n = p + q + 1`,
+/-- *Symmetry of the torsion linking pairing*: for torsion classes
+$`\alpha \in H^{p+1}(X; \mathbb{Z})` and $`b \in H^{q+1}(X; \mathbb{Z})` and an integral homology
+class $`z \in H_n(X; \mathbb{Z})`, $`n = p + q + 1`,
 
-`L(α, b) = (-1)^((p + 1)(q + 1)) L(b, α)`. -/
+$`L(\alpha, b) = (-1)^{(p + 1)(q + 1)} L(b, \alpha)`. -/
 theorem torsionLinkingPairing_symm (p q n : ℕ) (h : p + (q + 1) = n)
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj
       (ModuleCat.of ℤ (ULift.{0} ℤ))).obj X)

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.EilenbergMacLane
 public import TauCeti.Topology.Category.BasedTopologicalSpace
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict functoriality of Milnor's classifying spaces
@@ -19,34 +22,38 @@ base points and respect identity homomorphisms and composition as equalities of 
 maps. The total-space maps are equivariant, so the orbit projections commute with the induced
 maps.
 
-The representative formula `MonoidHom.classifyingSpaceMap_proj` characterizes the induced map
-without unfolding the orbit space. Together with `classifyingSpace_continuousMap_ext`, it
+The representative formula {forward}`MonoidHom.classifyingSpaceMap_proj` characterizes the induced
+map without unfolding the orbit space. Together with
+{name (full := TauCeti.classifyingSpace_continuousMap_ext)}`classifyingSpace_continuousMap_ext`, it
 also lets callers prove identities of induced maps on representatives.
 
-Under the identifications `classifyingSpaceFundamentalGroupMulEquiv` of the fundamental groups
-of the classifying spaces with the groups themselves, the map induced on fundamental groups is
-the original homomorphism.
+Under the identifications {forward_lean (ns := TauCeti)}`classifyingSpaceFundamentalGroupMulEquiv`
+of the fundamental groups of the classifying spaces with the groups themselves, the map induced on
+fundamental groups is the original homomorphism.
 
 The strictly functorial maps make the classifying space, with its base point, a functor
-`TauCeti.classifyingSpaceFunctor : GrpCat ⥤ BasedTopologicalSpace` to based spaces.
+{forward}`TauCeti.classifyingSpaceFunctor` from {name}`GrpCat` to based spaces
+({name (full := TauCeti.BasedTopologicalSpace)}`BasedTopologicalSpace`).
 
 ## Main definitions
 
-* `MonoidHom.classifyingSpaceMap`: the continuous map induced by a group homomorphism.
-* `TauCeti.classifyingSpaceFunctor`: Milnor's classifying space as a functor to based spaces.
+* {forward}`MonoidHom.classifyingSpaceMap`: the continuous map induced by a group homomorphism.
+* {forward}`TauCeti.classifyingSpaceFunctor`: Milnor's classifying space as a functor to based
+  spaces.
 
 ## Main results
 
-* `MonoidHom.classifyingSpaceMap_proj`: compatibility with the orbit projections.
-* `MonoidHom.classifyingSpaceMap_basepoint`: preservation of the chosen base points.
-* `MonoidHom.classifyingSpaceMap_id`, `MonoidHom.classifyingSpaceMap_comp`: strict functor laws.
-* `MonoidHom.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq`: the induced map on fundamental
-  groups is the original homomorphism.
+* {forward}`MonoidHom.classifyingSpaceMap_proj`: compatibility with the orbit projections.
+* {forward}`MonoidHom.classifyingSpaceMap_basepoint`: preservation of the chosen base points.
+* {forward}`MonoidHom.classifyingSpaceMap_id`, {forward}`MonoidHom.classifyingSpaceMap_comp`: strict
+  functor laws.
+* {forward}`MonoidHom.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq`: the induced map on
+  fundamental groups is the original homomorphism.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B.
 -/
 
 public section
@@ -99,10 +106,10 @@ theorem classifyingSpaceMap_comp (ψ : H →* K) (φ : G →* H) :
   intro x
   simp
 
-/-- **The induced map on fundamental groups is the homomorphism itself.** Under the
-identifications `classifyingSpaceFundamentalGroupMulEquiv` of the fundamental groups of the
-classifying spaces with `G` and `H`, the map induced by `φ.classifyingSpaceMap` on fundamental
-groups at the base points is `φ`. -/
+/-- *The induced map on fundamental groups is the homomorphism itself.* Under the identifications
+{name}`classifyingSpaceFundamentalGroupMulEquiv` of the fundamental groups of the classifying spaces
+with {lean}`G` and {lean}`H`, the map induced by {lean}`φ.classifyingSpaceMap` on fundamental groups
+at the base points is {lean}`φ`. -/
 @[simp]
 theorem classifyingSpaceFundamentalGroupMulEquiv_mapOfEq (φ : G →* H)
     (γ : FundamentalGroup (classifyingSpace G) (classifyingSpaceBasepoint G)) :
@@ -128,9 +135,9 @@ open CategoryTheory
 
 universe u
 
-/-- **Milnor's classifying space as a functor to based spaces.** A group goes to
-`classifyingSpace G` with its base point, and a homomorphism to the strictly functorial map
-`MonoidHom.classifyingSpaceMap`. -/
+/-- *Milnor's classifying space as a functor to based spaces.* A group goes to
+$`\operatorname{classifyingSpace}(G)` with its base point, and a homomorphism to the strictly
+functorial map {name}`MonoidHom.classifyingSpaceMap`. -/
 @[expose] def classifyingSpaceFunctor : GrpCat.{u} ⥤ BasedTopologicalSpace.{u} where
   obj G := ⟨classifyingSpace G, classifyingSpaceBasepoint G⟩
   map φ := ⟨φ.hom.classifyingSpaceMap, φ.hom.classifyingSpaceMap_basepoint⟩

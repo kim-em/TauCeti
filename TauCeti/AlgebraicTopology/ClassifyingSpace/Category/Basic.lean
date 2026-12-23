@@ -8,42 +8,49 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Edge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classifying space of a small category
 
-The classifying space `BC` of a category `C` is the geometric realization of its nerve,
-`TauCeti.CategoryTheory.classifyingSpace C = |nerve C|`, and a functor `F : C ⥤ D` induces the
-realization `BF = |nerveMap F|` (`CategoryTheory.Functor.classifyingSpaceMap`). Both are
-abbreviations, so that the API of geometric realizations of simplicial sets applies to them
-directly; together they form the functor `nerveFunctor ⋙ SSet.toTop`
-(`TauCeti.CategoryTheory.classifyingSpaceFunctor`). If the objects of `C` live in `Type u` and its
-morphisms in `Type v`, then `BC` lives in `TopCat.{max u v}`; categories in other universes are
-compared after an explicit `ULift` or `AsSmall`.
+The classifying space $`BC` of a category $`C` is the geometric realization of its nerve,
+{forward}`TauCeti.CategoryTheory.classifyingSpace` of $`C`, that is $`|\operatorname{nerve}(C)|`,
+and a functor $`F : C \to D` induces the realization $`BF = |\operatorname{nerveMap}(F)|`
+({forward}`CategoryTheory.Functor.classifyingSpaceMap`). Both are abbreviations, so that the API of
+geometric realizations of simplicial sets applies to them directly; together they form the functor
+{forward_lean (ns := CategoryTheory)}`nerveFunctor ⋙ SSet.toTop`
+({forward}`TauCeti.CategoryTheory.classifyingSpaceFunctor`). If the objects of $`C` live in
+{forward_lean}`Type u` and its morphisms in {forward_lean}`Type v`, then $`BC` lives in
+{forward_lean}`TopCat.{max u v}`; categories in other universes are compared after an explicit
+{name}`ULift` or {forward_lean (ns := CategoryTheory.Functor)}`AsSmall`.
 
-An object `X` gives a vertex `[X]` of `BC` (`TauCeti.CategoryTheory.classifyingSpace.vertex`), and
-an arrow `f : X ⟶ Y` an edge path from `[X]` to `[Y]`
-(`TauCeti.CategoryTheory.classifyingSpace.edge`), the path traced by the `1`-simplex `f` of the
-nerve. These satisfy:
+An object $`X` gives a vertex $`[X]` of $`BC`
+({forward}`TauCeti.CategoryTheory.classifyingSpace.vertex`), and an arrow $`f : X \longrightarrow Y`
+an edge path from $`[X]` to $`[Y]` ({forward}`TauCeti.CategoryTheory.classifyingSpace.edge`), the
+path traced by the $`1`-simplex $`f` of the nerve. These satisfy:
 
-* `edge (𝟙 X)` is the constant path (`TauCeti.CategoryTheory.classifyingSpace.edge_id`);
-* `edge f` followed by `edge g` is homotopic rel endpoints to `edge (f ≫ g)`, through the realized
-  `2`-simplex `(f, g)` of the nerve
-  (`TauCeti.CategoryTheory.classifyingSpace.edge_trans_homotopic`);
-* `BF [X] = [F X]`, and `BF` carries `edge f` to `edge (F.map f)`
-  (`CategoryTheory.Functor.classifyingSpaceMap_vertex`,
-  `TauCeti.CategoryTheory.classifyingSpace.map_edge`).
+* $`\operatorname{edge}(\mathbb{1}_X)` is the constant path
+  ({forward}`TauCeti.CategoryTheory.classifyingSpace.edge_id`);
+* $`\operatorname{edge}(f)` followed by $`\operatorname{edge}(g)` is homotopic rel endpoints to
+  $`\operatorname{edge}(f \gg g)`, through the realized $`2`-simplex $`(f, g)` of the nerve
+  ({forward}`TauCeti.CategoryTheory.classifyingSpace.edge_trans_homotopic`);
+* $`BF([X]) = [F(X)]`, and $`BF` carries $`\operatorname{edge}(f)` to $`\operatorname{edge}(F(f))`
+  ({forward}`CategoryTheory.Functor.classifyingSpaceMap_vertex`,
+  {forward}`TauCeti.CategoryTheory.classifyingSpace.map_edge`).
 
-Hence vertices and edge classes form a functor `C ⥤ πₓ BC` to the fundamental groupoid
-(`TauCeti.CategoryTheory.classifyingSpace.toFundamentalGroupoid`). Every point of `BC` is joined by
-a path to a vertex (`TauCeti.CategoryTheory.classifyingSpace.exists_joined_vertex`); in particular
-the classifying space of an empty category is empty, while that of a category with at most one
-object and at most one arrow between any two objects has at most one point.
+Hence vertices and edge classes form a functor $`C \to \pi_x BC` to the fundamental groupoid
+({forward}`TauCeti.CategoryTheory.classifyingSpace.toFundamentalGroupoid`). Every point of $`BC` is
+joined by a path to a vertex
+({forward}`TauCeti.CategoryTheory.classifyingSpace.exists_joined_vertex`); in particular the
+classifying space of an empty category is empty, while that of a category with at most one object
+and at most one arrow between any two objects has at most one point.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 89.
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, Characterization 3.1,
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 89.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, Characterization 3.1,
   Recipe 3.1.1 and Definition 3.1.4.
 -/
 
@@ -57,12 +64,13 @@ namespace TauCeti.CategoryTheory
 
 variable (C : Type u) [Category.{v} C]
 
-/-- The classifying space `BC` of a category `C`: the geometric realization `|nerve C|` of its
-nerve. -/
+/-- The classifying space $`BC` of a category {lean}`C`: the geometric realization {lean}`|nerve C|`
+of its nerve. -/
 noncomputable abbrev classifyingSpace : TopCat.{max u v} :=
   SSet.toTop.obj (nerve C)
 
-/-- The classifying-space functor `Cat ⥤ TopCat`: the nerve followed by geometric realization. -/
+/-- The classifying-space functor {lean}`Cat ⥤ TopCat`: the nerve followed by geometric realization.
+-/
 noncomputable abbrev classifyingSpaceFunctor : Cat.{v, u} ⥤ TopCat.{max u v} :=
   nerveFunctor ⋙ SSet.toTop
 
@@ -74,8 +82,8 @@ open TauCeti.CategoryTheory
 
 variable {C D E : Type u} [Category.{v} C] [Category.{v} D] [Category.{v} E]
 
-/-- The map `BF : BC ⟶ BD` of classifying spaces induced by a functor `F : C ⥤ D`: the geometric
-realization of the map of nerves `nerveMap F`. -/
+/-- The map $`BF : BC \to BD` of classifying spaces induced by a functor {lean}`F : C ⥤ D`: the
+geometric realization of the map of nerves {lean}`nerveMap F`. -/
 noncomputable abbrev classifyingSpaceMap (F : C ⥤ D) : classifyingSpace C ⟶ classifyingSpace D :=
   SSet.toTop.map (nerveMap F)
 
@@ -107,13 +115,13 @@ namespace classifyingSpace
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The vertex `[X]` of the classifying space given by an object `X`: the point of the
-`0`-simplex `X` of the nerve. -/
+/-- The vertex $`[X]` of the classifying space given by an object {lean}`X`: the point of the
+$`0`-simplex {lean}`X` of the nerve. -/
 noncomputable abbrev vertex (X : C) : classifyingSpace C :=
   SSet.toTopPoint (nerveEquiv.symm X)
 
-/-- The edge path from `[X]` to `[Y]` in the classifying space given by an arrow `f : X ⟶ Y`: the
-path traced by the `1`-simplex `f` of the nerve. -/
+/-- The edge path from $`[X]` to $`[Y]` in the classifying space given by an arrow
+$`f : X \longrightarrow Y`: the path traced by the $`1`-simplex {lean}`f` of the nerve. -/
 noncomputable def edge {X Y : C} (f : X ⟶ Y) : Path (vertex X) (vertex Y) :=
   (nerve.edgeMk f).toTopPath
 
@@ -127,8 +135,8 @@ lemma edge_id (X : C) : edge (𝟙 X) = Path.refl (vertex X) := by
   rw [edge_eq_toTopPath, nerve.edgeMk_id]
   exact SSet.Edge.toTopPath_id _
 
-/-- The edge path of `f` followed by the edge path of `g` is homotopic rel endpoints to the edge
-path of `f ≫ g`. -/
+/-- The edge path of {lean}`f` followed by the edge path of {lean}`g` is homotopic rel endpoints to
+the edge path of $`f \gg g`. -/
 theorem edge_trans_homotopic {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     ((edge f).trans (edge g)).Homotopic (edge (f ≫ g)) :=
   SSet.Edge.CompStruct.toTopPath_trans_homotopic
@@ -164,7 +172,7 @@ open TauCeti.CategoryTheory classifyingSpace
 
 variable {C D : Type u} [Category.{v} C] [Category.{v} D]
 
-/-- The classifying space of a functor `F` sends the vertex `[X]` to the vertex `[F X]`. -/
+/-- The classifying space of a functor {lean}`F` sends the vertex $`[X]` to the vertex $`[F(X)]`. -/
 @[simp]
 lemma classifyingSpaceMap_vertex (F : C ⥤ D) (X : C) :
     F.classifyingSpaceMap (vertex X) = vertex (F.obj X) :=
@@ -177,9 +185,9 @@ namespace TauCeti.CategoryTheory.classifyingSpace
 
 variable {C D : Type u} [Category.{v} C] [Category.{v} D]
 
-/-- The classifying space of a functor `F` carries the edge path of an arrow `f` to the edge path
-of `F.map f`, after identifying the images of the endpoints with the vertices of their images
-(`CategoryTheory.Functor.classifyingSpaceMap_vertex`). -/
+/-- The classifying space of a functor {lean}`F` carries the edge path of an arrow {lean}`f` to the
+edge path of {lean}`F.map f`, after identifying the images of the endpoints with the vertices of
+their images ({name}`CategoryTheory.Functor.classifyingSpaceMap_vertex`). -/
 lemma map_edge (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) :
     (edge f).map F.classifyingSpaceMap.hom.continuous =
       (edge (F.map f)).cast (F.classifyingSpaceMap_vertex X) (F.classifyingSpaceMap_vertex Y) := by

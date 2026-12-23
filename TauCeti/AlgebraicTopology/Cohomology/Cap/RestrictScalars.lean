@@ -8,58 +8,67 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products under a change of coefficient ring
 
-Let `f : R →+* k` be a homomorphism of commutative rings and write `G` for restriction of scalars
-`ModuleCat k ⥤ ModuleCat R` along `f`. Given a map `c : T ⟶ G k` from an `R`-module `T`, singular
-chains over `R` with coefficients in `T` map to singular chains over `k`
-(`TopCat.restrictScalarsChainMap`, `TopCat.restrictScalarsHomologyMap`). Dually, a `k`-valued
-cochain `φ` over `k` restricts to a cochain over `R` with values in `G k`, `σ ⊗ t ↦ φ(σ) c t`
-(`TopCat.restrictScalarsCochainMap`). On cohomology this gives
+Let $`f : R \to k` be a homomorphism of commutative rings and write $`G` for restriction of scalars
+from $`k`-modules to $`R`-modules along $`f`. Given a map $`c : T \longrightarrow G k` from an
+$`R`-module $`T`, singular chains over $`R` with coefficients in $`T` map to singular chains over
+$`k` ({name}`TopCat.restrictScalarsChainMap`, {name}`TopCat.restrictScalarsHomologyMap`). Dually, a
+$`k`-valued cochain $`\varphi` over $`k` restricts to a cochain over $`R` with values in $`G(k)`,
+$`\sigma \otimes t \mapsto \varphi(\sigma) c t` ({forward}`TopCat.restrictScalarsCochainMap`). On
+cohomology this gives
 
-`TopCat.restrictScalarsCohomologyMap : G Hᵖ(X; k) ⟶ Hᵖ(X; T, G k)`,
+{forward}`TopCat.restrictScalarsCohomologyMap`
+$`\colon G\,H^p(X; k) \longrightarrow H^p(X; T, G(k))`,
 
-where the cohomology on the right is computed from chains over `R` with coefficients in `T` and
-cochain values in `G k`. Unlike `TauCeti.singularCohomologyIntegralIso`, which compares the
-cohomologies of chains over `k` and over `ℤ` as abelian groups, the cohomology over `k` here keeps
-its `k`-linear structure, so that it is the source of `TopCat.singularCapLinearMap`. The
-comparison is natural in the space (`TopCat.restrictScalarsCohomologyMap_naturality`), so it
-carries classes pulled back along a continuous map to pulled-back classes.
+where the cohomology on the right is computed from chains over $`R` with coefficients in $`T` and
+cochain values in $`G(k)`. Unlike
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.IntegralComparison")}`TauCeti.singularCohomologyIntegralIso`,
+which compares the cohomologies of chains over $`k` and over $`\mathbb{Z}` as abelian groups, the
+cohomology over $`k` here keeps its $`k`-linear structure, so that it is the source of
+{name}`TopCat.singularCapLinearMap`. The comparison is natural in the space
+({forward}`TopCat.restrictScalarsCohomologyMap_naturality`), so it carries classes pulled back along
+a continuous map to pulled-back classes.
 
 The main result is that the cap product is compatible with these maps
-(`TopCat.restrictScalarsHomologyMap_comp_map_singularCap`): for `x ∈ Hₙ(X; T)` and
-`α ∈ Hᵖ(X; k)`,
+({forward}`TopCat.restrictScalarsHomologyMap_comp_map_singularCap`): for $`x \in H_n(X; T)` and
+$`\alpha \in H^p(X; k)`,
 
-`f_*(x) ⌢ α = f_*(x ⌢ f^*α)`,
+$`f_*(x) \frown \alpha = f_*(x \frown f^*\alpha)`,
 
-where on the left the cap product is over `k` along the unitors of `k`, and on the right it is
-over `R` along the right unitors of `T` and of `G k`. At the chain level both sides send a
-simplex `σ` with coefficient `t` to its back face with coefficient `φ(front face of σ) c t`
-(`TopCat.restrictScalarsChainMap_f_comp_map_capChain`).
+where on the left the cap product is over $`k` along the unitors of $`k`, and on the right it is
+over $`R` along the right unitors of $`T` and of $`G(k)`. At the chain level both sides send a
+simplex $`\sigma` with coefficient $`t` to its back face with coefficient
+$`\varphi(\text{front face of } \sigma)\, c(t)`
+({forward}`TopCat.restrictScalarsChainMap_f_comp_map_capChain`).
 
-For `T = ULift R` and `c` the map `x ↦ f x.down` (`ModuleCat.uliftUnitToRestrictScalars`), a
-cochain over `k` is determined by its values on simplices, and so is a cochain over `R` on chains
-with coefficients in `ULift R`; hence the cochain comparison and the cohomology comparison are
-isomorphisms (`TopCat.bijective_restrictScalarsCochainMap_f`). With the compatibility of cap
-products, this transports Poincaré duality from integral chains to chains over any commutative
-ring.
+For {forward_lean}`T = ULift R` and $`c` the map $`x \mapsto f(\operatorname{down}(x))`
+({name}`ModuleCat.uliftUnitToRestrictScalars`), a cochain over $`k` is determined by its values on
+simplices, and so is a cochain over $`R` on chains with coefficients in {forward_lean}`ULift R`;
+hence the cochain comparison and the cohomology comparison are isomorphisms
+({forward}`TopCat.bijective_restrictScalarsCochainMap_f`). With the compatibility of cap products,
+this transports Poincaré duality from integral chains to chains over any commutative ring.
 
 ## Main definitions and results
 
-* `TopCat.restrictScalarsCochainMap`, `TopCat.restrictScalarsCohomologyMap`: the comparison of
-  cochains and of cohomology.
-* `TopCat.restrictScalarsCohomologyMap_naturality`: the cohomology comparison is natural in the
-  space.
-* `TopCat.restrictScalarsHomologyMap_comp_map_singularCap`: the cap product commutes with the
-  comparisons.
-* `TopCat.bijective_restrictScalarsCochainMap_f`: for `ULift R` and the map induced by `f`, the
-  cochain comparison is bijective in each degree, so the cohomology comparison is an isomorphism.
+* {forward}`TopCat.restrictScalarsCochainMap`, {forward}`TopCat.restrictScalarsCohomologyMap`: the
+  comparison of cochains and of cohomology.
+* {forward}`TopCat.restrictScalarsCohomologyMap_naturality`: the cohomology comparison is natural in
+  the space.
+* {forward}`TopCat.restrictScalarsHomologyMap_comp_map_singularCap`: the cap product commutes with
+  the comparisons.
+* {forward}`TopCat.bijective_restrictScalarsCochainMap_f`: for {forward_lean}`ULift R` and the map
+  induced by $`f`, the cochain comparison is bijective in each degree, so the cohomology comparison
+  is an isomorphism.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (cap products) and Section 3.A (change of coefficients).
 -/
 
@@ -78,8 +87,9 @@ variable (X : TopCat.{w}) {R k : Type w} [CommRing R] [CommRing k] (f : R →+* 
 
 /-! ### Cochains and cohomology -/
 
-/-- The cochain map restricting a `k`-valued cochain over `k` to a cochain over `R` with
-coefficients in `T`: it precomposes with `TopCat.restrictScalarsChainMap`. -/
+/-- The cochain map restricting a {lean}`k`-valued cochain over {lean}`k` to a cochain over
+{lean}`R` with coefficients in {lean}`T`: it precomposes with
+{name}`TopCat.restrictScalarsChainMap`. -/
 def restrictScalarsCochainMap :
     ((ModuleCat.restrictScalars f).mapHomologicalComplex _).obj
         (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))) ⟶
@@ -114,9 +124,9 @@ lemma restrictScalarsCochainMap_f_apply (p : ℕ)
       (X.restrictScalarsChainMap f c).f p ≫ (ModuleCat.restrictScalars f).map φ :=
   (rfl)
 
-/-- The comparison `G Hᵖ(X; k) ⟶ Hᵖ(X; T, G k)`: the identification of the restriction of the
-cohomology with the cohomology of the restricted complex, followed by the map induced by
-`TopCat.restrictScalarsCochainMap`. -/
+/-- The comparison $`G(H^p(X; k)) \longrightarrow H^p(X; T, G(k))`: the identification of the
+restriction of the cohomology with the cohomology of the restricted complex, followed by the map
+induced by {name}`TopCat.restrictScalarsCochainMap`. -/
 def restrictScalarsCohomologyMap (p : ℕ) :
     (ModuleCat.restrictScalars f).obj
         (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p) ⟶
@@ -124,8 +134,8 @@ def restrictScalarsCohomologyMap (p : ℕ) :
   ((ModuleCat.restrictScalars f).mapHomologicalComplexCompHomologyFunctorIso _ p).inv.app _ ≫
     homologyMap (X.restrictScalarsCochainMap f c) p
 
-/-- The cohomology comparison on the class of a cocycle `φ` is the class of the restricted cocycle
-`f^* φ`. -/
+/-- The cohomology comparison on the class of a cocycle $`\varphi` is the class of the restricted
+cocycle $`f^* \varphi`. -/
 @[reassoc]
 lemma map_homologyπ_restrictScalarsCohomologyMap (p : ℕ) :
     (ModuleCat.restrictScalars f).map
@@ -140,8 +150,8 @@ lemma map_homologyπ_restrictScalarsCohomologyMap (p : ℕ) :
     Functor.map_homologyπ_comp_mapHomologicalComplexCompHomologyFunctorIso_inv_app_assoc,
     homologyπ_naturality]
 
-/-- The cocycle representing the comparison of the class of a cocycle `φ` is the restriction
-`f^* φ` of the cochain underlying `φ`. -/
+/-- The cocycle representing the comparison of the class of a cocycle {lean}`φ` is the restriction
+$`f^* \varphi` of the cochain underlying {lean}`φ`. -/
 lemma iCycles_cyclesMap_restrictScalarsCochainMap (p : ℕ)
     (φ : (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))).cycles p) :
     (X.singularCochainComplex T R ((ModuleCat.restrictScalars f).obj
@@ -165,8 +175,9 @@ lemma iCycles_cyclesMap_restrictScalarsCochainMap (p : ℕ)
       (congrArg _ ((ConcreteCategory.comp_apply _ _ _).symm.trans h₂))
 
 variable {X} in
-/-- **The cochain comparison is natural in the space**: for a continuous map `g : X ⟶ Y`, the
-comparison of cochains commutes with the cochain maps induced by `g` on both sides. -/
+/-- *The cochain comparison is natural in the space*: for a continuous map
+$`g : X \longrightarrow Y`, the comparison of cochains commutes with the cochain maps induced by
+{lean}`g` on both sides. -/
 @[reassoc]
 lemma restrictScalarsCochainMap_naturality {Y : TopCat.{w}} (g : X ⟶ Y) :
     ((ModuleCat.restrictScalars f).mapHomologicalComplex _).map
@@ -187,8 +198,9 @@ lemma restrictScalarsCochainMap_naturality {Y : TopCat.{w}} (g : X ⟶ Y) :
   exact key φ
 
 variable {X} in
-/-- **The cohomology comparison is natural in the space**: for a continuous map `g : X ⟶ Y`, the
-comparison `G Hᵖ(-; k) ⟶ Hᵖ(-; T, G k)` commutes with the maps `g^*` on both sides. -/
+/-- *The cohomology comparison is natural in the space*: for a continuous map
+$`g : X \longrightarrow Y`, the comparison $`G(H^p(-; k)) \longrightarrow H^p(-; T, G(k))` commutes
+with the maps $`g^*` on both sides. -/
 @[reassoc]
 lemma restrictScalarsCohomologyMap_naturality {Y : TopCat.{w}} (g : X ⟶ Y) (p : ℕ) :
     (ModuleCat.restrictScalars f).map (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{w} k))
@@ -203,9 +215,9 @@ lemma restrictScalarsCohomologyMap_naturality {Y : TopCat.{w}} (g : X ⟶ Y) (p 
 
 /-! ### Compatibility with cap products -/
 
-/-- **Cap products of chains under a change of coefficient ring**: capping the chain comparison
-of a chain with a cochain `φ` over `k` is the chain comparison of the cap product, over `R`, of the
-chain with the restriction `f^* φ` of `φ`. -/
+/-- *Cap products of chains under a change of coefficient ring*: capping the chain comparison of a
+chain with a cochain {lean}`φ` over {lean}`k` is the chain comparison of the cap product, over
+{lean}`R`, of the chain with the restriction $`f^* \varphi` of {lean}`φ`. -/
 lemma restrictScalarsChainMap_f_comp_map_capChain (p q n : ℕ) (h : p + q = n)
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k)) :
     (X.restrictScalarsChainMap f c).f n ≫
@@ -229,8 +241,8 @@ lemma restrictScalarsChainMap_f_comp_map_capChain (p q n : ℕ) (h : p + q = n)
     ← rightUnitor_inv_naturality_assoc, Iso.inv_hom_id_assoc]
   simp
 
-/-- The chain-level compatibility on cycles: capping the comparison of a cycle with a cocycle `φ`
-is the comparison of the cap product with the restricted cocycle `w`. -/
+/-- The chain-level compatibility on cycles: capping the comparison of a cycle with a cocycle
+{lean}`φ` is the comparison of the cap product with the restricted cocycle {lean}`w`. -/
 private lemma cyclesMap_restrictScalarsChainMap_comp_map_capCycles (p q n : ℕ) (h : p + q = n)
     (φ : (X.singularCochainComplex (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k))).cycles p)
     (w : (X.singularCochainComplex T R ((ModuleCat.restrictScalars f).obj
@@ -271,10 +283,12 @@ private lemma cyclesMap_restrictScalarsChainMap_comp_map_capCycles (p q n : ℕ)
     (Category.assoc _ _ _).trans ?_
   rw [hw]
 
-/-- **The cap product under a change of coefficient ring**, `f_*(x) ⌢ α = f_*(x ⌢ f^*α)`: for a
-class `x ∈ Hₙ(X; T)` and `α ∈ Hᵖ(X; k)`, capping the comparison of `x` in `Hₙ(X; k)` with `α`,
-over `k` along the unitors of `k`, is the comparison of the cap product of `x` with the restricted
-class `f^*α ∈ Hᵖ(X; T, G k)`, over `R` along the right unitors of `T` and `G k`. -/
+/-- *The cap product under a change of coefficient ring*,
+$`f_*(x) \frown \alpha = f_*(x \frown f^*\alpha)`: for a class $`x \in H_n(X; T)` and
+$`\alpha \in H^p(X; k)`, capping the comparison of $`x` in $`H_n(X; k)` with {lean}`α`, over
+{lean}`k` along the unitors of {lean}`k`, is the comparison of the cap product of $`x` with the
+restricted class $`f^*\alpha \in H^p(X; T, G(k))`, over {lean}`R` along the right unitors of
+{lean}`T` and $`G(k)`. -/
 theorem restrictScalarsHomologyMap_comp_map_singularCap (p q n : ℕ) (h : p + q = n)
     (α : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p) :
     X.restrictScalarsHomologyMap f c n ≫ (ModuleCat.restrictScalars f).map
@@ -313,11 +327,11 @@ theorem restrictScalarsHomologyMap_comp_map_singularCap (p q n : ℕ) (h : p + q
     (congrArg (_ ≫ ·) (X.homologyπ_restrictScalarsHomologyMap f (𝟙 _) q).symm).trans <|
     (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) hR.symm).trans <| Category.assoc _ _ _
 
-/-! ### The comparison for `ULift R` -/
+/-! ### The comparison for {forward_lean}`ULift R` -/
 
 variable {X} in
-/-- The restriction of a cochain `φ` over `k` along `ULift R → k` takes the value `φ(σ)` on the
-simplex `σ` with coefficient `⟨1⟩`. -/
+/-- The restriction of a cochain {lean}`φ` over {lean}`k` along {lean}`ULift R → k` takes the value
+$`\varphi(\sigma)` on the simplex {lean}`σ` with coefficient $`\langle1\rangle`. -/
 private lemma restrictScalarsChainMap_uliftUnit_comp_map_apply {p : ℕ}
     (φ : ((toSSet.obj X).chainComplex (𝟙_ (ModuleCat.{w} k))).X p ⟶ 𝟙_ (ModuleCat.{w} k))
     (σ : (toSSet.obj X) _⦋p⦌) :
@@ -333,9 +347,10 @@ private lemma restrictScalarsChainMap_uliftUnit_comp_map_apply {p : ℕ}
   exact congrArg (fun x : k ↦ φ ((toSSet.obj X).ιChainComplex (R := 𝟙_ (ModuleCat.{w} k)) σ x))
     ((ModuleCat.uliftUnitToRestrictScalars_apply f ⟨1⟩).trans (map_one f))
 
-/-- **Cochains over `k` are cochains over `R` on `ULift R`-chains**: restricting `k`-valued
-cochains over `k` along `ULift R → k`, `x ↦ f x.down`, is bijective in every degree. Both kinds of
-cochains are determined by their values on simplices. -/
+/-- *Cochains over {lean}`k` are cochains over {lean}`R` on {lean}`ULift R`-chains*: restricting
+{lean}`k`-valued cochains over {lean}`k` along {lean}`ULift R → k`,
+$`x \mapsto f(\operatorname{down}(x))`, is bijective in every degree. Both kinds of cochains are
+determined by their values on simplices. -/
 theorem bijective_restrictScalarsCochainMap_f (p : ℕ) :
     Function.Bijective
       ((X.restrictScalarsCochainMap f (ModuleCat.uliftUnitToRestrictScalars f)).f p) := by
@@ -372,14 +387,14 @@ theorem bijective_restrictScalarsCochainMap_f (p : ℕ) :
     funext (X.restrictScalarsCochainMap_f_apply f _ p)]
   exact key
 
-/-- The cochain comparison along `ULift R → k` is an isomorphism of cochain complexes. -/
+/-- The cochain comparison along {lean}`ULift R → k` is an isomorphism of cochain complexes. -/
 instance : IsIso (X.restrictScalarsCochainMap f (ModuleCat.uliftUnitToRestrictScalars f)) :=
   have (p : ℕ) :
       IsIso ((X.restrictScalarsCochainMap f (ModuleCat.uliftUnitToRestrictScalars f)).f p) :=
     (ConcreteCategory.isIso_iff_bijective _).2 (X.bijective_restrictScalarsCochainMap_f f p)
   HomologicalComplex.Hom.isIso_of_components _
 
-/-- The cohomology comparison along `ULift R → k` is an isomorphism. -/
+/-- The cohomology comparison along {lean}`ULift R → k` is an isomorphism. -/
 instance (p : ℕ) :
     IsIso (X.restrictScalarsCohomologyMap f (ModuleCat.uliftUnitToRestrictScalars f) p) :=
   IsIso.comp_isIso'

@@ -7,48 +7,58 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.AddCircle
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Cap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Capping `[ℝ / pℤ] × y` with a class pulled back from `Y`
+# Capping $`[\mathbb{R} / p\mathbb{Z}] \times y` with a class pulled back from $`Y`
 
-Let `Y` be a space and `X = (ℝ / pℤ) × Y`, with integral singular homology and cohomology. For the
-circuit class `[ℝ / pℤ] = AddCircle.fundamentalClass p` and a class `y ∈ H_{j+q}(Y; ℤ)`, the
-homology cross product `[ℝ / pℤ] × y` lies in `H_{j+q+1}(X; ℤ)`. This file computes its cap
-product with the pull-back `pr₂^* ψ` of a class `ψ ∈ Hʲ(Y; ℤ)`:
+Let $`Y` be a space and $`X = (\mathbb{R} / p\mathbb{Z}) \times Y`, with integral singular homology
+and cohomology. For the circuit class $`[\mathbb{R} / p\mathbb{Z}]`, which is
+{name}`AddCircle.fundamentalClass` at $`p` and a class $`y \in H_{j+q}(Y; \mathbb{Z})`, the homology
+cross product $`[\mathbb{R} / p\mathbb{Z}] \times y` lies in $`H_{j+q+1}(X; \mathbb{Z})`. This file
+computes its cap product with the pull-back $`\operatorname{pr}_2^* \psi` of a class
+$`\psi \in H^j(Y; \mathbb{Z})`:
 
-`([ℝ / pℤ] × y) ⌢ pr₂^* ψ = (-1)ʲ [ℝ / pℤ] × (y ⌢ ψ)`
+$`([\mathbb{R} / p\mathbb{Z}] \times y) \frown \operatorname{pr}_2^* \psi = (-1)^j [\mathbb{R} / p\mathbb{Z}] \times (y \frown \psi)`
 
-(`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_addCircle`).
+({forward}`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_addCircle`).
 
-For a closed oriented three-manifold `Y` with fundamental class `y = [Y]`, the class
-`[ℝ / pℤ] × [Y]` is the fundamental class of `X` for the orientation of increasing `s` followed
-by that of `Y` (`TauCeti.HomologicalOrientation.fundamentalClass_prod`, once `[ℝ / pℤ]` is
-identified with the fundamental class of the oriented circle). Capping with it is Poincaré
-duality, and for `j = 2` the sign is `+1`: the Poincaré dual of a class `pr₂^* e` pulled back from
-`Y` is the cross product `[ℝ / pℤ] × PD_Y(e)` of the circle with the Poincaré dual of `e` in `Y`,
-with the plus sign of cross and cap. Pairing this class with a second pulled-back class `pr₂^* w`
-gives `⟨pr₂^* w ⌣ pr₂^* e, [ℝ / pℤ] × [Y]⟩ = 0`, since the summand of `H²(X; ℤ)` pulled back from
-`Y` is isotropic (`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`).
+For a closed oriented three-manifold $`Y` with fundamental class $`y = [Y]`, the class
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y]` is the fundamental class of $`X` for the orientation of
+increasing $`s` followed by that of $`Y`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.fundamentalClass_prod`,
+once $`[\mathbb{R} / p\mathbb{Z}]` is identified with the fundamental class of the oriented circle).
+Capping with it is Poincaré duality, and for $`j = 2` the sign is $`+1`: the Poincaré dual of a
+class $`\operatorname{pr}_2^* e` pulled back from $`Y` is the cross product
+$`[\mathbb{R} / p\mathbb{Z}] \times \operatorname{PD}_Y(e)` of the circle with the Poincaré dual of
+$`e` in $`Y`, with the plus sign of cross and cap. Pairing this class with a second pulled-back
+class $`\operatorname{pr}_2^* w` gives
+$`\langle \operatorname{pr}_2^* w \smile \operatorname{pr}_2^* e, [\mathbb{R} / p\mathbb{Z}] \times [Y] \rangle = 0`,
+since the summand of $`H^2(X; \mathbb{Z})` pulled back from $`Y` is isotropic
+({name}`TopCat.singularCupPairing_snd_snd_addCircle_singularHomologyCross`).
 
-The identity is the case `d = 0` of the corresponding identity for `Sᵈ⁺¹ × Y`
-(`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`), carried
-to `(ℝ / pℤ) × Y` along a homeomorphism `e : S¹ ≅ ℝ / pℤ` sending the standard generator of
-`H₁(S¹; ℤ)` to the circuit class (`AddCircle.exists_iso_sphere`). The homeomorphism `e × 𝟙`
-commutes with the projections to `Y`, carries cross products to cross products
-(`TopCat.singularHomologyCross_naturality`) and, by the projection formula
-(`TopCat.singularCapLinearMap_naturality`), cap products with pulled-back classes to cap
+The identity is the case $`d = 0` of the corresponding identity for $`S^{d+1} \times Y`
+({name}`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_sphere`),
+carried to $`(\mathbb{R} / p\mathbb{Z}) \times Y` along a homeomorphism
+$`e : S^1 \cong \mathbb{R} / p\mathbb{Z}` sending the standard generator of $`H_1(S^1; \mathbb{Z})`
+to the circuit class ({name}`AddCircle.exists_iso_sphere`). The homeomorphism $`e \times 𝟙` commutes
+with the projections to $`Y`, carries cross products to cross products
+({name}`TopCat.singularHomologyCross_naturality`) and, by the projection formula
+({name}`TopCat.singularCapLinearMap_naturality`), cap products with pulled-back classes to cap
 products.
 
 ## Main results
 
-* `TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_addCircle`:
-  `([ℝ / pℤ] × y) ⌢ pr₂^* ψ = (-1)ʲ [ℝ / pℤ] × (y ⌢ ψ)`.
+* {forward}`TopCat.singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_addCircle`:
+  $`([\mathbb{R} / p\mathbb{Z}] \times y) \frown \operatorname{pr}_2^* \psi = (-1)^j [\mathbb{R} / p\mathbb{Z}] \times (y \frown \psi)`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 5, Section 6 (the slant and
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 5, Section 6 (the slant and
   cap products of cross products).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (cap products and Poincaré duality) and Section 3.B (cross products).
 -/
 
@@ -67,12 +77,15 @@ namespace TopCat
 
 variable {p : ℝ} [Fact (0 < p)]
 
-/-- **Capping `[ℝ / pℤ] × y` with a class pulled back from `Y`**: for the circuit class
-`[ℝ / pℤ]`, a class `y ∈ H_{j+q}(Y; ℤ)` and a class `ψ ∈ Hʲ(Y; ℤ)`,
-`([ℝ / pℤ] × y) ⌢ pr₂^* ψ = (-1)ʲ [ℝ / pℤ] × (y ⌢ ψ)`, where the cross products are read with
-coefficients `ℤ` through `ℤ ⊗ ℤ ≅ ℤ`. For `j = 2` and the fundamental class `y = [Y]` of a closed
-oriented three-manifold, this says that the Poincaré dual of `pr₂^* ψ` against `[ℝ / pℤ] × [Y]`
-is `[ℝ / pℤ] × PD_Y(ψ)`. -/
+/-- *Capping $`[\mathbb{R} / p\mathbb{Z}] \times y` with a class pulled back from {lean}`Y`*: for
+the circuit class $`[\mathbb{R} / p\mathbb{Z}]`, a class $`y \in H_{j+q}(Y; \mathbb{Z})` and a class
+$`\psi \in H^j(Y; \mathbb{Z})`,
+$`([\mathbb{R} / p\mathbb{Z}] \times y) \frown \operatorname{pr}_2^* \psi = (-1)^j [\mathbb{R} / p\mathbb{Z}] \times (y \frown \psi)`,
+where the cross products are read with coefficients $`\mathbb{Z}` through
+$`\mathbb{Z} \otimes \mathbb{Z} \cong \mathbb{Z}`. For $`j = 2` and the fundamental class $`y = [Y]`
+of a closed oriented three-manifold, this says that the Poincaré dual of
+$`\operatorname{pr}_2^* \psi` against $`[\mathbb{R} / p\mathbb{Z}] \times [Y]` is
+$`[\mathbb{R} / p\mathbb{Z}] \times \operatorname{PD}_Y(\psi)`. -/
 theorem singularCapLinearMap_singularHomologyCross_singularCohomologyMap_snd_addCircle
     (Y : TopCat.{0}) {j q m n : ℕ} (hn : 1 + (j + q) = n) (hm : 1 + q = m)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (j + q)).obj (𝟙_ (ModuleCat.{0} ℤ))).obj Y)

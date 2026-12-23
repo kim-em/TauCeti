@@ -8,45 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.LocalDegree
 public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Homology
 public import TauCeti.AlgebraicTopology.Sphere.Puncture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collapse map from real projective space to the sphere
 
-Collapsing `RPⁿ⁻¹ ⊆ RPⁿ` to a point gives the sphere: the top cell of the CW structure on `RPⁿ`
-(`TauCeti.RealProjectiveSpace.cwComplex`) is an open `n`-ball whose closure adds only `RPⁿ⁻¹`. This
-file writes the collapse explicitly as the map
+Collapsing $`\mathrm{RP}^{n-1} \subseteq \mathrm{RP}^n` to a point gives the sphere: the top cell of
+the CW structure on $`\mathrm{RP}^n` ({name}`TauCeti.RealProjectiveSpace.cwComplex`) is an open
+$`n`-ball whose closure adds only $`\mathrm{RP}^{n-1}`. This file writes the collapse explicitly as
+the map
 
-`TauCeti.RealProjectiveSpace.toSphere : RPⁿ ⟶ Sⁿ`, `[v] ↦ 2 vₙ v - eₙ`,
+{forward}`TauCeti.RealProjectiveSpace.toSphere` $`\colon \mathrm{RP}^n \to S^n`,
+$`[v] \mapsto 2 v_n v - e_n`,
 
-which is well defined because the formula is even in `v`. It sends exactly the classes with
-`vₙ = 0`, that is `RPⁿ⁻¹`, to `-eₙ`
-(`TauCeti.RealProjectiveSpace.coe_toSphere_mk_eq_neg_single_iff`), and on the open top cell it is
-a homeomorphism onto `Sⁿ ∖ {-eₙ}` with inverse `w ↦ [(w + eₙ) / ‖w + eₙ‖]`.
+which is well defined because the formula is even in $`v`. It sends exactly the classes with
+$`v_n = 0`, that is $`\mathrm{RP}^{n-1}`, to $`-e_n`
+({forward}`TauCeti.RealProjectiveSpace.coe_toSphere_mk_eq_neg_single_iff`), and on the open top cell
+it is a homeomorphism onto $`S^n \setminus \{-e_n\}` with inverse
+$`w \mapsto [(w + e_n) / \|w + e_n\|]`.
 
-The main result computes its effect on top homology in characteristic `2`
-(`TauCeti.RealProjectiveSpace.isIso_singularHomologyMap_toSphere`): for a ring `R` with `2 = 0`,
-`Hₙ₊₁(RPⁿ⁺¹; R) ⟶ Hₙ₊₁(Sⁿ⁺¹; R)` is an isomorphism. Integrally the two groups differ (for even
-`n + 1` the first vanishes), so the collapse map `RP² ⟶ S²` induces zero on integral homology in
-degrees one and two but an isomorphism on `H₂(-; ℤ/2)`. This is the input to the standard proof
-that the splitting of the universal coefficient sequence for cohomology cannot be chosen naturally.
+The main result computes its effect on top homology in characteristic $`2`
+({forward}`TauCeti.RealProjectiveSpace.isIso_singularHomologyMap_toSphere`): for a ring $`R` with
+$`2 = 0`, $`H_{n+1}(\mathrm{RP}^{n+1}; R) \longrightarrow H_{n+1}(S^{n+1}; R)` is an isomorphism.
+Integrally the two groups differ (for even $`n + 1` the first vanishes), so the collapse map
+$`\mathrm{RP}^2 \longrightarrow S^2` induces zero on integral homology in degrees one and two but an
+isomorphism on $`H_2(-; \mathbb{Z}/2)`. This is the input to the standard proof that the splitting
+of the universal coefficient sequence for cohomology cannot be chosen naturally.
 
-The proof reads both top homology groups in the local homology at `[eₙ₊₁]` and at its image `eₙ₊₁`.
+The proof reads both top homology groups in the local homology at $`[e_{n+1}]` and at its image
+$`e_{n+1}`.
 
-* In characteristic `2` the top cellular differential of `RPⁿ⁺¹` vanishes, being twice a unit or
-  zero (`TauCeti.RealProjectiveSpace.cellularChainComplex_d_eq_zero_of_two_eq_zero`), so the
-  top homology of `RPⁿ⁺¹` is the chain group of its single top cell. That cell computes the local
-  homology at any point of its open cell (`TauCeti.isIso_cellLocalClass`).
-* The punctured sphere is contractible, so `Hₙ₊₁(Sⁿ⁺¹) ⟶ Hₙ₊₁(Sⁿ⁺¹, Sⁿ⁺¹ ∖ {eₙ₊₁})` is an
+* In characteristic $`2` the top cellular differential of $`\mathrm{RP}^{n+1}` vanishes, being twice
+  a unit or zero
+  ({name}`TauCeti.RealProjectiveSpace.cellularChainComplex_d_eq_zero_of_two_eq_zero`), so the top
+  homology of $`\mathrm{RP}^{n+1}` is the chain group of its single top cell. That cell computes the
+  local homology at any point of its open cell ({name}`TauCeti.isIso_cellLocalClass`).
+* The punctured sphere is contractible, so
+  $`H_{n+1}(S^{n+1}) \longrightarrow H_{n+1}(S^{n+1}, S^{n+1} \setminus \{e_{n+1}\})` is an
   isomorphism.
-* The collapse map is a homeomorphism near `[eₙ₊₁]`, and `[eₙ₊₁]` is the only point over `eₙ₊₁`,
-  so by excision it induces an isomorphism of local homology
-  (`TauCeti.singularHomologyComplSingletonIsoOfChart`).
+* The collapse map is a homeomorphism near $`[e_{n+1}]`, and $`[e_{n+1}]` is the only point over
+  $`e_{n+1}`, so by excision it induces an isomorphism of local homology
+  ({name}`TauCeti.singularHomologyComplSingletonIsoOfChart`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Example 0.4 for the cells of `RPⁿ`, Example 2.42 for its cellular boundary, and Section 3.1 for
-  the universal coefficient theorem.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Example 0.4
+  for the cells of $`\mathrm{RP}^n`, Example 2.42 for its cellular boundary, and Section 3.1 for the
+  universal coefficient theorem.
 -/
 
 public section
@@ -61,7 +71,7 @@ variable (n : ℕ)
 
 local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- The point `2 vₙ v - eₙ` of the unit sphere, for a unit vector `v`. -/
+/-- The point $`2 v_n v - e_n` of the unit sphere, for a unit vector {lean}`v`. -/
 private def toSphereAux (v : sphere (0 : E) 1) : sphere (0 : E) 1 :=
   ⟨(2 * (v : E) (Fin.last n)) • (v : E) - EuclideanSpace.single (Fin.last n) 1, by
     have hv : ‖(v : E)‖ = 1 := mem_sphere_zero_iff_norm.1 v.property
@@ -79,10 +89,12 @@ private theorem toSphereAux_neg (v : sphere (0 : E) 1) : toSphereAux n (-v) = to
   ext1
   simp [toSphereAux, coe_neg_sphere]
 
-/-- **The collapse map `RPⁿ ⟶ Sⁿ`**, `[v] ↦ 2 vₙ v - eₙ`. It collapses `RPⁿ⁻¹`, the classes
-with `vₙ = 0`, to the point `-eₙ`
-(`TauCeti.RealProjectiveSpace.coe_toSphere_mk_eq_neg_single_iff`), and maps the open top cell
-`RPⁿ ∖ RPⁿ⁻¹` homeomorphically onto `Sⁿ ∖ {-eₙ}`; so it identifies `RPⁿ / RPⁿ⁻¹` with `Sⁿ`. -/
+/-- *The collapse map $`\mathrm{RP}^n \longrightarrow S^n`*, $`[v] \mapsto 2 v_n v - e_n`. It
+collapses $`\mathrm{RP}^{n-1}`, the classes with $`v_n = 0`, to the point $`-e_n`
+({forward}`TauCeti.RealProjectiveSpace.coe_toSphere_mk_eq_neg_single_iff`), and maps the open top
+cell $`\mathrm{RP}^n \setminus \mathrm{RP}^{n-1}` homeomorphically onto $`S^n \setminus \{-e_n\}`;
+so it identifies $`\mathrm{RP}^n / \mathrm{RP}^{n-1}` with $`S^n`.
+-/
 def toSphere : C(RealProjectiveSpace n, sphere (0 : E) 1) where
   toFun := RealProjectiveSpace.lift n (toSphereAux n) (toSphereAux_neg n)
   continuous_toFun := (isQuotientMap_mk n).continuous_iff.2 <|
@@ -95,7 +107,8 @@ theorem coe_toSphere_mk (v : sphere (0 : E) 1) :
       (2 * (v : E) (Fin.last n)) • (v : E) - EuclideanSpace.single (Fin.last n) 1 :=
   congrArg Subtype.val (RealProjectiveSpace.lift_mk n (toSphereAux n) (toSphereAux_neg n) v)
 
-/-- The collapse map sends exactly the classes of `RPⁿ⁻¹`, those with `vₙ = 0`, to `-eₙ`. -/
+/-- The collapse map sends exactly the classes of $`\mathrm{RP}^{n-1}`, those with $`v_n = 0`, to
+$`-e_n`. -/
 theorem coe_toSphere_mk_eq_neg_single_iff (v : sphere (0 : E) 1) :
     (toSphere n (mk n v) : E) = -EuclideanSpace.single (Fin.last n) 1 ↔
       (v : E) (Fin.last n) = 0 := by
@@ -103,7 +116,7 @@ theorem coe_toSphere_mk_eq_neg_single_iff (v : sphere (0 : E) 1) :
   rw [coe_toSphere_mk, sub_eq_neg_self, smul_eq_zero, or_iff_left hv, mul_eq_zero,
     or_iff_right two_ne_zero]
 
-/-- The collapse map sends only the class of `±eₙ` to `eₙ`. -/
+/-- The collapse map sends only the class of $`\pm e_n` to $`e_n`. -/
 theorem coe_toSphere_mk_eq_single_iff (v : sphere (0 : E) 1) :
     (toSphere n (mk n v) : E) = EuclideanSpace.single (Fin.last n) 1 ↔
       (v : E) = EuclideanSpace.single (Fin.last n) 1 ∨
@@ -123,9 +136,9 @@ theorem coe_toSphere_mk_eq_single_iff (v : sphere (0 : E) 1) :
       exact h
   · rintro (h | h) <;> rw [h] <;> simp
 
-/-! ### The collapse map near `eₙ` -/
+/-! ### The collapse map near $`e_n` -/
 
-/-- The unit vector `eₙ`, as a point of the unit sphere. -/
+/-- The unit vector $`e_n`, as a point of the unit sphere. -/
 private def singleLast : sphere (0 : E) 1 :=
   ⟨EuclideanSpace.single (Fin.last n) 1, by simp⟩
 
@@ -134,7 +147,7 @@ private theorem coe_singleLast :
     (singleLast n : E) = EuclideanSpace.single (Fin.last n) 1 :=
   (rfl)
 
-/-- `‖w + eₙ‖² = 2 (1 + wₙ)` for a unit vector `w`. -/
+/-- $`\|w + e_n\|^2 = 2 (1 + w_n)` for a unit vector {lean}`w`. -/
 private theorem norm_add_single_sq (w : sphere (0 : E) 1) :
     ‖(w : E) + EuclideanSpace.single (Fin.last n) 1‖ ^ 2 = 2 * (1 + (w : E) (Fin.last n)) := by
   rw [norm_add_sq_real, EuclideanSpace.inner_single_right, PiLp.norm_single,
@@ -142,8 +155,8 @@ private theorem norm_add_single_sq (w : sphere (0 : E) 1) :
   simp only [one_mul, norm_one, conj_trivial]
   ring
 
-/-- The local inverse of the collapse map on `Sⁿ ∖ {-eₙ}`: `w ↦ [(w + eₙ) / ‖w + eₙ‖]`. Its value
-at `-eₙ` is irrelevant. -/
+/-- The local inverse of the collapse map on $`S^n \setminus \{-e_n\}`:
+$`w \mapsto [(w + e_n) / \|w + e_n\|]`. Its value at $`-e_n` is irrelevant. -/
 private def toSphereInv (w : sphere (0 : E) 1) : RealProjectiveSpace n :=
   if hw : (w : E) + EuclideanSpace.single (Fin.last n) 1 = 0 then mk n w else
     mk n ⟨‖(w : E) + EuclideanSpace.single (Fin.last n) 1‖⁻¹ •
@@ -204,7 +217,8 @@ private theorem continuousOn_toSphereInv :
   rw [continuousOn_iff_continuous_domRestrict, heq]
   exact (continuous_mk n).comp hg
 
-/-- The collapse map as an open partial homeomorphism from `RPⁿ ∖ RPⁿ⁻¹` onto `Sⁿ ∖ {-eₙ}`. -/
+/-- The collapse map as an open partial homeomorphism from
+$`\mathrm{RP}^n \setminus \mathrm{RP}^{n-1}` onto $`S^n \setminus \{-e_n\}`. -/
 private def toSphereChart : OpenPartialHomeomorph (RealProjectiveSpace n) (sphere (0 : E) 1) where
   toFun := toSphere n
   invFun := toSphereInv n
@@ -226,7 +240,7 @@ private theorem toSphereChart_apply (p : RealProjectiveSpace n) :
     toSphereChart n p = toSphere n p :=
   (rfl)
 
-/-- The class of `eₙ`, the centre of the open top cell of `RPⁿ`. -/
+/-- The class of $`e_n`, the centre of the open top cell of $`\mathrm{RP}^n`. -/
 private abbrev basePoint : RealProjectiveSpace n :=
   mk n (singleLast n)
 
@@ -240,7 +254,7 @@ private theorem basePoint_mem_source : basePoint n ∈ (toSphereChart n).source 
   rw [toSphere_basePoint, coe_singleLast, ← two_smul ℝ]
   exact smul_ne_zero two_ne_zero (by simp)
 
-/-- Only `[eₙ]` is sent to `eₙ` by the collapse map. -/
+/-- Only $`[e_n]` is sent to $`e_n` by the collapse map. -/
 private theorem mapsTo_toSphere_compl :
     MapsTo (TopCat.ofHom (toSphere n)) ({basePoint n}ᶜ : Set (TopCat.of (RealProjectiveSpace n)))
       ({toSphereChart n (basePoint n)}ᶜ : Set (TopCat.of (sphere (0 : E) 1))) := by
@@ -252,7 +266,9 @@ private theorem mapsTo_toSphere_compl :
     coe_neg_sphere, coe_singleLast]
   exact (coe_toSphere_mk_eq_single_iff n v).1 (by rw [hq, coe_singleLast])
 
-/-- The collapse map as a map of pairs `(RPⁿ, RPⁿ ∖ {[eₙ]}) ⟶ (Sⁿ, Sⁿ ∖ {eₙ})`. -/
+/-- The collapse map as a map of pairs
+$`(\mathrm{RP}^n, \mathrm{RP}^n \setminus \{[e_n]\}) \longrightarrow (S^n, S^n \setminus \{e_n\})`.
+-/
 private def toSpherePairMap :
     TopPair.ofSubset ({basePoint n}ᶜ : Set (TopCat.of (RealProjectiveSpace n))) ⟶
       TopPair.ofSubset ({toSphereChart n (basePoint n)}ᶜ : Set (TopCat.of (sphere (0 : E) 1))) :=
@@ -260,8 +276,9 @@ private def toSpherePairMap :
 
 variable {A : Type*} [Category A] [HasCoproducts.{0} A] [Abelian A] (R : A)
 
-/-- **The collapse map is a local homeomorphism at `[eₙ]`**, so it induces isomorphisms
-`Hₖ(RPⁿ, RPⁿ ∖ {[eₙ]}) ≅ Hₖ(Sⁿ, Sⁿ ∖ {eₙ})` on local homology. -/
+/-- *The collapse map is a local homeomorphism at $`[e_n]`*, so it induces isomorphisms
+$`H_k(\mathrm{RP}^n, \mathrm{RP}^n \setminus \{[e_n]\}) \cong H_k(S^n, S^n \setminus \{e_n\})` on
+local homology. -/
 private theorem isIso_singularHomologyMap_toSpherePairMap (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (toSpherePairMap n) R k) := by
   have hx := basePoint_mem_source n
@@ -294,8 +311,8 @@ private theorem isIso_singularHomologyMap_toSpherePairMap (k : ℕ) :
   rw [← hfac]
   infer_instance
 
-/-- In positive degrees `Hₖ(Sⁿ) ⟶ Hₖ(Sⁿ, Sⁿ ∖ {eₙ})` is an isomorphism, since `Sⁿ ∖ {eₙ}` is
-contractible. -/
+/-- In positive degrees $`H_k(S^n) \longrightarrow H_k(S^n, S^n \setminus \{e_n\})` is an
+isomorphism, since $`S^n \setminus \{e_n\}` is contractible. -/
 private theorem isIso_singularHomologyπ_sphere (k : ℕ) :
     IsIso ((TopPair.ofSubset ({toSphereChart n (basePoint n)}ᶜ :
       Set (TopCat.of (sphere (0 : E) 1)))).singularHomologyπ R (k + 1)) := by
@@ -313,7 +330,7 @@ variable (R : Type) [Ring R]
 /-- `RPⁿ⁺¹` as the carrier of its CW structure. -/
 local notation "RPCW" => (univ : Set (RealProjectiveSpace (n + 1)))
 
-/-- The `(n + 1)`-skeleton of `RPⁿ⁺¹` is the whole space. -/
+/-- The $`(n + 1)`-skeleton of $`\mathrm{RP}^{n+1}` is the whole space. -/
 private theorem skeletonLT_eq_univ :
     (skeletonLT RPCW ((n + 1 + 1 : ℕ) : ℕ∞) :
       Set (RealProjectiveSpace (n + 1))) = univ :=
@@ -323,7 +340,7 @@ private theorem skeletonLT_eq_univ :
 private instance : Unique (cell RPCW (n + 1)) :=
   uniqueOfSubsingleton (Classical.choice (nonempty_cell_cwComplex le_rfl))
 
-/-- The point `[eₙ₊₁]` of the `(n + 1)`-skeleton of `RPⁿ⁺¹`. -/
+/-- The point $`[e_{n+1}]` of the $`(n + 1)`-skeleton of $`\mathrm{RP}^{n+1}`. -/
 private abbrev skeletonBasePoint : skeletonObj RPCW (n + 1 + 1) :=
   ⟨basePoint (n + 1), by rw [skeletonLT_eq_univ]; exact mem_univ _⟩
 
@@ -336,8 +353,8 @@ private theorem skeletonBasePoint_mem_openCell :
   rw [mk_mem_openCell_iff]
   exact ⟨by simp, fun j hj ↦ absurd hj (not_lt.2 (Fin.le_last j))⟩
 
-/-- In characteristic `2` every top cellular chain of `RPⁿ⁺¹` is a cycle, so
-`Hₙ₊₁(Xⁿ⁺¹, ∅) ⟶ Hₙ₊₁(Xⁿ⁺¹, Xⁿ)` is an isomorphism. -/
+/-- In characteristic $`2` every top cellular chain of $`\mathrm{RP}^{n+1}` is a cycle, so
+$`H_{n+1}(X^{n+1}, \emptyset) \longrightarrow H_{n+1}(X^{n+1}, X^n)` is an isomorphism. -/
 private theorem isIso_singularHomologyMap_skeletonBasePairToSkeletonPair (h2 : (2 : R) = 0) :
     IsIso ((skeletonBasePair RPCW (n + 1)).singularHomologyMap
       (skeletonBasePairToSkeletonPair _ (n + 1)) (ModuleCat.of R R) (n + 1)) := by
@@ -350,7 +367,8 @@ private theorem isIso_singularHomologyMap_skeletonBasePairToSkeletonPair (h2 : (
     infer_instance
   exact IsIso.of_isIso_comp_right _ (eqToHom (cellularChainComplex_X _ _ (n + 1)).symm)
 
-/-- The chain group of the single top cell of `RPⁿ⁺¹` is the local homology at `[eₙ₊₁]`. -/
+/-- The chain group of the single top cell of $`\mathrm{RP}^{n+1}` is the local homology at
+$`[e_{n+1}]`. -/
 private theorem isIso_singularHomologyMap_skeletonPairToComplSingleton :
     IsIso (TopPair.singularHomologyMap (skeletonPairToComplSingleton _ (skeletonBasePoint n)
       (notMem_skeletonLT_of_mem_openCell (n + 1) (skeletonBasePoint_mem_openCell n)))
@@ -371,8 +389,9 @@ private theorem isIso_singularHomologyMap_skeletonPairToComplSingleton :
   exact IsIso.of_isIso_comp_left (Sigma.ι (fun _ : cell RPCW (n + 1) ↦ ModuleCat.of R R) default ≫
     (cellularChainGroupIso _ (ModuleCat.of R R) (n + 1)).inv) _
 
-/-- In characteristic `2`, `Hₙ₊₁(Xⁿ⁺¹) ⟶ Hₙ₊₁(Xⁿ⁺¹, Xⁿ⁺¹ ∖ {[eₙ₊₁]})` is an isomorphism for the
-`(n + 1)`-skeleton `Xⁿ⁺¹` of `RPⁿ⁺¹`. -/
+/-- In characteristic $`2`,
+$`H_{n+1}(X^{n+1}) \longrightarrow H_{n+1}(X^{n+1}, X^{n+1} \setminus \{[e_{n+1}]\})` is an
+isomorphism for the $`(n + 1)`-skeleton $`X^{n+1}` of $`\mathrm{RP}^{n+1}`. -/
 private theorem isIso_singularHomologyπ_skeleton (h2 : (2 : R) = 0) :
     IsIso ((TopPair.ofSubset ({skeletonBasePoint n}ᶜ :
       Set (skeletonObj RPCW (n + 1 + 1)))).singularHomologyπ (ModuleCat.of R R) (n + 1)) := by
@@ -398,9 +417,9 @@ private theorem isIso_singularHomologyπ_skeleton (h2 : (2 : R) = 0) :
   rw [TopPair.singularHomologyMap_comp]
   infer_instance
 
-/-- **The mod-2 fundamental class of `RPⁿ⁺¹`.** In characteristic `2`, the quotient map
-`Hₙ₊₁(RPⁿ⁺¹) ⟶ Hₙ₊₁(RPⁿ⁺¹, RPⁿ⁺¹ ∖ {[eₙ₊₁]})` to the local homology at the centre of the top cell is
-an isomorphism. -/
+/-- *The mod-2 fundamental class of $`\mathrm{RP}^{n+1}`.* In characteristic $`2`, the quotient map
+$`H_{n+1}(\mathrm{RP}^{n+1}) \longrightarrow H_{n+1}(\mathrm{RP}^{n+1}, \mathrm{RP}^{n+1} \setminus \{[e_{n+1}]\})`
+to the local homology at the centre of the top cell is an isomorphism. -/
 private theorem isIso_singularHomologyπ_complSingleton (h2 : (2 : R) = 0) :
     IsIso ((TopPair.ofSubset ({basePoint (n + 1)}ᶜ :
       Set (TopCat.of (RealProjectiveSpace (n + 1))))).singularHomologyπ
@@ -420,11 +439,12 @@ private theorem isIso_singularHomologyπ_complSingleton (h2 : (2 : R) = 0) :
 
 end Cellular
 
-/-- **The collapse map `RPⁿ⁺¹ ⟶ Sⁿ⁺¹` is an isomorphism on top homology in characteristic `2`.**
-For a ring `R` in which `2 = 0`, the map `Hₙ₊₁(RPⁿ⁺¹; R) ⟶ Hₙ₊₁(Sⁿ⁺¹; R)` induced by
-`TauCeti.RealProjectiveSpace.toSphere` is an isomorphism. Both groups are one copy of `R`, read off
-from the local homology at `[eₙ₊₁]` and at its image `eₙ₊₁`, where the collapse map is a local
-homeomorphism. -/
+/-- *The collapse map $`\mathrm{RP}^{n+1} \longrightarrow S^{n+1}` is an isomorphism on top homology
+in characteristic $`2`.* For a ring {lean}`R` in which $`2 = 0`, the map
+$`H_{n+1}(\mathrm{RP}^{n+1}; R) \longrightarrow H_{n+1}(S^{n+1}; R)` induced by
+{name}`TauCeti.RealProjectiveSpace.toSphere` is an isomorphism. Both groups are one copy of
+{lean}`R`, read off from the local homology at $`[e_{n+1}]` and at its image $`e_{n+1}`, where the
+collapse map is a local homeomorphism. -/
 theorem isIso_singularHomologyMap_toSphere (R : Type) [Ring R] (h2 : (2 : R) = 0) :
     IsIso (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) (n + 1)).obj
       (ModuleCat.of R R)).map (TopCat.ofHom (toSphere (n + 1)))) := by

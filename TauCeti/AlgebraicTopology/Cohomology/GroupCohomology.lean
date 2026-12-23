@@ -12,82 +12,90 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.GroupHomology
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ChangeOfGroups
 public import TauCeti.RepresentationTheory.Rep.Trivial
 import TauCeti.RepresentationTheory.Rep.CoinvariantsTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular cohomology of the base of a contractible free cover is group cohomology
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, let `k` be a commutative ring and let `M` be a `k`-module. An
-`M`-valued singular `n`-cochain `f` of `B` pulls back to the cochain `f ∘ p_*` of `E`, which is
-invariant under `G`, that is, a morphism from the representation
-`TauCeti.singularChainsRepresentation k E G n` to the trivial representation on `M`. Every
-`G`-invariant cochain of `E` arises in this way from exactly one cochain of `B`, because every
-singular simplex of `B` lifts to `E` and two lifts differ by an element of `G`. So the singular
-cochains of `B` are the complex `Hom_G(C(E; k), M)`
-(`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj`).
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, let $`k` be a commutative ring and let $`M` be
+a $`k`-module. An $`M`-valued singular $`n`-cochain $`f` of $`B` pulls back to the cochain
+$`f \circ p_*` of $`E`, which is invariant under $`G`, that is, a morphism from the representation
+{name}`TauCeti.singularChainsRepresentation` of $`G` on the singular $`n`-chains of $`E` over $`k`
+to the trivial representation on $`M`. Every $`G`-invariant cochain of $`E` arises in this way
+from exactly one cochain of $`B`, because every singular simplex of $`B` lifts to $`E` and two
+lifts differ by an element of $`G`. So the singular cochains of $`B` are the complex
+$`\operatorname{Hom}_G(C(E; k), M)`
+({forward}`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj`).
 
-If `E` is contractible, the singular chains of `E` are a projective resolution of the trivial
-representation `k` (`TauCeti.singularChainsResolution`). Group cohomology is the cohomology of
-`Hom_G(P, M)` for any projective resolution `P` of `k` (`groupCohomologyIso`), so the singular
-cohomology of `B` with coefficients in `M` is the group cohomology of `G` with coefficients in the
-trivial representation `M` (`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`):
+If $`E` is contractible, the singular chains of $`E` are a projective resolution of the trivial
+representation $`k` ({name}`TauCeti.singularChainsResolution`). Group cohomology is the cohomology
+of $`\operatorname{Hom}_G(P, M)` for any projective resolution $`P` of $`k`
+({name}`groupCohomologyIso`), so the singular cohomology of $`B` with coefficients in $`M` is the
+group cohomology of $`G` with coefficients in the trivial representation $`M`
+({forward}`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`):
 
-`Hⁿ(B; M) ≅ Hⁿ(G, M)`.
+$`H^n(B; M) \cong H^n(G, M)`.
 
-Both identifications are natural in the coefficients: postcomposing cochains with a linear map
-`f : M →ₗ[k] N` corresponds to Mathlib's map `groupCohomology.map (MonoidHom.id G)` induced by `f`
-on trivial representations
-(`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology_hom_naturality`).
+Both identifications are natural in the coefficients: postcomposing cochains with a linear map $`f`
+from $`M` to $`N` over $`k` corresponds to Mathlib's map {name}`groupCohomology.map` along
+{name}`MonoidHom.id` of $`G` induced by $`f` on trivial representations
+({forward}`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology_hom_naturality`).
 
 Both identifications are also natural for maps of quotient covers equivariant along arbitrary group
-homomorphisms. For a map `b : B ⟶ C` of bases covered by a map `f : E ⟶ F` of total spaces
-equivariant along `φ : G →* H`, pulling cochains back along `b` corresponds to the cochain map
-`u ↦ f_* ≫ u` on invariant cochains of the total spaces
-(`singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom`, in the namespace
-`IsQuotientCoveringMap`), and, for contractible total spaces, `b^*` on singular cohomology
-corresponds to Mathlib's change-of-group map `groupCohomology.map φ` with the identity on the
-trivial coefficients `M`
-(`IsQuotientCoveringMap.singularCohomologyMap_comp_singularCohomologyIsoGroupCohomology_hom`). No
-hypothesis on `φ` is needed.
+homomorphisms. For a map $`b : B \longrightarrow C` of bases covered by a map
+$`f : E \longrightarrow F` of total spaces equivariant along a group homomorphism $`\varphi` from
+$`G` to $`H`, pulling cochains back along $`b` corresponds to the cochain map
+$`u \mapsto u \circ f_*` on invariant cochains of the total spaces
+({forward (full := IsQuotientCoveringMap.singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom)}`singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom`,
+in the namespace {name}`IsQuotientCoveringMap`), and, for contractible total spaces, $`b^*` on
+singular cohomology corresponds to Mathlib's change-of-group map {name}`groupCohomology.map` along
+$`\varphi` with the identity on the trivial coefficients $`M`
+({forward}`IsQuotientCoveringMap.singularCohomologyMap_comp_singularCohomologyIsoGroupCohomology_hom`).
+No hypothesis on $`\varphi` is needed.
 
 The identification also respects the long exact sequences in the coefficients. A short exact
-sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of `k`-modules is a short exact sequence of trivial
-representations, and for contractible `E` the isomorphisms `Hⁿ(B; Mᵢ) ≅ Hⁿ(G, Mᵢ)` carry the
-Bockstein homomorphism `Hⁿ(B; M₃) ⟶ Hⁿ⁺¹(B; M₁)` of singular cohomology to Mathlib's connecting
-map `groupCohomology.δ` of group cohomology
-(`IsQuotientCoveringMap.singularCohomologyBockstein_comp_singularCohomologyIsoGroupCohomology_hom`).
+sequence $`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of
+$`k`-modules is a short exact sequence of trivial representations, and for contractible $`E` the
+isomorphisms $`H^n(B; M_i) \cong H^n(G, M_i)` carry the Bockstein homomorphism
+$`H^n(B; M_3) \longrightarrow H^{n+1}(B; M_1)` of singular cohomology to Mathlib's connecting map
+{name}`groupCohomology.δ` of group cohomology
+({forward}`IsQuotientCoveringMap.singularCohomologyBockstein_comp_singularCohomologyIsoGroupCohomology_hom`).
 The comparison of cochains is natural in the coefficients, so it is a morphism of short exact
-sequences of cochain complexes, and `groupCohomologyIso` intertwines the connecting maps
-(`TauCeti.Rep.δ_comp_groupCohomologyIso_inv`).
+sequences of cochain complexes, and {name}`groupCohomologyIso` intertwines the connecting maps
+({name}`TauCeti.Rep.δ_comp_groupCohomologyIso_inv`).
 
-This is the cohomological counterpart of `IsQuotientCoveringMap.singularHomologyIsoGroupHomology`.
+This is the cohomological counterpart of
+{name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj`: the singular cochains of `B`
-  are the `G`-invariant cochains of `E`.
-* `IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`: for contractible `E`, the singular
-  cohomology of `B` is the group cohomology of `G` with trivial coefficients.
+* {forward}`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj`: the singular cochains
+  of $`B` are the $`G`-invariant cochains of $`E`.
+* {forward}`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`: for contractible $`E`, the
+  singular cohomology of $`B` is the group cohomology of $`G` with trivial coefficients.
 
 ## Main results
 
-* `IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_hom_f_hom_apply`: the
-  comparison of cochains is pulling back along `p`.
-* `IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_inv_f_hom_apply`: its inverse
-  descends an invariant cochain of `E` along `p`.
-* `IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_hom_naturality`,
-  `IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology_hom_naturality`: the comparisons of
-  cochains and of cohomology are natural in the coefficients.
-* `singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom`,
-  `IsQuotientCoveringMap.singularCohomologyMap_comp_singularCohomologyIsoGroupCohomology_hom`: the
-  comparisons of cochains and of cohomology are natural in the covering and the group.
-* `IsQuotientCoveringMap.singularCohomologyBockstein_comp_singularCohomologyIsoGroupCohomology_hom`:
+* {forward}`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_hom_f_hom_apply`: the
+  comparison of cochains is pulling back along $`p`.
+* {forward}`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_inv_f_hom_apply`: its
+  inverse descends an invariant cochain of $`E` along $`p`.
+* {forward}`IsQuotientCoveringMap.singularCochainComplexIsoLinearYonedaObj_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology_hom_naturality`: the
+  comparisons of cochains and of cohomology are natural in the coefficients.
+* {forward (full := IsQuotientCoveringMap.singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom)}`singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom`,
+  {forward}`IsQuotientCoveringMap.singularCohomologyMap_comp_singularCohomologyIsoGroupCohomology_hom`:
+  the comparisons of cochains and of cohomology are natural in the covering and the group.
+* {forward}`IsQuotientCoveringMap.singularCohomologyBockstein_comp_singularCohomologyIsoGroupCohomology_hom`:
   the comparison of cohomology carries the Bockstein homomorphism to the connecting map of group
   cohomology.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4, Section III.1, and
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4, Section III.1, and
   Section III.8.
 -/
 
@@ -105,11 +113,11 @@ variable {E B : TopCat.{u}} {p : E ⟶ B} {G : Type u} [Group G] [MulAction G E]
   (hG : IsQuotientCoveringMap p G) (k : Type u) [CommRing k] (M : Type u) [AddCommGroup M]
   [Module k M]
 
-/-- Pulling back along `p` identifies the `M`-valued singular `n`-cochains of the base with the
-`G`-invariant cochains of the total space: by `singularChainsRepCoinvariantsTensorIso`, they are
-the `M`-valued maps on the coinvariants `(k ⊗ Cₙ(E))_G`, which are the morphisms
-`k ⊗ Cₙ(E) ⟶ M` of representations to the trivial representation
-(`Rep.coinvariantsHomLinearEquiv`). -/
+/-- Pulling back along {lean}`p` identifies the {lean}`M`-valued singular {lean}`n`-cochains of the
+base with the {lean}`G`-invariant cochains of the total space: by
+{name}`singularChainsRepCoinvariantsTensorIso`, they are the {lean}`M`-valued maps on the
+coinvariants $`(k \otimes C_n(E))_G`, which are the morphisms $`k \otimes C_n(E) \longrightarrow M`
+of representations to the trivial representation ({name}`Rep.coinvariantsHomLinearEquiv`). -/
 private def singularCochainLinearEquiv (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     (((singularChains k).obj B).X n ⟶ ModuleCat.of k M) ≃ₗ[k]
@@ -146,10 +154,11 @@ private lemma singularCochainLinearEquiv_apply_hom_apply (n : ℕ)
     ((singularChainsRepCoinvariantsTensorIso_hom_f_coinvariantsTensorMk hG k n 1 c).trans
       (one_smul _ _))
 
-/-- **The singular cochains of the base of a quotient covering are the invariant cochains of the
-total space**: for the quotient covering map `p : E ⟶ B` of an action of `G`, pulling back along
-`p` is an isomorphism from the complex of `M`-valued singular cochains of `B` to the complex
-`Hom_G(C(E; k), M)` of morphisms to the trivial representation `M`. -/
+/-- *The singular cochains of the base of a quotient covering are the invariant cochains of the
+total space*: for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G`,
+pulling back along {lean}`p` is an isomorphism from the complex of {lean}`M`-valued singular
+cochains of {lean}`B` to the complex $`\operatorname{Hom}_G(C(E; k), M)` of morphisms to the trivial
+representation {lean}`M`. -/
 def singularCochainComplexIsoLinearYonedaObj :
     haveI := hG.toContinuousConstSMul
     B.singularCochainComplex (ModuleCat.of k k) k (ModuleCat.of k M) ≅
@@ -185,8 +194,8 @@ def singularCochainComplexIsoLinearYonedaObj :
         (congrArg f.hom (hd.trans h)).trans (singularCochainLinearEquiv_apply_hom_apply hG k M
           (i + 1) (((singularChains k).obj B).d (i + 1) i ≫ f) c).symm
 
-/-- The comparison of cochains pulls an `M`-valued cochain `f` of the base back to the cochain
-`f ∘ p_*` of the total space. -/
+/-- The comparison of cochains pulls an {lean}`M`-valued cochain {lean}`f` of the base back to the
+cochain $`f \circ p_*` of the total space. -/
 @[simp]
 lemma singularCochainComplexIsoLinearYonedaObj_hom_f_hom_apply (n : ℕ)
     (f : ((singularChains k).obj B).X n ⟶ ModuleCat.of k M) (c : ((singularChains k).obj E).X n) :
@@ -196,8 +205,8 @@ lemma singularCochainComplexIsoLinearYonedaObj_hom_f_hom_apply (n : ℕ)
       f (((singularChains k).map p).f n c) :=
   singularCochainLinearEquiv_apply_hom_apply hG k M n f c
 
-/-- The inverse comparison descends a `G`-invariant cochain `f` of the total space to the cochain
-of the base whose value on the image `p_* c` of a chain `c` is `f c`. -/
+/-- The inverse comparison descends a {lean}`G`-invariant cochain {lean}`f` of the total space to
+the cochain of the base whose value on the image $`p_*(c)` of a chain {lean}`c` is {lean}`f c`. -/
 lemma singularCochainComplexIsoLinearYonedaObj_inv_f_hom_apply (n : ℕ)
     (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
@@ -213,9 +222,10 @@ lemma singularCochainComplexIsoLinearYonedaObj_inv_f_hom_apply (n : ℕ)
 
 variable {N : Type u} [AddCommGroup N] [Module k N]
 
-/-- **The comparison of cochains is natural in the coefficients**: postcomposing an `M`-valued
-cochain of the base with a linear map `f : M →ₗ[k] N` and then pulling back along `p` is pulling
-back first and then postcomposing with `f`, viewed as a morphism of trivial representations. -/
+/-- *The comparison of cochains is natural in the coefficients*: postcomposing an {lean}`M`-valued
+cochain of the base with a linear map {lean}`f : M →ₗ[k] N` and then pulling back along {lean}`p` is
+pulling back first and then postcomposing with {lean}`f`, viewed as a morphism of trivial
+representations. -/
 @[reassoc]
 lemma singularCochainComplexIsoLinearYonedaObj_hom_naturality (f : M →ₗ[k] N) :
     haveI := hG.toContinuousConstSMul
@@ -241,11 +251,12 @@ lemma singularCochainComplexIsoLinearYonedaObj_hom_naturality (f : M →ₗ[k] N
         ((Rep.trivialFunctor k G).map (ModuleCat.ofHom f)) n
         (((hG.singularCochainComplexIsoLinearYonedaObj k M).hom.f n).hom g))).symm
 
-/-- **The singular cohomology of the base of a contractible free covering is group cohomology**:
-for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total space, the
-singular cohomology `Hⁿ(B; M)` with coefficients in a `k`-module `M` is Mathlib's group cohomology
-`Hⁿ(G, M)` of the trivial representation `M`. The singular chains of `E` form a free resolution of
-`k` over `k[G]`, whose `G`-invariant `M`-valued cochains are the singular cochains of `B`. -/
+/-- *The singular cohomology of the base of a contractible free covering is group cohomology*: for
+the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible
+total space, the singular cohomology $`H^n(B; M)` with coefficients in a {lean}`k`-module {lean}`M`
+is Mathlib's group cohomology $`H^n(G, M)` of the trivial representation {lean}`M`. The singular
+chains of {lean}`E` form a free resolution of {lean}`k` over $`k[G]`, whose {lean}`G`-invariant
+{lean}`M`-valued cochains are the singular cochains of {lean}`B`. -/
 def singularCohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
     B.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k M) n ≅
       groupCohomology (Rep.trivial k G M) n :=
@@ -255,8 +266,9 @@ def singularCohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
       (hG.singularCochainComplexIsoLinearYonedaObj k M) ≪≫
     (groupCohomologyIso _ n (singularChainsResolution k E G)).symm
 
-/-- The comparison `Hⁿ(B; M) ≅ Hⁿ(G, M)` is the cohomology of the comparison of cochains followed
-by the inverse of `groupCohomologyIso` for the resolution by singular chains of `E`. -/
+/-- The comparison $`H^n(B; M) \cong H^n(G, M)` is the cohomology of the comparison of cochains
+followed by the inverse of {name}`groupCohomologyIso` for the resolution by singular chains of
+{lean}`E`. -/
 lemma singularCohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -265,12 +277,12 @@ lemma singularCohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ
         (groupCohomologyIso _ n (singularChainsResolution k E G)).inv :=
   Iso.trans_hom _ _
 
-/-- **The comparison of singular cohomology with group cohomology is natural in the
-coefficients**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible
-total space and a `k`-linear map `f : M →ₗ[k] N`, the isomorphisms `Hⁿ(B; M) ≅ Hⁿ(G, M)` and
-`Hⁿ(B; N) ≅ Hⁿ(G, N)` carry the map on singular cohomology induced by postcomposing cochains with
-`f` to Mathlib's map `groupCohomology.map (MonoidHom.id G)` induced by `f` on trivial
-representations. -/
+/-- *The comparison of singular cohomology with group cohomology is natural in the coefficients*:
+for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible
+total space and a {lean}`k`-linear map {lean}`f : M →ₗ[k] N`, the isomorphisms
+$`H^n(B; M) \cong H^n(G, M)` and $`H^n(B; N) \cong H^n(G, N)` carry the map on singular cohomology
+induced by postcomposing cochains with {lean}`f` to Mathlib's map {name}`groupCohomology.map` along
+{name}`MonoidHom.id` of $`G` induced by {lean}`f` on trivial representations. -/
 @[reassoc]
 theorem singularCohomologyIsoGroupCohomology_hom_naturality [ContractibleSpace E] (f : M →ₗ[k] N)
     (n : ℕ) :
@@ -305,12 +317,13 @@ variable {F C : TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulAction H F]
   (b : B ⟶ C) (hb : p ≫ b = f ≫ q)
 
 include hb in
-/-- **The comparison of cochains is natural for maps of quotient covers.** For quotient covers
-`p : E ⟶ B` and `q : F ⟶ C`, a map `f : E ⟶ F` equivariant along any group homomorphism
-`φ : G →* H` and lying over `b : B ⟶ C`, pulling an `M`-valued cochain of `C` back along `b` and
-then along `p` is pulling it back along `q` and then along `f`, viewed as the change-of-group map
-`MonoidHom.linearYonedaObjMap` of invariant cochains with the identity on the trivial
-coefficients `M`. -/
+/-- *The comparison of cochains is natural for maps of quotient covers.* For quotient covers
+$`p : E \longrightarrow B` and $`q : F \longrightarrow C`, a map $`f : E \longrightarrow F`
+equivariant along any group homomorphism {lean}`φ : G →* H` and lying over
+$`b : B \longrightarrow C`, pulling an {lean}`M`-valued cochain of {lean}`C` back along {lean}`b`
+and then along {lean}`p` is pulling it back along {lean}`q` and then along {lean}`f`, viewed as the
+change-of-group map {name}`MonoidHom.linearYonedaObjMap` of invariant cochains with the identity on
+the trivial coefficients {lean}`M`. -/
 @[reassoc]
 lemma singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_hom :
     haveI := hG.toContinuousConstSMul
@@ -349,11 +362,13 @@ lemma singularCochainComplexMap_comp_singularCochainComplexIsoLinearYonedaObj_ho
       (hH.singularCochainComplexIsoLinearYonedaObj_hom_f_hom_apply k M n u _).symm.trans (hY _).symm
 
 include hf hb in
-/-- **The comparison of singular cohomology with group cohomology is natural in the covering and
-the group.** For quotient covers `p : E ⟶ B` and `q : F ⟶ C` with contractible total spaces, a map
-`f : E ⟶ F` equivariant along any group homomorphism `φ : G →* H` and lying over `b : B ⟶ C`, the
-identifications `Hⁿ(C; M) ≅ Hⁿ(H, M)` and `Hⁿ(B; M) ≅ Hⁿ(G, M)` carry `b^*` to Mathlib's
-change-of-group map `groupCohomology.map φ`, with the identity on the trivial coefficients `M`. -/
+/-- *The comparison of singular cohomology with group cohomology is natural in the covering and the
+group.* For quotient covers $`p : E \longrightarrow B` and $`q : F \longrightarrow C` with
+contractible total spaces, a map $`f : E \longrightarrow F` equivariant along any group homomorphism
+{lean}`φ : G →* H` and lying over $`b : B \longrightarrow C`, the identifications
+$`H^n(C; M) \cong H^n(H, M)` and $`H^n(B; M) \cong H^n(G, M)` carry $`b^*` to Mathlib's
+change-of-group map {lean}`groupCohomology.map (k := k) φ`, with the identity on the trivial
+coefficients {lean}`M`. -/
 @[reassoc]
 theorem singularCohomologyMap_comp_singularCohomologyIsoGroupCohomology_hom [ContractibleSpace E]
     [ContractibleSpace F] (n : ℕ) :
@@ -389,12 +404,13 @@ end ChangeOfGroups
 
 section LongExactSequence
 
-/-- **The comparison of singular cohomology with group cohomology respects the coefficient long
-exact sequences**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible
-total space and a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of `k`-modules, the isomorphisms
-`Hⁿ(B; Mᵢ) ≅ Hⁿ(G, Mᵢ)` carry the Bockstein homomorphism `Hⁿ(B; M₃) ⟶ Hᵐ(B; M₁)`, `n + 1 = m`,
-to Mathlib's connecting map `groupCohomology.δ` of the short exact sequence of trivial
-representations. -/
+/-- *The comparison of singular cohomology with group cohomology respects the coefficient long exact
+sequences*: for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with
+contractible total space and a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of
+{lean}`k`-modules, the isomorphisms $`H^n(B; M_i) \cong H^n(G, M_i)` carry the Bockstein
+homomorphism $`H^n(B; M_3) \longrightarrow H^m(B; M_1)`, $`n + 1 = m`, to Mathlib's connecting map
+{name}`groupCohomology.δ` of the short exact sequence of trivial representations. -/
 @[reassoc]
 theorem singularCohomologyBockstein_comp_singularCohomologyIsoGroupCohomology_hom
     [ContractibleSpace E] {S : ShortComplex (ModuleCat.{u} k)} (hS : S.ShortExact) (n m : ℕ)

@@ -10,13 +10,16 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cap.MayerVietoris.Local
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Compl
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.MayerVietoris
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Poincaré duality and the signed Mayer–Vietoris connecting square
 
-`HomologicalOrientation.dualityMap_mayerVietorisδ` intertwines the compact-support cohomology
-and singular-homology connecting maps with sign `(-1)^(p+1)` when `p+(q+1)=dim M`.
-The equality takes place in the homology of the original intersection, for integral module
-coefficients, including torsion and zero coefficients.
+{forward (full := TauCeti.HomologicalOrientation.dualityMap_mayerVietorisδ)}`HomologicalOrientation.dualityMap_mayerVietorisδ`
+intertwines the compact-support cohomology and singular-homology connecting maps with sign
+$`(-1)^{p+1}` when $`p+(q+1)=\dim M`. The equality takes place in the homology of the original
+intersection, for integral module coefficients, including torsion and zero coefficients.
 -/
 
 public noncomputable section
@@ -444,7 +447,7 @@ private lemma signed_duality_on_compact_union (U V : Opens Mₜ)
   exact hs
 
 /-- The native duality maps intertwine the two Mayer–Vietoris connecting maps with sign
-`(-1)^(p+1)`, as an equality in the actual homology of the intersection. -/
+$`(-1)^{p+1}`, as an equality in the actual homology of the intersection. -/
 lemma _root_.TauCeti.HomologicalOrientation.dualityMap_mayerVietorisδ
     (U V : Opens Mₜ) (hUV : U ⊔ V = ⊤)
     (p q : ℕ) (h : p + (q + 1) = d) :

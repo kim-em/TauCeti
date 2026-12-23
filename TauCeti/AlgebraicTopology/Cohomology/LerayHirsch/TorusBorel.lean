@@ -10,82 +10,89 @@ public import TauCeti.AlgebraicTopology.Cohomology.LerayHirsch.Associated
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Borel
 public import TauCeti.Topology.CWComplex.Classical.EvenCells
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray–Hirsch theorem for the finite Borel constructions of a torus space
 
-Let `T = (S¹)^ι` be the torus of a finite type `ι`, let `M` be a space with a continuous action of
-`T`, and let `π : ETₙ ×_T M → (CPⁿ)^ι` be its `n`-th finite Borel construction
-(`TauCeti.ComplexProjectiveSpace.TorusBorel`), the bundle with fibre `M` associated with the finite
-torus model `ETₙ = (S²ⁿ⁺¹)^ι → (CPⁿ)^ι`. Let `k` be a commutative ring such that the homology
-`H_d(M; k)` is projective, and finitely generated for `d ≤ N`. This file proves the
-**Leray–Hirsch theorem** for `π`: if classes `e d : ι' d → Hᵈ(ETₙ ×_T M; k)` restrict, along the
-inclusion `v ↦ [x₀, v]` of one fibre and for every `d ≤ N`, to a basis of `Hᵈ(M; k)`, then
+Let $`T = (S^1)^{\iota}` be the torus of a finite type $`\iota`, let $`M` be a space with a
+continuous action of $`T`, and let $`\pi : ET_n \times_T M \to (CP^n)^{\iota}` be its $`n`-th finite
+Borel construction ({name}`TauCeti.ComplexProjectiveSpace.TorusBorel`), the bundle with fibre $`M`
+associated with the finite torus model $`ET_n = (S^{2n+1})^{\iota} \to (CP^n)^{\iota}`. Let $`k` be
+a commutative ring such that the homology $`H_d(M; k)` is projective, and finitely generated for
+$`d \le N`. This file proves the *Leray–Hirsch theorem* for $`\pi`: if classes
+$`e(d) : \iota'(d) \to H^d(ET_n \times_T M; k)` restrict, along the inclusion $`v \mapsto [x_0, v]`
+of one fibre and for every $`d \le N`, to a basis of $`H^d(M; k)`, then
 
-`⨁_{d + q = m} ⨁_{i : ι' d} H^q((CPⁿ)^ι; k) ⟶ Hᵐ(ETₙ ×_T M; k)`,
-`(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}`,
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota'(d)} H^q((CP^n)^{\iota}; k) \longrightarrow H^m(ET_n \times_T M; k)`,
+$`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}`,
 
-is bijective in every degree `m ≤ N`
-(`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`). So in degrees up to `N`
-every class of `ETₙ ×_T M` is uniquely a sum `∑ π^* a_{d,i} ⌣ e_{d,i}`. This is the finite-stage
-form of the statement that the equivariant cohomology `H_T^*(M; k)` is a free `H^*(BT; k)`-module
-on lifts of a basis of `H^*(M; k)`, whenever such lifts exist. The base `(CPⁿ)^ι` is compact and the
-total space `(S²ⁿ⁺¹)^ι` of the torus model is path connected, so this is the Leray–Hirsch theorem
-for associated bundles, `TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`.
+is bijective in every degree $`m \le N`
+({forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`). So in degrees up to
+$`N` every class of $`ET_n \times_T M` is uniquely a sum $`\sum \pi^* a_{d,i} \smile e_{d,i}`. This
+is the finite-stage form of the statement that the equivariant cohomology $`H_T^*(M; k)` is a free
+$`H^*(BT; k)`-module on lifts of a basis of $`H^*(M; k)`, whenever such lifts exist. The base
+$`(CP^n)^{\iota}` is compact and the total space $`(S^{2n+1})^{\iota}` of the torus model is path
+connected, so this is the Leray–Hirsch theorem for associated bundles,
+{name}`TauCeti.AssociatedBundle.lerayHirsch_bijective_of_fiberInclusion`.
 
 Classes for one stage can be taken from the next stage. The stage inclusion
-`ETₙ ×_T M → ETₙ₊₁ ×_T M` commutes with the fibre inclusions, so if classes on `ETₙ₊₁ ×_T M`
-satisfy the hypothesis, then the Leray–Hirsch map of `ETₙ ×_T M` with their restrictions is
-bijective in the same range
-(`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_succ`).
+$`ET_n \times_T M \to ET_{n+1} \times_T M` commutes with the fibre inclusions, so if classes on
+$`ET_{n+1} \times_T M` satisfy the hypothesis, then the Leray–Hirsch map of $`ET_n \times_T M` with
+their restrictions is bijective in the same range
+({forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_succ`).
 
 For a trivial action such classes always exist. The Borel construction is then the product
-`(CPⁿ)^ι × M`, and the pullbacks of a basis of `H^*(M; k)` along `[x, v] ↦ v` restrict to that
-basis on every fibre. So trivial torus spaces, such as the fixed locus of any torus space, are
-equivariantly formal at every finite stage
-(`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_trivial`).
+$`(CP^n)^{\iota} \times M`, and the pullbacks of a basis of $`H^*(M; k)` along $`[x, v] \mapsto v`
+restrict to that basis on every fibre. So trivial torus spaces, such as the fixed locus of any torus
+space, are equivariantly formal at every finite stage
+({forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_trivial`).
 
-**Torus spaces without odd cohomology.** Such lifts also exist when `M` has no cohomology in odd
-degrees. The base `(CPⁿ)^ι` has a finite CW structure with one zero-cell and no cells of odd
-dimension (`TauCeti.HasConnectedEvenFiniteCWStructure.pi`), and every fibre of `π` is homeomorphic
-to `M` (`Bundle.Trivialization.fiberIso`), hence has no odd cohomology
-(`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_fiber_torusBorel_of_odd`), so the
-relative cohomology of consecutive stages of the skeletal filtration of `ETₙ ×_T M` vanishes in
-odd degrees (`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`). Hence
-`ETₙ ×_T M` has no odd cohomology
-(`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_torusBorel_of_odd`), and restriction
-along every fibre inclusion `v ↦ [x₀, v]` is surjective in every degree
-(`TauCeti.ComplexProjectiveSpace.surjective_singularCohomologyMap_torusBorelFiberInclusion`), with
-any coefficients. So every basis of `H^*(M; k)` lifts, and the Leray–Hirsch map with the lifts is
-bijective (`TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective`): this is
-**integral equivariant formality** at the finite stages, the equivariant cohomology of `M` being
-free over the cohomology of `(CPⁿ)^ι` on lifts of a basis of the cohomology of `M`. The vanishing
-of odd cohomology cannot be dropped: for the circle acting on itself by translation,
-`ETₙ ×_T S¹` is `S²ⁿ⁺¹`, and for `n ≥ 1` the fibre class of degree one does not extend.
+*Torus spaces without odd cohomology.* Such lifts also exist when $`M` has no cohomology in odd
+degrees. The base $`(CP^n)^{\iota}` has a finite CW structure with one zero-cell and no cells of odd
+dimension ({name}`TauCeti.HasConnectedEvenFiniteCWStructure.pi`), and every fibre of $`\pi` is
+homeomorphic to $`M` ({name}`Bundle.Trivialization.fiberIso`), hence has no odd cohomology
+({forward}`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_fiber_torusBorel_of_odd`), so
+the relative cohomology of consecutive stages of the skeletal filtration of $`ET_n \times_T M`
+vanishes in odd degrees
+({name}`TauCeti.TopCat.isZero_singularCohomology_preimageSkeletonPair_of_odd`). Hence
+$`ET_n \times_T M` has no odd cohomology
+({forward}`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_torusBorel_of_odd`), and
+restriction along every fibre inclusion $`v \mapsto [x_0, v]` is surjective in every degree
+({forward}`TauCeti.ComplexProjectiveSpace.surjective_singularCohomologyMap_torusBorelFiberInclusion`),
+with any coefficients. So every basis of $`H^*(M; k)` lifts, and the Leray–Hirsch map with the lifts
+is bijective ({forward}`TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective`):
+this is *integral equivariant formality* at the finite stages, the equivariant cohomology of $`M`
+being free over the cohomology of $`(CP^n)^{\iota}` on lifts of a basis of the cohomology of $`M`.
+The vanishing of odd cohomology cannot be dropped: for the circle acting on itself by translation,
+$`ET_n \times_T S^1` is $`S^{2n+1}`, and for $`n \ge 1` the fibre class of degree one does not
+extend.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`: the Leray–Hirsch theorem for
-  the finite Borel construction `ETₙ ×_T M → (CPⁿ)^ι`.
-* `TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_succ`: classes satisfying
-  the Leray–Hirsch hypothesis on the next stage restrict to classes for which the Leray–Hirsch map
-  is bijective.
-* `TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_trivial`: for a trivial
-  action, the classes pulled back from `M` satisfy the Leray–Hirsch theorem.
-* `TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_torusBorel_of_odd`: a Borel
+* {forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`: the Leray–Hirsch
+  theorem for the finite Borel construction $`ET_n \times_T M \to (CP^n)^{\iota}`.
+* {forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_succ`: classes
+  satisfying the Leray–Hirsch hypothesis on the next stage restrict to classes for which the
+  Leray–Hirsch map is bijective.
+* {forward}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective_of_trivial`: for a
+  trivial action, the classes pulled back from $`M` satisfy the Leray–Hirsch theorem.
+* {forward}`TauCeti.ComplexProjectiveSpace.isZero_singularCohomology_torusBorel_of_odd`: a Borel
   construction of a space without odd cohomology has no odd cohomology.
-* `TauCeti.ComplexProjectiveSpace.surjective_singularCohomologyMap_torusBorelFiberInclusion`:
+* {forward}`TauCeti.ComplexProjectiveSpace.surjective_singularCohomologyMap_torusBorelFiberInclusion`:
   for a space without odd cohomology, every class of the fibre extends to the Borel construction.
-* `TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective`: integral equivariant
-  formality of a torus space without odd cohomology, at the finite stages.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_lerayHirsch_torusBorel_bijective`: integral
+  equivariant formality of a torus space without odd cohomology, at the finite stages.
 
 ## References
 
-* A. Borel, *Seminar on Transformation Groups*, Annals of Mathematics Studies 46, Princeton
+* A. Borel, _Seminar on Transformation Groups_, Annals of Mathematics Studies 46, Princeton
   University Press, 1960, Chapter IV.
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984),
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984),
   1–28, §2 (equivariant formality of spaces with cohomology in even degrees only).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4D.1 (Leray–Hirsch).
 -/
 
@@ -108,12 +115,13 @@ variable {ι : Type w} [Finite ι] {n : ℕ} {M : Type w} [TopologicalSpace M]
   [∀ d, Projective (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} k) d).obj
     (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of M))]
 
-/-- **The Leray–Hirsch theorem for a finite Borel construction.** Let `M` be a space with a
-continuous action of the torus `T = (S¹)^ι` whose homology `H_d(M; k)` is projective, and finitely
-generated for `d ≤ N`. If the classes `e d : ι' d → Hᵈ(ETₙ ×_T M; k)` restrict, along the fibre
-inclusion `v ↦ [x₀, v]` and for every `d ≤ N`, to a basis of `Hᵈ(M; k)`, then the Leray–Hirsch
-map `⨁_{d + q = m} ⨁_{i : ι' d} H^q((CPⁿ)^ι; k) ⟶ Hᵐ(ETₙ ×_T M; k)`,
-`(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}`, is bijective in every degree `m ≤ N`. -/
+/-- *The Leray–Hirsch theorem for a finite Borel construction.* Let {lean}`M` be a space with a
+continuous action of the torus $`T = (S^1)^{\iota}` whose homology $`H_d(M; k)` is projective, and
+finitely generated for $`d \le N`. If the classes $`e(d) : \iota'(d) \to H^d(ET_n \times_T M; k)`
+restrict, along the fibre inclusion $`v \mapsto [x_0, v]` and for every $`d \le N`, to a basis of
+$`H^d(M; k)`, then the Leray–Hirsch map
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota'(d)} H^q((CP^n)^{\iota}; k) \longrightarrow H^m(ET_n \times_T M; k)`,
+$`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}`, is bijective in every degree $`m \le N`. -/
 theorem lerayHirsch_torusBorel_bijective (N : ℕ)
     (hM : ∀ d ≤ N, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{w} k) d).obj (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of M)))
@@ -130,11 +138,12 @@ theorem lerayHirsch_torusBorel_bijective (N : ℕ)
   simp only [torusBorelFiberInclusion_eq_fiberInclusion] at he
   exact lerayHirsch_bijective_of_fiberInclusion N hM e _ he
 
-/-- **Leray–Hirsch classes restrict to the previous stage.** Let `e d : ι' d → Hᵈ(ETₙ₊₁ ×_T M; k)`
-be classes restricting, along the fibre inclusion `v ↦ [x₀, v]` of `ETₙ₊₁ ×_T M` at the image of
-a point `x₀` of `ETₙ` and for every `d ≤ N`, to a basis of `Hᵈ(M; k)`. Then the Leray–Hirsch map of
-`ETₙ ×_T M → (CPⁿ)^ι` with the restrictions of `e` along the stage inclusion
-`ETₙ ×_T M → ETₙ₊₁ ×_T M` is bijective in every degree `m ≤ N`. -/
+/-- *Leray–Hirsch classes restrict to the previous stage.* Let
+$`e(d) : \iota'(d) \to H^d(ET_{n+1} \times_T M; k)` be classes restricting, along the fibre
+inclusion $`v \mapsto [x_0, v]` of $`ET_{n+1} \times_T M` at the image of a point {lean}`x₀` of
+$`ET_n` and for every $`d \le N`, to a basis of $`H^d(M; k)`. Then the Leray–Hirsch map of
+$`ET_n \times_T M \to (CP^n)^{\iota}` with the restrictions of {lean}`e` along the stage inclusion
+$`ET_n \times_T M \to ET_{n+1} \times_T M` is bijective in every degree $`m \le N`. -/
 theorem lerayHirsch_torusBorel_bijective_of_succ (N : ℕ)
     (hM : ∀ d ≤ N, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{w} k) d).obj (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of M)))
@@ -171,13 +180,14 @@ theorem lerayHirsch_torusBorel_bijective_of_succ (N : ℕ)
   simp only [hres]
   exact he d hd
 
-/-- **Trivial torus spaces are equivariantly formal at the finite stages.** Let the torus act
-trivially on a space `M` whose homology `H_d(M; k)` is projective, and finitely generated for
-`d ≤ N`, and let `b d : ι' d → Hᵈ(M; k)` be a basis for every `d ≤ N`. Pull these classes back
-along the projection `ETₙ ×_T M → M`, `[x, v] ↦ v`
-(`TauCeti.ComplexProjectiveSpace.torusBorelSndOfTrivial`). Then the Leray–Hirsch map
-`⨁_{d + q = m} ⨁_{i : ι' d} H^q((CPⁿ)^ι; k) ⟶ Hᵐ(ETₙ ×_T M; k)` of these classes is bijective in
-every degree `m ≤ N`. This applies to the fixed locus of a torus space. -/
+/-- *Trivial torus spaces are equivariantly formal at the finite stages.* Let the torus act
+trivially on a space {lean}`M` whose homology $`H_d(M; k)` is projective, and finitely generated for
+$`d \le N`, and let $`b(d) : \iota'(d) \to H^d(M; k)` be a basis for every $`d \le N`. Pull these
+classes back along the projection $`ET_n \times_T M \to M`, $`[x, v] \mapsto v`
+({name}`TauCeti.ComplexProjectiveSpace.torusBorelSndOfTrivial`). Then the Leray–Hirsch map
+$`\bigoplus_{d + q = m} \bigoplus_{i \in \iota'(d)} H^q((CP^n)^{\iota}; k) \longrightarrow H^m(ET_n \times_T M; k)`
+of these classes is bijective in every degree $`m \le N`. This applies to the fixed locus of a torus
+space. -/
 theorem lerayHirsch_torusBorel_bijective_of_trivial
     (hT : ∀ (t : ι → sphere (0 : ℂ) 1) (v : M), t • v = v) (N : ℕ)
     (hM : ∀ d ≤ N, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor
@@ -204,10 +214,11 @@ section EvenCohomology
 variable {R : Type w} [Ring R] {k' : Type*} [Ring k'] [Linear k' (ModuleCat.{w} R)]
   {A : ModuleCat.{w} R}
 
-/-- **The fibres of a Borel construction of a torus space without odd cohomology have no odd
-cohomology.** If `H^q(M; A) = 0` for every odd `q`, then the fibre of `ETₙ ×_T M → (CPⁿ)^ι` over
-every point `b` has no cohomology in odd degrees: it is homeomorphic to `M` through the chart at
-`b` (`Bundle.Trivialization.fiberIso`). -/
+/-- *The fibres of a Borel construction of a torus space without odd cohomology have no odd
+cohomology.* If $`H^q(M; A) = 0` for every odd {lean}`q`, then the fibre of
+$`ET_n \times_T M \to (CP^n)^{\iota}` over every point {lean}`b` has no cohomology in odd degrees:
+it is homeomorphic to {lean}`M` through the chart at {lean}`b`
+({name}`Bundle.Trivialization.fiberIso`). -/
 theorem isZero_singularCohomology_fiber_torusBorel_of_odd
     (hM : ∀ q, Odd q → IsZero ((TopCat.of M).singularCohomology (ModuleCat.of R R) k' A q))
     (b : ι → ComplexProjectiveSpace n) {q : ℕ} (hq : Odd q) :
@@ -217,9 +228,9 @@ theorem isZero_singularCohomology_fiber_torusBorel_of_odd
     ((trivializationAt M (TorusBorel ι n M) b).fiberIso
       (FiberBundle.mem_baseSet_trivializationAt' b)).inv q))
 
-/-- **A Borel construction of a torus space without odd cohomology has no odd cohomology.** If
-`H^q(M; A) = 0` for every odd `q`, then `Hᵐ(ETₙ ×_T M; A) = 0` for every odd `m`: the base `(CPⁿ)^ι`
-has cells in even dimensions only. -/
+/-- *A Borel construction of a torus space without odd cohomology has no odd cohomology.* If
+$`H^q(M; A) = 0` for every odd $`q`, then $`H^m(ET_n \times_T M; A) = 0` for every odd {lean}`m`:
+the base $`(CP^n)^{\iota}` has cells in even dimensions only. -/
 theorem isZero_singularCohomology_torusBorel_of_odd
     (hM : ∀ q, Odd q → IsZero ((TopCat.of M).singularCohomology (ModuleCat.of R R) k' A q))
     {m : ℕ} (hm : Odd m) :
@@ -231,11 +242,11 @@ theorem isZero_singularCohomology_torusBorel_of_odd
     (TauCeti.TopCat.mem_serreFibrations_proj M (TorusBorel ι n M)) R k' A hodd
     (fun _ _ _ ↦ isZero_singularCohomology_fiber_torusBorel_of_odd hM _) hm
 
-/-- **Every class of a torus space without odd cohomology extends to its Borel construction.** If
-`H^q(M; A) = 0` for every odd `q`, then restriction along the fibre inclusion `v ↦ [x₀, v]`,
-`Hᵐ(ETₙ ×_T M; A) ⟶ Hᵐ(M; A)`, is surjective in every degree `m`. So every basis of the
-cohomology of `M` lifts to classes satisfying the hypothesis of
-`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`. -/
+/-- *Every class of a torus space without odd cohomology extends to its Borel construction.* If
+$`H^q(M; A) = 0` for every odd $`q`, then restriction along the fibre inclusion
+$`v \mapsto [x_0, v]`, $`H^m(ET_n \times_T M; A) \longrightarrow H^m(M; A)`, is surjective in every
+degree {lean}`m`. So every basis of the cohomology of {lean}`M` lifts to classes satisfying the
+hypothesis of {name}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`. -/
 theorem surjective_singularCohomologyMap_torusBorelFiberInclusion
     (hM : ∀ q, Odd q → IsZero ((TopCat.of M).singularCohomology (ModuleCat.of R R) k' A q))
     (x₀ : ET ι n) (m : ℕ) :
@@ -260,17 +271,18 @@ theorem surjective_singularCohomologyMap_torusBorelFiberInclusion
     TopCat.singularCohomologyMap_comp]
   infer_instance
 
-/-- **Integral equivariant formality of torus spaces without odd cohomology.** Let `M` be a space
-with a continuous action of the torus `T = (S¹)^ι`, whose homology `H_d(M; k)` is projective, and
-finitely generated for `d ≤ N`, and whose cohomology `H^q(M; k)` vanishes in every odd degree `q`.
-Then for every family `b d` of classes that is a basis of `Hᵈ(M; k)` for `d ≤ N` there exist lifts
-`e d` of `b d` along the fibre inclusion `v ↦ [x₀, v]` to classes of the finite Borel construction
-`ETₙ ×_T M` for which the Leray–Hirsch map `(a_{d,i}) ↦ ∑ π^* a_{d,i} ⌣ e_{d,i}` from
-`⨁_{d + q = m} ⨁_i H^q((CPⁿ)^ι; k)` to `Hᵐ(ETₙ ×_T M; k)` is bijective in every degree `m ≤ N`.
-By `TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`, the map is bijective for any
-lifts.
-So in degrees up to `N` the equivariant cohomology is free over the cohomology of `(CPⁿ)^ι`, on
-lifts of a basis of the cohomology of `M`. -/
+/-- *Integral equivariant formality of torus spaces without odd cohomology.* Let {lean}`M` be a
+space with a continuous action of the torus $`T = (S^1)^{\iota}`, whose homology $`H_d(M; k)` is
+projective, and finitely generated for $`d \le N`, and whose cohomology $`H^q(M; k)` vanishes in
+every odd degree $`q`. Then for every family $`b(d)` of classes that is a basis of $`H^d(M; k)` for
+$`d \le N` there exist lifts $`e(d)` of $`b(d)` along the fibre inclusion $`v \mapsto [x_0, v]` to
+classes of the finite Borel construction $`ET_n \times_T M` for which the Leray–Hirsch map
+$`(a_{d,i}) \mapsto \sum \pi^* a_{d,i} \smile e_{d,i}` from
+$`\bigoplus_{d + q = m} \bigoplus_i H^q((CP^n)^{\iota}; k)` to $`H^m(ET_n \times_T M; k)` is
+bijective in every degree $`m \le N`. By
+{name}`TauCeti.ComplexProjectiveSpace.lerayHirsch_torusBorel_bijective`, the map is bijective for
+any lifts. So in degrees up to {lean}`N` the equivariant cohomology is free over the cohomology of
+$`(CP^n)^{\iota}`, on lifts of a basis of the cohomology of {lean}`M`. -/
 theorem exists_lerayHirsch_torusBorel_bijective (N : ℕ)
     (hM : ∀ d ≤ N, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{w} k) d).obj (𝟙_ (ModuleCat.{w} k))).obj (TopCat.of M)))

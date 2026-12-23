@@ -11,83 +11,108 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cup.Pullback
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Field
 import TauCeti.CategoryTheory.Preadditive.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative cap product followed by push-forward
 
-For a topological pair `P = (X, Z)`, a continuous map `p₀ : X ⟶ Y`, and a relative class
-`u ∈ Hⁿ(X, Z; K)` over a commutative ring `K`, this file defines the homological counterpart of
-`TopPair.pullbackCup`,
+For a topological pair $`P = (X, Z)`, a continuous map $`p_0 : X \longrightarrow Y`, and a relative
+class $`u \in H^n(X, Z; K)` over a commutative ring $`K`, this file defines the homological
+counterpart of {name}`TopPair.pullbackCup`,
 
-`TopPair.pushforwardCap`: `Hₘ(X, Z; A) ⟶ Hₚ(Y; A)`, `x ↦ p₀_*(x ⌢ u)` (`n + p = m`),
+{forward}`TopPair.pushforwardCap`: $`H_m(X, Z; A) \longrightarrow H_p(Y; A)`,
+$`x \mapsto p_{0*}(x \frown u)` ($`n + p = m`),
 
-as a `K`-linear map in `u` for any `K`-module `A`. Applied to the Thom pair `(E, E₀)` of a bundle
-and its projection `π : E ⟶ B`, this is `TauCeti.homologyThomMap`.
+as a $`K`-linear map in $`u` for any $`K`-module $`A`. Applied to the Thom pair $`(E, E_0)` of a
+bundle and its projection $`\pi : E \longrightarrow B`, this is
+{name (scope := "TauCeti.Topology.VectorBundle.Thom.Homology")}`TauCeti.homologyThomMap`.
 
-Under the Kronecker pairing (`TopPair.singularCap_comp_singularKronecker`) and graded commutativity
-(`TopPair.singularCup_gradedComm`), `pushforwardCap` is transpose to `TopPair.pullbackCup` up to
-`(-1)^(n p)`: `⟨a, p₀_*(x ⌢ u)⟩ = (-1)^(n p) ⟨p₀^* a ⌣ u, x⟩`
-(`TopPair.pushforwardCap_comp_singularKronecker`). Over a field `K`, universal coefficient duality
-(`TopCat.singularCohomologyDualEquiv`, `TopPair.singularCohomologyDualEquiv`) implies that
-bijectivity of `p₀_*(- ⌢ u)` on `K`-homology is equivalent to that of `p₀^*(-) ⌣ u` on
-`K`-cohomology (`TopPair.bijective_pushforwardCap_iff`). Over any commutative ring `K`, when the
-Kronecker maps of `Y` in degree `p` and of `(X, Z)` in degree `m` are bijective, invertibility
-of `p₀_*(- ⌢ u)` yields bijectivity of `TopPair.pullbackCup` for `M`
-(`TopPair.bijective_pullbackCup_of_isIso_pushforwardCap`). Conversely, over any commutative ring,
-if `p₀^*(-) ⌣ u` is bijective with coefficients in every injective `K`-module, then `p₀_*(- ⌢ u)` is
-an isomorphism on `K`-homology (`TopPair.isIso_pushforwardCap_of_bijective_pullbackCup`): for
-injective coefficients the Kronecker maps are bijective, so precomposition with `p₀_*(- ⌢ u)` is
-bijective on morphisms into every injective module, and injective modules detect isomorphisms
-(`CategoryTheory.Injective.isCoseparating_isInjective` and
-`CategoryTheory.ObjectProperty.IsCoseparating.isCodetecting`).
+Under the Kronecker pairing ({name}`TopPair.singularCap_comp_singularKronecker`) and graded
+commutativity ({name}`TopPair.singularCup_gradedComm`),
+{forward (full := TopPair.pushforwardCap)}`pushforwardCap` is transpose to
+{name}`TopPair.pullbackCup` up to $`(-1)^{n p}`:
+$`\langle a, p_{0*}(x \frown u)\rangle = (-1)^{n p} \langle p_0^* a \smile u, x\rangle`
+({forward}`TopPair.pushforwardCap_comp_singularKronecker`). Over a field $`K`, universal coefficient
+duality ({name}`TopCat.singularCohomologyDualEquiv`, {name}`TopPair.singularCohomologyDualEquiv`)
+implies that bijectivity of $`p_{0*}(- \frown u)` on $`K`-homology is equivalent to that of
+$`p_0^*(-) \smile u` on $`K`-cohomology ({forward}`TopPair.bijective_pushforwardCap_iff`). Over any
+commutative ring $`K`, when the Kronecker maps of $`Y` in degree $`p` and of $`(X, Z)` in degree
+$`m` are bijective, invertibility of $`p_{0*}(- \frown u)` yields bijectivity of
+{name}`TopPair.pullbackCup` for $`M`
+({forward}`TopPair.bijective_pullbackCup_of_isIso_pushforwardCap`). Conversely, over any commutative
+ring, if $`p_0^*(-) \smile u` is bijective with coefficients in every injective $`K`-module, then
+$`p_{0*}(- \frown u)` is an isomorphism on $`K`-homology
+({forward}`TopPair.isIso_pushforwardCap_of_bijective_pullbackCup`): for injective coefficients the
+Kronecker maps are bijective, so precomposition with $`p_{0*}(- \frown u)` is bijective on morphisms
+into every injective module, and injective modules detect isomorphisms
+({name}`CategoryTheory.Injective.isCoseparating_isInjective` and
+{name}`CategoryTheory.ObjectProperty.IsCoseparating.isCodetecting`).
 
-At the chain level, a relative cocycle `φ` of degree `n` representing `u` gives a chain map
-`x ↦ (-1)^(n p) p₀_*(x ⌢ φ)` from the relative chains of `(X, Z)` to the chains of `Y` placed `n`
-degrees higher (`TopPair.pushforwardCapChainMap`, an instance of
-`TauCeti.ChainComplex.capChainMap`). It induces `p₀_*(- ⌢ u)` on homology up to sign, so it is a
-quasi-isomorphism when `p₀_*(- ⌢ u)` is an isomorphism in every degree and the relative homology
-vanishes below `n` (`TopPair.quasiIso_pushforwardCapChainMap`), and it is natural in maps of pairs
-(`TopPair.pushforwardCapChainMap_naturality`). This is the form in which the homology Thom
-isomorphism can be compared with chain maps, for instance equivariant ones.
+At the chain level, a relative cocycle $`\varphi` of degree $`n` representing $`u` gives a chain map
+$`x \mapsto (-1)^{n p} p_{0*}(x \frown \varphi)` from the relative chains of $`(X, Z)` to the chains
+of $`Y` placed $`n` degrees higher ({forward}`TopPair.pushforwardCapChainMap`, an instance of
+{name}`TauCeti.ChainComplex.capChainMap`). It induces $`p_{0*}(- \frown u)` on homology up to sign,
+so it is a quasi-isomorphism when $`p_{0*}(- \frown u)` is an isomorphism in every degree and the
+relative homology vanishes below $`n` ({forward}`TopPair.quasiIso_pushforwardCapChainMap`), and it
+is natural in maps of pairs ({forward}`TopPair.pushforwardCapChainMap_naturality`). This is the form
+in which the homology Thom isomorphism can be compared with chain maps, for instance equivariant
+ones.
 
-The map `x ↦ p₀_*(x ⌢ u)` is linear over the cohomology ring of `Y` up to sign, the **projection
-formula** `p₀_*((x ⌢ p₀^* ψ) ⌢ u) = (-1)^(n r) p₀_*(x ⌢ u) ⌢ ψ` for `ψ ∈ Hʳ(Y; K)`, where
-`x ⌢ p₀^* ψ` is the cap product of absolute cohomology with relative homology
-(`TopPair.map_singularCap_absoluteSingularCap`, and `TopPair.pushforwardCap_absoluteSingularCap`
-for `pushforwardCap`). Both sides are compared through their Kronecker pairings with classes with
-injective coefficients, which separate homology classes: by
-`TopPair.absoluteSingularCap_comp_singularKronecker` and
-`TopPair.singularCap_comp_singularKronecker` the pairings are those of cup products, which agree
-up to the sign by graded commutativity and associativity of the cup product of absolute and
-relative cohomology (`TopPair.singularCup_cup_alexanderWhitneyDiagonal`). For the Thom pair of a
-vector bundle this is the linearity of the homology Thom map over the cohomology of the base.
+The map $`x \mapsto p_{0*}(x \frown u)` is linear over the cohomology ring of $`Y` up to sign, the
+*projection formula*
+$`p_{0*}((x \frown p_0^* \psi) \frown u) = (-1)^{n r} p_{0*}(x \frown u) \frown \psi` for
+$`\psi \in H^r(Y; K)`, where $`x \frown p_0^* \psi` is the cap product of absolute cohomology with
+relative homology ({forward}`TopPair.map_singularCap_absoluteSingularCap`, and
+{forward}`TopPair.pushforwardCap_absoluteSingularCap` for
+{forward (full := TopPair.pushforwardCap)}`pushforwardCap`). Both sides are compared through their
+Kronecker pairings with classes with injective coefficients, which separate homology classes: by
+{name}`TopPair.absoluteSingularCap_comp_singularKronecker` and
+{name}`TopPair.singularCap_comp_singularKronecker` the pairings are those of cup products, which
+agree up to the sign by graded commutativity and associativity of the cup product of absolute and
+relative cohomology ({forward}`TopPair.singularCup_cup_alexanderWhitneyDiagonal`). For the Thom pair
+of a vector bundle this is the linearity of the homology Thom map over the cohomology of the base.
 
 ## Main definitions and results
 
-* `TopPair.pushforwardCap`, `TopPair.pushforwardCap_naturality`: `x ↦ p₀_*(x ⌢ u)` and naturality.
-* `TopPair.pushforwardCap_eq_cap`: `pushforwardCap` as a single `TauCeti.ChainComplex.cap`.
-* `TopPair.pushforwardCap_comp_singularKronecker`: Kronecker duality with `TopPair.pullbackCup`.
-* `TopPair.bijective_pushforwardCap_iff`: field duality between `pushforwardCap` and `pullbackCup`.
-* `TopPair.bijective_pullbackCup_of_isIso_pushforwardCap`: duality transferring invertibility of
-  `pushforwardCap` to bijectivity of `pullbackCup` when the Kronecker maps in degrees `p` and `m`
+* {forward}`TopPair.pushforwardCap`, {forward}`TopPair.pushforwardCap_naturality`:
+  $`x \mapsto p_{0*}(x \frown u)` and naturality.
+* {forward}`TopPair.pushforwardCap_eq_cap`:
+  {forward (full := TopPair.pushforwardCap)}`pushforwardCap` as a single
+  {name}`TauCeti.ChainComplex.cap`.
+* {forward}`TopPair.pushforwardCap_comp_singularKronecker`: Kronecker duality with
+  {name}`TopPair.pullbackCup`.
+* {forward}`TopPair.bijective_pushforwardCap_iff`: field duality between
+  {forward (full := TopPair.pushforwardCap)}`pushforwardCap` and
+  {name (full := TopPair.pullbackCup)}`pullbackCup`.
+* {forward}`TopPair.bijective_pullbackCup_of_isIso_pushforwardCap`: duality transferring
+  invertibility of {forward (full := TopPair.pushforwardCap)}`pushforwardCap` to bijectivity of
+  {name (full := TopPair.pullbackCup)}`pullbackCup` when the Kronecker maps in degrees $`p` and $`m`
   are bijective.
-* `TopPair.isIso_pushforwardCap_of_bijective_pullbackCup`: over any commutative ring, bijectivity
-  of `pullbackCup` for all injective coefficient modules makes `pushforwardCap` an isomorphism.
-* `TopPair.pushforwardCapChainMap`: `x ↦ p₀_*(x ⌢ φ)` for a relative cocycle `φ`, as a chain map
-  to the shifted chains of `Y`, with its naturality `TopPair.pushforwardCapChainMap_naturality`.
-* `TopPair.homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom`: on homology it is
-  `pushforwardCap` of the class of `φ`, up to sign.
-* `TopPair.quasiIso_pushforwardCapChainMap`: it is a quasi-isomorphism when `pushforwardCap` of
-  the class is an isomorphism in every degree and the relative homology vanishes below `n`.
-* `TopPair.singularCup_cup_alexanderWhitneyDiagonal`: `a ⌣ (v ⌣ b) = (-1)^(n r) v ⌣ (a ⌣ b)`
-  for a relative class `v` and absolute classes `a` and `b`.
-* `TopPair.map_singularCap_absoluteSingularCap`, `TopPair.pushforwardCap_absoluteSingularCap`:
-  the projection formula `p₀_*((x ⌢ p₀^* ψ) ⌢ u) = (-1)^(n r) p₀_*(x ⌢ u) ⌢ ψ`.
+* {forward}`TopPair.isIso_pushforwardCap_of_bijective_pullbackCup`: over any commutative ring,
+  bijectivity of {name (full := TopPair.pullbackCup)}`pullbackCup` for all injective coefficient
+  modules makes {forward (full := TopPair.pushforwardCap)}`pushforwardCap` an isomorphism.
+* {forward}`TopPair.pushforwardCapChainMap`: $`x \mapsto p_{0*}(x \frown \varphi)` for a relative
+  cocycle $`\varphi`, as a chain map to the shifted chains of $`Y`, with its naturality
+  {forward}`TopPair.pushforwardCapChainMap_naturality`.
+* {forward}`TopPair.homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom`: on homology it
+  is {forward (full := TopPair.pushforwardCap)}`pushforwardCap` of the class of $`\varphi`, up to
+  sign.
+* {forward}`TopPair.quasiIso_pushforwardCapChainMap`: it is a quasi-isomorphism when
+  {forward (full := TopPair.pushforwardCap)}`pushforwardCap` of the class is an isomorphism in every
+  degree and the relative homology vanishes below $`n`.
+* {forward}`TopPair.singularCup_cup_alexanderWhitneyDiagonal`:
+  $`a \smile (v \smile b) = (-1)^{n r} v \smile (a \smile b)` for a relative class $`v` and absolute
+  classes $`a` and $`b`.
+* {forward}`TopPair.map_singularCap_absoluteSingularCap`,
+  {forward}`TopPair.pushforwardCap_absoluteSingularCap`: the projection formula
+  $`p_{0*}((x \frown p_0^* \psi) \frown u) = (-1)^{n r} p_{0*}(x \frown u) \frown \psi`.
 
 ## References
 
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, §§6–7.
-* A. Hatcher, *Algebraic Topology*, §3.3.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, §§6–7.
+* A. Hatcher, _Algebraic Topology_, §3.3.
 -/
 
 public section
@@ -100,9 +125,10 @@ universe w
 
 namespace TopPair
 
-/-- For `P = (X, Z)`, `p₀ : X ⟶ Y`, and `u ∈ Hⁿ(X, Z; K)`, the morphism `Hₘ(X, Z; A) ⟶ Hₚ(Y; A)`,
-`x ↦ p₀_*(x ⌢ u)` (`n + p = m`), `K`-linear in `u` (`TopPair.singularCap` followed by `(Hₚ).map p₀`,
-paired via the left unitor `K ⊗ A ≅ A`). -/
+/-- For $`P = (X, Z)`, $`p_0 : X \longrightarrow Y`, and $`u \in H^n(X, Z; K)`, the morphism
+$`H_m(X, Z; A) \longrightarrow H_p(Y; A)`, $`x \mapsto p_{0*}(x \frown u)` ($`n + p = m`),
+{lean}`K`-linear in $`u` ({name}`TopPair.singularCap` followed by $`H_p(p_0)`, paired via the left
+unitor $`K \otimes A \cong A`). -/
 def pushforwardCap {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y)
     (A : ModuleCat.{w} K) (n p m : ℕ) (h : n + p = m) :
     P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n →ₗ[K]
@@ -112,16 +138,17 @@ def pushforwardCap {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : TopCat.{w}} 
       (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} K) p).obj A).map p₀) ∘ₗ
     P.singularCap K (λ_ A).inv (λ_ A).hom n p m h
 
-/-- `TopPair.pushforwardCap` is `TopPair.singularCap` postcomposed with `(Hₚ(-; A)).map p₀`. -/
+/-- {name}`TopPair.pushforwardCap` is {name}`TopPair.singularCap` postcomposed with
+$`H_p(-; A)(p_0)`. -/
 theorem pushforwardCap_apply {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : TopCat.{w}}
     (p₀ : P.fst ⟶ Y) (A : ModuleCat.{w} K) {n p m : ℕ} (h : n + p = m)
     (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
     P.pushforwardCap p₀ A n p m h u = P.singularCap K (λ_ A).inv (λ_ A).hom n p m h u ≫
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} K) p).obj A).map p₀ := (rfl)
 
-/-- `TopPair.pushforwardCap` is the cap product `TauCeti.ChainComplex.cap` along the relative
-Alexander–Whitney diagonal, with the pairing of coefficients followed by the push-forward along
-`p₀` as the action. -/
+/-- {name}`TopPair.pushforwardCap` is the cap product {name}`TauCeti.ChainComplex.cap` along the
+relative Alexander–Whitney diagonal, with the pairing of coefficients followed by the push-forward
+along {lean}`p₀` as the action. -/
 theorem pushforwardCap_eq_cap {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : TopCat.{w}}
     (p₀ : P.fst ⟶ Y) (A : ModuleCat.{w} K) {n p m : ℕ} (h : n + p = m)
     (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
@@ -141,7 +168,7 @@ theorem pushforwardCap_eq_cap {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : T
   rw [pushforwardCap_apply, singularCap_def]
   exact this
 
-/-- **Naturality of `x ↦ p₀_*(x ⌢ u)`** in maps of pairs covering maps of targets. -/
+/-- *Naturality of $`x \mapsto p_{0*}(x \frown u)`* in maps of pairs covering maps of targets. -/
 theorem pushforwardCap_naturality {K : Type w} [CommRing K] {P P' : TopPair.{w}}
     {Y Y' : TopCat.{w}} (φ : P' ⟶ P) (p₀ : P.fst ⟶ Y) (p₀' : P'.fst ⟶ Y') (g : Y' ⟶ Y)
     (hφ : TopPair.Hom.fst φ ≫ p₀ = p₀' ≫ g) (A : ModuleCat.{w} K) {n p m : ℕ} (h : n + p = m)
@@ -152,8 +179,9 @@ theorem pushforwardCap_naturality {K : Type w} [CommRing K] {P P' : TopPair.{w}}
   rw [pushforwardCap_apply, pushforwardCap_apply, Category.assoc, ← Functor.map_comp, ← hφ,
     Functor.map_comp, ← Category.assoc, TopPair.singularCap_naturality, Category.assoc]
 
-/-- **Kronecker duality between `TopPair.pushforwardCap` and `TopPair.pullbackCup`**:
-`⟨a, p₀_*(x ⌢ u)⟩ = (-1)^(n p) ⟨p₀^* a ⌣ u, x⟩` for `u ∈ Hⁿ(P; K)`, `a ∈ Hᵖ(Y; K, M)`, `n + p = m`.
+/-- *Kronecker duality between {name}`TopPair.pushforwardCap` and {name}`TopPair.pullbackCup`*:
+$`\langle a, p_{0*}(x \frown u)\rangle = (-1)^{n p} \langle p_0^* a \smile u, x\rangle` for
+$`u \in H^n(P; K)`, $`a \in H^p(Y; K, M)`, $`n + p = m`.
 -/
 theorem pushforwardCap_comp_singularKronecker {K : Type w} [CommRing K] (P : TopPair.{w})
     {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y) {M : ModuleCat.{w} K} {n p m : ℕ} (h : n + p = m)
@@ -172,8 +200,8 @@ theorem pushforwardCap_comp_singularKronecker {K : Type w} [CommRing K] (P : Top
     rfl
   · exact braiding_leftUnitor M
 
-/-- **Over a field, `TopPair.pushforwardCap` is bijective if and only if `TopPair.pullbackCup` is**
-(`n + p = m`, coefficients in `K`). -/
+/-- *Over a field, {name}`TopPair.pushforwardCap` is bijective if and only if
+{name}`TopPair.pullbackCup` is* ($`n + p = m`, coefficients in {lean}`K`). -/
 theorem bijective_pushforwardCap_iff {K : Type w} [Field K] (P : TopPair.{w}) {Y : TopCat.{w}}
     (p₀ : P.fst ⟶ Y) {n p m : ℕ} (h : n + p = m)
     (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n) :
@@ -198,9 +226,10 @@ theorem bijective_pushforwardCap_iff {K : Type w} [Field K] (P : TopPair.{w}) {Y
   rw [e, EquivLike.comp_bijective, EquivLike.comp_bijective, EquivLike.bijective_comp,
     LinearMap.dualMap_bijective_iff]
 
-/-- Over a commutative ring `K`, if the Kronecker maps of `Y` in degree `p` and of `P` in degree
-`m` are bijective and `TopPair.pushforwardCap` in degree `m = n + p` is an isomorphism in
-`ModuleCat K`, then `TopPair.pullbackCup` in degree `p` (`p + n = m`) is bijective for `M`. -/
+/-- Over a commutative ring {lean}`K`, if the Kronecker maps of {lean}`Y` in degree {lean}`p` and of
+{lean}`P` in degree {lean}`m` are bijective and {name}`TopPair.pushforwardCap` in degree
+$`m = n + p` is an isomorphism in {lean}`ModuleCat K`, then {name}`TopPair.pullbackCup` in degree
+{lean}`p` ($`p + n = m`) is bijective for {lean}`M`. -/
 theorem bijective_pullbackCup_of_isIso_pushforwardCap {K : Type w} [CommRing K] (P : TopPair.{w})
     {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y) (M : ModuleCat.{w} K) {n p m : ℕ} (h : p + n = m)
     (hY : Function.Bijective (Y.singularKronecker (R := ModuleCat.of K K) (M := M) K p))
@@ -226,11 +255,12 @@ theorem bijective_pullbackCup_of_isIso_pushforwardCap {K : Type w} [CommRing K] 
   exact eP.symm.bijective.comp (((isUnit_neg_one.pow (n * p)).smul_bijective.comp
     (Linear.homCongr K T.symm (Iso.refl M)).bijective).comp eY.bijective)
 
-/-- **Cohomology with injective coefficients detects the homology map** `x ↦ p₀_*(x ⌢ u)`: over a
-commutative ring `K`, if `TopPair.pullbackCup` in degree `p` (`p + n = m`) is bijective with
-coefficients in every injective `K`-module `M`, then `TopPair.pushforwardCap` with coefficients
-in `K` is an isomorphism `Hₘ(X, Z; K) ≅ Hₚ(Y; K)` in `ModuleCat K`. No hypothesis on `K` or on
-the homology is needed, unlike the field case `TopPair.bijective_pushforwardCap_iff`. -/
+/-- *Cohomology with injective coefficients detects the homology map*
+$`x \mapsto p_{0*}(x \frown u)`: over a commutative ring {lean}`K`, if {name}`TopPair.pullbackCup`
+in degree {lean}`p` ($`p + n = m`) is bijective with coefficients in every injective
+{lean}`K`-module $`M`, then {name}`TopPair.pushforwardCap` with coefficients in {lean}`K` is an
+isomorphism $`H_m(X, Z; K) \cong H_p(Y; K)` in {lean}`ModuleCat K`. No hypothesis on {lean}`K` or on
+the homology is needed, unlike the field case {name}`TopPair.bijective_pushforwardCap_iff`. -/
 theorem isIso_pushforwardCap_of_bijective_pullbackCup {K : Type w} [CommRing K] (P : TopPair.{w})
     {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y) {n p m : ℕ} (h : n + p = m)
     (u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)
@@ -264,14 +294,15 @@ open HomologicalComplex ComplexShape
 variable {K : Type w} [CommRing K] (P : TopPair.{w}) {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y)
   (A : ModuleCat.{w} K) (n : ℕ)
 
-/-- **`x ↦ p₀_*(x ⌢ φ)` as a chain map.** For a relative cocycle `φ` of degree `n` of the pair
-`P = (X, Z)` with coefficients in `K` and a map `p₀ : X ⟶ Y`, the chain map from the relative
-chains of `P` to the chains of `Y` placed `n` degrees higher which sends a relative chain `x` of
-degree `n + p` to `(-1)^(n p) p₀_*(x ⌢ φ)`, with coefficients in any `K`-module `A`: capping with
-`φ` (`TauCeti.ChainComplex.capChainMap`) along the relative Alexander–Whitney diagonal, paired by
-the left unitor `K ⊗ A ≅ A` and followed by the push-forward along `p₀`. On homology it is
-`TopPair.pushforwardCap` of the class of `φ`, up to sign
-(`TopPair.homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom`). -/
+/-- *$`x \mapsto p_{0*}(x \frown \varphi)` as a chain map.* For a relative cocycle {lean}`φ` of
+degree {lean}`n` of the pair $`P = (X, Z)` with coefficients in {lean}`K` and a map
+$`p_0 : X \longrightarrow Y`, the chain map from the relative chains of {lean}`P` to the chains of
+{lean}`Y` placed {lean}`n` degrees higher which sends a relative chain $`x` of degree $`n + p` to
+$`(-1)^{n p} p_{0*}(x \frown \varphi)`, with coefficients in any {lean}`K`-module {lean}`A`: capping
+with {lean}`φ` ({name}`TauCeti.ChainComplex.capChainMap`) along the relative Alexander–Whitney
+diagonal, paired by the left unitor $`K \otimes A \cong A` and followed by the push-forward along
+{lean}`p₀`. On homology it is {name}`TopPair.pushforwardCap` of the class of {lean}`φ`, up to sign
+({forward}`TopPair.homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom`). -/
 def pushforwardCapChainMap (φ : (P.singularChainComplex (ModuleCat.of K K)).X n ⟶ ModuleCat.of K K)
     (hφ : (P.singularChainComplex (ModuleCat.of K K)).d (n + 1) n ≫ φ = 0) :
     P.singularChainComplex A ⟶
@@ -280,9 +311,9 @@ def pushforwardCapChainMap (φ : (P.singularChainComplex (ModuleCat.of K K)).X n
     ((TopCat.toSSet.obj P.fst).chainComplexPairing (λ_ A).hom ≫
       SSet.chainComplexMap (TopCat.toSSet.map p₀) A) n φ hφ
 
-/-- `TopPair.pushforwardCapChainMap` is capping with the cocycle along the relative
+/-- {name}`TopPair.pushforwardCapChainMap` is capping with the cocycle along the relative
 Alexander–Whitney diagonal, with the pairing of coefficients followed by the push-forward along
-`p₀` as the action. -/
+{lean}`p₀` as the action. -/
 theorem pushforwardCapChainMap_def
     (φ : (P.singularChainComplex (ModuleCat.of K K)).X n ⟶ ModuleCat.of K K)
     (hφ : (P.singularChainComplex (ModuleCat.of K K)).d (n + 1) n ≫ φ = 0) :
@@ -292,10 +323,11 @@ theorem pushforwardCapChainMap_def
           SSet.chainComplexMap (TopCat.toSSet.map p₀) A) n φ hφ :=
   (rfl)
 
-/-- **Naturality of `x ↦ p₀_*(x ⌢ φ)` as a chain map**, the chain-level projection formula: for a
-map of pairs `f : P' ⟶ P` covering `g : Y' ⟶ Y`, in the sense that `f ≫ p₀ = p₀' ≫ g` on the
-ambient spaces, pushing chains forward along `f` and then capping with `φ` is capping with the
-pull-back `f^*φ` and then pushing forward along `g`. -/
+/-- *Naturality of $`x \mapsto p_{0*}(x \frown \varphi)` as a chain map*, the chain-level projection
+formula: for a map of pairs $`f : P' \longrightarrow P` covering $`g : Y' \longrightarrow Y`, in the
+sense that $`f \gg p_0 = p_0' \gg g` on the ambient spaces, pushing chains forward along {lean}`f`
+and then capping with {lean}`φ` is capping with the pull-back $`f^*\varphi` and then pushing forward
+along {lean}`g`. -/
 theorem pushforwardCapChainMap_naturality {P' : TopPair.{w}} {Y' : TopCat.{w}} (f : P' ⟶ P)
     (p₀' : P'.fst ⟶ Y') (g : Y' ⟶ Y) (hf : Hom.fst f ≫ p₀ = p₀' ≫ g)
     (φ : (P.singularChainComplex (ModuleCat.of K K)).X n ⟶ ModuleCat.of K K)
@@ -317,9 +349,10 @@ theorem pushforwardCapChainMap_naturality {P' : TopPair.{w}} {Y' : TopCat.{w}} (
     (alexanderWhitneyDiagonal_naturality f (λ_ A).inv)
     (by rw [Category.assoc, hg, ← SSet.chainComplexPairing_naturality_assoc]; rfl) hφ
 
-/-- **`x ↦ p₀_*(x ⌢ φ)` as a chain map computes `TopPair.pushforwardCap`**: for a relative cocycle
-`φ` of degree `n`, the map it induces on homology in degree `m = n + p`, read in `Hₚ(Y; A)`, is
-`(-1)^(n p)` times `x ↦ p₀_*(x ⌢ u)` for the class `u` of `φ`. -/
+/-- *$`x \mapsto p_{0*}(x \frown \varphi)` as a chain map computes {name}`TopPair.pushforwardCap`*:
+for a relative cocycle {lean}`φ` of degree {lean}`n`, the map it induces on homology in degree
+$`m = n + p`, read in $`H_p(Y; A)`, is $`(-1)^{n p}` times $`x \mapsto p_{0*}(x \frown u)` for the
+class $`u` of {lean}`φ`. -/
 theorem homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom (p m : ℕ) (h : n + p = m)
     (φ : (P.singularCochainComplex (ModuleCat.of K K) K (ModuleCat.of K K)).cycles n) :
     homologyMap (P.pushforwardCapChainMap p₀ A n
@@ -335,10 +368,11 @@ theorem homologyMap_pushforwardCapChainMap_comp_extendHomologyIso_hom (p m : ℕ
     h φ).trans ?_
   exact congrArg (((-1 : ℤ) ^ (n * p)) • ·) (pushforwardCap_eq_cap P p₀ A h _).symm
 
-/-- **`x ↦ p₀_*(x ⌢ φ)` is a quasi-isomorphism** onto the chains of `Y` placed `n` degrees higher
-when the relative homology of `P` with coefficients in `A` vanishes below `n` and
-`x ↦ p₀_*(x ⌢ u)` is an isomorphism `Hₙ₊ₚ(X, Z; A) ≅ Hₚ(Y; A)` in every degree, for the class
-`u` of the relative cocycle `φ`. -/
+/-- *$`x \mapsto p_{0*}(x \frown \varphi)` is a quasi-isomorphism* onto the chains of {lean}`Y`
+placed {lean}`n` degrees higher when the relative homology of {lean}`P` with coefficients in
+{lean}`A` vanishes below {lean}`n` and $`x \mapsto p_{0*}(x \frown u)` is an isomorphism
+$`H_{n+p}(X, Z; A) \cong H_p(Y; A)` in every degree, for the class $`u` of the relative cocycle
+{lean}`φ`. -/
 theorem quasiIso_pushforwardCapChainMap
     (φ : (P.singularCochainComplex (ModuleCat.of K K) K (ModuleCat.of K K)).cycles n)
     (hP : ∀ m < n, Limits.IsZero (P.singularHomology A m))
@@ -359,11 +393,12 @@ section ProjectionFormula
 variable {K : Type w} [CommRing K] (P : TopPair.{w}) {S T I : ModuleCat.{w} K}
   (u : T ⟶ 𝟙_ (ModuleCat.{w} K) ⊗ S)
 
-/-- **Moving an absolute class past a relative class in a cup product**,
-`a ⌣ (v ⌣ b) = (-1)^(n r) v ⌣ (a ⌣ b)`: for a pair `(X, A)`, a relative class `v ∈ Hⁿ(X, A; K)`
-and absolute classes `a ∈ Hʳ(X; K)` and `b ∈ H^q(X; S, I)`, cupping `a` with the relative product
-`v ⌣ b`, taken along the relative Alexander–Whitney diagonal `P.alexanderWhitneyDiagonal u` with
-the relative factor first, is `(-1)^(n r)` times the relative product of `v` with `a ⌣ b`. -/
+/-- *Moving an absolute class past a relative class in a cup product*,
+$`a \smile (v \smile b) = (-1)^{n r} v \smile (a \smile b)`: for a pair $`(X, A)`, a relative class
+$`v \in H^n(X, A; K)` and absolute classes $`a \in H^r(X; K)` and $`b \in H^q(X; S, I)`, cupping
+{lean}`a` with the relative product $`v \smile b`, taken along the relative Alexander–Whitney
+diagonal {lean}`P.alexanderWhitneyDiagonal u` with the relative factor first, is $`(-1)^{n r}` times
+the relative product of {lean}`v` with $`a \smile b`. -/
 theorem singularCup_cup_alexanderWhitneyDiagonal {n r q m' q' m : ℕ} (h₁ : n + q = m')
     (h₀ : r + m' = m) (h₂ : n + q' = m) (h₃ : r + q = q')
     (v : P.singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) n)
@@ -392,18 +427,19 @@ theorem singularCup_cup_alexanderWhitneyDiagonal {n r q m' q' m : ℕ} (h₁ : n
     ← pow_add, show n * r + (r + q) * n = q * n + 2 * (n * r) by ring, pow_add,
     (even_two_mul _).neg_one_pow, mul_one]
 
-/-- **The projection formula for the relative cap product followed by push-forward**: for a pair
-`(X, Z)`, a map `p₀ : X ⟶ Y`, a relative class `v ∈ Hⁿ(X, Z; K)`, a class `ψ ∈ Hʳ(Y; K)` and a
-relative class `x ∈ Hₘ(X, Z; T)`,
+/-- *The projection formula for the relative cap product followed by push-forward*: for a pair
+$`(X, Z)`, a map $`p_0 : X \longrightarrow Y`, a relative class $`v \in H^n(X, Z; K)`, a class
+$`\psi \in H^r(Y; K)` and a relative class $`x \in H_m(X, Z; T)`,
 
-`p₀_*((x ⌢ p₀^* ψ) ⌢ v) = (-1)^(n r) p₀_*(x ⌢ v) ⌢ ψ`
+$`p_{0*}((x \frown p_0^* \psi) \frown v) = (-1)^{n r} p_{0*}(x \frown v) \frown \psi`
 
-in `H_q(Y; S)`, where `x ⌢ p₀^* ψ` is the cap product of absolute cohomology with relative
-homology (`TopPair.absoluteSingularCap`) and the relative cap products with `v` are taken along a
-coefficient morphism `u : T ⟶ K ⊗ S`. So `x ↦ p₀_*(x ⌢ v)` is linear over the cohomology ring of
-`Y`, up to the sign `(-1)^(n r)`. For `T = S` a module `A` and `u = (λ_ A).inv` this is the
-projection formula for `TopPair.pushforwardCap`; for the Thom pair of a vector bundle it is that
-for the homology Thom map. -/
+in $`H_q(Y; S)`, where $`x \frown p_0^* \psi` is the cap product of absolute cohomology with
+relative homology ({name}`TopPair.absoluteSingularCap`) and the relative cap products with {lean}`v`
+are taken along a coefficient morphism $`u : T \longrightarrow K \otimes S`. So
+$`x \mapsto p_{0*}(x \frown v)` is linear over the cohomology ring of {lean}`Y`, up to the sign
+$`(-1)^{n r}`. For $`T = S` a module $`A` and $`u = \lambda_A^{-1}` this is the projection formula
+for {name}`TopPair.pushforwardCap`; for the Thom pair of a vector bundle it is that for the homology
+Thom map. -/
 theorem map_singularCap_absoluteSingularCap {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y) {n r q m' q' m : ℕ}
     (h₀ : r + m' = m) (h₁ : n + q = m') (h₂ : n + q' = m) (h₃ : r + q = q')
     (v : P.singularCohomology (𝟙_ (ModuleCat.{w} K)) K (𝟙_ (ModuleCat.{w} K)) n)
@@ -452,9 +488,10 @@ theorem map_singularCap_absoluteSingularCap {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y
       ← ConcreteCategory.comp_apply, TopPair.singularCap_comp_singularKronecker]
   rw [← hc, map_zsmul, hL, hR]
 
-/-- **The projection formula for `TopPair.pushforwardCap`**: `x ↦ p₀_*(x ⌢ v)` is linear over the
-cohomology ring of `Y` up to sign, `p₀_*((x ⌢ p₀^* ψ) ⌢ v) = (-1)^(n r) p₀_*(x ⌢ v) ⌢ ψ` for
-`v ∈ Hⁿ(X, Z; K)`, `ψ ∈ Hʳ(Y; K)` and `x ∈ Hₘ(X, Z; A)`. -/
+/-- *The projection formula for {name}`TopPair.pushforwardCap`*: $`x \mapsto p_{0*}(x \frown v)` is
+linear over the cohomology ring of {lean}`Y` up to sign,
+$`p_{0*}((x \frown p_0^* \psi) \frown v) = (-1)^{n r} p_{0*}(x \frown v) \frown \psi` for
+$`v \in H^n(X, Z; K)`, $`\psi \in H^r(Y; K)` and $`x \in H_m(X, Z; A)`. -/
 theorem pushforwardCap_absoluteSingularCap {Y : TopCat.{w}} (p₀ : P.fst ⟶ Y) (A : ModuleCat.{w} K)
     {n r q m' q' m : ℕ} (h₀ : r + m' = m) (h₁ : n + q = m') (h₂ : n + q' = m) (h₃ : r + q = q')
     (v : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) n)

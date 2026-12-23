@@ -14,83 +14,96 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 
 import TauCeti.CategoryTheory.Linear.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for an oriented closed manifold with coefficients in a ring
 
-Let `M` be a compact Hausdorff manifold of dimension `n` with a homological orientation `o`, and
-let `k` be a commutative ring. The fundamental class over `k`,
-`[M]_k = TauCeti.HomologicalOrientation.fundamentalClassOver k`, is the image of the integral
-fundamental class `[M]` in `Hₙ(M; k)` under the change of coefficients `ℤ → k`
-(`TopCat.restrictScalarsHomologyMap`), where homology and cohomology over `k` are formed from
-singular chains over `k`. This file proves Poincaré duality over `k`: capping with `[M]_k` is a
-bijection `Hᵖ(M; k) → H_q(M; k)` for `p + q = n`
-(`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_fundamentalClassOver`).
+Let $`M` be a compact Hausdorff manifold of dimension $`n` with a homological orientation $`o`, and
+let $`k` be a commutative ring. The fundamental class over $`k`, $`[M]_k`
+({name}`TauCeti.HomologicalOrientation.fundamentalClassOver`), is the image of the integral
+fundamental class $`[M]` in $`H_n(M; k)` under the change of coefficients $`\mathbb{Z} \to k`
+({name}`TopCat.restrictScalarsHomologyMap`), where homology and cohomology over $`k` are formed from
+singular chains over $`k`. This file proves Poincaré duality over $`k`: capping with $`[M]_k` is a
+bijection $`H^p(M; k) \to H_q(M; k)` for $`p + q = n`
+({forward}`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_fundamentalClassOver`).
 
-The integral theorem `TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass`
-already gives duality with coefficients in any abelian group, for integral chains; here the
-coefficient group is `k`. Restricting cochains over `k` to integral chains is an isomorphism of
-cochain complexes, singular homology commutes with restriction of scalars, and the cap product is
-compatible with both comparisons (`TopCat.restrictScalarsHomologyMap_comp_map_singularCap`), so the
-cap product with `[M]_k` is the integral duality isomorphism between the comparisons.
+The integral theorem
+{name}`TauCeti.HomologicalOrientation.bijective_singularCapAddHom_fundamentalClass` already gives
+duality with coefficients in any abelian group, for integral chains; here the coefficient group is
+$`k`. Restricting cochains over $`k` to integral chains is an isomorphism of cochain complexes,
+singular homology commutes with restriction of scalars, and the cap product is compatible with both
+comparisons ({name}`TopCat.restrictScalarsHomologyMap_comp_map_singularCap`), so the cap product
+with $`[M]_k` is the integral duality isomorphism between the comparisons.
 
-Over a field `k` this makes the cup pairing `(α, β) ↦ ⟨α ⌣ β, [M]_k⟩` of `Hᵖ(M; k)` with
-`H^q(M; k)` nondegenerate
-(`TauCeti.HomologicalOrientation.nondegenerate_singularCupPairing_fundamentalClassOver`),
-by the duality between cap products and the cup pairing over a field. In a middle degree `p` with
-`p + p = n` and `p` odd, and with `2 ≠ 0` in `k`, the cup pairing on `Hᵖ(M; k)` is moreover
-alternating, so `Hᵖ(M; k)` and `Hₚ(M; k)` have even dimension
-(`TauCeti.HomologicalOrientation.even_finrank_singularCohomology_of_odd`,
-`TauCeti.HomologicalOrientation.even_finrank_singularHomology_of_odd`). For `n = 2` this is the
-evenness of the first Betti number of a closed oriented surface. For an ordered field and
-`n = 2p + d + 1` with `p + d + 1` even, this discharges the nondegeneracy hypothesis of the
-computation of the indices of inertia of the cup pairing on `Sᵈ⁺¹ × M` against `[Sᵈ⁺¹] × [M]_k`:
-both are `dim Hᵖ(M; k)`
-(`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_sphere_fundamentalClassOver` and
-`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_sphere_fundamentalClassOver`).
-For a closed oriented three-manifold `Y` with finite-dimensional real cohomology, `k = ℝ`, `d = 0`
-and `p = 1`, this is `b₂⁺ = b₂⁻ = b₁(Y)` for the real cup pairing of `S¹ × Y` against
-`[S¹] × [Y]_ℝ`.
+Over a field $`k` this makes the cup pairing
+$`(\alpha, \beta) \mapsto \langle \alpha \smile \beta, [M]_k \rangle` of $`H^p(M; k)` with
+$`H^q(M; k)` nondegenerate
+({forward}`TauCeti.HomologicalOrientation.nondegenerate_singularCupPairing_fundamentalClassOver`),
+by the duality between cap products and the cup pairing over a field. In a middle degree $`p` with
+$`p + p = n` and $`p` odd, and with $`2 \ne 0` in $`k`, the cup pairing on $`H^p(M; k)` is moreover
+alternating, so $`H^p(M; k)` and $`H_p(M; k)` have even dimension
+({forward}`TauCeti.HomologicalOrientation.even_finrank_singularCohomology_of_odd`,
+{forward}`TauCeti.HomologicalOrientation.even_finrank_singularHomology_of_odd`). For $`n = 2` this
+is the evenness of the first Betti number of a closed oriented surface. For an ordered field and
+$`n = 2p + d + 1` with $`p + d + 1` even, this discharges the nondegeneracy hypothesis of the
+computation of the indices of inertia of the cup pairing on $`S^{d+1} \times M` against
+$`[S^{d+1}] \times [M]_k`: both are $`\dim H^p(M; k)`
+({forward}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_sphere_fundamentalClassOver` and
+{forward}`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_sphere_fundamentalClassOver`).
+For a closed oriented three-manifold $`Y` with finite-dimensional real cohomology,
+$`k = \mathbb{R}`, $`d = 0` and $`p = 1`, this is $`b_2^+ = b_2^- = b_1(Y)` for the real cup pairing
+of $`S^1 \times Y` against $`[S^1] \times [Y]_{\mathbb{R}}`.
 
-A map `f : M → N` of compact oriented `n`-manifolds with `N` preconnected carries `[M]_k` to
-`deg f • [N]_k` (`TauCeti.HomologicalOrientation.map_fundamentalClassOver_eq_degree_smul`), so by
-naturality of the Kronecker pairing `⟨f^*α, [M]_k⟩ = deg f • ⟨α, [N]_k⟩` for `α ∈ Hⁿ(N; k)`
-(`singularKronecker_singularCohomologyMap_fundamentalClassOver_eq_degree_smul`), and by
-naturality of the cup pairing `⟨f^*α ⌣ f^*β, [M]_k⟩ = deg f • ⟨α ⌣ β, [N]_k⟩`
-(`singularCupPairing_singularCohomologyMap_fundamentalClassOver_eq_degree_smul`).
+A map $`f : M \to N` of compact oriented $`n`-manifolds with $`N` preconnected carries $`[M]_k` to
+$`\deg f \cdot [N]_k`
+({name}`TauCeti.HomologicalOrientation.map_fundamentalClassOver_eq_degree_smul`), so by naturality
+of the Kronecker pairing
+$`\langle f^*\alpha, [M]_k \rangle = \deg f \cdot \langle \alpha, [N]_k \rangle` for
+$`\alpha \in H^n(N; k)`
+({forward (full := TauCeti.HomologicalOrientation.singularKronecker_singularCohomologyMap_fundamentalClassOver_eq_degree_smul)}`singularKronecker_singularCohomologyMap_fundamentalClassOver_eq_degree_smul`),
+and by naturality of the cup pairing
+$`\langle f^*\alpha \smile f^*\beta, [M]_k \rangle = \deg f \cdot \langle \alpha \smile \beta, [N]_k \rangle`
+({forward (full := TauCeti.HomologicalOrientation.singularCupPairing_singularCohomologyMap_fundamentalClassOver_eq_degree_smul)}`singularCupPairing_singularCohomologyMap_fundamentalClassOver_eq_degree_smul`).
 In particular a self-map of degree one, such as an orientation-preserving homeomorphism, is an
 isometry of the cup pairing on the middle cohomology
-(`TauCeti.HomologicalOrientation.isIsometry_singularCohomologyMap_of_degree_eq_one`). On a closed
-oriented surface over a field with `2 ≠ 0` that pairing on `H¹(M; k)` is nondegenerate and
-alternating, so the action of such a map on `H¹(M; k)` is symplectic.
+({forward}`TauCeti.HomologicalOrientation.isIsometry_singularCohomologyMap_of_degree_eq_one`). On a
+closed oriented surface over a field with $`2 \ne 0` that pairing on $`H^1(M; k)` is nondegenerate
+and alternating, so the action of such a map on $`H^1(M; k)` is symplectic.
 
-**The fundamental class of `Sᵈ⁺¹ × M`.** Over a field, `[M]_k` is nonzero on a nonempty `M`, since
-the unit of `H⁰(M; k)` pairs nontrivially against it
-(`TauCeti.HomologicalOrientation.fundamentalClassOver_ne_zero`), so on a connected `M` it is a
-fundamental class (`TauCeti.HomologicalOrientation.isFundamentalClass_fundamentalClassOver`). For
-connected `M`, the cross product `[Sᵈ⁺¹] × [M]_k` is then a fundamental class of the connected
-product (`TauCeti.IsFundamentalClass.singularHomologyTopCatSphereGenerator_singularHomologyCross`).
-A homeomorphism `e : X ≃ₜ Sᵈ⁺¹ × M` carries it to a fundamental class of `X`
-(`TauCeti.IsFundamentalClass.map_homeomorph`), and every top class of the connected manifold `X` is
-a unique multiple of that class. So for every homological orientation of `X`, whatever its manifold
-structure, its fundamental class over `k` is a nonzero multiple `c e⁻¹_*([Sᵈ⁺¹] × [M]_k)`
-(`HomologicalOrientation.exists_ne_zero_fundamentalClassOver_eq_smul_singularHomologyCross`); for
-`X = Sᵈ⁺¹ × M` and `e` the identity it is `c ([Sᵈ⁺¹] × [M]_k)`. Pulling back along `e⁻¹`, which is
-an isomorphism on cohomology, identifies the quadratic form of the cup pairing against `e⁻¹_* z`
-with that of the cup pairing on `Sᵈ⁺¹ × M` against `z`
-(`TopCat.equivalent_toQuadraticMap_singularCupPairing_map`), and scaling the cup pairing by `c`
-keeps or exchanges its two indices of inertia, according to the sign of `c`, and these are equal.
-Hence both indices of inertia of the cup pairing against `[X]_k` are `dim Hᵖ(M; k)`
-(`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`,
-`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_fundamentalClassOver_of_homeomorph`). For
-a closed connected oriented three-manifold `Y` with finite-dimensional real cohomology, `k = ℝ`,
-`d = 0` and `p = 1`, this is `b₂⁺(X) = b₂⁻(X) = b₁(Y)` for the real intersection form of either
-orientation of any manifold `X` homeomorphic to `S¹ × Y`, such as `(ℝ / Tℤ) × Y`
-(`TauCeti.AlgebraicTopology.Cohomology.AddCircle.IntersectionForm`).
+*The fundamental class of $`S^{d+1} \times M`.* Over a field, $`[M]_k` is nonzero on a nonempty
+$`M`, since the unit of $`H^0(M; k)` pairs nontrivially against it
+({forward}`TauCeti.HomologicalOrientation.fundamentalClassOver_ne_zero`), so on a connected $`M` it
+is a fundamental class
+({forward}`TauCeti.HomologicalOrientation.isFundamentalClass_fundamentalClassOver`). For connected
+$`M`, the cross product $`[S^{d+1}] \times [M]_k` is then a fundamental class of the connected
+product
+({name}`TauCeti.IsFundamentalClass.singularHomologyTopCatSphereGenerator_singularHomologyCross`). A
+homeomorphism $`e : X \simeq_{t} S^{d+1} \times M` carries it to a fundamental class of $`X`
+({name}`TauCeti.IsFundamentalClass.map_homeomorph`), and every top class of the connected manifold
+$`X` is a unique multiple of that class. So for every homological orientation of $`X`, whatever its
+manifold structure, its fundamental class over $`k` is a nonzero multiple
+$`c \, e^{-1}_*([S^{d+1}] \times [M]_k)`
+({forward (full := TauCeti.HomologicalOrientation.exists_ne_zero_fundamentalClassOver_eq_smul_singularHomologyCross)}`HomologicalOrientation.exists_ne_zero_fundamentalClassOver_eq_smul_singularHomologyCross`);
+for $`X = S^{d+1} \times M` and $`e` the identity it is $`c ([S^{d+1}] \times [M]_k)`. Pulling back
+along $`e^{-1}`, which is an isomorphism on cohomology, identifies the quadratic form of the cup
+pairing against $`e^{-1}_* z` with that of the cup pairing on $`S^{d+1} \times M` against $`z`
+({name}`TopCat.equivalent_toQuadraticMap_singularCupPairing_map`), and scaling the cup pairing by
+$`c` keeps or exchanges its two indices of inertia, according to the sign of $`c`, and these are
+equal. Hence both indices of inertia of the cup pairing against $`[X]_k` are $`\dim H^p(M; k)`
+({forward}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`,
+{forward}`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_fundamentalClassOver_of_homeomorph`).
+For a closed connected oriented three-manifold $`Y` with finite-dimensional real cohomology,
+$`k = \mathbb{R}`, $`d = 0` and $`p = 1`, this is $`b_2^+(X) = b_2^-(X) = b_1(Y)` for the real
+intersection form of either orientation of any manifold $`X` homeomorphic to $`S^1 \times Y`, such
+as $`(\mathbb{R} / T\mathbb{Z}) \times Y`
+({module -checked}`TauCeti.AlgebraicTopology.Cohomology.AddCircle.IntersectionForm`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Theorem 3.30 and Proposition 3.38.
 -/
 
@@ -110,11 +123,11 @@ section CommRing
 variable {n : ℕ} (o : HomologicalOrientation M E n) (hn : finrank ℝ E = n) (k : Type)
   [CommRing k]
 
-/-- **Poincaré duality with coefficients in a commutative ring.** For a compact Hausdorff manifold
-`M` without boundary of dimension `n` with a homological orientation, and a commutative ring `k`,
-capping with the fundamental class `[M]_k ∈ Hₙ(M; k)` over `k` is a bijection
-`Hᵖ(M; k) → H_q(M; k)` for `p + q = n`, with homology and cohomology formed from singular chains
-over `k`. -/
+/-- *Poincaré duality with coefficients in a commutative ring.* For a compact Hausdorff manifold
+{lean}`M` without boundary of dimension {lean}`n` with a homological orientation, and a commutative
+ring {lean}`k`, capping with the fundamental class $`[M]_k \in H_n(M; k)` over {lean}`k` is a
+bijection $`H^p(M; k) \to H_q(M; k)` for $`p + q = n`, with homology and cohomology formed from
+singular chains over {lean}`k`. -/
 theorem bijective_singularCapLinearMap_fundamentalClassOver [CompactSpace M] {p q : ℕ}
     (h : p + q = n) :
     Function.Bijective ((TopCat.of M).singularCapLinearMap k h (o.fundamentalClassOver hn k)) := by
@@ -154,9 +167,10 @@ section Field
 
 variable {n : ℕ} (o : HomologicalOrientation M E n) (hn : finrank ℝ E = n) {k : Type} [Field k]
 
-/-- **The cup pairing of a closed oriented manifold over a field is nondegenerate**: for a compact
-Hausdorff manifold `M` of dimension `n` with a homological orientation and a field `k`, the cup
-pairing `(α, β) ↦ ⟨α ⌣ β, [M]_k⟩` of `Hᵖ(M; k)` with `H^q(M; k)`, `p + q = n`, is nondegenerate. -/
+/-- *The cup pairing of a closed oriented manifold over a field is nondegenerate*: for a compact
+Hausdorff manifold {lean}`M` of dimension {lean}`n` with a homological orientation and a field
+{lean}`k`, the cup pairing $`(\alpha, \beta) \mapsto \langle \alpha \smile \beta, [M]_k \rangle` of
+$`H^p(M; k)` with $`H^q(M; k)`, $`p + q = n`, is nondegenerate. -/
 theorem nondegenerate_singularCupPairing_fundamentalClassOver [CompactSpace M] {p q : ℕ}
     (h : p + q = n) :
     ((TopCat.of M).singularCupPairing k h (o.fundamentalClassOver hn k)).Nondegenerate :=
@@ -167,13 +181,14 @@ theorem nondegenerate_singularCupPairing_fundamentalClassOver [CompactSpace M] {
 
 include o hn in
 variable (k) in
-/-- **The middle cohomology of odd degree of a closed oriented manifold has even dimension.** For
-a compact Hausdorff manifold `M` of dimension `n = 2p` with a homological orientation, `p` odd and
-a field `k` with `2 ≠ 0`, the cup pairing on `Hᵖ(M; k)` against `[M]_k` is alternating and
-nondegenerate, so `finrank k Hᵖ(M; k)` is even. For `n = 2` this is the evenness of the first
-Betti number of a closed oriented surface. In characteristic two the cup pairing need not be
-alternating and this argument does not apply, although the conclusion still holds there for an
-oriented manifold, by the integral universal coefficient theorem. -/
+/-- *The middle cohomology of odd degree of a closed oriented manifold has even dimension.* For a
+compact Hausdorff manifold {lean}`M` of dimension $`n = 2p` with a homological orientation,
+{lean}`p` odd and a field {lean}`k` with $`2 \ne 0`, the cup pairing on $`H^p(M; k)` against
+$`[M]_k` is alternating and nondegenerate, so $`\operatorname{finrank}_k H^p(M; k)` is even. For
+$`n = 2` this is the evenness of the first Betti number of a closed oriented surface. In
+characteristic two the cup pairing need not be alternating and this argument does not apply,
+although the conclusion still holds there for an oriented manifold, by the integral universal
+coefficient theorem. -/
 theorem even_finrank_singularCohomology_of_odd [CompactSpace M] (h2 : (2 : k) ≠ 0) {p : ℕ}
     (hp : Odd p) (h : p + p = n) :
     Even (finrank k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k (𝟙_ (ModuleCat k)) p)) :=
@@ -182,10 +197,10 @@ theorem even_finrank_singularCohomology_of_odd [CompactSpace M] (h2 : (2 : k) �
 
 include o hn in
 variable (k) in
-/-- **The middle homology of odd degree of a closed oriented manifold has even dimension.** For
-a compact Hausdorff manifold `M` of dimension `n = 2p` with a homological orientation, `p` odd and
-a field `k` with `2 ≠ 0`, `finrank k Hₚ(M; k)` is even. For `n = 2` this is the evenness of the
-first Betti number of a closed oriented surface. -/
+/-- *The middle homology of odd degree of a closed oriented manifold has even dimension.* For a
+compact Hausdorff manifold {lean}`M` of dimension $`n = 2p` with a homological orientation,
+{lean}`p` odd and a field {lean}`k` with $`2 \ne 0`, $`\operatorname{finrank}_k H_p(M; k)` is even.
+For $`n = 2` this is the evenness of the first Betti number of a closed oriented surface. -/
 theorem even_finrank_singularHomology_of_odd [CompactSpace M] (h2 : (2 : k) ≠ 0) {p : ℕ}
     (hp : Odd p) (h : p + p = n) :
     Even (finrank k
@@ -193,9 +208,9 @@ theorem even_finrank_singularHomology_of_odd [CompactSpace M] (h2 : (2 : k) ≠ 
   (TopCat.of M).even_finrank_singularHomology_of_injective_singularCapLinearMap k h2 hp h _
     (o.bijective_singularCapLinearMap_fundamentalClassOver hn k h).1
 
-/-- **The fundamental class over a field is nonzero** on a nonempty compact oriented manifold: a
-nonzero class of `H⁰(M; k)`, such as the constant function `1`, pairs nontrivially with some class
-against `[M]_k` by Poincaré duality. -/
+/-- *The fundamental class over a field is nonzero* on a nonempty compact oriented manifold: a
+nonzero class of $`H^0(M; k)`, such as the constant function $`1`, pairs nontrivially with some
+class against $`[M]_k` by Poincaré duality. -/
 theorem fundamentalClassOver_ne_zero [CompactSpace M] [Nonempty M] (k : Type) [Field k] :
     o.fundamentalClassOver hn k ≠ 0 := by
   intro h0
@@ -206,9 +221,9 @@ theorem fundamentalClassOver_ne_zero [CompactSpace M] [Nonempty M] (k : Type) [F
   obtain ⟨x⟩ := ‹Nonempty M›
   simpa [hu0] using hu x
 
-/-- **The fundamental class over a field is a fundamental class**: on a compact connected oriented
-manifold, the image `[M]_k` of the integral fundamental class generates the local homology
-`Hₙ(M, M ∖ {x}; k)` at every point `x`. -/
+/-- *The fundamental class over a field is a fundamental class*: on a compact connected oriented
+manifold, the image $`[M]_k` of the integral fundamental class generates the local homology
+$`H_n(M, M \setminus \{x\}; k)` at every point {lean}`x`. -/
 theorem isFundamentalClass_fundamentalClassOver [CompactSpace M] [ConnectedSpace M] (k : Type)
     [Field k] : IsFundamentalClass (o.fundamentalClassOver hn k) :=
   have : Nonempty M := ConnectedSpace.toNonempty
@@ -223,9 +238,10 @@ variable {N F : Type} [TopologicalSpace N] [T2Space N] [NormedAddCommGroup F] [N
   (o' : HomologicalOrientation N F n) (hn : finrank ℝ E = n) (k : Type) [CommRing k]
   [CompactSpace M]
 
-/-- **The degree formula for the Kronecker pairing**: for a map `f : M → N` of compact oriented
-`n`-manifolds with `N` preconnected, a commutative ring `k` and a class `α ∈ Hⁿ(N; k)`,
-`⟨f^*α, [M]_k⟩ = deg f • ⟨α, [N]_k⟩`. -/
+/-- *The degree formula for the Kronecker pairing*: for a map $`f : M \to N` of compact oriented
+{lean}`n`-manifolds with {lean}`N` preconnected, a commutative ring {lean}`k` and a class
+$`\alpha \in H^n(N; k)`,
+$`\langle f^*\alpha, [M]_k \rangle = \deg f \cdot \langle \alpha, [N]_k \rangle`. -/
 theorem singularKronecker_singularCohomologyMap_fundamentalClassOver_eq_degree_smul
     (hF : finrank ℝ F = n) [CompactSpace N] [PreconnectedSpace N] (f : C(M, N))
     (α : (TopCat.of N).singularCohomology (𝟙_ (ModuleCat k)) k (𝟙_ (ModuleCat k)) n) :
@@ -236,9 +252,11 @@ theorem singularKronecker_singularCohomologyMap_fundamentalClassOver_eq_degree_s
   rw [TopCat.singularKronecker_naturality, ModuleCat.hom_comp, LinearMap.comp_apply,
     o.map_fundamentalClassOver_eq_degree_smul o' hn hF, map_zsmul]
 
-/-- **The cup pairing under a map of degree `d`**: for a map `f : M → N` of compact oriented
-`n`-manifolds with `N` preconnected, a commutative ring `k` and classes `α ∈ Hᵖ(N; k)`,
-`β ∈ H^q(N; k)` with `p + q = n`, `⟨f^*α ⌣ f^*β, [M]_k⟩ = deg f • ⟨α ⌣ β, [N]_k⟩`. -/
+/-- *The cup pairing under a map of degree $`d`*: for a map $`f : M \to N` of compact oriented
+{lean}`n`-manifolds with {lean}`N` preconnected, a commutative ring {lean}`k` and classes
+$`\alpha \in H^p(N; k)`, $`\beta \in H^q(N; k)` with $`p + q = n`,
+$`\langle f^*\alpha \smile f^*\beta, [M]_k \rangle = \deg f \cdot \langle \alpha \smile \beta, [N]_k \rangle`.
+-/
 theorem singularCupPairing_singularCohomologyMap_fundamentalClassOver_eq_degree_smul
     (hF : finrank ℝ F = n) [CompactSpace N] [PreconnectedSpace N] {p q : ℕ} (h : p + q = n)
     (f : C(M, N))
@@ -252,10 +270,10 @@ theorem singularCupPairing_singularCohomologyMap_fundamentalClassOver_eq_degree_
   rw [TopCat.singularCupPairing_naturality, o.map_fundamentalClassOver_eq_degree_smul o' hn hF,
     TopCat.singularCupPairing_apply, TopCat.singularCupPairing_apply, map_zsmul]
 
-/-- **A map of degree one preserves the middle cup pairing**: for a self-map `f` of degree one of
-a compact connected oriented `n`-manifold, such as an orientation-preserving homeomorphism, and
-`p + p = n`, the pull-back `f^*` on `Hᵖ(M; k)` is an isometry of the cup pairing
-`(α, β) ↦ ⟨α ⌣ β, [M]_k⟩`. -/
+/-- *A map of degree one preserves the middle cup pairing*: for a self-map {lean}`f` of degree one
+of a compact connected oriented {lean}`n`-manifold, such as an orientation-preserving homeomorphism,
+and $`p + p = n`, the pull-back $`f^*` on $`H^p(M; k)` is an isometry of the cup pairing
+$`(\alpha, \beta) \mapsto \langle \alpha \smile \beta, [M]_k \rangle`. -/
 theorem isIsometry_singularCohomologyMap_of_degree_eq_one [PreconnectedSpace M] {p : ℕ}
     (h : p + p = n) {f : C(M, M)} (hf : o.degree o hn f = 1) :
     BilinForm.IsIsometry ((TopCat.of M).singularCupPairing k h (o.fundamentalClassOver hn k))
@@ -268,7 +286,7 @@ end Degree
 
 section Prod
 
-/-! ### The fundamental class of a space homeomorphic to `Sᵈ⁺¹ × M` -/
+/-! ### The fundamental class of a space homeomorphic to $`S^{d+1} \times M` -/
 
 variable [CompactSpace M] [ConnectedSpace M] {n : ℕ} (o : HomologicalOrientation M E n)
   (hn : finrank ℝ E = n) {k : Type} [Field k] {d N : ℕ} {X E' : Type} [TopologicalSpace X]
@@ -276,12 +294,13 @@ variable [CompactSpace M] [ConnectedSpace M] {n : ℕ} (o : HomologicalOrientati
   [ChartedSpace E' X] (oX : HomologicalOrientation X E' N) (hX : finrank ℝ E' = N)
   (e : X ≃ₜ TopCat.sphere.{0} (d + 1) × M) (h : d + 1 + n = N)
 
-/-- **The fundamental class of a manifold homeomorphic to `Sᵈ⁺¹ × M` over a field.** For a
-compact connected oriented manifold `M` of dimension `n`, a homeomorphism `e : X ≃ₜ Sᵈ⁺¹ × M` and
-any homological orientation of the manifold `X`, the fundamental class `[X]_k` over a field `k` is
-a nonzero multiple of the image under `e⁻¹` of the cross product `[Sᵈ⁺¹] × [M]_k`, read with
-coefficients `k` through `k ⊗ k ≅ k`. For `e` the identity, `[Sᵈ⁺¹ × M]_k = c ([Sᵈ⁺¹] × [M]_k)`
-with `c ≠ 0`. -/
+/-- *The fundamental class of a manifold homeomorphic to $`S^{d+1} \times M` over a field.* For a
+compact connected oriented manifold {lean}`M` of dimension {lean}`n`, a homeomorphism
+$`e : X \simeq_{t} S^{d+1} \times M` and any homological orientation of the manifold {lean}`X`, the
+fundamental class $`[X]_k` over a field {lean}`k` is a nonzero multiple of the image under $`e^{-1}`
+of the cross product $`[S^{d+1}] \times [M]_k`, read with coefficients {lean}`k` through
+$`k \otimes k \cong k`. For {lean}`e` the identity,
+$`[S^{d+1} \times M]_k = c ([S^{d+1}] \times [M]_k)` with $`c \ne 0`. -/
 theorem exists_ne_zero_fundamentalClassOver_eq_smul_singularHomologyCross :
     ∃ c : k, c ≠ 0 ∧ oX.fundamentalClassOver hX k =
       c • ((singularHomologyFunctor (ModuleCat k) N).obj (𝟙_ (ModuleCat k))).map
@@ -318,8 +337,8 @@ section Signature
 variable {k : Type} [Field k] [CompactSpace M] {d p : ℕ}
   (o : HomologicalOrientation M E (p + p + (d + 1))) (hn : finrank ℝ E = p + p + (d + 1))
 
-/-- The cup pairing of `Hᵖ⁺ᵈ⁺¹(M; k)` with `Hᵖ(M; k)` against `[M]_k` separates the classes of
-`Hᵖ(M; k)`. -/
+/-- The cup pairing of $`H^{p+d+1}(M; k)` with $`H^p(M; k)` against $`[M]_k` separates the classes
+of $`H^p(M; k)`. -/
 private theorem injective_flip_singularCupPairing_fundamentalClassOver :
     Function.Injective ((TopCat.of M).singularCupPairing k (p := p + (d + 1)) (q := p)
       (by omega) (o.fundamentalClassOver hn k)).flip :=
@@ -328,14 +347,16 @@ private theorem injective_flip_singularCupPairing_fundamentalClassOver :
 
 variable [LinearOrder k] [IsStrictOrderedRing k]
 
-/-- **The positive index of inertia of the cup pairing on `Sᵈ⁺¹ × M`**: for a compact oriented
-manifold `M` of dimension `2p + d + 1` with `p + d + 1` even and an ordered field `k` over which
-`Hᵖ⁺ᵈ⁺¹(M; k)` and `Hᵖ(M; k)` are finite dimensional, the cup pairing on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × M; k)`
-against `[Sᵈ⁺¹] × [M]_k` has positive index of inertia `dim Hᵖ(M; k)`. For a closed oriented
-three-manifold `Y` with finite-dimensional real cohomology, `k = ℝ`, `d = 0` and `p = 1`, this gives
-`b₂⁺ = b₁(Y)` for the real cup pairing of `S¹ × Y` against `[S¹] × [Y]_ℝ`; against the fundamental
-class of a manifold homeomorphic to `S¹ × Y` this is
-`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`. -/
+/-- *The positive index of inertia of the cup pairing on $`S^{d+1} \times M`*: for a compact
+oriented manifold {lean}`M` of dimension $`2p + d + 1` with $`p + d + 1` even and an ordered field
+{lean}`k` over which $`H^{p+d+1}(M; k)` and $`H^p(M; k)` are finite dimensional, the cup pairing on
+$`H^{p+d+1}(S^{d+1} \times M; k)` against $`[S^{d+1}] \times [M]_k` has positive index of inertia
+$`\dim H^p(M; k)`. For a closed oriented three-manifold $`Y` with finite-dimensional real
+cohomology, $`k = \mathbb{R}`, $`d = 0` and $`p = 1`, this gives $`b_2^+ = b_1(Y)` for the real cup
+pairing of $`S^1 \times Y` against $`[S^1] \times [Y]_{\mathbb{R}}`; against the fundamental class
+of a manifold homeomorphic to $`S^1 \times Y` this is
+{forward}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`.
+-/
 theorem sigPos_singularCupPairing_sphere_fundamentalClassOver (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + (d + 1)))]
@@ -355,13 +376,16 @@ theorem sigPos_singularCupPairing_sphere_fundamentalClassOver (hp : Even (p + (d
   TopCat.sigPos_singularCupPairing_sphere_singularHomologyCross_of_injective_flip hn (by omega)
     hp _ (o.injective_flip_singularCupPairing_fundamentalClassOver hn)
 
-/-- **The negative index of inertia of the cup pairing on `Sᵈ⁺¹ × M`**: under the hypotheses of
-`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_sphere_fundamentalClassOver`, the cup
-pairing on `Hᵖ⁺ᵈ⁺¹(Sᵈ⁺¹ × M; k)` against `[Sᵈ⁺¹] × [M]_k` has negative index of inertia
-`dim Hᵖ(M; k)`. For a closed oriented three-manifold `Y` with finite-dimensional real cohomology,
-`k = ℝ`, `d = 0` and `p = 1`, this gives `b₂⁻ = b₁(Y)` for the real cup pairing of `S¹ × Y` against
-`[S¹] × [Y]_ℝ`; against the fundamental class of a manifold homeomorphic to `S¹ × Y` this is
-`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_fundamentalClassOver_of_homeomorph`. -/
+/-- *The negative index of inertia of the cup pairing on $`S^{d+1} \times M`*: under the hypotheses
+of {name}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_sphere_fundamentalClassOver`, the
+cup pairing on $`H^{p+d+1}(S^{d+1} \times M; k)` against $`[S^{d+1}] \times [M]_k` has negative
+index of inertia $`\dim H^p(M; k)`. For a closed oriented three-manifold $`Y` with
+finite-dimensional real cohomology, $`k = \mathbb{R}`, $`d = 0` and $`p = 1`, this gives
+$`b_2^- = b_1(Y)` for the real cup pairing of $`S^1 \times Y` against
+$`[S^1] \times [Y]_{\mathbb{R}}`; against the fundamental class of a manifold homeomorphic to
+$`S^1 \times Y` this is
+{forward}`TauCeti.HomologicalOrientation.sigNeg_singularCupPairing_fundamentalClassOver_of_homeomorph`.
+-/
 theorem sigNeg_singularCupPairing_sphere_fundamentalClassOver (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + (d + 1)))]
@@ -388,9 +412,9 @@ variable [ConnectedSpace M] {X E' : Type} [TopologicalSpace X] [T2Space X] [Comp
 
 omit [LinearOrder k] [IsStrictOrderedRing k] in
 include e in
-/-- The cup pairing against the fundamental class of a manifold `X` homeomorphic to `Sᵈ⁺¹ × M`
-is, as a quadratic form, equivalent to a nonzero multiple of the cup pairing on `Sᵈ⁺¹ × M` against
-`[Sᵈ⁺¹] × [M]_k`. -/
+/-- The cup pairing against the fundamental class of a manifold {lean}`X` homeomorphic to
+$`S^{d+1} \times M` is, as a quadratic form, equivalent to a nonzero multiple of the cup pairing on
+$`S^{d+1} \times M` against $`[S^{d+1}] \times [M]_k`. -/
 private theorem exists_ne_zero_equivalent_smul_singularCupPairing :
     ∃ c : k, c ≠ 0 ∧ (LinearMap.BilinMap.toQuadraticMap
       ((TopCat.of X).singularCupPairing k (p := p + (d + 1)) (q := p + (d + 1)) (by omega)
@@ -440,15 +464,17 @@ private theorem exists_ne_zero_equivalent_smul_singularCupPairing :
       exact congrArg (c • ·) (f.map_app α) }⟩
 
 include o hn e in
-/-- **The positive index of inertia of the intersection form of a manifold homeomorphic to
-`Sᵈ⁺¹ × M`.** For a compact connected oriented manifold `M` of dimension `2p + d + 1` with
-`p + d + 1` even, an ordered field `k` over which `Hᵖ⁺ᵈ⁺¹(M; k)` and `Hᵖ(M; k)` are finite
-dimensional, a homeomorphism `e : X ≃ₜ Sᵈ⁺¹ × M` and any homological orientation of the manifold
-`X`, the cup pairing on `Hᵖ⁺ᵈ⁺¹(X; k)` against the fundamental class `[X]_k` has positive index of
-inertia `dim Hᵖ(M; k)`. For a closed connected oriented three-manifold `Y` with
-finite-dimensional real cohomology, `k = ℝ`, `d = 0` and `p = 1`, this is `b₂⁺(X) = b₁(Y)` for any
-`X` homeomorphic to `S¹ × Y`, for either orientation of `X`; for `X = (ℝ / Tℤ) × Y` it is
-`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`. -/
+/-- *The positive index of inertia of the intersection form of a manifold homeomorphic to
+$`S^{d+1} \times M`.* For a compact connected oriented manifold {lean}`M` of dimension $`2p + d + 1`
+with $`p + d + 1` even, an ordered field {lean}`k` over which $`H^{p+d+1}(M; k)` and $`H^p(M; k)`
+are finite dimensional, a homeomorphism $`e : X \simeq_{t} S^{d+1} \times M` and any homological
+orientation of the manifold {lean}`X`, the cup pairing on $`H^{p+d+1}(X; k)` against the fundamental
+class $`[X]_k` has positive index of inertia $`\dim H^p(M; k)`. For a closed connected oriented
+three-manifold $`Y` with finite-dimensional real cohomology, $`k = \mathbb{R}`, $`d = 0` and
+$`p = 1`, this is $`b_2^+(X) = b_1(Y)` for any {lean}`X` homeomorphic to $`S^1 \times Y`, for either
+orientation of {lean}`X`; for $`X = (\mathbb{R} / T\mathbb{Z}) \times Y` it is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.AddCircle.IntersectionForm")}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_addCircle_prod_fundamentalClassOver`.
+-/
 theorem sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + (d + 1)))]
@@ -467,13 +493,13 @@ theorem sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph (hp : Even 
     exact o.sigPos_singularCupPairing_sphere_fundamentalClassOver hn hp
 
 include o hn e in
-/-- **The negative index of inertia of the intersection form of a manifold homeomorphic to
-`Sᵈ⁺¹ × M`.** Under the hypotheses of
-`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`, for
-a manifold `X` homeomorphic to `Sᵈ⁺¹ × M`, the cup pairing on `Hᵖ⁺ᵈ⁺¹(X; k)` against `[X]_k` has
-negative index of inertia `dim Hᵖ(M; k)`. For a closed connected oriented three-manifold `Y` with
-finite-dimensional real cohomology, `k = ℝ`, `d = 0` and `p = 1`, this is `b₂⁻(X) = b₁(Y)` for any
-`X` homeomorphic to `S¹ × Y`. -/
+/-- *The negative index of inertia of the intersection form of a manifold homeomorphic to
+$`S^{d+1} \times M`.* Under the hypotheses of
+{name}`TauCeti.HomologicalOrientation.sigPos_singularCupPairing_fundamentalClassOver_of_homeomorph`,
+for a manifold {lean}`X` homeomorphic to $`S^{d+1} \times M`, the cup pairing on $`H^{p+d+1}(X; k)`
+against $`[X]_k` has negative index of inertia $`\dim H^p(M; k)`. For a closed connected oriented
+three-manifold $`Y` with finite-dimensional real cohomology, $`k = \mathbb{R}`, $`d = 0` and
+$`p = 1`, this is $`b_2^-(X) = b_1(Y)` for any {lean}`X` homeomorphic to $`S^1 \times Y`. -/
 theorem sigNeg_singularCupPairing_fundamentalClassOver_of_homeomorph (hp : Even (p + (d + 1)))
     [FiniteDimensional k ((TopCat.of M).singularCohomology (𝟙_ (ModuleCat k)) k
       (𝟙_ (ModuleCat k)) (p + (d + 1)))]

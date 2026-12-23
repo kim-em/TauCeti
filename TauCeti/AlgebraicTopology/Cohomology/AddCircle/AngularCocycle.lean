@@ -11,50 +11,57 @@ import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 import TauCeti.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
 import TauCeti.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
 import TauCeti.Topology.Instances.AddCircle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An explicit cocycle for the angular class of `ℝ / pℤ`
+# An explicit cocycle for the angular class of $`\mathbb{R} / p\mathbb{Z}`
 
-Let `p > 0`. A singular simplex `σ` of the circle `ℝ / pℤ` lifts to a continuous map `g` into `ℝ`,
-since the standard simplex is simply connected and locally path connected and `ℝ → ℝ / pℤ` is a
-covering map, and two lifts differ by a constant multiple of `p`. So on a singular `1`-simplex the
-integer
+Let $`p > 0`. A singular simplex $`\sigma` of the circle $`\mathbb{R} / p\mathbb{Z}` lifts to a
+continuous map $`g` into $`\mathbb{R}`, since the standard simplex is simply connected and locally
+path connected and $`\mathbb{R} \to \mathbb{R} / p\mathbb{Z}` is a covering map, and two lifts
+differ by a constant multiple of $`p`. So on a singular $`1`-simplex the integer
 
-`⌊g(e₁) / p⌋ - ⌊g(e₀) / p⌋`,
+$`\lfloor g(e_1) / p\rfloor - \lfloor g(e_0) / p\rfloor`,
 
-the number of times the lift of the edge crosses the lattice `pℤ`, counted with sign, does not
-depend on the lift (`AddCircle.angularCochainValue_eq_floor_sub_floor`). These values form the
-**angular cocycle** `AddCircle.angularCocycle p`, whose pull-back along the second projection of
-the torus is the cocycle Hatcher writes `Δy` (Example 3.31). It is a cocycle because on a
-`2`-simplex with lift `G` the three edges have the lifts `G` restricted to them, so the
-alternating sum of the values telescopes. A constant `1`-simplex has value `0`
-(`AddCircle.angularCochainValue_const`), and the circuit simplex `t ↦ [t p]`, whose lift
-`t ↦ t p` crosses `pℤ` once, has value `1`
-(`AddCircle.angularCochainValue_circuitSimplex`). Hence the class of the angular cocycle pairs to
-`1` with the circuit class, and since a class of `H¹(ℝ / pℤ; ℤ)` is determined by its Kronecker
-pairings, it is the angular class `θ_p = AddCircle.angularClass p`
-(`AddCircle.homologyπ_angularCocycle`).
+the number of times the lift of the edge crosses the lattice $`p\mathbb{Z}`, counted with sign, does
+not depend on the lift ({forward}`AddCircle.angularCochainValue_eq_floor_sub_floor`). These values
+form the *angular cocycle* {forward}`AddCircle.angularCocycle` of $`p`, whose pull-back along the
+second projection of the torus is the cocycle Hatcher writes $`\Delta y` (Example 3.31). It is a
+cocycle because on a $`2`-simplex with lift $`G` the three edges have the lifts $`G` restricted to
+them, so the alternating sum of the values telescopes. A constant $`1`-simplex has value $`0`
+({forward}`AddCircle.angularCochainValue_const`), and the circuit simplex $`t \mapsto [t p]`, whose
+lift $`t \mapsto t p` crosses $`p\mathbb{Z}` once, has value $`1`
+({forward}`AddCircle.angularCochainValue_circuitSimplex`). Hence the class of the angular cocycle
+pairs to $`1` with the circuit class, and since a class of
+$`H^1(\mathbb{R} / p\mathbb{Z}; \mathbb{Z})` is determined by its Kronecker pairings, it is the
+angular class $`\theta_p` = {forward_lean}`AddCircle.angularClass p`
+({forward}`AddCircle.homologyπ_angularCocycle`).
 
-This makes `θ_p` computable on chains: capping a singular chain with it can be carried out simplex
-by simplex, as in Hatcher's direct computation of `[T²] ⌢ β` on the torus (Example 3.31).
+This makes $`\theta_p` computable on chains: capping a singular chain with it can be carried out
+simplex by simplex, as in Hatcher's direct computation of $`[T^2] \frown \beta` on the torus
+(Example 3.31).
 
 ## Main definitions
 
-* `AddCircle.angularCochainValue p σ`: the signed number of crossings of `pℤ` by a lift of the
-  singular `1`-simplex `σ`.
-* `AddCircle.angularCochain p`: the singular `1`-cochain with these values.
-* `AddCircle.angularCocycle p`: the same cochain, as a cocycle.
+* {forward_lean}`AddCircle.angularCochainValue p σ`: the signed number of crossings of
+  $`p\mathbb{Z}` by a lift of the singular $`1`-simplex $`\sigma`.
+* {forward_lean}`AddCircle.angularCochain p`: the singular $`1`-cochain with these values.
+* {forward}`AddCircle.angularCocycle` of $`p`: the same cochain, as a cocycle.
 
 ## Main results
 
-* `AddCircle.angularCochainValue_eq_floor_sub_floor`: the value computed through any lift.
-* `AddCircle.angularCochainValue_const`, `AddCircle.angularCochainValue_circuitSimplex`: the
-  values on constant simplices and on the circuit simplex.
-* `AddCircle.homologyπ_angularCocycle`: the class of the angular cocycle is the angular class.
+* {forward}`AddCircle.angularCochainValue_eq_floor_sub_floor`: the value computed through any lift.
+* {forward}`AddCircle.angularCochainValue_const`,
+  {forward}`AddCircle.angularCochainValue_circuitSimplex`: the values on constant simplices and on
+  the circuit simplex.
+* {forward}`AddCircle.homologyπ_angularCocycle`: the class of the angular cocycle is the angular
+  class.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 1.33 (the lifting criterion) and Example 3.31.
 -/
 
@@ -75,28 +82,31 @@ variable (p : ℝ)
 
 /-! ### The angular cocycle -/
 
-/-- **The angular value of a singular `1`-simplex** `σ` of `ℝ / pℤ`: for a lift `g` of `σ` to
-`ℝ`, the number `⌊g(e₁) / p⌋ - ⌊g(e₀) / p⌋` of crossings of `pℤ` by `g`, counted with sign. It
-does not depend on the lift (`AddCircle.angularCochainValue_eq_floor_sub_floor`). -/
+/-- *The angular value of a singular $`1`-simplex* {lean}`σ` of $`\mathbb{R} / p\mathbb{Z}`: for a
+lift $`g` of {lean}`σ` to $`\mathbb{R}`, the number
+$`\lfloor g(e_1) / p\rfloor - \lfloor g(e_0) / p\rfloor` of crossings of $`p\mathbb{Z}` by $`g`,
+counted with sign. It does not depend on the lift
+({forward}`AddCircle.angularCochainValue_eq_floor_sub_floor`). -/
 def angularCochainValue (σ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋1⦌) : ℤ :=
   let g := (exists_continuousMap_lift ((TopCat.of (AddCircle p)).toSSetObjEquiv _ σ)).choose
   ⌊g (.single 1) / p⌋ - ⌊g (.single 0) / p⌋
 
-/-- The angular cochain, as a singular `1`-cochain of `ℝ / pℤ` with integral values. -/
+/-- The angular cochain, as a singular $`1`-cochain of $`\mathbb{R} / p\mathbb{Z}` with integral
+values. -/
 def angularCochain : ((TopCat.of (AddCircle p)).singularCochainComplex (𝟙_ (ModuleCat.{0} ℤ)) ℤ
     (𝟙_ (ModuleCat.{0} ℤ))).X 1 :=
   (cochainValuesEquiv ℤ (ModuleCat.of ℤ ℤ) (TopCat.toSSet.obj (TopCat.of (AddCircle p))) 1).symm
     (angularCochainValue p)
 
-/-- The angular cochain evaluates a singular `1`-simplex to its angular value. -/
+/-- The angular cochain evaluates a singular $`1`-simplex to its angular value. -/
 @[simp]
 theorem cochainValuesEquiv_angularCochain :
     cochainValuesEquiv ℤ (ModuleCat.of ℤ ℤ) (TopCat.toSSet.obj (TopCat.of (AddCircle p))) 1
       (angularCochain p) = angularCochainValue p :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The angular cochain evaluates the chain `a σ` of a singular `1`-simplex `σ` to `a` times
-the angular value of `σ`. -/
+/-- The angular cochain evaluates the chain $`a \sigma` of a singular $`1`-simplex {lean}`σ` to
+{lean}`a` times the angular value of {lean}`σ`. -/
 @[simp]
 theorem angularCochain_apply (σ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋1⦌) (a : ℤ) :
     (angularCochain p).hom ((TopCat.toSSet.obj (TopCat.of (AddCircle p))).ιChainComplex
@@ -105,7 +115,7 @@ theorem angularCochain_apply (σ : (TopCat.toSSet.obj (TopCat.of (AddCircle p)))
 
 variable [Fact (0 < p)]
 
-/-- The angular value of a singular `1`-simplex, computed through any of its lifts. -/
+/-- The angular value of a singular $`1`-simplex, computed through any of its lifts. -/
 theorem angularCochainValue_eq_floor_sub_floor
     {σ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋1⦌}
     (g : C(StdSimplex ℝ (Fin 2), ℝ))
@@ -118,7 +128,7 @@ theorem angularCochainValue_eq_floor_sub_floor
   simp only [angularCochainValue, hm, add_div, mul_div_cancel_right₀ _ hp, Int.floor_add_intCast]
   ring
 
-/-- A constant singular `1`-simplex has angular value `0`: a constant lift crosses nothing. -/
+/-- A constant singular $`1`-simplex has angular value $`0`: a constant lift crosses nothing. -/
 theorem angularCochainValue_const {σ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋1⦌}
     (x : AddCircle p) (hσ : ∀ w, (TopCat.of (AddCircle p)).toSSetObjEquiv _ σ w = x) :
     angularCochainValue p σ = 0 := by
@@ -126,7 +136,8 @@ theorem angularCochainValue_const {σ : (TopCat.toSSet.obj (TopCat.of (AddCircle
   rw [angularCochainValue_eq_floor_sub_floor p (ContinuousMap.const _ y) fun w ↦ (hσ w).symm]
   simp
 
-/-- **The circuit simplex has angular value `1`**: its lift `t ↦ t p` crosses `pℤ` once. -/
+/-- *The circuit simplex has angular value $`1`*: its lift $`t \mapsto t p` crosses $`p\mathbb{Z}`
+once. -/
 theorem angularCochainValue_circuitSimplex : angularCochainValue p (circuitSimplex p) = 1 := by
   have hp : p ≠ 0 := (Fact.out : 0 < p).ne'
   let g : C(StdSimplex ℝ (Fin 2), ℝ) :=
@@ -135,8 +146,8 @@ theorem angularCochainValue_circuitSimplex : angularCochainValue p (circuitSimpl
     (toSSetObjEquiv_circuitSimplex_apply p t).symm]
   simp [g, StdSimplex.homeomorphI_single_one, StdSimplex.homeomorphI_single_zero, hp]
 
-/-- The angular value of the `i`-th edge of a singular `2`-simplex with lift `G` is the
-difference of the floors of `G / p` at the two vertices of that edge. -/
+/-- The angular value of the {lean}`i`-th edge of a singular $`2`-simplex with lift {lean}`G` is the
+difference of the floors of $`G / p` at the two vertices of that edge. -/
 private lemma angularCochainValue_δ (τ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋2⦌)
     (G : C(StdSimplex ℝ (Fin 3), ℝ))
     (hG : ∀ x, (G x : AddCircle p) = (TopCat.of (AddCircle p)).toSSetObjEquiv _ τ x) (i : Fin 3) :
@@ -148,8 +159,8 @@ private lemma angularCochainValue_δ (τ : (TopCat.toSSet.obj (TopCat.of (AddCir
     exact (TopCat.toSSetObjEquiv_δ_apply τ i x).symm]
   simp [g, StdSimplex.map_single]
 
-/-- **The angular cochain is a cocycle**: on a singular `2`-simplex with lift `G`, the alternating
-sum of the angular values of the three edges telescopes in the floors of `G / p` at the three
+/-- *The angular cochain is a cocycle*: on a singular $`2`-simplex with lift $`G`, the alternating
+sum of the angular values of the three edges telescopes in the floors of $`G / p` at the three
 vertices. -/
 private theorem angularCochainValue_δ_sub_add
     (τ : (TopCat.toSSet.obj (TopCat.of (AddCircle p))) _⦋2⦌) :
@@ -160,8 +171,9 @@ private theorem angularCochainValue_δ_sub_add
   simp only [angularCochainValue_δ p τ G hG]
   simp [Fin.succAbove]
 
-/-- **The angular cocycle** of `ℝ / pℤ`: the singular `1`-cocycle whose value on a singular
-`1`-simplex is the signed number of crossings of `pℤ` by a lift of it to `ℝ`. -/
+/-- *The angular cocycle* of $`\mathbb{R} / p\mathbb{Z}`: the singular $`1`-cocycle whose value on a
+singular $`1`-simplex is the signed number of crossings of $`p\mathbb{Z}` by a lift of it to
+$`\mathbb{R}`. -/
 def angularCocycle :
     ((TopCat.of (AddCircle p)).singularCochainComplex (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ))).cycles 1 :=
@@ -180,8 +192,8 @@ theorem iCycles_angularCocycle :
       (𝟙_ (ModuleCat.{0} ℤ))).iCycles 1 (angularCocycle p) = angularCochain p :=
   HomologicalComplex.iCycles_moduleCatCyclesMk _ _ _ _ _ _
 
-/-- **The angular cocycle represents the angular class** `θ_p`. Both pair to `1` with the circuit
-class: the circuit class is represented by the circuit simplex, of angular value `1`. -/
+/-- *The angular cocycle represents the angular class* $`\theta_p`. Both pair to $`1` with the
+circuit class: the circuit class is represented by the circuit simplex, of angular value $`1`. -/
 theorem homologyπ_angularCocycle :
     ((TopCat.of (AddCircle p)).singularCochainComplex (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ))).homologyπ 1 (angularCocycle p) = angularClass p := by

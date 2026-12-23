@@ -8,36 +8,41 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Euclidean.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Vanishing
 public import TauCeti.Geometry.Manifold.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with compact supports of a manifold vanishes above its dimension
 
-Let `M` be a Hausdorff topological manifold without boundary, charted on a real normed space `E`
-of finite dimension `n`. Its cohomology with compact supports vanishes above the dimension:
-`Hᵐ_c(M) = 0` for `m > n` (`TopCat.isZero_compactSupportCohomology_of_finrank_lt`), for any
-coefficients with projective chain coefficients, with no orientation and no compactness,
-connectedness or countability of `M`.
+Let $`M` be a Hausdorff topological manifold without boundary, charted on a real normed space $`E`
+of finite dimension $`n`. Its cohomology with compact supports vanishes above the dimension:
+$`H^m_c(M) = 0` for $`m > n` ({forward}`TopCat.isZero_compactSupportCohomology_of_finrank_lt`), for
+any coefficients with projective chain coefficients, with no orientation and no compactness,
+connectedness or countability of $`M`.
 
-The proof is Mayer–Vietoris induction over the open subsets of `M`
-(`TauCeti.mayerVietoris_induction_extChartAt_of_directed`), for the property of an open subset `U`
-that `Hᵐ_c(U) = 0` for every `m > n`:
+The proof is Mayer–Vietoris induction over the open subsets of $`M`
+({name}`TauCeti.mayerVietoris_induction_extChartAt_of_directed`), for the property of an open subset
+$`U` that $`H^m_c(U) = 0` for every $`m > n`:
 
-* on a convex chart domain, which the chart carries onto a convex open subset of `E`
-  (`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), cohomology with compact
-  supports is that of `E`, concentrated in degree `n`
-  (`TopCat.isZero_compactSupportCohomology_of_convex`);
-* it passes from `U`, `V` and `U ∩ V` to `U ∪ V` by the Mayer–Vietoris sequence, which needs the
-  vanishing on `U ∩ V` one degree up (`TopCat.isZero_compactSupportCohomology_sup`);
+* on a convex chart domain, which the chart carries onto a convex open subset of $`E`
+  ({name}`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), cohomology with compact
+  supports is that of $`E`, concentrated in degree $`n`
+  ({name}`TopCat.isZero_compactSupportCohomology_of_convex`);
+* it passes from $`U`, $`V` and $`U \cap V` to $`U \cup V` by the Mayer–Vietoris sequence, which
+  needs the vanishing on $`U \cap V` one degree up
+  ({name}`TopCat.isZero_compactSupportCohomology_sup`);
 * it passes to directed unions of open subsets
-  (`TopCat.isZero_compactSupportCohomology_iSup_of_monotone`).
+  ({name}`TopCat.isZero_compactSupportCohomology_iSup_of_monotone`).
 
 This vanishing is the top-degree input of Poincaré duality, whose Mayer–Vietoris step needs
-`Hⁿ⁺¹_c(U ∩ V) = 0` (`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`).
+$`H^{n+1}_c(U \cap V) = 0`
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.MayerVietoris")}`TauCeti.HomologicalOrientation.bijective_dualityMap_comap_sup`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the proof of Lemma 3.36, which carries `Hⁱ_c(U) = 0` for `i > n` through the
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.3, the proof of Lemma 3.36, which carries $`H^i_c(U) = 0` for $`i > n` through the
   induction.
 -/
 
@@ -56,10 +61,10 @@ variable {k : Type v} [CommRing k] (R N : ModuleCat.{v} k) [Module.Projective k 
   {M E : Type v} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E M]
 
-/-- **Cohomology with compact supports vanishes above the dimension**: for a Hausdorff manifold
-`M` charted on a finite-dimensional real normed space `E`, `Hᵐ_c(M; R, N) = 0` for every degree
-`m > dim E`, for any coefficients with projective `R`. No orientation, compactness or countability
-of `M` is assumed. -/
+/-- *Cohomology with compact supports vanishes above the dimension*: for a Hausdorff manifold
+{lean}`M` charted on a finite-dimensional real normed space {lean}`E`, $`H^m_c(M; R, N) = 0` for
+every degree $`m > \dim E`, for any coefficients with projective {lean}`R`. No orientation,
+compactness or countability of {lean}`M` is assumed. -/
 theorem isZero_compactSupportCohomology_of_finrank_lt {m : ℕ} (hm : finrank ℝ E < m) :
     IsZero ((TopCat.of M).compactSupportCohomology R k N m) := by
   -- The vanishing holds on every open subset of `M`, by Mayer–Vietoris induction.

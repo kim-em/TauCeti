@@ -12,25 +12,33 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Preorder
 import TauCeti.CategoryTheory.Category.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Further properties and examples of classifying spaces of categories
 
-Building on `TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Basic`, this file establishes
-universe changes via `CategoryTheory.nerve.asSmallIso` (`classifyingSpace.asSmallHomeomorph`,
-`classifyingSpace.mapOfFunctor`, `classifyingSpace.homeomorphOfStrictIso`), faithfulness
-(`CategoryTheory.Functor.classifyingSpaceMap_injective`, `classifyingSpace.mapOfFunctor_injective`,
-`TauCeti.CategoryTheory.classifyingSpaceFunctor.Faithful`), non-fullness
-(`TauCeti.CategoryTheory.not_full_classifyingSpaceFunctor`), naturality of
-`classifyingSpace.toFundamentalGroupoid`
-(`classifyingSpace.toFundamentalGroupoidMapOfFunctorNatIso`), vertex injectivity
-(`classifyingSpace.vertex_injective`), and identifications for empty, discrete, contractible
-linear-order, `Fin 2`, and constant-functor examples.
+Building on {module}`TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Basic`, this file
+establishes universe changes via {name}`CategoryTheory.nerve.asSmallIso`
+({forward (full := TauCeti.CategoryTheory.classifyingSpace.asSmallHomeomorph)}`classifyingSpace.asSmallHomeomorph`,
+{forward (full := TauCeti.CategoryTheory.classifyingSpace.mapOfFunctor)}`classifyingSpace.mapOfFunctor`,
+{forward (full := TauCeti.CategoryTheory.classifyingSpace.homeomorphOfStrictIso)}`classifyingSpace.homeomorphOfStrictIso`),
+faithfulness ({forward}`CategoryTheory.Functor.classifyingSpaceMap_injective`,
+{forward (full := TauCeti.CategoryTheory.classifyingSpace.mapOfFunctor_injective)}`classifyingSpace.mapOfFunctor_injective`,
+{lean}`TauCeti.CategoryTheory.classifyingSpaceFunctor.Faithful`), non-fullness
+({forward}`TauCeti.CategoryTheory.not_full_classifyingSpaceFunctor`), naturality of
+{name (full := TauCeti.CategoryTheory.classifyingSpace.toFundamentalGroupoid)}`classifyingSpace.toFundamentalGroupoid`
+({forward (full := TauCeti.CategoryTheory.classifyingSpace.toFundamentalGroupoidMapOfFunctorNatIso)}`classifyingSpace.toFundamentalGroupoidMapOfFunctorNatIso`),
+vertex injectivity
+({forward (full := TauCeti.CategoryTheory.classifyingSpace.vertex_injective)}`classifyingSpace.vertex_injective`),
+and identifications for empty, discrete, contractible linear-order, {lean}`Fin 2`, and
+constant-functor examples.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Mathematics 341, Springer, 1973, §1.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, AMS, 2013, Chapter IV, §3.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Mathematics 341, Springer, 1973, §1.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, AMS, 2013, Chapter IV, §3.
 -/
 
 public section
@@ -49,7 +57,7 @@ lemma classifyingSpaceMap_toTopObjMk {C D : Type u} [Category.{v} C] [Category.{
       SSet.toTopObjMk ((nerveMap F).app (op ⦋n⦌) s) w :=
   SSet.toTop_map_toTopObjMk (nerveMap F) s w
 
-/-- `Functor.classifyingSpaceMap` is injective on functors. -/
+/-- {name}`Functor.classifyingSpaceMap` is injective on functors. -/
 theorem classifyingSpaceMap_injective {C D : Type u} [Category.{v} C] [Category.{v} D] :
     Function.Injective
       (classifyingSpaceMap : (C ⥤ D) → (classifyingSpace C ⟶ classifyingSpace D)) :=
@@ -80,7 +88,7 @@ lemma vertex_eq_toTopObjMk (X : C) (w : StdSimplex ℝ (Fin 1)) :
     SSet.toTopPoint (nerve.objEquiv.symm (nerveEquiv.symm X)) = vertex X :=
   (vertex_eq_toTopPoint X).symm
 
-/-- Distinct objects of `C` give distinct vertices of `classifyingSpace C`. -/
+/-- Distinct objects of {lean}`C` give distinct vertices of {lean}`classifyingSpace C`. -/
 theorem vertex_injective (C : Type u) [Category.{v} C] :
     Function.Injective (vertex (C := C)) :=
   (SSet.toTopPoint_injective (nerve C)).comp nerveEquiv.symm.injective
@@ -91,7 +99,7 @@ end Vertices
 
 section UniverseChange
 
-/-- Lifting `C` to `AsSmall.{w} C` produces a homeomorphic classifying space. -/
+/-- Lifting {lean}`C` to {lean}`AsSmall.{w} C` produces a homeomorphic classifying space. -/
 noncomputable def asSmallHomeomorph (C : Type u) [Category.{v} C] :
     classifyingSpace C ≃ₜ classifyingSpace (AsSmall.{w} C) :=
   ((nerve C).toTopUliftHomeomorph.{w}).trans
@@ -125,8 +133,8 @@ noncomputable def asSmallHomeomorph (C : Type u) [Category.{v} C] :
     (asSmallHomeomorph.{w} C).symm (vertex X) = vertex (AsSmall.down.obj X) := by
   rw [vertex_eq_toTopObjMk X default, asSmallHomeomorph_symm_toTopObjMk]; simp
 
-/-- Continuous map `C(classifyingSpace C, classifyingSpace D)` induced by a functor `F : C ⥤ D`
-across arbitrary object and morphism universes. -/
+/-- Continuous map {lean}`C(classifyingSpace C, classifyingSpace D)` induced by a functor
+{lean}`F : C ⥤ D` across arbitrary object and morphism universes. -/
 noncomputable def mapOfFunctor {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (F : C ⥤ D) : C(classifyingSpace C, classifyingSpace D) :=
   (asSmallHomeomorph.{max u₁ v₁} D).symm.toContinuousMap.comp
@@ -158,16 +166,16 @@ noncomputable def mapOfFunctor {C : Type u₁} [Category.{v₁} C] {D : Type u�
     mapOfFunctor (F ⋙ G) = (mapOfFunctor G).comp (mapOfFunctor F) := by
   ext p; obtain ⟨n, s, w₀, rfl⟩ := SSet.exists_toTopObjMk p; simp
 
-/-- The homeomorphism `asSmallHomeomorph C : BC ≃ₜ B(AsSmall C)` is the map induced by the functor
-`AsSmall.up : C ⥤ AsSmall C`. -/
+/-- The homeomorphism {name}`asSmallHomeomorph` from $`BC` to $`B(\operatorname{AsSmall} C)` is the
+map induced by the functor {lean}`AsSmall.up : C ⥤ AsSmall C`. -/
 lemma asSmallHomeomorph_apply_eq_mapOfFunctor {C : Type u} [Category.{v} C]
     (p : classifyingSpace C) :
     asSmallHomeomorph.{w} C p = mapOfFunctor (AsSmall.up : C ⥤ AsSmall.{w} C) p := by
   obtain ⟨n, s, w₀, rfl⟩ := SSet.exists_toTopObjMk p
   rw [asSmallHomeomorph_toTopObjMk, mapOfFunctor_toTopObjMk]
 
-/-- For `C` and `D` in the same universes, `mapOfFunctor F` agrees with
-`F.classifyingSpaceMap.hom`. -/
+/-- For {lean}`C` and {lean}`D` in the same universes, {lean}`mapOfFunctor F` agrees with
+{lean}`F.classifyingSpaceMap.hom`. -/
 lemma mapOfFunctor_eq_classifyingSpaceMap {C D : Type u} [Category.{v} C] [Category.{v} D]
     (F : C ⥤ D) : mapOfFunctor F = F.classifyingSpaceMap.hom := by
   ext p; obtain ⟨n, s, w₀, rfl⟩ := SSet.exists_toTopObjMk p
@@ -176,8 +184,8 @@ lemma mapOfFunctor_eq_classifyingSpaceMap {C D : Type u} [Category.{v} C] [Categ
     nerve.objEquiv.injective (by simp)
   simp [hs]
 
-/-- A constant functor `(Functor.const C).obj Y` across arbitrary universes induces the constant
-continuous map at `vertex Y`. -/
+/-- A constant functor {lean}`(Functor.const C).obj Y` across arbitrary universes induces the
+constant continuous map at {lean}`vertex Y`. -/
 @[simp] lemma mapOfFunctor_const (C : Type u₁) [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (Y : D) :
     mapOfFunctor ((Functor.const C).obj Y) =
@@ -192,7 +200,7 @@ continuous map at `vertex Y`. -/
       exact CategoryTheory.Functor.map_id _ _
   simp [mapOfFunctor, hconst]
 
-/-- `mapOfFunctor` is injective on functors across arbitrary object and morphism universes. -/
+/-- {name}`mapOfFunctor` is injective on functors across arbitrary object and morphism universes. -/
 theorem mapOfFunctor_injective {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] :
     Function.Injective (mapOfFunctor : (C ⥤ D) → C(classifyingSpace C, classifyingSpace D)) := by
   intro F G h
@@ -208,8 +216,8 @@ theorem mapOfFunctor_injective {C : Type u₁} [Category.{v₁} C] {D : Type u�
     congrArg (fun H ↦ (AsSmall.up ⋙ H) ⋙ AsSmall.down)
       (Functor.classifyingSpaceMap_injective hmap)
 
-/-- Strictly mutually inverse functors `F : C ⥤ D` and `G : D ⥤ C` induce a homeomorphism on
-classifying spaces. -/
+/-- Strictly mutually inverse functors {lean}`F : C ⥤ D` and {lean}`G : D ⥤ C` induce a
+homeomorphism on classifying spaces. -/
 noncomputable def homeomorphOfStrictIso {C : Type u₁} [Category.{v₁} C]
     {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D) (G : D ⥤ C)
     (hFG : F ⋙ G = 𝟭 C) (hGF : G ⋙ F = 𝟭 D) :
@@ -231,8 +239,8 @@ noncomputable def homeomorphOfStrictIso {C : Type u₁} [Category.{v₁} C]
     (hGF : G ⋙ F = 𝟭 D) (q : classifyingSpace D) :
     (homeomorphOfStrictIso F G hFG hGF).symm q = mapOfFunctor G q := (rfl)
 
-/-- Conjugating `mapOfFunctor H` by `homeomorphOfStrictIso F G` equals
-`mapOfFunctor (G ⋙ H ⋙ F)`. -/
+/-- Conjugating {lean}`mapOfFunctor H` by {lean}`homeomorphOfStrictIso F G` equals
+{lean}`mapOfFunctor (G ⋙ H ⋙ F)`. -/
 lemma mapOfFunctor_conj_of_strictIso {C : Type u₁} [Category.{v₁} C]
     {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D) (G : D ⥤ C)
     (hFG : F ⋙ G = 𝟭 C) (hGF : G ⋙ F = 𝟭 D) (H : C ⥤ C) :
@@ -256,8 +264,8 @@ lemma edge_apply {X Y : C} (f : X ⟶ Y) (t : unitInterval) :
   exact ((nerve.edgeMk f).toTopPath_apply t).trans
     (congrArg (SSet.toTopObjMk · _) (nerve.objEquiv_symm_eq _).symm)
 
-/-- Naturality isomorphism comparing `toFundamentalGroupoid` along `F : C ⥤ D` across arbitrary
-universes with `FundamentalGroupoid.map (mapOfFunctor F)`. -/
+/-- Naturality isomorphism comparing {name}`toFundamentalGroupoid` along {lean}`F : C ⥤ D` across
+arbitrary universes with {lean}`FundamentalGroupoid.map (mapOfFunctor F)`. -/
 noncomputable def toFundamentalGroupoidMapOfFunctorNatIso {C : Type u₁} [Category.{v₁} C]
     {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D) :
     F ⋙ toFundamentalGroupoid D ≅
@@ -285,17 +293,19 @@ end EdgesAndFundamentalGroupoid
 
 section Examples
 
-/-- The classifying space `classifyingSpace C` is nonempty if and only if `C` is nonempty. -/
+/-- The classifying space {lean}`classifyingSpace C` is nonempty if and only if {lean}`C` is
+nonempty. -/
 lemma nonempty_iff (C : Type u) [Category.{v} C] :
     Nonempty (classifyingSpace C) ↔ Nonempty C :=
   (SSet.nonempty_toTop_iff (nerve C)).trans nerveEquiv.nonempty_congr
 
-/-- The classifying space `classifyingSpace C` is empty if and only if `C` is empty. -/
+/-- The classifying space {lean}`classifyingSpace C` is empty if and only if {lean}`C` is empty. -/
 lemma isEmpty_iff (C : Type u) [Category.{v} C] :
     IsEmpty (classifyingSpace C) ↔ IsEmpty C := by
   rw [← not_nonempty_iff, nonempty_iff, not_nonempty_iff]
 
-/-- For `[IsDiscrete C]`, `classifyingSpace C` is isomorphic in `TopCat` to discrete `ULift.{v} C`.
+/-- For {lean}`[IsDiscrete C]`, {lean}`classifyingSpace C` is isomorphic in {name}`TopCat` to
+discrete {lean}`ULift.{v} C`.
 -/
 noncomputable def isDiscreteIso (C : Type u) [Category.{v} C] [IsDiscrete C] :
     classifyingSpace C ≅ TopCat.discrete.obj (ULift.{v} C) :=
@@ -314,7 +324,7 @@ noncomputable def isDiscreteIso (C : Type u) [Category.{v} C] [IsDiscrete C] :
     SSet.toTopConstIso_inv_apply, SSet.toTop_map_toTopPoint, nerve.isDiscreteIso_inv_app,
     ← nerveEquiv_symm_eq_const, ← vertex_eq_toTopPoint]
 
-/-- For `[IsDiscrete C]`, `classifyingSpace C` is homeomorphic to discrete `C`. -/
+/-- For {lean}`[IsDiscrete C]`, {lean}`classifyingSpace C` is homeomorphic to discrete {lean}`C`. -/
 noncomputable def isDiscreteHomeomorph (C : Type u) [Category.{v} C] [IsDiscrete C] :
     classifyingSpace C ≃ₜ TopCat.discrete.obj C :=
   (TopCat.homeoOfIso (isDiscreteIso C)).trans <|
@@ -339,7 +349,7 @@ instance instDiscreteTopology (C : Type u) [Category.{v} C] [IsDiscrete C] :
   (isDiscreteHomeomorph C).isEmbedding.discreteTopology
 
 /-- The classifying space of a discrete category with a unique object has unique point
-`vertex default`. -/
+{lean}`vertex (default : C)`. -/
 noncomputable instance instUnique (C : Type u) [Category.{v} C] [Unique C] [IsDiscrete C] :
     Unique (classifyingSpace C) where
   default := vertex default
@@ -348,7 +358,7 @@ noncomputable instance instUnique (C : Type u) [Category.{v} C] [Unique C] [IsDi
 @[simp] lemma vertex_default_eq_default (C : Type u) [Category.{v} C] [Unique C] [IsDiscrete C] :
     vertex (default : C) = default := (rfl)
 
-/-- Homeomorphism between `classifyingSpace (Discrete S)` and discrete `S`. -/
+/-- Homeomorphism between {lean}`classifyingSpace (Discrete S)` and discrete {lean}`S`. -/
 noncomputable def discreteHomeomorph (S : Type u) :
     classifyingSpace (Discrete S) ≃ₜ TopCat.discrete.obj S :=
   (isDiscreteHomeomorph (Discrete S)).trans
@@ -367,8 +377,8 @@ noncomputable def discreteHomeomorph (S : Type u) :
     (((discreteHomeomorph S).apply_symm_apply s).trans
       (discreteHomeomorph_vertex S s).symm)
 
-/-- A preorder order-isomorphic to `Fin (n + 1)` has classifying space homeomorphic to
-`StdSimplex ℝ (Fin (n + 1))`. -/
+/-- A preorder order-isomorphic to {lean}`Fin (n + 1)` has classifying space homeomorphic to
+{lean}`StdSimplex ℝ (Fin (n + 1))`. -/
 noncomputable def preorderHomeomorphStdSimplex {n : ℕ} {α : Type u} [Preorder α]
     (e : α ≃o Fin (n + 1)) : classifyingSpace α ≃ₜ StdSimplex ℝ (Fin (n + 1)) :=
   (TopCat.homeoOfIso (SSet.toTop.mapIso
@@ -412,7 +422,7 @@ lemma preorderHomeomorphStdSimplex_symm_eq_toTopObjMk {n : ℕ} {α : Type u} [P
     (preorderHomeomorphStdSimplex e).symm (StdSimplex.single i) = vertex (e.symm i) :=
   (preorderHomeomorphStdSimplex e).injective (by simp)
 
-/-- The classifying space of a preorder order-isomorphic to `Fin (n + 1)` is contractible. -/
+/-- The classifying space of a preorder order-isomorphic to {lean}`Fin (n + 1)` is contractible. -/
 lemma contractibleSpace_of_orderIso_fin {n : ℕ} {α : Type u} [Preorder α]
     (e : α ≃o Fin (n + 1)) : ContractibleSpace (classifyingSpace α) :=
   (preorderHomeomorphStdSimplex e).contractibleSpace
@@ -424,8 +434,8 @@ instance (α : Type u) [LinearOrder α] [Finite α] [Nonempty α] :
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Fintype.card_ne_zero (α := α))
   exact contractibleSpace_of_orderIso_fin (Fintype.orderIsoFinOfCardEq α hn).symm
 
-/-- The classifying space of `Fin 2` is homeomorphic to `unitInterval`, sending `vertex 0` to `0`
-and `vertex 1` to `1`. -/
+/-- The classifying space of {lean}`Fin 2` is homeomorphic to {name}`unitInterval`, sending
+{lean}`vertex 0` to $`0` and {lean}`vertex 1` to $`1`. -/
 noncomputable def finTwoHomeomorphI : classifyingSpace (Fin 2) ≃ₜ unitInterval :=
   (preorderHomeomorphStdSimplex (OrderIso.refl (Fin 2))).trans StdSimplex.homeomorphI
 
@@ -461,7 +471,8 @@ lemma coe_finTwoHomeomorphI_symm :
     ⇑finTwoHomeomorphI.symm = edge (homOfLE (zero_le_one' (Fin 2))) :=
   funext finTwoHomeomorphI_symm_apply
 
-/-- Reflection of `classifyingSpace (Fin 2)` swapping `vertex 0` and `vertex 1`. -/
+/-- Reflection of {lean}`classifyingSpace (Fin 2)` swapping {lean}`vertex 0` and {lean}`vertex 1`.
+-/
 noncomputable def finTwoReflect : classifyingSpace (Fin 2) ⟶ classifyingSpace (Fin 2) :=
   (TopCat.isoOfHomeo
     ((finTwoHomeomorphI.trans unitInterval.symmHomeomorph).trans finTwoHomeomorphI.symm)).hom
@@ -480,7 +491,8 @@ lemma finTwoReflect_apply (p : classifyingSpace (Fin 2)) :
 @[simp] lemma finTwoReflect_vertex_one : finTwoReflect (vertex (1 : Fin 2)) = vertex 0 := by
   simp [finTwoReflect_apply]
 
-/-- `finTwoReflect` is not `F.classifyingSpaceMap` for any `F : Fin 2 ⥤ Fin 2`. -/
+/-- {name}`finTwoReflect` is not {name}`CategoryTheory.Functor.classifyingSpaceMap` of $`F` for any
+$`F` in {lean}`Fin 2 ⥤ Fin 2`. -/
 theorem not_exists_classifyingSpaceMap_eq_finTwoReflect :
     ¬ ∃ F : Fin 2 ⥤ Fin 2, F.classifyingSpaceMap = finTwoReflect := by
   rintro ⟨F, hF⟩
@@ -496,12 +508,12 @@ end Examples
 
 end classifyingSpace
 
-/-- The classifying space functor `Cat.{v, u} ⥤ TopCat.{max u v}` is faithful. -/
+/-- The classifying space functor {lean}`Cat.{v, u} ⥤ TopCat.{max u v}` is faithful. -/
 instance : classifyingSpaceFunctor.{v, u}.Faithful :=
   inferInstanceAs (nerveFunctor.{v, u} ⋙ SSet.toTop).Faithful
 
-/-- Whenever `C` has `Y ≠ X`, `(𝟭 C).classifyingSpaceMap` differs from
-`((Functor.const C).obj X).classifyingSpaceMap`. -/
+/-- Whenever {lean}`C` has $`Y \ne X`, {lean}`(𝟭 C).classifyingSpaceMap` differs from
+{lean}`((Functor.const C).obj X).classifyingSpaceMap`. -/
 lemma classifyingSpaceMap_id_ne_const {C : Type u} [Category.{v} C] {X Y : C} (hne : Y ≠ X) :
     (𝟭 C).classifyingSpaceMap ≠ ((Functor.const C).obj X).classifyingSpaceMap := fun h ↦ by
   have hy := ConcreteCategory.congr_hom h (classifyingSpace.vertex Y)
@@ -510,8 +522,8 @@ lemma classifyingSpaceMap_id_ne_const {C : Type u} [Category.{v} C] {X Y : C} (h
   exact hne hy
 
 attribute [local instance] uliftCategory in
-/-- The classifying space functor `Cat.{v, u} ⥤ TopCat.{max u v}` is not full in any universes
-`v, u`. -/
+/-- The classifying space functor {lean}`Cat.{v, u} ⥤ TopCat.{max u v}` is not full in any universes
+$`v, u`. -/
 theorem not_full_classifyingSpaceFunctor : ¬ classifyingSpaceFunctor.{v, u}.Full := by
   intro hFull
   let C₀ : Type u := ULift.{u} (ULiftHom.{v} (Fin 2))

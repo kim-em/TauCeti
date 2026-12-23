@@ -10,55 +10,60 @@ public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Singular.Excision
 import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision for relative singular cohomology
 
-Let `(X, B)` be a topological pair and `A ⊆ X` a subset such that the interiors of `A` and `B`
-cover `X`.  The inclusion of pairs `(A, A ∩ B) ⟶ (X, B)` induces an isomorphism
-`Hⁿ(X, B; R, M) ⟶ Hⁿ(A, A ∩ B; R, M)` on relative singular cohomology in every degree, for
-coefficients `R` and `M` in any linear abelian category with coproducts
-(`TopPair.isIso_singularCohomologyMap_excisionMap`).  Equivalently, excising a set `Z` whose
-closure lies in the interior of `B` does not change relative cohomology
-(`TopPair.isIso_singularCohomologyMap_excisionMap_compl`).  In particular, for a closed set `K`
-and an open neighbourhood `U` of `K`, restriction `Hⁿ(X, X ∖ K) ⟶ Hⁿ(U, U ∖ K)` is an
-isomorphism (`TopPair.isIso_singularCohomologyMap_excisionMap_of_isClosed_subset`); this is the
-form in which cohomology with supports in a compact subset of a Hausdorff space, and hence
-Poincaré duality, is localised. Consequently two maps of pairs `(X, X ∖ K) ⟶ P` that agree
-on a neighbourhood of `K` induce the same map on relative cohomology
-(`TopPair.singularCohomologyMap_eq_of_eqOn`), and so do two maps `g₀, g₁ : X → Y` into a pair
-`(Y, T)` that are homotopic on a neighbourhood `U` of `K` through maps carrying `U ∖ K` into `T`
-(`TopPair.singularCohomologyMap_ofSubsetMap_eq_of_homotopy`).
+Let $`(X, B)` be a topological pair and $`A \subseteq X` a subset such that the interiors of $`A`
+and $`B` cover $`X`. The inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)` induces an
+isomorphism $`H^n(X, B; R, M) \longrightarrow H^n(A, A \cap B; R, M)` on relative singular
+cohomology in every degree, for coefficients $`R` and $`M` in any linear abelian category with
+coproducts ({forward}`TopPair.isIso_singularCohomologyMap_excisionMap`). Equivalently, excising a
+set $`Z` whose closure lies in the interior of $`B` does not change relative cohomology
+({forward}`TopPair.isIso_singularCohomologyMap_excisionMap_compl`). In particular, for a closed set
+$`K` and an open neighbourhood $`U` of $`K`, restriction
+$`H^n(X, X \setminus K) \longrightarrow H^n(U, U \setminus K)` is an isomorphism
+({forward}`TopPair.isIso_singularCohomologyMap_excisionMap_of_isClosed_subset`); this is the form in
+which cohomology with supports in a compact subset of a Hausdorff space, and hence Poincaré duality,
+is localised. Consequently two maps of pairs $`(X, X \setminus K) \longrightarrow P` that agree on a
+neighbourhood of $`K` induce the same map on relative cohomology
+({forward}`TopPair.singularCohomologyMap_eq_of_eqOn`), and so do two maps $`g_0, g_1 : X \to Y` into
+a pair $`(Y, T)` that are homotopic on a neighbourhood $`U` of $`K` through maps carrying
+$`U \setminus K` into $`T` ({forward}`TopPair.singularCohomologyMap_ofSubsetMap_eq_of_homotopy`).
 
 All of these follow from the general statement
-`TopPair.quasiIso_singularCochainComplexMap_of_open_cover`: a map of topological pairs
-`f : P ⟶ P'` which is an embedding on ambient spaces, whose subspace is the full preimage of the
-subspace of `P'`, and such that the ambient space of `P'` has an open cover each of whose members
-lies in the subspace of `P'` or in the image of `f`, induces a quasi-isomorphism of relative
-singular cochain complexes.
+{forward}`TopPair.quasiIso_singularCochainComplexMap_of_open_cover`: a map of topological pairs
+$`f : P \longrightarrow P'` which is an embedding on ambient spaces, whose subspace is the full
+preimage of the subspace of $`P'`, and such that the ambient space of $`P'` has an open cover each
+of whose members lies in the subspace of $`P'` or in the image of $`f`, induces a quasi-isomorphism
+of relative singular cochain complexes.
 
-The proof dualizes the one for homology in `TauCeti.AlgebraicTopology.Singular.Excision`, but
-works with chain homotopy equivalences rather than quasi-isomorphisms, since `Hom(-, M)` need not
-preserve quasi-isomorphisms.  The inclusion of the chains subordinate to an open cover is a chain
-homotopy equivalence (`TauCeti.smallSingularChainHomotopyEquiv`), so restricting cochains to them
-is a quasi-isomorphism (`TauCeti.quasiIso_cochainComplexMap_smallSingularSubcomplex_ι`), and this
+The proof dualizes the one for homology in {module}`TauCeti.AlgebraicTopology.Singular.Excision`,
+but works with chain homotopy equivalences rather than quasi-isomorphisms, since
+$`\operatorname{Hom}(-, M)` need not preserve quasi-isomorphisms. The inclusion of the chains
+subordinate to an open cover is a chain homotopy equivalence
+({name}`TauCeti.smallSingularChainHomotopyEquiv`), so restricting cochains to them is a
+quasi-isomorphism ({name}`TauCeti.quasiIso_cochainComplexMap_smallSingularSubcomplex_ι`), and this
 passes to restricted pairs
-(`TopPair.quasiIso_cochainComplexMap_restrictι_smallSingularSubcomplex`) by the five lemma for the
-long exact sequences of the pairs.  On the restricted pairs the map induced by `f` bijects the
-complementary simplices (`TopPair.relativeSimplex_restrictMap_bijective`), so it is an
+({forward}`TopPair.quasiIso_cochainComplexMap_restrictι_smallSingularSubcomplex`) by the five lemma
+for the long exact sequences of the pairs. On the restricted pairs the map induced by $`f` bijects
+the complementary simplices ({name}`TopPair.relativeSimplex_restrictMap_bijective`), so it is an
 isomorphism of relative chain complexes, and hence of relative cochain complexes
-(`SSetPair.isIso_cochainComplexMap_of_relativeSimplex_equiv`).
+({name}`SSetPair.isIso_cochainComplexMap_of_relativeSimplex_equiv`).
 
 Naturality of the excision isomorphisms in the excision data follows by applying
-`TopPair.singularCohomologyMap` to `TopPair.interPairMap_comp_excisionMap`, and compatibility with
-the connecting morphism of the pair is `TopPair.singularCohomologyδ_naturality` applied to the
-excision map.
+{name}`TopPair.singularCohomologyMap` to {name}`TopPair.interPairMap_comp_excisionMap`, and
+compatibility with the connecting morphism of the pair is
+{name}`TopPair.singularCohomologyδ_naturality` applied to the excision map.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, excision in cohomology, and Section 2.1, Theorem 2.20 and Proposition 2.21.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter VII.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter VII.
 -/
 
 public section
@@ -78,7 +83,7 @@ section Excision
 
 variable {ι : Type*}
 
-/-- **The relative small-chain theorem for cochains.** Restricting relative singular cochains of
+/-- *The relative small-chain theorem for cochains.* Restricting relative singular cochains of
 a topological pair to the simplices subordinate to an open cover of the ambient space is a
 quasi-isomorphism. -/
 theorem quasiIso_cochainComplexMap_restrictι_smallSingularSubcomplex (P : TopPair.{w})
@@ -99,11 +104,11 @@ variable {P P' : TopPair.{w}} (f : P ⟶ P') (hf : IsEmbedding (Hom.fst f))
   (hUf : ∀ i, U i ⊆ Set.range P'.map ∨ U i ⊆ Set.range (Hom.fst f))
 
 include hf hsnd hU hcov hUf in
-/-- **Excision for relative singular cochains.** Let `f : P ⟶ P'` be a map of topological pairs
-which is an embedding on ambient spaces and whose subspace is the full preimage of the subspace of
-`P'`.  If the ambient space of `P'` has an open cover each of whose members lies in the subspace of
-`P'` or in the image of `f`, then `f` induces a quasi-isomorphism of relative singular cochain
-complexes. -/
+/-- *Excision for relative singular cochains.* Let $`f : P \longrightarrow P'` be a map of
+topological pairs which is an embedding on ambient spaces and whose subspace is the full preimage of
+the subspace of {lean}`P'`. If the ambient space of {lean}`P'` has an open cover each of whose
+members lies in the subspace of {lean}`P'` or in the image of {lean}`f`, then {lean}`f` induces a
+quasi-isomorphism of relative singular cochain complexes. -/
 theorem quasiIso_singularCochainComplexMap_of_open_cover :
     QuasiIso (singularCochainComplexMap (R := R) (k := k) (M := M) f) := by
   have h₁ := P'.quasiIso_cochainComplexMap_restrictι_smallSingularSubcomplex
@@ -131,8 +136,8 @@ theorem quasiIso_singularCochainComplexMap_of_open_cover :
     (P.smallSingularSubcomplex (fun i ↦ Hom.fst f ⁻¹' U i))))
 
 include hf hsnd hU hcov hUf in
-/-- **Excision for relative singular cohomology.** Under the hypotheses of
-`TopPair.quasiIso_singularCochainComplexMap_of_open_cover`, the map of pairs `f` induces
+/-- *Excision for relative singular cohomology.* Under the hypotheses of
+{name}`TopPair.quasiIso_singularCochainComplexMap_of_open_cover`, the map of pairs {lean}`f` induces
 isomorphisms on relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_of_open_cover (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M) f n) := by
@@ -147,9 +152,9 @@ section Subsets
 variable {X : TopCat.{w}} (A B : Set X)
 
 variable (R k M) in
-/-- **Excision.** If the interiors of `A` and `B` cover `X`, the inclusion of pairs
-`(A, A ∩ B) ⟶ (X, B)` induces isomorphisms `Hⁿ(X, B) ⟶ Hⁿ(A, A ∩ B)` on relative singular
-cohomology. -/
+/-- *Excision.* If the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, the inclusion of pairs
+$`(A, A \cap B) \longrightarrow (X, B)` induces isomorphisms
+$`H^n(X, B) \longrightarrow H^n(A, A \cap B)` on relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_excisionMap (h : interior A ∪ interior B = Set.univ)
     (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M) (excisionMap A B) n) := by
@@ -160,9 +165,10 @@ theorem isIso_singularCohomologyMap_excisionMap (h : interior A ∪ interior B =
     (interior_subset_range_or_subset_range_fst_excisionMap A B) n
 
 variable (R k M) in
-/-- **Excision of a set with closure in the interior of the subspace.** If
-`closure Z ⊆ interior B`, the inclusion of pairs `(X ∖ Z, B ∖ Z) ⟶ (X, B)` induces isomorphisms
-`Hⁿ(X, B) ⟶ Hⁿ(X ∖ Z, B ∖ Z)` on relative singular cohomology. -/
+/-- *Excision of a set with closure in the interior of the subspace.* If
+{lean}`closure Z ⊆ interior B`, the inclusion of pairs
+$`(X \setminus Z, B \setminus Z) \longrightarrow (X, B)` induces isomorphisms
+$`H^n(X, B) \longrightarrow H^n(X \setminus Z, B \setminus Z)` on relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_excisionMap_compl (Z : Set X) (h : closure Z ⊆ interior B)
     (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M) (excisionMap Zᶜ B) n) := by
@@ -170,17 +176,18 @@ theorem isIso_singularCohomologyMap_excisionMap_compl (Z : Set X) (h : closure Z
     (TauCeti.interior_compl_union_interior_eq_univ_iff.2 h) n
 
 variable (R k M) in
-/-- **Excision onto a neighbourhood.** If `U` is open and contains the closed set `K`, the
-inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces isomorphisms
-`Hⁿ(X, X ∖ K) ⟶ Hⁿ(U, U ∖ K)` on relative singular cohomology. -/
+/-- *Excision onto a neighbourhood.* If {lean}`U` is open and contains the closed set {lean}`K`, the
+inclusion of pairs $`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces isomorphisms
+$`H^n(X, X \setminus K) \longrightarrow H^n(U, U \setminus K)` on relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_excisionMap_of_isClosed_subset {U K : Set X} (hU : IsOpen U)
     (hK : IsClosed K) (hKU : K ⊆ U) (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M) (excisionMap U Kᶜ) n) := by
   exact isIso_singularCohomologyMap_excisionMap R k M U Kᶜ
     (TauCeti.interior_union_interior_compl_eq_univ hU hK hKU) n
 
-/-- **Excision onto a neighbourhood is injective.** If `U` is open and contains the closed set
-`K`, a class of `Hⁿ(X, X ∖ K)` is determined by its restriction to `(U, U ∖ K)`. -/
+/-- *Excision onto a neighbourhood is injective.* If {lean}`U` is open and contains the closed set
+{lean}`K`, a class of $`H^n(X, X \setminus K)` is determined by its restriction to
+$`(U, U \setminus K)`. -/
 theorem injective_singularCohomologyMap_excisionMap_of_isClosed_subset {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U) (n : ℕ) :
     Function.Injective
@@ -188,8 +195,9 @@ theorem injective_singularCohomologyMap_excisionMap_of_isClosed_subset {U K : Se
   have := isIso_singularCohomologyMap_excisionMap_of_isClosed_subset R k M hU hK hKU n
   exact ConcreteCategory.injective_of_mono_of_preservesPullback _
 
-/-- **Excision onto a neighbourhood is surjective.** If `U` is open and contains the closed set
-`K`, every class of `Hⁿ(U, U ∖ K)` is the restriction of a class of `Hⁿ(X, X ∖ K)`. -/
+/-- *Excision onto a neighbourhood is surjective.* If {lean}`U` is open and contains the closed set
+{lean}`K`, every class of $`H^n(U, U \setminus K)` is the restriction of a class of
+$`H^n(X, X \setminus K)`. -/
 theorem surjective_singularCohomologyMap_excisionMap_of_isClosed_subset {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U) (n : ℕ) :
     Function.Surjective
@@ -197,9 +205,10 @@ theorem surjective_singularCohomologyMap_excisionMap_of_isClosed_subset {U K : S
   have := isIso_singularCohomologyMap_excisionMap_of_isClosed_subset R k M hU hK hKU n
   exact (ConcreteCategory.bijective_of_isIso _).2
 
-/-- **Maps of pairs agreeing near the excised set.** Two maps of pairs `(X, X ∖ K) ⟶ P` that agree
-on an open neighbourhood `U` of the closed set `K` induce the same map on relative cohomology:
-restriction to `(U, U ∖ K)` is injective, and there the two maps coincide. -/
+/-- *Maps of pairs agreeing near the excised set.* Two maps of pairs
+$`(X, X \setminus K) \longrightarrow P` that agree on an open neighbourhood {lean}`U` of the closed
+set {lean}`K` induce the same map on relative cohomology: restriction to $`(U, U \setminus K)` is
+injective, and there the two maps coincide. -/
 theorem singularCohomologyMap_eq_of_eqOn {U K : Set X} (hU : IsOpen U) (hK : IsClosed K)
     (hKU : K ⊆ U) {P : TopPair.{w}} {φ ψ : ofSubset Kᶜ ⟶ P}
     (h : Set.EqOn (Hom.fst φ) (Hom.fst ψ) U) (n : ℕ) :
@@ -211,10 +220,10 @@ theorem singularCohomologyMap_eq_of_eqOn {U K : Set X} (hU : IsOpen U) (hK : IsC
   exact congrArg (TopPair.singularCohomologyMap · n)
     (hom_ext_of_fst _ (TopCat.ext fun x ↦ h x.property))
 
-/-- **Maps of pairs homotopic near the excised set.** Let `K` be closed with open neighbourhood
-`U`, and let `g₀, g₁ : X → Y` carry `X ∖ K` into `T`. If their restrictions to `U` are homotopic
-through maps carrying `U ∖ K` into `T`, they induce the same map
-`Hⁿ(Y, T) ⟶ Hⁿ(X, X ∖ K)` on relative cohomology. -/
+/-- *Maps of pairs homotopic near the excised set.* Let {lean}`K` be closed with open neighbourhood
+{lean}`U`, and let $`g_0, g_1 : X \to Y` carry $`X \setminus K` into {lean}`T`. If their
+restrictions to {lean}`U` are homotopic through maps carrying $`U \setminus K` into {lean}`T`, they
+induce the same map $`H^n(Y, T) \longrightarrow H^n(X, X \setminus K)` on relative cohomology. -/
 theorem singularCohomologyMap_ofSubsetMap_eq_of_homotopy {U K : Set X} (hU : IsOpen U)
     (hK : IsClosed K) (hKU : K ⊆ U) {Y : TopCat.{w}} {T : Set Y} {g₀ g₁ : X ⟶ Y}
     (h₀ : Set.MapsTo g₀ Kᶜ T) (h₁ : Set.MapsTo g₁ Kᶜ T)
@@ -233,10 +242,11 @@ theorem singularCohomologyMap_ofSubsetMap_eq_of_homotopy {U K : Set X} (hU : IsO
     R k M n
 
 variable (R k M) in
-/-- **Excision is compatible with shrinking the excised set.** Let `U` be open and let
-`L₂ ⊆ L₁ ⊆ U` be closed. The restriction `Hⁿ(U, U ∖ L₂) ⟶ Hⁿ(U, U ∖ L₁)` is an isomorphism
-exactly when `Hⁿ(X, X ∖ L₂) ⟶ Hⁿ(X, X ∖ L₁)` is, since both pairs in `U` are identified with the
-corresponding pairs in `X` by excision. -/
+/-- *Excision is compatible with shrinking the excised set.* Let {lean}`U` be open and let
+$`L_2 \subseteq L_1 \subseteq U` be closed. The restriction
+$`H^n(U, U \setminus L_2) \longrightarrow H^n(U, U \setminus L_1)` is an isomorphism exactly when
+$`H^n(X, X \setminus L_2) \longrightarrow H^n(X, X \setminus L_1)` is, since both pairs in {lean}`U`
+are identified with the corresponding pairs in {lean}`X` by excision. -/
 theorem isIso_singularCohomologyMap_ofSubsetMap_compl_iff {U L₁ L₂ : Set X} (hU : IsOpen U)
     (hL₁ : IsClosed L₁) (hL₂ : IsClosed L₂) (hL₁U : L₁ ⊆ U) (h : L₂ ⊆ L₁) (n : ℕ) :
     IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -257,10 +267,11 @@ end Subsets
 
 section OpenEmbedding
 
-/-- **Excision along an open embedding.** Let `f : U ⟶ X` be an open embedding, `T ⊆ X` an open
-set whose complement lies in the image of `f`, and `S ⊆ U` the preimage of `T`. Then the map of
-pairs `(U, S) ⟶ (X, T)` induced by `f` is an isomorphism `Hⁿ(X, T) ≅ Hⁿ(U, S)` on relative
-singular cohomology: the complement of `T` is excised to its preimage in the open set `f(U)`. -/
+/-- *Excision along an open embedding.* Let $`f : U \longrightarrow X` be an open embedding,
+$`T \subseteq X` an open set whose complement lies in the image of {lean}`f`, and $`S \subseteq U`
+the preimage of {lean}`T`. Then the map of pairs $`(U, S) \longrightarrow (X, T)` induced by
+{lean}`f` is an isomorphism $`H^n(X, T) \cong H^n(U, S)` on relative singular cohomology: the
+complement of {lean}`T` is excised to its preimage in the open set $`f(U)`. -/
 theorem isIso_singularCohomologyMap_ofSubsetMap_of_isOpenEmbedding {U X : TopCat.{w}}
     {f : U ⟶ X} (hf : IsOpenEmbedding f) {S : Set U} {T : Set X} (hST : Set.MapsTo f S T)
     (hTS : f ⁻¹' T ⊆ S) (hT : IsOpen T) (hTf : Tᶜ ⊆ Set.range f) (n : ℕ) :
@@ -288,9 +299,9 @@ theorem isIso_singularCohomologyMap_ofSubsetMap_of_isOpenEmbedding {U X : TopCat
 
 end OpenEmbedding
 
-/-- If `A ⊆ B''`, the inclusion `(A, A ∩ B) ⟶ (X, B')` followed by the restriction
-`(X, B') ⟶ (X, B'')` factors through the subspace `B''`, so it induces zero on relative
-cohomology. -/
+/-- If $`A \subseteq B''`, the inclusion $`(A, A \cap B) \longrightarrow (X, B')` followed by the
+restriction $`(X, B') \longrightarrow (X, B'')` factors through the subspace {lean}`B''`, so it
+induces zero on relative cohomology. -/
 lemma singularCohomologyMap_interPairMapOfSubset_comp_eq_zero {X : TopCat.{w}}
     {A B B' B'' : Set X} (h : A ∩ B ⊆ B') (hB : Set.MapsTo (𝟙 X) B' B'') (hA : A ⊆ B'') (n : ℕ) :
     TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -309,8 +320,9 @@ namespace TopCat
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R : C}
   {k : Type*} [Ring k] [Linear k C] {M : C} {X : TopCat.{w}} {S T : Set X}
 
-/-- Restricting a class of `Hⁿ(X, X ∖ S)` to `Hⁿ(X, X ∖ T)`, `S ⊆ T`, and then to a pair
-`(A, A ∩ B)` with `A ∩ B ⊆ X ∖ T` is restricting it to `(A, A ∩ B)` directly. -/
+/-- Restricting a class of $`H^n(X, X \setminus S)` to $`H^n(X, X \setminus T)`, $`S \subseteq T`,
+and then to a pair $`(A, A \cap B)` with $`A \cap B \subseteq X \setminus T` is restricting it to
+$`(A, A \cap B)` directly. -/
 @[simp]
 lemma singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict (hST : S ⊆ T)
     {A B : Set X} (h : A ∩ B ⊆ Tᶜ) {n : ℕ}
@@ -322,10 +334,11 @@ lemma singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict
   dsimp only [singularCohomologyComplRestrict]
   rw [← TopPair.singularCohomologyMap_comp_apply, TopPair.interPairMapOfSubset_comp_ofSubsetMap_id]
 
-/-- Restricting a class of `Hⁿ(X, X ∖ S)` to `Hⁿ(X, X ∖ T)`, `S ⊆ T`, and then along the excision
-map `(A, A ∖ T) ⟶ (X, X ∖ T)` is restricting it to `(A, A ∖ T)` directly. This is the form of
-`TopCat.singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict` reached after
-`TopPair.interPairMapOfSubset_eq_excisionMap` rewrites the inclusion. -/
+/-- Restricting a class of $`H^n(X, X \setminus S)` to $`H^n(X, X \setminus T)`, $`S \subseteq T`,
+and then along the excision map $`(A, A \setminus T) \longrightarrow (X, X \setminus T)` is
+restricting it to $`(A, A \setminus T)` directly. This is the form of
+{name}`TopCat.singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict` reached
+after {name}`TopPair.interPairMapOfSubset_eq_excisionMap` rewrites the inclusion. -/
 @[simp]
 lemma singularCohomologyMap_excisionMap_singularCohomologyComplRestrict (hST : S ⊆ T)
     {A : Set X} {n : ℕ} (x : (TopPair.ofSubset Sᶜ).singularCohomology R k M n) :
@@ -336,8 +349,8 @@ lemma singularCohomologyMap_excisionMap_singularCohomologyComplRestrict (hST : S
   dsimp only [singularCohomologyComplRestrict]
   rw [← TopPair.singularCohomologyMap_comp_apply, TopPair.excisionMap_comp_ofSubsetMap_id]
 
-/-- If moreover `A ⊆ X ∖ S`, that restriction vanishes: the inclusion of `(A, A ∩ B)` into
-`(X, X ∖ S)` factors through the subspace `X ∖ S`. -/
+/-- If moreover $`A \subseteq X \setminus S`, that restriction vanishes: the inclusion of
+$`(A, A \cap B)` into $`(X, X \setminus S)` factors through the subspace $`X \setminus S`. -/
 lemma singularCohomologyMap_interPairMapOfSubset_singularCohomologyComplRestrict_eq_zero
     (hST : S ⊆ T) {A B : Set X} (h : A ∩ B ⊆ Tᶜ) (hA : A ⊆ Sᶜ) {n : ℕ}
     (x : (TopPair.ofSubset Sᶜ).singularCohomology R k M n) :

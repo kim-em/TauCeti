@@ -15,58 +15,68 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
 public import TauCeti.Topology.CWComplex.Classical.Circle
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The circle is the classifying space of `ℤ`
+# The circle is the classifying space of $`\mathbb{Z}`
 
-Milnor's classifying space `classifyingSpace (Multiplicative ℤ)` is homotopy equivalent to the
-circle, by a homotopy equivalence that induces the identity of `ℤ` under the identifications of
-both fundamental groups with `ℤ`.
+Milnor's classifying space {forward_lean (ns := TauCeti)}`classifyingSpace (Multiplicative ℤ)` is
+homotopy equivalent to the circle, by a homotopy equivalence that induces the identity of
+$`\mathbb{Z}` under the identifications of both fundamental groups with $`\mathbb{Z}`.
 
-The equivalence is the map `circleToClassifyingSpace`, which wraps the circle once around a loop
-at the base point of the classifying space representing the generator `ofAdd 1` of `ℤ`. Under the
-isomorphisms `Circle.fundamentalGroupMulEquiv`, the degree of a loop in the circle, and
-`classifyingSpaceFundamentalGroupMulEquiv`, the map induces the identity of `ℤ`
-(`classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`): both sides are
-homomorphisms out of `ℤ` that agree on the counterclockwise loop. Both spaces are aspherical, so
-the map is a weak homotopy equivalence (`TauCeti.IsAspherical.isWeakHomotopyEquivalence_iff`), and
-both are CW complexes, so Whitehead's theorem makes it a homotopy equivalence.
+The equivalence is the map
+{forward (full := TauCeti.circleToClassifyingSpace)}`circleToClassifyingSpace`, which wraps the
+circle once around a loop at the base point of the classifying space representing the generator
+$`\operatorname{ofAdd}(1)` of $`\mathbb{Z}`. Under the isomorphisms
+{name}`Circle.fundamentalGroupMulEquiv`, the degree of a loop in the circle, and
+{forward_lean (ns := TauCeti)}`classifyingSpaceFundamentalGroupMulEquiv`, the map induces the
+identity of $`\mathbb{Z}`
+({forward (full := TauCeti.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace)}`classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`):
+both sides are homomorphisms out of $`\mathbb{Z}` that agree on the counterclockwise loop. Both
+spaces are aspherical, so the map is a weak homotopy equivalence
+({name}`TauCeti.IsAspherical.isWeakHomotopyEquivalence_iff`), and both are CW complexes, so
+Whitehead's theorem makes it a homotopy equivalence.
 
 The equivalence identifies the singular homology of the circle with coefficients in a commutative
-ring `k` with the group homology of `ℤ` with trivial coefficients `k`, in every degree
-(`TauCeti.circleSingularHomologyIsoGroupHomology`). On integral first homology, the map induced
-by `circleToClassifyingSpace`, read through
-`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, sends the Hurewicz class of a loop of
-degree `d` to the class of the `1`-cycle at `ofAdd d`; in particular the counterclockwise loop goes
-to the class of the generator `ofAdd 1`
-(`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace_expLoop`).
+ring $`k` with the group homology of $`\mathbb{Z}` with trivial coefficients $`k`, in every degree
+({forward}`TauCeti.circleSingularHomologyIsoGroupHomology`). On integral first homology, the map
+induced by {forward (full := TauCeti.circleToClassifyingSpace)}`circleToClassifyingSpace`, read
+through {name}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, sends the Hurewicz class
+of a loop of degree $`d` to the class of the $`1`-cycle at $`\operatorname{ofAdd}(d)`; in particular
+the counterclockwise loop goes to the class of the generator $`\operatorname{ofAdd}(1)`
+({forward}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace_expLoop`).
 
 ## Main definitions
 
-* `TauCeti.circleToClassifyingSpace`: the based map from the circle to the classifying space of
-  `ℤ` around a loop representing the generator.
-* `TauCeti.circleHomotopyEquivClassifyingSpace`: the homotopy equivalence
-  `Circle ≃ₕ classifyingSpace (Multiplicative ℤ)` whose forward map is
-  `circleToClassifyingSpace`.
-* `TauCeti.circleSingularHomologyIsoGroupHomology`: the isomorphism `Hₙ(S¹; k) ≅ Hₙ(ℤ, k)`.
+* {forward}`TauCeti.circleToClassifyingSpace`: the based map from the circle to the classifying
+  space of $`\mathbb{Z}` around a loop representing the generator.
+* {forward}`TauCeti.circleHomotopyEquivClassifyingSpace`: the homotopy equivalence
+  $`\operatorname{Circle} \simeq_h \operatorname{classifyingSpace}(\operatorname{Multiplicative}(\mathbb{Z}))`
+  whose forward map is
+  {forward (full := TauCeti.circleToClassifyingSpace)}`circleToClassifyingSpace`.
+* {forward}`TauCeti.circleSingularHomologyIsoGroupHomology`: the isomorphism
+  $`H_n(S^1; k) \cong H_n(\mathbb{Z}, k)`.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`: the map
-  induces the identity of `ℤ` on fundamental groups.
-* `TauCeti.isWeakHomotopyEquivalence_circleToClassifyingSpace`: it is a weak homotopy equivalence.
-* `FundamentalGroup.classifyingSpaceFirstHomologyAddEquiv_map_circleToClassifyingSpace` and
-  `FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace`
+* {forward}`TauCeti.classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`: the
+  map induces the identity of $`\mathbb{Z}` on fundamental groups.
+* {forward}`TauCeti.isWeakHomotopyEquivalence_circleToClassifyingSpace`: it is a weak homotopy
+  equivalence.
+* {forward}`FundamentalGroup.classifyingSpaceFirstHomologyAddEquiv_map_circleToClassifyingSpace` and
+  {forward}`FundamentalGroup.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace`
   state that on integral first homology the class of a loop goes to the class of its degree, in
-  `ℤᵃᵇ` and in `H₁(ℤ, ℤ)` respectively.
-* `TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace_expLoop`:
-  the counterclockwise loop goes to the class of the generator in `H₁(ℤ, ℤ)`.
+  $`\mathbb{Z}^{\mathrm{ab}}` and in $`H_1(\mathbb{Z}, \mathbb{Z})` respectively.
+* {forward}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace_expLoop`:
+  the counterclockwise loop goes to the class of the generator in $`H_1(\mathbb{Z}, \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B, Theorem 1B.8.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section II.4.
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B, Theorem 1B.8.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section II.4.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -78,9 +88,9 @@ namespace TauCeti
 open scoped Topology Topology.Homotopy
 open CategoryTheory TauCeti.HurewiczOne
 
-/-- The based map from the circle to the classifying space of `ℤ` that goes once around a loop at
-the base point representing the generator `ofAdd 1` of `ℤ`. The point `exp (2πit)` goes to the
-value of the loop at `t`. -/
+/-- The based map from the circle to the classifying space of $`\mathbb{Z}` that goes once around a
+loop at the base point representing the generator $`\operatorname{ofAdd}(1)` of $`\mathbb{Z}`. The
+point $`\exp(2\pi i t)` goes to the value of the loop at $`t`. -/
 def circleToClassifyingSpace : C(Circle, classifyingSpace (Multiplicative ℤ)) :=
   (Quotient.out (FundamentalGroup.toPath
     ((classifyingSpaceFundamentalGroupMulEquiv (Multiplicative ℤ)).symm
@@ -92,10 +102,10 @@ theorem circleToClassifyingSpace_one :
     circleToClassifyingSpace 1 = classifyingSpaceBasepoint (Multiplicative ℤ) :=
   Path.toCircle_one _
 
-/-- **The map from the circle induces the identity of `ℤ` on fundamental groups**, under the
-identification `Circle.fundamentalGroupMulEquiv` of `π₁(S¹)` with `ℤ` by the degree, and the
-identification `classifyingSpaceFundamentalGroupMulEquiv` of the fundamental group of the
-classifying space with `ℤ`. -/
+/-- *The map from the circle induces the identity of $`\mathbb{Z}` on fundamental groups*, under the
+identification {name}`Circle.fundamentalGroupMulEquiv` of $`\pi_1(S^1)` with $`\mathbb{Z}` by the
+degree, and the identification {name}`classifyingSpaceFundamentalGroupMulEquiv` of the fundamental
+group of the classifying space with $`\mathbb{Z}`. -/
 @[simp]
 theorem classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace
     (γ : FundamentalGroup Circle 1) :
@@ -107,8 +117,9 @@ theorem classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpac
     (by rw [MulEquiv.coe_toMonoidHom, FundamentalGroup.fromPath_mk_out,
       MulEquiv.apply_symm_apply]) γ
 
-/-- **The map from the circle to the classifying space of `ℤ` is a weak homotopy equivalence.**
-Both spaces are aspherical and the map induces an isomorphism of fundamental groups. -/
+/-- *The map from the circle to the classifying space of $`\mathbb{Z}` is a weak homotopy
+equivalence.* Both spaces are aspherical and the map induces an isomorphism of fundamental groups.
+-/
 theorem isWeakHomotopyEquivalence_circleToClassifyingSpace :
     circleToClassifyingSpace.IsWeakHomotopyEquivalence := by
   refine ((IsAspherical.mk inferInstance fun _ ↦ inferInstance).isWeakHomotopyEquivalence_iff
@@ -117,15 +128,15 @@ theorem isWeakHomotopyEquivalence_circleToClassifyingSpace :
     (Circle.bijective_mapOfEq_toCircle_of_apply_eq_ofAdd_one _ _
       (by rw [FundamentalGroup.fromPath_mk_out, MulEquiv.apply_symm_apply]))
 
-/-- **The circle is homotopy equivalent to the classifying space of `ℤ`**, by Whitehead's
-theorem applied to `circleToClassifyingSpace`. Its forward map induces the identity of `ℤ` on
-fundamental groups
-(`classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`). -/
+/-- *The circle is homotopy equivalent to the classifying space of $`\mathbb{Z}`*, by Whitehead's
+theorem applied to {name}`circleToClassifyingSpace`. Its forward map induces the identity of
+$`\mathbb{Z}` on fundamental groups
+({name}`classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace`). -/
 def circleHomotopyEquivClassifyingSpace :
     ContinuousMap.HomotopyEquiv Circle (classifyingSpace (Multiplicative ℤ)) :=
   isWeakHomotopyEquivalence_circleToClassifyingSpace.homotopyEquiv
 
-/-- The forward map of the homotopy equivalence is `circleToClassifyingSpace`. -/
+/-- The forward map of the homotopy equivalence is {name}`circleToClassifyingSpace`. -/
 @[simp]
 theorem circleHomotopyEquivClassifyingSpace_toFun :
     circleHomotopyEquivClassifyingSpace.toFun = circleToClassifyingSpace :=
@@ -133,19 +144,19 @@ theorem circleHomotopyEquivClassifyingSpace_toFun :
 
 /-! ### Homology -/
 
-/-- **The homology of the circle is the group homology of `ℤ`.** For every commutative ring `k`,
-the singular homology `Hₙ(S¹; k)` is Mathlib's group homology `Hₙ(ℤ, k)` of the trivial
-representation: the map induced by `TauCeti.circleHomotopyEquivClassifyingSpace` followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- *The homology of the circle is the group homology of $`\mathbb{Z}`.* For every commutative ring
+{lean}`k`, the singular homology $`H_n(S^1; k)` is Mathlib's group homology $`H_n(\mathbb{Z}, k)` of
+the trivial representation: the map induced by {name}`TauCeti.circleHomotopyEquivClassifyingSpace`
+followed by {name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 def circleSingularHomologyIsoGroupHomology (k : Type) [CommRing k] (n : ℕ) :
     ((singularChains k).obj (TopCat.of Circle)).homology n ≅
       groupHomology (Rep.trivial k (Multiplicative ℤ) k) n :=
   circleHomotopyEquivClassifyingSpace.singularHomologyIso (ModuleCat.of k k) n ≪≫
     classifyingSpaceSingularHomologyIsoGroupHomology k (Multiplicative ℤ) n
 
-/-- The identification `TauCeti.circleSingularHomologyIsoGroupHomology` is the map induced on
-homology by `TauCeti.circleToClassifyingSpace`, followed by
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
+/-- The identification {name}`TauCeti.circleSingularHomologyIsoGroupHomology` is the map induced on
+homology by {name}`TauCeti.circleToClassifyingSpace`, followed by
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology`. -/
 theorem circleSingularHomologyIsoGroupHomology_hom (k : Type) [CommRing k] (n : ℕ) :
     (circleSingularHomologyIsoGroupHomology k n).hom =
       HomologicalComplex.homologyMap ((singularChains k).map
@@ -163,8 +174,9 @@ namespace FundamentalGroup
 
 open CategoryTheory TauCeti TauCeti.HurewiczOne
 
-/-- On integral first homology, `TauCeti.circleToClassifyingSpace` sends the Hurewicz class of a
-loop at `1` to the class in `ℤᵃᵇ` of its degree, read through `Circle.fundamentalGroupMulEquiv`. -/
+/-- On integral first homology, {name}`TauCeti.circleToClassifyingSpace` sends the Hurewicz class of
+a loop at $`1` to the class in $`\mathbb{Z}^{\mathrm{ab}}` of its degree, read through
+{name}`Circle.fundamentalGroupMulEquiv`. -/
 theorem classifyingSpaceFirstHomologyAddEquiv_map_circleToClassifyingSpace
     (γ : FundamentalGroup Circle 1) :
     classifyingSpaceFirstHomologyAddEquiv (Multiplicative ℤ)
@@ -181,10 +193,11 @@ theorem classifyingSpaceFirstHomologyAddEquiv_map_circleToClassifyingSpace
   simp only [TopCat.hom_ofHom,
     classifyingSpaceFundamentalGroupMulEquiv_mapOfEq_circleToClassifyingSpace]
 
-/-- **The first homology of the circle agrees with the first group homology of `ℤ`.** Under
-`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, the map induced by
-`TauCeti.circleToClassifyingSpace` sends the Hurewicz class of a loop `γ` at `1` to the class in
-`H₁(ℤ, ℤ)` of the `1`-cycle, with coefficient `1`, at the degree of `γ`. -/
+/-- *The first homology of the circle agrees with the first group homology of $`\mathbb{Z}`.* Under
+{name}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, the map induced by
+{name}`TauCeti.circleToClassifyingSpace` sends the Hurewicz class of a loop {lean}`γ` at $`1` to the
+class in $`H_1(\mathbb{Z}, \mathbb{Z})` of the $`1`-cycle, with coefficient $`1`, at the degree of
+{lean}`γ`. -/
 theorem classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace
     (γ : FundamentalGroup Circle 1) :
     classifyingSpaceFirstHomologyAddEquivGroupHomology (Multiplicative ℤ)
@@ -205,9 +218,10 @@ namespace TauCeti
 
 open CategoryTheory _root_.FundamentalGroup TauCeti.HurewiczOne
 
-/-- The counterclockwise loop `Circle.expLoop` corresponds, under
-`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, to the class in `H₁(ℤ, ℤ)` of the
-`1`-cycle at the generator `ofAdd 1` with coefficient `1`. -/
+/-- The counterclockwise loop {name}`Circle.expLoop` corresponds, under
+{name}`TauCeti.classifyingSpaceFirstHomologyAddEquivGroupHomology`, to the class in
+$`H_1(\mathbb{Z}, \mathbb{Z})` of the $`1`-cycle at the generator $`\operatorname{ofAdd}(1)` with
+coefficient $`1`. -/
 theorem classifyingSpaceFirstHomologyAddEquivGroupHomology_map_circleToClassifyingSpace_expLoop :
     classifyingSpaceFirstHomologyAddEquivGroupHomology (Multiplicative ℤ)
       ((HomologicalComplex.homologyMap ((singularChains ℤ).map

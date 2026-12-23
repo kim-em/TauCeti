@@ -10,89 +10,101 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cross.Product
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Ring
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Pair
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.RelativeCup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cup and cross products in singular cohomology
 
 Relative cup products are cup products along the descents of the Alexander–Whitney diagonal to
-relative chains (`TauCeti/AlgebraicTopology/Singular/AlexanderWhitney/RelativeCup.lean`).
+relative chains ({module}`TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.RelativeCup`).
 
-* **Absolute–relative product.**  For a pair `(X, A)`, a cochain on `X` cupped with a cochain
-  vanishing on `A` vanishes on `A`.  This gives `TopPair.singularCup :
-  Hᵖ(X; R, M) × H^q(X, A; S, N) ⟶ Hⁿ(X, A; T, L)`, which needs no hypothesis on `A`.  It is
-  associative and unital, so it makes `H*(X, A)` a module over `H*(X)`; it is natural in maps of
-  pairs and maps to the absolute cup product under `H*(X, A) ⟶ H*(X)`.  It is graded commutative:
-  the cup product `b ⌣ a` of a relative class `b` of degree `q` and an absolute class `a` of
-  degree `p`, along the relative Alexander–Whitney diagonal with the relative factor first, is
-  `(-1)^(p q) a ⌣ b`.
-* **Relative cup product.**  For subsets `U` and `V` of `X`, a cochain vanishing on `U` cupped with
-  a cochain vanishing on `V` vanishes on the chains `C(U) + C(V)` of the singular simplices lying
-  in `U` or in `V`, but not in general on the chains of `U ∪ V`.  When `U` and `V` form an
-  excisive couple, that is when restricting cochains from `C(X, U ∪ V)` to `C(X)/(C(U) + C(V))` is
-  an isomorphism on cohomology, its inverse gives
-  `TopCat.singularRelativeCup : Hᵖ(X, U) × H^q(X, V) ⟶ Hⁿ(X, U ∪ V)`, natural in maps carrying `U`
-  and `V` into `U'` and `V'`, and mapping to the absolute cup product.  By the small-chain theorem
-  this holds when `U` and `V` are open in `U ∪ V`; it also holds, for projective chain
+* *Absolute–relative product.* For a pair $`(X, A)`, a cochain on $`X` cupped with a cochain
+  vanishing on $`A` vanishes on $`A`. This gives
+  {forward}`TopPair.singularCup`,
+  $`H^p(X; R, M) \times H^q(X, A; S, N) \longrightarrow H^n(X, A; T, L)`, which needs no
+  hypothesis on $`A`. It is associative and unital, so it makes $`H\cdot(X, A)` a module over
+  $`H\cdot(X)`; it is natural in maps of pairs and maps to the absolute cup product under
+  $`H\cdot(X, A) \longrightarrow H\cdot(X)`. It is graded commutative: the cup product $`b \smile a`
+  of a relative class $`b` of degree $`q` and an absolute class $`a` of degree $`p`, along the
+  relative Alexander–Whitney diagonal with the relative factor first, is $`(-1)^{p q} a \smile b`.
+* *Relative cup product.* For subsets $`U` and $`V` of $`X`, a cochain vanishing on $`U` cupped with
+  a cochain vanishing on $`V` vanishes on the chains $`C(U) + C(V)` of the singular simplices lying
+  in $`U` or in $`V`, but not in general on the chains of $`U \cup V`. When $`U` and $`V` form an
+  excisive couple, that is when restricting cochains from $`C(X, U \cup V)` to $`C(X)/(C(U) + C(V))`
+  is an isomorphism on cohomology, its inverse gives
+  {forward}`TopCat.singularRelativeCup`,
+  $`H^p(X, U) \times H^q(X, V) \longrightarrow H^n(X, U \cup V)`, natural in maps carrying $`U`
+  and $`V` into $`U'` and $`V'`, and mapping to the absolute cup product. By the small-chain theorem
+  this holds when $`U` and $`V` are open in $`U \cup V`; it also holds, for projective chain
   coefficients in the target, for the preimages of two subcomplexes under a Serre fibration
-  (`TauCeti.AlgebraicTopology.Cohomology.Fibration.Excision`).  Some such hypothesis is needed: for
-  arbitrary subsets the singular cochains vanishing on `U ∪ V` need not compute the cohomology of
-  the quotient by `C(U) + C(V)`.
-* **Relative cross product.**  For open `A ⊆ X` and `B ⊆ Y`, the cross product
-  `TauCeti.singularRelativeCross : Hᵖ(X, A) × H^q(Y, B) ⟶ Hⁿ(X × Y, A × Y ∪ X × B)` is the relative
-  cup product of the pullbacks along the two projections, where `A × Y` and `X × B` are the
-  preimages of `A` and `B`.  It is natural in both pairs and maps to the absolute cross product
-  `TauCeti.singularCross`.  When `A` and `B` are the complements of the zero sections of two
-  vector bundles, this is the pairing on the cohomology of their Thom pairs.
-* **Relative cup product of pulled-back classes.**  For maps `f₁ : X ⟶ Y₁`, `f₂ : X ⟶ Y₂` and open
-  `A₁ ⊆ Y₁`, `A₂ ⊆ Y₂`, `TopCat.singularRelativeCupPullback` pairs `Hᵖ(Y₁, A₁)` and `H^q(Y₂, A₂)`
-  into `Hⁿ(X, Z)` for any `Z ⊆ f₁⁻¹(A₁) ∪ f₂⁻¹(A₂)`, by the relative cup product of the
-  pull-backs.  It specializes to the relative cross product, and to the product of classes of the
-  Thom pairs of two vector bundles over a common base, a class of the Thom pair of their direct
+  ({module -checked}`TauCeti.AlgebraicTopology.Cohomology.Fibration.Excision`). Some such hypothesis
+  is needed: for arbitrary subsets the singular cochains vanishing on $`U \cup V` need not compute
+  the cohomology of the quotient by $`C(U) + C(V)`.
+* *Relative cross product.* For open $`A \subseteq X` and $`B \subseteq Y`, the cross product
+  {forward}`TauCeti.singularRelativeCross`,
+  $`H^p(X, A) \times H^q(Y, B) \longrightarrow H^n(X \times Y, A \times Y \cup X \times B)`, is the
+  relative cup product of the pullbacks along the two projections, where $`A \times Y` and
+  $`X \times B` are the preimages of $`A` and $`B`. It is natural in both pairs and maps to the
+  absolute cross product {name}`TauCeti.singularCross`. When $`A` and $`B` are the complements of
+  the zero sections of two vector bundles, this is the pairing on the cohomology of their Thom
+  pairs.
+* *Relative cup product of pulled-back classes.* For maps $`f_1 : X \longrightarrow Y_1`,
+  $`f_2 : X \longrightarrow Y_2` and open $`A_1 \subseteq Y_1`, $`A_2 \subseteq Y_2`,
+  {forward}`TopCat.singularRelativeCupPullback` pairs $`H^p(Y_1, A_1)` and $`H^q(Y_2, A_2)` into
+  $`H^n(X, Z)` for any $`Z \subseteq f_1^{-1}(A_1) \cup f_2^{-1}(A_2)`, by the relative cup product
+  of the pull-backs. It specializes to the relative cross product, and to the product of classes of
+  the Thom pairs of two vector bundles over a common base, a class of the Thom pair of their direct
   sum.
 
 ## Main definitions and results
 
-* `TopPair.d_comp_cupCochain_rightAlexanderWhitneyDiagonal`: the Leibniz rule against a
+* {forward}`TopPair.d_comp_cupCochain_rightAlexanderWhitneyDiagonal`: the Leibniz rule against a
   relative cocycle.
-* `TopPair.singularChainComplexMap_f_cupCochain_rightAlexanderWhitneyDiagonal`: the cup product of
-  absolute and relative cochains is natural in maps of pairs.
-* `TopPair.singularCup`, with `TopPair.singularCup_homologyπ` computing it on classes of cocycles,
-  `TopPair.singularCohomologyπ_singularCup` its compatibility with the absolute cup product,
-  `TopPair.singularCup_naturality`, the module laws `TopPair.singularCup_assoc` and
-  `TopPair.singularCup_constSingularCocycle_left`, and graded commutativity
-  `TopPair.singularCup_gradedComm`.
-* `TopCat.singularRelativeCup`, for an excisive couple `U`, `V`, characterized by
-  `TopCat.homologyMap_cochainComplexMap_singularRelativeCup`, with
-  `TopCat.singularCohomologyπ_singularRelativeCup` and `TopCat.singularRelativeCup_naturality`;
-  `TopCat.singularCup_mem_range_singularCohomologyπ`: the cup product of classes coming from
-  `Hᵖ(X, U)` and `H^q(X, V)` comes from `Hⁿ(X, U ∪ V)`.
-* `TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`: classes restricting to `0` on the two
-  sets `U` and `V` of an excisive cover of `X` have zero cup product, in particular for an open
-  cover (`TopCat.singularCup_eq_zero_of_union_eq_univ`).
-  In the cohomology ring `⨁ n, Hⁿ(X; k)`, classes whose components restrict to `0` on `U` and
-  on `V` have zero product (`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`).
-* `TauCeti.singularRelativeCross`, with `TauCeti.singularRelativeCross_apply`,
-  `TauCeti.singularCohomologyπ_singularRelativeCross` and
-  `TauCeti.singularRelativeCross_naturality`.
-* `TopCat.singularRelativeCupPullback`, the relative cup product of classes pulled back along two
-  maps `f₁ : X ⟶ Y₁` and `f₂ : X ⟶ Y₂`, restricted to a subset of the union of the preimages, with
-  its naturality in the source (`TopCat.singularCohomologyMap_singularRelativeCupPullback`) and
-  the targets (`TopCat.singularRelativeCupPullback_singularCohomologyMap`) and its image in
-  absolute cohomology (`TopCat.singularCohomologyπ_singularRelativeCupPullback`).  The relative
-  cross product is its case of the two projections of a product
-  (`TauCeti.singularRelativeCross_eq_singularRelativeCupPullback`).  With coefficients in a
-  commutative ring, its Kronecker pairing with the image of a homology cross product is the
-  product of the Kronecker pairings
-  (`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_singularHomologyCross`), a case
-  of the same statement for any diagonal of the chain coefficients
-  (`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singularHomologyCross`).
+* {forward}`TopPair.singularChainComplexMap_f_cupCochain_rightAlexanderWhitneyDiagonal`: the cup
+  product of absolute and relative cochains is natural in maps of pairs.
+* {forward}`TopPair.singularCup`, with {forward}`TopPair.singularCup_homologyπ` computing it on
+  classes of cocycles, {forward}`TopPair.singularCohomologyπ_singularCup` its compatibility with the
+  absolute cup product, {forward}`TopPair.singularCup_naturality`, the module laws
+  {forward}`TopPair.singularCup_assoc` and {forward}`TopPair.singularCup_constSingularCocycle_left`,
+  and graded commutativity {forward}`TopPair.singularCup_gradedComm`.
+* {forward}`TopCat.singularRelativeCup`, for an excisive couple $`U`, $`V`, characterized by
+  {forward}`TopCat.homologyMap_cochainComplexMap_singularRelativeCup`, with
+  {forward}`TopCat.singularCohomologyπ_singularRelativeCup` and
+  {forward}`TopCat.singularRelativeCup_naturality`;
+  {forward}`TopCat.singularCup_mem_range_singularCohomologyπ`: the cup product of classes coming
+  from $`H^p(X, U)` and $`H^q(X, V)` comes from $`H^n(X, U \cup V)`.
+* {forward}`TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`: classes restricting to $`0` on
+  the two sets $`U` and $`V` of an excisive cover of $`X` have zero cup product, in particular for
+  an open cover ({forward}`TopCat.singularCup_eq_zero_of_union_eq_univ`). In the cohomology ring
+  $`\bigoplus_n H^n(X; k)`, classes whose components restrict to $`0` on $`U` and on $`V` have zero
+  product ({forward}`TopCat.singularCohomology_mul_eq_zero_of_union_eq_univ`).
+* {forward}`TauCeti.singularRelativeCross`, with {forward}`TauCeti.singularRelativeCross_apply`,
+  {forward}`TauCeti.singularCohomologyπ_singularRelativeCross` and
+  {forward}`TauCeti.singularRelativeCross_naturality`.
+* {forward}`TopCat.singularRelativeCupPullback`, the relative cup product of classes pulled back
+  along two maps $`f_1 : X \longrightarrow Y_1` and $`f_2 : X \longrightarrow Y_2`, restricted to a
+  subset of the union of the preimages, with its naturality in the source
+  ({forward}`TopCat.singularCohomologyMap_singularRelativeCupPullback`) and the targets
+  ({forward}`TopCat.singularRelativeCupPullback_singularCohomologyMap`) and its image in absolute
+  cohomology ({forward}`TopCat.singularCohomologyπ_singularRelativeCupPullback`). The relative cross
+  product is its case of the two projections of a product
+  ({forward}`TauCeti.singularRelativeCross_eq_singularRelativeCupPullback`). With coefficients in a
+  commutative ring, its Kronecker pairing with the image of a homology cross product is the product
+  of the Kronecker pairings
+  ({forward}`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_singularHomologyCross`), a
+  case of the same statement for any diagonal of the chain coefficients
+  ({forward}`TopCat.singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singularHomologyCross`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.2, the relative cup products `Hᵏ(X) × Hˡ(X, A) ⟶ Hᵏ⁺ˡ(X, A)` and
-  `Hᵏ(X, A) × Hˡ(X, B) ⟶ Hᵏ⁺ˡ(X, A ∪ B)` for `A` and `B` open, and the relative cross product
-  `Hᵏ(X, A) × Hˡ(Y, B) ⟶ Hᵏ⁺ˡ(X × Y, A × Y ∪ X × B)` for `A` and `B` open.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.2,
+  the relative cup products $`H^k(X) \times H^l(X, A) \longrightarrow H^{k+l}(X, A)` and
+  $`H^k(X, A) \times H^l(X, B) \longrightarrow H^{k+l}(X, A \cup B)` for $`A` and $`B` open, and the
+  relative cross product
+  $`H^k(X, A) \times H^l(Y, B) \longrightarrow H^{k+l}(X \times Y, A \times Y \cup X \times B)` for
+  $`A` and $`B` open.
 -/
 
 public section
@@ -118,8 +130,8 @@ section Cochain
 variable {k : Type*} [CommSemiring k] [Linear k C] [MonoidalLinear k C]
 
 /-- Precomposed with the quotient map to relative chains, the cup product of an absolute cochain
-`φ` with a relative cochain `ψ` along the right relative Alexander–Whitney diagonal is the absolute
-cup product of `φ` with `ψ` pulled back to absolute chains. -/
+{lean}`φ` with a relative cochain {lean}`ψ` along the right relative Alexander–Whitney diagonal is
+the absolute cup product of {lean}`φ` with {lean}`ψ` pulled back to absolute chains. -/
 lemma singularChainComplexπ_f_cupCochain_rightAlexanderWhitneyDiagonal (P : TopPair.{w})
     (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n)
     (φ : ((TopCat.toSSet.obj P.fst).chainComplex R).X p ⟶ M)
@@ -133,8 +145,9 @@ lemma singularChainComplexπ_f_cupCochain_rightAlexanderWhitneyDiagonal (P : Top
     (P.singularChainComplexπ T) (𝟙 _) (P.singularChainComplexπ S)
     (P.singularChainComplexπ_rightAlexanderWhitneyDiagonal u) p q n h φ ψ).symm
 
-/-- **Naturality of the cup product of absolute and relative cochains** in maps of pairs: pulling
-back `φ ⌣ ψ` along `f : P ⟶ P'` is the cup product of the pull-backs of `φ` and `ψ`. -/
+/-- *Naturality of the cup product of absolute and relative cochains* in maps of pairs: pulling back
+$`\varphi \smile \psi` along $`f : P \longrightarrow P'` is the cup product of the pull-backs of
+{lean}`φ` and {lean}`ψ`. -/
 lemma singularChainComplexMap_f_cupCochain_rightAlexanderWhitneyDiagonal {P P' : TopPair.{w}}
     (f : P ⟶ P') (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n)
     (φ : ((TopCat.toSSet.obj P'.fst).chainComplex R).X p ⟶ M)
@@ -147,8 +160,8 @@ lemma singularChainComplexMap_f_cupCochain_rightAlexanderWhitneyDiagonal {P P' :
   (TauCeti.ChainComplex.cupCochain_naturality _ μ _ _ _ _
     (rightAlexanderWhitneyDiagonal_naturality f u) p q n h φ ψ).symm
 
-/-- **The Leibniz rule against a relative cocycle**: if `ψ` is a cocycle, the coboundary of
-`φ ⌣ ψ` is `δφ ⌣ ψ`. -/
+/-- *The Leibniz rule against a relative cocycle*: if {lean}`ψ` is a cocycle, the coboundary of
+$`\varphi \smile \psi` is $`\delta\varphi \smile \psi`. -/
 lemma d_comp_cupCochain_rightAlexanderWhitneyDiagonal (P : TopPair.{w}) (u : T ⟶ R ⊗ S)
     (μ : M ⊗ N ⟶ L) {p q n : ℕ} (h : p + q = n) (h' : p + 1 + q = n + 1)
     (φ : ((TopCat.toSSet.obj P.fst).chainComplex R).X p ⟶ M)
@@ -161,10 +174,10 @@ lemma d_comp_cupCochain_rightAlexanderWhitneyDiagonal (P : TopPair.{w}) (u : T �
 
 variable {R₁ R₂ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
 
-/-- **Associativity of the action of absolute cochains on relative cochains**:
-`(φ₁ ⌣ φ₂) ⌣ ψ = φ₁ ⌣ (φ₂ ⌣ ψ)` for absolute cochains `φ₁`, `φ₂` and a relative cochain `ψ`, under
-the coassociativity and associativity hypotheses of
-`TopCat.cupCochain_alexanderWhitneyDiagonal_assoc`. -/
+/-- *Associativity of the action of absolute cochains on relative cochains*:
+$`(\varphi_1 \smile \varphi_2) \smile \psi = \varphi_1 \smile (\varphi_2 \smile \psi)` for absolute
+cochains {lean}`φ₁`, {lean}`φ₂` and a relative cochain {lean}`ψ`, under the coassociativity and
+associativity hypotheses of {name}`TopCat.cupCochain_alexanderWhitneyDiagonal_assoc`. -/
 lemma cupCochain_rightAlexanderWhitneyDiagonal_assoc (P : TopPair.{w})
     {u₁₂ : T₁₂ ⟶ R₁ ⊗ R₂} {u : T ⟶ T₁₂ ⊗ S} {u₂₃ : T₂₃ ⟶ R₂ ⊗ S} {u' : T ⟶ R₁ ⊗ T₂₃}
     (hu : u ≫ u₁₂ ▷ S ≫ (α_ R₁ R₂ S).hom = u' ≫ R₁ ◁ u₂₃)
@@ -190,9 +203,9 @@ lemma cupCochain_rightAlexanderWhitneyDiagonal_assoc (P : TopPair.{w})
     (congrArg _ (singularChainComplexπ_f_cupCochain_rightAlexanderWhitneyDiagonal P u₂₃ μ₂₃ q r m'
       h₂₃ φ₂ ψ).symm)
 
-/-- **The unit law for the action of absolute cochains on relative cochains**: the constant
-`0`-cochain with value `e` acts as the identity, under the hypotheses of
-`TopCat.cupCochain_constCochain_left`. -/
+/-- *The unit law for the action of absolute cochains on relative cochains*: the constant
+$`0`-cochain with value {lean}`e` acts as the identity, under the hypotheses of
+{name}`TopCat.cupCochain_constCochain_left`. -/
 lemma cupCochain_rightAlexanderWhitneyDiagonal_constCochain_left (P : TopPair.{w})
     {u : S ⟶ R ⊗ S} {μ : M ⊗ N ⟶ N}
     {e : R ⟶ M} {η : 𝟙_ C ⟶ M} (hu : u ≫ e ▷ S = (λ_ S).inv ≫ η ▷ S)
@@ -208,11 +221,12 @@ end Cochain
 
 variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C]
 
-/-- **The cup product of absolute and relative singular cohomology**,
-`Hᵖ(X; R, M) × H^q(X, A; S, N) ⟶ Hⁿ(X, A; T, L)` for a pair `(X, A)` and `p + q = n`: the cup
-product along the right relative Alexander–Whitney diagonal `P.rightAlexanderWhitneyDiagonal u`
-and the pairing `μ : M ⊗ N ⟶ L`.  It makes relative cohomology a module over absolute cohomology
-(`TopPair.singularCup_assoc` and `TopPair.singularCup_constSingularCocycle_left`). -/
+/-- *The cup product of absolute and relative singular cohomology*,
+$`H^p(X; R, M) \times H^q(X, A; S, N) \longrightarrow H^n(X, A; T, L)` for a pair $`(X, A)` and
+$`p + q = n`: the cup product along the right relative Alexander–Whitney diagonal
+{lean}`P.rightAlexanderWhitneyDiagonal u` and the pairing $`\mu : M \otimes N \longrightarrow L`. It
+makes relative cohomology a module over absolute cohomology ({forward}`TopPair.singularCup_assoc`
+and {forward}`TopPair.singularCup_constSingularCocycle_left`). -/
 def singularCup (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n) :
     P.fst.singularCohomology R k M p →ₗ[k] P.singularCohomology S k N q →ₗ[k]
       P.singularCohomology T k L n :=
@@ -238,8 +252,9 @@ lemma singularCup_homologyπ (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (μ : M ⊗ N
         (TauCeti.ChainComplex.cupCycles k (P.rightAlexanderWhitneyDiagonal u) μ p q n h a b) :=
   TauCeti.ChainComplex.cup_homologyπ _ _ _ _ _ _ _ _
 
-/-- **Compatibility with the absolute cup product**: the image in `Hⁿ(X)` of the cup product of
-`a ∈ Hᵖ(X)` with `b ∈ H^q(X, A)` is the cup product of `a` with the image of `b` in `H^q(X)`. -/
+/-- *Compatibility with the absolute cup product*: the image in $`H^n(X)` of the cup product of
+$`a \in H^p(X)` with $`b \in H^q(X, A)` is the cup product of {lean}`a` with the image of {lean}`b`
+in $`H^q(X)`. -/
 @[simp]
 lemma singularCohomologyπ_singularCup (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     (p q n : ℕ) (h : p + q = n) (a : P.fst.singularCohomology R k M p)
@@ -271,7 +286,7 @@ lemma singularCohomologyπ_singularCup (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (μ
     (singularChainComplexπ_f_cupCochain_rightAlexanderWhitneyDiagonal P u μ p q n h _ _).trans ?_
   exact congrArg _ (TauCeti.ChainComplex.iCycles_cyclesMap_linearYonedaFunctor_map_apply _ q b).symm
 
-/-- **Naturality of the cup product of absolute and relative cohomology** in maps of pairs. -/
+/-- *Naturality of the cup product of absolute and relative cohomology* in maps of pairs. -/
 lemma singularCup_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (u : T ⟶ R ⊗ S)
     (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n) (a : P'.fst.singularCohomology R k M p)
     (b : P'.singularCohomology S k N q) :
@@ -285,9 +300,9 @@ section Laws
 
 variable {R₁ R₂ T₁₂ T₂₃ M₁ M₂ M₃ M₁₂ M₂₃ : C}
 
-/-- **Associativity of the action of absolute cohomology on relative cohomology**:
-`(a ⌣ b) ⌣ c = a ⌣ (b ⌣ c)` for `a`, `b` absolute and `c` relative, under the hypotheses of
-`TopCat.singularCup_assoc`. -/
+/-- *Associativity of the action of absolute cohomology on relative cohomology*:
+$`(a \smile b) \smile c = a \smile (b \smile c)` for {lean}`a`, {lean}`b` absolute and {lean}`c`
+relative, under the hypotheses of {name}`TopCat.singularCup_assoc`. -/
 lemma singularCup_assoc (P : TopPair.{w})
     {u₁₂ : T₁₂ ⟶ R₁ ⊗ R₂} {u : T ⟶ T₁₂ ⊗ S} {u₂₃ : T₂₃ ⟶ R₂ ⊗ S} {u' : T ⟶ R₁ ⊗ T₂₃}
     (hu : u ≫ u₁₂ ▷ S ≫ (α_ R₁ R₂ S).hom = u' ≫ R₁ ◁ u₂₃)
@@ -307,9 +322,9 @@ lemma singularCup_assoc (P : TopPair.{w})
   simp only [TauCeti.ChainComplex.iCycles_cupCycles]
   exact cupCochain_rightAlexanderWhitneyDiagonal_assoc P hu hμ h₁₂ h h₂₃ h' _ _ _
 
-/-- **The unit law for the action of absolute cohomology on relative cohomology**: the class of
-the constant `0`-cocycle with value `e` acts as the identity, under the hypotheses of
-`TopCat.cupCochain_constCochain_left`. -/
+/-- *The unit law for the action of absolute cohomology on relative cohomology*: the class of
+the constant $`0`-cocycle with value {lean}`e` acts as the identity, under the hypotheses of
+{name}`TopCat.cupCochain_constCochain_left`. -/
 lemma singularCup_constSingularCocycle_left (P : TopPair.{w}) {u : S ⟶ R ⊗ S} {μ : M ⊗ N ⟶ N}
     {e : R ⟶ M} {η : 𝟙_ C ⟶ M} (hu : u ≫ e ▷ S = (λ_ S).inv ≫ η ▷ S)
     (hμ : η ▷ N ≫ μ = (λ_ N).hom) {q : ℕ} (h : 0 + q = q) (b : P.singularCohomology S k N q) :
@@ -331,13 +346,14 @@ variable [BraidedCategory C]
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft X)]
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
 
-/-- **Graded commutativity of the cup product of absolute and relative cohomology**: for a pair
-`(X, A)`, an absolute class `a ∈ Hᵖ(X; R, M)` and a relative class `b ∈ H^q(X, A; S, N)`, the cup
-product `b ⌣ a ∈ Hⁿ(X, A; T, L)` with the relative class first, taken along the relative
-Alexander–Whitney diagonal `P.alexanderWhitneyDiagonal u'` and the pairing `μ'`, is
-`(-1)^(p * q)` times `a ⌣ b` (`TopPair.singularCup`) along `u` and `μ`, whenever `u` and `μ`
-agree with `u'` and `μ'` up to the braidings (`hu` and `hμ`). This is the relative form of
-`TopCat.singularCup_gradedComm`. -/
+/-- *Graded commutativity of the cup product of absolute and relative cohomology*: for a pair
+$`(X, A)`, an absolute class $`a \in H^p(X; R, M)` and a relative class $`b \in H^q(X, A; S, N)`,
+the cup product $`b \smile a \in H^n(X, A; T, L)` with the relative class first, taken along the
+relative Alexander–Whitney diagonal {lean}`P.alexanderWhitneyDiagonal u'` and the pairing
+{lean}`μ'`, is $`(-1)^{p \cdot q}` times $`a \smile b` ({name}`TopPair.singularCup`) along {lean}`u`
+and {lean}`μ`, whenever {lean}`u` and {lean}`μ` agree with {lean}`u'` and {lean}`μ'` up to the
+braidings ({lean}`hu` and {lean}`hμ`). This is the relative form of
+{name}`TopCat.singularCup_gradedComm`. -/
 theorem singularCup_gradedComm (P : TopPair.{w})
     {u : T ⟶ R ⊗ S} {u' : T ⟶ S ⊗ R} (hu : u ≫ (β_ R S).hom = u') {μ : M ⊗ N ⟶ L}
     {μ' : N ⊗ M ⟶ L} (hμ : (β_ M N).hom ≫ μ' = μ) {p q n : ℕ} (h : p + q = n)
@@ -359,17 +375,19 @@ namespace TopCat
 
 variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C] {X Y : TopCat.{w}}
 
-/-- **The relative cup product** `Hᵖ(X, U; R, M) × H^q(X, V; S, N) ⟶ Hⁿ(X, U ∪ V; T, L)` for an
-excisive couple of subsets `U` and `V` of `X`, and `p + q = n`. Here `U` and `V` are excisive for
-the target coefficients when restricting cochains of `(X, U ∪ V)` to the chains of `X` relative to
-its singular simplices lying in `U` or in `V` is a quasi-isomorphism (`hUV`), for instance when `U`
-and `V` are open in `U ∪ V`
-(`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion`). The product is the cup
-product along the relative Alexander–Whitney diagonal
-`TopCat.relativeAlexanderWhitneyDiagonal U V u` and the pairing `μ : M ⊗ N ⟶ L`, which lands in the
-cohomology of the chains of `X` relative to its singular simplices lying in `U` or in `V`, followed
-by the inverse of the isomorphism with the cohomology of `(X, U ∪ V)`
-(`TopCat.homologyMap_cochainComplexMap_singularRelativeCup`). -/
+/-- *The relative cup product*
+$`H^p(X, U; R, M) \times H^q(X, V; S, N) \longrightarrow H^n(X, U \cup V; T, L)` for an excisive
+couple of subsets {lean}`U` and {lean}`V` of {name}`X`, and $`p + q = n`. Here {lean}`U` and
+{lean}`V` are excisive for the target coefficients when restricting cochains of $`(X, U \cup V)` to
+the chains of {name}`X` relative to its singular simplices lying in {lean}`U` or in {lean}`V` is a
+quasi-isomorphism ({lean}`hUV`), for instance when {lean}`U` and {lean}`V` are open in $`U \cup V`
+({name}`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion`). The product is the
+cup product along the relative Alexander–Whitney diagonal
+{lean}`TopCat.relativeAlexanderWhitneyDiagonal U V u` and the pairing
+$`\mu : M \otimes N \longrightarrow L`, which lands in the cohomology of the chains of {name}`X`
+relative to its singular simplices lying in {lean}`U` or in {lean}`V`, followed by the inverse of
+the isomorphism with the cohomology of $`(X, U \cup V)`
+({forward}`TopCat.homologyMap_cochainComplexMap_singularRelativeCup`). -/
 def singularRelativeCup (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (U V : Set X)
     (hUV : QuasiIso (SSetPair.cochainComplexMap (R := T) (k := k) (M := L)
       (smallSingularSubcomplexPairToUnion U V))) (p q n : ℕ) (h : p + q = n) :
@@ -398,9 +416,9 @@ lemma homologyMap_cochainComplexMap_singularRelativeCup (u : T ⟶ R ⊗ S) (μ 
   simp [singularRelativeCup]
 
 
-/-- **Compatibility with the absolute cup product**: the image in `Hⁿ(X)` of the relative cup
-product of `a ∈ Hᵖ(X, U)` and `b ∈ H^q(X, V)` is the cup product of the images of `a` in `Hᵖ(X)` and
-of `b` in `H^q(X)`. -/
+/-- *Compatibility with the absolute cup product*: the image in $`H^n(X)` of the relative cup
+product of $`a \in H^p(X, U)` and $`b \in H^q(X, V)` is the cup product of the images of {lean}`a`
+in $`H^p(X)` and of {lean}`b` in $`H^q(X)`. -/
 @[simp]
 lemma singularCohomologyπ_singularRelativeCup (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (U V : Set X)
     (hUV : QuasiIso (SSetPair.cochainComplexMap (R := T) (k := k) (M := L)
@@ -431,9 +449,9 @@ lemma singularCohomologyπ_singularRelativeCup (u : T ⟶ R ⊗ S) (μ : M ⊗ N
     (X.alexanderWhitneyDiagonal u) _ _ _ (chainComplexπ_relativeAlexanderWhitneyDiagonal U V u)
     p q n h a b).symm
 
-/-- The cup product of a class of `Hᵖ(X)` coming from `Hᵖ(X, U)` and a class of `H^q(X)` coming
-from `H^q(X, V)`, for an excisive couple of subsets `U` and `V`, comes from `Hⁿ(X, U ∪ V)`: it is
-the image of their relative cup product. -/
+/-- The cup product of a class of $`H^p(X)` coming from $`H^p(X, U)` and a class of $`H^q(X)` coming
+from $`H^q(X, V)`, for an excisive couple of subsets {lean}`U` and {lean}`V`, comes from
+$`H^n(X, U \cup V)`: it is the image of their relative cup product. -/
 lemma singularCup_mem_range_singularCohomologyπ (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {U V : Set X}
     (hUV : QuasiIso (SSetPair.cochainComplexMap (R := T) (k := k) (M := L)
       (smallSingularSubcomplexPairToUnion U V))) {p q n : ℕ} (h : p + q = n)
@@ -447,11 +465,12 @@ lemma singularCup_mem_range_singularCohomologyπ (u : T ⟶ R ⊗ S) (μ : M ⊗
   obtain ⟨b, rfl⟩ := hy
   exact ⟨_, singularCohomologyπ_singularRelativeCup k u μ U V hUV p q n h a b⟩
 
-/-- **Classes vanishing on the two sets of an excisive cover have zero cup product.** If
-`x ∈ Hᵖ(X)` restricts to `0` on `U` and `y ∈ H^q(X)` restricts to `0` on `V`, where `U` and `V` are
-an excisive couple (`hUV`) with `U ∪ V = X`, then `x ⌣ y = 0`: by the long exact sequences of the
-pairs, `x` and `y` come from `Hᵖ(X, U)` and `H^q(X, V)`, so `x ⌣ y` comes from
-`Hⁿ(X, U ∪ V) = Hⁿ(X, X)`, whose image in `Hⁿ(X)` is `0`. -/
+/-- *Classes vanishing on the two sets of an excisive cover have zero cup product.* If
+$`x \in H^p(X)` restricts to $`0` on {lean}`U` and $`y \in H^q(X)` restricts to $`0` on {lean}`V`,
+where {lean}`U` and {lean}`V` are an excisive couple ({lean}`hUV`) with $`U \cup V = X`, then
+$`x \smile y = 0`: by the long exact sequences of the pairs, {lean}`x` and {lean}`y` come from
+$`H^p(X, U)` and $`H^q(X, V)`, so $`x \smile y` comes from $`H^n(X, U \cup V) = H^n(X, X)`, whose
+image in $`H^n(X)` is $`0`. -/
 lemma singularCup_eq_zero_of_union_eq_univ_of_quasiIso (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {U V : Set X} (hUV : QuasiIso (SSetPair.cochainComplexMap (R := T) (k := k) (M := L)
       (smallSingularSubcomplexPairToUnion U V))) (hcov : U ∪ V = Set.univ) {p q n : ℕ}
@@ -468,10 +487,10 @@ lemma singularCup_eq_zero_of_union_eq_univ_of_quasiIso (u : T ⟶ R ⊗ S) (μ :
       ((ShortComplex.moduleCat_exact_iff_ker_sub_range _).1
         ((TopPair.ofSubset V).singularCohomology_exact_space S k N q) hy))
 
-/-- **Classes vanishing on the two sets of an open cover have zero cup product.** If `x ∈ Hᵖ(X)`
-restricts to `0` on an open set `U` and `y ∈ H^q(X)` restricts to `0` on an open set `V`, with
-`U ∪ V = X`, then `x ⌣ y = 0`
-(`TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`). -/
+/-- *Classes vanishing on the two sets of an open cover have zero cup product.* If $`x \in H^p(X)`
+restricts to $`0` on an open set {lean}`U` and $`y \in H^q(X)` restricts to $`0` on an open set
+{lean}`V`, with $`U \cup V = X`, then $`x \smile y = 0`
+({name}`TopCat.singularCup_eq_zero_of_union_eq_univ_of_quasiIso`). -/
 lemma singularCup_eq_zero_of_union_eq_univ (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) {p q n : ℕ} (h : p + q = n)
     {x : X.singularCohomology R k M p} {y : X.singularCohomology S k N q}
@@ -485,11 +504,11 @@ lemma singularCup_eq_zero_of_union_eq_univ (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶
       (hU.preimage continuous_subtypeVal) (hV.preimage continuous_subtypeVal)) hUV h hx hy
 
 open DirectSum in
-/-- **Classes vanishing on the two sets of an open cover have zero product in the cohomology
-ring.** If every component of `x ∈ ⨁ n, Hⁿ(X; k)` restricts to `0` on an open set `U` and every
-component of `y` restricts to `0` on an open set `V`, with `U ∪ V = X`, then `x * y = 0`: the
-product is a sum of cup products of such components
-(`TopCat.singularCup_eq_zero_of_union_eq_univ`). -/
+/-- *Classes vanishing on the two sets of an open cover have zero product in the cohomology ring.*
+If every component of $`x \in \bigoplus_n H^n(X; k)` restricts to $`0` on an open set {lean}`U` and
+every component of {lean}`y` restricts to $`0` on an open set {lean}`V`, with $`U \cup V = X`, then
+$`x \cdot y = 0`: the product is a sum of cup products of such components
+({name}`TopCat.singularCup_eq_zero_of_union_eq_univ`). -/
 theorem singularCohomology_mul_eq_zero_of_union_eq_univ {k : Type w} [CommRing k]
     {X : TopCat.{w}} {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
     {x y : ⨁ n, (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n : Type w)}
@@ -504,8 +523,8 @@ theorem singularCohomology_mul_eq_zero_of_union_eq_univ {k : Type w} [CommRing k
   rw [TopCat.of_mul_of_singularCohomology,
     TopCat.singularCup_eq_zero_of_union_eq_univ _ _ _ hU hV hUV _ (hx p) (hy q), map_zero]
 
-/-- **Naturality of the relative cup product** in maps `f : X ⟶ Y` carrying `U` into `U'` and `V`
-into `V'`. -/
+/-- *Naturality of the relative cup product* in maps $`f : X \longrightarrow Y` carrying {lean}`U`
+into {lean}`U'` and {lean}`V` into {lean}`V'`. -/
 lemma singularRelativeCup_naturality (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {U V : Set X}
     {U' V' : Set Y} (hUV : QuasiIso (SSetPair.cochainComplexMap (R := T) (k := k) (M := L)
       (smallSingularSubcomplexPairToUnion U V)))
@@ -543,17 +562,19 @@ section Pullback
 
 variable {X' Y₁ Y₂ Y₁' Y₂' : TopCat.{w}}
 
-/-- **The relative cup product of pulled-back classes.** For continuous maps `f₁ : X ⟶ Y₁` and
-`f₂ : X ⟶ Y₂`, open sets `A₁ ⊆ Y₁` and `A₂ ⊆ Y₂`, and a subset `Z ⊆ X` contained in
-`f₁⁻¹(A₁) ∪ f₂⁻¹(A₂)`, this is the pairing
-`Hᵖ(Y₁, A₁; R, M) × H^q(Y₂, A₂; S, N) ⟶ Hⁿ(X, Z; T, L)`, `p + q = n`, sending `(a, b)` to the
-restriction to `(X, Z)` of the relative cup product (`TopCat.singularRelativeCup`) of
-`f₁^* a ∈ Hᵖ(X, f₁⁻¹(A₁))` and `f₂^* b ∈ H^q(X, f₂⁻¹(A₂))`. The preimages are open, so the
-relative cup product applies. For the two projections of a product and `Z` the union of the
-preimages, this is the relative cross product `TauCeti.singularRelativeCross`
-(`TauCeti.singularRelativeCross_eq_singularRelativeCupPullback`); for the two
-projections of the direct sum of two vector bundles and `Z` its nonzero vectors, it is the
-product of classes of the two Thom pairs. -/
+/-- *The relative cup product of pulled-back classes.* For continuous maps
+$`f_1 : X \longrightarrow Y_1` and $`f_2 : X \longrightarrow Y_2`, open sets $`A_1 \subseteq Y_1`
+and $`A_2 \subseteq Y_2`, and a subset $`Z \subseteq X` contained in
+$`f_1^{-1}(A_1) \cup f_2^{-1}(A_2)`, this is the pairing
+$`H^p(Y_1, A_1; R, M) \times H^q(Y_2, A_2; S, N) \longrightarrow H^n(X, Z; T, L)`, $`p + q = n`,
+sending $`(a, b)` to the restriction to $`(X, Z)` of the relative cup product
+({name}`TopCat.singularRelativeCup`) of $`f_1^* a \in H^p(X, f_1^{-1}(A_1))` and
+$`f_2^* b \in H^q(X, f_2^{-1}(A_2))`. The preimages are open, so the relative cup product applies.
+For the two projections of a product and {lean}`Z` the union of the preimages, this is the relative
+cross product {forward}`TauCeti.singularRelativeCross`
+({forward}`TauCeti.singularRelativeCross_eq_singularRelativeCupPullback`); for the two projections
+of the direct sum of two vector bundles and {lean}`Z` its nonzero vectors, it is the product of
+classes of the two Thom pairs. -/
 def singularRelativeCupPullback (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂)
     {A₁ : Set Y₁} {A₂ : Set Y₂} (hA₁ : IsOpen A₁) (hA₂ : IsOpen A₂) {Z : Set X}
     (hZ : Z ⊆ f₁ ⁻¹' A₁ ∪ f₂ ⁻¹' A₂) (p q n : ℕ) (h : p + q = n) :
@@ -590,7 +611,7 @@ lemma singularRelativeCupPullback_apply (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
   (rfl)
 
 /-- The relative cup product of pulled-back classes depends only on the two maps: equal maps give
-equal products, whatever the proofs that `Z` lies in the union of the preimages. -/
+equal products, whatever the proofs that {lean}`Z` lies in the union of the preimages. -/
 lemma singularRelativeCupPullback_congr (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {f₁ f₁' : X ⟶ Y₁}
     {f₂ f₂' : X ⟶ Y₂} (h₁ : f₁ = f₁') (h₂ : f₂ = f₂') {A₁ : Set Y₁} {A₂ : Set Y₂}
     (hA₁ : IsOpen A₁) (hA₂ : IsOpen A₂) {Z : Set X} (hZ : Z ⊆ f₁ ⁻¹' A₁ ∪ f₂ ⁻¹' A₂)
@@ -600,9 +621,9 @@ lemma singularRelativeCupPullback_congr (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
   subst h₁ h₂
   rfl
 
-/-- **Naturality in the source**: pulling back the relative cup product of pulled-back classes
-along a map `φ : (X', Z') ⟶ (X, Z)` gives the relative cup product of the classes pulled back
-along `φ ≫ f₁` and `φ ≫ f₂`. -/
+/-- *Naturality in the source*: pulling back the relative cup product of pulled-back classes along a
+map $`\varphi : (X', Z') \longrightarrow (X, Z)` gives the relative cup product of the classes
+pulled back along $`\varphi \gg f_1` and $`\varphi \gg f_2`. -/
 lemma singularCohomologyMap_singularRelativeCupPullback (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂) {A₁ : Set Y₁} {A₂ : Set Y₂} (hA₁ : IsOpen A₁) (hA₂ : IsOpen A₂)
     {Z : Set X} (hZ : Z ⊆ f₁ ⁻¹' A₁ ∪ f₂ ⁻¹' A₂) (φ : X' ⟶ X) {Z' : Set X'}
@@ -635,9 +656,10 @@ lemma singularCohomologyMap_singularRelativeCupPullback (u : T ⟶ R ⊗ S) (μ 
   exact TopPair.ofSubsetMap_comp_ofSubsetMap_eq _ _ _ _
     (by rw [Category.comp_id, Category.id_comp])
 
-/-- **Naturality in the targets**: the relative cup product of pulled-back classes of
-`g₁^* a` and `g₂^* b`, for maps `g₁ : (Y₁', A₁') ⟶ (Y₁, A₁)` and `g₂ : (Y₂', A₂') ⟶ (Y₂, A₂)`, is
-the relative cup product of `a` and `b` pulled back along `f₁ ≫ g₁` and `f₂ ≫ g₂`. -/
+/-- *Naturality in the targets*: the relative cup product of pulled-back classes of $`g_1^* a` and
+$`g_2^* b`, for maps $`g_1 : (Y_1', A_1') \longrightarrow (Y_1, A_1)` and
+$`g_2 : (Y_2', A_2') \longrightarrow (Y_2, A_2)`, is the relative cup product of {lean}`a` and
+{lean}`b` pulled back along $`f_1 \gg g_1` and $`f_2 \gg g_2`. -/
 lemma singularRelativeCupPullback_singularCohomologyMap (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     (f₁ : X ⟶ Y₁') (f₂ : X ⟶ Y₂') (g₁ : Y₁' ⟶ Y₁) (g₂ : Y₂' ⟶ Y₂) {A₁ : Set Y₁} {A₂ : Set Y₂}
     {A₁' : Set Y₁'} {A₂' : Set Y₂'} (hA₁ : IsOpen A₁) (hA₂ : IsOpen A₂) (hA₁' : IsOpen A₁')
@@ -672,9 +694,9 @@ lemma singularRelativeCupPullback_singularCohomologyMap (u : T ⟶ R ⊗ S) (μ 
   congr 3
   exact TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (Category.comp_id _)
 
-/-- **Compatibility with the absolute cup product**: the image in `Hⁿ(X)` of the relative cup
-product of pulled-back classes of `a` and `b` is the cup product of the pull-backs along `f₁` and
-`f₂` of the images of `a` and `b` in absolute cohomology. -/
+/-- *Compatibility with the absolute cup product*: the image in $`H^n(X)` of the relative cup
+product of pulled-back classes of {lean}`a` and {lean}`b` is the cup product of the pull-backs along
+{lean}`f₁` and {lean}`f₂` of the images of {lean}`a` and {lean}`b` in absolute cohomology. -/
 @[simp]
 lemma singularCohomologyπ_singularRelativeCupPullback (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂) {A₁ : Set Y₁} {A₂ : Set Y₂} (hA₁ : IsOpen A₁) (hA₂ : IsOpen A₂)
@@ -700,15 +722,17 @@ section Kronecker
 
 variable {K : Type w} [CommRing K]
 
-/-- **The Kronecker pairing of a relative cup product of pullbacks with a cross product.** Let
-`u : T ⟶ R ⊗ S` be a diagonal of the chain coefficients and `μ : M ⊗ N ⟶ L` a pairing of the
-cochain values, in modules over a commutative ring `K`, linear over any ring `k`. For open `A ⊆ X`
-and `B ⊆ Y`, classes `a ∈ Hᵖ(X, A; R, M)` and `b ∈ H^q(Y, B; S, N)`, absolute classes
-`x ∈ Hₚ(X; R)` and `y ∈ H_q(Y; S)`, and a class `c ∈ Hₙ(X × Y; T)` which `u` carries to the
-homology cross product `x × y`, the relative cup product `pr₁^* a ⌣ pr₂^* b` along `u` and `μ`,
-restricted to `(X × Y, Z)` for `Z ⊆ A × Y ∪ X × B`, evaluates on the image of `c` in
-`Hₙ(X × Y, Z; T)` to `μ (⟨a, x⟩ ⊗ ⟨b, y⟩)`, where `x` and `y` are read in `Hₚ(X, A; R)` and
-`H_q(Y, B; S)`. -/
+/-- *The Kronecker pairing of a relative cup product of pullbacks with a cross product.* Let
+$`u : T \longrightarrow R \otimes S` be a diagonal of the chain coefficients and
+$`\mu : M \otimes N \longrightarrow L` a pairing of the cochain values, in modules over a
+commutative ring {lean}`K`, linear over any ring {lean}`k`. For open $`A \subseteq X` and
+$`B \subseteq Y`, classes $`a \in H^p(X, A; R, M)` and $`b \in H^q(Y, B; S, N)`, absolute classes
+$`x \in H_p(X; R)` and $`y \in H_q(Y; S)`, and a class $`c \in H_n(X \times Y; T)` which {lean}`u`
+carries to the homology cross product $`x \times y`, the relative cup product
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b` along {lean}`u` and {lean}`μ`, restricted
+to $`(X \times Y, Z)` for $`Z \subseteq A \times Y \cup X \times B`, evaluates on the image of
+{lean}`c` in $`H_n(X \times Y, Z; T)` to $`\mu (\langle a, x\rangle \otimes \langle b, y\rangle)`,
+where {lean}`x` and {lean}`y` are read in $`H_p(X, A; R)` and $`H_q(Y, B; S)`. -/
 theorem singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singularHomologyCross
     {k : Type*} [CommRing k] [Linear k (ModuleCat.{w} K)] [MonoidalLinear k (ModuleCat.{w} K)]
     (X Y : TopCat.{w}) {A : Set X} {B : Set Y} (hA : IsOpen A) (hB : IsOpen B) {Z : Set ↑(X ⊗ Y)}
@@ -737,12 +761,14 @@ theorem singularKronecker_singularRelativeCupPullback_fst_snd_of_map_eq_singular
       (TopPair.singularKronecker_singularCohomologyπ_apply _ k p a x)
       (TopPair.singularKronecker_singularCohomologyπ_apply _ k q b y)))
 
-/-- **The Kronecker pairing of a relative cross product with an absolute cross product.** For open
-`A ⊆ X` and `B ⊆ Y`, classes `a ∈ Hᵖ(X, A; K)` and `b ∈ H^q(Y, B; K)`, and absolute classes
-`x ∈ Hₚ(X; K)` and `y ∈ H_q(Y; K)`, the relative cup product `pr₁^* a ⌣ pr₂^* b`, restricted to
-`(X × Y, Z)` for `Z ⊆ A × Y ∪ X × B`, evaluates on the image in `Hₙ(X × Y, Z; K)` of the homology
-cross product `x × y` (read with coefficients `K` through `K ⊗ K ≅ K`) to `⟨a, x⟩ ⟨b, y⟩`, where `x`
-and `y` are read in `Hₚ(X, A; K)` and `H_q(Y, B; K)`. -/
+/-- *The Kronecker pairing of a relative cross product with an absolute cross product.* For open
+$`A \subseteq X` and $`B \subseteq Y`, classes $`a \in H^p(X, A; K)` and $`b \in H^q(Y, B; K)`, and
+absolute classes $`x \in H_p(X; K)` and $`y \in H_q(Y; K)`, the relative cup product
+$`\operatorname{pr}_1^* a \smile \operatorname{pr}_2^* b`, restricted to $`(X \times Y, Z)` for
+$`Z \subseteq A \times Y \cup X \times B`, evaluates on the image in $`H_n(X \times Y, Z; K)` of the
+homology cross product $`x \times y` (read with coefficients {lean}`K` through
+$`K \otimes K \cong K`) to $`\langle a, x\rangle \langle b, y\rangle`, where {lean}`x` and {lean}`y`
+are read in $`H_p(X, A; K)` and $`H_q(Y, B; K)`. -/
 theorem singularKronecker_singularRelativeCupPullback_fst_snd_singularHomologyCross
     (X Y : TopCat.{w}) {A : Set X} {B : Set Y} (hA : IsOpen A) (hB : IsOpen B) {Z : Set ↑(X ⊗ Y)}
     (hZ : Z ⊆ fst X Y ⁻¹' A ∪ snd X Y ⁻¹' B) {p q n : ℕ} (h : p + q = n)
@@ -780,13 +806,15 @@ namespace TauCeti
 
 variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C]
 
-/-- **The relative cross product** `Hᵖ(X, A; R, M) × H^q(Y, B; S, N) ⟶
-Hⁿ(X × Y, A × Y ∪ X × B; R ⊗ S, L)` for open subsets `A ⊆ X` and `B ⊆ Y`, and `p + q = n`: the
-relative cup product (`TopCat.singularRelativeCup`) of the pullbacks of the two classes along the
-projections `(X × Y, A × Y) ⟶ (X, A)` and `(X × Y, X × B) ⟶ (Y, B)`.  Here `A × Y` and `X × B` are
-the preimages of `A` and `B` under the projections, which are open, so the relative cup product
-applies.  It maps to the absolute cross product `TauCeti.singularCross`
-(`TauCeti.singularCohomologyπ_singularRelativeCross`). -/
+/-- *The relative cross product*
+$`H^p(X, A; R, M) \times H^q(Y, B; S, N) \longrightarrow H^n(X \times Y, A \times Y \cup X \times B; R \otimes S, L)`
+for open subsets $`A \subseteq X` and $`B \subseteq Y`, and $`p + q = n`: the relative cup product
+({name}`TopCat.singularRelativeCup`) of the pullbacks of the two classes along the projections
+$`(X \times Y, A \times Y) \longrightarrow (X, A)` and
+$`(X \times Y, X \times B) \longrightarrow (Y, B)`. Here $`A \times Y` and $`X \times B` are the
+preimages of {lean}`A` and {lean}`B` under the projections, which are open, so the relative cup
+product applies. It maps to the absolute cross product {name}`TauCeti.singularCross`
+({forward}`TauCeti.singularCohomologyπ_singularRelativeCross`). -/
 def singularRelativeCross (X Y : TopCat.{w}) {A : Set X} {B : Set Y} (hA : IsOpen A)
     (hB : IsOpen B) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n) :
     (TopPair.ofSubset A).singularCohomology R k M p →ₗ[k]
@@ -816,9 +844,9 @@ lemma singularRelativeCross_apply (X Y : TopCat.{w}) {A : Set X} {B : Set Y} (hA
           q b) :=
   (rfl)
 
-/-- The relative cross product is the relative cup product of the classes pulled back along the
-two projections (`TopCat.singularRelativeCupPullback`), on the union of the preimages of `A` and
-`B`. -/
+/-- The relative cross product is the relative cup product of the classes pulled back along the two
+projections ({name}`TopCat.singularRelativeCupPullback`), on the union of the preimages of {lean}`A`
+and {lean}`B`. -/
 lemma singularRelativeCross_eq_singularRelativeCupPullback (X Y : TopCat.{w}) {A : Set X}
     {B : Set Y} (hA : IsOpen A) (hB : IsOpen B) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n) :
     singularRelativeCross k X Y hA hB μ p q n h =
@@ -829,9 +857,9 @@ lemma singularRelativeCross_eq_singularRelativeCupPullback (X Y : TopCat.{w}) {A
     TopPair.singularCohomologyMap_id]
   rfl
 
-/-- **Compatibility with the absolute cross product**: the image in `Hⁿ(X × Y)` of the relative
-cross product of `a ∈ Hᵖ(X, A)` and `b ∈ H^q(Y, B)` is the cross product of the images of `a` in
-`Hᵖ(X)` and of `b` in `H^q(Y)`. -/
+/-- *Compatibility with the absolute cross product*: the image in $`H^n(X \times Y)` of the relative
+cross product of $`a \in H^p(X, A)` and $`b \in H^q(Y, B)` is the cross product of the images of
+{lean}`a` in $`H^p(X)` and of {lean}`b` in $`H^q(Y)`. -/
 @[simp]
 lemma singularCohomologyπ_singularRelativeCross (X Y : TopCat.{w}) {A : Set X} {B : Set Y}
     (hA : IsOpen A) (hB : IsOpen B) (μ : M ⊗ N ⟶ L) (p q n : ℕ) (h : p + q = n)
@@ -845,8 +873,8 @@ lemma singularCohomologyπ_singularRelativeCross (X Y : TopCat.{w}) {A : Set X} 
     TopCat.singularCohomologyπ_singularRelativeCupPullback]
   exact (singularCross_eq_singularCup k X Y μ p q n h _ _).symm
 
-/-- **Naturality of the relative cross product** in maps `f : X ⟶ X'` carrying `A` into `A'` and
-`g : Y ⟶ Y'` carrying `B` into `B'`. -/
+/-- *Naturality of the relative cross product* in maps $`f : X \longrightarrow X'` carrying
+{lean}`A` into {lean}`A'` and $`g : Y \longrightarrow Y'` carrying {lean}`B` into {lean}`B'`. -/
 lemma singularRelativeCross_naturality {X Y X' Y' : TopCat.{w}} {A : Set X} {B : Set Y}
     {A' : Set X'} {B' : Set Y'} (hA : IsOpen A) (hB : IsOpen B) (hA' : IsOpen A')
     (hB' : IsOpen B') (f : X ⟶ X') (g : Y ⟶ Y') (hf : Set.MapsTo f A A') (hg : Set.MapsTo g B B')

@@ -8,19 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.ULift
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative singular cohomology with coefficients `ULift ℤ` read in `ℤ`
+# Relative singular cohomology with coefficients {lean}`ULift ℤ` read in $`\mathbb{Z}`
 
-Relative classes such as Thom classes are built with chain and value coefficients `ULift ℤ`, while
-integral constructions use the coefficients `ℤ`. For a topological pair `P`,
-`TopPair.uliftIntCoeffMap` changes both the chain coefficients and the values of `Hⁿ(P; ULift ℤ)`
-to `ℤ` along the isomorphism `ULift ℤ ≅ ℤ` (`TauCeti.uliftIntIso`). It is an isomorphism and
-commutes with the maps induced by maps of pairs
-(`TopPair.singularCohomologyMap_comp_uliftIntCoeffMap`). Followed by the map to absolute
-cohomology, it agrees with reading only the values in `ℤ`, once the chains are read back with
-coefficients `ULift ℤ`
-(`TopPair.uliftIntCoeffMap_comp_singularCohomologyπ_comp_singularCohomologyChainCoefficientMap`).
+Relative classes such as Thom classes are built with chain and value coefficients {lean}`ULift ℤ`,
+while integral constructions use the coefficients $`\mathbb{Z}`. For a topological pair $`P`,
+{forward}`TopPair.uliftIntCoeffMap` changes both the chain coefficients and the values of
+$`H^n(P; \operatorname{ULift} \mathbb{Z})` to $`\mathbb{Z}` along the isomorphism
+{lean}`ULift ℤ ≅ ℤ` ({name}`TauCeti.uliftIntIso`). It is an isomorphism and commutes with the maps
+induced by maps of pairs ({forward}`TopPair.singularCohomologyMap_comp_uliftIntCoeffMap`). Followed
+by the map to absolute cohomology, it agrees with reading only the values in $`\mathbb{Z}`, once the
+chains are read back with coefficients {lean}`ULift ℤ`
+({forward}`TopPair.uliftIntCoeffMap_comp_singularCohomologyπ_comp_singularCohomologyChainCoefficientMap`).
 -/
 
 public section
@@ -37,9 +40,10 @@ section Coefficients
 
 variable (P : TopPair.{0}) (n : ℕ)
 
-/-- **Integral coefficients for a relative class.** The map `Hⁿ(P; ULift ℤ) ⟶ Hⁿ(P; ℤ)` changing
-both the chain coefficients and the values of relative singular cohomology along the isomorphism
-`ULift ℤ ≅ ℤ` (`TauCeti.uliftIntIso`). It is an isomorphism. -/
+/-- *Integral coefficients for a relative class.* The map
+$`H^n(P; \operatorname{ULift} \mathbb{Z}) \to H^n(P; \mathbb{Z})` changing both the chain
+coefficients and the values of relative singular cohomology along the isomorphism
+{lean}`ULift ℤ ≅ ℤ` ({name}`TauCeti.uliftIntIso`). It is an isomorphism. -/
 def uliftIntCoeffMap :
     P.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) n ⟶
       P.singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) n :=
@@ -47,8 +51,8 @@ def uliftIntCoeffMap :
     HomologicalComplex.homologyMap
       ((P.singularChainComplex (ModuleCat.of ℤ ℤ)).linearYonedaObjMap ℤ uliftIntIso.hom) n
 
-/-- `TopPair.uliftIntCoeffMap` changes the chain coefficients along `ℤ ≅ ULift ℤ`, then the values
-along `ULift ℤ ≅ ℤ`. -/
+/-- {name}`TopPair.uliftIntCoeffMap` changes the chain coefficients along {lean}`ℤ ≅ ULift ℤ`, then
+the values along {lean}`ULift ℤ ≅ ℤ`. -/
 theorem uliftIntCoeffMap_def :
     P.uliftIntCoeffMap n = P.singularCohomologyChainCoefficientMap ℤ _ uliftIntIso.inv n ≫
       HomologicalComplex.homologyMap
@@ -68,9 +72,10 @@ theorem singularCohomologyMap_comp_uliftIntCoeffMap {P' : TopPair.{0}} (g : P �
   -- `𝟙_ (ModuleCat ℤ)` or as `ModuleCat.of ℤ ℤ`, which are equal by definition.
   rfl
 
-/-- **Integral coefficients and absolute cohomology.** Changing a class of `Hⁿ(P; ULift ℤ)` to
-integral coefficients, forgetting it to absolute cohomology and reading the chains back with
-coefficients `ULift ℤ` is forgetting it to absolute cohomology and reading its values in `ℤ`. -/
+/-- *Integral coefficients and absolute cohomology.* Changing a class of
+$`H^n(P; \operatorname{ULift} \mathbb{Z})` to integral coefficients, forgetting it to absolute
+cohomology and reading the chains back with coefficients {lean}`ULift ℤ` is forgetting it to
+absolute cohomology and reading its values in $`\mathbb{Z}`. -/
 @[reassoc]
 theorem uliftIntCoeffMap_comp_singularCohomologyπ_comp_singularCohomologyChainCoefficientMap :
     P.uliftIntCoeffMap n ≫
@@ -90,7 +95,7 @@ theorem uliftIntCoeffMap_comp_singularCohomologyπ_comp_singularCohomologyChainC
     ← singularCohomologyπ_comp_homologyMap_linearYonedaObjMap]
 
 /-- The change to integral coefficients is an isomorphism, with inverse the change back along
-`ℤ ≅ ULift ℤ`. -/
+{lean}`ℤ ≅ ULift ℤ`. -/
 instance : IsIso (P.uliftIntCoeffMap n) := by
   refine ⟨⟨HomologicalComplex.homologyMap
       ((P.singularChainComplex (ModuleCat.of ℤ ℤ)).linearYonedaObjMap ℤ uliftIntIso.inv) n ≫

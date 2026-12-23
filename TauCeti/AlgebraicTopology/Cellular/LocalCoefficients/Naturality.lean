@@ -8,70 +8,76 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Coproduct
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Homology
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of cellular homology with local coefficients in the coefficient system
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ` and base `X⁻¹`, and let `η : L ⟶ K` be a
-morphism of local coefficient systems on `C`. Restricting `η` to the skeleta
-(`TauCeti.skeletonSystemMap`), it induces maps `Hₙ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; K)` of cellular chain
-groups (`TauCeti.twistedCellularChainGroupCoefficientMap`), and these commute with the cellular
-differentials (`TauCeti.twistedCellularDifferential_naturality_coefficient`), because the
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n` and base $`X^{-1}`, and let
+$`\eta : L \longrightarrow K` be a morphism of local coefficient systems on $`C`. Restricting
+$`\eta` to the skeleta ({forward}`TauCeti.skeletonSystemMap`), it induces maps
+$`H_n(X^n, X^{n-1}; L) \longrightarrow H_n(X^n, X^{n-1}; K)` of cellular chain groups
+({forward}`TauCeti.twistedCellularChainGroupCoefficientMap`), and these commute with the cellular
+differentials ({forward}`TauCeti.twistedCellularDifferential_naturality_coefficient`), because the
 connecting morphisms of triples are natural in the coefficients
-(`TopTriple.twistedHomologyδ_naturality_coefficient`). So `η` induces a map of cellular chain
-complexes with local coefficients (`TauCeti.twistedCellularChainComplexCoefficientMap`), functorial
-in `η`.
+({name (full := TauCeti.TopTriple.twistedHomologyδ_naturality_coefficient)}`TopTriple.twistedHomologyδ_naturality_coefficient`).
+So $`\eta` induces a map of cellular chain complexes with local coefficients
+({forward}`TauCeti.twistedCellularChainComplexCoefficientMap`), functorial in $`\eta`.
 
 The identification of cellular homology with twisted relative singular homology,
-`TauCeti.twistedCellularSingularHomologyIso`, is natural for these maps
-(`TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`): on cellular homology,
-`η` acts as the map it induces on `Hₙ(C, X⁻¹; -)`. Every step of the identification, the cellular
-cycles as `Hₙ(Xⁿ, X⁻¹; L)` (`TauCeti.twistedCellularCyclesIso_hom_naturality_coefficient`) and the
-map induced by the inclusion of a skeleton
-(`TauCeti.twistedHomologySkeletonBasePairToComplex_naturality_coefficient`), is built from maps of
-pairs, connecting morphisms and changes of coefficients, which commute with `η`.
+{name}`TauCeti.twistedCellularSingularHomologyIso`, is natural for these maps
+({forward}`TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`): on cellular
+homology, $`\eta` acts as the map it induces on $`H_n(C, X^{-1}; -)`. Every step of the
+identification, the cellular cycles as $`H_n(X^n, X^{-1}; L)`
+({forward}`TauCeti.twistedCellularCyclesIso_hom_naturality_coefficient`) and the map induced by the
+inclusion of a skeleton
+({forward}`TauCeti.twistedHomologySkeletonBasePairToComplex_naturality_coefficient`), is built from
+maps of pairs, connecting morphisms and changes of coefficients, which commute with $`\eta`.
 
 The decomposition of the cellular chain group into one fibre per cell,
-`Hₙ(Xⁿ, Xⁿ⁻¹; L) ≅ ∐ⱼ L(χⱼ(0))` (`TauCeti.twistedCellularChainGroupIso`), is natural as well: it
-carries the map induced by `η` to the components of `η` at the centres of the cells
-(`TauCeti.twistedCellularChainGroupIso_hom_naturality_coefficient`). On the summand of a cell `j`
-the decomposition is the identification of `L(χⱼ(0))` with the relative homology of the disk with
-the pulled-back system followed by the maps induced by the characteristic map, and both are natural
-in the system (`TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`,
-`TopPair.twistedHomologyMap_naturality`).
+$`H_n(X^n, X^{n-1}; L) \cong \coprod_j L(\chi_j(0))` ({name}`TauCeti.twistedCellularChainGroupIso`),
+is natural as well: it carries the map induced by $`\eta` to the components of $`\eta` at the
+centres of the cells ({forward}`TauCeti.twistedCellularChainGroupIso_hom_naturality_coefficient`).
+On the summand of a cell $`j` the decomposition is the identification of $`L(\chi_j(0))` with the
+relative homology of the disk with the pulled-back system followed by the maps induced by the
+characteristic map, and both are natural in the system
+({name}`TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`,
+{name}`TopPair.twistedHomologyMap_naturality`).
 
 For a fibration over a CW complex, morphisms of local coefficient systems arise from maps of
 fibrations over the base and from maps of coefficient modules, acting on the local systems of fibre
-homology `b ↦ H_q(p⁻¹(b))`. This naturality is the cellular side of the naturality of the
-identification of the second page of the Serre spectral sequence with `H_p(B; H_q(F))` under such
+homology $`b \mapsto H_q(p^{-1}(b))`. This naturality is the cellular side of the naturality of the
+identification of the second page of the Serre spectral sequence with $`H_p(B; H_q(F))` under such
 maps.
 
 ## Main definitions
 
-* `TauCeti.skeletonSystemMap`: the restriction of `η` to the `n`-th stage of the skeletal
-  filtration.
-* `TauCeti.twistedCellularChainGroupCoefficientMap`: the map of cellular chain groups induced by
-  `η`.
-* `TauCeti.twistedCellularChainComplexCoefficientMap`: the map of cellular chain complexes induced
-  by `η`.
+* {forward}`TauCeti.skeletonSystemMap`: the restriction of $`\eta` to the $`n`-th stage of the
+  skeletal filtration.
+* {forward}`TauCeti.twistedCellularChainGroupCoefficientMap`: the map of cellular chain groups
+  induced by $`\eta`.
+* {forward}`TauCeti.twistedCellularChainComplexCoefficientMap`: the map of cellular chain complexes
+  induced by $`\eta`.
 
 ## Main results
 
-* `TauCeti.twistedCellularDifferential_naturality_coefficient`: the cellular differentials commute
-  with the maps induced by `η`.
-* `TauCeti.twistedCellularChainComplexCoefficientMap_id`,
-  `TauCeti.twistedCellularChainComplexCoefficientMap_comp`: functoriality in `η`.
-* `TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`: the cellular–singular
-  comparison with local coefficients is natural in the coefficient system.
-* `TauCeti.twistedCellularChainGroupIso_hom_naturality_coefficient`,
-  `TauCeti.twistedCellularChainGroupIso_inv_naturality_coefficient`: the decomposition of the
-  cellular chain group into fibres over the centres of the cells is natural in the coefficient
+* {forward}`TauCeti.twistedCellularDifferential_naturality_coefficient`: the cellular differentials
+  commute with the maps induced by $`\eta`.
+* {forward}`TauCeti.twistedCellularChainComplexCoefficientMap_id`,
+  {forward}`TauCeti.twistedCellularChainComplexCoefficientMap_comp`: functoriality in $`\eta`.
+* {forward}`TauCeti.twistedCellularSingularHomologyIso_hom_naturality_coefficient`: the
+  cellular–singular comparison with local coefficients is natural in the coefficient system.
+* {forward}`TauCeti.twistedCellularChainGroupIso_hom_naturality_coefficient`,
+  {forward}`TauCeti.twistedCellularChainGroupIso_inv_naturality_coefficient`: the decomposition of
+  the cellular chain group into fibres over the centres of the cells is natural in the coefficient
   system.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 2.2 and Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -87,13 +93,13 @@ namespace TauCeti
 variable {R : Type u} [Ring R] {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X}
   (C : Set X) [RelCWComplex C D] {L K J : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C)}
 
-/-- The restriction of a morphism of local coefficient systems on `C` to the stage
-`skeletonObj C n` of the skeletal filtration. -/
+/-- The restriction of a morphism of local coefficient systems on {lean}`C` to the stage
+{lean}`skeletonObj C n` of the skeletal filtration. -/
 abbrev skeletonSystemMap (η : L ⟶ K) (n : ℕ) : skeletonSystem C L n ⟶ skeletonSystem C K n :=
   (LocalCoefficientSystem.pullback (R := R) (X := skeletonObj C n) (Y := TopCat.of C)
     (ContinuousMap.inclusion (skeletonLT C (n : ℕ∞)).subset_complex)).map η
 
-/-- The coefficient identification `TauCeti.skeletonPairSubspaceSystemIso` is natural in the
+/-- The coefficient identification {name}`TauCeti.skeletonPairSubspaceSystemIso` is natural in the
 local coefficient system. -/
 @[reassoc]
 lemma skeletonPairSubspaceSystemIso_hom_naturality (η : L ⟶ K) (n : ℕ) :
@@ -107,14 +113,14 @@ lemma skeletonPairSubspaceSystemIso_hom_naturality (η : L ⟶ K) (n : ℕ) :
   erw [NatTrans.comp_app, NatTrans.comp_app, skeletonPairSubspaceSystemIso_hom_app,
     skeletonPairSubspaceSystemIso_hom_app, Category.comp_id]
 
-/-- The map of cellular chain groups `Hₙ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; K)` induced by a morphism
-`η : L ⟶ K` of local coefficient systems on `C`. -/
+/-- The map of cellular chain groups $`H_n(X^n, X^{n-1}; L) \longrightarrow H_n(X^n, X^{n-1}; K)`
+induced by a morphism $`\eta : L \longrightarrow K` of local coefficient systems on {lean}`C`. -/
 def twistedCellularChainGroupCoefficientMap (η : L ⟶ K) (n : ℕ) :
     twistedCellularChainGroup C L n ⟶ twistedCellularChainGroup C K n :=
   (skeletonPair C n).twistedHomologyCoefficientMap (skeletonSystemMap C η (n + 1)) n
 
-/-- The map of cellular chain groups induced by `η` is the change of coefficients along the
-restriction of `η` to the `n`-skeleton. -/
+/-- The map of cellular chain groups induced by {lean}`η` is the change of coefficients along the
+restriction of {lean}`η` to the {lean}`n`-skeleton. -/
 lemma twistedCellularChainGroupCoefficientMap_def (η : L ⟶ K) (n : ℕ) :
     twistedCellularChainGroupCoefficientMap C η n =
       (skeletonPair C n).twistedHomologyCoefficientMap (skeletonSystemMap C η (n + 1)) n :=
@@ -140,10 +146,10 @@ lemma twistedCellularDifferential_naturality_coefficient (η : L ⟶ K) (n : ℕ
     _ = _ := congrArg (· ≫ _) hδ
     _ = _ := Category.assoc _ _ _
 
-/-- The map of cellular chain complexes with local coefficients induced by a morphism `η : L ⟶ K`
-of local coefficient systems on `C`: in degree `n` it is the map
-`Hₙ(Xⁿ, Xⁿ⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; K)` induced by `η`
-(`TauCeti.twistedCellularChainGroupCoefficientMap`). -/
+/-- The map of cellular chain complexes with local coefficients induced by a morphism
+$`\eta : L \longrightarrow K` of local coefficient systems on {lean}`C`: in degree $`n` it is the
+map $`H_n(X^n, X^{n-1}; L) \longrightarrow H_n(X^n, X^{n-1}; K)` induced by {lean}`η`
+({name}`TauCeti.twistedCellularChainGroupCoefficientMap`). -/
 def twistedCellularChainComplexCoefficientMap (η : L ⟶ K) :
     twistedCellularChainComplex C L ⟶ twistedCellularChainComplex C K where
   f n := eqToHom (twistedCellularChainComplex_X C L n) ≫
@@ -155,9 +161,9 @@ def twistedCellularChainComplexCoefficientMap (η : L ⟶ K) :
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rw [twistedCellularDifferential_naturality_coefficient_assoc]
 
-/-- In degree `n`, the map of cellular chain complexes induced by `η` is the map of cellular chain
-groups `TauCeti.twistedCellularChainGroupCoefficientMap`, transported across
-`TauCeti.twistedCellularChainComplex_X`. -/
+/-- In degree {lean}`n`, the map of cellular chain complexes induced by {lean}`η` is the map of
+cellular chain groups {name}`TauCeti.twistedCellularChainGroupCoefficientMap`, transported across
+{name}`TauCeti.twistedCellularChainComplex_X`. -/
 @[simp]
 lemma twistedCellularChainComplexCoefficientMap_f (η : L ⟶ K) (n : ℕ) :
     (twistedCellularChainComplexCoefficientMap C η).f n =
@@ -205,7 +211,8 @@ lemma twistedCellularChainComplexCoefficientMap_comp (η : L ⟶ K) (θ : K ⟶ 
   ext n : 1
   simp
 
-/-- The map `Hₙ(Xⁿ, X⁻¹; L) ⟶ Hₙ(Xⁿ, Xⁿ⁻¹; L)` is natural in the local coefficient system. -/
+/-- The map $`H_n(X^n, X^{-1}; L) \longrightarrow H_n(X^n, X^{n-1}; L)` is natural in the local
+coefficient system. -/
 @[reassoc]
 lemma twistedCellularCyclesι_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     twistedCellularCyclesι C L n ≫ twistedCellularChainGroupCoefficientMap C η n =
@@ -222,8 +229,8 @@ lemma twistedCellularCyclesι_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     exact (skeletonBaseTriple C n).twistedHomologyTotalToOuter_naturality_coefficient
       (skeletonSystem C L (n + 1 + 1)) (skeletonSystemMap C η (n + 1 + 1)) (n + 1)
 
-/-- The identification `TauCeti.twistedCellularCyclesIso` of the cellular cycles with
-`Hₙ(Xⁿ, X⁻¹; L)` is natural in the local coefficient system. -/
+/-- The identification {name}`TauCeti.twistedCellularCyclesIso` of the cellular cycles with
+$`H_n(X^n, X^{-1}; L)` is natural in the local coefficient system. -/
 @[reassoc]
 lemma twistedCellularCyclesIso_hom_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     HomologicalComplex.cyclesMap (twistedCellularChainComplexCoefficientMap C η) n ≫
@@ -241,9 +248,9 @@ lemma twistedCellularCyclesIso_hom_naturality_coefficient (η : L ⟶ K) (n : �
     ← twistedCellularCyclesι_naturality_coefficient_assoc, ← hi L]
   simp
 
-/-- Restricting a morphism of local coefficient systems to the `m`-skeleton commutes with the
-identification `TauCeti.skeletonSystem_eq_pullback` of the restricted systems with pullbacks along
-the inclusion of the `m`-skeleton as a map of pairs. -/
+/-- Restricting a morphism of local coefficient systems to the {lean}`m`-skeleton commutes with the
+identification {name}`TauCeti.skeletonSystem_eq_pullback` of the restricted systems with pullbacks
+along the inclusion of the {lean}`m`-skeleton as a map of pairs. -/
 private lemma skeletonSystemMap_comp_eqToHom (η : L ⟶ K) (m : ℕ) :
     skeletonSystemMap C η (m + 1) ≫ eqToHom (skeletonSystem_eq_pullback C K m) =
       eqToHom (skeletonSystem_eq_pullback C L m) ≫
@@ -261,8 +268,8 @@ private lemma skeletonSystemMap_comp_eqToHom (η : L ⟶ K) (m : ℕ) :
     exact (Category.comp_id _).trans (Category.id_comp _).symm
   exact key _ (by rw [skeletonBasePairToComplex_fst]; rfl) _ _
 
-/-- The map `Hₖ(Xᵐ, X⁻¹; L) ⟶ Hₖ(C, X⁻¹; L)` induced by the inclusion of the `m`-skeleton is
-natural in the local coefficient system. -/
+/-- The map $`H_k(X^m, X^{-1}; L) \longrightarrow H_k(C, X^{-1}; L)` induced by the inclusion of the
+{lean}`m`-skeleton is natural in the local coefficient system. -/
 @[reassoc]
 lemma twistedHomologySkeletonBasePairToComplex_naturality_coefficient (η : L ⟶ K) (m k : ℕ) :
     (skeletonBasePair C m).twistedHomologyCoefficientMap (skeletonSystemMap C η (m + 1)) k ≫
@@ -280,10 +287,10 @@ lemma twistedHomologySkeletonBasePairToComplex_naturality_coefficient (η : L �
     _ = _ := Category.assoc _ _ _
     _ = _ := congrArg (_ ≫ ·) hmap.symm
 
-/-- **Naturality of the cellular–singular comparison with local coefficients**: under
-`TauCeti.twistedCellularSingularHomologyIso`, the map induced on cellular homology by a morphism
-`η : L ⟶ K` of local coefficient systems is the map it induces on the twisted relative singular
-homology `Hₙ(C, X⁻¹; -)` of the complex. -/
+/-- *Naturality of the cellular–singular comparison with local coefficients*: under
+{name}`TauCeti.twistedCellularSingularHomologyIso`, the map induced on cellular homology by a
+morphism $`\eta : L \longrightarrow K` of local coefficient systems is the map it induces on the
+twisted relative singular homology $`H_n(C, X^{-1}; -)` of the complex. -/
 @[reassoc]
 theorem twistedCellularSingularHomologyIso_hom_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     HomologicalComplex.homologyMap (twistedCellularChainComplexCoefficientMap C η) n ≫
@@ -307,11 +314,11 @@ instance isIso_twistedCellularChainComplexCoefficientMap (η : L ⟶ K) [IsIso �
     rw [← twistedCellularChainComplexCoefficientMap_comp, IsIso.inv_hom_id,
       twistedCellularChainComplexCoefficientMap_id]⟩
 
-/-- **The decomposition of the cellular chain group into fibres over the centres of the cells is
-natural in the local system**, in its inverse form: for a morphism `η : L ⟶ K` of local
-coefficient systems, the identifications `∐ⱼ L(χⱼ(0)) ≅ Hₙ(Xⁿ, Xⁿ⁻¹; L)` of
-`TauCeti.twistedCellularChainGroupIso` carry the components of `η` at the centres of the cells to
-the map of cellular chain groups induced by `η`. -/
+/-- *The decomposition of the cellular chain group into fibres over the centres of the cells is
+natural in the local system*, in its inverse form: for a morphism $`\eta : L \longrightarrow K` of
+local coefficient systems, the identifications $`\coprod_j L(\chi_j(0)) \cong H_n(X^n, X^{n-1}; L)`
+of {name}`TauCeti.twistedCellularChainGroupIso` carry the components of {lean}`η` at the centres of
+the cells to the map of cellular chain groups induced by {lean}`η`. -/
 @[reassoc]
 theorem twistedCellularChainGroupIso_inv_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     Limits.Sigma.map (fun j : cell C n ↦ η.app (FundamentalGroupoid.mk
@@ -351,11 +358,11 @@ theorem twistedCellularChainGroupIso_inv_naturality_coefficient (η : L ⟶ K) (
   exact (_ ≫= ((Category.assoc _ _ _).trans (_ ≫= ((Category.assoc _ _ _).trans
     (_ ≫= (Category.assoc _ _ _)))))).symm
 
-/-- **The decomposition of the cellular chain group into fibres over the centres of the cells is
-natural in the local system**: for a morphism `η : L ⟶ K` of local coefficient systems, the
-identifications `Hₙ(Xⁿ, Xⁿ⁻¹; L) ≅ ∐ⱼ L(χⱼ(0))` of `TauCeti.twistedCellularChainGroupIso` carry
-the map of cellular chain groups induced by `η` to the components of `η` at the centres of the
-cells. -/
+/-- *The decomposition of the cellular chain group into fibres over the centres of the cells is
+natural in the local system*: for a morphism $`\eta : L \longrightarrow K` of local coefficient
+systems, the identifications $`H_n(X^n, X^{n-1}; L) \cong \coprod_j L(\chi_j(0))` of
+{name}`TauCeti.twistedCellularChainGroupIso` carry the map of cellular chain groups induced by
+{lean}`η` to the components of {lean}`η` at the centres of the cells. -/
 @[reassoc]
 theorem twistedCellularChainGroupIso_hom_naturality_coefficient (η : L ⟶ K) (n : ℕ) :
     twistedCellularChainGroupCoefficientMap C η n ≫ (twistedCellularChainGroupIso C K n).hom =

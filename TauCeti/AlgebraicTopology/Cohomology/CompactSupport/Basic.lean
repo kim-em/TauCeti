@@ -12,60 +12,74 @@ public import TauCeti.Topology.Sets.Compacts
 
 import Mathlib.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular cohomology with compact supports
 
-For a space `X`, the relative singular cohomology groups `Hⁿ(X, X ∖ K)` of the pairs given by the
-complements of the compact subsets `K ⊆ X` form a diagram over the compact subsets ordered by
-inclusion: for `K ⊆ L` the identity of `X` is a map of pairs `(X, X ∖ L) ⟶ (X, X ∖ K)`, inducing
-`Hⁿ(X, X ∖ K) ⟶ Hⁿ(X, X ∖ L)`. Its colimit is the singular cohomology with compact supports
-`Hⁿ_c(X) = colim_K Hⁿ(X, X ∖ K)` (`TopCat.compactSupportCohomology`). The compact subsets are
-directed (the union of two compact sets is compact), so this is a filtered colimit of modules:
-every class with compact support comes from some `Hⁿ(X, X ∖ K)`, and a class of `Hⁿ(X, X ∖ K)`
-dies in `Hⁿ_c(X)` exactly when it dies in some `Hⁿ(X, X ∖ L)` with `K ⊆ L`.
+For a space $`X`, the relative singular cohomology groups $`H^n(X, X \setminus K)` of the pairs
+given by the complements of the compact subsets $`K \subseteq X` form a diagram over the compact
+subsets ordered by inclusion: for $`K \subseteq L` the identity of $`X` is a map of pairs
+$`(X, X \setminus L) \longrightarrow (X, X \setminus K)`, inducing
+$`H^n(X, X \setminus K) \longrightarrow H^n(X, X \setminus L)`. Its colimit is the singular
+cohomology with compact supports $`H^n_c(X) = \operatorname{colim}_K H^n(X, X \setminus K)`
+({forward}`TopCat.compactSupportCohomology`). The compact subsets are directed (the union of two
+compact sets is compact), so this is a filtered colimit of modules: every class with compact support
+comes from some $`H^n(X, X \setminus K)`, and a class of $`H^n(X, X \setminus K)` dies in
+$`H^n_c(X)` exactly when it dies in some $`H^n(X, X \setminus L)` with $`K \subseteq L`.
 
-This is the source of the duality map of an oriented manifold `M` of dimension `m`: capping with
-the fundamental classes `μ_K ∈ Hₘ(M, M ∖ K)` of the compact subsets of `M` is compatible with the
-maps of the diagram, so induces `Hⁿ_c(M) ⟶ H_{m-n}(M)`, which Poincaré duality asserts is an
-isomorphism. For compact `X` the whole space is the largest compact subset, so `Hⁿ_c(X)` is the
-ordinary singular cohomology `Hⁿ(X)` (`TopCat.compactSupportCohomologyIsoOfCompactSpace`).
+This is the source of the duality map of an oriented manifold $`M` of dimension $`m`: capping with
+the fundamental classes $`\mu_K \in H_m(M, M \setminus K)` of the compact subsets of $`M` is
+compatible with the maps of the diagram, so induces $`H^n_c(M) \longrightarrow H_{m-n}(M)`, which
+Poincaré duality asserts is an isomorphism. For compact $`X` the whole space is the largest compact
+subset, so $`H^n_c(X)` is the ordinary singular cohomology $`H^n(X)`
+({forward}`TopCat.compactSupportCohomologyIsoOfCompactSpace`).
 
-A proper map `f : X ⟶ Y` pulls compact sets back to compact sets, and a class of `Hⁿ(Y, Y ∖ K)`
-back to a class of `Hⁿ(X, X ∖ f⁻¹(K))`, so cohomology with compact supports is contravariant
-along proper maps (`TopCat.compactSupportCohomologyMap`).
+A proper map $`f : X \longrightarrow Y` pulls compact sets back to compact sets, and a class of
+$`H^n(Y, Y \setminus K)` back to a class of $`H^n(X, X \setminus f^{-1}(K))`, so cohomology with
+compact supports is contravariant along proper maps ({forward}`TopCat.compactSupportCohomologyMap`).
 
 ## Main definitions and results
 
-* `TopCat.complCompactsPair`: the pairs `(X, X ∖ K)`, as a functor `Compacts X ⥤ TopPairᵒᵖ`.
-* `TopCat.compactSupportCohomology`: singular cohomology with compact supports `Hⁿ_c(X)`, with
-  the maps `TopCat.compactSupportCohomologyι : Hⁿ(X, X ∖ K) ⟶ Hⁿ_c(X)`, the extensionality lemma
-  `TopCat.compactSupportCohomology_hom_ext` and the maps out of it
-  `TopCat.compactSupportCohomologyDesc`.
-* `TopCat.exists_compactSupportCohomologyι_eq` and `TopCat.compactSupportCohomologyι_eq_zero_iff`:
-  the description of the elements of the filtered colimit.
-* `TopCat.isIso_compactSupportCohomologyι_of_forall_exists`: `Hⁿ(X, X ∖ K) ≅ Hⁿ_c(X)` when every
-  compact set lies in a compact `K' ⊇ K` with `Hⁿ(X, X ∖ K) ≅ Hⁿ(X, X ∖ K')` by restriction.
-* `TopCat.compactSupportCohomologyIsoOfCompactSpace`: `Hⁿ_c(X) ≅ Hⁿ(X)` for compact `X`, and
-  `TopCat.isZero_compactSupportCohomology_of_isEmpty`: `Hⁿ_c(∅) = 0`.
-* `TopCat.compactSupportCohomologyMap`: the pullback `f^* : Hⁿ_c(Y) ⟶ Hⁿ_c(X)` along a proper map,
-  with `TopCat.compactSupportCohomologyMap_id` and `TopCat.compactSupportCohomologyMap_comp`.
+* {forward}`TopCat.complCompactsPair`: the pairs $`(X, X \setminus K)`, as a functor
+  $`\operatorname{Compacts}(X) \longrightarrow \operatorname{TopPair}^{\mathrm{op}}`.
+* {forward}`TopCat.compactSupportCohomology`: singular cohomology with compact supports $`H^n_c(X)`,
+  with the maps {forward}`TopCat.compactSupportCohomologyι`
+  $`H^n(X, X \setminus K) \longrightarrow H^n_c(X)`, the extensionality lemma
+  {forward}`TopCat.compactSupportCohomology_hom_ext` and the maps out of it
+  {forward}`TopCat.compactSupportCohomologyDesc`.
+* {forward}`TopCat.exists_compactSupportCohomologyι_eq` and
+  {forward}`TopCat.compactSupportCohomologyι_eq_zero_iff`: the description of the elements of the
+  filtered colimit.
+* {forward}`TopCat.isIso_compactSupportCohomologyι_of_forall_exists`:
+  $`H^n(X, X \setminus K) \cong H^n_c(X)` when every compact set lies in a compact $`K' \supseteq K`
+  with $`H^n(X, X \setminus K) \cong H^n(X, X \setminus K')` by restriction.
+* {forward}`TopCat.compactSupportCohomologyIsoOfCompactSpace`: $`H^n_c(X) \cong H^n(X)` for compact
+  $`X`, and {forward}`TopCat.isZero_compactSupportCohomology_of_isEmpty`: $`H^n_c(\emptyset) = 0`.
+* {forward}`TopCat.compactSupportCohomologyMap`: the pullback
+  $`f^* : H^n_c(Y) \longrightarrow H^n_c(X)` along a proper map, with
+  {forward}`TopCat.compactSupportCohomologyMap_id` and
+  {forward}`TopCat.compactSupportCohomologyMap_comp`.
 
-* `TopCat.compactSupportCohomologyCoefficientMap`: change of cochain coefficients, induced by
-  `TopCat.compactSupportCohomologyDiagramCoefficientMap` and compatible with proper pullback.
+* {forward}`TopCat.compactSupportCohomologyCoefficientMap`: change of cochain coefficients, induced
+  by {forward}`TopCat.compactSupportCohomologyDiagramCoefficientMap` and compatible with proper
+  pullback.
 
 ## Implementation notes
 
-The space `X : TopCat.{v}`, the coefficient category `C` (with `Category.{v} C`) and the ring
-`k : Type v` share one universe: the compact subsets of `X` then index colimits that exist in
-`ModuleCat.{v} k`, and the forgetful functor of `ModuleCat.{v} k` preserves them, which is what
-the description of the elements uses.
+The space {forward_lean}`(X : TopCat.{v})`, the coefficient category $`C` (with
+{name}`CategoryTheory.Category` structure on $`C` in universe $`v`) and the ring
+{forward_lean}`(k : Type v)` share one universe: the compact subsets of $`X` then index colimits
+that exist in {forward_lean}`ModuleCat.{v} k`, and the forgetful functor of
+{forward_lean}`ModuleCat.{v} k` preserves them, which is what the description of the elements uses.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, cohomology with compact supports as the direct limit of the groups `Hⁿ(X, X ∖ K)`,
-  and the duality map `D_M : Hⁿ_c(M) ⟶ H_{m-n}(M)` of Theorem 3.35.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3,
+  cohomology with compact supports as the direct limit of the groups $`H^n(X, X \setminus K)`, and
+  the duality map $`D_M : H^n_c(M) \longrightarrow H_{m-n}(M)` of Theorem 3.35.
 -/
 
 public section
@@ -78,16 +92,18 @@ universe v u
 
 namespace TopCat
 
-/-! ### The pairs `(X, X ∖ K)` -/
+/-! ### The pairs $`(X, X \setminus K)` -/
 
-/-- For compact subsets `K ⊆ L` of `X`, the identity of `X` carries `X ∖ L` into `X ∖ K`. -/
+/-- For compact subsets $`K \subseteq L` of {lean}`X`, the identity of {lean}`X` carries
+$`X \setminus L` into $`X \setminus K`. -/
 lemma mapsTo_id_compl_compacts {X : TopCat.{v}} {K L : Compacts X} (h : K ≤ L) :
     Set.MapsTo (𝟙 X) (L : Set X)ᶜ (K : Set X)ᶜ := by
   simpa [Set.MapsTo] using fun _ hx hK ↦ hx (h hK)
 
-/-- The pairs `(X, X ∖ K)` for the compact subsets `K` of a space `X`, as a functor
-`Compacts X ⥤ TopPairᵒᵖ`: enlarging `K` shrinks `X ∖ K`, and the identity of `X` is a map of
-pairs `(X, X ∖ L) ⟶ (X, X ∖ K)` for `K ⊆ L`. -/
+/-- The pairs $`(X, X \setminus K)` for the compact subsets $`K` of a space {lean}`X`, as a functor
+{lean}`Compacts X ⥤ TopPairᵒᵖ`: enlarging $`K` shrinks $`X \setminus K`, and the identity of
+{lean}`X` is a map of pairs $`(X, X \setminus L) \longrightarrow (X, X \setminus K)` for
+$`K \subseteq L`. -/
 @[expose, simps]
 def complCompactsPair (X : TopCat.{v}) : Compacts X ⥤ TopPair.{v}ᵒᵖ where
   obj K := op (TopPair.ofSubset (K : Set X)ᶜ)
@@ -96,7 +112,8 @@ def complCompactsPair (X : TopCat.{v}) : Compacts X ⥤ TopPair.{v}ᵒᵖ where
   map_comp _ _ := Quiver.Hom.unop_inj
     (TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (Category.id_comp _)).symm
 
-/-- A proper map `f : X ⟶ Y` carries `X ∖ f⁻¹(K)` into `Y ∖ K`, for every compact `K ⊆ Y`. -/
+/-- A proper map $`f : X \longrightarrow Y` carries $`X \setminus f^{-1}(K)` into $`Y \setminus K`,
+for every compact $`K \subseteq Y`. -/
 lemma mapsTo_compl_compacts_properPreimage {X Y : TopCat.{v}} (f : X ⟶ Y) (hf : IsProperMap f)
     (K : Compacts Y) :
     Set.MapsTo f (Compacts.properPreimage hf K : Set X)ᶜ (K : Set Y)ᶜ :=
@@ -107,21 +124,23 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{v} C] [Abelian C] (X : To
 
 /-! ### Definition -/
 
-/-- The diagram `K ↦ Hⁿ(X, X ∖ K)` of relative singular cohomology groups over the compact subsets
-of `X`, along the maps induced by the identity of `X`. -/
+/-- The diagram $`K \mapsto H^n(X, X \setminus K)` of relative singular cohomology groups over the
+compact subsets of {lean}`X`, along the maps induced by the identity of {lean}`X`. -/
 abbrev compactSupportCohomologyDiagram (n : ℕ) : Compacts X ⥤ ModuleCat.{v} k :=
   X.complCompactsPair ⋙ TopPair.singularCohomologyFunctor R k M n
 
-/-- **Singular cohomology with compact supports**, `Hⁿ_c(X) = colim_K Hⁿ(X, X ∖ K)`, the colimit
-of the relative singular cohomology groups `Hⁿ(X, X ∖ K)` over the compact subsets `K` of `X`,
-directed by inclusion. -/
+/-- *Singular cohomology with compact supports*,
+$`H^n_c(X) = \operatorname{colim}_K H^n(X, X \setminus K)`, the colimit of the relative singular
+cohomology groups $`H^n(X, X \setminus K)` over the compact subsets $`K` of {lean}`X`, directed by
+inclusion. -/
 def compactSupportCohomology (n : ℕ) : ModuleCat.{v} k :=
   colimit (X.compactSupportCohomologyDiagram R k M n)
 
 variable {X R k M}
 
-/-- The map `Hⁿ(X, X ∖ K) ⟶ Hⁿ_c(X)` into singular cohomology with compact supports: a relative
-class vanishing on chains outside the compact set `K` is a class with compact support. -/
+/-- The map $`H^n(X, X \setminus K) \longrightarrow H^n_c(X)` into singular cohomology with compact
+supports: a relative class vanishing on chains outside the compact set {lean}`K` is a class with
+compact support. -/
 def compactSupportCohomologyι (n : ℕ) (K : Compacts X) :
     (TopPair.ofSubset (K : Set X)ᶜ).singularCohomology R k M n ⟶
       X.compactSupportCohomology R k M n :=
@@ -147,8 +166,9 @@ variable {N O : C} {n m l : ℕ}
   (f : X.compactSupportCohomologyDiagram R k M n ⟶ X.compactSupportCohomologyDiagram R k N m)
   (g : X.compactSupportCohomologyDiagram R k N m ⟶ X.compactSupportCohomologyDiagram R k O l)
 
-/-- Apply `colim.map` to a natural transformation of compact-support diagrams, with source
-and target expressed as `TopCat.compactSupportCohomology`. -/
+/-- Apply {name}`CategoryTheory.Functor.map` of {name}`CategoryTheory.Limits.colim` to a natural
+transformation of compact-support diagrams, with source and target expressed as
+{name}`TopCat.compactSupportCohomology`. -/
 def compactSupportCohomologyMapOfNatTrans :
     X.compactSupportCohomology R k M n ⟶ X.compactSupportCohomology R k N m :=
   colim.map f
@@ -192,7 +212,8 @@ end DiagramMap
 /-! ### Change of cochain coefficients -/
 
 variable (X R k) in
-/-- The coefficient morphism `f` acts naturally on the compact-support diagram in degree `n`. -/
+/-- The coefficient morphism {lean}`f` acts naturally on the compact-support diagram in degree
+{lean}`n`. -/
 def compactSupportCohomologyDiagramCoefficientMap {M N : C} (f : M ⟶ N) (n : ℕ) :
     X.compactSupportCohomologyDiagram R k M n ⟶ X.compactSupportCohomologyDiagram R k N n where
   app K := HomologicalComplex.homologyMap
@@ -210,8 +231,8 @@ lemma compactSupportCohomologyDiagramCoefficientMap_app {N : C} (f : M ⟶ N) (n
   (rfl)
 
 variable (X R k) in
-/-- A coefficient morphism `f : M ⟶ N` induces a map on degree-`n` singular cohomology
-with compact supports, by functoriality of the colimit over compact supports. -/
+/-- A coefficient morphism $`f : M \longrightarrow N` induces a map on degree-{lean}`n` singular
+cohomology with compact supports, by functoriality of the colimit over compact supports. -/
 def compactSupportCohomologyCoefficientMap {M N : C} (f : M ⟶ N) (n : ℕ) :
     X.compactSupportCohomology R k M n ⟶ X.compactSupportCohomology R k N n :=
   compactSupportCohomologyMapOfNatTrans (X.compactSupportCohomologyDiagramCoefficientMap R k f n)
@@ -224,8 +245,8 @@ lemma compactSupportCohomologyMapOfNatTrans_coefficient {N : C} (f : M ⟶ N) (n
       X.compactSupportCohomologyCoefficientMap R k f n :=
   (rfl)
 
-/-- The supported coefficient map on the `K`-stage is induced by the cochain map for `f` on
-`(X, X ∖ K)`. -/
+/-- The supported coefficient map on the {lean}`K`-stage is induced by the cochain map for {lean}`f`
+on $`(X, X \setminus K)`. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyι_compactSupportCohomologyCoefficientMap {M N : C}
     (f : M ⟶ N) (n : ℕ) (K : Compacts X) :
@@ -267,8 +288,8 @@ lemma compactSupportCohomologyCoefficientMap_comp {N O : C} (f : M ⟶ N) (g : N
     compactSupportCohomologyMapOfNatTrans_coefficient] using
     congrArg compactSupportCohomologyMapOfNatTrans h
 
-/-- Restricting from `X ∖ K` to `X ∖ L` and then to `X ∖ N` is the restriction from `X ∖ K` to
-`X ∖ N`. -/
+/-- Restricting from $`X \setminus K` to $`X \setminus L` and then to $`X \setminus N` is the
+restriction from $`X \setminus K` to $`X \setminus N`. -/
 @[reassoc]
 lemma singularCohomologyMap_ofSubsetMap_id_trans {K L N : Compacts X} (h₁ : K ≤ L) (h₂ : L ≤ N)
     (n : ℕ) :
@@ -279,15 +300,16 @@ lemma singularCohomologyMap_ofSubsetMap_id_trans {K L N : Compacts X} (h₁ : K 
       (TopPair.ofSubsetMap (𝟙 X) (mapsTo_id_compl_compacts (h₁.trans h₂))) n :=
   ((X.compactSupportCohomologyDiagram R k M n).map_comp (homOfLE h₁) (homOfLE h₂)).symm
 
-/-- Two maps out of cohomology with compact supports agree if they agree on each `Hⁿ(X, X ∖ K)`. -/
+/-- Two maps out of cohomology with compact supports agree if they agree on each
+$`H^n(X, X \setminus K)`. -/
 @[ext]
 lemma compactSupportCohomology_hom_ext {n : ℕ} {N : ModuleCat.{v} k}
     {f g : X.compactSupportCohomology R k M n ⟶ N}
     (h : ∀ K, compactSupportCohomologyι n K ≫ f = compactSupportCohomologyι n K ≫ g) : f = g :=
   colimit.hom_ext h
 
-/-- A map out of cohomology with compact supports, from maps out of the groups `Hⁿ(X, X ∖ K)`
-that are compatible with enlarging `K`. -/
+/-- A map out of cohomology with compact supports, from maps out of the groups
+$`H^n(X, X \setminus K)` that are compatible with enlarging $`K`. -/
 def compactSupportCohomologyDesc {n : ℕ} {N : ModuleCat.{v} k}
     (f : ∀ K : Compacts X, (TopPair.ofSubset (K : Set X)ᶜ).singularCohomology R k M n ⟶ N)
     (hf : ∀ (K L : Compacts X) (h : K ≤ L),
@@ -310,8 +332,8 @@ lemma compactSupportCohomologyι_desc {n : ℕ} {N : ModuleCat.{v} k}
 
 /-! ### Elements -/
 
-/-- Every class with compact support comes from `Hⁿ(X, X ∖ K)` for some compact `K` containing a
-given compact set. -/
+/-- Every class with compact support comes from $`H^n(X, X \setminus K)` for some compact $`K`
+containing a given compact set. -/
 lemma exists_compactSupportCohomologyι_eq {n : ℕ} (x : X.compactSupportCohomology R k M n)
     (K₀ : Compacts X) :
     ∃ (K : Compacts X) (_ : K₀ ≤ K)
@@ -320,8 +342,8 @@ lemma exists_compactSupportCohomologyι_eq {n : ℕ} (x : X.compactSupportCohomo
   obtain ⟨K, h, y, hy⟩ := Concrete.exists_hom_ι_eq_of_isColimit _ (colimit.isColimit _) x K₀
   exact ⟨K, h.le, y, by rw [compactSupportCohomologyι_def]; exact hy⟩
 
-/-- A class of `Hⁿ(X, X ∖ K)` has zero image with compact supports exactly when it restricts to
-zero in `Hⁿ(X, X ∖ L)` for some compact `L ⊇ K`. -/
+/-- A class of $`H^n(X, X \setminus K)` has zero image with compact supports exactly when it
+restricts to zero in $`H^n(X, X \setminus L)` for some compact $`L \supseteq K`. -/
 lemma compactSupportCohomologyι_eq_zero_iff {n : ℕ} {K : Compacts X}
     (y : (TopPair.ofSubset (K : Set X)ᶜ).singularCohomology R k M n) :
     compactSupportCohomologyι n K y = 0 ↔ ∃ (L : Compacts X) (h : K ≤ L),
@@ -336,10 +358,12 @@ lemma compactSupportCohomologyι_eq_zero_iff {n : ℕ} {K : Compacts X}
   · rintro ⟨L, h, hL⟩
     rw [← singularCohomologyMap_comp_compactSupportCohomologyι_apply n h, hL, map_zero]
 
-/-- **Cohomology with compact supports attained along one compact set.** If every compact set lies
-in a compact `K' ⊇ K` for which the restriction `Hⁿ(X, X ∖ K) ⟶ Hⁿ(X, X ∖ K')` is an isomorphism,
-then `Hⁿ(X, X ∖ K) ⟶ Hⁿ_c(X)` is an isomorphism. For instance, for a compact manifold with
-collared boundary, the complement of an open collar is such a compact subset of the interior. -/
+/-- *Cohomology with compact supports attained along one compact set.* If every compact set lies in
+a compact $`K' \supseteq K` for which the restriction
+$`H^n(X, X \setminus K) \longrightarrow H^n(X, X \setminus K')` is an isomorphism, then
+$`H^n(X, X \setminus K) \longrightarrow H^n_c(X)` is an isomorphism. For instance, for a compact
+manifold with collared boundary, the complement of an open collar is such a compact subset of the
+interior. -/
 lemma isIso_compactSupportCohomologyι_of_forall_exists {n : ℕ} {K : Compacts X}
     (h : ∀ L : Compacts X, ∃ (K' : Compacts X) (hKK' : K ≤ K'), L ≤ K' ∧
       IsIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := M)
@@ -372,8 +396,8 @@ lemma isIso_compactSupportCohomologyι_of_forall_exists {n : ℕ} {K : Compacts 
 
 /-! ### Compact spaces -/
 
-/-- For a compact space `X`, the map `Hⁿ(X, ∅) ⟶ Hⁿ_c(X)` from the cohomology relative to the
-complement of the largest compact set is an isomorphism. -/
+/-- For a compact space {lean}`X`, the map $`H^n(X, \emptyset) \longrightarrow H^n_c(X)` from the
+cohomology relative to the complement of the largest compact set is an isomorphism. -/
 instance isIso_compactSupportCohomologyι_top [CompactSpace X] (n : ℕ) :
     IsIso (compactSupportCohomologyι (R := R) (k := k) (M := M) (X := X) n ⊤) :=
   isIso_ι_of_isTerminal isTerminalTop _
@@ -384,7 +408,7 @@ instance isEmpty_complCompactsPair_top_snd [CompactSpace X] :
   Set.isEmpty_coe_sort.2 (by simp)
 
 /-- For a compact space, singular cohomology with compact supports is singular cohomology:
-`Hⁿ_c(X) ≅ Hⁿ(X, ∅) ≅ Hⁿ(X)`. -/
+$`H^n_c(X) \cong H^n(X, \emptyset) \cong H^n(X)`. -/
 def compactSupportCohomologyIsoOfCompactSpace [CompactSpace X] (n : ℕ) :
     X.compactSupportCohomology R k M n ≅ X.singularCohomology R k M n :=
   (asIso (compactSupportCohomologyι n ⊤)).symm ≪≫
@@ -404,7 +428,8 @@ lemma compactSupportCohomologyι_compactSupportCohomologyIsoOfCompactSpace_hom [
   rfl
 
 variable (R k M) in
-/-- The empty space has no cohomology with compact supports: `Hⁿ_c(∅) ≅ Hⁿ(∅, ∅) = 0`. -/
+/-- The empty space has no cohomology with compact supports:
+$`H^n_c(\emptyset) \cong H^n(\emptyset, \emptyset) = 0`. -/
 lemma isZero_compactSupportCohomology_of_isEmpty [IsEmpty X] (n : ℕ) :
     IsZero (X.compactSupportCohomology R k M n) :=
   (TopPair.isZero_singularCohomology_of_surjective_map _ R k M (fun x ↦ isEmptyElim (α := X) x)
@@ -414,8 +439,9 @@ lemma isZero_compactSupportCohomology_of_isEmpty [IsEmpty X] (n : ℕ) :
 
 variable {Y Z : TopCat.{v}}
 
-/-- The pullback `f^* : Hⁿ_c(Y) ⟶ Hⁿ_c(X)` along a proper map `f : X ⟶ Y`: a class of
-`Hⁿ(Y, Y ∖ K)` pulls back to a class of `Hⁿ(X, X ∖ f⁻¹(K))`, and `f⁻¹(K)` is compact. -/
+/-- The pullback $`f^* : H^n_c(Y) \longrightarrow H^n_c(X)` along a proper map
+$`f : X \longrightarrow Y`: a class of $`H^n(Y, Y \setminus K)` pulls back to a class of
+$`H^n(X, X \setminus f^{-1}(K))`, and $`f^{-1}(K)` is compact. -/
 def compactSupportCohomologyMap (f : X ⟶ Y) (hf : IsProperMap f) (n : ℕ) :
     Y.compactSupportCohomology R k M n ⟶ X.compactSupportCohomology R k M n :=
   compactSupportCohomologyDesc
@@ -452,7 +478,7 @@ lemma compactSupportCohomologyMap_id (n : ℕ)
   exact singularCohomologyMap_comp_compactSupportCohomologyι n (K := K)
     (L := Compacts.properPreimage h K) fun x hx ↦ by simpa using hx
 
-/-- Pullback along proper maps is contravariantly functorial: `(g ∘ f)^* = f^* ∘ g^*`. -/
+/-- Pullback along proper maps is contravariantly functorial: $`(g \circ f)^* = f^* \circ g^*`. -/
 @[reassoc]
 lemma compactSupportCohomologyMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsProperMap f)
     (hg : IsProperMap g) (n : ℕ) :
@@ -469,7 +495,7 @@ lemma compactSupportCohomologyMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsPrope
     TopPair.ofSubsetMap_comp_ofSubsetMap_eq _ _ (mapsTo_compl_compacts_properPreimage f hf _)
       (mapsTo_compl_compacts_properPreimage g hg K) (by simp)]
 
-/-- Change of coefficients commutes with pullback along a proper map `g`. -/
+/-- Change of coefficients commutes with pullback along a proper map {lean}`g`. -/
 @[reassoc]
 lemma compactSupportCohomologyCoefficientMap_naturality {N : C}
     (g : X ⟶ Y) (hg : IsProperMap g) (f : M ⟶ N) (n : ℕ) :

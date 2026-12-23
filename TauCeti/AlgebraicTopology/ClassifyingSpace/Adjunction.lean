@@ -8,51 +8,57 @@ module
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.HomotopyFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group is left adjoint to the classifying space
 
-Let `𝒞` be the full subcategory of the pointed homotopy category on the path-connected Hausdorff
-CW complexes, with an arbitrary base point
-(`TauCeti.PointedHomotopyCat.isPathConnectedCWComplex`). Milnor's classifying space lands in `𝒞`,
-so the classifying-space functor restricts to `TauCeti.classifyingSpaceCWFunctor : GrpCat ⥤ 𝒞`.
-The fundamental group, restricted to `𝒞`, is its left adjoint
-(`TauCeti.fundamentalGroupClassifyingSpaceAdjunction`): the hom-set bijection
-`(π₁(X, x) ⟶ G) ≃ (X ⟶ BG)` is the inverse of
-`TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`, which sends a pointed homotopy class to the
-homomorphism it induces, read through `π₁(BG) ≅ G`. The counit is the natural isomorphism
-`TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso` from `π₁ ∘ B` to the
-identity (`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_counit_app`).
+Let $`\mathcal{C}` be the full subcategory of the pointed homotopy category on the path-connected
+Hausdorff CW complexes, with an arbitrary base point
+({forward}`TauCeti.PointedHomotopyCat.isPathConnectedCWComplex`). Milnor's classifying space lands
+in $`\mathcal{C}`, so the classifying-space functor restricts to a functor
+{forward}`TauCeti.classifyingSpaceCWFunctor` from {name}`GrpCat` to $`\mathcal{C}`. The fundamental
+group, restricted to $`\mathcal{C}`, is its left adjoint
+({forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction`): the hom-set
+bijection $`(\pi_1(X, x) \longrightarrow G) \simeq (X \longrightarrow BG)` is the inverse
+of {name}`TauCeti.classifyingSpaceHomotopyFunctorHomEquiv`, which sends a pointed homotopy
+class to the homomorphism it induces, read through $`\pi_1(BG) \cong G`. The counit is the natural
+isomorphism {name}`TauCeti.classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso` from
+$`\pi_1 \circ B` to the identity
+({forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_counit_app`).
 
 The CW hypothesis on the source is needed: the Warsaw circle has trivial fundamental group but
-maps to the circle, a model of `B ℤ`, by a map that is not null-homotopic.
+maps to the circle, a model of $`B \mathbb{Z}`, by a map that is not null-homotopic.
 
 ## Main definitions
 
-* `TauCeti.PointedHomotopyCat.isPathConnectedCWComplex`: the path-connected Hausdorff CW complexes
-  in the pointed homotopy category.
-* `TauCeti.classifyingSpaceCWFunctor`: the classifying-space functor into them.
-* `TauCeti.fundamentalGroupCWFunctor`: the fundamental group on them.
-* `TauCeti.fundamentalGroupClassifyingSpaceAdjunction`: the adjunction `π₁ ⊣ B`.
-* `TauCeti.classifyingSpaceCWFunctorFullyFaithful`: as the counit is an isomorphism, `B` is fully
-  faithful, with the corresponding `Full` and `Faithful` instances.
+* {forward}`TauCeti.PointedHomotopyCat.isPathConnectedCWComplex`: the path-connected Hausdorff CW
+  complexes in the pointed homotopy category.
+* {forward}`TauCeti.classifyingSpaceCWFunctor`: the classifying-space functor into them.
+* {forward}`TauCeti.fundamentalGroupCWFunctor`: the fundamental group on them.
+* {forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction`: the adjunction $`\pi_1 \dashv B`.
+* {forward}`TauCeti.classifyingSpaceCWFunctorFullyFaithful`: as the counit is an isomorphism, $`B`
+  is fully faithful, with the corresponding {name}`CategoryTheory.Functor.Full` and
+  {name}`CategoryTheory.Functor.Faithful` instances.
 
 ## Main results
 
-* `TauCeti.PointedHomotopyCat.isPathConnectedCWComplex_iff`,
-  `TauCeti.PointedHomotopyCat.isPathConnectedCWComplex_of`: membership in the subcategory.
+* {forward}`TauCeti.PointedHomotopyCat.isPathConnectedCWComplex_iff`,
+  {forward}`TauCeti.PointedHomotopyCat.isPathConnectedCWComplex_of`: membership in the subcategory.
 
-* `TauCeti.fundamentalGroupClassifyingSpaceAdjunction_homEquiv_symm_apply`,
-  `TauCeti.fundamentalGroupClassifyingSpaceAdjunction_homEquiv_apply`: the hom-set bijection
-  sends a pointed homotopy class to the homomorphism it induces on fundamental groups.
-* `TauCeti.fundamentalGroupClassifyingSpaceAdjunction_unit_app`: the unit is the class
-  `X ⟶ B(π₁(X))` inducing the identity.
-* `TauCeti.fundamentalGroupClassifyingSpaceAdjunction_counit_app`: the counit is
-  `classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`.
+* {forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_homEquiv_symm_apply`,
+  {forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_homEquiv_apply`: the hom-set
+  bijection sends a pointed homotopy class to the homomorphism it induces on fundamental groups.
+* {forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_unit_app`: the unit is the class
+  $`X \longrightarrow B(\pi_1(X))` inducing the identity.
+* {forward}`TauCeti.fundamentalGroupClassifyingSpaceAdjunction_counit_app`: the counit is
+  {forward_lean (ns := TauCeti.PointedHomotopyCat)}`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.B, Proposition
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.B, Proposition
   1B.9.
 -/
 
@@ -80,7 +86,7 @@ theorem isPathConnectedCWComplex_iff {X : PointedHomotopyCat.{u}} :
         PathConnectedSpace X.as.carrier :=
   Iff.rfl
 
-/-- A path-connected Hausdorff CW complex lies in `isPathConnectedCWComplex`. -/
+/-- A path-connected Hausdorff CW complex lies in {name}`isPathConnectedCWComplex`. -/
 theorem isPathConnectedCWComplex_of {X : PointedHomotopyCat.{u}} [T2Space X.as.carrier]
     [Topology.CWComplex (Set.univ : Set X.as.carrier)] [PathConnectedSpace X.as.carrier] :
     isPathConnectedCWComplex X :=
@@ -93,8 +99,8 @@ instance (X : isPathConnectedCWComplex.{u}.FullSubcategory) :
     PathConnectedSpace X.obj.as.carrier :=
   (isPathConnectedCWComplex_iff.1 X.property).2.2
 
-/-- A CW structure on an object of `isPathConnectedCWComplex`, chosen from its property. It is a
-local instance only: the property records that a CW structure exists, not which one. -/
+/-- A CW structure on an object of {name}`isPathConnectedCWComplex`, chosen from its property. It is
+a local instance only: the property records that a CW structure exists, not which one. -/
 @[instance_reducible] private def cwComplex (X : isPathConnectedCWComplex.{u}.FullSubcategory) :
     Topology.CWComplex (Set.univ : Set X.obj.as.carrier) :=
   (isPathConnectedCWComplex_iff.1 X.property).2.1.some
@@ -144,9 +150,9 @@ theorem fundamentalGroupCWFunctor_map {X Y : isPathConnectedCWComplex.{u}.FullSu
     (f : X ⟶ Y) : fundamentalGroupCWFunctor.map f = fundamentalGroupFunctor.map f.hom :=
   rfl
 
-/-- The identification `π₁(BG) ≅ G` of
-`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`, typed for the objects of
-`classifyingSpaceCWFunctor` (definitionally `classifyingSpaceHomotopyFunctor.obj G`). -/
+/-- The identification $`\pi_1(BG) \cong G` of
+{name}`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`, typed for the objects of
+{name}`classifyingSpaceCWFunctor` (definitionally {lean}`classifyingSpaceHomotopyFunctor.obj G`). -/
 private def counitApp (G : GrpCat.{u}) :
     fundamentalGroupFunctor.obj (classifyingSpaceCWFunctor.obj G).obj ⟶ G :=
   classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso.hom.app G
@@ -156,9 +162,10 @@ private theorem map_comp_counitApp {G G' : GrpCat.{u}} (φ : G ⟶ G') :
       counitApp G ≫ φ :=
   classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso.hom.naturality φ
 
-/-- The bijection `(π₁(X) ⟶ G) ≃ (X ⟶ BG)` underlying the adjunction: the inverse of
-`classifyingSpaceHomotopyFunctorHomEquiv`, transported along the inclusion of the full
-subcategory. The object `X.obj` is `PointedHomotopyCat.quotient.obj X.obj.as` by definition. -/
+/-- The bijection $`(\pi_1(X) \longrightarrow G) \simeq (X \longrightarrow BG)` underlying the
+adjunction: the inverse of {name}`classifyingSpaceHomotopyFunctorHomEquiv`, transported along the
+inclusion of the full subcategory. The object {lean}`X.obj` is
+{lean}`PointedHomotopyCat.quotient.obj X.obj.as` by definition. -/
 private def homEquiv (X : isPathConnectedCWComplex.{u}.FullSubcategory) (G : GrpCat.{u}) :
     (fundamentalGroupCWFunctor.obj X ⟶ G) ≃ (X ⟶ classifyingSpaceCWFunctor.obj G) :=
   (classifyingSpaceHomotopyFunctorHomEquiv X.obj.as G).symm.trans
@@ -170,8 +177,9 @@ private theorem homEquiv_symm_apply (X : isPathConnectedCWComplex.{u}.FullSubcat
     (homEquiv X G).symm f = fundamentalGroupFunctor.map f.hom ≫ counitApp G :=
   classifyingSpaceHomotopyFunctorHomEquiv_apply X.obj.as G f.hom
 
-/-- **The fundamental group is left adjoint to the classifying space** on path-connected Hausdorff
-CW complexes: pointed homotopy classes `X ⟶ BG` correspond to homomorphisms `π₁(X) ⟶ G`. -/
+/-- *The fundamental group is left adjoint to the classifying space* on path-connected Hausdorff CW
+complexes: pointed homotopy classes $`X \longrightarrow BG` correspond to homomorphisms
+$`\pi_1(X) \longrightarrow G`. -/
 def fundamentalGroupClassifyingSpaceAdjunction :
     fundamentalGroupCWFunctor.{u} ⊣ classifyingSpaceCWFunctor.{u} :=
   Adjunction.mkOfHomEquiv
@@ -191,8 +199,9 @@ def fundamentalGroupClassifyingSpaceAdjunction :
         -- against `fundamentalGroupFunctor.obj X.obj`, equal by `fundamentalGroupCWFunctor_obj`.
         rfl }
 
-/-- The hom-set bijection of `fundamentalGroupClassifyingSpaceAdjunction` sends a pointed homotopy
-class `X ⟶ BG` to the homomorphism it induces, read through `π₁(BG) ≅ G`. -/
+/-- The hom-set bijection of {name}`fundamentalGroupClassifyingSpaceAdjunction` sends a pointed
+homotopy class $`X \longrightarrow BG` to the homomorphism it induces, read through
+$`\pi_1(BG) \cong G`. -/
 @[simp]
 theorem fundamentalGroupClassifyingSpaceAdjunction_homEquiv_symm_apply
     (X : isPathConnectedCWComplex.{u}.FullSubcategory) (G : GrpCat.{u})
@@ -203,10 +212,10 @@ theorem fundamentalGroupClassifyingSpaceAdjunction_homEquiv_symm_apply
   rw [fundamentalGroupClassifyingSpaceAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   exact homEquiv_symm_apply X G f
 
-/-- The hom-set bijection of `fundamentalGroupClassifyingSpaceAdjunction` sends a homomorphism
-`φ : π₁(X) ⟶ G` to the pointed homotopy class `X ⟶ BG` inducing `φ`, read through `π₁(BG) ≅ G`.
-It is stated without naming a CW structure on `X`, which `isPathConnectedCWComplex` only asserts
-to exist. -/
+/-- The hom-set bijection of {name}`fundamentalGroupClassifyingSpaceAdjunction` sends a homomorphism
+$`\varphi : \pi_1(X) \longrightarrow G` to the pointed homotopy class $`X \longrightarrow BG`
+inducing {lean}`φ`, read through $`\pi_1(BG) \cong G`. It is stated without naming a CW structure on
+{lean}`X`, which {name}`isPathConnectedCWComplex` only asserts to exist. -/
 theorem fundamentalGroupClassifyingSpaceAdjunction_homEquiv_apply
     (X : isPathConnectedCWComplex.{u}.FullSubcategory) (G : GrpCat.{u})
     (φ : fundamentalGroupCWFunctor.obj X ⟶ G) :
@@ -214,8 +223,9 @@ theorem fundamentalGroupClassifyingSpaceAdjunction_homEquiv_apply
         classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso.hom.app G = φ := by
   rw [← fundamentalGroupClassifyingSpaceAdjunction_homEquiv_symm_apply, Equiv.symm_apply_apply]
 
-/-- The unit of `fundamentalGroupClassifyingSpaceAdjunction` at `X` is the pointed homotopy class
-`X ⟶ B(π₁(X))` inducing the identity of `π₁(X)`, read through `π₁(B(π₁(X))) ≅ π₁(X)`. -/
+/-- The unit of {name}`fundamentalGroupClassifyingSpaceAdjunction` at {lean}`X` is the pointed
+homotopy class $`X \longrightarrow B(\pi_1(X))` inducing the identity of $`\pi_1(X)`, read through
+$`\pi_1(B(\pi_1(X))) \cong \pi_1(X)`. -/
 theorem fundamentalGroupClassifyingSpaceAdjunction_unit_app
     (X : isPathConnectedCWComplex.{u}.FullSubcategory) :
     fundamentalGroupFunctor.map (fundamentalGroupClassifyingSpaceAdjunction.unit.app X).hom ≫
@@ -226,8 +236,8 @@ theorem fundamentalGroupClassifyingSpaceAdjunction_unit_app
   -- `fundamentalGroupFunctor.obj X.obj` (`fundamentalGroupCWFunctor_obj`).
   rfl
 
-/-- The counit of `fundamentalGroupClassifyingSpaceAdjunction` is the identification
-`π₁(BG) ≅ G` of `classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`. -/
+/-- The counit of {name}`fundamentalGroupClassifyingSpaceAdjunction` is the identification
+$`\pi_1(BG) \cong G` of {name}`classifyingSpaceHomotopyFunctorCompFundamentalGroupFunctorIso`. -/
 @[simp]
 theorem fundamentalGroupClassifyingSpaceAdjunction_counit_app (G : GrpCat.{u}) :
     fundamentalGroupClassifyingSpaceAdjunction.counit.app G =
@@ -245,7 +255,8 @@ instance : IsIso fundamentalGroupClassifyingSpaceAdjunction.{u}.counit :=
   NatIso.isIso_of_isIso_app _
 
 /-- The classifying space is fully faithful as a functor into the path-connected Hausdorff CW
-complexes, since the counit of `fundamentalGroupClassifyingSpaceAdjunction` is an isomorphism. -/
+complexes, since the counit of {name}`fundamentalGroupClassifyingSpaceAdjunction` is an isomorphism.
+-/
 def classifyingSpaceCWFunctorFullyFaithful : classifyingSpaceCWFunctor.{u}.FullyFaithful :=
   fundamentalGroupClassifyingSpaceAdjunction.fullyFaithfulROfIsIsoCounit
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of the constant-coefficient comparison for singular cohomology
 
@@ -18,7 +20,7 @@ cohomology with local coefficients is specialized to ordinary cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.1.
 -/
 
 public section

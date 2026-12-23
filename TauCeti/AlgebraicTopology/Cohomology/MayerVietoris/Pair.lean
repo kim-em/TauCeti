@@ -10,89 +10,98 @@ public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of two pairs in singular cohomology
 
-Let `C ⊆ A` and `D ⊆ B` be subsets of a topological space `X`, with `A` and `B` open in `A ∪ B`
-and `C` and `D` open in `C ∪ D`, and write `Hⁿ(-)` for relative singular cohomology
-`Hⁿ(-; R, M)`, the cohomology of `Hom(C(-; R), M)`. This file constructs the Mayer–Vietoris long
-exact sequence of the pairs `(A, C)` and `(B, D)`,
-`⋯ ⟶ Hⁿ(A ∪ B, C ∪ D) ⟶ Hⁿ(A, C) ⊞ Hⁿ(B, D) ⟶ Hⁿ(A ∩ B, C ∩ D) ⟶ Hⁿ⁺¹(A ∪ B, C ∪ D) ⟶ ⋯`,
-whose first map is `(j_A^*, j_B^*)` and whose second map is `i_A^* - i_B^*`, the `i` and `j` being
-the maps of pairs induced by the inclusions. These are the maps dual to the maps `j_A + j_B` and
-`(i_A, -i_B)` of the sequence in singular homology (`TopCat.pairMayerVietorisδ`).
+Let $`C \subseteq A` and $`D \subseteq B` be subsets of a topological space $`X`, with $`A` and $`B`
+open in $`A \cup B` and $`C` and $`D` open in $`C \cup D`, and write $`H^n(-)` for relative singular
+cohomology $`H^n(-; R, M)`, the cohomology of $`\operatorname{Hom}(C(-; R), M)`. This file
+constructs the Mayer–Vietoris long exact sequence of the pairs $`(A, C)` and $`(B, D)`,
+$`\cdots \longrightarrow H^n(A \cup B, C \cup D) \longrightarrow H^n(A, C) \boxplus H^n(B, D) \longrightarrow H^n(A \cap B, C \cap D) \longrightarrow H^{n+1}(A \cup B, C \cup D) \longrightarrow \cdots`,
+whose first map is $`(j_A^*, j_B^*)` and whose second map is $`i_A^* - i_B^*`, the $`i` and $`j`
+being the maps of pairs induced by the inclusions. These are the maps dual to the maps $`j_A + j_B`
+and $`(i_A, -i_B)` of the sequence in singular homology ({name}`TopCat.pairMayerVietorisδ`).
 
-For the restrictions `(E|U, E₀|U)` and `(E|V, E₀|V)` of the Thom pair of a vector bundle to two
-open sets `U` and `V` of its base, this is the sequence which glues classes of the Thom pairs over
-`U` and over `V` that agree over `U ∩ V` to a class of the Thom pair over `U ∪ V`, as in the
-construction of the Thom class by induction over trivializing open sets.
+For the restrictions $`(E|U, E_0|U)` and $`(E|V, E_0|V)` of the Thom pair of a vector bundle to two
+open sets $`U` and $`V` of its base, this is the sequence which glues classes of the Thom pairs over
+$`U` and over $`V` that agree over $`U \cap V` to a class of the Thom pair over $`U \cup V`, as in
+the construction of the Thom class by induction over trivializing open sets.
 
-The construction dualizes the one in homology. For a commutative square of pairs of simplicial
-sets whose squares of subobjects and of ambient simplicial sets are pushouts and whose top map of
-ambient simplicial sets is a monomorphism, the relative Mayer–Vietoris short exact sequence of chain
+The construction dualizes the one in homology. For a commutative square of pairs of simplicial sets
+whose squares of subobjects and of ambient simplicial sets are pushouts and whose top map of ambient
+simplicial sets is a monomorphism, the relative Mayer–Vietoris short exact sequence of chain
 complexes is split in each degree: its last map has the section obtained from a section of the
 absolute sequence of the ambient simplicial sets, since relative chains are a retract of ambient
-chains (`SSetPair.isSplitEpi_mayerVietoris_g_f`). So applying `Hom(-, M)` keeps it short exact
-(`SSetPair.shortExact_mayerVietorisCochainShortComplex`), and its cohomology sequence is the long
-exact sequence `⋯ ⟶ Hⁿ(P₄) ⟶ Hⁿ(P₂) ⊞ Hⁿ(P₃) ⟶ Hⁿ(P₁) ⟶ Hⁿ⁺¹(P₄) ⟶ ⋯`. For the square of singular
-pairs of `(A ∩ B, C ∩ D)`, `(A, C)`, `(B, D)` and the singular simplices of `X` lying in `A` or in
-`B`, relative to those lying in `C` or in `D` (`TopCat.smallSingularPair`), the small-chain theorem
-identifies the cohomology of the last pair with `Hⁿ(A ∪ B, C ∪ D)`: a map of pairs of simplicial
-sets inducing quasi-isomorphisms on the cochains of both components induces one on relative
-cochains (`SSetPair.quasiIso_cochainComplexMap`).
+chains ({name}`SSetPair.isSplitEpi_mayerVietoris_g_f`). So applying $`\operatorname{Hom}(-, M)`
+keeps it short exact ({forward}`SSetPair.shortExact_mayerVietorisCochainShortComplex`), and its
+cohomology sequence is the long exact sequence
+$`\cdots \longrightarrow H^n(P_4) \longrightarrow H^n(P_2) \boxplus H^n(P_3) \longrightarrow H^n(P_1) \longrightarrow H^{n+1}(P_4) \longrightarrow \cdots`.
+For the square of singular pairs of $`(A \cap B, C \cap D)`, $`(A, C)`, $`(B, D)` and the singular
+simplices of $`X` lying in $`A` or in $`B`, relative to those lying in $`C` or in $`D`
+({name}`TopCat.smallSingularPair`), the small-chain theorem identifies the cohomology of the last
+pair with $`H^n(A \cup B, C \cup D)`: a map of pairs of simplicial sets inducing quasi-isomorphisms
+on the cochains of both components induces one on relative cochains
+({name}`SSetPair.quasiIso_cochainComplexMap`).
 
 ## Main definitions and results
 
-* `SSetPair.shortExact_mayerVietorisCochainShortComplex`: the relative cochain Mayer–Vietoris
-  sequence of a square of pairs of simplicial sets is short exact.
-* `SSetPair.mayerVietorisCochainToBiprod`, `SSetPair.mayerVietorisCochainFromBiprod` and
-  `SSetPair.mayerVietorisCochainδ`: the maps of its long exact cohomology sequence, exact by
-  `SSetPair.mayerVietorisCochain_exact₁`, `SSetPair.mayerVietorisCochain_exact₂` and
-  `SSetPair.mayerVietorisCochain_exact₃`.
-* `TopCat.singularCohomologyPairMayerVietorisToBiprod` and
-  `TopCat.singularCohomologyPairMayerVietorisFromBiprod`: the maps
-  `Hⁿ(A ∪ B, C ∪ D) ⟶ Hⁿ(A, C) ⊞ Hⁿ(B, D)` and `Hⁿ(A, C) ⊞ Hⁿ(B, D) ⟶ Hⁿ(A ∩ B, C ∩ D)`.
-* `TopCat.singularCohomologyPairMayerVietorisδ`: the connecting morphism
-  `Hⁿ(A ∩ B, C ∩ D) ⟶ Hᵐ(A ∪ B, C ∪ D)`, `n + 1 = m`.
-* `TopCat.singularCohomologyPairMayerVietoris_exact₁`,
-  `TopCat.singularCohomologyPairMayerVietoris_exact₂`,
-  `TopCat.singularCohomologyPairMayerVietoris_exact₃`: exactness at `Hᵐ(A ∪ B, C ∪ D)`, at
-  `Hⁿ(A, C) ⊞ Hⁿ(B, D)` and at `Hⁿ(A ∩ B, C ∩ D)`.
-* `TopCat.mono_singularCohomologyPairMayerVietorisToBiprod_zero`: injectivity at the degree-zero
-  endpoint.
-* `SSetPair.mayerVietorisCochainδ_naturality`: the relative cochain connecting morphism is natural
-  in maps of squares of pairs of simplicial sets.
-* `TopCat.singularCohomologyPairMayerVietorisδ_naturality`: the connecting morphism is natural in
-  maps `f : X ⟶ Y` carrying `A`, `B`, `C` and `D` into `A'`, `B'`, `C'` and `D'`, and
-  `TopCat.singularCohomologyPairMayerVietorisδ_naturality_of_subset` is the case of the inclusions
-  for `A ⊆ A'`, `B ⊆ B'`, `C ⊆ C'` and `D ⊆ D'` in `X`.
-* `SSetPair.mayerVietorisCochainδ_coefficient_naturality` and
-  `TopCat.singularCohomologyPairMayerVietorisδ_coefficient_naturality`: both connecting morphisms
-  are natural in the values `g : M ⟶ M'`, acting on cochains by postcomposition.
-* `TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion` and
-  `TopCat.isIso_homologyMap_cochainComplexMap_smallSingularSubcomplexPairToUnion`: for `U` and `V`
-  open in `U ∪ V`, the cochains of `X` relative to its singular simplices lying in `U` or in `V`
-  compute the cohomology of `(X, U ∪ V)`.
-* `TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquivalences` and
-  `TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_of_quasiIso`: the same for
-  any `U` and `V` whose small chains include into the chains of `U ∪ V` by a chain homotopy
-  equivalence, such as the preimages of two subcomplexes under a Serre fibration;
-  `TopCat.homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_of_eq` transports such an
-  equivalence from a subspace `W = U ∪ V`.
-* `SSetPair.mayerVietorisCochainδ_comp_homologyMap_cochainComplexπ`: the quotient maps from ambient
-  to relative chains carry the relative cochain Mayer–Vietoris connecting morphism of a square of
-  pairs of simplicial sets to the absolute one of its square of ambient simplicial sets.
-* `TopCat.singularCohomologyPairMayerVietorisδ_comp_singularCohomologyπ`: for an open cover of `X`
-  by `A` and `B`, the maps from relative to absolute cohomology carry the connecting morphism of
-  the Mayer–Vietoris sequence of the pairs `(A, C)` and `(B, D)` to the connecting morphism of the
-  cover `{A, B}`.
+* {forward}`SSetPair.shortExact_mayerVietorisCochainShortComplex`: the relative cochain
+  Mayer–Vietoris sequence of a square of pairs of simplicial sets is short exact.
+* {forward}`SSetPair.mayerVietorisCochainToBiprod`,
+  {forward}`SSetPair.mayerVietorisCochainFromBiprod` and {forward}`SSetPair.mayerVietorisCochainδ`:
+  the maps of its long exact cohomology sequence, exact by
+  {forward}`SSetPair.mayerVietorisCochain_exact₁`, {forward}`SSetPair.mayerVietorisCochain_exact₂`
+  and {forward}`SSetPair.mayerVietorisCochain_exact₃`.
+* {forward}`TopCat.singularCohomologyPairMayerVietorisToBiprod` and
+  {forward}`TopCat.singularCohomologyPairMayerVietorisFromBiprod`: the maps
+  $`H^n(A \cup B, C \cup D) \longrightarrow H^n(A, C) \boxplus H^n(B, D)` and
+  $`H^n(A, C) \boxplus H^n(B, D) \longrightarrow H^n(A \cap B, C \cap D)`.
+* {forward}`TopCat.singularCohomologyPairMayerVietorisδ`: the connecting morphism
+  $`H^n(A \cap B, C \cap D) \longrightarrow H^m(A \cup B, C \cup D)`, $`n + 1 = m`.
+* {forward}`TopCat.singularCohomologyPairMayerVietoris_exact₁`,
+  {forward}`TopCat.singularCohomologyPairMayerVietoris_exact₂`,
+  {forward}`TopCat.singularCohomologyPairMayerVietoris_exact₃`: exactness at
+  $`H^m(A \cup B, C \cup D)`, at $`H^n(A, C) \boxplus H^n(B, D)` and at $`H^n(A \cap B, C \cap D)`.
+* {forward}`TopCat.mono_singularCohomologyPairMayerVietorisToBiprod_zero`: injectivity at the
+  degree-zero endpoint.
+* {forward}`SSetPair.mayerVietorisCochainδ_naturality`: the relative cochain connecting morphism is
+  natural in maps of squares of pairs of simplicial sets.
+* {forward}`TopCat.singularCohomologyPairMayerVietorisδ_naturality`: the connecting morphism is
+  natural in maps $`f : X \longrightarrow Y` carrying $`A`, $`B`, $`C` and $`D` into $`A'`, $`B'`,
+  $`C'` and $`D'`, and {forward}`TopCat.singularCohomologyPairMayerVietorisδ_naturality_of_subset`
+  is the case of the inclusions for $`A \subseteq A'`, $`B \subseteq B'`, $`C \subseteq C'` and
+  $`D \subseteq D'` in $`X`.
+* {forward}`SSetPair.mayerVietorisCochainδ_coefficient_naturality` and
+  {forward}`TopCat.singularCohomologyPairMayerVietorisδ_coefficient_naturality`: both connecting
+  morphisms are natural in the values $`g : M \longrightarrow M'`, acting on cochains by
+  postcomposition.
+* {forward}`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion` and
+  {forward}`TopCat.isIso_homologyMap_cochainComplexMap_smallSingularSubcomplexPairToUnion`: for $`U`
+  and $`V` open in $`U \cup V`, the cochains of $`X` relative to its singular simplices lying in
+  $`U` or in $`V` compute the cohomology of $`(X, U \cup V)`.
+* {forward}`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquivalences`
+  and {forward}`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_of_quasiIso`:
+  the same for any $`U` and $`V` whose small chains include into the chains of $`U \cup V` by a
+  chain homotopy equivalence, such as the preimages of two subcomplexes under a Serre fibration;
+  {forward}`TopCat.homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_of_eq` transports
+  such an equivalence from a subspace $`W = U \cup V`.
+* {forward}`SSetPair.mayerVietorisCochainδ_comp_homologyMap_cochainComplexπ`: the quotient maps from
+  ambient to relative chains carry the relative cochain Mayer–Vietoris connecting morphism of a
+  square of pairs of simplicial sets to the absolute one of its square of ambient simplicial sets.
+* {forward}`TopCat.singularCohomologyPairMayerVietorisδ_comp_singularCohomologyπ`: for an open cover
+  of $`X` by $`A` and $`B`, the maps from relative to absolute cohomology carry the connecting
+  morphism of the Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` to the connecting
+  morphism of the cover $`\{A, B\}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, the Mayer–Vietoris sequences in cohomology, including the relative ones.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, where the cohomological sequence of two pairs over open sets of a base is
   used to construct the Thom class.
 -/
@@ -118,8 +127,9 @@ variable (R k M) {P₁ P₂ P₃ P₄ : SSetPair.{w}} {t : P₁ ⟶ P₂} {l : P
   {b : P₃ ⟶ P₄}
 
 /-- The relative cochain Mayer–Vietoris sequence
-`Hom(C(P₄), M) ⟶ Hom(C(P₂), M) ⊞ Hom(C(P₃), M) ⟶ Hom(C(P₁), M)` of a commutative square of pairs
-of simplicial sets, with first map `(r^*, b^*)` and second map `t^* - l^*`. -/
+$`\operatorname{Hom}(C(P_4), M) \longrightarrow \operatorname{Hom}(C(P_2), M) \boxplus \operatorname{Hom}(C(P_3), M) \longrightarrow \operatorname{Hom}(C(P_1), M)`
+of a commutative square of pairs of simplicial sets, with first map $`(r^*, b^*)` and second map
+$`t^* - l^*`. -/
 abbrev mayerVietorisCochainShortComplex (w : t ≫ r = l ≫ b) :
     ShortComplex (CochainComplex (ModuleCat.{v} k) ℕ) :=
   ShortComplex.mk
@@ -130,8 +140,8 @@ abbrev mayerVietorisCochainShortComplex (w : t ≫ r = l ≫ b) :
 /-! ### The maps of the sequence -/
 
 variable (r b) in
-/-- The first map `Hⁿ(P₄) ⟶ Hⁿ(P₂) ⊞ Hⁿ(P₃)` of the relative cochain Mayer–Vietoris sequence, with
-components `r^*` and `b^*`. -/
+/-- The first map $`H^n(P_4) \longrightarrow H^n(P_2) \boxplus H^n(P_3)` of the relative cochain
+Mayer–Vietoris sequence, with components $`r^*` and $`b^*`. -/
 def mayerVietorisCochainToBiprod (n : ℕ) :
     ((P₄.chainComplex R).linearYonedaObj k M).homology n ⟶
       ((P₂.chainComplex R).linearYonedaObj k M).homology n ⊞
@@ -152,8 +162,8 @@ lemma mayerVietorisCochainToBiprod_snd (n : ℕ) :
   biprod.lift_snd _ _
 
 variable (t l) in
-/-- The second map `Hⁿ(P₂) ⊞ Hⁿ(P₃) ⟶ Hⁿ(P₁)` of the relative cochain Mayer–Vietoris sequence,
-the difference `t^* - l^*`. -/
+/-- The second map $`H^n(P_2) \boxplus H^n(P_3) \longrightarrow H^n(P_1)` of the relative cochain
+Mayer–Vietoris sequence, the difference $`t^* - l^*`. -/
 def mayerVietorisCochainFromBiprod (n : ℕ) :
     ((P₂.chainComplex R).linearYonedaObj k M).homology n ⊞
         ((P₃.chainComplex R).linearYonedaObj k M).homology n ⟶
@@ -188,7 +198,7 @@ private lemma mayerVietorisCochainFromBiprod_eq (n : ℕ) :
 variable (sqL : IsPushout t.left l.left r.left b.left)
   (sqR : IsPushout t.right l.right r.right b.right) [Mono t.right]
 
-/-- **The relative cochain Mayer–Vietoris short exact sequence.** For a commutative square of
+/-- *The relative cochain Mayer–Vietoris short exact sequence.* For a commutative square of
 pairs of simplicial sets whose squares of subobjects and of ambient simplicial sets are pushouts
 and whose top map of ambient simplicial sets is a monomorphism (then so is the top map of
 subobjects), the relative cochain Mayer–Vietoris sequence is short exact. -/
@@ -227,8 +237,8 @@ lemma shortExact_mayerVietorisCochainShortComplex :
 
 /-! ### The long exact sequence -/
 
-/-- The relative cochain Mayer–Vietoris connecting morphism `Hⁿ(P₁) ⟶ Hᵐ(P₄)`, where
-`n + 1 = m`: the connecting morphism of the relative cochain Mayer–Vietoris short exact
+/-- The relative cochain Mayer–Vietoris connecting morphism $`H^n(P_1) \longrightarrow H^m(P_4)`,
+where $`n + 1 = m`: the connecting morphism of the relative cochain Mayer–Vietoris short exact
 sequence. -/
 def mayerVietorisCochainδ (n m : ℕ) (h : n + 1 = m := by lia) :
     ((P₁.chainComplex R).linearYonedaObj k M).homology n ⟶
@@ -255,13 +265,13 @@ lemma mayerVietorisCochainFromBiprod_δ (n m : ℕ) (h : n + 1 = m := by lia) :
   exact (shortExact_mayerVietorisCochainShortComplex R k M sqL sqR).biprod_desc_homologyMap_comp_δ
     n m _
 
-/-- **Exactness of the relative cochain Mayer–Vietoris sequence at `Hᵐ(P₄)`.** -/
+/-- *Exactness of the relative cochain Mayer–Vietoris sequence at $`H^m(P_4)`.* -/
 lemma mayerVietorisCochain_exact₁ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisCochainδ_toBiprod R k M sqL sqR n m h)).Exact :=
   (shortExact_mayerVietorisCochainShortComplex R k M sqL sqR).biprod_homology_exact₁ n m _
 
 include sqL sqR in
-/-- **Exactness of the relative cochain Mayer–Vietoris sequence at `Hⁿ(P₂) ⊞ Hⁿ(P₃)`.** -/
+/-- *Exactness of the relative cochain Mayer–Vietoris sequence at $`H^n(P_2) \boxplus H^n(P_3)`.* -/
 lemma mayerVietorisCochain_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (mayerVietorisCochainToBiprod_fromBiprod R k M
       (MorphismProperty.Arrow.Hom.ext sqL.w sqR.w) n)).Exact := by
@@ -269,7 +279,7 @@ lemma mayerVietorisCochain_exact₂ (n : ℕ) :
     using 2
   exacts [rfl, mayerVietorisCochainFromBiprod_eq R k M n]
 
-/-- **Exactness of the relative cochain Mayer–Vietoris sequence at `Hⁿ(P₁)`.** -/
+/-- *Exactness of the relative cochain Mayer–Vietoris sequence at $`H^n(P_1)`.* -/
 lemma mayerVietorisCochain_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (mayerVietorisCochainFromBiprod_δ R k M sqL sqR n m h)).Exact := by
   convert (shortExact_mayerVietorisCochainShortComplex R k M sqL sqR).biprod_homology_exact₃ n m
@@ -278,8 +288,8 @@ lemma mayerVietorisCochain_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
 
 include sqR in
 omit [Mono t.right] in
-/-- The map `H⁰(P₄) ⟶ H⁰(P₂) ⊞ H⁰(P₃)` at the start of the relative cochain Mayer–Vietoris
-sequence is a monomorphism. -/
+/-- The map $`H^0(P_4) \longrightarrow H^0(P_2) \boxplus H^0(P_3)` at the start of the relative
+cochain Mayer–Vietoris sequence is a monomorphism. -/
 lemma mono_mayerVietorisCochainToBiprod_zero :
     Mono (mayerVietorisCochainToBiprod R k M r b 0) := by
   have hepi := epi_biprod_desc_chainComplexMap R (r := r) (b := b) sqR
@@ -296,7 +306,7 @@ lemma mono_mayerVietorisCochainToBiprod_zero :
 variable {Q₁ Q₂ Q₃ Q₄ : SSetPair.{w}} {t' : Q₁ ⟶ Q₂} {l' : Q₁ ⟶ Q₃} {r' : Q₂ ⟶ Q₄}
   {b' : Q₃ ⟶ Q₄} (φ₁ : P₁ ⟶ Q₁) (φ₂ : P₂ ⟶ Q₂) (φ₃ : P₃ ⟶ Q₃) (φ₄ : P₄ ⟶ Q₄)
 
-/-- **Naturality of the relative cochain Mayer–Vietoris connecting morphism** in maps of squares
+/-- *Naturality of the relative cochain Mayer–Vietoris connecting morphism* in maps of squares
 of pairs. -/
 @[reassoc]
 lemma mayerVietorisCochainδ_naturality (sqL' : IsPushout t'.left l'.left r'.left b'.left)
@@ -316,9 +326,10 @@ lemma mayerVietorisCochainδ_naturality (sqL' : IsPushout t'.left l'.left r'.lef
       comm₂₃ := by apply biprod.hom_ext' <;> simp [← cochainComplexMap_comp, ht, hl] }
   exact HomologicalComplex.HomologySequence.δ_naturality ψ _ _ n m (by simpa)
 
-/-- **Naturality of the relative cochain Mayer–Vietoris connecting morphism in the values.** A
-morphism `g : M ⟶ M'`, acting on cochains by postcomposition, commutes with the connecting
-morphisms of the relative cochain Mayer–Vietoris sequences with values in `M` and in `M'`. -/
+/-- *Naturality of the relative cochain Mayer–Vietoris connecting morphism in the values.* A
+morphism $`g : M \longrightarrow M'`, acting on cochains by postcomposition, commutes with the
+connecting morphisms of the relative cochain Mayer–Vietoris sequences with values in {lean}`M` and
+in {lean}`M'`. -/
 @[reassoc]
 lemma mayerVietorisCochainδ_coefficient_naturality {M' : C} (g : M ⟶ M') (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -348,11 +359,12 @@ lemma mayerVietorisCochainδ_coefficient_naturality {M' : C} (g : M ⟶ M') (n m
 
 /-! ### Relative and absolute connecting morphisms -/
 
-/-- **The relative and absolute cochain Mayer–Vietoris connecting morphisms.** For a square of
-pairs of simplicial sets whose squares of subobjects and of ambient simplicial sets are pushouts
-with monomorphic top maps, the maps from relative to absolute cohomology induced by the quotient
-maps from ambient to relative chains carry the relative connecting morphism `Hⁿ(P₁) ⟶ Hᵐ(P₄)` to
-the absolute one of the square of ambient simplicial sets. -/
+/-- *The relative and absolute cochain Mayer–Vietoris connecting morphisms.* For a square of pairs
+of simplicial sets whose squares of subobjects and of ambient simplicial sets are pushouts with
+monomorphic top maps, the maps from relative to absolute cohomology induced by the quotient maps
+from ambient to relative chains carry the relative connecting morphism
+$`H^n(P_1) \longrightarrow H^m(P_4)` to the absolute one of the square of ambient simplicial sets.
+-/
 @[reassoc]
 lemma mayerVietorisCochainδ_comp_homologyMap_cochainComplexπ (n m : ℕ) (h : n + 1 = m := by lia) :
     mayerVietorisCochainδ R k M sqL sqR n m h ≫
@@ -379,9 +391,10 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 /-! ### The small-chain comparison on cochains -/
 
 /-- Transport of a chain homotopy equivalence of small chains along an equality of subspaces, from
-the preimages of `U` and `V` in a subspace `W` equal to `U ∪ V` to their traces on `U ∪ V`, the
-form taken by
-`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquivalences`. -/
+the preimages of {lean}`U` and {lean}`V` in a subspace {lean}`W` equal to $`U \cup V` to their
+traces on $`U \cup V`, the form taken by
+{forward}`TopCat.quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquivalences`.
+-/
 lemma homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_of_eq {U V W : Set X}
     (hW : W = U ∪ V)
     (h : HomologicalComplex.homotopyEquivalences _ _ (SSet.chainComplexMap
@@ -396,10 +409,10 @@ lemma homotopyEquivalences_chainComplexMap_smallSingularSubcomplex_ι_of_eq {U V
     fin_cases i <;> ext <;> simp
   rwa [hfam]
 
-/-- **Excisive couples compute the cohomology of their union.** If the inclusion into the singular
-chains of `U ∪ V` of the chains of its singular simplices lying in the trace of `U` or in the trace
-of `V` is a chain homotopy equivalence, then restricting cochains of `U ∪ V` to the singular
-simplices of `X` lying in `U` or in `V` is a quasi-isomorphism. -/
+/-- *Excisive couples compute the cohomology of their union.* If the inclusion into the singular
+chains of $`U \cup V` of the chains of its singular simplices lying in the trace of {lean}`U` or in
+the trace of {lean}`V` is a chain homotopy equivalence, then restricting cochains of $`U \cup V` to
+the singular simplices of {lean}`X` lying in {lean}`U` or in {lean}`V` is a quasi-isomorphism. -/
 lemma quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquivalences
     (U V : Set X)
     (h : HomologicalComplex.homotopyEquivalences _ _ (SSet.chainComplexMap
@@ -419,9 +432,9 @@ lemma quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion_of_homotopyEquiv
       by simp [← SSet.cochainComplexMap_comp]⟩
   exact quasiIso_of_comp_right _ (SSet.cochainComplexMap e.hom)
 
-/-- The singular simplices of `X` lying in `U` or in `V` compute the cohomology of `U ∪ V`, by the
-small-chain theorem for the cover of `U ∪ V` by `U` and `V`, which only needs to be open in
-`U ∪ V`. -/
+/-- The singular simplices of {lean}`X` lying in {lean}`U` or in {lean}`V` compute the cohomology of
+$`U \cup V`, by the small-chain theorem for the cover of $`U \cup V` by {lean}`U` and {lean}`V`,
+which only needs to be open in $`U \cup V`. -/
 lemma quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion (U V : Set X)
     (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V))) (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) :
     QuasiIso (SSet.cochainComplexMap (R := R) (k := k) (M := M)
@@ -437,9 +450,10 @@ lemma quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion (U V : Set X)
     U V ⟨TauCeti.smallSingularChainHomotopyEquiv R _ hcover hcov,
       TauCeti.smallSingularChainHomotopyEquiv_hom R _ hcover hcov⟩
 
-/-- The cohomology of `X` relative to its singular simplices lying in `U` or in `V` is that of
-`(X, U ∪ V)` as soon as the singular simplices of `X` lying in `U` or in `V` compute the cohomology
-of `U ∪ V`: the two pairs have the same ambient simplicial set. -/
+/-- The cohomology of {lean}`X` relative to its singular simplices lying in {lean}`U` or in
+{lean}`V` is that of $`(X, U \cup V)` as soon as the singular simplices of {lean}`X` lying in
+{lean}`U` or in {lean}`V` compute the cohomology of $`U \cup V`: the two pairs have the same ambient
+simplicial set. -/
 lemma quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_of_quasiIso (U V : Set X)
     (h : QuasiIso (SSet.cochainComplexMap (R := R) (k := k) (M := M)
       (smallSingularSubcomplexToUnion U V))) :
@@ -459,9 +473,9 @@ lemma quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_of_quasiIso 
     exact quasiIso_of_isIso _
   exact SSetPair.quasiIso_cochainComplexMap _
 
-/-- The cohomology of `X` relative to its singular simplices lying in `U` or in `V` is that of
-`(X, U ∪ V)`, by the small-chain theorem for the cover of `U ∪ V` by `U` and `V`, which only needs
-to be open in `U ∪ V`. -/
+/-- The cohomology of {lean}`X` relative to its singular simplices lying in {lean}`U` or in
+{lean}`V` is that of $`(X, U \cup V)`, by the small-chain theorem for the cover of $`U \cup V` by
+{lean}`U` and {lean}`V`, which only needs to be open in $`U \cup V`. -/
 lemma quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion (U V : Set X)
     (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V))) (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) :
     QuasiIso (SSetPair.cochainComplexMap (R := R) (k := k) (M := M)
@@ -469,8 +483,9 @@ lemma quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion (U V : Set X
   quasiIso_cochainComplexMap_smallSingularSubcomplexPairToUnion_of_quasiIso R k M U V
     (quasiIso_cochainComplexMap_smallSingularSubcomplexToUnion R k M U V hU hV)
 
-/-- For `U` and `V` open in `U ∪ V`, restricting cochains of `(X, U ∪ V)` to the chains of `X`
-relative to its singular simplices lying in `U` or in `V` is an isomorphism on cohomology. -/
+/-- For {lean}`U` and {lean}`V` open in $`U \cup V`, restricting cochains of $`(X, U \cup V)` to the
+chains of {lean}`X` relative to its singular simplices lying in {lean}`U` or in {lean}`V` is an
+isomorphism on cohomology. -/
 lemma isIso_homologyMap_cochainComplexMap_smallSingularSubcomplexPairToUnion (U V : Set X)
     (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V))) (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (n : ℕ) :
     IsIso (HomologicalComplex.homologyMap (SSetPair.cochainComplexMap (R := R) (k := k) (M := M)
@@ -484,9 +499,9 @@ variable {A B C D : Set X} (hCA : C ⊆ A) (hDB : D ⊆ B)
 
 attribute [local instance] TopPair.mono_toSSetPair_map_ofInclusionMap_inclusion_right
 
-/-- The first map `Hⁿ(A ∪ B, C ∪ D) ⟶ Hⁿ(A, C) ⊞ Hⁿ(B, D)` of the Mayer–Vietoris sequence of the
-pairs `(A, C)` and `(B, D)` in singular cohomology, with components the restrictions `j_A^*` and
-`j_B^*` along the maps of pairs induced by the inclusions. -/
+/-- The first map $`H^n(A \cup B, C \cup D) \longrightarrow H^n(A, C) \boxplus H^n(B, D)` of the
+Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` in singular cohomology, with components
+the restrictions $`j_A^*` and $`j_B^*` along the maps of pairs induced by the inclusions. -/
 def singularCohomologyPairMayerVietorisToBiprod (n : ℕ) :
     (TopPair.ofInclusion (Set.union_subset_union hCA hDB)).singularCohomology R k M n ⟶
       (TopPair.ofInclusion hCA).singularCohomology R k M n ⊞
@@ -511,9 +526,9 @@ lemma singularCohomologyPairMayerVietorisToBiprod_snd (n : ℕ) :
         (ContinuousMap.inclusion Set.subset_union_right) fun _ hx ↦ Set.subset_union_right hx) n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hⁿ(A, C) ⊞ Hⁿ(B, D) ⟶ Hⁿ(A ∩ B, C ∩ D)` of the Mayer–Vietoris sequence of the
-pairs `(A, C)` and `(B, D)` in singular cohomology, the difference `i_A^* - i_B^*` of the
-restrictions along the maps of pairs induced by the inclusions. -/
+/-- The second map $`H^n(A, C) \boxplus H^n(B, D) \longrightarrow H^n(A \cap B, C \cap D)` of the
+Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` in singular cohomology, the difference
+$`i_A^* - i_B^*` of the restrictions along the maps of pairs induced by the inclusions. -/
 def singularCohomologyPairMayerVietorisFromBiprod (n : ℕ) :
     (TopPair.ofInclusion hCA).singularCohomology R k M n ⊞
         (TopPair.ofInclusion hDB).singularCohomology R k M n ⟶
@@ -540,8 +555,8 @@ lemma inr_singularCohomologyPairMayerVietorisFromBiprod (n : ℕ) :
 
 /-! #### Comparison with the square of singular pairs -/
 
-/-- The cohomology of `TopCat.smallSingularPair hCA hDB` is identified with that of
-`(A ∪ B, C ∪ D)` by `TopCat.smallSingularPairToUnion`. -/
+/-- The cohomology of {lean}`TopCat.smallSingularPair hCA hDB` is identified with that of
+$`(A \cup B, C \cup D)` by {name}`TopCat.smallSingularPairToUnion`. -/
 lemma isIso_homologyMap_cochainComplexMap_smallSingularPairToUnion
     (hA : IsOpen ((↑) ⁻¹' A : Set ↥(A ∪ B))) (hB : IsOpen ((↑) ⁻¹' B : Set ↥(A ∪ B)))
     (hC : IsOpen ((↑) ⁻¹' C : Set ↥(C ∪ D))) (hD : IsOpen ((↑) ⁻¹' D : Set ↥(C ∪ D))) (n : ℕ) :
@@ -607,13 +622,14 @@ variable (hA : IsOpen ((↑) ⁻¹' A : Set ↥(A ∪ B)))
   (hB : IsOpen ((↑) ⁻¹' B : Set ↥(A ∪ B))) (hC : IsOpen ((↑) ⁻¹' C : Set ↥(C ∪ D)))
   (hD : IsOpen ((↑) ⁻¹' D : Set ↥(C ∪ D)))
 
-/-- The connecting morphism `Hⁿ(A ∩ B, C ∩ D) ⟶ Hᵐ(A ∪ B, C ∪ D)`, `n + 1 = m`, of the
-Mayer–Vietoris sequence of the pairs `(A, C)` and `(B, D)` in singular cohomology, for `A` and `B`
-open in `A ∪ B` and `C` and `D` open in `C ∪ D`. It is the connecting morphism of the relative
-cochain Mayer–Vietoris sequence of the singular pairs of `A ∩ B`, `A`, `B` and of the singular
-simplices of `X` lying in `A` or in `B` (relative to those lying in `C` or in `D`), followed by the
+/-- The connecting morphism $`H^n(A \cap B, C \cap D) \longrightarrow H^m(A \cup B, C \cup D)`,
+$`n + 1 = m`, of the Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` in singular
+cohomology, for {lean}`A` and {lean}`B` open in $`A \cup B` and {lean}`C` and {lean}`D` open in
+$`C \cup D`. It is the connecting morphism of the relative cochain Mayer–Vietoris sequence of the
+singular pairs of $`A \cap B`, {lean}`A`, {lean}`B` and of the singular simplices of {lean}`X` lying
+in {lean}`A` or in {lean}`B` (relative to those lying in {lean}`C` or in {lean}`D`), followed by the
 inverse of the small-chain isomorphism identifying the cohomology of the last of these with
-`Hᵐ(A ∪ B, C ∪ D)`. -/
+$`H^m(A \cup B, C \cup D)`. -/
 def singularCohomologyPairMayerVietorisδ (n m : ℕ) (h : n + 1 = m := by lia) :
     (TopPair.ofInclusion (Set.inter_subset_inter hCA hDB)).singularCohomology R k M n ⟶
       (TopPair.ofInclusion (Set.union_subset_union hCA hDB)).singularCohomology R k M m :=
@@ -623,10 +639,10 @@ def singularCohomologyPairMayerVietorisδ (n m : ℕ) (h : n + 1 = m := by lia) 
     inv (HomologicalComplex.homologyMap (SSetPair.cochainComplexMap (R := R) (k := k) (M := M)
       (smallSingularPairToUnion hCA hDB)) m)
 
-/-- Followed by restriction to the singular simplices lying in `A` or in `B`, the connecting
-morphism of the Mayer–Vietoris sequence of two pairs is the connecting morphism of the relative
-cochain Mayer–Vietoris sequence of the square of singular pairs. Since that restriction is an
-isomorphism on cohomology, this characterizes it. -/
+/-- Followed by restriction to the singular simplices lying in {lean}`A` or in {lean}`B`, the
+connecting morphism of the Mayer–Vietoris sequence of two pairs is the connecting morphism of the
+relative cochain Mayer–Vietoris sequence of the square of singular pairs. Since that restriction is
+an isomorphism on cohomology, this characterizes it. -/
 @[reassoc (attr := simp)]
 lemma singularCohomologyPairMayerVietorisδ_comp_homologyMap (n m : ℕ) (h : n + 1 = m := by lia) :
     singularCohomologyPairMayerVietorisδ R k M hCA hDB hA hB hC hD n m h ≫
@@ -653,7 +669,7 @@ lemma singularCohomologyPairMayerVietorisFromBiprod_δ (n m : ℕ) (h : n + 1 = 
   rw [← mayerVietorisCochainFromBiprod_eq, singularCohomologyPairMayerVietorisδ,
     SSetPair.mayerVietorisCochainFromBiprod_δ_assoc R k M _ _ n m h, zero_comp]
 
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs at `Hᵐ(A ∪ B, C ∪ D)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs at $`H^m(A \cup B, C \cup D)`.* -/
 lemma singularCohomologyPairMayerVietoris_exact₁ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (singularCohomologyPairMayerVietorisδ_toBiprod R k M hCA hDB hA hB hC hD n m h)).Exact := by
@@ -668,7 +684,7 @@ lemma singularCohomologyPairMayerVietoris_exact₁ (n m : ℕ) (h : n + 1 = m :=
   · simp [← homologyMap_smallSingularPairToUnion_comp_mayerVietorisCochainToBiprod R k M hCA hDB m]
 
 include hA hB hC hD in
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs at `Hⁿ(A, C) ⊞ Hⁿ(B, D)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs at $`H^n(A, C) \boxplus H^n(B, D)`.* -/
 lemma singularCohomologyPairMayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _
       (singularCohomologyPairMayerVietorisToBiprod_fromBiprod R k M hCA hDB n)).Exact := by
@@ -682,7 +698,7 @@ lemma singularCohomologyPairMayerVietoris_exact₂ (n : ℕ) :
   · simp [← homologyMap_smallSingularPairToUnion_comp_mayerVietorisCochainToBiprod R k M hCA hDB n]
   · simp [mayerVietorisCochainFromBiprod_eq]
 
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs at `Hⁿ(A ∩ B, C ∩ D)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs at $`H^n(A \cap B, C \cap D)`.* -/
 lemma singularCohomologyPairMayerVietoris_exact₃ (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (singularCohomologyPairMayerVietorisFromBiprod_δ R k M hCA hDB hA hB hC hD n m h)).Exact := by
@@ -697,8 +713,8 @@ lemma singularCohomologyPairMayerVietoris_exact₃ (n m : ℕ) (h : n + 1 = m :=
   · simp [singularCohomologyPairMayerVietorisδ]
 
 include hA hB hC hD in
-/-- The map `H⁰(A ∪ B, C ∪ D) ⟶ H⁰(A, C) ⊞ H⁰(B, D)` at the start of the Mayer–Vietoris sequence of
-two pairs in singular cohomology is a monomorphism. -/
+/-- The map $`H^0(A \cup B, C \cup D) \longrightarrow H^0(A, C) \boxplus H^0(B, D)` at the start of
+the Mayer–Vietoris sequence of two pairs in singular cohomology is a monomorphism. -/
 lemma mono_singularCohomologyPairMayerVietorisToBiprod_zero :
     Mono (singularCohomologyPairMayerVietorisToBiprod R k M hCA hDB 0) := by
   have := isIso_homologyMap_cochainComplexMap_smallSingularPairToUnion R k M hCA hDB hA hB hC hD 0
@@ -717,10 +733,12 @@ variable {Y : TopCat.{w}} {A' B' C' D' : Set Y} (hCA' : C' ⊆ A') (hDB' : D' �
   (f : X ⟶ Y) (hfA : Set.MapsTo f A A') (hfB : Set.MapsTo f B B') (hfC : Set.MapsTo f C C')
   (hfD : Set.MapsTo f D D')
 
-/-- **Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs.** A map
-`f : X ⟶ Y` carrying `A`, `B`, `C` and `D` into `A'`, `B'`, `C'` and `D'` commutes with the
-connecting morphisms, where `(A ∩ B, C ∩ D) ⟶ (A' ∩ B', C' ∩ D')` and
-`(A ∪ B, C ∪ D) ⟶ (A' ∪ B', C' ∪ D')` are the maps of pairs given by the restrictions of `f`. -/
+/-- *Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs.* A map
+$`f : X \longrightarrow Y` carrying {lean}`A`, {lean}`B`, {lean}`C` and {lean}`D` into {lean}`A'`,
+{lean}`B'`, {lean}`C'` and {lean}`D'` commutes with the connecting morphisms, where
+$`(A \cap B, C \cap D) \longrightarrow (A' \cap B', C' \cap D')` and
+$`(A \cup B, C \cup D) \longrightarrow (A' \cup B', C' \cup D')` are the maps of pairs given by the
+restrictions of {lean}`f`. -/
 @[reassoc]
 lemma singularCohomologyPairMayerVietorisδ_naturality (n m : ℕ) (h : n + 1 = m := by lia) :
     singularCohomologyPairMayerVietorisδ R k M hCA' hDB' hA' hB' hC' hD' n m h ≫
@@ -775,9 +793,10 @@ lemma singularCohomologyPairMayerVietorisδ_naturality (n m : ℕ) (h : n + 1 = 
 
 end Naturality
 
-/-- **Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs in the
-values.** A morphism `g : M ⟶ M'`, acting on cochains by postcomposition, commutes with the
-connecting morphisms `Hⁿ(A ∩ B, C ∩ D) ⟶ Hᵐ(A ∪ B, C ∪ D)` with values in `M` and in `M'`. -/
+/-- *Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs in the
+values.* A morphism $`g : M \longrightarrow M'`, acting on cochains by postcomposition, commutes
+with the connecting morphisms $`H^n(A \cap B, C \cap D) \longrightarrow H^m(A \cup B, C \cup D)`
+with values in {lean}`M` and in {lean}`M'`. -/
 @[reassoc]
 lemma singularCohomologyPairMayerVietorisδ_coefficient_naturality {M'} (g : M ⟶ M') (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -813,10 +832,11 @@ variable {A' B' C' D' : Set X} (hCA' : C' ⊆ A') (hDB' : D' ⊆ B')
   (hC' : IsOpen ((↑) ⁻¹' C' : Set ↥(C' ∪ D'))) (hD' : IsOpen ((↑) ⁻¹' D' : Set ↥(C' ∪ D')))
   (hAA' : A ⊆ A') (hBB' : B ⊆ B') (hCC' : C ⊆ C') (hDD' : D ⊆ D')
 
-/-- **Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs in
-inclusions.** For `A ⊆ A'`, `B ⊆ B'`, `C ⊆ C'` and `D ⊆ D'`, the connecting morphisms commute with
-the restrictions along the inclusions `(A ∩ B, C ∩ D) ⟶ (A' ∩ B', C' ∩ D')` and
-`(A ∪ B, C ∪ D) ⟶ (A' ∪ B', C' ∪ D')`. -/
+/-- *Naturality of the connecting morphism of the Mayer–Vietoris sequence of two pairs in
+inclusions.* For $`A \subseteq A'`, $`B \subseteq B'`, $`C \subseteq C'` and $`D \subseteq D'`, the
+connecting morphisms commute with the restrictions along the inclusions
+$`(A \cap B, C \cap D) \longrightarrow (A' \cap B', C' \cap D')` and
+$`(A \cup B, C \cup D) \longrightarrow (A' \cup B', C' \cup D')`. -/
 @[reassoc]
 lemma singularCohomologyPairMayerVietorisδ_naturality_of_subset (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -833,11 +853,12 @@ lemma singularCohomologyPairMayerVietorisδ_naturality_of_subset (n m : ℕ)
 
 /-! ### The connecting morphism of two pairs and the absolute one -/
 
-/-- **The connecting morphism of two pairs and the absolute one.** For an open cover of `X` by `A`
-and `B` and subsets `C ⊆ A` and `D ⊆ B` open in `C ∪ D`, the maps from relative to absolute
-cohomology carry the connecting morphism `Hⁿ(A ∩ B, C ∩ D) ⟶ Hᵐ(A ∪ B, C ∪ D)` of the
-Mayer–Vietoris sequence of the pairs `(A, C)` and `(B, D)` to the connecting morphism
-`Hⁿ(A ∩ B) ⟶ Hᵐ(X)` of the cover `{A, B}`, followed by the restriction to `A ∪ B`. -/
+/-- *The connecting morphism of two pairs and the absolute one.* For an open cover of {lean}`X` by
+{lean}`A` and {lean}`B` and subsets $`C \subseteq A` and $`D \subseteq B` open in $`C \cup D`, the
+maps from relative to absolute cohomology carry the connecting morphism
+$`H^n(A \cap B, C \cap D) \longrightarrow H^m(A \cup B, C \cup D)` of the Mayer–Vietoris sequence of
+the pairs $`(A, C)` and $`(B, D)` to the connecting morphism $`H^n(A \cap B) \longrightarrow H^m(X)`
+of the cover $`\{A, B\}`, followed by the restriction to $`A \cup B`. -/
 @[reassoc]
 lemma singularCohomologyPairMayerVietorisδ_comp_singularCohomologyπ (hAX : IsOpen A)
     (hBX : IsOpen B) (hAB : A ∪ B = Set.univ) (n m : ℕ) (h : n + 1 = m := by lia) :

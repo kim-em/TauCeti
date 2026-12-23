@@ -8,33 +8,37 @@ module
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.CWComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.ChainComplex
 public import Mathlib.RepresentationTheory.Homological.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Milnor's join chains to the standard complex
 
-An oriented simplex of Milnor's countable join has vertices
-`(i₀, g₀), …, (iₙ, gₙ)` with strictly increasing indices. Forgetting the indices gives the
-basis element `(g₀, …, gₙ)` of Mathlib's `Rep.standardComplex`. Deleting a vertex commutes
-with forgetting its index, so this prescription defines a chain map.
+An oriented simplex of Milnor's countable join has vertices $`(i_0, g_0), \ldots, (i_n, g_n)` with
+strictly increasing indices. Forgetting the indices gives the basis element $`(g_0, \ldots, g_n)` of
+Mathlib's {name}`Rep.standardComplex`. Deleting a vertex commutes with forgetting its index, so this
+prescription defines a chain map.
 
-`TauCeti.universalGSpaceToStandardComplex` has as source the existing ordered simplicial chain
-complex of the countable join and as target the underlying module complex of Mathlib's standard
-complex. Its degreewise maps are equivariant for translation and preserve the augmentations.
-This is an explicit comparison of complexes of modules; its equivariant form, a homotopy
-equivalence of projective resolutions, is in
-`TauCeti.AlgebraicTopology.ClassifyingSpace.StandardResolution`. For a nonzero coefficient ring
-it is not an isomorphism: even for the trivial group, the join has countably many vertices and the
-standard complex has just one.
+{forward}`TauCeti.universalGSpaceToStandardComplex` has as source the existing ordered simplicial
+chain complex of the countable join and as target the underlying module complex of Mathlib's
+standard complex. Its degreewise maps are equivariant for translation and preserve the
+augmentations. This is an explicit comparison of complexes of modules; its equivariant form, a
+homotopy equivalence of projective resolutions, is in
+{module -checked}`TauCeti.AlgebraicTopology.ClassifyingSpace.StandardResolution`. For a nonzero
+coefficient ring it is not an isomorphism: even for the trivial group, the join has countably many
+vertices and the standard complex has just one.
 
-The source orientation agrees with the CW structure on `universalGSpace`: its characteristic
-maps enumerate the vertices by increasing index. The target is Mathlib's standard complex from
-`Mathlib.RepresentationTheory.Homological.Resolution`, by Amelia Livingston, not a new version
-of the bar resolution.
+The source orientation agrees with the CW structure on
+{forward_lean (ns := TauCeti)}`universalGSpace`: its characteristic maps enumerate the vertices by
+increasing index. The target is Mathlib's standard complex from
+{module}`Mathlib.RepresentationTheory.Homological.Resolution`, by Amelia Livingston, not a new
+version of the bar resolution.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapters I and III.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapters I and III.
 -/
 
 public section
@@ -127,7 +131,7 @@ theorem universalGSpaceToStandard_boundary (n : ℕ) :
   refine Finsupp.lhom_ext' fun c => LinearMap.ext_ring ?_
   simp [OrderedSimplicialChain.boundary_single, Rep.standardComplex.d_of]
 
-/-- **The explicit join-to-standard chain map.** Its source is the ordered simplicial chain
+/-- *The explicit join-to-standard chain map.* Its source is the ordered simplicial chain
 complex of the countable join, and its target is the module complex underlying Mathlib's
 standard complex. -/
 def universalGSpaceToStandardComplex [Monoid G] :
@@ -162,7 +166,7 @@ theorem universalGSpaceToStandardComplex_f [Monoid G] (n : ℕ) :
   (rfl)
 
 /-- The comparison preserves the augmentations, each of which sums the coefficients of the
-vertices. The target augmentation is `Rep.standardComplex.ε`. -/
+vertices. The target augmentation is {name}`Rep.standardComplex.ε`. -/
 theorem universalGSpaceToStandard_augmentation [Monoid G]
     (x : OrderedSimplicialChain (indexedJoin fun _ : ℕ => G) k 0) :
     (Rep.standardComplex.ε k G).hom (universalGSpaceToStandard k 0 x) =

@@ -9,35 +9,40 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Category.ModuleCat.Biproducts
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence in singular cohomology as exact sequences of modules
 
-Let `U` and `V` be open subsets of a space `X` with `U ∪ V = X`. The Mayer–Vietoris sequence
+Let $`U` and $`V` be open subsets of a space $`X` with $`U \cup V = X`. The Mayer–Vietoris sequence
 
-`⋯ ⟶ Hⁿ(X) ⟶ Hⁿ(U) × Hⁿ(V) ⟶ Hⁿ(U ∩ V) ⟶ Hⁿ⁺¹(X) ⟶ ⋯`
+$`\cdots \longrightarrow H^n(X) \longrightarrow H^n(U) \times H^n(V) \longrightarrow H^n(U \cap V) \longrightarrow H^{n+1}(X) \longrightarrow \cdots`
 
-of `TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic` is stated there with the biproduct
-`Hⁿ(U) ⊞ Hⁿ(V)` of the category of `k`-modules as middle term, and its exactness as exactness of
-short complexes. This file restates it with the product module `Hⁿ(U) × Hⁿ(V)` as middle term and
-its exactness as `Function.Exact` of linear maps, the form in which it is used in diagram chases
-such as the five lemma (`LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`).
+of {module}`TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic` is stated there with the
+biproduct $`H^n(U) \boxplus H^n(V)` of the category of $`k`-modules as middle term, and its
+exactness as exactness of short complexes. This file restates it with the product module
+$`H^n(U) \times H^n(V)` as middle term and its exactness as {name}`Function.Exact` of linear maps,
+the form in which it is used in diagram chases such as the five lemma
+({name (scope := "Mathlib.Algebra.FiveLemma")}`LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`).
 
 ## Main definitions and results
 
-* `TopCat.singularCohomologyMayerVietorisToProd`: the restrictions `Hⁿ(X) ⟶ Hⁿ(U) × Hⁿ(V)`.
-* `TopCat.singularCohomologyMayerVietorisFromProd`: the difference of the restrictions
-  `Hⁿ(U) × Hⁿ(V) ⟶ Hⁿ(U ∩ V)`.
-* `TopCat.exact_singularCohomologyMayerVietorisToProd_fromProd`,
-  `TopCat.exact_singularCohomologyMayerVietorisFromProd_δ`,
-  `TopCat.exact_singularCohomologyMayerVietorisδ_toProd`: exactness of the Mayer–Vietoris sequence
-  at its three kinds of terms.
-* `TopCat.singularCohomologyMayerVietorisToProd_zero_injective`: injectivity of its first map in
-  degree `0`.
+* {forward}`TopCat.singularCohomologyMayerVietorisToProd`: the restrictions
+  $`H^n(X) \longrightarrow H^n(U) \times H^n(V)`.
+* {forward}`TopCat.singularCohomologyMayerVietorisFromProd`: the difference of the restrictions
+  $`H^n(U) \times H^n(V) \longrightarrow H^n(U \cap V)`.
+* {forward}`TopCat.exact_singularCohomologyMayerVietorisToProd_fromProd`,
+  {forward}`TopCat.exact_singularCohomologyMayerVietorisFromProd_δ`,
+  {forward}`TopCat.exact_singularCohomologyMayerVietorisδ_toProd`: exactness of the Mayer–Vietoris
+  sequence at its three kinds of terms.
+* {forward}`TopCat.singularCohomologyMayerVietorisToProd_zero_injective`: injectivity of its first
+  map in degree $`0`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1 (the Mayer–Vietoris sequences in cohomology).
 -/
 
@@ -58,8 +63,9 @@ section Maps
 
 variable (U V : Set X)
 
-/-- The first map `Hⁿ(X) ⟶ Hⁿ(U) × Hⁿ(V)` of the Mayer–Vietoris sequence in singular cohomology,
-as a linear map to the product module, with components the restrictions to `U` and `V`. -/
+/-- The first map $`H^n(X) \longrightarrow H^n(U) \times H^n(V)` of the Mayer–Vietoris sequence in
+singular cohomology, as a linear map to the product module, with components the restrictions to
+{lean}`U` and {lean}`V`. -/
 def singularCohomologyMayerVietorisToProd (n : ℕ) :
     X.singularCohomology R k M n →ₗ[k]
       (of U).singularCohomology R k M n × (of V).singularCohomology R k M n :=
@@ -73,8 +79,9 @@ lemma singularCohomologyMayerVietorisToProd_apply (n : ℕ) (x : X.singularCohom
         TopCat.singularCohomologyMap (ofHom (ContinuousMap.subtypeVal V)) n x) :=
   LinearMap.prod_apply _ _ x
 
-/-- The second map `Hⁿ(U) × Hⁿ(V) ⟶ Hⁿ(U ∩ V)` of the Mayer–Vietoris sequence in singular
-cohomology, as a linear map from the product module: the difference of the restrictions. -/
+/-- The second map $`H^n(U) \times H^n(V) \longrightarrow H^n(U \cap V)` of the Mayer–Vietoris
+sequence in singular cohomology, as a linear map from the product module: the difference of the
+restrictions. -/
 def singularCohomologyMayerVietorisFromProd (n : ℕ) :
     (of U).singularCohomology R k M n × (of V).singularCohomology R k M n →ₗ[k]
       (of ↥(U ∩ V)).singularCohomology R k M n :=
@@ -93,7 +100,7 @@ lemma singularCohomologyMayerVietorisFromProd_apply (n : ℕ)
   simp [singularCohomologyMayerVietorisFromProd, sub_eq_add_neg]
 
 /-- Under the identification of the biproduct with the product module, the first map of the
-Mayer–Vietoris sequence is `TopCat.singularCohomologyMayerVietorisToProd`. -/
+Mayer–Vietoris sequence is {name}`TopCat.singularCohomologyMayerVietorisToProd`. -/
 @[simp]
 lemma biprodIsoProd_hom_singularCohomologyMayerVietorisToBiprod_apply (n : ℕ)
     (x : X.singularCohomology R k M n) :
@@ -104,7 +111,7 @@ lemma biprodIsoProd_hom_singularCohomologyMayerVietorisToBiprod_apply (n : ℕ)
     singularCohomologyMayerVietorisToBiprod_fst, singularCohomologyMayerVietorisToBiprod_snd]
 
 /-- Under the identification of the biproduct with the product module, the second map of the
-Mayer–Vietoris sequence is `TopCat.singularCohomologyMayerVietorisFromProd`. -/
+Mayer–Vietoris sequence is {name}`TopCat.singularCohomologyMayerVietorisFromProd`. -/
 lemma singularCohomologyMayerVietorisFromBiprod_apply (n : ℕ)
     (x : ↑((of U).singularCohomology R k M n ⊞ (of V).singularCohomology R k M n)) :
     singularCohomologyMayerVietorisFromBiprod R k M U V n x =
@@ -123,7 +130,7 @@ end Maps
 variable {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
 include hU hV hUV in
-/-- **Exactness of the Mayer–Vietoris sequence at `Hⁿ(U) × Hⁿ(V)`**, as linear maps. -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^n(U) \times H^n(V)`*, as linear maps. -/
 lemma exact_singularCohomologyMayerVietorisToProd_fromProd (n : ℕ) :
     Function.Exact (singularCohomologyMayerVietorisToProd R k M U V n)
       (singularCohomologyMayerVietorisFromProd R k M U V n) :=
@@ -135,7 +142,7 @@ lemma exact_singularCohomologyMayerVietorisToProd_fromProd (n : ℕ) :
     ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
       (singularCohomologyMayerVietoris_exact₂ R k M hU hV hUV n))
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hⁿ(U ∩ V)`**, as linear maps. -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^n(U \cap V)`*, as linear maps. -/
 lemma exact_singularCohomologyMayerVietorisFromProd_δ (n m : ℕ) (h : n + 1 = m := by lia) :
     Function.Exact (singularCohomologyMayerVietorisFromProd R k M U V n)
       (singularCohomologyMayerVietorisδ R k M hU hV hUV n m h).hom :=
@@ -147,7 +154,7 @@ lemma exact_singularCohomologyMayerVietorisFromProd_δ (n m : ℕ) (h : n + 1 = 
     ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
       (singularCohomologyMayerVietoris_exact₃ R k M hU hV hUV n m h))
 
-/-- **Exactness of the Mayer–Vietoris sequence at `Hᵐ(X)`**, as linear maps. -/
+/-- *Exactness of the Mayer–Vietoris sequence at $`H^m(X)`*, as linear maps. -/
 lemma exact_singularCohomologyMayerVietorisδ_toProd (n m : ℕ) (h : n + 1 = m := by lia) :
     Function.Exact (singularCohomologyMayerVietorisδ R k M hU hV hUV n m h).hom
       (singularCohomologyMayerVietorisToProd R k M U V m) :=
@@ -160,7 +167,8 @@ lemma exact_singularCohomologyMayerVietorisδ_toProd (n m : ℕ) (h : n + 1 = m 
       (singularCohomologyMayerVietoris_exact₁ R k M hU hV hUV n m h))
 
 include hU hV hUV in
-/-- The map `H⁰(X) ⟶ H⁰(U) × H⁰(V)` at the start of the Mayer–Vietoris sequence is injective. -/
+/-- The map $`H^0(X) \longrightarrow H^0(U) \times H^0(V)` at the start of the Mayer–Vietoris
+sequence is injective. -/
 lemma singularCohomologyMayerVietorisToProd_zero_injective :
     Function.Injective (singularCohomologyMayerVietorisToProd R k M U V 0) := by
   have := mono_singularCohomologyMayerVietorisToBiprod_zero R k M hU hV hUV

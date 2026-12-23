@@ -9,73 +9,83 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Extension
 public import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Compl
 public import TauCeti.AlgebraicTopology.Cohomology.Point
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of cohomology with compact supports
 
-Let `X` be a Hausdorff space covered by two open sets `U V : Opens X`, and write `Hⁿ_c(-)` for
-singular cohomology with compact supports. Extension by zero along the inclusions of open sets
-(`TopCat.compactSupportCohomologyExtend`) gives the maps
-`Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)` of the Mayer–Vietoris sequence of cohomology with
-compact supports, the first with components the extension to `U` and minus the extension to `V`,
-the second the sum of the extensions to `X`. This file constructs these two maps and the connecting
-map `Hⁿ_c(X) ⟶ Hᵐ_c(U ∩ V)`, `n + 1 = m`, and proves that the resulting long sequence
-`⋯ ⟶ Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X) ⟶ Hᵐ_c(U ∩ V) ⟶ Hᵐ_c(U) ⊞ Hᵐ_c(V) ⟶ ⋯`
-is exact. This is the long exact sequence used in Hatcher's proof of Lemma 3.36, the induction
-step of Poincaré duality for open subsets of a manifold.
+Let $`X` be a Hausdorff space covered by two open sets $`U, V \in \operatorname{Opens}(X)`, and
+write $`H^n_c(-)` for singular cohomology with compact supports. Extension by zero along the
+inclusions of open sets ({name}`TopCat.compactSupportCohomologyExtend`) gives the maps
+$`H^n_c(U \cap V) \longrightarrow H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X)` of the
+Mayer–Vietoris sequence of cohomology with compact supports, the first with components the extension
+to $`U` and minus the extension to $`V`, the second the sum of the extensions to $`X`. This file
+constructs these two maps and the connecting map $`H^n_c(X) \longrightarrow H^m_c(U \cap V)`,
+$`n + 1 = m`, and proves that the resulting long sequence
+$`\cdots \longrightarrow H^n_c(U \cap V) \longrightarrow H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X) \longrightarrow H^m_c(U \cap V) \longrightarrow H^m_c(U) \oplus H^m_c(V) \longrightarrow \cdots`
+is exact. This is the long exact sequence used in Hatcher's proof of Lemma 3.36, the induction step
+of Poincaré duality for open subsets of a manifold.
 
-The proof follows Hatcher's proof of Lemma 3.36. For compact sets `K ⊆ U` and `L ⊆ V`, the
-Mayer–Vietoris sequence of the pairs `(X, X ∖ K)` and `(X, X ∖ L)` reads
-`Hⁿ(X, X ∖ (K ∩ L)) ⟶ Hⁿ(X, X ∖ K) ⊞ Hⁿ(X, X ∖ L) ⟶ Hⁿ(X, X ∖ (K ∪ L))`, exact at the middle term
-(`TopCat.exists_singularCohomologyComplRestrict_eq_of_add_eq_zero`), and excision identifies
-its first two terms with `Hⁿ(U ∩ V, U ∩ V ∖ (K ∩ L))` and `Hⁿ(U, U ∖ K) ⊞ Hⁿ(V, V ∖ L)`. Passing to
-the colimits over the compact sets, every compact subset of `X = U ∪ V` is of the form `K ∪ L`
-(`IsCompact.binary_compact_cover`), so the third terms give `Hⁿ_c(X)`. Exactness survives the
-filtered colimits; here this is checked on elements, using the description of the elements of
-`Hⁿ_c` in `TopCat.exists_compactSupportCohomologyι_eq` and
-`TopCat.compactSupportCohomologyι_eq_zero_iff`.
+The proof follows Hatcher's proof of Lemma 3.36. For compact sets $`K \subseteq U` and
+$`L \subseteq V`, the Mayer–Vietoris sequence of the pairs $`(X, X \setminus K)` and
+$`(X, X \setminus L)` reads
+$`H^n(X, X \setminus (K \cap L)) \longrightarrow H^n(X, X \setminus K) \oplus H^n(X, X \setminus L) \longrightarrow H^n(X, X \setminus (K \cup L))`,
+exact at the middle term ({name}`TopCat.exists_singularCohomologyComplRestrict_eq_of_add_eq_zero`),
+and excision identifies its first two terms with $`H^n(U \cap V, U \cap V \setminus (K \cap L))` and
+$`H^n(U, U \setminus K) \oplus H^n(V, V \setminus L)`. Passing to the colimits over the compact
+sets, every compact subset of $`X = U \cup V` is of the form $`K \cup L`
+({name}`IsCompact.binary_compact_cover`), so the third terms give $`H^n_c(X)`. Exactness survives
+the filtered colimits; here this is checked on elements, using the description of the elements of
+$`H^n_c` in {name}`TopCat.exists_compactSupportCohomologyι_eq` and
+{name}`TopCat.compactSupportCohomologyι_eq_zero_iff`.
 
-For the connecting map, the Mayer–Vietoris sequence of the pairs `(X, X ∖ K)` and `(X, X ∖ L)` has
-the connecting morphism `Hⁿ(X, X ∖ (K ∪ L)) ⟶ Hᵐ(X, X ∖ (K ∩ L))`
-(`TopCat.singularCohomologyComplMayerVietorisδ`). Composing it with excision
-`Hᵐ(X, X ∖ (K ∩ L)) ≅ Hᵐ(U ∩ V, U ∩ V ∖ (K ∩ L))` gives a map `Hⁿ(X, X ∖ (K ∪ L)) ⟶ Hᵐ_c(U ∩ V)`.
-These maps are compatible with enlarging `K` and `L`, by naturality, and every compact subset of
-`X` lies in some `K ∪ L`, so they define a map out of the colimit `Hⁿ_c(X)`. The signs follow
-`TopCat.compactSupportCohomologyMayerVietorisToBiprod`, whose components are the extension to `U`
-and minus the extension to `V`; the connecting map carries no extra sign, since the signs of the
-first two maps do not affect the kernels and images at `Hⁿ_c(X)` and `Hᵐ_c(U ∩ V)`.
+For the connecting map, the Mayer–Vietoris sequence of the pairs $`(X, X \setminus K)` and
+$`(X, X \setminus L)` has the connecting morphism
+$`H^n(X, X \setminus (K \cup L)) \longrightarrow H^m(X, X \setminus (K \cap L))`
+({name}`TopCat.singularCohomologyComplMayerVietorisδ`). Composing it with excision
+$`H^m(X, X \setminus (K \cap L)) \cong H^m(U \cap V, U \cap V \setminus (K \cap L))` gives a map
+$`H^n(X, X \setminus (K \cup L)) \longrightarrow H^m_c(U \cap V)`. These maps are compatible with
+enlarging $`K` and $`L`, by naturality, and every compact subset of $`X` lies in some $`K \cup L`,
+so they define a map out of the colimit $`H^n_c(X)`. The signs follow
+{forward}`TopCat.compactSupportCohomologyMayerVietorisToBiprod`, whose components are the extension
+to $`U` and minus the extension to $`V`; the connecting map carries no extra sign, since the signs
+of the first two maps do not affect the kernels and images at $`H^n_c(X)` and $`H^m_c(U \cap V)`.
 
 ## Main definitions and results
 
-* `TopCat.compactSupportCohomologyMayerVietorisToBiprod`: the map
-  `Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(U) ⊞ Hⁿ_c(V)`, with components the extension to `U` and minus the
-  extension to `V`.
-* `TopCat.compactSupportCohomologyMayerVietorisFromBiprod`: the map
-  `Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)`, the sum of the extensions to `X`.
-* `TopCat.compactSupportCohomologyMayerVietorisToBiprod_fromBiprod`: the two maps compose to zero.
-* `TopCat.compactSupportCohomologyMayerVietoris_exact₂`: exactness at `Hⁿ_c(U) ⊞ Hⁿ_c(V)` when
-  `U ⊔ V = ⊤`.
-* `TopCat.compactSupportCohomologyMayerVietorisδ`: the connecting map `Hⁿ_c(X) ⟶ Hᵐ_c(U ∩ V)`,
-  characterized on `Hⁿ(X, X ∖ C)` by
-  `TopCat.compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ`.
-* `TopCat.compactSupportCohomologyMayerVietorisFromBiprod_δ` and
-  `TopCat.compactSupportCohomologyMayerVietorisδ_toBiprod`: the composites with the neighbouring
-  maps vanish.
-* `TopCat.compactSupportCohomologyMayerVietoris_exact₃` and
-  `TopCat.compactSupportCohomologyMayerVietoris_exact₁`: exactness at `Hⁿ_c(X)` and at
-  `Hᵐ_c(U ∩ V)`.
-* `TopCat.isIso_compactSupportCohomologyMayerVietorisFromBiprod_of_isZero`: the middle map is an
-  isomorphism when `Hⁿ_c(U ∩ V)` and `Hⁿ⁺¹_c(U ∩ V)` vanish.
-* `TopCat.isZero_compactSupportCohomology_of_sup_eq_top`: `Hⁿ_c(X)` vanishes when `Hⁿ_c(U)`,
-  `Hⁿ_c(V)` and `Hⁿ⁺¹_c(U ∩ V)` do.
-* `TopCat.isIso_biprodDesc_compactSupportCohomologyExtend_of_disjoint`: for a cover by two disjoint
-  open sets, `Hⁿ_c(U) ⊞ Hⁿ_c(V) ≅ Hⁿ_c(X)`.
+* {forward}`TopCat.compactSupportCohomologyMayerVietorisToBiprod`: the map
+  $`H^n_c(U \cap V) \longrightarrow H^n_c(U) \oplus H^n_c(V)`, with components the extension to $`U`
+  and minus the extension to $`V`.
+* {forward}`TopCat.compactSupportCohomologyMayerVietorisFromBiprod`: the map
+  $`H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X)`, the sum of the extensions to $`X`.
+* {forward}`TopCat.compactSupportCohomologyMayerVietorisToBiprod_fromBiprod`: the two maps compose
+  to zero.
+* {forward}`TopCat.compactSupportCohomologyMayerVietoris_exact₂`: exactness at
+  $`H^n_c(U) \oplus H^n_c(V)` when $`U \sqcup V = \top`.
+* {forward}`TopCat.compactSupportCohomologyMayerVietorisδ`: the connecting map
+  $`H^n_c(X) \longrightarrow H^m_c(U \cap V)`, characterized on $`H^n(X, X \setminus C)` by
+  {forward}`TopCat.compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ`.
+* {forward}`TopCat.compactSupportCohomologyMayerVietorisFromBiprod_δ` and
+  {forward}`TopCat.compactSupportCohomologyMayerVietorisδ_toBiprod`: the composites with the
+  neighbouring maps vanish.
+* {forward}`TopCat.compactSupportCohomologyMayerVietoris_exact₃` and
+  {forward}`TopCat.compactSupportCohomologyMayerVietoris_exact₁`: exactness at $`H^n_c(X)` and at
+  $`H^m_c(U \cap V)`.
+* {forward}`TopCat.isIso_compactSupportCohomologyMayerVietorisFromBiprod_of_isZero`: the middle map
+  is an isomorphism when $`H^n_c(U \cap V)` and $`H^{n+1}_c(U \cap V)` vanish.
+* {forward}`TopCat.isZero_compactSupportCohomology_of_sup_eq_top`: $`H^n_c(X)` vanishes when
+  $`H^n_c(U)`, $`H^n_c(V)` and $`H^{n+1}_c(U \cap V)` do.
+* {forward}`TopCat.isIso_biprodDesc_compactSupportCohomologyExtend_of_disjoint`: for a cover by two
+  disjoint open sets, $`H^n_c(U) \oplus H^n_c(V) \cong H^n_c(X)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the Mayer–Vietoris sequence `⋯ ⟶ Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(U) ⊕ Hⁿ_c(V) ⟶ Hⁿ_c(X) ⟶
-  Hⁿ⁺¹_c(U ∩ V) ⟶ ⋯` in the proof of Lemma 3.36.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3,
+  the Mayer–Vietoris sequence
+  $`\cdots \longrightarrow H^n_c(U \cap V) \longrightarrow H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X) \longrightarrow H^{n+1}_c(U \cap V) \longrightarrow \cdots`
+  in the proof of Lemma 3.36.
 -/
 
 public section
@@ -95,9 +105,9 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{v} C] [Abelian C] {R : C}
 
 variable (R k M) (U V : Opens X) [T2Space X]
 
-/-- The first map `Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(U) ⊞ Hⁿ_c(V)` of the Mayer–Vietoris sequence of cohomology
-with compact supports, with components the extension by zero to `U` and minus the extension by
-zero to `V`. -/
+/-- The first map $`H^n_c(U \cap V) \longrightarrow H^n_c(U) \oplus H^n_c(V)` of the Mayer–Vietoris
+sequence of cohomology with compact supports, with components the extension by zero to {lean}`U` and
+minus the extension by zero to {lean}`V`. -/
 def compactSupportCohomologyMayerVietorisToBiprod (n : ℕ) :
     ((Opens.toTopCat X).obj (U ⊓ V)).compactSupportCohomology R k M n ⟶
       ((Opens.toTopCat X).obj U).compactSupportCohomology R k M n ⊞
@@ -106,8 +116,8 @@ def compactSupportCohomologyMayerVietorisToBiprod (n : ℕ) :
     (compactSupportCohomologyExtend (isOpenEmbedding_toTopCat_map (homOfLE inf_le_left)) n)
     (-compactSupportCohomologyExtend (isOpenEmbedding_toTopCat_map (homOfLE inf_le_right)) n)
 
-/-- The second map `Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)` of the Mayer–Vietoris sequence of cohomology
-with compact supports, the sum of the extensions by zero to `X`. -/
+/-- The second map $`H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X)` of the Mayer–Vietoris
+sequence of cohomology with compact supports, the sum of the extensions by zero to {lean}`X`. -/
 def compactSupportCohomologyMayerVietorisFromBiprod (n : ℕ) :
     ((Opens.toTopCat X).obj U).compactSupportCohomology R k M n ⊞
         ((Opens.toTopCat X).obj V).compactSupportCohomology R k M n ⟶
@@ -140,7 +150,7 @@ lemma inr_compactSupportCohomologyMayerVietorisFromBiprod (n : ℕ) :
   biprod.inr_desc _ _
 
 /-- The first two maps of the Mayer–Vietoris sequence of cohomology with compact supports compose
-to zero: both composites `Hⁿ_c(U ∩ V) ⟶ Hⁿ_c(X)` are the extension by zero. -/
+to zero: both composites $`H^n_c(U \cap V) \longrightarrow H^n_c(X)` are the extension by zero. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyMayerVietorisToBiprod_fromBiprod (n : ℕ) :
     compactSupportCohomologyMayerVietorisToBiprod R k M U V n ≫
@@ -158,16 +168,18 @@ lemma compactSupportCohomologyMayerVietorisToBiprod_fromBiprod (n : ℕ) :
     compactSupportCohomologyExtend_congr (toTopCat_map_comp_inclusion' _) _
       (U ⊓ V).isOpenEmbedding, add_neg_cancel]
 
-/-! ### Exactness at `Hⁿ_c(U) ⊞ Hⁿ_c(V)` -/
+/-! ### Exactness at $`H^n_c(U) \oplus H^n_c(V)` -/
 
 variable {R k M U V}
 
 /-- The heart of exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
-`Hⁿ_c(U) ⊞ Hⁿ_c(V)`: if the extensions of `x ∈ Hⁿ_c(U)` and `y ∈ Hⁿ_c(V)` to `X = U ∪ V` cancel,
-then `x` and `-y` are the extensions of one class of `Hⁿ_c(U ∩ V)`. Represent `x` and `y` on
-compact sets `K ⊆ U` and `L ⊆ V`; the sum of their extensions vanishes on some compact `C ⊇ K ∪ L`
-of `X`, which splits as `K₂ ∪ L₂` with `K ⊆ K₂ ⊆ U` and `L ⊆ L₂ ⊆ V` compact; Mayer–Vietoris for
-`(X, X ∖ K₂)` and `(X, X ∖ L₂)` gives a class supported in `K₂ ∩ L₂ ⊆ U ∩ V`. -/
+$`H^n_c(U) \oplus H^n_c(V)`: if the extensions of $`x \in H^n_c(U)` and $`y \in H^n_c(V)` to
+$`X = U \cup V` cancel, then {lean}`x` and $`-y` are the extensions of one class of
+$`H^n_c(U \cap V)`. Represent {lean}`x` and {lean}`y` on compact sets $`K \subseteq U` and
+$`L \subseteq V`; the sum of their extensions vanishes on some compact $`C \supseteq K \cup L` of
+{lean}`X`, which splits as $`K_2 \cup L_2` with $`K \subseteq K_2 \subseteq U` and
+$`L \subseteq L_2 \subseteq V` compact; Mayer–Vietoris for $`(X, X \setminus K_2)` and
+$`(X, X \setminus L_2)` gives a class supported in $`K_2 \cap L_2 \subseteq U \cap V`. -/
 private lemma exists_compactSupportCohomologyExtend_eq_neg_of_add_eq_zero (hUV : U ⊔ V = ⊤)
     {n : ℕ} (x : ((Opens.toTopCat X).obj U).compactSupportCohomology R k M n)
     (y : ((Opens.toTopCat X).obj V).compactSupportCohomology R k M n)
@@ -268,8 +280,8 @@ private lemma exists_compactSupportCohomologyExtend_eq_neg_of_add_eq_zero (hUV :
         hiV.injective hLL₂]
 
 variable (R k M U V) in
-/-- **Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
-`Hⁿ_c(U) ⊞ Hⁿ_c(V)`**, for an open cover `X = U ∪ V` of a Hausdorff space. -/
+/-- *Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
+$`H^n_c(U) \oplus H^n_c(V)`*, for an open cover $`X = U \cup V` of a Hausdorff space. -/
 lemma compactSupportCohomologyMayerVietoris_exact₂ (hUV : U ⊔ V = ⊤) (n : ℕ) :
     (ShortComplex.mk _ _
       (compactSupportCohomologyMayerVietorisToBiprod_fromBiprod R k M U V n)).Exact := by
@@ -310,7 +322,8 @@ private lemma inter_subset_range_inclusion'_inf {K L : Set X} (hKU : K ⊆ U) (h
   rw [set_range_inclusion', Opens.coe_inf]
   exact Set.inter_subset_inter hKU hLV
 
-/-- Every compact subset of `X = U ∪ V` lies in `K ∪ L` for compact sets `K ⊆ U` and `L ⊆ V`. -/
+/-- Every compact subset of $`X = U \cup V` lies in $`K \cup L` for compact sets $`K \subseteq U`
+and $`L \subseteq V`. -/
 private lemma exists_isCompact_subset_union (hUV : U ⊔ V = ⊤) {C : Set X} (hC : IsCompact C) :
     ∃ KL : Set X × Set X, IsCompact KL.1 ∧ IsCompact KL.2 ∧ KL.1 ⊆ U ∧ KL.2 ⊆ V ∧
       C ⊆ KL.1 ∪ KL.2 := by
@@ -319,8 +332,9 @@ private lemma exists_isCompact_subset_union (hUV : U ⊔ V = ⊤) {C : Set X} (h
   exact ⟨(K, L), hK, hL, hKU, hLV, subset_rfl⟩
 
 variable (R k M) in
-/-- The connecting map on `Hⁿ(X, X ∖ (K ∪ L))` for compact sets `K ⊆ U` and `L ⊆ V`: the
-connecting morphism into `Hᵐ(X, X ∖ (K ∩ L))`, followed by excision to `Hᵐ_c(U ∩ V)`. -/
+/-- The connecting map on $`H^n(X, X \setminus (K \cup L))` for compact sets $`K \subseteq U` and
+$`L \subseteq V`: the connecting morphism into $`H^m(X, X \setminus (K \cap L))`, followed by
+excision to $`H^m_c(U \cap V)`. -/
 private def mayerVietorisδAux {K L : Set X} (hK : IsCompact K) (hL : IsCompact L) (hKU : K ⊆ U)
     (hLV : L ⊆ V) (n m : ℕ) (h : n + 1 = m) :
     (TopPair.ofSubset (K ∪ L)ᶜ).singularCohomology R k M n ⟶
@@ -338,7 +352,8 @@ private lemma mayerVietorisδAux_apply {K L : Set X} (hK : IsCompact K) (hL : Is
         (singularCohomologyComplMayerVietorisδ R k M hK.isClosed hL.isClosed n m h a) :=
   ConcreteCategory.comp_apply _ _ a
 
-/-- The connecting maps on `Hⁿ(X, X ∖ (K ∪ L))` are compatible with enlarging `K` and `L`. -/
+/-- The connecting maps on $`H^n(X, X \setminus (K \cup L))` are compatible with enlarging {lean}`K`
+and {lean}`L`. -/
 private lemma mayerVietorisδAux_singularCohomologyComplRestrict {K L K' L' : Set X}
     (hK : IsCompact K) (hL : IsCompact L) (hKU : K ⊆ U) (hLV : L ⊆ V) (hK' : IsCompact K')
     (hL' : IsCompact L') (hK'U : K' ⊆ U) (hL'V : L' ⊆ V) (hKK' : K ⊆ K') (hLL' : L ⊆ L')
@@ -352,8 +367,8 @@ private lemma mayerVietorisδAux_singularCohomologyComplRestrict {K L K' L' : Se
     singularCohomologyComplRestrict_compactSupportCohomologyRestrict_apply]
 
 variable (R k M) in
-/-- The connecting map on `Hⁿ(X, X ∖ C)`, through a chosen cover of `C` by compact sets `K ⊆ U`
-and `L ⊆ V`. -/
+/-- The connecting map on $`H^n(X, X \setminus C)`, through a chosen cover of {lean}`C` by compact
+sets $`K \subseteq U` and $`L \subseteq V`. -/
 private def mayerVietorisδOn (hUV : U ⊔ V = ⊤) (C : Compacts X) (n m : ℕ) (h : n + 1 = m) :
     (TopPair.ofSubset (C : Set X)ᶜ).singularCohomology R k M n ⟶
       ((Opens.toTopCat X).obj (U ⊓ V)).compactSupportCohomology R k M m :=
@@ -361,8 +376,8 @@ private def mayerVietorisδOn (hUV : U ⊔ V = ⊤) (C : Compacts X) (n m : ℕ)
   singularCohomologyComplRestrict R k M hKL.2.2.2.2 n ≫
     mayerVietorisδAux R k M U V hKL.1 hKL.2.1 hKL.2.2.1 hKL.2.2.2.1 n m h
 
-/-- The connecting map on `Hⁿ(X, X ∖ C)` may be computed through any cover of `C` by compact sets
-`K ⊆ U` and `L ⊆ V`. -/
+/-- The connecting map on $`H^n(X, X \setminus C)` may be computed through any cover of {lean}`C` by
+compact sets $`K \subseteq U` and $`L \subseteq V`. -/
 private lemma mayerVietorisδOn_apply (hUV : U ⊔ V = ⊤) (C : Compacts X) {K L : Set X}
     (hK : IsCompact K) (hL : IsCompact L) (hKU : K ⊆ U) (hLV : L ⊆ V)
     (hC : (C : Set X) ⊆ K ∪ L) {n m : ℕ} (h : n + 1 = m)
@@ -383,12 +398,14 @@ private lemma mayerVietorisδOn_apply (hUV : U ⊔ V = ⊤) (C : Compacts X) {K 
     singularCohomologyComplRestrict_apply_singularCohomologyComplRestrict]
 
 variable (R k M) in
-/-- The **connecting map** `Hⁿ_c(X) ⟶ Hᵐ_c(U ∩ V)`, `n + 1 = m`, of the Mayer–Vietoris sequence of
-cohomology with compact supports, for an open cover `X = U ∪ V` of a Hausdorff space. On
-`Hⁿ(X, X ∖ (K ∪ L))` for compact sets `K ⊆ U` and `L ⊆ V` it is the connecting morphism
-`Hⁿ(X, X ∖ (K ∪ L)) ⟶ Hᵐ(X, X ∖ (K ∩ L))` of the Mayer–Vietoris sequence of the pairs
-`(X, X ∖ K)` and `(X, X ∖ L)`, followed by excision to `Hᵐ(U ∩ V, U ∩ V ∖ (K ∩ L))` and the map into
-`Hᵐ_c(U ∩ V)` (`TopCat.compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ`). -/
+/-- The *connecting map* $`H^n_c(X) \longrightarrow H^m_c(U \cap V)`, $`n + 1 = m`, of the
+Mayer–Vietoris sequence of cohomology with compact supports, for an open cover $`X = U \cup V` of a
+Hausdorff space. On $`H^n(X, X \setminus (K \cup L))` for compact sets $`K \subseteq U` and
+$`L \subseteq V` it is the connecting morphism
+$`H^n(X, X \setminus (K \cup L)) \longrightarrow H^m(X, X \setminus (K \cap L))` of the
+Mayer–Vietoris sequence of the pairs $`(X, X \setminus K)` and $`(X, X \setminus L)`, followed by
+excision to $`H^m(U \cap V, U \cap V \setminus (K \cap L))` and the map into $`H^m_c(U \cap V)`
+({forward}`TopCat.compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ`). -/
 def compactSupportCohomologyMayerVietorisδ (hUV : U ⊔ V = ⊤) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     X.compactSupportCohomology R k M n ⟶
@@ -415,12 +432,13 @@ private lemma compactSupportCohomologyMayerVietorisδ_compactSupportCohomologyι
     ← ConcreteCategory.comp_apply, compactSupportCohomologyι_desc]
 
 variable (R k M) in
-/-- **The connecting map of the Mayer–Vietoris sequence of cohomology with compact supports on
-`Hⁿ(X, X ∖ C)`.** For compact sets `K ⊆ U` and `L ⊆ V` with `C ⊆ K ∪ L`, a class of
-`Hⁿ(X, X ∖ C)` is restricted to `Hⁿ(X, X ∖ (K ∪ L))`, carried by the connecting morphism of the
-pairs `(X, X ∖ K)` and `(X, X ∖ L)` to `Hᵐ(X, X ∖ (K ∩ L))`, restricted to `Hᵐ(X, X ∖ N)` and then
-to `Hᵐ(U ∩ V, U ∩ V ∖ N)` for any compact `N ⊆ U ∩ V` containing `K ∩ L`, and mapped to
-`Hᵐ_c(U ∩ V)`. -/
+/-- *The connecting map of the Mayer–Vietoris sequence of cohomology with compact supports on
+$`H^n(X, X \setminus C)`.* For compact sets $`K \subseteq U` and $`L \subseteq V` with
+$`C \subseteq K \cup L`, a class of $`H^n(X, X \setminus C)` is restricted to
+$`H^n(X, X \setminus (K \cup L))`, carried by the connecting morphism of the pairs
+$`(X, X \setminus K)` and $`(X, X \setminus L)` to $`H^m(X, X \setminus (K \cap L))`, restricted to
+$`H^m(X, X \setminus N)` and then to $`H^m(U \cap V, U \cap V \setminus N)` for any compact
+$`N \subseteq U \cap V` containing $`K \cap L`, and mapped to $`H^m_c(U \cap V)`. -/
 @[reassoc, elementwise]
 lemma compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ (hUV : U ⊔ V = ⊤)
     (C : Compacts X) {K L : Set X} (hK : IsCompact K) (hL : IsCompact L) (hKU : K ⊆ U)
@@ -438,7 +456,7 @@ lemma compactSupportCohomologyι_compactSupportCohomologyMayerVietorisδ (hUV : 
     rw [compactSupportCohomologyMayerVietorisδ_compactSupportCohomologyι_apply U V hUV h C hK hL
       hKU hLV hC, mayerVietorisδAux_apply, compactSupportCohomologyRestrict_apply _ _ _ hN]
 
-/-- The connecting map vanishes on classes supported in `U` or in `V`. -/
+/-- The connecting map vanishes on classes supported in {lean}`U` or in {lean}`V`. -/
 private lemma compactSupportCohomologyMayerVietorisδ_compactSupportCohomologyι_eq_zero
     (hUV : U ⊔ V = ⊤) {n m : ℕ} (h : n + 1 = m) (C : Compacts X)
     (hC : (C : Set X) ⊆ U ∨ (C : Set X) ⊆ V)
@@ -458,8 +476,9 @@ private lemma compactSupportCohomologyMayerVietorisδ_compactSupportCohomologyι
         isCompact_empty.isClosed C.isCompact.isClosed n m h, map_zero]
 
 variable (R k M) in
-/-- The connecting map vanishes on classes extended from `Hⁿ_c(U)` and from `Hⁿ_c(V)`: the
-composite `Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X) ⟶ Hᵐ_c(U ∩ V)` is zero. -/
+/-- The connecting map vanishes on classes extended from $`H^n_c(U)` and from $`H^n_c(V)`: the
+composite $`H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X) \longrightarrow H^m_c(U \cap V)` is
+zero. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyMayerVietorisFromBiprod_δ (hUV : U ⊔ V = ⊤) (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -483,7 +502,8 @@ lemma compactSupportCohomologyMayerVietorisFromBiprod_δ (hUV : U ⊔ V = ⊤) (
   · rw [inr_compactSupportCohomologyMayerVietorisFromBiprod_assoc, comp_zero]
     exact key V (Or.inr rfl)
 
-/-- The extensions to `U` and to `V` of a class in the image of the connecting map vanish. -/
+/-- The extensions to {lean}`U` and to {lean}`V` of a class in the image of the connecting map
+vanish. -/
 private lemma compactSupportCohomologyExtend_compactSupportCohomologyMayerVietorisδ_eq_zero
     (hUV : U ⊔ V = ⊤) {n m : ℕ} (h : n + 1 = m) (x : X.compactSupportCohomology R k M n) :
     compactSupportCohomologyExtend (isOpenEmbedding_toTopCat_map (homOfLE inf_le_left)) m
@@ -507,7 +527,8 @@ private lemma compactSupportCohomologyExtend_compactSupportCohomologyMayerVietor
         hK.isClosed hL.isClosed n m h, map_zero]
 
 variable (R k M) in
-/-- The connecting map followed by `Hᵐ_c(U ∩ V) ⟶ Hᵐ_c(U) ⊞ Hᵐ_c(V)` is zero. -/
+/-- The connecting map followed by $`H^m_c(U \cap V) \longrightarrow H^m_c(U) \oplus H^m_c(V)` is
+zero. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyMayerVietorisδ_toBiprod (hUV : U ⊔ V = ⊤) (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -524,11 +545,12 @@ lemma compactSupportCohomologyMayerVietorisδ_toBiprod (hUV : U ⊔ V = ⊤) (n 
       U V hUV h x).2
 
 /-- The heart of exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
-`Hⁿ_c(X)`: a class killed by the connecting map is the difference of the extensions of classes of
-`Hⁿ_c(U)` and `Hⁿ_c(V)`. Represent the class on `K ∪ L` with `K ⊆ U` and `L ⊆ V` compact; its image
-under the connecting morphism of `(X, X ∖ K)` and `(X, X ∖ L)` dies on a compact `T ⊆ U ∩ V`, so
-after enlarging `K` and `L` by `T` it is killed by the connecting morphism, and Mayer–Vietoris
-for the pairs splits it as a difference of classes supported in `K ∪ T ⊆ U` and `L ∪ T ⊆ V`. -/
+$`H^n_c(X)`: a class killed by the connecting map is the difference of the extensions of classes of
+$`H^n_c(U)` and $`H^n_c(V)`. Represent the class on $`K \cup L` with $`K \subseteq U` and
+$`L \subseteq V` compact; its image under the connecting morphism of $`(X, X \setminus K)` and
+$`(X, X \setminus L)` dies on a compact $`T \subseteq U \cap V`, so after enlarging $`K` and $`L` by
+$`T` it is killed by the connecting morphism, and Mayer–Vietoris for the pairs splits it as a
+difference of classes supported in $`K \cup T \subseteq U` and $`L \cup T \subseteq V`. -/
 private lemma exists_compactSupportCohomologyExtend_sub_eq (hUV : U ⊔ V = ⊤) {n m : ℕ}
     (h : n + 1 = m) (x : X.compactSupportCohomology R k M n)
     (hx : compactSupportCohomologyMayerVietorisδ R k M U V hUV n m h x = 0) :
@@ -582,9 +604,9 @@ private lemma exists_compactSupportCohomologyExtend_sub_eq (hUV : U ⊔ V = ⊤)
     (hC.trans (Set.union_subset_union Set.subset_union_left Set.subset_union_left)) a
 
 variable (R k M) in
-/-- **Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
-`Hⁿ_c(X)`**, for an open cover `X = U ∪ V` of a Hausdorff space: a class killed by the connecting
-map is a sum of extensions of classes of `Hⁿ_c(U)` and `Hⁿ_c(V)`. -/
+/-- *Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at $`H^n_c(X)`*,
+for an open cover $`X = U \cup V` of a Hausdorff space: a class killed by the connecting map is a
+sum of extensions of classes of $`H^n_c(U)` and $`H^n_c(V)`. -/
 lemma compactSupportCohomologyMayerVietoris_exact₃ (hUV : U ⊔ V = ⊤) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
@@ -600,9 +622,9 @@ lemma compactSupportCohomologyMayerVietoris_exact₃ (hUV : U ⊔ V = ⊤) (n m 
     inr_compactSupportCohomologyMayerVietorisFromBiprod_apply, map_neg, ← sub_eq_add_neg, hyz]
 
 variable (R k M) in
-/-- **Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
-`Hᵐ_c(U ∩ V)`**, for an open cover `X = U ∪ V` of a Hausdorff space: a class whose extensions to
-`U` and to `V` vanish is in the image of the connecting map. -/
+/-- *Exactness of the Mayer–Vietoris sequence of cohomology with compact supports at
+$`H^m_c(U \cap V)`*, for an open cover $`X = U \cup V` of a Hausdorff space: a class whose
+extensions to {lean}`U` and to {lean}`V` vanish is in the image of the connecting map. -/
 lemma compactSupportCohomologyMayerVietoris_exact₁ (hUV : U ⊔ V = ⊤) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
@@ -649,9 +671,9 @@ lemma compactSupportCohomologyMayerVietoris_exact₁ (hUV : U ⊔ V = ⊤) (n m 
     singularCohomologyComplRestrict_compactSupportCohomologyRestrict_apply]
 
 variable (R k M) in
-/-- If `Hⁿ_c(U ∩ V)` and `Hⁿ⁺¹_c(U ∩ V)` vanish, for instance when `U` and `V` are disjoint, the
-middle map `Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)` of the Mayer–Vietoris sequence of an open cover
-`X = U ∪ V` is an isomorphism. -/
+/-- If $`H^n_c(U \cap V)` and $`H^{n+1}_c(U \cap V)` vanish, for instance when {lean}`U` and
+{lean}`V` are disjoint, the middle map $`H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X)` of the
+Mayer–Vietoris sequence of an open cover $`X = U \cup V` is an isomorphism. -/
 lemma isIso_compactSupportCohomologyMayerVietorisFromBiprod_of_isZero (hUV : U ⊔ V = ⊤) (n : ℕ)
     (h₀ : IsZero (((Opens.toTopCat X).obj (U ⊓ V)).compactSupportCohomology R k M n))
     (h₁ : IsZero (((Opens.toTopCat X).obj (U ⊓ V)).compactSupportCohomology R k M (n + 1))) :
@@ -663,9 +685,9 @@ lemma isIso_compactSupportCohomologyMayerVietorisFromBiprod_of_isZero (hUV : U �
   exact isIso_of_mono_of_epi _
 
 variable (R k M) in
-/-- If `Hⁿ_c(U)`, `Hⁿ_c(V)` and `Hⁿ⁺¹_c(U ∩ V)` vanish, then so does `Hⁿ_c(X)`, for an open cover
-`X = U ∪ V` of a Hausdorff space: it sits between `Hⁿ_c(U) ⊞ Hⁿ_c(V)` and `Hⁿ⁺¹_c(U ∩ V)` in the
-Mayer–Vietoris sequence. -/
+/-- If $`H^n_c(U)`, $`H^n_c(V)` and $`H^{n+1}_c(U \cap V)` vanish, then so does $`H^n_c(X)`, for an
+open cover $`X = U \cup V` of a Hausdorff space: it sits between $`H^n_c(U) \oplus H^n_c(V)` and
+$`H^{n+1}_c(U \cap V)` in the Mayer–Vietoris sequence. -/
 lemma isZero_compactSupportCohomology_of_sup_eq_top (hUV : U ⊔ V = ⊤) (n : ℕ)
     (hU : IsZero (((Opens.toTopCat X).obj U).compactSupportCohomology R k M n))
     (hV : IsZero (((Opens.toTopCat X).obj V).compactSupportCohomology R k M n))
@@ -675,10 +697,10 @@ lemma isZero_compactSupportCohomology_of_sup_eq_top (hUV : U ⊔ V = ⊤) (n : �
     (((biprod_isZero_iff _ _).2 ⟨hU, hV⟩).eq_of_src _ _) (hUV₁.eq_of_tgt _ _)
 
 variable (R k M) in
-/-- For a cover of `X` by two disjoint open sets `U` and `V`, the sum
-`Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)` of the extensions along the subspace inclusions `↥U → X` and
-`↥V → X` is an isomorphism: it is the middle map of the Mayer–Vietoris sequence, and
-`Hᵐ_c(U ∩ V)` vanishes in every degree. -/
+/-- For a cover of {lean}`X` by two disjoint open sets {lean}`U` and {lean}`V`, the sum
+$`H^n_c(U) \oplus H^n_c(V) \longrightarrow H^n_c(X)` of the extensions along the subspace inclusions
+{lean}`↥U → X` and {lean}`↥V → X` is an isomorphism: it is the middle map of the Mayer–Vietoris
+sequence, and $`H^m_c(U \cap V)` vanishes in every degree. -/
 lemma isIso_biprodDesc_compactSupportCohomologyExtend_of_disjoint (hUV : U ⊔ V = ⊤)
     (hd : Disjoint U V) (n : ℕ) :
     IsIso (biprod.desc

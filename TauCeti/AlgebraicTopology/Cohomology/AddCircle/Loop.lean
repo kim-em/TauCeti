@@ -8,34 +8,40 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.AddCircle
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 public import TauCeti.AlgebraicTopology.Singular.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classes of `(ℝ / pℤ) × Y` detected on the tori over loops of `Y`
+# Classes of $`(\mathbb{R} / p\mathbb{Z}) \times Y` detected on the tori over loops of $`Y`
 
-A class `φ ∈ H²((ℝ / pℤ) × Y; M)` of a path-connected space `Y` is pulled back from `Y` exactly
-when it vanishes on the cross product `[ℝ / pℤ] × γ_*[S¹]` for every loop `γ : ℝ / ℤ → Y`, the
-class of the torus `(s, t) ↦ (s, γ t)`
-(`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`). Indeed `φ`
-is pulled back exactly when its slant product `φ / [ℝ / pℤ] ∈ H¹(Y; M)` vanishes
-(`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff`), a class of `H¹` is determined by its
-Kronecker pairings (`TopCat.singularCohomology_one_ext`), the pairing of the slant product with
-`c` is the pairing of `φ` with `[ℝ / pℤ] × c` (`TopCat.singularKronecker_singularSlant`), and every
-class `c ∈ H₁(Y; ℤ)` is the image `γ_*[S¹]` of the circuit class `[S¹] = AddCircle.fundamentalClass
-1` under a loop `γ` (`TauCeti.exists_singularHomologyMap_fundamentalClass_eq`).
+A class $`\varphi \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; M)` of a path-connected space $`Y` is
+pulled back from $`Y` exactly when it vanishes on the cross product
+$`[\mathbb{R} / p\mathbb{Z}] \times \gamma_*[S^1]` for every loop
+$`\gamma : \mathbb{R} / \mathbb{Z} \to Y`, the class of the torus $`(s, t) \mapsto (s, \gamma t)`
+({forward}`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`).
+Indeed $`\varphi` is pulled back exactly when its slant product
+$`\varphi / [\mathbb{R} / p\mathbb{Z}] \in H^1(Y; M)` vanishes
+({name}`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff`), a class of $`H^1` is determined
+by its Kronecker pairings ({name}`TopCat.singularCohomology_one_ext`), the pairing of the slant
+product with $`c` is the pairing of $`\varphi` with $`[\mathbb{R} / p\mathbb{Z}] \times c`
+({name}`TopCat.singularKronecker_singularSlant`), and every class $`c \in H_1(Y; \mathbb{Z})` is the
+image $`\gamma_*[S^1]` of the circuit class $`[S^1]` = {lean}`AddCircle.fundamentalClass 1` under a
+loop $`\gamma` ({name}`TauCeti.exists_singularHomologyMap_fundamentalClass_eq`).
 
-This is how a class on `S¹ × Y` is shown to be pulled back by evaluating it on closed surfaces:
-for the first Chern class of a Hermitian line it reduces integral pullback to curvature integrals
-over tori.
+This is how a class on $`S^1 \times Y` is shown to be pulled back by evaluating it on closed
+surfaces: for the first Chern class of a Hermitian line it reduces integral pullback to curvature
+integrals over tori.
 
 ## Main results
 
-* `TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`: a class of
-  `H²((ℝ / pℤ) × Y; M)` is pulled back from `Y` if and only if it vanishes on the tori over the
-  loops of `Y`.
+* {forward}`TopCat.mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker`: a
+  class of $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; M)` is pulled back from $`Y` if and only if it
+  vanishes on the tori over the loops of $`Y`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.B (cross and slant products).
+* A. Hatcher, _Algebraic Topology_, Section 3.B (cross and slant products).
 -/
 
 public section
@@ -54,10 +60,12 @@ attribute [local instance 1100] ModuleCat.instLinear
 
 variable {p : ℝ} [Fact (0 < p)] {M : ModuleCat.{0} ℤ}
 
-/-- **A class of `(ℝ / pℤ) × Y` is pulled back exactly when it vanishes on the tori over the loops
-of `Y`.** For a path-connected space `Y`, a class `φ ∈ H²((ℝ / pℤ) × Y; M)` is pulled back from `Y`
-if and only if `⟨φ, [ℝ / pℤ] × γ_*[S¹]⟩ = 0` for every continuous loop `γ : ℝ / ℤ → Y`, the cross
-product being the class of the torus `(s, t) ↦ (s, γ t)`. -/
+/-- *A class of $`(\mathbb{R} / p\mathbb{Z}) \times Y` is pulled back exactly when it vanishes on
+the tori over the loops of {lean}`Y`.* For a path-connected space {lean}`Y`, a class
+$`\varphi \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; M)` is pulled back from {lean}`Y` if and only
+if $`\langle \varphi, [\mathbb{R} / p\mathbb{Z}] \times \gamma_*[S^1] \rangle = 0` for every
+continuous loop $`\gamma : \mathbb{R} / \mathbb{Z} \to Y`, the cross product being the class of the
+torus $`(s, t) \mapsto (s, \gamma t)`. -/
 theorem mem_range_singularCohomologyMap_snd_addCircle_iff_forall_singularKronecker
     (φ : (TopCat.of (AddCircle p) ⊗ TopCat.of Y).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ M 2) :
     φ ∈ LinearMap.range (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{0} ℤ)) (k := ℤ)

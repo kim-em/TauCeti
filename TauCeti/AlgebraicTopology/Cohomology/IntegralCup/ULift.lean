@@ -7,51 +7,58 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral classes with values in `ULift ℤ`
+# Integral classes with values in {lean}`ULift ℤ`
 
-Integral Euler and Chern classes, such as `TauCeti.VectorBundleOrientation.eulerClass`, are formed
-with singular chain coefficients and cochain values both `ULift ℤ`, and they are multiplied by the
-cup product along the multiplication `ModuleCat.uliftTensorSelfIso ℤ` of `ULift ℤ`, as in the
-Whitney product formula `TauCeti.VectorBundleOrientation.eulerClass_prod`. The integral cohomology
-`TopCat.integralCohomology`, which pairs with fundamental classes, takes its cochain values in `ℤ`
-instead, and is multiplied by the integral cup product `TopCat.integralCup`.
+Integral Euler and Chern classes, such as
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.EulerClass")}`TauCeti.VectorBundleOrientation.eulerClass`,
+are formed with singular chain coefficients and cochain values both {lean}`ULift ℤ`, and they are
+multiplied by the cup product along the multiplication {lean}`ModuleCat.uliftTensorSelfIso ℤ` of
+{lean}`ULift ℤ`, as in the Whitney product formula
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.Whitney")}`TauCeti.VectorBundleOrientation.eulerClass_prod`.
+The integral cohomology {name}`TopCat.integralCohomology`, which pairs with fundamental classes,
+takes its cochain values in $`\mathbb{Z}` instead, and is multiplied by the integral cup product
+{name}`TopCat.integralCup`.
 
-The two are identified by changing the cochain values along the isomorphism `ULift ℤ ≅ ℤ`
-(`TopCat.singularCohomologyValueIso` for `TauCeti.integralCoeffIso`). This file shows that the
-identification is multiplicative: it carries the cup product along the multiplication of
-`ULift ℤ` to the integral cup product
-(`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_singularCup`) and the class of the
-constant cocycle `1` to the unit class `TopCat.integralCohomologyOne`
-(`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle`).
+The two are identified by changing the cochain values along the isomorphism {lean}`ULift ℤ ≅ ℤ`
+({name}`TopCat.singularCohomologyValueIso` for {name}`TauCeti.integralCoeffIso`). This file shows
+that the identification is multiplicative: it carries the cup product along the multiplication of
+{lean}`ULift ℤ` to the integral cup product
+({forward}`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_singularCup`) and the class of the
+constant cocycle $`1` to the unit class {name}`TopCat.integralCohomologyOne`
+({forward}`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle`).
 
-Composed with `TopCat.integralCohomologyEquiv`, which carries the integral cup product to the cup
-product with unit coefficients, this gives the equivalence `TopCat.uliftIntegralCohomologyEquiv`
-reading classes with values in `ULift ℤ` in unit coefficients. It carries the cup product along
-the multiplication of `ULift ℤ` to the cup product along the left unitor
-(`TopCat.uliftIntegralCohomologyEquiv_singularCup`) and the class of the constant cocycle `1` to
-the unit class (`TopCat.uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle`), so products
-of classes with values in `ULift ℤ` can be computed in the cohomology ring with unit coefficients
-`TopCat.evenSingularCohomologyGCommRing`.
+Composed with {name}`TopCat.integralCohomologyEquiv`, which carries the integral cup product to the
+cup product with unit coefficients, this gives the equivalence
+{forward}`TopCat.uliftIntegralCohomologyEquiv` reading classes with values in {lean}`ULift ℤ` in
+unit coefficients. It carries the cup product along the multiplication of {lean}`ULift ℤ` to the cup
+product along the left unitor ({forward}`TopCat.uliftIntegralCohomologyEquiv_singularCup`) and the
+class of the constant cocycle $`1` to the unit class
+({forward}`TopCat.uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle`), so products of
+classes with values in {lean}`ULift ℤ` can be computed in the cohomology ring with unit coefficients
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Ring")}`TopCat.evenSingularCohomologyGCommRing`.
 
 ## Main definitions
 
-* `TopCat.uliftIntegralCohomologyEquiv`: classes with values in `ULift ℤ` read in unit
-  coefficients.
+* {forward}`TopCat.uliftIntegralCohomologyEquiv`: classes with values in {lean}`ULift ℤ` read in
+  unit coefficients.
 
 ## Main results
 
-* `TopCat.singularCohomologyValueMap_integralCoeffIso_hom_singularCup`: changing the cochain
-  values along `ULift ℤ ≅ ℤ` carries the cup product along the multiplication of `ULift ℤ` to the
-  integral cup product.
-* `TopCat.singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle`: it
-  sends the class of the constant cocycle `1` to the unit class.
-* `TopCat.uliftIntegralCohomologyEquiv_singularCup`,
-  `TopCat.uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle`: reading in unit
+* {forward}`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_singularCup`: changing the
+  cochain values along {lean}`ULift ℤ ≅ ℤ` carries the cup product along the multiplication of
+  {lean}`ULift ℤ` to the integral cup product.
+* {forward}`TopCat.singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle`:
+  it sends the class of the constant cocycle $`1` to the unit class.
+* {forward}`TopCat.uliftIntegralCohomologyEquiv_singularCup`,
+  {forward}`TopCat.uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle`: reading in unit
   coefficients is multiplicative and preserves the unit.
-* `TopCat.uliftIntegralCohomologyEquiv_naturality`: reading in unit coefficients commutes with the
-  maps induced by continuous maps.
+* {forward}`TopCat.uliftIntegralCohomologyEquiv_naturality`: reading in unit coefficients commutes
+  with the maps induced by continuous maps.
 -/
 
 public section
@@ -68,9 +75,9 @@ namespace TopCat
 
 variable (X : TopCat.{0})
 
-/-- **Changing the values to `ℤ` is multiplicative.** Changing the cochain values along
-`ULift ℤ ≅ ℤ` carries the cup product along the multiplication of `ULift ℤ`
-(`ModuleCat.uliftTensorSelfIso`) to the integral cup product `TopCat.integralCup`. -/
+/-- *Changing the values to $`\mathbb{Z}` is multiplicative.* Changing the cochain values along
+{lean}`ULift ℤ ≅ ℤ` carries the cup product along the multiplication of {lean}`ULift ℤ`
+({name}`ModuleCat.uliftTensorSelfIso`) to the integral cup product {name}`TopCat.integralCup`. -/
 theorem singularCohomologyValueMap_integralCoeffIso_hom_singularCup (p q n : ℕ) (h : p + q = n)
     (a : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) p)
     (b : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) q) :
@@ -100,9 +107,9 @@ theorem singularCohomologyValueMap_integralCoeffIso_hom_singularCup (p q n : ℕ
     integralCup_def, singularCup_homologyMap_linearYonedaObjMap_left,
     singularCup_homologyMap_linearYonedaObjMap_right, hu, hμ]
 
-/-- **Changing the values to `ℤ` preserves the unit.** Changing the cochain values along
-`ULift ℤ ≅ ℤ` sends the class of the constant cocycle `1` with values in `ULift ℤ` to the unit
-class `1 ∈ H⁰(X; ℤ)` (`TopCat.integralCohomologyOne`). -/
+/-- *Changing the values to $`\mathbb{Z}` preserves the unit.* Changing the cochain values along
+{lean}`ULift ℤ ≅ ℤ` sends the class of the constant cocycle $`1` with values in {lean}`ULift ℤ` to
+the unit class $`1 \in H^0(X; \mathbb{Z})` ({name}`TopCat.integralCohomologyOne`). -/
 theorem singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle :
     X.singularCohomologyValueMap ℤ integralCoeffIso.hom 0
         ((X.singularCochainComplex (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -137,11 +144,11 @@ theorem singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingular
       (X.singularCohomologyValueMap ℤ integralCoeffIso.hom 0 one), ← hb,
     ← singularCohomologyValueMap_integralCoeffIso_hom_singularCup, hone]
 
-/-- **Classes with values in `ULift ℤ` in unit coefficients.** The cohomology with chain
-coefficients and cochain values `ULift ℤ`, in which Euler and Chern classes are formed, is the
-cohomology with chain coefficients and cochain values the unit object `ℤ` of `ModuleCat ℤ`: change
-the cochain values along `ULift ℤ ≅ ℤ` (`TopCat.singularCohomologyValueIso`), then apply
-`TopCat.integralCohomologyEquiv`. -/
+/-- *Classes with values in {lean}`ULift ℤ` in unit coefficients.* The cohomology with chain
+coefficients and cochain values {lean}`ULift ℤ`, in which Euler and Chern classes are formed, is the
+cohomology with chain coefficients and cochain values the unit object $`\mathbb{Z}` of
+{lean}`ModuleCat ℤ`: change the cochain values along {lean}`ULift ℤ ≅ ℤ`
+({name}`TopCat.singularCohomologyValueIso`), then apply {name}`TopCat.integralCohomologyEquiv`. -/
 -- The codomain is the codomain of `TopCat.integralCohomologyEquiv`, taken with the `ℤ`-linear
 -- structure `ModuleCat.instLinear` of a category of modules, which the cohomology ring
 -- `TopCat.evenSingularCohomologyGCommRing` uses; instance search would find the structure
@@ -153,8 +160,8 @@ def uliftIntegralCohomologyEquiv (n : ℕ) :
   (X.singularCohomologyValueIso ℤ integralCoeffIso n).toLinearEquiv ≪≫ₗ
     X.integralCohomologyEquiv n
 
-/-- `TopCat.uliftIntegralCohomologyEquiv` changes the cochain values along `ULift ℤ ≅ ℤ` and then
-applies `TopCat.integralCohomologyEquiv`. -/
+/-- {name}`TopCat.uliftIntegralCohomologyEquiv` changes the cochain values along {lean}`ULift ℤ ≅ ℤ`
+and then applies {name}`TopCat.integralCohomologyEquiv`. -/
 theorem uliftIntegralCohomologyEquiv_apply (n : ℕ)
     (a : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) n) :
     X.uliftIntegralCohomologyEquiv n a =
@@ -162,9 +169,9 @@ theorem uliftIntegralCohomologyEquiv_apply (n : ℕ)
   rw [uliftIntegralCohomologyEquiv, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     singularCohomologyValueIso_hom]
 
-/-- **Reading in unit coefficients preserves the unit.** `TopCat.uliftIntegralCohomologyEquiv`
-sends the class of the constant cocycle `1` with values in `ULift ℤ` to the unit class
-`TopCat.singularCohomologyZeroOne`. -/
+/-- *Reading in unit coefficients preserves the unit.* {name}`TopCat.uliftIntegralCohomologyEquiv`
+sends the class of the constant cocycle $`1` with values in {lean}`ULift ℤ` to the unit class
+{name}`TopCat.singularCohomologyZeroOne`. -/
 @[simp]
 theorem uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle :
     X.uliftIntegralCohomologyEquiv 0
@@ -176,10 +183,12 @@ theorem uliftIntegralCohomologyEquiv_homologyπ_constSingularCocycle :
     singularCohomologyValueMap_integralCoeffIso_hom_homologyπ_constSingularCocycle,
     integralCohomologyEquiv_integralCohomologyOne]
 
-/-- **Reading in unit coefficients is multiplicative.** `TopCat.uliftIntegralCohomologyEquiv`
-carries the cup product along the multiplication of `ULift ℤ` (`ModuleCat.uliftTensorSelfIso`) to
-the cup product along the inverse left unitor and the left unitor of `ℤ`, the product of the
-cohomology ring `TopCat.evenSingularCohomologyGCommRing`. -/
+/-- *Reading in unit coefficients is multiplicative.* {name}`TopCat.uliftIntegralCohomologyEquiv`
+carries the cup product along the multiplication of {lean}`ULift ℤ`
+({name}`ModuleCat.uliftTensorSelfIso`) to the cup product along the inverse left unitor and the left
+unitor of $`\mathbb{Z}`, the product of the cohomology ring
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Ring")}`TopCat.evenSingularCohomologyGCommRing`.
+-/
 theorem uliftIntegralCohomologyEquiv_singularCup (p q n : ℕ) (h : p + q = n)
     (a : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) p)
     (b : X.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) q) :
@@ -197,8 +206,8 @@ theorem uliftIntegralCohomologyEquiv_singularCup (p q n : ℕ) (h : p + q = n)
     uliftIntegralCohomologyEquiv_apply, singularCohomologyValueMap_integralCoeffIso_hom_singularCup,
     integralCohomologyEquiv_integralCup]
 
-/-- **Naturality of reading in unit coefficients.** `TopCat.uliftIntegralCohomologyEquiv` commutes
-with the maps induced by continuous maps. -/
+/-- *Naturality of reading in unit coefficients.* {name}`TopCat.uliftIntegralCohomologyEquiv`
+commutes with the maps induced by continuous maps. -/
 theorem uliftIntegralCohomologyEquiv_naturality {Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ)
     (a : Y.singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) n) :
     X.uliftIntegralCohomologyEquiv n (TopCat.singularCohomologyMap f n a) =

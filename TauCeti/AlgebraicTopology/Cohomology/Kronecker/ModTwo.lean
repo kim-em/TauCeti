@@ -11,60 +11,72 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating mod-two cohomology classes on integral homology classes
 
-Let `X` be a space and `w ∈ Hⁿ(X; 𝔽₂)` a mod-two singular cohomology class, for instance a
-Stiefel–Whitney class (`TauCeti.stiefelWhitneyClass`). Evaluating `w` on the reduction modulo two
-of integral classes gives an additive map
+Let $`X` be a space and $`w \in H^n(X; \mathbb{F}_2)` a mod-two singular cohomology class, for
+instance a Stiefel–Whitney class
+({name (scope := "TauCeti.Topology.VectorBundle.Projectivization.StiefelWhitney")}`TauCeti.stiefelWhitneyClass`).
+Evaluating $`w` on the reduction modulo two of integral classes gives an additive map
 
-`⟨w, ρ -⟩ : Hₙ(X; ℤ) →+ ℤ/2`
+the additive map $`\langle w, \rho(-)\rangle` from $`H_n(X; \mathbb{Z})` to $`\mathbb{Z}/2`
 
-(`TopCat.modTwoKronecker`), where `ρ : Hₙ(X; ℤ) → Hₙ(X; 𝔽₂)` is the reduction modulo two with
-values in homology over the field `𝔽₂` (`TopCat.singularHomologyReductionModTwo` of
-`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`), and the evaluation is the Kronecker map
-of singular cohomology (`TopCat.singularKronecker`). This is how a mod-two class is paired with
-the integral classes of surfaces mapped into `X`: the sign `(-1) ^ ⟨w₂(TQ), Γ_*[T²]⟩` along a loop
-of free loops `Γ` of a manifold `Q`, which enters the Viterbo isomorphism with DG coefficients of
-Barraud–Damian–Humilière–Oancea, is the torus sign (`TauCeti.RankOneLocalSystem.torusSign`) of
-`⟨w₂(TQ), ρ -⟩`.
+({forward}`TopCat.modTwoKronecker`), where $`\rho : H_n(X; \mathbb{Z}) \to H_n(X; \mathbb{F}_2)` is
+the reduction modulo two with values in homology over the field $`\mathbb{F}_2`
+({name}`TopCat.singularHomologyReductionModTwo` of
+{module}`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`), and the evaluation is the
+Kronecker map of singular cohomology ({name}`TopCat.singularKronecker`). This is how a mod-two class
+is paired with the integral classes of surfaces mapped into $`X`: the sign
+$`(-1)^{\langle w_2(TQ), \Gamma_*[T^2]\rangle}` along a loop of free loops $`\Gamma` of a manifold
+$`Q`, which enters the Viterbo isomorphism with DG coefficients of Barraud–Damian–Humilière–Oancea,
+is the torus sign
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.TorusSign")}`TauCeti.RankOneLocalSystem.torusSign`)
+of $`\langle w_2(TQ), \rho(-)\rangle`.
 
-The pairing is linear in `w` and natural: `⟨f^*w, ρ x⟩ = ⟨w, ρ f_*x⟩` for a continuous map `f`
-(`TopCat.modTwoKronecker_singularCohomologyMap`), since the reduction modulo two and the Kronecker
-map are natural.
+The pairing is linear in $`w` and natural:
+$`\langle f^*w, \rho(x)\rangle = \langle w, \rho(f_*x)\rangle` for a continuous map $`f`
+({forward}`TopCat.modTwoKronecker_singularCohomologyMap`), since the reduction modulo two and the
+Kronecker map are natural.
 
-The pairing determines `w` exactly when the reduction modulo two is onto
-(`TopCat.injective_modTwoKronecker_iff_surjective`): over the field `𝔽₂` a class is determined by
-its values on homology, and every linear form on homology is the value of a class, by the universal
-coefficient theorem. By the coefficient long exact sequence of `0 → ℤ → ℤ → ℤ/2 → 0`, in degree
-`n + 1` this holds exactly when multiplication by two is injective on `Hₙ(X; ℤ)`
-(`TopCat.injective_modTwoKronecker_succ_iff`). For instance on the real projective plane,
-`H₁(RP²; ℤ) ≅ ℤ/2` has two-torsion: `H₂(RP²; ℤ) = 0`, so every pairing vanishes, while
-`H²(RP²; 𝔽₂) ≅ 𝔽₂` (`TauCeti.RealProjectiveSpace.not_injective_modTwoKronecker_two`).
+The pairing determines $`w` exactly when the reduction modulo two is onto
+({forward}`TopCat.injective_modTwoKronecker_iff_surjective`): over the field $`\mathbb{F}_2` a class
+is determined by its values on homology, and every linear form on homology is the value of a class,
+by the universal coefficient theorem. By the coefficient long exact sequence of
+$`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/2 \to 0`, in degree $`n + 1` this holds exactly
+when multiplication by two is injective on $`H_n(X; \mathbb{Z})`
+({forward}`TopCat.injective_modTwoKronecker_succ_iff`). For instance on the real projective plane,
+$`H_1(\mathrm{RP}^2; \mathbb{Z}) \cong \mathbb{Z}/2` has two-torsion:
+$`H_2(\mathrm{RP}^2; \mathbb{Z}) = 0`, so every pairing vanishes, while
+$`H^2(\mathrm{RP}^2; \mathbb{F}_2) \cong \mathbb{F}_2`
+({name (scope := "TauCeti.Examples.AlgebraicTopology.Cohomology.Kronecker.ModTwo")}`TauCeti.RealProjectiveSpace.not_injective_modTwoKronecker_two`).
 
-The space lives in the lowest universe, as the field `𝔽₂ = ZMod 2` does.
+The space lives in the lowest universe, as the field {forward_lean}`𝔽₂ = ZMod 2` does.
 
 ## Main definitions
 
-* `TopCat.modTwoKronecker`: the evaluation `w ↦ ⟨w, ρ -⟩` of mod-two cohomology classes on
-  integral homology classes.
+* {forward}`TopCat.modTwoKronecker`: the evaluation $`w \mapsto \langle w, \rho -\rangle` of mod-two
+  cohomology classes on integral homology classes.
 
 ## Main results
 
-* `TopCat.modTwoKronecker_singularCohomologyMap`: naturality in the space.
-* `TopCat.injective_modTwoKronecker_iff_surjective`: a class is determined by its values on
+* {forward}`TopCat.modTwoKronecker_singularCohomologyMap`: naturality in the space.
+* {forward}`TopCat.injective_modTwoKronecker_iff_surjective`: a class is determined by its values on
   integral classes exactly when the reduction modulo two is onto.
-* `TopCat.injective_modTwoKronecker_succ_iff`: a class of degree `n + 1` is determined by its
-  values on integral classes exactly when multiplication by two is injective on `Hₙ(X; ℤ)`.
+* {forward}`TopCat.injective_modTwoKronecker_succ_iff`: a class of degree $`n + 1` is determined by
+  its values on integral classes exactly when multiplication by two is injective on
+  $`H_n(X; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1 (the universal coefficient theorem) and Section 3.A (change of coefficients).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §§1.5 and 4.1 (the sign
-  `(-1) ^ ⟨w₂(TQ), Γ_*[T²]⟩`).
+  $`(-1)^{\langle w_2(TQ), \Gamma_*[T^2]\rangle}`).
 -/
 
 public section
@@ -77,10 +89,11 @@ namespace TopCat
 
 variable (X : TopCat.{0}) (n : ℕ)
 
-/-- **The evaluation of mod-two cohomology classes on integral homology classes**: a class
-`w ∈ Hⁿ(X; 𝔽₂)` gives the additive map `x ↦ ⟨w, ρ x⟩` from `Hₙ(X; ℤ)` to `ℤ/2`, the Kronecker map
-(`TopCat.singularKronecker`) after the reduction modulo two
-(`TopCat.singularHomologyReductionModTwo`). It is `𝔽₂`-linear in `w`. -/
+/-- *The evaluation of mod-two cohomology classes on integral homology classes*: a class
+$`w \in H^n(X; \mathbb{F}_2)` gives the additive map $`x \mapsto \langle w, \rho x\rangle` from
+$`H_n(X; \mathbb{Z})` to $`\mathbb{Z}/2`, the Kronecker map ({name}`TopCat.singularKronecker`) after
+the reduction modulo two ({name}`TopCat.singularHomologyReductionModTwo`). It is
+$`\mathbb{F}_2`-linear in $`w`. -/
 def modTwoKronecker :
     X.singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2) (𝟙_ (ModuleCat.{0} (ZMod 2))) n
       →ₗ[ZMod 2]
@@ -92,7 +105,8 @@ def modTwoKronecker :
 
 variable {X n}
 
-/-- The pairing of a mod-two class `w` with an integral class `x` is `⟨w, ρ x⟩`. -/
+/-- The pairing of a mod-two class {lean}`w` with an integral class {lean}`x` is
+$`\langle w, \rho x\rangle`. -/
 theorem modTwoKronecker_apply
     (w : X.singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2)
       (𝟙_ (ModuleCat.{0} (ZMod 2))) n)
@@ -101,8 +115,9 @@ theorem modTwoKronecker_apply
       X.singularKronecker (ZMod 2) n w (X.singularHomologyReductionModTwo n x) :=
   (rfl)
 
-/-- **Naturality of the pairing**, `⟨f^*w, ρ x⟩ = ⟨w, ρ f_*x⟩`: for a continuous map `f`, the
-pairing of the pull-back of `w` is the pairing of `w` after the push-forward along `f`. -/
+/-- *Naturality of the pairing*, $`\langle f^*w, \rho(x)\rangle = \langle w, \rho(f_*x)\rangle`: for
+a continuous map {lean}`f`, the pairing of the pull-back of {lean}`w` is the pairing of {lean}`w`
+after the push-forward along {lean}`f`. -/
 theorem modTwoKronecker_singularCohomologyMap {Y : TopCat.{0}} (f : X ⟶ Y)
     (w : Y.singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2))) (ZMod 2)
       (𝟙_ (ModuleCat.{0} (ZMod 2))) n) :
@@ -115,9 +130,9 @@ theorem modTwoKronecker_singularCohomologyMap {Y : TopCat.{0}} (f : X ⟶ Y)
     singularKronecker_naturality]
 
 variable (X n) in
-/-- **A mod-two class is determined by its values on integral classes** exactly when the reduction
-modulo two is onto: over the field `𝔽₂` a class is determined by its values on homology, and every
-linear form on homology is the value of a class. -/
+/-- *A mod-two class is determined by its values on integral classes* exactly when the reduction
+modulo two is onto: over the field $`\mathbb{F}_2` a class is determined by its values on homology,
+and every linear form on homology is the value of a class. -/
 theorem injective_modTwoKronecker_iff_surjective :
     Function.Injective (X.modTwoKronecker n) ↔
       Function.Surjective (X.singularHomologyReductionModTwo n) := by
@@ -152,9 +167,9 @@ theorem injective_modTwoKronecker_iff_surjective :
     simpa [modTwoKronecker_apply] using DFunLike.congr_fun hw x
 
 variable (X n) in
-/-- **A mod-two class of degree `n + 1` is determined by its values on integral classes** exactly
-when multiplication by two is injective on `Hₙ(X; ℤ)`: then and only then is the reduction modulo
-two onto `Hₙ₊₁(X; 𝔽₂)`. -/
+/-- *A mod-two class of degree $`n + 1` is determined by its values on integral classes* exactly
+when multiplication by two is injective on $`H_n(X; \mathbb{Z})`: then and only then is the
+reduction modulo two onto $`H_{n+1}(X; \mathbb{F}_2)`. -/
 theorem injective_modTwoKronecker_succ_iff :
     Function.Injective (X.modTwoKronecker (n + 1)) ↔
       Function.Injective fun y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj

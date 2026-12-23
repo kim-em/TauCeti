@@ -11,59 +11,70 @@ public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Relative
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cap product of relative cohomology with relative homology
 
-For a topological pair `(X, A)`, a relative cochain `φ` of degree `p` vanishes on the singular
-simplices of `A`. Capping a singular `n`-simplex `σ` of `X` with `φ` gives `φ(σ|[0, …, p])` times
-the back face `σ|[p, …, n]`, so it vanishes as soon as `σ` lies in `A`: capping with a relative
-cochain descends to relative chains, with values in the chains of `X`. On homology this is the
-relative cap product
+For a topological pair $`(X, A)`, a relative cochain $`\varphi` of degree $`p` vanishes on the
+singular simplices of $`A`. Capping a singular $`n`-simplex $`\sigma` of $`X` with $`\varphi` gives
+$`\varphi(\sigma|[0, \ldots, p])` times the back face $`\sigma|[p, \ldots, n]`, so it vanishes as
+soon as $`\sigma` lies in $`A`: capping with a relative cochain descends to relative chains, with
+values in the chains of $`X`. On homology this is the relative cap product
 
-`Hᵖ(X, A; M) ⊗ Hₙ(X, A) ⟶ H_q(X)`,  `p + q = n`,
+$`H^p(X, A; M) \otimes H_n(X, A) \longrightarrow H_q(X)`,  $`p + q = n`,
 
-which is the cap product used in Poincaré and Lefschetz duality: capping relative cohomology
-classes `Hᵖ(M, M ∖ K)` with the fundamental classes `Hₙ(M, M ∖ K)` of compact subsets of a
-manifold `M`.
+which is the cap product used in Poincaré and Lefschetz duality: capping relative cohomology classes
+$`H^p(M, M \setminus K)` with the fundamental classes $`H_n(M, M \setminus K)` of compact subsets of
+a manifold $`M`.
 
-The construction descends the Alexander–Whitney diagonal `C(X) ⟶ C(X) ⊗ C(X)`, followed by the
-quotient map on the first factor, to a chain map `C(X, A) ⟶ C(X, A) ⊗ C(X)`
-(`TopPair.alexanderWhitneyDiagonal`, in
-`TauCeti/AlgebraicTopology/Singular/AlexanderWhitney/Relative.lean`), and applies the cap product
-of chains and cochains along a diagonal, `TauCeti.ChainComplex.cap`. The coefficients are as for
-the absolute cap product `TopCat.singularCap`: a coefficient morphism `u : T ⟶ R ⊗ S` and a
-pairing `μ : M ⊗ S ⟶ N` in an abelian monoidal category.
+The construction descends the Alexander–Whitney diagonal $`C(X) \longrightarrow C(X) \otimes C(X)`,
+followed by the quotient map on the first factor, to a chain map
+$`C(X, A) \longrightarrow C(X, A) \otimes C(X)` ({name}`TopPair.alexanderWhitneyDiagonal`, in
+{module}`TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Relative`), and applies the cap product
+of chains and cochains along a diagonal, {name}`TauCeti.ChainComplex.cap`. The coefficients are as
+for the absolute cap product {name}`TopCat.singularCap`: a coefficient morphism
+$`u : T \longrightarrow R \otimes S` and a pairing $`\mu : M \otimes S \longrightarrow N` in an
+abelian monoidal category.
 
 ## Main definitions and results
 
-* `TopPair.ιChainComplex_singularChainComplexπ_capChain_alexanderWhitneyDiagonal`: the relative
-  cap product of the image of a singular simplex and a relative cochain.
-* `TopPair.singularCap`: the relative cap product `Hᵖ(X, A; R, M) ⟶ (Hₙ(X, A; T) ⟶ H_q(X; N))`,
-  with `TopPair.singularCap_homologyπ` computing it on classes of relative cycles and cocycles.
-* `TopPair.singularCap_singularCohomologyπ`: compatibility with the absolute cap product,
-  `x ⌢ j^*α = j_*x ⌢ α` for `j^* : Hᵖ(X, A) ⟶ Hᵖ(X)` and `j_* : Hₙ(X) ⟶ Hₙ(X, A)`.
-* `TopPair.singularCap_naturality`: naturality in maps of pairs, the projection formula
-  `f_*(x ⌢ f^*α) = f_*x ⌢ α`.
-* `TopPair.singularCap_coefficient_naturality`: the native relative cap product commutes with
-  compatible changes of every coefficient object.
-* `TopPair.singularCap_coefficient_naturality_map`: the same square combined with a map of pairs.
-* `TopPair.singularCapWith`: for abelian groups, capping with a fixed class `γ ∈ Hₙ(X, A; ℤ)` as
-  a morphism `Hᵖ(X, A; L) ⟶ H_q(X; L)` of abelian groups; the local instance
-  `CategoryTheory.MonoidalPreadditive.monoidalLinearInt` supplies the `ℤ`-linear structure.
-* `TopPair.singularCap_singularCohomologyδ`: compatibility with the connecting morphisms of the
-  pair, `x ⌢ δβ = i_*(∂x ⌢ β)` for `β ∈ Hᵖ(A)`, `x ∈ Hₙ(X, A)` and `i : A ⟶ X` the inclusion.
+* {forward}`TopPair.ιChainComplex_singularChainComplexπ_capChain_alexanderWhitneyDiagonal`: the
+  relative cap product of the image of a singular simplex and a relative cochain.
+* {forward}`TopPair.singularCap`: the relative cap product
+  $`H^p(X, A; R, M) \longrightarrow (H_n(X, A; T) \longrightarrow H_q(X; N))`, with
+  {forward}`TopPair.singularCap_homologyπ` computing it on classes of relative cycles and cocycles.
+* {forward}`TopPair.singularCap_singularCohomologyπ`: compatibility with the absolute cap product,
+  $`x \frown j^*\alpha = j_*x \frown \alpha` for $`j^* : H^p(X, A) \longrightarrow H^p(X)` and
+  $`j_* : H_n(X) \longrightarrow H_n(X, A)`.
+* {forward}`TopPair.singularCap_naturality`: naturality in maps of pairs, the projection formula
+  $`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`.
+* {forward}`TopPair.singularCap_coefficient_naturality`: the native relative cap product commutes
+  with compatible changes of every coefficient object.
+* {forward}`TopPair.singularCap_coefficient_naturality_map`: the same square combined with a map of
+  pairs.
+* {forward}`TopPair.singularCapWith`: for abelian groups, capping with a fixed class
+  $`\gamma \in H_n(X, A; \mathbb{Z})` as a morphism $`H^p(X, A; L) \longrightarrow H_q(X; L)` of
+  abelian groups; the local instance {name}`CategoryTheory.MonoidalPreadditive.monoidalLinearInt`
+  supplies the $`\mathbb{Z}`-linear structure.
+* {forward}`TopPair.singularCap_singularCohomologyδ`: compatibility with the connecting morphisms of
+  the pair, $`x \frown \delta\beta = i_*(\partial x \frown \beta)` for $`\beta \in H^p(A)`,
+  $`x \in H_n(X, A)` and $`i : A \longrightarrow X` the inclusion.
 
-The proof of the last identity is a cochain computation. Lift `β` to a cochain `b` of `X` whose
-coboundary represents `δβ`, and lift a relative cycle to a chain `z` of `X` by the degreewise
-splitting of `0 ⟶ C(A) ⟶ C(X) ⟶ C(X, A) ⟶ 0`, so that `∂z` is a cycle of `A` representing `∂x`.
-The boundary formula for the cap product gives `z ⌢ δb = ∂z ⌢ b - (-1)ᵖ ∂(z ⌢ b)`, and `∂z ⌢ b`
-is the image of `∂z ⌢ β` under `i`.
+The proof of the last identity is a cochain computation. Lift $`\beta` to a cochain $`b` of $`X`
+whose coboundary represents $`\delta\beta`, and lift a relative cycle to a chain $`z` of $`X` by the
+degreewise splitting of
+$`0 \longrightarrow C(A) \longrightarrow C(X) \longrightarrow C(X, A) \longrightarrow 0`, so that
+$`\partial z` is a cycle of $`A` representing $`\partial x`. The boundary formula for the cap
+product gives $`z \frown \delta b = \partial z \frown b - (-1)^p \partial(z \frown b)`, and
+$`\partial z \frown b` is the image of $`\partial z \frown \beta` under $`i`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the relative cap product `Hₙ(X, A) × Hᵖ(X, A) ⟶ H_{n - p}(X)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.3, the relative cap product $`H_n(X, A) \times H^p(X, A) \longrightarrow H_{n - p}(X)`.
 -/
 
 public section
@@ -101,8 +112,8 @@ lemma capChain_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (k : Type*)
     (SSet.chainComplexPairing_naturality (TopCat.toSSet.map (TopPair.Hom.fst f)) μ).symm
     p q n h φ).symm
 
-/-- Capping the image of a singular chain of `X` in the relative chains of `(X, A)` with a
-relative cochain is capping the chain with the cochain of `X` it restricts to. -/
+/-- Capping the image of a singular chain of {name}`X` in the relative chains of $`(X, A)` with a
+relative cochain is capping the chain with the cochain of {name}`X` it restricts to. -/
 @[reassoc]
 lemma singularChainComplexπ_capChain_alexanderWhitneyDiagonal (P : TopPair.{w}) (k : Type*)
     [Semiring k] [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N)
@@ -121,11 +132,11 @@ lemma singularChainComplexπ_capChain_alexanderWhitneyDiagonal (P : TopPair.{w})
   rw [HomologicalComplex.id_f, Category.comp_id] at this
   exact this.symm
 
-/-- **The relative cap product of a singular simplex and a relative cochain**: for a relative
-cochain `φ` of degree `p`, capping the image in the relative chains of `(X, A)` of a singular
-`(p + q)`-simplex `σ` of `X` with `φ` gives the back `q`-face of `σ`, with coefficient `φ` of the
-image of the front `p`-face of `σ` paired with `S` through `μ`, after the coefficient morphism
-`u`. -/
+/-- *The relative cap product of a singular simplex and a relative cochain*: for a relative cochain
+{lean}`φ` of degree {lean}`p`, capping the image in the relative chains of $`(X, A)` of a singular
+$`(p + q)`-simplex {lean}`σ` of {name}`X` with {lean}`φ` gives the back {lean}`q`-face of {lean}`σ`,
+with coefficient {lean}`φ` of the image of the front {lean}`p`-face of {lean}`σ` paired with
+{lean}`S` through {lean}`μ`, after the coefficient morphism {lean}`u`. -/
 lemma ιChainComplex_singularChainComplexπ_capChain_alexanderWhitneyDiagonal (P : TopPair.{w})
     (k : Type*) [Semiring k] [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N)
     (p q n : ℕ) (h : p + q = n) (φ : (P.singularChainComplex R).X p ⟶ M)
@@ -150,10 +161,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [MonoidalPreadditive C] {R S T M N : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- **The relative cap product** `Hᵖ(X, A; R, M) ⟶ (Hₙ(X, A; T) ⟶ H_q(X; N))` for `p + q = n`:
-the cap product of relative homology and relative cohomology classes along the relative
-Alexander–Whitney diagonal `P.alexanderWhitneyDiagonal u` and the chain map induced by the pairing
-`μ : M ⊗ S ⟶ N`, `k`-linear in the cohomology class. -/
+/-- *The relative cap product*
+$`H^p(X, A; R, M) \longrightarrow (H_n(X, A; T) \longrightarrow H_q(X; N))` for $`p + q = n`: the
+cap product of relative homology and relative cohomology classes along the relative
+Alexander–Whitney diagonal {lean}`P.alexanderWhitneyDiagonal u` and the chain map induced by the
+pairing $`\mu : M \otimes S \longrightarrow N`, {lean}`k`-linear in the cohomology class. -/
 def singularCap (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k C] [MonoidalLinear k C]
     (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N) (p q n : ℕ) (h : p + q = n) :
     P.singularCohomology R k M p →ₗ[k]
@@ -184,9 +196,9 @@ lemma singularCap_homologyπ (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k C]
         ((TopCat.toSSet.obj P.fst).chainComplex N).homologyπ q :=
   TauCeti.ChainComplex.cap_homologyπ _ _ _ _ _ _ _
 
-/-- **Compatibility of the relative and absolute cap products**: for a class `α` of `Hᵖ(X, A)`
-with image `j^*α` in `Hᵖ(X)`, and a class `x` of `Hₙ(X)` with image `j_*x` in `Hₙ(X, A)`,
-`x ⌢ j^*α = j_*x ⌢ α`. -/
+/-- *Compatibility of the relative and absolute cap products*: for a class {lean}`α` of $`H^p(X, A)`
+with image $`j^*\alpha` in $`H^p(X)`, and a class $`x` of $`H_n(X)` with image $`j_*x` in
+$`H_n(X, A)`, $`x \frown j^*\alpha = j_*x \frown \alpha`. -/
 lemma singularCap_singularCohomologyπ (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k C]
     [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N) (p q n : ℕ) (h : p + q = n)
     (α : P.singularCohomology R k M p) :
@@ -201,10 +213,11 @@ lemma singularCap_singularCohomologyπ (P : TopPair.{w}) (k : Type*) [Ring k] [L
   rw [TopCat.singularCap_def, singularCap_def]
   exact this
 
-/-- **Naturality of the relative cap product**, the projection formula `f_*(x ⌢ f^*α) = f_*x ⌢ α`:
-for a map of pairs `f : (X, A) ⟶ (Y, B)`, capping with the pull-back of a relative cohomology
-class of `(Y, B)` and pushing forward along `f` is pushing forward along `f` and capping with the
-class. -/
+/-- *Naturality of the relative cap product*, the projection formula
+$`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`: for a map of pairs
+$`f : (X, A) \longrightarrow (Y, B)`, capping with the pull-back of a relative cohomology class of
+$`(Y, B)` and pushing forward along {lean}`f` is pushing forward along {lean}`f` and capping with
+the class. -/
 lemma singularCap_naturality {P P' : TopPair.{w}} (f : P ⟶ P') (k : Type*) [Ring k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N) (p q n : ℕ)
     (h : p + q = n) (α : P'.singularCohomology R k M p) :
@@ -220,9 +233,9 @@ section Coefficients
 variable {R' S' T' M' N' : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M')]
 
-/-- If `c ≫ u = u' ≫ (a ⊗ b)` and `(v ▷ S') ≫ μ' = (M ◁ b) ≫ μ ≫ e`, then cap with the
-cochain pulled back by `a` and postcomposed by `v` equals cap between the homology maps
-of `c` and `e`. -/
+/-- If $`c \gg u = u' \gg (a \otimes b)` and {lean}`(v ▷ S') ≫ μ' = (M ◁ b) ≫ μ ≫ e`, then cap with
+the cochain pulled back by {lean}`a` and postcomposed by {lean}`v` equals cap between the homology
+maps of {lean}`c` and {lean}`e`. -/
 theorem singularCap_coefficient_naturality (P : TopPair.{w}) (k : Type*) [Ring k]
     [Linear k C] [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (u' : T' ⟶ R' ⊗ S')
     (μ : M ⊗ S ⟶ N) (μ' : M' ⊗ S' ⟶ N')
@@ -289,12 +302,13 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [MonoidalPreadditive C] {R S T M N : C}
   [∀ J : Type w, PreservesColimitsOfShape (Discrete J) (tensorLeft M)]
 
-/-- The chain-level form of `TopPair.singularCap_singularCohomologyδ`. Let `x₂` be a cochain of `X`
-whose coboundary is the pull-back of a relative cocycle `ζ` and whose restriction to `A` is a
-cocycle `z₃`, and let `s` be a section of the quotient map `C(X) ⟶ C(X, A)` and `r` a retraction
-onto `C(A)` as in `SSetPair.chainComplexXSplitting`. Then on relative cycles, capping with `ζ`
-agrees with taking the retracted boundary of the lift, capping with `z₃` and including into `X`,
-up to the boundary of `x ↦ -(-1)ᵖ s(x) ⌢ x₂`. -/
+/-- The chain-level form of {forward}`TopPair.singularCap_singularCohomologyδ`. Let {lean}`x₂` be a
+cochain of {name}`X` whose coboundary is the pull-back of a relative cocycle {lean}`ζ` and whose
+restriction to $`A` is a cocycle {lean}`z₃`, and let {lean}`s` be a section of the quotient map
+$`C(X) \longrightarrow C(X, A)` and {lean}`r` a retraction onto $`C(A)` as in
+{name}`SSetPair.chainComplexXSplitting`. Then on relative cycles, capping with {lean}`ζ` agrees with
+taking the retracted boundary of the lift, capping with {lean}`z₃` and including into {name}`X`, up
+to the boundary of $`x \mapsto -(-1)^p s(x) \frown x_2`. -/
 -- `s` and `r` are variables, typed with the chains of `P.fst` and `P.snd`, so that their composites
 -- with the cap products are type-correct without unfolding `toSSetPair`.
 private lemma capCycles_eq_add (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k C]
@@ -378,10 +392,10 @@ private lemma capCycles_eq_add (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k 
     Preadditive.comp_sub, Preadditive.comp_sub]
   abel
 
-/-- **Compatibility of the relative cap product with the connecting morphisms**: for a class `β` of
-`Hᵖ(A)` with image `δβ` in `Hᵖ⁺¹(X, A)`, and a class `x` of `Hₘ₊₁(X, A)` with image `∂x` in
-`Hₘ(A)`, `x ⌢ δβ = i_*(∂x ⌢ β)` in `H_q(X)`, where `i : A ⟶ X` is the inclusion and
-`p + q = m`. There is no sign. -/
+/-- *Compatibility of the relative cap product with the connecting morphisms*: for a class {lean}`β`
+of $`H^p(A)` with image $`\delta\beta` in $`H^{p+1}(X, A)`, and a class $`x` of $`H_{m+1}(X, A)`
+with image $`\partial x` in $`H_m(A)`, $`x \frown \delta\beta = i_*(\partial x \frown \beta)` in
+$`H_q(X)`, where $`i : A \longrightarrow X` is the inclusion and $`p + q = m`. There is no sign. -/
 theorem singularCap_singularCohomologyδ (P : TopPair.{w}) (k : Type*) [Ring k] [Linear k C]
     [MonoidalLinear k C] (u : T ⟶ R ⊗ S) (μ : M ⊗ S ⟶ N) (p q m : ℕ) (h : p + q = m)
     (β : P.snd.singularCohomology R k M p) :
@@ -434,8 +448,9 @@ section FixedClass
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
-/-- **Capping with a fixed homology class** `γ ∈ Hₙ(X, A; ℤ)` of a pair `P = (X, A)`: the map
-`Hᵖ(X, A; L) ⟶ H_q(X; L)`, `α ↦ γ ⌢ α`, for `p + q = n`. -/
+/-- *Capping with a fixed homology class* $`\gamma \in H_n(X, A; \mathbb{Z})` of a pair
+$`P = (X, A)`: the map $`H^p(X, A; L) \longrightarrow H_q(X; L)`,
+$`\alpha \mapsto \gamma \frown \alpha`, for $`p + q = n`. -/
 def singularCapWith (P : TopPair.{0}) (L : ModuleCat.{0} ℤ) {n : ℕ}
     (γ : P.singularHomology (C := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) n) (p q : ℕ)
     (h : p + q = n) :
@@ -448,7 +463,7 @@ def singularCapWith (P : TopPair.{0}) (L : ModuleCat.{0} ℤ) {n : ℕ}
       (P.singularCap ℤ (ρ_ _).inv (ρ_ L).hom p q n h).toAddMonoidHom
   ModuleCat.ofHom { f with map_smul' := map_intCast_smul f ℤ ℤ }
 
-/-- Capping with a fixed class `γ` evaluates the relative cap product at `γ`. -/
+/-- Capping with a fixed class {lean}`γ` evaluates the relative cap product at {lean}`γ`. -/
 lemma singularCapWith_apply (P : TopPair.{0}) (L : ModuleCat.{0} ℤ) {n : ℕ}
     (γ : P.singularHomology (C := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) n) (p q : ℕ)
     (h : p + q = n)

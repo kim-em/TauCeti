@@ -9,64 +9,77 @@ public import TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
 import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the Thom pair of a product bundle in degrees at least the rank
 
-Let `B` be a topological space and `F` a real topological vector space of positive dimension
-`r = d + 1 ≥ 1`, given with a continuous linear equivalence `e : F ≃L[ℝ] ℝᵈ⁺¹`. This file
-computes the singular cohomology, with coefficients in any module `M` over a commutative ring `k`,
-of the complement `B × (F ∖ {0})` of the zero section of the product bundle `B × F → B` in degrees
-`n + d ≥ r - 1`, and of its Thom pair `(B × F, B × (F ∖ {0}))` (`TauCeti.prodThomPair`) in
-degrees `n + r ≥ r`, for every base degree `n`.
+Let $`B` be a topological space and $`F` a real topological vector space of positive dimension
+$`r = d + 1 \ge 1`, given with a continuous linear equivalence
+$`e \colon F \simeq_{L[\mathbb{R}]} \mathbb{R}^{d+1}`. This file computes the singular cohomology,
+with coefficients in any module $`M` over a commutative ring $`k`,
+of the complement $`B \times (F \setminus \{0\})` of the zero section of the product bundle
+$`B \times F \to B` in degrees $`n + d \ge r - 1`, and of its Thom pair
+$`(B \times F, B \times (F \setminus \{0\}))` ({name}`TauCeti.prodThomPair`) in degrees
+$`n + r \ge r`, for every base degree $`n`.
 
-* `B × (F ∖ {0})` is homotopy equivalent to `Sᵈ × B` by `(b, x) ↦ (e x / ‖e x‖, b)`
-  (`TauCeti.prodThomPairPuncturedHomotopyEquiv`, in
-  `TauCeti.AlgebraicTopology.Singular.ProdThomPair`). Let `σ ∈ Hᵈ(B × (F ∖ {0}); k)` be the
-  pullback of the standard top class of `Hᵈ(Sᵈ; k)`
-  (`TauCeti.singularCohomologyTopCatSphereTopClass`, in
-  `TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic`: the indicator of the positive pole for
-  `d = 0` and the generator for `d ≥ 1`) along the first component
-  (`TauCeti.prodThomPairPuncturedClass`), and `π : B × (F ∖ {0}) → B` the projection
-  (`TauCeti.prodThomPairPuncturedProj`). The unified decomposition of the cohomology of `Sᵈ × B`
-  (`TopCat.singularCohomologySphereTopProdEquiv`, in
-  `TauCeti.AlgebraicTopology.Cohomology.Sphere.Product`) becomes
-  `Hⁿ⁺ᵈ(B; M) × Hⁿ(B; M) ≃ Hⁿ⁺ᵈ(B × (F ∖ {0}); M)`, `(b, c) ↦ π^* b + σ ⌣ π^* c`
-  (`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv`).
-* In the long exact sequence of the pair, the restriction from `Hᵐ(B × F; M)` to
-  `Hᵐ(B × (F ∖ {0}); M)` is injective, since `F` is contractible and the projection
-  `B × (F ∖ {0}) → B` has a section; its image is the classes `π^* b`. So the connecting morphism
-  `δ` identifies the classes `σ ⌣ π^* c` with the whole relative cohomology in degree `n + r`:
-  `c ↦ δ (σ ⌣ π^* c)` is a `k`-linear equivalence
-  `Hⁿ(B; M) ≃ Hⁿ⁺ʳ(B × F, B × (F ∖ {0}); M)` for every `n`
-  (`TauCeti.prodThomPairSingularCohomologySphereEquiv`). It sends the unit of `H⁰(B; k)` to `δ σ`
-  (`TauCeti.prodThomPairSingularCohomologySphereEquiv_homologyπ_constSingularCocycle`).
+* $`B \times (F \setminus \{0\})` is homotopy equivalent to $`S^d \times B` by
+  $`(b, x) \mapsto (e x / \|e x\|, b)` ({name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`, in
+  {module}`TauCeti.AlgebraicTopology.Singular.ProdThomPair`). Let
+  $`\sigma \in H^d(B \times (F \setminus \{0\}); k)` be the pullback of the standard top class of
+  $`H^d(S^d; k)` ({name}`TauCeti.singularCohomologyTopCatSphereTopClass`, in
+  {module}`TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic`: the indicator of the positive pole
+  for $`d = 0` and the generator for $`d \ge 1`) along the first component
+  ({forward}`TauCeti.prodThomPairPuncturedClass`), and
+  $`\pi \colon B \times (F \setminus \{0\}) \to B` the projection
+  ({name}`TauCeti.prodThomPairPuncturedProj`). The unified decomposition of the cohomology of
+  $`S^d \times B` ({name}`TopCat.singularCohomologySphereTopProdEquiv`, in
+  {module}`TauCeti.AlgebraicTopology.Cohomology.Sphere.Product`) becomes
+  $`H^{n+d}(B; M) \times H^n(B; M) \simeq H^{n+d}(B \times (F \setminus \{0\}); M)`,
+  $`(b, c) \mapsto \pi^* b + \sigma \smile \pi^* c`
+  ({forward}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv`).
+* In the long exact sequence of the pair, the restriction from $`H^m(B \times F; M)` to
+  $`H^m(B \times (F \setminus \{0\}); M)` is injective, since $`F` is contractible and the
+  projection $`B \times (F \setminus \{0\}) \to B` has a section; its image is the classes
+  $`\pi^* b`. So the connecting morphism $`\delta` identifies the classes $`\sigma \smile \pi^* c`
+  with the whole relative cohomology in degree $`n + r`: $`c \mapsto \delta(\sigma \smile \pi^* c)`
+  is a $`k`-linear equivalence
+  $`H^n(B; M) \simeq H^{n+r}(B \times F, B \times (F \setminus \{0\}); M)` for every $`n`
+  ({forward}`TauCeti.prodThomPairSingularCohomologySphereEquiv`). It sends the unit of $`H^0(B; k)`
+  to $`\delta \sigma`
+  ({forward}`TauCeti.prodThomPairSingularCohomologySphereEquiv_homologyπ_constSingularCocycle`).
 
-This is the computation behind the product case of the Thom isomorphism in cohomology, which is
-then extended by Mayer–Vietoris over unions of trivializing open sets. Below degree `r` the
-relative cohomology vanishes (`TauCeti.isZero_singularCohomology_prodThomPair`), and in degree `r`
-alone, for every rank, `TauCeti.prodThomPairSingularCohomologyEquiv` identifies
-`Hʳ(B × F, B × (F ∖ {0}))` with `Hom(H₀(B), M)`; both are in
-`TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic`. The homology counterpart for every rank
-is `TauCeti.prodThomPairSingularHomologyIso` in degrees `n + r`, with
-`TauCeti.isZero_singularHomology_prodThomPair` below `r`. In rank `1`, where `F ∖ {0}` has two
-contractible components, `TauCeti.prodThomPairSingularCohomologyLineEquiv` describes the same
-relative cohomology through the class of the positive side.
+This is the computation behind the product case of the Thom isomorphism in cohomology, which is then
+extended by Mayer–Vietoris over unions of trivializing open sets. Below degree $`r` the relative
+cohomology vanishes ({name}`TauCeti.isZero_singularCohomology_prodThomPair`), and in degree $`r`
+alone, for every rank, {name}`TauCeti.prodThomPairSingularCohomologyEquiv` identifies
+$`H^r(B \times F, B \times (F \setminus \{0\}))` with $`\operatorname{Hom}(H_0(B), M)`; both are in
+{module}`TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic`. The homology counterpart for
+every rank is {name}`TauCeti.prodThomPairSingularHomologyIso` in degrees $`n + r`, with
+{name}`TauCeti.isZero_singularHomology_prodThomPair` below $`r`. In rank $`1`, where
+$`F \setminus \{0\}` has two contractible components,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Line")}`TauCeti.prodThomPairSingularCohomologyLineEquiv`
+describes the same relative cohomology through the class of the positive side.
 
 ## Main definitions and results
 
-* `TauCeti.prodThomPairPuncturedClass`: the class `σ` pulled back from the sphere `Sᵈ`.
-* `TauCeti.prodThomPairPuncturedSingularCohomologyEquiv`:
-  `Hⁿ⁺ᵈ(B; M) × Hⁿ(B; M) ≃ Hⁿ⁺ᵈ(B × (F ∖ {0}); M)`, `(b, c) ↦ π^* b + σ ⌣ π^* c`.
-* `TauCeti.prodThomPairSingularCohomologySphereEquiv`:
-  `Hⁿ(B; M) ≃ Hⁿ⁺ʳ(B × F, B × (F ∖ {0}); M)`, `c ↦ δ (σ ⌣ π^* c)`.
+* {forward}`TauCeti.prodThomPairPuncturedClass`: the class $`\sigma` pulled back from the sphere
+  $`S^d`.
+* {forward}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv`:
+  $`H^{n+d}(B; M) \times H^n(B; M) \simeq H^{n+d}(B \times (F \setminus \{0\}); M)`,
+  $`(b, c) \mapsto \pi^* b + \sigma \smile \pi^* c`.
+* {forward}`TauCeti.prodThomPairSingularCohomologySphereEquiv`:
+  $`H^n(B; M) \simeq H^{n+r}(B \times F, B \times (F \setminus \{0\}); M)`,
+  $`c \mapsto \delta(\sigma \smile \pi^* c)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof (the Thom
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof (the Thom
   isomorphism, first for a product bundle and then by Mayer–Vietoris), and Section 3.2 (the
   cohomology of a product with a sphere).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10.
 -/
 
@@ -85,16 +98,16 @@ variable {k : Type w} [CommRing k] (M : ModuleCat.{w} k)
 variable {B : Type w} [TopologicalSpace B]
   {F : Type w} [TopologicalSpace F] [AddCommMonoid F] [Module ℝ F] {d : ℕ}
 
-/-- The homotopy equivalence `TauCeti.prodThomPairPuncturedHomotopyEquiv`, as a morphism of
-`TopCat`. -/
+/-- The homotopy equivalence {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`, as a morphism of
+{name}`TopCat`. -/
 private abbrev sphereProdMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     (prodThomPair B F).snd ⟶ TopCat.sphere.{w} d ⊗ TopCat.of B :=
   TopCat.ofHom (prodThomPairPuncturedHomotopyEquiv B e).toFun
 
 variable (k B) in
-/-- The class of `Hᵈ(B × (F ∖ {0}); k)` pulled back from `Hᵈ(Sᵈ; k)`
-(`TauCeti.singularCohomologyTopCatSphereTopClass`) along the radial projection
-`(b, x) ↦ e x / ‖e x‖`. -/
+/-- The class of $`H^d(B \times (F \setminus \{0\}); k)` pulled back from $`H^d(S^d; k)`
+({name}`TauCeti.singularCohomologyTopCatSphereTopClass`) along the radial projection
+$`(b, x) \mapsto e x / \|e x\|`. -/
 def prodThomPairPuncturedClass (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) d :=
   TopCat.singularCohomologyMap
@@ -102,8 +115,8 @@ def prodThomPairPuncturedClass (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))
     (singularCohomologyTopCatSphereTopClass k d)
 
 variable (k B) in
-/-- The class `TauCeti.prodThomPairPuncturedClass` is the pullback of the standard class of
-`Hᵈ(Sᵈ; k)` along the first component of `TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
+/-- The class {name}`TauCeti.prodThomPairPuncturedClass` is the pullback of the standard class of
+$`H^d(S^d; k)` along the first component of {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
 theorem prodThomPairPuncturedClass_def (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     prodThomPairPuncturedClass k B e =
       TopCat.singularCohomologyMap
@@ -111,14 +124,14 @@ theorem prodThomPairPuncturedClass_def (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 
         (singularCohomologyTopCatSphereTopClass k d) :=
   (rfl)
 
-/-- The composite of the homotopy equivalence `TauCeti.prodThomPairPuncturedHomotopyEquiv` with
-the projection onto `B` is the projection of the punctured product bundle. -/
+/-- The composite of the homotopy equivalence {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`
+with the projection onto {lean}`B` is the projection of the punctured product bundle. -/
 private theorem sphereProdMap_snd (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     sphereProdMap e ≫ snd _ _ = prodThomPairPuncturedProj B F :=
   TopCat.ext fun p ↦ (prodThomPairPuncturedHomotopyEquiv_apply_snd e p).trans
     (prodThomPairPuncturedProj_apply F p).symm
 
-/-- The homotopy equivalence `TauCeti.prodThomPairPuncturedHomotopyEquiv` induces isomorphisms
+/-- The homotopy equivalence {name}`TauCeti.prodThomPairPuncturedHomotopyEquiv` induces isomorphisms
 on singular cohomology. -/
 private instance isIso_singularCohomologyMap_sphereProdMap
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n : ℕ) :
@@ -127,7 +140,7 @@ private instance isIso_singularCohomologyMap_sphereProdMap
   (prodThomPairPuncturedHomotopyEquiv B e).isIso_singularCohomologyMap _ k M n
 
 /-- The decomposition of the cohomology of the punctured product bundle in the degree
-`n + d`, transported from that of `Sᵈ × B`. -/
+$`n + d`, transported from that of $`S^d \times B`. -/
 private def puncturedEquivAux (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n : ℕ) :
     ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M (n + d) ×
       (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) ≃ₗ[k]
@@ -149,7 +162,8 @@ private theorem puncturedEquivAux_apply (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin
     Iso.toLinearEquiv_apply, asIso_hom, map_add, prodThomPairPuncturedClass,
     TopCat.singularCohomologyMap_comp, ConcreteCategory.comp_apply, TopCat.singularCup_naturality]
 
-/-- The map `(b, c) ↦ π^* b + σ ⌣ π^* c` into the cohomology of the punctured product bundle. -/
+/-- The map $`(b, c) \mapsto \pi^* b + \sigma \smile \pi^* c` into the cohomology of the punctured
+product bundle. -/
 private def puncturedMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ)
     (h : n + d = m) :
     ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -182,13 +196,14 @@ private theorem bijective_puncturedMap (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin 
   exact heq ▸ (puncturedEquivAux M e n).bijective
 
 variable (B) in
-/-- **The cohomology of the punctured product bundle in degrees at least `d`.** For a
-continuous linear equivalence `e : F ≃L[ℝ] ℝᵈ⁺¹` and `m = n + d`, every class of
-`Hᵐ(B × (F ∖ {0}); M)` is uniquely `π^* b + σ ⌣ π^* c` with `b ∈ Hᵐ(B; M)` and `c ∈ Hⁿ(B; M)`,
-where `π` is the projection to `B` and `σ` is the class `TauCeti.prodThomPairPuncturedClass`
-(`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv_apply`).
-This is the decomposition of the cohomology of `Sᵈ × B`, transported along the homotopy equivalence
-`TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
+/-- *The cohomology of the punctured product bundle in degrees at least {lean}`d`.* For a continuous
+linear equivalence $`e` : {lean}`F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))` and $`m = n + d`, every
+class of $`H^m(B \times (F \setminus \{0\}); M)` is uniquely $`\pi^* b + \sigma \smile \pi^* c` with
+$`b \in H^m(B; M)` and $`c \in H^n(B; M)`, where $`\pi` is the projection to {lean}`B` and $`\sigma`
+is the class {name}`TauCeti.prodThomPairPuncturedClass`
+({forward}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv_apply`). This is the decomposition
+of the cohomology of $`S^d \times B`, transported along the homotopy equivalence
+{name}`TauCeti.prodThomPairPuncturedHomotopyEquiv`. -/
 def prodThomPairPuncturedSingularCohomologyEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (n m : ℕ) (h : n + d = m := by lia) :
     ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -196,8 +211,8 @@ def prodThomPairPuncturedSingularCohomologyEquiv (e : F ≃L[ℝ] EuclideanSpace
       (prodThomPair B F).snd.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m :=
   LinearEquiv.ofBijective (puncturedMap M e n m h) (bijective_puncturedMap M e n m h)
 
-/-- The decomposition `TauCeti.prodThomPairPuncturedSingularCohomologyEquiv` sends `(b, c)` to
-`π^* b + σ ⌣ π^* c`. -/
+/-- The decomposition {name}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv` sends $`(b, c)`
+to $`\pi^* b + \sigma \smile \pi^* c`. -/
 theorem prodThomPairPuncturedSingularCohomologyEquiv_apply
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + d = m)
     (bc : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -209,8 +224,9 @@ theorem prodThomPairPuncturedSingularCohomologyEquiv_apply
           (TopCat.singularCohomologyMap (prodThomPairPuncturedProj B F) n bc.2) :=
   puncturedMap_apply M e n m h bc
 
-/-- The classes `π^* b` of the decomposition `TauCeti.prodThomPairPuncturedSingularCohomologyEquiv`
-are the restrictions of the classes of `B × F` pulled back from `B`. -/
+/-- The classes $`\pi^* b` of the decomposition
+{name}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv` are the restrictions of the classes of
+$`B \times F` pulled back from {lean}`B`. -/
 private theorem prodThomPairPuncturedSingularCohomologyEquiv_apply_zero
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + d = m)
     (b : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) :
@@ -221,13 +237,15 @@ private theorem prodThomPairPuncturedSingularCohomologyEquiv_apply_zero
     ← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp, map_comp_prodThomPairProj]
 
 variable (B) in
-/-- **The cohomology of the Thom pair of a product bundle in degrees at least its rank.** Let
-`e : F ≃L[ℝ] ℝᵈ⁺¹` be a continuous linear equivalence, so that `F` has dimension
-`r = d + 1 ≥ 1`. Then, for every base degree `n` and `m = n + r`, `c ↦ δ (σ ⌣ π^* c)` is a
-`k`-linear equivalence `Hⁿ(B; M) ≃ Hᵐ(B × F, B × (F ∖ {0}); M)`, where `π : B × (F ∖ {0}) → B`
-is the projection, `σ ∈ Hʳ⁻¹(B × (F ∖ {0}); k)` is `TauCeti.prodThomPairPuncturedClass`, and `δ`
-is the connecting morphism of the pair
-(`TauCeti.prodThomPairSingularCohomologySphereEquiv_apply`). -/
+/-- *The cohomology of the Thom pair of a product bundle in degrees at least its rank.* Let
+$`e` : {lean}`F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))` be a continuous linear equivalence, so
+that {lean}`F` has dimension $`r = d + 1 \ge 1`. Then, for every base degree {lean}`n`
+and $`m = n + r`, $`c \mapsto \delta(\sigma \smile \pi^* c)` is a {lean}`k`-linear equivalence
+$`H^n(B; M) \simeq H^m(B \times F, B \times (F \setminus \{0\}); M)`, where
+$`\pi \colon B \times (F \setminus \{0\}) \to B` is the projection,
+$`\sigma \in H^{r-1}(B \times (F \setminus \{0\}); k)` is
+{name}`TauCeti.prodThomPairPuncturedClass`, and $`\delta` is the connecting morphism of the pair
+({forward}`TauCeti.prodThomPairSingularCohomologySphereEquiv_apply`). -/
 def prodThomPairSingularCohomologySphereEquiv (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (n m : ℕ) (h : n + (d + 1) = m := by lia) :
     (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n ≃ₗ[k]
@@ -242,8 +260,9 @@ def prodThomPairSingularCohomologySphereEquiv (e : F ≃L[ℝ] EuclideanSpace �
       (prodThomPairPuncturedSingularCohomologyEquiv M B e n (d + n))
       (prodThomPairPuncturedSingularCohomologyEquiv_apply_zero M e n _ (add_comm _ _))
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` is `c ↦ δ (D (0, c))` for
-the decomposition `D` of the cohomology of the punctured product bundle. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` is
+$`c \mapsto \delta (D (0, c))` for the decomposition $`D` of the cohomology of the punctured product
+bundle. -/
 private theorem prodThomPairSingularCohomologySphereEquiv_eq
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + (d + 1) = m)
     (c : (TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :
@@ -253,8 +272,8 @@ private theorem prodThomPairSingularCohomologySphereEquiv_eq
   -- The equivalence is this composite by definition.
   (rfl)
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` sends `c` to
-`δ (σ ⌣ π^* c)`. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` sends {lean}`c` to
+$`\delta(\sigma \smile \pi^* c)`. -/
 @[simp]
 theorem prodThomPairSingularCohomologySphereEquiv_apply
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + (d + 1) = m)
@@ -267,9 +286,9 @@ theorem prodThomPairSingularCohomologySphereEquiv_apply
   rw [prodThomPairSingularCohomologySphereEquiv_eq,
     prodThomPairPuncturedSingularCohomologyEquiv_apply, map_zero, zero_add]
 
-/-- The equivalence `TauCeti.prodThomPairSingularCohomologySphereEquiv` sends the unit
-`1 ∈ H⁰(B; k)`, the class of the constant `0`-cocycle, to `δ σ`, where `σ` is
-`TauCeti.prodThomPairPuncturedClass`. -/
+/-- The equivalence {name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` sends the unit
+$`1 \in H^0(B; k)`, the class of the constant $`0`-cocycle, to $`\delta \sigma`, where $`\sigma` is
+{name}`TauCeti.prodThomPairPuncturedClass`. -/
 theorem prodThomPairSingularCohomologySphereEquiv_homologyπ_constSingularCocycle
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     (prodThomPairSingularCohomologySphereEquiv (𝟙_ (ModuleCat.{w} k)) B e 0 (d + 1))
@@ -292,7 +311,7 @@ section Naturality
 
 variable {B' : Type w} [TopologicalSpace B'] (g : C(B, B'))
 
-/-- The class `σ` of `TauCeti.prodThomPairPuncturedClass` is natural in the base. -/
+/-- The class $`\sigma` of {name}`TauCeti.prodThomPairPuncturedClass` is natural in the base. -/
 theorem singularCohomologyMap_snd_prodThomPairMap_prodThomPairPuncturedClass
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     TopCat.singularCohomologyMap (TopPair.Hom.snd (prodThomPairMap F g)) d
@@ -309,9 +328,9 @@ theorem singularCohomologyMap_snd_prodThomPairMap_prodThomPairPuncturedClass
   rw [prodThomPairPuncturedClass, prodThomPairPuncturedClass, ← ConcreteCategory.comp_apply,
     ← TopCat.singularCohomologyMap_comp, h]
 
-/-- The decomposition `TauCeti.prodThomPairPuncturedSingularCohomologyEquiv` is natural in the
-base: restricting `π^* b + σ ⌣ π^* c` along the map induced by `g : B → B'` gives
-`π^* (g^* b) + σ ⌣ π^* (g^* c)`. -/
+/-- The decomposition {name}`TauCeti.prodThomPairPuncturedSingularCohomologyEquiv` is natural in the
+base: restricting $`\pi^* b + \sigma \smile \pi^* c` along the map induced by $`g : B \to B'` gives
+$`\pi^* (g^* b) + \sigma \smile \pi^* (g^* c)`. -/
 theorem prodThomPairPuncturedSingularCohomologyEquiv_naturality
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + d = m := by lia)
     (bc : (TopCat.of B').singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m ×
@@ -328,9 +347,9 @@ theorem prodThomPairPuncturedSingularCohomologyEquiv_naturality
   simp only [← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp,
     snd_prodThomPairMap_comp_prodThomPairPuncturedProj]
 
-/-- **Naturality of the cohomology of the Thom pair of a product bundle.** The equivalence
-`TauCeti.prodThomPairSingularCohomologySphereEquiv` commutes with the maps induced by a continuous
-map `g : B → B'` of the bases. -/
+/-- *Naturality of the cohomology of the Thom pair of a product bundle.* The equivalence
+{name}`TauCeti.prodThomPairSingularCohomologySphereEquiv` commutes with the maps induced by a
+continuous map $`g : B \to B'` of the bases. -/
 theorem prodThomPairSingularCohomologySphereEquiv_naturality
     (e : F ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) (n m : ℕ) (h : n + (d + 1) = m := by lia)
     (c : (TopCat.of B').singularCohomology (𝟙_ (ModuleCat.{w} k)) k M n) :

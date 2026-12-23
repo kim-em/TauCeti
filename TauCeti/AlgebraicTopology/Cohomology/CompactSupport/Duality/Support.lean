@@ -6,54 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.IntersectionForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duals of classes carried by a subset
 
-Let `M` be a closed manifold of dimension `n` with a homological orientation `o`, and `p + q = n`.
-A homology class `x ∈ H_q(M; L)` is *carried* by a subset `A ⊆ M` when it is the image of a class
-of `H_q(A; L)` under the inclusion. This file shows that the Poincaré dual of a class carried by an
-open set `V` is supported in a compact subset of `V`, and deduces that duals of classes carried by
-disjoint sets, one of them open (or the other closed), have vanishing cup pairing: such disjoint
-cycles have intersection number zero.
+Let $`M` be a closed manifold of dimension $`n` with a homological orientation $`o`, and
+$`p + q = n`. A homology class $`x \in H_q(M; L)` is _carried_ by a subset $`A \subseteq M` when it
+is the image of a class of $`H_q(A; L)` under the inclusion. This file shows that the Poincaré dual
+of a class carried by an open set $`V` is supported in a compact subset of $`V`, and deduces that
+duals of classes carried by disjoint sets, one of them open (or the other closed), have vanishing
+cup pairing: such disjoint cycles have intersection number zero.
 
-* **Support.** If `[M] ⌢ α` is carried by an open `V`, then `α ∈ Hᵖ(M; L)` is the image of a
-  relative class of `Hᵖ(M, M ∖ K; L)` for a compact `K ⊆ V`
-  (`TauCeti.HomologicalOrientation.exists_singularCohomologyπ_eq_of_singularCapAddHom_mem_range`).
-  Indeed, by Poincaré duality for `V` with the restricted orientation, the class carried by `V` is
-  the cap product of a compactly supported class of `V` with the fundamental class of `V`, and the
-  duality maps commute with extending compactly supported classes from `V` to `M`
-  (`TauCeti.HomologicalOrientation.capFundamentalClassOn_comap_comp_singularHomologyMap`). Capping
-  with `[M]` is injective, which identifies `α` with the extended class.
-* **Restriction away from the support.** A relative class of `Hᵖ(X, S)` pulls back to zero along
-  every map into `S`, since `Hᵖ(Y, Y) ⟶ Hᵖ(Y)` vanishes. So if `[M] ⌢ α` is carried by an open `V`,
-  then `α` restricts to zero along every map whose range misses `V`
-  (`TauCeti.HomologicalOrientation.singularCohomologyMap_eq_zero_of_singularCapAddHom_mem_range`).
+* *Support.* If $`[M] \frown \alpha` is carried by an open $`V`, then $`\alpha \in H^p(M; L)` is the
+  image of a relative class of $`H^p(M, M \setminus K; L)` for a compact $`K \subseteq V`
+  ({forward}`TauCeti.HomologicalOrientation.exists_singularCohomologyπ_eq_of_singularCapAddHom_mem_range`).
+  Indeed, by Poincaré duality for $`V` with the restricted orientation, the class carried by $`V` is
+  the cap product of a compactly supported class of $`V` with the fundamental class of $`V`, and the
+  duality maps commute with extending compactly supported classes from $`V` to $`M`
+  ({name}`TauCeti.HomologicalOrientation.capFundamentalClassOn_comap_comp_singularHomologyMap`).
+  Capping with $`[M]` is injective, which identifies $`\alpha` with the extended class.
+* *Restriction away from the support.* A relative class of $`H^p(X, S)` pulls back to zero along
+  every map into $`S`, since $`H^p(Y, Y) \longrightarrow H^p(Y)` vanishes. So if
+  $`[M] \frown \alpha` is carried by an open $`V`, then $`\alpha` restricts to zero along every map
+  whose range misses $`V`
+  ({forward}`TauCeti.HomologicalOrientation.singularCohomologyMap_eq_zero_of_singularCapAddHom_mem_range`).
   The same holds for integral classes in the convention of the cup pairing
-  (`TopCat.singularCapLinearMap`, `TopCat.singularCupPairing`), reached from the convention of
-  fundamental classes by the linear equivalence `TopCat.integralCohomologyEquiv`
-  (`TauCeti.HomologicalOrientation.`
-  `singularCohomologyMap_eq_zero_of_singularCapLinearMap_mem_range`).
-* **Disjoint cycles.** Since `⟨α ⌣ β, [M]_ℤ⟩ = ⟨β, [M]_ℤ ⌢ α⟩`, the cup pairing of `α` and `β`
-  vanishes when `[M]_ℤ ⌢ α` is carried by a set `A` and `[M]_ℤ ⌢ β` by an open set disjoint from
-  `A` (`TauCeti.HomologicalOrientation.singularCupPairing_intFundamentalClass_eq_zero_of_disjoint`),
-  or by any set disjoint from a closed `A`
-  (`TauCeti.HomologicalOrientation.singularCupPairing_intFundamentalClass_eq_zero_of_isClosed`).
-  In homology this reads `x · y = 0` for the intersection pairing
-  (`TauCeti.HomologicalOrientation.intersectionPairing`) when `x` is carried by a closed `A` and `y`
-  by a set disjoint from `A`
-  (`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isClosed`), and likewise for the
-  intersection form of a closed oriented four-manifold on `H₂(M; ℤ)`, whose classes have chain
-  coefficients `ULift ℤ` (`TauCeti.HomologicalOrientation.intersectionForm_eq_zero_of_isClosed`).
-  So the classes of two disjoint closed surfaces, for instance the images of two disjoint embedded
-  closed pseudoholomorphic curves (which are real surfaces), have intersection number zero.
+  ({name}`TopCat.singularCapLinearMap`, {name}`TopCat.singularCupPairing`), reached from the
+  convention of fundamental classes by the linear equivalence {name}`TopCat.integralCohomologyEquiv`
+  ({name}`TauCeti.HomologicalOrientation`,
+  {forward (full := TauCeti.HomologicalOrientation.singularCohomologyMap_eq_zero_of_singularCapLinearMap_mem_range)}`singularCohomologyMap_eq_zero_of_singularCapLinearMap_mem_range`).
+* *Disjoint cycles.* Since
+  $`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle = \langle \beta, [M]_{\mathbb{Z}} \frown \alpha \rangle`,
+  the cup pairing of $`\alpha` and $`\beta` vanishes when $`[M]_{\mathbb{Z}} \frown \alpha` is
+  carried by a set $`A` and $`[M]_{\mathbb{Z}} \frown \beta` by an open set disjoint from $`A`
+  ({forward}`TauCeti.HomologicalOrientation.singularCupPairing_intFundamentalClass_eq_zero_of_disjoint`),
+  or by any set disjoint from a closed $`A`
+  ({forward}`TauCeti.HomologicalOrientation.singularCupPairing_intFundamentalClass_eq_zero_of_isClosed`).
+  In homology this reads $`x \cdot y = 0` for the intersection pairing
+  ({name}`TauCeti.HomologicalOrientation.intersectionPairing`) when $`x` is carried by a closed $`A`
+  and $`y` by a set disjoint from $`A`
+  ({forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isClosed`), and likewise
+  for the intersection form of a closed oriented four-manifold on $`H_2(M; \mathbb{Z})`, whose
+  classes have chain coefficients {lean}`ULift ℤ`
+  ({forward}`TauCeti.HomologicalOrientation.intersectionForm_eq_zero_of_isClosed`). So the classes
+  of two disjoint closed surfaces, for instance the images of two disjoint embedded closed
+  pseudoholomorphic curves (which are real surfaces), have intersection number zero.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3: Poincaré duality (Theorem 3.35), the naturality of the duality maps along
-  inclusions of open sets used in its proof (Lemma 3.36), and the identity
-  `⟨ψ, x ⌢ φ⟩ = ⟨φ ⌣ ψ, x⟩` relating cap products to the cup pairing.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3:
+  Poincaré duality (Theorem 3.35), the naturality of the duality maps along inclusions of open sets
+  used in its proof (Lemma 3.36), and the identity
+  $`\langle \psi, x \frown \varphi \rangle = \langle \varphi \smile \psi, x \rangle` relating cap
+  products to the cup pairing.
 -/
 
 public section
@@ -70,9 +78,10 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
   {n : ℕ} (o : HomologicalOrientation M E n) (hn : finrank ℝ E = n) (L : ModuleCat.{0} ℤ)
 
-/-- **The Poincaré dual of a class carried by an open set is supported in it.** On a closed
-oriented manifold `M`, if `[M] ⌢ α` lies in the image of `H_q(V; L)` for an open `V ⊆ M`, then
-`α ∈ Hᵖ(M; L)` is the image of a relative class of `Hᵖ(M, M ∖ K; L)` for some compact `K ⊆ V`. -/
+/-- *The Poincaré dual of a class carried by an open set is supported in it.* On a closed oriented
+manifold {lean}`M`, if $`[M] \frown \alpha` lies in the image of $`H_q(V; L)` for an open
+$`V \subseteq M`, then $`\alpha \in H^p(M; L)` is the image of a relative class of
+$`H^p(M, M \setminus K; L)` for some compact $`K \subseteq V`. -/
 theorem exists_singularCohomologyπ_eq_of_singularCapAddHom_mem_range {p q : ℕ} (h : p + q = n)
     (V : Opens M)
     (α : (TopCat.of M).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p)
@@ -106,9 +115,10 @@ theorem exists_singularCohomologyπ_eq_of_singularCapAddHom_mem_range {p q : ℕ
       (o.fundamentalClass hn)
     exact (TopCat.singularCapAddHom_apply ..).trans (this.trans hext)
 
-/-- **The Poincaré dual of a class carried by an open set vanishes away from it.** On a closed
-oriented manifold `M`, if `[M] ⌢ α` lies in the image of `H_q(V; L)` for an open `V ⊆ M`, then
-`α ∈ Hᵖ(M; L)` pulls back to zero along every continuous map whose range is disjoint from `V`. -/
+/-- *The Poincaré dual of a class carried by an open set vanishes away from it.* On a closed
+oriented manifold {lean}`M`, if $`[M] \frown \alpha` lies in the image of $`H_q(V; L)` for an open
+$`V \subseteq M`, then $`\alpha \in H^p(M; L)` pulls back to zero along every continuous map whose
+range is disjoint from {lean}`V`. -/
 theorem singularCohomologyMap_eq_zero_of_singularCapAddHom_mem_range {p q : ℕ} (h : p + q = n)
     (V : Opens M)
     (α : (TopCat.of M).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ L p)
@@ -127,10 +137,10 @@ theorem singularCohomologyMap_eq_zero_of_singularCapAddHom_mem_range {p q : ℕ}
   exact ConcreteCategory.congr_hom (TopPair.singularCohomologyπ_ofSubset_univ _ _) _
 
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **The integral Poincaré dual of a class carried by an open set vanishes away from it.** On a
-closed oriented manifold `M`, if `[M]_ℤ ⌢ α` lies in the image of `H_q(V; ℤ)` for an open
-`V ⊆ M`, then `α ∈ Hᵖ(M; ℤ)` pulls back to zero along every continuous map whose range is
-disjoint from `V`. -/
+/-- *The integral Poincaré dual of a class carried by an open set vanishes away from it.* On a
+closed oriented manifold {lean}`M`, if $`[M]_{\mathbb{Z}} \frown \alpha` lies in the image of
+$`H_q(V; \mathbb{Z})` for an open $`V \subseteq M`, then $`\alpha \in H^p(M; \mathbb{Z})` pulls back
+to zero along every continuous map whose range is disjoint from {lean}`V`. -/
 theorem singularCohomologyMap_eq_zero_of_singularCapLinearMap_mem_range {p q : ℕ}
     (h : p + q = n) (V : Opens M)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p)
@@ -148,9 +158,10 @@ theorem singularCohomologyMap_eq_zero_of_singularCapLinearMap_mem_range {p q : �
 `ModuleCat ℤ` as a category of modules; instance search would otherwise find the `ℤ`-linear
 structure `Linear.preadditiveIntLinear` of a preadditive category instead. -/
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **Disjoint cycles have intersection number zero.** On a closed oriented manifold `M`, let
-`[M]_ℤ ⌢ α` be carried by a subset `A` and `[M]_ℤ ⌢ β` by an open set `V` disjoint from `A`. Then
-the cup pairing `⟨α ⌣ β, [M]_ℤ⟩` vanishes. -/
+/-- *Disjoint cycles have intersection number zero.* On a closed oriented manifold {lean}`M`, let
+$`[M]_{\mathbb{Z}} \frown \alpha` be carried by a subset {lean}`A` and
+$`[M]_{\mathbb{Z}} \frown \beta` by an open set {lean}`V` disjoint from {lean}`A`. Then the cup
+pairing $`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle` vanishes. -/
 theorem singularCupPairing_intFundamentalClass_eq_zero_of_disjoint {p q : ℕ} (h : p + q = n)
     {A : Set M} {V : Opens M} (hAV : Disjoint A V)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p)
@@ -175,9 +186,10 @@ theorem singularCupPairing_intFundamentalClass_eq_zero_of_disjoint {p q : ℕ} (
 `ModuleCat ℤ` as a category of modules; instance search would otherwise find the `ℤ`-linear
 structure `Linear.preadditiveIntLinear` of a preadditive category instead. -/
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **Disjoint cycles have intersection number zero**, for a closed carrier. On a closed oriented
-manifold `M`, let `[M]_ℤ ⌢ α` be carried by a closed subset `A` and `[M]_ℤ ⌢ β` by a subset `B`
-disjoint from `A`. Then the cup pairing `⟨α ⌣ β, [M]_ℤ⟩` vanishes. -/
+/-- *Disjoint cycles have intersection number zero*, for a closed carrier. On a closed oriented
+manifold {lean}`M`, let $`[M]_{\mathbb{Z}} \frown \alpha` be carried by a closed subset {lean}`A`
+and $`[M]_{\mathbb{Z}} \frown \beta` by a subset {lean}`B` disjoint from {lean}`A`. Then the cup
+pairing $`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle` vanishes. -/
 theorem singularCupPairing_intFundamentalClass_eq_zero_of_isClosed {p q : ℕ} (h : p + q = n)
     {A B : Set M} (hA : IsClosed A) (hAB : Disjoint A B)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p)
@@ -206,9 +218,10 @@ theorem singularCupPairing_intFundamentalClass_eq_zero_of_isClosed {p q : ℕ} (
 `ModuleCat ℤ` as a category of modules; instance search would otherwise find the `ℤ`-linear
 structure `Linear.preadditiveIntLinear` of a preadditive category instead. -/
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **Disjoint cycles have intersection number zero**, in the intersection pairing. On a closed
-oriented manifold `M` of dimension `p + p`, let `x ∈ H_p(M; ℤ)` be carried by a closed subset `A`
-and `y` by a subset `B` disjoint from `A`. Then `x · y = 0`. -/
+/-- *Disjoint cycles have intersection number zero*, in the intersection pairing. On a closed
+oriented manifold {lean}`M` of dimension $`p + p`, let $`x \in H_p(M; \mathbb{Z})` be carried by a
+closed subset {lean}`A` and {lean}`y` by a subset {lean}`B` disjoint from {lean}`A`. Then
+$`x \cdot y = 0`. -/
 theorem intersectionPairing_eq_zero_of_isClosed {p : ℕ} (h : p + p = n) {A B : Set M}
     (hA : IsClosed A) (hAB : Disjoint A B)
     {x y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -225,10 +238,10 @@ theorem intersectionPairing_eq_zero_of_isClosed {p : ℕ} (h : p + p = n) {A B :
   · rwa [← poincareDualEquiv_apply, LinearEquiv.apply_symm_apply]
   · rwa [← poincareDualEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- **Disjoint surfaces have intersection number zero** in a closed oriented four-manifold. Let
-`x ∈ H₂(M; ℤ)` be carried by a closed subset `A` and `y` by a subset `B` disjoint from `A`, for
-instance the classes of two disjoint closed embedded surfaces. Then `x · y = 0` for the
-intersection form of `M`. -/
+/-- *Disjoint surfaces have intersection number zero* in a closed oriented four-manifold. Let
+$`x \in H_2(M; \mathbb{Z})` be carried by a closed subset {lean}`A` and {lean}`y` by a subset
+{lean}`B` disjoint from {lean}`A`, for instance the classes of two disjoint closed embedded
+surfaces. Then $`x \cdot y = 0` for the intersection form of {lean}`M`. -/
 theorem intersectionForm_eq_zero_of_isClosed (h : 2 + 2 = n) {A B : Set M} (hA : IsClosed A)
     (hAB : Disjoint A B) {x y : secondHomology M}
     (hx : x ∈ Set.range

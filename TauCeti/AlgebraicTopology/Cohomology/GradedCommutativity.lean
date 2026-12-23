@@ -8,38 +8,45 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KoszulBraiding
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Basic
 public import TauCeti.AlgebraicTopology.Singular.KoszulBraiding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the cup product in singular cohomology
 
-For classes `a ∈ Hᵖ(X; R, M)` and `b ∈ H^q(X; S, N)`, the cup product `b ⌣ a` along a coefficient
-morphism `u' : T ⟶ S ⊗ R` and a pairing `μ' : N ⊗ M ⟶ P` is `(-1)^(p * q)` times `a ⌣ b` along
-`u` and `μ`, whenever `u` and `μ` agree with `u'` and `μ'` up to the braidings of `C`
-(`TopCat.singularCup_gradedComm`).  For coefficients in an object `M` with a commutative pairing,
-taken along the left unitor of the unit object, this is `b ⌣ a = (-1)^(p * q) a ⌣ b`
-(`TopCat.singularCup_gradedComm_tensorUnit`); with `C := ModuleCat k` and `M` a commutative
-`k`-algebra, it is Hatcher, Theorem 3.11.
+For classes $`a \in H^p(X; R, M)` and $`b \in H^q(X; S, N)`, the cup product $`b \smile a` along a
+coefficient morphism $`u' : T \longrightarrow S \otimes R` and a pairing
+$`\mu' : N \otimes M \longrightarrow P` is $`(-1)^{p \cdot q}` times $`a \smile b` along $`u` and
+$`\mu`, whenever $`u` and $`\mu` agree with $`u'` and $`\mu'` up to the braidings of $`C`
+({forward}`TopCat.singularCup_gradedComm`). For coefficients in an object $`M` with a commutative
+pairing, taken along the left unitor of the unit object, this is
+$`b \smile a = (-1)^{p \cdot q} a \smile b` ({forward}`TopCat.singularCup_gradedComm_tensorUnit`);
+with $`C` the category {name}`ModuleCat` of $`k`-modules and $`M` a commutative $`k`-algebra, it is
+Hatcher, Theorem 3.11.
 
 The cup product is computed along the Alexander–Whitney diagonal, which is not symmetric on the
-nose.  The proof compares it with its transpose by the chain homotopy
-`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy`, and then evaluates the cup product along
-the transposed diagonal by `ChainComplex.cup_tensorBraiding_hom`.
+nose. The proof compares it with its transpose by the chain homotopy
+{name}`TopCat.alexanderWhitneyDiagonalKoszulBraidingHomotopy`, and then evaluates the cup product
+along the transposed diagonal by {name}`ChainComplex.cup_tensorBraiding_hom`.
 
 ## Main results
 
-* `TopCat.singularCup_gradedComm`: graded commutativity for braided coefficient data.
-* `TopCat.singularCup_gradedComm_tensorUnit`: graded commutativity for a commutative pairing on
-  cohomology with unit coefficient object.
-* `TopCat.singularCup_left_comm_tensorUnit`: `b ⌣ (a ⌣ c) = (-1)^(p * q) a ⌣ (b ⌣ c)` for a
-  commutative and associative pairing, combining graded commutativity with associativity.
+* {forward}`TopCat.singularCup_gradedComm`: graded commutativity for braided coefficient data.
+* {forward}`TopCat.singularCup_gradedComm_tensorUnit`: graded commutativity for a commutative
+  pairing on cohomology with unit coefficient object.
+* {forward}`TopCat.singularCup_left_comm_tensorUnit`:
+  $`b \smile (a \smile c) = (-1)^{p \cdot q} a \smile (b \smile c)` for a commutative and
+  associative pairing, combining graded commutativity with associativity.
 
-* `TopCat.two_smul_singularCup_self_eq_zero_of_odd` and
-  `TopCat.singularCup_self_eq_zero_of_odd`: for cocommutative `u` and commutative `μ`,
-  `2 • (a ⌣ a) = 0` for `a` of odd degree, so `a ⌣ a = 0` when `2` is invertible in `k`.
+* {forward}`TopCat.two_smul_singularCup_self_eq_zero_of_odd` and
+  {forward}`TopCat.singularCup_self_eq_zero_of_odd`: for cocommutative $`u` and commutative $`\mu`,
+  $`2 \cdot (a \smile a) = 0` for $`a` of odd degree, so $`a \smile a = 0` when $`2` is invertible
+  in $`k`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Theorem 3.11.
 -/
 
@@ -62,11 +69,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
   {R S T M N P : C}
 
-/-- **Graded commutativity of the cup product on singular cohomology**: for `a` of degree `p`
-and `b` of degree `q`, `b ⌣ a = (-1)^(p * q) a ⌣ b`, where `b ⌣ a` is formed along the coefficient
-morphism `u'` and the pairing `μ'`, and `a ⌣ b` along `u` and `μ`, which agree with `u'` and `μ'`
-up to the braidings (`hu` and `hμ`).  When `R = S`, `M = N`, `u = u'` and `μ = μ'`, these say that
-`u` is cocommutative and `μ` commutative. -/
+/-- *Graded commutativity of the cup product on singular cohomology*: for {lean}`a` of degree
+{lean}`p` and {lean}`b` of degree {lean}`q`, $`b \smile a = (-1)^{p \cdot q} a \smile b`, where
+$`b \smile a` is formed along the coefficient morphism {lean}`u'` and the pairing {lean}`μ'`, and
+$`a \smile b` along {lean}`u` and {lean}`μ`, which agree with {lean}`u'` and {lean}`μ'` up to the
+braidings ({lean}`hu` and {lean}`hμ`). When $`R = S`, $`M = N`, $`u = u'` and $`\mu = \mu'`, these
+say that {lean}`u` is cocommutative and {lean}`μ` commutative. -/
 theorem singularCup_gradedComm (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {u : T ⟶ R ⊗ S} {u' : T ⟶ S ⊗ R} (hu : u ≫ (β_ R S).hom = u')
     {μ : M ⊗ N ⟶ P} {μ' : N ⊗ M ⟶ P} (hμ : (β_ M N).hom ≫ μ' = μ) {p q n : ℕ} (h : p + q = n)
@@ -79,10 +87,11 @@ theorem singularCup_gradedComm (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear
       (H := alexanderWhitneyDiagonalKoszulBraidingHomotopy X u),
     ChainComplex.cup_tensorBraiding_hom]
 
-/-- **Graded commutativity of the cup product with commutative coefficients**: for coefficients in
-an object `M` with a commutative pairing `μ : M ⊗ M ⟶ M`, such as a commutative `k`-algebra in
-`ModuleCat k`, the cup product `Hᵖ(X; M) × H^q(X; M) ⟶ Hⁿ(X; M)` along the left unitor of the unit
-object satisfies `b ⌣ a = (-1)^(p * q) a ⌣ b`. -/
+/-- *Graded commutativity of the cup product with commutative coefficients*: for coefficients in an
+object {lean}`M` with a commutative pairing $`\mu : M \otimes M \longrightarrow M`, such as a
+commutative {lean}`k`-algebra in {lean}`ModuleCat k`, the cup product
+$`H^p(X; M) \times H^q(X; M) \longrightarrow H^n(X; M)` along the left unitor of the unit object
+satisfies $`b \smile a = (-1)^{p \cdot q} a \smile b`. -/
 theorem singularCup_gradedComm_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {μ : M ⊗ M ⟶ M} (hμ : (β_ M M).hom ≫ μ = μ) {p q n : ℕ}
     (h : p + q = n) (a : X.singularCohomology (𝟙_ C) k M p)
@@ -92,10 +101,11 @@ theorem singularCup_gradedComm_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing
   singularCup_gradedComm X k (by
     rw [braiding_tensorUnit_left, Iso.inv_hom_id_assoc, unitors_inv_equal]) hμ h a b
 
-/-- **Left commutativity of the cup product with commutative coefficients**: for coefficients in an
-object `M` with a commutative and associative pairing `μ : M ⊗ M ⟶ M`, the cup product along the
-left unitor of the unit object satisfies `b ⌣ (a ⌣ c) = (-1)^(p * q) a ⌣ (b ⌣ c)` for `a` of
-degree `p` and `b` of degree `q`. -/
+/-- *Left commutativity of the cup product with commutative coefficients*: for coefficients in an
+object {lean}`M` with a commutative and associative pairing $`\mu : M \otimes M \longrightarrow M`,
+the cup product along the left unitor of the unit object satisfies
+$`b \smile (a \smile c) = (-1)^{p \cdot q} a \smile (b \smile c)` for {lean}`a` of degree {lean}`p`
+and {lean}`b` of degree {lean}`q`. -/
 theorem singularCup_left_comm_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {μ : M ⊗ M ⟶ M} (hμ : (β_ M M).hom ≫ μ = μ)
     (hμ' : μ ▷ M ≫ μ = (α_ M M M).hom ≫ M ◁ μ ≫ μ) {p q r m m' n : ℕ} (hm : q + r = m)
@@ -108,9 +118,10 @@ theorem singularCup_left_comm_tensorUnit (X : TopCat.{w}) (k : Type*) [CommRing 
     singularCup_gradedComm_tensorUnit X k hμ (add_comm p q), map_zsmul, LinearMap.smul_apply,
     singularCup_assoc_tensorUnit X k hμ' (add_comm p q) (by omega) hm hn]
 
-/-- **Twice an odd cup square vanishes**: for a cocommutative coefficient morphism
-`u : T ⟶ R ⊗ R` and a commutative pairing `μ : M ⊗ M ⟶ P`, graded commutativity gives
-`a ⌣ a = -(a ⌣ a)` for `a` of odd degree, so `2 • (a ⌣ a) = 0`. -/
+/-- *Twice an odd cup square vanishes*: for a cocommutative coefficient morphism
+$`u : T \longrightarrow R \otimes R` and a commutative pairing
+$`\mu : M \otimes M \longrightarrow P`, graded commutativity gives $`a \smile a = -(a \smile a)` for
+{lean}`a` of odd degree, so $`2 \cdot (a \smile a) = 0`. -/
 theorem two_smul_singularCup_self_eq_zero_of_odd (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Linear k C] [MonoidalLinear k C] {u : T ⟶ R ⊗ R} (hu : u ≫ (β_ R R).hom = u)
     {μ : M ⊗ M ⟶ P} (hμ : (β_ M M).hom ≫ μ = μ) {p n : ℕ} (hp : Odd p) (h : p + p = n)
@@ -122,9 +133,9 @@ theorem two_smul_singularCup_self_eq_zero_of_odd (X : TopCat.{w}) (k : Type*) [C
   nth_rw 1 [hcomm]
   exact neg_add_cancel _
 
-/-- **Cup squares of odd classes vanish** when `2` is invertible in `k`: for a cocommutative
-coefficient morphism `u : T ⟶ R ⊗ R` and a commutative pairing `μ : M ⊗ M ⟶ P`, `a ⌣ a = 0` for
-`a` of odd degree. -/
+/-- *Cup squares of odd classes vanish* when $`2` is invertible in {lean}`k`: for a cocommutative
+coefficient morphism $`u : T \longrightarrow R \otimes R` and a commutative pairing
+$`\mu : M \otimes M \longrightarrow P`, $`a \smile a = 0` for {lean}`a` of odd degree. -/
 theorem singularCup_self_eq_zero_of_odd (X : TopCat.{w}) (k : Type*) [CommRing k]
     [Invertible (2 : k)] [Linear k C] [MonoidalLinear k C] {u : T ⟶ R ⊗ R}
     (hu : u ≫ (β_ R R).hom = u) {μ : M ⊗ M ⟶ P} (hμ : (β_ M M).hom ≫ μ = μ) {p n : ℕ}

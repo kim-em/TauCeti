@@ -6,39 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting morphism of a pair and the cup product
 
-Let `(X, A)` be a topological pair. Relative cohomology `H*(X, A)` is a module over the absolute
-cohomology `H*(X)` through the cup product of absolute and relative classes
-(`TopPair.singularCup`), and `H*(A)` is one through restriction to `A` followed by the cup product
-of `A`. The maps `H*(X, A) ⟶ H*(X)` and `H*(X) ⟶ H*(A)` of the long exact sequence of the pair are
-module maps (`TopPair.singularCohomologyπ_singularCup` and `TopCat.singularCup_naturality`). This
-file shows that the connecting morphism `δ : H^q(A) ⟶ H^{q+1}(X, A)` is one too, up to the Koszul
-sign: for `a ∈ Hᵖ(X)` and `b ∈ H^q(A)`,
+Let $`(X, A)` be a topological pair. Relative cohomology $`H\cdot(X, A)` is a module over the
+absolute cohomology $`H\cdot(X)` through the cup product of absolute and relative classes
+({name}`TopPair.singularCup`), and $`H\cdot(A)` is one through restriction to $`A` followed by the
+cup product of $`A`. The maps $`H\cdot(X, A) \longrightarrow H\cdot(X)` and
+$`H\cdot(X) \longrightarrow H\cdot(A)` of the long exact sequence of the pair are module maps
+({name}`TopPair.singularCohomologyπ_singularCup` and {name}`TopCat.singularCup_naturality`). This
+file shows that the connecting morphism $`\delta : H^q(A) \longrightarrow H^{q+1}(X, A)` is one too,
+up to the Koszul sign: for $`a \in H^p(X)` and $`b \in H^q(A)`,
 
-`δ (a|_A ⌣ b) = (-1)ᵖ a ⌣ δ b`
+$`\delta(a|_A \smile b) = (-1)^p a \smile \delta b`
 
-(`TopPair.singularCohomologyδ_singularCup`). So the whole long exact sequence of the pair is a long
-exact sequence of `H*(X)`-modules, the connecting morphism being of degree one.
+({forward}`TopPair.singularCohomologyδ_singularCup`). So the whole long exact sequence of the pair
+is a long exact sequence of $`H\cdot(X)`-modules, the connecting morphism being of degree one.
 
-The proof is the usual computation at the level of cochains. Represent `a` by a cocycle `α` on
-`X` and `b` by a cocycle `β` on `A`, and lift `β` to a cochain `x` on `X`, so that `δ b` is the
-class of the relative cocycle `dx`. Then `α ⌣ x` lifts `α|_A ⌣ β`, and by the Leibniz rule its
-coboundary is `(-1)ᵖ α ⌣ dx`, since `α` is a cocycle.
+The proof is the usual computation at the level of cochains. Represent $`a` by a cocycle $`\alpha`
+on $`X` and $`b` by a cocycle $`\beta` on $`A`, and lift $`\beta` to a cochain $`x` on $`X`, so that
+$`\delta b` is the class of the relative cocycle $`dx`. Then $`\alpha \smile x` lifts
+$`\alpha|_A \smile \beta`, and by the Leibniz rule its coboundary is $`(-1)^p \alpha \smile dx`,
+since $`\alpha` is a cocycle.
 
-For the Thom pair `(E, E₀)` of a vector bundle `π : E → B`, a relative class of the form `u = δ σ`
-with `σ ∈ H^{r-1}(E₀)` has Thom map `a ↦ π^*a ⌣ u = (-1)ᵖ δ (π^*a|_{E₀} ⌣ σ)`; for a product bundle
-`B × F` this reads the Thom map off the cohomology of `B × (F ∖ {0})`.
+For the Thom pair $`(E, E_0)` of a vector bundle $`\pi : E \to B`, a relative class of the form
+$`u = \delta \sigma` with $`\sigma \in H^{r-1}(E_0)` has Thom map
+$`a \mapsto \pi^*a \smile u = (-1)^p \delta(\pi^*a|_{E_0} \smile \sigma)`; for a product bundle
+$`B \times F` this reads the Thom map off the cohomology of $`B \times (F \setminus \{0\})`.
 
 ## Main results
 
-* `TopPair.singularCohomologyδ_singularCup`: `δ (a|_A ⌣ b) = (-1)ᵖ a ⌣ δ b`.
+* {forward}`TopPair.singularCohomologyδ_singularCup`:
+  $`\delta(a|_A \smile b) = (-1)^p a \smile \delta b`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Lemma 3.6 (the coboundary of a cup product) and the relative cup products.
 -/
 
@@ -57,10 +64,11 @@ namespace TopPair
 
 variable (k : Type*) [CommRing k] [Linear k C] [MonoidalLinear k C]
 
-/-- **The connecting morphism of a pair is linear over absolute cohomology, up to sign.** For a
-pair `(X, A)`, `a ∈ Hᵖ(X)` and `b ∈ H^q(A)`, the connecting morphism
-`δ : Hⁿ(A) ⟶ Hⁿ⁺¹(X, A)` sends the cup product `a|_A ⌣ b` to `(-1)ᵖ a ⌣ δ b`, where `a ⌣ δ b` is the
-cup product of absolute and relative cohomology. -/
+/-- *The connecting morphism of a pair is linear over absolute cohomology, up to sign.* For a pair
+$`(X, A)`, $`a \in H^p(X)` and $`b \in H^q(A)`, the connecting morphism
+$`\delta : H^n(A) \longrightarrow H^{n+1}(X, A)` sends the cup product $`a|_A \smile b` to
+$`(-1)^p a \smile \delta b`, where $`a \smile \delta b` is the cup product of absolute and relative
+cohomology. -/
 theorem singularCohomologyδ_singularCup (P : TopPair.{w}) (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {p q n q' m : ℕ} (h : p + q = n) (hq : q + 1 = q') (hm : n + 1 = m) (h' : p + q' = m)
     (a : P.fst.singularCohomology R k M p) (b : P.snd.singularCohomology S k N q) :

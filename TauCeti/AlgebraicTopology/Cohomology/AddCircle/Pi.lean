@@ -10,61 +10,74 @@ public import TauCeti.AlgebraicTopology.Cohomology.AddCircle
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Exterior
 import TauCeti.AlgebraicTopology.Cohomology.Point
 import TauCeti.Topology.Homeomorph.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree-`q` integral cohomology of a torus is the `q`-th exterior power of its `H¹`
+# The degree-$`q` integral cohomology of a torus is the $`q`-th exterior power of its $`H^1`
 
-For `p > 0` and `n : ℕ`, let `Tⁿ = Fin n → ℝ / pℤ` be the torus of `n` additive circles, and write
-`H^q(Tⁿ)` for its singular cohomology with coefficients in `ℤ`. This file proves that the cup
-product of classes of degree one identifies each `H^q(Tⁿ)` with `⋀^q H¹(Tⁿ)`:
+For $`p > 0` and $`n : \mathbb{N}`, let $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`
+be the torus of $`n` additive circles, and write $`H^q(T^n)` for its singular cohomology with
+coefficients in $`\mathbb{Z}`. This file proves that the cup product of classes of degree one
+identifies each $`H^q(T^n)` with $`\bigwedge^q H^1(T^n)`:
 
-* the cup square of every class of degree one vanishes (`AddCircle.singularCup_self_pi`), so the
-  iterated cup product `a₀ ⌣ (a₁ ⌣ (⋯ ⌣ a_(q-1)))` of `q` classes of degree one induces a linear
-  map `⋀^q H¹(Tⁿ) → H^q(Tⁿ)` (`TopCat.singularCupExteriorPower`);
-* `H^q(Tⁿ)` is free of rank `n choose q` (`AddCircle.finrank_singularCohomology_pi`);
-* the map `⋀^q H¹(Tⁿ) → H^q(Tⁿ)` is bijective (`AddCircle.bijective_singularCupExteriorPower_pi`),
-  which gives the isomorphism `AddCircle.singularCohomologyPiExteriorPowerEquiv`.
+* the cup square of every class of degree one vanishes ({forward}`AddCircle.singularCup_self_pi`),
+  so the iterated cup product $`a_0 \smile (a_1 \smile (\cdots \smile a_{q-1}))` of $`q` classes of
+  degree one induces a linear map $`\bigwedge^q H^1(T^n) \to H^q(T^n)`
+  ({name}`TopCat.singularCupExteriorPower`);
+* $`H^q(T^n)` is free of rank $`\binom{n}{q}` ({forward}`AddCircle.finrank_singularCohomology_pi`);
+* the map $`\bigwedge^q H^1(T^n) \to H^q(T^n)` is bijective
+  ({forward}`AddCircle.bijective_singularCupExteriorPower_pi`), which gives the isomorphism
+  {forward}`AddCircle.singularCohomologyPiExteriorPowerEquiv`.
 
-The proof is by induction on `n`, splitting `Tⁿ⁺¹` as `(ℝ / pℤ) × Tⁿ` by `x ↦ (x 0, Fin.tail x)`.
-On a product with a circle every class of degree `q + 1` is `pr₂^* b + pr₁^* θ_p ⌣ pr₂^* c` for
-classes `b` and `c` of `Tⁿ` and the angular class `θ_p` of the circle, and the classes
-`pr₂^* (b i)` and `pr₁^* θ_p ⌣ pr₂^* (c j)` form a basis when `b` and `c` run over bases
-(`TopCat.singularCohomologyAddCircleProdBasis`). This gives the rank
-`(n + 1 choose q + 1) = (n choose q + 1) + (n choose q)`, and it shows that the iterated cup
-products of classes of degree one span `H^q(Tⁿ⁺¹)`, since `pr₂^*` and the cup product with
-`pr₁^* θ_p` send such products to such products. A surjection between free modules of the same
-finite rank is bijective. The vanishing of the squares uses the same decomposition in degree one,
-where `c` is a multiple of the unit class, together with `θ_p ⌣ θ_p = 0`.
+The proof is by induction on $`n`, splitting $`T^{n+1}` as $`(\mathbb{R} / p\mathbb{Z}) \times T^n`
+by $`x \mapsto (x_0, \operatorname{Fin.tail}(x))`. On a product with a circle every class of degree
+$`q + 1` is
+$`\operatorname{pr}_2^* b + \operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* c` for
+classes $`b` and $`c` of $`T^n` and the angular class $`\theta_p` of the circle, and the classes
+$`\operatorname{pr}_2^* (b(i))` and
+$`\operatorname{pr}_1^* \theta_p \smile \operatorname{pr}_2^* (c(j))` form a basis when $`b` and
+$`c` run over bases ({name}`TopCat.singularCohomologyAddCircleProdBasis`). This gives the rank
+$`\binom{n+1}{q+1} = \binom{n}{q+1} + \binom{n}{q}`, and it shows that the iterated cup products of
+classes of degree one span $`H^q(T^{n+1})`, since $`\operatorname{pr}_2^*` and the cup product with
+$`\operatorname{pr}_1^* \theta_p` send such products to such products. A surjection between free
+modules of the same finite rank is bijective. The vanishing of the squares uses the same
+decomposition in degree one, where $`c` is a multiple of the unit class, together with
+$`\theta_p \smile \theta_p = 0`.
 
-These are linear isomorphisms, one in each degree, and together they are multiplicative: the
-cup product of `a ∈ H^q(Tⁿ)` and `b ∈ Hʳ(Tⁿ)` corresponds to the product, in the exterior algebra on
-`H¹(Tⁿ)`, of the elements corresponding to `a` and `b`
-(`AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup`). This is the statement
-that the cohomology ring of `Tⁿ` is the exterior algebra on `H¹(Tⁿ)`, read degree by degree; no
-ring structure on the direct sum of the cohomology groups is constructed here.
+These are linear isomorphisms, one in each degree, and together they are multiplicative: the cup
+product of $`a \in H^q(T^n)` and $`b \in H^r(T^n)` corresponds to the product, in the exterior
+algebra on $`H^1(T^n)`, of the elements corresponding to $`a` and $`b`
+({forward}`AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup`). This is the
+statement that the cohomology ring of $`T^n` is the exterior algebra on $`H^1(T^n)`, read degree by
+degree; no ring structure on the direct sum of the cohomology groups is constructed here.
 
 ## Main results
 
-* `AddCircle.singularCup_self_pi`: `a ⌣ a = 0` for every `a ∈ H¹(Tⁿ; ℤ)`.
-* `AddCircle.span_range_singularCupMultilinear_pi`: the iterated cup products of classes of degree
-  one span `H^q(Tⁿ; ℤ)`.
-* `AddCircle.nonempty_basis_singularCohomology_pi`, `AddCircle.free_singularCohomology_pi`,
-  `AddCircle.finite_singularCohomology_pi`, `AddCircle.finrank_singularCohomology_pi`:
-  `H^q(Tⁿ; ℤ)` is free of rank `n choose q`.
-* `AddCircle.bijective_singularCupExteriorPower_pi`,
-  `AddCircle.singularCohomologyPiExteriorPowerEquiv`: the cup product identifies `⋀^q H¹(Tⁿ; ℤ)`
-  with `H^q(Tⁿ; ℤ)` as `ℤ`-modules.
-* `AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup`: these identifications
-  carry the cup product to the product of the exterior algebra.
-* `AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCohomologyZeroOne`,
-  `AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_one_symm`: in degrees zero and one they
-  send the unit class to `1` and a class of degree one to itself.
-* `AddCircle.singularCohomologyMap_pi_eq_det_smul`: a self-map of `Tⁿ` acts on `Hⁿ(Tⁿ; ℤ)` by the
-  determinant of its action on `H¹(Tⁿ; ℤ)`.
+* {forward}`AddCircle.singularCup_self_pi`: $`a \smile a = 0` for every
+  $`a \in H^1(T^n; \mathbb{Z})`.
+* {forward}`AddCircle.span_range_singularCupMultilinear_pi`: the iterated cup products of classes of
+  degree one span $`H^q(T^n; \mathbb{Z})`.
+* {forward}`AddCircle.nonempty_basis_singularCohomology_pi`,
+  {forward}`AddCircle.free_singularCohomology_pi`,
+  {forward}`AddCircle.finite_singularCohomology_pi`,
+  {forward}`AddCircle.finrank_singularCohomology_pi`: $`H^q(T^n; \mathbb{Z})` is free of rank
+  $`\binom{n}{q}`.
+* {forward}`AddCircle.bijective_singularCupExteriorPower_pi`,
+  {forward}`AddCircle.singularCohomologyPiExteriorPowerEquiv`: the cup product identifies
+  $`\bigwedge^q H^1(T^n; \mathbb{Z})` with $`H^q(T^n; \mathbb{Z})` as $`\mathbb{Z}`-modules.
+* {forward}`AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup`: these
+  identifications carry the cup product to the product of the exterior algebra.
+* {forward}`AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCohomologyZeroOne`,
+  {forward}`AddCircle.coe_singularCohomologyPiExteriorPowerEquiv_one_symm`: in degrees zero and one
+  they send the unit class to $`1` and a class of degree one to itself.
+* {forward}`AddCircle.singularCohomologyMap_pi_eq_det_smul`: a self-map of $`T^n` acts on
+  $`H^n(T^n; \mathbb{Z})` by the determinant of its action on $`H^1(T^n; \mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Example 3.16 (the cohomology ring of a torus is an exterior algebra) and Theorem 3.15 (the
   Künneth formula).
 -/
@@ -88,15 +101,16 @@ section Split
 
 /-! ### Splitting off the first circle factor -/
 
-/-- Splitting off the first circle factor of the torus, `x ↦ (x 0, Fin.tail x)`, with inverse
-`(a, x) ↦ Fin.cons a x`. -/
+/-- Splitting off the first circle factor of the torus,
+{lean}`fun (x : Fin (n + 1) → AddCircle p) ↦ (x 0, Fin.tail x)`, with inverse
+{lean}`fun (a, x) ↦ (Fin.cons a x : Fin (n + 1) → AddCircle p)`. -/
 private def piSplitIso (n : ℕ) :
     TopCat.of (Fin (n + 1) → AddCircle p) ≅
       TopCat.of (AddCircle p) ⊗ TopCat.of (Fin n → AddCircle p) :=
   TopCat.isoOfHomeo (Fin.consHomeomorph fun _ : Fin (n + 1) ↦ AddCircle p).symm
 
-/-- Splitting off the first circle factor identifies the cohomology of `(ℝ / pℤ) × Tⁿ` with that
-of `Tⁿ⁺¹`. -/
+/-- Splitting off the first circle factor identifies the cohomology of
+$`(\mathbb{R} / p\mathbb{Z}) \times T^n` with that of $`T^{n+1}`. -/
 private def piSplitEquiv (n q : ℕ) :
     (TopCat.of (AddCircle p) ⊗ TopCat.of (Fin n → AddCircle p)).singularCohomology
         (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) q ≃ₗ[ℤ]
@@ -110,7 +124,8 @@ private lemma piSplitEquiv_apply (n q : ℕ)
     piSplitEquiv p n q φ = TopCat.singularCohomologyMap (piSplitIso p n).hom q φ :=
   (rfl)
 
-/-- The torus `Fin 0 → ℝ / pℤ` is a point, so its cohomology vanishes in positive degrees. -/
+/-- The torus $`\operatorname{Fin}(0) \to \mathbb{R} / p\mathbb{Z}` is a point, so its cohomology
+vanishes in positive degrees. -/
 private lemma subsingleton_singularCohomology_pi_zero (q : ℕ) :
     Subsingleton ((TopCat.of (Fin 0 → AddCircle p)).singularCohomology
       (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) (q + 1)) :=
@@ -125,8 +140,8 @@ section Square
 
 /-! ### The squares of classes of degree one -/
 
-/-- **The cup square of a class of degree one on a torus vanishes**: `a ⌣ a = 0` for every
-`a ∈ H¹(Tⁿ; ℤ)`, where `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The cup square of a class of degree one on a torus vanishes*: $`a \smile a = 0` for every
+$`a \in H^1(T^n; \mathbb{Z})`, where $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 @[simp]
 theorem singularCup_self_pi (n : ℕ)
     (a : (TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
@@ -161,8 +176,9 @@ section Span
 
 /-! ### The cup products of classes of degree one span -/
 
-/-- **The cohomology of a torus is generated by classes of degree one**: the iterated cup products
-of `q` classes of degree one span `H^q(Tⁿ; ℤ)`, where `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The cohomology of a torus is generated by classes of degree one*: the iterated cup products of
+{lean}`q` classes of degree one span $`H^q(T^n; \mathbb{Z})`, where
+$`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 theorem span_range_singularCupMultilinear_pi : ∀ n q : ℕ,
     Submodule.span ℤ (Set.range
       ((TopCat.of (Fin n → AddCircle p)).singularCupMultilinear ℤ q)) = ⊤
@@ -189,8 +205,8 @@ theorem span_range_singularCupMultilinear_pi : ∀ n q : ℕ,
     · rw [span_range_singularCupMultilinear_pi n (q + 1)]; exact Submodule.mem_top
     · rw [span_range_singularCupMultilinear_pi n q]; exact Submodule.mem_top
 
-/-- The cup product map `⋀^q H¹(Tⁿ; ℤ) → H^q(Tⁿ; ℤ)` is surjective, where
-`Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- The cup product map $`\bigwedge^q H^1(T^n; \mathbb{Z}) \to H^q(T^n; \mathbb{Z})` is surjective,
+where $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 theorem surjective_singularCupExteriorPower_pi (n q : ℕ) :
     Function.Surjective (TopCat.singularCupExteriorPower ℤ (singularCup_self_pi p n) q) := by
   rw [← LinearMap.range_eq_top, TopCat.range_singularCupExteriorPower,
@@ -206,8 +222,9 @@ section Rank
 -- `Prod.instModule`, the structure of the product basis `Module.Basis.prod`.
 attribute [local instance 1100] Prod.instModule
 
-/-- **The cohomology of a torus is free of rank `n choose q`**: `H^q(Tⁿ; ℤ)` has a basis indexed
-by `Fin (n choose q)`, where `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The cohomology of a torus is free of rank $`\binom{n}{q}`*: $`H^q(T^n; \mathbb{Z})` has a basis
+indexed by $`\operatorname{Fin}\binom{n}{q}`, where
+$`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 theorem nonempty_basis_singularCohomology_pi : ∀ n q : ℕ,
     Nonempty (Module.Basis (Fin (n.choose q)) ℤ
       ((TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
@@ -238,7 +255,8 @@ instance finite_singularCohomology_pi (n q : ℕ) :
       ℤ (𝟙_ (ModuleCat.{0} ℤ)) q) :=
   .of_basis (nonempty_basis_singularCohomology_pi p n q).some
 
-/-- `H^q(Tⁿ; ℤ)` has rank `n choose q`, where `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- $`H^q(T^n; \mathbb{Z})` has rank $`\binom{n}{q}`, where
+$`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 @[simp]
 theorem finrank_singularCohomology_pi (n q : ℕ) :
     Module.finrank ℤ ((TopCat.of (Fin n → AddCircle p)).singularCohomology
@@ -252,9 +270,10 @@ section ExteriorPower
 
 /-! ### The exterior powers -/
 
-/-- **The degree-`q` cohomology of a torus is the `q`-th exterior power of its first cohomology**:
-the cup product map `⋀^q H¹(Tⁿ; ℤ) → H^q(Tⁿ; ℤ)`, sending `a₀ ∧ ⋯ ∧ a_(q-1)` to
-`a₀ ⌣ (a₁ ⌣ (⋯ ⌣ a_(q-1)))`, is bijective, where `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The degree-{lean}`q` cohomology of a torus is the {lean}`q`-th exterior power of its first
+cohomology*: the cup product map $`\bigwedge^q H^1(T^n; \mathbb{Z}) \to H^q(T^n; \mathbb{Z})`,
+sending $`a_0 \land \cdots \land a_{q-1}` to $`a_0 \smile (a_1 \smile (\cdots \smile a_{q-1}))`, is
+bijective, where $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 theorem bijective_singularCupExteriorPower_pi (n q : ℕ) :
     Function.Bijective (TopCat.singularCupExteriorPower ℤ (singularCup_self_pi p n) q) := by
   refine OrzechProperty.bijective_of_surjective_of_finrank_le _
@@ -262,9 +281,9 @@ theorem bijective_singularCupExteriorPower_pi (n q : ℕ) :
   rw [exteriorPower.finrank_eq, finrank_singularCohomology_pi, finrank_singularCohomology_pi,
     Nat.choose_one_right]
 
-/-- **The degree-`q` cohomology of a torus is the `q`-th exterior power of its first cohomology**:
-the linear equivalence `⋀^q H¹(Tⁿ; ℤ) ≃ H^q(Tⁿ; ℤ)` induced by the cup product, where
-`Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The degree-{lean}`q` cohomology of a torus is the {lean}`q`-th exterior power of its first
+cohomology*: the linear equivalence $`\bigwedge^q H^1(T^n; \mathbb{Z}) \simeq H^q(T^n; \mathbb{Z})`
+induced by the cup product, where $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 def singularCohomologyPiExteriorPowerEquiv (n q : ℕ) :
     ⋀[ℤ]^q ((TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
         (𝟙_ (ModuleCat.{0} ℤ)) 1) ≃ₗ[ℤ]
@@ -272,16 +291,17 @@ def singularCohomologyPiExteriorPowerEquiv (n q : ℕ) :
         (𝟙_ (ModuleCat.{0} ℤ)) q :=
   LinearEquiv.ofBijective _ (bijective_singularCupExteriorPower_pi p n q)
 
-/-- The equivalence `⋀^q H¹(Tⁿ; ℤ) ≃ H^q(Tⁿ; ℤ)` is the cup product map
-`TopCat.singularCupExteriorPower`. -/
+/-- The equivalence $`\bigwedge^q H^1(T^n; \mathbb{Z}) \simeq H^q(T^n; \mathbb{Z})` is the cup
+product map {name}`TopCat.singularCupExteriorPower`. -/
 @[simp]
 theorem coe_singularCohomologyPiExteriorPowerEquiv (n q : ℕ) :
     ⇑(singularCohomologyPiExteriorPowerEquiv p n q) =
       TopCat.singularCupExteriorPower ℤ (singularCup_self_pi p n) q :=
   (rfl)
 
-/-- The equivalence `⋀^q H¹(Tⁿ; ℤ) ≃ H^q(Tⁿ; ℤ)` sends `a₀ ∧ ⋯ ∧ a_(q-1)` to the iterated cup
-product `a₀ ⌣ (a₁ ⌣ (⋯ ⌣ a_(q-1)))`. -/
+/-- The equivalence $`\bigwedge^q H^1(T^n; \mathbb{Z}) \simeq H^q(T^n; \mathbb{Z})` sends
+$`a_0 \land \cdots \land a_{q-1}` to the iterated cup product
+$`a_0 \smile (a_1 \smile (\cdots \smile a_{q-1}))`. -/
 theorem singularCohomologyPiExteriorPowerEquiv_ιMulti (n q : ℕ)
     (v : Fin q → (TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 1) :
@@ -289,7 +309,8 @@ theorem singularCohomologyPiExteriorPowerEquiv_ιMulti (n q : ℕ)
       (TopCat.of (Fin n → AddCircle p)).singularCupMultilinear ℤ q v :=
   TopCat.singularCupExteriorPower_ιMulti _ q v
 
-/-- In degree zero the equivalence `⋀⁰ H¹(Tⁿ; ℤ) ≃ H⁰(Tⁿ; ℤ)` sends `1` to the unit class. -/
+/-- In degree zero the equivalence $`\bigwedge^0 H^1(T^n; \mathbb{Z}) \simeq H^0(T^n; \mathbb{Z})`
+sends $`1` to the unit class. -/
 @[simp]
 theorem coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCohomologyZeroOne (n : ℕ) :
     (((singularCohomologyPiExteriorPowerEquiv p n 0).symm
@@ -303,8 +324,8 @@ theorem coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCohomologyZeroOn
   rw [← h, LinearEquiv.symm_apply_apply]
   simp [ExteriorAlgebra.ιMulti_apply]
 
-/-- In degree one the equivalence `⋀¹ H¹(Tⁿ; ℤ) ≃ H¹(Tⁿ; ℤ)` is the identity: it sends the
-vector `a` of the exterior algebra to `a`. -/
+/-- In degree one the equivalence $`\bigwedge^1 H^1(T^n; \mathbb{Z}) \simeq H^1(T^n; \mathbb{Z})` is
+the identity: it sends the vector {lean}`a` of the exterior algebra to {lean}`a`. -/
 @[simp]
 theorem coe_singularCohomologyPiExteriorPowerEquiv_one_symm (n : ℕ)
     (a : (TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
@@ -319,10 +340,11 @@ theorem coe_singularCohomologyPiExteriorPowerEquiv_one_symm (n : ℕ)
   rw [← h, LinearEquiv.symm_apply_apply]
   simp [ExteriorAlgebra.ιMulti_apply]
 
-/-- **The cup product on a torus is the exterior product**: under the equivalences
-`⋀ʲ H¹(Tⁿ; ℤ) ≃ Hʲ(Tⁿ; ℤ)`, the cup product `a ⌣ b` of `a ∈ H^q(Tⁿ; ℤ)` and `b ∈ Hʳ(Tⁿ; ℤ)`
-corresponds to the product, in the exterior algebra on `H¹(Tⁿ; ℤ)`, of the elements corresponding
-to `a` and `b`. Here `Tⁿ = Fin n → ℝ / pℤ`. -/
+/-- *The cup product on a torus is the exterior product*: under the equivalences
+$`\bigwedge^j H^1(T^n; \mathbb{Z}) \simeq H^j(T^n; \mathbb{Z})`, the cup product $`a \smile b` of
+$`a \in H^q(T^n; \mathbb{Z})` and $`b \in H^r(T^n; \mathbb{Z})` corresponds to the product, in the
+exterior algebra on $`H^1(T^n; \mathbb{Z})`, of the elements corresponding to {lean}`a` and
+{lean}`b`. Here $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`. -/
 @[simp]
 theorem coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup (n : ℕ) {q r s : ℕ}
     (h : q + r = s)
@@ -346,9 +368,10 @@ theorem coe_singularCohomologyPiExteriorPowerEquiv_symm_singularCup (n : ℕ) {q
 
 end ExteriorPower
 
-/-- **A self-map of a torus acts on top cohomology by its determinant on `H¹`.** For every
-continuous map `g` of the torus `Tⁿ = Fin n → ℝ / pℤ` to itself, the pullback `g^*` is
-multiplication on `Hⁿ(Tⁿ; ℤ)` by the determinant of `g^*` on `H¹(Tⁿ; ℤ)`. -/
+/-- *A self-map of a torus acts on top cohomology by its determinant on $`H^1`.* For every
+continuous map {lean}`g` of the torus $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}` to
+itself, the pullback $`g^*` is multiplication on $`H^n(T^n; \mathbb{Z})` by the determinant of
+$`g^*` on $`H^1(T^n; \mathbb{Z})`. -/
 theorem singularCohomologyMap_pi_eq_det_smul {n : ℕ}
     (g : TopCat.of (Fin n → AddCircle p) ⟶ TopCat.of (Fin n → AddCircle p))
     (x : (TopCat.of (Fin n → AddCircle p)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ

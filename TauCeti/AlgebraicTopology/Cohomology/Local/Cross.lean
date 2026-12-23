@@ -8,42 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Relative
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.Topology.Category.TopPair.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product of local classes at the origin
 
-For spaces `V₁` and `V₂` with a zero and closed points, such as finite-dimensional real vector
-spaces, a vector of `V₁ × V₂` is nonzero only if one of its components is, so the pair
-`(V₁ × V₂, (V₁ × V₂) ∖ {0})` receives the relative cup product
-(`TopCat.singularRelativeCupPullback`) of classes pulled back along the two projections:
+For spaces $`V_1` and $`V_2` with a zero and closed points, such as finite-dimensional real vector
+spaces, a vector of $`V_1 \times V_2` is nonzero only if one of its components is, so the pair
+$`(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\})` receives the relative cup product
+({name}`TopCat.singularRelativeCupPullback`) of classes pulled back along the two projections:
 
-`Hᵖ(V₁, V₁ ∖ {0}) × H^q(V₂, V₂ ∖ {0}) ⟶ Hᵖ⁺^q(V₁ × V₂, (V₁ × V₂) ∖ {0})`
+$`H^p(V_1, V_1 \setminus \{0\}) \times H^q(V_2, V_2 \setminus \{0\}) \longrightarrow H^{p+q}(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\})`
 
-(`TauCeti.complZeroPairCross`). It is natural under products of continuous linear equivalences
-(`TauCeti.complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom`) and along injective
-continuous maps (`TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`). On fibres of
-vector bundles it is the fibre value of the product of Thom pair classes. For finite-dimensional
-real vector spaces and coefficients in a commutative ring, it carries generators to a generator
-(`TauCeti.span_complZeroPairCross_eq_top`, in
-`TauCeti.AlgebraicTopology.Cohomology.Local.Product`).
+({forward}`TauCeti.complZeroPairCross`). It is natural under products of continuous linear
+equivalences ({forward}`TauCeti.complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom`) and
+along injective continuous maps
+({forward}`TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`). On fibres of vector
+bundles it is the fibre value of the product of Thom pair classes. For finite-dimensional real
+vector spaces and coefficients in a commutative ring, it carries generators to a generator
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Local.Product")}`TauCeti.span_complZeroPairCross_eq_top`,
+in {module -checked}`TauCeti.AlgebraicTopology.Cohomology.Local.Product`).
 
 ## Main definitions
 
-* `TauCeti.complZeroPairCross`: the product of classes of the pairs `(V₁, V₁ ∖ {0})` and
-  `(V₂, V₂ ∖ {0})`, a class of `(V₁ × V₂, (V₁ × V₂) ∖ {0})`.
+* {forward}`TauCeti.complZeroPairCross`: the product of classes of the pairs
+  $`(V_1, V_1 \setminus \{0\})` and $`(V_2, V_2 \setminus \{0\})`, a class of
+  $`(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\})`.
 
 ## Main results
 
-* `TauCeti.compl_singleton_prod_subset` and `TauCeti.compl_zero_prod_subset`: a point of a product
-  other than `(x₁, x₂)`, or a nonzero vector of `V₁ × V₂`, differs in some coordinate.
-* `TauCeti.complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom`: naturality of the
-  product under products of continuous linear equivalences.
-* `TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`: naturality of the product along
-  injective continuous maps into spaces with closed points.
+* {forward}`TauCeti.compl_singleton_prod_subset` and {forward}`TauCeti.compl_zero_prod_subset`: a
+  point of a product other than $`(x_1, x_2)`, or a nonzero vector of $`V_1 \times V_2`, differs in
+  some coordinate.
+* {forward}`TauCeti.complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom`: naturality of
+  the product under products of continuous linear equivalences.
+* {forward}`TauCeti.complZeroPairCross_singularCohomologyMap_ofSubsetMap`: naturality of the product
+  along injective continuous maps into spaces with closed points.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2 (relative cross products).
+* A. Hatcher, _Algebraic Topology_, Section 3.2 (relative cross products).
 -/
 
 public section
@@ -56,8 +62,8 @@ universe w v u
 
 namespace TauCeti
 
-/-- A point of `M₁ × M₂` other than `(x₁, x₂)` has a first coordinate other than `x₁` or a second
-coordinate other than `x₂`. -/
+/-- A point of $`M_1 \times M_2` other than $`(x_1, x_2)` has a first coordinate other than
+{lean}`x₁` or a second coordinate other than {lean}`x₂`. -/
 theorem compl_singleton_prod_subset {M₁ M₂ : Type w} [TopologicalSpace M₁] [TopologicalSpace M₂]
     (x₁ : M₁) (x₂ : M₂) :
     ({(x₁, x₂)}ᶜ : Set ↑(TopCat.of M₁ ⊗ TopCat.of M₂)) ⊆
@@ -83,11 +89,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [MonoidalPreadditive C] {R S T M N L : C} (k : Type*) [CommRing k] [Linear k C]
   [MonoidalLinear k C]
 
-/-- **The product of classes of the pairs `(V, V ∖ {0})`.** For spaces `V₁` and `V₂` with a zero
-and closed points, such as finite-dimensional real vector spaces, this is the pairing
-`Hᵖ(V₁, V₁ ∖ {0}; R, M) × H^q(V₂, V₂ ∖ {0}; S, N) ⟶ Hⁿ(V₁ × V₂, (V₁ × V₂) ∖ {0}; T, L)`,
-`p + q = n`, sending `(g₁, g₂)` to the relative cup product of their pull-backs along the two
-projections (`TopCat.singularRelativeCupPullback`). -/
+/-- *The product of classes of the pairs $`(V, V \setminus \{0\})`.* For spaces {lean}`V₁` and
+{lean}`V₂` with a zero and closed points, such as finite-dimensional real vector spaces, this is the
+pairing
+$`H^p(V_1, V_1 \setminus \{0\}; R, M) \times H^q(V_2, V_2 \setminus \{0\}; S, N) \longrightarrow H^n(V_1 \times V_2, (V_1 \times V_2) \setminus \{0\}; T, L)`,
+$`p + q = n`, sending $`(g_1, g_2)` to the relative cup product of their pull-backs along the two
+projections ({name}`TopCat.singularRelativeCupPullback`). -/
 def complZeroPairCross (V₁ V₂ : Type w) [TopologicalSpace V₁] [Zero V₁] [T1Space V₁]
     [TopologicalSpace V₂] [Zero V₂] [T1Space V₂] (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     (p q n : ℕ) (h : p + q = n) :
@@ -122,10 +129,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [TopologicalSpace W₂] [AddCommMonoid W₂] [Module 𝕜 W₂]
   [T1Space V₁] [T1Space V₂] [T1Space W₁] [T1Space W₂]
 
-/-- **Naturality of the product of local classes under product equivalences.** For continuous
-linear equivalences `f₁ : V₁ ≃L W₁` and `f₂ : V₂ ≃L W₂`, the product, for `V₁ × V₂`, of the
-pull-backs along `f₁` and `f₂` of classes `g₁ ∈ Hᵖ(W₁, W₁ ∖ {0})` and `g₂ ∈ H^q(W₂, W₂ ∖ {0})` is
-the pull-back along `f₁ × f₂` of their product for `W₁ × W₂`. -/
+/-- *Naturality of the product of local classes under product equivalences.* For continuous linear
+equivalences $`f_1 : V_1 \simeq L W_1` and $`f_2 : V_2 \simeq L W_2`, the product, for
+$`V_1 \times V_2`, of the pull-backs along {lean}`f₁` and {lean}`f₂` of classes
+$`g_1 \in H^p(W_1, W_1 \setminus \{0\})` and $`g_2 \in H^q(W_2, W_2 \setminus \{0\})` is the
+pull-back along $`f_1 \times f_2` of their product for $`W_1 \times W_2`. -/
 theorem complZeroPairCross_singularCohomologyMap_complZeroPairIso_hom (u : T ⟶ R ⊗ S)
     (μ : M ⊗ N ⟶ L) (f₁ : V₁ ≃L[𝕜] W₁) (f₂ : V₂ ≃L[𝕜] W₂) (p q n : ℕ) (h : p + q = n)
     (g₁ : (TopPair.ofSubset (X := TopCat.of W₁) ({0}ᶜ : Set W₁)).singularCohomology R k M p)
@@ -173,11 +181,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C] [Monoid
   [TopologicalSpace V₂] [Zero V₂] [T1Space V₂] [TopologicalSpace M₁] [T1Space M₁]
   [TopologicalSpace M₂] [T1Space M₂]
 
-/-- **Naturality of the product of local classes along injective maps.** For injective
-continuous maps `e₁ : V₁ → M₁` and `e₂ : V₂ → M₂`, the product, for `V₁ × V₂`, of the pull-backs
-`e₁^* a₁` and `e₂^* a₂` of classes `a₁ ∈ Hᵖ(M₁, M₁ ∖ {e₁ 0})` and `a₂ ∈ H^q(M₂, M₂ ∖ {e₂ 0})` is
-the pull-back along `e₁ × e₂` of the relative cup product `pr₁^* a₁ ⌣ pr₂^* a₂` at
-`(e₁ 0, e₂ 0)`. -/
+/-- *Naturality of the product of local classes along injective maps.* For injective continuous maps
+$`e_1 : V_1 \to M_1` and $`e_2 : V_2 \to M_2`, the product, for $`V_1 \times V_2`, of the pull-backs
+$`e_1^* a_1` and $`e_2^* a_2` of classes $`a_1 \in H^p(M_1, M_1 \setminus \{e_1(0)\})` and
+$`a_2 \in H^q(M_2, M_2 \setminus \{e_2(0)\})` is the pull-back along $`e_1 \times e_2` of the
+relative cup product $`\operatorname{pr}_1^* a_1 \smile \operatorname{pr}_2^* a_2` at
+{lean}`(e₁ 0, e₂ 0)`. -/
 theorem complZeroPairCross_singularCohomologyMap_ofSubsetMap (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
     {e₁ : C(V₁, M₁)} {e₂ : C(V₂, M₂)} (he₁ : Function.Injective e₁)
     (he₂ : Function.Injective e₂) {p q n : ℕ} (h : p + q = n)

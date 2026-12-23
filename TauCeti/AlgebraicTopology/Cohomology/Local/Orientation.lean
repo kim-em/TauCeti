@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Local.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Linear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local cohomology dual to an orientation
@@ -16,36 +19,39 @@ class whose Kronecker pairing with that orientation is one. More generally, eval
 orientation identifies top-degree local cohomology with any coefficient module. This
 identification uses the relative universal coefficient theorem and imposes no injectivity or
 freeness assumption on that module. It reuses
-`TopPair.singularKronecker_bijective_of_projective_homology` and
-`TauCeti.singularHomologyComplSingletonFinrankIso`.
+{name}`TopPair.singularKronecker_bijective_of_projective_homology` and
+{name}`TauCeti.singularHomologyComplSingletonFinrankIso`.
 
-`TauCeti.LocalOrientation.cohomologyClass` is characterized by its pairing, independently of the
-chart used to construct it. Reversing the orientation negates the class. Pullback along a map of
-local pairs carrying one orientation to another preserves their dual classes. These are the
+{forward}`TauCeti.LocalOrientation.cohomologyClass` is characterized by its pairing, independently
+of the chart used to construct it. Reversing the orientation negates the class. Pullback along a map
+of local pairs carrying one orientation to another preserves their dual classes. These are the
 normalized fibre classes used in constructing Thom classes of oriented vector bundles. The
 statements include dimension zero and retain both orientation signs there.
 
-An orientation `ω` of a real normed space `F` of dimension `n + 1` selects a local orientation of
-`F` at the origin (`Orientation.localOrientation`), and so an integral generator of
-`Hⁿ⁺¹(F, F ∖ {0}; ℤ)` (`Orientation.localCohomologyClass`), indexed in the same degree. A class of
-that group is determined by its pairing with the local orientation of `ω`
-(`Orientation.localCohomology_ext`). The opposite orientation selects the opposite generator, the
-two orientations select the two generators (`Orientation.localCohomologyClass_injective`,
-`Orientation.exists_eq_localCohomologyClass`), and a continuous linear equivalence
-`f : F ≃L[ℝ] G` pulls the generator selected by `ω.map f` back to the generator selected by `ω`
-(`Orientation.singularCohomologyMap_localCohomologyClass`), so an orientation-preserving
-automorphism fixes it. These are the normalized fibre values of the integral Thom class of an
-oriented real vector bundle, read in local trivializations: on the overlap of two trivializations,
-the fibre transition is such an automorphism. Accordingly, for an orientation of a topological
-vector space `V` that need not be normed, pulling back along `f : V ≃L[ℝ] F` the generator selected
-by the transported orientation does not depend on `f`
-(`Orientation.singularCohomologyMap_localCohomologyClass_map_eq`).
+An orientation $`\omega` of a real normed space $`F` of dimension $`n + 1` selects a local
+orientation of $`F` at the origin ({name}`Orientation.localOrientation`), and so an integral
+generator of $`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})`
+({forward}`Orientation.localCohomologyClass`), indexed in the same degree. A class of that group is
+determined by its pairing with the local orientation of $`\omega`
+({forward}`Orientation.localCohomology_ext`). The opposite orientation selects the opposite
+generator, the two orientations select the two generators
+({forward}`Orientation.localCohomologyClass_injective`,
+{forward}`Orientation.exists_eq_localCohomologyClass`), and a continuous linear equivalence $`f`
+from $`F` to $`G` pulls the generator selected by $`\omega.\operatorname{map}(f)` back to the
+generator selected by $`\omega` ({forward}`Orientation.singularCohomologyMap_localCohomologyClass`),
+so an orientation-preserving automorphism fixes it. These are the normalized fibre values of the
+integral Thom class of an oriented real vector bundle, read in local trivializations: on the
+overlap of two trivializations, the fibre transition is such an automorphism. Accordingly, for an
+orientation of a topological vector space $`V` that need not be normed, pulling back along a
+continuous linear equivalence $`f` from $`V` to $`F` the generator selected by the transported
+orientation does not depend on $`f`
+({forward}`Orientation.singularCohomologyMap_localCohomologyClass_map_eq`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 3.1 and 3.3 (universal coefficients and local
+* A. Hatcher, _Algebraic Topology_, Sections 3.1 and 3.3 (universal coefficients and local
   orientations).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Section 10 (the fibre normalization
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Section 10 (the fibre normalization
   of the Thom class).
 -/
 
@@ -212,8 +218,8 @@ open TauCeti
 variable {F G : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {n : ℕ}
 
-/-- The integral class dual to a local orientation of `F` at the origin, in a degree `d` equal to
-`finrank ℝ F`. -/
+/-- The integral class dual to a local orientation of {lean}`F` at the origin, in a degree {lean}`d`
+equal to {lean}`finrank ℝ F`. -/
 private def dualClass [FiniteDimensional ℝ F] {d : ℕ} (hd : finrank ℝ F = d)
     (o : LocalOrientation F 0 d) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
@@ -236,18 +242,19 @@ private theorem span_dualClass [FiniteDimensional ℝ F] {d : ℕ} (hd : finrank
   subst hd
   exact LocalOrientation.span_cohomologyClass _ _ _
 
-/-- **The local cohomology generator selected by an orientation.** An orientation `ω` of a real
-normed space `F` of dimension `n + 1` selects the integral class of `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` whose
-Kronecker pairing with the local orientation `ω.localOrientation hF` is one. It generates
-`Hⁿ⁺¹(F, F ∖ {0}; ℤ)` (`Orientation.span_localCohomologyClass`). -/
+/-- *The local cohomology generator selected by an orientation.* An orientation {lean}`ω` of a real
+normed space {lean}`F` of dimension $`n + 1` selects the integral class of
+$`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` whose Kronecker pairing with the local orientation
+{lean}`ω.localOrientation hF` is one. It generates $`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})`
+({forward}`Orientation.span_localCohomologyClass`). -/
 def localCohomologyClass (ω : Orientation ℝ F (Fin (n + 1))) (hF : finrank ℝ F = n + 1) :
     (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
       (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{w} ℤ)) (n + 1) :=
   haveI := FiniteDimensional.of_finrank_eq_succ hF
   dualClass hF (ω.localOrientation hF)
 
-/-- The generator selected by `ω` is the unique class whose pairing with the local orientation
-selected by `ω` is one. -/
+/-- The generator selected by {lean}`ω` is the unique class whose pairing with the local orientation
+selected by {lean}`ω` is one. -/
 theorem eq_localCohomologyClass_iff (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1)
     (α : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
@@ -258,7 +265,8 @@ theorem eq_localCohomologyClass_iff (ω : Orientation ℝ F (Fin (n + 1)))
   haveI := FiniteDimensional.of_finrank_eq_succ hF
   eq_dualClass_iff hF _ α
 
-/-- The generator selected by `ω` evaluates to one on the local orientation selected by `ω`. -/
+/-- The generator selected by {lean}`ω` evaluates to one on the local orientation selected by
+{lean}`ω`. -/
 @[simp]
 theorem kronecker_localCohomologyClass (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) :
@@ -266,8 +274,8 @@ theorem kronecker_localCohomologyClass (ω : Orientation ℝ F (Fin (n + 1)))
       (ω.localCohomologyClass hF)).hom (ω.localOrientation hF).val = 1 :=
   (ω.eq_localCohomologyClass_iff hF _).1 rfl
 
-/-- The generator selected by `ω` evaluates to `c` on `c` times the local orientation selected by
-`ω`. -/
+/-- The generator selected by {lean}`ω` evaluates to {lean}`c` on {lean}`c` times the local
+orientation selected by {lean}`ω`. -/
 theorem kronecker_localCohomologyClass_zsmul (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) (c : ℤ) :
     (((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularKronecker ℤ (n + 1)
@@ -292,8 +300,8 @@ theorem localCohomologyClass_neg (ω : Orientation ℝ F (Fin (n + 1)))
   simp only [map_neg, ModuleCat.hom_neg, LinearMap.neg_apply, LocalOrientation.coe_neg, neg_neg]
   exact ω.kronecker_localCohomologyClass hF
 
-/-- A class of `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` is determined by its pairing with the local orientation
-selected by `ω`. -/
+/-- A class of $`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` is determined by its pairing with the
+local orientation selected by {lean}`ω`. -/
 theorem localCohomology_ext (ω : Orientation ℝ F (Fin (n + 1))) (hF : finrank ℝ F = n + 1)
     {α β : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
       (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{w} ℤ)) (n + 1)}
@@ -339,8 +347,9 @@ theorem localCohomologyClass_inj {ω ω' : Orientation ℝ F (Fin (n + 1))}
     ω.localCohomologyClass hF = ω'.localCohomologyClass hF ↔ ω = ω' :=
   (localCohomologyClass_injective hF).eq_iff
 
-/-- **Every generator is selected by an orientation.** A class generating `Hⁿ⁺¹(F, F ∖ {0}; ℤ)` is
-the generator selected by one of the two orientations of `F`. -/
+/-- *Every generator is selected by an orientation.* A class generating
+$`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` is the generator selected by one of the two
+orientations of {lean}`F`. -/
 theorem exists_eq_localCohomologyClass (hF : finrank ℝ F = n + 1)
     {x : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of F))).singularCohomology
       (ModuleCat.of ℤ (ULift.{w} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{w} ℤ)) (n + 1)}
@@ -365,10 +374,11 @@ theorem exists_eq_localCohomologyClass (hF : finrank ℝ F = n + 1)
     rw [localOrientation_neg, LocalOrientation.coe_neg, map_neg, ← ht]
     exact ULift.ext (by simp [h1])
 
-/-- **Naturality of the selected generators.** A continuous linear equivalence `f : F ≃L[ℝ] G`
-pulls the local cohomology generator selected by the transported orientation `ω.map f` back to the
-generator selected by `ω`. In particular an orientation-preserving automorphism of `F` fixes the
-generator, and an orientation-reversing one negates it. -/
+/-- *Naturality of the selected generators.* A continuous linear equivalence {lean}`f : F ≃L[ℝ] G`
+pulls the local cohomology generator selected by the transported orientation
+{lean}`ω.map _ f.toLinearEquiv` back to the generator selected by {lean}`ω`. In particular an
+orientation-preserving automorphism of {lean}`F` fixes the generator, and an orientation-reversing
+one negates it. -/
 theorem singularCohomologyMap_localCohomologyClass (f : F ≃L[ℝ] G)
     (ω : Orientation ℝ F (Fin (n + 1))) (hF : finrank ℝ F = n + 1) (hG : finrank ℝ G = n + 1) :
     TopPair.singularCohomologyMap f.complZeroPairIso.hom (n + 1)
@@ -378,12 +388,13 @@ theorem singularCohomologyMap_localCohomologyClass (f : F ≃L[ℝ] G)
     LinearMap.comp_apply, ← LocalOrientation.coe_map, ← localOrientation_map f ω hF hG]
   exact (ω.map _ f.toLinearEquiv).kronecker_localCohomologyClass hG
 
-/-- **The selected generator read through a linear equivalence.** Let `ω` be an orientation of a
-real topological vector space `V`, not necessarily normed. Pulling back, along a continuous linear
-equivalence `f : V ≃L[ℝ] F` onto a normed space of dimension `n + 1`, the generator of
-`Hⁿ⁺¹(F, F ∖ {0}; ℤ)` selected by the transported orientation `ω.map f` gives a class of
-`Hⁿ⁺¹(V, V ∖ {0}; ℤ)` that does not depend on `f`, nor on the target `F`. This is how an
-orientation of a fibre of a vector bundle selects a generator through any trivialization. -/
+/-- *The selected generator read through a linear equivalence.* Let {lean}`ω` be an orientation of a
+real topological vector space {lean}`V`, not necessarily normed. Pulling back, along a continuous
+linear equivalence {lean}`f : V ≃L[ℝ] F` onto a normed space of dimension $`n + 1`, the generator of
+$`H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` selected by the transported orientation
+{lean}`ω.map _ f.toLinearEquiv` gives a class of $`H^{n+1}(V, V \setminus \{0\}; \mathbb{Z})` that
+does not depend on {lean}`f`, nor on the target {lean}`F`. This is how an orientation of a fibre of
+a vector bundle selects a generator through any trivialization. -/
 theorem singularCohomologyMap_localCohomologyClass_map_eq {V : Type w} [TopologicalSpace V]
     [AddCommMonoid V] [Module ℝ V] (ω : Orientation ℝ V (Fin (n + 1))) (f : V ≃L[ℝ] F)
     (f' : V ≃L[ℝ] G) (hF : finrank ℝ F = n + 1) (hG : finrank ℝ G = n + 1) :

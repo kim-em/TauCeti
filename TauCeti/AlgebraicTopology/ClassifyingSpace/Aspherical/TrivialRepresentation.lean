@@ -10,61 +10,69 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Aspherical.Homology
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.TwistedGroupHomology
 import TauCeti.AlgebraicTopology.Cohomology.Twisted.ConstantNaturality
 import TauCeti.AlgebraicTopology.Cohomology.Twisted.TrivialRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coefficients in a trivial representation
 
-Let `X` be a path-connected space, aspherical at `x`, with fundamental group identified with `G`
-by `Ψ : π₁(X, x) ≃* G`. For a `k`-module `V` with the trivial action of `G`, the local system
-`L_V` of the representation `Rep.trivial k G V ∘ Ψ` of `π₁(X, x)` is the constant system with
-fibre `V` (`TauCeti.LocalCoefficientSystem.ofRepresentationIsoConstantOfIsTrivial`), so its homology
-is the singular homology `Hₙ(X; V)` (`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`).
-This file shows that, under this identification, the comparison
-`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology` of the homology of `X` with local
-coefficients with group homology is the comparison with trivial coefficients: the map induced on
-singular homology by a pointed map `c : X → BG` inducing `Ψ`, followed by the identification
-`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` of `Hₙ(BG; V)` with `Hₙ(G, V)`
-(`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom_eq`). For a Hausdorff CW
-complex and `V = k` this is `TauCeti.IsAspherical.singularHomologyIsoGroupHomology`
-(`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom`). So the comparison with local
-coefficients specialises to the comparison with trivial coefficients, as in Hatcher's Example 3H.1:
-homology with coefficients in a trivial module is ordinary homology.
+Let $`X` be a path-connected space, aspherical at $`x`, with fundamental group identified with $`G`
+by $`\Psi : \pi_1(X, x) \simeq_{*} G`. For a $`k`-module $`V` with the trivial action of $`G`, the
+local system $`L_V` of the representation of $`\pi_1(X, x)` obtained by composing the trivial
+representation {name}`Rep.trivial` of $`G` on $`V` with $`\Psi` is the constant system
+with fibre $`V`
+({name}`TauCeti.LocalCoefficientSystem.ofRepresentationIsoConstantOfIsTrivial`), so its homology is
+the singular homology $`H_n(X; V)`
+({name}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`). This file shows that, under
+this identification, the comparison {name}`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology` of
+the homology of $`X` with local coefficients with group homology is the comparison with trivial
+coefficients: the map induced on singular homology by a pointed map $`c : X \to BG` inducing
+$`\Psi`, followed by the identification
+{name}`TauCeti.classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` of $`H_n(BG; V)` with
+$`H_n(G, V)` ({forward}`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom_eq`). For a
+Hausdorff CW complex and $`V = k` this is
+{name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`
+({forward}`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom`). So the comparison
+with local coefficients specialises to the comparison with trivial coefficients, as in Hatcher's
+Example 3H.1: homology with coefficients in a trivial module is ordinary homology.
 
-For cohomology with values in `N`, the comparison with group cohomology for the trivial
-representation on `k` takes values in `Hⁿ(G, Homₖ(k, N))`. Evaluation at one identifies this
-with `Hⁿ(G, N)`. Under this identification the twisted comparison agrees with the ordinary
-cohomology comparison in every degree.
+For cohomology with values in $`N`, the comparison with group cohomology for the trivial
+representation on $`k` takes values in $`H^n(G, \operatorname{Hom}_k(k, N))`. Evaluation at one
+identifies this with $`H^n(G, N)`. Under this identification the twisted comparison agrees with the
+ordinary cohomology comparison in every degree.
 
-The key step is an identity of local systems on `X`: the identification of `L_V` with the pullback
-along `c` of the local system of `V` on Milnor's classifying space
-(`TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem`) is the pullback of the
+The key step is an identity of local systems on $`X`: the identification of $`L_V` with the pullback
+along $`c` of the local system of $`V` on Milnor's classifying space
+({name}`TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem`) is the pullback of the
 identification of that system with the constant system
-(`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`)
-(`TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem_hom_trivial`). At the base point
-both send `v ∈ V` to the class of `v ⊗ [e₀]` in the fibre of `BG`, for the base vertex `e₀` of the
-countable join.
+({name}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`)
+({forward}`TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem_hom_trivial`). At the base
+point both send $`v \in V` to the class of $`v \otimes [e_0]` in the fibre of $`BG`, for the base
+vertex $`e_0` of the countable join.
 
 ## Main results
 
-* `TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation_inv_trivial`: on Milnor's classifying
-  space, the local system of the trivial representation on `V` is the constant system compatibly
-  with its description as the local system of a representation of `π₁(BG)`.
-* `TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem_hom_trivial`: the same after
-  pulling back along `c`.
-* `TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom_eq`: the comparison for the
-  trivial representation on `V` is the comparison of singular homology with coefficients in `V`.
-* `TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom`: for a Hausdorff CW complex
-  and `V = k`, it is `TauCeti.IsAspherical.singularHomologyIsoGroupHomology`.
-* `TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_inv_eq`: the inverse
+* {forward}`TauCeti.classifyingSpaceLocalSystemIsoOfRepresentation_inv_trivial`: on Milnor's
+  classifying space, the local system of the trivial representation on $`V` is the constant system
+  compatibly with its description as the local system of a representation of $`\pi_1(BG)`.
+* {forward}`TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem_hom_trivial`: the same
+  after pulling back along $`c`.
+* {forward}`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom_eq`: the comparison for
+  the trivial representation on $`V` is the comparison of singular homology with coefficients in
+  $`V`.
+* {forward}`TauCeti.IsAspherical.twistedHomologyIsoGroupHomology_trivial_hom`: for a Hausdorff CW
+  complex and $`V = k`, it is {name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`.
+* {forward}`TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_inv_eq`: the inverse
   comparison for the trivial representation is computed by pullback from Milnor's model.
-* `TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_inv` and
-  `TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_hom`: on a Hausdorff CW
+* {forward}`TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_inv` and
+  {forward}`TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology_trivial_hom`: on a Hausdorff CW
   complex both directions agree with the ordinary comparison.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H, Example 3H.1.
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H, Example 3H.1.
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, Section 1.
 -/
 
@@ -81,11 +89,12 @@ namespace TauCeti
 variable {k : Type u} [CommRing k] {G : Type u} [Group G] (V : Type u) [AddCommGroup V]
   [Module k V]
 
-/-- **On Milnor's classifying space, the local system of a trivial representation is constant,
-compatibly with its monodromy description**: the inverse of the identification
-`classifyingSpaceLocalSystemIsoOfRepresentation` for the trivial representation on `V` is the
-identification of the local system of the trivial representation of `π₁(BG)` with the constant
-system, followed by the inverse of `IsQuotientCoveringMap.associatedLocalSystemTrivialIso`. -/
+/-- *On Milnor's classifying space, the local system of a trivial representation is constant,
+compatibly with its monodromy description*: the inverse of the identification
+{name}`classifyingSpaceLocalSystemIsoOfRepresentation` for the trivial representation on {lean}`V`
+is the identification of the local system of the trivial representation of $`\pi_1(BG)` with the
+constant system, followed by the inverse of
+{name}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`. -/
 theorem classifyingSpaceLocalSystemIsoOfRepresentation_inv_trivial :
     (classifyingSpaceLocalSystemIsoOfRepresentation k (Rep.trivial k G V)).inv =
       (ofRepresentationIsoConstantOfIsTrivial (X := TopCat.of (classifyingSpace G))
@@ -115,11 +124,12 @@ variable {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] {x : X}
   (hc : c x = classifyingSpaceBasepoint G)
   (hcΨ : ∀ γ, classifyingSpaceFundamentalGroupMulEquiv G (FundamentalGroup.mapOfEq c hc γ) = Ψ γ)
 
-/-- **The pullback description of `L_V` is the pullback of the constant system**: for the trivial
-representation on `V`, the identification `ofRepresentationIsoPullbackClassifyingSpaceLocalSystem`
-of `L_V` with the pullback along `c` of the local system of `V` on Milnor's classifying space is
-the identification of `L_V` with the constant system, followed by the pullback along `c` of the
-inverse of `IsQuotientCoveringMap.associatedLocalSystemTrivialIso`. -/
+/-- *The pullback description of $`L_V` is the pullback of the constant system*: for the trivial
+representation on {lean}`V`, the identification
+{name}`ofRepresentationIsoPullbackClassifyingSpaceLocalSystem` of $`L_V` with the pullback along
+{lean}`c` of the local system of {lean}`V` on Milnor's classifying space is the identification of
+$`L_V` with the constant system, followed by the pullback along {lean}`c` of the inverse of
+{name}`IsQuotientCoveringMap.associatedLocalSystemTrivialIso`. -/
 theorem ofRepresentationIsoPullbackClassifyingSpaceLocalSystem_hom_trivial :
     (ofRepresentationIsoPullbackClassifyingSpaceLocalSystem Ψ hc hcΨ (Rep.trivial k G V)).hom =
       (ofRepresentationIsoConstantOfIsTrivial (X := TopCat.of X) x
@@ -146,13 +156,14 @@ namespace IsAspherical
 
 variable (hX : IsAspherical X x)
 
-/-- **With a trivial representation, the comparison with local coefficients is the comparison with
-trivial coefficients**: for the trivial representation on `V`, the identification
-`twistedHomologyIsoGroupHomology` of the homology of `X` with coefficients in `L_V` with
-`Hₙ(G, V)` is the identification of `L_V` with the constant system, followed by the identification
-`twistedHomologyConstantIso` of its homology with the singular homology `Hₙ(X; V)`, the map
-induced on singular homology by `c`, and the identification
-`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` of `Hₙ(BG; V)` with `Hₙ(G, V)`. -/
+/-- *With a trivial representation, the comparison with local coefficients is the comparison with
+trivial coefficients*: for the trivial representation on {lean}`V`, the identification
+{name}`twistedHomologyIsoGroupHomology` of the homology of {lean}`X` with coefficients in $`L_V`
+with $`H_n(G, V)` is the identification of $`L_V` with the constant system, followed by the
+identification {name}`twistedHomologyConstantIso` of its homology with the singular homology
+$`H_n(X; V)`, the map induced on singular homology by {lean}`c`, and the identification
+{name}`classifyingSpaceSingularHomologyIsoGroupHomologyTrivial` of $`H_n(BG; V)` with $`H_n(G, V)`.
+-/
 theorem twistedHomologyIsoGroupHomology_trivial_hom_eq (n : ℕ) :
     (twistedHomologyIsoGroupHomology hX Ψ hc hcΨ (Rep.trivial k G V) n).hom =
       twistedHomologyCoefficientMap (ofRepresentationIsoConstantOfIsTrivial (X := TopCat.of X) x
@@ -180,13 +191,13 @@ section
 
 variable [T2Space X] [Topology.CWComplex (Set.univ : Set X)]
 
-/-- **The comparison with local coefficients recovers the comparison with trivial coefficients.**
-For an aspherical Hausdorff CW complex `X` with `π₁(X, x)` identified with `G` by `Ψ`, the
-identification `twistedHomologyIsoGroupHomology` of the homology of `X` with coefficients in the
-local system of the trivial representation `k` with `Hₙ(G, k)` is the identification of that local
-system with the constant system `k`, followed by the identification `twistedHomologyConstantIso`
-of its homology with the singular homology `Hₙ(X; k)` and by the comparison
-`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`. -/
+/-- *The comparison with local coefficients recovers the comparison with trivial coefficients.* For
+an aspherical Hausdorff CW complex {lean}`X` with $`\pi_1(X, x)` identified with {lean}`G` by
+{lean}`Ψ`, the identification {name}`twistedHomologyIsoGroupHomology` of the homology of {lean}`X`
+with coefficients in the local system of the trivial representation {lean}`k` with $`H_n(G, k)` is
+the identification of that local system with the constant system {lean}`k`, followed by the
+identification {name}`twistedHomologyConstantIso` of its homology with the singular homology
+$`H_n(X; k)` and by the comparison {name}`TauCeti.IsAspherical.singularHomologyIsoGroupHomology`. -/
 theorem twistedHomologyIsoGroupHomology_trivial_hom (n : ℕ) :
     (twistedHomologyIsoGroupHomology hX Ψ hc hcΨ (Rep.trivial k G k) n).hom =
       twistedHomologyCoefficientMap (ofRepresentationIsoConstantOfIsTrivial (X := TopCat.of X) x
@@ -207,9 +218,9 @@ section Cohomology
 
 variable (N : Type u) [AddCommGroup N] [Module k N]
 
-/-- For any pointed comparison map inducing `Ψ`, the inverse comparison for the trivial
-representation on `k`, read in ordinary cohomology with values in `N`, is evaluation at one
-followed by the inverse ordinary comparison on Milnor's model and pullback along the map. -/
+/-- For any pointed comparison map inducing {lean}`Ψ`, the inverse comparison for the trivial
+representation on {lean}`k`, read in ordinary cohomology with values in {lean}`N`, is evaluation at
+one followed by the inverse ordinary comparison on Milnor's model and pullback along the map. -/
 theorem twistedCohomologyIsoGroupCohomology_trivial_inv_eq (n : ℕ) :
     (twistedCohomologyIsoGroupCohomology hX Ψ hc hcΨ (Rep.trivial k G k) N n).inv ≫
         twistedCohomologyCoefficientMap k (ModuleCat.of k N)
@@ -240,10 +251,10 @@ theorem twistedCohomologyIsoGroupCohomology_trivial_inv_eq (n : ℕ) :
 
 variable [T2Space X] [Topology.CWComplex (Set.univ : Set X)]
 
-/-- For the trivial representation on `k`, the inverse twisted comparison with values in `N`
-agrees with the inverse ordinary comparison after identifying the local system with the
-constant system and evaluating `Homₖ(k, N)` at one. The equality holds for any pointed
-comparison map inducing `Ψ`. -/
+/-- For the trivial representation on {lean}`k`, the inverse twisted comparison with values in
+{lean}`N` agrees with the inverse ordinary comparison after identifying the local system with the
+constant system and evaluating $`\operatorname{Hom}_k(k, N)` at one. The equality holds for any
+pointed comparison map inducing {lean}`Ψ`. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_trivial_inv (n : ℕ) :
     (twistedCohomologyIsoGroupCohomology hX Ψ hc hcΨ (Rep.trivial k G k) N n).inv ≫
@@ -257,8 +268,8 @@ theorem twistedCohomologyIsoGroupCohomology_trivial_inv (n : ℕ) :
   rw [twistedCohomologyIsoGroupCohomology_trivial_inv_eq,
     hX.singularCohomologyIsoGroupCohomology_inv_eq Ψ k N n hc hcΨ]
 
-/-- The twisted comparison for the trivial representation on `k` followed by evaluation at
-one is the comparison with ordinary coefficients in `N` via the constant system. -/
+/-- The twisted comparison for the trivial representation on {lean}`k` followed by evaluation at
+one is the comparison with ordinary coefficients in {lean}`N` via the constant system. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_trivial_hom (n : ℕ) :
     (twistedCohomologyIsoGroupCohomology hX Ψ hc hcΨ (Rep.trivial k G k) N n).hom ≫

@@ -12,73 +12,84 @@ public import TauCeti.AlgebraicTopology.ClassifyingSpace.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.OrderedMap
 public import TauCeti.Topology.CWComplex.Classical.FreeAction
 public import TauCeti.Topology.CWComplex.Classical.OrbitSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structures on Milnor's countable join and classifying space
 
-The realization of a simplicial complex is a CW complex whose `n`-cells are its faces with
-`n + 1` vertices, once a linear order on the vertices fixes the characteristic maps. The vertices
-`⟨i, h⟩` of a face of the countable join `universalGSpace G` have pairwise distinct indices `i`,
-so any order on the vertices that compares different indices as `ℕ` does orders every face by
-index. We fix one such order, `universalGSpaceVertexOrder G`, lexicographic for an arbitrary
-well-order on `G`. The characteristic maps of the resulting CW structure on `universalGSpace G`
-only compare vertices of a common face, so they enumerate each simplex by increasing index,
-whatever the order on `G`.
+The realization of a simplicial complex is a CW complex whose $`n`-cells are its faces with $`n + 1`
+vertices, once a linear order on the vertices fixes the characteristic maps. The vertices
+$`\langle i, h\rangle` of a face of the countable join
+{forward_lean (ns := TauCeti)}`universalGSpace G` have pairwise distinct indices $`i`, so any order
+on the vertices that compares different indices as $`\mathbb{N}` does orders every face by index. We
+fix one such order, {forward_lean (ns := TauCeti)}`universalGSpaceVertexOrder G`, lexicographic for
+an arbitrary well-order on $`G`. The characteristic maps of the resulting CW structure on
+{forward_lean (ns := TauCeti)}`universalGSpace G` only compare vertices of a common face, so they
+enumerate each simplex by increasing index, whatever the order on $`G`.
 
-Translation by `g : G` relabels the vertices of a face, `⟨i, h⟩ ↦ ⟨i, g * h⟩`, without changing
-their indices. So it preserves the order on each face, and carries the characteristic map of each
-cell exactly onto the characteristic map of the translated cell, not merely up to orientation.
-This is an action of `G` on the `n`-cells, and it is free: if `g ≠ 1`, translation by `g` changes
-the label of every vertex. Hence `G` permutes the open cells, closed cells and cell frontiers of
-`universalGSpace G`, carrying an open cell onto itself only for `g = 1`. This is also the input
-for describing the cellular chains of `universalGSpace G` as free modules over the group ring.
+Translation by $`g : G` relabels the vertices of a face,
+$`\langle i, h\rangle \mapsto \langle i, g \cdot h\rangle`, without changing their indices. So it
+preserves the order on each face, and carries the characteristic map of each cell exactly onto the
+characteristic map of the translated cell, not merely up to orientation. This is an action of $`G`
+on the $`n`-cells, and it is free: if $`g \ne 1`, translation by $`g` changes the label of every
+vertex. Hence $`G` permutes the open cells, closed cells and cell frontiers of
+{forward_lean (ns := TauCeti)}`universalGSpace G`, carrying an open cell onto itself only for
+$`g = 1`. This is also the input for describing the cellular chains of
+{forward_lean (ns := TauCeti)}`universalGSpace G` as free modules over the group ring.
 
-The CW structure descends along the quotient covering map `classifyingSpaceProj G`
-(`IsQuotientCoveringMap.cwComplexQuotient`), so the classifying space `classifyingSpace G` is a
-Hausdorff CW complex whose `n`-cells are the `G`-orbits of the `n`-simplices of the countable join.
-Since translation carries characteristic maps exactly onto characteristic maps and does not move
-points of the classifying space, the characteristic map of an orbit is the characteristic map of
-any of its simplices followed by the orbit map; it does not depend on the chosen representative.
+The CW structure descends along the quotient covering map $`\operatorname{classifyingSpaceProj}(G)`
+({name}`IsQuotientCoveringMap.cwComplexQuotient`), so the classifying space
+$`\operatorname{classifyingSpace}(G)` is a Hausdorff CW complex whose $`n`-cells are the $`G`-orbits
+of the $`n`-simplices of the countable join. Since translation carries characteristic maps exactly
+onto characteristic maps and does not move points of the classifying space, the characteristic map
+of an orbit is the characteristic map of any of its simplices followed by the orbit map; it does not
+depend on the chosen representative.
 
 ## Main definitions
 
-* `TauCeti.universalGSpaceVertexOrder`: a linear order on the vertices of the countable join
-  extending the order of the indices.
-* `TauCeti.instCWComplexUniversalGSpace`: the CW structure on `universalGSpace G` whose cells are
-  the simplices of the countable join, each enumerated by increasing index.
-* `TauCeti.instMulActionRealizationCellUniversalGSpace`: the action of `G` on the simplices of
-  the countable join.
-* `TauCeti.instMulActionCellUniversalGSpace`: the corresponding action on the cells of the CW
-  structure.
-* `TauCeti.instCWComplexClassifyingSpace`: the CW structure on `classifyingSpace G`.
-* `TauCeti.classifyingSpaceCellEquiv`: its `n`-cells are the `G`-orbits of `n`-simplices of the
-  countable join.
+* {forward}`TauCeti.universalGSpaceVertexOrder`: a linear order on the vertices of the countable
+  join extending the order of the indices.
+* {forward}`TauCeti.instCWComplexUniversalGSpace`: the CW structure on
+  {forward_lean (ns := TauCeti)}`universalGSpace G` whose cells are the simplices of the countable
+  join, each enumerated by increasing index.
+* {forward}`TauCeti.instMulActionRealizationCellUniversalGSpace`: the action of $`G` on the
+  simplices of the countable join.
+* {forward}`TauCeti.instMulActionCellUniversalGSpace`: the corresponding action on the cells of the
+  CW structure.
+* {forward}`TauCeti.instCWComplexClassifyingSpace`: the CW structure on
+  $`\operatorname{classifyingSpace}(G)`.
+* {forward}`TauCeti.classifyingSpaceCellEquiv`: its $`n`-cells are the $`G`-orbits of $`n`-simplices
+  of the countable join.
 
 ## Main results
 
-* `TauCeti.universalGSpaceVertexOrder_lt_iff`: on a face, the vertex order is the order of the
-  indices.
-* `TauCeti.face_smul_universalGSpace`: translation commutes with taking faces of simplices.
-* `TauCeti.smul_characteristicMap_universalGSpace` and `TauCeti.smul_map_universalGSpace`:
-  translation carries characteristic maps to characteristic maps.
-* `TauCeti.smul_openCell_universalGSpace`, `TauCeti.smul_closedCell_universalGSpace` and
-  `TauCeti.smul_cellFrontier_universalGSpace`: translation permutes the open cells, closed cells
-  and cell frontiers.
-* `TauCeti.instIsCancelSMulCellUniversalGSpace` and
-  `TauCeti.eq_one_of_smul_openCell_universalGSpace_eq`: the action on cells is free.
-* `TauCeti.instT2SpaceClassifyingSpace`: the classifying space is Hausdorff.
-* `TauCeti.map_classifyingSpaceCellEquiv_symm_mk`: the characteristic map of the orbit of a
+* {forward}`TauCeti.universalGSpaceVertexOrder_lt_iff`: on a face, the vertex order is the order of
+  the indices.
+* {forward}`TauCeti.face_smul_universalGSpace`: translation commutes with taking faces of simplices.
+* {forward}`TauCeti.smul_characteristicMap_universalGSpace` and
+  {forward}`TauCeti.smul_map_universalGSpace`: translation carries characteristic maps to
+  characteristic maps.
+* {forward}`TauCeti.smul_openCell_universalGSpace`,
+  {forward}`TauCeti.smul_closedCell_universalGSpace` and
+  {forward}`TauCeti.smul_cellFrontier_universalGSpace`: translation permutes the open cells, closed
+  cells and cell frontiers.
+* {forward}`TauCeti.instIsCancelSMulCellUniversalGSpace` and
+  {forward}`TauCeti.eq_one_of_smul_openCell_universalGSpace_eq`: the action on cells is free.
+* {forward}`TauCeti.instT2SpaceClassifyingSpace`: the classifying space is Hausdorff.
+* {forward}`TauCeti.map_classifyingSpaceCellEquiv_symm_mk`: the characteristic map of the orbit of a
   simplex is its characteristic map followed by the orbit map.
-* `TauCeti.openCell_classifyingSpaceCellEquiv_symm_mk`,
-  `TauCeti.closedCell_classifyingSpaceCellEquiv_symm_mk` and
-  `TauCeti.cellFrontier_classifyingSpaceCellEquiv_symm_mk`: the open cells, closed cells and cell
-  frontiers of the classifying space are the images of those of the countable join.
+* {forward}`TauCeti.openCell_classifyingSpaceCellEquiv_symm_mk`,
+  {forward}`TauCeti.closedCell_classifyingSpaceCellEquiv_symm_mk` and
+  {forward}`TauCeti.cellFrontier_classifyingSpaceCellEquiv_symm_mk`: the open cells, closed cells
+  and cell frontiers of the classifying space are the images of those of the countable join.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0.
 -/
 
 public section
@@ -96,10 +107,10 @@ section VertexOrder
 
 variable (G : Type u)
 
-/-- A linear order on the vertices `⟨i, h⟩` of the countable join of copies of `G`: vertices
-with different indices are compared by their indices, and vertices with the same index by an
-arbitrary well-order of `G`. Only the first clause matters for the faces of the join, whose
-vertices have pairwise distinct indices. -/
+/-- A linear order on the vertices $`\langle i, h\rangle` of the countable join of copies of
+{lean}`G`: vertices with different indices are compared by their indices, and vertices with the same
+index by an arbitrary well-order of {lean}`G`. Only the first clause matters for the faces of the
+join, whose vertices have pairwise distinct indices. -/
 @[instance_reducible]
 def universalGSpaceVertexOrder : LinearOrder (Σ _ : ℕ, G) :=
   letI : LinearOrder G := IsWellOrder.linearOrder WellOrderingRel
@@ -132,8 +143,8 @@ theorem strictMono_fst_vertexEmbedding_universalGSpace {n : ℕ}
   (universalGSpaceVertexOrder_lt_iff c.val.property (c.vertexEmbedding_mem _)
     (c.vertexEmbedding_mem _)).mp (c.strictMono_vertexEmbedding hkl)
 
-/-- The CW structure on Milnor's countable join: its `n`-cells are the simplices of the join
-with `n + 1` vertices, and the characteristic map of a simplex enumerates its vertices by
+/-- The CW structure on Milnor's countable join: its $`n`-cells are the simplices of the join
+with $`n + 1` vertices, and the characteristic map of a simplex enumerates its vertices by
 increasing index. -/
 instance instCWComplexUniversalGSpace : CWComplex (univ : Set (universalGSpace G)) :=
   realizationCWComplex _
@@ -146,7 +157,7 @@ variable {G : Type u} [Group G] {n : ℕ}
 
 section RealizationCell
 
-/-- The translate of a face of the countable join by `g` is a face. -/
+/-- The translate of a face of the countable join by {lean}`g` is a face. -/
 theorem map_toPerm_mem_indexedJoin (g : G) {σ : Finset (Σ _ : ℕ, G)}
     (hσ : σ ∈ indexedJoin fun _ : ℕ => G) :
     σ.map (MulAction.toPerm g).toEmbedding ∈ indexedJoin fun _ : ℕ => G := by
@@ -188,9 +199,9 @@ instance instMulActionRealizationCellUniversalGSpace :
     ext v
     simp [mul_smul]
 
-/-- The action of a group on the simplices of the countable join is free: a simplex fixed by `g`
-has a vertex `v`, and `g • v` is a vertex of the same simplex over the same index as `v`, so
-`g • v = v` and `g = 1`. -/
+/-- The action of a group on the simplices of the countable join is free: a simplex fixed by $`g`
+has a vertex $`v`, and $`g \cdot v` is a vertex of the same simplex over the same index as $`v`, so
+$`g \cdot v = v` and $`g = 1`. -/
 instance instIsCancelSMulRealizationCellUniversalGSpace :
     IsCancelSMul G ((indexedJoin fun _ : ℕ => G).RealizationCell n) :=
   isCancelSMul_iff_eq_one_of_smul_eq.mpr fun g c hgc => by
@@ -201,7 +212,7 @@ instance instIsCancelSMulRealizationCellUniversalGSpace :
     have := eq_of_mem_indexedJoin c.val.property hgv hv rfl
     exact mul_eq_right.mp (eq_of_heq (Sigma.ext_iff.mp this).2)
 
-/-- The simplicial automorphism of the countable join relabelling the vertices by `g`, typed
+/-- The simplicial automorphism of the countable join relabelling the vertices by {lean}`g`, typed
 with the decidable equality of the vertex order. -/
 private def smulSimplicialMap (g : G) :
     PreAbstractSimplicialComplex.SimplicialMap
@@ -242,9 +253,9 @@ private theorem smul_eq_realizationMap (g : G) (x : universalGSpace G) :
     -- Both sides push the coordinates forward along the same relabelling of vertices.
     rfl
 
-/-- **Translation carries characteristic maps to characteristic maps.** For a simplex `c` of the
-countable join, translating its characteristic map by `g` gives the characteristic map of
-`g • c`, on the whole domain. -/
+/-- *Translation carries characteristic maps to characteristic maps.* For a simplex {lean}`c` of the
+countable join, translating its characteristic map by {lean}`g` gives the characteristic map of
+$`g \cdot c`, on the whole domain. -/
 theorem smul_characteristicMap_universalGSpace (g : G)
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) (x : Fin n → ℝ) :
     g • c.characteristicMap x = (g • c).characteristicMap x := by
@@ -261,8 +272,8 @@ theorem vertexEmbedding_smul_universalGSpace (g : G)
   exact congrFun
     (c.vertexEmbedding_map (smulSimplicialMap g) (smulSimplicialMap_strictMonoOn g c)) j
 
-/-- Translation commutes with deleting a vertex: the `j`-th face of a translated simplex of the
-countable join is the translate of its `j`-th face. -/
+/-- Translation commutes with deleting a vertex: the {lean}`j`-th face of a translated simplex of
+the countable join is the translate of its {lean}`j`-th face. -/
 @[simp]
 theorem face_smul_universalGSpace (g : G)
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell (n + 1)) (j : Fin (n + 2)) :
@@ -296,8 +307,8 @@ theorem realizationCellEquiv_symm_smul (g : G)
     (realizationCellEquiv _ n).symm (g • c) = g • (realizationCellEquiv _ n).symm c := by
   rw [Equiv.symm_apply_eq, realizationCellEquiv_smul, Equiv.apply_symm_apply]
 
-/-- **Translation carries characteristic maps to characteristic maps**: translating the
-characteristic map of a cell of the countable join by `g` gives the characteristic map of the
+/-- *Translation carries characteristic maps to characteristic maps*: translating the
+characteristic map of a cell of the countable join by {lean}`g` gives the characteristic map of the
 translated cell. -/
 theorem smul_map_universalGSpace (g : G) (i : cell (univ : Set (universalGSpace G)) n)
     (x : Fin n → ℝ) : g • map n i x = map n (g • i) x := by
@@ -331,8 +342,8 @@ instance instIsCancelSMulCellUniversalGSpace :
     IsCancelSMul.eq_one_of_smul (x := realizationCellEquiv _ n i) (by
       rw [← realizationCellEquiv_smul, h])
 
-/-- **The action on the cells of the countable join is free**: translation by `g` carries an
-open cell onto itself only when `g = 1`. -/
+/-- *The action on the cells of the countable join is free*: translation by {lean}`g` carries an
+open cell onto itself only when $`g = 1`. -/
 theorem eq_one_of_smul_openCell_universalGSpace_eq {g : G}
     {i : cell (univ : Set (universalGSpace G)) n} (h : g • openCell n i = openCell n i) :
     g = 1 :=
@@ -345,16 +356,16 @@ section ClassifyingSpace
 open Topology.RelCWComplex
 
 /-- Translation carries each open cell of the countable join onto an open cell, in the form
-asked by the orbit-space construction `IsQuotientCoveringMap.cwComplexQuotient`. -/
+asked by the orbit-space construction {name}`IsQuotientCoveringMap.cwComplexQuotient`. -/
 private theorem exists_smul_openCell_eq (g : G) (n : ℕ)
     (i : cell (univ : Set (universalGSpace G)) n) :
     ∃ j : cell (univ : Set (universalGSpace G)) n, g • openCell n i = openCell n j :=
   ⟨g • i, smul_openCell_universalGSpace g i⟩
 
-/-- **Milnor's classifying space is a CW complex.** Its `n`-cells are the `G`-orbits of the
-`n`-simplices of the countable join (`TauCeti.classifyingSpaceCellEquiv`), and the characteristic
-map of an orbit is the characteristic map of any of its simplices followed by the orbit map
-(`TauCeti.map_classifyingSpaceCellEquiv_symm_mk`). -/
+/-- *Milnor's classifying space is a CW complex.* Its $`n`-cells are the {lean}`G`-orbits of the
+$`n`-simplices of the countable join ({forward}`TauCeti.classifyingSpaceCellEquiv`), and the
+characteristic map of an orbit is the characteristic map of any of its simplices followed by the
+orbit map ({forward}`TauCeti.map_classifyingSpaceCellEquiv_symm_mk`). -/
 instance instCWComplexClassifyingSpace : CWComplex (univ : Set (classifyingSpace G)) :=
   (isQuotientCoveringMap_classifyingSpaceProj G).cwComplexQuotient
     (fun g _ i => ⟨g • i, smul_openCell_universalGSpace g i⟩)
@@ -376,9 +387,9 @@ private theorem cellMulAction_smul_eq (g : G) (i : cell (univ : Set (universalGS
       (smul_openCell_universalGSpace g i)
 
 variable (G) in
-/-- **The cells of the classifying space are the orbits of simplices.** The `n`-cells of
-`classifyingSpace G` correspond to the `G`-orbits of the simplices of the countable join with
-`n + 1` vertices. -/
+/-- *The cells of the classifying space are the orbits of simplices.* The {lean}`n`-cells of
+{lean}`classifyingSpace G` correspond to the {lean}`G`-orbits of the simplices of the countable join
+with $`n + 1` vertices. -/
 def classifyingSpaceCellEquiv (n : ℕ) :
     cell (univ : Set (classifyingSpace G)) n ≃
       MulAction.orbitRel.Quotient G ((indexedJoin fun _ : ℕ => G).RealizationCell n) :=
@@ -389,9 +400,9 @@ def classifyingSpaceCellEquiv (n : ℕ) :
       rw [cellMulAction_smul_eq, realizationCellEquiv_smul]
       rfl
 
-/-- **The characteristic maps of the classifying space.** The characteristic map of the orbit of
-a simplex `c` of the countable join is the characteristic map of `c` followed by the orbit map,
-whichever simplex of the orbit is chosen. -/
+/-- *The characteristic maps of the classifying space.* The characteristic map of the orbit of a
+simplex {lean}`c` of the countable join is the characteristic map of {lean}`c` followed by the orbit
+map, whichever simplex of the orbit is chosen. -/
 @[simp]
 theorem map_classifyingSpaceCellEquiv_symm_mk
     (c : (indexedJoin fun _ : ℕ => G).RealizationCell n) (x : Fin n → ℝ) :
@@ -442,7 +453,7 @@ theorem cellFrontier_classifyingSpaceCellEquiv_symm_mk
   exact image_congr fun x _ => map_classifyingSpaceCellEquiv_symm_mk c x
 
 variable (G) in
-/-- The base point of the classifying space is a `0`-cell, the orbit of the vertex over index zero
+/-- The base point of the classifying space is a $`0`-cell, the orbit of the vertex over index zero
 labelled by the unit. -/
 theorem classifyingSpaceBasepoint_mem_skeletonLT_one :
     classifyingSpaceBasepoint G ∈ skeletonLT (univ : Set (classifyingSpace G)) 1 := by

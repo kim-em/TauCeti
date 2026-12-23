@@ -10,53 +10,60 @@ public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.MayerVietoris
 
 import TauCeti.Order.SupClosed
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of cohomology with compact supports on unions of open sets
 
-Let `X` be a Hausdorff space and fix a degree `n`. The vanishing of the cohomology with compact
-supports `Hⁿ_c(-)` passes from open sets to two kinds of unions, with no condition on any
+Let $`X` be a Hausdorff space and fix a degree $`n`. The vanishing of the cohomology with compact
+supports $`H^n_c(-)` passes from open sets to two kinds of unions, with no condition on any
 intersection:
 
-* **disjoint unions**: if `X = U ∪ V` with `U` and `V` disjoint, the sum of the extensions
-  `Hⁿ_c(U) ⊞ Hⁿ_c(V) ⟶ Hⁿ_c(X)` is an isomorphism
-  (`TopCat.isIso_biprodDesc_compactSupportCohomologyExtend_of_disjoint`), so `Hⁿ_c(X)` vanishes
-  when `Hⁿ_c(U)` and `Hⁿ_c(V)` do (`TopCat.isZero_compactSupportCohomology_of_disjoint`);
-* **directed unions**: if `X` is the union of a directed family of open sets `U i`, every class of
-  `Hⁿ_c(X)` is extended from some `Hⁿ_c(U i)`
-  (`TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top`), so `Hⁿ_c(X)` vanishes when
-  every `Hⁿ_c(U i)` does (`TopCat.isZero_compactSupportCohomology_of_iSup_eq_top`).
+* *disjoint unions*: if $`X = U \cup V` with $`U` and $`V` disjoint, the sum of the extensions
+  $`H^n_c(U) \boxplus H^n_c(V) \to H^n_c(X)` is an isomorphism
+  ({name}`TopCat.isIso_biprodDesc_compactSupportCohomologyExtend_of_disjoint`), so $`H^n_c(X)`
+  vanishes when $`H^n_c(U)` and $`H^n_c(V)` do
+  ({forward}`TopCat.isZero_compactSupportCohomology_of_disjoint`);
+* *directed unions*: if $`X` is the union of a directed family of open sets $`U(i)`, every class of
+  $`H^n_c(X)` is extended from some $`H^n_c(U i)`
+  ({name}`TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top`), so $`H^n_c(X)` vanishes
+  when every $`H^n_c(U i)` does ({forward}`TopCat.isZero_compactSupportCohomology_of_iSup_eq_top`).
 
-Read for open subsets of `X`, these say that vanishing passes to the union of two disjoint open
+Read for open subsets of $`X`, these say that vanishing passes to the union of two disjoint open
 subsets and to the union of a directed family of open subsets
-(`TopCat.isZero_compactSupportCohomology_sup_of_disjoint`,
-`TopCat.isZero_compactSupportCohomology_iSup_of_monotone`). Over the finite partial unions the two
-combine: if `Hⁿ_c(s i)` vanishes for pairwise disjoint open subsets `s i`, so does `Hⁿ_c(⋃ i, s i)`
-(`TopCat.isZero_compactSupportCohomology_iSup_of_pairwise_disjoint`). For two open subsets that
-need not be disjoint, the Mayer–Vietoris sequence gives the vanishing of `Hⁿ_c(U ∪ V)` from that
-of `Hⁿ_c(U)`, `Hⁿ_c(V)` and `Hⁿ⁺¹_c(U ∩ V)` (`TopCat.isZero_compactSupportCohomology_sup`).
+({forward}`TopCat.isZero_compactSupportCohomology_sup_of_disjoint`,
+{forward}`TopCat.isZero_compactSupportCohomology_iSup_of_monotone`). Over the finite partial unions
+the two combine: if $`H^n_c(s i)` vanishes for pairwise disjoint open subsets $`s(i)`, so does
+$`H^n_c(\bigcup i, s i)`
+({forward}`TopCat.isZero_compactSupportCohomology_iSup_of_pairwise_disjoint`). For two open subsets
+that need not be disjoint, the Mayer–Vietoris sequence gives the vanishing of $`H^n_c(U \cup V)`
+from that of $`H^n_c(U)`, $`H^n_c(V)` and $`H^{n+1}_c(U \cap V)`
+({forward}`TopCat.isZero_compactSupportCohomology_sup`).
 
-In the proof of Poincaré duality for a manifold `M` of dimension `m` by induction over open subsets
-(Hatcher, Lemma 3.36), the step from two open sets to their union compares two Mayer–Vietoris
-sequences by the five lemma, which in the top degree needs `Hᵐ⁺¹_c(U ∩ V) = 0`. So the vanishing of
-`Hⁿ_c` above the dimension is carried through the same induction: on convex open subsets of a chart
-it is `TopCat.isZero_compactSupportCohomology_of_convex`, and the results of this file carry it to
-disjoint and directed unions.
+In the proof of Poincaré duality for a manifold $`M` of dimension $`m` by induction over open
+subsets (Hatcher, Lemma 3.36), the step from two open sets to their union compares two
+Mayer–Vietoris sequences by the five lemma, which in the top degree needs
+$`H^{m+1}_c(U \cap V) = 0`. So the vanishing of $`H^n_c` above the dimension is carried through the
+same induction: on convex open subsets of a chart it is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Euclidean.Basic")}`TopCat.isZero_compactSupportCohomology_of_convex`,
+and the results of this file carry it to disjoint and directed unions.
 
 ## Main results
 
-* `TopCat.isZero_compactSupportCohomology_of_disjoint`,
-  `TopCat.isZero_compactSupportCohomology_sup_of_disjoint`: vanishing on two disjoint open sets
-  gives vanishing on their union.
-* `TopCat.isZero_compactSupportCohomology_of_iSup_eq_top`,
-  `TopCat.isZero_compactSupportCohomology_iSup_of_monotone`: vanishing on a directed family of open
-  sets gives vanishing on its union.
-* `TopCat.isZero_compactSupportCohomology_iSup_of_pairwise_disjoint`: vanishing on pairwise disjoint
-  open sets gives vanishing on their union.
+* {forward}`TopCat.isZero_compactSupportCohomology_of_disjoint`,
+  {forward}`TopCat.isZero_compactSupportCohomology_sup_of_disjoint`: vanishing on two disjoint open
+  sets gives vanishing on their union.
+* {forward}`TopCat.isZero_compactSupportCohomology_of_iSup_eq_top`,
+  {forward}`TopCat.isZero_compactSupportCohomology_iSup_of_monotone`: vanishing on a directed family
+  of open sets gives vanishing on its union.
+* {forward}`TopCat.isZero_compactSupportCohomology_iSup_of_pairwise_disjoint`: vanishing on pairwise
+  disjoint open sets gives vanishing on their union.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, the proof of Lemma 3.36.
 -/
 
@@ -75,8 +82,9 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{v} C] [Abelian C] {R : C}
 
 /-! ### Covers -/
 
-/-- **Cohomology with compact supports of a disjoint union.** If a Hausdorff space `X` is the union
-of two disjoint open sets `U` and `V` with `Hⁿ_c(U) = 0` and `Hⁿ_c(V) = 0`, then `Hⁿ_c(X) = 0`. -/
+/-- *Cohomology with compact supports of a disjoint union.* If a Hausdorff space {lean}`X` is the
+union of two disjoint open sets {lean}`U` and {lean}`V` with $`H^n_c(U) = 0` and $`H^n_c(V) = 0`,
+then $`H^n_c(X) = 0`. -/
 theorem isZero_compactSupportCohomology_of_disjoint {U V : Opens X} (hUV : U ⊔ V = ⊤)
     (hd : Disjoint U V) (hU : IsZero (((toTopCat X).obj U).compactSupportCohomology R k M n))
     (hV : IsZero (((toTopCat X).obj V).compactSupportCohomology R k M n)) :
@@ -87,8 +95,9 @@ theorem isZero_compactSupportCohomology_of_disjoint {U V : Opens X} (hUV : U ⊔
   -- Instance search does not unfold it, so the instance `this` is passed to `asIso` explicitly.
   exact ((biprod_isZero_iff _ _).2 ⟨hU, hV⟩).of_iso (@asIso _ _ _ _ _ this).symm
 
-/-- **Cohomology with compact supports of a directed union.** If a Hausdorff space `X` is the union
-of a directed family of open sets `U i` with `Hⁿ_c(U i) = 0` for every `i`, then `Hⁿ_c(X) = 0`. -/
+/-- *Cohomology with compact supports of a directed union.* If a Hausdorff space {lean}`X` is the
+union of a directed family of open sets $`U(i)` with $`H^n_c(U i) = 0` for every $`i`, then
+$`H^n_c(X) = 0`. -/
 theorem isZero_compactSupportCohomology_of_iSup_eq_top {ι : Type*} [Preorder ι]
     [IsDirected ι (· ≤ ·)] {U : ι → Opens X} (hU : Monotone U) (hcover : ⨆ i, U i = ⊤)
     (h : ∀ i, IsZero (((toTopCat X).obj (U i)).compactSupportCohomology R k M n)) :
@@ -106,8 +115,8 @@ theorem isZero_compactSupportCohomology_of_iSup_eq_top {ι : Type*} [Preorder ι
 
 /-! ### Open subsets -/
 
-/-- For open subsets `U ≤ W` of `X`, the vanishing of `Hⁿ_c(U)` does not depend on whether `U` is
-read as an open subset of `X` or of `W`. -/
+/-- For open subsets $`U \le W` of {lean}`X`, the vanishing of $`H^n_c(U)` does not depend on
+whether {lean}`U` is read as an open subset of {lean}`X` or of {lean}`W`. -/
 private lemma isZero_compactSupportCohomology_comap_iff {U W : Opens X} (hUW : U ≤ W) :
     IsZero (((toTopCat ((toTopCat X).obj W)).obj
         ((Opens.map (inclusion' W)).obj U)).compactSupportCohomology R k M n) ↔
@@ -123,9 +132,9 @@ private lemma isZero_compactSupportCohomology_comap_iff {U W : Opens X} (hUW : U
   exact (asIso (compactSupportCohomologyExtend (R := R) (k := k) (M := M) (f := e.hom)
     (homeoOfIso e).isOpenEmbedding n)).isZero_iff
 
-/-- **Cohomology with compact supports of the union of two disjoint open subsets.** For disjoint
-open subsets `U` and `V` of a Hausdorff space with `Hⁿ_c(U) = 0` and `Hⁿ_c(V) = 0`, also
-`Hⁿ_c(U ∪ V) = 0`. -/
+/-- *Cohomology with compact supports of the union of two disjoint open subsets.* For disjoint open
+subsets {lean}`U` and {lean}`V` of a Hausdorff space with $`H^n_c(U) = 0` and $`H^n_c(V) = 0`, also
+$`H^n_c(U \cup V) = 0`. -/
 theorem isZero_compactSupportCohomology_sup_of_disjoint {U V : Opens X} (hd : Disjoint U V)
     (hU : IsZero (((toTopCat X).obj U).compactSupportCohomology R k M n))
     (hV : IsZero (((toTopCat X).obj V).compactSupportCohomology R k M n)) :
@@ -139,10 +148,11 @@ theorem isZero_compactSupportCohomology_sup_of_disjoint {U V : Opens X} (hd : Di
   · exact Opens.coe_disjoint.1 (Set.disjoint_left.2 fun x hU hV ↦
       Set.disjoint_left.1 (Opens.coe_disjoint.2 hd) hU hV)
 
-/-- **Cohomology with compact supports of the union of two open subsets.** For open subsets `U`
-and `V` of a Hausdorff space with `Hⁿ_c(U) = 0`, `Hⁿ_c(V) = 0` and `Hⁿ⁺¹_c(U ∩ V) = 0`, also
-`Hⁿ_c(U ∪ V) = 0`: in the Mayer–Vietoris sequence of the cover of `U ∪ V` by `U` and `V`, the group
-`Hⁿ_c(U ∪ V)` sits between `Hⁿ_c(U) ⊞ Hⁿ_c(V)` and `Hⁿ⁺¹_c(U ∩ V)`. -/
+/-- *Cohomology with compact supports of the union of two open subsets.* For open subsets {lean}`U`
+and {lean}`V` of a Hausdorff space with $`H^n_c(U) = 0`, $`H^n_c(V) = 0` and
+$`H^{n+1}_c(U \cap V) = 0`, also $`H^n_c(U \cup V) = 0`: in the Mayer–Vietoris sequence of the cover
+of $`U \cup V` by {lean}`U` and {lean}`V`, the group $`H^n_c(U \cup V)` sits between
+$`H^n_c(U) \boxplus H^n_c(V)` and $`H^{n+1}_c(U \cap V)`. -/
 theorem isZero_compactSupportCohomology_sup {U V : Opens X}
     (hU : IsZero (((toTopCat X).obj U).compactSupportCohomology R k M n))
     (hV : IsZero (((toTopCat X).obj V).compactSupportCohomology R k M n))
@@ -156,9 +166,9 @@ theorem isZero_compactSupportCohomology_sup {U V : Opens X}
   rw [eq_top_iff]
   exact fun x _ ↦ Opens.mem_sup.2 (Opens.mem_sup.1 x.property)
 
-/-- **Cohomology with compact supports of a directed union of open subsets.** For a directed family
-of open subsets `U i` of a Hausdorff space with `Hⁿ_c(U i) = 0` for every `i`, also
-`Hⁿ_c(⋃ i, U i) = 0`. -/
+/-- *Cohomology with compact supports of a directed union of open subsets.* For a directed family
+of open subsets $`U(i)` of a Hausdorff space with $`H^n_c(U i) = 0` for every $`i`, also
+$`H^n_c(\bigcup i, U i) = 0`. -/
 theorem isZero_compactSupportCohomology_iSup_of_monotone {ι : Type*} [Preorder ι]
     [IsDirected ι (· ≤ ·)] {U : ι → Opens X} (hU : Monotone U)
     (h : ∀ i, IsZero (((toTopCat X).obj (U i)).compactSupportCohomology R k M n)) :
@@ -172,9 +182,9 @@ theorem isZero_compactSupportCohomology_iSup_of_monotone {ι : Type*} [Preorder 
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 x.property
   exact Opens.mem_iSup.2 ⟨i, hi⟩
 
-/-- **Cohomology with compact supports of a union of pairwise disjoint open subsets.** For pairwise
-disjoint open subsets `s i` of a Hausdorff space with `Hⁿ_c(s i) = 0` for every `i`, also
-`Hⁿ_c(⋃ i, s i) = 0`. -/
+/-- *Cohomology with compact supports of a union of pairwise disjoint open subsets.* For pairwise
+disjoint open subsets $`s(i)` of a Hausdorff space with $`H^n_c(s i) = 0` for every $`i`, also
+$`H^n_c(\bigcup i, s i) = 0`. -/
 theorem isZero_compactSupportCohomology_iSup_of_pairwise_disjoint {ι : Type*} {s : ι → Opens X}
     (hs : Pairwise fun i j ↦ Disjoint (s i) (s j))
     (h : ∀ i, IsZero (((toTopCat X).obj (s i)).compactSupportCohomology R k M n)) :

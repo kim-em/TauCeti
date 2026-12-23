@@ -7,58 +7,65 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Coproduct
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Edge.Incidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cellular differential of a `1`-cell as a transport difference
+# The cellular differential of a $`1`-cell as a transport difference
 
-Let `C ⊆ X` be a relative CW complex with skeleta `Xⁿ` and let `L` be a local coefficient system
-on `C`. For a `1`-cell `j` with end points `χⱼ(-1)` and `χⱼ(1)`, the cell is a path
-`TauCeti.cellPathIn C j` in `C` from `χⱼ(-1)` to `χⱼ(1)`, along which `L` transports
-coefficients by `τⱼ = L.map ⟦cellPathIn C j⟧`.
+Let $`C \subseteq X` be a relative CW complex with skeleta $`X^n` and let $`L` be a local
+coefficient system on $`C`. For a $`1`-cell $`j` with end points $`\chi_j(-1)` and $`\chi_j(1)`, the
+cell is a path {name}`TauCeti.cellPathIn` applied to $`C` and $`j` in $`C` from $`\chi_j(-1)` to
+$`\chi_j(1)`, along which $`L` transports coefficients by
+$`\tau_j = L([\operatorname{cellPathIn}(C, j)])`.
 
-Read coefficients over the cell through its end point `χⱼ(-1)`: the map
-`TauCeti.twistedOneCellChain C L j : L(χⱼ(-1)) ⟶ H₁(X¹, X⁰; L)` transports a coefficient back to
-the centre of the cell and pushes it forward along the characteristic map. Then the cellular
-differential sends it to the difference of its classes at the two end points,
+Read coefficients over the cell through its end point $`\chi_j(-1)`: the map
+$`\operatorname{twistedOneCellChain}(C, L, j) \colon L(\chi_j(-1)) \longrightarrow H_1(X^1, X^0; L)`
+transports a coefficient back to the centre of the cell and pushes it forward along the
+characteristic map. Then the cellular differential sends it to the difference of its classes at the
+two end points,
 
-`d (a ⊗ eⱼ) = [a at χⱼ(-1)] - [τⱼ a at χⱼ(1)]`
+$`d (a \otimes e_j) = [a at \chi_j(-1)] - [\tau_j a at \chi_j(1)]`
 
-(`TauCeti.twistedOneCellChain_comp_twistedCellularDifferential_zero`), where the class in
-`H₀(X⁰, X⁻¹; L)` of a coefficient over a point of the `0`-skeleton is
-`TauCeti.twistedZeroCellChain`. With constant coefficients this is the boundary
-`χⱼ(-1) - χⱼ(1)` of the cell. It restates
-`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`,
-whose transports are taken in the pulled-back system on the disk, in terms of `L` and the path of
-the cell in `C`.
+({forward}`TauCeti.twistedOneCellChain_comp_twistedCellularDifferential_zero`), where the class in
+$`H_0(X^0, X^{-1}; L)` of a coefficient over a point of the $`0`-skeleton is
+{name}`TauCeti.twistedZeroCellChain`. With constant coefficients this is the boundary
+$`\chi_j(-1) - \chi_j(1)` of the cell. It restates
+{name}`TauCeti.twistedHomologyMap_characteristicCellPairMap_comp_twistedCellularDifferential_zero`,
+whose transports are taken in the pulled-back system on the disk, in terms of $`L` and the path of
+the cell in $`C`.
 
-The maps `TauCeti.twistedOneCellChain C L j` exhibit `H₁(X¹, X⁰; L)` as the direct sum of the
-fibres `L(χⱼ(-1))` over the `1`-cells (`TauCeti.isColimitCofanTwistedOneCellChain`). When the cell
-is a loop, `χⱼ(-1) = χⱼ(1)`, the transport `τⱼ` is the monodromy of `L` around it and the
-differential is `𝟙 - τⱼ`
-(`TauCeti.eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero`); this gives the
-cellular complex of the circle with local coefficients
-(`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.WedgeCircles`).
+The maps {forward}`TauCeti.twistedOneCellChain` applied to $`C`, $`L` and $`j` exhibit
+$`H_1(X^1, X^0; L)` as the direct sum of the fibres $`L(\chi_j(-1))` over the $`1`-cells
+({forward}`TauCeti.isColimitCofanTwistedOneCellChain`). When the cell is a loop,
+$`\chi_j(-1) = \chi_j(1)`, the transport $`\tau_j` is the monodromy of $`L` around it and the
+differential is $`𝟙 - \tau_j`
+({forward}`TauCeti.eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero`); this
+gives the cellular complex of the circle with local coefficients
+({module -checked}`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.WedgeCircles`).
 
 ## Main definitions
 
-* `TauCeti.twistedOneCellChain C L j`: a coefficient over the end point `χⱼ(-1)`, read as a
-  cellular `1`-chain on the cell `j`.
-* `TauCeti.isColimitCofanTwistedOneCellChain`: the cellular `1`-chains are the direct sum of these
-  fibres.
+* {forward}`TauCeti.twistedOneCellChain` applied to $`C`, $`L` and $`j`: a coefficient over the end
+  point $`\chi_j(-1)`, read as a cellular $`1`-chain on the cell $`j`.
+* {forward}`TauCeti.isColimitCofanTwistedOneCellChain`: the cellular $`1`-chains are the direct sum
+  of these fibres.
 
 ## Main results
 
-* `TauCeti.twistedOneCellChain_comp_twistedCellularDifferential_zero`: the cellular differential
-  of a `1`-cell is the transport difference along the cell.
-* `TauCeti.eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero`: the cellular
-  differential of a loop is `𝟙` minus the monodromy around it.
-* `TauCeti.isIso_twistedZeroCellChain_zeroCellCenter`, `TauCeti.isIso_twistedOneCellChain`: with a
-  single cell, the chain groups in degrees `0` and `1` are the fibres of `L`.
+* {forward}`TauCeti.twistedOneCellChain_comp_twistedCellularDifferential_zero`: the cellular
+  differential of a $`1`-cell is the transport difference along the cell.
+* {forward}`TauCeti.eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero`: the
+  cellular differential of a loop is $`𝟙` minus the monodromy around it.
+* {forward}`TauCeti.isIso_twistedZeroCellChain_zeroCellCenter`,
+  {forward}`TauCeti.isIso_twistedOneCellChain`: with a single cell, the chain groups in degrees $`0`
+  and $`1` are the fibres of $`L`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (homology with local coefficients).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 3.H (homology with local coefficients).
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -76,12 +83,12 @@ variable {R : Type u} [Ring R]
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
   (L : LocalCoefficientSystem.{u, w, max w v} R (TopCat.of C))
 
-/-! ### Transport along the characteristic map of a `1`-cell -/
+/-! ### Transport along the characteristic map of a $`1`-cell -/
 
 section CharacteristicMap
 
-/-- Along the characteristic map of a `1`-cell, the pulled-back local system acts by `L` on the
-image path classes in `C`. -/
+/-- Along the characteristic map of a $`1`-cell, the pulled-back local system acts by {lean}`L` on
+the image path classes in {lean}`C`. -/
 private lemma map_pullback_characteristicCellPairMap (j : cell C 1)
     {x y : FundamentalGroupoid (TopCat.disk.{w} 1)} (δ : x ⟶ y) :
     ((LocalCoefficientSystem.pullback (TopPair.Hom.fst (characteristicCellPairMap C j)).hom).obj
@@ -90,13 +97,13 @@ private lemma map_pullback_characteristicCellPairMap (j : cell C 1)
   -- Both sides are transport along the same path of `C`, once the pullbacks are unfolded.
   induction δ using Path.Homotopic.Quotient.ind with | mk γ => rfl
 
-/-- A path class in `D¹` from the centre to a point. -/
+/-- A path class in $`D^1` from the centre to a point. -/
 private def diskPathClass (x : TopCat.disk.{w} 1) :
     FundamentalGroupoid.mk (diskCenter.{w} 1) ⟶ FundamentalGroupoid.mk x :=
   Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath _ _)
 
-/-- In `C`, transport from the image of the centre of `D¹` to `χⱼ(-1)`, followed by the path of
-the cell, is transport from the image of the centre to `χⱼ(1)`. -/
+/-- In {lean}`C`, transport from the image of the centre of $`D^1` to $`\chi_j(-1)`, followed by the
+path of the cell, is transport from the image of the centre to $`\chi_j(1)`. -/
 private lemma map_diskPathClass_comp_cellPathIn (j : cell C 1) :
     (FundamentalGroupoid.map (characteristicCellMapIn C j)).map
         (diskPathClass ((diskBoundaryPair.{w} 1).map sphereMinus)) ≫
@@ -127,9 +134,9 @@ end CharacteristicMap
 
 section Edge
 
-/-- The identification of the fibre of the pulled-back local system at the centre of `D¹` with
-the fibre of `L` over the end point `χⱼ(-1)` of a `1`-cell, by transport along the cell from the
-centre to `-e₀`. -/
+/-- The identification of the fibre of the pulled-back local system at the centre of $`D^1` with the
+fibre of {lean}`L` over the end point $`\chi_j(-1)` of a $`1`-cell, by transport along the cell from
+the centre to $`-e_0`. -/
 private def cellCenterIso (j : cell C 1) :
     ((LocalCoefficientSystem.pullback (TopPair.Hom.fst (characteristicCellPairMap C j)).hom).obj
         (skeletonSystem C L (1 + 1))).obj (FundamentalGroupoid.mk (diskCenter.{w} 1)) ≅
@@ -147,9 +154,11 @@ private lemma cellCenterIso_hom (j : cell C 1) :
         eqToHom (congrArg FundamentalGroupoid.mk (characteristicCellMapIn_sphereMinus C j))) :=
   (rfl)
 
-/-- **A coefficient over the end point `χⱼ(-1)` of a `1`-cell `j`, as a cellular `1`-chain.** It is
-transported back along the cell to its centre and pushed forward along the characteristic map
-`(D¹, S⁰) ⟶ (X¹, X⁰)`, through `H₁(D¹, S⁰; χⱼ*L) ≅ L(χⱼ(0))`. -/
+/-- *A coefficient over the end point $`\chi_j(-1)` of a $`1`-cell {lean}`j`, as a cellular
+$`1`-chain.* It is transported back along the cell to its centre and pushed forward along the
+characteristic map $`(D^1, S^0) \longrightarrow (X^1, X^0)`, through
+$`H_1(D^1, S^0; \chi_j^* L) \cong L(\chi_j(0))`.
+-/
 def twistedOneCellChain (j : cell C 1) :
     L.obj (FundamentalGroupoid.mk
         ⟨map 1 j fun _ ↦ -1, map_const_mem_complex C j (-1) (by norm_num)⟩) ⟶
@@ -169,10 +178,10 @@ private lemma twistedOneCellChain_def (j : cell C 1) :
         TopPair.twistedHomologyMap (characteristicCellPairMap C j) (skeletonSystem C L (1 + 1)) 1 :=
   (rfl)
 
-/-- **One end point of the edge formula.** A term of the cellular differential of a `1`-cell `j`,
-at an end point `s` of `D¹` that the characteristic map sends to the point `y` of the
-`0`-skeleton, is transport in `C` along the image of the path class from the centre, followed by
-the class of the coefficient over `y`. -/
+/-- *One end point of the edge formula.* A term of the cellular differential of a $`1`-cell
+{lean}`j`, at an end point {lean}`s` of $`D^1` that the characteristic map sends to the point
+{lean}`y` of the $`0`-skeleton, is transport in {lean}`C` along the image of the path class from the
+centre, followed by the class of the coefficient over {lean}`y`. -/
 private lemma pullback_map_comp_twistedZeroCellChain_eq (j : cell C 1)
     (s : TopCat.diskBoundary.{w} 1) (y : skeletonObj C 1)
     (hy : characteristicCellMapIn C j ((diskBoundaryPair.{w} 1).map s) =
@@ -199,10 +208,10 @@ private lemma pullback_map_comp_twistedZeroCellChain_eq (j : cell C 1)
     ← eqToHom_comp_twistedZeroCellChain C L hs]
   exact congrArg (_ ≫ ·) (eqToHom_trans_assoc _ _ _)
 
-/-- **The cellular differential of a `1`-cell with local coefficients is the transport difference
-along the cell.** A coefficient `a` over the end point `χⱼ(-1)` of the `1`-cell `j`, read as a
-cellular `1`-chain, has boundary the class of `a` at `χⱼ(-1)` minus the class at `χⱼ(1)` of its
-transport `τⱼ a` along the path of the cell. -/
+/-- *The cellular differential of a $`1`-cell with local coefficients is the transport difference
+along the cell.* A coefficient $`a` over the end point $`\chi_j(-1)` of the $`1`-cell {lean}`j`,
+read as a cellular $`1`-chain, has boundary the class of $`a` at $`\chi_j(-1)` minus the class at
+$`\chi_j(1)` of its transport $`\tau_j a` along the path of the cell. -/
 theorem twistedOneCellChain_comp_twistedCellularDifferential_zero (j : cell C 1) :
     twistedOneCellChain C L j ≫ twistedCellularDifferential C L 0 =
       twistedZeroCellChain C L ⟨map 1 j fun _ ↦ -1, map_mem_skeletonLT_one C j (by norm_num)⟩ -
@@ -223,10 +232,10 @@ theorem twistedOneCellChain_comp_twistedCellularDifferential_zero (j : cell C 1)
   -- rewrites at default transparency.
   erw [Preadditive.comp_sub, Iso.inv_hom_id_assoc, Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- **The cellular differential of a loop.** If both end points of a `1`-cell `j` are the point
-`y` of the `0`-skeleton, then a coefficient `a` over `y`, read as a cellular `1`-chain on `j`, has
-boundary the class at `y` of `a - T a`, where `T` is the monodromy of `L` around the loop
-`TauCeti.cellPathIn C j`. -/
+/-- *The cellular differential of a loop.* If both end points of a $`1`-cell {lean}`j` are the point
+{lean}`y` of the $`0`-skeleton, then a coefficient $`a` over {lean}`y`, read as a cellular
+$`1`-chain on {lean}`j`, has boundary the class at {lean}`y` of $`a - T(a)`, where $`T` is the
+monodromy of {lean}`L` around the loop {lean}`TauCeti.cellPathIn C j`. -/
 theorem eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero (j : cell C 1)
     (y : skeletonObj C 1) (hm : map 1 j (fun _ ↦ -1) = (y : X))
     (hp : map 1 j (fun _ ↦ 1) = (y : X)) :
@@ -250,8 +259,8 @@ theorem eqToHom_comp_twistedOneCellChain_comp_twistedCellularDifferential_zero (
 
 /-! ### Complexes with a single cell -/
 
-/-- With a single `0`-cell `k`, the class of a coefficient over its centre is an isomorphism onto
-`H₀(X⁰, X⁻¹; L)`. -/
+/-- With a single $`0`-cell {lean}`k`, the class of a coefficient over its centre is an isomorphism
+onto $`H_0(X^0, X^{-1}; L)`. -/
 instance isIso_twistedZeroCellChain_zeroCellCenter [Unique (cell C 0)] (k : cell C 0) :
     IsIso (twistedZeroCellChain C L (zeroCellCenter C k)) :=
   twistedZeroCellChain_def C L _ ▸
@@ -259,9 +268,9 @@ instance isIso_twistedZeroCellChain_zeroCellCenter [Unique (cell C 0)] (k : cell
       (IsTerminal.ofUniqueHom (fun _ ↦ Discrete.eqToHom (Subsingleton.elim _ _))
         fun _ _ ↦ Subsingleton.elim _ _)
 
-/-- **The cellular `1`-chains with local coefficients are the coproduct of the fibres over the
-tails of the `1`-cells.** The maps `TauCeti.twistedOneCellChain C L j` exhibit `H₁(X¹, X⁰; L)` as
-the coproduct of the fibres `L(χⱼ(-1))`. -/
+/-- *The cellular $`1`-chains with local coefficients are the coproduct of the fibres over the tails
+of the $`1`-cells.* The maps {forward}`TauCeti.twistedOneCellChain` applied to $`C`, $`L` and $`j`
+exhibit $`H_1(X^1, X^0; L)` as the coproduct of the fibres $`L(\chi_j(-1))`. -/
 def isColimitCofanTwistedOneCellChain :
     IsColimit (Cofan.mk (twistedCellularChainGroup C L 1) (twistedOneCellChain C L)) :=
   ((IsColimit.precomposeHomEquiv (Discrete.natIso fun j ↦ (cellCenterIso C L j.as).symm ≪≫
@@ -269,8 +278,8 @@ def isColimitCofanTwistedOneCellChain :
     (isColimitCofanTwistedHomologyMapCharacteristicCellPairMap C L 1)).ofIsoColimit
     (Cofan.ext (Iso.refl _) fun _ ↦ (Category.comp_id _).trans (Category.assoc _ _ _))
 
-/-- With a single `1`-cell `j`, reading coefficients over `χⱼ(-1)` as cellular `1`-chains is an
-isomorphism onto `H₁(X¹, X⁰; L)`. -/
+/-- With a single $`1`-cell {lean}`j`, reading coefficients over $`\chi_j(-1)` as cellular
+$`1`-chains is an isomorphism onto $`H_1(X^1, X^0; L)`. -/
 instance isIso_twistedOneCellChain [Unique (cell C 1)] (j : cell C 1) :
     IsIso (twistedOneCellChain C L j) :=
   (isColimitCofanTwistedOneCellChain C L).isIso_ι_app_of_isTerminal ⟨j⟩

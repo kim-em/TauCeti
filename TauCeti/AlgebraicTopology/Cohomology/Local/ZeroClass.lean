@@ -12,91 +12,104 @@ public import Mathlib.LinearAlgebra.Complex.Orientation
 import TauCeti.AlgebraicTopology.Cohomology.Excision
 import TauCeti.Analysis.Complex.Conformal.LocalIndex
 import TauCeti.Topology.Homotopy.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero class of a complex function and its multiplicity law
 
-Let `g : B → ℂ` be a continuous function on a space `B`, nonzero off a set `Z`. Then `g` is a map
-of pairs `(B, B ∖ Z) ⟶ (ℂ, ℂ ∖ {0})`, and the **zero class** of `g`
-(`ContinuousMap.zeroClass`) is the pull-back along it of the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`
-selected by the complex orientation of `ℂ`. It is a class of `H²(B, B ∖ Z; ℤ)` supported on `Z`.
-Read as a section of the trivial complex line `B × ℂ`, `g` has this class as its relative Euler
-class; more generally, the relative Euler class of a section of an oriented plane bundle is, in a
-local trivialization, the zero class of its fibre coordinate
-(`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord`). This
-file proves the laws that make the zero class a cohomological count of the zeros of `g` with
-multiplicity, the analogues of those of the zero charge (`ContinuousMap.zeroCharge`), which counts
-the zeros of `g` along a disc:
+Let $`g : B \to \mathbb{C}` be a continuous function on a space $`B`, nonzero off a set $`Z`. Then
+$`g` is a map of pairs $`(B, B \setminus Z) \to (\mathbb{C}, \mathbb{C} \setminus \{0\})`, and the
+*zero class* of $`g` ({forward}`ContinuousMap.zeroClass`) is the pull-back along it of the generator
+of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation of
+$`\mathbb{C}`. It is a class of $`H^2(B, B \setminus Z; \mathbb{Z})` supported on $`Z`. Read as a
+section of the trivial complex line $`B \times \mathbb{C}`, $`g` has this class as its relative
+Euler class; more generally, the relative Euler class of a section of an oriented plane bundle is,
+in a local trivialization, the zero class of its fibre coordinate
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.ZeroMultiplicity")}`TauCeti.VectorBundleOrientation.singularCohomologyMap_thomClass_eq_zeroClass_fiberCoord`).
+This file proves the laws that make the zero class a cohomological count of the zeros of $`g` with
+multiplicity, the analogues of those of the zero charge
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ZeroCharge")}`ContinuousMap.zeroCharge`),
+which counts the zeros of $`g` along a disc:
 
-* **naturality**: pulling back along a map of pairs `(B', B' ∖ Z') ⟶ (B, B ∖ Z)` gives the zero
-  class of the composite (`ContinuousMap.singularCohomologyMap_zeroClass`);
-* **vacuum**: it vanishes when `g` vanishes nowhere
-  (`ContinuousMap.zeroClass_eq_zero_of_forall_ne_zero`);
-* **homotopy invariance**: a homotopy from `g₀` to `g₁` through functions nonzero off `Z` does not
-  change it (`ContinuousMap.zeroClass_eq_of_homotopy`). With excision, this gives Rouché's
-  principle for a closed `Z`: if `‖g₀ - g₁‖ < ‖g₁‖` on `U ∖ Z` for an open neighbourhood `U` of
-  `Z`, then `g₀` and `g₁` have the same zero class
-  (`ContinuousMap.zeroClass_eq_of_forall_mem_norm_sub_lt`), since the straight-line homotopy
-  between them on `U` does not vanish off `Z`;
-* **gauge invariance**: multiplying `g` by a function `u` vanishing nowhere does not change it
-  (`ContinuousMap.zeroClass_mul_left`), with no hypothesis on `B`, although `u` need not have a
-  logarithm;
-* **multiplicity**: the zero class of `g ^ m` is `m` times that of `g`
-  (`ContinuousMap.zeroClass_pow`), and so is the zero class of `u * g ^ m` for `u` vanishing nowhere
-  (`ContinuousMap.zeroClass_mul_pow`);
-* **degree**: on an oriented surface, the zero class of a function with compact zero set pairs with
+* *naturality*: pulling back along a map of pairs
+  $`(B', B' \setminus Z') \longrightarrow (B, B \setminus Z)` gives the zero class of the composite
+  ({forward}`ContinuousMap.singularCohomologyMap_zeroClass`);
+* *vacuum*: it vanishes when $`g` vanishes nowhere
+  ({forward}`ContinuousMap.zeroClass_eq_zero_of_forall_ne_zero`);
+* *homotopy invariance*: a homotopy from $`g_0` to $`g_1` through functions nonzero off $`Z` does
+  not change it ({forward}`ContinuousMap.zeroClass_eq_of_homotopy`). With excision, this gives
+  Rouché's principle for a closed $`Z`: if $`\|g_0 - g_1\| < \|g_1\|` on $`U \setminus Z` for an
+  open neighbourhood $`U` of $`Z`, then $`g_0` and $`g_1` have the same zero class
+  ({forward}`ContinuousMap.zeroClass_eq_of_forall_mem_norm_sub_lt`), since the straight-line
+  homotopy between them on $`U` does not vanish off $`Z`;
+* *gauge invariance*: multiplying $`g` by a function $`u` vanishing nowhere does not change it
+  ({forward}`ContinuousMap.zeroClass_mul_left`), with no hypothesis on $`B`, although $`u` need not
+  have a logarithm;
+* *multiplicity*: the zero class of $`g^m` is $`m` times that of $`g`
+  ({forward}`ContinuousMap.zeroClass_pow`), and so is the zero class of $`u \cdot g^m` for $`u`
+  vanishing nowhere ({forward}`ContinuousMap.zeroClass_mul_pow`);
+* *degree*: on an oriented surface, the zero class of a function with compact zero set pairs with
   the fundamental class along the zero set to the local degree of the function at the origin
-  (`ContinuousMap.kronecker_zeroClass_fundamentalClassOn`); for a function vanishing at a single
-  point, it pairs with the local orientation there to the local index of the function at that point
-  (`ContinuousMap.kronecker_zeroClass_eq_localIndex`).
+  ({forward}`ContinuousMap.kronecker_zeroClass_fundamentalClassOn`); for a function vanishing at a
+  single point, it pairs with the local orientation there to the local index of the function at that
+  point ({forward}`ContinuousMap.kronecker_zeroClass_eq_localIndex`).
 
 The multiplicity law is the local model for the line bundle of a divisor with multiplicities. A
-section `α` of a complex line which, in a local trivialization, is `u * g ^ m` with `u` vanishing
-nowhere, vanishes to order `m` along the zero set of `g`, and its relative Euler class there is `m`
-times the zero class of the defining function `g`. Summing over components through the locality
-of relative Euler classes
-(`TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`) is how the
-first Chern class of a line is compared with the weighted zero divisor of a section, as for the
-line `E ≃ O(Σ mₐ Cₐ)` of a limit of Seiberg–Witten solutions in Taubes's analysis.
+section $`\alpha` of a complex line which, in a local trivialization, is $`u \cdot g^m` with $`u`
+vanishing nowhere, vanishes to order $`m` along the zero set of $`g`, and its relative Euler class
+there is $`m` times the zero class of the defining function $`g`. Summing over components through
+the locality of relative Euler classes
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.DisjointZeros")}`TauCeti.VectorBundleOrientation.singularCohomologyMap_interPairMapOfSubset_thomClass`)
+is how the first Chern class of a line is compared with the weighted zero divisor of a section, as
+for the line $`E \simeq O(\Sigma m_a C_a)` of a limit of Seiberg–Witten solutions in Taubes's
+analysis.
 
-The multiplicity law is the action of the power map `z ↦ z ^ m` on `H²(ℂ, ℂ ∖ {0}; ℤ)`, which is
-multiplication by its local index `m` at the origin
-(`TauCeti.singularCohomologyMap_pow_localCohomologyClass`, from
-`Orientation.singularCohomologyMap_localCohomologyClass_eq_localIndex_smul` and
-`TauCeti.HomologicalOrientation.localIndex_pow`). The zero class of the identity of `ℂ` is the
-generator itself (`ContinuousMap.zeroClass_id`). Gauge invariance factors `u * g` through the pair
-`(ℂ* × ℂ, ℂ* × ℂ*)`, the Thom pair of the product bundle `ℂ* × ℂ → ℂ*` (`TauCeti.prodThomPair`),
-on which multiplication `(w, z) ↦ w z` and the projection `(w, z) ↦ z` pull back the generator to
-the same class: classes of that pair in degree two are determined on the fibres
-(`TauCeti.singularCohomology_prodThomPair_ext`), and on the fibre over `w` multiplication by
-`w ≠ 0` has local index one.
+The multiplicity law is the action of the power map $`z \mapsto z^m` on
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})`, which is multiplication by its local
+index $`m` at the origin ({forward}`TauCeti.singularCohomologyMap_pow_localCohomologyClass`, from
+{name}`Orientation.singularCohomologyMap_localCohomologyClass_eq_localIndex_smul` and
+{name}`TauCeti.HomologicalOrientation.localIndex_pow`). The zero class of the identity of
+$`\mathbb{C}` is the generator itself ({forward}`ContinuousMap.zeroClass_id`). Gauge invariance
+factors $`u \cdot g` through the pair
+$`(\mathbb{C}^* \times \mathbb{C}, \mathbb{C}^* \times \mathbb{C}^*)`, the Thom pair of the product
+bundle $`\mathbb{C}^* \times \mathbb{C} \to \mathbb{C}^*` ({name}`TauCeti.prodThomPair`), on which
+multiplication $`(w, z) \mapsto w z` and the projection $`(w, z) \mapsto z` pull back the generator
+to the same class: classes of that pair in degree two are determined on the fibres
+({name}`TauCeti.singularCohomology_prodThomPair_ext`), and on the fibre over $`w` multiplication by
+$`w \ne 0` has local index one.
 
 ## Main definitions
 
-* `ContinuousMap.zeroClass`: the zero class `g^* γ ∈ H²(B, B ∖ Z; ℤ)` of `g : B → ℂ`.
+* {forward}`ContinuousMap.zeroClass`: the zero class
+  $`g^* \gamma \in H^2(B, B \setminus Z; \mathbb{Z})` of $`g : B \to \mathbb{C}`.
 
 ## Main results
 
-* `ContinuousMap.zeroClass_id`: the zero class of the identity of `ℂ` is the generator.
-* `ContinuousMap.singularCohomologyMap_zeroClass`: naturality.
-* `ContinuousMap.zeroClass_eq_zero_of_forall_ne_zero`: the vacuum law.
-* `ContinuousMap.zeroClass_eq_of_homotopy`, `ContinuousMap.zeroClass_eq_of_forall_mem_norm_sub_lt`:
-  homotopy invariance and Rouché's principle.
-* `ContinuousMap.zeroClass_mul_left`: invariance under nowhere vanishing factors.
-* `ContinuousMap.zeroClass_pow`, `ContinuousMap.zeroClass_mul_pow`: the multiplicity law.
-* `ContinuousMap.kronecker_zeroClass_fundamentalClassOn`: the pairing with the fundamental class
-  along the zero set is the local degree.
-* `ContinuousMap.kronecker_zeroClass_eq_localIndex`: for a function vanishing at a single point, the
-  pairing with the local orientation there is the local index.
-* `TauCeti.singularCohomologyMap_pow_localCohomologyClass`: the power map `z ↦ z ^ m` acts on
-  `H²(ℂ, ℂ ∖ {0}; ℤ)` by multiplication by `m`.
+* {forward}`ContinuousMap.zeroClass_id`: the zero class of the identity of $`\mathbb{C}` is the
+  generator.
+* {forward}`ContinuousMap.singularCohomologyMap_zeroClass`: naturality.
+* {forward}`ContinuousMap.zeroClass_eq_zero_of_forall_ne_zero`: the vacuum law.
+* {forward}`ContinuousMap.zeroClass_eq_of_homotopy`,
+  {forward}`ContinuousMap.zeroClass_eq_of_forall_mem_norm_sub_lt`: homotopy invariance and Rouché's
+  principle.
+* {forward}`ContinuousMap.zeroClass_mul_left`: invariance under nowhere vanishing factors.
+* {forward}`ContinuousMap.zeroClass_pow`, {forward}`ContinuousMap.zeroClass_mul_pow`: the
+  multiplicity law.
+* {forward}`ContinuousMap.kronecker_zeroClass_fundamentalClassOn`: the pairing with the fundamental
+  class along the zero set is the local degree.
+* {forward}`ContinuousMap.kronecker_zeroClass_eq_localIndex`: for a function vanishing at a single
+  point, the pairing with the local orientation there is the local index.
+* {forward}`TauCeti.singularCohomologyMap_pow_localCohomologyClass`: the power map $`z \mapsto z^m`
+  acts on $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` by multiplication by $`m`.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 and §12 (Thom classes, Euler classes of sections and Poincaré duals of zero
   sets).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 5.
 -/
 
@@ -110,15 +123,18 @@ namespace ContinuousMap
 
 variable {B : Type} [TopologicalSpace B]
 
-/-- A function nonzero off `Z` maps the complement of `Z` into `ℂ ∖ {0}`. -/
+/-- A function nonzero off {lean}`Z` maps the complement of {lean}`Z` into
+$`\mathbb{C} \setminus \{0\}`. -/
 theorem mapsTo_compl_compl_zero (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0) :
     MapsTo g Zᶜ ({0}ᶜ : Set ℂ) :=
   fun b hb ↦ hZ b hb
 
-/-- **The zero class of a complex function.** For a continuous `g : B → ℂ` nonzero off `Z`, the
-pull-back along the map of pairs `g : (B, B ∖ Z) ⟶ (ℂ, ℂ ∖ {0})` of the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation of `ℂ`: the relative Euler class of `g`,
-read as a section of the trivial complex line, in `H²(B, B ∖ Z; ℤ)`. -/
+/-- *The zero class of a complex function.* For a continuous $`g : B \to \mathbb{C}` nonzero off
+{lean}`Z`, the pull-back along the map of pairs
+$`g : (B, B \setminus Z) \to (\mathbb{C}, \mathbb{C} \setminus \{0\})` of the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation of
+$`\mathbb{C}`: the relative Euler class of {lean}`g`, read as a section of the trivial complex line,
+in $`H^2(B, B \setminus Z; \mathbb{Z})`. -/
 def zeroClass (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0) :
     (TopPair.ofSubset (Zᶜ : Set (TopCat.of B))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -132,8 +148,8 @@ theorem zeroClass_def (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0) 
       (Complex.orientation.localCohomologyClass Complex.finrank_real_complex) :=
   (rfl)
 
-/-- The zero class of the identity of `ℂ`, nonzero off the origin, is the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. -/
+/-- The zero class of the identity of $`\mathbb{C}`, nonzero off the origin, is the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. -/
 @[simp]
 theorem zeroClass_id :
     (ContinuousMap.id ℂ).zeroClass (Z := {0}) (fun _ hz ↦ by simpa using hz) =
@@ -141,8 +157,9 @@ theorem zeroClass_id :
   rw [zeroClass_def, show TopPair.ofSubsetMap (TopCat.ofHom (ContinuousMap.id ℂ)) _ = 𝟙 _ from
     TopPair.ofSubsetMap_id _, TopPair.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
-/-- **Naturality of the zero class.** Pulling the zero class of `g` back along a map of pairs
-`h : (B', B' ∖ Z') ⟶ (B, B ∖ Z)` gives the zero class of `g ∘ h`. -/
+/-- *Naturality of the zero class.* Pulling the zero class of {lean}`g` back along a map of pairs
+$`h : (B', B' \setminus Z') \longrightarrow (B, B \setminus Z)` gives the zero class of
+$`g \circ h`. -/
 theorem singularCohomologyMap_zeroClass {B' : Type} [TopologicalSpace B'] (h : C(B', B))
     {Z : Set B} {Z' : Set B'} (hh : MapsTo h Z'ᶜ Zᶜ) (g : C(B, ℂ)) (hZ : ∀ b ∉ Z, g b ≠ 0)
     (hZ' : ∀ b ∉ Z', g.comp h b ≠ 0) :
@@ -154,7 +171,7 @@ theorem singularCohomologyMap_zeroClass {B' : Type} [TopologicalSpace B'] (h : C
     TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq (g'' := TopCat.ofHom (g.comp h)) _ _
       ((g.comp h).mapsTo_compl_compl_zero hZ') (by ext; rfl)]
 
-/-- **The vacuum law.** The zero class of a function vanishing nowhere is zero. -/
+/-- *The vacuum law.* The zero class of a function vanishing nowhere is zero. -/
 theorem zeroClass_eq_zero_of_forall_ne_zero (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0)
     (hg : ∀ b, g b ≠ 0) : g.zeroClass hZ = 0 := by
   -- The map of pairs factors through the pair `(ℂ ∖ {0}, ℂ ∖ {0})`, which has no relative
@@ -173,8 +190,8 @@ theorem zeroClass_eq_zero_of_forall_ne_zero (g : C(B, ℂ)) {Z : Set B} (hZ : �
     (by ext; rfl), TopPair.singularCohomologyMap_comp_apply, Subsingleton.elim
     (TopPair.singularCohomologyMap _ 2 (Complex.orientation.localCohomologyClass _)) 0, map_zero]
 
-/-- **Homotopy invariance of the zero class.** A homotopy from `g₀` to `g₁` through functions
-that are nonzero off `Z` at every time does not change the zero class. -/
+/-- *Homotopy invariance of the zero class.* A homotopy from {lean}`g₀` to {lean}`g₁` through
+functions that are nonzero off {lean}`Z` at every time does not change the zero class. -/
 theorem zeroClass_eq_of_homotopy {g₀ g₁ : C(B, ℂ)} {Z : Set B} (hZ₀ : ∀ b ∉ Z, g₀ b ≠ 0)
     (hZ₁ : ∀ b ∉ Z, g₁ b ≠ 0) (F : g₀.Homotopy g₁) (hF : ∀ t, ∀ b ∉ Z, F (t, b) ≠ 0) :
     g₀.zeroClass hZ₀ = g₁.zeroClass hZ₁ := by
@@ -183,9 +200,9 @@ theorem zeroClass_eq_of_homotopy {g₀ g₁ : C(B, ℂ)} {Z : Set B} (hZ₀ : �
     (Y := TopCat.of ℂ) (g₀ := TopCat.ofHom g₀) (g₁ := TopCat.ofHom g₁) F
     fun t b hb ↦ hF t b hb).congr_singularCohomologyMap _ _ _ 2) _
 
-/-- **Rouché's principle for the zero class.** Let `Z` be closed, with an open neighbourhood `U`.
-If `‖g₀ b - g₁ b‖ < ‖g₁ b‖` at every point `b` of `U ∖ Z`, then `g₀` and `g₁` have the same zero
-class. The estimate is only needed on `U`. -/
+/-- *Rouché's principle for the zero class.* Let {lean}`Z` be closed, with an open neighbourhood
+{lean}`U`. If $`\|g_0 b - g_1 b\| < \|g_1 b\|` at every point $`b` of $`U \setminus Z`, then
+{lean}`g₀` and {lean}`g₁` have the same zero class. The estimate is only needed on {lean}`U`. -/
 theorem zeroClass_eq_of_forall_mem_norm_sub_lt {g₀ g₁ : C(B, ℂ)} {Z U : Set B}
     (hZ₀ : ∀ b ∉ Z, g₀ b ≠ 0) (hZ₁ : ∀ b ∉ Z, g₁ b ≠ 0) (hU : IsOpen U) (hZ : IsClosed Z)
     (hZU : Z ⊆ U) (h : ∀ b ∈ U, b ∉ Z → ‖g₀ b - g₁ b‖ < ‖g₁ b‖) :
@@ -197,11 +214,11 @@ theorem zeroClass_eq_of_forall_mem_norm_sub_lt {g₀ g₁ : C(B, ℂ)} {Z U : Se
       (g₁.comp ⟨Subtype.val, continuous_subtypeVal⟩))
     (fun t b hb ↦ Homotopy.affine_apply_ne_zero_of_norm_sub_lt (h b b.property hb)) 2) _
 
-/-- **The zero class counts the zeros with their local degree.** Let `M` be a surface with
-homological orientation `o`, and let `g : M → ℂ` be continuous with compact zero set. The zero
-class of `g` pairs with the fundamental class `[M]_{g⁻¹(0)}` of `M` along the zero set to the local
-degree of `g` at the origin, for any homological orientation `oℂ` of `ℂ` selecting the complex
-orientation at the origin. -/
+/-- *The zero class counts the zeros with their local degree.* Let {lean}`M` be a surface with
+homological orientation {lean}`o`, and let $`g : M \to \mathbb{C}` be continuous with compact zero
+set. The zero class of {lean}`g` pairs with the fundamental class $`[M]_{g^{-1}(0)}` of {lean}`M`
+along the zero set to the local degree of {lean}`g` at the origin, for any homological orientation
+{lean}`oℂ` of $`\mathbb{C}` selecting the complex orientation at the origin. -/
 theorem kronecker_zeroClass_fundamentalClassOn {M E : Type} [TopologicalSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
     (o : HomologicalOrientation M E 2) (hE : finrank ℝ E = 2) (oℂ : HomologicalOrientation ℂ ℂ 2)
@@ -213,11 +230,12 @@ theorem kronecker_zeroClass_fundamentalClassOn {M E : Type} [TopologicalSpace M]
   Complex.orientation.kronecker_singularCohomologyMap_localCohomologyClass_fundamentalClassOn
     Complex.finrank_real_complex o hE oℂ hoℂ g h
 
-/-- **The zero class at an isolated zero is the local index.** Let `M` be a surface with
-homological orientation `o`, and let `g : M → ℂ` be continuous, vanishing at `x` and nowhere else.
-The zero class of `g` in `H²(M, M ∖ {x}; ℤ)` pairs with the local orientation `o x` to the local
-index of `g` at `x`, for any homological orientation `oℂ` of `ℂ` selecting the complex orientation
-at the origin. -/
+/-- *The zero class at an isolated zero is the local index.* Let {lean}`M` be a surface with
+homological orientation {lean}`o`, and let $`g : M \to \mathbb{C}` be continuous, vanishing at
+{lean}`x` and nowhere else. The zero class of {lean}`g` in $`H^2(M, M \setminus \{x\}; \mathbb{Z})`
+pairs with the local orientation {lean}`o x` to the local index of {lean}`g` at {lean}`x`, for any
+homological orientation {lean}`oℂ` of $`\mathbb{C}` selecting the complex orientation at the origin.
+-/
 theorem kronecker_zeroClass_eq_localIndex {M E : Type} [TopologicalSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
     (o : HomologicalOrientation M E 2) (hE : finrank ℝ E = 2) (oℂ : HomologicalOrientation ℂ ℂ 2)
@@ -241,9 +259,10 @@ end ContinuousMap
 
 namespace TauCeti
 
-/-- A map `f : ℂ → ℂ` vanishing at the origin and nowhere else, whose local index at the origin
-is `c` for every homological orientation of `ℂ`, pulls the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`
-selected by the complex orientation back to `c` times that generator. -/
+/-- A map $`f : \mathbb{C} \to \mathbb{C}` vanishing at the origin and nowhere else, whose local
+index at the origin is {lean}`c` for every homological orientation of $`\mathbb{C}`, pulls the
+generator of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex
+orientation back to {lean}`c` times that generator. -/
 private theorem singularCohomologyMap_localCohomologyClass_of_localIndex (f : C(ℂ, ℂ))
     (hf₀ : f 0 = 0) (hf : f ⁻¹' {0} ⊆ {0}) {c : ℤ}
     (hc : ∀ o : HomologicalOrientation ℂ ℂ 2, o.localIndex o f 0 = c) :
@@ -258,9 +277,10 @@ private theorem singularCohomologyMap_localCohomologyClass_of_localIndex (f : C(
     (HomologicalOrientation.ofSimplyConnectedSpace_apply_self _ _) f hf₀ hf
   rwa [hc] at h
 
-/-- **The power map acts on `H²(ℂ, ℂ ∖ {0}; ℤ)` by `m`.** The power map `z ↦ z ^ m` of the pair
-`(ℂ, ℂ ∖ {0})` pulls the generator selected by the complex orientation back to `m` times that
-generator: for `m ≠ 0` it acts by its local index `m` at the origin. -/
+/-- *The power map acts on $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` by {lean}`m`.*
+The power map $`z \mapsto z^m` of the pair $`(\mathbb{C}, \mathbb{C} \setminus \{0\})` pulls the
+generator selected by the complex orientation back to {lean}`m` times that generator: for $`m \ne 0`
+it acts by its local index {lean}`m` at the origin. -/
 theorem singularCohomologyMap_pow_localCohomologyClass (m : ℕ) :
     TopPair.singularCohomologyMap
         (TopPair.ofSubsetMap (TopCat.ofHom ⟨(· ^ m), continuous_pow m⟩)
@@ -275,16 +295,18 @@ theorem singularCohomologyMap_pow_localCohomologyClass (m : ℕ) :
   exact singularCohomologyMap_localCohomologyClass_of_localIndex ⟨(· ^ m), continuous_pow m⟩
     (zero_pow hm) (fun _ hz ↦ (pow_eq_zero_iff hm).1 hz) fun o ↦ o.localIndex_pow m
 
-/-- Multiplication `(w, z) ↦ w z` on `ℂ* × ℂ`. -/
+/-- Multiplication $`(w, z) \mapsto w z` on $`\mathbb{C}^* \times \mathbb{C}`. -/
 private def mulMap : C({z : ℂ // z ≠ 0} × ℂ, ℂ) := ⟨fun p ↦ p.1.val * p.2, by fun_prop⟩
 
-/-- Multiplication maps `ℂ* × ℂ*` into `ℂ ∖ {0}`. -/
+/-- Multiplication maps $`\mathbb{C}^* \times \mathbb{C}^*` into $`\mathbb{C} \setminus \{0\}`. -/
 private theorem mapsTo_mulMap : MapsTo mulMap {p | p.2 ≠ 0} ({0}ᶜ : Set ℂ) :=
   fun p hp ↦ mul_ne_zero p.1.property hp
 
-/-- On the fibre of `ℂ* × ℂ → ℂ*` over `w`, multiplication `(w, z) ↦ w z` is multiplication by
-`w ≠ 0`, which fixes the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)`. So multiplication and the projection
-`(w, z) ↦ z` pull the generator back to the same class of the Thom pair `(ℂ* × ℂ, ℂ* × ℂ*)`. -/
+/-- On the fibre of $`\mathbb{C}^* \times \mathbb{C} \to \mathbb{C}^*` over $`w`, multiplication
+$`(w, z) \mapsto w z` is multiplication by $`w \ne 0`, which fixes the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})`. So multiplication and the projection
+$`(w, z) \mapsto z` pull the generator back to the same class of the Thom pair
+$`(\mathbb{C}^* \times \mathbb{C}, \mathbb{C}^* \times \mathbb{C}^*)`. -/
 private theorem singularCohomologyMap_mulMap_localCohomologyClass :
     TopPair.singularCohomologyMap
         (TopPair.ofSubsetMap (X := TopCat.of ({z : ℂ // z ≠ 0} × ℂ)) (Y := TopCat.of ℂ)
@@ -319,8 +341,9 @@ namespace ContinuousMap
 
 variable {B : Type} [TopologicalSpace B]
 
-/-- **Gauge invariance of the zero class.** Multiplying `g` by a function `u` vanishing nowhere does
-not change its zero class. No hypothesis on `B` is needed: `u` need not have a logarithm. -/
+/-- *Gauge invariance of the zero class.* Multiplying {lean}`g` by a function {lean}`u` vanishing
+nowhere does not change its zero class. No hypothesis on {lean}`B` is needed: {lean}`u` need not
+have a logarithm. -/
 theorem zeroClass_mul_left (u g : C(B, ℂ)) (hu : ∀ b, u b ≠ 0) {Z : Set B}
     (hZ : ∀ b ∉ Z, g b ≠ 0) :
     (u * g).zeroClass (fun b hb ↦ mul_ne_zero (hu b) (hZ b hb)) = g.zeroClass hZ := by
@@ -343,8 +366,8 @@ theorem zeroClass_mul_left (u g : C(B, ℂ)) (hu : ∀ b, u b ≠ 0) {Z : Set B}
   rw [zeroClass_def, zeroClass_def, hmul, hsnd, TopPair.singularCohomologyMap_comp_apply,
     TopPair.singularCohomologyMap_comp_apply, singularCohomologyMap_mulMap_localCohomologyClass]
 
-/-- **The multiplicity law of the zero class.** The zero class of `g ^ m` is `m` times the zero
-class of `g`. -/
+/-- *The multiplicity law of the zero class.* The zero class of $`g^m` is {lean}`m` times the zero
+class of {lean}`g`. -/
 theorem zeroClass_pow (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0) (m : ℕ) :
     (g ^ m).zeroClass (fun b hb ↦ by simpa using pow_ne_zero m (hZ b hb)) =
       m • g.zeroClass hZ := by
@@ -355,10 +378,10 @@ theorem zeroClass_pow (g : C(B, ℂ)) {Z : Set B} (hZ : ∀ b ∉ Z, g b ≠ 0) 
     TopPair.singularCohomologyMap_comp_apply, singularCohomologyMap_pow_localCohomologyClass m,
     map_zsmul, natCast_zsmul]
 
-/-- **The zero class of a section vanishing to order `m`.** If `u` vanishes nowhere, the zero class
-of `u * g ^ m` is `m` times the zero class of `g`: a function which is, up to a unit, the `m`-th
-power of a defining function of its zero set has `m` times the zero class of that defining
-function. -/
+/-- *The zero class of a section vanishing to order {lean}`m`.* If {lean}`u` vanishes nowhere, the
+zero class of $`u \cdot g^m` is {lean}`m` times the zero class of {lean}`g`: a function which is, up
+to a unit, the {lean}`m`-th power of a defining function of its zero set has {lean}`m` times the
+zero class of that defining function. -/
 theorem zeroClass_mul_pow (u g : C(B, ℂ)) (hu : ∀ b, u b ≠ 0) {Z : Set B}
     (hZ : ∀ b ∉ Z, g b ≠ 0) (m : ℕ) :
     (u * g ^ m).zeroClass

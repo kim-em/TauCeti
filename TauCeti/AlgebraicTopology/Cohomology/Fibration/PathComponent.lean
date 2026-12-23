@@ -10,53 +10,56 @@ public import TauCeti.AlgebraicTopology.Cohomology.Fibration.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Fibration.CellFiber
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.Topology.CWComplex.Classical.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomological Serre spectral sequence over the path components of a CW base
 
-Let `p : E ⟶ B` be a Serre fibration over a CW complex `C` that is all of `B`, which need not be
-path connected, and let `M` be a module over a ring `R`. Each path component of `B` is a
-subcomplex `S_c` of `C` (`Topology.CWComplex.pathComponentInSubcomplex`), and the preimages of the
-skeleta of `S_c` lie in those of `C`, so restricting cochains maps the cohomological Serre spectral
-sequence of `p` over `C` to the one over `S_c`
-(`TauCeti.TopCat.serreCohomologySpectralSequenceSubcomplexMap`). This file shows that these maps
-exhibit the cohomological Serre spectral sequence over `C` as the product of the cohomological
+Let $`p : E \longrightarrow B` be a Serre fibration over a CW complex $`C` that is all of $`B`,
+which need not be path connected, and let $`M` be a module over a ring $`R`. Each path component of
+$`B` is a subcomplex $`S_c` of $`C` ({name}`Topology.CWComplex.pathComponentInSubcomplex`), and the
+preimages of the skeleta of $`S_c` lie in those of $`C`, so restricting cochains maps the
+cohomological Serre spectral sequence of $`p` over $`C` to the one over $`S_c`
+({name}`TauCeti.TopCat.serreCohomologySpectralSequenceSubcomplexMap`). This file shows that these
+maps exhibit the cohomological Serre spectral sequence over $`C` as the product of the cohomological
 Serre spectral sequences over the path components
-(`TauCeti.TopCat.isLimitFanSerreCohomologySpectralSequencePathComponent`): every page, the second
-page included, is the product of the corresponding pages over the path components of the base
-(`TauCeti.TopCat.isLimitPageSerreCohomologySpectralSequencePathComponentFan`). This file does not
-identify the second page with local-coefficient cohomology: it only splits the existing pages.
-This is the cohomological counterpart of
-`TauCeti.TopCat.isColimitCofanSerreSpectralSequencePathComponent`, with products in place of
-coproducts.
+({forward}`TauCeti.TopCat.isLimitFanSerreCohomologySpectralSequencePathComponent`): every page, the
+second page included, is the product of the corresponding pages over the path components of the base
+({forward}`TauCeti.TopCat.isLimitPageSerreCohomologySpectralSequencePathComponentFan`). This file
+does not identify the second page with local-coefficient cohomology: it only splits the existing
+pages. This is the cohomological counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.PathComponent")}`TauCeti.TopCat.isColimitCofanSerreSpectralSequencePathComponent`,
+with products in place of coproducts.
 
 The spectral sequences are compared on their first page, where a limit of cones of spectral
 sequences is detected since products of modules are exact
-(`CategoryTheory.SpectralSequence.isLimitPageOfLE`). The first page at `(s, t)`, with `s = n`, is
-the cohomology `H^{s+t}(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); M)` of consecutive stages of the skeletal filtration,
-and it is the product, over the `n`-cells `j`, of the cohomology of the pullback `(Pⱼ, ∂Pⱼ)` of `p`
-along the characteristic map of `j`
-(`TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`). A cell of `S_c` is a cell of
-`C` with the same characteristic map, and the `n`-cells of the path components are together the
-`n`-cells of `C` (`Topology.CWComplex.pathComponentCellEquiv`), so regrouping the cells by path
-components (`CategoryTheory.Limits.Fan.isLimitOfEquiv`,
-`CategoryTheory.Limits.Fan.isLimitOfIsLimitSigma`) splits the first page over `C` as the product of
-the first pages over the `S_c`. Elsewhere the first pages vanish.
+({name}`CategoryTheory.SpectralSequence.isLimitPageOfLE`). The first page at $`(s, t)`, with
+$`s = n`, is the cohomology $`H^{s+t}(p^{-1}(X^n), p^{-1}(X^{n-1}); M)` of consecutive stages of the
+skeletal filtration, and it is the product, over the $`n`-cells $`j`, of the cohomology of the
+pullback $`(P_j, \partial P_j)` of $`p` along the characteristic map of $`j`
+({name}`TauCeti.TopCat.isLimitFanSingularCohomologyPreimageSkeletonPair`). A cell of $`S_c` is a
+cell of $`C` with the same characteristic map, and the $`n`-cells of the path components are
+together the $`n`-cells of $`C` ({name}`Topology.CWComplex.pathComponentCellEquiv`), so regrouping
+the cells by path components ({name}`CategoryTheory.Limits.Fan.isLimitOfEquiv`,
+{name}`CategoryTheory.Limits.Fan.isLimitOfIsLimitSigma`) splits the first page over $`C` as the
+product of the first pages over the $`S_c`. Elsewhere the first pages vanish.
 
 ## Main results
 
-* `TauCeti.TopCat.isLimitFanSerreCohomologySpectralSequencePathComponent`: the cohomological Serre
-  spectral sequence over a CW base is the product of the cohomological Serre spectral sequences over
-  its path components.
-* `TauCeti.TopCat.isLimitPageSerreCohomologySpectralSequencePathComponentFan`: every page from the
-  first on is the product of the corresponding pages over the path components.
+* {forward}`TauCeti.TopCat.isLimitFanSerreCohomologySpectralSequencePathComponent`: the
+  cohomological Serre spectral sequence over a CW base is the product of the cohomological Serre
+  spectral sequences over its path components.
+* {forward}`TauCeti.TopCat.isLimitPageSerreCohomologySpectralSequencePathComponentFan`: every page
+  from the first on is the product of the corresponding pages over the path components.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, Section 1.2 (the cohomology spectral sequence).
 -/
 
@@ -80,9 +83,10 @@ section Subcomplex
 variable {C D : Set B} [RelCWComplex C D]
 
 variable (p) in
-/-- The map from the object of the first page of the cohomological Serre spectral sequence of `p`
-over a relative CW complex `C'` at `st`, with `st.1 = n`, to the relative cohomology of the pullback
-`(Pⱼ, ∂Pⱼ)` of `p` along the characteristic map of an `n`-cell `j` of `C'`. -/
+/-- The map from the object of the first page of the cohomological Serre spectral sequence of
+{lean}`p` over a relative CW complex {lean}`C'` at {lean}`st`, with {lean}`st.1 = n`, to the
+relative cohomology of the pullback $`(P_j, \partial P_j)` of {lean}`p` along the characteristic map
+of an {lean}`n`-cell {lean}`j` of {lean}`C'`. -/
 private abbrev firstPageCellProj (C' : Set B) {D' : Set B} [RelCWComplex C' D'] (n m : ℕ)
     (st : ℤ × ℤ) (hs : st.1 = n) (hm : st.1 + st.2 = m) (j : cell C' n) :
     ((serreCohomologySpectralSequence C' p R k M).page 1).X st ⟶
@@ -95,9 +99,9 @@ private abbrev firstPageCellProj (C' : Set B) {D' : Set B} [RelCWComplex C' D'] 
         (by lia))) ≫
     TopPair.singularCohomologyMap (cellDiskPullbackPairMap p C' n j) m
 
-/-- The first page of the cohomological Serre spectral sequence of a Serre fibration at `st`, with
-`st.1 = n`, is the product, over the `n`-cells `j`, of the relative cohomology of the pullbacks
-`(Pⱼ, ∂Pⱼ)`. -/
+/-- The first page of the cohomological Serre spectral sequence of a Serre fibration at {lean}`st`,
+with {lean}`st.1 = n`, is the product, over the {lean}`n`-cells $`j`, of the relative cohomology of
+the pullbacks $`(P_j, \partial P_j)`. -/
 private def isLimitFanFirstPageCellProj (hp : serreFibrations p) (C' : Set B) {D' : Set B}
     [RelCWComplex C' D'] (n m : ℕ) (st : ℤ × ℤ) (hs : st.1 = n) (hm : st.1 + st.2 = m) :
     IsLimit (Fan.mk (((serreCohomologySpectralSequence C' p R k M).page 1).X st)
@@ -111,10 +115,10 @@ private def isLimitFanFirstPageCellProj (hp : serreFibrations p) (C' : Set B) {D
         (monotone_preimageSkeleton (C := C') p) st.1 st.2 (st.1 - 1) (st.1 - 1 + 1) rfl
         (sub_add_cancel _ 1) m hm).symm) fun j ↦ by simp)
 
-/-- On the first page, the morphism of cohomological Serre spectral sequences from `C` to a
-subcomplex `S` of `C`, followed by the projection to the factor of a cell `j` of `S`, is the
-projection to the factor of the same cell of `C`, followed by the identification of the two
-pullbacks along `j`. -/
+/-- On the first page, the morphism of cohomological Serre spectral sequences from {lean}`C` to a
+subcomplex {lean}`S` of {lean}`C`, followed by the projection to the factor of a cell {lean}`j` of
+{lean}`S`, is the projection to the factor of the same cell of {lean}`C`, followed by the
+identification of the two pullbacks along {lean}`j`. -/
 private lemma subcomplexMap_comp_firstPageCellProj (S : Subcomplex C) (n m : ℕ) (st : ℤ × ℤ)
     (hs : st.1 = n) (hm : st.1 + st.2 = m) (j : cell (S : Set B) n) :
     ((serreCohomologySpectralSequenceSubcomplexMap R k M p S).hom 1 le_rfl).f st ≫
@@ -154,8 +158,9 @@ section PathComponent
 variable [CWComplex (univ : Set B)] (β : PathComponentBasepoints B)
 
 variable (p) in
-/-- The fan of the morphisms from the cohomological Serre spectral sequence of `p` over a CW base
-`B` to the cohomological Serre spectral sequences of `p` over the path components of `B`. -/
+/-- The fan of the morphisms from the cohomological Serre spectral sequence of {lean}`p` over a CW
+base {lean}`B` to the cohomological Serre spectral sequences of {lean}`p` over the path components
+of {lean}`B`. -/
 abbrev serreCohomologySpectralSequencePathComponentFan :
     Fan fun c : ZerothHomotopy B ↦ serreCohomologySpectralSequence
       (CWComplex.pathComponentInSubcomplex univ (β.point c) : Set B) p R k M :=
@@ -207,13 +212,14 @@ def isLimitPageSerreCohomologySpectralSequencePathComponentFan (hp : serreFibrat
   SpectralSequence.isLimitPageOfLE _ 1 le_rfl
     (isLimitPageOneSerreCohomologySpectralSequencePathComponentFan R k M β hp) r hr
 
-/-- **The cohomological Serre spectral sequence over a CW base is the product of the
-cohomological Serre spectral sequences over its path components.** For a Serre fibration
-`p : E ⟶ B` over a CW complex that is all of `B`, a module `M` over `R`, and a basepoint `β c` in
-each path component `c` of `B`, the morphisms to the cohomological Serre spectral sequences of `p`
-over the subcomplexes of the path components exhibit the cohomological Serre spectral sequence of
-`p` over `B` as their product. In particular every page, from the first on, is the product of the
-corresponding pages over the path components. -/
+/-- *The cohomological Serre spectral sequence over a CW base is the product of the cohomological
+Serre spectral sequences over its path components.* For a Serre fibration $`p : E \longrightarrow B`
+over a CW complex that is all of {lean}`B`, a module {lean}`M` over {lean}`R`, and a basepoint
+$`\beta c` in each path component $`c` of {lean}`B`, the morphisms to the cohomological Serre
+spectral sequences of {lean}`p` over the subcomplexes of the path components exhibit the
+cohomological Serre spectral sequence of {lean}`p` over {lean}`B` as their product. In particular
+every page, from the first on, is the product of the corresponding pages over the path components.
+-/
 def isLimitFanSerreCohomologySpectralSequencePathComponent (hp : serreFibrations p) :
     IsLimit (serreCohomologySpectralSequencePathComponentFan R k M p β) :=
   SpectralSequence.isLimitOfPage _

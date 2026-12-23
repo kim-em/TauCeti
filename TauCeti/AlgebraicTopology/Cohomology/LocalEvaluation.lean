@@ -7,81 +7,88 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.FundamentalClass
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a relative class through the points of a finite preimage
 
-Let `N` be a compact topological `n`-manifold without boundary with an orientation `o`, let
-`g : N → X` be continuous and `A ⊆ X`. A relative class `c ∈ Hⁿ(X, A; V)` gives an absolute
-class `[c] ∈ Hⁿ(X; V)`, which vanishes on `A`; the Thom class of a tube around a submanifold,
-extended to the ambient space, is of this form with `A` the complement of the core, and the Thom
-class of a vector bundle is of this form with `X` the total space and `A` the complement of the
-zero section. When `g⁻¹(X ∖ A)` is finite, the evaluation `⟨[c], g_*[N]⟩` only sees `g` near the
-points of `g⁻¹(X ∖ A)`.
+Let $`N` be a compact topological $`n`-manifold without boundary with an orientation $`o`, let
+$`g : N \to X` be continuous and $`A \subseteq X`. A relative class $`c \in H^n(X, A; V)` gives an
+absolute class $`[c] \in H^n(X; V)`, which vanishes on $`A`; the Thom class of a tube around a
+submanifold, extended to the ambient space, is of this form with $`A` the complement of the core,
+and the Thom class of a vector bundle is of this form with $`X` the total space and $`A` the
+complement of the zero section. When $`g^{-1}(X \setminus A)` is finite, the evaluation
+$`\langle [c], g_*[N] \rangle` only sees $`g` near the points of $`g^{-1}(X \setminus A)`.
 
-At a point `z` with an open neighbourhood `U` that `g` maps into `A` except at `z`, the map `g`
-restricts to a map of pairs `(U, U ∖ {z}) ⟶ (X, A)`. The **local evaluation**
-`o.localEval V c g z` (`TauCeti.HomologicalOrientation.localEval`) is the Kronecker pairing of the
-pull-back of `c` along it with the local orientation `o z ∈ Hₙ(N, N ∖ {z}; ℤ)`, read in
-`Hₙ(U, U ∖ {z}; ℤ)` through excision. It does not depend on `U`
-(`TauCeti.HomologicalOrientation.localEval_eq`), it is `0` at points that `g` maps into `A`
-(`TauCeti.HomologicalOrientation.localEval_of_mem`), and it is `0` by convention at points
-without such a neighbourhood.
+At a point $`z` with an open neighbourhood $`U` that $`g` maps into $`A` except at $`z`, the map
+$`g` restricts to a map of pairs $`(U, U \setminus \{z\}) \to (X, A)`. The *local evaluation*
+$`\operatorname{localEval}(o, V, c, g, z)` ({forward}`TauCeti.HomologicalOrientation.localEval`) is
+the Kronecker pairing of the pull-back of $`c` along it with the local orientation
+$`o(z) \in H_n(N, N \setminus \{z\}; \mathbb{Z})`, read in $`H_n(U, U \setminus \{z\}; \mathbb{Z})`
+through excision. It does not depend on $`U`
+({forward}`TauCeti.HomologicalOrientation.localEval_eq`), it is $`0` at points that $`g` maps into
+$`A` ({forward}`TauCeti.HomologicalOrientation.localEval_of_mem`), and it is $`0` by convention at
+points without such a neighbourhood.
 
 The evaluation is the sum of the local evaluations
-(`TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`):
+({forward}`TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`):
 
-`⟨[c], g_*[N]⟩ = ∑_{z ∈ g⁻¹(X ∖ A)} o.localEval V c g z`.
+$`\langle [c], g_*[N] \rangle = \sum_{z \in g^{-1}(X \setminus A)} \operatorname{localEval}(o, V, c, g, z)`.
 
-The proof pulls `c` back along `g : (N, N ∖ g⁻¹(X ∖ A)) ⟶ (X, A)`, pairs it with the fundamental
-class of `N` along the finite set `g⁻¹(X ∖ A)`, which is the image of `[N]`
-(`TauCeti.HomologicalOrientation.singularHomologyπ_fundamentalClass`), and splits that class as the
-sum of the local orientations at the points of `g⁻¹(X ∖ A)`
-(`TauCeti.HomologicalOrientation.fundamentalClassOn_eq_sum_localOrientationAlong`).
+The proof pulls $`c` back along
+$`g : (N, N \setminus g^{-1}(X \setminus A)) \longrightarrow (X, A)`, pairs it with the fundamental
+class of $`N` along the finite set $`g^{-1}(X \setminus A)`, which is the image of $`[N]`
+({name}`TauCeti.HomologicalOrientation.singularHomologyπ_fundamentalClass`), and splits that class
+as the sum of the local orientations at the points of $`g^{-1}(X \setminus A)`
+({name}`TauCeti.HomologicalOrientation.fundamentalClassOn_eq_sum_localOrientationAlong`).
 
-For the Thom class of an oriented vector bundle `E` of rank `n` over `N`, a section `s` and
-`A = E₀`, the local evaluations are the local indices of `s`
-(`TauCeti.VectorBundleOrientation.sectionIndex`), and the formula is the Euler number as the sum
-of the local indices
-(`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`). For `c`
-the class of `(X, X ∖ f(B))` given by a class of the Thom pair through a tube around
-`f : B → X`, the formula evaluates the tubular extension
-(`TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval` in
-`TauCeti.Topology.VectorBundle.Thom.Tube.Intersection`); for a Thom class, the local evaluations
-are the terms one takes as the local intersection numbers of `g` with `f`.
+For the Thom class of an oriented vector bundle $`E` of rank $`n` over $`N`, a section $`s` and
+$`A = E_0`, the local evaluations are the local indices of $`s`
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.SectionIndex")}`TauCeti.VectorBundleOrientation.sectionIndex`),
+and the formula is the Euler number as the sum of the local indices
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.SectionIndex")}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`).
+For $`c` the class of $`(X, X \setminus f(B))` given by a class of the Thom pair through a tube
+around $`f : B \to X`, the formula evaluates the tubular extension
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Tube.Intersection")}`TauCeti.HomologicalOrientation.evalFundamentalClass_tubeExtension_eq_sum_localEval`
+in {module -checked}`TauCeti.Topology.VectorBundle.Thom.Tube.Intersection`); for a Thom class, the
+local evaluations are the terms one takes as the local intersection numbers of $`g` with $`f`.
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.localEval`: the local evaluation of a relative class along a map
-  at a point.
+* {forward}`TauCeti.HomologicalOrientation.localEval`: the local evaluation of a relative class
+  along a map at a point.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localEval_eq`: the local evaluation in any isolating open
+* {forward}`TauCeti.HomologicalOrientation.localEval_eq`: the local evaluation in any isolating open
   neighbourhood.
-* `TauCeti.HomologicalOrientation.localEval_of_mem`: the local evaluation vanishes at points
-  that `g` maps into `A`.
-* `TauCeti.HomologicalOrientation.localEval_neg` and
-  `TauCeti.HomologicalOrientation.localEval_neg_class`: reversing the orientation of `N` or
-  negating `c` negates the local evaluation.
-* `TauCeti.HomologicalOrientation.localEval_zero_class` and
-  `TauCeti.HomologicalOrientation.localEval_add_class`: the local evaluation is additive in `c`.
-* `TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`: the
-  evaluation on `g_*[N]` is the sum of the local evaluations over the finite set `g⁻¹(X ∖ A)`.
-* `TauCeti.HomologicalOrientation.evalFundamentalClass_id_singularCohomologyπ_compl_singleton`: a
-  class of `Hⁿ(N, N ∖ {z}; V)` is evaluated on `[N]` by its local evaluation at `z`.
+* {forward}`TauCeti.HomologicalOrientation.localEval_of_mem`: the local evaluation vanishes at
+  points that $`g` maps into $`A`.
+* {forward}`TauCeti.HomologicalOrientation.localEval_neg` and
+  {forward}`TauCeti.HomologicalOrientation.localEval_neg_class`: reversing the orientation of $`N`
+  or negating $`c` negates the local evaluation.
+* {forward}`TauCeti.HomologicalOrientation.localEval_zero_class` and
+  {forward}`TauCeti.HomologicalOrientation.localEval_add_class`: the local evaluation is additive in
+  $`c`.
+* {forward}`TauCeti.HomologicalOrientation.evalFundamentalClass_singularCohomologyπ_eq_sum_localEval`:
+  the evaluation on $`g_*[N]` is the sum of the local evaluations over the finite set
+  $`g^{-1}(X \setminus A)`.
+* {forward}`TauCeti.HomologicalOrientation.evalFundamentalClass_id_singularCohomologyπ_compl_singleton`:
+  a class of $`H^n(N, N \setminus \{z\}; V)` is evaluated on $`[N]` by its local evaluation at $`z`.
 
 ## Implementation notes
 
-The manifold and the target space live in `Type` and homology has the integral coefficients
-`ModuleCat.of ℤ (ULift ℤ)`, as for `TauCeti.HomologicalOrientation.fundamentalClass`; the values
-`V` are an arbitrary abelian group.
+The manifold and the target space live in {lean}`Type` and homology has the integral coefficients
+{lean}`ModuleCat.of ℤ (ULift ℤ)`, as for {name}`TauCeti.HomologicalOrientation.fundamentalClass`;
+the values $`V` are an arbitrary abelian group.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (fundamental classes along compact sets, Lemma 3.27).
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §11 (intersection numbers as sums of local intersection numbers).
 -/
 
@@ -91,8 +98,8 @@ noncomputable section
 
 open CategoryTheory Module Set
 
-/-- A map `g` sending an open set `U` into `A` except at `z` restricts to a map of pairs
-`(U, U ∖ {z}) ⟶ (X, A)`. -/
+/-- A map {lean}`g` sending an open set {lean}`U` into {lean}`A` except at {lean}`z` restricts to a
+map of pairs $`(U, U \setminus \{z\}) \to (X, A)`. -/
 theorem ContinuousMap.mapsTo_restrict_compl_singleton {N X : Type} [TopologicalSpace N]
     [TopologicalSpace X] (g : C(N, X)) {A : Set X} {z : N} {U : Set N} (hz : z ∈ U)
     (hUz : ∀ x ∈ U, g x ∉ A → x = z) :
@@ -109,8 +116,8 @@ variable {N E : Type} [TopologicalSpace N] [T2Space N] [NormedAddCommGroup E] [N
   (c : (TopPair.ofSubset (X := TopCat.of X) A).singularCohomology
     (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ V n) (g : C(N, X))
 
-/-- The pairing defining the local evaluation of `c` along `g` at `z`, in an open neighbourhood `U`
-of `z` that `g` maps into `A` except at `z`. -/
+/-- The pairing defining the local evaluation of {lean}`c` along {lean}`g` at {lean}`z`, in an open
+neighbourhood {lean}`U` of {lean}`z` that {lean}`g` maps into {lean}`A` except at {lean}`z`. -/
 private def evalOn {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U)
     (hUz : ∀ x ∈ U, g x ∉ A → x = z) : V :=
   ((TopPair.ofSubset ({⟨z, hz⟩}ᶜ : Set (TopCat.of U))).singularKronecker ℤ n
@@ -137,9 +144,11 @@ private theorem evalOn_of_subset {z : N} {U U' : Set N} (hU : IsOpen U) (hU' : I
   rw [TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _
     (g.mapsTo_restrict_compl_singleton hz fun x hx ↦ hUz x (hU'U hx)) rfl]
 
-/-- The local orientation at `z ∈ g⁻¹(X ∖ A)`, read through excision in an open neighbourhood `U`
-of `z` and pushed into `Hₙ(N, N ∖ g⁻¹(X ∖ A))`, paired with the pull-back of `c` along
-`g : (N, N ∖ g⁻¹(X ∖ A)) ⟶ (X, A)`, is the pairing defining the local evaluation at `z`. -/
+/-- The local orientation at $`z \in g^{-1}(X \setminus A)`, read through excision in an open
+neighbourhood {lean}`U` of {lean}`z` and pushed into $`H_n(N, N \setminus g^{-1}(X \setminus A))`,
+paired with the pull-back of {lean}`c` along
+$`g : (N, N \setminus g^{-1}(X \setminus A)) \longrightarrow (X, A)`, is the pairing defining the
+local evaluation at {lean}`z`. -/
 private theorem singularKronecker_localOrientationAlong
     (hgA : MapsTo (TopCat.ofHom g) ((g ⁻¹' Aᶜ)ᶜ : Set (TopCat.of N)) (A : Set (TopCat.of X)))
     {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U) (hUz : ∀ x ∈ U, g x ∉ A → x = z) :
@@ -158,28 +167,31 @@ private theorem singularKronecker_localOrientationAlong
       (g.mapsTo_restrict_compl_singleton hz hUz) rfl, evalOn]
 
 open Classical in
-/-- **The local evaluation of a relative class along a map.** Let `c ∈ Hⁿ(X, A; V)` and
-`g : N → X` for an oriented `n`-manifold `N`. If `z` has an open neighbourhood `U` that `g` maps
-into `A` except at `z`, then `g` restricts to a map of pairs `(U, U ∖ {z}) ⟶ (X, A)`, and the
-local evaluation of `c` along `g` at `z` is the Kronecker pairing of the pull-back of `c` along it
-with the local orientation `o z ∈ Hₙ(N, N ∖ {z}; ℤ)`, read in `Hₙ(U, U ∖ {z}; ℤ)` through excision.
-It does not depend on `U` (`TauCeti.HomologicalOrientation.localEval_eq`). At a point without such
-a neighbourhood it is `0` by convention. -/
+/-- *The local evaluation of a relative class along a map.* Let $`c \in H^n(X, A; V)` and
+$`g : N \to X` for an oriented {lean}`n`-manifold {lean}`N`. If {lean}`z` has an open neighbourhood
+$`U` that {lean}`g` maps into {lean}`A` except at {lean}`z`, then {lean}`g` restricts to a map of
+pairs $`(U, U \setminus \{z\}) \to (X, A)`, and the local evaluation of {lean}`c` along {lean}`g` at
+{lean}`z` is the Kronecker pairing of the pull-back of {lean}`c` along it with the local orientation
+$`o(z) \in H_n(N, N \setminus \{z\}; \mathbb{Z})`, read in $`H_n(U, U \setminus \{z\}; \mathbb{Z})`
+through excision. It does not depend on $`U`
+({forward}`TauCeti.HomologicalOrientation.localEval_eq`). At a point without such a neighbourhood it
+is $`0` by convention. -/
 def localEval (z : N) : V :=
   if h : ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z then
     evalOn o V c g h.choose_spec.1 h.choose_spec.2.1 h.choose_spec.2.2
   else 0
 
-/-- At a point without an open neighbourhood that `g` maps into `A` except at that point, the local
-evaluation is `0`. -/
+/-- At a point without an open neighbourhood that {lean}`g` maps into {lean}`A` except at that
+point, the local evaluation is $`0`. -/
 theorem localEval_of_not_isolated {z : N}
     (h : ¬ ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z) : o.localEval V c g z = 0 :=
   dite_eq_right h
 
-/-- **The local evaluation along any isolating neighbourhood.** For an open neighbourhood `U` of `z`
-that `g` maps into `A` except at `z`, the local evaluation of `c` along `g` at `z` is the Kronecker
-pairing of the pull-back of `c` along `g : (U, U ∖ {z}) ⟶ (X, A)` with the local orientation
-`o z`, read in `Hₙ(U, U ∖ {z}; ℤ)` through excision. -/
+/-- *The local evaluation along any isolating neighbourhood.* For an open neighbourhood {lean}`U` of
+{lean}`z` that {lean}`g` maps into {lean}`A` except at {lean}`z`, the local evaluation of {lean}`c`
+along {lean}`g` at {lean}`z` is the Kronecker pairing of the pull-back of {lean}`c` along
+$`g : (U, U \setminus \{z\}) \to (X, A)` with the local orientation {lean}`o z`, read in
+$`H_n(U, U \setminus \{z\}; \mathbb{Z})` through excision. -/
 theorem localEval_eq {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U)
     (hUz : ∀ x ∈ U, g x ∉ A → x = z) :
     o.localEval V c g z =
@@ -194,8 +206,8 @@ theorem localEval_eq {z : N} {U : Set N} (hU : IsOpen U) (hz : z ∈ U)
     inter_subset_left hU₀z, evalOn_of_subset o V c g hU (hU₀.inter hU) ⟨hz₀, hz⟩
     inter_subset_right hUz, evalOn]
 
-/-- **The local evaluation vanishes off the preimage**: at a point that `g` maps into `A`, the
-local evaluation is `0`. -/
+/-- *The local evaluation vanishes off the preimage*: at a point that {lean}`g` maps into {lean}`A`,
+the local evaluation is $`0`. -/
 theorem localEval_of_mem {z : N} (hz : g z ∈ A) : o.localEval V c g z = 0 := by
   by_cases hU : ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z
   · obtain ⟨U, hU, hzU, hUz⟩ := hU
@@ -217,7 +229,7 @@ theorem localEval_of_mem {z : N} (hz : g z ∈ A) : o.localEval V c g z = 0 := b
     simp
   · exact o.localEval_of_not_isolated V c g hU
 
-/-- **Reversing the orientation of the manifold negates the local evaluation.** -/
+/-- *Reversing the orientation of the manifold negates the local evaluation.* -/
 @[simp]
 theorem localEval_neg (z : N) : (-o).localEval V c g z = -o.localEval V c g z := by
   by_cases h : ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z
@@ -226,7 +238,7 @@ theorem localEval_neg (z : N) : (-o).localEval V c g z = -o.localEval V c g z :=
       LocalOrientation.coe_neg, map_neg, map_neg]
   · rw [localEval_of_not_isolated _ _ _ _ h, localEval_of_not_isolated _ _ _ _ h, neg_zero]
 
-/-- **Negating the class negates the local evaluation.** -/
+/-- *Negating the class negates the local evaluation.* -/
 @[simp]
 theorem localEval_neg_class (z : N) : o.localEval V (-c) g z = -o.localEval V c g z := by
   by_cases h : ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z
@@ -235,7 +247,7 @@ theorem localEval_neg_class (z : N) : o.localEval V (-c) g z = -o.localEval V c 
       ModuleCat.hom_neg, LinearMap.neg_apply]
   · rw [localEval_of_not_isolated _ _ _ _ h, localEval_of_not_isolated _ _ _ _ h, neg_zero]
 
-/-- **The local evaluation of the zero class is `0`.** -/
+/-- *The local evaluation of the zero class is $`0`.* -/
 @[simp]
 theorem localEval_zero_class (z : N) : o.localEval (A := A) V 0 g z = 0 := by
   by_cases h : ∃ U, IsOpen U ∧ z ∈ U ∧ ∀ x ∈ U, g x ∉ A → x = z
@@ -244,7 +256,7 @@ theorem localEval_zero_class (z : N) : o.localEval (A := A) V 0 g z = 0 := by
       LinearMap.zero_apply]
   · exact localEval_of_not_isolated _ _ _ _ h
 
-/-- **The local evaluation is additive in the class.** -/
+/-- *The local evaluation is additive in the class.* -/
 @[simp]
 theorem localEval_add_class
     (c' : (TopPair.ofSubset (X := TopCat.of X) A).singularCohomology
@@ -257,10 +269,11 @@ theorem localEval_add_class
   · rw [localEval_of_not_isolated _ _ _ _ h, localEval_of_not_isolated _ _ _ _ h,
       localEval_of_not_isolated _ _ _ _ h, add_zero]
 
-/-- **The evaluation on `g_*[N]` is the sum of the local evaluations.** Let `N` be a compact
-manifold of dimension `n` with orientation `o`, `g : N → X` continuous and `c ∈ Hⁿ(X, A; V)` a
-relative class. If `g⁻¹(X ∖ A)` is finite, then the image of `c` in `Hⁿ(X; V)`, evaluated on
-`g_*[N]`, is the sum over `z ∈ g⁻¹(X ∖ A)` of the local evaluations of `c` along `g` at `z`. -/
+/-- *The evaluation on $`g_*[N]` is the sum of the local evaluations.* Let {lean}`N` be a compact
+manifold of dimension {lean}`n` with orientation {lean}`o`, $`g : N \to X` continuous and
+$`c \in H^n(X, A; V)` a relative class. If $`g^{-1}(X \setminus A)` is finite, then the image of
+{lean}`c` in $`H^n(X; V)`, evaluated on $`g_*[N]`, is the sum over $`z \in g^{-1}(X \setminus A)` of
+the local evaluations of {lean}`c` along {lean}`g` at $`z`. -/
 theorem evalFundamentalClass_singularCohomologyπ_eq_sum_localEval [CompactSpace N]
     (hn : finrank ℝ E = n) (hZ : (g ⁻¹' Aᶜ).Finite) :
     o.evalFundamentalClass hn V g
@@ -297,9 +310,10 @@ theorem evalFundamentalClass_singularCohomologyπ_eq_sum_localEval [CompactSpace
   rw [localEval_eq o V c g (hU z) (hzU z) (hUz z)]
   exact singularKronecker_localOrientationAlong o V c g hgA _ _ _
 
-/-- **A class supported at one point is evaluated there.** For a compact oriented `n`-manifold `N`,
-a point `z` and a class `c ∈ Hⁿ(N, N ∖ {z}; V)`, the image of `c` in `Hⁿ(N; V)`, evaluated on the
-fundamental class `[N]`, is the local evaluation of `c` at `z`. -/
+/-- *A class supported at one point is evaluated there.* For a compact oriented {lean}`n`-manifold
+{lean}`N`, a point {lean}`z` and a class $`c \in H^n(N, N \setminus \{z\}; V)`, the image of
+{lean}`c` in $`H^n(N; V)`, evaluated on the fundamental class $`[N]`, is the local evaluation of
+{lean}`c` at {lean}`z`. -/
 theorem evalFundamentalClass_id_singularCohomologyπ_compl_singleton [CompactSpace N]
     (hn : finrank ℝ E = n) (z : N)
     (c : (TopPair.ofSubset (X := TopCat.of N) ({z}ᶜ : Set N)).singularCohomology

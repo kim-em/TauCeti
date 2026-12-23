@@ -7,21 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.CountableJoin
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.WeakContractibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak contractibility of the countable join
 
-An indexed join is weakly contractible when nonempty family members occur at infinitely many
-indices (`AlgebraicTopology/SimplicialComplex/Join/WeakContractibility.lean`).  This file
-specializes those facts to Milnor's countable join `universalGSpace`, whose family members are
-all nonempty as soon as `G` is.
+An indexed join is weakly contractible when nonempty family members occur at infinitely many indices
+({module}`TauCeti.AlgebraicTopology.SimplicialComplex.Join.WeakContractibility`). This file
+specializes those facts to Milnor's countable join {forward_lean (ns := TauCeti)}`universalGSpace`,
+whose family members are all nonempty as soon as $`G` is.
 
 ## Main results
 
-* `TauCeti.instSimplyConnectedSpaceUniversalGSpace`: simple connectedness of the countable join.
-* `TauCeti.subsingleton_homotopyGroup_universalGSpace`: all its positive-dimensional homotopy
-  groups vanish.
-* `ContinuousMap.nullhomotopic_to_universalGSpace`: every map from a compact space to it is
+* {forward}`TauCeti.instSimplyConnectedSpaceUniversalGSpace`: simple connectedness of the countable
+  join.
+* {forward}`TauCeti.subsingleton_homotopyGroup_universalGSpace`: all its positive-dimensional
+  homotopy groups vanish.
+* {forward}`ContinuousMap.nullhomotopic_to_universalGSpace`: every map from a compact space to it is
   nullhomotopic.
 -/
 

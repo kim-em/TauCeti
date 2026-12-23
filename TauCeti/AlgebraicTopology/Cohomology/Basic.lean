@@ -9,57 +9,66 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import TauCeti.Algebra.Category.ModuleCat.RatAddCircle
 public import TauCeti.Algebra.Homology.LinearYoneda
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular cochains and singular cohomology
 
-Let `C` be a `k`-linear abelian category with coproducts, and let `R` and `M` be objects of `C`.
-The singular cochain complex of a topological space `X` is obtained by applying the contravariant
-functor `Hom(-, M)` to the singular chain complex of `X` with coefficients in `R`: in degree `n`
-it is the `k`-module of morphisms `Cₙ(X; R) ⟶ M`, and its differential is precomposition with the
-singular boundary.  Its cohomology is the singular cohomology of `X`.  A continuous map
-`f : X ⟶ Y` induces a cochain map from the cochains of `Y` to those of `X`, precomposition with the
-chain map induced by `f`, so singular cohomology is a contravariant functor of the space.
+Let $`C` be a $`k`-linear abelian category with coproducts, and let $`R` and $`M` be objects of
+$`C`. The singular cochain complex of a topological space $`X` is obtained by applying the
+contravariant functor $`\operatorname{Hom}(-, M)` to the singular chain complex of $`X` with
+coefficients in $`R`: in degree $`n` it is the $`k`-module of morphisms
+$`C_n(X; R) \longrightarrow M`, and its differential is precomposition with the singular boundary.
+Its cohomology is the singular cohomology of $`X`. A continuous map $`f : X \longrightarrow Y`
+induces a cochain map from the cochains of $`Y` to those of $`X`, precomposition with the chain map
+induced by $`f`, so singular cohomology is a contravariant functor of the space.
 
-For the usual cohomology of `X` with coefficients in a module `M` over a commutative ring `k`,
-take `C := ModuleCat k` and `R := k`: then `Cₙ(X; k)` is the free `k`-module on the singular
-`n`-simplices, and a cochain is a `k`-valued, respectively `M`-valued, function on them.
+For the usual cohomology of $`X` with coefficients in a module $`M` over a commutative ring $`k`,
+take $`C := \operatorname{ModuleCat}(k)` and $`R := k`: then $`C_n(X; k)` is the free $`k`-module on
+the singular $`n`-simplices, and a cochain is a $`k`-valued, respectively $`M`-valued, function on
+them.
 
 ## Main declarations
 
-* `SSet.cochainComplexMap`: the cochain map induced by a map of simplicial sets.
-* `TopCat.singularCochainComplex`: the singular cochain complex of a space.
-* `TopCat.singularCochainComplexMap`: the cochain map induced by a continuous map, that of its
-  singular simplicial map.
-* `TopCat.singularCohomology` and `TopCat.singularCohomologyMap`: singular cohomology and the
-  maps induced on it by continuous maps, with `TauCeti.singularCohomologyFunctor` the resulting
-  functor `TopCatᵒᵖ ⥤ ModuleCat k`.
-* `TopCat.bijective_smul_singularCohomology`: multiplication by a scalar `r` on `Hⁿ(X; R, M)` is
-  bijective when `r • 𝟙 M` is an isomorphism, and
-  `TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology`: so `Hⁿ(X; R, M)` has no torsion when
-  every positive integer acts invertibly on `M`, with
-  `TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology_rat` the instance `M = ℚ`. These are the
-  singular cases of `ChainComplex.bijective_smul_homology_linearYonedaObj` and
-  `ChainComplex.eq_zero_of_isOfFinAddOrder_homology_linearYonedaObj`.
-* `TopCat.singularCohomologyChainCoefficientMap` and `TopCat.singularCohomologyChainCoefficientIso`:
-  the change of chain coefficients on singular cohomology, contravariantly functorial in the
-  coefficient morphism and natural in the space
-  (`TopCat.singularCohomologyChainCoefficientMap_naturality`).
-* `TopCat.singularCohomologyValueMap` and `TopCat.singularCohomologyValueIso`: the covariant
-  change of cochain values on singular cohomology, postcomposition of cochains with a morphism
-  `g : M ⟶ M'`, covariantly functorial in `g` and natural in the space
-  (`TopCat.singularCohomologyValueMap_naturality`). Along `TauCeti.uliftIntIso : ULift ℤ ≅ ℤ` it
-  carries classes with values in `ULift ℤ`, such as Euler and Chern classes, to integral cohomology
-  `TopCat.integralCohomology`.
-* `SSet.constCochain`: the constant `0`-cochain with value `e : R ⟶ M` on every
-  vertex of a simplicial set. `TopCat.constSingularCocycle` is the cocycle it defines
-  for a space `X`. For `e` the unit of a ring of coefficients, its class is the unit of the
-  cup product. Its class is preserved by pull-back along continuous maps
-  (`TopCat.singularCohomologyMap_homologyπ_constSingularCocycle`).
+* {forward}`SSet.cochainComplexMap`: the cochain map induced by a map of simplicial sets.
+* {forward}`TopCat.singularCochainComplex`: the singular cochain complex of a space.
+* {forward}`TopCat.singularCochainComplexMap`: the cochain map induced by a continuous map, that of
+  its singular simplicial map.
+* {forward}`TopCat.singularCohomology` and {forward}`TopCat.singularCohomologyMap`: singular
+  cohomology and the maps induced on it by continuous maps, with
+  {forward}`TauCeti.singularCohomologyFunctor` the resulting functor
+  $`\operatorname{TopCat}^{\mathrm{op}} \longrightarrow \operatorname{ModuleCat}(k)`.
+* {forward}`TopCat.bijective_smul_singularCohomology`: multiplication by a scalar $`r` on
+  $`H^n(X; R, M)` is bijective when $`r \cdot 𝟙 M` is an isomorphism, and
+  {forward}`TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology`: so $`H^n(X; R, M)` has no torsion
+  when every positive integer acts invertibly on $`M`, with
+  {forward}`TopCat.eq_zero_of_isOfFinAddOrder_singularCohomology_rat` the instance
+  $`M = \mathbb{Q}`. These are the singular cases of
+  {name}`ChainComplex.bijective_smul_homology_linearYonedaObj` and
+  {name}`ChainComplex.eq_zero_of_isOfFinAddOrder_homology_linearYonedaObj`.
+* {forward}`TopCat.singularCohomologyChainCoefficientMap` and
+  {forward}`TopCat.singularCohomologyChainCoefficientIso`: the change of chain coefficients on
+  singular cohomology, contravariantly functorial in the coefficient morphism and natural in the
+  space ({forward}`TopCat.singularCohomologyChainCoefficientMap_naturality`).
+* {forward}`TopCat.singularCohomologyValueMap` and {forward}`TopCat.singularCohomologyValueIso`: the
+  covariant change of cochain values on singular cohomology, postcomposition of cochains with a
+  morphism $`g : M \longrightarrow M'`, covariantly functorial in $`g` and natural in the space
+  ({forward}`TopCat.singularCohomologyValueMap_naturality`). Along
+  {name (scope := "TauCeti.AlgebraicTopology.Singular.Coefficients.ULift")}`TauCeti.uliftIntIso`,
+  the isomorphism {lean}`ModuleCat.of ℤ (ULift.{0} ℤ) ≅ ModuleCat.of ℤ ℤ`, it carries classes
+  with values in {lean}`ULift ℤ`, such as Euler and Chern classes, to integral cohomology
+  {name (scope := "TauCeti.AlgebraicTopology.Cohomology.IntegralCup")}`TopCat.integralCohomology`.
+* {forward}`SSet.constCochain`: the constant $`0`-cochain with value $`e : R \longrightarrow M` on
+  every vertex of a simplicial set. {forward}`TopCat.constSingularCocycle` is the cocycle it defines
+  for a space $`X`. For $`e` the unit of a ring of coefficients, its class is the unit of the cup
+  product. Its class is preserved by pull-back along continuous maps
+  ({forward}`TopCat.singularCohomologyMap_homologyπ_constSingularCocycle`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1.
 -/
 
@@ -76,14 +85,16 @@ namespace SSet
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
   {R : C} {k : Type*} [Ring k] [Linear k C] {M : C}
 
-/-- The map of cochain complexes `Hom(C(Y; R), M) ⟶ Hom(C(X; R), M)` induced by a map
-`f : X ⟶ Y` of simplicial sets: precomposition with the chain map induced by `f`. -/
+/-- The map of cochain complexes
+$`\operatorname{Hom}(C(Y; R), M) \longrightarrow \operatorname{Hom}(C(X; R), M)` induced by a map
+$`f : X \longrightarrow Y` of simplicial sets: precomposition with the chain map induced by
+{lean}`f`. -/
 abbrev cochainComplexMap {X Y : SSet.{w}} (f : X ⟶ Y) :
     (Y.chainComplex R).linearYonedaObj k M ⟶ (X.chainComplex R).linearYonedaObj k M :=
   (TauCeti.ChainComplex.linearYonedaFunctor k M).map (chainComplexMap f R).op
 
-/-- The degree-`n` component of the cochain map induced by `f` acts by precomposition with the
-degree-`n` component of the induced chain map. -/
+/-- The degree-{lean}`n` component of the cochain map induced by {lean}`f` acts by precomposition
+with the degree-{lean}`n` component of the induced chain map. -/
 @[simp]
 lemma cochainComplexMap_f_apply {X Y : SSet.{w}} (f : X ⟶ Y) (n : ℕ)
     (g : ((Y.chainComplex R).linearYonedaObj k M).X n) :
@@ -109,21 +120,22 @@ namespace TopCat
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
   (R : C) (k : Type*) [Ring k] [Linear k C] (M : C)
 
-/-- The singular cochain complex of a space `X`: in degree `n`, the `k`-module of morphisms from
-the singular `n`-chains of `X` with coefficients in `R` to `M`. -/
+/-- The singular cochain complex of a space {lean}`X`: in degree $`n`, the {lean}`k`-module of
+morphisms from the singular $`n`-chains of {lean}`X` with coefficients in {lean}`R` to {lean}`M`. -/
 abbrev singularCochainComplex (X : TopCat.{w}) : CochainComplex (ModuleCat.{v} k) ℕ :=
   ((toSSet.obj X).chainComplex R).linearYonedaObj k M
 
 variable {R k M}
 
-/-- The cochain map on singular cochains induced by a continuous map `f : X ⟶ Y`: the cochain map
-induced by its singular simplicial map, precomposition with the chain map induced by `f`. -/
+/-- The cochain map on singular cochains induced by a continuous map $`f : X \longrightarrow Y`: the
+cochain map induced by its singular simplicial map, precomposition with the chain map induced by
+{lean}`f`. -/
 abbrev singularCochainComplexMap {X Y : TopCat.{w}} (f : X ⟶ Y) :
     Y.singularCochainComplex R k M ⟶ X.singularCochainComplex R k M :=
   SSet.cochainComplexMap (toSSet.map f)
 
-/-- The degree-`n` component of the cochain map induced by `f` acts by precomposition with the
-degree-`n` component of the induced singular chain map. -/
+/-- The degree-{lean}`n` component of the cochain map induced by {lean}`f` acts by precomposition
+with the degree-{lean}`n` component of the induced singular chain map. -/
 @[simp]
 lemma singularCochainComplexMap_f_apply {X Y : TopCat.{w}} (f : X ⟶ Y) (n : ℕ)
     (g : (Y.singularCochainComplex R k M).X n) :
@@ -145,14 +157,14 @@ lemma singularCochainComplexMap_comp {X Y Z : TopCat.{w}} (f : X ⟶ Y) (g : Y �
 
 variable (R k M)
 
-/-- The singular cohomology of a space `X` in degree `n`: the cohomology of the complex of
-morphisms from the singular chains of `X` with coefficients in `R` to `M`. -/
+/-- The singular cohomology of a space {lean}`X` in degree {lean}`n`: the cohomology of the complex
+of morphisms from the singular chains of {lean}`X` with coefficients in {lean}`R` to {lean}`M`. -/
 protected abbrev singularCohomology (X : TopCat.{w}) (n : ℕ) : ModuleCat.{v} k :=
   (X.singularCochainComplex R k M).homology n
 
 variable {R k M}
 
-/-- The map on singular cohomology induced by a continuous map `f : X ⟶ Y`. -/
+/-- The map on singular cohomology induced by a continuous map $`f : X \longrightarrow Y`. -/
 protected abbrev singularCohomologyMap {X Y : TopCat.{w}} (f : X ⟶ Y) (n : ℕ) :
     Y.singularCohomology R k M n ⟶ X.singularCohomology R k M n :=
   HomologicalComplex.homologyMap (singularCochainComplexMap f) n
@@ -175,7 +187,7 @@ instance isIso_singularCohomologyMap_of_isIso {X Y : TopCat.{w}} (f : X ⟶ Y) [
   ⟨TopCat.singularCohomologyMap (inv f) n, by
     simp [← singularCohomologyMap_comp]⟩
 
-/-- Pulling back along `f` commutes with reading a class in an equal degree. -/
+/-- Pulling back along {lean}`f` commutes with reading a class in an equal degree. -/
 lemma singularCohomologyMap_cast {X Y : TopCat.{w}} (f : X ⟶ Y) {n m : ℕ} (h : n = m)
     (a : Y.singularCohomology R k M n) :
     TopCat.singularCohomologyMap f m (h ▸ a) = h ▸ TopCat.singularCohomologyMap f n a := by
@@ -191,9 +203,9 @@ lemma singularCohomology_cast_eq_zero_iff {X : TopCat.{w}} {n m : ℕ} (h : n = 
 
 omit [Linear k C] in
 variable (R M) in
-/-- Singular cohomology does not depend on how the `k`-linear structure of `C` is presented: along
-an equality `L₁ = L₂` of `k`-linear structures, the identification `eqToHom` of the two cohomology
-modules commutes with the maps induced by continuous maps. -/
+/-- Singular cohomology does not depend on how the {lean}`k`-linear structure of {lean}`C` is
+presented: along an equality $`L_1 = L_2` of {lean}`k`-linear structures, the identification
+{name}`eqToHom` of the two cohomology modules commutes with the maps induced by continuous maps. -/
 @[elementwise]
 lemma singularCohomologyMap_comp_eqToHom (L₁ L₂ : Linear k C) (h : L₁ = L₂) {X Y : TopCat.{w}}
     (f : X ⟶ Y) (n : ℕ) :
@@ -213,8 +225,8 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
   (R : C) (k : Type*) [Ring k] [Linear k C] (M : C)
 
-/-- Singular cohomology in degree `n` as a contravariant functor from topological spaces to
-`k`-modules. -/
+/-- Singular cohomology in degree {lean}`n` as a contravariant functor from topological spaces to
+{lean}`k`-modules. -/
 -- `@[expose]` is mandated by the module system: without it `map` cannot be characterised at
 -- all, since the statement that `map f` is `singularCohomologyMap f.unop n` only typechecks once
 -- `obj` unfolds, and an exported statement may unfold only exposed definitions.
@@ -233,25 +245,26 @@ section Scalar
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R : C}
   {k : Type*} [CommRing k] [Linear k C] {M : C}
 
-/-- **A scalar acting invertibly on the coefficients acts invertibly on cohomology.** If `r • 𝟙 M`
-is an isomorphism of the coefficient object, then multiplication by `r` on `Hⁿ(X; R, M)` is
-bijective: it is the map induced by `r • 𝟙 M`. -/
+/-- *A scalar acting invertibly on the coefficients acts invertibly on cohomology.* If
+$`r \cdot 𝟙 M` is an isomorphism of the coefficient object, then multiplication by {lean}`r` on
+$`H^n(X; R, M)` is bijective: it is the map induced by $`r \cdot 𝟙 M`. -/
 theorem bijective_smul_singularCohomology (X : TopCat.{w}) (n : ℕ) {r : k}
     (hr : IsIso (r • 𝟙 M)) :
     Function.Bijective (fun x : X.singularCohomology R k M n ↦ r • x) :=
   ((toSSet.obj X).chainComplex R).bijective_smul_homology_linearYonedaObj n hr
 
-/-- **Cohomology with uniquely divisible coefficients has no torsion.** If multiplication by every
-positive integer is an automorphism of the coefficient object `M` (for instance `M = ℚ`, by
-`ModuleCat.isIso_zsmul_id_rat`), then every class of finite additive order in `Hⁿ(X; R, M)`
-vanishes. -/
+/-- *Cohomology with uniquely divisible coefficients has no torsion.* If multiplication by every
+positive integer is an automorphism of the coefficient object {lean}`M` (for instance
+$`M = \mathbb{Q}`, by {name}`ModuleCat.isIso_zsmul_id_rat`), then every class of finite additive
+order in $`H^n(X; R, M)` vanishes. -/
 theorem eq_zero_of_isOfFinAddOrder_singularCohomology
     (hM : ∀ m : ℕ, m ≠ 0 → IsIso ((m : k) • 𝟙 M)) (X : TopCat.{w}) {n : ℕ}
     {x : X.singularCohomology R k M n} (hx : IsOfFinAddOrder x) : x = 0 :=
   ((toSSet.obj X).chainComplex R).eq_zero_of_isOfFinAddOrder_homology_linearYonedaObj hM hx
 
-/-- **Rational cohomology has no torsion**: a class of finite additive order in `Hⁿ(X; R, ℚ)` is
-zero, since multiplication by a nonzero integer is an automorphism of `ℚ`. -/
+/-- *Rational cohomology has no torsion*: a class of finite additive order in
+$`H^n(X; R, \mathbb{Q})` is zero, since multiplication by a nonzero integer is an automorphism of
+$`\mathbb{Q}`. -/
 theorem eq_zero_of_isOfFinAddOrder_singularCohomology_rat {X : TopCat.{0}}
     {R : ModuleCat.{0} ℤ} {n : ℕ} {x : X.singularCohomology R ℤ (ModuleCat.of ℤ ℚ) n}
     (hx : IsOfFinAddOrder x) : x = 0 :=
@@ -264,8 +277,9 @@ section ChainCoefficients
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R R' R'' : C}
 
-/-- The map `Hⁿ(X; R, M) ⟶ Hⁿ(X; R', M)` induced by a morphism `f : R' ⟶ R` of chain coefficients:
-precomposition with the induced map of singular chains `C(X; R') ⟶ C(X; R)`. -/
+/-- The map $`H^n(X; R, M) \longrightarrow H^n(X; R', M)` induced by a morphism
+$`f : R' \longrightarrow R` of chain coefficients: precomposition with the induced map of singular
+chains $`C(X; R') \longrightarrow C(X; R)`. -/
 abbrev singularCohomologyChainCoefficientMap (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C]
     (M : C) (f : R' ⟶ R) (n : ℕ) :
     X.singularCohomology R k M n ⟶ X.singularCohomology R' k M n :=
@@ -302,8 +316,8 @@ lemma singularCohomologyChainCoefficientMap_naturality {X Y : TopCat.{w}} (g : X
     ((congrArg (HomologicalComplex.homologyMap · n) h.symm).trans
       (HomologicalComplex.homologyMap_comp _ _ _))
 
-/-- The isomorphism `Hⁿ(X; R, M) ≅ Hⁿ(X; R', M)` induced by an isomorphism `e : R' ≅ R` of chain
-coefficients, with underlying map `TopCat.singularCohomologyChainCoefficientMap`. -/
+/-- The isomorphism $`H^n(X; R, M) \cong H^n(X; R', M)` induced by an isomorphism $`e : R' \cong R`
+of chain coefficients, with underlying map {name}`TopCat.singularCohomologyChainCoefficientMap`. -/
 def singularCohomologyChainCoefficientIso (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C]
     (M : C) (e : R' ≅ R) (n : ℕ) :
     X.singularCohomology R k M n ≅ X.singularCohomology R' k M n :=
@@ -325,9 +339,10 @@ lemma singularCohomologyChainCoefficientIso_inv (X : TopCat.{w}) (k : Type*) [Ri
       X.singularCohomologyChainCoefficientMap k M e.inv n :=
   (rfl)
 
-/-- The change of chain coefficients does not depend on how the `k`-linear structure of `C` is
-presented: along an equality `L₁ = L₂` of `k`-linear structures, the identification `eqToHom` of
-the two cohomology modules commutes with `TopCat.singularCohomologyChainCoefficientMap`. -/
+/-- The change of chain coefficients does not depend on how the {lean}`k`-linear structure of
+{lean}`C` is presented: along an equality $`L_1 = L_2` of {lean}`k`-linear structures, the
+identification {name}`eqToHom` of the two cohomology modules commutes with
+{name}`TopCat.singularCohomologyChainCoefficientMap`. -/
 @[reassoc]
 lemma singularCohomologyChainCoefficientMap_comp_eqToHom (X : TopCat.{w}) (k : Type*) [Ring k]
     (L₁ L₂ : Linear k C) (h : L₁ = L₂) (M : C) (f : R' ⟶ R) (n : ℕ) :
@@ -346,8 +361,9 @@ section ValueCoefficients
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R M M' M'' : C}
 
-/-- The map `Hⁿ(X; R, M) ⟶ Hⁿ(X; R, M')` induced by a morphism `g : M ⟶ M'` of cochain values:
-postcomposition of singular cochains with `g`. -/
+/-- The map $`H^n(X; R, M) \longrightarrow H^n(X; R, M')` induced by a morphism
+$`g : M \longrightarrow M'` of cochain values: postcomposition of singular cochains with {lean}`g`.
+-/
 abbrev singularCohomologyValueMap (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C]
     (g : M ⟶ M') (n : ℕ) :
     X.singularCohomology R k M n ⟶ X.singularCohomology R k M' n :=
@@ -388,8 +404,8 @@ lemma singularCohomologyValueMap_singularCohomologyMap_apply {X Y : TopCat.{w}} 
       TopCat.singularCohomologyMap f n (Y.singularCohomologyValueMap k g n c) :=
   ConcreteCategory.congr_hom (singularCohomologyValueMap_naturality f k g n) c
 
-/-- The isomorphism `Hⁿ(X; R, M) ≅ Hⁿ(X; R, M')` induced by an isomorphism `e : M ≅ M'` of cochain
-values, with underlying map `TopCat.singularCohomologyValueMap`. -/
+/-- The isomorphism $`H^n(X; R, M) \cong H^n(X; R, M')` induced by an isomorphism $`e : M \cong M'`
+of cochain values, with underlying map {name}`TopCat.singularCohomologyValueMap`. -/
 def singularCohomologyValueIso (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C] (e : M ≅ M')
     (n : ℕ) : X.singularCohomology R k M n ≅ X.singularCohomology R k M' n :=
   (HomologicalComplex.homologyFunctor _ _ n).mapIso
@@ -417,19 +433,20 @@ section ConstCochain
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] {R M : C}
 
-/-- The `0`-cochain of a simplicial set `K` which takes the value `e : R ⟶ M` on every vertex. -/
+/-- The $`0`-cochain of a simplicial set {lean}`K` which takes the value $`e : R \longrightarrow M`
+on every vertex. -/
 def constCochain (K : SSet.{w}) (e : R ⟶ M) :
     (K.chainComplex R).X 0 ⟶ M :=
   Cofan.IsColimit.desc (K.isColimitChainComplexXCofan R 0) fun _ ↦ e
 
-/-- The constant `0`-cochain with value `e` takes the value `e` on every vertex. -/
+/-- The constant $`0`-cochain with value {lean}`e` takes the value {lean}`e` on every vertex. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_constCochain (K : SSet.{w}) (e : R ⟶ M)
     (x : K _⦋0⦌) :
     K.ιChainComplex x ≫ K.constCochain e = e :=
   Cofan.IsColimit.fac _ _ x
 
-/-- The constant `0`-cochain is a cocycle: it takes the same value at both ends of an edge. -/
+/-- The constant $`0`-cochain is a cocycle: it takes the same value at both ends of an edge. -/
 @[reassoc (attr := simp)]
 lemma d_comp_constCochain (K : SSet.{w}) (e : R ⟶ M) :
     (K.chainComplex R).d 1 0 ≫ K.constCochain e = 0 := by
@@ -444,7 +461,7 @@ namespace TopCat
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R M : C}
 
-/-- The constant `0`-cochain `(toSSet.obj X).constCochain e`, as a cocycle. -/
+/-- The constant $`0`-cochain {lean}`(toSSet.obj X).constCochain e`, as a cocycle. -/
 def constSingularCocycle (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C] (e : R ⟶ M) :
     (X.singularCochainComplex R k M).cycles 0 :=
   (X.singularCochainComplex R k M).moduleCatCyclesMk ((toSSet.obj X).constCochain e) 1
@@ -452,7 +469,7 @@ def constSingularCocycle (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C] (e :
     ((TauCeti.ChainComplex.linearYonedaObj_d_apply 0 1 _).trans
       ((toSSet.obj X).d_comp_constCochain e))
 
-/-- The constant `0`-cocycle has underlying cochain the constant `0`-cochain. -/
+/-- The constant $`0`-cocycle has underlying cochain the constant $`0`-cochain. -/
 @[simp]
 lemma iCycles_constSingularCocycle (X : TopCat.{w}) (k : Type*) [Ring k] [Linear k C]
     (e : R ⟶ M) :
@@ -461,8 +478,8 @@ lemma iCycles_constSingularCocycle (X : TopCat.{w}) (k : Type*) [Ring k] [Linear
       (toSSet.obj X).constCochain e :=
   HomologicalComplex.iCycles_moduleCatCyclesMk _ _ _ _ _ _
 
-/-- Pulling back the class of a constant `0`-cocycle along a continuous map gives the class of the
-constant `0`-cocycle with the same value. -/
+/-- Pulling back the class of a constant $`0`-cocycle along a continuous map gives the class of the
+constant $`0`-cocycle with the same value. -/
 @[simp]
 lemma singularCohomologyMap_homologyπ_constSingularCocycle {X Y : TopCat.{w}} (f : X ⟶ Y)
     (k : Type*) [Ring k] [Linear k C] (e : R ⟶ M) :

@@ -12,59 +12,69 @@ public import TauCeti.AlgebraicTopology.Cohomology.GradedCommutativity
 public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated cup products of classes of degree one
 
-Let `k` be a commutative ring and write `Hⁿ(X)` for the singular cohomology of a space `X` with
-coefficients in `k`, with the cup product along `k ≅ k ⊗ k`. The iterated cup product
-`a₀ ⌣ (a₁ ⌣ (⋯ ⌣ aₙ₋₁))` of `n` classes of degree one, with the unit class as the empty product,
-is a multilinear map `H¹(X)ⁿ → Hⁿ(X)` (`TopCat.singularCupMultilinear`), natural in `X`
-(`TopCat.singularCohomologyMap_singularCupMultilinear`).
+Let $`k` be a commutative ring and write $`H^n(X)` for the singular cohomology of a space $`X` with
+coefficients in $`k`, with the cup product along $`k \cong k \otimes k`. The iterated cup product
+$`a_0 \smile (a_1 \smile (\cdots \smile a_{n-1}))` of $`n` classes of degree one, with the unit
+class as the empty product, is a multilinear map $`H^1(X)^n \to H^n(X)`
+({forward}`TopCat.singularCupMultilinear`), natural in $`X`
+({forward}`TopCat.singularCohomologyMap_singularCupMultilinear`).
 
 When the cup square of every class of degree one vanishes, this map is alternating: graded
-commutativity gives `b ⌣ (a ⌣ c) = -(a ⌣ (b ⌣ c))` for `a` and `b` of degree one, so a repeated
-factor can be moved next to its twin, where it squares to zero. It then induces a linear map
-`⋀ⁿ H¹(X) → Hⁿ(X)` (`TopCat.singularCupExteriorPower`), sending `a₀ ∧ ⋯ ∧ aₙ₋₁` to the iterated
-cup product. Graded commutativity alone only shows that the square of a class of degree one has
-order two, and over `ℤ / 2` the square of the generator of `H¹(ℝP²)` is nonzero, so the
-vanishing of the squares is a hypothesis. It holds on a torus with integer coefficients, where
-each map `⋀ⁿ H¹ → Hⁿ` is bijective (`AddCircle.bijective_singularCupExteriorPower_pi`).
+commutativity gives $`b \smile (a \smile c) = -(a \smile (b \smile c))` for $`a` and $`b` of degree
+one, so a repeated factor can be moved next to its twin, where it squares to zero. It then induces a
+linear map $`\bigwedge^n H^1(X) \to H^n(X)` ({forward}`TopCat.singularCupExteriorPower`), sending
+$`a_0 \land \cdots \land a_{n-1}` to the iterated cup product. Graded commutativity alone only shows
+that the square of a class of degree one has order two, and over $`\mathbb{Z} / 2` the square of the
+generator of $`H^1(\mathbb{R}P^2)` is nonzero, so the vanishing of the squares is a hypothesis. It
+holds on a torus with integer coefficients, where each map $`\bigwedge^n H^1 \to H^n` is bijective
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.AddCircle.Pi")}`AddCircle.bijective_singularCupExteriorPower_pi`).
 
-These maps are multiplicative: for `x ∈ ⋀ᵖ H¹(X)` and `y ∈ ⋀^q H¹(X)`, the wedge product
-`x ∧ y ∈ ⋀ᵖ⁺^q H¹(X)` goes to the cup product of the images of `x` and `y`
-(`TopCat.singularCupExteriorPower_wedge`). For `x = a₀ ∧ ⋯ ∧ aₚ₋₁` this is the associativity of
-the cup product, by induction on `p` from the case of a single vector
-(`TopCat.singularCupExteriorPower_ι_mul`), and both sides are linear in `x`.
+These maps are multiplicative: for $`x \in \bigwedge^p H^1(X)` and $`y \in \bigwedge^q H^1(X)`, the
+wedge product $`x \land y \in \bigwedge^{p+q} H^1(X)` goes to the cup product of the images of $`x`
+and $`y` ({forward}`TopCat.singularCupExteriorPower_wedge`). For
+$`x = a_0 \land \cdots \land a_{p-1}` this is the associativity of the cup product, by induction on
+$`p` from the case of a single vector ({forward}`TopCat.singularCupExteriorPower_ι_mul`), and both
+sides are linear in $`x`.
 
 ## Main definitions
 
-* `TopCat.singularCupMultilinear`: the iterated cup product of classes of degree one.
-* `TopCat.singularCupAlternatingMap`: the same, as an alternating map, when the squares of the
-  classes of degree one vanish.
-* `TopCat.singularCupExteriorPower`: the induced map `⋀ⁿ H¹(X) → Hⁿ(X)`.
+* {forward}`TopCat.singularCupMultilinear`: the iterated cup product of classes of degree one.
+* {forward}`TopCat.singularCupAlternatingMap`: the same, as an alternating map, when the squares of
+  the classes of degree one vanish.
+* {forward}`TopCat.singularCupExteriorPower`: the induced map $`\bigwedge^n H^1(X) \to H^n(X)`.
 
 ## Main results
 
-* `TopCat.singularCohomologyMap_singularCupMultilinear`: naturality of the iterated cup product.
-* `TopCat.singularCohomologyMap_mem_span_range_singularCupMultilinear`,
-  `TopCat.singularCup_mem_span_range_singularCupMultilinear`: pullbacks, and cup products with a
-  class of degree one, preserve the span of the iterated cup products.
-* `TopCat.singularCupExteriorPower_ιMulti`: the exterior power map sends `a₀ ∧ ⋯ ∧ aₙ₋₁` to the
-  iterated cup product.
-* `TopCat.range_singularCupExteriorPower`: its range is the span of the iterated cup products.
-* `TopCat.singularCupExteriorPower_ι_mul`, `TopCat.singularCupExteriorPower_wedge`: the exterior
-  power maps send the wedge product to the cup product.
-* `TopCat.singularCohomologyMap_eq_det_smul_of_surjective`: when cup squares of classes of degree
-  one vanish, `H¹(X)` is free of rank `n` and the iterated cup products of `n` classes of degree
-  one span `Hⁿ(X)`, a self-map of `X` acts on `Hⁿ(X)` by its determinant on `H¹(X)`.
-* `TopCat.integralCohomologyEquiv_integralCupProd`: for integral cohomology in the convention of
-  `TopCat.integralCohomology`, the iterated cup product `TopCat.integralCupProd` is this one, read
-  in unit coefficients through `TopCat.integralCohomologyEquiv`.
+* {forward}`TopCat.singularCohomologyMap_singularCupMultilinear`: naturality of the iterated cup
+  product.
+* {forward}`TopCat.singularCohomologyMap_mem_span_range_singularCupMultilinear`,
+  {forward}`TopCat.singularCup_mem_span_range_singularCupMultilinear`: pullbacks, and cup products
+  with a class of degree one, preserve the span of the iterated cup products.
+* {forward}`TopCat.singularCupExteriorPower_ιMulti`: the exterior power map sends
+  $`a_0 \land \cdots \land a_{n-1}` to the iterated cup product.
+* {forward}`TopCat.range_singularCupExteriorPower`: its range is the span of the iterated cup
+  products.
+* {forward}`TopCat.singularCupExteriorPower_ι_mul`,
+  {forward}`TopCat.singularCupExteriorPower_wedge`: the exterior power maps send the wedge product
+  to the cup product.
+* {forward}`TopCat.singularCohomologyMap_eq_det_smul_of_surjective`: when cup squares of classes of
+  degree one vanish, $`H^1(X)` is free of rank $`n` and the iterated cup products of $`n` classes of
+  degree one span $`H^n(X)`, a self-map of $`X` acts on $`H^n(X)` by its determinant on $`H^1(X)`.
+* {forward}`TopCat.integralCohomologyEquiv_integralCupProd`: for integral cohomology in the
+  convention of {name}`TopCat.integralCohomology`, the iterated cup product
+  {name}`TopCat.integralCupProd` is this one, read in unit coefficients through
+  {name}`TopCat.integralCohomologyEquiv`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, Theorem 3.11 (graded commutativity) and Example 3.16 (the exterior algebra of a
   torus).
 -/
@@ -84,8 +94,8 @@ variable {k : Type w} [CommRing k] (X : TopCat.{w})
 section Multilinear
 
 variable (k) in
-/-- The iterated cup product `a₀ ⌣ (a₁ ⌣ (⋯ ⌣ aₙ₋₁))` of `n` classes of degree one, a
-multilinear map `H¹(X)ⁿ → Hⁿ(X)`; the empty product is the unit class. -/
+/-- The iterated cup product $`a_0 \smile (a_1 \smile (\cdots \smile a_{n-1}))` of {lean}`n` classes
+of degree one, a multilinear map $`H^1(X)^n \to H^n(X)`; the empty product is the unit class. -/
 def singularCupMultilinear : (n : ℕ) → MultilinearMap (RingHom.id k)
     (fun _ : Fin n ↦ X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n)
@@ -104,7 +114,7 @@ theorem singularCupMultilinear_zero_apply
     X.singularCupMultilinear k 0 v = X.singularCohomologyZeroOne :=
   (rfl)
 
-/-- The iterated cup product of `n + 1` classes is the cup product of the first one with the
+/-- The iterated cup product of $`n + 1` classes is the cup product of the first one with the
 iterated cup product of the others. -/
 theorem singularCupMultilinear_succ_apply (n : ℕ)
     (v : Fin (n + 1) → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
@@ -121,8 +131,8 @@ theorem singularCupMultilinear_one_apply
   rw [singularCupMultilinear_succ_apply, singularCupMultilinear_zero_apply]
   exact X.singularCup_singularCohomologyZeroOne_right _ (v 0)
 
-/-- **Naturality of the iterated cup product**: pulling back an iterated cup product along a
-continuous map `f` is the iterated cup product of the pulled-back classes. -/
+/-- *Naturality of the iterated cup product*: pulling back an iterated cup product along a
+continuous map {lean}`f` is the iterated cup product of the pulled-back classes. -/
 theorem singularCohomologyMap_singularCupMultilinear {Y : TopCat.{w}} (f : Y ⟶ X) (n : ℕ)
     (v : Fin n → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) :
     TopCat.singularCohomologyMap f n (X.singularCupMultilinear k n v) =
@@ -136,7 +146,7 @@ theorem singularCohomologyMap_singularCupMultilinear {Y : TopCat.{w}} (f : Y ⟶
       ← singularCup_naturality, ih]
     simp only [Fin.tail_def]
 
-/-- Pulling back along a continuous map `f` sends cup products of classes of degree one to cup
+/-- Pulling back along a continuous map {lean}`f` sends cup products of classes of degree one to cup
 products of classes of degree one, so it maps their span into their span. -/
 theorem singularCohomologyMap_mem_span_range_singularCupMultilinear {Y : TopCat.{w}} (f : Y ⟶ X)
     {n : ℕ} {x : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n}
@@ -149,8 +159,8 @@ theorem singularCohomologyMap_mem_span_range_singularCupMultilinear {Y : TopCat.
   rintro _ ⟨v, rfl⟩
   exact Submodule.subset_span ⟨_, (X.singularCohomologyMap_singularCupMultilinear f n v).symm⟩
 
-/-- The cup product with a class `a` of degree one maps the span of the cup products of `n`
-classes of degree one into the span of the cup products of `n + 1` such classes. -/
+/-- The cup product with a class {lean}`a` of degree one maps the span of the cup products of
+{lean}`n` classes of degree one into the span of the cup products of $`n + 1` such classes. -/
 theorem singularCup_mem_span_range_singularCupMultilinear {n : ℕ}
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     {x : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n}
@@ -218,8 +228,8 @@ private lemma singularCupMultilinear_eq_zero_of_eq (n : ℕ)
       | succ j => rw [ih (Fin.tail v) hv (fun h ↦ hij (congrArg Fin.succ h)), map_zero]
 
 variable (k) in
-/-- When the squares of the classes of degree one vanish, the iterated cup product of `n` classes
-of degree one, as an alternating map `H¹(X)ⁿ → Hⁿ(X)`. -/
+/-- When the squares of the classes of degree one vanish, the iterated cup product of {lean}`n`
+classes of degree one, as an alternating map $`H^1(X)^n \to H^n(X)`. -/
 def singularCupAlternatingMap (n : ℕ) :
     X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1 [⋀^Fin n]→ₗ[k]
       X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n where
@@ -233,8 +243,9 @@ theorem singularCupAlternatingMap_apply (n : ℕ)
   (rfl)
 
 variable (k) in
-/-- When the squares of the classes of degree one vanish, the linear map `⋀ⁿ H¹(X) → Hⁿ(X)`
-induced by the cup product, sending `a₀ ∧ ⋯ ∧ aₙ₋₁` to `a₀ ⌣ (a₁ ⌣ (⋯ ⌣ aₙ₋₁))`. -/
+/-- When the squares of the classes of degree one vanish, the linear map
+$`\bigwedge^n H^1(X) \to H^n(X)` induced by the cup product, sending
+$`a_0 \land \cdots \land a_{n-1}` to $`a_0 \smile (a_1 \smile (\cdots \smile a_{n-1}))`. -/
 def singularCupExteriorPower (n : ℕ) :
     ⋀[k]^n (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1) →ₗ[k]
       X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) n :=
@@ -247,8 +258,8 @@ theorem singularCupExteriorPower_ιMulti (n : ℕ)
       X.singularCupMultilinear k n v :=
   exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ v
 
-/-- The range of the exterior power map `⋀ⁿ H¹(X) → Hⁿ(X)` is the span of the cup products of
-`n` classes of degree one. -/
+/-- The range of the exterior power map $`\bigwedge^n H^1(X) \to H^n(X)` is the span of the cup
+products of {lean}`n` classes of degree one. -/
 theorem range_singularCupExteriorPower (n : ℕ) :
     LinearMap.range (singularCupExteriorPower k hX n) =
       Submodule.span k (Set.range (X.singularCupMultilinear k n)) := by
@@ -257,10 +268,10 @@ theorem range_singularCupExteriorPower (n : ℕ) :
   ext v
   exact singularCupExteriorPower_ιMulti hX n v
 
-/-- **The exterior power map is multiplicative on a vector**: for `a ∈ H¹(X)` and `z ∈ ⋀ᵐ H¹(X)`,
-the map `⋀ᵐ⁺¹ H¹(X) → Hᵐ⁺¹(X)` sends `a ∧ z` to `a ⌣ z`. The product `a ∧ z` is taken in the
-exterior algebra, where it lies in `⋀ᵐ⁺¹ H¹(X)` by
-`TauCeti.ExteriorAlgebra.ι_mul_mem_exteriorPower`. -/
+/-- *The exterior power map is multiplicative on a vector*: for $`a \in H^1(X)` and
+$`z \in \bigwedge^m H^1(X)`, the map $`\bigwedge^{m+1} H^1(X) \to H^{m+1}(X)` sends $`a \land z` to
+$`a \smile z`. The product $`a \land z` is taken in the exterior algebra, where it lies in
+$`\bigwedge^{m+1} H^1(X)` by {name}`TauCeti.ExteriorAlgebra.ι_mul_mem_exteriorPower`. -/
 theorem singularCupExteriorPower_ι_mul {m : ℕ}
     (a : X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
     (z : ⋀[k]^m (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)) :
@@ -280,8 +291,9 @@ theorem singularCupExteriorPower_ι_mul {m : ℕ}
     (Subtype.ext (TauCeti.ExteriorAlgebra.coe_wedgeLeft_apply a m z).symm)).trans
       (LinearMap.congr_fun key z)
 
-/-- The case `x = v₀ ∧ ⋯ ∧ vₚ₋₁` of `singularCupExteriorPower_wedge`, by induction on `p`, for any
-`z ∈ ⋀ⁿ H¹(X)` equal to `x ∧ y` in the exterior algebra. -/
+/-- The case $`x = v_0 \land \cdots \land v_{p-1}` of {forward}`singularCupExteriorPower_wedge`, by
+induction on {lean}`p`, for any $`z \in \bigwedge^n H^1(X)` equal to $`x \land y` in the exterior
+algebra. -/
 private lemma singularCupExteriorPower_ιMulti_mul {q : ℕ}
     (y : ⋀[k]^q (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)) :
     ∀ (p : ℕ) (v : Fin p → X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)
@@ -315,9 +327,9 @@ private lemma singularCupExteriorPower_ιMulti_mul {q : ℕ}
       X.singularCup_assoc_tensorUnit k (μ := (λ_ _).hom) (MonObj.mul_assoc _) (add_comm 1 p) h
         (by omega : p + q = n) (add_comm 1 n)]
 
-/-- **The exterior power maps are multiplicative**: for `x ∈ ⋀ᵖ H¹(X)` and `y ∈ ⋀^q H¹(X)`, the
-map `⋀ᵖ⁺^q H¹(X) → Hᵖ⁺^q(X)` sends the wedge product `x ∧ y` to `x ⌣ y`, the cup product of the
-images of `x` and `y`. -/
+/-- *The exterior power maps are multiplicative*: for $`x \in \bigwedge^p H^1(X)` and
+$`y \in \bigwedge^q H^1(X)`, the map $`\bigwedge^{p+q} H^1(X) \to H^{p+q}(X)` sends the wedge
+product $`x \land y` to $`x \smile y`, the cup product of the images of {lean}`x` and {lean}`y`. -/
 theorem singularCupExteriorPower_wedge {p q : ℕ}
     (x : ⋀[k]^p (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1))
     (y : ⋀[k]^q (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1)) :
@@ -335,12 +347,13 @@ theorem singularCupExteriorPower_wedge {p q : ℕ}
     singularCupExteriorPower_ιMulti]
   exact singularCupExteriorPower_ιMulti_mul hX y p v (p + q) rfl _ (by simp)
 
-/-- **A self-map acts on top cup products by its determinant on `H¹`.** Suppose that the cup square
-of every class of `H¹(X; k)` vanishes, that `H¹(X; k)` has a basis of `n` elements, and that the
-cup products of `n` classes of degree one span `Hⁿ(X; k)`. Then every continuous `g : X → X` pulls
-back each class of `Hⁿ(X; k)` to the determinant of `g^*` on `H¹(X; k)` times itself: the cup
-product map `⋀ⁿ H¹(X; k) → Hⁿ(X; k)` is natural, and `⋀ⁿ` of an endomorphism of a free module of
-rank `n` is multiplication by its determinant. -/
+/-- *A self-map acts on top cup products by its determinant on $`H^1`.* Suppose that the cup square
+of every class of $`H^1(X; k)` vanishes, that $`H^1(X; k)` has a basis of {lean}`n` elements, and
+that the cup products of {lean}`n` classes of degree one span $`H^n(X; k)`. Then every continuous
+$`g : X \to X` pulls back each class of $`H^n(X; k)` to the determinant of $`g^*` on $`H^1(X; k)`
+times itself: the cup product map $`\bigwedge^n H^1(X; k) \to H^n(X; k)` is natural, and
+$`\bigwedge^n` of an endomorphism of a free module of rank {lean}`n` is multiplication by its
+determinant. -/
 theorem singularCohomologyMap_eq_det_smul_of_surjective {n : ℕ}
     (b : Module.Basis (Fin n) k
       (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) 1))
@@ -381,8 +394,8 @@ attribute [local instance 1100] ModuleCat.instLinear
 
 variable (X : TopCat.{0})
 
-/-- In unit coefficients, the iterated integral cup product `TopCat.integralCupProd` of classes of
-degree one is the iterated cup product `TopCat.singularCupMultilinear`. -/
+/-- In unit coefficients, the iterated integral cup product {name}`TopCat.integralCupProd` of
+classes of degree one is the iterated cup product {name}`TopCat.singularCupMultilinear`. -/
 theorem integralCohomologyEquiv_integralCupProd (r : ℕ) (v : Fin r → X.integralCohomology 1) :
     X.integralCohomologyEquiv r (X.integralCupProd r v) =
       X.singularCupMultilinear ℤ r (fun i ↦ X.integralCohomologyEquiv 1 (v i)) := by

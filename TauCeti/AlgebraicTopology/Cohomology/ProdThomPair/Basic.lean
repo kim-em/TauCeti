@@ -8,67 +8,75 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
 public import TauCeti.AlgebraicTopology.Singular.ProdThomPair
 import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology of the Thom pair of a product bundle
 
-Let `B` be a topological space and `F` a real normed space of finite dimension `r`. The relative
-singular homology of the Thom pair `(B × F, B × (F ∖ {0}))` of the product bundle vanishes below
-degree `r`, and `Hᵣ(B × F, B × (F ∖ {0})) ≅ H₀(B)` naturally in `B`
-(`TauCeti.AlgebraicTopology.Singular.ProdThomPair`). This file computes the relative singular
-cohomology up to degree `r`, with coefficients `Hom(C(-; R), M)` for modules `R` and `M` over a
-commutative ring `k`, `R` projective (for instance `R = M = k = ℤ`):
+Let $`B` be a topological space and $`F` a real normed space of finite dimension $`r`. The relative
+singular homology of the Thom pair $`(B \times F, B \times (F \setminus \{0\}))` of the product
+bundle vanishes below degree $`r`, and $`H_r(B \times F, B \times (F \setminus \{0\})) \cong H_0(B)`
+naturally in $`B` ({module}`TauCeti.AlgebraicTopology.Singular.ProdThomPair`). This file computes
+the relative singular cohomology up to degree $`r`, with coefficients
+$`\operatorname{Hom}(C(-; R), M)` for modules $`R` and $`M` over a commutative ring $`k`, $`R`
+projective (for instance $`R = M = k = \mathbb{Z}`):
 
-* `Hⁿ(B × F, B × (F ∖ {0}); R, M) = 0` for `n < r`
-  (`TauCeti.isZero_singularCohomology_prodThomPair`);
-* `Hʳ(B × F, B × (F ∖ {0}); R, M) ≃ₗ[k] (H₀(B; R) ⟶ M)`, naturally in `B`
-  (`TauCeti.prodThomPairSingularCohomologyEquiv`);
-* consequently a class in `Hʳ(B × F, B × (F ∖ {0}))` is determined by its restrictions to the fibre
-  pairs `(F, F ∖ {0})` over the points of `B`
-  (`TauCeti.singularCohomology_prodThomPair_ext`).
+* $`H^n(B \times F, B \times (F \setminus \{0\}); R, M) = 0` for $`n < r`
+  ({forward}`TauCeti.isZero_singularCohomology_prodThomPair`);
+* $`H^r(B \times F, B \times (F \setminus \{0\}); R, M) \simeq_{k} (H_0(B; R) \longrightarrow M)`,
+  naturally in $`B` ({forward}`TauCeti.prodThomPairSingularCohomologyEquiv`);
+* consequently a class in $`H^r(B \times F, B \times (F \setminus \{0\}))` is determined by its
+  restrictions to the fibre pairs $`(F, F \setminus \{0\})` over the points of $`B`
+  ({forward}`TauCeti.singularCohomology_prodThomPair_ext`).
 
-Since the relative homology vanishes, and so is projective, below degree `r`, the relative
-Kronecker map `Hⁿ ⟶ Hom(Hₙ, M)` is bijective up to degree `r`
-(`TopPair.singularKronecker_bijective_of_projective_homology_lt`): no `Ext` term contributes. The
-last statement then follows by naturality from the fact that the fibre pairs generate
-`Hᵣ(B × F, B × (F ∖ {0}))` (`TauCeti.singularHomology_prodThomPair_hom_ext`).
+Since the relative homology vanishes, and so is projective, below degree $`r`, the relative
+Kronecker map $`H^n \longrightarrow \operatorname{Hom}(H_n, M)` is bijective up to degree $`r`
+({name}`TopPair.singularKronecker_bijective_of_projective_homology_lt`): no
+{name (full := CategoryTheory.Abelian.Ext)}`Ext` term contributes. The last statement then follows
+by naturality from the fact that the fibre pairs generate
+$`H_r(B \times F, B \times (F \setminus \{0\}))`
+({name}`TauCeti.singularHomology_prodThomPair_hom_ext`).
 
 These are the facts about a single trivializing open set used to construct Thom classes by
 Mayer–Vietoris over unions of trivializing open sets: the vanishing below the rank makes the
-restriction to the two pieces injective in degree `r`, and the determination by fibres makes local
+restriction to the two pieces injective in degree $`r`, and the determination by fibres makes local
 Thom classes agree on overlaps.
 
-In every degree, the absolute cohomology of `B × F` is pulled back from `B` when `F` is
-contractible (`TauCeti.exists_singularCohomologyMap_prodThomPairProj_eq`), and pulling back from
-`B` to `B × (F ∖ {0})` is injective when `F` is nonzero
-(`TauCeti.injective_singularCohomologyMap_prodThomPairPuncturedProj`). These two facts locate the
-image of the restriction `Hᵐ(B × F) ⟶ Hᵐ(B × (F ∖ {0}))` in the long exact sequence of the pair,
-from which the relative cohomology of the pair in degrees at least the rank is computed
-(`TauCeti.bijective_singularCohomologyδ_prodThomPair_comp_inr`,
-`TauCeti.prodThomPairSingularCohomologySphereEquiv`,
-`TauCeti.prodThomPairSingularCohomologyLineEquiv`).
+In every degree, the absolute cohomology of $`B \times F` is pulled back from $`B` when $`F` is
+contractible ({forward}`TauCeti.exists_singularCohomologyMap_prodThomPairProj_eq`), and pulling back
+from $`B` to $`B \times (F \setminus \{0\})` is injective when $`F` is nonzero
+({forward}`TauCeti.injective_singularCohomologyMap_prodThomPairPuncturedProj`). These two facts
+locate the image of the restriction
+$`H^m(B \times F) \longrightarrow H^m(B \times (F \setminus \{0\}))` in the long exact sequence of
+the pair, from which the relative cohomology of the pair in degrees at least the rank is computed
+({forward}`TauCeti.bijective_singularCohomologyδ_prodThomPair_comp_inr`,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Sphere")}`TauCeti.prodThomPairSingularCohomologySphereEquiv`,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Line")}`TauCeti.prodThomPairSingularCohomologyLineEquiv`).
 
 ## Main definitions and results
 
-* `TauCeti.isZero_singularCohomology_prodThomPair`: `Hⁿ(B × F, B × (F ∖ {0})) = 0` for
-  `n < dim F`.
-* `TauCeti.prodThomPairSingularCohomologyEquiv`: `Hʳ(B × F, B × (F ∖ {0}); R, M) ≃ₗ[k]
-  (H₀(B; R) ⟶ M)` for `r = dim F`, with its naturality
-  `TauCeti.prodThomPairSingularCohomologyEquiv_naturality`.
-* `TauCeti.singularCohomology_prodThomPair_ext`: classes in degree `dim F` agreeing on every fibre
-  are equal (`TauCeti.singularCohomology_prodThomPair_ext_of_finrank_eq` in a degree equal to
-  `dim F` only propositionally).
-* `TauCeti.exists_singularCohomologyMap_prodThomPairProj_eq`,
-  `TauCeti.injective_singularCohomologyMap_prodThomPairPuncturedProj`: the absolute cohomology of
-  `B × F` and of `B × (F ∖ {0})` compared with that of `B`.
-* `TauCeti.bijective_singularCohomologyδ_prodThomPair_comp_inr`: the connecting morphism of the
-  pair is bijective on a complement of the classes pulled back from `B`.
+* {forward}`TauCeti.isZero_singularCohomology_prodThomPair`:
+  $`H^n(B \times F, B \times (F \setminus \{0\})) = 0` for $`n < \dim F`.
+* {forward}`TauCeti.prodThomPairSingularCohomologyEquiv`:
+  $`H^r(B \times F, B \times (F \setminus \{0\}); R, M) \simeq_{k} (H_0(B; R) \longrightarrow M)`
+  for $`r = \dim F`, with its naturality
+  {forward}`TauCeti.prodThomPairSingularCohomologyEquiv_naturality`.
+* {forward}`TauCeti.singularCohomology_prodThomPair_ext`: classes in degree $`\dim F` agreeing on
+  every fibre are equal ({forward}`TauCeti.singularCohomology_prodThomPair_ext_of_finrank_eq` in a
+  degree equal to $`\dim F` only propositionally).
+* {forward}`TauCeti.exists_singularCohomologyMap_prodThomPairProj_eq`,
+  {forward}`TauCeti.injective_singularCohomologyMap_prodThomPairPuncturedProj`: the absolute
+  cohomology of $`B \times F` and of $`B \times (F \setminus \{0\})` compared with that of $`B`.
+* {forward}`TauCeti.bijective_singularCohomologyδ_prodThomPair_comp_inr`: the connecting morphism of
+  the pair is bijective on a complement of the classes pulled back from $`B`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.D, Theorem 4D.10 and its proof (the Thom
+* A. Hatcher, _Algebraic Topology_, Section 4.D, Theorem 4D.10 and its proof (the Thom
   isomorphism, first over a trivializing open set and then by Mayer–Vietoris).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10.
 -/
 
@@ -94,26 +102,27 @@ private theorem singularKronecker_prodThomPair_bijective [Linear k (ModuleCat.{w
   (prodThomPair B F).singularKronecker_bijective_of_projective_homology_lt R M n fun _ hj ↦
     (isZero_singularHomology_prodThomPair R B F (hj.trans_le hn)).projective
 
-/-- **The relative cohomology of the Thom pair of a product bundle vanishes below the rank**:
-`Hⁿ(B × F, B × (F ∖ {0}); R, M) = 0` for `n < dim F`. -/
+/-- *The relative cohomology of the Thom pair of a product bundle vanishes below the rank*:
+$`H^n(B \times F, B \times (F \setminus \{0\}); R, M) = 0` for $`n < \dim F`. -/
 theorem isZero_singularCohomology_prodThomPair [Linear k (ModuleCat.{w} k)] {n : ℕ}
     (hn : n < finrank ℝ F) :
     IsZero ((prodThomPair B F).singularCohomology R k M n) :=
   (prodThomPair B F).isZero_singularCohomology_of_isZero_singularHomology R M n fun _ hj ↦
     isZero_singularHomology_prodThomPair R B F (hj.trans_lt hn)
 
-/-- **The top relative cohomology of the Thom pair of a product bundle**: for `F` of dimension
-`r`, `Hʳ(B × F, B × (F ∖ {0}); R, M) ≃ₗ[k] (H₀(B; R) ⟶ M)`. A class goes to its evaluation on
-`Hᵣ(B × F, B × (F ∖ {0}); R)`, read on `H₀(B; R)` through
-`TauCeti.prodThomPairSingularHomologyIso`. -/
+/-- *The top relative cohomology of the Thom pair of a product bundle*: for {lean}`F` of dimension
+$`r`,
+$`H^r(B \times F, B \times (F \setminus \{0\}); R, M) \simeq_{k} (H_0(B; R) \longrightarrow M)`. A
+class goes to its evaluation on $`H_r(B \times F, B \times (F \setminus \{0\}); R)`, read on
+$`H_0(B; R)` through {name}`TauCeti.prodThomPairSingularHomologyIso`. -/
 def prodThomPairSingularCohomologyEquiv :
     (prodThomPair B F).singularCohomology R k M (finrank ℝ F) ≃ₗ[k]
       (((singularHomologyFunctor (ModuleCat.{w} k) 0).obj R).obj (TopCat.of B) ⟶ M) :=
   (LinearEquiv.ofBijective _ (singularKronecker_prodThomPair_bijective R M B F le_rfl)).trans
     (Linear.homCongr k (prodThomPairSingularHomologyIso R B F 0 (finrank ℝ F)) (Iso.refl M))
 
-/-- `TauCeti.prodThomPairSingularCohomologyEquiv` evaluates a class on relative homology and reads
-the result on `H₀(B; R)`. -/
+/-- {name}`TauCeti.prodThomPairSingularCohomologyEquiv` evaluates a class on relative homology and
+reads the result on $`H_0(B; R)`. -/
 theorem prodThomPairSingularCohomologyEquiv_apply
     (u : (prodThomPair B F).singularCohomology R k M (finrank ℝ F)) :
     prodThomPairSingularCohomologyEquiv R M B F u =
@@ -123,8 +132,8 @@ theorem prodThomPairSingularCohomologyEquiv_apply
 
 omit [Module.Projective k R] in
 variable {B F} in
-/-- Evaluating a class on relative homology and reading the result on `H₀(B; R)` is natural in
-continuous maps of the base, for any `k`-linear structure on `ModuleCat k`. -/
+/-- Evaluating a class on relative homology and reading the result on $`H_0(B; R)` is natural in
+continuous maps of the base, for any {lean}`k`-linear structure on {lean}`ModuleCat k`. -/
 private theorem prodThomPairSingularHomologyIso_inv_comp_singularKronecker_naturality
     [Linear k (ModuleCat.{w} k)] (g : C(B, B'))
     (u : (prodThomPair B' F).singularCohomology R k M (finrank ℝ F)) :
@@ -138,8 +147,9 @@ private theorem prodThomPairSingularHomologyIso_inv_comp_singularKronecker_natur
     prodThomPairSingularHomologyIso_inv_naturality_assoc R B F g 0 (finrank ℝ F)]
 
 variable {B F} in
-/-- The identification `Hʳ(B × F, B × (F ∖ {0}); R, M) ≃ₗ[k] (H₀(B; R) ⟶ M)` is natural in
-continuous maps of the base. -/
+/-- The identification
+$`H^r(B \times F, B \times (F \setminus \{0\}); R, M) \simeq_{k} (H_0(B; R) \longrightarrow M)` is
+natural in continuous maps of the base. -/
 theorem prodThomPairSingularCohomologyEquiv_naturality (g : C(B, B'))
     (u : (prodThomPair B' F).singularCohomology R k M (finrank ℝ F)) :
     prodThomPairSingularCohomologyEquiv R M B F
@@ -150,9 +160,9 @@ theorem prodThomPairSingularCohomologyEquiv_naturality (g : C(B, B'))
   exact prodThomPairSingularHomologyIso_inv_comp_singularKronecker_naturality R M g u
 
 variable {R M B F} in
-/-- **Classes in the top degree are determined on the fibres**: two classes of
-`Hʳ(B × F, B × (F ∖ {0}); R, M)`, `r = dim F`, whose restrictions to the fibre pair
-`(F, F ∖ {0})` over every point of `B` agree, are equal. -/
+/-- *Classes in the top degree are determined on the fibres*: two classes of
+$`H^r(B \times F, B \times (F \setminus \{0\}); R, M)`, $`r = \dim F`, whose restrictions to the
+fibre pair $`(F, F \setminus \{0\})` over every point of {lean}`B` agree, are equal. -/
 theorem singularCohomology_prodThomPair_ext [Linear k (ModuleCat.{w} k)]
     {u v : (prodThomPair B F).singularCohomology R k M (finrank ℝ F)}
     (h : ∀ b, TopPair.singularCohomologyMap (prodThomPairFiberMap F b) _ u =
@@ -164,8 +174,8 @@ theorem singularCohomology_prodThomPair_ext [Linear k (ModuleCat.{w} k)]
   rw [← TopPair.singularKronecker_naturality, ← TopPair.singularKronecker_naturality, h b]
 
 variable {R M B F} in
-/-- `TauCeti.singularCohomology_prodThomPair_ext` in a degree `d` equal to `dim F` only
-propositionally, as for the fibre `ℂ` in degree `2`. -/
+/-- {name}`TauCeti.singularCohomology_prodThomPair_ext` in a degree {lean}`d` equal to $`\dim F`
+only propositionally, as for the fibre $`\mathbb{C}` in degree $`2`. -/
 theorem singularCohomology_prodThomPair_ext_of_finrank_eq [Linear k (ModuleCat.{w} k)] {d : ℕ}
     (hd : finrank ℝ F = d) {u v : (prodThomPair B F).singularCohomology R k M d}
     (h : ∀ b, TopPair.singularCohomologyMap (prodThomPairFiberMap F b) d u =
@@ -180,7 +190,8 @@ variable {k : Type w} [CommRing k] (M : ModuleCat.{w} k)
 
 open MonoidalCategory
 
-/-- Every class of `Hᵐ(B × F; M)` is pulled back from the base when `F` is contractible. -/
+/-- Every class of $`H^m(B \times F; M)` is pulled back from the base when {lean}`F` is
+contractible. -/
 theorem exists_singularCohomologyMap_prodThomPairProj_eq [ContractibleSpace F] (m : ℕ)
     (y : (prodThomPair B F).fst.singularCohomology (𝟙_ (ModuleCat.{w} k)) k M m) :
     ∃ b, TopCat.singularCohomologyMap (prodThomPairProj B F) m b = y := by
@@ -193,8 +204,9 @@ theorem exists_singularCohomologyMap_prodThomPairProj_eq [ContractibleSpace F] (
     (prodThomPairProj B F) m) := hproj ▸ this
   exact (ConcreteCategory.bijective_of_isIso _).2 y
 
-/-- Pulling back along the projection `B × (F ∖ {0}) → B` is injective when `F` has a nonzero
-vector `v`, since the projection then has the section `b ↦ (b, v)`. -/
+/-- Pulling back along the projection $`B \times (F \setminus \{0\}) \to B` is injective when
+{lean}`F` has a nonzero vector {lean}`v`, since the projection then has the section
+$`b \mapsto (b, v)`. -/
 theorem injective_singularCohomologyMap_prodThomPairPuncturedProj {v : F} (hv : v ≠ 0) (m : ℕ) :
     Function.Injective (TopCat.singularCohomologyMap (R := 𝟙_ (ModuleCat.{w} k)) (k := k)
       (M := M) (prodThomPairPuncturedProj B F) m) := by
@@ -204,13 +216,15 @@ theorem injective_singularCohomologyMap_prodThomPairPuncturedProj {v : F} (hv : 
     prodThomPairPuncturedSection_comp_prodThomPairPuncturedProj,
     TopCat.singularCohomologyMap_id, ConcreteCategory.id_apply]
 
-/-- **The connecting morphism of the Thom pair of a product bundle on a complement of the
-pulled-back classes.** Let `F` be contractible with a nonzero vector `v`, and let
-`D : Hʳ(B; M) × N ≃ₗ[k] Hʳ(B × (F ∖ {0}); M)` send each `(b, 0)` to the restriction of the
-pullback of `b` to `B × F`. Then `c ↦ δ (D (0, c))` is a bijection from `N` onto
-`Hᵐ(B × F, B × (F ∖ {0}); M)`, `m = r + 1`. Indeed, in the long exact sequence of the pair the
-restriction `Hʳ(B × F; M) ⟶ Hʳ(B × (F ∖ {0}); M)` has image the classes `D (b, 0)`, and the
-restriction `Hᵐ(B × F; M) ⟶ Hᵐ(B × (F ∖ {0}); M)` is injective. -/
+/-- *The connecting morphism of the Thom pair of a product bundle on a complement of the pulled-back
+classes.* Let {lean}`F` be contractible with a nonzero vector {lean}`v`, and let
+$`D \colon H^r(B; M) \times N \simeq_{k} H^r(B \times (F \setminus \{0\}); M)` send each $`(b, 0)`
+to the restriction of the pullback of $`b` to $`B \times F`. Then $`c \mapsto \delta (D (0, c))` is
+a bijection from {lean}`N` onto $`H^m(B \times F, B \times (F \setminus \{0\}); M)`, $`m = r + 1`.
+Indeed, in the long exact sequence of the pair the restriction
+$`H^r(B \times F; M) \longrightarrow H^r(B \times (F \setminus \{0\}); M)` has image the classes
+$`D(b, 0)`, and the restriction
+$`H^m(B \times F; M) \longrightarrow H^m(B \times (F \setminus \{0\}); M)` is injective. -/
 theorem bijective_singularCohomologyδ_prodThomPair_comp_inr [ContractibleSpace F] {v : F}
     (hv : v ≠ 0) {N : Type*} [AddCommGroup N] [Module k N] (r m : ℕ) (h : r + 1 = m)
     (D : ((TopCat.of B).singularCohomology (𝟙_ (ModuleCat.{w} k)) k M r × N) ≃ₗ[k]

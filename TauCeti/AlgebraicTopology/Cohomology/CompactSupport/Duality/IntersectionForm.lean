@@ -7,72 +7,84 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.CupPairing
 public import TauCeti.AlgebraicTopology.Singular.IntersectionForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré duality isomorphism and the homological intersection form
 
-Let `M` be a closed manifold of dimension `n` with a homological orientation, and write
-`[M]_ℤ ∈ Hₙ(M; ℤ)` for its fundamental class with chain coefficients `ℤ`
-(`TauCeti.HomologicalOrientation.intFundamentalClass`). Capping with `[M]_ℤ` is bijective
-(`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`), which gives
-the **Poincaré duality isomorphism**
+Let $`M` be a closed manifold of dimension $`n` with a homological orientation, and write
+$`[M]_{\mathbb{Z}} \in H_n(M; \mathbb{Z})` for its fundamental class with chain coefficients
+$`\mathbb{Z}` ({name}`TauCeti.HomologicalOrientation.intFundamentalClass`). Capping with
+$`[M]_{\mathbb{Z}}` is bijective
+({name}`TauCeti.HomologicalOrientation.bijective_singularCapLinearMap_intFundamentalClass`), which
+gives the *Poincaré duality isomorphism*
 
-`PD : Hᵖ(M; ℤ) ≃ H_q(M; ℤ)`, `α ↦ [M]_ℤ ⌢ α`, `p + q = n`
+$`\operatorname{PD} : H^p(M; \mathbb{Z}) \simeq H_q(M; \mathbb{Z})`,
+$`\alpha \mapsto [M]_{\mathbb{Z}} \frown \alpha`, $`p + q = n`
 
-(`TauCeti.HomologicalOrientation.poincareDualEquiv`). This file transports the cup pairing
-`⟨α ⌣ β, [M]_ℤ⟩` along it to homology. In a middle degree `p + p = n` the resulting bilinear
-form on `H_p(M; ℤ)` is the **intersection pairing**
-(`TauCeti.HomologicalOrientation.intersectionPairing`)
+({name}`TauCeti.HomologicalOrientation.poincareDualEquiv`). This file transports the cup pairing
+$`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle` along it to homology. In a middle degree
+$`p + p = n` the resulting bilinear form on $`H_p(M; \mathbb{Z})` is the *intersection pairing*
+({forward}`TauCeti.HomologicalOrientation.intersectionPairing`)
 
-`x · y = ⟨PD⁻¹ x ⌣ PD⁻¹ y, [M]_ℤ⟩`.
+$`x \cdot y = \langle \operatorname{PD}^{-1}(x) \smile \operatorname{PD}^{-1}(y), [M]_{\mathbb{Z}} \rangle`.
 
-By `⟨β, [M]_ℤ ⌢ α⟩ = ⟨α ⌣ β, [M]_ℤ⟩` it is computed by evaluating the dual of one class on the
-other: `x · y = ⟨PD⁻¹ y, x⟩`
-(`TauCeti.HomologicalOrientation.intersectionPairing_eq_singularKronecker`), and
-`PD α · y = (-1)^(p p) ⟨α, y⟩`
-(`TauCeti.HomologicalOrientation.intersectionPairing_poincareDualEquiv_left`). By graded
+By
+$`\langle \beta, [M]_{\mathbb{Z}} \frown \alpha \rangle = \langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle`
+it is computed by evaluating the dual of one class on the other:
+$`x \cdot y = \langle \operatorname{PD}^{-1}(y), x \rangle`
+({forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_singularKronecker`), and
+$`\operatorname{PD}(\alpha) \cdot y = (-1)^{p p} \langle \alpha, y \rangle`
+({forward}`TauCeti.HomologicalOrientation.intersectionPairing_poincareDualEquiv_left`). By graded
 commutativity of the cup product it is symmetric in even degree
-(`TauCeti.HomologicalOrientation.isSymm_intersectionPairing`), and since it takes values in the
-torsion-free group `ℤ`, classes of finite order lie in its radical
-(`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_left`,
-`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_right`).
+({forward}`TauCeti.HomologicalOrientation.isSymm_intersectionPairing`), and since it takes values in
+the torsion-free group $`\mathbb{Z}`, classes of finite order lie in its radical
+({forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_left`,
+{forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_right`).
 
-**Four-manifolds.** For `n = 4` the classes of embedded surfaces, such as pseudoholomorphic curves,
-live in `TauCeti.secondHomology M = H₂(M; ℤ)`, computed with chain coefficients `ULift ℤ`. Reading
-them with chain coefficients `ℤ` (`TauCeti.uliftIntHomologyIso`), the intersection pairing becomes
-the **intersection form** `TauCeti.HomologicalOrientation.intersectionForm`, a symmetric
-`TauCeti.IntersectionForm M`. A class `e ∈ H²(M; ℤ)` has the Poincaré dual
-`PD_M(e) = [M] ⌢ e ∈ H₂(M; ℤ)` (`TauCeti.HomologicalOrientation.secondPoincareDualEquiv`), and the
-intersection number of `PD_M(e)` with a class `y` is the evaluation `⟨e, y⟩`
-(`TauCeti.HomologicalOrientation.intersectionForm_secondPoincareDualEquiv_left`). This is the
-convention `A = PD_M(e)`, `A · y = e · y` in which the canonical class and the labels of
-Seiberg–Witten theory on a symplectic four-manifold are compared with classes of curves.
+*Four-manifolds.* For $`n = 4` the classes of embedded surfaces, such as pseudoholomorphic curves,
+live in $`H_2(M; \mathbb{Z})`, computed with chain coefficients {lean}`ULift ℤ`. Reading them with
+chain coefficients $`\mathbb{Z}` ({name}`TauCeti.uliftIntHomologyIso`), the intersection pairing
+becomes the *intersection form* {forward}`TauCeti.HomologicalOrientation.intersectionForm`, a
+symmetric {name}`TauCeti.IntersectionForm` on $`M`. A class $`e \in H^2(M; \mathbb{Z})` has the
+Poincaré dual $`\operatorname{PD}_M(e) = [M] \frown e \in H_2(M; \mathbb{Z})`
+({forward}`TauCeti.HomologicalOrientation.secondPoincareDualEquiv`), and the intersection number of
+$`\operatorname{PD}_M(e)` with a class $`y` is the evaluation $`\langle e, y\rangle`
+({forward}`TauCeti.HomologicalOrientation.intersectionForm_secondPoincareDualEquiv_left`). This is
+the convention $`A = \operatorname{PD}_M(e)`, $`A \cdot y = e \cdot y` in which the canonical class
+and the labels of Seiberg–Witten theory on a symplectic four-manifold are compared with classes of
+curves.
 
 ## Main definitions
 
-* `TauCeti.HomologicalOrientation.intersectionPairing`: the intersection pairing on
-  `H_p(M; ℤ)`, `p + p = n`.
-* `TauCeti.HomologicalOrientation.secondPoincareDualEquiv`: Poincaré duality
-  `H²(M; ℤ) ≃ H₂(M; ℤ)` of a four-manifold, into `TauCeti.secondHomology M`.
-* `TauCeti.HomologicalOrientation.intersectionForm`: the intersection form of a closed oriented
-  four-manifold on `TauCeti.secondHomology M`.
+* {forward}`TauCeti.HomologicalOrientation.intersectionPairing`: the intersection pairing on
+  $`H_p(M; \mathbb{Z})`, $`p + p = n`.
+* {forward}`TauCeti.HomologicalOrientation.secondPoincareDualEquiv`: Poincaré duality
+  $`H^2(M; \mathbb{Z}) \simeq H_2(M; \mathbb{Z})` of a four-manifold, into
+  {name}`TauCeti.secondHomology` $`M`.
+* {forward}`TauCeti.HomologicalOrientation.intersectionForm`: the intersection form of a closed
+  oriented four-manifold on {name}`TauCeti.secondHomology` $`M`.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.intersectionPairing_poincareDualEquiv`:
-  `PD α · PD β = ⟨α ⌣ β, [M]_ℤ⟩`.
-* `TauCeti.HomologicalOrientation.intersectionPairing_eq_singularKronecker`: `x · y = ⟨PD⁻¹ y, x⟩`.
-* `TauCeti.HomologicalOrientation.isSymm_intersectionPairing`: symmetry in even degree.
-* `TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_right`: torsion
-  classes pair to zero.
-* `TauCeti.HomologicalOrientation.intersectionForm_secondPoincareDualEquiv_left`:
-  `PD_M(e) · y = ⟨e, y⟩` on a four-manifold.
+* {forward}`TauCeti.HomologicalOrientation.intersectionPairing_poincareDualEquiv`:
+  $`\operatorname{PD}(\alpha) \cdot \operatorname{PD}(\beta) = \langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle`.
+* {forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_singularKronecker`:
+  $`x \cdot y = \langle \operatorname{PD}^{-1}(y), x \rangle`.
+* {forward}`TauCeti.HomologicalOrientation.isSymm_intersectionPairing`: symmetry in even degree.
+* {forward}`TauCeti.HomologicalOrientation.intersectionPairing_eq_zero_of_isOfFinAddOrder_right`:
+  torsion classes pair to zero.
+* {forward}`TauCeti.HomologicalOrientation.intersectionForm_secondPoincareDualEquiv_left`:
+  $`\operatorname{PD}_M(e) \cdot y = \langle e, y \rangle` on a four-manifold.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, Theorem 3.30 and the identity `⟨ψ, x ⌢ φ⟩ = ⟨φ ⌣ ψ, x⟩` before it.
-* R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 3.3,
+  Theorem 3.30 and the identity
+  $`\langle \psi, x \frown \varphi \rangle = \langle \varphi \smile \psi, x \rangle` before it.
+* R. E. Gompf and A. I. Stipsicz, _4-Manifolds and Kirby Calculus_, Graduate Studies in
   Mathematics 20, AMS, 1999, Section 1.2 (the intersection form of a four-manifold).
 -/
 
@@ -98,9 +110,11 @@ section Pairing
 
 variable {p : ℕ}
 
-/-- **The intersection pairing** of a closed oriented manifold `M` of dimension `n = p + p` on
-`H_p(M; ℤ)`: the cup pairing `⟨α ⌣ β, [M]_ℤ⟩` of the Poincaré duals,
-`x · y = ⟨PD⁻¹ x ⌣ PD⁻¹ y, [M]_ℤ⟩`. -/
+/-- *The intersection pairing* of a closed oriented manifold {lean}`M` of dimension $`n = p + p` on
+$`H_p(M; \mathbb{Z})`: the cup pairing $`\langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle` of
+the Poincaré duals,
+$`x \cdot y = \langle \operatorname{PD}^{-1}(x) \smile \operatorname{PD}^{-1}(y), [M]_{\mathbb{Z}} \rangle`.
+-/
 def intersectionPairing (h : p + p = n) :
     LinearMap.BilinForm ℤ
       (((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -108,7 +122,8 @@ def intersectionPairing (h : p + p = n) :
   ((TopCat.of M).singularCupPairing ℤ h (o.intFundamentalClass hn)).compl₁₂
     (o.poincareDualEquiv hn h).symm.toLinearMap (o.poincareDualEquiv hn h).symm.toLinearMap
 
-/-- The intersection number of `x` and `y` is the cup pairing of their Poincaré duals. -/
+/-- The intersection number of {lean}`x` and {lean}`y` is the cup pairing of their Poincaré duals.
+-/
 theorem intersectionPairing_apply (h : p + p = n)
     (x y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M)) :
@@ -117,7 +132,9 @@ theorem intersectionPairing_apply (h : p + p = n)
         ((o.poincareDualEquiv hn h).symm x) ((o.poincareDualEquiv hn h).symm y) :=
   (rfl)
 
-/-- **Intersection numbers of Poincaré duals**: `PD α · PD β = ⟨α ⌣ β, [M]_ℤ⟩`. -/
+/-- *Intersection numbers of Poincaré duals*:
+$`\operatorname{PD}(\alpha) \cdot \operatorname{PD}(\beta) = \langle \alpha \smile \beta, [M]_{\mathbb{Z}} \rangle`.
+-/
 @[simp]
 theorem intersectionPairing_poincareDualEquiv (h : p + p = n)
     (α β : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p) :
@@ -125,8 +142,9 @@ theorem intersectionPairing_poincareDualEquiv (h : p + p = n)
       (TopCat.of M).singularCupPairing ℤ h (o.intFundamentalClass hn) α β := by
   rw [intersectionPairing_apply, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
-/-- **The intersection number is an evaluation**: `x · y = ⟨PD⁻¹ y, x⟩`, the Kronecker pairing of
-the Poincaré dual of `y` with `x`. -/
+/-- *The intersection number is an evaluation*:
+$`x \cdot y = \langle \operatorname{PD}^{-1}(y), x \rangle`, the Kronecker pairing of the Poincaré
+dual of {lean}`y` with {lean}`x`. -/
 theorem intersectionPairing_eq_singularKronecker (h : p + p = n)
     (x y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M)) :
@@ -136,8 +154,9 @@ theorem intersectionPairing_eq_singularKronecker (h : p + p = n)
     TopCat.singularCupPairing_eq_singularKronecker_singularCapLinearMap, ← poincareDualEquiv_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **The intersection number of a Poincaré dual is an evaluation**: `PD α · y = (-1)^(p p) ⟨α, y⟩`.
-In even degree the sign is `+1` (`intersectionPairing_poincareDualEquiv_left_of_even`). -/
+/-- *The intersection number of a Poincaré dual is an evaluation*:
+$`\operatorname{PD}(\alpha) \cdot y = (-1)^{p p} \langle \alpha, y \rangle`. In even degree the sign
+is $`+1` ({forward}`intersectionPairing_poincareDualEquiv_left_of_even`). -/
 theorem intersectionPairing_poincareDualEquiv_left (h : p + p = n)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -153,7 +172,8 @@ theorem intersectionPairing_poincareDualEquiv_left (h : p + p = n)
   rw [hy, TopCat.singularCupPairing_gradedComm _ ℤ h h, intersectionPairing_apply,
     LinearEquiv.symm_apply_apply, ← mul_assoc, ← pow_add, (Even.add_self _).neg_one_pow, one_mul]
 
-/-- **The intersection number of a Poincaré dual in even degree**: `PD α · y = ⟨α, y⟩`. -/
+/-- *The intersection number of a Poincaré dual in even degree*:
+$`\operatorname{PD}(\alpha) \cdot y = \langle \alpha, y \rangle`. -/
 theorem intersectionPairing_poincareDualEquiv_left_of_even (hp : Even p) (h : p + p = n)
     (α : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) p)
     (y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
@@ -162,8 +182,8 @@ theorem intersectionPairing_poincareDualEquiv_left_of_even (hp : Even p) (h : p 
       ((TopCat.of M).singularKronecker ℤ p α).hom y := by
   rw [intersectionPairing_poincareDualEquiv_left, (hp.mul_right p).neg_one_pow, one_mul]
 
-/-- In a middle degree the intersection pairing is reflexive: `x · y = 0` exactly when
-`y · x = 0`. -/
+/-- In a middle degree the intersection pairing is reflexive: $`x \cdot y = 0` exactly when
+$`y \cdot x = 0`. -/
 theorem isRefl_intersectionPairing (h : p + p = n) : (o.intersectionPairing hn h).IsRefl :=
   fun _ _ hxy ↦ (TopCat.of M).isRefl_singularCupPairing ℤ h (o.intFundamentalClass hn) _ _ hxy
 
@@ -175,14 +195,14 @@ theorem isSymm_intersectionPairing (hp : Even p) (h : p + p = n) :
     exact LinearMap.isSymm_def.1 ((TopCat.of M).isSymm_singularCupPairing ℤ hp h
       (o.intFundamentalClass hn)) _ _
 
-/-- **Torsion classes pair to zero**: if `y` has finite order then `x · y = 0`. -/
+/-- *Torsion classes pair to zero*: if {lean}`y` has finite order then $`x \cdot y = 0`. -/
 theorem intersectionPairing_eq_zero_of_isOfFinAddOrder_right (h : p + p = n)
     {x y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M)} (hy : IsOfFinAddOrder y) :
     o.intersectionPairing hn h x y = 0 :=
   ((o.intersectionPairing hn h x).toAddMonoidHom.isOfFinAddOrder hy).eq_zero'
 
-/-- **Torsion classes pair to zero**: if `x` has finite order then `x · y = 0`. -/
+/-- *Torsion classes pair to zero*: if {lean}`x` has finite order then $`x \cdot y = 0`. -/
 theorem intersectionPairing_eq_zero_of_isOfFinAddOrder_left (h : p + p = n)
     {x y : ((singularHomologyFunctor (ModuleCat.{0} ℤ) p).obj (𝟙_ (ModuleCat.{0} ℤ))).obj
       (TopCat.of M)} (hx : IsOfFinAddOrder x) :
@@ -198,17 +218,18 @@ section FourManifold
 
 variable (h : 2 + 2 = n)
 
-/-- **Poincaré duality on a four-manifold**, `H²(M; ℤ) ≃ H₂(M; ℤ)`, `e ↦ PD_M(e) = [M] ⌢ e`, with
-values in `TauCeti.secondHomology M`, where the classes of embedded surfaces live: the Poincaré
-duality isomorphism `TauCeti.HomologicalOrientation.poincareDualEquiv` followed by the change of
-chain coefficients `ℤ ≅ ULift ℤ` (`TauCeti.uliftIntHomologyIso`). -/
+/-- *Poincaré duality on a four-manifold*, $`H^2(M; \mathbb{Z}) \simeq H_2(M; \mathbb{Z})`,
+$`e \mapsto \operatorname{PD}_M(e) = [M] \frown e`, with values in {lean}`TauCeti.secondHomology M`,
+where the classes of embedded surfaces live: the Poincaré duality isomorphism
+{name}`TauCeti.HomologicalOrientation.poincareDualEquiv` followed by the change of chain
+coefficients {lean}`ℤ ≅ ULift ℤ` ({name}`TauCeti.uliftIntHomologyIso`). -/
 def secondPoincareDualEquiv :
     (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2 ≃ₗ[ℤ]
       secondHomology M :=
   (o.poincareDualEquiv hn h).trans (uliftIntHomologyIso (TopCat.of M) 2).symm.toLinearEquiv
 
-/-- Read with chain coefficients `ℤ`, the Poincaré dual `PD_M(e)` is the cap product
-`[M]_ℤ ⌢ e`. -/
+/-- Read with chain coefficients $`\mathbb{Z}`, the Poincaré dual $`\operatorname{PD}_M(e)` is the
+cap product $`[M]_{\mathbb{Z}} \frown e`. -/
 @[simp]
 theorem uliftIntHomologyIso_hom_secondPoincareDualEquiv
     (e : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2) :
@@ -220,10 +241,12 @@ theorem uliftIntHomologyIso_hom_secondPoincareDualEquiv
   -- `iso.hom.hom` is the inverse of `iso.symm.toLinearEquiv` by definition.
   (uliftIntHomologyIso (TopCat.of M) 2).symm.toLinearEquiv.symm_apply_apply _
 
-/-- **The intersection form** of a closed oriented four-manifold `M` on
-`H₂(M; ℤ) = TauCeti.secondHomology M`: the intersection pairing
-`TauCeti.HomologicalOrientation.intersectionPairing` of the classes read with chain coefficients
-`ℤ`, `x · y = ⟨PD⁻¹ x ⌣ PD⁻¹ y, [M]_ℤ⟩`. -/
+/-- *The intersection form* of a closed oriented four-manifold {lean}`M` on $`H_2(M; \mathbb{Z})` =
+{lean}`TauCeti.secondHomology M`: the intersection pairing
+{name}`TauCeti.HomologicalOrientation.intersectionPairing` of the classes read with chain
+coefficients $`\mathbb{Z}`,
+$`x \cdot y = \langle \operatorname{PD}^{-1}(x) \smile \operatorname{PD}^{-1}(y), [M]_{\mathbb{Z}} \rangle`.
+-/
 def intersectionForm : IntersectionForm M :=
   letI := AddCommGroup.toIntModule (secondHomology M)
   -- The obligations are closed in term mode: `secondHomology M` and the source of
@@ -240,8 +263,8 @@ def intersectionForm : IntersectionForm M :=
     (fun c _ y ↦ (congrArg (o.intersectionPairing hn h _) (map_zsmul _ c y)).trans
       (map_zsmul (o.intersectionPairing hn h _) c _))
 
-/-- The intersection number of two classes of `H₂(M; ℤ)` is that of the classes read with chain
-coefficients `ℤ`. -/
+/-- The intersection number of two classes of $`H_2(M; \mathbb{Z})` is that of the classes read with
+chain coefficients $`\mathbb{Z}`. -/
 theorem intersectionForm_apply (x y : secondHomology M) :
     o.intersectionForm hn h x y =
       o.intersectionPairing hn h ((uliftIntHomologyIso (TopCat.of M) 2).hom.hom x)
@@ -253,8 +276,9 @@ theorem isSymm_intersectionForm : (o.intersectionForm hn h).IsSymm :=
   letI := AddCommGroup.toIntModule (secondHomology M)
   ⟨fun _ _ ↦ (o.isSymm_intersectionPairing hn even_two h).eq _ _⟩
 
-/-- **Intersection numbers of Poincaré duals on a four-manifold**:
-`PD_M(e) · PD_M(e') = ⟨e ⌣ e', [M]_ℤ⟩`. -/
+/-- *Intersection numbers of Poincaré duals on a four-manifold*:
+$`\operatorname{PD}_M(e) \cdot \operatorname{PD}_M(e') = \langle e \smile e', [M]_{\mathbb{Z}} \rangle`.
+-/
 @[simp]
 theorem intersectionForm_secondPoincareDualEquiv
     (e e' : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2) :
@@ -263,9 +287,9 @@ theorem intersectionForm_secondPoincareDualEquiv
   rw [intersectionForm_apply, uliftIntHomologyIso_hom_secondPoincareDualEquiv,
     uliftIntHomologyIso_hom_secondPoincareDualEquiv, intersectionPairing_poincareDualEquiv]
 
-/-- **The intersection number of `PD_M(e)` is the evaluation of `e`**: on a closed oriented
-four-manifold, `PD_M(e) · y = ⟨e, y⟩` for every class `y ∈ H₂(M; ℤ)`, read with chain
-coefficients `ℤ`. -/
+/-- *The intersection number of $`\operatorname{PD}_M(e)` is the evaluation of {lean}`e`*: on a
+closed oriented four-manifold, $`\operatorname{PD}_M(e) \cdot y = \langle e, y \rangle` for every
+class $`y \in H_2(M; \mathbb{Z})`, read with chain coefficients $`\mathbb{Z}`. -/
 theorem intersectionForm_secondPoincareDualEquiv_left
     (e : (TopCat.of M).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2)
     (y : secondHomology M) :
@@ -275,13 +299,13 @@ theorem intersectionForm_secondPoincareDualEquiv_left
   rw [intersectionForm_apply, uliftIntHomologyIso_hom_secondPoincareDualEquiv]
   exact o.intersectionPairing_poincareDualEquiv_left_of_even hn even_two h e _
 
-/-- **Torsion classes pair to zero** under the intersection form of a four-manifold. -/
+/-- *Torsion classes pair to zero* under the intersection form of a four-manifold. -/
 theorem intersectionForm_eq_zero_of_isOfFinAddOrder_right {x y : secondHomology M}
     (hy : IsOfFinAddOrder y) : o.intersectionForm hn h x y = 0 :=
   o.intersectionPairing_eq_zero_of_isOfFinAddOrder_right hn h
     ((uliftIntHomologyIso (TopCat.of M) 2).hom.hom.toAddMonoidHom.isOfFinAddOrder hy)
 
-/-- **Torsion classes pair to zero** under the intersection form of a four-manifold. -/
+/-- *Torsion classes pair to zero* under the intersection form of a four-manifold. -/
 theorem intersectionForm_eq_zero_of_isOfFinAddOrder_left {x y : secondHomology M}
     (hx : IsOfFinAddOrder x) : o.intersectionForm hn h x y = 0 :=
   o.intersectionPairing_eq_zero_of_isOfFinAddOrder_left hn h

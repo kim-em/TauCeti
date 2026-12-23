@@ -9,59 +9,69 @@ public import Mathlib.LinearAlgebra.Contraction
 public import TauCeti.AlgebraicTopology.Cohomology.Cross.Product
 public import TauCeti.AlgebraicTopology.Cohomology.Slant
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth theorem for singular cohomology
 
-For topological spaces `X` and `Y`, the cohomology cross products
-`Hᵖ(X; R, M) ⊗ H^q(Y; S, N) ⟶ Hⁿ(X × Y; R ⊗ S, P)` with `p + q = n`, along a coefficient pairing
-`μ : M ⊗ N ⟶ P` (`TauCeti.singularCross`), assemble into the **cohomology Künneth map**
+For topological spaces $`X` and $`Y`, the cohomology cross products
+$`H^p(X; R, M) \otimes H^q(Y; S, N) \longrightarrow H^n(X \times Y; R \otimes S, P)` with
+$`p + q = n`, along a coefficient pairing $`\mu : M \otimes N \longrightarrow P`
+({name}`TauCeti.singularCross`), assemble into the *cohomology Künneth map*
 
-`⨁_{p + q = n} Hᵖ(X; R, M) ⊗ H^q(Y; S, N) ⟶ Hⁿ(X × Y; R ⊗ S, P)`
+$`\bigoplus_{p + q = n} H^p(X; R, M) \otimes H^q(Y; S, N) \longrightarrow H^n(X \times Y; R \otimes S, P)`
 
-(`TopCat.singularCohomologyKunneth`), whose source is the degree `n` part of the tensor product of
-the graded `k`-modules `H*(X; R, M)` and `H*(Y; S, N)`.
+({forward}`TopCat.singularCohomologyKunneth`), whose source is the degree $`n` part of the tensor
+product of the graded $`k`-modules $`H^*(X; R, M)` and $`H^*(Y; S, N)`.
 
-With coefficients in a commutative ring `k` itself, suppose that the homology modules `Hₚ(X; k)`
-are projective, and finitely generated for `p ≤ n`. Then the Kronecker map
-`Hᵖ(X; k) ⟶ Hom(Hₚ(X; k), k)` is an isomorphism
-(`TopCat.singularKroneckerEquivOfProjectiveHomology`), and so is the canonical map
-`Hom(Hₚ(X; k), k) ⊗ H^q(Y; k) ⟶ Hom(Hₚ(X; k), H^q(Y; k))` (`dualTensorHomEquiv`). The slant
-products by the classes of `Hₚ(X; k)` (`TopCat.singularSlant`) send a class of
-`Hⁿ(X × Y; k)` to `⨁_{p + q = n} Hom(Hₚ(X; k), H^q(Y; k))`. On cross products they are computed
-by the Kronecker pairing, `(a × b) / x = ⟨a, x⟩ • b`, and vanish when the degrees of `a` and `x`
-differ (`TopCat.singularSlant_singularCross`, `TopCat.singularSlant_singularCross_of_ne`); so the
-slant products split the Künneth map. They are moreover injective on `Hⁿ(X × Y; k)`
-(`TopCat.eq_zero_of_forall_singularSlant_eq_zero`). This gives the **Künneth theorem for
-cohomology** (`TopCat.singularCohomologyKunnethIso`): the cross product induces an isomorphism
+With coefficients in a commutative ring $`k` itself, suppose that the homology modules $`H_p(X; k)`
+are projective, and finitely generated for $`p \le n`. Then the Kronecker map
+$`H^p(X; k) \longrightarrow \operatorname{Hom}(H_p(X; k), k)` is an isomorphism
+({name}`TopCat.singularKroneckerEquivOfProjectiveHomology`), and so is the canonical map
+$`\operatorname{Hom}(H_p(X; k), k) \otimes H^q(Y; k) \longrightarrow \operatorname{Hom}(H_p(X; k), H^q(Y; k))`
+({name}`dualTensorHomEquiv`). The slant products by the classes of $`H_p(X; k)`
+({name}`TopCat.singularSlant`) send a class of $`H^n(X \times Y; k)` to
+$`\bigoplus_{p + q = n} \operatorname{Hom}(H_p(X; k), H^q(Y; k))`. On cross products they are
+computed by the Kronecker pairing, $`(a \times b) / x = \langle a, x\rangle \cdot b`, and vanish
+when the degrees of $`a` and $`x` differ ({name}`TopCat.singularSlant_singularCross`,
+{name}`TopCat.singularSlant_singularCross_of_ne`); so the slant products split the Künneth map. They
+are moreover injective on $`H^n(X \times Y; k)`
+({name}`TopCat.eq_zero_of_forall_singularSlant_eq_zero`). This gives the *Künneth theorem for
+cohomology* ({forward}`TopCat.singularCohomologyKunnethIso`): the cross product induces an
+isomorphism
 
-`⨁_{p + q = n} Hᵖ(X; k) ⊗ H^q(Y; k) ≅ Hⁿ(X × Y; k)`.
+$`\bigoplus_{p + q = n} H^p(X; k) \otimes H^q(Y; k) \cong H^n(X \times Y; k)`.
 
-No hypothesis is placed on `Y`, and no `Tor` term appears: over `ℤ` this covers every `X` with
-free homology of finite rank, for instance spheres
-(`TopCat.singularCohomologyKunneth_sphere_bijective`, in
-`TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic`), but not, say, real projective space. Over
-a commutative semisimple ring, for instance a field, every module is projective
-(`Module.projective_of_isSemisimpleRing`), so there only the finite generation of `Hₚ(X; k)` for
-`p ≤ n` is needed, for instance when `X` has finite CW type
-(`TauCeti.finite_singularHomology_of_finiteCWType`). Here `Hⁿ(X × Y; k)` is computed from the
-singular chains `C(X × Y; k ⊗ k)`, whose coefficient module `k ⊗ k ≅ k` is the one carried by the
-cross product, and the pairing `k ⊗ k ⟶ k` is multiplication.
+No hypothesis is placed on $`Y`, and no $`\operatorname{Tor}` term appears: over $`\mathbb{Z}` this
+covers every $`X` with free homology of finite rank, for instance spheres
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic")}`TopCat.singularCohomologyKunneth_sphere_bijective`,
+in {module -checked}`TauCeti.AlgebraicTopology.Cohomology.Sphere.Basic`), but not, say, real
+projective space. Over a commutative semisimple ring, for instance a field, every module is
+projective
+({name (scope := "Mathlib.RingTheory.SimpleModule.InjectiveProjective")}`Module.projective_of_isSemisimpleRing`),
+so there only the finite generation of $`H_p(X; k)` for $`p \le n` is needed, for instance when $`X`
+has finite CW type
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType")}`TauCeti.finite_singularHomology_of_finiteCWType`).
+Here $`H^n(X \times Y; k)` is computed from the singular chains $`C(X \times Y; k \otimes k)`, whose
+coefficient module $`k \otimes k \cong k` is the one carried by the cross product, and the pairing
+$`k \otimes k \longrightarrow k` is multiplication.
 
 ## Main definitions and results
 
-* `TopCat.singularCohomologyKunneth`: the cohomology Künneth map, characterized on summands by
-  `TopCat.singularCohomologyKunneth_ιTensorObj_tmul`, with
-  `TopCat.singularCohomologyKunneth_naturality` its naturality in both spaces.
-* `TopCat.singularCohomologyKunnethIso`, `TopCat.isIso_singularCohomologyKunneth` and
-  `TopCat.singularCohomologyKunneth_bijective`: the Künneth theorem for cohomology over a
-  commutative ring, when the homology of one factor is projective and finitely generated.
+* {forward}`TopCat.singularCohomologyKunneth`: the cohomology Künneth map, characterized on summands
+  by {forward}`TopCat.singularCohomologyKunneth_ιTensorObj_tmul`, with
+  {forward}`TopCat.singularCohomologyKunneth_naturality` its naturality in both spaces.
+* {forward}`TopCat.singularCohomologyKunnethIso`, {forward}`TopCat.isIso_singularCohomologyKunneth`
+  and {forward}`TopCat.singularCohomologyKunneth_bijective`: the Künneth theorem for cohomology over
+  a commutative ring, when the homology of one factor is projective and finitely generated.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, the cross product and Theorem 3.15, and Section 3.B, the Künneth formulas.
-* E. H. Spanier, *Algebraic Topology*, McGraw–Hill, 1966, Chapter 6 (slant products).
+* E. H. Spanier, _Algebraic Topology_, McGraw–Hill, 1966, Chapter 6 (slant products).
 -/
 
 public section
@@ -82,9 +92,10 @@ section Kunneth
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
   [MonoidalCategory C] [MonoidalPreadditive C]
 
-/-- **The cohomology Künneth map** `⨁_{p + q = n} Hᵖ(X; R, M) ⊗ H^q(Y; S, N) ⟶ Hⁿ(X × Y; R ⊗ S, P)`,
-whose restriction to the summand `Hᵖ(X; R, M) ⊗ H^q(Y; S, N)` is the cohomology cross product
-`TauCeti.singularCross` along the coefficient pairing `μ`. -/
+/-- *The cohomology Künneth map*
+$`\bigoplus_{p + q = n} H^p(X; R, M) \otimes H^q(Y; S, N) \longrightarrow H^n(X \times Y; R \otimes S, P)`,
+whose restriction to the summand $`H^p(X; R, M) \otimes H^q(Y; S, N)` is the cohomology cross
+product {name}`TauCeti.singularCross` along the coefficient pairing {lean}`μ`. -/
 def singularCohomologyKunneth (X Y : TopCat.{w}) (R S : C) (k : Type v) [CommRing k] [Linear k C]
     [MonoidalLinear k C] {M N P : C} (μ : M ⊗ N ⟶ P) (n : ℕ) :
     GradedObject.Monoidal.tensorObj (fun p ↦ X.singularCohomology R k M p)
@@ -107,9 +118,10 @@ lemma singularCohomologyKunneth_ιTensorObj_tmul (X Y : TopCat.{w}) {R S : C} {k
   exact (ConcreteCategory.congr_hom (GradedObject.Monoidal.ι_tensorObjDesc _ p q h) _).trans
     (TensorProduct.lift.tmul (f' := TauCeti.singularCross k X Y μ p q n h) a b)
 
-/-- **Naturality of the cohomology Künneth map** in both spaces: for continuous maps
-`f : X ⟶ X'` and `g : Y ⟶ Y'`, pulling back by `f^* ⊗ g^*` and then applying the Künneth map of
-`X` and `Y` is applying the Künneth map of `X'` and `Y'` and then pulling back by `(f × g)^*`. -/
+/-- *Naturality of the cohomology Künneth map* in both spaces: for continuous maps
+$`f : X \longrightarrow X'` and $`g : Y \longrightarrow Y'`, pulling back by $`f^* \otimes g^*` and
+then applying the Künneth map of {name}`X` and {lean}`Y` is applying the Künneth map of {lean}`X'`
+and {lean}`Y'` and then pulling back by $`(f \times g)^*`. -/
 @[reassoc]
 lemma singularCohomologyKunneth_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y')
     (R S : C) (k : Type v) [CommRing k] [Linear k C] [MonoidalLinear k C] {M N P : C}
@@ -134,8 +146,8 @@ variable {k : Type w} [CommRing k] (X Y : TopCat.{w})
 -- only after a long search.
 attribute [local instance high] ModuleCat.hasColimitsOfShape
 
-/-- The slant products of a class of `Hⁿ(X × Y; k ⊗ k, k)` by the classes of `Hₚ(X; k)`, as a
-linear map to `Hom(Hₚ(X; k), H^q(Y; k))`. -/
+/-- The slant products of a class of $`H^n(X \times Y; k \otimes k, k)` by the classes of
+$`H_p(X; k)`, as a linear map to $`\operatorname{Hom}(H_p(X; k), H^q(Y; k))`. -/
 private def slantCross (p q n : ℕ) (h : p + q = n) :
     (X ⊗ Y).singularCohomology (𝟙_ (ModuleCat.{w} k) ⊗ 𝟙_ (ModuleCat.{w} k)) k
         (𝟙_ (ModuleCat.{w} k)) n →ₗ[k]
@@ -150,8 +162,8 @@ private lemma slantCross_apply (p q n : ℕ) (h : p + q = n)
     slantCross X Y p q n h α x = singularSlant k (𝟙_ (ModuleCat.{w} k)) X Y (𝟙 _) p q n h x α :=
   rfl
 
-/-- On the summand `Hᵖ'(X; k) ⊗ H^q'(Y; k)`, the Künneth map followed by the slant products by
-`Hₚ(X; k)` vanishes when `p ≠ p'`. -/
+/-- On the summand $`H^{p'}(X; k) \otimes H^{q'}(Y; k)`, the Künneth map followed by the slant
+products by $`H_p(X; k)` vanishes when $`p \ne p'`. -/
 private lemma slantCross_singularCohomologyKunneth_ιTensorObj_of_ne {p q p' q' n : ℕ}
     (h : p + q = n) (h' : p' + q' = n) (hp : p ≠ p')
     (u : (X.singularCohomology (𝟙_ (ModuleCat.{w} k)) k (𝟙_ (ModuleCat.{w} k)) p' ⊗
@@ -173,9 +185,10 @@ private lemma slantCross_singularCohomologyKunneth_ιTensorObj_of_ne {p q p' q' 
 variable [hX : ∀ p, Projective (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
   (𝟙_ (ModuleCat.{w} k))).obj X)]
 
-/-- For finitely generated projective `Hₚ(X; k)`, the Kronecker map of `X` identifies
-`Hᵖ(X; k) ⊗ H^q(Y; k)` with `Hom(Hₚ(X; k), H^q(Y; k))`, through `Hom(A, k) ⊗ B ≅ Hom(A, B)` for
-finitely generated projective `A`: the class `a ⊗ b` is sent to `x ↦ ⟨a, x⟩ • b`. -/
+/-- For finitely generated projective $`H_p(X; k)`, the Kronecker map of {name}`X` identifies
+$`H^p(X; k) \otimes H^q(Y; k)` with $`\operatorname{Hom}(H_p(X; k), H^q(Y; k))`, through
+$`\operatorname{Hom}(A, k) \otimes B \cong \operatorname{Hom}(A, B)` for finitely generated
+projective $`A`: the class $`a \otimes b` is sent to $`x \mapsto \langle a, x\rangle \cdot b`. -/
 private def kroneckerTensorEquiv (p q : ℕ)
     (hp : Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)) :
@@ -198,8 +211,8 @@ private lemma kroneckerTensorEquiv_tmul_apply (p q : ℕ)
     kroneckerTensorEquiv X Y p q hp (a ⊗ₜ b) x = (X.singularKronecker k p a x : k) • b := by
   simp [kroneckerTensorEquiv]
 
-/-- On the summand `Hᵖ(X; k) ⊗ H^q(Y; k)`, the Künneth map followed by the slant products by
-`Hₚ(X; k)` is the identification `kroneckerTensorEquiv`. -/
+/-- On the summand $`H^p(X; k) \otimes H^q(Y; k)`, the Künneth map followed by the slant products by
+$`H_p(X; k)` is the identification {name}`kroneckerTensorEquiv`. -/
 private lemma slantCross_singularCohomologyKunneth_ιTensorObj (p q n : ℕ) (h : p + q = n)
     (hp : Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X))
@@ -221,8 +234,8 @@ private lemma slantCross_singularCohomologyKunneth_ιTensorObj (p q n : ℕ) (h 
   | add u v hu hv => simp only [map_add, hu, hv]
 
 /-- The inverse of the cohomology Künneth map, as a linear map: a class of
-`Hⁿ(X × Y; k ⊗ k, k)` is sent to the sum over `p + q = n` of the preimages under
-`kroneckerTensorEquiv` of its slant products by the classes of `Hₚ(X; k)`. -/
+$`H^n(X \times Y; k \otimes k, k)` is sent to the sum over $`p + q = n` of the preimages under
+{name}`kroneckerTensorEquiv` of its slant products by the classes of $`H_p(X; k)`. -/
 private def singularCohomologyKunnethInvAux (n : ℕ)
     (hX : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)) :
@@ -310,13 +323,15 @@ private lemma singularCohomologyKunnethInv_comp_singularCohomologyKunneth (n : �
       omega)))
     rw [slantCross_singularCohomologyKunneth_ιTensorObj_of_ne X Y h _ hxp, LinearMap.zero_apply]
 
-/-- **The Künneth isomorphism for cohomology**: over a commutative ring `k`, if the homology
-`Hₚ(X; k)` is projective in every degree and finitely generated in degrees `p ≤ n`, the cohomology
-cross product induces an isomorphism `⨁_{p + q = n} Hᵖ(X; k) ⊗ H^q(Y; k) ≅ Hⁿ(X × Y; k)`, for
-every space `Y`. Here the product is computed from singular chains with coefficients in
-`k ⊗ k ≅ k`, and the pairing `k ⊗ k ⟶ k` is multiplication. Over a commutative semisimple ring,
-for instance a field, every module is projective (`Module.projective_of_isSemisimpleRing`), so
-only the finite generation of `Hₚ(X; k)` is needed there. -/
+/-- *The Künneth isomorphism for cohomology*: over a commutative ring {lean}`k`, if the homology
+$`H_p(X; k)` is projective in every degree and finitely generated in degrees $`p \le n`, the
+cohomology cross product induces an isomorphism
+$`\bigoplus_{p + q = n} H^p(X; k) \otimes H^q(Y; k) \cong H^n(X \times Y; k)`, for every space
+{lean}`Y`. Here the product is computed from singular chains with coefficients in
+$`k \otimes k \cong k`, and the pairing $`k \otimes k \longrightarrow k` is multiplication. Over a
+commutative semisimple ring, for instance a field, every module is projective
+({name (scope := "Mathlib.RingTheory.SimpleModule.InjectiveProjective")}`Module.projective_of_isSemisimpleRing`),
+so only the finite generation of $`H_p(X; k)` is needed there. -/
 def singularCohomologyKunnethIso (n : ℕ)
     (hX : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)) :
@@ -340,8 +355,8 @@ lemma singularCohomologyKunnethIso_hom (n : ℕ)
       (λ_ (𝟙_ (ModuleCat.{w} k))).hom n :=
   (rfl)
 
-/-- Over a commutative ring, the cohomology Künneth map is an isomorphism when the homology of `X`
-is projective, and finitely generated in degrees `p ≤ n`. -/
+/-- Over a commutative ring, the cohomology Künneth map is an isomorphism when the homology of
+{name}`X` is projective, and finitely generated in degrees $`p \le n`. -/
 theorem isIso_singularCohomologyKunneth (n : ℕ)
     (hX : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)) :
@@ -349,10 +364,11 @@ theorem isIso_singularCohomologyKunneth (n : ℕ)
       (λ_ (𝟙_ (ModuleCat.{w} k))).hom n) :=
   (singularCohomologyKunnethIso X Y n hX).isIso_hom
 
-/-- **The Künneth theorem for cohomology**: over a commutative ring `k`, if the homology `Hₚ(X; k)`
-is projective in every degree and finitely generated in degrees `p ≤ n`, for instance if it is
-free of finite rank as for spheres and tori, the cohomology Künneth map
-`⨁_{p + q = n} Hᵖ(X; k) ⊗ H^q(Y; k) ⟶ Hⁿ(X × Y; k)` is bijective for every space `Y`. -/
+/-- *The Künneth theorem for cohomology*: over a commutative ring {lean}`k`, if the homology
+$`H_p(X; k)` is projective in every degree and finitely generated in degrees $`p \le n`, for
+instance if it is free of finite rank as for spheres and tori, the cohomology Künneth map
+$`\bigoplus_{p + q = n} H^p(X; k) \otimes H^q(Y; k) \longrightarrow H^n(X \times Y; k)` is bijective
+for every space {lean}`Y`. -/
 theorem singularCohomologyKunneth_bijective (n : ℕ)
     (hX : ∀ p ≤ n, Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) p).obj
       (𝟙_ (ModuleCat.{w} k))).obj X)) :

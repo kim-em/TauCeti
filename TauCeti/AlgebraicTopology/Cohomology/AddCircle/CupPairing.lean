@@ -7,22 +7,28 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.AddCircle
 public import TauCeti.AlgebraicTopology.Cohomology.Cup.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cup pairing of `(ℝ / pℤ) × Y` is even
+# The cup pairing of $`(\mathbb{R} / p\mathbb{Z}) \times Y` is even
 
-Let `N` be a compact oriented four-manifold with a continuous map `f : N → (ℝ / pℤ) × Y` whose
-image of the integral fundamental class is a cross product, `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class
-`y ∈ H₃(Y; ℤ)`. Through `TauCeti.HomologicalOrientation.cupPairing_apply_eq_singularCupPairing`
-the cup pairing `TauCeti.HomologicalOrientation.cupPairing` against `f_*[N]` is the cup pairing
-with unit coefficients against `[ℝ / pℤ] × y`, whose squares are even
-(`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`). Hence the cup pairing on
-`H²((ℝ / pℤ) × Y; ℤ)` is even.
+Let $`N` be a compact oriented four-manifold with a continuous map
+$`f : N \to (\mathbb{R} / p\mathbb{Z}) \times Y` whose image of the integral fundamental class is a
+cross product, $`f_*[N]_{\mathbb{Z}} = [\mathbb{R} / p\mathbb{Z}] \times y` for a class
+$`y \in H_3(Y; \mathbb{Z})`. Through
+{name}`TauCeti.HomologicalOrientation.cupPairing_apply_eq_singularCupPairing` the cup pairing
+{name}`TauCeti.HomologicalOrientation.cupPairing` against $`f_*[N]` is the cup pairing with unit
+coefficients against $`[\mathbb{R} / p\mathbb{Z}] \times y`, whose squares are even
+({name}`TopCat.even_singularCupPairing_self_addCircle_singularHomologyCross`). Hence the cup pairing
+on $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` is even.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.even_cupPairing_self_addCircleProd`: against a class
-  `f_*[N]_ℤ = [ℝ / pℤ] × y`, the cup pairing of `(ℝ / pℤ) × Y` on `H²` is even.
+* {forward}`TauCeti.HomologicalOrientation.even_cupPairing_self_addCircleProd`: against a class
+  $`f_*[N]_{\mathbb{Z}} = [\mathbb{R} / p\mathbb{Z}] \times y`, the cup pairing of
+  $`(\mathbb{R} / p\mathbb{Z}) \times Y` on $`H^2` is even.
 -/
 
 public section
@@ -42,9 +48,12 @@ variable {N E : Type} [TopologicalSpace N] [T2Space N]
 /- Cohomology and homology with unit coefficients are taken with the `ℤ`-linear structure
 `ModuleCat.instLinear` of a category of modules, as in `TopCat.singularCupPairing`. -/
 attribute [local instance 1100] ModuleCat.instLinear in
-/-- **The cup pairing of `(ℝ / pℤ) × Y` is even.** For a compact oriented four-manifold
-`f : N → (ℝ / pℤ) × Y` with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y; ℤ)`, every class
-`x ∈ H²((ℝ / pℤ) × Y; ℤ)` has even square `⟨x ⌣ x, f_*[N]⟩`. -/
+/-- *The cup pairing of $`(\mathbb{R} / p\mathbb{Z}) \times Y` is even.* For a compact oriented
+four-manifold $`f : N \to (\mathbb{R} / p\mathbb{Z}) \times Y` with
+$`f_*[N]_{\mathbb{Z}} = [\mathbb{R} / p\mathbb{Z}] \times y` for a class
+$`y \in H_3(Y; \mathbb{Z})`, every class
+$`x \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` has even square
+$`\langle x \smile x, f_*[N] \rangle`. -/
 theorem even_cupPairing_self_addCircleProd (o : HomologicalOrientation N E 4)
     (hn : Module.finrank ℝ E = 4) {p : ℝ} [Fact (0 < p)] {Y : TopCat.{0}}
     (f : C(N, ((TopCat.of (AddCircle p) ⊗ Y : TopCat.{0}) : Type)))

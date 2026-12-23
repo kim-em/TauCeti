@@ -8,38 +8,44 @@ module
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.CountableJoin
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import Mathlib.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free action on Milnor's countable join
 
-A group `G` acts on the vertices `⟨i, h⟩` of the countable join of copies of `G` by left
-multiplication of the label, `g • ⟨i, h⟩ = ⟨i, g * h⟩`. This relabelling is a simplicial
-automorphism of the join, so it extends affinely over each simplex to an action of `G` on
-`universalGSpace G` by homeomorphisms. In barycentric coordinates,
-`(g • x) ⟨i, h⟩ = x ⟨i, g⁻¹ * h⟩`.
+A group $`G` acts on the vertices $`\langle i, h\rangle` of the countable join of copies of $`G` by
+left multiplication of the label, $`g \cdot \langle i, h\rangle = \langle i, g \cdot h\rangle`. This
+relabelling is a simplicial automorphism of the join, so it extends affinely over each simplex to an
+action of $`G` on {forward_lean (ns := TauCeti)}`universalGSpace G` by homeomorphisms. In
+barycentric coordinates, $`(g \cdot x)(\langle i, h\rangle) = x(\langle i, g^{-1} \cdot h\rangle)`.
 
 The action is free, and it has the local disjointness asked of the domain of a quotient covering
-map. The open star of a vertex `v`, the set of points whose `v`-coordinate is positive, is carried
-by `g` onto the open star of `⟨v.1, g * v.2⟩`. If `g ≠ 1` these are open stars of two distinct
-vertices over the same index, and they are disjoint because the carrier of a point of a join
-contains at most one vertex over each index.
+map. The open star of a vertex $`v`, the set of points whose $`v`-coordinate is positive, is carried
+by $`g` onto the open star of $`\langle v_1, g \cdot v_2\rangle`, where
+$`v = \langle v_1, v_2\rangle`. If $`g \ne 1` these are open stars of two distinct vertices over the
+same index, and they are disjoint because the carrier of a point of a join contains at most one
+vertex over each index.
 
 ## Main definitions
 
-* `TauCeti.instMulActionUniversalGSpace`: the action of `G` on `universalGSpace G`.
+* {forward}`TauCeti.instMulActionUniversalGSpace`: the action of $`G` on
+  {forward_lean (ns := TauCeti)}`universalGSpace G`.
 
 ## Main results
 
-* `TauCeti.universalGSpace_smul_apply`: the action on barycentric coordinates.
-* `TauCeti.instContinuousConstSMulUniversalGSpace`: each translation is continuous.
-* `TauCeti.smul_mem_openStarRealization_universalGSpace_iff`: translation permutes open stars.
-* `TauCeti.eq_one_of_image_smul_openStarRealization_inter_nonempty`: the translates of an open
-  star by distinct group elements are disjoint.
-* `TauCeti.instIsCancelSMulUniversalGSpace`: the action is free.
+* {forward}`TauCeti.universalGSpace_smul_apply`: the action on barycentric coordinates.
+* {forward}`TauCeti.instContinuousConstSMulUniversalGSpace`: each translation is continuous.
+* {forward}`TauCeti.smul_mem_openStarRealization_universalGSpace_iff`: translation permutes open
+  stars.
+* {forward}`TauCeti.eq_one_of_image_smul_openStarRealization_inter_nonempty`: the translates of an
+  open star by distinct group elements are disjoint.
+* {forward}`TauCeti.instIsCancelSMulUniversalGSpace`: the action is free.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430--436.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430--436.
 -/
 
 public section
@@ -54,8 +60,8 @@ universe u
 
 variable {G : Type u} [Group G]
 
-/-- A group acts on Milnor's countable join of copies of itself through the simplicial
-automorphisms `⟨i, h⟩ ↦ ⟨i, g * h⟩`, extended affinely over each simplex. -/
+/-- A group acts on Milnor's countable join of copies of itself through the simplicial automorphisms
+$`\langle i, h\rangle \mapsto \langle i, g \cdot h\rangle`, extended affinely over each simplex. -/
 instance instSMulUniversalGSpace : SMul G (universalGSpace G) where
   smul g :=
     -- `indexedJoinMap` is typed with the classical decidable equality of its vertex type, which

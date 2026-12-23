@@ -8,30 +8,33 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Excision
 public import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Singular.Attach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology of an attachment
 
-Let `Z` be obtained from a closed subset `X` by attaching `A` along `S` through a map of pairs
-`f : (A, S) ⟶ (Z, X)`, where `S` has an open neighbourhood `O` in `A` which a deformation of `A`
-fixing `S` pushes into `S`. Then `f` induces isomorphisms `Hⁿ(Z, X) ≅ Hⁿ(A, S)` on relative
-singular cohomology, with arbitrary coefficients, in every degree
-(`TopPair.isIso_singularCohomologyMap_of_attach`). This is the cohomology form of
-`TopPair.isIso_singularHomologyMap_of_attach`, proved in the same way: the subspaces are thickened
-to the open neighbourhoods `O` of `S` and `X ∪ φ(O)` of `X`, which the deformation and its
-extension (`Topology.IsClosedEmbedding.attachDeformation`) push back into the subspaces, and
-excision compares the thickened pairs.
+Let $`Z` be obtained from a closed subset $`X` by attaching $`A` along $`S` through a map of pairs
+$`f : (A, S) \longrightarrow (Z, X)`, where $`S` has an open neighbourhood $`O` in $`A` which a
+deformation of $`A` fixing $`S` pushes into $`S`. Then $`f` induces isomorphisms
+$`H^n(Z, X) \cong H^n(A, S)` on relative singular cohomology, with arbitrary coefficients, in every
+degree ({forward}`TopPair.isIso_singularCohomologyMap_of_attach`). This is the cohomology form of
+{name}`TopPair.isIso_singularHomologyMap_of_attach`, proved in the same way: the subspaces are
+thickened to the open neighbourhoods $`O` of $`S` and $`X \cup \varphi(O)` of $`X`, which the
+deformation and its extension ({name}`Topology.IsClosedEmbedding.attachDeformation`) push back into
+the subspaces, and excision compares the thickened pairs.
 
 ## Main results
 
-* `TopPair.isIso_singularCohomologyMap_ofSubsetMap_union_image`: excision of the complement of the
-  attached space from the thickened pair `(Z, X ∪ φ(O))`.
-* `TopPair.isIso_singularCohomologyMap_of_attach`: attaching along a subspace with a deformation
-  neighbourhood induces isomorphisms on relative singular cohomology.
+* {forward}`TopPair.isIso_singularCohomologyMap_ofSubsetMap_union_image`: excision of the complement
+  of the attached space from the thickened pair $`(Z, X \cup \varphi(O))`.
+* {forward}`TopPair.isIso_singularCohomologyMap_of_attach`: attaching along a subspace with a
+  deformation neighbourhood induces isomorphisms on relative singular cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1,
   Proposition 2.22 and its proof (good pairs and excision).
 -/
 
@@ -50,9 +53,10 @@ variable {P : TopPair.{w}} {Z : TopCat.{w}} {X : Set Z} {O : Set P.fst}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   (k : Type*) [Ring k] [Linear k C] (M : C) (n : ℕ)
 
-/-- **Excision for the thickening of an attachment, in cohomology.** Under the hypotheses of
-`TopPair.isIso_singularHomologyMap_ofSubsetMap_union_image`, the map of pairs
-`(A, O) ⟶ (Z, X ∪ φ(O))` induced by `φ` induces isomorphisms on relative singular cohomology. -/
+/-- *Excision for the thickening of an attachment, in cohomology.* Under the hypotheses of
+{name}`TopPair.isIso_singularHomologyMap_ofSubsetMap_union_image`, the map of pairs
+$`(A, O) \longrightarrow (Z, X \cup \varphi(O))` induced by {lean}`φ` induces isomorphisms on
+relative singular cohomology. -/
 theorem isIso_singularCohomologyMap_ofSubsetMap_union_image {A : TopCat.{w}} {O : Set A}
     (φ : A ⟶ Z) (hX : IsClosed X) (hφ : IsClosedEmbedding φ) (hO : IsOpen O)
     (hφX : ∀ a, φ a ∈ X → a ∈ O) (hcover : X ∪ range φ = univ)
@@ -64,10 +68,10 @@ theorem isIso_singularCohomologyMap_ofSubsetMap_union_image {A : TopCat.{w}} {O 
     (isOpen_cond_union_image_compl φ hX hφ hO hφX hcover) (iUnion_cond_union_image_compl φ)
     (cond_union_image_compl_subset_range_or_subset_range_fst φ hcover hφO) n
 
-/-- **Attaching along a subspace with a deformation neighbourhood induces isomorphisms on relative
-cohomology.** Under the hypotheses of `TopPair.isIso_singularHomologyMap_of_attach`, the map of
-pairs `f : (A, S) ⟶ (Z, X)` induces isomorphisms `Hⁿ(Z, X) ≅ Hⁿ(A, S)` on relative singular
-cohomology, with arbitrary coefficients, in every degree. -/
+/-- *Attaching along a subspace with a deformation neighbourhood induces isomorphisms on relative
+cohomology.* Under the hypotheses of {name}`TopPair.isIso_singularHomologyMap_of_attach`, the map of
+pairs $`f : (A, S) \longrightarrow (Z, X)` induces isomorphisms $`H^n(Z, X) \cong H^n(A, S)` on
+relative singular cohomology, with arbitrary coefficients, in every degree. -/
 theorem isIso_singularCohomologyMap_of_attach (f : P ⟶ ofSubset X) (hX : IsClosed X)
     (hf : IsClosedEmbedding (Hom.fst f)) (hfX : ∀ a, Hom.fst f a ∈ X → a ∈ range P.map)
     (hcover : X ∪ range (Hom.fst f) = univ) (hO : IsOpen O) (hSO : range P.map ⊆ O)

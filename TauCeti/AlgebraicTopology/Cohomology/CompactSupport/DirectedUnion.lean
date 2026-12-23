@@ -7,43 +7,48 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Extension
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with compact supports of a directed union of open sets
 
-Extension along the inclusions of open subsets makes `V ↦ Hⁿ_c(V)` a functor on the open subsets of
-a Hausdorff space `X` (`TopCat.compactSupportCohomologyOpens`), with a cocone to `Hⁿ_c(X)`
-(`TopCat.compactSupportCohomologyOpensCocone`). If `X` is the union of a directed family of open
-sets `U i`, then `Hⁿ_c(X)` is the colimit of the groups `Hⁿ_c(U i)`
-(`TopCat.isColimitCompactSupportCohomologyOpensCocone`).
+Extension along the inclusions of open subsets makes $`V \mapsto H^n_c(V)` a functor on the open
+subsets of a Hausdorff space $`X` ({forward}`TopCat.compactSupportCohomologyOpens`), with a cocone
+to $`H^n_c(X)` ({forward}`TopCat.compactSupportCohomologyOpensCocone`). If $`X` is the union of a
+directed family of open sets $`U(i)`, then $`H^n_c(X)` is the colimit of the groups $`H^n_c(U i)`
+({forward}`TopCat.isColimitCompactSupportCohomologyOpensCocone`).
 
-Both halves of the proof rest on compactness. A class of `Hⁿ_c(X)` comes from `Hⁿ(X, X ∖ K)` for
-some compact `K`, and `K` lies in some `U i`, so the class is extended from `Hⁿ_c(U i)`
-(`TopCat.exists_compactSupportCohomologyExtend_eq`,
-`TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top`). A class of `Hⁿ_c(U i)` whose
-extension vanishes dies in some `Hⁿ(X, X ∖ L)` with `L` compact, and `L` lies in some `U j` with
-`i ≤ j`; excision for the compact set `L` inside `U j` shows that the class already vanishes in
-`Hⁿ_c(U j)`
-(`TopCat.compactSupportCohomologyι_eq_zero_of_restrict_eq_zero`,
-`TopCat.exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top`).
+Both halves of the proof rest on compactness. A class of $`H^n_c(X)` comes from
+$`H^n(X, X \setminus K)` for some compact $`K`, and $`K` lies in some $`U(i)`, so the class is
+extended from $`H^n_c(U i)` ({name}`TopCat.exists_compactSupportCohomologyExtend_eq`,
+{forward}`TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top`). A class of $`H^n_c(U i)`
+whose extension vanishes dies in some $`H^n(X, X \setminus L)` with $`L` compact, and $`L` lies in
+some $`U(j)` with $`i \le j`; excision for the compact set $`L` inside $`U(j)` shows that the class
+already vanishes in $`H^n_c(U j)`
+({name}`TopCat.compactSupportCohomologyι_eq_zero_of_restrict_eq_zero`,
+{forward}`TopCat.exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top`).
 
 This is the step of the proof of Poincaré duality that passes to increasing unions of open subsets
 of a manifold.
 
 ## Main definitions and results
 
-* `TopCat.compactSupportCohomologyOpens`: the functor `V ↦ Hⁿ_c(V)` on the open subsets of `X`.
-* `TopCat.compactSupportCohomologyExtend_toTopCat_map_comp`: for opens `V ≤ W`, extending a class
-  from `V` to `X` is extending it to `W` and then to `X`.
-* `TopCat.compactSupportCohomologyOpensCocone`: its cocone to `Hⁿ_c(X)`, by extension.
-* `TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top` and
-  `TopCat.exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top`: the description of the
-  elements of the colimit over a directed open cover.
-* `TopCat.isColimitCompactSupportCohomologyOpensCocone`: `Hⁿ_c(X) = colim_i Hⁿ_c(U i)`.
+* {forward}`TopCat.compactSupportCohomologyOpens`: the functor $`V \mapsto H^n_c(V)` on the open
+  subsets of $`X`.
+* {forward}`TopCat.compactSupportCohomologyExtend_toTopCat_map_comp`: for opens $`V \le W`,
+  extending a class from $`V` to $`X` is extending it to $`W` and then to $`X`.
+* {forward}`TopCat.compactSupportCohomologyOpensCocone`: its cocone to $`H^n_c(X)`, by extension.
+* {forward}`TopCat.exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top` and
+  {forward}`TopCat.exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top`: the
+  description of the elements of the colimit over a directed open cover.
+* {forward}`TopCat.isColimitCompactSupportCohomologyOpensCocone`:
+  $`H^n_c(X) = \operatorname{colim}_i H^n_c(U(i))`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, step (3) of the proof of Lemma 3.36 (compactly supported cohomology of an
   increasing union of open sets is the direct limit).
 -/
@@ -66,8 +71,8 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{v} C] [Abelian C] {R : C}
 variable [T2Space X]
 
 variable (R k M X) in
-/-- Cohomology with compact supports on the open subsets of a Hausdorff space `X`, as a functor
-`V ↦ Hⁿ_c(V)` along the extensions by zero. -/
+/-- Cohomology with compact supports on the open subsets of a Hausdorff space {lean}`X`, as a
+functor $`V \mapsto H^n_c(V)` along the extensions by zero. -/
 -- Its object part must compute: otherwise `map` and the cocone legs could only be stated through
 -- `eqToHom` transports along equalities of objects.
 @[expose, simps]
@@ -81,7 +86,8 @@ def compactSupportCohomologyOpens (n : ℕ) : Opens X ⥤ ModuleCat.{v} k where
       (compactSupportCohomologyExtend_comp (isOpenEmbedding_toTopCat_map h₁)
         (isOpenEmbedding_toTopCat_map h₂) n _)
 
-/-- Extending a class from `V` to `X` is extending it to `W` and then to `X`, for opens `V ≤ W`. -/
+/-- Extending a class from {lean}`V` to {lean}`X` is extending it to {lean}`W` and then to
+{lean}`X`, for opens $`V \le W`. -/
 @[reassoc, elementwise]
 lemma compactSupportCohomologyExtend_toTopCat_map_comp {V W : Opens X} (h : V ⟶ W) (n : ℕ) :
     compactSupportCohomologyExtend (R := R) (k := k) (M := M) (isOpenEmbedding_toTopCat_map h) n ≫
@@ -92,8 +98,8 @@ lemma compactSupportCohomologyExtend_toTopCat_map_comp {V W : Opens X} (h : V �
     (compactSupportCohomologyExtend_congr (toTopCat_map_comp_inclusion' h) _ _ n)
 
 variable (R k M X) in
-/-- The cocone of the extensions `Hⁿ_c(V) ⟶ Hⁿ_c(X)` along the inclusions of the open subsets
-`V` of a Hausdorff space `X`. -/
+/-- The cocone of the extensions $`H^n_c(V) \longrightarrow H^n_c(X)` along the inclusions of the
+open subsets $`V` of a Hausdorff space {lean}`X`. -/
 -- Its point must compute, so that its legs are the extensions `Hⁿ_c(V) ⟶ Hⁿ_c(X)` on the nose.
 @[expose, simps]
 def compactSupportCohomologyOpensCocone (n : ℕ) : Cocone (compactSupportCohomologyOpens R k M X n)
@@ -108,7 +114,7 @@ def compactSupportCohomologyOpensCocone (n : ℕ) : Cocone (compactSupportCohomo
 
 variable {ι : Type*} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι] {U : ι → Opens X}
 
-/-- **Every compactly supported class of a directed open union comes from a member.** -/
+/-- *Every compactly supported class of a directed open union comes from a member.* -/
 theorem exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top (hU : Monotone U)
     (hcover : ⨆ i, U i = ⊤) {n : ℕ} (x : X.compactSupportCohomology R k M n) :
     ∃ i z, compactSupportCohomologyExtend (U i).isOpenEmbedding n z = x := by
@@ -118,8 +124,8 @@ theorem exists_compactSupportCohomologyExtend_eq_of_iSup_eq_top (hU : Monotone U
     (fun x hx ↦ ⟨⟨x, hi hx⟩, rfl⟩) y
   exact ⟨i, z, hz⟩
 
-/-- **A compactly supported class of a member of a directed open union whose extension vanishes
-already vanishes in a larger member.** -/
+/-- *A compactly supported class of a member of a directed open union whose extension vanishes
+already vanishes in a larger member.* -/
 theorem exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top (hU : Monotone U)
     (hcover : ⨆ i, U i = ⊤) {n : ℕ} {i : ι}
     (z : ((toTopCat X).obj (U i)).compactSupportCohomology R k M n)
@@ -155,9 +161,9 @@ theorem exists_compactSupportCohomologyExtend_map_eq_zero_of_iSup_eq_top (hU : M
     singularCohomologyMap_ofSubsetMap_id_trans hle hK₂L]
   exact hL
 
-/-- **Cohomology with compact supports of a directed open union.** If a Hausdorff space `X` is the
-union of a directed family of open sets `U i`, then `Hⁿ_c(X)` is the colimit of the groups
-`Hⁿ_c(U i)` along the extensions. -/
+/-- *Cohomology with compact supports of a directed open union.* If a Hausdorff space {lean}`X` is
+the union of a directed family of open sets $`U(i)`, then $`H^n_c(X)` is the colimit of the groups
+$`H^n_c(U i)` along the extensions. -/
 def isColimitCompactSupportCohomologyOpensCocone {J : Type v} [Preorder J]
     [IsDirected J (· ≤ ·)] [Nonempty J] {V : J → Opens X} (hV : Monotone V)
     (hcover : ⨆ j, V j = ⊤) (n : ℕ) :

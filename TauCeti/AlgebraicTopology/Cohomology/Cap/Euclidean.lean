@@ -13,56 +13,63 @@ public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.CategoryTheory.Linear.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capping with the fundamental class of a star-convex compact subset of a vector space
 
-Let `F` be a finite-dimensional real normed space of dimension `d`, with a homological orientation
-`o`, and let `K ⊆ F` be compact and star-convex about a point `y ∈ K`. Capping with the fundamental
-class `μ_K ∈ H_d(F, F ∖ K; ℤ)` of `o` along `K` is bijective
+Let $`F` be a finite-dimensional real normed space of dimension $`d`, with a homological orientation
+$`o`, and let $`K \subseteq F` be compact and star-convex about a point $`y \in K`. Capping with the
+fundamental class $`\mu_K \in H_d(F, F \setminus K; \mathbb{Z})` of $`o` along $`K` is bijective
 
-`Hᵖ(F, F ∖ K; L) ⟶ H_q(F; L)`,  `p + q = d`,
+$`H^p(F, F \setminus K; L) \longrightarrow H_q(F; L)`,  $`p + q = d`,
 
-for every abelian group `L`
-(`TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`). This is
-the base case `M = ℝⁿ` of Hatcher's proof of Poincaré duality for noncompact manifolds
-(Theorem 3.35): the duality map of `ℝⁿ` is the direct limit of these maps over compact
-star-convex sets, which are cofinal among compact sets.
+for every abelian group $`L`
+({forward}`TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`).
+This is the base case $`M = \mathbb{R}^n` of Hatcher's proof of Poincaré duality for noncompact
+manifolds (Theorem 3.35): the duality map of $`\mathbb{R}^n` is the direct limit of these maps over
+compact star-convex sets, which are cofinal among compact sets.
 
-The two sides are concentrated in a single degree. Removing `K` or removing `y` gives homotopy
-equivalent complements, so `Hᵖ(F, F ∖ K; L)` is the local cohomology `Hᵖ(F, F ∖ {y}; L)`
-(`TauCeti.isIso_singularCohomologyMap_compl_of_starConvex`), which vanishes for `p ≠ d`; and `F`
-is contractible, so `H_q(F; L)` vanishes for `q ≠ 0`. By naturality of the relative cap product,
-capping with `μ_K` corresponds to capping with its restriction to `y`, the local orientation
-`o y`. In the remaining degree `p = d`, `q = 0`, the augmentation `ε : H₀(F; L) ⟶ L` of a cap
-product into degree zero is the Kronecker pairing (`TopPair.singularCap_comp_singularHomology₀ε`),
-and the Kronecker pairing with a local orientation identifies `Hᵈ(F, F ∖ {y}; L)` with `L`
-(`TauCeti.LocalOrientation.cohomologyEquiv`).
+The two sides are concentrated in a single degree. Removing $`K` or removing $`y` gives homotopy
+equivalent complements, so $`H^p(F, F \setminus K; L)` is the local cohomology
+$`H^p(F, F \setminus \{y\}; L)` ({name}`TauCeti.isIso_singularCohomologyMap_compl_of_starConvex`),
+which vanishes for $`p \ne d`; and $`F` is contractible, so $`H_q(F; L)` vanishes for $`q \ne 0`. By
+naturality of the relative cap product, capping with $`\mu_K` corresponds to capping with its
+restriction to $`y`, the local orientation $`o(y)`. In the remaining degree $`p = d`, $`q = 0`, the
+augmentation $`\varepsilon : H_0(F; L) \longrightarrow L` of a cap product into degree zero is the
+Kronecker pairing ({name}`TopPair.singularCap_comp_singularHomology₀ε`), and the Kronecker pairing
+with a local orientation identifies $`H^d(F, F \setminus \{y\}; L)` with $`L`
+({name}`TauCeti.LocalOrientation.cohomologyEquiv`).
 
-In particular, for an orientation `ω` of `F`, of dimension `n + 1`, capping the local orientation
-selected by `ω` with the local cohomology generator selected by `ω` gives a class of augmentation
-one in `H₀(F; ℤ)` (`Orientation.singularCap_localCohomologyClass_localOrientation`).
+In particular, for an orientation $`\omega` of $`F`, of dimension $`n + 1`, capping the local
+orientation selected by $`\omega` with the local cohomology generator selected by $`\omega` gives a
+class of augmentation one in $`H_0(F; \mathbb{Z})`
+({forward}`Orientation.singularCap_localCohomologyClass_localOrientation`).
 
 ## Main results
 
-* `Orientation.singularCap_localCohomologyClass_localOrientation`: `ε (μ₀ ⌢ u₀) = 1` for the local
-  orientation `μ₀` and the local cohomology generator `u₀` selected by an orientation.
-* `TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`: capping
-  with the fundamental class along a compact star-convex set is bijective in all degrees.
+* {forward}`Orientation.singularCap_localCohomologyClass_localOrientation`:
+  $`\varepsilon(\mu_0 \frown u_0) = 1` for the local orientation $`\mu_0` and the local cohomology
+  generator $`u_0` selected by an orientation.
+* {forward}`TauCeti.HomologicalOrientation.bijective_singularCap_fundamentalClassOn_of_starConvex`:
+  capping with the fundamental class along a compact star-convex set is bijective in all degrees.
 
 ## Implementation notes
 
-The coefficient conventions are those of `TauCeti.HomologicalOrientation.fundamentalClassOn`:
-singular chains have the integral coefficients `ModuleCat.of ℤ (ULift ℤ)`, `Hᵖ(-; L)` is computed
-from cochains on them with values in `L`, and the cap product pairs the two along the right
-unitors `ℤ ⟶ ℤ ⊗ 𝟙` and `L ⊗ 𝟙 ⟶ L`. Instance search finds the `ℤ`-linear structure of
-`ModuleCat ℤ` as a preadditive category, which is monoidal linear by the local instance
-`CategoryTheory.MonoidalPreadditive.monoidalLinearInt`.
+The coefficient conventions are those of {name}`TauCeti.HomologicalOrientation.fundamentalClassOn`:
+singular chains have the integral coefficients {lean}`ModuleCat.of ℤ (ULift ℤ)`, $`H^p(-; L)` is
+computed from cochains on them with values in $`L`, and the cap product pairs the two along the
+right unitors $`\mathbb{Z} \longrightarrow \mathbb{Z} \otimes 𝟙` and
+$`L \otimes 𝟙 \longrightarrow L`. Instance search finds the $`\mathbb{Z}`-linear structure of
+{lean}`ModuleCat ℤ` as a preadditive category, which is monoidal linear by the local instance
+{name}`CategoryTheory.MonoidalPreadditive.monoidalLinearInt`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 3.3, the proof of Theorem 3.35, case `M = ℝⁿ`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 3.3, the proof of Theorem 3.35, case $`M = \mathbb{R}^n`.
 -/
 
 public section
@@ -79,10 +86,11 @@ open TauCeti
 
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
 
-/-- **Capping the local orientation with the dual local cohomology generator**: for an orientation
-`ω` of a real normed space `F` of dimension `n + 1`, the cap product `μ₀ ⌢ u₀` of the local
-orientation `μ₀ ∈ Hₙ₊₁(F, F ∖ {0}; ℤ)` and the local cohomology generator
-`u₀ ∈ Hⁿ⁺¹(F, F ∖ {0}; ℤ)` selected by `ω` has augmentation one in `H₀(F; ℤ) ≅ ℤ`. -/
+/-- *Capping the local orientation with the dual local cohomology generator*: for an orientation
+{lean}`ω` of a real normed space {lean}`F` of dimension $`n + 1`, the cap product
+$`\mu_0 \frown u_0` of the local orientation $`\mu_0 \in H_{n+1}(F, F \setminus \{0\}; \mathbb{Z})`
+and the local cohomology generator $`u_0 \in H^{n+1}(F, F \setminus \{0\}; \mathbb{Z})` selected by
+{lean}`ω` has augmentation one in $`H_0(F; \mathbb{Z}) \cong \mathbb{Z}`. -/
 theorem singularCap_localCohomologyClass_localOrientation (ω : Orientation ℝ F (Fin (n + 1)))
     (hF : finrank ℝ F = n + 1) :
     (TopCat.of F).singularHomology₀ε (ModuleCat.of ℤ (ULift.{0} ℤ))
@@ -99,10 +107,11 @@ namespace TauCeti.HomologicalOrientation
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {d : ℕ}
   (o : HomologicalOrientation F F d) (hd : finrank ℝ F = d) (L : ModuleCat.{0} ℤ)
 
-/-- **Capping with the fundamental class along a compact star-convex set is bijective**: for a
-compact set `K` in a finite-dimensional real normed space `F` of dimension `d`, star-convex about
-a point `y ∈ K`, capping with the fundamental class `μ_K` of a homological orientation along `K`
-is bijective `Hᵖ(F, F ∖ K; L) ⟶ H_q(F; L)` for every abelian group `L` and all `p + q = d`. -/
+/-- *Capping with the fundamental class along a compact star-convex set is bijective*: for a compact
+set {lean}`K` in a finite-dimensional real normed space {lean}`F` of dimension {lean}`d`,
+star-convex about a point $`y \in K`, capping with the fundamental class $`\mu_K` of a homological
+orientation along {lean}`K` is bijective $`H^p(F, F \setminus K; L) \longrightarrow H_q(F; L)` for
+every abelian group {lean}`L` and all $`p + q = d`. -/
 theorem bijective_singularCap_fundamentalClassOn_of_starConvex {K : Set F} (hK : IsCompact K)
     {y : F} (hKy : StarConvex ℝ y K) (hy : y ∈ K) (p q : ℕ) (h : p + q = d) :
     Function.Bijective fun α : (TopPair.ofSubset (Kᶜ : Set (TopCat.of F))).singularCohomology

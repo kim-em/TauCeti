@@ -7,18 +7,21 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Bockstein
 public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bockstein on singular cohomology with compact supports
 
-The relative map `TopPair.singularCohomologyBockstein` induces
-`TopCat.compactSupportCohomologyBockstein` by functoriality of the colimit over compact supports.
-It commutes with proper pullback and with morphisms of short exact coefficient sequences.
-The exactness laws `TopCat.compactSupportCohomology_exact_coefficient₁` through
-`TopCat.compactSupportCohomology_exact_coefficient₃` use exactness of filtered colimits in
-`ModuleCat`.
+The relative map {name}`TopPair.singularCohomologyBockstein` induces
+{forward}`TopCat.compactSupportCohomologyBockstein` by functoriality of the colimit over compact
+supports. It commutes with proper pullback and with morphisms of short exact coefficient sequences.
+The exactness laws {forward}`TopCat.compactSupportCohomology_exact_coefficient₁` through
+{forward}`TopCat.compactSupportCohomology_exact_coefficient₃` use exactness of filtered colimits in
+{name}`ModuleCat`.
 
-See [Hatcher, *Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+See [Hatcher, _Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
 Section 3.E for the coefficient Bockstein and Section 3.3 for the compact-support direct limit.
 -/
 
@@ -45,15 +48,17 @@ def compactSupportCohomologyDiagramBockstein (hS : S.ShortExact) (n m : ℕ)
   naturality _ _ i := (TopPair.singularCohomologyBockstein_naturality R k hS
     (TopPair.ofSubsetMap (𝟙 X) (mapsTo_id_compl_compacts i.le)) n m h).symm
 
-/-- For projective `R` and a short exact sequence `S`, the relative connecting maps induce
-the Bockstein `Hⁿ_c(X; S.X₃) ⟶ Hᵐ_c(X; S.X₁)` for `n + 1 = m`. -/
+/-- For projective {lean}`R` and a short exact sequence {lean}`S`, the relative connecting maps
+induce the Bockstein $`H^n_c(X; -)` with coefficients in {lean}`S.X₃` to $`H^m_c(X; -)` with
+coefficients in {lean}`S.X₁` for $`n + 1 = m`. -/
 def compactSupportCohomologyBockstein (hS : S.ShortExact) (n m : ℕ) (h : n + 1 = m := by lia) :
     X.compactSupportCohomology R k S.X₃ n ⟶ X.compactSupportCohomology R k S.X₁ m :=
   compactSupportCohomologyMapOfNatTrans (X.compactSupportCohomologyDiagramBockstein R k hS n m h)
 
 variable {X R k}
 
-/-- The Bockstein transformation acts at `K` by the relative Bockstein of `(X, X ∖ K)`. -/
+/-- The Bockstein transformation acts at {lean}`K` by the relative Bockstein of
+$`(X, X \setminus K)`. -/
 @[simp]
 lemma compactSupportCohomologyDiagramBockstein_app (hS : S.ShortExact) (n m : ℕ)
     (K : Compacts X) (h : n + 1 = m := by lia) :
@@ -70,8 +75,8 @@ lemma compactSupportCohomologyMapOfNatTrans_bockstein (hS : S.ShortExact) (n m :
       X.compactSupportCohomologyBockstein R k hS n m h :=
   (rfl)
 
-/-- On the `K`-stage of cohomology with compact supports, the Bockstein is induced by the
-relative Bockstein of `(X, X ∖ K)`. -/
+/-- On the {lean}`K`-stage of cohomology with compact supports, the Bockstein is induced by the
+relative Bockstein of $`(X, X \setminus K)`. -/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyι_compactSupportCohomologyBockstein
     (hS : S.ShortExact) (n m : ℕ) (K : Compacts X) (h : n + 1 = m := by lia) :
@@ -82,8 +87,8 @@ lemma compactSupportCohomologyι_compactSupportCohomologyBockstein
   compactSupportCohomologyι_compactSupportCohomologyMapOfNatTrans
     (X.compactSupportCohomologyDiagramBockstein R k hS n m h) K
 
-/-- A morphism `φ : S ⟶ S'` of short exact coefficient sequences commutes with their
-Bocksteins on singular cohomology with compact supports. -/
+/-- A morphism $`\varphi : S \longrightarrow S'` of short exact coefficient sequences commutes with
+their Bocksteins on singular cohomology with compact supports. -/
 @[reassoc]
 lemma compactSupportCohomologyBockstein_naturality_coefficients {S' : ShortComplex C}
     (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') (n m : ℕ)
@@ -100,7 +105,7 @@ lemma compactSupportCohomologyBockstein_naturality_coefficients {S' : ShortCompl
   exact (TopPair.ofSubset (K : Set X)ᶜ).singularCohomologyBockstein_naturality_coefficients_assoc
     R k hS hS' φ n m h _
 
-/-- The compact-support Bockstein commutes with pullback along a proper map `f`. -/
+/-- The compact-support Bockstein commutes with pullback along a proper map {lean}`f`. -/
 @[reassoc]
 lemma compactSupportCohomologyBockstein_naturality {Y : TopCat.{v}} (hS : S.ShortExact)
     (f : X ⟶ Y) (hf : IsProperMap f) (n m : ℕ) (h : n + 1 = m := by lia) :
@@ -114,7 +119,8 @@ lemma compactSupportCohomologyBockstein_naturality {Y : TopCat.{v}} (hS : S.Shor
   exact TopPair.singularCohomologyBockstein_naturality_assoc R k hS
     (TopPair.ofSubsetMap f (mapsTo_compl_compacts_properPreimage f hf K)) n m h _
 
-/-- Changing coefficients by `S.g` and then taking the compact-support Bockstein gives zero. -/
+/-- Changing coefficients by {lean}`S.g` and then taking the compact-support Bockstein gives zero.
+-/
 @[reassoc (attr := simp)]
 lemma comp_compactSupportCohomologyBockstein (hS : S.ShortExact) (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -125,7 +131,8 @@ lemma comp_compactSupportCohomologyBockstein (hS : S.ShortExact) (n m : ℕ)
     compactSupportCohomologyι_compactSupportCohomologyBockstein,
     TopPair.comp_singularCohomologyBockstein_assoc, zero_comp, comp_zero]
 
-/-- Taking the compact-support Bockstein and then changing coefficients by `S.f` gives zero. -/
+/-- Taking the compact-support Bockstein and then changing coefficients by {lean}`S.f` gives zero.
+-/
 @[reassoc (attr := simp)]
 lemma compactSupportCohomologyBockstein_comp (hS : S.ShortExact) (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -136,7 +143,8 @@ lemma compactSupportCohomologyBockstein_comp (hS : S.ShortExact) (n m : ℕ)
     compactSupportCohomologyι_compactSupportCohomologyCoefficientMap,
     TopPair.singularCohomologyBockstein_comp_assoc, zero_comp, comp_zero]
 
-/-- The compact-support coefficient sequence is exact at `Hᵐ_c(X; S.X₁)` for `n + 1 = m`. -/
+/-- The compact-support coefficient sequence is exact at $`H^m_c(X; -)` with coefficients in
+{lean}`S.X₁` for $`n + 1 = m`. -/
 lemma compactSupportCohomology_exact_coefficient₁ (hS : S.ShortExact) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     Function.Exact (X.compactSupportCohomologyBockstein R k hS n m h)
@@ -151,7 +159,8 @@ lemma compactSupportCohomology_exact_coefficient₁ (hS : S.ShortExact) (n m : �
       exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
           ((TopPair.ofSubset (K : Set X)ᶜ).singularCohomology_exact_coefficient₁ R k hS n m h)
 
-/-- The compact-support coefficient sequence is exact at `Hⁿ_c(X; S.X₂)`. -/
+/-- The compact-support coefficient sequence is exact at $`H^n_c(X; -)` with coefficients in
+{lean}`S.X₂`. -/
 lemma compactSupportCohomology_exact_coefficient₂ (hS : S.ShortExact) (n : ℕ) :
     Function.Exact (X.compactSupportCohomologyCoefficientMap R k S.f n)
       (X.compactSupportCohomologyCoefficientMap R k S.g n) := by
@@ -163,7 +172,8 @@ lemma compactSupportCohomology_exact_coefficient₂ (hS : S.ShortExact) (n : ℕ
   exact (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
     ((TopPair.ofSubset (K : Set X)ᶜ).singularCohomology_exact_coefficient₂ R k hS n)
 
-/-- The compact-support coefficient sequence is exact at `Hⁿ_c(X; S.X₃)` for `n + 1 = m`. -/
+/-- The compact-support coefficient sequence is exact at $`H^n_c(X; -)` with coefficients in
+{lean}`S.X₃` for $`n + 1 = m`. -/
 lemma compactSupportCohomology_exact_coefficient₃ (hS : S.ShortExact) (n m : ℕ)
     (h : n + 1 = m := by lia) :
     Function.Exact (X.compactSupportCohomologyCoefficientMap R k S.g n)

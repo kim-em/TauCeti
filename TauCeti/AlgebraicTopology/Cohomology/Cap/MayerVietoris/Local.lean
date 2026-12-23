@@ -8,10 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Support
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 
+set_option doc.verso true
+
 /-! # The signed support-local cap connecting square
 
-Capping native relative small cycles with a cocycle `α` and applying the connecting map gives
-`(-1)^(p+1)` times the localized cap with `ζ`, the common coboundary of lifts differing by `α`.
+Capping native relative small cycles with a cocycle $`\alpha` and applying the connecting map gives
+$`(-1)^{p+1}` times the localized cap with $`\zeta`, the common coboundary of lifts differing by
+$`\alpha`.
 -/
 
 public noncomputable section
@@ -101,7 +104,7 @@ private lemma restrictSubsetMap_relativeCapInto_sub_eq_capChain (hCA : C ≤ A) 
     ((TopPair.singularChainComplexMap (TopPair.ofSubsetMap (𝟙 X) hCB) ℤₘ).f p ≫ ψ)
   erw [← hm, hθ]
 
-/-- The localized cap boundary has sign `(-1)^(p+1)` on native cycles. -/
+/-- The localized cap boundary has sign $`(-1)^{p+1}` on native cycles. -/
 private lemma relativeCapInto_comp_d_eq_zsmul_relativeCapInto
     (hWU : W ≤ U) (hCA : C ≤ A) (hAB : A ≤ B)
     (hSU : ∀ m (σ : (S : SSet) _⦋m⦌),
@@ -171,8 +174,9 @@ private lemma relativeCapInto_comp_d_eq_zsmul_capIntoCycles
 
 variable {S U V W A B C}
 
-/-- On native relative small cycles, cap with `α` followed by Mayer–Vietoris δ is
-`(-1)^(p+1)` times the cap with `ζ` in the original intersection, for lifts whose difference is `α`.
+/-- On native relative small cycles, cap with {lean}`α` followed by Mayer–Vietoris δ is
+$`(-1)^{p+1}` times the cap with {lean}`ζ` in the original intersection, for lifts whose difference
+is {lean}`α`.
 -/
 lemma capCycles_homologyπ_mayerVietorisδ (S : (TopCat.toSSet.obj X).Subcomplex)
     (U V A B C D : Opens X)
